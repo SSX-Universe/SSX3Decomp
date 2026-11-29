@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,936 | 39.29% |
-| Partial | 73 | 0.48% |
-| Not started | 9,098 | 60.22% |
+| Matching | 5,977 | 39.56% |
+| Partial | 75 | 0.50% |
+| Not started | 9,055 | 59.94% |
 | **Total** | **15,107** | |
 
-Code matched: 678,272 of 3,330,556 bytes (20.37%).
+Code matched: 681,824 of 3,330,556 bytes (20.47%).
 
 ## Per-file summary
 
@@ -26,9 +26,9 @@ Only files with at least one Matching or Partial function are listed here; files
 |---|---|---|---|---|
 | `util/menu` | 156 | 0 | 17 | 173 |
 | `worldpainter/worldpainterquery` | 154 | 0 | 21 | 175 |
-| `scripter/ssxscriptengine` | 145 | 2 | 25 | 172 |
-| `inseq/inseq` | 111 | 1 | 15 | 127 |
-| `main/memcard` | 101 | 2 | 17 | 120 |
+| `scripter/ssxscriptengine` | 148 | 3 | 21 | 172 |
+| `inseq/inseq` | 124 | 1 | 2 | 127 |
+| `main/memcard` | 112 | 2 | 6 | 120 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `be/beintreward` | 88 | 1 | 12 | 101 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
@@ -75,6 +75,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatepause` | 28 | 0 | 6 | 34 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `render/bxps2tex` | 27 | 1 | 20 | 48 |
+| `render/ps2graphicsman` | 27 | 1 | 120 | 148 |
 | `replay/frame` | 28 | 0 | 6 | 34 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
@@ -141,7 +142,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateruleselect` | 13 | 0 | 21 | 34 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 11 | 2 | 0 | 13 |
-| `render/ps2graphicsman` | 13 | 0 | 135 | 148 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/splashfx` | 11 | 2 | 6 | 19 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 6 | 18 |
@@ -26873,7 +26873,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-111 matching, 1 partial, 15 not started (127 total)
+124 matching, 1 partial, 2 not started (127 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26895,8 +26895,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerChannelEvent::Play(char const *, cScriptPlayerEntity *, int &)` | Matching | 100.00% | 192 |
 | `cScriptPlayerChannelEvent::Stop` | Matching | 100.00% | 104 |
 | `cScriptPlayerChannelEvent::GetNextKeyFrame` | Matching | 100.00% | 56 |
-| `cScriptPlayerChannelObject::~cScriptPlayerChannelObject(void)` | Matching | 100.00% | 80 |
 | `cScriptPlayerChannelObject::Stop` | Matching | 100.00% | 104 |
+| `cScriptPlayerChannelObject::Update(float, float, int &)` | Matching | 100.00% | 328 |
 | `cScriptPlayerEntity::Init(char const *, cScriptPlayerMain *)` | Matching | 100.00% | 72 |
 | `cScriptPlayerEntity::DeInit` | Matching | 100.00% | 96 |
 | `cScriptPlayerEntity::ExecutePlay` | Matching | 100.00% | 160 |
@@ -26905,8 +26905,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerEntity::GetHeader(int)` | Matching | 100.00% | 56 |
 | `func_00274318(const char*, int)` | Matching | 100.00% | 48 |
 | `cScriptPlayerEntity::GetCurrVariation` | Matching | 100.00% | 8 |
+| `cScriptPlayerEntity::GetNumVariations(char const *)` | Matching | 100.00% | 8 |
 | `cScriptPlayerEntity::GetProjectID` | Matching | 100.00% | 16 |
 | `func_002743C0(const char*)` | Matching | 100.00% | 8 |
+| `cScriptPlayerEntity::GetType(char const *)` | Matching | 100.00% | 16 |
 | `cScriptPlayerEntity::DoFrameUpdate(float, float)` | Matching | 100.00% | 304 |
 | `cScriptPlayerMain::Init(char const *, cInSeq *, int)` | Matching | 100.00% | 312 |
 | `cScriptPlayerMain::SetPlaySpeed(float)` | Matching | 100.00% | 8 |
@@ -26939,14 +26941,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerChannelEvent::GetOwner` | Matching | 100.00% | 8 |
 | `cScriptPlayerChannelBlock::~cScriptPlayerChannelBlock(void)` | Matching | 99.50% | 80 |
 | `cScriptPlayerChannelEvent::~cScriptPlayerChannelEvent(void)` | Matching | 99.50% | 80 |
+| `cScriptPlayerChannelObject::~cScriptPlayerChannelObject(void)` | Matching | 99.50% | 80 |
 | `cScriptPlayerEntity::Stop` | Matching | 99.06% | 424 |
 | `cScriptPlayerEntity::Restart` | Matching | 99.02% | 408 |
 | `cInSeq::cInSeq(char *, unsigned int, int, cInSeqComm *)` | Matching | 98.78% | 328 |
+| `cScriptPlayerMain::DeInit` | Matching | 98.53% | 272 |
+| `cScriptPlayerChannelObject::Play(char const *, cScriptPlayerEntity *, int &)` | Matching | 98.44% | 256 |
 | `cScriptPlayerChannelBlock::Play(char const *, cScriptPlayerEntity *, int &)` | Matching | 98.08% | 208 |
 | `cScriptPlayerChannelEvent::Update(float, float, int &)` | Matching | 97.73% | 176 |
 | `cScriptHeap::AllocMem(unsigned int)` | Matching | 97.50% | 160 |
 | `cScriptPlayerChannelObject::AddActiveKey(tInSeqObjectChannelKey *)` | Matching | 97.37% | 152 |
 | `cScriptPlayerChannelSpline::Play(char const *, cScriptPlayerEntity *, int &)` | Matching | 97.22% | 144 |
+| `cScriptPlayerMain::Preview(cInSeqComm *)` | Matching | 97.22% | 144 |
 | `cScriptPlayerChannelBlock::GetNextKeyFrame` | Matching | 96.88% | 128 |
 | `cScriptPlayerChannelObject::GetNextKeyFrame` | Matching | 96.88% | 128 |
 | `cScriptPlayerMain::GetNumUpdatesToEndLeft` | Matching | 96.15% | 104 |
@@ -26955,16 +26961,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00274D90(const char*, int)` | Matching | 95.00% | 80 |
 | `cScriptPlayerEntity::~cScriptPlayerEntity(void)` | Matching | 94.44% | 72 |
 | `cScriptPlayerEntity::SetEntityVariation(int)` | Matching | 94.44% | 72 |
+| `cScriptPlayerMain::~cScriptPlayerMain(void)` | Matching | 94.44% | 72 |
 | `cInSeq::UpdateFrame` | Matching | 93.75% | 64 |
 | `cScriptPlayerChannelBlock::LoadNextScriptKey` | Matching | 93.75% | 64 |
 | `cScriptPlayerChannelEvent::LoadNextScriptKey` | Matching | 93.75% | 64 |
 | `cScriptPlayerChannelObject::LoadNextScriptKey` | Matching | 93.75% | 64 |
 | `func_00272488(unsigned int, cScriptHeap&)` | Matching | 93.62% | 64 |
-| `cScriptPlayerChannelObject::cScriptPlayerChannelObject(void)` | Matching | 92.86% | 56 |
 | `cScriptPlayerEntity::cScriptPlayerEntity(void)` | Matching | 92.86% | 56 |
 | `cScriptPlayerChannelSpline::cScriptPlayerChannelSpline(void)` | Matching | 92.14% | 56 |
 | `cScriptPlayerChannelBlock::cScriptPlayerChannelBlock(void)` | Matching | 92.14% | 56 |
 | `cScriptPlayerChannelEvent::cScriptPlayerChannelEvent(void)` | Matching | 92.14% | 56 |
+| `cScriptPlayerChannelObject::cScriptPlayerChannelObject(void)` | Matching | 92.14% | 56 |
 | `GetCubicSplineValue(float, float*)` | Partial | 91.67% | 72 |
 | `cScriptHeap::cScriptHeap(char *, int)` | Matching | 90.00% | 40 |
 | `cScriptPlayerChannelSpline::Stop` | Matching | 90.00% | 40 |
@@ -26972,8 +26979,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInSeq::Stop(int)` | Matching | 90.00% | 40 |
 | `cInSeq::Pause(int)` | Matching | 90.00% | 40 |
 | `cInSeq::Resume(int)` | Matching | 90.00% | 40 |
+| `cInSeq::GetScriptDataNumEntityVariations(char const *, int)` | Matching | 90.00% | 40 |
+| `cScriptPlayerEntity::func_00274358` | Matching | 90.00% | 40 |
 | `cScriptMemOp::operator delete(void *)` | Matching | 89.90% | 40 |
 | `__vn(unsigned int, cScriptHeap&)` | Matching | 87.50% | 32 |
+| `cScriptMemOp::operator delete [](void *)` | Matching | 87.50% | 32 |
+| `func_00272530(void*)` | Matching | 87.50% | 32 |
+| `func_00272550(void*)` | Matching | 87.50% | 32 |
 | `cInSeq::GetScriptDataProjectID(char const *)` | Matching | 87.50% | 32 |
 | `cInSeq::GetScriptDataSize(char const *)` | Matching | 87.50% | 32 |
 | `cInSeq::GetScriptDataNumEntities(char const *)` | Matching | 87.50% | 32 |
@@ -26983,6 +26995,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerEntity::SetUserData(void *)` | Matching | 75.00% | 16 |
 | `cScriptPlayerEntity::GetScriptLength` | Matching | 75.00% | 16 |
 | `cScriptPlayerEntity::GetNumVariations` | Matching | 75.00% | 16 |
+| `cScriptPlayerEntity::GetDataSize` | Matching | 75.00% | 16 |
 | `cScriptPlayerEntity::GetType` | Matching | 75.00% | 16 |
 | `cScriptPlayerMain::GoToFrame(int)` | Matching | 75.00% | 16 |
 | `cScriptPlayerMain::SetUserData(void *)` | Matching | 75.00% | 16 |
@@ -27354,11 +27367,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-101 matching, 2 partial, 17 not started (120 total)
+112 matching, 2 partial, 6 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMCOverlayManager::isManagerDone` | Matching | 100.00% | 16 |
+| `cMCOverlayManager::isManagerLoaded` | Matching | 100.00% | 16 |
+| `cMCOverlayManager::isManagerSaved` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::readFile(int, char *, int)` | Matching | 100.00% | 72 |
 | `cMCOverlayManager::readSetSize(int)` | Matching | 100.00% | 72 |
 | `cMCOverlayManager::writeClose` | Matching | 100.00% | 56 |
@@ -27395,10 +27410,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateInitFormatConfirm` | Matching | 100.00% | 216 |
 | `cMCOverlayManager::UpdateInitFormatProgress` | Matching | 100.00% | 168 |
 | `cMCOverlayManager::UpdateInitDeleteConfirm` | Matching | 100.00% | 208 |
+| `cMCOverlayManager::GetMaxFiles` | Matching | 100.00% | 104 |
 | `cMCOverlayManager::ManagerStart` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::OnHighlightNextDevice` | Matching | 100.00% | 320 |
+| `cMCOverlayManager::OnHighlightPrevFile` | Matching | 100.00% | 72 |
+| `func_00241AA0(unsigned short*, int)` | Matching | 100.00% | 32 |
 | `cMCOverlayManager::RetryCardOp` | Matching | 99.98% | 192 |
+| `cMCOverlayManager::WriteFile(char const *, char *, int)` | Matching | 99.95% | 80 |
 | `cMCOverlayManager::WriteFile(unsigned short const *, char *, int)` | Matching | 99.95% | 80 |
+| `cMCOverlayManager::WriteFile(int, char *, int)` | Matching | 99.95% | 80 |
 | `cMCOverlayManager::ManagerGainState` | Matching | 99.94% | 64 |
 | `cMCOverlayManager::readSetFileType(tMCFileType)` | Matching | 99.87% | 312 |
 | `cMCOverlayManager::purge` | Matching | 99.86% | 56 |
@@ -27437,6 +27457,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::getMaxDevicesSupported` | Matching | 95.83% | 96 |
 | `cMCOverlayManager::CancelCardOp(bool)` | Matching | 95.79% | 96 |
 | `cMCOverlayManager::UpdateFormatFailed` | Matching | 95.45% | 88 |
+| `cMCOverlayManager::OnHighlightNextFile` | Matching | 95.00% | 80 |
 | `cMCOverlayManager::getDeviceNumberString(unsigned short *, int)` | Matching | 94.50% | 80 |
 | `cMCOverlayManager::UpdateCheckCardsWait` | Matching | 94.44% | 72 |
 | `cMCOverlayManager::WriteData(char *, int)` | Matching | 94.39% | 72 |
@@ -27450,6 +27471,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::cMCOverlayManager(void)` | Partial | 92.60% | 576 |
 | `cMCOverlayManager::readClose` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::ManagerLoseState` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::func_0023D7A8` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::TriggerPollNoCardError` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::UpdateSaveDone` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::UpdateLoadDone` | Matching | 91.67% | 48 |
@@ -27461,6 +27483,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::writeSetSize(int)` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::UpdateCardUnusable` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::GatherDeviceInfo` | Matching | 87.50% | 32 |
+| `cMCOverlayManager::hasManager` | Matching | 74.75% | 16 |
+| `cMCOverlayManager::isSaveInProgress` | Matching | 74.75% | 16 |
 
 ### `main/occlude`
 
@@ -28663,21 +28687,36 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-13 matching, 0 partial, 135 not started (148 total)
+27 matching, 1 partial, 120 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPS2GraphicsMan::SetDisplayMode(int, int, int, int, int, int)` | Matching | 100.00% | 88 |
 | `cPS2GraphicsMan::GetViewportFOV` | Matching | 100.00% | 24 |
 | `cPS2GraphicsMan::GetViewportPerspective(float &, float &, float &)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::SetTVDisplayFormat(tTVDisplayFormat const &)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::SetScreenBrightness(float)` | Matching | 100.00% | 80 |
+| `cPS2GraphicsMan::InitTextures(int)` | Matching | 100.00% | 72 |
+| `cPS2GraphicsMan::PlatformPurgeTextures` | Matching | 100.00% | 112 |
+| `cPS2GraphicsMan::AddTexture(char const *, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, eGMTexLockType, bool, int)` | Matching | 100.00% | 88 |
+| `cPS2GraphicsMan::RemoveTexture(int)` | Matching | 100.00% | 64 |
+| `cPS2GraphicsMan::GetTextureWidth(int)` | Matching | 100.00% | 48 |
+| `cPS2GraphicsMan::GetTextureHeight(int)` | Matching | 100.00% | 48 |
+| `cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 96.15% | 104 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::func_003826E0` | Matching | 95.00% | 80 |
+| `cPS2GraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle &, unsigned int, unsigned int)` | Matching | 94.44% | 72 |
+| `cPS2GraphicsMan::IsValidTexture(int)` | Matching | 92.86% | 56 |
+| `cPS2GraphicsMan::SetNewTextureData(int, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, bool)` | Matching | 91.67% | 48 |
 | `cPS2GraphicsMan::func_0037C808` | Matching | 90.00% | 40 |
 | `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
+| `cPS2GraphicsMan::SetTextureMemType(int)` | Matching | 87.50% | 32 |
+| `cPS2GraphicsMan::func_0037D090(int, int, int, int, int)` | Matching | 87.50% | 32 |
+| `cPS2GraphicsMan::AddLockedFrameTexture(int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_00382740` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_00386CF0` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
+| `cPS2GraphicsMan::SetDisplayMode(int)` | Partial | 79.00% | 160 |
 | `cPS2GraphicsMan::func_00382730` | Matching | 75.00% | 16 |
 | `cPS2GraphicsMan::func_003866E0(int, int)` | Matching | 75.00% | 16 |
 
@@ -29258,7 +29297,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-145 matching, 2 partial, 25 not started (172 total)
+148 matching, 3 partial, 21 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29323,6 +29362,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNISList::DoPause(bool, bool)` | Matching | 99.97% | 464 |
 | `tNISList::DoTransitionToNext` | Matching | 99.95% | 648 |
 | `cSSXScriptEngine::AttachAnchorDataTable(int, char const *)` | Matching | 99.94% | 72 |
+| `cSSXScriptEngine::AppendStartSequence(eNISStartSituation)` | Matching | 99.94% | 360 |
 | `cSSXScriptEngine::GetTransportWorldSectionID` | Matching | 99.90% | 40 |
 | `cSSXScriptEngine::BuildCharacterBitRoleArray(int *, int, int, int)` | Matching | 99.89% | 408 |
 | `cSSXScriptEngine::GetBankNumberByDataIdentifier(int, int)` | Partial | 99.83% | 96 |
@@ -29334,6 +29374,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::GetScriptFromCategory(eSSXScriptCategory, int, int, int)` | Matching | 98.96% | 424 |
 | `tNISList::AddByScriptIndex(int, int, int, int, int)` | Matching | 98.81% | 336 |
 | `tNISList::PlayNextScript` | Matching | 98.77% | 328 |
+| `tNISList::GetVideoDBRecord(tNISListEntry *)` | Matching | 98.61% | 288 |
 | `tNISList::DoSkip` | Matching | 98.57% | 280 |
 | `cSSXScriptEngine::SyncLoadScriptBank(int, char const *, int, int, char *, int)` | Matching | 98.48% | 264 |
 | `tNISList::AddByVideoCategory(int, int)` | Matching | 98.39% | 248 |
@@ -29341,10 +29382,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::OnAttachData(char const *, void *, int, void *&, void *&)` | Matching | 98.19% | 288 |
 | `tNISList::TransferFromNISList(tNISList *)` | Matching | 98.15% | 216 |
 | `cSSXScriptEngine::ForcePlayUpdate(int)` | Matching | 98.00% | 200 |
+| `tNISList::func_00277100` | Matching | 97.62% | 168 |
 | `cSSXScriptEngine::UpdateLoad` | Matching | 97.62% | 168 |
 | `cSSXScriptEngine::RemoveObject(int)` | Matching | 97.62% | 168 |
 | `cSSXScriptEngine::PurgeScriptBank(int)` | Matching | 97.62% | 168 |
 | `cSSXScriptEngine::AsyncLoadScriptBank(int, char const *, int, int, char *, int)` | Matching | 97.50% | 160 |
+| `tNISList::SetupNextScript(int, bool)` | Partial | 97.35% | 328 |
 | `tNISList::GetScriptPlayer(int)` | Matching | 97.22% | 144 |
 | `tNISList::OnScriptUpdate(int, cScriptPlayerMain *, float, float)` | Matching | 97.22% | 144 |
 | `cSSXScriptEngine::PlayNISList(eNISList, bool, bool)` | Matching | 97.22% | 144 |
