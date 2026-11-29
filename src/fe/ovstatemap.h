@@ -40,6 +40,7 @@ class cUIThing;
 class cUITemplate_MAP {
 public:
     void onCreateScreen(class cUIScreen* screen, class cUIState* state);
+    void onUpdate();
     bool onInputBegin(cUIInput* input);
     void onInputAlways(cUIInput* input);
     void onWidgetCreate(cUIThing* widget);
@@ -78,9 +79,11 @@ public:
     /* 0x2D4 */ int mMapPicType; // 1: the three peaks; peak + 2: one peak
     /* 0x2D8 */ int mFEAsyncMapFileIndex;
     /* 0x2DC */ bool mMapTextureSet;
-    /* 0x2E0 */ char Unknown2E0[0x8];
+    /* 0x2E0 */ float mMapPicAlpha;
+    /* 0x2E4 */ class cUIIcon* mpMap;
     /* 0x2E8 */ class cUIScreen* mpScreen; // PSP 0x118
     /* 0x2EC */ class cUIState* mpState;
+    /* 0x2F0 */ bool mScreenExiting;
 };
 
 #endif /* FE_OVSTATEMAP_H */
