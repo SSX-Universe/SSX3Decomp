@@ -24,6 +24,22 @@ struct tUnknownGsTex1 {
     unsigned long Pad3 : 20;
 };
 
+// The GS TEX0 register (the SDK's sceGsTex0).
+struct tUnknownGsTex0 {
+    unsigned long TBP0 : 14;
+    unsigned long TBW : 6;
+    unsigned long PSM : 6;
+    unsigned long TW : 4;
+    unsigned long TH : 4;
+    unsigned long TCC : 1;
+    unsigned long TFX : 2;
+    unsigned long CBP : 14;
+    unsigned long CPSM : 4;
+    unsigned long CSM : 1;
+    unsigned long CSA : 5;
+    unsigned long CLD : 3;
+};
+
 // One texture slot, allocated as "BTexInfo" or "NBTexInfo". Size 0x58; only what decompiled code uses is
 // declared.
 struct tPS2TexInfo {
@@ -37,7 +53,7 @@ struct tPS2TexInfo {
     /* 0x24 */ char Unknown24[0x4];
     /* 0x28 */ int Unknown28[2]; // -1 while the matching block isn't held
     /* 0x30 */ int mBlock[2];
-    /* 0x38 */ char Unknown38[0x8];
+    /* 0x38 */ tUnknownGsTex0 mTex0;
     /* 0x40 */ tUnknownGsTex1 mTex1;
     /* 0x48 */ char Unknown48[0x10];
 };
@@ -107,6 +123,18 @@ public:
     void SetNewTextureData(int id, const char* data, unsigned int width, unsigned int height, unsigned int depth,
                            eGMTexelFormat texelFormat, eGMClutFormat clutFormat, const char* clut, bool copy);
     void func_00366FE0(int value);
+    // Negative IDs count as valid. The PSP keeps this table in cPSPGraphicsMan, whose IsValidTexture this is;
+    // on the PS2 it is inlined into cPS2GraphicsMan::IsValidTexture.
+    bool IsValidTexture(int id)
+    {
+        if (id >= 0) {
+            if (id < 2000) {
+                return TexSlots[id].Info != 0;
+            }
+            return false;
+        }
+        return true;
+    }
     void func_00366FE8();
     void func_00367078();
     void func_00367230();
@@ -115,6 +143,7 @@ public:
     void func_00367360();
     int func_003673D8(int size);
     void func_00367B60(int id);
+    void func_00367BC0(int id); // frees a texture's slot and memory
     void func_00368138(unsigned long*& packet);
     void func_00369098(int id);
     void func_00369130(int id, int mmin, int mmag, int l, int k); // sets the texture's TEX1 filtering

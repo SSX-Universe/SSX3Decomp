@@ -602,3 +602,16 @@ the shared 1.0f in fs1 and the old Pitch in fs3. Ours uses fs1, fs3 and fs2, whi
 first calcLookVectorFromPitchAndHeading call.
 Tried: int or bool `up`, ternaries (92%), the declaration and assignment order, the old Pitch declared first, the limit
 computed early (90%), the blend terms reversed, the clamp as its own inline (94.4%), and the angle inline vs. written out.
+## ai/rider: `updateFinishTest__6cRider` (98.98%)
+
+All instructions match. The only difference is the libfunc name for the float to unsigned conversion in
+cGameModeMan::getTimeLimitSec. Our compiler emits `jal fptoui` for `(unsigned int)f`, and retail's call goes to 0x4139F8, which
+symbol_addrs.txt names `__fixunssfsi`. This compiler's name for it is `fptoui`: naming 0x4139F8 `fptoui` (or aliasing
+it) would make this a MATCH. It would also affect the 16 other retail functions that call it.
+
+## render/ps2graphicsman: `SetDisplayMode__15cPS2GraphicsMani` (79%)
+
+Same calls, stack arguments and stores. The two flags that come from the mode's word at 0x9C (on and off) are
+`movz`/`movn` from a preloaded 1 in retail. Ours are `sltu`/`sltiu`, so the code is 4 instructions shorter and the
+registers differ. Tried: `x != 0` / `!x`, `x ? 1 : 0` / `x ? 0 : 1`, `? true : false`, and bool, int, short and char parameters.
+
