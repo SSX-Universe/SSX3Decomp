@@ -134,4 +134,13 @@ bool cMagnetModifier::runCollide(int index)
 #endif
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__15cMagnetModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cMagnetModifier::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    frame->writeReplayInstance(Instance);
+    frame->write(reinterpret_cast<const char*>(static_cast<cMagnetModifierState*>(this)),
+                 sizeof(cMagnetModifierState));
+    frame->write(reinterpret_cast<const char*>(&Transform), sizeof(Transform));
+}
+#endif
 
