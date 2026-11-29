@@ -44,6 +44,17 @@ inline tARGB::tARGB(const tRGB& rgb)
     B = rgb.B;
 }
 
+// Channel-wise scale and sum (the PSP build's operators).
+inline tARGB operator*(const tARGB& colour, float scale)
+{
+    return tARGB(colour.A * scale, colour.R * scale, colour.G * scale, colour.B * scale);
+}
+
+inline tARGB operator+(const tARGB& a, const tARGB& b)
+{
+    return tARGB(a.A + b.A, a.R + b.R, a.G + b.G, a.B + b.B);
+}
+
 inline tRGB::tRGB(const tARGB& argb)
 {
     R = argb.R;

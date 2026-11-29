@@ -15,6 +15,28 @@ tDrop::tDrop()
 #endif
 
 INCLUDE_ASM("visualfx/splashfx", init__5tDropG8t2VectorRC8t2Vector);
+#ifdef SKIP_ASM
+// A new drop at position with a random size (no larger than maxSize), life, rotation and tint.
+void tDrop::init(t2Vector position, const t2Vector& maxSize)
+{
+    float sizeX = FXRand(cSplashToggles::DropMinSize(), maxSize.x);
+    float sizeY = bracket(cSplashToggles::DropMinSize(),
+                     sizeX + FXRand(-cSplashToggles::DropMaxWidthHeightDifference(),
+                                     cSplashToggles::DropMaxWidthHeightDifference()),
+                     maxSize.y);
+    mAge = 0.0f;
+    mDeath = FXRand(cSplashToggles::DropMinLifeSpan(), cSplashToggles::DropMaxLifeSpan());
+    mActive = true;
+    mSize = t2Vector(sizeX, sizeY);
+    mPosition = position;
+    mVelocity = t2Vector::Zero;
+    mRotation = FXRand(360.0f);
+    mRotationChangeOverLifetime =
+        FXRand(-cSplashToggles::DropMaxRotationChange(), cSplashToggles::DropMaxRotationChange());
+    float blend = FXRand(1.0f);
+    mColour = cSplashToggles::DropTintMin() * (1.0f - blend) + cSplashToggles::DropTintMax() * blend;
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", update__5tDropf);
 
