@@ -118,9 +118,23 @@ void cScriptHeap::FreeMem(char* memory)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00272488);
+INCLUDE_ASM("inseq/inseq", func_00272488__FUiR11cScriptHeap);
+#ifdef SKIP_ASM
+void* func_00272488(unsigned int size, cScriptHeap& heap)
+{
+    char* memory = heap.AllocMem(size + D_004A3488);
+    *reinterpret_cast<cScriptHeap**>(memory) = &heap;
+    return memory + D_004A3488;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", __vn__FUiR11cScriptHeap);
+#ifdef SKIP_ASM
+void* operator new[](unsigned int size, cScriptHeap& heap)
+{
+    return func_00272488(size, heap);
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", __dl__12cScriptMemOpPv);
 #ifdef SKIP_ASM
@@ -775,19 +789,98 @@ cScriptPlayerChannelObject::cScriptPlayerChannelObject()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_002734E0);
+INCLUDE_ASM("inseq/inseq", _$_26cScriptPlayerChannelObject);
+#ifdef SKIP_ASM
+cScriptPlayerChannelObject::~cScriptPlayerChannelObject()
+{
+    Stop();
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00273530);
 
-INCLUDE_ASM("inseq/inseq", func_00273630);
+INCLUDE_ASM("inseq/inseq", Stop__26cScriptPlayerChannelObject);
+#ifdef SKIP_ASM
+void cScriptPlayerChannelObject::Stop()
+{
+    if (mpOwner != 0) {
+        if (mpObjectArray != 0) {
+            mpOwner->GetOwner()->mpManager->mHeap.FreeMem(reinterpret_cast<char*>(mpObjectArray));
+        }
+        mpData = 0;
+        mpOwner = 0;
+        mpHeader = 0;
+        mpNextKey = 0;
+        mNextKeyIndex = 0;
+        mpObjectArray = 0;
+        mpActiveObjectList = 0;
+        mNumActiveObjects = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00273698);
 
-INCLUDE_ASM("inseq/inseq", func_002737E0);
+INCLUDE_ASM("inseq/inseq", GetNextKeyFrame__26cScriptPlayerChannelObject);
+#ifdef SKIP_ASM
+int cScriptPlayerChannelObject::GetNextKeyFrame()
+{
+    if (mpData == 0) {
+        return -1;
+    }
+    if (mpHeader->numKeys == 0) {
+        return -1;
+    }
+    int frame = -1;
+    for (tObjectEntry* entry = mpActiveObjectList; entry != 0; entry = entry->pNext) {
+        if (frame < 0 || entry->frameEnd < frame) {
+            frame = entry->frameEnd;
+        }
+    }
+    if (mpNextKey != 0) {
+        if (frame < 0 || mpNextKey->frameStart < frame) {
+            frame = mpNextKey->frameStart;
+        }
+    }
+    return frame;
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00273860);
+INCLUDE_ASM("inseq/inseq", AddActiveKey__26cScriptPlayerChannelObjectP22tInSeqObjectChannelKey);
+#ifdef SKIP_ASM
+tObjectEntry* cScriptPlayerChannelObject::AddActiveKey(tInSeqObjectChannelKey* key)
+{
+    tObjectEntry* entry = &mpObjectArray[key->track];
+    entry->objectID = key->objectID;
+    entry->blendInFrames = key->blendInFrames;
+    entry->objectFrameStart = key->objectFrameStart;
+    entry->playRate = key->playRate;
+    entry->track = key->track;
+    entry->frameStart = key->frameStart;
+    entry->frameEnd = key->frameEnd;
+    entry->pCustom = 0;
+    if (key->keySize > 0x18) {
+        entry->pCustom = &key->customDataStart;
+    }
+    entry->pNext = mpActiveObjectList;
+    mpActiveObjectList = entry;
+    mNumActiveObjects++;
+    return entry;
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_002738F8);
+INCLUDE_ASM("inseq/inseq", LoadNextScriptKey__26cScriptPlayerChannelObject);
+#ifdef SKIP_ASM
+void cScriptPlayerChannelObject::LoadNextScriptKey()
+{
+    if (mNextKeyIndex == mpHeader->numKeys - 1) {
+        mpNextKey = 0;
+    } else {
+        mpNextKey = reinterpret_cast<tInSeqObjectChannelKey*>(reinterpret_cast<char*>(mpNextKey) + mpNextKey->keySize);
+        mNextKeyIndex++;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", __19cScriptPlayerEntity);
 #ifdef SKIP_ASM
@@ -989,7 +1082,15 @@ bool cScriptPlayerEntity::Update(float lastFrame, float currFrame, float frameDe
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00274230);
+INCLUDE_ASM("inseq/inseq", SetUserData__19cScriptPlayerEntityPv);
+#ifdef SKIP_ASM
+void* cScriptPlayerEntity::SetUserData(void* userData)
+{
+    void* old = mpUserData;
+    mpUserData = userData;
+    return old;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", SetEntityComm__19cScriptPlayerEntityP16cInSeqCommEntity);
 #ifdef SKIP_ASM
