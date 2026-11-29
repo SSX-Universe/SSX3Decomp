@@ -188,6 +188,8 @@ public:
     void centerPopup();
     void resizeBackground(t3Vector size, float x, float y);
     void createConfirmationPopup(int index);
+    void checkAndFixTextEntry(cUIText* text, const char* string);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     void getStringSize(cUIText* text, tRect* rect);
     void getStringSize(cUIText* text, const tPopupElement* element, tRect* rect);
     void createTitleBar(cPopupInfo* pInfo);
@@ -210,7 +212,7 @@ public:
     /* 0x074 */ cUIText* mpMessageText;
     /* 0x078 */ cUIText* mpPostText;
     /* 0x07C */ cUIText* mpTitleText;
-    /* 0x080 */ char Unknown080[0x4];
+    /* 0x080 */ cUIText* mpEntryText; // shows what the keyboard popup entered
     /* 0x084 */ cUIThing* mpStaticBox;   // PSP cUIText
     /* 0x088 */ cUIThing* mpTextBoxPair; // PSP cUIPair
     /* 0x08C */ char Unknown08C[0x4];
@@ -251,7 +253,7 @@ public:
     /* 0x31C */ ePopupBackground meBackgroundType; // PSP 0x308
     /* 0x320 */ int miConfimationReturnCode; // PSP 0x30C (the PSP spelling)
     /* 0x324 */ int miActiveConfirmation;    // PSP 0x310
-    /* 0x328 */ char Unknown328[0x4];
+    /* 0x328 */ int miMaxCharacters; // the keyboard popup's limit
     /* 0x32C */ tARGB mtHighlightedColor; // PSP 0x320
     /* 0x33C */ tARGB mtUnhighlightColor; // PSP 0x330
     /* 0x34C */ tARGB mtIndicatorColor;
