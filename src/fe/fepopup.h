@@ -57,6 +57,7 @@ enum ePopupBackground {
 // What a popup shows. Only the members used by decompiled code are declared.
 class cPopupInfo {
 public:
+    cPopupInfo(); // retail's copy is in fe/festatenetmainmenu
     virtual ~cPopupInfo(); // retail's out-of-line copy is in fe/festatenetmainmenu
     t3Vector getOffset();
     void setOffset(t3Vector offset);

@@ -379,7 +379,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001C5430);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C5540);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C55F8);
+INCLUDE_ASM("fe/festatenetmainmenu", __10cPopupInfo);
 
 INCLUDE_ASM("fe/festatenetmainmenu", clear__10cPopupInfo);
 

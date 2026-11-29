@@ -600,6 +600,8 @@ The parameter order is a guess from the entry's field order.
   register holding 1; every form tried here gives `sltu` (best 67%).
 - Left in asm: `onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi`. When the pair is found, retail loads that channel list's
   entry count and never uses it; the load disappears from every form tried here.
+- Left in asm for now: `func_001BADE8` and `func_001BC728` construct the unnamed 0xB10-byte popup ("cFEStateNetAccountMem",
+  constructor 0x001B6ED0 in fe/festatenetconfig); `func_001B8860` and `func_001B8890` are that class's methods.
 
 ## render/ps2graphicsman: `func_003826E0__15cPS2GraphicsMan` (MATCH, only with `volatile`)
 
