@@ -1131,7 +1131,20 @@ const char* cScriptPlayerEntity::GetHeader(int variation)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00274318);
+INCLUDE_ASM("inseq/inseq", func_00274318__FPCci);
+#ifdef SKIP_ASM
+// cScriptPlayerEntity::GetHeader(int) on an entity's raw data: the script header after the variation's entity
+// header (headerSize above 8), or 0 (unnamed).
+const char* func_00274318(const char* entity, int variation)
+{
+    const int* table = reinterpret_cast<const int*>(entity + 8);
+    const tInSeqEntityHeader* header = reinterpret_cast<const tInSeqEntityHeader*>(entity + table[variation]);
+    if (header->headerSize > 8) {
+        return &header->nextSectionStart;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetScriptLength__19cScriptPlayerEntity);
 #ifdef SKIP_ASM
@@ -1171,7 +1184,14 @@ unsigned int cScriptPlayerEntity::GetProjectID()
 
 INCLUDE_ASM("inseq/inseq", func_002743B0);
 
-INCLUDE_ASM("inseq/inseq", func_002743C0);
+INCLUDE_ASM("inseq/inseq", func_002743C0__FPCc);
+#ifdef SKIP_ASM
+// A record's size: its first word (unnamed).
+int func_002743C0(const char* record)
+{
+    return *reinterpret_cast<const int*>(record);
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetType__19cScriptPlayerEntity);
 #ifdef SKIP_ASM
@@ -1537,7 +1557,20 @@ cInSeqComm* cScriptPlayerMain::GetInSeqCommInterface()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00274D90);
+INCLUDE_ASM("inseq/inseq", func_00274D90__FPCci);
+#ifdef SKIP_ASM
+// The raw data of entity index in a script block: past the block header (its size is the halfword at +2), then
+// past index entities (unnamed).
+const char* func_00274D90(const char* data, int index)
+{
+    const char* entity = data + *reinterpret_cast<const unsigned short*>(data + 2);
+    while (index != 0) {
+        index--;
+        entity += func_002743C0(entity);
+    }
+    return entity;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", DoUpdateFrame__17cScriptPlayerMain);
 

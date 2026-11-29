@@ -29,6 +29,7 @@
 #include "ai/computer.h"
 #include "ai/player.h"
 #include "scripter/scriptentity.h"
+#include "inseq/inseq.h"
 #include "visualfx/renderstateman.h"
 
 INCLUDE_ASM("scripter/ssxscriptengine", __8tNISList);
@@ -2258,7 +2259,14 @@ const char* func_0027C0A0(cScriptPlayerEntity* entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0C0);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0C0__FPCcii);
+#ifdef SKIP_ASM
+// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+const char* func_0027C0C0(const char* data, int entity, int variation)
+{
+    return func_00274318(func_00274D90(data, entity), variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0F0);
 
@@ -2278,7 +2286,14 @@ const char* func_0027C2B0(cScriptPlayerEntity* entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2D0);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2D0__FPCcii);
+#ifdef SKIP_ASM
+// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+const char* func_0027C2D0(const char* data, int entity, int variation)
+{
+    return func_00274318(func_00274D90(data, entity), variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C300);
 
@@ -2298,7 +2313,14 @@ const char* func_0027C4C0(cScriptPlayerEntity* entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4E0);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4E0__FPCcii);
+#ifdef SKIP_ASM
+// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+const char* func_0027C4E0(const char* data, int entity, int variation)
+{
+    return func_00274318(func_00274D90(data, entity), variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C510);
 
@@ -2319,7 +2341,14 @@ const char* func_0027C6A8(cScriptPlayerEntity* entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6C8);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6C8__FPCcii);
+#ifdef SKIP_ASM
+// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+const char* func_0027C6C8(const char* data, int entity, int variation)
+{
+    return func_00274318(func_00274D90(data, entity), variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6F8);
 
@@ -2339,7 +2368,14 @@ const char* func_0027C890(cScriptPlayerEntity* entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C8B0);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C8B0__FPCcii);
+#ifdef SKIP_ASM
+// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+const char* func_0027C8B0(const char* data, int entity, int variation)
+{
+    return func_00274318(func_00274D90(data, entity), variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraManagerFrame__FP19cScriptPlayerEntityP22tSSXFrameCameraManager);
 #ifdef SKIP_ASM
@@ -2367,7 +2403,14 @@ tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C980);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C980__FPCcii);
+#ifdef SKIP_ASM
+// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+const char* func_0027C980(const char* data, int entity, int variation)
+{
+    return func_00274318(func_00274D90(data, entity), variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXActorFrame__FP19cScriptPlayerEntityP14tSSXFrameActor);
 

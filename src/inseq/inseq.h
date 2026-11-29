@@ -83,4 +83,9 @@ public:
     /* 0x1C */ tScriptMainNode* mpScriptUsed;
 };
 
+// Raw script data helpers (unnamed; see docs/unnamed_symbols.md).
+int func_002743C0(const char* record);
+const char* func_00274318(const char* entity, int variation);
+const char* func_00274D90(const char* data, int index);
+
 #endif /* INSEQ_INSEQ_H */

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,621 | 37.21% |
+| Matching | 5,630 | 37.27% |
 | Partial | 62 | 0.41% |
-| Not started | 9,424 | 62.38% |
+| Not started | 9,415 | 62.32% |
 | **Total** | **15,107** | |
 
-Code matched: 651,360 of 3,330,556 bytes (19.56%).
+Code matched: 651,784 of 3,330,556 bytes (19.57%).
 
 ## Per-file summary
 
@@ -26,8 +26,8 @@ Only files with at least one Matching or Partial function are listed here; files
 |---|---|---|---|---|
 | `util/menu` | 156 | 0 | 17 | 173 |
 | `worldpainter/worldpainterquery` | 154 | 0 | 21 | 175 |
-| `scripter/ssxscriptengine` | 139 | 2 | 31 | 172 |
-| `inseq/inseq` | 108 | 1 | 18 | 127 |
+| `scripter/ssxscriptengine` | 145 | 2 | 25 | 172 |
+| `inseq/inseq` | 111 | 1 | 15 | 127 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
@@ -26632,7 +26632,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-108 matching, 1 partial, 18 not started (127 total)
+111 matching, 1 partial, 15 not started (127 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26662,8 +26662,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerEntity::Update(float, float, float, bool)` | Matching | 100.00% | 304 |
 | `cScriptPlayerEntity::SetEntityComm(cInSeqCommEntity *)` | Matching | 100.00% | 136 |
 | `cScriptPlayerEntity::GetHeader(int)` | Matching | 100.00% | 56 |
+| `func_00274318(const char*, int)` | Matching | 100.00% | 48 |
 | `cScriptPlayerEntity::GetCurrVariation` | Matching | 100.00% | 8 |
 | `cScriptPlayerEntity::GetProjectID` | Matching | 100.00% | 16 |
+| `func_002743C0(const char*)` | Matching | 100.00% | 8 |
 | `cScriptPlayerEntity::DoFrameUpdate(float, float)` | Matching | 100.00% | 304 |
 | `cScriptPlayerMain::Init(char const *, cInSeq *, int)` | Matching | 100.00% | 312 |
 | `cScriptPlayerMain::SetPlaySpeed(float)` | Matching | 100.00% | 8 |
@@ -26709,6 +26711,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerMain::GetNumUpdatesToEndLeft` | Matching | 96.15% | 104 |
 | `cScriptPlayerMain::cScriptPlayerMain(void)` | Matching | 95.83% | 96 |
 | `cScriptPlayerChannelEvent::AddActiveKey(tInSeqEventChannelKey *)` | Matching | 95.00% | 80 |
+| `func_00274D90(const char*, int)` | Matching | 95.00% | 80 |
 | `cScriptPlayerEntity::~cScriptPlayerEntity(void)` | Matching | 94.44% | 72 |
 | `cScriptPlayerEntity::SetEntityVariation(int)` | Matching | 94.44% | 72 |
 | `cInSeq::UpdateFrame` | Matching | 93.75% | 64 |
@@ -28930,7 +28933,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-139 matching, 2 partial, 31 not started (172 total)
+145 matching, 2 partial, 25 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28978,11 +28981,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptObjGS::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 100.00% | 32 |
 | `GetSSXScriptHeader(cScriptPlayerMain*)` | Matching | 100.00% | 8 |
 | `GetSSXCameraManualHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C0C0(const char*, int, int)` | Matching | 100.00% | 48 |
 | `GetSSXCameraTargetHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C2D0(const char*, int, int)` | Matching | 100.00% | 48 |
 | `GetSSXCameraSubjectHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C4E0(const char*, int, int)` | Matching | 100.00% | 48 |
 | `GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C6C8(const char*, int, int)` | Matching | 100.00% | 48 |
 | `GetSSXCameraManagerHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C8B0(const char*, int, int)` | Matching | 100.00% | 48 |
 | `GetSSXActorHeader(cScriptPlayerEntity*)` | Matching | 100.00% | 8 |
+| `func_0027C980(const char*, int, int)` | Matching | 100.00% | 48 |
 | `tNISList::Update` | Matching | 99.99% | 640 |
 | `cSSXScriptEngine::RequestScriptByIndex(int, int, int, int)` | Matching | 99.98% | 232 |
 | `tNISList::IsPlayingScriptOwner(cScriptPlayerMain *)` | Matching | 99.97% | 128 |
