@@ -850,6 +850,33 @@ void cScriptPlayerEntity::Stop()
 #endif
 
 INCLUDE_ASM("inseq/inseq", Restart__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+bool cScriptPlayerEntity::Restart()
+{
+    if (!mIsPlaying) {
+        return false;
+    }
+    int eventBits = 0;
+    bool hasKeysLeft = false;
+    const char* data = reinterpret_cast<const char*>(mpSystemHeader) + mpSystemHeader->headerSize;
+    for (int i = 0; i < mpSystemHeader->numChannels; i++) {
+        const tUnknownInSeqChannelBlock* block = reinterpret_cast<const tUnknownInSeqChannelBlock*>(data);
+        data += sizeof(tUnknownInSeqChannelBlock);
+        mpChannelPlayers[i]->Stop();
+        int channelEvents = 0;
+        hasKeysLeft = mpChannelPlayers[i]->Play(data, this, channelEvents) || hasKeysLeft;
+        eventBits |= channelEvents;
+        data += block->size;
+    }
+    if (mpEntityComm != 0) {
+        if (eventBits != 0) {
+            mpEntityComm->OnInSeqKeyEvent(this, mpSystemHeader->type, 0.0f, eventBits);
+        }
+        mpEntityComm->OnInSeqUpdate(this, mpSystemHeader->type, 0.0f, 0.0f, eventBits);
+    }
+    return hasKeysLeft;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Update__19cScriptPlayerEntityfffb);
 #ifdef SKIP_ASM

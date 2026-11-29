@@ -97,6 +97,12 @@ public:
     /* 0x24 */ tInSeqSplineChannelKey* mpNextKey;
 };
 
+// In front of each channel's data in an entity header; no source name.
+struct tUnknownInSeqChannelBlock {
+    /* 0x0 */ unsigned short type;
+    /* 0x2 */ unsigned short size;
+};
+
 // Size 0x3C. Only the members used by decompiled code are declared.
 class cScriptPlayerEntity : public cScriptMemOp {
 public:
@@ -112,6 +118,8 @@ public:
     cScriptPlayerChannel* GetChannel(int index);
     void Stop();
     bool ExecutePlay();
+    // Plays every channel again from the start; true if any of them has keys left.
+    bool Restart();
     // Runs every channel up to currFrame; true while any of them is still playing.
     bool DoFrameUpdate(float currFrame, float frameDelta);
     // Advances to currFrame, optionally stopping at every channel key on the way.
