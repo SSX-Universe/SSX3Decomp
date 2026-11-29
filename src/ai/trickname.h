@@ -22,4 +22,22 @@ struct tTrickNameDef {
     unsigned int monster : 5;
 };
 
+// The trick that one monster trick requires (no source name). Size 0x10.
+struct tUnknownMonsterTrickReq {
+    /* 0x0 */ int Id;
+    /* 0x4 */ int Unknown4;
+    /* 0x8 */ unsigned char orient;
+    /* 0x9 */ unsigned char spin;
+    /* 0xA */ unsigned char reps;
+    /* 0xB */ unsigned char flip;
+    /* 0xC */ unsigned char postSpin;
+    /* 0xD */ unsigned char grab;
+    /* 0xE */ unsigned char lateGrab;
+};
+
+// Writes a trick name into a buffer of the given size.
+void gGenTrickName(char* name, const tTrickNameDef* trick, int size);
+// Writes the name of the trick that a monster trick requires; an empty string for an unknown id.
+void gGenMonsterTrickReqName(char* name, int id, int size);
+
 #endif /* AI_TRICKNAME_H */
