@@ -1,6 +1,8 @@
 #ifndef CAMERA_CAMERA_H
 #define CAMERA_CAMERA_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 #include "animation/animmodel.h"
@@ -40,10 +42,8 @@ enum eCamControllerType {
 class cSimpleCamera {
 public:
     cSimpleCamera();
-    void init(float view, float nearPlane, float farPlane, int viewIndex);
     void updateCamMat();
     void setPose(const tPose& pose);
-    void update(); // virtual in retail (slot 3 of 0x0045B8B0)
     float getFOV();
     float getNear();
     float getFar();
@@ -71,6 +71,8 @@ public:
     /* 0x80 */ t4Vector Direction;
     /* 0x90 */ // vtable pointer
     virtual ~cSimpleCamera() {}
+    virtual void init(float view, float nearPlane, float farPlane, int viewIndex);
+    virtual void update();
 };
 
 // A view's camera. Same offsets as the PSP build so far. Only the members used by decompiled code are

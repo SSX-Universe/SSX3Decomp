@@ -1,3 +1,10 @@
+#ifdef SKIP_ASM
+// The unit that holds the out-of-line copies of these headers' inlines.
+#pragma implementation "cameracontroller.h"
+#pragma implementation "camera.h"
+#pragma implementation "cameratarget.h"
+#endif
+
 #include "common.h"
 #include "bx/memman.h"
 #include "camera/cameracontroller.h"
@@ -73,9 +80,11 @@ void cCameraAlgorithm::updateAlgorithm(bool ignoreCollisions)
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167E90__Fv);
+INCLUDE_ASM("camera/script/scriptcontroller", notifyMoveZ__16cCameraAlgorithmb);
 #ifdef SKIP_ASM
-void func_00167E90() {}
+void cCameraAlgorithm::notifyMoveZ(bool moveZ)
+{
+}
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", shouldSnapOnUpdate__16cCameraAlgorithm);
@@ -182,15 +191,30 @@ eCamAlgoType cCameraAlgorithm::getAlgorithmType()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167FD0);
+INCLUDE_ASM("camera/script/scriptcontroller", getType__17cCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167FD8);
+INCLUDE_ASM("camera/script/scriptcontroller", getBlendType__17cCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167FE0);
+INCLUDE_ASM("camera/script/scriptcontroller", getAlgorithmList__17cCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167FE8);
+INCLUDE_ASM("camera/script/scriptcontroller", getLatestAlgoType__22cChaseCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167FF0);
+INCLUDE_ASM("camera/script/scriptcontroller", getTarget__22cChaseCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167FF8__Fv);
 #ifdef SKIP_ASM
@@ -212,11 +236,20 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00168010__Fv);
 void func_00168010() {}
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168018);
+INCLUDE_ASM("camera/script/scriptcontroller", getPreferredChaseAlgorithm__22cChaseCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168020);
+INCLUDE_ASM("camera/script/scriptcontroller", getManualAlgo__23cManualCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168028);
+INCLUDE_ASM("camera/script/scriptcontroller", getEditorAlgo__23cManualCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", _$_13cSimpleCamera);
 
@@ -284,9 +317,15 @@ t4Vector& cSimpleCamera::getDirection()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_001680B8);
+INCLUDE_ASM("camera/script/scriptcontroller", setPosition__13cSimpleCameraRC8t4Vector);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_001680C8);
+INCLUDE_ASM("camera/script/scriptcontroller", setOrientation__13cSimpleCameraRC8t4Vector);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", setPose__13cSimpleCameraRC5tPose);
 #ifdef SKIP_ASM
@@ -304,7 +343,10 @@ void cSimpleCamera::setFOV(float view)
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_001680F8);
+INCLUDE_ASM("camera/script/scriptcontroller", setMaxFar__13cSimpleCameraf);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", setMinNear__13cSimpleCameraf);
 #ifdef SKIP_ASM
@@ -338,7 +380,10 @@ cManualCameraController* cCamera::getManualController()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168120);
+INCLUDE_ASM("camera/script/scriptcontroller", getChaseController__7cCamera);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getScriptController__7cCamera);
 #ifdef SKIP_ASM
@@ -348,7 +393,10 @@ cScriptCameraController* cCamera::getScriptController()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168130);
+INCLUDE_ASM("camera/script/scriptcontroller", isStreamReady__7cCamera);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getStreamFocusID__7cCamera);
 #ifdef SKIP_ASM
@@ -358,9 +406,15 @@ int cCamera::getStreamFocusID()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168140);
+INCLUDE_ASM("camera/script/scriptcontroller", setRider__18cRiderCameraTargetP6cRider);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168148);
+INCLUDE_ASM("camera/script/scriptcontroller", getRider__18cRiderCameraTarget);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", verify__21cLookAtChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -394,7 +448,12 @@ cLazyChaseAlgorithm::cLazyChaseAlgorithm()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_001682F8);
+INCLUDE_ASM("camera/script/scriptcontroller", _$_19cLazyChaseAlgorithm);
+#ifdef SKIP_ASM
+cLazyChaseAlgorithm::~cLazyChaseAlgorithm()
+{
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getRestDrop__19cLazyChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -413,8 +472,49 @@ void cLazyChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", update__19cLazyChaseAlgorithm);
+#ifdef SKIP_ASM
+// The eye trails the target on a loose leash: it eases toward a point a fixed distance back, faster the farther off it is.
+// 94.52%: the t4Vector::ZAxis address set-up and the order of two compares differ (see docs/problematic_functions.md).
+void cLazyChaseAlgorithm::update()
+{
+    cChaseSetup setup;
+    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    CamTargetPos = setup.TPos + t4Vector::ZAxis * 2.3602667f;
+    t4Vector offset = CamTargetPos - Position;
+    float distance = ~offset;
+    if (distance > 0.0f) {
+        float nearDistance = 188.07303f;
+        offset *= 180.19183f / distance;
+        t4Vector eye = CamTargetPos - offset;
+        float blend;
+        if (distance >= nearDistance) {
+            if (distance <= 775.458f) {
+                blend = (distance - nearDistance) / 587.385f;
+            } else {
+                blend = 1.0f;
+            }
+        } else {
+            blend = 0.0f;
+        }
+        float keep = (1.0f - blend) * 0.9916904f + blend * 0.8601375f;
+        Position = Position * keep + eye * (1.0f - keep);
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", snap__19cLazyChaseAlgorithmi);
+#ifdef SKIP_ASM
+// 93.34%: the t4Vector::ZAxis address set-up and some register choices differ (see docs/problematic_functions.md).
+void cLazyChaseAlgorithm::snap(int viewIndex)
+{
+    if (viewIndex == Target->getRider()->getAIIndex()) {
+        Position = Target->getPosition() + t4Vector::ZAxis * 100.0f - Target->getFront() * 200.0f;
+        cLookAtChaseAlgorithm::snap(viewIndex);
+        setupInitialCamDir(100.0f, 100.0f);
+        update();
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", __23cLookBackChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -424,7 +524,12 @@ cLookBackChaseAlgorithm::cLookBackChaseAlgorithm()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168690);
+INCLUDE_ASM("camera/script/scriptcontroller", _$_23cLookBackChaseAlgorithm);
+#ifdef SKIP_ASM
+cLookBackChaseAlgorithm::~cLookBackChaseAlgorithm()
+{
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getRestDrop__23cLookBackChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -443,6 +548,32 @@ void cLookBackChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* d
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", update__23cLookBackChaseAlgorithm);
+#ifdef SKIP_ASM
+// Looks back at the rider, then slides the look-at point to the target's projection on the view line.
+// 93.56%: only instruction order differs (see docs/problematic_functions.md).
+void cLookBackChaseAlgorithm::update()
+{
+    cChaseSetup setup;
+    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupHalfPipeCam(setup);
+    updateCamTarget(setup);
+    setupCamDirection(setup);
+    updateFollowDistance(setup, 193.19983f, 0.0f, 76.68663f, 0.0f, 1.7668397f, 0.92397803f, 0.907415f);
+    updateDropWithSpeed(setup, 0.0f, 1.2432045f, 0.0f, 0.0f, 0.97839177f);
+    updateFOVWithSpeed(setup, 0.0f, 0.9927758f, 1.0f, 0.95f);
+    updateCamTargetLate(setup, 0.72122616f, 0.0108226f, 0.22186217f, 0.54256654f, 0.9241908f);
+    updateSlowSpeedCam(setup, 15.0f, 1.5f, 1.5f);
+    updateLateralShift(setup, 0.13458502f, 1.766399f);
+    t4Vector look = CamTargetPos - Position;
+    float length = ~look;
+    look *= (length + 294.93588f) / length;
+    t4Vector eye = Position + look;
+    t4Vector toTarget = Target->getPosition() - eye;
+    t4Vector targetPos = look * ((toTarget * look) / (look * look)) + eye;
+    CamTargetPos = targetPos;
+    Position = eye;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", snap__23cLookBackChaseAlgorithmi);
 #ifdef SKIP_ASM
@@ -464,7 +595,12 @@ cMidRightChaseAlgorithm::cMidRightChaseAlgorithm()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168A08);
+INCLUDE_ASM("camera/script/scriptcontroller", _$_23cMidRightChaseAlgorithm);
+#ifdef SKIP_ASM
+cMidRightChaseAlgorithm::~cMidRightChaseAlgorithm()
+{
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getRestDrop__23cMidRightChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -487,6 +623,28 @@ void cMidRightChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* d
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", update__23cMidRightChaseAlgorithm);
+#ifdef SKIP_ASM
+void cMidRightChaseAlgorithm::update()
+{
+    cChaseSetup setup;
+    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupHandplantBlend(setup);
+    setupHalfPipeCam(setup);
+    updateCamTarget(setup);
+    setupCamDirection(setup);
+    updateFollowDistance(setup, 555.0844f, 11.549837f, 76.68663f, 307.05496f, 1.7668397f, 0.92397803f, 0.907415f);
+    updateDropWithSpeed(setup, 12.331472f, 84.090965f, 38.643223f, 93.62935f, 0.97839177f);
+    updateFOVWithSpeed(setup, 0.0f, 0.85670286f, 1.0f, 0.95f);
+    updateHandplant(setup, 348.6411f, 66.33822f, 162.29973f, 2.0036807f, 0.0f, 0.98f, 0.96f, 0.45526078f);
+    updateCamTargetLate(setup, -8.730511f, 64.151985f, 58.114906f, 5.9314246f, 0.9241908f);
+    updateAirCam(setup, 1.8786271f, 2.494721f, 0.34134337f, 0.86729145f);
+    updateHalfPipeCam(setup, 1.5269116f);
+    updateRailCam(setup, 200.33115f, 0.9706982f);
+    updateViewCam(setup, 600.0f, 300.0f, 100.0f, 0.98f);
+    updateSlowSpeedCam(setup, 15.0f, 1.5f, 1.5f);
+    updateLateralShift(setup, -0.29444468f, 0.65218884f);
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", snap__23cMidRightChaseAlgorithmi);
 #ifdef SKIP_ASM
@@ -509,7 +667,12 @@ cMidLeftChaseAlgorithm::cMidLeftChaseAlgorithm()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168D18);
+INCLUDE_ASM("camera/script/scriptcontroller", _$_22cMidLeftChaseAlgorithm);
+#ifdef SKIP_ASM
+cMidLeftChaseAlgorithm::~cMidLeftChaseAlgorithm()
+{
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getRestDrop__22cMidLeftChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -532,6 +695,28 @@ void cMidLeftChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* da
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", update__22cMidLeftChaseAlgorithm);
+#ifdef SKIP_ASM
+void cMidLeftChaseAlgorithm::update()
+{
+    cChaseSetup setup;
+    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupHandplantBlend(setup);
+    setupHalfPipeCam(setup);
+    updateCamTarget(setup);
+    setupCamDirection(setup);
+    updateFollowDistance(setup, 555.0844f, 11.549837f, 76.68663f, 307.05496f, 1.7668397f, 0.92397803f, 0.907415f);
+    updateDropWithSpeed(setup, 12.331472f, 84.090965f, 38.643223f, 93.62935f, 0.97839177f);
+    updateFOVWithSpeed(setup, 0.0f, 0.85670286f, 1.0f, 0.95f);
+    updateHandplant(setup, 348.6411f, 66.33822f, 162.29973f, 2.0036807f, 0.0f, 0.98f, 0.96f, 0.45526078f);
+    updateCamTargetLate(setup, -8.730511f, 64.151985f, 58.114906f, 5.9314246f, 0.9241908f);
+    updateAirCam(setup, 1.8786271f, 2.494721f, 0.34134337f, 0.86729145f);
+    updateHalfPipeCam(setup, 1.5269116f);
+    updateRailCam(setup, 200.33115f, 0.9706982f);
+    updateViewCam(setup, 600.0f, 300.0f, 100.0f, 0.98f);
+    updateSlowSpeedCam(setup, 15.0f, 1.5f, 1.5f);
+    updateLateralShift(setup, 0.29444468f, 0.65218884f);
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", snap__22cMidLeftChaseAlgorithmi);
 #ifdef SKIP_ASM
@@ -561,6 +746,16 @@ cScriptCameraController::cScriptCameraController(int viewIndex, cCamera* camera)
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", _$_23cScriptCameraController);
+#ifdef SKIP_ASM
+cScriptCameraController::~cScriptCameraController()
+{
+    for (int i = 0; i < 2; i++) {
+        ScriptObj[i]->DeInitScriptObject();
+        delete ScriptObj[i];
+    }
+    delete[] ScriptObj;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", addCamera__23cScriptCameraControllerP16cScriptObjCamera);
 #ifdef SKIP_ASM

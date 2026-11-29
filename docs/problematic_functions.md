@@ -15,6 +15,9 @@ Add new entries at the bottom of the table, and put details in a section below i
 | Unit | Symbol | Best | Status | What differs |
 |---|---|---|---|---|
 | camera/race/racealgorithms | `updateRotation__21cLookAtChaseAlgorithmf` | 98.48% | equivalent | Register choice in two 128-bit copies; everything else matches |
+| camera/script/scriptcontroller | `update__19cLazyChaseAlgorithm` | 94.52% | equivalent | t4Vector::ZAxis address set-up (as in verify) and compare scheduling |
+| camera/script/scriptcontroller | `snap__19cLazyChaseAlgorithmi` | 93.34% | equivalent | t4Vector::ZAxis address set-up (as in verify) and register choice |
+| camera/script/scriptcontroller | `update__23cLookBackChaseAlgorithm` | 93.56% | equivalent | Instruction order only |
 | fe/fepopup | `onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi` | 56.30% | equivalent | Same result; retail tests event < 10 and then event < 7 with a movn, ours compiles the cases as separate branches |
 | luno/lunotable | `writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc` | 98.86% | equivalent | s4 and s5 are swapped (#2303) |
 | ai/rideranim | `onUpdateASYNC_AIR_ADJ__10cRiderAnimP14cAnimSequencerP13cAnimSequencef` | 96.90% | equivalent | Only the clamp of the larger air adjust slider to [0, 1] differs: retail builds 0.0f in f0, does `bc1tl` with the `min.s f0, x, 1.0f` in the delay slot and then copies f0 back (keeping 1.0f in f12 for 1 - weight); bracket() keeps the result in the variable's register. Tried: bracket on a fresh local, ternaries with fMin or <?, an if into a zeroed local (94%), a shared `one` local (best) |
@@ -624,3 +627,11 @@ Same calls, stack arguments and stores. The two flags that come from the mode's 
 `movz`/`movn` from a preloaded 1 in retail. Ours are `sltu`/`sltiu`, so the code is 4 instructions shorter and the
 registers differ. Tried: `x != 0` / `!x`, `x ? 1 : 0` / `x ? 0 : 1`, `? true : false`, and bool, int, short and char parameters.
 
+## camera/script/scriptcontroller: lazy and look-back chase cameras (94.52%, 93.34%, 93.56%)
+
+Same calls, constants and stack slots as retail. cLazyChaseAlgorithm's update and snap keep verify's difference:
+retail forms t4Vector::ZAxis's full address in a register, ours folds %lo into the lqc2. A reference or pointer local
+for ZAxis made snap worse. In update, a `nearDistance` local gives retail's early load of 188.07 (92.80% to 94.52%).
+cLookBackChaseAlgorithm::update differs only in instruction order: the prologue save of $f20, the a0/a1 set-up for
+updateLateralShift, the load of the 294.94 extension and the last two restores. Tried: the extension as a local,
+a separate dot-ratio local, a 0.0f local, and keeping the projection in one variable (a bigger frame).

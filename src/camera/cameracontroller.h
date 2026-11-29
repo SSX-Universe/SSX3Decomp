@@ -1,6 +1,8 @@
 #ifndef CAMERA_CAMERACONTROLLER_H
 #define CAMERA_CAMERACONTROLLER_H
 
+#pragma interface
+
 #include "common.h"
 #include "camera/cameratarget.h"
 #include "camera/cameraalgorithms.h"
@@ -26,7 +28,9 @@ public:
     virtual void snap(int);
     virtual void snapCurrent();
 
-    cCameraAlgoList* getAlgorithmList() const { return AlgorithmList; }
+    eCamControllerType getType() { return Type; }
+    eCamBlendType getBlendType() { return BlendType; }
+    cCameraAlgoList* getAlgorithmList() { return AlgorithmList; }
     void setInput(cInput* input) { Input = input; }
     void clearAlgorithms();
 
@@ -57,6 +61,8 @@ class cManualCameraController : public cCameraController {
 public:
     cManualCameraController(cCamera* camera);
     virtual ~cManualCameraController();
+    cManualCameraAlgorithm* getManualAlgo() { return ManualAlgo; }
+    cEditorCameraAlgorithm* getEditorAlgo() { return EditorAlgo; }
     void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
     void setCurrentAlgorithmType(eCamAlgoType type);
     virtual void update();
@@ -76,6 +82,7 @@ public:
     void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
     void addCamera(cScriptObjCamera* scriptCamera);
     void removeCamera(cScriptObjCamera* scriptCamera);
+    virtual ~cScriptCameraController();
     virtual void update();
     bool IsControllerActive() const { return IsActive; }
 
@@ -91,6 +98,7 @@ public:
     // The player's own choice of algorithm for each view (small data).
     static eCamAlgoType persistentPlayerChoiceType[2];
     void switchCamera_HardReset(int viewIndex);
+    eCamAlgoType getLatestAlgoType() { return LatestAlgoType; }
     cRiderCameraTarget* getTarget() { return Target; }
     cRider* getRider();
     void setTarget(cRiderCameraTarget* target);
