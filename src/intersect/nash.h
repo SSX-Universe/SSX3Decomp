@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
+#include "realmem.h"
 
 // The collision octree library. Only the declarations used by decompiled code are here.
 namespace nash {
@@ -30,9 +31,21 @@ struct CellKey {
 // A singly linked list of nodes (PSP layout). Size 0x4.
 class NodeList {
 public:
+    NodeList() : head(0) {}
+
     bool empty() const
     {
         return head == 0;
+    }
+
+    void add(Node* node)
+    {
+        if (head) {
+            head->prev = node;
+        }
+        node->next = head;
+        node->prev = 0;
+        head = node;
     }
 
     void remove(Node* node)
@@ -53,6 +66,9 @@ public:
 // A cell of the octree (PSP layout). Size 0x2C.
 class Cell {
 public:
+    Cell() { MEM_fill(children, 0, sizeof(children)); }
+
+    void addnode(NodeType type, Node* node, const CellKey& key, const CellKey& cellKey);
     void remnode(NodeType type, Node* node, const CellKey& key, const CellKey& cellKey);
 
     bool empty()
