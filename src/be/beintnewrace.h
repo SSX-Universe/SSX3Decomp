@@ -6,6 +6,15 @@
 #include "be/beintplayer.h"
 #include "bx/bxstring.h"
 
+// The points of one peak race's splits (no source name). Size 0x14.
+struct tUnknownPeakSplitPoints {
+    /* 0x00 */ char Unknown00[0x8];
+    /* 0x08 */ unsigned short SplitPoints[6];
+};
+
+// [peak race game event - 6][difficulty]
+extern tUnknownPeakSplitPoints D_00440D18[];
+
 // Back-end interface for setting up a new race. Only the members decompiled so far are declared.
 class cBENewRaceInterface : public cBEInterface {
 public:
