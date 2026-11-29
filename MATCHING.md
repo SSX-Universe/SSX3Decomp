@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,619 | 37.19% |
+| Matching | 5,620 | 37.20% |
 | Partial | 62 | 0.41% |
-| Not started | 9,426 | 62.39% |
+| Not started | 9,425 | 62.39% |
 | **Total** | **15,107** | |
 
-Code matched: 650,664 of 3,330,556 bytes (19.54%).
+Code matched: 650,864 of 3,330,556 bytes (19.54%).
 
 ## Per-file summary
 
@@ -1027,6 +1027,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00351948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003592D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003593D0` | 1 | 0 | 0 | 1 |
@@ -19026,7 +19027,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00351948`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMeshAnimFrame::transform(t4Matrix const &)` | Matching | 98.00% | 200 |
 
 ### `_Unknown/func_00351A10`
 

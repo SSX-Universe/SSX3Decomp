@@ -478,6 +478,21 @@ struct tBoundBox {
 // that four t4Vectors would need.
 struct __attribute__((aligned(16))) t4Matrix {
     t4Matrix() {} // empty, like t4Vector's: arrays of matrices run a constructor loop
+    // VU0 copy, like operator=: retail copies a returned matrix with lqc2/sqc2, not lq/sq.
+    t4Matrix(const t4Matrix& other)
+    {
+        asm volatile("lqc2 $vf1, 0x0(%1)\n"
+                     "lqc2 $vf2, 0x10(%1)\n"
+                     "lqc2 $vf3, 0x20(%1)\n"
+                     "lqc2 $vf4, 0x30(%1)\n"
+                     "sqc2 $vf1, 0x0(%0)\n"
+                     "sqc2 $vf2, 0x10(%0)\n"
+                     "sqc2 $vf3, 0x20(%0)\n"
+                     "sqc2 $vf4, 0x30(%0)"
+                     :
+                     : "r"(this), "r"(&other)
+                     : "memory");
+    }
 
     /* 0x00 */ float Unknown00[4][4];
 
@@ -526,6 +541,46 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "=&r"(temp)
                      : "r"(this), "f"(scale)
                      : "memory");
+    }
+
+    // VU0 matrix product, rows of this times other (t4mat::operator*(const t4mat&) const in the PSP build):
+    // row i of the result is this[i].x * other[0] + this[i].y * other[1] + this[i].z * other[2] +
+    // this[i].w * other[3].
+    t4Matrix operator*(const t4Matrix& other) const
+    {
+        t4Matrix result;
+        asm volatile("lqc2 $vf4, 0x0(%2)\n"
+                     "lqc2 $vf5, 0x10(%2)\n"
+                     "lqc2 $vf6, 0x20(%2)\n"
+                     "lqc2 $vf7, 0x30(%2)\n"
+                     "lqc2 $vf8, 0x0(%1)\n"
+                     "lqc2 $vf9, 0x10(%1)\n"
+                     "lqc2 $vf10, 0x20(%1)\n"
+                     "lqc2 $vf11, 0x30(%1)\n"
+                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+                     "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf9x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf9y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf9z\n"
+                     "vmaddw.xyzw $vf13, $vf7, $vf9w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf10x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf10y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf10z\n"
+                     "vmaddw.xyzw $vf14, $vf7, $vf10w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf11x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf11y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf11z\n"
+                     "vmaddw.xyzw $vf15, $vf7, $vf11w\n"
+                     "sqc2 $vf12, 0x0(%0)\n"
+                     "sqc2 $vf13, 0x10(%0)\n"
+                     "sqc2 $vf14, 0x20(%0)\n"
+                     "sqc2 $vf15, 0x30(%0)"
+                     :
+                     : "r"(&result), "r"(this), "r"(&other)
+                     : "memory");
+        return result;
     }
 
     // The translation row (t4mat::getOffset in the PSP build).
