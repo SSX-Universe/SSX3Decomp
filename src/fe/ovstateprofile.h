@@ -16,6 +16,7 @@ public:
     void displayStatus();
     void displayOn();
     void displayOff();
+    virtual void updateDone(); // cFEMemCard slot 33
 
     /* 0x22C */ bool mIsOn;
     /* 0x230 */ bool mIsHidden;

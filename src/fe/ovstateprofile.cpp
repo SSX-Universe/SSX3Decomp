@@ -9,6 +9,8 @@
 #include "ui/uitext.h"
 #include "stdio.h"
 #include "main/ssxapp.h"
+#include "ui/uistatestack.h"
+#include "main/game.h"
 #include "main/memcard.h"
 
 INCLUDE_ASM("fe/ovstateprofile", __16cOVState_PROFILEP9cUIEngineUc12tOVStateEnum);
@@ -106,6 +108,20 @@ INCLUDE_ASM("fe/ovstateprofile", hideDeleteButton__16cOVState_PROFILEb);
 INCLUDE_ASM("fe/ovstateprofile", hideMainButton__16cOVState_PROFILEbT1);
 
 INCLUDE_ASM("fe/ovstateprofile", updateDone__16cOVState_PROFILE);
+#ifdef SKIP_ASM
+// On the first call, leaves the profile screen.
+void cOVState_PROFILE::updateDone()
+{
+    if (!mIsDone) {
+        if (mParentOV == static_cast<tOVStateEnum>(0x18)) { // quits the game (0x11 in the PSP build)
+            SSXApp->getGame()->exit(false);
+        } else {
+            getEngine()->getStateStack()->popToStateInclusive();
+        }
+    }
+    mIsDone = true;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", onDestroyScreen__16cOVState_PROFILE);
 #ifdef SKIP_ASM
