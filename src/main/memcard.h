@@ -312,6 +312,19 @@ public:
     void UpdateInitDeleteFailed();
     void UpdateInitFormatDone();
 
+    static bool hasManager();
+    bool isManagerLoaded();
+    bool isManagerSaved();
+    static bool isSaveInProgress();
+    // Unnamed (see docs/unnamed_symbols.md): the last device state has an error nobody has acknowledged.
+    bool func_0023D7A8();
+    void WriteFile(const char* name, char* data, int size);
+    void WriteFile(int slot, char* data, int size);
+    // The number of files to list: mMaxFiles, or the card's limit if that is smaller.
+    int GetMaxFiles();
+    void OnHighlightPrevFile();
+    void OnHighlightNextFile();
+
     virtual void SetState(tMCOverlayManagerState state);
     virtual ~cMCOverlayManager();
 
