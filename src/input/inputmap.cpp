@@ -3,6 +3,7 @@
 #include "realmem.h"
 #include "input/inputmap.h"
 #include "input/inputparse.h"
+#include "filesys.h"
 
 INCLUDE_ASM("input/inputmap", init__9cInputMapi);
 #ifdef SKIP_ASM
@@ -19,7 +20,16 @@ void cInputMap::init(int maxMaps)
 
 INCLUDE_ASM("input/inputmap", func_00320D08);
 
-INCLUDE_ASM("input/inputmap", func_00320D50);
+INCLUDE_ASM("input/inputmap", func_00320D50__9cInputMapPCc);
+#ifdef SKIP_ASM
+void cInputMap::func_00320D50(const char* fileName)
+{
+    int size;
+    char* data = FILE_loadsize(fileName, &size, 0x100);
+    loadMapFile(data, size);
+    delete[] data;
+}
+#endif
 
 INCLUDE_ASM("input/inputmap", loadMapFile__9cInputMapPCci);
 #ifdef SKIP_ASM

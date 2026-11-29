@@ -13,6 +13,7 @@ public:
     void init(int maxMaps);
     void loadMapFile(const char* file, int length);
     void purgeMapFile();
+    void func_00320D50(const char* fileName); // loads a map file and passes it to loadMapFile
     void compileMap(int map, const char* code);
     float getValue(cInputPad* pad, int state);
 
