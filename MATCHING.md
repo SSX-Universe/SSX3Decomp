@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,117 | 27.25% |
+| Matching | 4,127 | 27.32% |
 | Partial | 82 | 0.54% |
-| Not started | 10,908 | 72.20% |
+| Not started | 10,898 | 72.14% |
 | **Total** | **15,107** | |
 
-Code matched: 448,400 of 3,330,556 bytes (13.46%).
+Code matched: 448,800 of 3,330,556 bytes (13.48%).
 
 ## Per-file summary
 
@@ -276,6 +276,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/RemoveFromHead` | 1 | 0 | 0 | 1 |
 | `_Unknown/Reset` | 1 | 0 | 0 | 1 |
 | `_Unknown/RpcAlloc` | 1 | 0 | 0 | 1 |
+| `_Unknown/alloc` | 1 | 0 | 0 | 1 |
+| `_Unknown/alloc_00320330` | 1 | 0 | 0 | 1 |
 | `_Unknown/bxLogPrint` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAIFwdDiffCache_Init` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAIFwdDiffCache_ctor` | 1 | 0 | 0 | 1 |
@@ -537,8 +539,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cVisualEffect_deferredRender` | 1 | 0 | 0 | 1 |
 | `_Unknown/clear` | 1 | 0 | 0 | 1 |
 | `_Unknown/clone` | 1 | 0 | 0 | 1 |
+| `_Unknown/free` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_00320498` | 1 | 0 | 0 | 1 |
+| `_Unknown/free_003204A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_003204B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/free_003204D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/free_003204E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/free_00320500` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113A98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113CB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113CE0` | 1 | 0 | 0 | 1 |
@@ -717,6 +724,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00319D10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031A260` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003200E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003200E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00320158` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00320190` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320518` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320520` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320528` | 1 | 0 | 0 | 1 |
@@ -1461,7 +1471,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/alloc`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TMemContainer<TMemBlock<8>, 256>::alloc(unsigned int)` | Matching | 0.00% | 56 |
 
 ### `_Unknown/alloc_003202F8`
 
@@ -1469,7 +1483,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/alloc_00320330`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TMemContainer<TMemBlock<32>, 768>::alloc(unsigned int)` | Matching | 0.00% | 56 |
 
 ### `_Unknown/alloc_00320368`
 
@@ -4533,7 +4551,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/free`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TMemContainer<TMemBlock<8>, 256>::free(void *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/free_00320498`
 
@@ -4545,7 +4567,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/free_003204A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TMemContainer<TMemBlock<32>, 768>::free(void *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/free_003204B8`
 
@@ -4557,15 +4583,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/free_003204D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TMemContainer<TMemBlock<128>, 1200>::free(void *)` | Matching | 0.00% | 24 |
 
 ### `_Unknown/free_003204E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TMemContainer<TMemBlock<256>, 512>::free(void *)` | Matching | 0.00% | 24 |
 
 ### `_Unknown/free_00320500`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TMemContainer<TMemBlock<512>, 256>::free(void *)` | Matching | 0.00% | 24 |
 
 ### `_Unknown/func_00100218`
 
@@ -17329,7 +17367,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003200E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TMemContainer<TMemBlock<8>, 256>::TMemContainer(void)` | Matching | 0.00% | 56 |
 
 ### `_Unknown/func_00320120`
 
@@ -17337,11 +17379,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00320158`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TMemContainer<TMemBlock<32>, 768>::TMemContainer(void)` | Matching | 0.00% | 56 |
 
 ### `_Unknown/func_00320190`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TMemContainer<TMemBlock<64>, 3200>::TMemContainer(void)` | Matching | 0.00% | 72 |
 
 ### `_Unknown/func_003201D8`
 
