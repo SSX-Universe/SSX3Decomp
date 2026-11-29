@@ -5,6 +5,15 @@
 #include "be/beintplayer.h"
 
 // Back-end interface for the characters' static data. Only the members decompiled so far are declared.
+// Name strings for fields 10 to 29 (unnamed; see docs/unnamed_symbols.md).
+extern char D_0043FA88[20][8];
+
+// One character's name record (no source name). Size 0x88.
+struct tUnknownCharacterNames {
+    char Name[0x88];
+};
+extern tUnknownCharacterNames D_00530990[];
+
 class cBECharacterInterface : public cBEInterface {
 public:
     float getScale(int rider) const;

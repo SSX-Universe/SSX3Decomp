@@ -46,6 +46,15 @@ const char* cBECharacterInterface::getShortName(int rider)
 #endif
 
 INCLUDE_ASM("be/beintcharacter", func_0014EEC8__21cBECharacterInterfaceii);
+#ifdef SKIP_ASM
+const char* cBECharacterInterface::func_0014EEC8(int character, int field)
+{
+    if (field >= 10 && field < 30) {
+        return D_0043FA88[field - 10];
+    }
+    return D_00530990[character].Name;
+}
+#endif
 
 INCLUDE_ASM("be/beintcharacter", func_0014EF00);
 
