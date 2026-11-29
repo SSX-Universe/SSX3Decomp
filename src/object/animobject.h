@@ -37,6 +37,7 @@ public:
     cAnimObjectNode(const int id, cBxReplayFrame* data);
     virtual ~cAnimObjectNode();
     virtual void* getNodeState();
+    virtual int getAnimDir() const;
     // 0 once the animation is complete. A virtual in retail (slot 53); the slots before it aren't declared yet.
     float getAnimSpeed();
     virtual void expire(const bool runScript);
