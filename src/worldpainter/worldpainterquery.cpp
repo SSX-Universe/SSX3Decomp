@@ -132,6 +132,30 @@ tWPInGameData_Surface::tWPInGameData_Surface()
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", __22tWPInGameData_Lighting);
+#ifdef SKIP_ASM
+tWPInGameData_Lighting::tWPInGameData_Lighting()
+{
+    m_wpTravelDistance = -99999.0f;
+    {
+        tWPNameField name = D_004A53D0;
+        m_LightIrradianceName = m_lastLightIrradianceName = name;
+    }
+    {
+        tWPNameField name = D_004A53D0;
+        m_ShadowIrradianceName = m_lastShadowIrradianceName = name;
+    }
+    {
+        tWPNameField name = D_004A53D0;
+        m_TunnelIrradianceName = m_lastTunnelIrradianceName = name;
+    }
+    {
+        tWPNameField name = D_004A53D0;
+        m_ObjectIrradianceName = m_lastObjectIrradianceName = name;
+    }
+    m_AmbientLightIntensityOffset = m_lastAmbientLightIntensityOffset = 1.0f;
+    m_RimLightIntensityOffset = m_lastRimLightIntensityOffset = 0.75f;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", __21tWPInGameData_Weather);
 #ifdef SKIP_ASM
@@ -170,33 +194,295 @@ tWPInGameData_Danger::tWPInGameData_Danger()
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCC00);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__26tWPInGameData_MusicTriggerPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_MusicTrigger::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_MusicTrigger* other = static_cast<const tWPData_MusicTrigger*>(data);
+    m_Type = t * other->m_Type + inverse * m_Type;
+    m_lastType = other->m_Type;
+    m_Value = t * other->m_Value + inverse * m_Value;
+    m_lastValue = other->m_Value;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCCC8);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__17tWPInGameData_MixPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_Mix::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_Mix* other = static_cast<const tWPData_Mix*>(data);
+    m_MixPreset = t * other->m_MixPreset + inverse * m_MixPreset;
+    m_lastMixPreset = other->m_MixPreset;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCD68);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__22tWPInGameData_AmbiencePC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_Ambience::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_Ambience* other = static_cast<const tWPData_Ambience*>(data);
+    m_BankID = t * other->m_BankID + inverse * m_BankID;
+    m_lastBankID = other->m_BankID;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCE08);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__20tWPInGameData_SpeechPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_Speech::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_Speech* other = static_cast<const tWPData_Speech*>(data);
+    m_SpeechID = t * other->m_SpeechID + inverse * m_SpeechID;
+    m_lastSpeechID = other->m_SpeechID;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCEA8);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__20tWPInGameData_CameraPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_Camera::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_Camera* other = static_cast<const tWPData_Camera*>(data);
+    m_DrawDistance = t * other->m_DrawDistance + inverse * m_DrawDistance;
+    m_lastDrawDistance = other->m_DrawDistance;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCF38);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__17tWPInGameData_FogPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_Fog::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_Fog* other = static_cast<const tWPData_Fog*>(data);
+    m_FogDensity = t * other->m_FogDensity + inverse * m_FogDensity;
+    m_lastFogDensity = other->m_FogDensity;
+    m_FogNear = t * other->m_FogNear + inverse * m_FogNear;
+    m_lastFogNear = other->m_FogNear;
+    m_FogFar = t * other->m_FogFar + inverse * m_FogFar;
+    m_lastFogFar = other->m_FogFar;
+    m_FogColourR = t * other->m_FogColourR + inverse * m_FogColourR;
+    m_lastFogColourR = other->m_FogColourR;
+    m_FogColourG = t * other->m_FogColourG + inverse * m_FogColourG;
+    m_lastFogColourG = other->m_FogColourG;
+    m_FogColourB = t * other->m_FogColourB + inverse * m_FogColourB;
+    m_lastFogColourB = other->m_FogColourB;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD068);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__23tWPInGameData_LightGlowPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_LightGlow::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_LightGlow* other = static_cast<const tWPData_LightGlow*>(data);
+    m_LightGlowCutoff = t * other->m_LightGlowCutoff + inverse * m_LightGlowCutoff;
+    m_lastLightGlowCutoff = other->m_LightGlowCutoff;
+    m_LightGlowCutoffScale = t * other->m_LightGlowCutoffScale + inverse * m_LightGlowCutoffScale;
+    m_lastLightGlowCutoffScale = other->m_LightGlowCutoffScale;
+    m_LightGlowCopyIntensity = t * other->m_LightGlowCopyIntensity + inverse * m_LightGlowCopyIntensity;
+    m_lastLightGlowCopyIntensity = other->m_LightGlowCopyIntensity;
+    m_LightGlowSourceIntensity = t * other->m_LightGlowSourceIntensity + inverse * m_LightGlowSourceIntensity;
+    m_lastLightGlowSourceIntensity = other->m_LightGlowSourceIntensity;
+    m_LightGlowFrameIntensity = t * other->m_LightGlowFrameIntensity + inverse * m_LightGlowFrameIntensity;
+    m_lastLightGlowFrameIntensity = other->m_LightGlowFrameIntensity;
+    m_LightGlowBlend2 = t * other->m_LightGlowBlend2 + inverse * m_LightGlowBlend2;
+    m_lastLightGlowBlend2 = other->m_LightGlowBlend2;
+    m_LightGlowBlend3 = t * other->m_LightGlowBlend3 + inverse * m_LightGlowBlend3;
+    m_lastLightGlowBlend3 = other->m_LightGlowBlend3;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD1B8);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__24tWPInGameData_ScreenTintPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_ScreenTint::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_ScreenTint* other = static_cast<const tWPData_ScreenTint*>(data);
+    m_ScreenTintScaleR = t * other->m_ScreenTintScaleR + inverse * m_ScreenTintScaleR;
+    m_lastScreenTintScaleR = other->m_ScreenTintScaleR;
+    m_ScreenTintScaleG = t * other->m_ScreenTintScaleG + inverse * m_ScreenTintScaleG;
+    m_lastScreenTintScaleG = other->m_ScreenTintScaleG;
+    m_ScreenTintScaleB = t * other->m_ScreenTintScaleB + inverse * m_ScreenTintScaleB;
+    m_lastScreenTintScaleB = other->m_ScreenTintScaleB;
+    m_ScreenTintOffsetR = t * other->m_ScreenTintOffsetR + inverse * m_ScreenTintOffsetR;
+    m_lastScreenTintOffsetR = other->m_ScreenTintOffsetR;
+    m_ScreenTintOffsetG = t * other->m_ScreenTintOffsetG + inverse * m_ScreenTintOffsetG;
+    m_lastScreenTintOffsetG = other->m_ScreenTintOffsetG;
+    m_ScreenTintOffsetB = t * other->m_ScreenTintOffsetB + inverse * m_ScreenTintOffsetB;
+    m_lastScreenTintOffsetB = other->m_ScreenTintOffsetB;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD2E8);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__20tWPInGameData_SkyBoxPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_SkyBox::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_SkyBox* other = static_cast<const tWPData_SkyBox*>(data);
+    m_SkyBoxRotation = t * other->m_SkyBoxRotation + inverse * m_SkyBoxRotation;
+    m_lastSkyBoxRotation = other->m_SkyBoxRotation;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD378);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__17tWPInGameData_SunPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_Sun::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_Sun* other = static_cast<const tWPData_Sun*>(data);
+    m_SunPitchOffset = t * other->m_SunPitchOffset + inverse * m_SunPitchOffset;
+    m_lastSunPitchOffset = other->m_SunPitchOffset;
+    m_SunYawOffset = t * other->m_SunYawOffset + inverse * m_SunYawOffset;
+    m_lastSunYawOffset = other->m_SunYawOffset;
+    m_SunColorR = t * other->m_SunColorR + inverse * m_SunColorR;
+    m_lastSunColorR = other->m_SunColorR;
+    m_SunColorG = t * other->m_SunColorG + inverse * m_SunColorG;
+    m_lastSunColorG = other->m_SunColorG;
+    m_SunColorB = t * other->m_SunColorB + inverse * m_SunColorB;
+    m_lastSunColorB = other->m_SunColorB;
+    m_SunIntensity = t * other->m_SunIntensity + inverse * m_SunIntensity;
+    m_lastSunIntensity = other->m_SunIntensity;
+    m_SunType = t * other->m_SunType + inverse * m_SunType;
+    m_lastSunType = other->m_SunType;
+    m_LensIntensity = t * other->m_LensIntensity + inverse * m_LensIntensity;
+    m_lastLensIntensity = other->m_LensIntensity;
+    m_SunRadius = t * other->m_SunRadius + inverse * m_SunRadius;
+    m_lastSunRadius = other->m_SunRadius;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD518);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__21tWPInGameData_SurfacePC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_Surface::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_Surface* other = static_cast<const tWPData_Surface*>(data);
+    m_SnowSparkleDensity = t * other->m_SnowSparkleDensity + inverse * m_SnowSparkleDensity;
+    m_lastSnowSparkleDensity = other->m_SnowSparkleDensity;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD5A8);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__22tWPInGameData_LightingPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_Lighting::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_Lighting* other = static_cast<const tWPData_Lighting*>(data);
+    m_LightIrradianceName = other->m_LightIrradianceName;
+    m_ShadowIrradianceName = other->m_ShadowIrradianceName;
+    m_TunnelIrradianceName = other->m_TunnelIrradianceName;
+    m_ObjectIrradianceName = other->m_ObjectIrradianceName;
+    m_AmbientLightIntensityOffset = t * other->m_AmbientLightIntensityOffset + inverse * m_AmbientLightIntensityOffset;
+    m_lastAmbientLightIntensityOffset = other->m_AmbientLightIntensityOffset;
+    m_RimLightIntensityOffset = t * other->m_RimLightIntensityOffset + inverse * m_RimLightIntensityOffset;
+    m_lastRimLightIntensityOffset = other->m_RimLightIntensityOffset;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD698);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__21tWPInGameData_WeatherPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_Weather::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_Weather* other = static_cast<const tWPData_Weather*>(data);
+    m_SnowIntensity = t * other->m_SnowIntensity + inverse * m_SnowIntensity;
+    m_lastSnowIntensity = other->m_SnowIntensity;
+    m_FlakeSize = t * other->m_FlakeSize + inverse * m_FlakeSize;
+    m_lastFlakeSize = other->m_FlakeSize;
+    m_WindIntensity = t * other->m_WindIntensity + inverse * m_WindIntensity;
+    m_lastWindIntensity = other->m_WindIntensity;
+    m_WindRotation = t * other->m_WindRotation + inverse * m_WindRotation;
+    m_lastWindRotation = other->m_WindRotation;
+    m_PlayerWindIntensity = t * other->m_PlayerWindIntensity + inverse * m_PlayerWindIntensity;
+    m_lastPlayerWindIntensity = other->m_PlayerWindIntensity;
+    m_Temperature = t * other->m_Temperature + inverse * m_Temperature;
+    m_lastTemperature = other->m_Temperature;
+    m_SnowFlurries = t * other->m_SnowFlurries + inverse * m_SnowFlurries;
+    m_lastSnowFlurries = other->m_SnowFlurries;
+    m_SnowGravityMultiplier = t * other->m_SnowGravityMultiplier + inverse * m_SnowGravityMultiplier;
+    m_lastSnowGravityMultiplier = other->m_SnowGravityMultiplier;
+    m_SnowFluffItensity = t * other->m_SnowFluffItensity + inverse * m_SnowFluffItensity;
+    m_lastSnowFluffItensity = other->m_SnowFluffItensity;
+    m_SnowFluffWindIntensity = t * other->m_SnowFluffWindIntensity + inverse * m_SnowFluffWindIntensity;
+    m_lastSnowFluffWindIntensity = other->m_SnowFluffWindIntensity;
+    m_LightningChance = t * other->m_LightningChance + inverse * m_LightningChance;
+    m_lastLightningChance = other->m_LightningChance;
+    m_SnowFlakeColourA = t * other->m_SnowFlakeColourA + inverse * m_SnowFlakeColourA;
+    m_lastSnowFlakeColourA = other->m_SnowFlakeColourA;
+    m_SnowFlakeColourR = t * other->m_SnowFlakeColourR + inverse * m_SnowFlakeColourR;
+    m_lastSnowFlakeColourR = other->m_SnowFlakeColourR;
+    m_SnowFlakeColourG = t * other->m_SnowFlakeColourG + inverse * m_SnowFlakeColourG;
+    m_lastSnowFlakeColourG = other->m_SnowFlakeColourG;
+    m_SnowFlakeColourB = t * other->m_SnowFlakeColourB + inverse * m_SnowFlakeColourB;
+    m_lastSnowFlakeColourB = other->m_SnowFlakeColourB;
+    m_SnowFluffColourA = t * other->m_SnowFluffColourA + inverse * m_SnowFluffColourA;
+    m_lastSnowFluffColourA = other->m_SnowFluffColourA;
+    m_SnowFluffColourR = t * other->m_SnowFluffColourR + inverse * m_SnowFluffColourR;
+    m_lastSnowFluffColourR = other->m_SnowFluffColourR;
+    m_SnowFluffColourG = t * other->m_SnowFluffColourG + inverse * m_SnowFluffColourG;
+    m_lastSnowFluffColourG = other->m_SnowFluffColourG;
+    m_SnowFluffColourB = t * other->m_SnowFluffColourB + inverse * m_SnowFluffColourB;
+    m_lastSnowFluffColourB = other->m_SnowFluffColourB;
+    debugBlend();
+}
+#endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD968);
+INCLUDE_ASM("worldpainter/worldpainterquery", blend__20tWPInGameData_DangerPC7tWPDataf);
+#ifdef SKIP_ASM
+void tWPInGameData_Danger::blend(const tWPData* data, float t)
+{
+    debugBlend();
+    t *= t;
+    float inverse = 1.0f - t;
+    const tWPData_Danger* other = static_cast<const tWPData_Danger*>(data);
+    m_Level = t * other->m_Level + inverse * m_Level;
+    m_lastLevel = other->m_Level;
+    m_PointRate = t * other->m_PointRate + inverse * m_PointRate;
+    m_lastPointRate = other->m_PointRate;
+    debugBlend();
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__26tWPInGameData_MusicTrigger);
 #ifdef SKIP_ASM

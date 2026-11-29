@@ -128,6 +128,7 @@ public:
     tWPInGameData_MusicTrigger();
     virtual const int& Type();
     virtual const int& Value();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -144,6 +145,7 @@ class tWPInGameData_Mix : public tWPInGameData {
 public:
     tWPInGameData_Mix();
     virtual const int& MixPreset();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -158,6 +160,7 @@ class tWPInGameData_Ambience : public tWPInGameData {
 public:
     tWPInGameData_Ambience();
     virtual const int& BankID();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -172,6 +175,7 @@ class tWPInGameData_Speech : public tWPInGameData {
 public:
     tWPInGameData_Speech();
     virtual const int& SpeechID();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -186,6 +190,7 @@ class tWPInGameData_Camera : public tWPInGameData {
 public:
     tWPInGameData_Camera();
     virtual const float& DrawDistance();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -205,6 +210,7 @@ public:
     virtual const float& FogColourR();
     virtual const float& FogColourG();
     virtual const float& FogColourB();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -235,6 +241,7 @@ public:
     virtual const float& LightGlowFrameIntensity();
     virtual const float& LightGlowBlend2();
     virtual const float& LightGlowBlend3();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -266,6 +273,7 @@ public:
     virtual const float& ScreenTintOffsetR();
     virtual const float& ScreenTintOffsetG();
     virtual const float& ScreenTintOffsetB();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -290,6 +298,7 @@ class tWPInGameData_SkyBox : public tWPInGameData {
 public:
     tWPInGameData_SkyBox();
     virtual const float& SkyBoxRotation();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -312,6 +321,7 @@ public:
     virtual const int& SunType();
     virtual const float& LensIntensity();
     virtual const float& SunRadius();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -342,6 +352,7 @@ class tWPInGameData_Surface : public tWPInGameData {
 public:
     tWPInGameData_Surface();
     virtual const float& SnowSparkleDensity();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -361,6 +372,7 @@ public:
     virtual const tWPNameField& ObjectIrradianceName();
     virtual const float& AmbientLightIntensityOffset();
     virtual const float& RimLightIntensityOffset();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -403,6 +415,7 @@ public:
     virtual const float& SnowFluffColourR();
     virtual const float& SnowFluffColourG();
     virtual const float& SnowFluffColourB();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();
@@ -454,6 +467,7 @@ public:
     tWPInGameData_Danger();
     virtual const int& Level();
     virtual const float& PointRate();
+    virtual void blend(const tWPData* data, float t);
     void debugBlend();
     bool isEqual(const tWPData* data);
     void setDefaults();

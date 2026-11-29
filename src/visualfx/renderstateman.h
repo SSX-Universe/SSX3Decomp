@@ -20,13 +20,22 @@ struct tWPNameField {
             int m_resolvedTag;
         } m_resolved;
     };
+
+    // Starts empty: the lighting data constructor clears each name before filling it in.
+    tWPNameField()
+    {
+        m_resolved.m_resolvedTag = 0;
+        m_resolved.m_nameId = 0;
+    }
 };
 
 bool operator!=(const tWPNameField& a, const tWPNameField& b);
 
+struct tWPData;
+
 // The world painter's in-game values. The getters are virtual on the PS2, in the PSP build's declaration order
 // (slot 1 is Type; SnowFlakeColourR is slot 55 and SnowFlakeColourB slot 57). The vtable pointer is at 0x4.
-// Declared up to slot 65 (readFromReplayFrame).
+// Declared up to slot 69 (setDefaults).
 class tWPInGameData {
 public:
     virtual const int& Type();
@@ -94,6 +103,11 @@ public:
     virtual const int& PointRate();
     virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    // blend() calls debugBlend() (slot 67) before and after it moves the values towards data by t squared.
+    virtual void blend(const tWPData* data, float t);
+    virtual void debugBlend();
+    virtual bool isEqual(const tWPData* data);
+    virtual void setDefaults();
 
     // Unnamed (see docs/unnamed_symbols.md): move a value towards a target by a blend factor.
     void func_002C0AA0(int& value, const int& target, float blend);
