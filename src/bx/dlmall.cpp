@@ -88,7 +88,6 @@ INCLUDE_ASM("bx/dlmall", dlfree__14cDynamicMemManPv);
 #ifdef SKIP_ASM
 // dlmalloc 2.7's free: a small chunk goes to its fast bin; otherwise the chunk is merged with its free
 // neighbours, and a large result consolidates the fast bins and trims the top of the heap.
-// 95.15% (same behaviour): see docs/problematic_functions.md.
 void cDynamicMemMan::dlfree(void* ptr)
 {
     malloc_state* av = static_cast<malloc_state*>(MallocState);
@@ -104,15 +103,14 @@ void cDynamicMemMan::dlfree(void* ptr)
 
     if (ptr != 0) {
         size = static_cast<unsigned int*>(ptr)[-1] & ~SIZE_BITS;
+        p = reinterpret_cast<malloc_chunk*>(static_cast<char*>(ptr) - 2 * sizeof(unsigned int));
         if (size <= av->max_fast) {
             av->max_fast |= FASTCHUNKS_BIT | 0x1; // 0x1: dlmalloc's ANYCHUNKS_BIT
-            p = reinterpret_cast<malloc_chunk*>(static_cast<char*>(ptr) - 2 * sizeof(unsigned int));
             fb = &av->fastbins[(size >> 3) - 2];
-            p->fd = *fb;
+            *static_cast<malloc_chunk**>(ptr) = *fb;
             *fb = p;
         } else if (!(static_cast<unsigned int*>(ptr)[-1] & IS_MMAPPED)) {
             av->max_fast |= 0x1;
-            p = reinterpret_cast<malloc_chunk*>(static_cast<char*>(ptr) - 2 * sizeof(unsigned int));
             nextChunk = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) + size);
             nextSize = nextChunk->size & ~SIZE_BITS;
             if (!(p->size & PREV_INUSE)) {
