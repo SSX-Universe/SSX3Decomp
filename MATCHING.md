@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,089 | 33.69% |
+| Matching | 5,108 | 33.81% |
 | Partial | 59 | 0.39% |
-| Not started | 9,959 | 65.92% |
+| Not started | 9,940 | 65.80% |
 | **Total** | **15,107** | |
 
-Code matched: 611,520 of 3,330,556 bytes (18.36%).
+Code matched: 613,888 of 3,330,556 bytes (18.43%).
 
 ## Per-file summary
 
@@ -36,8 +36,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
 | `be/beintreward` | 59 | 1 | 4 | 64 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
+| `fe/fepopup` | 55 | 0 | 27 | 82 |
 | `sound/musicsys` | 55 | 0 | 30 | 85 |
-| `fe/fepopup` | 54 | 0 | 28 | 82 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
 | `ai/computer` | 52 | 0 | 23 | 75 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
@@ -89,6 +89,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
 | `object/flagnode` | 18 | 0 | 9 | 27 |
+| `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `fe/debugfe` | 16 | 1 | 36 | 53 |
 | `luno/lunotable` | 17 | 0 | 10 | 27 |
 | `online/sharedloginman` | 17 | 0 | 28 | 45 |
@@ -26565,7 +26566,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-54 matching, 0 partial, 28 not started (82 total)
+55 matching, 0 partial, 27 not started (82 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26580,6 +26581,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::centerPopup` | Matching | 100.00% | 656 |
 | `cScreenPopup::FillTextEntryBox` | Matching | 100.00% | 416 |
 | `cUIStateBuyPopup::cUIStateBuyPopup(cUIEngine *, cUIState *, char)` | Matching | 100.00% | 136 |
+| `cScreenPopup::onGainTransition(bool)` | Matching | 99.97% | 416 |
 | `cScreenPopup::getMessageLineWrapSize(cUIText *, unsigned short const *, t3Vector &)` | Matching | 99.89% | 408 |
 | `cScreenPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.84% | 496 |
 | `cScreenPopup::SetTextObjectsAlpha(float)` | Matching | 99.80% | 784 |
@@ -30614,7 +30616,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/attachedemitterfx`
 
-0 matching, 0 partial, 19 not started (19 total)
+18 matching, 0 partial, 1 not started (19 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAttachedDynamicEmitter::cAttachedDynamicEmitter(void)` | Matching | 100.00% | 64 |
+| `cAttachedDynamicEmitter::~cAttachedDynamicEmitter(void)` | Matching | 100.00% | 40 |
+| `cAttachedEmitterFX::cAttachedEmitterFX(cRider *)` | Matching | 100.00% | 64 |
+| `cAttachedEmitterFX::cAttachedEmitterFX(cFERider *)` | Matching | 100.00% | 72 |
+| `cAttachedEmitterFX::func_002F1A00` | Matching | 100.00% | 8 |
+| `cAttachedEmitterFX::func_002F2268(int)` | Matching | 100.00% | 24 |
+| `cAttachedEmitterFX::func_002F22B0(int)` | Matching | 100.00% | 24 |
+| `cAttachedEmitterFX::func_002F22C8` | Matching | 98.69% | 704 |
+| `cAttachedEmitterFX::func_002F2130(int, int)` | Matching | 98.09% | 232 |
+| `cAttachedEmitterFX::~cAttachedEmitterFX(void)` | Matching | 97.68% | 176 |
+| `cAttachedEmitterFX::func_002F2088` | Matching | 97.62% | 168 |
+| `cAttachedEmitterFX::func_002F18D8` | Matching | 96.04% | 104 |
+| `cAttachedEmitterFX::func_002F2218(int)` | Matching | 95.00% | 80 |
+| `func_002F1810()` | Matching | 93.62% | 64 |
+| `func_002F17D0()` | Matching | 93.06% | 64 |
+| `cAttachedEmitterFX::func_002F2280(int)` | Matching | 83.33% | 24 |
+| `cAttachedEmitterFX::func_002F2298(int)` | Matching | 83.33% | 24 |
+| `cAttachedEmitterFX::func_002F19F0(cAnimModel *)` | Matching | 75.00% | 16 |
 
 ### `visualfx/avalanche`
 
