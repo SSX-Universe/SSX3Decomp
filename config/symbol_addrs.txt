@@ -1067,6 +1067,7 @@ _$_17cDebugLobbyScreen = 0x0017D3B0; //type:func
 func_0017E558__17cDebugLobbyScreen = 0x0017E558; //type:func
 func_0017E228__17cDebugLobbyScreeni = 0x0017E228; //type:func
 func_0017E1C0__17cDebugLobbyScreenPCc = 0x0017E1C0; //type:func
+func_0017E290__17cDebugLobbyScreeni = 0x0017E290; //type:func
 update__10cHeartBeat = 0x0017F2D0; //type:func
 draw__10cHeartBeati = 0x0017F500; //type:func
 __8cDebugFE = 0x0017F7B8; //type:func

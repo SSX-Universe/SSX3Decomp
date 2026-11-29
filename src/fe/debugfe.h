@@ -93,6 +93,14 @@ public:
 
     // What CreatePersonaMenu runs when its item is chosen (name from the mangled template argument).
     struct OnCreatePersona {
+    void func_0017E290(int id); // like func_0017E228 and func_0017E1C0, for the chosen persona
+
+    struct OnCreatePersona;
+    struct OnDeletePersona;
+
+    // What PersonaMenu runs when a persona is chosen, created or deleted (names from the mangled template
+    // arguments). The last two are declared where their menus are.
+    struct OnSelectPersona {
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
 
@@ -116,6 +124,12 @@ public:
 
     /* 0x134 */ char Unknown134[0x34];
     /* 0x168 */ cTextMenuItem NameItem;
+// The personas menu (name from the mangled symbols). Only the select callback is declared.
+template <class TSelect, class TCreate, class TDelete>
+class PersonaMenu : public cMenu {
+
+    /* 0x130 */ char Unknown130[0x3B0];
+    /* 0x4E0 */ TSelect SelectCallback;
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
