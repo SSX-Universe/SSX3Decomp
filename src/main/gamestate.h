@@ -41,6 +41,7 @@ public:
 class cGFTrackStartState : public cGameState {
 public:
     virtual ~cGFTrackStartState();
+    virtual void loseFocus();
     virtual bool isPreloadComplete();
 
     virtual void update();
