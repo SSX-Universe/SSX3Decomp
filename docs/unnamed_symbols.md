@@ -227,7 +227,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - render/particle: `D_0044B420` (int[4] = {7, 5, 9, 0}) is the sDrawState blend mode for each emitter BlendMode; the three particle render functions index it.
 
 - `func_002A4168__9cSSXAudio`, `func_002A41D8__9cSSXAudio` (sound/ssxAudio): tests used by cSSXAudio::PartialRestart; either one passing lets it replay the restart sound.
-- ai/rider: `func_00392D18(void* lights)` is called by `cRider::updateSplit11` on the handler's cPlayerLights (0xD30, or null); probably `cPlayerLights::Clear` (the PSP's updateSplit11 doesn't call it).
 - `D_00440F68` (fe/festatecharselect): char[10] {4,0,8,5,9,6,7,3,2,1}, the character ID at each place in the character select names menu (cFEStateCharSelect::onWidgetCreate).
 - `func_001D4F90__19cFEStateRewardsRoomiP8cUIThing` (fe/festaterewards): called by onWidgetCreate for the "txtmdl_0".."txtmdl_5" widgets with a reward type; reads the user's owned-reward count for that type from the reward interface and writes it as text.
 - fe/festateoptions: `func_0018D108__25cFEStateOptionsControlleriff` (cFEStateOptionsController member, called per player as (0 or 1, 0.0f, 0.0f)) and `func_0018CDC0__25cFEStateOptionsController`, the last calls of its onCreateScreen.
