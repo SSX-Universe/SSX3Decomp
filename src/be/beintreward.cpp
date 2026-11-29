@@ -6,6 +6,11 @@
 #include "be/be.h"
 #include "be/beintscore.h"
 
+#ifdef SKIP_ASM
+// The reward table (see docs/unnamed_symbols.md).
+extern cBERewardDB D_004C3E98;
+#endif
+
 INCLUDE_ASM("be/beintreward", getThis__18cBERewardInterface);
 #ifdef SKIP_ASM
 // 93.00%: retail stores instance after the constructor's two stores, this before. See docs/problematic_functions.md.
@@ -18,9 +23,21 @@ cBERewardInterface* cBERewardInterface::getThis()
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00156A10);
+INCLUDE_ASM("be/beintreward", loadRewards__18cBERewardInterface);
+#ifdef SKIP_ASM
+void cBERewardInterface::loadRewards()
+{
+    D_004C3E98.init(true);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156A38);
+INCLUDE_ASM("be/beintreward", isRewardsLoaded__C18cBERewardInterface);
+#ifdef SKIP_ASM
+bool cBERewardInterface::isRewardsLoaded() const
+{
+    return D_004C3E98.mRewardFileIndex == -1 && D_004C3E98.mpRewardsFile != 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", isBetterMedal__C18cBERewardInterface10eBEMedalIDT1);
 #ifdef SKIP_ASM
@@ -37,27 +54,93 @@ bool cBERewardInterface::isBetterMedal(eBEMedalID medal, eBEMedalID other) const
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00156A90);
+INCLUDE_ASM("be/beintreward", getTrophy__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+const tTrophyInfo* cBERewardInterface::getTrophy(int peak, int trophy) const
+{
+    return &getDB()->mpTrophies[trophy * 3 + peak];
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156AE0);
+INCLUDE_ASM("be/beintreward", getMedal__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+const tMedalInfo* cBERewardInterface::getMedal(int trophy, int medal) const
+{
+    return &getDB()->mpMedals[trophy * 4 + medal];
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156B28);
+INCLUDE_ASM("be/beintreward", getPeakPass__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+const tPeakPassInfo* cBERewardInterface::getPeakPass(int peak, int pass) const
+{
+    return &getDB()->mpPeakPasses[pass * 3 + peak];
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156B70);
+INCLUDE_ASM("be/beintreward", getTrophies__C18cBERewardInterface);
+#ifdef SKIP_ASM
+const tTrophyInfo* cBERewardInterface::getTrophies() const
+{
+    return getDB()->mpTrophies;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156B90);
+INCLUDE_ASM("be/beintreward", getMedals__C18cBERewardInterface);
+#ifdef SKIP_ASM
+const tMedalInfo* cBERewardInterface::getMedals() const
+{
+    return getDB()->mpMedals;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156BB0);
+INCLUDE_ASM("be/beintreward", getPeakPasses__C18cBERewardInterface);
+#ifdef SKIP_ASM
+const tPeakPassInfo* cBERewardInterface::getPeakPasses() const
+{
+    return getDB()->mpPeakPasses;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156BD0);
+INCLUDE_ASM("be/beintreward", getPosters__C18cBERewardInterface);
+#ifdef SKIP_ASM
+const tPosterInfo* cBERewardInterface::getPosters() const
+{
+    return getDB()->mpPosters;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156BF0);
+INCLUDE_ASM("be/beintreward", getTradingCards__C18cBERewardInterface);
+#ifdef SKIP_ASM
+const tTradingCardInfo* cBERewardInterface::getTradingCards() const
+{
+    return getDB()->mpTradingCards;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156C10);
+INCLUDE_ASM("be/beintreward", getConceptArts__C18cBERewardInterface);
+#ifdef SKIP_ASM
+const tConceptArtInfo* cBERewardInterface::getConceptArts() const
+{
+    return getDB()->mpConceptArts;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156C30);
+INCLUDE_ASM("be/beintreward", getToys__C18cBERewardInterface);
+#ifdef SKIP_ASM
+const tToyInfo* cBERewardInterface::getToys() const
+{
+    return getDB()->mpToys;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00156C50);
+INCLUDE_ASM("be/beintreward", getVideos__C18cBERewardInterface);
+#ifdef SKIP_ASM
+const tVideoInfo* cBERewardInterface::getVideos() const
+{
+    return getDB()->mpVideos;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00156C70);
 
@@ -65,7 +148,29 @@ INCLUDE_ASM("be/beintreward", func_00156EE0);
 
 INCLUDE_ASM("be/beintreward", func_00157080);
 
-INCLUDE_ASM("be/beintreward", func_00157210);
+INCLUDE_ASM("be/beintreward", getTotalNumRewards__C18cBERewardInterfacei);
+#ifdef SKIP_ASM
+int cBERewardInterface::getTotalNumRewards(int kind) const
+{
+    switch (kind) {
+    case 3:
+        return getTotalNumPosters();
+    case 4:
+        return getTotalNumTradingCards();
+    case 5:
+        return getTotalNumConceptArts();
+    case 6:
+        return getTotalNumVideos();
+    case 7:
+        return getTotalNumToys();
+    case 8:
+        return 20; // cheat characters
+    case 9: // the jump table covers it
+        return 0;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getTotalNumPosters__C18cBERewardInterface);
 #ifdef SKIP_ASM
@@ -99,11 +204,23 @@ int cBERewardInterface::getTotalNumToys() const
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00157330);
+INCLUDE_ASM("be/beintreward", getTotalNumVideos__C18cBERewardInterface);
+#ifdef SKIP_ASM
+int cBERewardInterface::getTotalNumVideos() const
+{
+    return getDB()->mNumVideos;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00157350);
 
-INCLUDE_ASM("be/beintreward", func_00157370);
+INCLUDE_ASM("be/beintreward", getTotalNumCheatChars__C18cBERewardInterface);
+#ifdef SKIP_ASM
+int cBERewardInterface::getTotalNumCheatChars() const
+{
+    return getDB()->mNumCheatChars;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", countOwnedRewards__C18cBERewardInterfaceiPCc);
 #ifdef SKIP_ASM
@@ -134,9 +251,38 @@ void cBERewardInterface::markRewardOwned(int index, char* pOwnedBits) const
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00157430);
+INCLUDE_ASM("be/beintreward", isRewardOwned__C18cBERewardInterfaceiPCc);
+#ifdef SKIP_ASM
+// Tests reward index's bit in an owned-rewards bit array.
+bool cBERewardInterface::isRewardOwned(int index, const char* pOwnedBits) const
+{
+    unsigned int byteIndex = static_cast<unsigned int>(index) >> 3;
+    int bit = index % 8;
+    return (pOwnedBits[byteIndex] >> bit) & 1;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00157468);
+INCLUDE_ASM("be/beintreward", isRewardOwned__C18cBERewardInterfaceiiii);
+#ifdef SKIP_ASM
+bool cBERewardInterface::isRewardOwned(int profile, int character, int kind, int index) const
+{
+    switch (kind) {
+    case 3:
+        return isPosterOwned(profile, character, index);
+    case 4:
+        return isTradingCardOwned(profile, character, index);
+    case 5:
+        return isConceptArtOwned(profile, character, index);
+    case 6:
+        return isVideoOwned(profile, character, index);
+    case 7:
+        return isToyOwned(profile, character, index);
+    case 8:
+        return isCheatCharOwned(profile, character, index + 10);
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedRewards__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
@@ -304,9 +450,30 @@ bool cBERewardInterface::isPeakCompleted(int profile, int character, int peak) c
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00157B08);
+INCLUDE_ASM("be/beintreward", isPeakLocked__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+bool cBERewardInterface::isPeakLocked(int rider, int peak) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return isPeakLocked(profile, character, peak);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00157B70);
+INCLUDE_ASM("be/beintreward", isPeakLocked__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// The first peak is never locked.
+bool cBERewardInterface::isPeakLocked(int profile, int character, int peak) const
+{
+    if (peak == 1) {
+        return cBELibrary::profileLib[profile][character].bPeak2Locked;
+    }
+    if (peak == 2) {
+        return cBELibrary::profileLib[profile][character].bPeak3Locked;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", isTrophyOwned__C18cBERewardInterfaceiiii);
 #ifdef SKIP_ASM
@@ -339,21 +506,87 @@ bool cBERewardInterface::isTrophyOwned(int profile, int character, int peak, int
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00157D60);
+INCLUDE_ASM("be/beintreward", isPosterOwned__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+bool cBERewardInterface::isPosterOwned(int profile, int character, int index) const
+{
+    return isRewardOwned(index, cBELibrary::profileLib[profile][character].bPosters);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00157DA0);
+INCLUDE_ASM("be/beintreward", isTradingCardOwned__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+bool cBERewardInterface::isTradingCardOwned(int profile, int character, int index) const
+{
+    return isRewardOwned(index, cBELibrary::profileLib[profile][character].bTradingCards);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00157DE0);
+INCLUDE_ASM("be/beintreward", isConceptArtOwned__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+bool cBERewardInterface::isConceptArtOwned(int profile, int character, int index) const
+{
+    return isRewardOwned(index, cBELibrary::profileLib[profile][character].bConceptArts);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00157E20);
+INCLUDE_ASM("be/beintreward", isToyOwned__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+bool cBERewardInterface::isToyOwned(int profile, int character, int index) const
+{
+    return isRewardOwned(index, cBELibrary::profileLib[profile][character].bToys);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00157E60);
+INCLUDE_ASM("be/beintreward", isVideoOwned__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+bool cBERewardInterface::isVideoOwned(int profile, int character, int index) const
+{
+    return isRewardOwned(index, cBELibrary::profileLib[profile][character].bVideos);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00157EA0);
+INCLUDE_ASM("be/beintreward", isSongOwned__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// Named by its place between isVideoOwned and isCheatCharOwned. Retail tests the bits at 0xF78, which
+// getPlayList returns, not the owned bits that buySong sets.
+bool cBERewardInterface::isSongOwned(int profile, int character, int song) const
+{
+    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    return (*reinterpret_cast<unsigned long*>(record.UnknownF78) >> song) & 1;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00157EE0);
+INCLUDE_ASM("be/beintreward", isCheatCharOwned__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// Cheat character IDs start at 10.
+bool cBERewardInterface::isCheatCharOwned(int profile, int character, int cheatChar) const
+{
+    return isRewardOwned(cheatChar - 10, cBELibrary::profileLib[profile][character].bCheatChars);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00157F20);
+INCLUDE_ASM("be/beintreward", buyReward__C18cBERewardInterfaceiiiib);
+#ifdef SKIP_ASM
+int cBERewardInterface::buyReward(int profile, int character, int kind, int index, bool charge) const
+{
+    switch (kind) {
+    case 3:
+        return buyPoster(profile, character, index, charge);
+    case 4:
+        return buyTradingCard(profile, character, index, charge);
+    case 5:
+        return buyConceptArt(profile, character, index, charge);
+    case 6:
+        return buyVideo(profile, character, index, charge);
+    case 7:
+        return buyToy(profile, character, index, charge);
+    case 8:
+        return buyCheatChar(profile, character, index + 10, charge);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", buyPoster__C18cBERewardInterfaceiiib);
 #ifdef SKIP_ASM
@@ -421,7 +654,18 @@ int cBERewardInterface::buyToy(int profile, int character, int toy, bool charge)
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00158470);
+INCLUDE_ASM("be/beintreward", buyVideo__C18cBERewardInterfaceiiib);
+#ifdef SKIP_ASM
+int cBERewardInterface::buyVideo(int profile, int character, int video, bool charge) const
+{
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    markRewardOwned(video, cBELibrary::getCareer(profile, character).bVideos);
+    if (charge) {
+        econ->reduceMoney(profile, static_cast<eBECharacters>(character), getDB()->getVideo(video)->getCost());
+    }
+    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", buySong__C18cBERewardInterfaceiiib);
 #ifdef SKIP_ASM
@@ -460,11 +704,31 @@ int cBERewardInterface::getRadioMode(int profile, int character) const
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00158728);
+INCLUDE_ASM("be/beintreward", getOwnedSongList__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+unsigned long cBERewardInterface::getOwnedSongList(int profile, int character) const
+{
+    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    return record.UnknownF70;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00158750);
+INCLUDE_ASM("be/beintreward", getPlayList__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+unsigned long cBERewardInterface::getPlayList(int profile, int character) const
+{
+    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    return *reinterpret_cast<unsigned long*>(record.UnknownF78);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00158778);
+INCLUDE_ASM("be/beintreward", getNumOwnedSongs__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::getNumOwnedSongs(int profile, int character) const
+{
+    return countOwnedRewards(64, reinterpret_cast<const char*>(&cBELibrary::profileLib[profile][character].UnknownF70));
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getNumSongsInPlayList__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
