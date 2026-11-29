@@ -9,6 +9,8 @@ class cPS2GraphicsMan {
 public:
     void PageFlip(bool flag);
     int GS_ID();
+    int GS_Revision();
+    int WaitVSync();
     // Unnamed: does the actual page flip; PageFlip passes true as the second argument.
     void func_00382AF0(bool flag, bool unknownFlag);
 // The PS2 graphics manager (the PSP build's cPSPGraphicsMan). Only what decompiled code uses is declared.
