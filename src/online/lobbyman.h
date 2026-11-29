@@ -75,6 +75,19 @@ public:
     void func_0025B800(); // unnamed; resets the connection state
     void func_0025B9C8(tUnknownNetAccount* account); // unnamed; submits the account
     void func_0025A6F8(); // unnamed
+    void func_0025AAE0(const char* message); // unnamed; sends a message ("mesg")
+    void func_0025AC50(); // unnamed; the per-frame update
+    void func_0025C610(); // unnamed; sends the account texts
+    void func_0025CD28(int persona); // unnamed
+    void func_0025D1B8(const char* persona); // unnamed
+    void func_0025D428(int persona); // unnamed
+    void func_0025F628(int unknown0, int unknown1); // unnamed
+    void func_0025FB58(const char* player, int unknown); // unnamed
+    void func_0025FC28(const char* player); // unnamed
+    void func_0025D770(int player); // unnamed
+    void func_0025D800(const char* room, const char* password); // unnamed; joins a room
+    void func_0025D860(const char* room, const char* password); // unnamed; joins a room
+    const char* func_0025F150(const char* room); // unnamed
     void func_0025AA98(); // unnamed; called while LobbyApi is set
     const char* func_0025DA90(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
     void onincomingmsg(LobbyApiMsgT* msg);
@@ -117,7 +130,10 @@ public:
     /* 0x04 */ char Unknown04[0x4];
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
-    /* 0x10 */ char Unknown10[0x44];
+    /* 0x10 */ char Unknown10[0x38];
+    /* 0x48 */ cBXString Unknown48; // the debug lobby's two account texts
+    /* 0x4C */ cBXString Unknown4C;
+    /* 0x50 */ char Unknown50[0x4];
     /* 0x54 */ LobbyApiRefT* LobbyApi;
     /* 0x58 */ char Unknown58[0x2C];
     /* 0x84 */ char* Unknown84;

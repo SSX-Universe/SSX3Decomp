@@ -15,9 +15,19 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
 
     // PSP names and layout.
-    /* 0x048 */ char Unknown48[0x8];
-    /* 0x050 */ int Unknown50; // set to 1 by cFEStateNet::onWidgetEvent
-    /* 0x054 */ char Unknown54[0xA8 - 0x54];
+    // Unnamed setters (kept out of line in retail).
+    void func_001DA510(int index, unsigned int stringID, int object); // an option line and its button picture
+    void func_001DA528(int numOptions);
+    void func_001DA530(int index, unsigned int stringID); // a line of the description
+
+    /* 0x048 */ int miNumOptions;
+    /* 0x04C */ int miReleasedCount;
+    /* 0x050 */ int mbReferEventsToParent; // set to 1 by cFEStateNet::onWidgetEvent
+    /* 0x054 */ unsigned int muiScreenName;
+    /* 0x058 */ unsigned int muiDescription[3];
+    /* 0x064 */ unsigned int muiBottomText;
+    /* 0x068 */ unsigned int muiOptions[7];
+    /* 0x084 */ int meObject[9]; // eHelpObjectType in the PSP build
     /* 0x0A8 */ cUIText* mpScreenName;
     /* 0x0AC */ cUIText* mpDescription;
     /* 0x0B0 */ cUIText* mpBottom;

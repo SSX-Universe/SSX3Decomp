@@ -12,6 +12,8 @@
 #include "be/beintnewrace.h"
 #include "bx/bigfile.h"
 #include "bx/bxstring.h"
+#include "network/commsystem.h"
+#include "online/lobbyman.h"
 
 // "data/worlds/" (retail rodata, shared with other functions here).
 extern const char D_0045CE20[];
@@ -398,7 +400,19 @@ INCLUDE_ASM("fe/debugfe", __17cDebugLobbyScreen);
 
 INCLUDE_ASM("fe/debugfe", _$_17cDebugLobbyScreen);
 
-INCLUDE_ASM("fe/debugfe", func_0017D688);
+INCLUDE_ASM("fe/debugfe", update__17cDebugLobbyScreen);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::update()
+{
+    cCommSystem::mCommSystem->update();
+    D_004A3028->func_0025AC50();
+    cMenu* menu = MenuSys.MenuDepth > 0 ? MenuSys.MenuStack[MenuSys.MenuDepth - 1] : 0;
+    if (menu) {
+        MenuSys.input();
+    }
+    func_0017DB18();
+}
+#endif
 
 INCLUDE_RODATA("fe/debugfe", D_0045D060);
 
@@ -406,21 +420,80 @@ INCLUDE_ASM("fe/debugfe", func_0017D6F0);
 
 INCLUDE_ASM("fe/debugfe", func_0017DA30);
 
-INCLUDE_ASM("fe/debugfe", func_0017DB18);
+INCLUDE_ASM("fe/debugfe", func_0017DB18__17cDebugLobbyScreen);
 
 INCLUDE_ASM("fe/debugfe", func_0017DE70);
 
 INCLUDE_ASM("fe/debugfe", func_0017E030__17cDebugLobbyScreenPCcT1);
 
-INCLUDE_ASM("fe/debugfe", func_0017E118);
+INCLUDE_ASM("fe/debugfe", func_0017E118__17cDebugLobbyScreenPCcT1);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E118(const char* first, const char* second)
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    Unknown1C04 = first;
+    Unknown1C08 = second;
+    Unknown0004 = 5;
+    D_004A3028->Unknown48 = static_cast<const char*>(Unknown1C04);
+    D_004A3028->Unknown4C = static_cast<const char*>(Unknown1C08);
+    D_004A3028->func_0025C610();
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E1C0__17cDebugLobbyScreenPCc);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E1C0(const char* name)
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    Unknown0004 = 8;
+    D_004A3028->func_0025D1B8(name);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E228__17cDebugLobbyScreeni);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E228(int id)
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    Unknown0004 = 9;
+    D_004A3028->func_0025D428(id);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E290__17cDebugLobbyScreeni);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E290(int id)
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    Unknown0004 = 7;
+    D_004A3028->func_0025CD28(id);
+}
+#endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E2F8);
+INCLUDE_ASM("fe/debugfe", func_0017E2F8__17cDebugLobbyScreenPCc);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E2F8(const char* room)
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    Unknown0004 = 11;
+    D_004A3028->func_0025D800(room, 0);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E368__17cDebugLobbyScreen);
 #ifdef SKIP_ASM
@@ -447,13 +520,60 @@ void cDebugLobbyScreen::func_0017E3B8()
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E418);
+INCLUDE_ASM("fe/debugfe", func_0017E418__17cDebugLobbyScreenPCc);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E418(const char* message)
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    MenuSys.pushMenu(reinterpret_cast<cMenu*>(Unknown1044));
+    Unknown0004 = 12;
+    D_004A3028->func_0025AAE0(message);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E490__17cDebugLobbyScreen);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E490()
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    Unknown0004 = 13;
+    D_004A3028->func_0025FB58(Unknown1C0C, 0);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E4F0__17cDebugLobbyScreen);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E4F0()
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    MenuSys.pushMenu(reinterpret_cast<cMenu*>(Unknown1044));
+    Unknown0004 = 12;
+    D_004A3028->func_0025FC28(Unknown1C0C);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E558__17cDebugLobbyScreen);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E558()
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    MenuSys.pushMenu(reinterpret_cast<cMenu*>(Unknown1044));
+    Unknown0004 = 12;
+    D_004A3028->func_0025F628(1, 0);
+}
+#endif
 
 INCLUDE_RODATA("fe/debugfe", D_0045D248);
 

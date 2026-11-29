@@ -578,12 +578,13 @@ this+i*32; ours uses one pointer. Tried: indexing mEntries[i] throughout (43.46%
 The parameter order is a guess from the entry's field order.
 - bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
 
-## fe/festatenetcreate: `func_001BC290__23cFEStateCreateDuplicate` (99.2%), `onCreateScreen__17cFEStateLobbyMenu` (98.7%), `func_001BB9B0__19cFEStateCreateStep2ii` (95.2%)
-- func_001BC290: only the order of the popup message's two stores differs.
+## fe/festatenetcreate: `onCreateScreen__17cFEStateLobbyMenu` (98.7%), `func_001BB9B0__19cFEStateCreateStep2ii` (95.2%)
 - cFEStateLobbyMenu::onCreateScreen: the last virtual call uses v1/v0 the other way round.
 - func_001BB9B0 (days in a month): retail's conditional moves have the opposite polarity; the ternary forms are worse.
 - Left in asm: `func_001B9558` and `func_001BA110` (chains of conditions). Retail builds each step with `movn` from a
   register holding 1; every form tried here gives `sltu` (best 67%).
+- Left in asm: `onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi`. When the pair is found, retail loads that channel list's
+  entry count and never uses it; the load disappears from every form tried here.
 
 ## render/ps2graphicsman: `func_003826E0__15cPS2GraphicsMan` (MATCH, only with `volatile`)
 
@@ -624,3 +625,10 @@ Same calls, stack arguments and stores. The two flags that come from the mode's 
 `movz`/`movn` from a preloaded 1 in retail. Ours are `sltu`/`sltiu`, so the code is 4 instructions shorter and the
 registers differ. Tried: `x != 0` / `!x`, `x ? 1 : 0` / `x ? 0 : 1`, `? true : false`, and bool, int, short and char parameters.
 
+
+## fe/debugfe: `load__8cDebugFE` (98.48%, identical bytes)
+
+Matched until #3152 added cDebugLobbyScreen's cBXString members and handlers to debugfe.h/.cpp. Since then the only
+difference objdiff reports is the relocation of the second `lui a0, %hi(D_0045D4F8)` (0xF8): ours pairs it as
+`%hi([.rodata])` with `%lo([.rodata]+0xa0)`, retail as `%hi(D_0045D4F8)`. The instruction bytes and the linked ELF are
+identical. Likely fixed once the unit's rodata strings are split out as named symbols.

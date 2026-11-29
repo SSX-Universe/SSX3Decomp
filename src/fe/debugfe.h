@@ -6,6 +6,7 @@
 #include "be/belibrary.h"
 #include "world/world.h"
 #include "util/menu.h"
+#include "bx/bxstring.h"
 
 class cFont;
 
@@ -84,6 +85,13 @@ public:
 class cDebugLobbyScreen : public cDebugScreen {
 public:
     cDebugLobbyScreen();
+    virtual ~cDebugLobbyScreen();
+    virtual void update();
+    void func_0017DB18(); // unnamed; the last step of update
+    // Closes every menu, keeps both texts as the lobby's account name and second account text, then connects.
+    void func_0017E118(const char* first, const char* second);
+    void func_0017E2F8(const char* room); // closes every menu, then joins the room without a password
+    void func_0017E418(const char* message); // closes every menu, opens the one at 0x1044, then sends the text
     void func_0017E030(const char* first, const char* second); // closes every menu, then passes both texts on
     void func_0017E3B8(); // closes every menu and opens the one at 0x1534
     void func_0017E368(); // closes every menu
@@ -129,8 +137,12 @@ public:
 
     /* 0x0004 */ int Unknown0004; // which page the lobby shows (each handler sets its own value)
     /* 0x0008 */ cMenuSys MenuSys;
-    /* 0x0070 */ char Unknown0070[0x14C4];
-    /* 0x1534 */ char Unknown1534[0x6E4]; // the menu func_0017E3B8 opens starts here
+    /* 0x0070 */ char Unknown0070[0xFD4];
+    /* 0x1044 */ char Unknown1044[0x4F0]; // the menu the handlers open while they wait starts here
+    /* 0x1534 */ char Unknown1534[0x6D0]; // the menu func_0017E3B8 opens starts here
+    /* 0x1C04 */ cBXString Unknown1C04; // the two texts func_0017E118 keeps
+    /* 0x1C08 */ cBXString Unknown1C08;
+    /* 0x1C0C */ cBXString Unknown1C0C; // the other player of a challenge
 };
 
 // A menu with one abort item (name from the mangled symbols).
