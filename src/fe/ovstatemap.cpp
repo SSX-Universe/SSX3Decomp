@@ -16,12 +16,81 @@
 #include "be/be.h"
 #include "be/beintnewrace.h"
 #include "be/beintplayer.h"
+#include "fe/ovstates.h"
+#include <stdio.h>
 
 INCLUDE_ASM("fe/ovstatemap", func_00200388);
 
 INCLUDE_ASM("fe/ovstatemap", func_002006B8);
 
 INCLUDE_ASM("fe/ovstatemap", onCreateScreen__15cUITemplate_MAPP9cUIScreenP8cUIState);
+#ifdef SKIP_ASM
+// Unnamed; the map state is only reset while this is zero or an event is already selected.
+extern int D_004A2598;
+
+void cUITemplate_MAP::onCreateScreen(cUIScreen* screen, cUIState* state)
+{
+    mpState = state;
+    mpScreen = screen;
+    if (mSelectedEvent == 1 || mSelectedEvent == 3 || mSelectedEvent == 4) {
+        cOVStateManager::addPDATemplate();
+    }
+    if (mSelectedEvent != 0 || D_004A2598 == 0) {
+        mMapState = kMAPSTATE_SELECTPEAK;
+    }
+    setShowInfo(false);
+    Unknown2CC = 0;
+    Unknown2D0 = -1;
+    mFEAsyncMapFileIndex = SSXApp->GetFEAsyncManager()->GetFreeAsyncFile();
+    mMapPicType = 0;
+    mpMap = static_cast<cUIIcon*>(mpScreen->getObjectByHashName(GetHashValue32("MapPic")));
+    if (mpMap) {
+        mpMap->setVisible(false);
+    }
+    mScreenExiting = false;
+    setupPeakUnlock();
+    setupEventUnlock();
+    setupLayout();
+    setupMapPic();
+    setupPopup();
+    if (static_cast<unsigned int>(mSelectedEvent) >= 2) {
+        setupPeakInfo();
+    }
+    if (static_cast<unsigned int>(mSelectedEvent) < 2) {
+        mpState->hideObjSafe("femaptab back");
+        mpState->hideObjSafe("maptab");
+        if (mSelectedEvent == 0) {
+            mpState->hideObjSafe("pdaart");
+        } else {
+            mpState->hideObjSafe("pdatitle");
+            mpState->hideObjSafe("pdabuttons");
+            mpState->hideObjSafe("locktab1");
+            mpState->hideObjSafe("locktab2");
+        }
+    } else {
+        mpState->hideObjSafe("feart");
+        mpState->showObjSafe("title_title");
+    }
+    if (mSelectedEvent == 4) {
+        mpState->hideObjSafe("pdabtext2");
+        mpState->hideObjSafe("pdaps2tri");
+        mpState->hideObjSafe("pdaxbb");
+        mpState->hideObjSafe("pdangcb");
+    }
+    mpState->hideObjSafe("PEAKno");
+    mpState->hideObjSafe("pdaPEAKno back");
+    mpState->hideObjSafe("fePEAKno back");
+    mpState->hideObjSafe("SP_GameInfo");
+    mpState->hideObjSafe("HelpText");
+    mpState->hideObjSafe("peak1outline");
+    mpState->hideObjSafe("peak2outline");
+    mpState->hideObjSafe("peak3outline   ");
+    mpState->hideObjSafe("P1you are here");
+    mpState->hideObjSafe("P2you are here");
+    mpState->hideObjSafe("P3you are here");
+    mpState->hideObjSafe("SP_InfoDataTitle");
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetCreate__15cUITemplate_MAPP8cUIThing);
 #ifdef SKIP_ASM
@@ -193,6 +262,59 @@ void cUITemplate_MAP::onInputAlways(cUIInput* input)
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", onUpdate__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+// Fades the map picture in with the peak outlines, and shows the "you are here" marker of the current peak.
+void cUITemplate_MAP::onUpdate()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (mMapTextureSet) {
+        if (mMapPicAlpha < 1.0f) {
+            mMapPicAlpha += 0.1f;
+        }
+        tARGB colour = mpMap->mColour;
+        colour[0] = mMapPicAlpha;
+        mpMap->setColour(colour);
+        mpMap->setVisible(true);
+        if (mMapState == kMAPSTATE_SELECTPEAK) {
+            mpState->showObjSafe("peak1outline");
+            mpState->showObjSafe("peak2outline");
+            mpState->showObjSafe("peak3outline   ");
+        } else {
+            mpState->showObjSafe("Indicators");
+        }
+    } else {
+        mMapPicAlpha = 0.0f;
+        mpMap->setVisible(false);
+        if (mMapState == kMAPSTATE_SELECTPEAK) {
+            mpState->hideObjSafe("peak1outline");
+            mpState->hideObjSafe("peak2outline");
+            mpState->hideObjSafe("peak3outline   ");
+        } else {
+            mpState->hideObjSafe("Indicators");
+        }
+    }
+
+    if (!mScreenExiting) {
+        for (int i = 0; i < 3; i++) {
+            char name[32];
+            sprintf(name, "P%dyou are here", i + 1);
+            if (mMapTextureSet && mMapState == kMAPSTATE_SELECTPEAK && i == race->getLocation()->segmentID
+                && !mShowInfo && static_cast<unsigned int>(mSelectedEvent) >= 2) {
+                mpState->showObjSafe(name);
+            } else {
+                mpState->hideObjSafe(name);
+            }
+        }
+
+        cFEAsyncManager* async = SSXApp->GetFEAsyncManager();
+        if (async->GetFileStatus(mFEAsyncMapFileIndex) == 3 && !mMapTextureSet && mpMap) {
+            mpMap->setTexture(async->fileList[mFEAsyncMapFileIndex].texID);
+            mMapTextureSet = true;
+            mMapPicAlpha = 0.0f;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupLayout__15cUITemplate_MAP);
 
