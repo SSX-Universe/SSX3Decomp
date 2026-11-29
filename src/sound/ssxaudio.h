@@ -139,6 +139,10 @@ public:
     void SetArcadeSFX(bool arcade);
     int GetSFXVolume();
     void SetSFXVolume(int volume);
+    // Unnamed volume setters; see docs/unnamed_symbols.md.
+    void func_00287410(int volume);
+    void func_00287520(int volume);
+    void func_00287558(bool useDJSpeech);
     void SetCurrVolume(eVolumeControl control, float volume);
     float* GetCurrAppliedVolumePtr(eVolumeControl control, int channel);
     bool NeedWPAmbience();

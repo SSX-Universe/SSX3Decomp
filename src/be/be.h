@@ -68,12 +68,17 @@ public:
     static cBE* pBE;
 };
 
+// Set before loading the back end data stored at the start of a replay file (see docs/unnamed_symbols.md).
+extern bool D_004A19B8;
+
 // The back end (career, unlocks, stats). Only the methods decompiled so far are declared.
 class cBE {
 public:
     static cBE* getBE();
     cBEInterface* getInterface(eBE_Interface kind);
     unsigned int getDataSize();
+    void writeToData(void* data);
+    void readFromData(void* data);
     void newProfile(char profile);
     static void setState(int state);
     void purgeBE();

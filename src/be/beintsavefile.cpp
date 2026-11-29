@@ -71,7 +71,7 @@ int cBESaveInterface::getSaveGameSize()
 }
 #endif
 
-INCLUDE_ASM("be/beintsavefile", generateSaveProfile__16cBESaveInterfaceiPc);
+INCLUDE_ASM("be/beintsavefile", generateSaveProfile__16cBESaveInterfacei);
 
 INCLUDE_ASM("be/beintsavefile", getSaveProfileSize__16cBESaveInterface);
 #ifdef SKIP_ASM

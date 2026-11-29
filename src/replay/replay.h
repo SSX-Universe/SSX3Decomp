@@ -89,6 +89,7 @@ public:
     }
     // The next block of the replay to save; false when there is none left.
     bool getSaveData(tReplayMemCardBlock** block, int& size);
+    void func_00270E68(); // resets the save state before a replay is saved; see docs/unnamed_symbols.md
     cReplayCache* addCache();
     void writeInputStart();
     void writeSetup(char* src, int size);

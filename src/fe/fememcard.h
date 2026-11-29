@@ -24,6 +24,7 @@ public:
     void createReadBuffer(int size);
     virtual ~cFEMemCard();
     virtual void onCreateScreen();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onDestroyScreen();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
     virtual void onGainFocus(cUIState* pPrevState);
@@ -58,6 +59,18 @@ public:
     virtual void displayStatusPopup();
 
     virtual void onUpdate();
+    // The memory card manager's queries; those that clear their flag report a press once.
+    static bool isSavePressed();
+    static bool isLoadPressed();
+    static bool isDeletePressed();
+    static bool isCancelPressed();
+    static bool isOWPressed();
+    static bool isDeviceSelected();
+    static bool isNextMCPressed();
+    static bool isPrevMCPressed();
+    static bool isFormatPressed();
+    static bool callbackIsRetryPressed();
+    static void writeDone();
     static void callbackDisplayNoCards();
     static void callbackDisplayNoFiles();
     static bool callbackDeleteFailed();
@@ -80,6 +93,10 @@ public:
     static void callbackConfirmFormatDone();
     static void callbackFileChecked();
     static void readStart();
+    static bool readDone();
+    static void writeStart();
+    static bool callbackReadUpdate(int size);
+    static void setSoundMode(unsigned int mode);
     static void callbackConfirmLoadFailed();
     static void callbackConfirmSaveFailed();
     static void callbackConfirmNoFreeBlocks();
@@ -95,23 +112,24 @@ public:
     static cFEMemCard* mInstance; // gp-0x10C8
 
     /* 0x09C */ unsigned short mTitleString[32];
-    /* 0x0DC */ char Unknown0DC[0xC0];
+    /* 0x0DC */ char Unknown0DC[0x40];
+    /* 0x11C */ unsigned short mFileName[64];
     /* 0x19C */ unsigned int mPopupType; // PSP 0x110
-    /* 0x1A0 */ char Unknown1A0[0x4];
+    /* 0x1A0 */ bool mProcessingKeyboard; // PSP 0x114
     /* 0x1A4 */ cKeyboardPopup* mpKeyboard; // PSP 0x118
     /* 0x1A8 */ bool mIsProcessing;
     /* 0x1AC */ bool mIsDone; // PSP 0x11D
     /* 0x1B0 */ bool mIsLoadWait;
     /* 0x1B4 */ bool mIsLoadDoneOK; // PSP 0x11F
-    /* 0x1B8 */ char Unknown1B8[0x4];
+    /* 0x1B8 */ bool mIsInvalidConfirmed; // PSP 0x120
     /* 0x1BC */ int mType; // PSP 0x124
     /* 0x1C0 */ int mState;
     /* 0x1C4 */ int mSlot; // PSP 0x12C: the highlighted menu item
-    /* 0x1C8 */ char Unknown1C8[0x4];
+    /* 0x1C8 */ bool mIsReplayAlloc; // PSP 0x130
     /* 0x1CC */ unsigned int mPlayerIdx; // PSP 0x134
     /* 0x1D0 */ char* mpReadBuffer; // PSP 0x138
     /* 0x1D4 */ char* mpStartReadBuffer;
-    /* 0x1D8 */ char Unknown1D8[0x4];
+    /* 0x1D8 */ bool mIsManagerStarted; // PSP 0x140
     /* 0x1DC */ bool mIsSavePressed;
     /* 0x1E0 */ bool mIsDeletePressed;
     /* 0x1E4 */ bool mIsCancelPressed;
@@ -119,16 +137,16 @@ public:
     /* 0x1EC */ bool mIsRetryPressed;
     /* 0x1F0 */ bool mIsOverwriteOK;
     /* 0x1F4 */ bool mIsLoadPressed;
-    /* 0x1F8 */ bool Unknown1F8; // set by onInputBegin on right
-    /* 0x1FC */ bool Unknown1FC; // set by onInputBegin on left
-    /* 0x200 */ bool Unknown200; // set by readStart for a replay: its first block is still to be checked
+    /* 0x1F8 */ bool mDoNextMemCard; // PSP 0x148
+    /* 0x1FC */ bool mDoPrevMemCard; // PSP 0x149
+    /* 0x200 */ bool mLoadBEData; // PSP 0x14A: a replay's back end data is still to be checked and loaded
     /* 0x204 */ bool mAutoLoadOn; // PSP 0x14B
     /* 0x208 */ bool mAutoSaveOn; // PSP 0x14C
-    /* 0x20C */ char Unknown20C[0x4]; // mFirstCheck
+    /* 0x20C */ bool mFirstCheck; // PSP 0x14D
     /* 0x210 */ bool mIsStatusPopupOn; // PSP 0x14E
     /* 0x214 */ int mScreenStatus;
     /* 0x218 */ cFEPopupConfirm* mStatusPopup; // PSP 0x154
-    /* 0x21C */ char Unknown21C[0x4]; // mLastSelectedDevice
+    /* 0x21C */ int mLastSelectedDevice; // PSP 0x158
     /* 0x220 */ bool mDeleteButtonActive; // PSP 0x15C
     /* 0x224 */ bool mMainButtonActive; // PSP 0x15D
     /* 0x228 */ int mBufferState; // eBufferState: 1 = a buffer is allocated
