@@ -316,13 +316,6 @@ Only the order of three stores differs. Retail: FlexNode (0xC of the new node), 
 versus body assignment of type, either statement order, member initialiser, assigning the fields after
 `new`, a local pointer, int/void* member types, a ctor that links itself, setter by reference.
 
-## InitLocale__11cLocaleFilePCcc (util/localefile)
-
-97.5%, same behaviour. Retail loads the first chunk offset into a0 (we get v1), and then loads mNumEntries into v1 and
-the second offset into a0 (we get the reverse). Tried: the offset sum in either order, array indexing, an int-typed
-address, a chunk header struct, locals for the table pointer, offset or header, unsigned offsets, a while loop, a signed
-loop counter and `+=` on the member.
-
 ## cQuadTree::func_002C17D0 (worldpainter/quadtree, 92.97%)
 
 `func_002C17D0__9cQuadTree` takes a node off the quad tree's free list. Everything matches except the end of the
