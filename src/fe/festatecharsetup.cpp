@@ -1,5 +1,9 @@
 #include "common.h"
 #include "fe/festatecharsetup.h"
+#include "ui/uithing.h"
+#include "fe/ovstatepause.h"
+#include "fe/fecustom.h"
+#include "ui/uiengine.h"
 #include "bx/hashname.h"
 #include "ui/uimenu.h"
 #include "ui/uitext.h"
@@ -13,7 +17,16 @@ INCLUDE_ASM("fe/festatecharsetup", func_00181EF0);
 
 INCLUDE_ASM("fe/festatecharsetup", func_00182220);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00182420);
+INCLUDE_ASM("fe/festatecharsetup", onCreateScreen__23cFEStateCheatCharSelect);
+#ifdef SKIP_ASM
+void cFEStateCheatCharSelect::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("131cheat_char"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", onWidgetCreate__23cFEStateCheatCharSelectP8cUIThing);
 #ifdef SKIP_ASM
@@ -64,45 +77,140 @@ void cFEStateCheatCharSelect::onWidgetCreate(cUIThing* widget)
 
 INCLUDE_ASM("fe/festatecharsetup", func_00182690);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00182808);
+INCLUDE_ASM("fe/festatecharsetup", onWidgetMenu__23cFEStateCheatCharSelectP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateCheatCharSelect::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+{
+    switch (event) {
+    case 7:
+    case 8:
+    case 9:
+        return 0x100;
+    case 1:
+        return static_cast<int>(value) < mNumCharacters;
+    case 5:
+        updateCharWidgets();
+        break;
+    }
+    return 0x101;
+}
+#endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00182870);
+INCLUDE_ASM("fe/festatecharsetup", updateCharWidgets__23cFEStateCheatCharSelect);
 
-INCLUDE_ASM("fe/festatecharsetup", func_001828C0);
+INCLUDE_ASM("fe/festatecharsetup", __17cFEStateCharSetupP9cUIEnginec);
+#ifdef SKIP_ASM
+cFEStateCharSetup::cFEStateCharSetup(cUIEngine* engine, char userNum) : cFEState(engine)
+{
+    setHashName(0xC);
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+    Unknown04C = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", cFEStateCharSetup_onCreateScreen);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00182C08);
+INCLUDE_ASM("fe/festatecharsetup", onDestroyScreen__17cFEStateCharSetup);
+#ifdef SKIP_ASM
+void cFEStateCharSetup::onDestroyScreen()
+{
+    func_001831D0(0);
+    cUIState::onDestroyScreen();
+}
+#endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00182C38);
+INCLUDE_ASM("fe/festatecharsetup", onUpdate__17cFEStateCharSetup);
+#ifdef SKIP_ASM
+void cFEStateCharSetup::onUpdate()
+{
+    cUIState::onUpdate();
+    func_00182EC0();
+}
+#endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00182C68);
+INCLUDE_ASM("fe/festatecharsetup", onWidgetMenu__17cFEStateCharSetupP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateCharSetup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+{
+    switch (event) {
+    case 9:
+        return 0x100;
+    default:
+        return 0x101;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", func_00182C80);
 
 INCLUDE_ASM("fe/festatecharsetup", func_00182DB8);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00182EC0);
+INCLUDE_ASM("fe/festatecharsetup", func_00182EC0__17cFEStateCharSetup);
 
-INCLUDE_ASM("fe/festatecharsetup", func_001831D0);
+INCLUDE_ASM("fe/festatecharsetup", func_001831D0__17cFEStateCharSetupi);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00183238);
+INCLUDE_ASM("fe/festatecharsetup", __19cFEStateRiderDetailP9cUIEnginec);
+#ifdef SKIP_ASM
+cFEStateRiderDetail::cFEStateRiderDetail(cUIEngine* engine, char userNum) : cFEStateCharSetup(engine, userNum)
+{
+    setHashName(0xD);
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+    Unknown04C = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", cFEStateRiderDetail_onCreateScreen);
 
 INCLUDE_ASM("fe/festatecharsetup", func_001833D0);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00183550);
+INCLUDE_ASM("fe/festatecharsetup", onPreRender2D__19cFEStateRiderDetail);
+#ifdef SKIP_ASM
+void cFEStateRiderDetail::onPreRender2D()
+{
+    if (!Unknown050) {
+        cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("Option_2"));
+        if (widget) {
+            DisableTextWidget(widget);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_001835A8);
+INCLUDE_ASM("fe/festatecharsetup", onRender2D__19cFEStateRiderDetail);
+#ifdef SKIP_ASM
+void cFEStateRiderDetail::onRender2D()
+{
+    cUIState::onRender2D();
+}
+#endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_001835C8);
+INCLUDE_ASM("fe/festatecharsetup", onUpdate__19cFEStateRiderDetail);
+#ifdef SKIP_ASM
+void cFEStateRiderDetail::onUpdate()
+{
+    cUIState::onUpdate();
+    func_00182EC0();
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", func_001835F8);
 
 INCLUDE_ASM("fe/festatecharsetup", func_00183710);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00183A98);
+INCLUDE_ASM("fe/festatecharsetup", __17cFEStateUberTrickP9cUIEnginec);
+#ifdef SKIP_ASM
+cFEStateUberTrick::cFEStateUberTrick(cUIEngine* engine, char userNum) : cFEState(engine)
+{
+    setHashName(0x12);
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+    Unknown04C = 0;
+    Unknown050 = 0;
+    Unknown048 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", func_00183B08);
 
