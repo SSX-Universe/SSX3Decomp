@@ -24,7 +24,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | bx/dlmall | `dlfree__14cDynamicMemManPv` | 95.15% | equivalent | dlmalloc 2.7's free. Retail reads the chunk header and writes the fast chunk's fd through ptr (-4(ptr), 0(ptr)) while keeping the chunk pointer in a3; ours goes through the chunk pointer (one extra instruction). Reading ((unsigned*)ptr)[-1] and storing through ptr reaches 98.31% (an odd -0x8000 address split, 4 bytes long); a volatile header pointer reaches 97.96% with only a lui/lw swap (rejected as unnatural). Also tried dlmalloc's unlink/insert order and several declaration orders |
 | object/railmannode | `unloadSection__12cRailManNodeUi` | 95.84% | equivalent | Retail computes the rail entry's address twice (i*4 + node, then node + i*4) and uses beq with the second addu in the delay slot; the compiled code shares one address and uses beql. Tried nesting, continue, a local node, a tResourceID copy and an entry pointer |
 | ai/motion/wipeoutmotion | `stepAirMotion__14cWipeoutMotion` | 94.43% | equivalent | The blend rate clamped to one tick: retail shares the TimeWarp load, divides in one arm and multiplies by 59.999996 (1/(1/60)) in the other. `TimeWarp / (cond ? left : 1/60)` reaches 97.60% but divides in that arm (may differ by rounding). Tried: if/else, ternaries with and without a timeLeft local, a reciprocal form, >?, fMax, the expression inside the call |
-| util/menu | `render__13cEnumMenuItemRC5tRect` | 78.61% | equivalent | Loop layout: retail enters the loop through a jump to the test and hoists `%hi` of the "-- Invalid --" string above the loop |
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
 | input/inputparse | `parseTerm__15cInputMapParser` | 98.10% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
@@ -94,20 +93,6 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   cRailslideMotion::getRailUpNorm.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
-
-## util/menu: render__13cEnumMenuItemRC5tRect
-
-- **Best:** 78.61%, from a `while (i != NumTags)` loop that takes `&Tags[i++]` (`scripts/check_func.py util/menu render__13cEnumMenuItemRC5tRect`).
-- **Differs:** retail starts with `b <test>` and a `lui` of the "-- Invalid --" string in its delay slot, so the
-  loop test isn't duplicated before the loop and the string's `%hi` is hoisted out of it. The compiled
-  versions copy the test to the top (`lw NumTags; beqz`) and load the string after the loop. Register
-  choice inside the loop also differs (v1/a4 vs a0/a1).
-- **Tried (14):** `for` with `<` and `!=`; `while`; `continue` forms; `Tags[i++]` through a pointer and a
-  reference; the PSP debug shape (endless loop with `if (i == NumTags)` first, using `return` and `break`);
-  a separate `invalid` string variable; break then render once.
-- **Ideas:** the string may have been a file-static `const char*` or array (the PSP build loads it through a
-  global pointer); try a static array, or a different `NumTags`/`Tags` access such as a local copy before
-  the loop.
 
 ## input/inputparse: parseSum__15cInputMapParser
 

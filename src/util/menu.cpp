@@ -855,20 +855,21 @@ tRect cEnumMenuItem::preRender()
 
 INCLUDE_ASM("util/menu", render__13cEnumMenuItemRC5tRect);
 #ifdef SKIP_ASM
-// 78.47%: same behaviour; retail jumps straight to the loop test and hoists the string address
-// above the loop. See docs/problematic_functions.md.
 // Shows the caption and the text of the tag matching the current value.
 void cEnumMenuItem::render(const tRect& rect)
 {
     int i = 0;
-    while (i != NumTags) {
-        const tCFMEnumTag* tag = &Tags[i++];
-        if (*Enum == tag->Value) {
-            textRender(rect, Caption, 0, tag->Text);
+    for (;;) {
+        if (i == NumTags) {
+            textRender(rect, Caption, 0, "-- Invalid --");
+            break;
+        }
+        if (*Enum == Tags[i].Value) {
+            textRender(rect, Caption, 0, Tags[i].Text);
             return;
         }
+        i++;
     }
-    textRender(rect, Caption, 0, "-- Invalid --");
 }
 #endif
 
