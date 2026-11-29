@@ -16,6 +16,7 @@ public:
     TMemContainer(); // out of line, one copy per pool
     void* alloc(unsigned int align);
     void free(void* p);
+    void validate(); // empty on the PS2 (out of line, one copy per pool)
     bool isIn(const void* p) const
     {
         return static_cast<unsigned int>(static_cast<const char*>(p) - mBlocks[0].mData) < sizeof(mBlocks);
@@ -42,6 +43,12 @@ void TMemContainer<TBlock, Count>::free(void* p)
 {
     *static_cast<void**>(p) = FreeList;
     FreeList = p;
+}
+
+// Checks the pool; does nothing in this build.
+template <class TBlock, unsigned int Count>
+void TMemContainer<TBlock, Count>::validate()
+{
 }
 
 // The small-block allocator that sits underneath cMemMan: one pool per block size (all static, as in the PSP build; the PS2 has no

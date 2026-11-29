@@ -132,6 +132,20 @@ unsigned int cMemBlockMan::blockSize(const void* p)
 #endif
 
 INCLUDE_ASM("bx/memblockman", validate__12cMemBlockMan);
+#ifdef SKIP_ASM
+void cMemBlockMan::validate()
+{
+    if (m_initialized) {
+        m_container8->validate();
+        m_container16->validate();
+        m_container32->validate();
+        m_container64->validate();
+        m_container128->validate();
+        m_container256->validate();
+        m_container512->validate();
+    }
+}
+#endif
 
 INCLUDE_RODATA("bx/memblockman", D_0048DA18);
 
