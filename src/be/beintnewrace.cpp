@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/beintnewrace.h"
+#include "be/beintplayer.h"
 #include "bx/memman.h"
 
 INCLUDE_ASM("be/beintnewrace", getThis__19cBENewRaceInterface);
@@ -188,6 +189,64 @@ bool cBENewRaceInterface::setNumberAI(unsigned int number)
 #endif
 
 INCLUDE_ASM("be/beintnewrace", setGameMode__19cBENewRaceInterface11eBEGameMode);
+#ifdef SKIP_ASM
+// Switches the race to a game mode the path allows, and sets up its riders.
+bool cBENewRaceInterface::setGameMode(eBEGameMode mode)
+{
+    tBEPathDB path = cBELibrary::gamePathDB[newRace.cGamePath];
+    int humans = 1;
+    int ai = 5;
+    if (newRace.cGamePath == 2) {
+        humans = 2;
+        ai = 4;
+    }
+    if (path.cModes[mode] != 1) {
+        return false;
+    }
+    if (mode == 4) {
+        newRace.cGameMode = mode;
+        setNumberHumans(1);
+        setNumberAI(0);
+        setNumberMission(1);
+        cBENewPlayerInterface* player = cBENewPlayerInterface::getThis();
+        cBENewPlayerInterface::setToMissionMan(1);
+        player->submit();
+    } else if (newRace.cGameMode == 4) {
+        setNumberHumans(humans);
+        setNumberAI(0);
+        setNumberMission(0);
+        cBENewPlayerInterface* player = cBENewPlayerInterface::getThis();
+        if (cBENewPlayerInterface::isMissionMan(1)) {
+            player->resetFromMissionMan(1);
+            player->submit();
+        }
+    }
+    newRace.cGameMode = mode;
+    if (mode == 3 || mode == 5 || mode == 6) {
+        setNumberHumans(humans);
+        if ((newRace.cGameEvent == 4 || newRace.cGameEvent == 5) && newRace.cGamePath != 2) {
+            setNumberAI(1);
+        } else {
+            setNumberAI(0);
+        }
+        setNumberMission(0);
+    }
+    if (mode == 0) {
+        setNumberHumans(humans);
+        setNumberAI(ai);
+        setNumberMission(0);
+    }
+    if (mode == 1) {
+        setNumberHumans(humans);
+        setNumberAI(1);
+        setNumberMission(0);
+    }
+    if (mode == 5) {
+        setGameEvent(static_cast<eBEGameEvent>(4));
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", setGamePath__19cBENewRaceInterface11eBEGamePath);
 #ifdef SKIP_ASM
