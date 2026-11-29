@@ -4489,6 +4489,7 @@ update__13cDeadFadeNode = 0x00350C38; //type:func
 loseFocus__13cDeadFadeNode = 0x00350C90; //type:func
 render__13cDeadFadeNode = 0x00350CB8; //type:func
 writeToReplayFrame__13cDeadFadeNodeP14cBxReplayFrame = 0x00350E70; //type:func
+__12cRestoreNodeP15tInstanceRecord = 0x00350F60; //type:func
 __12cInstanceManii = 0x00351030; //type:func
 _$_12cInstanceMan = 0x00351120; //type:func
 allocInstance__12cInstanceMan = 0x00351170; //type:func

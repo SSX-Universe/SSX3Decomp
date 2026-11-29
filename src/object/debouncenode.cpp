@@ -74,6 +74,29 @@ void cDebounceNode::signal(int signal, float value)
 #endif
 
 INCLUDE_ASM("object/debouncenode", expire__13cDebounceNodeb);
+#ifdef SKIP_ASM
+// Unless the expire script takes over: type 0 leaves a dead node behind, type 3 a restore node.
+void cDebounceNode::expire(const bool runScript)
+{
+    if (runScript && runExpireScript()) {
+        return;
+    }
+    if (Life < 0) {
+        return;
+    }
+    if (Type == 0) {
+        tInstanceRecord* instance = Instance;
+        delete this;
+        new ("DeadNode", 0x20000000, 0) cDeadNode(instance);
+    } else if (Type == 3) {
+        tInstanceRecord* instance = Instance;
+        delete this;
+        new ("RestoreNode", 0x20000000, 0) cRestoreNode(instance);
+    } else {
+        delete this;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/debouncenode", writeToReplayFrame__13cDebounceNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
