@@ -1,4 +1,12 @@
 #include "common.h"
+#include "fe/festateruleselect.h"
+#include "ui/uitext.h"
+#include "ui/uimenu.h"
+#include "ui/uilistbox.h"
+#include "bx/hashname.h"
+#include "be/beintplayer.h"
+#include "be/beintcharacter.h"
+#include "be/be.h"
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FA80);
 
@@ -94,7 +102,64 @@ INCLUDE_ASM("fe/festateruleselect", func_00193338);
 
 INCLUDE_ASM("fe/festateruleselect", func_00193568);
 
-INCLUDE_ASM("fe/festateruleselect", cFEStateBraggingRights_onWidgetCreate);
+INCLUDE_ASM("fe/festateruleselect", onWidgetCreate__22cFEStateBraggingRightsP8cUIThing);
+#ifdef SKIP_ASM
+// Takes the two players' widgets. The list boxes are named by two digits: the player, then the row.
+void cFEStateBraggingRights::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("1Menu")) {
+        cUIMenu* menu = static_cast<cUIMenu*>(widget);
+        mMenuCtrl[0].mpPlayerMenu = 0;
+        menu->setFocus(true);
+        mMenuCtrl[0].mpPlayerMenu = menu;
+        menu->mAttr.mOrientation = 1;
+        menu->mCreateThread = 1;
+    } else if (widget->getHashName() == GetHashValue32("2Menu")) {
+        cUIMenu* menu = static_cast<cUIMenu*>(widget);
+        mMenuCtrl[1].mpPlayerMenu = 0;
+        menu->setFocus(true);
+        mMenuCtrl[1].mpPlayerMenu = menu;
+        menu->mAttr.mOrientation = 1;
+        menu->mCreateThread = 1;
+    } else if (widget->getHashName() == GetHashValue32("Player1 title") ||
+               widget->getHashName() == GetHashValue32("Player1 name")) {
+        cBENewPlayerInterface* players =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        cBECharacterInterface* characters =
+            static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+        static_cast<cUIText*>(widget)->setAsciiString(characters->getShortName(players->getHumanRider(false)));
+    } else if (widget->getHashName() == GetHashValue32("Player2 title") ||
+               widget->getHashName() == GetHashValue32("Player2 name")) {
+        cBENewPlayerInterface* players =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        cBECharacterInterface* characters =
+            static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+        static_cast<cUIText*>(widget)->setAsciiString(characters->getShortName(players->getHumanRider(true)));
+    } else if (widget->getHashName() == GetHashValue32("player1 info")) {
+        mMenuCtrl[0].mpGroup = static_cast<cUIGroup*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("player2 info")) {
+        mMenuCtrl[1].mpGroup = static_cast<cUIGroup*>(widget);
+    } else {
+        char name[3];
+        name[2] = '\0';
+        for (int player = 0; player < 2; player++) {
+            cBraggingRightsMenu& menuCtrl = mMenuCtrl[player];
+            for (int row = 0; row < 8; row++) {
+                name[0] = '1' + player;
+                name[1] = '1' + row;
+                unsigned int hash = GetHashValue32(name);
+                if (widget->getHashName() == hash) {
+                    cUIListBox* listBox = static_cast<cUIListBox*>(widget);
+                    menuCtrl.mpListBox[row] = listBox;
+                    listBox->setMiscData(player);
+                    listBox->setOrientation(0);
+                    listBox->setUseStaticColour(true);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FD38);
 
