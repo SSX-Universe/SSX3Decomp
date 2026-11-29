@@ -82,11 +82,17 @@ def main():
 
     matched, pct, notes = match_rules.compare(left, right)
     # A MATCH can still hide a wrong string literal: data names aren't compared, so check the bytes.
-    wrong = check_strings.wrong_literals(left, right, check_strings.sections(unit["base_path"]),
-                                         open(check_strings.ELF, "rb").read())
+    secs = check_strings.sections(unit["base_path"])
+    retail = open(check_strings.ELF, "rb").read()
+    wrong = check_strings.wrong_literals(left, right, secs, retail)
     if wrong:
         matched = False
         notes = ["WRONG STRING LITERAL: " + "; ".join(wrong)] + notes
+    # ...and a wrong float constant: $gp-relative .lit4 loads are only compared by name.
+    wrongf = check_strings.wrong_floats(left, right, secs, retail)
+    if wrongf:
+        matched = False
+        notes = ["WRONG FLOAT CONSTANT: " + "; ".join(wrongf)] + notes
     lr, rr = match_rules.rows(left), match_rules.rows(right)
     note = f" ({'; '.join(notes)})" if notes else ""
     print(f"{symbol}: {'MATCH' if matched else f'{pct:.2f}%'}{note}  (target {left.get('size')} bytes, current {right.get('size')} bytes)")

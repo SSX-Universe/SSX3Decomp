@@ -55,6 +55,31 @@ def sections(path):
     return out
 
 
+GP = 0x004A30F0
+RETAIL_GP = re.compile(r"(-?0x[0-9a-fA-F]+)\(gp\)")
+OWN_LIT4 = re.compile(r"\[\.lit4\](?:\+(0x[0-9a-fA-F]+))?\(gp\)")
+
+
+def wrong_floats(left, right, secs, retail):
+    """The $gp-relative .lit4 constants of one function that differ from retail, as messages. check_func counts
+    `lwc1 f0, -0x54fc(gp)` against `lwc1 f0, [.lit4]+0xc(gp)` as a data rename without comparing the values."""
+    problems = []
+    lit4 = secs.get(".lit4", b"")
+    for (a, _), (b, _) in zip(match_rules.rows(left), match_rules.rows(right)):
+        ma, mb = RETAIL_GP.search(a), OWN_LIT4.search(b)
+        if not ma or not mb or match_rules._strip_syms(a) != match_rules._strip_syms(b):
+            continue
+        addr = GP + int(ma.group(1), 16)
+        off = int(mb.group(1) or "0", 16)
+        if off + 4 > len(lit4) or addr - FILE_DELTA + 4 > len(retail):
+            continue
+        want, have = retail[addr - FILE_DELTA:addr - FILE_DELTA + 4], lit4[off:off + 4]
+        if want != have:
+            fw, fh = struct.unpack("<f", want)[0], struct.unpack("<f", have)[0]
+            problems.append(f"retail 0x{addr:08X} is {fw:g} (0x{want[::-1].hex().upper()}), the C++ has {fh:g}")
+    return problems
+
+
 def wrong_literals(left, right, secs, retail):
     """The string literals of one function (objdiff JSON symbols) that differ from retail, as messages."""
     problems, seen = [], set()
