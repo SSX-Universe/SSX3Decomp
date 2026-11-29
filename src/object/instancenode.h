@@ -205,6 +205,7 @@ struct tMakeDeadData {
 // An instance that fades out after dying. Only the members used by decompiled code are declared.
 class cDeadFadeNode : public cInstanceNode {
 public:
+    cDeadFadeNode(const int id, tInstanceRecord* instance, struct tMakeDeadFadeData* data, cInstanceNode* oldNode);
     cDeadFadeNode(const int id, cBxReplayFrame* data);
 
     virtual void loseFocus();
@@ -219,5 +220,9 @@ public:
     /* 0x34 */ float DistRate;
     /* 0x38 */ t4Matrix* AnimMats;
 };
+
+// Gives the instance a node of the given type, replacing its current one unless that one stays. Returns -1
+// for a new node, 1 when the current node stays and 0 when it was only destroyed.
+int checkActiveNode(cInstanceNode* node, int type, void* data);
 
 #endif /* OBJECT_INSTANCENODE_H */

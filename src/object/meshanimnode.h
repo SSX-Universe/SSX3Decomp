@@ -23,6 +23,8 @@ public:
 
     char Unknown28[0x688]; // the per-mesh rotations, positions and velocities
     /* 0x6B0 */ int Type;
+    /* 0x6B4 */ float Drag;
+    /* 0x6B8 */ char Unknown6B8[0x8]; // the size retail allocates is 0x6C0
 };
 
 #endif /* OBJECT_MESHANIMNODE_H */
