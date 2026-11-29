@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "dirtysock/lobbyapi.h"
+#include "bx/bxstring.h"
 
 struct BuddyApiMsgT;
 struct BuddyApiRefT;
@@ -46,6 +47,24 @@ public:
     /* 0xE4 */ char UnknownE4[0xC];
 };
 
+// One online account's details as the create screens edit them (no source name). Size 0x50.
+struct tUnknownNetAccount {
+    /* 0x00 */ cBXString Unknown00; // shown in EnterAccountName
+    /* 0x04 */ cBXString Unknown04; // shown masked in EnterPassword
+    /* 0x08 */ cBXString Unknown08; // shown masked in EnterConfirmPassword
+    /* 0x0C */ cBXString Unknown0C; // e-mail
+    /* 0x10 */ cBXString Unknown10;
+    /* 0x14 */ char Unknown14[0x14];
+    /* 0x28 */ int Unknown28; // the LBMonth entry's data
+    /* 0x2C */ int Unknown2C; // the LBDay entry's data
+    /* 0x30 */ char Unknown30[0x4];
+    /* 0x34 */ int Unknown34; // the LBGender entry's data
+    /* 0x38 */ int Unknown38; // LBInformYesNo
+    /* 0x3C */ int Unknown3C; // LBShareInfoYesNo
+    /* 0x40 */ int Unknown40; // LBLegalYesNo
+    /* 0x44 */ char Unknown44[0xC];
+};
+
 // The online lobby (names from the July 17 prototype). Only the members and methods used by decompiled code
 // are declared.
 class LobbyMan {
@@ -54,6 +73,7 @@ public:
     // Creates the instance (allocation tag "LobbyMan", 0x300 bytes) and stores it in D_004A3028 (unnamed).
     static void func_0025B650();
     void func_0025B800(); // unnamed; resets the connection state
+    void func_0025B9C8(tUnknownNetAccount* account); // unnamed; submits the account
     void func_0025A6F8(); // unnamed
     void func_0025AA98(); // unnamed; called while LobbyApi is set
     const char* func_0025DA90(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
@@ -101,6 +121,9 @@ public:
     /* 0x54 */ LobbyApiRefT* LobbyApi;
     /* 0x58 */ char Unknown58[0x2C];
     /* 0x84 */ char* Unknown84;
+    /* 0x88 */ char Unknown88[0x1D8];
+    /* 0x260 */ tUnknownNetAccount Unknown260;
+    /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300
 };
 
 // The lobby and buddy managers' instances (unnamed globals).

@@ -56,14 +56,21 @@ public:
     void func_001A9668(cUIState* state, unsigned int event);
     void func_001A9710(cUIState* state, unsigned int event);
     void func_001A93D0(cUIState* state, unsigned int event);
+    // Writes one '*' per character of text (at least one space) into Unknown05C (unnamed).
+    void func_001A98B8(const char* text);
+    void func_001A9930(); // unnamed
     // Pushes popup on the UI stack, or redraws it if it is already showing (unnamed).
     void func_001A9BC0(cScreenPopup* popup);
 
     /* 0x048 */ int Unknown48; // set to 1 by onGainFocus
-    /* 0x04C */ char Unknown04C[0x650];
+    /* 0x04C */ char Unknown04C[0x10];
+    /* 0x05C */ char Unknown05C[0x40]; // the last string func_001A98B8 masked
+    /* 0x09C */ char Unknown09C[0x600];
     /* 0x69C */ cUIState* Unknown69C; // a popup whose events go to func_001A94E0
     /* 0x6A0 */ cScreenPopup* mPopup; // made on first use by createPopup
-    /* 0x6A4 */ char Unknown6A4[0x2C];
+    /* 0x6A4 */ char Unknown6A4[0x4];
+    /* 0x6A8 */ int Unknown6A8; // cleared by the derived screens' constructors
+    /* 0x6AC */ char Unknown6AC[0x24];
 };
 
 // Empty in retail; in the festatenetaccount unit.

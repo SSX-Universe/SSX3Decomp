@@ -70,6 +70,12 @@ public:
     void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; }
     void setReceivePrevCommand(bool receive) { mbReceivePrev = receive; }
     void setLayerOffset(int offset) { miLayerOffset = offset; }
+    // Element type 3 is a string ID.
+    void setPopupMessage(unsigned int stringID)
+    {
+        mtMessage.eType = 3;
+        mtMessage.Data = stringID;
+    }
     // Element type 1 is a wide string.
     void setPopupMessage(const unsigned short* message)
     {

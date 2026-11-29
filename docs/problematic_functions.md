@@ -577,3 +577,11 @@ entries with a pointer to entry 0's mTimer (this+0x1C) and writes the new entry 
 this+i*32; ours uses one pointer. Tried: indexing mEntries[i] throughout (43.46%), testing inactive first (26.12%).
 The parameter order is a guess from the entry's field order.
 - bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
+
+## fe/festatenetcreate: `func_001BC290__23cFEStateCreateDuplicate` (99.2%), `onCreateScreen__17cFEStateLobbyMenu` (98.7%), `func_001BB9B0__19cFEStateCreateStep2ii` (95.2%)
+- func_001BC290: only the order of the popup message's two stores differs.
+- cFEStateLobbyMenu::onCreateScreen: the last virtual call uses v1/v0 the other way round.
+- func_001BB9B0 (days in a month): retail's conditional moves have the opposite polarity; the ternary forms are worse.
+- Left in asm: `func_001B9558` and `func_001BA110` (chains of conditions). Retail builds each step with `movn` from a
+  register holding 1; every form tried here gives `sltu` (best 67%).
+
