@@ -145,12 +145,14 @@ public:
     // user is true for the player's own move, which remembers where it came from.
     void kbMoveLeft(bool user);
     void kbMoveRight(bool user);
+    void kbMoveUp(bool user);
     void kbMoveDown(bool wrap);
     bool handleMovementDownFromQuickKeyRow(bool wrap);
     bool handleMovementDownToLast(bool wrap);
     bool handleMovementDownFromLast(bool wrap);
     bool handleMovementUpFromLast(bool wrap);
     bool handleMovementUpFromQuickKeyRow(bool wrap);
+    bool handleMovementUpFromNumberRow(bool wrap);
     void checkAndFixConflict();
     void moveUpRows();
     void moveDownRows();
