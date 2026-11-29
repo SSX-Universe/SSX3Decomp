@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,174 | 34.25% |
-| Partial | 59 | 0.39% |
-| Not started | 9,874 | 65.36% |
+| Matching | 5,202 | 34.43% |
+| Partial | 60 | 0.40% |
+| Not started | 9,845 | 65.17% |
 | **Total** | **15,107** | |
 
-Code matched: 620,208 of 3,330,556 bytes (18.62%).
+Code matched: 621,728 of 3,330,556 bytes (18.67%).
 
 ## Per-file summary
 
@@ -52,6 +52,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 43 | 0 | 5 | 48 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `ai/ai` | 40 | 0 | 20 | 60 |
+| `online/sharedloginman` | 39 | 0 | 6 | 45 |
 | `be/beintplayer` | 37 | 0 | 19 | 56 |
 | `world/worldcache` | 34 | 1 | 5 | 40 |
 | `ai/rideranim` | 33 | 1 | 0 | 34 |
@@ -74,15 +75,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/splinemodifier` | 22 | 3 | 4 | 29 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
+| `camera/trigger/cameratriggervolumes` | 23 | 1 | 28 | 52 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
 | `be/beintnewrace` | 23 | 0 | 7 | 30 |
-| `camera/trigger/cameratriggervolumes` | 23 | 0 | 29 | 52 |
 | `sound/bankmonitor` | 23 | 0 | 13 | 36 |
 | `visualfx/avalanche` | 23 | 0 | 17 | 40 |
 | `fe/ovstatepause` | 22 | 0 | 6 | 28 |
 | `main/loadscreens` | 22 | 0 | 23 | 45 |
+| `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
@@ -93,7 +95,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 18 | 0 | 9 | 27 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `luno/lunotable` | 17 | 0 | 10 | 27 |
-| `online/sharedloginman` | 17 | 0 | 28 | 45 |
 | `render/font` | 16 | 1 | 4 | 21 |
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ui/uistatestack` | 15 | 2 | 5 | 22 |
@@ -101,7 +102,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `fe/ovstates` | 15 | 1 | 21 | 37 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
-| `replay/replaysaveload` | 16 | 0 | 13 | 29 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `world/world` | 16 | 0 | 3 | 19 |
 | `camera/camera` | 15 | 0 | 8 | 23 |
@@ -26337,7 +26337,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggervolumes`
 
-23 matching, 0 partial, 29 not started (52 total)
+23 matching, 1 partial, 28 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26355,6 +26355,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptRelativeAlgorithm::~cScriptRelativeAlgorithm(void)` | Matching | 100.00% | 48 |
 | `get_camvolume(char**, cCTVolume*&)` | Matching | 99.82% | 456 |
 | `get_cCTVolumeEllipse(char**, cCTVolumeEllipse&)` | Matching | 98.33% | 240 |
+| `get_camspline(char**, cCTSpline*&)` | Partial | 95.67% | 592 |
 | `cScriptAlgorithm::~cScriptAlgorithm(void)` | Matching | 0.00% | 48 |
 | `cCTObject::pos` | Matching | 0.00% | 8 |
 | `cCTObject::heading` | Matching | 0.00% | 8 |
@@ -28611,16 +28612,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/sharedloginman`
 
-17 matching, 0 partial, 28 not started (45 total)
+39 matching, 0 partial, 6 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tUnknownLoginState::tUnknownLoginState(void)` | Matching | 100.00% | 40 |
+| `func_002660C8(char const *, char const *, void const *, int)` | Matching | 99.94% | 128 |
+| `func_00265880()` | Matching | 99.93% | 56 |
+| `func_00266170(const char*, int, const void*)` | Matching | 99.92% | 104 |
+| `func_002661D8(char const *, char const *, void const *)` | Matching | 99.92% | 104 |
+| `func_00265D68()` | Matching | 99.92% | 48 |
+| `func_00266240(const char*, const void*)` | Matching | 99.91% | 88 |
+| `tUnknownLoginState::func_002662E8(int, int)` | Matching | 99.86% | 56 |
+| `func_002659E8()` | Matching | 99.85% | 80 |
+| `func_002658B8()` | Matching | 99.80% | 40 |
+| `func_00266148()` | Matching | 99.80% | 40 |
+| `tUnknownLoginState::func_00266298(char *, int)` | Matching | 99.80% | 40 |
+| `tUnknownLoginState::func_002662C0(char *, int)` | Matching | 99.80% | 40 |
+| `func_00266320()` | Matching | 99.80% | 40 |
+| `func_00266060(const void*)` | Matching | 99.75% | 64 |
 | `func_00266728(void*, int, int)` | Matching | 99.29% | 56 |
+| `func_00266550(char*)` | Matching | 98.90% | 40 |
+| `func_00265CB0()` | Matching | 95.36% | 88 |
 | `func_00265F18(const char*)` | Matching | 95.00% | 80 |
 | `func_00265F68(const char*)` | Matching | 95.00% | 80 |
+| `func_00265FB8(const char*, const void*)` | Matching | 94.91% | 88 |
+| `tUnknownLoginState::~tUnknownLoginState(void)` | Matching | 94.44% | 72 |
 | `tUnknownLoginState::func_00265E80` | Matching | 94.39% | 72 |
 | `tUnknownLoginState::func_00265E40` | Matching | 93.69% | 64 |
 | `tUnknownLoginState::func_00265EC8` | Matching | 92.79% | 56 |
+| `func_00265A38()` | Matching | 91.58% | 48 |
+| `func_00265D08()` | Matching | 91.58% | 48 |
+| `func_00265D38()` | Matching | 91.58% | 48 |
 | `func_00266760(void*, char*)` | Matching | 90.00% | 40 |
 | `func_00266010(const void*)` | Matching | 89.90% | 40 |
 | `func_00266038(const void*)` | Matching | 89.90% | 40 |
@@ -29052,7 +29075,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replaysaveload`
 
-16 matching, 0 partial, 13 not started (29 total)
+22 matching, 0 partial, 7 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29062,6 +29085,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::writeFrames` | Matching | 100.00% | 352 |
 | `cReplay::writeInputStart` | Matching | 100.00% | 48 |
 | `cReplay::writeCheckSumStart` | Matching | 100.00% | 24 |
+| `cReplayFramePtr::func_00272210` | Matching | 100.00% | 8 |
+| `cReplayFramePtr::func_00272238` | Matching | 100.00% | 8 |
+| `cReplayFramePtr::func_00272240` | Matching | 100.00% | 8 |
 | `cReplay::writeHeaderStart` | Matching | 99.97% | 152 |
 | `cReplay::getSaveData(tReplayMemCardBlock **, int &)` | Matching | 98.85% | 384 |
 | `cReplay::load(char *)` | Matching | 98.80% | 336 |
@@ -29071,7 +29097,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::writeSetup(char *, int)` | Matching | 95.00% | 80 |
 | `cReplay::writeFrameCount` | Matching | 95.00% | 80 |
 | `cReplay::writeCheckSum` | Matching | 95.00% | 80 |
+| `func_002718A8(const char*, ...)` | Matching | 93.75% | 64 |
 | `cReplayHighlight::reset` | Matching | 92.86% | 56 |
+| `cReplayFramePtr::getReadPos(tFramePos &)` | Matching | 75.00% | 16 |
+| `cReplayFramePtr::setReadPos(tFramePos const &)` | Matching | 75.00% | 16 |
 
 ### `sce/crt0`
 
