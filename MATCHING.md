@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,694 | 31.07% |
+| Matching | 4,695 | 31.08% |
 | Partial | 52 | 0.34% |
-| Not started | 10,361 | 68.58% |
+| Not started | 10,360 | 68.58% |
 | **Total** | **15,107** | |
 
-Code matched: 563,456 of 3,330,556 bytes (16.92%).
+Code matched: 563,520 of 3,330,556 bytes (16.92%).
 
 ## Per-file summary
 
@@ -117,9 +117,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `ui/uidef` | 13 | 0 | 2 | 15 |
+| `ui/uiengine` | 13 | 0 | 4 | 17 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 4 | 16 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
-| `ui/uiengine` | 12 | 0 | 5 | 17 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `visualfx/splashfx` | 11 | 1 | 7 | 19 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
@@ -29027,12 +29027,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiengine`
 
-12 matching, 0 partial, 5 not started (17 total)
+13 matching, 0 partial, 4 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `UIAsciiToUnicode(unsigned short*, const char*)` | Matching | 100.00% | 48 |
 | `cUIEngine::cUIEngine(void)` | Matching | 100.00% | 104 |
+| `cUIEngine::update` | Matching | 100.00% | 64 |
 | `cUITextureBank::getElementByHashname(unsigned int)` | Matching | 100.00% | 56 |
 | `cUIFontInterface::getFontByHashName(unsigned int)` | Matching | 100.00% | 72 |
 | `cUIFontInterface::addFontEntry(int, char *, unsigned int)` | Matching | 100.00% | 56 |
