@@ -39,7 +39,8 @@ public:
     void resolveGroundMotion();
 
     /* 0x44 */ cRiderSphereTree* BoardSphereTree;
-    /* 0x48 */ char Unknown48[0x28]; // BoardIntersectBox (tBoundBox) in the PSP build
+    /* 0x48 */ char Unknown48[0x8];
+    /* 0x50 */ tBoundBox BoardIntersectBox; // PSP name
 };
 
 #endif /* AI_MOTION_WIPEOUTMOTION_H */
