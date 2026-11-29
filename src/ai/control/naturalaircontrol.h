@@ -15,6 +15,8 @@ struct tNaturalAirCmd {
     /* 0x0 */ int GrabID : 8;
     /* 0x0 */ int CruiseTurn : 6;
     /* 0x4 */ int CruiseCrouch : 6;
+
+    void setCruiseTurn(float value) { CruiseTurn = static_cast<int>(value * 31.0f); }
 };
 
 // The natural air control's saved state (PSP names, 4-byte bool). Size 0x14.
