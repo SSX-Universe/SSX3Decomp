@@ -1,6 +1,6 @@
 # sound/musicsys: cMusicSys
 
-The PSP build has no cMusicSys, so the PS2 unit (85 functions, all still `func_`) has to be named from the
+The PSP build has no cMusicSys, so the PS2 unit (85 functions, most still `func_`) has to be named from the
 prototypes. What is known so far:
 
 ## Class layout
@@ -27,3 +27,15 @@ IsSongPlaying, SetShortcut(int), GetOnShortcut, MUSIC_SetDelay, MUSIC_GetCurrent
 MUSIC_GetDefaultActiveMap, MUSIC_StoreDefaultActiveMap, MUSIC_GetNumActiveSongs, MUSIC_GetNumFESongs,
 MUSIC_GetNumSongs, MUSIC_GetStreamHandle, MUSIC_SongName, MUSIC_LoopName (PS2 demo). The global is `gMusicSys`
 (assert `gMusicSys->GetMPFFile() != NULL`).
+
+## Layout used by the decompiled code (src/sound/musicsys.h)
+- cMusicSys: 0x0 virtual-base pointer; 0x4 `Songs[64]` (pointers to song configurations, indexed by the current
+  song in func_002B4908); 0x124 `SongNames[64][11]`; 0x3E8 the number of played songs and 0x3F8 their 64-bit mask
+  (func_002B3FE8); 0x408 the stream object; 0x420 `SongGroups[64][5]` and 0x920 `GroupPlayCounts[5]`; 0x934,
+  0x2234, 0x3B34 the display title, artist and album rows (100 bytes each, 64 songs); 0x5438 an ASYNCFILE handle;
+  0x5440 the vtable pointer. It calls its own vtable slots at +0x8 and +0x18.
+- tUnknownMusicStream (the object at 0x408): its first word points to a song configuration; 0x90 of that is a
+  tempo in beats per minute (func_002B2690 returns 60.0f / tempo * 1000.0f, a beat in ms).
+- Still in asm among the small ones: func_002B27C0 (needs the class with the 0x60-byte records at 0xACC),
+  func_002B2850 (needs the virtual-base chain), func_002B3A98 / func_002B4978 (declared as free functions in
+  sound/ssxaudio.h; they look like cMusicSys members and can move into the class with a later edit there).
