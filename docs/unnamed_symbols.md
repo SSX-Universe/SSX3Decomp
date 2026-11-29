@@ -278,3 +278,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe (cFEStateMPCircuit): `func_001A34A0__17cFEStateMPCircuitP8cUIThing`, called by onCreateScreen with the screen's "ListBox" object.
 - `0x0043FA88` `D_0043FA88` (char[20][8]): the strings cBECharacterInterface::func_0014EEC8 returns for fields 10-29.
 - `0x00530990` `D_00530990`: records of 0x88 bytes per character starting with a name string (tUnknownCharacterNames).
+- `0x004A46B8`-`0x004A46D8` (gp+0x15C8..0x15E8): the shell renderer settings edited by cShellRendererMenu (enable, model and shell texture ids, near and far planes, distance scale, depth scale and brightness, max shells).
