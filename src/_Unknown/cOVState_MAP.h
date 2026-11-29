@@ -28,6 +28,7 @@ public:
     void showIndicators();
     void setupScreenExit();
     void cleanupIndicators();
+    void hideIndicators();
     void setWidgetHiliteColor(cUIText* text, bool hilite);
     void setWidgetUnHiliteColor(cUIText* text, bool hilite);
     void onMenuGainFocus(cUIGroup *);

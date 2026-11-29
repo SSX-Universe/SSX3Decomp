@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "be/belibrary.h"
+#include "fe/ovstates.h"
 
 enum eMapState {
     kMAPSTATE_SELECTPEAK = 0,
@@ -41,6 +42,15 @@ class cUITemplate_MAP {
 public:
     void onCreateScreen(class cUIScreen* screen, class cUIState* state);
     void onUpdate();
+    void onGainFocus();
+    void onDestroyScreen();
+    // 1 when the screen should close.
+    int onWidgetEvent(cUIThing* widget, unsigned int event);
+    // Hides the map as the screen starts to leave (PSP name).
+    void setupScreenExit();
+    // Unnamed (see docs/unnamed_symbols.md): takes the peak from the race location unless a peak event is selected.
+    static void func_002006B8();
+    void setWidgetHiliteColor(cUIText* text, bool hilite);
     bool onInputBegin(cUIInput* input);
     void onInputAlways(cUIInput* input);
     void onWidgetCreate(cUIThing* widget);
@@ -84,6 +94,24 @@ public:
     /* 0x2E8 */ class cUIScreen* mpScreen; // PSP 0x118
     /* 0x2EC */ class cUIState* mpState;
     /* 0x2F0 */ bool mScreenExiting;
+};
+
+// The overlay that shows the world map to travel (PSP name; it holds the map template as its first member).
+// Retail vtable 0x004733F8.
+class cOVState_TRANSPORT : public cOVState {
+public:
+    virtual void onCreateScreen();
+    virtual void onDestroyScreen();
+    virtual void onGainFocus(cUIState* state);
+    virtual bool onGainTransition(bool gained);
+    virtual bool onInputBegin(cUIInput* input);
+    virtual void onInputAlways(cUIInput* input);
+    virtual void onUpdate();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+
+    /* 0x9C */ cUITemplate_MAP mMap;
 };
 
 #endif /* FE_OVSTATEMAP_H */
