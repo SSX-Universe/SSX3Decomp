@@ -26,6 +26,7 @@ public:
     int flush() const;
     bool nextInput();
     int numButtons(int pad) const;
+    void init();
     const float* buttonValues(int pad) const;
     int numPads() const { return NumPadDevices; }
     void clearAllVibrations();
@@ -37,7 +38,7 @@ public:
     /* 0x2EE0 */ mutable int CacheReadPos;
     /* 0x2EE4 */ volatile int CacheWritePos;
     /* 0x2EE8 */ int NumPadDevices;
-    /* 0x2EEC */ cPadDevice* PadDevices[1];
+    /* 0x2EEC */ cPadDevice* PadDevices[4]; // init fills up to 4 (1 in the PSP build); size 0x2EFC
 };
 
 // The game's pad cache (small data).
