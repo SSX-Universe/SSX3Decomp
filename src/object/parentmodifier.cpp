@@ -1,4 +1,5 @@
 #include "common.h"
+#include "intersect/worldinttypes.h"
 #include "object/parentmodifier.h"
 #include "replay/frameptr.h"
 #include "object/magnetmodifier.h"
@@ -114,6 +115,29 @@ cMagnetModifier::cMagnetModifier(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/parentmodifier", update__15cMagnetModifier);
+#ifdef SKIP_ASM
+// Moves towards the rider that took the magnet, faster the longer it has been moving. Close enough (or when
+// the step would overshoot), it lets the rider collide with it.
+void cMagnetModifier::update()
+{
+    if (Being >= 0) {
+        Time += cObjectInterface::getUpdateTime();
+        t4Vector delta = cObjectInterface::getPosition(Being) - Offset;
+        float distance = ~delta;
+        if (distance < 50.0f) {
+            AllowCollide = true;
+        } else {
+            t4Vector step = delta * (Speed / distance * Time);
+            if (~step > distance) {
+                AllowCollide = true;
+                step = delta;
+            }
+            Offset += step;
+        }
+        RootTransformDirty = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/parentmodifier", updateRootTransform__15cMagnetModifier);
 #ifdef SKIP_ASM
@@ -125,6 +149,28 @@ void cMagnetModifier::updateRootTransform()
 #endif
 
 INCLUDE_ASM("object/parentmodifier", intersect__15cMagnetModifierR19cWorldIntersectTypeP14tIntersectInfoii);
+#ifdef SKIP_ASM
+// Hits against the magnet's bounding box, reported as hits on its instance.
+int cMagnetModifier::intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags)
+{
+    int count = 0;
+    if (flags & 1) {
+        t3Vector min;
+        t3Vector max;
+        count = type.unknownSlot7(min = BoundBox.MinPoint, max = BoundBox.MaxPoint, info, mesh);
+        for (int i = 0; i < count; i++) {
+            info[i].Init();
+            info[i].HitType = 1;
+            info[i].Inst = Instance;
+            info[i].Mesh = 0;
+            info[i].SphTree = 0;
+            info[i].Ivel = t4Vector::Zero;
+            info[i].Iangvel = t4Vector::Zero;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("object/parentmodifier", runCollide__15cMagnetModifieri);
 #ifdef SKIP_ASM

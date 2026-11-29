@@ -498,3 +498,10 @@ right after the x load. Tried: z in a local before or after the t2Vector, a sepa
 member by member (97.56%, unnatural), and t3Vector or t4Vector copies of Dir (78-80%). The sibling
 FillOrientationFromRiderOrientationInfo matches with the same shape.
 
+## object/parentmodifier: `intersect__15cMagnetModifierR19cWorldIntersectTypeP14tIntersectInfoii` (97.43%), `update__15cMagnetModifier` (97.37%)
+- intersect: only the loop's registers differ (retail leaves a0 free for the loop constants). Calling
+  `unknownSlot7(min = BoundBox.MinPoint, max = BoundBox.MaxPoint, info, mesh)` gives the rest; a `tIntersectInfo&`
+  per element doesn't change it, and a walking pointer is worse.
+- update: retail copies the `operator-` result (`lq`) after loading the 50.0f, ours before it (the same placement
+  problem as `calculateTargetPos__9cComputer`). Putting the constant in a local, or splitting the assignment, is worse.
+

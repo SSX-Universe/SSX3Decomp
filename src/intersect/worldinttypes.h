@@ -14,6 +14,8 @@ enum tIntPrecision {
 
 // The base of a world object's intersection shape (names from the PSP build). Size 0x60. Only the members
 // used by decompiled code are declared.
+struct tIntersectInfo;
+
 class cWorldIntersectType {
 public:
     cWorldIntersectType()
@@ -24,6 +26,13 @@ public:
 
     // Slot 1 of the retail vtable; the others aren't declared yet.
     virtual void Transform(const t4Matrix& matrix, float scale);
+    virtual void unknownSlot2();
+    virtual void unknownSlot3();
+    virtual void unknownSlot4();
+    virtual void unknownSlot5();
+    virtual void unknownSlot6();
+    // Intersects the box with corners min and max, filling in info; returns the number of hits.
+    virtual int unknownSlot7(const t3Vector& min, const t3Vector& max, tIntersectInfo* info, int mesh);
 
     /* 0x00 */ tIntPrecision mPrecision;
     /* 0x04 */ bool isTransformed;

@@ -17,7 +17,7 @@ public:
     /* 0x44 */ bool AllowCollide; // PSP 0x41
 };
 
-// Pulls riders towards an instance. Only the constructor and destructor are declared. Size 0xB0.
+// Pulls riders towards an instance. Size 0xB0.
 class cMagnetModifier : public cTransformModifier, public cMagnetModifierState {
 public:
     cMagnetModifier(tInstanceRecord* instance, const t4Matrix& transform, float radius, float strength);
@@ -33,6 +33,8 @@ public:
     virtual float getRadius() const;
     virtual int getTransformType() const;
     virtual bool runCollide(int index);
+    virtual void update();
+    virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x60 */ t4Matrix Transform;
