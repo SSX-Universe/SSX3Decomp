@@ -91,6 +91,7 @@ public:
     virtual void updateOverlapSystem();
     virtual const tBoundBox* getBoundBox() const; // the first copy's
     virtual int getTransformType() const;
+    virtual void setBoundBox(const tBoundBox& box);
     void update();
     void render();
     void updateNodes();
