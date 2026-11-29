@@ -1,5 +1,6 @@
 #include "visualfx/crowdrender2d.h"
 #include <common.h>
+#include "bx/memman.h"
 
 // The functions in this file have no PSP counterpart, so they keep func_ names (DevvyDont calls them
 // cCrowdRender2D/cCrowdAnim2D methods; see docs/unnamed_symbols.md). They take the object as a plain pointer
@@ -35,12 +36,11 @@ INCLUDE_ASM("visualfx/crowdrender2d", func_002DB890__FPi);
 
 INCLUDE_ASM("visualfx/crowdrender2d", func_002DB980__FPv);
 #ifdef SKIP_ASM
-void* cMemMan_alloc(int size, const char* tag, unsigned int flags, int align);
-
-// Partial: allocates a 0x20-byte object and constructs it from data.
+// Allocates a 0x20-byte object and constructs it from data. The class is not known yet, so the new expression
+// is written as its operator new call followed by the constructor, func_002DB9C8.
 void* func_002DB980(void* data)
 {
-    void* memory = cMemMan_alloc(0x20, D_004875D8, 0x20000000, 0);
+    void* memory = operator new(0x20, D_004875D8, 0x20000000, 0);
     return func_002DB9C8(memory, data);
 }
 #endif
