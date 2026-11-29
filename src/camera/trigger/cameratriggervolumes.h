@@ -24,11 +24,11 @@ public:
         Scale = one;
     }
 
-    virtual t3Vector& pos();
-    virtual float& heading();
-    virtual float& pitch();
-    virtual float& roll();
-    virtual t3Vector& scale();
+    virtual t3Vector& pos() { return Pos; }
+    virtual float& heading() { return Heading; }
+    virtual float& pitch() { return Pitch; }
+    virtual float& roll() { return Roll; }
+    virtual t3Vector& scale() { return Scale; }
 
     /* 0x00 */ t3Vector Pos;
     /* 0x0C */ float Heading;

@@ -190,15 +190,30 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176430);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176438);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176440);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", pos__9cCTObject);
+#ifdef SKIP_ASM
+// cCTObject::pos() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176448);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", heading__9cCTObject);
+#ifdef SKIP_ASM
+// cCTObject::heading() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176450);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", pitch__9cCTObject);
+#ifdef SKIP_ASM
+// cCTObject::pitch() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176458);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", roll__9cCTObject);
+#ifdef SKIP_ASM
+// cCTObject::roll() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176460);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", scale__9cCTObject);
+#ifdef SKIP_ASM
+// cCTObject::scale() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", __9cCTVolume);
 #ifdef SKIP_ASM
