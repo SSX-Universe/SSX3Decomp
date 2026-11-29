@@ -31,6 +31,7 @@ public:
     cMeshAnimFrame() { init(); }
     void init();
     virtual ~cMeshAnimFrame();
+    void transform(const t4Matrix& matrix); // PSP name
 
     /* 0x90 */ t4Matrix FrameMatrix;
 };

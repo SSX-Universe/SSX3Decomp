@@ -37,6 +37,11 @@ public:
     virtual ~cAnimComboNode();
     virtual void loseFocus();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual int getAnimDir() const;
+    virtual bool updateNode();
+    virtual void signal(int signal, float value);
+    virtual void cacheFrame();
+    // Copies every animated mesh's frame matrix into ComboXform.
     void setComboXform();
 
     /* 0x84 */ t4Matrix* ComboXform; // PSP 0x80; one per mesh
