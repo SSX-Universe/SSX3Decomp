@@ -258,6 +258,60 @@ void cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool snap)
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updatePitchBlending__21cLookAtChaseAlgorithmffff);
+#ifdef SKIP_ASM
+// The angle between two directions, 0 when either is too short (t4vect::angleInRadians in the PSP build,
+// inlined here).
+static inline float angleInRadians(const t4Vector& a, const t4Vector& b)
+{
+    float len = EA::Math::fSqrt((a * a) * (b * b));
+    if (len < 0.001f) {
+        return 0.0f;
+    }
+    float c = (a * b) / len;
+    return 1.5707964f - EA::Math::fASin(-1.0f <= c ? EA::Math::fMin(c, 1.0f) : -1.0f);
+}
+
+// 95.44%: float register allocation only (see docs/problematic_functions.md).
+// Eases Pitch toward its last value, using the up or the down smoothness. When the camera turns further than the
+// allowed angle from where it looked at its target, the blend is weakened so it can catch up. The camera target is
+// then moved to the point on the new look line nearest the rider.
+void cLookAtChaseAlgorithm::updatePitchBlending(float maxAngleUp, float maxAngleDown, float smoothnessUp,
+                                                float smoothnessDown)
+{
+    bool up = LastPitch < Pitch;
+    float smoothness, maxAngle;
+    if (up) {
+        smoothness = smoothnessDown;
+        maxAngle = maxAngleDown;
+    } else {
+        smoothness = smoothnessUp;
+        maxAngle = maxAngleUp;
+    }
+    float oldPitch = Pitch;
+    Pitch = smoothness * LastPitch + (1.0f - smoothness) * oldPitch;
+
+    t4Vector toTarget = CamTargetPos - Position;
+    t4Vector look;
+    calcLookVectorFromPitchAndHeading(&look);
+    float angle = angleInRadians(toTarget, look);
+
+    float limit = maxAngle * 0.017453294f;
+    float historyFactor;
+    if (limit < angle) {
+        historyFactor = smoothness / (angle / limit);
+    } else {
+        historyFactor = smoothness;
+    }
+    LastPitch = Pitch = historyFactor * LastPitch + (1.0f - historyFactor) * oldPitch;
+
+    t4Vector newLook;
+    calcLookVectorFromPitchAndHeading(&newLook);
+    t4Vector offset = Target->getPosition() - Position;
+    t4Vector along = newLook * ((offset * newLook) / (newLook * newLook));
+    CamTargetPos = Position + along;
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateDebugCam__21cLookAtChaseAlgorithm);
 #ifdef SKIP_ASM
