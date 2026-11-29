@@ -464,6 +464,42 @@ void cFEStateRequestLine::updateHelpText(int song)
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", updateButtonsText__19cFEStateRequestLinei);
+#ifdef SKIP_ASM
+// Sets the select button's prompt for the highlighted song, and hides the preview button for songs that
+// can't be previewed in a game.
+void cFEStateRequestLine::updateButtonsText(int song)
+{
+    if (mpSelectButtonText) {
+        bool show = false;
+        mpSelectButtonText->setAsciiString(" ");
+        mpSelectButtonText->setVisible(false);
+        mpSelectButtonIcon->setVisible(false);
+        if (isSongOwned(song)) {
+            if (!isOnlySongInPlaylist(song) && isSongSelected(song)) {
+                show = true;
+                mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNRemSong"));
+            } else if (!isSongSelected(song)) {
+                show = true;
+                mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNAddSong"));
+            }
+        } else if (mInStore && (mMoney >= getSongCost(song) || getNumOwnedSongs() < 6)) {
+            show = true;
+            mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_16BuyMusicTracks"));
+        }
+        if (show) {
+            mpSelectButtonText->setVisible(true);
+            mpSelectButtonIcon->setVisible(true);
+        }
+    }
+    if (SSXApp->InGame() && !isSongOwned(song)) {
+        mpPreviewButtonText->setVisible(false);
+        mpPreviewButtonIcon->setVisible(false);
+    } else {
+        mpPreviewButtonText->setVisible(true);
+        mpPreviewButtonIcon->setVisible(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", updateCash__19cFEStateRequestLine);
 #ifdef SKIP_ASM
