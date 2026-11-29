@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,809 | 31.83% |
+| Matching | 4,826 | 31.95% |
 | Partial | 54 | 0.36% |
-| Not started | 10,244 | 67.81% |
+| Not started | 10,227 | 67.70% |
 | **Total** | **15,107** | |
 
-Code matched: 579,440 of 3,330,556 bytes (17.40%).
+Code matched: 580,904 of 3,330,556 bytes (17.44%).
 
 ## Per-file summary
 
@@ -27,8 +27,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 155 | 0 | 18 | 173 |
 | `scripter/ssxscriptengine` | 122 | 2 | 48 | 172 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
+| `inseq/inseq` | 99 | 1 | 27 | 127 |
 | `wscript/wscriptman` | 86 | 1 | 22 | 109 |
-| `inseq/inseq` | 83 | 1 | 43 | 127 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
@@ -415,6 +415,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEStateLodgeRiderDetail_onWidgetCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_onCreateScreen` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEStateLodge_onPopupEvent` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_onWidgetCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_onWidgetEvent` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_onWidgetMenu` | 1 | 0 | 0 | 1 |
@@ -2711,7 +2712,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cFEStateLodge_onPopupEvent`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateLodge::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.69% | 776 |
 
 ### `_Unknown/cFEStateLodge_onWidgetCreate`
 
@@ -26674,7 +26679,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-83 matching, 1 partial, 43 not started (127 total)
+99 matching, 1 partial, 27 not started (127 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26682,7 +26687,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerChannelSpline::Update(float, float, int &)` | Matching | 100.00% | 224 |
 | `cInSeq::ReadyPlayer(char const *)` | Matching | 100.00% | 112 |
 | `cInSeq::RecyclePlayer(int)` | Matching | 100.00% | 168 |
+| `cInSeq::RecycleAll` | Matching | 100.00% | 80 |
+| `cInSeq::Preview(int, cInSeqComm *)` | Matching | 100.00% | 48 |
 | `cInSeq::Play(int, bool)` | Matching | 100.00% | 48 |
+| `cInSeq::PlayAll(bool)` | Matching | 100.00% | 88 |
+| `cInSeq::StopAll` | Matching | 100.00% | 80 |
+| `cInSeq::PauseAll` | Matching | 100.00% | 80 |
+| `cInSeq::ResumeAll` | Matching | 100.00% | 80 |
 | `cInSeq::GetPlayer(int)` | Matching | 100.00% | 32 |
 | `cScriptPlayerChannelBlock::Stop` | Matching | 100.00% | 104 |
 | `cScriptPlayerChannelBlock::Update(float, float, int &)` | Matching | 100.00% | 280 |
@@ -26702,10 +26713,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerMain::Init(char const *, cInSeq *, int)` | Matching | 100.00% | 312 |
 | `cScriptPlayerMain::SetPlaySpeed(float)` | Matching | 100.00% | 8 |
 | `cScriptPlayerMain::Play(bool)` | Matching | 100.00% | 48 |
+| `cScriptPlayerMain::SetLoop(bool)` | Matching | 100.00% | 8 |
+| `cScriptPlayerMain::StepNextFrame` | Matching | 100.00% | 16 |
 | `cScriptPlayerMain::Stop` | Matching | 100.00% | 208 |
 | `cScriptPlayerMain::Pause` | Matching | 100.00% | 32 |
 | `cScriptPlayerMain::Resume` | Matching | 100.00% | 40 |
 | `cScriptPlayerMain::GetHeader(char const *)` | Matching | 100.00% | 32 |
+| `cScriptPlayerMain::GetProjectID(char const *)` | Matching | 100.00% | 8 |
+| `cScriptPlayerMain::GetDataSize(char const *)` | Matching | 100.00% | 8 |
 | `cScriptPlayerMain::GetNumEntities(char const *)` | Matching | 100.00% | 8 |
 | `cScriptPlayerMain::GetScriptLength` | Matching | 100.00% | 152 |
 | `cScriptPlayerMain::GetInSeqCommInterface` | Matching | 100.00% | 32 |
@@ -26751,13 +26766,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerChannelSpline::Stop` | Matching | 90.00% | 40 |
 | `cInSeq::~cInSeq(void)` | Matching | 90.00% | 40 |
 | `cInSeq::Stop(int)` | Matching | 90.00% | 40 |
+| `cInSeq::Pause(int)` | Matching | 90.00% | 40 |
+| `cInSeq::Resume(int)` | Matching | 90.00% | 40 |
 | `cScriptMemOp::operator delete(void *)` | Matching | 89.90% | 40 |
+| `cInSeq::GetScriptDataProjectID(char const *)` | Matching | 87.50% | 32 |
+| `cInSeq::GetScriptDataSize(char const *)` | Matching | 87.50% | 32 |
+| `cInSeq::GetScriptDataNumEntities(char const *)` | Matching | 87.50% | 32 |
 | `cScriptPlayerMain::Play` | Matching | 87.50% | 32 |
 | `cScriptPlayerEntity::GetChannel(int)` | Matching | 83.33% | 24 |
 | `cScriptPlayerMain::GetEntity(int)` | Matching | 83.33% | 24 |
 | `cScriptPlayerEntity::GetScriptLength` | Matching | 75.00% | 16 |
 | `cScriptPlayerEntity::GetNumVariations` | Matching | 75.00% | 16 |
 | `cScriptPlayerEntity::GetType` | Matching | 75.00% | 16 |
+| `cScriptPlayerMain::GoToFrame(int)` | Matching | 75.00% | 16 |
 | `cScriptPlayerMain::SetUserData(void *)` | Matching | 75.00% | 16 |
 | `cScriptPlayerChannelSpline::IsPlaying` | Matching | 75.00% | 16 |
 | `cScriptPlayerChannelBlock::IsPlaying` | Matching | 75.00% | 16 |
