@@ -112,6 +112,8 @@ public:
     virtual bool onInput(const cUIInput* input); // slot 4 (retail vtable 0x494670)
     bool hasFocus() const { return mAttrScreen.mFocused; }
     cUIThing* getObjectByHashName(unsigned int hashname);
+    // Creates the object with this hash name from the object block, or returns 0.
+    cUIThing* createObjectByHashName(unsigned int hashname);
     cUIThread* playFrame(unsigned short frame, cUIThread::tType type);
     void parseKeyframeSpawn(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void jumpToFrame(unsigned short frame);
@@ -139,6 +141,7 @@ public:
 // A scroll bar. Only the overrides used by decompiled code are declared.
 class cUIScrollBar : public cUIThing {
 public:
+    virtual ~cUIScrollBar();
     virtual void setUIData(tUIBaseObject* data);
     virtual void render2D(float x, float y);
 
