@@ -251,3 +251,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - util/bxps2memcard: `func_002C53E0__11cPS2MemCardiPUs` (int device, unsigned short* text), a cPS2MemCard member that writes a device's status line (card state at this + 0x184 + device * 0x14). cPS2MemCard::GetStatus(unsigned short*) calls it with the current device (0x0C).
 - `0x004A2C70` `D_004A2C70` (cGameModeMan*, gp-0x480): a second pointer to the game mode manager, set by cGameModeMan::getGM next to _12cGameModeMan$instance (0x004A2C6C); cGMFreestyleHandler::getHeatScore reads iHeatNum through it.
 - `0x00246278` and `0x002464E8` (cGameLoadState methods taking the widget): onWidgetCreate calls 0x00246278 for game path 2 (a multiplayer match) and 0x002464E8 otherwise.
+- bx/memman: `D_004A3E84` (int, 0 in the image), the flags argument that the plain operator new (__builtin_new, __builtin_vec_new) passes to new(size, "default", flags, 0). D_004A3E88 is that "default" string.
