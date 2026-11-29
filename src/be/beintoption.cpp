@@ -146,6 +146,14 @@ INCLUDE_ASM("be/beintoption", func_0014F6E8);
 INCLUDE_ASM("be/beintoption", func_0014F758);
 
 INCLUDE_ASM("be/beintoption", getPlayerStartDelaySecs__8cBERulesi);
+#ifdef SKIP_ASM
+// The player's start delay: the longest head start minus this player's.
+int cBERules::getPlayerStartDelaySecs(int player)
+{
+    int headStart = mRules.Bragging[player].HeadStartSecs;
+    return getMaxDelaySecs() - headStart;
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", getAIStartDelaySecs__8cBERules);
 #ifdef SKIP_ASM
