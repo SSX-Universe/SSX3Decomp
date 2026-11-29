@@ -3242,6 +3242,7 @@ _$_16cMonitorInstance = 0x002AD860; //type:func
 MONITOR_Callback__Fv = 0x002AD998; //type:func
 __8cMonitori14eSOUNDDEF_MODE = 0x002AD9C8; //type:func
 MONITOR_BeginMonitoring__8cMonitor = 0x002ADBF0; //type:func
+MONITOR_Create__8cMonitoriPM11cControllerFP11cControllerR11cControllerP16cMonitorInstance_iPviiii = 0x002ADCA0; //type:func
 __9cSoundSys14eSOUNDDEF_MODE = 0x002ADE88; //type:func
 _$_9cSoundSys = 0x002ADEE8; //type:func
 func_002ADF58__Fv = 0x002ADF58; //type:func

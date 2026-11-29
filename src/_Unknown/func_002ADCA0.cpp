@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002ADCA0", func_002ADCA0);
+INCLUDE_ASM("_Unknown/func_002ADCA0", MONITOR_Create__8cMonitoriPM11cControllerFP11cControllerR11cControllerP16cMonitorInstance_iPviiii);
