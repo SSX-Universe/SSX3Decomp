@@ -53,6 +53,8 @@ public:
     /* 0x018 */ int mNewTrackHighScoreIndex[2];
     /* 0x020 */ tLastEventRiderStats LastEventStats[2]; // PSP has 4
     /* 0x180 */ char Unknown180[0xB0]; // getThis allocates 0x230; discard() clears only two LastEventStats
+    static void purgeInterface();
+    static void setScoreActive(bool value);
 };
 
 #endif /* BE_BEINTSCORE_H */

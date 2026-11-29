@@ -64,6 +64,20 @@ public:
     static tBEOptionDB mOption;
     unsigned int getDefaultQuickKeyMessageHashValue(int message);
     char* getQuickKeyMessage(int message);
+    static void purgeInterface();
+    static void setOptionActive(bool value);
+    bool getUseAutoLoad();
+    unsigned char getLanguage();
+    unsigned char getSoundMode();
+    unsigned char getAudioMix();
+    unsigned char getRadioBigVolume();
+    unsigned char getCharacterVolume();
+    unsigned char getSFXVolume();
+    bool getUseArcadeSFX();
+    bool getUseDJSpeechSFX();
+    bool getUseVOIP();
+    void setVtDelta(int delta);
+    void setHzDelta(int delta);
 };
 
 // A second copy of the options, filled by submit (name unknown; see docs/unnamed_symbols.md).

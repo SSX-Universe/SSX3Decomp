@@ -70,6 +70,8 @@ public:
     int getRiderCtrlID(int rider) const;
     int getHumanRider(bool second);
     const char* getPlayerName(int player) const;
+    static void purgeInterface();
+    static void setNewPlayerActive(bool value);
 };
 
 #endif /* BE_BEINTPLAYER_H */

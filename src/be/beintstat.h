@@ -38,6 +38,8 @@ public:
 
     static cBEStatInterface* instance;
     static tBEStatDB currentStat[3][10]; // [profile][character] on the PS2 (currentStat[4] in the PSP build)
+    static void purgeInterface();
+    static void setStatActive(bool value);
 };
 
 #endif /* BE_BEINTSTAT_H */

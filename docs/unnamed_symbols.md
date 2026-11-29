@@ -299,3 +299,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x004A19B8` `D_004A19B8`: bool that cFEMemCard::callbackReadUpdate sets just before cBE::readFromData loads a replay file back end data.
 
 - `func_001E1090__18cUILocaleInterfaceb` (0x001E1090, _Unknown/func_001E1090): called by cUILocaleInterface::setDisplayMode with `mode == 2`.
+- be/beintmission: `func_0015BCF8__C19cBEMissionInterface` and `func_0015BD00__19cBEMissionInterfaceUi` get and set the member at 0x10 (Unknown10).
