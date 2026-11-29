@@ -40,6 +40,22 @@ public:
     void defaultHUD();
     void defaultGame();
     void defaultSound();
+    // The setters (PSP names and order; each writes the PS2 field of the same name).
+    void setUseMetricUnits(bool use);
+    void setUseWidescreen(unsigned char widescreen);
+    void setLanguage(unsigned char language);
+    void setBrightness(unsigned char brightness);
+    void setReplayOption(unsigned char option);
+    void setSoundMode(unsigned char mode);
+    void setAudioMix(unsigned char mix);
+    void setRadioBigVolume(unsigned char volume);
+    void setCharacterVolume(unsigned char volume);
+    void setSFXVolume(unsigned char volume);
+    void setUseArcadeSFX(bool use);
+    void setUseDJSpeechSFX(bool use);
+    void setUseVOIP(bool use);
+    void setQuickKeyMessage(int message, const char* text);
+    void setHUDDetail(int detail);
 
     static cBEOptionInterface* getThis();
     tBEOptionDB getOptions() const { return mOption; }
