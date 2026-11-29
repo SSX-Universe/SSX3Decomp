@@ -43,6 +43,17 @@ public:
     void init(float view, float nearPlane, float farPlane, int viewIndex);
     void updateCamMat();
     void setPose(const tPose& pose);
+    void update(); // virtual in retail (slot 3 of 0x0045B8B0)
+    float getFOV();
+    float getNear();
+    float getFar();
+    const t4Matrix& getCamMat();
+    const t4Vector& getPosition();
+    const tPose& getPose();
+    t4Vector& getDirection();
+    void setFOV(float view);
+    void setMinNear(float nearPlane);
+    void setMaxFOV(float maxView);
 
     void setMaxFar(float maxFar) { MaxFar = maxFar; }
     void setPosition(const t4Vector& position) { Pose.P = position; }
@@ -80,6 +91,10 @@ public:
     // Makes the first view's camera forget its last safe position.
     static void invalidateSafePosition();
     void updateCamMat();
+    cCameraController* getCurrentController();
+    cManualCameraController* getManualController();
+    cScriptCameraController* getScriptController();
+    int getStreamFocusID();
     void switchChaseControllerTargetRider(cRider* rider);
     void snapResultAlgorithm();
     void updateStreamFocus();

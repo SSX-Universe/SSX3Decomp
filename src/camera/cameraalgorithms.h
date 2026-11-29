@@ -140,6 +140,11 @@ public:
     virtual void update();
     virtual t4Vector getTargetPos(); // slot 6
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    // Virtual in retail (slots 9 and 11); only declared for their bodies.
+    void updateAlgorithm(bool ignoreCollisions);
+    bool shouldSnapOnUpdate();
+    void setAlgorithmType(eCamAlgoType type);
+    eCamAlgoType getAlgorithmType();
 
     /* 0x00 */ float View;
     /* 0x04 */ float Near;
@@ -247,6 +252,11 @@ public:
     cBasicCameraAlgorithm();
     virtual ~cBasicCameraAlgorithm();
     t4Vector getPosition();
+    void setPosition(const t4Vector& position);
+    void setPitch(float pitch);
+    void setHeading(float heading);
+    float getPitch();
+    float getHeading();
 
     /* 0x14 */ char Unknown14[0xC];
     /* 0x20 */ t4Vector Position;
@@ -316,7 +326,10 @@ public:
     void updateRotation(float angle);
     void setupCameraShake(float base, float spread, float variance);
     void updateCameraShake(bool shaking, bool useDistance, float base, float spread, float variance);
+    virtual void snap(int viewIndex);
     virtual void snapCurrent();
+    void setupInitialCamDir(float pitch, float heading);
+    bool shouldSnapOnUpdate(); // virtual in retail (slot 11)
     virtual void doRaceCamFinalPhase(bool ignoreCollisions);
     virtual void updateAlgorithm(bool ignoreCollisions);
 
@@ -372,6 +385,39 @@ public:
     /* 0x31C */ cCubicSplineInterpolant FullAirTargetSpline;
     /* 0x328 */ cCubicSplineInterpolant FullAirPositionSpline;
     /* 0x334 */ cCubicSplineInterpolant HalfPipeAngleSpline;
+};
+
+// Chase camera variants (PSP names). Only the methods used by decompiled code are declared.
+class cLazyChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cLazyChaseAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    float getRestDrop(); // virtual in retail (slot 13)
+};
+
+class cLookBackChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cLookBackChaseAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    float getRestDrop(); // virtual in retail (slot 13)
+};
+
+class cMidRightChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cMidRightChaseAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    float getRestDrop(); // virtual in retail (slot 13)
+};
+
+class cMidLeftChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cMidLeftChaseAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    float getRestDrop(); // virtual in retail (slot 13)
 };
 
 #endif /* CAMERA_CAMERAALGORITHMS_H */
