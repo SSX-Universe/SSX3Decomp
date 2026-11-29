@@ -92,6 +92,16 @@ public:
     struct OnChat {
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
+    void func_0017E490(); // run when a challenge is accepted
+    void func_0017E4F0(); // run when a challenge is declined
+
+    // What ChallengeResponseMenu runs for its two items (names from the mangled template arguments).
+    struct OnAcceptChallenge {
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnDeclineChallenge {
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
     void func_0017E558(); // closes every menu and opens the one at 0x1044
     void func_0017E228(int id); // closes every menu, then passes the chosen item's ID on
     void func_0017E1C0(const char* name); // closes every menu, then passes the new persona's name on
@@ -183,6 +193,17 @@ public:
 
     /* 0x130 */ TSelect SelectCallback;
     /* 0x134 */ TChat ChatCallback;
+};
+
+// The accept (item 0) or decline (item 1) menu for a challenge (name from the mangled symbols). Only the two
+// callbacks are declared.
+template <class TAccept, class TDecline>
+class ChallengeResponseMenu : public cMenu {
+public:
+    virtual tMIR onCommand(cMenuItem* item, int command);
+
+    /* 0x130 */ TAccept AcceptCallback;
+    /* 0x134 */ TDecline DeclineCallback;
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
