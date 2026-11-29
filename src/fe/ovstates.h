@@ -32,6 +32,10 @@ enum tOVStateEnum {
 class cOVStateManager {
 public:
     static void gotoNextOverlay(); // PSP name
+    static bool replayOverlayActive(); // PSP name
+    static bool pauseOverlayActive();  // PSP name
+    static bool allowPauseMenu();      // PSP name
+    static void triggerFinishOverlay(); // PSP name
     static int getResultsOverlay(int unknown, int unknown2); // PSP name
     static void update(); // PSP name
     static void addPDATemplate();
@@ -77,8 +81,18 @@ public:
 class cOVTemplate_Dialog : public cOVState {
 public:
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onUpdate();
 
     /* 0x9C */ int mDialogType; // PSP 0x90
+};
+
+// An overlay with no state of its own (name from the July 17 prototype). Only what decompiled code uses is
+// declared.
+class cOVTemplate_Simple : public cOVState {
+public:
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 };
 
 // The replay overlay. Only what decompiled code uses is declared.
