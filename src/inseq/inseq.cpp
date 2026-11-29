@@ -889,6 +889,27 @@ int cScriptPlayerEntity::GetType()
 INCLUDE_ASM("inseq/inseq", func_002743D8);
 
 INCLUDE_ASM("inseq/inseq", DoFrameUpdate__19cScriptPlayerEntityff);
+#ifdef SKIP_ASM
+bool cScriptPlayerEntity::DoFrameUpdate(float currFrame, float frameDelta)
+{
+    bool playing = false;
+    int eventBits = 0;
+
+    for (int i = 0; i < mpSystemHeader->numChannels; i++) {
+        int channelEventBits = 0;
+        playing = mpChannelPlayers[i]->Update(currFrame, frameDelta, channelEventBits) | playing;
+        eventBits |= channelEventBits;
+    }
+
+    if (mpEntityComm) {
+        if (eventBits) {
+            mpEntityComm->OnInSeqKeyEvent(this, mpSystemHeader->type, currFrame, eventBits);
+        }
+        mpEntityComm->OnInSeqUpdate(this, mpSystemHeader->type, currFrame, frameDelta, eventBits);
+    }
+    return playing;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", __17cScriptPlayerMain);
 #ifdef SKIP_ASM

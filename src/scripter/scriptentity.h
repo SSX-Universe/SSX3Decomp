@@ -112,6 +112,8 @@ public:
     cScriptPlayerChannel* GetChannel(int index);
     void Stop();
     bool ExecutePlay();
+    // Runs every channel up to currFrame; true while any of them is still playing.
+    bool DoFrameUpdate(float currFrame, float frameDelta);
     void DeInit();
     void SetEntityVariation(int variation);
 
