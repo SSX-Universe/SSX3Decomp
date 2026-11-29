@@ -22,6 +22,7 @@ public:
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
+    void resolve();
     float getDigForce(const tSurfData* surfData, float edge, float speed, float lean);
     // The push of the snow at a depth (positive is above the surface). The last argument is unused.
     float getSnowForce(const tSurfData* surfData, float depth, float depthSpeed, float arg3);

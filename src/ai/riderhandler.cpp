@@ -98,6 +98,31 @@ void cRiderHandler::stepMotion()
 #endif
 
 INCLUDE_ASM("ai/riderhandler", resolveMotion__13cRiderHandler);
+#ifdef SKIP_ASM
+void cRiderHandler::resolveMotion()
+{
+    switch (MotionState) {
+    case MS_Ground:
+        cGroundMotion::resolve();
+        break;
+    case MS_Air:
+        cAirMotion::resolve();
+        break;
+    case MS_Wipeout:
+        cWipeoutMotion::resolve();
+        break;
+    case MS_Static:
+        cStaticMotion::resolve();
+        break;
+    case MS_Railslide:
+        cRailslideMotion::resolve();
+        break;
+    case MS_Handplant:
+        cHandplantMotion::resolve();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", _setControlState__13cRiderHandler13eControlState);
 #ifdef SKIP_ASM

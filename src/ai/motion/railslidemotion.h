@@ -27,6 +27,7 @@ public:
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
+    void resolve();
     // The up direction on a rail running along railNorm, leaned by RailLeanAngle unless the rail is steep.
     t4Vector getRailUpNorm(const t4Vector& railNorm);
     // Sets CrookedSlideAngle, the angle between the rider's front and the rail, held within 45 degrees.

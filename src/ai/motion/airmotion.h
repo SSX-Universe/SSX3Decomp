@@ -17,6 +17,7 @@ public:
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
+    void resolve();
 };
 
 #endif /* AI_MOTION_AIRMOTION_H */
