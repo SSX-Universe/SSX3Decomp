@@ -2611,6 +2611,7 @@ reset__16cReplayHighlight = 0x00272288; //type:func
 __11cScriptHeapPci = 0x002722E0; //type:func
 AllocMem__11cScriptHeapUi = 0x00272308; //type:func
 FreeMem__11cScriptHeapPc = 0x002723A8; //type:func
+__vn__FUiR11cScriptHeap = 0x002724C8; //type:func
 __dl__12cScriptMemOpPv = 0x002724E8; //type:func
 GetCubicSplineValue__FfPf = 0x00272570; //type:func
 __26cScriptPlayerChannelSpline = 0x002725B8; //type:func

@@ -25,6 +25,9 @@ public:
     /* 0x8 */ tFreeBlock* mpTopFreeBlock;
 };
 
+// Arrays allocated from a sequencer heap.
+void* operator new[](unsigned int size, cScriptHeap& heap);
+
 // Allocated with the script heap.
 class cScriptMemOp {
 public:
