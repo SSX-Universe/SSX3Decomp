@@ -2,8 +2,50 @@
 #include "sound/asyncsys.h"
 #include "bx/memman.h"
 #include "realtimer.h"
+#include "asyncfile.h"
 
 INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
+#ifdef SKIP_ASM
+// Takes the current request off the queues and cancels its file operation if one is running; with bAll the
+// waiting requests are dropped too. Then the next load is started.
+void cAsyncSys::DoCancel(bool bAll)
+{
+    int userHandle = mUserHandle.Pop();
+    int filenameIndex = mFilenameIndex.Pop();
+    int memType = mMemType.Pop();
+    mMainMemFlags.Pop();
+    if (mBusy) {
+        switch (memType) {
+        case 0:
+        case 2: {
+            int result = ASYNCFILE_cancel(mHandle);
+            ASYNCFILE_release(mHandle, 0, 0);
+            ASYNCSYS_OnEndAsyncLoad(userHandle, -1,
+                                    result == 1 ? keAsyncSysEndState_Cancelled : keAsyncSysEndState_Error,
+                                    mFilename[filenameIndex], 0, 0);
+            mBusy = 0;
+            break;
+        }
+        case 1: {
+            int result = ASYNCFILE_cancel(mHandle);
+            ASYNCFILE_release(mHandle, 0, 0);
+            ASYNCSYS_OnEndAsyncLoad(userHandle, -1,
+                                    result == 1 ? keAsyncSysEndState_Cancelled : keAsyncSysEndState_Error,
+                                    mFilename[filenameIndex], 0, 0);
+            mBusy = 0;
+            break;
+        }
+        }
+    }
+    if (bAll) {
+        mUserHandle.Clear();
+        mFilenameIndex.Clear();
+        mMemType.Clear();
+        mMainMemFlags.Clear();
+    }
+    ASYNCSYS_StartLoad();
+}
+#endif
 
 INCLUDE_ASM("sound/asyncsys", __9cAsyncSys);
 #ifdef SKIP_ASM

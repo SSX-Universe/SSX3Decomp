@@ -14,6 +14,22 @@ public:
 
     ~cCircBuffer() { delete[] Array; }
 
+    // Drops every entry.
+    void Clear() { Tail = Head; }
+
+    // PSP inline: removes and returns the oldest entry, or -1 when empty.
+    int Pop()
+    {
+        if (Head == Tail) {
+            return -1;
+        }
+        int value = Array[Tail];
+        if (++Tail >= ArraySize) {
+            Tail = 0;
+        }
+        return value;
+    }
+
     // PSP inline: the oldest entry, or -1 when empty.
     int Peek() const
     {
@@ -48,6 +64,7 @@ public:
     void ASYNCSYS_CancelAll() { DoCancel(true); }
     int ASYNCSYS_GetCurrOperationUserHandle();
     void DoCancel(bool bAll);
+    void ASYNCSYS_StartLoad();
 
     /* 0x000 */ int mHandle;
     /* 0x004 */ int mBusy;
