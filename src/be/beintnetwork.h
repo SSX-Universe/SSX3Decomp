@@ -20,6 +20,37 @@ public:
     bool getIsHost() const { return networkOpt.bIsHost; }
     int getSyncDataSize() const;
     void copyProfile(int source, int destination);
+    static void purgeInterface();
+    void setIsNetworkGame(bool value);
+    void setIsRankedGame(bool value);
+    void setIsHost(bool value);
+    void setPort(int port);
+    int getPort() const;
+    void setLatency(float latency);
+    float getLatency() const;
+    void setPlayerID(int id);
+    int getPlayerID() const;
+    void setHostName(const char* text);
+    const char* getHostName() const;
+    void setGameName(const char* text);
+    const char* getGameName() const;
+    void setPassword(const char* text);
+    const char* getPassword() const;
+    static void setNetworkActive(bool value);
+    void func_0015C3D8(int value);
+    int func_0015C3E8() const;
+    void func_0015C3F8(int value);
+    int func_0015C408() const;
+    void func_0015C418(const tUnknownNetworkRecord& record);
+    const tUnknownNetworkRecord* func_0015C4D0() const;
+    void func_0015C4E0(const tUnknownNetworkRecord& record);
+    const tUnknownNetworkRecord* func_0015C598() const;
+    char* func_0015C5A8();
+    char* func_0015C5B8();
+    void setOpponentAttributes(const unsigned char* attributes);
+    const unsigned char* getOpponentAttributes() const;
+    int getRankedGameCharacterLevel();
+    int getOverallOpponentLevel() const;
     void postInitBE();
     // Unnamed; see docs/unnamed_symbols.md.
     void func_0014EB08();
