@@ -444,6 +444,86 @@ void** cDynamicMemMan::dlindependent_comalloc(unsigned int n, unsigned int* size
 #endif
 
 INCLUDE_ASM("bx/dlmall", iCOMALLOc__14cDynamicMemManUiPUiiPPv);
+#ifdef SKIP_ASM
+// dlmalloc 2.7's independent_comalloc helper: carves one block into n chunks of the given sizes (all *sizes when bit 0
+// of opts is set; bit 1 clears them). Returns the pointers in chunks, or in an array placed after the block.
+void** cDynamicMemMan::iCOMALLOc(unsigned int n, unsigned int* sizes, int opts, void** chunks)
+{
+    malloc_state* av = static_cast<malloc_state*>(MallocState);
+    if (av->max_fast == 0) {
+        malloc_consolidate(av);
+    }
+
+    void** marray;
+    unsigned int array_size;
+    if (chunks != 0) {
+        if (n == 0) {
+            return chunks;
+        }
+        marray = chunks;
+        array_size = 0;
+    } else {
+        if (n == 0) {
+            return static_cast<void**>(dlmalloc(0));
+        }
+        marray = 0;
+        array_size = (n * sizeof(void*) + 4 + 15 < 16) ? 16 : (n * sizeof(void*) + 4 + 15) & ~15u;
+    }
+
+    unsigned int element_size;
+    unsigned int contents_size;
+    if (opts & 0x1) {
+        element_size = (*sizes + 4 + 15 < 16) ? 16 : (*sizes + 4 + 15) & ~15u;
+        contents_size = n * element_size;
+    } else {
+        element_size = 0;
+        contents_size = 0;
+        for (unsigned int i = 0; i != n; ++i) {
+            contents_size += (sizes[i] + 4 + 15 < 16) ? 16 : (sizes[i] + 4 + 15) & ~15u;
+        }
+    }
+
+    unsigned int size = contents_size + array_size - 15;
+    int mmx = av->n_mmaps_max;
+    av->n_mmaps_max = 0; // keep the block out of mmap
+    char* mem = static_cast<char*>(dlmalloc(size));
+    av->n_mmaps_max = mmx;
+    if (mem == 0) {
+        return 0;
+    }
+
+    malloc_chunk* p = reinterpret_cast<malloc_chunk*>(mem - 8);
+    unsigned int remainder_size = p->size & ~SIZE_BITS;
+    if (opts & 0x2) {
+        MEM_fill(mem, 0, remainder_size - 4 - array_size);
+    }
+
+    if (marray == 0) {
+        malloc_chunk* array_chunk = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) + contents_size);
+        marray = reinterpret_cast<void**>(reinterpret_cast<char*>(array_chunk) + 8);
+        array_chunk->size = (remainder_size - contents_size) | PREV_INUSE;
+        remainder_size = contents_size;
+    }
+
+    for (unsigned int i = 0;; ++i) {
+        marray[i] = reinterpret_cast<char*>(p) + 8;
+        if (i != n - 1) {
+            if (element_size != 0) {
+                size = element_size;
+            } else {
+                size = (sizes[i] + 4 + 15 < 16) ? 16 : (sizes[i] + 4 + 15) & ~15u;
+            }
+            remainder_size -= size;
+            p->size = size | PREV_INUSE;
+            p = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) + size);
+        } else {
+            p->size = remainder_size | PREV_INUSE;
+            break;
+        }
+    }
+    return marray;
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", dlvalloc__14cDynamicMemManUi);
 #ifdef SKIP_ASM
