@@ -81,6 +81,7 @@ public:
     void setupRecklessCrouch(tCruiseCmd& cmd);
     void setupCrouch(tCruiseCmd& cmd);
     void updateRiderDifficulty();
+    void func_0010C9A8(); // see docs/unnamed_symbols.md
     int updateRiderPathDifficulty(int level, int index);
     void resetCounters();
     bool checkForReset();

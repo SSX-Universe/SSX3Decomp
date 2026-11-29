@@ -227,6 +227,38 @@ INCLUDE_ASM("ai/ai", InitPlayers__3cAI);
 INCLUDE_ASM("ai/ai", initMissionRiders__3cAI);
 
 INCLUDE_ASM("ai/ai", initComputerRiders__3cAI);
+#ifdef SKIP_ASM
+// Makes the computer riders the race still needs.
+void cAI::initComputerRiders()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int count = race->getAIRiders_Num() - NumberOfComputersAllocated;
+    int riderIndex = NumberOfRidersAllocated;
+    for (int i = 0; i < count; i++) {
+        int character = players->getRiderCharID(riderIndex);
+        cComputer* computer = new ("ComputerRider", 0x80000000, 0) cComputer(false);
+        Riders[riderIndex] = computer;
+        Riders[riderIndex]->setAIIndex(riderIndex);
+        players->setRiderCtrlID(riderIndex, -1);
+        players->setRiderCharID(riderIndex, character);
+        players->submit();
+        Riders[riderIndex]->setViewIndex(-1);
+        computer->addRiderMetrix();
+        computer->func_0010C9A8();
+        computer->updateRiderDifficulty();
+        applyComputerRulesCustom(computer);
+        race->assignPlayer(riderIndex, riderIndex);
+        Computers[NumberOfComputersAllocated] = computer;
+        NumberOfComputersAllocated++;
+        riderIndex++;
+    }
+    race->submit();
+    players->submit();
+    NumberOfRidersAllocated = riderIndex;
+    IsAIReadyToRace = true;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", initComputerActors__3cAI);
 #ifdef SKIP_ASM

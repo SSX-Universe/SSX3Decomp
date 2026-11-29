@@ -77,6 +77,7 @@ shouldRiderGrab__9cComputer = 0x0010C3B8; //type:func
 updateRiderPathDifficulty__9cComputerii = 0x0010C450; //type:func
 setIndividualRiderDifficulty__9cComputeri18eBEDifficultyLevel = 0x0010C4F8; //type:func
 updateRiderDifficulty__9cComputer = 0x0010C758; //type:func
+func_0010C9A8__9cComputer = 0x0010C9A8; //type:func
 initRiderDifficulty__9cComputer = 0x0010CAB8; //type:func
 chooseGrabMain__9cComputerf = 0x0010CAD8; //type:func
 chooseRandomGrab__9cComputerf = 0x0010CBE0; //type:func
