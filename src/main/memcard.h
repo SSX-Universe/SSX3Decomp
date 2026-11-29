@@ -124,8 +124,8 @@ public:
     virtual void CleanUp();
     virtual int GetNumFiles();
     virtual void GetTitleString(int slot, unsigned short* title);
-    virtual void GetFileDate();
-    virtual void GetFileTime();
+    virtual void GetFileDate(int slot, unsigned short* date);
+    virtual void GetFileTime(int slot, unsigned short* time);
     virtual int GetLastSavedFile();
     virtual int GetDataSize();
     virtual void SetDataSize(int size);
@@ -148,7 +148,7 @@ public:
     virtual void StartFileSlotWrite(const char* name, char* data, int size);
     virtual void StartFileSlotWrite(const unsigned short* name, char* data, int size);
     virtual void StartFileSlotWrite(int slot, char* data, int size);
-    virtual void SetFileSlotInfo();
+    virtual void SetFileSlotInfo(const char* name, int unknown);
     virtual void SetBrokenFile(int slot);
     virtual void WriteData(char* data, int size);
     virtual int IsWriteWaiting();
