@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("sound/ssxmusic", func_0028CD48);
 
@@ -41,8 +42,17 @@ INCLUDE_ASM("sound/ssxmusic", func_0028E510);
 INCLUDE_ASM("sound/ssxmusic", func_0028E548);
 
 INCLUDE_ASM("sound/ssxmusic", func_0028E888__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::func_0028E888()
+{
+    if (Unknown6254) {
+        func_0028E8C0(0x13, 1);
+        Unknown6254 = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxmusic", func_0028E8C0);
+INCLUDE_ASM("sound/ssxmusic", func_0028E8C0__9cSSXAudioii);
 
 INCLUDE_ASM("sound/ssxmusic", func_0028EF90);
 

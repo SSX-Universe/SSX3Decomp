@@ -106,6 +106,7 @@ public:
     void CountdownBeep(int count);
     void InGameInit();
     void func_0028E888(); // see docs/unnamed_symbols.md
+    void func_0028E8C0(int code, int unknown); // music code handler; see docs/unnamed_symbols.md
     // Unnamed; see docs/unnamed_symbols.md.
     bool func_002A34D0(cRider* rider, bool flag, int viewPort);
     void func_0028F768(); // starts the load screen's looping sound
@@ -165,7 +166,9 @@ public:
     /* 0x6080 */ float mLastWipeoutRecoverPercent[2]; // PSP 0x860
     /* 0x6088 */ char Unknown6088[0x4];
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
-    /* 0x6090 */ char Unknown6090[0x224];
+    /* 0x6090 */ char Unknown6090[0x1C4];
+    /* 0x6254 */ int Unknown6254; // while set, func_0028E888 sends music code 19
+    /* 0x6258 */ char Unknown6258[0x5C];
     /* 0x62B4 */ bool mArcadeSFX;
     /* 0x62B8 */ char Unknown62B8[0x4];
     /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
