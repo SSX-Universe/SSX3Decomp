@@ -15,11 +15,12 @@ extern tUnknownEffectShape D_004891B0[];
 
 INCLUDE_ASM("visualfx/fxloader", __9cFXLoaderb);
 #ifdef SKIP_ASM
-// 99.72%: s2/s3 swapped for effect * 4 and effect + 1 (see docs/problematic_functions.md).
 // Loads the effect textures from the particle shapes and, unless particlesOnly, the effect shapes.
 cFXLoader::cFXLoader(bool particlesOnly)
 {
     char* files[2];
+    int textureId;
+    SHAPE* shape;
     int numFiles = particlesOnly ? 1 : 2;
     for (int i = 0; i < numFiles; i++) {
         switch (i) {
@@ -33,14 +34,14 @@ cFXLoader::cFXLoader(bool particlesOnly)
     }
     cGraphicsMan* graphicsMan = D_004A5B80;
     for (int effect = 0; effect < 81; effect++) {
-        SHAPE* shape = 0;
+        shape = 0;
         for (int i = 0; i < numFiles; i++) {
             shape = func_003B3900(files[i], D_004891B0[effect].Name);
             if (shape) {
                 break;
             }
         }
-        int textureId = -1;
+        textureId = -1;
         if (shape) {
             textureId = D_004A5B80->AddTexture(shape, D_004891B0[effect].Name, D_004891B0[effect].LockType, true, -1);
         }
