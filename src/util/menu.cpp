@@ -1619,7 +1619,8 @@ tMIR cAngleMenuItem::input()
 
     if (dir != 0) {
         float accel = AccelCount * AccelCount * (50.0f * 50.0f / (60.0f * 60.0f * 200.0f)) >? 1.0f;
-        float step = accel * 0.00005f;
+        float step = 0.00005f;
+        step *= accel;
         *Value += stick * step * (Max - Min);
         if (*Value < Min) {
             *Value = Min;
