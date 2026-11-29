@@ -246,7 +246,7 @@ public:
     virtual void SetScreenClearColour(const tRGB& colour);
     virtual void UnknownVirtual16();
     virtual bool IsRenderReady(); // slot 17
-    virtual void UnknownVirtual18();
+    virtual bool UnknownVirtual18(); // slot 18: the video driver waits until it returns true
     virtual void UnknownVirtual19();
     virtual void DrawFrame(); // slot 20 (PSP name)
     virtual void PushViewport(); // slot 21 (PSP name)

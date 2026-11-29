@@ -104,7 +104,7 @@ void cMoviePlayer::syncPlay()
     startPlay();
     do {
         if (mbReDraw) {
-            m_pVd->unknownSlot5();
+            m_pVd->func_00254DA0();
         } else {
             m_pVd->unknownSlot4(mpCurrFrame);
         }
@@ -112,7 +112,7 @@ void cMoviePlayer::syncPlay()
         SYNCTASK_run(0);
         func_003E5398(0);
         if (m_pPlayer->IsTimeForDecode()) {
-            m_pVd->unknownSlot6();
+            m_pVd->CompleteDraw();
             mpCurrFrame = m_pPlayer->GetFrame(m_pPlayer->GetGoalFrame());
             mbReDraw = false;
         } else {
@@ -147,7 +147,7 @@ void cMoviePlayer::asyncRender(bool skip)
 {
     if (m_pPlayer != 0 && m_pVd != 0) {
         if (skip || mbPaused || (!mbNewFrame && mbReDraw) || mbMovieFinished) {
-            m_pVd->unknownSlot5();
+            m_pVd->func_00254DA0();
         } else {
             m_pVd->unknownSlot4(mpCurrFrame);
             mbNewFrame = false;
@@ -162,7 +162,7 @@ INCLUDE_ASM("movie/movieplayer", asyncUpdate__12cMoviePlayer);
 void cMoviePlayer::asyncUpdate()
 {
     if (!mbNewFrame && m_pPlayer->IsTimeForDecode()) {
-        m_pVd->unknownSlot6();
+        m_pVd->CompleteDraw();
         mpCurrFrame = m_pPlayer->GetFrame(m_pPlayer->GetGoalFrame());
         mbNewFrame = true;
         mbReDraw = false;
