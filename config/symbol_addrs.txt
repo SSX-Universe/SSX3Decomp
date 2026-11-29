@@ -5731,6 +5731,7 @@ _$_6cWorld = 0x003A6740; //type:func
 init__6cWorld = 0x003A67E0; //type:func
 resetMap__6cWorld = 0x003A6800; //type:func
 update__6cWorld = 0x003A6928; //type:func
+isValidMap__6cWorldPCciPQ26cWorld17tWorldSectionScan = 0x003A6948; //type:func
 load__6cWorldPCcPQ24nash4Nash = 0x003A6AE0; //type:func
 getWScriptHeaderId__C6cWorldPC15tInstanceRecordi = 0x003A6B78; //type:func
 getNumGlobalScripts__C6cWorldUi = 0x003A6BA8; //type:func

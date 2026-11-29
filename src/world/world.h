@@ -34,6 +34,8 @@ public:
 
     static cWorld* getTheWorld() { return m_pTheWorld; }
     static cWorld* m_pTheWorld;
+    // Marks which of the sections the map file has; false if it isn't a valid map.
+    static bool isValidMap(const char* file, int count, tWorldSectionScan* sections);
     cWorld();
     ~cWorld();
     void init();
