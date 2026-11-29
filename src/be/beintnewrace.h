@@ -12,6 +12,16 @@ struct tUnknownPeakSplitPoints {
     /* 0x08 */ unsigned short SplitPoints[6];
 };
 
+// One heat's time limit at a location (no source name). Size 0x10.
+struct tUnknownHeatTimeLimit {
+    /* 0x00 */ short Location;
+    /* 0x02 */ short Heat;
+    /* 0x04 */ char Unknown04[0xA];
+    /* 0x0E */ short TimeLimit; // seconds
+};
+
+extern tUnknownHeatTimeLimit D_00440B38[30];
+
 // [peak race game event - 6][difficulty]
 extern tUnknownPeakSplitPoints D_00440D18[];
 
@@ -61,6 +71,7 @@ public:
     static cBENewRaceInterface* instance;
     static cBERaceDB newRace;
     static bool bIsBamLocation;
+    static int mNextLocation;
     static cBXString commandLineTrack;
 };
 
