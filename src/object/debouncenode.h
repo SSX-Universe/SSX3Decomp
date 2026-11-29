@@ -26,6 +26,7 @@ public:
     virtual void loseFocus();
     virtual void signal(int signal, float value);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void expire(const bool runScript);
     virtual void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
 
     /* 0x2C */ int Life; // PSP 0x28

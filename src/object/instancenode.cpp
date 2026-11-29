@@ -267,7 +267,7 @@ INCLUDE_ASM("object/instancenode", func_00350F08);
 
 INCLUDE_ASM("object/instancenode", func_00350F40);
 
-INCLUDE_ASM("object/instancenode", func_00350F60);
+INCLUDE_ASM("object/instancenode", __12cRestoreNodeP15tInstanceRecord);
 
 INCLUDE_ASM("object/instancenode", func_00350FD8);
 
