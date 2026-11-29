@@ -1,0 +1,80 @@
+#ifndef FE_FEBOLTFILEMANAGER_H
+#define FE_FEBOLTFILEMANAGER_H
+
+#include "common.h"
+
+// One entry of the bolt file index (no source name). Size 0x10.
+struct tUnknownBoltIndexNode {
+    /* 0x0 */ int mKey; // (first << 16) | second; -1 when free
+    /* 0x4 */ short mMaskA; // bit n: mValueA is set for n
+    /* 0x6 */ short mMaskB;
+    /* 0x8 */ short mValueA;
+    /* 0xA */ short mValueB;
+    /* 0xC */ short mPrev; // entry index, or -1
+    /* 0xE */ short mNext;
+};
+
+// A hash table of 400 entries chained by index. The name is the retail allocation tag "BoltFileIndexManager".
+// Size 0x1F44.
+class cBoltFileIndexManager {
+public:
+    cBoltFileIndexManager();
+    tUnknownBoltIndexNode* func_0019C880(); // takes the first free entry
+    tUnknownBoltIndexNode* func_0019C8D0(tUnknownBoltIndexNode* node); // the previous entry in the chain
+    tUnknownBoltIndexNode* func_0019C8F8(tUnknownBoltIndexNode* node); // the next one
+    int func_0019C920(tUnknownBoltIndexNode* node);                    // the entry's index, or -1
+    tUnknownBoltIndexNode* func_0019C938(int first, int second, bool create); // looks a key up
+    void func_0019CA70(tUnknownBoltIndexNode* node);                          // returns an entry to the free list
+    void func_0019CB60();                                                     // empties the table
+    int func_0019CBE0(int first, int second);             // value B for the key, or -1
+    void func_0019CC30(int first, int second, int value); // sets value B; -1 clears it
+    int func_0019CCE8(int first, int second);             // value A
+    void func_0019CD38(int first, int second, int value);
+
+    /* 0x0000 */ tUnknownBoltIndexNode mNodes[400];
+    /* 0x1900 */ tUnknownBoltIndexNode* mBuckets[400];
+    /* 0x1F40 */ tUnknownBoltIndexNode* mFreeList;
+};
+
+// One file slot of the bolt file manager (no source name). Size 0x120; only what decompiled code uses is
+// declared.
+struct tUnknownBoltFileSlot {
+    /* 0x000 */ int mState; // -1, 0, 1 or 2
+    /* 0x004 */ char mName[0x100];
+    /* 0x104 */ void* mData;
+    /* 0x108 */ int Unknown108;
+    /* 0x10C */ char Unknown10C[0x4];
+    /* 0x110 */ int Unknown110;
+    /* 0x114 */ int Unknown114;
+    /* 0x118 */ int mSize;
+    /* 0x11C */ unsigned int mLastUsed;
+};
+
+// The front end's bolt file cache: ten groups of 256 slots (no source name). Only what decompiled code uses
+// is declared.
+class tUnknownBoltFileManager {
+public:
+    tUnknownBoltFileManager();
+    ~tUnknownBoltFileManager();
+    void func_0019CE68(); // empties the slots and the index
+    void func_0019CF40();
+    int func_0019D3B0(int group); // a free slot, else the least recently used idle one, else -1
+    bool func_0019E1C0(int group); // no slot of the group is in state 2 or -1
+    bool func_0019E208(int group, int slot);
+    bool func_0019E238(int group, int slot);
+    char* func_0019E268(int group, int slot); // the slot's name
+    void* func_0019E2B0(int group, int slot); // the slot's data while in state 1
+    void* func_0019E2F0(int group, int slot);
+    void* func_0019E330(int group, int slot); // takes the slot's data
+
+    /* 0x00000 */ tUnknownBoltFileSlot mSlots[10][256];
+    /* 0xB4000 */ int mTotalSize;
+    /* 0xB4004 */ int UnknownB4004;
+    /* 0xB4008 */ int UnknownB4008[10];
+};
+
+// The index (small data), and the manager (set while it exists).
+extern cBoltFileIndexManager* D_004A1968;
+extern tUnknownBoltFileManager* D_004A196C;
+
+#endif /* FE_FEBOLTFILEMANAGER_H */
