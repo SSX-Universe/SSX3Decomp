@@ -46,6 +46,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/sectionman | `activate__11cSectionMan13eBELocationID15eSectionManMode` | 98.23% | equivalent | Only the `sky != 49` test after setSky differs: retail does `xori v0,s6,0x31; beqz`, ours `li v0,0x31; beq` (one instruction shorter). Everything else matches with `int sky = 49; if (...)`, which may help load too. Tried: bool and int locals, inline predicates, `sky ^ 49`, `== false` forms and ternary sky declarations; separate locals get hoisted above the loop |
 | main/sectionman | `load__11cSectionMan13eBELocationID15eSectionManMode` | 92.90% | equivalent | Retail keeps the sky default (0x31) and the loop constants in s5-s7 and builds the -1 compare differently; ours shifts the saved registers by one. Tried (3): mode in place or a new variable, the sky default as if or ternary |
 | render/bxps2tex | `func_00367B60__10cPS2TexMani` | 94.79% | equivalent | Only the operands of the last address add are swapped (retail adds the block table to the offset in v1, ours the table into a1). Tried: index and entry-pointer locals, pointer arithmetic, a ternary and if form for the manager, an int* to the flags, an unsigned index |
+| fe/festateruleselect | `onGainFocus__22cFEStateBraggingRightsP8cUIState` | 93.78% | equivalent | Branch layout of the two "waiting" tests only (after the first playFrame retail jumps past the second test) |
+| fe/festateruleselect | `func_00194080__22cFEStateBraggingRights` | 88.70% | equivalent | The same two tests; ours threads or re-tests one branch differently from retail |
 
 <!--
 Template for the details section of an entry:
@@ -649,3 +651,6 @@ for ZAxis made snap worse. In update, a `nearDistance` local gives retail's earl
 cLookBackChaseAlgorithm::update differs only in instruction order: the prologue save of $f20, the a0/a1 set-up for
 updateLateralShift, the load of the 294.94 extension and the last two restores. Tried: the extension as a local,
 a separate dot-ratio local, a 0.0f local, and keeping the projection in one variable (a bigger frame).
+## fe/festateruleselect: the bragging rights "waiting" frames (`onGainFocus__22cFEStateBraggingRightsP8cUIState` 93.78%, `func_00194080__22cFEStateBraggingRights` 88.70%)
+
+Same calls; only the branches around the two tests (player 1 confirmed and player 2 not, then the reverse) differ. Tried: else-if, two separate ifs (best), an early return, nested ifs and an inline helper that plays a frame by label.
