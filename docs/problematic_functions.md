@@ -341,14 +341,6 @@ own variable or reused, rotation in a local or inline in the call, t4Vector buil
 t2Vector local or from mPosition + offset, graphics manager pointers in locals.
 Under -fforce-addr (Opus 2): computing the rotation before the colour fade gives 71.87% (inline it was 64.79%). What is left: retail loads D_004A5B80 late (after the position loads), which leaves a7 free for this, and does the deg2rad multiply in the call delay slot. Ours loads D_004A5B80 early into a7 and keeps this in t4. Tried: a t2Vector or t4Vector position local, deg2rad in a local, offset + mPosition.
 
-## cDynamicColourEmitter::update (render/particle, 0x003717C0) - 97.43%
-
-`update__21cDynamicColourEmitterPC8t4VectorN21bf`. Same behaviour; the only difference is that retail loads
-255.0f into $f1 and 0.0f into $f2, and our build uses them the other way round in all four colour clamps.
-
-Tried: a ternary and an if-statement for the clamp, with and without a local for the scaled value (the
-ternary with a local is best), `value >= 0.0f` and `0.0f <= value`, `255.0f * x` operand order, an integer
-0 for the false arm, and a static inline clamp helper (worse, 80.7%).
 ## cChunkResolve::cChunkResolve (world/chunkresolve, 0x003AA2F0) - 87.14%
 
 `__13cChunkResolve`. Same behaviour. Retail stores 0xFFFFFFFF to `dummy.Collide.InstanceScriptId` through the
