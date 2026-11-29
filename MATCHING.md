@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,668 | 30.90% |
+| Matching | 4,672 | 30.93% |
 | Partial | 54 | 0.36% |
-| Not started | 10,385 | 68.74% |
+| Not started | 10,381 | 68.72% |
 | **Total** | **15,107** | |
 
-Code matched: 552,576 of 3,330,556 bytes (16.59%).
+Code matched: 552,960 of 3,330,556 bytes (16.60%).
 
 ## Per-file summary
 
@@ -124,6 +124,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/splashfx` | 11 | 1 | 7 | 19 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/gamestate` | 11 | 0 | 10 | 21 |
+| `object/parentmodifier` | 11 | 0 | 2 | 13 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `ai/riderhandler` | 10 | 0 | 8 | 18 |
@@ -133,7 +134,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/felocale` | 10 | 0 | 1 | 11 |
 | `main/ssxapp` | 10 | 0 | 7 | 17 |
 | `object/animnode` | 9 | 1 | 4 | 14 |
-| `object/parentmodifier` | 10 | 0 | 3 | 13 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uianimation` | 10 | 0 | 2 | 12 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
@@ -192,9 +192,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgorithms` | 5 | 0 | 2 | 7 |
 | `fe/ovstatelodge` | 5 | 0 | 0 | 5 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
+| `main/aivisualeffectsmenu` | 5 | 0 | 7 | 12 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
 | `object/keyframeanim` | 5 | 0 | 1 | 6 |
+| `object/meshanimnode` | 5 | 0 | 4 | 9 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spline3d` | 5 | 0 | 4 | 9 |
 | `object/uvscrollmodifier` | 5 | 0 | 0 | 5 |
@@ -215,7 +217,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `object/animcombo` | 3 | 1 | 6 | 10 |
-| `object/meshanimnode` | 4 | 0 | 5 | 9 |
 | `online/lobbyman` | 4 | 0 | 208 | 212 |
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
 | `sound/ssxSpeech` | 4 | 0 | 98 | 102 |
@@ -226,7 +227,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercontrol` | 3 | 0 | 8 | 11 |
 | `camera/script/scriptalgorithms` | 3 | 0 | 8 | 11 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
-| `main/aivisualeffectsmenu` | 3 | 0 | 9 | 12 |
 | `movie/ps2/ps2videodriver` | 3 | 0 | 22 | 25 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
@@ -26556,11 +26556,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/aivisualeffectsmenu`
 
-3 matching, 0 partial, 9 not started (12 total)
+5 matching, 0 partial, 7 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAIVisualEffectsMainMenu::cAIVisualEffectsMainMenu(void)` | Matching | 96.47% | 136 |
+| `cAIVisualEffectsMainMenu::onGainFocus(cMenuSys *)` | Matching | 87.50% | 32 |
+| `cAIVisualEffectsMainMenu::onLoseFocus` | Matching | 87.50% | 32 |
 | `cAvalancheMenu::onGainFocus(cMenuSys *)` | Matching | 87.50% | 32 |
 | `cAvalancheMenu::onLoseFocus` | Matching | 87.50% | 32 |
 
@@ -27334,10 +27336,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/meshanimnode`
 
-4 matching, 0 partial, 5 not started (9 total)
+5 matching, 0 partial, 4 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMeshAnimNode::cMeshAnimNode(int, cBxReplayFrame *)` | Matching | 100.00% | 160 |
 | `cMeshAnimNode::~cMeshAnimNode(void)` | Matching | 100.00% | 40 |
 | `cMeshAnimNode::loseFocus` | Matching | 97.22% | 144 |
 | `cMeshAnimNode::expire(bool)` | Matching | 96.67% | 120 |
@@ -27472,11 +27475,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/parentmodifier`
 
-10 matching, 0 partial, 3 not started (13 total)
+11 matching, 0 partial, 2 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cParentModifier::cParentModifier(tInstanceRecord *, int, t4Vector const &)` | Matching | 100.00% | 88 |
+| `cMagnetModifier::cMagnetModifier(cBxReplayFrame *)` | Matching | 100.00% | 160 |
 | `cMagnetModifier::updateRootTransform` | Matching | 100.00% | 16 |
 | `cMagnetModifier::cMagnetModifier(tInstanceRecord *, t4Matrix const &, float, float)` | Matching | 99.97% | 120 |
 | `cParentModifier::updateRootTransform` | Matching | 98.48% | 264 |
