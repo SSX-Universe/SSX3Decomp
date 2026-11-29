@@ -13,14 +13,14 @@ void cLensFxMan::Reset(int view)
 
 INCLUDE_ASM("visualfx/lensfx", AddHalo__10cLensFxManP11tHaloRecordi);
 #ifdef SKIP_ASM
-// Same behaviour, partial (see docs/problematic_functions.md).
+// Adds a halo to the view's list, off screen and with no Z sample requested.
 void cLensFxMan::AddHalo(tHaloRecord* halo, int view)
 {
-    cLightHalo* light = &mLightHalo[view][mNumHalo[view]];
-    light->mpHalo = halo;
-    light->mbOnScreen = 0;
-    light->mbRequestZSample = 0;
-    light->mAngle = 0.0f;
+    int n = mNumHalo[view];
+    mLightHalo[view][n].mpHalo = halo;
+    mLightHalo[view][n].mbOnScreen = 0;
+    mLightHalo[view][n].mbRequestZSample = 0;
+    mLightHalo[view][n].mAngle = 0.0f;
     mNumHalo[view]++;
 }
 #endif
