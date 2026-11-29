@@ -8,7 +8,14 @@ INCLUDE_ASM("_Unknown/cPS2GraphicsMan_WaitVSync", WaitVSync__15cPS2GraphicsMan);
 int cPS2GraphicsMan::WaitVSync()
 {
     *reinterpret_cast<volatile unsigned long*>(0x12001000) = 8; // clear the VSync interrupt flag
-    while (!(*reinterpret_cast<volatile unsigned long*>(0x12001000) & 8)) {
+    if (!(*reinterpret_cast<volatile unsigned long*>(0x12001000) & 8)) {
+        unsigned long ready;
+        do {
+            ready = *reinterpret_cast<volatile unsigned long*>(0x12001000) & 8;
+            asm volatile("nop\n"
+                         "nop\n"
+                         "nop");
+        } while (!ready);
     }
     return (*reinterpret_cast<volatile unsigned long*>(0x12001000) >> 13) & 1;
 }

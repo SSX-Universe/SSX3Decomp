@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,643 | 37.35% |
+| Matching | 5,644 | 37.36% |
 | Partial | 66 | 0.44% |
-| Not started | 9,398 | 62.21% |
+| Not started | 9,397 | 62.20% |
 | **Total** | **15,107** | |
 
-Code matched: 652,896 of 3,330,556 bytes (19.60%).
+Code matched: 653,072 of 3,330,556 bytes (19.61%).
 
 ## Per-file summary
 
@@ -456,6 +456,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cGMTimeHandler_raceFinish` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMTimeHandler_riderCheckpointHit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGameLoadState_onWidgetCreate` | 1 | 0 | 0 | 1 |
+| `_Unknown/cGameModeHandler_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGameState_gotoNextState` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGraphicsMan_AddBlendedMatrix` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGraphicsMan_UploadTextures` | 1 | 0 | 0 | 1 |
@@ -3058,7 +3059,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cGameModeHandler_purge`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameModeHandler::purge` | Matching | 97.68% | 176 |
 
 ### `_Unknown/cGameState_gotoNextState`
 
