@@ -15,6 +15,7 @@ public:
     void onWidgetEvent(cUIThing* thing, unsigned int event);
     int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
     virtual bool onGainTransition(bool bFirstTime);
+    virtual ~cOVState_BIGCHALLENGE_START();
 
     /* 0x9C */ unsigned int mMissionId; // PSP 0x90
 };
