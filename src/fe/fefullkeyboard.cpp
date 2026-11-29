@@ -336,6 +336,63 @@ void cKeyboardPopup::kbMoveUp(bool user)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveDown__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// kbMoveLeft downwards. The quick key row and the two bottom rows have their own rules.
+void cKeyboardPopup::kbMoveDown(bool user)
+{
+    bool upper = (mbCapsOn != false) ^ (mbShiftOn != false);
+    if (miCurrentKey >= eKeyboard_1 && miCurrentKey <= eKeyboard_EQUALS) {
+        upper = !mbShiftOn;
+    }
+
+    int lastKey = miLastKey;
+    int lastDirection = meLastDirection;
+    if (user) {
+        miLastKey = miCurrentKey;
+        meLastDirection = 1;
+        if (lastDirection == 0
+            && (meSkipState == eKeyStateType_Both || (upper && meSkipState == eKeyStateType_Reg)
+                || (!upper && meSkipState == eKeyStateType_Reg))
+            && allowSelection(lastKey, 0)) {
+            miCurrentKey = lastKey;
+            return;
+        }
+    }
+
+    if (miCurrentKey >= eKeyboard_LSHIFT && miCurrentKey <= eKeyboard_UARROW) {
+        if (handleMovementDownToLast(upper)) {
+            return;
+        }
+    } else if (miCurrentKey >= eKeyboard_CLEAR && miCurrentKey <= eKeyboard_RARROW) {
+        if (handleMovementDownFromLast(upper)) {
+            return;
+        }
+    } else if (miCurrentKey >= eKeyboard_ESC && miCurrentKey <= eKeyboard_Q10) {
+        if (handleMovementDownFromQuickKeyRow(upper)) {
+            return;
+        }
+    }
+
+    if (miCurrentKey >= eKeyboard_CLEAR && miCurrentKey <= eKeyboard_RARROW) {
+        miCurrentKey -= eKeyboard_CLEAR;
+    } else {
+        miCurrentKey += 14;
+    }
+    while (m_KeyValues[miCurrentKey] == '*') {
+        miCurrentKey++;
+    }
+
+    bool otherState;
+    if (allowSelection(miCurrentKey, &otherState)) {
+        meSkipState = eKeyStateType_Both;
+    } else {
+        kbMoveDown(false);
+        if (otherState) {
+            meSkipState = upper ? eKeyStateType_Reg : eKeyStateType_Alt;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromQuickKeyRow__14cKeyboardPopupb);
 #ifdef SKIP_ASM
