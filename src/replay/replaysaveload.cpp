@@ -44,6 +44,67 @@ void cReplay::writeSetup(char* src, int size)
 #endif
 
 INCLUDE_ASM("replay/replaysaveload", getSaveData__7cReplayPP19tReplayMemCardBlockRi);
+#ifdef SKIP_ASM
+// Fills the write block with the next part of the save, running the writing steps until it's full or
+// they're all done (state 11).
+bool cReplay::getSaveData(tReplayMemCardBlock** block, int& size)
+{
+    if (WriteState == 11) {
+        size = 0;
+        return false;
+    }
+    WriteSize = 0;
+    WriteData = WriteBlock;
+    do {
+        writeBuffered();
+        if (WriteSize < 0x4000) {
+            switch (WriteState) {
+            case 0:
+                writeHeaderStart();
+                break;
+            case 1:
+                writeHeader();
+                break;
+            case 2:
+                writeFramesStart();
+                break;
+            case 3:
+                writeFrames();
+                break;
+            case 4:
+                writeInputStart();
+                break;
+            case 5:
+                writeInput();
+                break;
+            case 6:
+                writePadStart();
+                break;
+            case 7:
+                writePad();
+                break;
+            case 8:
+                writeCheckSumStart();
+                break;
+            case 9:
+                writeCheckSum();
+                break;
+            case 10:
+                WriteState++;
+                break;
+            case 11:
+                break;
+            }
+        }
+        if (WriteSize >= 0x4000) {
+            break;
+        }
+    } while (WriteState != 11);
+    size = WriteSize;
+    *block = reinterpret_cast<tReplayMemCardBlock*>(WriteBlock);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writeHeaderStart__7cReplay);
 #ifdef SKIP_ASM
