@@ -257,3 +257,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - `func_001A0648__12cFEFlowStatec` (0x001A0648): cFEFlowState; purges, then allocates and zeroes mpValues for numStates states.
 - util/bxmemcard: `func_002C4050__11cPS2MemCard`, called by the cPS2MemCard constructor (probably its member initialisation).
+- `0x0045AFE8` `D_0045AFE8` (int[3][4]): the collectibles targets per peak and medal that cBERewardInterface::calculateNextCollectiblesLevel reads.
