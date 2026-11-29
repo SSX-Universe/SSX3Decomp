@@ -18,6 +18,9 @@ public:
     void displayOff();
     virtual void updateDone(); // cFEMemCard slot 33
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual void hideActionButtons(bool hide); // cFEMemCard slot 37
+    virtual void hideDeleteButton(bool hide); // cFEMemCard slot 38
+    virtual void hideMainButton(bool hide, bool other); // cFEMemCard slot 39
 
     /* 0x22C */ bool mIsOn;
     /* 0x230 */ bool mIsHidden;
