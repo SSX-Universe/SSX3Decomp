@@ -13,6 +13,7 @@ class cFlags {
 public:
     static int EnableUpdate() { return m_EnableUpdate; }
     static int m_EnableUpdate;
+    static int m_EnableRender;
 };
 
 // A grid of vertices drawn by the graphics manager (PSP size 0x8). Vtable pointer at 0x4; the virtual order is
