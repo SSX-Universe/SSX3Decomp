@@ -261,7 +261,7 @@ void cFEStateRewardGalleryBase::showReward()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D0510);
+INCLUDE_ASM("fe/festaterewards", updateSkip__31cFEStateRewardGalleryCheatChars);
 
 INCLUDE_ASM("fe/festaterewards", isRewardOwned__25cFEStateRewardGalleryBasei);
 #ifdef SKIP_ASM

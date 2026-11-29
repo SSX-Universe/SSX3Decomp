@@ -207,6 +207,7 @@ class cDeadFadeNode : public cInstanceNode {
 public:
     cDeadFadeNode(const int id, tInstanceRecord* instance, struct tMakeDeadFadeData* data, cInstanceNode* oldNode);
     cDeadFadeNode(const int id, cBxReplayFrame* data);
+    virtual void signal(int signal, float value);
 
     virtual void loseFocus();
     virtual void writeToReplayFrame(cBxReplayFrame* data);

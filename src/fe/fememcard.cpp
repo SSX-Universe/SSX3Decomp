@@ -1365,9 +1365,11 @@ void cFEMemCard::updateStart()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D93A8__Fv);
+INCLUDE_ASM("fe/fememcard", getTextureElement__10cFEMemCardi);
 #ifdef SKIP_ASM
-void func_001D93A8() {}
+void cFEMemCard::getTextureElement(int index)
+{
+}
 #endif
 
 INCLUDE_ASM("fe/fememcard", updateSkip__10cFEMemCard);
@@ -1378,9 +1380,11 @@ void cFEMemCard::updateSkip()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D93C0__Fv);
+INCLUDE_ASM("fe/fememcard", allocRewards__10cFEMemCard);
 #ifdef SKIP_ASM
-void func_001D93C0() {}
+void cFEMemCard::allocRewards()
+{
+}
 #endif
 
 INCLUDE_ASM("fe/fememcard", func_001D93C8__Fv);
@@ -1388,9 +1392,11 @@ INCLUDE_ASM("fe/fememcard", func_001D93C8__Fv);
 void func_001D93C8() {}
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D93D0__Fv);
+INCLUDE_ASM("fe/fememcard", purgeRewards__10cFEMemCard);
 #ifdef SKIP_ASM
-void func_001D93D0() {}
+void cFEMemCard::purgeRewards()
+{
+}
 #endif
 
 INCLUDE_ASM("fe/fememcard", onLoseTransition__10cFEMemCard);

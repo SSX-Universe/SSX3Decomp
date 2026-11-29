@@ -12,8 +12,8 @@ Snapshot as of 2026-11-29.
 | | Count | % of total |
 |---|---|---|
 | Matching | 5,619 | 37.19% |
-| Partial | 63 | 0.42% |
-| Not started | 9,425 | 62.39% |
+| Partial | 62 | 0.41% |
+| Not started | 9,426 | 62.39% |
 | **Total** | **15,107** | |
 
 Code matched: 650,664 of 3,330,556 bytes (19.54%).
@@ -79,7 +79,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/dlmall` | 26 | 0 | 5 | 31 |
 | `fe/festatebigradio` | 23 | 3 | 8 | 34 |
 | `main/game` | 26 | 0 | 11 | 37 |
-| `object/instancenode` | 24 | 2 | 11 | 37 |
+| `object/instancenode` | 24 | 1 | 12 | 37 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/splinemodifier` | 22 | 3 | 4 | 29 |
 | `camera/trigger/cameratriggervolumes` | 23 | 1 | 28 | 52 |
@@ -19362,7 +19362,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360A68()` | Matching | 100.00% | 8 |
+| `cDeadFadeNode::signal(int, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360A70`
 
@@ -25879,10 +25879,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEMemCard::writeDone` | Matching | 100.00% | 8 |
 | `cFEMemCard::updateStart` | Matching | 100.00% | 64 |
-| `func_001D93A8()` | Matching | 100.00% | 8 |
-| `func_001D93C0()` | Matching | 100.00% | 8 |
+| `cFEMemCard::getTextureElement(int)` | Matching | 100.00% | 8 |
+| `cFEMemCard::allocRewards` | Matching | 100.00% | 8 |
 | `func_001D93C8()` | Matching | 100.00% | 8 |
-| `func_001D93D0()` | Matching | 100.00% | 8 |
+| `cFEMemCard::purgeRewards` | Matching | 100.00% | 8 |
 | `cFEMemCard::onLoseTransition` | Matching | 100.00% | 16 |
 | `cFEMemCard::triggerArrowPulse(char const *, char const *)` | Matching | 100.00% | 136 |
 | `cFEMemCard::checkNextAvailableDevice(cMCOverlayManager *, int, bool)` | Matching | 100.00% | 56 |
@@ -27643,7 +27643,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/instancenode`
 
-24 matching, 2 partial, 11 not started (37 total)
+24 matching, 1 partial, 12 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27672,7 +27672,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInstanceNode::runExpireScript` | Matching | 87.50% | 32 |
 | `cInstanceNode::runOnLoseFocusScript` | Matching | 87.50% | 32 |
 | `cDeadFadeNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 87.50% | 32 |
-| `cDeadFadeNode::~cDeadFadeNode(void)` | Partial | 0.00% | 88 |
 
 ### `object/keyframeanim`
 

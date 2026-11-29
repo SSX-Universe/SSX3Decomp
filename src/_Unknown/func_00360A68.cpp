@@ -1,6 +1,9 @@
 #include "common.h"
+#include "object/instancenode.h"
 
-INCLUDE_ASM("_Unknown/func_00360A68", func_00360A68__Fv);
+INCLUDE_ASM("_Unknown/func_00360A68", signal__13cDeadFadeNodeif);
 #ifdef SKIP_ASM
-void func_00360A68() {}
+void cDeadFadeNode::signal(int signal, float value)
+{
+}
 #endif

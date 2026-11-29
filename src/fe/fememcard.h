@@ -18,6 +18,15 @@ protected:
     cFEMemCard() {} // for the derived classes whose constructors aren't declared yet
 
 public:
+    // Virtual in retail (the cFEStateRewards slots), empty here; only declared for their bodies. Retail returns
+    // nothing from getTextureElement.
+    void getTextureElement(int index);
+    void allocRewards();
+    void purgeRewards();
+
+protected:
+
+public:
     cFEMemCard(cUIEngine* engine, int type);
     cFEMemCard(cUIEngine* engine, int type, tOVStateEnum state);
     void initFEMemCard(int type);
