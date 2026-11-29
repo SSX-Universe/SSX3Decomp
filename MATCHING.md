@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,096 | 40.35% |
-| Partial | 78 | 0.52% |
-| Not started | 8,933 | 59.13% |
+| Matching | 6,119 | 40.50% |
+| Partial | 82 | 0.54% |
+| Not started | 8,906 | 58.95% |
 | **Total** | **15,107** | |
 
-Code matched: 693,488 of 3,330,556 bytes (20.82%).
+Code matched: 698,360 of 3,330,556 bytes (20.97%).
 
 ## Per-file summary
 
@@ -34,6 +34,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintreward` | 88 | 1 | 12 | 101 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `fe/festaterewards` | 78 | 0 | 42 | 120 |
+| `fe/fepopup` | 74 | 2 | 6 | 82 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `fe/festatenetconfig` | 67 | 0 | 77 | 144 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
@@ -41,7 +42,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
 | `fe/festatenetcreate` | 61 | 2 | 72 | 135 |
 | `ai/rider` | 58 | 3 | 53 | 114 |
-| `fe/fepopup` | 55 | 0 | 27 | 82 |
 | `sound/musicsys` | 55 | 0 | 30 | 85 |
 | `ai/computer` | 53 | 0 | 22 | 75 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
@@ -102,6 +102,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxmusic` | 19 | 1 | 20 | 40 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `be/bedbbolt` | 19 | 0 | 14 | 33 |
+| `fe/festateruleselect` | 17 | 2 | 15 | 34 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/crowdsys` | 19 | 0 | 15 | 34 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
@@ -139,7 +140,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintoption` | 13 | 0 | 3 | 16 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `fe/festatecharsetup` | 13 | 0 | 30 | 43 |
-| `fe/festateruleselect` | 13 | 0 | 21 | 34 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 11 | 2 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
@@ -26079,35 +26079,48 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-55 matching, 0 partial, 27 not started (82 total)
+74 matching, 2 partial, 6 not started (82 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPopupInfo::setPopupOptionNames(int, tPopupElement const *)` | Matching | 100.00% | 32 |
 | `cPopupInfo::getPopupOptionNames(int)` | Matching | 100.00% | 16 |
+| `cPopupInfo::setPopupConfirmation(int, char const *, int)` | Matching | 100.00% | 40 |
+| `cPopupInfo::setPopupConfirmation(int, unsigned short const *, int)` | Matching | 100.00% | 40 |
+| `cPopupInfo::setPopupConfirmation(int, unsigned int, int)` | Matching | 100.00% | 40 |
 | `cScreenPopup::~cScreenPopup(void)` | Matching | 100.00% | 104 |
 | `cScreenPopup::onDestroyScreen` | Matching | 100.00% | 32 |
 | `cScreenPopup::onGainFocus(cUIState *)` | Matching | 100.00% | 168 |
 | `cScreenPopup::onLoseTransition` | Matching | 100.00% | 8 |
+| `cScreenPopup::SetTextObjectsVisibility(bool)` | Matching | 100.00% | 200 |
 | `cScreenPopup::initScreenPopup(cPopupInfo *)` | Matching | 100.00% | 552 |
 | `cScreenPopup::handleEntryBox(cPopupInfo *)` | Matching | 100.00% | 784 |
 | `cScreenPopup::centerOffset` | Matching | 100.00% | 64 |
 | `cScreenPopup::centerPopup` | Matching | 100.00% | 656 |
 | `cScreenPopup::FillTextEntryBox` | Matching | 100.00% | 416 |
+| `cScreenPopup::getStringSize(cUIText *, char const *, tRect *)` | Matching | 100.00% | 192 |
+| `cScreenPopup::getStringSize(cUIText *, unsigned short const *, tRect *)` | Matching | 100.00% | 192 |
 | `cUIStateBuyPopup::cUIStateBuyPopup(cUIEngine *, cUIState *, char)` | Matching | 100.00% | 136 |
 | `cScreenPopup::onGainTransition(bool)` | Matching | 99.97% | 416 |
+| `cScreenPopup::checkAndFixTextEntry(cUIText *, char const *)` | Matching | 99.92% | 512 |
+| `cScreenPopup::getTextBoxWrapSize(cUIText *, unsigned short const *, t3Vector &)` | Matching | 99.91% | 496 |
+| `cScreenPopup::getTextBoxSize(cUIText *, char const *, t3Vector &)` | Matching | 99.90% | 416 |
 | `cScreenPopup::getMessageLineWrapSize(cUIText *, unsigned short const *, t3Vector &)` | Matching | 99.89% | 408 |
+| `cScreenPopup::func_001C8EF0(tPopupElement *, t3Vector &, float, bool)` | Matching | 99.87% | 328 |
 | `cScreenPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.84% | 496 |
 | `cScreenPopup::SetTextObjectsAlpha(float)` | Matching | 99.80% | 784 |
 | `cScreenPopup::setTextString(cBXString &, cUIText *)` | Matching | 99.60% | 200 |
 | `cScreenPopup::setTextString(cBXString &, tPopupElement const *)` | Matching | 99.55% | 368 |
 | `cUIStateBuyPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.55% | 88 |
 | `cScreenPopup::resizeBackground(t3Vector, float, float)` | Matching | 99.50% | 800 |
+| `cUIStateBuyPopup::onWidgetCreate(cUIThing *)` | Matching | 99.38% | 576 |
 | `cScreenPopup::FillOptions(cPopupInfo *)` | Matching | 99.31% | 576 |
 | `cUIStateBuyPopup::initBuyTrick(char const *, int, int)` | Matching | 99.23% | 104 |
 | `cScreenPopup::scaleBackground(t3Vector)` | Matching | 98.98% | 392 |
 | `cScreenPopup::adjustMenuPosition` | Matching | 98.91% | 368 |
 | `cScreenPopup::setTextObjectSize(t3Vector &)` | Matching | 98.89% | 360 |
 | `cScreenPopup::getStringSize(cUIText *, tPopupElement const *, tRect *)` | Matching | 98.87% | 392 |
+| `cBuyPopupInfo::initBuyReward(int, char const *, int, int)` | Matching | 98.71% | 248 |
 | `cScreenPopup::getTextBoxWrapSize(tPopupElement *, t3Vector &, float, bool)` | Matching | 98.71% | 344 |
 | `cScreenPopup::setPopupMessage(cPopupInfo *)` | Matching | 98.68% | 304 |
 | `cScreenPopup::changePivot(cUIText *, unsigned char, float)` | Matching | 98.48% | 264 |
@@ -26125,18 +26138,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBuyPopupInfo::initBuySongByCredit(char const *, int)` | Matching | 96.25% | 128 |
 | `cScreenPopup::adjustButtonPosition` | Matching | 96.15% | 104 |
 | `cScreenPopup::onCreateScreen` | Matching | 96.07% | 112 |
+| `cScreenPopup::func_001CA0F0(int, bool)` | Matching | 95.83% | 96 |
 | `cBuyPopupInfo::clear` | Matching | 95.83% | 96 |
 | `cUIStateBuyPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `cScreenPopup::setPrivateDefaultOption(cUIMenu *, int, ePopupType)` | Matching | 95.45% | 88 |
 | `cScreenPopup::getStringSize(cUIText *, tRect *)` | Matching | 95.00% | 80 |
 | `cScreenPopup::onUpdate` | Matching | 95.00% | 80 |
+| `cScreenPopup::getCurrentlySelected` | Partial | 94.17% | 48 |
+| `cScreenPopup::getTextBoxWrapSize(cUIText *, char const *, t3Vector &)` | Matching | 93.75% | 64 |
 | `cScreenPopup::hideWidgetSafe(cUIThing *)` | Matching | 92.86% | 56 |
 | `cScreenPopup::showWidgetSafe(cUIThing *)` | Matching | 92.86% | 56 |
+| `cPopupInfo::setPopupConfirmation(int, tConfirmElement const *)` | Matching | 91.67% | 48 |
 | `cScreenPopup::increaseBoxSize(t3Vector &, tRect &)` | Matching | 91.67% | 48 |
 | `cScreenPopup::handleEvent(int, void *)` | Matching | 91.67% | 48 |
+| `cScreenPopup::getTextBoxSize(cUIText *, unsigned short const *, t3Vector &)` | Partial | 90.47% | 472 |
 | `cUIStateBuyPopup::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+| `cPopupInfo::setPopupOptionNames(int, char const *)` | Matching | 87.50% | 32 |
+| `cPopupInfo::setPopupOptionNames(int, unsigned short const *)` | Matching | 87.50% | 32 |
 | `cPopupInfo::setPopupOptionNames(int, unsigned int)` | Matching | 87.50% | 32 |
 | `cScreenPopup::onRender2D` | Matching | 87.50% | 32 |
+| `cPopupInfo::clearPopupConfirmation(int)` | Matching | 83.33% | 24 |
 | `cPopupInfo::getPopupConfirmation(int)` | Matching | 83.33% | 24 |
 
 ### `fe/fereal`
@@ -26603,7 +26624,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateruleselect`
 
-13 matching, 0 partial, 21 not started (34 total)
+17 matching, 2 partial, 15 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26612,14 +26633,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateBraggingRights::onGainTransition(bool)` | Matching | 100.00% | 8 |
 | `cFEStateBraggingRights::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.94% | 72 |
 | `cFEStateBraggingRights::handleEvent(int, void *)` | Matching | 99.92% | 48 |
+| `cFEStateBraggingRights::func_00193DE0(int, int, int)` | Matching | 99.88% | 344 |
+| `cFEStateBraggingRights::func_00193F38(int, int)` | Matching | 99.88% | 328 |
 | `cFEStateBraggingRights::cFEStateBraggingRights(cUIEngine *)` | Matching | 99.69% | 128 |
 | `cFEStateBraggingRights::onWidgetCreate(cUIThing *)` | Matching | 98.94% | 680 |
+| `cBraggingRightsMenu::func_001927B0` | Matching | 98.83% | 360 |
+| `cFEStateBraggingRights::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 98.05% | 232 |
 | `cBraggingRightsMenu::setConfirmed(bool)` | Matching | 96.43% | 112 |
 | `cBraggingRightsMenu::cBraggingRightsMenu(void)` | Matching | 95.00% | 80 |
+| `cFEStateBraggingRights::onGainFocus(cUIState *)` | Partial | 93.78% | 232 |
 | `cFEStateRuleSelect::onWidgetPair(cUIPair *, unsigned int)` | Matching | 93.12% | 64 |
 | `cFEStateRuleSelect::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
 | `cBraggingRightsMenu::isItemEnable(int)` | Matching | 87.50% | 32 |
 | `cFEStateBraggingRights::onRender2D` | Matching | 87.50% | 32 |
+| `cFEStateBraggingRights::func_00194080` | Partial | 84.24% | 184 |
 
 ### `fe/festatetitle`
 
