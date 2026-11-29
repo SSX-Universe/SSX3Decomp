@@ -138,9 +138,8 @@ INCLUDE_ASM("path/pathsys", getNearAIPaths__C8cPathSysRC8t4VectorPP7cAIPathib);
 // With resetOnly, paths that aren't reset paths are left out of the first pass and ranked as taken.
 int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxPaths, bool resetOnly) const
 {
-    int numWanted = NumAIPaths;
-    if (maxPaths <= numWanted) {
-        numWanted = maxPaths;
+    if (NumAIPaths < maxPaths) {
+        maxPaths = NumAIPaths;
     }
     float distances[200];
     int count = 0;
@@ -155,13 +154,13 @@ int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxP
             distances[i] = 1.0e37f;
             paths[count] = &AIPaths[i];
             count++;
-            if (count == numWanted) {
+            if (count == maxPaths) {
                 break;
             }
         }
     }
 
-    for (; count < numWanted; count++) {
+    for (; count < maxPaths; count++) {
         float nearestDistance = distances[0];
         int nearest = 0;
         for (i = 1; i < NumAIPaths; i++) {
