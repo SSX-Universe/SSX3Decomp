@@ -4,7 +4,7 @@
 #include "common.h"
 
 // One pad's front-end input. The virtual order is the PSP build's, where the default bodies sit in that order.
-// Only the slots up to isDown are declared.
+// getPadNum is not virtual (setPadNum is slot 44 in both builds).
 class cUIInput {
 public:
     virtual ~cUIInput();
@@ -27,6 +27,32 @@ public:
     virtual bool isDown() const;
     virtual bool isLeft() const;
     virtual bool isRight() const;
+    virtual bool isUpHeld() const;
+    virtual bool isDownHeld() const;
+    virtual bool isLeftHeld() const;
+    virtual bool isRightHeld() const;
+    virtual bool isRShift1() const;
+    virtual bool isRShift2() const;
+    virtual bool isLShift1() const;
+    virtual bool isLShift2() const;
+    virtual bool isRShift1Held() const;
+    virtual bool isRShift2Held() const;
+    virtual bool isLShift1Held() const;
+    virtual bool isLShift2Held() const;
+    virtual bool isCamZoom() const;
+    virtual bool isCamPan() const;
+    virtual bool isCamRotate() const;
+    virtual float getCamZoom() const;
+    virtual float getCamPan() const;
+    virtual float getCamRotate() const;
+    virtual void setKey(int key);
+    virtual bool keyPressed() const;     // slot 40
+    virtual bool getKeyReady() const;    // slot 41
+    virtual int getVKey() const;
+    virtual int getAsciiKey() const;
+    virtual void setPadNum(unsigned char padNum); // slot 44 (cUIState::onUpdate)
+    virtual bool isActive();                      // slot 45
+    virtual void update();
 
     /* 0x0 */ int mKey;
     /* 0x4 */ unsigned char mPadNum;
