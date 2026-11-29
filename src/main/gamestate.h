@@ -45,6 +45,7 @@ public:
 
     /* 0x10 */ int mPreLoadState; // 5 when preloading is done
     virtual void update();
+    virtual void preloadCancel();
 
     /* 0x10 */ int mPreLoadState;
     /* 0x14 */ bool mPlayFirstTimeBCVideo;
