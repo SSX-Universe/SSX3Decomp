@@ -5525,6 +5525,7 @@ resolve__16cPspChunkResolve17eBxStreamDataTypeG11tResourceIDPc = 0x003AAE68; //t
 unresolve__16cPspChunkResolve17eBxStreamDataTypeG11tResourceIDPc = 0x003AB498; //type:func
 resolveModel__16cPspChunkResolveP12tModelRecord = 0x003ABE40; //type:func
 resolveInstance__16cPspChunkResolveP15tInstanceRecord = 0x003AC2A8; //type:func
+func_003AC358__16cPspChunkResolveP15tInstanceRecord = 0x003AC358; //type:func
 __13cWScriptCacheP6cWorld = 0x003AC7C8; //type:func
 init__13cWScriptCachei = 0x003AC800; //type:func
 _$_13cWScriptCache = 0x003AC8F0; //type:func
