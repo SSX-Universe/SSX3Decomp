@@ -28,6 +28,7 @@ public:
     virtual ~cAnimTeeterNode();
     virtual void* getNodeState();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual bool updateNode();
     int getAnimDir() const;
     virtual float getAnimSpeed();
 };
