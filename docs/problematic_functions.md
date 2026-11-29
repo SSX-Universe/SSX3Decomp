@@ -416,12 +416,6 @@ that. The box vectors must be assigned member by member (their stores then match
 
 Tried: constructed box locals, the vectors inline in the call, a tBoundBox local, the manager as a reference,
 const pointer, early local or the global at each use, and a local for the clip result.
-## cFXLoader::cFXLoader (visualfx/fxloader, __9cFXLoaderb)
-
-99.72%. In the 81-effect loop, retail keeps effect * 4 in s2 and effect + 1 in s3; ours has them the other way
-round. Same instructions otherwise. Tried: ternary or if/else for the texture ID, a reference to the table entry,
-other loop counter types and increment forms, a map pointer local, a second graphics manager local, and the
-global in place of the local.
 ## cFont::downloadTexture (render/font, 0x00391A48) - 98.90%
 
 `downloadTexture__5cFontPC5SHAPE`. Same behaviour. The only difference: before the second MEM_fill retail
