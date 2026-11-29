@@ -13,6 +13,7 @@ public:
     virtual ~cSkyBox();
     void setSection(int sectionId);
     void reset();
+    void render();
     int getSection() const { return m_iSectionID; }
 
     /* 0x10 */ int m_iSectionID;
