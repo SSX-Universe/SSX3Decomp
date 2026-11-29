@@ -381,6 +381,67 @@ bool cGameComm::writePacket(int type, const void* pData, int size)
 #endif
 
 INCLUDE_ASM("network/gamecomm", updateCmdQueue__9cGameComm);
+#ifdef SKIP_ASM
+// Handles the commands the other machine (player 1) sent.
+void cGameComm::updateCmdQueue()
+{
+    tGameCmdPacket packet;
+    while (readPacket(3, &packet, sizeof(packet))) {
+        switch (packet.Cmd) {
+        case 0: // pause
+            if (!mGameStartGate) {
+                func_00258870(0xE4C, 1);
+            } else {
+                mUnPauseFlag = 1;
+            }
+            mPauseMenu[1] = true;
+            mSyncInputDelay = 0;
+            mPauseCount[1]++;
+            mUnPauseTimer = 0;
+            break;
+        case 1: // unpause
+            mSyncInputDelay = 0;
+            mPauseMenu[1] = false;
+            if (mPauseMenu[0] && mOverlayTimeout > 0) {
+                mOverlayTimeout = 0x4B0;
+            }
+            mUnPauseFlag = 0;
+            mWaitingTimer = 0;
+            mWaitingMessage = false;
+            if (!mGameStartGate) {
+                func_00258870(0x708, 0);
+            } else {
+                setUnPauseTimer();
+            }
+            break;
+        case 3:
+            mSyncWaitComplete = true;
+            break;
+        case 5: // the other machine left
+            mRemoteExitGame = true;
+            if (!Unknown03C) {
+                cAppMan* app = cAppMan::getAppMan();
+                Unknown03C = app->TimerTick / app->TimerHz;
+            }
+            mPauseMenu[1] = false;
+            mConnected = false;
+            mRemoteDisconnected = true;
+            if (!mError && mState < kGameComm_GameOver) {
+                mRemoteEndGame = true;
+            }
+            break;
+        case 2:
+            Unknown054[1]++;
+            break;
+        case 4: // a checksum to compare
+            Unknown404 = 1;
+            Unknown40C = packet.AITick;
+            Unknown500[(packet.AITick / 60) % 60] = packet.CheckSum;
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", func_00258160);
 
