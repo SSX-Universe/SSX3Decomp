@@ -2,14 +2,35 @@
 #define RENDER_IRRADIANCE_H
 
 #include "common.h"
+#include "vector.h"
 
-// One lighting set: a name, an ambient colour and two lights. Size 0xA0 on the PS2 (0x44 in the PSP build).
+// One lighting set. Size 0xA0 on the PS2: ten four-float rows (the PS2 functions work on all ten, VU0 a row
+// at a time). The PSP build's 0x44-byte layout (a name, an ambient colour and two lights) doesn't apply.
 class cIrradiance {
 public:
-    /* 0x00 */ char name[16];
-    /* 0x10 */ int ambientColor;
-    /* 0x14 */ char Unknown14[0x8C];
+    void Clear(); // PSP name: zeroes every row
+    // Unnamed; see docs/unnamed_symbols.md.
+    void func_00389290(const float* values); // fills the rows from a table, 3 floats apart
+    void func_00389558(const t3Vector& colour); // adds to the first row
+    void func_00389590(const cIrradiance& other, const t4Vector& colour, float scale);
+    void func_00389620(const cIrradiance& other, float scale); // adds other's fourth components
+    void func_00389660(const t4Vector& colour);
+    void func_003896C0(const t4Vector& colour, float scale);
+    void func_00389C38(const t4Vector* pos);
+    void func_00389CB8(const t4Vector* pos, float scale);
+    cIrradiance& operator*(float scale); // PSP name: scales every row in place
+
+    static const t4Vector kv4White; // PSP name
+
+    // The rows as vectors (the storage is plain floats: a local cIrradiance runs no constructor loop).
+    t4Vector& Row(int i) { return *reinterpret_cast<t4Vector*>(Data[i]); }
+    const t4Vector& Row(int i) const { return *reinterpret_cast<const t4Vector*>(Data[i]); }
+
+    /* 0x00 */ float Data[10][4] __attribute__((aligned(16)));
 };
+
+cIrradiance operator+(const cIrradiance& a, const cIrradiance& b); // PSP name
+cIrradiance operator*(const cIrradiance& irradiance, float scale); // PSP name
 
 // The loaded lighting sets, looked up by name. Size 0x10 (PSP names).
 class cIrradianceDataBase {

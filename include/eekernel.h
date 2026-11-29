@@ -6,6 +6,7 @@
 extern "C" {
 #endif
 void SyncDCache(void* start, void* end);
+void FlushCache(int operation);
 void InvalidDCache(void* start, void* end);
 int iSignalSema(int semaId);
 int DisableIntc(int cause);
