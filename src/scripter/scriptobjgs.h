@@ -1,6 +1,8 @@
 #ifndef SCRIPTER_SCRIPTOBJGS_H
 #define SCRIPTER_SCRIPTOBJGS_H
 
+#pragma interface
+
 #include "common.h"
 #include "scripter/scriptentity.h"
 #include "scripter/scriptobj.h"
@@ -11,7 +13,8 @@
 class cScriptObjGS : public cScriptEntity, public cScriptObject {
 public:
     cScriptObjGS();
-    virtual ~cScriptObjGS();
+    // Inline: the engine destructor expands it (linkonce in the July 17 build).
+    virtual ~cScriptObjGS() {}
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     virtual void OnEndObjectUse(int playerId);
     // Probably virtual; its slot isn't confirmed.

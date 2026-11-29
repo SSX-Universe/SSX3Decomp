@@ -9,6 +9,16 @@ public:
     cBXLoadIndicator();
     void Init(); // PSP name, from the call order in cGame::gainFocus
     void DeInit();
+    // What is loading; each kind sets its own bit of mLoadIndicators (PSP names).
+    enum eLoadIndicator {
+        keLoadIndicator_Section = 0,
+        keLoadIndicator_NIS = 1,
+        keLoadIndicator_Event = 2,
+        keLoadIndicator_NextHeat = 3,
+        keLoadIndicator_FinishLine = 4,
+    };
+    void Show(eLoadIndicator indicator);
+    void Hide(eLoadIndicator indicator);
 
     // PSP layout. Size 0x10.
     /* 0x0 */ unsigned short* mpLoadText;
