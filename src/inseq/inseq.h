@@ -37,6 +37,7 @@ void* operator new[](unsigned int size, cScriptHeap& heap);
 class cScriptMemOp {
 public:
     static void operator delete(void* memory);
+    static void operator delete[](void* memory);
 };
 
 // One script slot. The empty base takes 4 bytes on the PS2 (the PSP lays index at 0x0, the player at 0x4).
@@ -73,6 +74,7 @@ public:
     static unsigned int GetScriptDataProjectID(const char* pData);
     static unsigned int GetScriptDataSize(const char* pData);
     static int GetScriptDataNumEntities(const char* pData);
+    static int GetScriptDataNumEntityVariations(const char* pData, int entity);
     cInSeqComm* GetInSeqCommInterface() { return mpCommInterface; }
 
     /* 0x00 */ cInSeqComm* mpCommInterface;
@@ -82,6 +84,10 @@ public:
     /* 0x18 */ tScriptMainNode* mpScriptUnused;
     /* 0x1C */ tScriptMainNode* mpScriptUsed;
 };
+
+// Two more out-of-line forms of cScriptMemOp::operator delete with no caller (see docs/unnamed_symbols.md).
+void func_00272530(void* memory);
+void func_00272550(void* memory);
 
 // Raw script data helpers (unnamed; see docs/unnamed_symbols.md).
 int func_002743C0(const char* record);

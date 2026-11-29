@@ -46,6 +46,7 @@ public:
     cScriptPlayerChannelObject();
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
+    virtual bool Update(float currFrame, float frameDelta, int& eventBits);
     virtual ~cScriptPlayerChannelObject(); // slot 10, as in the event and block channels
 
     int GetNextKeyFrame();

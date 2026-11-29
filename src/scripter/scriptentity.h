@@ -115,6 +115,11 @@ public:
     void* SetUserData(void* userData);
     int GetCurrVariation();
     int GetNumVariations();
+    // These two read raw entity data.
+    static int GetNumVariations(const char* pData);
+    static int GetType(const char* pData);
+    unsigned int GetDataSize();
+    int func_00274358();
     int GetScriptLength();
     unsigned int GetProjectID();
     cScriptPlayerChannel* GetChannel(int index);
