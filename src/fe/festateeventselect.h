@@ -1,0 +1,16 @@
+#ifndef FE_FESTATEEVENTSELECT_H
+#define FE_FESTATEEVENTSELECT_H
+
+#include "common.h"
+#include "fe/festate.h"
+#include "fe/ovstatemap.h"
+
+// The front end's event selection screen, built on the world map template (PSP names).
+class cFEStateEventSelect : public cFEState {
+public:
+    virtual void onCreateScreen();
+
+    /* 0x48 */ cUITemplate_MAP mMap;
+};
+
+#endif /* FE_FESTATEEVENTSELECT_H */

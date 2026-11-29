@@ -39,6 +39,7 @@ class cUIThing;
 
 class cUITemplate_MAP {
 public:
+    void onCreateScreen(class cUIScreen* screen, class cUIState* state);
     bool onInputBegin(cUIInput* input);
     void onInputAlways(cUIInput* input);
     void onWidgetCreate(cUIThing* widget);
