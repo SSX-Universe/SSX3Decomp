@@ -1,6 +1,7 @@
 #include "common.h"
 #include "be/beintnewrace.h"
 #include "be/be.h"
+#include "sound/bankmanager.h"
 #include "sound/ssxaudio.h"
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F0A0);
@@ -48,6 +49,13 @@ INCLUDE_RODATA("sound/ssxSpeech", D_00482F48);
 INCLUDE_ASM("sound/ssxSpeech", func_0029F3F8);
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F5E0__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::func_0029F5E0()
+{
+    (*Unknown118)->BANK_UnLoad(0xE);
+    (*Unknown118)->BANK_UnLoad(0xF);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F620);
 
