@@ -1,6 +1,8 @@
 #ifndef VISUALFX_AIVISUALEFFECTSMAN_H
 #define VISUALFX_AIVISUALEFFECTSMAN_H
 
+#pragma interface
+
 #include "common.h"
 
 // Effects driven by the AI. The vtable pointer follows one word of data; only the virtual slots used by
@@ -11,7 +13,7 @@ class cAIVisualEffectsMan {
 public:
     cAIVisualEffectsMan();
     static cAIVisualEffectsMan* construct();
-    virtual ~cAIVisualEffectsMan();
+    virtual ~cAIVisualEffectsMan() {} // out-of-line copy in _Unknown/func_002F8340
     virtual void update();
     virtual void render();
 
@@ -26,6 +28,7 @@ extern cAIVisualEffectsMan* gAIVisualEffectsMan;
 class cPS2AIVisualEffectsMan : public cAIVisualEffectsMan {
 public:
     cPS2AIVisualEffectsMan();
+    virtual ~cPS2AIVisualEffectsMan();
 };
 
 #endif /* VISUALFX_AIVISUALEFFECTSMAN_H */

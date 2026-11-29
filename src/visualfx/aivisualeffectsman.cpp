@@ -34,4 +34,10 @@ cPS2AIVisualEffectsMan::cPS2AIVisualEffectsMan()
 #endif
 
 INCLUDE_ASM("visualfx/aivisualeffectsman", _$_22cPS2AIVisualEffectsMan);
+#ifdef SKIP_ASM
+cPS2AIVisualEffectsMan::~cPS2AIVisualEffectsMan()
+{
+    delete m_Avalanche;
+}
+#endif
 
