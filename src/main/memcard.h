@@ -394,4 +394,6 @@ public:
     // vtable pointer at 0x748
 };
 
+extern int D_004A14BC; // func_00186F40 only checks for card errors once this is at least 4
+
 #endif /* MAIN_MEMCARD_H */
