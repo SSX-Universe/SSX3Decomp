@@ -7,8 +7,9 @@
 (not including) <end> must be an `_Unknown` cpp unit. Their INCLUDE_ASM lines, and any C++ under them, are
 concatenated in address order into src/<unit>.cpp (an empty "//Known file in project" placeholder is
 replaced). With --append, <unit> must be the yaml unit just before <start>: the units are added to its end
-(for a file whose global constructor stubs show it runs on through them). The units' #include lines are
-merged at the top. Run
+(for a file whose global constructor stubs show it runs on through them). With --prepend, <unit> must be the
+yaml unit that starts at <end>: the units are put in front of its first function and its segment starts at
+<start>. The units' #include lines are merged at the top. Run
 `python3 configure.py -c` afterwards and check verify_build.sh.
 
 Evidence first: the start is usually the file's first function (its PSP object's first function), the end the
@@ -47,6 +48,18 @@ def main():
         sys.exit("no _Unknown unit starts exactly at the start address")
     target = os.path.join(ROOT, "src", unit + ".cpp")
     append = "--append" in sys.argv
+    prepend = "--prepend" in sys.argv
+    nxt_line = None
+    if prepend:
+        for i, l in enumerate(lines):
+            m = seg.match(l)
+            if m and int(m.group(2), 16) + DELTA == end:
+                if m.group(3) != "cpp" or ((m.group(4) or "").split() or [""])[0] != unit:
+                    sys.exit(f"--prepend: the segment at 0x{end:08X} is {m.group(3)} {m.group(4)}, not {unit}")
+                nxt_line = i
+                break
+        if nxt_line is None:
+            sys.exit(f"--prepend: no segment starts at 0x{end:08X}")
     if append:
         prev = None
         for l in lines[:first[0]]:
@@ -55,7 +68,7 @@ def main():
                 prev = (m.group(3), (m.group(4) or "").split()[0] if m.group(4) else "")
         if prev != ("cpp", unit):
             sys.exit(f"--append: the segment before 0x{start:08X} is {prev}, not {unit}")
-    elif os.path.exists(target) and open(target).read().strip() not in ("", PLACEHOLDER):
+    elif not prepend and os.path.exists(target) and open(target).read().strip() not in ("", PLACEHOLDER):
         sys.exit(f"{target} already has content")
     includes, bodies = [], []
     for _, _, name in picked:
@@ -73,9 +86,16 @@ def main():
         if missing:
             old = old.replace('#include "common.h"\n', '#include "common.h"\n' + "\n".join(missing) + "\n", 1)
         text = old.rstrip("\n") + "\n\n" + "\n\n".join(bodies) + "\n"
+    elif prepend:
+        old = open(target).read()
+        missing = [i for i in includes if i not in old]
+        if missing:
+            old = old.replace('#include "common.h"\n', '#include "common.h"\n' + "\n".join(missing) + "\n", 1)
+        k = old.index("INCLUDE_ASM(")
+        text = old[:k] + "\n\n".join(bodies) + "\n\n" + old[k:]
     else:
         text = "\n".join(['#include "common.h"'] + includes) + "\n\n" + "\n\n".join(bodies) + "\n"
-    print(f"{len(picked)} units 0x{start:08X}-0x{end:08X} -> {unit}" + (" (appended)" if append else ""))
+    print(f"{len(picked)} units 0x{start:08X}-0x{end:08X} -> {unit}" + (" (appended)" if append else " (prepended)" if prepend else ""))
     if not apply:
         return
     keep = {i for i, _, _ in picked}
@@ -83,6 +103,8 @@ def main():
     for i, l in enumerate(lines):
         if i == first[0] and not append:
             out.append(f"{first[1]}- [0x{start - DELTA:x}, cpp, {unit}]")
+        elif i == nxt_line:
+            continue
         elif i not in keep:
             out.append(l)
     open(YAML, "w").write("\n".join(out))

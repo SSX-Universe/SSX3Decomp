@@ -1,6 +1,8 @@
 #include "common.h"
 #include "input/padcache.h"
 
+INCLUDE_ASM("input/padcache", init__9cPadCache);
+
 INCLUDE_ASM("input/padcache", purge__9cPadCache);
 #ifdef SKIP_ASM
 void cPadCache::purge()

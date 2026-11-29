@@ -179,7 +179,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/wipeoutmotion` | 7 | 0 | 9 | 16 |
 | `be/bedbprofile` | 7 | 0 | 8 | 15 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
-| `input/padcache` | 7 | 0 | 0 | 7 |
+| `input/padcache` | 7 | 0 | 1 | 8 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
 | `object/meshanimnode` | 6 | 1 | 2 | 9 |
@@ -272,6 +272,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/inputsync` | 2 | 0 | 1 | 3 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
 | `object/flexbridgenode` | 0 | 2 | 2 | 4 |
+| `render/bezierman` | 2 | 0 | 1 | 3 |
 | `render/bxps2tex` | 2 | 0 | 46 | 48 |
 | `scripter/scriptobjrider` | 2 | 0 | 1 | 3 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
@@ -1171,8 +1172,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00394B68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394B78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394B80` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00394B88` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00394B90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394BC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394BC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394BD0` | 1 | 0 | 0 | 1 |
@@ -18652,10 +18651,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00326A28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00326D60`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -18897,10 +18892,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00330950`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003309D8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -20740,10 +20731,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00372B30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_003747A0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -21551,22 +21538,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00394B80()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00394B88`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBezierMan::SetPatchDist(float)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00394B90`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBezierMan::GetPatchDist` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394BC0`
 
@@ -26873,7 +26844,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/padcache`
 
-7 matching, 0 partial, 0 not started (7 total)
+7 matching, 0 partial, 1 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27037,7 +27008,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/overlaplist`
 
-0 matching, 0 partial, 4 not started (4 total)
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `intersect/riderspheretree`
 
@@ -28415,11 +28386,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/beziercache`
 
-0 matching, 0 partial, 9 not started (9 total)
+0 matching, 0 partial, 10 not started (10 total)
 
 ### `render/bezierman`
 
-0 matching, 0 partial, 1 not started (1 total)
+2 matching, 0 partial, 1 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBezierMan::SetPatchDist(float)` | Matching | 100.00% | 8 |
+| `cBezierMan::GetPatchDist` | Matching | 100.00% | 8 |
 
 ### `render/bxps2deferman`
 
