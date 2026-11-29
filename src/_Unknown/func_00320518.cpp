@@ -1,6 +1,7 @@
 #include "common.h"
+#include "bx/memblockman.h"
 
-INCLUDE_ASM("_Unknown/func_00320518", func_00320518__Fv);
+INCLUDE_ASM("_Unknown/func_00320518", validate__t13TMemContainer2Zt9TMemBlock1Ui8Ui256);
 #ifdef SKIP_ASM
-void func_00320518() {}
+template void TMemContainer<TMemBlock<8>, 256>::validate();
 #endif
