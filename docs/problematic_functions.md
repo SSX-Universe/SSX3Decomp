@@ -490,3 +490,11 @@ Only the order of two loop set-up instructions differs: retail sets up the highl
 before the pointer to its Stats (this + 0x498), ours the other way round. Tried: a reference or pointer local,
 Highlight[i] throughout, static inline helpers (with and without the player id), and swapping the Frame and
 PlayerId stores. The three highlights/chapters need the `markCount` local, and the two loops share `i`.
+## cSSXScriptEngine::FillOrientationFromStartPointInfo (scripter/ssxscriptengine) - 97.10%
+
+`FillOrientationFromStartPointInfo__16cSSXScriptEngineP6cRiderR8t4VectorRfN23`. Same behaviour. Only the scheduling of
+the start point's Dir loads before the pitch square root differs: retail loads x, then z, then y, and stores flat.x
+right after the x load. Tried: z in a local before or after the t2Vector, a separate length local, building flat
+member by member (97.56%, unnatural), and t3Vector or t4Vector copies of Dir (78-80%). The sibling
+FillOrientationFromRiderOrientationInfo matches with the same shape.
+

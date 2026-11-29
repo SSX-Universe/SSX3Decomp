@@ -387,6 +387,9 @@ class cTransitionObj;
 
 class cSSXScriptEngine : public cBXScriptEngine, public cVidEngine, public cDataManager {
 public:
+    // Base position and rotation of a rider's start point or of the rider itself (roll is always 0).
+    void FillOrientationFromStartPointInfo(cRider* rider, t4Vector& pos, float& roll, float& pitch, float& yaw);
+    void FillOrientationFromRiderOrientationInfo(cRider* rider, t4Vector& pos, float& roll, float& pitch, float& yaw);
     cSSXScriptEngine();
     virtual ~cSSXScriptEngine();
     void Init();
