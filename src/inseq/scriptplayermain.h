@@ -49,6 +49,8 @@ public:
     cScriptPlayerEntity* GetEntity(int index);
     // The preview interface if one is set, otherwise the sequencer's.
     cInSeqComm* GetInSeqCommInterface();
+    // Moves every entity to a frame. True while any of them is still playing.
+    bool DoUpdate(float currFrame, float prevFrame, float frameDelta);
 
     /* 0x00 */ int mID;
     /* 0x04 */ const char* mpData;

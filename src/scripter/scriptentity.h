@@ -114,6 +114,8 @@ public:
     bool ExecutePlay();
     // Runs every channel up to currFrame; true while any of them is still playing.
     bool DoFrameUpdate(float currFrame, float frameDelta);
+    // Advances to currFrame, optionally stopping at every channel key on the way.
+    bool Update(float lastFrame, float currFrame, float frameDelta, bool stepKeys);
     void DeInit();
     void SetEntityVariation(int variation);
 
