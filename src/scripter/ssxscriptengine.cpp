@@ -3,6 +3,8 @@
 #include "be/beintoption.h"
 #include "be/beintnewrace.h"
 #include "be/beintnetwork.h"
+#include "be/beintplayer.h"
+#include "be/belibrary.h"
 #include "bx/memman.h"
 #include "bx/bxutil.h"
 #include "filesys.h"
@@ -29,6 +31,7 @@
 #include "main/sectionman.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "main/gamemodeman.h"
 #include "scripter/ssxscriptengine.h"
 #include "ai/ai.h"
 #include "ai/rider.h"
@@ -39,6 +42,10 @@
 #include "main/bxloadindicator.h"
 #include "scripter/scriptentity.h"
 #include "inseq/inseq.h"
+#include "world/world.h"
+#include "world/worldcache.h"
+#include "object/instancenode.h"
+#include "intersect/bxnash.h"
 #include "visualfx/renderstateman.h"
 
 #ifdef SKIP_ASM
@@ -1968,6 +1975,56 @@ void cSSXScriptEngine::OnDetachData(void* pData, int size, void* dataType, void*
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnStartScript__16cSSXScriptEngineP17cScriptPlayerMainiPv);
+#ifdef SKIP_ASM
+// Picks a random variation for each entity of a starting script. An actor entity only takes variations whose
+// character mask fits the character playing its role, and that character is then used up.
+void cSSXScriptEngine::OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData)
+{
+    int* chars = static_cast<int*>(pUserData);
+    int roleBits[21];
+    BuildCharacterBitRoleArray(roleBits, chars[0], chars[1], chars[2]);
+    int allRoleBits = 0;
+    for (int role = 0; role < 21; role++) {
+        allRoleBits |= roleBits[role];
+    }
+    for (int i = 0; i < pPlayer->GetNumEntities(); i++) {
+        cScriptPlayerEntity* entity = pPlayer->GetEntity(i);
+        if (entity->GetType() == 5) {
+            int numVariations = entity->GetNumVariations();
+            if (numVariations < 2) {
+                continue;
+            }
+            int candidates[32];
+            int numCandidates = 0;
+            for (int variation = 0; variation < numVariations; variation++) {
+                tSSXHeaderActor* header = GetSSXActorHeader(entity, variation);
+                int role = D_00482608[header->role];
+                if (role >= 0) {
+                    if (header->character == 0 || (header->character & roleBits[role]) != 0) {
+                        candidates[numCandidates++] = variation;
+                    }
+                } else if (header->character == 0 || (header->character & allRoleBits) != 0) {
+                    candidates[numCandidates++] = variation;
+                }
+            }
+            if (numCandidates > 0) {
+                entity->SetEntityVariation(candidates[BXrand() % numCandidates]);
+                int role = D_00482608[GetSSXActorHeader(entity)->role];
+                if (role >= 0) {
+                    allRoleBits &= ~roleBits[role];
+                    roleBits[role] = 0;
+                }
+            }
+        } else {
+            int numVariations = entity->GetNumVariations();
+            if (numVariations >= 2) {
+                entity->SetEntityVariation(BXrand() % numVariations);
+            }
+        }
+    }
+    mpMasterTable[scriptIndex].numTimesPlayed++;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnReleaseRequest__16cSSXScriptEngineiPv);
 #ifdef SKIP_ASM
@@ -2130,6 +2187,156 @@ cRider* cSSXScriptEngine::GetSubjectRider(int role, cScriptPlayerMain* player)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetAnchorOrientation__16cSSXScriptEngineiP17cScriptPlayerMainR8t4VectorRfN24);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* player, t4Vector& pos, float& roll,
+                                            float& pitch, float& yaw)
+{
+    roll = 0.0f;
+    pitch = 0.0f;
+    yaw = 0.0f;
+    pos = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    switch (anchor) {
+    case 40: case 41: case 42: case 43: case 44: case 45: case 46: case 47: case 48: case 49: case 50:
+    case 51: case 52: case 53: case 54: case 55: case 56: case 57: case 58: case 59: case 60: {
+        cRider* rider = GetSubjectRider(anchor - 40, player);
+        if (rider != 0) {
+            FillOrientationFromRiderOrientationInfo(rider, pos, roll, pitch, yaw);
+        }
+        break;
+    }
+    case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
+    case 13: case 14: case 15: case 16: case 17: case 18: {
+        cRider* rider = GetSubjectRider(anchor + 2, player);
+        if (rider != 0) {
+            FillOrientationFromStartPointInfo(rider, pos, roll, pitch, yaw);
+        }
+        break;
+    }
+    case 25:
+        FillOrientationFromObjectOrientationInfo(1, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        pos.z -= 1000.0f;
+        {
+            t4Vector normal;
+            t4Vector hit;
+            if (SSXApp->getGame()->getNash()->getGroundHeight(pos, hit, normal)) {
+                pos.z = hit.z;
+            }
+        }
+        break;
+    case 26:
+        FillOrientationFromObjectOrientationInfo(2, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        {
+            t4Vector normal;
+            t4Vector hit;
+            if (SSXApp->getGame()->getNash()->getGroundHeight(pos, hit, normal)) {
+                pos.z = hit.z;
+            }
+        }
+        break;
+    case 27:
+        FillOrientationFromObjectOrientationInfo(3, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        {
+            t4Vector normal;
+            t4Vector hit;
+            if (SSXApp->getGame()->getNash()->getGroundHeight(pos, hit, normal)) {
+                pos.z = hit.z;
+            }
+        }
+        break;
+    case 28:
+        FillOrientationFromObjectOrientationInfo(4, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        {
+            t4Vector normal;
+            t4Vector hit;
+            if (SSXApp->getGame()->getNash()->getGroundHeight(pos, hit, normal)) {
+                pos.z = hit.z;
+            }
+        }
+        break;
+    case 29:
+    {
+        eBESectionID section = static_cast<eBESectionID>(50);
+        if (GetSSXScriptHeader(player)->isTransport) {
+            section = static_cast<eBESectionID>(43);
+        }
+        FillOrientationFromObjectOrientationInfo(5, pos, roll, pitch, yaw, section, 0);
+        break;
+    }
+    case 30:
+    {
+        eBESectionID section = static_cast<eBESectionID>(50);
+        if (GetSSXScriptHeader(player)->isTransport) {
+            section = static_cast<eBESectionID>(43);
+        }
+        FillOrientationFromObjectOrientationInfo(6, pos, roll, pitch, yaw, section, 0);
+        break;
+    }
+    case 31:
+        FillOrientationFromObjectOrientationInfo(9, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        {
+            t4Vector normal;
+            t4Vector hit;
+            if (SSXApp->getGame()->getNash()->getGroundHeight(pos, hit, normal)) {
+                pos.z = hit.z;
+            }
+        }
+        break;
+    case 32:
+        FillOrientationFromObjectOrientationInfo(10, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        break;
+    case 33:
+        FillOrientationFromObjectOrientationInfo(11, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        break;
+    case 34: case 35: case 36:
+        FillOrientationFromObjectOrientationInfo(anchor - 22, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        {
+            t4Vector normal;
+            t4Vector hit;
+            if (SSXApp->getGame()->getNash()->getGroundHeight(pos, hit, normal)) {
+                pos.z = hit.z;
+            }
+        }
+        break;
+    case 37: case 38: case 39:
+        FillOrientationFromObjectOrientationInfo(anchor - 22, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        break;
+    case 19:
+        FillOrientationFromObjectOrientationInfo(7, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        {
+            t4Vector normal;
+            t4Vector hit;
+            if (SSXApp->getGame()->getNash()->getGroundHeight(pos, hit, normal)) {
+                pos.z = hit.z;
+            }
+        }
+        break;
+    case 20: case 21: case 22: {
+        static t3Vector offsets[3] = {
+            t3Vector(-20.0f, 0.0f, 340.0f),
+            t3Vector(-20.0f, -275.0f, 280.0f),
+            t3Vector(-20.0f, 275.0f, 280.0f),
+        };
+        const t3Vector& base = offsets[anchor - 20];
+        t4Vector offset(base.x, base.y, base.z, 0.0f);
+        FillOrientationFromObjectOrientationInfo(0, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), &offset);
+        break;
+    }
+    case 23:
+        FillOrientationFromObjectOrientationInfo(0, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        {
+            t4Vector normal;
+            t4Vector hit;
+            if (SSXApp->getGame()->getNash()->getGroundHeight(pos, hit, normal)) {
+                pos.z = hit.z;
+            }
+        }
+        break;
+    case 24:
+        FillOrientationFromObjectOrientationInfo(8, pos, roll, pitch, yaw, static_cast<eBESectionID>(50), 0);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", MakeTransitionObject__16cSSXScriptEngineii);
 #ifdef SKIP_ASM
@@ -2313,6 +2520,100 @@ void cSSXScriptEngine::AppendStartSequence(eNISStartSituation situation)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AppendEndEventSequence__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+// Queues the end-of-event scripts in NIS list 0 after the last heat of a one-view event: the podium when a
+// human placed in the top three of a career event, then the rival challenge scenes the first time a race,
+// slopestyle, big air or time trial event is finished.
+void cSSXScriptEngine::AppendEndEventSequence()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    eBEGameMode gameMode = race->getGameMode();
+    if (gameMode == kGAMEMODE_HALFPIPE) {
+        return;
+    }
+    if (!SSXApp->getGameManager()->bIsLastHeat) {
+        return;
+    }
+    if (SSXApp->getGame()->getNumGameView() != 1) {
+        return;
+    }
+    bool podium = false;
+    cAI* ai = SSXApp->getGame()->getAI();
+    if (race->getGamePath() == 0) {
+        for (int i = 0; i < ai->NumberOfPlayersAllocated; i++) {
+            if (D_00536730[ai->Players[i]->getAIIndex()] < 3) {
+                podium = true;
+                break;
+            }
+        }
+    }
+    if (podium) {
+        int riders[3];
+        int bestPlace = 3;
+        for (int place = 0; place < 3; place++) {
+            int aiIndex = D_00536708[place];
+            riders[place] = aiIndex;
+            if (aiIndex >= ai->NumberOfRidersAllocated) {
+                riders[place] = -1;
+            } else if (ai->Riders[riders[place]]->isHuman()) {
+                bestPlace = place;
+            }
+        }
+        eSSXScriptCategory categories[4] = {
+            keSSXScriptCategory_wcraceendpodiumchampion,
+            keSSXScriptCategory_wcraceendpodiumplace2,
+            keSSXScriptCategory_wcraceendpodiumplace3,
+            keSSXScriptCategory_wcraceendpodiumplacenone,
+        };
+        eSSXScriptCategory category = categories[bestPlace];
+        if (bestPlace == 0) {
+            category = keSSXScriptCategory_wcraceendpodiumchampion;
+            int cheatCharacter = cBELibrary::getCheatCharacterID(ai->Riders[riders[0]]->getAIIndex());
+            if ((cheatCharacter >= 10 && cheatCharacter <= 20) || cheatCharacter == 28) {
+                category = keSSXScriptCategory_wcraceendpodiumchampioncheat;
+            }
+        }
+        ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0), category, 1, false, riders[0], riders[1],
+                                                   riders[2]);
+    }
+    if (race->getGamePath() != 0) {
+        return;
+    }
+    if (static_cast<unsigned int>(gameMode) >= kGAMEMODE_HALFPIPE) { // retail tests the range unsigned
+        return;
+    }
+    cBENewPlayerInterface* player =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    tBELocationDB location = *race->getLocation();
+    bool isRace = gameMode == kGAMEMODE_RACE;
+    int rider = player->getHumanRider(false);
+    bool played = player->isRivalChallengePlayed(rider, location.segmentID, isRace);
+    int cheatCharacter = cBELibrary::getCheatCharacterID(rider);
+    if (cheatCharacter >= 10 && cheatCharacter <= 20) {
+        return;
+    }
+    if (player->isRivalEventLocked(rider, static_cast<eBECharacters>(player->getRiderCharID(rider)),
+                                   location.segmentID, isRace)) {
+        return;
+    }
+    if (played) {
+        return;
+    }
+    int rivalAIIndex = -1;
+    if (ai->NumberOfComputersAllocated > 0) {
+        rivalAIIndex = ai->Computers[0]->getAIIndex();
+    } else if (ai->NumberOfActorsAllocated > 0) {
+        rivalAIIndex = ai->Actors[0]->getAIIndex();
+    }
+    ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0),
+                                               keSSXScriptCategory_wcriderchallengeoneventendintro, 1, false,
+                                               rivalAIIndex, -1, -1);
+    ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0),
+                                               keSSXScriptCategory_wcriderchallengeoneventendmain, 3, false,
+                                               rivalAIIndex, -1, -1);
+    player->setRivalChallengePlayed(rider, location.segmentID, isRace, true);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetScriptFromCategory__16cSSXScriptEngine18eSSXScriptCategoryiii);
 #ifdef SKIP_ASM
@@ -2546,8 +2847,8 @@ void cSSXScriptEngine::FillOrientationFromStartPointInfo(cRider* rider, t4Vector
     pos = t4Vector(start->Pos.x, start->Pos.y, start->Pos.z, 1.0f);
     yaw = EA::Math::fATan2(start->Dir.y, start->Dir.x);
     float height = start->Dir.z;
-    t2Vector flat(start->Dir.x, start->Dir.y);
-    pitch = EA::Math::fATan2(height, EA::Math::fSqrt(flat.x * flat.x + flat.y * flat.y));
+    t2Vector flat(start->Dir);
+    pitch = EA::Math::fATan2(height, ~flat);
     roll = 0.0f;
 }
 #endif
@@ -2567,6 +2868,39 @@ void cSSXScriptEngine::FillOrientationFromRiderOrientationInfo(cRider* rider, t4
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromObjectOrientationInfo__16cSSXScriptEngineiR8t4VectorRfN2312eBESectionIDP8t4Vector);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::FillOrientationFromObjectOrientationInfo(int anchorIndex, t4Vector& pos, float& roll,
+                                                                float& pitch, float& yaw, eBESectionID section,
+                                                                t4Vector* offset)
+{
+    if (section == 50) {
+        eBELocationID location =
+            static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
+        section = D_00482660[location];
+    }
+    tResourceID* anchorTable = mpAnchorTableDB[section];
+    if (anchorTable == 0) {
+        return;
+    }
+    tResourceID id = anchorTable[anchorIndex];
+    if (id == tResourceID::Invalid()) {
+        return;
+    }
+    tInstanceRecord* instance = cWorld::m_pTheWorld->getInstanceResource(id);
+    pos = t4Vector(instance->m_fmTransform.Unknown00[3][0], instance->m_fmTransform.Unknown00[3][1], instance->m_fmTransform.Unknown00[3][2],
+                   1.0f);
+    yaw = EA::Math::fATan2(instance->m_fmTransform.Unknown00[0][1], instance->m_fmTransform.Unknown00[0][0]);
+    pitch = EA::Math::fASin(instance->m_fmTransform.Unknown00[0][2]);
+    roll = 0.0f;
+    if (offset != 0) {
+        t4Matrix transform = instance->m_fmTransform;
+        t4Vector localOffset = *offset;
+        localOffset.w = 0.0f;
+        localOffset = transform * localOffset;
+        pos += localOffset;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AllocScriptSetupInfo__16cSSXScriptEngine);
 #ifdef SKIP_ASM
