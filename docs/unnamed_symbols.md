@@ -253,3 +253,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00246278` and `0x002464E8` (cGameLoadState methods taking the widget): onWidgetCreate calls 0x00246278 for game path 2 (a multiplayer match) and 0x002464E8 otherwise.
 - bx/memman: `D_004A3E84` (int, 0 in the image), the flags argument that the plain operator new (__builtin_new, __builtin_vec_new) passes to new(size, "default", flags, 0). D_004A3E88 is that "default" string.
 - fe/festaterewards: `func_001D25E8__19cFEStateVideoPlayer` (no arguments), called by cFEStateVideoPlayer::onCreateScreen right after it creates the movie player.
+
+- `func_001A0648__12cFEFlowStatec` (0x001A0648): cFEFlowState; purges, then allocates and zeroes mpValues for numStates states.
