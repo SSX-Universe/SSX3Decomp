@@ -28,6 +28,8 @@ extern cBEUserAwards D_004C3EF0;
 extern int D_004A1260;
 extern int D_00440F48[3];
 extern int D_00440F58[3];
+// [peak][eBEMedalID] big challenge counts needed for each medal.
+extern int D_0045B018[][4];
 
 // The reward queries and purchases. Only the members used by decompiled code are declared.
 class cBERewardInterface : public cBEInterface {
