@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/playerlights.h"
 #include "ai/airpredictor.h"
 #include "render/graphicsman.h"
 #include "eamath.h"
@@ -923,7 +924,7 @@ void cRider::updateSplit11()
         SectionID = SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(PatchRID.m_Section);
     }
     cRenderStateMan::update(static_cast<eRenderStateQueryId>(getAIIndex()), SurfacePos.x, SurfacePos.y, -99999.0f);
-    func_00392D18(RiderHandler ? RiderHandler->PlayerLights : 0);
+    reinterpret_cast<cPlayerLights*>(RiderHandler ? RiderHandler->PlayerLights : 0)->Clear();
 }
 #endif
 
