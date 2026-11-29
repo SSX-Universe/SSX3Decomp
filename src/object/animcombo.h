@@ -30,6 +30,9 @@ public:
     cAnimComboNode(const int id, cBxReplayFrame* data);
     virtual ~cAnimComboNode();
     virtual void loseFocus();
+    void setComboXform();
+
+    /* 0x84 */ t4Matrix* ComboXform; // PSP 0x80; one per mesh
 };
 
 #endif /* OBJECT_ANIMCOMBO_H */
