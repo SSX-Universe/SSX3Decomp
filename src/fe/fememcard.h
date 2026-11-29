@@ -72,6 +72,9 @@ public:
     static void callbackConfirmFormatDone();
     static void callbackFileChecked();
     static void readStart();
+    static void callbackConfirmLoadFailed();
+    static void callbackConfirmSaveFailed();
+    static void callbackConfirmNoFreeBlocks();
     static bool callbackWriteUpdate(int size);
     bool onLoseTransition();
     bool onInputBegin(cUIInput* input);

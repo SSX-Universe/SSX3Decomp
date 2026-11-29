@@ -189,8 +189,42 @@ INCLUDE_ASM("fe/fememcard", func_001D68E8);
 INCLUDE_ASM("fe/fememcard", func_001D69E0);
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmLoadFailed__10cFEMemCard);
+#ifdef SKIP_ASM
+// Reports that loading failed, naming the memory card.
+void cFEMemCard::callbackConfirmLoadFailed()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    unsigned short deviceName[256];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMOVLoadFailedPS2NGC"), deviceName);
+    mInstance->mPopupType = 10;
+    mInstance->getPopup(message, true, false, 0, false, false);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_CMNContinue"), 0);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmSaveFailed__10cFEMemCard);
+#ifdef SKIP_ASM
+// Reports that saving failed, naming the memory card.
+void cFEMemCard::callbackConfirmSaveFailed()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    mInstance->mPopupType = 11;
+    unsigned short deviceName[256];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMOVSaveFailed"), deviceName);
+    mInstance->getPopup(message, true, false, 0, false, false);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_CMNContinue"), 0);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmNoCards__10cFEMemCard);
 
@@ -319,6 +353,21 @@ INCLUDE_ASM("fe/fememcard", callbackConfirmInvalidCard__10cFEMemCard);
 INCLUDE_ASM("fe/fememcard", callbackConfirmSaveTooBig__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmNoFreeBlocks__10cFEMemCard);
+#ifdef SKIP_ASM
+// Reports that there isn't room for the file, with the space it needs and the memory card it is for.
+void cFEMemCard::callbackConfirmNoFreeBlocks()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    mInstance->mPopupType = 19;
+    unsigned short message[800];
+    unsigned short deviceName[16];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMFETooBigPS2"), deviceName,
+            manager->mpMemCard->SpaceRequired());
+    mInstance->getPopup(message, true, false, 3, true, false);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_CMNContinue"), 0);
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackFileExists__10cFEMemCard);
 #ifdef SKIP_ASM
