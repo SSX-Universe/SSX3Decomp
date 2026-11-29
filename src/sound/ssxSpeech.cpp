@@ -1,4 +1,7 @@
 #include "common.h"
+#include "be/beintnewrace.h"
+#include "be/be.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F0A0);
 
@@ -195,8 +198,19 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A4168__9cSSXAudio);
 INCLUDE_ASM("sound/ssxSpeech", func_002A41C8);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A41D8__9cSSXAudio);
+#ifdef SKIP_ASM
+int cSSXAudio::func_002A41D8()
+{
+    cBENewRaceInterface* newRace =
+        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (func_002A4238(newRace->getLocation()->locationID)) {
+        return 1;
+    }
+    return cBENewRaceInterface::newRace.cGameMode == kGAMEMODE_TIMETRIAL;
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A4238);
+INCLUDE_ASM("sound/ssxSpeech", func_002A4238__9cSSXAudioi);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A4248);
 

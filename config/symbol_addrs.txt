@@ -3190,6 +3190,7 @@ func_002A3CE8__9cSSXAudioP6cRideri = 0x002A3CE8; //type:func
 func_002A4040__9cSSXAudio = 0x002A4040; //type:func
 func_002A4168__9cSSXAudio = 0x002A4168; //type:func
 func_002A41D8__9cSSXAudio = 0x002A41D8; //type:func
+func_002A4238__9cSSXAudioi = 0x002A4238; //type:func
 func_002A4550__9cSSXAudio = 0x002A4550; //type:func
 func_002A62F0 = 0x002A62F0; //type:func
 func_002A6430 = 0x002A6430; //type:func
