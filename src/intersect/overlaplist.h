@@ -15,6 +15,9 @@ struct tIntHint;
 
 class cOverlapList {
 public:
+    // PSP names and signatures: the pointer-and-count forms.
+    int terrainIntersect(cWorldIntersectType& test, tIntersectInfo* info, int max, tIntHint* hint);
+    int staticObjectIntersect(cWorldIntersectType& test, tIntersectInfo* info, int max, bool unknown);
     cOverlapList(cBXNash* nash_)
     {
         nash = nash_;

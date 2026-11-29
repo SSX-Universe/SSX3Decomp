@@ -159,6 +159,9 @@ public:
 
 class cScreenPopup : public cUIState {
 public:
+    // PSP names and signatures.
+    void getTextBoxSize(cUIText* text, const unsigned short* string, t3Vector& size);
+    void getTextBoxSize(cUIText* text, const char* string, t3Vector& size);
     cScreenPopup(cUIEngine* engine, cUIState* parentState);
     virtual ~cScreenPopup();
     virtual void onCreateScreen();

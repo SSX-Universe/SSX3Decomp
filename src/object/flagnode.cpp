@@ -11,11 +11,11 @@
 
 INCLUDE_ASM("object/flagnode", func_0034AC88);
 
-INCLUDE_ASM("object/flagnode", func_0034ADD8);
+INCLUDE_ASM("object/flagnode", __9cFlagNodeiP15tInstanceRecordP12tMakeFlagData);
 
 INCLUDE_ASM("object/flagnode", func_0034AE68);
 
-INCLUDE_ASM("object/flagnode", func_0034AEA0);
+INCLUDE_ASM("object/flagnode", _$_9cFlagNode);
 
 INCLUDE_ASM("object/flagnode", func_0034AEF8);
 

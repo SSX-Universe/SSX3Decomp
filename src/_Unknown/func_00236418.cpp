@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00236418", func_00236418);
+INCLUDE_ASM("_Unknown/func_00236418", update__18cGFUserSelectState);

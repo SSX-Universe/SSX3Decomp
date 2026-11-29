@@ -41,7 +41,7 @@ cWorldBlockAllocator::~cWorldBlockAllocator()
 }
 #endif
 
-INCLUDE_ASM("world/worldcache", func_003A7768);
+INCLUDE_ASM("world/worldcache", getNewBlock__22cSectionBlockAllocator);
 
 INCLUDE_ASM("world/worldcache", releaseBlock__20cWorldBlockAllocatorP14tWorldMemBlock);
 #ifdef SKIP_ASM

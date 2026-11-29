@@ -111,6 +111,8 @@ class cMenuSys;
 
 class cGame : public cFadeScreen {
 public:
+    void renderVideo(); // PSP name
+    void updateAI(); // PSP name
     void gainFocus();
     bool loseFocus();
     cGame();

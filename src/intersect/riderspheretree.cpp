@@ -76,7 +76,7 @@ const cRiderSphereTree& cRiderSphereTree::operator=(const cRiderSphereTree& othe
 
 INCLUDE_ASM("intersect/riderspheretree", func_00329A90);
 
-INCLUDE_ASM("intersect/riderspheretree", func_00329AE0);
+INCLUDE_ASM("intersect/riderspheretree", Update__16cRiderSphereTree);
 
 INCLUDE_ASM("intersect/riderspheretree", ApplyOffset__16cRiderSphereTreeRC8t4Vector);
 #ifdef SKIP_ASM

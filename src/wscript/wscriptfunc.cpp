@@ -62,7 +62,7 @@ INCLUDE_ASM("wscript/wscriptfunc", func_00301F48);
 
 INCLUDE_ASM("wscript/wscriptfunc", func_00302048);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00302210);
+INCLUDE_ASM("wscript/wscriptfunc", sectionCommand__Fiii);
 
 INCLUDE_ASM("wscript/wscriptfunc", func_00302490);
 

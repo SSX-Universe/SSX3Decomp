@@ -430,6 +430,12 @@ public:
     float calculateAheadDist(bool unknown);
     float objectIntersect(cWorldIntersectType& test, tIntersectInfo& info);
     void doOpponentCollision(cRider* opponent, float unknown, t4Vector& normal, bool unknown2);
+    void doBump(const tCollideInfo& collide, bool unknown);
+    void doObjectCollision(tInstanceRecord* instance, const tCollideInfo& collide, const tIntersectInfo& info,
+                           float unknown);
+    void checkRailBodyCollisions();
+    bool checkHandplantCollisions(bool unknown);
+    bool isRailLandSuccess(tIntersectInfo& info);
     bool checkForReset(bool force, eAutoReset reason);
     void flagEventBoostPowerUp(float amount, int source);
     void flagEventAddCollectible(int peak, int cash);

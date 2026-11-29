@@ -20,7 +20,7 @@ void cBXNash::purgeTheAIFwdDiffCache()
 }
 #endif
 
-INCLUDE_ASM("intersect/intersect", func_00334888);
+INCLUDE_ASM("intersect/intersect", instanceIntersect__9intersectR19cWorldIntersectTypeP15tInstanceRecordP14tIntersectInfoii);
 
 INCLUDE_ASM("intersect/intersect", staticSplineSegmentIntersect__9intersectP20tSplineSegmentRecordRC9tBoundBoxRC8t4VectorRbRfP14tIntersectInfo);
 
@@ -28,7 +28,7 @@ INCLUDE_ASM("intersect/intersect", intersectpatch__C15TerrainCallbackP12tPatchRe
 
 INCLUDE_ASM("intersect/intersect", intersectinstance__C15TerrainCallbackP15tInstanceRecord);
 
-INCLUDE_ASM("intersect/intersect", func_00335D78);
+INCLUDE_ASM("intersect/intersect", terrainIntersect__7cBXNashR19cWorldIntersectTypeP14tIntersectInfoiP8tIntHint);
 
 INCLUDE_ASM("intersect/intersect", terrainIntersect__7cBXNashR19cWorldIntersectTypeR14tIntersectInfoP8tIntHint);
 
@@ -36,5 +36,5 @@ INCLUDE_ASM("intersect/intersect", getGroundHeight__7cBXNashRC8t4VectorR8t4Vecto
 
 INCLUDE_ASM("intersect/intersect", intersectinstance__C20StaticObjectCallbackP15tInstanceRecord);
 
-INCLUDE_ASM("intersect/intersect", func_00336F30);
+INCLUDE_ASM("intersect/intersect", staticObjectIntersect__7cBXNashR19cWorldIntersectTypeP14tIntersectInfoib);
 

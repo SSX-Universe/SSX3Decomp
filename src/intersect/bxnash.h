@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "intersect/nash.h"
+struct tPatchRecord;
 
 struct tAIFwdDiff;
 class cWorldIntersectType;
@@ -12,6 +13,7 @@ struct tIntHint;
 // Caches forward-difference data for the AI's terrain tests. Only what decompiled code uses is declared.
 class cAIFwdDiffCache {
 public:
+    void GetFwdDiff(const tPatchRecord& patch, tAIFwdDiff** diff); // PSP name
     cAIFwdDiffCache();
     ~cAIFwdDiffCache();
     void Init(int size);
@@ -26,6 +28,10 @@ public:
 // Only the members used by decompiled code are declared.
 class cBXNash : public nash::Nash {
 public:
+    // PSP names and signatures: the pointer-and-count forms run the nash query with the callback.
+    int terrainIntersect(cWorldIntersectType& test, tIntersectInfo* info, int max, tIntHint* hint);
+    int staticObjectIntersect(cWorldIntersectType& test, tIntersectInfo* info, int max, bool unknown);
+    float staticObjectIntersect(cWorldIntersectType& test, tIntersectInfo& info, bool unknown);
     void initTheAIFwdDiffCache();
     void purgeTheAIFwdDiffCache();
     // Intersects the terrain along the test (PSP name and signature).

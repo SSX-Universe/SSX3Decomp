@@ -3,6 +3,9 @@
 
 #include "common.h"
 #include "vector.h"
+struct tIntHint;
+struct tAIFwdDiff;
+struct tPatchRecord;
 
 struct t4Matrix;
 
@@ -18,6 +21,9 @@ struct tIntersectInfo;
 
 class cWorldIntersectType {
 public:
+    // PSP name and signature.
+    bool IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff, t4Vector& point, t4Vector& normal, float& dist,
+                    t2Vector& uv, tIntHint* hint);
     cWorldIntersectType()
     {
         useRejectNormal = false;

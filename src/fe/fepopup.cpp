@@ -970,9 +970,9 @@ INCLUDE_ASM("fe/fepopup", restoreElements__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", func_001C8EF0);
 
-INCLUDE_ASM("fe/fepopup", func_001C9038);
+INCLUDE_ASM("fe/fepopup", getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector);
 
-INCLUDE_ASM("fe/fepopup", func_001C9210);
+INCLUDE_ASM("fe/fepopup", getTextBoxSize__12cScreenPopupP7cUITextPCcR8t3Vector);
 
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP13tPopupElementR8t3Vector);
 #ifdef SKIP_ASM

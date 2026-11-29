@@ -22,6 +22,7 @@ struct tSphereList {
 // active spheres. Names from the PSP build. Size 0x2B0.
 class cRiderSphereTree {
 public:
+    void Update(); // PSP name
     void GetMaskBoundBox(t4Vector& min, t4Vector& max) const; // PSP name
     cRiderSphereTree();
     cRiderSphereTree(const cRiderSphereTree& other);

@@ -62,6 +62,7 @@ struct tWorldBlockMemType {
 // The allocator for one loaded section's memory. Only the members used by decompiled code are declared.
 class cSectionBlockAllocator {
 public:
+    void* getNewBlock(); // PSP name
     cSectionBlockAllocator(cWorldBlockAllocator* blockAllocator, unsigned int section);
     ~cSectionBlockAllocator();
     void releaseBlocks();

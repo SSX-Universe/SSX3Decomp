@@ -68,6 +68,9 @@ typedef void (cComputer::*tCruiseLogic)(tCruiseCmd& cmd);
 // declared.
 class cComputer : public cRiderHandler, public cComputerState {
 public:
+    // Cruise behaviours (PSP names).
+    void followPathCruise(tCruiseCmd& cmd);
+    void jumpSetupCruise(tCruiseCmd& cmd);
     cComputer(bool isActor);
     virtual void getControlCmd(tControlCmd& cmd);
     void writeToReplayFrame(cReplayFramePtr* frame);
