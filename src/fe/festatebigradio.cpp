@@ -223,7 +223,7 @@ int cFEStateAudioOptions::onWidgetMenu(cUIMenu* menu, unsigned int event, unsign
 }
 #endif
 
-INCLUDE_ASM("fe/festatebigradio", func_00196B90);
+INCLUDE_ASM("fe/festatebigradio", __19cFEStateRequestLineP9cUIEnginecb);
 
 INCLUDE_ASM("fe/festatebigradio", onCreateScreen__19cFEStateRequestLine);
 #ifdef SKIP_ASM

@@ -375,7 +375,7 @@ INCLUDE_RODATA("sound/crowdsys", D_004835C0);
 
 INCLUDE_RODATA("sound/crowdsys", jtbl_004835E0);
 
-INCLUDE_RODATA("sound/crowdsys", D_004835F8);
+INCLUDE_RODATA("sound/crowdsys", _vt$16cPS2SoundManager);
 
 INCLUDE_RODATA("sound/crowdsys", D_00483648);
 

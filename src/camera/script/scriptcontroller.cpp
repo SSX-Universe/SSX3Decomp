@@ -14,19 +14,25 @@
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167DE8);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167E18__Fv);
+INCLUDE_ASM("camera/script/scriptcontroller", snap__21cBasicCameraAlgorithmi);
 #ifdef SKIP_ASM
-void func_00167E18() {}
+void cBasicCameraAlgorithm::snap(int viewIndex)
+{
+}
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167E20__Fv);
+INCLUDE_ASM("camera/script/scriptcontroller", snapCurrent__21cBasicCameraAlgorithm);
 #ifdef SKIP_ASM
-void func_00167E20() {}
+void cBasicCameraAlgorithm::snapCurrent()
+{
+}
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167E28__Fv);
+INCLUDE_ASM("camera/script/scriptcontroller", update__21cBasicCameraAlgorithm);
 #ifdef SKIP_ASM
-void func_00167E28() {}
+void cBasicCameraAlgorithm::update()
+{
+}
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getDefaultView__16cCameraAlgorithm);
@@ -50,9 +56,11 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00167E58__Fv);
 void func_00167E58() {}
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167E60__Fv);
+INCLUDE_ASM("camera/script/scriptcontroller", doRaceCamFinalPhase__21cBasicCameraAlgorithmb);
 #ifdef SKIP_ASM
-void func_00167E60() {}
+void cBasicCameraAlgorithm::doRaceCamFinalPhase(bool finalPhase)
+{
+}
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", updateAlgorithm__16cCameraAlgorithmb);

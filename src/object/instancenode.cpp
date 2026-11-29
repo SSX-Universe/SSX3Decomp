@@ -194,9 +194,9 @@ cDeadNode::cDeadNode(tInstanceRecord* instance) : cInstanceNode(8, ATYPE_DEAD, i
 
 INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP15tInstanceRecordP17tMakeDeadFadeDataP13cInstanceNode);
 
-INCLUDE_ASM("object/instancenode", func_00350B98);
+INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP14cBxReplayFrame);
 
-INCLUDE_ASM("object/instancenode", func_00350BE0);
+INCLUDE_ASM("object/instancenode", _$_13cDeadFadeNode);
 
 INCLUDE_ASM("object/instancenode", update__13cDeadFadeNode);
 #ifdef SKIP_ASM
@@ -260,11 +260,11 @@ void cDeadFadeNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/instancenode", func_00350E90);
+INCLUDE_ASM("object/instancenode", __9cHideNodeP15tInstanceRecord);
 
-INCLUDE_ASM("object/instancenode", func_00350F08);
+INCLUDE_ASM("object/instancenode", __9cHideNodeiP14cBxReplayFrame);
 
-INCLUDE_ASM("object/instancenode", func_00350F40);
+INCLUDE_ASM("object/instancenode", writeToReplayFrame__9cHideNodeP14cBxReplayFrame);
 
 INCLUDE_ASM("object/instancenode", __12cRestoreNodeP15tInstanceRecord);
 #ifdef SKIP_ASM

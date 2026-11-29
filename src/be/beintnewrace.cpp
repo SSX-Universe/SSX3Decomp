@@ -418,7 +418,7 @@ int cBENewRaceInterface::getPeakSplitTimePoints(eBEGameEvent gameEvent, int diff
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_001456A0);
+INCLUDE_ASM("be/beintnewrace", getPlatinumGoal__C19cBENewRaceInterface13eBELocationID12eBEEventGoal);
 
 INCLUDE_ASM("be/beintnewrace", getRival__C19cBENewRaceInterface);
 #ifdef SKIP_ASM

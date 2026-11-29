@@ -797,7 +797,7 @@ cScriptPlayerChannelObject::~cScriptPlayerChannelObject()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00273530);
+INCLUDE_ASM("inseq/inseq", Play__26cScriptPlayerChannelObjectPCcP19cScriptPlayerEntityRi);
 
 INCLUDE_ASM("inseq/inseq", Stop__26cScriptPlayerChannelObject);
 #ifdef SKIP_ASM
@@ -819,7 +819,7 @@ void cScriptPlayerChannelObject::Stop()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00273698);
+INCLUDE_ASM("inseq/inseq", Update__26cScriptPlayerChannelObjectffRi);
 
 INCLUDE_ASM("inseq/inseq", GetNextKeyFrame__26cScriptPlayerChannelObject);
 #ifdef SKIP_ASM

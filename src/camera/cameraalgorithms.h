@@ -251,6 +251,11 @@ class cBasicCameraAlgorithm : public cCameraAlgorithm {
 public:
     cBasicCameraAlgorithm();
     virtual ~cBasicCameraAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void snapCurrent();
+    virtual void update();
+    // Virtual in retail; only declared for its body.
+    void doRaceCamFinalPhase(bool finalPhase);
     t4Vector getPosition();
     void setPosition(const t4Vector& position);
     void setPitch(float pitch);
