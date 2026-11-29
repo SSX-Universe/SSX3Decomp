@@ -12,9 +12,60 @@
 #include "main/game.h"
 #include "main/sectionman.h"
 
-INCLUDE_ASM("path/pathsys", func_0026A9B0__C5cPathRC8t4Vector);
+INCLUDE_ASM("path/pathsys", getProximity__C5cPathRC8t4Vector);
+#ifdef SKIP_ASM
+float cPath::getProximity(const t4Vector& position) const
+{
+    float dx = 0.0f;
+    float dy = 0.0f;
+    float dz = 0.0f;
+    if (position.x < MinBound.x) {
+        dx = MinBound.x - position.x;
+    } else if (position.x > MaxBound.x) {
+        dx = position.x - MaxBound.x;
+    }
+    if (position.y < MinBound.y) {
+        dy = MinBound.y - position.y;
+    } else if (position.y > MaxBound.y) {
+        dy = position.y - MaxBound.y;
+    }
+    if (position.z < MinBound.z) {
+        dz = MinBound.z - position.z;
+    } else if (position.z > MaxBound.z) {
+        dz = position.z - MaxBound.z;
+    }
+    if (dx > dy) {
+        if (dx < dz) {
+            return dz;
+        }
+        return dx;
+    }
+    if (dy < dz) {
+        return dz;
+    }
+    return dy;
+}
+#endif
 
-INCLUDE_ASM("path/pathsys", func_0026AA80);
+INCLUDE_ASM("path/pathsys", getEventsInRange__5cPathffP14tPathEventNodei);
+#ifdef SKIP_ASM
+int cPath::getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents)
+{
+    if (end < start) {
+        return 0;
+    }
+    int count = 0;
+    for (int i = 0; i < NumEvents; i++) {
+        if (!(end < Events[i].ParamStart) && !(Events[i].ParamEnd < start)) {
+            events[count++] = Events[i];
+            if (count == maxEvents) {
+                break;
+            }
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", getPathPos__C5cPathfPb);
 #ifdef SKIP_ASM
@@ -56,9 +107,40 @@ float cPath::getLength() const
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026AC88);
+INCLUDE_ASM("path/pathsys", isForkInPath__5cPathff);
+#ifdef SKIP_ASM
+bool cPath::isForkInPath(float start, float end)
+{
+    for (int i = 0; i < NumEvents; i++) {
+        if (!(end < Events[i].ParamStart) && !(Events[i].ParamEnd < start)) {
+            if (Events[i].Type == PE_Fork || Events[i].Type == PE_UserFork) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("path/pathsys", func_0026AD00);
+INCLUDE_ASM("path/pathsys", isPathInBox__C5cPathRC8t3VectorT1);
+#ifdef SKIP_ASM
+bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
+{
+    if (boxMax.x < MinBound.x) {
+        return false;
+    }
+    if (boxMax.y < MinBound.y) {
+        return false;
+    }
+    if (boxMin.x > MaxBound.x) {
+        return false;
+    }
+    if (boxMin.y > MaxBound.y) {
+        return false;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", loadInjectedPaths__8cPathSysPc);
 #ifdef SKIP_ASM
@@ -115,7 +197,25 @@ void cPathSys::resolvePaths()
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026AE70);
+INCLUDE_ASM("path/pathsys", appendPaths__8cPathSysPCc);
+#ifdef SKIP_ASM
+void cPathSys::appendPaths(const char* fileName)
+{
+    if (Data) {
+        delete[] Data;
+    } else {
+        loadPaths(fileName);
+    }
+    Data = 0;
+    char* data = FILE_loadpack(fileName, 0);
+    Data = data;
+    int version;
+    pathREAD_tInt32(&version, data);
+    data += 4;
+    data += loadAIPaths(data);
+    loadTrackPaths(data);
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", purgePaths__8cPathSys);
 #ifdef SKIP_ASM
@@ -172,7 +272,7 @@ int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxP
     int i;
 
     for (i = 0; i < NumAIPaths; i++) {
-        distances[i] = AIPaths[i].func_0026A9B0(position);
+        distances[i] = AIPaths[i].getProximity(position);
         if (resetOnly && !AIPaths[i].IsResetPath) {
             distances[i] = 1.0e37f; // taken
         }
@@ -215,7 +315,7 @@ int cPathSys::getNearTrackPaths(const t4Vector& position, cTrackPath** paths, in
     int i;
 
     for (i = 0; i < NumTrackPaths; i++) {
-        distances[i] = TrackPaths[i].func_0026A9B0(position);
+        distances[i] = TrackPaths[i].getProximity(position);
         if (distances[i] == 0.0f) {
             distances[i] = 1.0e37f; // taken
             paths[count] = &TrackPaths[i];
@@ -481,7 +581,13 @@ void pathREAD_float(float* dest, const char* src)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026BAA8);
+INCLUDE_ASM("path/pathsys", func_0026BAA8__FPve);
+#ifdef SKIP_ASM
+void* func_0026BAA8(void* first, ...)
+{
+    return first;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_0026BAE8);
 
@@ -496,24 +602,54 @@ t4Vector cPath::getStart() const return pos
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026C400);
-
-INCLUDE_ASM("path/pathsys", func_0026C408);
-
-INCLUDE_ASM("path/pathsys", func_0026C410__Fv);
+INCLUDE_ASM("path/pathsys", getAllEvents__5cPath);
 #ifdef SKIP_ASM
-void func_0026C410() {}
+tPathEventNode* cPath::getAllEvents()
+{
+    return Events;
+}
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026C418__Fv);
+INCLUDE_ASM("path/pathsys", getNumEvents__C5cPath);
 #ifdef SKIP_ASM
-void func_0026C418() {}
+int cPath::getNumEvents() const
+{
+    return NumEvents;
+}
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026C420);
+INCLUDE_ASM("path/pathsys", populateDataWithDefaults__5cPath);
+#ifdef SKIP_ASM
+void cPath::populateDataWithDefaults() {}
+#endif
 
-INCLUDE_ASM("path/pathsys", func_0026C428);
+INCLUDE_ASM("path/pathsys", populateData__5cPathPcii);
+#ifdef SKIP_ASM
+void cPath::populateData(char* data, int type, int size) {}
+#endif
 
-INCLUDE_ASM("path/pathsys", func_0026C430);
+INCLUDE_ASM("path/pathsys", getPathAttributes__C7cAIPath);
+#ifdef SKIP_ASM
+int cAIPath::getPathAttributes() const
+{
+    return PathAttributes;
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", getIsResetPath__C7cAIPath);
+#ifdef SKIP_ASM
+int cAIPath::getIsResetPath() const
+{
+    return IsResetPath;
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", getBaseDistanceLeft__C10cTrackPath);
+#ifdef SKIP_ASM
+float cTrackPath::getBaseDistanceLeft() const
+{
+    return BaseDistanceLeft;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_0026C438);
