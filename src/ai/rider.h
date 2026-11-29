@@ -207,7 +207,9 @@ public:
     /* 0x43C */ char Unknown43C[0x24];
     /* 0x460 */ t4Vector SurfacePos; // PSP 0x1070
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
-    /* 0x474 */ char Unknown474[0xC];
+    /* 0x474 */ char Unknown474[0x4];
+    /* 0x478 */ int Unknown478; // the finish time in timer ticks (cGMTimeHandler::raceFinish)
+    /* 0x47C */ char Unknown47C[0x4];
     /* 0x480 */ bool DidNotFinish;
     /* 0x484 */ char Unknown484[0xC];
     /* 0x490 */ t4Vector Unknown490; // where cResetControl puts the rider back
