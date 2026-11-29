@@ -15,7 +15,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | Unit | Symbol | Best | Status | What differs |
 |---|---|---|---|---|
 | camera/race/racealgorithms | `updateRotation__21cLookAtChaseAlgorithmf` | 98.48% | equivalent | Register choice in two 128-bit copies; everything else matches |
-| fe/fepopup | `onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi` | 56.30% | equivalent | Same result; retail tests event < 10 and then event < 7 with a movn, ours compiles the cases as separate branches |
 | luno/lunotable | `writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc` | 98.86% | equivalent | s4 and s5 are swapped (#2303) |
 | ai/rider | `renderLights__6cRider` | 74.58% | equivalent | Retail returns the loaded mIsRiderOnScreen (0) on the false path with `ld ra` in the delay slot, and sets v0 = 1 after the call; every form tried materialises the 0 or keeps the result in another register |
 | ai/control/handplantcontrol | `playHandplantAnim__17cHandplantControl14eHandplantModeQ222cHandplantControlState14eHandplantType` | 96.56% | equivalent | Retail stores the quaternion product to a second, never-read stack slot (0x0) before copying it to Orientation.Q (frame 0x90, ours 0x80); every other instruction matches. Tried a named local (init, assigned, chained, reference), a separate halfTurn local, a t3Vector axis local, a t4Vector or tPose temporary |

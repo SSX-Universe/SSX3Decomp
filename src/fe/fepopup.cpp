@@ -1017,17 +1017,18 @@ INCLUDE_ASM("fe/fepopup", onWidgetCreate__16cUIStateBuyPopupP8cUIThing);
 
 INCLUDE_ASM("fe/fepopup", onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-// 56.30%: same result; retail tests event < 10, then event < 7 with movn (see docs/problematic_functions.md).
-int cUIStateBuyPopup::onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event)
+// Menu events 7 to 9 are handled (0x100); everything else is passed on (0x101).
+int cUIStateBuyPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    switch (event)
-    {
-    case 7:
-    case 8:
-    case 9:
-        return 0x100;
+    int result = 0x101;
+    if (event < 10) {
+        if (event < 7) {
+            result = 0x101;
+        } else {
+            return 0x100;
+        }
     }
-    return 0x101;
+    return result;
 }
 #endif
 
