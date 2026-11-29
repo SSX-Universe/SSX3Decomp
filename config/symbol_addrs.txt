@@ -3269,6 +3269,7 @@ func_0028F140__9cSSXAudioi = 0x0028F140; //type:func
 func_0028F200__9cSSXAudio = 0x0028F200; //type:func
 func_0028F2C0__9cSSXAudio = 0x0028F2C0; //type:func
 func_0028F768__9cSSXAudio = 0x0028F768; //type:func
+func_0028FAE0__9cSSXAudio = 0x0028FAE0; //type:func
 __8cBankSysii14eSOUNDDEF_MODE = 0x0028FD00; //type:func
 func_00290F58__9cSSXAudioP6cRiderf = 0x00290F58; //type:func
 EndWind__9cSSXAudio = 0x002913D8; //type:func

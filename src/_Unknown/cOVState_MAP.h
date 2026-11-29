@@ -31,6 +31,7 @@ public:
     void setWidgetHiliteColor(cUIText* text, bool hilite);
     void setWidgetUnHiliteColor(cUIText* text, bool hilite);
     void onMenuGainFocus(cUIGroup *);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     void onWidgetCreate(cUIThing *);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 

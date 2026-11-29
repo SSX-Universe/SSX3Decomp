@@ -18,6 +18,13 @@
 #include "be/beintplayer.h"
 #include "fe/ovstates.h"
 #include <stdio.h>
+#include "ui/uistatestack.h"
+#include "ui/uithing.h"
+#include "be/beintmission.h"
+#include "sound/ssxaudio.h"
+#include "sound/audiointerface.h"
+#include "main/game.h"
+#include "argb.h"
 
 INCLUDE_ASM("fe/ovstatemap", func_00200388);
 
@@ -566,6 +573,81 @@ void cOVState_MAP::setupScreenExit()
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__12cOVState_MAPP8cUIThingUi);
+#ifdef SKIP_ASM
+// Picking a session point asks for confirmation; "yes" moves there, and backing out leaves the map.
+void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5:
+        if (mSessionPopupActive) {
+            if (widget->getMiscData() == 0) {
+                static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->Unknown10 =
+                    mSelectedSessionPoint;
+                cAudioInterface::bxAudio()->func_0028FAE0();
+                cPauseState::pop();
+                cOVStateManager::setStatus(static_cast<tOVManagerStatus>(3));
+                SSXApp->getGame()->setState(0xF, 0, false);
+                cleanupIndicators();
+                setupScreenExit();
+            } else {
+                mSessionPopupActive = false;
+                setupPopup();
+            }
+        } else {
+            mSessionPopupActive = true;
+            mSelectedSessionPoint = widget->getMiscData();
+            setupPopup();
+            cUIThing* no = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No"));
+            tARGB colour;
+            no->setColour((colour.set(1.0f, 0.0f, 0.0f, 0.0f), colour));
+        }
+        break;
+    case 6:
+        if (mSessionPopupActive) {
+            mSessionPopupActive = false;
+            setupPopup();
+        } else {
+            cleanupIndicators();
+            setupScreenExit();
+            getEngine()->getStateStack()->pop(1);
+            setMode(7);
+            setPendingDelete(true);
+        }
+        break;
+    case 1:
+        if (mSessionPopupActive) {
+            setWidgetHiliteColor(static_cast<cUIText*>(widget), true);
+            if (widget->getMiscData() == 0) {
+                showObjSafe("ConfirmMenu_Yes_x");
+                hideObjSafe("ConfirmMenu_No_x");
+                showObjSafe("ConfirmMenu_Yes_a");
+                hideObjSafe("ConfirmMenu_No_a");
+                showObjSafe("ConfirmMenu_Yes_na");
+                hideObjSafe("ConfirmMenu_No_na");
+            } else {
+                showObjSafe("ConfirmMenu_No_x");
+                hideObjSafe("ConfirmMenu_Yes_x");
+                showObjSafe("ConfirmMenu_No_a");
+                hideObjSafe("ConfirmMenu_Yes_a");
+                showObjSafe("ConfirmMenu_No_na");
+                hideObjSafe("ConfirmMenu_Yes_na");
+            }
+        }
+        break;
+    case 2:
+        if (mSessionPopupActive) {
+            setWidgetUnHiliteColor(static_cast<cUIText*>(widget), true);
+        }
+        break;
+    // Nothing to do; listing it gives retail's jump table.
+    case 7:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__12cOVState_MAPP7cUIMenuUiUi);
 #ifdef SKIP_ASM
