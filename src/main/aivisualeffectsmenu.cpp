@@ -16,8 +16,20 @@ cAIVisualEffectsMainMenu::cAIVisualEffectsMainMenu()
 #endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", onGainFocus__24cAIVisualEffectsMainMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cAIVisualEffectsMainMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", onLoseFocus__24cAIVisualEffectsMainMenu);
+#ifdef SKIP_ASM
+void cAIVisualEffectsMainMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", func_00250AA0);
 
