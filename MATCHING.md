@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,835 | 32.01% |
-| Partial | 54 | 0.36% |
-| Not started | 10,218 | 67.64% |
+| Matching | 4,838 | 32.02% |
+| Partial | 56 | 0.37% |
+| Not started | 10,213 | 67.60% |
 | **Total** | **15,107** | |
 
-Code matched: 582,168 of 3,330,556 bytes (17.48%).
+Code matched: 583,224 of 3,330,556 bytes (17.51%).
 
 ## Per-file summary
 
@@ -58,8 +58,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/gamecomm` | 31 | 0 | 6 | 37 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
+| `fe/ovstatemap` | 29 | 0 | 30 | 59 |
 | `path/pathsys` | 29 | 0 | 13 | 42 |
-| `fe/ovstatemap` | 28 | 0 | 31 | 59 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `replay/frame` | 28 | 0 | 6 | 34 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
@@ -111,14 +111,15 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
 | `movie/movieplayer` | 14 | 0 | 5 | 19 |
 | `replay/playbackman` | 14 | 0 | 6 | 20 |
+| `ui/uiengine` | 14 | 0 | 3 | 17 |
 | `ui/uitext` | 14 | 0 | 1 | 15 |
 | `ui/uithing` | 14 | 0 | 4 | 18 |
 | `ai/control/boardpresscontrol` | 13 | 0 | 4 | 17 |
 | `be/beintoption` | 13 | 0 | 3 | 16 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
+| `object/parentmodifier` | 11 | 2 | 0 | 13 |
 | `ui/uidef` | 13 | 0 | 2 | 15 |
-| `ui/uiengine` | 13 | 0 | 4 | 17 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 4 | 16 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
@@ -127,7 +128,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/gamestate` | 11 | 0 | 10 | 21 |
 | `object/animnode` | 10 | 1 | 3 | 14 |
-| `object/parentmodifier` | 11 | 0 | 2 | 13 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `ai/riderhandler` | 10 | 0 | 8 | 18 |
@@ -790,6 +790,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DB2B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCC40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCCA8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DD580` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDDD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDDE0` | 1 | 0 | 0 | 1 |
@@ -9484,7 +9485,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DD580`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tAttrScreen::tAttrScreen(void)` | Matching | 100.00% | 24 |
 
 ### `_Unknown/func_001DD598`
 
@@ -26455,7 +26460,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemap`
 
-28 matching, 0 partial, 31 not started (59 total)
+29 matching, 0 partial, 30 not started (59 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26471,6 +26476,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITemplate_MAP::isMapEventCompleted(tMapLocation, eBEPeakID)` | Matching | 99.07% | 432 |
 | `cUITemplate_MAP::setupPopup` | Matching | 99.01% | 608 |
 | `cOVState_MAP::showIndicators` | Matching | 98.72% | 344 |
+| `cOVState_MAP::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.64% | 720 |
 | `cOVState_MAP::cleanupIndicators` | Matching | 98.61% | 288 |
 | `cUITemplate_MAP::setupPeakUnlock` | Matching | 98.57% | 280 |
 | `cUITemplate_MAP::onCreateScreen(cUIScreen *, cUIState *)` | Matching | 98.48% | 720 |
@@ -27863,7 +27869,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/parentmodifier`
 
-11 matching, 0 partial, 2 not started (13 total)
+11 matching, 2 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27872,6 +27878,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMagnetModifier::updateRootTransform` | Matching | 100.00% | 16 |
 | `cMagnetModifier::cMagnetModifier(tInstanceRecord *, t4Matrix const &, float, float)` | Matching | 99.97% | 120 |
 | `cParentModifier::updateRootTransform` | Matching | 98.48% | 264 |
+| `cMagnetModifier::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Partial | 97.43% | 296 |
+| `cMagnetModifier::update` | Partial | 97.37% | 304 |
 | `cMagnetModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 96.88% | 128 |
 | `cParentModifier::cParentModifier(cBxReplayFrame *)` | Matching | 96.67% | 120 |
 | `cMagnetModifier::runCollide(int)` | Matching | 96.43% | 112 |
@@ -29407,7 +29415,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiengine`
 
-13 matching, 0 partial, 4 not started (17 total)
+14 matching, 0 partial, 3 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29418,8 +29426,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIFontInterface::getFontByHashName(unsigned int)` | Matching | 100.00% | 72 |
 | `cUIFontInterface::addFontEntry(int, char *, unsigned int)` | Matching | 100.00% | 56 |
 | `cUIFontInterface::loadFonts` | Matching | 99.77% | 176 |
+| `cUITextureBank::setData(char const *, char *)` | Matching | 99.24% | 584 |
 | `cUIEngine::render2D` | Matching | 99.19% | 544 |
-| `cUITextureBank::setData(char const *, char *)` | Matching | 99.03% | 584 |
+| `cUIEngine::addScreenByHashName(cUIState *, unsigned int, cUIScreen *)` | Matching | 98.46% | 312 |
 | `cUIEngine::~cUIEngine(void)` | Matching | 98.08% | 208 |
 | `cUITextureBank::~cUITextureBank(void)` | Matching | 97.88% | 192 |
 | `cUIFontInterface::purgeFonts` | Matching | 96.67% | 120 |
