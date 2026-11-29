@@ -57,6 +57,7 @@ public:
     virtual void unknownSlot46(); // exitDelete
     virtual void displayStatusPopup();
 
+    virtual void onUpdate();
     static void callbackDisplayNoCards();
     static void callbackDisplayNoFiles();
     static bool callbackDeleteFailed();
