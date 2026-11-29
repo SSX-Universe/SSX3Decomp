@@ -158,7 +158,9 @@ public:
     /* 0x0024 */ int SaveDataSize;
     /* 0x0028 */ int Unknown0028;
     /* 0x002C */ char* TransferData;
-    /* 0x0030 */ char Unknown0030[0xC];
+    /* 0x0030 */ int Unknown0030;
+    /* 0x0034 */ int Unknown0034;
+    /* 0x0038 */ int Unknown0038;
     /* 0x003C */ int Unknown003C;
     /* 0x0040 */ int Unknown0040; // non-zero while a card operation is running
     /* 0x0044 */ int ReadFailed;

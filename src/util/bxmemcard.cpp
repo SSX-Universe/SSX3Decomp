@@ -58,8 +58,8 @@ void cPS2MemCard::Init()
     }
     MEM_fill(Unknown0480, 0, 0x40);
     MEM_fill(Files, 0, sizeof(Files));
-    MEM_fill(Unknown04C0, 0, sizeof(Unknown04C0));
-    MEM_fill(Unknown14C0, 0, sizeof(Unknown14C0));
+    MEM_fill(DirEntries, 0, sizeof(DirEntries));
+    MEM_fill(ProductCode, 0, sizeof(ProductCode));
 }
 #endif
 

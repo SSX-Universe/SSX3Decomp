@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,801 | 31.78% |
+| Matching | 4,804 | 31.80% |
 | Partial | 54 | 0.36% |
-| Not started | 10,252 | 67.86% |
+| Not started | 10,249 | 67.84% |
 | **Total** | **15,107** | |
 
-Code matched: 578,080 of 3,330,556 bytes (17.36%).
+Code matched: 578,720 of 3,330,556 bytes (17.38%).
 
 ## Per-file summary
 
@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 101 | 1 | 18 | 120 |
 | `wscript/wscriptman` | 86 | 1 | 22 | 109 |
 | `inseq/inseq` | 83 | 1 | 43 | 127 |
-| `util/bxps2memcard` | 73 | 0 | 20 | 93 |
+| `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
 | `be/beintreward` | 59 | 1 | 4 | 64 |
@@ -266,6 +266,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjrider` | 2 | 0 | 1 | 3 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `sound/icepick/worldsound` | 2 | 0 | 15 | 17 |
+| `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
 | `visualfx/boardwakefx` | 2 | 0 | 6 | 8 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
@@ -1219,7 +1220,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
-| `util/bxmemcard` | 1 | 0 | 2 | 3 |
 | `util/huffwrite` | 1 | 0 | 12 | 13 |
 | `util/surfprop` | 1 | 0 | 1 | 2 |
 | `visualfx/boardtrailfx` | 1 | 0 | 2 | 3 |
@@ -29605,15 +29605,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/bxmemcard`
 
-1 matching, 0 partial, 2 not started (3 total)
+2 matching, 0 partial, 1 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPS2MemCard::Init` | Matching | 99.95% | 328 |
 | `cPS2MemCard::cPS2MemCard(void)` | Matching | 92.86% | 56 |
 
 ### `util/bxps2memcard`
 
-73 matching, 0 partial, 20 not started (93 total)
+75 matching, 0 partial, 18 not started (93 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29658,9 +29659,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2MemCard::func_002C6B50(char *, int)` | Matching | 100.00% | 40 |
 | `cPS2MemCard::func_002C6BD0(char *, int)` | Matching | 100.00% | 40 |
 | `cPS2MemCard::func_002C6C50(char const *, int)` | Matching | 100.00% | 56 |
+| `cPS2MemCard::CleanUp` | Matching | 99.91% | 136 |
 | `cPS2MemCard::StartFileSlotWrite(unsigned short const *, char *, int)` | Matching | 99.67% | 120 |
 | `cPS2MemCard::StartFileSlotWrite(char const *, char *, int)` | Matching | 99.67% | 120 |
 | `cPS2MemCard::func_002C4410` | Matching | 99.64% | 112 |
+| `cPS2MemCard::GetDeviceName(int, unsigned short *, int)` | Matching | 99.52% | 176 |
 | `cPS2MemCard::GetTitleString(int, unsigned short *)` | Matching | 98.30% | 344 |
 | `cPS2MemCard::func_002C6280` | Matching | 98.21% | 224 |
 | `cPS2MemCard::GetNumFiles` | Matching | 96.67% | 120 |
