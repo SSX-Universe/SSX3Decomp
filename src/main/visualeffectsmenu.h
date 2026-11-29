@@ -4,6 +4,12 @@
 #include "common.h"
 #include "util/menu.h"
 
+class cBoardTrailMenu : public cMenu {
+public:
+    virtual ~cBoardTrailMenu();
+    virtual void onLoseFocus();
+};
+
 class cSnowfallTogglesMenu : public cMenu {
 public:
     virtual ~cSnowfallTogglesMenu();
