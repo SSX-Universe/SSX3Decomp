@@ -3,6 +3,13 @@
 
 #include "common.h"
 #include "object/animnode.h"
+#include "bx/appman.h"
+
+// A per-second rate as a per-timer-tick one (a global inline in the PSP build).
+inline float ticks2secs(float ticks)
+{
+    return ticks / cAppMan::getAppMan()->getTimerHz();
+}
 
 // The saved state of an animated object node (PSP base class and names; the PS2 bools are 4 bytes).
 class cAnimObjectNodeState {

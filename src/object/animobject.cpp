@@ -7,12 +7,6 @@
 
 INCLUDE_ASM("object/animobject", __15cAnimObjectNodei12tObjNodeTypeP15tInstanceRecordPC19tMakeAnimObjectData);
 #ifdef SKIP_ASM
-// A per-second rate as a per-timer-tick one (a global inline in the PSP build).
-inline float ticks2secs(float ticks)
-{
-    return ticks / cAppMan::getAppMan()->getTimerHz();
-}
-
 cAnimObjectNode::cAnimObjectNode(const int id, tObjNodeType type, tInstanceRecord* instance,
                                  const tMakeAnimObjectData* data)
     : cAnimNode(id, type, instance, data->ForceVisible != 0)
