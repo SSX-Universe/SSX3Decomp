@@ -146,6 +146,12 @@ public:
         rotation.setAxisAngle(t4Vector::ZAxis, -heading);
         OrientationOffset.Q = rotation;
     }
+    float getFrameRateFactor() const;
+    unsigned long getGraftingMask() const;
+    const tPose& getOrientationOffset() const;
+    bool isFlipped() const;
+    void setFrameRateFactor(float factor);
+    void setGraftingMask(unsigned long mask);
     void updateAnimation(float timeWarp, bool minimalOnly);
     void setupAnimation(bool minimalOnly);
     void expireAnimation();

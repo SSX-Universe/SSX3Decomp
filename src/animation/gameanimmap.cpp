@@ -1,9 +1,25 @@
 #include "common.h"
 #include "animation/gameanimmap.h"
+#include "bx/hashname.h"
+#include <stdlib.h>
+#include <string.h>
 #include "ai/rideranim.h"
 #include "animation/animdatabase.h"
 
-INCLUDE_ASM("animation/gameanimmap", func_00314DD8);
+INCLUDE_ASM("animation/gameanimmap", initMap__12cGameAnimMap);
+#ifdef SKIP_ASM
+void cGameAnimMap::initMap()
+{
+    for (int i = 0; i < 518; i++) {
+        GameAnimHashes[i] = GetHashValue32(D_0048CFC0[i]);
+        GameAnimSort[i] = i;
+    }
+    D_004A3E78 = GameAnimHashes;
+    qsort(GameAnimSort, 518, sizeof(GameAnimSort[0]), func_00314D60);
+    D_004A3E78 = 0;
+    memset(GameAnimMap, -1, sizeof(GameAnimMap));
+}
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", lookupGAD__12cGameAnimMapUi);
 #ifdef SKIP_ASM
@@ -70,21 +86,57 @@ INCLUDE_ASM("animation/gameanimmap", func_003150B0__12cGameAnimMap);
 void cGameAnimMap::func_003150B0() {}
 #endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003150B8);
+INCLUDE_ASM("animation/gameanimmap", func_003150B8__FPce);
+#ifdef SKIP_ASM
+char* func_003150B8(char* buffer, ...)
+{
+    return buffer;
+}
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", func_003150F8);
 
-INCLUDE_ASM("animation/gameanimmap", func_003158B8);
+INCLUDE_ASM("animation/gameanimmap", getFrameRateFactor__C14cRiderAnimBase);
+#ifdef SKIP_ASM
+float cRiderAnimBase::getFrameRateFactor() const
+{
+    return FrameRateFactor;
+}
+#endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003158C0);
+INCLUDE_ASM("animation/gameanimmap", getGraftingMask__C14cRiderAnimBase);
+#ifdef SKIP_ASM
+unsigned long cRiderAnimBase::getGraftingMask() const
+{
+    return GraftingMask;
+}
+#endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003158C8);
+INCLUDE_ASM("animation/gameanimmap", getOrientationOffset__C14cRiderAnimBase);
+#ifdef SKIP_ASM
+const tPose& cRiderAnimBase::getOrientationOffset() const
+{
+    return OrientationOffset;
+}
+#endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003158D0);
+INCLUDE_ASM("animation/gameanimmap", isFlipped__C14cRiderAnimBase);
+#ifdef SKIP_ASM
+bool cRiderAnimBase::isFlipped() const
+{
+    return IsFlipped;
+}
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", func_003158D8);
 
-INCLUDE_ASM("animation/gameanimmap", func_003158E0);
+INCLUDE_ASM("animation/gameanimmap", setFrameRateFactor__14cRiderAnimBasef);
+#ifdef SKIP_ASM
+void cRiderAnimBase::setFrameRateFactor(float factor)
+{
+    FrameRateFactor = factor;
+}
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", func_003158E8);
 
@@ -96,7 +148,13 @@ void cRiderAnimBase::setOrientationOffset(const tPose& offset)
 }
 #endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003159A0);
+INCLUDE_ASM("animation/gameanimmap", setGraftingMask__14cRiderAnimBaseUl);
+#ifdef SKIP_ASM
+void cRiderAnimBase::setGraftingMask(unsigned long mask)
+{
+    GraftingMask = mask;
+}
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", func_003159A8);
 

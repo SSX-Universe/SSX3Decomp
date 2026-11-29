@@ -374,3 +374,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_001CED90__Fiiiii` (fe/festaterewards, not decompiled): (user, character, peak, trophy type, event); returns the medal level that updateBigArt uses to pick a picture, or -1.
 - `func_0019DA10__23tUnknownBoltFileManageriPCciii` (fe/feboltfilemanager, not decompiled): requests a file for a character (group, name, 9 or 10, 1, 0) and returns the slot index.
 - `func_003B3D00` (include/shape.h, EA shape library): copies the four-character name of image `index` of a shape file into a buffer. It was labelled `bxFailAssert__FPCcT0i`, which its body contradicts.
+- animation/gameanimmap: `func_00314D60` (still in _Unknown) is initMap's qsort comparator; `D_004A3E78` points at the name hashes it compares while initMap sorts. `func_003150B8(char*, ...)` is a compiled-out printf-style function that returns its first argument.
