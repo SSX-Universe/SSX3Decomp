@@ -13,6 +13,7 @@
 #include "ui/uiengine.h"
 #include "ui/uitext.h"
 #include "render/font.h"
+#include "util/menu.h" // tRect
 #include "network/gamecomm.h"
 #include "main/ssxapp.h"
 #include "online/usbkeyboard.h"
@@ -701,6 +702,50 @@ void cKeyboardPopup::updateEdit(bool flag)
 INCLUDE_ASM("fe/fefullkeyboard", updateViewable__14cKeyboardPopupb);
 
 INCLUDE_ASM("fe/fefullkeyboard", updateCursor__14cKeyboardPopup);
+#ifdef SKIP_ASM
+// Sizes the cursor to the character under it and puts it after the text in front of it.
+void cKeyboardPopup::updateCursor()
+{
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterValue")));
+    cUIThing* enter = mpScreen->getObjectByHashName(GetHashValue32("EnterValue"));
+    if (enter) {
+        enter->getSize(mvSizeEnter);
+        enter->getPosition(mvPosEnter);
+    }
+    mvPosCursor.y = mvSizeEnter.y + mvPosEnter.y - mvSizeCursor.y - 2.0f;
+
+    t3Vector size = mvSizeCursor;
+    tRect rect;
+    if (mszEditString[miCursorPos]) {
+        char character[2];
+        character[1] = 0;
+        if (mbPassword) {
+            character[0] = '*';
+        } else {
+            character[0] = mszEditString[miCursorPos];
+        }
+        setScale(text);
+        text->getFont()->textExtent(character, &rect, character[0] == ' ');
+        size.x = rect.W;
+    }
+    cUIThing* cursor = mpScreen->getObjectByHashName(GetHashValue32("CharacterCursor"));
+    cursor->setSize(size);
+
+    char beforeCursor[64];
+    if (mbPassword) {
+        setPasswordText(mszViewableString);
+        strncpy(beforeCursor, mszPasswordString, miCursorPos - miViewableStartIndex);
+    } else {
+        strncpy(beforeCursor, mszViewableString, miCursorPos - miViewableStartIndex);
+    }
+    beforeCursor[miCursorPos - miViewableStartIndex] = 0;
+    setScale(text);
+    text->getFont()->textExtent(beforeCursor, &rect, true);
+    t3Vector position = mvPosCursor;
+    position.x = rect.W + mvPosEnter.x;
+    cursor->setPosition(position);
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setPasswordText__14cKeyboardPopupPc);
 #ifdef SKIP_ASM
@@ -797,6 +842,78 @@ void cKeyboardPopup::setMinCharacters(int iMinCharacters)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", getObjName__14cKeyboardPopupiPcb);
+#ifdef SKIP_ASM
+bool cKeyboardPopup::getObjName(int key, char* name, bool background)
+{
+    char number[16];
+    char character[2];
+    if (background) {
+        strcpy(name, "cursor_");
+    } else {
+        strcpy(name, "keyboard_");
+    }
+    switch (key) {
+    case eKeyboard_BACKSPACE:
+        strcat(name, "back");
+        break;
+    case eKeyboard_CAPS:
+        strcat(name, "caps");
+        break;
+    case eKeyboard_LSHIFT:
+        strcat(name, "Lshift");
+        break;
+    case eKeyboard_CLEAR:
+        strcat(name, "clear");
+        break;
+    case eKeyboard_LARROW:
+        strcat(name, "arrLeft");
+        break;
+    case eKeyboard_RARROW:
+        strcat(name, "arrRight");
+        break;
+    case eKeyboard_TAB:
+        strcat(name, "tab");
+        break;
+    case eKeyboard_ENTER:
+        strcat(name, "enter");
+        break;
+    case eKeyboard_UARROW:
+        strcat(name, "arrUp");
+        break;
+    case eKeyboard_DARROW:
+        strcat(name, "arrDown");
+        break;
+    case eKeyboard_SPACE:
+        strcat(name, "space");
+        break;
+    case eKeyboard_ESC:
+        strcat(name, "ESC");
+        break;
+    case eKeyboard_Q1:
+    case eKeyboard_Q2:
+    case eKeyboard_Q3:
+    case eKeyboard_Q4:
+    case eKeyboard_Q5:
+    case eKeyboard_Q6:
+    case eKeyboard_Q7:
+    case eKeyboard_Q8:
+    case eKeyboard_Q9:
+    case eKeyboard_Q10:
+        sprintf(number, "Q%d", key - 3);
+        strcat(name, number);
+        break;
+    default:
+        if (m_KeyValues[key] == '*') {
+            return false;
+        }
+        character[0] = m_KeyValues[key];
+        character[1] = 0;
+        strcat(name, character);
+        break;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", onGainFocus__14cKeyboardPopupP8cUIState);
 #ifdef SKIP_ASM
@@ -814,6 +931,71 @@ void cKeyboardPopup::onGainFocus(cUIState* previous)
 INCLUDE_ASM("fe/fefullkeyboard", onGainTransition__14cKeyboardPopupb);
 
 INCLUDE_ASM("fe/fefullkeyboard", redrawScreen__14cKeyboardPopup);
+#ifdef SKIP_ASM
+// Key text and background colours (the text ones are declared again with SetNameForKey).
+extern tARGB D_004C67B8;
+extern tARGB D_004C67C8;
+extern tARGB D_004C67E8;
+extern tARGB D_004C67F8;
+
+// Relabels every key for the shift and caps state and highlights the current one.
+void cKeyboardPopup::redrawScreen()
+{
+    if (!mpScreen) {
+        return;
+    }
+    char name[32];
+    char character[2];
+    character[1] = 0;
+    for (int i = 0; i < eKeyboard_Count; i++) {
+        if (!getObjName(i, name, false)) {
+            continue;
+        }
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (m_KeyValues[i] == '@' || m_KeyValues[i] == ' ') {
+            SetNameForKey(text, i);
+        } else {
+            bool upper = (mbCapsOn != false) ^ (mbShiftOn != false);
+            if (i >= eKeyboard_1 && i <= eKeyboard_EQUALS) {
+                upper = !mbShiftOn;
+            }
+            checkAndFixConflict();
+            if (upper) {
+                character[0] = m_KeyValues[i];
+            } else {
+                character[0] = m_AltValues[i];
+            }
+            if (text) {
+                text->setAsciiString(character);
+                if (!allowSelection(i, 0)) {
+                    text->setColour(D_004C67B8);
+                } else {
+                    text->setColour(D_004C67C8);
+                }
+            }
+        }
+        getObjName(i, name, true);
+        cUIThing* background = mpScreen->getObjectByHashName(GetHashValue32(name));
+        if (background) {
+            if (meType == 1) {
+                if (i < static_cast<unsigned int>(eKeyboard_TILDA)) {
+                    background->setVisible(false);
+                } else {
+                    background->setVisible(true);
+                }
+            } else {
+                background->setColour(D_004C67F8);
+                background->setVisible(true);
+            }
+        }
+    }
+    getObjName(miCurrentKey, name, true);
+    cUIThing* current = mpScreen->getObjectByHashName(GetHashValue32(name));
+    if (current) {
+        current->setColour(D_004C67E8);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", SetNameForKey__14cKeyboardPopupP7cUITexti);
 #ifdef SKIP_ASM

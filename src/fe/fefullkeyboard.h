@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uistate.h"
+#include "vector.h"
 #include "bx/bxstring.h"
 
 class cUIThing;
@@ -121,6 +122,8 @@ public:
 
     void setInputText(const char* szText);
     void redrawScreen();
+    // The screen object of a key (its background with the second flag); false for the unused keys.
+    bool getObjName(int key, char* name, bool background);
     void SetNameForKey(cUIText* pText, int key);
     void updateCursor();
     void updateViewable(bool flag);
@@ -187,7 +190,10 @@ public:
     /* 0x144 */ eKeyStateType meSkipState;
     /* 0x148 */ bool mbRegular[84];
     /* 0x298 */ bool mbAlternate[84];
-    /* 0x3E8 */ char Unknown3E8[0x30]; // four t3Vector positions and sizes (mvPosEnter... in the PSP build)
+    /* 0x3E8 */ t3Vector mvPosEnter;
+    /* 0x3F4 */ t3Vector mvSizeEnter;
+    /* 0x400 */ t3Vector mvSizeCursor;
+    /* 0x40C */ t3Vector mvPosCursor;
     /* 0x418 */ bool mbSetInputText;
     /* 0x41C */ bool mbTransistionDone;
     /* 0x420 */ bool mbPopOnEnd;
