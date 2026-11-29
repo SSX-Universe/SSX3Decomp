@@ -494,3 +494,10 @@ Same calls and stores; retail stores the new object in `instance` after the impl
 (bIsActive, then the vtable pointer), the C++ stores it first. Tried: `instance = new ... cBERewardInterface;`,
 a local for the result (both 93%). The sibling interfaces' getThis set bIsActive after the new and match; this
 one doesn't.
+
+## object/animcombo: `__14cAnimComboNodeiP15tInstanceRecordPC18tMakeAnimComboData` (90.11%)
+
+Same size and behaviour. Retail loads TheAppMan (for the inline ticks2secs) before the AnimSpeed2 operands; ours
+loads the 1/30 constant first, which also swaps two FPU registers. Tried: ticks2secs with a local argument, a
+local timer rate (int or float) inside or outside the helper, a cAppMan pointer local (91.4%), writing the
+division out (91.4%), a reference to AnimSpeed2, and moving the Stop assignments (worse).

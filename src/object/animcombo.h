@@ -19,7 +19,13 @@ public:
     /* 0x17 */ char StopInPlace;
 };
 
-struct tMakeAnimComboData;
+// What a script asks for to blend two object animations (PSP layout): the first animation, then the second.
+struct tMakeAnimComboData : public tMakeAnimObjectData {
+    /* 0x28 */ float FromTime2; // negative: ToTime
+    /* 0x2C */ float ToTime2;   // negative: the model's animation length
+    /* 0x30 */ float Speed2;
+    /* 0x34 */ int Stop; // negative: stop in place
+};
 
 // A node blending two object animations. Only what decompiled code uses is declared.
 class cAnimComboNode : public cAnimComboNodeState, public cAnimObjectNode {
@@ -33,6 +39,7 @@ public:
     void setComboXform();
 
     /* 0x84 */ t4Matrix* ComboXform; // PSP 0x80; one per mesh
+    void updateIntersectInfo(tIntersectInfo& info);
 };
 
 #endif /* OBJECT_ANIMCOMBO_H */
