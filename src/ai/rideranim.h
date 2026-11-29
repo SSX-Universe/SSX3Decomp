@@ -184,6 +184,7 @@ public:
     void linkToRider(cRider* rider);
     tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
     void triggerAnimSound(unsigned short tag);
+    tAIAnimID onExpireINTO_SPIN_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);

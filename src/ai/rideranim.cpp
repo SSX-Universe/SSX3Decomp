@@ -324,6 +324,40 @@ void cRiderAnim::onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequ
 #endif
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_SPIN_CYC__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+// Leads each spin-in sequence into its spin cycle (the animation IDs are unnamed).
+tAIAnimID cRiderAnim::onExpireINTO_SPIN_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence)
+{
+    switch (sequence->SequenceID) {
+    case 0x10F:
+    case 0x11D:
+        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x123));
+    case 0x110:
+    case 0x118:
+    case 0x119:
+    case 0x11E:
+        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x124));
+    case 0x10D:
+    case 0x116:
+    case 0x11B:
+        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x121));
+    case 0x10E:
+    case 0x117:
+    case 0x11C:
+        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x122));
+    case 0x111:
+        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x125));
+    case 0x112:
+        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x126));
+    case 0x113:
+        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x127));
+    case 0x114:
+        return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x128));
+    default:
+        return kAID_Invalid;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_AIR__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
