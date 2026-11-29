@@ -75,10 +75,75 @@ cAnimObjectNode::~cAnimObjectNode() {}
 INCLUDE_ASM("object/animobject", updateNode__15cAnimObjectNode);
 
 INCLUDE_ASM("object/animobject", updateCycle__15cAnimObjectNode);
+#ifdef SKIP_ASM
+// Plays from one end of the range to the other, then starts again.
+void cAnimObjectNode::updateCycle()
+{
+    if (AnimSpeed >= 0.0f) {
+        CurrTime += AnimSpeed;
+        FrameEnd = CurrTime;
+        if (CurrTime > ToTime) {
+            CurrTime = FromTime + (CurrTime - ToTime);
+        }
+    } else {
+        CurrTime += AnimSpeed;
+        FrameEnd = CurrTime;
+        if (CurrTime < FromTime) {
+            CurrTime = ToTime - (FromTime - CurrTime);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/animobject", updateOscillate__15cAnimObjectNode);
+#ifdef SKIP_ASM
+// Plays back and forth, turning round at each end of the range.
+void cAnimObjectNode::updateOscillate()
+{
+    if (AnimSpeed >= 0.0f) {
+        CurrTime += AnimSpeed;
+        FrameEnd = CurrTime;
+        if (CurrTime > ToTime) {
+            CurrTime = ToTime - (CurrTime - ToTime);
+            AnimSpeed = -AnimSpeed;
+        }
+    } else {
+        CurrTime += AnimSpeed;
+        FrameEnd = CurrTime;
+        if (CurrTime < FromTime) {
+            CurrTime = FromTime + (FromTime - CurrTime);
+            AnimSpeed = -AnimSpeed;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/animobject", updateOnce__15cAnimObjectNode);
+#ifdef SKIP_ASM
+// Plays to the end of the range and stays there; complete on the update after it arrives.
+void cAnimObjectNode::updateOnce()
+{
+    if (AnimSpeed >= 0.0f) {
+        if (CurrTime == ToTime) {
+            AnimComplete = true;
+        }
+        CurrTime += AnimSpeed;
+        FrameEnd = CurrTime;
+        if (CurrTime > ToTime) {
+            CurrTime = ToTime;
+        }
+    } else {
+        if (CurrTime == FromTime) {
+            AnimComplete = true;
+        }
+        CurrTime += AnimSpeed;
+        FrameEnd = CurrTime;
+        if (CurrTime < FromTime) {
+            CurrTime = FromTime;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/animobject", expire__15cAnimObjectNodeb);
 #ifdef SKIP_ASM

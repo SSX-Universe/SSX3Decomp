@@ -44,6 +44,9 @@ public:
     virtual bool isComplete();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void signal(int signal, float value);
+    void updateCycle();
+    void updateOscillate();
+    void updateOnce();
 };
 
 #endif /* OBJECT_ANIMOBJECT_H */
