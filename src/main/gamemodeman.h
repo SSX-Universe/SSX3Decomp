@@ -45,6 +45,17 @@ public:
     /* 0x04 */ char Unknown04[0xCC];
 };
 
+// The mode that scores rides against a target score (PSP name). Only the members used by decompiled code
+// are declared.
+class cGMPointHandler : public cGameModeHandler {
+public:
+    virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
+
+    /* 0x4 */ int uiScoreToBeat;               // PSP 0x2F4
+    /* 0x8 */ unsigned short uiTrackProgress;  // checkpoints passed (PSP 0x2F8)
+    /* 0xA */ short mCurrentDifficulty;        // PSP 0x2FA
+};
+
 class cGameModeMan;
 
 // A second pointer to the game mode manager, which getGM sets (see docs/unnamed_symbols.md).
