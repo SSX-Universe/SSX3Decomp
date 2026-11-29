@@ -36,7 +36,8 @@ public:
     bool func_001A8A40(cUIState* popup);
     // The state's popup (allocation tag "createPopup"): made on first use, otherwise its info is cleared.
     cScreenPopup* createPopup();
-    // Handles the events common to the online screens (0xDC-0x116); derived screens call it directly (unnamed).
+    // Handles the events common to the online screens (0xDC-0x116); virtual in retail (slot 0xFC), derived screens
+    // also call it directly; only declared (unnamed).
     int func_001A8E40(int event, void* data);
     // Pushes popup on the UI stack, or redraws it if it is already showing (unnamed).
     void func_001A9BC0(cScreenPopup* popup);

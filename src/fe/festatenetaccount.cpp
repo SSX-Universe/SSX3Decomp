@@ -221,9 +221,9 @@ cScreenPopup* cUnknownFEStateNet::createPopup()
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9CC0);
 
-INCLUDE_ASM("fe/festatenetaccount", allocRewards__21cFEStateAuthDNASError);
+INCLUDE_ASM("fe/festatenetaccount", allocRewards__18cUnknownFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", getTextureElement__21cFEStateAuthDNASErrori);
+INCLUDE_ASM("fe/festatenetaccount", getTextureElement__18cUnknownFEStateNeti);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAD50);
 
