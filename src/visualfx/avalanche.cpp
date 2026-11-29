@@ -473,6 +473,51 @@ void cAvalanche::writeToReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", readFromReplayFrame__10cAvalancheP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Restarts the saved avalanches and brings each one up to its saved time.
+void cAvalanche::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    for (int i = 0; i < 16; i++) {
+        if (m_activeAvalanches[i].isActive()) {
+            m_activeAvalanches[i].end();
+        }
+    }
+
+    struct {
+        int id[16];
+        float currTime[16];
+    } state;
+    frame->read(reinterpret_cast<char*>(&state), sizeof(state));
+
+    for (int i = 0; i < 16; i++) {
+        if (state.id[i] >= 0) {
+            int index = triggerAvalanche(state.id[i]);
+            if (index >= 0) {
+                tActiveAvalanche& active = m_activeAvalanches[index];
+                active.m_currTime = state.currTime[i];
+                if (state.currTime[i] != 0.0f) {
+                    for (tActiveAvalancheNode* node = active.m_activeNodeList; node; node = node->m_next) {
+                        if (node->m_node->m_hasEmitter) {
+                            node->Unknown2EC = 1;
+                        }
+                        node->calculateScale(state.currTime[i]);
+                        node->getFrameData(active.m_currTime);
+                    }
+                    while (active.m_nextCollision < active.m_avalanche->m_numCollisions &&
+                           active.m_avalanche->m_collisions[active.m_nextCollision].m_time <= active.m_currTime) {
+                        active.m_nextCollision++;
+                    }
+                    while (active.m_nextGroundCollision < active.m_avalanche->m_numGroundCollisions &&
+                           active.m_avalanche->m_groundCollisions[active.m_nextGroundCollision].m_time <=
+                               active.m_currTime) {
+                        active.m_nextGroundCollision++;
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", resolve__10cAvalanchePv);
 #ifdef SKIP_ASM

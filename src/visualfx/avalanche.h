@@ -72,7 +72,8 @@ struct tActiveAvalancheNode {
     /* 0x0D0 */ cDynamicColourEmitter m_emitter;
     /* 0x2E0 */ tAvalancheNode* m_node;
     /* 0x2E4 */ tActiveAvalancheNode* m_next;
-    /* 0x2E8 */ char Unknown2E8[0x8];
+    /* 0x2E8 */ char Unknown2E8[0x4];
+    /* 0x2EC */ int Unknown2EC; // set when a replay is restored and the node has an emitter
 };
 
 // The path arrow effect (PSP name). Only the switch cAvalanche::render reads is declared.
