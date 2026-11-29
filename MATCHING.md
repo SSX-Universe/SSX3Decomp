@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,633 | 37.29% |
+| Matching | 5,637 | 37.31% |
 | Partial | 66 | 0.44% |
-| Not started | 9,408 | 62.28% |
+| Not started | 9,404 | 62.25% |
 | **Total** | **15,107** | |
 
-Code matched: 651,904 of 3,330,556 bytes (19.57%).
+Code matched: 652,096 of 3,330,556 bytes (19.58%).
 
 ## Per-file summary
 
@@ -155,16 +155,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 10 | 0 | 2 | 12 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
+| `worldpainter/worldpainterman` | 10 | 0 | 8 | 18 |
+| `be/be` | 9 | 0 | 3 | 12 |
 | `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
-| `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
 | `ai/control/gatecontrol` | 8 | 0 | 2 | 10 |
 | `animation/gameanimmap` | 8 | 0 | 14 | 22 |
-| `be/be` | 8 | 0 | 4 | 12 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
@@ -934,6 +934,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00296E18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297498` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0029AB08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B7E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B960` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E560` | 1 | 0 | 0 | 1 |
@@ -1034,6 +1035,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00359410` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035CFE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035DA00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0035DA38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360720` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360730` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360788` | 1 | 0 | 0 | 1 |
@@ -14899,7 +14901,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0029AB08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::BoostBar(cRider *, float, float)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_0029AB40`
 
@@ -19183,7 +19189,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0035DA38`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRigidBody::readFromReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_0035DF70`
 
@@ -24640,7 +24650,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/be`
 
-8 matching, 0 partial, 4 not started (12 total)
+9 matching, 0 partial, 3 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24652,6 +24662,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBE::purgeBE` | Matching | 97.11% | 144 |
 | `cBE::setState(int)` | Matching | 96.81% | 128 |
 | `cBE::newProfile(char)` | Matching | 93.69% | 64 |
+| `cBE::readFromData(void *)` | Matching | 87.50% | 32 |
 
 ### `be/bedbbolt`
 
@@ -30761,7 +30772,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/worldpainterman`
 
-9 matching, 0 partial, 9 not started (18 total)
+10 matching, 0 partial, 8 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30772,6 +30783,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldPainterMan::init(int)` | Matching | 99.83% | 232 |
 | `cWorldPainterLayer::resolve` | Matching | 97.06% | 136 |
 | `cWorldPainterSection::~cWorldPainterSection(void)` | Matching | 95.83% | 96 |
+| `operator!=(tWPNameField const &, tWPNameField const &)` | Matching | 91.67% | 48 |
 | `cWorldPainterSection::cWorldPainterSection(void)` | Matching | 87.50% | 32 |
 | `cWorldPainterMan::cWorldPainterMan(void)` | Matching | 75.00% | 16 |
 

@@ -222,7 +222,9 @@ public:
     /* 0x5FB4 */ bool mAudioPaused;
     /* 0x5FB8 */ char Unknown5FB8[0x24];
     /* 0x5FDC */ int mUberSpinHandle; // PSP 0x7B8
-    /* 0x5FE0 */ char Unknown5FE0[0x94];
+    /* 0x5FE0 */ char Unknown5FE0[0x8];
+    /* 0x5FE8 */ short mBoostBarFlash[2]; // per view: set to 0x1000 by BoostBar for a local human rider
+    /* 0x5FEC */ char Unknown5FEC[0x88];
     /* 0x6074 */ float Unknown6074; // the fade time it stops with
     /* 0x6078 */ int Unknown6078;
     /* 0x607C */ char Unknown607C[0x4];

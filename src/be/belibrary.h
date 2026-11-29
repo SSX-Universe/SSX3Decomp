@@ -440,6 +440,7 @@ class cBELibrary {
 public:
     cBELibrary();
     static void loadData();
+    static void readFromData(void* data);
     static tBEHighScore highScores[26][5];
     static tBENetworkDB networkDB;
     ~cBELibrary();

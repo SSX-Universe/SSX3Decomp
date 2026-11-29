@@ -32,6 +32,7 @@ struct cRigidBodyState {
 class cRigidBody : public cRigidBodyState {
 public:
     void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
 
     /* 0x50 */ char Unknown50[0x50]; // InvMOI, V and W
 };

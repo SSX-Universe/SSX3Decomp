@@ -1,4 +1,5 @@
 #include "common.h"
+#include "visualfx/renderstateman.h"
 #include "bx/memman.h"
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterlayer.h"
@@ -36,6 +37,12 @@ INCLUDE_ASM("worldpainter/worldpainterman", func_002BAFB0);
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB0E0);
 
 INCLUDE_ASM("worldpainter/worldpainterman", __ne__FRC12tWPNameFieldT0);
+#ifdef SKIP_ASM
+bool operator!=(const tWPNameField& a, const tWPNameField& b)
+{
+    return a.m_resolved.m_nameId != b.m_resolved.m_nameId || a.m_resolved.m_resolvedTag != b.m_resolved.m_resolvedTag;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", __16cWorldPainterMan);
 #ifdef SKIP_ASM

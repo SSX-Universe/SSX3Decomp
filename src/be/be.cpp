@@ -118,3 +118,9 @@ INCLUDE_RODATA("be/be", D_0045A638);
 INCLUDE_ASM("be/be", writeToData__3cBEPv);
 
 INCLUDE_ASM("be/be", readFromData__3cBEPv);
+#ifdef SKIP_ASM
+void cBE::readFromData(void* data)
+{
+    cBELibrary::readFromData(data);
+}
+#endif
