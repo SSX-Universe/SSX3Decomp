@@ -9,6 +9,7 @@
 // Back-end interface to the riders' money. Only the members decompiled so far are declared.
 class cBEEconInterface : public cBEInterface {
 public:
+    int func_00150E50(int level); // see docs/unnamed_symbols.md
     virtual void submit();
     virtual void discard();
     cBEEconInterface() : cBEInterface(kNoInit) {}

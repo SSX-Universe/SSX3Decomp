@@ -77,7 +77,7 @@ INCLUDE_ASM("be/beintecon", func_00150B88);
 
 INCLUDE_ASM("be/beintecon", func_00150C20);
 
-INCLUDE_ASM("be/beintecon", func_00150E50);
+INCLUDE_ASM("be/beintecon", func_00150E50__16cBEEconInterfacei);
 
 INCLUDE_ASM("be/beintecon", func_00150E68);
 

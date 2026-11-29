@@ -284,3 +284,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x002A4238` `cSSXAudio::func_002A4238(int location)` (sound/ssxSpeech): true when the location is 11, 12 or 13; the first test of func_002A41D8.
 - sound/ssxSpeech: `0x002A3DE0` `func_002A3DE0__9cSSXAudioP6cRideri` (cRider*, int): a cSSXAudio member that func_0029B7E0 calls with 8 for a local human rider; it skips replays and riders that fail func_0029F160.
 - `0x004A46B8`-`0x004A46D8` (gp+0x15C8..0x15E8): the shell renderer settings edited by cShellRendererMenu (enable, model and shell texture ids, near and far planes, distance scale, depth scale and brightness, max shells).
+- be/beintecon: `0x00150E50` `func_00150E50__16cBEEconInterfacei` (int level): the price of an attribute level, which cFEStateBuyAttrib::updateCostPerLevel shows (called with the level minus one).
