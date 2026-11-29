@@ -195,8 +195,23 @@ cDeadNode::cDeadNode(tInstanceRecord* instance) : cInstanceNode(8, ATYPE_DEAD, i
 INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP15tInstanceRecordP17tMakeDeadFadeDataP13cInstanceNode);
 
 INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cDeadFadeNode::cDeadFadeNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+{
+    Data.InstId.m_ID = 0xFFFFFFFF;
+    AnimMats = 0;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", _$_13cDeadFadeNode);
+#ifdef SKIP_ASM
+cDeadFadeNode::~cDeadFadeNode()
+{
+    if (AnimMats) {
+        delete[] AnimMats;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", update__13cDeadFadeNode);
 #ifdef SKIP_ASM
@@ -261,10 +276,28 @@ void cDeadFadeNode::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/instancenode", __9cHideNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+cHideNode::cHideNode(tInstanceRecord* instance) : cInstanceNode(1, ATYPE_HIDE, instance)
+{
+    Instance->m_iFlags &= ~0x60u;
+    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", __9cHideNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cHideNode::cHideNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+{
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", writeToReplayFrame__9cHideNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cHideNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", __12cRestoreNodeP15tInstanceRecord);
 #ifdef SKIP_ASM

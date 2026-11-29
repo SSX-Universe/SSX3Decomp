@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,653 | 37.42% |
+| Matching | 5,673 | 37.55% |
 | Partial | 66 | 0.44% |
-| Not started | 9,388 | 62.14% |
+| Not started | 9,368 | 62.01% |
 | **Total** | **15,107** | |
 
-Code matched: 654,232 of 3,330,556 bytes (19.64%).
+Code matched: 655,616 of 3,330,556 bytes (19.68%).
 
 ## Per-file summary
 
@@ -59,15 +59,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/sharedloginman` | 39 | 0 | 6 | 45 |
 | `world/worldcache` | 34 | 2 | 4 | 40 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
+| `fe/festatenetconfig` | 35 | 0 | 109 | 144 |
 | `ai/rideranim` | 33 | 1 | 0 | 34 |
 | `sound/ssxSpeech` | 34 | 0 | 68 | 102 |
-| `fe/festatenetconfig` | 33 | 0 | 111 | 144 |
 | `render/particle` | 32 | 1 | 13 | 46 |
 | `sound/icepick/worldtriggermanager` | 33 | 0 | 7 | 40 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
 | `network/gamecomm` | 31 | 0 | 6 | 37 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
+| `object/instancenode` | 29 | 1 | 7 | 37 |
 | `fe/ovstatemap` | 29 | 0 | 30 | 59 |
 | `path/pathsys` | 29 | 0 | 13 | 42 |
 | `fe/ovstatepause` | 28 | 0 | 6 | 34 |
@@ -79,7 +80,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/dlmall` | 26 | 0 | 5 | 31 |
 | `fe/festatebigradio` | 23 | 3 | 8 | 34 |
 | `main/game` | 26 | 0 | 11 | 37 |
-| `object/instancenode` | 24 | 1 | 12 | 37 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/splinemodifier` | 22 | 3 | 4 | 29 |
 | `camera/trigger/cameratriggervolumes` | 23 | 1 | 28 | 52 |
@@ -107,6 +107,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ui/uistatestack` | 15 | 2 | 5 | 22 |
 | `camera/race/racecontroller` | 16 | 0 | 1 | 17 |
+| `fe/festatenetaccount` | 15 | 1 | 132 | 148 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `fe/ovstates` | 15 | 1 | 21 | 37 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
@@ -121,7 +122,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/spincontrol` | 12 | 2 | 5 | 19 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
-| `fe/festatenetaccount` | 13 | 1 | 134 | 148 |
 | `movie/movieplayer` | 14 | 0 | 5 | 19 |
 | `replay/playbackman` | 14 | 0 | 6 | 20 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
@@ -168,6 +168,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/gameanimmap` | 8 | 0 | 14 | 22 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
+| `input/padcache` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
@@ -180,7 +181,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/wipeoutmotion` | 7 | 0 | 9 | 16 |
 | `be/bedbprofile` | 7 | 0 | 8 | 15 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
-| `input/padcache` | 7 | 0 | 1 | 8 |
+| `camera/script/scriptalgorithms` | 7 | 0 | 4 | 11 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
 | `object/meshanimnode` | 6 | 1 | 2 | 9 |
@@ -241,7 +242,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/resetcontrol` | 3 | 0 | 2 | 5 |
 | `ai/motion/handplantmotion` | 2 | 1 | 5 | 8 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
-| `camera/script/scriptalgorithms` | 3 | 0 | 8 | 11 |
 | `movie/ps2/ps2videodriver` | 3 | 0 | 22 | 25 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
@@ -267,6 +267,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharequip` | 2 | 0 | 45 | 47 |
 | `fe/festatecharsetup` | 2 | 0 | 41 | 43 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
+| `fe/festatenetcreate` | 2 | 0 | 133 | 135 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `intersect/bxtree` | 1 | 1 | 2 | 4 |
 | `intersect/intersect` | 2 | 0 | 9 | 11 |
@@ -851,6 +852,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE0E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE550` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE868` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DE870` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DE908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE910` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE940` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE948` | 1 | 0 | 0 | 1 |
@@ -869,6 +872,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E0BA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E0C88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0E88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0EC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1078` | 1 | 0 | 0 | 1 |
@@ -1283,6 +1287,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `render/playerlights` | 1 | 0 | 0 | 1 |
+| `render/ps2graphicsman` | 1 | 0 | 147 | 148 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
 | `sound/ssxmusic` | 1 | 0 | 39 | 40 |
@@ -9987,7 +9992,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DE870`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUnknownFEStateNet::func_001DE870` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE878`
 
@@ -10011,7 +10020,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DE908`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUnknownFEStateNet46B6F8::func_001DE870` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE910`
 
@@ -10803,7 +10816,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E0C88`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateAuthDNASError::func_001DE870` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E0C90`
 
@@ -18417,10 +18434,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00326D60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00327800`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -25529,13 +25542,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptalgorithms`
 
-3 matching, 0 partial, 8 not started (11 total)
+7 matching, 0 partial, 4 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptPointAlgorithm::cScriptPointAlgorithm(void)` | Matching | 100.00% | 96 |
+| `cScriptPointAlgorithm::snap(int)` | Matching | 100.00% | 40 |
 | `cScriptTargetAlgorithm::cScriptTargetAlgorithm(void)` | Matching | 100.00% | 96 |
+| `cScriptTargetAlgorithm::snap(int)` | Matching | 100.00% | 40 |
 | `cScriptRelativeAlgorithm::cScriptRelativeAlgorithm(void)` | Matching | 100.00% | 96 |
+| `cScriptPointAlgorithm::snapCurrent` | Matching | 91.67% | 48 |
+| `cScriptTargetAlgorithm::snapCurrent` | Matching | 91.67% | 48 |
 
 ### `camera/script/scriptcontroller`
 
@@ -26136,7 +26153,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-13 matching, 1 partial, 134 not started (148 total)
+15 matching, 1 partial, 132 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26146,6 +26163,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001A94D8()` | Matching | 100.00% | 8 |
 | `cUnknownFEStateNet::func_001A94E0(cUIState *, unsigned int)` | Matching | 100.00% | 152 |
 | `cUnknownFEStateNet::func_001A9638(cUIState *, unsigned int)` | Matching | 100.00% | 48 |
+| `cUnknownFEStateNet::updateSkip` | Matching | 99.74% | 232 |
 | `cUnknownFEStateNet::func_001A9268(cUIState *, unsigned int)` | Matching | 99.64% | 112 |
 | `cUnknownFEStateNet::func_001A9578(cUIState *, unsigned int)` | Matching | 99.44% | 192 |
 | `cUnknownFEStateNet::onPopupEvent(cUIState *, unsigned int)` | Matching | 97.96% | 216 |
@@ -26153,11 +26171,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownFEStateNet::func_001A93D0(cUIState *, unsigned int)` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet46B6F8::onCreateScreen` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet::onGainFocus(cUIState *)` | Matching | 95.45% | 88 |
+| `cUnknownFEStateNet46B6F8::cUnknownFEStateNet46B6F8(cUIEngine *, cUIState *)` | Matching | 92.86% | 56 |
 | `cUnknownFEStateNet::createPopup` | Partial | 88.75% | 112 |
 
 ### `fe/festatenetconfig`
 
-33 matching, 0 partial, 111 not started (144 total)
+35 matching, 0 partial, 109 not started (144 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26171,6 +26190,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateAuthDNASError::~cFEStateAuthDNASError(void)` | Matching | 100.00% | 40 |
 | `cFEStateAuthDNASError::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 104 |
 | `cUnknownFEStateNet4687D0::func_001B7778` | Matching | 100.00% | 48 |
+| `cFEStateChallengeReceivedPopup::updateSkip` | Matching | 99.77% | 120 |
+| `cFEStateChatRoom::updateSkip` | Matching | 99.72% | 128 |
 | `cFEStateAuthDNAS::onWidgetCreate(cUIThing *)` | Matching | 97.58% | 248 |
 | `cFEStateAuthDNASError::cFEStateAuthDNASError(cUIEngine *, cUIState *, int, int, int)` | Matching | 96.43% | 112 |
 | `cFEStateChatRoom::func_001B3760(cUIState *, unsigned int)` | Matching | 96.33% | 120 |
@@ -26197,7 +26218,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetcreate`
 
-0 matching, 0 partial, 135 not started (135 total)
+2 matching, 0 partial, 133 not started (135 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateOnlineMainMenu::cFEStateOnlineMainMenu(cUIEngine *)` | Matching | 100.00% | 64 |
+| `cFEStateLobbyMenu::updateSkip` | Matching | 96.14% | 112 |
 
 ### `fe/festatenetmainmenu`
 
@@ -26650,7 +26676,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/padcache`
 
-7 matching, 0 partial, 1 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26659,12 +26685,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPadCache::cacheInput` | Matching | 98.15% | 216 |
 | `cPadCache::purge` | Matching | 96.67% | 120 |
 | `cPadCache::clearAllVibrations` | Matching | 96.15% | 104 |
+| `cPadCache::init` | Matching | 93.75% | 64 |
 | `cPadCache::numButtons(int) const` | Matching | 90.00% | 40 |
 | `cPadCache::buttonValues(int) const` | Matching | 90.00% | 40 |
 
 ### `input/ps2pad`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `inseq/inseq`
 
@@ -27689,7 +27716,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/instancenode`
 
-24 matching, 1 partial, 12 not started (37 total)
+29 matching, 1 partial, 7 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27704,13 +27731,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInstanceMan::cInstanceMan(int, int)` | Matching | 98.17% | 240 |
 | `cInstanceNode::expire(bool)` | Matching | 97.22% | 144 |
 | `cInstanceMan::allocInstance(tResourceID)` | Matching | 97.22% | 144 |
+| `cHideNode::cHideNode(tInstanceRecord *)` | Matching | 96.67% | 120 |
 | `cInstanceNode::loseFocus` | Matching | 96.43% | 112 |
 | `cDeadNode::cDeadNode(tInstanceRecord *)` | Matching | 96.33% | 120 |
 | `cRestoreNode::cRestoreNode(tInstanceRecord *)` | Matching | 96.33% | 120 |
 | `cInstanceNode::cInstanceNode(int, cBxReplayFrame *)` | Matching | 95.83% | 96 |
 | `cInstanceMan::allocInstance` | Matching | 95.83% | 96 |
 | `cInstanceNode::makeThisDead` | Matching | 95.77% | 104 |
+| `cDeadFadeNode::~cDeadFadeNode(void)` | Matching | 95.45% | 88 |
 | `cInstanceMan::copyInstance(tInstanceRecord *, tInstanceRecord *)` | Matching | 95.00% | 80 |
+| `cDeadFadeNode::cDeadFadeNode(int, cBxReplayFrame *)` | Matching | 94.44% | 72 |
+| `cHideNode::cHideNode(int, cBxReplayFrame *)` | Matching | 92.86% | 56 |
 | `cDeadFadeNode::render` | Partial | 92.48% | 440 |
 | `cInstanceNode::runCollideScript(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 90.00% | 40 |
 | `cDeadFadeNode::loseFocus` | Matching | 90.00% | 40 |
@@ -27718,6 +27749,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInstanceNode::runExpireScript` | Matching | 87.50% | 32 |
 | `cInstanceNode::runOnLoseFocusScript` | Matching | 87.50% | 32 |
 | `cDeadFadeNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 87.50% | 32 |
+| `cHideNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 87.50% | 32 |
 
 ### `object/keyframeanim`
 
@@ -28392,7 +28424,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-0 matching, 0 partial, 148 not started (148 total)
+1 matching, 0 partial, 147 not started (148 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
 
 ### `render/ps2lightman`
 

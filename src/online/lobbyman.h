@@ -16,6 +16,9 @@ public:
     bool func_00261460(); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
     void func_002613C8(); // unnamed
     void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
+    // Sets the buddy presence (unnamed): two numbers and up to three strings go into a tag field sent to the
+    // buddy server when connected. The online screens pass (1, 0) or (0, 1), the chat room (1, 3, room name).
+    void func_00262768(int state, int detail, const char* text0, const char* text1, const char* text2);
     void onBuddySend(BuddyApiMsgT* msg);
     void onconnect(BuddyApiMsgT* msg);
     void onrosterupdate(BuddyApiMsgT* msg);

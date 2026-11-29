@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("input/ps2pad", func_00326D60__FPP10cPadDevicei);
+
 INCLUDE_ASM("input/ps2pad", func_00326DF0);
 
 INCLUDE_ASM("input/ps2pad", func_00326E50);

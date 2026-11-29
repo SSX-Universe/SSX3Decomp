@@ -167,6 +167,34 @@ void cUnknownFEStateNet::onGainFocus(cUIState* state)
 INCLUDE_ASM("fe/festatenetaccount", func_001A8828);
 
 INCLUDE_ASM("fe/festatenetaccount", updateSkip__18cUnknownFEStateNet);
+#ifdef SKIP_ASM
+void cUnknownFEStateNet::updateSkip()
+{
+    if (func_001DE870()) {
+        if (!D_004A3328) {
+            BuddyMan::func_00260F80();
+        }
+        if (!D_004A3328->func_00261460()) {
+            D_004A3328->func_002613C8();
+        }
+        if (!D_004A3328) {
+            D_004A3028->func_0025B800();
+        }
+        D_004A3328->func_00262768(1, 0, 0, 0, 0);
+    } else {
+        if (!D_004A3328) {
+            BuddyMan::func_00260F80();
+        }
+        if (!D_004A3328->func_00261460()) {
+            D_004A3328->func_002613C8();
+        }
+        if (!D_004A3328) {
+            D_004A3028->func_0025B800();
+        }
+        D_004A3328->func_00262768(0, 1, 0, 0, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__18cUnknownFEStateNetP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -406,6 +434,12 @@ INCLUDE_ASM("fe/festatenetaccount", func_001ABE58);
 INCLUDE_ASM("fe/festatenetaccount", func_001ABED8);
 
 INCLUDE_ASM("fe/festatenetaccount", __24cUnknownFEStateNet46B6F8P9cUIEngineP8cUIState);
+#ifdef SKIP_ASM
+cUnknownFEStateNet46B6F8::cUnknownFEStateNet46B6F8(cUIEngine* engine, cUIState* parentState)
+    : cUnknownFEStateNet(engine, parentState)
+{
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__24cUnknownFEStateNet46B6F8);
 #ifdef SKIP_ASM

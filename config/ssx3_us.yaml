@@ -3658,8 +3658,7 @@ segments:
       - [0x222428, cpp, input/inputparse]
       - [0x227a28, cpp, input/padcache]
       - [0x227cf0, cpp, _Unknown/cPadDevice_clearAllVibrations]  # needs to be sorted
-      - [0x227d60, cpp, _Unknown/func_00326D60]  # needs to be sorted
-      - [0x227df0, cpp, input/ps2pad]
+      - [0x227d60, cpp, input/ps2pad]
       - [0x228800, cpp, _Unknown/func_00327800]  # needs to be sorted
       - [0x228808, cpp, _Unknown/func_00327808]  # needs to be sorted
       - [0x228810, cpp, _Unknown/cAIFwdDiffCache_ctor]  # needs to be sorted

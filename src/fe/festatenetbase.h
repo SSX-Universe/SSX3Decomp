@@ -26,13 +26,14 @@ public:
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int handleEvent(int event, void* data);
-    // The base's own slots after cUIState's (0xCC-0x104). purgeRewards and updateSkip come from the derived screens'
-    // sibling vtables (reward galleries); treat those names as unconfirmed.
+    // The base's own slots after cUIState's (0xCC-0x104). updateSkip comes from the derived screens' sibling
+    // vtables (reward galleries); treat that name as unconfirmed.
     virtual void func_001DE868(cUIState* popup); // onWidgetEvent passes its help popup
     virtual void func_001A89B0();
     virtual void func_001AAB68(); // screen set-up (named getTextureElement from reward-gallery vtables before; the body disagrees)
     virtual void func_001AA9B0(); // screen set-up (likewise named allocRewards before)
-    virtual void purgeRewards();
+    // True here, false on the Blank screen and the DNAS error screen; updateSkip picks the buddy presence from it.
+    virtual bool func_001DE870();
     virtual void func_001DE8A8();
     virtual int func_001A8E40(int event, void* data); // the events common to the online screens (0xDC-0x116)
     virtual void updateSkip();
@@ -65,7 +66,7 @@ public:
 void func_001A94D8();
 
 // An online screen between cUnknownFEStateNet and cUnknownFEStateNet4687D0 (retail vtable 0x0046B6F8, constructor
-// 0x001ABF70; no source name). It shows the "Blank" screen and overrides purgeRewards and updateSkip.
+// 0x001ABF70; no source name). It shows the "Blank" screen and overrides func_001DE870 and updateSkip.
 class cUnknownFEStateNet46B6F8 : public cUnknownFEStateNet {
 protected:
     cUnknownFEStateNet46B6F8() {} // for the derived classes whose constructors aren't declared yet
@@ -74,7 +75,7 @@ public:
     cUnknownFEStateNet46B6F8(cUIEngine* engine, cUIState* parentState);
     virtual ~cUnknownFEStateNet46B6F8();
     virtual void onCreateScreen();
-    virtual void purgeRewards();
+    virtual bool func_001DE870();
     virtual void updateSkip();
 };
 

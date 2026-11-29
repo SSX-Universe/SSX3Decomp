@@ -22,6 +22,7 @@ public:
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
+    virtual void updateSkip();
     // Slot 33, new in this class.
     virtual void func_001B0628(cUIState* state, unsigned int event);
     // Unnamed (see docs/unnamed_symbols.md).
@@ -57,6 +58,7 @@ public:
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
+    virtual void updateSkip();
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B2378(int arg);
     void func_001B35B0(cUIState* state, unsigned int event);
@@ -77,6 +79,7 @@ class cFEStateAuthDNASError : public cUnknownFEStateNet {
 public:
     cFEStateAuthDNASError(cUIEngine* engine, cUIState* parentState, int arg0, int arg1, int arg2);
     virtual ~cFEStateAuthDNASError();
+    virtual bool func_001DE870();
     virtual void updateSkip();
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);

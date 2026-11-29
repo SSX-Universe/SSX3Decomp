@@ -14,8 +14,20 @@ cScriptPointAlgorithm::cScriptPointAlgorithm()
 #endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", snap__21cScriptPointAlgorithmi);
+#ifdef SKIP_ASM
+void cScriptPointAlgorithm::snap(int viewIndex)
+{
+    update();
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", snapCurrent__21cScriptPointAlgorithm);
+#ifdef SKIP_ASM
+void cScriptPointAlgorithm::snapCurrent()
+{
+    snap(0);
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", update__21cScriptPointAlgorithm);
 
@@ -34,8 +46,20 @@ cScriptTargetAlgorithm::cScriptTargetAlgorithm()
 #endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", snap__22cScriptTargetAlgorithmi);
+#ifdef SKIP_ASM
+void cScriptTargetAlgorithm::snap(int viewIndex)
+{
+    update();
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", snapCurrent__22cScriptTargetAlgorithm);
+#ifdef SKIP_ASM
+void cScriptTargetAlgorithm::snapCurrent()
+{
+    snap(0);
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", update__22cScriptTargetAlgorithm);
 

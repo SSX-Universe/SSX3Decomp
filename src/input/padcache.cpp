@@ -2,6 +2,14 @@
 #include "input/padcache.h"
 
 INCLUDE_ASM("input/padcache", init__9cPadCache);
+#ifdef SKIP_ASM
+void cPadCache::init()
+{
+    NumPadDevices = func_00326D60(PadDevices, 4);
+    CacheReadPos = 29;
+    CacheWritePos = 0;
+}
+#endif
 
 INCLUDE_ASM("input/padcache", purge__9cPadCache);
 #ifdef SKIP_ASM

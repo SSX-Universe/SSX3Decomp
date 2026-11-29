@@ -1,4 +1,6 @@
 #include "common.h"
+#include "fe/festatenetcreate.h"
+#include "online/lobbyman.h"
 
 INCLUDE_RODATA("fe/festatenetcreate", D_004644A8);
 
@@ -304,7 +306,22 @@ INCLUDE_ASM("fe/festatenetcreate", __17cFEStateLobbyMenuP9cUIEngine);
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BCC30);
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BCCA8);
+INCLUDE_ASM("fe/festatenetcreate", updateSkip__17cFEStateLobbyMenu);
+#ifdef SKIP_ASM
+void cFEStateLobbyMenu::updateSkip()
+{
+    if (!D_004A3328) {
+        BuddyMan::func_00260F80();
+    }
+    if (!D_004A3328->func_00261460()) {
+        D_004A3328->func_002613C8();
+    }
+    if (!D_004A3328) {
+        D_004A3028->func_0025B800();
+    }
+    D_004A3328->func_00262768(1, 2, 0, 0, 0);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BCD18);
 
@@ -459,6 +476,12 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BF758);
 INCLUDE_ASM("fe/festatenetcreate", func_001BFAE0);
 
 INCLUDE_ASM("fe/festatenetcreate", __22cFEStateOnlineMainMenuP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateOnlineMainMenu::cFEStateOnlineMainMenu(cUIEngine* engine) : cUnknownFEStateNet(engine, 0)
+{
+    mHashName = 0x3B;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BFBF8);
 

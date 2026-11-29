@@ -15,6 +15,7 @@ public:
 class cFEStateLobbyMenu : public cUnknownFEStateNet {
 public:
     cFEStateLobbyMenu(cUIEngine* engine);
+    virtual void updateSkip();
 
     /* 0x6D0 */ char Unknown6D0[0x4B4];
 };

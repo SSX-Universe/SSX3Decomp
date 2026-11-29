@@ -1,5 +1,6 @@
 #include "common.h"
 #include "fe/festatenetconfig.h"
+#include "online/lobbyman.h"
 #include "online/sharedloginman.h"
 #include "be/be.h"
 #include "bx/appman.h"
@@ -73,7 +74,22 @@ cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine* engine
 
 INCLUDE_ASM("fe/festatenetconfig", func_001AFE68);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B00B8);
+INCLUDE_ASM("fe/festatenetconfig", updateSkip__30cFEStateChallengeReceivedPopup);
+#ifdef SKIP_ASM
+void cFEStateChallengeReceivedPopup::updateSkip()
+{
+    if (!D_004A3328) {
+        BuddyMan::func_00260F80();
+    }
+    if (!D_004A3328->func_00261460()) {
+        D_004A3328->func_002613C8();
+    }
+    if (!D_004A3328) {
+        D_004A3028->func_0025B800();
+    }
+    D_004A3328->func_00262768(1, 8, mName, 0, 0);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onUpdate__30cFEStateChallengeReceivedPopup);
 #ifdef SKIP_ASM
@@ -243,6 +259,22 @@ cFEStateChatRoom::~cFEStateChatRoom()
 INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__16cFEStateChatRoom);
 
 INCLUDE_ASM("fe/festatenetconfig", updateSkip__16cFEStateChatRoom);
+#ifdef SKIP_ASM
+void cFEStateChatRoom::updateSkip()
+{
+    if (!D_004A3328) {
+        BuddyMan::func_00260F80();
+    }
+    if (!D_004A3328->func_00261460()) {
+        D_004A3328->func_002613C8();
+    }
+    if (!D_004A3328) {
+        D_004A3028->func_0025B800();
+    }
+    BuddyMan* buddy = D_004A3328;
+    buddy->func_00262768(1, 3, D_004A3028->func_0025DA90(), 0, 0);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onUpdate__16cFEStateChatRoom);
 #ifdef SKIP_ASM

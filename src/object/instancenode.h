@@ -189,6 +189,14 @@ public:
     cDeadNode(tInstanceRecord* instance);
 };
 
+// Hides an instance (type ATYPE_HIDE). Size 0x1C.
+class cHideNode : public cInstanceNode {
+public:
+    cHideNode(tInstanceRecord* instance);
+    cHideNode(const int id, cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+};
+
 // Restores an instance that was hidden (PSP name). Size 0x1C.
 class cRestoreNode : public cInstanceNode {
 public:
@@ -207,6 +215,7 @@ class cDeadFadeNode : public cInstanceNode {
 public:
     cDeadFadeNode(const int id, tInstanceRecord* instance, struct tMakeDeadFadeData* data, cInstanceNode* oldNode);
     cDeadFadeNode(const int id, cBxReplayFrame* data);
+    virtual ~cDeadFadeNode();
     virtual void signal(int signal, float value);
 
     virtual void loseFocus();

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/ps2graphicsman.h"
 
 INCLUDE_ASM("render/ps2graphicsman", func_00376468);
 
@@ -187,6 +188,15 @@ INCLUDE_ASM("render/ps2graphicsman", func_00383808);
 INCLUDE_ASM("render/ps2graphicsman", func_00383A10);
 
 INCLUDE_ASM("render/ps2graphicsman", __12cLineBuilderRPUl);
+#ifdef SKIP_ASM
+cLineBuilder::cLineBuilder(unsigned long*& packet)
+{
+    mppPacket = &packet;
+    mpUncached = (unsigned long*)((unsigned int)packet | 0x30000000);
+    Unknown08 = 0;
+    Unknown0C = 0;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00384DC0);
 
