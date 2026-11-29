@@ -85,6 +85,12 @@ INCLUDE_ASM("camera/script/scriptcontroller", _$_22cEditorCameraAlgorithm);
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167F70);
 
 INCLUDE_ASM("camera/script/scriptcontroller", getTargetPos__15cChaseAlgorithm);
+#ifdef SKIP_ASM
+t4Vector cChaseAlgorithm::getTargetPos()
+{
+    return CamTargetPos;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167FB0);
 
