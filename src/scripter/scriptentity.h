@@ -111,6 +111,8 @@ public:
     // Returns the size of the entity's block.
     unsigned int Init(const char* pData, cScriptPlayerMain* owner);
     cInSeqCommEntity* SetEntityComm(cInSeqCommEntity* comm);
+    // Replaces the user data and returns the previous one.
+    void* SetUserData(void* userData);
     int GetCurrVariation();
     int GetNumVariations();
     int GetScriptLength();
