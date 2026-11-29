@@ -18,7 +18,7 @@ cMonitorInstance::~cMonitorInstance()
 }
 #endif
 
-INCLUDE_ASM("sound/monitor", func_002AD888);
+INCLUDE_ASM("sound/monitor", func_002AD888__16cMonitorInstanceiPM11cControllerFP11cControllerR11cControllerP16cMonitorInstance_iPviiii);
 
 INCLUDE_ASM("sound/monitor", func_002AD930);
 

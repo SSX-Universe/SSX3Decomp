@@ -9,6 +9,9 @@ class cMonitorInstance {
 public:
     cMonitorInstance();
     ~cMonitorInstance();
+    // Sets the slot up to run the callback after delayMs.
+    void func_002AD888(int delayMs, int (cController::*callback)(cController&, cMonitorInstance*), void* ptr,
+                       int data1, int data2, int data3, int data4);
 
     /* 0x00 */ int mEnabled;
     /* 0x04 */ int mCountReset;
@@ -30,6 +33,8 @@ public:
     ~cMonitor();
     virtual void MONITOR_Update(); // the vtable's one new slot (0x483BA8)
     void MONITOR_BeginMonitoring();
+    // The index of the nth free callback slot, or -1.
+    int func_002ADC30(int nth);
     // Posts a callback to run after delayMs (a delayed sound).
     int MONITOR_Create(int delayMs, int (cController::*callback)(cController&, cMonitorInstance*), void* ptr,
                        int data1, int data2, int data3, int data4);
