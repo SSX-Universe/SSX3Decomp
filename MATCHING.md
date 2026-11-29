@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,804 | 31.80% |
+| Matching | 4,809 | 31.83% |
 | Partial | 54 | 0.36% |
-| Not started | 10,249 | 67.84% |
+| Not started | 10,244 | 67.81% |
 | **Total** | **15,107** | |
 
-Code matched: 578,720 of 3,330,556 bytes (17.38%).
+Code matched: 579,440 of 3,330,556 bytes (17.40%).
 
 ## Per-file summary
 
@@ -37,7 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 57 | 0 | 9 | 66 |
 | `fe/fepopup` | 53 | 0 | 29 | 82 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
-| `ai/computer` | 51 | 0 | 24 | 75 |
+| `ai/computer` | 52 | 0 | 23 | 75 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `replay/replay` | 47 | 2 | 6 | 55 |
 | `main/visualeffectsmenu` | 48 | 0 | 32 | 80 |
@@ -123,6 +123,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `visualfx/splashfx` | 11 | 1 | 7 | 19 |
+| `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/gamestate` | 11 | 0 | 10 | 21 |
 | `object/animnode` | 10 | 1 | 3 | 14 |
@@ -148,7 +149,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
 | `ai/control/gatecontrol` | 8 | 0 | 0 | 8 |
 | `be/be` | 8 | 0 | 2 | 10 |
-| `be/beintecon` | 8 | 0 | 8 | 16 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
@@ -779,6 +779,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001765F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00177E28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00179730` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3300` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A0` | 1 | 0 | 0 | 1 |
@@ -8762,7 +8763,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00186F40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00186F40()` | Matching | 94.90% | 80 |
 
 ### `_Unknown/func_00186F90`
 
@@ -24298,7 +24303,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-51 matching, 0 partial, 24 not started (75 total)
+52 matching, 0 partial, 23 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24332,6 +24337,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::chooseRandomUberGrab(float)` | Matching | 99.23% | 520 |
 | `cComputer::getNaturalAirCmd(tNaturalAirCmd &)` | Matching | 99.11% | 448 |
 | `cAI::RefreshGroupAI` | Matching | 99.05% | 424 |
+| `cRider::flagEventBoostPowerUp(float, int)` | Matching | 99.00% | 400 |
 | `cComputer::chooseRandomGrab(float)` | Matching | 98.75% | 320 |
 | `cComputer::getControlCmd(tControlCmd &)` | Matching | 98.68% | 304 |
 | `cComputer::setupPrewindState(bool, bool, bool, bool)` | Matching | 98.44% | 256 |
@@ -25014,7 +25020,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintecon`
 
-8 matching, 0 partial, 8 not started (16 total)
+11 matching, 0 partial, 5 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25022,8 +25028,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEEconInterface::getMoney(int) const` | Matching | 100.00% | 96 |
 | `cBEEconInterface::getTotalMoneyEarned(int, eBECharacters) const` | Matching | 100.00% | 56 |
 | `cBEEconInterface::getTotalMoneyEarned(int) const` | Matching | 100.00% | 96 |
+| `cBEEconInterface::func_00150A90(int, int, int)` | Matching | 100.00% | 80 |
+| `cBEEconInterface::func_00150AE0(int, int)` | Matching | 100.00% | 104 |
 | `cBEEconInterface::reduceMoney(int, eBECharacters, unsigned int)` | Matching | 100.00% | 64 |
 | `cBEEconInterface::getThis` | Matching | 94.35% | 80 |
+| `cBEEconInterface::func_00150A58(int, int, int)` | Matching | 92.86% | 56 |
 | `cBEEconInterface::getCollectableCash(eBEPeakID) const` | Matching | 92.86% | 56 |
 | `cBEEconInterface::getMissionCash(int) const` | Matching | 92.86% | 56 |
 
