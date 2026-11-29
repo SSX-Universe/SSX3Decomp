@@ -5168,6 +5168,7 @@ clear__5cList = 0x00397930; //type:func
 destroyList__5cList = 0x00397948; //type:func
 size__5cList = 0x003979C0; //type:func
 traverseFlat__5cListP13cListOperator = 0x003979F8; //type:func
+traverseRecurse__5cListP13cListOperator = 0x00397A68; //type:func
 UIAsciiToUnicode__FPUsPCc = 0x00397AD8; //type:func
 __9cUIEngine = 0x00397B08; //type:func
 _$_9cUIEngine = 0x00397B70; //type:func
