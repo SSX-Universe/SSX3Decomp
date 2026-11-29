@@ -72,6 +72,7 @@ class cGMRivalPointHandler : public cGameModeHandler {
 public:
     virtual ~cGMRivalPointHandler();
     virtual void init();
+    virtual void raceFinish(int aiIndex);
 };
 
 // The rival time event rules. Only the destructor is declared.
@@ -88,7 +89,9 @@ extern cGameModeMan* D_004A2C70;
 class cGMTimeHandler : public cGameModeHandler {
 public:
     virtual ~cGMTimeHandler();
+    virtual void init();
     virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
+    virtual void raceFinish(int aiIndex);
 
     /* 0x4 */ unsigned int uiTimeToBeat;       // PSP 0x2F4
     /* 0x8 */ unsigned short uiTrackProgress;  // checkpoints passed (PSP 0x2F8)
