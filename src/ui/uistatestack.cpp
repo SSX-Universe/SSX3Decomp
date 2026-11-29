@@ -232,9 +232,9 @@ void cUIStateStack::pushCheck(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", func_0039F600);
+INCLUDE_ASM("ui/uistatestack", func_0039F600__13cUIStateStack);
 
-INCLUDE_ASM("ui/uistatestack", func_0039F698);
+INCLUDE_ASM("ui/uistatestack", func_0039F698__13cUIStateStack);
 
 INCLUDE_ASM("ui/uistatestack", popToStateInclusive__13cUIStateStack);
 #ifdef SKIP_ASM
