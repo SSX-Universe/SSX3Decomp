@@ -251,7 +251,7 @@ void cMusicSys::func_002B3A70()
 
 INCLUDE_ASM("sound/musicsys", func_002B3A98__FPv);
 
-INCLUDE_ASM("sound/musicsys", func_002B3AC0);
+INCLUDE_ASM("sound/musicsys", func_002B3AC0__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", func_002B3B88__9cMusicSysi);
 #ifdef SKIP_ASM
@@ -277,9 +277,9 @@ int cMusicSys::func_002B3BC0(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B3C28__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", func_002B3C28__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::func_002B3C28()
+void cMusicSys::func_002B3C28(int unused)
 {
     if (Unknown418 && Unknown408) {
         Unknown408->func_002B2120();

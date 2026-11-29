@@ -83,7 +83,8 @@ public:
     void func_002B3A70();
     void func_002B3B88(int value);
     int func_002B3BC0(int value); // calls unknownSlot3 when the value changes
-    void func_002B3C28();
+    void func_002B3C28(int unused); // callers pass 0x7F
+    int func_002B3AC0();
     void func_002B3C60();
     void func_002B3C98(signed char value);
     void func_002B3CC0(int value);
@@ -119,6 +120,7 @@ public:
     virtual int unknownSlot1(int value);
     virtual void unknownSlot2();
     virtual void unknownSlot3(int value);
+    virtual void unknownSlot4(int value);
 
     /* 0x000 */ char Unknown000[0x4]; // the virtual base pointer (cBankManager)
     /* 0x004 */ tUnknownMusicSong* Songs[64];
