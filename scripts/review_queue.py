@@ -285,6 +285,14 @@ def merge_submission(sub):
                        cwd=ROOT, shell=True, capture_output=True, text=True, executable="/bin/bash")
     if r.returncode != 0:
         conflicted = sh("git diff --name-only --diff-filter=U", check=False).split()
+        # The generated reports are rebuilt after every batch: take main's copy.
+        generated = [f for f in conflicted if f in ("MATCHING.md", "docs/progress.svg")]
+        if generated:
+            sh("git checkout --ours -- " + " ".join(generated) + " && git add -- " + " ".join(generated), check=False)
+            conflicted = [f for f in conflicted if f not in generated]
+            if not conflicted:
+                sh(f"{ident} commit -q --no-verify -m '{msg} (generated reports: main kept)'")
+                return True
         if conflicted != [SYMS_PATH]:
             sh("git merge --abort", check=False)
             return False
