@@ -81,6 +81,8 @@ public:
     cFEStateVideoPlayer(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual ~cFEStateVideoPlayer();
     void setVideoSourceFiles(const char* videoFileName, const char* audioFileName);
+    virtual void onCreateScreen();
+    void func_001D25E8(); // unnamed; see docs/unnamed_symbols.md
     virtual void onDestroyScreen();
     virtual bool onLoseTransition();
     virtual void onRender2D();
