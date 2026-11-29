@@ -108,6 +108,7 @@ public:
     cUIEngine* getEngine();
     bool isFocused() const { return mAttr.mFocused; }
     bool isActive() const;
+    bool isHorizontal() const; // orientation 0
     bool isVisible() const { return mAttr.mVisible; }
     bool isStatic() const { return mAttr.mStatic; }
     bool isCached() const;
