@@ -26203,7 +26203,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAIVisualEffectsMainMenu::cAIVisualEffectsMainMenu(void)` | Matching | 96.18% | 136 |
+| `cAIVisualEffectsMainMenu::cAIVisualEffectsMainMenu(void)` | Matching | 96.47% | 136 |
 | `cAvalancheMenu::onGainFocus(cMenuSys *)` | Matching | 87.50% | 32 |
 | `cAvalancheMenu::onLoseFocus` | Matching | 87.50% | 32 |
 
@@ -28797,7 +28797,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2MemCard::cPS2MemCard(void)` | Matching | 92.14% | 56 |
+| `cPS2MemCard::cPS2MemCard(void)` | Matching | 92.86% | 56 |
 
 ### `util/bxps2memcard`
 

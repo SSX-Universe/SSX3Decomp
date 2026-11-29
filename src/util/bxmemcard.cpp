@@ -5,11 +5,11 @@ INCLUDE_ASM("util/bxmemcard", __11cPS2MemCard);
 #ifdef SKIP_ASM
 cPS2MemCard::cPS2MemCard()
 {
-    func_002C4050();
+    Init();
 }
 #endif
 
-INCLUDE_ASM("util/bxmemcard", func_002C3FE0);
+INCLUDE_ASM("util/bxmemcard", _$_11cPS2MemCard);
 
-INCLUDE_ASM("util/bxmemcard", func_002C4050__11cPS2MemCard);
+INCLUDE_ASM("util/bxmemcard", Init__11cPS2MemCard);
 

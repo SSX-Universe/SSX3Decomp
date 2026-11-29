@@ -12,7 +12,7 @@ public:
     virtual bool IsInvalid(int device);
     virtual bool IsInvalid();
     void func_002C53E0(int device, unsigned short* text); // the status line for a device
-    void func_002C4050(); // unnamed; the ctor calls it (see docs/unnamed_symbols.md)
+    virtual void Init(); // slot 2; the constructor calls it
 
     /* 0x04 */ char Unknown04[0x8];
     /* 0x0C */ int Device; // the current device

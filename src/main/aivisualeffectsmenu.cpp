@@ -15,9 +15,9 @@ cAIVisualEffectsMainMenu::cAIVisualEffectsMainMenu()
 }
 #endif
 
-INCLUDE_ASM("main/aivisualeffectsmenu", func_00250A60);
+INCLUDE_ASM("main/aivisualeffectsmenu", onGainFocus__24cAIVisualEffectsMainMenuP8cMenuSys);
 
-INCLUDE_ASM("main/aivisualeffectsmenu", func_00250A80);
+INCLUDE_ASM("main/aivisualeffectsmenu", onLoseFocus__24cAIVisualEffectsMainMenu);
 
 INCLUDE_ASM("main/aivisualeffectsmenu", func_00250AA0);
 

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/cUIState_getUserNum", getUserNum__C8cUIState);
+INCLUDE_ASM("_Unknown/cUIState_getUserNum", func_001587F8);

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002D38F0", func_002D38F0);
+INCLUDE_ASM("_Unknown/func_002D38F0", IsFormatted__11cPS2MemCard);
