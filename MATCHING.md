@@ -27432,12 +27432,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMultiSplineModifier::postUpdate` | Matching | 100.00% | 48 |
 | `cSplineModifier::setSpeed(float)` | Matching | 99.75% | 16 |
 | `cMultiSplineModifier::setSpeed(float)` | Matching | 99.75% | 16 |
+| `cSplineModifier::updateIntersectInfo(tIntersectInfo &)` | Partial | 99.08% | 448 |
 | `cMultiSplineModifier::restoreOverlapSystem` | Matching | 99.02% | 408 |
 | `cSplineModifier::update` | Matching | 98.99% | 408 |
 | `cMultiSplineModifier::cMultiSplineModifier(tAddMultiSplineData const &, tInstanceRecord *)` | Matching | 98.99% | 400 |
 | `cMultiSplineModifier::render` | Matching | 98.99% | 400 |
 | `cMultiSplineModifier::cMultiSplineModifier(cBxReplayFrame *)` | Matching | 98.72% | 312 |
-| `cSplineModifier::updateIntersectInfo(tIntersectInfo &)` | Partial | 98.59% | 448 |
 | `cMultiSplineModifier::setupNodes` | Matching | 98.39% | 248 |
 | `cMultiSplineModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 98.00% | 200 |
 | `cMultiSplineModifier::setupOverlapSystem` | Partial | 97.96% | 392 |
