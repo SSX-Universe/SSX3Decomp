@@ -27,6 +27,36 @@ public:
     virtual bool isDown() const;
     virtual bool isLeft() const;
     virtual bool isRight() const;
+    // Slots 21-46 in PSP declaration order; getPadNum isn't virtual (cUIState::onUpdate calls setPadNum at
+    // +0x160 and isActive at +0x168, and cUIEngine::update calls update at +0x170). Parameters and results of the
+    // slots no decompiled code calls are guesses from the PSP names.
+    virtual bool isUpHeld() const;
+    virtual bool isDownHeld() const;
+    virtual bool isLeftHeld() const;
+    virtual bool isRightHeld() const;
+    virtual bool isRShift1() const;
+    virtual bool isRShift2() const;
+    virtual bool isLShift1() const;
+    virtual bool isLShift2() const;
+    virtual bool isRShift1Held() const;
+    virtual bool isRShift2Held() const;
+    virtual bool isLShift1Held() const;
+    virtual bool isLShift2Held() const;
+    virtual bool isCamZoom() const;
+    virtual bool isCamPan() const;
+    virtual bool isCamRotate() const;
+    virtual float getCamZoom() const;
+    virtual float getCamPan() const;
+    virtual float getCamRotate() const;
+    virtual void setKey(int key);
+    virtual bool keyPressed();
+    virtual bool getKeyReady();
+    virtual int getVKey();
+    virtual int getAsciiKey();
+    unsigned char getPadNum() const { return mPadNum; }
+    virtual void setPadNum(unsigned char padNum);
+    virtual bool isActive();
+    virtual void update();
 
     /* 0x0 */ int mKey;
     /* 0x4 */ unsigned char mPadNum;
