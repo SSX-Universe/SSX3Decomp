@@ -9,6 +9,8 @@
 // Debug-menu settings of the screen splashes. Only the settings used by decompiled code are declared.
 class cSplashToggles {
 public:
+    static int m_Enable;
+    static int m_Render;
     static int& NumDrops() { return m_NumDrops; }
     static int& NumIceCrystals() { return m_NumIceCrystals; }
     static float& CrystalGroupSpacingX() { return m_CrystalGroupSpacingX; }
@@ -80,6 +82,7 @@ struct tDrop {
 struct tCrystal {
     tCrystal();
     void init(t2Vector position, int index);
+    void render(t2Vector& offset);
 
     /* 0x00 */ int mNumSpawned;
     /* 0x04 */ bool mActive;

@@ -5,6 +5,7 @@
 #include "render/graphicsman.h"
 #include "eamath.h"
 #include "bx/bxutil.h"
+#include "visualfx/renderstateman.h"
 
 INCLUDE_ASM("visualfx/splashfx", __5tDrop);
 #ifdef SKIP_ASM
@@ -167,6 +168,42 @@ void cSplashManager::reset()
 INCLUDE_ASM("visualfx/splashfx", update__14cSplashManager);
 
 INCLUDE_ASM("visualfx/splashfx", render__14cSplashManager);
+#ifdef SKIP_ASM
+// Draws the view's drops and ice crystals over the screen, offset by the viewport's corner.
+void cSplashManager::render()
+{
+    if (cSplashToggles::m_Enable && cSplashToggles::m_Render
+        && mViewIndex == SSXApp->getGame()->getCurrentRenderViewNum()) {
+        if (cRenderStateMan::isIndoor()) {
+            reset();
+        } else {
+            cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+            int i;
+            graphics->PushViewport();
+            tRect window = graphics->GetViewportWindow();
+            t2Vector offset(window.X, window.Y);
+            graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, true, false);
+            graphics->PushView();
+            graphics->SetView(t4Matrix::Identity);
+            graphics->PushDrawState();
+            graphics->SetDefaultDrawState();
+            graphics->SetDrawLayer(8);
+            graphics->SetPixelTest(2, 0, 0);
+            graphics->SetAlphaSort(0, 0);
+            graphics->SetDepthMask(1);
+            for (i = 0; i < mNumActiveDrops; i++) {
+                mDropList[i].render(offset);
+            }
+            for (i = 0; i < mNumActiveCrystals; i++) {
+                mCrystalList[i].render(offset);
+            }
+            graphics->PopDrawState();
+            graphics->PopView();
+            graphics->PopViewport();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", func_002F4118);
 
