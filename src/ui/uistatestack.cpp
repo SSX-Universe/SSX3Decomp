@@ -30,6 +30,30 @@ bool cUIStateStack::checkForState(char mode)
 #endif
 
 INCLUDE_ASM("ui/uistatestack", render2D__13cUIStateStack);
+#ifdef SKIP_ASM
+// Draws the visible states, then the visible explicit ones.
+void cUIStateStack::render2D()
+{
+    cUIState* state = static_cast<cUIState*>(mStack.first());
+    if (state) {
+        do {
+            if (state->isVisible()) {
+                state->onRender2D();
+            }
+            state = static_cast<cUIState*>(state->next());
+        } while (!state->isSentinel());
+    }
+    state = static_cast<cUIState*>(mExplicitStack.first());
+    if (state) {
+        do {
+            if (state->isVisible()) {
+                state->onRender2D();
+            }
+            state = static_cast<cUIState*>(state->next());
+        } while (!state->isSentinel());
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", func_0039ECA8__Fv);
 #ifdef SKIP_ASM
