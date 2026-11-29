@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,966 | 32.87% |
+| Matching | 5,016 | 33.20% |
 | Partial | 59 | 0.39% |
-| Not started | 10,082 | 66.74% |
+| Not started | 10,032 | 66.41% |
 | **Total** | **15,107** | |
 
-Code matched: 603,256 of 3,330,556 bytes (18.11%).
+Code matched: 608,160 of 3,330,556 bytes (18.26%).
 
 ## Per-file summary
 
@@ -30,6 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inseq/inseq` | 100 | 1 | 26 | 127 |
 | `wscript/wscriptman` | 87 | 1 | 21 | 109 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
+| `fe/festaterewards` | 69 | 0 | 51 | 120 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
@@ -65,9 +66,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 28 | 0 | 6 | 34 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
+| `bx/dlmall` | 26 | 0 | 5 | 31 |
 | `fe/festatebigradio` | 23 | 3 | 8 | 34 |
 | `main/game` | 26 | 0 | 11 | 37 |
-| `bx/dlmall` | 25 | 0 | 6 | 31 |
 | `object/instancenode` | 24 | 1 | 12 | 37 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/splinemodifier` | 22 | 3 | 4 | 29 |
@@ -82,7 +83,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatepause` | 22 | 0 | 6 | 28 |
 | `main/loadscreens` | 22 | 0 | 23 | 45 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
-| `fe/festaterewards` | 21 | 0 | 99 | 120 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
@@ -106,6 +106,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerlist` | 15 | 0 | 2 | 17 |
 | `object/effectmodifier` | 15 | 0 | 9 | 24 |
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
+| `ai/control/boardpresscontrol` | 14 | 0 | 3 | 17 |
 | `ai/control/spincontrol` | 12 | 2 | 3 | 17 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
@@ -114,7 +115,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiengine` | 14 | 0 | 3 | 17 |
 | `ui/uitext` | 14 | 0 | 1 | 15 |
 | `ui/uithing` | 14 | 0 | 4 | 18 |
-| `ai/control/boardpresscontrol` | 13 | 0 | 4 | 17 |
 | `be/beintoption` | 13 | 0 | 3 | 16 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
@@ -24734,7 +24734,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/boardpresscontrol`
 
-13 matching, 0 partial, 4 not started (17 total)
+14 matching, 0 partial, 3 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24742,6 +24742,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoardPressControl::checkForFakie` | Matching | 100.00% | 264 |
 | `cBoardPressControl::blendOutOfPivot` | Matching | 100.00% | 368 |
 | `cBoardPressControl::handleIntoState(tBoardPressCmd const &)` | Matching | 99.97% | 440 |
+| `cBoardPressControl::checkAirMotion` | Matching | 99.25% | 560 |
 | `cBoardPressControl::handleExitState(tBoardPressCmd const &)` | Matching | 99.12% | 464 |
 | `cBoardPressControl::checkForExit(tBoardPressCmd const &)` | Matching | 98.72% | 328 |
 | `cBoardPressControl::changeFakieBoardPress` | Matching | 98.67% | 304 |
@@ -25879,7 +25880,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/dlmall`
 
-25 matching, 0 partial, 6 not started (31 total)
+26 matching, 0 partial, 5 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25896,6 +25897,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicMemMan::dlmallopt(int, int)` | Matching | 100.00% | 240 |
 | `cDynamicMemMan::cDynamicMemMan(void)` | Matching | 100.00% | 24 |
 | `cDynamicMemMan::dlmorecore(long)` | Matching | 100.00% | 96 |
+| `cDynamicMemMan::iCOMALLOc(unsigned int, unsigned int *, int, void **)` | Matching | 99.32% | 592 |
 | `cDynamicMemMan::dlmemalign(unsigned int, unsigned int)` | Matching | 99.26% | 544 |
 | `cDynamicMemMan::dlmallinfo` | Matching | 99.23% | 520 |
 | `cDynamicMemMan::sYSTRIm(unsigned int, malloc_state *)` | Matching | 98.75% | 320 |
@@ -26714,31 +26716,79 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festaterewards`
 
-21 matching, 0 partial, 99 not started (120 total)
+69 matching, 0 partial, 51 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateRewardGalleryBase::updateAvailableCash` | Matching | 100.00% | 64 |
+| `cFEStateRewardGalleryCheatChars::getTextureElement(int)` | Matching | 100.00% | 64 |
 | `cFEStateVideoPlayer::cFEStateVideoPlayer(cUIEngine *, cUIState *, char)` | Matching | 100.00% | 144 |
 | `cFEStateVideoPlayer::onDestroyScreen` | Matching | 100.00% | 56 |
 | `cFEStateVideoPlayer::onRender2D` | Matching | 100.00% | 64 |
 | `cFEStateVideoPlayer::setVideoSourceFiles(char const *, char const *)` | Matching | 100.00% | 80 |
+| `cFEStateVideoPlayer::func_001D2638` | Matching | 100.00% | 64 |
+| `cFEStateMountainRoom::onUpdate` | Matching | 100.00% | 64 |
+| `cFEStateMountainRoom::func_001D32E0` | Matching | 100.00% | 96 |
 | `cFEStateRewardGalleryBase::onCreateScreen` | Matching | 99.78% | 184 |
 | `cFEStateRewardsRoom::onCreateScreen` | Matching | 99.67% | 120 |
 | `cFEStateRewardGalleryBase::showReward` | Matching | 99.64% | 280 |
+| `cFEStateRewardGalleryPosters::cFEStateRewardGalleryPosters(cUIEngine *, char, bool)` | Matching | 99.64% | 112 |
+| `cFEStateRewardGalleryTradingCards::cFEStateRewardGalleryTradingCards(cUIEngine *, char, bool)` | Matching | 99.62% | 104 |
+| `cFEStateRewardGalleryConceptArts::cFEStateRewardGalleryConceptArts(cUIEngine *, char, bool)` | Matching | 99.62% | 104 |
+| `cFEStateRewardGalleryVideos::cFEStateRewardGalleryVideos(cUIEngine *, char, bool)` | Matching | 99.62% | 104 |
+| `cFEStateRewardGalleryToys::cFEStateRewardGalleryToys(cUIEngine *, char, bool)` | Matching | 99.62% | 104 |
+| `cFEStateRewardGalleryCheatChars::cFEStateRewardGalleryCheatChars(cUIEngine *, char, bool)` | Matching | 99.62% | 104 |
+| `cFEStateVideoPlayer::~cFEStateVideoPlayer(void)` | Matching | 99.58% | 96 |
 | `cFEStatePeakRoom::func_001D3EC8(int)` | Matching | 99.57% | 184 |
 | `cFEStateMountainRoom::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.45% | 440 |
 | `cFEStatePreviewReward::onCreateScreen` | Matching | 99.44% | 144 |
+| `cFEStateRewardGalleryBase::updateCounter` | Matching | 99.33% | 120 |
 | `cKeyboardPopup::handleQuickKeyPress(int)` | Matching | 98.51% | 272 |
 | `cFEStateRewardGalleryBase::func_001D0BC8` | Matching | 98.44% | 360 |
 | `cFEStateRewardsRoom::onWidgetCreate(cUIThing *)` | Matching | 98.10% | 464 |
 | `cFEStatePreviewReward::cFEStatePreviewReward(cUIEngine *, cUIState *, char)` | Matching | 97.80% | 200 |
+| `cFEStateRewardGalleryPosters::allocRewards` | Matching | 97.37% | 152 |
+| `cFEStateRewardGalleryTradingCards::allocRewards` | Matching | 97.37% | 152 |
+| `cFEStateRewardGalleryConceptArts::allocRewards` | Matching | 97.37% | 152 |
+| `cFEStateRewardGalleryVideos::allocRewards` | Matching | 97.37% | 152 |
+| `cFEStateRewardGalleryToys::allocRewards` | Matching | 97.37% | 152 |
+| `cFEStateRewardGalleryCheatChars::allocRewards` | Matching | 97.37% | 152 |
 | `cFEStateMountainRoom::onCreateScreen` | Matching | 97.34% | 256 |
+| `cFEStateRewardGalleryBase::updateArrows` | Matching | 96.88% | 128 |
 | `cFEStateVideoPlayer::onInputBegin(cUIInput *)` | Matching | 96.88% | 128 |
 | `cFEStatePreviewReward::setReward(int, void const *)` | Matching | 96.67% | 120 |
 | `cFEStateVideoPlayer::onUpdate` | Matching | 96.43% | 112 |
+| `func_001CE6F0(int, int)` | Matching | 96.15% | 104 |
 | `cFEStatePeakRoom::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFEStateTrophyRoom::onCreateScreen` | Matching | 95.77% | 104 |
+| `cFEStateRewardGalleryBase::isRewardOwned(int)` | Matching | 95.45% | 88 |
+| `cFEStateRewardGalleryPosters::getIconID(int)` | Matching | 95.00% | 80 |
+| `cFEStateRewardGalleryTradingCards::getIconID(int)` | Matching | 95.00% | 80 |
+| `cFEStateRewardGalleryConceptArts::getIconID(int)` | Matching | 95.00% | 80 |
+| `cFEStateRewardGalleryVideos::getIconID(int)` | Matching | 95.00% | 80 |
+| `cFEStateRewardGalleryToys::getIconID(int)` | Matching | 95.00% | 80 |
 | `cFEStateVideoPlayer::onCreateScreen` | Matching | 94.50% | 80 |
+| `cFEStatePreviewReward::onUpdate` | Matching | 93.75% | 64 |
+| `cFEStateMountainRoom::onGainFocus(cUIState *)` | Matching | 93.75% | 64 |
+| `cFEStateTrophyRoom::onUpdate` | Matching | 93.75% | 64 |
+| `cFEStateRewardGalleryBase::onUpdate` | Matching | 92.86% | 56 |
+| `cFEStateRewardGalleryPosters::purgeRewards` | Matching | 92.86% | 56 |
+| `cFEStateRewardGalleryTradingCards::purgeRewards` | Matching | 92.86% | 56 |
+| `cFEStateRewardGalleryConceptArts::purgeRewards` | Matching | 92.86% | 56 |
+| `cFEStateRewardGalleryVideos::purgeRewards` | Matching | 92.86% | 56 |
+| `cFEStateRewardGalleryToys::purgeRewards` | Matching | 92.86% | 56 |
+| `cFEStateRewardGalleryCheatChars::purgeRewards` | Matching | 92.86% | 56 |
+| `cFEStatePreviewReward::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 92.86% | 56 |
+| `cFEStateTrophyRoom::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 92.86% | 56 |
+| `cFEStateMountainRoom::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+| `cFEStateRewardsRoom::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+| `cFEStatePeakRoom::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
+| `cFEStateTrophyRoom::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
+| `cFEStateRewardGalleryPosters::getIconsFileName` | Matching | 72.50% | 16 |
+| `cFEStateRewardGalleryTradingCards::getIconsFileName` | Matching | 72.50% | 16 |
+| `cFEStateRewardGalleryConceptArts::getIconsFileName` | Matching | 72.50% | 16 |
+| `cFEStateRewardGalleryVideos::getIconsFileName` | Matching | 72.50% | 16 |
+| `cFEStateRewardGalleryToys::getIconsFileName` | Matching | 72.50% | 16 |
 
 ### `fe/festateriderbio`
 
