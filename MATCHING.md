@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,071 | 33.57% |
+| Matching | 5,089 | 33.69% |
 | Partial | 59 | 0.39% |
-| Not started | 9,977 | 66.04% |
+| Not started | 9,959 | 65.92% |
 | **Total** | **15,107** | |
 
-Code matched: 611,136 of 3,330,556 bytes (18.35%).
+Code matched: 611,520 of 3,330,556 bytes (18.36%).
 
 ## Per-file summary
 
@@ -223,6 +223,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `online/lobbyman` | 4 | 0 | 208 | 212 |
+| `render/ps2bezierman` | 4 | 0 | 15 | 19 |
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
 | `sound/ssxSpeech` | 4 | 0 | 98 | 102 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
@@ -1145,8 +1146,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00374CA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038AE28` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0038AEB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC50` | 1 | 0 | 0 | 1 |
@@ -1186,6 +1189,19 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00394B68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394B78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394B80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394B88` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394B90` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394BC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394BC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394BD0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394BD8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394BE0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394BE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394BF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394BF8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394C00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394C08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00394C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394C48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394C50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394C58` | 1 | 0 | 0 | 1 |
@@ -1295,7 +1311,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spring` | 1 | 0 | 0 | 1 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
-| `render/ps2bezierman` | 1 | 0 | 18 | 19 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
 | `sound/ssxmusic` | 1 | 0 | 39 | 40 |
@@ -21232,7 +21247,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00374CA8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBezierMan::~cBezierMan(void)` | Matching | 92.07% | 56 |
 
 ### `_Unknown/func_00374CE0`
 
@@ -21296,7 +21315,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0038AEB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::~cPS2BezierMan(void)` | Matching | 100.00% | 72 |
 
 ### `_Unknown/func_0038DC20`
 
@@ -22008,55 +22031,107 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00394B88`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBezierMan::SetPatchDist(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394B90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBezierMan::GetPatchDist` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394BC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::SetNearLOD(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394BC8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::SetFarLOD(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394BD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::GetNearLOD` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394BD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::GetFarLOD` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394BE0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::SetLmapStart(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394BE8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::EnableWireMode(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394BF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::EnableLightMaps(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394BF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::EnableShadows(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394C00`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::IsWireModeEnabled` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394C08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::IsLightMapsEnabled` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394C10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::IsShadowsEnabled` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394C30`
 
@@ -28741,11 +28816,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2bezierman`
 
-1 matching, 0 partial, 18 not started (19 total)
+4 matching, 0 partial, 15 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPS2BezierMan::Purge` | Matching | 100.00% | 96 |
 | `func_0038D660()` | Matching | 100.00% | 8 |
+| `cPS2BezierMan::Reset` | Matching | 87.50% | 32 |
+| `cPS2BezierMan::ClearPatches` | Matching | 83.33% | 24 |
 
 ### `render/ps2graphicsman`
 
