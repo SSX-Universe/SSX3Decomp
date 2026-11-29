@@ -193,8 +193,112 @@ INCLUDE_ASM("fe/fepopup", FillObjectPointers__12cScreenPopup);
 INCLUDE_ASM("fe/fepopup", setupBackgroundType__12cScreenPopup16ePopupBackground);
 
 INCLUDE_ASM("fe/fepopup", initScreenPopup__12cScreenPopupP10cPopupInfo);
+#ifdef SKIP_ASM
+// Takes the popup settings from pInfo, then builds and lays out the popup.
+void cScreenPopup::initScreenPopup(cPopupInfo* pInfo)
+{
+    FillObjectPointers();
+    miMiscData = pInfo->miMiscData;
+    mbPassUpdate = pInfo->mbPassUpdate;
+    mbReceivePrev = pInfo->mbReceivePrev;
+    meType = static_cast<ePopupType>(pInfo->meType);
+    mbCenterOptions = pInfo->mbCenterOptions;
+    mbCenterText = pInfo->mbCenterText;
+    mfMinSize = pInfo->mfMinSize;
+    if (mfMinSize != 0.0f) {
+        mvCurSize = t3Vector(mfMinSize, 0.0f, 0.0f);
+    } else if (!mbCenterText) {
+        mvCurSize = t3Vector(472.0f, 0.0f, 0.0f);
+    } else {
+        mvCurSize = t3Vector(300.0f, 0.0f, 0.0f);
+    }
+    for (int i = 0; i < 5; i++) {
+        mtConfirmation[i] = *pInfo->getPopupConfirmation(i);
+    }
+    t3Vector offset = pInfo->mvOffset;
+    mvOffset = offset;
+    createTitleBar(pInfo);
+    setPopupMessage(pInfo);
+    FillOptions(pInfo);
+    adjustMenuPosition();
+    adjustButtonPosition();
+    handlePostPending(pInfo);
+    miLayerOffset = pInfo->miLayerOffset;
+    if (miLayerOffset) {
+        adjustLayer(miLayerOffset);
+    }
+    meBackgroundType = pInfo->meBackgroundType;
+    setupBackgroundType(meBackgroundType);
+    miDefaultOption = pInfo->miDefaultOption;
+    miMaxCharacters = pInfo->miMaxChars;
+    centerPopup();
+    if (pInfo->meType == ePopupType_EntryBox) {
+        FillTextEntryBox();
+        checkAndFixTextEntry(mpEntryText, mszInputText);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", handleEntryBox__12cScreenPopupP10cPopupInfo);
+#ifdef SKIP_ASM
+// Sets up an entry box: the prompt, the text entered so far and their widgets. Returns true and makes it a
+// one-button popup for an entry box; otherwise hides the entry widgets.
+bool cScreenPopup::handleEntryBox(cPopupInfo* pInfo)
+{
+    tRect rect;
+    if (pInfo->meType == ePopupType_EntryBox) {
+        float width = 0.0f;
+        t3Vector position = t3Vector::Zero;
+        if (mpStaticBox) {
+            tPopupElement* title = &pInfo->mtEntryBoxTitle;
+            setTextString(static_cast<cUIText*>(mpStaticBox), title);
+            getStringSize(static_cast<cUIText*>(mpStaticBox), &rect);
+            tRect titleRect;
+            getStringSize(static_cast<cUIText*>(mpStaticBox), title, &titleRect);
+            width = titleRect.W;
+            mpStaticBox->getPosition(position);
+            mpStaticBox->setStatic(false);
+            mpStaticBox->setVisible(true);
+        }
+        if (mpEntryText) {
+            setTextString(mszInputText, &pInfo->mtEntryBoxInitial);
+            t3Vector entryPosition = position;
+            entryPosition.x = entryPosition.x + width + 10.0f;
+            mpEntryText->setPosition(entryPosition);
+            increaseBoxSize(mvCurSize, rect);
+            mpEntryText->setStatic(false);
+            mpEntryText->setVisible(true);
+        }
+        if (mpTextBoxPair) {
+            mpTextBoxPair->setStatic(false);
+            mpTextBoxPair->setVisible(true);
+        }
+        if (mpEnterBoxBackground) {
+            mpEnterBoxBackground->setVisible(true);
+        }
+        pInfo->meType = ePopupType_1Option;
+        return true;
+    }
+    if (mpTextBoxPair) {
+        mpTextBoxPair->setStatic(true);
+        mpTextBoxPair->setVisible(false);
+    }
+    if (mpStaticBox) {
+        mpStaticBox->setStatic(true);
+        mpStaticBox->setVisible(false);
+    }
+    if (mpEntryText) {
+        mpEntryText->setStatic(true);
+        mpEntryText->setVisible(false);
+    }
+    if (mpEnterBoxBackground) {
+        mpEnterBoxBackground->setVisible(false);
+    }
+    getStringSize(mpEntryText, &rect);
+    increaseBoxSize(mvCurSize, rect);
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", handlePostPending__12cScreenPopupP10cPopupInfo);
 #ifdef SKIP_ASM
@@ -282,6 +386,54 @@ void cScreenPopup::setPopupMessage(cPopupInfo* pInfo)
 #endif
 
 INCLUDE_ASM("fe/fepopup", FillOptions__12cScreenPopupP10cPopupInfo);
+#ifdef SKIP_ASM
+// Shows one widget per option, sizes the box to hold them and remembers the widest.
+void cScreenPopup::FillOptions(cPopupInfo* pInfo)
+{
+    if (pInfo->meType == ePopupType_NoButton) {
+        mpMenu->mDisableDirSound = true;
+    } else if (pInfo->meType == ePopupType_1Option) {
+        mpMenu->mDisableDirSound = true;
+    } else {
+        mpMenu->mDisableDirSound = false;
+    }
+    mvButtonOffset.x = 0.0f;
+    mvLargestOption.x = 0.0f;
+    bool entryBox = handleEntryBox(pInfo);
+    if (pInfo->meType == ePopupType_NoButton) {
+        mpButtonGroup->setVisible(false);
+    } else {
+        mpButtonGroup->setVisible(true);
+    }
+    for (int i = pInfo->meType; i < 5; i++) {
+        if (mpOptions[i]) {
+            mpOptions[i]->setStatic(true);
+            mpOptions[i]->setVisible(false);
+        }
+    }
+    for (int i = 0; i < pInfo->meType; i++) {
+        cUIText* text = mpOptions[i];
+        if (text) {
+            tPopupElement* name = pInfo->getPopupOptionNames(i);
+            setTextString(text, name);
+            tRect rect;
+            getStringSize(text, &rect);
+            tRect nameRect;
+            getStringSize(text, name, &nameRect);
+            if (mvLargestOption.x < nameRect.W) {
+                mvLargestOption.x = nameRect.W;
+            }
+            increaseBoxSize(mvCurSize, rect);
+            text->setStatic(false);
+            text->setVisible(true);
+        }
+    }
+    mvCurSize.y += 10.0f;
+    if (entryBox) {
+        pInfo->meType = ePopupType_EntryBox;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", setPrivateDefaultOption__12cScreenPopupP7cUIMenui10ePopupType);
 #ifdef SKIP_ASM
@@ -369,6 +521,67 @@ void cScreenPopup::scaleBackground(t3Vector size)
 #endif
 
 INCLUDE_ASM("fe/fepopup", resizeBackground__12cScreenPopupG8t3Vectorff);
+#ifdef SKIP_ASM
+// Moves the background art so that it sits behind a box of this size.
+void cScreenPopup::resizeBackground(t3Vector size, float x, float y)
+{
+    float centerY = 0.0f;
+    switch (meBackgroundType) {
+    case ePopupBackground_Online:
+        if (mpBackGroundWhite) {
+            t3Vector position = mvPosBackWhite;
+            centerY = mvPosTitle.y + y + size.y * 0.5f - 5.0f;
+            position.x += x;
+            position.y = centerY;
+            mpBackGroundWhite->setPosition(position);
+        }
+        if (mpBackGroundRed) {
+            t3Vector position = mvPosBackRed;
+            position.y = centerY;
+            position.x += x;
+            mpBackGroundRed->setPosition(position);
+        }
+        break;
+    case ePopupBackground_Blue:
+        if (mpBackGroundSmall) {
+            t3Vector position = mvPosBackSmall;
+            centerY = mvPosTitle.y + y + size.y * 0.5f - 7.5;
+            position.x += x;
+            position.y = centerY;
+            mpBackGroundSmall->setPosition(position);
+        }
+        if (mpBackGroundSmallOutline) {
+            t3Vector position = mvPosBackSmallOutline;
+            position.y = centerY;
+            position.x += x;
+            mpBackGroundSmallOutline->setPosition(position);
+        }
+        if (mpBackGroundLarge) {
+            t3Vector position = mvPosBackLarge;
+            position.y = centerY;
+            position.x += x;
+            mpBackGroundLarge->setPosition(position);
+        }
+        if (mpBackGroundLargeOutline) {
+            t3Vector position = mvPosBackLargeOutline;
+            position.y = centerY;
+            position.x += x;
+            mpBackGroundLargeOutline->setPosition(position);
+        }
+        if (mpBackGroundShadow) {
+            t3Vector position = mvPosBackShadow;
+            position.y = centerY;
+            position.x += x;
+            mpBackGroundShadow->setPosition(position);
+        }
+        break;
+    case ePopupBackground_Black:
+        mvCurrentScale.x = 1.0f;
+        mvCurrentScale.y = 1.0f;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", centerOffset__12cScreenPopup);
 #ifdef SKIP_ASM
