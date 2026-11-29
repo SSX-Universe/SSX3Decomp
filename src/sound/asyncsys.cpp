@@ -10,7 +10,18 @@ INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
 // waiting requests are dropped too. Then the next load is started.
 void cAsyncSys::DoCancel(bool bAll)
 {
-    int userHandle = mUserHandle.Pop();
+    // The first pop is written out (retail does not lay it out like the inline Pop used for the other three).
+    int userHandle = -1;
+    {
+        cCircBuffer* queue = &mUserHandle;
+        if (queue->Head != queue->Tail) {
+            int value = queue->Array[queue->Tail];
+            if (++queue->Tail >= queue->ArraySize) {
+                queue->Tail = 0;
+            }
+            userHandle = value;
+        }
+    }
     int filenameIndex = mFilenameIndex.Pop();
     int memType = mMemType.Pop();
     mMainMemFlags.Pop();
