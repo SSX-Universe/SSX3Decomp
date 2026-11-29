@@ -17,6 +17,8 @@ class cAIVisualEffectsMainMenu : public cMenu {
 public:
     cAIVisualEffectsMainMenu();
     virtual ~cAIVisualEffectsMainMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
     /* 0x14C */ cSpaceMenuItem SpaceItem;
