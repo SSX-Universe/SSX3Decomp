@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,135 | 33.99% |
+| Matching | 5,171 | 34.23% |
 | Partial | 59 | 0.39% |
-| Not started | 9,913 | 65.62% |
+| Not started | 9,877 | 65.38% |
 | **Total** | **15,107** | |
 
-Code matched: 617,080 of 3,330,556 bytes (18.53%).
+Code matched: 618,072 of 3,330,556 bytes (18.56%).
 
 ## Per-file summary
 
@@ -32,6 +32,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `fe/festaterewards` | 69 | 0 | 51 | 120 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
+| `camera/script/scriptcontroller` | 62 | 2 | 34 | 98 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
 | `be/beintreward` | 59 | 1 | 4 | 64 |
@@ -62,7 +63,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `fe/ovstatemap` | 29 | 0 | 30 | 59 |
 | `path/pathsys` | 29 | 0 | 13 | 42 |
-| `camera/script/scriptcontroller` | 26 | 2 | 70 | 98 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `replay/frame` | 28 | 0 | 6 | 34 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
@@ -26206,7 +26206,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptcontroller`
 
-26 matching, 2 partial, 70 not started (98 total)
+62 matching, 2 partial, 34 not started (98 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26216,27 +26216,63 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraAlgorithm::getTargetPos` | Matching | 100.00% | 24 |
 | `func_00167E58()` | Matching | 100.00% | 8 |
 | `func_00167E60()` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::updateAlgorithm(bool)` | Matching | 100.00% | 40 |
 | `func_00167E90()` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::shouldSnapOnUpdate` | Matching | 100.00% | 8 |
 | `cBasicCameraAlgorithm::~cBasicCameraAlgorithm(void)` | Matching | 100.00% | 48 |
+| `cBasicCameraAlgorithm::setPitch(float)` | Matching | 100.00% | 8 |
+| `cBasicCameraAlgorithm::setHeading(float)` | Matching | 100.00% | 8 |
 | `cBasicCameraAlgorithm::getPosition` | Matching | 100.00% | 16 |
+| `cBasicCameraAlgorithm::getPitch` | Matching | 100.00% | 8 |
+| `cBasicCameraAlgorithm::getHeading` | Matching | 100.00% | 8 |
 | `cChaseAlgorithm::getTargetPos` | Matching | 100.00% | 16 |
+| `cLookAtChaseAlgorithm::shouldSnapOnUpdate` | Matching | 100.00% | 8 |
 | `func_00167FB8()` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::setAlgorithmType(eCamAlgoType)` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::getAlgorithmType` | Matching | 100.00% | 8 |
 | `func_00167FF8()` | Matching | 100.00% | 8 |
 | `func_00168000()` | Matching | 100.00% | 8 |
 | `func_00168008()` | Matching | 100.00% | 8 |
 | `func_00168010()` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getFOV` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getNear` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getFar` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getCamMat` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getPosition` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getPose` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getDirection` | Matching | 100.00% | 8 |
+| `cSimpleCamera::setFOV(float)` | Matching | 100.00% | 8 |
+| `cSimpleCamera::setMinNear(float)` | Matching | 100.00% | 8 |
+| `cSimpleCamera::setMaxFOV(float)` | Matching | 100.00% | 8 |
+| `cCamera::getCurrentController` | Matching | 100.00% | 8 |
+| `cCamera::getManualController` | Matching | 100.00% | 8 |
+| `cCamera::getScriptController` | Matching | 100.00% | 8 |
+| `cCamera::getStreamFocusID` | Matching | 100.00% | 8 |
 | `cScriptCameraController::removeCamera(cScriptObjCamera *)` | Matching | 100.00% | 104 |
 | `cScriptCameraController::update` | Matching | 100.00% | 176 |
 | `cScriptAlgorithm::setScriptObj(cScriptObjCamera *)` | Matching | 100.00% | 8 |
 | `cScriptAlgorithm::getScriptObj` | Matching | 100.00% | 8 |
 | `cScriptManualAlgorithm::cScriptManualAlgorithm(void)` | Matching | 100.00% | 96 |
+| `cLookBackChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
+| `cMidRightChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
+| `cMidLeftChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
 | `cScriptCameraController::cScriptCameraController(int, cCamera *)` | Matching | 99.66% | 232 |
 | `cScriptCameraController::addCamera(cScriptObjCamera *)` | Matching | 98.29% | 328 |
 | `cLookAtChaseAlgorithm::verify` | Partial | 97.78% | 328 |
 | `cScriptAlgorithm::cScriptAlgorithm(void)` | Matching | 97.17% | 144 |
+| `cLazyChaseAlgorithm::cLazyChaseAlgorithm(void)` | Matching | 93.12% | 64 |
+| `cLookBackChaseAlgorithm::cLookBackChaseAlgorithm(void)` | Matching | 93.12% | 64 |
+| `cMidRightChaseAlgorithm::cMidRightChaseAlgorithm(void)` | Matching | 93.12% | 64 |
+| `cMidLeftChaseAlgorithm::cMidLeftChaseAlgorithm(void)` | Matching | 93.12% | 64 |
 | `cScriptCameraController::addAlgorithm(cCameraAlgorithm *, bool)` | Matching | 90.00% | 40 |
+| `cSimpleCamera::update` | Matching | 87.50% | 32 |
 | `cSimpleCamera::setPose(tPose const &)` | Matching | 83.33% | 24 |
+| `cBasicCameraAlgorithm::setPosition(t4Vector const &)` | Matching | 75.00% | 16 |
+| `cLazyChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
+| `cLookBackChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
 | `cCameraAlgorithm::getDefaultView` | Matching | 74.75% | 16 |
+| `cMidRightChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
+| `cMidLeftChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
 | `cScriptCameraController::~cScriptCameraController(void)` | Partial | 0.00% | 192 |
 
 ### `camera/trigger/cameratriggeractions`
