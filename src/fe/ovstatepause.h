@@ -47,6 +47,7 @@ public:
 // PSP layout: derives from cOVState directly (members 0xC further on in the PS2; PS2 bools are 4 bytes).
 class cOVState_PAUSE_ONLINE_ERROR : public cOVState {
 public:
+    virtual ~cOVState_PAUSE_ONLINE_ERROR();
     void displayPingTimedOut();
     void displayPingReceived();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
