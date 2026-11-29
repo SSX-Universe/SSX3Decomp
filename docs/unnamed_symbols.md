@@ -294,3 +294,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - func_002AD888__16cMonitorInstance...: sets a monitor slot up (delay, callback, ptr, four data words).
 - be/beintnetwork cBENetworkInterface: `func_0015C3D8`/`func_0015C3E8` and `func_0015C3F8`/`func_0015C408` set and get two ints of networkOpt (0x328, 0x32C); `func_0015C418`/`func_0015C4D0` and `func_0015C4E0`/`func_0015C598` set and get its two 0xAC-byte records (0x330, 0x3DC); `func_0015C5B8` and `func_0015C5A8` return its 16-byte buffers at 0x488 and 0x498.
 | `func_00258C00` | `cGameComm` member: while connected with no error, counts Unknown054[0] up and sends command packet (type 3) command 2. |
+
+- `func_001E1090__18cUILocaleInterfaceb` (0x001E1090, _Unknown/func_001E1090): called by cUILocaleInterface::setDisplayMode with `mode == 2`.
