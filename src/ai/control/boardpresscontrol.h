@@ -46,7 +46,7 @@ public:
     void loseFocus(eControlState next);
     void update(const tBoardPressCmd& cmd);
     void changeFakieBoardPress();
-    void checkAirMotion(); // return type not checked yet: take it from the asm when decompiling
+    bool checkAirMotion();
     void handleIntoState(const tBoardPressCmd& cmd);
     void handleBalanceState(const tBoardPressCmd& cmd);
     void handleIntoAirState(const tBoardPressCmd& cmd);

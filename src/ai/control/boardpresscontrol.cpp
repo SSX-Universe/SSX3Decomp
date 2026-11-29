@@ -58,6 +58,63 @@ void cBoardPressControl::changeFakieBoardPress()
 #endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkAirMotion__18cBoardPressControl);
+#ifdef SKIP_ASM
+// In the air the press turns into an air pivot: once the pivot animation has (nearly) finished, the press and
+// pivot points are awarded and the rider goes back to the air control. The raw animation IDs have no PSP name.
+bool cBoardPressControl::checkAirMotion()
+{
+    int motionState = getMotionState();
+    if (motionState != 1) {
+        return false;
+    }
+    if (RailslideMode != 0) {
+        RailslideMode = 0;
+        verifyRailslideModeDEBUG();
+    }
+    int anim = RiderAnim->getCurrentAnimID(static_cast<tAIAnimSequencerID>(2));
+    if (State == 2) {
+        bool done = false;
+        if (anim == 0x25 || anim == 0x26) {
+            {
+                cRider* rider = this;
+                rider->BoardPressPivot.Terminus = 0.0f;
+                rider->BoardPressPivot.Rate = rider->TimeWarp * (1.5f * (1.0f / 60.0f));
+            }
+            done = EA::Math::fAbs(BoardPressPivot.Value) <= 0.15f;
+        } else if (anim == 0x1D || anim == 0x1E) {
+            if (BoardPressPivot.Value < 0.0f) {
+                cRider* rider = this;
+                rider->BoardPressPivot.Terminus = -1.0f;
+                rider->BoardPressPivot.Rate = rider->TimeWarp * (1.5f * (1.0f / 60.0f));
+            } else {
+                cRider* rider = this;
+                rider->BoardPressPivot.Terminus = 1.0f;
+                rider->BoardPressPivot.Rate = rider->TimeWarp * (1.5f * (1.0f / 60.0f));
+            }
+            done = 0.85f <= EA::Math::fAbs(BoardPressPivot.Value);
+        }
+        if (!done) {
+            return true;
+        }
+        flagEventBoostPowerUp(RiderMetrix->evPressPivot(PressMode), 1);
+        flagEventBoostPowerUp(RiderMetrix->evPressEnd(), 1);
+        RiderAnim->play(static_cast<tAIAnimID>(0x11F), false, -1.0f);
+        setControlState(static_cast<eControlState>(5));
+        return true;
+    }
+    if (anim == 0x25 || anim == 0x26 || anim == 0x1D || anim == 0x1E) {
+        State = 2;
+    } else {
+        if (PressMode == kPM_Nose) {
+            RiderAnim->play(static_cast<tAIAnimID>(0x1B), false, -1.0f);
+        } else {
+            RiderAnim->play(static_cast<tAIAnimID>(0x23), false, -1.0f);
+        }
+        setControlState(static_cast<eControlState>(5));
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", handleIntoState__18cBoardPressControlRC14tBoardPressCmd);
 #ifdef SKIP_ASM
