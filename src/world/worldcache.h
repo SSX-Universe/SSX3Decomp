@@ -2,6 +2,7 @@
 #define WORLD_WORLDCACHE_H
 
 #include "common.h"
+#include "bx/memman.h"
 #include "object/instancenode.h"
 #include "world/world.h"
 #include "world/worldview.h"
@@ -64,6 +65,7 @@ public:
     cSectionBlockAllocator(cWorldBlockAllocator* blockAllocator, unsigned int section);
     ~cSectionBlockAllocator();
     void releaseBlocks();
+    void* allocate(unsigned int size, int flags); // PSP name (0x3A7878)
 
     /* 0x00 */ cWorldBlockAllocator* m_pBlockAllocator;
     /* 0x04 */ unsigned int m_uiSectionID;
@@ -79,6 +81,15 @@ public:
     ~cWorldMemoryMan();
     void activateSectionMem(unsigned int section, eWorldBlockMemType type);
     void deactivateSectionMem(unsigned int section);
+    // Inline on the PS2 (out of line in the PSP build): shared data comes from the heap, section data from the
+    // section's block allocator.
+    void* allocate(unsigned int section, unsigned int size, int flags)
+    {
+        if (section == 0xFF) {
+            return new ("BxStream SHAREDMEM", flags, 0) char[size];
+        }
+        return m_pSectionAllocator[section]->allocate(size, flags);
+    }
 
     /* 0x00 */ cWorldBlockAllocator m_BlockAllocator[3];
     /* 0x3C */ cSectionBlockAllocator* m_pSectionAllocator[64];
@@ -114,6 +125,18 @@ public:
     {
         int tag = m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc;
         return tag ? TAG24toADD32(tag) : 0;
+    }
+
+    // Adds a reference; true if the resource already had one (it is loaded), false for the first. PSP name.
+    bool testIncrement(eBxStreamDataType type, unsigned int index)
+    {
+        tWorldCacheDataTag* tag = &m_pCacheTable[type].m_pDataTag[index];
+        if (tag->m_bfuiRefCnt != 0) {
+            tag->m_bfuiRefCnt++;
+            return true;
+        }
+        tag->m_bfuiRefCnt++;
+        return false;
     }
 
     // Drops a reference; the last one returns the resource's address and (with clear) forgets it.
@@ -253,6 +276,7 @@ public:
     void purgePage(unsigned int page);
     void removeBxStreamData(unsigned int page, eBxStreamDataType type, tResourceID id);
     // Records a streamed resource on its page and caches it, resolving it unless it is the null chunk.
+    char* addBxStreamDataTest(unsigned int page, eBxStreamDataType type, tResourceID id, unsigned int size);
     void addBxStreamDataSubmit(unsigned int page, eBxStreamDataType type, tResourceID id, char* data);
     void flushPage(unsigned int page);
     void signalPageLoadComplete(unsigned int uiPage);

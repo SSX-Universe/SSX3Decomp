@@ -88,7 +88,7 @@ void cSectionBlockAllocator::releaseBlocks()
 }
 #endif
 
-INCLUDE_ASM("world/worldcache", func_003A7878);
+INCLUDE_ASM("world/worldcache", allocate__22cSectionBlockAllocatorUii);
 
 INCLUDE_ASM("world/worldcache", __15cWorldMemoryMan);
 #ifdef SKIP_ASM
@@ -547,6 +547,54 @@ void cWorldCache::flushInActivePages()
 INCLUDE_ASM("world/worldcache", func_003A89C8);
 
 INCLUDE_ASM("world/worldcache", addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi);
+#ifdef SKIP_ASM
+// 97.81%: only the inlined testIncrement's address add and registers differ (see docs/problematic_functions.md).
+// Adds a page's reference to a resource. If it was already loaded, the page just records it and 0 comes back.
+// Otherwise memory for it is allocated (0 if no size is given) and returned, or 0xFFFFFFFF if that fails.
+char* cWorldCache::addBxStreamDataTest(unsigned int page, eBxStreamDataType type, tResourceID id, unsigned int size)
+{
+    unsigned int section = id.m_Section;
+    unsigned int index = id.m_Index;
+    cWorldCacheTable* table;
+    if (section == 0xFF) {
+        table = m_pSharedCacheTable;
+    } else {
+        table = m_pSectionCacheTable[section];
+    }
+    if (table->testIncrement(type, index)) {
+        m_HullPages[page].mp_Page->add(type, id);
+        return 0;
+    }
+    if (size == 0) {
+        return 0;
+    }
+    char* data;
+    switch (type) {
+    case 9:
+    case 10:
+        data = static_cast<char*>(m_pWorldMemMan->allocate(section, size, 0x45000000));
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 11:
+    case 12:
+        data = static_cast<char*>(m_pWorldMemMan->allocate(section, size, 0x22000000));
+        break;
+    case 14:
+        data = new ("BxStream AIPATH", 0, 0) char[size];
+        break;
+    default:
+        data = static_cast<char*>(m_pWorldMemMan->allocate(section, size, 0));
+        break;
+    }
+    if (data) {
+        return data;
+    }
+    table->testDecrement(type, index, true);
+    return reinterpret_cast<char*>(0xFFFFFFFF);
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", addBxStreamDataSubmit__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDPc);
 #ifdef SKIP_ASM

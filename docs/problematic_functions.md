@@ -513,3 +513,10 @@ with this version's differences: no 32-bit size field, no `if (n)` guard in SQge
 plain refill), no 0xb2fb/0xb4fb undelta types. Same reads, writes and branches; the rest is two spilled locals in
 swapped stack slots (0x4cc/0x4d0), s5/t9 swapped, and retail reloading the constant 1 for `leap[nextchar] = 1`.
 Tried: dropping the bitnum, cluelen and bitsunshifted initialisers (no gain).
+## cWorldCache::addBxStreamDataTest (world/worldcache, `addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi`) - 97.81%
+
+Same behaviour. Only the inlined cWorldCacheTable::testIncrement differs: retail adds the tag offset to the table
+base as `index*4 + base` (addu a0, a0, v1) and keeps the scaled index in s0 from the start, and its flag register is
+v1 (ours a0). Tried: the "already referenced" test both ways round (!= 0 first gives retail's block order), a bool
+result local, a post-increment test, `m_pDataTag + index`.
+
