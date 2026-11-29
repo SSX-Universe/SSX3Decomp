@@ -90,6 +90,7 @@ public:
     void restoreOverlapSystem();
     virtual void updateOverlapSystem();
     virtual const tBoundBox* getBoundBox() const; // the first copy's
+    virtual int getTransformType() const;
     void update();
     void render();
     void updateNodes();
@@ -99,6 +100,7 @@ public:
     void setupNodes();
     void setupOverlapSystem();
     void setSpeed(float speed);
+
 
     /* 0x38 */ t4Matrix* AnimMats;  // PSP 0x50
     /* 0x3C */ tMultiNode* Nodes;   // PSP 0x54
