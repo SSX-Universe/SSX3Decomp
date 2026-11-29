@@ -94,6 +94,13 @@ void cUIEngine::render2D()
 INCLUDE_ASM("ui/uiengine", func_00398018);
 
 INCLUDE_ASM("ui/uiengine", update__9cUIEngine);
+#ifdef SKIP_ASM
+void cUIEngine::update()
+{
+    mpInput->update();
+    mStateStack.update();
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", _$_14cUITextureBank);
 #ifdef SKIP_ASM

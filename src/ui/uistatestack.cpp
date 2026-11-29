@@ -81,7 +81,7 @@ void func_0039ECA8() {}
 
 INCLUDE_ASM("ui/uistatestack", func_0039ECB0);
 
-INCLUDE_ASM("ui/uistatestack", func_0039F100);
+INCLUDE_ASM("ui/uistatestack", update__13cUIStateStack);
 
 INCLUDE_ASM("ui/uistatestack", pop__13cUIStateStacki);
 #ifdef SKIP_ASM

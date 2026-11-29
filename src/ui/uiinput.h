@@ -27,6 +27,9 @@ public:
     virtual bool isDown() const;
     virtual bool isLeft() const;
     virtual bool isRight() const;
+    // Slots 21-46 in PSP declaration order; getPadNum isn't virtual (cUIState::onUpdate calls setPadNum at
+    // +0x160 and isActive at +0x168, and cUIEngine::update calls update at +0x170). Parameters and results of the
+    // slots no decompiled code calls are guesses from the PSP names.
     virtual bool isUpHeld() const;
     virtual bool isDownHeld() const;
     virtual bool isLeftHeld() const;
@@ -52,6 +55,7 @@ public:
     virtual int getAsciiKey() const;
     virtual void setPadNum(unsigned char padNum); // slot 44 (cUIState::onUpdate)
     virtual bool isActive();                      // slot 45
+    unsigned char getPadNum() const { return mPadNum; }
     virtual void update();
 
     /* 0x0 */ int mKey;
