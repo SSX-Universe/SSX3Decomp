@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "render/graphicsman.h"
+#include "util/menu.h"
 
 class cPS2TexMan;
 
@@ -23,11 +24,21 @@ struct tDisplayMode {
 
 // One entry of the viewport stack. Size 0x230; only the perspective values are known.
 struct tUnknownPS2Viewport {
-    /* 0x000 */ char Unknown000[0x10];
+    /* 0x000 */ tRect Window;
     /* 0x010 */ float NearZ;
     /* 0x014 */ float FarZ;
     /* 0x018 */ float FOV;
     /* 0x01C */ char Unknown01C[0x214];
+};
+
+// One projected texture (cPS2GraphicsMan::GetProjTexInfo in the July 17 prototype returns these). Size 0xA0.
+struct tUnknownProjTexInfo {
+    /* 0x00 */ t4Vector Position;
+    /* 0x10 */ t4Matrix Matrix1;
+    /* 0x50 */ t4Matrix Matrix2;
+    /* 0x90 */ float Value;
+    /* 0x94 */ int TextureId;
+    /* 0x98 */ char Unknown98[0x8];
 };
 
 // The PS2 graphics manager. Only what decompiled code uses is declared.
@@ -50,6 +61,12 @@ public:
     void SetScreenBrightness(float brightness);
     float GetScreenBrightness();
     virtual bool SetDisplayMode(int mode); // slot 4
+    virtual void SetDTV(bool dtv);
+    virtual void SetScreenClearColour(const tRGB& colour);
+    virtual tRect GetViewportWindow();
+    virtual void SetTVDisplayFormat(GMDisplayFormat format);
+    virtual void AddProjectiveTexture(const t4Vector& position, const t4Matrix& matrix1, const t4Matrix& matrix2,
+                                      float value, int textureId);
     // Texture slots (PSP names, placed by the vtable).
     virtual void InitTextures(int memType);
     virtual void SetTextureMemType(int memType);
@@ -74,6 +91,7 @@ public:
     // Sets the display up from one mode's values.
     void func_0037BD98(int unknown80, int unknown84, int unknown88, int unknown8C, int unknown90, int unknown94,
                        int unknown98, int unknown1, bool unknown2, bool unknown3, int unknownA0);
+    void func_00389118(); // removes the GS and DMA interrupt handlers (slot 119)
     void func_0037D090(int textureId, int mmin, int mmag, int l, int k); // sets a texture's TEX1 filtering
     void func_0037C808();
     int func_003826E0();
@@ -86,7 +104,10 @@ public:
     // The object is 0x75E0 bytes.
     // cGraphicsMan is 0x10DC bytes, its vtable pointer at 0x10D8.
     /* 0x10DC */ int CurrentViewport;
-    /* 0x10E0 */ char Unknown10E0[0x814];
+    /* 0x10E0 */ char Unknown10E0[0x30C];
+    /* 0x13EC */ int NumProjTextures; // GetNumProjTextures in the July 17 prototype
+    /* 0x13F0 */ tUnknownProjTexInfo ProjTextures[8];
+    /* 0x18F0 */ char Unknown18F0[0x4];
     /* 0x18F4 */ cPS2TexMan* mpTexMan; // inferred from the bxps2tex calls on it
     /* 0x18F8 */ int TextureUsed[2000];
     /* 0x3838 */ int TextureUsedSaved[2000];
@@ -101,7 +122,12 @@ public:
     /* 0x5A14 */ char Unknown5A14[0x78];
     /* 0x5A8C */ int Unknown5A8C;
     /* 0x5A90 */ int Unknown5A90[2];
-    /* 0x5A98 */ char Unknown5A98[0x10FC];
+    /* 0x5A98 */ char Unknown5A98[0x28];
+    /* 0x5AC0 */ int IntcHandlerId; // the GS interrupt handler
+    /* 0x5AC4 */ int DmacHandlerId; // the DMA channel 0 handler
+    /* 0x5AC8 */ char Unknown5AC8[0x1018];
+    /* 0x6AE0 */ unsigned int ScreenClearColour; // 0xBBGGRR
+    /* 0x6AE4 */ char Unknown6AE4[0xB0];
     /* 0x6B94 */ tTVDisplayFormat mTVDisplayFormat;
     /* 0x6BA8 */ char Unknown6BA8[0x164];
     /* 0x6D0C */ int Unknown6D0C;

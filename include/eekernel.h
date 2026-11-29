@@ -7,6 +7,10 @@ extern "C" {
 #endif
 void SyncDCache(void* start, void* end);
 void InvalidDCache(void* start, void* end);
+int DisableIntc(int cause);
+int RemoveIntcHandler(int cause, int id);
+int DisableDmac(int channel);
+int RemoveDmacHandler(int channel, int id);
 #ifdef __cplusplus
 }
 #endif

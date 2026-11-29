@@ -236,7 +236,7 @@ public:
     virtual void UnknownVirtual05();
     virtual void UnknownVirtual06();
     virtual void UnknownVirtual07();
-    virtual void UnknownVirtual08();
+    virtual void SetDTV(bool dtv); // slot 8 (PSP name)
     virtual void UnknownVirtual09();
     virtual unsigned int GetScreenWidth();  // slot 10 (PSP name)
     virtual unsigned int GetScreenHeight(); // slot 11 (PSP name)
@@ -270,9 +270,9 @@ public:
     virtual void UnknownVirtual37();
     virtual void UnknownVirtual38();
     virtual void UnknownVirtual39();
-    virtual void unknownSlot40(int displayMode); // cVidEngine restores its saved mode with it
-    virtual void UnknownVirtual41(const tTVDisplayFormat& format); // slot 41: sets the TV format (cCutSceneTransitionMan)
-    virtual const tTVDisplayFormat& UnknownVirtual42(); // slot 42: the TV format in use
+    virtual void SetTVDisplayFormat(GMDisplayFormat format); // slot 40 (PSP name): cVidEngine restores its saved one
+    virtual void SetTVDisplayFormat(const tTVDisplayFormat& format); // slot 41 (PSP name)
+    virtual const tTVDisplayFormat& GetTVDisplayFormat(); // slot 42 (PSP name)
     virtual t4Matrix GetNetMatrix(); // slot 43 (PSP name)
     // Slots 44-61 follow the PSP cGraphicsMan declaration order (anchored by AddTexture, RemoveTexture and the
     // screen grab slots); the PS2 overrides' code agrees with each name.
@@ -305,8 +305,10 @@ public:
     virtual void UnknownVirtual63();
     virtual void UnknownVirtual64();
     virtual void UnknownVirtual65();
-    virtual void UnknownVirtual66();
-    virtual void UnknownVirtual67();
+    virtual void ClearProjTextures(); // slot 66 (July 17 prototype name)
+    // slot 67 (PSP name): adds one projected texture's position, two matrices and values.
+    virtual void AddProjectiveTexture(const t4Vector& position, const t4Matrix& matrix1, const t4Matrix& matrix2,
+                                      float value, int textureId);
     virtual void UnknownVirtual68();
     virtual void UnknownVirtual69();
     virtual void UnknownVirtual70();
