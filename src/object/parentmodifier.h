@@ -21,6 +21,7 @@ public:
     cPositionModifier(const t4Vector& position);
     cPositionModifier(const t4Matrix& transform);
     cPositionModifier(cBxReplayFrame* data);
+    virtual ~cPositionModifier();
     virtual void update();
     virtual void updateRootTransform();
     virtual const t4Matrix* getRootTransform();
