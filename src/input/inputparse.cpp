@@ -996,7 +996,6 @@ cInputMapParser::tParseNode* cInputMapParser::parseSum()
 
 INCLUDE_ASM("input/inputparse", parseProduct__15cInputMapParser);
 #ifdef SKIP_ASM
-// 97.39%: same behaviour, register choice differs; see docs/problematic_functions.md.
 // product-expression := term { ("*" | "/") term }
 // Constants are collected into one running constant node.
 cInputMapParser::tParseNode* cInputMapParser::parseProduct()
@@ -1028,7 +1027,6 @@ cInputMapParser::tParseNode* cInputMapParser::parseProduct()
             return 0;
         }
 
-        tParseNode* node;
         if (right->Type == kNodeConstant) {
             if (constant) {
                 switch (op) {
@@ -1040,24 +1038,25 @@ cInputMapParser::tParseNode* cInputMapParser::parseProduct()
                     break;
                 }
                 freeParseNode(right);
-                continue;
+            } else {
+                // The first constant becomes the running constant; "x / c" is stored as "x * (1 / c)".
+                constant = right;
+                if (op == kNodeDiv) {
+                    right->Value = 1.0f / right->Value;
+                }
+                tParseNode* node = newParseNode();
+                node->Child[0] = left;
+                node->Type = kNodeMul;
+                node->Child[1] = right;
+                left = node;
             }
-
-            // The first constant becomes the running constant; "x / c" is stored as "x * (1 / c)".
-            constant = right;
-            if (op == kNodeDiv) {
-                right->Value = 1.0f / right->Value;
-            }
-            node = newParseNode();
-            node->Child[0] = left;
-            node->Type = kNodeMul;
         } else {
-            node = newParseNode();
+            tParseNode* node = newParseNode();
             node->Child[0] = left;
             node->Type = op;
+            node->Child[1] = right;
+            left = node;
         }
-        left = node;
-        node->Child[1] = right;
     }
 }
 #endif
