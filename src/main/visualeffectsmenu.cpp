@@ -132,6 +132,12 @@ INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__16cSnowSurfaceMenuP8cMenuSys)
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__16cSnowSurfaceMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__15cBoardTrailMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cBoardTrailMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__15cBoardTrailMenu);
 #ifdef SKIP_ASM
