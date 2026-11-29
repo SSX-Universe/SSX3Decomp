@@ -173,6 +173,28 @@ bool cMenuItem::getRightShift()
 INCLUDE_ASM("util/menu", textPreRender__9cMenuItemPCcN21);
 
 INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22RC5tARGBT5);
+#ifdef SKIP_ASM
+// Draws the item box, then the caption on the left, the value in the middle and the widest text on the right.
+void cMenuItem::textRender(const tRect& rect, const char* caption, const char* value, const char* widest,
+                           const tARGB& captionColour, const tARGB& valueColour)
+{
+    Menu->drawBox(rect, captionColour);
+    Menu->getMenuSys()->getFont()->Color = valueColour;
+    Menu->getMenuSys()->getFont()->setShadowOffset(t2Vector(2.0f, 2.0f));
+    if (caption != 0) {
+        Menu->getMenuSys()->getFont()->text(rect.X + 16.0f, rect.Y + 6.0f - 1.0f, caption);
+    }
+    if (value != 0) {
+        float width = Menu->getMenuSys()->getFont()->textExtent(value, 0, false);
+        Menu->getMenuSys()->getFont()->text(rect.X + (rect.W - width) * 0.5f, rect.Y + 6.0f - 1.0f, value);
+    }
+    if (widest != 0) {
+        float width = Menu->getMenuSys()->getFont()->textExtent(widest, 0, false);
+        Menu->getMenuSys()->getFont()->text(rect.X + (rect.W - width) - 16.0f, rect.Y + 6.0f - 1.0f, widest);
+    }
+    Menu->getMenuSys()->getFont()->clearShadowOffset();
+}
+#endif
 
 INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22);
 #ifdef SKIP_ASM
