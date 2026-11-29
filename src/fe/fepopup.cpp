@@ -50,7 +50,15 @@ INCLUDE_ASM("fe/fepopup", func_001C5838);
 
 INCLUDE_ASM("fe/fepopup", func_001C5860);
 
-INCLUDE_ASM("fe/fepopup", func_001C5878);
+INCLUDE_ASM("fe/fepopup", func_001C5878__10cPopupInfoiUii);
+#ifdef SKIP_ASM
+void cPopupInfo::func_001C5878(int index, unsigned int stringID, int defaultOption)
+{
+    mtConfirmation[index].Data = stringID;
+    mtConfirmation[index].eType = 3;
+    mtConfirmation[index].iDefaultOption = defaultOption;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", func_001C58A0);
 

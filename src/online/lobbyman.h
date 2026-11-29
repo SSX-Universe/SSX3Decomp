@@ -89,6 +89,10 @@ public:
     void func_0025D860(const char* room, const char* password); // unnamed; joins a room
     const char* func_0025F150(const char* room); // unnamed
     void func_0025AA98(); // unnamed; called while LobbyApi is set
+    // Unnamed requests the account screens send.
+    void func_0025B6D8(int unknown);
+    void func_0025C1E0(const char* email);
+    void func_0025C3F8(const char* accountName);
     const char* func_0025DA90(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
     void onincomingmsg(LobbyApiMsgT* msg);
     void onuserlistupdate(LobbyApiMsgT* msg);
@@ -135,7 +139,10 @@ public:
     /* 0x4C */ cBXString Unknown4C;
     /* 0x50 */ char Unknown50[0x4];
     /* 0x54 */ LobbyApiRefT* LobbyApi;
-    /* 0x58 */ char Unknown58[0x2C];
+    /* 0x58 */ char Unknown58[0x14];
+    /* 0x6C */ int Unknown6C; // the number of personas
+    /* 0x70 */ char* Unknown70[4]; // their names
+    /* 0x80 */ int Unknown80;
     /* 0x84 */ char* Unknown84;
     /* 0x88 */ char Unknown88[0x1D8];
     /* 0x260 */ tUnknownNetAccount Unknown260;

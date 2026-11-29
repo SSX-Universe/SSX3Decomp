@@ -43,6 +43,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/sectionman | `activate__11cSectionMan13eBELocationID15eSectionManMode` | 98.23% | equivalent | Only the `sky != 49` test after setSky differs: retail does `xori v0,s6,0x31; beqz`, ours `li v0,0x31; beq` (one instruction shorter). Everything else matches with `int sky = 49; if (...)`, which may help load too. Tried: bool and int locals, inline predicates, `sky ^ 49`, `== false` forms and ternary sky declarations; separate locals get hoisted above the loop |
 | main/sectionman | `load__11cSectionMan13eBELocationID15eSectionManMode` | 92.90% | equivalent | Retail keeps the sky default (0x31) and the loop constants in s5-s7 and builds the -1 compare differently; ours shifts the saved registers by one. Tried (3): mode in place or a new variable, the sky default as if or ternary |
 | render/bxps2tex | `func_00367B60__10cPS2TexMani` | 94.79% | equivalent | Only the operands of the last address add are swapped (retail adds the block table to the offset in v1, ours the table into a1). Tried: index and entry-pointer locals, pointer arithmetic, a ternary and if form for the manager, an int* to the flags, an unsigned index |
+| fe/festatenetaccount | `func_001AC408__21cFEUseExistingAccount` | 90.00% | equivalent | Same two checks; retail builds the result with `li v1,1` and `movz v1,zero,v0`, ours with `sltu` |
 
 <!--
 Template for the details section of an entry:
@@ -632,3 +633,6 @@ Matched until #3152 added cDebugLobbyScreen's cBXString members and handlers to 
 difference objdiff reports is the relocation of the second `lui a0, %hi(D_0045D4F8)` (0xF8): ours pairs it as
 `%hi([.rodata])` with `%lo([.rodata]+0xa0)`, retail as `%hi(D_0045D4F8)`. The instruction bytes and the linked ELF are
 identical. Likely fixed once the unit's rodata strings are split out as named symbols.
+## fe/festatenetaccount: `func_001AC408__21cFEUseExistingAccount` (90.00%)
+
+Returns true when both func_001AC360 and func_001AC2B8 do. Only the last two instructions differ (retail `addiu v1,1; movz v1,zero,v0`, ours `sltu v1,zero,v0`). Tried: `return a && b`, early returns, if/else, ternaries and a local holding 1 (bulletin 51) in int and bool.

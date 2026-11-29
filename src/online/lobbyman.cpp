@@ -88,7 +88,7 @@ INCLUDE_ASM("online/lobbyman", func_0025B650__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025B688);
 
-INCLUDE_ASM("online/lobbyman", func_0025B6D8);
+INCLUDE_ASM("online/lobbyman", func_0025B6D8__8LobbyMani);
 
 INCLUDE_ASM("online/lobbyman", func_0025B800__8LobbyMan);
 #ifdef SKIP_ASM
@@ -117,11 +117,11 @@ INCLUDE_ASM("online/lobbyman", func_0025BF18);
 
 INCLUDE_ASM("online/lobbyman", onaccountedited__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025C1E0);
+INCLUDE_ASM("online/lobbyman", func_0025C1E0__8LobbyManPCc);
 
 INCLUDE_ASM("online/lobbyman", onlostaccountrequestsent__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025C3F8);
+INCLUDE_ASM("online/lobbyman", func_0025C3F8__8LobbyManPCc);
 
 INCLUDE_ASM("online/lobbyman", onlostpasswordrequestsent__8LobbyManP12LobbyApiMsgT);
 

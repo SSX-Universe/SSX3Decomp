@@ -65,6 +65,8 @@ public:
     tConfirmElement* getPopupConfirmation(int index);
     void clear(); // PSP name
     void setPopupOptionNames(int index, unsigned int stringID);
+    // Unnamed (PSP has setPopupConfirmation overloads): the string ID an option asks the player to confirm.
+    void func_001C5878(int index, unsigned int stringID, int defaultOption);
     void setPopupType(int type) { meType = type; }
     void setDefaultOption(int option) { miDefaultOption = option; }
     void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; }

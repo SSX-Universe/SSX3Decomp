@@ -32,6 +32,7 @@ public:
     // Unnamed (see docs/unnamed_symbols.md): both walk back from the top of the stack.
     cUIState* func_0039F600();
     cUIState* func_0039F698();
+    cUIState* func_0039FAE8(); // unnamed
 
     /* 0x00 */ cList mStack;
     /* 0x1C */ cList mExplicitStack;
