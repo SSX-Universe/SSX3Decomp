@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/bxutil.h"
 #include "eamath.h"
 #include "camera/cameraalgorithms.h"
 #include "camera/cameratarget.h"
@@ -201,6 +202,42 @@ void cLookAtChaseAlgorithm::updateRotation(float angle)
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupCameraShake__21cLookAtChaseAlgorithmfff);
+#ifdef SKIP_ASM
+void cLookAtChaseAlgorithm::setupCameraShake(float time, float timeRange, float size)
+{
+    ShakeNextXTime = time + timeRange * frand(1.0f);
+    ShakeNextYTime = time + timeRange * frand(1.0f);
+    ShakeNextZTime = time + timeRange * frand(1.0f);
+    float zSize = size * 1.6f;
+    ShakeXTarget = frand(-size, size);
+    ShakeYTarget = frand(-size, size);
+    ShakeZTarget = frand(-zSize, zSize);
+    ShakeLastXTarget = 0.0f;
+    ShakeLastYTarget = 0.0f;
+    ShakeLastZTarget = 0.0f;
+    ShakeXCounter = 0.0f;
+    ShakeYCounter = 0.0f;
+    ShakeZCounter = 0.0f;
+    time *= 0.5f;
+    timeRange *= 0.5f;
+    size *= 0.5f;
+    zSize *= 0.5f;
+    SecondaryShakeNextXTime = time + timeRange * frand(1.0f);
+    SecondaryShakeNextYTime = time + timeRange * frand(1.0f);
+    SecondaryShakeNextZTime = time + timeRange * frand(1.0f);
+    SecondaryShakeXTarget = frand(-size, size);
+    SecondaryShakeYTarget = frand(-size, size);
+    SecondaryShakeZTarget = frand(-zSize, zSize);
+    SecondaryShakeLastXTarget = 0.0f;
+    SecondaryShakeLastYTarget = 0.0f;
+    SecondaryShakeLastZTarget = 0.0f;
+    SecondaryShakeXCounter = 0.0f;
+    SecondaryShakeYCounter = 0.0f;
+    SecondaryShakeZCounter = 0.0f;
+    ShakingLastFrame = false;
+    ShakeBlendOutTime = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateCameraShake__21cLookAtChaseAlgorithmbT1fff);
 

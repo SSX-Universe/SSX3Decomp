@@ -1,6 +1,8 @@
 #ifndef CAMERA_CAMERAALGORITHMS_H
 #define CAMERA_CAMERAALGORITHMS_H
 
+#pragma interface
+
 #include "bx/cubicspline.h"
 #include "animation/animmodel.h"
 #include "common.h"
@@ -173,7 +175,7 @@ class cScriptAlgorithm : public cCameraAlgorithm {
 public:
     cScriptAlgorithm();
     t4Vector getTargetPos();
-    virtual ~cScriptAlgorithm();
+    virtual ~cScriptAlgorithm() {} // inline: derived destructors expand it
     cScriptObjCamera* getScriptObj();
     void setScriptObj(cScriptObjCamera* scriptCamera);
 
@@ -186,6 +188,7 @@ public:
 class cScriptManualAlgorithm : public cScriptAlgorithm {
 public:
     cScriptManualAlgorithm();
+    virtual ~cScriptManualAlgorithm();
     virtual tPose getPose(); // keeps the vtable out of other units
 
     /* 0x30 */ t4Vector Position;
@@ -199,6 +202,7 @@ public:
 class cScriptPointAlgorithm : public cScriptAlgorithm {
 public:
     cScriptPointAlgorithm();
+    virtual ~cScriptPointAlgorithm();
     virtual tPose getPose(); // keeps the vtable out of other units
 
     /* 0x30 */ t4Vector Position;
@@ -212,6 +216,7 @@ public:
 class cScriptTargetAlgorithm : public cScriptAlgorithm {
 public:
     cScriptTargetAlgorithm();
+    virtual ~cScriptTargetAlgorithm();
 
     // Names from the PSP build. Size 0xA0.
     /* 0x30 */ t4Vector Position;
@@ -225,6 +230,7 @@ public:
 class cScriptRelativeAlgorithm : public cScriptAlgorithm {
 public:
     cScriptRelativeAlgorithm();
+    virtual ~cScriptRelativeAlgorithm();
     virtual tPose getPose(); // keeps the vtable out of other units
 
     /* 0x30 */ t4Vector Position;
@@ -321,7 +327,33 @@ public:
     /* 0x1DC */ float LastViewScalar;
     /* 0x1E0 */ char Unknown1E0[0x4C];
     /* 0x22C */ float HalfPipeInitWait;
-    /* 0x230 */ char Unknown230[0x90];
+    /* 0x230 */ char Unknown230[0x24];
+    /* 0x254 */ float ShakeNextXTime;
+    /* 0x258 */ float ShakeNextYTime;
+    /* 0x25C */ float ShakeNextZTime;
+    /* 0x260 */ float ShakeXTarget;
+    /* 0x264 */ float ShakeYTarget;
+    /* 0x268 */ float ShakeZTarget;
+    /* 0x26C */ float ShakeLastXTarget;
+    /* 0x270 */ float ShakeLastYTarget;
+    /* 0x274 */ float ShakeLastZTarget;
+    /* 0x278 */ float ShakeXCounter;
+    /* 0x27C */ float ShakeYCounter;
+    /* 0x280 */ float ShakeZCounter;
+    /* 0x284 */ float SecondaryShakeNextXTime;
+    /* 0x288 */ float SecondaryShakeNextYTime;
+    /* 0x28C */ float SecondaryShakeNextZTime;
+    /* 0x290 */ float SecondaryShakeXTarget;
+    /* 0x294 */ float SecondaryShakeYTarget;
+    /* 0x298 */ float SecondaryShakeZTarget;
+    /* 0x29C */ float SecondaryShakeLastXTarget;
+    /* 0x2A0 */ float SecondaryShakeLastYTarget;
+    /* 0x2A4 */ float SecondaryShakeLastZTarget;
+    /* 0x2A8 */ float SecondaryShakeXCounter;
+    /* 0x2AC */ float SecondaryShakeYCounter;
+    /* 0x2B0 */ float SecondaryShakeZCounter;
+    /* 0x2B4 */ float ShakeBlendOutTime;
+    /* 0x2B8 */ char Unknown2B8[0x8];
     /* 0x2C0 */ int FramesSinceHandplant;
     /* 0x2C4 */ int AirCamSetupCountdown;
     /* 0x2C8 */ int JiggleFrameCount;
@@ -331,7 +363,8 @@ public:
     /* 0x2D8 */ bool HalfPipeCamInitialized;
     /* 0x2DC */ bool BoostingLastFrame;
     /* 0x2E0 */ bool ApplyingAirFunc;
-    /* 0x2E4 */ char Unknown2E4[0xC];
+    /* 0x2E4 */ char Unknown2E4[0x8];
+    /* 0x2EC */ bool ShakingLastFrame; // PSP 0x2D7
     /* 0x2F0 */ bool DoSnap; // PSP 0x2D8
     /* 0x2F4 */ char Unknown2F4[0x10];
     /* 0x304 */ cCubicSplineInterpolant AirTargetSpline; // PSP 0x2EC

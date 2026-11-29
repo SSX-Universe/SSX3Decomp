@@ -1,4 +1,8 @@
 #ifdef SKIP_ASM
+#pragma implementation "cameraalgorithms.h"
+#endif
+
+#ifdef SKIP_ASM
 // The unit that holds the out-of-line copies of the header's inlines.
 #pragma implementation "cameratriggervolumes.h"
 #endif
@@ -149,7 +153,7 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176320);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_16cScriptAlgorithm);
 #ifdef SKIP_ASM
-cScriptAlgorithm::~cScriptAlgorithm() {}
+// Emitted from the header's inline destructor (#pragma implementation).
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", getTargetPos__16cScriptAlgorithm);
@@ -161,12 +165,24 @@ t4Vector cScriptAlgorithm::getTargetPos()
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_22cScriptManualAlgorithm);
+#ifdef SKIP_ASM
+cScriptManualAlgorithm::~cScriptManualAlgorithm() {}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_21cScriptPointAlgorithm);
+#ifdef SKIP_ASM
+cScriptPointAlgorithm::~cScriptPointAlgorithm() {}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_22cScriptTargetAlgorithm);
+#ifdef SKIP_ASM
+cScriptTargetAlgorithm::~cScriptTargetAlgorithm() {}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_24cScriptRelativeAlgorithm);
+#ifdef SKIP_ASM
+cScriptRelativeAlgorithm::~cScriptRelativeAlgorithm() {}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176428);
 
