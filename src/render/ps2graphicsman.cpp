@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
+#include "render/ps2gridmesh.h"
 #include "eamath.h"
 #include "realmem.h"
 #include "eekernel.h"
@@ -461,19 +462,80 @@ cLineBuilder::cLineBuilder(unsigned long*& packet)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00384DC0);
+INCLUDE_ASM("render/ps2graphicsman", func_00384DC0__12cLineBuilder);
+#ifdef SKIP_ASM
+// Pads the packet to a quadword and writes the open strip's tags (its vertex count in the GIF tag).
+void cLineBuilder::func_00384DC0()
+{
+    if (Unknown10 & 1) {
+        *mpUncached++ = 0;
+    }
+    Unknown0C[0] = (unsigned long)0x14000000 << 32 | 1;
+    Unknown0C[1] = 0;
+    Unknown0C[2] = 0x4A;
+    Unknown0C[3] = 0;
+    Unknown0C[4] = Unknown10 | 0x8000 | (unsigned long)0xD000 << 46;
+    Unknown0C[5] = 0x521;
+    Unknown0C += 6;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00384E50);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00384FD0);
+INCLUDE_ASM("render/ps2graphicsman", func_00384FD0__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector);
+#ifdef SKIP_ASM
+// RGBAQ, ST and XYZ for one vertex (pos.w is Q).
+// 81.6%: S reaches the packet through mfc1, not the stack (see docs/problematic_functions.md).
+void cLineBuilder::func_00384FD0(const tUnknownLineVertex& vertex, const t4Vector& pos)
+{
+    mpUncached[0] = vertex.R | (unsigned long)vertex.G << 8 | (unsigned long)vertex.B << 16 |
+                    (unsigned long)vertex.A << 24 | (unsigned long)*(const int*)&pos.w << 32;
+    union {
+        float f;
+        unsigned int i;
+    } t;
+    float s = vertex.U * pos.w;
+    t.f = vertex.V * pos.w;
+    mpUncached[1] = *(unsigned int*)&s | (unsigned long)t.i << 32;
+    mpUncached[2] = (int)pos.x | (unsigned long)(int)pos.y << 16 | (unsigned long)(int)(pos.z * pos.w) << 32;
+    mpUncached += 3;
+    Unknown10++;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003850A8);
+INCLUDE_ASM("render/ps2graphicsman", func_003850A8__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector);
+#ifdef SKIP_ASM
+void cLineBuilder::func_003850A8(const tUnknownLineVertex& vertex, const t4Vector& pos)
+{
+    if (Unknown08 == 0) {
+        Unknown08 = mpUncached;
+        mpUncached += 4;
+    } else if (Unknown0C != 0) {
+        func_00384DC0();
+    }
+    Unknown0C = mpUncached;
+    mpUncached += 6;
+    Unknown10 = 0;
+    func_00384FD0(vertex, pos);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00385138);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00385260);
+INCLUDE_ASM("render/ps2graphicsman", _$_9cGridMesh);
+#ifdef SKIP_ASM
+cGridMesh::~cGridMesh()
+{
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00385290);
+INCLUDE_ASM("render/ps2graphicsman", _$_12cPS2GridMesh);
+#ifdef SKIP_ASM
+cPS2GridMesh::~cPS2GridMesh()
+{
+    delete[] Unknown19C;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_003852E8);
 
@@ -483,11 +545,29 @@ INCLUDE_ASM("render/ps2graphicsman", func_00385530);
 
 INCLUDE_ASM("render/ps2graphicsman", func_003856B8);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00385A38);
+INCLUDE_ASM("render/ps2graphicsman", func_00385A38__12cPS2GridMeshPsiRC8t3Vector);
+#ifdef SKIP_ASM
+// 97.7%: register choice only (see docs/problematic_functions.md).
+void cPS2GridMesh::func_00385A38(short* verts, int index, const t3Vector& pos)
+{
+    t3Vector p(pos.x * PackScale, pos.y * PackScale, pos.z * PackScale);
+    short* v = &verts[index + index * 2];
+    v[2] = (int)p.z;
+    v[0] = (int)p.x;
+    v[1] = (int)p.y;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00385AA0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00385BA0);
+INCLUDE_ASM("render/ps2graphicsman", func_00385BA0__12cPS2GridMeshPsiRC8t2Vector);
+#ifdef SKIP_ASM
+void cPS2GridMesh::func_00385BA0(short* uvs, int index, const t2Vector& uv)
+{
+    uvs[index * 2 + 0] = (int)(uv.x * 4096.0f);
+    uvs[index * 2 + 1] = (int)(uv.y * 4096.0f);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00385BE0);
 

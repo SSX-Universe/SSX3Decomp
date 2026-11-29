@@ -667,3 +667,13 @@ Same calls; only the branches around the two tests (player 1 confirmed and playe
 ## fe/festatenetaccount: `func_001AC408__21cFEUseExistingAccount` (90.00%)
 
 Returns true when both func_001AC360 and func_001AC2B8 do. Only the last two instructions differ (retail `addiu v1,1; movz v1,zero,v0`, ours `sltu v1,zero,v0`). Tried: `return a && b`, early returns, if/else, ternaries and a local holding 1 (bulletin 51) in int and bool.
+## render/ps2graphicsman: `func_00384FD0__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector` (81.6%)
+
+Same three packet words. Retail moves the S float to an int through the stack (`swc1`/`lw`, sign-extended) and T with
+`mfc1`. Ours uses `mfc1` and zero-extends S. A signed S (`*(int*)&s` or a signed union) crashes cc1plus ("insn does not
+satisfy its constraints", a sign_extend from an FPU register). A {float, float}/unsigned long union is worse (64%).
+
+## render/ps2graphicsman: `func_00385A38__12cPS2GridMeshPsiRC8t3Vector` (97.7%)
+
+The register choice for the three halfword stores differs. `index + index * 2` gets retail's shift-add address (`index * 3` gives `mult`).
+

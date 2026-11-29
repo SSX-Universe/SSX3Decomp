@@ -138,14 +138,30 @@ public:
 };
 
 // Writes GS line primitives into a packet. Only what decompiled code uses is declared.
+// One line vertex as cLineBuilder reads it (no source name): texture coordinates and the colour bytes.
+struct tUnknownLineVertex {
+    /* 0x00 */ float U;
+    /* 0x04 */ float V;
+    /* 0x08 */ char Unknown08[0x8];
+    /* 0x10 */ unsigned int R;
+    /* 0x14 */ unsigned int G;
+    /* 0x18 */ unsigned int B;
+    /* 0x1C */ unsigned int A;
+};
+
 class cLineBuilder {
 public:
     cLineBuilder(unsigned long*& packet);
+    // Unnamed; see docs/unnamed_symbols.md.
+    void func_00384DC0();                                                     // closes the open strip
+    void func_00384FD0(const tUnknownLineVertex& vertex, const t4Vector& pos); // adds a vertex
+    void func_003850A8(const tUnknownLineVertex& vertex, const t4Vector& pos); // starts a strip
 
     /* 0x00 */ unsigned long** mppPacket;
     /* 0x04 */ unsigned long* mpUncached; // the packet pointer in the uncached-accelerated segment
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
+    /* 0x08 */ unsigned long* Unknown08;  // the packet's header, reserved by the first strip
+    /* 0x0C */ unsigned long* Unknown0C;  // the open strip's tag
+    /* 0x10 */ int Unknown10;             // the open strip's vertex count
 };
 
 #endif /* RENDER_PS2GRAPHICSMAN_H */
