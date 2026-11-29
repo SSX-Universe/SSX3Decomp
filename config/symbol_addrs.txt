@@ -3100,6 +3100,7 @@ ASYNCSYS_OnAsyncMainMemAlloc__12cBankManageriii = 0x0028BEE0; //type:func
 ASYNCSYS_OnAsyncMainMemSize__12cBankManageri = 0x0028BF10; //type:func
 ASYNCSYS_OnEndAsyncLoad__12cBankManagerii17eAsyncSysEndStatePcPvi = 0x0028BF38; //type:func
 func_0028E888__9cSSXAudio = 0x0028E888; //type:func
+func_0028E8C0__9cSSXAudioii = 0x0028E8C0; //type:func
 func_0028F140__9cSSXAudioi = 0x0028F140; //type:func
 func_0028F200__9cSSXAudio = 0x0028F200; //type:func
 func_0028F2C0__9cSSXAudio = 0x0028F2C0; //type:func
