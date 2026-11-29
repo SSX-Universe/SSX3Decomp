@@ -667,3 +667,15 @@ Same calls; only the branches around the two tests (player 1 confirmed and playe
 ## fe/festatenetaccount: `func_001AC408__21cFEUseExistingAccount` (90.00%)
 
 Returns true when both func_001AC360 and func_001AC2B8 do. Only the last two instructions differ (retail `addiu v1,1; movz v1,zero,v0`, ours `sltu v1,zero,v0`). Tried: `return a && b`, early returns, if/else, ternaries and a local holding 1 (bulletin 51) in int and bool.
+
+## camera/trigger/cameratriggervolumes: getBoundaryPointClosestTo__9cCTVolumeRC8t4Vectorf (99.10%)
+
+`cCTVolume::getBoundaryPointClosestTo`. Same size; the only differences are two swapped stack temporaries inside the
+first loop (`center + delta * scale`) and the order of the `distance` register copy against the first call's argument
+set-up. Tried: the expression as one statement, a named step or next vector, compound operators and both declaration
+orders of `scale`. The box slot is only freed early (as retail does) through `tBoundBox::getCenter()`.
+
+Not attempted in this unit: both `containsPoint` overrides and the trigger cameras' getPose/snap/update (they need an
+axis-angle matrix helper or long VU0 float code). 0x00176270-0x00176320 and 0x00176438 look like this unit's local
+copies of header inlines (the cCameraAlgorithm set matches in slot order).
+

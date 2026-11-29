@@ -92,6 +92,9 @@ public:
     virtual bool containsPoint(const t4Vector& point);
 };
 
+// The largest of the three components (unnamed; see docs/unnamed_symbols.md).
+float func_001731C0(const t3Vector& v);
+
 // Reads an ellipse volume from a trigger file buffer and returns the bytes read (unnamed; see
 // docs/unnamed_symbols.md).
 int get_cCTVolumeEllipse(char** buffer, cCTVolumeEllipse& volume);

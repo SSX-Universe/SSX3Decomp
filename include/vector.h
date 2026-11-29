@@ -68,6 +68,7 @@ struct t3Vector {
         y = y_;
         z = z_;
     }
+    t3Vector operator+(const t3Vector& v) const { return t3Vector(x + v.x, y + v.y, z + v.z); }
     t3Vector operator-(const t3Vector& v) const { return t3Vector(x - v.x, y - v.y, z - v.z); }
     float operator~() const; // length (t3vect::operator~ in the PSP build)
     t3Vector operator!() const; // unit vector, or the vector itself when its length is 0 (t3vect::operator!)
@@ -457,6 +458,7 @@ struct tBoundBox {
         MinPoint = point;
         MaxPoint = point;
     }
+    t4Vector getCenter() { return (MinPoint + MaxPoint) * 0.5f; } // PSP name
     // Grows the box by amount on every side.
     void expand(float amount)
     {
