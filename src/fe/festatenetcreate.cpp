@@ -300,7 +300,7 @@ INCLUDE_RODATA("fe/festatenetcreate", D_00464D50);
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BC990);
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BCB58);
+INCLUDE_ASM("fe/festatenetcreate", __17cFEStateLobbyMenuP9cUIEngine);
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BCC30);
 
@@ -458,7 +458,7 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BF758);
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BFAE0);
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BFBB8);
+INCLUDE_ASM("fe/festatenetcreate", __22cFEStateOnlineMainMenuP9cUIEngine);
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BFBF8);
 

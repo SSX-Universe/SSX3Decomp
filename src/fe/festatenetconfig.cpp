@@ -232,7 +232,7 @@ void cFEStateOnlineCharacterSelect::onPopupEvent(cUIState* state, unsigned int e
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B1F18__29cFEStateOnlineCharacterSelectP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B1F88);
+INCLUDE_ASM("fe/festatenetconfig", __16cFEStateChatRoomP9cUIEngine);
 
 INCLUDE_ASM("fe/festatenetconfig", _$_16cFEStateChatRoom);
 #ifdef SKIP_ASM

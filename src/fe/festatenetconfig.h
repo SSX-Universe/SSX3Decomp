@@ -50,6 +50,7 @@ public:
 // The online chat room (retail vtable 0x0046AE58, size 0x73C).
 class cFEStateChatRoom : public cUnknownFEStateNet {
 public:
+    cFEStateChatRoom(cUIEngine* engine); // allocation tag "cFEStateChatRoom"
     virtual ~cFEStateChatRoom();
     virtual void onMenuGainFocus(cUIGroup* group);
     virtual void onGainFocus(cUIState* state);

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,649 | 37.39% |
+| Matching | 5,650 | 37.40% |
 | Partial | 66 | 0.44% |
-| Not started | 9,392 | 62.17% |
+| Not started | 9,391 | 62.16% |
 | **Total** | **15,107** | |
 
-Code matched: 653,704 of 3,330,556 bytes (19.63%).
+Code matched: 653,856 of 3,330,556 bytes (19.63%).
 
 ## Per-file summary
 
@@ -139,6 +139,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `be/beintbagt` | 11 | 0 | 11 | 22 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
+| `fe/festatenetaccount` | 10 | 1 | 137 | 148 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/gamestate` | 11 | 0 | 10 | 21 |
 | `main/ssxapp` | 11 | 0 | 6 | 17 |
@@ -151,7 +152,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
-| `fe/festatenetaccount` | 9 | 1 | 138 | 148 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uianimation` | 10 | 0 | 2 | 12 |
@@ -9983,7 +9983,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUnknownFEStateNet::func_001DE868` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet::func_001DE868(cUIState *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE870`
 
@@ -26136,7 +26136,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-9 matching, 1 partial, 138 not started (148 total)
+10 matching, 1 partial, 137 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26147,6 +26147,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownFEStateNet::func_001A9638(cUIState *, unsigned int)` | Matching | 100.00% | 48 |
 | `cUnknownFEStateNet::func_001A9268(cUIState *, unsigned int)` | Matching | 99.64% | 112 |
 | `cUnknownFEStateNet::onPopupEvent(cUIState *, unsigned int)` | Matching | 97.96% | 216 |
+| `cUnknownFEStateNet::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.11% | 152 |
 | `cUnknownFEStateNet::func_001A93D0(cUIState *, unsigned int)` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet::onCreateScreen` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet::createPopup` | Partial | 88.75% | 112 |

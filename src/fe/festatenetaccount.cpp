@@ -3,6 +3,7 @@
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "fe/festatenetbase.h"
+#include "fe/festatenethelppopup.h"
 #include "ui/uistatestack.h"
 #include "fe/festatenetconfig.h"
 #include "fe/fepopup.h"
@@ -147,6 +148,18 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A8828);
 INCLUDE_ASM("fe/festatenetaccount", updateSkip__29cFEStateOnlineCharacterSelect);
 
 INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__18cUnknownFEStateNetP8cUIThingUi);
+#ifdef SKIP_ASM
+// Event 7 opens the help popup.
+void cUnknownFEStateNet::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget && event == 7) {
+        cFEStateNetHelpPopup* help = new ("cFEStateNetHelpPopup", 0x100, 0) cFEStateNetHelpPopup(mpEngine, this);
+        help->Unknown50 = 1;
+        func_001DE868(help);
+        mpEngine->getStateStack()->pushPopup(help);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A89B0__18cUnknownFEStateNet);
 

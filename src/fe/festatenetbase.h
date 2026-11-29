@@ -26,7 +26,7 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int handleEvent(int event, void* data);
     // The base's own slots after cUIState's (0xCC-0x104); the reward-style names come from the derived screens.
-    virtual void func_001DE868();
+    virtual void func_001DE868(cUIState* popup); // onWidgetEvent passes its help popup
     virtual void func_001A89B0();
     virtual const cTextureElement* getTextureElement(int index);
     virtual void allocRewards();
