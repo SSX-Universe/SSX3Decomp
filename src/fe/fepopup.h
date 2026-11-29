@@ -261,7 +261,7 @@ public:
     virtual void setDefaultButton(unsigned int button);
     virtual void setButtonText(unsigned short* text, unsigned int button);
     virtual void setMessage(unsigned short* message);
-    void initPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e);
+    virtual void initPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e);
     static void setUsePreFE(bool use) { mUsePreFE = use; }
 
     static bool mUsePreFE;

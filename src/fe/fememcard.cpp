@@ -391,6 +391,25 @@ void cFEMemCard::callbackFileChecked()
 #endif
 
 INCLUDE_ASM("fe/fememcard", getPopup__10cFEMemCardPUsbT2iT2T2);
+#ifdef SKIP_ASM
+// Shows a message in the status popup, opening the popup if it isn't up yet.
+void cFEMemCard::getPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e)
+{
+    if (mInstance->mPopupType != 22) {
+        mIsStatusPopupOn = false;
+    }
+    if (mStatusPopup != 0) {
+        mStatusPopup->initPopup(message, a, b, c, d, e);
+    } else {
+        mStatusPopup = new ("cFEPopupConfirm", 0x100, 0)
+            cFEPopupConfirm(mInstance->getEngine(), mInstance, message, a, b, c, d, e);
+        getEngine()->mStateStack.pushPopup(mStatusPopup);
+    }
+    if (mInstance->mPopupType == 1) {
+        mStatusPopup->setDefaultButton(1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", exitDelete__10cFEMemCard);
 #ifdef SKIP_ASM
