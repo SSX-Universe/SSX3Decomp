@@ -59,6 +59,18 @@ public:
     /* 0xA */ short mCurrentDifficulty;        // PSP 0x2FA
 };
 
+// Free ride. Only the members used by decompiled code are declared.
+class cGMFreerideHandler : public cGameModeHandler {
+public:
+    virtual void init();
+};
+
+// The rival version of a points event. Only the members used by decompiled code are declared.
+class cGMRivalPointHandler : public cGameModeHandler {
+public:
+    virtual void init();
+};
+
 class cGameModeMan;
 
 // A second pointer to the game mode manager, which getGM sets (see docs/unnamed_symbols.md).
