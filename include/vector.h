@@ -12,6 +12,14 @@ struct t2Vector {
     }
 
     t2Vector operator+(const t2Vector& v) const { return t2Vector(x + v.x, y + v.y); }
+    t2Vector operator-() const { return t2Vector(-x, -y); }
+    t2Vector operator*(float scale) const { return t2Vector(x * scale, y * scale); }
+    t2Vector& operator+=(const t2Vector& v)
+    {
+        x += v.x;
+        y += v.y;
+        return *this;
+    }
 
     /* 0x0 */ float x;
     /* 0x4 */ float y;
