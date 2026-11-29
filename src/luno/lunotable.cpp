@@ -5,6 +5,15 @@
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("luno/lunotable", writeToReplayFrame__CQ24luno9cLunoFuncP14cBxReplayFramePCc);
+#ifdef SKIP_ASM
+void luno::cLunoFunc::writeToReplayFrame(cBxReplayFrame* frame, const char* base) const
+{
+    int offset = reinterpret_cast<const char*>(Chunk) - base;
+    frame->write(reinterpret_cast<const char*>(&offset), sizeof(offset));
+    int funcNum = FuncNum;
+    frame->write(reinterpret_cast<const char*>(&funcNum), sizeof(funcNum));
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno9cLunoFuncP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
