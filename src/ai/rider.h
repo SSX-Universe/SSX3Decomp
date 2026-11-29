@@ -204,7 +204,8 @@ public:
     /* 0x380 */ t4Vector LastGroundNormal;
     /* 0x390 */ t4Vector DampGroundNormal;
     /* 0x3A0 */ t4Vector SlipDir; // PSP 0xFB0
-    /* 0x3B0 */ char Unknown3B0[0x50];
+    /* 0x3B0 */ t4Vector DigDir; // PSP 0xFC0
+    /* 0x3C0 */ char Unknown3C0[0x40];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
     /* 0x420 */ char Unknown420[0x10];
     /* 0x430 */ tResourceID PatchRID; // the ground patch under the rider (PSP 0x1040)
@@ -368,6 +369,8 @@ public:
     void flagEventMissionSuccess(int peak, int cash);
     void flagEventReaction(eReactionType type, float delay);
     void checkForReaction();
+    void doChangeFakie();
+    void snapAxisIncrement(float& y, float& x, float step, float eps);
     void flagEventPathCheckpoint(const tPathCheckpoint* checkpoint);
     void flagEventPathEvent(const struct tPathEventNode* event, bool unknown1, bool unknown2);
     void flagEventBump(cRider* other);
