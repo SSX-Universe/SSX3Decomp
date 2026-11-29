@@ -87,7 +87,9 @@ public:
     virtual bool onLoseTransition();
     virtual void onRender2D();
     virtual bool onGainTransition(bool gained);
+    virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
+    void func_001D2638(); // unnamed; called once the movie is to be closed
 
     /* 0x048 */ char mVideoFileName[256];
     /* 0x148 */ char mAudioFileName[256]; // empty when there is no separate audio

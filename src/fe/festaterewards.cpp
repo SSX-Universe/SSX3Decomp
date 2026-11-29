@@ -22,6 +22,8 @@
 #include "fe/fecustom.h"
 #include "be/beintplayer.h"
 #include "util/bxustr.h"
+#include "movie/movieplayer.h"
+#include "ui/uiinput.h"
 
 INCLUDE_ASM("fe/festaterewards", handleQuickKeyPress__14cKeyboardPopupi);
 #ifdef SKIP_ASM
@@ -525,6 +527,19 @@ void cFEStateVideoPlayer::onRender2D()
 #endif
 
 INCLUDE_ASM("fe/festaterewards", onUpdate__19cFEStateVideoPlayer);
+#ifdef SKIP_ASM
+void cFEStateVideoPlayer::onUpdate()
+{
+    if (mpMoviePlayer != 0) {
+        mUpdatedOnce = true;
+        mpMoviePlayer->asyncUpdate();
+        if ((mStopPending && mRenderOnce) || mpMoviePlayer->mbMovieFinished) {
+            func_001D2638();
+        }
+    }
+    cUIState::onUpdate();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onInputBegin__19cFEStateVideoPlayerP8cUIInput);
 #ifdef SKIP_ASM
@@ -555,7 +570,7 @@ void cFEStateVideoPlayer::setVideoSourceFiles(const char* videoFileName, const c
 
 INCLUDE_ASM("fe/festaterewards", func_001D25E8__19cFEStateVideoPlayer);
 
-INCLUDE_ASM("fe/festaterewards", func_001D2638);
+INCLUDE_ASM("fe/festaterewards", func_001D2638__19cFEStateVideoPlayer);
 
 INCLUDE_ASM("fe/festaterewards", cFEStateMountainRoom_cFEStateMountainRoom);
 
