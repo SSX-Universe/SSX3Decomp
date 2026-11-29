@@ -1,5 +1,7 @@
 #include "common.h"
 #include "ui/uiinput.h"
+#include "ui/uisound.h"
+#include "sound/musicsys.h"
 #include "ustr.h"
 #include "main/ssxapp.h"
 #include "be/beintoption.h"
@@ -26,6 +28,10 @@
 #include "fe/festatecharequip.h"
 #include <stdio.h>
 #include "ui/uiinput.h"
+
+#ifdef SKIP_ASM
+extern cUISoundInterface D_004A5A58; // the silent default sound interface
+#endif
 
 INCLUDE_ASM("fe/festaterewards", handleQuickKeyPress__14cKeyboardPopupi);
 #ifdef SKIP_ASM
@@ -287,7 +293,21 @@ INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_updateHelpText);
 
 INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_updateRow);
 
-INCLUDE_ASM("fe/festaterewards", func_001D0B00);
+INCLUDE_ASM("fe/festaterewards", unknownSlot40__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+// Redraws every visible row and the counters.
+void cFEStateRewardGalleryBase::unknownSlot40()
+{
+    for (int i = 0; i < mMaxRewardRows; i++) {
+        unknownSlot39(i);
+    }
+    updateArrows();
+    unknownSlot45();
+    updateCounter();
+    unknownSlot41();
+    unknownSlot42();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D0BC8__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
@@ -950,6 +970,18 @@ void cFEStateVideoPlayer::setVideoSourceFiles(const char* videoFileName, const c
 #endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D25E8__19cFEStateVideoPlayer);
+#ifdef SKIP_ASM
+// Starts the movie.
+void cFEStateVideoPlayer::func_001D25E8()
+{
+    reinterpret_cast<cMusicSys*>(&cAudioInterface::bxAudio()->Unknown118)->func_002B3A70();
+    mOptions.bSoundOn = true;
+    mpMoviePlayer->init(mOptions);
+    mpMoviePlayer->asyncPlay();
+    mRenderOnce = false;
+    mUpdatedOnce = false;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D2638__19cFEStateVideoPlayer);
 #ifdef SKIP_ASM
@@ -1001,7 +1033,27 @@ void cFEStateMountainRoom::onGainFocus(cUIState* state)
 
 INCLUDE_ASM("fe/festaterewards", cFEStateMountainRoom_onWidgetCreate);
 
-INCLUDE_ASM("fe/festaterewards", func_001D2EA0);
+INCLUDE_ASM("fe/festaterewards", onInputBegin__20cFEStateMountainRoomP8cUIInput);
+#ifdef SKIP_ASM
+bool cFEStateMountainRoom::onInputBegin(cUIInput* input)
+{
+    bool shown = Unknown048 != 0 && Unknown048->isVisible();
+    if (shown) {
+        if (input->isPrevious()) {
+            // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
+            cUIEngine* engine = getEngine();
+            cUISoundInterface* sound = engine->mpSound;
+            if (!sound) {
+                sound = &D_004A5A58;
+            }
+            sound->playSound(3);
+            Unknown048->setVisible(false);
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onWidgetMenu__20cFEStateMountainRoomP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -1130,7 +1182,27 @@ void cFEStatePeakRoom::onGainFocus(cUIState* state)
 
 INCLUDE_ASM("fe/festaterewards", func_001D3C80);
 
-INCLUDE_ASM("fe/festaterewards", func_001D3E08);
+INCLUDE_ASM("fe/festaterewards", onWidgetMenu__16cFEStatePeakRoomP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// A trophy that isn't owned can't be selected.
+int cFEStatePeakRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg)
+{
+    switch (event) {
+    case 8:
+    case 9:
+        return 0x100;
+    case 6: {
+        cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        cUIThing* item = static_cast<cUIThing*>(menu->mList.getByIndex(arg));
+        if (!reward->isTrophyOwned(mUserNum, mCharID, mPeakNum, item->getMiscData())) {
+            return 0x10;
+        }
+        break;
+    }
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D3EC8__16cFEStatePeakRoomi);
 #ifdef SKIP_ASM
@@ -1187,7 +1259,32 @@ int cFEStateTrophyRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D4698);
+INCLUDE_ASM("fe/festaterewards", onWidgetEvent__18cFEStateTrophyRoomP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateTrophyRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 6: {
+        if (Unknown048) {
+            Unknown048->setVisible(false);
+        }
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, Unknown054);
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    case 1:
+        Unknown09C = widget->getMiscData();
+        func_001D47A0(widget->getMiscData());
+        func_001D4890(widget->getMiscData());
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onUpdate__18cFEStateTrophyRoom);
 #ifdef SKIP_ASM
@@ -1200,9 +1297,9 @@ void cFEStateTrophyRoom::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D47A0);
+INCLUDE_ASM("fe/festaterewards", func_001D47A0__18cFEStateTrophyRoomi);
 
-INCLUDE_ASM("fe/festaterewards", func_001D4890);
+INCLUDE_ASM("fe/festaterewards", func_001D4890__18cFEStateTrophyRoomi);
 
 INCLUDE_ASM("fe/festaterewards", func_001D4918);
 
@@ -1354,7 +1451,19 @@ INCLUDE_RODATA("fe/festaterewards", D_00467708);
 
 INCLUDE_RODATA("fe/festaterewards", D_00467720);
 
-INCLUDE_ASM("fe/festaterewards", func_001D4BC8);
+INCLUDE_ASM("fe/festaterewards", __19cFEStateRewardsRoomP9cUIEngineci);
+#ifdef SKIP_ASM
+cFEStateRewardsRoom::cFEStateRewardsRoom(cUIEngine* engine, char userNum, int arg)
+    : cFEState(engine)
+{
+    mHashName = 46;
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+    Unknown04C = arg;
+    mCharID = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                  ->getPlayerCharID(mUserNum);
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__19cFEStateRewardsRoom);
 #ifdef SKIP_ASM
@@ -1402,7 +1511,31 @@ void cFEStateRewardsRoom::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D4EA8);
+INCLUDE_ASM("fe/festaterewards", onWidgetEvent__19cFEStateRewardsRoomP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateRewardsRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 1: // retail tests below 5 separately, so there is an empty lower case
+        break;
+    case 5: {
+        cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
+        getEngine()->getStateStack()->push(next);
+        break;
+    }
+    case 6: {
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onWidgetMenu__19cFEStateRewardsRoomP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -1421,4 +1554,16 @@ int cFEStateRewardsRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
 #endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D4F90__19cFEStateRewardsRoomiP8cUIThing);
+#ifdef SKIP_ASM
+// Writes the "owned / total" count of one reward kind.
+void cFEStateRewardsRoom::func_001D4F90(int rewardType, cUIThing* widget)
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    int total = reward->getTotalNumRewards(rewardType);
+    int owned = reward->getNumOwnedRewards(mUserNum, mCharID, rewardType);
+    char text[256];
+    sprintf(text, "%d / %d", owned, total);
+    static_cast<cUIText*>(widget)->setAsciiString(text);
+}
+#endif
 

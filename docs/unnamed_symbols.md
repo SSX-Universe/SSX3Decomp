@@ -358,3 +358,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - sound/ssxmusic: the unnamed cSSXAudio music helpers declared under "Music helpers" in sound/ssxaudio.h; `cMusicSys::func_002B3AC0`, and vtable slot 4 (+0x20, `unknownSlot4`), which sends a music event.
 - fe/festatecharsetup: `cFEStateCharSetup::func_001831D0(int)` and `func_00182EC0()` drive the 3D character of the character screens.
 - be/beintreward cBERewardInterface `func_00159C68` (the per-rider form of awardUser) and cBEUserAwards `func_0015A768` (reads the int array at 0x174, past what clear() zeroes) keep func_ names.
+- fe/festaterewards cFEStateTrophyRoom: `func_001D47A0(int)` and `func_001D4890(int)` update the screen for the highlighted trophy (called from onWidgetEvent); 4890 hides or shows the object at 0x4C and fills it through setChallengeStats.
