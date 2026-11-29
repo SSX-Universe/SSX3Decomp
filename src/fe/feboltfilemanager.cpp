@@ -273,7 +273,7 @@ INCLUDE_ASM("fe/feboltfilemanager", func_0019D738);
 
 INCLUDE_ASM("fe/feboltfilemanager", func_0019D8B8);
 
-INCLUDE_ASM("fe/feboltfilemanager", func_0019DA10);
+INCLUDE_ASM("fe/feboltfilemanager", func_0019DA10__23tUnknownBoltFileManageriPCciii);
 
 INCLUDE_ASM("fe/feboltfilemanager", func_0019DC20__23tUnknownBoltFileManagerii);
 

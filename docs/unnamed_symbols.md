@@ -31,7 +31,6 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `0x0029B430` `cSSXAudio::func_0029B430(cRider*, int, int)`: called by `cRiderMetrix::earnNameAndPoints` after uber tricks, where the PSP calls `cSSXAudio::LandedUberTrick(cRider*, int, int)`.
 - Callees of `cRiderMetrix::updateStaticHUD`, with the PSP call each one stands in for: `0x001298C8` (`AITick`, now named AITick__Fv), `0x0029A7D8` (`cSSXAudio::PointsEvent`), `0x0029B0E0` (`StartUberSpin`), `0x0029B3C0` (`EndUberSpin`), `0x00299638` (`MaxPowerEvent`), `0x002997B8` (`LoseMaxPowerEvent`).
 
-- `0x001D0180` and `0x001CFE60` `cFEStateRewardGalleryBase` members (fe/festaterewards): called by its onCreateScreen; the second only when bit 3 of mLoadingState is clear. They look like the PSP's loadRewards and loadIcons (not confirmed).
 - fe/festatecareerstats: `func_001F6F30__19cFEStateCareerStats` and `func_001F5A38__19cFEStateCareerStats`, the two members cFEStateCareerStats::onCreateScreen calls after clearing the statistics.
 
 ## Data
@@ -131,14 +130,9 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   `cGame::func_00244888()` updates the view manager's stream focus and, the first time the stream isn't ready, sets
   +0x9C and +0xA0. `func_00244520(cGameModeMan*)` sets D_004A2C70. `tUnknownVtable47D0E8` is the class of the vtable
   at 0x0047D0E8 (slot 2 returns its argument, slot 3 returns 1; slot 1 is func_002443C0).
-- `cFEStateMountainRoom::func_001D32E0()` (0x001D32E0): what accepting item 0 of the mountain room does.
 - `func_001CE6F0(int a, int b)` (fe/festaterewards): counts the entries of `D_0045AAD8[a][b]` (5 two-byte
   entries) before the first negative one.
-- `cFEStateRewardGalleryBase::func_001D0238()` / `func_001CFF10()`: both run from the galleries' onUpdate;
-  probably the PSP updateIconsLoad / updateRewardsLoad, not confirmed.
-- `cFEStatePreviewReward::func_001D2198()`: run by onUpdate while a texture file is loading.
-- `cFEStateMountainRoom::func_001D31C0()` (run by onUpdate unless Unknown0BC is -1) and `func_001D3340()` (run by
-  onGainFocus); `cFEStateTrophyRoom::func_001D4A20()` (run by onUpdate while Unknown05C is positive).
+- fe/festaterewards: `cFEStateMountainRoom::func_001D3340()` (run by onGainFocus) is probably the PSP updateMarkers.
 - `cFEStatePeakRoom::func_001D3EC8(int trophy)` (0x001D3EC8): sets the help text for a peak trophy, "select
   goal" when it's owned, "locked goal" otherwise.
 - `0x002668E8` `func_002668E8(void*)` and `D_004A33F0`: the object of the online/usbkeyboard unit (destroyed by func_002667C0); `cSSXApp::preUpdate` calls func_002668E8 on it each frame. Class not named yet.
@@ -215,8 +209,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   the PS2; update and gainFocus pass it.
 - visualfx/transitionman: `D_004A3B1C` is the small-data word cTransitionObj::operator new returns when all four buffers
   are in use (zero in the data; the PSP asserts there, then loads a global too).
-- `func_001D2150` (cFEStatePreviewReward member, fe/festaterewards): takes a reward picture's texture file name and stores
-  func_0019DA10's result in mTextureFileIndex (0x6C).
 - `func_0029D8E0` (cSSXAudio member): called by cWScriptMission::processComplete after the mission ends.
 - intersect/tree: `D_004FF640`, eight t4Vectors that `SphereTree::init` copies into `axis`.
 - `0x001567B8` `cBEProfileLib::func_001567B8(int)`: calls func_00151600(record, index, argument) on each of the ten character records of a profile row (cBELibrary::newProfile passes 1; loadData calls it too).
@@ -225,7 +217,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   the animation id.
 - replay/playbackman: `D_004A3410` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
 - visualfx/avalanche: `D_004D5B70` (2048 tBxVertex, line vertices) and `D_004EDB70` (32 tBxVertex), set up by `cAvalanche::init`.
-- `0x001D0BC8` `cFEStateRewardGalleryBase` member (fe/festaterewards): writes the "page x of y" text and shows the shoulder button prompts when there is more than one page. The PSP map has no method for it.
 - `D_004A3AFC` (visualfx/splashfx.h): state of the effects' random stream used by the inline `FXRand`.
 - `func_003E1530(handle)` (EA STREAM library, declared in world/streamman.h): cStreamMan::update treats nonzero as the queued file being finished.
 - path/pathsys: `func_0026A9B0__C5cPathRC8t4Vector` (cPath member) returns how far a position is from the path bounds (0 inside); cPathSys::getNearTrackPaths ranks the track paths by it.
@@ -361,7 +352,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - apt: `func_001A0508__19tUnknownFERiderListiii` and `func_001A0570__19tUnknownFERiderListii` forward to one of the two front end riders (func_0019E588 and cFERider::func_0019E538).
 - `D_004C66A8` (fe/festatecharsetup): the cheat character pictures' unfocused size, next to D_004C66B8.
 - be/beintreward cBERewardInterface `func_00159C68` (the per-rider form of awardUser) and cBEUserAwards `func_0015A768` (reads the int array at 0x174, past what clear() zeroes) keep func_ names.
-- fe/festaterewards cFEStateTrophyRoom: `func_001D47A0(int)` and `func_001D4890(int)` update the screen for the highlighted trophy (called from onWidgetEvent); 4890 hides or shows the object at 0x4C and fills it through setChallengeStats.
 - fe/festateruleselect: `cFEStateBraggingRights::func_00194440(cUIState*, unsigned int)` handles popup 0x838 on the online path.
 - render/ps2graphicsman cPS2GraphicsMan: `func_0037BD98` (11 ints/bools) sets the display up from one tDisplayMode's values (SetDisplayMode(int) passes the mode's 0x80-0x98 words, 0, two flags from 0x9C and 0xA0); `func_0037D090` forwards a texture's TEX1 filtering to cPS2TexMan::func_00369130. render/bxps2tex cPS2TexMan: `func_00367BC0(int)` frees a texture's slot, memory blocks and data (cPS2GraphicsMan::RemoveTexture).
 - main/memcard: `cMCOverlayManager::func_0023D7A8` is true when the last device state, ignoring bits 4 and 0x10, has an error that has not been acknowledged.
@@ -379,3 +369,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - online/lobbyman: the account screens' requests keep func_ names: `func_0025C3F8(accountName)` (mail the account), `func_0025C1E0(email)`, `func_0025C610`, `func_0025B6D8(int)`, `func_0025D1B8(persona)` (submit a new persona), `func_0025D428(index)` (delete one), `func_0025CD28`. 0x48/0x4C are the account name and password; 0x6C/0x70 the persona count and names.
 - render/ps2graphicsman cLineBuilder: `func_00384DC0()` pads the packet to a quadword and writes the open strip's VIF/GIF tags (vertex count from 0x10); `func_00384FD0(const tUnknownLineVertex&, const t4Vector&)` writes one vertex's RGBAQ, ST and XYZ; `func_003850A8` starts a strip (reserving the packet header on the first one, closing the previous strip). cPS2GridMesh: `func_00385A38(short*, int, const t3Vector&)` packs a vertex with PackScale; `func_00385BA0(short*, int, const t2Vector&)` packs a UV as 4.12 fixed point.
 - render/ps2graphicsman: `func_003825C0`/`func_00382650` are the GS (cause 2) and DMA channel 0 interrupt handlers (AddIntcHandler2/AddDmacHandler2 in func_00375A40, arg = the graphics manager); cPS2GraphicsMan `func_003825F8` counts GS interrupts and moves state 4 (0x5A8C) to 5 after Unknown5AB8 of them, `func_00382688` moves state 1 to 2 and 3 to 4; both signal SemaId (0x5AC8).
+- `func_001CED90__Fiiiii` (fe/festaterewards, not decompiled): (user, character, peak, trophy type, event); returns the medal level that updateBigArt uses to pick a picture, or -1.
+- `func_0019DA10__23tUnknownBoltFileManageriPCciii` (fe/feboltfilemanager, not decompiled): requests a file for a character (group, name, 9 or 10, 1, 0) and returns the slot index.
+- `func_003B3D00` (include/shape.h, EA shape library): copies the four-character name of image `index` of a shape file into a buffer. It was labelled `bxFailAssert__FPCcT0i`, which its body contradicts.
