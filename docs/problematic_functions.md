@@ -524,3 +524,9 @@ with this version's differences: no 32-bit size field, no `if (n)` guard in SQge
 plain refill), no 0xb2fb/0xb4fb undelta types. Same reads, writes and branches; the rest is two spilled locals in
 swapped stack slots (0x4cc/0x4d0), s5/t9 swapped, and retail reloading the constant 1 for `leap[nextchar] = 1`.
 Tried: dropping the bitnum, cluelen and bitsunshifted initialisers (no gain).
+
+## camera/trigger/cameratriggervolumes: `get_camspline__FPPcRP9cCTSpline` (95.67%)
+Retail's inlined `cCTSpline` constructor stores `_vt$9cCTObject` twice (one address load, reused). With `cCTSpline`
+derived from `cCTObject` (the PSP layout) GCC loads its own `_vt$9cCTSpline` for the second store, 8 bytes longer, and
+the register numbers shift. Behaviour matches.
+

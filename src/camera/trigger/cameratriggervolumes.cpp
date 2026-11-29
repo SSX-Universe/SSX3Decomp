@@ -8,6 +8,7 @@
 #endif
 
 #include "common.h"
+#include "camera/trigger/cameratriggerlist.h"
 #include "camera/trigger/cameratriggervolumes.h"
 #include "camera/cameraalgorithms.h"
 #include "util/comm/commendian.h"
@@ -15,6 +16,22 @@
 #include "camera/cameraalgorithms.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camspline__FPPcRP9cCTSpline);
+#ifdef SKIP_ASM
+int get_camspline(char** buffer, cCTSpline*& spline)
+{
+    spline = new ("Camera Trigger Spline", 0, 0) cCTSpline;
+    int size = get_t3Vector(buffer, spline->pos());
+    size += get_t3Vector(buffer, spline->scale());
+    size += get_float(buffer, spline->heading());
+    size += get_float(buffer, spline->pitch());
+    size += get_float(buffer, spline->roll());
+    size += get_t3Vector(buffer, spline->Point[0]);
+    size += get_t3Vector(buffer, spline->Point[1]);
+    size += get_t3Vector(buffer, spline->Point[2]);
+    size += get_t3Vector(buffer, spline->Point[3]);
+    return size;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00171FA8);
 

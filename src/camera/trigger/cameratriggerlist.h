@@ -106,7 +106,8 @@ int get_cCTActionSpline(char** buffer, cCTActionSpline& action);
 int readTrigger(char** buffer, tCameraTrigger*& trigger, int version);
 int readVolume(char** buffer, cCTVolume*& volume, int version);
 int get_camaction(char** buffer, cCTAction*& action);
-void get_camspline(char** buffer, cCTSpline*& spline);
+// Reads a spline, allocating it, and returns the bytes read.
+int get_camspline(char** buffer, cCTSpline*& spline);
 int readBoundObj(char** buffer, cCTBoundObj*& boundObj, int version);
 int get_camboundobj(char** buffer, cCTBoundObj*& boundObj); // still in an asm segment (0x171690)
 int readAction(char** buffer, cCTAction*& action, int version);
