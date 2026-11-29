@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,918 | 39.17% |
+| Matching | 5,936 | 39.29% |
 | Partial | 73 | 0.48% |
-| Not started | 9,116 | 60.34% |
+| Not started | 9,098 | 60.22% |
 | **Total** | **15,107** | |
 
-Code matched: 678,000 of 3,330,556 bytes (20.36%).
+Code matched: 678,272 of 3,330,556 bytes (20.37%).
 
 ## Per-file summary
 
@@ -29,11 +29,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 145 | 2 | 25 | 172 |
 | `inseq/inseq` | 111 | 1 | 15 | 127 |
 | `main/memcard` | 101 | 2 | 17 | 120 |
+| `main/gamerender` | 92 | 0 | 4 | 96 |
 | `be/beintreward` | 88 | 1 | 12 | 101 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `fe/festaterewards` | 78 | 0 | 42 | 120 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
-| `main/gamerender` | 74 | 0 | 22 | 96 |
 | `camera/script/scriptcontroller` | 66 | 2 | 30 | 98 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
@@ -27199,7 +27199,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-74 matching, 0 partial, 22 not started (96 total)
+92 matching, 0 partial, 4 not started (96 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27242,6 +27242,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cVisualEffectsObjNode::render` | Matching | 91.67% | 48 |
 | `cAIVisualEffectsObjNode::update` | Matching | 91.67% | 48 |
 | `cAIVisualEffectsObjNode::render` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::setNewFileName(unsigned short const *)` | Matching | 87.50% | 32 |
+| `cMCOverlayManager::setNewFileName(char const *)` | Matching | 87.50% | 32 |
 | `cSSXStatsObjNode::update` | Matching | 87.50% | 32 |
 | `cSSXStatsObjNode::render` | Matching | 87.50% | 32 |
 | `cGame::getCurrentState` | Matching | 0.00% | 8 |
@@ -27277,6 +27279,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::getGameView(unsigned int)` | Matching | 0.00% | 24 |
 | `cGame::getNumGameView` | Matching | 0.00% | 16 |
 | `cGame::getCurrentRenderViewNum` | Matching | 0.00% | 16 |
+| `cMCOverlayManager::getMemCard(void) const` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::GetState` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::isInSaveOperation` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::isInDeleteOperation` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::isInLoadOperation` | Matching | 0.00% | 32 |
+| `cMCOverlayManager::func_00244790` | Matching | 0.00% | 32 |
+| `cMCOverlayManager::func_002447B0` | Matching | 0.00% | 16 |
+| `cMCOverlayManager::func_002447C0` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::forceCardStatusAck` | Matching | 0.00% | 16 |
+| `cMCOverlayManager::func_002447D8` | Matching | 0.00% | 24 |
+| `cMCOverlayManager::getNewFileName` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::PollForFullCard(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::func_00244840(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::func_00244848(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::func_00244850(bool)` | Matching | 0.00% | 8 |
+| `cMCOverlayManager::func_00244858(bool)` | Matching | 0.00% | 8 |
 
 ### `main/gamestate`
 
