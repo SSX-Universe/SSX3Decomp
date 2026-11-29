@@ -116,6 +116,30 @@ enum eRailslideMode {
     kRSM_Num = 5,
 };
 
+// What a mission script can ask a rider (PSP names).
+enum eMissionQuery {
+    kMQ_Wipeout = 0,
+    kMQ_Reset = 1,
+    kMQ_Air = 2,
+    kMQ_Ground = 3,
+    kMQ_Railslide = 4,
+    kMQ_GrabHeld = 5,
+    kMQ_TweakHeld = 6,
+    kMQ_UberHeld = 7,
+    kMQ_TotalPoints = 8,
+    kMQ_NosePress = 9,
+    kMQ_TailPress = 10,
+    kMQ_Boosting = 11,
+    kMQ_Stall = 12,
+    kMQ_OffAxis = 13,
+    kMQ_Inverted = 14,
+    kMQ_NumPerfectLanding = 15,
+    kMQ_NumLastSecondLanding = 16,
+    kMQ_TotalStylePoints = 17,
+    kMQ_Punching = 18,
+    kMQ_Num = 19,
+};
+
 enum ePressMode {
     kPM_None = 0,
     kPM_Nose = 1,
@@ -353,6 +377,7 @@ public:
     bool checkForPrewind(bool pressed, bool force);
     bool checkForBoardPress(float amount);
     eControlState getControlState() const;
+    int getMissionInt(eMissionQuery query) const;
     const char* getControlStateName() const;
     void setControlState(eControlState state);
     void applyJumpPop(float scale);
