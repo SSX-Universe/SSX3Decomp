@@ -7,10 +7,17 @@
 class cVisualEffectsMan {
 public:
     cVisualEffectsMan();
+    static cVisualEffectsMan* construct(); // the platform's manager
     virtual ~cVisualEffectsMan();
 
     /* 0x00 */ char Unknown00[0x44];
     /* 0x44 */ // vtable pointer
+};
+
+// The PS2 implementation. Size 0x48.
+class cPS2VisualEffectsMan : public cVisualEffectsMan {
+public:
+    cPS2VisualEffectsMan();
 };
 
 #endif /* VISUALFX_VISUALEFFECTSMAN_H */
