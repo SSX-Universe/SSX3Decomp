@@ -861,6 +861,7 @@ calculateNextCollectiblesLevel__C18cBERewardInterfaceiii = 0x00158C80; //type:fu
 calculateNextBigChallengesLevel__C18cBERewardInterfaceiii = 0x00158D58; //type:func
 clearUserAwards__C18cBERewardInterface = 0x00158E30; //type:func
 func_001597B0__18cBERewardInterfaceii = 0x001597B0; //type:func
+awardUserCollectible__C18cBERewardInterfaceii = 0x001599A0; //type:func
 func_00159B08__18cBERewardInterfaceii = 0x00159B08; //type:func
 getDB__18cBERewardInterface = 0x0015A478; //type:func
 clear__13cBEUserAwards = 0x0015A510; //type:func
