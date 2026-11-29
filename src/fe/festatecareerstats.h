@@ -1,0 +1,29 @@
+#ifndef FE_FESTATECAREERSTATS_H
+#define FE_FESTATECAREERSTATS_H
+
+#include "common.h"
+#include "fe/festate.h"
+
+// The career statistics screen (retail vtable slot 4 is onCreateScreen). PSP names.
+class cFEStateCareerStats : public cFEState {
+public:
+    virtual void onCreateScreen();
+    // Unnamed; see docs/unnamed_symbols.md. onCreateScreen calls them after clearing the statistics.
+    void func_001F6F30();
+    void func_001F5A38();
+
+    /* 0x48 */ int mStatsState;
+    /* 0x4C */ int mTopHighlightNumber;
+    /* 0x50 */ int mTopRaceEvent;
+    /* 0x54 */ int mTopFreestyleEvent;
+    /* 0x58 */ int mTotalRaceEvent;
+    /* 0x5C */ int mTotalOwnedRaceEvent;
+    /* 0x60 */ unsigned int mbitOwnedRaceMedal;
+    /* 0x64 */ unsigned int mbitOpenedRace;
+    /* 0x68 */ int mTotalFreestyleEvent;
+    /* 0x6C */ int mTotalOwnedFSEvent;
+    /* 0x70 */ unsigned int mbitOwnedFSMedal;
+    /* 0x74 */ unsigned int mbitOpenedFS;
+};
+
+#endif /* FE_FESTATECAREERSTATS_H */

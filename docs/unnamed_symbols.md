@@ -32,6 +32,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - Callees of `cRiderMetrix::updateStaticHUD`, with the PSP call each one stands in for: `0x001298C8` (`AITick`, now named AITick__Fv), `0x0029A7D8` (`cSSXAudio::PointsEvent`), `0x0029B0E0` (`StartUberSpin`), `0x0029B3C0` (`EndUberSpin`), `0x00299638` (`MaxPowerEvent`), `0x002997B8` (`LoseMaxPowerEvent`).
 
 - `0x001D0180` and `0x001CFE60` `cFEStateRewardGalleryBase` members (fe/festaterewards): called by its onCreateScreen; the second only when bit 3 of mLoadingState is clear. They look like the PSP's loadRewards and loadIcons (not confirmed).
+- fe/festatecareerstats: `func_001F6F30__19cFEStateCareerStats` and `func_001F5A38__19cFEStateCareerStats`, the two members cFEStateCareerStats::onCreateScreen calls after clearing the statistics.
 
 ## Data
 
