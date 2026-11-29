@@ -315,6 +315,13 @@ struct tUnknownBAGTData {
     short Unknown00[0xFF];
 };
 
+// How one character feels about another (PSP name).
+struct tBERelationDB { // size 0x3
+    /* 0x0 */ char aggState;
+    /* 0x1 */ char aggLevel;
+    /* 0x2 */ char tick;
+};
+
 // A character's saved career in one profile. Size 0xF88 on the PS2 (the PSP's cBECharProfileDB is 0xF98, where
 // mMissions is at 0x130, mTotalMoneyEarned at 0x2E0 and mCareerHighlights at 0x458). Only the members used by
 // decompiled code are declared.
@@ -354,7 +361,8 @@ public:
     /* 0xACC */ unsigned int mVisitLocFlags; // a bit per eBELocationID (PSP name, cBECharProfileDB)
     /* 0xAD0 */ char UnknownAD0[0xE8];
     /* 0xBB8 */ char mCareerHighlights[8];
-    /* 0xBC0 */ char UnknownBC0[0x1F];
+    /* 0xBC0 */ char UnknownBC0;
+    /* 0xBC1 */ tBERelationDB mAggression[10]; // toward each character (PSP: cBEAggressionInterface, [4][4])
     /* 0xBDF */ tBEStatDB statDB; // PSP 0x460
     /* 0xBE6 */ tUnknownBAGTData UnknownBE6; // cBEBAGTInterface::submit stores it
     /* 0xDE4 */ char UnknownDE4[0x14C];
