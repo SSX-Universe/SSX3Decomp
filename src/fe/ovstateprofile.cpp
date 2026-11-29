@@ -133,6 +133,24 @@ void cOVState_PROFILE::onDestroyScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstateprofile", onWidgetMenu__16cOVState_PROFILEP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// 0x101 is cUIState::onWidgetMenu's result.
+int cOVState_PROFILE::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    switch (event) {
+    case 6:
+    case 8:
+        if (!manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            return 0x100;
+        }
+        break;
+    case 9:
+        return 0x100;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", onWidgetEvent__16cOVState_PROFILEP8cUIThingUi);
 
