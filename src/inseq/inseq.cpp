@@ -120,7 +120,7 @@ void cScriptHeap::FreeMem(char* memory)
 
 INCLUDE_ASM("inseq/inseq", func_00272488);
 
-INCLUDE_ASM("inseq/inseq", func_002724C8);
+INCLUDE_ASM("inseq/inseq", __vn__FUiR11cScriptHeap);
 
 INCLUDE_ASM("inseq/inseq", __dl__12cScriptMemOpPv);
 #ifdef SKIP_ASM
@@ -883,6 +883,29 @@ cScriptPlayerMain::cScriptPlayerMain()
 INCLUDE_ASM("inseq/inseq", func_00274578);
 
 INCLUDE_ASM("inseq/inseq", Init__17cScriptPlayerMainPCcP6cInSeqi);
+#ifdef SKIP_ASM
+unsigned int cScriptPlayerMain::Init(const char* script, cInSeq* inSeq, int index)
+{
+    mID = index;
+    mpManager = inSeq;
+    mpData = script;
+    mpSystemHeader = reinterpret_cast<tInSeqScriptHeader*>(const_cast<char*>(script));
+    mJumpFrame = -1;
+    mNumSteps = 0;
+    mLoopScript = false;
+    if (mpSystemHeader->headerSize >= 13) {
+        mpDataHeader = &mpSystemHeader->nextSectionStart;
+    }
+    const char* data = script + mpSystemHeader->headerSize;
+    if (mpSystemHeader->numEntities != 0) {
+        mpEntityPlayers = new (inSeq->mHeap) cScriptPlayerEntity[mpSystemHeader->numEntities];
+        for (int i = 0; i < mpSystemHeader->numEntities; i++) {
+            data += mpEntityPlayers[i].Init(data, this);
+        }
+    }
+    return mpSystemHeader->size;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", DeInit__17cScriptPlayerMain);
 
