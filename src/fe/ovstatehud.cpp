@@ -1,4 +1,9 @@
 #include "common.h"
+#include <stdarg.h>
+#include "bx/hashname.h"
+#include "fe/ovstatehud.h"
+#include "fe/ovstatehiscorelist.h"
+#include "render/font.h"
 
 INCLUDE_ASM("fe/ovstatehud", func_0021CBA0);
 
@@ -8,35 +13,87 @@ INCLUDE_ASM("fe/ovstatehud", func_0021CCC8);
 
 INCLUDE_ASM("fe/ovstatehud", func_0021CCE0);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CD08);
+INCLUDE_ASM("fe/ovstatehud", __23cOVState_HEAT_STANDINGSP9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cOVState_HEAT_STANDINGS::cOVState_HEAT_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", func_0021CD70);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CD98);
+INCLUDE_ASM("fe/ovstatehud", __24cOVState_FINAL_STANDINGSP9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cOVState_FINAL_STANDINGS::cOVState_FINAL_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", func_0021CE00);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CE28);
+INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473ED8P9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cUnknownOVState473ED8::cUnknownOVState473ED8(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", func_0021CE90);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CEB8);
+INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473E00P9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cUnknownOVState473E00::cUnknownOVState473E00(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+{
+    Unknown0A0 = 1;
+    setHashName(GetHashValue32("finishov"));
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", func_0021CF38);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CF60);
+INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473D28P9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cUnknownOVState473D28::cUnknownOVState473D28(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+{
+    Unknown0A0 = 1;
+    setHashName(GetHashValue32("finishov"));
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", func_0021CFE0);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021D008);
+INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473C50P9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cUnknownOVState473C50::cUnknownOVState473C50(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+{
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021D070);
+INCLUDE_ASM("fe/ovstatehud", __19cOVStateHiScoreList);
+#ifdef SKIP_ASM
+cOVStateHiScoreList::cOVStateHiScoreList() : cOVState(0, kOVSTATE_NULL)
+{
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021D0D0);
+INCLUDE_ASM("fe/ovstatehud", __19cOVStateHiScoreListP9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", func_0021D138);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021D160);
+INCLUDE_ASM("fe/ovstatehud", textf__5cFontffPCce);
+#ifdef SKIP_ASM
+void cFont::textf(float x, float y, const char* format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    vtextf(x, y, format, args);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", func_0021D1A0);
 
@@ -44,9 +101,39 @@ INCLUDE_ASM("fe/ovstatehud", func_0021D9A0);
 
 INCLUDE_ASM("fe/ovstatehud", func_0021E1B0);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021E750);
+INCLUDE_ASM("fe/ovstatehud", calcElemPosX__13cOVStateHUD1Pfffiib);
+#ifdef SKIP_ASM
+float cOVStateHUD1P::calcElemPosX(float x, float width, float scale, int align, int flags, bool unused)
+{
+    int side = align;
+    if (flags & 1) {
+        side = -align;
+        if (flags & 2) {
+            side = align;
+        }
+        x = 640.0f - x;
+    }
+    if (side == 0) {
+        x -= scale * width * 0.5f;
+    } else if (side > 0) {
+        x -= scale * width;
+    }
+    return x;
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021E7A8);
+INCLUDE_ASM("fe/ovstatehud", calcElemPosY__13cOVStateHUD1Pfffi);
+#ifdef SKIP_ASM
+float cOVStateHUD1P::calcElemPosY(float y, float height, float scale, int align)
+{
+    if (align == 0) {
+        y -= scale * height * 0.5f;
+    } else if (align > 0) {
+        y -= scale * height;
+    }
+    return y;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", func_0021E7E0);
 

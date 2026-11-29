@@ -46,6 +46,7 @@ public:
     void text(float x, float y, const char* str);
     void text(float x, float y, const unsigned short* str);
     void vtextf(float x, float y, const char* format, char* args);
+    void textf(float x, float y, const char* format, ...);
     void centertext(float x, float y, const char* str);
     void vcentertextf(float x, float y, const char* format, char* args);
     void righttext(float x, float y, const char* str);

@@ -7,6 +7,8 @@
 // The high score list overlay. Only what decompiled code uses is declared.
 class cOVStateHiScoreList : public cOVState {
 public:
+    cOVStateHiScoreList();
+    cOVStateHiScoreList(cUIEngine* engine, tOVStateEnum id);
     virtual void onCreateScreen();
 };
 
