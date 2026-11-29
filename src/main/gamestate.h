@@ -44,6 +44,12 @@ public:
     virtual bool isPreloadComplete();
 
     /* 0x10 */ int mPreLoadState; // 5 when preloading is done
+    virtual void update();
+
+    /* 0x10 */ int mPreLoadState;
+    /* 0x14 */ bool mPlayFirstTimeBCVideo;
+    /* 0x18 */ int mPreLoadTicks;
+    /* 0x1C */ bool mCheckTransportEnd; // set until the transport sequence ends and the sky can swap
 };
 
 #endif /* MAIN_GAMESTATE_H */
