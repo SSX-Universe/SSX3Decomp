@@ -449,14 +449,19 @@ struct __attribute__((aligned(16))) t4Matrix {
     // VU0 copy of all four rows (t4Matrix::operator= in the PSP build).
     t4Matrix& operator=(const t4Matrix& other)
     {
-        asm volatile("lqc2 $vf1, 0x0(%1)\n"
+        // noreorder only inside this block: the assembler must not move the last sqc2 into a following
+        // jr's delay slot (cMeshAnimFrame::init ends with jr ra; nop in retail).
+        asm volatile(".set push\n"
+                     ".set noreorder\n"
+                     "lqc2 $vf1, 0x0(%1)\n"
                      "lqc2 $vf2, 0x10(%1)\n"
                      "lqc2 $vf3, 0x20(%1)\n"
                      "lqc2 $vf4, 0x30(%1)\n"
                      "sqc2 $vf1, 0x0(%0)\n"
                      "sqc2 $vf2, 0x10(%0)\n"
                      "sqc2 $vf3, 0x20(%0)\n"
-                     "sqc2 $vf4, 0x30(%0)"
+                     "sqc2 $vf4, 0x30(%0)\n"
+                     ".set pop"
                      :
                      : "r"(this), "r"(&other)
                      : "memory");

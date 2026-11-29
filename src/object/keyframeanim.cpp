@@ -42,4 +42,10 @@ cMeshAnimFrame::~cMeshAnimFrame()
 #endif
 
 INCLUDE_ASM("object/keyframeanim", init__14cMeshAnimFrame);
+#ifdef SKIP_ASM
+void cMeshAnimFrame::init()
+{
+    FrameMatrix = t4Matrix::Identity;
+}
+#endif
 
