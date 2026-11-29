@@ -111,14 +111,20 @@ void cGameComm::localDisconnected(bool force)
 INCLUDE_ASM("network/gamecomm", setCommError__9cGameComm);
 #ifdef SKIP_ASM
 // Records the session's state at the first communication error.
-// 93.98%: only the mState test differs. See docs/problematic_functions.md.
 void cGameComm::setCommError()
 {
     if (!mCommError) {
         mCommError = true;
-        // A reference gives retail's early address of the member.
         bool& significant = mCommErrorWasSignificant;
-        significant = (!mLocalFinishedRace || !mRemoteFinishedRace) && mState < kGameComm_GameOver;
+        bool isSignificant = false;
+        if (!mLocalFinishedRace || !mRemoteFinishedRace) {
+            // An int local for the test gives retail's slti and movn.
+            int lateState = mState >= kGameComm_GameOver;
+            if (!lateState) {
+                isSignificant = true;
+            }
+        }
+        significant = isSignificant;
         mStateOnCommError = mState;
         mFlagsOnCommError = mLocalFinishedRace | (mRemoteFinishedRace << 1) | (mLocalDisconnected << 2)
             | (mRemoteDisconnected << 3) | (mGameStartGate << 4) | (mRaceInProgress << 5) | (mAlone << 6)

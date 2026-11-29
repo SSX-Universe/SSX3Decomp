@@ -349,14 +349,6 @@ scaled value (getOffAxisScale). Tried: kStart constants, `/ kPi` and `/ 0.5f` fo
 local, a separate `scale -= 0.25f`, `1.0f < scale`. minradian (include/eamath.h) may be written differently in
 retail; check again once another minradian user matches.
 
-## cGameComm::setCommError (network/gamecomm, `setCommError__9cGameComm`): 93.98%
-
-Same behaviour. Only the `mState < kGameComm_GameOver` part differs: retail clears the result and sets it with
-`slti state, 0xF` + `movn`; GCC emits `li 1` + `slt 0xE, state` + `movn zero`. Taking a `bool&` to
-`mCommErrorWasSignificant` gives the rest (retail forms the member's address before the branch). Tried: the
-plain expression, `!(a && b)`, `!(state >= GameOver)`, `state <= GameActive`, `? true : false`, `!= false`,
-ternaries over the whole condition, if/else forms, a local `bool` flag and an inline helper (all 79-90%, or
-no better than 93.98%).
 ## intersect/tree: TransformRel__10SphereTreeRC8t4Matrixf
 
 - **Best:** 99.32% (`scripts/check_func.py intersect/tree TransformRel__10SphereTreeRC8t4Matrixf`).
