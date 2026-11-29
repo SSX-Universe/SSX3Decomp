@@ -184,6 +184,13 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A3FE8);
 INCLUDE_ASM("sound/ssxSpeech", func_002A4030);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A4040__9cSSXAudio);
+#ifdef SKIP_ASM
+int cSSXAudio::func_002A4040()
+{
+    cBE::getBE()->getInterface(kInt_Newrace);
+    return cBENewRaceInterface::newRace.cGameMode == kGAMEMODE_HALFPIPE;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A4078);
 
