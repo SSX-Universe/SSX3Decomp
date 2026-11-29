@@ -2345,6 +2345,7 @@ displayFileOK__10cFEMemCard = 0x001D9880; //type:func
 createReadBuffer__10cFEMemCardi = 0x001D9948; //type:func
 __15cFEPopupConfirmP9cUIEngineP8cUIStatePUsbT4iT4T4 = 0x001D99C8; //type:func
 initPopup__15cFEPopupConfirmPUsbT2iT2T2 = 0x001D9A80; //type:func
+setButtonText__15cFEPopupConfirmPUsUi = 0x001D9BD0; //type:func
 __20cFEStateNetHelpPopupP9cUIEngineP8cUIState = 0x001D9D48; //type:func
 onCreateScreen__20cFEStateNetHelpPopup = 0x001D9DB8; //type:func
 onWidgetCreate__20cFEStateNetHelpPopupP8cUIThing = 0x001D9F38; //type:func
