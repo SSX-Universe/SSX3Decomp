@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,415 | 42.46% |
+| Matching | 6,430 | 42.56% |
 | Partial | 96 | 0.64% |
-| Not started | 8,596 | 56.90% |
+| Not started | 8,581 | 56.80% |
 | **Total** | **15,107** | |
 
-Code matched: 750,216 of 3,330,556 bytes (22.53%).
+Code matched: 754,168 of 3,330,556 bytes (22.64%).
 
 ## Per-file summary
 
@@ -24,9 +24,9 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
+| `worldpainter/worldpainterquery` | 169 | 0 | 6 | 175 |
 | `scripter/ssxscriptengine` | 164 | 3 | 5 | 172 |
 | `util/menu` | 156 | 0 | 17 | 173 |
-| `worldpainter/worldpainterquery` | 154 | 0 | 21 | 175 |
 | `inseq/inseq` | 124 | 1 | 7 | 132 |
 | `main/memcard` | 112 | 2 | 6 | 120 |
 | `fe/festaterewards` | 98 | 0 | 22 | 120 |
@@ -31453,10 +31453,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/worldpainterquery`
 
-154 matching, 0 partial, 21 not started (175 total)
+169 matching, 0 partial, 6 not started (175 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tWPInGameData_MusicTrigger::blend(tWPData const *, float)` | Matching | 100.00% | 200 |
+| `tWPInGameData_Camera::blend(tWPData const *, float)` | Matching | 100.00% | 144 |
+| `tWPInGameData_Fog::blend(tWPData const *, float)` | Matching | 100.00% | 304 |
+| `tWPInGameData_LightGlow::blend(tWPData const *, float)` | Matching | 100.00% | 336 |
+| `tWPInGameData_ScreenTint::blend(tWPData const *, float)` | Matching | 100.00% | 304 |
+| `tWPInGameData_SkyBox::blend(tWPData const *, float)` | Matching | 100.00% | 144 |
+| `tWPInGameData_Surface::blend(tWPData const *, float)` | Matching | 100.00% | 144 |
+| `tWPInGameData_Lighting::blend(tWPData const *, float)` | Matching | 100.00% | 240 |
+| `tWPInGameData_Weather::blend(tWPData const *, float)` | Matching | 100.00% | 720 |
 | `tWPInGameData_MusicTrigger::debugBlend` | Matching | 100.00% | 8 |
 | `tWPInGameData_Mix::debugBlend` | Matching | 100.00% | 8 |
 | `tWPInGameData_Ambience::debugBlend` | Matching | 100.00% | 8 |
@@ -31560,6 +31569,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tWPInGameData_LightGlow::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 99.09% | 440 |
 | `tWPInGameData_MusicTrigger::tWPInGameData_MusicTrigger(void)` | Matching | 99.08% | 48 |
 | `tWPInGameData_Danger::tWPInGameData_Danger(void)` | Matching | 99.08% | 48 |
+| `tWPInGameData_Sun::blend(tWPData const *, float)` | Matching | 99.04% | 416 |
 | `tWPInGameData_Fog::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.96% | 384 |
 | `tWPInGameData_ScreenTint::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.96% | 384 |
 | `tWPInGameData_Lighting::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.96% | 384 |
@@ -31571,8 +31581,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tWPInGameData_Speech::tWPInGameData_Speech(void)` | Matching | 98.90% | 40 |
 | `tWPInGameData_SkyBox::tWPInGameData_SkyBox(void)` | Matching | 98.90% | 40 |
 | `tWPInGameData_Camera::tWPInGameData_Camera(void)` | Matching | 98.80% | 40 |
+| `tWPInGameData_Lighting::tWPInGameData_Lighting(void)` | Matching | 98.55% | 328 |
 | `tWPInGameData_Sun::isEqual(tWPData const *)` | Matching | 98.08% | 208 |
 | `tWPInGameData_Weather::tWPInGameData_Weather(void)` | Matching | 97.93% | 216 |
+| `tWPInGameData_Danger::blend(tWPData const *, float)` | Matching | 97.92% | 192 |
+| `tWPInGameData_Mix::blend(tWPData const *, float)` | Matching | 97.50% | 160 |
+| `tWPInGameData_Ambience::blend(tWPData const *, float)` | Matching | 97.50% | 160 |
+| `tWPInGameData_Speech::blend(tWPData const *, float)` | Matching | 97.50% | 160 |
 | `tWPInGameData_MusicTrigger::readFromReplayFrame(cReplayFramePtr *)` | Matching | 97.50% | 160 |
 | `tWPInGameData_Danger::readFromReplayFrame(cReplayFramePtr *)` | Matching | 97.50% | 160 |
 | `tWPInGameData_MusicTrigger::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 97.50% | 160 |
