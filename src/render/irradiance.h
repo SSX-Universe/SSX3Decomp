@@ -42,6 +42,7 @@ public:
     void Purge(); // PSP name
     int GetIDByName(const char* name);
     cIrradiance& Get(int id);
+    cIrradiance& func_0038AC20(const char* name); // Get(GetIDByName(name))
     cIrradiance& Get() { return Get(mDefaultId); }
     static cIrradianceDataBase& GetTheDataBase() { return TheDataBase; }
     void SetDefaultIDByName(const char* name) { mDefaultId = GetIDByName(name); }

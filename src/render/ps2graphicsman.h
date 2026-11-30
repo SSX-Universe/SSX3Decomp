@@ -54,6 +54,10 @@ struct tUnknownProjTexInfo {
 // The PS2 graphics manager. Only what decompiled code uses is declared.
 class cPS2GraphicsMan : public cGraphicsMan {
 public:
+    // Unnamed (see docs/unnamed_symbols.md): sets two texture settings and empties the extra texture list.
+    void func_00369890(int unknown1, int unknown2);
+    // Unnamed: copies count texture references into that list.
+    void func_00369690(int count, const struct tTextureRef* refs);
     cPS2GraphicsMan(); // cGraphicsMan::construct allocates it (0x75E0 bytes, tag "PS2GraphicsMan")
     void PageFlip(bool flag);
     int GS_ID();

@@ -308,7 +308,8 @@ public:
     virtual void AddProjectiveTexture(const t4Vector& position, const t4Matrix& matrix1, const t4Matrix& matrix2,
                                       float value, int textureId);
     virtual void UnknownVirtual68();
-    virtual void UnknownVirtual69();
+    // slot 69: PSP name, placed by its use (cFERider::render passes a lighting set).
+    virtual void SetIrradiance(const class cIrradiance& irradiance, int unknown);
     virtual void UnknownVirtual70();
     // slot 71: draws a list of the menu system's vertices as a strip (name unknown).
     virtual void UnknownVirtual71(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);

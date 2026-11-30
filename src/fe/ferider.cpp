@@ -2,11 +2,13 @@
 #include "ai/rideranim.h"
 #include "fe/fereal.h"
 #include "be/be.h"
-#include "be/beprofilelib.h"
+#include "be/beintbolt.h"
 #include "bx/memman.h"
 #include "fe/festatecharequip.h"
 #include "main/ssxapp.h"
 #include "render/graphicsman.h"
+#include "render/irradiance.h"
+#include "render/ps2graphicsman.h"
 #include "visualfx/attachedemitterfx.h"
 #include "visualfx/boltonfxinterface.h"
 
@@ -138,6 +140,33 @@ void cFERider::initBoneMap()
 #endif
 
 INCLUDE_ASM("fe/ferider", loadModels__8cFERider);
+#ifdef SKIP_ASM
+// Requests the model file of each bolt-on of kind 6 that the character has and hasn't loaded.
+void cFERider::loadModels()
+{
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    tUnknownBEInterface9* equipment =
+        reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    cBEProfileLib* career = equipment->func_0014AD28(mProfileIndex, mCharID);
+    tUnknownCharBolt* bolt = db->func_0014D998(mCharID);
+    int count = db->func_0014D988(mCharID);
+    mDoneLoadingTextures = false;
+    for (int i = 0; i < count; i++, bolt++) {
+        if (bolt->Unknown02[1] == 6) {
+            int index = career->Unknown288[bolt->BoltID];
+            tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
+            if (D_004A1968->func_0019CCE8(mProfileIndex, item->Unknown0) < 0) {
+                char path[256];
+                if (equipment->func_0014B988(mProfileIndex, mCharID, bolt, path)) {
+                    int file = files->func_0019DA10(mCharID, path, 11, 1, 1);
+                    D_004A1968->func_0019CD38(mProfileIndex, item->Unknown0, file);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/ferider", D_00460A00);
 
@@ -273,10 +302,10 @@ void cFERider::cancelAllFiles()
             reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
         tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
         cBEProfileLib* career = equipment->func_0014AD28(mProfileIndex, mCharID);
-        int count = career->mNumItems;
-        tUnknownProfileItem* entry = career->mItems;
+        int count = career->Unknown28C;
+        tBEProfileSlot* entry = career->Unknown290;
         for (int i = 0; i < count; i++, entry++) {
-            short& item = entry->mId;
+            short& item = entry->Unknown0;
             int file = D_004A1968->func_0019CCE8(mProfileIndex, item);
             if (file >= 0) {
                 files->func_0019DC20(mCharID, file);
@@ -292,9 +321,108 @@ void cFERider::cancelAllFiles()
 }
 #endif
 
-INCLUDE_ASM("fe/ferider", func_0019ED80);
+INCLUDE_ASM("fe/ferider", func_0019ED80__8cFERider);
+#ifdef SKIP_ASM
+// Retail inlines the constructor here; its out-of-line copy is in _Unknown/cRiderAnim_ctor. The inline is
+// defined in this file, not in ai/rideranim.h, so that the copy keeps its own definition.
+inline cRiderAnim::cRiderAnim()
+{
+    Rider = 0;
+    FERider = 0;
+}
+
+// Compiles the loaded model, gives the rider an animation and poses it.
+void cFERider::func_0019ED80()
+{
+    mCompiledModel = true;
+    static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->func_00369890(0, 0);
+    static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->func_00369690(mNumTextureRefs, mTextureRefs);
+    mpAnimModel->compile(true);
+    mpRiderAnim = new ("RiderAnim", 0, 0) cRiderAnim;
+    mpRiderAnim->linkToFERider(this);
+    mpRiderAnim->play(static_cast<tAIAnimID>(0x1B2), false, -1.0f); // no PSP name
+    mpRiderAnim->setupAnimation(false);
+    tPose poses[2];
+    poses[1] = tPose::Identity;
+    poses[0] = tPose::Identity;
+    mpAnimModel->transform(poses);
+    initBoneMap();
+}
+#endif
 
 INCLUDE_RODATA("fe/ferider", D_00460B28);
 
-INCLUDE_ASM("fe/ferider", func_0019EE88);
+INCLUDE_ASM("fe/ferider", render__8cFERider);
+#ifdef SKIP_ASM
+// Draws the rider under its character's front-end lighting.
+void cFERider::render()
+{
+    if (mSafeRenderCount < 0 && mpAnimModel && mRiderIsPosed) {
+        cIrradiance irradiance;
+        irradiance.Clear();
+        int lighting = mCharID;
+        if (mUberIrradiance) {
+            switch (lighting) {
+            case 0:
+            case 7:
+            case 8:
+                lighting = 6;
+                break;
+            }
+        }
+        if (lighting <= 8) {
+            if (lighting >= 7) {
+                lighting = 6;
+            }
+        }
+        switch (lighting) {
+        case 0:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("moby"), cIrradiance::kv4White, 1.0f);
+            break;
+        case 1:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("kaori"), cIrradiance::kv4White, 1.0f);
+            break;
+        case 2:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("allegra"), cIrradiance::kv4White, 1.0f);
+            break;
+        case 3:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("mac"), cIrradiance::kv4White, 1.0f);
+            break;
+        case 4:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("zoe"), cIrradiance::kv4White, 1.0f);
+            break;
+        case 5:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("griff"), cIrradiance::kv4White, 1.0f);
+            break;
+        case 6:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("elise"), cIrradiance::kv4White, 1.0f);
+            break;
+        case 7:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("nate"), cIrradiance::kv4White, 1.0f);
+            break;
+        case 8:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("psymon"), cIrradiance::kv4White, 1.0f);
+            break;
+        case 9:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("viggo"), cIrradiance::kv4White, 1.0f);
+            break;
+        default:
+            irradiance.func_00389590(cIrradianceDataBase::TheDataBase.func_0038AC20("fe_map"), cIrradiance::kv4White,
+                                     1.0f);
+            break;
+        }
+        int hips = mpAnimModel->getBoneSkelIndex(0, "hips");
+        t4Vector position = mpAnimModel->getSkelPose()[hips].P;
+        irradiance.func_00389CB8(&position, 1.0f);
+        cGraphicsMan::TheGraphicsMan->SetIrradiance(irradiance, 1);
+        int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->getDrawLayer();
+        if (static_cast<int>(mDrawLayer) >= 0) {
+            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(mDrawLayer);
+        }
+        mpAnimModel->render(0, false, false);
+        mpAttachedEmitterFX->func_002F2088();
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
+    }
+}
+#endif
 

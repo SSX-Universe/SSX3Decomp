@@ -57,7 +57,7 @@ INCLUDE_ASM("be/beintbolt", func_0014B7A8);
 
 INCLUDE_ASM("be/beintbolt", func_0014B920);
 
-INCLUDE_ASM("be/beintbolt", func_0014B988);
+INCLUDE_ASM("be/beintbolt", func_0014B988__20tUnknownBEInterface9iiP16tUnknownCharBoltPc);
 
 INCLUDE_ASM("be/beintbolt", func_0014BBA0);
 
