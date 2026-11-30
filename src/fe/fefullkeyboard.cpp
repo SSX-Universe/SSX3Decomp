@@ -20,7 +20,6 @@
 
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 #ifdef SKIP_ASM
-extern tUnknown004A33F0* D_004A33F0;
 
 cKeyboardPopup::cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool password, unsigned char ctrlBits)
     : cUIState(engine, parentState)

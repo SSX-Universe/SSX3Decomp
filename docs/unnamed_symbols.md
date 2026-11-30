@@ -479,3 +479,7 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 ## replay/playbackman playback file path (2026-11-30)
 
 - `D_004A3414` is the sprintf format and `D_004A3430` its first string argument in cPlaybackMan::load (with the directory `D_004A3410`, the location and the mission ID).
+
+## online/dnasman and online/usbkeyboard (2026-11-30, worker 3)
+
+- online/usbkeyboard: `func_00266788` / `func_002667C0` create and destroy the cUsbKeyboard at `D_004A33F0`; `func_002668A8` is its per-keyboard library callback; `D_005371D0` is the library's state buffer. include/usbkb.h holds `func_003F61D0`, `func_003F62F8`, `func_003F6358`, `func_0040C7C0`, `func_0040D430`.
