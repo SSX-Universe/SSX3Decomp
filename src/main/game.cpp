@@ -68,6 +68,20 @@
 #include "input/input.h"
 #include "ai/player.h"
 #include "main/crowdman2d.h"
+#include "render/irradiance.h"
+#include "bx/appman.h"
+#include "path/pathsys.h"
+#include "fe/feasyncfile.h"
+#include "main/inputsync.h"
+#include "visualfx/cutscenetransitionman.h"
+#include "visualfx/fxloader.h"
+#include "visualfx/worldlightman.h"
+#include "main/occlude.h"
+#include "render/font.h"
+#include "network/commsystem.h"
+#include "netconn.h"
+#include "input/padcache.h"
+#include "ui/uiinput.h"
 
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
@@ -270,6 +284,75 @@ void cGame::loadTrack()
 #endif
 
 INCLUDE_ASM("main/game", purge__5cGame);
+#ifdef SKIP_ASM
+// Tears down the game: saves the ranked network game's totals, then deletes every manager loadTrack made.
+void cGame::purge()
+{
+    cBE::setState(0);
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+    if (network->getIsNetworkGame() && network->getIsRankedGame()) {
+        // The two records are the riders' totals (same 0xAC layout as tRiderStats).
+        int other = network->getIsHost() == 0;
+        int local = network->getIsHost() != 0;
+        cBENetworkInterface::networkOpt.Unknown330 = reinterpret_cast<const tUnknownNetworkRecord&>(
+            SSXApp->Game->AI->Riders[other]->RiderMetrix->getTotals());
+        cBENetworkInterface::networkOpt.Unknown3DC = reinterpret_cast<const tUnknownNetworkRecord&>(
+            SSXApp->Game->AI->Riders[local]->RiderMetrix->getTotals());
+        network->submit();
+    }
+    gCamTriggerMan.cleanupOnExit();
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual19(); // FlushRenderer in the PSP's purge
+    SSXApp->FEAsyncManager->FlushFEAsyncTextures();
+    ScriptEngine->ForceEndScriptsAll();
+    delete UI;
+    delete InputSync;
+    CutSceneTransitionMan->ForceToRegularMode();
+    SurfPropCache->purge();
+    delete SurfPropCache;
+    delete SkyBox;
+    delete FogMan;
+    delete LensFxMan;
+    D_004D33A0.purgePaths();
+    BXNash->purgeTheAIFwdDiffCache();
+    delete MenuSys;
+    TheBucketMan.mergeBucket(1);
+    TheBucketMan.purge();
+    delete WScriptMan;
+    delete Unknown38;
+    delete Unknown3C;
+    delete MultiParticleMan;
+    delete PlaybackMan;
+    delete InstanceMan;
+    gCamTriggerMan.purge();
+    cRenderStateMan::purge();
+    delete ViewMan;
+    delete AI;
+    delete Replay;
+    delete StreamPause;
+    delete SectionMan;
+    delete FXLoader;
+    delete WorldLightMan;
+    delete World;
+    delete OcclusionMan;
+    delete mpTrackBigFile;
+    delete LoadIndicator;
+    delete DebugFont;
+    delete BXNash;
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual113(); // PurgeCharModels in the PSP's purge
+    cGraphicsMan::TheGraphicsMan->RemoveTexture(Unknown220);
+    func_0036A020(cGraphicsMan::TheGraphicsMan);
+    cIrradianceDataBase::GetTheDataBase().Purge();
+    SSXApp->Game = 0;
+    delete WorldSound;
+    gWorldTriggerManager->Reset();
+    gSSXAudio->InGameDeInit();
+    gSSXAudio->InGamePurge();
+    ScriptEngine->Purge();
+    func_0036A290();
+    cPauseState::clear();
+    cAppMan::getAppMan()->mLock30Fps = false;
+}
+#endif
 
 INCLUDE_ASM("main/game", gainFocus__5cGame);
 #ifdef SKIP_ASM
@@ -473,6 +556,220 @@ cSplashManager* cGame::getSplashManager(int player)
 #endif
 
 INCLUDE_ASM("main/game", update__5cGame);
+#ifdef SKIP_ASM
+// The PSP's update steps. update inlines them; the PS2's out-of-line copies (0x00244A40 on) come from the
+// game.h implementation unit.
+inline void cGame::preUpdateOnline()
+{
+    if (cGameComm::instance) {
+        cGameComm::instance->update();
+    }
+}
+
+// Keeps the stream going; false while the views or the section manager are still waiting for data.
+inline bool cGame::updateStreamLoading()
+{
+    if (!ViewMan->isStreamReady() || !SectionMan->m_bStreamReady) {
+        World->m_pWorldCache->m_StreamMan.m_bLimitBandWidth = false;
+        World->update();
+        ViewMan->updateAll();
+        if (!SectionMan->m_bStreamReady) {
+            updateState();
+            SectionMan->update();
+        }
+        if (!Unknown9C && !ViewMan->isStreamReady()) {
+            UnknownA0 = 1;
+        }
+        Unknown9C = 1;
+        if (UnknownA0) {
+            cGraphicsMan::TheGraphicsMan->UnknownVirtual19(); // FlushRenderer in the PSP
+            ViewMan->updateStreamFocus();
+            World->m_pWorldCache->flushInActivePages();
+            UnknownA0 = 0;
+        }
+        return false;
+    }
+    World->m_pWorldCache->m_StreamMan.m_bLimitBandWidth = true;
+    Unknown9C = 0;
+    UnknownA0 = 0;
+    World->update();
+    SectionMan->update();
+    return true;
+}
+
+// The overlays, mission menu commands, debug menu and pause menu; false when one of them takes the frame.
+inline bool cGame::updateUI()
+{
+    cOVStateManager::update();
+    if (!MenuSys->isActive()) {
+        cWScriptMan* scriptMan = WScriptMan;
+        if (scriptMan->MissionMenuQueue.Current != scriptMan->MissionMenuQueue.Next) {
+            tMissionMenuQueueEntry* entry = scriptMan->MissionMenuQueue.func_0030C870();
+            if (entry->Cmd == 8) {
+                cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1D));
+                cPauseState::push(kPauseState_Mission);
+                cAudioInterface::bxAudio()->PlayIconSound(static_cast<eIconType>(4), 0, 1.0f);
+                return false;
+            }
+            if (entry->Cmd == 9) {
+                WScriptMan->doMissionCmd(entry->MissionId, 5, entry->Being);
+                if (!UI->mStateStack.findState(GetHashValue32("90bc_fail"))) {
+                    cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1E));
+                    cPauseState::push(kPauseState_Mission);
+                    UI->update();
+                } else {
+                    cWScriptMan::TheWScriptMan->MissionMenuQueue.func_0030C820();
+                }
+                return false;
+            }
+        }
+    }
+    if (~D_004A20CC) {
+        cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x22));
+        cPauseState::push(kPauseState_NetworkError);
+        D_004A20CC = 0xFFFFFFFF;
+        cAudioInterface::bxAudio()->func_0029ED18();
+        return false;
+    }
+    if (MenuSys->isActive()) {
+        UI->update();
+        MenuSys->input();
+        return false;
+    }
+    if (activatePauseMenu(false) && !Replay->isPlayback() && !PlaybackMan->isPreview()
+        && cOVStateManager::allowPauseMenu()) {
+        PadCache->clearAllVibrations();
+        cOVStateManager::func_0020CA10();
+        cPauseState::push(kPauseState_Menu);
+        UI->mpInput->setPadNum(PauseOwner);
+        cAudioInterface::bxAudio()->PauseAudio();
+        cAudioInterface::bxAudio()->PlayPauseSound();
+        return false;
+    }
+    bool wasPaused = cPauseState::isPaused(1);
+    UI->update();
+    if (cOVStateManager::pauseOverlayActive()) {
+        return false;
+    }
+    PlaybackMan->update();
+    if (MenuSys->isActive()) {
+        return false;
+    }
+    if (wasPaused && !cPauseState::isPaused(1)) {
+        return false;
+    }
+    return true;
+}
+
+// The game state, the replay, the scripts, the update buckets, the AI, the cameras and the world audio.
+inline void cGame::updateAI()
+{
+    if (!InputSync || InputSync->aiinputready()) {
+        if (mCurrentStateID == 3) {
+            updateState();
+            TheBucketMan.mergeBucket(1);
+        } else {
+            updateState();
+        }
+        if (!cPauseState::isPaused(1)) {
+            Replay->func_0026F4A8();
+        }
+        if (!Replay->isPauseAI() && !cPauseState::isPaused(8)) {
+            ScriptEngine->Update();
+        }
+    }
+    bool frozen = false;
+    if (cPauseState::isPaused(1) || Replay->isPauseAI()) {
+        frozen = true;
+    }
+    if (!frozen) {
+        if ((InputSync && !InputSync->aiupdate()) || PlaybackMan->isPauseAI()) {
+            frozen = true;
+        }
+    }
+    if (!frozen) {
+        if (!cPauseState::isPaused(2)) {
+            TheBucketMan.updateBucket(1);
+        }
+        TheBucketMan.updateBucket(5);
+        TheBucketMan.updateBucket(6);
+        if (!cPauseState::isPaused(2)) {
+            TheBucketMan.applyBucket(1);
+        }
+        AI->update();
+        if (!cPauseState::isPaused(0x10)) {
+            TheBucketMan.updateBucket(2);
+        }
+        if (!cPauseState::isPaused(4)) {
+            TheBucketMan.updateBucket(3);
+        }
+        WScriptMan->update();
+        Unknown38->func_002294C8();
+        Unknown3C->func_003440C8();
+        MultiParticleMan->update();
+        TheBucketMan.mergeBucket(1);
+    } else {
+        TheBucketMan.updateBucket(5);
+        if (!cPauseState::isPaused(4)) {
+            TheBucketMan.updateBucket(3);
+        }
+    }
+    TheBucketMan.updateBucket(4);
+    if (!Replay->isPlayback() || !Replay->isPlaybackInput()) {
+        ViewMan->updateAll();
+    }
+    mUpdateTick++;
+    for (unsigned int i = 0; i < ViewMan->getNumView(); i++) {
+        WorldSound->TriggerWorldAudio(ViewMan->getView(i)->getPosition(), i);
+    }
+}
+
+// One game frame.
+void cGame::update()
+{
+    if (ViewMan->getNumView() >= 2) {
+        cAppMan::getAppMan()->mLock30Fps = true;
+    } else {
+        float rotation = cRenderStateMan::SkyBoxRotation(eRSCamera0);
+        cAppMan* appMan = cAppMan::getAppMan();
+        appMan->mLock30Fps = rotation > 0.9f;
+    }
+    preUpdateOnline();
+    ScriptEngine->UpdateLoad();
+    cFadeScreen::update();
+    bool canUpdate;
+    if (SSXApp->LoadingModule) {
+        IsEnding = 1;
+        canUpdate = false;
+    } else {
+        canUpdate = true;
+    }
+    if (canUpdate && updateStreamLoading()) {
+        if (InputSync) {
+            InputSync->preupdate();
+        }
+        if (updateUI()) {
+            updateAI();
+            // updateVibration in the PSP build
+            for (int i = 0; i < AI->getNumRiders(); i++) {
+                AI->getRider(i)->func_00140C80();
+            }
+        }
+        if (InputSync) {
+            InputSync->postupdate();
+        }
+    }
+    // postUpdateOnline in the PSP build
+    if (cCommSystem::mCommSystem) {
+        NetConnIdle();
+    }
+    if (SSXApp->FEAsyncManager) {
+        SSXApp->FEAsyncManager->Update();
+    }
+    func_001E1458();
+    LoadIndicator->Update();
+}
+#endif
 
 INCLUDE_ASM("main/game", func_00230E90__Fv);
 #ifdef SKIP_ASM

@@ -39,6 +39,7 @@ cIrradiance operator*(const cIrradiance& irradiance, float scale); // PSP name
 class cIrradianceDataBase {
 public:
     void Load();
+    void Purge(); // PSP name
     int GetIDByName(const char* name);
     cIrradiance& Get(int id);
     cIrradiance& Get() { return Get(mDefaultId); }

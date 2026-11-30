@@ -106,6 +106,7 @@ public:
         Stack[StackIdx] = state;
         Flags = FlagsTable[state];
     }
+    static void clear() { StackIdx = 0; } // PSP name
     static void pop()
     {
         StackIdx--;
@@ -134,13 +135,13 @@ public:
     bool loseFocus();
     cGame();
     virtual ~cGame();
-    // Slots 2-7 of the retail vtable (0x0047D110) are load, purge, loseFocus, gainFocus, update and render,
-    // which are called directly where decompiled; they're only here to place the two replay virtuals.
-    virtual void unknownSlot2();
-    virtual void unknownSlot3();
+    // Slots 2-7 of the retail vtable (0x0047D110) are load, purge, loseFocus, gainFocus, update and render;
+    // loseFocus, gainFocus and render are called directly where decompiled, so they stay placeholders here.
+    virtual void load(); // slot 2
+    virtual void purge(); // slot 3
     virtual void unknownSlot4();
     virtual void unknownSlot5();
-    virtual void unknownSlot6();
+    virtual void update(); // slot 6
     virtual void unknownSlot7();
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
@@ -273,9 +274,15 @@ public:
     /* 0x214 */ int mCurrentStateID;
     /* 0x218 */ int mPrevStateID;
     /* 0x21C */ int mPendingStateStartupFlag;
-    /* 0x220 */ char Unknown220[0x4];
+    /* 0x220 */ int Unknown220; // a texture id; purge removes it
     /* 0x224 */ int ControllerUnplugged;
     /* 0x228 */ int PauseOwner; // the controller that opened the pause menu (PSP name)
 };
+
+// Unnamed (see docs/unnamed_symbols.md): called at the end of every cGame::update; its file's globals include
+// D_004A20CC.
+void func_001E1458();
+// Unnamed: set (not -1) when cGame::update must open the network error overlay.
+extern unsigned int D_004A20CC;
 
 #endif /* MAIN_GAME_H */

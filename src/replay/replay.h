@@ -190,6 +190,8 @@ public:
     bool isEndOfPlayback() const { return isPlayback() && PlaybackTick == EndRecordTick; }
     bool isStartOfPlayback() const { return isPlayback() && PlaybackTick == 0; }
     bool isPauseAI() const;
+    // Unnamed (see docs/unnamed_symbols.md): the replay's per-frame update (recording, playback and its input).
+    void func_0026F4A8();
     int maxHighlights(bool allPlayers) const;
     void writeCheckSumStart();
     void eventReset(int index);

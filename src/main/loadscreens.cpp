@@ -22,7 +22,6 @@
 #include "render/screentint.h"
 
 // Unnamed (its own _Unknown unit).
-void func_0036A020(cGraphicsMan* graphics);
 
 INCLUDE_ASM("main/loadscreens", loseFocus__24cUnknownFadeScreen47D818);
 #ifdef SKIP_ASM

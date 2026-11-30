@@ -383,6 +383,11 @@ public:
     void func_0029B0E0(class cRider* rider);
     void EndUberSpin(class cRider* rider); // PSP name (same call in the PSP's caller)
     void func_00299638(class cRider* rider);
+    void InGameDeInit(); // PSP name
+    void PlayPauseSound(); // PSP name (after PauseAudio in cGame::updateUI)
+    // Unnamed (see docs/unnamed_symbols.md): ends the riders' wipeout, uber and monitor sounds; played when the
+    // network error overlay opens.
+    void func_0029ED18();
     void InGamePurge();
     // Unnamed speech tests and state (sound/ssxSpeech); see docs/unnamed_symbols.md.
     int func_0029F0A0();
