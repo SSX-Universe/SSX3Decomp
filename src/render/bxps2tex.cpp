@@ -3,6 +3,7 @@
 #include "render/bxps2tex.h"
 #include "realmem.h"
 #include "eekernel.h"
+#include "eamath.h"
 
 // A texture memory DMA packet (0x22 quadwords).
 extern char D_0044B200[];
@@ -94,6 +95,59 @@ void tUnknownTexMemMan::func_00366008(int block)
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_003660A8__17tUnknownTexMemMani);
+#ifdef SKIP_ASM
+// Used blocks are kept in address order, free ones in size order. A head's link holds its bucket with a tag in the
+// top bits (0x9 used, 0xA free).
+void tUnknownTexMemMan::func_003660A8(int block)
+{
+    tUnknownTexBlock* entry = &mBlocks[block];
+    tUnknownTexBlock* heads;
+    int tag;
+    if (entry->mFlags & 1) {
+        heads = mBucketHeads;
+        tag = 0x90000000;
+    } else {
+        heads = mFreeHeads;
+        tag = 0xA0000000;
+    }
+    int bucket = INLINE_intlog2(entry->mSize) - 6;
+    tUnknownTexBlock* head = &heads[bucket];
+    int first = head->mNextFree;
+    if (first == -1) {
+        head->mNextFree = block;
+        entry->mPrevFree = bucket | tag;
+        entry->mNextFree = first;
+        return;
+    }
+    for (int i = first; i >= 0; i = mBlocks[i].mNextFree) {
+        tUnknownTexBlock* cur = &mBlocks[i];
+        int next = cur->mNextFree;
+        if (next == -1) {
+            cur->mNextFree = block;
+            entry->mPrevFree = i;
+            entry->mNextFree = next;
+            return;
+        }
+        if ((heads == mBucketHeads && cur->mFlags > entry->mFlags) || (heads == mFreeHeads && cur->mSize >= entry->mSize)) {
+            int prev = cur->mPrevFree;
+            entry->mNextFree = i;
+            entry->mPrevFree = prev;
+            tUnknownTexBlock* before;
+            if (prev < 0) {
+                if ((prev & 0x70000000) == 0x10000000)
+                    before = &mBucketHeads[prev & 0xFFFFFFF];
+                else
+                    before = &mFreeHeads[prev & 0xFFFFFFF];
+            } else {
+                before = &mBlocks[prev];
+            }
+            before->mNextFree = block;
+            mBlocks[entry->mNextFree].mPrevFree = block;
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_00366238__17tUnknownTexMemMani);
 #ifdef SKIP_ASM
@@ -227,6 +281,18 @@ void tUnknownTexMemMan::func_00366618()
 INCLUDE_ASM("render/bxps2tex", func_003666F8);
 
 INCLUDE_ASM("render/bxps2tex", func_003667F8__17tUnknownTexMemMani);
+#ifdef SKIP_ASM
+int tUnknownTexMemMan::func_003667F8(int size)
+{
+    for (int bucket = INLINE_intlog2(size) - 6; bucket < 17; bucket++) {
+        for (int i = mFreeHeads[bucket].mNextFree; i >= 0; i = mBlocks[i].mNextFree) {
+            if (mBlocks[i].mSize >= size)
+                return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_00366888__17tUnknownTexMemMan);
 #ifdef SKIP_ASM
@@ -245,8 +311,107 @@ int tUnknownTexMemMan::func_00366888()
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_003668F8__17tUnknownTexMemManiiii);
+#ifdef SKIP_ASM
+bool tUnknownTexMemMan::func_003668F8(int size, int id, int id2, int frame)
+{
+    int bucket = INLINE_intlog2(size) - 6;
+    int best = -1;
+    int bestCost = 0x7FFFFFFF;
+    for (int i = mBucketHeads[bucket].mNextFree; i >= 0; i = mBlocks[i].mNextFree) {
+        tUnknownTexBlock* entry = &mBlocks[i];
+        int blockSize = entry->mSize;
+        if (blockSize < size || ((entry->mFlags >> 1) & 1) || entry->mId == id || entry->mId == id2)
+            continue;
+        tUnknownTexUsage* usage = &D_0053AB80[entry->mId];
+        int cost = frame < usage->Frame ? blockSize * usage->Count : 0;
+        if (cost < bestCost) {
+            bestCost = cost;
+            best = i;
+        }
+    }
+    if (best >= 0) {
+        func_003663D8(best);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_003669F0__17tUnknownTexMemManiiii);
+#ifdef SKIP_ASM
+void tUnknownTexMemMan::func_003669F0(int size, int id, int id2, int frame)
+{
+    int best = -1;
+    int bestCost = 0x7FFFFFFF;
+    // The run is [start, end); blocks that are locked or hold id or id2 can't be part of one.
+    int start = mListHead.mNext;
+    tUnknownTexBlock* first = &mBlocks[start];
+    int flags;
+    if (start >= 0 && ((flags = first->mFlags) & 1)) {
+        do {
+            if (((flags >> 1) & 1) == 0 && first->mId != id && first->mId != id2)
+                break;
+            start = first->mNext;
+            first = &mBlocks[start];
+        } while (start >= 0 && ((flags = first->mFlags) & 1));
+    }
+    int end = start;
+    tUnknownTexBlock* last = first;
+    int total = 0;
+    int cost = 0;
+    while (end >= 0 && bestCost > 0) {
+        if (total >= size) {
+            if (cost < bestCost) {
+                best = start;
+                bestCost = cost;
+            }
+            total -= first->mSize;
+            tUnknownTexUsage* usage = &D_0053AB80[first->mId];
+            if ((first->mFlags & 1) && frame < usage->Frame)
+                cost -= first->mSize * usage->Count;
+            start = first->mNext;
+            first = &mBlocks[start];
+        } else if ((last->mFlags & 1) && (((last->mFlags >> 1) & 1) || last->mId == id || last->mId == id2)) {
+            start = last->mNext;
+            first = &mBlocks[start];
+            if (start >= 0 && ((flags = first->mFlags) & 1)) {
+                do {
+                    if (((flags >> 1) & 1) == 0 && first->mId != id && first->mId != id2)
+                        break;
+                    start = first->mNext;
+                    first = &mBlocks[start];
+                } while (start >= 0 && ((flags = first->mFlags) & 1));
+            }
+            end = start;
+            last = first;
+            total = 0;
+            cost = 0;
+        } else {
+            total += last->mSize;
+            tUnknownTexUsage* usage = &D_0053AB80[last->mId];
+            if ((last->mFlags & 1) && frame < usage->Frame)
+                cost += last->mSize * usage->Count;
+            end = last->mNext;
+            last = &mBlocks[end];
+        }
+    }
+    if (total >= size && cost < bestCost) {
+        best = start;
+        bestCost = cost;
+    }
+
+    int blocks[292];
+    int count = 0;
+    int freed = 0;
+    for (int i = best; freed < size; i = mBlocks[i].mNext) {
+        if (mBlocks[i].mFlags & 1)
+            blocks[count++] = i;
+        freed += mBlocks[i].mSize;
+    }
+    for (int j = 0; j < count; j++)
+        func_003663D8(blocks[j]);
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_00366CE0__17tUnknownTexMemManiiiib);
 #ifdef SKIP_ASM
@@ -540,9 +705,74 @@ void cPS2TexMan::SetNewTextureData(int id, const char* data, unsigned int width,
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00367DB8);
+INCLUDE_ASM("render/bxps2tex", func_00367DB8__10cPS2TexManiRPUl);
+#ifdef SKIP_ASM
+void cPS2TexMan::func_00367DB8(int id, unsigned long*& packet)
+{
+    tPS2TexInfo* info = TexSlots[id].Info;
+    unsigned long* p = packet;
+    p[1] = 0;                  // VIF NOP
+    p[0] = 0x10000005;         // DMA cnt, 5 quadwords
+    p[2] = 0x1100000000000000; // VIF FLUSH
+    p[3] = 0x5000000400000000; // VIF DIRECT, 4 quadwords
+    p[4] = 0x1000000000008003; // GIF tag: 3 A+D registers, end of packet
+    p[5] = 0xE;
+    // FRAME_1: FBP, FBW, PSM
+    p[6] = static_cast<long>(info->Unknown28[0] >> 5) |
+           (static_cast<unsigned long>((1 << info->mTex0.TW) >> 6) << 16) |
+           (static_cast<unsigned long>(static_cast<int>(info->mTex0.PSM)) << 24);
+    p[7] = 0x4C;
+    // SCISSOR_1: the whole texture
+    p[8] = (static_cast<unsigned long>((1 << info->mTex0.TW) - 1) << 16) |
+           (static_cast<unsigned long>((1 << info->mTex0.TH) - 1) << 48);
+    p[9] = 0x40;
+    // XYOFFSET_1: the texture centred on the GS's 2048 origin
+    p[10] = (static_cast<unsigned long>((0x800 - ((1 << info->mTex0.TW) >> 1)) << 4)) |
+            (static_cast<unsigned long>((0x800 - ((1 << info->mTex0.TH) >> 1)) << 4) << 32);
+    p[11] = 0x18;
+    p += 12;
+    packet = p;
+}
+#endif
 
-INCLUDE_ASM("render/bxps2tex", func_00367F18);
+INCLUDE_ASM("render/bxps2tex", func_00367F18__10cPS2TexManiRC5tARGBRPUl);
+#ifdef SKIP_ASM
+void cPS2TexMan::func_00367F18(int id, const tARGB& colour, unsigned long*& packet)
+{
+    tPS2TexInfo* info = TexSlots[id].Info;
+    unsigned long* p = packet;
+    union {
+        float f;
+        int i;
+    } q;
+    p[0] = 0x10000006;         // DMA cnt, 6 quadwords
+    p[1] = 0;                  // VIF NOP
+    p[2] = 0;                  // VIF NOP
+    p[3] = 0x5000000500000000; // VIF DIRECT, 5 quadwords
+    p[4] = 0x4400000000000001; // GIF tag: PRIM, RGBAQ, XYZ2, XYZ2
+    p[5] = 0x5510;
+    p[6] = 0x10E; // PRIM: sprite
+    // RGBAQ
+    q.f = 1.0f;
+    p[7] = static_cast<long>(static_cast<int>(colour.R * 128.0f)) |
+           (static_cast<long>(static_cast<int>(colour.G * 128.0f)) << 8) |
+           (static_cast<long>(static_cast<int>(colour.B * 128.0f)) << 16) |
+           (static_cast<long>(static_cast<int>(colour.A * 128.0f)) << 24) | (static_cast<unsigned long>(q.i) << 32);
+    // XYZ2: the corners, one pixel in from each edge
+    p[8] = static_cast<unsigned long>((0x800 - ((1 << info->mTex0.TW) >> 1)) << 4) |
+           (static_cast<unsigned long>((0x800 - ((1 << info->mTex0.TH) >> 1)) << 4) << 16) | 0x100000000;
+    p[9] = static_cast<unsigned long>((((1 << info->mTex0.TW) >> 1) + 0x801) << 4) |
+           (static_cast<unsigned long>((((1 << info->mTex0.TH) >> 1) + 0x801) << 4) << 16) | 0x100000000;
+    p[10] = 0x1000000000008001; // GIF tag: 1 A+D register, end of packet
+    p[11] = 0xE;
+    // SCISSOR_1: inside the border
+    p[12] = (static_cast<unsigned long>((1 << info->mTex0.TW) - 2) << 16) |
+            (static_cast<unsigned long>((1 << info->mTex0.TH) - 2) << 48) | 0x100000001;
+    p[13] = 0x40;
+    p += 14;
+    packet = p;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_00368138__10cPS2TexManRPUl);
 #ifdef SKIP_ASM
@@ -554,9 +784,160 @@ void cPS2TexMan::func_00368138(unsigned long*& packet)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00368170);
+INCLUDE_ASM("render/bxps2tex", func_00368170__10cPS2TexManiRPUlT2);
+#ifdef SKIP_ASM
+void cPS2TexMan::func_00368170(int id, unsigned long*& chain, unsigned long*& packet)
+{
+    tPS2TexInfo* info = TexSlots[id].Info;
+    int shift = 8;
+    unsigned long* c = chain;
+    int format = info->Unknown0C;
+    int psm = info->mTex0.PSM;
+    int width = 1 << info->mTex0.TW;
+    int height = 1 << info->mTex0.TH;
+    unsigned long* p = packet;
+    char* data = static_cast<char*>(info->mData);
+    int block = info->Unknown28[0];
+    if (format == 10) {
+        psm = 0;
+        width >>= 1;
+        height >>= 1;
+    } else if (format == 9) {
+        psm = 0x1B;
+        shift = 6;
+    } else if (format == 12) {
+        psm = 0;
+        if (width == height) {
+            width = height >> 1;
+            height >>= 2;
+        } else {
+            width >>= 2;
+            height >>= 1;
+        }
+    }
+    // One upload per mip level.
+    for (int level = 0; level <= info->Unknown24; level++) {
+        int depth = info->mClutBits;
+        int levelWidth = (1 << info->mTex0.TW) >> level;
+        int levelHeight = (1 << info->mTex0.TH) >> level;
+        int size = levelWidth * levelHeight * depth / 8;
+        int dmaSize = 0x100;
+        if (size > 0xFF)
+            dmaSize = size;
+        int pageWidth;
+        int pageHeight;
+        switch (depth) {
+        case 4:
+            pageWidth = 0x80;
+            pageHeight = 0x80;
+            break;
+        case 8:
+            pageWidth = 0x80;
+            pageHeight = 0x40;
+            break;
+        case 15:
+        case 16:
+            pageWidth = 0x40;
+            pageHeight = 0x40;
+            break;
+        case 24:
+        case 32:
+        default:
+            pageWidth = 0x40;
+            pageHeight = 0x20;
+            break;
+        }
+        if (levelWidth >= pageWidth)
+            pageWidth = levelWidth;
+        if (levelHeight >= pageHeight)
+            pageHeight = levelHeight;
+        int pageSize = pageWidth * pageHeight * depth / 8;
+        pageSize += -pageSize & 0xFF;
+        int qwc = dmaSize >> 4;
+        *reinterpret_cast<u_long128*>(p) = 0x10000006; // DMA cnt, 6 quadwords; VIF NOP
+        p[2] = 0x1000000000000004;                    // GIF tag: 4 A+D registers
+        p[3] = 0xE;
+        // BITBLTBUF: DBP, DBW, DPSM
+        p[4] = (static_cast<long>(block) << 32) | (static_cast<long>((width + 63) >> 6) << 48) |
+               (static_cast<long>(psm) << 56);
+        p[5] = 0x50;
+        p[6] = 0; // TRXPOS
+        p[7] = 0x51;
+        p[8] = width | (static_cast<long>(height) << 32); // TRXREG
+        p[9] = 0x52;
+        p[10] = 0; // TRXDIR: host to local
+        p[11] = 0x53;
+        p[12] = (qwc > 0 ? qwc : 1) | 0x800000000000000; // GIF tag: image data
+        p[13] = 0;
+        // DMA ref: the level's data
+        p[14] = (qwc > 0 ? qwc : 1) | 0x30000000 | (reinterpret_cast<unsigned long>(data) << 32);
+        p[15] = 0;
+        p[16] = 0x10000002; // DMA cnt, 2 quadwords
+        p[17] = 0;          // VIF NOP
+        // GIF tag: 1 A+D register, end of packet after the last level
+        p[18] = level == info->Unknown24 ? 0x1000000000008001 : 0x1000000000000001;
+        p[19] = 0xE;
+        p[20] = 0; // TEXFLUSH
+        p[21] = 0x3F;
+        data += dmaSize;
+        block += pageSize >> shift;
+        width >>= 1;
+        height >>= 1;
+        p += 22;
+    }
+    func_00368138(c);
+    chain = c;
+    packet = p;
+}
+#endif
 
-INCLUDE_ASM("render/bxps2tex", func_003684F0);
+INCLUDE_ASM("render/bxps2tex", func_003684F0__10cPS2TexManiRPUlT2);
+#ifdef SKIP_ASM
+void cPS2TexMan::func_003684F0(int id, unsigned long*& chain, unsigned long*& packet)
+{
+    tPS2TexInfo* info = TexSlots[id].Info;
+    unsigned long* c = chain;
+    unsigned long* p = packet;
+    int width;
+    int height;
+    int qwords;
+    if (info->Unknown0C == 11 || info->Unknown0C == 12) {
+        width = 8;
+        height = 2;
+        qwords = 0x10;
+    } else {
+        width = 16;
+        height = 16;
+        qwords = 0x40;
+    }
+    p[1] = 0;                  // VIF NOP
+    p[0] = 0x10000006;         // DMA cnt, 6 quadwords
+    p[2] = 0x1000000000000004; // GIF tag: 4 A+D registers
+    p[3] = 0xE;
+    p[4] = (static_cast<long>(info->Unknown28[1]) << 32) | 0x1000000000000; // BITBLTBUF: DBP, DBW 1
+    p[5] = 0x50;
+    p[6] = 0; // TRXPOS
+    p[7] = 0x51;
+    p[8] = width | (static_cast<long>(height) << 32); // TRXREG
+    p[9] = 0x52;
+    p[10] = 0; // TRXDIR: host to local
+    p[11] = 0x53;
+    p[12] = qwords | 0x800000000000000; // GIF tag: image data
+    p[13] = 0;
+    p[14] = 0x30000000 | qwords | (reinterpret_cast<unsigned long>(info->mClut) << 32); // DMA ref: the clut
+    p[15] = 0;
+    p[16] = 0x10000002;         // DMA cnt, 2 quadwords
+    p[17] = 0;                  // VIF NOP
+    p[18] = 0x1000000000008001; // GIF tag: 1 A+D register, end of packet
+    p[19] = 0xE;
+    p[20] = 0; // TEXFLUSH
+    p[21] = 0x3F;
+    func_00368138(c);
+    chain = c;
+    p += 22;
+    packet = p;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_00368660);
 

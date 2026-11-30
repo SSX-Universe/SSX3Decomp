@@ -133,6 +133,9 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 - vector.h: the cross product `operator%` (VU0 vopmula/vopmsub, w cleared with vsub.w; PSP t4vect::operator%),
   added for cRailslideMotion::setCrookedAngle (also used by cFlexBridgeNode::updateIntersectInfo). Its "memory" clobber is needed for retail's registers there.
   added for cRailslideMotion::setCrookedAngle. Its "memory" clobber is needed for retail's registers there.
+- eamath.h: `INLINE_intlog2` (PSP name; on the PS2 `plzcw`, `xori 0x1f`, `addiu -1` in one volatile asm with a
+  64-bit input, which gives retail's sign-extension copy and keeps the -1 apart from the caller's `- 6`), added for the
+  render/bxps2tex texture memory size classes.
 - vector.h: `tquat::xform` (PSP name; rotates a vector by a quaternion, VU0 vopmula/vmaddaw), added for
   cLookAtChaseAlgorithm::updateRotation.
 - vector.h: `operator!(const t4Vector&)` (PSP t4vect::operator!; VU0 vrsqrt/vmulq normalise), added for
@@ -333,6 +336,8 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | be/bedbbolt | `func_0014D368__14cUnknownBoltDBP16tUnknownCharBolt` | 84.36% | equivalent | The pointer-difference prologue's register order and the loop's single exit. Tried: early returns, a single index result, an index loop and a pointer loop |
 | animation/rideranimbase | `changeOrientationOffset__14cRiderAnimBaseRC5tPose` | 97.45% | equivalent | Retail increments the sequence index in the second getSequence call's delay slot; ours increments it after the pose math. getSequence(j++) in either call gives other scheduling (up to 96.1%). Tried: for/while loops, pointer and reference locals, static inline helpers, ++j in the loop condition |
 | world/ps2chunkresolve | `func_003AC508__16cPspChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag` | 99.15% | equivalent | In the branch for a chain that ends after one pair, the block address is built in the other register (retail a0, ours v1), which also swaps the registers of the packed tag stores. Tried: int, unsigned and pointer locals, either operand order, a two-step add, reusing the address pointer |
+| render/bxps2tex | `func_00367F18__10cPS2TexManiRC5tARGBRPUl` | 95.77% | equivalent | Same instructions; the packet pointer and the constant 1 swap registers (a1/t0). Tried every head store order, the union and declaration placement, and `packet += 14` |
+| render/bxps2tex | `func_00368170__10cPS2TexManiRPUlT2` | 87.57% | equivalent | Retail tests the 256-byte minimum as `0xFF < size` (slt with 0xFF in a register, movn) and builds max(qwc, 1) twice from one compare with 0 in a register; the BITBLTBUF store then lands later. Tried >=, <, `>?` and ternary forms |
 
 ## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
 Only the order of three stores differs. Retail: FlexNode (0xC of the new node), type (0x8), then Node
