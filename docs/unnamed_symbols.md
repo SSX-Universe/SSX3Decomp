@@ -56,6 +56,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 51 | `func_0012AD70__3cAI` | 0x0012AD70 | ai/ai | Hides the mission riders. |
 | 52 | `func_0012ADC0__3cAI` | 0x0012ADC0 | ai/ai | Whether the mission riders are safe to delete. |
 | 53 | `func_0012B060__3cAI` | 0x0012B060 | ai/ai | Purges the mission riders, refreshes the AI groups and clears IsAIReadyToRace. |
+| 54 | `func_002F6B48__Fie` | 0x002F6B48 | visualfx/cheatfx (no caller found) | Variadic function that returns its first argument, like #43; probably a compiled-out debug print. Last function in the cCheatFX range. No PSP name. |
 
 ## Data
 
