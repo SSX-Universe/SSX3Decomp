@@ -60,9 +60,28 @@ void cRenderStateMan::init()
 }
 #endif
 
-INCLUDE_ASM("visualfx/renderstateman", func_002ED1D0);
+INCLUDE_ASM("visualfx/renderstateman", blendToColour__12tRenderStateRC5tARGBT1b);
+#ifdef SKIP_ASM
+// Moves both colours towards the new ones: all the way when snap is set, otherwise by 0.9.
+void tRenderState::blendToColour(const tARGB& colour, const tARGB& lightMapColour, bool snap)
+{
+    float t = 0.9f;
+    if (snap) {
+        t = 1.0f;
+    }
+    m_colour = m_colour * (1.0f - t) + colour * t;
+    m_lightMapColour = m_lightMapColour * (1.0f - t) + lightMapColour * t;
+}
+#endif
 
-INCLUDE_ASM("visualfx/renderstateman", func_002ED338);
+INCLUDE_ASM("visualfx/renderstateman", blendToColour__12tRenderStateRC5tARGBT1f);
+#ifdef SKIP_ASM
+void tRenderState::blendToColour(const tARGB& colour, const tARGB& lightMapColour, float t)
+{
+    m_colour = m_colour * (1.0f - t) + colour * t;
+    m_lightMapColour = m_lightMapColour * (1.0f - t) + lightMapColour * t;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", update__15cRenderStateMan19eRenderStateQueryIdfff);
 
@@ -219,7 +238,13 @@ float cRenderStateMan::SunRadius(eRenderStateQueryId id)
 }
 #endif
 
-INCLUDE_ASM("visualfx/renderstateman", func_002EE2F8);
+INCLUDE_ASM("visualfx/renderstateman", getCustomIrradiance__15cRenderStateMan);
+#ifdef SKIP_ASM
+cIrradiance& cRenderStateMan::getCustomIrradiance()
+{
+    return Irradiance(m_customIrradiance);
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightIrradiance__15cRenderStateMan19eRenderStateQueryId);
 #ifdef SKIP_ASM
@@ -229,7 +254,13 @@ cIrradiance& cRenderStateMan::LightIrradiance(eRenderStateQueryId id)
 }
 #endif
 
-INCLUDE_ASM("visualfx/renderstateman", lightMapColour__15cRenderStateMan19eRenderStateQueryId);
+INCLUDE_ASM("visualfx/renderstateman", ShadowIrradiance__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+cIrradiance& cRenderStateMan::ShadowIrradiance(eRenderStateQueryId id)
+{
+    return Irradiance(ShadowIrradianceName(id));
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", TunnelIrradiance__15cRenderStateMan19eRenderStateQueryId);
 #ifdef SKIP_ASM
@@ -239,7 +270,13 @@ cIrradiance& cRenderStateMan::TunnelIrradiance(eRenderStateQueryId id)
 }
 #endif
 
-INCLUDE_ASM("visualfx/renderstateman", func_002EE390);
+INCLUDE_ASM("visualfx/renderstateman", ObjectIrradiance__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+cIrradiance& cRenderStateMan::ObjectIrradiance(eRenderStateQueryId id)
+{
+    return Irradiance(ObjectIrradianceName(id));
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", DrawDistance__15cRenderStateMan19eRenderStateQueryId);
 #ifdef SKIP_ASM
@@ -353,7 +390,15 @@ float cRenderStateMan::SnowGravityMultiplier(eRenderStateQueryId id)
 }
 #endif
 
-INCLUDE_ASM("visualfx/renderstateman", func_002EE6F0);
+INCLUDE_ASM("visualfx/renderstateman", Temperature__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::Temperature(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->Temperature();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightningChance__15cRenderStateMan19eRenderStateQueryId);
 #ifdef SKIP_ASM
@@ -671,7 +716,15 @@ float cRenderStateMan::LightGlowBlend3(eRenderStateQueryId id)
 }
 #endif
 
-INCLUDE_ASM("visualfx/renderstateman", func_002EEFA8);
+INCLUDE_ASM("visualfx/renderstateman", RimLightIntensityOffset__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::RimLightIntensityOffset(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[7]->m_data;
+    return data->RimLightIntensityOffset();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", AmbientLightIntensityOffset__15cRenderStateMan19eRenderStateQueryId);
 #ifdef SKIP_ASM
@@ -716,7 +769,18 @@ const tWPNameField& cRenderStateMan::LightIrradianceName(eRenderStateQueryId id)
 }
 #endif
 
-INCLUDE_ASM("visualfx/renderstateman", func_002EF140);
+INCLUDE_ASM("visualfx/renderstateman", ShadowIrradianceName__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+const tWPNameField& cRenderStateMan::ShadowIrradianceName(eRenderStateQueryId id)
+{
+    if (m_hasCustomIrradiance) {
+        return m_customIrradiance;
+    }
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[7]->m_data;
+    return data->ShadowIrradianceName();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", TunnelIrradianceName__15cRenderStateMan19eRenderStateQueryId);
 #ifdef SKIP_ASM
@@ -731,7 +795,18 @@ const tWPNameField& cRenderStateMan::TunnelIrradianceName(eRenderStateQueryId id
 }
 #endif
 
-INCLUDE_ASM("visualfx/renderstateman", func_002EF1F0);
+INCLUDE_ASM("visualfx/renderstateman", ObjectIrradianceName__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+const tWPNameField& cRenderStateMan::ObjectIrradianceName(eRenderStateQueryId id)
+{
+    if (m_hasCustomIrradiance) {
+        return m_customIrradiance;
+    }
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[7]->m_data;
+    return data->ObjectIrradianceName();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", writeToReplayFrame__15cRenderStateManP15cReplayFramePtr);
 #ifdef SKIP_ASM

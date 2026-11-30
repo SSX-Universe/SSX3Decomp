@@ -137,6 +137,10 @@ struct tRenderState {
     /* 0x38 */ tARGB m_lightMapColour; // PSP 0x40
     /* 0x48 */ char Unknown48[0x8];
     /* 0x50 */ cIrradiance m_irradiance;
+
+    // Moves both colours towards the new ones: all the way when snap is set, otherwise by 0.9.
+    void blendToColour(const tARGB& colour, const tARGB& lightMapColour, bool snap);
+    void blendToColour(const tARGB& colour, const tARGB& lightMapColour, float t);
 };
 
 // The swaying plants. Only what decompiled code uses is declared.
@@ -150,7 +154,13 @@ public:
 // code are declared.
 class cRenderStateMan {
 public:
-    static tARGB& lightMapColour(eRenderStateQueryId id); // PSP name
+    static cIrradiance& getCustomIrradiance();
+    static cIrradiance& ShadowIrradiance(eRenderStateQueryId id);
+    static cIrradiance& ObjectIrradiance(eRenderStateQueryId id);
+    static float Temperature(eRenderStateQueryId id);
+    static float RimLightIntensityOffset(eRenderStateQueryId id);
+    static const tWPNameField& ShadowIrradianceName(eRenderStateQueryId id);
+    static const tWPNameField& ObjectIrradianceName(eRenderStateQueryId id);
     static float SnowFlakeColourR(eRenderStateQueryId id);
     static int SunType(eRenderStateQueryId id);
     static float ScreenTintScaleR(eRenderStateQueryId id);
