@@ -22,8 +22,9 @@ public:
 };
 
 struct CellKey {
-    // Whether the box overlaps this key's cell (PSP name).
-    bool iscrossingbox(const tBoundBox& box) const;
+    // How the box meets this key's cell (PSP name): 0 when the box holds the whole cell, 2 when it crosses the
+    // cell's edge, 1 when they don't meet.
+    int iscrossingbox(const tBoundBox& box) const;
 
     /* 0x0 */ int level;
     /* 0x4 */ int x;
@@ -76,6 +77,9 @@ public:
 
     // Calls the callback on this cell and on the cells below it.
     template <class T> void descend(const T& callback) const;
+    // Runs the test's query on this cell, whose key is key (PSP name).
+    template <class A, class B, class C>
+    void query(const A& inside, const B& crossing, const C& test, const CellKey& key) const;
 
     bool empty()
     {
@@ -95,7 +99,7 @@ public:
     /* 0x20 */ NodeList nodesinside[3];
 };
 
-template <class T> void Cell::descend(const T& callback) const
+template <class T> inline void Cell::descend(const T& callback) const
 {
     callback(*this);
     if (children[0][0][0]) {
@@ -124,9 +128,53 @@ template <class T> void Cell::descend(const T& callback) const
     }
 }
 
+class Cell;
+
+namespace privy {
+
+// Walks the cells a test selects, calling the callbacks on their nodes (PS2 names from the retail symbols).
+// The query templates make one of these on the stack per octant.
+template <class A, class B, class C> class QueryHelper {
+public:
+    void help(const A& inside, const B& crossing, const C& test, const Cell* cell, const CellKey& key);
+    void helpX(const A& inside, const B& crossing, const C& test, const Cell* cell, const CellKey& key);
+};
+
+// The box test: a cell inside the box gets the whole subtree, a cell crossing the box's edge is walked by helpX.
+template <class A, class B> class QueryHelper<A, B, tBoundBox> {
+public:
+    void help(const A& inside, const B& crossing, const tBoundBox& box, const Cell* cell, const CellKey& key)
+    {
+        int crossingbox = key.iscrossingbox(box);
+        if (crossingbox == 0) {
+            cell->descend(inside);
+        } else if (crossingbox == 2) {
+            helpX(inside, crossing, box, cell, key);
+        }
+    }
+    void helpX(const A& inside, const B& crossing, const tBoundBox& box, const Cell* cell, const CellKey& key);
+};
+
+} // namespace privy
+
+template <class A, class B, class C>
+inline void Cell::query(const A& inside, const B& crossing, const C& test, const CellKey& key) const
+{
+    privy::QueryHelper<A, B, C> helper;
+    helper.help(inside, crossing, test, this, key);
+}
+
 // One of the eight trees around the origin. Size 0x14.
 class Octant {
 public:
+    // Runs the test's query on this tree (PSP name).
+    template <class A, class B, class C> void query(const A& inside, const B& crossing, const C& test) const
+    {
+        if (rootcell) {
+            rootcell->query(inside, crossing, test, rootkey);
+        }
+    }
+
     void addnode(NodeType type, Node* node, const CellKey& key);
 
     // Takes a node out of the tree, freeing the root cell once nothing is left in it.
@@ -145,6 +193,25 @@ public:
 
 class Nash {
 public:
+    // Runs the test's query with one callback for inside and crossing cells (PSP name).
+    template <class T, class C> void intersect(const T& callback, const C& test) const
+    {
+        query(callback, callback, test);
+    }
+
+    // Runs the test's query on all eight trees (PSP name).
+    template <class A, class B, class C> void query(const A& inside, const B& crossing, const C& test) const
+    {
+        octant[0][0][0].query(inside, crossing, test);
+        octant[0][0][1].query(inside, crossing, test);
+        octant[0][1][0].query(inside, crossing, test);
+        octant[0][1][1].query(inside, crossing, test);
+        octant[1][0][0].query(inside, crossing, test);
+        octant[1][0][1].query(inside, crossing, test);
+        octant[1][1][0].query(inside, crossing, test);
+        octant[1][1][1].query(inside, crossing, test);
+    }
+
     // Moves a node from the cells its old bounds covered to those of its new bounds.
     void movenode(NodeType type, Node* node, const tBoundBox& newBox, const tBoundBox& oldBox);
 

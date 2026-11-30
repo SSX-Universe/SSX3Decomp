@@ -70,4 +70,17 @@ public:
     // vtable pointer at 0x50
 };
 
+// A line segment test from p0 along dp (PSP names and layout). Size 0xB0. Only what decompiled code uses is
+// declared.
+class cWorldLine : public cWorldIntersectType {
+public:
+    cWorldLine(const t4Vector& start, const t4Vector& end, float ideal, tIntPrecision precision);
+
+    /* 0x60 */ t4Vector p0;
+    /* 0x70 */ t4Vector dp;
+    /* 0x80 */ t4Vector origP0;
+    /* 0x90 */ t4Vector origDp;
+    /* 0xA0 */ float idealParam;
+};
+
 #endif /* INTERSECT_WORLDINTTYPES_H */

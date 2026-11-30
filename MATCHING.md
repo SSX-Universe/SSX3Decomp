@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,540 | 43.29% |
+| Matching | 6,543 | 43.31% |
 | Partial | 104 | 0.69% |
-| Not started | 8,463 | 56.02% |
+| Not started | 8,460 | 56.00% |
 | **Total** | **15,107** | |
 
-Code matched: 787,912 of 3,330,556 bytes (23.66%).
+Code matched: 794,008 of 3,330,556 bytes (23.84%).
 
 ## Per-file summary
 
@@ -177,6 +177,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbreward` | 9 | 0 | 4 | 13 |
 | `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
+| `intersect/intersect` | 9 | 0 | 2 | 11 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
@@ -217,7 +218,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
 | `input/inputmap` | 6 | 0 | 1 | 7 |
-| `intersect/intersect` | 6 | 0 | 5 | 11 |
 | `intersect/tree` | 5 | 1 | 17 | 23 |
 | `main/gamemodehandler` | 6 | 0 | 12 | 18 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
@@ -27163,7 +27163,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/intersect`
 
-6 matching, 0 partial, 5 not started (11 total)
+9 matching, 0 partial, 2 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27171,6 +27171,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TerrainCallback::intersectinstance(tInstanceRecord *) const` | Matching | 100.00% | 488 |
 | `cBXNash::terrainIntersect(cWorldIntersectType &, tIntersectInfo &, tIntHint *)` | Matching | 100.00% | 392 |
 | `StaticObjectCallback::intersectinstance(tInstanceRecord *) const` | Matching | 100.00% | 496 |
+| `cBXNash::terrainIntersect(cWorldIntersectType &, tIntersectInfo *, int, tIntHint *)` | Matching | 99.86% | 2776 |
+| `cBXNash::staticObjectIntersect(cWorldIntersectType &, tIntersectInfo *, int, bool)` | Matching | 99.84% | 2448 |
+| `cBXNash::getGroundHeight(t4Vector const &, t4Vector &, t4Vector &)` | Matching | 99.54% | 872 |
 | `cBXNash::initTheAIFwdDiffCache` | Matching | 99.50% | 80 |
 | `TerrainCallback::intersectpatch(tPatchRecord *) const` | Matching | 99.29% | 560 |
 
