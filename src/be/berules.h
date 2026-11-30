@@ -22,7 +22,10 @@ struct tBEMyRules {
     /* 0x0 */ unsigned int UnknownBits2 : 1;
     /* 0x0 */ unsigned int NoBoost : 1;
     /* 0x0 */ unsigned int KOBoostOnly : 1;
-    /* 0x0 */ unsigned int UnknownBits5 : 4;
+    /* 0x0 */ unsigned int UnknownBit5 : 1;
+    /* 0x0 */ unsigned int UnknownBit6 : 1; // the online challenge popup sets bits 6-8
+    /* 0x0 */ unsigned int UnknownBit7 : 1;
+    /* 0x0 */ unsigned int UnknownBit8 : 1;
     /* 0x0 */ unsigned int NoCheckPoints : 1;
     /* 0x4 */ int AIHeadStartSecs;
 };

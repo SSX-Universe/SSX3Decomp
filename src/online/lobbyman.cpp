@@ -9,7 +9,7 @@ INCLUDE_ASM("online/lobbyman", func_002591A8);
 
 INCLUDE_ASM("online/lobbyman", func_002591B8__Fv);
 
-INCLUDE_ASM("online/lobbyman", func_002591D0);
+INCLUDE_ASM("online/lobbyman", func_002591D0__Fv);
 
 INCLUDE_ASM("online/lobbyman", func_002591E8);
 
@@ -205,11 +205,11 @@ INCLUDE_ASM("online/lobbyman", func_0025F150__8LobbyManPCc);
 
 INCLUDE_ASM("online/lobbyman", func_0025F180);
 
-INCLUDE_ASM("online/lobbyman", func_0025F1B0);
+INCLUDE_ASM("online/lobbyman", func_0025F1B0__8LobbyMan);
 
-INCLUDE_ASM("online/lobbyman", func_0025F1E0);
+INCLUDE_ASM("online/lobbyman", func_0025F1E0__8LobbyManiPi);
 
-INCLUDE_ASM("online/lobbyman", func_0025F248);
+INCLUDE_ASM("online/lobbyman", func_0025F248__8LobbyMani);
 
 INCLUDE_ASM("online/lobbyman", func_0025F288);
 
@@ -225,7 +225,7 @@ INCLUDE_ASM("online/lobbyman", func_0025F4C0);
 
 INCLUDE_ASM("online/lobbyman", func_0025F628__8LobbyManii);
 
-INCLUDE_ASM("online/lobbyman", func_0025F740);
+INCLUDE_ASM("online/lobbyman", func_0025F740__8LobbyMani);
 
 INCLUDE_ASM("online/lobbyman", func_0025F858);
 
@@ -333,7 +333,7 @@ INCLUDE_ASM("online/lobbyman", func_00262620);
 
 INCLUDE_ASM("online/lobbyman", func_00262658);
 
-INCLUDE_ASM("online/lobbyman", func_00262690);
+INCLUDE_ASM("online/lobbyman", func_00262690__8BuddyManPCcT1);
 
 INCLUDE_ASM("online/lobbyman", func_00262768__8BuddyManiiPCcN23);
 
@@ -355,7 +355,7 @@ INCLUDE_ASM("online/lobbyman", func_00262E20);
 
 INCLUDE_ASM("online/lobbyman", func_00262EC0);
 
-INCLUDE_ASM("online/lobbyman", func_00263018);
+INCLUDE_ASM("online/lobbyman", func_00263018__8BuddyManPCc);
 
 INCLUDE_ASM("online/lobbyman", func_00263128);
 
@@ -397,7 +397,7 @@ INCLUDE_ASM("online/lobbyman", _$_9cUISlider);
 
 INCLUDE_ASM("online/lobbyman", func_002639E0);
 
-INCLUDE_ASM("online/lobbyman", func_00263BA8);
+INCLUDE_ASM("online/lobbyman", func_00263BA8__FPvi);
 
 INCLUDE_ASM("online/lobbyman", func_00263CF0);
 
@@ -431,11 +431,11 @@ INCLUDE_ASM("online/lobbyman", func_00264D80);
 
 INCLUDE_ASM("online/lobbyman", func_00264E50);
 
-INCLUDE_ASM("online/lobbyman", func_00264F88);
+INCLUDE_ASM("online/lobbyman", func_00264F88__FiPv);
 
-INCLUDE_ASM("online/lobbyman", func_00265018);
+INCLUDE_ASM("online/lobbyman", func_00265018__FiPv);
 
-INCLUDE_ASM("online/lobbyman", func_00265140);
+INCLUDE_ASM("online/lobbyman", func_00265140__Fi);
 
 INCLUDE_ASM("online/lobbyman", func_00265190);
 

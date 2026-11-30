@@ -16,6 +16,8 @@ public:
     static void func_00260F80();
     bool func_00261460(); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
     void func_002613C8(); // unnamed
+    void func_00262690(const char* player, const char* message); // unnamed; sends a message
+    void func_00263018(const char* player); // unnamed
     void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
     bool func_00262A38(const char* name); // unnamed; true when name is in the list at 0xAC
     void func_00261EF8(const char* name, int unknown, int* result); // unnamed
@@ -95,6 +97,11 @@ public:
     void func_0025D860(const char* room, const char* password); // unnamed; joins a room
     const char* func_0025F150(const char* room); // unnamed
     void func_0025AA98(); // unnamed; called while LobbyApi is set
+    void func_0025F740(int unknown); // unnamed
+    int func_0025F248(int player); // unnamed
+    int func_0025F1B0();  // unnamed; the number of players shown in the room's list
+    // Unnamed; the name of the shown player at index. When flag is given it gets one of the player's flag bits.
+    const char* func_0025F1E0(int index, int* flag);
     void func_0025E6D0(const char* name); // unnamed
     // Unnamed requests the account screens send.
     void func_0025B6D8(int unknown);
@@ -149,7 +156,7 @@ public:
     /* 0x58 */ char Unknown58[0x14];
     /* 0x6C */ int Unknown6C; // the number of personas
     /* 0x70 */ char* Unknown70[4]; // their names
-    /* 0x80 */ int Unknown80;
+    /* 0x80 */ const char* Unknown80; // the current room's name
     /* 0x84 */ char* Unknown84;
     /* 0x88 */ char Unknown88[0x10];
     /* 0x98 */ const char* Unknown98; // the buddy presence text of the online screens

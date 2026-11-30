@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "fe/festatenetbase.h"
+#include "argb.h"
 
 class cUIText;
 class cUIInput;
@@ -12,6 +13,9 @@ class cUIScreen;
 class cUIScrollBar;
 class cBEInterface;
 class cBXString;
+class cUITextScroll;
+struct tUnknownNetPlayer;
+struct tUnknownChatMessage;
 
 // The online screens' class names come from the memory tags their allocations pass (cFEStateAuthDNAS from
 // the July 17 prototype). Only what decompiled code uses is declared.
@@ -19,6 +23,8 @@ class cBXString;
 // The challenge popup (retail vtable 0x00468E38; allocation tag "cFEStateChallengePopup").
 class cFEStateChallengePopup : public cFEStateNet {
 public:
+    virtual void onGainFocus(cUIState* state);
+    virtual int func_001A8E40(int event, void* data);
     virtual bool onGainTransition(bool gain);
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
@@ -29,8 +35,18 @@ public:
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001AEC60(int arg);
     void func_001AF688();
+    void func_001AE680(); // writes the chosen settings to the back end
+    void func_001AF098(bool ranked);
+    void func_001AF568(); // shows that the challenge was sent
 
     /* 0x6D0 */ int Unknown6D0;
+    /* 0x6D4 */ int Unknown6D4;
+    /* 0x6D8 */ const char* Unknown6D8; // a per-event table at 0x00441268
+    /* 0x6DC */ cUIListBox* Unknown6DC; // ranked or not
+    /* 0x6E0 */ cUIListBox* Unknown6E0; // the number of AI riders
+    /* 0x6E4 */ cUIListBox* Unknown6E4; // rule bit 8
+    /* 0x6E8 */ cUIListBox* Unknown6E8; // rule bit 6
+    /* 0x6EC */ cUIListBox* Unknown6EC; // rule bit 7
 };
 
 // The challenge-received popup (retail vtable 0x00468D20, size 0x6D8).
@@ -46,6 +62,7 @@ public:
     // Slot 33, new in this class.
     virtual void func_001B0628(cUIState* state, unsigned int event);
     void func_001B0C08();
+    void func_001B0D30();
     void func_001B0E10();
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B0850(cBEInterface* playerInterface, cUIScreen* screen);
@@ -63,9 +80,14 @@ public:
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
     virtual void onPopupEvent(cUIState* state, unsigned int event);
+    virtual void func_001DE868(cUIState* popup); // fills the help popup
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B1F18(cUIState* state, unsigned int event);
     void func_001B1760(int index);
+    // Moves the player's or the opponent's frame two draw layers up (selected) or down.
+    void func_001B1A08(bool selected, bool opponent);
     void func_001B1808();
     void func_001B1B10(int selected, int unknown);
     void func_001B1B98(int index, int unknown, bool selected);
@@ -83,30 +105,39 @@ public:
     cFEStateChatRoom(cUIEngine* engine); // allocation tag "cFEStateChatRoom"
     virtual ~cFEStateChatRoom();
     virtual void onMenuGainFocus(cUIGroup* group);
+    virtual bool onInputBegin(cUIInput* input);
+    virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onGainFocus(cUIState* state);
     virtual bool onGainTransition(bool gain);
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
     virtual void updateSkip();
+    virtual void func_001DE868(cUIState* popup); // fills the help popup
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001B3978(int arg);
+    void func_001B2CD0(tUnknownChatMessage* message); // adds "name: text" to the chat window
+    void func_001B33D8();
+    void func_001B3D20(int item, bool unknown); // for the entry of "PlayerListItem00" to "05"
+    // Selects the named player in PlayerListMenu.
+    void func_001B3978(const char* name);
     void func_001B2378(int arg);
     void func_001B35B0(cUIState* state, unsigned int event);
     void func_001B3760(cUIState* state, unsigned int event);
     void func_001B37D8(cUIState* state, unsigned int event);
     void func_001B3BF0();
 
-    /* 0x6D0 */ char Unknown6D0[0x1C];
+    /* 0x6D0 */ cUIThing* Unknown6D0[6]; // the connection quality icons "quality1" to "quality6"
+    /* 0x6E8 */ cUIThing* Unknown6E8;    // "TextRoomName"
     /* 0x6EC */ cUIScrollBar* Unknown6EC;
-    /* 0x6F0 */ char Unknown6F0[0x4];
+    /* 0x6F0 */ cUITextScroll* Unknown6F0; // the chat window
     /* 0x6F4 */ cUIScrollBar* Unknown6F4;
-    /* 0x6F8 */ char Unknown6F8[0x4];
-    /* 0x6FC */ cUIMenu* Unknown6FC;
-    /* 0x700 */ cUIMenu* Unknown700;
-    /* 0x704 */ int Unknown704;
-    /* 0x708 */ int Unknown708;
-    /* 0x70C */ char Unknown70C[0x30];
+    /* 0x6F8 */ int Unknown6F8;
+    /* 0x6FC */ cUIMenu* Unknown6FC[2];
+    /* 0x704 */ int Unknown704[2]; // the entry selected in each menu
+    /* 0x70C */ char Unknown70C[0x20]; // the room's name
+    /* 0x72C */ tARGB Unknown72C; // the chat window's colour
 };
 
 // The DNAS authentication error screen (retail vtable 0x004688E0, size 0x6E8).
@@ -117,6 +148,7 @@ public:
     virtual bool func_001DE870();
     virtual void updateSkip();
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
     virtual int handleEvent(int event, void* data);
@@ -124,7 +156,9 @@ public:
     /* 0x6D0 */ int Unknown6D0;
     /* 0x6D4 */ int Unknown6D4;
     /* 0x6D8 */ int Unknown6D8;
-    /* 0x6DC */ char Unknown6DC[0xC];
+    /* 0x6DC */ cUIThing* mpFooter;
+    /* 0x6E0 */ cUIThing* mpBody;
+    /* 0x6E4 */ cUIThing* mpTitle;
 };
 
 // The object the DNAS authentication screen drives (no source name).
@@ -139,6 +173,7 @@ struct tUnknownDNASAuth {
 // The DNAS authentication screen (retail vtable 0x004689F0).
 class cFEStateAuthDNAS : public cFEStateNet {
 public:
+    cFEStateAuthDNAS(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateAuthDNAS();
     virtual bool onInputBegin(cUIInput* input);
     virtual void onWidgetCreate(cUIThing* widget);
@@ -152,8 +187,10 @@ public:
     /* 0x6DC */ cUIThing* mpXButton;
     /* 0x6E0 */ cUIThing* mpSubmitRect;
     /* 0x6E4 */ int Unknown6E4;
-    /* 0x6E8 */ char Unknown6E8[0x14];
-    /* 0x6FC */ char* Unknown6FC;
+    /* 0x6E8 */ char Unknown6E8[0xC];
+    /* 0x6F4 */ int Unknown6F4;
+    /* 0x6F8 */ int Unknown6F8;
+    /* 0x6FC */ unsigned short* Unknown6FC;
 };
 
 // The network configuration screen (retail vtable 0x00468B00, size 0x91C).
@@ -164,9 +201,25 @@ public:
     virtual void onDestroyScreen();
     virtual int onWidgetPair(cUIPair* pair, unsigned int event);
     virtual int onWidgetListBox(cUIListBox* listBox, unsigned int event);
+    virtual ~cFEStateNetConfig();
+    virtual void onPopupEvent(cUIState* state, unsigned int event);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual void func_001DE868(cUIState* popup); // fills the help popup
 
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B4198();
+    void func_001B43A8();
+    // Shows the popup of the given id (miMiscData) and kind; arg is -1 when unused.
+    void func_001B4888(int id, int kind, int arg);
+    void func_001B4CD8();
+    void func_001B4FA0(int result);
+    void func_001B5068(int arg);
+    // onPopupEvent's handlers by popup id.
+    void func_001B55B0(cUIState* state, unsigned int event);
+    void func_001B5740(cUIState* state, unsigned int event);
+    void func_001B5830(cUIState* state, unsigned int event);
+    void func_001B5A58(cUIState* state, unsigned int event);
+    void func_001B5BD8(cUIState* state, unsigned int event);
     void func_001B47C0(int arg);
     void func_001B4C00(cUIState* state, unsigned int event);
     void func_001B4C40(cUIState* state, unsigned int event);
@@ -186,13 +239,13 @@ public:
     /* 0x6F8 */ int Unknown6F8;
     /* 0x6FC */ int Unknown6FC;
     /* 0x700 */ int Unknown700;
-    /* 0x704 */ int Unknown704;
+    /* 0x704 */ char* Unknown704;
     /* 0x708 */ int Unknown708;
     /* 0x70C */ int Unknown70C;
-    /* 0x710 */ int Unknown710;
-    /* 0x714 */ int Unknown714;
-    /* 0x718 */ int Unknown718;
-    /* 0x71C */ char Unknown71C[0x200]; // size 0x91C (the allocation)
+    /* 0x710 */ char* Unknown710;
+    /* 0x714 */ char* Unknown714;
+    /* 0x718 */ char* Unknown718;
+    /* 0x71C */ unsigned short Unknown71C[0x100]; // the "checking the memory card" message
 };
 
 // An online screen with no known name (retail vtable 0x004687D0); derives from cUnknownFEStateNet46B6F8 (its
@@ -201,7 +254,11 @@ class cUnknownFEStateNet4687D0 : public cUnknownFEStateNet46B6F8 {
 public:
     cUnknownFEStateNet4687D0(cUIEngine* engine, cUIState* parentState, int unknown, const char* name,
                              const char* password);
+    virtual ~cUnknownFEStateNet4687D0();
     virtual void onCreateScreen();
+    // Shows a popup with up to two options (0 for none), and an optional title and message.
+    void func_001B7650(int id, int defaultOption, unsigned int option0, unsigned int option1,
+                       const unsigned short* title, const unsigned short* message);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B70A8();
     void func_001B70D0(int arg);
@@ -209,20 +266,29 @@ public:
     // Steps that move on according to the memory card request's state (D_004A33D0->State).
     void func_001B77A8();
     void func_001B77C8();
+    void func_001B7820();
     void func_001B78F0();
+    void func_001B7938();
     void func_001B7A08();
     void func_001B7A50();
+    void func_001B7A98();
     void func_001B7BC0();
     void func_001B7C28();
     void func_001B7C70();
 
     /* 0x6D0 */ char Unknown6D0[0x4];
     /* 0x6D4 */ int Unknown6D4;
-    /* 0x6D8 */ char Unknown6D8[0x8];
+    /* 0x6D8 */ int Unknown6D8;
+    /* 0x6DC */ char Unknown6DC[0x4];
     /* 0x6E0 */ char Unknown6E0[0x11];
     /* 0x6F1 */ char Unknown6F1[0x11];
-    /* 0x702 */ char Unknown702[0x40E]; // size 0xB10 (the allocation)
+    /* 0x702 */ char Unknown702[0x406];
+    /* 0xB08 */ int UnknownB08;
+    /* 0xB0C */ char UnknownB0C[0x4]; // size 0xB10 (the allocation)
 };
+
+// Shows a player's connection quality (unnamed).
+void func_001AFD88(cUIScreen* screen, tUnknownNetPlayer* player);
 
 // Returns the index of c in the ten characters at D_00440F68, or -1.
 int func_001B0F28(int c);

@@ -143,7 +143,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A7F78);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A81F0);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A83D8);
+INCLUDE_ASM("fe/festatenetaccount", func_001A83D8__FP13cUITextScrolliiUsUsUsbT6);
 
 INCLUDE_ASM("fe/festatenetaccount", __11cFEStateNetP9cUIEngineP8cUIState);
 
@@ -643,7 +643,7 @@ void cFEStateNet::func_001A9A18(cUIListBox* list, int no)
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9AB8);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9B58);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9B58__11cFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9BC0__11cFEStateNetP12cScreenPopup);
 #ifdef SKIP_ASM
@@ -682,7 +682,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001AA9B0__11cFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAB68__11cFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AAD50);
+INCLUDE_ASM("fe/festatenetaccount", func_001AAD50__FP9cUIScreenii);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAF90);
 

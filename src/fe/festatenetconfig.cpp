@@ -20,12 +20,64 @@
 #include "network/gamecomm.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "fe/felocale.h"
+#include "fe/fefullkeyboard.h"
+#include "fe/fepopup.h"
+#include "fe/festatenethelppopup.h"
+#include "ui/uimenu.h"
+#include "ui/uitextscroll.h"
+#include "util/bxustr.h"
+#include "ustr.h"
+#include "fe/festatemainmenu.h"
+#include <stdio.h>
+#include "be/beintplayer.h"
+#include "argb.h"
+#include "be/berules.h"
+#include "be/beintnewrace.h"
+#include <string.h>
 
 #ifdef SKIP_ASM
 extern int D_004A33CC;
 extern char D_00440F68[];
 extern cMemCard* D_004A1B78;
 extern int D_004A1B80;
+
+// What func_001AFD88 reads (no source name).
+struct tUnknownNetPlayer {
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Unknown0C;
+};
+
+// What the chat window's message handler passes (no source name).
+struct tUnknownChatMessage {
+    /* 0x00 */ char Unknown00[0x8];
+    /* 0x08 */ cBXString Unknown08; // who said it
+    /* 0x0C */ cBXString Unknown0C; // the text
+};
+
+void usprintf(unsigned short* dest, const char* format, ...);
+
+// The challenge popup's per-event tables (no source names).
+extern char D_00441268[];
+extern char D_00441278[];
+extern char D_00441288[];
+extern char D_00441298[];
+extern char D_004412A8[];
+extern char D_004412B8[];
+
+// Free functions that have no names yet (see docs/unnamed_symbols.md).
+void func_001AAD50(cUIScreen* screen, int unknown, int quality);
+// Scrolls the chat window after a line is added.
+void func_001A83D8(cUITextScroll* chat, int unknown0, int unknown1, unsigned short lineSize,
+                   unsigned short selected, unsigned short linesOffset, bool wasEmpty, bool unknown2);
+int func_00265CB0(tUnknownLoginState* login);
+void func_001AFA60(cUIScreen* screen, void* data);
+void* func_002591D0();
+void func_00263BA8(void* object, int unknown);
+void func_00256088();
+void func_00264F88(int handle, void* character);
+void func_00265018(int handle, void* character);
+void func_00265140(int handle);
 #endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001ADE88);
@@ -39,7 +91,40 @@ bool cFEStateChallengePopup::onGainTransition(bool gain)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001ADFE8);
+INCLUDE_ASM("fe/festatenetconfig", onGainFocus__22cFEStateChallengePopupP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateChallengePopup::onGainFocus(cUIState* state)
+{
+    cFEStateNet::onGainFocus(state);
+    SSXApp->getBE()->getInterface(kInt_Network);
+    Unknown6DC->setCurrentEntryByIndex(!cBENetworkInterface::networkOpt.bIsRankedGame);
+    cBENewRaceInterface* newRace =
+        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    switch (newRace->getGameEvent()) {
+    case 3:
+        Unknown6D8 = D_00441288;
+        break;
+    case 1:
+        Unknown6D8 = D_00441278;
+        break;
+    case 2:
+        Unknown6D8 = D_00441298;
+        break;
+    case 5:
+        Unknown6D8 = D_004412A8;
+        break;
+    case 4:
+        Unknown6D8 = D_004412B8;
+        break;
+    case 0:
+    default:
+        Unknown6D8 = D_00441268;
+        break;
+    }
+    func_001AF098(cBENetworkInterface::networkOpt.bIsRankedGame);
+    func_001AEC60(Unknown6D0);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onUpdate__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
@@ -64,7 +149,25 @@ int cFEStateChallengePopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsi
 
 INCLUDE_ASM("fe/festatenetconfig", func_001AE128);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001AE680);
+INCLUDE_ASM("fe/festatenetconfig", func_001AE680__22cFEStateChallengePopup);
+#ifdef SKIP_ASM
+void cFEStateChallengePopup::func_001AE680()
+{
+    if (mpScreen) {
+        cBENetworkInterface* network =
+            static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+        cBENetworkInterface::networkOpt.bIsRankedGame = Unknown6DC->getCurrentEntryData() != 0;
+        network->submit();
+        cBERules::mRules.MyRules.UnknownBit6 = reinterpret_cast<int>(Unknown6E8->getCurrentEntryData());
+        cBERules::mRules.MyRules.UnknownBit8 = reinterpret_cast<int>(Unknown6E4->getCurrentEntryData());
+        cBERules::mRules.MyRules.UnknownBit7 = reinterpret_cast<int>(Unknown6EC->getCurrentEntryData());
+        cBENewRaceInterface* newRace =
+            static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        newRace->setNumberAI(reinterpret_cast<int>(Unknown6E0->getCurrentEntryData()));
+        newRace->submit();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001AE7A0);
 
@@ -87,7 +190,7 @@ void cFEStateChallengePopup::updateSkip()
 
 INCLUDE_ASM("fe/festatenetconfig", func_001AEC60__22cFEStateChallengePopupi);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001AF098);
+INCLUDE_ASM("fe/festatenetconfig", func_001AF098__22cFEStateChallengePopupb);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001AF208);
 
@@ -115,9 +218,62 @@ void cFEStateChallengePopup::onPopupEvent(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001AF470);
+INCLUDE_ASM("fe/festatenetconfig", func_001A8E40__22cFEStateChallengePopupiPv);
+#ifdef SKIP_ASM
+int cFEStateChallengePopup::func_001A8E40(int event, void* data)
+{
+    switch (event) {
+    case 0xF3:
+        func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
+        break;
+    case 0xED:
+    case 0xEE:
+    case 0xF0:
+    case 0xF1:
+    case 0xF2:
+    case 0x10C:
+    case 0x112:
+    case 0x113:
+        func_001AF688();
+        func_001AB178(event);
+        break;
+    case 0x110:
+        func_001AB108();
+        break;
+    case 0xE3:
+        func_001AFA60(mpScreen, data);
+        break;
+    case 0xE5:
+        func_001AFD88(mpScreen, static_cast<tUnknownNetPlayer*>(data));
+        break;
+    default:
+        return cFEStateNet::func_001A8E40(event, data);
+    case 0xEF:
+        break;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001AF568);
+INCLUDE_ASM("fe/festatenetconfig", func_001AF568__22cFEStateChallengePopup);
+#ifdef SKIP_ASM
+void cFEStateChallengePopup::func_001AF568()
+{
+    Unknown6D0 = 1;
+    cUIText* title = static_cast<cUIText*>(
+        mpScreen->getObjectByHashName(GetHashValue32("staticTextSetchallenge")));
+    if (title) {
+        unsigned short message[0x200];
+        const char* player = D_004A3028->Unknown98;
+        sprintf(message, SSXApp->FELocale->getString("kT_240WaitingChallenge"), player);
+        title->setUnicodeString(message);
+        mpScreen->getObjectByHashName(GetHashValue32("TextSubmit"))->setStatic(true);
+        static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("MenuChallenge")))
+            ->setSelectedByIndex(7);
+        func_001AEC60(1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001AF688__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
@@ -138,9 +294,19 @@ INCLUDE_ASM("fe/festatenetconfig", func_001AF728);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001AF930);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001AFA60);
+INCLUDE_ASM("fe/festatenetconfig", func_001AFA60__FP9cUIScreenPv);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001AFD88);
+INCLUDE_ASM("fe/festatenetconfig", func_001AFD88__FP9cUIScreenP17tUnknownNetPlayer);
+#ifdef SKIP_ASM
+void func_001AFD88(cUIScreen* screen, tUnknownNetPlayer* player)
+{
+    cUIText* text = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("TextPlayerConQuality")));
+    if (text) {
+        text->setUnicodeStringByID(GetHashValue32("kT_CMNConnection"));
+        func_001AAD50(screen, 0, player->Unknown0C);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", __30cFEStateChallengeReceivedPopupP9cUIEngineP8cUIStatePCc);
 #ifdef SKIP_ASM
@@ -266,10 +432,88 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B0708);
 INCLUDE_ASM("fe/festatenetconfig", func_001B0850__30cFEStateChallengeReceivedPopupP12cBEInterfaceP9cUIScreen);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B0C08__30cFEStateChallengeReceivedPopup);
+#ifdef SKIP_ASM
+void cFEStateChallengeReceivedPopup::func_001B0C08()
+{
+    Unknown6D4 = 1;
+    if (mpScreen) {
+        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("TextDecline"));
+        if (thing) {
+            thing->setFocus(true);
+        }
+        cUIMenu* menu =
+            static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("MenuChallenge")));
+        if (menu) {
+            menu->setSelectedByIndex(1);
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("staticTextSetchallenge"));
+        if (thing) {
+            thing->setVisible(true);
+            static_cast<cUIText*>(thing)->setUnicodeStringByID(GetHashValue32("kT_OVRCMNWaitPlayer"));
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("TextAccept"));
+        if (thing) {
+            thing->setStatic(true);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B0D30);
+INCLUDE_ASM("fe/festatenetconfig", func_001B0D30__30cFEStateChallengeReceivedPopup);
+#ifdef SKIP_ASM
+void cFEStateChallengeReceivedPopup::func_001B0D30()
+{
+    Unknown6D4 = 0;
+    if (mpScreen) {
+        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("TextAccept"));
+        if (thing) {
+            thing->setStatic(false);
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("staticTextSetchallenge"));
+        if (thing) {
+            thing->setVisible(false);
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("TextDecline"));
+        if (thing) {
+            static_cast<cUIText*>(thing)->setUnicodeStringByID(GetHashValue32("kT_BTNDecline"));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B0E10__30cFEStateChallengeReceivedPopup);
+#ifdef SKIP_ASM
+void cFEStateChallengeReceivedPopup::func_001B0E10()
+{
+    func_001B0C08();
+    if (Unknown6D4) {
+        D_004A3028->func_0025F740(0);
+        if (!D_004A3328) {
+            BuddyMan::func_00260F80();
+        }
+        if (!D_004A3328->func_00261460()) {
+            D_004A3328->func_002613C8();
+        }
+        if (!D_004A3328) {
+            D_004A3028->func_0025B800();
+        }
+        D_004A3328->func_00263018(D_004A3028->Unknown98);
+        func_00263BA8(func_002591D0(), 2);
+    } else {
+        if (!D_004A3328) {
+            BuddyMan::func_00260F80();
+        }
+        if (!D_004A3328->func_00261460()) {
+            D_004A3328->func_002613C8();
+        }
+        if (!D_004A3328) {
+            D_004A3028->func_0025B800();
+        }
+        D_004A3328->func_00263018(D_004A3028->Unknown98);
+    }
+    mpParentState->onPopupEvent(this, 0x14);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B0F28__Fi);
 #ifdef SKIP_ASM
@@ -338,10 +582,101 @@ bool cFEStateOnlineCharacterSelect::onGainTransition(bool gain)
 #endif
 
 INCLUDE_ASM("fe/festatenetconfig", onWidgetCreate__29cFEStateOnlineCharacterSelectP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateOnlineCharacterSelect::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("LBChallengerSelect")) {
+        cUIListBox* list = static_cast<cUIListBox*>(widget);
+        list->mAttr.mOrientation = 0;
+        for (int i = 0; i < 10; i++) {
+            cBECharacterInterface* characters =
+                static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+            list->addEntryByAsciiString(characters->func_0014EEC8(D_00440F68[i], 0),
+                                        reinterpret_cast<void*>(D_00440F68[i]));
+        }
+        list->mAttr.mOrientation = 0;
+        list->setVisible(true);
+        cBENewPlayerInterface* player =
+            static_cast<cBENewPlayerInterface*>(SSXApp->getBE()->getInterface(kInt_Newplayer));
+        int character = player->getPlayerCharID(0);
+        Unknown6E0 = character;
+        list->setCurrentEntryByIndex(func_001B0F28(character));
+        Unknown6D0 = list;
+        list->setUseStaticColour(true);
+    } else if (widget->getHashName() == GetHashValue32("TextOpponentSelect")) {
+        static_cast<cUIText*>(widget)->setAsciiString(" ");
+        tARGB colour;
+        widget->setColour((colour.set(1.0f, 0.0f, 0.0f, 0.0f), colour));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onWidgetEvent__29cFEStateOnlineCharacterSelectP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget) {
+        switch (event) {
+        case 5:
+            if (Unknown6DC == 0 && D_004A33CC) {
+                if (Unknown6E0 != reinterpret_cast<int>(Unknown6D0->getCurrentEntryData())) {
+                    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(
+                        SSXApp->getBE()->getInterface(kInt_Newplayer));
+                    player->setPlayerCheatCharID(0, 0);
+                    player->submit();
+                }
+                int handle = D_004A33CC;
+                func_00265018(handle, Unknown6D0->getCurrentEntryData());
+                Unknown6D8 = mCurrentCtrl;
+                widget->setStatic(true);
+                func_001B1A08(true, false);
+                Unknown6DC = 1;
+            }
+            break;
+        case 6:
+            if (Unknown6DC == 0) {
+                cScreenPopup* popup = createPopup();
+                popup->info.setPopupType(2);
+                popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNCancelChallenge"));
+                popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
+                popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
+                popup->info.miMiscData = 0x838;
+                popup->info.setDefaultOption(1);
+                func_001A9BC0(popup);
+            } else {
+                func_00265140(D_004A33CC);
+                widget->setStatic(false);
+                func_001B1A08(false, false);
+                Unknown6DC = 0;
+            }
+            break;
+        case 9:
+            if (widget->getHashName() == GetHashValue32("LBChallengerSelect")) {
+                int handle = D_004A33CC;
+                func_00264F88(handle, Unknown6D0->getCurrentEntryData());
+                func_001B1B10(reinterpret_cast<int>(Unknown6D0->getCurrentEntryData()), 0);
+            }
+        default:
+            cFEStateNet::onWidgetEvent(widget, event);
+            break;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B14D8);
+INCLUDE_ASM("fe/festatenetconfig", func_001DE868__29cFEStateOnlineCharacterSelectP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateOnlineCharacterSelect::func_001DE868(cUIState* popup)
+{
+    cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
+    help->func_001DA528(3);
+    help->muiScreenName = GetHashValue32("kT_HELP245SelectCharacter");
+    help->func_001DA530(0, GetHashValue32("kT_HELP245SelectCharacterMessage"));
+    help->func_001DA510(0, GetHashValue32("kT_HELP245ChangeCharacter"), 4);
+    help->func_001DA510(1, GetHashValue32("kT_HELP245SelectCharacterButton"), 0);
+    help->func_001DA510(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onInputBegin__29cFEStateOnlineCharacterSelectP8cUIInput);
 #ifdef SKIP_ASM
@@ -374,7 +709,28 @@ void cFEStateOnlineCharacterSelect::func_001B1760(int index)
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B1808__29cFEStateOnlineCharacterSelect);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B1A08);
+INCLUDE_ASM("fe/festatenetconfig", func_001B1A08__29cFEStateOnlineCharacterSelectbT1);
+#ifdef SKIP_ASM
+// 92.50%: retail loads mAttr once and inserts the layer with other registers (docs/problematic_functions.md).
+void cFEStateOnlineCharacterSelect::func_001B1A08(bool selected, bool opponent)
+{
+    if (mpScreen) {
+        cUIThing* frame;
+        if (opponent) {
+            frame = mpScreen->getObjectByHashName(GetHashValue32("frameChallenger"));
+            cUIThing* name = mpScreen->getObjectByHashName(GetHashValue32("TextOpponentSelect"));
+            tARGB colour;
+            name->setColour((colour.set(1.0f, 0.0f, 0.0f, 0.0f), colour));
+        } else {
+            frame = mpScreen->getObjectByHashName(GetHashValue32("framePlayer"));
+        }
+        if (frame) {
+            unsigned char layer = frame->mAttr.mLayer;
+            frame->setDrawLayer(selected ? layer + 2 : layer - 2);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B1B10__29cFEStateOnlineCharacterSelectii);
 #ifdef SKIP_ASM
@@ -425,6 +781,25 @@ void cFEStateOnlineCharacterSelect::func_001B1F18(cUIState* state, unsigned int 
 #endif
 
 INCLUDE_ASM("fe/festatenetconfig", __16cFEStateChatRoomP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateChatRoom::cFEStateChatRoom(cUIEngine* engine)
+    : cFEStateNet(engine, 0)
+{
+    mHashName = 0x3D;
+    Unknown6F8 = 0;
+    for (int i = 0; i < 2; i++) {
+        Unknown6FC[i] = 0;
+        Unknown704[i] = 0;
+    }
+    Unknown6EC = 0;
+    Unknown6F0 = 0;
+    Unknown6F4 = 0;
+    tARGB colour;
+    colour.set(1.0f, 1.0f, 1.0f, 1.0f);
+    Unknown72C = colour;
+    strcpy(Unknown70C, D_004A3028->Unknown80);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", _$_16cFEStateChatRoom);
 #ifdef SKIP_ASM
@@ -434,6 +809,38 @@ cFEStateChatRoom::~cFEStateChatRoom()
 #endif
 
 INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__16cFEStateChatRoom);
+#ifdef SKIP_ASM
+void cFEStateChatRoom::onCreateScreen()
+{
+    cUIEngine* engine = mpEngine;
+    mpScreen = engine->addScreenByHashName(this, GetHashValue32("235chat_room"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        func_001B2378(1);
+        func_001B3978(D_004A3028->Unknown80);
+        Unknown6F0->mAttrTextScroll.mMode = 1;
+        Unknown6F0->setInputMap(1);
+        Unknown6F0->mUnknownA8 = Unknown72C;
+        Unknown6F0->mpScrollBar = Unknown6F4;
+        cUIThing* up = mpScreen->getObjectByHashName(GetHashValue32("ChatUpArrow"));
+        cUIThing* down = mpScreen->getObjectByHashName(GetHashValue32("ChatDownArrow"));
+        cUIThing* outline = mpScreen->getObjectByHashName(GetHashValue32("slideroutline2"));
+        Unknown6F4->mpUpArrow = up;
+        Unknown6F4->mpDownArrow = down;
+        Unknown6F4->setUpHighlight("hlu2");
+        Unknown6F4->setDownHighlight("hld2");
+        Unknown6F4->mpHideOnEmpty = outline;
+        Unknown6F4->mUnknown88 = 2;
+        cUIThing* up2 = mpScreen->getObjectByHashName(GetHashValue32("UpArrow"));
+        cUIThing* down2 = mpScreen->getObjectByHashName(GetHashValue32("DownArrow"));
+        cUIThing* outline2 = mpScreen->getObjectByHashName(GetHashValue32("slideroutline1"));
+        Unknown6EC->mpUpArrow = up2;
+        Unknown6EC->mpDownArrow = down2;
+        Unknown6EC->mpHideOnEmpty = outline2;
+        Unknown6EC->mUnknown88 = 2;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", updateSkip__16cFEStateChatRoom);
 #ifdef SKIP_ASM
@@ -470,15 +877,189 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B25E0);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B27B0);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B2CD0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B2CD0__16cFEStateChatRoomP19tUnknownChatMessage);
+#ifdef SKIP_ASM
+void cFEStateChatRoom::func_001B2CD0(tUnknownChatMessage* message)
+{
+    if (mpScreen && Unknown6F0) {
+        unsigned short lineSize = Unknown6F0->mLineSize;
+        unsigned short selected = Unknown6F0->mSelectedIndex;
+        unsigned short linesOffset = Unknown6F0->mLinesOffset;
+        bool empty = lineSize == 0;
+        cBXString line(message->Unknown08);
+        line += ": ";
+        line += message->Unknown0C;
+        Unknown6F0->func_003A19F8(line);
+        func_001A83D8(Unknown6F0, 0x40, 6, lineSize, selected, linesOffset, empty, true);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B2DA0);
+INCLUDE_ASM("fe/festatenetconfig", func_001DE868__16cFEStateChatRoomP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateChatRoom::func_001DE868(cUIState* popup)
+{
+    cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
+    help->func_001DA528(6);
+    help->muiScreenName = GetHashValue32("kT_HELP235ChatRoom");
+    help->func_001DA530(0, GetHashValue32("kT_HELP235InitiateChallenge"));
+    help->func_001DA510(0, GetHashValue32("kT_HELP235ChangePlayer"), 3);
+    help->func_001DA510(1, GetHashValue32("kT_HELP235PlayerOptions"), 0);
+    help->func_001DA510(2, GetHashValue32("kT_HELP235TypeMessages"), 6);
+    help->func_001DA510(3, GetHashValue32("kT_BTNEAMessenger"), 2);
+    help->func_001DA510(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->func_001DA510(5, GetHashValue32("kT_HELP235ScrollChat"), 8);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onWidgetCreate__16cFEStateChatRoomP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateChatRoom::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hashName = widget->getHashName();
+    if (hashName == GetHashValue32("TextRoomName")) {
+        Unknown6E8 = widget;
+        widget->setVisible(true);
+    } else if (hashName == GetHashValue32("TextChatWindowTitle")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_235MessageHistory"));
+        widget->setVisible(true);
+    } else if (hashName == GetHashValue32("TextPlayerName")) {
+        widget->setVisible(true);
+        static_cast<cUIText*>(widget)->setAsciiString("");
+    } else if (hashName == GetHashValue32("TextAvailablePlayersTitle")) {
+        widget->setVisible(true);
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_235AvailablePlayers"));
+    } else if (hashName == GetHashValue32("PlayerListMenu")) {
+        widget->mAttr.mWrap = 1;
+        widget->setFocus(true);
+        int count = D_004A3028->func_0025F1B0();
+        if (count <= 0) {
+            static_cast<cUIMenu*>(widget)->setScrollableMenu(6);
+        } else {
+            static_cast<cUIMenu*>(widget)->setScrollableMenu(count);
+        }
+        Unknown6FC[0] = static_cast<cUIMenu*>(widget);
+    } else if (hashName == GetHashValue32("MenuChat")) {
+        widget->setFocus(true);
+        Unknown6FC[1] = static_cast<cUIMenu*>(widget);
+    } else if (hashName == GetHashValue32("Txt_Select")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_BTNSelect"));
+    } else if (hashName == GetHashValue32("Txt_Options")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_BTNOptions"));
+    } else if (hashName == GetHashValue32("Txt_Previous")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_BTNPrevious"));
+    } else if (hashName == GetHashValue32("Txt_Buddies")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_BTNBuddies"));
+    } else if (hashName == GetHashValue32("slider1")) {
+        Unknown6EC = static_cast<cUIScrollBar*>(widget);
+        widget->mAttr.mOrientation = 1;
+    } else if (hashName == GetHashValue32("TextScrollChat")) {
+        Unknown6F0 = static_cast<cUITextScroll*>(widget);
+    } else if (hashName == GetHashValue32("slider2")) {
+        Unknown6F4 = static_cast<cUIScrollBar*>(widget);
+        widget->mAttr.mOrientation = 1;
+    }
+    for (int i = 0; i < 6; i++) {
+        char name[0x20];
+        sprintf(name, "quality%d", i + 1);
+        if (hashName == GetHashValue32(name)) {
+            Unknown6D0[i] = widget;
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onWidgetEvent__16cFEStateChatRoomP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 5: {
+        int index = widget->getMiscData();
+        if (!D_004A3028->func_0025F248(index)) {
+            func_001A9890(D_004A3028->func_0025F1E0(index, 0));
+            func_001AB370(func_001A98B0(), 1);
+        }
+        break;
+    }
+    case 1: {
+        for (int i = 0; i < 6; i++) {
+            char name[0x20];
+            sprintf(name, "PlayerListItem%02d", i);
+            if (widget->getHashName() == GetHashValue32(name)) {
+                func_001B3D20(i, true);
+                return;
+            }
+        }
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+    case 2: {
+        for (int i = 0; i < 6; i++) {
+            char name[0x20];
+            sprintf(name, "PlayerListItem%02d", i);
+            if (widget->getHashName() == GetHashValue32(name)) {
+                func_001B3D20(i, false);
+                return;
+            }
+        }
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+    case 6: {
+        Unknown6F8 = 1;
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(0);
+        popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231ExitingRoom");
+        popup->info.mtMessage.eType = 3;
+        popup->info.miMiscData = 0x802;
+        popup->info.setReceivePrevCommand(false);
+        func_001A9BC0(popup);
+        int room = -1;
+        D_004A3028->func_0025D800(reinterpret_cast<const char*>(room), 0);
+        break;
+    }
+    case 8:
+        if (mHasPopup == 0) {
+            func_001A9B58();
+        }
+        break;
+    case 0xD:
+        func_001B33D8();
+        break;
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B33D8);
+INCLUDE_ASM("fe/festatenetconfig", func_001B33D8__16cFEStateChatRoom);
+#ifdef SKIP_ASM
+void cFEStateChatRoom::func_001B33D8()
+{
+    switch (Unknown69C->miMiscData) {
+    case 4:
+        D_004A3028->func_0025AAE0(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        break;
+    case 2: {
+        if (!D_004A3328) {
+            BuddyMan::func_00260F80();
+        }
+        if (!D_004A3328->func_00261460()) {
+            D_004A3328->func_002613C8();
+        }
+        if (!D_004A3328) {
+            D_004A3028->func_0025B800();
+        }
+        BuddyMan* buddy = D_004A3328;
+        buddy->func_00262690(func_001A98B0(), static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onGainTransition__16cFEStateChatRoomb);
 #ifdef SKIP_ASM
@@ -487,7 +1068,7 @@ bool cFEStateChatRoom::onGainTransition(bool gain)
     if (gain) {
         Unknown6EC->setScrollVisibile(false);
         Unknown6F4->setScrollVisibile(false);
-        cUIMenu** menus = &Unknown6FC;
+        cUIMenu** menus = Unknown6FC;
         for (int i = 0; i < 2; i++) {
             if (menus[i]) {
                 menus[i]->setFocus(true);
@@ -513,12 +1094,12 @@ INCLUDE_ASM("fe/festatenetconfig", onWidgetMenu__16cFEStateChatRoomP7cUIMenuUiUi
 int cFEStateChatRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data)
 {
     if (event == 4) {
-        if (menu == Unknown6FC) {
-            Unknown704 = data;
+        if (menu == Unknown6FC[0]) {
+            Unknown704[0] = data;
             func_001B2378(0);
             return defaultWidgetMenuResult();
-        } else if (menu == Unknown700) {
-            Unknown708 = data;
+        } else if (menu == Unknown6FC[1]) {
+            Unknown704[1] = data;
         }
     }
     return defaultWidgetMenuResult();
@@ -575,14 +1156,48 @@ void cFEStateChatRoom::onPopupEvent(cUIState* state, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/festatenetconfig", onInputBegin__16cFEStateChatRoomP8cUIInput);
+#ifdef SKIP_ASM
+bool cFEStateChatRoom::onInputBegin(cUIInput* input)
+{
+    if (input->isLShift1()) {
+        func_001A9150(0, GetHashValue32("kT_POPUP235Chat"), "", false, 4, 0x3F);
+        static_cast<cKeyboardPopup*>(Unknown69C)->meType = 0;
+        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeQuickKeyRow(true);
+        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x4B), true,
+                                                                static_cast<eKeyStateType>(2));
+        static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = true;
+        return true;
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B3978__16cFEStateChatRoomi);
+INCLUDE_ASM("fe/festatenetconfig", func_001B3978__16cFEStateChatRoomPCc);
+#ifdef SKIP_ASM
+void cFEStateChatRoom::func_001B3978(const char* name)
+{
+    if (mpScreen) {
+        int selected = -1;
+        int count = D_004A3028->func_0025F1B0();
+        for (int i = 0; i < count; i++) {
+            if (strcmp(D_004A3028->func_0025F1E0(i, 0), name) == 0) {
+                selected = i;
+                break;
+            }
+        }
+        if (selected >= 0) {
+            static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("PlayerListMenu")))
+                ->setSelectedByIndex(selected);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B3A30);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B3BF0__16cFEStateChatRoom);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B3D20);
+INCLUDE_ASM("fe/festatenetconfig", func_001B3D20__16cFEStateChatRoomib);
 
 INCLUDE_ASM("fe/festatenetconfig", __17cFEStateNetConfigP9cUIEngine);
 #ifdef SKIP_ASM
@@ -611,7 +1226,32 @@ cFEStateNetConfig::cFEStateNetConfig(cUIEngine* engine)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B4018);
+INCLUDE_ASM("fe/festatenetconfig", _$_17cFEStateNetConfig);
+#ifdef SKIP_ASM
+cFEStateNetConfig::~cFEStateNetConfig()
+{
+    if (Unknown710) {
+        delete[] Unknown710;
+        Unknown710 = 0;
+    }
+    if (Unknown714) {
+        delete[] Unknown714;
+        Unknown714 = 0;
+    }
+    if (Unknown718) {
+        delete[] Unknown718;
+        Unknown718 = 0;
+    }
+    if (Unknown704) {
+        delete[] Unknown704;
+        Unknown704 = 0;
+    }
+    if (D_004A1B78) {
+        cMemCard::DeleteInstance(D_004A1B78);
+        D_004A1B78 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__17cFEStateNetConfig);
 #ifdef SKIP_ASM
@@ -649,15 +1289,48 @@ void cFEStateNetConfig::func_001B4198()
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B41A8);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B43A8);
+INCLUDE_ASM("fe/festatenetconfig", func_001B43A8__17cFEStateNetConfig);
+#ifdef SKIP_ASM
+void cFEStateNetConfig::func_001B43A8()
+{
+    bool available = D_004A1B78->IsAvailable();
+    if (!D_004A1B78->IsFormatted()) {
+        Unknown708 = 0;
+        func_001B5068(-1);
+        func_001B4888(0x840, 0x14, -1);
+    } else if (available) {
+        func_001B4CD8();
+    } else {
+        Unknown708 = 0;
+        func_001B5068(-1);
+        func_001B4888(0x840, 2, -1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B4470);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B45E8);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B47C0__17cFEStateNetConfigi);
+#ifdef SKIP_ASM
+void cFEStateNetConfig::func_001B47C0(int arg)
+{
+    unsigned short number[16];
+    usprintf(number, "%d", arg);
+    sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
+    cScreenPopup* popup = createPopup();
+    popup->info.setPopupType(0);
+    popup->info.setPopupMessage(Unknown71C);
+    popup->info.setPassUpdate(true);
+    popup->info.miMiscData = 0x83F;
+    popup->info.setReceivePrevCommand(false);
+    popup->info.setDefaultOption(0);
+    func_001A9BC0(popup);
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B4888);
+INCLUDE_ASM("fe/festatenetconfig", func_001B4888__17cFEStateNetConfigiii);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B4C00__17cFEStateNetConfigP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -693,11 +1366,32 @@ void cFEStateNetConfig::func_001B4C40(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B4CD8);
+INCLUDE_ASM("fe/festatenetconfig", func_001B4CD8__17cFEStateNetConfig);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B4FA0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B4FA0__17cFEStateNetConfigi);
+#ifdef SKIP_ASM
+void cFEStateNetConfig::func_001B4FA0(int result)
+{
+    switch (result) {
+    case 0:
+        mpEngine->getStateStack()->func_0039F698();
+        break;
+    case -21 ... -16:
+    case -14 ... -1:
+        func_001B4888(0x842, 0x18, D_004A1B80);
+        break;
+    case -15:
+        func_001B4888(0x841, 6, -1);
+        break;
+    case -200:
+        func_001B4888(0x841, 0x14, 0);
+        break;
+    }
+    func_001B5068(-1);
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B5068);
+INCLUDE_ASM("fe/festatenetconfig", func_001B5068__17cFEStateNetConfigi);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B5268__17cFEStateNetConfigi);
 #ifdef SKIP_ASM
@@ -715,17 +1409,81 @@ void cFEStateNetConfig::func_001B5268(int arg)
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B52C8);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B54B8);
+INCLUDE_ASM("fe/festatenetconfig", func_001DE868__17cFEStateNetConfigP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateNetConfig::func_001DE868(cUIState* popup)
+{
+    cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
+    help->func_001DA528(5);
+    help->muiScreenName = GetHashValue32("kT_HELP200NetworkConfig");
+    help->func_001DA530(0, GetHashValue32("kT_HELP200NetworkConfigMessage"));
+    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->func_001DA510(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->func_001DA510(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->func_001DA510(3, GetHashValue32("kT_HELP200Refresh"), 2);
+    help->func_001DA510(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B55B0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B55B0__17cFEStateNetConfigP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B5740);
+INCLUDE_ASM("fe/festatenetconfig", func_001B5740__17cFEStateNetConfigP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateNetConfig::func_001B5740(cUIState* state, unsigned int event)
+{
+    if (event == 0xF || event == 0x14) {
+        if (!D_004A3328) {
+            BuddyMan::func_00260F80();
+        }
+        if (!D_004A3328->func_00261460()) {
+            D_004A3328->func_002613C8();
+        }
+        if (!D_004A3328) {
+            D_004A3028->func_0025B800();
+        }
+        D_004A3328->func_00261408();
+        D_004A3028->func_0025B800();
+        func_002636F0(func_002591B8(), 0);
+        Unknown6EC->setStatic(false);
+        cFEStateNet::onPopupEvent(state, event);
+    } else {
+        cFEStateNet::onPopupEvent(state, event);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B5830);
+INCLUDE_ASM("fe/festatenetconfig", func_001B5830__17cFEStateNetConfigP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B5A58);
+INCLUDE_ASM("fe/festatenetconfig", func_001B5A58__17cFEStateNetConfigP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B5BD8);
+INCLUDE_ASM("fe/festatenetconfig", func_001B5BD8__17cFEStateNetConfigP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateNetConfig::func_001B5BD8(cUIState* state, unsigned int event)
+{
+    switch (event) {
+    case 0xF: {
+        cFEStateNet::onPopupEvent(state, 0xF);
+        cAudioInterface::bxAudio()->FrontEndPurge();
+        func_00256088();
+        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("TextCreateConfig"));
+        if (thing) {
+            thing->setEnabled(false);
+            tARGB colour;
+            thing->setColour((colour.set(1.0f, 0.5f, 0.5f, 0.5f), colour));
+        }
+        setMode(7);
+        break;
+    }
+    case 0x10:
+    case 0x14:
+        cFEStateNet::onPopupEvent(state, event);
+        break;
+    default:
+        cFEStateNet::onPopupEvent(state, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B5CF8__17cFEStateNetConfigP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -740,7 +1498,43 @@ void cFEStateNetConfig::func_001B5CF8(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B5D58);
+INCLUDE_ASM("fe/festatenetconfig", onPopupEvent__17cFEStateNetConfigP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateNetConfig::onPopupEvent(cUIState* state, unsigned int event)
+{
+    switch (state->miMiscData) {
+    case 0x81C:
+        func_001B5CF8(state, event);
+        break;
+    case 0x80E:
+        func_001B55B0(state, event);
+        break;
+    case 0x81B:
+        func_001B5740(state, event);
+        break;
+    case 0x81A:
+        func_001B5830(state, event);
+        break;
+    case 0x82C:
+        func_001B5A58(state, event);
+        break;
+    case 0x840:
+    case 0x841:
+    case 0x842:
+        func_001B4C40(state, event);
+        break;
+    case 0x843:
+        func_001B4C00(state, event);
+        break;
+    case 0x844:
+        func_001B5BD8(state, event);
+        break;
+    default:
+        cFEStateNet::onPopupEvent(state, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B5E28);
 
@@ -763,9 +1557,74 @@ int cFEStateNetConfig::onWidgetListBox(cUIListBox* listBox, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", confirmLoad__10cFEMemCard);
+INCLUDE_ASM("fe/festatenetconfig", onWidgetEvent__17cFEStateNetConfigP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateNetConfig::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget) {
+        switch (event) {
+        case 5:
+            switch (widget->getMiscData()) {
+            case 0:
+                Unknown6EC->setStatic(true);
+                func_001B4198();
+                break;
+            case 1: {
+                cScreenPopup* popup = createPopup();
+                popup->info.setPopupType(2);
+                popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
+                popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
+                popup->info.mtMessage.Data = GetHashValue32("kT_POPUP200CreateEdit");
+                popup->info.mtMessage.eType = 3;
+                popup->info.miMiscData = 0x844;
+                popup->info.setDefaultOption(1);
+                func_001A9BC0(popup);
+                break;
+            }
+            }
+            break;
+        case 9:
+            if (widget->getHashName() == GetHashValue32("LBSettings")) {
+                Unknown6D0 = static_cast<cUIListBox*>(widget)->mCurrentEntry;
+                Unknown6E4->setCurrentEntryByIndex(Unknown6D0);
+            }
+            break;
+        case 8:
+            func_001B5268(0);
+            break;
+        case 6:
+            func_001A86E8(0);
+            func_001A8A40(new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine));
+            break;
+        default:
+            cFEStateNet::onWidgetEvent(widget, event);
+            break;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B6288);
+INCLUDE_ASM("fe/festatenetconfig", __16cFEStateAuthDNASP9cUIEngineP8cUIState);
+#ifdef SKIP_ASM
+cFEStateAuthDNAS::cFEStateAuthDNAS(cUIEngine* engine, cUIState* parentState)
+    : cFEStateNet(engine, parentState)
+{
+    Unknown6F4 = 2;
+    Unknown6F8 = 0x1E;
+    mHashName = 0x44;
+    Unknown6D0 = 0;
+    mpTextAuth = 0;
+    Unknown6E4 = 0;
+    Unknown6FC = 0;
+    int length = USTR_length(SSXApp->FELocale->getString("kT_205Authenticating"));
+    if (Unknown6FC) {
+        delete[] Unknown6FC;
+        Unknown6FC = 0;
+    }
+    Unknown6FC = new ("cFEStateAuthDNAS", 0x100, 0) unsigned short[length + 5];
+    Unknown6A8 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", _$_16cFEStateAuthDNAS);
 #ifdef SKIP_ASM
@@ -884,6 +1743,22 @@ void cFEStateAuthDNASError::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/festatenetconfig", onWidgetCreate__21cFEStateAuthDNASErrorP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateAuthDNASError::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("Footer")) {
+        mpFooter = widget;
+    } else if (widget->getHashName() == GetHashValue32("Body")) {
+        mpBody = widget;
+    } else if (widget->getHashName() == GetHashValue32("Title")) {
+        mpTitle = widget;
+    } else if (widget->getHashName() == GetHashValue32("dnasGroup")) {
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("MenuDNAS")) {
+        static_cast<cUIMenu*>(widget)->mDisableDirSound = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onGainTransition__21cFEStateAuthDNASErrorb);
 
@@ -929,7 +1804,13 @@ int cFEStateAuthDNASError::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 
 INCLUDE_ASM("fe/festatenetconfig", __24cUnknownFEStateNet4687D0P9cUIEngineP8cUIStateiPCcT4);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7030);
+INCLUDE_ASM("fe/festatenetconfig", _$_24cUnknownFEStateNet4687D0);
+#ifdef SKIP_ASM
+cUnknownFEStateNet4687D0::~cUnknownFEStateNet4687D0()
+{
+    func_002658B8();
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__24cUnknownFEStateNet4687D0);
 #ifdef SKIP_ASM
@@ -951,7 +1832,43 @@ void cUnknownFEStateNet4687D0::func_001B70A8()
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B70D0__24cUnknownFEStateNet4687D0i);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7650);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7650__24cUnknownFEStateNet4687D0iiUiUiPCUsT5);
+#ifdef SKIP_ASM
+void cUnknownFEStateNet4687D0::func_001B7650(int id, int defaultOption, unsigned int option0,
+                                             unsigned int option1, const unsigned short* title,
+                                             const unsigned short* message)
+{
+    cScreenPopup* popup = createPopup();
+    cPopupInfo* info = &popup->info;
+    if (option0) {
+        if (option1) {
+            popup->info.setPopupType(2);
+            info->setPopupOptionNames(0, option0);
+            info->setPopupOptionNames(1, option1);
+            popup->info.setDefaultOption(defaultOption);
+        } else {
+            popup->info.setPopupType(1);
+            info->setPopupOptionNames(0, option0);
+            popup->info.setDefaultOption(0);
+        }
+    } else {
+        popup->info.setPopupType(0);
+        popup->info.setReceivePrevCommand(false);
+        popup->info.setDefaultOption(0);
+    }
+    if (title) {
+        info->mtTitle.eType = 1;
+        info->mtTitle.Data = reinterpret_cast<int>(title);
+    }
+    if (message) {
+        info->setPopupMessage(message);
+    }
+    info->miMiscData = id;
+    info->setReceivePrevCommand(false);
+    info->setPassUpdate(true);
+    func_001A9BC0(popup);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B7778__24cUnknownFEStateNet4687D0);
 #ifdef SKIP_ASM
@@ -990,7 +1907,32 @@ void cUnknownFEStateNet4687D0::func_001B77C8()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7820);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7820__24cUnknownFEStateNet4687D0);
+#ifdef SKIP_ASM
+void cUnknownFEStateNet4687D0::func_001B7820()
+{
+    int state = D_004A33D0->State;
+    bool done = state == 4;
+    if (done) {
+        func_001B70D0(7);
+    } else {
+        bool failed = state == 5;
+        if (failed) {
+            if (Unknown6D4 == 2 && func_00265CB0(D_004A33D0)) {
+                func_001B70D0(0xD);
+            } else if (Unknown6D4 == 1) {
+                func_001B70D0(0x10);
+            } else if (Unknown6D4 == 5) {
+                func_001B70D0(0x19);
+            } else if (Unknown6D4 == 6) {
+                func_001B70D0(0x19);
+            } else {
+                func_001B70D0(9);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B78F0__24cUnknownFEStateNet4687D0);
 #ifdef SKIP_ASM
@@ -1009,7 +1951,32 @@ void cUnknownFEStateNet4687D0::func_001B78F0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7938);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7938__24cUnknownFEStateNet4687D0);
+#ifdef SKIP_ASM
+void cUnknownFEStateNet4687D0::func_001B7938()
+{
+    int state = D_004A33D0->State;
+    bool done = state == 4;
+    if (done) {
+        func_001B70D0(7);
+    } else {
+        bool failed = state == 5;
+        if (failed) {
+            if (Unknown6D4 == 2 && func_00265CB0(D_004A33D0)) {
+                func_001B70D0(0xD);
+            } else if (Unknown6D4 == 1) {
+                func_001B70D0(0x10);
+            } else if (Unknown6D4 == 5) {
+                func_001B70D0(0x19);
+            } else if (Unknown6D4 == 6) {
+                func_001B70D0(0x19);
+            } else {
+                func_001B70D0(0x11);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B7A08__24cUnknownFEStateNet4687D0);
 #ifdef SKIP_ASM
@@ -1045,7 +2012,47 @@ void cUnknownFEStateNet4687D0::func_001B7A50()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7A98);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7A98__24cUnknownFEStateNet4687D0);
+#ifdef SKIP_ASM
+void cUnknownFEStateNet4687D0::func_001B7A98()
+{
+    int state = D_004A33D0->State;
+    bool done = state == 4;
+    if (done) {
+        if (strcmp(D_00536760, Unknown6E0) == 0 && strcmp(D_00536760 + 0x11, Unknown6F1) == 0) {
+            func_001B70D0(0x15);
+        } else {
+            Unknown6D4 = 0x18;
+            UnknownB08 = 1;
+            Unknown6D8 = 1;
+            func_001B70D0(0x17);
+        }
+    } else {
+        bool failed = state == 5;
+        if (failed) {
+            if (Unknown6D4 == 1) {
+                UnknownB08 = 1;
+                Unknown6D8 = 1;
+                Unknown6D4 = 0x18;
+                func_001B70D0(0x17);
+            } else if (Unknown6D4 == 5) {
+                func_001B70D0(0x15);
+            } else if (Unknown6D4 == 6) {
+                func_001B70D0(0x15);
+            } else {
+                if (Unknown6D4 == 2) {
+                    if (func_00265CB0(D_004A33D0)) {
+                        UnknownB08 = 1;
+                        Unknown6D4 = 0x18;
+                    }
+                    func_001B70D0(0x17);
+                }
+                func_001B70D0(0x17);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B7BC0__24cUnknownFEStateNet4687D0);
 #ifdef SKIP_ASM

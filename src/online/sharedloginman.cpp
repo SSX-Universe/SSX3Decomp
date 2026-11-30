@@ -66,7 +66,7 @@ int func_00265A38()
 
 INCLUDE_ASM("online/sharedloginman", func_00265A68);
 
-INCLUDE_ASM("online/sharedloginman", func_00265CB0__Fv);
+INCLUDE_ASM("online/sharedloginman", func_00265CB0__FP18tUnknownLoginState);
 #ifdef SKIP_ASM
 bool func_00265CB0()
 {

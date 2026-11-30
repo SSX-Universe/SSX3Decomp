@@ -4,6 +4,7 @@
 #include "common.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
+#include "argb.h"
 
 class cFont;
 
@@ -11,6 +12,7 @@ class cFont;
 class cUITextScroll : public cUIThing {
 public:
     void addUnicodeStringByID(unsigned int stringID);
+    void func_003A19F8(const char* text); // unnamed; adds a line of ASCII text
     virtual void updateLocale();
     cFont* getFont();
     void setInputMap(char map);
@@ -36,7 +38,9 @@ public:
     /* 0x74 */ tAttrTextScroll mAttrTextScroll;
     /* 0x78 */ char Unknown78[0x10];
     /* 0x88 */ char mInputMap[4]; // the keys that scroll up and down come first
-    /* 0x8C */ char Unknown8C[0x30];
+    /* 0x8C */ char Unknown8C[0x1C];
+    /* 0xA8 */ tARGB mUnknownA8; // the chat room copies its colour here
+    /* 0xB8 */ cUIScrollBar* mpScrollBar;
     /* 0xBC */ unsigned short** mpLineOffset; // 0xD4 in the PSP build
     /* 0xC0 */ unsigned int mStringID; // 0xD8 in the PSP build
     /* 0xC4 */ unsigned short mSelectedIndex;
