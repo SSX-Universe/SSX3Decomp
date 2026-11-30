@@ -128,83 +128,8 @@ void cGameModeMan::restartHeat()
 }
 #endif
 
-INCLUDE_RODATA("main/gamemode", D_0047C128);
-
-INCLUDE_RODATA("main/gamemode", D_0047C138);
-
-INCLUDE_RODATA("main/gamemode", D_0047C150);
-
-INCLUDE_RODATA("main/gamemode", D_0047C160);
-
-INCLUDE_RODATA("main/gamemode", D_0047C178);
-
-INCLUDE_RODATA("main/gamemode", D_0047C188);
-
-INCLUDE_RODATA("main/gamemode", jtbl_0047C1A0);
-
-INCLUDE_RODATA("main/gamemode", jtbl_0047C280);
-
-INCLUDE_RODATA("main/gamemode", D_0047C360);
-
-INCLUDE_RODATA("main/gamemode", D_0047C378);
-
-INCLUDE_RODATA("main/gamemode", D_0047C390);
-
-INCLUDE_RODATA("main/gamemode", D_0047C3A8);
-
-INCLUDE_RODATA("main/gamemode", D_0047C3B8);
-
-INCLUDE_RODATA("main/gamemode", D_0047C3D0);
-
-INCLUDE_RODATA("main/gamemode", D_0047C3E8);
-
-INCLUDE_RODATA("main/gamemode", D_0047C408);
-
-INCLUDE_RODATA("main/gamemode", D_0047C420);
-
-INCLUDE_RODATA("main/gamemode", jtbl_0047C440);
-
-INCLUDE_RODATA("main/gamemode", D_0047C520);
-
-INCLUDE_RODATA("main/gamemode", D_0047C538);
-
-INCLUDE_RODATA("main/gamemode", D_0047C608);
-
-INCLUDE_RODATA("main/gamemode", D_0047C6D8);
-
-INCLUDE_RODATA("main/gamemode", D_0047C7A8);
-
-INCLUDE_RODATA("main/gamemode", D_0047C878);
-
-INCLUDE_RODATA("main/gamemode", D_0047C948);
-
 #ifdef VERSION_US // vtable of the progressive-scan front-end state, which PAL removed
-INCLUDE_RODATA("main/gamemode", D_0047CA18);
 #endif
-
-INCLUDE_RODATA("main/gamemode", _vt$16cSSXStatsObjNode);
-
-INCLUDE_RODATA("main/gamemode", _vt$23cAIVisualEffectsObjNode);
-
-INCLUDE_RODATA("main/gamemode", _vt$17cMCOverlayManager);
-
-INCLUDE_RODATA("main/gamemode", _vt$15cGMPointHandler);
-
-INCLUDE_RODATA("main/gamemode", _vt$20cGMRivalPointHandler);
-
-INCLUDE_RODATA("main/gamemode", _vt$19cGMRivalTimeHandler);
-
-INCLUDE_RODATA("main/gamemode", _vt$14cGMTimeHandler);
-
-INCLUDE_RODATA("main/gamemode", _vt$18cGMFreerideHandler);
-
-INCLUDE_RODATA("main/gamemode", D_0047CE68);
-
-INCLUDE_RODATA("main/gamemode", D_0047CED0);
-
-INCLUDE_RODATA("main/gamemode", _vt$14cGMRaceHandler);
-
-INCLUDE_RODATA("main/gamemode", _vt$19cGMFreestyleHandler);
 
 INCLUDE_ASM("main/gamemode", restorePreviousHeat__12cGameModeMan);
 #ifdef SKIP_ASM

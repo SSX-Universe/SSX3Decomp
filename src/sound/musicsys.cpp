@@ -1001,3 +1001,49 @@ int cMusicSys::func_002B4AE8()
 }
 #endif
 
+INCLUDE_RODATA("sound/musicsys", D_004833E0);
+
+INCLUDE_RODATA("sound/musicsys", D_004833F0);
+
+INCLUDE_RODATA("sound/musicsys", D_00483408);
+
+INCLUDE_RODATA("sound/musicsys", D_00483420);
+
+INCLUDE_RODATA("sound/musicsys", D_00483430);
+
+INCLUDE_RODATA("sound/musicsys", D_00483448);
+
+INCLUDE_RODATA("sound/musicsys", D_00483458);
+
+INCLUDE_RODATA("sound/musicsys", D_00483470);
+
+INCLUDE_RODATA("sound/musicsys", D_00483480);
+
+INCLUDE_RODATA("sound/musicsys", D_00483490);
+
+INCLUDE_RODATA("sound/musicsys", D_004834A0);
+
+INCLUDE_RODATA("sound/musicsys", D_004834B0);
+
+INCLUDE_RODATA("sound/musicsys", D_004834C0);
+
+INCLUDE_RODATA("sound/musicsys", D_004834D0);
+
+INCLUDE_RODATA("sound/musicsys", D_004834E0);
+
+INCLUDE_RODATA("sound/musicsys", D_004834F0);
+
+INCLUDE_RODATA("sound/musicsys", D_00483500);
+
+INCLUDE_RODATA("sound/musicsys", D_00483510);
+
+INCLUDE_RODATA("sound/musicsys", D_00483520);
+
+INCLUDE_RODATA("sound/musicsys", D_00483530);
+
+INCLUDE_RODATA("sound/musicsys", D_00483540);
+
+INCLUDE_RODATA("sound/musicsys", D_00483550);
+
+INCLUDE_RODATA("sound/musicsys", D_00483560);
+

@@ -297,3 +297,7 @@ void cPS2SoundManager::func_002A92F8(tUnknownSoundBlock* block)
 }
 #endif
 
+INCLUDE_RODATA("sound/ps2soundman", D_00483158);
+
+INCLUDE_RODATA("sound/ps2soundman", D_00483168);
+

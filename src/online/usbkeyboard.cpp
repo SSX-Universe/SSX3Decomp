@@ -58,3 +58,6 @@ void func_002668A8(int keyboard, int unknown)
     func_0040D430(keyboard, 0);
 }
 #endif
+
+INCLUDE_RODATA("online/usbkeyboard", D_00481090);
+

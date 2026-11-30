@@ -539,3 +539,31 @@ void tUnknownSpeechSys::func_002B1720()
 
 INCLUDE_ASM("sound/speechsys", func_002B1758__17tUnknownSpeechSysi);
 
+INCLUDE_RODATA("sound/speechsys", D_004832B0);
+
+INCLUDE_RODATA("sound/speechsys", D_004832C0);
+
+INCLUDE_RODATA("sound/speechsys", D_004832D8);
+
+INCLUDE_RODATA("sound/speechsys", D_004832E8);
+
+INCLUDE_RODATA("sound/speechsys", D_004832F8);
+
+INCLUDE_RODATA("sound/speechsys", D_00483308);
+
+INCLUDE_RODATA("sound/speechsys", D_00483318);
+
+INCLUDE_RODATA("sound/speechsys", D_00483330);
+
+INCLUDE_RODATA("sound/speechsys", D_00483348);
+
+INCLUDE_RODATA("sound/speechsys", D_00483360);
+
+INCLUDE_RODATA("sound/speechsys", D_00483378);
+
+INCLUDE_RODATA("sound/speechsys", D_00483390);
+
+INCLUDE_RODATA("sound/speechsys", D_004833A8);
+
+INCLUDE_RODATA("sound/speechsys", D_004833B8);
+

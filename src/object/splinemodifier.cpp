@@ -589,3 +589,9 @@ void cMultiSplineModifier::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
+INCLUDE_RODATA("object/splinemodifier", D_0048EA30);
+
+INCLUDE_RODATA("object/splinemodifier", D_0048EA40);
+
+INCLUDE_RODATA("object/splinemodifier", D_0048EA50);
+

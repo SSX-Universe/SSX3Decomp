@@ -167,3 +167,5 @@ void cAnimComboNode::cacheFrame()
 }
 #endif
 
+INCLUDE_RODATA("object/animcombo", D_0048EA20);
+

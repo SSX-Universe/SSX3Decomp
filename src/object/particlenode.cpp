@@ -310,3 +310,7 @@ void cMultiParticle::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
+INCLUDE_RODATA("object/particlenode", D_0048EA00);
+
+INCLUDE_RODATA("object/particlenode", D_0048EA10);
+

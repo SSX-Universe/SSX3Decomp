@@ -88,6 +88,8 @@ int func_00265A38()
 }
 #endif
 
+INCLUDE_RODATA("online/sharedloginman", D_00480F30);
+
 INCLUDE_ASM("online/sharedloginman", func_00265A68);
 
 INCLUDE_ASM("online/sharedloginman", func_00265CB0__FP18tUnknownLoginState);
@@ -442,4 +444,6 @@ void func_00266760(void* context, char* memory)
     }
 }
 #endif
+
+INCLUDE_RODATA("online/sharedloginman", D_00481080);
 

@@ -614,3 +614,8 @@ void cBankMonitor::BANKMONITOR_CameraChange()
     }
 }
 #endif
+
+INCLUDE_RODATA("sound/bankmonitor", D_00483238);
+
+INCLUDE_RODATA("sound/bankmonitor", D_00483250);
+

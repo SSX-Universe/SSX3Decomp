@@ -384,3 +384,9 @@ float cFont::charAdvance(unsigned short ch) const
 }
 #endif
 
+INCLUDE_RODATA("render/font", D_00492F30);
+
+INCLUDE_RODATA("render/font", D_00492F40);
+
+INCLUDE_RODATA("render/font", D_00492F50);
+

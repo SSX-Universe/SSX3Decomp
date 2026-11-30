@@ -27,13 +27,17 @@ where units start and end, not in function order.
 - **Trigger actions:** 0x16E560-0x171D58 (cCTBoundObj* methods, then get_camaction ... get_cCTBoundObjPoint) sits
   between cameratriggerman and cameratriggervolumes, unplaced. The get_* parsers for volumes are in
   cameratriggervolumes (PSP source info), so these probably are too, or belong to cameratriggerman.
-- **Rodata ranges assigned too widely** (data only; the link is unaffected): sound/crowdsys's .rodata (0x384108)
-  also holds the strings of controller, ps2soundman, streamsys, bankmonitor, speechsys, musicsys and
-  worldtriggermanager; main/gamemode's (0x37D0A8) holds gamemodehandler's, memcard's and streampause's;
-  online/lobbyman's holds sharedloginman's, usbkeyboard's and voipman's (and gamecomm/commsystem reference it);
-  util/menu's holds bxps2memcard's, consoleconfig's and ssxstatsman's; object/movenode's holds particlenode's,
-  animcombo's, splinemodifier's and railmodifier's; render/lightman's holds ps2graphicsman's and font's. Each needs
-  its range cut where the next unit's strings start (scripts/split_data.py).
+- **Rodata ranges assigned too widely: fixed 2026-12-01.** split_data.py had stretched six units' pieces from
+  their first string to a vtable they reference further on, swallowing the next units' strings. Each unit's
+  strings are in .text order; after the last string of a run of units comes a block of vtables (and the strings
+  some of them use) in roughly *reverse* .text order (e.g. object/: cAnimDeltaNode, cAnimComboNode, cRailManNode,
+  cParticleNode, cSkyBox, ... cPositionModifier). Those blocks are left unnamed (`rodata`) until we know which
+  object emits them. Cuts made: crowdsys | controller | ps2soundman | - | streamsys | bankmonitor | - | speechsys
+  | musicsys | worldtriggermanager | worldsound | vtables; gamemode | memcard | streampause | vtables; lobbyman |
+  sharedloginman | usbkeyboard | voipman | event/channel vtables; menu | cPS2MemCard vtable onward; movenode |
+  particlenode | animcombo | splinemodifier | railmodifier | vtables; lightman | - | font | vtables. util/menu
+  still has single strings of ssxstatsman, consoleconfig and get_string/get_data at 0x486758-0x486798 inside its
+  piece (not in .text order; unexplained).
 - **July 17 files with no unit yet:** ai/cmpturn, ai/riderpath, ai/topspeed (probably inside ai/computer or
   ai/rider); be/bestate; bx/dynamicmem (our bx/dlmall holds the dlmalloc code it likely is); fe/feridermanager,
   fe/festateload, fe/festatestore, fe/hudradar, fe/ovstateeventresults, fe/ovstatepreevent (the pre-event overlays

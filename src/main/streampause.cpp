@@ -10,3 +10,5 @@ cStreamPause* cStreamPause::construct()
 }
 #endif
 
+INCLUDE_RODATA("main/streampause", D_0047C520);
+

@@ -617,3 +617,10 @@ void cWorldTriggerManager::TouchAllUsed()
     }
 }
 #endif
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_00483588);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_004835A0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_004835C0);
+

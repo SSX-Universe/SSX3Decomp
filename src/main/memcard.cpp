@@ -260,6 +260,18 @@ void cMCOverlayManager::setTitleString(int slot)
 }
 #endif
 
+INCLUDE_RODATA("main/memcard", D_0047C128);
+
+INCLUDE_RODATA("main/memcard", D_0047C138);
+
+INCLUDE_RODATA("main/memcard", D_0047C150);
+
+INCLUDE_RODATA("main/memcard", D_0047C160);
+
+INCLUDE_RODATA("main/memcard", D_0047C178);
+
+INCLUDE_RODATA("main/memcard", D_0047C188);
+
 INCLUDE_ASM("main/memcard", SetState__17cMCOverlayManager22tMCOverlayManagerState);
 
 INCLUDE_ASM("main/memcard", SetAction__17cMCOverlayManager23tMCOverlayManagerAction);
@@ -2101,6 +2113,24 @@ void cMCOverlayManager::getDeviceNumberString(unsigned short* string, int device
     sprintf(string, format, device + 1);
 }
 #endif
+
+INCLUDE_RODATA("main/memcard", D_0047C360);
+
+INCLUDE_RODATA("main/memcard", D_0047C378);
+
+INCLUDE_RODATA("main/memcard", D_0047C390);
+
+INCLUDE_RODATA("main/memcard", D_0047C3A8);
+
+INCLUDE_RODATA("main/memcard", D_0047C3B8);
+
+INCLUDE_RODATA("main/memcard", D_0047C3D0);
+
+INCLUDE_RODATA("main/memcard", D_0047C3E8);
+
+INCLUDE_RODATA("main/memcard", D_0047C408);
+
+INCLUDE_RODATA("main/memcard", D_0047C420);
 
 INCLUDE_ASM("main/memcard", GetMessage__17cMCOverlayManagerPUsi);
 #ifdef SKIP_ASM

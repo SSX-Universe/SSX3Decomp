@@ -600,3 +600,8 @@ int cStreamSys::func_002AB1C8(int stream, int request)
     return -1;
 }
 #endif
+
+INCLUDE_RODATA("sound/streamsys", D_00483218);
+
+INCLUDE_RODATA("sound/streamsys", D_00483228);
+

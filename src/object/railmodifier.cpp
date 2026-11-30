@@ -91,3 +91,5 @@ void cRailModifier::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
+INCLUDE_RODATA("object/railmodifier", D_0048EA60);
+
