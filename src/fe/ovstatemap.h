@@ -31,6 +31,18 @@ struct tMapLocation {
     /* 0x55 */ char pathName[20];
 };
 
+// The map's events for each peak, by game mode (PSP names).
+extern const tMapLocation kPeakRaceLocations[3][4];
+extern const tMapLocation kPeakFreestyleLocations[3][5];
+extern const tMapLocation kPeakFreerideLocations[3][8];
+
+// The peak's index-th event of the selectable event type (eMapSelectableEvent); the first race event for any
+// other type (PSP name and signature).
+tMapLocation getMapLocationInfo(int peak, int index, int event);
+
+// The localised name of peak event 6-11 (defined in fe/ovstatenewrecord; see docs/unnamed_symbols.md).
+unsigned short* func_001FD190(int event);
+
 // The overlay world map screen. Size 0x124 in the PSP build; only the members and methods used by
 // decompiled code are declared. PS2 bools are 4 bytes.
 class cUIInput;
@@ -68,6 +80,7 @@ public:
     void setupEventUnlock();
     void setupPeakUnlock();
     bool isMapEventCompleted(tMapLocation location, eBEPeakID peak);
+    bool isMapEventLocked(eBEGameEvent event, eBEPeakID peak);
     // The localised name of a medal (1 gold, 2 silver, 3 bronze, otherwise platinum).
     unsigned short* getMedalStr(int medal);
     void setWidgetUnHiliteColor(cUIText* text, bool hilite);
@@ -83,7 +96,9 @@ public:
     /* 0x00 */ bool mShowInfo;
     /* 0x04 */ bool mbPeakUnlocked[3];
     /* 0x10 */ bool mbEventUnlocked[4];
-    /* 0x020 */ char Unknown020[0x2AC];
+    /* 0x020 */ bool mbLocationUnlocked[3][3][8]; // by peak, event type and location
+    /* 0x140 */ bool mbLocationEventCompleted[3][3][8];
+    /* 0x260 */ tMapLocation mSelectedLocation;
     /* 0x2CC */ int Unknown2CC; // nonzero while the transport popup is up
     /* 0x2D0 */ int Unknown2D0; // 1: the popup only has an OK button
     /* 0x2D4 */ int mMapPicType; // 1: the three peaks; peak + 2: one peak
