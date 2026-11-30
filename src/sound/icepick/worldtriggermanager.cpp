@@ -9,6 +9,7 @@
 #include "sound/icepick/worldsound.h"
 #include "main/game.h"
 #include "filesys.h"
+#include "realmem.h"
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init__Fv);
 #ifdef SKIP_ASM
@@ -204,7 +205,21 @@ bool cWorldTriggerManager::LoadTriggerInfo()
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5B40);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", UnloadTriggerInfo__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+// Frees the trigger settings file and the table built from it.
+void cWorldTriggerManager::UnloadTriggerInfo()
+{
+    if (m_pcTriggerInfoFile != 0) {
+        MEM_free(m_pcTriggerInfoFile);
+        m_pcTriggerInfoFile = 0;
+        if (m_aTriggerInfo != 0) {
+            delete[] m_aTriggerInfo;
+        }
+        m_iNumTriggers = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", GetFreeInstance__20cWorldTriggerManager);
 #ifdef SKIP_ASM
@@ -301,7 +316,20 @@ void cWorldTriggerManager::StopAllTriggers()
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5ED8);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", StopTrigger__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// Stops every instance playing an audio trigger.
+void cWorldTriggerManager::StopTrigger(int audioTrigger)
+{
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].InUse() == true
+            && m_aWorldTriggerInstances[i].GetAudioTrigger() == audioTrigger) {
+            m_aWorldTriggerInstances[i].SetInUse(false);
+            m_aWorldTriggerInstances[i].Stop();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleCollision__20cWorldTriggerManageriiPC6cRideri);
 
@@ -512,9 +540,30 @@ void cWorldTriggerManager::ResetStates()
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6918);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTrigger__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// Whether a trigger swaps a sound bank.
+bool cWorldTriggerManager::SwapTrigger(int trigger)
+{
+    int patch;
+    int instance;
+    bool flag;
+    TriggerToPatch(trigger, patch, instance, flag, 0, eTriggerToPatchCheck_Swap);
+    return patch == 3;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6950__20cWorldTriggerManagerii);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", MonitorTriggers__20cWorldTriggerManagerbT1);
+#ifdef SKIP_ASM
+void cWorldTriggerManager::MonitorTriggers(bool monitor, bool delayed)
+{
+    if (!monitor || !delayed) {
+        mMonitorTriggers = monitor;
+    } else {
+        cAudioInterface::bxAudio()->func_00289400();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SyncToAnimationTrigger__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
@@ -545,7 +594,16 @@ bool cWorldTriggerManager::ObjectRefFirstFrame(int objectRef, cWorldTriggerInsta
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6A38);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", DuckAmbientAudioTrigger__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+bool cWorldTriggerManager::DuckAmbientAudioTrigger(int trigger)
+{
+    if (trigger == 0 || trigger == 1) {
+        return false;
+    }
+    return m_aTriggerInfo[trigger].m_pTriggerTypeStruct->m_DuckAmbientAudio == 1;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", TouchAllUsed__20cWorldTriggerManager);
 #ifdef SKIP_ASM

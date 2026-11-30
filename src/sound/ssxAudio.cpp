@@ -921,7 +921,7 @@ INCLUDE_ASM("sound/ssxAudio", func_00289448__9cSSXAudio);
 #ifdef SKIP_ASM
 int cSSXAudio::func_00289448()
 {
-    gWorldTriggerManager->func_002B6950(1, 0);
+    gWorldTriggerManager->MonitorTriggers(true, false);
     return 1;
 }
 #endif
