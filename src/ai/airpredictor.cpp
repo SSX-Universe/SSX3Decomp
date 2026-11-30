@@ -63,7 +63,7 @@ void cAirPredictor::initLaunch(const t4Vector& launchPos, const t4Vector& launch
 
 INCLUDE_ASM("ai/airpredictor", updateFlightPath__13cAirPredictorfR8t4VectorT2);
 
-INCLUDE_ASM("ai/airpredictor", func_00113998);
+INCLUDE_ASM("ai/airpredictor", land__13cAirPredictorRC8t4VectorT1);
 
 INCLUDE_ASM("ai/airpredictor", simOneTick__13cAirPredictorRC8t4VectorT1R8t4VectorT3);
 

@@ -1349,7 +1349,7 @@ luno::cLunoVar PassthroughGateFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003045B8);
+INCLUDE_ASM("wscript/wscriptfunc", UpdateDisplayTrickFunc__FiPQ24luno9cLunoCArg);
 
 INCLUDE_ASM("wscript/wscriptfunc", AddFadeFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM

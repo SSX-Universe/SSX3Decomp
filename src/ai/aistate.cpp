@@ -119,16 +119,16 @@ void cRaceHandler::OnUpdate(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00113E18);
+INCLUDE_ASM("ai/aistate", OnGainState__15cEndRaceHandlerR3cAI);
 
-INCLUDE_ASM("ai/aistate", func_00113E40__Fv);
+INCLUDE_ASM("ai/aistate", OnUpdate__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-void func_00113E40() {}
+void cEndRaceHandler::OnUpdate(cAI& ai) {}
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00113E48__Fv);
+INCLUDE_ASM("ai/aistate", OnLoseState__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-void func_00113E48() {}
+void cEndRaceHandler::OnLoseState(cAI& ai) {}
 #endif
 
 INCLUDE_ASM("ai/aistate", OnGainState__16cShutdownHandlerR3cAI);

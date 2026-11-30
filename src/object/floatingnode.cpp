@@ -4,7 +4,7 @@
 
 INCLUDE_ASM("object/floatingnode", __13cFloatingNodeiP15tInstanceRecordP17tMakeFloatingData);
 
-INCLUDE_ASM("object/floatingnode", func_0034ED88);
+INCLUDE_ASM("object/floatingnode", __13cFloatingNodeiP14cBxReplayFrame);
 
 INCLUDE_ASM("object/floatingnode", _$_13cFloatingNode);
 

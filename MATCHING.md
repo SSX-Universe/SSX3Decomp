@@ -12055,7 +12055,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00233B88()` | Matching | 100.00% | 8 |
+| `cGFEndState::loseFocus` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00233B90`
 
@@ -12315,7 +12315,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00236AF0()` | Matching | 100.00% | 8 |
+| `cGFSectionLoadState::loseFocus` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00236AF8`
 
@@ -22956,8 +22956,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00113D10()` | Matching | 100.00% | 8 |
 | `func_00113D28()` | Matching | 100.00% | 8 |
 | `func_00113D30()` | Matching | 100.00% | 8 |
-| `func_00113E40()` | Matching | 100.00% | 8 |
-| `func_00113E48()` | Matching | 100.00% | 8 |
+| `cEndRaceHandler::OnUpdate(cAI &)` | Matching | 100.00% | 8 |
+| `cEndRaceHandler::OnLoseState(cAI &)` | Matching | 100.00% | 8 |
 | `cAI::forceAIState(tAIState)` | Matching | 96.67% | 216 |
 | `cRaceHandler::OnUpdate(cAI &)` | Matching | 96.12% | 104 |
 | `cAI::setAIState(tAIState)` | Matching | 92.86% | 56 |

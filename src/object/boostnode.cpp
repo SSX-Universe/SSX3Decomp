@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("object/boostnode", __10cBoostNodei12tObjNodeTypeP15tInstanceRecordP14tMakeBoostData);
 
-INCLUDE_ASM("object/boostnode", func_00341548);
+INCLUDE_ASM("object/boostnode", __10cBoostNodeiP14cBxReplayFrame);
 
 INCLUDE_ASM("object/boostnode", _$_10cBoostNode);
 

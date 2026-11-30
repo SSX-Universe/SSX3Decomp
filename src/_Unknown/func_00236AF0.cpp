@@ -1,6 +1,7 @@
 #include "common.h"
+#include "main/gamestate.h"
 
-INCLUDE_ASM("_Unknown/func_00236AF0", func_00236AF0__Fv);
+INCLUDE_ASM("_Unknown/func_00236AF0", loseFocus__19cGFSectionLoadState);
 #ifdef SKIP_ASM
-void func_00236AF0() {}
+void cGFSectionLoadState::loseFocus() {}
 #endif

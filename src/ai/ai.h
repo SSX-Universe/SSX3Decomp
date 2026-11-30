@@ -46,7 +46,12 @@ class cRaceHandler : public cAIStateHandler {
 public:
     virtual void OnUpdate(cAI& ai);
 };
-class cEndRaceHandler : public cAIStateHandler {};
+class cEndRaceHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai);
+    virtual void OnLoseState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
+};
 class cShutdownHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
