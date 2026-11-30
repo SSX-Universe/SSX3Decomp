@@ -28,21 +28,128 @@ void cConsoleConfig::func_002C6F78(unsigned short* dest, int size, int hour, int
 }
 #endif
 
-INCLUDE_ASM("util/consoleconfig", func_002C7038);
+INCLUDE_ASM("util/consoleconfig", setDateString__14cConsoleConfigPUsiiiii);
+#ifdef SKIP_ASM
+void cConsoleConfig::setDateString(unsigned short* dest, int size, int day, int month, int year,
+                                   int format)
+{
+    unsigned short buffer[32];
+    switch (format) {
+    case 0:
+        sprintf(buffer, "%04d:%02d:%02d", year, month, day);
+        break;
+    case 1:
+        sprintf(buffer, "%02d:%02d:%04d", month, day, year);
+        break;
+    case 2:
+        sprintf(buffer, "%02d:%02d:%04d", day, month, year);
+        break;
+    }
+    func_002C25B8(dest, buffer, size);
+}
+#endif
 
-INCLUDE_ASM("util/consoleconfig", func_002C7100);
+INCLUDE_ASM("util/consoleconfig", getTime__14cConsoleConfigRiN21);
+#ifdef SKIP_ASM
+void cConsoleConfig::getTime(int& hour, int& minute, int& second)
+{
+    updateDateTime();
+    hour = m_iHour;
+    minute = m_iMinute;
+    second = m_iSecond;
+}
+#endif
 
-INCLUDE_ASM("util/consoleconfig", func_002C7160);
+INCLUDE_ASM("util/consoleconfig", getDate__14cConsoleConfigRiN21);
+#ifdef SKIP_ASM
+void cConsoleConfig::getDate(int& day, int& month, int& year)
+{
+    updateDateTime();
+    day = m_iDay;
+    month = m_iMonth;
+    year = m_iYear;
+}
+#endif
 
-INCLUDE_ASM("util/consoleconfig", func_002C71C0);
+INCLUDE_ASM("util/consoleconfig", isLeapYear__14cConsoleConfigi);
+#ifdef SKIP_ASM
+bool cConsoleConfig::isLeapYear(int year)
+{
+    bool leap = false;
+    if (year % 4 == 0) {
+        leap = true;
+        if (year % 100 == 0) {
+            leap = year % 400 == 0;
+        }
+    }
+    return leap;
+}
+#endif
 
-INCLUDE_ASM("util/consoleconfig", func_002C7208);
+INCLUDE_ASM("util/consoleconfig", numberOfDays__14cConsoleConfigii);
+#ifdef SKIP_ASM
+int cConsoleConfig::numberOfDays(int month, int year)
+{
+    if (month != 2) {
+        if (month >= 8) {
+            month++;
+        }
+        return (month & 1) ? 31 : 30;
+    }
+    return !isLeapYear(year) ? 28 : 29;
+}
+#endif
 
-INCLUDE_ASM("util/consoleconfig", func_002C7260);
+INCLUDE_ASM("util/consoleconfig", addDaysToDate__14cConsoleConfigRiN21i);
+#ifdef SKIP_ASM
+void cConsoleConfig::addDaysToDate(int& day, int& month, int& year, int days)
+{
+    while (days > 0) {
+        int length = numberOfDays(month, year);
+        if (length < day + days) {
+            days -= length - day + 1;
+            day = 1;
+            month++;
+            if (month > 12) {
+                month = 1;
+                year++;
+            }
+        } else {
+            day += days;
+            days = 0;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("util/consoleconfig", func_002C7328);
+INCLUDE_ASM("util/consoleconfig", addSecondsToTime__14cConsoleConfigRiN21i);
+#ifdef SKIP_ASM
+int cConsoleConfig::addSecondsToTime(int& second, int& minute, int& hour, int seconds)
+{
+    int total = hour * 3600 + minute * 60 + second + seconds;
+    int days = total / 86400;
+    total %= 86400;
+    hour = total / 3600 % 24;
+    minute = total / 60 % 60;
+    second = total % 60;
+    return days;
+}
+#endif
 
-INCLUDE_ASM("util/consoleconfig", func_002C73C0);
+INCLUDE_ASM("util/consoleconfig", updateDateTime__14cConsoleConfig);
+#ifdef SKIP_ASM
+void cConsoleConfig::updateDateTime()
+{
+    int elapsed = (SSXApp->TimerTick - m_iStartTick) / SSXApp->TimerHz;
+    if (elapsed != 0) {
+        m_iStartTick = SSXApp->TimerTick;
+        int days = addSecondsToTime(m_iSecond, m_iMinute, m_iHour, elapsed);
+        if (days != 0) {
+            addDaysToDate(m_iDay, m_iMonth, m_iYear, days);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("util/consoleconfig", construct__14cConsoleConfig);
 #ifdef SKIP_ASM

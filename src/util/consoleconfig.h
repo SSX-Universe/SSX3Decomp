@@ -17,6 +17,14 @@ public:
     // Prints a time of day into dest, at most size characters.
     void func_002C6F78(unsigned short* dest, int size, int hour, int minute, int second,
                        eConsoleTimeFormat format);
+    void setDateString(unsigned short* dest, int size, int day, int month, int year, int format);
+    void getTime(int& hour, int& minute, int& second);
+    void getDate(int& day, int& month, int& year);
+    bool isLeapYear(int year);
+    int numberOfDays(int month, int year);
+    void addDaysToDate(int& day, int& month, int& year, int days);
+    int addSecondsToTime(int& second, int& minute, int& hour, int seconds);
+    void updateDateTime();
 
     // PSP names; the PS2 bool is 4 bytes.
     /* 0x00 */ int mDateFormat; // eConsoleDateFormat
