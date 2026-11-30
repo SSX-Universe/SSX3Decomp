@@ -1031,3 +1031,12 @@ The function's source did not change and it matched before the rest of the unit 
 what precedes the function in the compiled object: removing any earlier SKIP_ASM body, or adding a small dummy function
 before it, gives MATCH. The linked build uses the INCLUDE_ASM, so the binary is not affected. Retry whenever the
 unit's earlier code changes.
+
+## fe/festatecharsetup: `updateCharacter3DPos__17cFEStateCharSetup` (97.9%) and `onUpdate__17cFEStateUberTrick` (98.5%)
+Both build a tPose (position, identity rotation turned about X, Y and Z with tquat::rotate) for cFERider::setPose.
+The code is right; only the stack layout differs: retail keeps the rotation inside the pose (pose at sp+0x10, its Q
+at sp+0x20) and also copies the position to sp+0x0, which looks like the PSP's tPose(const t4Vector&, const
+tQuaternion&) constructor. tPose has no constructors here (adding them changes every tPose user). Tried: the rotation
+in pose.Q through a tquat reference, aggregate initialisation, a separate position local, and two poses (99.03% for
+onUpdate, but a 0x20 bigger frame). These needed tquat::operator* as non-volatile asm with a "memory" clobber: with
+the volatile form retail's argument setup for the next fSinCos could not move above the VU0 block.

@@ -47,9 +47,9 @@ public:
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001831D0(int state);
-    void func_00182EC0();
-    void func_00182DB8();
+    void show3DCharacter(int state);
+    void updateCharacter3DPos();
+    void updateWidget();
 
     /* 0x48 */ int Unknown048;
     /* 0x4C */ int Unknown04C;
@@ -73,6 +73,7 @@ public:
 class cFEStateUberTrick : public cFEState {
 public:
     cFEStateUberTrick(cUIEngine* engine, char userNum);
+    virtual void onCreateScreen();
     virtual void onDestroyScreen();
     virtual void onGainFocus(cUIState* state);
     virtual bool onGainTransition(bool first);
@@ -84,10 +85,17 @@ public:
     void func_00183C08(); // shows the "custom" help and its arrow
     void func_00183DE0();
     void func_00184780(bool visible); // shows or hides the sixth button instruction
+    void func_00184520();
+    virtual void onUpdate();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 
     /* 0x48 */ int Unknown048;
     /* 0x4C */ cUIMenu* mpMainMenu;
     /* 0x50 */ cUIMenu* mpTrickMenu;
+    /* 0x54 */ cTextureElement* mpCheckboxElem; // "checkbox"
+    /* 0x58 */ cTextureElement* mpEmptyBoxElem; // "empty box"
+    /* 0x5C */ cTextureElement* mpDollarElem;   // "yell_dollar sign"
 };
 
 #endif /* FE_FESTATECHARSETUP_H */

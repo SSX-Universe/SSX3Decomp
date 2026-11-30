@@ -56,6 +56,9 @@ public:
     void func_0019ED80();
     void render();
     void func_0019F138();
+    void setPose(const tPose& pose);      // PSP name
+    void setBoardPose(const tPose& pose); // PSP name
+    void func_001A0358(); // clears mCustomized (else mSelected), telling cSSXAudio
     void func_0019FA78(int unknown);
     void func_0019FBE0(cBEProfileLib* profile, int unknown1, int unknown2);
     void func_0019FF00(cBEProfileLib* career, int unknown1, bool loadAll, int unknown2);

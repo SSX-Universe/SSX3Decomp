@@ -131,7 +131,7 @@ extern const char* D_004A15C0;
 // Checks the typed cheat code; returns 1 when it is one (unnamed; see docs/unnamed_symbols.md).
 int func_00187D38(const char* code);
 extern int D_004A14E0; // set while the save prompt is up
-extern int D_004A3484; // the pad of the last input
+extern int gReplayPadNum; // the pad of the last front-end input (PSP name)
 extern int D_004A19D8; // when set, the save and load screen greys out two entries
 
 // 1 when the on-game group of the options is shown (unnamed; see docs/unnamed_symbols.md).

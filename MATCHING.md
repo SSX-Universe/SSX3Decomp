@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,472 | 49.46% |
-| Partial | 163 | 1.08% |
-| Not started | 7,472 | 49.46% |
+| Matching | 7,476 | 49.49% |
+| Partial | 165 | 1.09% |
+| Not started | 7,466 | 49.42% |
 | **Total** | **15,107** | |
 
-Code matched: 1,081,392 of 3,330,556 bytes (32.47%).
+Code matched: 1,082,752 of 3,330,556 bytes (32.51%).
 
 ## Per-file summary
 
@@ -80,6 +80,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
 | `camera/trigger/cameratriggervolumes` | 36 | 1 | 15 | 52 |
 | `main/game` | 37 | 0 | 0 | 37 |
+| `fe/festatecharsetup` | 34 | 2 | 7 | 43 |
 | `sound/speechsys` | 34 | 2 | 6 | 42 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
 | `object/instancenode` | 34 | 1 | 2 | 37 |
@@ -94,7 +95,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 33 | 0 | 1 | 34 |
 | `network/gamecomm` | 31 | 0 | 6 | 37 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
-| `fe/festatecharsetup` | 30 | 0 | 13 | 43 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `sound/crowdsys` | 28 | 1 | 5 | 34 |
 | `be/bedbbolt` | 27 | 1 | 5 | 33 |
@@ -24341,7 +24341,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cHandplantControl::init(float, tIntersectInfo const &, bool)` | Matching | 99.97% | 128 |
 | `cHandplantControl::gainFocus(eControlState)` | Matching | 98.41% | 256 |
-| `cHandplantControl::playHandplantAnim(eHandplantMode, cHandplantControlState::eHandplantType)` | Partial | 96.56% | 256 |
+| `cHandplantControl::playHandplantAnim(eHandplantMode, cHandplantControlState::eHandplantType)` | Partial | 98.08% | 256 |
 | `cHandplantControl::loseFocus(eControlState)` | Matching | 87.38% | 32 |
 
 ### `ai/control/naturalaircontrol`
@@ -24577,6 +24577,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
 | `cRider::updateFinishTest` | Matching | 99.03% | 424 |
+| `cRider::rotateOrientation(t4Vector const &, float)` | Partial | 99.00% | 184 |
 | `cRider::updateSplit3` | Matching | 98.74% | 328 |
 | `cRider::updateSplit12` | Matching | 98.70% | 336 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
@@ -24620,7 +24621,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::renderFX` | Matching | 87.50% | 32 |
 | `cRider::func_00122638` | Matching | 87.50% | 32 |
 | `cRider::isVertZoneApplicable` | Matching | 87.50% | 32 |
-| `cRider::rotateOrientation(t4Vector const &, float)` | Partial | 85.39% | 184 |
 | `cRiderMetrix::evDangerLevelChange(int)` | Matching | 75.00% | 16 |
 | `cRiderMetrix::func_0011A0D0` | Matching | 75.00% | 16 |
 | `cRider::getMotionState(void) const` | Matching | 75.00% | 16 |
@@ -26714,7 +26714,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharsetup`
 
-30 matching, 0 partial, 13 not started (43 total)
+34 matching, 2 partial, 7 not started (43 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26723,20 +26723,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCheatCharSelect::updateCharWidgets` | Matching | 100.00% | 80 |
 | `cFEStateCharSetup::onDestroyScreen` | Matching | 100.00% | 48 |
 | `func_00183D08(cUIThing*, const cTextureElement*, float)` | Matching | 100.00% | 216 |
-| `cFEStateCharSetup::func_001831D0(int)` | Matching | 99.96% | 104 |
+| `cFEStateCharSetup::show3DCharacter(int)` | Matching | 99.96% | 104 |
 | `cFEStateCharSetup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.87% | 312 |
 | `cFEStateRiderDetail::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.86% | 280 |
 | `cFEStateRiderDetail::onCreateScreen` | Matching | 99.84% | 296 |
+| `cFEStateCharSetup::updateWidget` | Matching | 99.82% | 264 |
+| `cFEStateUberTrick::func_00184520` | Matching | 99.76% | 328 |
+| `cFEStateUberTrick::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.75% | 320 |
 | `cFEStateUberTrick::cFEStateUberTrick(cUIEngine *, char)` | Matching | 99.64% | 112 |
 | `cFEStateCharSetup::cFEStateCharSetup(cUIEngine *, char)` | Matching | 99.62% | 104 |
+| `cFEStateUberTrick::onCreateScreen` | Matching | 99.61% | 448 |
 | `cFEStateRiderDetail::onGainFocus(cUIState *)` | Matching | 99.48% | 384 |
 | `cFEStateUberTrick::func_00183B08` | Matching | 99.38% | 256 |
 | `cFEStateUberTrick::func_00183C08` | Matching | 99.38% | 256 |
 | `cFEStateCharSetup::onCreateScreen` | Matching | 99.36% | 736 |
 | `cFEStateCheatCharSelect::onWidgetCreate(cUIThing *)` | Matching | 98.85% | 520 |
 | `cFEStateUberTrick::onWidgetCreate(cUIThing *)` | Matching | 98.73% | 488 |
+| `cFEStateUberTrick::onUpdate` | Partial | 98.54% | 736 |
 | `cFEStateUberTrick::trickVisible(bool)` | Matching | 98.37% | 392 |
 | `cFEStateUberTrick::costVisible(bool)` | Matching | 98.00% | 280 |
+| `cFEStateCharSetup::updateCharacter3DPos` | Partial | 97.86% | 784 |
 | `cFEStateUberTrick::func_00184780(bool)` | Matching | 97.14% | 168 |
 | `cFEStateUberTrick::onGainFocus(cUIState *)` | Matching | 96.88% | 128 |
 | `cFEStateRiderDetail::cFEStateRiderDetail(cUIEngine *, char)` | Matching | 96.07% | 112 |
@@ -29132,9 +29138,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMeshAnimNode::cMeshAnimNode(int, cBxReplayFrame *)` | Matching | 100.00% | 160 |
 | `cMeshAnimNode::~cMeshAnimNode(void)` | Matching | 100.00% | 40 |
 | `cMeshAnimNode::init` | Matching | 99.43% | 720 |
+| `cMeshAnimNode::update` | Partial | 99.17% | 520 |
 | `cMeshAnimNode::loseFocus` | Matching | 97.22% | 144 |
 | `cMeshAnimNode::expire(bool)` | Matching | 96.67% | 120 |
-| `cMeshAnimNode::update` | Partial | 95.63% | 520 |
 | `cMeshAnimNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 
 ### `object/modifierblock`

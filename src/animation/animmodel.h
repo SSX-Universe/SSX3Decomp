@@ -23,6 +23,15 @@ inline void tquat::setAxisAngle(const t4Vector& axis, float angle)
     w = c;
 }
 
+// Turns the quaternion by angle about axis (PSP tquat::rotate, which asserts axis.w == 0 first).
+inline void tquat::rotate(const t4Vector& axis, float angle)
+{
+    float s;
+    float c;
+    EA::Math::fSinCos(angle * 0.5f, s, c);
+    *this = *this * tQuaternion(c, s * axis.x, s * axis.y, s * axis.z);
+}
+
 struct tMdfModelHeader;
 struct tMdfBone;
 
