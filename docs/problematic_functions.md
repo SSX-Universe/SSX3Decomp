@@ -890,14 +890,6 @@ the pending vector.h constraint changes.
   scaled vector.
 - `init__16tParticleEmitteriiffRC8t4Vectorf` (63.29%): same statements, different order of the scalar stores
   around the two divisions of the force (all orders tried).
-## sound/ps2soundman: `AllocSoundMem__16cPS2SoundManageri` (92.14%), `DeallocSoundMem__16cPS2SoundManageri` (85.47%)
-
-- AllocSoundMem: only the freed-list walk differs. Retail enters the loop by jumping past `prev = block`, which
-  sits at the top of the loop body. Tried: for and while forms, do-while, `prev` in the increment expression and
-  a break before `prev = block`.
-- DeallocSoundMem: same logic; retail keeps 0x18 in one register for every block index and merges the two
-  "put the block at the head of the freed list" stores. Tried: while(true) and for loops, with the empty-list
-  case as its own branch or shared with the insert-at-head case.
 ## fe/ferider: `__8cFERider` (99.56%)
 
 The cFERider constructor. Same instructions; retail loads the -1 for the texture refs (`li a0,-1`) before taking

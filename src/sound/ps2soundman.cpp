@@ -143,46 +143,53 @@ INCLUDE_ASM("sound/ps2soundman", AllocSoundMem__16cPS2SoundManageri);
 // block's id, -1 when there isn't room and -2 while loads are limited.
 int cPS2SoundManager::AllocSoundMem(int size)
 {
-    tUnknownSoundBlock* prev = 0;
-    int i = mFreedHead;
-    while (i >= 0) {
-        tUnknownSoundBlock* block = &mBlocks[i];
-        if (block->mSize == size) {
-            block->mState = 2;
-            if (prev) {
-                prev->mNext = block->mNext;
+    tUnknownSoundBlock* block;
+
+    if (mFreedHead >= 0) {
+        tUnknownSoundBlock* prev = 0;
+        block = &mBlocks[mFreedHead];
+        for (;;) {
+            if (block->mSize == size) {
+                block->mState = 2;
+                if (prev) {
+                    prev->mNext = block->mNext;
+                }
+                block->mNext = -1;
+                return block->mId;
             }
-            block->mNext = -1;
-            return block->mId;
+            if (size < block->mSize) {
+                tUnknownSoundBlock* split = func_002A92B8();
+                int end = block->mTop;
+                split->mState = 2;
+                split->mNext = -1;
+                split->mTop = end;
+                split->mAddress = end - size;
+                split->mSize = size;
+                block->mTop = end - size;
+                block->mSize -= size;
+                return split->mId;
+            }
+            if (block->mNext < 0) {
+                break;
+            }
+            prev = block;
+            block = &mBlocks[block->mNext];
         }
-        if (size < block->mSize) {
-            tUnknownSoundBlock* split = func_002A92B8();
-            int top = block->mTop;
-            split->mState = 2;
-            split->mNext = -1;
-            split->mTop = top;
-            split->mAddress = top - size;
-            split->mSize = size;
-            block->mTop = top - size;
-            block->mSize -= size;
-            return split->mId;
-        }
-        prev = block;
-        i = block->mNext;
     }
-    int base = 0;
-    if (func_003B5B68(&base) < size) {
+
+    int address = 0;
+    if (func_003B5B68(&address) < size) {
         return -1;
     }
     if (mLoadLimited) {
         return -2;
     }
-    tUnknownSoundBlock* block = func_002A92B8();
-    int top = mTop;
+    block = func_002A92B8();
+    int end = mTop;
     block->mState = 2;
-    block->mAddress = top - size;
+    block->mAddress = end - size;
     block->mNext = -1;
-    block->mTop = top;
+    block->mTop = end;
     block->mSize = size;
     mTop -= size;
     func_003B5B20(-1, mTop);
@@ -196,41 +203,45 @@ void cPS2SoundManager::DeallocSoundMem(int soundMemHandle)
 {
     tUnknownSoundBlock* block = &mBlocks[soundMemHandle];
     block->mState = 1;
+
     if (block->mAddress == mTop) {
         func_002A92F8(block);
-        while (mFreedHead >= 0) {
-            block = &mBlocks[mFreedHead];
-            if (block->mAddress != mTop) {
-                return;
-            }
-            mFreedHead = block->mNext;
-            func_002A92F8(block);
+        int head = mFreedHead;
+        if (head >= 0) {
+            do {
+                tUnknownSoundBlock* next = &mBlocks[head];
+                if (next->mAddress != mTop) {
+                    break;
+                }
+                mFreedHead = next->mNext;
+                func_002A92F8(next);
+                head = mFreedHead;
+            } while (head >= 0);
         }
     } else if (mFreedHead < 0) {
         block->mNext = mFreedHead;
         mFreedHead = block->mId;
     } else {
         tUnknownSoundBlock* prev = 0;
-        int i = mFreedHead;
-        while (true) {
-            tUnknownSoundBlock* other = &mBlocks[i];
+        tUnknownSoundBlock* other = &mBlocks[mFreedHead];
+        for (;;) {
             if (block->mAddress < other->mAddress) {
                 if (prev) {
                     block->mNext = prev->mNext;
                     prev->mNext = block->mId;
-                } else {
-                    block->mNext = mFreedHead;
-                    mFreedHead = block->mId;
+                    return;
                 }
+                block->mNext = mFreedHead;
+                mFreedHead = block->mId;
                 return;
             }
-            i = other->mNext;
-            if (i < 0) {
+            if (other->mNext < 0) {
                 other->mNext = block->mId;
                 block->mNext = -1;
                 return;
             }
             prev = other;
+            other = &mBlocks[other->mNext];
         }
     }
 }
