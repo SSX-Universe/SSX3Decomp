@@ -4282,6 +4282,7 @@ func_0025AA98__8LobbyMan = 0x0025AA98; //type:func
 func_0025AAE0__8LobbyManPCc = 0x0025AAE0; //type:func
 func_0025AB40__8LobbyManii = 0x0025AB40; //type:func
 func_0025AC50__8LobbyMan = 0x0025AC50; //type:func
+func_0025B608__8LobbyManiiPCcPFP12LobbyApiRefTP12LobbyApiMsgTPv_vf = 0x0025B608; //type:func
 func_0025B650__8LobbyMan = 0x0025B650; //type:func
 func_0025B6D8__8LobbyMani = 0x0025B6D8; //type:func
 func_0025B800__8LobbyMan = 0x0025B800; //type:func

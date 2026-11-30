@@ -181,6 +181,8 @@ public:
     void func_00260F10(); // unnamed
     // Unnamed requests the account screens send.
     void func_0025B6D8(int unknown);
+    // Sends a lobby request: sets the state (Unknown00) and the timeout, and keeps the request's id.
+    void func_0025B608(int state, int tag, const char* request, LobbyApiCallbackT callback, float timeout);
     void func_0025C1E0(const char* email);
     void func_0025C3F8(const char* accountName);
     const char* func_0025DA90(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
@@ -224,19 +226,23 @@ public:
     /* 0x04 */ char Unknown04[0x4];
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
-    /* 0x10 */ char Unknown10[0x38];
+    /* 0x10 */ char Unknown10[0x30];
+    /* 0x40 */ int mRequestId; // what the lobby library returned for the last request (func_0025B608)
+    /* 0x44 */ char Unknown44[0x4];
     /* 0x48 */ cBXString Unknown48; // the debug lobby's two account texts
     /* 0x4C */ cBXString Unknown4C;
     /* 0x50 */ char Unknown50[0x4];
     /* 0x54 */ LobbyApiRefT* LobbyApi;
     /* 0x58 */ char Unknown58[0x14];
     /* 0x6C */ int Unknown6C; // the number of personas
-    /* 0x70 */ char* Unknown70[4]; // their names
+    /* 0x70 */ cBXString Unknown70[4]; // their names
     /* 0x80 */ const char* Unknown80; // the current room's name
     /* 0x84 */ char* Unknown84;
     /* 0x88 */ char Unknown88[0x10];
     /* 0x98 */ cBXString Unknown98; // the player being challenged; also the buddy presence text
-    /* 0x9C */ char Unknown9C[0x50];
+    /* 0x9C */ char Unknown9C[0x44];
+    /* 0xE0 */ float mRequestTimeout; // seconds (func_0025B608)
+    /* 0xE4 */ char UnknownE4[0x8];
     // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
     /* 0xEC */ list<online::Event*, BXAllocator<online::Event*> > mEvents;
     /* 0xF4 */ char UnknownF4[0x16C];

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "online/lobbyman.h"
+#include "dirtysock/tags.h"
 
 INCLUDE_ASM("online/lobbyman", func_00259098);
 
@@ -94,7 +95,15 @@ INCLUDE_ASM("online/lobbyman", func_0025AB40__8LobbyManii);
 
 INCLUDE_ASM("online/lobbyman", func_0025AC50__8LobbyMan);
 
-INCLUDE_ASM("online/lobbyman", func_0025B608);
+INCLUDE_ASM("online/lobbyman", func_0025B608__8LobbyManiiPCcPFP12LobbyApiRefTP12LobbyApiMsgTPv_vf);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025B608(int state, int tag, const char* request, LobbyApiCallbackT callback, float timeout)
+{
+    Unknown00 = state;
+    mRequestTimeout = timeout;
+    mRequestId = func_003E8B10(LobbyApi, tag, request, callback, this);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025B650__8LobbyMan);
 
@@ -130,10 +139,32 @@ INCLUDE_ASM("online/lobbyman", func_0025BF18__8LobbyManP18tUnknownNetAccount);
 INCLUDE_ASM("online/lobbyman", onaccountedited__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025C1E0__8LobbyManPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025C1E0(const char* name)
+{
+    char request[0x200];
+    request[0] = 0;
+    int type = 0xD1;
+    TagFieldSetString(request, sizeof(request), "MAIL", name);
+    func_0025B608(6, 'lost', request, LobbyFunctor<&LobbyMan::onlostaccountrequestsent>::invoke, 20.0f);
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onlostaccountrequestsent__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025C3F8__8LobbyManPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025C3F8(const char* name)
+{
+    char request[0x200];
+    request[0] = 0;
+    int type = 0xD0;
+    TagFieldSetString(request, sizeof(request), "NAME", name);
+    func_0025B608(7, 'lost', request, LobbyFunctor<&LobbyMan::onlostpasswordrequestsent>::invoke, 20.0f);
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onlostpasswordrequestsent__8LobbyManP12LobbyApiMsgT);
 
@@ -154,6 +185,20 @@ INCLUDE_ASM("online/lobbyman", func_0025CFE0);
 INCLUDE_ASM("online/lobbyman", onpersonacreated__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025D1B8__8LobbyManPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025D1B8(const char* persona)
+{
+    if (Unknown00) {
+        char request[0x200];
+        request[0] = 0;
+        int type = 0xD5;
+        TagFieldSetString(request, sizeof(request), "PERS", persona);
+        func_0025B608(10, 'cper', request, LobbyFunctor<&LobbyMan::onpersonadeleted>::invoke, 20.0f);
+        Unknown70[Unknown6C] = persona;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onpersonadeleted__8LobbyManP12LobbyApiMsgT);
 
