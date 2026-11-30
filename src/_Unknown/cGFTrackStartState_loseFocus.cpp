@@ -13,16 +13,14 @@
 
 INCLUDE_ASM("_Unknown/cGFTrackStartState_loseFocus", loseFocus__18cGFTrackStartState);
 #ifdef SKIP_ASM
-// The game (a small-data pointer; see docs/unnamed_symbols.md).
-extern cGame* D_004A2C68;
 
 void cGFTrackStartState::loseFocus()
 {
     cWScriptMan::TheWScriptMan->purgeMissions();
     cWScriptMan::TheWScriptMan->setupMissions();
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    D_004A2C68->getReplay()->reset();
-    D_004A2C68->getReplay()->startRace();
+    mpGame->getReplay()->reset();
+    mpGame->getReplay()->startRace();
     mPlayFirstTimeBCVideo = false;
     if (race->getGamePath() == 0) {
         cBENewPlayerInterface* player =

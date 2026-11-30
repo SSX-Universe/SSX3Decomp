@@ -46,19 +46,46 @@ INCLUDE_ASM("main/gamestate", onWidgetEvent__10cGameStateP8cUIThingUi);
 void cGameState::onWidgetEvent(cUIThing *, unsigned int) {}
 #endif
 
-INCLUDE_ASM("main/gamestate", func_00243CF0);
+INCLUDE_ASM("main/gamestate", _$_11cGFEndState);
+#ifdef SKIP_ASM
+cGFEndState::~cGFEndState() {}
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00243D20);
+INCLUDE_ASM("main/gamestate", __11cGFEndState);
+#ifdef SKIP_ASM
+cGFEndState::cGFEndState()
+{
+    mNextState = 8;
+}
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00243D58);
+INCLUDE_ASM("main/gamestate", _$_15cGFEndWaitState);
+#ifdef SKIP_ASM
+cGFEndWaitState::~cGFEndWaitState() {}
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00243D88);
+INCLUDE_ASM("main/gamestate", _$_18cGFFinishlineState);
+#ifdef SKIP_ASM
+cGFFinishlineState::~cGFFinishlineState() {}
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00243DB8);
+INCLUDE_ASM("main/gamestate", _$_21cGFTransportWaitState);
+#ifdef SKIP_ASM
+cGFTransportWaitState::~cGFTransportWaitState() {}
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00243DE8);
+INCLUDE_ASM("main/gamestate", __21cGFTransportWaitState);
+#ifdef SKIP_ASM
+cGFTransportWaitState::cGFTransportWaitState()
+{
+    mNextState = 10;
+}
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00243E20);
+INCLUDE_ASM("main/gamestate", _$_18cGFEventStartState);
+#ifdef SKIP_ASM
+cGFEventStartState::~cGFEventStartState() {}
+#endif
 
 INCLUDE_ASM("main/gamestate", _$_12cGFGateState);
 #ifdef SKIP_ASM
@@ -67,11 +94,26 @@ cGFGateState::~cGFGateState()
 }
 #endif
 
-INCLUDE_ASM("main/gamestate", func_00243E80);
+INCLUDE_ASM("main/gamestate", __12cGFGateState);
+#ifdef SKIP_ASM
+cGFGateState::cGFGateState()
+{
+    mNextState = 4;
+}
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00243EB8);
+INCLUDE_ASM("main/gamestate", _$_14cGFRidingState);
+#ifdef SKIP_ASM
+cGFRidingState::~cGFRidingState() {}
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00243EE8);
+INCLUDE_ASM("main/gamestate", __14cGFRidingState);
+#ifdef SKIP_ASM
+cGFRidingState::cGFRidingState()
+{
+    mNextState = 5;
+}
+#endif
 
 INCLUDE_ASM("main/gamestate", _$_18cGFTrackStartState);
 #ifdef SKIP_ASM
