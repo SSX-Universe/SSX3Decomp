@@ -34,6 +34,9 @@ Add new entries at the bottom of the table, and put details in a section below i
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
 | util/consoleconfig | `numberOfDays__14cConsoleConfigii` | 86.82% | equivalent | Register choice only in the month adjustment (ours copies month to a3 first and uses movn instead of movz) and the 28/29 operand order. Tried leap-first, goto, switch and local-result forms |
 | input/inputparse | `parseTerm__15cInputMapParser` | 98.10% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
+| util/menu | `render__5cMenu` | 93.45% | equivalent | Instruction scheduling only: the first height test against the layout, and the order the arrow rectangles load their constants |
+| util/menu | `renderUpArrow__5cMenuRC5tRect` | 96.04% | equivalent | FPU register numbering while building the six vertex positions, and where the graphics manager is reloaded before the draw call |
+| util/menu | `renderDownArrow__5cMenuRC5tRect` | 91.02% | equivalent | As renderUpArrow, plus the order of the coordinate calculations |
 | util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
 | main/memcard | `OnHighlightNextDevice__17cMCOverlayManager` | 97.44% | equivalent | The `mMaxDevices == -1` early return: retail branches to the shared epilogue, ours restores s0 in the delay slot. Tried for(;;)/while(true), operand order of the final compare |
@@ -158,6 +161,16 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   order of `left = node` and `node->Child[1] = right`.
 - **Also tried:** assigning straight to `left` through a `prev` copy (worse: 92%, an extra saved register).
 - **parseProduct** has the same structure and the same leftover difference (97.39%).
+
+## util/menu: render__5cMenu, renderUpArrow, renderDownArrow
+
+- **Best:** 93.45%, 96.04% and 91.02% (check_func.py).
+- **Differs:** scheduling and FPU register numbering only.
+- **Tried (arrows):** all 120 declaration orders of the five coordinate locals (this took the up arrow from 86% to
+  96%), a local for the 3-pixel step, and swapped operand order.
+- **Tried (render):** a limit local before the layout, named arrow rectangles and `tRect::set`; no change.
+- **Needed for the match:** cGraphicsMan::SetTexture stores through a `short*`, which makes retail's reload of
+  TheGraphicsMan; the layout totals are a tRect declared before the rectangle array.
 
 ## util/menu: input__14cAngleMenuItem
 

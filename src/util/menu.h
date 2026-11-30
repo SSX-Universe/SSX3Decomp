@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "bx/bxstring.h"
+#include "vector.h"
 
 // Debug menu system (the in-game developer menus).
 // Layouts and names come from the SSX On Tour (PSP) debug info and were checked against the
@@ -24,13 +25,34 @@ struct tRect {
         W = w;
         H = h;
     }
-    void set(float x, float y, float w, float h);
+    void set(float x, float y, float w, float h)
+    {
+        X = x;
+        Y = y;
+        W = w;
+        H = h;
+    }
 
     float X;
     float Y;
     float W;
     float H;
 };
+
+// A vertex of the menu's boxes and arrows: texture coordinates, an 8-bit colour and a screen position.
+// (The real name isn't known.) Size 0x30.
+struct tUnknownMenuVertex {
+    /* 0x00 */ t3Vector Uv;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int R;
+    /* 0x14 */ int G;
+    /* 0x18 */ int B;
+    /* 0x1C */ int A;
+    /* 0x20 */ t4Vector Position;
+};
+
+// Draws a textured quad covering rect, with the texture coordinates of uv.
+void func_002CB350(tUnknownMenuVertex* vertices, const tRect& rect, const tRect& uv);
 
 // Result of cMenuItem::input / cMenu::input.
 enum tMIR {
@@ -402,6 +424,9 @@ public:
     cMenuItem* getFocusItem();
     void drawBox(const tRect& rect, bool focused);
     void checkFocus();
+    void renderUpArrow(const tRect& rect);
+    void renderDownArrow(const tRect& rect);
+    void func_002CBE20(int (*compare)(cMenuItem*, cMenuItem*)); // sorts the items (probably sortItems)
     void nextFocus();
     void prevFocus();
 
@@ -460,6 +485,17 @@ public:
     /* 0x5C */ cInput* Input;
     /* 0x60 */ int BoxTexture;
     /* 0x64 */ int MenuYOffset;
+};
+
+// A menu showing one line of text, a gap and a "back" item (the real name isn't known). Size 0x17C.
+class cUnknownMessageMenu : public cMenu {
+public:
+    cUnknownMessageMenu();
+    cUnknownMessageMenu(const char* title, const char* back);
+
+    /* 0x130 */ cNullMenuItem Title;
+    /* 0x14C */ cSpaceMenuItem Space;
+    /* 0x164 */ cPopMenuItem Back;
 };
 
 class cExpandMenuItem;
