@@ -18,6 +18,13 @@ extern char D_00480F30[]; // allocation tag
 extern char D_00537190[]; // 0x40 bytes
 extern int D_004A33E0; // cleared when a request starts
 extern char D_00442A60[];
+extern char D_00442A18[];
+// What the constructor passes to func_003F7EE0; no source name.
+struct tUnknownLoginConfig {
+    /* 0x0 */ const char* Unknown0;
+    /* 0x4 */ int Unknown4;
+};
+extern tUnknownLoginConfig D_004A5B48;
 extern char D_00536760[]; // the request's work buffer; also the first of two 0x11-byte strings
 extern char D_00536771[];
 
@@ -32,6 +39,7 @@ struct tUnknownLoginState {
     void func_00266298(char* data, int size);
     void func_002662C0(char* data, int size);
     void func_002662E8(int slot, int mode);
+    void func_00265D98(); // starts the first request
     void func_00265DF0();
     void func_00265E00();
     void func_00265E10();

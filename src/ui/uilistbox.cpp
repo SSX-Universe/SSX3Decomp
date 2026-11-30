@@ -106,7 +106,18 @@ unsigned char cUIListBox::addEntryByAsciiString(const char* ascii, void* data)
 }
 #endif
 
-INCLUDE_ASM("ui/uilistbox", func_0039A4B0);
+INCLUDE_ASM("ui/uilistbox", addEntryByUnicodeString__10cUIListBoxPCUsPv);
+#ifdef SKIP_ASM
+unsigned char cUIListBox::addEntryByUnicodeString(const unsigned short* string, void* data)
+{
+    unsigned short* copy = new ("UILISTBOXSTR", 0x100, 0) unsigned short[USTR_length(string) + 1];
+    USTR_copy(copy, string);
+    mpEntries[mNumEntries].mpAsciiString = 0;
+    mpEntries[mNumEntries].mpString = copy;
+    mpEntries[mNumEntries].mpData = data;
+    return mNumEntries++;
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", addEntryByStringID__10cUIListBoxUiPv);
 #ifdef SKIP_ASM
@@ -145,7 +156,16 @@ void cUIListBox::deleteAllEntries()
 }
 #endif
 
-INCLUDE_ASM("ui/uilistbox", func_0039A708__10cUIListBox);
+INCLUDE_ASM("ui/uilistbox", getCurrentAsciiText__C10cUIListBox);
+#ifdef SKIP_ASM
+const char* cUIListBox::getCurrentAsciiText() const
+{
+    if (mCurrentEntry < mNumEntries) {
+        return mpEntries[mCurrentEntry].mpAsciiString;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", getCurrentEntryData__C10cUIListBox);
 #ifdef SKIP_ASM
@@ -182,7 +202,15 @@ void cUIListBox::setCurrentEntryByIndex(unsigned char index)
 }
 #endif
 
-INCLUDE_ASM("ui/uilistbox", func_0039A7C8);
+INCLUDE_ASM("ui/uilistbox", setEntryDataByIndex__10cUIListBoxUcPv);
+#ifdef SKIP_ASM
+void cUIListBox::setEntryDataByIndex(unsigned char index, void* data)
+{
+    if (index < mNumEntries) {
+        mpEntries[index].mpData = data;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", setEntryByAsciiString__10cUIListBoxUcPCcPv);
 #ifdef SKIP_ASM
