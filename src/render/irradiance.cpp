@@ -43,9 +43,16 @@ void cIrradiance::func_00389290(const float* values)
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389308);
+INCLUDE_ASM("render/irradiance", func_00389308__11cIrradianceffffRC8t3Vector);
 
-INCLUDE_ASM("render/irradiance", func_00389520);
+INCLUDE_ASM("render/irradiance", func_00389520__11cIrradianceRC8t4VectorRC8t3Vector);
+#ifdef SKIP_ASM
+// Adds a full-strength light of colour from dir (cRider::SetRiderLights calls it once per light).
+void cIrradiance::func_00389520(const t4Vector& dir, const t3Vector& colour)
+{
+    func_00389308(1.0f, dir.x, dir.y, dir.z, colour);
+}
+#endif
 
 INCLUDE_ASM("render/irradiance", func_00389558__11cIrradianceRC8t3Vector);
 #ifdef SKIP_ASM

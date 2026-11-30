@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,540 | 43.29% |
+| Matching | 6,541 | 43.30% |
 | Partial | 104 | 0.69% |
-| Not started | 8,463 | 56.02% |
+| Not started | 8,462 | 56.01% |
 | **Total** | **15,107** | |
 
-Code matched: 787,912 of 3,330,556 bytes (23.66%).
+Code matched: 787,968 of 3,330,556 bytes (23.66%).
 
 ## Per-file summary
 
@@ -118,6 +118,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintscore` | 17 | 0 | 6 | 23 |
 | `luno/lunotable` | 17 | 0 | 10 | 27 |
 | `render/font` | 16 | 1 | 4 | 21 |
+| `render/irradiance` | 16 | 1 | 5 | 22 |
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ui/uistatestack` | 15 | 2 | 5 | 22 |
 | `animation/gameanimmap` | 16 | 0 | 6 | 22 |
@@ -125,7 +126,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racecontroller` | 16 | 0 | 3 | 19 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
-| `render/irradiance` | 15 | 1 | 6 | 22 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `world/world` | 16 | 0 | 3 | 19 |
 | `camera/camera` | 15 | 0 | 8 | 23 |
@@ -28820,7 +28820,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/irradiance`
 
-15 matching, 1 partial, 6 not started (22 total)
+16 matching, 1 partial, 5 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28837,6 +28837,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIrradiance::func_003896C0(t4Vector const &, float)` | Matching | 96.43% | 112 |
 | `cIrradiance::func_00389660(t4Vector const &)` | Matching | 95.83% | 96 |
 | `cIrradiance::func_00389620(cIrradiance const &, float)` | Matching | 93.75% | 64 |
+| `cIrradiance::func_00389520(t4Vector const &, t3Vector const &)` | Matching | 92.86% | 56 |
 | `cIrradiance::func_00389558(t3Vector const &)` | Matching | 92.86% | 56 |
 | `cIrradiance::Clear` | Matching | 91.67% | 48 |
 | `cIrradianceDataBase::Get(int)` | Matching | 90.00% | 40 |
