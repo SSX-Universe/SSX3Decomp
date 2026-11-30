@@ -3,9 +3,13 @@
 
 #include "common.h"
 #include "fe/festate.h"
+#include "argb.h"
 
 class cUIText;
 class cBEProfileLib;
+class cTextureElement;
+class cUIIcon;
+class cUnknownBoltDB;
 
 // A piece of equipment in the list (no source name; only what decompiled code uses is declared).
 struct tUnknownEquipItem {
@@ -17,6 +21,9 @@ struct tUnknownEquipItem {
     /* 0x0E */ short mCost; // in tens
     /* 0x10 */ char Unknown10[0x4];
     /* 0x14 */ const char* mName;
+    /* 0x18 */ char Unknown18[0x18];
+    /* 0x30 */ const char* mpPreviewName;
+    /* 0x34 */ int mFlags; // 0x20: a folder of items
 };
 
 // The BE interface number 9 (kInt_Unknown9; its real name isn't known).
@@ -24,12 +31,15 @@ class tUnknownBEInterface9 {
 public:
     cBEProfileLib* func_0014AD28(int profile, int character); // the career record
     int func_0014B560(int profile, int category, int item, int unknown); // an item's price
+    void func_0014AEA8(int profile, int category);
+    bool func_0014AFB0(int profile, int category, int item, int unknown);
 };
 
 // The character equipment screen (the July 17 prototype's class name, vtable _vt$17cFEStateCharEquip; the
 // retail vtable at 0x46A548 follows cUIState's slot order). Only what decompiled code uses is declared.
 class cFEStateCharEquip : public cFEState {
 public:
+    virtual ~cFEStateCharEquip();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
     virtual void onGainFocus(cUIState* previous);
@@ -39,7 +49,13 @@ public:
 
     static int func_00198DA0(const void* first, const void* second); // qsort order of two items
     void func_0019A1E0(); // shows the item once its file has loaded
+    int func_0019A098(const char* name); // the texture of the named shape in the icon file, or -1
     void func_0019A238();
+    void func_0019A4E8(bool delay); // requests the selected item's preview
+    // Whether a folder holds a listed item (for the two lists).
+    int func_0019AFD0(cUnknownBoltDB* db, cBEProfileLib* profile, int folder);
+    int func_0019B098(cUnknownBoltDB* db, cBEProfileLib* profile, int folder);
+    bool func_0019BEE8(); // equips the selected item
     void func_0019A308();
     void func_0019A3D0(); // switches between buying and equipping
     void func_0019A498(); // releases the preview file
@@ -66,23 +82,29 @@ public:
     void updateHeading(int unknown);
 
     /* 0x048 */ cUIText* mpTitleText;
-    /* 0x04C */ char Unknown04C[0x4];
+    /* 0x04C */ cUIText* mpHelpText;
     /* 0x050 */ cUIText* mpBuyText;
-    /* 0x054 */ char Unknown054[0x8];
+    /* 0x054 */ char Unknown054[0x4];
+    /* 0x058 */ cUIText* mpHeadingText;
     /* 0x05C */ cUIMenu* mpMenu;
     /* 0x060 */ cUIThing* Unknown060;
     /* 0x064 */ cUIText* mpPriceText;
-    /* 0x068 */ char Unknown068[0x4];
+    /* 0x068 */ cUIText* mpItemCostText;
     /* 0x06C */ cUIThing* Unknown06C;
     /* 0x070 */ cUIThing* mpScrollThumb;
-    /* 0x074 */ char Unknown074[0xC];
+    /* 0x074 */ cUIThing* mpOutfitBar;
+    /* 0x078 */ char Unknown078[0x4];
+    /* 0x07C */ cUIThing* Unknown07C;
     /* 0x080 */ cUIThing* Unknown080;
-    /* 0x084 */ char Unknown084[0x38];
+    /* 0x084 */ cUIIcon* mpIcon;
+    /* 0x088 */ cUIIcon* mpPreviewIcon;
+    /* 0x08C */ cUIText* mpRowText[6];
+    /* 0x0A4 */ cUIIcon* mpRowIcon[6];
     /* 0x0BC */ int mCategory;
     /* 0x0C0 */ int mPrice;
     /* 0x0C4 */ int mScrollValue;
     /* 0x0C8 */ int mMode; // 1 while equipping
-    /* 0x0CC */ char Unknown0CC[0x4];
+    /* 0x0CC */ int Unknown0CC; // -1, or the value an item's byte 2 must have
     /* 0x0D0 */ char Unknown0D0[0x50];
     /* 0x120 */ int Unknown120;
     /* 0x124 */ tUnknownEquipItem* mItems[525];
@@ -91,17 +113,31 @@ public:
     /* 0x960 */ char Unknown960[0x100];
     /* 0xA60 */ int mLoaded;
     /* 0xA64 */ int mFileSlot;
-    /* 0xA68 */ int UnknownA68;
+    /* 0xA68 */ int mIconTexture;
     /* 0xA6C */ int mPreviewSlot;
-    /* 0xA70 */ char UnknownA70[0x34];
+    /* 0xA70 */ int mPreviewTexture;
+    /* 0xA74 */ int mOldPreviewTexture;
+    /* 0xA78 */ int mRowWidth[6];
+    /* 0xA90 */ const cTextureElement* mpAffordElement;
+    /* 0xA94 */ const cTextureElement* mpTooDearElement;
+    /* 0xA98 */ char UnknownA98[0x8];
+    /* 0xAA0 */ const cTextureElement* mpFolderElement;
     /* 0xAA4 */ int UnknownAA4;
     /* 0xAA8 */ float UnknownAA8;
     /* 0xAAC */ int UnknownAAC;
+    /* 0xAB0 */ char UnknownAB0[0x30];
+    /* 0xAE0 */ int UnknownAE0;
+    /* 0xAE4 */ int UnknownAE4;
 };
 
 // The size of Unknown0D0's fill value, and the scroll bar's maximum (small data).
 extern int D_004A11D0;
 extern int D_004A18D8;
+// The outfit bar's colours: over the limit, and within it.
+extern tARGB D_004C66E8;
+extern tARGB D_004C66F8;
+// The colour of the "empty" row.
+extern tARGB D_004C6708;
 
 // The text for a money amount, e.g. "$1,000".
 const char* getDollarString(int amount);

@@ -20,7 +20,8 @@ struct tUnknownCharBolt {
     /* 0x0C */ short Unknown0C;
     /* 0x0E */ char Unknown0E[2];
     /* 0x10 */ signed char Unknown10;
-    /* 0x11 */ char Unknown11[0x7];
+    /* 0x11 */ char Unknown11[0x3];
+    /* 0x14 */ const char* mName; // a string ID or a name
     /* 0x18 */ int Unknown18;
     /* 0x1C */ char Unknown1C[0xC];
     /* 0x28 */ int Unknown28;
@@ -64,6 +65,15 @@ public:
     int func_0014D7E8(int charID, int key, tUnknownCharBolt** list, int depth, int all);
     tUnknownBoltRecord08* func_0014DB40(int charID, int group, int set, int* count);
     int func_0014D448(int charID, int boltID); // the bolt's index, or -1
+    // The bolt, or 0 (no source name).
+    tUnknownCharBolt* getBolt(int charID, int boltID)
+    {
+        int index = func_0014D448(charID, boltID);
+        tUnknownCharBolt* bolt = 0;
+        if (index >= 0)
+            bolt = &mpCharBolts[index];
+        return bolt;
+    }
     int func_0014D4C8(int charID, int parentBoltID);
     bool func_0014D908(tUnknownCharBolt* bolt, int parentBoltID);
     int func_0014D988(int charID);
