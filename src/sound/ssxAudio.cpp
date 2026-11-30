@@ -13,9 +13,33 @@
 #include "sound/icepick/worldtriggermanager.h"
 #include "be/beintstat.h"
 #include "sound/musicsys.h"
+#include "sound/speechsys.h"
 #include "wscript/wscriptman.h"
 #include "ai/rider.h"
 #include "visualfx/renderstateman.h"
+#include "worldpainter/worldpainterquery.h"
+
+// The tuning scales the volume controls and the character channels are multiplied by (all 1.0; unnamed).
+extern float D_004A3504;
+extern float D_004A3508;
+extern float D_004A350C;
+extern float D_004A3510;
+extern float D_004A3514;
+extern float D_004A3518;
+extern float D_004A351C;
+extern float D_004A3520;
+extern float D_004A3524;
+extern float D_004A3528;
+extern float D_004A352C;
+extern float D_004A3530;
+extern float D_004A3534;
+extern float D_004A3538;
+extern float D_004A353C;
+extern float D_004A3540;
+extern float D_004A3544;
+extern float D_004A3548;
+extern float D_004A354C;
+extern float D_004A3550;
 
 INCLUDE_ASM("sound/ssxAudio", StreamToDuckVolumeControl__Fi);
 #ifdef SKIP_ASM
@@ -29,6 +53,10 @@ int StreamToDuckVolumeControl(int stream)
     return volumeControl;
 }
 #endif
+
+// A cSSXAudio method as a monitor callback.
+#define MUSIC_CALLBACK(method) \
+    reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::method)
 
 INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_Init__Fi);
 
@@ -116,6 +144,34 @@ INCLUDE_ASM("sound/ssxAudio", cSSXAudio_FrontEndLoad);
 INCLUDE_ASM("sound/ssxAudio", InGameInit__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxAudio", InGameDeInit__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::InGameDeInit()
+{
+    ResumeAudio();
+    SetAudioUpdateState(static_cast<eUpdateState>(0));
+    GetMusicSys()->func_002B3AC0();
+    func_0029D678(0.0f);
+    func_002A4550();
+    StopAllRiderSounds();
+    delete Unknown625C[0];
+    Unknown625C[0] = 0;
+    delete Unknown625C[1];
+    Unknown625C[1] = 0;
+    delete mpAmbienceQuery[0];
+    mpAmbienceQuery[0] = 0;
+    delete mpAmbienceQuery[1];
+    mpAmbienceQuery[1] = 0;
+    delete mpMixQuery[0];
+    mpMixQuery[0] = 0;
+    delete mpMixQuery[1];
+    mpMixQuery[1] = 0;
+    func_002980B0();
+    MixVolume(0);
+    (*Unknown118)->func_002ADDA0();
+    (*Unknown118)->UnknownSlot2();
+    func_002B11B0(Unknown5560, 0);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", InGamePurge__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -220,7 +276,38 @@ void cSSXAudio::ResetAudioVariables()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_002872A8);
+INCLUDE_ASM("sound/ssxAudio", func_002872A8__9cSSXAudio);
+#ifdef SKIP_ASM
+// Called as an event starts: queues the free ride music and speech.
+void cSSXAudio::func_002872A8()
+{
+    Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    int mode = race->getGameMode();
+    if (mode == kGAMEMODE_FREERIDE || mode == kGAMEMODE_TIMECHALLENGE) {
+        cMusicSys* music = GetMusicSys();
+        if (Unknown0530) {
+            music->unknownSlot4(0);
+        } else {
+            func_0028D488();
+            func_0028CF98(0, 0, -1, 0);
+        }
+        if (!func_00295028(0, 0)) {
+            int event = race->getGameEvent();
+            if (event == kGAMEEVENT_TIMETRIAL || event == kGAMEEVENT_RIVALTIME) {
+                if (race->getGamePath() != kGAMEPATH_MULTIPLAYER) {
+                    Unknown5788 = 1;
+                } else {
+                    func_002A26F0(0, 0);
+                    GetSpeechSys()->func_002B1758(0);
+                }
+            }
+            Unknown5774 = 1;
+            Unknown5778 = music->func_002B4908();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", Volume2Float__9cSSXAudioi);
 #ifdef SKIP_ASM
@@ -327,7 +414,92 @@ int cSSXAudio::func_002876D0()
 }
 #endif
 
+inline void cSSXAudio::ApplyDuck(int control, float level)
+{
+    tVolumeControlInfo& info = mVolumeControl[control];
+    mDuckLevel[control] = level;
+    info.mDuckedVolume = info.mCurVolume * level;
+    info.mAppliedVolume = info.mDuckedVolume * mMixLevel[control];
+}
+
 INCLUDE_ASM("sound/ssxAudio", SetCurrVolume__9cSSXAudio14eVolumeControlf);
+#ifdef SKIP_ASM
+// Sets a control's volume (0 to 1) and reapplies it.
+void cSSXAudio::SetCurrVolume(eVolumeControl control, float volume)
+{
+    volume = (volume <? 1.0f) >? 0.0f; // g++ min/max operators; fMin/fMax do not match here
+    tVolumeControlInfo& info = mVolumeControl[control];
+    switch (control) {
+    case keVolumeControl_Master:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume;
+        break;
+    case keVolumeControl_Music:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume * D_004A3508;
+        GetMusicSys()->func_002B4388();
+        break;
+    case keVolumeControl_DJ:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume * D_004A3510;
+        break;
+    case keVolumeControl_PA:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume * D_004A3514;
+        break;
+    case keVolumeControl_Character:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume * D_004A350C;
+        break;
+    case keVolumeControl_SFX:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume * D_004A3504;
+        break;
+    case keVolumeControl_Board:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume * D_004A3518;
+        break;
+    case keVolumeControl_Collision:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume * D_004A351C;
+        break;
+    case keVolumeControl_Ambient:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume * D_004A3520;
+        break;
+    case keVolumeControl_ArcadeSFX:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume * D_004A3524;
+        break;
+    case keVolumeControl_ArcadeSpeech:
+        info.mSetVolume = volume;
+        info.mCurVolume = volume * D_004A3528;
+        break;
+    }
+    info.mDuckedVolume = info.mCurVolume * mDuckLevel[control];
+    info.mAppliedVolume = info.mDuckedVolume * mMixLevel[control];
+    switch (control) {
+    case keVolumeControl_Master:
+        func_003B8160(static_cast<char>(info.mAppliedVolume * 127.0f));
+        break;
+    case keVolumeControl_Music:
+        GetMusicSys()->func_002B4388();
+        break;
+    case keVolumeControl_Character:
+        mCharacterAppliedVolume[0] = info.mAppliedVolume * D_004A352C;
+        mCharacterAppliedVolume[1] = info.mAppliedVolume * D_004A3530;
+        mCharacterAppliedVolume[2] = info.mAppliedVolume * D_004A3534;
+        mCharacterAppliedVolume[3] = info.mAppliedVolume * D_004A3538;
+        mCharacterAppliedVolume[4] = info.mAppliedVolume * D_004A353C;
+        mCharacterAppliedVolume[5] = info.mAppliedVolume * D_004A3540;
+        mCharacterAppliedVolume[6] = info.mAppliedVolume * D_004A3544;
+        mCharacterAppliedVolume[7] = info.mAppliedVolume * D_004A3548;
+        mCharacterAppliedVolume[8] = info.mAppliedVolume * D_004A354C;
+        mCharacterAppliedVolume[9] = info.mAppliedVolume * D_004A3550;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", GetCurrSetVolume__9cSSXAudio14eVolumeControl);
 #ifdef SKIP_ASM
@@ -385,8 +557,129 @@ void cSSXAudio::DecCurrVolume(eVolumeControl control)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", DuckVolume__9cSSXAudioUiff);
+#ifdef SKIP_ASM
+// Ducks the controls named by duck's bits to level, at once or over time seconds.
+void cSSXAudio::DuckVolume(unsigned int duck, float level, float time)
+{
+    if (time == 0.0f) {
+        if (duck & 0x1) {
+            ApplyDuck(keVolumeControl_Music, level);
+        }
+        if (duck & 0x2) {
+            ApplyDuck(keVolumeControl_SFX, level);
+        }
+        if (duck & 0x4) {
+            tVolumeControlInfo& info = mVolumeControl[keVolumeControl_Character];
+            mDuckLevel[keVolumeControl_Character] = level;
+            info.mDuckedVolume = info.mCurVolume * level;
+            info.mAppliedVolume = info.mDuckedVolume * mMixLevel[keVolumeControl_Character];
+            mCharacterAppliedVolume[0] = info.mAppliedVolume * D_004A352C;
+            mCharacterAppliedVolume[1] = info.mAppliedVolume * D_004A3530;
+            mCharacterAppliedVolume[2] = info.mAppliedVolume * D_004A3534;
+            mCharacterAppliedVolume[3] = info.mAppliedVolume * D_004A3538;
+            mCharacterAppliedVolume[4] = info.mAppliedVolume * D_004A353C;
+            mCharacterAppliedVolume[5] = info.mAppliedVolume * D_004A3540;
+            mCharacterAppliedVolume[6] = info.mAppliedVolume * D_004A3544;
+            mCharacterAppliedVolume[7] = info.mAppliedVolume * D_004A3548;
+            mCharacterAppliedVolume[8] = info.mAppliedVolume * D_004A354C;
+            mCharacterAppliedVolume[9] = info.mAppliedVolume * D_004A3550;
+        }
+        if (duck & 0x8) {
+            ApplyDuck(keVolumeControl_DJ, level);
+        }
+        if (duck & 0x80) {
+            ApplyDuck(keVolumeControl_PA, level);
+        }
+        if (duck & 0x20) {
+            ApplyDuck(keVolumeControl_Board, level);
+        }
+        if (duck & 0x40) {
+            ApplyDuck(keVolumeControl_Collision, level);
+        }
+        if (duck & 0x10) {
+            ApplyDuck(keVolumeControl_Ambient, level);
+        }
+        if (duck & 0x100) {
+            ApplyDuck(keVolumeControl_ArcadeSFX, level);
+        }
+        if (duck & 0x200) {
+            ApplyDuck(keVolumeControl_ArcadeSpeech, level);
+        }
+    } else {
+        mCurDuck = duck;
+        mDuckFinalValue = level;
+        mDuckStep = (level - mDuckCurValue) / time * (1.0f / 60.0f);
+        if (mDuckStep != 0.0f) {
+            mDucking = true;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", UpdateDuck__9cSSXAudio);
+#ifdef SKIP_ASM
+// Steps the duck level towards its target and applies it to the ducked controls.
+void cSSXAudio::UpdateDuck()
+{
+    if (mDucking) {
+        mDuckCurValue += mDuckStep;
+        if (mDuckStep < 0.0f) {
+            if (mDuckCurValue < mDuckFinalValue) {
+                mDuckCurValue = mDuckFinalValue;
+                mDucking = false;
+            }
+        } else {
+            if (mDuckFinalValue < mDuckCurValue) {
+                mDuckCurValue = mDuckFinalValue;
+                mDucking = false;
+            }
+        }
+        if (mCurDuck & 0x1) {
+            ApplyDuck(keVolumeControl_Music, mDuckCurValue);
+        }
+        if (mCurDuck & 0x2) {
+            ApplyDuck(keVolumeControl_SFX, mDuckCurValue);
+        }
+        if (mCurDuck & 0x4) {
+            tVolumeControlInfo& info = mVolumeControl[keVolumeControl_Character];
+            mDuckLevel[keVolumeControl_Character] = mDuckCurValue;
+            info.mDuckedVolume = info.mCurVolume * mDuckCurValue;
+            info.mAppliedVolume = info.mDuckedVolume * mMixLevel[keVolumeControl_Character];
+            mCharacterAppliedVolume[0] = info.mAppliedVolume * D_004A352C;
+            mCharacterAppliedVolume[1] = info.mAppliedVolume * D_004A3530;
+            mCharacterAppliedVolume[2] = info.mAppliedVolume * D_004A3534;
+            mCharacterAppliedVolume[3] = info.mAppliedVolume * D_004A3538;
+            mCharacterAppliedVolume[4] = info.mAppliedVolume * D_004A353C;
+            mCharacterAppliedVolume[5] = info.mAppliedVolume * D_004A3540;
+            mCharacterAppliedVolume[6] = info.mAppliedVolume * D_004A3544;
+            mCharacterAppliedVolume[7] = info.mAppliedVolume * D_004A3548;
+            mCharacterAppliedVolume[8] = info.mAppliedVolume * D_004A354C;
+            mCharacterAppliedVolume[9] = info.mAppliedVolume * D_004A3550;
+        }
+        if (mCurDuck & 0x8) {
+            ApplyDuck(keVolumeControl_DJ, mDuckCurValue);
+        }
+        if (mCurDuck & 0x80) {
+            ApplyDuck(keVolumeControl_PA, mDuckCurValue);
+        }
+        if (mCurDuck & 0x20) {
+            ApplyDuck(keVolumeControl_Board, mDuckCurValue);
+        }
+        if (mCurDuck & 0x40) {
+            ApplyDuck(keVolumeControl_Collision, mDuckCurValue);
+        }
+        if (mCurDuck & 0x10) {
+            ApplyDuck(keVolumeControl_Ambient, mDuckCurValue);
+        }
+        if (mCurDuck & 0x100) {
+            ApplyDuck(keVolumeControl_ArcadeSFX, mDuckCurValue);
+        }
+        if (mCurDuck & 0x200) {
+            ApplyDuck(keVolumeControl_ArcadeSpeech, mDuckCurValue);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", DuckToStream__9cSSXAudioiff);
 #ifdef SKIP_ASM
@@ -444,8 +737,64 @@ void cSSXAudio::ChangeMixFinalAndStepValues(int control, float value, float time
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", UpdateMix__9cSSXAudio);
+#ifdef SKIP_ASM
+// Moves the mix levels a step towards their targets, then reapplies them.
+void cSSXAudio::UpdateMix()
+{
+    if (mMixing) {
+        mMixing = false;
+        for (int i = 0; i < keVolumeControl_Num; i++) {
+            if (mMixStep[i] != 0.0f) {
+                mMixLevel[i] += mMixStep[i];
+                if (mMixStep[i] < 0.0f) {
+                    if (mMixLevel[i] <= mMixFinalValue[i]) {
+                        mMixLevel[i] = mMixFinalValue[i];
+                        mMixStep[i] = 0.0f;
+                    } else {
+                        mMixing = true;
+                    }
+                } else {
+                    if (mMixFinalValue[i] <= mMixLevel[i]) {
+                        mMixLevel[i] = mMixFinalValue[i];
+                        mMixStep[i] = 0.0f;
+                    } else {
+                        mMixing = true;
+                    }
+                }
+            }
+            mVolumeControl[i].mAppliedVolume = mVolumeControl[i].mDuckedVolume * mMixLevel[i];
+        }
+        mCharacterAppliedVolume[0] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A352C;
+        mCharacterAppliedVolume[1] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3530;
+        mCharacterAppliedVolume[2] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3534;
+        mCharacterAppliedVolume[3] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3538;
+        mCharacterAppliedVolume[4] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A353C;
+        mCharacterAppliedVolume[5] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3540;
+        mCharacterAppliedVolume[6] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3544;
+        mCharacterAppliedVolume[7] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3548;
+        mCharacterAppliedVolume[8] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A354C;
+        mCharacterAppliedVolume[9] = mVolumeControl[keVolumeControl_Character].mAppliedVolume * D_004A3550;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", GetClosestCamera__9cSSXAudioP8t4Vector);
+#ifdef SKIP_ASM
+// The view whose camera is nearer to position.
+int cSSXAudio::GetClosestCamera(t4Vector* position)
+{
+    if (GetNumViews() < 2) {
+        return 0;
+    }
+    t4Vector toFirst = GetCameraPos(0) - *position;
+    t4Vector toSecond = GetCameraPos(1) - *position;
+    int closest = 0;
+    if (!(toFirst * toFirst < toSecond * toSecond)) {
+        closest = 1;
+    }
+    return closest;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", GetClosestCamera__9cSSXAudioPC6cRider);
 #ifdef SKIP_ASM
@@ -560,9 +909,22 @@ void cSSXAudio::NextPreset()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00289400);
+INCLUDE_ASM("sound/ssxAudio", func_00289400__9cSSXAudio);
+#ifdef SKIP_ASM
+int cSSXAudio::func_00289400()
+{
+    return (*Unknown118)->MONITOR_Create(0xFA, MUSIC_CALLBACK(func_00289448), 0, 0, 0, 0, 0);
+}
+#endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00289448);
+INCLUDE_ASM("sound/ssxAudio", func_00289448__9cSSXAudio);
+#ifdef SKIP_ASM
+int cSSXAudio::func_00289448()
+{
+    gWorldTriggerManager->func_002B6950(1, 0);
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_00289470);
 
@@ -612,6 +974,23 @@ void cSSXAudio::CancelRMSData()
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", UpdateAudioWorldPainter__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+void cSSXAudio::UpdateAudioWorldPainter(cRider* rider)
+{
+    unsigned int view = rider->getViewIndex();
+    if (view < 2) {
+        t4Vector position = rider->getPosition();
+        if (func_0028D960()) {
+            float travel = -99999.0f;
+            func_0028D988(rider, Unknown625C[view]->queryPosition(position.x, position.y, travel));
+            ReactToWPMixEvent(rider, mpMixQuery[view]->queryPosition(position.x, position.y, travel));
+        }
+        if (NeedWPAmbience()) {
+            ReactToWPAmbienceEvent(rider, mpAmbienceQuery[view]->queryPosition(position.x, position.y, -99999.0f));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", NeedWPAmbience__9cSSXAudio);
 #ifdef SKIP_ASM

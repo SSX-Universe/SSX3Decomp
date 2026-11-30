@@ -107,6 +107,7 @@ void SNDautovol(int handle, int fadeTime, int volume);
 void SNDvol(int handle, int volume);
 void SNDpitchmult(int handle, int pitch);
 void func_003B89E0(int handle); // stops a bank sound
+void func_003B8160(char volume); // sets the master volume (0 to 127)
 
 // MIDI sequences
 int SNDseqstatus(int handle);

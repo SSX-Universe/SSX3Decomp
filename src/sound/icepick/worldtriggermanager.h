@@ -121,6 +121,7 @@ public:
     void StopAllTriggers();
     void TouchAllUsed();
     void ResetStates();
+    void func_002B6950(int unknown1, int unknown2); // unnamed
     bool AdvancedTriggerToString(int type, char* text);
     bool SyncToAnimationTrigger(int type);
     bool SwapTriggerToString(int type, char* text);

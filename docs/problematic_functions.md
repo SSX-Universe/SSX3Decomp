@@ -15,6 +15,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | Unit | Symbol | Best | Status | What differs |
 |---|---|---|---|---|
 | main/crowdman2d | `func_00229910__11cCrowdMan2diG11tResourceID` | 95.6% | equivalent | Same instructions; retail loads the 0.45 edge scale and forms the area address after the first vector subtract, ours before it. Tried: literals, named constants at several points, a reference to the area, an inline helper and named intermediate vectors |
+| sound/ssxAudio | `UpdateMix__9cSSXAudio` | 80.05% | equivalent | Same logic; retail reaches mMixFinalValue through the mMixLevel pointer (+0x5C) and strength-reduces one pointer fewer, so the loop registers differ. Tried a volume-control reference and the reversed comparison |
+| sound/ssxAudio | `GetClosestCamera__9cSSXAudioP8t4Vector` | 93.93% | equivalent | Retail zeroes the result straight into v0 and has no extra move or branch at the end. Tried early returns, ternaries, a negated return, if/else and several local orders |
 | camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
 | camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 92.67% | equivalent | Order of two stores and of the `this` argument move around the VU0 block |
 | camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 91.20% | equivalent | Float register choice, scheduling around the airborne branch and of the last store |
@@ -903,3 +905,4 @@ the pending vector.h constraint changes.
 The cFERider constructor. Same instructions; retail loads the -1 for the texture refs (`li a0,-1`) before taking
 the address of mTextureRefs[0], ours after. Tried: an indexed loop with and without a tTextureRef::clear()
 inline, a do-while, an end-pointer loop and a shared -1 local for the first two members.
+- `SetCurrVolume__9cSSXAudio14eVolumeControlf`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp.
