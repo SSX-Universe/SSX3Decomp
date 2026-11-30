@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ustr.h"
 #include "bx/memman.h"
 #include <stdio.h>
 #include <string.h>
@@ -25,6 +26,8 @@
 #include "main/ssxapp.h"
 #include "fe/felocale.h"
 #include "util/bxustr.h"
+#include "render/font.h"
+#include "util/menu.h"
 
 // What the lobby sends back for a new persona (no source name; also declared in festatenetaccount.cpp).
 struct tUnknownPersonaReply {
@@ -392,11 +395,120 @@ void cFEStateCreateStep1::func_001B97B0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B9820);
+INCLUDE_ASM("fe/festatenetcreate", func_001B9820__19cFEStateCreateStep1);
+#ifdef SKIP_ASM
+// Takes the keyboard popup's text for the field it was opened for.
+void cFEStateCreateStep1::func_001B9820()
+{
+    switch (Unknown69C->miMiscData) {
+    case 0xB: // password
+        if (Unknown6A4) {
+            func_001A98B8(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+            Unknown6A4->setAsciiString(Unknown05C);
+        }
+        mpAccount->Unknown04 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        break;
+    case 0xC: // password, again
+        if (Unknown6A4) {
+            func_001A98B8(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+            Unknown6A4->setAsciiString(Unknown05C);
+        }
+        mpAccount->Unknown08 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        break;
+    case 0xA: // account name
+        if (Unknown6A4) {
+            Unknown6A4->setAsciiString(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        }
+        mpAccount->Unknown00 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        break;
+    case 0xD: // e-mail
+        mpAccount->Unknown0C = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        if (mpAccount->Unknown0C.length()) {
+            func_001B9950(Unknown6A4, mpAccount->Unknown0C);
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B9950__19cFEStateCreateStep1P7cUITextPCc);
+#ifdef SKIP_ASM
+// The retail "%s %S" (unnamed; addressed without $gp).
+extern const char D_004A1BF8[];
+// Defined in _Unknown/usprintf.cpp.
+void usprintf(unsigned short* dest, const char* format, ...);
+
+// The retail "..." (unnamed; addressed without $gp, so it is not a literal here).
+extern const char D_004A1BD0[];
+
+// Shows the string in the text widget, cut short with "..." if it doesn't fit.
+void cFEStateCreateStep1::func_001B9950(cUIText* text, const char* string)
+{
+    bool truncated = false;
+    t3Vector scale;
+    text->getScale(scale);
+    t3Vector size;
+    text->getSize(size);
+    cFont* font = text->getFont();
+    font->setScale(scale.x, scale.y);
+    int index = strlen(string) - 1;
+    char buffer[80];
+    strcpy(buffer, string);
+    tRect rect;
+    tRect dotsRect;
+    const char* ellipsis = D_004A1BD0;
+    text->getFont()->textExtent(ellipsis, &dotsRect, false);
+    text->getFont()->textExtent(buffer, &rect, false);
+    while (size.x - dotsRect.W < rect.W) {
+        truncated = true;
+        buffer[index--] = 0;
+        text->getFont()->textExtent(buffer, &rect, false);
+    }
+    if (truncated) {
+        strcat(buffer, ellipsis);
+        text->setAsciiString(buffer);
+    } else {
+        text->setAsciiString(string);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B9B18__19cFEStateCreateStep1);
+#ifdef SKIP_ASM
+bool cFEStateCreateStep1::func_001B9B18()
+{
+    cPopupInfo info;
+    bool valid = true;
+    int length = strlen(mpAccount->Unknown0C);
+    if (length == 0) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailMissing"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        valid = false;
+    }
+    if (length < 7) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailLength"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        valid = false;
+    } else if (!func_001B9CD8(mpAccount->Unknown0C)) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailInvalid"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        valid = false;
+    }
+    return valid;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B9CD8__19cFEStateCreateStep1PCc);
 #ifdef SKIP_ASM
@@ -417,6 +529,54 @@ bool cFEStateCreateStep1::func_001B9CD8(const char* email)
 #endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B9D68__19cFEStateCreateStep1);
+#ifdef SKIP_ASM
+bool cFEStateCreateStep1::func_001B9D68()
+{
+    cPopupInfo info;
+    bool valid = true;
+    int length = strlen(mpAccount->Unknown00);
+    if (length == 0) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameMissing"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        valid = false;
+    } else if (length < 4 || length > 16) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameLength"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        valid = false;
+    } else if (mpAccount->Unknown00[0] >= '1' && mpAccount->Unknown00[0] <= '8') {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameInvalid"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        valid = false;
+    } else {
+        for (int i = 0; i < length; i++) {
+            char c = mpAccount->Unknown00[i];
+            if (c != ' ' && !func_001B9F68(c, '0', '9') && !func_001B9F68(c, 'a', 'z') && !func_001B9F68(c, 'A', 'Z')) {
+                cScreenPopup* popup = createPopup();
+                popup->info.setPopupType(1);
+                popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameInvalid"));
+                popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+                popup->info.miMiscData = 0x80D;
+                func_001A9BC0(popup);
+                valid = false;
+                break;
+            }
+        }
+    }
+    return valid;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B9F68__19cFEStateCreateStep1ScScSc);
 #ifdef SKIP_ASM
@@ -430,6 +590,40 @@ bool cFEStateCreateStep1::func_001B9F68(signed char value, signed char min, sign
 #endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B9FA0__19cFEStateCreateStep1);
+#ifdef SKIP_ASM
+bool cFEStateCreateStep1::func_001B9FA0()
+{
+    cPopupInfo info;
+    bool valid = true;
+    int length = strlen(mpAccount->Unknown04);
+    if (length == 0) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMissing"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        valid = false;
+    } else if (length < 4 || length > 16) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordLength"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        valid = false;
+    } else if (strcmp(mpAccount->Unknown04, mpAccount->Unknown08) != 0) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMatch"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        valid = false;
+    }
+    return valid;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BA110__19cFEStateCreateStep1);
 
@@ -560,7 +754,62 @@ void cFEStateCreateStep2::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BA618);
+INCLUDE_ASM("fe/festatenetcreate", onWidgetEvent__19cFEStateCreateStep2P8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateCreateStep2::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 9:
+        if (Unknown6D4) {
+            if (widget->getHashName() == GetHashValue32("LBMonth")) {
+                mpAccount->Unknown28 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
+                cUIListBox* days = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBDay")));
+                if (days) {
+                    func_001BB840(days, mpAccount->Unknown28, mpAccount->Unknown30, mpAccount->Unknown2C);
+                }
+            }
+            if (widget->getHashName() == GetHashValue32("LBYear")) {
+                mpAccount->Unknown30 = static_cast<cUIListBox*>(widget)->mCurrentEntry + 0x76C;
+                char text[16];
+                sprintf(text, "%d", mpAccount->Unknown30);
+                static_cast<cUIListBox*>(widget)->setEntryByAsciiString(0, text, 0);
+                mpAccount->Unknown10.release();
+                cUIListBox* days = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBDay")));
+                if (days) {
+                    func_001BB840(days, mpAccount->Unknown28, mpAccount->Unknown30, mpAccount->Unknown2C);
+                }
+            }
+            if (widget->getHashName() == GetHashValue32("LBDay")) {
+                mpAccount->Unknown2C = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
+            }
+            if (widget->getHashName() == GetHashValue32("LBGender")) {
+                mpAccount->Unknown34 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
+            }
+            if (widget->getHashName() == GetHashValue32("LBLegalYesNo")) {
+                mpAccount->Unknown40 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()) == 1;
+            }
+        }
+        break;
+    case 5:
+        if (widget->getHashName() == GetHashValue32("StaticSubmit") && func_001BBAA8()) {
+            func_001BA9F8(1);
+        }
+        break;
+    case 6:
+        func_001A8A40(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, reinterpret_cast<void*>(1)));
+        break;
+    case 8: {
+        cFEStateOnlineAgreement* agreement = new ("cFEStateOnlineAgreement", 0x100, 0) cFEStateOnlineAgreement(mpEngine);
+        agreement->miMiscData = 0x16;
+        func_001A8A40(agreement);
+        break;
+    }
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001DE868__19cFEStateCreateStep2P8cUIState);
 #ifdef SKIP_ASM
@@ -935,6 +1184,31 @@ void cFEStateCreateStep2::func_001BB520(cUIListBox* list, int gender)
 #endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BB5D0__19cFEStateCreateStep2P10cUIListBoxi);
+#ifdef SKIP_ASM
+// Retail never reads month; January is always selected first.
+void cFEStateCreateStep2::func_001BB5D0(cUIListBox* list, int month)
+{
+    list->setOrientation(0);
+    list->setWrap(true);
+    unsigned char index = 0;
+    list->addEntryByStringID(GetHashValue32("kT_CMNJanuary"), reinterpret_cast<void*>(1));
+    list->addEntryByStringID(GetHashValue32("kT_CMNFebruary"), reinterpret_cast<void*>(2));
+    list->addEntryByStringID(GetHashValue32("kT_CMNMarch"), reinterpret_cast<void*>(3));
+    list->addEntryByStringID(GetHashValue32("kT_CMNApril"), reinterpret_cast<void*>(4));
+    list->addEntryByStringID(GetHashValue32("kT_CMNMay"), reinterpret_cast<void*>(5));
+    list->addEntryByStringID(GetHashValue32("kT_CMNJune"), reinterpret_cast<void*>(6));
+    list->addEntryByStringID(GetHashValue32("kT_CMNJuly"), reinterpret_cast<void*>(7));
+    list->addEntryByStringID(GetHashValue32("kT_CMNAugust"), reinterpret_cast<void*>(8));
+    list->addEntryByStringID(GetHashValue32("kT_CMNSeptember"), reinterpret_cast<void*>(9));
+    list->addEntryByStringID(GetHashValue32("kT_CMNOctober"), reinterpret_cast<void*>(10));
+    list->addEntryByStringID(GetHashValue32("kT_CMNNovember"), reinterpret_cast<void*>(11));
+    list->addEntryByStringID(GetHashValue32("kT_CMNDecember"), reinterpret_cast<void*>(12));
+    list->getEntryByData(reinterpret_cast<void*>(1), &index);
+    list->setCurrentEntryByIndex(index);
+    list->setCurrentEntryByIndex(1);
+    list->setVisible(true);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BB798__19cFEStateCreateStep2P10cUIListBoxi);
 #ifdef SKIP_ASM
@@ -953,6 +1227,28 @@ void cFEStateCreateStep2::func_001BB798(cUIListBox* list, int year)
 #endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BB840__19cFEStateCreateStep2P10cUIListBoxiii);
+#ifdef SKIP_ASM
+void cFEStateCreateStep2::func_001BB840(cUIListBox* list, int month, int year, int day)
+{
+    int days = func_001BB9B0(month, year);
+    list->deleteAllEntries();
+    list->setOrientation(0);
+    list->setWrap(true);
+    char text[16];
+    for (int i = 1; i < days + 1; i++) {
+        sprintf(text, "%d", i);
+        list->addEntryByAsciiString(text, reinterpret_cast<void*>(i));
+    }
+    if (days < day) {
+        day = days;
+        mpAccount->Unknown2C = days;
+    }
+    unsigned char index = 0;
+    list->getEntryByData(reinterpret_cast<void*>(day), &index);
+    list->setCurrentEntryByIndex(index);
+    list->setVisible(true);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BB968__19cFEStateCreateStep2i);
 #ifdef SKIP_ASM
@@ -1125,7 +1421,58 @@ void cFEStateCreateDuplicate::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BBF18);
+INCLUDE_ASM("fe/festatenetcreate", onWidgetEvent__23cFEStateCreateDuplicateP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 5:
+        if (widget->getMiscData() == 4) {
+            // The keyboard setup is written in both branches: retail merges the two calls.
+            if (mpAccount) {
+                func_001A9150(0, GetHashValue32("kT_TITLEDuplicateAccount"), "", false, -1, 0x10);
+                static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
+                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+            } else {
+                func_001A9150(0, GetHashValue32("kT_TITLEDuplicateUser"), "", false, -1, 0xC);
+                static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
+                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+            }
+        } else if (mpAccount) {
+            Unknown6D8->Unknown00 = Unknown6D8->Unknown14[widget->getMiscData()];
+            func_001BC290();
+        } else {
+            func_001BC300(Unknown6D8->Unknown14[widget->getMiscData()]);
+        }
+        break;
+    case 6:
+        if (mpAccount) {
+            BuddyMan::func_unknownInstance()->func_00261408();
+            D_004A3028->func_0025B800();
+            cUnknownFEStateNet4687D0* popup =
+                new ("cFEStateNetAccountMem", 0, 0) cUnknownFEStateNet4687D0(mpEngine, this, 0, 0, 0);
+            popup->miMiscData = 0x832;
+            mpScreen->getEngine()->getStateStack()->pushPopup(popup);
+        } else {
+            func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+        }
+        break;
+    case 0xD:
+        if (mpAccount) {
+            Unknown6D8->Unknown00 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            func_001BC290();
+        } else {
+            func_001BC300(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        }
+        break;
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001DE868__23cFEStateCreateDuplicateP8cUIState);
 #ifdef SKIP_ASM
@@ -1580,7 +1927,70 @@ INCLUDE_RODATA("fe/festatenetcreate", D_00464F50);
 
 INCLUDE_RODATA("fe/festatenetcreate", D_00464F60);
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BD1B8);
+INCLUDE_ASM("fe/festatenetcreate", onWidgetEvent__17cFEStateLobbyMenuP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 9:
+        for (int i = 0; i < 4; i++) {
+            if (widget == Unknown708[i]) {
+                Unknown750[i] = static_cast<cUIListBox*>(widget)->mCurrentEntry;
+                Unknown778 = 0;
+                Unknown774 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
+                bool locked = D_004A3028->func_0025F180(Unknown774);
+                Unknown740[i]->setVisible(locked);
+                D_004A3028->func_0025D770(Unknown774);
+                break;
+            }
+        }
+        break;
+    case 5: {
+        cUIListBox* list = 0;
+        if (widget == Unknown700) {
+            cFEStateNetCreateRoomPopup* popup =
+                new ("cFEStateNetCreateRoomPopup", 0, 0) cFEStateNetCreateRoomPopup(mpEngine, this);
+            popup->miMiscData = 0x823;
+            mpScreen->getEngine()->getStateStack()->pushPopup(popup);
+        }
+        for (int i = 0; i < 4; i++) {
+            if (widget == Unknown718[i]) {
+                list = Unknown708[i];
+                break;
+            }
+        }
+        if (list && reinterpret_cast<int>(list->getCurrentEntryData()) != -1) {
+            func_001BD460(reinterpret_cast<const char*>(list->getCurrentEntryData()), 0);
+        }
+        break;
+    }
+    case 6:
+        func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
+        break;
+    case 7: {
+        Unknown760 = 1;
+        int item = Unknown6D4->getSelected()->getMiscData();
+        Unknown764 = item;
+        if (item < 4) {
+            Unknown768 = Unknown708[item]->mCurrentEntry;
+        }
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+    case 8:
+        if (mHasPopup == 0) {
+            func_001A9B58();
+        }
+        break;
+    case 0xD:
+        func_001BD428();
+        break;
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BD428__17cFEStateLobbyMenu);
 #ifdef SKIP_ASM
@@ -1927,6 +2337,35 @@ void cFEStateLobbyMenu::func_001BE038()
 INCLUDE_ASM("fe/festatenetcreate", func_001BE0A8__17cFEStateLobbyMenu);
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BE3A8__17cFEStateLobbyMenuP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateLobbyMenu::func_001BE3A8(cUIThing* pair)
+{
+    int room = -1;
+    for (int i = 0; i < 4; i++) {
+        if (pair == Unknown718[i]) {
+            if (Unknown708[i]->mNumEntries) {
+                room = reinterpret_cast<int>(Unknown708[i]->getCurrentEntryData());
+                bool locked = D_004A3028->func_0025F180(room);
+                Unknown740[i]->setVisible(locked);
+            }
+        } else {
+            Unknown740[i]->setVisible(false);
+        }
+    }
+    if (room != -1) {
+        Unknown774 = room;
+        Unknown778 = 0;
+        func_001BE510(room);
+        D_004A3028->func_0025D770(room);
+    } else {
+        unsigned short text[40];
+        sprintf(text, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_231PlayersInRoom")), 0);
+        Unknown704->setUnicodeString(text);
+        func_001BE510(-1);
+        D_004A3028->func_0025D770(-1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BE510__17cFEStateLobbyMenui);
 #ifdef SKIP_ASM
@@ -1938,6 +2377,38 @@ void cFEStateLobbyMenu::func_001BE510(int room)
 #endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BE540__17cFEStateLobbyMenui);
+#ifdef SKIP_ASM
+void cFEStateLobbyMenu::func_001BE540(int room)
+{
+    if (room != -1) {
+        LobbyMan* lobby = D_004A3028;
+        Unknown77C = lobby->func_0025F1B0();
+        unsigned short text[40];
+        sprintf(text, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_231PlayersInRoom")), Unknown77C);
+        Unknown704->setUnicodeString(text);
+        unsigned char count = Unknown77C;
+        Unknown6D0->mScrollItemNum = count;
+        for (int i = 0; i < 10; i++) {
+            int index = Unknown778 + i;
+            if (index < Unknown77C) {
+                Unknown6D8[i]->setAsciiString(lobby->func_0025F1E0(index, 0));
+                Unknown6D8[i]->setMiscData(index);
+                Unknown6D8[i]->setVisible(true);
+                Unknown6D8[i]->setStatic(false);
+            } else {
+                Unknown6D8[i]->setVisible(false);
+                Unknown6D8[i]->setStatic(true);
+            }
+        }
+    } else {
+        Unknown77C = 0;
+        for (int i = 0; i < 10; i++) {
+            Unknown6D8[i]->setVisible(false);
+            Unknown6D8[i]->setStatic(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BE720__17cFEStateLobbyMenu);
 #ifdef SKIP_ASM
@@ -2023,7 +2494,67 @@ int cFEStateNetCreateRoomPopup::onWidgetPair(cUIPair* pair, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BEA38);
+INCLUDE_ASM("fe/festatenetcreate", onWidgetEvent__26cFEStateNetCreateRoomPopupP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 5:
+        switch (widget->getMiscData()) {
+        case 1:
+            func_001A9150(static_cast<cUIText*>(Unknown6D0), GetHashValue32("kT_POPUP231NewRoom"), Unknown6DC, false, 1, 8);
+            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+            break;
+        case 2:
+            func_001A9150(static_cast<cUIText*>(Unknown6D4), GetHashValue32("kT_POPUP231AddPassword"), Unknown6E4, false, 2, 8);
+            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+            break;
+        case 3:
+            if (func_001BEC78()) {
+                mpParentState->onPopupEvent(this, 0xF);
+            }
+            break;
+        }
+        break;
+    case 6:
+        mpParentState->onPopupEvent(this, 0x14);
+        break;
+    case 9:
+        if (widget == Unknown6D8) {
+            switch (reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData())) {
+            case 0:
+                Unknown6E0 = D_004A1A60;
+                break;
+            case 1:
+                Unknown6E0 = D_004A1A64;
+                break;
+            case 2:
+                Unknown6E0 = D_004A1A6C;
+                break;
+            case 3:
+                Unknown6E0 = D_004A1A68;
+                break;
+            }
+        }
+        break;
+    case 0xD:
+        switch (Unknown69C->miMiscData) {
+        case 1:
+            Unknown6DC = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            static_cast<cUIText*>(Unknown6D0)->setAsciiString(Unknown6DC);
+            break;
+        case 2:
+            Unknown6E4 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            static_cast<cUIText*>(Unknown6D4)->setAsciiString(Unknown6E4);
+            break;
+        }
+        // fall through
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BEC78__26cFEStateNetCreateRoomPopup);
 #ifdef SKIP_ASM
@@ -2107,7 +2638,55 @@ void cFEStateLogin::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BEF60);
+INCLUDE_ASM("fe/festatenetcreate", onWidgetCreate__13cFEStateLoginP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateLogin::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("TextUseAccount")) {
+        widget->setMiscData(0);
+        unsigned short text[64];
+        const unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_CMNUse"));
+        usprintf(text, D_004A1BF8, label, D_00536760);
+        static_cast<cUIText*>(widget)->setUnicodeString(text);
+        widget->setVisible(true);
+        if (!strlen(D_00536760)) {
+            static_cast<cUIText*>(widget)->setUseStaticColour(true);
+            widget->setStatic(true);
+            widget->setVisible(false);
+        }
+    } else if (widget->getHashName() == GetHashValue32("1rectangle")) {
+        if (!strlen(D_00536760)) {
+            widget->setVisible(false);
+        } else {
+            widget->setVisible(true);
+        }
+    } else if (widget->getHashName() == GetHashValue32("4rectangle")) {
+        if (!strlen(D_00536760)) {
+            widget->setVisible(false);
+        } else {
+            widget->setVisible(true);
+        }
+    } else if (widget->getHashName() == GetHashValue32("TextCreateAccount")) {
+        widget->setMiscData(2);
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextExistingAccount")) {
+        widget->setMiscData(1);
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextDelectAccount")) {
+        widget->setMiscData(3);
+        unsigned short text[64];
+        const unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_BTNDelete"));
+        usprintf(text, D_004A1BF8, label, D_00536760);
+        static_cast<cUIText*>(widget)->setUnicodeString(text);
+        widget->setVisible(true);
+        if (!strlen(D_00536760)) {
+            static_cast<cUIText*>(widget)->setUseStaticColour(true);
+            widget->setStatic(true);
+            widget->setVisible(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001A8E40__13cFEStateLoginiPv);
 #ifdef SKIP_ASM
@@ -2247,7 +2826,76 @@ void cFEStateLogin::onPopupEvent(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BF758);
+INCLUDE_ASM("fe/festatenetcreate", onWidgetEvent__13cFEStateLoginP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateLogin::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (!widget) {
+        return;
+    }
+    switch (event) {
+    case 5:
+        switch (widget->getMiscData()) {
+        case 0:
+            D_004A3028->Unknown48 = static_cast<const char*>(SSXApp->UserName);
+            D_004A3028->Unknown4C = static_cast<const char*>(SSXApp->Password);
+            D_004A3028->func_0025B6D8(0);
+            break;
+        case 2:
+            func_001A8A40(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, reinterpret_cast<void*>(1)));
+            break;
+        case 1:
+            func_001A8A40(new ("cFEUseExistingAccount", 0, 0) cFEUseExistingAccount(mpEngine));
+            break;
+        case 3: {
+            cUnknownFEStateNet4687D0* popup =
+                new ("cFEStateNetAccountMem", 0, 0) cUnknownFEStateNet4687D0(mpEngine, this, 3, 0, 0);
+            popup->miMiscData = 0x82C;
+            mpScreen->getEngine()->getStateStack()->pushPopup(popup);
+            break;
+        }
+        }
+        break;
+    case 6: {
+        if (Unknown6D0) {
+            delete[] Unknown6D0;
+            Unknown6D0 = 0;
+        }
+        const unsigned short* disconnecting =
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_POPUPCMNDisconnecting"));
+        const char* disconnectID = "kT_POPUPCMNDisconnect";
+        const unsigned short* disconnect = SSXApp->getFELocale()->getStringByHash(GetHashValue32(disconnectID));
+        const char* format = "%s\\\\\\\\%s";
+        int length = USTR_length(disconnecting) + USTR_length(disconnect) + strlen(format) + 1;
+        Unknown6D0 = reinterpret_cast<char*>(new ("cFEStateLogin", 0x100, 0) unsigned short[length]);
+        cScreenPopup* popup = createPopup();
+        cPopupInfo& info = popup->info;
+        if (Unknown6D0) {
+            sprintf(reinterpret_cast<unsigned short*>(Unknown6D0), format, disconnecting, disconnect);
+            info.setPopupMessage(reinterpret_cast<unsigned short*>(Unknown6D0));
+        } else {
+            info.setPopupMessage(GetHashValue32(disconnectID));
+        }
+        info.setPopupType(2);
+        info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
+        info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
+        info.setDefaultOption(1);
+        info.miMiscData = 0x848;
+        func_001A9BC0(popup);
+        break;
+    }
+    case 8: {
+        cFEStateOnlineAgreement* agreement = new ("cFEStateOnlineAgreement", 0x100, 0) cFEStateOnlineAgreement(mpEngine);
+        agreement->miMiscData = 0x12;
+        func_001A8A40(agreement);
+        break;
+    }
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001DE868__13cFEStateLoginP8cUIState);
 #ifdef SKIP_ASM

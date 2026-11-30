@@ -493,3 +493,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
   a square; `func_002C1A00` is its recursive part (splits and merges leaves).
 - The `__9cQuadTreeUiPvfff` constructor builds a one-leaf tree; the argument order of the floats and of the leaf
   values is not confirmed.
+- fe/festatenetcreate (w7 batch): cFEStateCreateStep1::func_001B9820 takes the keyboard popup text for the field it was opened for; LobbyMan::func_0025F180(room) is true for a locked room; cFEStateOnlineAgreement is the allocation-tag name of the class built by the constructor at 0x001C0418; D_004A1A60/64/68 are the other three channel-name globals (next to D_004A1A6C).
