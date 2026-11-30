@@ -478,6 +478,18 @@ inline float operator*(const t4Vector& a, const t4Vector& b)
 // An axis-aligned bounding box (names from the PSP debug info). Size 0x20.
 struct tBoundBox {
     tBoundBox() {}
+    // The box between two corners, with both w components 1.
+    tBoundBox(const t3Vector& min, const t3Vector& max)
+    {
+        MinPoint.x = min.x;
+        MinPoint.y = min.y;
+        MinPoint.z = min.z;
+        MinPoint.w = 1.0f;
+        MaxPoint.x = max.x;
+        MaxPoint.y = max.y;
+        MaxPoint.z = max.z;
+        MaxPoint.w = 1.0f;
+    }
     tBoundBox(const t4Vector& point)
     {
         MinPoint = point;

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002B83F8", func_002B83F8);
+INCLUDE_ASM("_Unknown/func_002B83F8", help__Q34nash5privyt11QueryHelper3Z20AudioOverlapCallbackZ20AudioOverlapCallbackZ18PointProximityTestRC20AudioOverlapCallbackT1RC18PointProximityTestPCQ24nash4CellRCQ24nash7CellKey);
