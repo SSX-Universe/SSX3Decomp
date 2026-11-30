@@ -320,7 +320,18 @@ extern int D_004A11E8;
 struct tBEProfileCollectBits {
     /* 0x0 */ char cTotalCollected;
     /* 0x4 */ unsigned int uiCollectedBits[2];
-    bool isSet(int bit) const { return (uiCollectedBits[bit / 32] & (1 << bit)) != 0; }
+    void set(int bit) { uiCollectedBits[bit / 32] |= 1 << bit; }
+    bool isSet(int bit) const { return (uiCollectedBits[bit / 32] & (1 << (bit % 32))) != 0; }
+    int countSet() const
+    {
+        int count = 0;
+        for (int i = 0; i < 64; i++) {
+            if ((uiCollectedBits[i / 32] & (1 << (i % 32))) != 0) {
+                count++;
+            }
+        }
+        return count;
+    }
 };
 
 // One career's trick table choices; its fields aren't known. Size 0x1FE.
@@ -450,6 +461,10 @@ struct tBEHighScore {
 
 // The high score tables a new game starts with (PSP name).
 extern tBEHighScore kHighScoresDefault[26][5];
+
+// An interface singleton whose class isn't identified yet.
+class cBEInterface;
+extern cBEInterface* D_004A11C8;
 
 class cBELibrary {
 public:

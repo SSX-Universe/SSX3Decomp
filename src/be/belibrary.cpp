@@ -23,7 +23,6 @@ void func_0014ABE0();
 #include <stdio.h>
 
 // The instance of the interface at slot 9 (see docs/unnamed_symbols.md).
-extern cBEInterface* D_004A11C8;
 
 INCLUDE_ASM("be/belibrary", __10cBELibrary);
 #ifdef SKIP_ASM

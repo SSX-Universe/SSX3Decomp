@@ -37,7 +37,11 @@ public:
     void setIsShowIcon(unsigned int missionID, bool value);
     int getCurrentCollectForMnt(int rider, unsigned int kind) const;
     int getCurrentCollectByType(int rider, unsigned int kind) const;
-    void setBit(int type, int bit, unsigned int poolId);
+    void setBit(int rider, int bit, unsigned int poolId);
+    unsigned int* getCollectBits(int rider, unsigned int poolId);
+    void setBits(int rider, unsigned int poolId, const unsigned int* bits);
+    int getTotalCollectForMnt(unsigned int kind) const;
+    int getTotalCollectByType(unsigned int kind) const;
     bool isBitSet(int rider, int bit, unsigned int poolId) const;
     bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
@@ -53,6 +57,7 @@ public:
     int getCurrentCollectForPeakByChar(int profile, eBECharacters character, eBEPeakID peak) const;
     int func_00153688(int profile, eBECharacters character, eBEPeakID peak) const;
     int getNumberCompletedMissionsOnTrack(eBELocationID location, eBEMedalID medal) const;
+    int getCurrentCollectForPeak(int aiIndex, eBEPeakID peak) const;
     int getNumberCompletedMissionsOnPeak(eBEPeakID peak) const;
     tBEPictureDB getPictureDBRecord(eBELocationID location) const;
     const char* getPictureFileName(eBELocationID location) const;
