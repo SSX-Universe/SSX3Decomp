@@ -433,7 +433,7 @@ cBankMonitor::cBankMonitor(eSOUNDDEF_MODE mode) : cSoundSys(mode), cMonitor(mode
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002ACE40);
+INCLUDE_ASM("sound/bankmonitor", _$_12cBankMonitor);
 
 INCLUDE_ASM("sound/bankmonitor", FindFreeInstance__12cBankMonitori);
 #ifdef SKIP_ASM

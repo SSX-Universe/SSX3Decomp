@@ -125,7 +125,7 @@ void cAsyncSys::ASYNCSYS_DeInit()
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_StartLoad__9cAsyncSys);
 
-INCLUDE_ASM("sound/asyncsys", func_0028A558);
+INCLUDE_ASM("sound/asyncsys", ASYNCSYS_QueueLoad__9cAsyncSysiPcii);
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Cancel__9cAsyncSysi);
 

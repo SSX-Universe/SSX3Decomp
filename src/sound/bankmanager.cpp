@@ -1,6 +1,7 @@
 #include "common.h"
 #include <string.h>
 #include "realmem.h"
+#include "filesys.h"
 #include "sound/bankmanager.h"
 #include "sound/soundsys.h"
 
@@ -20,7 +21,15 @@ cBankInstance::cBankInstance()
 }
 #endif
 
-INCLUDE_ASM("sound/bankmanager", func_0028B278);
+INCLUDE_ASM("sound/bankmanager", _$_13cBankInstance);
+#ifdef SKIP_ASM
+cBankInstance::~cBankInstance()
+{
+    Unload();
+    UnshareBank();
+    DeallocMem();
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", SharedUnload__13cBankInstance);
 #ifdef SKIP_ASM
@@ -36,6 +45,67 @@ void cBankInstance::SharedUnload()
 #endif
 
 INCLUDE_ASM("sound/bankmanager", SyncLoad__13cBankInstancePci);
+#ifdef SKIP_ASM
+// Loads the bank file into the bank's memory and adds it to the sound library.
+void cBankInstance::SyncLoad(char* pFilename, int memflags)
+{
+    Unload();
+    SharedUnload();
+    char* data = 0;
+    int size = 0;
+    switch (mAllocLocation) {
+    case 0:
+        data = FILE_loadsizez(pFilename, &size, memflags);
+        if (!data)
+            return;
+        break;
+    case 2:
+        data = FILE_loadsizez(pFilename, &size, 0x100);
+        if (!data)
+            return;
+        break;
+    case 1:
+        if (!FILE_loadatz(pFilename, mpMainMemData, mMainMemDataSize))
+            return;
+        size = mMainMemDataSize;
+        data = mpMainMemData;
+        break;
+    }
+    if (mAllocLocation == 2) {
+        gpBankManager->GetSoundManager()->SetSoundMemLoadLimits(mSoundMemHandle);
+    }
+    switch (SNDbankadd(&mBankHandle, data)) {
+    case 7: {
+        int newSize = func_003B6528(mBankHandle);
+        if (mAllocLocation == 2) {
+            func_003B6548(mpMainMemData, mBankHandle);
+        } else {
+            mpMainMemData = static_cast<char*>(MEM_alloc(pFilename, newSize, 0));
+            func_003B6548(mpMainMemData, mBankHandle);
+            MEM_free(data);
+            mMainMemDataSize = newSize;
+        }
+        mBankStatus = 1;
+        break;
+    }
+    case 8:
+        if (mAllocLocation == 0) {
+            mpMainMemData = data;
+            mMainMemDataSize = size;
+        }
+        mBankStatus = 1;
+        break;
+    default:
+        if (mAllocLocation != 1) {
+            MEM_free(data);
+        }
+        mBankStatus = 0;
+        break;
+    }
+    gpBankManager->GetSoundManager()->RestoreSoundMemLoadLimits();
+    strcpy(mBankFilename, pFilename);
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", Unload__13cBankInstance);
 #ifdef SKIP_ASM
@@ -98,7 +168,30 @@ void cBankInstance::DeallocMem()
 }
 #endif
 
-INCLUDE_ASM("sound/bankmanager", func_0028B6C8);
+INCLUDE_ASM("sound/bankmanager", ShareBank__13cBankInstanceP13cBankInstance);
+#ifdef SKIP_ASM
+// Joins other's share ring and takes over its memory.
+void cBankInstance::ShareBank(cBankInstance* other)
+{
+    if (other->mpNext != 0) {
+        mpNext = other;
+        mpPrev = other->mpPrev;
+        other->mpPrev = this;
+        mpPrev->mpNext = this;
+    } else {
+        other->mpNext = this;
+        other->mpPrev = this;
+        mpNext = other;
+        mpPrev = other;
+    }
+    if (other->mAllocLocation != 0) {
+        mAllocLocation = other->mAllocLocation;
+        mpMainMemData = other->mpMainMemData;
+        mMainMemDataSize = other->mMainMemDataSize;
+        mSoundMemHandle = other->mSoundMemHandle;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", UnshareBank__13cBankInstance);
 #ifdef SKIP_ASM
@@ -226,7 +319,14 @@ cBankManager::cBankManager(int maxBanks, eSOUNDDEF_MODE mode) : cSoundSys(mode),
 }
 #endif
 
-INCLUDE_ASM("sound/bankmanager", func_0028BB10);
+INCLUDE_ASM("sound/bankmanager", _$_12cBankManager);
+#ifdef SKIP_ASM
+cBankManager::~cBankManager()
+{
+    gpBankManager = 0;
+    delete[] mBank;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", BANK_SyncLoad__12cBankManageriPci);
 #ifdef SKIP_ASM
@@ -249,6 +349,16 @@ void cBankManager::BANK_UnLoad(int Bank)
 #endif
 
 INCLUDE_ASM("sound/bankmanager", BANK_AsyncLoad__12cBankManageriPci);
+#ifdef SKIP_ASM
+// Queues a background load of the bank, unless it's already loaded, cancelling any pending one first.
+void cBankManager::BANK_AsyncLoad(int Bank, char* pFilename, int memflags)
+{
+    if (!mBank[Bank].IsBankLoaded(pFilename)) {
+        ASYNCSYS_Cancel(Bank);
+        ASYNCSYS_QueueLoad(Bank, pFilename, mBank[Bank].mAllocLocation, memflags);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", BANK_AllocMem__12cBankManageriiii);
 #ifdef SKIP_ASM
@@ -266,9 +376,21 @@ void cBankManager::BANK_DeallocMem(int Bank)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmanager", func_0028BE08);
+INCLUDE_ASM("sound/bankmanager", BANK_ShareBank__12cBankManagerii);
+#ifdef SKIP_ASM
+void cBankManager::BANK_ShareBank(int Bank, int otherBank)
+{
+    mBank[Bank].ShareBank(&mBank[otherBank]);
+}
+#endif
 
-INCLUDE_ASM("sound/bankmanager", func_0028BE38);
+INCLUDE_ASM("sound/bankmanager", BANK_UnshareBank__12cBankManageri);
+#ifdef SKIP_ASM
+void cBankManager::BANK_UnshareBank(int Bank)
+{
+    mBank[Bank].UnshareBank();
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", BANK_Attach__12cBankManageriPci);
 #ifdef SKIP_ASM

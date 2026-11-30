@@ -60,6 +60,7 @@ public:
                                          void* pBuffer, int size) = 0;
     void ASYNCSYS_Init(unsigned int bufferSize, int memFlags);
     void ASYNCSYS_DeInit();
+    void ASYNCSYS_QueueLoad(int userHandle, char* pFilename, int allocLocation, int memflags);
     void ASYNCSYS_Cancel(int userHandle);
     void ASYNCSYS_CancelAll() { DoCancel(true); }
     int ASYNCSYS_GetCurrOperationUserHandle();
