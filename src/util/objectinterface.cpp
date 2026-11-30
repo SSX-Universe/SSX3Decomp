@@ -45,7 +45,13 @@ bool cObjectInterface::runOnLoseFocusScript(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1A78);
+INCLUDE_ASM("util/objectinterface", func_002D1A78__16cObjectInterfaceP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cObjectInterface::func_002D1A78(tInstanceRecord* instance)
+{
+    cWScriptMan::TheWScriptMan->func_0030A610(instance);
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", func_002D1AA0);
 

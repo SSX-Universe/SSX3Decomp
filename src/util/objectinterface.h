@@ -30,6 +30,7 @@ public:
     static int getNumBeings();
     static cBeing* getBeing(int index);
     static const t4Vector& getPosition(int index);
+    static void func_002D1A78(tInstanceRecord* instance); // runs the instance's init script
     static void runFrameUpdateScript(tInstanceRecord* instance);
     static void addToFocusBox(tInstanceRecord* instance);
     static float getUpdateTime();

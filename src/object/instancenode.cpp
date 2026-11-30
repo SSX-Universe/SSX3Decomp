@@ -65,7 +65,13 @@ void cInstanceNode::clearActiveNode(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("object/instancenode", func_0034FCA0);
+INCLUDE_ASM("object/instancenode", runInitScript__13cInstanceNode);
+#ifdef SKIP_ASM
+void cInstanceNode::runInitScript()
+{
+    cObjectInterface::func_002D1A78(Instance);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", runExpireScript__13cInstanceNode);
 #ifdef SKIP_ASM
@@ -204,7 +210,21 @@ void cInstanceNode::getBoundBoxInfo(tBoundBox& box, float& radius) const
 }
 #endif
 
-INCLUDE_ASM("object/instancenode", func_00350698);
+INCLUDE_ASM("object/instancenode", hasAnimationChannels__13cInstanceNodePC15tInstanceRecord);
+#ifdef SKIP_ASM
+// Whether any mesh of the instance's model is animated.
+bool cInstanceNode::hasAnimationChannels(const tInstanceRecord* instance)
+{
+    tModelRecord* model = instance->m_pModel;
+    tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->m_MeshAnim.m_pAnim) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", __9cDeadNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -331,9 +351,20 @@ cRestoreNode::cRestoreNode(tInstanceRecord* instance) : cInstanceNode(1, ATYPE_R
 }
 #endif
 
-INCLUDE_ASM("object/instancenode", func_00350FD8);
+INCLUDE_ASM("object/instancenode", __12cRestoreNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cRestoreNode::cRestoreNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+{
+}
+#endif
 
-INCLUDE_ASM("object/instancenode", func_00351010);
+INCLUDE_ASM("object/instancenode", writeToReplayFrame__12cRestoreNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cRestoreNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", __12cInstanceManii);
 #ifdef SKIP_ASM

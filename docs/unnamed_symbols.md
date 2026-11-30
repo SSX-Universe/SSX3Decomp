@@ -525,3 +525,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 ## main/visualeffectsmenu (w6, 2026-11-30)
 
 - `0x0024D6D0` `func_0024D6D0(int, ...)`: variadic, empty body, returns its first argument (probably a compiled-out debug print). No callers found.
+
+## util/objectinterface (2026-11-30)
+
+- `cObjectInterface::func_002D1A78(tInstanceRecord*)` passes the instance to cWScriptMan::func_0030A610 (its init script); cInstanceNode::runInitScript calls it.
