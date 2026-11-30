@@ -4421,18 +4421,9 @@ segments:
       - [0x29a730, cpp, ui/uiicon]
       - [0x29a768, cpp, ui/uilistbox]
       - [0x29b928, cpp, ui/uimenu]
-      - [0x29cab0, cpp, _Unknown/func_0039BAB0]  # needs to be sorted
-      - [0x29cad0, cpp, _Unknown/func_0039BAD0]  # needs to be sorted
-      - [0x29cb50, cpp, _Unknown/func_0039BB50]  # needs to be sorted
-      - [0x29cbd8, cpp, _Unknown/func_0039BBD8]  # needs to be sorted
-      - [0x29cd38, cpp, _Unknown/func_0039BD38]  # needs to be sorted
-      - [0x29cd68, cpp, _Unknown/func_0039BD68]  # needs to be sorted
-      - [0x29ce10, cpp, _Unknown/func_0039BE10]  # needs to be sorted
-      - [0x29ce70, cpp, _Unknown/func_0039BE70]  # needs to be sorted
-      - [0x29ced8, cpp, _Unknown/func_0039BED8]  # needs to be sorted
-      - [0x29d130, cpp, _Unknown/func_0039C130]  # needs to be sorted
-      - [0x29d1c8, cpp, _Unknown/func_0039C1C8]  # needs to be sorted
-      - [0x29d240, cpp, ui/uiscreen]
+      - [0x29cab0, cpp, ui/uipair]
+      - [0x29d240, cpp, ui/uiprogress]
+      - [0x29d518, cpp, ui/uiscreen]
       - [0x29efb0, cpp, _Unknown/func_0039DFB0]  # needs to be sorted
       - [0x29efe8, cpp, _Unknown/func_0039DFE8]  # needs to be sorted
       - [0x29f130, cpp, _Unknown/func_0039E130]  # needs to be sorted
@@ -4589,7 +4580,7 @@ segments:
       - [0x2a6468, cpp, _Unknown/func_003A5468]  # needs to be sorted
       - [0x2a64b8, cpp, _Unknown/func_003A54B8]  # needs to be sorted
       - [0x2a6500, cpp, _Unknown/func_003A5500]  # needs to be sorted
-      - [0x2a6508, cpp, ui/uipair]
+      - [0x2a6508, cpp, _Unknown/func_003A5508]  # needs to be sorted
       - [0x2a6528, cpp, _Unknown/func_003A5528]  # needs to be sorted
       - [0x2a6530, cpp, _Unknown/func_003A5530]  # needs to be sorted
       - [0x2a6580, cpp, _Unknown/func_003A5580]  # needs to be sorted

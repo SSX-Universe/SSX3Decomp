@@ -1,14 +1,23 @@
 #include "common.h"
-#include "ui/uipair.h"
 
-INCLUDE_ASM("ui/uipair", __Q27cUIPair9tAttrPair);
-#ifdef SKIP_ASM
-cUIPair::tAttrPair::tAttrPair()
-{
-    unsigned char flags2 = m_ucFlags2 & 0xC0;
-    unsigned char flags1 = m_ucFlags1 & 0xC0;
-    m_ucFlags1 = flags1;
-    m_ucFlags2 = flags2;
-}
-#endif
+INCLUDE_ASM("ui/uipair", func_0039BAB0);
 
+INCLUDE_ASM("ui/uipair", func_0039BAD0);
+
+INCLUDE_ASM("ui/uipair", func_0039BB50);
+
+INCLUDE_ASM("ui/uipair", setFocus__7cUIPairb);
+
+INCLUDE_ASM("ui/uipair", func_0039BD38);
+
+INCLUDE_ASM("ui/uipair", func_0039BD68);
+
+INCLUDE_ASM("ui/uipair", func_0039BE10);
+
+INCLUDE_ASM("ui/uipair", func_0039BE70);
+
+INCLUDE_ASM("ui/uipair", onInput__7cUIPairPC8cUIInput);
+
+INCLUDE_ASM("ui/uipair", func_0039C130);
+
+INCLUDE_ASM("ui/uipair", update__7cUIPairUs);

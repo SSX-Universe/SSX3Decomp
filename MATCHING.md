@@ -86,7 +86,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/triggeralgorithms` | 35 | 0 | 19 | 54 |
 | `object/instancenode` | 34 | 1 | 2 | 37 |
 | `sound/bankmonitor` | 35 | 0 | 5 | 40 |
-| `ui/uiscreen` | 35 | 0 | 3 | 38 |
 | `visualfx/avalanche` | 35 | 0 | 5 | 40 |
 | `ai/rideranim` | 33 | 1 | 6 | 40 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
@@ -98,6 +97,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `be/bedbbolt` | 29 | 1 | 5 | 35 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
+| `ui/uiscreen` | 30 | 0 | 3 | 33 |
 | `sound/crowdsys` | 28 | 1 | 5 | 34 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `camera/trigger/cameratriggerman` | 28 | 0 | 6 | 34 |
@@ -268,6 +268,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `sound/asyncsys` | 5 | 0 | 3 | 8 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
+| `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
 | `visualfx/boardwakefx` | 4 | 1 | 3 | 8 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
@@ -1253,6 +1254,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A4DD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A5508` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5728` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5738` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5B48` | 1 | 0 | 0 | 1 |
@@ -1334,7 +1336,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
-| `ui/uipair` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
 | `util/surfprop` | 1 | 0 | 1 | 2 |
 | `visualfx/boardtrailfx` | 1 | 0 | 4 | 5 |
@@ -21433,50 +21434,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0039BAB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0039BAD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0039BB50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0039BBD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0039BD38`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0039BD68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0039BE10`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0039BE70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0039BED8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0039C130`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0039C1C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_0039DFB0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -21880,6 +21837,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_003A5500`
 
 0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5508`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIPair::tAttrPair::tAttrPair(void)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_003A5528`
 
@@ -30599,19 +30564,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uipair`
 
-1 matching, 0 partial, 0 not started (1 total)
+0 matching, 0 partial, 11 not started (11 total)
 
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIPair::tAttrPair::tAttrPair(void)` | Matching | 100.00% | 32 |
+### `ui/uiprogress`
 
-### `ui/uiscreen`
-
-35 matching, 0 partial, 3 not started (38 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIProgress::update(unsigned short)` | Matching | 100.00% | 144 |
+| `cUIProgress::setValue(int)` | Matching | 98.33% | 240 |
+| `cUIProgress::render2D(float, float)` | Matching | 97.37% | 152 |
+| `cUIProgress::~cUIProgress(void)` | Matching | 97.06% | 136 |
+| `cUIProgress::setUIData(tUIBaseObject *)` | Matching | 92.86% | 56 |
+
+### `ui/uiscreen`
+
+30 matching, 0 partial, 3 not started (33 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `cUIThread::deleteThread` | Matching | 100.00% | 64 |
 | `cUIScreen::getPrimaryThread` | Matching | 100.00% | 96 |
 | `cUIScreen::jumpToFrame(unsigned short)` | Matching | 100.00% | 80 |
@@ -30629,12 +30601,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIScreen::playFrame(unsigned short, cUIThread::tType)` | Matching | 99.77% | 264 |
 | `cUIScreen::setData(tUIScreenHeader *)` | Matching | 99.75% | 160 |
 | `cUIScreen::playFrameByThread(cUIThread *)` | Matching | 99.26% | 592 |
-| `cUIProgress::setValue(int)` | Matching | 98.33% | 240 |
 | `cUIScreen::update` | Matching | 98.28% | 232 |
 | `cUIScreen::~cUIScreen(void)` | Matching | 98.22% | 304 |
 | `cUIScrollBar::render2D(float, float)` | Matching | 97.83% | 184 |
-| `cUIProgress::render2D(float, float)` | Matching | 97.37% | 152 |
-| `cUIProgress::~cUIProgress(void)` | Matching | 97.06% | 136 |
 | `cUIScreen::parseObjectAnim(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 97.06% | 136 |
 | `cUIScrollBar::~cUIScrollBar(void)` | Matching | 97.06% | 136 |
 | `cUIScreen::parseKeyframeSpawn(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 96.43% | 112 |
@@ -30642,7 +30611,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIScreen::parseKeyframeJump(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 95.45% | 88 |
 | `cUIScreen::getFrameByIndex(unsigned short)` | Matching | 95.00% | 80 |
 | `cUIScreen::getFrameByLabel(unsigned int)` | Matching | 94.44% | 72 |
-| `cUIProgress::setUIData(tUIBaseObject *)` | Matching | 92.86% | 56 |
 | `cUIScreen::parseScreenFocusGain(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 90.00% | 40 |
 | `cUIScreen::onInput(cUIInput const *)` | Matching | 87.50% | 32 |
 | `cUIScrollBar::setUIData(tUIBaseObject *)` | Matching | 87.50% | 32 |
