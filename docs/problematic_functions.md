@@ -1147,3 +1147,9 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 - **Ruling (2026-12-01):** leave them as INCLUDE_ASM with no SKIP_ASM block; don't redefine the inline in the .cpp
   (other units would stop inlining it). They count as done when the tooling can map a duplicate name (local
   symbols) or the build drops the duplicate.
+
+## ui/uipair: `onInput__7cUIPairPC8cUIInput` (89.53%)
+Retail puts the shared playSound tail between the isPrevious branch and the isSelect one; ours puts it after the
+last branch. Tried: the tail once at the end, in both branches, in either one; the declaration order of the two
+locals; the engine's sound interface read once or twice, with an if or a conditional expression.
+
