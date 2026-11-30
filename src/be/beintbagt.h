@@ -6,6 +6,14 @@
 #include "ai/ridermetrix.h"
 #include "ai/rideranim.h"
 
+// One variant of a grab's uber tricks.
+struct tUnknownUberVar {
+    /* 0x0 */ unsigned short Anim;      // a tAIAnimID
+    /* 0x2 */ unsigned short CycleAnim; // a tAIAnimID
+    /* 0x4 */ unsigned short Name;      // an eTrickNameGrab
+    /* 0x6 */ unsigned short Unknown6;
+};
+
 // One entry per grab slot (seven in the PSP build, which has a second table for the other stance). Only the
 // animations are known.
 struct tUnknownGrabAnimEntry {
@@ -15,9 +23,9 @@ struct tUnknownGrabAnimEntry {
     /* 0x06 */ unsigned short TweakAnim; // a tAIAnimID
     /* 0x08 */ unsigned short Unknown08;
     /* 0x0A */ unsigned short Unknown0A;
-    /* 0x0C */ unsigned short Unknown0C;
+    /* 0x0C */ unsigned short NumUberVars;
     /* 0x0E */ unsigned short Unknown0E;
-    /* 0x10 */ int Unknown10;
+    /* 0x10 */ tUnknownUberVar* UberVars;
 };
 extern tUnknownGrabAnimEntry D_0045AEB8[];
 
@@ -32,6 +40,16 @@ public:
     // 0x1B6 means the grab has no tweak, or no uber.
     tAIAnimID getTweakAnim(int aiIndex, int grab) const;
     tAIAnimID getUberAnim(int aiIndex, int grab, bool secondUber) const;
+    tAIAnimID getUberCycleAnim(int aiIndex, int grab, bool secondUber) const;
+    eTrickNameGrab getUberName(int aiIndex, int grab, bool secondUber) const;
+    // The variant the rider's career picked for the grab's first or second uber, or -1 if it has none.
+    int chooseUberVar(int rider, int grab, bool secondUber) const;
+    int func_0014FD80(int rider, int grab, int variant); // sets the second uber's variant; returns 1
+    int func_0014FE08(int rider, int grab, int variant);  // clears the variant's Unknown2 bit; returns 1
+    int func_0014FFB8(int rider, int grab, int variant) const; // the variant's Unknown2 bit
+    int func_00150048(int rider, int grab, int variant) const; // the variant's Unknown4 bit
+    // The grab's uber variant table; *count gets its length.
+    tUnknownUberVar* func_0014FF90(int rider, int grab, int* count) const;
     int getGrabPoints(eTrickNameGrab grab) const;
     int getGrabPointsPerSec(eTrickNameGrab grab) const;
 

@@ -778,4 +778,9 @@ Retail loads mAttr into `a0`, shifts the layer into `v0` and builds the new word
 it to `a0` and builds the word in `v0`. Tried: ternary and if/else on the layer, int, unsigned and char locals,
 setDrawLayer, compound assignment per branch, a reference to mAttr and two locals. setColour only matches the order
 when the colour is set inside the argument (comma expression or a helper returning a reference).
+## be/beintbagt: `func_0014FF90__C16cBEBAGTInterfaceiiPi` (79.00%)
+
+Stores the grab's uber variant count and returns its table. Retail loads both fields before the store and forms the
+two entry addresses separately; every form tried (locals in either order, a reference or pointer to the entry,
+pointer arithmetic) uses other registers or one address.
 
