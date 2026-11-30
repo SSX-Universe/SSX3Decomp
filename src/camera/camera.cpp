@@ -224,7 +224,7 @@ void cCamera::snapResultAlgorithm()
 }
 #endif
 
-INCLUDE_ASM("camera/camera", func_0015E050);
+INCLUDE_ASM("camera/camera", func_0015E050__16tUnknownFECameraRC8t4VectorT1);
 
 INCLUDE_ASM("camera/camera", func_0015E2A8);
 
