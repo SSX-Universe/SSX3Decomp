@@ -19,6 +19,9 @@ struct tCheatState {
 // used by decompiled code are declared.
 class cCheatFX : virtual public cRider {
 public:
+    // PSP names. m_resetStates counts down the frames that reset the cheat states after a cheat input.
+    static char m_cheatStateEnterCounts[9];
+    static int m_resetStates;
     cCheatFX();
     ~cCheatFX();
     void reset();

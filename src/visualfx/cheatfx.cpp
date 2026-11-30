@@ -6,8 +6,6 @@
 #include "be/beintnetwork.h"
 #include "replay/frameptr.h"
 
-extern char D_00445E30[9]; // cCheatFX::m_cheatStateEnterCounts (PSP name)
-extern int D_004A3BC0;     // cCheatFX::m_resetStates (PSP name)
 
 // File name from the prototype builds' file list (src/readme.md); the range is cCheatFX's methods
 // (the PSP has eleven, from the constructor to resetStates). See docs/notes/unconfirmed_file_names.md.
@@ -47,9 +45,9 @@ void cCheatFX::update()
     if (isComputer()) {
         return;
     }
-    if (D_004A3BC0 >= 2) {
+    if (m_resetStates >= 2) {
         resetStates();
-        D_004A3BC0--;
+        m_resetStates--;
     }
     updateState();
     if (static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network))->getIsNetworkGame()) {
@@ -126,7 +124,7 @@ void cCheatFX::updateState()
         if (input & 0x10) {
             m_cheatState.m_count++;
         } else if (input & 0x20) {
-            if (m_cheatState.m_count == D_00445E30[m_cheatState.m_index]) {
+            if (m_cheatState.m_count == m_cheatStateEnterCounts[m_cheatState.m_index]) {
                 m_cheatState.m_count = 0;
                 m_cheatState.m_index++;
                 if (static_cast<unsigned char>(m_cheatState.m_index) == 9) {
@@ -141,7 +139,7 @@ void cCheatFX::updateState()
         break;
     case 1:
         if (input == 0x60) {
-            D_004A3BC0 = 8;
+            m_resetStates = 8;
         } else if (input & 0x40) {
             m_cheatState.m_misc ^= 2;
         }
