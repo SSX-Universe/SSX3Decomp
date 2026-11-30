@@ -50,10 +50,21 @@ public:
     /* 0x20 */ int Type;
 };
 
-// A boost pad. Size 0x50; only the constructor is declared.
+class cBeing;
+
+// A boost pad. Size 0x50.
 class cBoostModifier : public cPhysicsModifier, public cBoostModifierState {
 public:
     cBoostModifier(const tAddBoostData& data, tInstanceRecord* instance);
+    cBoostModifier(class cBxReplayFrame* frame);
+    virtual void update();
+    virtual void signal(int signal, float value);
+    virtual void writeToReplayFrame(class cBxReplayFrame* frame);
+    // Slots 7-10, in the PSP order.
+    virtual void applyBoost(cBeing* being);
+    virtual void applyDrag(cBeing* being);
+    virtual void boostStart();
+    virtual void boostEnd();
 
     /* 0x40 */ tInstanceRecord* Instance;
 };
