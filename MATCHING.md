@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,813 | 45.10% |
-| Partial | 125 | 0.83% |
-| Not started | 8,169 | 54.07% |
+| Matching | 6,842 | 45.29% |
+| Partial | 129 | 0.85% |
+| Not started | 8,136 | 53.86% |
 | **Total** | **15,107** | |
 
-Code matched: 860,472 of 3,330,556 bytes (25.84%).
+Code matched: 866,632 of 3,330,556 bytes (26.02%).
 
 ## Per-file summary
 
@@ -31,13 +31,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inseq/inseq` | 124 | 1 | 7 | 132 |
 | `main/memcard` | 112 | 2 | 6 | 120 |
 | `fe/festatenetcreate` | 105 | 3 | 27 | 135 |
+| `wscript/wscriptman` | 105 | 3 | 1 | 109 |
 | `fe/festatenetconfig` | 103 | 1 | 40 | 144 |
 | `fe/festaterewards` | 98 | 0 | 22 | 120 |
 | `camera/script/scriptcontroller` | 89 | 4 | 9 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `be/beintreward` | 88 | 1 | 12 | 101 |
-| `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `ai/rider` | 76 | 5 | 33 | 114 |
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
@@ -47,6 +47,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
 | `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
+| `ai/ai` | 52 | 2 | 6 | 60 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
 | `sound/ssxAudio` | 53 | 0 | 30 | 83 |
 | `sound/streamsys` | 51 | 0 | 6 | 57 |
@@ -63,7 +64,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintmission` | 43 | 0 | 9 | 52 |
 | `fe/fefullkeyboard` | 43 | 0 | 5 | 48 |
 | `wscript/wscriptfunc` | 37 | 6 | 42 | 85 |
-| `ai/ai` | 40 | 0 | 20 | 60 |
 | `be/beintstat` | 40 | 0 | 7 | 47 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `main/loadscreens` | 39 | 0 | 6 | 45 |
@@ -23888,7 +23888,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-40 matching, 0 partial, 20 not started (60 total)
+52 matching, 2 partial, 6 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23899,32 +23899,46 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::reinitMissionRiders` | Matching | 100.00% | 48 |
 | `cAI::updateAnimation` | Matching | 100.00% | 128 |
 | `cAI::isAILoadedAndReady` | Matching | 100.00% | 112 |
+| `cAI::func_0012A240` | Matching | 100.00% | 16 |
+| `cAI::func_0012A4D0` | Matching | 100.00% | 32 |
+| `cAI::func_0012A4F0` | Matching | 100.00% | 104 |
 | `func_0012A558()` | Matching | 100.00% | 8 |
+| `cAI::func_0012AA78` | Matching | 100.00% | 168 |
+| `cAI::func_0012AD70` | Matching | 100.00% | 80 |
 | `cAI::purgeComputerRiders` | Matching | 100.00% | 152 |
 | `cAI::purgeComputerActors` | Matching | 100.00% | 152 |
 | `cAI::purgeMissionRiders` | Matching | 100.00% | 152 |
 | `cAI::cleanupAfterRace` | Matching | 100.00% | 48 |
+| `cAI::func_0012B060` | Matching | 100.00% | 48 |
 | `cAI::syncCheckSum` | Matching | 100.00% | 120 |
 | `cAI::applyComputerRulesCustom(cComputer *)` | Matching | 100.00% | 240 |
+| `cAI::func_0012A998` | Matching | 99.98% | 224 |
 | `cAI::prepareToPurgeComputerRiders` | Matching | 99.98% | 176 |
 | `cAI::prepareToPurgeComputerActors` | Matching | 99.98% | 176 |
 | `cAI::swaploadInjectedPathFile(unsigned int, unsigned int, char *)` | Matching | 99.98% | 336 |
 | `cAI::finishRemotePlayer` | Matching | 99.96% | 224 |
 | `cAI::initComputerRiders` | Matching | 99.92% | 472 |
+| `cAI::purgeAnims` | Matching | 99.91% | 128 |
 | `cAI::initComputerActors` | Matching | 99.90% | 392 |
 | `cAI::applyPlayerRulesCustom(cPlayer *, int)` | Matching | 99.21% | 512 |
 | `cAI::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.94% | 376 |
+| `cAI::writeToReplayFrame(cReplayFramePtr *)` | Matching | 98.84% | 344 |
+| `cAI::teleportRiderToEnd(int)` | Partial | 98.46% | 520 |
 | `cAI::commonInit(bool)` | Matching | 98.44% | 256 |
 | `cAI::shutdown` | Matching | 98.33% | 240 |
 | `cAI::loadAnims` | Matching | 97.42% | 192 |
+| `cAI::func_0012A2B0(char const *)` | Matching | 97.22% | 144 |
 | `cAI::resetRidersStatTotals` | Matching | 96.88% | 128 |
 | `cAI::setRaceRankType(tRaceRankType)` | Matching | 96.67% | 120 |
 | `cAI::isReadyToPurgeComputerRiders` | Matching | 96.67% | 120 |
 | `cAI::isReadyToPurgeComputerActors` | Matching | 96.67% | 120 |
+| `cAI::func_0012ADC0` | Matching | 96.67% | 120 |
 | `cAI::loadRiders` | Matching | 96.43% | 112 |
 | `cAI::updateOverlapList` | Matching | 96.15% | 104 |
 | `cAI::restart(tAIState)` | Matching | 95.83% | 96 |
 | `cAI::isRaceFinished` | Matching | 95.83% | 96 |
+| `cAI::teleportRiderToEndInPosition(int)` | Partial | 95.71% | 560 |
+| `cAI::func_0012A1F0(int)` | Matching | 94.95% | 80 |
 | `cAI::removeInjectedFile(unsigned int)` | Matching | 93.69% | 64 |
 | `cAI::initFreeride` | Matching | 92.86% | 56 |
 | `cAI::cleanupActors` | Matching | 91.67% | 48 |
@@ -32149,22 +32163,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptman`
 
-88 matching, 1 partial, 20 not started (109 total)
+105 matching, 3 partial, 1 not started (109 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWScriptMan::purgeMissions` | Matching | 100.00% | 56 |
 | `cWScriptMan::purgeSection(unsigned int)` | Matching | 100.00% | 112 |
+| `cWScriptMan::update` | Matching | 100.00% | 600 |
+| `cWScriptMan::func_00309618(unsigned int)` | Matching | 100.00% | 216 |
 | `cWScriptMan::startProcess(cWScriptProcess *)` | Matching | 100.00% | 72 |
 | `cWScriptMan::stopProcess(cWScriptProcess *)` | Matching | 100.00% | 72 |
 | `cWScriptMan::processStart(cWScriptProcess *)` | Matching | 100.00% | 64 |
+| `cWScriptMan::func_00309D20(tResourceID const &, tInstanceRecord *)` | Matching | 100.00% | 176 |
 | `cWScriptMan::isFunc(unsigned int, unsigned int) const` | Matching | 100.00% | 128 |
+| `cWScriptMan::runGlobalScripts` | Matching | 100.00% | 328 |
 | `cWScriptMan::hasOnFocusScript(tInstanceRecord *) const` | Matching | 100.00% | 40 |
 | `cWScriptMan::doOnFocusScript(tInstanceRecord *)` | Matching | 100.00% | 80 |
 | `cWScriptMan::hasOnLoseFocusScript(tInstanceRecord *) const` | Matching | 100.00% | 40 |
 | `cWScriptMan::doOnLoseFocusScript(tInstanceRecord *)` | Matching | 100.00% | 80 |
 | `cWScriptMan::hasOnExpireScript(tInstanceRecord *) const` | Matching | 100.00% | 40 |
 | `cWScriptMan::doOnExpireScript(tInstanceRecord *)` | Matching | 100.00% | 80 |
+| `cWScriptMan::func_0030A610(tInstanceRecord *)` | Matching | 100.00% | 80 |
+| `cWScriptMan::func_0030A660(tInstanceRecord *)` | Matching | 100.00% | 40 |
 | `cWScriptMan::doOnFrameUpdateScript(tInstanceRecord *)` | Matching | 100.00% | 80 |
 | `cWScriptMan::gotoTask(unsigned int)` | Matching | 100.00% | 40 |
 | `cWScriptMan::advanceToTask(unsigned int)` | Matching | 100.00% | 40 |
@@ -32173,6 +32193,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cProcessList::addProcess(cWScriptMission *)` | Matching | 100.00% | 16 |
 | `cProcessList::findProcess(unsigned int) const` | Matching | 100.00% | 48 |
 | `cProcessList::findProcess(cWScriptProcess *) const` | Matching | 100.00% | 48 |
+| `func_0030B4B8()` | Matching | 100.00% | 8 |
 | `cWScriptMan::updateMissionHeight(int, tInstanceRecord *)` | Matching | 100.00% | 24 |
 | `cWScriptMan::updateMissionTrick(tTrickNameDef const &)` | Matching | 100.00% | 32 |
 | `cWScriptMan::isLocalMissionActive(void) const` | Matching | 100.00% | 104 |
@@ -32188,11 +32209,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::getHeightCurr` | Matching | 99.98% | 224 |
 | `cWScriptMan::collect(int, unsigned int, tResourceID)` | Matching | 99.98% | 224 |
 | `cWScriptMan::~cWScriptMan(void)` | Matching | 99.98% | 176 |
+| `cWScriptMan::setupMissions` | Matching | 99.95% | 344 |
+| `cWScriptMan::doMissionCmd(unsigned int, int, int)` | Matching | 99.92% | 1072 |
 | `cWScriptMan::startLocalMission` | Matching | 99.90% | 80 |
+| `cWScriptMan::func_0030B608` | Matching | 99.90% | 80 |
+| `cWScriptMan::updateWorld` | Matching | 99.90% | 384 |
+| `cWScriptMan::doOnCollideScript(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Partial | 99.89% | 528 |
 | `cWScriptMan::getCurrentTrick(int, int) const` | Matching | 99.88% | 336 |
 | `cWScriptMan::restartLocalMission` | Matching | 99.88% | 96 |
 | `cCollectPool::collectInst(tResourceID *, int)` | Matching | 99.88% | 544 |
 | `cWScriptMan::runScriptCode(cWScriptTask *, char const *)` | Matching | 99.85% | 272 |
+| `cWScriptMan::writeToReplayFrame(cReplayFramePtr *)` | Matching | 98.91% | 368 |
+| `cWScriptMan::doProcessCmd(unsigned int, int)` | Matching | 98.75% | 320 |
+| `cWScriptMan::processLocalMissionCmd` | Matching | 98.70% | 344 |
 | `cWScriptMan::runScriptCode(cWScriptProcess *, char const *)` | Matching | 98.38% | 272 |
 | `cWScriptMan::initMissions` | Matching | 98.28% | 232 |
 | `cWScriptMan::downFocusScript(tInstanceRecord *)` | Matching | 98.28% | 232 |
@@ -32212,6 +32241,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::activeSection(unsigned int)` | Matching | 96.88% | 128 |
 | `cProcessList::~cProcessList(void)` | Matching | 96.88% | 128 |
 | `cWScriptMan::eventTrick(tTrickNameDef const *)` | Matching | 96.67% | 120 |
+| `cWScriptMan::func_0030B590` | Matching | 96.57% | 120 |
 | `cWScriptMan::processPass(cWScriptProcess *)` | Matching | 96.43% | 112 |
 | `cWScriptMan::eventCollide(tResourceID)` | Matching | 96.15% | 104 |
 | `cWScriptMan::eventJump` | Matching | 96.15% | 104 |
@@ -32219,7 +32249,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::eventWipeout` | Matching | 96.15% | 104 |
 | `cWScriptMan::eventReset` | Matching | 96.15% | 104 |
 | `cProcessList::findMission(unsigned int) const` | Matching | 96.15% | 104 |
+| `cWScriptMan::func_003096F0(cWScriptProcess *)` | Matching | 95.83% | 96 |
 | `cWScriptMan::processEnd(cWScriptProcess *)` | Matching | 95.83% | 96 |
+| `cWScriptMan::func_0030B458(unsigned int)` | Matching | 95.83% | 96 |
+| `cWScriptMan::checkGate(tResourceID, tResourceID, tResourceID)` | Partial | 95.75% | 976 |
 | `cWScriptMan::allocateGlobalTable(unsigned int)` | Matching | 95.58% | 104 |
 | `cWScriptMan::purgeGlobalTables` | Matching | 95.45% | 88 |
 | `cWScriptMan::unloadSection(unsigned int)` | Matching | 95.00% | 80 |
