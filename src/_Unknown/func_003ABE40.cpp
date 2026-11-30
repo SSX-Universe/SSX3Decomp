@@ -2,9 +2,9 @@
 #include "world/chunkresolve.h"
 #include "world/worldcache.h"
 
-INCLUDE_ASM("_Unknown/func_003ABE40", resolveModel__16cPspChunkResolveP12tModelRecord);
+INCLUDE_ASM("_Unknown/func_003ABE40", resolveModel__16cPS2ChunkResolveP12tModelRecord);
 #ifdef SKIP_ASM
-bool cPspChunkResolve::resolveModel(tModelRecord* model)
+bool cPS2ChunkResolve::resolveModel(tModelRecord* model)
 {
     model->m_MeshHeirarchy += reinterpret_cast<int>(model);
     model->m_MaterialBlock += reinterpret_cast<int>(model);
