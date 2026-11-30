@@ -456,3 +456,7 @@ No PSP or July 17 name for these; they are declared for their callers and not de
 - cGraphicsMan `UnknownVirtual19` / `UnknownVirtual113` are called where the PSP purge calls FlushRenderer / PurgeCharModels; cRider `func_00140C80` (slot 19) is the PSP cGame::updateVibration call.
 - sound/ps2soundman: cPS2SoundManager's methods are named from its vtable (0x004835F8) against cSoundManager's PSP virtual order; slot 8 is its destructor. func_002A92B8 takes a block off the unused list and func_002A92F8 gives back the lowest block. mSoundHeap is the allocation tag. snd.h gained func_003B4DD8, func_003B4FC0, func_003BC930, func_003B5478, func_003B5158, func_003B5320, func_003B5B20 and func_003B5B68.
 - fe/ferider: 0x0019E380 / 0x0019E3A8 are tUnknownBoltFileManager accessors (a slot's Unknown110 / Unknown114). The cFERider methods setVisible, setCharID, init, purge, cancelAllFiles and loadModels are PSP names (psp_class.py method list) placed by what each body does. cBoltOnFXInterface is named from the retail allocation tag (constructor 0x002ECA68).
+
+## visualfx/boltonfx (2026-11-30)
+
+- `cBoltOnFXInterface::func_002ECAF0` frees every slot; `func_002ECBC0(type, unknown)` returns the slot already running that effect or starts it through `func_002ECC28`, which starts it in a free slot. `tUnknownBoltOnSlot` is one slot (no source name).
