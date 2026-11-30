@@ -99,11 +99,11 @@ void cFEStateCharEquip::onCreateScreen()
     if (screen)
         screen->playFrame(0, static_cast<cUIThread::tType>(0));
     cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
-    rider->UnknownC2C = 0x11;
-    rider->UnknownCCC = 0;
+    rider->mDrawLayer = 0x11;
+    rider->mAnimateBoard = 0;
     bool loaded = false;
-    if (static_cast<unsigned int>(rider->mLoadState) < 10 && rider->UnknownCB8)
-        loaded = rider->UnknownCB4 != 0;
+    if (static_cast<unsigned int>(rider->mCharID) < 10 && rider->mDoneLoadingTextures)
+        loaded = rider->mCompiledModel != 0;
     if (loaded) {
         cRiderAnim* anim = rider->mpRiderAnim;
         if (anim) {
@@ -124,7 +124,7 @@ INCLUDE_ASM("fe/festatecharequip", onDestroyScreen__17cFEStateCharEquip);
 void cFEStateCharEquip::onDestroyScreen()
 {
     if (SSXApp->m_pAptFE)
-        SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->UnknownC2C = 0xFFFFFFFF;
+        SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mDrawLayer = -1;
     cUIState::onDestroyScreen();
 }
 #endif
@@ -149,7 +149,7 @@ INCLUDE_ASM("fe/festatecharequip", onLoseFocus__17cFEStateCharEquipP8cUIState);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::onLoseFocus(cUIState* next)
 {
-    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->func_0019E538(0);
+    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(false);
 }
 #endif
 
@@ -197,7 +197,7 @@ void cFEStateCharEquip::onUpdate()
             if (mPreviewSlot >= 0 || Unknown95C > 0)
                 show = true;
         } else {
-            show = rider->UnknownCC8;
+            show = rider->mVisible;
             show = !show;
         }
         loadingText->setVisible(show);
@@ -262,7 +262,7 @@ void cFEStateCharEquip::func_0019A308()
         Unknown080->setVisible(false);
     if (Unknown06C)
         Unknown06C->setVisible(false);
-    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->func_0019E538(0);
+    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(false);
     if (Unknown060)
         Unknown060->setVisible(true);
 }

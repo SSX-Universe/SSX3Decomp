@@ -871,3 +871,9 @@ scheduling and registers only:
 - `func_0028E088__9cSSXAudioP16cMonitorInstance` (92.67%): the constant 1 lands in v1 where retail uses a0, and one load is placed differently.
 - `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
+
+## fe/ferider: `__8cFERider` (99.56%)
+
+The cFERider constructor. Same instructions; retail loads the -1 for the texture refs (`li a0,-1`) before taking
+the address of mTextureRefs[0], ours after. Tried: an indexed loop with and without a tTextureRef::clear()
+inline, a do-while, an end-pointer loop and a shared -1 local for the first two members.

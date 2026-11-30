@@ -73,6 +73,8 @@ public:
     void func_0019E070(int group);
     int func_0019D3B0(int group); // a free slot, else the least recently used idle one, else -1
     bool func_0019E1C0(int group); // no slot of the group is in state 2 or -1
+    int func_0019E380(int group, int slot); // the slot's Unknown110
+    int func_0019E3A8(int group, int slot); // the slot's Unknown114
     bool func_0019E208(int group, int slot);
     bool func_0019E238(int group, int slot);
     char* func_0019E268(int group, int slot); // the slot's name

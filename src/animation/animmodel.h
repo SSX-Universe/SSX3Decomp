@@ -56,6 +56,8 @@ struct tModelPartRef {
 // are declared.
 class cAnimModel {
 public:
+    cAnimModel();
+    ~cAnimModel();
     tPose* getSkelPose() { return SkelPoses; }
 
     void init(int maxModelParts, int maxModelVariants);

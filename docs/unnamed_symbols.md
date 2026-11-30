@@ -437,3 +437,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
 - `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
 - `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
+- fe/ferider: 0x0019E380 / 0x0019E3A8 are tUnknownBoltFileManager accessors (a slot's Unknown110 / Unknown114). The cFERider methods setVisible, setCharID, init, purge, cancelAllFiles and loadModels are PSP names (psp_class.py method list) placed by what each body does. cBoltOnFXInterface is named from the retail allocation tag (constructor 0x002ECA68).
