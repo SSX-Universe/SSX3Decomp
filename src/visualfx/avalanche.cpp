@@ -20,6 +20,11 @@
 #include "be/beintnewrace.h"
 #include <stdio.h>
 
+#ifdef SKIP_ASM
+// The smaller of a and b, evaluating them again (retail recomputes the extents).
+#define AVALANCHE_MIN(a, b) ((a) < (b) ? (a) : (b))
+#endif
+
 INCLUDE_ASM("visualfx/avalanche", setPositionOffset__25tAvalanchePackedFrameDatafff);
 #ifdef SKIP_ASM
 void tAvalanchePackedFrameData::setPositionOffset(float x, float y, float z)
@@ -348,6 +353,69 @@ int cAvalanche::writeData(bool nativeOrder, int handle, int offset, char* data, 
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", SaveData__10cAvalanchebPCc);
+#ifdef SKIP_ASM
+// Writes every avalanche to the current location's file with extension ext, reversing the byte order of each
+// value unless nativeOrder is set. The file starts with a cookie and the size of what follows.
+void cAvalanche::SaveData(bool nativeOrder, const char* ext)
+{
+    if (!m_avalancheList) {
+        return;
+    }
+    int offset = 0;
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    char path[256];
+    sprintf(path, "%s.%s", newRace->getLocationFile(newRace->getLocationID()), ext);
+    int handle;
+    if (FILESYS_opensync(path, 0x26, 100, &handle)) {
+        tAvalanche* avalanche;
+        // The size of everything after the header.
+        for (avalanche = m_avalancheList; avalanche; avalanche = avalanche->m_next) {
+            for (tAvalancheNode* node = avalanche->m_nodeList; node; node = node->m_next) {
+                offset += 0x10 + static_cast<int>(node->m_life) * 10;
+            }
+            offset += 4;
+            for (int i = 0; i < avalanche->m_numCollisions; i++) {
+                offset += 8;
+            }
+            for (int i = 0; i < avalanche->m_numGroundCollisions; i++) {
+                offset += 4;
+            }
+        }
+        int cookie = 0x2BEEF00;
+        writeData(nativeOrder, handle, 0, reinterpret_cast<char*>(&cookie), 4, 1);
+        writeData(nativeOrder, handle, 4, reinterpret_cast<char*>(&offset), 4, 1);
+        offset = 8;
+        for (avalanche = m_avalancheList; avalanche; avalanche = avalanche->m_next) {
+            unsigned short value;
+            for (tAvalancheNode* node = avalanche->m_nodeList; node; node = node->m_next) {
+                value = 0xBEEF;
+                offset += writeData(nativeOrder, handle, offset, reinterpret_cast<char*>(&value), 2, 1);
+                // The size of the node's record: the start position and its history.
+                value = static_cast<int>(node->m_life) * 10 + 0xC;
+                offset += writeData(nativeOrder, handle, offset, reinterpret_cast<char*>(&value), 2, 1);
+                offset += writeData(nativeOrder, handle, offset, reinterpret_cast<char*>(&node->m_start), 4, 3);
+                offset += writeData(true, handle, offset, reinterpret_cast<char*>(node->m_history), 10,
+                                    static_cast<int>(node->m_life));
+            }
+            value = avalanche->m_numCollisions;
+            offset += writeData(nativeOrder, handle, offset, reinterpret_cast<char*>(&value), 2, 1);
+            value = avalanche->m_numGroundCollisions;
+            offset += writeData(nativeOrder, handle, offset, reinterpret_cast<char*>(&value), 2, 1);
+            for (int i = 0; i < avalanche->m_numCollisions; i++) {
+                offset += writeData(nativeOrder, handle, offset, reinterpret_cast<char*>(&avalanche->m_collisions[i].m_time), 4, 1);
+                offset += writeData(nativeOrder, handle, offset, reinterpret_cast<char*>(&avalanche->m_collisions[i].m_inst->m_RID),
+                                    4, 1);
+            }
+            for (int i = 0; i < avalanche->m_numGroundCollisions; i++) {
+                offset += writeData(nativeOrder, handle, offset, reinterpret_cast<char*>(&avalanche->m_groundCollisions[i].m_nodeId), 2, 1);
+                offset += writeData(nativeOrder, handle, offset, reinterpret_cast<char*>(&avalanche->m_groundCollisions[i].m_time), 2, 1);
+            }
+        }
+        FILESYS_closesync(handle, 100);
+    }
+    m_Save = 0;
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", LoadData__10cAvalanche);
 #ifdef SKIP_ASM
@@ -450,7 +518,60 @@ void cAvalanche::render()
 }
 #endif
 
-INCLUDE_ASM("visualfx/avalanche", cAvalanche_addAvalancheNode);
+INCLUDE_ASM("visualfx/avalanche", addAvalancheNode__10cAvalancheiP15tInstanceRecordiffff);
+#ifdef SKIP_ASM
+void cAvalanche::addAvalancheNode(int id, tInstanceRecord* instance, int type, float life, float fadein,
+                                  float fadeout, float speed)
+{
+    tAvalanche* avalanche = m_avalancheList;
+    while (avalanche && avalanche->m_id != id) {
+        avalanche = avalanche->m_next;
+    }
+    if (!avalanche) {
+        avalanche = new ("Avalanche", 0, 0) tAvalanche;
+        avalanche->init(id);
+        avalanche->m_next = m_avalancheList;
+        m_avalancheList = avalanche;
+    }
+
+    tAvalancheNode* node = new ("AvalancheNode", 0, 0) tAvalancheNode;
+    node->m_next = avalanche->m_nodeList;
+    avalanche->m_nodeList = node;
+    node->m_speed = speed;
+    node->m_life = life * 30.0f;
+    node->m_fadein = fadein * 30.0f;
+    node->m_fadeout = fadeout * 30.0f;
+    node->m_instance = instance;
+    // A fifth of the instance's smallest extent.
+    float& radius = node->m_radius;
+    radius = AVALANCHE_MIN(AVALANCHE_MIN(EA::Math::fAbs(instance->m_fvMax.x - instance->m_fvMin.x),
+                                         EA::Math::fAbs(instance->m_fvMax.y - instance->m_fvMin.y)),
+                           EA::Math::fAbs(instance->m_fvMax.z - instance->m_fvMin.z)) *
+             0.2f;
+    node->m_history = 0;
+    node->m_historyDeleteable = 0;
+    switch (type) {
+    case 5:
+        node->m_baseType = 2;
+        break;
+    case 2:
+        node->m_baseType = 0;
+        break;
+    default:
+        node->m_baseType = 1;
+        break;
+    }
+    node->m_hasEmitter = 0;
+    node->m_activeNode = 0;
+    int index = m_numNodes;
+    m_nodeList[index] = node;
+    // The high byte of the instance's flags indexes m_nodeList.
+    node->m_instance->Unknown92 = static_cast<unsigned char>(node->m_instance->Unknown92);
+    node->m_instance->Unknown92 |= (index << 8) | 2;
+    m_numNodes = index + 1;
+    m_resolved = false;
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", setAvalancheNodeEmitterData__10cAvalancheP15tInstanceRecordP13tParticleData);
 #ifdef SKIP_ASM

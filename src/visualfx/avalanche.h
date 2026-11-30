@@ -144,6 +144,15 @@ struct tAvalanche {
     void addGroundCollision(int time, tAvalancheNode* node);
     // The node playing on instance, or 0 (PSP declares getNode; the signature is inferred).
     tAvalancheNode* getNode(tInstanceRecord* instance);
+    // An empty avalanche (PSP name; the signature is inferred).
+    void init(int id)
+    {
+        m_id = id;
+        m_next = 0;
+        m_numCollisions = 0;
+        m_numGroundCollisions = 0;
+        m_nodeList = 0;
+    }
 
     /* 0x0 */ int m_id;
     /* 0x4 */ tAvalancheNode* m_nodeList;
@@ -169,6 +178,10 @@ public:
     static tAvalanche* m_avalancheList;
     static tAvalancheNode* m_nodeList[256];
     static int m_numNodes;
+    // Adds a node for instance to avalanche id, making the avalanche if it's new. Times are in seconds (PSP name;
+    // signature from the PS2 body).
+    static void addAvalancheNode(int id, tInstanceRecord* instance, int type, float life, float fadein,
+                                 float fadeout, float speed);
     static float m_MaxVelocity;
     static float m_Brightness;
     static float m_PatchColourScale2;
@@ -189,6 +202,7 @@ public:
     static int m_Recalc;
     static int m_Trigger;
     static int m_Update;
+    static int m_Save;
     static int m_Load;
     static int m_AvalancheId;
     static tActiveAvalanche m_activeAvalanches[16];
