@@ -2726,7 +2726,7 @@ void cFEStateSelectPersona::func_001DE868(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD5E8);
+INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__21cFEStateSelectPersonaP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__21cFEStateSelectPersonaP8cUIStateUi);
 #ifdef SKIP_ASM

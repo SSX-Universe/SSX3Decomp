@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_001E0918", func_001E0918);
+INCLUDE_ASM("_Unknown/func_001E0918", _$_21cFEStateSelectPersona);

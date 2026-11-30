@@ -53,7 +53,7 @@ INCLUDE_ASM("object/railmodifier", __13cRailModifierRC12tAddRailDataP15tInstance
 
 INCLUDE_ASM("object/railmodifier", func_0035BA88);
 
-INCLUDE_ASM("object/railmodifier", func_0035BD70);
+INCLUDE_ASM("object/railmodifier", _$_13cRailModifier);
 
 INCLUDE_ASM("object/railmodifier", updateBoundBox__13cRailModifier);
 #ifdef SKIP_ASM

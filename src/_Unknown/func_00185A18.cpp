@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00185A18", func_00185A18);
+INCLUDE_ASM("_Unknown/func_00185A18", __17cFEOptionsCreditsP9cUIEngine);

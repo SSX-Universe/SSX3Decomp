@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00195498", func_00195498);
+INCLUDE_ASM("_Unknown/func_00195498", __21cFEStateBonusMaterialP9cUIEngine);

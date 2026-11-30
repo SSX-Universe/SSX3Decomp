@@ -12,8 +12,8 @@ Snapshot as of 2026-12-01.
 | | Count | % of total |
 |---|---|---|
 | Matching | 7,526 | 49.82% |
-| Partial | 170 | 1.13% |
-| Not started | 7,411 | 49.06% |
+| Partial | 171 | 1.13% |
+| Not started | 7,410 | 49.05% |
 | **Total** | **15,107** | |
 
 Code matched: 1,103,232 of 3,330,556 bytes (33.12%).
@@ -223,6 +223,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
 | `object/meshanimnode` | 6 | 1 | 2 | 9 |
+| `object/railmodifier` | 6 | 1 | 3 | 10 |
 | `object/texflipmodifier` | 6 | 1 | 1 | 8 |
 | `scripter/datamanager` | 7 | 0 | 3 | 10 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
@@ -242,7 +243,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexbridgenode` | 4 | 2 | 4 | 10 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
-| `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
 | `online/dnasman` | 6 | 0 | 4 | 10 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
@@ -28361,7 +28361,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/railmodifier`
 
-6 matching, 0 partial, 4 not started (10 total)
+6 matching, 1 partial, 3 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28371,6 +28371,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRailModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 96 |
 | `cRailLink::append(cRailLink *)` | Matching | 93.75% | 64 |
 | `cRailLink::unlink` | Matching | 92.86% | 56 |
+| `cRailModifier::~cRailModifier(void)` | Partial | 0.00% | 720 |
 
 ### `object/rollermodifier`
 

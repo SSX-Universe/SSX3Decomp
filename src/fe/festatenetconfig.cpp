@@ -83,7 +83,7 @@ void func_00265018(int handle, void* character);
 void func_00265140(int handle);
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001ADE88);
+INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__22cFEStateChallengePopup);
 
 INCLUDE_ASM("fe/festatenetconfig", onGainTransition__22cFEStateChallengePopupb);
 #ifdef SKIP_ASM
@@ -150,7 +150,7 @@ int cFEStateChallengePopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsi
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001AE128);
+INCLUDE_ASM("fe/festatenetconfig", onWidgetCreate__22cFEStateChallengePopupP8cUIThing);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001AE680__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
@@ -172,7 +172,7 @@ void cFEStateChallengePopup::func_001AE680()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001AE7A0);
+INCLUDE_ASM("fe/festatenetconfig", onWidgetEvent__22cFEStateChallengePopupP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatenetconfig", updateSkip__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
@@ -323,7 +323,7 @@ cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine* engine
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001AFE68);
+INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__30cFEStateChallengeReceivedPopup);
 
 INCLUDE_ASM("fe/festatenetconfig", updateSkip__30cFEStateChallengeReceivedPopup);
 #ifdef SKIP_ASM
@@ -350,7 +350,7 @@ void cFEStateChallengeReceivedPopup::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B0150);
+INCLUDE_ASM("fe/festatenetconfig", onWidgetCreate__30cFEStateChallengeReceivedPopupP8cUIThing);
 
 INCLUDE_ASM("fe/festatenetconfig", onWidgetEvent__30cFEStateChallengeReceivedPopupP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -430,7 +430,7 @@ int cFEStateChallengeReceivedPopup::onWidgetMenu(cUIMenu* menu, unsigned int eve
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B0708);
+INCLUDE_ASM("fe/festatenetconfig", func_001A8E40__30cFEStateChallengeReceivedPopupiPv);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B0850__30cFEStateChallengeReceivedPopupP12cBEInterfaceP9cUIScreen);
 

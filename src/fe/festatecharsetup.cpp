@@ -29,7 +29,7 @@
 #include "eamath.h"
 #include "animation/animmodel.h"
 
-INCLUDE_ASM("fe/festatecharsetup", func_001817E8);
+INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__18cFEStateCharSelectP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatecharsetup", func_00181BD0__18cFEStateCharSelectcc);
 
@@ -502,7 +502,7 @@ void cFEStateRiderDetail::onPopupEvent(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00183710);
+INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__19cFEStateRiderDetailP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatecharsetup", __17cFEStateUberTrickP9cUIEnginec);
 #ifdef SKIP_ASM

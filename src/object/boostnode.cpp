@@ -4,7 +4,7 @@ INCLUDE_ASM("object/boostnode", __10cBoostNodei12tObjNodeTypeP15tInstanceRecordP
 
 INCLUDE_ASM("object/boostnode", func_00341548);
 
-INCLUDE_ASM("object/boostnode", func_003415A8);
+INCLUDE_ASM("object/boostnode", _$_10cBoostNode);
 
 INCLUDE_ASM("object/boostnode", update__10cBoostNode);
 

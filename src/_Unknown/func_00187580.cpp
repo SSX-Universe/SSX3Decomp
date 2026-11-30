@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00187580", func_00187580);
+INCLUDE_ASM("_Unknown/func_00187580", onPopupEvent__15cFEStateMemCardP8cUIStateUi);

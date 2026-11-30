@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00185A70", func_00185A70);
+INCLUDE_ASM("_Unknown/func_00185A70", _$_17cFEOptionsCredits);
