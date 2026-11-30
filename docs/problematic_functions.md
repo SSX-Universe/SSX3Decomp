@@ -922,3 +922,9 @@ loads it first, so the copy and the qmtc2 use other registers (v1/a0 for v0/v1).
 init, a const local, a separate assignment (worse), `info.Inorm * -1.0f` and the PSP's unary minus (same).
 include/vector.h was on hold (bulletin 103/106), so a clobber on the binary operator- wasn't tried.
 
+
+## inseq/inseq: `DoUpdateFrame__17cScriptPlayerMain` (99.90%)
+
+Only the two registers of the restart loop are swapped (retail keeps the index in $s4 and the "still playing"
+flag in $s1). Reordering the declarations, moving the loop into an inline helper, `do`/`while` forms and
+function-scope variables all give the same allocation.

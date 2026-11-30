@@ -124,6 +124,7 @@ public:
     unsigned int GetProjectID();
     cScriptPlayerChannel* GetChannel(int index);
     void Stop();
+    bool SetupPlay();
     bool ExecutePlay();
     // Plays every channel again from the start; true if any of them has keys left.
     bool Restart();

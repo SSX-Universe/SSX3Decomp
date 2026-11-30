@@ -86,6 +86,9 @@ public:
     virtual void OnInSeqUpdate(cScriptPlayerMain* pPlayer, float currFrame, float frameDelta);
     virtual void OnInSeqPlayStopping(cScriptPlayerMain* pPlayer);
     virtual void OnInSeqStop(cScriptPlayerMain* pPlayer);
+    // Slots 5 and 6, from the PSP order; cScriptPlayerEntity::SetupPlay calls slot 6.
+    virtual bool OnInSeqLoop(cScriptPlayerMain* pPlayer);
+    virtual cInSeqCommEntity* OnInSeqRequestEntityCommInterface(cScriptPlayerEntity* pEntity, int type);
 };
 
 // The script engine: the script database (cScriptDatabaseObject, vtable at 0x2A8) and the sequencer's

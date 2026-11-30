@@ -1053,6 +1053,53 @@ void cScriptPlayerEntity::SetEntityVariation(int variation)
 #endif
 
 INCLUDE_ASM("inseq/inseq", SetupPlay__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+// Creates a player for each channel and starts it, then asks the sequencer's owner for a comm object.
+bool cScriptPlayerEntity::SetupPlay()
+{
+    mSetupScriptHasKeysLeft = false;
+    mSetupScriptInitialEventBits = 0;
+    if (mpSystemHeader->numChannels != 0) {
+        cScriptHeap& heap = mpOwner->mpManager->mHeap;
+        mpChannelPlayers = reinterpret_cast<cScriptPlayerChannel**>(
+            heap.AllocMem(mpSystemHeader->numChannels * sizeof(cScriptPlayerChannel*)));
+        const char* pData = reinterpret_cast<const char*>(mpSystemHeader) + mpSystemHeader->headerSize;
+        for (int i = 0; i < mpSystemHeader->numChannels; i++) {
+            const tUnknownInSeqChannelBlock* block = reinterpret_cast<const tUnknownInSeqChannelBlock*>(pData);
+            pData += sizeof(tUnknownInSeqChannelBlock);
+            switch (block->type) {
+            case 0:
+                mpChannelPlayers[i] = new (heap) cScriptPlayerChannelSpline;
+                break;
+            case 1:
+                mpChannelPlayers[i] = new (heap) cScriptPlayerChannelObject;
+                break;
+            case 2:
+                mpChannelPlayers[i] = new (heap) cScriptPlayerChannelBlock;
+                break;
+            case 3:
+                mpChannelPlayers[i] = new (heap) cScriptPlayerChannelEvent;
+                break;
+            }
+            int events = 0;
+            mSetupScriptHasKeysLeft =
+                mpChannelPlayers[i]->Play(pData, this, events) || mSetupScriptHasKeysLeft;
+            mSetupScriptInitialEventBits |= events;
+            pData += block->size;
+        }
+    }
+    mIsPlaying = true;
+    cInSeqComm* comm = mpOwner->GetInSeqCommInterface();
+    if (comm != 0) {
+        mpEntityComm = comm->OnInSeqRequestEntityCommInterface(this, mpSystemHeader->type);
+    }
+    if (mpEntityComm != 0) {
+        mpEntityComm->OnInSeqLock(this, mpSystemHeader->type);
+    }
+    mWaitingPlayExec = true;
+    return mIsPlaying;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", ExecutePlay__19cScriptPlayerEntity);
 #ifdef SKIP_ASM
@@ -1739,6 +1786,106 @@ const char* func_00274D90(const char* data, int index)
 #endif
 
 INCLUDE_ASM("inseq/inseq", DoUpdateFrame__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// 99.90%: only two registers differ in the restart loop. See docs/problematic_functions.md.
+// Runs one frame: starts a new script, advances a playing one, and loops or stops it at its end.
+void cScriptPlayerMain::DoUpdateFrame()
+{
+    if (!IsPlaying() || IsPaused()) {
+        return;
+    }
+    cInSeqComm* comm = GetInSeqCommInterface();
+    if (mPlayState == 1) {
+        mPlayState = 2;
+        if (comm != 0) {
+            comm->OnInSeqPlay(this);
+        }
+    }
+    if (IsPaused() || !IsPlaying()) {
+        return;
+    }
+    float length = GetScriptLength();
+    bool hasKeysLeft = false;
+    bool reachedEnd = false;
+    float leftover = 0.0f;
+    if (mPlayState == 4 && mCurrFrame >= length) {
+        Stop();
+        return;
+    }
+    if (IsFrameDataAvailable()) {
+        float speed = mPlaySpeed;
+        float delta = speed;
+        float prevFrame = mCurrFrame;
+        float nextFrame = prevFrame + delta;
+        if (mPlayState == 4) {
+            nextFrame = length;
+        }
+        if (nextFrame >= length) {
+            delta = nextFrame - prevFrame;
+            reachedEnd = true;
+            nextFrame = length;
+            leftover = speed - delta;
+        }
+        mEntityUpdateInProgress = true;
+        DoUpdate(nextFrame, prevFrame, delta);
+        mEntityUpdateInProgress = false;
+    } else {
+        if (length == 0.0f) {
+            reachedEnd = true;
+        }
+        mEntityUpdateInProgress = true;
+        for (int i = 0; i < GetNumEntities(); i++) {
+            mpEntityPlayers[i].SetupPlay();
+        }
+        for (int j = 0; j < GetNumEntities(); j++) {
+            hasKeysLeft = mpEntityPlayers[j].ExecutePlay() || hasKeysLeft;
+        }
+        mEntityUpdateInProgress = false;
+        mPlayState = 3;
+        if (comm != 0) {
+            comm->OnInSeqUpdate(this, 0.0f, 0.0f);
+        }
+    }
+    if (mDoStopInEntityUpdate || mPlayState == 4) {
+        Stop();
+        return;
+    }
+    if (reachedEnd && IsLoopingScript()) {
+        bool restarted = false;
+        for (int i = 0; i < GetNumEntities(); i++) {
+            restarted = mpEntityPlayers[i].Restart() || restarted;
+        }
+        mCurrFrame = 0.0f;
+        while (leftover > length) {
+            leftover -= length;
+        }
+        if (leftover != 0.0f) {
+            mEntityUpdateInProgress = true;
+            DoUpdate(mCurrFrame + leftover, mCurrFrame, leftover);
+            mEntityUpdateInProgress = false;
+        }
+        if (mDoStopInEntityUpdate) {
+            Stop();
+        }
+        return;
+    }
+    if (mCurrFrame + mPlaySpeed >= length) {
+        bool loop = IsLoopingScript();
+        if (loop) {
+            if (comm != 0) {
+                loop = comm->OnInSeqLoop(this);
+            }
+            if (!IsPlaying() || loop) {
+                return;
+            }
+        }
+        mPlayState = 4;
+        if (comm != 0) {
+            comm->OnInSeqPlayStopping(this);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", DoUpdate__17cScriptPlayerMainfff);
 #ifdef SKIP_ASM
@@ -1908,11 +2055,41 @@ bool cScriptPlayerChannelEvent::IsPlaying()
 #endif
 
 INCLUDE_ASM("inseq/inseq", GetValue__26cScriptPlayerChannelObject);
+#ifdef SKIP_ASM
+void* cScriptPlayerChannelObject::GetValue()
+{
+    return &mNumActiveObjects;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetCustom__26cScriptPlayerChannelObject);
+#ifdef SKIP_ASM
+void* cScriptPlayerChannelObject::GetCustom()
+{
+    return mpActiveObjectList;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetType__26cScriptPlayerChannelObject);
+#ifdef SKIP_ASM
+int cScriptPlayerChannelObject::GetType()
+{
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetOwner__26cScriptPlayerChannelObject);
+#ifdef SKIP_ASM
+cScriptPlayerEntity* cScriptPlayerChannelObject::GetOwner()
+{
+    return mpOwner;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", IsPlaying__26cScriptPlayerChannelObject);
+#ifdef SKIP_ASM
+bool cScriptPlayerChannelObject::IsPlaying()
+{
+    return mpData != 0;
+}
+#endif
