@@ -1558,7 +1558,7 @@ luno::cLunoVar AddAvaSplineFunc(int numArgs, luno::cLunoCArg* args)
     if (inst != 0) {
         cMoveNode* node = static_cast<cMoveNode*>(inst->m_pActiveNode);
         if (node != 0 && node->isMoveNode()) {
-            node->func_00355A78(inst);
+            node->addAvaSpline(inst);
         }
     }
     return D_004C9098;

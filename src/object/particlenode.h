@@ -18,7 +18,11 @@ struct tParticleData {
     /* 0x18 */ char Unknown18[0x4];
     /* 0x1C */ float LifeR;
     /* 0x20 */ float BlurStep;
-    /* 0x24 */ char Unknown24[0x54];
+    /* 0x24 */ char Unknown24[0x24];
+    /* 0x48 */ float VelX;
+    /* 0x4C */ float VelY;
+    /* 0x50 */ float VelZ;
+    /* 0x54 */ char Unknown54[0x24];
     /* 0x78 */ float ForceX;
     /* 0x7C */ float ForceY;
     /* 0x80 */ float ForceZ;

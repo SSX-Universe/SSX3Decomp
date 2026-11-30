@@ -127,6 +127,7 @@ class cBaseClass_DynamicEmitter {
 public:
     cBaseClass_DynamicEmitter();
     void updateBASE(const t4Vector* position, const t4Vector* velocity, bool enabled, float time);
+    int getEnabledCount() const { return m_enabledCount; }
     virtual void purge(bool full);
     virtual void reset();
     virtual void setupEmitter(const tParticleData* data, float time);
@@ -163,6 +164,10 @@ public:
 // A dynamic emitter. Only what decompiled code uses is declared.
 class cDynamicEmitter : public cBaseClass_DynamicEmitter {
 public:
+    void update(const t4Vector* position, const t4Vector* velocity, bool enabled, float time)
+    {
+        updateBASE(position, velocity, enabled, time);
+    }
     void render(eGMDrawLayer layer);
 };
 
