@@ -33,8 +33,26 @@
 #include "be/beintecon.h"
 
 extern char D_004A26E8[]; // the transport overlay's screen name
+// The unhighlighted pair of the map screen's text colours (shared with cOVState_MAP); the real names aren't known.
+extern const tARGB D_004C8B48;
+extern const tARGB D_004C8B58;
 
-INCLUDE_ASM("fe/ovstatemap", func_00200388);
+INCLUDE_ASM("fe/ovstatemap", getMapLocationInfo__Fiii);
+#ifdef SKIP_ASM
+tMapLocation getMapLocationInfo(int peak, int index, int event)
+{
+    if (event == kMAPEVENT_RACE) {
+        return kPeakRaceLocations[peak][index];
+    }
+    if (event == kMAPEVENT_FREESTYLE) {
+        return kPeakFreestyleLocations[peak][index];
+    }
+    if (event == kMAPEVENT_FREERIDE) {
+        return kPeakFreerideLocations[peak][index];
+    }
+    return kPeakRaceLocations[0][0];
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", func_002006B8__15cUITemplate_MAP);
 #ifdef SKIP_ASM
@@ -203,6 +221,146 @@ bool cUITemplate_MAP::isMapEventCompleted(tMapLocation location, eBEPeakID peak)
 INCLUDE_ASM("fe/ovstatemap", isMapEventLocked__15cUITemplate_MAP12eBEGameEvent9eBEPeakID);
 
 INCLUDE_ASM("fe/ovstatemap", setupMenus__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+// Tags the peak, goal and location menu items with their indices and colours them by what is unlocked, filling in
+// the location items' labels.
+void cUITemplate_MAP::setupMenus()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cUIText* text;
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Peak3")));
+    if (text) {
+        text->setMiscData(2);
+        setWidgetUnHiliteColor(text, mbPeakUnlocked[2]);
+    }
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Peak2")));
+    if (text) {
+        text->setMiscData(1);
+        setWidgetUnHiliteColor(text, mbPeakUnlocked[1]);
+    }
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Peak1")));
+    if (text) {
+        text->setMiscData(0);
+        setWidgetUnHiliteColor(text, mbPeakUnlocked[0]);
+    }
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Mountain")));
+    if (text) {
+        text->setMiscData(3);
+        setWidgetUnHiliteColor(text, false);
+    }
+
+    char name[32];
+    for (int i = 0; i < 3; i++) {
+        sprintf(name, "Peak%dRaceGoal", i + 1);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        text->setMiscData(0);
+        setWidgetUnHiliteColor(text, mbEventUnlocked[0]);
+        sprintf(name, "Peak%dFreestyleGoal", i + 1);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        text->setMiscData(1);
+        setWidgetUnHiliteColor(text, mbEventUnlocked[1]);
+        sprintf(name, "Peak%dFreerideGoal", i + 1);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        text->setMiscData(2);
+        setWidgetUnHiliteColor(text, mbEventUnlocked[2]);
+        if (isSelectPeakEvent()) {
+            text->setStatic(true);
+            text->setVisible(false);
+        }
+        sprintf(name, "Peak%dEarningsGoal", i + 1);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        text->setMiscData(3);
+        setWidgetUnHiliteColor(text, mbEventUnlocked[3]);
+        if (isSelectPeakEvent()) {
+            text->setStatic(true);
+            text->setVisible(false);
+        }
+    }
+
+    for (int peak = 0; peak < 3; peak++) {
+        for (int event = 0; event < 3; event++) {
+            int count;
+            char format[24];
+            if (event == kMAPEVENT_RACE) {
+                count = 4;
+                strcpy(format, "Peak%dRaceLoc%d");
+            } else if (event == kMAPEVENT_FREESTYLE) {
+                count = 5;
+                strcpy(format, "Peak%dFreestyleLoc%d");
+            } else {
+                count = 8;
+                strcpy(format, "Peak%dFreerideLoc%d");
+            }
+            for (int index = 0; index < count; index++) {
+                tMapLocation location = kPeakRaceLocations[peak][index];
+                unsigned short string[200];
+                unsigned short stringformat[24];
+                if (event == kMAPEVENT_FREESTYLE) {
+                    location = kPeakFreestyleLocations[peak][index];
+                }
+                if (event == kMAPEVENT_FREERIDE) {
+                    location = kPeakFreerideLocations[peak][index];
+                }
+                if (event == kMAPEVENT_RACE || event == kMAPEVENT_FREESTYLE) {
+                    mbLocationEventCompleted[peak][event][index] =
+                        isMapEventCompleted(location, static_cast<eBEPeakID>(peak));
+                }
+                sprintf(name, format, peak + 1, index);
+                text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+                if (isSelectPeakEvent() && location.disableInSingleEvent) {
+                    mbLocationUnlocked[peak][event][index] = false;
+                    if (text) {
+                        text->setVisible(false);
+                        text->setStatic(true);
+                    }
+                } else {
+                    mbLocationUnlocked[peak][event][index] = !isMapEventLocked(
+                        static_cast<eBEGameEvent>(location.gameEvent), static_cast<eBEPeakID>(peak));
+                }
+                // 0x17 marks an empty slot. Retail tests it twice, reloading the location after the call, as a
+                // flag (xori/beqz); the plain comparison keeps 0x17 in a register instead.
+                bool empty = location.location == 0x17;
+                if (!empty) {
+                    setWidgetUnHiliteColor(text, mbLocationUnlocked[peak][event][index]);
+                }
+                empty = location.location == 0x17;
+                if (!empty) {
+                    if (location.useLocationAsLabel == true) {
+                        text->setAsciiString(race->getLocationName(location.location));
+                        text->setMiscData(index);
+                    } else if (strcmp(location.labelName, "") != 0) {
+                        text->setAsciiString(location.labelName);
+                        text->setMiscData(index);
+                    } else {
+                        if (location.gameEvent == kGAMEEVENT_TIMETRIAL) {
+                            strcpy(stringformat, "%S");
+                            sprintf(string, stringformat, race->getLocationName(location.location));
+                            text->setUnicodeString(string);
+                        } else {
+                            text->setUnicodeString(func_001FD190(location.gameEvent));
+                        }
+                        text->setMiscData(index);
+                    }
+                } else if (text) {
+                    text->setStatic(true);
+                }
+            }
+        }
+    }
+
+    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_Yes"));
+    if (thing) {
+        thing->setMiscData(0);
+        thing->setColour(D_004C8B58);
+    }
+    thing = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No"));
+    if (thing) {
+        thing->setMiscData(1);
+        thing->setColour(D_004C8B58);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupEventUnlock__15cUITemplate_MAP);
 #ifdef SKIP_ASM
@@ -810,9 +968,6 @@ void cUITemplate_MAP::setWidgetHiliteColor(cUIText* text, bool hilite)
 
 INCLUDE_ASM("fe/ovstatemap", setWidgetUnHiliteColor__15cUITemplate_MAPP7cUITextb);
 #ifdef SKIP_ASM
-// The unhighlighted pair of the map screen's text colours (shared with cOVState_MAP); the real names aren't known.
-extern const tARGB D_004C8B48;
-extern const tARGB D_004C8B58;
 
 void cUITemplate_MAP::setWidgetUnHiliteColor(cUIText* text, bool hilite)
 {
