@@ -517,3 +517,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 ## animation/gameanimmap (2026-11-30, worker 3)
 
 - cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source) maps every animation of the source to its game anim slot. 0x3158D8, 0x3158E8 and 0x3159A8 are retail's copies of the cRiderAnimBase inlines setIsFlipped, setHeadingOffset and clearGraftingMask (PSP method order and matching bodies). 0x315A00 (the unit's global-constructor stub) is still asm.
+
+## util/objectinterface (2026-11-30)
+
+- `cObjectInterface::func_002D1A78(tInstanceRecord*)` passes the instance to cWScriptMan::func_0030A610 (its init script); cInstanceNode::runInitScript calls it.

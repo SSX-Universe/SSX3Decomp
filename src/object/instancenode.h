@@ -146,6 +146,8 @@ public:
 
     void setActiveNode(tInstanceRecord* instance);
     void clearActiveNode(tInstanceRecord* instance);
+    void runInitScript();
+    static bool hasAnimationChannels(const tInstanceRecord* instance);
     bool runExpireScript();
     bool runOnLoseFocusScript();
     void runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
@@ -208,6 +210,8 @@ public:
 class cRestoreNode : public cInstanceNode {
 public:
     cRestoreNode(tInstanceRecord* instance);
+    cRestoreNode(const int id, cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 
 // What to do with an instance when it dies (PSP layout). Size 0xC.
