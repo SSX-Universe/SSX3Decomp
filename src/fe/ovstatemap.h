@@ -11,6 +11,21 @@ enum eMapState {
     kMAPSTATE_SELECTLOCATION = 2,
 };
 
+// Where the map is shown from (PSP values).
+enum eMapStyle {
+    kMAPSTYLE_FE_SELECTPEAKEVENT = 0,
+    kMAPSTYLE_BE_SELECTPEAKEVENT = 1,
+    kMAPSTYLE_PAUSE_MAP = 2,
+    kMAPSTYLE_TRANSPORT = 3,
+    kMAPSTYLE_EOE_TRANSPORT = 4,
+};
+
+// Which menu the front-end map starts on (PSP values).
+enum eMapFEStartPoint {
+    kMAPFESTARTPOINT_PEAK = 0,
+    kMAPFESTARTPOINT_LOCATION = 1,
+};
+
 // The kinds of event the map can select (PSP values).
 enum eMapSelectableEvent {
     kMAPEVENT_RACE = 0,
@@ -86,12 +101,14 @@ public:
     void setWidgetUnHiliteColor(cUIText* text, bool hilite);
     static bool isSelectPeakEvent()
     {
-        return mSelectedEvent == kMAPEVENT_RACE || mSelectedEvent == kMAPEVENT_FREESTYLE;
+        return mMapStyle == kMAPSTYLE_FE_SELECTPEAKEVENT || mMapStyle == kMAPSTYLE_BE_SELECTPEAKEVENT;
     }
 
+    static eMapStyle mMapStyle; // gp-0xB5C
+    static eMapFEStartPoint mMapFEStart; // gp-0xB58
     static eMapState mMapState; // gp-0xB54
+    static eMapSelectableEvent mSelectedEvent; // gp-0xB50
     static int mPeak; // gp-0xB4C
-    static eMapSelectableEvent mSelectedEvent; // gp-0xB5C
 
     /* 0x00 */ bool mShowInfo;
     /* 0x04 */ bool mbPeakUnlocked[3];
@@ -99,8 +116,8 @@ public:
     /* 0x020 */ bool mbLocationUnlocked[3][3][8]; // by peak, event type and location
     /* 0x140 */ bool mbLocationEventCompleted[3][3][8];
     /* 0x260 */ tMapLocation mSelectedLocation;
-    /* 0x2CC */ int Unknown2CC; // nonzero while the transport popup is up
-    /* 0x2D0 */ int Unknown2D0; // 1: the popup only has an OK button
+    /* 0x2CC */ bool mTransportPopupActive;
+    /* 0x2D0 */ int mPopupType; // 1: the popup only has an OK button
     /* 0x2D4 */ int mMapPicType; // 1: the three peaks; peak + 2: one peak
     /* 0x2D8 */ int mFEAsyncMapFileIndex;
     /* 0x2DC */ bool mMapTextureSet;

@@ -17,7 +17,7 @@ void cFEStateEventSelect::onCreateScreen()
     if (screen) {
         screen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    cUITemplate_MAP::mSelectedEvent = kMAPEVENT_RACE;
+    cUITemplate_MAP::mMapStyle = kMAPSTYLE_FE_SELECTPEAKEVENT;
     mMap.onCreateScreen(mpScreen, this);
 }
 #endif
