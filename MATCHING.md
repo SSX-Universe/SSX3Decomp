@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,623 | 50.46% |
+| Matching | 7,625 | 50.47% |
 | Partial | 181 | 1.20% |
-| Not started | 7,303 | 48.34% |
+| Not started | 7,301 | 48.33% |
 | **Total** | **15,107** | |
 
-Code matched: 1,113,928 of 3,330,556 bytes (33.45%).
+Code matched: 1,114,360 of 3,330,556 bytes (33.46%).
 
 ## Per-file summary
 
@@ -52,8 +52,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
 | `main/visualeffectsmenu` | 58 | 0 | 22 | 80 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
+| `fe/ovstatemap` | 53 | 3 | 3 | 59 |
 | `be/beintplayer` | 55 | 0 | 8 | 63 |
-| `fe/ovstatemap` | 52 | 3 | 4 | 59 |
 | `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
 | `replay/replay` | 53 | 2 | 0 | 55 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
@@ -98,11 +98,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbbolt` | 29 | 1 | 5 | 35 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `ui/uiscreen` | 30 | 0 | 3 | 33 |
+| `fe/ovstatepause` | 29 | 0 | 5 | 34 |
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `sound/crowdsys` | 28 | 1 | 5 | 34 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `camera/trigger/cameratriggerman` | 28 | 0 | 6 | 34 |
-| `fe/ovstatepause` | 28 | 0 | 6 | 34 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
 | `fe/ovstates` | 24 | 2 | 11 | 37 |
 | `online/lobbyman` | 23 | 3 | 186 | 212 |
@@ -26433,7 +26433,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemap`
 
-52 matching, 3 partial, 4 not started (59 total)
+53 matching, 3 partial, 3 not started (59 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26469,10 +26469,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITemplate_MAP::onCreateScreen(cUIScreen *, cUIState *)` | Matching | 98.48% | 720 |
 | `cOVState_MAP::onCreateScreen` | Matching | 98.47% | 320 |
 | `cUITemplate_MAP::setupLayout` | Matching | 98.33% | 1480 |
+| `cUITemplate_MAP::isMapEventLocked(eBEGameEvent, eBEPeakID)` | Matching | 98.26% | 232 |
 | `cOVState_MAP::hideIndicators` | Matching | 97.83% | 184 |
 | `cUITemplate_MAP::onInputAlways(cUIInput *)` | Matching | 97.70% | 184 |
-| `cUITemplate_MAP::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 97.32% | 3728 |
 | `cUITemplate_MAP::onWidgetCreate(cUIThing *)` | Matching | 97.22% | 160 |
+| `cUITemplate_MAP::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 97.22% | 3728 |
 | `cOVState_TRANSPORT::onCreateScreen` | Matching | 96.88% | 128 |
 | `cUITemplate_MAP::getMedalStr(int)` | Matching | 96.57% | 168 |
 | `cOVState_MAP::setupScreenExit` | Matching | 96.43% | 112 |
@@ -26523,7 +26524,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatepause`
 
-28 matching, 0 partial, 6 not started (34 total)
+29 matching, 0 partial, 5 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26544,6 +26545,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_PAUSE_ONLINE_ERROR::setCancelHighLight(bool)` | Matching | 98.29% | 304 |
 | `cOVState_PAUSE_OPTIONS::onPreRender2D` | Matching | 98.06% | 312 |
 | `cOVState_PAUSE_ONLINE_ERROR::doContinueCancel(cUIThing *, unsigned int)` | Matching | 97.81% | 192 |
+| `cOVState_PAUSE_ONLINE_ERROR::enableCancelButton(bool)` | Matching | 97.60% | 200 |
 | `cOVState_PAUSE_ONLINE_ERROR::setContinueOptionVisible(bool)` | Matching | 97.59% | 224 |
 | `cOVState_PAUSE_ONLINE::onCreateScreen` | Matching | 97.20% | 160 |
 | `cOVState_PAUSE_ONLINE_ERROR::displayPingReceived` | Matching | 97.00% | 160 |

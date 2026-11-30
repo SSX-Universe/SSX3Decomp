@@ -56,6 +56,7 @@ public:
     void setContinueHighLight(bool highlight);
     void setCancelHighLight(bool highlight);
     void setContinueOptionVisible(bool visible);
+    void enableCancelButton(bool enable);
     bool onGainTransition(bool bFirstTime);
 
     /* 0x9C */ unsigned int miStartPingTick;

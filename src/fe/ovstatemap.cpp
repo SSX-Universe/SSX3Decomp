@@ -235,6 +235,23 @@ bool cUITemplate_MAP::isMapEventCompleted(tMapLocation location, eBEPeakID peak)
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", isMapEventLocked__15cUITemplate_MAP12eBEGameEvent9eBEPeakID);
+#ifdef SKIP_ASM
+bool cUITemplate_MAP::isMapEventLocked(eBEGameEvent event, eBEPeakID peak)
+{
+    cBENewPlayerInterface* player =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    // nothing is locked on the selection maps
+    if (isSelectPeakEvent())
+        return false;
+    if (event == kGAMEEVENT_TIMETRIAL)
+        return player->isRivalEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), peak, true);
+    if (event == kGAMEEVENT_RIVALTIME)
+        return player->isRivalEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), peak, false);
+    if (event >= kGAMEEVENT_RIVALPOINTS && event <= kGAMEEVENT_POINTS_PEAK2)
+        return player->func_00146A70(0, cBELibrary::getCharacterID(0), event);
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupMenus__15cUITemplate_MAP);
 #ifdef SKIP_ASM

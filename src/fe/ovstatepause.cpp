@@ -474,6 +474,20 @@ bool cOVState_PAUSE_ONLINE_ERROR::onGainTransition(bool bFirstTime)
 INCLUDE_ASM("fe/ovstatepause", onUpdate__27cOVState_PAUSE_ONLINE_ERROR);
 
 INCLUDE_ASM("fe/ovstatepause", enableCancelButton__27cOVState_PAUSE_ONLINE_ERRORb);
+#ifdef SKIP_ASM
+// Shows or hides the cancel option; when shown, the menu takes the focus with it selected.
+void cOVState_PAUSE_ONLINE_ERROR::enableCancelButton(bool enable)
+{
+    cUIThing* cancel = mpScreen->getObjectByHashName(GetHashValue32("Text_CancelGame"));
+    cancel->setVisible(enable);
+    cancel->setStatic(!enable);
+    if (enable) {
+        cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
+        menu->setFocus(true);
+        menu->setSelectedByIndex(1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__27cOVState_PAUSE_ONLINE_ERRORP8cUIThingUi);
 #ifdef SKIP_ASM
