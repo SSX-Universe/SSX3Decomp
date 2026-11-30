@@ -3,6 +3,7 @@
 #include "replay/frameptr.h"
 #include "object/objnode.h"
 #include "replay/replay.h"
+#include "replay/replaycache.h"
 #include "replay/frame.h"
 #include "realmem.h"
 #include "world/world.h"
@@ -305,15 +306,59 @@ cReplayFrame* cReplay::findFrame(int tick)
 }
 #endif
 
-INCLUDE_ASM("replay/frame", func_0026E468);
+INCLUDE_ASM("replay/frame", findNextFrame__7cReplayi);
+#ifdef SKIP_ASM
+// The frame after the one holding the tick, or that frame if it is the last.
+cReplayFrame* cReplay::findNextFrame(int tick)
+{
+    cReplayFrame* frame = findFrame(tick);
+    return frame->Next ? frame->Next : frame;
+}
+#endif
 
-INCLUDE_ASM("replay/frame", func_0026E490);
+INCLUDE_ASM("replay/frame", findPrevFrame__7cReplayi);
+#ifdef SKIP_ASM
+cReplayFrame* cReplay::findPrevFrame(int tick)
+{
+    cReplayFrame* frame = findFrame(tick);
+    return frame->Prev ? frame->Prev : frame;
+}
+#endif
 
-INCLUDE_ASM("replay/frame", func_0026E4B8);
+INCLUDE_ASM("replay/frame", rewindFrame__7cReplay);
+#ifdef SKIP_ASM
+// Moves playback back to the start of the current frame.
+void cReplay::rewindFrame()
+{
+    PlaybackFrame = findFrame(PlaybackTick);
+    PlaybackTick = PlaybackFrame->FrameStartTick;
+    for (int i = 0; i < 2; i++) {
+        if (InputCache[i]) {
+            InputCache[i]->moveTo(PlaybackTick);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("replay/frame", func_0026E528);
+INCLUDE_ASM("replay/frame", nextFrame__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::nextFrame()
+{
+    PlaybackFrame = findNextFrame(PlaybackTick);
+    PlaybackTick = PlaybackFrame->FrameStartTick;
+    rewindFrame();
+}
+#endif
 
-INCLUDE_ASM("replay/frame", func_0026E568);
+INCLUDE_ASM("replay/frame", prevFrame__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::prevFrame()
+{
+    PlaybackFrame = findPrevFrame(PlaybackTick);
+    PlaybackTick = PlaybackFrame->FrameStartTick;
+    rewindFrame();
+}
+#endif
 
 INCLUDE_ASM("replay/frame", __16cReplayFrameList);
 #ifdef SKIP_ASM

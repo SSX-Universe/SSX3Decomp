@@ -117,6 +117,11 @@ public:
     void freeOneReplayFrame();
     void removeCache(cReplayCache* cache);
     cReplayFrame* findFrame(int tick);
+    cReplayFrame* findNextFrame(int tick);
+    cReplayFrame* findPrevFrame(int tick);
+    void rewindFrame();
+    void nextFrame();
+    void prevFrame();
     void saveFrame(cReplayFrame* frame, tReplayFrameType type);
     void saveFrame(cReplayFramePtr* frame);
     void saveBucket(cReplayFramePtr* data, const int bucket);
