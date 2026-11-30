@@ -542,3 +542,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `cAptFE` (an early PSP-mapped name) and `cRealFE` are one class, `cRealFE` (fe/fereal.h; manager ruling: the July 17 prototype has `_vt$7cRealFE` and the cRealFE inlines, and no cAptFE). Its constructor stays in the apt/aptfe unit.
 - 0x00245730 was named `cAptFE::getControlConfig`, but it is a UI state's screen setup in a cUIState vtable (D_0047C7A8), so it is back to `func_00245730`.
 - `func_003FF8F0` (include/libpad.h): pad library call that closes a port; cPS2PadDevice's destructor calls it.
+- `D_004A55B8` (t2Vector, .sbss, zero): the screen point that cSplashManager drops and crystals are pushed away from (tDrop::update, tCrystal::update).
