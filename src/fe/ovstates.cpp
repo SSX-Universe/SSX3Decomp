@@ -144,7 +144,7 @@ INCLUDE_ASM("fe/ovstates", triggerOverlay__15cOVStateManager12tOVStateEnum);
 
 INCLUDE_ASM("fe/ovstates", func_0020BAB8);
 
-INCLUDE_ASM("fe/ovstates", func_0020CA10);
+INCLUDE_ASM("fe/ovstates", func_0020CA10__15cOVStateManager);
 
 INCLUDE_ASM("fe/ovstates", replayOverlayActive__15cOVStateManager);
 #ifdef SKIP_ASM

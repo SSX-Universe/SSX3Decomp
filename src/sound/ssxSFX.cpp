@@ -1,4 +1,4 @@
 #include "common.h"
 
-INCLUDE_ASM("sound/ssxSFX", func_00294F48);
+INCLUDE_ASM("sound/ssxSFX", PlayPauseSound__9cSSXAudio);
 

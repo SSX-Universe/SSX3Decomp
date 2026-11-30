@@ -41,6 +41,8 @@ public:
     static void addPDATemplate();
     static void removePDATemplate();
     static void triggerOverlay(tOVStateEnum state);
+    // Unnamed (see docs/unnamed_symbols.md): opens the pause menu (tells the other console in a network game).
+    static void func_0020CA10();
     static void setStatus(tOVManagerStatus status) { mStatus = status; }
 
     static cPDATemplate* mpPDATemplate;

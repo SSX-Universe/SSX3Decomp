@@ -1,6 +1,7 @@
 #include "common.h"
+#include "main/inputsync.h"
 
-INCLUDE_ASM("_Unknown/func_00237948", func_00237948__Fv);
+INCLUDE_ASM("_Unknown/func_00237948", postupdate__10cInputSync);
 #ifdef SKIP_ASM
-void func_00237948() {}
+void cInputSync::postupdate() {}
 #endif

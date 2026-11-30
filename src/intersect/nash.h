@@ -167,6 +167,7 @@ inline void Cell::query(const A& inside, const B& crossing, const C& test, const
 // One of the eight trees around the origin. Size 0x14.
 class Octant {
 public:
+    ~Octant() {} // PSP has one; empty on the PS2 (cGame::purge's delete of the cBXNash runs its array loop)
     // Runs the test's query on this tree (PSP name).
     template <class A, class B, class C> void query(const A& inside, const B& crossing, const C& test) const
     {

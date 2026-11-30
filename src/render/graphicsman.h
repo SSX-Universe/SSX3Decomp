@@ -425,4 +425,10 @@ public:
 // The graphics manager pointer that its constructor sets (see docs/unnamed_symbols.md).
 extern cGraphicsMan* D_004A5B80;
 
+// Unnamed (see docs/unnamed_symbols.md): follows UploadTextures; cGame::purge calls it where the PSP calls
+// cGraphicsMan::PurgeTextures.
+void func_0036A020(cGraphicsMan* graphics);
+// Unnamed: cGame::purge calls it where the PSP calls cGarbageMan::Purge (no such class on the PS2 yet).
+void func_0036A290();
+
 #endif /* RENDER_GRAPHICSMAN_H */

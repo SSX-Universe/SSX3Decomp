@@ -235,7 +235,7 @@ void cReplay::setReplayState(tReplayState state)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_0026F4A8);
+INCLUDE_ASM("replay/replay", func_0026F4A8__7cReplay);
 
 INCLUDE_ASM("replay/replay", startRace__7cReplay);
 #ifdef SKIP_ASM

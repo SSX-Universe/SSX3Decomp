@@ -437,3 +437,14 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
 - `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
 - `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
+
+## main/game: cGame::purge and cGame::update (2026-11-30)
+
+- `cGame::update` inlines the PSP update steps; their out-of-line PS2 copies are updateStreamLoading/updateUI/updateAI/preUpdateOnline at 0x00244A40 on (the game.h implementation unit, with func_00244328/30).
+- `tMissionMenuQueue::func_0030C870()` returns the entry at Current or 0; `func_0030C820()` pops it (the PSP has cWScriptMan::getMenuQueueEntry / popMenuQueueEntry, by call order in cGame::updateUI).
+- `cSSXAudio::func_0029ED18()` ends the riders wipeout, uber and monitor sounds; cGame::update plays it when the network error overlay opens.
+- `cOVStateManager::func_0020CA10()` (static) opens the pause menu (sends the pause command in network games); the PSP calls cAptInGameUI::pause here.
+- `cReplay::func_0026F4A8()` is the replay per-frame update (state changes, updateInput, cancelMarkInstantReplay).
+- `func_001E1458()` runs at the end of every cGame::update; its file globals include `D_004A20CC` (0x4A20CC, unsigned, 0xFFFFFFFF = none), which makes cGame::update open the network error overlay.
+- `func_0036A020(cGraphicsMan*)` follows cGraphicsMan::UploadTextures and sits where the PSP cGame::purge calls cGraphicsMan::PurgeTextures; `func_0036A290()` sits where it calls cGarbageMan::Purge.
+- cGraphicsMan `UnknownVirtual19` / `UnknownVirtual113` are called where the PSP purge calls FlushRenderer / PurgeCharModels; cRider `func_00140C80` (slot 19) is the PSP cGame::updateVibration call.

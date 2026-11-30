@@ -11,7 +11,9 @@ class cInputPad;
 class cInputSync {
 public:
     // PSP names.
+    void preupdate(); // PSP name (cGame::update call order)
     bool aiinputready() const;
+    void postupdate(); // PSP name (cGame::update call order); empty on the PS2
     bool aiupdate();
     // One tick of a pad's button values. Size 0x64.
     struct PadSample {
