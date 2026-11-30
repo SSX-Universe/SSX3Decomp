@@ -4,11 +4,48 @@
 #include "replay/frameptr.h"
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
+#include "be/bestaterace.h"
+#include "be/beintoption.h"
+#include "be/beintscore.h"
+#include "be/beintnewrace.h"
+#include "be/beintecon.h"
+#include "be/beintaggression.h"
+#include "be/beintreward.h"
+#include "be/beintsavefile.h"
 #include "replay/frameptr.h"
 
-INCLUDE_ASM("be/beintmission", func_00153200);
+INCLUDE_ASM("be/beintmission", onExit__12cBERaceState);
+#ifdef SKIP_ASM
+// Deactivates the back end interfaces when the race is left.
+void cBERaceState::onExit()
+{
+    cBEOptionInterface::instance->bIsActive = false;
+    cBEScoreInterface::instance->bIsActive = false;
+    D_004A11C8->bIsActive = false;
+    cBENewPlayerInterface::instance->bIsActive = false;
+    cBENewRaceInterface::instance->bIsActive = false;
+    cBEMissionInterface::instance->bIsActive = false;
+    cBEEconInterface::instance->bIsActive = false;
+    cBEAggressionInterface::instance->bIsActive = false;
+    cBERewardInterface::instance->bIsActive = false;
+    cBESaveInterface::instance->bIsActive = false;
+}
+#endif
 
-INCLUDE_ASM("be/beintmission", func_00153258);
+INCLUDE_ASM("be/beintmission", onEnter__12cBERaceState);
+#ifdef SKIP_ASM
+void cBERaceState::onEnter()
+{
+    cBEOptionInterface::instance->bIsActive = true;
+    cBEScoreInterface::instance->bIsActive = true;
+    D_004A11C8->bIsActive = true;
+    cBEMissionInterface::instance->bIsActive = true;
+    cBEEconInterface::instance->bIsActive = true;
+    cBEAggressionInterface::instance->bIsActive = true;
+    cBERewardInterface::instance->bIsActive = true;
+    cBESaveInterface::instance->bIsActive = true;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getThis__19cBEMissionInterface);
 #ifdef SKIP_ASM
@@ -24,9 +61,26 @@ cBEMissionInterface* cBEMissionInterface::getThis()
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", func_001532F0);
+INCLUDE_ASM("be/beintmission", getTotalCollectForMnt__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+// How many collectibles of one kind the first 17 locations hold.
+int cBEMissionInterface::getTotalCollectForMnt(unsigned int kind) const
+{
+    int total = 0;
+    for (int i = 0; i < 17; i++) {
+        total += cBELibrary::locationCollectibles[i][kind];
+    }
+    return total;
+}
+#endif
 
-INCLUDE_ASM("be/beintmission", func_00153330);
+INCLUDE_ASM("be/beintmission", getTotalCollectByType__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+int cBEMissionInterface::getTotalCollectByType(unsigned int kind) const
+{
+    return cBELibrary::locationCollectibles[cBELibrary::raceDB.iLocationIdx][kind];
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getTotalCollectForSection__C19cBEMissionInterface13eBELocationID);
 #ifdef SKIP_ASM
@@ -117,8 +171,36 @@ int cBEMissionInterface::func_00153688(int profile, eBECharacters character, eBE
 #endif
 
 INCLUDE_ASM("be/beintmission", getCurrentCollectForPeakByChar__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
+#ifdef SKIP_ASM
+// In a game the rider's own count is used; otherwise the collected bits of the career are counted.
+int cBEMissionInterface::getCurrentCollectForPeakByChar(int profile, eBECharacters character, eBEPeakID peak) const
+{
+    if (SSXApp->Game != 0) {
+        return getCurrentCollectForPeak(cBELibrary::getRiderIndex(profile), peak);
+    }
+    int total = 0;
+    for (int kind = 0; kind < 1; kind++) {
+        for (int i = 0; i < 22; i++) {
+            if (cBELibrary::locationDB[i].segmentID == peak) {
+                total += cBELibrary::profileLib[profile][character].mCollectibles[i][kind].countSet();
+            }
+        }
+    }
+    return total;
+}
+#endif
 
-INCLUDE_ASM("be/beintmission", func_00153858);
+INCLUDE_ASM("be/beintmission", getCollectBits__19cBEMissionInterfaceiUi);
+#ifdef SKIP_ASM
+// The bits of what the rider's career has collected of one kind at the race location.
+unsigned int* cBEMissionInterface::getCollectBits(int rider, unsigned int poolId)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return cBELibrary::profileLib[profile][character]
+        .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].uiCollectedBits;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", isBitSet__C19cBEMissionInterfaceiiUi);
 #ifdef SKIP_ASM
@@ -132,9 +214,50 @@ bool cBEMissionInterface::isBitSet(int rider, int bit, unsigned int poolId) cons
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", func_001539A8);
+INCLUDE_ASM("be/beintmission", setBits__19cBEMissionInterfaceiUiPCUi);
+#ifdef SKIP_ASM
+void cBEMissionInterface::setBits(int rider, unsigned int poolId, const unsigned int* bits)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    memcpy(cBELibrary::profileLib[profile][character]
+               .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].uiCollectedBits,
+        bits, 8);
+    // Written out: through an inline method the element's address is hoisted out of the loop.
+    int count = 0;
+    for (int i = 0; i < 64; i++) {
+        if ((cBELibrary::profileLib[profile][character]
+                    .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].uiCollectedBits[i / 32]
+                & (1 << i)) != 0) {
+            count++;
+        }
+    }
+    cBELibrary::profileLib[profile][character]
+        .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].cTotalCollected = count;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", setBit__19cBEMissionInterfaceiiUi);
+#ifdef SKIP_ASM
+void cBEMissionInterface::setBit(int rider, int bit, unsigned int poolId)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    cBELibrary::profileLib[profile][character]
+        .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].set(bit);
+    // Written out: through an inline method the element's address is hoisted out of the loop.
+    int count = 0;
+    for (int i = 0; i < 64; i++) {
+        if ((cBELibrary::profileLib[profile][character]
+                    .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].uiCollectedBits[i / 32]
+                & (1 << i)) != 0) {
+            count++;
+        }
+    }
+    cBELibrary::profileLib[profile][character]
+        .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].cTotalCollected = count;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getMissionName__19cBEMissionInterfaceUi);
 #ifdef SKIP_ASM
