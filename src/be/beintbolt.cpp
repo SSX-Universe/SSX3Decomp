@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/beintbolt.h"
+#include "fe/festatecharequip.h"
 
 INCLUDE_ASM("be/beintbolt", func_0014B2F8__16cBEBoltInterfacei);
 #ifdef SKIP_ASM
@@ -17,7 +18,23 @@ int cBEBoltInterface::func_0014B2F8(int charID)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B378);
+INCLUDE_ASM("be/beintbolt", func_0014B378__16cBEBoltInterfaceiP16tUnknownCharBolt);
+#ifdef SKIP_ASM
+// Copies the character's bolts with Unknown01 clear into list and returns how many.
+int cBEBoltInterface::func_0014B378(int charID, tUnknownCharBolt* list)
+{
+    int num = D_004A6750.func_0014D988(charID);
+    tUnknownCharBolt* bolt = D_004A6750.func_0014D998(charID);
+    int count = 0;
+    for (int i = 0; i < num; i++, bolt++) {
+        if (bolt->Unknown01 == 0) {
+            *list++ = *bolt;
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("be/beintbolt", func_0014B478__20tUnknownBEInterface9ii);
 
@@ -53,13 +70,25 @@ const char* cBEBoltInterface::func_0014B700(int charID)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014B7A8);
+INCLUDE_ASM("be/beintbolt", func_0014B7A8__20tUnknownBEInterface9iiPc);
 
-INCLUDE_ASM("be/beintbolt", func_0014B920);
+INCLUDE_ASM("be/beintbolt", func_0014B920__20tUnknownBEInterface9iPc);
+#ifdef SKIP_ASM
+int tUnknownBEInterface9::func_0014B920(int rider, char* paths)
+{
+    return func_0014B7A8(func_0014AC50(rider), func_0014AC30(rider), paths);
+}
+#endif
 
 INCLUDE_ASM("be/beintbolt", func_0014B988__20tUnknownBEInterface9iiP16tUnknownCharBoltPc);
 
-INCLUDE_ASM("be/beintbolt", func_0014BBA0);
+INCLUDE_ASM("be/beintbolt", func_0014BBA0__20tUnknownBEInterface9iP16tUnknownCharBoltPc);
+#ifdef SKIP_ASM
+bool tUnknownBEInterface9::func_0014BBA0(int rider, tUnknownCharBolt* bolt, char* path)
+{
+    return func_0014B988(func_0014AC50(rider), func_0014AC30(rider), bolt, path);
+}
+#endif
 
 INCLUDE_ASM("be/beintbolt", func_0014BC18);
 

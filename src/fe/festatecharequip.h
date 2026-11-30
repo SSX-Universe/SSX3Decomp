@@ -34,6 +34,12 @@ public:
     int func_0014B560(int profile, int category, int item, int unknown); // an item's price
     // Writes the bolt-on's model file name to path (256 bytes).
     bool func_0014B988(int profile, int character, struct tUnknownCharBolt* bolt, char* path);
+    // Unnamed (see docs/unnamed_symbols.md): a rider's profile index and character.
+    static int func_0014AC30(int rider);
+    static int func_0014AC50(int rider);
+    int func_0014B7A8(int profile, int character, char* paths); // returns how many 256-byte paths it wrote
+    int func_0014B920(int rider, char* paths);
+    bool func_0014BBA0(int rider, struct tUnknownCharBolt* bolt, char* path);
     void func_0014AEA8(int profile, int category);
     bool func_0014AFB0(int profile, int category, int item, int unknown);
 };
