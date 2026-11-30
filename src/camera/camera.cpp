@@ -67,9 +67,35 @@ void cSimpleCamera::init(float view, float nearPlane, float farPlane, int viewIn
 }
 #endif
 
-INCLUDE_ASM("camera/camera", func_0015D780);
+INCLUDE_ASM("camera/camera", getHeading__13cSimpleCamera);
+#ifdef SKIP_ASM
+float cSimpleCamera::getHeading()
+{
+    // the pose rotation's Y axis
+    const t4Vector& q = Pose.Q;
+    t4Vector axis;
+    axis.x = 2.0f * (q.y * q.x - q.w * q.z);
+    axis.y = 1.0f - 2.0f * (q.z * q.z + q.x * q.x);
+    axis.z = 2.0f * (q.y * q.z + q.w * q.x);
+    axis.w = 0.0f;
+    return EA::Math::fATan2(axis.y, axis.x);
+}
+#endif
 
-INCLUDE_ASM("camera/camera", func_0015D880);
+INCLUDE_ASM("camera/camera", getPitch__13cSimpleCamera);
+#ifdef SKIP_ASM
+float cSimpleCamera::getPitch()
+{
+    // the pose rotation's Y axis
+    const t4Vector& q = Pose.Q;
+    t4Vector axis;
+    axis.x = 2.0f * (q.y * q.x - q.w * q.z);
+    axis.y = 1.0f - 2.0f * (q.z * q.z + q.x * q.x);
+    axis.z = 2.0f * (q.y * q.z + q.w * q.x);
+    axis.w = 0.0f;
+    return EA::Math::fASin(axis.z / ~axis);
+}
+#endif
 
 INCLUDE_ASM("camera/camera", updateCamMat__13cSimpleCamera);
 
@@ -81,7 +107,18 @@ void cCamera::invalidateSafePosition()
 }
 #endif
 
-INCLUDE_ASM("camera/camera", func_0015DAE0);
+INCLUDE_ASM("camera/camera", snapChaseControllers__7cCamera);
+#ifdef SKIP_ASM
+void cCamera::snapChaseControllers()
+{
+    cGameViewMan* viewMan = SSXApp->getGame()->getViewMan();
+    int numPlayers = viewMan->getNumPlayers();
+    viewMan->getView(0)->getChaseController()->snapCurrent();
+    if (numPlayers > 1) {
+        viewMan->getView(1)->getChaseController()->snapCurrent();
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/camera", onRestart__7cCamera);
 #ifdef SKIP_ASM

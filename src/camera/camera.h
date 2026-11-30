@@ -51,6 +51,8 @@ public:
     const t4Vector& getPosition();
     const tPose& getPose();
     t4Vector& getDirection();
+    float getHeading(); // the angle of the lens' forward axis in the ground plane
+    float getPitch();
     void setFOV(float view);
     void setMinNear(float nearPlane);
     void setMaxFOV(float maxView);
@@ -88,6 +90,8 @@ public:
     const t4Vector& getPosition() const { return Pose.P; }
     void setCurrentController(eCamControllerType type);
     static void resetChaseControllerSwitches();
+    // Snaps the chase camera of each of the first two views.
+    static void snapChaseControllers();
     // Puts each player's chase camera back at its start when a run restarts.
     static void onRestart();
     // Makes the first view's camera forget its last safe position.
