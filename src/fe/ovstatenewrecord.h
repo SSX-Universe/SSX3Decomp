@@ -1,1 +1,44 @@
-//Known file in project
+#ifndef FE_OVSTATENEWRECORD_H
+#define FE_OVSTATENEWRECORD_H
+
+#include "common.h"
+#include "fe/ovstates.h"
+
+// The four pre-event overlays built by cOVStateManager::triggerOverlay. Neither the PSP build nor the July 17
+// prototype names them, so each is called after its retail vtable address; the comment gives the screen it
+// loads. Only what decompiled code uses is declared.
+
+// Screen "40race_pre".
+class cUnknownOVState472850 : public cOVTemplate_Simple {
+public:
+    virtual void onCreateScreen();
+    virtual void onGainFocus(cUIState* previous);
+    virtual void onLoseFocus(cUIState* next);
+    virtual void onUpdate();
+};
+
+// Screen "41freestyle_pre".
+class cUnknownOVState472778 : public cOVTemplate_Simple {
+public:
+    virtual void onCreateScreen();
+    virtual void onGainFocus(cUIState* previous);
+};
+
+// Screen "50multifs_pre".
+class cUnknownOVState4726A0 : public cOVTemplate_Simple {
+public:
+    virtual void onCreateScreen();
+    virtual void onGainFocus(cUIState* previous);
+    virtual bool onGainTransition(bool gained);
+    virtual void onLoseFocus(cUIState* next);
+    virtual void onUpdate();
+};
+
+// Screen "68rival_pre".
+class cUnknownOVState4725C8 : public cOVTemplate_Simple {
+public:
+    virtual void onCreateScreen();
+    virtual bool onGainTransition(bool gained);
+};
+
+#endif /* FE_OVSTATENEWRECORD_H */
