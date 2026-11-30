@@ -24,9 +24,9 @@
 
 INCLUDE_ASM("fe/festatecharsetup", func_001817E8);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00181BD0);
+INCLUDE_ASM("fe/festatecharsetup", func_00181BD0__18cFEStateCharSelectcc);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00181EF0);
+INCLUDE_ASM("fe/festatecharsetup", func_00181EF0__18cFEStateCharSelect);
 
 INCLUDE_ASM("fe/festatecharsetup", func_00182220);
 

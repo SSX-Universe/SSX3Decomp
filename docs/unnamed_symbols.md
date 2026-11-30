@@ -516,3 +516,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 ## animation/gameanimmap (2026-11-30, worker 3)
 
 - cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source) maps every animation of the source to its game anim slot. 0x3158D8, 0x3158E8 and 0x3159A8 are retail's copies of the cRiderAnimBase inlines setIsFlipped, setHeadingOffset and clearGraftingMask (PSP method order and matching bodies). 0x315A00 (the unit's global-constructor stub) is still asm.
+## fe/festatecharselect (2026-11-30, worker 3)
+
+- cFEStateCharSelect: `func_00181BD0` (user, character: fills the stats) and `func_00181EF0` are members defined in fe/festatecharsetup's range. `D_00440F68` is the character at each place in the names menu.
+- cAptFE + 0xB0's neighbour at +0x10 is tUnknownFECamera: `func_0015E050` (in camera/camera) points it from eye to target; its first float is the field of view.

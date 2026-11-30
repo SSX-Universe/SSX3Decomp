@@ -5,26 +5,135 @@
 #include "be/beintnewrace.h"
 #include "bx/hashname.h"
 #include "ui/uitext.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "ui/uimenu.h"
+#include "ui/uiinput.h"
+#include "main/ssxapp.h"
+#include "apt/aptfe.h"
+#include "ai/rideranim.h"
+#include "be/beintplayer.h"
+#include "eamath.h"
 
-INCLUDE_ASM("fe/festatecharselect", cFEStateCharSelect_onCreateScreen);
-
-INCLUDE_ASM("fe/festatecharselect", func_00181238);
-
-INCLUDE_ASM("fe/festatecharselect", func_001812A8);
-
-INCLUDE_ASM("fe/festatecharselect", func_00181308);
-
-INCLUDE_ASM("fe/festatecharselect", func_00181400);
-
-INCLUDE_ASM("fe/festatecharselect", func_00181420);
-
-INCLUDE_ASM("fe/festatecharselect", func_00181450);
-
-INCLUDE_ASM("fe/festatecharselect", onWidgetCreate__18cFEStateCharSelectP8cUIThing);
-#ifdef SKIP_ASM
 // The character at each place in the names menu (see docs/unnamed_symbols.md).
 extern char D_00440F68[10];
 
+INCLUDE_ASM("fe/festatecharselect", onCreateScreen__18cFEStateCharSelect);
+#ifdef SKIP_ASM
+void cFEStateCharSelect::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("08sel_char"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    cAptFE* apt = SSXApp->m_pAptFE;
+    t4Vector eye(0.0f, 200.0f, 0.0f, 1.0f);
+    t4Vector target(0.0f, 0.0f, 0.0f, 1.0f);
+    apt->mCamera.func_0015E050(eye, target);
+    apt->mCamera.mFOV = deg2rad(25.0f);
+    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(false);
+    mbDraw3D = true;
+    mPan = -1.0f;
+    mZoom = 0.0f;
+    mPlayerRotation = 0.0f;
+}
+#endif
+
+INCLUDE_ASM("fe/festatecharselect", onDestroyScreen__18cFEStateCharSelect);
+#ifdef SKIP_ASM
+void cFEStateCharSelect::onDestroyScreen()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (SSXApp->m_pAptFE && race->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
+        SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(false);
+    }
+    cUIState::onDestroyScreen();
+}
+#endif
+
+INCLUDE_ASM("fe/festatecharselect", onGainTransition__18cFEStateCharSelectb);
+#ifdef SKIP_ASM
+bool cFEStateCharSelect::onGainTransition(bool gaining)
+{
+    if (gaining) {
+        cBENewPlayerInterface* player =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        char charID = player->getPlayerCharID(mUserNum);
+        func_00181BD0(mUserNum, charID);
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("fe/festatecharselect", onGainFocus__18cFEStateCharSelectP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateCharSelect::onGainFocus(cUIState* state)
+{
+    cBENewPlayerInterface* player =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int charID = player->getPlayerCharID(mUserNum);
+    for (int i = 0; i < 10; i++) {
+        if (D_00440F68[i] == charID) {
+            cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
+            if (menu) {
+                menu->setSelectedByIndex(i);
+            }
+            break;
+        }
+    }
+    SSXApp->m_pAptFE->mRiders.func_001A0508(mUserNum, D_00440F68[0], 0);
+    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mAnimateBoard = false;
+    func_00181EF0();
+    cUIState::onGainFocus(state);
+}
+#endif
+
+INCLUDE_ASM("fe/festatecharselect", onRender2D__18cFEStateCharSelect);
+#ifdef SKIP_ASM
+void cFEStateCharSelect::onRender2D()
+{
+    cUIState::onRender2D();
+}
+#endif
+
+INCLUDE_ASM("fe/festatecharselect", onUpdate__18cFEStateCharSelect);
+#ifdef SKIP_ASM
+void cFEStateCharSelect::onUpdate()
+{
+    func_00181EF0();
+    cUIState::onUpdate();
+}
+#endif
+
+INCLUDE_ASM("fe/festatecharselect", onInputBegin__18cFEStateCharSelectP8cUIInput);
+#ifdef SKIP_ASM
+bool cFEStateCharSelect::onInputBegin(cUIInput* input)
+{
+    bool handled = false;
+    if (input->isCamRotate()) {
+        mPlayerRotation += input->getCamRotate() * 3.0f;
+        while (mPlayerRotation >= 360.0f) {
+            mPlayerRotation -= 360.0f;
+        }
+        while (mPlayerRotation < 0.0f) {
+            mPlayerRotation += 360.0f;
+        }
+        handled = true;
+    }
+    if (input->isCamZoom()) {
+        mZoom = bracket(0.0f, mZoom + input->getCamZoom() * -0.1f, 1.0f);
+        handled = true;
+    }
+    if (input->isCamPan()) {
+        mPan = bracket(-1.0f, mPan + input->getCamPan() * -0.1f, 1.0f);
+        handled = true;
+    }
+    return handled;
+}
+#endif
+
+INCLUDE_ASM("fe/festatecharselect", onWidgetCreate__18cFEStateCharSelectP8cUIThing);
+#ifdef SKIP_ASM
 // Sets up the names menu, the title (hidden on the multiplayer path; the multiplayer title is worded per player) and the
 // ten character name entries "0" to "9".
 void cFEStateCharSelect::onWidgetCreate(cUIThing* widget)
