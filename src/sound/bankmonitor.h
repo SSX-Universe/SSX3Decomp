@@ -93,7 +93,8 @@ public:
     // Vtable slots 2-5 (0x483B48) aren't identified yet. Slot 6 positions an instance's sound in opts and
     // returns the squared distance to it (cSSXAudio overrides it).
     virtual void UnknownSlot2();
-    virtual void UnknownSlot3();
+    // Destroys the instances that call callback (from its one caller, cCrowdSys's func_002A7718).
+    virtual void UnknownSlot3(tSndPlayCallback callback);
     virtual void UnknownSlot4();
     virtual void UnknownSlot5();
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts);

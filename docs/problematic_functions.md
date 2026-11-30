@@ -953,3 +953,9 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
 handler and the main thread share them, so this is probably what the original did. Without it, `halt` and
 `init` fill a delay slot that retail leaves empty (91.67% and 97.99%), and the load thread `func_0031AC60`
 uses `beqzl` (88.97%).
+
+## sound/crowdsys: `__21tUnknownCrowdInstance` (98.77%)
+
+The crowd instance constructor. Same size; in the loop over the three entries at 0xE0 retail keeps `this` as the
+loop pointer (offsets 0xE0..0x100), ours keeps `this + 0xE0`. Tried: indexed stores (four induction pointers),
+a do-while, a reset() member on the entry, a helper on the instance and a reference to the entry (the version kept).
