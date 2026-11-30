@@ -437,3 +437,12 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
 - `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
 - `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
+## Callees of the script functions (wscript/wscriptfunc)
+
+No PSP or July 17 name for these; they are declared for their callers and not decompiled here.
+
+- `func_002974A0`, `func_00297950`, `func_00297EB8` (cSSXAudio members): play, attach and detach a sound on an instance; the PSP's script functions call them through the worldSound, attachSound and detachSound helpers.
+- `func_00355A78` (cMoveNode member): called by AddAvaSplineFunc with the instance, so it probably gives the node an avalanche spline.
+- `func_001E3510`: called by MessageCenterFunc with the title and message string IDs, offline only.
+- `func_00390EC8`: called by LightningFunc with 0.0f for a human player's script; probably starts a lightning flash.
+- `cBERules::getUnknownBit6/7/8`: bits 6-8 of tBEMyRules, which IsIconEnabledFunc tests for icons 0, 2 and 1.

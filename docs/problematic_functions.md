@@ -779,6 +779,8 @@ Same instructions; retail copies the state argument into a2 in the second instru
 
 ## wscript/wscriptfunc: script functions (partials)
 
+- `Crowd2dFunc__FiPQ24luno9cLunoCArg` (98.70%): before the command chain retail loads Context, then the instance ID, then Mesh; ours loads the ID before Context. Tried: the orders of the three locals, passing the members directly, a command local and a switch.
+- `UpdateDisplayHeightFunc__FiPQ24luno9cLunoCArg` (96.64%): retail reads the script's being through the register that first holds TheWScriptMan and builds the instance lookup in a2; ours uses the saved copy and v0. Tried: locals in both orders, a reference, a const being, inline helpers and the lookup written out.
 - `IsGamePathFunc__FiPQ24luno9cLunoCArg`, `IsGameModeFunc__FiPQ24luno9cLunoCArg`, `IsGameEventFunc__FiPQ24luno9cLunoCArg` (99.34% each): only the registers holding `numArgs` and the result pointer are swapped (retail s1 = numArgs, ours s1 = result). Tried: the helper returning bool and int, a result local, a bool local, returning the cLunoVar through a local, and passing the argument through a local.
 - `MovieFunc__FiPQ24luno9cLunoCArg` (96.90%): retail keeps the dead test `InstId != invalid` (lw, nor) after the argument loop; ours drops it. PS2 plays no movie here.
 - `FrameUpdateEventFunc__FiPQ24luno9cLunoCArg` (96.51%): the node-null branch differs in delay-slot filling (retail beqz with the argument load in the slot, ours beqzl).

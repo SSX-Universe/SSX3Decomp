@@ -49,6 +49,10 @@ public:
     static bool getHalfPoints(int player) { return mRules.Bragging[player].HalfPoints; }
     static bool getNoUberTricks(int player) { return mRules.Bragging[player].NoUberTricks; }
     static int getStartingPoints(int player) { return mRules.Bragging[player].StartingPoints; }
+    // Unnamed bits 6-8 (the script icons).
+    static bool getUnknownBit6() { return mRules.MyRules.UnknownBit6; }
+    static bool getUnknownBit7() { return mRules.MyRules.UnknownBit7; }
+    static bool getUnknownBit8() { return mRules.MyRules.UnknownBit8; }
     static int getPlayerStartDelaySecs(int player);
     static int getAIStartDelaySecs();
     static int getMaxDelaySecs();

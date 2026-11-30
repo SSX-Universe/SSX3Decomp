@@ -4,6 +4,7 @@
 #include "common.h"
 #include "wscript/wscriptman.h"
 #include "vector.h"
+#include "wscript/wscriptnulltype.h"
 
 struct tInstanceRecord;
 class cBxReplayFrame;
@@ -13,9 +14,23 @@ class Node;
 
 // What a script asks for to attach a rail to an object (PSP layout).
 struct tAddRailData {
+    tAddRailData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        SplineId.m_ID = 0xFFFFFFFF;
+    }
+    tAddRailData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        SplineId.m_ID = 0xFFFFFFFF;
+        Mesh = -1;
+        Null = null;
+    }
+
     /* 0x0 */ tResourceID InstId;
     /* 0x4 */ tResourceID SplineId;
     /* 0x8 */ int Mesh;
+    /* 0xC */ WScriptNullType Null;
 };
 
 // A link in an instance's rail list. Size 0xC, vtable pointer at 0x8. The links of a tModifierBlock are

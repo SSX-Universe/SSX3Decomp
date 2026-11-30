@@ -291,7 +291,7 @@ void cMoveNode::addMagnet(const t4Matrix& transform, float radius, float strengt
 }
 #endif
 
-INCLUDE_ASM("object/movenode", func_00355A78);
+INCLUDE_ASM("object/movenode", func_00355A78__9cMoveNodeP15tInstanceRecord);
 
 INCLUDE_ASM("object/movenode", func_00355AD0);
 
