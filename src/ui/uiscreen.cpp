@@ -3,18 +3,80 @@
 #include "bx/memman.h"
 #include "ui/uithing.h"
 #include "ui/uiscreen.h"
+#include "ui/uiprogress.h"
+#include "ui/uianimation.h"
 #include "refpack.h"
 #include "realmem.h"
 
-INCLUDE_ASM("ui/uiscreen", func_0039C240);
+INCLUDE_ASM("ui/uiscreen", _$_11cUIProgress);
+#ifdef SKIP_ASM
+cUIProgress::~cUIProgress()
+{
+    delete mpObjBackground;
+    delete mpObjKnob;
+}
+#endif
 
-INCLUDE_ASM("ui/uiscreen", func_0039C2C8);
+INCLUDE_ASM("ui/uiscreen", setUIData__11cUIProgressP13tUIBaseObject);
+#ifdef SKIP_ASM
+void cUIProgress::setUIData(tUIBaseObject* data)
+{
+    cUIThing::setUIData(data);
+    mNumValues = 10;
+    mBackWidth = 100;
+}
+#endif
 
-INCLUDE_ASM("ui/uiscreen", func_0039C300);
+INCLUDE_ASM("ui/uiscreen", render2D__11cUIProgressff);
+#ifdef SKIP_ASM
+void cUIProgress::render2D(float x, float y)
+{
+    if (mpObjBackground != 0 && mpObjKnob != 0) {
+        float xPos = x + mPosition.x;
+        float yPos = y + mPosition.y;
+        mpObjBackground->render2D(xPos, yPos);
+        mpObjKnob->render2D(xPos, yPos);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", update__11cUIProgressUs);
+#ifdef SKIP_ASM
+void cUIProgress::update(unsigned short frame)
+{
+    if (mpAnim) {
+        mpAnim->updateThing(this, mAnimPlaybackStatus, frame);
+        mpAnim->updateFrame(mAnimPlaybackStatus);
+    }
+    if (mpObjKnob != 0) {
+        mpObjKnob->update(frame);
+    }
+    if (mpObjBackground != 0) {
+        mpObjBackground->update(frame);
+    }
+}
+#endif
 
-INCLUDE_ASM("ui/uiscreen", func_0039C428);
+INCLUDE_ASM("ui/uiscreen", setValue__11cUIProgressi);
+#ifdef SKIP_ASM
+void cUIProgress::setValue(int value)
+{
+    mValue = value;
+    t3Vector size = t3Vector::Zero;
+    if (mpObjBackground != 0) {
+        mpObjBackground->getSize(size);
+    }
+    if (mpObjKnob != 0 && mNumValues != 0) {
+        bool horizontal = mAttr.mOrientation == 0; // isHorizontal(), inline here
+        if (horizontal) {
+            size.x *= static_cast<float>(mValue) / static_cast<float>(mNumValues);
+        } else {
+            size.y *= static_cast<float>(mValue) / static_cast<float>(mNumValues);
+        }
+        mpObjKnob->setSize(size);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", deleteThread__9cUIThread);
 #ifdef SKIP_ASM
@@ -385,7 +447,23 @@ void cUIScreen::createAllObjects()
 }
 #endif
 
-INCLUDE_ASM("ui/uiscreen", func_0039D008);
+INCLUDE_ASM("ui/uiscreen", createObjectByHashName__9cUIScreenUi);
+#ifdef SKIP_ASM
+cUIThing* cUIScreen::createObjectByHashName(unsigned int hashname)
+{
+    char* entry = reinterpret_cast<char*>(mpObjectBlock) + 4;
+    for (unsigned int i = 0; i < mpObjectBlock->mNumObjects; i++) {
+        tUIBaseObject* data = reinterpret_cast<tUIBaseObject*>(entry);
+        if (data->mHashID == hashname) {
+            cUIThing* thing = createObjectByStruct(data);
+            thing->setHashName(hashname);
+            return thing;
+        }
+        entry += data->mByteSize;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", createObjectByStruct__9cUIScreenP13tUIBaseObject);
 
@@ -447,7 +525,14 @@ cUIThing* cUIScreen::getObjectByHashName(unsigned int hashname)
 }
 #endif
 
-INCLUDE_ASM("ui/uiscreen", func_0039D8C0);
+INCLUDE_ASM("ui/uiscreen", _$_12cUIScrollBar);
+#ifdef SKIP_ASM
+cUIScrollBar::~cUIScrollBar()
+{
+    delete mpObjBackground;
+    delete mpObjKnob;
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", setUIData__12cUIScrollBarP13tUIBaseObject);
 #ifdef SKIP_ASM
