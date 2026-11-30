@@ -16,6 +16,7 @@ public:
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
 
     /* 0x48 */ char mCurrentCtrl; // PSP name (it hides cUIState's)
 };
@@ -41,11 +42,17 @@ public:
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
     virtual void onCreateScreen();
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_0018CDC0();
-    void func_0018D108(int player, float arg1, float arg2);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onUpdate();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    // PSP names, placed by what each body does.
+    void updateWidget();
+    void displayPadConfig(bool isDefault);
+    void vibratePad(char player, float strength1, float strength2);
 
     /* 0x48 */ int mTimer[2];
-    /* 0x50 */ char Unknown50;
+    /* 0x50 */ char mVibrateOn; // one bit per pad
 };
 
 // The game options screen (PSP class). Only what decompiled code uses is declared.
@@ -66,8 +73,9 @@ public:
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
-    // Unnamed (see docs/unnamed_symbols.md); probably the PSP's updateWidget.
-    void func_0018C478();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    void updateWidget();
 };
 
 // The memory card device screen of the options (PSP class and member names). Only what decompiled code uses is
@@ -75,6 +83,13 @@ public:
 class cFEStateOptionsDeviceSelect : public cFEMemCard {
 public:
     cFEStateOptionsDeviceSelect(cUIEngine* engine, int type, bool isSaveScreen, bool online);
+
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
+    virtual void updateDone();
+    virtual void hideActionButtons(bool hide);
+    virtual void hideDeleteButton(bool hide);
+    virtual void hideMainButton(bool hide, bool hideSave);
 
     /* 0x22C */ bool mIsSaveScreen;
     /* 0x230 */ bool mbOnline;
@@ -86,11 +101,34 @@ public:
 extern int D_004A14D4;
 extern int D_004A14D8;
 extern int D_004A14DC;
+extern int D_004A14D0;
+// The two control layout picture names.
+extern const char* D_004A15BC;
+extern const char* D_004A15C0;
+// Checks the typed cheat code; returns 1 when it is one (unnamed; see docs/unnamed_symbols.md).
+int func_00187D38(const char* code);
+extern int D_004A14E0; // set while the save prompt is up
 extern int D_004A3484; // the pad of the last input
 extern int D_004A19D8; // when set, the save and load screen greys out two entries
 
 // 1 when the on-game group of the options is shown (unnamed; see docs/unnamed_symbols.md).
 extern int D_004A1A70;
+
+// The "save the options?" popup (PSP class; vtable D_0046B3D0). Retail expands the constructor in
+// cFEStateOptions::saveOptionPrompt.
+class cKeyboardPopup;
+
+class cFEPopupOptionReset : public cUIState {
+public:
+    cFEPopupOptionReset(cUIEngine* engine, cUIState* parentState) : cUIState(engine, parentState) { mAccept = 0; }
+    virtual ~cFEPopupOptionReset();
+    virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
+    virtual void* getData(int index);
+
+    /* 0x48 */ char mAccept;
+};
 
 // The options screen (retail vtable D_0046C7C0). Only the members used by decompiled code are declared.
 class cFEStateOptions : public cFEState {
@@ -98,10 +136,15 @@ public:
     cFEStateOptions(cUIEngine* engine, bool resetSelection);
     virtual bool onInputBegin(cUIInput* input);
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
+    void saveOptionPrompt(); // PSP name
 
     /* 0x48 */ bool mbToSaveOptionScreen;
     /* 0x4C */ bool mbLetFrameGo;
-    /* 0x50 */ char Unknown50[0x4]; // retail allocates 0x54 bytes
+    /* 0x50 */ cKeyboardPopup* mpKeyboard; // PSP name; the cheat code keyboard
 };
 
 #endif /* FE_FESTATEOPTIONS_H */

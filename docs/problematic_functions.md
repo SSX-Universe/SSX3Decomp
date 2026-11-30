@@ -797,3 +797,9 @@ Retail keeps that zero in an FP register (`mtc1 $zero` then `swc1`). GCC 2.95 st
 a value returned by an inline stays in the register. `int` and `-0.0f` literals, chained assignment, setter
 inlines, initializer lists and the PSP all-parameter constructor did not do it. The original source form is
 unknown. All four functions match.
+## fe/festateoptions: `onPopupEvent__23cFEStateOptionsSaveLoadP8cUIStateUi` (99.74%)
+
+One register: retail loads `SSXApp` into v1 for the second front-end rider, ours into v0. Tried: a second rider local, a block per rider, a `tUnknownFERiderList*` or `cAptFE*` local, and a static inline helper.
+
+`cFEStateOptionsController::vibratePad` matches with the g++ `>?` (max) operator.
+

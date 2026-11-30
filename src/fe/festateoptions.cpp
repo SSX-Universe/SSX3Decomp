@@ -4,6 +4,20 @@
 #include "fe/felocale.h"
 #include "fe/fepopup.h"
 #include "fe/festateoptions.h"
+#include "be/be.h"
+#include "be/beintoption.h"
+#include "be/beintplayer.h"
+#include "input/ps2pad.h"
+#include "ui/uitext.h"
+#include "ui/uistatestack.h"
+#include "ui/uisound.h"
+#include "fe/fecustom.h"
+#include "fe/fefullkeyboard.h"
+#include "apt/aptfe.h"
+#include "ai/rideranim.h"
+#include "ui/uimenu.h"
+
+extern cUISoundInterface D_004A5A58; // the silent default sound interface
 #include "fe/ovstatepause.h"
 #include "ui/uiinput.h"
 #include "fe/feflowstate.h"
@@ -14,7 +28,7 @@
 #include "ui/uithing.h"
 #include "ui/uilistbox.h"
 
-INCLUDE_ASM("fe/festateoptions", func_00187D38);
+INCLUDE_ASM("fe/festateoptions", func_00187D38__FPCc);
 
 INCLUDE_ASM("fe/festateoptions", __15cFEStateOptionsP9cUIEngineb);
 #ifdef SKIP_ASM
@@ -41,8 +55,102 @@ void cFEStateOptions::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetCreate__15cFEStateOptionsP8cUIThing);
+#ifdef SKIP_ASM
+// Tags each menu item with the screen it opens.
+void cFEStateOptions::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("1")) {
+        widget->setMiscData(0x1C);
+    } else if (widget->getHashName() == GetHashValue32("2")) {
+        widget->setMiscData(0x1D);
+    } else if (widget->getHashName() == GetHashValue32("3")) {
+        widget->setMiscData(0x1F);
+    } else if (widget->getHashName() == GetHashValue32("4")) {
+        widget->setMiscData(0x1E);
+    } else if (widget->getHashName() == GetHashValue32("5")) {
+        widget->setMiscData(0x20);
+    } else if (widget->getHashName() == GetHashValue32("6")) {
+        widget->setMiscData(0x24);
+    } else if (widget->getHashName() == GetHashValue32("7")) {
+        widget->setMiscData(0x24);
+    } else if (widget->getHashName() == GetHashValue32("8")) {
+        widget->setMiscData(0x22);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetEvent__15cFEStateOptionsP8cUIThingUi);
+#ifdef SKIP_ASM
+// 7 opens the cheat code keyboard, 8 leaves the screen (asking to save changed options first).
+void cFEStateOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 5:
+        if (widget->getHashName() == GetHashValue32("6")) {
+            mpKeyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(getEngine(), this, false, mCtrlBits);
+            mpKeyboard->setInputText("");
+            mpKeyboard->setStatic("");
+            mpKeyboard->setIncludeKey(static_cast<eScreenFullKeyboard>(0x4B), true, eKeyStateType_Both);
+            getEngine()->getStateStack()->pushPopup(mpKeyboard);
+            break;
+        }
+        if (widget->getHashName() == GetHashValue32("8")) {
+            if (D_004A14E0 == 0 && (D_004A14D0 || D_004A14D4 || D_004A14DC || D_004A14D8)) {
+                saveOptionPrompt();
+                break;
+            }
+            D_004A14E0 = 0;
+            setPendingDelete(true);
+            unsigned int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+            if (!mbToSaveOptionScreen) {
+                break;
+            }
+            if (getEngine()->mpCustomInterface) {
+                static_cast<cFECustom*>(getEngine()->mpCustomInterface)->Unknown0C = 0x18;
+            }
+        }
+        {
+            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
+            if (next != 0) {
+                getEngine()->getStateStack()->push(next);
+            }
+        }
+        break;
+    case 6:
+        if (D_004A14E0 == 0 && (D_004A14D0 || D_004A14D4 || D_004A14DC || D_004A14D8)) {
+            saveOptionPrompt();
+        } else {
+            D_004A14E0 = 0;
+            setPendingDelete(true);
+            unsigned int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+        }
+        break;
+    case 0xD: {
+        int result = func_00187D38(mpKeyboard->mszEditString);
+        cUIEngine* engine = getEngine();
+        cUISoundInterface* sound = &D_004A5A58;
+        if (engine->mpSound) {
+            sound = engine->mpSound;
+        }
+        if (sound) {
+            if (result == 1) {
+                sound->playSound(6);
+            } else {
+                sound->playSound(4);
+            }
+        }
+        mpKeyboard = 0;
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onInputBegin__15cFEStateOptionsP8cUIInput);
 #ifdef SKIP_ASM
@@ -54,10 +162,73 @@ bool cFEStateOptions::onInputBegin(cUIInput* input)
 #endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetMenu__15cFEStateOptionsP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateOptions::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
+{
+    switch (message) {
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    if ((message == 6
+            && static_cast<cUIThing*>(menu->mList.getByIndex(index))->getHashName() == GetHashValue32("8"))
+        || message == 7) {
+        return !mbLetFrameGo ? 1 : 0x101;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onPopupEvent__15cFEStateOptionsP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateOptions::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (event) {
+    case 0x15: {
+        cUIScreen* screen = popup->mpScreen;
+        cUIText* text = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("reset text")));
+        if (text) {
+            text->setUnicodeStringByID(GetHashValue32("kT_FESaveOptionsQuesPS2"));
+        }
+        break;
+    }
+    case 0x16:
+        if (popup->getHashName() == GetHashValue32("111resetopts")) {
+            cUIThing* item = mpScreen->getObjectByHashName(GetHashValue32("8"));
+            if (popup->getData(0)) {
+                if (item) {
+                    mbToSaveOptionScreen = true;
+                    mbLetFrameGo = true;
+                    onWidgetEvent(item, 5);
+                }
+            } else {
+                if (item) {
+                    mbToSaveOptionScreen = false;
+                    mbLetFrameGo = true;
+                    onWidgetEvent(item, 6);
+                }
+            }
+        }
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festateoptions", func_00188E58);
+INCLUDE_ASM("fe/festateoptions", saveOptionPrompt__15cFEStateOptions);
+#ifdef SKIP_ASM
+// Asks whether to save the changed options.
+void cFEStateOptions::saveOptionPrompt()
+{
+    cFEPopupOptionReset* popup = new ("cFEPopupOptionReset", 0x100, 0) cFEPopupOptionReset(getEngine(), this);
+    getEngine()->getStateStack()->pushPopup(popup);
+    D_004A14D0 = 0;
+    D_004A14D4 = 0;
+    D_004A14D8 = 0;
+    D_004A14DC = 0;
+    D_004A14E0 = 1;
+    mbLetFrameGo = false;
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", __19cFEStateOptionsGameP9cUIEngine);
 #ifdef SKIP_ASM
@@ -197,7 +368,7 @@ void cFEStateOptionsHUD::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    func_0018C478();
+    updateWidget();
 }
 #endif
 
@@ -210,6 +381,23 @@ void cFEStateOptionsHUD::onGainFocus(cUIState* state)
 #endif
 
 INCLUDE_ASM("fe/festateoptions", onPopupEvent__18cFEStateOptionsHUDP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateOptionsHUD::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    switch (event) {
+    case 0x15:
+        break;
+    case 0x16:
+        if (popup->getHashName() == GetHashValue32("111resetopts") && popup->getData(2)) {
+            options->defaultHUD();
+            updateWidget();
+            D_004A14D8 = 1;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetMenu__18cFEStateOptionsHUDP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -227,15 +415,75 @@ int cFEStateOptionsHUD::onWidgetMenu(cUIMenu* menu, unsigned int message, unsign
 #endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetEvent__18cFEStateOptionsHUDP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateOptionsHUD::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    switch (event) {
+    case 7: {
+        cFEPopupOptionReset* popup = new ("cFEPopupOptionReset", 0x100, 0) cFEPopupOptionReset(getEngine(), this);
+        getEngine()->getStateStack()->pushPopup(popup);
+        break;
+    }
+    case 6: {
+        options->submit();
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    case 1:
+        widget->setVisible(true);
+        D_004A14D8 = 1;
+        cBEOptionInterface::mOption.iHUDDetail = static_cast<unsigned char>(widget->getMiscData());
+        break;
+    case 2:
+        if (widget->getHashName() == GetHashValue32("1") || widget->getHashName() == GetHashValue32("2")
+            || widget->getHashName() == GetHashValue32("3")) {
+            widget->setVisible(false);
+        }
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018C478__18cFEStateOptionsHUD);
+INCLUDE_ASM("fe/festateoptions", updateWidget__18cFEStateOptionsHUD);
+#ifdef SKIP_ASM
+// Selects the current HUD detail in the menu.
+void cFEStateOptionsHUD::updateWidget()
+{
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    char name[2] = "1";
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
+    if (menu) {
+        for (int i = 0; i < 3; i++) {
+            name[0] = i + '1';
+            cUIThing* item = menu->getObjectByHashName(GetHashValue32(name));
+            if (item) {
+                item->setMiscData(i);
+                if (i == options->getOptions().iHUDDetail) {
+                    item->setVisible(true);
+                    menu->setSelectedByIndex(i);
+                } else {
+                    item->setVisible(false);
+                }
+            }
+        }
+        menu->mAttr.mOrientation = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", __25cFEStateOptionsControllerP9cUIEngine);
 #ifdef SKIP_ASM
 cFEStateOptionsController::cFEStateOptionsController(cUIEngine* engine) : cUIState(engine)
 {
     setHashName(0x1F);
-    Unknown50 = 0;
+    mVibrateOn = 0;
     D_004A14DC = 0;
 }
 #endif
@@ -271,9 +519,9 @@ void cFEStateOptionsController::onCreateScreen()
         list->addEntryByStringID(GetHashValue32("kT_20PresetDefault"), 0);
         list->addEntryByStringID(GetHashValue32("kT_OVRCMNPro"), reinterpret_cast<void*>(1));
     }
-    func_0018D108(0, 0.0f, 0.0f);
-    func_0018D108(1, 0.0f, 0.0f);
-    func_0018CDC0();
+    vibratePad(0, 0.0f, 0.0f);
+    vibratePad(1, 0.0f, 0.0f);
+    updateWidget();
 }
 #endif
 
@@ -281,17 +529,119 @@ INCLUDE_ASM("fe/festateoptions", onDestroyScreen__25cFEStateOptionsController);
 #ifdef SKIP_ASM
 void cFEStateOptionsController::onDestroyScreen()
 {
-    func_0018D108(0, 0.0f, 0.0f);
-    func_0018D108(1, 0.0f, 0.0f);
+    vibratePad(0, 0.0f, 0.0f);
+    vibratePad(1, 0.0f, 0.0f);
     cUIState::onDestroyScreen();
 }
 #endif
 
 INCLUDE_ASM("fe/festateoptions", onPopupEvent__25cFEStateOptionsControllerP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateOptionsController::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    switch (event) {
+    case 0x15:
+        vibratePad(0, 0.0f, 0.0f);
+        vibratePad(1, 0.0f, 0.0f);
+        break;
+    case 0x16:
+        if (popup->getHashName() == GetHashValue32("111resetopts") && popup->getData(2)) {
+            players->defaultCtrl();
+            updateWidget();
+            D_004A14DC = 1;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetEvent__25cFEStateOptionsControllerP8cUIThingUi);
+#ifdef SKIP_ASM
+// 9 is a changed list: the vibration lists buzz the pad, the control lists update the layout picture.
+void cFEStateOptionsController::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    switch (event) {
+    case 7: {
+        cFEPopupOptionReset* popup = new ("cFEPopupOptionReset", 0x100, 0) cFEPopupOptionReset(getEngine(), this);
+        getEngine()->getStateStack()->pushPopup(popup);
+        break;
+    }
+    case 6: {
+        players->submit();
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    case 9: {
+        cUIListBox* list = static_cast<cUIListBox*>(widget);
+        if (widget->getHashName() == GetHashValue32("1lb")) {
+            players->func_00147528(0, list->getCurrentEntryData() != 0);
+            if (players->func_001474E8(0)) {
+                vibratePad(0, 10.0f, 10.0f);
+                mTimer[0] = 60;
+                mVibrateOn |= 1;
+            } else {
+                vibratePad(0, 0.0f, 0.0f);
+            }
+        } else if (widget->getHashName() == GetHashValue32("2lb")) {
+            players->func_00147528(1, list->getCurrentEntryData() != 0);
+            if (players->func_001474E8(1)) {
+                vibratePad(1, 10.0f, 10.0f);
+                mTimer[1] = 60;
+                mVibrateOn |= 2;
+            } else {
+                vibratePad(1, 0.0f, 0.0f);
+            }
+        } else if (widget->getHashName() == GetHashValue32("3lb")) {
+            players->setControllerMapping(0, reinterpret_cast<int>(list->getCurrentEntryData()));
+            displayPadConfig(list->getCurrentEntryData() == 0);
+        } else if (widget->getHashName() == GetHashValue32("4lb")) {
+            players->setControllerMapping(1, reinterpret_cast<int>(list->getCurrentEntryData()));
+            displayPadConfig(list->getCurrentEntryData() == 0);
+        }
+        D_004A14DC = 1;
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetMenu__25cFEStateOptionsControllerP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateOptionsController::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
+{
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    switch (message) {
+    case 9:
+        return 0x100;
+    case 5: {
+        int rider;
+        switch (menu->mScrollItemCurrent) {
+        case 2:
+            rider = 0;
+            break;
+        case 3:
+            rider = 1;
+            break;
+        default:
+            return defaultWidgetMenuResult();
+        }
+        displayPadConfig(players->getControllerMapping(rider) == 0);
+        break;
+    }
+    case 6:
+        return 0;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetPair__25cFEStateOptionsControllerP7cUIPairUi);
 #ifdef SKIP_ASM
@@ -301,13 +651,110 @@ int cFEStateOptionsController::onWidgetPair(cUIPair* pair, unsigned int message)
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018CDC0__25cFEStateOptionsController);
+INCLUDE_ASM("fe/festateoptions", updateWidget__25cFEStateOptionsController);
+#ifdef SKIP_ASM
+// Shows the saved vibration and control settings in the four lists.
+void cFEStateOptionsController::updateWidget()
+{
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    unsigned char index[4];
+    cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("1lb")));
+    if (list) {
+        list->getEntryByData(reinterpret_cast<void*>(players->func_001474E8(0)), &index[0]);
+        list->setCurrentEntryByIndex(index[0]);
+    }
+    list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("2lb")));
+    if (list) {
+        list->getEntryByData(reinterpret_cast<void*>(players->func_001474E8(1)), &index[1]);
+        list->setCurrentEntryByIndex(index[1]);
+    }
+    list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("3lb")));
+    if (list) {
+        list->getEntryByData(reinterpret_cast<void*>(players->getControllerMapping(0)), &index[2]);
+        list->setCurrentEntryByIndex(index[2]);
+        displayPadConfig(players->getControllerMapping(0) == 0);
+    }
+    list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("4lb")));
+    if (list) {
+        list->getEntryByData(reinterpret_cast<void*>(players->getControllerMapping(1)), &index[3]);
+        list->setCurrentEntryByIndex(index[3]);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018CF50);
+INCLUDE_ASM("fe/festateoptions", displayPadConfig__25cFEStateOptionsControllerb);
+#ifdef SKIP_ASM
+// Shows the button layout picture and text for the default or the pro controls.
+void cFEStateOptionsController::displayPadConfig(bool isDefault)
+{
+    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(D_004A15BC));
+    if (thing) {
+        thing->setVisible(isDefault);
+    }
+    thing = mpScreen->getObjectByHashName(GetHashValue32(D_004A15C0));
+    if (thing) {
+        thing->setVisible(!isDefault);
+    }
+    thing = mpScreen->getObjectByHashName(GetHashValue32("default text"));
+    if (thing) {
+        thing->setVisible(isDefault);
+    }
+    thing = mpScreen->getObjectByHashName(GetHashValue32("pro text"));
+    if (thing) {
+        thing->setVisible(!isDefault);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onUpdate__25cFEStateOptionsController);
+#ifdef SKIP_ASM
+// Stops each pad's vibration when its timer runs out.
+void cFEStateOptionsController::onUpdate()
+{
+    cUIState::onUpdate();
+    if (mVibrateOn & 1) {
+        if (mTimer[0] > 0) {
+            mTimer[0]--;
+        } else {
+            mTimer[0] = 0;
+            mVibrateOn &= ~1;
+            vibratePad(0, 0.0f, 0.0f);
+        }
+    }
+    if (mVibrateOn & 2) {
+        if (mTimer[1] > 0) {
+            mTimer[1]--;
+        } else {
+            mTimer[1] = 0;
+            mVibrateOn &= ~2;
+            vibratePad(1, 0.0f, 0.0f);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018D108__25cFEStateOptionsControlleriff);
+INCLUDE_ASM("fe/festateoptions", vibratePad__25cFEStateOptionsControllercff);
+#ifdef SKIP_ASM
+// Sets both vibration motors of a pad from the two test strengths.
+void cFEStateOptionsController::vibratePad(char player, float strength1, float strength2)
+{
+    float scaled1 = strength1 * 0.91333336f - 18.518518f;
+    float clamped1 = 0.0f;
+    if (scaled1 >= 0.0f) {
+        clamped1 = scaled1;
+    }
+    strength2 *= 0.99166667f;
+    cPadDevice* device = 0;
+    if (PadCache != 0) {
+        device = PadCache->PadDevices[player];
+    }
+    if (device->numActuators() == 2) {
+        // g++ max operator; fMax doesn't give this register order.
+        device->setActuator(0, ((strength2 - 0.5f) * 0.01f >? (clamped1 - 2.0f) / 972.2222f) >? 0.0f);
+        device->setActuator(1, ((strength2 - 70.0f) * 0.00625f >? (clamped1 - 100.0f) / 5000.0f) >? 0.0f);
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festateoptions", D_0045DD30);
 
@@ -473,6 +920,51 @@ int cFEStateOptionsSaveLoad::onWidgetMenu(cUIMenu* menu, unsigned int message, u
 #endif
 
 INCLUDE_ASM("fe/festateoptions", onPopupEvent__23cFEStateOptionsSaveLoadP8cUIStateUi);
+#ifdef SKIP_ASM
+// 0x16 starts a new game profile: the player's name, rider and both menu riders are reset.
+void cFEStateOptionsSaveLoad::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (event) {
+    case 0xF:
+        popup->miMiscData = 1;
+        getEngine()->getStateStack()->pop(1);
+        break;
+    case 0x10:
+        popup->miMiscData = 0;
+        getEngine()->getStateStack()->pop(1);
+        break;
+    case 0x15:
+        break;
+    case 0x16:
+        if (popup->miMiscData) {
+            int user = mUserNum;
+            if (user < 0) {
+                user = 0;
+            }
+            cBENewPlayerInterface* players =
+                static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+            players->setPlayerName(user, "");
+            players->submit();
+            cBE::getBE()->newProfile(user);
+            cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(0);
+            rider->func_0019EBA0();
+            rider->func_0019E960(0, 4, 0);
+            rider = SSXApp->m_pAptFE->mRiders.func_001A0548(1);
+            rider->func_0019EBA0();
+            rider->func_0019E960(1, 0, 0);
+            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, (1 << mCurrentCtrl) | 0x100);
+            if (next != 0) {
+                getEngine()->getStateStack()->push(next);
+            }
+            unsigned int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetEvent__23cFEStateOptionsSaveLoadP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -535,16 +1027,169 @@ cFEStateOptionsDeviceSelect::cFEStateOptionsDeviceSelect(cUIEngine* engine, int 
 INCLUDE_ASM("fe/festateoptions", cFEStateOptionsDeviceSelect_onCreateScreen);
 
 INCLUDE_ASM("fe/festateoptions", onWidgetMenu__27cFEStateOptionsDeviceSelectP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateOptionsDeviceSelect::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    switch (message) {
+    case 8:
+        if (mIsSaveScreen && manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            break;
+        }
+    case 6:
+        if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            break;
+        }
+    case 9:
+        return 0x100;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetEvent__27cFEStateOptionsDeviceSelectP8cUIThingUi);
+#ifdef SKIP_ASM
+// 5 chooses a file, 6 cancels and 7 deletes the highlighted one.
+void cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    switch (event) {
+    case 5:
+        if (widget != 0 && !mIsProcessing) {
+            mbChoseToSave = true;
+            if (mScreenStatus == 3 && mMainButtonActive) {
+                mSlot = widget->getMiscData();
+                manager->mFileCursor = mSlot;
+                if (mType == 2 && mIsSaveScreen) {
+                    manager->writeSetFileType(static_cast<tMCFileType>(2), -1);
+                    mIsSavePressed = true;
+                    mIsProcessing = true;
+                    mState = 3;
+                } else if (mType == 1) {
+                    if (manager->mpMemCard->HasFileName(mSlot)) {
+                        manager->readSetFileType(static_cast<tMCFileType>(0));
+                        unknownSlot44();
+                        break;
+                    }
+                } else {
+                    if (manager->mpMemCard->HasFileName(mSlot)) {
+                        manager->readSetFileType(static_cast<tMCFileType>(2));
+                        unknownSlot44();
+                        break;
+                    }
+                }
+                displayStatusPopup();
+            }
+        }
+        break;
+    case 6: {
+        mbChoseToSave = false;
+        cMCOverlayManager* cancelManager = SSXApp->getMCManager();
+        if (mIsProcessing != true && mState != 6) {
+            mIsCancelPressed = true;
+            if (mState == 0 || mState == 2 || mState == 1) {
+                cancelManager->SetState(static_cast<tMCOverlayManagerState>(0));
+            }
+            mState = 6;
+        }
+        break;
+    }
+    case 7:
+        if (mIsProcessing != true && mState != 6 && mIsSaveScreen) {
+            cMCOverlayManager* deleteManager = SSXApp->getMCManager();
+            if (deleteManager->mpMemCard->unknownSlot54(deleteManager->mSelectedDevice)) {
+                mSlot = widget->getMiscData();
+                deleteManager->mFileCursor = mSlot;
+                if (mState == 1 && deleteManager->mpMemCard->HasFileName(mSlot)) {
+                    mIsProcessing = true;
+                    mState = 4;
+                    deleteManager->SetAction(kMCOVAction_LoadSave);
+                    deleteManager->SetState(static_cast<tMCOverlayManagerState>(0x18));
+                }
+            }
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", hideActionButtons__27cFEStateOptionsDeviceSelectb);
+#ifdef SKIP_ASM
+void cFEStateOptionsDeviceSelect::hideActionButtons(bool hide)
+{
+    if (mIsHidden != hide) {
+        bool show = !hide;
+        mpScreen->getObjectByHashName(GetHashValue32("ps2x"))->setVisible(show);
+        if (mIsSaveScreen) {
+            mpScreen->getObjectByHashName(GetHashValue32("btext3"))->setVisible(show);
+            mpScreen->getObjectByHashName(GetHashValue32("btext5"))->setVisible(show);
+            mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(show);
+        } else {
+            mpScreen->getObjectByHashName(GetHashValue32("btext3a"))->setVisible(show);
+        }
+        mIsHidden = hide;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", hideDeleteButton__27cFEStateOptionsDeviceSelectb);
+#ifdef SKIP_ASM
+void cFEStateOptionsDeviceSelect::hideDeleteButton(bool hide)
+{
+    if (mIsSaveScreen) {
+        bool show = !hide;
+        mpScreen->getObjectByHashName(GetHashValue32("btext5"))->setVisible(show);
+        mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(show);
+    }
+    mDeleteButtonActive = !hide;
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", hideMainButton__27cFEStateOptionsDeviceSelectbT1);
+#ifdef SKIP_ASM
+// hide is used on the load screen, hideSave on the save screen.
+void cFEStateOptionsDeviceSelect::hideMainButton(bool hide, bool hideSave)
+{
+    cUIThing* button = mpScreen->getObjectByHashName(GetHashValue32("ps2x"));
+    if (mIsSaveScreen) {
+        bool show = !hideSave;
+        mpScreen->getObjectByHashName(GetHashValue32("btext3"))->setVisible(show);
+        mMainButtonActive = show;
+        button->setVisible(show);
+    } else {
+        bool show = !hide;
+        mpScreen->getObjectByHashName(GetHashValue32("btext3a"))->setVisible(show);
+        mMainButtonActive = show;
+        button->setVisible(show);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", updateDone__27cFEStateOptionsDeviceSelect);
+#ifdef SKIP_ASM
+// Pushes the screen that follows once the card work is over.
+void cFEStateOptionsDeviceSelect::updateDone()
+{
+    if (!mIsDone) {
+        cUICustomInterface* custom = getEngine()->getCustomInterface();
+        int id = mType == 1;
+        if (mIsCancelPressed == true) {
+            id = 0;
+        }
+        if (!mIsLoadDoneOK) {
+            id = 0;
+        }
+        if (mbOnline) {
+            id = 2;
+        }
+        cUIState* next = custom->getPrevState(this, id);
+        if (next != 0) {
+            getEngine()->getStateStack()->pushCheck(next);
+        }
+    }
+    mIsDone = true;
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", displayStatus__27cFEStateOptionsDeviceSelect);
 
