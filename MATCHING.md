@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,354 | 48.68% |
+| Matching | 7,357 | 48.70% |
 | Partial | 170 | 1.13% |
-| Not started | 7,583 | 50.20% |
+| Not started | 7,580 | 50.18% |
 | **Total** | **15,107** | |
 
-Code matched: 1,034,352 of 3,330,556 bytes (31.06%).
+Code matched: 1,037,880 of 3,330,556 bytes (31.16%).
 
 ## Per-file summary
 
@@ -49,9 +49,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `sound/ssxAudio` | 61 | 2 | 20 | 83 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
+| `fe/festateoptions` | 59 | 0 | 1 | 60 |
 | `main/visualeffectsmenu` | 58 | 0 | 22 | 80 |
 | `ai/ai` | 54 | 3 | 3 | 60 |
-| `fe/festateoptions` | 56 | 0 | 4 | 60 |
 | `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
 | `replay/replay` | 53 | 2 | 0 | 55 |
 | `fe/ovstatemap` | 51 | 1 | 7 | 59 |
@@ -27124,7 +27124,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateoptions`
 
-56 matching, 0 partial, 4 not started (60 total)
+59 matching, 0 partial, 1 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27132,6 +27132,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOptionsController::onDestroyScreen` | Matching | 100.00% | 88 |
 | `cFEStateOptionsController::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 208 |
 | `cFEStateOptionsSaveLoad::cFEStateOptionsSaveLoad(cUIEngine *)` | Matching | 100.00% | 64 |
+| `cFEStateOptionsGame::updateWidget` | Matching | 99.99% | 1272 |
 | `cFEStateOptionsSound::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.96% | 1176 |
 | `cFEStateOptionsSound::cFEStateOptionsSound(cUIEngine *)` | Matching | 99.94% | 64 |
 | `cFEStateOptionsHUD::cFEStateOptionsHUD(cUIEngine *)` | Matching | 99.94% | 64 |
@@ -27142,6 +27143,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOptionsGame::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.78% | 992 |
 | `cFEStateOptionsHUD::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.76% | 184 |
 | `cFEStateOptions::onInputBegin(cUIInput *)` | Matching | 99.75% | 16 |
+| `cFEStateOptionsDeviceSelect::displayStatus` | Matching | 99.74% | 1416 |
 | `cFEStateOptionsSound::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.73% | 2736 |
 | `cFEStateOptionsController::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.72% | 720 |
 | `cFEStateOptionsSound::updateWidget` | Matching | 99.62% | 2936 |
@@ -27151,6 +27153,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOptionsDeviceSelect::hideDeleteButton(bool)` | Matching | 99.52% | 168 |
 | `cFEStateOptionsSound::onCreateScreen` | Matching | 99.49% | 320 |
 | `cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.43% | 728 |
+| `cFEStateOptionsGame::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.41% | 840 |
 | `cFEStateOptionsDeviceSelect::onCreateScreen` | Matching | 99.40% | 1384 |
 | `cFEStateOptionsSound::setSoundMode(unsigned int)` | Matching | 99.19% | 496 |
 | `cFEStateOptionsSaveLoad::onPreRender2D` | Matching | 99.13% | 120 |
