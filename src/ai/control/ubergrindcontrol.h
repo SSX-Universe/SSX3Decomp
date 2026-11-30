@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 struct tUberGrindCmd;
 
 // The uber grind control's saved state (PSP names). Size 0x8.
@@ -23,6 +25,8 @@ class cUberGrindControl : public cUberGrindControlState, virtual public cRider {
 public:
     void update(const tUberGrindCmd& cmd);
     void gainFocus(eControlState prev);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_CONTROL_UBERGRINDCONTROL_H */
