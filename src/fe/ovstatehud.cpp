@@ -6,9 +6,26 @@
 #include "fe/ovstatehiscorelist.h"
 #include "render/font.h"
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CBA0);
+INCLUDE_ASM("fe/ovstatehud", __13cOVStateHUD1P);
+#ifdef SKIP_ASM
+cOVStateHUD1P::cOVStateHUD1P() : cUIState(0)
+{
+    Unknown478 = 1.0f;
+    Unknown47C = 1.0f;
+    Unknown480 = 0.0f;
+    Unknown484 = 0.0f;
+    Unknown488 = 1.0f;
+    Unknown48C = 1.0f;
+    mRenderFlags = -1;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", _$_13cOVStateHUD1P);
+#ifdef SKIP_ASM
+cOVStateHUD1P::~cOVStateHUD1P()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", __Q27cUIIcon9tAttrIcon);
 #ifdef SKIP_ASM
@@ -20,7 +37,12 @@ cUIIcon::tAttrIcon::tAttrIcon()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CCE0);
+INCLUDE_ASM("fe/ovstatehud", _$_23cOVState_HEAT_STANDINGS);
+#ifdef SKIP_ASM
+cOVState_HEAT_STANDINGS::~cOVState_HEAT_STANDINGS()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", __23cOVState_HEAT_STANDINGSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -29,7 +51,12 @@ cOVState_HEAT_STANDINGS::cOVState_HEAT_STANDINGS(cUIEngine* engine, tOVStateEnum
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CD70);
+INCLUDE_ASM("fe/ovstatehud", _$_24cOVState_FINAL_STANDINGS);
+#ifdef SKIP_ASM
+cOVState_FINAL_STANDINGS::~cOVState_FINAL_STANDINGS()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", __24cOVState_FINAL_STANDINGSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -38,7 +65,12 @@ cOVState_FINAL_STANDINGS::cOVState_FINAL_STANDINGS(cUIEngine* engine, tOVStateEn
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CE00);
+INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473ED8);
+#ifdef SKIP_ASM
+cUnknownOVState473ED8::~cUnknownOVState473ED8()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473ED8P9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -47,7 +79,12 @@ cUnknownOVState473ED8::cUnknownOVState473ED8(cUIEngine* engine, tOVStateEnum id)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CE90);
+INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473E00);
+#ifdef SKIP_ASM
+cUnknownOVState473E00::~cUnknownOVState473E00()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473E00P9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -58,7 +95,12 @@ cUnknownOVState473E00::cUnknownOVState473E00(cUIEngine* engine, tOVStateEnum id)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CF38);
+INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473D28);
+#ifdef SKIP_ASM
+cUnknownOVState473D28::~cUnknownOVState473D28()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473D28P9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -69,7 +111,12 @@ cUnknownOVState473D28::cUnknownOVState473D28(cUIEngine* engine, tOVStateEnum id)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CFE0);
+INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473C50);
+#ifdef SKIP_ASM
+cUnknownOVState473C50::~cUnknownOVState473C50()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473C50P9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -92,7 +139,12 @@ cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine* engine, tOVStateEnum id) : c
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021D138);
+INCLUDE_ASM("fe/ovstatehud", _$_19cOVStateHiScoreList);
+#ifdef SKIP_ASM
+cOVStateHiScoreList::~cOVStateHiScoreList()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", textf__5cFontffPCce);
 #ifdef SKIP_ASM

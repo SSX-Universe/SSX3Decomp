@@ -9,6 +9,7 @@ class cOVStateHiScoreList : public cOVState {
 public:
     cOVStateHiScoreList();
     cOVStateHiScoreList(cUIEngine* engine, tOVStateEnum id);
+    virtual ~cOVStateHiScoreList();
     virtual void onCreateScreen();
 };
 

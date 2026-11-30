@@ -437,3 +437,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
 - `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
 - `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
+
+## fe/ovstatehud (2026-11-30)
+
+- `tUnknownHUDRiderPart` (0x84 bytes, ctor 0x20EAA0, dtor 0x20EB08): the member at 0x8 of cOVStateHUD1P::tHUDRiderInfo; no source name.
