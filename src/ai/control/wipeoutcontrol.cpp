@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "ai/control/wipeoutcontrol.h"
 #include "eamath.h"
 #include "animation/animsequencer.h"
@@ -536,6 +537,18 @@ void cWipeoutControl::loseFocus(eControlState next)
 }
 #endif
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012E708);
+INCLUDE_ASM("ai/control/wipeoutcontrol", writeToReplayFrame__15cWipeoutControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cWipeoutControl::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cWipeoutControlState*>(this)), sizeof(cWipeoutControlState));
+}
+#endif
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012E740);
+INCLUDE_ASM("ai/control/wipeoutcontrol", readFromReplayFrame__15cWipeoutControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cWipeoutControl::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cWipeoutControlState*>(this)), sizeof(cWipeoutControlState));
+}
+#endif

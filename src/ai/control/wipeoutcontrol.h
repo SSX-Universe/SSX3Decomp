@@ -6,6 +6,8 @@
 #include "ai/rider.h"
 #include "animation/animmodel.h"
 
+class cReplayFramePtr;
+
 struct tWipeoutCmd;
 
 // Getting up after a wipeout: its saved state. Only the members used by decompiled code are declared.
@@ -51,6 +53,8 @@ public:
     float chooseTumbleAnimRate();
     void playWipeoutGroundImpactAnim();
     bool canRecover() const { return RiderState != kRS_Recover; }
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_CONTROL_WIPEOUTCONTROL_H */

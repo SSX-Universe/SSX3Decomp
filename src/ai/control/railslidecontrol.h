@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 // Not mapped yet; sized so that cRailslideControl is 0x10 bytes on the PS2.
 // A rail slide command from the controller (PSP names).
 struct tRailslideCmd {
@@ -39,6 +41,8 @@ public:
     bool checkForUberGrind(int grind);
     bool checkAirMotion(const tRailslideCmd& cmd);
     void playGainFocusAnim(bool isFirst);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_CONTROL_RAILSLIDECONTROL_H */

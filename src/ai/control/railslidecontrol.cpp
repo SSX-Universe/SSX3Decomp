@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "ai/control/railslidecontrol.h"
 #include "animation/animsequencer.h"
 #include "ai/riderhandler.h"
@@ -99,6 +100,18 @@ bool cRailslideControl::checkAirMotion(const tRailslideCmd& cmd)
 }
 #endif
 
-INCLUDE_ASM("ai/control/railslidecontrol", func_00132840);
+INCLUDE_ASM("ai/control/railslidecontrol", writeToReplayFrame__17cRailslideControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cRailslideControl::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cRailslideControlState*>(this)), sizeof(cRailslideControlState));
+}
+#endif
 
-INCLUDE_ASM("ai/control/railslidecontrol", func_00132878);
+INCLUDE_ASM("ai/control/railslidecontrol", readFromReplayFrame__17cRailslideControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cRailslideControl::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cRailslideControlState*>(this)), sizeof(cRailslideControlState));
+}
+#endif
