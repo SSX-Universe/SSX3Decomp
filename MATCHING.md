@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,428 | 49.17% |
-| Partial | 188 | 1.24% |
-| Not started | 7,491 | 49.59% |
+| Matching | 7,444 | 49.28% |
+| Partial | 187 | 1.24% |
+| Not started | 7,476 | 49.49% |
 | **Total** | **15,107** | |
 
-Code matched: 1,056,632 of 3,330,556 bytes (31.73%).
+Code matched: 1,066,192 of 3,330,556 bytes (32.01%).
 
 ## Per-file summary
 
@@ -88,6 +88,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/avalanche` | 35 | 0 | 5 | 40 |
 | `ai/rideranim` | 33 | 1 | 3 | 37 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
+| `fe/festateruleselect` | 33 | 1 | 0 | 34 |
 | `sound/ssxmusic` | 31 | 3 | 6 | 40 |
 | `animation/rideranimbase` | 32 | 1 | 0 | 33 |
 | `replay/frame` | 33 | 0 | 1 | 34 |
@@ -120,7 +121,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistatestack` | 18 | 2 | 2 | 22 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
-| `fe/festateruleselect` | 17 | 2 | 15 | 34 |
 | `object/crowdman3d` | 16 | 3 | 2 | 21 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `visualfx/splashfx` | 12 | 7 | 0 | 19 |
@@ -26786,7 +26786,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNet::func_001A90F0(cUIText *, unsigned short const *, char const *, bool, int, int)` | Matching | 100.00% | 96 |
 | `cFEStateNet::func_001A9150(cUIText *, unsigned int, char const *, bool, int, int)` | Matching | 100.00% | 96 |
 | `cFEStateNet::func_001A92D8(cUIState *, unsigned int)` | Matching | 100.00% | 248 |
-| `func_001A94D8()` | Matching | 100.00% | 8 |
+| `cFEStateNet::func_001A94D8` | Matching | 100.00% | 8 |
 | `cFEStateNet::func_001A94E0(cUIState *, unsigned int)` | Matching | 100.00% | 152 |
 | `cFEStateNet::func_001A9638(cUIState *, unsigned int)` | Matching | 100.00% | 48 |
 | `cFEStateNet::func_001A98B0` | Matching | 100.00% | 8 |
@@ -27381,7 +27381,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateruleselect`
 
-17 matching, 2 partial, 15 not started (34 total)
+33 matching, 1 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27390,20 +27390,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateBraggingRights::onGainTransition(bool)` | Matching | 100.00% | 8 |
 | `cFEStateBraggingRights::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.94% | 72 |
 | `cFEStateBraggingRights::handleEvent(int, void *)` | Matching | 99.92% | 48 |
-| `cFEStateBraggingRights::func_00193DE0(int, int, int)` | Matching | 99.88% | 344 |
+| `cFEStateRuleSelect::updateBE(int, int)` | Matching | 99.91% | 440 |
+| `cFEStateRuleSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.90% | 416 |
 | `cFEStateBraggingRights::func_00193F38(int, int)` | Matching | 99.88% | 328 |
+| `cFEStateBraggingRights::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.75% | 776 |
 | `cFEStateBraggingRights::cFEStateBraggingRights(cUIEngine *)` | Matching | 99.69% | 128 |
+| `cFEStateBraggingRights::onGainFocus(cUIState *)` | Matching | 99.64% | 232 |
+| `cFEStateRuleSelect::updateMenuColor` | Matching | 99.22% | 616 |
+| `cBraggingRightsMenu::func_00192970(cUIScreen *)` | Matching | 99.21% | 912 |
+| `cFEStateBraggingRights::onUpdate` | Matching | 99.18% | 560 |
+| `cFEStateRuleSelect::onCreateScreen` | Matching | 99.17% | 784 |
+| `cFEStateBraggingRights::onCreateScreen` | Matching | 99.13% | 1424 |
+| `cFEStateBraggingRights::func_001A8E40(int, void *)` | Matching | 99.08% | 656 |
+| `cFEStateRuleSelect::setupMenu(signed char)` | Matching | 99.03% | 1408 |
 | `cFEStateBraggingRights::onWidgetCreate(cUIThing *)` | Matching | 98.94% | 680 |
+| `cFEStateRuleSelect::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 98.89% | 576 |
 | `cBraggingRightsMenu::func_001927B0` | Matching | 98.83% | 360 |
+| `cFEStateRuleSelect::getBEData(int)` | Matching | 98.62% | 320 |
+| `cFEStateRuleSelect::checkConflictForMenu(cUIListBox *)` | Matching | 98.48% | 264 |
 | `cFEStateBraggingRights::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 98.05% | 232 |
+| `cFEStateBraggingRights::func_00194080` | Matching | 97.39% | 184 |
+| `cFEStateBraggingRights::func_001DE868(cUIState *)` | Matching | 97.26% | 248 |
 | `cBraggingRightsMenu::setConfirmed(bool)` | Matching | 96.43% | 112 |
+| `cFEStateBraggingRights::func_00194440(cUIState *, unsigned int)` | Matching | 95.41% | 88 |
+| `cFEStateBraggingRights::func_00193DE0(int, int, int)` | Partial | 95.23% | 344 |
 | `cBraggingRightsMenu::cBraggingRightsMenu(void)` | Matching | 95.00% | 80 |
-| `cFEStateBraggingRights::onGainFocus(cUIState *)` | Partial | 93.78% | 232 |
 | `cFEStateRuleSelect::onWidgetPair(cUIPair *, unsigned int)` | Matching | 93.12% | 64 |
 | `cFEStateRuleSelect::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
 | `cBraggingRightsMenu::isItemEnable(int)` | Matching | 87.50% | 32 |
 | `cFEStateBraggingRights::onRender2D` | Matching | 87.50% | 32 |
-| `cFEStateBraggingRights::func_00194080` | Partial | 84.24% | 184 |
 
 ### `fe/festatetitle`
 
