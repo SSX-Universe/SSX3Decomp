@@ -720,3 +720,10 @@ and four statement orders for the rest.
 ## fe/festatenetaccount: `func_001A89B0__11cFEStateNetP8cUIState` (94.42%)
 
 Same instructions; retail copies the state argument into a2 in the second instruction, ours after the saves. Tried: a result local, nested ifs, a local hash name and returning 0 or clearing the argument.
+
+## sound/speechsys: `func_002B1348__17tUnknownSpeechSysP16cMonitorInstance` (98.32%)
+
+Same instructions; retail keeps `this` in s0 and the channel in s1, ours the other way round (and the same sibling,
+`func_002B1268`, matches). Tried: a local for mStreamSys, declaring then assigning the channel, a void* copy of
+instance->mPtr, a float delay, a switch and an early-return form (all the same or worse).
+

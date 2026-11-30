@@ -106,6 +106,19 @@ int func_003D3030(int id);
 void func_003D5508(int id, int value);
 void func_003D6CA0(int bank); // ~cSpeechBank calls it with its bank handle (probably unloads it)
 int func_003D7EC8(int value);
+int func_003D8040(int value);
+int func_003D69F0(void* data); // returns a speech bank handle
+// What func_003D6768 returns; only the member used by decompiled code is declared.
+struct tUnknownSpeechLib {
+    /* 0x00 */ char Unknown00[0x8];
+    /* 0x08 */ int (*Unknown08)();
+};
+tUnknownSpeechLib* func_003D6768(void);
+int func_003D6778(int unknown1, int unknown2, int unknown3);
+void func_003D67F8(void);
+void func_003D6840(int (*callback)(int), int unknown1, int unknown2);
+int func_003D6C58(int count); // the size of the buffer func_003D6C60 takes
+void func_003D6C60(int count, void* buffer);
 
 // Sound files
 void* func_003E1EC8(const char* path, int arg); // loads a sound file's header

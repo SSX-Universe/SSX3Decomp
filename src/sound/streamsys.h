@@ -64,6 +64,7 @@ public:
     /* 0x4 */ int mNumStreams;
     /* 0x8 */ cStreamInstance** mStreamInstance;
     // Unnamed per-stream calls (no PSP counterpart found).
+    void func_002AA910(int stream, int unknown1, int unknown2, int size); // not decompiled yet
     void func_002AAB98(int stream, const char* path);
     void func_002AABD0(int stream);
     void func_002AAC28();

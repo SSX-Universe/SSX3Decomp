@@ -2,6 +2,13 @@
 #include "sound/speechsys.h"
 #include "sound/ssxaudio.h"
 #include "realmem.h"
+#include "filesys.h"
+#include "realtimer.h"
+#include "bx/memman.h"
+#include "bx/bxutil.h"
+#include "debug.h"
+#include <stdio.h>
+#include <string.h>
 
 INCLUDE_ASM("sound/speechsys", __11cSpeechBank);
 #ifdef SKIP_ASM
@@ -25,6 +32,30 @@ cSpeechBank::~cSpeechBank()
 #endif
 
 INCLUDE_ASM("sound/speechsys", func_002AF960__FPCciPv);
+#ifdef SKIP_ASM
+cSpeechBank* func_002AF960(const char* name, int unknown, void* data)
+{
+    char path[0x50];
+    bool ownsData = data == 0;
+    sprintf(path, "%s.hdr", name);
+    if (!data) {
+        if (!BXFILE_exists(path))
+            return 0;
+        data = FILE_load(path, 0);
+    }
+    cSpeechBank* bank = new ("SpeechBank", 0, 0) cSpeechBank;
+    bank->mOwnsData = ownsData;
+    bank->mData = data;
+    bank->mBank = func_003D69F0(data);
+    strcpy(bank->mName, name);
+    char* slash = strrchr(bank->mName, '\\');
+    if (!slash)
+        bank->mBaseName = bank->mName;
+    else
+        bank->mBaseName = slash + 1;
+    return bank;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002AFA58__11cSpeechBanki);
 #ifdef SKIP_ASM
@@ -34,11 +65,74 @@ bool cSpeechBank::func_002AFA58(int bank)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002AFA68);
+INCLUDE_ASM("sound/speechsys", __15cSpeechInstanceiiiiii);
+#ifdef SKIP_ASM
+cSpeechInstance::cSpeechInstance(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4)
+{
+    mStream = stream;
+    Unknown900 = 1;
+    Unknown008 = unknown4;
+    mIndex = index;
+    mNumSlots = 0;
+    mNumBanks = 0;
+    Unknown8C4 = 0;
+    Unknown8C8 = 0;
+    Unknown8CC = 0;
+    Unknown8D0 = 0;
+    Unknown8F4 = 0;
+    Unknown00C[0] = 0;
+    for (int i = 0; i < 4; i++) {
+        mSlots[i].mData = 0;
+        mSlots[i].mLoaded = 0;
+    }
+    D_004A37B4->mStreamSys->func_002AA910(mStream, unknown2, 0, 0x20000);
+    func_002B0088(index, unknown1, unknown3);
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_002AFB38);
+INCLUDE_ASM("sound/speechsys", _$_15cSpeechInstance);
+#ifdef SKIP_ASM
+cSpeechInstance::~cSpeechInstance()
+{
+    int i;
+    for (i = 0; i < mNumBanks; i++) {
+        if (mBanks[i])
+            delete mBanks[i];
+    }
+    D_004A37B8 -= mNumBanks;
+    for (i = 0; i < mNumSlots; i++) {
+        for (int j = 0; j < 2; j++) {
+            if (mSlotData[i][j])
+                MEM_free(mSlotData[i][j]);
+        }
+        if (mSlots[i].mLoaded) {
+            MEM_free(mSlots[i].mData);
+            mSlots[i].mLoaded = 0;
+            mSlots[i].mData = 0;
+        }
+    }
+    D_004A37B4->mStreamSys->func_002AABD0(mStream);
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002AFC88__15cSpeechInstancei);
+#ifdef SKIP_ASM
+void cSpeechInstance::func_002AFC88(int index)
+{
+    if (func_002B0290()) {
+        if (Unknown900) {
+            D_004A37B4->unknownSlot4();
+            if (func_003D7EC8(index))
+                Unknown900 = 0;
+        } else {
+            func_003D8040(index);
+            Unknown900 = 1;
+        }
+    } else {
+        Unknown900 = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002AFD10__15cSpeechInstancei);
 #ifdef SKIP_ASM
@@ -54,6 +148,25 @@ INCLUDE_ASM("sound/speechsys", func_002AFD40);
 INCLUDE_ASM("sound/speechsys", func_002B0088__15cSpeechInstanceiii);
 
 INCLUDE_ASM("sound/speechsys", func_002B0290__15cSpeechInstance);
+#ifdef SKIP_ASM
+int cSpeechInstance::func_002B0290()
+{
+    int state = D_004A37B4->mStreamSys->func_002AAE08(mStream);
+    if (state == 0)
+        return 1;
+    if (state == 1) {
+        if (D_004A37B4->mStreamSys->func_002AB028(mStream))
+        {
+            bool soon = static_cast<int>(D_004A37B4->mStreamSys->func_002AAE78(mStream)) < 500;
+            int result = 0;
+            if (soon)
+                result = state;
+            return result;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B0320__15cSpeechInstance);
 #ifdef SKIP_ASM
@@ -75,9 +188,30 @@ void cSpeechInstance::func_002B0348(const char* name, int unknown, void* data)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002B03B8);
+INCLUDE_ASM("sound/speechsys", func_002B03B8__FPCc);
+#ifdef SKIP_ASM
+int func_002B03B8(const char* name)
+{
+    int language = 0;
+    int length = strlen(name);
+    if (name[length - 4] == '_') {
+        if (name[length - 3] == 'e' && name[length - 2] == 'n' && name[length - 1] == 'g') {
+            language = 1;
+        } else if (name[length - 3] == 'f' && name[length - 2] == 'r' && name[length - 1] == 'n') {
+            language = 2;
+        } else if (name[length - 3] == 'g' && name[length - 2] == 'r' && name[length - 1] == 'm') {
+            language = 3;
+        } else if (name[length - 3] == 's' && name[length - 2] == 'p') {
+            language = 4;
+            if (name[length - 1] != 'n')
+                language = 0;
+        }
+    }
+    return language;
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_002B04D8);
+INCLUDE_ASM("sound/speechsys", func_002B04D8__15cSpeechInstancei);
 
 INCLUDE_ASM("sound/speechsys", func_002B07C0__15cSpeechInstance);
 #ifdef SKIP_ASM
@@ -119,9 +253,34 @@ void tUnknownSpeechSys::func_002B0C78()
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002B0CE0);
+INCLUDE_ASM("sound/speechsys", func_002B0CE0__17tUnknownSpeechSys);
+#ifdef SKIP_ASM
+void tUnknownSpeechSys::func_002B0CE0()
+{
+    int unknown = func_003D6778(0x5622, 0x10, 1);
+    int random = mStreamSys->SndRand();
+    bxLogPrint("SPCH_Init: rNum=%d\n", random);
+    func_003D6840(func_002AF8A8, random, unknown);
+    int size = func_003D6C58(500);
+    mBankMem = MEM_alloc("bank mem", size, 0);
+    func_003D6C60(500, mBankMem);
+    func_003D6768()->Unknown08 = func_003E4E98;
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_002B0DA0);
+INCLUDE_ASM("sound/speechsys", func_002B0DA0__17tUnknownSpeechSys);
+#ifdef SKIP_ASM
+void tUnknownSpeechSys::func_002B0DA0()
+{
+    for (int i = 0; i < 2; i++) {
+        delete mChannels[i];
+        mChannels[i] = 0;
+    }
+    func_003D67F8();
+    MEM_free(mBankMem);
+    mBankMem = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B0E28__17tUnknownSpeechSysi);
 #ifdef SKIP_ASM
@@ -133,7 +292,14 @@ int tUnknownSpeechSys::func_002B0E28(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002B0E60);
+INCLUDE_ASM("sound/speechsys", func_002B0E60__17tUnknownSpeechSysiiiiii);
+#ifdef SKIP_ASM
+void tUnknownSpeechSys::func_002B0E60(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4)
+{
+    mChannels[index] = new ("SpeechInstance", 0, 0)
+        cSpeechInstance(index, stream, unknown1, unknown2, unknown3, unknown4);
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B0F10__17tUnknownSpeechSysii);
 #ifdef SKIP_ASM
@@ -144,7 +310,23 @@ void tUnknownSpeechSys::func_002B0F10(int index, int unknown)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002B0F48);
+INCLUDE_ASM("sound/speechsys", func_002B0F48__17tUnknownSpeechSysi);
+#ifdef SKIP_ASM
+int tUnknownSpeechSys::func_002B0F48(int unknown)
+{
+    for (int i = 0; i < 2; i++) {
+        if (mChannels[i]) {
+            int result = mChannels[i]->func_002B04D8(unknown);
+            if (result >= 0) {
+                if (mCallbackIndex == i)
+                    mCallback(result);
+                return result;
+            }
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B0FE8__17tUnknownSpeechSysii);
 #ifdef SKIP_ASM
@@ -164,9 +346,41 @@ void tUnknownSpeechSys::func_002B1020(int index, int value)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002B1058);
+INCLUDE_ASM("sound/speechsys", func_002B1058__17tUnknownSpeechSysiiPFi_vif);
+#ifdef SKIP_ASM
+void tUnknownSpeechSys::func_002B1058(int index, int unknown1, void (*callback)(int), int unknown2, float unknown3)
+{
+    if (mChannels[index]) {
+        mChannels[index]->Unknown8CC = unknown1;
+        if (unknown3 > 0.0f)
+            mChannels[index]->Unknown8F4 = unknown3;
+        mChannels[index]->Unknown8D0 = unknown2;
+        if (callback) {
+            mCallback = callback;
+            mCallbackIndex = index;
+        }
+        func_003D8040(index);
+        mCallbackIndex = -1;
+        mCallback = 0;
+        mChannels[index]->Unknown8F4 = 0.0f;
+        mChannels[index]->Unknown8CC = 0;
+        mChannels[index]->Unknown8D0 = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_002B1128);
+INCLUDE_ASM("sound/speechsys", func_002B1128__17tUnknownSpeechSysi);
+#ifdef SKIP_ASM
+void tUnknownSpeechSys::func_002B1128(int index)
+{
+    if (mChannels[index]) {
+        D_004A37BC = 1;
+        for (int i = 0; i < 4; i++)
+            func_002B1058(index, 0, 0, 0, 0.0f);
+        D_004A37BC = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B11B0__FPvi);
 #ifdef SKIP_ASM
@@ -206,9 +420,45 @@ int tUnknownSpeechSys::func_002B1248(cMonitorInstance* instance)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002B1268);
+INCLUDE_ASM("sound/speechsys", func_002B1268__17tUnknownSpeechSysP16cMonitorInstance);
+#ifdef SKIP_ASM
+int tUnknownSpeechSys::func_002B1268(cMonitorInstance* instance)
+{
+    cSpeechInstance* channel = static_cast<cSpeechInstance*>(instance->mPtr);
+    if (mStreamSys->func_002AB150(D_004A37B4->func_002B1220(channel->mIndex)) != instance->mData1) {
+        D_004A37B4->mStreamSys->MONITOR_Create(
+            200, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&tUnknownSpeechSys::func_002B1268),
+            instance->mPtr, instance->mData1, instance->mData2, 0, 0);
+        return 1;
+    }
+    if (instance->mData2 != -1) {
+        float* volume = func_002BACF8(channel->mIndex, instance->mData2, channel->Unknown8D0);
+        if (volume)
+            mStreamSys->func_002AB0D0(channel->mStream, volume);
+    }
+    return func_002B1248(instance);
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_002B1348);
+INCLUDE_ASM("sound/speechsys", func_002B1348__17tUnknownSpeechSysP16cMonitorInstance);
+#ifdef SKIP_ASM
+int tUnknownSpeechSys::func_002B1348(cMonitorInstance* instance)
+{
+    cSpeechInstance* channel = static_cast<cSpeechInstance*>(instance->mPtr);
+    if (mStreamSys->func_002AAE08(channel->mStream) - 1 > 0) {
+    if (mStreamSys->func_002AB028(channel->mStream)) {
+        int delay = static_cast<int>(mStreamSys->func_002AAE78(channel->mStream));
+        D_004A37B4->mStreamSys->MONITOR_Create(
+            delay, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&tUnknownSpeechSys::func_002B1348),
+            channel, instance->mData1, instance->mData2, 0, 0);
+        return 1;
+    }
+    if (mStreamSys->func_002AB150(D_004A37B4->func_002B1220(channel->mIndex)) != instance->mData1)
+        return 0;
+    }
+    return func_002B1268(instance);
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B1428__17tUnknownSpeechSys);
 #ifdef SKIP_ASM
@@ -265,8 +515,8 @@ void tUnknownSpeechSys::func_002B16A0(int channel, int value)
 {
     for (int i = 0; i < 10; i++) {
         if (mEntries[i].mActive && mEntries[i].mChannel == channel && mEntries[i].Unknown0C == value) {
-            Unknown00C = 0;
-            Unknown010 = -1;
+            mCallback = 0;
+            mCallbackIndex = -1;
             mChannels[channel]->Unknown8F4 = 0;
             mChannels[channel]->Unknown8CC = 0;
             mChannels[channel]->Unknown8D0 = 0;
