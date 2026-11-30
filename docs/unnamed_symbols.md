@@ -324,6 +324,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/festatenetconfig: `func_001B0F28(int)` returns a character's index in the ten characters at D_00440F68.
 - ui/uistatestack: `cUIStateStack::func_0039F600` and `func_0039F698` walk from the first state through the explicit ones; 3760 and 37D8 call 0039F600 before pushing a screen.
 | `func_00258C00` | `cGameComm` member: while connected with no error, counts Unknown054[0] up and sends command packet (type 3) command 2. |
+| `func_00258F20__9cGameCommiUi` | `cGameComm` member: takes the AI tick and a checksum; cAI::onlineAICheck calls it once a second. |
 - replay: `0x00270E68` `cReplay::func_00270E68()`: calls func_00270F20, clears the save state at +0x638..+0x680 and sets +0x684 to 0xDEADBEEF; cFEMemCard::writeStart calls it before a replay is saved.
 - sound/ssxAudio: `func_00287410__9cSSXAudioi` sets controls 1, 8 and (outside WP ambience) 2 from a 0..11 setting; cFEMemCard::readDone passes iRadioBigVolume. `func_00287520__9cSSXAudioi` sets keVolumeControl_Character from iCharVolume. `func_00287558__9cSSXAudiob` turns control 2 on or off; readDone passes iUseDJSpeech.
 - `0x004A19B8` `D_004A19B8`: bool that cFEMemCard::callbackReadUpdate sets just before cBE::readFromData loads a replay file back end data.

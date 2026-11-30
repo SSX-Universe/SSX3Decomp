@@ -4,6 +4,7 @@
 #include "common.h"
 
 class cInput;
+class cInputMap;
 class cInputPad;
 
 // Keeps the pads of the machines in a game in step. Members from the PSP debug info; the PS2 build has no
@@ -32,6 +33,8 @@ public:
     // Queues a local pad and returns the input the game should read in its place.
     ~cInputSync();
     cInput* createlocalinput(cInput* input);
+    // The input for a pad on another machine, fed from the sample queue.
+    cInput* createremoteinput(cInputMap* map);
 
     /* 0x00 */ int sendlimit;
     /* 0x04 */ int latency;

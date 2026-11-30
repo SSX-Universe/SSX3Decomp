@@ -3796,6 +3796,7 @@ gameEnded__9cGameComm = 0x00258A48; //type:func
 gameExit__9cGameComm = 0x00258AE0; //type:func
 func_00258C00__9cGameComm = 0x00258C00; //type:func
 func_00258CB0__9cGameComm = 0x00258CB0; //type:func
+func_00258F20__9cGameCommiUi = 0x00258F20; //type:func
 func_002591B8__Fv = 0x002591B8; //type:func
 func_002591D0__Fv = 0x002591D0; //type:func
 func_00259288 = 0x00259288;
