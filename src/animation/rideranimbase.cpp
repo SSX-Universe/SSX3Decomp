@@ -68,7 +68,13 @@ tGameAnimDataID cAIAnimEventMap::mapAIDToGAD(tAIAnimID anim, unsigned int filter
 }
 #endif
 
-INCLUDE_ASM("animation/rideranimbase", func_00311860);
+INCLUDE_ASM("animation/rideranimbase", func_00311860__15cAIAnimEventMap9tAIAnimID);
+#ifdef SKIP_ASM
+const char* cAIAnimEventMap::func_00311860(tAIAnimID anim)
+{
+    return "--error--";
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", initAIAnimEventMap__14cRiderAnimBase);
 #ifdef SKIP_ASM
@@ -79,7 +85,14 @@ void cRiderAnimBase::initAIAnimEventMap()
 }
 #endif
 
-INCLUDE_ASM("animation/rideranimbase", func_003118A8);
+INCLUDE_ASM("animation/rideranimbase", purgeAIAnimEventMap__14cRiderAnimBase);
+#ifdef SKIP_ASM
+void cRiderAnimBase::purgeAIAnimEventMap()
+{
+    delete AIAnimEventMap;
+    AIAnimEventMap = 0;
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", __14cRiderAnimBase);
 #ifdef SKIP_ASM
@@ -105,11 +118,32 @@ cRiderAnimBase::~cRiderAnimBase()
 }
 #endif
 
-INCLUDE_ASM("animation/rideranimbase", func_003119E8);
+INCLUDE_ASM("animation/rideranimbase", getSequencer__14cRiderAnimBase18tAIAnimSequencerID);
+#ifdef SKIP_ASM
+cAnimSequencer* cRiderAnimBase::getSequencer(tAIAnimSequencerID sequencer)
+{
+    return &Sequencer[sequencer];
+}
+#endif
 
-INCLUDE_ASM("animation/rideranimbase", func_003119F8);
+INCLUDE_ASM("animation/rideranimbase", getAIAnimSequencerName__C14cRiderAnimBase9tAIAnimID);
+#ifdef SKIP_ASM
+extern const char* D_0044AF80[kSEQR_Num]; // the sequencers' names
 
-INCLUDE_ASM("animation/rideranimbase", func_00311A30);
+const char* cRiderAnimBase::getAIAnimSequencerName(tAIAnimID anim) const
+{
+    tAIAnimSequencerID sequencer = cAIAnimEventMap::getSequencerID(anim);
+    return D_0044AF80[sequencer];
+}
+#endif
+
+INCLUDE_ASM("animation/rideranimbase", getAIAnimName__C14cRiderAnimBase9tAIAnimID);
+#ifdef SKIP_ASM
+const char* cRiderAnimBase::getAIAnimName(tAIAnimID anim) const
+{
+    return cAIAnimEventMap::func_00311860(anim);
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", reset__14cRiderAnimBase);
 #ifdef SKIP_ASM
@@ -161,10 +195,47 @@ void cRiderAnimBase::changeHeadingOffset(float heading)
 #endif
 
 INCLUDE_ASM("animation/rideranimbase", changeOrientationOffset__14cRiderAnimBaseRC5tPose);
+#ifdef SKIP_ASM
+// Applies offset on top of the orientation offset of every playing sequence.
+void cRiderAnimBase::changeOrientationOffset(const tPose& offset)
+{
+    for (int i = 0; i < kSEQR_Num; i++) {
+        int j = 0;
+        if (j < Sequencer[i].NumPlaying) {
+            do {
+                cAnimSequence* current = Sequencer[i].getSequence(j);
+                cAnimSequence* result = Sequencer[i].getSequence(j);
+                result->OrientationOffset = offset * current->OrientationOffset;
+                j++;
+            } while (j < Sequencer[i].NumPlaying);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("animation/rideranimbase", func_00311D88);
+INCLUDE_ASM("animation/rideranimbase", changeIsFlipped__14cRiderAnimBaseb);
+#ifdef SKIP_ASM
+void cRiderAnimBase::changeIsFlipped(bool flipped)
+{
+    for (int i = 0; i < kSEQR_Num; i++) {
+        int j = 0;
+        if (j < Sequencer[i].NumPlaying) {
+            do {
+                Sequencer[i].getSequence(j++)->IsFlipped = flipped;
+            } while (j < Sequencer[i].NumPlaying);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("animation/rideranimbase", func_00311E38);
+INCLUDE_ASM("animation/rideranimbase", removeAll__14cRiderAnimBase18tAIAnimSequencerID);
+#ifdef SKIP_ASM
+void cRiderAnimBase::removeAll(tAIAnimSequencerID sequencer)
+{
+    Sequencer[sequencer].expireAll();
+    CurrentAnimID[sequencer] = kAID_Invalid;
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", blendOutAll__14cRiderAnimBase18tAIAnimSequencerIDf);
 #ifdef SKIP_ASM
@@ -177,6 +248,79 @@ void cRiderAnimBase::blendOutAll(tAIAnimSequencerID sequencer, float blendTime)
 #endif
 
 INCLUDE_ASM("animation/rideranimbase", onInput__14cRiderAnimBaseP14cAnimSequencer9tAIAnimIDG7tAnimIDbfi);
+#ifdef SKIP_ASM
+// Starts anim on sequencer, tagging it from the animation file and cross-fading from what was playing. A
+// matching sequence still fading out hands its sub-animations and weight to the new one.
+tAIAnimID cRiderAnimBase::onInput(cAnimSequencer* sequencer, tAIAnimID anim, tAnimID animID, bool restart,
+                                  float blendIn, int priority)
+{
+    if (blendIn == 0.0f) {
+        sequencer->expireAll();
+    }
+    cAnimSequence* sequence;
+    if (cAIAnimEventMap::getUpdateRule(anim) == 2) {
+        sequence = sequencer->playAndLoop(anim, animID, 0.0f);
+    } else {
+        sequence = sequencer->playAndHold(anim, animID, 0.0f);
+        if (cAIAnimEventMap::getUpdateRule(anim) == 0 || cAIAnimEventMap::getExpireRule(anim) != 0) {
+            sequence->addEndTrigger(63);
+        }
+    }
+    sequence->IsFlipped = IsFlipped;
+    sequence->OrientationOffset = OrientationOffset;
+    sequence->Mask = GraftingMask;
+    sequence->TimeScale = FrameRateFactor;
+    sequence->setWeight(1.0f);
+    sequence->EndFadeTime = cAIAnimEventMap::getBlendOutTime(anim);
+    sequence->Priority = priority;
+    int numTags = cAnimDataBase::getAnimDataBase()->getNumTags(animID);
+    for (int i = 0; i < numTags; i++) {
+        sequence->addTrigger(cAnimDataBase::getAnimDataBase()->getTagTime(animID, i), i);
+    }
+    if (sequencer->NumPlaying == 1) {
+        float emptyBlendIn = cAIAnimEventMap::getEmptySeqrBlendInTime(anim);
+        if (emptyBlendIn != 0.0f) {
+            sequence->setWeight(0.0f);
+            sequence->fadeWeight(1.0f, emptyBlendIn);
+        }
+    } else if (blendIn != 0.0f) {
+        cAnimSequence* match = 0;
+        for (int i = 1; i < sequencer->NumPlaying; i++) {
+            cAnimSequence* old = sequencer->getSequence(i);
+            old->removeEndTrigger(63);
+            old->fadeOutAndExpire(blendIn);
+            int rule = cAIAnimEventMap::getUpdateRule(anim);
+            bool replaceable =
+                old->SubAnims[0].AnimID == sequence->SubAnims[0].AnimID || (rule != 0 && rule != 2 && rule != 1);
+            if (replaceable) {
+                if (old->SequenceID == sequence->SequenceID && old->Mask == sequence->Mask
+                    && old->IsFlipped == sequence->IsFlipped
+                    && old->OrientationOffset == sequence->OrientationOffset) {
+                    match = old;
+                }
+            }
+        }
+        if (match != 0 && !restart) {
+            for (int j = 0; j < 3; j++) {
+                if (match->SubAnims[j].IsActive) {
+                    sequence->setSubAnim(j, match->SubAnims[j].AnimID);
+                    sequence->setSubAnimTime(j, match->SubAnims[j].Time);
+                    sequence->setSubAnimWeight(j, match->SubAnims[j].Weight);
+                }
+            }
+            sequence->setWeight(match->CurrentWeight);
+            if (match->CurrentWeight < 1.0f) {
+                sequence->fadeWeight(1.0f, blendIn * (1.0f - match->CurrentWeight));
+            }
+            sequencer->expire(match);
+        } else {
+            sequence->setWeight(0.0f);
+            sequence->fadeWeight(1.0f, blendIn);
+        }
+    }
+    return anim;
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", updateAnimation__14cRiderAnimBasefb);
 #ifdef SKIP_ASM

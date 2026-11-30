@@ -116,6 +116,7 @@ public:
     void setSubAnimTimeScale(int index, float scale);
     void resetSubAnim(int index);
     bool isEndEventSet() { return EndEvent; }
+    void setWeight(float weight) { CurrentWeight = TargetWeight = weight; }
     void setTimeScale(float scale) { TimeScale = scale; }
     float getTime(int index) { return SubAnims[index].Time; }
     float getTotalTime(int index) { return SubAnims[index].TotalTime; }

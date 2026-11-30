@@ -133,6 +133,8 @@ struct __attribute__((aligned(16))) t4Vector {
     static const t4Vector YAxis;  // (0, 1, 0, 0)
     static const t4Vector ZAxis;  // (0, 0, 1, 0)
 
+    // PSP t4vect::operator==
+    bool operator==(const t4Vector& v) const { return x == v.x && y == v.y && z == v.z && w == v.w; }
     // PSP t4vect::operator!=
     bool operator!=(const t4Vector& v) const { return x != v.x || y != v.y || z != v.z || w != v.w; }
 
@@ -760,6 +762,9 @@ struct tPose {
 
     static const tPose Identity;
 
+    // PSP tPose::operator==: the rotation, then the position.
+    bool operator==(const tPose& other) const { return Q == other.Q && P == other.P; }
+
     // The pose as a matrix: the rotation rows from Q (which must be unit length), then P as the offset row
     // (VU0; tPose::matrix(t4Matrix&) const in the PSP build). noreorder inside the block: retail never lets the
     // assembler move the last sqc2 into a following delay slot.
@@ -806,5 +811,14 @@ struct tPose {
             : "memory");
     }
 };
+
+// b's pose placed in a's frame (operator*(const tPose&, const tPose&) in the PSP build).
+inline tPose operator*(const tPose& a, const tPose& b)
+{
+    tPose result;
+    result.Q = static_cast<const tquat&>(a.Q) * b.Q;
+    result.P = static_cast<const tquat&>(a.Q).xform(b.P - t4Vector::Origin) + a.P;
+    return result;
+}
 
 #endif /* VECTOR_H */
