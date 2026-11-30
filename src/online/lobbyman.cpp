@@ -486,7 +486,7 @@ INCLUDE_ASM("online/lobbyman", func_00263828);
 
 INCLUDE_ASM("online/lobbyman", func_00263998);
 
-INCLUDE_ASM("online/lobbyman", _$_9cUISlider);
+INCLUDE_ASM("online/lobbyman", func_002639B0);
 
 INCLUDE_ASM("online/lobbyman", func_002639E0);
 
@@ -796,7 +796,7 @@ INCLUDE_RODATA("online/lobbyman", D_00481090);
 
 INCLUDE_RODATA("online/lobbyman", D_004810A0);
 
-INCLUDE_RODATA("online/lobbyman", _vt$9cUISlider);
+INCLUDE_RODATA("online/lobbyman", D_004810B0);
 
 INCLUDE_RODATA("online/lobbyman", D_004810C8);
 

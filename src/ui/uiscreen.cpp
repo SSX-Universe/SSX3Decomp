@@ -580,5 +580,5 @@ void cUIScrollBar::setScrollVisibile(bool visible)
 }
 #endif
 
-INCLUDE_ASM("ui/uiscreen", func_0039DF28);
+INCLUDE_ASM("ui/uiscreen", _$_9cUISlider);
 
