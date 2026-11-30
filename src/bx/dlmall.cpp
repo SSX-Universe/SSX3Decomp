@@ -737,7 +737,13 @@ void* cDynamicMemMan::dlmorecore(long increment)
 }
 #endif
 
-INCLUDE_ASM("bx/dlmall", func_00320038);
+INCLUDE_ASM("bx/dlmall", alloc__14cDynamicMemManUi);
+#ifdef SKIP_ASM
+void* cDynamicMemMan::alloc(unsigned int size)
+{
+    return dlmalloc(size);
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", allocAlign__14cDynamicMemManUiUi);
 #ifdef SKIP_ASM
@@ -755,7 +761,14 @@ void* cDynamicMemMan::allocAlignHdr(unsigned int alignment, unsigned int size, u
 }
 #endif
 
-INCLUDE_ASM("bx/dlmall", func_00320098);
+INCLUDE_ASM("bx/dlmall", isBlock__14cDynamicMemManPv);
+#ifdef SKIP_ASM
+bool cDynamicMemMan::isBlock(void* ptr)
+{
+    char* end = Heap + HeapSize;
+    return ptr > Heap && ptr < end;
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", free__14cDynamicMemManPv);
 #ifdef SKIP_ASM

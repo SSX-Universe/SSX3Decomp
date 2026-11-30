@@ -4,6 +4,7 @@
 #include "common.h"
 #include "vector.h"
 #include "intersect/overlaplist.h"
+#include "wscript/wscriptman.h"
 
 struct tLightRecord;
 class cBXNash;
@@ -11,9 +12,9 @@ struct tWorldPainterQuery;
 
 // Size 0x40.
 struct tOverlapListNode {
-    tOverlapListNode() { RID = 0xFFFFFFFF; }
+    tOverlapListNode() { RID.m_ID = 0xFFFFFFFF; }
 
-    /* 0x00 */ unsigned int RID; // tResourceID::m_ID
+    /* 0x00 */ tResourceID RID;
     /* 0x04 */ int iTick;
     /* 0x10 */ tBoundBox box;
     /* 0x30 */ cOverlapList* pOverlapList;
@@ -21,9 +22,9 @@ struct tOverlapListNode {
 
 // A cached light result. Size 0x180 on the PS2 (0x90 in the PSP build, whose member names these are).
 struct tLightCacheEntry {
-    tLightCacheEntry() { RID = 0xFFFFFFFF; }
+    tLightCacheEntry() { RID.m_ID = 0xFFFFFFFF; }
 
-    /* 0x000 */ unsigned int RID; // tResourceID::m_ID
+    /* 0x000 */ tResourceID RID;
     /* 0x004 */ int iTick;
     /* 0x008 */ char Unknown008[0xA8]; // includes RTlightInfo (PSP)
     /* 0x0B0 */ t4Vector pos;
@@ -42,6 +43,8 @@ public:
     void initLightCache();
     void purgeLightCache();
     void flushOverlapCache();
+    // The entry last used before tick, taken out of the hash table to be reused.
+    tLightCacheEntry* evictHashTableEntry(int tick);
     // False when position is out of the light's range. cosAngle, if wanted, is the cosine between the
     // light's direction and the direction from the light to position.
     bool CalcLightDist(const t4Vector* position, const tLightRecord* light, float* distance,

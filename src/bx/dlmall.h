@@ -66,6 +66,8 @@ public:
     unsigned int dlmalloc_usable_size(void* ptr);
     void init(void* heap, unsigned int size);
     void free(void* ptr);
+    void* alloc(unsigned int size);
+    bool isBlock(void* ptr); // whether the pointer lies inside the heap
     void dlfree(void* ptr);
     // Gives memory above the top chunk's first pad bytes back to the heap; returns 1 if any was released.
     int sYSTRIm(unsigned int pad, malloc_state* av);

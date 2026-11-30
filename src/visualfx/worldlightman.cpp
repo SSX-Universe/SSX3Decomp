@@ -41,14 +41,14 @@ void cWorldLightMan::initLightCache()
     unsigned int i;
     for (i = 0; i < 8; i++)
     {
-        OverlapNodeList[i].RID = 0xFFFFFFFF;
+        OverlapNodeList[i].RID.m_ID = 0xFFFFFFFF;
         OverlapNodeList[i].iTick = 0;
         OverlapNodeList[i].pOverlapList = new ("RTLOverlapList", 0x20000000, 0) cOverlapList(m_pNash);
     }
     for (i = 0; i < 32; i++)
     {
         LightCacheArray[i].iTick = 0;
-        LightCacheArray[i].RID = 0xFFFFFFFF;
+        LightCacheArray[i].RID.m_ID = 0xFFFFFFFF;
         LightCacheArray[i].pos = t4Vector::Zero;
         LightCacheArray[i].pOverlapNode = 0;
         LightCacheArray[i].pNext = 0;
@@ -81,12 +81,38 @@ void cWorldLightMan::flushOverlapCache()
 {
     for (unsigned int i = 0; i < 8; i++)
     {
-        OverlapNodeList[i].RID = 0xFFFFFFFF;
+        OverlapNodeList[i].RID.m_ID = 0xFFFFFFFF;
     }
 }
 #endif
 
-INCLUDE_ASM("visualfx/worldlightman", func_002F59D0);
+INCLUDE_ASM("visualfx/worldlightman", evictHashTableEntry__14cWorldLightMani);
+#ifdef SKIP_ASM
+tLightCacheEntry* cWorldLightMan::evictHashTableEntry(int tick)
+{
+    tLightCacheEntry* oldest = 0;
+    int oldestTick = tick + 1;
+    for (unsigned int i = 0; i < 32; i++) {
+        if (LightCacheArray[i].iTick < oldestTick) {
+            oldestTick = LightCacheArray[i].iTick;
+            oldest = &LightCacheArray[i];
+        }
+    }
+    int hash = oldest->RID.m_Index & 0x1F;
+    if (oldest->pPrev == 0) {
+        LightCacheHashTable[hash] = oldest->pNext;
+        if (oldest->pNext) {
+            oldest->pNext->pPrev = 0;
+        }
+    } else if (oldest->pNext == 0) {
+        oldest->pPrev->pNext = 0;
+    } else {
+        oldest->pPrev->pNext = oldest->pNext;
+        oldest->pNext->pPrev = oldest->pPrev;
+    }
+    return oldest;
+}
+#endif
 
 INCLUDE_ASM("visualfx/worldlightman", func_002F5A70);
 
