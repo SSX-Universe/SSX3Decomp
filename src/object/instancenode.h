@@ -67,6 +67,8 @@ struct tModelRecord {
     /* 0xC */ int m_MaterialBlock;
     /* 0x10 */ char Unknown10[0x4];
     /* 0x14 */ float m_fAnimTime; // the length of the model's animation (PSP 0x1C)
+    /* 0x18 */ char Unknown18[0xC];
+    /* 0x24 */ int m_iPacketData; // the model's DMA chains; an offset from the record until resolved
 };
 
 struct tInstanceAudio;
@@ -95,7 +97,8 @@ struct tInstanceRecord {
     /* 0x90 */ char Unknown90[0x2];
     /* 0x92 */ unsigned short Unknown92; // the high byte indexes cAvalanche::m_nodeList
     /* 0x94 */ int m_MaterialBlock; // PSP 0xA8, the model's material block
-    /* 0x98 */ char Unknown98[0x8]; // size of the record is 0xA0
+    /* 0x98 */ int m_iPacketData; // the instance's DMA chains; an offset from the record until resolved
+    /* 0x9C */ char Unknown9C[0x4]; // size of the record is 0xA0
 };
 
 // The free list threads through the first word of each unused instance record.

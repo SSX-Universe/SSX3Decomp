@@ -154,7 +154,11 @@ struct tSphTreeList {
 
 // One draw context of a mesh (PSP names). Only the members used by decompiled code are declared.
 struct tMeshContextRecord {
-    /* 0x0 */ short m_sMaterialIndex;
+    union {
+        /* 0x0 */ short m_sMaterialIndex;
+        /* 0x0 */ int m_iFlags; // bits 17-18 ask for the extra packets (cPspChunkResolve)
+    };
+    /* 0x4 */ int m_iPacketData; // an offset into the model's DMA chains
 };
 
 // A mesh context reference: an offset from the start of its model until it's resolved.
@@ -213,6 +217,13 @@ struct tParticleInstanceRecord;
 struct tSplineRecord;
 struct tCollideModelRecord;
 class cWorld;
+
+// One quadword of a DMA chain: the tag (quadword count in bits 0-15, ID in bits 28-30, the address in the
+// second word), then two VIF codes. No source name.
+union tUnknownDmaTag {
+    unsigned long Dword[2];
+    int Word[4];
+};
 
 // A mesh, animation or matrix reference of a particle mesh node: an offset from the start of the model until
 // it is resolved (union names descriptive; member names from the PSP build).
@@ -340,7 +351,13 @@ public:
     bool func_003ABF20(tModelRecord* model); // relocates the model's offset at +0x24
     void purge();
     virtual bool resolveInstance(tInstanceRecord* instance);
-    void func_003AC358(tInstanceRecord* instance); // unnamed; see docs/unnamed_symbols.md
+    // Unnamed (docs/unnamed_symbols.md): they patch the VU1 DMA chains of a model or an instance.
+    bool func_003ABF50(tModelRecord* model);
+    bool func_003ABFC0(tMeshRecord* mesh, tModelRecord* model);
+    bool func_003AC048(tMeshContextRecord* context, tModelRecord* model, int index);
+    bool func_003AC358(tInstanceRecord* instance);
+    tUnknownDmaTag* func_003AC438(tInstanceRecord* instance, tModelRecord* model, tUnknownDmaTag* chain);
+    tUnknownDmaTag* func_003AC508(tInstanceRecord* instance, tModelRecord* model, tUnknownDmaTag* chain);
 
     /* 0xC */ char UnknownC[0x8];
 };

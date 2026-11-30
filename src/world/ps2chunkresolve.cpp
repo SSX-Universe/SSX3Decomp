@@ -4,12 +4,142 @@
 #include "world/worldcache.h"
 
 INCLUDE_ASM("world/ps2chunkresolve", func_003ABF20__16cPspChunkResolveP12tModelRecord);
+#ifdef SKIP_ASM
+bool cPspChunkResolve::func_003ABF20(tModelRecord* model)
+{
+    model->m_iPacketData += reinterpret_cast<int>(model);
+    func_003ABF50(model);
+    return true;
+}
+#endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003ABF50);
+INCLUDE_ASM("world/ps2chunkresolve", func_003ABF50__16cPspChunkResolveP12tModelRecord);
+#ifdef SKIP_ASM
+bool cPspChunkResolve::func_003ABF50(tModelRecord* model)
+{
+    int numMeshes = model->m_iNumMeshes;
+    tMeshHeirarchyRecord* node = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    for (int i = 0; i < numMeshes; i++, node++) {
+        if (node->m_Mesh.m_iMesh != 0) {
+            func_003ABFC0(node->m_Mesh.m_pMesh, model);
+        }
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003ABFC0);
+INCLUDE_ASM("world/ps2chunkresolve", func_003ABFC0__16cPspChunkResolveP11tMeshRecordP12tModelRecord);
+#ifdef SKIP_ASM
+bool cPspChunkResolve::func_003ABFC0(tMeshRecord* mesh, tModelRecord* model)
+{
+    tMeshContextID* context = mesh->m_pContexts;
+    for (int i = 0; i < mesh->m_iNumContexts; i++) {
+        func_003AC048(context->m_pContext, model, i);
+        context++;
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC048);
+INCLUDE_ASM("world/ps2chunkresolve", func_003AC048__16cPspChunkResolveP18tMeshContextRecordP12tModelRecordi);
+#ifdef SKIP_ASM
+// VU1 microprogram entry points (VU memory addresses) and the shared packets func_003AD290 builds.
+extern char D_2270[];
+extern char D_22C8[];
+extern char D_00509400[];
+extern char D_00509410[];
+extern char D_00509420[];
+
+// A ref tag for one quadword of a shared packet.
+#define DMA_REF_PACKET(packet) ((static_cast<unsigned long>(reinterpret_cast<unsigned int>(packet)) << 32) | 0x30000001)
+
+// Resolves a mesh context's chain like func_003AC438. A context with the flags, or a tag with bit 31 set,
+// also gets ref tags to the shared packets written in before the end of the chain.
+bool cPspChunkResolve::func_003AC048(tMeshContextRecord* context, tModelRecord* model, int index)
+{
+    bool done = false;
+    bool first = true;
+    bool extra = false;
+    if (context->m_iFlags & 0x60000) {
+        extra = true;
+    }
+    tUnknownDmaTag* chain = reinterpret_cast<tUnknownDmaTag*>(context->m_iPacketData + model->m_iPacketData);
+    long tag;
+    do {
+        tag = chain->Dword[0];
+        switch (static_cast<int>((tag << 4) >> 32) & 7) {
+        case 3: {
+            if (chain->Word[1] & 0x80000000) {
+                extra = true;
+                chain->Word[1] &= 0x7FFFFFFF;
+            }
+            chain->Word[1] = model->m_iPacketData + chain->Word[1];
+            chain++;
+            tag = chain->Dword[0];
+            int* address = &chain->Word[1];
+            *address = model->m_iPacketData + *address;
+            chain++;
+            int count = static_cast<int>(tag) & 0xFFFF;
+            tUnknownDmaTag* last = *reinterpret_cast<tUnknownDmaTag**>(address);
+            count--;
+            last += count;
+            if (first) {
+                last->Word[2] = (reinterpret_cast<unsigned int>(D_2270) >> 3) | 0x14000000;
+            } else {
+                last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+            }
+            if (extra) {
+                if ((static_cast<int>((chain[1].Dword[0] << 4) >> 32) & 7) == 6) {
+                    chain[0].Dword[1] = 0;
+                    chain[0].Dword[0] = DMA_REF_PACKET(D_00509400);
+                    if (first) {
+                        chain[1].Dword[0] = DMA_REF_PACKET(D_00509410);
+                        chain[1].Dword[1] = 0;
+                    } else {
+                        chain[1].Dword[0] = DMA_REF_PACKET(D_00509420);
+                        chain[1].Dword[1] = 0;
+                    }
+                    chain[2].Dword[0] = 0x60000000;
+                    chain[2].Dword[1] = 0;
+                } else {
+                    if (chain->Word[1] & 0x80000000) {
+                        extra = true;
+                        chain->Word[1] &= 0x7FFFFFFF;
+                    }
+                    chain->Word[1] = model->m_iPacketData + chain->Word[1];
+                    chain++;
+                    tag = chain->Dword[0];
+                    address = &chain->Word[1];
+                    *address = model->m_iPacketData + *address;
+                    chain++;
+                    count = static_cast<int>(tag) & 0xFFFF;
+                    last = *reinterpret_cast<tUnknownDmaTag**>(address);
+                    count--;
+                    last += count;
+                    last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                    if (first) {
+                        chain[0].Dword[0] = DMA_REF_PACKET(D_00509410);
+                    } else {
+                        chain[0].Dword[0] = DMA_REF_PACKET(D_00509420);
+                    }
+                    chain[0].Dword[1] = 0;
+                    chain[1].Dword[0] = DMA_REF_PACKET(D_00509420);
+                    chain[1].Dword[1] = 0;
+                }
+                chain += 2;
+            }
+            first = false;
+            break;
+        }
+        case 6:
+            chain++;
+            done = true;
+            break;
+        }
+    } while (!done);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/ps2chunkresolve", resolveInstance__16cPspChunkResolveP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -30,8 +160,178 @@ bool cPspChunkResolve::resolveInstance(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("world/ps2chunkresolve", func_003AC358__16cPspChunkResolveP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Resolves the instance's own packet data, one chain for each mesh context of its model.
+bool cPspChunkResolve::func_003AC358(tInstanceRecord* instance)
+{
+    instance->m_iPacketData += reinterpret_cast<int>(instance);
+    tModelRecord* model = instance->m_pModel;
+    tUnknownDmaTag* chain = reinterpret_cast<tUnknownDmaTag*>(instance->m_iPacketData);
+    int numMeshes = model->m_iNumMeshes;
+    tMeshHeirarchyRecord* node = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    for (int i = 0; i < numMeshes; i++, node++) {
+        tMeshRecord* mesh = node->m_Mesh.m_pMesh;
+        if (mesh != 0) {
+            for (int j = 0; j < mesh->m_iNumContexts; j++) {
+                chain = func_003AC508(instance, model, chain);
+            }
+        }
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC438);
+INCLUDE_ASM("world/ps2chunkresolve", func_003AC438__16cPspChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
+#ifdef SKIP_ASM
+// VU1 microprogram entry points (VU memory addresses).
+extern char D_2320[];
+extern char D_2358[];
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC508);
+// Resolves one chain: each pair of ref tags gets real addresses, and the second block's last quadword gets
+// the MSCAL that starts its microprogram. Returns the end of the chain.
+tUnknownDmaTag* cPspChunkResolve::func_003AC438(tInstanceRecord* instance, tModelRecord* model,
+                                                tUnknownDmaTag* chain)
+{
+    bool done = false;
+    bool first = true;
+    long tag;
+    do {
+        tag = chain->Dword[0];
+        switch (static_cast<int>((tag << 4) >> 32) & 7) {
+        case 3: {
+            chain->Word[1] = model->m_iPacketData + chain->Word[1];
+            chain++;
+            tag = chain->Dword[0];
+            int* address = &chain->Word[1];
+            *address = model->m_iPacketData + *address;
+            chain++;
+            int count = static_cast<int>(tag) & 0xFFFF;
+            tUnknownDmaTag* last = *reinterpret_cast<tUnknownDmaTag**>(address);
+            count--;
+            last += count;
+            if (first) {
+                last->Word[2] = (reinterpret_cast<unsigned int>(D_2320) >> 3) | 0x14000000;
+                first = false;
+            } else {
+                last->Word[2] = (reinterpret_cast<unsigned int>(D_2358) >> 3) | 0x14000000;
+            }
+            break;
+        }
+        case 6:
+            chain++;
+            done = true;
+            break;
+        }
+    } while (!done);
+    return chain;
+}
+#endif
+
+INCLUDE_ASM("world/ps2chunkresolve", func_003AC508__16cPspChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
+#ifdef SKIP_ASM
+// The instance's version of the chain: the second block of each pair is in the packet data of the instance.
+tUnknownDmaTag* cPspChunkResolve::func_003AC508(tInstanceRecord* instance, tModelRecord* model,
+                                                tUnknownDmaTag* chain)
+{
+    bool done = false;
+    bool first = true;
+    long tag;
+    do {
+        tag = chain->Dword[0];
+        switch (static_cast<int>((tag << 4) >> 32) & 7) {
+        case 3: {
+            bool extra = false;
+            if (chain->Word[1] & 0x80000000) {
+                extra = true;
+                chain->Word[1] &= 0x7FFFFFFF;
+            }
+            chain->Word[1] = model->m_iPacketData + chain->Word[1];
+            chain++;
+            tag = chain->Dword[0];
+            int* address = &chain->Word[1];
+            *address = instance->m_iPacketData + *address;
+            chain++;
+            int count = static_cast<int>(tag) & 0xFFFF;
+            tUnknownDmaTag* last = *reinterpret_cast<tUnknownDmaTag**>(address);
+            int index = count - 1;
+            last += index;
+            if (first) {
+                last->Word[2] = (reinterpret_cast<unsigned int>(D_2270) >> 3) | 0x14000000;
+            } else {
+                last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+            }
+            if (extra) {
+                if ((static_cast<int>((chain[1].Dword[0] << 4) >> 32) & 7) == 6) {
+                    tag = chain->Dword[0];
+                    unsigned int block = model->m_iPacketData + chain->Word[1];
+                    count = static_cast<int>(tag) & 0xFFFF;
+                    last = reinterpret_cast<tUnknownDmaTag*>(block);
+                    index = count - 1;
+                    last += index;
+                    if (first) {
+                        last->Word[2] = (reinterpret_cast<unsigned int>(D_2270) >> 3) | 0x14000000;
+                    } else {
+                        last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                    }
+                    chain[1].Dword[0] = (static_cast<unsigned long>(block) << 32)
+                                        | (0x30000000 | count);
+                    chain[2].Dword[0] = 0x60000000;
+                    chain[0].Dword[0] = DMA_REF_PACKET(D_00509400);
+                    chain[0].Dword[1] = 0;
+                    chain[1].Dword[1] = 0;
+                    chain[2].Dword[1] = 0;
+                    chain += 2;
+                } else {
+                    if (chain->Word[1] & 0x80000000) {
+                        chain->Word[1] &= 0x7FFFFFFF;
+                    }
+                    chain->Word[1] = model->m_iPacketData + chain->Word[1];
+                    chain++;
+                    tag = chain->Dword[0];
+                    address = &chain->Word[1];
+                    *address = instance->m_iPacketData + *address;
+                    chain++;
+                    count = static_cast<int>(tag) & 0xFFFF;
+                    last = *reinterpret_cast<tUnknownDmaTag**>(address);
+                    index = count - 1;
+                    last += index;
+                    last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+
+                    tag = chain->Dword[0];
+                    address = &chain->Word[1];
+                    *address = model->m_iPacketData + *address;
+                    chain++;
+                    count = static_cast<int>(tag) & 0xFFFF;
+                    last = *reinterpret_cast<tUnknownDmaTag**>(address);
+                    index = count - 1;
+                    last += index;
+                    if (first) {
+                        last->Word[2] = (reinterpret_cast<unsigned int>(D_2270) >> 3) | 0x14000000;
+                    } else {
+                        last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                    }
+
+                    tag = chain->Dword[0];
+                    address = &chain->Word[1];
+                    *address = model->m_iPacketData + *address;
+                    chain++;
+                    count = static_cast<int>(tag) & 0xFFFF;
+                    last = *reinterpret_cast<tUnknownDmaTag**>(address);
+                    index = count - 1;
+                    last += index;
+                    last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                }
+            }
+            first = false;
+            break;
+        }
+        case 6:
+            chain++;
+            done = true;
+            break;
+        }
+    } while (!done);
+    return chain;
+}
+#endif
 
