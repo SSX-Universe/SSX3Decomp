@@ -370,11 +370,24 @@ retail; check again once another minradian user matches.
 - **Tried (about 10):** both statement orders, a result local in several nestings, reading `scale` back,
   a named t3Vector/t4Vector point. Re-check after the manager's sqc2 delay-slot pass.
 
-## intersect/tree: populateSortAxis__10SphereTreeRC8t4Vector
+## intersect/tree: isSphereCollision__C10SphereTreeRC8t4VectorfT1iiR8t4VectorT6
 
-- **Best:** 96.50%.
-- **Differs:** only which registers the four loop pointers (sortAxis from both ends, keys from both ends) get.
-- **Tried (about 12):** `7 - i` in a local before or after the key, the key kept in keys[i], local order.
+- **Best:** 87.30% (`scripts/check_func.py intersect/tree isSphereCollision__C10SphereTreeRC8t4VectorfT1iiR8t4VectorT6`).
+- **Differs:** scheduling only. Retail runs the `center - nodeCenter` vsub before the radius multiply, squares the
+  sum after the dot product, and reloads `treeInfo` after the distance test; the leaf sets the return value
+  before its stores.
+- **Tried:** shared `distance` local for the child offset and the overlap (+1.3%), positive and negative test,
+  delta before or after the sum. A local test with a "memory" clobber on the dot product (vector.h) fixed the
+  `treeInfo` reload (88.73%), so the rest likely depends on how vector.h's operator- and dot are declared.
+  Re-check after the vector.h hold (#3221-#3223, sqc2 pass).
+
+## intersect/tree: checkTriCollision__10SphereTreeRC8t4VectorN41iiR8t4VectorT8
+
+- **Best:** 89.90% (`scripts/check_func.py intersect/tree checkTriCollision__10SphereTreeRC8t4VectorN41iiR8t4VectorT8`).
+- **Differs:** same size and frame. Retail sets up the isSphereInsideTri arguments before the `nodeCenter - normal * d`
+  vsub (ours after it), and point1/point2/nodeCenter/level get a different permutation of s4, s5, s7 and s8.
+- **Tried:** named edge locals (fixed the frame size), edge vectors as temporaries. Like isSphereCollision, this
+  looks like it depends on vector.h's operator- (volatile, no clobber); re-check after the vector.h hold.
 
 ## intersect/tree: TransformRel__10SphereTreeRC8t4Matrixf
 

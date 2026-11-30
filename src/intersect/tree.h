@@ -58,8 +58,8 @@ public:
                            const t4Vector& nodeCenter, int level, int node, t4Vector& hitPos, t4Vector& hitNorm);
     void checkPlaneCollision(const t4Vector& plane, const t4Vector& nodeCenter, int level, int node,
                              t4Vector& hitPos, t4Vector& hitNorm);
-    bool isSphereInsideTri(const t4Vector& center, const t4Vector& a, const t4Vector& b, const t4Vector& c,
-                           float epsilon) const;
+    bool isSphereInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& center,
+                           float radius) const;
     void populateSortAxis(const t4Vector& direction);
     static unsigned char* AllocBuf(tSphTreeInfo* info);
 
