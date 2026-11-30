@@ -85,6 +85,22 @@ public:
         mtMessage.eType = 3;
         mtMessage.Data = stringID;
     }
+    // Element type 2 is a narrow string. The three setters below have no PSP names.
+    void setPopupTitle(unsigned int stringID)
+    {
+        mtTitle.eType = 3;
+        mtTitle.Data = stringID;
+    }
+    void setEntryBoxTitle(unsigned int stringID)
+    {
+        mtEntryBoxTitle.eType = 3;
+        mtEntryBoxTitle.Data = stringID;
+    }
+    void setEntryBoxInitial(const char* text)
+    {
+        mtEntryBoxInitial.eType = 2;
+        mtEntryBoxInitial.Data = reinterpret_cast<int>(text);
+    }
     // Element type 1 is a wide string.
     void setPopupMessage(const unsigned short* message)
     {

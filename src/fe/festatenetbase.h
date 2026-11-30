@@ -99,7 +99,8 @@ public:
     /* 0x6A4 */ cUIText* Unknown6A4; // the text the account screens type into
     /* 0x6A8 */ int Unknown6A8; // cleared by the derived screens' constructors
     /* 0x6AC */ int Unknown6AC; // set while the connection-lost popup is up
-    /* 0x6B0 */ char Unknown6B0[0xC];
+    /* 0x6B0 */ int Unknown6B0; // set by the login screen before it opens the network settings
+    /* 0x6B4 */ char Unknown6B4[0x8];
     /* 0x6BC */ int Unknown6BC;
     /* 0x6C0 */ cBXString Unknown6C0;
     /* 0x6C4 */ int Unknown6C4; // set while the player-options popup follows the selection

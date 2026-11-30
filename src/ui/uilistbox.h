@@ -37,6 +37,7 @@ public:
     unsigned char addEntryByStringID(unsigned int stringID, void* data);
     void setCurrentEntryByIndex(unsigned char index);
     void* getCurrentEntryData() const;
+    const char* func_0039A708(); // unnamed; the current entry's text
     void deleteAllEntries();
     void func_0039A8D8(unsigned char numEntries); // unnamed; sets the entry count
     void setUnicodePrivate(unsigned char index, const unsigned short* string);
