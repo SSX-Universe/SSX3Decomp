@@ -1564,6 +1564,7 @@ update__16cDebugMenuScreen = 0x0017B4E0; //type:func
 draw__16cDebugMenuScreen = 0x0017C5F8; //type:func
 setGamePath__16cDebugMenuScreeni = 0x0017D008; //type:func
 getMaxAIRiders__16cDebugMenuScreen11eBEGamePath11eBEGameMode12eBEGameEvent = 0x0017D1B8; //type:func
+__12ContinueMenu = 0x0017D200; //type:func
 __17cDebugLobbyScreen = 0x0017D298; //type:func
 _$_17cDebugLobbyScreen = 0x0017D3B0; //type:func
 update__17cDebugLobbyScreen = 0x0017D688; //type:func
