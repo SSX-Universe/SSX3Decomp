@@ -381,6 +381,7 @@ public:
     // Creates the platform graphics manager.
     static cGraphicsMan* construct();
     static cGraphicsMan* TheGraphicsMan;
+    void SkipNextPageFlip() { mSkipNextPageFlip = true; } // PSP name
 
     /* 0x000 */ t2Vector m_screenOffset;
     /* 0x008 */ int m_AIUpdatesPerRender;
@@ -408,7 +409,8 @@ public:
     /* 0x274 */ int mViewIndex;
     /* 0x278 */ char Unknown278[0xC0C];
     /* 0xE84 */ sDrawState* m_currentDrawState; // the top of the draw state stack
-    /* 0xE88 */ char UnknownE88[0xC0];
+    /* 0xE88 */ char UnknownE88[0xBC];
+    /* 0xF44 */ bool mSkipNextPageFlip; // PSP name (0xF50 there, also just before m_blendedMatrixHistory)
     // The blended matrices seen so far (PSP names), so that near-equal ones share their weights.
     /* 0xF48 */ tMdfBlendedMatrix* m_blendedMatrixHistory;
     /* 0xF4C */ int m_blendedMatrixHistorySize;

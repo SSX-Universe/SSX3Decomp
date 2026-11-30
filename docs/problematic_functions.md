@@ -650,6 +650,8 @@ v0), the same difference as `cFEStateLobbyMenu::onCreateScreen`.
 
 Only the registers differ: retail keeps `this` in s2 and the loop index in s1, our build swaps them. Declaring
 the index before or inside the loop didn't change it.
+Also tried (opus-2, 2026-11-30): `int i = index;` with an empty for-init (DevvyDont's form, 97.35%), the count after i (94.1%) and
+looping on index itself (94.1%).
 ## render/ps2graphicsman: `SetDisplayMode__15cPS2GraphicsMani` (79%)
 
 Same calls, stack arguments and stores. The two flags that come from the mode's word at 0x9C (on and off) are
