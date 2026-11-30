@@ -91,9 +91,14 @@ public:
         }
     };
 
-    /* 0x00 */ char Unknown00[0x40];
+    /* 0x00 */ char Unknown00[0x40]; // text (func_00261058 empties the three buffers)
     /* 0x40 */ int Unknown40; // -1 until set
-    /* 0x44 */ char Unknown44[0x78];
+    /* 0x44 */ char Unknown44[0x20];
+    /* 0x64 */ char Unknown64[0x48];
+    // The received messages (func_00262938 counts them).
+    /* 0xAC */ cPrivateMessage** mMessagesStart;
+    /* 0xB0 */ cPrivateMessage** mMessagesFinish;
+    /* 0xB4 */ char UnknownB4[0x8];
     /* 0xBC */ tUnknownBuddyNameList Unknown0BC;
     /* 0xC4 */ char UnknownC4[0x4];
     /* 0xC8 */ int UnknownC8;

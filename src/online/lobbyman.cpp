@@ -2,11 +2,27 @@
 #include "online/lobbyman.h"
 #include "dirtysock/tags.h"
 
+// Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
+extern int D_004A2F18[];
+extern int D_004A2F20[];
+
 INCLUDE_ASM("online/lobbyman", func_00259098);
 
-INCLUDE_ASM("online/lobbyman", func_00259198);
+INCLUDE_ASM("online/lobbyman", func_00259198__Fv);
+#ifdef SKIP_ASM
+int* func_00259198()
+{
+    return D_004A2F18;
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_002591A8);
+INCLUDE_ASM("online/lobbyman", func_002591A8__Fv);
+#ifdef SKIP_ASM
+int* func_002591A8()
+{
+    return D_004A2F20;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002591B8__Fv);
 
@@ -342,6 +358,15 @@ INCLUDE_ASM("online/lobbyman", func_00260F80__8BuddyMan);
 INCLUDE_ASM("online/lobbyman", func_00261008);
 
 INCLUDE_ASM("online/lobbyman", func_00261058__8BuddyMan);
+#ifdef SKIP_ASM
+void BuddyMan::func_00261058()
+{
+    Unknown00[0] = 0;
+    Unknown40 = -1;
+    Unknown44[0] = 0;
+    Unknown64[0] = 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00261070__8BuddyMan);
 
@@ -358,6 +383,9 @@ INCLUDE_ASM("online/lobbyman", func_00261460__8BuddyMan);
 INCLUDE_ASM("online/lobbyman", func_00261490__8BuddyMan);
 
 INCLUDE_ASM("online/lobbyman", func_002614E0__Fv);
+#ifdef SKIP_ASM
+void func_002614E0() {}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002614E8);
 
@@ -433,6 +461,12 @@ INCLUDE_ASM("online/lobbyman", func_00262768__8BuddyManiiPCcN23);
 INCLUDE_ASM("online/lobbyman", func_002628C0__8BuddyMani);
 
 INCLUDE_ASM("online/lobbyman", func_00262938__8BuddyMan);
+#ifdef SKIP_ASM
+int BuddyMan::func_00262938()
+{
+    return mMessagesFinish - mMessagesStart;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262950);
 

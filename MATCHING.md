@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,586 | 50.22% |
+| Matching | 7,591 | 50.25% |
 | Partial | 174 | 1.15% |
-| Not started | 7,347 | 48.63% |
+| Not started | 7,342 | 48.60% |
 | **Total** | **15,107** | |
 
-Code matched: 1,110,384 of 3,330,556 bytes (33.34%).
+Code matched: 1,110,472 of 3,330,556 bytes (33.34%).
 
 ## Per-file summary
 
@@ -119,6 +119,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexrailnode` | 20 | 1 | 5 | 26 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
 | `animation/gameanimmap` | 20 | 0 | 2 | 22 |
+| `online/lobbyman` | 18 | 2 | 192 | 212 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistatestack` | 18 | 2 | 3 | 23 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
@@ -146,7 +147,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `worldpainter/worldpainterman` | 16 | 0 | 2 | 18 |
 | `camera/trigger/cameratriggerlist` | 15 | 0 | 3 | 18 |
-| `online/lobbyman` | 13 | 2 | 197 | 212 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
 | `ui/uilistbox` | 15 | 0 | 3 | 18 |
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
@@ -28563,12 +28563,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-13 matching, 2 partial, 197 not started (212 total)
+18 matching, 2 partial, 192 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00259390()` | Matching | 100.00% | 8 |
 | `func_0025FC20()` | Matching | 100.00% | 8 |
+| `BuddyMan::func_00261058` | Matching | 100.00% | 24 |
+| `func_002614E0()` | Matching | 100.00% | 8 |
 | `BuddyMan::onBuddySend(BuddyApiMsgT *)` | Matching | 100.00% | 8 |
 | `LobbyMan::func_0025D428(int)` | Matching | 99.41% | 272 |
 | `LobbyMan::func_0025C1E0(char const *)` | Matching | 99.35% | 248 |
@@ -28582,6 +28584,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::func_0025B800` | Partial | 94.22% | 72 |
 | `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Partial | 94.09% | 176 |
 | `LobbyMan::onincomingmsg(LobbyApiMsgT *)` | Matching | 87.50% | 32 |
+| `BuddyMan::func_00262938` | Matching | 83.33% | 24 |
+| `func_00259198()` | Matching | 75.00% | 16 |
+| `func_002591A8()` | Matching | 75.00% | 16 |
 
 ### `online/sharedloginman`
 
