@@ -11,6 +11,10 @@
 #include "fe/fepopup.h"
 #include "bx/memman.h"
 #include "fe/festatenetaccount.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
+#include "be/berules.h"
+#include "realmem.h"
 #include "fe/fefullkeyboard.h"
 #include "ui/uitext.h"
 #include "ui/uimenu.h"
@@ -25,8 +29,18 @@
 #include <string.h>
 #include "fe/felocale.h"
 #include "bx/appman.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 extern int D_004A1A70;
+extern int D_004A4E8C; // unnamed; set to 4 before the challenge popup opens
+extern char D_00441268[]; // the challenge popup's per-event table (no source name)
+
+// The data of event 0x102 (no source name).
+struct tUnknownNetErrorReply {
+    /* 0x0 */ char Unknown00[0x8];
+    /* 0x8 */ unsigned int Unknown08; // a four-character code
+};
 
 // What the lobby sends back for a new persona (no source name).
 struct tUnknownPersonaReply {
@@ -1159,8 +1173,31 @@ void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSi
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", __11cFEStateNetP9cUIEngineP8cUIState);
+#ifdef SKIP_ASM
+cFEStateNet::cFEStateNet(cUIEngine* engine, cUIState* parentState)
+    : cUIState(engine, parentState), Unknown48(0), Unknown4C(0), Unknown50(0), Unknown54(0), Unknown58(0),
+      Unknown69C(0), mPopup(0), Unknown6A4(0), Unknown6A8(1), Unknown6AC(0), Unknown6B0(0), Unknown6B4(0),
+      Unknown6B8(0), Unknown6BC(2), Unknown6C0(" "), Unknown6C4(0)
+{
+    mUserNum = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", _$_11cFEStateNet);
+#ifdef SKIP_ASM
+cFEStateNet::~cFEStateNet()
+{
+    while (!Unknown6C8.empty()) {
+        const online::Event* event = Unknown6C8.front();
+        Unknown6C8.pop_front();
+        delete event;
+    }
+    if (Unknown6B8) {
+        delete[] Unknown6B8;
+        Unknown6B8 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A86E8__Fi);
 #ifdef SKIP_ASM
@@ -1212,7 +1249,13 @@ void cFEStateNet::onGainFocus(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8828);
+INCLUDE_ASM("fe/festatenetaccount", onGainTransition__11cFEStateNetb);
+#ifdef SKIP_ASM
+bool cFEStateNet::onGainTransition(bool firstTime)
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", updateSkip__11cFEStateNet);
 #ifdef SKIP_ASM
@@ -1293,11 +1336,123 @@ bool cFEStateNet::func_001A8A40(cUIState* popup)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8AE8);
+INCLUDE_ASM("fe/festatenetaccount", func_001A8AE8__11cFEStateNetPQ26online5Event);
+#ifdef SKIP_ASM
+// Keeps a copy of an event until the screen can process it.
+void cFEStateNet::func_001A8AE8(online::Event* event)
+{
+    if (event) {
+        online::Event* copy = event->clone();
+        if (copy) {
+            Unknown6C8.push_back(copy);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", handleEvent__11cFEStateNetiPv);
+#ifdef SKIP_ASM
+// The online events (0xC8-0x116) are held back until the screen is processing events.
+int cFEStateNet::handleEvent(int event, void* data)
+{
+    if (static_cast<unsigned int>(event - 0xC8) < 0x4F) {
+        if (static_cast<unsigned int>(event - 0x115) < 2 || Unknown6B4) {
+            if (event == 0x115 && D_004A3328) {
+                D_004A3328->func_00261058();
+                D_004A3328->func_00261408();
+            }
+            if (func_001DE8A8()) {
+                if (static_cast<unsigned int>(event - 0x115) < 2) {
+                    func_001A8E40(static_cast<online::Event*>(data)->Type, data);
+                } else {
+                    func_001A8E40(0x115, 0);
+                }
+                Unknown6B4 = 0;
+            } else {
+                Unknown6B4 = 1;
+            }
+            return 1;
+        }
+        if (event != 0x114) {
+            func_001A8AE8(static_cast<online::Event*>(data));
+        }
+        if (!Unknown6C8.empty()) {
+            if (!func_001DE8A8()) {
+                return 0;
+            }
+            if (mHasPopup && mPopup) {
+                cPopupInfo* info = &mPopup->info;
+                if (info && info->mbDeferEventsFlag) {
+                    return 0;
+                }
+            }
+            while (!Unknown6C8.empty()) {
+                const online::Event* next = Unknown6C8.front();
+                Unknown6C8.pop_front();
+                func_001A8E40(next->Type, const_cast<online::Event*>(next));
+                switch (next->Type) {
+                case 0xEC:
+                    cAudioInterface::bxAudio()->func_00294F78(7);
+                case 0xED:
+                case 0xEF:
+                case 0xF1:
+                case 0x112:
+                case 0x113:
+                    func_001AAB68();
+                    break;
+                case 0x109:
+                    cAudioInterface::bxAudio()->func_00294F78(8);
+                    func_001AAB68();
+                    break;
+                }
+                delete next;
+            }
+        }
+    } else {
+        func_001A8E40(event, data);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__11cFEStateNetiPv);
+#ifdef SKIP_ASM
+int cFEStateNet::func_001A8E40(int event, void* data)
+{
+    switch (event) {
+    case 0x115:
+    case 0x116:
+        func_001A9930();
+        break;
+    case 0xDC:
+        if (!D_004A3028->func_0025DA90()) {
+            func_001A8A40(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
+        }
+        break;
+    case 0xEF:
+        func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
+        break;
+    case 0x102:
+        if (static_cast<tUnknownNetErrorReply*>(data)->Unknown08 == 'time') {
+            func_001A8F98();
+        } else {
+            cScreenPopup* popup = createPopup();
+            func_001A9CC0(popup, this, data);
+            func_001A9BC0(popup);
+        }
+        break;
+    case 0xDD:
+    case 0xDE:
+    case 0xE0:
+    case 0xE1:
+        if (mpParentState) {
+            mpParentState->handleEvent(event, data);
+        }
+        break;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8F98__11cFEStateNet);
 #ifdef SKIP_ASM
@@ -1709,15 +1864,126 @@ cScreenPopup* cFEStateNet::createPopup()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9CC0);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9CC0__11cFEStateNetRP12cScreenPopupP8cUIStatePv);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AA9B0__11cFEStateNet);
+#ifdef SKIP_ASM
+// Blinks the challenge and message hints: off for the first 31 frames of every 60.
+void cFEStateNet::func_001AA9B0()
+{
+    unsigned int frame = TheAppMan->TimerTick;
+    cUIThing* icon = mpScreen->getObjectByHashName(GetHashValue32("IconChallengeHint"));
+    if (icon) {
+        if (Unknown54) {
+            icon->setVisible((frame - Unknown54) % 60 > 30);
+        } else {
+            icon->setVisible(false);
+        }
+    }
+    cUIThing* count = mpScreen->getObjectByHashName(GetHashValue32("TextMessageCount"));
+    icon = mpScreen->getObjectByHashName(GetHashValue32("IconMessageHint"));
+    if (icon) {
+        if (Unknown50) {
+            icon->setVisible((frame - Unknown50) % 60 > 30);
+            if (count) {
+                count->setVisible((frame - Unknown50) % 60 > 30);
+            }
+        } else {
+            icon->setVisible(false);
+            if (count) {
+                count->setVisible(false);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAB68__11cFEStateNet);
+#ifdef SKIP_ASM
+// Once a second, notes when messages or challenges are waiting and shows the number of messages.
+void cFEStateNet::func_001AAB68()
+{
+    if (mpScreen && func_001DE870()) {
+        int frame = TheAppMan->TimerTick;
+        if (static_cast<unsigned int>(frame - Unknown4C - 1) >= 59) {
+            Unknown4C = frame;
+            int messages = BuddyMan::func_unknownInstance()->func_00262938();
+            if (Unknown50) {
+                if (messages <= 0) {
+                    Unknown50 = 0;
+                }
+            } else if (messages > 0) {
+                Unknown50 = frame;
+            }
+            bool challenged = BuddyMan::func_unknownInstance()->Unknown0BC.size() != 0;
+            if (Unknown54) {
+                if (!challenged) {
+                    Unknown54 = 0;
+                }
+            } else if (challenged) {
+                Unknown54 = frame;
+            }
+            cUIThing* count = mpScreen->getObjectByHashName(GetHashValue32("TextMessageCount"));
+            if (count) {
+                if (messages > 0) {
+                    count->setVisible(true);
+                    char buffer[16];
+                    sprintf(buffer, "%d", messages);
+                    static_cast<cUIText*>(count)->setAsciiString(buffer);
+                } else {
+                    count->setVisible(false);
+                    static_cast<cUIText*>(count)->setAsciiString(" ");
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAD50__FP9cUIScreenii);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AAF90);
+INCLUDE_ASM("fe/festatenetaccount", func_001AAF90__11cFEStateNetPC21tUnknownNetErrorReply);
+#ifdef SKIP_ASM
+// The message for an error event's four-character code.
+const unsigned short* cFEStateNet::func_001AAF90(const tUnknownNetErrorReply* reply)
+{
+    unsigned int hash;
+    switch (reply->Unknown08) {
+    case '-dif':
+        hash = GetHashValue32("kT_POPUP200DifferentPS2");
+        break;
+    case '-dev':
+        hash = GetHashValue32("kT_POPUP200Locate");
+        break;
+    case '-cfg':
+        hash = GetHashValue32("kT_POPUP200NetConfig");
+        break;
+    case '-ini':
+        hash = GetHashValue32("kT_POPUP200HardwareInit");
+        break;
+    case '-ton':
+        hash = GetHashValue32("kT_POPUP200Dialtone");
+        break;
+    case '-bsy':
+        hash = GetHashValue32("kT_POPUP200Busy");
+        break;
+    case '-con':
+        hash = GetHashValue32("kT_POPUP200Connect");
+        break;
+    case '-ath':
+        hash = GetHashValue32("kT_POPUP200PPP");
+        break;
+    case '-???':
+    case '-dns':
+    case 'time':
+        hash = GetHashValue32("kT_POPUP200ISPFail");
+        break;
+    default:
+        return 0;
+    }
+    return SSXApp->FELocale->getStringByHash(hash);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AB108__11cFEStateNet);
 #ifdef SKIP_ASM
@@ -1876,6 +2142,40 @@ void cFEStateNet::func_001ABC50(const char* name, int* result)
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001ABCD0__11cFEStateNetPCcP8cUIStateUii);
+#ifdef SKIP_ASM
+// Challenges name: shows their own challenge if they already sent one, else opens the challenge popup.
+void cFEStateNet::func_001ABCD0(const char* name, cUIState* popup, unsigned int event, int unknown)
+{
+    Unknown6C4 = 0;
+    cFEStateNet::onPopupEvent(popup, event);
+    if (BuddyMan::func_unknownInstance()->func_00263128(name)) {
+        cFEStateChallengeReceivedPopup* received =
+            new ("cFEStateChallengeReceivedPopup", 0x100, 0) cFEStateChallengeReceivedPopup(mpEngine, this, name);
+        if (unknown) {
+            received->miMiscData = 0x834;
+        } else {
+            received->miMiscData = 0x801;
+        }
+        mpScreen->mpState->mpEngine->getStateStack()->pushPopup(received);
+    } else {
+        MEM_fill(&cBERules::mRules, 0, 0x20);
+        {
+            LobbyMan* lobby = D_004A3028;
+            D_004A4E8C = 4;
+            cBXString player(name);
+            lobby->Unknown98 = player;
+        }
+        cFEStateChallengePopup* challenge =
+            new ("cFEStateChallengePopup", 0x100, 0) cFEStateChallengePopup(mpEngine, this);
+        if (unknown) {
+            challenge->miMiscData = 0x834;
+        } else {
+            challenge->miMiscData = 0x800;
+        }
+        mpScreen->mpState->mpEngine->getStateStack()->pushPopup(challenge);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001ABE58__11cFEStateNetPCcPi);
 #ifdef SKIP_ASM
@@ -2576,5 +2876,20 @@ void cFEStateSelectPersona::func_001ADC30(void* data)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ADDD0);
+INCLUDE_ASM("fe/festatenetaccount", __22cFEStateChallengePopupP9cUIEngineP8cUIState);
+#ifdef SKIP_ASM
+cFEStateChallengePopup::cFEStateChallengePopup(cUIEngine* engine, cUIState* parentState)
+    : cFEStateNet(engine, parentState), Unknown6D0(0), Unknown6D8(D_00441268), Unknown6DC(0)
+{
+    mHashName = 0x3F;
+    D_004A4E88 = 0;
+    cBENewRaceInterface* newRace =
+        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    newRace->setLocationID(0);
+    newRace->setGameMode(static_cast<eBEGameMode>(0));
+    newRace->setGameEvent(static_cast<eBEGameEvent>(0));
+    newRace->submit();
+    Unknown6D4 = 1;
+}
+#endif
 

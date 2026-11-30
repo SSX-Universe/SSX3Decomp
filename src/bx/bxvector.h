@@ -13,10 +13,12 @@ template <class T>
 class BXAllocator {
 public:
     BXAllocator() {}
+    BXAllocator(const BXAllocator&) {}
     ~BXAllocator() {}
 };
 
-inline void* operator new(unsigned int, void* place) { return place; }
+// throw() as in the SGI STL: GCC then keeps its null check around placement new.
+inline void* operator new(unsigned int, void* place) throw() { return place; }
 
 template <class T, class Alloc>
 class _Vector_base {

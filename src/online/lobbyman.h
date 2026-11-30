@@ -42,6 +42,7 @@ public:
     void func_002613C8(); // unnamed
     void func_00262690(const char* player, const char* message); // unnamed; sends a message
     void func_00263018(const char* player); // unnamed
+    void func_00261058(); // unnamed; handleEvent calls it before func_00261408 on event 0x115
     void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
     bool func_00262A38(const char* name); // unnamed; true when name is in the list at 0xAC
     void func_00261EF8(const char* name, int unknown, int* result); // unnamed
@@ -202,7 +203,7 @@ public:
     /* 0x80 */ const char* Unknown80; // the current room's name
     /* 0x84 */ char* Unknown84;
     /* 0x88 */ char Unknown88[0x10];
-    /* 0x98 */ const char* Unknown98; // the buddy presence text of the online screens
+    /* 0x98 */ cBXString Unknown98; // the player being challenged; also the buddy presence text
     /* 0x9C */ char Unknown9C[0x1C4];
     /* 0x260 */ tUnknownNetAccount Unknown260;
     /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300
