@@ -55,6 +55,8 @@ int func_0029F330(cRider* rider);
 // Passed to cSSXAudio::func_002A4660 after each race (unnamed).
 extern int D_00536730[];
 void SSXAUDIO_DeInit();
+// Brings the sound system up in a speaker mode (eSOUNDDEF_MODE).
+void SSXAUDIO_Init(int mode);
 // Called before every sound is destroyed (unnamed).
 void func_002A7718(class cSSXAudio* audio); // sound/crowdsys (unnamed)
 // The crowd intensity of one view (sound/crowdsys, unnamed); the 2D crowd manager uses it as its level.
@@ -211,6 +213,8 @@ public:
     void func_00287558(bool useDJSpeech);
     int func_00287670(); // the music volume as a slider step
     int func_002876D0(); // the character volume as a slider step
+    int func_00289DC0(); // the speaker list entry of the current mode (unnamed)
+    void func_0029ED90(int unknown); // called when the language changes (unnamed)
     // PSP names.
     void BANKMONITOR_DestroyAll();
     void BANKMONITOR_DestroyAll(tSndPlayCallback callback);
@@ -233,6 +237,7 @@ public:
     void MixVolume(int preset);
     void func_00286CA8(tResourceID rid, char* data); // attaches a track section bank (unnamed)
     void FrontEndPurge();
+    void FrontEndLoad();
     void ReactToWPAmbienceEvent(cRider* rider, const tWPInGameData* data);
     void SetCurrVolume(eVolumeControl control, float volume);
     float* GetCurrAppliedVolumePtr(eVolumeControl control, int channel);

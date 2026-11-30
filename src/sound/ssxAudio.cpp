@@ -30,7 +30,7 @@ int StreamToDuckVolumeControl(int stream)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_Init);
+INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_Init__Fi);
 
 INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_DeInit__Fv);
 

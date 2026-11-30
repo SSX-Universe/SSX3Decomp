@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdio.h>
 #include "bx/hashname.h"
 #include "bx/memman.h"
 #include "fe/felocale.h"
@@ -27,6 +28,13 @@ extern cUISoundInterface D_004A5A58; // the silent default sound interface
 #include "ui/uiscreen.h"
 #include "ui/uithing.h"
 #include "ui/uilistbox.h"
+#include "sound/audiointerface.h"
+#include "ui/uislider.h"
+#include "fe/fepopupscreenpos.h"
+#include "fe/fepopupvideocalibration.h"
+#include "sound/ssxaudio.h"
+#include "sound/musicsys.h"
+#include "sound/bankmanager.h"
 
 INCLUDE_ASM("fe/festateoptions", func_00187D38__FPCc);
 
@@ -238,7 +246,91 @@ cFEStateOptionsGame::cFEStateOptionsGame(cUIEngine* engine) : cUIState(engine)
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", cFEStateOptionsGame_onCreateScreen);
+INCLUDE_ASM("fe/festateoptions", onCreateScreen__19cFEStateOptionsGame);
+#ifdef SKIP_ASM
+void cFEStateOptionsGame::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("19game_opt"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    mLanguageSlot = -1;
+    mSpeedSlot = 1;
+    mScreenSlot = 2;
+    cUIThing* first = mpScreen->getObjectByHashName(GetHashValue32("1"));
+    cUIThing* second = mpScreen->getObjectByHashName(GetHashValue32("2")); // unused
+    first->setVisible(false);
+    first->setStatic(true);
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
+    if (menu) {
+        menu->setSelectedByIndex(1);
+    }
+    if (mLanguageSlot >= 0) {
+        cUIListBox* language
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mLanguageSlot])));
+        if (language) {
+            language->addEntryByStringID(GetHashValue32("kT_LANGAmerican"), reinterpret_cast<void*>(0));
+            language->addEntryByStringID(GetHashValue32("kT_LANGFrench"), reinterpret_cast<void*>(1));
+            language->addEntryByStringID(GetHashValue32("kT_LANGGerman"), reinterpret_cast<void*>(2));
+            language->addEntryByStringID(GetHashValue32("kT_LANGSpanish"), reinterpret_cast<void*>(3));
+            unsigned char index;
+            if (language->getEntryByData(reinterpret_cast<void*>(options->getOptions().iLanguage), &index)) {
+                language->setCurrentEntryByIndex(index);
+            }
+        }
+        cUIText* label
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FB8[mLanguageSlot])));
+        if (label) {
+            label->setUnicodeStringByID(GetHashValue32(D_00440FC8[0]));
+        }
+        cUIText* help
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FF8[mLanguageSlot])));
+        if (help) {
+            help->setUnicodeStringByID(GetHashValue32(D_00440FE8[0]));
+        }
+    }
+    if (mSpeedSlot >= 0) {
+        cUIListBox* speed
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mSpeedSlot])));
+        if (speed) {
+            speed->addEntryByStringID(GetHashValue32("kT_CMNMPH"), reinterpret_cast<void*>(0));
+            speed->addEntryByStringID(GetHashValue32("kT_CMNKPH"), reinterpret_cast<void*>(0));
+            speed->setCurrentEntryByIndex(options->getOptions().iUseMetricUnits);
+        }
+        cUIText* label
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FB8[mSpeedSlot])));
+        if (label) {
+            label->setUnicodeStringByID(GetHashValue32(D_00440FC8[1]));
+        }
+        cUIText* help
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FF8[mSpeedSlot])));
+        if (help) {
+            help->setUnicodeStringByID(GetHashValue32(D_00440FE8[1]));
+        }
+    }
+    if (mScreenSlot >= 0) {
+        cUIListBox* shape
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mScreenSlot])));
+        if (shape) {
+            shape->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+            shape->addEntryByStringID(GetHashValue32("kT_19Widescreen169"), reinterpret_cast<void*>(0));
+            shape->addEntryByStringID(GetHashValue32("kT_19WidescreenAnimorphic"), reinterpret_cast<void*>(0));
+            shape->setCurrentEntryByIndex(options->getOptions().iUseWidescreen);
+        }
+        cUIText* label
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FB8[mScreenSlot])));
+        if (label) {
+            label->setUnicodeStringByID(GetHashValue32(D_00440FC8[2]));
+        }
+        cUIText* help
+            = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FF8[mScreenSlot])));
+        if (help) {
+            help->setUnicodeStringByID(GetHashValue32(D_00440FE8[2]));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onGainFocus__19cFEStateOptionsGameP8cUIState);
 #ifdef SKIP_ASM
@@ -271,9 +363,66 @@ int cFEStateOptionsGame::onWidgetPair(cUIPair* pair, unsigned int message)
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", cFEStateOptionsGame_onWidgetEvent);
+INCLUDE_ASM("fe/festateoptions", onWidgetEvent__19cFEStateOptionsGameP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateOptionsGame::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    switch (event) {
+    case 7: {
+        cFEPopupOptionReset* popup = new ("cFEPopupOptionReset", 0x100, 0) cFEPopupOptionReset(getEngine(), this);
+        getEngine()->getStateStack()->pushPopup(popup);
+        break;
+    }
+    case 5:
+        if (widget->getHashName() == GetHashValue32("6")) {
+            cFEPopupScreenPos* popup = new ("cFEPopupScreenPos", 0x100, 0) cFEPopupScreenPos(getEngine(), this);
+            getEngine()->getStateStack()->pushPopup(popup);
+        } else if (widget->getHashName() == GetHashValue32("7")) {
+            cFEPopupVideoCalibration* popup
+                = new ("cFEPopupVideoCalibration", 0x100, 0) cFEPopupVideoCalibration(getEngine(), this);
+            getEngine()->getStateStack()->pushPopup(popup);
+        }
+        break;
+    case 6: {
+        options->submit();
+        SSXApp->activateBEOptions();
+        SSXApp->getFELocale()->setLanguage(cBEOptionInterface::mOption.iLanguage);
+        cUIGroup* root = &mpScreen->mRootGroup;
+        root->updateLocale();
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    case 9:
+        if (mLanguageSlot >= 0 && widget->getHashName() == GetHashValue32(D_00440FD8[mLanguageSlot])) {
+            cUIListBox* list = static_cast<cUIListBox*>(widget);
+            cBEOptionInterface::mOption.iLanguage = reinterpret_cast<int>(list->getCurrentEntryData());
+            SSXApp->getFELocale()->setLanguage(reinterpret_cast<int>(list->getCurrentEntryData()));
+            cUIGroup* root = &mpScreen->mRootGroup;
+            root->updateLocale();
+            cAudioInterface::bxAudio()->func_0029ED90(1);
+        }
+        if (mSpeedSlot >= 0 && widget->getHashName() == GetHashValue32(D_00440FD8[mSpeedSlot])) {
+            bool metric = static_cast<cUIListBox*>(widget)->mCurrentEntry != 0;
+            cBEOptionInterface::mOption.iUseMetricUnits = metric;
+        }
+        if (mScreenSlot >= 0 && widget->getHashName() == GetHashValue32(D_00440FD8[mScreenSlot])) {
+            cBEOptionInterface::mOption.iUseWidescreen = static_cast<cUIListBox*>(widget)->mCurrentEntry;
+        }
+        SSXApp->activateBEOptions();
+        D_004A14D0 = 1;
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festateoptions", func_00189D60);
+INCLUDE_ASM("fe/festateoptions", updateWidget__19cFEStateOptionsGame);
 
 INCLUDE_ASM("fe/festateoptions", __20cFEStateOptionsSoundP9cUIEngine);
 #ifdef SKIP_ASM
@@ -313,6 +462,31 @@ void cFEStateOptionsSound::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/festateoptions", onPopupEvent__20cFEStateOptionsSoundP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateOptionsSound::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    switch (event) {
+    case 0x15:
+        break;
+    case 0x16:
+        if (popup->getHashName() == GetHashValue32("111resetopts")) {
+            if (popup->getData(2)) {
+                options->defaultSound();
+                setSoundMode(cBEOptionInterface::mOption.iSoundMode);
+                cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+                cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
+                cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+                cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+                cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
+                updateWidget();
+            }
+            D_004A14D4 = 1;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onGainFocus__20cFEStateOptionsSoundP8cUIState);
 #ifdef SKIP_ASM
@@ -346,10 +520,186 @@ int cFEStateOptionsSound::onWidgetPair(cUIPair* pair, unsigned int message)
 #endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetEvent__20cFEStateOptionsSoundP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateOptionsSound::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    switch (event) {
+    case 5: // nothing to do; retail only tests the cases above this one
+        break;
+    case 7: {
+        cFEPopupOptionReset* popup = new ("cFEPopupOptionReset", 0x100, 0) cFEPopupOptionReset(getEngine(), this);
+        getEngine()->getStateStack()->pushPopup(popup);
+        break;
+    }
+    case 6: {
+        options->submit();
+        cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+        cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
+        cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+        cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+        cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    case 9:
+        if (widget->getHashName() == GetHashValue32("1lb")) {
+            cUIListBox* list = static_cast<cUIListBox*>(widget);
+            cBEOptionInterface::mOption.iSoundMode = reinterpret_cast<int>(list->getCurrentEntryData());
+            setSoundMode(reinterpret_cast<unsigned int>(list->getCurrentEntryData()));
+        } else if (widget->getHashName() == GetHashValue32("2sl")) {
+            unsigned char value = static_cast<cUISlider*>(widget)->getValue();
+            cBEOptionInterface::mOption.iRadioBigVolume = value;
+            cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+        } else if (widget->getHashName() == GetHashValue32("3sl")) {
+            unsigned char value = static_cast<cUISlider*>(widget)->getValue();
+            cBEOptionInterface::mOption.iSFXVolume = value;
+            cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
+        } else if (widget->getHashName() == GetHashValue32("4sl")) {
+            unsigned char value = static_cast<cUISlider*>(widget)->getValue();
+            cBEOptionInterface::mOption.iCharVolume = value;
+            cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+        } else if (widget->getHashName() == GetHashValue32("5lb")) {
+            cBEOptionInterface::mOption.iUseDJSpeech
+                = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
+            cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+        } else if (widget->getHashName() == GetHashValue32("6lb")) {
+            cBEOptionInterface::mOption.iUseArcadeSFX
+                = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
+            cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
+        }
+        bool inGame = D_004A1A70 == 1;
+        if (inGame && widget->getHashName() == GetHashValue32("7lb")) {
+            cBEOptionInterface::mOption.iUseVOIP = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
+        }
+        D_004A14D4 = 1;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", updateWidget__20cFEStateOptionsSound);
+#ifdef SKIP_ASM
+void cFEStateOptionsSound::updateWidget()
+{
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    cUIListBox* speaker = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("1lb")));
+    if (speaker) {
+        speaker->deleteAllEntries();
+        speaker->addEntryByStringID(GetHashValue32("kT_20SpeakerStereo"), reinterpret_cast<void*>(0));
+        speaker->addEntryByStringID(GetHashValue32("kT_20SpeakerSurround"), reinterpret_cast<void*>(1));
+        speaker->addEntryByStringID(GetHashValue32("kT_20SpeakerMono"), reinterpret_cast<void*>(2));
+        speaker->addEntryByStringID(GetHashValue32("kT_20SpeakerDTS"), reinterpret_cast<void*>(3));
+        unsigned char index;
+        if (speaker->getEntryByData(reinterpret_cast<void*>(cAudioInterface::bxAudio()->func_00289DC0()), &index)) {
+            speaker->setCurrentEntryByIndex(index);
+        }
+    }
+    cUISlider* radio = static_cast<cUISlider*>(mpScreen->getObjectByHashName(GetHashValue32("2sl")));
+    if (radio) {
+        radio->setNumValues(12);
+        radio->setValue(options->getOptions().iRadioBigVolume);
+        cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+    }
+    cUISlider* sfx = static_cast<cUISlider*>(mpScreen->getObjectByHashName(GetHashValue32("3sl")));
+    if (sfx) {
+        sfx->setNumValues(12);
+        sfx->setValue(options->getOptions().iSFXVolume);
+        cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
+    }
+    cUISlider* character = static_cast<cUISlider*>(mpScreen->getObjectByHashName(GetHashValue32("4sl")));
+    if (character) {
+        character->setNumValues(12);
+        character->setValue(options->getOptions().iCharVolume);
+        cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+    }
+    cUIListBox* djSpeech = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("5lb")));
+    if (djSpeech) {
+        djSpeech->deleteAllEntries();
+        djSpeech->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+        djSpeech->addEntryByStringID(GetHashValue32("kT_CMNOn"), reinterpret_cast<void*>(1));
+        unsigned char index;
+        if (djSpeech->getEntryByData(reinterpret_cast<void*>(options->getOptions().iUseDJSpeech), &index)) {
+            djSpeech->setCurrentEntryByIndex(index);
+        }
+        cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+    }
+    cUIListBox* arcade = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("6lb")));
+    if (arcade) {
+        arcade->deleteAllEntries();
+        arcade->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+        arcade->addEntryByStringID(GetHashValue32("kT_CMNOn"), reinterpret_cast<void*>(1));
+        unsigned char index;
+        if (arcade->getEntryByData(reinterpret_cast<void*>(options->getOptions().iUseArcadeSFX), &index)) {
+            arcade->setCurrentEntryByIndex(index);
+        }
+        cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
+    }
+    bool inGame = D_004A1A70 == 1;
+    if (inGame) {
+        cUIListBox* voip = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("7lb")));
+        if (voip) {
+            voip->deleteAllEntries();
+            voip->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+            voip->addEntryByStringID(GetHashValue32("kT_CMNOn"), reinterpret_cast<void*>(1));
+            unsigned char index;
+            if (voip->getEntryByData(reinterpret_cast<void*>(options->getOptions().iUseVOIP), &index)) {
+                voip->setCurrentEntryByIndex(index);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018BEF8);
+INCLUDE_ASM("fe/festateoptions", setSoundMode__20cFEStateOptionsSoundUi);
+#ifdef SKIP_ASM
+// Switches the speaker mode. When the sound system has to restart for it, the front-end audio is reloaded and
+// the volume settings put back.
+void cFEStateOptionsSound::setSoundMode(unsigned int mode)
+{
+    int audioMode;
+    switch (mode) {
+    case 1:
+        audioMode = 2;
+        break;
+    case 2:
+        audioMode = 0;
+        break;
+    case 3:
+        audioMode = 3;
+        break;
+    case 0:
+    default:
+        audioMode = 1;
+        break;
+    }
+    if ((*cAudioInterface::bxAudio()->Unknown118)->SetMode(static_cast<eSOUNDDEF_MODE>(audioMode))
+        == keSOUNDMANAGER_SETMODE_RESTART) {
+        float music = cAudioInterface::bxAudio()->func_00287670();
+        float sfx = cAudioInterface::bxAudio()->GetSFXVolume();
+        float character = cAudioInterface::bxAudio()->func_002876D0();
+        bool useDJSpeech = cAudioInterface::bxAudio()->mUseDJSpeech;
+        bool arcade = cAudioInterface::bxAudio()->mArcadeSFX;
+        int unknown = cAudioInterface::bxAudio()->GetMusicSys()->Unknown41C;
+        cAudioInterface::bxAudio()->FrontEndPurge();
+        SSXAUDIO_DeInit();
+        SSXAUDIO_Init(audioMode);
+        cAudioInterface::bxAudio()->func_00287410(static_cast<int>(music));
+        cAudioInterface::bxAudio()->SetSFXVolume(static_cast<int>(sfx));
+        cAudioInterface::bxAudio()->func_00287520(static_cast<int>(character));
+        cAudioInterface::bxAudio()->func_00287558(useDJSpeech);
+        cAudioInterface::bxAudio()->SetArcadeSFX(arcade);
+        cAudioInterface::bxAudio()->FrontEndLoad();
+        cAudioInterface::bxAudio()->GetMusicSys()->unknownSlot4(unknown);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", __18cFEStateOptionsHUDP9cUIEngine);
 #ifdef SKIP_ASM
@@ -1024,7 +1374,71 @@ cFEStateOptionsDeviceSelect::cFEStateOptionsDeviceSelect(cUIEngine* engine, int 
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", cFEStateOptionsDeviceSelect_onCreateScreen);
+INCLUDE_ASM("fe/festateoptions", onCreateScreen__27cFEStateOptionsDeviceSelect);
+#ifdef SKIP_ASM
+// Titles the screen for loading a replay, saving or loading the options, then sets up one row per memory card
+// device (only the first is shown outside replays).
+void cFEStateOptionsDeviceSelect::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("120MCselect"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        cUIThing* thing;
+        thing = mpScreen->getObjectByHashName(GetHashValue32("btext3"));
+        thing->setVisible(false);
+        thing = mpScreen->getObjectByHashName(GetHashValue32("btext3a"));
+        thing->setVisible(false);
+        const unsigned short* title;
+        if (mType == 1) {
+            title = SSXApp->getFELocale()->getString("kT_TITLELoadReplay");
+            thing = mpScreen->getObjectByHashName(GetHashValue32("btext3a"));
+            thing->setVisible(true);
+            thing = mpScreen->getObjectByHashName(GetHashValue32("helprelay ps2"));
+            mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(false);
+            thing->setVisible(true);
+            thing = mpScreen->getObjectByHashName(GetHashValue32("btext5"));
+            thing->setVisible(false);
+        } else if (mIsSaveScreen) {
+            title = SSXApp->getFELocale()->getString("kT_TITLESaveOptions");
+            thing = mpScreen->getObjectByHashName(GetHashValue32("btext3"));
+            thing->setVisible(true);
+            thing = mpScreen->getObjectByHashName(GetHashValue32("helpsave ps2"));
+            thing->setVisible(true);
+        } else {
+            title = SSXApp->getFELocale()->getString("kT_TITLELoadOptions");
+            thing = mpScreen->getObjectByHashName(GetHashValue32("btext3a"));
+            thing->setVisible(true);
+            thing = mpScreen->getObjectByHashName(GetHashValue32("helpload ps2"));
+            mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(false);
+            thing->setVisible(true);
+            thing = mpScreen->getObjectByHashName(GetHashValue32("btext5"));
+            thing->setVisible(false);
+        }
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title_Save Load")))
+            ->setUnicodeString(title);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1percentage")))->setAsciiString("");
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Memory card text")))->setAsciiString("");
+        const unsigned short* empty = SSXApp->getFELocale()->getString("kT_MEMEmpty");
+        char name[32];
+        for (int i = 1; i < 5; i++) {
+            sprintf(name, "%dmemory card", i);
+            cUIText* item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            item->setMiscData(i - 1);
+            item->setUnicodeString(empty);
+            item->mStaticColour = D_004C66C8;
+            item->setUseStaticColour(true);
+            if (mType != 1 && i > 1) {
+                item->setStatic(true);
+                item->setVisible(false);
+                sprintf(name, "%d", i);
+                cUIText* number = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+                number->setVisible(false);
+                number->setAsciiString(name);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetMenu__27cFEStateOptionsDeviceSelectP7cUIMenuUiUi);
 #ifdef SKIP_ASM

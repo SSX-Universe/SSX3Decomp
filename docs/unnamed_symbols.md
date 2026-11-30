@@ -429,3 +429,9 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_002A1BD8`, `func_002A1E68`: speech event bits for a location and for a rider's placing.
 - `func_002A3170`: restarts the speech state and records the current song's value.
 - `func_00155AB0` (cBEAggressionInterface), `func_002B1758` (tUnknownSpeechSys): declared for these callers; not decompiled here.
+
+## fe/festateoptions (options screens, 2026-11-30)
+
+- `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
+- `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
+- `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
