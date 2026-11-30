@@ -41,7 +41,18 @@ cWorldBlockAllocator::~cWorldBlockAllocator()
 }
 #endif
 
-INCLUDE_ASM("world/worldcache", getNewBlock__22cSectionBlockAllocator);
+INCLUDE_ASM("world/worldcache", getNewBlock__20cWorldBlockAllocator);
+#ifdef SKIP_ASM
+// Takes the first block off the free list.
+tWorldMemBlock* cWorldBlockAllocator::getNewBlock()
+{
+    tWorldMemBlock* block = m_pFreeBlocks;
+    m_pFreeBlocks = block->pNext;
+    m_uiNumFreeBlocks--;
+    block->bActive = true;
+    return block;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", releaseBlock__20cWorldBlockAllocatorP14tWorldMemBlock);
 #ifdef SKIP_ASM
@@ -89,6 +100,47 @@ void cSectionBlockAllocator::releaseBlocks()
 #endif
 
 INCLUDE_ASM("world/worldcache", allocate__22cSectionBlockAllocatorUii);
+#ifdef SKIP_ASM
+// Bump-allocates from the last used block, else from any other block of the section with room, else from a
+// new one. Bits 24-27 of flags give the alignment, as a power of two times 4.
+void* cSectionBlockAllocator::allocate(unsigned int size, int flags)
+{
+    if (m_uiNumBlocks == 0) {
+        addNewBlock();
+    }
+    tWorldMemBlock* mru = m_pMRUBlock;
+    int align = 4 << ((static_cast<unsigned int>(flags) >> 24) & 0xF);
+    int pad = mru->getPad(align);
+    if (mru->iOffset + pad + static_cast<int>(size) < mru->iBaseSize) {
+        char* mem = mru->pBaseMem + mru->iOffset + pad;
+        mru->iOffset += pad + size;
+        m_pMRUBlock->iPad += pad;
+        return mem;
+    }
+    if (m_uiNumBlocks > 1) {
+        for (m_pMRUBlock = m_pAllocBlocks; m_pMRUBlock != 0; m_pMRUBlock = m_pMRUBlock->pNext) {
+            if (m_pMRUBlock != mru) {
+                pad = 0;
+                int remainder = m_pMRUBlock->iOffset % align;
+                if (remainder != 0) {
+                    pad = align - remainder;
+                }
+                tWorldMemBlock* block = m_pMRUBlock;
+                if (block->iOffset + pad + static_cast<int>(size) < block->iBaseSize) {
+                    char* mem = block->pBaseMem + block->iOffset + pad;
+                    block->iOffset += pad + size;
+                    m_pMRUBlock->iPad += pad;
+                    return mem;
+                }
+            }
+        }
+
+    }
+    addNewBlock();
+    m_pMRUBlock->iOffset += size;
+    return m_pMRUBlock->pBaseMem;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", __15cWorldMemoryMan);
 #ifdef SKIP_ASM
@@ -406,7 +458,13 @@ void cWorldCache::setPageLock(unsigned int page, bool lock)
 }
 #endif
 
-INCLUDE_ASM("world/worldcache", func_003A8510);
+INCLUDE_ASM("world/worldcache", isPageLocked__11cWorldCacheUi);
+#ifdef SKIP_ASM
+bool cWorldCache::isPageLocked(unsigned int page)
+{
+    return m_HullPages[page].m_bLock;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", purgePage__11cWorldCacheUi);
 #ifdef SKIP_ASM
@@ -544,7 +602,36 @@ void cWorldCache::flushInActivePages()
 }
 #endif
 
-INCLUDE_ASM("world/worldcache", func_003A89C8);
+INCLUDE_ASM("world/worldcache", flushOnePage__11cWorldCache);
+#ifdef SKIP_ASM
+// Purges the unlocked loaded page with the lowest priority below 1.
+void cWorldCache::flushOnePage()
+{
+    int bestPage = -1;
+    float bestPriority = 1.0f;
+    for (unsigned int i = 0; i < m_uiNumHullPage; i++) {
+        if (m_HullPages[i].m_State != kHullPage_Empty) {
+            switch (m_HullPages[i].m_State) {
+            case kHullPage_Queued:
+            case kHullPage_Loading:
+                break;
+            case kHullPage_Active:
+            case kHullPage_InActive:
+                if (!m_HullPages[i].m_bLock && m_HullPages[i].m_fPriority < bestPriority) {
+                    bestPriority = m_HullPages[i].m_fPriority;
+                    bestPage = i;
+                }
+                break;
+            }
+        }
+    }
+    if (bestPage >= 0) {
+        m_HullPages[bestPage].m_State = kHullPage_InActive;
+        purgePage(bestPage);
+        m_HullPages[bestPage].m_State = kHullPage_Empty;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi);
 #ifdef SKIP_ASM
