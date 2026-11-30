@@ -121,7 +121,13 @@ public:
     void StopAllTriggers();
     void TouchAllUsed();
     void ResetStates();
-    void func_002B6950(int unknown1, int unknown2); // unnamed
+    void UnloadTriggerInfo();
+    void StopTrigger(int audioTrigger);
+    // Whether a trigger swaps a sound bank.
+    bool SwapTrigger(int trigger);
+    // Turning monitoring on can be delayed (see cSSXAudio::func_00289400).
+    void MonitorTriggers(bool monitor, bool delayed);
+    bool DuckAmbientAudioTrigger(int trigger);
     bool AdvancedTriggerToString(int type, char* text);
     bool SyncToAnimationTrigger(int type);
     bool SwapTriggerToString(int type, char* text);
