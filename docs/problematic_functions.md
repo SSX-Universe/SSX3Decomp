@@ -998,3 +998,8 @@ into $f22 in the prologue, before the two calls; ours loads it just before the f
 that differ are the prologue saves moving around it). Tried: heading and/or pitch locals initialised to 0.0f at the
 top, locals at the point of use, one local reused for both angles (best 95.32% with `float heading = 0.0f` at the top,
 which then adds register moves), a zero-initialised direction vector.
+## cPS2PadDevice::setActuator (input/ps2pad, `setActuator__13cPS2PadDeviceif`) - 89.69%
+
+Same behaviour. Retail computes the clamped large-motor strength in v1, then jumps to a `daddu v0, v1` before the
+shared store (3 more instructions); ours stores the clamp's register straight away. Tried: if/else, ternary and
+`<?` clamps, one and two levels of inline helpers (20 shapes), a reference to the member, and switch.
