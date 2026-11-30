@@ -352,7 +352,9 @@ public:
                              const t4Matrix& transform, float alpha, const t4Matrix* animMats,
                              const t4Matrix* animMats2, int flags);
     virtual void UnknownVirtual96();
-    virtual void UnknownVirtual97();
+    // slot 97 (PSP name and signature): the corners, UVs and colours of one quad of an instance's mesh.
+    virtual void GetMeshQuad(const tInstanceRecord* instance, int quad, t3Vector* verts, t2Vector* uvs,
+                             tARGB* colours);
     virtual void UnknownVirtual98();
     virtual void UnknownVirtual99();
     virtual void UnknownVirtual100();
