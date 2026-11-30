@@ -871,3 +871,11 @@ scheduling and registers only:
 - `func_0028E088__9cSSXAudioP16cMonitorInstance` (92.67%): the constant 1 lands in v1 where retail uses a0, and one load is placed differently.
 - `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
+
+## visualfx/boardwakefx: `fillCurrentSeg__12cBoardWakeFXRC8t4VectorT1f` (89.4%)
+
+Same instructions and size; the difference is the stack frame. Retail's frame is 0x20 bigger: the two 16-byte temporaries
+of the angle-correction expression (`-mForward * ~Velocity` and `-Velocity`) keep their slots for the rest of the function,
+so every later VU0 temporary sits 0x20 higher, and three constant loads (mSpeed, 0.85, 1.0) are scheduled earlier. Tried:
+a named correction local, named forward and velocity locals, a length local, a named product local (89.44% at best).
+Retry after the pending vector.h operator changes (#3223) land.
