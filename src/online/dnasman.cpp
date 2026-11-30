@@ -1,16 +1,113 @@
 #include "common.h"
+#include "online/dnasman.h"
+#include "asyncfile.h"
+#include "bx/memman.h"
+#include "dnas.h"
+#include "realmem.h"
+#include "ustr.h"
+#include <string.h>
 
 INCLUDE_ASM("online/dnasman", func_002563A8__16tUnknownDNASAuth);
+#ifdef SKIP_ASM
+void tUnknownDNASAuth::func_002563A8()
+{
+    if (Unknown0C) {
+        delete[] Unknown0C;
+        Unknown0C = 0;
+    }
+    if (Unknown04) {
+        delete[] static_cast<char*>(Unknown04);
+        Unknown04 = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("online/dnasman", func_002563F8);
+INCLUDE_ASM("online/dnasman", func_002563F8__16tUnknownDNASAuth);
+#ifdef SKIP_ASM
+void tUnknownDNASAuth::func_002563F8()
+{
+    switch (Unknown00) {
+    case 0:
+        break;
+    case 1:
+        func_00256460();
+        break;
+    case 2:
+        func_00256510();
+        break;
+    case 3:
+        break;
+    case 4:
+        func_002565E0();
+        break;
+    case 5:
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("online/dnasman", func_00256460);
+INCLUDE_ASM("online/dnasman", func_00256460__16tUnknownDNASAuth);
+#ifdef SKIP_ASM
+void tUnknownDNASAuth::func_00256460()
+{
+    if (ASYNCFILE_getstatus(Unknown18) == 1) {
+        Unknown08 = 0;
+        ASYNCFILE_release(Unknown18, 0, &Unknown08);
+        if (Unknown04 && Unknown08 > 0) {
+            if (func_003FCFD8(Unknown04, Unknown08) >= 0) {
+                Unknown0C = new ("AuthData", 0x4000100, 0) unsigned char[0x10000];
+                Unknown18 = ASYNCFILE_loadat("CONFIG.DAT", Unknown0C, 0x10000);
+                Unknown00 = 2;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_RODATA("online/dnasman", D_00480428);
 
 INCLUDE_RODATA("online/dnasman", D_00480438);
 
-INCLUDE_ASM("online/dnasman", func_00256510);
+INCLUDE_ASM("online/dnasman", func_00256510__16tUnknownDNASAuth);
+#ifdef SKIP_ASM
+void tUnknownDNASAuth::func_00256510()
+{
+    if (ASYNCFILE_getstatus(Unknown18) == 1) {
+        Unknown10 = 0;
+        ASYNCFILE_release(Unknown18, 0, &Unknown10);
+        if (Unknown0C && Unknown10 > 0) {
+            Unknown00 = 3;
+            char key[4];
+            memcpy(key, D_004A2EE8, 4);
+            int i;
+            unsigned char* data;
+            for (i = 0, data = Unknown0C; i < Unknown10; i++, data++) {
+                *data ^= key[i % 4];
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("online/dnasman", func_002565E0);
-
+INCLUDE_ASM("online/dnasman", func_002565E0__16tUnknownDNASAuth);
+#ifdef SKIP_ASM
+void tUnknownDNASAuth::func_002565E0()
+{
+    if (func_003FD100(Unknown14) == 0) {
+        MEM_fill(&Unknown0C4, 0, sizeof(Unknown0C4));
+        int result = func_003FD128(&Unknown0C4);
+        Unknown450[0] = 0;
+        Unknown650[0] = 0;
+        Unknown850[0] = 0;
+        USTR_copy(Unknown450, Unknown0C4.Unknown008);
+        USTR_copy(Unknown650, Unknown0C4.Unknown048);
+        USTR_copy(Unknown850, Unknown0C4.Unknown148);
+        if (result == 0) {
+            Unknown1C = 1;
+        } else {
+            Unknown1C = 0;
+        }
+        Unknown00 = 5;
+    }
+}
+#endif

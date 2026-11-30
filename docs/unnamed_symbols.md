@@ -510,3 +510,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 ## online/dnasman and online/usbkeyboard (2026-11-30, worker 3)
 
 - online/usbkeyboard: `func_00266788` / `func_002667C0` create and destroy the cUsbKeyboard at `D_004A33F0`; `func_002668A8` is its per-keyboard library callback; `D_005371D0` is the library's state buffer. include/usbkb.h holds `func_003F61D0`, `func_003F62F8`, `func_003F6358`, `func_0040C7C0`, `func_0040D430`.
+## online/dnasman (2026-11-30, worker 3)
+
+- tUnknownDNASAuth: `func_002563A8` frees the two loaded files, `func_002563F8` runs the current step, `func_00256460` / `func_00256510` / `func_002565E0` are steps 1, 2 and 4. `D_004A2EE8` is the 4-byte XOR key. include/dnas.h holds the library calls `func_003FCFD8`, `func_003FD100`, `func_003FD128`.

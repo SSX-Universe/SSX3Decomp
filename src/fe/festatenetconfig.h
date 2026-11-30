@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "fe/festatenetbase.h"
+#include "online/dnasman.h"
 #include "argb.h"
 
 class cUIText;
@@ -160,15 +161,6 @@ public:
     /* 0x6DC */ cUIThing* mpFooter;
     /* 0x6E0 */ cUIThing* mpBody;
     /* 0x6E4 */ cUIThing* mpTitle;
-};
-
-// The object the DNAS authentication screen drives (no source name).
-struct tUnknownDNASAuth {
-    ~tUnknownDNASAuth();
-    void func_002563A8();
-
-    /* 0x00 */ char Unknown00[0x14];
-    /* 0x14 */ int Unknown14;
 };
 
 // The DNAS authentication screen (retail vtable 0x004689F0).
