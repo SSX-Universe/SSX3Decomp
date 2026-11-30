@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,641 | 43.96% |
+| Matching | 6,654 | 44.05% |
 | Partial | 107 | 0.71% |
-| Not started | 8,359 | 55.33% |
+| Not started | 8,346 | 55.25% |
 | **Total** | **15,107** | |
 
-Code matched: 813,192 of 3,330,556 bytes (24.42%).
+Code matched: 819,800 of 3,330,556 bytes (24.61%).
 
 ## Per-file summary
 
@@ -102,6 +102,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/avalanche` | 23 | 0 | 17 | 40 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
+| `main/gamestate` | 21 | 0 | 0 | 21 |
 | `object/flexrailnode` | 19 | 2 | 5 | 26 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
 | `sound/ssxmusic` | 20 | 0 | 20 | 40 |
@@ -157,7 +158,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintbagt` | 11 | 0 | 11 | 22 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
-| `main/gamestate` | 11 | 0 | 10 | 21 |
 | `main/ssxapp` | 11 | 0 | 6 | 17 |
 | `object/animnode` | 10 | 1 | 3 | 14 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
@@ -177,6 +177,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbreward` | 9 | 0 | 4 | 13 |
 | `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
+| `intersect/intersect` | 9 | 0 | 2 | 11 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
@@ -217,7 +218,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
 | `input/inputmap` | 6 | 0 | 1 | 7 |
-| `intersect/intersect` | 6 | 0 | 5 | 11 |
 | `intersect/tree` | 5 | 1 | 17 | 23 |
 | `main/gamemodehandler` | 6 | 0 | 12 | 18 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
@@ -27234,7 +27234,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/intersect`
 
-6 matching, 0 partial, 5 not started (11 total)
+9 matching, 0 partial, 2 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27242,6 +27242,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TerrainCallback::intersectinstance(tInstanceRecord *) const` | Matching | 100.00% | 488 |
 | `cBXNash::terrainIntersect(cWorldIntersectType &, tIntersectInfo &, tIntHint *)` | Matching | 100.00% | 392 |
 | `StaticObjectCallback::intersectinstance(tInstanceRecord *) const` | Matching | 100.00% | 496 |
+| `cBXNash::terrainIntersect(cWorldIntersectType &, tIntersectInfo *, int, tIntHint *)` | Matching | 99.86% | 2776 |
+| `cBXNash::staticObjectIntersect(cWorldIntersectType &, tIntersectInfo *, int, bool)` | Matching | 99.84% | 2448 |
+| `cBXNash::getGroundHeight(t4Vector const &, t4Vector &, t4Vector &)` | Matching | 99.54% | 872 |
 | `cBXNash::initTheAIFwdDiffCache` | Matching | 99.50% | 80 |
 | `TerrainCallback::intersectpatch(tPatchRecord *) const` | Matching | 99.29% | 560 |
 
@@ -27527,7 +27530,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamestate`
 
-11 matching, 0 partial, 10 not started (21 total)
+21 matching, 0 partial, 0 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27539,8 +27542,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameState::loseFocus` | Matching | 100.00% | 8 |
 | `cGameState::isPreloadComplete` | Matching | 100.00% | 8 |
 | `cGameState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
+| `cGFEndState::~cGFEndState(void)` | Matching | 100.00% | 48 |
+| `cGFEndWaitState::~cGFEndWaitState(void)` | Matching | 100.00% | 48 |
+| `cGFFinishlineState::~cGFFinishlineState(void)` | Matching | 100.00% | 48 |
+| `cGFTransportWaitState::~cGFTransportWaitState(void)` | Matching | 100.00% | 48 |
+| `cGFEventStartState::~cGFEventStartState(void)` | Matching | 100.00% | 48 |
 | `cGFGateState::~cGFGateState(void)` | Matching | 100.00% | 48 |
+| `cGFRidingState::~cGFRidingState(void)` | Matching | 100.00% | 48 |
 | `cGFTrackStartState::~cGFTrackStartState(void)` | Matching | 100.00% | 48 |
+| `cGFEndState::cGFEndState(void)` | Matching | 92.07% | 56 |
+| `cGFTransportWaitState::cGFTransportWaitState(void)` | Matching | 92.07% | 56 |
+| `cGFGateState::cGFGateState(void)` | Matching | 92.07% | 56 |
+| `cGFRidingState::cGFRidingState(void)` | Matching | 92.07% | 56 |
 | `cGameState::~cGameState(void)` | Matching | 0.00% | 48 |
 
 ### `main/inputsync`
