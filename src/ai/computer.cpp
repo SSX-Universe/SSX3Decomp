@@ -70,7 +70,13 @@ void cComputer::Init()
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_00108F88);
+INCLUDE_ASM("ai/computer", func_00108F88__9cComputer);
+#ifdef SKIP_ASM
+void cComputer::func_00108F88()
+{
+    Init();
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_00108FA8);
 
@@ -412,7 +418,21 @@ bool cComputer::checkForBoardPress(bool& press)
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0010BC98);
+INCLUDE_ASM("ai/computer", func_0010BC98__9cComputer);
+#ifdef SKIP_ASM
+// Whether a rail slide event lies on the path ahead.
+bool cComputer::func_0010BC98()
+{
+    tPathEventNode events[12];
+    int count = getAIPath()->getEventsInRange(Unknown4C0, Unknown4C4, events, 12);
+    for (int i = 0; i < count; i++) {
+        if (events[i].Type == PE_Railslide) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", checkForTargets__9cComputerRb);
 
@@ -677,6 +697,20 @@ void cComputer::setIndividualRiderDifficulty(int level, eBEDifficultyLevel diffi
 INCLUDE_ASM("ai/computer", updateRiderDifficulty__9cComputer);
 
 INCLUDE_ASM("ai/computer", func_0010C9A8__9cComputer);
+#ifdef SKIP_ASM
+void cComputer::func_0010C9A8()
+{
+    cBEStatInterface* stat = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getLocationPeak() == 2) {
+        stat->setStatLevel(getAIIndex(), 7);
+    } else if (race->getLocationPeak() == 1) {
+        stat->setStatLevel(getAIIndex(), 4);
+    } else {
+        stat->setStatLevel(getAIIndex(), 1);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", initRiderDifficulty__9cComputer);
 #ifdef SKIP_ASM
@@ -1194,19 +1228,80 @@ void cRider::flagEventPathEvent(const tPathEventNode* event, bool, bool)
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0010E770);
+INCLUDE_ASM("ai/computer", flagEventSpeedBoost__6cRiderf);
+#ifdef SKIP_ASM
+void cRider::flagEventSpeedBoost(float seconds)
+{
+    SpeedBoostSec += seconds;
+    cAudioInterface::bxAudio()->PlayIconSound(keIcon_SpeedBoost, this, 1.0f);
+    cAudioInterface::bxAudio()->func_002A3B18(this, 1);
+}
+#endif
 
-INCLUDE_ASM("ai/computer", func_0010E7D0);
+INCLUDE_ASM("ai/computer", flagEventTrickBoost__6cRiderf);
+#ifdef SKIP_ASM
+void cRider::flagEventTrickBoost(float seconds)
+{
+    TrickBoostSec += seconds;
+    cAudioInterface::bxAudio()->PlayIconSound(keIcon_TrickBoost, this, 1.0f);
+    cAudioInterface::bxAudio()->func_002A3B18(this, 2);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventTrickMultiplier__6cRiderf);
+#ifdef SKIP_ASM
+void cRider::flagEventTrickMultiplier(float multiplier)
+{
+    if (getMotionState() == 1 || getMotionState() == 4) {
+        flagEventBoostPowerUp(getMetrix()->evCollectMultiplier(multiplier), 4);
+        cAudioInterface::bxAudio()->PlayIconSound(keIcon_TrickMultiplier, this, multiplier);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventAddPoints__6cRideri);
+#ifdef SKIP_ASM
+void cRider::flagEventAddPoints(int points)
+{
+    flagEventBoostPowerUp(getMetrix()->evAddPoints(points), 0x10);
+    cAudioInterface::bxAudio()->PlayIconSound(keIcon_Points, this, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventLand__6cRiderb14eRailslideMode10ePressModeRC14tIntersectInfof);
 
 INCLUDE_ASM("ai/computer", flagEventWipeout__6cRider9tAIAnimIDb12eSurfaceTypeRC12tCollideInfo);
 
 INCLUDE_ASM("ai/computer", flagEventWorld__6cRiderif);
+#ifdef SKIP_ASM
+// A world trigger's effect on the rider; amount's meaning depends on the event.
+void cRider::flagEventWorld(int event, float amount)
+{
+    switch (event) {
+    case 1:
+        flagEventSpeedBoost(amount);
+        break;
+    case 2:
+        flagEventTrickBoost(amount);
+        break;
+    case 3:
+        flagEventTrickMultiplier(amount);
+        break;
+    case 4:
+        flagEventBoostPowerUp(amount, 8);
+        break;
+    case 6:
+        flagEventAddPoints(static_cast<int>(amount));
+        break;
+    case 5:
+        checkForReset(false, static_cast<eAutoReset>(4));
+        break;
+    case 0:
+    case 7:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventWipeoutRecover__6cRiderb);
 #ifdef SKIP_ASM
@@ -1282,10 +1377,57 @@ void cAI::RefreshGroupAI()
 INCLUDE_ASM("ai/computer", UpdateGroupAI__3cAI);
 
 INCLUDE_ASM("ai/computer", UpdateAggression__3cAI);
+#ifdef SKIP_ASM
+// Works out which rider, if any, each rider is angry with.
+void cAI::UpdateAggression()
+{
+    if (NumberOfComputersAllocated <= 0) {
+        return;
+    }
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        Riders[i]->PissedOff = false;
+        Riders[i]->PissedAIIndex = -1;
+        for (int j = 0; j < NumberOfRidersAllocated; j++) {
+            if (i != j) {
+                int level = cBEAggressionInterface::getThis()->getAggression(i, j);
+                if (level == 4) {
+                    Riders[i]->PissedOff = true;
+                    Riders[i]->PissedAIIndex = j;
+                }
+                Riders[i]->PissedOffType = level;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", UpdateRankingPlacement__3cAI);
 
-INCLUDE_ASM("ai/computer", func_0010FBF0);
+INCLUDE_ASM("ai/computer", ridersOnPath__3cAIP7cAIPath);
+#ifdef SKIP_ASM
+int cAI::ridersOnPath(cAIPath* path)
+{
+    int count = 0;
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        if (Riders[i]->getAIPath() == path) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
-INCLUDE_ASM("ai/computer", func_0010FC30);
+INCLUDE_ASM("ai/computer", aiRidersOnPath__3cAIP7cAIPath);
+#ifdef SKIP_ASM
+int cAI::aiRidersOnPath(cAIPath* path)
+{
+    int count = 0;
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        if (Riders[i]->isComputer() && Riders[i]->getAIPath() == path) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 

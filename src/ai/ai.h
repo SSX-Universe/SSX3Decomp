@@ -9,6 +9,7 @@
 // The AI manager. Only the members used by decompiled code are declared.
 class cRider;
 class cMissionRider;
+class cAIPath;
 
 // From the PSP debug build's DWARF.
 enum tAIState {
@@ -58,6 +59,8 @@ class cReplayFramePtr;
 class cAI {
 public:
     void UpdateRankingPlacement(); // PSP name
+    int ridersOnPath(cAIPath* path);   // PSP name
+    int aiRidersOnPath(cAIPath* path); // PSP name
     void UpdateGroupAI(); // PSP name
     void UpdateAggression(); // PSP name
     void AIStateUpdate(); // PSP name
