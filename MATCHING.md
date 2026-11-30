@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,781 | 44.89% |
-| Partial | 122 | 0.81% |
-| Not started | 8,204 | 54.31% |
+| Matching | 6,813 | 45.10% |
+| Partial | 125 | 0.83% |
+| Not started | 8,169 | 54.07% |
 | **Total** | **15,107** | |
 
-Code matched: 851,736 of 3,330,556 bytes (25.57%).
+Code matched: 860,472 of 3,330,556 bytes (25.84%).
 
 ## Per-file summary
 
@@ -51,6 +51,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxAudio` | 53 | 0 | 30 | 83 |
 | `sound/streamsys` | 51 | 0 | 6 | 57 |
 | `fe/ovstatemap` | 50 | 0 | 9 | 59 |
+| `fe/festateoptions` | 48 | 1 | 11 | 60 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `replay/replay` | 47 | 2 | 6 | 55 |
 | `be/beintplayer` | 48 | 0 | 8 | 56 |
@@ -92,7 +93,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 24 | 4 | 1 | 29 |
 | `render/bxps2tex` | 27 | 1 | 20 | 48 |
 | `replay/frame` | 28 | 0 | 6 | 34 |
-| `fe/festateoptions` | 27 | 0 | 33 | 60 |
 | `bx/dlmall` | 26 | 0 | 5 | 31 |
 | `main/game` | 26 | 0 | 11 | 37 |
 | `fe/ovstates` | 24 | 1 | 12 | 37 |
@@ -111,6 +111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxmusic` | 20 | 0 | 20 | 40 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `fe/festateruleselect` | 17 | 2 | 15 | 34 |
+| `intersect/tree` | 17 | 2 | 4 | 23 |
 | `object/crowdman3d` | 16 | 3 | 2 | 21 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/crowdsys` | 19 | 0 | 15 | 34 |
@@ -219,7 +220,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
 | `input/inputmap` | 6 | 0 | 1 | 7 |
-| `intersect/tree` | 6 | 0 | 17 | 23 |
 | `main/gamemodehandler` | 6 | 0 | 12 | 18 |
 | `object/flexbridgenode` | 3 | 3 | 1 | 7 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
@@ -26723,20 +26723,42 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateoptions`
 
-27 matching, 0 partial, 33 not started (60 total)
+48 matching, 1 partial, 11 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateOptions::onCreateScreen` | Matching | 100.00% | 112 |
 | `cFEStateOptionsController::onDestroyScreen` | Matching | 100.00% | 88 |
+| `cFEStateOptionsController::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 208 |
 | `cFEStateOptionsSaveLoad::cFEStateOptionsSaveLoad(cUIEngine *)` | Matching | 100.00% | 64 |
 | `cFEStateOptionsSound::cFEStateOptionsSound(cUIEngine *)` | Matching | 99.94% | 64 |
 | `cFEStateOptionsHUD::cFEStateOptionsHUD(cUIEngine *)` | Matching | 99.94% | 64 |
+| `cFEStateOptionsController::vibratePad(char, float, float)` | Matching | 99.90% | 312 |
+| `cFEStateOptionsHUD::updateWidget` | Matching | 99.83% | 480 |
 | `cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.80% | 424 |
+| `cFEStateOptionsHUD::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.76% | 184 |
 | `cFEStateOptions::onInputBegin(cUIInput *)` | Matching | 99.75% | 16 |
+| `cFEStateOptionsSaveLoad::onPopupEvent(cUIState *, unsigned int)` | Partial | 99.74% | 488 |
+| `cFEStateOptionsController::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.72% | 720 |
+| `cFEStateOptions::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.60% | 728 |
+| `cFEStateOptions::saveOptionPrompt` | Matching | 99.58% | 144 |
+| `cFEStateOptionsDeviceSelect::hideDeleteButton(bool)` | Matching | 99.52% | 168 |
 | `cFEStateOptionsSound::onCreateScreen` | Matching | 99.49% | 320 |
+| `cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.43% | 728 |
 | `cFEStateOptionsSaveLoad::onPreRender2D` | Matching | 99.13% | 120 |
 | `cFEStateOptionsController::onCreateScreen` | Matching | 98.92% | 536 |
+| `cFEStateOptionsHUD::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.81% | 472 |
+| `cFEStateOptionsController::updateWidget` | Matching | 98.45% | 400 |
+| `cFEStateOptions::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.33% | 336 |
+| `cFEStateOptionsController::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.27% | 256 |
+| `cFEStateOptionsDeviceSelect::hideActionButtons(bool)` | Matching | 98.17% | 328 |
+| `cFEStateOptionsController::displayPadConfig(bool)` | Matching | 98.15% | 264 |
+| `cFEStateOptionsDeviceSelect::hideMainButton(bool, bool)` | Matching | 98.09% | 272 |
+| `cFEStateOptionsDeviceSelect::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 98.06% | 208 |
+| `cFEStateOptionsController::onUpdate` | Matching | 97.73% | 176 |
+| `cFEStateOptionsDeviceSelect::updateDone` | Matching | 97.37% | 152 |
+| `cFEStateOptions::onWidgetCreate(cUIThing *)` | Matching | 97.35% | 272 |
+| `cFEStateOptions::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 97.25% | 160 |
 | `cFEStateOptionsSaveLoad::onWidgetCreate(cUIThing *)` | Matching | 97.04% | 216 |
 | `cFEStateOptionsDeviceSelect::cFEStateOptionsDeviceSelect(cUIEngine *, int, bool, bool)` | Matching | 96.63% | 120 |
 | `cFEStateOptionsHUD::onCreateScreen` | Matching | 96.07% | 112 |
@@ -27466,16 +27488,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/tree`
 
-6 matching, 0 partial, 17 not started (23 total)
+17 matching, 2 partial, 4 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SphereTree::SphereTree(void)` | Matching | 100.00% | 56 |
 | `SphereTree::GetRadius(void) const` | Matching | 100.00% | 24 |
+| `SphereTree::AddOffset(t4Vector const &)` | Matching | 100.00% | 80 |
+| `SphereTree::MoveOffset(t4Vector const &)` | Matching | 100.00% | 24 |
 | `SphereTree::TransformRel(t4Matrix const &, float)` | Matching | 100.00% | 296 |
+| `SphereTree::IsSphereCollision(t4Vector const &, float, t4Vector &, t4Vector &)` | Matching | 100.00% | 144 |
+| `SphereTree::IsBoxCollision(t3Vector const &, t3Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 144 |
+| `SphereTree::IsPlaneCollision(t4Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 192 |
+| `SphereTree::IsTreeCollision(SphereTree &, t4Vector &, t4Vector &)` | Matching | 100.00% | 160 |
+| `SphereTree::isTreeCollision(SphereTree const &, t4Vector const &, int, int, t4Vector &, t4Vector &) const` | Matching | 100.00% | 440 |
 | `SphereTree::purgeCache` | Matching | 99.68% | 264 |
 | `SphereTree::initCache(int, int, int, int)` | Matching | 98.80% | 528 |
+| `func_0032DA40(int, int *, int *)` | Matching | 98.44% | 256 |
+| `SphereTree::IsTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 98.21% | 224 |
+| `SphereTree::populateSortAxis(t4Vector const &)` | Partial | 96.50% | 208 |
+| `SphereTree::TransformAbs(t4Matrix const &, float)` | Partial | 95.95% | 296 |
 | `SphereTree::init` | Matching | 95.00% | 80 |
+| `SphereTree::GetResolution(void) const` | Matching | 92.86% | 56 |
+| `SphereTree::isSphereInsideTri(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float) const` | Matching | 91.58% | 48 |
 
 ### `intersect/worldline`
 
