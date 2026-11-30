@@ -352,7 +352,9 @@ public:
                              const t4Matrix& transform, float alpha, const t4Matrix* animMats,
                              const t4Matrix* animMats2, int flags);
     virtual void UnknownVirtual96();
-    virtual void UnknownVirtual97();
+    // Gives the four corners of a mesh of an instance's model (used by the 2D crowd manager).
+    virtual void UnknownVirtual97(const tInstanceRecord* instance, int mesh, t3Vector* corners, t2Vector* uvs,
+                                  t4Vector* colours);
     virtual void UnknownVirtual98();
     virtual void UnknownVirtual99();
     virtual void UnknownVirtual100();

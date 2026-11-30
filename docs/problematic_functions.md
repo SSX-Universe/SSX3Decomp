@@ -14,6 +14,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 
 | Unit | Symbol | Best | Status | What differs |
 |---|---|---|---|---|
+| main/crowdman2d | `func_00229910__11cCrowdMan2diG11tResourceID` | 95.6% | equivalent | Same instructions; retail loads the 0.45 edge scale and forms the area address after the first vector subtract, ours before it. Tried: literals, named constants at several points, a reference to the area, an inline helper and named intermediate vectors |
 | camera/race/racealgorithms | `updateRotation__21cLookAtChaseAlgorithmf` | 98.48% | equivalent | Register choice in two 128-bit copies; everything else matches |
 | camera/script/scriptcontroller | `update__19cLazyChaseAlgorithm` | 94.52% | equivalent | t4Vector::ZAxis address set-up (as in verify) and compare scheduling |
 | camera/script/scriptcontroller | `snap__19cLazyChaseAlgorithmi` | 93.34% | equivalent | t4Vector::ZAxis address set-up (as in verify) and register choice |

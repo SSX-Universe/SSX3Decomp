@@ -52,7 +52,7 @@ union tTextureFlipID {
 struct tMaterialRecord {
     /* 0x00 */ short m_sTexture;
     /* 0x02 */ short Unknown02[3];
-    /* 0x08 */ char Unknown08[0x4];
+    /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C; // a texture flip modifier copies it with the record
     /* 0x10 */ tTextureFlipID m_TextureFlip;
 };
@@ -146,6 +146,11 @@ struct tSphTreeList {
 
     /* 0x0 */ bxSphereTree* MeshTree;
     /* 0x4 */ int NumMesh;
+};
+
+// One draw context of a mesh (PSP names). Only the members used by decompiled code are declared.
+struct tMeshContextRecord {
+    /* 0x0 */ short m_sMaterialIndex;
 };
 
 // A mesh context reference: an offset from the start of its model until it's resolved.

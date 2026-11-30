@@ -118,5 +118,5 @@ int func_002DBA08(void* object, int frame, int numFrames, eAnimPlayType* playTyp
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", cCrowdAnim2D_update);
+INCLUDE_ASM("visualfx/crowdrender2d", func_002DBAC0__FPv);
 

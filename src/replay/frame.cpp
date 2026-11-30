@@ -1,3 +1,4 @@
+#include "main/crowdman2d.h"
 #include "common.h"
 #include "replay/frameptr.h"
 #include "object/objnode.h"
@@ -22,9 +23,6 @@
 #include "object/crowdman3d.h"
 
 // Crowd managers (see docs/unnamed_symbols.md) and their replay save and restore.
-extern void* D_004A2A00;
-void func_00229E20(void* manager, cReplayFramePtr* data);
-void func_00229E58(void* manager, cReplayFramePtr* data);
 
 INCLUDE_ASM("replay/frame", __12cReplayFrame);
 #ifdef SKIP_ASM
@@ -128,7 +126,7 @@ void cReplay::saveFrame(cReplayFramePtr* data)
     SSXApp->getGame()->getAI()->writeToReplayFrame(data);
     cAvalanche::writeToReplayFrame(data);
     cWScriptMan::TheWScriptMan->writeToReplayFrame(data);
-    func_00229E20(D_004A2A00, data);
+    TheCrowdMan2d->func_00229E20(data);
     TheCrowdMan3d->func_003441A8(data);
     cMultiParticleMan::TheMultiParticleMan->writeToReplayFrame(data);
     saveBucket(data, 1);
@@ -219,7 +217,7 @@ void cReplay::restoreFrame(cReplayFramePtr* data)
     SSXApp->getGame()->getAI()->readFromReplayFrame(data);
     cAvalanche::readFromReplayFrame(data);
     cWScriptMan::TheWScriptMan->readFromReplayFrame(data);
-    func_00229E58(D_004A2A00, data);
+    TheCrowdMan2d->func_00229E58(data);
     TheCrowdMan3d->func_00344240(data);
     cMultiParticleMan::TheMultiParticleMan->readFromReplayFrame(data);
     restoreBucket(1, data);
