@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,572 | 50.12% |
+| Matching | 7,574 | 50.14% |
 | Partial | 172 | 1.14% |
-| Not started | 7,363 | 48.74% |
+| Not started | 7,361 | 48.73% |
 | **Total** | **15,107** | |
 
-Code matched: 1,107,576 of 3,330,556 bytes (33.25%).
+Code matched: 1,107,904 of 3,330,556 bytes (33.26%).
 
 ## Per-file summary
 
@@ -62,13 +62,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `be/beintstat` | 47 | 0 | 1 | 48 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
+| `fe/festatenetmainmenu` | 44 | 1 | 43 | 88 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `fe/festatecharequip` | 37 | 7 | 3 | 47 |
 | `render/bxps2tex` | 42 | 2 | 4 | 48 |
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `fe/fefullkeyboard` | 43 | 0 | 5 | 48 |
-| `fe/festatenetmainmenu` | 42 | 1 | 45 | 88 |
 | `online/sharedloginman` | 41 | 0 | 4 | 45 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `world/worldcache` | 38 | 2 | 0 | 40 |
@@ -26138,7 +26138,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-42 matching, 1 partial, 45 not started (88 total)
+44 matching, 1 partial, 43 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26161,8 +26161,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetQuickMessages::cFEStateNetQuickMessages(cUIEngine *)` | Matching | 99.38% | 64 |
 | `cFEStateNetNews::cFEStateNetNews(cUIEngine *)` | Matching | 99.38% | 64 |
 | `cFEStateOnlineAgreement::func_001DE868(cUIState *)` | Matching | 98.95% | 152 |
+| `cFEStateNetQuickPlayPopup::func_001C13E0(bool)` | Matching | 97.14% | 168 |
 | `cFEStateNetQuickPlayPopup::cFEStateNetQuickPlayPopup(cUIEngine *, cUIState *)` | Matching | 96.56% | 128 |
 | `cFEStateNetSSXWorld::onCreateScreen` | Matching | 96.53% | 128 |
+| `cFEStateNetSSXWorld::onWidgetCreate(cUIThing *)` | Matching | 96.50% | 160 |
 | `cFEStateOnlineMainMenu::func_001A8E40(int, void *)` | Matching | 96.33% | 120 |
 | `cFEStateStats::updateSkip` | Matching | 96.14% | 112 |
 | `cFEStateNetNews::updateSkip` | Matching | 96.14% | 112 |

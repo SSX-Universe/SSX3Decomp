@@ -2558,6 +2558,7 @@ __25cFEStateNetQuickPlayPopupP9cUIEngineP8cUIState = 0x001C0F40; //type:func
 onCreateScreen__25cFEStateNetQuickPlayPopup = 0x001C0FC0; //type:func
 onUpdate__25cFEStateNetQuickPlayPopup = 0x001C1038; //type:func
 onWidgetCreate__25cFEStateNetQuickPlayPopupP8cUIThing = 0x001C1080; //type:func
+func_001C13E0__25cFEStateNetQuickPlayPopupb = 0x001C13E0; //type:func
 func_001DE868__25cFEStateNetQuickPlayPopupP8cUIState = 0x001C1488; //type:func
 onWidgetEvent__25cFEStateNetQuickPlayPopupP8cUIThingUi = 0x001C1560; //type:func
 onWidgetPair__25cFEStateNetQuickPlayPopupP7cUIPairUi = 0x001C17D8; //type:func

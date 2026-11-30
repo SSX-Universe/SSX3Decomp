@@ -65,6 +65,7 @@ public:
     virtual int func_001A8E40(int event, void* data);
 
     void func_001C1B88(cUIState* popup, unsigned int event); // handles popup 0x82F (unnamed)
+    void func_001C13E0(bool visible); // shows or hides the options text and its button icon (unnamed)
 
     /* 0x6D0 */ char Unknown6D0[0x18];
     /* 0x6E8 */ int Unknown6E8; // counts down; reset to 30

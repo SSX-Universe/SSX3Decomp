@@ -276,7 +276,22 @@ void cFEStateNetQuickPlayPopup::onUpdate()
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__25cFEStateNetQuickPlayPopupP8cUIThing);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C13E0);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C13E0__25cFEStateNetQuickPlayPopupb);
+#ifdef SKIP_ASM
+void cFEStateNetQuickPlayPopup::func_001C13E0(bool visible)
+{
+    if (mpScreen) {
+        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("Txt_Options"));
+        if (thing) {
+            thing->setVisible(visible);
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("ps2Square"));
+        if (thing) {
+            thing->setVisible(visible);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__25cFEStateNetQuickPlayPopupP8cUIState);
 
@@ -397,6 +412,20 @@ void cFEStateNetSSXWorld::onUpdate()
 INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__19cFEStateNetSSXWorldP8cUIState);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__19cFEStateNetSSXWorldP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateNetSSXWorld::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("TextServerNews")) {
+        widget->mMiscData = 0;
+    } else if (widget->getHashName() == GetHashValue32("TextQuickMessages")) {
+        widget->mMiscData = 1;
+    } else if (widget->getHashName() == GetHashValue32("TextOnline Agreement")) {
+        widget->mMiscData = 2;
+    } else if (widget->getHashName() == GetHashValue32("TextOptions")) {
+        widget->mMiscData = 3;
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_00465A38);
 
