@@ -132,6 +132,7 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   (as t4Matrix::operator= does): retail never has a VU0 sqc2 in a branch delay slot (only 2 in the whole binary,
   both in hand-written library asm), but our assembler moves the block's last sqc2 into a following jal/jr slot
   (cRider::putAtDropOffBC). The other helpers that end in sqc2 likely need the same.
+- eamath.h: fVURandom (VU0 R register: `vrinit`, `vrnext`), for tParticleEmitter::nextRand.
 - eamath.h: `cSinCosTable::sincos` (PSP name; out of line in the PSP build) is plain C++ over the D_00504FB8 table.
 - vector.h: `t4Matrix::operator*(const t4Matrix&)` now lists its asm inputs as (result, other, this), same
   instruction text: retail's reloads load `other` before `this` (intersect::instanceIntersect, whose root-matrix
@@ -314,9 +315,9 @@ loads `m_nodes` before storing the terminator, and stores terminator, `m_freeNod
 order. Tried: every order of the three statements, a local for the old node array, a local for the new block,
 `delete[]` through `char*`, and writing the terminator after the count update.
 
-## tParticleEmitter::stepContinous (render/particle, 75.56%)
+## tParticleEmitter::stepContinous (render/particle, 81.11%)
 
-`stepContinous__16tParticleEmitterf`, same behaviour. With -g (on hold; see docs/notes/compiler_versions.md) it reaches 81.11%. Retail tests `NumParticles * TimeStep < EndTime` before
+`stepContinous__16tParticleEmitterf`, same behaviour. Retail tests `NumParticles * TimeStep < EndTime` before
 the loop and again at its end, with `EndTime - TimeStep` computed on both edges. Ours jumps from the top to the
 single test at the bottom. Tried: `while` and `for (;;)` forms, `if` plus `do`/`while` with the comparison
 written three ways in each place (up to 85.65% with different spellings, still reloading the members in the
@@ -873,3 +874,19 @@ scheduling and registers only:
 - `func_0028E088__9cSSXAudioP16cMonitorInstance` (92.67%): the constant 1 lands in v1 where retail uses a0, and one load is placed differently.
 - `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
+
+## render/particle: the other tParticleEmitter and cBaseClass_DynamicEmitter partials
+
+All have retail's behaviour; what differs is the scheduling around the VU0 asm helpers. Worth another look after
+the pending vector.h constraint changes.
+
+- `setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf` (97.53%): retail converts `fCeil(life * 60.0f)` to
+  an int a second time for the store; GCC reuses the first conversion.
+- `setVelocity__16tParticleEmitterRC8t4VectorN31` (94.59%): one `lq` and the reload of Damp are ordered differently
+  after the first division.
+- `setVelocity__16tParticleEmitterRC8t4Vectorf` (90.33%): retail loads Zero's address and the 1.5 factor after the
+  normalise, and stores Vr1 before its stack copy.
+- `setMotion__16tParticleEmitterRC8t4Vectorf` (85.00%): retail reads Damp between the `lq` and `sq` that copy the
+  scaled vector.
+- `init__16tParticleEmitteriiffRC8t4Vectorf` (63.29%): same statements, different order of the scalar stores
+  around the two divisions of the force (all orders tried).

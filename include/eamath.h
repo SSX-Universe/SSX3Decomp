@@ -60,6 +60,22 @@ inline float fCeil(float x)
     return f;
 }
 
+// The next VU0 R-register random number after seeding R with `seed` (result in [1, 2)).
+inline float fVURandom(float seed)
+{
+    float r;
+    asm volatile("qmtc2.ni %1, $vf3
+"
+                 "vrinit R, $vf3x
+"
+                 "vrnext.x $vf3, R
+"
+                 "qmfc2.ni %0, $vf3"
+                 : "=r"(r)
+                 : "r"(seed));
+    return r;
+}
+
 inline float fPow(float x, float y) { return fExp(fLog(x) * y); }
 
 inline float fMin(float a, float b)
