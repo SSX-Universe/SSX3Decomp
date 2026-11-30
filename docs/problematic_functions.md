@@ -907,3 +907,10 @@ the pending vector.h constraint changes.
 The cFERider constructor. Same instructions; retail loads the -1 for the texture refs (`li a0,-1`) before taking
 the address of mTextureRefs[0], ours after. Tried: an indexed loop with and without a tTextureRef::clear()
 inline, a do-while, an end-pointer loop and a shared -1 local for the first two members.
+## visualfx/boardwakefx: `fillCurrentSeg__12cBoardWakeFXRC8t4VectorT1f` (89.4%)
+
+Same instructions and size; the difference is the stack frame. Retail's frame is 0x20 bigger: the two 16-byte temporaries
+of the angle-correction expression (`-mForward * ~Velocity` and `-Velocity`) keep their slots for the rest of the function,
+so every later VU0 temporary sits 0x20 higher, and three constant loads (mSpeed, 0.85, 1.0) are scheduled earlier. Tried:
+a named correction local, named forward and velocity locals, a length local, a named product local (89.44% at best).
+Retry after the pending vector.h operator changes (#3223) land.

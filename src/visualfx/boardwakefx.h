@@ -6,15 +6,22 @@
 #include "argb.h"
 #include "ai/rider.h"
 
-// One vertex of a wake strip. The PSP's tBoardWakeVertex is 0x20; the PS2 one is 0x30. The member names are
-// the PSP's; their PS2 meaning is only known from the offsets written by reset.
+// One vertex of a wake strip. The PSP's tBoardWakeVertex is 0x20; the PS2 one has tBxVertex's layout and
+// member names (0x30), so the PSP names aren't used.
 struct tBoardWakeVertex {
-    /* 0x00 */ unsigned int colour; // four bytes a, r, g, b on the PSP
-    /* 0x04 */ float u;
-    /* 0x08 */ float v;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ char Unknown10[0x20];
+    /* 0x00 */ float u;
+    /* 0x04 */ float v;
+    /* 0x08 */ float one;
+    /* 0x0C */ float pad;
+    /* 0x10 */ unsigned int r;
+    /* 0x14 */ unsigned int g;
+    /* 0x18 */ unsigned int b;
+    /* 0x1C */ unsigned int a;
+    /* 0x20 */ t4Vector p;
 };
+
+// Smooth noise over the given number of octaves (PSP name and signature; the unit it belongs to isn't known).
+float perlinNoise(float x, int octaves);
 
 // One segment line of a wake (PSP names; five velocities on the PS2, four on the PSP). Size 0x70.
 struct tWakeLine {
@@ -41,7 +48,10 @@ public:
         /* 0x3C */ char Unknown3C[0x4];
     };
 
+    virtual ~cBoardWakeFX();
     void reset();
+    void createSeg(const tSurfData* surface, const t4Vector& pos);
+    void fillCurrentSeg(const t4Vector& pos, const t4Vector& unused, float extraVelocityFactor);
     t4Vector GetChunkySprayVelocity();
 
     /* 0x04 */ int mNumWakeLines;
