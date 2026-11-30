@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 // A gate command from the controller (PSP names).
 struct tGateCmd {
     float getAnticipate() const { return Anticipate * (1.0f / 31.0f); }
@@ -47,6 +49,8 @@ public:
     void doSit(const tGateCmd& cmd);
     void setGateRock() { GateState = GS_GateRock; }
     void setIsSitting() { GateState = GS_Sit; } // PSP name
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_CONTROL_GATECONTROL_H */

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "ai/control/handplantcontrol.h"
 #include "intersect/intersectinfo.h"
 #include "object/spline3d.h"
@@ -82,6 +83,18 @@ void cHandplantControl::playHandplantAnim(eHandplantMode mode, cHandplantControl
 }
 #endif
 
-INCLUDE_ASM("ai/control/handplantcontrol", func_001330B8);
+INCLUDE_ASM("ai/control/handplantcontrol", writeToReplayFrame__17cHandplantControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cHandplantControl::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cHandplantControlState*>(this)), sizeof(cHandplantControlState));
+}
+#endif
 
-INCLUDE_ASM("ai/control/handplantcontrol", func_001330F0);
+INCLUDE_ASM("ai/control/handplantcontrol", readFromReplayFrame__17cHandplantControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cHandplantControl::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cHandplantControlState*>(this)), sizeof(cHandplantControlState));
+}
+#endif

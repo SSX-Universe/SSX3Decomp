@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "ai/control/gatecontrol.h"
 #include "eamath.h"
 #include "main/ssxapp.h"
@@ -192,6 +193,18 @@ void cGateControl::doGateLaunch(const tGateCmd& cmd)
 }
 #endif
 
-INCLUDE_ASM("ai/control/gatecontrol", func_0012C558);
+INCLUDE_ASM("ai/control/gatecontrol", writeToReplayFrame__12cGateControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGateControl::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cGateControlState*>(this)), sizeof(cGateControlState));
+}
+#endif
 
-INCLUDE_ASM("ai/control/gatecontrol", func_0012C590);
+INCLUDE_ASM("ai/control/gatecontrol", readFromReplayFrame__12cGateControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGateControl::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cGateControlState*>(this)), sizeof(cGateControlState));
+}
+#endif
