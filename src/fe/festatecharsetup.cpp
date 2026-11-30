@@ -316,7 +316,7 @@ void cFEStateCharSetup::updateWidget()
     t4Vector eye(0.0f, 200.0f, 0.0f, 1.0f);
     t4Vector target(0.0f, 0.0f, 0.0f, 1.0f);
     apt->mCamera.func_0015E050(eye, target);
-    apt->mCamera.mFOV = deg2rad(25.0f);
+    apt->mCamera.View = deg2rad(25.0f);
     show3DCharacter(1);
     Unknown048 = 1;
     updateCharacter3DPos();
@@ -788,7 +788,7 @@ void cFEStateUberTrick::onCreateScreen()
     t4Vector eye(0.0f, 660.0f, 80.0f, 1.0f);
     t4Vector target(0.0f, 0.0f, 80.0f, 1.0f);
     apt->mCamera.func_0015E050(eye, target);
-    apt->mCamera.mFOV = deg2rad(25.0f);
+    apt->mCamera.View = deg2rad(25.0f);
     mpEmptyBoxElem = getEngine()->getElement(GetHashValue32("empty box"));
     mpCheckboxElem = getEngine()->getElement(GetHashValue32("checkbox"));
     mpDollarElem = getEngine()->getElement(GetHashValue32("yell_dollar sign"));

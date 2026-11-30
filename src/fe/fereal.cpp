@@ -6,10 +6,53 @@
 #include "fe/feflowstate.h"
 #include "movie/movieplayer.h"
 #include "filesys.h"
+#include "be/be.h"
+#include "be/beintoption.h"
+#include "be/berules.h"
+#include "fe/felocale.h"
+#include "fe/feasyncfile.h"
+#include "input/input.h"
+#include "main/ssxapp.h"
+#include "online/lobbyman.h"
+#include "realmem.h"
+#include "render/depthfog.h"
+#include "render/irradiance.h"
+#include "render/screentint.h"
+#include "sound/audiointerface.h"
+#include "sound/musicsys.h"
+#include "sound/ssxaudio.h"
+#include "ui/uiengine.h"
+#include "visualfx/lightglow.h"
+#include "argb.h"
 
 INCLUDE_ASM("fe/fereal", _$_7cRealFE);
 
-INCLUDE_ASM("fe/fereal", func_001A1DC0);
+INCLUDE_ASM("fe/fereal", gainFocus__7cRealFE);
+#ifdef SKIP_ASM
+// D_004A19B8 (be/be.h) has the next gainFocus start from new profiles and cleared rules.
+
+void cRealFE::gainFocus()
+{
+    if (D_004A19B8) {
+        cBE::getBE()->newProfile(0);
+        cBE::getBE()->newProfile(1);
+        cBE::getBE()->newProfile(2);
+        MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
+        D_004A19B8 = false;
+    }
+    mMovieSkippable = false;
+    mWaitRenderNum = 0;
+    cBE::setState(0);
+    cGraphicsMan::TheGraphicsMan->UploadTextures();
+    SSXApp->FELocale->func_00195E58();
+    cDepthFog::Enable() = 0;
+    cScreenTint::Enable() = 0;
+    cLightGlow::Enable() = 0;
+    cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+    gFlowState.func_001A0648(0x56);
+    loadStartState();
+}
+#endif
 
 INCLUDE_ASM("fe/fereal", cRealFE_load);
 
@@ -33,11 +76,123 @@ int cRealFE::loseFocus()
 }
 #endif
 
-INCLUDE_ASM("fe/fereal", func_001A2190);
+INCLUDE_ASM("fe/fereal", purge__7cRealFE);
+#ifdef SKIP_ASM
+void cRealFE::purge()
+{
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual19();
+    purgeCharAnimations();
+    mRiders.func_001A04C8();
+    mBoltFiles.func_0019CF40();
+    cIrradianceDataBase::TheDataBase.Purge();
+    SSXApp->m_pAptFE = 0;
+    SSXApp->DebugFE = 0;
+    cAudioInterface::bxAudio()->FrontEndPurge();
+}
+#endif
 
 INCLUDE_ASM("fe/fereal", func_001A2208);
 
-INCLUDE_ASM("fe/fereal", func_001A27A0);
+INCLUDE_ASM("fe/fereal", update__7cRealFE);
+#ifdef SKIP_ASM
+// The movie being played (as a movie play flag), the files of the movies the front end plays and the last
+// one's two sound tracks (see docs/unnamed_symbols.md).
+extern int D_004A19D0;
+extern int D_004A29EC;
+extern const char* D_00441248[];
+extern const char* D_0044124C[];
+extern const char* D_00441250[];
+extern const char* D_00441254[];
+extern const char* D_004A19E0;
+extern const char* D_004A19E4;
+
+// Starts and runs the movies the front end was asked to play; without one, updates the UI and the scene.
+void cRealFE::update()
+{
+    if (mWaitRenderNum != 0) {
+        return;
+    }
+    cFadeScreen::update();
+    if (mpMoviePlayer == 0 && D_004A19CC != 0) {
+        mpMoviePlayer = new ("MoviePlayer", 0x100, 0) cMoviePlayer;
+        cAudioInterface::bxAudio()->GetMusicSys()->func_002B3A70();
+        tMoviePlayOptions options;
+        options.SetDefaults();
+        mMovieSkippable = false;
+        if (D_004A19CC & 1) {
+            options.sVideoFileName = D_00441248[0];
+            D_004A19CC &= ~1u;
+            D_004A19D0 = 1;
+        } else if (D_004A19CC & 2) {
+            options.sVideoFileName = D_0044124C[0];
+            D_004A19CC &= ~2u;
+            D_004A19D0 = 2;
+        } else if (D_004A19CC & 4) {
+            cBE::getBE()->getInterface(kInt_Option);
+            int language = cBEOptionInterface::mOption.iLanguage;
+            if (language == 0 && cAudioInterface::bxAudio()->func_00289DE0()) {
+                options.sVideoFileName = D_00441250[0];
+                options.sAudioFileName = D_004A19E0;
+            } else {
+                options.sVideoFileName = D_00441254[0];
+                options.sAudioFileName = D_004A19E4;
+            }
+            D_004A19CC &= ~4u;
+            D_004A19D0 = 4;
+            mMovieSkippable = true;
+        }
+        options.bSoundOn = true;
+        mpMoviePlayer->init(options);
+        mpMoviePlayer->asyncPlay();
+    }
+    if (mpMoviePlayer != 0) {
+        bool finished = mpMoviePlayer->mbMovieFinished;
+        if (!finished) {
+            mpMoviePlayer->asyncUpdate();
+            if (mMovieSkippable) {
+                for (int i = 0; i < 2; i++) {
+                    cInput* input = SSXApp->Inputs[i];
+                    if (input->isActive()
+                        && (input->getState(static_cast<eInputStates>(0x70))
+                            || input->getState(static_cast<eInputStates>(0x7A)))) {
+                        finished = true;
+                        break;
+                    }
+                }
+            }
+        }
+        if (finished) {
+            delete mpMoviePlayer;
+            mWaitRenderNum = 1;
+            mpMoviePlayer = 0;
+            mMovieSkippable = false;
+            if (D_004A19CC == 0) {
+                func_002B3A98(cAudioInterface::bxAudio()->GetMusicSys());
+            }
+        }
+    } else {
+        if (!SSXApp->isLoading()) {
+            mpUIEngine->update();
+        } else {
+            IsEnding = 1;
+        }
+        cSimpleCamera& camera = mCamera;
+        camera.update();
+        mBoltFiles.func_0019D250();
+        mRiders.func_001A0608();
+        if (SSXApp->FEAsyncManager != 0) {
+            SSXApp->FEAsyncManager->Update();
+        }
+        if (D_004A29EC != 0) {
+            ConnMan.func_00263828();
+            reinterpret_cast<cGameConnMan*>(UnknownB5ABC)->func_00263CF0();
+            if (D_004A3028 != 0) {
+                D_004A3028->func_0025AC50();
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fereal", func_001A2B00__7cRealFE);
 #ifdef SKIP_ASM
@@ -77,5 +232,11 @@ void cRealFE::purgeCharAnimations()
 
 INCLUDE_ASM("fe/fereal", cRealFE_loadStartState);
 
-INCLUDE_ASM("fe/fereal", func_001A2E20);
+INCLUDE_ASM("fe/fereal", __17tUnknownFEUISound);
+#ifdef SKIP_ASM
+tUnknownFEUISound::tUnknownFEUISound()
+{
+    Unknown04 = 0;
+}
+#endif
 
