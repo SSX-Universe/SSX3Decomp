@@ -260,7 +260,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - be/beintreward: `D_004C3E98`, the cBERewardDB that cBERewardInterface::getDB returns.
 - be/beintreward: `D_0045B018` and `D_0045AFE8` (int[][4]), the per-location medal targets that cBERewardInterface::getChallengesMedalTarget and getCollectibleMedalTarget read (row = location, column = eBEMedalID).
 - sound/bankmonitor: `D_00483B48` is the vtable cBankMonitor's constructor stores, so probably `_vt$12cBankMonitor`. The cBankManager and cStreamSys constructors store it too, where their C++ (counted as matching) stores the derived classes' secondary vtables (`_vt$12cBankManager$12cBankMonitor`, `_vt$10cStreamSys$12cBankMonitor`); naming it would turn both into 98% partials. Settle the constructors first.
-- main/gamestate: `D_004A2C68` (gp-0x488), the cGame pointer cGameState::gotoNextState calls setState on (not SSXApp; only this function uses it).
+- main/gamestate: `D_004A2C68` (gp-0x488) is now `cGameState::mpGame` (PSP static name; the inline base constructor clears it).
 - `0x004C3EF0` `D_004C3EF0` (cBEUserAwards, 0x174 bytes): the user awards that cBERewardInterface::clearUserAwards clears.
 - `0x004A1260` `D_004A1260` (int, gp-0x1E90), `0x00440F48` `D_00440F48` and `0x00440F58` `D_00440F58` (int[3] each): the next earnings, collectibles and big challenge medal levels that clearUserAwards works out (statics in the PSP build too, unnamed there).
 - util/bxps2memcard: `func_002C53E0__11cPS2MemCardiPUs` (int device, unsigned short* text), a cPS2MemCard member that writes a device's status line (card state in Devices[device]). cPS2MemCard::GetStatus(unsigned short*) calls it with the current device (0x0C).

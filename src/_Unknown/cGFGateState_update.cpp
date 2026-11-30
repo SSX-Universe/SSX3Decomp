@@ -14,21 +14,20 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
-extern cGame* D_004A2C68;
 
 INCLUDE_ASM("_Unknown/cGFGateState_update", update__12cGFGateState);
 
 #ifdef SKIP_ASM
 void cGFGateState::update()
 {
-    if (D_004A2C68->getReplay()->isPauseAI()) {
+    if (mpGame->getReplay()->isPauseAI()) {
         return;
     }
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (race->getGameMode() != 4) {
-        if (D_004A2C68->getAI()->getCountdownTicksLeft() <= 0) {
+        if (mpGame->getAI()->getCountdownTicksLeft() <= 0) {
             runScript(GetHashValue32("StartgateOpen"));
-            cUIState* hud = D_004A2C68->getUI()->getStateStack()->findState(GetHashValue32("hud"));
+            cUIState* hud = mpGame->getUI()->getStateStack()->findState(GetHashValue32("hud"));
             if (hud != 0) {
                 hud->handleEvent(6, 0);
             }
@@ -36,8 +35,8 @@ void cGFGateState::update()
             cAudioInterface::bxAudio()->func_0028C8C0(120);
             gotoNextState();
         }
-        float seconds = D_004A2C68->getAI()->getCountdownTicksLeft() / 60;
-        if (D_004A2C68->getAI()->getCountdownTicksLeft() % 60 == 0) {
+        float seconds = mpGame->getAI()->getCountdownTicksLeft() / 60;
+        if (mpGame->getAI()->getCountdownTicksLeft() % 60 == 0) {
             cAudioInterface::bxAudio()->CountdownBeep(static_cast<int>(EA::Math::fFloor(seconds)));
         }
     }
