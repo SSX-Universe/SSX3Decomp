@@ -866,3 +866,8 @@ scheduling and registers only:
   writing v through a float pointer like the PSP's float& accessors t4vect::w()/z()/y()/x() (87.7%: fixes (3),
   but kept out of the shared helper as unidiomatic). Next: the temp-store order, maybe through a different return
   form for the vector operators.
+## sound/ssxmusic: three partials and one operator match
+- `func_0028D488__9cSSXAudio` (93.79%): the second random roll keeps its quotient in one register where retail adds 1 into a second one before the loop test. Loop and temporary variants were tried.
+- `func_0028E088__9cSSXAudioP16cMonitorInstance` (92.67%): the constant 1 lands in v1 where retail uses a0, and one load is placed differently.
+- `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape.
+- `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).

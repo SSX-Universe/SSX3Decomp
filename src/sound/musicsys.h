@@ -114,6 +114,7 @@ public:
     int MUSIC_GetStreamHandle(); // -1 without a stream
 
     void func_002B3A70();
+    void func_002B35A0();
     void func_002B3B88(int value);
     int func_002B3BC0(int value); // calls unknownSlot3 when the value changes
     void func_002B3C28(int unused); // callers pass 0x7F
@@ -164,7 +165,7 @@ public:
 
     // The slots at vtable +0x8 and +0x18 that cMusicSys calls on itself; their names aren't known.
     virtual int unknownSlot1(cController& controller);
-    virtual void unknownSlot2();
+    virtual void unknownSlot2(const char* name, int unknown1, float* volume, int unknown2);
     virtual void unknownSlot3(int value);
     virtual int unknownSlot4(int value);
 

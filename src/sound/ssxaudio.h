@@ -307,7 +307,9 @@ public:
     /* 0x5A00 */ char Unknown5A00[0x5B0];
     /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
-    /* 0x5FB8 */ char Unknown5FB8[0x24];
+    /* 0x5FB8 */ char Unknown5FB8[0x1C];
+    /* 0x5FD4 */ int Unknown5FD4; // while either of these is set, func_0028D630 ignores music codes
+    /* 0x5FD8 */ int Unknown5FD8;
     /* 0x5FDC */ int mUberSpinHandle; // PSP 0x7B8
     /* 0x5FE0 */ char Unknown5FE0[0x8];
     /* 0x5FE8 */ short mBoostBarFlash[2]; // per view: set to 0x1000 by BoostBar for a local human rider
@@ -324,17 +326,22 @@ public:
     /* 0x6240 */ int Unknown6240;
     /* 0x6244 */ char Unknown6244[0x10];
     /* 0x6254 */ int Unknown6254; // while set, func_0028E888 sends music code 19
-    /* 0x6258 */ char Unknown6258[0x2C];
+    /* 0x6258 */ int Unknown6258;
+    /* 0x625C */ char Unknown625C[0x18];
+    /* 0x6274 */ int Unknown6274; // set by the func_0028E088 monitor callback,
+    /* 0x6278 */ int Unknown6278; // with its monitor's first data word
+    /* 0x627C */ char Unknown627C[0x8];
     /* 0x6284 */ int Unknown6284; // the location whose music is set up
-    /* 0x6288 */ char Unknown6288[0x8];
+    /* 0x6288 */ int Unknown6288;
+    /* 0x628C */ int Unknown628C; // counts up to the length of func_0028F000's volume ramp
     /* 0x6290 */ int Unknown6290; // the music state (func_0028F140)
     /* 0x6294 */ int Unknown6294;
     /* 0x6298 */ int Unknown6298;
     /* 0x629C */ int Unknown629C;
     /* 0x62A0 */ int Unknown62A0; // an AI index, or -1
-    /* 0x62A4 */ char Unknown62A4[0x4];
+    /* 0x62A4 */ int Unknown62A4; // the song func_0028D488 tries not to pick again
     /* 0x62A8 */ int Unknown62A8; // a bank sound's handle, or -1
-    /* 0x62AC */ char Unknown62AC[0x4];
+    /* 0x62AC */ int Unknown62AC; // a song number
     /* 0x62B0 */ int mAudioMode; // PSP name
     /* 0x62B4 */ bool mArcadeSFX;
     /* 0x62B8 */ bool mUseDJSpeech;
@@ -421,6 +428,14 @@ public:
     void func_0029F660(cRider* rider, int unknown1, int unknown2);
     void func_002A2E50(int unknown);
     void func_0028D488(); // sound/ssxmusic
+    void func_0028CD48(); // sound/ssxmusic, as are the next seven
+    void func_0028CDF8();
+    void func_0028D630(int code, class cRider* rider);
+    int func_0028D8A0();
+    int func_0028E510(class cMonitorInstance* instance);
+    void func_0028F000();
+    int func_0028F108(class cRider* rider);
+    void func_0028F478();
     int func_0028E088(class cMonitorInstance* instance); // sound/ssxmusic
     int func_0028E548(class cMonitorInstance* instance); // sound/ssxmusic
     int func_002A10C0(int arg);

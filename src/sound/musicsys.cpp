@@ -361,7 +361,7 @@ INCLUDE_ASM("sound/musicsys", func_002B28C0);
 
 INCLUDE_ASM("sound/musicsys", func_002B3398);
 
-INCLUDE_ASM("sound/musicsys", func_002B35A0);
+INCLUDE_ASM("sound/musicsys", func_002B35A0__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", func_002B3838);
 
