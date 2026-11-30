@@ -1196,7 +1196,7 @@ void cFEStateChatRoom::func_001B3978(const char* name)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B3A30);
+INCLUDE_ASM("fe/festatenetconfig", func_001A8E40__16cFEStateChatRoomiPv);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B3BF0__16cFEStateChatRoom);
 
@@ -2038,7 +2038,7 @@ cFEStateAuthDNAS::~cFEStateAuthDNAS()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B63E8);
+INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__16cFEStateAuthDNAS);
 
 INCLUDE_ASM("fe/festatenetconfig", onWidgetCreate__16cFEStateAuthDNASP8cUIThing);
 #ifdef SKIP_ASM
@@ -2093,7 +2093,7 @@ void cFEStateAuthDNAS::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B6798);
+INCLUDE_ASM("fe/festatenetconfig", onUpdate__16cFEStateAuthDNAS);
 
 INCLUDE_ASM("fe/festatenetconfig", onWidgetMenu__16cFEStateAuthDNASP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -2540,5 +2540,5 @@ void cUnknownFEStateNet4687D0::func_001B7C70()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7CB8);
+INCLUDE_ASM("fe/festatenetconfig", onUpdate__24cUnknownFEStateNet4687D0);
 

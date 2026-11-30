@@ -618,4 +618,104 @@ public:
     virtual float getRestDrop();
 };
 
+// The camera's facing in a direction chase (PSP enum; its values are not known yet).
+class cDirectionChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    enum eCamDirection { keCamDirection_Unknown = 0 };
+    cDirectionChaseAlgorithm(eCamDirection direction);
+    virtual void snap(int viewIndex);
+};
+
+class cRelativeChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cRelativeChaseAlgorithm(float distance);
+    virtual void snap(int viewIndex);
+    virtual void update();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual ~cRelativeChaseAlgorithm();
+    virtual float getRestDrop();
+};
+
+class cMatrixChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cMatrixChaseAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void update();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual ~cMatrixChaseAlgorithm();
+    virtual float getRestDrop();
+};
+
+class cManualChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cManualChaseAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void update();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual ~cManualChaseAlgorithm();
+    virtual float getRestDrop();
+};
+
+class cIdleChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cIdleChaseAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void update();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual ~cIdleChaseAlgorithm();
+    virtual float getRestDrop();
+};
+
+class cDEFAULT_2ChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cDEFAULT_2ChaseAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void update();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual ~cDEFAULT_2ChaseAlgorithm();
+    virtual float getRestDrop();
+};
+
+// Derives from cDirectionChaseAlgorithm on the PS2 (its vtable keeps that class's snap; the PSP overrides it).
+class cDEFAULT_4ChaseAlgorithm : public cDirectionChaseAlgorithm {
+public:
+    cDEFAULT_4ChaseAlgorithm();
+    virtual void update();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual ~cDEFAULT_4ChaseAlgorithm();
+    virtual float getRestDrop();
+};
+
+class cPOST_RACE_1ChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cPOST_RACE_1ChaseAlgorithm(cRiderCameraTarget* target);
+    virtual void snap(int viewIndex);
+    virtual void update();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual ~cPOST_RACE_1ChaseAlgorithm();
+    virtual float getRestDrop();
+};
+
+class cSUPERPIPEChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cSUPERPIPEChaseAlgorithm(const t4Vector& position, const t4Vector& target);
+    virtual void snap(int viewIndex);
+    virtual void update();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual ~cSUPERPIPEChaseAlgorithm();
+    virtual float getRestDrop();
+};
+
+// A camera on a spline (PSP name; derives from cLookAtChaseAlgorithm on the PS2, by its vtable).
+class cSplineCamAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cSplineCamAlgorithm(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& p3, const float t0,
+                        const float t1, const float t2, const float t3);
+    virtual void snap(int viewIndex);
+    virtual void update();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual ~cSplineCamAlgorithm();
+    virtual float getRestDrop();
+};
+
 #endif /* CAMERA_CAMERAALGORITHMS_H */

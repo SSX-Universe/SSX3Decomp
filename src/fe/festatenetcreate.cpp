@@ -61,9 +61,9 @@ INCLUDE_RODATA("fe/festatenetcreate", D_00464640);
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B83C0);
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B84D8);
+INCLUDE_ASM("fe/festatenetcreate", onPopupEvent__24cUnknownFEStateNet4687D0P8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B8860);
+INCLUDE_ASM("fe/festatenetcreate", handleEvent__24cUnknownFEStateNet4687D0iPv);
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B8890);
 

@@ -171,7 +171,7 @@ int cFEStateNetMessenger::onWidgetMenu(cUIMenu* menu, unsigned int event, unsign
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A4330);
+INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__20cFEStateNetMessengerP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A4670__20cFEStateNetMessengeri);
 #ifdef SKIP_ASM
@@ -2388,7 +2388,7 @@ int cFEUseExistingAccount::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC5C0);
+INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__21cFEUseExistingAccountP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__21cFEUseExistingAccountP8cUIStateUi);
 #ifdef SKIP_ASM

@@ -471,7 +471,7 @@ bool cOVState_PAUSE_ONLINE_ERROR::onGainTransition(bool bFirstTime)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepause", func_001FAF10);
+INCLUDE_ASM("fe/ovstatepause", onUpdate__27cOVState_PAUSE_ONLINE_ERROR);
 
 INCLUDE_ASM("fe/ovstatepause", enableCancelButton__27cOVState_PAUSE_ONLINE_ERRORb);
 

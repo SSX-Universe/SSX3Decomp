@@ -152,7 +152,7 @@ INCLUDE_ASM("camera/script/scriptcontroller", _$_22cManualCameraAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", _$_22cEditorCameraAlgorithm);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167F70);
+INCLUDE_ASM("camera/script/scriptcontroller", _$_15cChaseAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", getTargetPos__15cChaseAlgorithm);
 #ifdef SKIP_ASM
