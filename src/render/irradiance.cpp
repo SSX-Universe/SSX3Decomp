@@ -251,7 +251,7 @@ cIrradiance& cIrradianceDataBase::Get(int id)
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_0038AC20);
+INCLUDE_ASM("render/irradiance", func_0038AC20__19cIrradianceDataBasePCc);
 
 INCLUDE_ASM("render/irradiance", GetIDByName__19cIrradianceDataBasePCc);
 #ifdef SKIP_ASM

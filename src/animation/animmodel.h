@@ -99,6 +99,10 @@ public:
     void readFromReplayFrame(cBxReplayFrame* data);
     unsigned long getGraftMask(int partID, const char* names);
     void buildSkelMatrices();
+    void render(int unknown1, bool unknown2, bool unknown3);
+    void compile(bool unknown);
+    // Places the rider and board parts at the two poses.
+    void transform(const tPose* poses);
     // Moves every bone's pose and matrices.
     void applyOffset(const t4Vector& offset);
     void blend(int numFrames, const tAnimBlendFrame* frames, bool minimalOnly);

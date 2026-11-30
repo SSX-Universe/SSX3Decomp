@@ -53,6 +53,8 @@ public:
     void cancelAllFiles();
     void loadModels();
     // Unnamed (fe/ferider and the _Unknown units).
+    void func_0019ED80();
+    void render();
     void func_0019F138();
     void func_0019FA78(int unknown);
     void func_0019FBE0(cBEProfileLib* profile, int unknown1, int unknown2);
@@ -255,6 +257,7 @@ public:
     void checkForSoundEvents(cAnimSequence* sequence); // PSP name
     cRiderAnim();
     void linkToRider(cRider* rider);
+    void linkToFERider(cFERider* rider);
     tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
     void triggerAnimSound(unsigned short tag);
     tAIAnimID onExpireINTO_SPIN_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);

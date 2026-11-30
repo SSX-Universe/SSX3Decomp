@@ -32,6 +32,8 @@ public:
     cBEProfileLib* func_0014AD28(int profile, int character); // the career record
     int func_0014B478(int profile, int character);
     int func_0014B560(int profile, int category, int item, int unknown); // an item's price
+    // Writes the bolt-on's model file name to path (256 bytes).
+    bool func_0014B988(int profile, int character, struct tUnknownCharBolt* bolt, char* path);
     void func_0014AEA8(int profile, int category);
     bool func_0014AFB0(int profile, int category, int item, int unknown);
 };

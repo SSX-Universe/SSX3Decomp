@@ -189,7 +189,7 @@ INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 
 INCLUDE_ASM("animation/animmodel", func_00310120__10cAnimModeliP5tPose);
 
-INCLUDE_ASM("animation/animmodel", transform__10cAnimModeliPC5tPose);
+INCLUDE_ASM("animation/animmodel", transform__10cAnimModelPC5tPose);
 
 INCLUDE_ASM("animation/animmodel", buildSkelMatrices__10cAnimModel);
 #ifdef SKIP_ASM
