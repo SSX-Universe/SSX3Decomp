@@ -41,7 +41,7 @@ public:
     void func_002628C0(int unknown0);
     void func_00261CD0(int unknown0, int unknown1);
     void func_00262A08();
-    void func_00261070(int unknown);
+    void func_00261070();
     void func_00261490();
     void func_00263270(int unknown);
     void func_002633C8();

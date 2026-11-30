@@ -343,7 +343,7 @@ INCLUDE_ASM("online/lobbyman", func_00261008);
 
 INCLUDE_ASM("online/lobbyman", func_00261058__8BuddyMan);
 
-INCLUDE_ASM("online/lobbyman", func_00261070__8BuddyMani);
+INCLUDE_ASM("online/lobbyman", func_00261070__8BuddyMan);
 
 INCLUDE_ASM("online/lobbyman", func_002610D0);
 

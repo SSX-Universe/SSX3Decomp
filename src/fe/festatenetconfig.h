@@ -248,13 +248,13 @@ public:
     /* 0x71C */ unsigned short Unknown71C[0x100]; // the "checking the memory card" message
 };
 
-// An online screen with no known name (retail vtable 0x004687D0); derives from cUnknownFEStateNet46B6F8 (its
-// constructor 0x001B6ED0 calls that class's).
-class cUnknownFEStateNet4687D0 : public cUnknownFEStateNet46B6F8 {
+// The account screen ("cFEStateNetAccountMem": the allocation tag at every new of it; July 17 has its vtable). Retail
+// vtable 0x004687D0; derives from cUnknownFEStateNet46B6F8 (its constructor 0x001B6ED0 calls that class's).
+class cFEStateNetAccountMem : public cUnknownFEStateNet46B6F8 {
 public:
-    cUnknownFEStateNet4687D0(cUIEngine* engine, cUIState* parentState, int unknown, const char* name,
+    cFEStateNetAccountMem(cUIEngine* engine, cUIState* parentState, int unknown, const char* name,
                              const char* password);
-    virtual ~cUnknownFEStateNet4687D0();
+    virtual ~cFEStateNetAccountMem();
     virtual void onCreateScreen();
     // Shows a popup with up to two options (0 for none), and an optional title and message.
     void func_001B7650(int id, int defaultOption, unsigned int option0, unsigned int option1,

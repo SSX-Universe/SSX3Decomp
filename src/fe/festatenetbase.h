@@ -126,7 +126,7 @@ public:
 // Stores the front-end path (D_004A1A70); path 0 also resets the buddy connection (unnamed).
 void func_001A86E8(int path);
 
-// An online screen between cFEStateNet and cUnknownFEStateNet4687D0 (retail vtable 0x0046B6F8, constructor
+// An online screen between cFEStateNet and cFEStateNetAccountMem (retail vtable 0x0046B6F8, constructor
 // 0x001ABF70; no source name). It shows the "Blank" screen and overrides func_001DE870 and updateSkip.
 class cUnknownFEStateNet46B6F8 : public cFEStateNet {
 protected:

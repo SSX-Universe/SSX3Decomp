@@ -2509,8 +2509,8 @@ void cFEUseExistingAccount::func_001ACCD0(cUIState* popup, unsigned int event)
     switch (event) {
     case 0xF: {
         cFEStateNet::onPopupEvent(popup, 0xF);
-        cUnknownFEStateNet4687D0* account = new ("cFEStateNetAccountMem", 0, 0)
-            cUnknownFEStateNet4687D0(mpEngine, this, 1, D_004A3028->Unknown48, D_004A3028->Unknown4C);
+        cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
+            cFEStateNetAccountMem(mpEngine, this, 1, D_004A3028->Unknown48, D_004A3028->Unknown4C);
         account->miMiscData = 0x82C;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
@@ -2753,8 +2753,8 @@ void cFEStateSelectPersona::func_001AD930(cUIState* popup, unsigned int event)
 {
     if (event == 0xF) {
         cFEStateNet::onPopupEvent(popup, 0xF);
-        cUnknownFEStateNet4687D0* account
-            = new ("cFEStateNetAccountMem", 0, 0) cUnknownFEStateNet4687D0(mpEngine, this, 0, 0, 0);
+        cFEStateNetAccountMem* account
+            = new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
         account->miMiscData = 0x832;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
     } else {

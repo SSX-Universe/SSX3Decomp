@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,574 | 50.14% |
+| Matching | 7,575 | 50.14% |
 | Partial | 172 | 1.14% |
-| Not started | 7,361 | 48.73% |
+| Not started | 7,360 | 48.72% |
 | **Total** | **15,107** | |
 
-Code matched: 1,107,904 of 3,330,556 bytes (33.26%).
+Code matched: 1,108,088 of 3,330,556 bytes (33.27%).
 
 ## Per-file summary
 
@@ -61,8 +61,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `be/beintstat` | 47 | 0 | 1 | 48 |
+| `fe/festatenetmainmenu` | 45 | 1 | 42 | 88 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
-| `fe/festatenetmainmenu` | 44 | 1 | 43 | 88 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `fe/festatecharequip` | 37 | 7 | 3 | 47 |
@@ -25900,18 +25900,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateAuthDNAS::onInputBegin(cUIInput *)` | Matching | 100.00% | 136 |
 | `cFEStateAuthDNASError::~cFEStateAuthDNASError(void)` | Matching | 100.00% | 40 |
 | `cFEStateAuthDNASError::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 104 |
-| `cUnknownFEStateNet4687D0::func_001B7778` | Matching | 100.00% | 48 |
-| `cUnknownFEStateNet4687D0::func_001B7A98` | Matching | 99.99% | 296 |
+| `cFEStateNetAccountMem::func_001B7778` | Matching | 100.00% | 48 |
+| `cFEStateNetAccountMem::func_001B7A98` | Matching | 99.99% | 296 |
 | `cFEStateChatRoom::onGainTransition(bool)` | Matching | 99.97% | 152 |
 | `cFEStateOnlineCharacterSelect::onGainTransition(bool)` | Matching | 99.97% | 144 |
 | `cFEStateNetConfig::func_001B4FA0(int)` | Matching | 99.96% | 200 |
 | `cFEStateNetConfig::func_001B5268(int)` | Matching | 99.96% | 96 |
-| `cUnknownFEStateNet4687D0::func_001B77C8` | Matching | 99.95% | 88 |
-| `cUnknownFEStateNet4687D0::func_001B78F0` | Matching | 99.94% | 72 |
-| `cUnknownFEStateNet4687D0::func_001B7A08` | Matching | 99.94% | 72 |
-| `cUnknownFEStateNet4687D0::func_001B7A50` | Matching | 99.94% | 72 |
-| `cUnknownFEStateNet4687D0::func_001B7C28` | Matching | 99.94% | 72 |
-| `cUnknownFEStateNet4687D0::func_001B7C70` | Matching | 99.94% | 72 |
+| `cFEStateNetAccountMem::func_001B77C8` | Matching | 99.95% | 88 |
+| `cFEStateNetAccountMem::func_001B78F0` | Matching | 99.94% | 72 |
+| `cFEStateNetAccountMem::func_001B7A08` | Matching | 99.94% | 72 |
+| `cFEStateNetAccountMem::func_001B7A50` | Matching | 99.94% | 72 |
+| `cFEStateNetAccountMem::func_001B7C28` | Matching | 99.94% | 72 |
+| `cFEStateNetAccountMem::func_001B7C70` | Matching | 99.94% | 72 |
 | `cFEStateNetConfig::func_001B5740(cUIState *, unsigned int)` | Matching | 99.87% | 240 |
 | `cFEStateNetConfig::func_001B5BD8(cUIState *, unsigned int)` | Matching | 99.86% | 288 |
 | `cFEStateNetConfig::onUpdate` | Matching | 99.81% | 512 |
@@ -25947,13 +25947,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetConfig::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.75% | 480 |
 | `cFEStateNetConfig::func_001B45E8` | Matching | 98.69% | 472 |
 | `cFEStateNetConfig::func_001B5A58(cUIState *, unsigned int)` | Matching | 98.67% | 384 |
-| `cUnknownFEStateNet4687D0::func_001B7650(int, int, unsigned int, unsigned int, unsigned short const *, unsigned short const *)` | Matching | 98.65% | 296 |
+| `cFEStateNetAccountMem::func_001B7650(int, int, unsigned int, unsigned int, unsigned short const *, unsigned short const *)` | Matching | 98.65% | 296 |
 | `cFEStateChatRoom::onCreateScreen` | Matching | 98.64% | 560 |
 | `cFEStateChallengePopup::func_001AE680` | Matching | 98.60% | 288 |
 | `cFEStateChatRoom::onWidgetCreate(cUIThing *)` | Matching | 98.33% | 744 |
 | `cFEStateChallengeReceivedPopup::func_001B0E10` | Matching | 98.30% | 280 |
-| `cUnknownFEStateNet4687D0::func_001B7820` | Matching | 98.06% | 208 |
-| `cUnknownFEStateNet4687D0::func_001B7938` | Matching | 98.06% | 208 |
+| `cFEStateNetAccountMem::func_001B7820` | Matching | 98.06% | 208 |
+| `cFEStateNetAccountMem::func_001B7938` | Matching | 98.06% | 208 |
 | `cFEStateChallengePopup::func_001AF568` | Matching | 98.03% | 288 |
 | `cFEStateNetConfig::func_001B43A8` | Matching | 97.96% | 200 |
 | `cFEStateChatRoom::cFEStateChatRoom(cUIEngine *)` | Matching | 97.90% | 192 |
@@ -25971,14 +25971,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChatRoom::func_001B3760(cUIState *, unsigned int)` | Matching | 96.33% | 120 |
 | `cFEStateChatRoom::func_001B37D8(cUIState *, unsigned int)` | Matching | 96.33% | 120 |
 | `func_001AFD88(cUIScreen*, tUnknownNetPlayer*)` | Matching | 96.25% | 128 |
-| `cUnknownFEStateNet4687D0::func_001B7BC0` | Matching | 96.12% | 104 |
+| `cFEStateNetAccountMem::func_001B7BC0` | Matching | 96.12% | 104 |
 | `cFEStateNetConfig::func_001B5CF8(cUIState *, unsigned int)` | Matching | 95.83% | 96 |
 | `cFEStateAuthDNASError::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFEStateOnlineCharacterSelect::onPopupEvent(cUIState *, unsigned int)` | Matching | 95.45% | 88 |
 | `cFEStateChatRoom::onUpdate` | Matching | 95.41% | 88 |
 | `cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine *, cUIState *, char const *)` | Matching | 95.38% | 96 |
 | `cFEStateOnlineCharacterSelect::cFEStateOnlineCharacterSelect(cUIEngine *)` | Matching | 95.00% | 80 |
-| `cUnknownFEStateNet4687D0::~cUnknownFEStateNet4687D0(void)` | Matching | 95.00% | 88 |
+| `cFEStateNetAccountMem::~cFEStateNetAccountMem(void)` | Matching | 95.00% | 88 |
 | `cFEStateChallengePopup::func_001AF3E0(cUIState *, unsigned int)` | Matching | 94.44% | 72 |
 | `cFEStateChallengeReceivedPopup::func_001B0628(cUIState *, unsigned int)` | Matching | 94.44% | 72 |
 | `cFEStateOnlineCharacterSelect::onInputBegin(cUIInput *)` | Matching | 94.39% | 72 |
@@ -25994,12 +25994,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateAuthDNAS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateAuthDNAS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateAuthDNASError::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
-| `cUnknownFEStateNet4687D0::func_001B70A8` | Matching | 90.00% | 40 |
+| `cFEStateNetAccountMem::func_001B70A8` | Matching | 90.00% | 40 |
 | `cFEStateChallengePopup::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateChallengeReceivedPopup::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateOnlineCharacterSelect::onUpdate` | Matching | 87.50% | 32 |
-| `cUnknownFEStateNet4687D0::onCreateScreen` | Matching | 87.50% | 32 |
-| `cUnknownFEStateNet4687D0::func_001B77A8` | Matching | 87.50% | 32 |
+| `cFEStateNetAccountMem::onCreateScreen` | Matching | 87.50% | 32 |
+| `cFEStateNetAccountMem::func_001B77A8` | Matching | 87.50% | 32 |
 | `cFEStateNetConfig::func_001B4470` | Partial | 86.74% | 376 |
 | `cFEStateNetConfig::func_001B4198` | Matching | 75.00% | 16 |
 
@@ -26138,7 +26138,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-44 matching, 1 partial, 43 not started (88 total)
+45 matching, 1 partial, 42 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26161,6 +26161,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetQuickMessages::cFEStateNetQuickMessages(cUIEngine *)` | Matching | 99.38% | 64 |
 | `cFEStateNetNews::cFEStateNetNews(cUIEngine *)` | Matching | 99.38% | 64 |
 | `cFEStateOnlineAgreement::func_001DE868(cUIState *)` | Matching | 98.95% | 152 |
+| `cFEStateOnlineMainMenu::func_001C0240(cUIState *, unsigned int)` | Matching | 97.52% | 184 |
 | `cFEStateNetQuickPlayPopup::func_001C13E0(bool)` | Matching | 97.14% | 168 |
 | `cFEStateNetQuickPlayPopup::cFEStateNetQuickPlayPopup(cUIEngine *, cUIState *)` | Matching | 96.56% | 128 |
 | `cFEStateNetSSXWorld::onCreateScreen` | Matching | 96.53% | 128 |

@@ -1733,8 +1733,8 @@ void cFEStateNetConfig::func_001B5830(cUIState* state, unsigned int event)
             Unknown6D8 = 0;
         } else {
             if (!Unknown6D8) {
-                cUnknownFEStateNet4687D0* account = new ("cFEStateNetAccountMem", 0, 0)
-                    cUnknownFEStateNet4687D0(mpEngine, this, 0, 0, 0);
+                cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
+                    cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
                 account->miMiscData = 0x82C;
                 mpScreen->getEngine()->getStateStack()->pushPopup(account);
             }
@@ -2236,27 +2236,27 @@ int cFEStateAuthDNASError::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", __24cUnknownFEStateNet4687D0P9cUIEngineP8cUIStateiPCcT4);
+INCLUDE_ASM("fe/festatenetconfig", __21cFEStateNetAccountMemP9cUIEngineP8cUIStateiPCcT4);
 
-INCLUDE_ASM("fe/festatenetconfig", _$_24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", _$_21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-cUnknownFEStateNet4687D0::~cUnknownFEStateNet4687D0()
+cFEStateNetAccountMem::~cFEStateNetAccountMem()
 {
     func_002658B8();
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::onCreateScreen()
+void cFEStateNetAccountMem::onCreateScreen()
 {
     cUnknownFEStateNet46B6F8::onCreateScreen();
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B70A8__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B70A8__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B70A8()
+void cFEStateNetAccountMem::func_001B70A8()
 {
     Unknown6E0[0] = 0;
     Unknown6F1[0] = 0;
@@ -2264,11 +2264,11 @@ void cUnknownFEStateNet4687D0::func_001B70A8()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B70D0__24cUnknownFEStateNet4687D0i);
+INCLUDE_ASM("fe/festatenetconfig", func_001B70D0__21cFEStateNetAccountMemi);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7650__24cUnknownFEStateNet4687D0iiUiUiPCUsT5);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7650__21cFEStateNetAccountMemiiUiUiPCUsT5);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B7650(int id, int defaultOption, unsigned int option0,
+void cFEStateNetAccountMem::func_001B7650(int id, int defaultOption, unsigned int option0,
                                              unsigned int option1, const unsigned short* title,
                                              const unsigned short* message)
 {
@@ -2304,26 +2304,26 @@ void cUnknownFEStateNet4687D0::func_001B7650(int id, int defaultOption, unsigned
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7778__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7778__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B7778()
+void cFEStateNetAccountMem::func_001B7778()
 {
     func_00265F18(Unknown6E0);
     func_00265F68(Unknown6F1);
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B77A8__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B77A8__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B77A8()
+void cFEStateNetAccountMem::func_001B77A8()
 {
     func_001B70D0(2);
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B77C8__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B77C8__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B77C8()
+void cFEStateNetAccountMem::func_001B77C8()
 {
     int state = D_004A33D0->State;
     bool done = state == 4;
@@ -2341,9 +2341,9 @@ void cUnknownFEStateNet4687D0::func_001B77C8()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7820__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7820__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B7820()
+void cFEStateNetAccountMem::func_001B7820()
 {
     int state = D_004A33D0->State;
     bool done = state == 4;
@@ -2368,9 +2368,9 @@ void cUnknownFEStateNet4687D0::func_001B7820()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B78F0__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B78F0__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B78F0()
+void cFEStateNetAccountMem::func_001B78F0()
 {
     int state = D_004A33D0->State;
     bool done = state == 0x8;
@@ -2385,9 +2385,9 @@ void cUnknownFEStateNet4687D0::func_001B78F0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7938__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7938__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B7938()
+void cFEStateNetAccountMem::func_001B7938()
 {
     int state = D_004A33D0->State;
     bool done = state == 4;
@@ -2412,9 +2412,9 @@ void cUnknownFEStateNet4687D0::func_001B7938()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7A08__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7A08__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B7A08()
+void cFEStateNetAccountMem::func_001B7A08()
 {
     int state = D_004A33D0->State;
     bool done = state == 0x15;
@@ -2429,9 +2429,9 @@ void cUnknownFEStateNet4687D0::func_001B7A08()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7A50__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7A50__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B7A50()
+void cFEStateNetAccountMem::func_001B7A50()
 {
     int state = D_004A33D0->State;
     bool done = state == 0xC;
@@ -2446,9 +2446,9 @@ void cUnknownFEStateNet4687D0::func_001B7A50()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7A98__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7A98__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B7A98()
+void cFEStateNetAccountMem::func_001B7A98()
 {
     int state = D_004A33D0->State;
     bool done = state == 4;
@@ -2488,9 +2488,9 @@ void cUnknownFEStateNet4687D0::func_001B7A98()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7BC0__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7BC0__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B7BC0()
+void cFEStateNetAccountMem::func_001B7BC0()
 {
     int state = D_004A33D0->State;
     bool done = state == 0x10;
@@ -2506,9 +2506,9 @@ void cUnknownFEStateNet4687D0::func_001B7BC0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7C28__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7C28__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B7C28()
+void cFEStateNetAccountMem::func_001B7C28()
 {
     int state = D_004A33D0->State;
     bool done = state == 0x10;
@@ -2523,9 +2523,9 @@ void cUnknownFEStateNet4687D0::func_001B7C28()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B7C70__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", func_001B7C70__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet4687D0::func_001B7C70()
+void cFEStateNetAccountMem::func_001B7C70()
 {
     int state = D_004A33D0->State;
     bool done = state == 0xC;
@@ -2540,5 +2540,5 @@ void cUnknownFEStateNet4687D0::func_001B7C70()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", onUpdate__24cUnknownFEStateNet4687D0);
+INCLUDE_ASM("fe/festatenetconfig", onUpdate__21cFEStateNetAccountMem);
 

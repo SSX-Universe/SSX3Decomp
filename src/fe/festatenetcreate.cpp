@@ -61,9 +61,9 @@ INCLUDE_RODATA("fe/festatenetcreate", D_00464640);
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B83C0);
 
-INCLUDE_ASM("fe/festatenetcreate", onPopupEvent__24cUnknownFEStateNet4687D0P8cUIStateUi);
+INCLUDE_ASM("fe/festatenetcreate", onPopupEvent__21cFEStateNetAccountMemP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetcreate", handleEvent__24cUnknownFEStateNet4687D0iPv);
+INCLUDE_ASM("fe/festatenetcreate", handleEvent__21cFEStateNetAccountMemiPv);
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B8890);
 
@@ -239,8 +239,8 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case 6:
         if (Unknown6EC) {
-            cUnknownFEStateNet4687D0* account
-                = new ("cFEStateNetAccountMem", 0, 0) cUnknownFEStateNet4687D0(mpEngine, this, 0, 0, 0);
+            cFEStateNetAccountMem* account
+                = new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
             account->miMiscData = 0x832;
             mpScreen->getEngine()->getStateStack()->pushPopup(account);
         } else {
@@ -299,8 +299,8 @@ void cFEStateCreateStep1::func_001B91C8(cUIState* popup, unsigned int event)
     switch (event) {
     case 0xF: {
         cFEStateNet::onPopupEvent(popup, 0xF);
-        cUnknownFEStateNet4687D0* account = new ("cFEStateNetAccountMem", 0, 0)
-            cUnknownFEStateNet4687D0(mpEngine, this, 1, mpAccount->Unknown00, mpAccount->Unknown04);
+        cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
+            cFEStateNetAccountMem(mpEngine, this, 1, mpAccount->Unknown00, mpAccount->Unknown04);
         account->miMiscData = 0x82C;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
@@ -1065,8 +1065,8 @@ void cFEStateCreateStep2::func_001BADE8(cUIState* popup, unsigned int event)
         }
         D_004A3328->func_00261408();
         D_004A3028->func_0025B800();
-        cUnknownFEStateNet4687D0* account = new ("cFEStateNetAccountMem", 0, 0)
-            cUnknownFEStateNet4687D0(mpEngine, this, 0, 0, 0);
+        cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
+            cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
         account->miMiscData = 0x832;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
@@ -1160,8 +1160,8 @@ void cFEStateCreateStep2::func_001BB158(cUIState* popup, unsigned int event)
     switch (event) {
     case 0xF: {
         cFEStateNet::onPopupEvent(popup, 0xF);
-        cUnknownFEStateNet4687D0* account = new ("cFEStateNetAccountMem", 0, 0)
-            cUnknownFEStateNet4687D0(mpEngine, this, 1, mpAccount->Unknown00, mpAccount->Unknown04);
+        cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
+            cFEStateNetAccountMem(mpEngine, this, 1, mpAccount->Unknown00, mpAccount->Unknown04);
         account->miMiscData = 0x82C;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
@@ -1536,8 +1536,8 @@ void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event
         if (mpAccount) {
             BuddyMan::func_unknownInstance()->func_00261408();
             D_004A3028->func_0025B800();
-            cUnknownFEStateNet4687D0* popup =
-                new ("cFEStateNetAccountMem", 0, 0) cUnknownFEStateNet4687D0(mpEngine, this, 0, 0, 0);
+            cFEStateNetAccountMem* popup =
+                new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
             popup->miMiscData = 0x832;
             mpScreen->getEngine()->getStateStack()->pushPopup(popup);
         } else {
@@ -1716,8 +1716,8 @@ void cFEStateCreateDuplicate::func_001BC728(cUIState* popup, unsigned int event)
         }
         D_004A3328->func_00261408();
         D_004A3028->func_0025B800();
-        cUnknownFEStateNet4687D0* account = new ("cFEStateNetAccountMem", 0, 0)
-            cUnknownFEStateNet4687D0(mpEngine, this, 0, 0, 0);
+        cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
+            cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
         account->miMiscData = 0x832;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
@@ -1736,8 +1736,8 @@ void cFEStateCreateDuplicate::func_001BC818(cUIState* popup, unsigned int event)
     switch (event) {
     case 0xF: {
         cFEStateNet::onPopupEvent(popup, 0xF);
-        cUnknownFEStateNet4687D0* account = new ("cFEStateNetAccountMem", 0, 0)
-            cUnknownFEStateNet4687D0(mpEngine, this, 1, Unknown6D8->Unknown00, Unknown6D8->Unknown04);
+        cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
+            cFEStateNetAccountMem(mpEngine, this, 1, Unknown6D8->Unknown00, Unknown6D8->Unknown04);
         account->miMiscData = 0x82C;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
@@ -3074,8 +3074,8 @@ void cFEStateLogin::onWidgetEvent(cUIThing* widget, unsigned int event)
             func_001A8A40(new ("cFEUseExistingAccount", 0, 0) cFEUseExistingAccount(mpEngine));
             break;
         case 3: {
-            cUnknownFEStateNet4687D0* popup =
-                new ("cFEStateNetAccountMem", 0, 0) cUnknownFEStateNet4687D0(mpEngine, this, 3, 0, 0);
+            cFEStateNetAccountMem* popup =
+                new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 3, 0, 0);
             popup->miMiscData = 0x82C;
             mpScreen->getEngine()->getStateStack()->pushPopup(popup);
             break;

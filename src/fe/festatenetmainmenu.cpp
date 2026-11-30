@@ -12,6 +12,7 @@
 #include "be/berules.h"
 #include "fe/festatenethelppopup.h"
 #include "fe/festatenetconfig.h"
+#include "ui/uistatestack.h"
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_004654E0);
 
@@ -28,6 +29,23 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001C0138__22cFEStateOnlineMainMenuP8cU
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C0218);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C0240__22cFEStateOnlineMainMenuP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateOnlineMainMenu::func_001C0240(cUIState* popup, unsigned int event)
+{
+    if (event == 0xF) {
+        cFEStateNet::onPopupEvent(popup, 0xF);
+        D_004A3328->func_00261408();
+        D_004A3328->func_00261070();
+        D_004A3328->func_00261058();
+        D_004A3028->func_0025B800();
+        cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
+        account->miMiscData = 0x832;
+        mpScreen->getEngine()->getStateStack()->pushPopup(account);
+    } else {
+        cFEStateNet::onPopupEvent(popup, event);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onPopupEvent__22cFEStateOnlineMainMenuP8cUIStateUi);
 #ifdef SKIP_ASM
