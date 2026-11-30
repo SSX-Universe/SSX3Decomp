@@ -58,6 +58,15 @@ INCLUDE_ASM("fe/festatenetmainmenu", onCreateScreen__23cFEStateOnlineAgreement);
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C0540);
 
 INCLUDE_ASM("fe/festatenetmainmenu", _$_23cFEStateOnlineAgreement);
+#ifdef SKIP_ASM
+cFEStateOnlineAgreement::~cFEStateOnlineAgreement()
+{
+    if (Unknown6D0) {
+        delete[] Unknown6D0;
+        Unknown6D0 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onUpdate__23cFEStateOnlineAgreement);
 
@@ -327,10 +336,28 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__24cFEStateNetQuickMessagesP8
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__24cFEStateNetQuickMessagesP8cUIThing);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onGainTransition__24cFEStateNetQuickMessagesb);
+#ifdef SKIP_ASM
+bool cFEStateNetQuickMessages::onGainTransition(bool firstTime)
+{
+    updateSkip();
+    if (firstTime) {
+        func_001C2418();
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C2418);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C2418__24cFEStateNetQuickMessages);
+#ifdef SKIP_ASM
+void cFEStateNetQuickMessages::func_001C2418()
+{
+    for (int i = 0; i < 10; i++) {
+        func_001C2468(i);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C2468);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C2468__24cFEStateNetQuickMessagesi);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2578);
 
@@ -407,6 +434,16 @@ void cFEStateStats::onUpdate()
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__13cFEStateStatsP8cUIThing);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onGainTransition__13cFEStateStatsb);
+#ifdef SKIP_ASM
+bool cFEStateStats::onGainTransition(bool firstTime)
+{
+    updateSkip();
+    if (firstTime) {
+        func_001C3EE8(0);
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C3310__13cFEStateStats);
 
@@ -470,7 +507,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__13cFEStateStatsP8cUIThingUi)
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C3D68);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C3EE8);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C3EE8__13cFEStateStatsi);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C4538);
 
@@ -508,6 +545,17 @@ int cFEStateStats::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int 
 INCLUDE_ASM("fe/festatenetmainmenu", onInputAlways__13cFEStateStatsP8cUIInput);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001A8E40__13cFEStateStatsiPv);
+#ifdef SKIP_ASM
+int cFEStateStats::func_001A8E40(int event, void* data)
+{
+    if (event == 0xE1) {
+        func_001C3310();
+        Unknown6D0[3]->setSelectedByIndex(0);
+        return 0;
+    }
+    return cFEStateNet::func_001A8E40(event, data);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C4D28);
 
@@ -543,6 +591,15 @@ void cFEStateNetNews::onUpdate()
 INCLUDE_ASM("fe/festatenetmainmenu", onGainTransition__15cFEStateNetNewsb);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__15cFEStateNetNewsP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateNetNews::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hash = widget->mHashName;
+    if (hash == GetHashValue32("NewsMenu")) {
+        widget->setFocus(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__15cFEStateNetNewsP8cUIThingUi);
 

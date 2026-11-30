@@ -39,7 +39,7 @@ public:
     virtual void func_001DE868(cUIState* popup);
     virtual int func_001A8E40(int event, void* data);
 
-    /* 0x6D0 */ int Unknown6D0;
+    /* 0x6D0 */ char* Unknown6D0; // a text buffer (new[]), freed by the destructor
     /* 0x6D4 */ char Unknown6D4[0x4];
     /* 0x6D8 */ int Unknown6D8;
 };
@@ -94,6 +94,9 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void func_001DE868(cUIState* popup);
 
+    void func_001C2418(); // unnamed; calls func_001C2468 for the ten messages
+    void func_001C2468(int index); // unnamed
+
     /* 0x6D0 */ char Unknown6D0[0x2C];
 };
 
@@ -116,9 +119,10 @@ public:
     virtual void updateSkip();
 
     void func_001C3310(); // unnamed; onWidgetMenu calls it on event 4
+    void func_001C3EE8(int unknown); // unnamed; onGainTransition calls it the first time
     void func_001C4B78(int unknown); // unnamed
 
-    /* 0x6D0 */ int Unknown6D0[4];
+    /* 0x6D0 */ cUIMenu* Unknown6D0[4]; // [3] is the menu func_001A8E40 resets
     /* 0x6E0 */ int Unknown6E0;
     /* 0x6E4 */ int Unknown6E4;
     /* 0x6E8 */ int Unknown6E8; // the menu item onWidgetMenu was given
