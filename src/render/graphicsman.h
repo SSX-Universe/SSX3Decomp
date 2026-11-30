@@ -152,10 +152,7 @@ public:
     // Makes the matrix's weights those of a near-equal matrix in the history, or adds it.
     void AddBlendedMatrix(tMdfBlendedMatrix& matrix);
     tARGB GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter);
-    void SetScreenOffset(int x, int y);
     void UploadTextures();
-    int GetScreenXOffset();
-    int GetScreenYOffset();
     bool IsRenderIdle();
     void SetNumViews(int numViews);
     int GetNumViews() const;
@@ -240,9 +237,9 @@ public:
     virtual void UnknownVirtual09();
     virtual unsigned int GetScreenWidth();  // slot 10 (PSP name)
     virtual unsigned int GetScreenHeight(); // slot 11 (PSP name)
-    virtual void UnknownVirtual12();
-    virtual void UnknownVirtual13();
-    virtual void UnknownVirtual14();
+    virtual void SetScreenOffset(int x, int y); // slot 12 (retail vtable entry and PSP name)
+    virtual int GetScreenXOffset();             // slot 13 (retail vtable entry and PSP name)
+    virtual int GetScreenYOffset();             // slot 14 (retail vtable entry and PSP name)
     virtual void SetScreenClearColour(const tRGB& colour);
     virtual void UnknownVirtual16();
     virtual bool IsRenderReady(); // slot 17

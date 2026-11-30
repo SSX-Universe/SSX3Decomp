@@ -64,6 +64,7 @@ public:
     cFEStateOptionsGame(cUIEngine* engine);
     virtual void onLoseFocus(cUIState* state);
     virtual void onGainFocus(cUIState* state);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
@@ -99,6 +100,7 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
     virtual void updateDone();
+    virtual void displayStatus();
     virtual void hideActionButtons(bool hide);
     virtual void hideDeleteButton(bool hide);
     virtual void hideMainButton(bool hide, bool hideSave);

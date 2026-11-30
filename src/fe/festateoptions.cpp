@@ -23,6 +23,7 @@ extern cUISoundInterface D_004A5A58; // the silent default sound interface
 #include "ui/uiinput.h"
 #include "fe/feflowstate.h"
 #include "main/ssxapp.h"
+#include "render/graphicsman.h"
 #include "main/memcard.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
@@ -341,6 +342,44 @@ void cFEStateOptionsGame::onGainFocus(cUIState* state)
 #endif
 
 INCLUDE_ASM("fe/festateoptions", onPopupEvent__19cFEStateOptionsGameP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateOptionsGame::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    switch (event) {
+    case 0x15:
+        break;
+    case 0x16:
+        if (popup->getHashName() == GetHashValue32("111resetopts")) {
+            if (popup->getData(2)) {
+                options->defaultGame();
+                D_004A14D0 = 1;
+                updateWidget();
+                cAudioInterface::bxAudio()->func_0029ED90(1);
+            }
+        } else if (popup->getHashName() == GetHashValue32("24screen_position")) {
+            if (popup->getData(2)) {
+                int hzDelta = reinterpret_cast<int>(popup->getData(0));
+                int vtDelta = reinterpret_cast<int>(popup->getData(1));
+                D_004A14D0 = 1;
+                cBEOptionInterface::mOption.iHzDelta = hzDelta;
+                cBEOptionInterface::mOption.iVtDelta = vtDelta;
+            } else {
+                cGraphicsMan::TheGraphicsMan->SetScreenOffset(options->getOptions().iHzDelta,
+                                                              options->getOptions().iVtDelta);
+            }
+        } else if (popup->getHashName() == 0x1B) {
+            if (popup->getData(2)) {
+                options->defaultGame();
+                D_004A14D0 = 1;
+                updateWidget();
+            }
+        }
+        options->submit();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", onWidgetMenu__19cFEStateOptionsGameP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -423,6 +462,38 @@ void cFEStateOptionsGame::onWidgetEvent(cUIThing* widget, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/festateoptions", updateWidget__19cFEStateOptionsGame);
+#ifdef SKIP_ASM
+void cFEStateOptionsGame::updateWidget()
+{
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    if (mLanguageSlot >= 0) {
+        cUIListBox* list
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mLanguageSlot])));
+        if (list) {
+            list->setCurrentEntryByIndex(options->getOptions().iLanguage);
+            SSXApp->getFELocale()->setLanguage(reinterpret_cast<int>(list->getCurrentEntryData()));
+            cUIGroup* root = &mpScreen->mRootGroup;
+            root->updateLocale();
+        }
+    }
+    if (mSpeedSlot >= 0) {
+        cUIListBox* list
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mSpeedSlot])));
+        if (list) {
+            list->setCurrentEntryByIndex(options->getOptions().iUseMetricUnits);
+        }
+    }
+    if (mScreenSlot >= 0) {
+        cUIListBox* list
+            = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(D_00440FD8[mScreenSlot])));
+        if (list) {
+            list->setCurrentEntryByIndex(options->getOptions().iUseWidescreen);
+        }
+    }
+    cGraphicsMan::TheGraphicsMan->SetScreenOffset(options->getOptions().iHzDelta, options->getOptions().iVtDelta);
+    SSXApp->activateBEOptions();
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", __20cFEStateOptionsSoundP9cUIEngine);
 #ifdef SKIP_ASM
@@ -1606,4 +1677,81 @@ void cFEStateOptionsDeviceSelect::updateDone()
 #endif
 
 INCLUDE_ASM("fe/festateoptions", displayStatus__27cFEStateOptionsDeviceSelect);
+#ifdef SKIP_ASM
+void cFEStateOptionsDeviceSelect::displayStatus()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short display[800];
+    if (displayFileOK()) {
+        if (!manager->mpMemCard->IsAvailable()) {
+            callbackDisplayNoCards();
+        } else if (mScreenStatus != 3) {
+            triggerDisplayState(3);
+        }
+    }
+    if (displayFileOK()) {
+        bool newSet = false;
+        setMenuHighlight();
+        manager->GetDeviceDisplayString(manager->mSelectedDevice, display, 800);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Memory card text")))
+            ->setUnicodeStringWrap(display);
+        mLastSelectedDevice = manager->mSelectedDevice;
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1percentage")));
+        text->setVisible(false);
+        for (int i = 1; i < 5 && (mType == 1 || i < 2); i++) {
+            unsigned short title[40];
+            char name[64];
+            sprintf(name, "%dmemory card", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            manager->mpMemCard->GetTitleString(i - 1, title);
+            text->setUnicodeString(title);
+            if (!manager->mpMemCard->HasFileName(i - 1) && !manager->mpMemCard->IsFileSlotDisabled(i - 1)
+                && manager->mpMemCard->IsFormatted()) {
+                if (mType == 1) {
+                    text->setUseStaticColour(true);
+                    text->setStatic(true);
+                } else if (!newSet && mIsSaveScreen) {
+                    newSet = true;
+                    text->setStatic(false);
+                    text->setUseStaticColour(false);
+                } else {
+                    text->setUseStaticColour(true);
+                    text->setStatic(true);
+                }
+            } else if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+                if (manager->mpMemCard->IsFileSlotDisabled(i - 1)) {
+                    text->setStatic(true);
+                    text->setUseStaticColour(true);
+                } else {
+                    text->setStatic(false);
+                    text->setUseStaticColour(false);
+                }
+            } else {
+                text->setUseStaticColour(true);
+                text->setStatic(true);
+            }
+        }
+        if (checkNextAvailableDevice(manager, manager->mSelectedDevice, true) == -1) {
+            mpScreen->getObjectByHashName(GetHashValue32("arrow left"))->setVisible(false);
+        } else {
+            mpScreen->getObjectByHashName(GetHashValue32("arrow left"))->setVisible(true);
+        }
+        if (checkNextAvailableDevice(manager, manager->mSelectedDevice, false) == -1) {
+            mpScreen->getObjectByHashName(GetHashValue32("arrow right"))->setVisible(false);
+        } else {
+            mpScreen->getObjectByHashName(GetHashValue32("arrow right"))->setVisible(true);
+        }
+    }
+    if (mScreenStatus != 3) {
+        for (int i = 1; i < 5 && (mType == 1 || i < 2);) {
+            char name[80];
+            sprintf(name, "%dmemory card", i);
+            i++;
+            cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            text->setUseStaticColour(false);
+            text->setStatic(true);
+        }
+    }
+}
+#endif
 
