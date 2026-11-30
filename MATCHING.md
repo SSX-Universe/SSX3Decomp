@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,591 | 50.25% |
-| Partial | 174 | 1.15% |
-| Not started | 7,342 | 48.60% |
+| Matching | 7,592 | 50.25% |
+| Partial | 177 | 1.17% |
+| Not started | 7,338 | 48.57% |
 | **Total** | **15,107** | |
 
-Code matched: 1,110,472 of 3,330,556 bytes (33.34%).
+Code matched: 1,110,520 of 3,330,556 bytes (33.34%).
 
 ## Per-file summary
 
@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 161 | 3 | 9 | 173 |
 | `fe/festatenetaccount` | 130 | 8 | 10 | 148 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
-| `fe/festatenetcreate` | 122 | 4 | 9 | 135 |
+| `fe/festatenetcreate` | 123 | 7 | 5 | 135 |
 | `fe/festatenetconfig` | 112 | 2 | 30 | 144 |
 | `main/memcard` | 112 | 2 | 6 | 120 |
 | `fe/festaterewards` | 108 | 3 | 9 | 120 |
@@ -26005,7 +26005,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetcreate`
 
-122 matching, 4 partial, 9 not started (135 total)
+123 matching, 7 partial, 5 not started (135 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26119,6 +26119,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCreateStep1::func_001B9678` | Matching | 95.77% | 104 |
 | `cFEStateNetCreateRoomPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFEStateCreateStep2::func_001BB9B0(int, int)` | Partial | 95.23% | 104 |
+| `cFEStateNetAccountMem::func_001B8890(int)` | Partial | 95.00% | 96 |
 | `cFEStateCreateStep2::func_001BB098(cUIState *, unsigned int)` | Matching | 95.00% | 80 |
 | `cFEStateCreateDuplicate::cFEStateCreateDuplicate(cUIEngine *, tUnknownNetAccount *)` | Matching | 95.00% | 88 |
 | `cFEStateNetCreateRoomPopup::cFEStateNetCreateRoomPopup(cUIEngine *, cUIState *)` | Matching | 94.45% | 80 |
@@ -26126,6 +26127,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCreateStep2::func_001BBAC8(int)` | Partial | 93.62% | 376 |
 | `cFEStateCreateStep1::func_001B9F68(signed char, signed char, signed char)` | Matching | 92.86% | 56 |
 | `cFEStateLobbyMenu::func_001BD428` | Matching | 92.86% | 56 |
+| `cFEStateNetAccountMem::handleEvent(int, void *)` | Matching | 91.67% | 48 |
 | `cFEStateLobbyMenu::func_001BE510(int)` | Matching | 91.67% | 48 |
 | `cFEStateNetCreateRoomPopup::func_001A8E40(int, void *)` | Matching | 91.67% | 48 |
 | `cFEStateCreateStep1::onUpdate` | Matching | 87.50% | 32 |
@@ -26135,6 +26137,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetCreateRoomPopup::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateLogin::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateOnlineMainMenu::onUpdate` | Matching | 87.50% | 32 |
+| `cFEStateCreateStep1::func_001BA110` | Partial | 67.12% | 104 |
+| `cFEStateCreateStep1::func_001B9558` | Partial | 59.62% | 104 |
 
 ### `fe/festatenetmainmenu`
 

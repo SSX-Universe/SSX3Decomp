@@ -1097,3 +1097,12 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   ours uses a0/t0 directly and swaps fv0/fv1). The arithmetic (frames / 60, the fraction * 1000, minutes and hours)
   and both sprintf calls are the same.
 - **Tried:** one form; not pursued further (fail fast).
+## fe/festatenetcreate: func_001B8890__21cFEStateNetAccountMemi, func_001B9558__19cFEStateCreateStep1, func_001BA110__19cFEStateCreateStep1
+
+- **Best:** 95.0%, 59.6% and 67.1%.
+- **Differs:** func_001B8890 (popup code to step: 0xD->0xF, 0x15->0x17, 7->9, else 0x1C) only in how case 0x19 joins
+  the shared 0x1C return. The other two are `&&` chains of bool tests (four account strings non-empty; three
+  member checks); retail keeps a 0/1 result per step built with `movn` and branches on it, ours branches directly.
+  func_001AC408 (cFEUseExistingAccount, 90%) has the same shape. The callees return bool and match, so their types
+  were not changed.
+- **Tried:** case orders and `break` for 0x19; plain `&&` and stepwise `ok = ...; if (ok) ok = ...` for the chains.

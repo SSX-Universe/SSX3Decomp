@@ -256,6 +256,9 @@ public:
                              const char* password);
     virtual ~cFEStateNetAccountMem();
     virtual void onCreateScreen();
+    virtual int handleEvent(int event, void* data); // passes events to the screen that opened it
+    // Maps a popup option code to the step that follows it (unnamed).
+    int func_001B8890(int code);
     // Shows a popup with up to two options (0 for none), and an optional title and message.
     void func_001B7650(int id, int defaultOption, unsigned int option0, unsigned int option1,
                        const unsigned short* title, const unsigned short* message);

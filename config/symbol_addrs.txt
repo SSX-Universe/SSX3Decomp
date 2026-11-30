@@ -2426,6 +2426,7 @@ func_001B7C70__21cFEStateNetAccountMem = 0x001B7C70; //type:func
 onUpdate__21cFEStateNetAccountMem = 0x001B7CB8; //type:func
 onPopupEvent__21cFEStateNetAccountMemP8cUIStateUi = 0x001B84D8; //type:func
 handleEvent__21cFEStateNetAccountMemiPv = 0x001B8860; //type:func
+func_001B8890__21cFEStateNetAccountMemi = 0x001B8890; //type:func
 __19cFEStateCreateStep1P9cUIEnginePv = 0x001B88F0; //type:func
 onCreateScreen__19cFEStateCreateStep1 = 0x001B8960; //type:func
 onUpdate__19cFEStateCreateStep1 = 0x001B89E8; //type:func

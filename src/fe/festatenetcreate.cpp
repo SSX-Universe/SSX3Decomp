@@ -64,8 +64,31 @@ INCLUDE_ASM("fe/festatenetcreate", func_001B83C0);
 INCLUDE_ASM("fe/festatenetcreate", onPopupEvent__21cFEStateNetAccountMemP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatenetcreate", handleEvent__21cFEStateNetAccountMemiPv);
+#ifdef SKIP_ASM
+int cFEStateNetAccountMem::handleEvent(int event, void* data)
+{
+    return mpParentState->handleEvent(event, data);
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B8890);
+INCLUDE_ASM("fe/festatenetcreate", func_001B8890__21cFEStateNetAccountMemi);
+#ifdef SKIP_ASM
+// 95.0%: same mapping; retail tests case 0x19 with bne into the shared return. See docs/problematic_functions.md.
+int cFEStateNetAccountMem::func_001B8890(int code)
+{
+    switch (code) {
+    case 0xD:
+        return 0xF;
+    case 0x15:
+        return 0x17;
+    case 7:
+        return 9;
+    case 0x19:
+        return 0x1C;
+    }
+    return 0x1C;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", __19cFEStateCreateStep1P9cUIEnginePv);
 #ifdef SKIP_ASM
@@ -407,6 +430,14 @@ int cFEStateCreateStep1::func_001A8E40(int event, void* data)
 #endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B9558__19cFEStateCreateStep1);
+#ifdef SKIP_ASM
+// 59.6%: same tests; retail builds each step's 0/1 with movn. See docs/problematic_functions.md.
+bool cFEStateCreateStep1::func_001B9558()
+{
+    return mpAccount->Unknown00.length() && mpAccount->Unknown04.length() && mpAccount->Unknown08.length()
+        && mpAccount->Unknown0C.length();
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B95C0__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
@@ -711,6 +742,13 @@ bool cFEStateCreateStep1::func_001B9FA0()
 #endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BA110__19cFEStateCreateStep1);
+#ifdef SKIP_ASM
+// 67.1%: same calls; retail builds each step's 0/1 with movn. See docs/problematic_functions.md.
+bool cFEStateCreateStep1::func_001BA110()
+{
+    return func_001B9D68() && func_001B9FA0() && func_001B9B18();
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", func_001BA178__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
