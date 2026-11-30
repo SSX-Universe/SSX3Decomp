@@ -1134,3 +1134,16 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   onaccountedited/onpersonaselected match, so something in this function's source differs (maybe a second local
   or a different event constructor).
 - **Tried:** a `type` local (78%), one push_back of an Event* chosen in the branches (44%).
+## camera/trigger/triggeralgorithms: second copies of cCameraAlgorithm inlines (func_00176270 ... func_001765F8)
+
+- **What they are:** byte-identical second copies of header inlines whose first copy already has the real name
+  elsewhere: func_001762C8 = cCameraAlgorithm::getTargetPos, func_001762F0 = updateAlgorithm, func_00176320 =
+  shouldSnapOnUpdate, func_00176270 = a camera-algorithm destructor, func_00176438 = a one-line getter, and the
+  2-instruction empty bodies (func_001762A0__Fv ...). triggeralgorithms starts with `#pragma implementation
+  "cameraalgorithms.h"`, so GCC emits every inline of that header there as well.
+- **Why they can't match yet:** the real names are already taken by the first copies (scriptcontroller /
+  cameraalgorithms), symbol_addrs.txt can't give two addresses one name, and objdiff pairs functions by name, so
+  the pragma-emitted getTargetPos__16cCameraAlgorithm never pairs with func_001762C8.
+- **Ruling (2026-12-01):** leave them as INCLUDE_ASM with no SKIP_ASM block; don't redefine the inline in the .cpp
+  (other units would stop inlining it). They count as done when the tooling can map a duplicate name (local
+  symbols) or the build drops the duplicate.
