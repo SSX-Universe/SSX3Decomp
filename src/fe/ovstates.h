@@ -85,6 +85,7 @@ public:
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onUpdate();
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
     /* 0x9C */ int mDialogType; // PSP 0x90
 };

@@ -1106,3 +1106,10 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   func_001AC408 (cFEUseExistingAccount, 90%) has the same shape. The callees return bool and match, so their types
   were not changed.
 - **Tried:** case orders and `break` for 0x19; plain `&&` and stepwise `ok = ...; if (ok) ok = ...` for the chains.
+## fe/ovstates: onWidgetMenu__18cOVTemplate_DialogP7cUIMenuUiUi
+
+- **Best:** 57.3% (switch with cases 8 and 9 returning 0x100, else 0x101).
+- **Differs:** retail: `v0 = 0x101; if (event < 10) v0 = event < 8 ? 0x101 : 0x100` with two sltiu and a movn
+  in one block; GCC gives a range test with a separate return.
+- **Tried:** ==10 then ==8 (4%), early return for >= 10 (25%), result variable with a nested conditional (45%),
+  switch (57%).

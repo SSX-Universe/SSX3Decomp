@@ -12,8 +12,8 @@ Snapshot as of 2026-12-01.
 | | Count | % of total |
 |---|---|---|
 | Matching | 7,592 | 50.25% |
-| Partial | 177 | 1.17% |
-| Not started | 7,338 | 48.57% |
+| Partial | 178 | 1.18% |
+| Not started | 7,337 | 48.57% |
 | **Total** | **15,107** | |
 
 Code matched: 1,110,520 of 3,330,556 bytes (33.34%).
@@ -104,7 +104,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatepause` | 28 | 0 | 6 | 34 |
 | `object/objnode` | 28 | 0 | 2 | 30 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
-| `fe/ovstates` | 24 | 1 | 12 | 37 |
+| `fe/ovstates` | 24 | 2 | 11 | 37 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `object/flagnode` | 24 | 0 | 3 | 27 |
@@ -26705,7 +26705,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstates`
 
-24 matching, 1 partial, 12 not started (37 total)
+24 matching, 2 partial, 11 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26734,6 +26734,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_REPLAY::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 88.50% | 40 |
 | `cOVState::onRender2D` | Matching | 87.50% | 32 |
 | `cOVTemplate_Simple::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 87.38% | 32 |
+| `cOVTemplate_Dialog::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 57.30% | 40 |
 
 ### `fe/ovstatetrophy`
 

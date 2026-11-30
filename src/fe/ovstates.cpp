@@ -310,6 +310,19 @@ void cOVTemplate_Dialog::onWidgetCreate(cUIThing* widget)
 #endif
 
 INCLUDE_ASM("fe/ovstates", onWidgetMenu__18cOVTemplate_DialogP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// 57.3%: same result; retail tests event < 10, then event < 8 with movn. See docs/problematic_functions.md.
+int cOVTemplate_Dialog::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+{
+    // Events 8 and 9 are handled (0x100); the others aren't.
+    switch (event) {
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onWidgetEvent__18cOVTemplate_DialogP8cUIThingUi);
 
