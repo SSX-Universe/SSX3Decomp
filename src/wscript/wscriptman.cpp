@@ -1764,7 +1764,7 @@ int cWScriptMan::checkGate(tResourceID from, tResourceID gate, tResourceID to)
     }
 
     cRider* being = SSXApp->getGame()->getAI()->getRider(Being);
-    if (being->isIntersecting()) {
+    if (being->isIntersecting(gateInstance)) {
         return 1;
     }
     const t4Vector& position = being->getPosition();

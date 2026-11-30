@@ -365,7 +365,7 @@ luno::cLunoVar RiderInVolumeFunc(int numArgs, luno::cLunoCArg* args)
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst != 0) {
         int inside = 1;
-        if (GetScriptRider()->isIntersecting()) {
+        if (GetScriptRider()->isIntersecting(inst)) {
             return luno::cLunoVar(inside);
         }
     }

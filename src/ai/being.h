@@ -2,6 +2,7 @@
 #define AI_BEING_H
 
 class t4Vector;
+struct tInstanceRecord;
 struct t4Matrix;
 
 // What riders (and other living things in the world) offer. cRider has it as a base at 0x6C0. Slot order
@@ -11,7 +12,7 @@ class cBeing {
 public:
     virtual ~cBeing();
     virtual const t4Vector& getVelocity();
-    virtual bool isIntersecting();
+    virtual bool isIntersecting(tInstanceRecord* instance) const; // PSP signature
     virtual void applyBoost(const t4Vector& boost);
     virtual const t4Vector& getPosition();
     virtual const t4Matrix& getTransform();
