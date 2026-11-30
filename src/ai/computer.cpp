@@ -19,6 +19,7 @@
 #include "bx/bxutil.h"
 #include "replay/frameptr.h"
 #include "be/beintnewrace.h"
+#include "be/beintplayer.h"
 #include "be/be.h"
 #include "be/beintstat.h"
 #include "be/beintreward.h"
@@ -30,6 +31,8 @@
 #include "ai/control/gatecontrol.h"
 #include "ai/control/naturalaircontrol.h"
 #include "ai/control/railslidecontrol.h"
+#include "ai/control/prewindcontrol.h"
+#include "ai/control/spincontrol.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerib);
 #ifdef SKIP_ASM
@@ -180,6 +183,43 @@ void cComputer::getCruiseCmd(tCruiseCmd& cmd)
 #endif
 
 INCLUDE_ASM("ai/computer", getPrewindCmd__9cComputerR11tPrewindCmd);
+#ifdef SKIP_ASM
+// Holds jump until the take-off point (the end of the pipe jump, or a jump event just ahead) and steers
+// towards the jump; boosts while under the desired speed.
+void cComputer::getPrewindCmd(tPrewindCmd& cmd)
+{
+    cAIPath* path = getAIPath();
+    tPathEventNode events[12];
+    int count = path->getEventsInRange(Unknown4C0, Unknown4C4 + 50.0f, events, 12);
+    int jump = -1;
+    if (~Velocity < mDesiredSpeed - 5.0f * 27.77778f /* 5 km/h in cm/s */) {
+        cmd.BoostHeld = 1;
+    }
+    if (mToPipe) {
+        t4Vector jumpDir = mEndJumpPos - mStartJumpPos;
+        t4Vector riderDir = Orientation.P - mStartJumpPos;
+        if (~riderDir < ~jumpDir - 50.0f) {
+            cmd.JumpHeld = 1;
+        }
+        return;
+    }
+    for (int i = 0; i < count; i++) {
+        if (events[i].Type == PE_Jump) {
+            jump = i;
+            cmd.JumpHeld = 1;
+            break;
+        }
+    }
+    if (jump != -1) {
+        t4Vector offset = Unknown490 - Orientation.P;
+        offset = offset * 0.5f;
+        t4Vector target = path->getPathPos(events[jump].ParamEnd, 0);
+        cmd.setPrewindTurn(calcTurn(target - offset));
+    }
+    cmd.setPrewindSpin(mSpinAxis);
+    cmd.setPrewindFlip(mFlipAxis);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", getBoardPressCmd__9cComputerR14tBoardPressCmd);
 #ifdef SKIP_ASM
@@ -282,6 +322,72 @@ void cComputer::setupEndSpin(float airTime)
 #endif
 
 INCLUDE_ASM("ai/computer", getSpinCmd__9cComputerR8tSpinCmd);
+#ifdef SKIP_ASM
+// Picks, holds and drops the grab over the jump and steers the spin and flip; resets a rider that has been
+// headed for a very long fall for 31 frames.
+void cComputer::getSpinCmd(tSpinCmd& cmd)
+{
+    cAirPredictor* predictor = AirPredictor;
+    float airTime;
+    if (predictor->isSimDone()) {
+        airTime = predictor->getAirTimeLeft();
+        if (airTime > 15.0f) {
+            Unknown484++;
+        } else {
+            Unknown484 = 0;
+        }
+    } else {
+        airTime = 100.0f;
+        Unknown484 = 0;
+    }
+    if (Unknown484 >= 31) {
+        Unknown484 = 0;
+        cmd.Reset = 1;
+        return;
+    }
+    if (!mIsGonnaMessUp) {
+        setupEndSpin(airTime);
+        if (mGrabEndTime <= 0.0f) {
+            mGrabEndTime = 15.0f;
+        }
+        if (mIsNaturalAir) {
+            mGrabEndTime = airTime;
+            mIsNaturalAir = false;
+        } else if (mGrabID == -1 && airTime > 0.5f && airTime < mGrabEndTime
+                   && RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) != 20) {
+            mGrabID = chooseGrabMain(airTime);
+        } else if (isAboutToRail(airTime)) {
+            mIsTweak = false;
+            mGrabID = -1;
+        } else if (airTime <= mHoldToLandTime + 0.3f || (mGrabStartTime - airTime > 2.0f && !mIsUber)) {
+            mIsTweak = false;
+            mGrabID = -1;
+            mIsUber = false;
+        }
+    } else if (mFlipAxis == 0.0f && mGrabID == -1) {
+        mGrabID = AIrand() % 15;
+        if (AIrand() & 1) {
+            mIsTweak = true;
+        }
+    }
+    cmd.setSpinAdjust(mSpinAxis);
+    cmd.setFlipAdjust(mFlipAxis);
+    cmd.GrabID = mGrabID;
+    if (mIsUber) {
+        cmd.Tweak = 1;
+    } else if (mIsTweak) {
+        cmd.Tweak = 1;
+    } else {
+        cmd.Tweak = 0;
+    }
+    if (mToRail == true) {
+        cmd.setAirAdjRotLR(-1.0f);
+    }
+    if (mGrabID == -1 && mSpinAxis == 0.0f && mFlipAxis == 0.0f) {
+        // empty in retail too (a compiled-out check)
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", getNaturalAirCmd__9cComputerR14tNaturalAirCmd);
 #ifdef SKIP_ASM
@@ -444,6 +550,44 @@ bool cComputer::func_0010BC98()
 #endif
 
 INCLUDE_ASM("ai/computer", checkForTargets__9cComputerRb);
+#ifdef SKIP_ASM
+// Drops the target when it is far away or the rider has wandered off the path; otherwise, every 12th tick near
+// the path, targets the closest rider within 700 in front of it (or beside it, for a rider to attack).
+bool cComputer::checkForTargets(bool& attack)
+{
+    if (mTargetID >= 0) {
+        if (Opponents[mTargetID].XYDist > 700.0f * 1.5f || PathDistXY > 600.0f) {
+            mTargetID = -1;
+        }
+    }
+    if (mTargetID < 0 && PathDistXY < 600.0f * 0.9f && AITick() % 12 == 0) {
+        float bestScore = 10000000000.0f;
+        for (int i = 0; i < 6; i++) {
+            if (!Opponents[i].IsValid) {
+                continue;
+            }
+            float score = Opponents[i].XYDist;
+            if (score > 700.0f) {
+                continue;
+            }
+            bool shouldAttack = checkForAttack(i);
+            float heading = EA::Math::fATan2(getFront().y, getFront().x); // the inlined cRider::getHeading
+            float cosDiff = EA::Math::fCos(minradian(Opponents[i].Theta - heading));
+            if (shouldAttack) {
+                score *= EA::Math::fAbs(cosDiff) + 1.0f;
+            } else {
+                score *= 1.0f - cosDiff;
+            }
+            if (score <= bestScore) {
+                mTargetID = i;
+                bestScore = score;
+                attack = shouldAttack;
+            }
+        }
+    }
+    return mTargetID >= 0;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", setupPrewindState__9cComputerbN31);
 #ifdef SKIP_ASM
@@ -704,6 +848,63 @@ void cComputer::setIndividualRiderDifficulty(int level, eBEDifficultyLevel diffi
 #endif
 
 INCLUDE_ASM("ai/computer", updateRiderDifficulty__9cComputer);
+#ifdef SKIP_ASM
+// Sets the difficulty for the race from the rider's AI index and the heat; the super AI rule maxes it out,
+// otherwise some locations raise the trick difficulty.
+void cComputer::updateRiderDifficulty()
+{
+    int heat = SSXApp->getGameManager()->iHeatNum;
+    int level = getAIIndex();
+    if (level < 0) {
+        level = 1;
+    }
+    mPathDifficulty = updateRiderPathDifficulty(level, heat);
+    if (level == 1 && heat == 3) {
+        mShouldTakeShortcuts = true;
+    } else {
+        mShouldTakeShortcuts = false;
+    }
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getGameMode() == kGAMEMODE_SLOPESTYLE || race->getGameMode() == kGAMEMODE_TIMECHALLENGE
+        || race->getGameMode() == kGAMEMODE_FREERIDE) {
+        mShouldBeRandom = true;
+    } else {
+        mShouldBeRandom = false;
+    }
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    setIndividualRiderDifficulty(
+        level, static_cast<eBEDifficultyLevel>(player->getDifficultyLevel(race->getGameMode() == kGAMEMODE_RACE)));
+    race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getGameEvent() == kGAMEEVENT_TIMETRIAL) {
+        mPathDifficulty = 0;
+    } else if (race->getGameEvent() == kGAMEEVENT_RIVALTIME) {
+        mPathDifficulty = 2;
+    }
+    bool superAI = cBERules::mRules.MyRules.UnknownBits2;
+    if (superAI) {
+        mTrickDifficulty = 1.0f;
+        mRiderDifficulty = 100.0f;
+        mShouldTakeShortcuts = true;
+        LoCheckOffset = -100.0f;
+        HiCheckOffset = 100.0f;
+        mGlueStrengthLevel = 2;
+        if (level == 1 || level == 2) {
+            mPathDifficulty = 2;
+        } else {
+            mPathDifficulty = 1;
+        }
+        return;
+    }
+    if (race->getLocationID() == 4) {
+        mTrickDifficulty += mTrickDifficulty * 0.25f;
+    } else if (race->getLocationID() == 2 || race->getLocationID() == 3) {
+        mTrickDifficulty += mTrickDifficulty * 0.1f;
+    }
+    if (mTrickDifficulty > 1.0f) {
+        mTrickDifficulty = 1.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_0010C9A8__9cComputer);
 #ifdef SKIP_ASM
@@ -917,6 +1118,96 @@ bool cComputer::checkForReset()
 #endif
 
 INCLUDE_ASM("ai/computer", scorePath__9cComputerP7cAIPath);
+#ifdef SKIP_ASM
+// Scores an AI path for this rider: 0 when it can't or shouldn't take it, -1 when it is too far away, 100 for
+// the path of the rider it is angry with, otherwise a weighted sum of how close, how empty and how suitable it is.
+float cComputer::scorePath(cAIPath* path)
+{
+    float scores[7];
+    cAI* ai = SSXApp->getGame()->getAI();
+    int pathSpeed;
+    int speedRule;
+    int speedLimit;
+    bool isEasy;
+    bool isMedium;
+    bool isHard;
+    bool isShortcut;
+    decodePathAttributes(path->PathAttributes, pathSpeed, speedRule, speedLimit, isEasy, isMedium, isHard, isShortcut);
+    float difficulty = calculateDifficultyScore(isEasy, isMedium, isHard);
+    if (difficulty <= 0.0f) {
+        return 0.0f;
+    }
+    if (!mShouldTakeShortcuts && isShortcut) {
+        return 0.0f;
+    }
+    float speed = cps2kph(~Velocity);
+    if (speedRule == 0) {
+        if (SpeedLimitConvert(speedLimit) < speed) {
+            return 0.0f;
+        }
+    } else if (speedRule == 3) {
+        if (speed < SpeedLimitConvert(speedLimit)) {
+            return 0.0f;
+        }
+    }
+    float velocity = ~Velocity;
+    float totalWeight = 22.0f;
+    if (totalWeight <= 0.0f) {
+        totalWeight = 1.0f;
+    }
+    float aheadTime = calculateAheadDist(true) / velocity;
+    t4Vector ahead = Orientation.P + aheadTime * Velocity;
+    t4Vector point;
+    float dist;
+    path->intersectPath(ahead, point, dist, true);
+    float falloff = 100.0f / ((25.0f * 100.0f) * (25.0f * 100.0f));
+    float distScore = 100.0f - dist * dist * falloff;
+    if (distScore < 0.0f) {
+        distScore = 0.0f;
+    }
+    if (dist > 50.0f * 100.0f) {
+        return -1.0f;
+    }
+    scores[0] = distScore * (5.0f / totalWeight);
+    if (PissedOff && ai->getRider(PissedAIIndex)->getAIPath() == path) {
+        return 100.0f;
+    }
+    float zero = 0.0f;
+    scores[1] = zero; // the path speed term, which has no weight
+    float weight = 1.0f / totalWeight;
+    scores[2] = speedRule * (weight * (1.0f / 3.0f));
+    int numRiders = ai->aiRidersOnPath(path) - (path == getAIPath());
+    float emptyScore;
+    if (numRiders < 1) {
+        emptyScore = 100.0f;
+    } else if (numRiders == 1) {
+        emptyScore = 25.0f;
+    } else {
+        emptyScore = zero;
+    }
+    weight = 5.0f / totalWeight;
+    scores[3] = emptyScore * weight;
+    weight = difficulty / totalWeight;
+    scores[4] = weight;
+    weight = 5.0f / totalWeight;
+    if (mShouldTakeShortcuts && isShortcut) {
+        scores[5] = weight * 100.0f;
+    } else {
+        scores[5] = 0.0f;
+    }
+    weight = 2.0f / totalWeight;
+    if (mShouldBeRandom) {
+        scores[6] = static_cast<float>(AIrand() % 100) * weight;
+    } else {
+        scores[6] = 0.0f;
+    }
+    float total = 0.0f;
+    for (int i = 0; i < 7; i++) {
+        total += scores[i];
+    }
+    return total;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", calculateDifficultyScore__9cComputerbN21);
 #ifdef SKIP_ASM
@@ -1278,6 +1569,49 @@ void cRider::flagEventAddPoints(int points)
 #endif
 
 INCLUDE_ASM("ai/computer", flagEventLand__6cRiderb14eRailslideMode10ePressModeRC14tIntersectInfof);
+#ifdef SKIP_ASM
+// Scores the landing and logs it to the replay; landed uber tricks fill the uber meter. Sprays snow, has a human
+// rider react to a combo, an uber trick or a trick worth celebrating, then boosts, rumbles and plays the sound.
+void cRider::flagEventLand(bool isPipe, eRailslideMode railMode, ePressMode pressMode, const tIntersectInfo& info,
+                           float speed)
+{
+    int prevUberTricks = RiderMetrix->getTotals().NumUberTricks;
+    int prevComboLinks = RiderMetrix->getTotals().NumComboChainLinks;
+    int prevPoints = RiderMetrix->getTotals().TotalPoints;
+    float boost = RiderMetrix->evLand(IsRidingFakie != IsGoofyStance, isPipe, railMode, pressMode);
+    int uberTricks = RiderMetrix->getTotals().NumUberTricks;
+    int comboLinks = RiderMetrix->getTotals().NumComboChainLinks;
+    int points = RiderMetrix->getTotals().TotalPoints;
+    SSXApp->getGame()->getReplay()->eventLand(AIIndex, RiderMetrix->getTotals());
+    if (prevUberTricks < uberTricks && UberState < 10) {
+        int gained = uberTricks - prevUberTricks;
+        int room = 10 - UberState;
+        UberState = static_cast<eUberState>(UberState + (gained < room ? gained : room));
+        if (UberState == 10) {
+            UberStateSec = 60.0f;
+        }
+    }
+    RiderHandler->func_00111AA0(info.Ipos, info.Inorm, info.Stype, speed);
+    if (isHuman()) {
+        if (prevComboLinks < comboLinks) {
+            flagEventReaction(kREACT_EarnComboPos, 0.0f);
+        } else if (prevUberTricks < uberTricks) {
+            flagEventReaction(kREACT_UberPos, 0.0f);
+        } else {
+            cBEStatInterface* stats = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+            if (stats->shouldCelebrateTrick(AIIndex, points - prevPoints)) {
+                flagEventReaction(kREACT_Pos, 0.0f);
+            }
+        }
+    }
+    flagEventBoostPowerUp(boost, 1);
+    if (boost > 0.0f) {
+        TrickBoostSec = 0.0f;
+    }
+    vibrationBump(speed * 0.5f);
+    gSSXAudio->Land(this, boost);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventWipeout__6cRider9tAIAnimIDb12eSurfaceTypeRC12tCollideInfo);
 
@@ -1384,6 +1718,43 @@ void cAI::RefreshGroupAI()
 #endif
 
 INCLUDE_ASM("ai/computer", UpdateGroupAI__3cAI);
+#ifdef SKIP_ASM
+// Every sixth tick: updates the race placings, then gives each pair of riders their distance and bearing to each
+// other and whether one is aggressive towards the other, and updates who is angry with whom.
+void cAI::UpdateGroupAI()
+{
+    if (AITick % 6 != 0) {
+        return;
+    }
+    UpdateRankingPlacement();
+    int numRiders = getNumRiders() - NumberOfActorsAllocated;
+    if (numRiders < 2) {
+        return;
+    }
+    for (int i = 0; i < numRiders; i++) {
+        Riders[i]->LoCheckOffset = -50000.0f;
+        Riders[i]->HiCheckOffset = 50000.0f;
+        for (int j = i + 1; j < numRiders; j++) {
+            if (!Riders[i]->Opponents[j].IsValid) {
+                continue;
+            }
+            t4Vector delta = Riders[i]->getPosition() - Riders[j]->getPosition();
+            float dist = EA::Math::fSqrt(delta.x * delta.x + delta.y * delta.y);
+            float heading = EA::Math::fATan2(delta.y, delta.x);
+            Riders[i]->Opponents[j].XYDist = dist;
+            Riders[j]->Opponents[i].XYDist = dist;
+            Riders[i]->Opponents[j].Theta = minradian(heading + EA::Math::kPi);
+            Riders[j]->Opponents[i].Theta = heading;
+            if (cBEAggressionInterface::getThis()->getAggression(i, j) >= 2) {
+                Riders[i]->Opponents[j].ShouldTaunt = true;
+            } else {
+                Riders[i]->Opponents[j].ShouldTaunt = false;
+            }
+        }
+    }
+    UpdateAggression();
+}
+#endif
 
 INCLUDE_ASM("ai/computer", UpdateAggression__3cAI);
 #ifdef SKIP_ASM

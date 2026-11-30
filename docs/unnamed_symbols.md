@@ -437,3 +437,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
 - `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
 - `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
+- `cRiderHandler::func_00111AA0(const t4Vector&, const t4Vector&, int, float)` passes a landing (position, normal, surface, speed) on to the rider handler's cDynamicSprayFX base (+0xB40, func_002E23E0 with a final 0); called by cRider::flagEventLand. Not in the PSP build.

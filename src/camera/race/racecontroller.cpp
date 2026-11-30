@@ -62,12 +62,6 @@ cRider* cChaseCameraController::getRider()
 
 INCLUDE_ASM("camera/race/racecontroller", processInput__22cChaseCameraController);
 #ifdef SKIP_ASM
-// World units per second to kilometres per hour.
-static inline float cps2kph(float cps)
-{
-    return cps * 0.036f;
-}
-
 // Follows the player's preferred camera. A handplant switches to the slow camera until the rider is fast again.
 void cChaseCameraController::processInput()
 {
