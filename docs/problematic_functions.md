@@ -751,3 +751,9 @@ Left over from the ps2graphicsman groups (#3149-#3179); none has C++ yet. What e
   `func_003865D8` / 956 `func_003865E8` (push an object onto a list, next at +8 and vptr at +4; delete every object on a
   list through its virtual destructor; like the PSP cGarbageMan Trash/Purge, but the PS2 versions take the list
   explicitly, so the names aren't certain).
+## sound/speechsys: `func_002B1348__17tUnknownSpeechSysP16cMonitorInstance` (98.32%)
+
+Same instructions; retail keeps `this` in s0 and the channel in s1, ours the other way round (and the same sibling,
+`func_002B1268`, matches). Tried: a local for mStreamSys, declaring then assigning the channel, a void* copy of
+instance->mPtr, a float delay, a switch and an early-return form (all the same or worse).
+

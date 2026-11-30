@@ -29,6 +29,9 @@ cSpeechBank* func_002AF960(const char* name, int unknown, void* data);
 // code uses is declared.
 class cSpeechInstance {
 public:
+    cSpeechInstance(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4);
+    ~cSpeechInstance();
+    int func_002B04D8(int unknown); // not decompiled yet
     void func_002AFC88(int index);
     void func_002AFD10(int value);
     void func_002B0088(int index, int unknown1, int unknown2);
@@ -41,18 +44,30 @@ public:
 
     /* 0x000 */ int mIndex;
     /* 0x004 */ int mStream;
-    /* 0x008 */ char Unknown008[0xE8];
+    /* 0x008 */ int Unknown008;
+    /* 0x00C */ char Unknown00C[0xC0];
+    /* 0x0CC */ struct {
+        void* mData;
+        int mLoaded;
+    } mSlots[4];
+    /* 0x0EC */ int mNumSlots;
     /* 0x0F0 */ int mNumBanks;
     /* 0x0F4 */ cSpeechBank* mBanks[500];
     /* 0x8C4 */ int Unknown8C4;
     /* 0x8C8 */ int Unknown8C8;
     /* 0x8CC */ int Unknown8CC;
     /* 0x8D0 */ int Unknown8D0;
-    /* 0x8D4 */ char Unknown8D4[0x20];
-    /* 0x8F4 */ int Unknown8F4;
+    /* 0x8D4 */ void* mSlotData[4][2]; // freed with MEM_free
+    /* 0x8F4 */ float Unknown8F4;
     /* 0x8F8 */ char Unknown8F8[0x8];
     /* 0x900 */ int Unknown900;
 };
+
+// The speech library's request callback (_Unknown/func_002AF8A8; calls func_002B0F48).
+int func_002AF8A8(int range);
+
+// Set while func_002B1128 silences a channel (small data).
+extern int D_004A37BC;
 
 // The number of banks loaded by all channels (small data).
 extern int D_004A37B8;
@@ -69,9 +84,21 @@ struct tUnknownSpeechEntry {
     /* 0x1C */ int Unknown1C;
 };
 
+// Looks at a bank name's suffix: 1 "_eng", 2 "_frn", 3 "_grm", 4 "_spn", else 0.
+int func_002B03B8(const char* name);
+
 // The speech system, at cSSXAudio + 0x5560 (no source name). Only what decompiled code uses is declared.
 class tUnknownSpeechSys {
 public:
+    void func_002B0CE0(); // starts the speech library
+    void func_002B0DA0(); // deletes the channels and shuts the speech library down
+    void func_002B0E60(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4);
+    int func_002B0F48(int unknown); // the first channel that accepts it, or -1
+    void func_002B1058(int index, int unknown1, void (*callback)(int), int unknown2, float unknown3);
+    void func_002B1128(int index);
+    // Monitor callbacks.
+    int func_002B1268(cMonitorInstance* instance);
+    int func_002B1348(cMonitorInstance* instance);
     int func_002B0E28(int index);
     void func_002B0F10(int index, int unknown);
     void func_002B0FE8(int index, int value);
@@ -90,11 +117,18 @@ public:
 
     /* 0x000 */ cStreamSys* mStreamSys;
     /* 0x004 */ cSpeechInstance** mChannels;
-    /* 0x008 */ char Unknown008[0x4];
-    /* 0x00C */ int Unknown00C;
-    /* 0x010 */ int Unknown010;
+    /* 0x008 */ void* mBankMem;
+    /* 0x00C */ void (*mCallback)(int);
+    /* 0x010 */ int mCallbackIndex;
     /* 0x014 */ char Unknown014[0x4];
     /* 0x018 */ tUnknownSpeechEntry mEntries[10];
+    /* 0x158 */ char Unknown158[0x64];
+    // vtable pointer at 0x1BC. Slot order from the retail vtable 0x483870; the July 17 build calls this
+    // class cSpeechSys.
+    virtual void unknownSlot1() = 0;
+    virtual int func_002BACF0();
+    virtual float* func_002BACF8(int channel, int unknown1, int unknown2);
+    virtual void unknownSlot4() = 0;
 };
 
 // The speech system (cSSXAudio + 0x5560): the global the speech code reaches it through ($gp + 0x6C4; unnamed).

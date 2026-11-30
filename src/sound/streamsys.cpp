@@ -326,7 +326,7 @@ INCLUDE_ASM("sound/streamsys", func_002AA7F0);
 
 INCLUDE_ASM("sound/streamsys", func_002AA870);
 
-INCLUDE_ASM("sound/streamsys", func_002AA910);
+INCLUDE_ASM("sound/streamsys", func_002AA910__10cStreamSysiiii);
 
 INCLUDE_ASM("sound/streamsys", func_002AAB98__10cStreamSysiPCc);
 #ifdef SKIP_ASM
