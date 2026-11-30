@@ -99,6 +99,21 @@ struct tActiveAvalancheNode {
 class cPathArrow {
 public:
     static int m_Enable;
+    static float m_ScaleForwardWidth;
+    static float m_ScaleMiddleWidth;
+    static float m_ScaleRearWidth;
+    static float m_ScaleFowardLength;
+    static float m_ScaleRearLength;
+    static float m_ScaleHeight;
+    static int m_R;
+    static int m_G;
+    static int m_B;
+    static int m_A;
+    static float m_MoveSpeed;
+    static float m_DrawSpeed;
+    static float m_Distance;
+    static int m_PathId;
+    static int m_MaxTick;
 };
 
 // A playing avalanche (PSP layout). Only the members used by decompiled code are declared.

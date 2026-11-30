@@ -8,6 +8,34 @@ class cLightGlow {
 public:
     static int& Enable() { return m_Enable; }
     static int m_Enable;
+    static int m_OverrideWP;
+    static int m_PS2CaptureSize;
+    static float m_PS2MinIntensity;
+    static float m_PS2ModIntensity;
+    static float m_PS2CopyIntensity;
+    static float m_PS2FrameSrcScale;
+    static float m_PS2FrameDstScale;
+    static float m_PS2IntensityTex0;
+    static float m_PS2IntensityTex1;
+    static float m_PS2IntensityTex2;
+    static float m_PS2IntensityTex3;
+    static float m_PS2JitterTex;
+    static int m_PS2ShowTextures;
+    static float m_Size;
+    static float m_Cutoff;
+    static float m_ColourPower;
+    static float m_ColourScale;
+    static float m_ColourAmbient;
+    static float m_SizePower;
+    static float m_SizeScale;
+    static float m_SizeAmbient;
+    static float m_FadeRate;
+    static int m_ClearAlpha;
+    static float m_IntensityR;
+    static float m_IntensityG;
+    static float m_IntensityB;
+    static float m_IntensityA;
+    static float m_IntensityScale;
 };
 
 #endif /* VISUALFX_LIGHTGLOW_H */

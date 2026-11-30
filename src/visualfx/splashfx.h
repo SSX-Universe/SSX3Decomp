@@ -58,6 +58,37 @@ public:
     static float m_CrystalMaxRotationChange;
     static tARGB m_CrystalTintMin;
     static tARGB m_CrystalTintMax;
+    static float m_PercentageIceCrystalSpawnChance;
+    static int m_MaxSpawnPerCrystal;
+    static float m_FarthestImpactDistance;
+    static float m_LowestImpactItensity;
+    static float m_MinimumSnowfallForImpacts;
+    static float m_ImpactMultiplier;
+    static float m_LowestSnowfallAmount;
+    static float m_SnowfallMultiplier;
+    static float m_MinVelocityForPushoff;
+    static float m_DropMinVelocityJiggleX;
+    static float m_DropMaxVelocityJiggleX;
+    static float m_DropMinVelocityJiggleY;
+    static float m_DropMaxVelocityJiggleY;
+    static float m_DropMinSizeGrowth;
+    static float m_DropMaxSizeGrowth;
+    static float m_DropMinPushOffSpeed;
+    static float m_DropMaxPushOffSpeed;
+    static float m_DropMaxVelocity;
+    static float m_DropMinVelocityUsage;
+    static float m_DropMaxVelocityUsage;
+    static float m_CrystalMinVelocityJiggleX;
+    static float m_CrystalMaxVelocityJiggleX;
+    static float m_CrystalMinVelocityJiggleY;
+    static float m_CrystalMaxVelocityJiggleY;
+    static float m_CrystalMinJiggleTime;
+    static float m_CrystalMaxJiggleTime;
+    static float m_CrystalMinSizeGrowth;
+    static float m_CrystalMaxSizeGrowth;
+    static float m_CrystalMinPushOffSpeed;
+    static float m_CrystalMaxPushOffSpeed;
+    static float m_CrystalMaxVelocity;
 };
 
 // The effects' own random stream: its state is the bits of the last float it made, in [1, 2).
