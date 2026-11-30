@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,949 | 46.00% |
-| Partial | 139 | 0.92% |
-| Not started | 8,019 | 53.08% |
+| Matching | 6,960 | 46.07% |
+| Partial | 142 | 0.94% |
+| Not started | 8,005 | 52.99% |
 | **Total** | **15,107** | |
 
-Code matched: 897,760 of 3,330,556 bytes (26.96%).
+Code matched: 901,280 of 3,330,556 bytes (27.06%).
 
 ## Per-file summary
 
@@ -78,7 +78,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscreen` | 35 | 0 | 3 | 38 |
 | `ai/rideranim` | 33 | 1 | 3 | 37 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
-| `main/game` | 32 | 1 | 4 | 37 |
+| `main/game` | 33 | 1 | 3 | 37 |
+| `sound/ssxmusic` | 31 | 3 | 6 | 40 |
 | `render/particle` | 32 | 1 | 13 | 46 |
 | `sound/icepick/worldtriggermanager` | 33 | 0 | 7 | 40 |
 | `visualfx/avalanche` | 33 | 0 | 7 | 40 |
@@ -106,11 +107,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/tree` | 20 | 3 | 0 | 23 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
-| `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `main/gamestate` | 21 | 0 | 0 | 21 |
 | `object/flexrailnode` | 19 | 2 | 5 | 26 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
-| `sound/ssxmusic` | 20 | 0 | 20 | 40 |
+| `camera/trigger/cameratriggerman` | 20 | 0 | 10 | 30 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `fe/festateruleselect` | 17 | 2 | 15 | 34 |
 | `object/crowdman3d` | 16 | 3 | 2 | 21 |
@@ -25950,7 +25950,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-21 matching, 0 partial, 9 not started (30 total)
+20 matching, 0 partial, 10 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25960,7 +25960,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraTriggerMan::initOnRestart` | Matching | 100.00% | 72 |
 | `cCameraTriggerMan::cleanupOnExit` | Matching | 100.00% | 88 |
 | `func_0016CA08()` | Matching | 100.00% | 8 |
-| `func_0016CA10()` | Matching | 100.00% | 8 |
 | `cCameraTriggerMan::loadTriggers(char const *)` | Matching | 100.00% | 104 |
 | `cCameraTriggerMan::streamIn(char *)` | Matching | 100.00% | 120 |
 | `gCamTriggerMan_resolve(tResourceID, char *)` | Matching | 100.00% | 40 |
@@ -27830,7 +27829,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/game`
 
-32 matching, 1 partial, 4 not started (37 total)
+33 matching, 1 partial, 3 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27853,6 +27852,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::gainFocus` | Matching | 99.72% | 160 |
 | `cGame::func_00230558` | Matching | 99.54% | 112 |
 | `cGame::exit(bool)` | Matching | 99.52% | 208 |
+| `cGame::loadTrack` | Matching | 99.51% | 1000 |
 | `cGame::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.45% | 880 |
 | `cGame::updateState` | Matching | 99.37% | 784 |
 | `cGame::writeToReplayFrame(cReplayFramePtr *)` | Matching | 98.98% | 392 |
@@ -30894,7 +30894,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxmusic`
 
-20 matching, 0 partial, 20 not started (40 total)
+31 matching, 3 partial, 6 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30907,16 +30907,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_0028F678(bool)` | Matching | 100.00% | 136 |
 | `cSSXAudio::func_0028F730` | Matching | 100.00% | 56 |
 | `cSSXAudio::func_0028F140(int)` | Matching | 99.79% | 192 |
+| `cSSXAudio::func_0028CD48` | Matching | 99.77% | 176 |
+| `cSSXAudio::func_0028F478` | Matching | 99.74% | 168 |
+| `cSSXAudio::func_0028F200` | Matching | 99.69% | 192 |
+| `cSSXAudio::func_0028DF18(int)` | Matching | 99.52% | 336 |
+| `cSSXAudio::func_0028FAE0` | Matching | 99.42% | 344 |
+| `cSSXAudio::func_0028CDF8` | Matching | 98.84% | 416 |
+| `cSSXAudio::func_0028D630(int, cRider *)` | Matching | 98.53% | 272 |
+| `cSSXAudio::func_0028F000` | Matching | 98.48% | 264 |
 | `cSSXAudio::func_0028D7D8(cRider *)` | Matching | 97.92% | 192 |
+| `cSSXAudio::func_0028D8A0` | Matching | 97.92% | 192 |
 | `cSSXAudio::func_0028F5B8` | Matching | 97.92% | 192 |
 | `cSSXAudio::func_0028F3C8(int)` | Matching | 97.68% | 176 |
 | `cSSXAudio::func_0028F328(int)` | Matching | 97.45% | 160 |
 | `cSSXAudio::func_0028F2C0` | Matching | 96.15% | 104 |
+| `cSSXAudio::func_0028EF90` | Matching | 95.89% | 112 |
 | `cSSXAudio::func_0028F558(int)` | Matching | 95.83% | 96 |
 | `cSSXAudio::func_0028FA98(float)` | Matching | 94.44% | 72 |
+| `cSSXAudio::func_0028D488` | Partial | 93.79% | 280 |
+| `cSSXAudio::func_0028E510(cMonitorInstance *)` | Matching | 92.86% | 56 |
 | `cSSXAudio::func_0028F520` | Matching | 92.86% | 56 |
+| `cSSXAudio::func_0028E088(cMonitorInstance *)` | Partial | 92.67% | 120 |
 | `cSSXAudio::func_0028F700` | Matching | 91.58% | 48 |
 | `cSSXAudio::func_0028DEF0(int)` | Matching | 83.33% | 24 |
+| `cSSXAudio::func_0028F108(cRider *)` | Partial | 76.79% | 56 |
 | `cSSXAudio::func_0028DF08` | Matching | 75.00% | 16 |
 
 ### `sound/streamsys`
