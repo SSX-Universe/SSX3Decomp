@@ -320,6 +320,14 @@ order. Tried: every order of the three statements, a local for the old node arra
 `delete[]` through `char*`, and writing the terminator after the count update.
 
 ## tParticleEmitter::stepContinous (render/particle, 81.11%)
+## cQuadTree::func_002C18E8 (worldpainter/quadtree, 86.54%)
+
+`func_002C18E8__9cQuadTreeUsUsUsUs` puts four nodes back on the free list (same behaviour). Only the operand order
+of the node-address `addu`s (retail base first) and where the fourth argument is masked differ. Tried: a local
+node pointer, `nodes + i`, `i + nodes`, `i[nodes]`, an int index, char and integer base arithmetic, a const
+pointer, the `m_flags` member, an accessor inline and indexing `m_nodes` directly.
+
+## tParticleEmitter::stepContinous (render/particle, 75.56%)
 
 `stepContinous__16tParticleEmitterf`, same behaviour. Retail tests `NumParticles * TimeStep < EndTime` before
 the loop and again at its end, with `EndTime - TimeStep` computed on both edges. Ours jumps from the top to the

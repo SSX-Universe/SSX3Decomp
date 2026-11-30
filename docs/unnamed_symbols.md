@@ -482,3 +482,14 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 ## fe/ovstatenewrecord (pre-event overlays, 2026-11-30)
 
 - `cUnknownOVState472850`, `cUnknownOVState472778`, `cUnknownOVState4726A0`, `cUnknownOVState4725C8`: overlay classes (all derive from cOVTemplate_Simple) named after their retail vtables; they load the screens 40race_pre, 41freestyle_pre, 50multifs_pre and 68rival_pre. Neither the PSP build nor July 17 names them; the method names come from the cUIState vtable slots.
+
+## worldpainter/quadtree (2026-11-30)
+
+No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP has only the readers).
+
+- `tQuadTreeNode::func_002C16A8(key, data)` makes a node a leaf; `func_002C16B8(c0..c3)` makes it a branch;
+  `func_002C1718()` clears the leaf.
+- `cQuadTree::func_002C18E8(n0..n3)` frees four nodes; `func_002C1950(x, y, size, key, data)` sets the leaf of
+  a square; `func_002C1A00` is its recursive part (splits and merges leaves).
+- The `__9cQuadTreeUiPvfff` constructor builds a one-leaf tree; the argument order of the floats and of the leaf
+  values is not confirmed.
