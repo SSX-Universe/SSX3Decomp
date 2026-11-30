@@ -11,7 +11,7 @@ class cGameModeMan;
 class cMCOverlayManager;
 class cFEAsyncManager;
 class cFELocale;
-class cAptFE;
+class cRealFE;
 class cDebugFE;
 class cInputPad;
 class cUIFontInterface;
@@ -62,7 +62,7 @@ public:
     /* 0x70 */ int Unknown70;
     /* 0x74 */ int Unknown74; // set by -autolobby (AutoLobby in the PSP build)
     /* 0x78 */ cBE* BE; // PSP 0x70
-    /* 0x7C */ cAptFE* m_pAptFE;  // PSP 0x80
+    /* 0x7C */ cRealFE* m_pAptFE;  // PSP 0x80
     /* 0x80 */ cDebugFE* DebugFE; // PSP 0x84
     /* 0x84 */ cGame* Game;
     /* 0x88 */ cUIFontInterface* FontInterface; // PSP name from its destructor call

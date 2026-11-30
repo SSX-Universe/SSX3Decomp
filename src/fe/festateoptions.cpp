@@ -14,7 +14,7 @@
 #include "ui/uisound.h"
 #include "fe/fecustom.h"
 #include "fe/fefullkeyboard.h"
-#include "apt/aptfe.h"
+#include "fe/fereal.h"
 #include "ai/rideranim.h"
 #include "ui/uimenu.h"
 

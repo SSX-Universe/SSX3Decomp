@@ -10,7 +10,7 @@
 #include "ui/uimenu.h"
 #include "ui/uiinput.h"
 #include "main/ssxapp.h"
-#include "apt/aptfe.h"
+#include "fe/fereal.h"
 #include "ai/rideranim.h"
 #include "be/beintplayer.h"
 #include "eamath.h"
@@ -26,7 +26,7 @@ void cFEStateCharSelect::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
     }
-    cAptFE* apt = SSXApp->m_pAptFE;
+    cRealFE* apt = SSXApp->m_pAptFE;
     t4Vector eye(0.0f, 200.0f, 0.0f, 1.0f);
     t4Vector target(0.0f, 0.0f, 0.0f, 1.0f);
     apt->mCamera.func_0015E050(eye, target);

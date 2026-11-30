@@ -3,7 +3,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "fe/festatecharequip.h"
-#include "apt/aptfe.h"
+#include "fe/fereal.h"
 #include "main/ssxapp.h"
 #include "ui/uitext.h"
 #include "ui/uiinput.h"
