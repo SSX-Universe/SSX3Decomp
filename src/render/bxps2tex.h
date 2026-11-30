@@ -44,11 +44,11 @@ struct tUnknownGsTex0 {
 // declared.
 struct tPS2TexInfo {
     /* 0x00 */ int Unknown00; // nonzero when the record owns mData and mClut
-    /* 0x04 */ char Unknown04[0x8];
-    /* 0x0C */ int Unknown0C; // 9 keeps the texture in the second memory manager
+    /* 0x04 */ char mName[0x8];
+    /* 0x0C */ int Unknown0C; // the texel format; 9 keeps the texture in the second memory manager
     /* 0x10 */ int mDataSize;
-    /* 0x14 */ char Unknown14[0x4];
-    /* 0x18 */ int mClutBits; // the clut is 4 << mClutBits bytes
+    /* 0x14 */ int Unknown14; // the bytes of GS memory all levels take
+    /* 0x18 */ int mClutBits; // bits per texel (4 and 8 have a clut of 4 << mClutBits bytes)
     /* 0x1C */ void* mData;
     /* 0x20 */ void* mClut;
     /* 0x24 */ int Unknown24; // the last mip level
@@ -56,7 +56,7 @@ struct tPS2TexInfo {
     /* 0x30 */ int mBlock[2];
     /* 0x38 */ tUnknownGsTex0 mTex0;
     /* 0x40 */ tUnknownGsTex1 mTex1;
-    /* 0x48 */ char Unknown48[0x10];
+    /* 0x48 */ unsigned long mMipTbp[2]; // MIPTBP1 and MIPTBP2 with only the TBW fields set
 };
 
 // One entry of the texture slot table. A free slot holds the link to the next free one.
@@ -134,9 +134,9 @@ public:
     void DeleteNonBindTexID(int id);
     void DeleteBindTexID(int id);
     void InitTexInfo();
-    int AddTexture(const char* name, const char* data, unsigned int width, unsigned int height, unsigned int depth,
-                   eGMTexelFormat texelFormat, eGMClutFormat clutFormat, const char* clut, eGMTexLockType lock,
-                   bool unknown, int index);
+    int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+                   unsigned int lastLevel, eGMTexelFormat texelFormat, eGMClutFormat clutFormat, const char* clut,
+                   eGMTexLockType lock, bool copy, int index);
     int AddLockedFrameTexture(int width, int height, eGMTexelFormat texelFormat);
     void SetNewTextureData(int id, const char* data, unsigned int width, unsigned int height, unsigned int depth,
                            eGMTexelFormat texelFormat, eGMClutFormat clutFormat, const char* clut, bool copy);
@@ -173,6 +173,9 @@ public:
     void func_00368170(int id, unsigned long*& chain, unsigned long*& packet);
     // Adds a DMA packet that uploads the texture's clut to its second block, then a call into chain.
     void func_003684F0(int id, unsigned long*& chain, unsigned long*& packet);
+    // Adds a DMA packet that binds the texture to context 1 or 2 (TEX0, TEX1 and the MIPTBP registers), unless it
+    // is already bound there.
+    void func_00368970(int id, int context, unsigned long*& packet);
     void func_00369098(int id);
     void func_00369130(int id, int mmin, int mmag, int l, int k); // sets the texture's TEX1 filtering
 

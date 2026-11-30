@@ -128,6 +128,16 @@ inline int INLINE_intlog2(int x)
     return r;
 }
 
+// The same for an unsigned argument, which retail zero-extends (cPS2TexMan::AddTexture).
+inline int INLINE_intlog2(unsigned int x)
+{
+    long r;
+    asm volatile("plzcw %0, %1\n\txori %0, %0, 0x1f\n\taddiu %0, %0, -1"
+                 : "=r"(r)
+                 : "r"(static_cast<unsigned long>(x)));
+    return r;
+}
+
 // t2vect::operator~ in the PSP build: the vector's length.
 inline float t2Vector::operator~() const { return EA::Math::fSqrt(x * x + y * y); }
 

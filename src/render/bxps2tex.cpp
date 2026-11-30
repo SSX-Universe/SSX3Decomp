@@ -8,6 +8,48 @@
 // A texture memory DMA packet (0x22 quadwords).
 extern char D_0044B200[];
 
+// The bytes a width x height texture level of the given depth takes in GS memory: at least one page, rounded up
+// to 256 bytes. No source name; retail has it inlined in every upload and bind packet builder.
+static inline int texLevelSize(int width, int height, int depth)
+{
+    int pageWidth;
+    int pageHeight;
+    switch (depth) {
+    case 4:
+        pageWidth = 0x80;
+        pageHeight = 0x80;
+        break;
+    case 8:
+        pageWidth = 0x80;
+        pageHeight = 0x40;
+        break;
+    case 15:
+    case 16:
+        pageWidth = 0x40;
+        pageHeight = 0x40;
+        break;
+    case 24:
+    case 32:
+    default:
+        pageWidth = 0x40;
+        pageHeight = 0x20;
+        break;
+    }
+    if (width >= pageWidth)
+        pageWidth = width;
+    if (height >= pageHeight)
+        pageHeight = height;
+    int size = pageWidth * pageHeight * depth / 8;
+    size += -size & 0xFF;
+    return size;
+}
+
+// The same for one mip level of a texture.
+static inline int texLevelSize(const tPS2TexInfo* info, int level)
+{
+    return texLevelSize((1 << info->mTex0.TW) >> level, (1 << info->mTex0.TH) >> level, info->mClutBits);
+}
+
 INCLUDE_ASM("render/bxps2tex", func_00365E40__17tUnknownTexMemManiiP11tPS2TexSlot);
 #ifdef SKIP_ASM
 void tUnknownTexMemMan::func_00365E40(int base, int size, tPS2TexSlot* slots)
@@ -638,6 +680,206 @@ INCLUDE_RODATA("render/bxps2tex", D_00492068);
 INCLUDE_RODATA("render/bxps2tex", D_00492078);
 
 INCLUDE_ASM("render/bxps2tex", AddTexture__10cPS2TexManPCcT1UiUiUi14eGMTexelFormat13eGMClutFormatT114eGMTexLockTypebi);
+#ifdef SKIP_ASM
+int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+                           unsigned int lastLevel, eGMTexelFormat texelFormat, eGMClutFormat clutFormat,
+                           const char* clut, eGMTexLockType lock, bool copy, int index)
+{
+    int id;
+    if (index < 0) {
+        id = NewNonBindTexID();
+    } else {
+        NewBindTexID(index);
+        id = index;
+    }
+    tPS2TexInfo* info = TexSlots[id].Info;
+    strncpy(info->mName, name, 8);
+    info->mBlock[1] = -1;
+    info->Unknown00 = copy;
+    info->Unknown0C = texelFormat;
+    info->Unknown28[0] = -1;
+    info->mBlock[0] = -1;
+    info->Unknown28[1] = -1;
+    info->Unknown24 = lastLevel;
+    int psm;
+    switch (texelFormat) {
+    case 8:
+        psm = 1; // PSMCT24
+        break;
+    case 2:
+        psm = 2; // PSMCT16
+        break;
+    case 9:
+    case 10:
+        psm = 0x13; // PSMT8
+        break;
+    case 11:
+    case 12:
+        psm = 0x14; // PSMT4
+        break;
+    case 0:
+    default:
+        psm = 0; // PSMCT32
+        break;
+    }
+    int depth;
+    switch (psm) {
+    case 0:
+    case 1:
+    case 0x30:
+    case 0x31:
+        depth = 32;
+        break;
+    case 2:
+    case 0xA:
+    case 0x32:
+    case 0x3A:
+        depth = 16;
+        break;
+    case 0x13:
+    case 0x1B:
+        depth = 8;
+        break;
+    case 0x14:
+    case 0x24:
+    case 0x2C:
+        depth = 4;
+        break;
+    default:
+        depth = 0;
+        break;
+    }
+    info->mClutBits = depth;
+    if (depth <= 0)
+        return -1;
+
+    if (data) {
+        int dataSize = 0;
+        int memSize = 0;
+        for (int level = 0; level <= static_cast<int>(lastLevel); level++) {
+            int levelWidth = width >> level;
+            int levelHeight = height >> level;
+            int size = levelWidth * levelHeight * depth / 8;
+            dataSize += size < 0x100 ? 0x100 : size;
+            memSize += texLevelSize(levelWidth, levelHeight, depth);
+        }
+        info->Unknown14 = memSize;
+        info->mDataSize = dataSize;
+        if (info->Unknown00) {
+            info->mData = new (name, Unknown1F58 | 0x5000000, 0) char[dataSize];
+            MEM_copy(info->mData, data, dataSize);
+        } else {
+            info->mData = const_cast<char*>(data);
+        }
+    } else {
+        info->mData = 0;
+        info->mDataSize = 0;
+        info->Unknown14 = texLevelSize(width, height, depth);
+    }
+
+    if (clut) {
+        int entrySize;
+        switch (clutFormat) {
+        case 0:
+        default:
+            entrySize = 0;
+            break;
+        case 1:
+            entrySize = 4;
+            break;
+        case 2:
+            entrySize = 2;
+            break;
+        }
+        if (entrySize) {
+            int entries = info->Unknown0C == 11 || info->Unknown0C == 12 ? 0x10 : 0x100;
+            if (info->Unknown00) {
+                info->mClut = new (name, Unknown1F58 | 0x5000000, 0) char[0x400];
+                MEM_copy(info->mClut, clut, entries * entrySize);
+            } else {
+                info->mClut = const_cast<char*>(clut);
+            }
+        } else {
+            info->mClut = 0;
+        }
+    } else {
+        info->mClut = 0;
+    }
+
+    // TEX1: mipmapped textures filter trilinearly with a fixed LOD bias.
+    int lcm = 0;
+    int l = 0;
+    int k = -0xB9;
+    int mmin = 5;
+    if (lastLevel == 0) {
+        lcm = 1;
+        l = lastLevel;
+        k = 0;
+        mmin = 1;
+    }
+    // TEX0: TBW, PSM, TW, TH, TCC, CPSM, and CLD for the clut formats
+    int tw = INLINE_intlog2(width - 1);
+    int th = INLINE_intlog2(height - 1);
+    int cpsm;
+    switch (clutFormat) {
+    case 0:
+    default:
+        cpsm = 0;
+        break;
+    case 1:
+        cpsm = 0; // PSMCT32
+        break;
+    case 2:
+        cpsm = 2; // PSMCT16
+        break;
+    }
+    unsigned long tex0 = (static_cast<unsigned long>((width + 63) >> 6) << 14) | (static_cast<long>(psm) << 20) |
+                         (static_cast<long>(tw + 1) << 26) | (static_cast<long>(th + 1) << 30) | 0x400000000 |
+                         (static_cast<long>(cpsm) << 51);
+    if (depth < 9)
+        tex0 |= 0x2000000000000000;
+    *reinterpret_cast<unsigned long*>(&info->mTex0) = tex0;
+    *reinterpret_cast<unsigned long*>(&info->mTex1) = lcm | (static_cast<long>(lastLevel) << 2) | 0x20 | (mmin << 6) |
+                                                      (static_cast<long>(l) << 19) | (static_cast<long>(k) << 32);
+    if (lastLevel != 0) {
+        // MIPTBP1 and MIPTBP2: the buffer widths of levels 1-6
+        info->mMipTbp[0] = (static_cast<unsigned long>((width + 127) >> 7) << 14) |
+                           (static_cast<unsigned long>((width + 255) >> 8) << 34) |
+                           (static_cast<unsigned long>((width + 511) >> 9) << 54);
+        info->mMipTbp[1] = (static_cast<unsigned long>((width + 1023) >> 10) << 14) |
+                           (static_cast<unsigned long>((width + 2047) >> 11) << 34) |
+                           (static_cast<unsigned long>((width + 4095) >> 12) << 54);
+    }
+
+    if (lock == GM_TEXTYPE_LOCKED) {
+        int block = mTexMem.func_00366CE0(info->Unknown14, id, -1, -1, true);
+        tUnknownTexBlock* entry = &mTexMem.mBlocks[block];
+        entry->mFlags |= 2;
+        info->Unknown28[0] = entry->mFlags >> 8;
+        info->mBlock[0] = block;
+    } else if (lock == GM_TEXTYPE_WINDOW) {
+        int block = mTexMem.func_00366CE0(info->Unknown14 + 0x2000, id, -1, -1, true);
+        tUnknownTexBlock* entry = &mTexMem.mBlocks[block];
+        entry->mFlags |= 0x22;
+        int tbp = entry->mFlags >> 8;
+        info->mBlock[0] = block;
+        tbp += -tbp & 0x1F;
+        info->Unknown28[0] = tbp;
+    }
+
+    if (info->Unknown00) {
+        if (info->Unknown0C == 9) {
+            if (mTexMem2.mSize < info->Unknown14 && lock == GM_TEXTYPE_DYNAMIC)
+                func_00366E90(info);
+            else
+                info->mTex0.PSM = 0x1B; // PSMT8H
+        }
+    } else if (info->Unknown0C == 9) {
+        info->mTex0.PSM = 0x1B; // PSMT8H
+    }
+    return id;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_00367B60__10cPS2TexMani);
 #ifdef SKIP_ASM
@@ -824,35 +1066,7 @@ void cPS2TexMan::func_00368170(int id, unsigned long*& chain, unsigned long*& pa
         int dmaSize = 0x100;
         if (size > 0xFF)
             dmaSize = size;
-        int pageWidth;
-        int pageHeight;
-        switch (depth) {
-        case 4:
-            pageWidth = 0x80;
-            pageHeight = 0x80;
-            break;
-        case 8:
-            pageWidth = 0x80;
-            pageHeight = 0x40;
-            break;
-        case 15:
-        case 16:
-            pageWidth = 0x40;
-            pageHeight = 0x40;
-            break;
-        case 24:
-        case 32:
-        default:
-            pageWidth = 0x40;
-            pageHeight = 0x20;
-            break;
-        }
-        if (levelWidth >= pageWidth)
-            pageWidth = levelWidth;
-        if (levelHeight >= pageHeight)
-            pageHeight = levelHeight;
-        int pageSize = pageWidth * pageHeight * depth / 8;
-        pageSize += -pageSize & 0xFF;
+        int pageSize = texLevelSize(info, level);
         int qwc = dmaSize >> 4;
         *reinterpret_cast<u_long128*>(p) = 0x10000006; // DMA cnt, 6 quadwords; VIF NOP
         p[2] = 0x1000000000000004;                    // GIF tag: 4 A+D registers
@@ -941,7 +1155,88 @@ void cPS2TexMan::func_003684F0(int id, unsigned long*& chain, unsigned long*& pa
 
 INCLUDE_ASM("render/bxps2tex", func_00368660);
 
-INCLUDE_ASM("render/bxps2tex", func_00368970);
+INCLUDE_ASM("render/bxps2tex", func_00368970__10cPS2TexManiiRPUl);
+#ifdef SKIP_ASM
+void cPS2TexMan::func_00368970(int id, int context, unsigned long*& packet)
+{
+    unsigned long* p = packet;
+    int bound = Unknown1F4C[context];
+    if (bound != id) {
+        Unknown1F4C[context] = id;
+        tPS2TexInfo* info = TexSlots[id].Info;
+        int tex0Reg;
+        int tex1Reg;
+        int mipTbp1Reg;
+        int mipTbp2Reg;
+        if (context == 0) {
+            tex0Reg = 0x6;
+            tex1Reg = 0x14;
+            mipTbp1Reg = 0x34;
+            mipTbp2Reg = 0x36;
+        } else {
+            tex0Reg = 0x7;
+            tex1Reg = 0x15;
+            mipTbp1Reg = 0x35;
+            mipTbp2Reg = 0x37;
+        }
+        int shift = info->Unknown0C == 9 ? 6 : 8;
+        // TEX1 and TEX0, plus MIPTBP1 for levels 1-3 and MIPTBP2 for levels 4-6.
+        int count = 4;
+        if (info->Unknown24 < 4)
+            count = info->Unknown24 >= 1 ? 3 : 2;
+        p[0] = 0x10000000 | (count + 2); // DMA cnt
+        p[1] = 0;                        // VIF NOP
+        p[2] = 0;                        // VIF NOP
+        p[3] = static_cast<unsigned long>(0x50000000 | (count + 1)) << 32; // VIF DIRECT
+        p[4] = count | 0x8000 | 0x1000000000000000;                        // GIF tag: A+D, end of packet
+        p[5] = 0xE;
+        p += 6;
+        if (info->Unknown24 > 0) {
+            int tbp1 = info->Unknown28[0] +
+                       (texLevelSize(info, 0) >> shift);
+            int tbp2 = tbp1 + (texLevelSize(info, 1) >> shift);
+            int tbp3 = tbp2 + (texLevelSize(info, 2) >> shift);
+            p[1] = mipTbp1Reg;
+            p[0] = info->mMipTbp[0] | (tbp1 | (static_cast<long>(tbp2) << 20)) | (static_cast<long>(tbp3) << 40);
+            p += 2;
+            if (info->Unknown24 >= 4) {
+                int tbp4 = tbp3 + (texLevelSize(info, 3) >> shift);
+                int tbp5 = tbp4 + (texLevelSize(info, 4) >> shift);
+                int tbp6 = tbp5 + (texLevelSize(info, 5) >> shift);
+                p[1] = mipTbp2Reg;
+                p[0] = info->mMipTbp[1] | (tbp4 | (static_cast<long>(tbp5) << 20)) | (static_cast<long>(tbp6) << 40);
+                p += 2;
+            }
+        }
+        p[0] = *reinterpret_cast<unsigned long*>(&info->mTex1);
+        p[1] = tex1Reg;
+        int cbp = 0;
+        if (info->Unknown28[1] >= 0) {
+            Unknown1F54 = id;
+            cbp = info->Unknown28[1];
+        }
+        p[3] = tex0Reg;
+        p[2] = *reinterpret_cast<unsigned long*>(&info->mTex0) | (info->Unknown28[0] | (static_cast<long>(cbp) << 37));
+        p += 4;
+    } else if (Unknown1F54 != bound) {
+        // Already bound: only reload the clut through TEX2.
+        tPS2TexInfo* info = TexSlots[bound].Info;
+        if (info->Unknown28[1] >= 0) {
+            Unknown1F54 = bound;
+            p[0] = 0x10000003;         // DMA cnt, 3 quadwords
+            p[1] = 0;                  // VIF NOP
+            p[2] = 0;                  // VIF NOP
+            p[3] = 0x5000000200000000; // VIF DIRECT, 2 quadwords
+            p[4] = 0x1000000000008001; // GIF tag: 1 A+D register, end of packet
+            p[5] = 0xE;
+            p[7] = context ? 0x17 : 0x16; // TEX2_1 or TEX2_2
+            p[6] = *reinterpret_cast<unsigned long*>(&info->mTex0) | (static_cast<long>(info->Unknown28[1]) << 37);
+            p += 8;
+        }
+    }
+    packet = p;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_00369098__10cPS2TexMani);
 #ifdef SKIP_ASM

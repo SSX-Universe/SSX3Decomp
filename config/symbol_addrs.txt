@@ -8541,6 +8541,7 @@ func_00367F18__10cPS2TexManiRC5tARGBRPUl = 0x00367F18; //type:func
 func_00368138__10cPS2TexManRPUl = 0x00368138; //type:func
 func_00368170__10cPS2TexManiRPUlT2 = 0x00368170; //type:func
 func_003684F0__10cPS2TexManiRPUlT2 = 0x003684F0; //type:func
+func_00368970__10cPS2TexManiiRPUl = 0x00368970; //type:func
 func_00369098__10cPS2TexMani = 0x00369098; //type:func
 func_00369130__10cPS2TexManiiiii = 0x00369130; //type:func
 _$_12cGraphicsMan = 0x003695D8; //type:func

@@ -139,7 +139,8 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   added for cRailslideMotion::setCrookedAngle. Its "memory" clobber is needed for retail's registers there.
 - eamath.h: `INLINE_intlog2` (PSP name; on the PS2 `plzcw`, `xori 0x1f`, `addiu -1` in one volatile asm with a
   64-bit input, which gives retail's sign-extension copy and keeps the -1 apart from the caller's `- 6`), added for the
-  render/bxps2tex texture memory size classes.
+  render/bxps2tex texture memory size classes. An `unsigned int` overload zero-extends its argument instead
+  (cPS2TexMan::AddTexture's TW/TH from width - 1 and height - 1).
 - vector.h: `tquat::xform` (PSP name; rotates a vector by a quaternion, VU0 vopmula/vmaddaw), added for
   cLookAtChaseAlgorithm::updateRotation.
 - vector.h: `operator!(const t4Vector&)` (PSP t4vect::operator!; VU0 vrsqrt/vmulq normalise), added for
@@ -344,7 +345,9 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | world/ps2chunkresolve | `func_003AC508__16cPspChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag` | 99.15% | equivalent | In the branch for a chain that ends after one pair, the block address is built in the other register (retail a0, ours v1), which also swaps the registers of the packed tag stores. Tried: int, unsigned and pointer locals, either operand order, a two-step add, reusing the address pointer |
 | network/gamecomm | `func_002583A8__9cGameCommUii` | 90.60% | equivalent | Retail loads cCommSystem::mCommSystem after the last stores; ours loads it earlier. Tried: a reference local, an inline getter, either order of the last stores |
 | render/bxps2tex | `func_00367F18__10cPS2TexManiRC5tARGBRPUl` | 95.77% | equivalent | Same instructions; the packet pointer and the constant 1 swap registers (a1/t0). Tried every head store order, the union and declaration placement, and `packet += 14` |
-| render/bxps2tex | `func_00368170__10cPS2TexManiRPUlT2` | 87.57% | equivalent | Retail tests the 256-byte minimum as `0xFF < size` (slt with 0xFF in a register, movn) and builds max(qwc, 1) twice from one compare with 0 in a register; the BITBLTBUF store then lands later. Tried >=, <, `>?` and ternary forms |
+| render/bxps2tex | `func_00368170__10cPS2TexManiRPUlT2` | 88.19% | equivalent | Retail tests the 256-byte minimum as `0xFF < size` (slt with 0xFF in a register, movn) and builds max(qwc, 1) twice from one compare with 0 in a register; the BITBLTBUF store then lands later. Tried >=, <, `>?`, ternary and helper forms |
+| render/bxps2tex | `func_00368970__10cPS2TexManiiRPUl` | 84.51% | equivalent | Same instructions and order; retail keeps `this`/id in t8/t9 and copies `context` to t1 up front, ours needs one more saved register (s5), so every register after it shifts. The texLevelSize(info, level) helper form is the closest (81% with width/height arguments) |
+| render/bxps2tex | `AddTexture__10cPS2TexManPCcT1UiUiUi14eGMTexelFormat13eGMClutFormatT114eGMTexLockTypebi` | 89.77% | equivalent | Same logic and switches; retail spills `&info->mTex0` and the TEX0 inputs to a 0xE0 frame (ours 0xF0, saved registers assigned in another order), and its 256-byte minimum is a movz. Tried store orders, the minimum as if/ternary/`>?`, and a pointer for the TEX0 store |
 | world/ps2chunkresolve | `func_003AC508__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag` | 99.15% | equivalent | In the branch for a chain that ends after one pair, the block address is built in the other register (retail a0, ours v1), which also swaps the registers of the packed tag stores. Tried: int, unsigned and pointer locals, either operand order, a two-step add, reusing the address pointer |
 
 ## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
