@@ -922,3 +922,10 @@ loads it first, so the copy and the qmtc2 use other registers (v1/a0 for v0/v1).
 init, a const local, a separate assignment (worse), `info.Inorm * -1.0f` and the PSP's unary minus (same).
 include/vector.h was on hold (bulletin 103/106), so a clobber on the binary operator- wasn't tried.
 
+
+## bx/ps2main: cPS2ExecutionMan thread flags (MATCH, only with `volatile`)
+
+`Quit`, `Halting` and `LoadModule` are declared `volatile`. The timer thread, the load thread, the interrupt
+handler and the main thread share them, so this is probably what the original did. Without it, `halt` and
+`init` fill a delay slot that retail leaves empty (91.67% and 97.99%), and the load thread `func_0031AC60`
+uses `beqzl` (88.97%).

@@ -6,13 +6,67 @@
 // Boot-time system setup (PSP name).
 void systemInit();
 
-// The PS2 execution manager; the name is its allocation tag, "PS2ExecutionMan" (PSP: cPSPExecutionMan).
-// Size 0x142C0; no members are declared yet.
+// Save area for the VU0 registers (placeholder name). Size 0x210.
+struct tUnknownVu0State {
+    // Saves the VU0 registers.
+    void func_0031A308();
+    // Restores them.
+    void func_0031A3C0();
+
+    char Unknown000[0x210];
+};
+
+// Interrupt handler (still asm): saves the FPU registers and calls the function passed as its argument.
+int func_0031A490(int cause, void* arg, void* addr);
+
+// The PS2 execution manager; the name is its allocation tag, "PS2ExecutionMan" (PSP: cPSPExecutionMan;
+// the July 17 prototype has cPS2ExecutionMan). It runs a timer thread, signalled from an interrupt
+// handler, and a thread that runs a module's load(). Size 0x142C0.
 class cPS2ExecutionMan : public cExecutionMan {
 public:
     virtual void init();
+    virtual void purge();
+    // Sleeps the main thread until wakeup().
+    virtual void wait();
+    virtual void wakeup();
+    virtual unsigned int getCurrentThreadId();
+    virtual void setTimerHz(int hz);
+    virtual int getTimerHz();
+    // Starts loading the module on the load thread.
+    virtual void load(cAppModule* module);
+    virtual bool isLoadDone();
+    virtual void prepause();
+    virtual void postpause();
+    virtual void halt();
+    virtual void signalHalt();
+    void waitHalt();
+    // The interrupt handler's callback; signals the timer thread.
+    static void func_0031ABD0();
+    // The timer thread (PSP name).
+    static void _timerFunction(void* arg);
+    // The load thread.
+    static void func_0031AC60(void* arg);
 
-    char Unknown000C[0x142B4];
+    /* 0x0000C */ int HaltSema;
+    /* 0x00010 */ int MainThreadId;
+    /* 0x00014 */ int MainThreadPriority;
+    /* 0x00018 */ int WakeupSema;
+    /* 0x0001C */ int Waiting;
+    /* 0x00020 */ volatile int Quit; // set by purge() to end the two threads
+    /* 0x00024 */ char Unknown00024[0xC];
+    /* 0x00030 */ char TimerStack[0x4000];
+    /* 0x04030 */ int TimerThreadId;
+    /* 0x04034 */ int TimerSema;
+    /* 0x04038 */ volatile int Halting; // read by the interrupt handler
+    /* 0x0403C */ char Unknown0403C[0x4];
+    /* 0x04040 */ char LoadStack[0x10000];
+    /* 0x14040 */ int LoadThreadId;
+    /* 0x14044 */ int LoadSema;
+    /* 0x14048 */ cAppModule* volatile LoadModule; // shared with the load thread
+    /* 0x1404C */ char Unknown1404C[0x34];
+    /* 0x14080 */ tUnknownVu0State Vu0State;
+    /* 0x14290 */ int IntcHandlerId;
+    /* 0x14294 */ char Unknown14294[0x2C];
 };
 
 #endif /* BX_PS2MAIN_H */

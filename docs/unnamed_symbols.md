@@ -479,3 +479,10 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 ## replay/playbackman playback file path (2026-11-30)
 
 - `D_004A3414` is the sprintf format and `D_004A3430` its first string argument in cPlaybackMan::load (with the directory `D_004A3410`, the location and the mission ID).
+## bx/ps2main: cPS2ExecutionMan (2026-11-30)
+
+- `tUnknownVu0State` is the 0x210-byte save area at cPS2ExecutionMan +0x14080. `func_0031A308` saves the VU0 registers and `func_0031A3C0` restores them (both still asm).
+- `func_0031A490(int, void*, void*)` is the interrupt handler passed to AddIntcHandler2: it saves the FPU registers and calls the function in its argument (still asm).
+- `cPS2ExecutionMan::func_0031ABD0` is that function: it signals the timer thread's semaphore unless the manager is halting.
+- `cPS2ExecutionMan::func_0031AC60` is the load thread: it calls the pending module's load().
+- D_004A3ECC is a global copy of the load thread's id.

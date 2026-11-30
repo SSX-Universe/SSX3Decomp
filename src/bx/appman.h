@@ -14,14 +14,14 @@ public:
     virtual void init();
     virtual void purge();
     // Slots 4-14 of the retail vtable (0x0048DC30). PSP names; the PS2 build has fewer slots than the PSP
-    // build. 4-6 follow cAppMan's wait, wakeup and getCurrentThreadId; which names fill 7-9 is not certain.
+    // build. cPS2ExecutionMan's overrides confirm them.
     virtual void wait();
     virtual void wakeup();
     virtual unsigned int getCurrentThreadId();
-    virtual void sync();
-    virtual void syncWait();
-    virtual void syncGo();
     virtual void setTimerHz(int hz);
+    virtual int getTimerHz();
+    virtual void load(cAppModule* module);
+    virtual bool isLoadDone();
     virtual void prepause();
     virtual void postpause();
     virtual void halt();
@@ -30,7 +30,7 @@ public:
     static cExecutionMan* getTheExecutionMan();
     void func_00317478(void (*callback)(void* data), void* data);
     // Runs cAppMan's timer function (PSP name).
-    static void timerFunction();
+    void timerFunction();
 
     /* 0x0 */ void (*HaltCallback)(void* data);
     /* 0x4 */ void* HaltData;
