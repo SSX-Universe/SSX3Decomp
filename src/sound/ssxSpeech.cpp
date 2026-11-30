@@ -12,8 +12,22 @@
 #include "main/gamemodeman.h"
 #include "sound/bankmonitor.h"
 #include "sound/streamsys.h"
+#include "sound/crowdsys.h"
+#include "sound/musicsys.h"
+#include "sound/monitor.h"
+#include "be/beintaggression.h"
+#include "be/beintreward.h"
+#include "be/beintoption.h"
+#include <stdio.h>
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F0A0__9cSSXAudio);
+// How close a camera must be for the rider speech events (small data; unnamed).
+extern float D_004A36D8;
+
+// A cSSXAudio method as a monitor callback (the retail member pointers have a delta of 0).
+#define SPEECH_CALLBACK(method) \
+    reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::method)
+
 #ifdef SKIP_ASM
 int cSSXAudio::func_0029F0A0()
 {
@@ -58,6 +72,24 @@ int cSSXAudio::func_0029F160()
 #endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F198__9cSSXAudio);
+#ifdef SKIP_ASM
+int cSSXAudio::func_0029F198()
+{
+    tBEOptionDB options =
+        static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getOptions();
+    switch (static_cast<unsigned int>(options.iLanguage)) {
+    case 0:
+        return 0x1;
+    case 1:
+        return 0x2;
+    case 2:
+        return 0x4;
+    case 3:
+        return 0x8;
+    }
+    return 0x1;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F2B0__Fii);
 #ifdef SKIP_ASM
@@ -143,7 +175,51 @@ INCLUDE_RODATA("sound/ssxSpeech", D_00482F38);
 
 INCLUDE_RODATA("sound/ssxSpeech", D_00482F48);
 
-INCLUDE_ASM("sound/ssxSpeech", func_0029F3F8);
+INCLUDE_ASM("sound/ssxSpeech", func_0029F3F8__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::func_0029F3F8()
+{
+    char fileName[64];
+    switch (func_0029F378(cAudioInterface::getAI()->getRider(0))) {
+    case 6:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_eli.bnk");
+        break;
+    case 3:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_mac.bnk");
+        break;
+    case 0:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_mob.bnk");
+        break;
+    case 8:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_psy.bnk");
+        break;
+    case 1:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_kao.bnk");
+        break;
+    case 4:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_zoe.bnk");
+        break;
+    case 9:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_vig.bnk");
+        break;
+    case 7:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_nat.bnk");
+        break;
+    case 5:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_grf.bnk");
+        break;
+    case 2:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_ari.bnk");
+        break;
+    default:
+        sprintf(fileName, "%s%s", "data/audio/", "GRNT_none.bnk");
+        break;
+    }
+    (*Unknown118)->BANK_SyncLoad(0xE, fileName, 0);
+    sprintf(fileName, "%s%s", "data/audio/", "GRNT_AI.bnk");
+    (*Unknown118)->BANK_SyncLoad(0xF, fileName, 0);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F5E0__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -154,9 +230,15 @@ void cSSXAudio::func_0029F5E0()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_0029F620);
+INCLUDE_ASM("sound/ssxSpeech", func_0029F620__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+int cSSXAudio::func_0029F620(cRider* rider)
+{
+    return rider->getAIIndex() != 0 ? 0xF : 0xE;
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_0029F660);
+INCLUDE_ASM("sound/ssxSpeech", func_0029F660__9cSSXAudioP6cRiderii);
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029FCC8);
 
@@ -168,7 +250,37 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A0560);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A0A30__9cSSXAudioP6cRiderT1ii);
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A0E70);
+INCLUDE_ASM("sound/ssxSpeech", func_002A0E70__9cSSXAudioP6cRideri);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A0E70(cRider* rider, int local)
+{
+    if (func_0029F0A0() && !ReplayMode()) {
+        bool other = false;
+        if (rider->isComputer() || !rider->Local) {
+            other = true;
+        }
+        if (other && GetFocusRider(-1) != rider) {
+            return;
+        }
+        bool finished = rider->PostFinishSec >= 0.0f;
+        if (finished) {
+            return;
+        }
+        if (GetSpeechSys()->func_002B0E28(0)) {
+            if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+                func_0029F660(rider, 2, 0);
+                if (local && rider->isLocalHuman()) {
+                    int speaker = func_0029F330(rider);
+                    if (GetSpeechSys()->func_002B1458(0, 0x2077, reinterpret_cast<int>(rider), rider->getIdentity(),
+                                                     0.0f, 0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x2077), 1, speaker);
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A1028__9cSSXAudioi);
 #ifdef SKIP_ASM
@@ -209,15 +321,117 @@ int cSSXAudio::func_002A10C0(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A1138__9cSSXAudioii);
+INCLUDE_ASM("sound/ssxSpeech", func_002A1138__9cSSXAudioP6cRiderT1);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A1138(cRider* rider, cRider* other)
+{
+    if (func_0029F0A0() && !ReplayMode()) {
+        cBE::getBE()->getInterface(kInt_Newrace);
+        if (!rider) {
+            rider = cAudioInterface::getAI()->getRider(1);
+        }
+        if (!other) {
+            other = cAudioInterface::getAI()->getRider(0);
+        }
+        if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+            if (GetSpeechSys()->func_002B1458(0, 0x20D3, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                             false)) {
+                int speaker = func_0029F330(rider);
+                int listener = func_002A1D48(other);
+                D_004A482C(func_003D8008(1, 0, 0x20D3), 3, speaker, listener, 4);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A1280__9cSSXAudioii);
+INCLUDE_ASM("sound/ssxSpeech", func_002A1280__9cSSXAudioP6cRiderT1);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A1280(cRider* rider, cRider* other)
+{
+    if (func_0029F0A0() && !ReplayMode()) {
+        if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+            if (GetSpeechSys()->func_002B1458(0, 0x20D4, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                             false)) {
+                int speaker = func_0029F330(rider);
+                int listener = func_002A1D48(other);
+                D_004A482C(func_003D8008(1, 0, 0x20D4), 2, speaker, listener);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A1388);
+INCLUDE_ASM("sound/ssxSpeech", func_002A1388__9cSSXAudioP16cMonitorInstance);
+#ifdef SKIP_ASM
+int cSSXAudio::func_002A1388(cMonitorInstance* instance)
+{
+    int index = instance->mData1;
+    cRider* rider;
+    if (index >= 0 && index < cAudioInterface::getAI()->getNumRiders()) {
+        rider = cAudioInterface::getAI()->getRider(index);
+    } else {
+        rider = cAudioInterface::getAI()->getRider(0);
+    }
+    func_002A1400(rider);
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A1400__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A1400(cRider* rider)
+{
+    if (func_0029F0A0() && !ReplayMode()) {
+        if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+            if (GetSpeechSys()->func_002B1458(0, 0x20B9, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                             false)) {
+                int speaker = func_0029F330(rider);
+                int place = func_002A1E68(rider);
+                cBE::getBE()->getInterface(kInt_Newrace);
+                int kind;
+                if (place == 1) {
+                    kind = 1;
+                } else if (func_002A4248()) {
+                    kind = 2;
+                } else if (cBENewRaceInterface::newRace.cGamePath == 2) {
+                    kind = 2;
+                } else if (place == 2 || place == 4) {
+                    kind = 4;
+                } else {
+                    kind = 2;
+                }
+                D_004A482C(func_003D8008(1, 0, 0x20B9), 2, speaker, kind);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A1560);
+INCLUDE_ASM("sound/ssxSpeech", func_002A1560__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A1560(cRider* rider)
+{
+    if (func_0029F0A0() && !ReplayMode()) {
+        bool other = false;
+        if (rider->isComputer() || !rider->Local) {
+            other = true;
+        }
+        if (other && GetFocusRider(-1) != rider) {
+            return;
+        }
+        if (GetSpeechSys()->func_002B0E28(0)) {
+            if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+                if (GetSpeechSys()->func_002B1458(0, 0x20B8, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
+                                                 0, false)) {
+                    int speaker = func_0029F330(rider);
+                    D_004A482C(func_003D8008(1, 0, 0x20B8), 1, speaker);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A16B0__9cSSXAudioi);
 #ifdef SKIP_ASM
@@ -254,9 +468,76 @@ void cSSXAudio::func_002A1778(int identity)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A1820);
+INCLUDE_ASM("sound/ssxSpeech", func_002A1820__9cSSXAudioP6cRiderT1);
+#ifdef SKIP_ASM
+int cSSXAudio::func_002A1820(cRider* rider, cRider* other)
+{
+    if (cAudioInterface::getAI()->getNumRiders() == 2) {
+        return 2;
+    }
+    if (rider->isLocalHuman() && other->isLocalHuman()) {
+        return 2;
+    }
+    int aggression = cBEAggressionInterface::getThis()->getAggression(rider->getAIIndex(), other->getAIIndex());
+    int reverse = cBEAggressionInterface::getThis()->getAggression(other->getAIIndex(), rider->getAIIndex());
+    int result = 2;
+    if (aggression < 2 && reverse < 2) {
+        int hit = cBEAggressionInterface::getThis()->func_00155AB0(rider->getAIIndex(), other->getAIIndex());
+        if (hit == 0) {
+            result = 0;
+        } else if (hit == 1) {
+            result = 1;
+        }
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A19D8);
+INCLUDE_ASM("sound/ssxSpeech", func_002A19D8__9cSSXAudioi);
+#ifdef SKIP_ASM
+int cSSXAudio::func_002A19D8(int event)
+{
+    if (event == 0) {
+        func_002A31C0();
+        if (!Unknown0530) {
+            func_0028D488();
+            (*Unknown118)->MONITOR_Create(10, SPEECH_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
+        }
+        return 1;
+    } else if (event == 1) {
+        func_002A32B0();
+        return 1;
+    } else if (event == 2) {
+        func_002A3358();
+        return 1;
+    } else if (event == 3) {
+        func_002A3400();
+        return 1;
+    } else if (event == 7) {
+        func_002A3860();
+        return 1;
+    } else if (event == 8) {
+        func_002A2018();
+        return 1;
+    } else if (event == 10) {
+        func_002A2188();
+        return 1;
+    } else if (event == 12) {
+        func_002A2568(-1);
+        return 1;
+    } else if (event == 14) {
+        func_002A2638();
+        return 1;
+    } else if (event == 15) {
+        func_002A39E0();
+        return 1;
+    } else if (event == 5) {
+        func_002A3708(cAudioInterface::getAI()->getRider(0));
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A1B58__9cSSXAudioiP6cRider);
 #ifdef SKIP_ASM
@@ -276,10 +557,10 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A1B88__9cSSXAudioiii);
 int cSSXAudio::func_002A1B88(int event, int arg1, int arg2)
 {
     if (event == 0) {
-        func_002A1138(arg1, arg2);
+        func_002A1138(reinterpret_cast<cRider*>(arg1), reinterpret_cast<cRider*>(arg2));
         return 1;
     } else if (event == 1) {
-        func_002A1280(arg1, arg2);
+        func_002A1280(reinterpret_cast<cRider*>(arg1), reinterpret_cast<cRider*>(arg2));
         return 1;
     }
     return 0;
@@ -295,6 +576,98 @@ int cSSXAudio::func_002A1BD0()
 #endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A1BD8__9cSSXAudioii);
+#ifdef SKIP_ASM
+int cSSXAudio::func_002A1BD8(int location, int unknown)
+{
+    switch (location) {
+    case 0:
+        return 0x1;
+    case 1:
+        return 0x2;
+    case 2:
+        return 0x4;
+    case 3:
+        return 0x8;
+    case 4:
+        return 0x10;
+    case 5:
+        return 0x40;
+    case 6:
+        return 0x80;
+    case 7:
+        return 0x100;
+    case 8:
+        return 0x200;
+    case 9:
+        return 0x400;
+    case 10:
+        return 0x800;
+    case 11:
+        return 0x1000;
+    case 12:
+        return 0x2000;
+    case 13:
+        return 0x4000;
+    case 14:
+        return 0x8000;
+    case 15:
+        return 0x10000;
+    case 16:
+        return 0x20000;
+    }
+    if (unknown != -1) {
+        if (location == 0x11) {
+            if (unknown == 0xe) {
+                return 0x1;
+            }
+            if (unknown == 0xf) {
+                return 0x40;
+            }
+            if (unknown == 0x10) {
+                return 0x200;
+            }
+        } else if (location == 0x12) {
+            if (unknown == 0xe) {
+                return 0x2;
+            }
+            if (unknown == 0x11) {
+                return 0x1000;
+            }
+        } else if (location == 0x13) {
+            if (unknown == 0xe) {
+                return 0x4;
+            }
+            if (unknown == 0x10) {
+                return 0x400;
+            }
+            if (unknown == 0x11) {
+                return 0x2000;
+            }
+        } else if (location == 0x14) {
+            if (unknown == 0xe) {
+                return 0x8;
+            }
+            if (unknown == 0xf) {
+                return 0x80;
+            }
+        } else if (location == 0x15) {
+            if (unknown == 0xe) {
+                return 0x10;
+            }
+            if (unknown == 0xf) {
+                return 0x100;
+            }
+            if (unknown == 0x10) {
+                return 0x800;
+            }
+            if (unknown == 0x11) {
+                return 0x4000;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A1D48__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
@@ -372,7 +745,65 @@ int cSSXAudio::func_002A1E20(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A1E68);
+INCLUDE_ASM("sound/ssxSpeech", func_002A1E68__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A finishing place as a speech event bit.
+static inline int placeBit(int place)
+{
+    switch (place) {
+    case 0:
+        return 0x1;
+    case 1:
+        return 0x2;
+    case 2:
+        return 0x4;
+    case 3:
+        return 0x8;
+    case 4:
+        return 0x10;
+    case 5:
+        {
+        bool last = place == 5;
+        return last ? 0x200 : 0x20;
+    }
+    case 6:
+        return 0x40;
+    case 7:
+        return 0x80;
+    case 8:
+        return 0x100;
+    case 9:
+        return 0x200;
+    }
+    return 0;
+}
+
+int cSSXAudio::func_002A1E68(cRider* rider)
+{
+    cBE::getBE()->getInterface(kInt_Newrace);
+    int bit;
+    if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        if (func_002A4078()) {
+            if (rider->RaceRanking == 0) {
+                bit = 0x1;
+            } else if (rider->RaceRanking == 1) {
+                bit = 0x2;
+            } else if (rider->RaceRanking == 2) {
+                bit = 0x4;
+            } else if (rider->RaceRanking == 3) {
+                bit = 0x8;
+            } else {
+                bit = rider->RaceRanking == 4 ? 0x10 : 0x200;
+            }
+        } else {
+            bit = rider->RaceRanking == 0 ? 0x1 : 0x2;
+        }
+    } else {
+        bit = placeBit(D_00536730[0]);
+    }
+    return bit;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A1FA0__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
@@ -692,9 +1123,18 @@ void cSSXAudio::func_002A2DA0(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2E50);
+INCLUDE_ASM("sound/ssxSpeech", func_002A2E50__9cSSXAudioi);
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A3170);
+INCLUDE_ASM("sound/ssxSpeech", func_002A3170__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A3170()
+{
+    func_002A26F0(0, 0);
+    GetSpeechSys()->func_002B1758(0);
+    Unknown5774 = 1;
+    Unknown5778 = GetMusicSys()->func_002B4908();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A31C0__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -760,14 +1200,163 @@ void cSSXAudio::func_002A3400()
 #endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A34D0__9cSSXAudioP6cRiderbi);
+#ifdef SKIP_ASM
+bool cSSXAudio::func_002A34D0(cRider* rider, bool flag, int viewPort)
+{
+    if (!func_0029F128() || ReplayMode()) {
+        return true;
+    }
+    if (func_002A4248() && rider) {
+        (*Unknown118)->MONITOR_Create(1000, SPEECH_CALLBACK(func_002A1388), 0, rider->getAIIndex(), 0, 0, 0);
+        return true;
+    }
+    if (func_002A42C8()) {
+        return true;
+    }
+    if (flag && !GetSpeechSys()->func_002B0E28(0)) {
+        return false;
+    }
+    bool given = true;
+    if (!rider) {
+        if (!func_002A4078()) {
+            return true;
+        }
+        if (func_002A4040()) {
+            return true;
+        }
+        rider = GetFocusRider(viewPort);
+        given = false;
+    }
+    if (rider->getCheatIdentity()) {
+        return true;
+    }
+    if (GetSpeechSys()->func_002B1458(0, 0x20C4, 0, 0xB, 0.0f, 0, false)) {
+        int speaker = func_0029F198();
+        int identity = func_002A1D48(rider);
+        int place;
+        if (given) {
+            place = func_002A1E68(rider);
+        } else {
+            switch (rider->RaceRanking) {
+            case 0:
+                place = 0x1;
+                break;
+            case 1:
+                place = 0x2;
+                break;
+            case 2:
+                place = 0x4;
+                break;
+            case 3:
+                place = 0x8;
+                break;
+            case 4:
+                place = 0x10;
+                break;
+            case 5:
+                place = 0x200;
+                break;
+            default:
+                place = 0;
+                break;
+            }
+        }
+        D_004A482C(func_003D8008(1, 0, 0x20C4), 3, speaker, identity, place);
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A3708);
+INCLUDE_ASM("sound/ssxSpeech", func_002A3708__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A3708(cRider* rider)
+{
+    if (func_0029F128() && !ReplayMode() && !rider->getCheatIdentity()) {
+        if (func_002A4248()) {
+            (*Unknown118)->MONITOR_Create(1000, SPEECH_CALLBACK(func_002A1388), 0, rider->getAIIndex(), 0, 0, 0);
+        } else {
+            if (GetSpeechSys()->func_002B1458(0, 0x20C5, 0, 0xB, 0.0f, 0, false)) {
+                int speaker = func_0029F198();
+                int identity = func_002A1D48(rider);
+                int place = func_002A1E68(rider);
+                D_004A482C(func_003D8008(1, 0, 0x20C5), 3, speaker, identity, place);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A3860);
+INCLUDE_ASM("sound/ssxSpeech", func_002A3860__9cSSXAudio);
+#ifdef SKIP_ASM
+// A finishing place (0 to 2) as a speech event bit; func_002A3860 only matches with it as an inline.
+static inline int resultBit(int result)
+{
+    if (result == 0) {
+        return 1;
+    }
+    if (result == 1) {
+        return 2;
+    }
+    return result == 2 ? 4 : 0;
+}
+#endif
+
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A3860()
+{
+    if (func_0029F128() && !ReplayMode()) {
+        int index = 0;
+        cBE::getBE()->getInterface(kInt_Newrace);
+        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+            index = D_00536730[1] < D_00536730[0];
+        }
+        if (GetSpeechSys()->func_002B1458(0, 0x20C7, 0, 0xB, 0.0f, 0, false)) {
+            int speaker = func_0029F198();
+            int identity = func_002A1D48(cAudioInterface::getAI()->getRider(index));
+            cBERewardInterface* rewards =
+                static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+            int place;
+            if (cBENewRaceInterface::newRace.cGamePath != 2 && rewards->mLastEventMedal == 0) {
+                place = 8;
+            } else {
+                place = resultBit(D_00536730[index]);
+            }
+            D_004A482C(func_003D8008(1, 0, 0x20C7), 3, speaker, identity, place);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A39E0__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A39E0()
+{
+    if (func_0029F128()) {
+        if (GetSpeechSys()->func_002B1458(0, 0x20BB, 0, 0xB, 0.0f, 0, false)) {
+            int speaker = func_0029F198();
+            int location = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
+            int place = func_002A1BD8(location, -1);
+            D_004A482C(func_003D8008(1, 0, 0x20BB), 2, speaker, place);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A3AA0);
+INCLUDE_ASM("sound/ssxSpeech", func_002A3AA0__9cSSXAudioP16cMonitorInstance);
+#ifdef SKIP_ASM
+int cSSXAudio::func_002A3AA0(cMonitorInstance* instance)
+{
+    SNDREQUESTSTATUS status;
+    SNDSYS_entercritical();
+    int result = SNDSTRM_requeststatus(instance->mData1, &status);
+    SNDSYS_leavecritical();
+    if (result >= 0 && status.state == 3) {
+        reinterpret_cast<cCrowdSys*>(this)->func_002A73A8(0, 0);
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A3B18__9cSSXAudioP6cRideri);
 #ifdef SKIP_ASM
@@ -1074,7 +1663,56 @@ int cSSXAudio::func_002A4368()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A43B8);
+INCLUDE_ASM("sound/ssxSpeech", func_002A43B8__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A43B8()
+{
+    if (Unknown5768) {
+        func_002A26F0(0, 0);
+        Unknown5768 = 0;
+    } else if (Unknown5784) {
+        func_002A2AD0();
+        Unknown5784 = 0;
+    } else if (Unknown576C) {
+        func_002A2638();
+        Unknown576C = 0;
+    } else if (Unknown577C) {
+        func_002A2B88();
+        Unknown577C = 0;
+    } else if (Unknown5770) {
+        func_002A2C30();
+        Unknown5770 = 0;
+    } else if (Unknown5788) {
+        func_002A1138(0, 0);
+        Unknown5788 = 0;
+    } else if (Unknown5774) {
+        func_002A2860(Unknown5778);
+        Unknown5774 = 0;
+    } else if (Unknown574C) {
+        func_002A2E50(0);
+        Unknown574C = 0;
+    } else if (Unknown5750) {
+        func_002A2E50(0);
+        Unknown5750 = 0;
+    } else if (Unknown5754) {
+        func_002A2E50(1);
+        Unknown5754 = 0;
+    } else if (Unknown5758) {
+        func_002A2568(Unknown575C);
+        Unknown5758 = 0;
+    } else if (Unknown5740) {
+        func_002A27D8();
+        Unknown5740 = 0;
+    }
+    if (Unknown5744) {
+        cRider* rider = cAudioInterface::getAI()->getRider(Unknown5748);
+        if (rider) {
+            func_002A1400(rider);
+        }
+        Unknown5744 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A4550__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -1163,7 +1801,14 @@ int cSSXAudio::func_002A4718()
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A4770);
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A49E8);
+INCLUDE_ASM("sound/ssxSpeech", func_002A49E8__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A49E8()
+{
+    Unknown5818 = 1;
+    (*Unknown118)->MONITOR_Create(30000, SPEECH_CALLBACK(func_002A4A68), 0, 0, 0, 0, 0);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A4A38__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -1185,5 +1830,20 @@ int cSSXAudio::func_002A4A68()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A4A78);
+INCLUDE_ASM("sound/ssxSpeech", func_002A4A78__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A4A78()
+{
+    cBE::getBE()->getInterface(kInt_Newrace);
+    if (Unknown578C == 0 && cBENewRaceInterface::newRace.cGamePath == 0) {
+        if (func_002A3F90()) {
+            func_0028DEF0(0xD);
+            (*Unknown118)->MONITOR_Create(2, SPEECH_CALLBACK(func_0028E548), 0, 2, 0, 0, 0);
+        } else {
+            (*Unknown118)->MONITOR_Create(2, SPEECH_CALLBACK(func_0028E548), 0, 4, GetMusicSys()->func_002B4908(), 0,
+                                          0);
+        }
+    }
+}
+#endif
 

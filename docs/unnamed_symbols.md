@@ -417,3 +417,15 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_0032DA40(int num, int* keys, int* values)`: Shell sort, largest key first, carrying the values along;
   used by `SphereTree::populateSortAxis`.
 - `D_0044AF98`: its table of gap sizes.
+## sound/ssxSpeech speech events (cSSXAudio; neither the PSP build nor July 17 names them)
+
+- `func_0029F198`: the speaker bit for the language option. `func_0029F3F8`: loads the two grunt banks (0xE, 0xF).
+- `func_0029F620`: 0xF, or 0xE for AI index 0.
+- `func_002A0E70`, `func_002A1138`, `func_002A1280`, `func_002A1400`, `func_002A1560`, `func_002A39E0`, `func_002A3860`,
+  `func_002A3708`, `func_002A34D0`, `func_002A26F0`: queue one speech request and send it to the speech library.
+- `func_002A1388`, `func_002A3AA0`: monitor callbacks. `func_002A49E8`, `func_002A4A78`: post monitor callbacks.
+- `func_002A19D8`: runs a speech event by number. `func_002A43B8`: runs one queued speech event.
+- `func_002A1820`: 0 to 2 from how much two riders dislike each other.
+- `func_002A1BD8`, `func_002A1E68`: speech event bits for a location and for a rider's placing.
+- `func_002A3170`: restarts the speech state and records the current song's value.
+- `func_00155AB0` (cBEAggressionInterface), `func_002B1758` (tUnknownSpeechSys): declared for these callers; not decompiled here.
