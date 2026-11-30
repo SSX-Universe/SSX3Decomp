@@ -1,6 +1,8 @@
 #ifndef AI_RIDERANIM_H
 #define AI_RIDERANIM_H
 
+#pragma interface // animation/gameanimmap emits the out-of-line copies of cRiderAnimBase's inlines
+
 #include "common.h"
 
 class cAnimModel;

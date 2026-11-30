@@ -513,3 +513,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 ## online/dnasman (2026-11-30, worker 3)
 
 - tUnknownDNASAuth: `func_002563A8` frees the two loaded files, `func_002563F8` runs the current step, `func_00256460` / `func_00256510` / `func_002565E0` are steps 1, 2 and 4. `D_004A2EE8` is the 4-byte XOR key. include/dnas.h holds the library calls `func_003FCFD8`, `func_003FD100`, `func_003FD128`.
+## animation/gameanimmap (2026-11-30, worker 3)
+
+- cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source) maps every animation of the source to its game anim slot. 0x3158D8, 0x3158E8 and 0x3159A8 are retail's copies of the cRiderAnimBase inlines setIsFlipped, setHeadingOffset and clearGraftingMask (PSP method order and matching bodies). 0x315A00 (the unit's global-constructor stub) is still asm.
