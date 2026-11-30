@@ -85,6 +85,8 @@ public:
     void localDisconnected(bool force);
     tGameCommPacket* allocPacket();
     void gameStartGate();
+    void gameStartRace();
+    void gameEnded();
     void freePacket(tGameCommPacket* pPacket);
     void updateWriteQueue();
     void updateCmdQueue();

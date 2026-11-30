@@ -33,25 +33,49 @@ public:
     virtual void OnUpdate(cAI& ai);
 };
 
-class cGameInitHandler : public cAIStateHandler {};
-class cFreerideHandler : public cAIStateHandler {};
+class cGameInitHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai);
+    virtual void OnLoseState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
+};
+
+class cFreerideHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai);
+    virtual void OnLoseState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
+};
 
 class cPreRaceHandler : public cAIStateHandler {
 public:
+    virtual void OnGainState(cAI& ai);
+    virtual void OnLoseState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
+
     /* 0x4 */ int mState; // tPreRaceState
 };
 
-class cCountdownHandler : public cAIStateHandler {};
-class cRaceHandler : public cAIStateHandler {
+class cCountdownHandler : public cAIStateHandler {
 public:
+    virtual void OnGainState(cAI& ai);
+    virtual void OnLoseState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
 };
+
+class cRaceHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
+};
+
 class cEndRaceHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
     virtual void OnLoseState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
 };
+
 class cShutdownHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
