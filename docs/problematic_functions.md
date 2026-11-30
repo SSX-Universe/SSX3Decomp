@@ -15,9 +15,12 @@ Add new entries at the bottom of the table, and put details in a section below i
 | Unit | Symbol | Best | Status | What differs |
 |---|---|---|---|---|
 | main/crowdman2d | `func_00229910__11cCrowdMan2diG11tResourceID` | 95.6% | equivalent | Same instructions; retail loads the 0.45 edge scale and forms the area address after the first vector subtract, ours before it. Tried: literals, named constants at several points, a reference to the area, an inline helper and named intermediate vectors |
+| camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
+| camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 92.67% | equivalent | Order of two stores and of the `this` argument move around the VU0 block |
+| camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 91.20% | equivalent | Float register choice, scheduling around the airborne branch and of the last store |
 | camera/race/racealgorithms | `updateRotation__21cLookAtChaseAlgorithmf` | 98.48% | equivalent | Register choice in two 128-bit copies; everything else matches |
-| camera/script/scriptcontroller | `update__19cLazyChaseAlgorithm` | 94.52% | equivalent | t4Vector::ZAxis address set-up (as in verify) and compare scheduling |
-| camera/script/scriptcontroller | `snap__19cLazyChaseAlgorithmi` | 93.34% | equivalent | t4Vector::ZAxis address set-up (as in verify) and register choice |
+| camera/script/scriptcontroller | `update__19cLazyChaseAlgorithm` | 95.58% | equivalent | compare scheduling and register choice |
+| camera/script/scriptcontroller | `snap__19cLazyChaseAlgorithmi` | 94.95% | equivalent | register choice |
 | camera/script/scriptcontroller | `update__23cLookBackChaseAlgorithm` | 93.56% | equivalent | Instruction order only |
 | fe/fepopup | `onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi` | 56.30% | equivalent | Same result; retail tests event < 10 and then event < 7 with a movn, ours compiles the cases as separate branches |
 | luno/lunotable | `writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc` | 98.86% | equivalent | s4 and s5 are swapped (#2303) |
@@ -515,14 +518,6 @@ Same behaviour. Retail tests the game mode as `lb v0; xori v0,v0,4; bnel v0,zero
 uses `bne`. Tried: the cast getter and the raw char, `!(mode == 4)`, a halfPipe bool local, a negated && chain,
 a flag set by an if, a direct if, and isBackCountry() (PSP name) written two ways.
 
-## cLookAtChaseAlgorithm::verify (camera/script/scriptcontroller, `verify__21cLookAtChaseAlgorithm`) - 97.78%
-
-Same behaviour. The frame and stack slots match once the distance vector is a named local (`t4Vector delta`), and the
-final position goes through a named local (retail stores it to a dead stack slot). A `float minDistance = 20.0f;` local
-declared first (retail loads 20.0f before the subtraction) and DevvyDont's `int one = 1; float liftHeight = 50.0f;`
-locals (DoSnap and the lift, set up before the first VU0 scale) took it from 85.95% to 97.78%. Left: retail forms
-t4Vector::ZAxis's full address in a register (`addiu v0, %lo(ZAxis)`, then `lqc2 0(v0)`); ours folds %lo into the
-lqc2. A `const t4Vector*` local for ZAxis gets the address form but GCC hoists the lui (96%).
 ## inseq/inseq: GetCubicSplineValue__FfPf (91.67%)
 
 Horner evaluation of a cubic. Same loads, multiplies and adds; retail gives each step's result a new float
@@ -808,6 +803,7 @@ when the colour is set inside the argument (comma expression or a helper returni
 Stores the grab's uber variant count and returns its table. Retail loads both fields before the store and forms the
 two entry addresses separately; every form tried (locals in either order, a reference or pointer to the entry,
 pointer arithmetic) uses other registers or one address.
+## camera/race/racealgorithms: follow distance, drop and look-at height
 
 
 ## wscript: `unknownDefaultFloat` (matching device, unconfirmed)
@@ -824,3 +820,12 @@ One register: retail loads `SSXApp` into v1 for the second front-end rider, ours
 
 `cFEStateOptionsController::vibratePad` matches with the g++ `>?` (max) operator.
 
+Same behaviour. updateCamTargetLate (97.90%) differs only in the register of the clamped speed factor (g++ `<?` gets
+retail's min.s into the branch delay slot; EA::Math::fMin doesn't; also tried the multiply's operand order and in-place
+forms, up to 98.07%). updateFollowDistance (92.67%): `<?`/`>?` for the distance clamp gets the code; left are the
+LastBoostWarp store against the max.s, the LastDist store against the div.s, and where `this` moves to a0 (tried a
+named position local, a chained assignment, a length local, a kick local). updateDropWithSpeed (91.20%): float
+registers and instruction order.
+
+The camera helpers' "t4Vector::ZAxis address" difference is solved: the VU0 vector operators in include/vector.h take
+their vectors with the "o" (offsettable memory) constraint, so a global's address is formed in a register as in retail.

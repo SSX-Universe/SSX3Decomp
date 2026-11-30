@@ -16,6 +16,33 @@ void cChaseAlgorithm::setTarget(cRiderCameraTarget* target)
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", __21cLookAtChaseAlgorithm);
+#ifdef SKIP_ASM
+cLookAtChaseAlgorithm::cLookAtChaseAlgorithm()
+{
+    Position = t4Vector::Origin;
+    AlgorithmType = CAMERA_ALGORITHM_CHASE_LOOKAT_GENERIC;
+    Pitch = 0.0f;
+    Heading = 0.0f;
+    CamRoll = 0.0f;
+    LastVelLookahead = t4Vector::Zero;
+    LastDrop = 0.0f;
+    LastDist = 200.0f;
+    LastViewScalar = 1.0f;
+    SecondsSinceLastHandplant = 10.0f;
+    LastPitch = Pitch;
+    LastHeight = Pitch;
+    DoingHalfPipeCam = false;
+    HalfPipeCamInitialized = false;
+    FramesSinceHandplant = 5000;
+    LastRailMove = t4Vector::Zero;
+    LastHalfPipeMove = t4Vector::Zero;
+    LastHalfPipeDistCorrection = t4Vector::Zero;
+    View = EA::Math::kPi / 4.0f;
+    TurningPIDFilter.setDerrivativeFactor(0.0012785085f);
+    TurningPIDFilter.setErrorHistoryFactor(0.0f);
+    TurningPIDFilter.setProportionFactor(0.011394524f);
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", _$_21cLookAtChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -41,6 +68,29 @@ void cLookAtChaseAlgorithm::updateAlgorithm(bool ignoreCollisions)
 INCLUDE_ASM("camera/race/racealgorithms", func_00162560__Fv);
 #ifdef SKIP_ASM
 void func_00162560() {}
+#endif
+
+#ifdef SKIP_ASM
+// The angle between two directions, 0 when either is too short (t4vect::angleInRadians in the PSP build,
+// inlined here).
+static inline float angleInRadians(const t4Vector& a, const t4Vector& b)
+{
+    float len = EA::Math::fSqrt((a * a) * (b * b));
+    if (len < 0.001f) {
+        return 0.0f;
+    }
+    float c = (a * b) / len;
+    return 1.5707964f - EA::Math::fASin(-1.0f <= c ? EA::Math::fMin(c, 1.0f) : -1.0f);
+}
+
+#endif
+
+#ifdef SKIP_ASM
+// kph2cps in the PSP build.
+static inline float kph2cps(float kph)
+{
+    return kph * (100.0f / 3.6f);
+}
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupChaseData__21cLookAtChaseAlgorithmR11cChaseSetupffffffff);
@@ -113,14 +163,112 @@ void cLookAtChaseAlgorithm::updateCamTarget(const cChaseSetup& setup)
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff);
+#ifdef SKIP_ASM
+// Raises the look-at point: higher with speed (above 50 km/h), boost and crouching, smoothed.
+void cLookAtChaseAlgorithm::updateCamTargetLate(const cChaseSetup& setup, float baseHeight, float speedHeight,
+                                                float crouchHeight, float boostHeight, float smoothness)
+{
+    float slowSpeed = kph2cps(50.0f);
+    float overSpeed = setup.TargetSpeed - slowSpeed;
+    overSpeed = 0.0f <= overSpeed ? overSpeed : 0.0f;
+    float speed = overSpeed * (3600.0f / (70.0f * 100000.0f)) <? 1.0f; // g++ min operator; fMin does not match here
+    float crouch = setup.Airborne ? LastTargetCrouchFactor : setup.Crouch;
+    LastTargetCrouchFactor = crouch;
+    float height = baseHeight + speed * speedHeight + setup.Boost * boostHeight
+        + crouchHeight * crouch;
+    LastHeight = smoothness * LastHeight + (1.0f - smoothness) * height;
+    const t4Vector& zAxis = t4Vector::ZAxis;
+    CamTargetPos += LastHeight * zAxis;
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup);
 
 INCLUDE_ASM("camera/race/racealgorithms", updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff);
+#ifdef SKIP_ASM
+// Puts the camera behind the look-at point: further back the faster the rider goes (1 to 5 times the base distance),
+// with a kick when the boost grows, smoothed at one rate closing in and another pulling away.
+void cLookAtChaseAlgorithm::updateFollowDistance(const cChaseSetup& setup, float baseDist, float speedDist,
+                                                 float minSpeed, float boostKick, float kickDecay,
+                                                 float smoothnessAway, float smoothnessCloser)
+{
+    t4Vector direction = setup.CameraDirection;
+    float overSpeed = setup.TargetSpeed;
+    overSpeed -= minSpeed;
+    if (overSpeed < 0.0f) {
+        overSpeed = 0.0f;
+    }
+    float dist = baseDist + speedDist * (overSpeed * 0.0001f) * EA::Math::fSqrt(overSpeed);
+    dist = 5.0f * baseDist <? (dist >? baseDist); // g++ min/max operators; fMin/fMax don't match here
+    if (LastBoostWarp < setup.Boost) {
+        ExtraBoostDist = boostKick * EA::Math::fSqrt(setup.Boost);
+    }
+    LastBoostWarp = setup.Boost;
+    ExtraBoostDist = EA::Math::fMax(ExtraBoostDist - kickDecay, 0.0f);
+    dist += ExtraBoostDist;
+    const float& smoothness = dist < LastDist ? smoothnessCloser : smoothnessAway;
+    LastDist = smoothness * LastDist + (1.0f - smoothness) * dist;
+    direction *= LastDist / ~direction;
+    Position = CamTargetPos - direction;
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateLateralShift__21cLookAtChaseAlgorithmRC11cChaseSetupff);
+#ifdef SKIP_ASM
+// Slides the camera sideways by a fraction of its distance, taking the look-at point part of the way.
+void cLookAtChaseAlgorithm::updateLateralShift(const cChaseSetup& setup, float shift, float targetShift)
+{
+    float minLength = 0.0f;
+    t4Vector look = CamTargetPos - Position;
+    const t4Vector& zAxis = t4Vector::ZAxis;
+    t4Vector side = zAxis % look;
+    float sideLength = ~side;
+    if (minLength < sideLength) {
+        side *= shift * ~look / sideLength;
+        Position += side;
+        CamTargetPos += side * targetShift;
+    }
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff);
+#ifdef SKIP_ASM
+// Lowers the camera with speed, offset by crouching or boost, smoothed.
+void cLookAtChaseAlgorithm::updateDropWithSpeed(const cChaseSetup& setup, float speedDrop, float baseRise,
+                                                float boostDrop, float crouchDrop, float smoothness)
+{
+    float slowSpeed = kph2cps(50.0f);
+    float overSpeed = setup.TargetSpeed - slowSpeed;
+    overSpeed = 0.0f <= overSpeed ? overSpeed : 0.0f;
+    float factor;
+    float fastSpeed = kph2cps(30.0f);
+    if (fastSpeed <= setup.TargetSpeed) {
+        if (setup.TargetSpeed <= kph2cps(60.0f)) {
+            factor = (setup.TargetSpeed - fastSpeed) / fastSpeed;
+        } else {
+            factor = 1.0f;
+        }
+    } else {
+        factor = 0.0f;
+    }
+    float curve = factor * factor;
+    if (setup.Airborne) {
+        crouchDrop = LastCrouchFactor;
+    } else {
+        crouchDrop = curve * crouchDrop * (setup.Crouch - 0.5f);
+    }
+    LastCrouchFactor = crouchDrop;
+    float drop = speedDrop * (overSpeed * 0.0001f) * EA::Math::fSqrt(overSpeed) - baseRise
+        + EA::Math::fMax(crouchDrop, boostDrop * EA::Math::fSqrt(setup.Boost));
+    LastDrop = smoothness * LastDrop + (1.0f - smoothness) * drop;
+    const t4Vector& zAxis = t4Vector::ZAxis;
+    Position -= LastDrop * zAxis;
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateFOVWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
 #ifdef SKIP_ASM
@@ -149,15 +297,50 @@ INCLUDE_ASM("camera/race/racealgorithms", func_001635C0__Fv);
 void func_001635C0() {}
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001635C8);
+INCLUDE_ASM("camera/race/racealgorithms", func_001635C8__Fv);
+#ifdef SKIP_ASM
+float func_001635C8()
+{
+    return 0.0f;
+}
+#endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001635D8);
+INCLUDE_ASM("camera/race/racealgorithms", func_001635D8__Fv);
+#ifdef SKIP_ASM
+int func_001635D8()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001635E0);
+INCLUDE_ASM("camera/race/racealgorithms", func_001635E0__Fv);
+#ifdef SKIP_ASM
+int func_001635E0()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001635E8);
+INCLUDE_ASM("camera/race/racealgorithms", func_001635E8__Fv);
+#ifdef SKIP_ASM
+// The splines the air and half pipe cameras evaluated last, null when they didn't (debug getters).
+extern cCubicSplineInterpolant* D_004A4DD8;
+extern cCubicSplineInterpolant* D_004A4DDC;
+extern cCubicSplineInterpolant* D_004A4DE0;
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001635F0);
+cCubicSplineInterpolant* func_001635E8()
+{
+    return D_004A4DD8;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", func_001635F0__Fv);
+#ifdef SKIP_ASM
+cCubicSplineInterpolant* func_001635F0()
+{
+    return D_004A4DDC;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateAirCam__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
 
@@ -167,9 +350,21 @@ INCLUDE_ASM("camera/race/racealgorithms", updateSlowSpeedCam__21cLookAtChaseAlgo
 
 INCLUDE_ASM("camera/race/racealgorithms", updateRailCam__21cLookAtChaseAlgorithmRC11cChaseSetupff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00164868);
+INCLUDE_ASM("camera/race/racealgorithms", func_00164868__Fv);
+#ifdef SKIP_ASM
+int func_00164868()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00164870);
+INCLUDE_ASM("camera/race/racealgorithms", func_00164870__Fv);
+#ifdef SKIP_ASM
+cCubicSplineInterpolant* func_00164870()
+{
+    return D_004A4DE0;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf);
 
@@ -259,18 +454,6 @@ void cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool snap)
 
 INCLUDE_ASM("camera/race/racealgorithms", updatePitchBlending__21cLookAtChaseAlgorithmffff);
 #ifdef SKIP_ASM
-// The angle between two directions, 0 when either is too short (t4vect::angleInRadians in the PSP build,
-// inlined here).
-static inline float angleInRadians(const t4Vector& a, const t4Vector& b)
-{
-    float len = EA::Math::fSqrt((a * a) * (b * b));
-    if (len < 0.001f) {
-        return 0.0f;
-    }
-    float c = (a * b) / len;
-    return 1.5707964f - EA::Math::fASin(-1.0f <= c ? EA::Math::fMin(c, 1.0f) : -1.0f);
-}
-
 // 95.44%: float register allocation only (see docs/problematic_functions.md).
 // Eases Pitch toward its last value, using the up or the down smoothness. When the camera turns further than the
 // allowed angle from where it looked at its target, the blend is weakened so it can catch up. The camera target is
@@ -322,8 +505,36 @@ void cLookAtChaseAlgorithm::updateDebugCam()
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupInitialCamDir__21cLookAtChaseAlgorithmff);
+#ifdef SKIP_ASM
+void cLookAtChaseAlgorithm::setupInitialCamDir(float behind, float above)
+{
+    LastCamDir = behind * Target->getFront();
+    const t4Vector& zAxis = t4Vector::ZAxis;
+    LastCamDir -= above * zAxis;
+    LastCamDir.normalizeInPlace();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", calcPitchHeading__21cLookAtChaseAlgorithmb);
+#ifdef SKIP_ASM
+// Sets Pitch and Heading from the direction to the look-at point.
+void cLookAtChaseAlgorithm::calcPitchHeading(bool snap)
+{
+    float& heading = Heading;
+    t4Vector toTarget = CamTargetPos - Position;
+    t4Vector look = toTarget;
+    float height = look.z;
+    look.z = 0.0f;
+    float length = ~look;
+    Pitch = -EA::Math::fATan(height / length);
+    if (0.0f < length) {
+        heading = 0.0f < look * t4Vector::YAxis ? angleInRadians(look, t4Vector::XAxis)
+                                                : 6.2831855f - angleInRadians(look, t4Vector::XAxis);
+    } else {
+        Heading = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", calcLookVectorFromPitchAndHeading__21cLookAtChaseAlgorithmP8t4Vector);
 
@@ -348,15 +559,50 @@ tPose cLookAtChaseAlgorithm::getPose()
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001673B8);
+INCLUDE_ASM("camera/race/racealgorithms", func_001673B8__FPve);
+#ifdef SKIP_ASM
+void* func_001673B8(void* result, ...)
+{
+    return result;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", func_001673F8);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00167D88);
+INCLUDE_ASM("camera/race/racealgorithms", getDefaultProportionFactor__10cPIDFilter);
+#ifdef SKIP_ASM
+float cPIDFilter::getDefaultProportionFactor()
+{
+    return 0.1f;
+}
+#endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00167D98);
+INCLUDE_ASM("camera/race/racealgorithms", getDefaultErrorHistoryFactor__10cPIDFilter);
+#ifdef SKIP_ASM
+float cPIDFilter::getDefaultErrorHistoryFactor()
+{
+    return 0.1f;
+}
+#endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00167DA8);
+INCLUDE_ASM("camera/race/racealgorithms", getDefaultDerrivativeFactor__10cPIDFilter);
+#ifdef SKIP_ASM
+float cPIDFilter::getDefaultDerrivativeFactor()
+{
+    return 0.1f;
+}
+#endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00167DB8);
+INCLUDE_ASM("camera/race/racealgorithms", reset__10cPIDFilterf);
+#ifdef SKIP_ASM
+void cPIDFilter::reset(float value)
+{
+    NextFreeIndex = 0;
+    for (int i = 0; i < kHistorySize; i++) {
+        InputHistory[i] = value;
+        ResultHistory[i] = value;
+        Difference[i] = 0.0f;
+    }
+}
+#endif
 

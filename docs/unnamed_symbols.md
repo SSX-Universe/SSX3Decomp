@@ -429,3 +429,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_002A1BD8`, `func_002A1E68`: speech event bits for a location and for a rider's placing.
 - `func_002A3170`: restarts the speech state and records the current song's value.
 - `func_00155AB0` (cBEAggressionInterface), `func_002B1758` (tUnknownSpeechSys): declared for these callers; not decompiled here.
+- camera/race/racealgorithms: `func_001635C8` (returns 0.0f), `func_001635D8`/`func_001635E0`/`func_00164868` (return 0) and `func_001635E8`/`func_001635F0`/`func_00164870` (return the splines at `D_004A4DD8`/`DDC`/`DE0` that updateAirCam and updateHalfPipeCam last evaluated) look like debug getters with no callers. `func_001673B8(void*, ...)` is a variadic stub that returns its first argument.

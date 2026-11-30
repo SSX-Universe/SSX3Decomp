@@ -18,6 +18,7 @@ public:
 // is declared.
 class cCubicSplineInterpolant {
 public:
+    cCubicSplineInterpolant();
     void calculateSplines(); // PSP name
     float evaluate(float x); // PSP name
     void addPoint(float x, float y); // PSP name

@@ -113,7 +113,6 @@ public:
     /* 0xB4 */ bool bStreamIsReady;
     /* 0xB8 */ char Unknown0B8[0x8];
     /* 0xC0 */ cDEFAULT_3ChaseAlgorithm ResultAlgorithm;
-    /* 0x400 */ char Unknown400[0x50]; // ResultAlgorithm is declared up to here
     /* 0x450 */ eCamShakeType DominantCamShakeType; // PSP 0x440
     /* 0x454 */ float MaxShakeVariance;             // PSP 0x444
     /* 0x458 */ bool DoingCamShake;                 // PSP 0x448
