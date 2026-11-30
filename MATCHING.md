@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,919 | 45.80% |
-| Partial | 134 | 0.89% |
-| Not started | 8,054 | 53.31% |
+| Matching | 6,932 | 45.89% |
+| Partial | 138 | 0.91% |
+| Not started | 8,037 | 53.20% |
 | **Total** | **15,107** | |
 
-Code matched: 879,512 of 3,330,556 bytes (26.41%).
+Code matched: 883,712 of 3,330,556 bytes (26.53%).
 
 ## Per-file summary
 
@@ -119,6 +119,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
 | `movie/ps2/ps2videodriver` | 18 | 0 | 7 | 25 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
+| `world/world` | 18 | 0 | 1 | 19 |
 | `be/beintscore` | 17 | 0 | 6 | 23 |
 | `luno/lunotable` | 17 | 0 | 10 | 27 |
 | `render/font` | 16 | 1 | 4 | 21 |
@@ -131,10 +132,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
-| `world/world` | 16 | 0 | 3 | 19 |
 | `camera/camera` | 15 | 0 | 8 | 23 |
 | `camera/trigger/cameratriggerlist` | 15 | 0 | 2 | 17 |
 | `object/effectmodifier` | 15 | 0 | 9 | 24 |
+| `sound/icepick/worldsound` | 12 | 3 | 2 | 17 |
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
 | `ai/control/boardpresscontrol` | 14 | 0 | 5 | 19 |
 | `ai/control/spincontrol` | 12 | 2 | 5 | 19 |
@@ -161,6 +162,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderhandler` | 11 | 0 | 7 | 18 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
+| `intersect/intersect` | 10 | 1 | 0 | 11 |
 | `main/ssxapp` | 11 | 0 | 6 | 17 |
 | `object/animnode` | 10 | 1 | 3 | 14 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
@@ -179,7 +181,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterman` | 10 | 0 | 8 | 18 |
 | `be/bedbreward` | 9 | 0 | 4 | 13 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
-| `intersect/intersect` | 9 | 0 | 2 | 11 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
@@ -289,7 +290,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bezierman` | 2 | 0 | 1 | 3 |
 | `scripter/scriptobjrider` | 2 | 0 | 1 | 3 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
-| `sound/icepick/worldsound` | 2 | 0 | 15 | 17 |
 | `sound/ps2soundman` | 2 | 0 | 10 | 12 |
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
@@ -27625,7 +27625,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/intersect`
 
-9 matching, 0 partial, 2 not started (11 total)
+10 matching, 1 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27635,9 +27635,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `StaticObjectCallback::intersectinstance(tInstanceRecord *) const` | Matching | 100.00% | 496 |
 | `cBXNash::terrainIntersect(cWorldIntersectType &, tIntersectInfo *, int, tIntHint *)` | Matching | 99.86% | 2776 |
 | `cBXNash::staticObjectIntersect(cWorldIntersectType &, tIntersectInfo *, int, bool)` | Matching | 99.84% | 2448 |
+| `intersect::instanceIntersect(cWorldIntersectType &, tInstanceRecord *, tIntersectInfo *, int, int)` | Matching | 99.82% | 2208 |
 | `cBXNash::getGroundHeight(t4Vector const &, t4Vector &, t4Vector &)` | Matching | 99.54% | 872 |
 | `cBXNash::initTheAIFwdDiffCache` | Matching | 99.50% | 80 |
 | `TerrainCallback::intersectpatch(tPatchRecord *) const` | Matching | 99.29% | 560 |
+| `intersect::staticSplineSegmentIntersect(tSplineSegmentRecord *, tBoundBox const &, t4Vector const &, bool &, float &, tIntersectInfo *)` | Partial | 84.85% | 2104 |
 
 ### `intersect/nash`
 
@@ -30401,12 +30403,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldsound`
 
-2 matching, 0 partial, 15 not started (17 total)
+12 matching, 3 partial, 2 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWorldSound::PurgeWorldAudioFile(char *, tResourceID)` | Matching | 100.00% | 32 |
 | `cWorldSound::GetAudioVolumeTriggers(tInstanceRecord *, int &, int &, int &, int &)` | Matching | 100.00% | 296 |
+| `cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio *, t3Vector &, t3Vector &)` | Matching | 99.30% | 584 |
+| `cWorldSound::RemoveInstanceFromGrid(tInstanceAudio *)` | Matching | 99.11% | 448 |
+| `cAudioOverlapList::update(t4Vector const &)` | Partial | 98.39% | 496 |
+| `cWorldSound::CalculateVolume(float, float)` | Matching | 98.25% | 256 |
+| `cWorldSound::TriggerWorldAudio(t4Vector const &, int)` | Matching | 97.92% | 192 |
+| `cWorldSound::RemoveInstanceFromOverlapList(tInstanceAudio *)` | Matching | 97.06% | 136 |
+| `cWorldSound::DesolveAudioFile(char *)` | Matching | 96.43% | 112 |
+| `cWorldSound::CreateAudioGrid(char *, tInstanceAudio *, int)` | Matching | 96.15% | 104 |
+| `cWorldSound::ResolveAudioFile(char *, tResourceID)` | Partial | 94.79% | 208 |
 | `cWorldSound::cWorldSound(bool)` | Matching | 93.75% | 64 |
+| `cWorldSound::~cWorldSound(void)` | Matching | 90.00% | 40 |
+| `cWorldSound::InitWorldAudioFile(char *, tResourceID)` | Matching | 90.00% | 40 |
+| `cWorldSound::AddInstanceToGrid(tInstanceAudio *)` | Partial | 88.06% | 248 |
 
 ### `sound/icepick/worldtriggermanager`
 
@@ -31994,14 +32009,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/world`
 
-16 matching, 0 partial, 3 not started (19 total)
+18 matching, 0 partial, 1 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorld::resetMap` | Matching | 100.00% | 296 |
 | `cWorld::getWScriptHeaderId(tInstanceRecord const *, int) const` | Matching | 100.00% | 48 |
-| `cWorld::getSphereTreeInfo(tInstanceRecord const *)` | Matching | 100.00% | 16 |
 | `cWorld::getPolyModelInfo(tInstanceRecord const *)` | Matching | 100.00% | 16 |
+| `cWorld::getSphereTreeInfo(tInstanceRecord const *)` | Matching | 100.00% | 16 |
 | `cWorld::getWScriptScript(tResourceID const &)` | Matching | 100.00% | 56 |
 | `cWorld::cWorld(void)` | Matching | 97.80% | 184 |
 | `cWorld::~cWorld(void)` | Matching | 97.45% | 160 |
@@ -32014,6 +32029,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorld::getMissionScripts(unsigned int) const` | Matching | 91.67% | 48 |
 | `cWorld::init` | Matching | 87.50% | 32 |
 | `cWorld::update` | Matching | 87.50% | 32 |
+| `tSphTreeList::getMeshTree(int)` | Matching | 83.33% | 24 |
+| `tPolyModelList::getMeshPolyModel(int)` | Matching | 83.33% | 24 |
 
 ### `world/worldcache`
 
