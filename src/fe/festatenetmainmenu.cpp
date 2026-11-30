@@ -13,6 +13,7 @@
 #include "fe/festatenethelppopup.h"
 #include "fe/festatenetconfig.h"
 #include "fe/festateoptions.h"
+#include "fe/festatemainmenu.h"
 #include "ui/uitext.h"
 #include "ui/uistatestack.h"
 
@@ -27,6 +28,22 @@ INCLUDE_RODATA("fe/festatenetmainmenu", D_00465530);
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__22cFEStateOnlineMainMenuP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C0138__22cFEStateOnlineMainMenuP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateOnlineMainMenu::func_001C0138(cUIState* popup, unsigned int event)
+{
+    if (event == 0xF) {
+        cFEStateNet::onPopupEvent(popup, 0xF);
+        Unknown6B0 = 1;
+        if (func_001A8A40(new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine))) {
+            BuddyMan::func_unknownInstance()->func_00261408();
+            D_004A3028->func_0025B800();
+            func_002636F0(func_002591B8(), 0);
+        }
+    } else {
+        cFEStateNet::onPopupEvent(popup, event);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C0218);
 
@@ -933,6 +950,34 @@ int cFEStateNetNews::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned in
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001A8E40__15cFEStateNetNewsiPv);
+#ifdef SKIP_ASM
+// 93.9%: same logic; retail places the base-class call before the shared "return 0" and branches over it. See
+// docs/problematic_functions.md (fe/festatenetmainmenu func_001A8E40__15cFEStateNetNews).
+int cFEStateNetNews::func_001A8E40(int event, void* data)
+{
+    if (event == 0xE2) {
+        cUITextScroll* scroll =
+            static_cast<cUITextScroll*>(mpScreen->getObjectByHashName(GetHashValue32("TextScroll_News")));
+        if (scroll) {
+            // Each blank line becomes two carriage returns and each other line break a space.
+            cBXString text(static_cast<online::NewsEvent*>(data)->Text);
+            int pos;
+            while ((pos = text.find('\n', 0)) != -1) {
+                int next = pos + 1;
+                if (text.Str[next] == '\n') {
+                    text.setAt(pos, '\r');
+                    text.setAt(next, '\r');
+                } else {
+                    text.setAt(pos, ' ');
+                }
+            }
+            scroll->func_003A19F8(text);
+        }
+        return 0;
+    }
+    return cFEStateNet::func_001A8E40(event, data);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__15cFEStateNetNewsP8cUIState);
 #ifdef SKIP_ASM

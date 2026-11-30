@@ -1084,3 +1084,9 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   returns out separately.
 - **Tried:** switch with returns (73%), if/else-if chain (27%), if + conditional return (27%), switch with a result
   variable (35%).
+## fe/festatenetmainmenu: func_001A8E40__15cFEStateNetNewsiPv
+
+- **Best:** 93.9% (`scripts/check_func.py fe/festatenetmainmenu func_001A8E40__15cFEStateNetNewsiPv`).
+- **Differs:** only block layout: retail ends the base-class call with a branch over a separate `return 0` that the
+  null-scroll path takes; ours shares one exit. The text loop and calls are identical.
+- **Tried:** if/return base (93.9%), a result variable (93.9%), an early return for a null scroll (90.1%).
