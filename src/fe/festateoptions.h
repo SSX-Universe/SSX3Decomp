@@ -30,7 +30,10 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
     virtual void onCreateScreen();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     void updateWidget();
+    void setSoundMode(unsigned int mode); // PSP name
 };
 
 // The controller options screen (PSP class). Only what decompiled code uses is declared.
@@ -63,6 +66,14 @@ public:
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual void onCreateScreen();
+    void updateWidget(); // PSP name
+
+    // PSP names: the rows of the language, speed unit and screen shape lists, or -1.
+    /* 0x48 */ signed char mLanguageSlot;
+    /* 0x49 */ signed char mSpeedSlot;
+    /* 0x4A */ signed char mScreenSlot;
 };
 
 // The heads-up display options screen (PSP class). Only what decompiled code uses is declared.
@@ -84,6 +95,7 @@ class cFEStateOptionsDeviceSelect : public cFEMemCard {
 public:
     cFEStateOptionsDeviceSelect(cUIEngine* engine, int type, bool isSaveScreen, bool online);
 
+    virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
     virtual void updateDone();
@@ -102,6 +114,15 @@ extern int D_004A14D4;
 extern int D_004A14D8;
 extern int D_004A14DC;
 extern int D_004A14D0;
+// String tables of the game options rows (unnamed): the label, list and help widget names by slot, then the
+// label and help string names by row (language, speed units, screen shape).
+extern const char* D_00440FB8[];
+extern const char* D_00440FC8[];
+extern const char* D_00440FD8[];
+extern const char* D_00440FE8[];
+extern const char* D_00440FF8[];
+// The opaque white used for static text colours (unnamed; also ui/uitext).
+extern tARGB D_004C66C8;
 // The two control layout picture names.
 extern const char* D_004A15BC;
 extern const char* D_004A15C0;

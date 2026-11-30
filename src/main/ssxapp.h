@@ -36,6 +36,7 @@ public:
     void startGameLoad();
     void initload();
     void initLocale();
+    void activateBEOptions();
     void startFELoad();
     cBE* getBE() { return BE; }
     cInput* getInput(int index) { return Inputs[index]; }

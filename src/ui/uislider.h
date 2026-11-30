@@ -11,6 +11,10 @@ public:
     virtual void setUIData(tUIBaseObject* data);
     virtual bool onInput(const cUIInput* input);
 
+    int getValue() const { return mValue; } // PSP name
+    void setValue(int value) { mValue = value; } // PSP name
+    void setNumValues(int numValues) { mNumValues = numValues; } // PSP name
+
     /* 0x74 */ int mValue;
     /* 0x78 */ int mNumValues;
     /* 0x7C */ int mStartPixel;

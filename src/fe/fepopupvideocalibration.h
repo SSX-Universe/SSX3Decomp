@@ -8,6 +8,10 @@
 // placeholder.
 class cFEPopupVideoCalibration : public cUIState {
 public:
+    cFEPopupVideoCalibration(cUIEngine* engine, cUIState* parentState) : cUIState(engine, parentState)
+    {
+        setHashName(0x1B);
+    }
     virtual void onCreateScreen();
 
     /* 0x48 */ char Unknown048;
