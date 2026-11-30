@@ -91,6 +91,12 @@ static inline float kph2cps(float kph)
 {
     return kph * (100.0f / 3.6f);
 }
+
+// cps2kph in the PSP build.
+static inline float cps2kph(float cps)
+{
+    return cps * (3.6f / 100.0f);
+}
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupChaseData__21cLookAtChaseAlgorithmR11cChaseSetupffffffff);
@@ -290,7 +296,56 @@ void cLookAtChaseAlgorithm::updateFOVWithSpeed(const cChaseSetup& setup, float s
 }
 #endif
 
+#ifdef SKIP_ASM
+// Moves current toward target, keeping smoothness of the old value, and returns the new value (a global helper in the
+// PSP build).
+static inline float asymptote(float& current, float target, float smoothness)
+{
+    current = smoothness * current + (1.0f - smoothness) * target;
+    return current;
+}
+
+// 3t^2 - 2t^3, held at 1 (a global helper in the PSP build; scriptcontroller.cpp has the same static copy, to be
+// shared once #3292, which edits that file, has landed).
+static inline float smoothStep_0_to_1(const float t)
+{
+    float s = 3.0f * (t * t) - 2.0f * (t * t) * t;
+    if (s > 1.0f) {
+        s = 1.0f;
+    }
+    return s;
+}
+#endif
+
 INCLUDE_ASM("camera/race/racealgorithms", updateHandplant__21cLookAtChaseAlgorithmRC11cChaseSetupffffffff);
+#ifdef SKIP_ASM
+// Holds the look direction while handplanting, then blends the camera back to its chase position over blendTime
+// seconds; raises the camera while handplanting and lets the rise decay afterwards.
+void cLookAtChaseAlgorithm::updateHandplant(const cChaseSetup& setup, float a, float b, float c, float blendTime,
+                                            float rise, float riseSmoothness, float riseDecay, float h)
+{
+    if (setup.Handplanting) {
+        LastHandplantLook = CamTargetPos - Position;
+        SecondsSinceLastHandplant = 0.0f;
+    } else if (SecondsSinceLastHandplant < 5.0f) {
+        SecondsSinceLastHandplant += 1.0f / 60.0f;
+        if (SecondsSinceLastHandplant < blendTime) {
+            float blend = smoothStep_0_to_1(SecondsSinceLastHandplant / blendTime);
+            Position = (1.0f - blend) * (CamTargetPos - LastHandplantLook) + blend * Position;
+        }
+    }
+    LastRiderPos = setup.TPos;
+    float handplantRise;
+    if (setup.Handplanting) {
+        handplantRise = riseSmoothness * LastHandplantRise + (1.0f - riseSmoothness) * rise;
+    } else {
+        handplantRise = riseDecay * LastHandplantRise;
+    }
+    LastHandplantRise = handplantRise;
+    Position.z += handplantRise;
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", func_001635C0__Fv);
 #ifdef SKIP_ASM
@@ -345,8 +400,70 @@ cCubicSplineInterpolant* func_001635F0()
 INCLUDE_ASM("camera/race/racealgorithms", updateAirCam__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
 
 INCLUDE_ASM("camera/race/racealgorithms", updateViewCam__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
+#ifdef SKIP_ASM
+// Moves the camera smoothly to a view offset while the rider is on a flex rail: back along the look, up, and to the
+// side.
+void cLookAtChaseAlgorithm::updateViewCam(const cChaseSetup& setup, float sideDist, float backDist, float upDist,
+                                          float smoothness)
+{
+    bool onFlexRail = Target->isRidingFlexRail();
+    t4Vector look = Position - CamTargetPos;
+    float target = onFlexRail ? 1.0f : 0.0f;
+    float factor = asymptote(ViewCamLastFactor, target, smoothness);
+    t4Vector move = factor * backDist * !look;
+    move.z += factor * upDist;
+    const t4Vector& zAxis = t4Vector::ZAxis;
+    t4Vector side = zAxis % move;
+    if (side * side > 0.0f) {
+        side *= factor * sideDist / ~side;
+    }
+    Position += move + side;
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateSlowSpeedCam__21cLookAtChaseAlgorithmRC11cChaseSetupfff);
+#ifdef SKIP_ASM
+// Below a speed (and not airborne or handplanting), blends the camera toward the look it had when it slowed down,
+// over blendInTime seconds, and back out over blendOutTime seconds.
+void cLookAtChaseAlgorithm::updateSlowSpeedCam(const cChaseSetup& setup, float slowSpeed, float blendInTime,
+                                               float blendOutTime)
+{
+    bool slow = cps2kph(setup.TargetSpeed) < slowSpeed && !setup.Airborne && !setup.Handplanting;
+    if (SlowCamState == CABS_FullyOut && slow) {
+        SlowCamState = CABS_BlendingIn;
+        SlowCamBlend = 0.0f;
+        SlowCamEnterLook = CamTargetPos - Position;
+    } else if (SlowCamState == CABS_FullyIn && !slow) {
+        SlowCamState = CABS_BlendingOut;
+        SlowCamBlend = 1.0f;
+    } else if (SlowCamState == CABS_BlendingIn && !slow) {
+        SlowCamState = CABS_BlendingOut;
+    } else if (SlowCamState == CABS_BlendingOut && slow) {
+        SlowCamState = CABS_BlendingIn;
+    }
+    if (SlowCamState == CABS_BlendingIn) {
+        SlowCamBlend = EA::Math::fMin(SlowCamBlend + (1.0f / 60.0f) / blendInTime, 1.0f);
+        if (SlowCamBlend == 1.0f) {
+            SlowCamState = CABS_FullyIn;
+        }
+    } else if (SlowCamState == CABS_BlendingOut) {
+        SlowCamBlend = EA::Math::fMax(SlowCamBlend - (1.0f / 60.0f) / blendOutTime, 0.0f);
+        if (SlowCamBlend == 0.0f) {
+            SlowCamState = CABS_FullyOut;
+        }
+    }
+    if (SlowCamState != CABS_FullyOut) {
+        float blend = smoothStep_0_to_1(SlowCamBlend);
+        t4Vector look = CamTargetPos - Position;
+        t4Vector newLook = (1.0f - blend) * look + blend * SlowCamEnterLook;
+        newLook *= (0.5f * ~look + 0.5f * ~newLook) / ~newLook; // makeLength in the PSP build
+        CamTargetPos = (1.0f - blend) * CamTargetPos + blend * setup.TPos;
+        Position = CamTargetPos - newLook;
+    }
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateRailCam__21cLookAtChaseAlgorithmRC11cChaseSetupff);
 
@@ -537,6 +654,17 @@ void cLookAtChaseAlgorithm::calcPitchHeading(bool snap)
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", calcLookVectorFromPitchAndHeading__21cLookAtChaseAlgorithmP8t4Vector);
+#ifdef SKIP_ASM
+// The camera's look direction: the X axis turned by the pitch about Y, then by the heading about Z.
+void cLookAtChaseAlgorithm::calcLookVectorFromPitchAndHeading(t4Vector* look)
+{
+    t4Matrix rotation;
+    rotation.setIdentity();
+    rotation.preRotate(t4Vector::YAxis, -Pitch);
+    rotation.preRotate(t4Vector::ZAxis, -Heading);
+    *look = rotation.getXAxis();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", snap__21cLookAtChaseAlgorithmi);
 

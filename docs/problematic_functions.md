@@ -18,9 +18,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | sound/ssxAudio | `UpdateMix__9cSSXAudio` | 80.05% | equivalent | Same logic; retail reaches mMixFinalValue through the mMixLevel pointer (+0x5C) and strength-reduces one pointer fewer, so the loop registers differ. Tried a volume-control reference and the reversed comparison |
 | sound/ssxAudio | `GetClosestCamera__9cSSXAudioP8t4Vector` | 93.93% | equivalent | Retail zeroes the result straight into v0 and has no extra move or branch at the end. Tried early returns, ternaries, a negated return, if/else and several local orders |
 | camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
-| camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 92.67% | equivalent | Order of two stores and of the `this` argument move around the VU0 block |
+| camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 97.5% | equivalent | Store order around the VU0 block (92.67% before operator- became non-volatile) |
 | camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 91.20% | equivalent | Float register choice, scheduling around the airborne branch and of the last store |
-| camera/race/racealgorithms | `updateRotation__21cLookAtChaseAlgorithmf` | 98.48% | equivalent | Register choice in two 128-bit copies; everything else matches |
 | camera/script/scriptcontroller | `update__19cLazyChaseAlgorithm` | 95.58% | equivalent | compare scheduling and register choice |
 | camera/script/scriptcontroller | `snap__19cLazyChaseAlgorithmi` | 94.95% | equivalent | register choice |
 | camera/script/scriptcontroller | `update__23cLookBackChaseAlgorithm` | 93.56% | equivalent | Instruction order only |
@@ -49,7 +48,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/festatebigradio | `updatePlayListCheckMarks__19cFEStateRequestLine` | 88.76% | equivalent | **MATCHES with -g** (flag on hold; see docs/notes/compiler_versions.md). Same size; only the row test block differs: ours schedules `li a1,1` and the loop increment above the branch and keeps the icon in a2 (retail a3). Tried: index local, the sum written twice, reversed compare, swapped operands, continue form, a song getter, unsigned song, setVisible before reading the song (worse) |
 | object/flexbridgenode | `applyForce__15cFlexBridgeNodeRC14tIntersectInfoRC8t4Vector` | 95.87% | equivalent | Same instructions and frame; retail computes the node address twice (two `mult` by 0x50, the F one in a3 and the T one in a1) and hoists both, with the 0x50 constant, above the invMult/scale, where ours computes it once. Tried (10): nodes[index] twice through a Nodes local (two mults, but late: 92%), Mesh.Nodes[index] twice, node reference or pointer, separate F/T references or pointers, a ForceScale local, a torque local |
 | object/flexbridgenode | `updateIntersectInfo__15cFlexBridgeNodeR14tIntersectInfo` | 95.35% | equivalent | Same VU0 sequence; retail's frame is 0x10 smaller (it reuses the slot of the XAxis * W temporary for the arm vector and the position's slot for the velocity) and keeps the XAxis address in a register. Tried (10): an index and nodes local (needed for the load order), reusing the position or a named arm vector, uninitialised declarations, one declaration statement, const reference bindings, the whole cross term inline |
-| object/flexrailnode | `__15cSpringRailNodeP15tInstanceRecordPC19tMakeSpringRailData` | 98.25% | equivalent | Only the closing loop that sets each node's V to the next P minus its own: retail increments the index right after loading Nodes, ours after the vector copy, and v0/a0 swap roles. Tried (8): a delta local, node and next-node references, a node pointer, reusing the first loop's index, a while loop, j + 1 < NumNodes |
 | fe/festatecharequip | `updateHeading__17cFEStateCharEquipi` | 98.95% | equivalent | Register choice only: retail keeps the bolt index in a0 and sets the lookup call's db argument before the folder one. Tried: an inline getBolt in several forms (early return, ternary, preset null), a getName inline, a separate index inline, caller-side locals |
 | fe/festatecharequip | `func_0019A798__17cFEStateCharEquip` | 96.90% | equivalent | Same size; only branch forms differ in the help choice on an invalid row (retail uses beql with the string address in the delay slot). Tried: if/else chains in three orders, ternaries, a help local per branch and direct calls |
 | fe/festatecharequip | `func_0019A4E8__17cFEStateCharEquipb` | 88.89% | equivalent | Saved-register choice (retail shares s0 between the delay argument and the name buffer) and the digit loop's increment block. Tried: for/while/continue loops, a buffer local at two places, a digit local, a part pointer |
@@ -65,8 +63,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | ai/rider | `initForMission__6cRiderRC8t4Matrix` | 92.86% | equivalent | `mat * t4Vector::XAxis` (vector.h's VU0 matrix-vector product): retail materialises &XAxis with lui/addiu and loads `lqc2 vf8, 0(v0)`, and loads RiderMetrix after the asm; our "m" operand folds %lo(XAxis) into the lqc2 and schedules the RiderMetrix load first. Tried: a reference local for XAxis, an "r"(&v) form of the operator (91.5%) |
 | ai/rider | `cleanupAfterPutAt__6cRiderb` | 95.8% | equivalent | Only the first instruction of the reset branch: retail puts `lw a0, SSXApp` in the beqz delay slot, ours the `this + 0x6C0` adjust for the getAIIndex virtual call. Tried: locals for the controller, the game and the app, a cBeing cast |
 | ai/ai | `InitPlayers__3cAI` | 94.14% | equivalent | Register allocation: retail keeps the player counter in $fp and the human count on the stack; ours is the other way round, which also swaps two saved registers and adds two instructions. Tried: declaration order, const/reference count, no count local, counter increment placement, indexing the arrays by each counter |
-| ai/ai | `teleportRiderToEnd__3cAIi` | 98.46% | equivalent | Only the order of two instructions after the direction subtraction: retail forms the Riders base address between the `sqc2` and the `lq` copy. Tried: assignment and constructor forms, an early declaration, getRider(), a Riders local or reference |
-| ai/ai | `teleportRiderToEndInPosition__3cAIi` | 95.71% | equivalent | Instruction order only: retail loads 1.0f and the startPos address before the direction subtraction. Tried: moving the PenaltyTick store, break against return, the loop condition form |
 | main/sectionman | `activate__11cSectionMan13eBELocationID15eSectionManMode` | 98.23% | equivalent | Only the `sky != 49` test after setSky differs: retail does `xori v0,s6,0x31; beqz`, ours `li v0,0x31; beq` (one instruction shorter). Everything else matches with `int sky = 49; if (...)`, which may help load too. Tried: bool and int locals, inline predicates, `sky ^ 49`, `== false` forms and ternary sky declarations; separate locals get hoisted above the loop |
 | main/sectionman | `load__11cSectionMan13eBELocationID15eSectionManMode` | 92.90% | equivalent | Retail keeps the sky default (0x31) and the loop constants in s5-s7 and builds the -1 compare differently; ours shifts the saved registers by one. Tried (3): mode in place or a new variable, the sky default as if or ternary |
 | fe/festateruleselect | `onGainFocus__22cFEStateBraggingRightsP8cUIState` | 93.78% | equivalent | Branch layout of the two "waiting" tests only (after the first playFrame retail jumps past the second test) |
@@ -120,6 +116,12 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 - vector.h: the existing VU0 t4Vector operators, and #1544's t4Matrix operator=, operator*=(float) (its
   float goes through a temp register to match retail's registers) and setOffset, and #1563's t4Vector
   operator+ and operator*(float) (not volatile, so constant loads can move above it, as in retail).
+- vector.h: operator- is no longer volatile and has a "memory" clobber, like operator+ (opus-2): matched
+  cLookAtChaseAlgorithm::updateRotation, cAI::teleportRiderToEnd and teleportRiderToEndInPosition,
+  cRailslideMotion::getRailUpNorm and the cSpringRailNode ctor. Without the clobber,
+  cWorldSphTree::IsInBoxTransformed, cMoveNode::updateOverlapSystem and tParticleEmitter::setColour stop matching.
+- vector.h: t4Matrix::operator*=(const t4Matrix&) (VU0 product in place) and eamath.h t4Matrix::preRotate (PSP
+  names), added for cLookAtChaseAlgorithm::calcLookVectorFromPitchAndHeading.
 - vector.h: operator+ now has a "memory" clobber too (cAnimModel::applyOffset reloads its matrix pointer after
   the add; all dependent units were rechecked with no lost matches).
 - vector.h: the t4Vector dot product `operator*(const t4Vector&, const t4Vector&)`, added for
@@ -500,13 +502,6 @@ stride local, a cached loop bound, and the order of the statements before the lo
 - **Tried (about 15):** levels and count locals, byte-offset and tLevel-pointer arithmetic, one running byte cursor
   (from data+0x70, or advanced through every MEM_copy).
 
-## cLookAtChaseAlgorithm::updateRotation (camera/race/racealgorithms, 0x00165540) - 98.48%
-
-- **Differs:** only registers in the 128-bit copies of the offset and of t4Vector::XAxis: retail holds the XAxis
-  address in v1 and copies through a0 (offset) and v0 (XAxis); the compiled code uses a1, v0 and v1.
-- **Tried:** XAxis as a reference, pointer or value local, declared before or after the subtraction; copy
-  construction and assignment; inline helpers for the two copies (much worse); height read before the copy.
-  The XAxis reference must be declared before the subtraction (otherwise its address isn't loaded early: 82%).
 ## cMultiSplineModifier::render (object/splinemodifier, 0x0035B418) - 97.08%
 
 - **Differs:** the same pattern as cLookAtChaseAlgorithm::snapCurrent: across the inner GetNetMatrix call retail
@@ -549,15 +544,6 @@ sets a0 (palette) before a1 (zero); ours sets a1 first.
 Tried (about 10): the palette as char, unsigned char, unsigned int or byte-quad array, a local clear inline,
 casts on both arguments, &palette[0], a palette size local, an image size local (much worse). UVScale needs
 a t2Vector local assigned member by member (matches).
-
-## cRailslideMotion::getRailUpNorm (ai/motion/railslidemotion, 0x0013BD80), 97.34%
-`getRailUpNorm__16cRailslideMotionRC8t4Vector`. Same behaviour. Retail loads the address of t4Vector::ZAxis into a
-register (lui/addiu, then `lqc2 0(v0)`; ours folds `%lo` into the lqc2) and loads the 0.0f of the later compare
-above the vector subtract. It MATCHES when `operator-` in include/vector.h is non-volatile asm with an
-offsettable first operand (`"o"(a)`), but then cWorldSphTree::IsInBoxTransformed (intersect/worldsphtree) drops to
-97.74%: the non-volatile part causes that. `"o"` with volatile keeps IsInBoxTransformed matching and gets this
-function to 98.47% (only the 0.0f load position and one register differ). Also tried: -fforce-addr alone, a
-reference local for ZAxis, locals for the scaled vector, the difference, the dot product and the 0.0f.
 
 ## object/splinemodifier: `updateOverlapSystem__20cMultiSplineModifier` (94.55%)
 
@@ -737,7 +723,9 @@ handlers func_003825F8/func_00382688 drive the same state words); the real decla
 Same behaviour and the same shape as cSplineModifier::updateIntersectInfo (above), per node of the copy that was hit.
 The only difference: the two stores that copy the rotated spin vector (to sp+0x20 and sp+0x10) are in the other order.
 Tried: the rotated vector in its own local (98.22%), a copy into a spin local (99.87%), offset declared early (99.14%).
-## camera/race/racealgorithms: `updatePitchBlending__21cLookAtChaseAlgorithmffff` (95.44%)
+## camera/race/racealgorithms: `updatePitchBlending__21cLookAtChaseAlgorithmffff` (99.1%)
+
+99.1% since vector.h's operator- became non-volatile with a "memory" clobber (95.44% before). The notes below are from the 95.44% version.
 
 Same instructions and stack layout; only the float register allocation differs. Retail keeps the chosen max angle in fs2,
 the shared 1.0f in fs1 and the old Pitch in fs3. Ours uses fs1, fs3 and fs2, which also moves the `a0`/`a1` setup for the

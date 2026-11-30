@@ -29,6 +29,13 @@ public:
     virtual void unknownSlot15(); // getApexTime
     virtual void unknownSlot16(); // getHalfPipeNormal
     virtual float getBoostWarp(); // slot 17
+    virtual float getCrouch();
+    virtual bool isAirPredictorDone();
+    virtual void unknownSlot20(); // getSurfaceType
+    virtual float getVerticalJump();
+    virtual bool didPop();
+    virtual float getLandingAngle();
+    virtual bool isRidingFlexRail(); // slot 24
     // vtable pointer at 0x0
 };
 

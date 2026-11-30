@@ -417,6 +417,14 @@ public:
     /* 0x48 */ float DerrivativeFactor;
 };
 
+// Where a camera blend is (PSP debug info).
+enum eCamAttributeBlendState {
+    CABS_BlendingIn = 0,
+    CABS_BlendingOut = 1,
+    CABS_FullyIn = 2,
+    CABS_FullyOut = 3,
+};
+
 // A chase camera that looks at the rider.
 class cLookAtChaseAlgorithm : public cChaseAlgorithm {
 public:
@@ -542,7 +550,8 @@ public:
     /* 0x2AC */ float SecondaryShakeYCounter;
     /* 0x2B0 */ float SecondaryShakeZCounter;
     /* 0x2B4 */ float ShakeBlendOutTime;
-    /* 0x2B8 */ char Unknown2B8[0x8];
+    /* 0x2B8 */ float LastHandplantRise;
+    /* 0x2BC */ float SteerTime;
     /* 0x2C0 */ int FramesSinceHandplant;
     /* 0x2C4 */ int AirCamSetupCountdown;
     /* 0x2C8 */ int JiggleFrameCount;
@@ -552,10 +561,14 @@ public:
     /* 0x2D8 */ bool HalfPipeCamInitialized;
     /* 0x2DC */ bool BoostingLastFrame;
     /* 0x2E0 */ bool ApplyingAirFunc;
-    /* 0x2E4 */ char Unknown2E4[0x8];
-    /* 0x2EC */ bool ShakingLastFrame; // PSP 0x2D7
-    /* 0x2F0 */ bool DoSnap; // PSP 0x2D8
-    /* 0x2F4 */ char Unknown2F4[0x10];
+    /* 0x2E4 */ bool HitGroundSinceStartingAirFunc;
+    /* 0x2E8 */ bool ApplyingFullAirFunc;
+    /* 0x2EC */ bool ShakingLastFrame;
+    /* 0x2F0 */ bool DoSnap;
+    /* 0x2F4 */ float Setup_Boost;
+    /* 0x2F8 */ float Setup_VisualBoost;
+    /* 0x2FC */ bool Setup_IsTargetHandplanting;
+    /* 0x300 */ eCamAttributeBlendState SlowCamState;
     /* 0x304 */ cCubicSplineInterpolant AirTargetSpline; // PSP 0x2EC
     /* 0x310 */ cCubicSplineInterpolant AirPositionSpline;
     /* 0x31C */ cCubicSplineInterpolant FullAirTargetSpline;

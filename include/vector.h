@@ -250,15 +250,18 @@ inline t3Vector& t3Vector::operator=(const t4Vector& v)
 }
 
 // VU0 vector math: like the EA::Math helpers, these are inline asm in the original.
+// Not volatile, with a "memory" clobber like operator+: retail schedules independent float work between the
+// subtract and the copy of its result (cLookAtChaseAlgorithm::updateRotation, cAI::teleportRiderToEnd).
 inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;
-    asm volatile("lqc2 $vf3, %1\n"
+    asm("lqc2 $vf3, %1\n"
                  "lqc2 $vf4, %2\n"
                  "vsub.xyzw $vf5, $vf3, $vf4\n"
                  "sqc2 $vf5, %0"
                  : "=m"(result)
-                 : "o"(a), "o"(b));
+                 : "o"(a), "o"(b)
+                 : "memory");
     return result;
 }
 
@@ -647,6 +650,46 @@ struct __attribute__((aligned(16))) t4Matrix {
     // Rotation by angle radians about axis (unit length, w 0), with no offset (t4mat::setRotation in the PSP
     // build). Defined in eamath.h.
     inline void setRotation(const t4Vector& axis, float angle);
+    // Rotates the matrix about axis by angle, keeping its offset (t4mat::preRotate in the PSP build). Defined in
+    // eamath.h.
+    inline void preRotate(const t4Vector& axis, float angle);
+
+    // VU0 product in place: row i becomes other[i].x * this[0] + other[i].y * this[1] + other[i].z * this[2] +
+    // other[i].w * this[3] (t4mat::operator*=(const t4mat&) in the PSP build).
+    void operator*=(const t4Matrix& other)
+    {
+        asm volatile("lqc2 $vf4, 0x0(%0)\n"
+                     "lqc2 $vf5, 0x10(%0)\n"
+                     "lqc2 $vf6, 0x20(%0)\n"
+                     "lqc2 $vf7, 0x30(%0)\n"
+                     "lqc2 $vf8, 0x0(%1)\n"
+                     "lqc2 $vf9, 0x10(%1)\n"
+                     "lqc2 $vf10, 0x20(%1)\n"
+                     "lqc2 $vf11, 0x30(%1)\n"
+                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+                     "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf9x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf9y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf9z\n"
+                     "vmaddw.xyzw $vf13, $vf7, $vf9w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf10x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf10y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf10z\n"
+                     "vmaddw.xyzw $vf14, $vf7, $vf10w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf11x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf11y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf11z\n"
+                     "vmaddw.xyzw $vf15, $vf7, $vf11w\n"
+                     "sqc2 $vf12, 0x0(%0)\n"
+                     "sqc2 $vf13, 0x10(%0)\n"
+                     "sqc2 $vf14, 0x20(%0)\n"
+                     "sqc2 $vf15, 0x30(%0)"
+                     :
+                     : "r"(this), "r"(&other)
+                     : "memory");
+    }
 
     // The first three rows (t4mat::getXAxis, getYAxis and getZAxis in the PSP build).
     t4Vector getXAxis() const { return *reinterpret_cast<const t4Vector*>(Unknown00[0]); }
