@@ -8,12 +8,36 @@
 struct BuddyApiMsgT;
 struct BuddyApiRefT;
 
+// A message from another player (allocation tag "cPrivateMessage", July 17 name). Its first string is the
+// sender; only what decompiled code uses is declared.
+class cPrivateMessage {
+public:
+    cPrivateMessage(const char* sender, const char* text, const char* time)
+        : Unknown00(sender), Unknown04(text), Unknown08(time)
+    {
+    }
+    /* 0x0 */ cBXString Unknown00; // the sender
+    /* 0x4 */ cBXString Unknown04;
+    /* 0x8 */ cBXString Unknown08;
+    virtual ~cPrivateMessage(); // vtable pointer at 0xC
+};
+
+// A list of strings in the buddy list. Only what decompiled code uses is declared.
+struct tUnknownBuddyNameList {
+    /* 0x0 */ cBXString** mStart;
+    /* 0x4 */ cBXString** mFinish;
+
+    unsigned int size() const { return mFinish - mStart; }
+};
+
 // The buddy list (names from the July 17 prototype). Only the methods used by decompiled code are declared.
 class BuddyMan {
 public:
     // Creates the instance (allocation tag "BuddyMan", 0xF0 bytes) and stores it in D_004A3328; the constructor is
     // inline (unnamed).
     static void func_00260F80();
+    // The instance, made and reconnected when needed (inline in retail; no name known).
+    static BuddyMan* func_unknownInstance();
     bool func_00261460(); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
     void func_002613C8(); // unnamed
     void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
@@ -22,6 +46,20 @@ public:
     // Sets the buddy presence (unnamed): two numbers and up to three strings go into a tag field sent to the
     // buddy server when connected. The online screens pass (1, 0) or (0, 1), the chat room (1, 3, room name).
     void func_00262768(int state, int detail, const char* text0, const char* text1, const char* text2);
+    // Unnamed (see docs/unnamed_symbols.md). The buddy list is a DirtySock display list.
+    int func_00262598();                       // the number of buddies
+    const char* func_002625C8(int index);      // a buddy name, or 0
+    int func_00262400(int index);              // a flag of the buddy at index
+    int func_00262438(const char* name);       // func_00262400 of the buddy with this name
+    int func_002624F8(const cBXString* name);  // the index of the buddy with this name, or -1
+    void func_00262690(const char* player, const char* message); // unnamed; sends a message
+    bool func_00263128(const char* name);      // true when name is in Unknown0BC
+    bool func_002623B0(const char* name);      // true when this name is blocked
+    int func_00262938();                       // the number of messages
+    const cBXString* func_00263308(int index); // an entry of Unknown0BC, or 0
+    int func_00263338(int index);              // a test of the buddy at index
+    cPrivateMessage* func_00263630(int index); // the message at index, or 0
+    void func_002635A8(int index);             // deletes the message at index
     void onBuddySend(BuddyApiMsgT* msg);
     void onconnect(BuddyApiMsgT* msg);
     void onrosterupdate(BuddyApiMsgT* msg);
@@ -40,13 +78,17 @@ public:
 
     /* 0x00 */ char Unknown00[0x40];
     /* 0x40 */ int Unknown40; // -1 until set
-    /* 0x44 */ char Unknown44[0x84];
+    /* 0x44 */ char Unknown44[0x78];
+    /* 0xBC */ tUnknownBuddyNameList Unknown0BC;
+    /* 0xC4 */ char UnknownC4[0x4];
     /* 0xC8 */ int UnknownC8;
     /* 0xCC */ char UnknownCC[0xC];
     /* 0xD8 */ int UnknownD8;
     /* 0xDC */ char UnknownDC[0x4];
     /* 0xE0 */ int UnknownE0;
-    /* 0xE4 */ char UnknownE4[0xC];
+    /* 0xE4 */ char UnknownE4[0x4];
+    /* 0xE8 */ int UnknownE8;
+    /* 0xEC */ char UnknownEC[0x4];
 };
 
 // One online account's details as the create screens edit them (no source name). Size 0x50.
@@ -166,5 +208,19 @@ void func_002636F0(int* data, int unknown);
 // The lobby and buddy managers' instances (unnamed globals).
 extern LobbyMan* D_004A3028;
 extern BuddyMan* D_004A3328;
+
+inline BuddyMan* BuddyMan::func_unknownInstance()
+{
+    if (!D_004A3328) {
+        BuddyMan::func_00260F80();
+    }
+    if (!D_004A3328->func_00261460()) {
+        D_004A3328->func_002613C8();
+    }
+    if (!D_004A3328) {
+        D_004A3028->func_0025B800();
+    }
+    return D_004A3328;
+}
 
 #endif /* ONLINE_LOBBYMAN_H */

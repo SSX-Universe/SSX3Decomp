@@ -147,6 +147,7 @@ public:
     /* 0x7C */ cUIThing* mpUpArrow; // PSP 0x88
     /* 0x80 */ cUIThing* mpDownArrow;
     /* 0x84 */ cUIThing* mpHideOnEmpty;
+    /* 0x88 */ int mUnknown88; // the chat room sets 2
     void setValues(int offset, int numVisible, int num);
     void setScrollVisibile(bool visible);
 };

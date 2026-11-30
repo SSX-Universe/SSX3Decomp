@@ -80,6 +80,11 @@ public:
     void setReceivePrevCommand(bool receive) { mbReceivePrev = receive; }
     void setLayerOffset(int offset) { miLayerOffset = offset; }
     // Element type 3 is a string ID.
+    void setPopupTitle(unsigned int stringID)
+    {
+        mtTitle.eType = 3;
+        mtTitle.Data = stringID;
+    }
     void setPopupMessage(unsigned int stringID)
     {
         mtMessage.eType = 3;

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_001DB918", func_001DB918);
+INCLUDE_ASM("_Unknown/func_001DB918", _M_insert_aux__t6vector2ZPC15cPrivateMessageZt11BXAllocator1ZP9cBXStringPPC15cPrivateMessageRCPC15cPrivateMessage);
