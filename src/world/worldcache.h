@@ -34,12 +34,24 @@ struct tWorldMemBlock {
     /* 0x0C */ int iPad;
     /* 0x10 */ bool bActive;
     /* 0x14 */ tWorldMemBlock* pNext;
+
+    // Bytes to skip so that the next allocation is aligned.
+    int getPad(int align) const
+    {
+        int pad = 0;
+        int remainder = iOffset % align;
+        if (remainder != 0) {
+            pad = align - remainder;
+        }
+        return pad;
+    }
 };
 
 // Owns a pool of world memory blocks. Only what decompiled code uses is declared.
 class cWorldBlockAllocator {
 public:
     ~cWorldBlockAllocator();
+    tWorldMemBlock* getNewBlock(); // PSP name
     void init(unsigned int numBlock, unsigned int blockSize);
     void releaseBlock(tWorldMemBlock* block);
 
@@ -68,11 +80,21 @@ struct tWorldBlockMemType {
 // The allocator for one loaded section's memory. Only the members used by decompiled code are declared.
 class cSectionBlockAllocator {
 public:
-    void* getNewBlock(); // PSP name
     cSectionBlockAllocator(cWorldBlockAllocator* blockAllocator, unsigned int section);
     ~cSectionBlockAllocator();
     void releaseBlocks();
     void* allocate(unsigned int size, int flags); // PSP name (0x3A7878)
+    // Puts a fresh block at the head of the section's list and makes it the one to allocate from.
+    void addNewBlock()
+    {
+        tWorldMemBlock* block = m_pBlockAllocator->getNewBlock();
+        block->iOffset = 0;
+        block->iPad = 0;
+        block->pNext = m_pAllocBlocks;
+        m_pAllocBlocks = block;
+        m_pMRUBlock = block;
+        m_uiNumBlocks++;
+    }
 
     /* 0x00 */ cWorldBlockAllocator* m_pBlockAllocator;
     /* 0x04 */ unsigned int m_uiSectionID;
@@ -273,6 +295,8 @@ public:
     void initPageMap();
     bool isPageEmpty(unsigned int page);
     bool isPageLoaded(unsigned int page);
+    bool isPageLocked(unsigned int page);
+    void flushOnePage();
     void resetPageMap();
     void deactivateSectionMem(unsigned int section);
     void activateSectionMem(unsigned int section, eWorldBlockMemType type);
