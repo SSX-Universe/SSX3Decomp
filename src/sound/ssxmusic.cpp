@@ -245,7 +245,7 @@ bool cSSXAudio::func_0028D960()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxmusic", func_0028D988);
+INCLUDE_ASM("sound/ssxmusic", func_0028D988__9cSSXAudioP6cRiderP13tWPInGameData);
 
 INCLUDE_ASM("sound/ssxmusic", func_0028DEF0__9cSSXAudioi);
 #ifdef SKIP_ASM

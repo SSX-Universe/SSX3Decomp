@@ -17,6 +17,8 @@ class cWorldPainterQuery : public tWorldPainterQuery {
 public:
     cWorldPainterQuery(tWorldPainterRegionType regionType);
     virtual ~cWorldPainterQuery();
+    // The region data at a position (a tWPInGameData subclass for the query type).
+    virtual tWPInGameData* queryPosition(float x, float y, float travelDistance);
     static void reset();
     tWPRegion* lookupRegion(cWorldPainterLayer* layer, float x, float y);
 

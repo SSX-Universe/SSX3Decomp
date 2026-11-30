@@ -9,6 +9,7 @@ struct t4Vector;
 
 class cRider;
 class tWPInGameData;
+class cWorldPainterQuery;
 struct tResourceID;
 class cBankMonitorInstance;
 class cMusicSys;
@@ -38,7 +39,8 @@ enum eVolumeControl {
 // One volume control's levels. Size 0x10; only the requested volume is known.
 struct tVolumeControlInfo {
     /* 0x0 */ float mSetVolume;
-    /* 0x4 */ char Unknown4[0x8]; // curVolume and duckedVolume in the PSP build
+    /* 0x4 */ float mCurVolume;    // PSP name
+    /* 0x8 */ float mDuckedVolume; // PSP name
     /* 0xC */ float mAppliedVolume;
 };
 
@@ -249,6 +251,8 @@ public:
     void DuckVolume(unsigned int duck, float level, float time);
     void DuckToStream(int stream, float time, float scale);
     void DuckByRMS(float level);
+    void ApplyDuck(int control, float level); // sets one control's duck level (inline; no PSP name)
+    void UpdateDuck();
     int GetNumViews();
     const t4Vector& GetCameraPos(int view);
     int CameraInRange(const t4Vector& position, float range);
@@ -308,7 +312,9 @@ public:
     /* 0x59E0 */ int Unknown59E0; // a sound bank handle
     /* 0x59E4 */ int Unknown59E4; // while above 0, ResetAudioVariables stops that sound
     /* 0x59E8 */ bool mNeedLift[6]; // PSP 0x1D0
-    /* 0x5A00 */ char Unknown5A00[0x5B0];
+    /* 0x5A00 */ char Unknown5A00[0x5A0];
+    /* 0x5FA0 */ cWorldPainterQuery* mpAmbienceQuery[2]; // PSP name; per view
+    /* 0x5FA8 */ char Unknown5FA8[0x8];
     /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
     /* 0x5FB8 */ char Unknown5FB8[0x1C];
@@ -331,7 +337,8 @@ public:
     /* 0x6244 */ char Unknown6244[0x10];
     /* 0x6254 */ int Unknown6254; // while set, func_0028E888 sends music code 19
     /* 0x6258 */ int Unknown6258;
-    /* 0x625C */ char Unknown625C[0x18];
+    /* 0x625C */ cWorldPainterQuery* Unknown625C[2]; // per view; its data goes to func_0028D988
+    /* 0x6264 */ char Unknown6264[0x10];
     /* 0x6274 */ int Unknown6274; // set by the func_0028E088 monitor callback,
     /* 0x6278 */ int Unknown6278; // with its monitor's first data word
     /* 0x627C */ char Unknown627C[0x8];
@@ -377,6 +384,7 @@ public:
     /* 0x6C6C */ float mRMSFinalValue;
     /* 0x6C70 */ int mBankAttached[2]; // the two attachable banks (slots 8 and 9)
     /* 0x6C78 */ int mAttachedSection[2]; // the section each one came from, or -1
+    /* 0x6C80 */ cWorldPainterQuery* mpMixQuery[2]; // PSP name; per view
     void func_00290F58(class cRider* rider, float power); // see docs/unnamed_symbols.md
     void func_0029B430(class cRider* rider, int numUbers, int totalUbers); // see docs/unnamed_symbols.md
     void func_0029A7D8(class cRider* rider, int points); // see docs/unnamed_symbols.md
@@ -389,6 +397,13 @@ public:
     // network error overlay opens.
     void func_0029ED18();
     void InGamePurge();
+    void UpdateMix();
+    void func_002872A8();
+    int func_00289400();
+    int func_00289448(); // the monitor callback func_00289400 posts
+    void func_0029D678(float fadeTime); // _Unknown/func_0029D678
+    void func_002980B0();
+    void func_0028D988(cRider* rider, tWPInGameData* data); // sound/ssxmusic
     // Unnamed speech tests and state (sound/ssxSpeech); see docs/unnamed_symbols.md.
     int func_0029F0A0();
     int func_0029F0D8();

@@ -514,7 +514,7 @@ void cWorldTriggerManager::ResetStates()
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6918);
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6950);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6950__20cWorldTriggerManagerii);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SyncToAnimationTrigger__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
