@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,294 | 48.28% |
+| Matching | 7,304 | 48.35% |
 | Partial | 165 | 1.09% |
-| Not started | 7,648 | 50.63% |
+| Not started | 7,638 | 50.56% |
 | **Total** | **15,107** | |
 
-Code matched: 1,008,400 of 3,330,556 bytes (30.28%).
+Code matched: 1,010,672 of 3,330,556 bytes (30.35%).
 
 ## Per-file summary
 
@@ -157,6 +157,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 11 | 2 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
+| `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `visualfx/splashfx` | 11 | 2 | 6 | 19 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 6 | 18 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
@@ -278,7 +279,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/scriptentitycam` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
-| `visualfx/cheatfx` | 3 | 0 | 10 | 13 |
 | `visualfx/lensfx` | 3 | 0 | 2 | 5 |
 | `ai/aistate` | 2 | 0 | 0 | 2 |
 | `ai/control/finishlinecontrol` | 2 | 0 | 2 | 4 |
@@ -32158,13 +32158,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/cheatfx`
 
-3 matching, 0 partial, 10 not started (13 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002F64E8()` | Matching | 100.00% | 8 |
-| `func_002F6908()` | Matching | 100.00% | 8 |
+| `cCheatFX::reset` | Matching | 100.00% | 8 |
+| `cCheatFX::render` | Matching | 100.00% | 8 |
+| `cCheatFX::clearInput` | Matching | 100.00% | 16 |
+| `cCheatFX::updateState` | Matching | 99.99% | 328 |
+| `cCheatFX::update` | Matching | 99.58% | 1008 |
+| `cCheatFX::cCheatFX(int)` | Matching | 99.46% | 336 |
+| `cCheatFX::~cCheatFX(void)` | Matching | 98.35% | 352 |
 | `cCheatFX::setCheatInput(int)` | Matching | 95.83% | 96 |
+| `func_002F6B48(int, ...)` | Matching | 93.75% | 64 |
+| `cCheatFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cCheatFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cCheatFX::resetStates` | Matching | 90.00% | 40 |
+| `cCheatFX::getInput` | Matching | 75.00% | 16 |
 
 ### `visualfx/crowdrender2d`
 
