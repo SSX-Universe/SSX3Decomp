@@ -54,6 +54,8 @@ public:
     void BANK_UnLoad(int Bank);
     void BANK_SyncLoad(int Bank, char* pFilename, int memflags);
     void BANK_DeallocMem(int Bank);
+    void BANK_AsyncLoad(int Bank, char* pFilename, int memflags);
+    int func_002B9F88(int Bank); // the bank's handle, or -1 while it isn't loaded
 
     /* 0xAC8 */ int mMaxBanks;
     /* 0xACC */ cBankInstance* mBank;

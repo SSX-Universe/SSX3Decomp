@@ -63,6 +63,8 @@ int FILESYS_delbigsync(int handle, int arg);
 
 // Loads a (possibly compressed) file into address; returns the number of bytes loaded.
 int FILE_loadatz(const char* name, void* address, int maxsize);
+// Unnamed: loads a file into address (musicsys passes 0x6400 as maxsize); the result is not used there.
+int func_003E1B68(const char* name, void* address, int maxsize);
 // The size of a BIG archive header, or 0 when data is not one.
 int BIG_sizeofheader(const void* data);
 

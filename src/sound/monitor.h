@@ -40,6 +40,8 @@ public:
     void MONITOR_BeginMonitoring();
     // The index of the nth free callback slot, or -1.
     int func_002ADC30(int nth);
+    // Frees every slot that would call callback.
+    void MONITOR_DestroyAll(int (cController::*callback)(cController&, cMonitorInstance*));
     // Posts a callback to run after delayMs (a delayed sound).
     int MONITOR_Create(int delayMs, int (cController::*callback)(cController&, cMonitorInstance*), void* ptr,
                        int data1, int data2, int data3, int data4);

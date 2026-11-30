@@ -3,16 +3,80 @@
 #include "sound/musicsys.h"
 #include "sound/soundsys.h"
 #include "sound/streamsys.h"
+#include "sound/bankmanager.h"
+#include "filesys.h"
+#include "stdio.h"
+#include "string.h"
 
-INCLUDE_ASM("sound/musicsys", func_002B1A98);
+// cSSXAudio's shape as the monitor callbacks see it: cMusicSys sits at 0x118. The retail member-pointer
+// constants have that delta, so the callbacks are converted through this class to cController members.
+struct tUnknownAudioFront {
+    char Unknown000[0x118];
+};
+class tUnknownMusicOwner : public tUnknownAudioFront, public cMusicSys {};
+#define MUSIC_CALLBACK(method)     reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(         static_cast<int (tUnknownMusicOwner::*)(cController&, cMonitorInstance*)>(&cMusicSys::method))
 
-INCLUDE_ASM("sound/musicsys", func_002B1B68);
+INCLUDE_ASM("sound/musicsys", __18cSongConfiguration);
+#ifdef SKIP_ASM
+cSongConfiguration::cSongConfiguration()
+{
+    Unknown40 = 0;
+    Unknown64 = 4;
+    Unknown68 = 2;
+    Unknown6C = 4;
+    Unknown70 = 8;
+    Unknown74 = 16;
+    Unknown78 = 0;
+    Unknown7C = 90;
+    Unknown80 = 100;
+    Unknown84 = 50;
+    Unknown88 = 100;
+    Unknown8C = 100;
+    Unknown90 = 120.0f;
+    Unknown94 = 1;
+    Unknown98 = -1;
+    Unknown9C = 0xFFFF;
+    UnknownA0 = -1;
+    UnknownA4 = 1;
+    strcpy(Unknown00, "");
+    strcpy(Unknown20, "");
+    for (int i = 0; i < 1; i++) {
+        strcpy(Unknown44[i], "");
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/musicsys", func_002B1B98);
+INCLUDE_ASM("sound/musicsys", _$_18cSongConfiguration);
+#ifdef SKIP_ASM
+cSongConfiguration::~cSongConfiguration()
+{
+}
+#endif
 
-INCLUDE_ASM("sound/musicsys", func_002B1C50);
+INCLUDE_ASM("sound/musicsys", func_002B1B98__FPCcT0P18cSongConfigurationP8cMonitorSciii);
+#ifdef SKIP_ASM
+tUnknownMusicStream* func_002B1B98(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
+                                   signed char volume, int unknown, int bank, int load)
+{
+    return new ("SongInstance", 0, 0) tUnknownMusicStream(path, name, song, monitor, volume, unknown, bank, load);
+}
+#endif
 
-INCLUDE_ASM("sound/musicsys", func_002B1F78);
+INCLUDE_ASM("sound/musicsys", __19tUnknownMusicStreamPCcT1P18cSongConfigurationP8cMonitorSciii);
+
+INCLUDE_ASM("sound/musicsys", _$_19tUnknownMusicStream);
+#ifdef SKIP_ASM
+tUnknownMusicStream::~tUnknownMusicStream()
+{
+    (*gMusicSys->Unknown000)->ASYNCSYS_Cancel(Unknown34);
+    func_003D2A68(0x11000001);
+    if (static_cast<int>(Song->Unknown40) > 0) {
+        func_003D2A68(0x11000002);
+    }
+    delete[] Unknown24;
+    delete[] Unknown28;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B2018__19tUnknownMusicStream);
 #ifdef SKIP_ASM
@@ -72,7 +136,27 @@ void tUnknownMusicStream::func_002B2140()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B2160__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", func_002B2160__19tUnknownMusicStreami);
+#ifdef SKIP_ASM
+void tUnknownMusicStream::func_002B2160(int value)
+{
+    if (value > 0xFFFF) {
+        value = 0xFFFF;
+    }
+    if (value < 0) {
+        value = 0;
+    }
+    if (value != Unknown44) {
+        SNDSYS_entercritical();
+        int handle = func_002B2488();
+        if (handle >= 0) {
+            Unknown44 = value;
+            func_003B80A0(handle, value);
+        }
+        SNDSYS_leavecritical();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B21E0__19tUnknownMusicStreami);
 
@@ -227,9 +311,51 @@ int tUnknownMusicStream::func_002B2778()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B27C0);
+INCLUDE_ASM("sound/musicsys", func_002B27C0__19tUnknownMusicStreamP12cBankManager);
+#ifdef SKIP_ASM
+int tUnknownMusicStream::func_002B27C0(cBankManager* banks)
+{
+    if (!Unknown4C) {
+        int bank = Unknown34;
+        SNDSYS_entercritical();
+        int playing = 0;
+        bool loaded = banks->mBank[bank].mBankStatus == 1;
+        if (loaded) {
+            playing = func_003B65D0(banks->func_002B9F88(bank)) == 1;
+        }
+        SNDSYS_leavecritical();
+        if (!playing) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B2850__19tUnknownMusicStreamP9cMusicSys);
+#ifdef SKIP_ASM
+static inline void setDelayCount(cBankManager* opts, int count)
+{
+    opts->mDelay[opts->mInst].mCount = count;
+}
+
+static inline void setDelayFeedback(cBankManager* opts, int feedback)
+{
+    opts->mDelay[opts->mInst].mFeedback = feedback;
+}
+
+static inline void setDelayTime(cBankManager* opts, int time)
+{
+    opts->mDelay[opts->mInst].mTime = time;
+}
+
+void tUnknownMusicStream::func_002B2850(cMusicSys* sys)
+{
+    setDelayCount(*sys->Unknown000, Song->Unknown78);
+    setDelayFeedback(*sys->Unknown000, Song->Unknown7C);
+    setDelayTime(*sys->Unknown000, Song->Unknown80);
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B28C0);
 
@@ -250,8 +376,33 @@ void cMusicSys::func_002B3A70()
 #endif
 
 INCLUDE_ASM("sound/musicsys", func_002B3A98__FPv);
+#ifdef SKIP_ASM
+void func_002B3A98(void* music)
+{
+    cMusicSys* sys = static_cast<cMusicSys*>(music);
+    if (sys->Unknown408) {
+        sys->Unknown408->func_002B2070();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B3AC0__9cMusicSys);
+#ifdef SKIP_ASM
+void cMusicSys::func_002B3AC0()
+{
+    (*Unknown000)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_002B4740));
+    (*Unknown000)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_002B4540));
+    (*Unknown000)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_002B47C0));
+    if (Unknown408) {
+        (*Unknown000)->ASYNCSYS_Cancel(Unknown408->Unknown34);
+        (*Unknown000)->BANK_UnLoad(Unknown408->Unknown34);
+    }
+    func_002B3A98(this);
+    Unknown418 = 0;
+    delete Unknown408;
+    Unknown408 = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B3B88__9cMusicSysi);
 #ifdef SKIP_ASM
@@ -317,12 +468,12 @@ void cMusicSys::func_002B3CC0(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B3CD8__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", func_002B3CD8__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::func_002B3CD8()
+void cMusicSys::func_002B3CD8(int value)
 {
     if (Unknown418 && Unknown408) {
-        Unknown408->func_002B2160();
+        Unknown408->func_002B2160(value);
     }
 }
 #endif
@@ -347,9 +498,35 @@ void cMusicSys::func_002B3D48(float seconds)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B3D80);
+INCLUDE_ASM("sound/musicsys", func_002B3D80__9cMusicSysScf);
+#ifdef SKIP_ASM
+void cMusicSys::func_002B3D80(signed char value, float seconds)
+{
+    if (Unknown408 && value != Unknown408->Unknown40) {
+        int current = Unknown408->Unknown40;
+        int delta = (value - current) / 25;
+        Unknown414 = value;
+        Unknown410 = current;
+        Unknown40C = delta / seconds;
+        (*Unknown000)->MONITOR_Create(40, MUSIC_CALLBACK(func_002B3E20), 0, 0, 0, 0, 0);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/musicsys", func_002B3E20);
+INCLUDE_ASM("sound/musicsys", func_002B3E20__9cMusicSysR11cControllerP16cMonitorInstance);
+#ifdef SKIP_ASM
+int cMusicSys::func_002B3E20(cController& controller, cMonitorInstance* instance)
+{
+    float step = Unknown40C;
+    Unknown410 += step;
+    if ((step > 0.0f && Unknown410 < Unknown414) || (step < 0.0f && Unknown410 > Unknown414)) {
+        Unknown408->SetUnknown40(static_cast<int>(Unknown410));
+        return 0;
+    }
+    Unknown408->SetUnknown40(Unknown414);
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B3EB0__9cMusicSys);
 #ifdef SKIP_ASM
@@ -381,9 +558,9 @@ void cMusicSys::func_002B3FE8(int song)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B4060__Fv);
+INCLUDE_ASM("sound/musicsys", func_002B4060__9cMusicSys);
 #ifdef SKIP_ASM
-void func_002B4060()
+void cMusicSys::func_002B4060()
 {
 }
 #endif
@@ -396,7 +573,19 @@ long cMusicSys::func_002B4068()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B4070);
+INCLUDE_ASM("sound/musicsys", func_002B4070__9cMusicSysUl);
+#ifdef SKIP_ASM
+void cMusicSys::func_002B4070(unsigned long songs)
+{
+    func_002B3EB0();
+    for (int i = 0; i < NumSongs; i++) {
+        if (static_cast<int>((songs >> i) & 1)) {
+            func_002B3FE8(i);
+        }
+    }
+    func_002B4060();
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B40F0__9cMusicSysi);
 #ifdef SKIP_ASM
@@ -452,9 +641,45 @@ void cMusicSys::func_002B4180(int count)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B41E8);
+INCLUDE_ASM("sound/musicsys", func_002B41E8__9cMusicSysii);
+#ifdef SKIP_ASM
+void cMusicSys::func_002B41E8(int a, int group)
+{
+    if (!a || !GroupPlayCounts[group]) {
+        do {
+            if (--CurrentSong < 0) {
+                CurrentSong = Unknown3E4 - 1;
+            }
+        } while (!(static_cast<int>(PlayedSongMask >> CurrentSong) & 1));
+    } else {
+        do {
+            if (--CurrentSong < 0) {
+                CurrentSong = Unknown3E4 - 1;
+            }
+        } while (!(static_cast<int>(PlayedSongMask >> CurrentSong) & 1) || !SongGroups[CurrentSong][group]);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B42B8__9cMusicSysii);
+#ifdef SKIP_ASM
+void cMusicSys::func_002B42B8(int a, int group)
+{
+    if (!a || !GroupPlayCounts[group]) {
+        do {
+            if (++CurrentSong >= Unknown3E4) {
+                CurrentSong = 0;
+            }
+        } while (!(static_cast<int>(PlayedSongMask >> CurrentSong) & 1));
+    } else {
+        do {
+            if (++CurrentSong >= Unknown3E4) {
+                CurrentSong = 0;
+            }
+        } while (!(static_cast<int>(PlayedSongMask >> CurrentSong) & 1) || !SongGroups[CurrentSong][group]);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B4388__9cMusicSys);
 #ifdef SKIP_ASM
@@ -469,23 +694,94 @@ void cMusicSys::func_002B4388()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B43D8);
-
-INCLUDE_ASM("sound/musicsys", func_002B4470);
-
-INCLUDE_ASM("sound/musicsys", func_002B44D8);
-
-INCLUDE_ASM("sound/musicsys", func_002B4540__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", func_002B43D8__9cMusicSys);
 #ifdef SKIP_ASM
-int cMusicSys::func_002B4540(int value)
+void cMusicSys::func_002B43D8()
 {
-    return unknownSlot1(value);
+    tUnknownMusicStream* stream = Unknown408;
+    if (stream) {
+        int bank = stream->Unknown34;
+        if (stream->Song->Unknown40) {
+            int index = stream->func_002B24C0();
+            char path[256];
+            sprintf(path, "%s%s", Unknown408->Unknown60, Unknown408->Song->Unknown44[index]);
+            (*Unknown000)->BANK_AsyncLoad(bank, path, 0x100);
+            Unknown408->Unknown38 = 1;
+        }
+    }
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B4568);
+INCLUDE_ASM("sound/musicsys", func_002B4470__9cMusicSys);
+#ifdef SKIP_ASM
+void cMusicSys::func_002B4470()
+{
+    if (Unknown408 && !Unknown408->Unknown4C) {
+        Unknown408->Unknown4C = 1;
+        (*Unknown000)->MONITOR_Create(0, MUSIC_CALLBACK(func_002B4740), 0, 0, 0, 0, 0);
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/musicsys", func_002B44D8__9cMusicSys);
+#ifdef SKIP_ASM
+void cMusicSys::func_002B44D8()
+{
+    if (Unknown408) {
+        (*Unknown000)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_002B4740));
+        (*Unknown000)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_002B4540));
+        func_002B4708();
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/musicsys", func_002B4540__9cMusicSysR11cControllerP16cMonitorInstance);
+#ifdef SKIP_ASM
+int cMusicSys::func_002B4540(cController& controller, cMonitorInstance* instance)
+{
+    return unknownSlot1(controller);
+}
+#endif
+
+INCLUDE_ASM("sound/musicsys", func_002B4568__9cMusicSysP19tUnknownMusicStream);
+#ifdef SKIP_ASM
+void cMusicSys::func_002B4568(tUnknownMusicStream* stream)
+{
+    if (Unknown408) {
+        float beatLength = stream->func_002B2690();
+        float timeLeft = stream->func_002B2718();
+        int beat = stream->func_002B2778() + 1;
+        int offset = stream->func_002B2500();
+        (*Unknown000)->MONITOR_Create(static_cast<int>(timeLeft), MUSIC_CALLBACK(func_002B4540), Unknown408, offset, beat,
+                                      static_cast<int>(beatLength), 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B4620__9cMusicSys);
+#ifdef SKIP_ASM
+int cMusicSys::func_002B4620()
+{
+    if (!Unknown408) {
+        return 0;
+    }
+    Unknown408->Unknown4C = 1;
+    int result = 0;
+    if (Unknown408->Unknown38 == 1) {
+        int bank = Unknown408->Unknown34;
+        cBankManager* banks = *Unknown000;
+        bool loaded = banks->mBank[bank].mBankStatus == 1;
+        if (loaded) {
+            func_003D2DF8(0x11000002, 0, banks->mBank[bank].mBankHandle);
+            Unknown408->Unknown38 = 2;
+            result = 1;
+        }
+    } else if (Unknown408->Unknown38 == 2) {
+        result = 1;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B46D0__9cMusicSys);
 #ifdef SKIP_ASM
@@ -526,9 +822,44 @@ int cMusicSys::func_002B4720()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B4740);
+INCLUDE_ASM("sound/musicsys", func_002B4740__9cMusicSysR11cControllerP16cMonitorInstance);
+#ifdef SKIP_ASM
+int cMusicSys::func_002B4740(cController& controller, cMonitorInstance* instance)
+{
+    tUnknownMusicStream* stream = Unknown408;
+    switch ((*Unknown000)->mBank[stream->Unknown34].mBankStatus) {
+        case 1:
+            func_002B4568(stream);
+            break;
+        case 2:
+            return 0;
+        case 0:
+            break;
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("sound/musicsys", func_002B47C0);
+INCLUDE_ASM("sound/musicsys", func_002B47C0__9cMusicSysR11cControllerP16cMonitorInstance);
+#ifdef SKIP_ASM
+int cMusicSys::func_002B47C0(cController& controller, cMonitorInstance* instance)
+{
+    int bank = Unknown408->Unknown34;
+    cBankManager* banks = *Unknown000;
+    SNDSYS_entercritical();
+    int playing = 0;
+    bool loaded = banks->mBank[bank].mBankStatus == 1;
+    if (loaded) {
+        playing = func_003B65D0(banks->func_002B9F88(bank)) == 1;
+    }
+    SNDSYS_leavecritical();
+    if (playing) {
+        return 0;
+    }
+    Unknown408->Unknown4C = 0;
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B4868__19tUnknownMusicStream);
 #ifdef SKIP_ASM
@@ -591,6 +922,15 @@ float cMusicSys::func_002B4920()
 #endif
 
 INCLUDE_ASM("sound/musicsys", func_002B4978__FPvi);
+#ifdef SKIP_ASM
+void func_002B4978(void* music, int song)
+{
+    cMusicSys* sys = static_cast<cMusicSys*>(music);
+    if (sys->Songs[song]->UnknownA0 >= 0) {
+        sys->unknownSlot3(sys->Songs[song]->UnknownA0);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B49C0__9cMusicSysi);
 #ifdef SKIP_ASM
@@ -623,7 +963,21 @@ void cMusicSys::func_002B4A08(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B4A20);
+INCLUDE_ASM("sound/musicsys", func_002B4A20__9cMusicSysPCci);
+#ifdef SKIP_ASM
+void cMusicSys::func_002B4A20(const char* name, int sync)
+{
+    if (FileHandle) {
+        ASYNCFILE_cancel(FileHandle);
+        ASYNCFILE_release(FileHandle, 0, 0);
+    }
+    if (!sync) {
+        FileHandle = ASYNCFILE_loadat(name, reinterpret_cast<void*>(Unknown5434), 0x6400);
+    } else {
+        func_003E1B68(name, reinterpret_cast<void*>(Unknown5434), 0x6400);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B4AA0__9cMusicSysi);
 #ifdef SKIP_ASM

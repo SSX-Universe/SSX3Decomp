@@ -6,36 +6,58 @@
 #include "snd.h"
 #include "sound/bankmonitor.h" // SNDREQUESTSTATUS
 
+class cBankManager;
+class cController;
+class cMonitor;
+class cMonitorInstance;
 class cMusicSys;
 
 // Returns the entry of D_004D3E98 for a func_003D3030 result (_Unknown/func_002ADFB0).
 int* func_002ADFB0(int index);
 
-// One song's configuration (no known name; mSongConfigurations in the prototypes). Only the members used by
-// decompiled code are declared.
-struct tUnknownMusicSong {
-    /* 0x00 */ char Unknown00[0x40];
+// One song's configuration (name from the July 17 prototype's _vt$18cSongConfiguration; mSongConfigurations
+// there). Size 0xAC. Only the members used by decompiled code are declared.
+class cSongConfiguration {
+public:
+    cSongConfiguration();
+    virtual ~cSongConfiguration();
+
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ char Unknown20[0x20];
     /* 0x40 */ unsigned int Unknown40;
-    /* 0x44 */ char Unknown44[0x20];
+    /* 0x44 */ char Unknown44[1][0x20];
     /* 0x64 */ int Unknown64;
     /* 0x68 */ int Unknown68;
     /* 0x6C */ unsigned int Unknown6C;
-    /* 0x70 */ char Unknown70[0x4];
+    /* 0x70 */ int Unknown70;
     /* 0x74 */ int Unknown74;
-    /* 0x78 */ char Unknown78[0x18];
+    /* 0x78 */ int Unknown78; // delay count
+    /* 0x7C */ int Unknown7C; // delay feedback
+    /* 0x80 */ int Unknown80; // delay time
+    /* 0x84 */ int Unknown84;
+    /* 0x88 */ int Unknown88;
+    /* 0x8C */ int Unknown8C;
     /* 0x90 */ float Unknown90; // divides 60.0f in func_002B2690: a tempo in beats per minute
     /* 0x94 */ int Unknown94;
     /* 0x98 */ int Unknown98;
+    /* 0x9C */ int Unknown9C;
+    /* 0xA0 */ int UnknownA0;
+    /* 0xA4 */ int UnknownA4;
+    // vtable pointer at 0xA8
 };
 
 // The object cMusicSys keeps at 0x408 (no known name).
 struct tUnknownMusicStream {
+    tUnknownMusicStream(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
+                        signed char volume, int unknown, int bank, int load);
+    ~tUnknownMusicStream();
+    int func_002B27C0(cBankManager* banks); // whether the stream's bank is still in use
     void func_002B2018(); // sets the stream's pitch to 0 and calls func_003D1038(..., 1)
     void func_002B2070(); // sets the pitch back to 0x1000 and calls func_003D1038(..., 0)
     void func_002B20C8(int value, int force);
     void func_002B2120();
     void func_002B2140();
-    void func_002B2160();
+    void func_002B2160(int value); // clamps to 0..0xFFFF
     void func_002B21E0(int value);
     void func_002B23E8(signed char value);
     void func_002B2418(float seconds);
@@ -54,23 +76,34 @@ struct tUnknownMusicStream {
     int func_002B2778(); // the current beat number
     // Copies the system's delay settings into the stream (sound/musicsys).
     void func_002B2850(cMusicSys* sys);
+    void SetUnknown40(signed char value) { Unknown40 = value; }
     int func_002B4868(); // Song->Unknown94
     int func_002B48B8(); // Song->Unknown98
 
-    /* 0x00 */ tUnknownMusicSong* Song;
-    /* 0x04 */ char Unknown04[0x28];
+    /* 0x00 */ cSongConfiguration* Song;
+    /* 0x04 */ char Unknown04[0x20];
+    /* 0x24 */ char* Unknown24;
+    /* 0x28 */ char* Unknown28;
     /* 0x2C */ int Unknown2C;
     /* 0x30 */ int Unknown30;
-    /* 0x34 */ char Unknown34[0xC];
+    /* 0x34 */ int Unknown34; // the stream's bank
+    /* 0x38 */ int Unknown38; // playback state
+    /* 0x3C */ int Unknown3C;
     /* 0x40 */ signed char Unknown40;
-    /* 0x41 */ char Unknown41[0x7];
+    /* 0x41 */ char Unknown41[0x3];
+    /* 0x44 */ int Unknown44;
     /* 0x48 */ int Unknown48;
     /* 0x4C */ int Unknown4C;
     /* 0x50 */ int Unknown50;
     /* 0x54 */ int Unknown54;
     /* 0x58 */ int Unknown58;
     /* 0x5C */ int Unknown5C;
+    /* 0x60 */ char Unknown60[0x64];
 };
+
+// Allocates a stream and constructs it (sound/musicsys).
+tUnknownMusicStream* func_002B1B98(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
+                                   signed char volume, int unknown, int bank, int load);
 
 // The music system: cSSXAudio's base at 0x118 (see docs/notes/musicsys.md). Only the members used by decompiled
 // code are declared. Not in the PSP debug build.
@@ -84,15 +117,28 @@ public:
     void func_002B3B88(int value);
     int func_002B3BC0(int value); // calls unknownSlot3 when the value changes
     void func_002B3C28(int unused); // callers pass 0x7F
-    int func_002B3AC0();
+    void func_002B3AC0();
     void func_002B3C60();
     void func_002B3C98(signed char value);
     void func_002B3CC0(int value);
-    void func_002B3CD8();
+    void func_002B3CD8(int value);
     void func_002B3D10(signed char value);
     void func_002B3D48(float seconds);
+    // Fades the stream volume to value over the given time.
+    void func_002B3D80(signed char value, float seconds);
+    int func_002B3E20(cController& controller, cMonitorInstance* instance); // the fade's monitor callback
     void func_002B3EB0(); // clears the played-song counts
+    void func_002B4070(unsigned long songs); // marks each song in the mask as played
+    void func_002B41E8(int a, int group); // steps CurrentSong back
+    void func_002B43D8();
+    void func_002B4470();
+    void func_002B44D8();
+    void func_002B4568(tUnknownMusicStream* stream);
+    int func_002B4740(cController& controller, cMonitorInstance* instance); // monitor callback
+    int func_002B47C0(cController& controller, cMonitorInstance* instance); // monitor callback
+    void func_002B4A20(const char* name, int sync); // loads a file into the buffer
     void func_002B3FE8(int song); // counts a played song
+    void func_002B4060(); // empty
     long func_002B4068(); // the mask of played songs
     char* func_002B40F0(int song); // the display title (song < 0: the current one)
     char* func_002B4120(int song); // the display artist
@@ -100,8 +146,8 @@ public:
     void func_002B4180(int count);
     void func_002B42B8(int a, int b);
     void func_002B4388();
-    int func_002B4540(int value);
-    void func_002B4620();
+    int func_002B4540(cController& controller, cMonitorInstance* instance); // monitor callback
+    int func_002B4620();
     void func_002B46D0();
     int func_002B46E8();
     void func_002B4708();
@@ -117,24 +163,26 @@ public:
     int func_002B4AE8();
 
     // The slots at vtable +0x8 and +0x18 that cMusicSys calls on itself; their names aren't known.
-    virtual int unknownSlot1(int value);
+    virtual int unknownSlot1(cController& controller);
     virtual void unknownSlot2();
     virtual void unknownSlot3(int value);
     virtual int unknownSlot4(int value);
 
-    /* 0x000 */ char Unknown000[0x4]; // the virtual base pointer (cBankManager)
-    /* 0x004 */ tUnknownMusicSong* Songs[64];
+    /* 0x000 */ cBankManager** Unknown000; // the virtual base pointer (cBankManager)
+    /* 0x004 */ cSongConfiguration* Songs[64];
     /* 0x104 */ char Unknown104[0x20];
     /* 0x124 */ char SongNames[64][11];
-    /* 0x3E4 */ char Unknown3E4[0x4];
+    /* 0x3E4 */ int Unknown3E4; // the number of songs stepped through
     /* 0x3E8 */ int NumPlayedSongs;
     /* 0x3EC */ int NumSongs; // the number of entries in Songs
     /* 0x3F0 */ int CurrentSong;
     /* 0x3F4 */ char Unknown3F4[0x4];
-    /* 0x3F8 */ long PlayedSongMask;
+    /* 0x3F8 */ unsigned long PlayedSongMask;
     /* 0x400 */ char Unknown400[0x8];
     /* 0x408 */ tUnknownMusicStream* Unknown408;
-    /* 0x40C */ char Unknown40C[0xC];
+    /* 0x40C */ float Unknown40C; // volume fade: step per call,
+    /* 0x410 */ float Unknown410; // current volume
+    /* 0x414 */ int Unknown414;   // and target
     /* 0x418 */ int Unknown418;
     /* 0x41C */ int Unknown41C;
     /* 0x420 */ int SongGroups[64][5];
@@ -148,7 +196,7 @@ public:
     // vtable pointer at 0x5440
 };
 
-// Unnamed: an empty function (sound/musicsys).
-void func_002B4060();
+// The music system (the July 17 prototype's assert names it).
+extern cMusicSys* gMusicSys;
 
 #endif /* SOUND_MUSICSYS_H */

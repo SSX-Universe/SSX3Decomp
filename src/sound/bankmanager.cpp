@@ -248,7 +248,7 @@ void cBankManager::BANK_UnLoad(int Bank)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmanager", func_0028BD10);
+INCLUDE_ASM("sound/bankmanager", BANK_AsyncLoad__12cBankManageriPci);
 
 INCLUDE_ASM("sound/bankmanager", BANK_AllocMem__12cBankManageriiii);
 #ifdef SKIP_ASM

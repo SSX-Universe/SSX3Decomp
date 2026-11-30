@@ -36,6 +36,10 @@ MUSIC_GetNumSongs, MUSIC_GetStreamHandle, MUSIC_SongName, MUSIC_LoopName (PS2 de
   0x5440 the vtable pointer. It calls its own vtable slots at +0x8 and +0x18.
 - tUnknownMusicStream (the object at 0x408): its first word points to a song configuration; 0x90 of that is a
   tempo in beats per minute (func_002B2690 returns 60.0f / tempo * 1000.0f, a beat in ms).
-- Still in asm among the small ones: func_002B27C0 (needs the class with the 0x60-byte records at 0xACC),
-  func_002B2850 (needs the virtual-base chain), func_002B3A98 / func_002B4978 (declared as free functions in
-  sound/ssxaudio.h; they look like cMusicSys members and can move into the class with a later edit there).
+- func_002B3A98 / func_002B4978 are matched but still free functions on a void* (declared in sound/ssxaudio.h);
+  they look like cMusicSys members and can move into the class with a later edit there.
+- Song configurations are cSongConfiguration (the July 17 prototype's _vt$18cSongConfiguration; retail vtable
+  0x483980). The stream object is still tUnknownMusicStream; retail allocates it with the tag "SongInstance".
+- The monitor callbacks are cMusicSys members converted to cController member pointers. The retail constants
+  have a delta of 0x118 (cMusicSys inside cSSXAudio), so musicsys.cpp converts through tUnknownMusicOwner.
+- gMusicSys is 0x4A37EC (the prototype asserts name it).
