@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,975 | 46.17% |
-| Partial | 139 | 0.92% |
-| Not started | 7,993 | 52.91% |
+| Matching | 6,987 | 46.25% |
+| Partial | 142 | 0.94% |
+| Not started | 7,978 | 52.81% |
 | **Total** | **15,107** | |
 
-Code matched: 905,592 of 3,330,556 bytes (27.19%).
+Code matched: 909,096 of 3,330,556 bytes (27.30%).
 
 ## Per-file summary
 
@@ -68,6 +68,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `main/loadscreens` | 39 | 0 | 6 | 45 |
 | `fe/feboltfilemanager` | 33 | 5 | 0 | 38 |
+| `fe/festatecharequip` | 35 | 3 | 9 | 47 |
 | `online/sharedloginman` | 38 | 0 | 7 | 45 |
 | `camera/trigger/cameratriggervolumes` | 35 | 2 | 15 | 52 |
 | `sound/speechsys` | 34 | 2 | 6 | 42 |
@@ -103,7 +104,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
-| `fe/festatecharequip` | 23 | 0 | 24 | 47 |
 | `intersect/tree` | 20 | 3 | 0 | 23 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
@@ -26473,33 +26473,48 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharequip`
 
-23 matching, 0 partial, 24 not started (47 total)
+35 matching, 3 partial, 9 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateCharEquip::func_00198DA0(void const *, void const *)` | Matching | 100.00% | 24 |
 | `cFEStateCharEquip::onGainFocus(cUIState *)` | Matching | 100.00% | 128 |
 | `cFEStateCharEquip::func_0019A9B8` | Matching | 100.00% | 80 |
+| `cFEStateCharEquip::func_0019AB78` | Matching | 100.00% | 296 |
+| `cFEStateCharEquip::func_0019AFD0(cUnknownBoltDB *, cBEProfileLib *, int)` | Matching | 100.00% | 200 |
 | `cFEStateCharEquip::func_0019BBA0` | Matching | 100.00% | 64 |
 | `cFEStateCharEquip::func_0019BE80` | Matching | 100.00% | 104 |
+| `cFEStateCharEquip::func_0019BEE8` | Matching | 100.00% | 248 |
 | `func_0019BFE0()` | Matching | 100.00% | 8 |
 | `getDollarString(int)` | Matching | 99.99% | 688 |
 | `cFEStateCharEquip::func_0019A1E0` | Matching | 99.95% | 88 |
 | `cFEStateCharEquip::onDestroyScreen` | Matching | 99.95% | 80 |
 | `cFEStateCharEquip::func_0019A758` | Matching | 99.94% | 64 |
+| `cFEStateCharEquip::func_0019B618(int, int)` | Matching | 99.91% | 456 |
 | `cFEStateCharEquip::onUpdate` | Matching | 99.81% | 256 |
 | `cFEStateCharEquip::func_0019A3D0` | Matching | 99.52% | 200 |
+| `cFEStateCharEquip::updateHeading(int)` | Partial | 98.95% | 176 |
+| `cFEStateCharEquip::func_0019AA08` | Matching | 98.91% | 368 |
+| `cFEStateCharEquip::func_0019BA60(int)` | Matching | 98.75% | 320 |
+| `cFEStateCharEquip::func_0019BD48(int)` | Matching | 98.71% | 312 |
+| `cFEStateCharEquip::func_0019A098(char const *)` | Matching | 98.62% | 328 |
+| `cFEStateCharEquip::func_0019A638` | Matching | 98.43% | 288 |
 | `cFEStateCharEquip::onCreateScreen` | Matching | 98.37% | 272 |
+| `cFEStateCharEquip::func_0019B098(cUnknownBoltDB *, cBEProfileLib *, int)` | Matching | 98.28% | 232 |
+| `cFEStateCharEquip::~cFEStateCharEquip(void)` | Matching | 98.00% | 248 |
 | `cFEStateCharEquip::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.00% | 200 |
 | `cFEStateCharEquip::func_0019B458(int)` | Matching | 97.92% | 192 |
+| `cFEStateCharEquip::func_0019A238` | Matching | 97.85% | 208 |
 | `cFEStateCharEquip::func_0019BC90` | Matching | 97.80% | 184 |
 | `cFEStateCharEquip::func_0019A308` | Matching | 97.76% | 200 |
 | `cFEStateCharEquip::func_0019C7E8(tUnknownEquipItem *)` | Matching | 97.11% | 152 |
+| `cFEStateCharEquip::func_0019A798` | Partial | 96.90% | 544 |
 | `cFEStateCharEquip::func_0019B518` | Matching | 96.88% | 128 |
 | `cFEStateCharEquip::func_0019B598` | Matching | 96.88% | 128 |
 | `cFEStateCharEquip::func_0019ACA0` | Matching | 96.63% | 120 |
 | `cFEStateCharEquip::func_0019A498` | Matching | 94.95% | 80 |
 | `cFEStateCharEquip::onLoseFocus(cUIState *)` | Matching | 92.79% | 56 |
+| `cFEStateCharEquip::func_0019A4E8(bool)` | Partial | 88.89% | 336 |
 
 ### `fe/festatecharselect`
 
