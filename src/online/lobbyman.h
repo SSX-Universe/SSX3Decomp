@@ -33,7 +33,12 @@ struct tUnknownBuddyNameList {
 // The buddy list (names from the July 17 prototype). Only the methods used by decompiled code are declared.
 class BuddyMan {
 public:
-    // Members found by their callers passing the instance (argument types provisional, from the registers read).
+    // Members found by their callers passing the instance or their own this (argument types provisional, from
+    // the registers read).
+    void func_00261530();
+    void func_002628C0(int unknown0);
+    void func_00261CD0(int unknown0, int unknown1);
+    void func_00262A08();
     void func_00261070(int unknown);
     void func_00261490();
     void func_00263270(int unknown);
@@ -124,7 +129,15 @@ struct tUnknownNetAccount {
 // are declared.
 class LobbyMan {
 public:
-    // Members found by their callers passing the instance (argument types provisional, from the registers read).
+    // Members found by their callers passing the instance or their own this (argument types provisional, from
+    // the registers read).
+    void func_0025BC48(int unknown0);
+    void func_0025A650();
+    void func_0025E420(int unknown0, int unknown1, int unknown2);
+    void func_0025FA48(int unknown0);
+    void func_0025FAD0(int unknown0);
+    void func_0025F858();
+    void func_0025AB40(int unknown0, int unknown1);
     void func_00259628(int unknown);
     void func_0025DD08(int unknown);
     void func_0025E348(int unknown);
