@@ -163,7 +163,19 @@ int cBERules::getAIStartDelaySecs()
 }
 #endif
 
-INCLUDE_ASM("be/beintoption", func_0014F810);
+INCLUDE_ASM("be/beintoption", func_0014F810__8cBERulesi);
+#ifdef SKIP_ASM
+// Each record's flag bits are tested as one word.
+bool cBERules::func_0014F810(int player)
+{
+    if (reinterpret_cast<const int&>(mRules.Bragging[player]) || mRules.Bragging[player].StartingPoints
+        || mRules.Bragging[player].HeadStartSecs || reinterpret_cast<const int&>(mRules.MyRules)
+        || mRules.MyRules.AIHeadStartSecs) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", getMaxDelaySecs__8cBERules);
 #ifdef SKIP_ASM

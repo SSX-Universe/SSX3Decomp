@@ -48,6 +48,9 @@ public:
     // The best medal the player has on a track (0-2 medals, 3 none).
     int getBestMedalOnTrack(int player, eBELocationID location, eBEGameEvent gameEvent);
     static void processHighlight(cBECharProfileDB* profile, eBEChallengeType type, int value);
+    bool isEligibleForHighScore(int rider);
+    // How many golds or platinums the player's character has in an event.
+    int getNumberOfWinsOnTrack(int player, eBELocationID location, eBEGameEvent gameEvent);
 
     static cBEScoreInterface* instance;
 

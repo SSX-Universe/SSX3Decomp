@@ -4,6 +4,7 @@
 #include "be/be.h"
 #include "bx/memman.h"
 #include "be/beintscore.h"
+#include "be/berules.h"
 #include "be/belibrary.h"
 #include "be/bedbprofile.h"
 #include "realmem.h"
@@ -207,9 +208,39 @@ void cBEScoreInterface::processHighlight(cBECharProfileDB* profile, eBEChallenge
 
 INCLUDE_ASM("be/beintscore", processRiderBest__17cBEScoreInterfaceiPC11tRiderStatsii);
 
-INCLUDE_ASM("be/beintscore", func_001557E0);
+INCLUDE_ASM("be/beintscore", isEligibleForHighScore__17cBEScoreInterfacei);
+#ifdef SKIP_ASM
+bool cBEScoreInterface::isEligibleForHighScore(int rider)
+{
+    if (rider >= 2 || cBERules::func_0014F810(0)) {
+        return false;
+    }
+    cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
+    if (cBENewRaceInterface::newRace.iNumberHumans >= 2) {
+        return !cBERules::func_0014F810(0);
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("be/beintscore", func_00155848);
+INCLUDE_ASM("be/beintscore", getNumberOfWinsOnTrack__17cBEScoreInterfacei13eBELocationID12eBEGameEvent);
+#ifdef SKIP_ASM
+int cBEScoreInterface::getNumberOfWinsOnTrack(int player, eBELocationID location, eBEGameEvent gameEvent)
+{
+    if (cBELibrary::raceDB.cGamePath == 0) {
+        int profileIndex = cBELibrary::getProfileIndex(player);
+        if (static_cast<unsigned int>(profileIndex) < 3) {
+            cBECharProfileDB* profile = reinterpret_cast<cBECharProfileDB*>(
+                &cBELibrary::getCareer(profileIndex, cBELibrary::getCharacterID(player)));
+            tBETrackScore* stats = profile->getScoreStats(location, gameEvent);
+            if (stats) {
+                return stats->iNumGoldOrPlat;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", getBestMedalOnTrack__17cBEScoreInterfacei13eBELocationID12eBEGameEvent);
 #ifdef SKIP_ASM
