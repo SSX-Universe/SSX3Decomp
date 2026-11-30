@@ -130,10 +130,12 @@ enum tAIAnimCategoryID {
 // How one rider animation plays. Size 0x1C.
 struct tAIAnimPlayAttr {
     /* 0x00 */ tAIAnimCategoryID AnimCategory;
-    /* 0x04 */ char Unknown04[0x8];
+    /* 0x04 */ int UpdateRule; // PSP names; the PS2 values are unnamed (2 loops)
+    /* 0x08 */ int ExpireRule;
     /* 0x0C */ tAIAnimSequencerID SequencerID;
     /* 0x10 */ float BlendInTime;
-    /* 0x14 */ char Unknown14[0x8];
+    /* 0x14 */ float EmptySeqrBlendInTime;
+    /* 0x18 */ float BlendOutTime;
 };
 
 // The run of probability variants that belongs to one AI animation (PSP names). Size 0x4.
@@ -158,9 +160,14 @@ struct tAnimProbVariant {
 class cAIAnimEventMap {
 public:
     static tAIAnimPlayAttr* getAnimPlayAttr(tAIAnimID anim);
+    static const char* func_00311860(tAIAnimID anim); // the animation's name; "--error--" in retail
     static tAIAnimCategoryID getCategory(tAIAnimID anim) { return getAnimPlayAttr(anim)->AnimCategory; }
     static tAIAnimSequencerID getSequencerID(tAIAnimID anim) { return getAnimPlayAttr(anim)->SequencerID; }
     static float getBlendInTime(tAIAnimID anim) { return getAnimPlayAttr(anim)->BlendInTime; }
+    static int getUpdateRule(tAIAnimID anim) { return getAnimPlayAttr(anim)->UpdateRule; }
+    static int getExpireRule(tAIAnimID anim) { return getAnimPlayAttr(anim)->ExpireRule; }
+    static float getEmptySeqrBlendInTime(tAIAnimID anim) { return getAnimPlayAttr(anim)->EmptySeqrBlendInTime; }
+    static float getBlendOutTime(tAIAnimID anim) { return getAnimPlayAttr(anim)->BlendOutTime; }
     void initMaps();
     tGameAnimDataID mapAIDToGAD(tAIAnimID anim, unsigned int filter) const;
 
@@ -196,6 +203,12 @@ public:
     void expireAnimation();
     void blendOutAll(tAIAnimSequencerID sequencer, float blendTime);
     static void initAIAnimEventMap();
+    static void purgeAIAnimEventMap();
+    cAnimSequencer* getSequencer(tAIAnimSequencerID sequencer);
+    const char* getAIAnimSequencerName(tAIAnimID anim) const;
+    const char* getAIAnimName(tAIAnimID anim) const;
+    void changeIsFlipped(bool flipped);
+    void removeAll(tAIAnimSequencerID sequencer);
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
     tAIAnimID playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
     tAIAnimID play(tAIAnimID anim, bool restart, float blendTime);

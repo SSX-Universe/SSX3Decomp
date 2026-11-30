@@ -313,6 +313,7 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | fe/feboltfilemanager | `func_0019DF20__23tUnknownBoltFileManageri` | 99.29% | equivalent | Only the register and scheduling of the entry slot address (a0 in retail, a1 in ours), plus retail's %lo(D_B4008) splat symbol for the constant 0x4008. Tried: a slots pointer outside or inside the loop, index-first addition |
 | fe/feboltfilemanager | `func_0019E070__23tUnknownBoltFileManageri` | 99.29% | equivalent | As func_0019DF20 (type 0xB) |
 | be/bedbbolt | `func_0014D368__14cUnknownBoltDBP16tUnknownCharBolt` | 84.36% | equivalent | The pointer-difference prologue's register order and the loop's single exit. Tried: early returns, a single index result, an index loop and a pointer loop |
+| animation/rideranimbase | `changeOrientationOffset__14cRiderAnimBaseRC5tPose` | 97.45% | equivalent | Retail increments the sequence index in the second getSequence call's delay slot; ours increments it after the pose math. getSequence(j++) in either call gives other scheduling (up to 96.1%). Tried: for/while loops, pointer and reference locals, static inline helpers, ++j in the loop condition |
 
 ## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
 Only the order of three stores differs. Retail: FlexNode (0xC of the new node), type (0x8), then Node
