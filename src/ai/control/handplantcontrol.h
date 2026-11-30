@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 struct tIntersectInfo;
 
 struct tHandplantCmd;
@@ -34,6 +36,8 @@ public:
     void loseFocus(eControlState next);
     void init(float enterSec, const tIntersectInfo& info, bool isToeside);
     void playHandplantAnim(eHandplantMode mode, cHandplantControlState::eHandplantType type);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_CONTROL_HANDPLANTCONTROL_H */

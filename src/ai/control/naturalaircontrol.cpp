@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "eamath.h"
 #include "ai/control/naturalaircontrol.h"
 #include "ai/rideranim.h"
@@ -36,6 +37,18 @@ void cNaturalAirControl::loseFocus(eControlState next)
 }
 #endif
 
-INCLUDE_ASM("ai/control/naturalaircontrol", func_0012FBF0);
+INCLUDE_ASM("ai/control/naturalaircontrol", writeToReplayFrame__18cNaturalAirControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cNaturalAirControl::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cNaturalAirControlState*>(this)), sizeof(cNaturalAirControlState));
+}
+#endif
 
-INCLUDE_ASM("ai/control/naturalaircontrol", func_0012FC28);
+INCLUDE_ASM("ai/control/naturalaircontrol", readFromReplayFrame__18cNaturalAirControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cNaturalAirControl::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cNaturalAirControlState*>(this)), sizeof(cNaturalAirControlState));
+}
+#endif

@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 // A natural air command from the controller (PSP layout).
 struct tNaturalAirCmd {
     /* 0x0 */ unsigned int Count : 12;
@@ -36,6 +38,8 @@ public:
     void update(const tNaturalAirCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_CONTROL_NATURALAIRCONTROL_H */
