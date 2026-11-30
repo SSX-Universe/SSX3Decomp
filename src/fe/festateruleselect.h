@@ -8,6 +8,8 @@
 class cUIMenu;
 class cUIGroup;
 class cUIListBox;
+class cUIScreen;
+class cUIPair;
 
 // One player's menu on the bragging rights screen (PSP layout). Size 0x34.
 class cBraggingRightsMenu {
@@ -20,6 +22,11 @@ public:
     void setEnableFlag(int flag);
     // Recolours the list boxes: the selected row, rows switched on and rows switched off (unnamed).
     void func_001927B0();
+    cUIListBox* getListBoxP(int row) { return mpListBox[row]; } // PSP name
+    bool isConfirmed() const { return mbConfirmed; } // PSP name
+    cUIMenu* getMenuP() { return mpPlayerMenu; }     // PSP name
+    // Unnamed: hides the rows switched off, on the given screen.
+    void func_00192970(cUIScreen* screen);
 
     /* 0x00 */ cUIMenu* mpPlayerMenu;
     /* 0x04 */ cUIGroup* mpGroup;
@@ -47,6 +54,12 @@ public:
     void func_00194440(cUIState* state, unsigned int event);
 
     virtual void onWidgetCreate(cUIThing* widget);
+    // The help popup's lines (the base's unnamed slot).
+    virtual void func_001DE868(cUIState* popup);
+    virtual void onCreateScreen();
+    virtual void onUpdate();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int func_001A8E40(int event, void* data);
 
     // Unnamed: set and read one of a player's options on the screen; rows 0-2 and 7 belong to the other player.
     void func_00193DE0(int player, int option, int value);
@@ -55,19 +68,74 @@ public:
     void func_00194080();
 
     /* 0x6D0 */ cBraggingRightsMenu mMenuCtrl[2]; // PSP 0x48
-    /* 0x738 */ int Unknown738;
+    /* 0x738 */ signed char* mpGameEventMapping; // PSP name: the option each row shows, -1 for none
 };
 
 // Unnamed (in the online/lobbyman unit); the bragging rights screen passes D_004A33CC and its menu's row.
 void func_00265458(int handle, unsigned char row);
+void func_00265568(int handle, int row, int value); // a row's new setting
+void func_00265688(int handle);                     // player 1 confirmed
+void func_00265700(int handle);                     // player 1 took it back
+
+// The data of the bragging rights screen's online events (no source name).
+struct tUnknownBraggingEvent {
+    /* 0x00 */ char Unknown00[0x8]; // online::Event
+    /* 0x08 */ int mPlayer;
+    /* 0x0C */ int mRow;
+    /* 0x10 */ void* mData;
+};
 // Unnamed global.
 extern int D_004A33CC;
 
 // The rule selection screen (PSP and July 17 class name). Only what decompiled code uses is declared.
 class cFEStateRuleSelect : public cFEState {
 public:
+    virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+
+    // Fills the visible rows from the rule at first (PSP name).
+    void setupMenu(signed char first);
+
+    // PSP names (declared in the PSP debug info; their signatures are from the PS2 code).
+    void updateBE(int rule, int value); // stores a rule's setting in cBERules::mRules
+    int getBEData(int rule);            // reads it back, -1 for an unknown rule
+    void checkConflictForMenu(cUIListBox* listBox);
+    void updateMenuColor();
+
+    /* 0x48 */ signed char* mpGameEventMapping; // the rule each row shows
+    /* 0x4C */ int mCurrentMenuEnableState;
+    /* 0x50 */ char mcArraySize;
+    /* 0x51 */ char mcRuleConflictRefTable[15];
 };
+
+// The rows' rules for each game event (unnamed tables).
+extern signed char D_00441098[16];
+extern signed char D_004410A8[16];
+extern signed char D_004410B8[16];
+extern signed char D_004A1690[8];
+extern signed char D_004A1698[8];
+extern signed char D_004A16A0[8];
+
+// The options each bragging rights game event shows, and each option's title string name (unnamed tables).
+extern signed char D_004A1710[8];
+extern signed char D_004A1718[8];
+extern signed char D_004A1720[8];
+extern signed char D_004A1728[8];
+extern signed char D_004A1730[8];
+extern signed char D_004A1738[8];
+extern const char* D_00441108[];
+
+// Each rule's list type (1-6) and title string name (unnamed tables).
+extern signed char D_00441008[16];
+extern const char* D_00441018[16];
+
+// Each rule's help string name (unnamed table).
+extern const char* D_00441058[];
+
+// For each rule, the rules that can stay on beside it (bit n - 1 is rule n; unnamed table).
+extern int D_004410C8[15];
 
 #endif /* FE_FESTATERULESELECT_H */
