@@ -8,15 +8,6 @@
 struct tParticleData;
 class cBxReplayFrame;
 
-// Unnamed (see docs/unnamed_symbols.md): advances a random seed with the VU0 R register.
-void func_0036D400(float& seed);
-
-// Unnamed (see docs/unnamed_symbols.md): advances a random seed with the VU0 R register.
-void func_0036D400(float& seed);
-
-// Unnamed (see docs/unnamed_symbols.md): advances a random seed with the VU0 R register.
-void func_0036D400(float& seed);
-
 // The parameters and seeds of one emitter. Size 0x150; only the constructor is used so far.
 struct tParticleEmitter {
     tParticleEmitter();
@@ -33,6 +24,16 @@ struct tParticleEmitter {
     void setPlane(const t4Vector& center, const t4Vector& axis0, const t4Vector& axis1);
     void setColour(const t4Vector& start, const t4Vector& end, const t4Vector& range0, const t4Vector& range1,
                    float duration);
+    void setEternal();
+    void setPoint(const t4Vector& point);
+    void setLine(const t4Vector& start, const t4Vector& end);
+    void setMotion(const t4Vector& motion, float duration);
+    void setVelocity(const t4Vector& velocity, float spread);
+    void setVelocity(const t4Vector& velocity, const t4Vector& range0, const t4Vector& range1,
+                     const t4Vector& range2);
+    void setForce(const t4Vector& force) { Force = force / Damp / Damp; }
+    // Advances a random seed with the VU0 R register.
+    static void nextRand(float& seed);
 
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
@@ -99,6 +100,8 @@ public:
     void update(float elapsed);
     virtual ~cStaticEmitter();
     void setupEmitter(const t4Matrix& transform, const tParticleData* data);
+    // 0 stops the emitter without changing its duration.
+    void setTime(float duration);
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void render();
@@ -131,6 +134,8 @@ public:
     virtual void Allocate();
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
     virtual void readFromReplayFrame(cBxReplayFrame* frame);
+    // 0 stops the emitter without changing its duration.
+    void setTime(float duration);
 
     /* 0x000 */ float Duration;
     /* 0x004 */ int TextureId;
@@ -143,7 +148,7 @@ public:
     /* 0x174 */ bool m_enabled;
     /* 0x178 */ int m_numSubEmitters;
     /* 0x17C */ int m_subEmitterId;
-    /* 0x180 */ char Unknown180[0x20]; // m_boundBox
+    /* 0x180 */ tBoundBox m_boundBox;
     /* 0x1A0 */ t4Vector* m_positions;
     /* 0x1A4 */ t4Vector* m_velocities;
     /* 0x1B0 */ t4Vector m_currPosition;

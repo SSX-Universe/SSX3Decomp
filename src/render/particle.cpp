@@ -12,6 +12,24 @@ extern int D_0044B420[4];
 #include "bx/bxutil.h"
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
+#ifdef SKIP_ASM
+void tParticleEmitter::init(int numParticles, int numBlur, float endTime, float blurStep, const t4Vector& force,
+                            float damp)
+{
+    const t4Vector& zero = t4Vector::Zero;
+    endTime *= damp;
+    blurStep *= damp;
+    NumParticles = numParticles;
+    Damp = damp;
+    NumBlur = numBlur;
+    TimeStep = endTime / NumParticles;
+    setForce(force);
+    BlurAlpha = 1.0f / NumBlur;
+    BlurStep = blurStep;
+    LowerUV = t4Vector(1.0f, 1.0f, 0.0f, 0.0f);
+    UpperUV = zero;
+}
+#endif
 
 INCLUDE_ASM("render/particle", randomize__16tParticleEmitter);
 #ifdef SKIP_ASM
@@ -49,11 +67,36 @@ void tParticleEmitter::setLife(float minLife, float maxLife)
 }
 #endif
 
-INCLUDE_ASM("render/particle", func_0036CE48);
+INCLUDE_ASM("render/particle", setEternal__16tParticleEmitter);
+#ifdef SKIP_ASM
+void tParticleEmitter::setEternal()
+{
+    LifeR = 0.0f;
+    Life0 = 1.0e20f;
+}
+#endif
 
-INCLUDE_ASM("render/particle", func_0036CE58);
+INCLUDE_ASM("render/particle", setPoint__16tParticleEmitterRC8t4Vector);
+#ifdef SKIP_ASM
+void tParticleEmitter::setPoint(const t4Vector& point)
+{
+    Position = point;
+    Xr0 = t4Vector::Zero;
+    Xr1 = t4Vector::Zero;
+}
+#endif
 
-INCLUDE_ASM("render/particle", func_0036CE80);
+INCLUDE_ASM("render/particle", setLine__16tParticleEmitterRC8t4VectorT1);
+#ifdef SKIP_ASM
+void tParticleEmitter::setLine(const t4Vector& start, const t4Vector& end)
+{
+    // Retail takes Zero's address before the vector math.
+    const t4Vector& zero = t4Vector::Zero;
+    Position = start * 2.0f - end;
+    Xr0 = end - start;
+    Xr1 = zero;
+}
+#endif
 
 INCLUDE_ASM("render/particle", setPlane__16tParticleEmitterRC8t4VectorN21);
 #ifdef SKIP_ASM
@@ -67,7 +110,13 @@ void tParticleEmitter::setPlane(const t4Vector& center, const t4Vector& axis0, c
 }
 #endif
 
-INCLUDE_ASM("render/particle", func_0036CFA8);
+INCLUDE_ASM("render/particle", setMotion__16tParticleEmitterRC8t4Vectorf);
+#ifdef SKIP_ASM
+void tParticleEmitter::setMotion(const t4Vector& motion, float duration)
+{
+    Xi = motion * TimeStep / (duration * Damp);
+}
+#endif
 
 INCLUDE_ASM("render/particle", stopMotion__16tParticleEmitter);
 #ifdef SKIP_ASM
@@ -77,9 +126,33 @@ void tParticleEmitter::stopMotion()
 }
 #endif
 
-INCLUDE_ASM("render/particle", func_0036D020);
+INCLUDE_ASM("render/particle", setVelocity__16tParticleEmitterRC8t4Vectorf);
+#ifdef SKIP_ASM
+// A random cone around velocity: spread is the half-width as a fraction of the speed.
+void tParticleEmitter::setVelocity(const t4Vector& velocity, float spread)
+{
+    V0 = velocity / Damp;
+    float speed = ~V0;
+    t4Vector side = !(velocity % (velocity.x != 0.0f ? t4Vector::YAxis : t4Vector::XAxis));
+    Vr0 = side * spread * speed;
+    Vr1 = V0 % side * spread;
+    Vr2 = t4Vector::Zero;
+    V0 -= (Vr0 + Vr1 + Vr2) * 1.5f;
+}
+#endif
 
-INCLUDE_ASM("render/particle", func_0036D1F0);
+INCLUDE_ASM("render/particle", setVelocity__16tParticleEmitterRC8t4VectorN31);
+#ifdef SKIP_ASM
+void tParticleEmitter::setVelocity(const t4Vector& velocity, const t4Vector& range0, const t4Vector& range1,
+                                   const t4Vector& range2)
+{
+    Vr0 = range0 / Damp;
+    float scale = 1.5f;
+    Vr1 = range1 / Damp;
+    Vr2 = range2 / Damp;
+    V0 = velocity / Damp - (Vr0 + Vr1 + Vr2) * scale;
+}
+#endif
 
 INCLUDE_ASM("render/particle", setColour__16tParticleEmitterRC8t4VectorN31f);
 #ifdef SKIP_ASM
@@ -109,7 +182,13 @@ void tParticleEmitter::step(float time)
 }
 #endif
 
-INCLUDE_ASM("render/particle", func_0036D400__FRf);
+INCLUDE_ASM("render/particle", nextRand__16tParticleEmitterRf);
+#ifdef SKIP_ASM
+void tParticleEmitter::nextRand(float& seed)
+{
+    seed = EA::Math::fVURandom(seed);
+}
+#endif
 
 INCLUDE_ASM("render/particle", stepContinous__16tParticleEmitterf);
 #ifdef SKIP_ASM
@@ -121,15 +200,15 @@ void tParticleEmitter::stepContinous(float time)
     while (NumParticles * TimeStep < EndTime) {
         EndTime -= TimeStep;
         Position += Xi;
-        func_0036D400(SeedX0);
-        func_0036D400(SeedX1);
-        func_0036D400(SeedV0);
-        func_0036D400(SeedV1);
-        func_0036D400(SeedV2);
-        func_0036D400(SeedC0);
-        func_0036D400(SeedC1);
-        func_0036D400(SeedSize);
-        func_0036D400(SeedLife);
+        nextRand(SeedX0);
+        nextRand(SeedX1);
+        nextRand(SeedV0);
+        nextRand(SeedV1);
+        nextRand(SeedV2);
+        nextRand(SeedC0);
+        nextRand(SeedC1);
+        nextRand(SeedSize);
+        nextRand(SeedLife);
     }
 }
 #endif
@@ -164,7 +243,18 @@ void cStaticEmitter::setupEmitter(const t4Matrix& transform, const tParticleData
 }
 #endif
 
-INCLUDE_ASM("render/particle", func_00370708);
+INCLUDE_ASM("render/particle", setTime__14cStaticEmitterf);
+#ifdef SKIP_ASM
+void cStaticEmitter::setTime(float duration)
+{
+    if (duration == 0.0f) {
+        Emitter.setTime(0.0f);
+    } else {
+        Duration = duration;
+        Emitter.setTime(duration);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/particle", _$_14cStaticEmitter);
 #ifdef SKIP_ASM
@@ -331,6 +421,52 @@ void cBaseClass_DynamicEmitter::reset()
 #endif
 
 INCLUDE_ASM("render/particle", setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf);
+#ifdef SKIP_ASM
+// One sub-emitter is restarted each 60th of a second, so there is one for each frame a particle batch lives.
+void cBaseClass_DynamicEmitter::setupEmitter(const tParticleData* data, float time)
+{
+    mNumFlipTextures = data->NumFlipTextures;
+    mFlipTextureRate = data->FlipTextureRate;
+    if (mNumFlipTextures >= 2) {
+        float frame = mNumFlipTextures;
+        frame *= frand(1.0f);
+        mCurrentFlipTexture = frame;
+    } else {
+        mCurrentFlipTexture = 0.0f;
+    }
+    TextureId = data->TextureId;
+    BlendMode = data->BlendMode;
+    Duration = data->Duration < 0.0f ? data->Duration : data->Duration + data->Life + data->LifeR * 0.5f;
+    float life = data->Duration;
+    bool resized = false;
+    if (!(life >= 0.0f)) {
+        life = data->Life + data->LifeR * 0.5f;
+    }
+    if (m_numSubEmitters != static_cast<int>(EA::Math::fCeil(life * 60.0f))) {
+        m_numSubEmitters = static_cast<int>(EA::Math::fCeil(life * 60.0f));
+        resized = true;
+    }
+    m_currPosition = t4Vector::Zero;
+    m_currVelocity = t4Vector::Zero;
+    m_currColour = t4Vector::Zero;
+    float endTime = data->Duration >= 0.0f ? data->Duration : data->Life + data->LifeR * 0.5f;
+    m_emitter.init(data->NumParticles * m_numSubEmitters, data->NumBlur,
+                   endTime, data->BlurStep,
+                   t4Vector(data->ForceX, data->ForceY, data->ForceZ, 0.0f), data->Damp);
+    m_emitter.setupEmitter(t4Matrix::Identity, data, m_boundBox, time);
+    if (resized) {
+        purge(false);
+        Allocate();
+        reset();
+    }
+    m_initialized = true;
+    mDrawState = sDrawState::s_defaultDrawState;
+    mDrawState.depthMaskMode(1);
+    mDrawState.alphaTestMode(0);
+    mDrawState.alphaSortMode(2);
+    mDrawState.alphaSortRef(0);
+}
+#endif
 
 INCLUDE_ASM("render/particle", updateBASE__25cBaseClass_DynamicEmitterPC8t4VectorT1bf);
 #ifdef SKIP_ASM
@@ -374,7 +510,18 @@ void cBaseClass_DynamicEmitter::updateBASE(const t4Vector* position, const t4Vec
 }
 #endif
 
-INCLUDE_ASM("render/particle", func_00371268);
+INCLUDE_ASM("render/particle", setTime__25cBaseClass_DynamicEmitterf);
+#ifdef SKIP_ASM
+void cBaseClass_DynamicEmitter::setTime(float duration)
+{
+    if (duration == 0.0f) {
+        m_emitter.setTime(0.0f);
+    } else {
+        Duration = duration;
+        m_emitter.setTime(duration);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/particle", writeToReplayFrame__25cBaseClass_DynamicEmitterP14cBxReplayFrame);
 #ifdef SKIP_ASM
