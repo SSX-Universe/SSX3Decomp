@@ -40,26 +40,56 @@ public:
 class cGMRaceHandler : public cGameModeHandler {
 public:
     virtual ~cGMRaceHandler();
+    virtual void raceFinish(int aiIndex);
     virtual void riderGateHit(int aiIndex, int gate);
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
 
-    /* 0x04 */ char Unknown04[0xCC];
+    // Builds the computer riders' heat rosters: the player's character, two of the characters 10 to 16 and the
+    // others from 0 to 9, shuffled.
+    void func_0023A4F0();
+    // Puts the current heat's roster into the game mode manager's character slots.
+    void func_0023A668();
+
+    virtual void init();
+
+    // Puts the first three of the last heat's order, other than the human rider, into the roster slots.
+    void addQualifiers(int* slots, int human);
+
+    /* 0x04 */ char Unknown04[4];
+    /* 0x08 */ int bHeat2Ready;
+    /* 0x0C */ int bHeat3Ready;
+    /* 0x10 */ int iHeatRoster[3][6];
+    /* 0x58 */ unsigned int uiTime[3][10]; // [heat][rider] (PSP [62][3])
+};
+
+// The base of the timed race modes (PSP name). Only what decompiled code uses is declared.
+class cGMCommonBase : public cGameModeHandler {
+public:
+    virtual void raceFinish(int aiIndex);
+
+    /* 0x4 */ unsigned int uiTime[10]; // PSP keeps it in the derived classes
 };
 
 // The multiplayer race rules (PSP name; identified by its overrides and size, 0x2C with ten times where the
 // PSP build has 62). Only what decompiled code uses is declared.
-class cGMMPRaceHandler : public cGameModeHandler {
+class cGMMPRaceHandler : public cGMCommonBase {
 public:
     virtual ~cGMMPRaceHandler();
-
-    /* 0x4 */ unsigned int uiTime[10];
+    virtual void init();
+    virtual void writeToReplayFrame(cReplayFramePtr* frame);
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    // Fills the computer riders' character slots with a shuffle of the characters the players don't use.
+    void func_0023B0A8();
 };
 
 // The multiplayer slopestyle rules (PSP name; identified by its overrides and size, 8).
 class cGMMPSlopeHandler : public cGameModeHandler {
 public:
     virtual ~cGMMPSlopeHandler();
+    virtual void init();
+    virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
+    virtual void raceFinish(int aiIndex);
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
 
@@ -180,6 +210,14 @@ public:
     /* 0x98 */ bool bIsLastHeat; // PSP 0x213
     /* 0x9C */ bool bAreResultsLocked;
 };
+
+// Shuffles an array of ints with GMrand.
+void func_0023C770(int* values, int count);
+
+// Per-rider flag set when a multiplayer slopestyle rider didn't finish.
+extern int D_005366A8[10];
+// Per-rider values; a rider with a value above 0 doesn't celebrate at the finish (see ssxaudio.h).
+extern int D_00536730[];
 
 // The AI order filled by sortScores/sortTimes.
 extern int D_00536708[10];

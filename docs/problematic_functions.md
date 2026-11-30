@@ -79,6 +79,10 @@ Add new entries at the bottom of the table, and put details in a section below i
 | util/bxps2memcard | `func_002C53E0__11cPS2MemCardiPUs` | 91.40% | equivalent | Only the status dispatch: retail branches straight to the first strcpy when the card is not formatted and reloads the row address before reading Result; ours goes through the switch with -2. Tried: an \|\| chain (85.90%), an entry pointer (88.40%), a nested switch (70.07%), a status local (87.32%) |
 | wscript/wscriptman | `doOnCollideScript__11cWScriptManPC12tCollideInfoPC14tIntersectInfoP6cBeing` | 99.89% | equivalent | Only the script ID's stack slot: retail has the ID at sp+0x24 and the cLunoVM at sp+0x20, ours the other way round. Tried: other ID declarations and comparisons, and an inline for the local-table branch |
 | wscript/wscriptman | `checkGate__11cWScriptManG11tResourceIDN21` | 95.75% | equivalent | The second instance lookup goes through a1 in retail (a bnel/b shape the other two lookups don't have), and the registers for the from/to instances and for the distance and factor floats are swapped. Tried: every declaration order, a temporary for the second lookup, other places for the factor |
+| main/gamemodehandler | `raceFinish__17cGMMPSlopeHandleri` | 99.60% | equivalent | The %hi registers of uiFinalScores and D_005366A8 are swapped (a1/a3) |
+| main/gamemodehandler | `riderCheckpointHit__17cGMMPSlopeHandlerii` | 95.61% | equivalent | Retail picks the other rider with `daddu v0, one` + `movn v0, zero, aiIndex`; ours zeroes v0 and uses movz |
+| main/gamemodehandler | `init__14cGMRaceHandler` | 99.86% | equivalent | In the second inlined addQualifiers fallback, retail loads iCharacters into v1, ours into v0 |
+| main/gamemodehandler | `func_0023B0A8__16cGMMPRaceHandler` | 97.58% | equivalent | Register numbers only (the countdown, slot, loop index and the cached game mode manager) |
 
 <!--
 Template for the details section of an entry:

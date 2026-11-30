@@ -460,3 +460,17 @@ No PSP or July 17 name for these; they are declared for their callers and not de
 ## fe/ovstatehud (2026-11-30)
 
 - `tUnknownHUDRiderPart` (0x84 bytes, ctor 0x20EAA0, dtor 0x20EB08): the member at 0x8 of cOVStateHUD1P::tHUDRiderInfo; no source name.
+
+## main/gamemodehandler (2026-11-30)
+
+cGMMPSlopeHandler and cGMMPRaceHandler (July 17 vtable names; retail vtables 0x47CE68 and 0x47CED0) take their
+method names from the vtable slots. Neither the PSP build nor July 17 names these:
+
+- `cGMRaceHandler::func_0023A4F0()` builds the computer riders' heat rosters: the player's character, two of the
+  characters 10-16 and the rest of 0-9 other than the rival, shuffled.
+- `cGMRaceHandler::func_0023A668()` copies the current heat's roster into the game mode manager's character slots.
+- `cGMMPRaceHandler::func_0023B0A8()` gives the computer riders a shuffle of the characters the players don't use.
+- `func_0023C770(int*, int)` shuffles an int array with GMrand.
+- `D_005366A8`: per-rider "did not finish" flags set by the multiplayer finishes.
+- `cGMRaceHandler::addQualifiers` is a descriptive name for an inline (retail has it only inlined into init).
+
