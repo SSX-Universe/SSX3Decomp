@@ -118,6 +118,8 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   cLookAtChaseAlgorithm::updateRotation, cAI::teleportRiderToEnd and teleportRiderToEndInPosition,
   cRailslideMotion::getRailUpNorm and the cSpringRailNode ctor. Without the clobber,
   cWorldSphTree::IsInBoxTransformed, cMoveNode::updateOverlapSystem and tParticleEmitter::setColour stop matching.
+- vector.h: t4Matrix::operator*=(const t4Matrix&) (VU0 product in place) and eamath.h t4Matrix::preRotate (PSP
+  names), added for cLookAtChaseAlgorithm::calcLookVectorFromPitchAndHeading.
 - vector.h: operator+ now has a "memory" clobber too (cAnimModel::applyOffset reloads its matrix pointer after
   the add; all dependent units were rechecked with no lost matches).
 - vector.h: the t4Vector dot product `operator*(const t4Vector&, const t4Vector&)`, added for
