@@ -3,9 +3,9 @@
 #include "world/worldinterface.h"
 #include "world/worldcache.h"
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003ABF20__16cPspChunkResolveP12tModelRecord);
+INCLUDE_ASM("world/ps2chunkresolve", func_003ABF20__16cPS2ChunkResolveP12tModelRecord);
 #ifdef SKIP_ASM
-bool cPspChunkResolve::func_003ABF20(tModelRecord* model)
+bool cPS2ChunkResolve::func_003ABF20(tModelRecord* model)
 {
     model->m_iPacketData += reinterpret_cast<int>(model);
     func_003ABF50(model);
@@ -13,9 +13,9 @@ bool cPspChunkResolve::func_003ABF20(tModelRecord* model)
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003ABF50__16cPspChunkResolveP12tModelRecord);
+INCLUDE_ASM("world/ps2chunkresolve", func_003ABF50__16cPS2ChunkResolveP12tModelRecord);
 #ifdef SKIP_ASM
-bool cPspChunkResolve::func_003ABF50(tModelRecord* model)
+bool cPS2ChunkResolve::func_003ABF50(tModelRecord* model)
 {
     int numMeshes = model->m_iNumMeshes;
     tMeshHeirarchyRecord* node = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
@@ -28,9 +28,9 @@ bool cPspChunkResolve::func_003ABF50(tModelRecord* model)
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003ABFC0__16cPspChunkResolveP11tMeshRecordP12tModelRecord);
+INCLUDE_ASM("world/ps2chunkresolve", func_003ABFC0__16cPS2ChunkResolveP11tMeshRecordP12tModelRecord);
 #ifdef SKIP_ASM
-bool cPspChunkResolve::func_003ABFC0(tMeshRecord* mesh, tModelRecord* model)
+bool cPS2ChunkResolve::func_003ABFC0(tMeshRecord* mesh, tModelRecord* model)
 {
     tMeshContextID* context = mesh->m_pContexts;
     for (int i = 0; i < mesh->m_iNumContexts; i++) {
@@ -41,7 +41,7 @@ bool cPspChunkResolve::func_003ABFC0(tMeshRecord* mesh, tModelRecord* model)
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC048__16cPspChunkResolveP18tMeshContextRecordP12tModelRecordi);
+INCLUDE_ASM("world/ps2chunkresolve", func_003AC048__16cPS2ChunkResolveP18tMeshContextRecordP12tModelRecordi);
 #ifdef SKIP_ASM
 // VU1 microprogram entry points (VU memory addresses) and the shared packets func_003AD290 builds.
 extern char D_2270[];
@@ -55,7 +55,7 @@ extern char D_00509420[];
 
 // Resolves a mesh context's chain like func_003AC438. A context with the flags, or a tag with bit 31 set,
 // also gets ref tags to the shared packets written in before the end of the chain.
-bool cPspChunkResolve::func_003AC048(tMeshContextRecord* context, tModelRecord* model, int index)
+bool cPS2ChunkResolve::func_003AC048(tMeshContextRecord* context, tModelRecord* model, int index)
 {
     bool done = false;
     bool first = true;
@@ -141,10 +141,10 @@ bool cPspChunkResolve::func_003AC048(tMeshContextRecord* context, tModelRecord* 
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", resolveInstance__16cPspChunkResolveP15tInstanceRecord);
+INCLUDE_ASM("world/ps2chunkresolve", resolveInstance__16cPS2ChunkResolveP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Like cChunkResolve::resolveInstance, and also gives the instance the dummy collide record and its flags.
-bool cPspChunkResolve::resolveInstance(tInstanceRecord* instance)
+bool cPS2ChunkResolve::resolveInstance(tInstanceRecord* instance)
 {
     instance->m_pModel = mp_World->getModelResource(instance->m_ModelID);
     instance->m_MaterialBlock = instance->m_pModel->m_MaterialBlock;
@@ -159,10 +159,10 @@ bool cPspChunkResolve::resolveInstance(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC358__16cPspChunkResolveP15tInstanceRecord);
+INCLUDE_ASM("world/ps2chunkresolve", func_003AC358__16cPS2ChunkResolveP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Resolves the instance's own packet data, one chain for each mesh context of its model.
-bool cPspChunkResolve::func_003AC358(tInstanceRecord* instance)
+bool cPS2ChunkResolve::func_003AC358(tInstanceRecord* instance)
 {
     instance->m_iPacketData += reinterpret_cast<int>(instance);
     tModelRecord* model = instance->m_pModel;
@@ -181,7 +181,7 @@ bool cPspChunkResolve::func_003AC358(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC438__16cPspChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
+INCLUDE_ASM("world/ps2chunkresolve", func_003AC438__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
 #ifdef SKIP_ASM
 // VU1 microprogram entry points (VU memory addresses).
 extern char D_2320[];
@@ -189,7 +189,7 @@ extern char D_2358[];
 
 // Resolves one chain: each pair of ref tags gets real addresses, and the second block's last quadword gets
 // the MSCAL that starts its microprogram. Returns the end of the chain.
-tUnknownDmaTag* cPspChunkResolve::func_003AC438(tInstanceRecord* instance, tModelRecord* model,
+tUnknownDmaTag* cPS2ChunkResolve::func_003AC438(tInstanceRecord* instance, tModelRecord* model,
                                                 tUnknownDmaTag* chain)
 {
     bool done = false;
@@ -227,10 +227,10 @@ tUnknownDmaTag* cPspChunkResolve::func_003AC438(tInstanceRecord* instance, tMode
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC508__16cPspChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
+INCLUDE_ASM("world/ps2chunkresolve", func_003AC508__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
 #ifdef SKIP_ASM
 // The instance's version of the chain: the second block of each pair is in the packet data of the instance.
-tUnknownDmaTag* cPspChunkResolve::func_003AC508(tInstanceRecord* instance, tModelRecord* model,
+tUnknownDmaTag* cPS2ChunkResolve::func_003AC508(tInstanceRecord* instance, tModelRecord* model,
                                                 tUnknownDmaTag* chain)
 {
     bool done = false;

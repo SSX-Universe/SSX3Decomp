@@ -359,13 +359,13 @@ INCLUDE_ASM("world/chunkresolve", construct__13cChunkResolve);
 #ifdef SKIP_ASM
 cChunkResolve* cChunkResolve::construct()
 {
-    return new ("cPS2ChunkResolve", 0, 0) cPspChunkResolve;
+    return new ("cPS2ChunkResolve", 0, 0) cPS2ChunkResolve;
 }
 #endif
 
-INCLUDE_ASM("world/chunkresolve", _$_16cPspChunkResolve);
+INCLUDE_ASM("world/chunkresolve", _$_16cPS2ChunkResolve);
 #ifdef SKIP_ASM
-cPspChunkResolve::~cPspChunkResolve()
+cPS2ChunkResolve::~cPS2ChunkResolve()
 {
     purge();
 }
@@ -373,9 +373,9 @@ cPspChunkResolve::~cPspChunkResolve()
 
 INCLUDE_ASM("world/chunkresolve", func_003AAE40);
 
-INCLUDE_ASM("world/chunkresolve", purge__16cPspChunkResolve);
+INCLUDE_ASM("world/chunkresolve", purge__16cPS2ChunkResolve);
 #ifdef SKIP_ASM
-void cPspChunkResolve::purge() {}
+void cPS2ChunkResolve::purge() {}
 #endif
 
 INCLUDE_RODATA("world/chunkresolve", D_00494F70);
@@ -384,13 +384,13 @@ INCLUDE_RODATA("world/chunkresolve", D_00494F88);
 
 INCLUDE_RODATA("world/chunkresolve", D_00494F98);
 
-INCLUDE_ASM("world/chunkresolve", resolve__16cPspChunkResolve17eBxStreamDataTypeG11tResourceIDPc);
+INCLUDE_ASM("world/chunkresolve", resolve__16cPS2ChunkResolve17eBxStreamDataTypeG11tResourceIDPc);
 
-INCLUDE_ASM("world/chunkresolve", unresolve__16cPspChunkResolve17eBxStreamDataTypeG11tResourceIDPc);
+INCLUDE_ASM("world/chunkresolve", unresolve__16cPS2ChunkResolve17eBxStreamDataTypeG11tResourceIDPc);
 
 INCLUDE_RODATA("world/chunkresolve", D_00495070);
 
 INCLUDE_RODATA("world/chunkresolve", D_00495080);
 
-INCLUDE_RODATA("world/chunkresolve", _vt$16cPspChunkResolve);
+INCLUDE_RODATA("world/chunkresolve", _vt$16cPS2ChunkResolve);
 

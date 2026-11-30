@@ -156,7 +156,7 @@ struct tSphTreeList {
 struct tMeshContextRecord {
     union {
         /* 0x0 */ short m_sMaterialIndex;
-        /* 0x0 */ int m_iFlags; // bits 17-18 ask for the extra packets (cPspChunkResolve)
+        /* 0x0 */ int m_iFlags; // bits 17-18 ask for the extra packets (cPS2ChunkResolve)
     };
     /* 0x4 */ int m_iPacketData; // an offset into the model's DMA chains
 };
@@ -304,7 +304,7 @@ class Nash;
 }
 
 // Turns the offsets in loaded world chunks into pointers. The virtual order is the PSP build's declaration
-// order; the July 17 prototype's cPspChunkResolve vtable has 19 slots with resolveMeshContext at slot 8, and
+// order; the July 17 prototype's cPS2ChunkResolve vtable has 19 slots with resolveMeshContext at slot 8, and
 // resolveParticleModel calls slot 15. init/resolve/unresolve aren't in the PSP map: their parameters are
 // unknown.
 class cChunkResolve {
@@ -342,11 +342,11 @@ public:
     // vtable pointer at 0x8
 };
 
-// The PS2/PSP implementation. Size 0x14 (the original symbols call it cPspChunkResolve).
-class cPspChunkResolve : public cChunkResolve {
+// The PS2 implementation (named by retail's allocation tag; the PSP build's own class is cPspChunkResolve). Size 0x14.
+class cPS2ChunkResolve : public cChunkResolve {
 public:
-    cPspChunkResolve() {}
-    ~cPspChunkResolve();
+    cPS2ChunkResolve() {}
+    ~cPS2ChunkResolve();
     virtual bool resolveModel(tModelRecord* model);
     bool func_003ABF20(tModelRecord* model); // relocates the model's offset at +0x24
     void purge();
