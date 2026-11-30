@@ -58,7 +58,11 @@ public:
     void update();
     void draw(int textureId);
 
-    /* 0x000 */ char Unknown000[0x214];
+    // PSP names and layout.
+    /* 0x000 */ t2Vector Angle;
+    /* 0x008 */ t2Vector Phase;
+    /* 0x010 */ t2Vector History[64];
+    /* 0x210 */ int HistoryIdx;
 };
 
 // A page of the debug front end.
@@ -143,6 +147,15 @@ public:
     /* 0x1C04 */ cBXString Unknown1C04; // the two texts func_0017E118 keeps
     /* 0x1C08 */ cBXString Unknown1C08;
     /* 0x1C0C */ cBXString Unknown1C0C; // the other player of a challenge
+};
+
+// A menu with one "Continue" item (class name from the July 17 prototype's _vt$12ContinueMenu and
+// _$_12ContinueMenu sections; its destructor is implicit).
+class ContinueMenu : public cMenu {
+public:
+    ContinueMenu();
+
+    /* 0x130 */ cPopMenuItem ContinueItem;
 };
 
 // A menu with one abort item (name from the mangled symbols).

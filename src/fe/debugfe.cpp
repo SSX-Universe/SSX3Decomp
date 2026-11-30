@@ -8,6 +8,7 @@
 #include "main/ssxapp.h"
 #include "render/font.h"
 #include "render/graphicsman.h"
+#include "eamath.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
 #include "bx/bigfile.h"
@@ -392,7 +393,13 @@ int cDebugMenuScreen::getMaxAIRiders(eBEGamePath path, eBEGameMode mode, eBEGame
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017D200);
+INCLUDE_ASM("fe/debugfe", __12ContinueMenu);
+#ifdef SKIP_ASM
+ContinueMenu::ContinueMenu() : ContinueItem("Continue")
+{
+    addItem(&ContinueItem, -1);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017D260);
 
@@ -425,6 +432,30 @@ INCLUDE_ASM("fe/debugfe", func_0017DB18__17cDebugLobbyScreen);
 INCLUDE_ASM("fe/debugfe", func_0017DE70);
 
 INCLUDE_ASM("fe/debugfe", func_0017E030__17cDebugLobbyScreenPCcT1);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E030(const char* first, const char* second)
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    Unknown1C04 = first;
+    Unknown1C08 = second;
+    Unknown0004 = 4;
+    tUnknownNetAccount* account = &D_004A3028->Unknown260;
+    account->Unknown00 = first;
+    account->Unknown04 = second;
+    account->Unknown08 = second;
+    account->Unknown0C = "please@get.lost";
+    account->Unknown30 = 1950;
+    account->Unknown34 = 1;
+    account->Unknown28 = 1;
+    account->Unknown3C = 0;
+    account->Unknown38 = 0;
+    account->Unknown2C = 1;
+    D_004A3028->func_0025B9C8(account);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E118__17cDebugLobbyScreenPCcT1);
 #ifdef SKIP_ASM
@@ -624,6 +655,28 @@ INCLUDE_RODATA("fe/debugfe", D_0045D438);
 INCLUDE_ASM("fe/debugfe", func_0017E5C8);
 
 INCLUDE_ASM("fe/debugfe", update__10cHeartBeat);
+#ifdef SKIP_ASM
+// Moves the heartbeat point two steps along its sine curves and adds each position to the trail.
+void cHeartBeat::update()
+{
+    for (int i = 0; i < 2; i++) {
+        t2Vector step(EA::Math::fSin(Phase.x), EA::Math::fSin(Phase.y));
+        step.x += 1.9f;
+        step.y += 1.9f;
+        step.x *= 0.032f;
+        step.y *= 0.032f;
+        Phase += t2Vector(0.005f, 0.009f);
+        Angle += step;
+        Phase.x = minradian(Phase.x);
+        Phase.y = minradian(Phase.y);
+        Angle.x = minradian(Angle.x);
+        Angle.y = minradian(Angle.y);
+        HistoryIdx = (HistoryIdx + 1) % 64;
+        t2Vector point(EA::Math::fSin(Angle.x) * 20.0f + 550.0f, EA::Math::fSin(Angle.y) * 20.0f + 420.0f);
+        History[HistoryIdx] = point;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", draw__10cHeartBeati);
 
