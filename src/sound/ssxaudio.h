@@ -250,30 +250,33 @@ public:
     /* 0x0118 */ class cBankManager** Unknown118; // retail loads [0x118][0] to get the bank manager; may be a virtual-base pointer rather than a member
     /* 0x011C */ char Unknown011C[0x3EC];
     /* 0x0508 */ int Unknown0508; // the song picked in the request line menu
-    /* 0x050C */ char Unknown050C[0x5054];
+    /* 0x050C */ char Unknown050C[0x24];
+    /* 0x0530 */ int Unknown0530;
+    /* 0x0534 */ char Unknown0534[0x502C];
     // The speech system (tUnknownSpeechSys, sound/speechsys). Its methods use only its first 0x158 bytes.
     /* 0x5560 */ char Unknown5560[0x1E0];
     // The speech state, which func_002A4550 clears. Only cSSXAudio's own code uses it, not tUnknownSpeechSys's.
     /* 0x5740 */ int Unknown5740;
     /* 0x5744 */ int Unknown5744;
-    /* 0x5748 */ char Unknown5748[0x4];
+    /* 0x5748 */ int Unknown5748; // an AI index
     /* 0x574C */ int Unknown574C;
     /* 0x5750 */ int Unknown5750;
     /* 0x5754 */ int Unknown5754;
     /* 0x5758 */ int Unknown5758;
-    /* 0x575C */ char Unknown575C[0x4];
+    /* 0x575C */ int Unknown575C;
     /* 0x5760 */ int Unknown5760;
     /* 0x5764 */ char Unknown5764[0x4];
     /* 0x5768 */ int Unknown5768;
     /* 0x576C */ int Unknown576C;
     /* 0x5770 */ int Unknown5770;
     /* 0x5774 */ int Unknown5774;
-    /* 0x5778 */ char Unknown5778[0x4];
+    /* 0x5778 */ int Unknown5778;
     /* 0x577C */ int Unknown577C;
     /* 0x5780 */ int Unknown5780; // set once func_002A2B88 has run
     /* 0x5784 */ int Unknown5784;
     /* 0x5788 */ int Unknown5788;
-    /* 0x578C */ char Unknown578C[0x8];
+    /* 0x578C */ int Unknown578C;
+    /* 0x5790 */ char Unknown5790[0x4];
     /* 0x5794 */ int Unknown5794; // cleared by func_002A26F0
     /* 0x5798 */ char Unknown5798[0x60];
     /* 0x57F8 */ int Unknown57F8;
@@ -393,8 +396,28 @@ public:
     int func_002A4A38();
     int func_002A4A68();
     void func_002A1400(cRider* rider);
-    void func_002A1138(int arg1, int arg2);
-    void func_002A1280(int arg1, int arg2);
+    void func_002A1138(cRider* rider, cRider* other); // null riders default to AI riders 1 and 0
+    void func_002A1280(cRider* rider, cRider* other);
+    int func_0029F620(cRider* rider);
+    int func_002A1388(class cMonitorInstance* instance); // monitor callback
+    void func_002A1560(cRider* rider);
+    void func_002A3170();
+    int func_002A3AA0(class cMonitorInstance* instance); // monitor callback
+    void func_002A49E8();
+    void func_002A4A78();
+    int func_002A1E68(cRider* rider); // a bit for the rider's race placing
+    void func_002A3708(cRider* rider);
+    void func_002A3860();
+    int func_002A1820(cRider* rider, cRider* other);
+    int func_002A19D8(int event);
+    void func_002A43B8(); // runs one queued speech event
+    void func_0029F3F8(); // loads the two grunt banks
+    void func_002A0E70(cRider* rider, int local);
+    void func_0029F660(cRider* rider, int unknown1, int unknown2);
+    void func_002A2E50(int unknown);
+    void func_0028D488(); // sound/ssxmusic
+    int func_0028E088(class cMonitorInstance* instance); // sound/ssxmusic
+    int func_0028E548(class cMonitorInstance* instance); // sound/ssxmusic
     int func_002A10C0(int arg);
     // Unnamed (sound/crowdsys, sound/ssxSpeech); see docs/unnamed_symbols.md.
     void func_002A6F38();

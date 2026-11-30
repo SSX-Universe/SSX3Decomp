@@ -29,7 +29,7 @@ INCLUDE_ASM("be/beintaggression", func_00155AA8__Fv);
 void func_00155AA8() {}
 #endif
 
-INCLUDE_ASM("be/beintaggression", func_00155AB0);
+INCLUDE_ASM("be/beintaggression", func_00155AB0__22cBEAggressionInterfaceii);
 
 INCLUDE_ASM("be/beintaggression", getAggression__22cBEAggressionInterfaceii);
 #ifdef SKIP_ASM

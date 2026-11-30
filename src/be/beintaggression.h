@@ -23,6 +23,7 @@ public:
     virtual void discard();
     static cBEAggressionInterface* getThis();
     int getAggression(int attacker, int victim);
+    int func_00155AB0(int attacker, int victim); // unnamed (see docs/unnamed_symbols.md)
     void applyAggression(int attacker, int victim, eBEAggBehaviors behavior);
 
     static cBEAggressionInterface* instance;

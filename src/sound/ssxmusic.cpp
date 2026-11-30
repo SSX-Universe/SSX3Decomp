@@ -17,7 +17,7 @@ INCLUDE_ASM("sound/ssxmusic", func_0028CDF8);
 
 INCLUDE_ASM("sound/ssxmusic", func_0028CF98__9cSSXAudioiiii);
 
-INCLUDE_ASM("sound/ssxmusic", func_0028D488);
+INCLUDE_ASM("sound/ssxmusic", func_0028D488__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxmusic", func_0028D5A0__9cSSXAudioi);
 #ifdef SKIP_ASM
