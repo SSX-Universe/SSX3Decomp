@@ -136,6 +136,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/irradiance` | 16 | 1 | 5 | 22 |
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
+| `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `camera/race/racecontroller` | 16 | 0 | 3 | 19 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
@@ -197,7 +198,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/control/gatecontrol` | 8 | 0 | 2 | 10 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
-| `bx/ps2main` | 8 | 0 | 0 | 8 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
@@ -1090,14 +1090,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00319D08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031A260` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0031A6D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0031A920` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0031A9D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0031AA18` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0031AA58` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0031AC60` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0031ACD8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0031AD00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003200E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003200E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320120` | 1 | 0 | 0 | 1 |
@@ -18331,70 +18323,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0031A6D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2ExecutionMan::init` | Matching | 99.24% | 584 |
-
-### `_Unknown/func_0031A920`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2ExecutionMan::purge` | Matching | 97.83% | 184 |
-
-### `_Unknown/func_0031A9D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2ExecutionMan::prepause` | Matching | 93.75% | 64 |
-
-### `_Unknown/func_0031AA18`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2ExecutionMan::postpause` | Matching | 93.75% | 64 |
-
-### `_Unknown/func_0031AA58`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2ExecutionMan::wait` | Matching | 100.00% | 112 |
-
-### `_Unknown/func_0031AC60`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2ExecutionMan::func_0031AC60(void *)` | Matching | 96.67% | 120 |
-
-### `_Unknown/func_0031ACD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2ExecutionMan::load(cAppModule *)` | Matching | 100.00% | 40 |
-
-### `_Unknown/func_0031AD00`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2ExecutionMan::isLoadDone` | Matching | 83.33% | 24 |
-
 ### `_Unknown/func_0031AD18`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -25838,18 +25766,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/ps2main`
 
-8 matching, 0 partial, 0 not started (8 total)
+16 matching, 0 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPS2ExecutionMan::wait` | Matching | 100.00% | 112 |
 | `cPS2ExecutionMan::wakeup` | Matching | 100.00% | 40 |
 | `cPS2ExecutionMan::signalHalt` | Matching | 100.00% | 32 |
 | `cPS2ExecutionMan::halt` | Matching | 100.00% | 144 |
 | `cPS2ExecutionMan::setTimerHz(int)` | Matching | 100.00% | 8 |
 | `cPS2ExecutionMan::getTimerHz` | Matching | 100.00% | 8 |
+| `cPS2ExecutionMan::load(cAppModule *)` | Matching | 100.00% | 40 |
+| `cPS2ExecutionMan::init` | Matching | 99.24% | 584 |
+| `cPS2ExecutionMan::purge` | Matching | 97.83% | 184 |
+| `cPS2ExecutionMan::func_0031AC60(void *)` | Matching | 96.67% | 120 |
 | `cPS2ExecutionMan::_timerFunction(void *)` | Matching | 95.45% | 88 |
+| `cPS2ExecutionMan::prepause` | Matching | 93.75% | 64 |
+| `cPS2ExecutionMan::postpause` | Matching | 93.75% | 64 |
 | `cPS2ExecutionMan::func_0031ABD0` | Matching | 92.86% | 56 |
 | `cPS2ExecutionMan::waitHalt` | Matching | 87.50% | 32 |
+| `cPS2ExecutionMan::isLoadDone` | Matching | 83.33% | 24 |
 
 ### `camera/camera`
 

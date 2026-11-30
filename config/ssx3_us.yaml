@@ -3539,15 +3539,7 @@ segments:
       - [0x21b3c0, cpp, _Unknown/func_0031A3C0]  # needs to be sorted
       - [0x21b490, cpp, _Unknown/func_0031A490]  # needs to be sorted
       - [0x21b6b8, cpp, _Unknown/func_0031A6B8]  # needs to be sorted
-      - [0x21b6d8, cpp, _Unknown/func_0031A6D8]  # needs to be sorted
-      - [0x21b920, cpp, _Unknown/func_0031A920]  # needs to be sorted
-      - [0x21b9d8, cpp, _Unknown/func_0031A9D8]  # needs to be sorted
-      - [0x21ba18, cpp, _Unknown/func_0031AA18]  # needs to be sorted
-      - [0x21ba58, cpp, _Unknown/func_0031AA58]  # needs to be sorted
-      - [0x21bac8, cpp, bx/ps2main]
-      - [0x21bc60, cpp, _Unknown/func_0031AC60]  # needs to be sorted
-      - [0x21bcd8, cpp, _Unknown/func_0031ACD8]  # needs to be sorted
-      - [0x21bd00, cpp, _Unknown/func_0031AD00]  # needs to be sorted
+      - [0x21b6d8, cpp, bx/ps2main]
       - [0x21bd18, cpp, _Unknown/func_0031AD18]  # needs to be sorted
       - [0x21bd20, cpp, _Unknown/func_0031AD20]  # needs to be sorted
       - [0x21bdb0, cpp, _Unknown/systemInit]  # needs to be sorted
