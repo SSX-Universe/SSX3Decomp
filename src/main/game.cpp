@@ -672,7 +672,7 @@ inline void cGame::updateAI()
             updateState();
         }
         if (!cPauseState::isPaused(1)) {
-            Replay->func_0026F4A8();
+            Replay->update();
         }
         if (!Replay->isPauseAI() && !cPauseState::isPaused(8)) {
             ScriptEngine->Update();
