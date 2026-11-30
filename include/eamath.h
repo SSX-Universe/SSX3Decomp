@@ -117,6 +117,17 @@ inline float fATan2(float y, float x)
 
 } // namespace Math
 } // namespace EA
+
+// floor(log2(x)) for x > 0. PSP name (INLINE_intlog2(int), which takes the float exponent); on the PS2 retail has the
+// MMI plzcw (count leading sign bits) sequence inlined, with the xori and the -1 kept apart from the caller's
+// arithmetic (texture memory size classes in render/bxps2tex).
+inline int INLINE_intlog2(int x)
+{
+    long r;
+    asm volatile("plzcw %0, %1\n\txori %0, %0, 0x1f\n\taddiu %0, %0, -1" : "=r"(r) : "r"(static_cast<long>(x)));
+    return r;
+}
+
 // t2vect::operator~ in the PSP build: the vector's length.
 inline float t2Vector::operator~() const { return EA::Math::fSqrt(x * x + y * y); }
 

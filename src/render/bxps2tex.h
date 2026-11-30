@@ -76,6 +76,15 @@ struct tUnknownTexBlock {
     /* 0x18 */ int mNextFree;
 };
 
+// Per texture ID: when it was last used and how often (no source name). Size 0x8.
+struct tUnknownTexUsage {
+    /* 0x0 */ int Frame;
+    /* 0x4 */ int Count;
+};
+
+// Indexed by texture ID (2000 entries, as cPS2TexMan::TexSlots).
+extern tUnknownTexUsage D_0053AB80[2000];
+
 // A texture memory manager (no source name). Size 0x23F0; only what decompiled code uses is declared. The
 // block table is used through mBlocks, which can point at its uncached address.
 struct tUnknownTexMemMan {
@@ -88,8 +97,10 @@ struct tUnknownTexMemMan {
     void func_003660A8(int block);                              // puts a block on its free list
     void func_003662D0(int block, int size);                    // takes a free block, splitting off the rest
     int func_003667F8(int size);                                // finds a free block of at least size, or -1
-    bool func_003668F8(int size, int id, int unknown1, int unknown2); // frees one block to make room
-    void func_003669F0(int size, int id, int unknown1, int unknown2);
+    // Frees the cheapest used block of at least size (not locked, not id or id2), weighing the blocks used since
+    // frame; false if there is none.
+    bool func_003668F8(int size, int id, int id2, int frame);
+    void func_003669F0(int size, int id, int id2, int frame); // frees the cheapest run of neighbouring blocks
     void func_00366238(int block);                              // takes a block off its free list
     void func_00366548();
     void func_00366618();
@@ -153,7 +164,15 @@ public:
     int func_003673D8(int size);
     void func_00367B60(int id);
     void func_00367BC0(int id); // frees a texture's slot and memory
+    // Adds a DMA packet that makes the texture the render target (FRAME_1, SCISSOR_1, XYOFFSET_1).
+    void func_00367DB8(int id, unsigned long*& packet);
+    // Adds a DMA packet that fills the texture with colour, leaving a one-pixel border (a sprite, then SCISSOR_1).
+    void func_00367F18(int id, const tARGB& colour, unsigned long*& packet);
     void func_00368138(unsigned long*& packet);
+    // Adds DMA packets that upload each mip level of the texture, then a call into chain.
+    void func_00368170(int id, unsigned long*& chain, unsigned long*& packet);
+    // Adds a DMA packet that uploads the texture's clut to its second block, then a call into chain.
+    void func_003684F0(int id, unsigned long*& chain, unsigned long*& packet);
     void func_00369098(int id);
     void func_00369130(int id, int mmin, int mmag, int l, int k); // sets the texture's TEX1 filtering
 

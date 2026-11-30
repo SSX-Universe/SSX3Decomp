@@ -2,6 +2,9 @@
 #define EEKERNEL_H
 
 // Sony EE kernel library functions (the SDK's eekernel.h). Only what decompiled code uses is declared.
+
+// The SDK's 128-bit quadword type (eetypes.h, included by eekernel.h): loads and stores compile to lq/sq.
+typedef unsigned int u_long128 __attribute__((mode(TI)));
 #ifdef __cplusplus
 extern "C" {
 #endif
