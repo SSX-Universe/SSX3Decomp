@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "rideranim.h"
+#endif
 #include "animation/gameanimmap.h"
 #include "bx/hashname.h"
 #include <stdlib.h>
@@ -56,6 +59,23 @@ void cGameAnimMap::setMap(unsigned int hash, tAnimID anim)
 #endif
 
 INCLUDE_ASM("animation/gameanimmap", func_00314F30__12cGameAnimMapiP14cAdfDataSource);
+#ifdef SKIP_ASM
+// Filling the ID through a reference gives retail's read-modify-write of both bit-fields.
+static inline void setAnimID(tAnimID& id, int sourceID, int animID)
+{
+    id.SourceID = sourceID;
+    id.AnimID = animID;
+}
+
+void cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)
+{
+    for (int i = 0; i < source->getNumAnims(); i++) {
+        tAnimID anim;
+        setAnimID(anim, sourceID, i);
+        setMap(source->getHashName(i), anim);
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", remSource__12cGameAnimMapP14cAdfDataSource);
 #ifdef SKIP_ASM
@@ -128,7 +148,10 @@ bool cRiderAnimBase::isFlipped() const
 }
 #endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003158D8);
+INCLUDE_ASM("animation/gameanimmap", setIsFlipped__14cRiderAnimBaseb);
+#ifdef SKIP_ASM
+// Out-of-line copy of cRiderAnimBase::setIsFlipped (ai/rideranim.h).
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", setFrameRateFactor__14cRiderAnimBasef);
 #ifdef SKIP_ASM
@@ -138,7 +161,10 @@ void cRiderAnimBase::setFrameRateFactor(float factor)
 }
 #endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003158E8);
+INCLUDE_ASM("animation/gameanimmap", setHeadingOffset__14cRiderAnimBasef);
+#ifdef SKIP_ASM
+// Out-of-line copy of cRiderAnimBase::setHeadingOffset (ai/rideranim.h).
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", setOrientationOffset__14cRiderAnimBaseRC5tPose);
 #ifdef SKIP_ASM
@@ -156,7 +182,10 @@ void cRiderAnimBase::setGraftingMask(unsigned long mask)
 }
 #endif
 
-INCLUDE_ASM("animation/gameanimmap", func_003159A8);
+INCLUDE_ASM("animation/gameanimmap", clearGraftingMask__14cRiderAnimBase);
+#ifdef SKIP_ASM
+// Out-of-line copy of cRiderAnimBase::clearGraftingMask (ai/rideranim.h).
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", func_003159B8__17tUnknownAnimFlagsi);
 #ifdef SKIP_ASM

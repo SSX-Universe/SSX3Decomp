@@ -479,3 +479,7 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 ## replay/playbackman playback file path (2026-11-30)
 
 - `D_004A3414` is the sprintf format and `D_004A3430` its first string argument in cPlaybackMan::load (with the directory `D_004A3410`, the location and the mission ID).
+
+## animation/gameanimmap (2026-11-30, worker 3)
+
+- cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source) maps every animation of the source to its game anim slot. 0x3158D8, 0x3158E8 and 0x3159A8 are retail's copies of the cRiderAnimBase inlines setIsFlipped, setHeadingOffset and clearGraftingMask (PSP method order and matching bodies). 0x315A00 (the unit's global-constructor stub) is still asm.
