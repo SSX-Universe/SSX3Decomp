@@ -720,3 +720,25 @@ and four statement orders for the rest.
 ## fe/festatenetaccount: `func_001A89B0__11cFEStateNetP8cUIState` (94.42%)
 
 Same instructions; retail copies the state argument into a2 in the second instruction, ours after the saves. Tried: a result local, nested ifs, a local hash name and returning 0 or clearing the argument.
+
+## render/ps2graphicsman: 11 tasks not attempted yet (blocked on conventions or types)
+
+Left over from the ps2graphicsman groups (#3149-#3179); none has C++ yet. What each one needs:
+- **TImode (128-bit) values first.** 871 `func_0037BA50` (vtable slot 101: DMA/VIF tags with 64-bit `sd`, a VU0 matrix
+  copy, two `sq` vectors into the packet at 0x5A00, then the draw state at 0xE84); 911 `func_0037E040` (one `sq` of a
+  128-bit DMA tag 0x10000005 built with `por`/`lui`/`ori`, a VIF unpack and a VU0 matrix copy into `*packet`); 912
+  `func_0037E098` (a DMA tag, a VIF unpack, three `lq`/`sq` rows and a 10-quadword copy loop; a1 is unused, so the
+  signature is unclear). A shared `unsigned int __attribute__((mode(TI)))` typedef and the tag constants should be
+  designed once.
+- **GS packet constants.** 898 `func_0037D668(packet**, int, int mode)`: modes 0/1 write GIF A+D packets (registers
+  0x4C/0x4D) from 0x5A50/0x5A3C/0x5A84. Doable with 64-bit constants as in cLineBuilder, but the constant forms need care.
+- **VU0 microprogram call.** 907 `func_0037DE88` (slot 93, ClipBoundBox(min, max, transform)): loads vf15/vf16/vf10-13,
+  `ctc2 vi27, D_570 >> 3`, `vcallmsr`, then reads vi1/vi2. Needs a convention for microprogram address symbols (D_570).
+- **Untyped callees or arguments.** 5996 `func_00386640` (slot 115: calls func_0036ABA0(this), func_00390458(this, a1)
+  and func_0036C740(this, a1), all untyped); 5997 `func_00386688` (slot 116: pushes the matrix at 0x6AF0 onto a
+  0x40-stride array at 0x5930 and 8 bytes from 0x5900 into 0x59B0, count at 0x59C0; needs the 0x5900 header region
+  declared); 889 `func_0037CBC8` (forwards to func_003691B0(texman, ...), which has no signature); 951 `func_00385BE0`
+  (cPS2GridMesh slot 7, a Render overload: calls slot 8 with (a1, *(short*)(a2 + 4)); argument types unknown); 955
+  `func_003865D8` / 956 `func_003865E8` (push an object onto a list, next at +8 and vptr at +4; delete every object on a
+  list through its virtual destructor; like the PSP cGarbageMan Trash/Purge, but the PS2 versions take the list
+  explicitly, so the names aren't certain).
