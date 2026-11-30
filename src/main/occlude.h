@@ -24,6 +24,7 @@ public:
     /* 0x008 */ char Unknown008[0x100]; // m_InView[32]
     /* 0x108 */ int m_iNumInView;
     /* 0x10C */ int m_iNumActive;
+    /* 0x110 */ char Unknown110[0x4]; // size 0x114 (cGame::load allocates it)
 };
 
 #endif /* MAIN_OCCLUDE_H */

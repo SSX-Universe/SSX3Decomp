@@ -7,6 +7,7 @@
 // getPadNum is not virtual (setPadNum is slot 44 in both builds).
 class cUIInput {
 public:
+    cUIInput() { mPadNum = 0; }
     virtual ~cUIInput();
     virtual bool getState(char key) const;
     virtual bool isStart() const;

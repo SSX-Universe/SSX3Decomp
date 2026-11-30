@@ -27,11 +27,13 @@ public:
 
 class cSnowFall : public cObjNode {
 public:
+    cSnowFall(const int id);
     virtual ~cSnowFall();
     void writeToReplayFrame(cBxReplayFrame *);
     void readFromReplayFrame(cBxReplayFrame *);
 
     /* 0x10 */ cSnowBox* mSnowBoxes[12]; // PSP 0xC
+    /* 0x40 */ char Unknown40[0x20]; // size 0x60 (cGame::load allocates it)
 };
 
 #endif /* VISUALFX_SNOWFALL_H */

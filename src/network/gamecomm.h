@@ -104,6 +104,7 @@ public:
     // Pauses the race or starts the unpause, and tells the other machine.
     void sendPauseCmd(bool pause);
     void update();
+    void syncGame();
     void syncWait();
     void updateTimeout();
     float getLatency();

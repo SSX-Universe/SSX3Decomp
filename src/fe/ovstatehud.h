@@ -23,6 +23,7 @@ public:
     };
 
     cOVStateHUD1P();
+    cOVStateHUD1P(cUIEngine* engine, int unknown);
     virtual ~cOVStateHUD1P();
     // The left edge of an element of the given width (July 17 name; retail takes int where July 17 has char,
     // as no sign extension is made). align is 0 for centred and positive
@@ -39,6 +40,7 @@ public:
     /* 0x484 */ float Unknown484;
     /* 0x488 */ float Unknown488;
     /* 0x48C */ float Unknown48C;
+    /* 0x490 */ char Unknown490[0x808]; // size 0xC98 (cGame::load allocates it)
 };
 
 // The standings after a heat and after the final (PSP names; they show the screens 42freestyle_standings and

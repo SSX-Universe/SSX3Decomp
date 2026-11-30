@@ -12,42 +12,12 @@
 #include "util/bxustr.h"
 #include "input/input.h"
 #include "visualfx/visualeffectsman.h"
-
-// The object node that updates and renders the SSX stats manager. Size 0x14.
-
-class cSSXStatsObjNode : public cObjNode {
-public:
-    ~cSSXStatsObjNode();
-    void update();
-    void render();
-
-    /* 0x10 */ cSSXStatsMan* SSXStatsMan;
-};
-
-// The object node that updates and renders the visual effects manager (cGame's VisualEffectsMan). Size 0x14.
-class cVisualEffectsObjNode : public cObjNode {
-public:
-    ~cVisualEffectsObjNode();
-    void update();
-    void render();
-
-    /* 0x10 */ cVisualEffectsMan* VisualEffectsMan;
-};
+#include "main/gameobjnodes.h"
 
 // An unnamed class (vtable 0x0047D0E8; see docs/unnamed_symbols.md): its slots 2 and 3.
 struct tUnknownVtable47D0E8 {
     int func_002443F0(int value);
     int func_002443F8();
-};
-
-// The object node that updates and renders the AI visual effects. Size 0x14.
-class cAIVisualEffectsObjNode : public cObjNode {
-public:
-    ~cAIVisualEffectsObjNode();
-    void update();
-    void render();
-
-    /* 0x10 */ cAIVisualEffectsMan* AIVisualEffectsMan;
 };
 
 INCLUDE_ASM("main/gamerender", set__11cPauseState11tPauseState);

@@ -170,6 +170,10 @@ public:
     char* getAnimBlock() const { return mpData + getHeaderBlock()->mAnimBlockOffset; }
     char* getTextureBlock() const { return mpData + getHeaderBlock()->mTextureBlockOffset; }
     cUIFontInterface* getFontInterface() { return mpFontInterface; }
+    void setFontInterface(cUIFontInterface* fontInterface) { mpFontInterface = fontInterface; } // PSP name
+    void setInput(cUIInput* input) { mpInput = input; } // PSP name
+    void setLocaleInterface(cUILocaleInterface* locale) { mpLocaleInterface = locale; } // PSP name
+    void setSoundInterface(cUISoundInterface* sound) { mpSound = sound; } // PSP name
     cUILocaleInterface* getLocaleInterface() { return mpLocaleInterface; }
     cUIScreen* addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen);
     cUICustomInterface* getCustomInterface() { return mpCustomInterface; }

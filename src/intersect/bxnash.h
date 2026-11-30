@@ -45,6 +45,7 @@ public:
 // Only the members used by decompiled code are declared.
 class cBXNash : public nash::Nash {
 public:
+    cBXNash() { TheAIFwdDiffCache = 0; }
     // PSP names and signatures: the pointer-and-count forms run the nash query with the callback.
     int terrainIntersect(cWorldIntersectType& test, tIntersectInfo* info, int max, tIntHint* hint);
     int staticObjectIntersect(cWorldIntersectType& test, tIntersectInfo* info, int max, bool unknown);

@@ -163,6 +163,8 @@ public:
     void startRace();
     void init();
     void reset();
+    void initLoad(); // PSP name
+    void purgeLoad(); // PSP name
     void frameSync();
     void setReplayState(tReplayState state);
     void unpauseReplay() { setReplayState(SaveState); }

@@ -114,6 +114,7 @@ public:
     void renderBucket(int bucket);
     void updateBucket(int bucket);
     void init(int numBuckets);
+    void setsortflag(int bucket); // PSP name
     void remove(cObjNode* node);
     void purge();
 

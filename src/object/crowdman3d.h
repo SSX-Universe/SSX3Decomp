@@ -63,6 +63,7 @@ public:
 // The 3D crowd manager. The name is from the July 17 prototype's "!TheCrowdMan3d" assert. Size 0x9C4.
 class cCrowdMan3d {
 public:
+    cCrowdMan3d(); // retail 0x343A68 (cGame::load calls it on its new CrowdMan3d)
     ~cCrowdMan3d();
 
     void func_00343BC0();                      // empties all blocks
