@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "ai/control/finishlinecontrol.h"
 #include "ai/ridermetrix.h"
 #include "ai/rideranim.h"
@@ -84,6 +85,18 @@ void cFinishLineControl::update(const tFinishLineCmd& cmd)
 }
 #endif
 
-INCLUDE_ASM("ai/control/finishlinecontrol", func_0012C9C0);
+INCLUDE_ASM("ai/control/finishlinecontrol", writeToReplayFrame__18cFinishLineControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cFinishLineControl::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cFinishLineControlState*>(this)), sizeof(cFinishLineControlState));
+}
+#endif
 
-INCLUDE_ASM("ai/control/finishlinecontrol", func_0012C9F8);
+INCLUDE_ASM("ai/control/finishlinecontrol", readFromReplayFrame__18cFinishLineControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cFinishLineControl::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cFinishLineControlState*>(this)), sizeof(cFinishLineControlState));
+}
+#endif

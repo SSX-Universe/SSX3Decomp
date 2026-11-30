@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 struct tResetCmd;
 
 // The reset control's saved state (PSP layout, 4-byte bool). Size 0x8.
@@ -23,6 +25,8 @@ public:
     void gainFocus(eControlState prev);
     void setIsAutoReset(bool isAutoReset) { IsAutoReset = isAutoReset; }
     bool shouldTransition();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_CONTROL_RESETCONTROL_H */

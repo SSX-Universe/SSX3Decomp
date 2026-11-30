@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "ai/control/resetcontrol.h"
 #include "ai/rideranim.h"
 #include "animation/animsequencer.h"
@@ -78,6 +79,18 @@ bool cResetControl::shouldTransition()
 }
 #endif
 
-INCLUDE_ASM("ai/control/resetcontrol", func_0012F5B0);
+INCLUDE_ASM("ai/control/resetcontrol", writeToReplayFrame__13cResetControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cResetControl::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cResetControlState*>(this)), sizeof(cResetControlState));
+}
+#endif
 
-INCLUDE_ASM("ai/control/resetcontrol", func_0012F5E8);
+INCLUDE_ASM("ai/control/resetcontrol", readFromReplayFrame__13cResetControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cResetControl::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cResetControlState*>(this)), sizeof(cResetControlState));
+}
+#endif

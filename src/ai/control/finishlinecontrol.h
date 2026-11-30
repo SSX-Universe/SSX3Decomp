@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 struct tFinishLineCmd;
 
 // The finish line control's saved state (PSP name). Size 0x4.
@@ -28,6 +30,8 @@ class cFinishLineControl : public cFinishLineControlState, virtual public cRider
 public:
     void update(const tFinishLineCmd& cmd);
     void gainFocus(eControlState prev);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_CONTROL_FINISHLINECONTROL_H */
