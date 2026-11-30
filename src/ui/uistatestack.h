@@ -15,6 +15,8 @@ public:
     ~cUIStateStack();
     cUIState* pop(int count);
     cUIState* popToStateInclusive();
+    cUIState* popToFloor(); // PSP name
+    void func_0039F200(cUIState* state); // unnamed
     cUIState* getCurrentState();
     // True when a non-explicit state on the stack is in the mode.
     bool checkForState(char mode);
@@ -29,8 +31,7 @@ public:
     void pushCheck(cUIState* state);
     void pushExplicit(cUIState* state);
     void pushPopup(cUIState* state);
-    // Unnamed (see docs/unnamed_symbols.md): both walk back from the top of the stack.
-    cUIState* func_0039F600();
+    // Unnamed (see docs/unnamed_symbols.md): walks back from the top of the stack.
     cUIState* func_0039F698();
     cUIState* func_0039FAE8(); // unnamed
 

@@ -104,7 +104,17 @@ cUIState* cUIStateStack::pop(int count)
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", func_0039F200);
+INCLUDE_ASM("ui/uistatestack", func_0039F200__13cUIStateStackP8cUIState);
+#ifdef SKIP_ASM
+// Suspends (mode 6, marked for deletion) an enabled state that is in mode 5.
+void cUIStateStack::func_0039F200(cUIState* state)
+{
+    if (state->isEnabled() && state->getMode() == 5) {
+        state->setMode(6);
+        state->setPendingDelete(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", pushExplicit__13cUIStateStackP8cUIState);
 #ifdef SKIP_ASM
@@ -232,9 +242,45 @@ void cUIStateStack::pushCheck(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", func_0039F600__13cUIStateStack);
+INCLUDE_ASM("ui/uistatestack", popToFloor__13cUIStateStack);
+#ifdef SKIP_ASM
+// Closes (mode 7) the popups on top, down to one that is a pop floor; returns the state it stops at.
+cUIState* cUIStateStack::popToFloor()
+{
+    cUIState* state = static_cast<cUIState*>(mStack.first());
+    if (state != 0) {
+        while (state->isPopup() && !state->isPopFloor()) {
+            if (state->getMode() < 6) {
+                state->setMode(7);
+                state->setPendingDelete(true);
+            }
+            state = static_cast<cUIState*>(state->next());
+        }
+        return state;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", func_0039F698__13cUIStateStack);
+#ifdef SKIP_ASM
+// Closes (mode 7) the popups on top; returns the first state under them.
+cUIState* cUIStateStack::func_0039F698()
+{
+    cUIState* state = static_cast<cUIState*>(mStack.first());
+    if (state != 0) {
+        while (state->isPopup()) {
+            if (state->getMode() < 6) {
+                state->setMode(7);
+                state->setPendingDelete(true);
+            }
+            state = static_cast<cUIState*>(state->next());
+        }
+        return state;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", popToStateInclusive__13cUIStateStack);
 #ifdef SKIP_ASM

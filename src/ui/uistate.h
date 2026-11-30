@@ -49,6 +49,7 @@ public:
     bool isEnabled() const { return mEnabled; }
     bool isExplicit() const { return mExplicit; }
     void setPushCheck(bool pushCheck) { mPushCheck = pushCheck; }
+    bool isPopFloor() const { return mPopFloor; }
     void setPendingDelete(bool pendingDelete) { mPendingDelete = pendingDelete; }
 
     // Show or hide the named screen object, if there is one.
