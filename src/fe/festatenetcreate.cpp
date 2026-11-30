@@ -2258,7 +2258,7 @@ int cFEStateLobbyMenu::func_001A8E40(int event, void* data)
     case 0xDF: {
         Unknown764 = Unknown6D4->getSelected()->mMiscData;
         if (Unknown764 < 4) {
-            Unknown76C = Unknown708[Unknown764]->func_0039A708();
+            Unknown76C = Unknown708[Unknown764]->getCurrentAsciiText();
         }
         func_001BE0A8();
         func_001BE038();

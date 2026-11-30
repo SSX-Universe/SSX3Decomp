@@ -43,8 +43,32 @@ tUnknownLoginState::~tUnknownLoginState()
 #endif
 
 INCLUDE_ASM("online/sharedloginman", func_00265950__18tUnknownLoginState);
+#ifdef SKIP_ASM
+void tUnknownLoginState::func_00265950()
+{
+    State = 1;
+    D_004A33D4 = 0;
+    Unknown4 = 0;
+    D_004A5B48.Unknown0 = D_00442A18;
+    D_004A33E0 = 0;
+    D_004A33DC = 0;
+    D_004A33E4 = 0;
+    D_004A5B48.Unknown4 = 0;
+    func_003F7EE0(&D_004A5B48);
+    MEM_fill(D_00537190, 0, 0x40);
+    D_004A33D8 = static_cast<cPS2MemCard*>(cMemCard::CreateInstance());
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_002659C0__18tUnknownLoginState);
+#ifdef SKIP_ASM
+void tUnknownLoginState::func_002659C0()
+{
+    State = 0;
+    func_003F7F18();
+    cMemCard::DeleteInstance(D_004A33D8);
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_002659E8__Fv);
 #ifdef SKIP_ASM
@@ -101,7 +125,17 @@ bool func_00265D68()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D98);
+INCLUDE_ASM("online/sharedloginman", func_00265D98__18tUnknownLoginState);
+#ifdef SKIP_ASM
+void tUnknownLoginState::func_00265D98()
+{
+    Unknown4 = 0;
+    D_004A33E0 = 0;
+    MEM_fill(D_00536760, 0, 0x24);
+    int result = func_003F8000(D_00536760); // unused; keeping it in a local gives retail's registers
+    State = 3;
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_00265DF0__18tUnknownLoginState);
 #ifdef SKIP_ASM
