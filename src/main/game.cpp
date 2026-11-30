@@ -82,6 +82,19 @@
 #include "netconn.h"
 #include "input/padcache.h"
 #include "ui/uiinput.h"
+#include "main/gameobjnodes.h"
+#include "visualfx/transitionman.h"
+#include "visualfx/splashfx.h"
+#include "fe/feinput.h"
+#include "fe/fesound.h"
+#include "fe/ovstatehud.h"
+#include "be/beintbolt.h"
+#include "be/beintsavefile.h"
+#include "thread.h"
+#include "filesys.h"
+#include "shape.h"
+#include "main/gamemode.h"
+#include "bx/bxutil.h"
 
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
@@ -240,6 +253,171 @@ cGame::cGame()
 #endif
 
 INCLUDE_ASM("main/game", load__5cGame);
+#ifdef SKIP_ASM
+// Loads a race: creates the game's managers, loads the track, the AI and the in-game UI, restores a saved
+// replay when one is to be played, and enters the first game state.
+void cGame::load()
+{
+    // The per-player transition and splash managers made near the end (retail keeps both array addresses from
+    // the start).
+    cTransitionMan** transitions = TransitionMan;
+    cSplashManager** splashes = SplashManager;
+    TheAppMan->LoadTimer.startload(13.2f);
+    TheAppMan->LoadTimer.setnextpercent(43.5f);
+    SSXApp->FELocale->func_00195DE0();
+    cGraphicsMan::TheGraphicsMan->InitTextures(0);
+    Unknown9C = 0;
+    UnknownA0 = 0;
+    ScriptEngine->Load();
+    BXNash = new ("Nash", 0, 0) cBXNash;
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    DebugFont = new ("DebugFont", 0, 0) cFont("data/fonts/debugfnt.sfn", 0);
+    if (cGameComm::instance) {
+        cGameComm::instance->syncGame();
+    }
+    static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))->func_0014BD98();
+    TheBucketMan.init(9);
+    TheBucketMan.setsortflag(1);
+    gCamTriggerMan.init();
+    StreamPause = cStreamPause::construct();
+    OcclusionMan = new ("OcclusionMan", 0x20000000, 0) cOcclusionMan;
+    World = new ("World", 0, 0) cWorld;
+    WorldLightMan = new ("WorldLightMan", 0x20000000, 0) cWorldLightMan(BXNash);
+    WScriptMan = new ("WScriptMan", 0x20000000, 0) cWScriptMan;
+    Unknown38 = new ("CrowdMan2d", 0x20000000, 0) cCrowdMan2d;
+    Unknown3C = new ("CrowdMan3d", 0x20000000, 0) cCrowdMan3d;
+    MultiParticleMan = new ("MultiParticleMan", 0x20000000, 0) cMultiParticleMan;
+    InstanceMan = new ("InstancesMan", 0x20000000, 0) cInstanceMan(0x80, 0x40);
+    cIrradianceDataBase::GetTheDataBase().Load();
+    LoadIndicator = new ("LoadIndicator", 0x20000000, 0) cBXLoadIndicator;
+    mpTrackBigFile = new ("BigFile", 0, 0) cBigFile;
+    loadTrack();
+    Replay = new ("Replay", 0, 0) cReplay;
+    FXLoader = new ("FXLoader", 0, 0) cFXLoader(false);
+
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+    if (network->getIsNetworkGame()) {
+        // Enough queued ticks to cover the latency and the samples in flight.
+        int bufferTicks = static_cast<int>((cBENetworkInterface::networkOpt.fLatency +
+                                            cGameComm::instance->mNumSamples * SSXApp->TimerPeriod) /
+                                           SSXApp->TimerPeriod) + 2;
+        InputSync = new ("InputSync", 0, 0) cInputSync(bufferTicks, cGameComm::instance->mNumSamples);
+    } else {
+        GMsrand(BXrand());
+    }
+    AI = new ("AI", 0, 0) cAI;
+    AI->init();
+    TheAppMan->LoadTimer.setnextpercent(55.0f);
+    PlaybackMan = new ("PlaybackMan", 0x20000000, 0) cPlaybackMan(40);
+    Replay->init();
+
+    cBESaveInterface* save = static_cast<cBESaveInterface*>(SSXApp->BE->getInterface(kInt_Save));
+    bool replay = cBESaveInterface::bDoReplay;
+    if (replay) {
+        AI->initAIRiders();
+        SSXApp->GameModeMan->initGameMode(race->getGameEvent());
+        AI->setPodiumActorList(reinterpret_cast<tReplayManSaveHeader*>(save->getGameReplayBuffer())->PodiumActorList);
+        int mode = race->getGameMode();
+        int event = race->getGameEvent();
+        if (mode != 4 && (mode != 5 || event == 4) && (mode != 6 || event == 5)) {
+            if (AI->NumberOfComputersAllocated == 0) {
+                if (mode == 0) {
+                    AI->initAIActors(0);
+                } else {
+                    AI->initAIActors(2);
+                }
+                AI->ComputerActorsActive = false;
+            }
+        }
+        while (!AI->isAILoadedAndReady()) {
+            AI->loadRiders();
+            THREAD_yieldticks(1);
+        }
+        Replay->initLoad();
+        Replay->load(save->getGameReplayBuffer());
+        Replay->purgeLoad();
+        save->releaseReplayBuffer();
+    }
+
+    if (network->getIsNetworkGame()) {
+        ViewMan = new ("GameViewMan", 0x20000000, 0) cGameViewMan(1);
+    } else {
+        ViewMan = new ("GameViewMan", 0x20000000, 0) cGameViewMan(cBENewRaceInterface::newRace.iNumberHumans);
+    }
+    if (network->getIsNetworkGame() && !network->getIsHost()) {
+        // The client's camera follows the second player.
+        cRider* rider = AI->Players[1];
+        ViewMan->getView(0)->switchChaseControllerTargetRider(rider);
+    }
+
+    MenuSys = new ("MenuSys", 0, 0) cMenuSys;
+    MenuSys->Font = DebugFont;
+    MenuSys->Input = SSXApp->Inputs[0];
+    char* menuShapes = FILE_load("data/fonts/menu.ssh", 0x100);
+    int boxTexture = cGraphicsMan::TheGraphicsMan->AddTexture(
+        static_cast<SHAPE*>(INLINESHAPE_pointer(menuShapes, 0)), "menu", static_cast<eGMTexLockType>(0), true,
+        -1);
+    Unknown220 = boxTexture;
+    MenuSys->BoxTexture = boxTexture;
+    delete[] menuShapes;
+    TheAppMan->LoadTimer.setnextpercent(93.0f);
+
+    for (unsigned int i = 0; i < 2; i++) {
+        transitions[i] = new ("cTransitionMan", 0, 0) cTransitionMan(3, i);
+        splashes[i] = new ("cSplashManager", 0, 0) cSplashManager(2, i);
+    }
+    CutSceneTransitionMan = new ("cCutSceneTransitionMan", 0, 0) cCutSceneTransitionMan(3);
+    FlagManager = new ("cFlagManager", 0, 0) cFlagManager(2);
+    SnowFall = new ("SnowFall", 0, 0) cSnowFall(2);
+    mUpdateTick = 0;
+    gSSXAudio->InGameLoad();
+    TheAppMan->LoadTimer.setnextpercent(99.0f);
+
+    UI = new ("UIEngine", 0, 0) cUIEngine;
+    UI->setLocaleInterface(SSXApp->FELocale);
+    const char uiFile[] = "data/ui/ov";
+    UI->loadFile(uiFile);
+    UI->setInput(new ("OVUIInput", 0, 0) cFEInput);
+    UI->setSoundInterface(new ("OVUISound", 0, 0) cOVSound);
+    UI->setFontInterface(SSXApp->FontInterface);
+    cOVStateHUD1P* hud = new ("cOVStateHUD1P", 0, 0) cOVStateHUD1P(UI, 0);
+    hud->mMode = 5;
+    UI->getStateStack()->pushExplicit(hud);
+
+    mPreloadingState = 0;
+    mPrevState = 0;
+    mCurrentState = 0;
+    mPreloadStateID = 0;
+    mPendingPreloadStateID = 0;
+    mPrevStateID = 0;
+    mCurrentStateID = 0;
+    mPendingStateID = 0;
+    mPendingStateStartupFlag = 0;
+    cGameState::mpGame = this;
+    if (replay) {
+        Replay->setReplayPadNum(D_004A3484);
+        setState(0x10, 0, false);
+    } else {
+        setPreloadState(10);
+        do {
+            updateState();
+            func_003E5398(0);
+        } while (!isPreloadedStateReady());
+        if (cGameComm::instance) {
+            cGameComm::instance->syncWait();
+        }
+        if (race->getGamePath() == 0) {
+            setState(10, 0, false);
+        } else {
+            setState(10, 0, false);
+        }
+    }
+
+    AIVisualEffectsMan = new ("AIVisualEffectsMan", 0, 0) cAIVisualEffectsObjNode;
+    VisualEffectsMan = new ("VisualEffectsMan", 0, 0) cVisualEffectsObjNode;
+    SSXStatsMan = new ("SSXStatsMan", 0, 0) cSSXStatsObjNode;
+}
+#endif
 
 INCLUDE_ASM("main/game", loadTrack__5cGame);
 #ifdef SKIP_ASM
@@ -1199,7 +1377,6 @@ INCLUDE_ASM("main/game", activatePauseMenu__5cGameb);
 // Works out who may pause: an unplugged controller of a local player pauses at once (and its player owns the
 // pause menu); otherwise the first local player holding the menu button does, if pausing is allowed now.
 // Never during an online race. Returns whether the pause menu should open.
-// 97.72%: the first loop's AI reload (see docs/problematic_functions.md).
 bool cGame::activatePauseMenu(bool activate)
 {
     if (cGameComm::instance && cGameComm::instance->mDisplayError > 0) {
@@ -1216,7 +1393,7 @@ bool cGame::activatePauseMenu(bool activate)
             owner = pad;
         }
     } else {
-        for (int i = 0; i < AI->NumberOfPlayersAllocated; i++) {
+        for (int i = 0; i < AI->getNumPlayers(); i++) {
             if (AI->Players[i]->Local) {
                 int pad = players->getRiderCtrlID(i);
                 if (!SSXApp->getInput(pad)->isActive()) {

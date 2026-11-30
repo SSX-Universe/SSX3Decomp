@@ -71,6 +71,7 @@ class cWorldLightMan;
 class cSnowFall;
 class cAIVisualEffectsObjNode;
 class cVisualEffectsObjNode;
+class cSSXStatsObjNode;
 
 enum tPauseState {
     kPauseState_Init = 0,
@@ -229,7 +230,7 @@ public:
     /* 0x4C */ cWorldSound* WorldSound; // PSP 0x50
     /* 0x50 */ cAIVisualEffectsObjNode* AIVisualEffectsMan; // PSP 0x54
     /* 0x54 */ cVisualEffectsObjNode* VisualEffectsMan; // PSP 0x58
-    /* 0x58 */ char Unknown58[0x4];
+    /* 0x58 */ cSSXStatsObjNode* SSXStatsMan; // PSP 0x5C
     /* 0x5C */ cTransitionMan* TransitionMan[2]; // one per player
     /* 0x64 */ cCutSceneTransitionMan* CutSceneTransitionMan;
     /* 0x68 */ cSplashManager* SplashManager[2]; // PSP 0x6C
@@ -274,7 +275,7 @@ public:
     /* 0x214 */ int mCurrentStateID;
     /* 0x218 */ int mPrevStateID;
     /* 0x21C */ int mPendingStateStartupFlag;
-    /* 0x220 */ int Unknown220; // a texture id; purge removes it
+    /* 0x220 */ int Unknown220; // the menu box texture (also cMenuSys::BoxTexture); purge removes it
     /* 0x224 */ int ControllerUnplugged;
     /* 0x228 */ int PauseOwner; // the controller that opened the pause menu (PSP name)
 };
@@ -282,6 +283,8 @@ public:
 // Unnamed (see docs/unnamed_symbols.md): called at the end of every cGame::update; its file's globals include
 // D_004A20CC.
 void func_001E1458();
+// The pad of the last front-end input (gReplayPadNum in the PSP build; also declared in fe/festateoptions.h).
+extern int D_004A3484;
 // Unnamed: set (not -1) when cGame::update must open the network error overlay.
 extern unsigned int D_004A20CC;
 

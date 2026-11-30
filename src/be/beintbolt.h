@@ -12,7 +12,7 @@ public:
     int func_0014B2F8(int charID); // how many of the character's bolts have Unknown01 clear
     const char* func_0014B700(int charID); // the character's icon file
     static void func_0014BD78();
-    static void func_0014BD98();
+    void func_0014BD98(); // cGame::load calls it on the interface
     static cUnknownBoltDB* func_0014BDB8();
     static void func_0014BDC8(int charID, int boltID, int value);
     static void func_0014BE00(int charID, int boltID, int value);

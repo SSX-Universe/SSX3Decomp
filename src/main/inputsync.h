@@ -33,6 +33,7 @@ public:
     };
 
     // Queues a local pad and returns the input the game should read in its place.
+    cInputSync(int bufferTicks, int numSamples); // PSP signature (cInputSync(int, int))
     ~cInputSync();
     cInput* createlocalinput(cInput* input);
     // The input for a pad on another machine, fed from the sample queue.
@@ -43,7 +44,7 @@ public:
     /* 0x08 */ int numsamples;
     /* 0x0C */ int tick;
     /* 0x10 */ int numsyncedpads;
-    /* 0x14 */ SyncedPad syncedpads[4];
+    /* 0x14 */ SyncedPad syncedpads[2]; // four in the PSP build; the PS2 object is 0x44 bytes (cGame::load)
 };
 
 #endif /* MAIN_INPUTSYNC_H */

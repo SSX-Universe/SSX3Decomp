@@ -131,6 +131,7 @@ struct tInstanceRecord;
 
 class cWScriptMan {
 public:
+    cWScriptMan();
     virtual ~cWScriptMan();
     void writeReplayProcessList(const cProcessList& list, cReplayFramePtr* frame);
     void readReplayProcessList(cProcessList& list, cReplayFramePtr* frame);

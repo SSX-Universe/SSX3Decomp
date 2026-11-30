@@ -6,6 +6,7 @@
 // The SSX stats manager (members not decompiled yet). update and render are empty on the PS2.
 class cSSXStatsMan {
 public:
+    static cSSXStatsMan* construct(); // PSP name
     void update();
     void render();
 

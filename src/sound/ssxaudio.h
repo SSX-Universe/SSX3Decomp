@@ -244,6 +244,7 @@ public:
     void func_00286CA8(tResourceID rid, char* data); // attaches a track section bank (unnamed)
     void FrontEndPurge();
     void FrontEndLoad();
+    void InGameLoad(); // PSP name (cGame::load; it sits between FrontEndPurge and InGameInit)
     void ReactToWPAmbienceEvent(cRider* rider, const tWPInGameData* data);
     void SetCurrVolume(eVolumeControl control, float volume);
     float* GetCurrAppliedVolumePtr(eVolumeControl control, int channel);

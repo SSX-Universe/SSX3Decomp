@@ -139,7 +139,7 @@ void cSSXAudio::FrontEndPurge()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", cSSXAudio_FrontEndLoad);
+INCLUDE_ASM("sound/ssxAudio", InGameLoad__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxAudio", InGameInit__9cSSXAudio);
 

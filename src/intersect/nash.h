@@ -187,6 +187,7 @@ inline void Cell::query(const A& crossingcallback, const B& insidecallback, cons
 // One of the eight trees around the origin. Size 0x14.
 class Octant {
 public:
+    Octant() { rootcell = 0; }
     ~Octant() {} // PSP has one; empty on the PS2 (cGame::purge's delete of the cBXNash runs its array loop)
     // Runs the test's query on this tree (PSP name).
     template <class A, class B, class C>
@@ -215,6 +216,7 @@ public:
 
 class Nash {
 public:
+    Nash() { deletecount = 0; }
     // Runs the test's query with one callback for crossing and inside cells (PSP name).
     template <class T, class C> void intersect(const T& callback, const C& test) const
     {
