@@ -898,3 +898,8 @@ the pending vector.h constraint changes.
 - DeallocSoundMem: same logic; retail keeps 0x18 in one register for every block index and merges the two
   "put the block at the head of the freed list" stores. Tried: while(true) and for loops, with the empty-list
   case as its own branch or shared with the insert-at-head case.
+## fe/ferider: `__8cFERider` (99.56%)
+
+The cFERider constructor. Same instructions; retail loads the -1 for the texture refs (`li a0,-1`) before taking
+the address of mTextureRefs[0], ours after. Tried: an indexed loop with and without a tTextureRef::clear()
+inline, a do-while, an end-pointer loop and a shared -1 local for the first two members.

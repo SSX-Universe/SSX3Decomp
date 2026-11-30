@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,037 | 46.58% |
+| Matching | 7,046 | 46.64% |
 | Partial | 151 | 1.00% |
-| Not started | 7,919 | 52.42% |
+| Not started | 7,910 | 52.36% |
 | **Total** | **15,107** | |
 
-Code matched: 928,256 of 3,330,556 bytes (27.87%).
+Code matched: 930,368 of 3,330,556 bytes (27.93%).
 
 ## Per-file summary
 
@@ -47,7 +47,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
-| `fe/festateoptions` | 55 | 1 | 4 | 60 |
+| `fe/festateoptions` | 56 | 0 | 4 | 60 |
 | `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
 | `ai/ai` | 52 | 2 | 6 | 60 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
@@ -174,6 +174,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
+| `fe/ferider` | 9 | 1 | 3 | 13 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uianimation` | 10 | 0 | 2 | 12 |
@@ -1327,7 +1328,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestaterace` | 1 | 0 | 1 | 2 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fereal` | 1 | 0 | 10 | 11 |
-| `fe/ferider` | 1 | 0 | 12 | 13 |
 | `fe/fesound` | 1 | 0 | 0 | 1 |
 | `fe/festatecharselect` | 1 | 0 | 7 | 8 |
 | `fe/festatecredits` | 1 | 0 | 1 | 2 |
@@ -26418,11 +26418,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ferider`
 
-1 matching, 0 partial, 12 not started (13 total)
+9 matching, 1 partial, 3 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFERider::setVisible(bool)` | Matching | 100.00% | 80 |
+| `cFERider::init(int, int, bool)` | Matching | 100.00% | 576 |
+| `cFERider::setCharID(int, bool)` | Matching | 99.98% | 248 |
+| `cFERider::~cFERider(void)` | Matching | 99.97% | 160 |
 | `cFERider::initBoneMap` | Matching | 99.78% | 368 |
+| `cFERider::cFERider(void)` | Partial | 99.56% | 200 |
+| `cFERider::cancelAllFiles` | Matching | 98.50% | 280 |
+| `cFERider::purge` | Matching | 98.00% | 200 |
+| `tUnknownBoltFileManager::func_0019E380(int, int)` | Matching | 90.00% | 40 |
+| `tUnknownBoltFileManager::func_0019E3A8(int, int)` | Matching | 90.00% | 40 |
 
 ### `fe/fesound`
 
@@ -26961,7 +26970,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateoptions`
 
-55 matching, 1 partial, 4 not started (60 total)
+56 matching, 0 partial, 4 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26974,11 +26983,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOptionsHUD::cFEStateOptionsHUD(cUIEngine *)` | Matching | 99.94% | 64 |
 | `cFEStateOptionsController::vibratePad(char, float, float)` | Matching | 99.90% | 312 |
 | `cFEStateOptionsHUD::updateWidget` | Matching | 99.83% | 480 |
+| `cFEStateOptionsSaveLoad::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.82% | 488 |
 | `cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.80% | 424 |
 | `cFEStateOptionsGame::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.78% | 992 |
 | `cFEStateOptionsHUD::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.76% | 184 |
 | `cFEStateOptions::onInputBegin(cUIInput *)` | Matching | 99.75% | 16 |
-| `cFEStateOptionsSaveLoad::onPopupEvent(cUIState *, unsigned int)` | Partial | 99.74% | 488 |
 | `cFEStateOptionsSound::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.73% | 2736 |
 | `cFEStateOptionsController::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.72% | 720 |
 | `cFEStateOptionsSound::updateWidget` | Matching | 99.62% | 2936 |

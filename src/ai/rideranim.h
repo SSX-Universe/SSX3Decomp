@@ -21,35 +21,70 @@ enum tGameAnimDataID {
 class cRider;
 struct tAnimID;
 
-// A front-end rider. Only what decompiled code uses is declared.
+// One texture a front-end rider holds (PSP name and layout). Size 0xC.
+struct tTextureRef {
+    /* 0x0 */ int TextureID; // below 0: none
+    /* 0x4 */ char Name[8];
+};
+
+class cAttachedEmitterFX;
+class cBoltOnFXInterface;
+class cBEProfileLib;
+
+// A front-end rider. The member names are the PSP build's; the PS2 has bools of one word and two more
+// effect pointers before the bone map. Only what decompiled code uses is declared. Size 0xCE0.
 class cFERider {
 public:
+    cFERider();
+    ~cFERider();
     unsigned int getAnimFilter() const { return mAnimFilter; }
+    bool isLoaded() const
+    {
+        return static_cast<unsigned int>(mCharID) < 10 && mDoneLoadingTextures && mCompiledModel;
+    }
     // Looks up the skeleton index of each bone the front end uses (parts 0 the rider, 1 the board).
     void initBoneMap();
+    void setVisible(bool visible);
+    void setCharID(int charID, bool loadAll);
+    bool init(int profileIndex, int charID, bool loadAll);
+    void purge();
+    void cancelAllFiles();
+    void loadModels();
     // Unnamed (fe/ferider and the _Unknown units).
-    void func_0019E538(int visible);
-    void func_0019E960(int arg0, int arg1, int arg2);
-    void func_0019EBA0();
+    void func_0019F138();
     void func_0019FA78(int unknown);
-    void func_0019FBE0(class cBEProfileLib* profile, int unknown1, int unknown2);
+    void func_0019FBE0(cBEProfileLib* profile, int unknown1, int unknown2);
+    void func_0019FF00(cBEProfileLib* career, int unknown1, bool loadAll, int unknown2);
 
-    /* 0x000 */ int mLoadState;
-    /* 0x004 */ char Unknown004[0x4];
+    /* 0x000 */ int mCharID; // below 0: nothing loaded
+    /* 0x004 */ int mProfileIndex;
     /* 0x008 */ cAnimModel* mpAnimModel;
     /* 0x00C */ class cRiderAnim* mpRiderAnim;
-    /* 0x010 */ char Unknown010[0xC1C];
-    /* 0xC2C */ unsigned int UnknownC2C; // below 0: attached emitters use draw layer 0x16, otherwise this + 1
-    /* 0xC30 */ char UnknownC30[0x4C];
+    /* 0x010 */ bool mLoadAll;
+    /* 0x014 */ bool mRiderIsPosed;
+    /* 0x018 */ int mNumTextureRefs;
+    /* 0x01C */ tTextureRef mTextureRefs[256];
+    /* 0xC1C */ bool mCustomized;
+    /* 0xC20 */ bool mSelected;
+    /* 0xC24 */ int mNewCharID;
+    /* 0xC28 */ bool mNewLoadAll;
+    /* 0xC2C */ unsigned int mDrawLayer; // eGMDrawLayer; below 0: attached emitters use layer 0x16, otherwise this + 1
+    /* 0xC30 */ tPose mPose;
+    /* 0xC50 */ tPose mBoardPose;
+    /* 0xC70 */ cAttachedEmitterFX* mpAttachedEmitterFX; // no PSP member
+    /* 0xC74 */ cBoltOnFXInterface* mpBoltOnFX;          // no PSP member
+    /* 0xC78 */ int mBoltPoints;
     /* 0xC7C */ int mBoneMap[14];
-    /* 0xCB4 */ int UnknownCB4;
-    /* 0xCB8 */ int UnknownCB8;
-    /* 0xCBC */ char UnknownCBC[0xC];
-    /* 0xCC8 */ bool UnknownCC8; // nonzero: render the attached emitters
-    /* 0xCCC */ int UnknownCCC;
-    /* 0xCD0 */ char UnknownCD0[0x8];
+    /* 0xCB4 */ bool mCompiledModel;
+    /* 0xCB8 */ bool mDoneLoadingTextures;
+    /* 0xCBC */ bool mDoneLoadingModels;
+    /* 0xCC0 */ bool mDoneUpdatingModelParts;
+    /* 0xCC4 */ bool mSetVisible;
+    /* 0xCC8 */ bool mVisible; // nonzero: render the attached emitters
+    /* 0xCCC */ bool mAnimateBoard;
+    /* 0xCD0 */ bool mUberIrradiance;
+    /* 0xCD4 */ int mSafeRenderCount; // below 0: not waiting for the frames in flight
     /* 0xCD8 */ unsigned int mAnimFilter;
-    /* 0xCDC */ char UnknownCDC[0x4];
 };
 
 // From the PSP debug build.

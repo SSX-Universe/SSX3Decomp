@@ -1297,11 +1297,11 @@ void cFEStateOptionsSaveLoad::onPopupEvent(cUIState* popup, unsigned int event)
             players->submit();
             cBE::getBE()->newProfile(user);
             cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(0);
-            rider->func_0019EBA0();
-            rider->func_0019E960(0, 4, 0);
+            rider->purge();
+            rider->init(0, 4, false);
             rider = SSXApp->m_pAptFE->mRiders.func_001A0548(1);
-            rider->func_0019EBA0();
-            rider->func_0019E960(1, 0, 0);
+            rider->purge();
+            rider->init(1, 0, false);
             cUIState* next = getEngine()->getCustomInterface()->getNextState(this, (1 << mCurrentCtrl) | 0x100);
             if (next != 0) {
                 getEngine()->getStateStack()->push(next);

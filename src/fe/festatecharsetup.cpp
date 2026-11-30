@@ -306,7 +306,7 @@ void cFEStateCharSetup::func_001831D0(int state)
     if (SSXApp->m_pAptFE) {
         cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
         if (!state) {
-            rider->func_0019E538(0);
+            rider->setVisible(false);
         }
         Unknown04C = state;
         if (!state) {

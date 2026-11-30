@@ -1,17 +1,120 @@
 #include "common.h"
 #include "ai/rideranim.h"
+#include "apt/aptfe.h"
+#include "be/be.h"
+#include "be/beprofilelib.h"
+#include "bx/memman.h"
+#include "fe/festatecharequip.h"
+#include "main/ssxapp.h"
+#include "render/graphicsman.h"
+#include "visualfx/attachedemitterfx.h"
+#include "visualfx/boltonfxinterface.h"
 
-INCLUDE_ASM("fe/ferider", func_0019E380);
+INCLUDE_ASM("fe/ferider", func_0019E380__23tUnknownBoltFileManagerii);
+#ifdef SKIP_ASM
+int tUnknownBoltFileManager::func_0019E380(int group, int slot)
+{
+    return mSlots[group][slot].Unknown110;
+}
+#endif
 
-INCLUDE_ASM("fe/ferider", func_0019E3A8);
+INCLUDE_ASM("fe/ferider", func_0019E3A8__23tUnknownBoltFileManagerii);
+#ifdef SKIP_ASM
+int tUnknownBoltFileManager::func_0019E3A8(int group, int slot)
+{
+    return mSlots[group][slot].Unknown114;
+}
+#endif
 
-INCLUDE_ASM("fe/ferider", func_0019E3D0);
+INCLUDE_ASM("fe/ferider", __8cFERider);
+#ifdef SKIP_ASM
+cFERider::cFERider()
+{
+    mCharID = -1;
+    mProfileIndex = -1;
+    mpAttachedEmitterFX = 0;
+    mpBoltOnFX = 0;
+    mpAnimModel = 0;
+    mpRiderAnim = 0;
+    mLoadAll = false;
+    mRiderIsPosed = false;
+    mNumTextureRefs = 0;
+    tTextureRef* ref = mTextureRefs;
+    for (int i = 0; i < 256; i++, ref++) {
+        ref->Name[0] = 0;
+        ref->TextureID = -1;
+    }
+    mCustomized = false;
+    mDrawLayer = 0xFFFFFFFF;
+    mSelected = false;
+    mNewCharID = -1;
+    mNewLoadAll = false;
+    mAnimateBoard = false;
+    mPose = tPose::Identity;
+    mBoardPose = tPose::Identity;
+    mSafeRenderCount = -1;
+    mBoltPoints = 0;
+    mSetVisible = false;
+    mVisible = false;
+    mCompiledModel = false;
+    mDoneLoadingTextures = false;
+    mDoneLoadingModels = false;
+    mDoneUpdatingModelParts = false;
+}
+#endif
 
-INCLUDE_ASM("fe/ferider", func_0019E498);
+INCLUDE_ASM("fe/ferider", _$_8cFERider);
+#ifdef SKIP_ASM
+cFERider::~cFERider()
+{
+    purge();
+    for (int i = 0; i < 256; i++) {
+        if (mTextureRefs[i].TextureID >= 0) {
+            cGraphicsMan::TheGraphicsMan->RemoveTexture(mTextureRefs[i].TextureID);
+        }
+        mTextureRefs[i].TextureID = -1;
+        mTextureRefs[i].Name[0] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/ferider", func_0019E538__8cFERideri);
+INCLUDE_ASM("fe/ferider", setVisible__8cFERiderb);
+#ifdef SKIP_ASM
+void cFERider::setVisible(bool visible)
+{
+    if (visible) {
+        if (mDoneUpdatingModelParts && mDoneLoadingTextures && mCompiledModel && mSafeRenderCount < 0) {
+            mVisible = true;
+        } else {
+            mSetVisible = true;
+        }
+    } else {
+        mVisible = false;
+        mSetVisible = false;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/ferider", func_0019E588);
+INCLUDE_ASM("fe/ferider", setCharID__8cFERiderib);
+#ifdef SKIP_ASM
+void cFERider::setCharID(int charID, bool loadAll)
+{
+    mNewCharID = charID;
+    mNewLoadAll = loadAll;
+    // The condition is redundant, but retail tests loadAll exactly this way.
+    if (mCharID == charID && ((mLoadAll && loadAll) || (!mLoadAll && !loadAll) || (mLoadAll && !loadAll))) {
+        if (isLoaded()) {
+            mSafeRenderCount = -1;
+            mVisible = mVisible || mSetVisible;
+            mSetVisible = false;
+        }
+    } else if (mSafeRenderCount < 0) {
+        mSafeRenderCount = cGraphicsMan::TheGraphicsMan->getCurrentFrameCount() + 4;
+        mSetVisible = mVisible;
+        mVisible = false;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ferider", initBoneMap__8cFERider);
 #ifdef SKIP_ASM
@@ -34,7 +137,7 @@ void cFERider::initBoneMap()
 }
 #endif
 
-INCLUDE_ASM("fe/ferider", func_0019E7F0);
+INCLUDE_ASM("fe/ferider", loadModels__8cFERider);
 
 INCLUDE_RODATA("fe/ferider", D_00460A00);
 
@@ -66,11 +169,128 @@ INCLUDE_RODATA("fe/ferider", D_00460AD8);
 
 INCLUDE_RODATA("fe/ferider", D_00460AF0);
 
-INCLUDE_ASM("fe/ferider", func_0019E960__8cFERideriii);
+INCLUDE_ASM("fe/ferider", init__8cFERideriib);
+#ifdef SKIP_ASM
+bool cFERider::init(int profileIndex, int charID, bool loadAll)
+{
+    tUnknownBEInterface9* equipment =
+        reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    if (mCharID == charID && mLoadAll == loadAll) {
+        return true;
+    }
+    if (mCharID >= 0) {
+        purge();
+    }
+    bool visible = (mSetVisible != 0) | (mVisible != 0);
+    mLoadAll = loadAll;
+    mProfileIndex = profileIndex;
+    mCharID = charID;
+    mNewLoadAll = false;
+    mRiderIsPosed = false;
+    mVisible = false;
+    mCompiledModel = false;
+    mDoneLoadingTextures = false;
+    mDoneLoadingModels = false;
+    mDoneUpdatingModelParts = false;
+    mNewCharID = -1;
+    mSetVisible = visible;
+    mpAttachedEmitterFX = new ("AttachedEmitterFX", 0, 0) cAttachedEmitterFX(this);
+    mpBoltOnFX = new ("cBoltOnFXInterface", 0, 0) cBoltOnFXInterface(this, mpAttachedEmitterFX);
+    mpAnimModel = new ("AnimModel", 0, 0) cAnimModel;
+    mpAnimModel->init(100, 0xF);
+    mpAttachedEmitterFX->func_002F19F0(mpAnimModel);
+    cBEProfileLib* career = equipment->func_0014AD28(profileIndex, charID);
+    func_0019FF00(career, 0, mLoadAll, 1);
+    if (mLoadAll) {
+        loadModels();
+    }
+    func_0019FBE0(career, 0, 1);
+    func_0019F138();
+    switch (mCharID) {
+    case 0:
+        mAnimFilter = 0x1;
+        break;
+    case 1:
+        mAnimFilter = 0x4;
+        break;
+    case 2:
+        mAnimFilter = 0x20;
+        break;
+    case 3:
+        mAnimFilter = 0x2;
+        break;
+    case 4:
+        mAnimFilter = 0x8;
+        break;
+    case 5:
+        mAnimFilter = 0x100;
+        break;
+    case 6:
+        mAnimFilter = 0x200;
+        break;
+    case 7:
+        mAnimFilter = 0x80;
+        break;
+    case 8:
+        mAnimFilter = 0x10;
+        break;
+    case 9:
+        mAnimFilter = 0x40;
+        break;
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("fe/ferider", func_0019EBA0__8cFERider);
+INCLUDE_ASM("fe/ferider", purge__8cFERider);
+#ifdef SKIP_ASM
+void cFERider::purge()
+{
+    delete mpAnimModel;
+    delete mpRiderAnim;
+    delete mpBoltOnFX;
+    delete mpAttachedEmitterFX;
+    mpAnimModel = 0;
+    mpRiderAnim = 0;
+    mpAttachedEmitterFX = 0;
+    mpBoltOnFX = 0;
+    cancelAllFiles();
+    mVisible = false;
+    mCharID = -1;
+    mProfileIndex = -1;
+    mBoltPoints = 0;
+    mSafeRenderCount = -1;
+}
+#endif
 
-INCLUDE_ASM("fe/ferider", func_0019EC68);
+INCLUDE_ASM("fe/ferider", cancelAllFiles__8cFERider);
+#ifdef SKIP_ASM
+// Releases the files of every item the character has loaded.
+void cFERider::cancelAllFiles()
+{
+    if (mProfileIndex >= 0 && mCharID >= 0) {
+        tUnknownBEInterface9* equipment =
+            reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+        tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+        cBEProfileLib* career = equipment->func_0014AD28(mProfileIndex, mCharID);
+        int count = career->mNumItems;
+        tUnknownProfileItem* entry = career->mItems;
+        for (int i = 0; i < count; i++, entry++) {
+            short& item = entry->mId;
+            int file = D_004A1968->func_0019CCE8(mProfileIndex, item);
+            if (file >= 0) {
+                files->func_0019DC20(mCharID, file);
+                D_004A1968->func_0019CD38(mProfileIndex, item, -1);
+            }
+            file = D_004A1968->func_0019CBE0(mProfileIndex, item);
+            if (file >= 0) {
+                files->func_0019DC20(mCharID, file);
+                D_004A1968->func_0019CC30(mProfileIndex, item, -1);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ferider", func_0019ED80);
 
