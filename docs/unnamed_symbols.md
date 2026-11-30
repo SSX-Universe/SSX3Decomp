@@ -531,3 +531,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 ## util/objectinterface (2026-11-30)
 
 - `cObjectInterface::func_002D1A78(tInstanceRecord*)` passes the instance to cWScriptMan::func_0030A610 (its init script); cInstanceNode::runInitScript calls it.
+- `func_003FF8F0` (include/libpad.h): pad library call that closes a port; cPS2PadDevice's destructor calls it.

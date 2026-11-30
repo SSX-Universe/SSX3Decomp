@@ -970,3 +970,9 @@ a do-while, a reset() member on the entry, a helper on the instance and a refere
 Only the two registers of the restart loop are swapped (retail keeps the index in $s4 and the "still playing"
 flag in $s1). Reordering the declarations, moving the loop into an inline helper, `do`/`while` forms and
 function-scope variables all give the same allocation.
+
+## cPS2PadDevice::setActuator (input/ps2pad, `setActuator__13cPS2PadDeviceif`) - 89.69%
+
+Same behaviour. Retail computes the clamped large-motor strength in v1, then jumps to a `daddu v0, v1` before the
+shared store (3 more instructions); ours stores the clamp's register straight away. Tried: if/else, ternary and
+`<?` clamps, one and two levels of inline helpers (20 shapes), a reference to the member, and switch.

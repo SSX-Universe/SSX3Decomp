@@ -2,17 +2,7 @@
 #define INPUT_PADCACHE_H
 
 #include "common.h"
-
-// One game pad. Only what decompiled code uses is declared.
-class cPadDevice {
-public:
-    virtual ~cPadDevice();
-    // Fills buttons with up to maxButtons values and returns how many.
-    virtual int sampleButtons(float* buttons, int maxButtons);
-    virtual int numActuators();
-    virtual void setActuator(int actuator, float strength);
-    void clearAllVibrations();
-};
+#include "input/paddevice.h"
 
 // Creates up to maxDevices (at most 2) cPS2PadDevices ("PS2Pad" allocations) into devices and returns how many
 // (input/ps2pad). Unnamed (see docs/unnamed_symbols.md).
