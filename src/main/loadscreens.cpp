@@ -28,7 +28,7 @@ INCLUDE_ASM("main/loadscreens", loseFocus__24cUnknownFadeScreen47D818);
 #ifdef SKIP_ASM
 int cUnknownFadeScreen47D818::loseFocus()
 {
-    if (TheAppMan->Unknown038 == 100.0f)
+    if (TheAppMan->LoadTimer.loadpercent == 100.0f)
         return cFadeScreen::loseFocus();
     return 0;
 }

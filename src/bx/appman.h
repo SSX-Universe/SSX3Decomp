@@ -28,10 +28,31 @@ public:
     virtual void signalHalt();
     void checkHalt(bool signal);
     static cExecutionMan* getTheExecutionMan();
+    void func_00317478(void (*callback)(void* data), void* data);
+    // Runs cAppMan's timer function (PSP name).
+    static void timerFunction();
 
     /* 0x0 */ void (*HaltCallback)(void* data);
     /* 0x4 */ void* HaltData;
     // vtable pointer at 0x8
+};
+
+// Eases the load screens' progress value towards each new target (PSP name and layout). Size 0x20.
+class cLoadTimer {
+public:
+    void startload(float time);
+    void setnextpercent(float percent);
+    void update();
+    void endload();
+
+    /* 0x00 */ float loadpercent;
+    /* 0x04 */ float lasttarget;
+    /* 0x08 */ float target;
+    /* 0x0C */ float loadtime;
+    /* 0x10 */ int targettick;
+    /* 0x14 */ float offset;
+    /* 0x18 */ float scale;
+    /* 0x1C */ float decay;
 };
 
 // Runs the game's modules and switches between them. Size 0x60; only the members used so far are declared.
@@ -55,6 +76,7 @@ public:
     unsigned int getCurrentThreadId();
     void wait();
     static cAppMan* getAppMan();
+    void func_00317308(void (*callback)(void* data), void* data);
     int getTick() { return Tick; }
     int getTimerHz() { return TimerHz; }
     bool isLoading() { return LoadingModule != 0; }
@@ -73,8 +95,8 @@ public:
     /* 0x02C */ float FrameRate;
     /* 0x030 */ float FrameRateDamp;
     /* 0x034 */ bool mLock30Fps;
-    /* 0x038 */ float Unknown038; // the load screens leave once this is 100 (probably the load progress)
-    /* 0x03C */ char Unknown03C[0x20];
+    /* 0x038 */ cLoadTimer LoadTimer;
+    /* 0x058 */ volatile int LoadState; // eLoadState in the PSP build
     // vtable pointer at 0x5C
 };
 
