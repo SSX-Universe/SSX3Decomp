@@ -589,3 +589,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `cCameraJitterer::func_00160228(float heading, float pitch)` returns the positional shake (a t4Vector along the view's right and up axes); `func_001603F0()` returns the roll shake.
 - `D_004A127C`, `D_004A1280`, `D_004A1284`: the free chase camera's heading, pitch and distance, kept between cManualChaseAlgorithm updates.
 
+- util/ssxstatsman: `D_004A3A00` is the cSSXStatsMan its constructor registers.
