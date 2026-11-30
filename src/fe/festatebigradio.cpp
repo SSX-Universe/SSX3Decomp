@@ -203,6 +203,128 @@ void cFEStateAudioOptions::onWidgetCreate(cUIThing* widget)
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__20cFEStateAudioOptionsP8cUIThingUi);
+#ifdef SKIP_ASM
+// Event 5 picks a radio mode (the request line and playlist modes only once a request list exists) or opens
+// the request list editor; event 6 keeps the mode and leaves; event 1 shows the highlighted option's help.
+// The event numbers have no PSP names.
+void cFEStateAudioOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        // The PSP build repeats the selection code in both branches.
+        if (widget->getMiscData() == 0 || widget->getMiscData() == 2) {
+        static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpEmptyBox);
+            mRadioMode = widget->getMiscData();
+            static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpCheckBox);
+            static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
+                ->setRadioMode(mUserNum, mCharID, mRadioMode);
+            cAudioInterface::bxAudio()->func_0028BF78(mRadioMode);
+        } else if (widget->getMiscData() == 1 || widget->getMiscData() == 3) {
+            if (mCreatedRequestList) {
+            static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpEmptyBox);
+                mRadioMode = widget->getMiscData();
+                static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpCheckBox);
+                static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
+                    ->setRadioMode(mUserNum, mCharID, mRadioMode);
+                cAudioInterface::bxAudio()->func_0028BF78(mRadioMode);
+            }
+        } else if (widget->getMiscData() == 4) {
+            if (mInStore || mCreatedRequestList) {
+                cFEStateRequestLine* state =
+                    new ("cFEStateRequestLine", 0, 0) cFEStateRequestLine(getEngine(), mUserNum, mInStore);
+                if (SSXApp->InGame()) {
+                    state->setMode(1);
+                    getEngine()->getStateStack()->pushSpecial(state, false, false);
+                } else {
+                    getEngine()->getStateStack()->push(state);
+                }
+            }
+        }
+        break;
+    }
+    case 6: {
+        static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
+            ->setRadioMode(mUserNum, mCharID, mRadioMode);
+        cAudioInterface::bxAudio()->func_0028BF78(mRadioMode);
+        if (SSXApp->InGame()) {
+            getEngine()->getStateStack()->pop(1);
+        } else {
+            cUIState* next = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+            if (next != 0) {
+                getEngine()->getStateStack()->push(next);
+            }
+        }
+        break;
+    }
+    case 1: {
+        cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext")));
+        if (help == 0) {
+            return;
+        }
+        bool editRequestOn = false;
+        bool playlistOn = false;
+        bool requestLineOn = false;
+        switch (widget->getMiscData()) {
+        case 0:
+            help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIORadioBig"));
+            break;
+        case 2:
+            help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOBMA"));
+            break;
+        case 1:
+            if (!mCreatedRequestList) {
+                requestLineOn = SSXApp->InGame();
+                if (SSXApp->getGame() != 0) {
+                    help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOCreateInLodge"));
+                } else if (!mInStore) {
+                    help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOCreateInCTM"));
+                } else {
+                    help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOCreate"));
+                }
+            } else {
+                help->setUnicodeStringByID(GetHashValue32("kT_FEHELPCustPlayDJ"));
+            }
+            break;
+        case 3:
+            if (!mCreatedRequestList) {
+                playlistOn = SSXApp->InGame();
+                if (SSXApp->getGame() != 0) {
+                    help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOCreateInLodge"));
+                } else if (!mInStore) {
+                    help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOCreateInCTM"));
+                } else {
+                    help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOCreate"));
+                }
+            } else {
+                help->setUnicodeStringByID(GetHashValue32("kT_FEHELPCustPlayNoDJ"));
+            }
+            break;
+        case 4:
+            if (!mInStore && !mCreatedRequestList) {
+                editRequestOn = SSXApp->InGame();
+                if (SSXApp->getGame() != 0) {
+                    help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOCreateInLodge"));
+                } else {
+                    help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOCreateInCTM"));
+                }
+            } else {
+                help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOEditReq"));
+            }
+            break;
+        }
+        if (SSXApp->InGame()) {
+            mpEditRequestOption->setEnabled(editRequestOn);
+            mpRequestLineOption->setEnabled(requestLineOn);
+            mpPlaylistOption->setEnabled(playlistOn);
+        }
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__20cFEStateAudioOptionsP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -457,6 +579,67 @@ void cFEStateRequestLine::onWidgetCreate(cUIThing* widget)
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__19cFEStateRequestLineP8cUIThingUi);
+#ifdef SKIP_ASM
+// Event 5 toggles an owned song in the playlist (never removing the last one) or offers to buy one in the
+// store; event 6 saves the lists and leaves; event 1 updates the highlighted song's details.
+void cFEStateRequestLine::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        if (mFirstVisibleSong + widget->getMiscData() >= mNumSongs) {
+            return;
+        }
+        int song = mSongOrder[mFirstVisibleSong + widget->getMiscData()];
+        if (!isSongOwned(song)) {
+            if (mInStore) {
+                if (mMoney >= getSongCost(song) || getNumOwnedSongs() < 6) {
+                    showBuyPopup(song);
+                }
+            }
+        } else if (isEmptyPlaylist() || !isOnlySongInPlaylist(song)) {
+            if (isSongSelected(song)) {
+                mPlaylist &= ~(1UL << song); // unselectSong, inlined here
+            } else {
+                selectSong(song);
+            }
+            updatePlayListCheckMarks();
+            updatePlayListCounter();
+        }
+        updateButtonsText(song);
+        break;
+    }
+    case 6: {
+        cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        reward->setPlayList(mUserNum, mCharID, mPlaylist);
+        reward->setOwnedSongList(mUserNum, mCharID, mOwnedSong);
+        cAudioInterface::bxAudio()->func_0028C2D0(mPlaylist);
+        if (mInStore) {
+            cAudioInterface::bxAudio()->GetMusicSys()->unknownSlot3(10);
+        }
+        if (SSXApp->InGame()) {
+            getEngine()->getStateStack()->pop(1);
+        } else {
+            cUIState* state =
+                new ("cFEStateAudioOptions", 0, 0) cFEStateAudioOptions(getEngine(), mUserNum, mInStore);
+            if (state != 0) {
+                getEngine()->getStateStack()->push(state);
+            }
+        }
+        break;
+    }
+    case 1: {
+        int song = mSongOrder[mFirstVisibleSong + widget->getMiscData()];
+        updateHilightedSongInfo(song);
+        updateHelpText(song);
+        updateButtonsText(song);
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__19cFEStateRequestLineP7cUIMenuUiUi);
 #ifdef SKIP_ASM

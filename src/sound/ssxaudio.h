@@ -119,6 +119,8 @@ public:
     void func_0029D8E0();
     void func_0029C7B0();         // see docs/unnamed_symbols.md
     void func_0028C8C0(int value); // sets the member at 0x6250
+    void func_0028BF78(int mode); // sets the radio mode (the value at 0x608C); see docs/unnamed_symbols.md
+    void func_0028C2D0(unsigned long playlist); // takes the request line playlist (one bit per song)
     void func_0028F200(); // see docs/unnamed_symbols.md
     void func_0028F2C0();
     void func_002A02D8(cRider* rider); // called by cWipeoutControl::loseFocus

@@ -21,6 +21,7 @@ public:
     virtual void onDestroyScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     void onWidgetCreate(cUIThing* widget);
+    void onWidgetEvent(cUIThing* widget, unsigned int event);
     void onGainFocus(cUIState* state);
     bool onGainTransition(bool bFirstTime);
     bool isInStore() const { return mInStore; }
@@ -65,6 +66,7 @@ public:
     void updateHelpText(int);
     void updateCash();
     void unselectSong(int song);
+    bool isEmptyPlaylist() const { return mPlaylist == 0; }
     void updateFreeSongMarkers();
     void buySong(int song);
     // Asks the player to buy the song: with a free credit while fewer than six songs are owned.
