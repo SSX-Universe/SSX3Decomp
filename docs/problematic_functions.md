@@ -697,6 +697,11 @@ The parameter order is a guess from the entry's field order.
   entry count and never uses it; the load disappears from every form tried here.
 - `func_001B8860` and `func_001B8890` are methods of the popup with vtable 0x004687D0 (fe/festatenetconfig.h).
 
+## fe/festatenetcreate: `onWidgetCreate__17cFEStateLobbyMenuP8cUIThing` (97.07%)
+- Only difference: retail keeps the widget's hash name in s1 and `this` in s2, ours the other way round (the
+  trailing nop is alignment). Tried: other TextPlayer loop forms (find-then-store, return, while, pointer), `int`
+  hash name, reading mHashName directly, and using the widget in place of Unknown6D0 in the menu block.
+
 ## render/ps2graphicsman: `func_003826E0__15cPS2GraphicsMan` (MATCH, only with `volatile`)
 
 Retail reads the entry at 0x5A90 again for each test. It matches through a `volatile int*` (the interrupt

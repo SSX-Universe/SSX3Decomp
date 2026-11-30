@@ -48,6 +48,7 @@ class cFEStateCreateStep1 : public cFEStateNet {
 public:
     cFEStateCreateStep1(cUIEngine* engine, void* unknown);
     virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual bool onGainTransition(bool first);
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
@@ -210,6 +211,7 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetPair(cUIPair* pair, unsigned int event);
+    virtual void onWidgetCreate(cUIThing* widget);
     virtual void updateSkip();
 
     // Unnamed (see docs/unnamed_symbols.md).
