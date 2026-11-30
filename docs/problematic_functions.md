@@ -946,3 +946,10 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
 - `updateMedalsList__16cFEStatePeakRoomi` (99.98%, equivalent): two strength-reduced pointers use each other's
   stack spill slot. Tried: shared or separate loop counters and locals declared in other places.
 - `SetCurrVolume__9cSSXAudio14eVolumeControlf`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp.
+
+## bx/ps2main: cPS2ExecutionMan thread flags (MATCH, only with `volatile`)
+
+`Quit`, `Halting` and `LoadModule` are declared `volatile`. The timer thread, the load thread, the interrupt
+handler and the main thread share them, so this is probably what the original did. Without it, `halt` and
+`init` fill a delay slot that retail leaves empty (91.67% and 97.99%), and the load thread `func_0031AC60`
+uses `beqzl` (88.97%).

@@ -7,6 +7,7 @@
 class cAppModule {
 public:
     virtual ~cAppModule() {}
+    virtual void load();
     void gainFocus();
     void purge();
 };

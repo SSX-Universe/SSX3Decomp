@@ -499,3 +499,10 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `cBoltOnFXInterface::func_002ECAF0` frees every slot; `func_002ECBC0(type, unknown)` returns the slot already running that effect or starts it through `func_002ECC28`, which starts it in a free slot. `tUnknownBoltOnSlot` is one slot (no source name).
 - sound/ssxAudio (w3): `func_002872A8__9cSSXAudio` starts the free ride / time challenge music and speech as an event begins; `func_00289400__9cSSXAudio` posts `func_00289448__9cSSXAudio` as a monitor callback after 250 ms, which calls `cWorldTriggerManager::func_002B6950(1, 0)`; `func_0029D678__9cSSXAudiof` and `func_002980B0__9cSSXAudio` are called by InGameDeInit; `func_0028D988__9cSSXAudioP6cRiderP13tWPInGameData` takes the surface query data in UpdateAudioWorldPainter. `D_004A3504`-`D_004A3550` are the volume scales (all 1.0) of the nine non-music, non-master controls (plus music at 0x4A3508) and of the ten character channels (0x4A352C on). `func_003B8160` sets the master volume.
+## bx/ps2main: cPS2ExecutionMan (2026-11-30)
+
+- `tUnknownVu0State` is the 0x210-byte save area at cPS2ExecutionMan +0x14080. `func_0031A308` saves the VU0 registers and `func_0031A3C0` restores them (both still asm).
+- `func_0031A490(int, void*, void*)` is the interrupt handler passed to AddIntcHandler2: it saves the FPU registers and calls the function in its argument (still asm).
+- `cPS2ExecutionMan::func_0031ABD0` is that function: it signals the timer thread's semaphore unless the manager is halting.
+- `cPS2ExecutionMan::func_0031AC60` is the load thread: it calls the pending module's load().
+- D_004A3ECC is a global copy of the load thread's id.
