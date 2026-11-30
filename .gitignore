@@ -40,3 +40,4 @@ tools/decomp_server/state.db
 .agent_task.json
 tools/decomp_server/server.log
 tools/decomp_server/partial_symbols.txt
+.ninja_lock
