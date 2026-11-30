@@ -107,6 +107,9 @@ public:
     void getAbsPosition(t3Vector& pos) const;
     void getScale(t3Vector& scale) const { scale = mScale; }
     unsigned short getKeyframerEvent(char event);
+    bool playKeyframerEvent(char event);
+    void setFrameByPercent(float percent);
+    bool isLastAnimFrame();
     cUIEngine* getEngine();
     bool isFocused() const { return mAttr.mFocused; }
     bool isActive() const;

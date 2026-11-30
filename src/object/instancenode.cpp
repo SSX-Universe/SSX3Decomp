@@ -69,7 +69,7 @@ INCLUDE_ASM("object/instancenode", runInitScript__13cInstanceNode);
 #ifdef SKIP_ASM
 void cInstanceNode::runInitScript()
 {
-    cObjectInterface::func_002D1A78(Instance);
+    cObjectInterface::runInitScript(Instance);
 }
 #endif
 

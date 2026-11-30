@@ -31,7 +31,14 @@ void cAIVisualEffectsMainMenu::onLoseFocus()
 }
 #endif
 
-INCLUDE_ASM("main/aivisualeffectsmenu", func_00250AA0);
+INCLUDE_ASM("main/aivisualeffectsmenu", func_00250AA0__FPCce);
+#ifdef SKIP_ASM
+// An empty variadic function (a compiled-out debug print, going by its shape).
+const char* func_00250AA0(const char* format, ...)
+{
+    return format;
+}
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", _$_14cAvalancheMenu);
 

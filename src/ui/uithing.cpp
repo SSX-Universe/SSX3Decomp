@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ui/uiscreen.h"
+#include "ui/uithread.h"
 #include "vector.h"
 #include "ui/uianimation.h"
 #include "ui/uithing.h"
@@ -73,9 +74,29 @@ void cUIThing::deleteAnimation()
 }
 #endif
 
-INCLUDE_ASM("ui/uithing", func_0039FD80);
+INCLUDE_ASM("ui/uithing", setFrameByPercent__8cUIThingf);
+#ifdef SKIP_ASM
+void cUIThing::setFrameByPercent(float percent)
+{
+    if (mpAnim)
+    {
+        float frame = mpAnim->getNumFrames() * percent;
+        mpAnim->setFrameNumber(static_cast<short>(frame));
+    }
+}
+#endif
 
-INCLUDE_ASM("ui/uithing", func_0039FDD8);
+INCLUDE_ASM("ui/uithing", isLastAnimFrame__8cUIThing);
+#ifdef SKIP_ASM
+bool cUIThing::isLastAnimFrame()
+{
+    if (mpAnim)
+    {
+        return mpAnim->isLastFrame();
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", setUIData__8cUIThingP13tUIBaseObject);
 #ifdef SKIP_ASM
@@ -155,7 +176,22 @@ unsigned short cUIThing::getKeyframerEvent(char event)
 }
 #endif
 
-INCLUDE_ASM("ui/uithing", func_0039FFA0);
+INCLUDE_ASM("ui/uithing", playKeyframerEvent__8cUIThingc);
+#ifdef SKIP_ASM
+// Starts a thread at the event's keyframe, if the thing has that event and a screen.
+bool cUIThing::playKeyframerEvent(char event)
+{
+    if (mpEvents)
+    {
+        if (mpEvents[event] != 0xFFFF && mpScreen)
+        {
+            mpScreen->playFrame(mpEvents[event], cUIThread::kTHREAD_NORMAL);
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", update__8cUIThingUs);
 #ifdef SKIP_ASM
@@ -276,6 +312,20 @@ void cUIThing::setChannelDataKCP(unsigned int numChannels, short* data)
 #endif
 
 INCLUDE_ASM("ui/uithing", getAbsPosition__C8cUIThingR8t3Vector);
+#ifdef SKIP_ASM
+void cUIThing::getAbsPosition(t3Vector& pos) const
+{
+    getPosition(pos);
+    for (cUIThing* parent = mpParent; parent; parent = parent->mpParent)
+    {
+        t3Vector parentPos;
+        parent->getPosition(parentPos);
+        pos.x += parentPos.x;
+        pos.y += parentPos.y;
+        pos.z += parentPos.z;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", getSound__C8cUIThingc);
 #ifdef SKIP_ASM

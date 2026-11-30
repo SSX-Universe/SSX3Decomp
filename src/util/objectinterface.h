@@ -8,6 +8,7 @@ class cWorld;
 class cInstanceMan;
 class cFlagManager;
 class cBeing;
+struct tResourceID;
 class tCollideInfo;
 class tIntersectInfo;
 struct tInstanceRecord;
@@ -30,12 +31,15 @@ public:
     static int getNumBeings();
     static cBeing* getBeing(int index);
     static const t4Vector& getPosition(int index);
-    static void func_002D1A78(tInstanceRecord* instance); // runs the instance's init script
+    static void runInitScript(tInstanceRecord* instance);
+    static void runScript(const tResourceID& scriptId, tInstanceRecord* instance);
     static void runFrameUpdateScript(tInstanceRecord* instance);
     static void addToFocusBox(tInstanceRecord* instance);
     static float getUpdateTime();
+    static float getUpdateHz();
     static cInstanceMan* getInstanceMan();
     static cFlagManager* getFlagManager();
+    static int getNumCameras();
     static int getCurrentCameraNum();
     static bool runExpireScript(tInstanceRecord* instance);
     static bool runOnLoseFocusScript(tInstanceRecord* instance);
