@@ -437,3 +437,17 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
 - `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
 - `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
+
+## main/gamemodehandler (2026-11-30)
+
+cGMMPSlopeHandler and cGMMPRaceHandler (July 17 vtable names; retail vtables 0x47CE68 and 0x47CED0) take their
+method names from the vtable slots. Neither the PSP build nor July 17 names these:
+
+- `cGMRaceHandler::func_0023A4F0()` builds the computer riders' heat rosters: the player's character, two of the
+  characters 10-16 and the rest of 0-9 other than the rival, shuffled.
+- `cGMRaceHandler::func_0023A668()` copies the current heat's roster into the game mode manager's character slots.
+- `cGMMPRaceHandler::func_0023B0A8()` gives the computer riders a shuffle of the characters the players don't use.
+- `func_0023C770(int*, int)` shuffles an int array with GMrand.
+- `D_005366A8`: per-rider "did not finish" flags set by the multiplayer finishes.
+- `cGMRaceHandler::addQualifiers` is a descriptive name for an inline (retail has it only inlined into init).
+
