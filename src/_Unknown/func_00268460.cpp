@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00268460", func_00268460);
+INCLUDE_ASM("_Unknown/func_00268460", _$_Q26online15FindPlayerEvent);
