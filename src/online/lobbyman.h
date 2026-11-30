@@ -142,6 +142,7 @@ public:
     const char* func_0025F150(const char* room); // unnamed
     void func_0025AA98(); // unnamed; called while LobbyApi is set
     void func_0025F740(int unknown); // unnamed
+    int func_0025F120(); // unnamed; the number of rooms
     int func_0025F248(int player); // unnamed
     int func_0025F1B0();  // unnamed; the number of players shown in the room's list
     // Unnamed; the name of the shown player at index. When flag is given it gets one of the player's flag bits.
