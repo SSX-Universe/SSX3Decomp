@@ -15,6 +15,17 @@ struct TerrainCallback {
           fwddiffcache(cache)
     {
     }
+    // Tests every patch, then every instance, in the cell (PSP name). Each record starts with its nash::Node.
+    void operator()(const nash::Cell& cell) const
+    {
+        nash::Node* node;
+        for (node = cell.nodesinside[1].head; node; node = node->next) { // 1: patches
+            intersectpatch(reinterpret_cast<tPatchRecord*>(node));
+        }
+        for (node = cell.nodesinside[nash::instance].head; node; node = node->next) {
+            intersectinstance(reinterpret_cast<tInstanceRecord*>(node));
+        }
+    }
     void intersectpatch(tPatchRecord* patch) const;
     void intersectinstance(tInstanceRecord* inst) const;
 
@@ -33,6 +44,13 @@ struct StaticObjectCallback {
           includeridable(ridable)
     {
     }
+    // Tests every instance in the cell (PSP name). Each record starts with its nash::Node.
+    void operator()(const nash::Cell& cell) const
+    {
+        for (nash::Node* node = cell.nodesinside[nash::instance].head; node; node = node->next) {
+            intersectinstance(reinterpret_cast<tInstanceRecord*>(node));
+        }
+    }
     void intersectinstance(tInstanceRecord* inst) const;
 
     /* 0x00 */ cWorldIntersectType& intersecttype;
@@ -40,6 +58,16 @@ struct StaticObjectCallback {
     /* 0x08 */ int maxintersectinfo;
     /* 0x0C */ int& numintersectinfo;
     /* 0x10 */ bool includeridable;
+};
+
+// The nash test for cells near the vertical line through a point (PSP name and layout). Size 0x4. Its
+// operator() isn't decompiled yet.
+struct VerticalLineProximityTest {
+    VerticalLineProximityTest(const t4Vector& pos) : position(pos)
+    {
+    }
+
+    /* 0x0 */ const t4Vector& position;
 };
 
 // True when hit a should be preferred over hit b at an equal distance: instance hits beat patch hits, then the
@@ -141,6 +169,19 @@ void TerrainCallback::intersectinstance(tInstanceRecord* inst) const
 #endif
 
 INCLUDE_ASM("intersect/intersect", terrainIntersect__7cBXNashR19cWorldIntersectTypeP14tIntersectInfoiP8tIntHint);
+#ifdef SKIP_ASM
+int cBXNash::terrainIntersect(cWorldIntersectType& test, tIntersectInfo* info, int max, tIntHint* hint)
+{
+    int count;
+    TerrainCallback callback(test, info, max, count, hint, TheAIFwdDiffCache);
+    count = 0;
+    tBoundBox box;
+    box.MinPoint = test.boxMin;
+    box.MaxPoint = test.boxMax;
+    intersect(callback, box);
+    return count;
+}
+#endif
 
 INCLUDE_ASM("intersect/intersect", terrainIntersect__7cBXNashR19cWorldIntersectTypeR14tIntersectInfoP8tIntHint);
 #ifdef SKIP_ASM
@@ -172,6 +213,43 @@ float cBXNash::terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info,
 #endif
 
 INCLUDE_ASM("intersect/intersect", getGroundHeight__7cBXNashRC8t4VectorR8t4VectorT2);
+#ifdef SKIP_ASM
+bool cBXNash::getGroundHeight(const t4Vector& pos, t4Vector& groundPos, t4Vector& groundNormal)
+{
+    float bottom = pos.z - 100000.0f;
+    float top = pos.z + 100000.0f;
+    float ideal = bracket(0.0f, (pos.z + 20.0f - bottom) / (top - bottom), 1.0f);
+    cWorldLine line(t4Vector(pos.x, pos.y, bottom, 1.0f), t4Vector(pos.x, pos.y, top, 1.0f), ideal,
+                    kIntPrecision_High);
+    tIntersectInfo hits[64];
+    int count;
+    TerrainCallback callback(line, hits, 64, count, 0, TheAIFwdDiffCache);
+    count = 0;
+    VerticalLineProximityTest test(pos);
+    intersect(callback, test);
+    if (count == 0) {
+        return false;
+    }
+
+    float height = pos.z;
+    int best = 0;
+    float bestDist = EA::Math::fAbs(hits[0].Ipos.z - height);
+    for (int i = 1; i < count; i++) {
+        float dist = EA::Math::fAbs((hits + i)->Ipos.z - height);
+        if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+        } else if (dist == bestDist) {
+            if (orderIntersectInfo(*(hits + i), *(hits + best))) {
+                best = i;
+            }
+        }
+    }
+    groundPos = (hits + best)->Ipos;
+    groundNormal = (hits + best)->Inorm;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("intersect/intersect", intersectinstance__C20StaticObjectCallbackP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -203,4 +281,17 @@ void StaticObjectCallback::intersectinstance(tInstanceRecord* inst) const
 #endif
 
 INCLUDE_ASM("intersect/intersect", staticObjectIntersect__7cBXNashR19cWorldIntersectTypeP14tIntersectInfoib);
+#ifdef SKIP_ASM
+int cBXNash::staticObjectIntersect(cWorldIntersectType& test, tIntersectInfo* info, int max, bool includeridable)
+{
+    int count;
+    StaticObjectCallback callback(test, info, max, count, includeridable);
+    count = 0;
+    tBoundBox box;
+    box.MinPoint = test.boxMin;
+    box.MaxPoint = test.boxMax;
+    intersect(callback, box);
+    return count;
+}
+#endif
 
