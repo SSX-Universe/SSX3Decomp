@@ -1,0 +1,47 @@
+# Split review, 2026-12-01
+
+How it was checked: (1) every July 17 `.cpp` path (assert strings) against our units; (2) each unit's first and last
+functions against the classes of the units next to it; (3) jump tables and private rodata against the assigned
+rodata ranges. Text order matches rodata order everywhere (jump tables rise monotonically), so the errors are in
+where units start and end, not in function order.
+
+## Fixed
+
+| Change | Evidence |
+|---|---|
+| New ai/ridercollide (0x104E70-0x108C80): cRider::objectIntersect ... doBump, isRailLandSuccess | July 17 file; the run of collision methods after ai/rideranim was unplaced |
+| New ai/riderevent (0x10E028): cRider::flagEvent*, cut from ai/computer; its jump table gets rodata 0x357AF0 | July 17 file; cRider methods inside cComputer's unit |
+| New ai/aigroup (0x10F398): cAI::InitGroupAI, Refresh/UpdateGroupAI, UpdateAggression, ridersOnPath ..., cut from ai/computer | July 17 file |
+| ai/rider's first nine functions (cRiderMetrix::ev*, earnName, buildTrickName ...) moved to ai/ridermetrix | they continue ridermetrix's own ev* run |
+| New camera/trigger/triggeralgorithms (0x173208-0x176A68): cTriggerAlgorithm, cBoundedAlgorithm, the camera collision query and the header inline copies, cut from cameratriggervolumes; the header-only "cameratriggeractions" unit and the template instances after it absorbed | July 17 file (triggeralgorithms.cpp follows cameratriggervolumes.cpp); July 17 has cameratriggeractions only as a .h |
+| ui/uipair is the cUIPair run at 0x39BAB0 (before uiscreen); the old one-function ui/uipair at 0x3A5508 (inline tAttrPair ctor) is back in _Unknown | cUIPair's vtable points into the run |
+| New ui/uiprogress: cUIProgress's five functions that began ui/uiscreen | July 17 file; order uipair, uiprogress, uiscreen |
+| fe/ferider's first two functions (tUnknownBoltFileManager) to fe/feboltfilemanager; fe/festaterewards' first (cKeyboardPopup::handleQuickKeyPress) to fe/fefullkeyboard; world/worldview's first (cWorldCache::activateSectionPatches) to world/worldcache | each belongs to the unit just before |
+| cPositionModifier's two functions prepended to object/parentmodifier | the base class; July 17 has no positionmodifier.cpp |
+
+## Still wrong or unsettled (worker split proposals welcome)
+
+- **Online screens:** see online_screen_files.md (festatenetmessenger, festatenetchallenge, festatenetlobby).
+- **util/bxmemcard** holds cPS2MemCard's constructor, destructor and Init, just before util/bxps2memcard. July 17
+  has both files, so bxmemcard.cpp is real, but which functions it holds needs its July 17 assert traced.
+- **Trigger actions:** 0x16E560-0x171D58 (cCTBoundObj* methods, then get_camaction ... get_cCTBoundObjPoint) sits
+  between cameratriggerman and cameratriggervolumes, unplaced. The get_* parsers for volumes are in
+  cameratriggervolumes (PSP source info), so these probably are too, or belong to cameratriggerman.
+- **Rodata ranges assigned too widely** (data only; the link is unaffected): sound/crowdsys's .rodata (0x384108)
+  also holds the strings of controller, ps2soundman, streamsys, bankmonitor, speechsys, musicsys and
+  worldtriggermanager; main/gamemode's (0x37D0A8) holds gamemodehandler's, memcard's and streampause's;
+  online/lobbyman's holds sharedloginman's, usbkeyboard's and voipman's (and gamecomm/commsystem reference it);
+  util/menu's holds bxps2memcard's, consoleconfig's and ssxstatsman's; object/movenode's holds particlenode's,
+  animcombo's, splinemodifier's and railmodifier's; render/lightman's holds ps2graphicsman's and font's. Each needs
+  its range cut where the next unit's strings start (scripts/split_data.py).
+- **July 17 files with no unit yet:** ai/cmpturn, ai/riderpath, ai/topspeed (probably inside ai/computer or
+  ai/rider); be/bestate; bx/dynamicmem (our bx/dlmall holds the dlmalloc code it likely is); fe/feridermanager,
+  fe/festateload, fe/festatestore, fe/hudradar, fe/ovstateeventresults, fe/ovstatepreevent (the pre-event overlays
+  are in fe/ovstatenewrecord today), main/debugmenu (cDebugMenuScreen is in fe/debugfe); mem/memstd;
+  object/fencenode (MakeFenceFunc is unplaced); online/commchannel, online/dsockchannel, online/setupman, and
+  online/gamecomm + online/commsystem (ours are network/gamecomm, network/commsystem: July 17 had them under
+  online/); path/aipath, path/trackpath (cAIPath/cTrackPath code is in path/pathsys and cRider's track-path
+  functions are unplaced); render/bxps2ds, render/bxps2intc, render/ps2dmabuffer, render/ps2glow;
+  sound/icepick/worldtrigger (July 17 asserts put cWorldTriggerInstance in worldtriggermanager, so maybe merged);
+  sound/midisys; util/gamelink_real; util/statemachine; visualfx/ps2lensfx (cPS2LensFxMan is unplaced);
+  worldpainter/worldpainterlayer. Some were probably dropped or merged before retail.
