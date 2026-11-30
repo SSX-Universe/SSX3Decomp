@@ -112,6 +112,14 @@ that is understood, leave such functions as documented partials rather than work
   scheduling, so a retail -g build, stripped afterwards, is plausible. The evidence is one function, though, so
   the flag is not used. Adopt it if more partials turn out to need it. Both functions are marked in
   docs/problematic_functions.md. It does not fix the sprintf argument-order partials.
+  **Retested 2026-11-30 at 7,472 matching: rejected.** -g on all C++ keeps the link IDENTICAL but gains 1
+  (updatePlayListCheckMarks again) and LOSES 7, mostly template instances: TMemContainer<...>::alloc x3, the
+  nash QueryHelper helpX for OverlapEverything/OverlapPatchesAndInstances, RoomMenu<...>::onCommand and
+  mergesort__<tInstanceRecord**, InstanceCompare>; updateDropWithSpeed improves 91.2 -> 93.2%. So retail C++ was
+  not built with -g as a whole; updatePlayListCheckMarks stays a documented partial.
+- **-mno-fix-r5900 / ee-as -no-m5900: no effect** (2026-11-30). The objects objdiff compares are assembled by the EE
+  toolchain's own ee-as (cpp_ee_as rule), so GNU as flags never reach them; -Wa,-no-m5900 doesn't remove ee-as's
+  position-dependent nops before backward branches either (fe/festateruleselect func_00193DE0, documented).
 - **No effect or worse** on the sprintf-order partials (ssx3-opus-2): -fschedule-insns, -fsched-spec-load(-dangerous),
   -mno-mad, -msplit-addresses, -fno-regmove, -fno-caller-saves, -fno-peephole, -mno-memcpy, -fno-defer-pop, -g1
   (no change); -fno-schedule-insns2, -fno-delayed-branch, -fno-sched-interblock, -fno-sched-spec,
