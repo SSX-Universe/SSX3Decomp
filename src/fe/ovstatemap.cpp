@@ -345,8 +345,311 @@ void cUITemplate_MAP::onUpdate()
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", setupLayout__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+// The kind of event list shown on the location page (0 race, 1 freestyle, otherwise freeride). Unnamed static.
+extern int D_004A25A0;
+
+// Shows the pieces of the page for the map state: the peak list, a peak's goals or its events, with their
+// subtitle, info panels, peak indicators and (outside the earnings page) the PDA tab buttons.
+void cUITemplate_MAP::setupLayout()
+{
+    char indicators[32];
+    char goals[32];
+    char locationIndicators[32];
+    cUIText* subTitle = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SubTitle")));
+    switch (mMapState) {
+    case kMAPSTATE_SELECTPEAK: {
+        subTitle->setUnicodeStringByID(GetHashValue32("kT_240SelectPeak"));
+        mpState->showObjSafe("SelectPeak");
+        mpState->hideObjSafe("SP_Info");
+        mpState->hideObjSafe("SelectPeakGoal");
+        mpState->hideObjSafe("SelectEvent");
+        if (!Unknown2CC) {
+            mpState->showObjSafe("Locks");
+        }
+        mpState->hideObjSafe("Indicators");
+        mpState->hideObjSafe("SP_Info");
+        int peak = 0;
+        cUIMenu* peakList = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("SP_PeakList")));
+        if (peakList) {
+            peak = peakList->mScrollItemCurrent;
+        }
+        if (mShowInfo && peak != 3) {
+            mpState->showObjSafe("SP_Info");
+        }
+        if (peak == 3) {
+            mpState->hideObjSafe("maptab");
+            mpState->hideObjSafe("pdamaptab back");
+            mpState->hideObjSafe("pdabtext1");
+            mpState->hideObjSafe("pdaps2x");
+            mpState->hideObjSafe("pdaxba");
+            mpState->hideObjSafe("pdangca");
+        } else if (!isSelectPeakEvent()) {
+            mpState->showObjSafe("maptab");
+            mpState->showObjSafe("pdamaptab back");
+            mpState->showObjSafe("pdabtext1");
+            mpState->showObjSafe("pdaps2x");
+            mpState->showObjSafe("pdaxba");
+            mpState->showObjSafe("pdangca");
+        }
+        break;
+    }
+    case kMAPSTATE_SELECTGOAL: {
+        subTitle->setUnicodeStringByID(GetHashValue32("kT_FESelPeakGoal"));
+        mpState->hideObjSafe("SelectPeak");
+        mpState->showObjSafe("SelectPeakGoal");
+        mpState->hideObjSafe("SelectEvent");
+        mpState->hideObjSafe("Locks");
+        mpState->showObjSafe("Indicators");
+        mpState->hideObjSafe("peak0indicators");
+        mpState->hideObjSafe("peak1indicators");
+        mpState->hideObjSafe("peak2indicators");
+        sprintf(indicators, "peak%dindicators", mPeak);
+        mpState->showObjSafe(indicators);
+        mpState->hideObjSafe("SPG_RaceFSEvents");
+        mpState->hideObjSafe("SPG_FreerideGoals");
+        mpState->hideObjSafe("SPG_EarningsGoals");
+        mpState->hideObjSafe("SPG_InfoBack");
+        sprintf(goals, "SPG_Peak%dGoals", mPeak + 1);
+        int goal = 0;
+        cUIMenu* goalList = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32(goals)));
+        if (goalList) {
+            goal = goalList->mScrollItemCurrent;
+        }
+        if (mShowInfo || goal == 3) {
+            mpState->showObjSafe("SPG_InfoBack");
+            switch (goal) {
+            case 0:
+            case 1:
+                mpState->showObjSafe("SPG_RaceFSEvents");
+                break;
+            case 2:
+                mpState->showObjSafe("SPG_FreerideGoals");
+                break;
+            case 3:
+                mpState->showObjSafe("SPG_EarningsGoals");
+                break;
+            }
+        }
+        if (goal == 3) {
+            mpState->hideObjSafe("maptab");
+            mpState->hideObjSafe("pdamaptab back");
+            mpState->hideObjSafe("pdabtext1");
+            mpState->hideObjSafe("pdaps2x");
+            mpState->hideObjSafe("pdaxba");
+            mpState->hideObjSafe("pdangca");
+        } else if (!isSelectPeakEvent()) {
+            mpState->showObjSafe("maptab");
+            mpState->showObjSafe("pdamaptab back");
+            mpState->showObjSafe("pdabtext1");
+            mpState->showObjSafe("pdaps2x");
+            mpState->showObjSafe("pdaxba");
+            mpState->showObjSafe("pdangca");
+        }
+        break;
+    }
+    case kMAPSTATE_SELECTLOCATION:
+        if (D_004A25A0 == 0) {
+            mpState->hideObjSafe("Locks");
+            subTitle->setUnicodeStringByID(GetHashValue32("kT_FESelRaceEvent"));
+        } else if (D_004A25A0 == 1) {
+            mpState->hideObjSafe("Locks");
+            subTitle->setUnicodeStringByID(GetHashValue32("kT_FESelFSEvent"));
+        } else {
+            mpState->hideObjSafe("Locks");
+            subTitle->setUnicodeStringByID(GetHashValue32("kT_FESelFREvent"));
+        }
+        mpState->hideObjSafe("SelectPeak");
+        mpState->hideObjSafe("SelectPeakGoal");
+        mpState->showObjSafe("SelectEvent");
+        mpState->showObjSafe("Indicators");
+        mpState->hideObjSafe("peak0indicators");
+        mpState->hideObjSafe("peak1indicators");
+        mpState->hideObjSafe("peak2indicators");
+        sprintf(indicators, "peak%dindicators", mPeak);
+        mpState->showObjSafe(indicators);
+        mpState->hideObjSafe("SE_Info");
+        if (mShowInfo) {
+            mpState->showObjSafe("SE_Info");
+        }
+        setupLocationInfo();
+        mpState->hideObjSafe("peak0indicators");
+        mpState->hideObjSafe("peak1indicators");
+        mpState->hideObjSafe("peak2indicators");
+        sprintf(locationIndicators, "peak%dindicators", mPeak);
+        mpState->showObjSafe(locationIndicators);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupMenuFocus__15cUITemplate_MAP9eMapState);
+#ifdef SKIP_ASM
+// Hides every menu of the map and gives the focus to the one for the new state (the transport popup's
+// confirm menu while it is up). setOrientation(1) is a raw cUIThing::tOrientation value.
+void cUITemplate_MAP::setupMenuFocus(eMapState state)
+{
+    setShowInfo(false);
+    mMapState = state;
+    cUIThing* peakList = mpScreen->getObjectByHashName(GetHashValue32("SP_PeakList"));
+    if (peakList) {
+        peakList->setFocus(false);
+        peakList->setVisible(false);
+    }
+    cUIThing* peak1Goals = mpScreen->getObjectByHashName(GetHashValue32("SPG_Peak1Goals"));
+    if (peak1Goals) {
+        peak1Goals->setFocus(false);
+        peak1Goals->setVisible(false);
+    }
+    cUIThing* peak2Goals = mpScreen->getObjectByHashName(GetHashValue32("SPG_Peak2Goals"));
+    if (peak2Goals) {
+        peak2Goals->setFocus(false);
+        peak2Goals->setVisible(false);
+    }
+    cUIThing* peak3Goals = mpScreen->getObjectByHashName(GetHashValue32("SPG_Peak3Goals"));
+    if (peak3Goals) {
+        peak3Goals->setFocus(false);
+        peak3Goals->setVisible(false);
+    }
+    cUIThing* peak1Race = mpScreen->getObjectByHashName(GetHashValue32("Peak1RaceLocations"));
+    if (peak1Race) {
+        peak1Race->setFocus(false);
+        peak1Race->setVisible(false);
+    }
+    cUIThing* peak1Freestyle = mpScreen->getObjectByHashName(GetHashValue32("Peak1FreestyleLocations"));
+    if (peak1Freestyle) {
+        peak1Freestyle->setFocus(false);
+        peak1Freestyle->setVisible(false);
+    }
+    cUIThing* peak1Freeride = mpScreen->getObjectByHashName(GetHashValue32("Peak1FreerideLocations"));
+    if (peak1Freeride) {
+        peak1Freeride->setFocus(false);
+        peak1Freeride->setVisible(false);
+    }
+    cUIThing* peak2Race = mpScreen->getObjectByHashName(GetHashValue32("Peak2RaceLocations"));
+    if (peak2Race) {
+        peak2Race->setFocus(false);
+        peak2Race->setVisible(false);
+    }
+    cUIThing* peak2Freestyle = mpScreen->getObjectByHashName(GetHashValue32("Peak2FreestyleLocations"));
+    if (peak2Freestyle) {
+        peak2Freestyle->setFocus(false);
+        peak2Freestyle->setVisible(false);
+    }
+    cUIThing* peak2Freeride = mpScreen->getObjectByHashName(GetHashValue32("Peak2FreerideLocations"));
+    if (peak2Freeride) {
+        peak2Freeride->setFocus(false);
+        peak2Freeride->setVisible(false);
+    }
+    cUIThing* peak3Race = mpScreen->getObjectByHashName(GetHashValue32("Peak3RaceLocations"));
+    if (peak3Race) {
+        peak3Race->setFocus(false);
+        peak3Race->setVisible(false);
+    }
+    cUIThing* peak3Freestyle = mpScreen->getObjectByHashName(GetHashValue32("Peak3FreestyleLocations"));
+    if (peak3Freestyle) {
+        peak3Freestyle->setFocus(false);
+        peak3Freestyle->setVisible(false);
+    }
+    cUIThing* peak3Freeride = mpScreen->getObjectByHashName(GetHashValue32("Peak3FreerideLocations"));
+    if (peak3Freeride) {
+        peak3Freeride->setFocus(false);
+        peak3Freeride->setVisible(false);
+    }
+    cUIThing* confirmMenu = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu"));
+    if (confirmMenu) {
+        confirmMenu->setFocus(false);
+        confirmMenu->setVisible(false);
+    }
+    if (Unknown2CC) {
+        mpState->hideObjSafe("Locks");
+        confirmMenu->setFocus(true);
+        confirmMenu->setVisible(true);
+        if (!Unknown2D0) {
+            cUIThing* no = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No"));
+            no->setVisible(true);
+            no->setStatic(false);
+        } else {
+            cUIThing* no = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No"));
+            no->setVisible(false);
+            no->setStatic(true);
+        }
+        return;
+    }
+    switch (mMapState) {
+    case kMAPSTATE_SELECTPEAK:
+        setupPeakInfo();
+        if (peakList) {
+            peakList->setOrientation(1);
+            peakList->setFocus(true);
+            peakList->setVisible(true);
+        }
+        if (isSelectPeakEvent()) {
+            cUIText* title = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title_title")));
+            title->setUnicodeStringByID(GetHashValue32("kT_240SelectPeak"));
+        }
+        break;
+    case kMAPSTATE_SELECTGOAL:
+        setupPeakGoals();
+        if (mPeak == 0 && peak1Goals) {
+            peak1Goals->setOrientation(1);
+            peak1Goals->setVisible(true);
+            peak1Goals->setFocus(true);
+        } else if (mPeak == 1 && peak2Goals) {
+            peak2Goals->setOrientation(1);
+            peak2Goals->setVisible(true);
+            peak2Goals->setFocus(true);
+        } else if (peak3Goals) {
+            peak3Goals->setOrientation(1);
+            peak3Goals->setVisible(true);
+            peak3Goals->setFocus(true);
+        }
+        if (isSelectPeakEvent()) {
+            cUIText* title = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title_title")));
+            title->setUnicodeStringByID(GetHashValue32("kT_FEHelpSelectMode"));
+        }
+        break;
+    case kMAPSTATE_SELECTLOCATION: {
+        cUIThing* locations = 0;
+        if (mPeak == 0) {
+            if (D_004A25A0 == 0) {
+                locations = peak1Race;
+            } else if (D_004A25A0 == 1) {
+                locations = peak1Freestyle;
+            } else if (D_004A25A0 == 2) {
+                locations = peak1Freeride;
+            }
+        } else if (mPeak == 1) {
+            if (D_004A25A0 == 0) {
+                locations = peak2Race;
+            } else if (D_004A25A0 == 1) {
+                locations = peak2Freestyle;
+            } else if (D_004A25A0 == 2) {
+                locations = peak2Freeride;
+            }
+        } else if (mPeak == 2) {
+            if (D_004A25A0 == 0) {
+                locations = peak3Race;
+            } else if (D_004A25A0 == 1) {
+                locations = peak3Freestyle;
+            } else if (D_004A25A0 == 2) {
+                locations = peak3Freeride;
+            }
+        }
+        if (locations) {
+            locations->setOrientation(1);
+            locations->setVisible(true);
+            locations->setFocus(true);
+        }
+        if (isSelectPeakEvent()) {
+            cUIText* title = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title_title")));
+            title->setUnicodeStringByID(GetHashValue32("kT_240SelectEvent"));
+        }
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupMapPic__15cUITemplate_MAP);
 #ifdef SKIP_ASM
