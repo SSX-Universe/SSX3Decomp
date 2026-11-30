@@ -250,15 +250,18 @@ inline t3Vector& t3Vector::operator=(const t4Vector& v)
 }
 
 // VU0 vector math: like the EA::Math helpers, these are inline asm in the original.
+// Not volatile, with a "memory" clobber like operator+: retail schedules independent float work between the
+// subtract and the copy of its result (cLookAtChaseAlgorithm::updateRotation, cAI::teleportRiderToEnd).
 inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;
-    asm volatile("lqc2 $vf3, %1\n"
+    asm("lqc2 $vf3, %1\n"
                  "lqc2 $vf4, %2\n"
                  "vsub.xyzw $vf5, $vf3, $vf4\n"
                  "sqc2 $vf5, %0"
                  : "=m"(result)
-                 : "o"(a), "o"(b));
+                 : "o"(a), "o"(b)
+                 : "memory");
     return result;
 }
 
