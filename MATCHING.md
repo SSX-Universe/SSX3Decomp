@@ -10433,7 +10433,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001E0EC0()` | Matching | 100.00% | 8 |
+| `cFEStateStats::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E0EC8`
 

@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "fe/festatenetbase.h"
+#include "fe/festatenetmainmenu.h"
 #include "online/lobbyman.h"
 
 class cUIPair;
@@ -33,14 +34,6 @@ public:
     void func_001BF5A8(cUIState* popup, unsigned int event);
 
     /* 0x6D0 */ char* Unknown6D0;
-};
-
-// "cFEStateOnlineAgreement", 0x6DC bytes; its constructor is in fe/festatenetmainmenu.
-class cFEStateOnlineAgreement : public cFEStateNet {
-public:
-    cFEStateOnlineAgreement(cUIEngine* engine);
-
-    /* 0x6D0 */ char Unknown6D0[0xC];
 };
 
 // "cFEStateCreateStep1", 0x6F4 bytes.
@@ -185,17 +178,6 @@ public:
     /* 0x6DC */ cBXString Unknown6DC;
     /* 0x6E0 */ cBXString Unknown6E0;
     /* 0x6E4 */ cBXString Unknown6E4;
-};
-
-// The online main menu (allocation tag "cFEStateOnlineMainMenu", 0x6D0 bytes: the base's size). Only what decompiled
-// code uses is declared.
-class cFEStateOnlineMainMenu : public cFEStateNet {
-public:
-    cFEStateOnlineMainMenu(cUIEngine* engine);
-    virtual void onCreateScreen();
-    virtual void onUpdate();
-    virtual void onWidgetCreate(cUIThing* widget);
-    virtual void func_001DE868(cUIState* popup);
 };
 
 // The lobby menu (allocation tag "cFEStateLobbyMenu", 0xB84 bytes). Only what decompiled code uses is declared.

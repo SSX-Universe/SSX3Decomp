@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_001DF750", func_001DF750);
+INCLUDE_ASM("_Unknown/func_001DF750", _$_24cFEStateNetQuickMessages);

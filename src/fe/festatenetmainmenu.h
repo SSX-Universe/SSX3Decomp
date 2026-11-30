@@ -1,0 +1,132 @@
+#ifndef FE_FESTATENETMAINMENU_H
+#define FE_FESTATENETMAINMENU_H
+
+#include "common.h"
+#include "fe/festatenetbase.h"
+
+// The online main menu and the screens it opens. The class names are the July 17 prototype's (its vtables and
+// inline functions) and retail's allocation tags; each override is named by its slot in the retail vtable.
+// cFEStateNetQuickMessages is retail-only. Only the members decompiled code uses are declared.
+
+// The online main menu (allocation tag "cFEStateOnlineMainMenu", 0x6D0 bytes: the base's size). Its constructor
+// and vtable are emitted in fe/festatenetcreate.
+class cFEStateOnlineMainMenu : public cFEStateNet {
+public:
+    cFEStateOnlineMainMenu(cUIEngine* engine);
+    virtual void onCreateScreen();
+    virtual void onUpdate();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual void func_001DE868(cUIState* popup);
+    virtual int func_001A8E40(int event, void* data);
+};
+
+// The user agreement ("cFEStateOnlineAgreement", 0x6DC bytes). Retail vtable 0x0046AC38.
+class cFEStateOnlineAgreement : public cFEStateNet {
+public:
+    cFEStateOnlineAgreement();
+    cFEStateOnlineAgreement(cUIEngine* engine);
+    cFEStateOnlineAgreement(cUIEngine* engine, cUIState* parent);
+    virtual ~cFEStateOnlineAgreement();
+    virtual void onCreateScreen();
+    virtual bool onGainTransition(bool firstTime);
+    virtual bool onLoseTransition(); // inline in July 17 (copy at 0x001DF630)
+    virtual void onUpdate();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual void func_001DE868(cUIState* popup);
+    virtual int func_001A8E40(int event, void* data);
+
+    /* 0x6D0 */ char Unknown6D0[0xC];
+};
+
+// The quick play options popup ("cFEStateNetQuickPlayPopup", 0x734 bytes). Retail vtable 0x0046AB28.
+class cFEStateNetQuickPlayPopup : public cFEStateNet {
+public:
+    cFEStateNetQuickPlayPopup(cUIEngine* engine, cUIState* parent);
+    virtual ~cFEStateNetQuickPlayPopup(); // inline (copy at 0x001DF678)
+    virtual void onCreateScreen();
+    virtual bool onLoseTransition(); // inline in July 17 (copy at 0x001DF6A0)
+    virtual void onUpdate();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual int onWidgetPair(cUIPair* pair, unsigned int event);
+    virtual void func_001DE868(cUIState* popup);
+    virtual int func_001A8E40(int event, void* data);
+
+    /* 0x6D0 */ char Unknown6D0[0x64];
+};
+
+// "cFEStateNetSSXWorld", 0x6D0 bytes (no members of its own). Retail vtable 0x0046AA18.
+class cFEStateNetSSXWorld : public cFEStateNet {
+public:
+    cFEStateNetSSXWorld(cUIEngine* engine);
+    virtual ~cFEStateNetSSXWorld(); // inline (copy at 0x001DF6E8)
+    virtual void onCreateScreen();
+    virtual void onUpdate();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual void func_001DE868(cUIState* popup);
+};
+
+// The quick messages screen ("cFEStateNetQuickMessages", 0x6FC bytes; not in the July 17 prototype). Retail vtable
+// 0x0046A908.
+class cFEStateNetQuickMessages : public cFEStateNet {
+public:
+    cFEStateNetQuickMessages(cUIEngine* engine);
+    virtual ~cFEStateNetQuickMessages(); // inline (copy at 0x001DF750)
+    virtual void onCreateScreen();
+    virtual bool onGainTransition(bool firstTime);
+    virtual void onUpdate();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual void func_001DE868(cUIState* popup);
+
+    /* 0x6D0 */ char Unknown6D0[0x2C];
+};
+
+// The player stats screen ("cFEStateStats", 0x6F0 bytes). Retail vtable 0x00468278.
+class cFEStateStats : public cFEStateNet {
+public:
+    cFEStateStats();
+    cFEStateStats(cUIEngine* engine);
+    virtual ~cFEStateStats(); // inline (copy at 0x001E0E98)
+    virtual void onCreateScreen();
+    virtual bool onGainTransition(bool firstTime);
+    virtual void onInputAlways(cUIInput* input);
+    virtual void onUpdate();
+    virtual void onMenuGainFocus(cUIGroup* group); // empty; inline in July 17 (copy at 0x001E0EC0)
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual void func_001DE868(cUIState* popup);
+    virtual int func_001A8E40(int event, void* data);
+    virtual void updateSkip();
+
+    /* 0x6D0 */ char Unknown6D0[0x20];
+};
+
+// The online news ("cFEStateNetNews", 0x6D0 bytes). Retail vtable 0x00468168.
+class cFEStateNetNews : public cFEStateNet {
+public:
+    cFEStateNetNews();
+    cFEStateNetNews(cUIEngine* engine);
+    virtual ~cFEStateNetNews(); // inline (copy at 0x001E0EC8)
+    virtual void onCreateScreen();
+    virtual bool onGainTransition(bool firstTime);
+    virtual bool onLoseTransition(); // copy at 0x001E0EF0
+    virtual void onUpdate();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual void func_001DE868(cUIState* popup);
+    virtual int func_001A8E40(int event, void* data);
+    virtual void updateSkip();
+};
+
+#endif /* FE_FESTATENETMAINMENU_H */
