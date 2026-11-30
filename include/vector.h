@@ -286,6 +286,9 @@ inline t4Vector operator*(const t4Vector& a, float scale)
     return result;
 }
 
+// The same scale with the factor first (operator*(float, const t4vect&) in the PSP build).
+inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
+
 inline t4Vector operator/(const t4Vector& a, float divisor)
 {
     t4Vector result;
@@ -625,6 +628,19 @@ struct __attribute__((aligned(16))) t4Matrix {
     // Sets the translation row (t4mat::setOffset in the PSP build).
     void setOffset(const t4Vector& offset) { *reinterpret_cast<t4Vector*>(Unknown00[3]) = offset; }
 
+    // Takes v back through the matrix, assuming its first three rows are a rotation: removes the offset
+    // (scaled by v.w) and multiplies by the transposed rotation (t4mat::invMult in the PSP build).
+    t4Vector invMult(const t4Vector& v) const
+    {
+        t4Vector result;
+        t4Vector d = v - v.w * getOffset();
+        result.x = Unknown00[0][0] * d.x + Unknown00[0][1] * d.y + Unknown00[0][2] * d.z;
+        result.y = Unknown00[1][0] * d.x + Unknown00[1][1] * d.y + Unknown00[1][2] * d.z;
+        result.z = Unknown00[2][0] * d.x + Unknown00[2][1] * d.y + Unknown00[2][2] * d.z;
+        result.w = v.w;
+        return result;
+    }
+
     // VU0 copy of the identity matrix (t4mat::setIdentity in the PSP build).
     void setIdentity()
     {
@@ -666,7 +682,8 @@ inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
 "
                  "sqc2 $vf12, %0"
                  : "=m"(result)
-                 : "r"(&m), "m"(v));
+                 : "r"(&m), "m"(v)
+                 : "memory");
     return result;
 }
 

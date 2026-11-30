@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,757 | 44.73% |
-| Partial | 123 | 0.81% |
-| Not started | 8,227 | 54.46% |
+| Matching | 6,765 | 44.78% |
+| Partial | 122 | 0.81% |
+| Not started | 8,220 | 54.41% |
 | **Total** | **15,107** | |
 
-Code matched: 841,912 of 3,330,556 bytes (25.28%).
+Code matched: 843,400 of 3,330,556 bytes (25.32%).
 
 ## Per-file summary
 
@@ -219,8 +219,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
 | `input/inputmap` | 6 | 0 | 1 | 7 |
-| `intersect/tree` | 5 | 1 | 17 | 23 |
+| `intersect/tree` | 6 | 0 | 17 | 23 |
 | `main/gamemodehandler` | 6 | 0 | 12 | 18 |
+| `object/flexbridgenode` | 3 | 3 | 1 | 7 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
@@ -261,7 +262,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/handplantmotion` | 2 | 1 | 5 | 8 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
-| `object/flexbridgenode` | 0 | 3 | 4 | 7 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/scriptentitycam` | 3 | 0 | 0 | 3 |
@@ -1045,6 +1045,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351948` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00353DA8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00353DB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00353E08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00353E80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003592D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003593D0` | 1 | 0 | 0 | 1 |
@@ -18916,19 +18920,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00353DA8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSpring::cSpring(void)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_00353DB8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSpring::~cSpring(void)` | Matching | 100.00% | 80 |
 
 ### `_Unknown/func_00353E08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSpring::setupSpring(tSpringData *, float)` | Matching | 99.97% | 120 |
 
 ### `_Unknown/func_00353E80`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSpring::cSpring(cBxReplayFrame *)` | Matching | 96.88% | 128 |
 
 ### `_Unknown/func_00353FC0`
 
@@ -24233,6 +24253,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::quitEvent` | Matching | 96.67% | 120 |
 | `cRider::isGroundNormalValid(void) const` | Matching | 96.15% | 104 |
 | `cRider::cleanupAfterPutAt(bool)` | Partial | 95.84% | 200 |
+| `cRider::initForMission(t4Matrix const &)` | Partial | 95.57% | 296 |
 | `cRider::isSafeToDelete` | Matching | 95.41% | 88 |
 | `cRider::getGrabAnimSpeedScale(void) const` | Matching | 95.41% | 88 |
 | `cRider::addFocusBox` | Matching | 94.95% | 88 |
@@ -24240,7 +24261,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::getIdentity(void) const` | Matching | 93.75% | 64 |
 | `cRider::getCheatIdentity` | Matching | 93.75% | 64 |
 | `cRider::updateTimeWarp(float)` | Matching | 93.69% | 64 |
-| `cRider::initForMission(t4Matrix const &)` | Partial | 92.86% | 296 |
 | `cRider::updateAnimation(float)` | Matching | 92.86% | 56 |
 | `cRider::updateOverlapList` | Matching | 92.86% | 56 |
 | `cRider::isInVertZone` | Matching | 92.79% | 56 |
@@ -27366,14 +27386,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/tree`
 
-5 matching, 1 partial, 17 not started (23 total)
+6 matching, 0 partial, 17 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SphereTree::SphereTree(void)` | Matching | 100.00% | 56 |
 | `SphereTree::GetRadius(void) const` | Matching | 100.00% | 24 |
+| `SphereTree::TransformRel(t4Matrix const &, float)` | Matching | 100.00% | 296 |
 | `SphereTree::purgeCache` | Matching | 99.68% | 264 |
-| `SphereTree::TransformRel(t4Matrix const &, float)` | Partial | 99.32% | 296 |
 | `SphereTree::initCache(int, int, int, int)` | Matching | 98.80% | 528 |
 | `SphereTree::init` | Matching | 95.00% | 80 |
 
@@ -28303,13 +28323,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flexbridgenode`
 
-0 matching, 3 partial, 4 not started (7 total)
+3 matching, 3 partial, 1 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFlexBridgeNode::~cFlexBridgeNode(void)` | Matching | 99.85% | 312 |
+| `cFlexBridgeNode::cFlexBridgeNode(int, tInstanceRecord *, tMakeFlexBridgeData *)` | Matching | 98.89% | 400 |
+| `cFlexBridgeNode::cFlexBridgeNode(int, cBxReplayFrame *)` | Matching | 96.76% | 136 |
+| `cFlexBridgeNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Partial | 95.87% | 664 |
 | `cFlexBridgeNode::updateIntersectInfo(tIntersectInfo &)` | Partial | 95.35% | 408 |
 | `cFlexBridgeNode::initSpringNodes` | Partial | 83.17% | 256 |
-| `cFlexBridgeNode::~cFlexBridgeNode(void)` | Partial | 0.00% | 312 |
 
 ### `object/flexrailnode`
 

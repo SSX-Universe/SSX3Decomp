@@ -16,18 +16,43 @@ struct tSpringNode {
     /* 0x40 */ float T;
 };
 
-// A spring's saved state (PSP layout). Only the members used by decompiled code are declared. Size 0x24.
+class cBxReplayFrame;
+
+// A spring's settings in the world data (PSP layout). Size 0x20.
+struct tSpringData {
+    /* 0x00 */ float LSpring;
+    /* 0x04 */ float LDamp;
+    /* 0x08 */ float ASpring;
+    /* 0x0C */ float ADamp;
+    /* 0x10 */ float ForceScale;
+    /* 0x14 */ float TorqueScale;
+    /* 0x18 */ float LengthScale;
+    /* 0x1C */ int Width;
+};
+
+// A spring's saved state (PSP layout). Size 0x24.
 class cSpringState {
 public:
     /* 0x00 */ int Width;
-    /* 0x04 */ char Unknown04[0x20];
+    /* 0x04 */ float LSpring;
+    /* 0x08 */ float LDamp;
+    /* 0x0C */ float ASpring;
+    /* 0x10 */ float ADamp;
+    /* 0x14 */ float ForceScale;
+    /* 0x18 */ float TorqueScale;
+    /* 0x1C */ float Length;
+    /* 0x20 */ float SegLen;
 };
 
-// A damped spring strip. Only the members used by decompiled code are declared.
+// A damped spring strip (PSP layout). Size 0x28.
 class cSpring : public cSpringState {
 public:
+    cSpring();
+    cSpring(cBxReplayFrame* data);
+    ~cSpring();
     // Allocates the nodes and zeroes them.
     void setupNodes();
+    void setupSpring(tSpringData* data, float length);
 
     /* 0x24 */ tSpringNode* Nodes;
 };

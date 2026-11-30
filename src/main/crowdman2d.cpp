@@ -204,10 +204,10 @@ void cCrowdMan2d::func_00229910(int slot, tResourceID id)
     t4Vector corners[4];
     t3Vector verts[4];
     t2Vector uvs[4];
-    t4Vector colours[4];
+    tARGB colours[4];
     cGraphicsMan* graphics = D_004A5B80;
     tInstanceRecord* instance = cWorld::getTheWorld()->getInstanceResource(id);
-    graphics->UnknownVirtual97(instance, 0, verts, uvs, colours);
+    graphics->GetMeshQuad(instance, 0, verts, uvs, colours);
     for (int i = 0; i < 4; i++) {
         corners[i] = instance->m_fmTransform * t4Vector(verts[i], 1.0f);
     }
