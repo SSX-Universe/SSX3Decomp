@@ -226,11 +226,48 @@ bool cBXScriptEngine::ForcePlayUpdate(int requestHandle)
 }
 #endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282498);
+INCLUDE_ASM("scripter/bxscriptengine", SetScriptPlayRate__15cBXScriptEngineif);
+#ifdef SKIP_ASM
+// Sets a request's play speed; a request still waiting for its data keeps it until the player is ready.
+bool cBXScriptEngine::SetScriptPlayRate(int requestHandle, float rate)
+{
+    if (rate < 0.01f) {
+        return false;
+    }
+    tScriptRequestInfo* request = GetRequest(requestHandle);
+    if (request == 0) {
+        return false;
+    }
+    if (request->state == keScriptRequestState_DataPending) {
+        request->playSpeedRequest = rate;
+        return true;
+    }
+    request->pPlayer->SetPlaySpeed(rate);
+    return true;
+}
+#endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282500);
+INCLUDE_ASM("scripter/bxscriptengine", SetRequestUserData__15cBXScriptEngineP17cScriptPlayerMainPv);
+#ifdef SKIP_ASM
+void* cBXScriptEngine::SetRequestUserData(cScriptPlayerMain* pPlayer, void* pUserData)
+{
+    tScriptRequestInfo* request = static_cast<tScriptRequestInfo*>(pPlayer->GetUserData());
+    void* old = request->pUserData;
+    request->pUserData = pUserData;
+    return old;
+}
+#endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282510);
+INCLUDE_ASM("scripter/bxscriptengine", SetRequestUserData__15cBXScriptEngineiPv);
+#ifdef SKIP_ASM
+void* cBXScriptEngine::SetRequestUserData(int requestHandle, void* pUserData)
+{
+    tScriptRequestInfo* request = GetRequest(requestHandle);
+    void* old = request->pUserData;
+    request->pUserData = pUserData;
+    return old;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", ReleaseRequest__15cBXScriptEnginei);
 #ifdef SKIP_ASM
@@ -277,9 +314,21 @@ int cBXScriptEngine::ReleaseRequest(int requestHandle)
 }
 #endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282698);
+INCLUDE_ASM("scripter/bxscriptengine", PauseAll__15cBXScriptEngine);
+#ifdef SKIP_ASM
+void cBXScriptEngine::PauseAll()
+{
+    mpInSeq->PauseAll();
+}
+#endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_002826B8);
+INCLUDE_ASM("scripter/bxscriptengine", ResumeAll__15cBXScriptEngine);
+#ifdef SKIP_ASM
+void cBXScriptEngine::ResumeAll()
+{
+    mpInSeq->ResumeAll();
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", PauseScript__15cBXScriptEnginei);
 #ifdef SKIP_ASM
@@ -309,7 +358,13 @@ void cBXScriptEngine::ResumeScript(int requestHandle)
 }
 #endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282790);
+INCLUDE_ASM("scripter/bxscriptengine", GetScriptEngine__15cBXScriptEngine);
+#ifdef SKIP_ASM
+cBXScriptEngine* cBXScriptEngine::GetScriptEngine()
+{
+    return mpInstance;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequestState__15cBXScriptEnginei);
 #ifdef SKIP_ASM
@@ -467,7 +522,13 @@ void* cBXScriptEngine::GetRequestUserData(cScriptPlayerMain* pPlayer)
 }
 #endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282BC0);
+INCLUDE_ASM("scripter/bxscriptengine", GetRequestUserData__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+void* cBXScriptEngine::GetRequestUserData(int requestHandle)
+{
+    return GetRequest(requestHandle)->pUserData;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequestHandleFromPlayer__15cBXScriptEngineP17cScriptPlayerMain);
 #ifdef SKIP_ASM
