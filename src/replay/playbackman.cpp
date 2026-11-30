@@ -1,6 +1,9 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "asyncfile.h"
+#include "thread.h"
+#include "synctask.h"
+#include "huff.h"
 #include "camera/camera.h"
 #include "ai/ai.h"
 #include "replay/playbackman.h"
@@ -143,9 +146,47 @@ void cPlaybackMan::purgeLocation()
 }
 #endif
 
-INCLUDE_ASM("replay/playbackman", func_0026C998);
+INCLUDE_ASM("replay/playbackman", isLoaded__12cPlaybackManUi);
+#ifdef SKIP_ASM
+// For a mission with a file: true once it is in memory, or when no load is under way.
+bool cPlaybackMan::isLoaded(unsigned int id)
+{
+    int index = findFileById(id);
+    if (index >= 0) {
+        if (PlaybackFiles[index].PackData)
+            return true;
+        if (AsyncHandle < 0)
+            return true;
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("replay/playbackman", func_0026C9F0);
+INCLUDE_ASM("replay/playbackman", load__12cPlaybackManUi);
+#ifdef SKIP_ASM
+// The path format and extension of a playback file (unnamed; see docs/unnamed_symbols.md).
+extern const char* D_004A3414;
+extern const char D_004A3430[];
+
+// Starts loading the mission's playback file in the background, if it isn't already in memory.
+bool cPlaybackMan::load(unsigned int id)
+{
+    int index = findFileById(id);
+    if (index >= 0) {
+        if (PlaybackFiles[index].PackData)
+            return true;
+        AsyncFileNum = index;
+        AsyncHandle = -1;
+        char path[256];
+        sprintf(path, D_004A3414, D_004A3430, D_004A3410, Location, PlaybackFiles[index].Id);
+        AsyncHandle = ASYNCFILE_load(path, 0x100);
+        if (AsyncHandle >= 0)
+            return true;
+        AsyncHandle = -1;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", restart__12cPlaybackMan);
 #ifdef SKIP_ASM
@@ -161,7 +202,26 @@ void cPlaybackMan::restart()
 }
 #endif
 
-INCLUDE_ASM("replay/playbackman", func_0026CAF8__12cPlaybackManUi);
+INCLUDE_ASM("replay/playbackman", setupPreview__12cPlaybackManUi);
+#ifdef SKIP_ASM
+// Loads the mission's recording, waiting for it; true when there is input to play back.
+bool cPlaybackMan::setupPreview(unsigned int id)
+{
+    if (State == 0) {
+        int index = findFileById(id);
+        if (index >= 0 && load(id)) {
+            while (!isLoaded(id)) {
+                update();
+                SYNCTASK_run(0);
+                THREAD_yieldticks(1);
+            }
+            if (setupFile(index) && CurrentFrame->Buffer.IndexMax > 0)
+                return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", reset__12cPlaybackMan);
 #ifdef SKIP_ASM
@@ -235,7 +295,15 @@ void cPlaybackMan::stopPreview()
 }
 #endif
 
-INCLUDE_ASM("replay/playbackman", func_0026CD98);
+INCLUDE_ASM("replay/playbackman", startPerform__12cPlaybackMan);
+#ifdef SKIP_ASM
+void cPlaybackMan::startPerform()
+{
+    saveFrame();
+    CurrentFrame->Buffer.Index = 0;
+    State = 2;
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", stopPerform__12cPlaybackMan);
 #ifdef SKIP_ASM
@@ -302,9 +370,31 @@ bool cPlaybackMan::isPauseAI()
 }
 #endif
 
-INCLUDE_ASM("replay/playbackman", func_0026CFE8);
+INCLUDE_ASM("replay/playbackman", findFileById__12cPlaybackManUi);
+#ifdef SKIP_ASM
+int cPlaybackMan::findFileById(unsigned int id)
+{
+    for (int i = 0; i < NumPlaybackFiles; i++) {
+        if (PlaybackFiles[i].Id == id)
+            return i;
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("replay/playbackman", func_0026D020);
+INCLUDE_ASM("replay/playbackman", setupFile__12cPlaybackMani);
+#ifdef SKIP_ASM
+// Unpacks a loaded file into the current recording; with none, empties the recording.
+bool cPlaybackMan::setupFile(int index)
+{
+    if (PlaybackFiles[index].PackData) {
+        HUFF_decode(PlaybackFiles[index].PackData, 0, CurrentFrame);
+        return true;
+    }
+    CurrentFrame->reset();
+    return false;
+}
+#endif
 
 INCLUDE_RODATA("replay/playbackman", D_00481550);
 
