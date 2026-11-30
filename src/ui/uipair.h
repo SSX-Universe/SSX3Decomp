@@ -16,6 +16,10 @@ public:
         /* 0x0 */ unsigned char m_ucFlags1;
         /* 0x1 */ unsigned char m_ucFlags2;
     };
+
+    /* 0x74 */ tAttrPair mAttrPair;
+    /* 0x78 */ cUIThing* mpEntry;
+    /* 0x7C */ cUIThing* mpWidget;
 };
 
 #endif /* UI_UIPAIR_H */

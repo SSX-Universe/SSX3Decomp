@@ -69,6 +69,7 @@ public:
     // Writes one '*' per character of text (at least one space) into Unknown05C (unnamed).
     void func_001A98B8(const char* text);
     void func_001A9930(); // unnamed
+    void func_001A94D8(); // empty in retail (in the festatenetaccount unit)
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001A8F98();
     const unsigned short* func_001AAF90(const struct tUnknownNetErrorReply* reply); // an error's message
@@ -123,9 +124,6 @@ public:
 
 // Stores the front-end path (D_004A1A70); path 0 also resets the buddy connection (unnamed).
 void func_001A86E8(int path);
-
-// Empty in retail; in the festatenetaccount unit.
-void func_001A94D8();
 
 // An online screen between cFEStateNet and cUnknownFEStateNet4687D0 (retail vtable 0x0046B6F8, constructor
 // 0x001ABF70; no source name). It shows the "Blank" screen and overrides func_001DE870 and updateSkip.

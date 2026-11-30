@@ -12,6 +12,22 @@
 #include "be/be.h"
 #include "be/berules.h"
 #include "ui/uiscreen.h"
+#include "fe/festatenethelppopup.h"
+#include "online/sharedloginman.h"
+#include "online/lobbyman.h"
+#include "ui/uiengine.h"
+#include "ui/uiinput.h"
+#include "ui/uistatestack.h"
+#include "ui/uithread.h"
+#include "fe/festateoptions.h"
+#include "fe/fepopup.h"
+#include "fe/festatenetconfig.h"
+#include "fe/festatenetcreate.h"
+#include "bx/memman.h"
+#include "realmem.h"
+#include "ui/uitext.h"
+#include "be/beintnewrace.h"
+#include <string.h>
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FA80);
 
@@ -23,13 +39,183 @@ INCLUDE_RODATA("fe/festateruleselect", D_0045FAC0);
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FAD8);
 
-INCLUDE_ASM("fe/festateruleselect", cFEStateRuleSelect_setupMenu);
+INCLUDE_ASM("fe/festateruleselect", setupMenu__18cFEStateRuleSelectSc);
+#ifdef SKIP_ASM
+void cFEStateRuleSelect::setupMenu(signed char first)
+{
+    char rowName[3] = "0b";
+    char textName[3] = "0t";
+    for (signed char i = 0; i < 11; i++) {
+        cUIListBox* listBox = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(rowName)));
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(textName)));
+        if (listBox && text) {
+            signed char index = i + first;
+            if (index >= mcArraySize) {
+                break;
+            }
+            int rule = mpGameEventMapping[index];
+            int type = D_00441008[rule];
+            text->setUnicodeStringByID(GetHashValue32(D_00441018[rule]));
+            listBox->deleteAllEntries();
+            listBox->setMiscData(rule);
+            switch (type) {
+            case 0:
+                break;
+            case 1:
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNOn"), reinterpret_cast<void*>(1));
+                break;
+            case 2:
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNONo"), reinterpret_cast<void*>(0));
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(1));
+                break;
+            case 3:
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+                listBox->addEntryByAsciiString("90%", reinterpret_cast<void*>(90));
+                listBox->addEntryByAsciiString("80%", reinterpret_cast<void*>(80));
+                listBox->addEntryByAsciiString("70%", reinterpret_cast<void*>(70));
+                listBox->addEntryByAsciiString("60%", reinterpret_cast<void*>(60));
+                break;
+            case 4:
+                listBox->addEntryByAsciiString("10s", reinterpret_cast<void*>(10));
+                listBox->addEntryByAsciiString("5s", reinterpret_cast<void*>(5));
+                listBox->addEntryByAsciiString("3s", reinterpret_cast<void*>(3));
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+                listBox->addEntryByAsciiString("-3s", reinterpret_cast<void*>(-3));
+                listBox->addEntryByAsciiString("-5s", reinterpret_cast<void*>(-5));
+                listBox->addEntryByAsciiString("-10s", reinterpret_cast<void*>(-10));
+                break;
+            case 5:
+                listBox->addEntryByAsciiString("0", reinterpret_cast<void*>(0));
+                listBox->addEntryByAsciiString("1", reinterpret_cast<void*>(0));
+                listBox->addEntryByAsciiString("2", reinterpret_cast<void*>(0));
+                listBox->addEntryByAsciiString("3", reinterpret_cast<void*>(0));
+                listBox->addEntryByAsciiString("4", reinterpret_cast<void*>(0));
+                listBox->addEntryByAsciiString("5", reinterpret_cast<void*>(0));
+                break;
+            case 6:
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNSkillLevel1"), reinterpret_cast<void*>(0));
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNSkillLevel2"), reinterpret_cast<void*>(0));
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNSkillLevel3"), reinterpret_cast<void*>(0));
+                break;
+            }
+            if (rule != 0) {
+                unsigned char selected;
+                listBox->getEntryByData(reinterpret_cast<void*>(getBEData(rule)), &selected);
+                listBox->setCurrentEntryByIndex(selected);
+            } else {
+                listBox->setVisible(false);
+            }
+        }
+        if (i < 9) {
+            rowName[0]++;
+            textName[0]++;
+        } else {
+            textName[0] = rowName[0] = i + 'X';
+        }
+    }
+    int row = 0xFF;
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
+    if (menu) {
+        row = menu->mScrollItemCurrent;
+    }
+    char label[32];
+    if (mpGameEventMapping[row] == 0) {
+        cUIThing* left = mpScreen->getObjectByHashName(GetHashValue32("arrw_left"));
+        cUIThing* right = mpScreen->getObjectByHashName(GetHashValue32("arrw_right"));
+        if (left) {
+            left->setVisible(false);
+        }
+        if (right) {
+            right->setVisible(false);
+        }
+        strcpy(label, "normal");
+    } else {
+        strcpy(label, "greyedout");
+    }
+    int frame = mpScreen->getFrameByLabel(GetHashValue32(label));
+    if (frame != 0xFFFF) {
+        mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+    }
+    updateMenuColor();
+}
+#endif
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FB10);
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FB20);
 
-INCLUDE_ASM("fe/festateruleselect", cFEStateRuleSelect_onCreateScreen);
+INCLUDE_ASM("fe/festateruleselect", onCreateScreen__18cFEStateRuleSelect);
+#ifdef SKIP_ASM
+void cFEStateRuleSelect::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("11my_rules"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    int numRules = 0;
+    mpGameEventMapping = 0;
+    switch (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGameEvent()) {
+    case 0:
+        numRules = 11;
+        mpGameEventMapping = D_00441098;
+        break;
+    case 1:
+        numRules = 10;
+        mpGameEventMapping = D_004410A8;
+        break;
+    case 3:
+        numRules = 8;
+        mpGameEventMapping = D_004A1690;
+        break;
+    case 2:
+        numRules = 8;
+        mpGameEventMapping = D_004A1698;
+        break;
+    case 4:
+        numRules = 11;
+        mpGameEventMapping = D_004410B8;
+        break;
+    case 5:
+        numRules = 8;
+        mpGameEventMapping = D_004A16A0;
+        break;
+    }
+    for (int rule = 0; rule < 15; rule++) {
+        mcRuleConflictRefTable[rule] = 0;
+    }
+    mcArraySize = numRules;
+    MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
+    setupMenu(0);
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
+    if (menu) {
+        menu->setWrap(true);
+        menu->setScrollableMenu(numRules);
+        menu->setSelectedByIndex(0);
+        cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("rule help")));
+        int first = mpGameEventMapping[0];
+        if (help) {
+            help->setUnicodeStringByID(GetHashValue32(D_00441058[first]));
+        }
+    }
+    char rowName[3] = "0b";
+    char labelName[2] = "0";
+    for (signed char i = 0; i < 11; i++) {
+        mpScreen->getObjectByHashName(GetHashValue32(rowName))->setOrientation(0);
+        cUIThing* label = mpScreen->getObjectByHashName(GetHashValue32(labelName));
+        if (i >= numRules) {
+            label->setVisible(false);
+            label->setStatic(true);
+        }
+        if (i < 9) {
+            labelName[0]++;
+            rowName[0]++;
+        } else {
+            rowName[0] = labelName[0] = i + 'X';
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", onGainFocus__18cFEStateRuleSelectP8cUIState);
 #ifdef SKIP_ASM
@@ -39,26 +225,261 @@ void cFEStateRuleSelect::onGainFocus(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00191C68);
+INCLUDE_ASM("fe/festateruleselect", onWidgetEvent__18cFEStateRuleSelectP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateRuleSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget) {
+        switch (event) {
+        case 5: {
+            cUIPair* pair = static_cast<cUIPair*>(widget);
+            if (pair->mpWidget->getMiscData() == 0) {
+                cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
+                if (next) {
+                    getEngine()->getStateStack()->push(next);
+                }
+            }
+            break;
+        }
+        case 6: {
+            cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+            if (previous) {
+                getEngine()->getStateStack()->push(previous);
+            }
+            MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
+            break;
+        }
+        case 9: {
+            cUIListBox* listBox = static_cast<cUIListBox*>(widget);
+            int rule = listBox->getMiscData();
+            updateBE(rule, reinterpret_cast<int>(listBox->getCurrentEntryData()));
+            checkConflictForMenu(listBox);
+            break;
+        }
+        case 7: {
+            cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
+            options->setMode(1);
+            getEngine()->getStateStack()->pushSpecial(options, false, false);
+            break;
+        }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", onWidgetPair__18cFEStateRuleSelectP7cUIPairUi);
 #ifdef SKIP_ASM
 int cFEStateRuleSelect::onWidgetPair(cUIPair* pair, unsigned int message)
 {
-    // cUIPair is a widget; ui/uipair.h doesn't declare its base yet.
     return pair->getHashName() == GetHashValue32("0") ? 0x101 : 0x100;
 }
 #endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00191E48);
+INCLUDE_ASM("fe/festateruleselect", onWidgetMenu__18cFEStateRuleSelectP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateRuleSelect::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    switch (event) {
+    case 9:
+        return 0x100;
+    case 1: {
+        bool changed = false;
+        int rule = mpGameEventMapping[item];
+        cUIThing* left = mpScreen->getObjectByHashName(GetHashValue32("arrw_left"));
+        cUIThing* right = mpScreen->getObjectByHashName(GetHashValue32("arrw_right"));
+        bool enabled = mcRuleConflictRefTable[rule] <= 0;
+        cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("rule help")));
+        char label[32];
+        if (enabled && help) {
+            help->setUnicodeStringByID(GetHashValue32(D_00441058[rule]));
+        }
+        if (rule != 0) {
+            if (enabled) {
+                if (left) {
+                    left->setVisible(true);
+                }
+                if (right) {
+                    right->setVisible(true);
+                }
+                changed = true;
+                strcpy(label, "greyedout");
+            }
+        } else {
+            if (left) {
+                left->setVisible(false);
+            }
+            if (right) {
+                right->setVisible(false);
+            }
+            changed = true;
+            strcpy(label, "normal");
+        }
+        if (changed) {
+            int frame = mpScreen->getFrameByLabel(GetHashValue32(label));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+            }
+        }
+        return enabled;
+    }
+    case 4:
+        setupMenu(static_cast<signed char>(item));
+        break;
+    }
+    return 0x101;
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00192088);
+INCLUDE_ASM("fe/festateruleselect", updateBE__18cFEStateRuleSelectii);
+#ifdef SKIP_ASM
+void cFEStateRuleSelect::updateBE(int rule, int value)
+{
+    switch (rule) {
+    case 4:
+        cBERules::mRules.MyRules.UnlimitedBoost = value;
+        break;
+    case 3:
+        cBERules::mRules.Bragging[0].StartFullBoost = value;
+        break;
+    case 5:
+        cBERules::mRules.MyRules.NoBoost = value;
+        break;
+    case 14:
+        cBERules::mRules.Bragging[0].LooseAdrenalin = value;
+        break;
+    case 7:
+        cBERules::mRules.Bragging[0].NoUberTricks = value;
+        break;
+    case 8:
+        cBERules::mRules.MyRules.NoUberRails = value;
+        break;
+    case 1:
+        cBERules::mRules.MyRules.UnknownBits2 = value;
+        break;
+    case 2:
+        cBERules::mRules.MyRules.AIHeadStartSecs = value;
+        break;
+    case 6:
+        cBERules::mRules.MyRules.KOBoostOnly = value;
+        break;
+    case 9:
+        cBERules::mRules.MyRules.UnknownBit5 = value;
+        break;
+    case 10:
+        cBERules::mRules.MyRules.UnknownBit6 = value;
+        break;
+    case 11:
+        cBERules::mRules.MyRules.UnknownBit7 = value;
+        break;
+    case 12:
+        cBERules::mRules.MyRules.UnknownBit8 = value;
+        break;
+    case 13:
+        cBERules::mRules.MyRules.NoCheckPoints = value;
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00192240);
+INCLUDE_ASM("fe/festateruleselect", getBEData__18cFEStateRuleSelecti);
+#ifdef SKIP_ASM
+int cFEStateRuleSelect::getBEData(int rule)
+{
+    switch (rule) {
+    case 4:
+        return cBERules::getUnlimitedBoost();
+    case 3:
+        return cBERules::mRules.Bragging[0].StartFullBoost;
+    case 5:
+        return cBERules::getNoBoost();
+    case 14:
+        return cBERules::mRules.Bragging[0].LooseAdrenalin;
+    case 7:
+        return cBERules::mRules.Bragging[0].NoUberTricks;
+    case 8:
+        return cBERules::getNoUberRails();
+    case 1:
+        return cBERules::getUnknownBit2();
+    case 2:
+        return cBERules::mRules.MyRules.AIHeadStartSecs;
+    case 6:
+        return cBERules::getKOBoostOnly();
+    case 9:
+        return cBERules::getUnknownBit5();
+    case 10:
+        return cBERules::getUnknownBit6();
+    case 11:
+        return cBERules::getUnknownBit7();
+    case 12:
+        return cBERules::getUnknownBit8();
+    case 13:
+        return cBERules::getNoCheckPoints();
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00192380);
+INCLUDE_ASM("fe/festateruleselect", checkConflictForMenu__18cFEStateRuleSelectP10cUIListBox);
+#ifdef SKIP_ASM
+void cFEStateRuleSelect::checkConflictForMenu(cUIListBox* listBox)
+{
+    int allowed = D_004410C8[listBox->getMiscData()] << 1;
+    if (listBox->getCurrentEntryData() == 0) {
+        for (int i = 1; i < 15; i++) {
+            int bit = 1 << i;
+            if (!(bit & allowed)) {
+                if (--mcRuleConflictRefTable[i] <= 0) {
+                    mcRuleConflictRefTable[i] = 0;
+                }
+            }
+        }
+    } else {
+        for (int i = 1; i < 15; i++) {
+            int bit = 1 << i;
+            if (!(bit & allowed)) {
+                mcRuleConflictRefTable[i]++;
+                updateBE(i, 0);
+            }
+        }
+    }
+    updateMenuColor();
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00192488);
+INCLUDE_ASM("fe/festateruleselect", updateMenuColor__18cFEStateRuleSelect);
+#ifdef SKIP_ASM
+void cFEStateRuleSelect::updateMenuColor()
+{
+    char listName[3] = "0b";
+    char textName[3] = "0t";
+    signed char count = mcArraySize > 11 ? 11 : mcArraySize;
+    for (signed char i = 0; i < count; i++) {
+        cUIListBox* listBox = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32(listName)));
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(textName)));
+        if (listBox && text) {
+            if (mcRuleConflictRefTable[listBox->getMiscData()] > 0) {
+                text->setUseStaticColour(true);
+                text->mStaticColour = D_004C66C8;
+                text->setStatic(true);
+                listBox->setUseStaticColour(true);
+                listBox->mStaticColour = D_004C66C8;
+                listBox->setStatic(true);
+            } else {
+                text->setUseStaticColour(false);
+                text->setStatic(false);
+                listBox->setUseStaticColour(false);
+                listBox->setStatic(false);
+            }
+        }
+        if (i < 9) {
+            listName[0]++;
+            textName[0]++;
+        } else {
+            textName[0] = listName[0] = i + 'X';
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", __19cBraggingRightsMenu);
 #ifdef SKIP_ASM
@@ -143,14 +564,77 @@ void cBraggingRightsMenu::setEnableFlag(int flag)
 }
 #endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00192970);
+INCLUDE_ASM("fe/festateruleselect", func_00192970__19cBraggingRightsMenuP9cUIScreen);
+#ifdef SKIP_ASM
+void cBraggingRightsMenu::func_00192970(cUIScreen* screen)
+{
+    char arrowLeftName[] = "0arrw_left";
+    char arrowRightName[] = "0arrw_right";
+    char arrowLeft1Name[] = "0arrw_left1";
+    char arrowRight1Name[] = "0arrw_right1";
+    char player1Name[] = "w11";
+    char player2Name[] = "w21";
+    char rowName[] = "1";
+    char boxName[] = "box1";
+    for (int i = 0; i < 8; i++) {
+        if ((mcItemEnableFlag >> i) & 1) {
+            continue;
+        }
+        if (mpListBox[i]) {
+            mpListBox[i]->setStatic(true);
+            mpListBox[i]->setVisible(false);
+            arrowLeftName[0] = '0' + i;
+            arrowRightName[0] = '0' + i;
+            arrowLeft1Name[0] = '0' + i;
+            arrowRight1Name[0] = '0' + i;
+            rowName[0] = '1' + i;
+            boxName[3] = '1' + i;
+            player1Name[2] = '1' + i;
+            player2Name[2] = '1' + i;
+            cUIThing* object;
+            object = screen->getObjectByHashName(GetHashValue32(arrowLeftName));
+            if (object) {
+                object->setVisible(false);
+            }
+            object = screen->getObjectByHashName(GetHashValue32(arrowRightName));
+            if (object) {
+                object->setVisible(false);
+            }
+            object = screen->getObjectByHashName(GetHashValue32(arrowLeft1Name));
+            if (object) {
+                object->setVisible(false);
+            }
+            object = screen->getObjectByHashName(GetHashValue32(arrowRight1Name));
+            if (object) {
+                object->setVisible(false);
+            }
+            object = screen->getObjectByHashName(GetHashValue32(rowName));
+            if (object) {
+                object->setVisible(false);
+            }
+            object = screen->getObjectByHashName(GetHashValue32(boxName));
+            if (object) {
+                object->setVisible(false);
+            }
+            object = screen->getObjectByHashName(GetHashValue32(player1Name));
+            if (object) {
+                object->setVisible(false);
+            }
+            object = screen->getObjectByHashName(GetHashValue32(player2Name));
+            if (object) {
+                object->setVisible(false);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", __22cFEStateBraggingRightsP9cUIEngine);
 #ifdef SKIP_ASM
 cFEStateBraggingRights::cFEStateBraggingRights(cUIEngine* engine) : cFEStateNet(engine, 0)
 {
     setHashName(0x14);
-    Unknown738 = 0;
+    mpGameEventMapping = 0;
 }
 #endif
 
@@ -188,7 +672,129 @@ INCLUDE_RODATA("fe/festateruleselect", D_0045FCF8);
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FD08);
 
-INCLUDE_ASM("fe/festateruleselect", cFEStateBraggingRights_onCreateScreen);
+INCLUDE_ASM("fe/festateruleselect", onCreateScreen__22cFEStateBraggingRights);
+#ifdef SKIP_ASM
+void cFEStateBraggingRights::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("65bragrights"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    bool firstTime = mFirstTime;
+    if (firstTime) {
+        mMenuCtrl[0].setConfirmed(false);
+        mMenuCtrl[1].setConfirmed(false);
+    }
+    int numOptions = 0;
+    int gameEvent = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGameEvent();
+    int enable = 0;
+    switch (gameEvent) {
+    case 0:
+        numOptions = 6;
+        mpGameEventMapping = D_004A1710;
+        break;
+    case 1:
+        numOptions = 7;
+        mpGameEventMapping = D_004A1718;
+        break;
+    case 3:
+        numOptions = 7;
+        mpGameEventMapping = D_004A1720;
+        break;
+    case 2:
+        numOptions = 7;
+        mpGameEventMapping = D_004A1728;
+        break;
+    case 4:
+        numOptions = 5;
+        mpGameEventMapping = D_004A1730;
+        break;
+    case 5:
+        numOptions = 7;
+        mpGameEventMapping = D_004A1738;
+        break;
+    }
+    for (int bit = 0; bit < numOptions; bit++) {
+        enable |= 1 << bit;
+    }
+    mMenuCtrl[0].setEnableFlag(enable);
+    mMenuCtrl[1].setEnableFlag(enable);
+    mMenuCtrl[0].func_00192970(mpScreen);
+    mMenuCtrl[1].func_00192970(mpScreen);
+    char name[2] = "1";
+    for (int row = 0; row < numOptions; row++) {
+        name[0] = row + '1';
+        cUIText* title = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (title) {
+            title->setUnicodeStringByID(GetHashValue32(D_00441108[mpGameEventMapping[row]]));
+        }
+        for (int player = 0; player < 2; player++) {
+            unsigned char index = 0;
+            int option = mpGameEventMapping[row];
+            cUIListBox* listBox = mMenuCtrl[player].getListBoxP(row);
+            switch (option) {
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNNo"), reinterpret_cast<void*>(0));
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(1));
+                listBox->getEntryByData(reinterpret_cast<void*>(func_00193F38(player, mpGameEventMapping[row])), &index);
+                listBox->setCurrentEntryByIndex(index);
+                break;
+            case 0:
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+                listBox->addEntryByAsciiString("5s", reinterpret_cast<void*>(5));
+                listBox->addEntryByAsciiString("10s", reinterpret_cast<void*>(10));
+                listBox->addEntryByAsciiString("15s", reinterpret_cast<void*>(15));
+                listBox->addEntryByAsciiString("20s", reinterpret_cast<void*>(20));
+                listBox->getEntryByData(reinterpret_cast<void*>(func_00193F38(player, mpGameEventMapping[row])), &index);
+                listBox->setCurrentEntryByIndex(index);
+                break;
+            case 7:
+                listBox->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+                listBox->addEntryByAsciiString("3000", reinterpret_cast<void*>(3000));
+                listBox->addEntryByAsciiString("5000", reinterpret_cast<void*>(5000));
+                listBox->addEntryByAsciiString("10000", reinterpret_cast<void*>(10000));
+                listBox->addEntryByAsciiString("15000", reinterpret_cast<void*>(15000));
+                listBox->getEntryByData(reinterpret_cast<void*>(func_00193F38(player, mpGameEventMapping[row])), &index);
+                listBox->setCurrentEntryByIndex(index);
+                break;
+            }
+        }
+    }
+    cUIThing* group = mpScreen->getObjectByHashName(GetHashValue32("ongroup"));
+    if (group) {
+        bool online = D_004A1A70 == 1;
+        if (online) {
+            group->setVisible(true);
+            cUIThing* object = mpScreen->getObjectByHashName(GetHashValue32("x_continue2"));
+            if (object) {
+                object->setVisible(false);
+            }
+            object = mpScreen->getObjectByHashName(GetHashValue32("nml_player2"));
+            if (object) {
+                object->setVisible(false);
+            }
+        } else {
+            group->setVisible(false);
+        }
+    }
+    bool online = D_004A1A70 == 1;
+    if (online) {
+        cUIThing* object = mpScreen->getObjectByHashName(GetHashValue32("fegroup"));
+        if (object) {
+            object->setVisible(false);
+        }
+        object = mpScreen->getObjectByHashName(GetHashValue32("x nml_player2"));
+        if (object) {
+            object->setVisible(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", onGainTransition__22cFEStateBraggingRightsb);
 #ifdef SKIP_ASM
@@ -206,7 +812,48 @@ void cFEStateBraggingRights::onRender2D()
 }
 #endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00193338);
+INCLUDE_ASM("fe/festateruleselect", onUpdate__22cFEStateBraggingRights);
+#ifdef SKIP_ASM
+void cFEStateBraggingRights::onUpdate()
+{
+    bool online = D_004A1A70 == 1;
+    int numPlayers = online ? 1 : 2;
+    cUIInput* input = getEngine()->mpInput;
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    for (int i = 0; i < numPlayers; i++) {
+        int player;
+        int ctrl;
+        bool isOnline = D_004A1A70 == 1;
+        if (isOnline) {
+            ctrl = static_cast<signed char>(players->getPlayerCtrlID(0));
+            player = 0;
+        } else {
+            ctrl = static_cast<signed char>(players->getPlayerCtrlID(i));
+            player = i;
+        }
+        input->setPadNum(ctrl);
+        if (input->keyPressed() && !mMenuCtrl[player].isConfirmed()) {
+            mMenuCtrl[player].getMenuP()->onInput(input);
+        } else if (input->isPrevious() && mMenuCtrl[player].isConfirmed()) {
+            char label[5] = "11";
+            mMenuCtrl[player].setConfirmed(false);
+            mMenuCtrl[player].func_00192970(mpScreen);
+            if (player != 0) {
+                label[0] = '2';
+            }
+            mMenuCtrl[player].getMenuP()->setSelectedByIndex(0);
+            int frame = mpScreen->getFrameByLabel(GetHashValue32(label));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+            }
+            bool wasOnline = D_004A1A70 == 1;
+            if (wasOnline) {
+                func_00265700(D_004A33CC);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", onGainFocus__22cFEStateBraggingRightsP8cUIState);
 #ifdef SKIP_ASM
@@ -217,14 +864,13 @@ void cFEStateBraggingRights::onGainFocus(cUIState* state)
         cFEStateNet::onGainFocus(state);
     } else {
         cUIState::onGainFocus(state);
-        if (mMenuCtrl[0].mbConfirmed && !mMenuCtrl[1].mbConfirmed) {
-            unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("wait 1"));
+        if (mMenuCtrl[0].isConfirmed() && !mMenuCtrl[1].isConfirmed()) {
+            int frame = mpScreen->getFrameByLabel(GetHashValue32("wait 1"));
             if (frame != 0xFFFF) {
                 mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
             }
-        }
-        if (!mMenuCtrl[0].mbConfirmed && mMenuCtrl[1].mbConfirmed) {
-            unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("wait 2"));
+        } else if (!mMenuCtrl[0].isConfirmed() && mMenuCtrl[1].isConfirmed()) {
+            int frame = mpScreen->getFrameByLabel(GetHashValue32("wait 2"));
             if (frame != 0xFFFF) {
                 mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
             }
@@ -308,9 +954,104 @@ INCLUDE_RODATA("fe/festateruleselect", D_0045FD88);
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FD98);
 
-INCLUDE_ASM("fe/festateruleselect", func_001938F8);
+INCLUDE_ASM("fe/festateruleselect", onWidgetEvent__22cFEStateBraggingRightsP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateBraggingRights::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    int player;
+    switch (event) {
+    case 5: {
+        cUIListBox* listBox = static_cast<cUIListBox*>(widget);
+        int i = 0;
+        do {
+            if (mMenuCtrl[i].findListBoxP(listBox) != -1) {
+                bool online = D_004A1A70 == 1;
+                if (online && i == 0) {
+                    func_00265688(D_004A33CC);
+                }
+                mMenuCtrl[i].setConfirmed(true);
+                func_00194080();
+                break;
+            }
+            i++;
+        } while (i < 2);
+        bool online = D_004A1A70 == 1;
+        if (!online && mMenuCtrl[0].mbConfirmed && mMenuCtrl[1].mbConfirmed) {
+            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
+            if (next) {
+                getEngine()->getStateStack()->push(next);
+            }
+        }
+        break;
+    }
+    case 6: {
+        bool online = D_004A1A70 == 1;
+        if (online) {
+            cScreenPopup* popup = createPopup();
+            popup->info.setPopupType(2);
+            popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNCancelChallenge"));
+            popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
+            popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
+            popup->info.miMiscData = 0x838;
+            popup->info.setDefaultOption(1);
+            func_001A9BC0(popup);
+        } else {
+            cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+            if (previous) {
+                getEngine()->getStateStack()->push(previous);
+            }
+            MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
+        }
+        break;
+    }
+    case 1:
+    case 2:
+        player = widget->getMiscData();
+        mMenuCtrl[player].func_001927B0();
+        break;
+    case 7: {
+        bool online = D_004A1A70 == 1;
+        if (online) {
+            cFEStateNet::onWidgetEvent(widget, event);
+        }
+        break;
+    }
+    case 9: {
+        cUIListBox* listBox = static_cast<cUIListBox*>(widget);
+        bool online = D_004A1A70 == 1;
+        if (online) {
+            int handle = D_004A33CC;
+            int row = mMenuCtrl[0].findListBoxP(listBox);
+            func_00265568(handle, row, reinterpret_cast<int>(listBox->getCurrentEntryData()));
+        } else {
+            player = widget->getMiscData();
+            int row = mMenuCtrl[player].findListBoxP(listBox);
+            int option = mpGameEventMapping[row];
+            if (option != -1) {
+                func_00193DE0(player, option, reinterpret_cast<int>(listBox->getCurrentEntryData()));
+            }
+        }
+        break;
+    }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00193C00);
+INCLUDE_ASM("fe/festateruleselect", func_001DE868__22cFEStateBraggingRightsP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateBraggingRights::func_001DE868(cUIState* popup)
+{
+    cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
+    help->func_001DA528(4);
+    help->muiScreenName = GetHashValue32("kT_HELP65BraggingRights");
+    help->func_001DA530(0, GetHashValue32("kT_HELP65BraggingRightsMessage"));
+    help->func_001DA530(1, GetHashValue32("kT_HELP65BraggingRightsMessage2"));
+    help->func_001DA510(0, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->func_001DA510(1, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->func_001DA510(2, GetHashValue32("kT_HELP65Confirm"), 0);
+    help->func_001DA510(3, GetHashValue32("kT_HELP65Cancel"), 1);
+}
+#endif
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FDE8);
 
@@ -441,15 +1182,13 @@ INCLUDE_ASM("fe/festateruleselect", func_00194080__22cFEStateBraggingRights);
 #ifdef SKIP_ASM
 void cFEStateBraggingRights::func_00194080()
 {
-    if (mMenuCtrl[0].mbConfirmed && !mMenuCtrl[1].mbConfirmed) {
-        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("wait 1"));
+    if (mMenuCtrl[0].isConfirmed() && !mMenuCtrl[1].isConfirmed()) {
+        int frame = mpScreen->getFrameByLabel(GetHashValue32("wait 1"));
         if (frame != 0xFFFF) {
             mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
         }
-        return;
-    }
-    if (!mMenuCtrl[0].mbConfirmed && mMenuCtrl[1].mbConfirmed) {
-        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("wait 2"));
+    } else if (!mMenuCtrl[0].isConfirmed() && mMenuCtrl[1].isConfirmed()) {
+        int frame = mpScreen->getFrameByLabel(GetHashValue32("wait 2"));
         if (frame != 0xFFFF) {
             mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
         }
@@ -488,7 +1227,83 @@ INCLUDE_RODATA("fe/festateruleselect", D_0045FF10);
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FF28);
 
-INCLUDE_ASM("fe/festateruleselect", func_001941B0);
+INCLUDE_ASM("fe/festateruleselect", func_001A8E40__22cFEStateBraggingRightsiPv);
+#ifdef SKIP_ASM
+int cFEStateBraggingRights::func_001A8E40(int event, void* data)
+{
+    tUnknownBraggingEvent* message = static_cast<tUnknownBraggingEvent*>(data);
+    switch (event) {
+    case 0xFB:
+        mMenuCtrl[message->mPlayer].mpPlayerMenu->setSelectedByIndex(message->mRow);
+        break;
+    case 0xFC: {
+        cUIListBox* listBox = mMenuCtrl[message->mPlayer].getListBoxP(message->mRow);
+        unsigned char index;
+        if (listBox->getEntryByData(message->mData, &index)) {
+            listBox->setCurrentEntryByIndex(index);
+            int row = mMenuCtrl[message->mPlayer].findListBoxP(listBox);
+            int option = mpGameEventMapping[row];
+            if (option != -1) {
+                int player = message->mPlayer;
+                func_00193DE0(player, option, reinterpret_cast<int>(listBox->getCurrentEntryData()));
+            }
+        }
+        break;
+    }
+    case 0xFD:
+        mMenuCtrl[message->mPlayer].setConfirmed(true);
+        func_00194080();
+        break;
+    case 0xEE:
+    case 0xF1:
+    case 0xF8:
+    case 0xFA:
+    case 0x112:
+    case 0x113:
+        func_001AB288(event);
+        break;
+    case 0x10C:
+        if (D_004A3028->func_0025DA90()) {
+            func_001A8A40(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(getEngine()));
+        } else {
+            func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(getEngine()));
+        }
+        break;
+    case 0xFE:
+        mMenuCtrl[message->mPlayer].setConfirmed(false);
+        mMenuCtrl[message->mPlayer].func_00192970(mpScreen);
+        mMenuCtrl[message->mPlayer].mpPlayerMenu->setSelectedByIndex(0);
+        if (message->mPlayer == 0) {
+            int frame = mpScreen->getFrameByLabel(GetHashValue32("11"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+            }
+        } else {
+            int frame = mpScreen->getFrameByLabel(GetHashValue32("21"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+            }
+        }
+        break;
+    default:
+        return cFEStateNet::func_001A8E40(event, data);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", func_00194440__22cFEStateBraggingRightsP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateBraggingRights::func_00194440(cUIState* state, unsigned int event)
+{
+    if (event == 0xF) {
+        if (D_004A33CC != 0) {
+            func_00265768(D_004A33CC, 0xF9);
+        }
+        func_001A94D8();
+    } else {
+        cFEStateNet::onPopupEvent(state, event);
+    }
+}
+#endif
 

@@ -69,8 +69,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | ai/ai | `teleportRiderToEndInPosition__3cAIi` | 95.71% | equivalent | Instruction order only: retail loads 1.0f and the startPos address before the direction subtraction. Tried: moving the PenaltyTick store, break against return, the loop condition form |
 | main/sectionman | `activate__11cSectionMan13eBELocationID15eSectionManMode` | 98.23% | equivalent | Only the `sky != 49` test after setSky differs: retail does `xori v0,s6,0x31; beqz`, ours `li v0,0x31; beq` (one instruction shorter). Everything else matches with `int sky = 49; if (...)`, which may help load too. Tried: bool and int locals, inline predicates, `sky ^ 49`, `== false` forms and ternary sky declarations; separate locals get hoisted above the loop |
 | main/sectionman | `load__11cSectionMan13eBELocationID15eSectionManMode` | 92.90% | equivalent | Retail keeps the sky default (0x31) and the loop constants in s5-s7 and builds the -1 compare differently; ours shifts the saved registers by one. Tried (3): mode in place or a new variable, the sky default as if or ternary |
-| fe/festateruleselect | `onGainFocus__22cFEStateBraggingRightsP8cUIState` | 93.78% | equivalent | Branch layout of the two "waiting" tests only (after the first playFrame retail jumps past the second test) |
-| fe/festateruleselect | `func_00194080__22cFEStateBraggingRights` | 88.70% | equivalent | The same two tests; ours threads or re-tests one branch differently from retail |
 | fe/festatenetaccount | `func_001AC408__21cFEUseExistingAccount` | 90.00% | equivalent | Same two checks; retail builds the result with `li v1,1` and `movz v1,zero,v0`, ours with `sltu` |
 | fe/festatenetaccount | `func_001ABCD0__11cFEStateNetPCcP8cUIStateUii` | 95.60% | equivalent | Only the order of four instructions around the cBXString temporary: retail stores D_004A4E8C before the constructor call and sets its this in the delay slot; ours the reverse. Tried the store before and after taking the lobby pointer, inline setters and a const reference temporary |
 | fe/festatenetconfig | `func_001B1A08__29cFEStateOnlineCharacterSelectbT1` | 92.50% | equivalent | Same code; the registers differ where the 5-bit draw layer is put back into mAttr |
@@ -334,6 +332,7 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | fe/feboltfilemanager | `func_0019DF20__23tUnknownBoltFileManageri` | 99.29% | equivalent | Only the register and scheduling of the entry slot address (a0 in retail, a1 in ours), plus retail's %lo(D_B4008) splat symbol for the constant 0x4008. Tried: a slots pointer outside or inside the loop, index-first addition |
 | fe/feboltfilemanager | `func_0019E070__23tUnknownBoltFileManageri` | 99.29% | equivalent | As func_0019DF20 (type 0xB) |
 | be/bedbprofile | `func_00151C90__13cBEProfileLibib` | 96.25% | equivalent | Only the last condition's branches (and a return-0 block that follows from them) differ: after the equip/wasEquipped tests retail keeps `bnez equip` to the return 1, ours knows equip is set there and branches unconditionally. Tried both clause orders, nested ifs, early returns, xor and ternary forms, a bool return type and local result flags |
+| fe/festateruleselect | `func_00193DE0__22cFEStateBraggingRightsiii` | 95.23% | equivalent | Assembler layout artifact: the source is unchanged and matched on main; ee-as adds a nop before each of the four backward branches once the unit's earlier functions are decompiled (cc1's output has none). An 8-byte dummy function anywhere before it makes it MATCH again |
 | be/bedbbolt | `func_0014D368__14cUnknownBoltDBP16tUnknownCharBolt` | 84.36% | equivalent | The pointer-difference prologue's register order and the loop's single exit. Tried: early returns, a single index result, an index loop and a pointer loop |
 | animation/rideranimbase | `changeOrientationOffset__14cRiderAnimBaseRC5tPose` | 97.45% | equivalent | Retail increments the sequence index in the second getSequence call's delay slot; ours increments it after the pose math. getSequence(j++) in either call gives other scheduling (up to 96.1%). Tried: for/while loops, pointer and reference locals, static inline helpers, ++j in the loop condition |
 | world/ps2chunkresolve | `func_003AC508__16cPspChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag` | 99.15% | equivalent | In the branch for a chain that ends after one pair, the block address is built in the other register (retail a0, ours v1), which also swaps the registers of the packed tag stores. Tried: int, unsigned and pointer locals, either operand order, a two-step add, reusing the address pointer |
@@ -790,9 +789,6 @@ for ZAxis made snap worse. In update, a `nearDistance` local gives retail's earl
 cLookBackChaseAlgorithm::update differs only in instruction order: the prologue save of $f20, the a0/a1 set-up for
 updateLateralShift, the load of the 294.94 extension and the last two restores. Tried: the extension as a local,
 a separate dot-ratio local, a 0.0f local, and keeping the projection in one variable (a bigger frame).
-## fe/festateruleselect: the bragging rights "waiting" frames (`onGainFocus__22cFEStateBraggingRightsP8cUIState` 93.78%, `func_00194080__22cFEStateBraggingRights` 88.70%)
-
-Same calls; only the branches around the two tests (player 1 confirmed and player 2 not, then the reverse) differ. Tried: else-if, two separate ifs (best), an early return, nested ifs and an inline helper that plays a frame by label.
 ## fe/fepopup: `getCurrentlySelected__12cScreenPopup` (94.17%), `getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector` (90.46%)
 
 - getCurrentlySelected: only the register of the selected index differs. Retail loads it into a1, the menu pointer
@@ -1040,3 +1036,10 @@ code that builds the end points, ours after it. Tried: the end points as named l
 Retail's frame is 0x10 bigger and keeps a second pointer to the cWorldRider for the early-return destructor call
 (s2 and s3). Tried: local order, the push inline, named or scoped, a named negated normal or up axis.
 
+## fe/festateruleselect: `func_00193DE0__22cFEStateBraggingRightsiii` (95.23%, assembler layout)
+
+The function's source did not change and it matched before the rest of the unit was decompiled. cc1plus emits no nops
+(checked with -S); ee-as inserts four, one before each `b` back to the shared store tail. The result depends only on
+what precedes the function in the compiled object: removing any earlier SKIP_ASM body, or adding a small dummy function
+before it, gives MATCH. The linked build uses the INCLUDE_ASM, so the binary is not affected. Retry whenever the
+unit's earlier code changes.

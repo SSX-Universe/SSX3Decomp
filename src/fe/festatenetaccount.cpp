@@ -1608,9 +1608,9 @@ void cFEStateNet::func_001A9438(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A94D8__Fv);
+INCLUDE_ASM("fe/festatenetaccount", func_001A94D8__11cFEStateNet);
 #ifdef SKIP_ASM
-void func_001A94D8() {}
+void cFEStateNet::func_001A94D8() {}
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A94E0__11cFEStateNetP8cUIStateUi);
