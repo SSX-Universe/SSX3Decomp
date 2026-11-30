@@ -5,6 +5,10 @@
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
 #include "be/beintplayer.h"
+#include "be/bedbprofile.h"
+#include "be/beintnetwork.h"
+#include "be/beintoption.h"
+#include <stdio.h>
 #include <string.h>
 
 INCLUDE_ASM("be/beintplayer", __21cBENewPlayerInterface);
@@ -116,9 +120,27 @@ void cBENewPlayerInterface::setFirstTimeOnTrack(bool firstTime, int rider, eBELo
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00145E68);
+INCLUDE_ASM("be/beintplayer", hasVisitedPeakWC__C21cBENewPlayerInterfacei9eBEPeakID);
+#ifdef SKIP_ASM
+bool cBENewPlayerInterface::hasVisitedPeakWC(int rider, eBEPeakID peak) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int player = getPlayerID(rider);
+    return cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].func_001523E8(peak);
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00145EF0);
+INCLUDE_ASM("be/beintplayer", hasPlayedEvent__C21cBENewPlayerInterfacei13eBELocationID12eBEGameEvent);
+#ifdef SKIP_ASM
+bool cBENewPlayerInterface::hasPlayedEvent(int rider, eBELocationID location, eBEGameEvent gameEvent) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int player = getPlayerID(rider);
+    cBECharProfileDB* record =
+        reinterpret_cast<cBECharProfileDB*>(&cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID]);
+    return record->getScoreStats(location, gameEvent)->hasPlayed != 0;
+}
+#endif
 
 // Peak 1 is never locked.
 INCLUDE_ASM("be/beintplayer", isPeakLocked__C21cBENewPlayerInterfacei13eBECharacters9eBEPeakID);
@@ -144,7 +166,20 @@ bool cBENewPlayerInterface::isPeakLocked(int rider, eBEPeakID peak) const
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00146070);
+INCLUDE_ASM("be/beintplayer", setPeakLocked__21cBENewPlayerInterfacei9eBEPeakIDb);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setPeakLocked(int rider, eBEPeakID peak, bool locked)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int player = getPlayerID(rider);
+    char character = tempPlayers[player].cCharacterID;
+    if (peak == kPEAK_2) {
+        cBELibrary::profileLib[profile][character].bPeak2Locked = locked;
+    } else {
+        cBELibrary::profileLib[profile][character].bPeak3Locked = locked;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", isRivalChallengePlayed__C21cBENewPlayerInterfacei9eBEPeakIDb);
 #ifdef SKIP_ASM
@@ -229,9 +264,71 @@ bool cBENewPlayerInterface::isRivalEventLocked(int rider, eBECharacters characte
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_001466A0__21cBENewPlayerInterfacei);
+INCLUDE_ASM("be/beintplayer", isRivalEventLocked__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+// Whether the rival event on the current race's peak is locked for the rider's character.
+bool cBENewPlayerInterface::isRivalEventLocked(int rider)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int player = getPlayerID(rider);
+    char character = tempPlayers[player].cCharacterID;
+    eBEPeakID peak = cBELibrary::locationDB[cBELibrary::raceDB.iLocationIdx].segmentID;
+    if (cBELibrary::raceDB.cGameMode == kGAMEMODE_FREERIDE) {
+        switch (peak) {
+        case kPEAK_1:
+            return cBELibrary::profileLib[profile][character].bPeak1TimeRCLocked;
+        case kPEAK_2:
+            return cBELibrary::profileLib[profile][character].bPeak2TimeRCLocked;
+        case kPEAK_3:
+            return cBELibrary::profileLib[profile][character].bPeak3TimeRCLocked;
+        }
+    } else {
+        switch (peak) {
+        case kPEAK_1:
+            return cBELibrary::profileLib[profile][character].bPeak1FreeRCLocked;
+        case kPEAK_2:
+            return cBELibrary::profileLib[profile][character].bPeak2FreeRCLocked;
+        case kPEAK_3:
+            return cBELibrary::profileLib[profile][character].bPeak3FreeRCLocked;
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_001468B0);
+INCLUDE_ASM("be/beintplayer", setRivalEventLocked__21cBENewPlayerInterfacei13eBECharacters9eBEPeakIDbT4);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setRivalEventLocked(int rider, eBECharacters character, eBEPeakID peak, bool isTime,
+                                                bool locked)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    if (isTime) {
+        switch (peak) {
+        case kPEAK_1:
+            cBELibrary::profileLib[profile][character].bPeak1TimeRCLocked = locked;
+            break;
+        case kPEAK_2:
+            cBELibrary::profileLib[profile][character].bPeak2TimeRCLocked = locked;
+            break;
+        case kPEAK_3:
+            cBELibrary::profileLib[profile][character].bPeak3TimeRCLocked = locked;
+            break;
+        }
+    } else {
+        switch (peak) {
+        case kPEAK_1:
+            cBELibrary::profileLib[profile][character].bPeak1FreeRCLocked = locked;
+            break;
+        case kPEAK_2:
+            cBELibrary::profileLib[profile][character].bPeak2FreeRCLocked = locked;
+            break;
+        case kPEAK_3:
+            cBELibrary::profileLib[profile][character].bPeak3FreeRCLocked = locked;
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00146A70__21cBENewPlayerInterfaceiii);
 
@@ -288,7 +385,39 @@ void cBENewPlayerInterface::func_00146F40(int rider, const char* name)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00146F88);
+INCLUDE_ASM("be/beintplayer", func_00146F88__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+// The rider's name: in a network game the first two riders use the names from the network settings (swapped
+// for the host and the guest). An empty name gets the language's default.
+const char* cBENewPlayerInterface::func_00146F88(int rider)
+{
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+    if (network->getIsNetworkGame() && rider < 2) {
+        if (network->getIsHost()) {
+            return rider == 0 ? cBENetworkInterface::networkOpt.Unknown488 : cBENetworkInterface::networkOpt.Unknown498;
+        }
+        return rider == 0 ? cBENetworkInterface::networkOpt.Unknown498 : cBENetworkInterface::networkOpt.Unknown488;
+    }
+    if (tempPlayers[getPlayerID(rider)].strUserName[0] == 0) {
+        cBE::getBE()->getInterface(kInt_Option);
+        switch (static_cast<int>(cBEOptionInterface::mOption.iLanguage)) {
+        case 0:
+            sprintf(tempPlayers[getPlayerID(rider)].strUserName, "PLAYER %d", rider + 1);
+            break;
+        case 1:
+            sprintf(tempPlayers[getPlayerID(rider)].strUserName, "JOUEUR %d", rider + 1);
+            break;
+        case 2:
+            sprintf(tempPlayers[getPlayerID(rider)].strUserName, "SPIELER %d", rider + 1);
+            break;
+        case 3:
+            sprintf(tempPlayers[getPlayerID(rider)].strUserName, "JUGADOR %d", rider + 1);
+            break;
+        }
+    }
+    return tempPlayers[getPlayerID(rider)].strUserName;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", setPlayerName__21cBENewPlayerInterfaceiPCc);
 #ifdef SKIP_ASM

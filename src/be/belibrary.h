@@ -352,6 +352,8 @@ public:
     void func_00151600(int character, int unknown);
     bool hasVisitedLocation(eBELocationID location) { return (mVisitLocFlags & (1 << location)) != 0; }
     void setLocationVisited(eBELocationID location, bool visited);
+    // Whether a location on the peak has been visited (0x1523E8; see docs/unnamed_symbols.md).
+    bool func_001523E8(eBEPeakID peak);
 
     /* 0x000 */ int bFirstTimeWorldCircuit; // PSP 0x19 (cBECharProfileDB), a bool there
     /* 0x004 */ tBEProfileCollectBits mCollectibles[23][1]; // by location; there is one kind
