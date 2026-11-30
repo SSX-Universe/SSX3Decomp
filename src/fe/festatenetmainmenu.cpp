@@ -312,6 +312,19 @@ void cFEStateNetQuickPlayPopup::func_001C13E0(bool visible)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__25cFEStateNetQuickPlayPopupP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateNetQuickPlayPopup::func_001DE868(cUIState* popup)
+{
+    cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
+    help->func_001DA528(4);
+    help->muiScreenName = GetHashValue32("kT_HELP233QuickMatchup");
+    help->func_001DA530(0, GetHashValue32("kT_HELP233QuickMatchupMessage"));
+    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->func_001DA510(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->func_001DA510(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->func_001DA510(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__25cFEStateNetQuickPlayPopupP8cUIThingUi);
 
@@ -428,6 +441,19 @@ void cFEStateNetSSXWorld::onUpdate()
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__19cFEStateNetSSXWorldP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateNetSSXWorld::func_001DE868(cUIState* popup)
+{
+    cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
+    help->func_001DA528(4);
+    help->muiScreenName = GetHashValue32("kT_HELP234SSXWorld");
+    help->func_001DA530(0, GetHashValue32("kT_HELP234SSXWorldMessage"));
+    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->func_001DA510(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    help->func_001DA510(2, GetHashValue32("kT_BTNEAMessenger"), 2);
+    help->func_001DA510(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__19cFEStateNetSSXWorldP8cUIThing);
 #ifdef SKIP_ASM
@@ -494,6 +520,19 @@ void cFEStateNetQuickMessages::onUpdate()
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__24cFEStateNetQuickMessagesP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateNetQuickMessages::func_001DE868(cUIState* popup)
+{
+    cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
+    help->func_001DA528(4);
+    help->muiScreenName = GetHashValue32("kT_HELP206QuickMessages");
+    help->func_001DA530(0, GetHashValue32("kT_HELP206QuickMessagesMessage"));
+    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->func_001DA510(1, GetHashValue32("kT_HELP206EnterMessage"), 0);
+    help->func_001DA510(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->func_001DA510(3, GetHashValue32("kT_206ResetMessages"), 7);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__24cFEStateNetQuickMessagesP8cUIThing);
 
@@ -642,6 +681,20 @@ bool cFEStateStats::onGainTransition(bool firstTime)
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C3310__13cFEStateStats);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__13cFEStateStatsP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateStats::func_001DE868(cUIState* popup)
+{
+    cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
+    help->func_001DA528(5);
+    help->muiScreenName = GetHashValue32("kT_HELP249HighScore");
+    help->func_001DA530(0, GetHashValue32("kT_HELP249HighScoreMessages"));
+    help->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    help->func_001DA510(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
+    help->func_001DA510(2, GetHashValue32("kT_BTNEAMessenger"), 2);
+    help->func_001DA510(3, GetHashValue32("kT_HELP249ScrollScore"), 8);
+    help->func_001DA510(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
+}
+#endif
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_00465C48);
 
@@ -824,6 +877,18 @@ int cFEStateNetNews::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned in
 INCLUDE_ASM("fe/festatenetmainmenu", func_001A8E40__15cFEStateNetNewsiPv);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__15cFEStateNetNewsP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateNetNews::func_001DE868(cUIState* popup)
+{
+    cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
+    help->func_001DA528(3);
+    help->muiScreenName = GetHashValue32("kT_HELP252ServerNews");
+    help->func_001DA530(0, GetHashValue32("kT_HELP252ServerNewsMessage"));
+    help->func_001DA510(0, GetHashValue32("kT_HELP252ScrollNews"), 3);
+    help->func_001DA510(1, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->func_001DA510(2, GetHashValue32("kT_BTNEAMessenger"), 2);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", __10cPopupInfo);
 

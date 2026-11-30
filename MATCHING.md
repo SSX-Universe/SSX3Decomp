@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,575 | 50.14% |
+| Matching | 7,580 | 50.18% |
 | Partial | 172 | 1.14% |
-| Not started | 7,360 | 48.72% |
+| Not started | 7,355 | 48.69% |
 | **Total** | **15,107** | |
 
-Code matched: 1,108,088 of 3,330,556 bytes (33.27%).
+Code matched: 1,109,168 of 3,330,556 bytes (33.30%).
 
 ## Per-file summary
 
@@ -57,11 +57,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintplayer` | 54 | 0 | 9 | 63 |
 | `fe/ovstatemap` | 51 | 3 | 5 | 59 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
+| `fe/festatenetmainmenu` | 50 | 1 | 37 | 88 |
 | `sound/streamsys` | 51 | 0 | 6 | 57 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `be/beintstat` | 47 | 0 | 1 | 48 |
-| `fe/festatenetmainmenu` | 45 | 1 | 42 | 88 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
@@ -26138,7 +26138,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-45 matching, 1 partial, 42 not started (88 total)
+50 matching, 1 partial, 37 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26161,6 +26161,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetQuickMessages::cFEStateNetQuickMessages(cUIEngine *)` | Matching | 99.38% | 64 |
 | `cFEStateNetNews::cFEStateNetNews(cUIEngine *)` | Matching | 99.38% | 64 |
 | `cFEStateOnlineAgreement::func_001DE868(cUIState *)` | Matching | 98.95% | 152 |
+| `cFEStateNetNews::func_001DE868(cUIState *)` | Matching | 98.91% | 184 |
+| `cFEStateNetQuickPlayPopup::func_001DE868(cUIState *)` | Matching | 98.89% | 216 |
+| `cFEStateNetSSXWorld::func_001DE868(cUIState *)` | Matching | 98.89% | 216 |
+| `cFEStateNetQuickMessages::func_001DE868(cUIState *)` | Matching | 98.89% | 216 |
+| `cFEStateStats::func_001DE868(cUIState *)` | Matching | 98.87% | 248 |
 | `cFEStateOnlineMainMenu::func_001C0240(cUIState *, unsigned int)` | Matching | 97.52% | 184 |
 | `cFEStateNetQuickPlayPopup::func_001C13E0(bool)` | Matching | 97.14% | 168 |
 | `cFEStateNetQuickPlayPopup::cFEStateNetQuickPlayPopup(cUIEngine *, cUIState *)` | Matching | 96.56% | 128 |
