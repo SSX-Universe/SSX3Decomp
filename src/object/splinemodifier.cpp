@@ -94,6 +94,37 @@ void cSplineModifier::update()
 #endif
 
 INCLUDE_ASM("object/splinemodifier", updateRootTransform__15cSplineModifier);
+#ifdef SKIP_ASM
+// Places the instance at its distance along the spline. Orient type 2 or 3 turns it to face along the spline
+// (yaw) and 1 or 3 tilts it to the spline's slope (pitch); HeadTweak then turns it about the up axis.
+void cSplineModifier::updateRootTransform()
+{
+    float roll = 0.0f;
+    float pitch = 0.0f;
+    float yaw = 0.0f;
+    Spline.getPos(State.OffsetDistance, Pos, Dir, DDir);
+    X2 = Dir.x * Dir.x;
+    Y2 = Dir.y * Dir.y;
+    t4Vector dir = !Dir;
+    if (State.OrientType == 2 || State.OrientType == 3) {
+        yaw = pitch - EA::Math::fATan2(dir.y, dir.x);
+    }
+    if (State.OrientType == 1 || State.OrientType == 3) {
+        pitch += EA::Math::fATan2(Dir.z, EA::Math::fSqrt(X2 + Y2));
+    }
+    t3Vector rot(roll, pitch, yaw);
+    t3Vector pos;
+    pos = Pos;
+    Transform.makeAnimMat(pos, rot);
+    cSplineModifierState& state = State;
+    if (state.HeadTweak != 0.0f) {
+        t4Matrix tweak;
+        tweak.setRotation(t4Vector::ZAxis, state.HeadTweak);
+        Transform = tweak * Transform;
+    }
+    State.RootTransformDirty = false;
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__15cSplineModifierR14tIntersectInfo);
 #ifdef SKIP_ASM
@@ -431,6 +462,53 @@ void cMultiSplineModifier::postUpdate()
 #endif
 
 INCLUDE_ASM("object/splinemodifier", updateNodes__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+// Spaces the models evenly along the spline from OffsetDistance and places each one's instance there, oriented
+// like cSplineModifier::updateRootTransform.
+void cMultiSplineModifier::updateNodes()
+{
+    float distance[256];
+    float spacing = Spline.getLength() / NumModels;
+    distance[0] = OffsetDistance;
+    for (int i = 1; i < NumModels; i++) {
+        distance[i] = distance[i - 1] + spacing;
+    }
+    for (int i = 0; i < NumModels; i++) {
+        if (distance[i] < 0.0f) {
+            distance[i] += Spline.getLength();
+        } else if (distance[i] >= Spline.getLength()) {
+            distance[i] -= Spline.getLength();
+        }
+    }
+    cMultiSplineModifierState& state = *this;
+    t4Matrix tweak;
+    if (HeadTweak != 0.0f) {
+        tweak.setRotation(t4Vector::ZAxis, state.HeadTweak);
+    }
+    tMultiNode* node = Nodes;
+    for (int i = 0; i < NumModels; i++, node++) {
+        float roll = 0.0f;
+        float pitch = 0.0f;
+        float yaw = 0.0f;
+        Spline.getPos(distance[i], node->Pos, node->Dir, node->DDir);
+        node->X2 = node->Dir.x * node->Dir.x;
+        node->Y2 = node->Dir.y * node->Dir.y;
+        if (OrientType == 2 || OrientType == 3) {
+            yaw = pitch - EA::Math::fATan2(node->Dir.y, node->Dir.x);
+        }
+        if (OrientType == 1 || OrientType == 3) {
+            pitch += EA::Math::fATan2(node->Dir.z, EA::Math::fSqrt(node->X2 + node->Y2));
+        }
+        t3Vector rot(roll, pitch, yaw);
+        t4Matrix& mat = NodeInst[i]->m_fmTransform;
+        mat.makeAnimMat(reinterpret_cast<const t3Vector&>(node->Pos), rot);
+        if (HeadTweak != 0.0f) {
+            mat = tweak * mat;
+        }
+    }
+    RootTransformDirty = false;
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__20cMultiSplineModifierR14tIntersectInfo);
 #ifdef SKIP_ASM

@@ -6521,6 +6521,7 @@ func_00344E18__22tUnknownCrowd3DSection = 0x00344E18; //type:func
 func_00344FC0__22tUnknownCrowd3DSectionP15cReplayFramePtr = 0x00344FC0; //type:func
 func_00344FF8__22tUnknownCrowd3DSectionP15cReplayFramePtr = 0x00344FF8; //type:func
 init__7cSplineG11tResourceID = 0x003451C0; //type:func
+getPos__7cSplinefR8t4VectorN22 = 0x00345248; //type:func
 draw__7cSplineRC5tARGB = 0x00345430; //type:func
 calcLength__7cSpline = 0x003454E8; //type:func
 writeToReplayFrame__7cSplineP14cBxReplayFrame = 0x00345538; //type:func

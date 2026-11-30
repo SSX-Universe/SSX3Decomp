@@ -17,6 +17,7 @@ float fATan(float x);
 float fASin(float x);
 float fSin(float x);
 float fCos(float x);
+void fSinCos(float angle, float& sine, float& cosine);
 
 inline float fExp(float x) { return expf(x); }
 inline float fLog(float x) { return logf(x); }
@@ -171,6 +172,62 @@ inline float bracket(float lo, float x, float hi)
         return x <? hi;
     }
     return lo;
+}
+
+// t4Matrix helpers that need fSinCos (t4mat in the PSP build).
+inline void t4Matrix::makeAnimMat(const t3Vector& pos, const t3Vector& rot)
+{
+    float sx, cx, sy, cy, sz, cz;
+    EA::Math::fSinCos(rot.x, sx, cx);
+    EA::Math::fSinCos(rot.y, sy, cy);
+    EA::Math::fSinCos(rot.z, sz, cz);
+    float sxsy = sx * sy;
+    float cxsz = cx * sz;
+    Unknown00[0][0] = cy * cz;
+    Unknown00[0][1] = -cy * sz;
+    Unknown00[0][2] = sy;
+    Unknown00[0][3] = 0.0f;
+    Unknown00[1][0] = sxsy * cz + cxsz;
+    Unknown00[1][1] = cx * cz - sxsy * sz;
+    Unknown00[1][2] = -sx * cy;
+    Unknown00[1][3] = 0.0f;
+    Unknown00[2][0] = sx * sz - cx * sy * cz;
+    Unknown00[2][1] = cxsz * sy + sx * cz;
+    Unknown00[2][2] = cx * cy;
+    Unknown00[2][3] = 0.0f;
+    Unknown00[3][0] = pos.x;
+    Unknown00[3][1] = pos.y;
+    Unknown00[3][2] = pos.z;
+    Unknown00[3][3] = 1.0f;
+}
+
+inline void t4Matrix::setRotation(const t4Vector& axis, float angle)
+{
+    float s, c;
+    EA::Math::fSinCos(angle, s, c);
+    float t = 1.0f - c;
+    float tx = t * axis.x;
+    float ty = t * axis.y;
+    float tz = t * axis.z;
+    float sx = s * axis.x;
+    float sy = s * axis.y;
+    float sz = s * axis.z;
+    Unknown00[0][0] = tx * axis.x + c;
+    Unknown00[1][0] = tx * axis.y + sz;
+    Unknown00[2][0] = tx * axis.z - sy;
+    Unknown00[3][0] = 0.0f;
+    Unknown00[0][1] = ty * axis.x - sz;
+    Unknown00[1][1] = ty * axis.y + c;
+    Unknown00[2][1] = ty * axis.z + sx;
+    Unknown00[3][1] = 0.0f;
+    Unknown00[0][2] = tz * axis.x + sy;
+    Unknown00[1][2] = tz * axis.y - sx;
+    Unknown00[2][2] = tz * axis.z + c;
+    Unknown00[3][2] = 0.0f;
+    Unknown00[0][3] = 0.0f;
+    Unknown00[1][3] = 0.0f;
+    Unknown00[2][3] = 0.0f;
+    Unknown00[3][3] = 1.0f;
 }
 
 #endif /* EAMATH_H */
