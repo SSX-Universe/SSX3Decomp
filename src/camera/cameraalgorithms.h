@@ -196,6 +196,9 @@ public:
     cScriptManualAlgorithm();
     virtual ~cScriptManualAlgorithm();
     virtual tPose getPose(); // keeps the vtable out of other units
+    virtual void snap(int viewIndex);
+    virtual void snapCurrent();
+    virtual void update();
 
     /* 0x30 */ t4Vector Position;
     /* 0x40 */ float Roll;
