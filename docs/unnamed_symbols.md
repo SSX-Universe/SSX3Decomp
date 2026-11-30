@@ -392,3 +392,9 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - main/crowdman2d: the class cCrowdMan2d (named from the July 17 "!TheCrowdMan2d" assert and getCrowdMan2d__C5cGame; the PSP build has no 2D crowd) has only placeholder method names, func_002292E0 to func_00229E58 (declared with one-line descriptions in crowdman2d.h). Its structs tUnknownCrowd2DSlot, tUnknownCrowd2DArea and tUnknownCrowd2DFlash have no source names. D_00536690 is the tMaterialRecord it gives the crowd meshes.
 - `func_002DBAC0(void*)` (visualfx/crowdrender2d, was `cCrowdAnim2D_update`): advances the 2D crowd animation object. `func_002A77C8(cSSXAudio*, int)` (sound/crowdsys range): the crowd intensity of a view. cGraphicsMan slot 97 (UnknownVirtual97) gives a mesh quad's corners, texture coordinates and colours.
+
+## intersect/tree
+
+- `func_0032DA40(int num, int* keys, int* values)`: Shell sort, largest key first, carrying the values along;
+  used by `SphereTree::populateSortAxis`.
+- `D_0044AF98`: its table of gap sizes.
