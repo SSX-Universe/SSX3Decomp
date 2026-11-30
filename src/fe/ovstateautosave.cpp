@@ -3,7 +3,12 @@
 
 INCLUDE_ASM("fe/ovstateautosave", func_00222218);
 
-INCLUDE_ASM("fe/ovstateautosave", func_00222280);
+INCLUDE_ASM("fe/ovstateautosave", _$_17cOVState_AUTOSAVE);
+#ifdef SKIP_ASM
+cOVState_AUTOSAVE::~cOVState_AUTOSAVE()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateautosave", onWidgetEvent__17cOVState_AUTOSAVEP8cUIThingUi);
 #ifdef SKIP_ASM

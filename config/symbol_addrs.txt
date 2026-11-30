@@ -3101,6 +3101,7 @@ _$_22cOVState_PAUSE_OPTIONS = 0x00221BF0; //type:func
 _$_27cOVState_PAUSE_ONLINE_ERROR = 0x00221D58; //type:func
 onMenuGainFocus__27cOVState_PAUSE_ONLINE_ERRORP8cUIGroup = 0x00221D80; //type:func
 _$_16cOVState_REWARDS = 0x002221F0; //type:func
+_$_17cOVState_AUTOSAVE = 0x00222280; //type:func
 onWidgetEvent__17cOVState_AUTOSAVEP8cUIThingUi = 0x002222A8; //type:func
 hideActionButtons__17cOVState_AUTOSAVEb = 0x002222B0; //type:func
 __Q24luno7cLunoVM = 0x002224A8; //type:func
