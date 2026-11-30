@@ -86,7 +86,8 @@ struct tInstanceRecord {
     /* 0x84 */ float m_fScale; // PSP 0xC
     /* 0x88 */ tCollideRecord* m_pCollideRecord; // PSP 0x9C
     /* 0x8C */ tInstanceAudio* m_pInstanceAudio; // PSP 0xA0
-    /* 0x90 */ char Unknown90[0x4];
+    /* 0x90 */ char Unknown90[0x2];
+    /* 0x92 */ unsigned short Unknown92; // the high byte indexes cAvalanche::m_nodeList
     /* 0x94 */ int m_MaterialBlock; // PSP 0xA8, the model's material block
     /* 0x98 */ char Unknown98[0x8]; // size of the record is 0xA0
 };

@@ -1,6 +1,8 @@
 #include "common.h"
 #include <string.h>
 #include "visualfx/avalanche.h"
+#include "object/particlenode.h"
+#include "visualfx/renderstateman.h"
 #include "eamath.h"
 #include "bx/memman.h"
 #include "ai/ai.h"
@@ -18,21 +20,103 @@
 #include "be/beintnewrace.h"
 #include <stdio.h>
 
-INCLUDE_ASM("visualfx/avalanche", func_002D5598);
+INCLUDE_ASM("visualfx/avalanche", setPositionOffset__25tAvalanchePackedFrameDatafff);
+#ifdef SKIP_ASM
+void tAvalanchePackedFrameData::setPositionOffset(float x, float y, float z)
+{
+    m_x = static_cast<int>(x);
+    m_y = static_cast<int>(y);
+    m_z = static_cast<int>(z);
+}
+#endif
 
-INCLUDE_ASM("visualfx/avalanche", func_002D55C0);
+INCLUDE_ASM("visualfx/avalanche", setColour__25tAvalanchePackedFrameDatafff);
+#ifdef SKIP_ASM
+void tAvalanchePackedFrameData::setColour(float r, float g, float b)
+{
+    r *= cAvalanche::m_Brightness;
+    g *= cAvalanche::m_Brightness;
+    b *= cAvalanche::m_Brightness;
+    r = bracket(0.0f, r, 1.0f);
+    g = bracket(0.0f, g, 1.0f);
+    b = bracket(0.0f, b, 1.0f);
+    m_r = static_cast<int>(r * 255.0f);
+    m_g = static_cast<int>(g * 255.0f);
+    m_b = static_cast<int>(b * 255.0f);
+}
+#endif
 
-INCLUDE_ASM("visualfx/avalanche", func_002D5658);
+INCLUDE_ASM("visualfx/avalanche", setRotation__25tAvalanchePackedFrameDataffff);
+#ifdef SKIP_ASM
+void tAvalanchePackedFrameData::setRotation(float x, float y, float z, float w)
+{
+    m_rx = static_cast<int>(x * 127.0f);
+    m_ry = static_cast<int>(y * 127.0f);
+    m_rz = static_cast<int>(z * 127.0f);
+    m_rs = static_cast<int>(w * 255.0f);
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", _$_20tActiveAvalancheNode);
+#ifdef SKIP_ASM
+tActiveAvalancheNode::~tActiveAvalancheNode()
+{
+    m_emitter.purge(true);
+}
+#endif
 
-INCLUDE_ASM("visualfx/avalanche", func_002D5718);
+INCLUDE_ASM("visualfx/avalanche", compareAvalancheCollisions__FPCvT0);
+#ifdef SKIP_ASM
+int compareAvalancheCollisions(const void* a, const void* b)
+{
+    const tAvalancheCollision* left = static_cast<const tAvalancheCollision*>(a);
+    const tAvalancheCollision* right = static_cast<const tAvalancheCollision*>(b);
+    if (left->m_time < right->m_time) {
+        return -1;
+    }
+    if (right->m_time < left->m_time) {
+        return 1;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("visualfx/avalanche", func_002D5750);
+INCLUDE_ASM("visualfx/avalanche", compareAvalancheGroundCollisions__FPCvT0);
+#ifdef SKIP_ASM
+int compareAvalancheGroundCollisions(const void* a, const void* b)
+{
+    const tAvalancheGroundCollision* left = static_cast<const tAvalancheGroundCollision*>(a);
+    const tAvalancheGroundCollision* right = static_cast<const tAvalancheGroundCollision*>(b);
+    if (left->m_time < right->m_time) {
+        return -1;
+    }
+    if (right->m_time < left->m_time) {
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", getFrameData__20tActiveAvalancheNodef);
 
-INCLUDE_ASM("visualfx/avalanche", func_002D6290);
+INCLUDE_ASM("visualfx/avalanche", getColour__10cAvalancheP15tInstanceRecord);
+#ifdef SKIP_ASM
+t4Vector cAvalanche::getColour(tInstanceRecord* instance)
+{
+    tAvalancheNode* node = m_nodeList[instance->Unknown92 >> 8];
+    tActiveAvalancheNode* activeNode = node->m_activeNode;
+    if (activeNode) {
+        return t4Vector(activeNode->m_colour.w, activeNode->m_colour.x, activeNode->m_colour.y,
+                        activeNode->m_colour.z);
+    }
+    tAvalanchePackedFrameData* history = node->m_history;
+    if (history) {
+        return t4Vector(1.0f, history->m_r * 0.0078125f, history->m_g * 0.0078125f, history->m_b * 0.0078125f)
+            * m_PatchColourScale2;
+    }
+    return t4Vector::Origin;
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", _$_10cAvalanche);
 #ifdef SKIP_ASM
@@ -368,7 +452,23 @@ void cAvalanche::render()
 
 INCLUDE_ASM("visualfx/avalanche", cAvalanche_addAvalancheNode);
 
-INCLUDE_ASM("visualfx/avalanche", func_002D9538);
+INCLUDE_ASM("visualfx/avalanche", setAvalancheNodeEmitterData__10cAvalancheP15tInstanceRecordP13tParticleData);
+#ifdef SKIP_ASM
+void cAvalanche::setAvalancheNodeEmitterData(tInstanceRecord* instance, tParticleData* data)
+{
+    for (tAvalanche* avalanche = m_avalancheList; avalanche; avalanche = avalanche->m_next) {
+        for (tAvalancheNode* node = avalanche->m_nodeList; node; node = node->m_next) {
+            if (node->m_instance == instance) {
+                if (node->m_baseType != 2) {
+                    node->m_hasEmitter = 1;
+                    node->m_data = *data;
+                }
+                return;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", calculate__10tAvalanche);
 #ifdef SKIP_ASM
@@ -380,7 +480,18 @@ void tAvalanche::calculate()
 }
 #endif
 
-INCLUDE_ASM("visualfx/avalanche", func_002D96B0);
+INCLUDE_ASM("visualfx/avalanche", getNode__10tAvalancheP15tInstanceRecord);
+#ifdef SKIP_ASM
+tAvalancheNode* tAvalanche::getNode(tInstanceRecord* instance)
+{
+    for (tAvalancheNode* node = m_nodeList; node; node = node->m_next) {
+        if (node->m_instance == instance) {
+            return node;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", calculate__10cAvalanche);
 #ifdef SKIP_ASM
@@ -416,6 +527,82 @@ void tAvalanche::addGroundCollision(int time, tAvalancheNode* node)
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", triggerAvalanche__10cAvalanchei);
+#ifdef SKIP_ASM
+inline void tActiveAvalancheNode::init(tAvalancheNode* node, tActiveAvalanche* avalanche)
+{
+    m_node = node;
+    node->m_activeNode = this;
+    m_next = avalanche->m_activeNodeList;
+    avalanche->m_activeNodeList = this;
+    m_lastKeyFrame = 0;
+    m_lastKeyFramePosition = node->m_start;
+    m_lastKeyFrameRotation = t4Matrix::Identity;
+    Unknown2EC = 0;
+    m_position = node->m_instance->m_fmTransform.getOffset();
+    m_rotation = t4Matrix::Identity;
+    m_colour = t4Vector(1.0f, 1.0f, 1.0f, 1.0f);
+    calculateScale(0.0f);
+    if (node->m_hasEmitter) {
+        m_emitter.reset();
+        m_emitter.setupEmitter(&node->m_data, 2.0f);
+        m_emitter.m_IsAvalanche = true;
+        m_emitter.m_emitter.C0 = t4Vector(cRenderStateMan::SnowFlakeColourR(static_cast<eRenderStateQueryId>(0)),
+                                          cRenderStateMan::SnowFlakeColourG(static_cast<eRenderStateQueryId>(0)),
+                                          cRenderStateMan::SnowFlakeColourB(static_cast<eRenderStateQueryId>(0)),
+                                          0.0f);
+    }
+}
+
+// Starts playing avalanche id; returns its slot, or 0x80000000 when it is already playing or can't start.
+int cAvalanche::triggerAvalanche(int id)
+{
+    resolveDataPointers();
+    for (tAvalanche* avalanche = m_avalancheList; avalanche; avalanche = avalanche->m_next) {
+        if (avalanche->m_id != id) {
+            continue;
+        }
+        for (int i = 0; i < 16; i++) {
+            if (m_activeAvalanches[i].m_avalanche == avalanche) {
+                return 0x80000000;
+            }
+        }
+        tActiveAvalanche* active = m_activeAvalanches;
+        for (int slot = 0; slot < 16; slot++, active++) {
+            if (active->isActive()) {
+                continue;
+            }
+            active->init(avalanche);
+            tActiveAvalancheNode* current = m_activeNodes;
+            int j = 0;
+            for (tAvalancheNode* node = avalanche->m_nodeList; node; node = node->m_next) {
+                while (j < 64) {
+                    if (!current->isActive()) {
+                        current->init(node, active);
+                        break;
+                    }
+                    j++;
+                    current++;
+                }
+                if (j == 64) {
+                    active->m_avalanche = 0;
+                    for (current = active->m_activeNodeList; current; current = current->m_next) {
+                        if (current->m_node) {
+                            current->m_node->m_activeNode = 0;
+                        }
+                        current->m_node = 0;
+                    }
+                    return 0x80000000;
+                }
+            }
+            active->buildArray();
+            cAudioInterface::bxAudio()->Avalanche(true);
+            SSXApp->getGame()->getAI()->getDangerMan()->AddAvalancheElem();
+            return active - m_activeAvalanches;
+        }
+    }
+    return 0x80000000;
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", end__10cAvalanche);
 #ifdef SKIP_ASM

@@ -4,6 +4,7 @@
 #include "common.h"
 #include "object/instancenode.h"
 #include "render/particle.h"
+#include "object/particlenode.h"
 #include "_Unknown/cVisualEffect.h"
 
 struct tAvalanche;
@@ -23,7 +24,17 @@ struct tAvalanchePackedFrameData {
     /* 0x7 */ signed char m_ry;
     /* 0x8 */ signed char m_rz;
     /* 0x9 */ unsigned char m_rs;
+
+    // The offset in whole units.
+    void setPositionOffset(float x, float y, float z);
+    // Scaled by the effect brightness and clamped to 0..1.
+    void setColour(float r, float g, float b);
+    void setRotation(float x, float y, float z, float w);
 };
+
+// qsort orders for an avalanche's collision lists (PSP names).
+int compareAvalancheCollisions(const void* a, const void* b);
+int compareAvalancheGroundCollisions(const void* a, const void* b);
 
 // What a node's history gives for one moment. No PSP name.
 struct tUnknownAvalancheFrameData {
@@ -37,7 +48,8 @@ struct tAvalancheNode {
     void fixVelocity(t4Vector& velocity); // doesn't use the node
     unsigned short getBaseType() const { return m_baseType; }
 
-    /* 0x000 */ char Unknown000[0xE0]; // m_data
+    /* 0x000 */ tParticleData m_data;
+    /* 0x0D8 */ char Unknown0D8[0x8];
     /* 0x0E0 */ t4Vector m_start;
     /* 0x0F0 */ unsigned short m_baseType;
     /* 0x0F2 */ unsigned char m_hasEmitter;
@@ -56,6 +68,10 @@ struct tAvalancheNode {
 
 // The moving, emitting state of a node while it plays. Only the members used by decompiled code are declared.
 struct tActiveAvalancheNode {
+    ~tActiveAvalancheNode();
+    bool isActive() { return m_node != 0; }
+    // Starts playing node as part of avalanche (PSP name).
+    inline void init(tAvalancheNode* node, struct tActiveAvalanche* avalanche);
     void end(bool force);
 
     void calculateScale(float currTime);
@@ -63,7 +79,9 @@ struct tActiveAvalancheNode {
     // Moves the node to currTime; false when it's no longer playing.
     bool update(float currTime);
 
-    /* 0x000 */ char Unknown000[0x60];
+    /* 0x000 */ int m_lastKeyFrame;
+    /* 0x010 */ t4Vector m_lastKeyFramePosition;
+    /* 0x020 */ t4Matrix m_lastKeyFrameRotation;
     /* 0x060 */ t4Vector m_position;
     /* 0x070 */ t4Matrix m_rotation;
     /* 0x0B0 */ float m_objectScale;
@@ -90,6 +108,14 @@ struct tActiveAvalanche {
     void render();
     void end();
     bool isActive() { return m_avalanche != 0; }
+    void init(tAvalanche* avalanche)
+    {
+        m_avalanche = avalanche;
+        m_activeNodeList = 0;
+        m_currTime = 0.0f;
+        m_nextCollision = 0;
+        m_nextGroundCollision = 0;
+    }
 
     /* 0x00 */ tAvalanche* m_avalanche;
     /* 0x04 */ tActiveAvalancheNode* m_activeNodeList;
@@ -116,6 +142,8 @@ struct tAvalancheCollision {
 struct tAvalanche {
     void calculate();
     void addGroundCollision(int time, tAvalancheNode* node);
+    // The node playing on instance, or 0 (PSP declares getNode; the signature is inferred).
+    tAvalancheNode* getNode(tInstanceRecord* instance);
 
     /* 0x0 */ int m_id;
     /* 0x4 */ tAvalancheNode* m_nodeList;
@@ -142,6 +170,12 @@ public:
     static tAvalancheNode* m_nodeList[256];
     static int m_numNodes;
     static float m_MaxVelocity;
+    static float m_Brightness;
+    static float m_PatchColourScale2;
+    // Gives the node on instance a copy of data and an emitter (PSP name; signature from the PS2 body).
+    static void setAvalancheNodeEmitterData(tInstanceRecord* instance, tParticleData* data);
+    // The colour of the node on instance (PSP name; signature from the PS2 body).
+    static t4Vector getColour(tInstanceRecord* instance);
     static void calculate();
     static void getTransform(tInstanceRecord* instance, t4Matrix& matrix);
     static void reset();
