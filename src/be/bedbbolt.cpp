@@ -1,8 +1,9 @@
 #include "common.h"
 #include "be/bedbbolt.h"
 #include "realmem.h"
+#include "be/belibrary.h"
 
-INCLUDE_ASM("be/bedbbolt", func_0014BE70);
+INCLUDE_ASM("be/bedbbolt", func_0014BE70__14cUnknownBoltDB);
 
 INCLUDE_ASM("be/bedbbolt", func_0014C068);
 
@@ -22,11 +23,61 @@ void cUnknownBoltDB::func_0014C2B0()
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014C320);
+INCLUDE_ASM("be/bedbbolt", func_0014C320__14cUnknownBoltDB);
+#ifdef SKIP_ASM
+// Counts each character's records in Unknown008 and notes where they start.
+void cUnknownBoltDB::func_0014C320()
+{
+    int last = 30;
+    MEM_fill(Unknown20C, 0, sizeof(Unknown20C));
+    for (int i = 0; i < Unknown020; i++) {
+        int charID = Unknown008[i].CharID;
+        Unknown20C[charID]++;
+        if (last != charID) {
+            last = charID;
+            Unknown284[charID] = i;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014C3C8);
+INCLUDE_ASM("be/bedbbolt", func_0014C3C8__14cUnknownBoltDB);
+#ifdef SKIP_ASM
+// Counts each character's records in Unknown00C and notes where they start.
+void cUnknownBoltDB::func_0014C3C8()
+{
+    int last = -1;
+    MEM_fill(Unknown2FC, 0, sizeof(Unknown2FC));
+    MEM_fill(Unknown374, 0, sizeof(Unknown374));
+    for (int i = 0; i < Unknown024; i++) {
+        int charID = Unknown00C[i].CharID;
+        Unknown2FC[charID]++;
+        if (last != charID) {
+            last = charID;
+            Unknown374[charID] = i;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014C488);
+INCLUDE_ASM("be/bedbbolt", func_0014C488__14cUnknownBoltDB);
+#ifdef SKIP_ASM
+// Counts each character's records in Unknown010 and notes where they start.
+void cUnknownBoltDB::func_0014C488()
+{
+    int last = -1;
+    MEM_fill(Unknown3EC, 0, sizeof(Unknown3EC));
+    MEM_fill(Unknown464, 0, sizeof(Unknown464));
+    for (int i = 0; i < Unknown028; i++) {
+        int charID = Unknown010[i].CharID;
+        Unknown3EC[charID]++;
+        if (last != charID) {
+            last = charID;
+            Unknown464[charID] = i;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014C548__14cUnknownBoltDBiii);
 #ifdef SKIP_ASM
@@ -79,14 +130,104 @@ cUnknownBoltDB::~cUnknownBoltDB()
 #endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014C6A0__14cUnknownBoltDB);
+#ifdef SKIP_ASM
+// Loads the tables; after a reload, marks each career's profile slots again.
+void cUnknownBoltDB::func_0014C6A0()
+{
+    if (Unknown010) {
+        return;
+    }
+    bool firstLoad = mpCharBolts == 0;
+    func_0014D240();
+    func_0014BE70();
+    func_0014C2B0();
+    func_0014C320();
+    func_0014C3C8();
+    func_0014C488();
+    if (!firstLoad) {
+        for (int profile = 0; profile < 3; profile++) {
+            for (int character = 0; character < 10; character++) {
+                cBEProfileLib& career = cBELibrary::getCareer(profile, character);
+                int count = career.Unknown28C;
+                for (int i = 0; i < count; i++) {
+                    tBEProfileSlot* slot = &career.Unknown290[i];
+                    if (slot->Unknown2 & 4) {
+                        slot->Unknown2 |= 0x10;
+                    } else {
+                        slot->Unknown2 &= ~0x10;
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014C7A0);
 
 INCLUDE_ASM("be/bedbbolt", func_0014D068__14cUnknownBoltDB);
 
 INCLUDE_ASM("be/bedbbolt", func_0014D240__14cUnknownBoltDB);
+#ifdef SKIP_ASM
+// Frees the tables.
+void cUnknownBoltDB::func_0014D240()
+{
+    if (Unknown000) {
+        delete[] Unknown000;
+    }
+    Unknown000 = 0;
+    mpCharBolts = 0;
+    Unknown008 = 0;
+    Unknown00C = 0;
+    Unknown010 = 0;
+    Unknown014 = 0;
+    mTotalNumCharBolts = 0;
+    Unknown020 = 0;
+    Unknown024 = 0;
+    Unknown028 = 0;
+    MEM_fill(mNumCharBolts, 0, sizeof(mNumCharBolts));
+    MEM_fill(Unknown0A4, 0, sizeof(Unknown0A4));
+    MEM_fill(Unknown11C, 0, sizeof(Unknown11C));
+    MEM_fill(Unknown194, 0, sizeof(Unknown194));
+    MEM_fill(Unknown20C, 0, sizeof(Unknown20C));
+    MEM_fill(Unknown284, 0, sizeof(Unknown284));
+    MEM_fill(Unknown2FC, 0, sizeof(Unknown2FC));
+    MEM_fill(Unknown374, 0, sizeof(Unknown374));
+    MEM_fill(Unknown3EC, 0, sizeof(Unknown3EC));
+    MEM_fill(Unknown464, 0, sizeof(Unknown464));
+    MEM_fill(Unknown4DC, 0, sizeof(Unknown4DC));
+    if (Unknown018) {
+        delete[] Unknown018;
+    }
+    Unknown018 = 0;
+}
+#endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D368);
+INCLUDE_ASM("be/bedbbolt", func_0014D368__14cUnknownBoltDBP16tUnknownCharBolt);
+#ifdef SKIP_ASM
+// The index of a bolt, which may be a copy of a table entry.
+int cUnknownBoltDB::func_0014D368(tUnknownCharBolt* bolt)
+{
+    tUnknownCharBolt* bolts = mpCharBolts;
+    int index = bolt - bolts;
+    if (index < 0 || index >= mTotalNumCharBolts) {
+        int charID = bolt->CharID;
+        int i = Unknown0A4[charID];
+        int end = i + mNumCharBolts[charID];
+        index = -1;
+        for (; i < end; i++) {
+            tUnknownCharBolt* other = &bolts[i];
+            if (other->BoltID == bolt->BoltID && other->Unknown01 == bolt->Unknown01 &&
+            other->Unknown28 == bolt->Unknown28 && other->Unknown18 == bolt->Unknown18 &&
+            other->Unknown2C == bolt->Unknown2C) {
+                index = i;
+                break;
+            }
+        }
+    }
+    return index;
+}
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014D448__14cUnknownBoltDBii);
 #ifdef SKIP_ASM
@@ -129,11 +270,54 @@ int cUnknownBoltDB::func_0014D4C8(int charID, int parentBoltID)
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D558);
+INCLUDE_ASM("be/bedbbolt", func_0014D558__14cUnknownBoltDBii);
+#ifdef SKIP_ASM
+// The first bolt under a parent, or 0.
+tUnknownCharBolt* cUnknownBoltDB::func_0014D558(int charID, int parentBoltID)
+{
+    if (parentBoltID == -1 || Unknown194[charID] == 0) {
+        int i = Unknown0A4[charID];
+        int end = i + mNumCharBolts[charID];
+        tUnknownCharBolt* bolt = &mpCharBolts[i];
+        for (; i < end; i++, bolt++) {
+            if (bolt->ParentBoltID == parentBoltID) {
+                return bolt;
+            }
+        }
+        return 0;
+    }
+    if (Unknown11C[charID][parentBoltID] <= 0) {
+        return 0;
+    }
+    return &mpCharBolts[Unknown194[charID][parentBoltID]];
+}
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014D608);
 
-INCLUDE_ASM("be/bedbbolt", func_0014D7E8);
+INCLUDE_ASM("be/bedbbolt", func_0014D7E8__14cUnknownBoltDBiiPP16tUnknownCharBoltii);
+#ifdef SKIP_ASM
+// Lists the bolts whose Unknown08 is key, then, depth levels down, those under each of them.
+int cUnknownBoltDB::func_0014D7E8(int charID, int key, tUnknownCharBolt** list, int depth, int all)
+{
+    int count = 0;
+    int i = Unknown0A4[charID];
+    int end = i + mNumCharBolts[charID];
+    tUnknownCharBolt* bolt = &mpCharBolts[i];
+    for (; i < end; i++, bolt++) {
+        if (bolt->Unknown08 == key) {
+            *list++ = bolt;
+            count++;
+            if (depth && (!(bolt->Unknown34 & 0x20) || all)) {
+                int found = func_0014D7E8(charID, bolt->BoltID, list, depth - 1, all);
+                count += found;
+                list += found;
+            }
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014D908__14cUnknownBoltDBP16tUnknownCharBolti);
 #ifdef SKIP_ASM
@@ -255,7 +439,34 @@ tUnknownBoltRecord08* cUnknownBoltDB::func_0014DAC0(int charID, int group, int* 
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014DB40);
+INCLUDE_ASM("be/bedbbolt", func_0014DB40__14cUnknownBoltDBiiiPi);
+#ifdef SKIP_ASM
+// The first of a character's run of records in a group whose Unknown01 is set (or clear), and the run's length.
+tUnknownBoltRecord08* cUnknownBoltDB::func_0014DB40(int charID, int group, int set, int* count)
+{
+    *count = 0;
+    if (Unknown20C[charID] <= 0) {
+        return 0;
+    }
+    tUnknownBoltRecord08* found = 0;
+    for (int i = Unknown284[charID]; i < Unknown284[charID] + Unknown20C[charID]; i++) {
+        tUnknownBoltRecord08* record = reinterpret_cast<tUnknownBoltRecord08*>(i * sizeof(tUnknownBoltRecord08) + reinterpret_cast<unsigned int>(Unknown008));
+        if (record->Unknown02 == group) {
+            if ((record->Unknown01 != 0) == set) {
+                if (found == 0) {
+                    found = record;
+                }
+                (*count)++;
+            } else if (found) {
+                break;
+            }
+        } else if (group < record->Unknown02) {
+            break;
+        }
+    }
+    return found;
+}
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014DC00__14cUnknownBoltDBi);
 #ifdef SKIP_ASM

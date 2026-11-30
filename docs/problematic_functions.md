@@ -266,6 +266,12 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | main/memcard.cpp:154, 168 | `0.01667f` | 0x3C888F86 | typed tunable; NOT `1.0f / 60.0f` (0x3C888889) |
 | ai/computer.cpp:77 | `27.77778f` | 0x41DE38E5 | km/h to cm/s, one ulp above `100.0f / 3.6f` (0x41DE38E4, which object/parentmodifier.cpp matches); 250/9, 1000/36, 1/0.036f and 100*(1/3.6f) all give E4, so no shared kph2cps yet |
 | ai/rider.cpp (getMass) | `1.5003352f` | 0x3FC00AFC | collision toughness scale in cRider::getMass; not a round value or a simple ratio found yet |
+| fe/feboltfilemanager | `func_0019D140__23tUnknownBoltFileManageri` | 79.25% | equivalent | Same loops; retail copies the group argument to a second register before the first multiply and hoists the 0x12000 stride out of the outer loop differently. Tried: a bestGroup local, reassigning the parameter, `continue`, direct indexing |
+| fe/feboltfilemanager | `func_0019DD10__FPCvT0` | 88.94% | equivalent | Retail loads the manager pointer after both index multiplies and uses other registers. Tried: key locals in either order, pointer arithmetic, a slots pointer, a static inline accessor |
+| fe/feboltfilemanager | `func_0019DE18__FPCvT0` | 88.94% | equivalent | As func_0019DD10 (type 0xB) |
+| fe/feboltfilemanager | `func_0019DF20__23tUnknownBoltFileManageri` | 99.29% | equivalent | Only the register and scheduling of the entry slot address (a0 in retail, a1 in ours), plus retail's %lo(D_B4008) splat symbol for the constant 0x4008. Tried: a slots pointer outside or inside the loop, index-first addition |
+| fe/feboltfilemanager | `func_0019E070__23tUnknownBoltFileManageri` | 99.29% | equivalent | As func_0019DF20 (type 0xB) |
+| be/bedbbolt | `func_0014D368__14cUnknownBoltDBP16tUnknownCharBolt` | 84.36% | equivalent | The pointer-difference prologue's register order and the loop's single exit. Tried: early returns, a single index result, an index loop and a pointer loop |
 
 ## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
 Only the order of three stores differs. Retail: FlexNode (0xC of the new node), type (0x8), then Node
