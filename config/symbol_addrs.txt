@@ -1938,6 +1938,7 @@ getPlayerCtrlMask__C9cFECustomc = 0x001A1CD0; //type:func
 __6cAptFE = 0x001A1CE8; //type:func
 cRealFE_load = 0x001A1EC0; //type:func
 func_001A2B00__7cRealFE = 0x001A2B00; //type:func
+purgeCharAnimations__7cRealFE = 0x001A2BC0; //type:func
 cRealFE_loadStartState = 0x001A2C40; //type:func
 __8cOVSound = 0x001A2F38; //type:func
 onCreateScreen__29cFEStateSelectMultiplayerMode = 0x001A3090; //type:func

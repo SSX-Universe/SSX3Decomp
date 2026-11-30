@@ -18,6 +18,7 @@ public:
     static void playAttractMovie() { D_004A19CC |= 4; }
     // Loads the front end's character animations into the animation database and the game's map.
     static void func_001A2B00();
+    static void purgeCharAnimations();
     static void setStartState(int state) { mStartState = state; }
     tUnknownConnMan* getConnMan();
 
