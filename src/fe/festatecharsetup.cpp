@@ -10,7 +10,7 @@
 #include "ui/uiscreen.h"
 #include "ui/uistatestack.h"
 #include "main/ssxapp.h"
-#include "apt/aptfe.h"
+#include "fe/fereal.h"
 #include "ai/rideranim.h"
 #include "be/be.h"
 #include "be/beintplayer.h"

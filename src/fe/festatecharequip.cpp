@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "fe/festatecharequip.h"
-#include "apt/aptfe.h"
+#include "fe/fereal.h"
 #include "main/ssxapp.h"
 #include "ui/uitext.h"
 #include "ui/uiscreen.h"

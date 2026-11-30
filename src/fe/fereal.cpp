@@ -3,6 +3,8 @@
 #include "animation/animdatabase.h"
 #include "animation/gameanimmap.h"
 #include "bx/memman.h"
+#include "fe/feflowstate.h"
+#include "movie/movieplayer.h"
 #include "filesys.h"
 
 INCLUDE_ASM("fe/fereal", func_001A1D50);
@@ -11,7 +13,25 @@ INCLUDE_ASM("fe/fereal", func_001A1DC0);
 
 INCLUDE_ASM("fe/fereal", cRealFE_load);
 
-INCLUDE_ASM("fe/fereal", func_001A2128);
+INCLUDE_ASM("fe/fereal", loseFocus__7cRealFE);
+#ifdef SKIP_ASM
+// Once the fade is done, drops the movie player and the front end's flow state.
+int cRealFE::loseFocus()
+{
+    if (!cFadeScreen::loseFocus()) {
+        return 0;
+    }
+    if (mpMoviePlayer) {
+        delete mpMoviePlayer;
+        mpMoviePlayer = 0;
+    }
+    mMovieSkippable = false;
+    D_004A19CC = 0;
+    mWaitRenderNum = 0;
+    gFlowState.purge();
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fereal", func_001A2190);
 

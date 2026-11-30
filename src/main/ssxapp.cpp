@@ -4,7 +4,7 @@
 #include "main/game.h"
 #include "main/gamemodeman.h"
 #include "bx/memman.h"
-#include "apt/aptfe.h"
+#include "fe/fereal.h"
 #include "fe/debugfe.h"
 #include "fe/fepopup.h"
 #include "main/memcard.h"
@@ -288,7 +288,7 @@ void cSSXApp::startFELoad()
 {
     cFEPopupConfirm::setUsePreFE(false);
     if (UseRealFE) {
-        m_pAptFE = new ("FEModule", 0, 0) cAptFE;
+        m_pAptFE = new ("FEModule", 0, 0) cRealFE;
         setNextModule(m_pAptFE);
     } else {
         DebugFE = new ("FEModule", 0, 0) cDebugFE;

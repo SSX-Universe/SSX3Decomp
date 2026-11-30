@@ -451,7 +451,6 @@ animation/rideranimbase.h
 apt/aptcallbacks.cpp
 apt/aptcallbacks.h
 apt/aptfe.cpp
-apt/aptfe.h
 apt/aptfontmanager.cpp
 apt/aptfontmanager.h
 apt/aptingameui.cpp

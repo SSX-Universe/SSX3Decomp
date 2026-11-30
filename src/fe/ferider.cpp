@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ai/rideranim.h"
-#include "apt/aptfe.h"
+#include "fe/fereal.h"
 #include "be/be.h"
 #include "be/beprofilelib.h"
 #include "bx/memman.h"
