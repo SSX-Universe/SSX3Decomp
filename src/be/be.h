@@ -27,8 +27,8 @@ enum eBE_Interface {
     kInt_Network = 7,
     kInt_Score = 8,
     // The PS2 has one more interface than the PSP build here (the PSP has Mission = 9). Retail passes 10
-    // before cBEMissionInterface calls, 11 before cBEEconInterface and 13 before cBERewardInterface. What
-    // 9 is isn't known.
+    // before cBEMissionInterface calls, 11 before cBEEconInterface and 13 before cBERewardInterface. 9 is
+    // cBEBoltInterface (be/beintbolt, PS2 only; the enumerator's name isn't known).
     kInt_Unknown9 = 9,
     kInt_Mission = 10,
     kInt_Economy = 11,

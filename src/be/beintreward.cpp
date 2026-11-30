@@ -1611,7 +1611,7 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
         buyCheatChar(profile, character, cheatChar, false);
     }
     if (bolt[0] != -1) {
-        tUnknownBEInterface9* items = reinterpret_cast<tUnknownBEInterface9*>(
+        cBEBoltInterface* items = static_cast<cBEBoltInterface*>(
             cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)));
         awards.func_0015A628(award, 9, bolt[0]);
         items->func_0014B560(profile, character, bolt[0], 0);

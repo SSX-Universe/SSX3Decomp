@@ -23868,40 +23868,40 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknownBEInterface9::func_0014AC70(int, int *)` | Matching | 100.00% | 64 |
-| `tUnknownBEInterface9::func_0014ACF8(int, int)` | Matching | 100.00% | 48 |
-| `tUnknownBEInterface9::func_0014AD50(int)` | Matching | 100.00% | 88 |
-| `tUnknownBEInterface9::func_0014AE60(int, int *)` | Matching | 100.00% | 72 |
-| `tUnknownBEInterface9::func_0014AFB0(int, int, int, bool)` | Matching | 100.00% | 320 |
-| `tUnknownBEInterface9::func_0014B170(int, int, int, int)` | Matching | 100.00% | 64 |
-| `tUnknownBEInterface9::func_0014B1B0(int, int, int)` | Matching | 100.00% | 104 |
+| `cBEBoltInterface::func_0014AC70(int, int *)` | Matching | 100.00% | 64 |
+| `cBEBoltInterface::func_0014ACF8(int, int)` | Matching | 100.00% | 48 |
+| `cBEBoltInterface::func_0014AD50(int)` | Matching | 100.00% | 88 |
+| `cBEBoltInterface::func_0014AE60(int, int *)` | Matching | 100.00% | 72 |
+| `cBEBoltInterface::func_0014AFB0(int, int, int, bool)` | Matching | 100.00% | 320 |
+| `cBEBoltInterface::func_0014B170(int, int, int, int)` | Matching | 100.00% | 64 |
+| `cBEBoltInterface::func_0014B1B0(int, int, int)` | Matching | 100.00% | 104 |
 | `cBEBoltInterface::func_0014B2F8(int)` | Matching | 100.00% | 128 |
-| `tUnknownBEInterface9::func_0014B920(int, char *)` | Matching | 100.00% | 104 |
-| `tUnknownBEInterface9::func_0014BBA0(int, tUnknownCharBolt *, char *)` | Matching | 100.00% | 120 |
+| `cBEBoltInterface::func_0014B920(int, char *)` | Matching | 100.00% | 104 |
+| `cBEBoltInterface::func_0014BBA0(int, tUnknownCharBolt *, char *)` | Matching | 100.00% | 120 |
 | `cBEBoltInterface::func_0014BD78` | Matching | 100.00% | 32 |
 | `cBEBoltInterface::func_0014BD98` | Matching | 100.00% | 32 |
-| `tUnknownBEInterface9::func_0014ADA8(int, int, int)` | Partial | 99.17% | 48 |
-| `tUnknownBEInterface9::func_0014B7A8(int, int, char *)` | Matching | 98.94% | 376 |
-| `tUnknownBEInterface9::func_0014BC18(int, int, char *)` | Matching | 98.86% | 352 |
-| `tUnknownBEInterface9::func_0014B560(int, int, int, int)` | Partial | 98.80% | 416 |
+| `cBEBoltInterface::func_0014ADA8(int, int, int)` | Partial | 99.17% | 48 |
+| `cBEBoltInterface::func_0014B7A8(int, int, char *)` | Matching | 98.94% | 376 |
+| `cBEBoltInterface::func_0014BC18(int, int, char *)` | Matching | 98.86% | 352 |
+| `cBEBoltInterface::func_0014B560(int, int, int, int)` | Partial | 98.80% | 416 |
 | `cBEBoltInterface::func_0014B378(int, tUnknownCharBolt *)` | Matching | 98.44% | 256 |
-| `tUnknownBEInterface9::func_0014B478(int, int)` | Matching | 98.28% | 232 |
-| `tUnknownBEInterface9::func_0014AF10` | Matching | 97.50% | 160 |
-| `tUnknownBEInterface9::func_0014B988(int, int, tUnknownCharBolt *, char *)` | Partial | 97.01% | 536 |
-| `tUnknownBEInterface9::func_0014B0F0(int, int, int)` | Matching | 96.88% | 128 |
-| `tUnknownBEInterface9::func_0014AEA8(int, int)` | Matching | 96.15% | 104 |
-| `tUnknownBEInterface9::func_0014ADD8(int, int)` | Matching | 95.00% | 80 |
+| `cBEBoltInterface::func_0014B478(int, int)` | Matching | 98.28% | 232 |
+| `cBEBoltInterface::func_0014AF10` | Matching | 97.50% | 160 |
+| `cBEBoltInterface::func_0014B988(int, int, tUnknownCharBolt *, char *)` | Partial | 97.01% | 536 |
+| `cBEBoltInterface::func_0014B0F0(int, int, int)` | Matching | 96.88% | 128 |
+| `cBEBoltInterface::func_0014AEA8(int, int)` | Matching | 96.15% | 104 |
+| `cBEBoltInterface::func_0014ADD8(int, int)` | Matching | 95.00% | 80 |
 | `cBEBoltInterface::func_0014B700(int)` | Matching | 95.00% | 168 |
-| `tUnknownBEInterface9::func_0014ACB0(int, int, tBEProfileSlot const *)` | Matching | 94.44% | 72 |
+| `cBEBoltInterface::func_0014ACB0(int, int, tBEProfileSlot const *)` | Matching | 94.44% | 72 |
 | `cBEBoltInterface::func_0014BDC8(int, int, int)` | Matching | 92.86% | 56 |
 | `cBEBoltInterface::func_0014BE00(int, int, int)` | Matching | 92.86% | 56 |
 | `cBEBoltInterface::func_0014BE38(int, int, int)` | Matching | 92.86% | 56 |
-| `tUnknownBEInterface9::func_0014B218(int, int, int, tBEProfileSlot *)` | Partial | 92.33% | 120 |
-| `tUnknownBEInterface9::func_0014B290(int, int, int)` | Partial | 91.15% | 104 |
-| `tUnknownBEInterface9::func_0014AD28(int, int)` | Matching | 90.00% | 40 |
-| `tUnknownBEInterface9::func_0014AC30(int)` | Matching | 87.50% | 32 |
-| `tUnknownBEInterface9::func_0014AC50(int)` | Matching | 87.50% | 32 |
-| `tUnknownBEInterface9::func_0014AE28(int, int, int *)` | Partial | 83.57% | 56 |
+| `cBEBoltInterface::func_0014B218(int, int, int, tBEProfileSlot *)` | Partial | 92.33% | 120 |
+| `cBEBoltInterface::func_0014B290(int, int, int)` | Partial | 91.15% | 104 |
+| `cBEBoltInterface::func_0014AD28(int, int)` | Matching | 90.00% | 40 |
+| `cBEBoltInterface::func_0014AC30(int)` | Matching | 87.50% | 32 |
+| `cBEBoltInterface::func_0014AC50(int)` | Matching | 87.50% | 32 |
+| `cBEBoltInterface::func_0014AE28(int, int, int *)` | Partial | 83.57% | 56 |
 | `cBEBoltInterface::func_0014BDB8` | Matching | 75.00% | 16 |
 
 ### `be/beintcharacter`

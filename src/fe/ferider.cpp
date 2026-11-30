@@ -129,8 +129,8 @@ INCLUDE_ASM("fe/ferider", loadModels__8cFERider);
 void cFERider::loadModels()
 {
     tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
-    tUnknownBEInterface9* equipment =
-        reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cBEBoltInterface* equipment =
+        static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
     cBEProfileLib* career = equipment->func_0014AD28(mProfileIndex, mCharID);
     tUnknownCharBolt* bolt = db->func_0014D998(mCharID);
@@ -186,8 +186,8 @@ INCLUDE_ASM("fe/ferider", init__8cFERideriib);
 #ifdef SKIP_ASM
 bool cFERider::init(int profileIndex, int charID, bool loadAll)
 {
-    tUnknownBEInterface9* equipment =
-        reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cBEBoltInterface* equipment =
+        static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     if (mCharID == charID && mLoadAll == loadAll) {
         return true;
     }
@@ -282,8 +282,8 @@ INCLUDE_ASM("fe/ferider", cancelAllFiles__8cFERider);
 void cFERider::cancelAllFiles()
 {
     if (mProfileIndex >= 0 && mCharID >= 0) {
-        tUnknownBEInterface9* equipment =
-            reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+        cBEBoltInterface* equipment =
+            static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
         tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
         cBEProfileLib* career = equipment->func_0014AD28(mProfileIndex, mCharID);
         int count = career->Unknown28C;

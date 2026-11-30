@@ -392,8 +392,8 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
                             func_0019C7E8(item);
                     } else {
                         int* widths = mRowWidth;
-                        tUnknownBEInterface9* bolts =
-                            reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+                        cBEBoltInterface* bolts =
+                            static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
                         if (!(widths[widget->getMiscData()] + mScrollValue > D_004A18D8)) {
                             if (func_0019BEE8()) {
                                 mScrollValue = bolts->func_0014B478(mUserNum, mCategory);
@@ -742,7 +742,7 @@ void cFEStateCharEquip::func_0019A798()
                         mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPSaveCashItem"));
                 } else {
                     cBEProfileLib* career =
-                        reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9))
+                        static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
                             ->func_0014AD28(mUserNum, mCategory);
                     int slot = career->Unknown288[item->mId];
                     tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
@@ -842,7 +842,7 @@ INCLUDE_ASM("fe/festatecharequip", func_0019ACA0__17cFEStateCharEquip);
 void cFEStateCharEquip::func_0019ACA0()
 {
     cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
-    cBEProfileLib* career = reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9))
+    cBEProfileLib* career = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
                                 ->func_0014AD28(mUserNum, mCategory);
     rider->func_0019FBE0(career, 0, 1);
 }
@@ -937,7 +937,7 @@ INCLUDE_ASM("fe/festatecharequip", func_0019B180__17cFEStateCharEquipi);
 int cFEStateCharEquip::func_0019B180(int folder)
 {
     tUnknownCharBolt* list[525];
-    tUnknownBEInterface9* bolts = reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
     cBEProfileLib* profile = bolts->func_0014AD28(mUserNum, mCategory);
     int count = db->func_0014D7E8(mCategory, folder, list, -1, 0);
@@ -1187,7 +1187,7 @@ INCLUDE_ASM("fe/festatecharequip", func_0019BE80__17cFEStateCharEquip);
 void cFEStateCharEquip::func_0019BE80()
 {
     tUnknownEquipItem* item = mItems[mpMenu->mScrollItemCurrent];
-    mPrice = reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9))
+    mPrice = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
                  ->func_0014B560(mUserNum, mCategory, item->mId, 1);
 }
 #endif
@@ -1201,8 +1201,8 @@ bool cFEStateCharEquip::func_0019BEE8()
     tUnknownEquipItem* item = mItems[static_cast<unsigned char>(mpMenu->getSelectedIndex())];
     if (!(item->mFlags & 4))
         return 0;
-    tUnknownBEInterface9* bolts =
-        reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cBEBoltInterface* bolts =
+        static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cBEProfileLib* career = bolts->func_0014AD28(mUserNum, mCategory);
     int slot = career->Unknown288[item->mId];
     tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
