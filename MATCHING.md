@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,417 | 49.10% |
-| Partial | 187 | 1.24% |
-| Not started | 7,503 | 49.67% |
+| Matching | 7,428 | 49.17% |
+| Partial | 188 | 1.24% |
+| Not started | 7,491 | 49.59% |
 | **Total** | **15,107** | |
 
-Code matched: 1,053,136 of 3,330,556 bytes (31.62%).
+Code matched: 1,056,632 of 3,330,556 bytes (31.73%).
 
 ## Per-file summary
 
@@ -147,6 +147,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
 | `ai/control/boardpresscontrol` | 14 | 0 | 5 | 19 |
 | `ai/control/spincontrol` | 12 | 2 | 5 | 19 |
+| `be/bedbprofile` | 13 | 1 | 1 | 15 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
 | `main/crowdman2d` | 13 | 1 | 0 | 14 |
@@ -157,6 +158,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitext` | 14 | 0 | 1 | 15 |
 | `be/beintoption` | 13 | 0 | 3 | 16 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
+| `fe/ferider` | 12 | 1 | 0 | 13 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 11 | 2 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
@@ -177,7 +179,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
-| `fe/ferider` | 9 | 1 | 3 | 13 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uianimation` | 10 | 0 | 2 | 12 |
@@ -212,7 +213,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 0 | 7 |
 | `ai/motion/wipeoutmotion` | 7 | 0 | 9 | 16 |
-| `be/bedbprofile` | 7 | 0 | 8 | 15 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `camera/script/scriptalgorithms` | 7 | 0 | 4 | 11 |
 | `intersect/nash` | 7 | 0 | 0 | 7 |
@@ -740,6 +740,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00140C80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001446E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0014DC40` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0014DC50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB08` | 1 | 0 | 0 | 1 |
@@ -6648,11 +6650,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0014DC40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUnknownBoltDB::func_0014DC40(int)` | Matching | 100.00% | 16 |
 
 ### `_Unknown/func_0014DC50`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUnknownBoltDB::func_0014DC50(int)` | Matching | 100.00% | 48 |
 
 ### `_Unknown/func_0014EBB8`
 
@@ -24983,13 +24993,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbprofile`
 
-7 matching, 0 partial, 8 not started (15 total)
+13 matching, 1 partial, 1 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBEProfileLib::func_001519E0(int)` | Matching | 100.00% | 168 |
 | `cBEProfileLib::func_00151BD0` | Matching | 100.00% | 80 |
 | `cBEProfileLib::func_00151C48(int, bool)` | Matching | 100.00% | 72 |
+| `cBEProfileLib::func_00151EF0(int, int)` | Matching | 100.00% | 504 |
 | `cBEProfileLib::func_00152340(int)` | Matching | 100.00% | 40 |
+| `cBEProfileLib::func_00151A88(int)` | Matching | 99.96% | 328 |
+| `cBEProfileLib::func_001513B8` | Matching | 99.22% | 512 |
+| `cBEProfileLib::func_001521F0` | Matching | 98.81% | 336 |
+| `cBEProfileLib::func_001520E8(int *)` | Matching | 98.48% | 264 |
+| `cBEProfileLib::func_00151C90(int, bool)` | Partial | 96.25% | 608 |
 | `cBECharProfileDB::getScoreStats(eBELocationID, eBEGameEvent)` | Matching | 95.00% | 80 |
 | `cBEProfileLib::func_001515B8` | Matching | 94.44% | 72 |
 | `cBEProfileLib::func_00152368(int, int)` | Matching | 91.67% | 48 |
@@ -26558,7 +26575,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ferider`
 
-9 matching, 1 partial, 3 not started (13 total)
+12 matching, 1 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26566,8 +26583,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERider::init(int, int, bool)` | Matching | 100.00% | 576 |
 | `cFERider::setCharID(int, bool)` | Matching | 99.98% | 248 |
 | `cFERider::~cFERider(void)` | Matching | 99.97% | 160 |
+| `cFERider::func_0019ED80` | Matching | 99.97% | 264 |
 | `cFERider::initBoneMap` | Matching | 99.78% | 368 |
 | `cFERider::cFERider(void)` | Partial | 99.56% | 200 |
+| `cFERider::loadModels` | Matching | 98.88% | 368 |
+| `cFERider::render` | Matching | 98.70% | 688 |
 | `cFERider::cancelAllFiles` | Matching | 98.50% | 280 |
 | `cFERider::purge` | Matching | 98.00% | 200 |
 | `tUnknownBoltFileManager::func_0019E380(int, int)` | Matching | 90.00% | 40 |
@@ -26646,7 +26666,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::func_0019A3D0` | Matching | 99.52% | 200 |
 | `cFEStateCharEquip::func_0019AD18(int)` | Matching | 99.43% | 696 |
 | `cFEStateCharEquip::onInputBegin(cUIInput *)` | Matching | 99.18% | 496 |
-| `cFEStateCharEquip::updateHeading(int)` | Partial | 98.95% | 176 |
 | `cFEStateCharEquip::func_0019AA08` | Matching | 98.91% | 368 |
 | `cFEStateCharEquip::onWidgetCreate(cUIThing *)` | Partial | 98.76% | 1048 |
 | `cFEStateCharEquip::func_0019BA60(int)` | Matching | 98.75% | 320 |
@@ -26671,6 +26690,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::func_0019B180(int)` | Partial | 93.81% | 728 |
 | `cFEStateCharEquip::onLoseFocus(cUIState *)` | Matching | 92.79% | 56 |
 | `cFEStateCharEquip::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 91.91% | 760 |
+| `cFEStateCharEquip::updateHeading(int)` | Partial | 90.48% | 176 |
 | `cFEStateCharEquip::func_0019A4E8(bool)` | Partial | 88.89% | 336 |
 
 ### `fe/festatecharselect`
