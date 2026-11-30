@@ -26,6 +26,7 @@
 #include "ai/riderhandler.h"
 #include "visualfx/renderstateman.h"
 #include "replay/frameptr.h"
+#include "main/gamemodeman.h"
 
 INCLUDE_ASM("ai/ai", __3cAI);
 
@@ -304,9 +305,28 @@ bool cAI::isAILoadedAndReady()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012A1F0);
+INCLUDE_ASM("ai/ai", func_0012A1F0__3cAIi);
+#ifdef SKIP_ASM
+// Whether a rider's character is one of the first six in D_00536708.
+bool cAI::func_0012A1F0(int aiIndex)
+{
+    bool found = false;
+    for (int i = 0; i < 6; i++) {
+        if (SSXApp->getGameManager()->iCharacters[aiIndex] == D_00536708[i]) {
+            found = true;
+        }
+    }
+    return found;
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_0012A240);
+INCLUDE_ASM("ai/ai", func_0012A240__3cAI);
+#ifdef SKIP_ASM
+bool cAI::func_0012A240()
+{
+    return CurrentAIState == AIS_Race;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", isRaceFinished__3cAI);
 #ifdef SKIP_ASM
@@ -321,7 +341,18 @@ bool cAI::isRaceFinished()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012A2B0);
+INCLUDE_ASM("ai/ai", func_0012A2B0__3cAIPCc);
+#ifdef SKIP_ASM
+// Replaces the loaded paths and restarts every rider on them.
+void cAI::func_0012A2B0(const char* filename)
+{
+    D_004D33A0.purgePaths();
+    D_004D33A0.loadPaths(filename);
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        Riders[i]->initPath(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", swaploadInjectedPathFile__3cAIUiUiPc);
 #ifdef SKIP_ASM
@@ -370,22 +401,133 @@ void cAI::removeInjectedFile(unsigned int worldSectionID)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012A4D0);
+INCLUDE_ASM("ai/ai", func_0012A4D0__3cAI);
+#ifdef SKIP_ASM
+bool cAI::func_0012A4D0()
+{
+    return D_004D33A0.isPathfileLoaded();
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_0012A4F0);
+INCLUDE_ASM("ai/ai", func_0012A4F0__3cAI);
+#ifdef SKIP_ASM
+void cAI::func_0012A4F0()
+{
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        Riders[i]->initPath(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_0012A558__Fv);
 #ifdef SKIP_ASM
 void func_0012A558() {}
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012A560);
+INCLUDE_ASM("ai/ai", teleportRiderToEnd__3cAIi);
+#ifdef SKIP_ASM
+// Puts one rider (every rider when index is -1) 1000 units before the finish line of the first track path
+// that has one.
+void cAI::teleportRiderToEnd(int index)
+{
+    int numPaths = D_004D33A0.NumTrackPaths;
+    for (int i = 0; i < numPaths; i++) {
+        cTrackPath* path = D_004D33A0.getTrackPath(i);
+        float finish = path->getFinishLineParam();
+        if (finish != -1.0f) {
+            float start = finish - 1000.0f;
+            if (start < 0.0f) {
+                start = 0.0f;
+            }
+            t4Vector finishPos = path->getPathPos(finish, 0);
+            t4Vector startPos = path->getPathPos(start, 0);
+            for (int j = 0; j < NumberOfRidersAllocated; j++) {
+                if (index == -1 || index == j) {
+                    Riders[j]->setControlState(static_cast<eControlState>(0));
+                    Riders[j]->setMotionState(static_cast<eMotionState>(0));
+                    t4Vector direction = finishPos - startPos;
+                    if (~direction > 1.0f) {
+                        direction.normalizeInPlace();
+                    } else {
+                        direction = Riders[j]->getFront();
+                    }
+                    Riders[j]->putAt(startPos, direction, 0.0f, static_cast<tAIAnimID>(5));
+                }
+            }
+            break;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_0012A768);
+INCLUDE_ASM("ai/ai", teleportRiderToEndInPosition__3cAIi);
+#ifdef SKIP_ASM
+// Lines the riders up before the finish line, 1000 units apart, the first one furthest back.
+void cAI::teleportRiderToEndInPosition(int position)
+{
+    int numPaths = D_004D33A0.NumTrackPaths;
+    for (int i = 0; i < numPaths; i++) {
+        cTrackPath* path = D_004D33A0.getTrackPath(i);
+        float finish = path->getFinishLineParam();
+        if (finish != -1.0f) {
+            for (int j = 0; j < NumberOfRidersAllocated; j++) {
+                if (position == 0) {
+                    return;
+                }
+                float start = finish - position * 1000.0f;
+                position--;
+                if (start < 0.0f) {
+                    start = 0.0f;
+                }
+                t4Vector finishPos = path->getPathPos(finish, 0);
+                t4Vector startPos = path->getPathPos(start, 0);
+                Riders[j]->setControlState(static_cast<eControlState>(0));
+                Riders[j]->setMotionState(static_cast<eMotionState>(0));
+                Riders[j]->PenaltyTick = position * 3600 + 3600;
+                t4Vector direction = finishPos - startPos;
+                if (~direction > 1.0f) {
+                    direction.normalizeInPlace();
+                } else {
+                    direction = Riders[j]->getFront();
+                }
+                Riders[j]->putAt(startPos, direction, 0.0f, static_cast<tAIAnimID>(5));
+            }
+            break;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_0012A998);
+INCLUDE_ASM("ai/ai", func_0012A998__3cAI);
+#ifdef SKIP_ASM
+void cAI::func_0012A998()
+{
+    for (int i = 0; i < NumberOfComputersAllocated; i++) {
+        if (Computers[i]->getRenderFlag()) {
+            if (func_0012A1F0(Computers[i]->getAIIndex())) {
+                Computers[i]->setRenderFlag(false);
+                Computers[i]->setSafeRenderTick(cGraphicsMan::TheGraphicsMan->getCurrentFrameCount() + 4);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_0012AA78);
+INCLUDE_ASM("ai/ai", func_0012AA78__3cAI);
+#ifdef SKIP_ASM
+bool cAI::func_0012AA78()
+{
+    bool safe = true;
+    for (int i = 0; i < NumberOfComputersAllocated; i++) {
+        if (!Computers[i]->isSafeToDelete()) {
+            if (func_0012A1F0(Computers[i]->getAIIndex())) {
+                safe = false;
+            }
+        }
+    }
+    return safe;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", prepareToPurgeComputerRiders__3cAI);
 #ifdef SKIP_ASM
@@ -445,9 +587,32 @@ bool cAI::isReadyToPurgeComputerActors()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012AD70);
+INCLUDE_ASM("ai/ai", func_0012AD70__3cAI);
+#ifdef SKIP_ASM
+// Hides the mission riders.
+void cAI::func_0012AD70()
+{
+    for (int i = 0; i < NumberOfMissionRidersLoaded; i++) {
+        if (MissionRiders[i]->getRenderFlag()) {
+            MissionRiders[i]->setRenderFlag(false);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_0012ADC0);
+INCLUDE_ASM("ai/ai", func_0012ADC0__3cAI);
+#ifdef SKIP_ASM
+bool cAI::func_0012ADC0()
+{
+    bool safe = true;
+    for (int i = 0; i < NumberOfMissionRidersLoaded; i++) {
+        if (!MissionRiders[i]->isSafeToDelete()) {
+            safe = false;
+        }
+    }
+    return safe;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", purgeComputerRiders__3cAI);
 #ifdef SKIP_ASM
@@ -517,7 +682,15 @@ void cAI::cleanupAfterRace()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012B060);
+INCLUDE_ASM("ai/ai", func_0012B060__3cAI);
+#ifdef SKIP_ASM
+void cAI::func_0012B060()
+{
+    purgeMissionRiders();
+    RefreshGroupAI();
+    IsAIReadyToRace = false;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", shutdown__3cAI);
 #ifdef SKIP_ASM
@@ -554,6 +727,19 @@ void cAI::resetRidersStatTotals()
 #endif
 
 INCLUDE_ASM("ai/ai", purgeAnims__3cAI);
+#ifdef SKIP_ASM
+void cAI::purgeAnims()
+{
+    for (int i = 0; i < 1; i++) {
+        cAdfDataSource* source = cAnimDataBase::getAnimDataBase()->getSource(i);
+        if (source != 0) {
+            cGameAnimMap::TheGameAnimMap->remSource(source);
+            cAnimDataBase::getAnimDataBase()->removeSource(i);
+            delete source;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", loadAnims__3cAI);
 #ifdef SKIP_ASM
@@ -691,6 +877,23 @@ void cAI::updateOverlapList()
 #endif
 
 INCLUDE_ASM("ai/ai", writeToReplayFrame__3cAIP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cAI::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(this), 0x28); // the cAIState base
+
+    for (int i = 0; i < NumberOfPlayersAllocated; i++) {
+        Players[i]->getRiderHandler()->writeToReplayFrame(frame);
+    }
+    for (int i = 0; i < NumberOfComputersAllocated; i++) {
+        Computers[i]->getRiderHandler()->writeToReplayFrame(frame);
+    }
+    for (int i = 0; i < NumberOfActorsAllocated; i++) {
+        Actors[i]->getRiderHandler()->writeToReplayFrame(frame);
+    }
+    cRenderStateMan::writeToReplayFrame(frame);
+}
+#endif
 
 INCLUDE_ASM("ai/ai", readFromReplayFrame__3cAIP15cReplayFramePtr);
 #ifdef SKIP_ASM

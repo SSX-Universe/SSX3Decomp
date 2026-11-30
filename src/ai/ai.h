@@ -74,6 +74,19 @@ public:
 private:
 public:
     void updateAnimation();
+    // Unnamed (see docs/unnamed_symbols.md).
+    bool func_0012A1F0(int aiIndex);
+    bool func_0012A240();
+    void func_0012A2B0(const char* filename); // reloads the paths
+    bool func_0012A4D0();                     // whether a path file is loaded
+    void func_0012A4F0();                     // restarts the riders on the paths
+    void teleportRiderToEnd(int index);             // PSP name
+    void teleportRiderToEndInPosition(int position); // PSP name
+    void func_0012A998(); // hides the computer riders that func_0012A1F0 picks
+    bool func_0012AA78(); // whether those are safe to delete
+    void func_0012AD70(); // hides the mission riders
+    bool func_0012ADC0(); // whether the mission riders are safe to delete
+    void func_0012B060(); // purges the mission riders
     void finishRemotePlayer();
     bool isReadyToPurgeComputerActors();
     bool isAILoadedAndReady();
