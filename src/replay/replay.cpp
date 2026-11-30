@@ -235,7 +235,102 @@ void cReplay::setReplayState(tReplayState state)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_0026F4A8__7cReplay);
+INCLUDE_ASM("replay/replay", update__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::update()
+{
+    if (!isActive()) {
+        return;
+    }
+    if (ShowError > 0) {
+        ShowError--;
+    }
+    NextFrame = false;
+    if (Cmd == 7) {
+        setReplayState(kPlaybackInput);
+    }
+    if (State != kPlaybackInput && State != kPlaybackStep) {
+        Unknown020 = 0;
+    }
+    switch (State) {
+    case kStartRace:
+        setReplayState(kStartRace1);
+        break;
+    case kInstantPlayback:
+        if (PlaybackTick < RecordTick - 1) {
+            updateInput(false);
+            processInput();
+            break;
+        }
+        stopInstantReplay();
+        // fall through
+    case kGameRecording:
+    case kStartRace1:
+        setReplayState(kGameRecording);
+        SaveFrame = 0;
+        if (EndReplay) {
+            if (!Loaded) {
+                cancelMarkInstantReplay();
+                cancelMarkHighlights();
+                purgeIdleFrames();
+                addReplayFrame(saveReplayFrame(tReplayFrameType(1)));
+                setReplayState(kReplayEnd);
+            }
+            break;
+        }
+        if (StartInstantReplay) {
+            startReplay(InstantReplayFrame, true, false);
+            setReplayState(kInstantPlayback);
+            StartInstantReplay = false;
+            InstantReplay = true;
+            break;
+        }
+        if (!ReplayError) {
+            if (RecordTick % 60 == 0) {
+                purgeIdleFrames();
+                if (RecordTick == 0 || (SaveFrameTicks && RecordTick % SaveFrameTicks == 0)) {
+                    addReplayFrame(saveReplayFrame(tReplayFrameType(1)));
+                } else {
+                    addReplayFrame(saveReplayFrame(tReplayFrameType(0)));
+                }
+            }
+            if (!ReplayError) {
+                EndRecordTick++;
+            }
+        }
+        RecordTick++;
+        break;
+    case kPlaybackInput: {
+        cInput* input = SSXApp->getInput(PadNum);
+        if (input && input->getState(kIS_ReplayStepSlow)) {
+            updateInput(false);
+        }
+        processInput();
+        break;
+    }
+    case kStartAutoReplay:
+        startReplay(0, false, true);
+        setReplayState(kGamePlayback);
+        AutoReplay = true;
+        break;
+    case kPlaybackLoad:
+        startReplay(0, false, false);
+        // fall through
+    case kPlaybackStep:
+    case kPlaybackUpdate:
+    case kPlaybackStepUpdate:
+    case kPlaybackStart:
+        setReplayState(kPlaybackInput);
+        break;
+    default:
+        processInput();
+        break;
+    case kPreRace:
+    case kReplayEnd:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", startRace__7cReplay);
 #ifdef SKIP_ASM
@@ -457,7 +552,88 @@ bool cReplay::updateInput(bool stop)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_0026FE50);
+INCLUDE_ASM("replay/replay", processInput__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::processInput()
+{
+    bool moved = false;
+    switch (Cmd) {
+    case 1:
+        rewind(0);
+        moved = true;
+        stepFrame(true);
+        if (PlaybackTick == 0) {
+            setReplayState(kPlaybackStepUpdate);
+        } else {
+            setReplayState(kPlaybackUpdate);
+        }
+        break;
+    case 2:
+        lastFrame();
+        moved = true;
+        stepFrame(true);
+        if (PlaybackTick == 0) {
+            setReplayState(kPlaybackStepUpdate);
+        } else {
+            setReplayState(kPlaybackUpdate);
+        }
+        break;
+    case 3:
+        PlaybackFrame = findFrame(PlaybackTick);
+        moved = true;
+        if (PlaybackTick == PlaybackFrame->getFrameStartTick()) {
+            prevFrame();
+        } else if (PlaybackFrame->Next && PlaybackFrame->Next->getFrameStartTick() == PlaybackTick) {
+            prevFrame();
+        }
+        stepFrame(true);
+        if (PlaybackTick != 0) {
+            setReplayState(kPlaybackUpdate);
+        } else {
+            setReplayState(kPlaybackStepUpdate);
+        }
+        break;
+    case 4:
+        moved = true;
+        if (PlaybackFrame->Next) {
+            nextFrame();
+            stepFrame(true);
+            setReplayState(kPlaybackUpdate);
+        }
+        break;
+    case 5:
+        stepFrame(false);
+        setReplayState(kPlaybackStep);
+        break;
+    case 6:
+        if (State == kPlaybackInput) {
+            setReplayState(kGamePlayback);
+        } else {
+            setReplayState(kPlaybackInput);
+        }
+        break;
+    case 7:
+        setReplayState(kPlaybackInput);
+        break;
+    case 8:
+        break;
+    default:
+        if (State != kPlaybackInput) {
+            NextFrame = true;
+            stepFrame(false);
+        }
+        break;
+    }
+    Cmd = 0;
+    if (moved) {
+        cGameViewMan* viewMan = SSXApp->getGame()->getViewMan();
+        cChaseCameraController* controller = viewMan->getView(0)->getChaseController();
+        controller->switchCamera_Chapter();
+        controller->snapCurrent();
+        viewMan->updateAll();
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", addCache__7cReplay);
 #ifdef SKIP_ASM
@@ -593,7 +769,21 @@ void cReplay::rewind(cReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00270378);
+INCLUDE_ASM("replay/replay", lastFrame__7cReplay);
+#ifdef SKIP_ASM
+// Jumps playback to the newest frame.
+void cReplay::lastFrame()
+{
+    NextFrame = false;
+    PlaybackFrame = findFrame(100000000);
+    PlaybackTick = PlaybackFrame->getFrameStartTick();
+    for (int i = 0; i < 2; i++) {
+        if (InputCache[i]) {
+            InputCache[i]->moveTo(PlaybackTick);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", stepFrame__7cReplayb);
 #ifdef SKIP_ASM
@@ -634,7 +824,20 @@ void cReplay::stepFrame(bool restore)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00270538);
+INCLUDE_ASM("replay/replay", purgeIdleFrames__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::purgeIdleFrames()
+{
+    cReplayFrame* frame = FrameList.getTail();
+    while (frame) {
+        cReplayFrame* next = frame->Next;
+        if (frame->FrameType.Type == 0 && !frame->isChapter() && !frame->isHighlight()) {
+            freeReplayFrame(frame);
+        }
+        frame = next;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", beginMarkInstantReplay__7cReplayPC11tRiderStats);
 #ifdef SKIP_ASM
@@ -699,7 +902,17 @@ void cReplay::startInstantReplay()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00270670);
+INCLUDE_ASM("replay/replay", stopInstantReplay__7cReplay);
+#ifdef SKIP_ASM
+// Stops a showing instant replay and clears the first player's HUD effects.
+void cReplay::stopInstantReplay()
+{
+    if (InstantReplay) {
+        stopReplay();
+        SSXApp->getGame()->getAI()->getPlayer(0)->getMetrix()->resetHUDfx();
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", startAutoReplay__7cReplay);
 #ifdef SKIP_ASM
@@ -933,5 +1146,16 @@ void cReplay::cancelMarkHighlight(int playerId)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00270E18);
+INCLUDE_ASM("replay/replay", cancelMarkHighlights__7cReplay);
+#ifdef SKIP_ASM
+// Only while recording a game.
+void cReplay::cancelMarkHighlights()
+{
+    if (isRecording()) {
+        for (int i = 0; i < 2; i++) {
+            Highlight[i].cancel();
+        }
+    }
+}
+#endif
 

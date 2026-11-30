@@ -195,8 +195,15 @@ public:
     bool isEndOfPlayback() const { return isPlayback() && PlaybackTick == EndRecordTick; }
     bool isStartOfPlayback() const { return isPlayback() && PlaybackTick == 0; }
     bool isPauseAI() const;
-    // Unnamed (see docs/unnamed_symbols.md): the replay's per-frame update (recording, playback and its input).
-    void func_0026F4A8();
+    // Once a frame: records the race, or runs the replay's input and playback.
+    void update();
+    // Runs the command in Cmd (rewind, step, play...) and refreshes the cameras after a jump.
+    void processInput();
+    void lastFrame();
+    // Frees the frames that aren't save frames, highlights or chapters.
+    void purgeIdleFrames();
+    void stopInstantReplay();
+    void cancelMarkHighlights();
     int maxHighlights(bool allPlayers) const;
     void writeCheckSumStart();
     void eventReset(int index);
