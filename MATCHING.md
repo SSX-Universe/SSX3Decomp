@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,741 | 44.62% |
+| Matching | 6,757 | 44.73% |
 | Partial | 123 | 0.81% |
-| Not started | 8,243 | 54.56% |
+| Not started | 8,227 | 54.46% |
 | **Total** | **15,107** | |
 
-Code matched: 839,464 of 3,330,556 bytes (25.20%).
+Code matched: 841,912 of 3,330,556 bytes (25.28%).
 
 ## Per-file summary
 
@@ -78,6 +78,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
 | `render/particle` | 32 | 1 | 13 | 46 |
 | `sound/icepick/worldtriggermanager` | 33 | 0 | 7 | 40 |
+| `visualfx/avalanche` | 33 | 0 | 7 | 40 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
 | `fe/debugfe` | 30 | 2 | 21 | 53 |
 | `network/gamecomm` | 31 | 0 | 6 | 37 |
@@ -96,11 +97,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/game` | 26 | 0 | 11 | 37 |
 | `fe/ovstates` | 24 | 1 | 12 | 37 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
+| `object/flagnode` | 24 | 0 | 3 | 27 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
 | `fe/festatecharequip` | 23 | 0 | 24 | 47 |
-| `visualfx/avalanche` | 23 | 0 | 17 | 40 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
@@ -115,7 +116,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/crowdsys` | 19 | 0 | 15 | 34 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
 | `movie/ps2/ps2videodriver` | 18 | 0 | 7 | 25 |
-| `object/flagnode` | 18 | 0 | 9 | 27 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `be/beintscore` | 17 | 0 | 6 | 23 |
 | `luno/lunotable` | 17 | 0 | 10 | 27 |
@@ -28272,10 +28272,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flagnode`
 
-18 matching, 0 partial, 9 not started (27 total)
+24 matching, 0 partial, 3 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFlagNode::render` | Matching | 100.00% | 8 |
 | `tFlagSetState::tFlagSetState(void)` | Matching | 100.00% | 24 |
 | `cFlagSet::~cFlagSet(void)` | Matching | 100.00% | 48 |
 | `cFlagSet::AddFlag(tFlagState *, tInstanceRecord *)` | Matching | 100.00% | 304 |
@@ -28284,7 +28285,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFlagManager::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cFlagManager::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cFlagSet::update` | Matching | 99.98% | 408 |
+| `cFlagNode::cFlagNode(int, tInstanceRecord *, tMakeFlagData *)` | Matching | 99.72% | 144 |
 | `cFlagManager::update` | Matching | 98.94% | 400 |
+| `tFlagState::tFlagState(tMakeFlagData *)` | Matching | 98.80% | 336 |
 | `cFlagSet::RemoveFlag(tInstanceRecord *)` | Matching | 97.92% | 192 |
 | `cFlagManager::AddFlag(tInstanceRecord *, tFlagState *)` | Matching | 97.83% | 184 |
 | `cFlagSet::readFromReplayFrame(cBxReplayFrame *)` | Matching | 97.73% | 176 |
@@ -28292,8 +28295,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFlagSet::cFlagSet(void)` | Matching | 96.78% | 128 |
 | `cFlagManager::RemoveFlag(tInstanceRecord *)` | Matching | 96.15% | 104 |
 | `cFlagSet::PurgeMesh` | Matching | 95.79% | 96 |
+| `cFlagNode::~cFlagNode(void)` | Matching | 95.00% | 88 |
 | `cFlagSet::SameKind(tFlagState *, tInstanceRecord *)` | Matching | 95.00% | 80 |
 | `cFlagManager::render` | Matching | 95.00% | 80 |
+| `cFlagNode::cFlagNode(int, cBxReplayFrame *)` | Matching | 92.14% | 56 |
+| `cFlagNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 87.50% | 32 |
 
 ### `object/flexbridgenode`
 
@@ -31313,33 +31319,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/avalanche`
 
-23 matching, 0 partial, 17 not started (40 total)
+33 matching, 0 partial, 7 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tAvalanchePackedFrameData::setPositionOffset(float, float, float)` | Matching | 100.00% | 40 |
+| `compareAvalancheCollisions(void const *, void const *)` | Matching | 100.00% | 56 |
 | `cAvalanche::~cAvalanche(void)` | Matching | 100.00% | 152 |
 | `tAvalanche::calculate` | Matching | 100.00% | 80 |
+| `tAvalanche::getNode(tInstanceRecord *)` | Matching | 100.00% | 48 |
 | `tAvalanche::addGroundCollision(int, tAvalancheNode *)` | Matching | 100.00% | 112 |
 | `tActiveAvalancheNode::update(float)` | Matching | 99.99% | 304 |
+| `cAvalanche::getColour(tInstanceRecord *)` | Matching | 99.98% | 232 |
 | `cAvalanche::init` | Matching | 99.98% | 200 |
 | `cAvalanche::end` | Matching | 99.96% | 192 |
 | `cAvalanche::writeData(bool, int, int, char *, int, int)` | Matching | 99.86% | 280 |
 | `cAvalanche::reset` | Matching | 99.83% | 192 |
 | `cAvalanche::resolve(void *)` | Matching | 99.71% | 112 |
 | `cAvalanche::LoadData` | Matching | 99.67% | 376 |
+| `cAvalanche::triggerAvalanche(int)` | Matching | 99.44% | 728 |
 | `cAvalanche::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.32% | 592 |
 | `tAvalancheNode::fixVelocity(t4Vector &)` | Matching | 99.11% | 456 |
 | `cAvalanche::resolveDataPointers` | Matching | 98.98% | 408 |
 | `cAvalanche::render` | Matching | 98.96% | 416 |
+| `cAvalanche::setAvalancheNodeEmitterData(tInstanceRecord *, tParticleData *)` | Matching | 98.64% | 296 |
 | `cAvalanche::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.83% | 184 |
 | `cAvalanche::getTransform(tInstanceRecord *, t4Matrix &)` | Matching | 97.73% | 176 |
 | `tActiveAvalancheNode::calculateScale(float)` | Matching | 97.62% | 168 |
 | `tActiveAvalanche::end` | Matching | 97.60% | 168 |
 | `cAvalanche::update` | Matching | 97.52% | 184 |
+| `tAvalanchePackedFrameData::setColour(float, float, float)` | Matching | 97.34% | 152 |
 | `tActiveAvalanche::buildArray` | Matching | 97.11% | 152 |
 | `tActiveAvalancheNode::end(bool)` | Matching | 97.06% | 136 |
+| `tActiveAvalancheNode::~tActiveAvalancheNode(void)` | Matching | 96.15% | 104 |
+| `tAvalanchePackedFrameData::setRotation(float, float, float, float)` | Matching | 95.45% | 88 |
 | `cAvalanche::calculate` | Matching | 95.41% | 88 |
 | `cAvalanche::SaveData` | Matching | 92.78% | 72 |
+| `compareAvalancheGroundCollisions(void const *, void const *)` | Matching | 90.00% | 40 |
 
 ### `visualfx/boardsparkfx`
 
