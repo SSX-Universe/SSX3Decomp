@@ -161,6 +161,8 @@ class cScriptCameraController;
 class cCameraJitterer {
 public:
     cCameraJitterer();
+    void updatePositionalJitter(float focusJitter);
+    void updateRollJitter(float rollJitter);
 
     /* 0x00 */ float OldRandomSideJitter;
     /* 0x04 */ float OldRandomUpJitter;
@@ -175,6 +177,23 @@ public:
     /* 0x28 */ float FocusJitterTime;
     /* 0x2C */ float RollJitterTime;
 };
+
+// A manual camera script's current frame (PSP layout).
+struct tSSXFrameCameraManual {
+    /* 0x00 */ float posX;
+    /* 0x04 */ float posY;
+    /* 0x08 */ float posZ;
+    /* 0x0C */ float targetX;
+    /* 0x10 */ float targetY;
+    /* 0x14 */ float targetZ;
+    /* 0x18 */ float roll; // degrees
+    /* 0x1C */ float fov;  // degrees
+    /* 0x20 */ float jitterFocus;
+    /* 0x24 */ float jitterRoll;
+};
+
+class cScriptPlayerEntity;
+void GetSSXCameraManualFrame(cScriptPlayerEntity* entity, tSSXFrameCameraManual* frame);
 
 // An algorithm driven by a script camera. Only the methods used by decompiled code are declared.
 class cScriptAlgorithm : public cCameraAlgorithm {
@@ -204,7 +223,7 @@ public:
     /* 0x40 */ float Roll;
     /* 0x44 */ float Heading;
     /* 0x48 */ float Pitch;
-    /* 0x4C */ char Unknown4C[0x28]; // tSSXFrameCameraManual FrameInfo in the PSP build
+    /* 0x4C */ tSSXFrameCameraManual FrameInfo;
     /* 0x74 */ cCameraJitterer Jitterer; // size 0xB0
 };
 

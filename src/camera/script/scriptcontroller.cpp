@@ -894,5 +894,28 @@ void cScriptManualAlgorithm::snapCurrent()
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", update__22cScriptManualAlgorithm);
+#ifdef SKIP_ASM
+void cScriptManualAlgorithm::update()
+{
+    cScriptPlayerEntity* player = ScriptObj->GetCameraEntity()->GetPlayer();
+    tSSXHeaderCameraManual* header = GetSSXCameraManualHeader(player);
+    const t4Matrix& base = ScriptObj->mBaseTransform;
+    Near = header->nearPlane;
+    Far = header->farPlane;
+    GetSSXCameraManualFrame(player, &FrameInfo);
+    View = deg2rad(FrameInfo.fov);
+    Position = t4Vector(FrameInfo.posX, FrameInfo.posY, FrameInfo.posZ, 1.0f);
+    Position = base * Position;
+    Roll = deg2rad(FrameInfo.roll) + ScriptObj->mBaseRotX;
+    Target = base * t4Vector(FrameInfo.targetX, FrameInfo.targetY, FrameInfo.targetZ, 1.0f);
+
+    t4Vector direction = Target - Position;
+    Heading = EA::Math::fATan2(direction.y, direction.x);
+    Pitch = EA::Math::fATan2(direction.z, ~t2Vector(direction));
+
+    Jitterer.updatePositionalJitter(FrameInfo.jitterFocus);
+    Jitterer.updateRollJitter(FrameInfo.jitterRoll);
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getPose__22cScriptManualAlgorithm);
