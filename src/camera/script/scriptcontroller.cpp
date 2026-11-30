@@ -878,8 +878,20 @@ cScriptManualAlgorithm::cScriptManualAlgorithm()
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", snap__22cScriptManualAlgorithmi);
+#ifdef SKIP_ASM
+void cScriptManualAlgorithm::snap(int viewIndex)
+{
+    update();
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", snapCurrent__22cScriptManualAlgorithm);
+#ifdef SKIP_ASM
+void cScriptManualAlgorithm::snapCurrent()
+{
+    snap(0);
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", update__22cScriptManualAlgorithm);
 
