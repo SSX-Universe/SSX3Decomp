@@ -88,6 +88,7 @@ public:
 class cBankMonitor : public cMonitor {
 public:
     cBankMonitor(eSOUNDDEF_MODE mode);
+    ~cBankMonitor();
 
     // Vtable slots 2-5 (0x483B48) aren't identified yet. Slot 6 positions an instance's sound in opts and
     // returns the squared distance to it (cSSXAudio overrides it).

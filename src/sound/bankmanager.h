@@ -21,6 +21,7 @@ public:
     void Unload();
     void SharedUnload();
     void UnshareBank();
+    void ShareBank(cBankInstance* other);
     void OnBeginAsyncLoad();
     void SyncLoad(char* pFilename, int memflags);
     int OnAsyncMainMemSize();
@@ -43,6 +44,9 @@ public:
 class cBankManager : public cAsyncSys, public cBankMonitor, virtual public cSoundSys {
 public:
     cBankManager(int maxBanks, eSOUNDDEF_MODE mode);
+    ~cBankManager();
+    void BANK_ShareBank(int Bank, int otherBank);
+    void BANK_UnshareBank(int Bank);
     void BANK_Attach(int Bank, char* pMainMemData, int iMainMemSize);
     void ASYNCSYS_OnBeginAsyncLoad(int userHandle);
     void* ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int memflags);

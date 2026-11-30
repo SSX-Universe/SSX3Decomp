@@ -16,6 +16,9 @@ extern "C" {
 // Returns the buffer, or 0 if the file couldn't be read.
 char* FILE_loadsize(const char* name, int* size, int memFlags);
 
+// The same for a file that may be packed.
+char* FILE_loadsizez(const char* name, int* size, int memFlags);
+
 // Loads a whole file into a newly allocated buffer. Returns the buffer, or 0 if the file couldn't be read.
 char* FILE_load(const char* name, int memFlags);
 
