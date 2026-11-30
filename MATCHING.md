@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,727 | 44.53% |
-| Partial | 122 | 0.81% |
-| Not started | 8,258 | 54.66% |
+| Matching | 6,741 | 44.62% |
+| Partial | 123 | 0.81% |
+| Not started | 8,243 | 54.56% |
 | **Total** | **15,107** | |
 
-Code matched: 837,288 of 3,330,556 bytes (25.14%).
+Code matched: 839,464 of 3,330,556 bytes (25.20%).
 
 ## Per-file summary
 
@@ -138,6 +138,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/spincontrol` | 12 | 2 | 5 | 19 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
+| `main/crowdman2d` | 13 | 1 | 0 | 14 |
 | `movie/movieplayer` | 14 | 0 | 5 | 19 |
 | `replay/playbackman` | 14 | 0 | 6 | 20 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
@@ -900,6 +901,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002124C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002212C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00229E20` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00229E58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00229F80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233B88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236AF0` | 1 | 0 | 0 | 1 |
@@ -12462,11 +12464,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00229E20(void*, cReplayFramePtr*)` | Matching | 92.86% | 56 |
+| `cCrowdMan2d::func_00229E20(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_00229E58`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCrowdMan2d::func_00229E58(cReplayFramePtr *)` | Matching | 100.00% | 216 |
 
 ### `_Unknown/func_00229F30`
 
@@ -27449,7 +27455,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/crowdman2d`
 
-0 matching, 0 partial, 14 not started (14 total)
+13 matching, 1 partial, 0 not started (14 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCrowdMan2d::func_002292E0` | Matching | 100.00% | 184 |
+| `cCrowdMan2d::func_00229398` | Matching | 100.00% | 112 |
+| `cCrowdMan2d::func_00229788(tResourceID)` | Matching | 100.00% | 80 |
+| `cCrowdMan2d::func_002297D8(tResourceID)` | Matching | 100.00% | 72 |
+| `cCrowdMan2d::func_00229B90(int)` | Matching | 100.00% | 24 |
+| `cCrowdMan2d::cCrowdMan2d(void)` | Matching | 99.98% | 248 |
+| `cCrowdMan2d::func_00229530` | Matching | 99.22% | 520 |
+| `cCrowdMan2d::func_00229820(tResourceID, int, int)` | Matching | 98.33% | 240 |
+| `cCrowdMan2d::func_00229408(unsigned int)` | Matching | 97.22% | 144 |
+| `cCrowdMan2d::func_002294C8` | Matching | 96.15% | 104 |
+| `cCrowdMan2d::~cCrowdMan2d(void)` | Matching | 96.12% | 104 |
+| `cCrowdMan2d::func_00229910(int, tResourceID)` | Partial | 95.61% | 640 |
+| `cCrowdMan2d::func_00229738(t4Vector const &, int)` | Matching | 95.00% | 80 |
+| `cCrowdMan2d::func_00229498` | Matching | 91.67% | 48 |
 
 ### `main/game`
 

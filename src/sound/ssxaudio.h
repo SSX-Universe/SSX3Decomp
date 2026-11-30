@@ -57,6 +57,8 @@ extern int D_00536730[];
 void SSXAUDIO_DeInit();
 // Called before every sound is destroyed (unnamed).
 void func_002A7718(class cSSXAudio* audio); // sound/crowdsys (unnamed)
+// The crowd intensity of one view (sound/crowdsys, unnamed); the 2D crowd manager uses it as its level.
+int func_002A77C8(class cSSXAudio* audio, int view);
 // A bit for a rider identity, or 0 (sound/ssxSpeech); see docs/unnamed_symbols.md.
 int func_0029F2B0(int identity, int flag);
 

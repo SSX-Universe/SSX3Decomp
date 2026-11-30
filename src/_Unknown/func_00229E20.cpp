@@ -2,11 +2,10 @@
 #include "main/crowdman2d.h"
 #include "replay/frameptr.h"
 
-INCLUDE_ASM("_Unknown/func_00229E20", func_00229E20__FPvP15cReplayFramePtr);
+INCLUDE_ASM("_Unknown/func_00229E20", func_00229E20__11cCrowdMan2dP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void func_00229E20(void* manager, cReplayFramePtr* data)
+void cCrowdMan2d::func_00229E20(cReplayFramePtr* data)
 {
-    data->write(static_cast<tUnknownCrowd2DManager*>(manager)->ReplayData,
-                sizeof(static_cast<tUnknownCrowd2DManager*>(manager)->ReplayData));
+    data->write(reinterpret_cast<const char*>(mSlots), sizeof(mSlots));
 }
 #endif

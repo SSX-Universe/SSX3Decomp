@@ -35,6 +35,7 @@ void func_002DB700(void* object, int flags);
 void func_002DB748();
 int func_002DB890(int* object);
 void* func_002DB980(void* data);
+void func_002DBAC0(void* anim); // advances a crowd animation
 void* func_002DB9C8(void* memory, void* data);
 int func_002DBA08(void* object, int frame, int numFrames, eAnimPlayType* playType);
 

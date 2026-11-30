@@ -195,8 +195,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00266DF8` `func_00266DF8(void*)` and `0x004A33F4` `D_004A33F4` (gp+0x304): cGameComm::displayError passes the global to the function when it is set (the PSP calls stopSyncInput at that point).
 - `0x00258CB0` `cGameComm::func_00258CB0()`: called by displayError before it drops the connection.
 - D_004A11C8: small-data instance pointer of an unnamed back end interface (by its place in cBELibrary::~cBELibrary, slot 9 of eBE_Interface; slot 13 was cBERewardInterface::instance).
-- `0x00229408` `func_00229408(void*, unsigned int)` (main/crowdman2d): called by `cGame::sectionUnloading` with the object in the small-data pointer `D_004A2A00` and the section number (next to cCrowdMan3d::func_00343C08 on TheCrowdMan3d). The PSP version has no such call.
-- `0x00229E20`/`0x00229E58` `(void*, cReplayFramePtr*)` (main/crowdman2d area): the replay save/restore of the manager in `D_004A2A00`, called by `cReplay::saveFrame`/`restoreFrame` (next to cCrowdMan3d's func_003441A8/func_00344240). The PSP version has no such calls.
 - `func_00136F30__14cWipeoutMotion`, `func_00137138__14cWipeoutMotion`: called first by cWipeoutMotion::step and
   ::resolve. The PSP inlines a loop over the yardsale items there (cYardsaleItem::stepMotion / resolveMotion), so
   these are likely the PS2's out-of-line versions of that loop; no PSP name.
@@ -284,7 +282,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - main/aivisualeffectsmenu: `0x004D1C88` `D_004D1C88` (cAvalancheMenu), the page that cAIVisualEffectsMainMenu's "Avalanche Effects" item opens.
 - `0x004A4540` `D_004A4540` (gp+0x1450, main/ssxapp): set by cSSXApp::parseCommandLine to 1 when -nohud cleared cSSXApp+0x64, else 0.
 - `0x0045AFE8` `D_0045AFE8` (int[3][4]): the collectibles targets per peak and medal that cBERewardInterface::calculateNextCollectiblesLevel reads.
-- main/crowdman2d: `0x00229E20` `func_00229E20(void* manager, cReplayFramePtr*)` writes the 2D crowd manager's 0x200 bytes at 0x8 to a replay frame.
 - fe/festatecareerstats: `func_001F60E0` and `func_001F6490` (cFEStateCareerStats members): fill the race (page 1) and freestyle (page 2) lists; setupMenuFocus calls them.
 - `0x001D2638` `func_001D2638__19cFEStateVideoPlayer` (fe/festaterewards): called by `onUpdate` once the movie has finished or a stop was asked for.
 - fe (cFEStateMPCircuit): `func_001A34A0__17cFEStateMPCircuitP8cUIThing`, called by onCreateScreen with the screen's "ListBox" object.
@@ -393,3 +390,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/festatenetaccount: `cFEStateNetMessenger` and `cFEStateReadMessagePopup` (July 17 vtable names; allocation tag "cFEStateNetMessenger") keep func_ placeholders for their unnamed methods; the declarations in fe/festatenetaccount.h describe them. `BuddyMan::func_unknownInstance()` (online/lobbyman.h) is the inline every caller expands (make the instance, reconnect, reset the lobby); no name is known. The other new BuddyMan func_ members are described there too.
 - fe/festatenetaccount: `func_001A83D8` (free function) scrolls a cUITextScroll back to where it was after its text is rebuilt. `cUITextScroll::func_003A19F8(const char*)` adds a string and `func_003A1F90(int)` drops one (called to trim old lines).
 
+- main/crowdman2d: the class cCrowdMan2d (named from the July 17 "!TheCrowdMan2d" assert and getCrowdMan2d__C5cGame; the PSP build has no 2D crowd) has only placeholder method names, func_002292E0 to func_00229E58 (declared with one-line descriptions in crowdman2d.h). Its structs tUnknownCrowd2DSlot, tUnknownCrowd2DArea and tUnknownCrowd2DFlash have no source names. D_00536690 is the tMaterialRecord it gives the crowd meshes.
+- `func_002DBAC0(void*)` (visualfx/crowdrender2d, was `cCrowdAnim2D_update`): advances the 2D crowd animation object. `func_002A77C8(cSSXAudio*, int)` (sound/crowdsys range): the crowd intensity of a view. cGraphicsMan slot 97 (UnknownVirtual97) gives a mesh quad's corners, texture coordinates and colours.

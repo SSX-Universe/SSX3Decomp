@@ -19,6 +19,7 @@ class cCamera;
 class cInstanceMan;
 class cSurfPropCache;
 class cWorldSound;
+class cCrowdMan2d;
 class cCrowdMan3d;
 
 // Owns the cameras of the player views. Layout from the PSP debug info, checked against PS2 code (the PS2
@@ -167,7 +168,7 @@ public:
     cVisualEffectsObjNode* getVisualEffectsObjNode() { return VisualEffectsMan; }
     cSnowFall* getSnowFall() { return SnowFall; }
     // Unnamed (see docs/unnamed_symbols.md).
-    void* func_00244328() { return Unknown38; }
+    cCrowdMan2d* func_00244328() { return Unknown38; }
     void* func_00244330() { return Unknown3C; }
     // Unnamed: updates the stream focus, and flags the stream as paused when it isn't ready.
     bool func_00244888();
@@ -205,7 +206,7 @@ public:
     /* 0x2C */ cFXLoader* FXLoader; // PSP 0x34
     /* 0x30 */ cWScriptMan* WScriptMan;
     /* 0x34 */ cPlaybackMan* PlaybackMan;
-    /* 0x38 */ void* Unknown38; // restarted by func_00229498
+    /* 0x38 */ cCrowdMan2d* Unknown38; // restarted by func_00229498
     /* 0x3C */ cCrowdMan3d* Unknown3C; // restarted by func_00343BC0
     /* 0x40 */ cMultiParticleMan* MultiParticleMan;
     /* 0x44 */ cSurfPropCache* SurfPropCache;
