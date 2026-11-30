@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,493 | 49.60% |
+| Matching | 7,511 | 49.72% |
 | Partial | 168 | 1.11% |
-| Not started | 7,446 | 49.29% |
+| Not started | 7,428 | 49.17% |
 | **Total** | **15,107** | |
 
-Code matched: 1,089,776 of 3,330,556 bytes (32.72%).
+Code matched: 1,098,072 of 3,330,556 bytes (32.97%).
 
 ## Per-file summary
 
@@ -34,11 +34,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 108 | 3 | 9 | 120 |
 | `wscript/wscriptman` | 105 | 3 | 1 | 109 |
 | `fe/festatenetconfig` | 103 | 1 | 40 | 144 |
+| `be/beintreward` | 99 | 1 | 1 | 101 |
 | `camera/script/scriptcontroller` | 96 | 0 | 6 | 102 |
 | `sound/ssxSpeech` | 90 | 4 | 8 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
-| `be/beintreward` | 88 | 1 | 12 | 101 |
 | `ai/rider` | 76 | 5 | 33 | 114 |
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
 | `wscript/wscriptfunc` | 70 | 7 | 8 | 85 |
@@ -54,11 +54,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 56 | 1 | 3 | 60 |
 | `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
 | `replay/replay` | 53 | 2 | 0 | 55 |
+| `be/beintplayer` | 54 | 0 | 2 | 56 |
 | `fe/ovstatemap` | 51 | 3 | 5 | 59 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
 | `sound/streamsys` | 51 | 0 | 6 | 57 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
-| `be/beintplayer` | 48 | 0 | 8 | 56 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `be/beintstat` | 47 | 0 | 0 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
@@ -745,6 +745,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0014DC40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014DC50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001523E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB10` | 1 | 0 | 0 | 1 |
@@ -6736,7 +6737,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001523E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEProfileLib::func_001523E8(eBEPeakID)` | Matching | 93.89% | 72 |
 
 ### `_Unknown/func_00152460`
 
@@ -25273,17 +25278,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintplayer`
 
-48 matching, 0 partial, 8 not started (56 total)
+54 matching, 0 partial, 2 not started (56 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBENewPlayerInterface::cBENewPlayerInterface(void)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::isFirstTimeWC(int) const` | Matching | 100.00% | 120 |
 | `cBENewPlayerInterface::setFirstTimeOnTrack(bool, int, eBELocationID) const` | Matching | 100.00% | 152 |
+| `cBENewPlayerInterface::hasVisitedPeakWC(int, eBEPeakID) const` | Matching | 100.00% | 136 |
+| `cBENewPlayerInterface::hasPlayedEvent(int, eBELocationID, eBEGameEvent) const` | Matching | 100.00% | 160 |
 | `cBENewPlayerInterface::isPeakLocked(int, eBECharacters, eBEPeakID) const` | Matching | 100.00% | 120 |
 | `cBENewPlayerInterface::isPeakLocked(int, eBEPeakID) const` | Matching | 100.00% | 104 |
 | `cBENewPlayerInterface::isRivalChallengePlayed(int, eBEPeakID, bool) const` | Matching | 100.00% | 464 |
 | `cBENewPlayerInterface::setRivalChallengePlayed(int, eBEPeakID, bool, bool)` | Matching | 100.00% | 432 |
+| `cBENewPlayerInterface::isRivalEventLocked(int)` | Matching | 100.00% | 528 |
+| `cBENewPlayerInterface::setRivalEventLocked(int, eBECharacters, eBEPeakID, bool, bool)` | Matching | 100.00% | 448 |
 | `cBENewPlayerInterface::getLastHub(int) const` | Matching | 100.00% | 120 |
 | `cBENewPlayerInterface::func_00146F40(int, char const *)` | Matching | 100.00% | 72 |
 | `cBENewPlayerInterface::setRiderCheatCharID(int, int)` | Matching | 100.00% | 64 |
@@ -25298,6 +25307,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::resetFromMissionMan(int)` | Matching | 100.00% | 112 |
 | `cBENewPlayerInterface::getHumanRider(bool)` | Matching | 99.76% | 168 |
 | `cBENewPlayerInterface::isRivalEventLocked(int, eBECharacters, eBEPeakID, bool)` | Matching | 99.14% | 464 |
+| `cBENewPlayerInterface::func_00146F88(int)` | Matching | 98.69% | 432 |
+| `cBENewPlayerInterface::setPeakLocked(int, eBEPeakID, bool)` | Matching | 98.21% | 224 |
 | `cBENewPlayerInterface::submit` | Matching | 98.20% | 224 |
 | `cBENewPlayerInterface::discard` | Matching | 97.83% | 184 |
 | `cBENewPlayerInterface::getPlayerName(int) const` | Matching | 97.48% | 176 |
@@ -25328,7 +25339,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-88 matching, 1 partial, 12 not started (101 total)
+99 matching, 1 partial, 1 not started (101 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25343,6 +25354,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getConceptArts(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getToys(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getVideos(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::func_00156C70(int, int, int) const` | Matching | 100.00% | 624 |
+| `cBERewardInterface::func_00156EE0(int, int) const` | Matching | 100.00% | 416 |
 | `cBERewardInterface::getTotalNumPosters(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getTotalNumTradingCards(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getTotalNumConceptArts(void) const` | Matching | 100.00% | 32 |
@@ -25381,18 +25394,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::calculateNextCollectiblesLevel(int, int, int) const` | Matching | 100.00% | 216 |
 | `cBERewardInterface::calculateNextBigChallengesLevel(int, int, int) const` | Matching | 100.00% | 216 |
 | `cBERewardInterface::getTotalNumUserAwards(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::awardUserPeakPass(int, int, int, eBEPeakID) const` | Matching | 100.00% | 288 |
 | `cBERewardInterface::awardUserTrophy(int, int, eBEPeakID, eBETrophyID) const` | Matching | 100.00% | 120 |
 | `cBERewardInterface::awardUserCash(int, unsigned int) const` | Matching | 100.00% | 104 |
-| `cBERewardInterface::func_00159C68(int, int) const` | Matching | 100.00% | 104 |
+| `cBERewardInterface::awardUserBigChallenge(int, int) const` | Matching | 100.00% | 352 |
+| `cBERewardInterface::awardUser(int, int) const` | Matching | 100.00% | 104 |
 | `cBERewardInterface::isAwardReceived(int, int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::awardUser(int, int, int) const` | Matching | 99.92% | 1552 |
+| `cBERewardInterface::getRandomLockedRewardIndex(int, int, int) const` | Matching | 99.90% | 400 |
 | `cBERewardInterface::buyReward(int, int, int, int, bool) const` | Matching | 99.77% | 176 |
+| `cBERewardInterface::calculateUserTrackMedalRewards(int, int, eBEGameEvent, eBELocationID, eBEMedalID) const` | Matching | 99.67% | 1480 |
+| `cBERewardInterface::awardUserCash(int, int, unsigned int) const` | Matching | 98.95% | 392 |
 | `cBERewardInterface::isTrophyOwned(int, int, int, int) const` | Matching | 98.91% | 368 |
+| `cBERewardInterface::awardUserCollectible(int, int) const` | Matching | 98.89% | 360 |
 | `cBERewardInterface::buyPoster(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buyTradingCard(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buyConceptArt(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buyToy(int, int, int, bool) const` | Matching | 98.65% | 296 |
+| `cBERewardInterface::getAwardTrophyCategory(int, int, eBEPeakID, eBETrophyID) const` | Matching | 98.33% | 240 |
 | `cBERewardInterface::clearUserAwards(void) const` | Matching | 98.30% | 240 |
 | `cBERewardInterface::buySong(int, int, int, bool) const` | Matching | 97.92% | 192 |
+| `cBERewardInterface::getTrackTrophyID(eBEGameEvent, eBELocationID) const` | Matching | 97.92% | 192 |
 | `cBERewardInterface::isRewardOwned(int, int, int, int) const` | Matching | 97.50% | 176 |
 | `cBERewardInterface::calculateNextEarningsLevel(int, int) const` | Matching | 97.50% | 160 |
 | `cBERewardInterface::getNumOwnedRewards(int, int, int) const` | Matching | 97.38% | 168 |
