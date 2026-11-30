@@ -11,6 +11,10 @@ public:
     // PSP names.
     float getAccelerationAttrib(int rider, int unknown) const;
     float getStrikingAttrib(int rider, int unknown) const;
+    float getLandingAttrib(int rider, int level) const;
+    float getBalanceAttrib(int rider, int level) const;
+    float getRecoveryAttrib(int rider, int level) const;
+    char getStatFromProfile(int profile, int stat);
     float getSpeedAttrib(int rider, int unknown) const;
     bool shouldCelebrateTrick(int rider, int trick) const;
     int getStatLevel(int rider) const;

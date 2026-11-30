@@ -44,7 +44,32 @@ void cBEStatInterface::discard()
 }
 #endif
 
-INCLUDE_ASM("be/beintstat", func_00148158);
+INCLUDE_ASM("be/beintstat", getStatFromProfile__16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+// One saved attribute level of a profile's character (0-6 in tBEStatDB order); -1 for any other index.
+char cBEStatInterface::getStatFromProfile(int profile, int stat)
+{
+    int character = cBELibrary::getCharacterID(profile);
+    switch (stat) {
+    case 0:
+        return cBELibrary::profileLib[profile][character].statDB.cSpeed;
+    case 1:
+        return cBELibrary::profileLib[profile][character].statDB.cAccel;
+    case 2:
+        return cBELibrary::profileLib[profile][character].statDB.cTrick;
+    case 3:
+        return cBELibrary::profileLib[profile][character].statDB.cEdging;
+    case 4:
+        return cBELibrary::profileLib[profile][character].statDB.cSpin;
+    case 5:
+        return cBELibrary::profileLib[profile][character].statDB.cToughness;
+    case 6:
+        return cBELibrary::profileLib[profile][character].statDB.cStability;
+    default:
+        return -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", func_001482D0__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
@@ -407,16 +432,118 @@ float cBEStatInterface::getCollisionAttrib(int rider, int level) const
 #endif
 
 INCLUDE_ASM("be/beintstat", getStrikingAttrib__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+float cBEStatInterface::getStrikingAttrib(int rider, int level) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    if (cBENewPlayerInterface::isMissionMan(rider)) {
+        return 0.5f;
+    }
+    int value;
+    if (level > 0) {
+        value = level;
+    } else {
+        value = currentStat[profile][character].cToughness / 5;
+    }
+    return static_cast<float>(value) / cBELibrary::statDefault[character].cMaxToughness;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00149120);
+INCLUDE_ASM("be/beintstat", getLandingAttrib__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+float cBEStatInterface::getLandingAttrib(int rider, int level) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    if (cBENewPlayerInterface::isMissionMan(rider)) {
+        return 0.5f;
+    }
+    int value;
+    if (level > 0) {
+        value = level;
+    } else {
+        value = currentStat[profile][character].cStability / 5;
+    }
+    return static_cast<float>(value) / cBELibrary::statDefault[character].cMaxStability;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00149208);
+INCLUDE_ASM("be/beintstat", getBalanceAttrib__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+float cBEStatInterface::getBalanceAttrib(int rider, int level) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    if (cBENewPlayerInterface::isMissionMan(rider)) {
+        return 0.5f;
+    }
+    int value;
+    if (level > 0) {
+        value = level;
+    } else {
+        value = currentStat[profile][character].cStability / 5;
+    }
+    return static_cast<float>(value) / cBELibrary::statDefault[character].cMaxStability;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_001492F0);
+INCLUDE_ASM("be/beintstat", getRecoveryAttrib__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+float cBEStatInterface::getRecoveryAttrib(int rider, int level) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    if (cBENewPlayerInterface::isMissionMan(rider)) {
+        return 0.5f;
+    }
+    int value;
+    if (level > 0) {
+        value = level;
+    } else {
+        value = currentStat[profile][character].cStability / 5;
+    }
+    return static_cast<float>(value) / cBELibrary::statDefault[character].cMaxStability;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getAccelerationAttrib__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+float cBEStatInterface::getAccelerationAttrib(int rider, int level) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    if (cBENewPlayerInterface::isMissionMan(rider)) {
+        return 0.5f;
+    }
+    int value;
+    if (level > 0) {
+        value = level;
+    } else {
+        value = currentStat[profile][character].cAccel / 5;
+    }
+    return static_cast<float>(value) / cBELibrary::statDefault[character].cMaxAccel;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getSpeedAttrib__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+float cBEStatInterface::getSpeedAttrib(int rider, int level) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    if (cBENewPlayerInterface::isMissionMan(rider)) {
+        return 0.5f;
+    }
+    int value;
+    if (level > 0) {
+        value = level;
+    } else {
+        value = currentStat[profile][character].cSpeed / 5;
+    }
+    return static_cast<float>(value) / cBELibrary::statDefault[character].cMaxSpeed;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getSpinAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
