@@ -163,6 +163,8 @@ public:
     cCameraJitterer();
     void updatePositionalJitter(float focusJitter);
     void updateRollJitter(float rollJitter);
+    t4Vector func_00160228(float heading, float pitch); // the positional shake (see docs/unnamed_symbols.md)
+    float func_001603F0();                              // the roll shake
 
     /* 0x00 */ float OldRandomSideJitter;
     /* 0x04 */ float OldRandomUpJitter;
@@ -634,6 +636,12 @@ public:
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
     virtual ~cRelativeChaseAlgorithm();
     virtual float getRestDrop();
+
+    /* 0x390 */ float Angle;       // PSP name
+    /* 0x394 */ bool Initialized;  // PSP name
+    /* 0x398 */ char Unknown398[0x8];
+    /* 0x3A0 */ t4Vector LastLook;         // PSP name
+    /* 0x3B0 */ t4Vector LastCamTargetPos; // PSP name
 };
 
 class cMatrixChaseAlgorithm : public cLookAtChaseAlgorithm {
@@ -644,6 +652,8 @@ public:
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
     virtual ~cMatrixChaseAlgorithm();
     virtual float getRestDrop();
+
+    /* 0x390 */ float LastAngle; // PSP name
 };
 
 class cManualChaseAlgorithm : public cLookAtChaseAlgorithm {
@@ -709,13 +719,23 @@ public:
 // A camera on a spline (PSP name; derives from cLookAtChaseAlgorithm on the PS2, by its vtable).
 class cSplineCamAlgorithm : public cLookAtChaseAlgorithm {
 public:
-    cSplineCamAlgorithm(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& p3, const float t0,
-                        const float t1, const float t2, const float t3);
+    cSplineCamAlgorithm(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& p3,
+                        const float totalTime, const float leadDistance, const float heightOffset, const float view);
     virtual void snap(int viewIndex);
     virtual void update();
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
     virtual ~cSplineCamAlgorithm();
     virtual float getRestDrop();
+
+    // Names from the PSP build.
+    /* 0x390 */ cCubicSplineInterpolant XOfT;
+    /* 0x39C */ cCubicSplineInterpolant YOfT;
+    /* 0x3A8 */ cCubicSplineInterpolant ZOfT;
+    /* 0x3B4 */ float TotalTime;
+    /* 0x3B8 */ float LastEvaluatedTime;
+    /* 0x3BC */ float Speed;
+    /* 0x3C0 */ float LeadDistance;
+    /* 0x3C4 */ float HeightOffset;
 };
 
 #endif /* CAMERA_CAMERAALGORITHMS_H */
