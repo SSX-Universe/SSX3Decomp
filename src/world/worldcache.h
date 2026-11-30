@@ -51,7 +51,7 @@ struct tWorldMemBlock {
 class cWorldBlockAllocator {
 public:
     ~cWorldBlockAllocator();
-    tWorldMemBlock* getNewBlock(); // PSP name
+    tWorldMemBlock* getFreeBlock(); // PSP name
     void init(unsigned int numBlock, unsigned int blockSize);
     void releaseBlock(tWorldMemBlock* block);
 
@@ -84,10 +84,11 @@ public:
     ~cSectionBlockAllocator();
     void releaseBlocks();
     void* allocate(unsigned int size, int flags); // PSP name (0x3A7878)
-    // Puts a fresh block at the head of the section's list and makes it the one to allocate from.
+    // Puts a fresh block at the head of the section's list and makes it the one to allocate from (the PSP has this
+    // out of line as cSectionBlockAllocator::getNewBlock; the name below is descriptive).
     void addNewBlock()
     {
-        tWorldMemBlock* block = m_pBlockAllocator->getNewBlock();
+        tWorldMemBlock* block = m_pBlockAllocator->getFreeBlock();
         block->iOffset = 0;
         block->iPad = 0;
         block->pNext = m_pAllocBlocks;

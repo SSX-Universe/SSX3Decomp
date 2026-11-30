@@ -41,10 +41,10 @@ cWorldBlockAllocator::~cWorldBlockAllocator()
 }
 #endif
 
-INCLUDE_ASM("world/worldcache", getNewBlock__20cWorldBlockAllocator);
+INCLUDE_ASM("world/worldcache", getFreeBlock__20cWorldBlockAllocator);
 #ifdef SKIP_ASM
 // Takes the first block off the free list.
-tWorldMemBlock* cWorldBlockAllocator::getNewBlock()
+tWorldMemBlock* cWorldBlockAllocator::getFreeBlock()
 {
     tWorldMemBlock* block = m_pFreeBlocks;
     m_pFreeBlocks = block->pNext;

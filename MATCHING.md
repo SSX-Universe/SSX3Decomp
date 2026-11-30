@@ -32558,7 +32558,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cWorldBlockAllocator::getNewBlock` | Matching | 100.00% | 40 |
+| `cWorldBlockAllocator::getFreeBlock` | Matching | 100.00% | 40 |
 | `cWorldBlockAllocator::releaseBlock(tWorldMemBlock *)` | Matching | 100.00% | 32 |
 | `cSectionBlockAllocator::allocate(unsigned int, int)` | Matching | 100.00% | 424 |
 | `cWorldMemoryMan::~cWorldMemoryMan(void)` | Matching | 100.00% | 112 |
