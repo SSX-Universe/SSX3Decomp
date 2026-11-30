@@ -1,6 +1,7 @@
 #ifndef UI_UISCREEN_H
 #define UI_UISCREEN_H
 
+#include <string.h>
 #include "common.h"
 #include "ui/uithing.h"
 #include "ui/uithread.h"
@@ -150,6 +151,27 @@ public:
     /* 0x7C */ cUIThing* mpUpArrow; // PSP 0x88
     /* 0x80 */ cUIThing* mpDownArrow;
     /* 0x84 */ cUIThing* mpHideOnEmpty;
+    /* 0x88 */ int mUnknown88; // the chat room sets 2
+    // Two names of up to 24 characters ("hlu1"/"hld1" style).
+    /* 0x8C */ char mszUpHighlight[0x19];
+    /* 0xA5 */ char mszDownHighlight[0x19];
+    // Inline in retail; a name that doesn't fit leaves an empty string (no source names).
+    void setUpHighlight(const char* name)
+    {
+        if (strlen(name) >= sizeof(mszUpHighlight)) {
+            mszUpHighlight[0] = 0;
+        } else {
+            strcpy(mszUpHighlight, name);
+        }
+    }
+    void setDownHighlight(const char* name)
+    {
+        if (strlen(name) >= sizeof(mszDownHighlight)) {
+            mszDownHighlight[0] = 0;
+        } else {
+            strcpy(mszDownHighlight, name);
+        }
+    }
     void setValues(int offset, int numVisible, int num);
     void setScrollVisibile(bool visible);
 };

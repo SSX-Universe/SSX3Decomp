@@ -67,6 +67,7 @@ public:
     void func_001A9890(const char* text);
     const char* func_001A98B0();
     void func_001A9A18(cUIListBox* list, int no);
+    void func_001A9B58();
     void func_001AB108();
     void func_001AB178(int event);
     void func_001AB288(int event);
@@ -119,7 +120,7 @@ protected:
 
 public:
     cUnknownFEStateNet46B6F8(cUIEngine* engine, cUIState* parentState);
-    virtual ~cUnknownFEStateNet46B6F8();
+    virtual ~cUnknownFEStateNet46B6F8() {} // inline in retail (copy at 0x001DE918)
     virtual void onCreateScreen();
     virtual bool func_001DE870();
     virtual void updateSkip();

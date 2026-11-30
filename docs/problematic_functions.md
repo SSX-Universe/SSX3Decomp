@@ -53,6 +53,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/festateruleselect | `onGainFocus__22cFEStateBraggingRightsP8cUIState` | 93.78% | equivalent | Branch layout of the two "waiting" tests only (after the first playFrame retail jumps past the second test) |
 | fe/festateruleselect | `func_00194080__22cFEStateBraggingRights` | 88.70% | equivalent | The same two tests; ours threads or re-tests one branch differently from retail |
 | fe/festatenetaccount | `func_001AC408__21cFEUseExistingAccount` | 90.00% | equivalent | Same two checks; retail builds the result with `li v1,1` and `movz v1,zero,v0`, ours with `sltu` |
+| fe/festatenetconfig | `func_001B1A08__29cFEStateOnlineCharacterSelectbT1` | 92.50% | equivalent | Same code; the registers differ where the 5-bit draw layer is put back into mAttr |
 | sound/ssxSpeech | `func_002A26F0__9cSSXAudioii` | 98.69% | equivalent | Only the second argument's select: retail keeps 1 in a saved register for both selects (movn, movn); ours builds the second with movz from a scratch register. Tried (10): if/ternary forms and statement orders |
 | sound/ssxSpeech | `func_002A1028__9cSSXAudioi` | 97.08% | equivalent | Retail sets the early return value 1 in the bltz delay slot; ours moves the call setup there. Tried (12): early returns, nested and combined ifs, result locals |
 | object/crowdman3d | `func_003443A8__22tUnknownCrowd3DSection` | 99.37% | equivalent | The same three-short clear as setupTexFlip (object/texflipmodifier): retail walks up from record+2, ours down from record+6. Tried an explicit pointer walk (98.44%), a down-counting k, an array reference |
@@ -756,4 +757,10 @@ Left over from the ps2graphicsman groups (#3149-#3179); none has C++ yet. What e
 Same instructions; retail keeps `this` in s0 and the channel in s1, ours the other way round (and the same sibling,
 `func_002B1268`, matches). Tried: a local for mStreamSys, declaring then assigning the channel, a void* copy of
 instance->mPtr, a float delay, a switch and an early-return form (all the same or worse).
+## fe/festatenetconfig: `func_001B1A08__29cFEStateOnlineCharacterSelectbT1` (92.50%)
+
+Retail loads mAttr into `a0`, shifts the layer into `v0` and builds the new word in `v1`; ours loads into `v0`, copies
+it to `a0` and builds the word in `v0`. Tried: ternary and if/else on the layer, int, unsigned and char locals,
+setDrawLayer, compound assignment per branch, a reference to mAttr and two locals. setColour only matches the order
+when the colour is set inside the argument (comma expression or a helper returning a reference).
 

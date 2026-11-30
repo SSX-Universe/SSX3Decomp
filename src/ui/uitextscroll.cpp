@@ -137,7 +137,7 @@ unsigned short cUITextScroll::allocLine()
 }
 #endif
 
-INCLUDE_ASM("ui/uitextscroll", func_003A19F8);
+INCLUDE_ASM("ui/uitextscroll", func_003A19F8__13cUITextScrollPCc);
 
 INCLUDE_ASM("ui/uitextscroll", addUnicodeString__13cUITextScrollPCUs);
 #ifdef SKIP_ASM
