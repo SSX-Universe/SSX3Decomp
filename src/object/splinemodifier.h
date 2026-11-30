@@ -125,6 +125,7 @@ public:
     virtual const t4Matrix* getRootTransform();
     virtual void setRadius(float radius);
     virtual bool isRootTransformDirty() const;
+    virtual void updateRootTransform();
     virtual int getTransformType() const;
     void update();
     void signal(int signal, float value);

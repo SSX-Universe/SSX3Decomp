@@ -18,7 +18,7 @@ void cSpline::init(tResourceID splineId)
 }
 #endif
 
-INCLUDE_ASM("object/spline3d", func_00345248);
+INCLUDE_ASM("object/spline3d", getPos__7cSplinefR8t4VectorN22);
 
 INCLUDE_ASM("object/spline3d", func_00345320);
 

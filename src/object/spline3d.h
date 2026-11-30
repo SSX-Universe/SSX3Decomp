@@ -57,6 +57,8 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
     void draw(const tARGB& colour);
+    // The point, direction and change of direction at distance along the spline (PSP name).
+    void getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& ddir);
 
     // The saved state (cSplineState in the PSP build).
     /* 0x00 */ tResourceID SplineId;
