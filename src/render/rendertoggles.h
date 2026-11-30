@@ -1,1 +1,58 @@
-//Known file in project
+#ifndef RENDER_RENDERTOGGLES_H
+#define RENDER_RENDERTOGGLES_H
+
+#include "common.h"
+
+// Debug-menu render switches (PSP names).
+class cRenderToggles {
+public:
+    static int m_AIUpdatesPerRender;
+    static int m_DisplayRenderStats;
+    static int m_ResetStats;
+    static int m_UseSmallTexture0;
+    static int m_UseSmallTexture1;
+    static int m_DisablePatches;
+    static int m_DisablePatchReflection;
+    static int m_DisablePatchShadow;
+    static int m_DisableSparkles;
+    static int m_DisableLineStrips;
+    static int m_DisableTriStrips;
+    static int m_DisableTransformStrips;
+    static int m_DisableMeshes;
+    static int m_DisableMeshReflection;
+    static int m_DisableStaticEmitters;
+    static int m_DisableDynamicEmitters;
+    static int m_DisableDynamicColourEmitters;
+    static int m_DisableSprites;
+    static int m_Disable3DSprites;
+    static int m_DisableTextureRects;
+    static int m_DisablePlayerStrips;
+    static int m_DisableShadows;
+    static int m_DisableBoardTrail;
+    static int m_DisableAIBoardTrail;
+    static int m_DisableVisibilityRects;
+    static int m_DisableSnowFall;
+    static int m_DisableBoardWake;
+    static int m_DisableSkyBox;
+    static int m_DisableCharacterSpecular;
+    static int m_DisableAIVisualFX;
+    static int m_DisableBoundingBoxes;
+    static int m_UseReflectionVector;
+    static int m_DisableHUD;
+    static int m_TestTunnel;
+    static float m_ParticleSizeScale;
+    static int m_TestSurfaceTypes;
+    static int m_SoftwareDynamicParticleSystems;
+    static int m_TempInt;
+    static float m_Prog2x;
+    static float m_Prog2y;
+    static float m_Prog2z;
+    static float m_Prog2w;
+    static int m_DebugInfo;
+    static int m_DebugNISMemInfo;
+    static int m_DebugGameModeInfo;
+    static int m_ProfileIndividualFX;
+    static int m_ShowSurfaceTypes;
+};
+
+#endif /* RENDER_RENDERTOGGLES_H */

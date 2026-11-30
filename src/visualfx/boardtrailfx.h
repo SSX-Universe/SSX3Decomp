@@ -14,6 +14,25 @@ public:
     static float m_BaseU;
     static float m_InnerU;
     static float m_OuterU;
+    static int m_Enable;
+    static float m_InnerWidthScale;
+    static float m_OuterWidthScale;
+    static float m_HeightScale;
+    static float m_Depth2HeightScale;
+    static float m_PackedDepthScale;
+    static float m_LooseDepthScale;
+    static float m_PowderDepthScale;
+    static float m_DeepPowderDepthScale;
+    static float m_TopBiasFront;
+    static float m_TopBiasBehind;
+    static float m_TopBiasClear;
+    static float m_InnerPositionJitter;
+    static float m_OuterNormalOffset;
+    static float m_InnerNormalOffset;
+    static float m_BaseNormalOffset;
+    static int m_NumFadeSegments;
+    static int m_DrawFixupLayer;
+    static int m_UseSliceCaps;
 };
 
 // One entry of a board trail's vertex strips: 0x30 bytes on the PS2, of which reset() sets the texture

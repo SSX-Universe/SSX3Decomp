@@ -9,10 +9,182 @@
 #include "render/depthfog.h"
 #include "render/snowfalltoggles.h"
 #include "render/plants.h"
+#include "render/rendertoggles.h"
+#include "render/screentint.h"
+#include "visualfx/lightglow.h"
+#include "visualfx/boardtrailfx.h"
+#include "render/powerupfxtoggles.h"
+#include "visualfx/splashfx.h"
+#include "visualfx/avalanche.h"
 
 INCLUDE_ASM("main/visualeffectsmenu", __18cRenderTogglesMenu);
+#ifdef SKIP_ASM
+cRenderTogglesMenu::cRenderTogglesMenu()
+    : TitleItem("Render Toggles Menu"),
+      SpaceItem(40),
+      AIUpdatesPerRenderItem(0, &cRenderToggles::m_AIUpdatesPerRender, 0, 60, "AI Frames per Render Frame"),
+      DisplayRenderStatsItem(1, &cRenderToggles::m_DisplayRenderStats, 0, 1, "Display Render Stats"),
+      ResetStatsItem(2, &cRenderToggles::m_ResetStats, 0, 1, "Reset Stats"),
+      UseSmallTexture0Item(3, &cRenderToggles::m_UseSmallTexture0, 0, 1, "Use Small Texture 0"),
+      UseSmallTexture1Item(4, &cRenderToggles::m_UseSmallTexture1, 0, 1, "Use Small Texture 1"),
+      DisablePatchesItem(5, &cRenderToggles::m_DisablePatches, 0, 1, "Disable Patches"),
+      DisablePatchReflectionItem(6, &cRenderToggles::m_DisablePatchReflection, 0, 1, "Disable Patch Reflection"),
+      DisablePatchShadowItem(7, &cRenderToggles::m_DisablePatchShadow, 0, 1, "Disable Patch Shadows"),
+      DisableSparklesItem(8, &cRenderToggles::m_DisableSparkles, 0, 1, "Disable Sparkles"),
+      DisableLineStripsItem(9, &cRenderToggles::m_DisableLineStrips, 0, 1, "Disable Line Strips"),
+      DisableTriStripsItem(10, &cRenderToggles::m_DisableTriStrips, 0, 3, "Disable Tri Strips"),
+      DisableTransformStripsItem(11, &cRenderToggles::m_DisableTransformStrips, 0, 1, "Disable Transform Strips"),
+      DisableMeshesItem(12, &cRenderToggles::m_DisableMeshes, 0, 1, "Disable Meshes"),
+      DisableMeshReflectionItem(13, &cRenderToggles::m_DisableMeshReflection, 0, 1, "Disable Mesh Reflection"),
+      DisableStaticEmittersItem(14, &cRenderToggles::m_DisableStaticEmitters, 0, 1, "Disable Static Emitters"),
+      DisableDynamicEmittersItem(15, &cRenderToggles::m_DisableDynamicEmitters, 0, 1, "Disable Dynamic Emitters"),
+      DisableDynamicColourEmittersItem(16, &cRenderToggles::m_DisableDynamicColourEmitters, 0, 1, "Disable Dynamic Colour Emitters"),
+      DisableSpritesItem(17, &cRenderToggles::m_DisableSprites, 0, 1, "Disable Sprites"),
+      Disable3DSpritesItem(18, &cRenderToggles::m_Disable3DSprites, 0, 1, "Disable 3D Sprites"),
+      DisableTextureRectsItem(19, &cRenderToggles::m_DisableTextureRects, 0, 1, "Disable Texture Rects"),
+      DisablePlayerStripsItem(20, &cRenderToggles::m_DisablePlayerStrips, 0, 1, "Disable Player Strips"),
+      DisableShadowsItem(21, &cRenderToggles::m_DisableShadows, 0, 1, "Disable Shadows"),
+      DisableBoardTrailItem(22, &cRenderToggles::m_DisableBoardTrail, 0, 1, "Disable Board Trail"),
+      DisableAIBoardTrailItem(23, &cRenderToggles::m_DisableAIBoardTrail, 0, 1, "Disable AI Board Trail"),
+      DisableVisibilityRectsItem(24, &cRenderToggles::m_DisableVisibilityRects, 0, 1, "Disable Visibility Rects"),
+      DisableSnowFallItem(25, &cRenderToggles::m_DisableSnowFall, 0, 1, "Disable Snowfall"),
+      DisableBoardWakeItem(26, &cRenderToggles::m_DisableBoardWake, 0, 1, "Disable Board Wake"),
+      DisableSkyBoxItem(27, &cRenderToggles::m_DisableSkyBox, 0, 1, "Disable Sky Box"),
+      DisableCharacterSpecularItem(28, &cRenderToggles::m_DisableCharacterSpecular, 0, 1, "Disable Character Specular"),
+      DisableAIVisualFXItem(29, &cRenderToggles::m_DisableAIVisualFX, 0, 1, "Disable AI Visual FX"),
+      DisableBoundingBoxesItem(30, &cRenderToggles::m_DisableBoundingBoxes, 0, 1, "Disable Bounding Boxes"),
+      UseReflectionVectorItem(31, &cRenderToggles::m_UseReflectionVector, 0, 1, "Use Reflection Vector for Sphere Map"),
+      DisableHUDItem(32, &cRenderToggles::m_DisableHUD, 0, 1, "Disable HUD elements"),
+      TestTunnelItem(33, &cRenderToggles::m_TestTunnel, 0, 1, "Test Tunnel"),
+      ParticleSizeScaleItem(34, &cRenderToggles::m_ParticleSizeScale, 1.0f, 2000.0f, "Particle Size Scale"),
+      TestSurfaceTypesItem(35, &cRenderToggles::m_TestSurfaceTypes, 0, 1, "Test Surface Types"),
+      SoftwareDynamicParticleSystemsItem(36, &cRenderToggles::m_SoftwareDynamicParticleSystems, 0, 1, "Software Based Dynamic Systems"),
+      TempIntItem(37, &cRenderToggles::m_TempInt, 0, 20, "Temp Int"),
+      Prog2xItem(38, &cRenderToggles::m_Prog2x, -10.0f, 10.0f, "PROG2 x"),
+      Prog2yItem(39, &cRenderToggles::m_Prog2y, -10.0f, 10.0f, "PROG2 y"),
+      Prog2zItem(40, &cRenderToggles::m_Prog2z, -10.0f, 10.0f, "PROG2 z"),
+      Prog2wItem(41, &cRenderToggles::m_Prog2w, -10.0f, 10.0f, "PROG2 w"),
+      DebugInfoItem(42, &cRenderToggles::m_DebugInfo, 0, 1, "Enable Build Info"),
+      DebugNISMemInfoItem(43, &cRenderToggles::m_DebugNISMemInfo, 0, 1, "Enable NIS Mem Usage Info"),
+      DebugGameModeInfoItem(44, &cRenderToggles::m_DebugGameModeInfo, 0, 1, "Enable Gameflow Info"),
+      ProfileIndividualFXItem(45, &cRenderToggles::m_ProfileIndividualFX, 0, 1, "Profile Individual Effects"),
+      ShowSurfaceTypesItem(46, &cRenderToggles::m_ShowSurfaceTypes, 0, 1, "Show Surface Types")
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&AIUpdatesPerRenderItem, -1);
+    addItem(&DisplayRenderStatsItem, -1);
+    addItem(&ResetStatsItem, -1);
+    addItem(&UseSmallTexture0Item, -1);
+    addItem(&UseSmallTexture1Item, -1);
+    addItem(&DisablePatchesItem, -1);
+    addItem(&DisablePatchReflectionItem, -1);
+    addItem(&DisablePatchShadowItem, -1);
+    addItem(&DisableSparklesItem, -1);
+    addItem(&DisableLineStripsItem, -1);
+    addItem(&DisableTriStripsItem, -1);
+    addItem(&DisableTransformStripsItem, -1);
+    addItem(&DisableMeshesItem, -1);
+    addItem(&DisableMeshReflectionItem, -1);
+    addItem(&DisableStaticEmittersItem, -1);
+    addItem(&DisableDynamicEmittersItem, -1);
+    addItem(&DisableDynamicColourEmittersItem, -1);
+    addItem(&DisableSpritesItem, -1);
+    addItem(&Disable3DSpritesItem, -1);
+    addItem(&DisableTextureRectsItem, -1);
+    addItem(&DisablePlayerStripsItem, -1);
+    addItem(&DisableShadowsItem, -1);
+    addItem(&DisableBoardTrailItem, -1);
+    addItem(&DisableAIBoardTrailItem, -1);
+    addItem(&DisableVisibilityRectsItem, -1);
+    addItem(&DisableSnowFallItem, -1);
+    addItem(&DisableBoardWakeItem, -1);
+    addItem(&DisableSkyBoxItem, -1);
+    addItem(&DisableCharacterSpecularItem, -1);
+    addItem(&DisableAIVisualFXItem, -1);
+    addItem(&DisableBoundingBoxesItem, -1);
+    addItem(&UseReflectionVectorItem, -1);
+    addItem(&DisableHUDItem, -1);
+    addItem(&TestTunnelItem, -1);
+    addItem(&ParticleSizeScaleItem, -1);
+    addItem(&TestSurfaceTypesItem, -1);
+    addItem(&SoftwareDynamicParticleSystemsItem, -1);
+    addItem(&TempIntItem, -1);
+    addItem(&Prog2xItem, -1);
+    addItem(&Prog2yItem, -1);
+    addItem(&Prog2zItem, -1);
+    addItem(&Prog2wItem, -1);
+    addItem(&DebugInfoItem, -1);
+    addItem(&DebugNISMemInfoItem, -1);
+    addItem(&DebugGameModeInfoItem, -1);
+    addItem(&ProfileIndividualFXItem, -1);
+    addItem(&ShowSurfaceTypesItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __22cVisualEffectsTestMenu);
+#ifdef SKIP_ASM
+// The HUD test settings have no known names.
+extern int D_004A4478;
+extern int D_004A447C;
+extern int D_004A4480;
+extern int D_004A4484;
+extern int D_004A4488;
+extern int D_004A448C;
+extern int D_004A4490;
+extern int D_004A4494;
+extern int D_004A4498;
+extern int D_004A449C;
+extern int D_004A44A0;
+extern int D_004A44A4;
+extern int D_004A44A8;
+extern int D_004A44AC;
+extern int D_004A44B0;
+extern int D_004A44B4;
+extern int D_004A44B8;
+
+cVisualEffectsTestMenu::cVisualEffectsTestMenu()
+    : TitleItem("Visual Effects Test Menu"),
+      SpaceItem(40),
+      HUDEnableItem(0, &D_004A4478, 0, 1, "Show All HUD Graphics"),
+      ShowCurrentElementItem(1, &D_004A447C, 0, 1, "Show Current Element"),
+      HUDPrintItem(2, &D_004A4480, 0, 1, "Output HUD Data"),
+      CurrElementItem(3, &D_004A4484, 0, 1000, "Current Element Id"),
+      PositionXItem(4, &D_004A4488, -640, 640, "Position X"),
+      PositionYItem(5, &D_004A448C, -480, 480, "Position Y"),
+      SizeXItem(6, &D_004A4490, -640, 640, "Size X"),
+      SizeYItem(7, &D_004A4494, -640, 640, "Size Y"),
+      ScaleXItem(8, &D_004A4498, -1, 1000, "Scale X"),
+      ScaleYItem(9, &D_004A449C, -1, 1000, "Scale Y"),
+      AlphaItem(10, &D_004A44A0, -0xFF, 0xFF, "Alpha"),
+      RedItem(11, &D_004A44A4, -0xFF, 0xFF, "Red"),
+      GreenItem(12, &D_004A44A8, -0xFF, 0xFF, "Green"),
+      BlueItem(13, &D_004A44AC, -0xFF, 0xFF, "Blue"),
+      LayerOffsetItem(14, &D_004A44B0, -16, 16, "Layer Offset"),
+      EnableItem(15, &D_004A44B4, 0, 1, "World Painter Display Enable"),
+      LayerIdItem(16, &D_004A44B8, 0, 100, "World Painter LayerId")
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&HUDEnableItem, -1);
+    addItem(&ShowCurrentElementItem, -1);
+    addItem(&HUDPrintItem, -1);
+    addItem(&CurrElementItem, -1);
+    addItem(&PositionXItem, -1);
+    addItem(&PositionYItem, -1);
+    addItem(&SizeXItem, -1);
+    addItem(&SizeYItem, -1);
+    addItem(&ScaleXItem, -1);
+    addItem(&ScaleYItem, -1);
+    addItem(&AlphaItem, -1);
+    addItem(&RedItem, -1);
+    addItem(&GreenItem, -1);
+    addItem(&BlueItem, -1);
+    addItem(&LayerOffsetItem, -1);
+    addItem(&EnableItem, -1);
+    addItem(&LayerIdItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __11cPlantsMenu);
 #ifdef SKIP_ASM
@@ -50,6 +222,73 @@ cPlantsMenu::cPlantsMenu()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __14cLightGlowMenu);
+#ifdef SKIP_ASM
+cLightGlowMenu::cLightGlowMenu()
+    : TitleItem("Light Glow Menu"),
+      SpaceItem(40),
+      EnableItem(0, &cLightGlow::m_Enable, 0, 1, "Enable"),
+      OverrideWPItem(1, &cLightGlow::m_OverrideWP, 0, 1, "Override World Painter"),
+      PS2CaptureSizeItem(2, &cLightGlow::m_PS2CaptureSize, 4, 8, "PS2 Capture Size (2^x)"),
+      PS2MinIntensityItem(3, &cLightGlow::m_PS2MinIntensity, 0.0f, 2.0f, "PS2 Minimum Intensity Cutoff"),
+      PS2ModIntensityItem(4, &cLightGlow::m_PS2ModIntensity, 0.0f, 2.0f, "PS2 Post-Cutoff Scale"),
+      PS2CopyIntensityItem(5, &cLightGlow::m_PS2CopyIntensity, 0.0f, 8.0f, "PS2 Copy Intensity"),
+      PS2FrameSrcScaleItem(6, &cLightGlow::m_PS2FrameSrcScale, 0.0f, 2.0f, "PS2 Frame Source Intensity"),
+      PS2FrameDstScaleItem(7, &cLightGlow::m_PS2FrameDstScale, 0.0f, 2.0f, "PS2 Frame Blend Intensity"),
+      PS2IntensityTex0Item(8, &cLightGlow::m_PS2IntensityTex0, 0.0f, 2.0f, "PS2 Blend Texture 0"),
+      PS2IntensityTex1Item(9, &cLightGlow::m_PS2IntensityTex1, 0.0f, 2.0f, "PS2 Blend Texture 1"),
+      PS2IntensityTex2Item(10, &cLightGlow::m_PS2IntensityTex2, 0.0f, 2.0f, "PS2 Blend Texture 2"),
+      PS2IntensityTex3Item(11, &cLightGlow::m_PS2IntensityTex3, 0.0f, 2.0f, "PS2 Blend Texture 3"),
+      PS2JitterTexItem(12, &cLightGlow::m_PS2JitterTex, 0.0f, 8.0f, "PS2 Texture Jitter"),
+      PS2ShowTexturesItem(13, &cLightGlow::m_PS2ShowTextures, 0, 1, "PS2 Show Textures"),
+      SizeItem(14, &cLightGlow::m_Size, 0.0f, 64.0f, "Size"),
+      CutoffItem(15, &cLightGlow::m_Cutoff, 0.0f, 1.0f, "Cutoff"),
+      ColourPowerItem(16, &cLightGlow::m_ColourPower, 0.0f, 4.0f, "Colour Power"),
+      ColourScaleItem(17, &cLightGlow::m_ColourScale, 0.0f, 64.0f, "Colour Scale"),
+      ColourAmbientItem(18, &cLightGlow::m_ColourAmbient, 0.0f, 16.0f, "Colour Ambient"),
+      SizePowerItem(19, &cLightGlow::m_SizePower, 0.0f, 4.0f, "Size Power"),
+      SizeScaleItem(20, &cLightGlow::m_SizeScale, 0.0f, 64.0f, "Size Scale"),
+      SizeAmbientItem(21, &cLightGlow::m_SizeAmbient, 0.0f, 64.0f, "Size Ambient"),
+      FadeRateItem(22, &cLightGlow::m_FadeRate, 0.0f, 1.0f, "Fade Rate"),
+      ClearAlphaItem(23, &cLightGlow::m_ClearAlpha, 0, 0xFF, "Background Alpha"),
+      IntensityRItem(24, &cLightGlow::m_IntensityR, 0.0f, 1.0f, "Intensity Red"),
+      IntensityGItem(25, &cLightGlow::m_IntensityG, 0.0f, 1.0f, "Intensity Green"),
+      IntensityBItem(26, &cLightGlow::m_IntensityB, 0.0f, 1.0f, "Intensity Blue"),
+      IntensityAItem(27, &cLightGlow::m_IntensityA, 0.0f, 1.0f, "Intensity Alpha"),
+      IntensityScaleItem(28, &cLightGlow::m_IntensityScale, 0.0f, 1.0f, "Intensity Scale")
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&EnableItem, -1);
+    addItem(&OverrideWPItem, -1);
+    addItem(&PS2CaptureSizeItem, -1);
+    addItem(&PS2MinIntensityItem, -1);
+    addItem(&PS2ModIntensityItem, -1);
+    addItem(&PS2CopyIntensityItem, -1);
+    addItem(&PS2FrameSrcScaleItem, -1);
+    addItem(&PS2FrameDstScaleItem, -1);
+    addItem(&PS2IntensityTex0Item, -1);
+    addItem(&PS2IntensityTex1Item, -1);
+    addItem(&PS2IntensityTex2Item, -1);
+    addItem(&PS2IntensityTex3Item, -1);
+    addItem(&PS2JitterTexItem, -1);
+    addItem(&PS2ShowTexturesItem, -1);
+    addItem(&SizeItem, -1);
+    addItem(&CutoffItem, -1);
+    addItem(&ColourPowerItem, -1);
+    addItem(&ColourScaleItem, -1);
+    addItem(&ColourAmbientItem, -1);
+    addItem(&SizePowerItem, -1);
+    addItem(&SizeScaleItem, -1);
+    addItem(&SizeAmbientItem, -1);
+    addItem(&FadeRateItem, -1);
+    addItem(&ClearAlphaItem, -1);
+    addItem(&IntensityRItem, -1);
+    addItem(&IntensityGItem, -1);
+    addItem(&IntensityBItem, -1);
+    addItem(&IntensityAItem, -1);
+    addItem(&IntensityScaleItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __13cDepthFogMenu);
 #ifdef SKIP_ASM
@@ -167,6 +406,95 @@ cShellRendererMenu::cShellRendererMenu()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __15cScreenTintMenu);
+#ifdef SKIP_ASM
+cScreenTintMenu::cScreenTintMenu()
+    : TitleItem("Screen Tint Menu"),
+      SpaceItem(40),
+      EnableItem(0, &cScreenTint::m_Enable, 0, 1, "Enable"),
+      OverrideWPItem(1, &cScreenTint::m_OverrideWP, 0, 1, "Override World Painter"),
+      DisplayValuesItem(2, &cScreenTint::m_DisplayValues, 0, 1, "Display Values"),
+      ColourRItem(3, &cScreenTint::m_ColourR, 0.0f, 2.0f, "Tint Red"),
+      ColourGItem(4, &cScreenTint::m_ColourG, 0.0f, 2.0f, "Tint Green"),
+      ColourBItem(5, &cScreenTint::m_ColourB, 0.0f, 2.0f, "Tint Blue"),
+      FillRItem(6, &cScreenTint::m_FillR, 0.0f, 1.0f, "Fill Red"),
+      FillGItem(7, &cScreenTint::m_FillG, 0.0f, 1.0f, "Fill Green"),
+      FillBItem(8, &cScreenTint::m_FillB, 0.0f, 1.0f, "Fill Blue"),
+      XNColourRItem(9, &cScreenTint::m_XNColourR, 0.0f, 2.0f, "XN Tint Red"),
+      XNColourGItem(10, &cScreenTint::m_XNColourG, 0.0f, 2.0f, "XN Tint Green"),
+      XNColourBItem(11, &cScreenTint::m_XNColourB, 0.0f, 2.0f, "XN Tint Blue"),
+      XNLerpItem(12, &cScreenTint::m_XNLerp, 0.0f, 2.0f, "XN Lerp"),
+      LightningEnableItem(13, &cScreenTint::m_LightningEnable, 0, 1, "Enable Lightning"),
+      FrameIdItem(14, &cScreenTint::m_FrameId, -1, 1000, "Frame Id"),
+      LightningChanceItem(15, &cScreenTint::m_LightningChance, 0.0f, 1.0f, "Lightning Chance"),
+      LightningFadeInItem(16, &cScreenTint::m_LightningFadeIn, 0, 600, "Flash Fade In"),
+      LightningFadeOutItem(17, &cScreenTint::m_LightningFadeOut, 0, 600, "Flash Sustain"),
+      LightningFadeIn2Item(18, &cScreenTint::m_LightningFadeIn2, 0, 600, "Inverse Duration"),
+      LightningFadeIn3Item(19, &cScreenTint::m_LightningFadeIn3, 0, 600, "Recover Fade In"),
+      LightningScaleItem(20, &cScreenTint::m_LightningScale, 0.0f, 2.0f, "Flash Scale"),
+      LightningScale2Item(21, &cScreenTint::m_LightningScale2, 0.0f, 2.0f, "Inverse Scale"),
+      LightningScale3Item(22, &cScreenTint::m_LightningScale3, 0.0f, 2.0f, "Recover Scale"),
+      LightningColourRItem(23, &cScreenTint::m_LightningColourR, 0.0f, 2.0f, "Flash Tint Red"),
+      LightningColourGItem(24, &cScreenTint::m_LightningColourG, 0.0f, 2.0f, "Flash Tint Green"),
+      LightningColourBItem(25, &cScreenTint::m_LightningColourB, 0.0f, 2.0f, "Flash Tint Blue"),
+      LightningColour2RItem(26, &cScreenTint::m_LightningColour2R, 0.0f, 2.0f, "Inverse Tint Red"),
+      LightningColour2GItem(27, &cScreenTint::m_LightningColour2G, 0.0f, 2.0f, "Inverse Tint Green"),
+      LightningColour2BItem(28, &cScreenTint::m_LightningColour2B, 0.0f, 2.0f, "Inverse Tint Blue"),
+      LightningColour3RItem(29, &cScreenTint::m_LightningColour3R, 0.0f, 2.0f, "Recover Tint Red"),
+      LightningColour3GItem(30, &cScreenTint::m_LightningColour3G, 0.0f, 2.0f, "Recover Tint Green"),
+      LightningColour3BItem(31, &cScreenTint::m_LightningColour3B, 0.0f, 2.0f, "Recover Tint Blue"),
+      GammaEnableItem(32, &cScreenTint::m_GammaEnable, 0, 1, "Gamma Enable"),
+      GammaPowerItem(33, &cScreenTint::m_GammaPower, 0.0f, 2.0f, "Gamma Power"),
+      GammaColourRItem(34, &cScreenTint::m_GammaColourR, 0.0f, 2.0f, "Gamma Tint Red"),
+      GammaColourGItem(35, &cScreenTint::m_GammaColourG, 0.0f, 2.0f, "Gamma Tint Green"),
+      GammaColourBItem(36, &cScreenTint::m_GammaColourB, 0.0f, 2.0f, "Gamma Tint Blue"),
+      GammaFillRItem(37, &cScreenTint::m_GammaFillR, 0.0f, 1.0f, "Gamma Fill Red"),
+      GammaFillGItem(38, &cScreenTint::m_GammaFillG, 0.0f, 1.0f, "Gamma Fill Green"),
+      GammaFillBItem(39, &cScreenTint::m_GammaFillB, 0.0f, 1.0f, "Gamma Fill Blue")
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&EnableItem, -1);
+    addItem(&OverrideWPItem, -1);
+    addItem(&DisplayValuesItem, -1);
+    addItem(&ColourRItem, -1);
+    addItem(&ColourGItem, -1);
+    addItem(&ColourBItem, -1);
+    addItem(&FillRItem, -1);
+    addItem(&FillGItem, -1);
+    addItem(&FillBItem, -1);
+    addItem(&XNColourRItem, -1);
+    addItem(&XNColourGItem, -1);
+    addItem(&XNColourBItem, -1);
+    addItem(&XNLerpItem, -1);
+    addItem(&LightningEnableItem, -1);
+    addItem(&FrameIdItem, -1);
+    addItem(&LightningChanceItem, -1);
+    addItem(&LightningFadeInItem, -1);
+    addItem(&LightningFadeOutItem, -1);
+    addItem(&LightningFadeIn2Item, -1);
+    addItem(&LightningFadeIn3Item, -1);
+    addItem(&LightningScaleItem, -1);
+    addItem(&LightningScale2Item, -1);
+    addItem(&LightningScale3Item, -1);
+    addItem(&LightningColourRItem, -1);
+    addItem(&LightningColourGItem, -1);
+    addItem(&LightningColourBItem, -1);
+    addItem(&LightningColour2RItem, -1);
+    addItem(&LightningColour2GItem, -1);
+    addItem(&LightningColour2BItem, -1);
+    addItem(&LightningColour3RItem, -1);
+    addItem(&LightningColour3GItem, -1);
+    addItem(&LightningColour3BItem, -1);
+    addItem(&GammaEnableItem, -1);
+    addItem(&GammaPowerItem, -1);
+    addItem(&GammaColourRItem, -1);
+    addItem(&GammaColourGItem, -1);
+    addItem(&GammaColourBItem, -1);
+    addItem(&GammaFillRItem, -1);
+    addItem(&GammaFillGItem, -1);
+    addItem(&GammaFillBItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __11cShadowMenu);
 #ifdef SKIP_ASM
@@ -223,6 +551,59 @@ cSnowSurfaceMenu::cSnowSurfaceMenu()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __15cBoardTrailMenu);
+#ifdef SKIP_ASM
+cBoardTrailMenu::cBoardTrailMenu()
+    : TitleItem("Board Trail Menu"),
+      SpaceItem(40),
+      EnableItem(0, &cBoardTrail::m_Enable, 0, 1, "Enable"),
+      InnerWidthScaleItem(1, &cBoardTrail::m_InnerWidthScale, -100.0f, 100.0f, "Inner Width Scale"),
+      OuterWidthScaleItem(2, &cBoardTrail::m_OuterWidthScale, -1000.0f, 1000.0f, "Outer Width Scale"),
+      HeightScaleItem(3, &cBoardTrail::m_HeightScale, -20.0f, 20.0f, "Height Scale"),
+      Depth2HeightScaleItem(4, &cBoardTrail::m_Depth2HeightScale, 0.0f, 1.0f, "Depth to Height Scale"),
+      PackedDepthScaleItem(5, &cBoardTrail::m_PackedDepthScale, -100.0f, 100.0f, "Packed Depth Scale"),
+      LooseDepthScaleItem(6, &cBoardTrail::m_LooseDepthScale, -100.0f, 100.0f, "Loose Depth Scale"),
+      PowderDepthScaleItem(7, &cBoardTrail::m_PowderDepthScale, -1000.0f, 1000.0f, "Powder Depth Scale"),
+      DeepPowderDepthScaleItem(8, &cBoardTrail::m_DeepPowderDepthScale, -1000.0f, 1000.0f, "Deep Powder Depth Scale"),
+      TopBiasFrontItem(9, &cBoardTrail::m_TopBiasFront, -1000.0f, 1000.0f, "Top Bias Front"),
+      TopBiasBehindItem(10, &cBoardTrail::m_TopBiasBehind, -1000.0f, 1000.0f, "Top Bias Behind"),
+      TopBiasClearItem(11, &cBoardTrail::m_TopBiasClear, -16777215.0f, 16777215.0f, "Top Bias Clear"),
+      InnerPositionJitterItem(12, &cBoardTrail::m_InnerPositionJitter, -10.0f, 10.0f, "Inner Position Jitter"),
+      BaseUItem(13, &cBoardTrail::m_BaseU, 0.0f, 1.0f, "Base U"),
+      InnerUItem(14, &cBoardTrail::m_InnerU, 0.0f, 1.0f, "Inner U"),
+      OuterUItem(15, &cBoardTrail::m_OuterU, 0.0f, 1.0f, "Outer U"),
+      OuterNormalOffsetItem(16, &cBoardTrail::m_OuterNormalOffset, -10.0f, 10.0f, "Outer Normal Offset"),
+      InnerNormalOffsetItem(17, &cBoardTrail::m_InnerNormalOffset, -10.0f, 10.0f, "Inner Normal Offset"),
+      BaseNormalOffsetItem(18, &cBoardTrail::m_BaseNormalOffset, -10.0f, 10.0f, "Base Normal Offset"),
+      NumFadeSegmentsItem(19, &cBoardTrail::m_NumFadeSegments, 0, 64, "Num Fade Segments"),
+      DrawFixupLayerItem(20, &cBoardTrail::m_DrawFixupLayer, 0, 1, "Draw Fixup Layer"),
+      UseSliceCapsItem(21, &cBoardTrail::m_UseSliceCaps, 0, 1, "Use Slice Caps")
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&EnableItem, -1);
+    addItem(&InnerWidthScaleItem, -1);
+    addItem(&OuterWidthScaleItem, -1);
+    addItem(&HeightScaleItem, -1);
+    addItem(&Depth2HeightScaleItem, -1);
+    addItem(&PackedDepthScaleItem, -1);
+    addItem(&LooseDepthScaleItem, -1);
+    addItem(&PowderDepthScaleItem, -1);
+    addItem(&DeepPowderDepthScaleItem, -1);
+    addItem(&TopBiasFrontItem, -1);
+    addItem(&TopBiasBehindItem, -1);
+    addItem(&TopBiasClearItem, -1);
+    addItem(&InnerPositionJitterItem, -1);
+    addItem(&BaseUItem, -1);
+    addItem(&InnerUItem, -1);
+    addItem(&OuterUItem, -1);
+    addItem(&OuterNormalOffsetItem, -1);
+    addItem(&InnerNormalOffsetItem, -1);
+    addItem(&BaseNormalOffsetItem, -1);
+    addItem(&NumFadeSegmentsItem, -1);
+    addItem(&DrawFixupLayerItem, -1);
+    addItem(&UseSliceCapsItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __10cFlagsMenu);
 #ifdef SKIP_ASM
@@ -240,6 +621,45 @@ cFlagsMenu::cFlagsMenu()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __21cPowerUpFXTogglesMenu);
+#ifdef SKIP_ASM
+cPowerUpFXTogglesMenu::cPowerUpFXTogglesMenu()
+    : TitleItem("PowerUpFXToggles Menu"),
+      SpaceItem(40),
+      EnableSpeedBoostStreamersItem(0, &cPowerUpFXToggles::m_EnableSpeedBoostStreamers, 0, 1, "Enable Speed Boost Streamers"),
+      EnableSpeedBoostScreenBlurItem(1, &cPowerUpFXToggles::m_EnableSpeedBoostScreenBlur, 0, 1, "Enable Speed Boost Screen Blur"),
+      SpeedBoostScreenBlurMaxPercentItem(2, &cPowerUpFXToggles::m_SpeedBoostScreenBlurMaxPercent, 0.0f, 1.0f, "Max Screen Blur Percent"),
+      SpeedBoostScreenBlurIncreaseRateItem(3, &cPowerUpFXToggles::m_SpeedBoostScreenBlurIncreaseRate, 0.0f, 60.0f, "Screen Blur Transition On Rate"),
+      SpeedBoostScreenBlurDecreaseRateItem(4, &cPowerUpFXToggles::m_SpeedBoostScreenBlurDecreaseRate, 0.0f, 60.0f, "Screen Blur Transition Off Rate"),
+      SpeedBoostMinSpeedItem(5, &cPowerUpFXToggles::m_SpeedBoostMinSpeed, 0.0f, 120.0f, "Screen Blur is not active at this speed"),
+      SpeedBoostMaxSpeedItem(6, &cPowerUpFXToggles::m_SpeedBoostMaxSpeed, 0.0f, 120.0f, "Screen Blur is full at this speed"),
+      MinSpeedBoostTimeBeforeBlurItem(7, &cPowerUpFXToggles::m_MinSpeedBoostTimeBeforeBlur, 0, 100, "Speed Boost Time before Blur"),
+      TestTrickBoostItem(8, &cPowerUpFXToggles::m_TestTrickBoost, 0, 1, "Test Trick Boost"),
+      EnableSpeedBoostFXItem(9, &cPowerUpFXToggles::m_EnableSpeedBoostFX, 0, 1, "Enable SpeedBoostFX"),
+      UberStateTestItem(10, &cPowerUpFXToggles::m_UberStateTest, 0, 1, "Uber State Test"),
+      SuperUberStateTestItem(11, &cPowerUpFXToggles::m_SuperUberStateTest, 0, 1, "Super Uber State Test"),
+      TestSpeedBoostRibbonItem(12, &cPowerUpFXToggles::m_TestSpeedBoostRibbon, 0, 1, "Test Speed Boost Ribbon"),
+      TestRedRibbonItem(13, &cPowerUpFXToggles::m_TestRedRibbon, 0, 1, "Test Red Ribbon"),
+      TestOrangeRibbonItem(14, &cPowerUpFXToggles::m_TestOrangeRibbon, 0, 1, "Test Orange Ribbon")
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&EnableSpeedBoostStreamersItem, -1);
+    addItem(&EnableSpeedBoostScreenBlurItem, -1);
+    addItem(&SpeedBoostScreenBlurMaxPercentItem, -1);
+    addItem(&SpeedBoostScreenBlurIncreaseRateItem, -1);
+    addItem(&SpeedBoostScreenBlurDecreaseRateItem, -1);
+    addItem(&SpeedBoostMinSpeedItem, -1);
+    addItem(&SpeedBoostMaxSpeedItem, -1);
+    addItem(&MinSpeedBoostTimeBeforeBlurItem, -1);
+    addItem(&TestTrickBoostItem, -1);
+    addItem(&EnableSpeedBoostFXItem, -1);
+    addItem(&UberStateTestItem, -1);
+    addItem(&SuperUberStateTestItem, -1);
+    addItem(&TestSpeedBoostRibbonItem, -1);
+    addItem(&TestRedRibbonItem, -1);
+    addItem(&TestOrangeRibbonItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __20cSnowfallTogglesMenu);
 #ifdef SKIP_ASM
@@ -277,6 +697,127 @@ cSnowfallTogglesMenu::cSnowfallTogglesMenu()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __18cSplashTogglesMenu);
+#ifdef SKIP_ASM
+cSplashTogglesMenu::cSplashTogglesMenu()
+    : TitleItem("Camera Splash Menu"),
+      SpaceItem(40),
+      EnableItem(0, &cSplashToggles::m_Enable, 0, 1, "Enable"),
+      RenderItem(1, &cSplashToggles::m_Render, 0, 1, "Render"),
+      NumDropsItem(2, &cSplashToggles::m_NumDrops, 1, 30, "Max Drops"),
+      NumIceCrystalsItem(3, &cSplashToggles::m_NumIceCrystals, 1, 30, "Max Crystals"),
+      PercentageIceCrystalItem(4, &cSplashToggles::m_PercentageIceCrystal, 0.0f, 1.0f, "Percentage Ice Crystals"),
+      PercentageIceCrystalSpawnChanceItem(5, &cSplashToggles::m_PercentageIceCrystalSpawnChance, 0.0f, 1.0f, "Percentage Ice Crystal Spawn"),
+      IceCrystalMinGroupingItem(6, &cSplashToggles::m_IceCrystalMinGrouping, 1, 10, "Ice Crystal Minimum in Group"),
+      IceCrystalMaxGroupingItem(7, &cSplashToggles::m_IceCrystalMaxGrouping, 1, 10, "Ice Crystal Maximum in Group"),
+      MaxSpawnPerCrystalItem(8, &cSplashToggles::m_MaxSpawnPerCrystal, 1, 10, "Max Spawn Per Crystal"),
+      FarthestImpactDistanceItem(9, &cSplashToggles::m_FarthestImpactDistance, 0.0f, 2000.0f, "Farthest Impact Distance"),
+      LowestImpactItensityItem(10, &cSplashToggles::m_LowestImpactItensity, 0.0f, 120.0f, "Lowest Impact Intensity"),
+      MinimumSnowfallForImpactsItem(11, &cSplashToggles::m_MinimumSnowfallForImpacts, 0.0f, 10.0f, "Lowest Snowfall For Impacts"),
+      ImpactMultiplierItem(12, &cSplashToggles::m_ImpactMultiplier, 0.0f, 10.0f, "Impact Multiplier"),
+      LowestSnowfallAmountItem(13, &cSplashToggles::m_LowestSnowfallAmount, 0.0f, 10.0f, "Lowest Snowfall Amount"),
+      SnowfallMultiplierItem(14, &cSplashToggles::m_SnowfallMultiplier, 0.0f, 10.0f, "Snowfall Multiplier"),
+      MinVelocityForPushoffItem(15, &cSplashToggles::m_MinVelocityForPushoff, 0.0f, 10.0f, "Min Velocity For Pushoff"),
+      DropMinLifeSpanItem(16, &cSplashToggles::m_DropMinLifeSpan, 0.0f, 100.0f, "Drop Min Life Span"),
+      DropMaxLifeSpanItem(17, &cSplashToggles::m_DropMaxLifeSpan, 0.0f, 100.0f, "Drop Max Life Span"),
+      DropMinSizeItem(18, &cSplashToggles::m_DropMinSize, 0.0f, 40.0f, "Drop Min Size"),
+      DropMaxSizeItem(19, &cSplashToggles::m_DropMaxSize, 0.0f, 40.0f, "Drop Max Size"),
+      DropMaxWidthHeightDifferenceItem(20, &cSplashToggles::m_DropMaxWidthHeightDifference, 0.0f, 10.0f, "Drop Max Width Height Difference"),
+      DropMinVelocityJiggleXItem(21, &cSplashToggles::m_DropMinVelocityJiggleX, -10.0f, 10.0f, "Drop Min Velocity Jiggle X"),
+      DropMaxVelocityJiggleXItem(22, &cSplashToggles::m_DropMaxVelocityJiggleX, -10.0f, 10.0f, "Drop Max Velocity Jiggle X"),
+      DropMinVelocityJiggleYItem(23, &cSplashToggles::m_DropMinVelocityJiggleY, -10.0f, 10.0f, "Drop Min Velocity Jiggle Y"),
+      DropMaxVelocityJiggleYItem(24, &cSplashToggles::m_DropMaxVelocityJiggleY, -10.0f, 10.0f, "Drop Max Velocity Jiggle Y"),
+      DropMinSizeGrowthItem(25, &cSplashToggles::m_DropMinSizeGrowth, -10.0f, 10.0f, "Drop Min Size Growth"),
+      DropMaxSizeGrowthItem(26, &cSplashToggles::m_DropMaxSizeGrowth, -10.0f, 10.0f, "Drop Max Size Growth"),
+      DropMinPushOffSpeedItem(27, &cSplashToggles::m_DropMinPushOffSpeed, 0.0f, 10.0f, "Drop Min Push Off Speed"),
+      DropMaxPushOffSpeedItem(28, &cSplashToggles::m_DropMaxPushOffSpeed, 0.0f, 10.0f, "Drop Max Push Off Speed"),
+      DropMaxVelocityItem(29, &cSplashToggles::m_DropMaxVelocity, 0.0f, 100.0f, "Drop Maximum Velocity"),
+      DropMinVelocityUsageItem(30, &cSplashToggles::m_DropMinVelocityUsage, 0.0f, 10.0f, "Drop Min Velocity Usage"),
+      DropMaxVelocityUsageItem(31, &cSplashToggles::m_DropMaxVelocityUsage, 0.0f, 10.0f, "Drop Max Velocity Usage"),
+      DropMaxRotationChangeItem(32, &cSplashToggles::m_DropMaxRotationChange, 0.0f, 720.0f, "Crystal Max Rotation Overall Change"),
+      DropTintMinItem(33, "Drop Tint Min", &cSplashToggles::m_DropTintMin),
+      DropTintMaxItem(34, "Drop Tint Max", &cSplashToggles::m_DropTintMax),
+      CrystalGroupSpacingXItem(35, &cSplashToggles::m_CrystalGroupSpacingX, 0.0f, 100.0f, "Crystal Group Spacing X"),
+      CrystalGroupSpacingYItem(36, &cSplashToggles::m_CrystalGroupSpacingY, 0.0f, 100.0f, "Crystal Group Spacing Y"),
+      CrystalMinLifeSpanItem(37, &cSplashToggles::m_CrystalMinLifeSpan, 0.0f, 100.0f, "Crystal Min Life Span"),
+      CrystalMaxLifeSpanItem(38, &cSplashToggles::m_CrystalMaxLifeSpan, 0.0f, 100.0f, "Crystal Max Life Span"),
+      CrystalMinSizeItem(39, &cSplashToggles::m_CrystalMinSize, 0.0f, 40.0f, "Crystal Min Size"),
+      CrystalMaxSizeItem(40, &cSplashToggles::m_CrystalMaxSize, 0.0f, 40.0f, "Crystal Max Size"),
+      CrystalMaxWidthHeightDifferenceItem(41, &cSplashToggles::m_CrystalMaxWidthHeightDifference, 0.0f, 10.0f, "Crystal Max Width Height Difference"),
+      CrystalMinVelocityJiggleXItem(42, &cSplashToggles::m_CrystalMinVelocityJiggleX, -10.0f, 10.0f, "Crystal Min Velocity Jiggle X"),
+      CrystalMaxVelocityJiggleXItem(43, &cSplashToggles::m_CrystalMaxVelocityJiggleX, -10.0f, 10.0f, "Crystal Max Velocity Jiggle X"),
+      CrystalMinVelocityJiggleYItem(44, &cSplashToggles::m_CrystalMinVelocityJiggleY, -10.0f, 10.0f, "Crystal Min Velocity Jiggle Y"),
+      CrystalMaxVelocityJiggleYItem(45, &cSplashToggles::m_CrystalMaxVelocityJiggleY, -10.0f, 10.0f, "Crystal Max Velocity Jiggle Y"),
+      CrystalMinJiggleTimeItem(46, &cSplashToggles::m_CrystalMinJiggleTime, 0.0f, 10.0f, "Crsytal Min Time In One Jiggle Direction"),
+      CrystalMaxJiggleTimeItem(47, &cSplashToggles::m_CrystalMaxJiggleTime, 0.0f, 10.0f, "Crsytal Max Time In One Jiggle Direction"),
+      CrystalMinSizeGrowthItem(48, &cSplashToggles::m_CrystalMinSizeGrowth, -10.0f, 10.0f, "Crystal Min Size Growth"),
+      CrystalMaxSizeGrowthItem(49, &cSplashToggles::m_CrystalMaxSizeGrowth, -10.0f, 10.0f, "Crystal Max Size Growth"),
+      CrystalMinPushOffSpeedItem(50, &cSplashToggles::m_CrystalMinPushOffSpeed, 0.0f, 10.0f, "Crystal Min Push Off Speed"),
+      CrystalMaxPushOffSpeedItem(51, &cSplashToggles::m_CrystalMaxPushOffSpeed, 0.0f, 10.0f, "Crystal Max Push Off Speed"),
+      CrystalMaxVelocityItem(52, &cSplashToggles::m_CrystalMaxVelocity, 0.0f, 100.0f, "Crystal Maximum Velocity"),
+      CrystalMaxRotationChangeItem(53, &cSplashToggles::m_CrystalMaxRotationChange, 0.0f, 720.0f, "Crystal Max Rotation Overall Change"),
+      CrystalTintMinItem(54, "Crystal Tint Min", &cSplashToggles::m_CrystalTintMin),
+      CrystalTintMaxItem(55, "Crystal Tint Max", &cSplashToggles::m_CrystalTintMax)
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&EnableItem, -1);
+    addItem(&RenderItem, -1);
+    addItem(&NumDropsItem, -1);
+    addItem(&NumIceCrystalsItem, -1);
+    addItem(&PercentageIceCrystalItem, -1);
+    addItem(&PercentageIceCrystalSpawnChanceItem, -1);
+    addItem(&IceCrystalMinGroupingItem, -1);
+    addItem(&IceCrystalMaxGroupingItem, -1);
+    addItem(&MaxSpawnPerCrystalItem, -1);
+    addItem(&FarthestImpactDistanceItem, -1);
+    addItem(&LowestImpactItensityItem, -1);
+    addItem(&MinimumSnowfallForImpactsItem, -1);
+    addItem(&ImpactMultiplierItem, -1);
+    addItem(&LowestSnowfallAmountItem, -1);
+    addItem(&SnowfallMultiplierItem, -1);
+    addItem(&MinVelocityForPushoffItem, -1);
+    addItem(&DropMinLifeSpanItem, -1);
+    addItem(&DropMaxLifeSpanItem, -1);
+    addItem(&DropMinSizeItem, -1);
+    addItem(&DropMaxSizeItem, -1);
+    addItem(&DropMaxWidthHeightDifferenceItem, -1);
+    addItem(&DropMinVelocityJiggleXItem, -1);
+    addItem(&DropMaxVelocityJiggleXItem, -1);
+    addItem(&DropMinVelocityJiggleYItem, -1);
+    addItem(&DropMaxVelocityJiggleYItem, -1);
+    addItem(&DropMinSizeGrowthItem, -1);
+    addItem(&DropMaxSizeGrowthItem, -1);
+    addItem(&DropMinPushOffSpeedItem, -1);
+    addItem(&DropMaxPushOffSpeedItem, -1);
+    addItem(&DropMaxVelocityItem, -1);
+    addItem(&DropMinVelocityUsageItem, -1);
+    addItem(&DropMaxVelocityUsageItem, -1);
+    addItem(&DropMaxRotationChangeItem, -1);
+    addItem(&DropTintMinItem, -1);
+    addItem(&DropTintMaxItem, -1);
+    addItem(&CrystalGroupSpacingXItem, -1);
+    addItem(&CrystalGroupSpacingYItem, -1);
+    addItem(&CrystalMinLifeSpanItem, -1);
+    addItem(&CrystalMaxLifeSpanItem, -1);
+    addItem(&CrystalMinSizeItem, -1);
+    addItem(&CrystalMaxSizeItem, -1);
+    addItem(&CrystalMaxWidthHeightDifferenceItem, -1);
+    addItem(&CrystalMinVelocityJiggleXItem, -1);
+    addItem(&CrystalMaxVelocityJiggleXItem, -1);
+    addItem(&CrystalMinVelocityJiggleYItem, -1);
+    addItem(&CrystalMaxVelocityJiggleYItem, -1);
+    addItem(&CrystalMinJiggleTimeItem, -1);
+    addItem(&CrystalMaxJiggleTimeItem, -1);
+    addItem(&CrystalMinSizeGrowthItem, -1);
+    addItem(&CrystalMaxSizeGrowthItem, -1);
+    addItem(&CrystalMinPushOffSpeedItem, -1);
+    addItem(&CrystalMaxPushOffSpeedItem, -1);
+    addItem(&CrystalMaxVelocityItem, -1);
+    addItem(&CrystalMaxRotationChangeItem, -1);
+    addItem(&CrystalTintMinItem, -1);
+    addItem(&CrystalTintMaxItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __9cTubeMenu);
 #ifdef SKIP_ASM
@@ -302,8 +843,109 @@ cTubeMenu::cTubeMenu()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __14cPathArrowMenu);
+#ifdef SKIP_ASM
+cPathArrowMenu::cPathArrowMenu()
+    : TitleItem("PathArrow Menu"),
+      SpaceItem(40),
+      EnableItem(0, &cPathArrow::m_Enable, 0, 1, "Enable"),
+      ScaleForwardWidthItem(1, &cPathArrow::m_ScaleForwardWidth, 0.0f, 1000.0f, "Forward Width"),
+      ScaleMiddleWidthItem(2, &cPathArrow::m_ScaleMiddleWidth, 0.0f, 1000.0f, "Middle Width"),
+      ScaleRearWidthItem(3, &cPathArrow::m_ScaleRearWidth, 0.0f, 1000.0f, "Rear Width"),
+      ScaleFowardLengthItem(4, &cPathArrow::m_ScaleFowardLength, 0.0f, 1000.0f, "Forward Length"),
+      ScaleRearLengthItem(5, &cPathArrow::m_ScaleRearLength, 0.0f, 1000.0f, "Rear Length"),
+      ScaleHeightItem(6, &cPathArrow::m_ScaleHeight, 0.0f, 1000.0f, "Height"),
+      RItem(7, &cPathArrow::m_R, 0, 0xFF, "R"),
+      GItem(8, &cPathArrow::m_G, 0, 0xFF, "G"),
+      BItem(9, &cPathArrow::m_B, 0, 0xFF, "B"),
+      AItem(10, &cPathArrow::m_A, 0, 0xFF, "A"),
+      MoveSpeedItem(11, &cPathArrow::m_MoveSpeed, 0.0f, 1000.0f, "Move Speed"),
+      DrawSpeedItem(12, &cPathArrow::m_DrawSpeed, 0.0f, 1000.0f, "Draw Speed"),
+      DistanceItem(13, &cPathArrow::m_Distance, 50.0f, 1000.0f, "Distance"),
+      PathIdItem(14, &cPathArrow::m_PathId, 0, 1000, "Path Id"),
+      MaxTickItem(15, &cPathArrow::m_MaxTick, 1, 18000, "Max Tick")
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&EnableItem, -1);
+    addItem(&ScaleForwardWidthItem, -1);
+    addItem(&ScaleMiddleWidthItem, -1);
+    addItem(&ScaleRearWidthItem, -1);
+    addItem(&ScaleFowardLengthItem, -1);
+    addItem(&ScaleRearLengthItem, -1);
+    addItem(&ScaleHeightItem, -1);
+    addItem(&RItem, -1);
+    addItem(&GItem, -1);
+    addItem(&BItem, -1);
+    addItem(&AItem, -1);
+    addItem(&MoveSpeedItem, -1);
+    addItem(&DrawSpeedItem, -1);
+    addItem(&DistanceItem, -1);
+    addItem(&PathIdItem, -1);
+    addItem(&MaxTickItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", cVisualEffectsMainMenu_cVisualEffectsMainMenu);
+#ifdef SKIP_ASM
+// The sub-menu objects have no known names.
+extern cRenderTogglesMenu D_004C98E0;
+extern cVisualEffectsTestMenu D_004CA328;
+extern cLightGlowMenu D_004CA7C0;
+extern cPlantsMenu D_004CAEF8;
+extern cDepthFogMenu D_004CB2C8;
+extern cHeightFogMenu D_004CBBE8;
+extern cDetailSystemMenu D_004CBDE8;
+extern cScreenTintMenu D_004CC150;
+extern cShadowMenu D_004CCAB0;
+extern cSnowSurfaceMenu D_004CCDE0;
+extern cBoardTrailMenu D_004CD0A8;
+extern cFlagsMenu D_004CD678;
+extern cPowerUpFXTogglesMenu D_004CD840;
+extern cSnowfallTogglesMenu D_004CDC88;
+extern cSplashTogglesMenu D_004CECA8;
+extern cTubeMenu D_004D11F0;
+extern cPathArrowMenu D_004D1480;
+
+cVisualEffectsMainMenu::cVisualEffectsMainMenu()
+    : TitleItem("Visual Effects Main Menu"),
+      SpaceItem(40),
+      RenderTogglesItem(&D_004C98E0, "Render Toggles"),
+      VisualEffectsTestItem(&D_004CA328, "Visual Effects Test"),
+      LightGlowItem(&D_004CA7C0, "Light Glow"),
+      PlantsItem(&D_004CAEF8, "Plants"),
+      DepthFogItem(&D_004CB2C8, "Depth Fog"),
+      HeightFogItem(&D_004CBBE8, "Height Fog"),
+      DetailSystemItem(&D_004CBDE8, "Detail System"),
+      ScreenTintItem(&D_004CC150, "Screen Tint"),
+      ShadowItem(&D_004CCAB0, "Shadow"),
+      SnowSurfaceItem(&D_004CCDE0, "Snow Surface"),
+      BoardTrailItem(&D_004CD0A8, "Board Trail"),
+      FlagsItem(&D_004CD678, "Flags"),
+      PowerUpFXTogglesItem(&D_004CD840, "Power Up Effects Toggles"),
+      SnowfallTogglesItem(&D_004CDC88, "Snowfall Test Effects"),
+      SplashTogglesItem(&D_004CECA8, "Camera Snow Splash Effects"),
+      TubeItem(&D_004D11F0, "Tube Effects"),
+      PathArrowItem(&D_004D1480, "Path Arrow Effects")
+{
+    addItem(&RenderTogglesItem, -1);
+    addItem(&VisualEffectsTestItem, -1);
+    addItem(&LightGlowItem, -1);
+    addItem(&PlantsItem, -1);
+    addItem(&DepthFogItem, -1);
+    addItem(&HeightFogItem, -1);
+    addItem(&DetailSystemItem, -1);
+    addItem(&ScreenTintItem, -1);
+    addItem(&ShadowItem, -1);
+    addItem(&SnowSurfaceItem, -1);
+    addItem(&BoardTrailItem, -1);
+    addItem(&FlagsItem, -1);
+    addItem(&PowerUpFXTogglesItem, -1);
+    addItem(&SnowfallTogglesItem, -1);
+    addItem(&SplashTogglesItem, -1);
+    addItem(&TubeItem, -1);
+    addItem(&PathArrowItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__22cVisualEffectsMainMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -321,7 +963,14 @@ void cVisualEffectsMainMenu::onLoseFocus()
 }
 #endif
 
-INCLUDE_ASM("main/visualeffectsmenu", func_0024D6D0);
+INCLUDE_ASM("main/visualeffectsmenu", func_0024D6D0__Fie);
+#ifdef SKIP_ASM
+// A variadic function with an empty body that returns its first argument.
+int func_0024D6D0(int value, ...)
+{
+    return value;
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_18cRenderTogglesMenu);
 
@@ -345,7 +994,10 @@ INCLUDE_ASM("main/visualeffectsmenu", _$_14cPathArrowMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", func_0024E8D8);
 
-INCLUDE_ASM("main/visualeffectsmenu", func_0024F6C0);
+INCLUDE_ASM("main/visualeffectsmenu", _$_22cVisualEffectsMainMenu);
+#ifdef SKIP_ASM
+// cVisualEffectsMainMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__18cRenderTogglesMenuP8cMenuSys);
 #ifdef SKIP_ASM
