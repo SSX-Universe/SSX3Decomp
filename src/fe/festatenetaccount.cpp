@@ -1717,7 +1717,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001AAB68__11cFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAD50__FP9cUIScreenii);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AAF90);
+INCLUDE_ASM("fe/festatenetaccount", func_001AAF90__11cFEStateNetPv);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AB108__11cFEStateNet);
 #ifdef SKIP_ASM

@@ -871,3 +871,12 @@ scheduling and registers only:
 - `func_0028E088__9cSSXAudioP16cMonitorInstance` (92.67%): the constant 1 lands in v1 where retail uses a0, and one load is placed differently.
 - `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
+
+## fe/festatenetconfig: func_001B4470__17cFEStateNetConfig
+
+- **Best:** 86.74% (`scripts/check_func.py fe/festatenetconfig func_001B4470__17cFEStateNetConfig`).
+- **Differs:** the two "first try" blocks (`D_004A1B80 = 1; func_001B47C0(2); Unknown708 = 2;`, the second also setting
+  `Unknown70C = -200`) are separate in retail, sharing only the final `Unknown708` store with the formatted path; GCC
+  cross-jumps them into one block.
+- **Tried:** both store orders in the second block, inverted `Unknown70C == 1` tests (fixed the rest of the layout),
+  a shared `step` local with one final store (65%).

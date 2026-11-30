@@ -211,6 +211,7 @@ public:
 // Unnamed (see docs/unnamed_symbols.md): a pointer into the lobby unit's data, nonzero at its start after a
 // disconnect, and the function that takes it.
 int* func_002591B8();
+void func_002636A8(int* data, int unknown);
 void func_002636F0(int* data, int unknown);
 
 // The lobby and buddy managers' instances (unnamed globals).

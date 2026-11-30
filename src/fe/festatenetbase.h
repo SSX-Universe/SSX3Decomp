@@ -90,6 +90,8 @@ public:
     void func_001A91B0(cUIText* target, bool password, int miscData, int maxChars);
     // Pushes popup on the UI stack, or redraws it if it is already showing (unnamed).
     void func_001A9BC0(cScreenPopup* popup);
+    // The message text of an error reply, or null (data as func_001A8E40's).
+    const unsigned short* func_001AAF90(void* data);
 
     /* 0x048 */ int Unknown48; // set to 1 by onGainFocus
     /* 0x04C */ char Unknown04C[0xC];

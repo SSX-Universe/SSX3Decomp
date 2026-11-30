@@ -143,19 +143,21 @@ public:
 // The DNAS authentication error screen (retail vtable 0x004688E0, size 0x6E8).
 class cFEStateAuthDNASError : public cFEStateNet {
 public:
-    cFEStateAuthDNASError(cUIEngine* engine, cUIState* parentState, int arg0, int arg1, int arg2);
+    cFEStateAuthDNASError(cUIEngine* engine, cUIState* parentState, const unsigned short* body,
+                          const unsigned short* footer, const unsigned short* title);
     virtual ~cFEStateAuthDNASError();
     virtual bool func_001DE870();
     virtual void updateSkip();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual bool onGainTransition(bool gaining);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
     virtual int handleEvent(int event, void* data);
 
-    /* 0x6D0 */ int Unknown6D0;
-    /* 0x6D4 */ int Unknown6D4;
-    /* 0x6D8 */ int Unknown6D8;
+    /* 0x6D0 */ const unsigned short* Unknown6D0; // shown in mpBody
+    /* 0x6D4 */ const unsigned short* Unknown6D4; // shown in mpFooter
+    /* 0x6D8 */ const unsigned short* Unknown6D8; // shown in mpTitle
     /* 0x6DC */ cUIThing* mpFooter;
     /* 0x6E0 */ cUIThing* mpBody;
     /* 0x6E4 */ cUIThing* mpTitle;
@@ -205,6 +207,9 @@ public:
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void func_001DE868(cUIState* popup); // fills the help popup
+    virtual void onUpdate(); // slot 12 (+0x60)
+    virtual void onWidgetCreate(cUIThing* widget); // slot 18 (+0x90)
+    virtual int func_001A8E40(int event, void* data); // slot 31 (+0xF8)
 
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B4198();
@@ -225,26 +230,28 @@ public:
     void func_001B4C40(cUIState* state, unsigned int event);
     void func_001B5268(int arg);
     void func_001B5CF8(cUIState* state, unsigned int event);
+    void func_001B4470();
+    void func_001B45E8();
 
     /* 0x6D0 */ int Unknown6D0;
     /* 0x6D4 */ int Unknown6D4;
     /* 0x6D8 */ int Unknown6D8;
-    /* 0x6DC */ char Unknown6DC[0x4];
+    /* 0x6DC */ int Unknown6DC;
     /* 0x6E0 */ int Unknown6E0;
     /* 0x6E4 */ cUIListBox* Unknown6E4;
     /* 0x6E8 */ cUIListBox* Unknown6E8;
     /* 0x6EC */ cUIThing* Unknown6EC;
     /* 0x6F0 */ char Unknown6F0[0x4];
     /* 0x6F4 */ cUIMenu* Unknown6F4;
-    /* 0x6F8 */ int Unknown6F8;
-    /* 0x6FC */ int Unknown6FC;
+    /* 0x6F8 */ cUIThing* Unknown6F8;
+    /* 0x6FC */ cUIThing* Unknown6FC;
     /* 0x700 */ int Unknown700;
-    /* 0x704 */ char* Unknown704;
+    /* 0x704 */ unsigned short* Unknown704; // the error popup's message
     /* 0x708 */ int Unknown708;
     /* 0x70C */ int Unknown70C;
-    /* 0x710 */ char* Unknown710;
-    /* 0x714 */ char* Unknown714;
-    /* 0x718 */ char* Unknown718;
+    /* 0x710 */ unsigned short* Unknown710;
+    /* 0x714 */ unsigned short* Unknown714;
+    /* 0x718 */ unsigned short* Unknown718;
     /* 0x71C */ unsigned short Unknown71C[0x100]; // the "checking the memory card" message
 };
 
