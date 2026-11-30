@@ -6,6 +6,8 @@
 #include "wscript/wscriptman.h"
 
 // Predicts a rider's flight and landing. Size 0xB0. Only the members used by decompiled code are declared.
+class cReplayFramePtr;
+
 class cAirPredictor {
 public:
     cAirPredictor();
@@ -14,6 +16,8 @@ public:
     void startLaunchIntoAir(const t4Vector& launchPos, const t4Vector& launchVel, float terminalVel);
     void initLaunch(const t4Vector& launchPos, const t4Vector& launchVel);
     void updateFlightPath(float timeStep, t4Vector& position, t4Vector& velocity);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     bool isSimDone() const { return SimState == 1 || SimState == 3; }
     float getAirTimeLeft() const { return TotalAirTime - CurAirTime; }
     float getCurrentAirTime() const { return CurAirTime; } // PSP name

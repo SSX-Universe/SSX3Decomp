@@ -352,4 +352,10 @@ void cBucketMan::purgeBucket(int bucket, unsigned int sectionId)
 #endif
 
 INCLUDE_ASM("object/objnode", setsortflag__10cBucketMani);
+#ifdef SKIP_ASM
+void cBucketMan::setsortflag(int bucket)
+{
+    Buckets[bucket].Flags |= 1;
+}
+#endif
 

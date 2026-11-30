@@ -3,8 +3,26 @@
 #include "bx/memman.h"
 
 INCLUDE_ASM("bx/cubicspline", evaluate__15cCSICubicSplinef);
+#ifdef SKIP_ASM
+// 91%: same operations, the float registers are assigned differently; see docs/problematic_functions.md
+float cCSICubicSpline::evaluate(float x)
+{
+    float dx = x - X0;
+    float dx2 = dx * dx;
+    return dx * A * dx2 + (C * dx + D + B * dx2);
+}
+#endif
 
 INCLUDE_ASM("bx/cubicspline", __23cCubicSplineInterpolant);
+#ifdef SKIP_ASM
+cCubicSplineInterpolant::cCubicSplineInterpolant()
+{
+    Initialized = 0;
+    Loaded = 0;
+    NumSplines = 0;
+    CubicSplines = 0;
+}
+#endif
 
 INCLUDE_ASM("bx/cubicspline", _$_23cCubicSplineInterpolant);
 #ifdef SKIP_ASM

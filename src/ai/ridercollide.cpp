@@ -1,4 +1,6 @@
 #include "common.h"
+#include "ai/rider.h"
+#include "intersect/riderspheretree.h"
 
 INCLUDE_ASM("ai/ridercollide", objectIntersect__6cRiderR19cWorldIntersectTypeR14tIntersectInfo);
 
@@ -13,6 +15,12 @@ INCLUDE_ASM("ai/ridercollide", moveFromCollision__6cRiderRC8t4Vector);
 INCLUDE_ASM("ai/ridercollide", turnFromCollision__6cRiderRC14tIntersectInfo);
 
 INCLUDE_ASM("ai/ridercollide", updateCollideInfo__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateCollideInfo()
+{
+    SphereTree->Update();
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", checkRailBoardCollisions__6cRider);
 

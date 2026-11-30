@@ -32,7 +32,7 @@ public:
     void updateThing(cUIThing* pThing, unsigned char playback, unsigned short FrameNum);
     void updateFrame(unsigned char playback);
     bool isLastFrame() const;
-    unsigned short getNumFrames() const;
+    short getNumFrames() const;
     void setFrameNumber(short frame) { mFrameNum = frame; }
 
     /* 0x00 */ tUIAnimation* mpAnimHeader;

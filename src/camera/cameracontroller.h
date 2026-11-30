@@ -106,6 +106,7 @@ public:
     void switchCamera_SoftReset();
     void switchCamera_EndReplay();
     void switchCamera_EndRace();
+    void switchCamera_EndPostRace();
     void switchCamera_Slow();
     void switchCamera_EndSlow();
     void processInput();

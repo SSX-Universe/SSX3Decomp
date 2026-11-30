@@ -42,9 +42,15 @@ public:
 };
 
 class cCountdownHandler : public cAIStateHandler {};
-class cRaceHandler : public cAIStateHandler {};
+class cRaceHandler : public cAIStateHandler {
+public:
+    virtual void OnUpdate(cAI& ai);
+};
 class cEndRaceHandler : public cAIStateHandler {};
-class cShutdownHandler : public cAIStateHandler {};
+class cShutdownHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai);
+};
 
 // How riders are ranked during a race (PSP values).
 enum tRaceRankType {

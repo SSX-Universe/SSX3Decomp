@@ -4,8 +4,21 @@
 #include "input/inputpad.h"
 #include "bx/memman.h"
 #include "realmem.h"
+#include "network/gamecomm.h"
 
 INCLUDE_ASM("main/inputsync", __10cInputSyncii);
+#ifdef SKIP_ASM
+cInputSync::cInputSync(int bufferTicks, int numSamples)
+{
+    latency = bufferTicks;
+    numsamples = numSamples;
+    tick = 0;
+    numsyncedpads = 0;
+    sendlimit = bufferTicks * numSamples;
+    // round the latency to whole samples of a second
+    latency = 60 / numSamples * numSamples;
+}
+#endif
 
 INCLUDE_ASM("main/inputsync", _$_10cInputSync);
 #ifdef SKIP_ASM
@@ -55,6 +68,24 @@ void cInputSync::postupdate() {}
 #endif
 
 INCLUDE_ASM("main/inputsync", aiinputready__C10cInputSync);
+#ifdef SKIP_ASM
+bool cInputSync::aiinputready() const
+{
+    cGameComm* comm = cGameComm::instance;
+    if (comm->mState < 14)
+        return false;
+    bool unpausing = comm->mUnPauseFlag != 0 || comm->mUnPauseTimer > 0;
+    if (unpausing)
+        return false;
+    // every synced pad needs a sample waiting
+    for (int i = 0; i < numsyncedpads; i++) {
+        const SyncedPad& pad = syncedpads[i];
+        if (pad.readpos == pad.writepos)
+            return false;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("main/inputsync", aiupdate__10cInputSync);
 

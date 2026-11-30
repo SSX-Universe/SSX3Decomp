@@ -1113,3 +1113,9 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   in one block; GCC gives a range test with a separate return.
 - **Tried:** ==10 then ==8 (4%), early return for >= 10 (25%), result variable with a nested conditional (45%),
   switch (57%).
+## bx/cubicspline: evaluate__15cCSICubicSplinef
+
+- **Best:** 91.1% (`dx = x - X0; dx2 = dx * dx; return dx * A * dx2 + (C * dx + D + B * dx2);`).
+- **Differs:** float register allocation only: retail loads D into $f4 before A and B and keeps dx*dx in $f2;
+  ours swaps which of $f1/$f4 hold B and dx*dx. Same loads, multiplies and adds in the same order.
+- **Tried:** the plain polynomial `A*dx*dx*dx + B*dx*dx + C*dx + D`, `dx2 * B`, reusing `x` for dx.

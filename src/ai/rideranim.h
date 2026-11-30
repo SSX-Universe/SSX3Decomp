@@ -8,6 +8,7 @@
 class cAnimModel;
 class cAnimSequence;
 class cAnimSequencer;
+class cReplayFramePtr;
 class cAnimSequence;
 
 // A rider animation's data slot (names from the PSP build). Only the values used by decompiled code are listed.
@@ -261,6 +262,8 @@ public:
     cRiderAnim();
     void linkToRider(cRider* rider);
     void linkToFERider(cFERider* rider);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
     void triggerAnimSound(unsigned short tag);
     tAIAnimID onExpireINTO_SPIN_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);

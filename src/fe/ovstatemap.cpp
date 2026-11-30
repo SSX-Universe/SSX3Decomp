@@ -10,6 +10,8 @@
 #include "ui/uiicon.h"
 #include "ui/uiscreen.h"
 #include "ui/uistate.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 #include "ui/uimenu.h"
 #include "ui/uiengine.h"
 #include "ui/uisound.h"
@@ -174,6 +176,13 @@ bool cUITemplate_MAP::onGainTransition(bool gained)
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", onGainFocus__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+void cUITemplate_MAP::onGainFocus()
+{
+    setupMenuFocus(mMapState);
+    cAudioInterface::bxAudio()->func_0028F5B8();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onDestroyScreen__15cUITemplate_MAP);
 #ifdef SKIP_ASM

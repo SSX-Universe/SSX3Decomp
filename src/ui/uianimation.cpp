@@ -108,8 +108,20 @@ cUIAnimation::~cUIAnimation()
 #endif
 
 INCLUDE_ASM("ui/uianimation", isLastFrame__C12cUIAnimation);
+#ifdef SKIP_ASM
+bool cUIAnimation::isLastFrame() const
+{
+    return mFrameNum >= mpAnimHeader->mNumFrames;
+}
+#endif
 
 INCLUDE_ASM("ui/uianimation", getNumFrames__C12cUIAnimation);
+#ifdef SKIP_ASM
+short cUIAnimation::getNumFrames() const
+{
+    return mpAnimHeader->mNumFrames;
+}
+#endif
 
 INCLUDE_ASM("ui/uianimation", start__12cUIAnimationUcUs);
 #ifdef SKIP_ASM

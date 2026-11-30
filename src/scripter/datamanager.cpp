@@ -73,6 +73,15 @@ void* cDataManager::DetachData(void* data)
 #endif
 
 INCLUDE_ASM("scripter/datamanager", DetachAll__12cDataManager);
+#ifdef SKIP_ASM
+void cDataManager::DetachAll()
+{
+    for (int i = 0; i < mMaxDataInstances; i++) {
+        if (mpDataInstanceHeap[i].isRoot)
+            DetachData(&mpDataInstanceHeap[i]);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/datamanager", func_00275B78);
 

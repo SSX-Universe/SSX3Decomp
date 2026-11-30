@@ -234,5 +234,18 @@ void cChaseCameraController::switchCamera_EndSlow()
 #endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_EndRace__22cChaseCameraController);
+#ifdef SKIP_ASM
+void cChaseCameraController::switchCamera_EndRace()
+{
+    if (!CamSwitchRecord.IsInVolume)
+        createChaseAlgorithmBlend(CAMERA_ALGORITHM_CHASE_POST_RACE_1, 0, 0.016793445f);
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_EndPostRace__22cChaseCameraController);
+#ifdef SKIP_ASM
+void cChaseCameraController::switchCamera_EndPostRace()
+{
+    createChaseAlgorithmCut(CamSwitchRecord.PlayerChoiceType, 0);
+}
+#endif

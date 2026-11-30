@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/airpredictor.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("ai/airpredictor", __13cAirPredictor);
 #ifdef SKIP_ASM
@@ -72,5 +73,17 @@ void func_00113A98() {}
 #endif
 
 INCLUDE_ASM("ai/airpredictor", writeToReplayFrame__13cAirPredictorP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cAirPredictor::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<char*>(this), sizeof(cAirPredictor));
+}
+#endif
 
 INCLUDE_ASM("ai/airpredictor", readFromReplayFrame__13cAirPredictorP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cAirPredictor::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(this), sizeof(cAirPredictor));
+}
+#endif

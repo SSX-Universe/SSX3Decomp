@@ -7,6 +7,7 @@
 #include "eamath.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("ai/rideranim", updateRule__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
@@ -647,6 +648,25 @@ void cRiderAnim::linkToRider(cRider* rider)
 INCLUDE_ASM("ai/rideranim", linkToFERider__10cRiderAnimP8cFERider);
 
 INCLUDE_ASM("ai/rideranim", writeToReplayFrame__10cRiderAnimP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cRiderAnim::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    // the base state up to the sequencer pointer, then each sequencer
+    frame->write(reinterpret_cast<char*>(this), 0x50);
+    for (int i = 0; i < kSEQR_Num; i++)
+        Sequencer[i].writeToReplayFrame(frame);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", readFromReplayFrame__10cRiderAnimP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cRiderAnim::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(this), 0x50);
+    for (int i = 0; i < kSEQR_Num; i++) {
+        Sequencer[i].expireAll();
+        Sequencer[i].readFromReplayFrame(frame);
+    }
+}
+#endif
 

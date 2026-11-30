@@ -77,6 +77,14 @@ const cRiderSphereTree& cRiderSphereTree::operator=(const cRiderSphereTree& othe
 INCLUDE_ASM("intersect/riderspheretree", func_00329A90);
 
 INCLUDE_ASM("intersect/riderspheretree", Update__16cRiderSphereTree);
+#ifdef SKIP_ASM
+void cRiderSphereTree::Update()
+{
+    for (int i = 0; i < listLen; i++)
+        sphList[i].cen = bonePoses[sphList[i].bone].P;
+    boundCen = bonePoses[boundBone].P;
+}
+#endif
 
 INCLUDE_ASM("intersect/riderspheretree", ApplyOffset__16cRiderSphereTreeRC8t4Vector);
 #ifdef SKIP_ASM

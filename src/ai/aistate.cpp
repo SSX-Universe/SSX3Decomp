@@ -1,5 +1,7 @@
 #include "common.h"
 #include "ai/ai.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
 
 INCLUDE_ASM("ai/aistate", setAIState__3cAI8tAIState);
 #ifdef SKIP_ASM
@@ -106,6 +108,16 @@ INCLUDE_ASM("ai/aistate", func_00113D80);
 INCLUDE_ASM("ai/aistate", _$_12cRaceHandler);
 
 INCLUDE_ASM("ai/aistate", OnUpdate__12cRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+void cRaceHandler::OnUpdate(cAI& ai)
+{
+    ai.EventTimerTick++;
+    if (ai.isRaceFinished() == true) {
+        ai.setAIState(AIS_EndRace);
+        SSXApp->Game->setState(5, 0, false);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/aistate", func_00113E18);
 
@@ -120,4 +132,10 @@ void func_00113E48() {}
 #endif
 
 INCLUDE_ASM("ai/aistate", OnGainState__16cShutdownHandlerR3cAI);
+#ifdef SKIP_ASM
+void cShutdownHandler::OnGainState(cAI& ai)
+{
+    ai.shutdown();
+}
+#endif
 
