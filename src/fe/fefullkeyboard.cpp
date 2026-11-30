@@ -17,6 +17,9 @@
 #include "network/gamecomm.h"
 #include "main/ssxapp.h"
 #include "online/usbkeyboard.h"
+#include "be/be.h"
+#include "be/beintoption.h"
+#include "fe/felocale.h"
 
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 #ifdef SKIP_ASM
@@ -1239,6 +1242,35 @@ bool cKeyboardPopup::allowSelection(int iKey, bool* bOtherState)
         *bOtherState = mbRegular[iKey];
     }
     return mbAlternate[iKey];
+}
+#endif
+
+INCLUDE_ASM("fe/fefullkeyboard", handleQuickKeyPress__14cKeyboardPopupi);
+#ifdef SKIP_ASM
+void cKeyboardPopup::handleQuickKeyPress(int key)
+{
+    int room = miMaxCharacters - strlen(mszEditString);
+    cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    char buffer[64];
+    char* message = option->getQuickKeyMessage(key);
+    if (message == 0) {
+        unsigned short* text =
+            SSXApp->getFELocale()->getStringByHash(option->getDefaultQuickKeyMessageHashValue(key));
+        if (text) {
+            USTR_strcpyW(buffer, text);
+        } else {
+            buffer[0] = 0;
+        }
+    } else {
+        strcpy(buffer, message);
+    }
+    buffer[room] = 0;
+    strcat(mszEditString, buffer);
+    int length = strlen(mszEditString);
+    miCursorPos = length - 1;
+    if (length - 1 < miMaxCharacters - 1) {
+        miCursorPos = length;
+    }
 }
 #endif
 

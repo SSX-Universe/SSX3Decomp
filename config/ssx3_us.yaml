@@ -602,17 +602,7 @@ segments:
       - [0x72c00, cpp, _Unknown/get_cCTBoundObjLine]  # needs to be sorted
       - [0x72d10, cpp, _Unknown/get_cCTBoundObjPoint]  # needs to be sorted
       - [0x72d58, cpp, camera/trigger/cameratriggervolumes]
-      - [0x775f8, cpp, _Unknown/func_001765F8]  # needs to be sorted
-      - [0x77600, cpp, camera/trigger/cameratriggeractions]
-      - [0x77710, cpp, _Unknown/func_00176710]  # needs to be sorted
-      - [0x777f8, cpp, _Unknown/func_001767F8]  # needs to be sorted
-      - [0x77800, cpp, _Unknown/func_00176800]  # needs to be sorted
-      - [0x77808, cpp, _Unknown/cCTBoundObjPoint_limitPoint]  # needs to be sorted
-      - [0x77840, cpp, _Unknown/cCTActionBoundedCam_purge]  # needs to be sorted
-      - [0x77868, cpp, _Unknown/cCTActionSpline_purge]  # needs to be sorted
-      - [0x77890, cpp, _Unknown/func_00176890]  # needs to be sorted
-      - [0x77a28, cpp, _Unknown/func_00176A28]  # needs to be sorted
-      - [0x77a48, cpp, _Unknown/func_00176A48]  # needs to be sorted
+      - [0x74208, cpp, camera/trigger/triggeralgorithms]
       - [0x77a68, cpp, _Unknown/func_00176A68]  # needs to be sorted
       - [0x77aa8, cpp, _Unknown/func_00176AA8]  # needs to be sorted
       - [0x77ad0, cpp, _Unknown/func_00176AD0]  # needs to be sorted
@@ -807,7 +797,7 @@ segments:
       - [0x96ff0, cpp, fe/festatebigradio]
       - [0x99af0, cpp, fe/festatecharequip]
       - [0x9d880, cpp, fe/feboltfilemanager]
-      - [0x9f380, cpp, fe/ferider]
+      - [0x9f3d0, cpp, fe/ferider]
       - [0xa02d0, cpp, editor/editor]
       - [0xa03e8, cpp, _Unknown/func_0019F3E8]  # needs to be sorted
       - [0xa0418, cpp, _Unknown/func_0019F418]  # needs to be sorted
@@ -877,7 +867,7 @@ segments:
       - [0xc6780, cpp, fe/fepopup]
       - [0xcbfc0, cpp, _Unknown/func_001CAFC0]  # needs to be sorted
       - [0xcc030, cpp, fe/fefullkeyboard]
-      - [0xcf5e0, cpp, fe/festaterewards]
+      - [0xcf6f0, cpp, fe/festaterewards]
       - [0xd6038, cpp, _Unknown/func_001D5038]  # needs to be sorted
       - [0xd6078, cpp, _Unknown/func_001D5078]  # needs to be sorted
       - [0xd60e0, cpp, _Unknown/func_001D50E0]  # needs to be sorted
@@ -4759,7 +4749,7 @@ segments:
       - [0x2a7688, cpp, world/world]
       - [0x2a7d50, cpp, world/streamman]
       - [0x2a8598, cpp, world/worldcache]
-      - [0x2a9f10, cpp, world/worldview]
+      - [0x2a9f80, cpp, world/worldview]
       - [0x2ab2d8, cpp, _Unknown/func_003AA2D8]  # needs to be sorted
       - [0x2ab2f0, cpp, world/chunkresolve]
       - [0x2ace40, cpp, _Unknown/func_003ABE40]  # needs to be sorted

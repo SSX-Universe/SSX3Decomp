@@ -1,1 +1,288 @@
-//Known file in project
+#ifdef SKIP_ASM
+#pragma implementation "cameraalgorithms.h"
+#endif
+
+#ifdef SKIP_ASM
+// The unit that holds the out-of-line copies of the header's inlines.
+#pragma implementation "cameratriggervolumes.h"
+#endif
+
+#include "common.h"
+#include "camera/trigger/cameratriggerlist.h"
+#include "camera/trigger/cameratriggervolumes.h"
+#include "camera/cameraalgorithms.h"
+#include "util/comm/commendian.h"
+#include "bx/memman.h"
+#include "ai/rider.h"
+#include "camera/cameratarget.h"
+#include <math.h>
+#include "camera/cameraalgorithms.h"
+#include "camera/trigger/cameratriggeractions.h"
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", __17cTriggerAlgorithm);
+#ifdef SKIP_ASM
+cTriggerAlgorithm::cTriggerAlgorithm()
+{
+    PitchMultiplier = 0.8f;
+    HeadingAdjustRate = 10.3f;
+    PitchAdjustRate = 1.1f;
+    HeadingLookRate = 5.0f;
+    PitchLookRate = 10.0f;
+    HeightOffset = 70.0f;
+    IdealDist = 400.0f;
+    PitchOffset = 20.0f;
+    LeadDistance = 0.0f;
+    Position = t4Vector::Origin;
+    Pitch = 0.0f;
+    AlgorithmType = static_cast<eCamAlgoType>(0x5A); // the PSP's eCamAlgoType
+    Heading = 0.0f;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", _$_17cTriggerAlgorithm);
+#ifdef SKIP_ASM
+cTriggerAlgorithm::~cTriggerAlgorithm()
+{
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", snap__17cTriggerAlgorithmi);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", snapCurrent__17cTriggerAlgorithm);
+#ifdef SKIP_ASM
+void cTriggerAlgorithm::snapCurrent()
+{
+    snap(Target->getRider()->getAIIndex());
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", update__17cTriggerAlgorithm);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", getPose__17cTriggerAlgorithm);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", __17cBoundedAlgorithm);
+#ifdef SKIP_ASM
+cBoundedAlgorithm::cBoundedAlgorithm()
+{
+    AlgorithmType = static_cast<eCamAlgoType>(0x5B); // the PSP's eCamAlgoType
+    BoundAction = 0;
+    LeadDistance = 0.0f;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", _$_17cBoundedAlgorithm);
+#ifdef SKIP_ASM
+cBoundedAlgorithm::~cBoundedAlgorithm()
+{
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", update__17cBoundedAlgorithm);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", snap__17cBoundedAlgorithmi);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", snapCurrent__17cBoundedAlgorithm);
+#ifdef SKIP_ASM
+void cBoundedAlgorithm::snapCurrent()
+{
+    snap(Target->getRider()->getAIIndex());
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00174808__Fie);
+#ifdef SKIP_ASM
+int func_00174808(int value, ...)
+{
+    return value;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", helpX__Q34nash5privyt11QueryHelper3Z23CameraCollisionCallbackZ23CameraCollisionCallbackZ9tBoundBoxRC23CameraCollisionCallbackT1RC9tBoundBoxPCQ24nash4CellRCQ24nash7CellKey);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00175A20);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176270);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762A0__Fv);
+#ifdef SKIP_ASM
+void func_001762A0() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762A8__Fv);
+#ifdef SKIP_ASM
+void func_001762A8() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762B0__Fv);
+#ifdef SKIP_ASM
+void func_001762B0() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762B8);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762C8);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762E0__Fv);
+#ifdef SKIP_ASM
+void func_001762E0() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762E8__Fv);
+#ifdef SKIP_ASM
+void func_001762E8() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762F0);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176318__Fv);
+#ifdef SKIP_ASM
+void func_00176318() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176320);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", _$_16cScriptAlgorithm);
+#ifdef SKIP_ASM
+// Emitted from the header's inline destructor (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", getTargetPos__16cScriptAlgorithm);
+#ifdef SKIP_ASM
+t4Vector cScriptAlgorithm::getTargetPos()
+{
+    return Target;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", _$_22cScriptManualAlgorithm);
+#ifdef SKIP_ASM
+cScriptManualAlgorithm::~cScriptManualAlgorithm() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", _$_21cScriptPointAlgorithm);
+#ifdef SKIP_ASM
+cScriptPointAlgorithm::~cScriptPointAlgorithm() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", _$_22cScriptTargetAlgorithm);
+#ifdef SKIP_ASM
+cScriptTargetAlgorithm::~cScriptTargetAlgorithm() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", _$_24cScriptRelativeAlgorithm);
+#ifdef SKIP_ASM
+cScriptRelativeAlgorithm::~cScriptRelativeAlgorithm() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", setBoundAction__17cBoundedAlgorithmP19cCTActionBoundedCam);
+#ifdef SKIP_ASM
+// cBoundedAlgorithm::setBoundAction() is inline in cameraalgorithms.h; emitted here by the pragma.
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", getBoundAction__17cBoundedAlgorithm);
+#ifdef SKIP_ASM
+// cBoundedAlgorithm::getBoundAction() is inline in cameraalgorithms.h; emitted here by the pragma.
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176438);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", pos__9cCTObject);
+#ifdef SKIP_ASM
+// cCTObject::pos() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", heading__9cCTObject);
+#ifdef SKIP_ASM
+// cCTObject::heading() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", pitch__9cCTObject);
+#ifdef SKIP_ASM
+// cCTObject::pitch() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", roll__9cCTObject);
+#ifdef SKIP_ASM
+// cCTObject::roll() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", scale__9cCTObject);
+#ifdef SKIP_ASM
+// cCTObject::scale() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", __9cCTVolume);
+#ifdef SKIP_ASM
+// cCTVolume::cCTVolume() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", __16cCTVolumeEllipse);
+#ifdef SKIP_ASM
+// cCTVolumeEllipse::cCTVolumeEllipse() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", __12cCTVolumeBox);
+#ifdef SKIP_ASM
+// cCTVolumeBox::cCTVolumeBox() is inline in cameratriggervolumes.h; emitted here by the pragma.
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001765F8__Fv);
+#ifdef SKIP_ASM
+void func_001765F8() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", __18cCTBoundObjEllipse);
+#ifdef SKIP_ASM
+cCTBoundObjEllipse::cCTBoundObjEllipse()
+{
+    Type = eCTBoundObjEllipse;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", __14cCTBoundObjBox);
+#ifdef SKIP_ASM
+cCTBoundObjBox::cCTBoundObjBox()
+{
+    Type = eCTBoundObjBox;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176710);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001767F8);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176800);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", limitPoint__16cCTBoundObjPointR8t4Vector);
+#ifdef SKIP_ASM
+void cCTBoundObjPoint::limitPoint(t4Vector& point)
+{
+    point = t4Vector(Pos.x, Pos.y, Pos.z, 1.0f);
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", purge__19cCTActionBoundedCam);
+#ifdef SKIP_ASM
+void cCTActionBoundedCam::purge()
+{
+    if (BoundObj) {
+        operator delete(BoundObj);
+    }
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", purge__15cCTActionSpline);
+#ifdef SKIP_ASM
+void cCTActionSpline::purge()
+{
+    if (Spline) {
+        operator delete(Spline); // cCTSpline is only forward declared; it has no destructor
+    }
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", descend__H1Z23CameraCollisionCallback_CQ24nash4CellRCX01_v);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176A28);
+
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176A48);

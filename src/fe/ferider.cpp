@@ -12,22 +12,6 @@
 #include "visualfx/attachedemitterfx.h"
 #include "visualfx/boltonfxinterface.h"
 
-INCLUDE_ASM("fe/ferider", func_0019E380__23tUnknownBoltFileManagerii);
-#ifdef SKIP_ASM
-int tUnknownBoltFileManager::func_0019E380(int group, int slot)
-{
-    return mSlots[group][slot].Unknown110;
-}
-#endif
-
-INCLUDE_ASM("fe/ferider", func_0019E3A8__23tUnknownBoltFileManagerii);
-#ifdef SKIP_ASM
-int tUnknownBoltFileManager::func_0019E3A8(int group, int slot)
-{
-    return mSlots[group][slot].Unknown114;
-}
-#endif
-
 INCLUDE_ASM("fe/ferider", __8cFERider);
 #ifdef SKIP_ASM
 cFERider::cFERider()

@@ -3,18 +3,6 @@
 #include "bx/appman.h"
 #include "world/worldview.h"
 
-INCLUDE_ASM("world/worldview", activateSectionPatches__11cWorldCacheUi);
-#ifdef SKIP_ASM
-void cWorldCache::activateSectionPatches(unsigned int section)
-{
-    unsigned int numPatches = getNumPatches(section);
-    cWorldCacheTable* table = m_pSectionCacheTable[section];
-    for (unsigned int i = 0; i < numPatches; i++) {
-        static_cast<tPatchRecord*>(table->get(kBxStreamData_Patch, i))->m_sSurfaceFlags |= 0x40;
-    }
-}
-#endif
-
 INCLUDE_ASM("world/worldview", __10cWorldView);
 #ifdef SKIP_ASM
 cWorldView::cWorldView()

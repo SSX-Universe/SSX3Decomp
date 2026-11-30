@@ -753,3 +753,20 @@ INCLUDE_RODATA("fe/feboltfilemanager", D_004609C0);
 INCLUDE_RODATA("fe/feboltfilemanager", D_004609D8);
 
 INCLUDE_RODATA("fe/feboltfilemanager", D_004609F0);
+
+INCLUDE_ASM("fe/feboltfilemanager", func_0019E380__23tUnknownBoltFileManagerii);
+#ifdef SKIP_ASM
+int tUnknownBoltFileManager::func_0019E380(int group, int slot)
+{
+    return mSlots[group][slot].Unknown110;
+}
+#endif
+
+INCLUDE_ASM("fe/feboltfilemanager", func_0019E3A8__23tUnknownBoltFileManagerii);
+#ifdef SKIP_ASM
+int tUnknownBoltFileManager::func_0019E3A8(int group, int slot)
+{
+    return mSlots[group][slot].Unknown114;
+}
+#endif
+

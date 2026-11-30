@@ -743,3 +743,15 @@ void cWorldCache::removeBxStreamData(unsigned int page, eBxStreamDataType type, 
 }
 #endif
 
+INCLUDE_ASM("world/worldcache", activateSectionPatches__11cWorldCacheUi);
+#ifdef SKIP_ASM
+void cWorldCache::activateSectionPatches(unsigned int section)
+{
+    unsigned int numPatches = getNumPatches(section);
+    cWorldCacheTable* table = m_pSectionCacheTable[section];
+    for (unsigned int i = 0; i < numPatches; i++) {
+        static_cast<tPatchRecord*>(table->get(kBxStreamData_Patch, i))->m_sSurfaceFlags |= 0x40;
+    }
+}
+#endif
+
