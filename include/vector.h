@@ -169,6 +169,7 @@ struct tquat : public t4Vector {
         w = w_;
     }
     void setAxisAngle(const t4Vector& axis, float angle);
+    inline void rotate(const t4Vector& axis, float angle); // PSP name; defined in animation/animmodel.h
     tquat operator*(const t4Vector& q) const;
     t4Vector xform(const t4Vector& v) const;
     inline void normalize(); // PSP name; scales to unit length in place (VU0, below)
@@ -191,7 +192,7 @@ struct tQuaternion : public tquat {
 inline tquat tquat::operator*(const t4Vector& q) const
 {
     tquat result;
-    asm volatile("lqc2 $vf4, %1
+    asm("lqc2 $vf4, %1
 "
                  "lqc2 $vf5, %2
 "
@@ -215,7 +216,8 @@ inline tquat tquat::operator*(const t4Vector& q) const
 "
                  "sqc2 $vf8, %0"
                  : "=m"(result)
-                 : "m"(*this), "m"(q));
+                 : "m"(*this), "m"(q)
+        : "memory");
     return result;
 }
 

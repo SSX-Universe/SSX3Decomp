@@ -165,7 +165,7 @@ INCLUDE_ASM("fe/festateoptions", onInputBegin__15cFEStateOptionsP8cUIInput);
 #ifdef SKIP_ASM
 bool cFEStateOptions::onInputBegin(cUIInput* input)
 {
-    D_004A3484 = input->mPadNum;
+    gReplayPadNum = input->mPadNum;
     return false;
 }
 #endif

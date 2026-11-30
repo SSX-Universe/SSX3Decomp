@@ -395,7 +395,7 @@ void cGame::load()
     mPendingStateStartupFlag = 0;
     cGameState::mpGame = this;
     if (replay) {
-        Replay->setReplayPadNum(D_004A3484);
+        Replay->setReplayPadNum(gReplayPadNum);
         setState(0x10, 0, false);
     } else {
         setPreloadState(10);

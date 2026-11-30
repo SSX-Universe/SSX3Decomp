@@ -11,7 +11,7 @@ struct tUnknownUberVar {
     /* 0x0 */ unsigned short Anim;      // a tAIAnimID
     /* 0x2 */ unsigned short CycleAnim; // a tAIAnimID
     /* 0x4 */ unsigned short Name;      // an eTrickNameGrab
-    /* 0x6 */ unsigned short Unknown6;
+    /* 0x6 */ unsigned short Cost;      // the price shown on the uber trick screen
 };
 
 // One entry per grab slot (seven in the PSP build, which has a second table for the other stance). Only the

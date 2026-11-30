@@ -16,11 +16,18 @@
 #include "be/beintplayer.h"
 #include "be/beintreward.h"
 #include "be/beintnewrace.h"
+#include "be/beintcharacter.h"
+#include "be/beintecon.h"
+#include "be/beintbagt.h"
+#include "fe/fepopup.h"
+#include "fe/festatecharequip.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "fe/fefullkeyboard.h"
 #include "fe/festateoptions.h"
 #include "bx/memman.h"
+#include "eamath.h"
+#include "animation/animmodel.h"
 
 INCLUDE_ASM("fe/festatecharsetup", func_001817E8);
 
@@ -180,7 +187,7 @@ void cFEStateCharSetup::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    func_00182DB8();
+    updateWidget();
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     int charID = players->getPlayerCharID(mUserNum);
     players->discard();
@@ -234,7 +241,7 @@ INCLUDE_ASM("fe/festatecharsetup", onDestroyScreen__17cFEStateCharSetup);
 #ifdef SKIP_ASM
 void cFEStateCharSetup::onDestroyScreen()
 {
-    func_001831D0(0);
+    show3DCharacter(0);
     cUIState::onDestroyScreen();
 }
 #endif
@@ -244,7 +251,7 @@ INCLUDE_ASM("fe/festatecharsetup", onUpdate__17cFEStateCharSetup);
 void cFEStateCharSetup::onUpdate()
 {
     cUIState::onUpdate();
-    func_00182EC0();
+    updateCharacter3DPos();
 }
 #endif
 
@@ -274,14 +281,14 @@ void cFEStateCharSetup::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (next) {
             getEngine()->getStateStack()->push(next);
         }
-        func_001831D0(0);
+        show3DCharacter(0);
         break;
     }
     case 6: {
         cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (previous) {
             getEngine()->getStateStack()->push(previous);
-            func_001831D0(0);
+            show3DCharacter(0);
         }
         break;
     }
@@ -295,13 +302,64 @@ void cFEStateCharSetup::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00182DB8__17cFEStateCharSetup);
-
-INCLUDE_ASM("fe/festatecharsetup", func_00182EC0__17cFEStateCharSetup);
-
-INCLUDE_ASM("fe/festatecharsetup", func_001831D0__17cFEStateCharSetupi);
+INCLUDE_ASM("fe/festatecharsetup", updateWidget__17cFEStateCharSetup);
 #ifdef SKIP_ASM
-void cFEStateCharSetup::func_001831D0(int state)
+void cFEStateCharSetup::updateWidget()
+{
+    cUIText* name = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("rider name")));
+    char charID =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->getPlayerCharID(mUserNum);
+    cBECharacterInterface* characters =
+        static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+    name->setAsciiString(characters->func_0014EEC8(charID, 0));
+    cRealFE* apt = SSXApp->m_pAptFE;
+    t4Vector eye(0.0f, 200.0f, 0.0f, 1.0f);
+    t4Vector target(0.0f, 0.0f, 0.0f, 1.0f);
+    apt->mCamera.func_0015E050(eye, target);
+    apt->mCamera.mFOV = deg2rad(25.0f);
+    show3DCharacter(1);
+    Unknown048 = 1;
+    updateCharacter3DPos();
+}
+#endif
+
+INCLUDE_ASM("fe/festatecharsetup", updateCharacter3DPos__17cFEStateCharSetup);
+#ifdef SKIP_ASM
+void cFEStateCharSetup::updateCharacter3DPos()
+{
+    cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+    if (rider->isLoaded() && Unknown04C) {
+        const t4Vector& xAxis = t4Vector::XAxis;
+        const t4Vector& yAxis = t4Vector::YAxis;
+        const t4Vector& zAxis = t4Vector::ZAxis;
+        tQuaternion rotation(1.0f, 0.0f, 0.0f, 0.0f);
+        tPose pose;
+        pose.P = t4Vector(136.0f, -250.0f, -82.0f, 1.0f);
+        rotation.rotate(xAxis, 0.0f);
+        rotation.rotate(yAxis, 0.0f);
+        rotation.rotate(zAxis, deg2rad(100.0f));
+        pose.Q = rotation;
+        rider->setPose(pose);
+        pose.P = t4Vector(0.0f, 10000.0f, 0.0f, 1.0f);
+        rider->setBoardPose(pose);
+        if (Unknown048) {
+            cRiderAnim* anim = rider->mpRiderAnim;
+            if (anim) {
+                anim->reset();
+                anim->play(static_cast<tAIAnimID>(0x1B3), false, -1.0f);
+            }
+            rider->mAnimateBoard = false;
+            rider->func_001A0358();
+            Unknown048 = 0;
+        }
+        rider->setVisible(true);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatecharsetup", show3DCharacter__17cFEStateCharSetupi);
+#ifdef SKIP_ASM
+void cFEStateCharSetup::show3DCharacter(int state)
 {
     if (SSXApp->m_pAptFE) {
         cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
@@ -335,7 +393,7 @@ void cFEStateRiderDetail::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    func_00182DB8();
+    updateWidget();
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     int charID = players->getPlayerCharID(mUserNum);
     players->discard();
@@ -409,7 +467,7 @@ INCLUDE_ASM("fe/festatecharsetup", onUpdate__19cFEStateRiderDetail);
 void cFEStateRiderDetail::onUpdate()
 {
     cUIState::onUpdate();
-    func_00182EC0();
+    updateCharacter3DPos();
 }
 #endif
 
@@ -439,7 +497,7 @@ void cFEStateRiderDetail::onPopupEvent(cUIState* popup, unsigned int event)
                 }
             }
         }
-        func_001831D0(1);
+        show3DCharacter(1);
     }
 }
 #endif
@@ -600,7 +658,30 @@ void func_00183D08(cUIThing* thing, const cTextureElement* element, float scale)
 
 INCLUDE_ASM("fe/festatecharsetup", func_00183DE0__17cFEStateUberTrick);
 
-INCLUDE_ASM("fe/festatecharsetup", func_00184520);
+INCLUDE_ASM("fe/festatecharsetup", func_00184520__17cFEStateUberTrick);
+#ifdef SKIP_ASM
+// Shows the selected uber trick's cost and the rider's money.
+void cFEStateUberTrick::func_00184520()
+{
+    char grab = mpMainMenu->getSelected()->getMiscData();
+    char trick = mpTrickMenu->getSelected()->getMiscData();
+    int count;
+    tUnknownUberVar* vars =
+        static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT))->func_0014FF90(mUserNum, grab, &count);
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+    cUIText* cost = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("cost_num")));
+    if (cost) {
+        cost->setAsciiString(getDollarString(vars[trick].Cost));
+    }
+    cUIText* have = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("have_num")));
+    if (have) {
+        char charID =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->getPlayerCharID(mUserNum);
+        cBEEconInterface* economy = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+        have->setAsciiString(getDollarString(economy->getMoney(mUserNum, static_cast<eBECharacters>(charID))));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", costVisible__17cFEStateUberTrickb);
 #ifdef SKIP_ASM
@@ -691,6 +772,31 @@ void cFEStateUberTrick::trickVisible(bool visible)
 #endif
 
 INCLUDE_ASM("fe/festatecharsetup", onCreateScreen__17cFEStateUberTrick);
+#ifdef SKIP_ASM
+void cFEStateUberTrick::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("66ut_btnmap"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    char charID = players->getPlayerCharID(mUserNum);
+    players->discard();
+    SSXApp->m_pAptFE->mRiders.func_001A0508(mUserNum, charID, 0);
+    SSXApp->m_pAptFE->mRiders.func_001A0570(mUserNum, 0);
+    cRealFE* apt = SSXApp->m_pAptFE;
+    t4Vector eye(0.0f, 660.0f, 80.0f, 1.0f);
+    t4Vector target(0.0f, 0.0f, 80.0f, 1.0f);
+    apt->mCamera.func_0015E050(eye, target);
+    apt->mCamera.mFOV = deg2rad(25.0f);
+    mpEmptyBoxElem = getEngine()->getElement(GetHashValue32("empty box"));
+    mpCheckboxElem = getEngine()->getElement(GetHashValue32("checkbox"));
+    mpDollarElem = getEngine()->getElement(GetHashValue32("yell_dollar sign"));
+    cAudioInterface::bxAudio()->func_0028F140(5);
+    costVisible(false);
+    func_00184780(false);
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", onDestroyScreen__17cFEStateUberTrick);
 #ifdef SKIP_ASM
@@ -729,9 +835,69 @@ void cFEStateUberTrick::onGainFocus(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00184C60);
+INCLUDE_ASM("fe/festatecharsetup", onUpdate__17cFEStateUberTrick);
+#ifdef SKIP_ASM
+void cFEStateUberTrick::onUpdate()
+{
+    if (!Unknown048) {
+        cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+        if (rider->isLoaded()) {
+            rider->mAnimateBoard = true;
+            cRiderAnim* anim = rider->mpRiderAnim;
+            if (anim) {
+                anim->reset();
+                anim->play(static_cast<tAIAnimID>(0x1B4), false, -1.0f);
+            }
+            const t4Vector& xAxis = t4Vector::XAxis;
+            const t4Vector& yAxis = t4Vector::YAxis;
+            const t4Vector& zAxis = t4Vector::ZAxis;
+            tPose start;
+            tQuaternion rotation(1.0f, 0.0f, 0.0f, 0.0f);
+            tPose pose;
+            pose.P = t4Vector(-228.0f, -205.0f, 63.0f, 1.0f);
+            Unknown048 = 1;
+            rotation.rotate(xAxis, 0.0f);
+            rotation.rotate(yAxis, 0.0f);
+            rotation.rotate(zAxis, deg2rad(62.0f));
+            pose.Q = rotation;
+            rider->setPose(pose);
+            SSXApp->m_pAptFE->mRiders.func_001A0570(mUserNum, 1);
+        }
+    }
+    cUIState::onUpdate();
+}
+#endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00184F40);
+INCLUDE_ASM("fe/festatecharsetup", onPopupEvent__17cFEStateUberTrickP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateUberTrick::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (event) {
+    case 0x15:
+        break;
+    case 0x16:
+        if (static_cast<cUIStateBuyPopup*>(popup)->mAccept) {
+            int charID = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                             ->getPlayerCharID(mUserNum);
+            static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy))
+                ->reduceMoney(mUserNum, static_cast<eBECharacters>(charID),
+                              static_cast<cUIStateBuyPopup*>(popup)->mInfo.mCost);
+            char grab = mpMainMenu->getSelected()->getMiscData();
+            char trick = mpTrickMenu->getSelected()->getMiscData();
+            cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
+            bagt->func_0014FE08(mUserNum, grab, trick);
+            bagt->submit();
+            cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext_custom")));
+            if (help) {
+                help->setUnicodeStringByID(GetHashValue32("kT_66HELPCustomUber"));
+            }
+            func_00184520();
+        }
+        func_00183DE0();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", onWidgetCreate__17cFEStateUberTrickP8cUIThing);
 #ifdef SKIP_ASM
@@ -781,5 +947,5 @@ void cFEStateUberTrick::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00185268);
+INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__17cFEStateUberTrickP8cUIThingUi);
 
