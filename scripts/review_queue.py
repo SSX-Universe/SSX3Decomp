@@ -7,6 +7,7 @@ Run from the main checkout (WSL, venv active), on a clean `main`:
     python3 scripts/review_queue.py accept ID [--notes ".."] [--allow-partial]
             merge into main, rebuild, re-check the function and the full ELF; undone if anything fails
     python3 scripts/review_queue.py accept-batch ID [ID ...] [--notes ".."] [--allow-partial]
+                                                     [--allow-lost "Class::func(args)" ...]
             the same for several at once: one rebuild and one full-link verify for the whole batch
     python3 scripts/review_queue.py reject ID --notes ".."   send it back to the queue with your notes
 
@@ -405,6 +406,9 @@ def cmd_accept_batch(args):
     lost = matched_functions(sh(f"git show {before}:MATCHING.md", check=False)) - \
         matched_functions(open(os.path.join(ROOT, "MATCHING.md"), encoding="utf-8").read())
     lost -= renamed_in_batch(lost, before)
+    # --allow-lost "Name(args)" (repeatable): a loss the reviewer checked, e.g. a class rename the rename
+    # detection misses (both the class and the destructor name change).
+    lost -= {args[i + 1] for i, a in enumerate(args) if a == "--allow-lost" and i + 1 < len(args)}
     if lost:
         sh(f"git reset -q --hard {before}", check=False)
         sys.exit("accept-batch failed, main restored: these functions matched before the batch and don't now "
