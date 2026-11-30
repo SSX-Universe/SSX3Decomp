@@ -29,6 +29,8 @@ public:
     void initBoneMap();
     // Unnamed (fe/ferider and the _Unknown units).
     void func_0019E538(int visible);
+    void func_0019E960(int arg0, int arg1, int arg2);
+    void func_0019EBA0();
     void func_0019FA78(int unknown);
     void func_0019FBE0(class cBEProfileLib* profile, int unknown1, int unknown2);
 

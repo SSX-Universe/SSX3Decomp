@@ -66,9 +66,9 @@ INCLUDE_RODATA("fe/ferider", D_00460AD8);
 
 INCLUDE_RODATA("fe/ferider", D_00460AF0);
 
-INCLUDE_ASM("fe/ferider", cFERider_init);
+INCLUDE_ASM("fe/ferider", func_0019E960__8cFERideriii);
 
-INCLUDE_ASM("fe/ferider", func_0019EBA0);
+INCLUDE_ASM("fe/ferider", func_0019EBA0__8cFERider);
 
 INCLUDE_ASM("fe/ferider", func_0019EC68);
 
