@@ -111,6 +111,7 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   operator+ and operator*(float) (not volatile, so constant loads can move above it, as in retail).
 - vector.h: operator+ now has a "memory" clobber too (cAnimModel::applyOffset reloads its matrix pointer after
   the add; all dependent units were rechecked with no lost matches).
+- vector.h: `operator/=(t4Vector&, float)` (in-place VU0 vdiv into vf5), added for cGroundMotion::step.
 - vector.h: the t4Vector dot product `operator*(const t4Vector&, const t4Vector&)`, added for
   cInstanceNode::getBoundBoxInfo.
 - vector.h: `operator*(const t4Matrix&, const t4Vector&)` (VU0 vmulax/vmadday/vmaddaz/vmaddw into vf12), added for
@@ -922,3 +923,19 @@ loads it first, so the copy and the qmtc2 use other registers (v1/a0 for v0/v1).
 init, a const local, a separate assignment (worse), `info.Inorm * -1.0f` and the PSP's unary minus (same).
 include/vector.h was on hold (bulletin 103/106), so a clobber on the binary operator- wasn't tried.
 
+
+## ai/motion/groundmotion: setupGroundVectors__13cGroundMotionR14tIntersectInfoRf (97.68%)
+
+Same behaviour and frame. Only the registers differ in the no-hit branch: retail sets the false return value in v0
+right after loading the rider pointer, before the GroundNormal/GroundVelocity stores, so the copies there use
+a1/a2/v1 where ours use v0/v1. A single `bool hit` returned at the end is worse (96.92%).
+
+## ai/motion/groundmotion: step__13cGroundMotion (92.36%)
+
+Same behaviour, frame (0x210), size and float constants (all 46 .lit4 loads in retail order). What is left is
+scheduling and register allocation: the turn and relative-speed floats swap f23/f24, which shifts registers
+through the turn and spin blocks, and the knee block's constants (20, 10, 1, -20) load before the
+`Velocity - GroundVelocity` subtraction in retail. Making vector.h's binary operator- non-volatile fixes that
+knee block (91.44% vs 90.22% at the time) but breaks a matched function in each of fe/festateoptions,
+intersect/worldsphtree and object/movenode, so it stays volatile. Statement order follows the PSP debug build
+(the flare is read before the kick curve; kick *= the speed curve).

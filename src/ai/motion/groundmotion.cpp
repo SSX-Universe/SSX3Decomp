@@ -11,10 +11,20 @@
 #include "_Unknown/cSurfPropCache.h"
 #include "intersect/riderspheretree.h"
 #include "intersect/worldrider.h"
+#include "intersect/intersectorder.h"
 #include "intersect/overlaplist.h"
 #include "object/instancenode.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+
+// The ground tuning curves, by speed in km/h (PSP names; the PS2 keeps them in .sdata in this order).
+extern const t2Vector* kPowderTiltBwd;
+extern const t2Vector* kMaxTurnKickAngle;
+extern const t2Vector* kKickAngleSpeed;
+extern const t2Vector* kDigMult;
+extern const t2Vector* kSteerTuneMinAttribEffect;
+extern const t2Vector* kSteerTuneMaxAttribEffect;
+extern const t2Vector* kLowSpeedRotation;
 
 INCLUDE_ASM("ai/motion/groundmotion", gainFocus__13cGroundMotion12eMotionState);
 #ifdef SKIP_ASM
@@ -169,9 +179,6 @@ float cGroundMotion::getSlipForce(const tSurfData* surfData, float slipSpeed, fl
 
 INCLUDE_ASM("ai/motion/groundmotion", getDigForce__13cGroundMotionPC9tSurfDatafff);
 #ifdef SKIP_ASM
-// The dig force's speed curve, in km/h (unnamed; see docs/unnamed_symbols.md).
-extern const t2Vector* D_004A1140;
-
 // The sideways push of a dug-in edge. Zero unless the edge and the lean have opposite signs.
 float cGroundMotion::getDigForce(const tSurfData* surfData, float edge, float speed, float lean)
 {
@@ -183,7 +190,7 @@ float cGroundMotion::getDigForce(const tSurfData* surfData, float edge, float sp
         return 0.0f;
     }
     float speedKph = EA::Math::fAbs(speed) * 0.036f;
-    edge *= cfmGraphEval(D_004A1140, speedKph);
+    edge *= cfmGraphEval(kDigMult, speedKph);
     edge *= -surfData->Dig;
     // The result isn't used.
     static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
@@ -198,8 +205,370 @@ float cGroundMotion::getDigForce(const tSurfData* surfData, float edge, float sp
 #endif
 
 INCLUDE_ASM("ai/motion/groundmotion", setupGroundVectors__13cGroundMotionR14tIntersectInfoRf);
+#ifdef SKIP_ASM
+// Finds the ground under the board's dug-in edge and sets up the ground normal, slip and dig directions and the
+// surface. False (with flat ground) when there is none; depth is how far the probe point is from the surface
+// along it.
+bool cGroundMotion::setupGroundVectors(tIntersectInfo& info, float& depth)
+{
+    LastGroundNormal = GroundNormal;
+    t4Vector pos = Orientation.P + AnimModel->ScaleVect.x * (Lean.Value * 45.0f) * DigDir;
+    t4Vector start = pos + -100.0f * GroundNormal;
+    t4Vector end = pos + 200.0f * GroundNormal;
+    cWorldLine line(start, end, 0.5f, kIntPrecision_High);
+    tIntersectInfo hits[64];
+    int count = OverlapList->terrainIntersect(line, hits, 64, LineHint);
+    if (count == 0) {
+        GroundNormal = t4Vector::ZAxis;
+        GroundVelocity = t4Vector::Zero;
+        SlipDir = !(getFront() - (getFront() * GroundNormal) * GroundNormal);
+        DigDir = GroundNormal % SlipDir;
+        SurfaceType = static_cast<eSurfaceType>(0);
+        depth = 0.0f;
+        return false;
+    }
+    // Prefer hits whose normal is within about 73 degrees of the old one, then the one nearest the middle of
+    // the probe.
+    int best = 0;
+    float bestDist = EA::Math::fAbs(hits[0].Iparam - 0.5f);
+    bool bestFacing = hits[0].Inorm * GroundNormal >= 0.3f;
+    for (int i = 1; i < count; i++) {
+        float facing = hits[i].Inorm * GroundNormal;
+        float dist = EA::Math::fAbs(hits[i].Iparam - 0.5f);
+        if (!bestFacing) {
+            if (facing >= 0.3f) {
+                bestDist = dist;
+                best = i;
+                bestFacing = true;
+                continue;
+            }
+        } else if (facing < 0.3f) {
+            continue;
+        }
+        if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+        } else if (dist == bestDist) {
+            if (orderIntersectInfo(hits[i], hits[best])) {
+                best = i;
+            }
+        }
+    }
+    info = hits[best];
+    if (info.Patch) {
+        PatchRID = info.Patch->m_RID;
+        PatchU = info.u;
+        PatchV = info.v;
+        SurfaceFlags = info.Patch->m_sSurfaceFlags; // PSP tIntersectInfo::getPatchFlags
+    } else {
+        PatchRID.m_ID = 0xFFFFFFFF;
+    }
+    if (info.Inst) {
+        cInstanceNode* node = info.Inst->m_pActiveNode;
+        if (node) {
+            node->updateIntersectInfo(info);
+        }
+    }
+    SurfaceType = static_cast<eSurfaceType>(info.Stype);
+    if (SurfaceType == static_cast<eSurfaceType>(-1)) {
+        SurfaceType = static_cast<eSurfaceType>(0);
+    }
+    GroundNormal = info.Inorm;
+    SurfacePos = info.Ipos;
+    GroundVelocity = info.Ivel;
+    SlipDir = !(getFront() - (getFront() * GroundNormal) * GroundNormal);
+    DigDir = GroundNormal % SlipDir;
+    t4Vector offset = pos - info.Ipos;
+    SnowOffset = offset * GroundNormal;
+    depth = ~(offset - SnowOffset * GroundNormal);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("ai/motion/groundmotion", step__13cGroundMotion);
+#ifdef SKIP_ASM
+// One tick on the ground: the snow, boost, slip and dig forces and gravity, the turn and spin, the ground contact,
+// then the board's tilt, alignment and chatter.
+void cGroundMotion::step()
+{
+    updateWind();
+    float speed = ~Velocity;
+    if (TerminalVelocity < speed) {
+        Velocity *= TerminalVelocity / speed;
+    }
+    float dt = TimeWarp * (1.0f / 60.0f);
+    const tSurfData* surfData = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
+    float lengthScale = AnimModel->ScaleVect.x; // PSP cAnimModel::getLengthScale
+    PowderDepth1G = rateslide(PowderDepth1G, lengthScale * surfData->PowderDepth1G, dt * 100.0f);
+    PowderDepth3G = rateslide(PowderDepth3G, lengthScale * surfData->PowderDepth3G, dt * 100.0f);
+
+    // The forces along the ground normal, the slip direction and the dig direction.
+    t4Vector relVel = Velocity - GroundVelocity;
+    float normalSpeed = relVel * GroundNormal;
+    float slipSpeed = relVel * SlipDir;
+    float digSpeed = relVel * DigDir;
+    float lean = -Lean.Value;
+    float snowForce = getSnowForce(surfData, SnowOffset, normalSpeed, dt);
+    float boostForce = getBoostForce(surfData);
+    float slipForce = getSlipForce(surfData, slipSpeed, snowForce / surfData->Gravity);
+    float digForce = getDigForce(surfData, digSpeed, slipSpeed, lean);
+    if (GroundNormal.z < 0.0f && snowForce < 0.0f) {
+        snowForce = 0.0f;
+    }
+    DigForce = slipForce;
+    // cps2kph in the PSP build.
+    float steerMin = cfmGraphEval(kSteerTuneMinAttribEffect, speed * 0.036f);
+    float steerMax = cfmGraphEval(kSteerTuneMaxAttribEffect, speed * 0.036f);
+    float edging = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
+                       ->getEdgingAttrib(AIIndex, mForcedAttribLevel);
+    float steerRange = steerMax - steerMin;
+    float sine;
+    float cosine;
+    EA::Math::fSinCos(deg2rad(surfData->MaxLeanAngle * (steerMin + (edging * steerRange + steerRange))) * lean, sine,
+                      cosine);
+    float leanForce = EA::Math::fMin(snowForce, surfData->Gravity * 2.0f) / cosine;
+    t4Vector leanDir = GroundNormal * cosine + DigDir * sine;
+    t4Vector gravity(0.0f, 0.0f, -surfData->Gravity, 0.0f);
+    t4Vector accel = GroundNormal * (snowForce - leanForce) + leanDir * leanForce + SlipDir * (slipForce + boostForce) +
+                     DigDir * digForce + gravity;
+    if (!mAllowNaturalAir) {
+        accel += GroundNormal * -1000.0f;
+    }
+
+    // Keep the board out of the packed snow under the powder.
+    float depth = (PowderDepth3G + SnowOffset) >? -10.000001f; // fMax leaves other registers
+    if (depth < 0.0f) {
+        Orientation.P -= GroundNormal * depth;
+        SnowOffset -= depth;
+        if (normalSpeed < 0.0f) {
+            relVel -= GroundNormal * normalSpeed;
+            Velocity = relVel + GroundVelocity;
+        }
+        float into = accel * GroundNormal;
+        if (into < 0.0f) {
+            accel -= GroundNormal * into;
+        }
+    }
+    if (!mAllowNaturalAir && SnowOffset >= 0.0f) {
+        Orientation.P -= GroundNormal * SnowOffset;
+        SnowOffset = 0.0f;
+    }
+
+    // Braking to a stop on flat ground.
+    float relSpeedSq = relVel * relVel;
+    float height = Orientation.P * DampGroundNormal;
+    if (EA::Math::fAbs(Brake.Value) > 0.5f && relSpeedSq < 250026.64f && getGroundNormal().z > 0.8661f) {
+        float keep = 0.9f;
+        if (relSpeedSq < 2.0f) {
+            keep = 0.0f;
+        }
+        relVel *= keep;
+        Velocity = GroundVelocity + relVel;
+        accel = t4Vector::Zero;
+    }
+    t4Vector push = gravity - accel;
+    Orientation.P += Velocity * dt;
+    Velocity += accel * dt;
+    relVel = Velocity - GroundVelocity;
+
+    // The knees soak up the change in height.
+    float knee = (KneeOffset.Value + (height - Orientation.P * DampGroundNormal) * 10.0f) * (1.0f - dt * 20.0f);
+    knee = bracket((1.0f - Crouch.Value) * -20.0f, knee, Crouch.Value * 10.0f);
+    // No PSP names for these PS2 animation categories and the animation.
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(10) ||
+        RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(4) ||
+        RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(5) ||
+        RiderAnim->getCurrentAnimID(kSEQR_Body) == static_cast<tAIAnimID>(0x16)) {
+        knee = 0.0f;
+    }
+    KneeOffset.RateSlide(knee * lengthScale, dt * 100.0f);
+
+    // Turning: the lean kicks the board round, more slowly the further it faces downhill.
+    float relSpeed;
+    float turn = 0.0f;
+    relSpeed = ~relVel;
+    if ((getControlState() != CS_Prewind || (getControlState() == CS_Prewind && GroundNormal.z > 0.65f)) &&
+        relSpeed > 1e-05f) {
+        t4Vector up = (relVel % SlipDir) / relSpeed;
+        float angle = -EA::Math::fASin(bracket(-1.0f, up * GroundNormal, 1.0f));
+        float flare = surfData->TurnKickFlare;
+        // cps2kph in the PSP build.
+        float kickAngle = deg2rad(cfmGraphEval(kMaxTurnKickAngle, relSpeed * 0.036f));
+        float kick = (flare * ((1.0f - lean * lean) * 0.4f) + 1.1f) * lean * kickAngle / (Crouch.Value * 0.9955681f + 1.0f);
+        kick *= cfmGraphEval(kKickAngleSpeed, relSpeed * 0.036f);
+        angle += kick;
+        if (relVel * SlipDir < 0.0f) {
+            angle = -angle;
+        }
+        t4Vector side = GroundNormal % t4Vector::ZAxis;
+        float rate = EA::Math::fMin(surfData->TurnHeadAdjustRate * (relSpeed * 1e-06f) * relSpeed * dt, 1.0f);
+        float sideLen = ~side;
+        t4Vector downhill;
+        if (sideLen > 0.001f) {
+            side /= sideLen;
+            downhill = GroundNormal % side;
+        } else {
+            downhill = getFront();
+        }
+        float across = EA::Math::fAbs(relVel * downhill) / relSpeed;
+        // kph2cps(20) in the PSP build.
+        float headMult = EA::Math::fMin(surfData->BackTurnHeadMult +
+                                            EA::Math::fMax(EA::Math::fMin(relSpeed / (20.0f * 27.777779f), 1.0f) *
+                                                               (0.5f - across) * (surfData->SlopeFactorHeadMult * 2.0f),
+                                                           0.0f),
+                                        1.0f);
+        if (angle <= 0.0f ? headMult <= -lean * 0.9f : headMult <= lean * 0.9f) {
+            if (angle <= 0.0f) {
+                rate = rate * 0.9f * -lean;
+            } else {
+                rate = rate * 0.9f * lean;
+            }
+        } else {
+            rate *= headMult;
+        }
+        if (SpinAngVel != 0.0f) {
+            rate = 0.0f;
+        }
+        float maxTurn = deg2rad(360.0f);
+        turn = bracket(dt * -maxTurn, angle * rate, dt * maxTurn);
+    }
+
+    // A spinning board turns back to face along its slide.
+    if (SpinAngVel != 0.0f) {
+        float maxSpin = deg2rad(470.0f);
+        t4Vector flat = relVel - GroundNormal * (relVel * GroundNormal);
+        float angle;
+        if (IsRidingFakie) {
+            angle = EA::Math::fATan2(-(flat * DigDir), -(flat * SlipDir));
+        } else {
+            angle = EA::Math::fATan2(flat * DigDir, flat * SlipDir);
+        }
+        float delta;
+        if (angle * SpinAngVel > 0.0f) {
+            delta = minradian(EA::Math::kPi - angle);
+        } else {
+            delta = -angle;
+        }
+        if (EA::Math::fAbs(SpinAngVel) > EA::Math::kPi) {
+            delta += delta < 0.0f ? -EA::Math::kPi : EA::Math::kPi;
+            float decay = maxSpin * dt;
+            float spin = SpinAngVel;
+            float slowed;
+            if (spin > decay) {
+                slowed = spin - decay;
+            } else {
+                slowed = 0.0f;
+                if (spin < -decay) {
+                    slowed = spin + decay;
+                }
+            }
+            SpinAngVel = slowed;
+        }
+        if (EA::Math::fAbs(delta) < deg2rad(15.0f)) {
+            SpinAngVel = 0.0f;
+        } else {
+            float spinTurn = -dt * bracket(-maxSpin, delta * (maxSpin / deg2rad(45.0f)), maxSpin);
+            if (spinTurn < 0.0f && turn < 0.0f) {
+                turn = EA::Math::fMin(turn, spinTurn);
+            } else if (spinTurn > 0.0f && turn > 0.0f) {
+                turn = EA::Math::fMax(turn, spinTurn);
+            } else {
+                turn += spinTurn;
+            }
+        }
+    }
+
+    // Slow riders facing forward turn with the lean.
+    float frontDot;
+    if (relSpeed > 0.0f) {
+        frontDot = relVel * getFront() / relSpeed;
+    } else {
+        frontDot = 0.0f;
+    }
+    // cps2kph in the PSP build.
+    turn -= EA::Math::fMax(frontDot - 0.1f, 0.0f) * Lean.Value * cfmGraphEval(kLowSpeedRotation, relSpeed * 0.036f);
+    if (turn != 0.0f) {
+        rotateOrientation(GroundNormal, turn);
+    }
+
+    tIntersectInfo info;
+    float contactDist;
+    bool onGround = setupGroundVectors(info, contactDist);
+    bool forceAir = false;
+    if (!onGround) {
+        forceAir = !mAllowNaturalAir;
+    } else if (info.Inst) {
+        cInstanceNode* node = info.Inst->m_pActiveNode;
+        if (node) {
+            node->applyForce(info, push);
+        }
+    }
+    // Hard surfaces take some of the speed into the ground away, keeping the speed.
+    if (SurfaceType != 2 && SurfaceType != 3 && SurfaceType != 13) {
+        float into = relVel * GroundNormal;
+        float oldSpeed = ~relVel;
+        t4Vector bounce = GroundNormal * (into * -0.4f);
+        if (bounce.z < -40.0f) {
+            bounce.z = -40.0f;
+        }
+        relVel += bounce;
+        float newSpeed = ~relVel;
+        if (newSpeed != 0.0f) {
+            relVel *= oldSpeed / newSpeed;
+        }
+        Velocity = GroundVelocity + relVel;
+    }
+    float airHeight = surfData->AirHeight;
+    if (!onGround || SnowOffset > airHeight) {
+        if (mAllowNaturalAir || forceAir) {
+            ForceNaturalAir = true;
+        }
+    } else {
+        // Close to the surface the board rotates to lie along it.
+        if (contactDist < 5.0f) {
+            t4Vector target = !(GroundNormal + t4Vector(0.0f, 0.0f, GroundNormal.z * 0.5f, 0.0f));
+            t4Vector axis = target % getUp();
+            float sine = ~axis;
+            if (sine > 0.001f) {
+                axis /= sine;
+                rotateOrientation(axis,
+                                  -EA::Math::fASin(EA::Math::fMin(sine, 1.0f)) * (1.0f / 60.0f) * surfData->TurnAdjustRate);
+            }
+        }
+        tAIAnimCategoryID category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
+        tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
+        bool powderTilt = getControlState() != CS_BoardPress && (SurfaceType == 2 || SurfaceType == 3);
+        bool align = !powderTilt && category != static_cast<tAIAnimCategoryID>(10) &&
+                     category != static_cast<tAIAnimCategoryID>(5) && anim != static_cast<tAIAnimID>(0x16) &&
+                     anim != static_cast<tAIAnimID>(2);
+        if (powderTilt) {
+            // cps2kph in the PSP build.
+            float tilt = cfmGraphEval(kPowderTiltBwd, ~relVel * 0.036f);
+            TiltBwd.RateSlide(tilt, EA::Math::fAbs(TiltBwd.Value - tilt) * (dt * 3.0f));
+        } else {
+            TiltBwd.RateSlide(0.0f, dt * 3.0f);
+        }
+        if (align) {
+            BoardAlign.RateSlide(1.0f, dt * 3.0f);
+        } else {
+            BoardAlign.RateSlide(0.0f, dt * 3.0f);
+        }
+        // The board chatters with speed, lean and braking.
+        float chatter = ~relVel * 0.00036f;
+        float shake = EA::Math::fAbs(lean) + EA::Math::fAbs(Brake.Value) + 0.1f;
+        if (chatter > 1.0f) {
+            chatter = 1.0f;
+        }
+        chatter *= shake;
+        ChatterTime += chatter * 2.65f;
+        if (ChatterTime >= deg2rad(360.0f)) {
+            ChatterTime -= deg2rad(360.0f);
+        }
+        ChatterMag = chatter * (EA::Math::fCos(ChatterTime) * 7.5f);
+    }
+    updateOrientationImplicit();
+}
+#endif
 
 INCLUDE_ASM("ai/motion/groundmotion", resolve__13cGroundMotion);
 #ifdef SKIP_ASM
