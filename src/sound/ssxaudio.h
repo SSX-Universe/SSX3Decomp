@@ -243,6 +243,7 @@ public:
     void MixVolume(int preset);
     void func_00286CA8(tResourceID rid, char* data); // attaches a track section bank (unnamed)
     void FrontEndPurge();
+    int func_00289DE0(); // unnamed; picks the front end's last movie (cRealFE::update)
     void FrontEndLoad();
     void InGameLoad(); // PSP name (cGame::load; it sits between FrontEndPurge and InGameInit)
     void ReactToWPAmbienceEvent(cRider* rider, const tWPInGameData* data);
