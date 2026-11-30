@@ -190,6 +190,22 @@ inline float bracket(float lo, float x, float hi)
     return lo;
 }
 
+// 0 below lo, 1 above hi, and the fraction of the way from lo to hi in between (a global helper in the PSP build).
+inline float rampStep(const float lo, const float hi, const float x)
+{
+    float result;
+    if (lo <= x) {
+        if (x <= hi) {
+            result = (x - lo) / (hi - lo);
+        } else {
+            result = 1.0f;
+        }
+    } else {
+        result = 0.0f;
+    }
+    return result;
+}
+
 // The point at w on the cubic whose coefficient rows are emat: (w^3, w^2, w, 1) times emat (a global helper in the
 // PSP build).
 inline t4Vector splineEval(const t4Matrix& emat, float w)

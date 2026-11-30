@@ -914,3 +914,11 @@ of the angle-correction expression (`-mForward * ~Velocity` and `-Velocity`) kee
 so every later VU0 temporary sits 0x20 higher, and three constant loads (mSpeed, 0.85, 1.0) are scheduled earlier. Tried:
 a named correction local, named forward and velocity locals, a length local, a named product local (89.44% at best).
 Retry after the pending vector.h operator changes (#3223) land.
+## ai/motion/groundmotion: checkWallCollisions__13cGroundMotion (99.09%)
+
+Same behaviour and frame. The only difference is one instruction slot: after `Velocity - info.Ivel` retail
+loads the result for its copy into `relVel` after the `-1.0f` constant (`lui`/`mtc1`) of the unary minus; ours
+loads it first, so the copy and the qmtc2 use other registers (v1/a0 for v0/v1). Tried: copy-init, direct
+init, a const local, a separate assignment (worse), `info.Inorm * -1.0f` and the PSP's unary minus (same).
+include/vector.h was on hold (bulletin 103/106), so a clobber on the binary operator- wasn't tried.
+

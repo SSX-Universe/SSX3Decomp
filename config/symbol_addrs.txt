@@ -9641,6 +9641,7 @@ sn___infinity = 0x0049A898; // size:0x8
 __mprec_tens = 0x0049A8F8;
 __mprec_bigtens = 0x0049A9C0;
 __mprec_tinytens = 0x0049A9E8;
+kOnGroundSphereMask = 0x004A115C; // size:0x4
 _19cBENewRaceInterface$instance = 0x004A11B4; // size:0x4
 _19cBENewRaceInterface$bIsBamLocation = 0x004A11B8; // size:0x1
 _19cBENewRaceInterface$mNextLocation = 0x004A11BC; // size:0x4

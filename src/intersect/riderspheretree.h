@@ -43,4 +43,7 @@ public:
     /* 0x030 */ tSphereList sphList[20];
 };
 
+// The collision sphere mask for a rider on the ground (PSP name).
+extern unsigned int kOnGroundSphereMask;
+
 #endif /* INTERSECT_RIDERSPHERETREE_H */
