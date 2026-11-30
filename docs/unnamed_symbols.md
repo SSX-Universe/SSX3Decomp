@@ -437,3 +437,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
 - `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
 - `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
+- fe/festatenetcreate (w7 batch): cFEStateCreateStep1::func_001B9820 takes the keyboard popup text for the field it was opened for; LobbyMan::func_0025F180(room) is true for a locked room; cFEStateOnlineAgreement is the allocation-tag name of the class built by the constructor at 0x001C0418; D_004A1A60/64/68 are the other three channel-name globals (next to D_004A1A6C).

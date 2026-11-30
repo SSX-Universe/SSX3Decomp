@@ -135,6 +135,7 @@ public:
     void func_0025FB58(const char* player, int unknown); // unnamed
     void func_0025FC28(const char* player); // unnamed
     void func_0025D770(int player); // unnamed
+    bool func_0025F180(int room); // unnamed; true for a locked room
     void func_0025D800(const char* room, const char* password); // unnamed; joins a room
     void func_0025D860(const char* room, const char* password); // unnamed; joins a room
     const char* func_0025F150(const char* room); // unnamed

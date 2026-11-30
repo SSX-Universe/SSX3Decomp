@@ -20,6 +20,8 @@ public:
     virtual ~cFEStateLogin();
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int func_001A8E40(int event, void* data);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void func_001DE868(cUIState* popup);
@@ -31,6 +33,14 @@ public:
     void func_001BF5A8(cUIState* popup, unsigned int event);
 
     /* 0x6D0 */ char* Unknown6D0;
+};
+
+// "cFEStateOnlineAgreement", 0x6DC bytes; its constructor is in fe/festatenetmainmenu.
+class cFEStateOnlineAgreement : public cFEStateNet {
+public:
+    cFEStateOnlineAgreement(cUIEngine* engine);
+
+    /* 0x6D0 */ char Unknown6D0[0xC];
 };
 
 // "cFEStateCreateStep1", 0x6F4 bytes.
@@ -49,6 +59,7 @@ public:
     void func_001B91C8(cUIState* popup, unsigned int event);
     void func_001B92C8(cUIState* popup, unsigned int event);
     bool func_001B9558();
+    void func_001B9820(); // takes the keyboard popup's text
     void func_001B95C0();
     void func_001B9610();
     void func_001B9678();
@@ -85,6 +96,7 @@ public:
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int func_001A8E40(int event, void* data);
     virtual void func_001DE868(cUIState* popup);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
@@ -103,7 +115,7 @@ public:
     int func_001BB9B0(int month, int year);
     bool func_001BBAA8();
     void func_001BB5D0(cUIListBox* list, int month); // fills the month list
-    void func_001BB840(cUIListBox* list, int day, int year, int month); // fills the day list
+    void func_001BB840(cUIListBox* list, int month, int year, int day); // fills the day list
     int func_001BBAC8(int age);
     int func_001BBC40(); // 1 once the legal terms are accepted; else a popup and 0
     bool func_001BBA18(const char* email); // true with both '@' and '.'
@@ -126,6 +138,7 @@ public:
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int func_001A8E40(int event, void* data);
     virtual void func_001DE868(cUIState* popup);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
@@ -146,6 +159,10 @@ public:
 
 // The default channel name the create-room popup starts with (unnamed global).
 extern const char* D_004A1A6C;
+// The other channel names (unnamed globals).
+extern const char* D_004A1A60;
+extern const char* D_004A1A64;
+extern const char* D_004A1A68;
 
 // "cFEStateNetCreateRoomPopup", 0x6E8 bytes.
 class cFEStateNetCreateRoomPopup : public cFEStateNet {
@@ -154,6 +171,7 @@ public:
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetPair(cUIPair* pair, unsigned int event);
     virtual void func_001DE868(cUIState* popup);
     virtual int func_001A8E40(int event, void* data);
@@ -190,6 +208,7 @@ public:
     virtual void func_001DE868(cUIState* popup);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetPair(cUIPair* pair, unsigned int event);
     virtual void updateSkip();
 

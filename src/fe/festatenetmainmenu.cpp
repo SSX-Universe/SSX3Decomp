@@ -23,7 +23,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001C0358);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C03D0);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C0418);
+INCLUDE_ASM("fe/festatenetmainmenu", __23cFEStateOnlineAgreementP9cUIEngine);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C0460);
 
