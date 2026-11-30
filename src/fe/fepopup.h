@@ -80,17 +80,17 @@ public:
     void setReceivePrevCommand(bool receive) { mbReceivePrev = receive; }
     void setLayerOffset(int offset) { miLayerOffset = offset; }
     // Element type 3 is a string ID.
-    void setPopupMessage(unsigned int stringID)
-    {
-        mtMessage.eType = 3;
-        mtMessage.Data = stringID;
-    }
-    // Element type 2 is a narrow string. The three setters below have no PSP names.
     void setPopupTitle(unsigned int stringID)
     {
         mtTitle.eType = 3;
         mtTitle.Data = stringID;
     }
+    void setPopupMessage(unsigned int stringID)
+    {
+        mtMessage.eType = 3;
+        mtMessage.Data = stringID;
+    }
+    // The setters below have no PSP names.
     void setEntryBoxTitle(unsigned int stringID)
     {
         mtEntryBoxTitle.eType = 3;

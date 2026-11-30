@@ -67,9 +67,9 @@ extern char D_004412B8[];
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).
 void func_001AAD50(cUIScreen* screen, int unknown, int quality);
-// Scrolls the chat window after a line is added.
-void func_001A83D8(cUITextScroll* chat, int unknown0, int unknown1, unsigned short lineSize,
-                   unsigned short selected, unsigned short linesOffset, bool wasEmpty, bool unknown2);
+// Scrolls the chat window after a line is added (declared with int arguments; the callers pass unsigned shorts).
+void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSize, int oldSelected, int oldOffset,
+                   int first, int step);
 int func_00265CB0(tUnknownLoginState* login);
 void func_001AFA60(cUIScreen* screen, void* data);
 void* func_002591D0();

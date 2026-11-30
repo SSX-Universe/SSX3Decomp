@@ -67,14 +67,16 @@ public:
     void func_001A9890(const char* text);
     const char* func_001A98B0();
     void func_001A9A18(cUIListBox* list, int no);
-    void func_001A9B58();
+    void func_001A9AB8(cUIListBox* list, int off); // fills an on/off list box
+    void func_001A9B58();                          // opens the messenger
     void func_001AB108();
     void func_001AB178(int event);
     void func_001AB288(int event);
     void func_001AB370(const char* name, int unknown);
     void func_001AB3D0(const char* name, int unknown);
     void func_001AB478(cScreenPopup* popup, const char* name, int unknown, int selected);
-    void func_001ABB30(const char* name);
+    void func_001ABB30(const char* name, cUIState* popup, unsigned int event); // popup and event are unused
+    void func_001ABCD0(const char* name, cUIState* popup, unsigned int event, int unknown);
     void func_001ABC50(const char* name, int* result);
     void func_001ABE58(const char* name, int* result);
     void func_001ABED8();

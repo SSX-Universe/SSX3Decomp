@@ -2,6 +2,7 @@
 #define UI_UITEXTSCROLL_H
 
 #include "common.h"
+#include "argb.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "argb.h"
@@ -12,7 +13,8 @@ class cFont;
 class cUITextScroll : public cUIThing {
 public:
     void addUnicodeStringByID(unsigned int stringID);
-    void func_003A19F8(const char* text); // unnamed; adds a line of ASCII text
+    void func_003A19F8(const char* text); // adds an ASCII string (unnamed)
+    void func_003A1F90(int unknown);      // unnamed
     virtual void updateLocale();
     cFont* getFont();
     void setInputMap(char map);
