@@ -314,6 +314,15 @@ void cSSXApp::initLocale()
 #endif
 
 INCLUDE_ASM("main/ssxapp", loadexecpurge__7cSSXApp);
+#ifdef SKIP_ASM
+void cSSXApp::loadexecpurge()
+{
+    WORLDTRIGGERMANAGER_DeInit();
+    SSXAUDIO_DeInit();
+    cAppMan::loadexecpurge();
+    D_004A5B80->UnknownVirtual119();
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", activateBEOptions__7cSSXApp);
 

@@ -8,6 +8,8 @@
 #include "main/ssxapp.h"
 #include "render/font.h"
 #include "render/graphicsman.h"
+#include "render/depthfog.h"
+#include "argb.h"
 #include "eamath.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
@@ -824,6 +826,14 @@ void cDebugFE::load()
 #endif
 
 INCLUDE_ASM("fe/debugfe", gainFocus__8cDebugFE);
+#ifdef SKIP_ASM
+void cDebugFE::gainFocus()
+{
+    cGraphicsMan::TheGraphicsMan->UploadTextures();
+    cDepthFog::Enable() = 0;
+    cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0, 0, 0));
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", loseFocus__8cDebugFE);
 #ifdef SKIP_ASM

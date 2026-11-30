@@ -53,8 +53,20 @@ void LobbyMan::onincomingmsg(LobbyApiMsgT* msg)
 INCLUDE_ASM("online/lobbyman", onconnectionmsg__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", onuserlistupdate__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+void LobbyMan::onuserlistupdate(LobbyApiMsgT* msg)
+{
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xE0));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onranklistupdate__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+void LobbyMan::onranklistupdate(LobbyApiMsgT* msg)
+{
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xE1));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onchatmsg__8LobbyManP12LobbyApiMsgT);
 
@@ -150,6 +162,14 @@ INCLUDE_ASM("online/lobbyman", func_0025D428__8LobbyMani);
 INCLUDE_ASM("online/lobbyman", onroomselected__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", onroomlistupdate__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// 94.09%: same code as onuserlistupdate; only the register for the list's end and one instruction's order differ.
+// See docs/problematic_functions.md (online/lobbyman onroomlistupdate).
+void LobbyMan::onroomlistupdate(LobbyApiMsgT* msg)
+{
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xDF));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025D770__8LobbyMani);
 
@@ -289,8 +309,22 @@ INCLUDE_ASM("online/lobbyman", onconnect__8BuddyManP12BuddyApiMsgT);
 INCLUDE_ASM("online/lobbyman", onrosterupdate__8BuddyManP12BuddyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", onBuddyAdd__8BuddyManP12BuddyApiMsgT);
+#ifdef SKIP_ASM
+void BuddyMan::onBuddyAdd(BuddyApiMsgT* msg)
+{
+    LobbyMan* lobby = D_004A3028;
+    lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x10A));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onBuddyDelete__8BuddyManP12BuddyApiMsgT);
+#ifdef SKIP_ASM
+void BuddyMan::onBuddyDelete(BuddyApiMsgT* msg)
+{
+    LobbyMan* lobby = D_004A3028;
+    lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x10B));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onBuddySend__8BuddyManP12BuddyApiMsgT);
 #ifdef SKIP_ASM

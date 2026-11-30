@@ -4,6 +4,8 @@
 #include "common.h"
 #include "dirtysock/lobbyapi.h"
 #include "bx/bxstring.h"
+#include "bx/bxlist.h"
+#include "online/event.h"
 
 struct BuddyApiMsgT;
 struct BuddyApiRefT;
@@ -234,7 +236,10 @@ public:
     /* 0x84 */ char* Unknown84;
     /* 0x88 */ char Unknown88[0x10];
     /* 0x98 */ cBXString Unknown98; // the player being challenged; also the buddy presence text
-    /* 0x9C */ char Unknown9C[0x1C4];
+    /* 0x9C */ char Unknown9C[0x50];
+    // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
+    /* 0xEC */ list<online::Event*, BXAllocator<online::Event*> > mEvents;
+    /* 0xF4 */ char UnknownF4[0x16C];
     /* 0x260 */ tUnknownNetAccount Unknown260;
     /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300
 };

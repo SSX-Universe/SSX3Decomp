@@ -6,7 +6,7 @@
 #include "main/ssxapp.h"
 #include "fe/fadescreen.h"
 #include "render/graphicsman.h"
-#include "visualfx/depthfog.h"
+#include "render/depthfog.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "input/padcache.h"

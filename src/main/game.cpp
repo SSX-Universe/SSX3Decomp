@@ -51,7 +51,7 @@
 #include "render/bezierman.h"
 #include "render/graphicsman.h"
 #include "sound/icepick/worldtriggermanager.h"
-#include "visualfx/depthfog.h"
+#include "render/depthfog.h"
 #include "render/screentint.h"
 #include "visualfx/lightglow.h"
 #include "object/railmannode.h"

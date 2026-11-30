@@ -308,6 +308,7 @@ public:
     cDebugFE();
     ~cDebugFE();
     void purge();
+    void gainFocus();
     bool loseFocus();
     void load();
     void update();

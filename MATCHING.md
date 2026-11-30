@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-11-30.
+Snapshot as of 2026-12-01.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,520 | 49.78% |
-| Partial | 169 | 1.12% |
-| Not started | 7,418 | 49.10% |
+| Matching | 7,526 | 49.82% |
+| Partial | 170 | 1.13% |
+| Not started | 7,411 | 49.06% |
 | **Total** | **15,107** | |
 
-Code matched: 1,102,368 of 3,330,556 bytes (33.10%).
+Code matched: 1,103,232 of 3,330,556 bytes (33.12%).
 
 ## Per-file summary
 
@@ -72,9 +72,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `world/worldcache` | 38 | 2 | 0 | 40 |
 | `camera/race/racealgorithms` | 35 | 4 | 9 | 48 |
+| `fe/debugfe` | 38 | 1 | 14 | 53 |
 | `main/loadscreens` | 39 | 0 | 6 | 45 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
-| `fe/debugfe` | 37 | 1 | 15 | 53 |
 | `fe/feboltfilemanager` | 33 | 5 | 0 | 38 |
 | `scripter/bxscriptengine` | 38 | 0 | 2 | 40 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
@@ -166,13 +166,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 6 | 18 |
+| `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ai/riderhandler` | 11 | 0 | 7 | 18 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 10 | 1 | 1 | 12 |
-| `main/ssxapp` | 11 | 0 | 6 | 17 |
 | `object/animnode` | 11 | 0 | 3 | 14 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
@@ -183,6 +183,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
+| `online/lobbyman` | 8 | 2 | 202 | 212 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uianimation` | 10 | 0 | 2 | 12 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
@@ -259,7 +260,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spline3d` | 5 | 0 | 4 | 9 |
 | `object/spring` | 5 | 0 | 0 | 5 |
-| `online/lobbyman` | 4 | 1 | 207 | 212 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `sound/asyncsys` | 5 | 0 | 3 | 8 |
@@ -25198,7 +25198,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-37 matching, 1 partial, 15 not started (53 total)
+38 matching, 1 partial, 14 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25238,6 +25238,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTrackFileMan::testWCBAMStartLocation(eBELocationID)` | Matching | 95.83% | 96 |
 | `cDebugLobbyScreen::func_0017E3B8` | Matching | 95.83% | 96 |
 | `cDebugFE::update` | Matching | 95.41% | 88 |
+| `cDebugFE::gainFocus` | Matching | 94.85% | 80 |
 | `cBackgroundMan::func_0017AC98(int)` | Matching | 91.67% | 48 |
 | `cDebugFE::render` | Partial | 91.24% | 512 |
 
@@ -27578,7 +27579,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/ssxapp`
 
-11 matching, 0 partial, 6 not started (17 total)
+12 matching, 0 partial, 5 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27590,6 +27591,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXApp::parseCommandLine(int, char **)` | Matching | 98.98% | 632 |
 | `cSSXApp::startFELoad` | Matching | 96.95% | 152 |
 | `cSSXApp::startGameLoad` | Matching | 95.42% | 96 |
+| `cSSXApp::loadexecpurge` | Matching | 94.95% | 80 |
 | `cSSXApp::flush(void) const` | Matching | 91.58% | 48 |
 | `cSSXApp::timerCallback` | Matching | 89.90% | 40 |
 | `cSSXApp::getMCManager` | Matching | 87.50% | 32 |
@@ -28502,14 +28504,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-4 matching, 1 partial, 207 not started (212 total)
+8 matching, 2 partial, 202 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00259390()` | Matching | 100.00% | 8 |
 | `func_0025FC20()` | Matching | 100.00% | 8 |
 | `BuddyMan::onBuddySend(BuddyApiMsgT *)` | Matching | 100.00% | 8 |
+| `LobbyMan::onuserlistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
+| `LobbyMan::onranklistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
+| `BuddyMan::onBuddyAdd(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
+| `BuddyMan::onBuddyDelete(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
 | `LobbyMan::func_0025B800` | Partial | 94.22% | 72 |
+| `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Partial | 94.09% | 176 |
 | `LobbyMan::onincomingmsg(LobbyApiMsgT *)` | Matching | 87.50% | 32 |
 
 ### `online/sharedloginman`

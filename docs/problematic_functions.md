@@ -1070,3 +1070,9 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   cross-jumps them into one block.
 - **Tried:** both store orders in the second block, inverted `Unknown70C == 1` tests (fixed the rest of the layout),
   a shared `step` local with one final store (65%).
+## online/lobbyman: onroomlistupdate__8LobbyManP12LobbyApiMsgT
+
+- **Best:** 94.09% (`scripts/check_func.py online/lobbyman onroomlistupdate__8LobbyManP12LobbyApiMsgT`).
+- **Differs:** the same source as onuserlistupdate and onranklistupdate (both match): retail loads the list's end
+  into a0 and sets the size argument before `sd ra`; ours uses a2 and swaps the two.
+- **Tried:** push_back of a new online::Event (94.09%), a named local (94.09%), insert(end(), ...) (56%).
