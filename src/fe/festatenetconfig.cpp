@@ -1113,7 +1113,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B3760__16cFEStateChatRoomP8cUIStateUi
 void cFEStateChatRoom::func_001B3760(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
-        mpEngine->getStateStack()->func_0039F600();
+        mpEngine->getStateStack()->popToFloor();
         func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
     } else {
         cFEStateNet::onPopupEvent(state, event);
@@ -1126,7 +1126,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B37D8__16cFEStateChatRoomP8cUIStateUi
 void cFEStateChatRoom::func_001B37D8(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
-        mpEngine->getStateStack()->func_0039F600();
+        mpEngine->getStateStack()->popToFloor();
         func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
     } else {
         cFEStateNet::onPopupEvent(state, event);
