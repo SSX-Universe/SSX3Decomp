@@ -606,15 +606,16 @@ this+i*32; ours uses one pointer. Tried: indexing mEntries[i] throughout (43.46%
 The parameter order is a guess from the entry's field order.
 - bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
 
-## fe/festatenetcreate: `onCreateScreen__17cFEStateLobbyMenu` (98.7%), `func_001BB9B0__19cFEStateCreateStep2ii` (95.2%)
+## fe/festatenetcreate: `onCreateScreen__17cFEStateLobbyMenu` (98.7%), `func_001BB9B0__19cFEStateCreateStep2ii` (95.2%), `func_001BBAC8__19cFEStateCreateStep2i` (93.6%)
+- cFEStateCreateStep2::func_001BBAC8 (the age check): same length, but retail keeps the popup pointer in s0
+  (ours in s3), and one store sits on the other side of the branches' shared tail.
 - cFEStateLobbyMenu::onCreateScreen: the last virtual call uses v1/v0 the other way round.
 - func_001BB9B0 (days in a month): retail's conditional moves have the opposite polarity; the ternary forms are worse.
 - Left in asm: `func_001B9558` and `func_001BA110` (chains of conditions). Retail builds each step with `movn` from a
   register holding 1; every form tried here gives `sltu` (best 67%).
 - Left in asm: `onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi`. When the pair is found, retail loads that channel list's
   entry count and never uses it; the load disappears from every form tried here.
-- Left in asm for now: `func_001BADE8` and `func_001BC728` construct the unnamed 0xB10-byte popup ("cFEStateNetAccountMem",
-  constructor 0x001B6ED0 in fe/festatenetconfig); `func_001B8860` and `func_001B8890` are that class's methods.
+- `func_001B8860` and `func_001B8890` are methods of the popup with vtable 0x004687D0 (fe/festatenetconfig.h).
 
 ## render/ps2graphicsman: `func_003826E0__15cPS2GraphicsMan` (MATCH, only with `volatile`)
 

@@ -86,6 +86,7 @@ public:
     void func_0025C610(); // unnamed; sends the account texts
     void func_0025CD28(int persona); // unnamed
     void func_0025D1B8(const char* persona); // unnamed
+    void func_0025DAC0(const char* unknown, const char* name, const char* password); // unnamed; creates a room
     void func_0025D428(int persona); // unnamed
     void func_0025F628(int unknown0, int unknown1); // unnamed
     void func_0025FB58(const char* player, int unknown); // unnamed
@@ -96,6 +97,7 @@ public:
     const char* func_0025F150(const char* room); // unnamed
     void func_0025AA98(); // unnamed; called while LobbyApi is set
     void func_0025E6D0(const char* name); // unnamed
+    void func_00260F10(); // unnamed
     // Unnamed requests the account screens send.
     void func_0025B6D8(int unknown);
     void func_0025C1E0(const char* email);

@@ -20,6 +20,7 @@ public:
     virtual ~cFEStateLogin();
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual int func_001A8E40(int event, void* data);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void func_001DE868(cUIState* popup);
     // The class's one new slot (0x108).
@@ -39,6 +40,8 @@ public:
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool first);
     virtual void onUpdate();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void func_001DE868(cUIState* popup);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual int func_001A8E40(int event, void* data);
 
@@ -70,7 +73,7 @@ public:
     /* 0x6DC */ cBXString Unknown6DC;
     /* 0x6E0 */ int Unknown6E0;
     /* 0x6E4 */ int Unknown6E4;
-    /* 0x6E8 */ char Unknown6E8[0x4];
+    /* 0x6E8 */ int Unknown6E8;
     /* 0x6EC */ void* Unknown6EC; // the constructor's argument: picks the account and the hash name
     /* 0x6F0 */ cUIThing* Unknown6F0;
 };
@@ -81,6 +84,9 @@ public:
     cFEStateCreateStep2(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual int func_001A8E40(int event, void* data);
+    virtual void func_001DE868(cUIState* popup);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
 
     // Unnamed (see docs/unnamed_symbols.md).
@@ -88,6 +94,7 @@ public:
     void func_001BB098(cUIState* popup, unsigned int event);
     void func_001BB0E8(cUIState* popup, unsigned int event);
     void func_001BB2D0();
+    void func_001BAC90(void* data); // the lobby's replies
     void func_001BB340();
     void func_001BB3B0();
     void func_001BB440();
@@ -95,7 +102,9 @@ public:
     bool func_001BB968(int year);
     int func_001BB9B0(int month, int year);
     bool func_001BBAA8();
-    void func_001BBAC8(int unknown);
+    void func_001BB5D0(cUIListBox* list, int month); // fills the month list
+    void func_001BB840(cUIListBox* list, int day, int year, int month); // fills the day list
+    int func_001BBAC8(int age);
     int func_001BBC40(); // 1 once the legal terms are accepted; else a popup and 0
     bool func_001BBA18(const char* email); // true with both '@' and '.'
     void func_001BB520(cUIListBox* list, int gender); // fills the gender list
@@ -106,7 +115,7 @@ public:
 
     /* 0x6D0 */ tUnknownNetAccount* mpAccount;
     /* 0x6D4 */ int Unknown6D4; // set once the screen is built
-    /* 0x6D8 */ char Unknown6D8[0x4];
+    /* 0x6D8 */ int Unknown6D8;
     /* 0x6DC */ int Unknown6DC;
 };
 
@@ -116,20 +125,27 @@ public:
     cFEStateCreateDuplicate(cUIEngine* engine, tUnknownNetAccount* account);
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual int func_001A8E40(int event, void* data);
+    virtual void func_001DE868(cUIState* popup);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
 
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001BC290();
+    void func_001BC300(const char* persona); // picks the persona name
     void func_001BC400();
     void func_001BC728(cUIState* popup, unsigned int event);
     void func_001BC818(cUIState* popup, unsigned int event);
     void func_001BC990(cUIState* popup, unsigned int event);
 
     /* 0x6D0 */ tUnknownNetAccount* mpAccount;
-    /* 0x6D4 */ char Unknown6D4[0x4];
+    /* 0x6D4 */ int Unknown6D4;
     /* 0x6D8 */ tUnknownNetAccount* Unknown6D8;
     /* 0x6DC */ char Unknown6DC[0x4];
 };
+
+// The default channel name the create-room popup starts with (unnamed global).
+extern const char* D_004A1A6C;
 
 // "cFEStateNetCreateRoomPopup", 0x6E8 bytes.
 class cFEStateNetCreateRoomPopup : public cFEStateNet {
@@ -137,13 +153,16 @@ public:
     cFEStateNetCreateRoomPopup(cUIEngine* engine, cUIState* parentState);
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual void onWidgetCreate(cUIThing* widget);
     virtual int onWidgetPair(cUIPair* pair, unsigned int event);
     virtual void func_001DE868(cUIState* popup);
     virtual int func_001A8E40(int event, void* data);
 
     bool func_001BEC78(); // false, with a popup, while the room has no name (unnamed)
 
-    /* 0x6D0 */ char Unknown6D0[0xC];
+    /* 0x6D0 */ cUIThing* Unknown6D0; // "EnterRoomName"
+    /* 0x6D4 */ cUIThing* Unknown6D4; // "EnterPassword"
+    /* 0x6D8 */ cUIThing* Unknown6D8; // "LBChannelName"
     /* 0x6DC */ cBXString Unknown6DC;
     /* 0x6E0 */ cBXString Unknown6E0;
     /* 0x6E4 */ cBXString Unknown6E4;
@@ -166,6 +185,9 @@ public:
     cFEStateLobbyMenu(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual bool onGainTransition(bool first);
+    virtual int func_001A8E40(int event, void* data);
+    virtual void func_001DE868(cUIState* popup);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual int onWidgetPair(cUIPair* pair, unsigned int event);
@@ -184,6 +206,7 @@ public:
     void func_001BDF60(cUIThing* pair); // shows the arrow of the given channel's pair
     void func_001BDFD8(); // hides every arrow
     void func_001BE038(); // restores the channel lists' selections
+    void func_001BE0A8();
     void func_001BE3A8(cUIThing* pair);
     void func_001BE510(int room);
     void func_001BE540(int room); // fills the player list
@@ -209,7 +232,7 @@ public:
     /* 0x774 */ int Unknown774;
     /* 0x778 */ int Unknown778; // the first player shown
     /* 0x77C */ int Unknown77C; // the number of players
-    /* 0x780 */ char Unknown780[0x400];
+    /* 0x780 */ unsigned short Unknown780[0x200]; // the room password prompt
     /* 0xB80 */ cBXString Unknown0B80; // the room being joined
 };
 

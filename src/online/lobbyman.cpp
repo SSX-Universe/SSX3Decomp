@@ -161,7 +161,7 @@ INCLUDE_ASM("online/lobbyman", onRoomCreated__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025DA90__8LobbyMan);
 
-INCLUDE_ASM("online/lobbyman", func_0025DAC0);
+INCLUDE_ASM("online/lobbyman", func_0025DAC0__8LobbyManPCcN21);
 
 INCLUDE_ASM("online/lobbyman", onPingReceived__8LobbyManP12LobbyApiMsgT);
 
@@ -256,7 +256,7 @@ INCLUDE_ASM("online/lobbyman", func_00260C68);
 
 INCLUDE_ASM("online/lobbyman", func_00260E50);
 
-INCLUDE_ASM("online/lobbyman", func_00260F10);
+INCLUDE_ASM("online/lobbyman", func_00260F10__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_00260F80__8BuddyMan);
 

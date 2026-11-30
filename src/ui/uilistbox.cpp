@@ -145,7 +145,7 @@ void cUIListBox::deleteAllEntries()
 }
 #endif
 
-INCLUDE_ASM("ui/uilistbox", func_0039A708);
+INCLUDE_ASM("ui/uilistbox", func_0039A708__10cUIListBox);
 
 INCLUDE_ASM("ui/uilistbox", getCurrentEntryData__C10cUIListBox);
 #ifdef SKIP_ASM
