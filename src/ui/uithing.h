@@ -103,6 +103,8 @@ public:
     virtual void getSize(t3Vector& size);
     virtual void setSize(const t3Vector& size);
 
+    // PSP name: the position with every parent's added.
+    void getAbsPosition(t3Vector& pos) const;
     void getScale(t3Vector& scale) const { scale = mScale; }
     unsigned short getKeyframerEvent(char event);
     cUIEngine* getEngine();

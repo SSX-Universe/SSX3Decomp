@@ -160,8 +160,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_001CE6F0(int a, int b)` (fe/festaterewards): counts the entries of `D_0045AAD8[a][b]` (5 two-byte
   entries) before the first negative one.
 - fe/festaterewards: `cFEStateMountainRoom::func_001D3340()` (run by onGainFocus) is probably the PSP updateMarkers.
-- `cFEStatePeakRoom::func_001D3EC8(int trophy)` (0x001D3EC8): sets the help text for a peak trophy, "select
-  goal" when it's owned, "locked goal" otherwise.
 - `0x002668E8` `func_002668E8(void*)` and `D_004A33F0`: the object of the online/usbkeyboard unit (destroyed by func_002667C0); `cSSXApp::preUpdate` calls func_002668E8 on it each frame. Class not named yet.
 
 - `D_004D5380` / `D_004D5390` (tARGB) and `D_004D53A0` / `D_004D53B0` (tRGB): the caption and value colours
@@ -392,7 +390,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - online/lobbyman: the account screens' requests keep func_ names: `func_0025C3F8(accountName)` (mail the account), `func_0025C1E0(email)`, `func_0025C610`, `func_0025B6D8(int)`, `func_0025D1B8(persona)` (submit a new persona), `func_0025D428(index)` (delete one), `func_0025CD28`. 0x48/0x4C are the account name and password; 0x6C/0x70 the persona count and names.
 - render/ps2graphicsman cLineBuilder: `func_00384DC0()` pads the packet to a quadword and writes the open strip's VIF/GIF tags (vertex count from 0x10); `func_00384FD0(const tUnknownLineVertex&, const t4Vector&)` writes one vertex's RGBAQ, ST and XYZ; `func_003850A8` starts a strip (reserving the packet header on the first one, closing the previous strip). cPS2GridMesh: `func_00385A38(short*, int, const t3Vector&)` packs a vertex with PackScale; `func_00385BA0(short*, int, const t2Vector&)` packs a UV as 4.12 fixed point.
 - render/ps2graphicsman: `func_003825C0`/`func_00382650` are the GS (cause 2) and DMA channel 0 interrupt handlers (AddIntcHandler2/AddDmacHandler2 in func_00375A40, arg = the graphics manager); cPS2GraphicsMan `func_003825F8` counts GS interrupts and moves state 4 (0x5A8C) to 5 after Unknown5AB8 of them, `func_00382688` moves state 1 to 2 and 3 to 4; both signal SemaId (0x5AC8).
-- `func_001CED90__Fiiiii` (fe/festaterewards, not decompiled): (user, character, peak, trophy type, event); returns the medal level that updateBigArt uses to pick a picture, or -1.
+- `func_001CED90__Fiiiii` (fe/festaterewards): (user, character, peak, trophy type, event); returns the medal level that updateBigArt uses to pick a picture, or -1.
 - `func_0019DA10__23tUnknownBoltFileManageriPCciii` (fe/feboltfilemanager): requests a file for a character (group, name, 9 or 10, 1, 0) and returns the slot index.
 - `func_003B3D00` (include/shape.h, EA shape library): copies the four-character name of image `index` of a shape file into a buffer. It was labelled `bxFailAssert__FPCcT0i`, which its body contradicts.
 - render/ps2graphicsman cPS2GraphicsMan: `func_0037BD38(int, int)` whether a GS z buffer format suits a frame buffer format (32/24/16S with Z32/Z24/Z16S, 16 with Z16); `func_0037C570(const tRGB&)`/`func_0037C638()` set/get the RGB scale at 0x59EC (128 = 1.0); `func_0037DEE0`/`func_0037DF40` transform a vector by the matrix at 0x58A0 (with/without the divide by w and the screen scale/offset at 0x58E0/0x58F0); `func_0037DF88(min, max)` is the mask of projected textures that ClipBoundBox does not clip the box out of.

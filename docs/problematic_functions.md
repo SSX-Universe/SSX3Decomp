@@ -922,3 +922,13 @@ loads it first, so the copy and the qmtc2 use other registers (v1/a0 for v0/v1).
 init, a const local, a separate assignment (worse), `info.Inorm * -1.0f` and the PSP's unary minus (same).
 include/vector.h was on hold (bulletin 103/106), so a clobber on the binary operator- wasn't tried.
 
+## fe/festaterewards: three partials
+
+- `__25cFEStateRewardGalleryBaseP9cUIEnginecbi` (95.24%, equivalent): retail keeps six separate return blocks
+  after the store-number jump table (1, 1, 2, 2, 3 and the default 1); ours merges the identical ones.
+  Tried: a return per case or one assigned local, and if/else, direct and ternary forms at the call.
+- `__20cFEStateMountainRoomP9cUIEnginec` (97.31%, equivalent): retail leaves the first-unlocked-peak loop with
+  a branch-likely whose delay slot stores mPeakNum, and sets up four of the clear loops' pointers before their
+  counter. Tried: for, while, do/while, an endless loop with two breaks, `continue` and an enum counter.
+- `updateMedalsList__16cFEStatePeakRoomi` (99.98%, equivalent): two strength-reduced pointers use each other's
+  stack spill slot. Tried: shared or separate loop counters and locals declared in other places.

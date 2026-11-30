@@ -20,13 +20,23 @@ struct tShapeFile;
 // code uses is declared.
 class cFEStatePeakRoom : public cUIState {
 public:
+    cFEStatePeakRoom(cUIEngine* engine, char userNum, int peakNum);
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
-    // Unnamed (see docs/unnamed_symbols.md).
-    void func_001D3EC8(int trophy);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    // PSP names; each body does what its name says.
+    void updateHelpText(int trophy);
+    void updateMedalsList(int trophy);
 
-    /* 0x048 */ char Unknown048[0x88];
+    // PSP names.
+    /* 0x048 */ cUIIcon* mpTrophyIcons[4];
+    /* 0x058 */ cUIIcon* mpMedals[5];
+    /* 0x06C */ cUIIcon* mpMedalsBackground[5];
+    /* 0x080 */ cUIText* mpMedalsText[5];
+    /* 0x094 */ cUIThing* mpMedalsTextBackground[5];
+    /* 0x0A8 */ cUIIcon* mpMedalsCheckMark[5];
+    /* 0x0BC */ cUIIcon* mpMedalsCrossMark[5];
     /* 0x0D0 */ cUIText* mpHelpText;
     /* 0x0D4 */ char Unknown0D4[0x8];
     /* 0x0DC */ int mCharID;
@@ -36,6 +46,7 @@ public:
 // The mountain room screen (peak passes), derived from cFEState in the PSP build.
 class cFEStateMountainRoom : public cFEState {
 public:
+    cFEStateMountainRoom(cUIEngine* engine, char userNum);
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onGainFocus(cUIState* state);
@@ -56,7 +67,15 @@ public:
     /* 0x04C */ cUIThing* mpPassFrontGroup;
     /* 0x050 */ cUIIcon* mpPassIcon;
     /* 0x054 */ cUIText* mpHelpText;
-    /* 0x058 */ char Unknown058[0x58]; // PSP: the track marker icons and the done / not done elements
+    // PSP names.
+    /* 0x058 */ cUIIcon* mpRaceMarkers[5];
+    /* 0x06C */ cUIIcon* mpSlopeStyleMarkers[3];
+    /* 0x078 */ cUIIcon* mpRaceBackCountryMarkers[3];
+    /* 0x084 */ cUIIcon* mpFreestyleBackCountryMarkers[3];
+    /* 0x090 */ cUIIcon* mpSuperPipeMarkers[3];
+    /* 0x09C */ cUIIcon* mpBigAirMarkers[3];
+    /* 0x0A8 */ const cTextureElement* mpDoneElem;
+    /* 0x0AC */ const cTextureElement* mpNotDoneElem;
     /* 0x0B0 */ int mCharID;
     /* 0x0B4 */ int mPeakNum;
     /* 0x0B8 */ int mLevel;
@@ -83,6 +102,7 @@ public:
 // The trophy room screen of the rewards menus, derived from cFEState in the PSP build too.
 class cFEStateTrophyRoom : public cUIState {
 public:
+    cFEStateTrophyRoom(cUIEngine* engine, char userNum, int peakNum, int trophyType);
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual void onUpdate();
@@ -172,7 +192,10 @@ class cFEStateRewardGalleryBase : public cUIState {
 public:
     cFEStateRewardGalleryBase(cUIEngine* engine, char userNum, bool inStore, int rewardType);
     virtual void onCreateScreen();
+    virtual void onGainFocus(cUIState* state);
     virtual void onUpdate();
+    virtual bool onInputBegin(cUIInput* input);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
     // Slots 25-46 of the retail vtables (0x00469AC8 and the five after it). The names are the PSP build's, in
     // its method order, for the slots whose bodies agree; the others are not identified yet.
     virtual const char* getIconsFileName();
@@ -182,23 +205,22 @@ public:
     virtual void purgeRewards();
     // PSP names (this one, updateList and updatePageNumber; the bodies agree).
     virtual void buyReward(int index);
-    virtual void showReward();
-    virtual void unknownSlot32();
-    // cFEStateRewardGalleryBase_updateHelpText (probably the PSP updateHelpText).
-    virtual void unknownSlot33(int index);
-    // The selected reward data (func_001DFF98 here; probably the PSP getReward).
-    virtual const void* unknownSlot34();
-    virtual void unknownSlot35();
-    virtual void unknownSlot36();
-    virtual void unknownSlot37();
+    virtual void showReward(int index);
+    // PSP names from the PSP method order; each override agrees.
+    virtual void showBuyPopup(int index);
+    virtual void updateHelpText(int index);
+    virtual const void* getReward(int index);
+    virtual int getRewardCost(const void* reward);
+    virtual int getRewardStoreNum(const void* reward);
+    virtual const char* getRewardName(const void* reward);
     virtual bool isRewardOwned(int index);
-    virtual void unknownSlot39(int row);
+    virtual void updateRow(int row);
     virtual void updateList();
     virtual void updatePageNumber();
-    virtual void unknownSlot42();
+    virtual void updateRewardInfo();
     virtual void updateAvailableCash();
     virtual void updateCounter();
-    virtual void unknownSlot45();
+    virtual void updateHighlither(); // PSP spelling
     virtual void updateArrows();
     // The ID of the icon with this name, or -1.
     int getIconID(const char* name);
@@ -231,14 +253,16 @@ public:
     /* 0x8FC */ cUIIcon* mpSelected;
     /* 0x900 */ cUIText* mpHelpText;
     /* 0x904 */ cUIText* mpPageNumberText;
-    /* 0x908 */ char Unknown908[0x8];
+    /* 0x908 */ cUIText* mpRewardNameText;
+    /* 0x90C */ cUIText* mpRewardCostText;
     /* 0x910 */ cUIText* mpAvailableCashText;
     /* 0x914 */ cUIText* mpNumRewards;
     /* 0x918 */ cUIText* mpTotalRewards;
     /* 0x91C */ cUIThing* mpArrowUp;
     /* 0x920 */ cUIThing* mpArrowDown;
-    /* 0x924 */ cUIIcon* mpIcons[8][4];
-    /* 0x9A4 */ cUIThing* mpIconBacks[8][4];
+    // The PSP's two arrays are [8][4]; the PS2 rows are 8 wide.
+    /* 0x924 */ cUIIcon* mpIcons[4][8];
+    /* 0x9A4 */ cUIThing* mpIconBacks[4][8];
 };
 
 // PSP layout. Size 0xAD4.
@@ -319,12 +343,13 @@ public:
     virtual const cTextureElement* getTextureElement(int index);
     virtual void allocRewards();
     virtual void purgeRewards();
-    virtual void onPopupEvent(cUIState* popup, unsigned int event);
 
     /* 0xA24 */ const tCheatCharInfo* mpDBCheatChars;
     /* 0xA28 */ const tCheatCharInfo* mpCheatChars[28];
 };
 
+// Writes one trophy medal's challenge name into the text (not decompiled yet).
+void setChallengeName(cUIText* text, int peak, int trophy, int medal);
 // Formats one trophy medal's statistics into the text (not decompiled yet).
 void setChallengeStats(cUIText* text, int userNum, int character, int peak, int trophy, int medal);
 // The best medal level of one trophy event (see docs/unnamed_symbols.md).
