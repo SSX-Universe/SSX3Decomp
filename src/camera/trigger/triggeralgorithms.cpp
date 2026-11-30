@@ -13,6 +13,7 @@
 #include "camera/cameraalgorithms.h"
 #include "util/comm/commendian.h"
 #include "bx/memman.h"
+#include "eamath.h"
 #include "ai/rider.h"
 #include "camera/cameratarget.h"
 #include <math.h>
@@ -118,7 +119,14 @@ INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762B0__Fv);
 void func_001762B0() {}
 #endif
 
-INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762B8);
+INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762B8__Fv);
+#ifdef SKIP_ASM
+// Uncalled copy of a camera-base default (docs/unnamed_symbols.md).
+float func_001762B8()
+{
+    return EA::Math::kPi / 4.0f;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001762C8);
 
@@ -247,11 +255,31 @@ cCTBoundObjBox::cCTBoundObjBox()
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176710);
+INCLUDE_ASM("camera/trigger/triggeralgorithms", __15cCTBoundObjLine);
+#ifdef SKIP_ASM
+cCTBoundObjLine::cCTBoundObjLine()
+{
+    Type = eCTBoundObjLine;
+    Point[0] = t3Vector::Zero;
+    Point[1] = t3Vector::Zero;
+}
+#endif
 
-INCLUDE_ASM("camera/trigger/triggeralgorithms", func_001767F8);
+INCLUDE_ASM("camera/trigger/triggeralgorithms", point1__15cCTBoundObjLine);
+#ifdef SKIP_ASM
+t3Vector& cCTBoundObjLine::point1()
+{
+    return Point[0];
+}
+#endif
 
-INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176800);
+INCLUDE_ASM("camera/trigger/triggeralgorithms", point2__15cCTBoundObjLine);
+#ifdef SKIP_ASM
+t3Vector& cCTBoundObjLine::point2()
+{
+    return Point[1];
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", limitPoint__16cCTBoundObjPointR8t4Vector);
 #ifdef SKIP_ASM

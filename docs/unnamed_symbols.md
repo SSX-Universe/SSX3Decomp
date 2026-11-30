@@ -57,6 +57,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 52 | `func_0012ADC0__3cAI` | 0x0012ADC0 | ai/ai | Whether the mission riders are safe to delete. |
 | 53 | `func_0012B060__3cAI` | 0x0012B060 | ai/ai | Purges the mission riders, refreshes the AI groups and clears IsAIReadyToRace. |
 | 54 | `func_002F6B48__Fie` | 0x002F6B48 | visualfx/cheatfx (no caller found) | Variadic function that returns its first argument, like #43; probably a compiled-out debug print. Last function in the cCheatFX range. No PSP name. |
+| 55 | `func_001762B8__Fv` | 0x001762B8 | camera/trigger/triggeralgorithms (no caller found) | Returns pi/4. Looks like a camera-base default. |
 | - | `func_00311860__15cAIAnimEventMap9tAIAnimID` | 0x00311860 | animation/rideranimbase | An AI animation's name; retail always returns "--error--" (called by cRiderAnimBase::getAIAnimName). |
 
 ## Data

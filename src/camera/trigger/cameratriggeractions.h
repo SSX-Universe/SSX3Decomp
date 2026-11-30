@@ -39,6 +39,9 @@ public:
 // A line segment bound (PSP layout).
 class cCTBoundObjLine : public cCTBoundObj {
 public:
+    cCTBoundObjLine();
+    t3Vector& point1();
+    t3Vector& point2();
     virtual void unknownSlot6();
 
     /* 0x2C */ t3Vector Point[2];
