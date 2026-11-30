@@ -19,7 +19,7 @@ int cBEBoltInterface::func_0014B2F8(int charID)
 
 INCLUDE_ASM("be/beintbolt", func_0014B378);
 
-INCLUDE_ASM("be/beintbolt", func_0014B478);
+INCLUDE_ASM("be/beintbolt", func_0014B478__20tUnknownBEInterface9ii);
 
 INCLUDE_ASM("be/beintbolt", func_0014B560__20tUnknownBEInterface9iiii);
 
