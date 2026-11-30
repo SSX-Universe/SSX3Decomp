@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uiicon.h"
 #include <stdarg.h>
 #include "bx/hashname.h"
 #include "fe/ovstatehud.h"
@@ -9,7 +10,15 @@ INCLUDE_ASM("fe/ovstatehud", func_0021CBA0);
 
 INCLUDE_ASM("fe/ovstatehud", _$_13cOVStateHUD1P);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021CCC8);
+INCLUDE_ASM("fe/ovstatehud", __Q27cUIIcon9tAttrIcon);
+#ifdef SKIP_ASM
+cUIIcon::tAttrIcon::tAttrIcon()
+{
+    mIconTiled = false;
+    mIconFlip = false;
+    mIconRotate = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", func_0021CCE0);
 

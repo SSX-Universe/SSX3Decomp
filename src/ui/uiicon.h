@@ -10,6 +10,21 @@ class cTextureElement;
 // bytes further on. Only the members used by decompiled code are declared.
 class cUIIcon : public cUIThing {
 public:
+    // PSP name; its constructor is out of line (fe/ovstatehud).
+    struct tAttrIcon {
+        tAttrIcon();
+        unsigned char mIconTiled : 1;
+        unsigned char mIconFlip : 1;
+        unsigned char mIconRotate : 2;
+    };
+
+    // Inline in the PSP build too.
+    cUIIcon(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
+    {
+        mTextureID = -1;
+        mpTextureElem = 0;
+    }
+
     void setTextureByHashValue(int hashValue);
     void setElement(const cTextureElement* element)
     {
@@ -23,9 +38,10 @@ public:
         mpTextureElem = 0;
     }
 
-    /* 0x74 */ char Unknown74[0x4]; // tAttrIcon mAttrIcon
+    /* 0x74 */ tAttrIcon mAttrIcon;
     /* 0x78 */ int mTextureID;
     /* 0x7C */ const cTextureElement* mpTextureElem;
+    /* 0x80 */ t2Vector mTileUV;
 };
 
 #endif /* UI_UIICON_H */

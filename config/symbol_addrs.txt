@@ -2813,6 +2813,7 @@ _$_15cOVState_REPLAY = 0x0021C870; //type:func
 _$_12cPDATemplate = 0x0021CA88; //type:func
 func_0021CB70 = 0x0021CB70; //type:func
 _$_13cOVStateHUD1P = 0x0021CC40; //type:func
+__Q27cUIIcon9tAttrIcon = 0x0021CCC8; //type:func
 __23cOVState_HEAT_STANDINGSP9cUIEngine12tOVStateEnum = 0x0021CD08; //type:func
 __24cOVState_FINAL_STANDINGSP9cUIEngine12tOVStateEnum = 0x0021CD98; //type:func
 __21cUnknownOVState473ED8P9cUIEngine12tOVStateEnum = 0x0021CE28; //type:func
