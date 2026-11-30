@@ -1668,7 +1668,7 @@ INCLUDE_ASM("ai/computer", flagEventMissionSuccess__6cRiderii);
 void cRider::flagEventMissionSuccess(int peak, int cash)
 {
     RiderMetrix->evMissionSuccess(cash, cash);
-    static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))->func_00159B08(AIIndex, peak);
+    static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))->awardUserBigChallenge(AIIndex, peak);
 }
 #endif
 

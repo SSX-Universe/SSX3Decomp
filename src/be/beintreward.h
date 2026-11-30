@@ -28,8 +28,18 @@ public:
     bool isBitSet(int bit, const unsigned char* bits) const;
     int getTotalNumAwards() const;
     int getNumAwards(int group, int kind) const;
+    void func_0015A628(int award, int kind, int value); // notes one thing an award gave
     int func_0015A768(int index) const;
 };
+
+// Popups for new awards, in files not identified yet (see docs/unnamed_symbols.md).
+void func_001E1C10(int peak);
+void func_001E1DD0(int peak, int gameEvent, int unknown);
+void func_001E2370(int peak);
+void func_001E2428(int peak);
+void func_001E2518();
+void func_001E2578();
+void func_001E38B8(int profile);
 
 // The user awards, and the next medal levels worked out from them (see docs/unnamed_symbols.md).
 extern cBEUserAwards D_004C3EF0;
@@ -87,8 +97,19 @@ public:
 
     /* 0x10 */ unsigned int mLastEventCashReward;
     /* 0x14 */ eBEMedalID mLastEventMedal; // size 0x18 (getThis allocates that much)
-    // Unnamed (see docs/unnamed_symbols.md).
-    void func_00159B08(int rider, int peak);
+    // Picks a random bolt-on of one category (0-2), or one flagged 0x800, among those the career doesn't
+    // have yet; -1 when there is none. See docs/unnamed_symbols.md.
+    int func_00156C70(int profile, int character, int category) const;
+    int func_00156EE0(int profile, int character) const;
+    // A random reward of one kind that isn't owned yet, or -1.
+    int getRandomLockedRewardIndex(int profile, int character, int kind) const;
+    // Unlocks peak 2 or 3 (3 unlocks both), noting it under the award.
+    void awardUserPeakPass(int profile, int character, int award, eBEPeakID peak) const;
+    void calculateUserTrackMedalRewards(int profile, int character, eBEGameEvent gameEvent, eBELocationID location,
+                                        eBEMedalID medal) const;
+    // Which of a peak's trophies the event counts towards.
+    eBETrophyID getTrackTrophyID(eBEGameEvent gameEvent, eBELocationID location) const;
+    void awardUserBigChallenge(int aiIndex, int peak) const;
     // -1 when there is no medal.
     int getTrackMedal(int rider, int character, int gameEvent, int location) const;
     int getNumOwnedRewards(int profile, int character, int kind) const;
@@ -152,7 +173,7 @@ public:
     void setBit(int bit, unsigned char* bits) const;
     eBEPeakID getTrackPeakID(int location) const;
     void awardUserCash(int aiIndex, unsigned int cash) const;
-    void func_00159C68(int aiIndex, int award) const;
+    void awardUser(int aiIndex, int award) const;
     void awardUserCash(int profile, int character, unsigned int cash) const;
     void awardUser(int profile, int character, int award) const;
     int getAwardTrophyCategory(int profile, int character, eBEPeakID peak, eBETrophyID trophy) const;

@@ -116,7 +116,7 @@ INCLUDE_ASM("be/beintecon", func_00150E50__16cBEEconInterfacei);
 
 INCLUDE_ASM("be/beintecon", func_00150E68);
 
-INCLUDE_ASM("be/beintecon", func_00151040);
+INCLUDE_ASM("be/beintecon", func_00151040__16cBEEconInterfaceiii);
 
 INCLUDE_ASM("be/beintecon", getCollectableCash__C16cBEEconInterface9eBEPeakID);
 #ifdef SKIP_ASM

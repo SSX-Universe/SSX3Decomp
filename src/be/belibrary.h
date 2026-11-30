@@ -383,6 +383,12 @@ public:
     /* 0x278 */ unsigned int bPeak3FreeRCLocked : 1;
     /* 0x278 */ unsigned int bPeak2Locked : 1;
     /* 0x278 */ unsigned int bPeak3Locked : 1;
+    /* 0x278 */ unsigned int bPeak1TCLocked : 1;
+    /* 0x278 */ unsigned int bPeak2TCLocked : 1;
+    /* 0x278 */ unsigned int bPeak3TCLocked : 1;
+    /* 0x278 */ unsigned int bPeak1FCLocked : 1;
+    /* 0x278 */ unsigned int bPeak2FCLocked : 1;
+    /* 0x278 */ unsigned int bPeak3FCLocked : 1;
     /* 0x27C */ eBELocationID locLastHub;
     /* 0x280 */ char Unknown280[0x8];
     /* 0x288 */ short* Unknown288; // maps an ID back to its slot in Unknown290; each record keeps its own
