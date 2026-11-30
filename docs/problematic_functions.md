@@ -253,6 +253,12 @@ at the end. Tried: a switch on cases 2-5 (compare tree), `event >= 2 && event <=
 forms as ternaries, early returns, if/else, and with or without a `result` local (best: a local initialised
 to 0 and assigned the ternary).
 
+## object/movenode: __11cObjectNodeiP15tInstanceRecordib (94.30%)
+Retail tests `(m_iFlags & 3) == 3` and then reloads `Instance` for the store; ours keeps it in a register, so
+we are one instruction short. The PSP build tests the two bits separately, as the C++ does now. Tried: nested
+ifs, a switch, a local record pointer, two separate flag stores, bitfields, and inline predicates returning
+bool or int.
+
 ## Function boundaries added from DevvyDont's split (review later)
 
 Not unmatched functions: splat had merged these into the function before them (or left them as local labels),

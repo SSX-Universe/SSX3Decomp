@@ -67,6 +67,8 @@ struct tAddHaloData;
 struct tAddRailData;
 struct tAddMultiSplineData;
 struct tAddRollerData;
+struct tAddSplineData;
+struct tParticleData;
 struct tCollideInfo;
 class cMoveNode : public cInstanceNode {
 public:
@@ -75,6 +77,9 @@ public:
     virtual ~cMoveNode();
 
     void addParticle(tAddParticleData* data);
+    void addPosition(const t4Vector& position);
+    void addSpline(const tAddSplineData& data);
+    void addDynamicParticle(tParticleData* data, int mesh, const t4Vector& offset);
     void addMagnet(const t4Matrix& transform, float radius, float strength);
     void addParent(tInstanceRecord* parent, int mesh, const t4Vector& offset);
     void addUVScroll(const tAddUVScrollData& data);
@@ -83,7 +88,7 @@ public:
     void addHalo(const tAddHaloData& data);
     void addRailModifier(cRailModifier* modifier);
     void addRail(const tAddRailData& data);
-    void func_00355A78(tInstanceRecord* instance); // adds an avalanche spline (unnamed)
+    void addAvaSpline(tInstanceRecord* instance); // the argument is unused
     void addRoller(const tAddRollerData& data, const tIntersectInfo* intersect, const tCollideInfo* collide);
     void transferFromOld(cInstanceNode* oldNode);
     void addPosition(const t4Matrix& transform);
@@ -146,6 +151,8 @@ public:
 class cObjectNode : public cMoveNode {
 public:
     cObjectNode(const int id, tInstanceRecord* instance, int solid, bool forceVisible);
+    cObjectNode(const int id, cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 
 #endif /* OBJECT_MOVENODE_H */

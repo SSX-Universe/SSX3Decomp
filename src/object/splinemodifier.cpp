@@ -11,7 +11,7 @@
 #include "render/graphicsman.h"
 #include "intersect/intersectinfo.h"
 
-INCLUDE_ASM("object/splinemodifier", func_00359460);
+INCLUDE_ASM("object/splinemodifier", __15cSplineModifierRC14tAddSplineData);
 
 INCLUDE_ASM("object/splinemodifier", __15cSplineModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM

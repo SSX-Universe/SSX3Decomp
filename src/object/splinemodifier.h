@@ -28,6 +28,8 @@ struct cSplineModifierState {
     float getVelocity() const { return Velocity; }
 };
 
+struct tAddSplineData;
+
 // What a script asks for to move copies of a model along a spline (PSP layout). Size 0x34.
 struct tAddMultiSplineData {
     /* 0x00 */ tResourceID InstId;
@@ -115,6 +117,7 @@ public:
 // also derives it from cSplineModifierState.
 class cSplineModifier : public cTransformModifier {
 public:
+    cSplineModifier(const tAddSplineData& data);
     cSplineModifier(cBxReplayFrame* data);
     virtual ~cSplineModifier();
     virtual bool isComplete();

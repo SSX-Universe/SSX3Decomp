@@ -16,6 +16,8 @@
 #include "intersect/bxnash.h"
 #include "render/graphicsman.h"
 #include "world/worldcache.h"
+#include "object/avasplinemodifier.h"
+#include "visualfx/avalanche.h"
 
 #ifdef SKIP_ASM
 // Inline in the PSP build (defined here because movenode.h only forward-declares tModifierBlock).
@@ -265,7 +267,13 @@ void cMoveNode::addDebounce(const tAddDebounceData& data)
 }
 #endif
 
-INCLUDE_ASM("object/movenode", func_003558B8);
+INCLUDE_ASM("object/movenode", addPosition__9cMoveNodeRC8t4Vector);
+#ifdef SKIP_ASM
+void cMoveNode::addPosition(const t4Vector& position)
+{
+    addTransformModifier(new ("PositionModifier", 0x20000000, 0) cPositionModifier(position));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addPosition__9cMoveNodeRC8t4Matrix);
 #ifdef SKIP_ASM
@@ -291,9 +299,24 @@ void cMoveNode::addMagnet(const t4Matrix& transform, float radius, float strengt
 }
 #endif
 
-INCLUDE_ASM("object/movenode", func_00355A78__9cMoveNodeP15tInstanceRecord);
+INCLUDE_ASM("object/movenode", addAvaSpline__9cMoveNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+// No spline modifier is added while cAvalanche::m_badCookie is set. The argument is unused.
+void cMoveNode::addAvaSpline(tInstanceRecord* instance)
+{
+    if (!cAvalanche::m_badCookie) {
+        addTransformModifier(new ("AvaSplineModifier", 0x20000000, 0) cAvaSplineModifier(Instance));
+    }
+}
+#endif
 
-INCLUDE_ASM("object/movenode", func_00355AD0);
+INCLUDE_ASM("object/movenode", addSpline__9cMoveNodeRC14tAddSplineData);
+#ifdef SKIP_ASM
+void cMoveNode::addSpline(const tAddSplineData& data)
+{
+    addTransformModifier(new ("SplineModifier", 0x20000000, 0) cSplineModifier(data));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addSpline__9cMoveNodeRC19tAddMultiSplineData);
 #ifdef SKIP_ASM
@@ -336,7 +359,19 @@ void cMoveNode::addParticle(tAddParticleData* data)
 }
 #endif
 
-INCLUDE_ASM("object/movenode", cMoveNode_addDynamicParticle);
+INCLUDE_ASM("object/movenode", addDynamicParticle__9cMoveNodeP13tParticleDataiRC8t4Vector);
+#ifdef SKIP_ASM
+// The data is freed here when the model has no such mesh; otherwise the modifier takes it over.
+void cMoveNode::addDynamicParticle(tParticleData* data, int mesh, const t4Vector& offset)
+{
+    if (mesh < 0 || mesh >= Instance->m_pModel->m_iNumMeshes) {
+        delete data;
+        return;
+    }
+    addEffectModifier(new ("DynamicParticleModifier", 0x20000000, 0)
+                          cDynamicParticleModifier(data, Instance, mesh, offset));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addRoller__9cMoveNodeRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo);
 #ifdef SKIP_ASM
@@ -725,10 +760,34 @@ int cMoveNode::getFocusCount() const
 #endif
 
 INCLUDE_ASM("object/movenode", __11cObjectNodeiP15tInstanceRecordib);
+#ifdef SKIP_ASM
+cObjectNode::cObjectNode(const int id, tInstanceRecord* instance, int solid, bool forceVisible)
+    : cMoveNode(id, static_cast<tObjNodeType>(0x11), instance)
+{
+    if (!forceVisible && (Instance->m_iFlags & 2) && (Instance->m_iFlags & 1)) {
+        Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+    }
+    if (solid) {
+        Instance->m_iFlags = (Instance->m_iFlags & ~0x40u) | 0x20;
+    }
+}
+#endif
 
-INCLUDE_ASM("object/movenode", func_00356E60);
+INCLUDE_ASM("object/movenode", __11cObjectNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cObjectNode::cObjectNode(const int id, cBxReplayFrame* data)
+    : cMoveNode(id, data)
+{
+}
+#endif
 
-INCLUDE_ASM("object/movenode", func_00356E98);
+INCLUDE_ASM("object/movenode", writeToReplayFrame__11cObjectNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cObjectNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cMoveNode::writeToReplayFrame(data);
+}
+#endif
 
 INCLUDE_ASM("object/movenode", __17cPositionModifierRC8t4Vector);
 #ifdef SKIP_ASM

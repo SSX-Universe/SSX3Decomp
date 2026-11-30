@@ -69,6 +69,36 @@ public:
     /* 0x1E4 */ bool Complete;
 };
 
+// The part of a dynamic particle effect that is saved to a replay (PSP layout). Size 0x50.
+struct cDynamicParticleModifierState {
+    /* 0x00 */ int Mesh;
+    /* 0x04 */ int Fade;
+    /* 0x08 */ int Complete;
+    /* 0x10 */ t4Vector Offset;
+    /* 0x20 */ t4Vector Pos;
+    /* 0x30 */ t4Vector Vel;
+    /* 0x40 */ t4Vector InitVel;
+};
+
+// A particle effect that moves with one mesh of an instance. Size 0x270.
+class cDynamicParticleModifier : public cEffectModifier, public cDynamicParticleModifierState {
+public:
+    cDynamicParticleModifier(tParticleData* data, tInstanceRecord* instance, int mesh, const t4Vector& offset);
+    cDynamicParticleModifier(cBxReplayFrame* data);
+    ~cDynamicParticleModifier();
+    int getType();
+    void fadeEffect();
+    void update();
+    void render();
+    void writeToReplayFrame(cBxReplayFrame* data);
+    void updatePosition();
+
+    static int DynamicParticleCount;
+
+    /* 0x060 */ cDynamicEmitter Emitter;
+    /* 0x260 */ tParticleData* ParticleData;
+};
+
 // What it takes to add a halo (PSP layout). Size 0x28.
 struct tAddHaloData {
     tAddHaloData()
