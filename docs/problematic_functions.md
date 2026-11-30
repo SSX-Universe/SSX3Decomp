@@ -1062,3 +1062,11 @@ through the turn and spin blocks, and the knee block's constants (20, 10, 1, -20
 knee block (91.44% vs 90.22% at the time) but breaks a matched function in each of fe/festateoptions,
 intersect/worldsphtree and object/movenode, so it stays volatile. Statement order follows the PSP debug build
 (the flare is read before the kick curve; kick *= the speed curve).
+## fe/festatenetconfig: func_001B4470__17cFEStateNetConfig
+
+- **Best:** 86.74% (`scripts/check_func.py fe/festatenetconfig func_001B4470__17cFEStateNetConfig`).
+- **Differs:** the two "first try" blocks (`D_004A1B80 = 1; func_001B47C0(2); Unknown708 = 2;`, the second also setting
+  `Unknown70C = -200`) are separate in retail, sharing only the final `Unknown708` store with the formatted path; GCC
+  cross-jumps them into one block.
+- **Tried:** both store orders in the second block, inverted `Unknown70C == 1` tests (fixed the rest of the layout),
+  a shared `step` local with one final store (65%).
