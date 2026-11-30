@@ -56,7 +56,12 @@ public:
     void stopPerform();
     void restoreFrame();
     void startPreview();
-    int func_0026CAF8(unsigned int id); // non-zero when it has something for this mission ID
+    bool isLoaded(unsigned int id);
+    bool load(unsigned int id);
+    bool setupPreview(unsigned int id); // true when there is a recording for this mission ID
+    void startPerform();
+    int findFileById(unsigned int id);
+    bool setupFile(int index);
     void saveFrame();
     bool isRecord() const;
     bool isPreview() const { return State == 1; } // PSP name

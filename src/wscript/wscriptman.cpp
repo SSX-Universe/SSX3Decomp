@@ -1466,7 +1466,7 @@ bool cWScriptMan::func_0030B590()
 {
     SSXApp->getGame()->getPlaybackMan()->stop();
     SSXApp->getGame()->getReplay()->reset();
-    if (SSXApp->getGame()->getPlaybackMan()->func_0026CAF8(LocalMissionId)) {
+    if (SSXApp->getGame()->getPlaybackMan()->setupPreview(LocalMissionId)) {
         LocalMissionCmd = 5;
         LocalMissionCmdId = LocalMissionId;
         return true;

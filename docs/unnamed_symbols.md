@@ -474,3 +474,7 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 - `D_005366A8`: per-rider "did not finish" flags set by the multiplayer finishes.
 - `cGMRaceHandler::addQualifiers` is a descriptive name for an inline (retail has it only inlined into init).
 
+
+## replay/playbackman playback file path (2026-11-30)
+
+- `D_004A3414` is the sprintf format and `D_004A3430` its first string argument in cPlaybackMan::load (with the directory `D_004A3410`, the location and the mission ID).
