@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,625 | 50.47% |
-| Partial | 181 | 1.20% |
-| Not started | 7,301 | 48.33% |
+| Matching | 7,645 | 50.61% |
+| Partial | 187 | 1.24% |
+| Not started | 7,275 | 48.16% |
 | **Total** | **15,107** | |
 
-Code matched: 1,114,360 of 3,330,556 bytes (33.46%).
+Code matched: 1,116,928 of 3,330,556 bytes (33.54%).
 
 ## Per-file summary
 
@@ -74,6 +74,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `camera/race/racealgorithms` | 35 | 4 | 9 | 48 |
+| `camera/trigger/triggeralgorithms` | 39 | 0 | 15 | 54 |
 | `fe/debugfe` | 38 | 1 | 14 | 53 |
 | `main/loadscreens` | 39 | 0 | 6 | 45 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
@@ -83,8 +84,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rideranim` | 35 | 1 | 4 | 40 |
 | `fe/festatecharsetup` | 34 | 2 | 7 | 43 |
 | `sound/speechsys` | 34 | 2 | 7 | 43 |
+| `be/beintbolt` | 29 | 6 | 0 | 35 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
-| `camera/trigger/triggeralgorithms` | 35 | 0 | 19 | 54 |
 | `object/instancenode` | 34 | 1 | 2 | 37 |
 | `sound/bankmonitor` | 35 | 0 | 5 | 40 |
 | `visualfx/avalanche` | 35 | 0 | 5 | 40 |
@@ -161,7 +162,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uidef` | 14 | 0 | 2 | 16 |
 | `ui/uiengine` | 14 | 0 | 3 | 17 |
 | `ui/uitext` | 14 | 0 | 1 | 15 |
-| `be/beintbolt` | 13 | 0 | 22 | 35 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 12 | 1 | 1 | 14 |
@@ -23864,22 +23864,44 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintbolt`
 
-13 matching, 0 partial, 22 not started (35 total)
+29 matching, 6 partial, 0 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tUnknownBEInterface9::func_0014AC70(int, int *)` | Matching | 100.00% | 64 |
+| `tUnknownBEInterface9::func_0014ACF8(int, int)` | Matching | 100.00% | 48 |
+| `tUnknownBEInterface9::func_0014AD50(int)` | Matching | 100.00% | 88 |
+| `tUnknownBEInterface9::func_0014AE60(int, int *)` | Matching | 100.00% | 72 |
+| `tUnknownBEInterface9::func_0014AFB0(int, int, int, bool)` | Matching | 100.00% | 320 |
+| `tUnknownBEInterface9::func_0014B170(int, int, int, int)` | Matching | 100.00% | 64 |
+| `tUnknownBEInterface9::func_0014B1B0(int, int, int)` | Matching | 100.00% | 104 |
 | `cBEBoltInterface::func_0014B2F8(int)` | Matching | 100.00% | 128 |
 | `tUnknownBEInterface9::func_0014B920(int, char *)` | Matching | 100.00% | 104 |
 | `tUnknownBEInterface9::func_0014BBA0(int, tUnknownCharBolt *, char *)` | Matching | 100.00% | 120 |
 | `cBEBoltInterface::func_0014BD78` | Matching | 100.00% | 32 |
 | `cBEBoltInterface::func_0014BD98` | Matching | 100.00% | 32 |
+| `tUnknownBEInterface9::func_0014ADA8(int, int, int)` | Partial | 99.17% | 48 |
+| `tUnknownBEInterface9::func_0014B7A8(int, int, char *)` | Matching | 98.94% | 376 |
+| `tUnknownBEInterface9::func_0014BC18(int, int, char *)` | Matching | 98.86% | 352 |
+| `tUnknownBEInterface9::func_0014B560(int, int, int, int)` | Partial | 98.80% | 416 |
 | `cBEBoltInterface::func_0014B378(int, tUnknownCharBolt *)` | Matching | 98.44% | 256 |
+| `tUnknownBEInterface9::func_0014B478(int, int)` | Matching | 98.28% | 232 |
+| `tUnknownBEInterface9::func_0014AF10` | Matching | 97.50% | 160 |
+| `tUnknownBEInterface9::func_0014B988(int, int, tUnknownCharBolt *, char *)` | Partial | 97.01% | 536 |
+| `tUnknownBEInterface9::func_0014B0F0(int, int, int)` | Matching | 96.88% | 128 |
+| `tUnknownBEInterface9::func_0014AEA8(int, int)` | Matching | 96.15% | 104 |
+| `tUnknownBEInterface9::func_0014ADD8(int, int)` | Matching | 95.00% | 80 |
 | `cBEBoltInterface::func_0014B700(int)` | Matching | 95.00% | 168 |
+| `tUnknownBEInterface9::func_0014ACB0(int, int, tBEProfileSlot const *)` | Matching | 94.44% | 72 |
 | `cBEBoltInterface::func_0014BDC8(int, int, int)` | Matching | 92.86% | 56 |
 | `cBEBoltInterface::func_0014BE00(int, int, int)` | Matching | 92.86% | 56 |
 | `cBEBoltInterface::func_0014BE38(int, int, int)` | Matching | 92.86% | 56 |
+| `tUnknownBEInterface9::func_0014B218(int, int, int, tBEProfileSlot *)` | Partial | 92.33% | 120 |
+| `tUnknownBEInterface9::func_0014B290(int, int, int)` | Partial | 91.15% | 104 |
+| `tUnknownBEInterface9::func_0014AD28(int, int)` | Matching | 90.00% | 40 |
 | `tUnknownBEInterface9::func_0014AC30(int)` | Matching | 87.50% | 32 |
 | `tUnknownBEInterface9::func_0014AC50(int)` | Matching | 87.50% | 32 |
+| `tUnknownBEInterface9::func_0014AE28(int, int, int *)` | Partial | 83.57% | 56 |
 | `cBEBoltInterface::func_0014BDB8` | Matching | 75.00% | 16 |
 
 ### `be/beintcharacter`
@@ -24986,7 +25008,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/triggeralgorithms`
 
-35 matching, 0 partial, 19 not started (54 total)
+39 matching, 0 partial, 15 not started (54 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25004,16 +25026,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptRelativeAlgorithm::~cScriptRelativeAlgorithm(void)` | Matching | 100.00% | 48 |
 | `func_001765F8()` | Matching | 100.00% | 8 |
 | `cCTBoundObjBox::cCTBoundObjBox(void)` | Matching | 100.00% | 136 |
+| `cCTBoundObjLine::point1` | Matching | 100.00% | 8 |
+| `cCTBoundObjLine::point2` | Matching | 100.00% | 8 |
 | `cCTBoundObjPoint::limitPoint(t4Vector &)` | Matching | 100.00% | 56 |
 | `cCTActionBoundedCam::purge` | Matching | 100.00% | 40 |
 | `cCTActionSpline::purge` | Matching | 100.00% | 40 |
 | `cBoundedAlgorithm::~cBoundedAlgorithm(void)` | Matching | 99.00% | 40 |
+| `cCTBoundObjLine::cCTBoundObjLine(void)` | Matching | 98.28% | 232 |
 | `cTriggerAlgorithm::cTriggerAlgorithm(void)` | Matching | 97.43% | 176 |
 | `cCTBoundObjEllipse::cCTBoundObjEllipse(void)` | Matching | 97.06% | 136 |
 | `cTriggerAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
 | `cBoundedAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
 | `cBoundedAlgorithm::cBoundedAlgorithm(void)` | Matching | 93.89% | 72 |
 | `func_00174808(int, ...)` | Matching | 93.75% | 64 |
+| `func_001762B8()` | Matching | 74.75% | 16 |
 | `cScriptAlgorithm::~cScriptAlgorithm(void)` | Matching | 0.00% | 48 |
 | `cBoundedAlgorithm::setBoundAction(cCTActionBoundedCam *)` | Matching | 0.00% | 8 |
 | `cBoundedAlgorithm::getBoundAction` | Matching | 0.00% | 8 |
