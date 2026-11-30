@@ -4227,7 +4227,7 @@ segments:
       - [0x277268, cpp, _Unknown/func_00376268]  # needs to be sorted
       - [0x2772f8, cpp, _Unknown/func_003762F8]  # needs to be sorted
       - [0x277468, cpp, render/ps2graphicsman]
-      - [0x28bbf8, cpp, render/irradiance]
+      - [0x28a260, cpp, render/irradiance]
       - [0x28bdb0, cpp, _Unknown/func_0038ADB0]  # needs to be sorted
       - [0x28be10, cpp, _Unknown/cLightMan_ctor]  # needs to be sorted
       - [0x28be28, cpp, _Unknown/func_0038AE28]  # needs to be sorted

@@ -40,11 +40,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
 | `fe/festatenetaccount` | 70 | 3 | 75 | 148 |
 | `sound/ssxSpeech` | 70 | 2 | 30 | 102 |
-| `render/ps2graphicsman` | 63 | 5 | 80 | 148 |
 | `fe/festatenetconfig` | 67 | 0 | 77 | 144 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
+| `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
 | `sound/musicsys` | 55 | 0 | 30 | 85 |
 | `ai/computer` | 53 | 0 | 22 | 75 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
@@ -124,6 +124,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racecontroller` | 16 | 0 | 3 | 19 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
+| `render/irradiance` | 15 | 1 | 6 | 22 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `world/world` | 16 | 0 | 3 | 19 |
 | `camera/camera` | 15 | 0 | 8 | 23 |
@@ -258,7 +259,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `object/flexbridgenode` | 0 | 3 | 4 | 7 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
-| `render/irradiance` | 3 | 0 | 1 | 4 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/scriptentitycam` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
@@ -28783,12 +28783,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/irradiance`
 
-3 matching, 0 partial, 1 not started (4 total)
+15 matching, 1 partial, 6 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cIrradiance::func_00389590(cIrradiance const &, t4Vector const &, float)` | Matching | 100.00% | 144 |
+| `operator+(cIrradiance const &, cIrradiance const &)` | Matching | 100.00% | 112 |
+| `operator*(const cIrradiance&, float)` | Matching | 100.00% | 112 |
+| `cIrradiance::operator*(float)` | Matching | 100.00% | 48 |
+| `func_0038A530(t3Vector const &, t4Vector &, tLightRecord const *, float *, float *, float *)` | Matching | 100.00% | 232 |
+| `cIrradiance::func_00389C38(t4Vector const *)` | Matching | 99.97% | 128 |
+| `func_0038A618(t3Vector const &, t4Vector &, tLightRecord const *, float *, float *)` | Partial | 99.39% | 144 |
 | `cIrradianceDataBase::Load` | Matching | 98.21% | 224 |
 | `cIrradianceDataBase::GetIDByName(char const *)` | Matching | 96.88% | 128 |
+| `cIrradiance::func_00389290(float const *)` | Matching | 96.67% | 120 |
+| `cIrradiance::func_003896C0(t4Vector const &, float)` | Matching | 96.43% | 112 |
+| `cIrradiance::func_00389660(t4Vector const &)` | Matching | 95.83% | 96 |
+| `cIrradiance::func_00389620(cIrradiance const &, float)` | Matching | 93.75% | 64 |
+| `cIrradiance::func_00389558(t3Vector const &)` | Matching | 92.86% | 56 |
+| `cIrradiance::Clear` | Matching | 91.67% | 48 |
 | `cIrradianceDataBase::Get(int)` | Matching | 90.00% | 40 |
 
 ### `render/lightman`
@@ -28860,7 +28873,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-63 matching, 5 partial, 80 not started (148 total)
+51 matching, 4 partial, 75 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28881,13 +28894,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_00382688` | Matching | 100.00% | 88 |
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
 | `cPS2GraphicsMan::func_00389118` | Matching | 100.00% | 72 |
-| `cIrradiance::func_00389590(cIrradiance const &, t4Vector const &, float)` | Matching | 100.00% | 144 |
-| `operator+(cIrradiance const &, cIrradiance const &)` | Matching | 100.00% | 112 |
-| `operator*(const cIrradiance&, float)` | Matching | 100.00% | 112 |
-| `cIrradiance::operator*(float)` | Matching | 100.00% | 48 |
-| `func_0038A530(t3Vector const &, t4Vector &, tLightRecord const *, float *, float *, float *)` | Matching | 100.00% | 232 |
-| `cIrradiance::func_00389C38(t4Vector const *)` | Matching | 99.97% | 128 |
-| `func_0038A618(t3Vector const &, t4Vector &, tLightRecord const *, float *, float *)` | Partial | 99.39% | 144 |
 | `cGridMesh::~cGridMesh(void)` | Matching | 99.17% | 48 |
 | `cPS2GraphicsMan::func_0037C638` | Matching | 98.28% | 232 |
 | `cPS2GraphicsMan::func_0037C570(tRGB const &)` | Matching | 98.00% | 200 |
@@ -28900,10 +28906,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLineBuilder::func_00384DC0` | Matching | 97.22% | 144 |
 | `cLineBuilder::func_003850A8(tUnknownLineVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
 | `cPS2GraphicsMan::GetViewportWindow` | Matching | 96.88% | 128 |
-| `cIrradiance::func_00389290(float const *)` | Matching | 96.67% | 120 |
-| `cIrradiance::func_003896C0(t4Vector const &, float)` | Matching | 96.43% | 112 |
 | `cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 96.15% | 104 |
-| `cIrradiance::func_00389660(t4Vector const &)` | Matching | 95.83% | 96 |
 | `cPS2GraphicsMan::func_003825F8` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::func_0037BD38(int, int)` | Matching | 95.42% | 96 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
@@ -28912,13 +28915,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle &, unsigned int, unsigned int)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::func_0037DF40(t4Vector const &)` | Matching | 94.44% | 72 |
 | `cPS2GridMesh::func_00385BA0(short *, int, t2Vector const &)` | Matching | 93.75% | 64 |
-| `cIrradiance::func_00389620(cIrradiance const &, float)` | Matching | 93.75% | 64 |
 | `cPS2GraphicsMan::IsValidTexture(int)` | Matching | 92.86% | 56 |
 | `func_003825C0(int, void *, void *)` | Matching | 92.86% | 56 |
 | `func_00382650(int, void *, void *)` | Matching | 92.86% | 56 |
-| `cIrradiance::func_00389558(t3Vector const &)` | Matching | 92.86% | 56 |
 | `cPS2GraphicsMan::SetNewTextureData(int, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, bool)` | Matching | 91.67% | 48 |
-| `cIrradiance::Clear` | Matching | 91.67% | 48 |
 | `cPS2GraphicsMan::func_0037C808` | Matching | 90.00% | 40 |
 | `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
 | `cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat)` | Partial | 88.75% | 144 |
