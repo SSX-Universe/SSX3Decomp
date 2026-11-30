@@ -392,6 +392,24 @@ inline t4Vector& operator*=(t4Vector& a, float scale)
     return a;
 }
 
+// Divides all four components by divisor in place (t4vect::operator/= in the PSP build): VU0 vdiv, as in operator/,
+// with the result in vf5.
+inline t4Vector& operator/=(t4Vector& a, float divisor)
+{
+    int bits;
+    asm volatile("mfc1 %1, %3\n"
+                 "qmtc2.ni %1, $vf3\n"
+                 "vdiv Q, $vf0w, $vf3x\n"
+                 "lqc2 $vf4, %2\n"
+                 "vwaitq\n"
+                 "vmulq.xyzw $vf5, $vf4, Q\n"
+                 "sqc2 $vf5, %0"
+                 : "=m"(a), "=&r"(bits)
+                 : "o"(a), "f"(divisor)
+                 : "memory");
+    return a;
+}
+
 // The length of the vector (t4vect::operator~ in the PSP build).
 inline float operator~(const t4Vector& a)
 {

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,492 | 49.59% |
-| Partial | 167 | 1.11% |
-| Not started | 7,448 | 49.30% |
+| Matching | 7,493 | 49.60% |
+| Partial | 168 | 1.11% |
+| Not started | 7,446 | 49.29% |
 | **Total** | **15,107** | |
 
-Code matched: 1,088,144 of 3,330,556 bytes (32.67%).
+Code matched: 1,089,776 of 3,330,556 bytes (32.72%).
 
 ## Per-file summary
 
@@ -176,6 +176,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
+| `ai/motion/groundmotion` | 9 | 1 | 0 | 10 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -195,7 +196,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/control/gatecontrol` | 8 | 0 | 2 | 10 |
-| `ai/motion/groundmotion` | 8 | 0 | 2 | 10 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `bx/ps2main` | 8 | 0 | 0 | 8 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
@@ -24492,10 +24492,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/groundmotion`
 
-8 matching, 0 partial, 2 not started (10 total)
+9 matching, 1 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cGroundMotion::setupGroundVectors(tIntersectInfo &, float &)` | Matching | 100.00% | 1632 |
 | `cGroundMotion::checkWallCollisions` | Matching | 99.98% | 960 |
 | `cGroundMotion::getSnowForce(tSurfData const *, float, float, float)` | Matching | 99.98% | 208 |
 | `cGroundMotion::resolve` | Matching | 99.98% | 664 |
@@ -24504,6 +24505,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGroundMotion::gainFocus(eMotionState)` | Matching | 99.92% | 208 |
 | `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 99.50% | 936 |
 | `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 99.46% | 824 |
+| `cGroundMotion::step` | Partial | 94.02% | 6496 |
 
 ### `ai/motion/handplantmotion`
 

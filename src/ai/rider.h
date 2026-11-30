@@ -215,7 +215,7 @@ public:
     /* 0x310 */ float mUltraTightTurningRate;
     /* 0x314 */ float mUltraBoostAccelerationRate;
     /* 0x318 */ float LegIK; // PSP 0xF38
-    /* 0x31C */ char Unknown31C[0x4];
+    /* 0x31C */ float ChatterMag; // PSP 0xF3C
     /* 0x320 */ bool IsRidingFakie; // PSP 0xF40
     /* 0x324 */ bool IsGoofyStance; // PSP 0xF41
     /* 0x328 */ int RailslideMode; // eRailslideMode; PSP 0xF44
@@ -396,6 +396,7 @@ public:
     cRiderHandler* getRiderHandler() { return RiderHandler; }
     cAirPredictor* getAirPredictor() { return AirPredictor; } // PSP name
     t4Vector getFront() const { return Transform.getYAxis(); }
+    t4Vector getGroundNormal() const { return GroundNormal; } // PSP inline
     float getHeading(); // the angle of the front vector in the ground plane
     // Where this rider starts the event (its default start point).
     t4Vector getEventStartPos();
@@ -533,7 +534,10 @@ public:
     /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580
     /* 0xAA0 */ cRiderSphereTree* SphereTree; // PSP 0x15C0
     /* 0xAA4 */ int UnknownAA4; // cleared at the start of updateSplit1 (PS2 only)
-    /* 0xAA8 */ char UnknownAA8[0x10];
+    /* 0xAA8 */ char UnknownAA8[0x4];
+    /* 0xAAC */ float PatchU; // the ground patch's u and v at the hit (from tIntersectInfo u and v)
+    /* 0xAB0 */ float PatchV;
+    /* 0xAB4 */ char UnknownAB4[0x4];
     /* 0xAB8 */ cAIPath* AIPath; // PSP name from getAIPath
     /* 0xABC */ char UnknownABC[0x8];
     /* 0xAC4 */ bool mPlayingNIS; // PSP 0x15F0

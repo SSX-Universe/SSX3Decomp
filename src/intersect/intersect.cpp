@@ -9,22 +9,7 @@
 #include "object/instancenode.h"
 #include "object/spline3d.h"
 #include "world/worldcache.h"
-
-// True when hit a should be preferred over hit b at an equal distance: instance hits beat patch hits, then the
-// lower resource ID wins (PSP name; inlined on the PS2).
-static inline bool orderIntersectInfo(const tIntersectInfo& a, const tIntersectInfo& b)
-{
-    if (a.Inst != 0) {
-        if (b.Inst == 0) {
-            return true;
-        }
-        return a.Inst->m_RID.m_ID < b.Inst->m_RID.m_ID;
-    }
-    if (b.Inst != 0) {
-        return false;
-    }
-    return a.Patch->m_RID.m_ID < b.Patch->m_RID.m_ID;
-}
+#include "intersect/intersectorder.h"
 
 INCLUDE_ASM("intersect/intersect", initTheAIFwdDiffCache__7cBXNash);
 #ifdef SKIP_ASM

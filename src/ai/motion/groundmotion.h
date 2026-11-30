@@ -23,7 +23,7 @@ public:
     void loseFocus(eMotionState next);
     void step();
     void resolve();
-    void setupGroundVectors(tIntersectInfo& info, float& depth);
+    bool setupGroundVectors(tIntersectInfo& info, float& depth);
     float getBoostForce(const tSurfData* surfData);
     float getSlipForce(const tSurfData* surfData, float arg1, float arg2);
     void checkWallCollisions();
