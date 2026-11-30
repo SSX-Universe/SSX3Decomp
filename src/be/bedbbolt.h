@@ -24,8 +24,8 @@ struct tUnknownCharBolt {
     /* 0x14 */ const char* mName; // a string ID or a name
     /* 0x18 */ int Unknown18;
     /* 0x1C */ char Unknown1C[0xC];
-    /* 0x28 */ int Unknown28;
-    /* 0x2C */ int Unknown2C;
+    /* 0x28 */ const char* Unknown28; // a file name, by its use
+    /* 0x2C */ const char* Unknown2C; // the model file name
     /* 0x30 */ char Unknown30[0x4];
     /* 0x34 */ int Unknown34; // flags
 

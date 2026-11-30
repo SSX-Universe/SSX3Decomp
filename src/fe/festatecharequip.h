@@ -10,6 +10,7 @@ class cBEProfileLib;
 class cTextureElement;
 class cUIIcon;
 class cUnknownBoltDB;
+struct tBEProfileSlot;
 
 // A piece of equipment in the list (no source name; only what decompiled code uses is declared).
 struct tUnknownEquipItem {
@@ -41,7 +42,23 @@ public:
     int func_0014B920(int rider, char* paths);
     bool func_0014BBA0(int rider, struct tUnknownCharBolt* bolt, char* path);
     void func_0014AEA8(int profile, int category);
-    bool func_0014AFB0(int profile, int category, int item, int unknown);
+    int func_0014AC70(int rider, int* character); // returns the rider's profile index
+    // Puts back a saved copy of a career's slots.
+    void func_0014ACB0(int profile, int character, const tBEProfileSlot* slots);
+    void func_0014ACF8(int profile, int character);
+    cBEProfileLib* func_0014AD50(int rider);
+    tBEProfileSlot* func_0014ADA8(int profile, int character, int index);
+    tBEProfileSlot* func_0014ADD8(int rider, int index);
+    tBEProfileSlot* func_0014AE28(int profile, int character, int* count); // all slots
+    tBEProfileSlot* func_0014AE60(int rider, int* count);
+    void func_0014AF10();
+    bool func_0014B0F0(int profile, int character, int boltID); // toggles the bolt-on
+    int func_0014B170(int profile, int character, int id, int mask);
+    int func_0014B1B0(int rider, int id, int mask);
+    int func_0014B218(int profile, int character, int mask, tBEProfileSlot* list);
+    int func_0014B290(int profile, int character, int mask);
+    int func_0014BC18(int profile, int character, char* paths);
+    bool func_0014AFB0(int profile, int category, int item, bool equip);
 };
 
 // The character equipment screen (the July 17 prototype's class name, vtable _vt$17cFEStateCharEquip; the
