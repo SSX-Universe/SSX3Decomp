@@ -318,6 +318,7 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | fe/feboltfilemanager | `func_0019E070__23tUnknownBoltFileManageri` | 99.29% | equivalent | As func_0019DF20 (type 0xB) |
 | be/bedbbolt | `func_0014D368__14cUnknownBoltDBP16tUnknownCharBolt` | 84.36% | equivalent | The pointer-difference prologue's register order and the loop's single exit. Tried: early returns, a single index result, an index loop and a pointer loop |
 | animation/rideranimbase | `changeOrientationOffset__14cRiderAnimBaseRC5tPose` | 97.45% | equivalent | Retail increments the sequence index in the second getSequence call's delay slot; ours increments it after the pose math. getSequence(j++) in either call gives other scheduling (up to 96.1%). Tried: for/while loops, pointer and reference locals, static inline helpers, ++j in the loop condition |
+| world/ps2chunkresolve | `func_003AC508__16cPspChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag` | 99.15% | equivalent | In the branch for a chain that ends after one pair, the block address is built in the other register (retail a0, ours v1), which also swaps the registers of the packed tag stores. Tried: int, unsigned and pointer locals, either operand order, a two-step add, reusing the address pointer |
 
 ## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
 Only the order of three stores differs. Retail: FlexNode (0xC of the new node), type (0x8), then Node
