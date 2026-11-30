@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,932 | 45.89% |
+| Matching | 6,946 | 45.98% |
 | Partial | 138 | 0.91% |
-| Not started | 8,037 | 53.20% |
+| Not started | 8,023 | 53.11% |
 | **Total** | **15,107** | |
 
-Code matched: 883,712 of 3,330,556 bytes (26.53%).
+Code matched: 896,504 of 3,330,556 bytes (26.92%).
 
 ## Per-file summary
 
@@ -42,17 +42,17 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 76 | 5 | 33 | 114 |
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
+| `ai/computer` | 65 | 0 | 10 | 75 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
-| `ai/computer` | 64 | 0 | 11 | 75 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
+| `fe/festateoptions` | 55 | 1 | 4 | 60 |
 | `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
 | `ai/ai` | 52 | 2 | 6 | 60 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
 | `sound/ssxAudio` | 53 | 0 | 30 | 83 |
 | `sound/streamsys` | 51 | 0 | 6 | 57 |
 | `fe/ovstatemap` | 50 | 0 | 9 | 59 |
-| `fe/festateoptions` | 48 | 1 | 11 | 60 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `replay/replay` | 47 | 2 | 6 | 55 |
 | `be/beintplayer` | 48 | 0 | 8 | 56 |
@@ -711,6 +711,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116930` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001278C0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001278D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001278E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001278E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001406C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140708` | 1 | 0 | 0 | 1 |
@@ -724,6 +728,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00140C78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140C80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001446E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB08` | 1 | 0 | 0 | 1 |
@@ -1315,6 +1320,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
+| `ai/player` | 1 | 0 | 1 | 2 |
 | `be/bestatepost` | 1 | 0 | 1 | 2 |
 | `be/bestatepre` | 1 | 0 | 1 | 2 |
 | `be/bestaterace` | 1 | 0 | 1 | 2 |
@@ -5655,19 +5661,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001278C0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayer::func_00140C68` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_001278D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayer::func_00140C70(float)` | Matching | 100.00% | 16 |
 
 ### `_Unknown/func_001278E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayer::func_00140C78(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001278E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayer::func_00140C80` | Matching | 99.98% | 176 |
 
 ### `_Unknown/func_00127998`
 
@@ -6091,7 +6113,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00140C68()` | Matching | 100.00% | 8 |
+| `cRider::func_00140C68` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00140C70`
 
@@ -6099,7 +6121,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00140C70()` | Matching | 100.00% | 8 |
+| `cRider::func_00140C70(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00140C78`
 
@@ -6107,7 +6129,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00140C78()` | Matching | 100.00% | 8 |
+| `cRider::func_00140C78(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00140C80`
 
@@ -6115,7 +6137,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00140C80()` | Matching | 100.00% | 8 |
+| `cRider::func_00140C80` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00140C88`
 
@@ -6459,7 +6481,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001446E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayer::scorePath(cAIPath *)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_001446F8`
 
@@ -24106,7 +24132,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-64 matching, 0 partial, 11 not started (75 total)
+65 matching, 0 partial, 10 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24146,6 +24172,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::setupRecklessCrouch(tCruiseCmd &)` | Matching | 99.94% | 144 |
 | `cComputer::getRival` | Matching | 99.94% | 64 |
 | `cComputer::setIndividualRiderDifficulty(int, eBEDifficultyLevel)` | Matching | 99.70% | 608 |
+| `cComputer::cComputer(int, bool)` | Matching | 99.65% | 520 |
 | `cComputer::chooseRandomUberGrab(float)` | Matching | 99.23% | 520 |
 | `cComputer::getNaturalAirCmd(tNaturalAirCmd &)` | Matching | 99.11% | 448 |
 | `cAI::RefreshGroupAI` | Matching | 99.05% | 424 |
@@ -24428,7 +24455,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/player`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayer::cPlayer(int)` | Matching | 99.62% | 584 |
 
 ### `ai/rider`
 
@@ -26898,7 +26929,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateoptions`
 
-48 matching, 1 partial, 11 not started (60 total)
+55 matching, 1 partial, 4 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26906,20 +26937,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOptionsController::onDestroyScreen` | Matching | 100.00% | 88 |
 | `cFEStateOptionsController::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 208 |
 | `cFEStateOptionsSaveLoad::cFEStateOptionsSaveLoad(cUIEngine *)` | Matching | 100.00% | 64 |
+| `cFEStateOptionsSound::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.96% | 1176 |
 | `cFEStateOptionsSound::cFEStateOptionsSound(cUIEngine *)` | Matching | 99.94% | 64 |
 | `cFEStateOptionsHUD::cFEStateOptionsHUD(cUIEngine *)` | Matching | 99.94% | 64 |
 | `cFEStateOptionsController::vibratePad(char, float, float)` | Matching | 99.90% | 312 |
 | `cFEStateOptionsHUD::updateWidget` | Matching | 99.83% | 480 |
 | `cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.80% | 424 |
+| `cFEStateOptionsGame::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.78% | 992 |
 | `cFEStateOptionsHUD::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.76% | 184 |
 | `cFEStateOptions::onInputBegin(cUIInput *)` | Matching | 99.75% | 16 |
 | `cFEStateOptionsSaveLoad::onPopupEvent(cUIState *, unsigned int)` | Partial | 99.74% | 488 |
+| `cFEStateOptionsSound::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.73% | 2736 |
 | `cFEStateOptionsController::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.72% | 720 |
+| `cFEStateOptionsSound::updateWidget` | Matching | 99.62% | 2936 |
+| `cFEStateOptionsGame::onCreateScreen` | Matching | 99.61% | 1736 |
 | `cFEStateOptions::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.60% | 728 |
 | `cFEStateOptions::saveOptionPrompt` | Matching | 99.58% | 144 |
 | `cFEStateOptionsDeviceSelect::hideDeleteButton(bool)` | Matching | 99.52% | 168 |
 | `cFEStateOptionsSound::onCreateScreen` | Matching | 99.49% | 320 |
 | `cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.43% | 728 |
+| `cFEStateOptionsDeviceSelect::onCreateScreen` | Matching | 99.40% | 1384 |
+| `cFEStateOptionsSound::setSoundMode(unsigned int)` | Matching | 99.19% | 496 |
 | `cFEStateOptionsSaveLoad::onPreRender2D` | Matching | 99.13% | 120 |
 | `cFEStateOptionsController::onCreateScreen` | Matching | 98.92% | 536 |
 | `cFEStateOptionsHUD::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.81% | 472 |
