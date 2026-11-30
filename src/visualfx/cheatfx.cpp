@@ -1,32 +1,170 @@
 #include "common.h"
 #include "visualfx/cheatfx.h"
+#include <string.h>
+#include "main/ssxapp.h"
+#include "be/be.h"
+#include "be/beintnetwork.h"
+#include "replay/frameptr.h"
+
+extern char D_00445E30[9]; // cCheatFX::m_cheatStateEnterCounts (PSP name)
+extern int D_004A3BC0;     // cCheatFX::m_resetStates (PSP name)
 
 // File name from the prototype builds' file list (src/readme.md); the range is cCheatFX's methods
 // (the PSP has eleven, from the constructor to resetStates). See docs/notes/unconfirmed_file_names.md.
 
 INCLUDE_ASM("visualfx/cheatfx", __8cCheatFXi);
-
-INCLUDE_ASM("visualfx/cheatfx", func_002F6388);
-
-INCLUDE_ASM("visualfx/cheatfx", func_002F64E8__Fv);
 #ifdef SKIP_ASM
-void func_002F64E8() {}
+cCheatFX::cCheatFX()
+{
+    resetStates();
+}
 #endif
 
-INCLUDE_ASM("visualfx/cheatfx", func_002F64F0);
-
-INCLUDE_ASM("visualfx/cheatfx", func_002F6518);
-
-INCLUDE_ASM("visualfx/cheatfx", func_002F6908__Fv);
+INCLUDE_ASM("visualfx/cheatfx", _$_8cCheatFX);
 #ifdef SKIP_ASM
-void func_002F6908() {}
+cCheatFX::~cCheatFX()
+{
+}
 #endif
 
-INCLUDE_ASM("visualfx/cheatfx", func_002F6910);
+INCLUDE_ASM("visualfx/cheatfx", reset__8cCheatFX);
+#ifdef SKIP_ASM
+void cCheatFX::reset() {}
+#endif
 
-INCLUDE_ASM("visualfx/cheatfx", func_002F6A58);
+INCLUDE_ASM("visualfx/cheatfx", resetStates__8cCheatFX);
+#ifdef SKIP_ASM
+void cCheatFX::resetStates()
+{
+    memset(&m_cheatState, 0, sizeof(m_cheatState));
+}
+#endif
 
-INCLUDE_ASM("visualfx/cheatfx", func_002F6A90);
+INCLUDE_ASM("visualfx/cheatfx", update__8cCheatFX);
+#ifdef SKIP_ASM
+void cCheatFX::update()
+{
+    if (isComputer()) {
+        return;
+    }
+    if (D_004A3BC0 >= 2) {
+        resetStates();
+        D_004A3BC0--;
+    }
+    updateState();
+    if (static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network))->getIsNetworkGame()) {
+        m_cheatState.m_state = 0;
+    }
+    if (m_cheatState.m_state == 1) {
+        UberState = eUS_UltraUber;
+        mAllowNaturalAir = (static_cast<unsigned char>(m_cheatState.m_misc) >> 1) & 1;
+        BoostPowerBar = 1.0f;
+        UberStateSec = 60.0f;
+        TrickBoostSec = 60.0f;
+        SpeedBoostSec = 60.0f;
+        mBoostMode = 0;
+    } else {
+        mAllowNaturalAir = 1;
+        if (UberState == eUS_UltraUber) {
+            UberState = eUS_None;
+            BoostPowerBar = 0.0f;
+            UberStateSec = 0.0f;
+            TrickBoostSec = 0.0f;
+            SpeedBoostSec = 0.0f;
+            mBoostMode = 1;
+        }
+    }
+    if (UberState == eUS_UltraUber && BoostWarp > 0.0f) {
+        float speed = ~Velocity;
+        if (speed < mMinUltraBoostVelocity && speed != 0.0f) {
+            Velocity = !Velocity;
+            Velocity *= mMinUltraBoostVelocity * mUltraBoostAccelerationRate + speed * (1.0f - mUltraBoostAccelerationRate);
+            speed = ~Velocity;
+        }
+        if (mUltraTightTurningRate != 0.0f) {
+            if (~SlipDir > 0.001f && ~Velocity > 0.0001f) {
+                Velocity = !SlipDir * (speed * mUltraTightTurningRate)
+                           + !Velocity * (speed * (1.0f - mUltraTightTurningRate));
+                if (Velocity.x < 0.0f && Velocity.x >= 0.0f) {
+                    Velocity = t4Vector::Origin;
+                }
+            }
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("visualfx/cheatfx", render__8cCheatFX);
+#ifdef SKIP_ASM
+void cCheatFX::render() {}
+#endif
+
+INCLUDE_ASM("visualfx/cheatfx", updateState__8cCheatFX);
+#ifdef SKIP_ASM
+void cCheatFX::updateState()
+{
+    int input = getInput();
+    clearInput();
+    if (!input) {
+        m_cheatState.m_misc &= ~1;
+        return;
+    }
+    if (m_cheatState.m_misc & 1) {
+        return;
+    }
+    m_cheatState.m_misc |= 1;
+    switch (m_cheatState.m_state) {
+    case -1:
+        if (input & 0x40) {
+            m_cheatState.m_state = 0;
+            m_cheatState.m_count = 0;
+            m_cheatState.m_index = 0;
+            m_cheatState.m_misc = 0;
+        }
+        break;
+    case 0:
+        if (input & 0x10) {
+            m_cheatState.m_count++;
+        } else if (input & 0x20) {
+            if (m_cheatState.m_count == D_00445E30[m_cheatState.m_index]) {
+                m_cheatState.m_count = 0;
+                m_cheatState.m_index++;
+                if (static_cast<unsigned char>(m_cheatState.m_index) == 9) {
+                    m_cheatState.m_state = 1;
+                    m_cheatState.m_count = 0;
+                    m_cheatState.m_index = 0;
+                }
+            } else {
+                m_cheatState.m_state = -1;
+            }
+        }
+        break;
+    case 1:
+        if (input == 0x60) {
+            D_004A3BC0 = 8;
+        } else if (input & 0x40) {
+            m_cheatState.m_misc ^= 2;
+        }
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("visualfx/cheatfx", writeToReplayFrame__8cCheatFXP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cCheatFX::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(&m_cheatState), sizeof(m_cheatState));
+}
+#endif
+
+INCLUDE_ASM("visualfx/cheatfx", readFromReplayFrame__8cCheatFXP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cCheatFX::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(&m_cheatState), sizeof(m_cheatState));
+}
+#endif
 
 INCLUDE_ASM("visualfx/cheatfx", setCheatInput__8cCheatFXi);
 #ifdef SKIP_ASM
@@ -46,8 +184,26 @@ void cCheatFX::setCheatInput(int input)
 }
 #endif
 
-INCLUDE_ASM("visualfx/cheatfx", func_002F6B28);
+INCLUDE_ASM("visualfx/cheatfx", clearInput__8cCheatFX);
+#ifdef SKIP_ASM
+void cCheatFX::clearInput()
+{
+    m_cheatState.m_misc &= ~0x70;
+}
+#endif
 
-INCLUDE_ASM("visualfx/cheatfx", func_002F6B38);
+INCLUDE_ASM("visualfx/cheatfx", getInput__8cCheatFX);
+#ifdef SKIP_ASM
+int cCheatFX::getInput()
+{
+    return m_cheatState.m_misc & 0x70;
+}
+#endif
 
-INCLUDE_ASM("visualfx/cheatfx", func_002F6B48);
+INCLUDE_ASM("visualfx/cheatfx", func_002F6B48__Fie);
+#ifdef SKIP_ASM
+int func_002F6B48(int value, ...)
+{
+    return value;
+}
+#endif

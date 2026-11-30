@@ -209,7 +209,10 @@ public:
     /* 0x2FC */ float BoostWarp;
     /* 0x300 */ float TimeWarp; // PSP 0xF20
     /* 0x304 */ int mBoostMode; // eBoostMode
-    /* 0x308 */ char Unknown308[0x10];
+    /* 0x308 */ int mAllowNaturalAir; // PSP names for 0x308-0x314 (a 4-byte bool on the PS2)
+    /* 0x30C */ float mMinUltraBoostVelocity;
+    /* 0x310 */ float mUltraTightTurningRate;
+    /* 0x314 */ float mUltraBoostAccelerationRate;
     /* 0x318 */ float LegIK; // PSP 0xF38
     /* 0x31C */ char Unknown31C[0x4];
     /* 0x320 */ bool IsRidingFakie; // PSP 0xF40

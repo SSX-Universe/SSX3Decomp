@@ -4,6 +4,8 @@
 #include "common.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 // The cheat input state (PSP names).
 struct tCheatState {
     /* 0x0 */ char m_state;
@@ -17,7 +19,18 @@ struct tCheatState {
 // used by decompiled code are declared.
 class cCheatFX : virtual public cRider {
 public:
+    cCheatFX();
+    ~cCheatFX();
+    void reset();
+    void update();
+    void render();
+    void updateState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     void setCheatInput(int input);
+    void clearInput();
+    int getInput();
+    void resetStates();
     /* 0x4 */ tCheatState m_cheatState;
 };
 
