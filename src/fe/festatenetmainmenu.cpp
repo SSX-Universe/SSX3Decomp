@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdio.h>
 #include "fe/fepopup.h"
 #include "fe/festatenetmainmenu.h"
 #include "online/lobbyman.h"
@@ -15,6 +16,7 @@
 #include "fe/festateoptions.h"
 #include "fe/festatemainmenu.h"
 #include "ui/uitext.h"
+#include "ui/uiinput.h"
 #include "ui/uistatestack.h"
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_004654E0);
@@ -842,6 +844,19 @@ int cFEStateStats::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int 
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onInputAlways__13cFEStateStatsP8cUIInput);
+#ifdef SKIP_ASM
+void cFEStateStats::onInputAlways(cUIInput* input)
+{
+    cUIState::onInputAlways(input);
+    if ((input->isUp() || input->isDown() || input->isRight() || input->isLeft()) && Unknown6E4 < 3) {
+        if (input->isUp()) {
+            func_001C4E40();
+        } else if (input->isDown()) {
+            func_001C4D28();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001A8E40__13cFEStateStatsiPv);
 #ifdef SKIP_ASM
@@ -856,11 +871,30 @@ int cFEStateStats::func_001A8E40(int event, void* data)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C4D28);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C4D28__13cFEStateStats);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C4E40);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C4E40__13cFEStateStats);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C4F58);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C4F58__13cFEStateStatsPci);
+#ifdef SKIP_ASM
+// 89.35%: same arithmetic and calls; only register allocation differs. See docs/problematic_functions.md
+// (fe/festatenetmainmenu func_001C4F58__13cFEStateStats).
+void cFEStateStats::func_001C4F58(char* buffer, int frames)
+{
+    float time = frames * (1.0f / 60.0f);
+    int seconds = static_cast<int>(time);
+    int fraction = static_cast<int>((time - seconds) * 1000.0f);
+    int minutes = seconds / 60;
+    int hours = minutes / 60;
+    seconds -= minutes * 60;
+    minutes -= hours * 60;
+    if (hours > 0) {
+        sprintf(buffer, "%02d:%02d:%02d.%02d", hours, minutes, seconds, fraction);
+    } else {
+        sprintf(buffer, "%02d:%02d.%02d", minutes, seconds, fraction);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", __15cFEStateNetNewsP9cUIEngine);
 #ifdef SKIP_ASM

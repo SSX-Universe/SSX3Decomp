@@ -135,10 +135,14 @@ public:
     void func_001C3310(); // unnamed; onWidgetMenu calls it on event 4
     void func_001C3EE8(int unknown); // unnamed; onGainTransition calls it the first time
     void func_001C4B78(int unknown); // unnamed
+    void func_001C4D28(); // scrolls down (unnamed)
+    // Writes a time given in frames as "mm:ss.xx", or "hh:mm:ss.xx" from an hour up (unnamed).
+    void func_001C4F58(char* buffer, int frames);
+    void func_001C4E40(); // scrolls up (unnamed)
 
     /* 0x6D0 */ cUIMenu* Unknown6D0[4]; // [3] is the menu func_001A8E40 resets
     /* 0x6E0 */ int Unknown6E0;
-    /* 0x6E4 */ int Unknown6E4;
+    /* 0x6E4 */ unsigned int Unknown6E4; // below 3, up and down scroll the scores
     /* 0x6E8 */ int Unknown6E8; // the menu item onWidgetMenu was given
     /* 0x6EC */ int Unknown6EC;
 };

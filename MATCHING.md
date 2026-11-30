@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,584 | 50.20% |
-| Partial | 173 | 1.15% |
-| Not started | 7,350 | 48.65% |
+| Matching | 7,585 | 50.21% |
+| Partial | 174 | 1.15% |
+| Not started | 7,348 | 48.64% |
 | **Total** | **15,107** | |
 
-Code matched: 1,109,976 of 3,330,556 bytes (33.33%).
+Code matched: 1,110,232 of 3,330,556 bytes (33.33%).
 
 ## Per-file summary
 
@@ -50,9 +50,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxAudio` | 61 | 2 | 20 | 83 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
+| `fe/festatenetmainmenu` | 55 | 3 | 30 | 88 |
 | `main/visualeffectsmenu` | 58 | 0 | 22 | 80 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
-| `fe/festatenetmainmenu` | 54 | 2 | 32 | 88 |
 | `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
 | `replay/replay` | 53 | 2 | 0 | 55 |
 | `be/beintplayer` | 54 | 0 | 9 | 63 |
@@ -26138,7 +26138,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-54 matching, 2 partial, 32 not started (88 total)
+55 matching, 3 partial, 30 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26168,6 +26168,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetSSXWorld::func_001DE868(cUIState *)` | Matching | 98.89% | 216 |
 | `cFEStateNetQuickMessages::func_001DE868(cUIState *)` | Matching | 98.89% | 216 |
 | `cFEStateStats::func_001DE868(cUIState *)` | Matching | 98.87% | 248 |
+| `cFEStateStats::onInputAlways(cUIInput *)` | Matching | 98.44% | 256 |
 | `cFEStateNetQuickPlayPopup::func_001C1B88(cUIState *, unsigned int)` | Matching | 97.80% | 200 |
 | `cFEStateNetNews::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.61% | 184 |
 | `cFEStateOnlineMainMenu::func_001C0240(cUIState *, unsigned int)` | Matching | 97.52% | 184 |
@@ -26190,6 +26191,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(void)` | Matching | 93.89% | 72 |
 | `cFEStateNetQuickPlayPopup::onPopupEvent(cUIState *, unsigned int)` | Matching | 93.75% | 64 |
 | `cFEStateNetNews::cFEStateNetNews(void)` | Matching | 93.12% | 64 |
+| `cFEStateStats::func_001C4F58(char *, int)` | Partial | 89.35% | 192 |
 | `cFEStateOnlineAgreement::func_001A8E40(int, void *)` | Matching | 87.50% | 32 |
 | `cFEStateNetSSXWorld::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateNetQuickMessages::onUpdate` | Matching | 87.50% | 32 |

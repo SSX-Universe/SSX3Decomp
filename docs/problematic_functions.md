@@ -1090,3 +1090,10 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 - **Differs:** only block layout: retail ends the base-class call with a branch over a separate `return 0` that the
   null-scroll path takes; ours shares one exit. The text loop and calls are identical.
 - **Tried:** if/return base (93.9%), a result variable (93.9%), an early return for a null scroll (90.1%).
+## fe/festatenetmainmenu: func_001C4F58__13cFEStateStatsPci
+
+- **Best:** 89.35% (`scripts/check_func.py fe/festatenetmainmenu func_001C4F58__13cFEStateStatsPci`).
+- **Differs:** register allocation only (retail keeps the buffer in t2 and copies the whole seconds through v0 to t0;
+  ours uses a0/t0 directly and swaps fv0/fv1). The arithmetic (frames / 60, the fraction * 1000, minutes and hours)
+  and both sprintf calls are the same.
+- **Tried:** one form; not pursued further (fail fast).
