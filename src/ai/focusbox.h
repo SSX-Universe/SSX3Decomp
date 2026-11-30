@@ -18,6 +18,8 @@ public:
 
 // One registered focus box and the position it had when added. Size 0x20.
 struct FocusRecord {
+    FocusRecord() {}
+
     /* 0x00 */ cFocusBox* Box;
     /* 0x10 */ t4Vector Position;
 };
@@ -25,6 +27,12 @@ struct FocusRecord {
 // The instances the AI keeps in focus. Only the members used by decompiled code are declared (PS2 offsets).
 class cFocusMan {
 public:
+    cFocusMan() : NumBoxes(0)
+    {
+        LastUpdateTick = -1;
+        IsEven = true;
+        NumFocusInstances = 0;
+    }
     void update(); // PSP name
     void reset();
     void addbox(cFocusBox* box);

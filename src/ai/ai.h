@@ -23,10 +23,14 @@ enum tAIState {
     AIS_Shutdown = 7,
 };
 
-// The AI state handlers (PSP names). Only their sizes are known.
+class cAI;
+
+// The AI state handlers (PSP names): each is just a vtable pointer, apart from cPreRaceHandler.
 class cAIStateHandler {
 public:
-    /* 0x0 */ char Unknown0[0x4];
+    virtual void OnGainState(cAI& ai);
+    virtual void OnLoseState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
 };
 
 class cGameInitHandler : public cAIStateHandler {};
@@ -58,6 +62,7 @@ class cReplayFramePtr;
 
 class cAI {
 public:
+    cAI();
     void UpdateRankingPlacement(); // PSP name
     int ridersOnPath(cAIPath* path);   // PSP name
     int aiRidersOnPath(cAIPath* path); // PSP name
@@ -140,6 +145,7 @@ public:
     void loadAnims();
     void purgeAnims();
     void updateOverlapList();
+    void onlineAICheck();
     void resetRidersStatTotals();
     void setPodiumActorList(eBECharacters* list);
     void getPodiumActorList(eBECharacters* list);

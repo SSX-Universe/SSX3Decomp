@@ -27,8 +27,19 @@
 #include "visualfx/renderstateman.h"
 #include "replay/frameptr.h"
 #include "main/gamemodeman.h"
+#include "main/inputsync.h"
+#include "input/input.h"
+#include "input/padcache.h"
 
 INCLUDE_ASM("ai/ai", __3cAI);
+#ifdef SKIP_ASM
+cAI::cAI()
+{
+    FocusMan = new ("FocusMan", 0, 0) cFocusMan;
+    DangerMan = new ("DangerMan", 0, 0) cDangerMan(this);
+    RaceRankType = AI_RR_None;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", _$_3cAI);
 #ifdef SKIP_ASM
@@ -225,6 +236,73 @@ int AITick()
 #endif
 
 INCLUDE_ASM("ai/ai", InitPlayers__3cAI);
+#ifdef SKIP_ASM
+// Makes a cPlayer for each human and gives it its input. In a network game one of the two players is remote.
+void cAI::InitPlayers()
+{
+    for (int i = 0; i < 2; i++) {
+        Players[i] = 0;
+    }
+    int riderIndex = 0;
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    int i = 0;
+    int numPlayers = 0;
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(1)));
+    SSXApp->getBE()->getInterface(static_cast<eBE_Interface>(7));
+    int count = cBENewRaceInterface::newRace.iNumberHumans;
+    for (; i < count; i++) {
+        int controller = players->getRiderCtrlID(i);
+        cPlayer* player = new ("Player", 0x80000000, 0) cPlayer;
+        Riders[riderIndex] = player;
+        Riders[riderIndex]->setAIIndex(riderIndex);
+        Riders[riderIndex]->setViewIndex(riderIndex);
+        int mapping = players->getControllerMapping(riderIndex);
+        if (cBENetworkInterface::networkOpt.bIsNetworkGame) {
+            if (cBENetworkInterface::networkOpt.bIsHost ? i != 1 : i != 0) {
+                SSXApp->getInput(controller)->Map = static_cast<cInputMap*>(SSXApp->InputMaps[mapping]);
+                cInput* input = SSXApp->getGame()->getInputSync()->createlocalinput(SSXApp->getInput(controller));
+                cPadDevice* pad = PadCache->PadDevices[controller];
+                player->Input = input;
+                player->Pad = pad;
+            } else {
+                player->Local = false;
+                player->Input = SSXApp->getGame()->getInputSync()->createremoteinput(
+                    static_cast<cInputMap*>(SSXApp->InputMaps[mapping]));
+                player->Pad = 0;
+            }
+        } else {
+            SSXApp->getInput(controller)->Map = static_cast<cInputMap*>(SSXApp->InputMaps[mapping]);
+            cInput* input = SSXApp->getInput(controller);
+            cPadDevice* pad = PadCache->PadDevices[controller];
+            player->Input = input;
+            player->Pad = pad;
+            Riders[riderIndex]->setViewIndex(riderIndex);
+        }
+        numPlayers++;
+        player->addFocusBox();
+        player->addRiderMetrix();
+        applyPlayerRulesCustom(player, i);
+        player->BoostPowerBar = 0.0f;
+        Riders[riderIndex]->initOnce(false);
+        race->assignPlayer(riderIndex, riderIndex);
+        Players[i] = player;
+        riderIndex++;
+    }
+    if (cBENetworkInterface::networkOpt.bIsNetworkGame) {
+        if (cBENetworkInterface::networkOpt.bIsHost) {
+            Players[0]->setViewIndex(0);
+            Players[1]->setViewIndex(-2);
+        } else {
+            Players[0]->setViewIndex(-2);
+            Players[1]->setViewIndex(0);
+        }
+    }
+    race->submit();
+    NumberOfPlayersAllocated = numPlayers;
+    NumberOfRidersAllocated = riderIndex;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", initMissionRiders__3cAI);
 
@@ -941,4 +1019,64 @@ void cAI::getPodiumActorList(eBECharacters* list)
 #endif
 
 INCLUDE_ASM("ai/ai", onlineAICheck__3cAI);
+#ifdef SKIP_ASM
+// Network games only: ends the race when its timers run out and sends the other machine a checksum each second.
+void cAI::onlineAICheck()
+{
+    SSXApp->getBE()->getInterface(static_cast<eBE_Interface>(7));
+    if (!cBENetworkInterface::networkOpt.bIsNetworkGame) {
+        return;
+    }
+    unsigned int checkSum = 0;
+    if (AITick % 60 == 0) {
+        checkSum = syncCheckSum();
+    }
+    if (getAIState() != AIS_Race) {
+        if (getAIState() != AIS_PreRace || SSXApp->getGame()->getCurrentState() != 3) {
+            return;
+        }
+    }
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getGameEvent() == 0 || race->getGameEvent() == 4) {
+        if (EndOfRaceTimer >= 0) {
+            if (EndOfRaceTimer > 0 && --EndOfRaceTimer <= 0) {
+                for (int i = 0; i < NumberOfPlayersAllocated; i++) {
+                    if (!Players[i]->isPastFinishLine()) {
+                        Players[i]->setDidNotFinish(true);
+                        Players[i]->doFinishEvent();
+                    }
+                }
+                SSXApp->getGame()->getReplay()->endReplay();
+                EndOfRaceTimer = -1;
+            }
+        } else {
+            if (AITick < 54060 && !isRaceFinished()) {
+                for (int i = 0; i < NumberOfPlayersAllocated; i++) {
+                    if (Players[i]->isPastFinishLine() && !cGameComm::instance->mRemoteEndGame
+                        && !cGameComm::instance->mAlone) {
+                        int ticks = 54180 - AITick;
+                        if (ticks > 7200) {
+                            ticks = 7200;
+                        }
+                        EndOfRaceTimer = ticks;
+                    }
+                }
+            }
+            if (AITick >= 54180 && !isRaceFinished()) {
+                for (int i = 0; i < NumberOfPlayersAllocated; i++) {
+                    if (!Players[i]->isPastFinishLine()) {
+                        Players[i]->setDidNotFinish(true);
+                        Players[i]->doFinishEvent();
+                    }
+                }
+                SSXApp->getGame()->getReplay()->endReplay();
+                EndOfRaceTimer = -1;
+            }
+        }
+    }
+    if (!SSXApp->getGame()->getReplay()->isPlayback() && AITick % 60 == 0) {
+        cGameComm::instance->func_00258F20(AITick, checkSum);
+    }
+}
+#endif
 
