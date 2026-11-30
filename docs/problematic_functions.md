@@ -871,3 +871,14 @@ scheduling and registers only:
 - `func_0028E088__9cSSXAudioP16cMonitorInstance` (92.67%): the constant 1 lands in v1 where retail uses a0, and one load is placed differently.
 - `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
+
+## fe/festaterewards: three partials
+
+- `__25cFEStateRewardGalleryBaseP9cUIEnginecbi` (95.24%, equivalent): retail keeps six separate return blocks
+  after the store-number jump table (1, 1, 2, 2, 3 and the default 1); ours merges the identical ones.
+  Tried: a return per case or one assigned local, and if/else, direct and ternary forms at the call.
+- `__20cFEStateMountainRoomP9cUIEnginec` (97.31%, equivalent): retail leaves the first-unlocked-peak loop with
+  a branch-likely whose delay slot stores mPeakNum, and sets up four of the clear loops' pointers before their
+  counter. Tried: for, while, do/while, an endless loop with two breaks, `continue` and an enum counter.
+- `updateMedalsList__16cFEStatePeakRoomi` (99.98%, equivalent): two strength-reduced pointers use each other's
+  stack spill slot. Tried: shared or separate loop counters and locals declared in other places.

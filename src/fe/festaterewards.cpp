@@ -35,6 +35,7 @@
 #include "ui/uiicon.h"
 #include "fe/fepopup.h"
 #include "be/beintecon.h"
+#include "be/beintstat.h"
 
 #ifdef SKIP_ASM
 extern cUISoundInterface D_004A5A58; // the silent default sound interface
@@ -72,13 +73,21 @@ void cKeyboardPopup::handleQuickKeyPress(int key)
 INCLUDE_ASM("fe/festaterewards", func_001CE6F0__Fii);
 #ifdef SKIP_ASM
 // The table's size and element meaning are unknown; only the sign of each pair's first byte is read here.
-extern signed char D_0045AAD8[][4][5][2];
+struct tUnknownTrophyTrack {
+    signed char mGameEvent;
+    signed char mLocation;
+};
+extern tUnknownTrophyTrack D_0045AAD8[3][4][5];
+// The tint given to the selected reward icon (purpose of the global beyond this is unknown).
+extern tARGB D_004C6808;
+// The tint given to the icons of a gallery row.
+extern tARGB D_004C6818;
 
 int func_001CE6F0(int a, int b)
 {
     int count = 0;
     for (int i = 0; i < 5; i++) {
-        if (D_0045AAD8[a][b][i][0] >= 0) {
+        if (D_0045AAD8[a][b][i].mGameEvent >= 0) {
             count++;
         } else {
             break;
@@ -88,11 +97,28 @@ int func_001CE6F0(int a, int b)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", setChallengeName);
+INCLUDE_ASM("fe/festaterewards", setChallengeName__FP7cUITextiii);
 
 INCLUDE_ASM("fe/festaterewards", setChallengeStats__FP7cUITextiiiii);
 
 INCLUDE_ASM("fe/festaterewards", func_001CED90__Fiiiii);
+#ifdef SKIP_ASM
+int func_001CED90(int userNum, int character, int peak, int trophy, int medal)
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    if (trophy == 2) {
+        if (medal == 0) {
+            return reward->getCollectiblesMedal(userNum, character, peak);
+        }
+        return reward->getBigChallengesMedal(userNum, character, peak);
+    }
+    if (trophy == 3) {
+        return reward->getEarningsMedal(userNum, character, peak);
+    }
+    int location = D_0045AAD8[peak][trophy][medal].mLocation;
+    return reward->getTrackMedal(userNum, character, D_0045AAD8[peak][trophy][medal].mGameEvent, location);
+}
+#endif
 
 INCLUDE_RODATA("fe/festaterewards", D_00466BB8);
 
@@ -139,6 +165,74 @@ INCLUDE_RODATA("fe/festaterewards", D_00466D38);
 INCLUDE_RODATA("fe/festaterewards", D_00466D50);
 
 INCLUDE_ASM("fe/festaterewards", __25cFEStateRewardGalleryBaseP9cUIEnginecbi);
+#ifdef SKIP_ASM
+// The store (peak) the lodge rider is in when the gallery is opened from a shop (the PSP name is getStoreNum;
+// here it only works as a file-local inline that takes the hub).
+static inline int getStoreNum(eBELocationID hub)
+{
+    switch (hub) {
+    case 0x11:
+        return 1;
+    case 0x12:
+        return 1;
+    case 0x13:
+        return 2;
+    case 0x14:
+        return 2;
+    case 0x15:
+        return 3;
+    default:
+        return 1;
+    }
+}
+
+cFEStateRewardGalleryBase::cFEStateRewardGalleryBase(cUIEngine* engine, char userNum, bool inStore, int rewardType)
+    : cUIState(engine)
+{
+    mHashName = 47;
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+    mRewardType = rewardType;
+    mMaxRewardRows = 4;
+    mMaxRewardColumns = 8;
+    mIconsFileIndex = -2;
+    mLoadingState = 0;
+    mFirstVisibleRow = 0;
+    mpMenu = 0;
+    mpHilighter = 0;
+    mHorizHilighterOffset = 0.0f;
+    mVertHilighterOffset = 0.0f;
+    mpSelected = 0;
+    mpHelpText = 0;
+    mpPageNumberText = 0;
+    mpRewardNameText = 0;
+    mpRewardCostText = 0;
+    mpAvailableCashText = 0;
+    mpNumRewards = 0;
+    mpTotalRewards = 0;
+    mpArrowUp = 0;
+    mpArrowDown = 0;
+    mNumTotalRewards = 0;
+    mNumUnlockedRewards = 0;
+    mNumIcons = 0;
+    for (int row = 0; row < 4; row++) {
+        for (int column = 0; column < 8; column++) {
+            mpIcons[row][column] = 0;
+            mpIconBacks[row][column] = 0;
+        }
+    }
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    mCharID = player->getPlayerCharID(mUserNum);
+    if (inStore) {
+        mStoreNum = getStoreNum(player->getLastHub(cBELibrary::getRiderIndex(mUserNum)));
+    } else {
+        mStoreNum = -1;
+    }
+    player->discard();
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    mMoney = econ->getMoney(mUserNum, static_cast<eBECharacters>(mCharID));
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
@@ -160,7 +254,32 @@ void cFEStateRewardGalleryBase::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", onGainFocus__31cFEStateRewardGalleryCheatCharsP8cUIState);
+INCLUDE_ASM("fe/festaterewards", onGainFocus__25cFEStateRewardGalleryBaseP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::onGainFocus(cUIState* state)
+{
+    if (mpIcons[0][0]) {
+        t3Vector iconPos;
+        mpIcons[0][0]->getAbsPosition(iconPos);
+        if (mpHilighter) {
+            t3Vector hilighterPos;
+            mpHilighter->getAbsPosition(hilighterPos);
+            mVertHilighterOffset = hilighterPos.y - iconPos.y;
+            mHorizHilighterOffset = hilighterPos.x - iconPos.x;
+        }
+    }
+    mFirstVisibleRow = 0;
+    if ((mLoadingState >> 3) & 1) {
+        if ((mLoadingState >> 1) & 1) {
+            if (!mpSelected) {
+                mpSelected = mpIcons[0][0];
+            }
+            updateList();
+            updateHelpText(0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onUpdate__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
@@ -172,7 +291,7 @@ void cFEStateRewardGalleryBase::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", onInputBegin__31cFEStateRewardGalleryCheatCharsP8cUIInput);
+INCLUDE_ASM("fe/festaterewards", onInputBegin__25cFEStateRewardGalleryBaseP8cUIInput);
 
 INCLUDE_RODATA("fe/festaterewards", D_00466D88);
 
@@ -224,10 +343,10 @@ INCLUDE_RODATA("fe/festaterewards", D_00466F30);
 
 INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_onWidgetCreate);
 
-INCLUDE_ASM("fe/festaterewards", onPopupEvent__31cFEStateRewardGalleryCheatCharsP8cUIStateUi);
+INCLUDE_ASM("fe/festaterewards", onPopupEvent__25cFEStateRewardGalleryBaseP8cUIStateUi);
 #ifdef SKIP_ASM
 // Popup events 0x15 and 0x16; hash name 7 is the buy popup.
-void cFEStateRewardGalleryCheatChars::onPopupEvent(cUIState* popup, unsigned int event)
+void cFEStateRewardGalleryBase::onPopupEvent(cUIState* popup, unsigned int event)
 {
     switch (event) {
     case 0x15:
@@ -288,7 +407,7 @@ void cFEStateRewardGalleryBase::updateIconsLoad()
             if ((mLoadingState >> 1) & 1) {
                 mpSelected = mpIcons[0][0];
                 updateList();
-                unknownSlot33(0);
+                updateHelpText(0);
             }
         }
     }
@@ -362,7 +481,7 @@ void cFEStateRewardGalleryBase::updateRewardsLoad()
             if ((mLoadingState >> 3) & 1) {
                 mpSelected = mpIcons[0][0];
                 updateList();
-                unknownSlot33(0);
+                updateHelpText(0);
             }
         }
     }
@@ -377,20 +496,20 @@ void cFEStateRewardGalleryBase::buyReward(int index)
     reward->buyReward(mUserNum, mCharID, mRewardType, index, true);
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     mMoney = econ->getMoney(mUserNum, static_cast<eBECharacters>(mCharID));
-    unknownSlot42();
-    unknownSlot33(index);
+    updateRewardInfo();
+    updateHelpText(index);
     updateAvailableCash();
-    unknownSlot45();
+    updateHighlither();
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", showReward__25cFEStateRewardGalleryBase);
+INCLUDE_ASM("fe/festaterewards", showReward__25cFEStateRewardGalleryBasei);
 #ifdef SKIP_ASM
 // Opens the selected reward in a popup: a picture preview, or a player for a video.
-void cFEStateRewardGalleryBase::showReward()
+void cFEStateRewardGalleryBase::showReward(int index)
 {
     cUIState* popup = 0;
-    const void* reward = unknownSlot34();
+    const void* reward = getReward(index);
     switch (mRewardType) {
     case 3:
     case 4:
@@ -416,7 +535,18 @@ void cFEStateRewardGalleryBase::showReward()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", updateSkip__31cFEStateRewardGalleryCheatChars);
+INCLUDE_ASM("fe/festaterewards", showBuyPopup__25cFEStateRewardGalleryBasei);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::showBuyPopup(int index)
+{
+    const void* reward = getReward(index);
+    cUIStateBuyPopup* popup = new ("cUIStateBuyPopup", 0, 0) cUIStateBuyPopup(getEngine(), this, mUserNum);
+    const char* name = getRewardName(reward);
+    int cost = getRewardCost(reward);
+    popup->mInfo.initBuyReward(mRewardType, name, cost, mMoney);
+    getEngine()->getStateStack()->pushPopup(popup);
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", isRewardOwned__25cFEStateRewardGalleryBasei);
 #ifdef SKIP_ASM
@@ -427,9 +557,107 @@ bool cFEStateRewardGalleryBase::isRewardOwned(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_updateHelpText);
+INCLUDE_ASM("fe/festaterewards", updateHelpText__25cFEStateRewardGalleryBasei);
+#ifdef SKIP_ASM
+// The help line under the gallery: what selecting the reward does, or why it can't be bought here.
+void cFEStateRewardGalleryBase::updateHelpText(int index)
+{
+    if (!mpHelpText) {
+        return;
+    }
+    mpHelpText->setVisible(false);
+    const void* reward = getReward(index);
+    if (!reward) {
+        return;
+    }
+    int storeNum = getRewardStoreNum(reward);
+    mpHelpText->setVisible(true);
+    if (mRewardType == 8) {
+        if (isRewardOwned(index)) {
+            mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPSelectCheatChar"));
+        } else if (storeNum < 0) {
+            mpHelpText->setUnicodeStringByID(
+                GetHashValue32(static_cast<const tCheatCharInfo*>(reward)->mpHelpStringID));
+        } else if (mStoreNum >= 0) {
+            if (storeNum != mStoreNum) {
+                if (storeNum == 1) {
+                    mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyInPeak1"));
+                } else if (storeNum == 2) {
+                    mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyInPeak2"));
+                } else {
+                    mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyInPeak3"));
+                }
+            } else if (getRewardCost(reward) > mMoney) {
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPSaveCashItem"));
+            } else {
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyItem"));
+            }
+        } else {
+            mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyInCTM"));
+        }
+    } else {
+        if (isRewardOwned(index)) {
+            mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPViewItem"));
+        } else if (mStoreNum >= 0) {
+            if (storeNum != mStoreNum) {
+                if (storeNum == 1) {
+                    mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyInPeak1"));
+                } else if (storeNum == 2) {
+                    mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyInPeak2"));
+                } else {
+                    mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyInPeak3"));
+                }
+            } else if (getRewardCost(reward) > mMoney) {
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPSaveCashItem"));
+            } else {
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyItem"));
+            }
+        } else {
+            mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyInCTM"));
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_updateRow);
+INCLUDE_ASM("fe/festaterewards", updateRow__25cFEStateRewardGalleryBasei);
+#ifdef SKIP_ASM
+// Draws one visible row: each owned reward's picture, otherwise a dollar sign where it can be bought here
+// and a question mark where it can't.
+void cFEStateRewardGalleryBase::updateRow(int row)
+{
+    int index = (mFirstVisibleRow + row) * mMaxRewardColumns;
+    for (int i = 0; i < mMaxRewardColumns; i++, index++) {
+        if (index < mNumTotalRewards) {
+            mpIcons[row][i]->setVisible(true);
+            mpIconBacks[row][i]->setVisible(true);
+            if (isRewardOwned(index)) {
+                int textureID = getIconID(index);
+                if (textureID >= 0) {
+                    mpIcons[row][i]->setTexture(textureID);
+                } else {
+                    const cTextureElement* element = getTextureElement(index);
+                    if (element) {
+                        mpIcons[row][i]->setElement(element);
+                    }
+                }
+            } else {
+                const void* reward = getReward(index);
+                const cTextureElement* element;
+                if (mStoreNum >= 0 && getRewardStoreNum(reward) == mStoreNum) {
+                    element = getEngine()->getElement(GetHashValue32("dollar sign"));
+                } else {
+                    element = getEngine()->getElement(GetHashValue32("questmark"));
+                }
+                mpIcons[row][i]->setElement(element);
+            }
+            mpIcons[row][i]->setColour(D_004C6818);
+        } else {
+            mpIcons[row][i]->setVisible(false);
+            mpIconBacks[row][i]->setVisible(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", updateList__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
@@ -437,13 +665,13 @@ INCLUDE_ASM("fe/festaterewards", updateList__25cFEStateRewardGalleryBase);
 void cFEStateRewardGalleryBase::updateList()
 {
     for (int i = 0; i < mMaxRewardRows; i++) {
-        unknownSlot39(i);
+        updateRow(i);
     }
     updateArrows();
-    unknownSlot45();
+    updateHighlither();
     updateCounter();
     updatePageNumber();
-    unknownSlot42();
+    updateRewardInfo();
 }
 #endif
 
@@ -479,7 +707,34 @@ void cFEStateRewardGalleryBase::updatePageNumber()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D0D30);
+INCLUDE_ASM("fe/festaterewards", updateRewardInfo__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::updateRewardInfo()
+{
+    if (!mpSelected) {
+        if (mpRewardNameText) {
+            mpRewardNameText->setAsciiString("");
+        }
+        if (mpRewardCostText) {
+            mpRewardCostText->setAsciiString("");
+        }
+    } else {
+        int index = mFirstVisibleRow * mMaxRewardColumns + mpSelected->getMiscData();
+        const void* reward = getReward(index);
+        if (mpRewardNameText) {
+            mpRewardNameText->setAsciiString(getRewardName(reward));
+        }
+        if (mpRewardCostText) {
+            int cost = getRewardCost(reward);
+            if (cost > 0 && !isRewardOwned(index)) {
+                mpRewardCostText->setAsciiString(getDollarString(cost));
+            } else {
+                mpRewardCostText->setAsciiString("");
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", updateAvailableCash__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
@@ -507,7 +762,39 @@ void cFEStateRewardGalleryBase::updateCounter()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D0F30);
+INCLUDE_ASM("fe/festaterewards", updateHighlither__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+// Moves the highlighter onto the selected icon, shows the reward's picture there if it is owned and tints it.
+void cFEStateRewardGalleryBase::updateHighlither()
+{
+    if (mpHilighter) {
+        if (mpSelected) {
+            t3Vector iconPos;
+            t3Vector position;
+            mpSelected->getAbsPosition(iconPos);
+            mpHilighter->getAbsPosition(position);
+            position.y = iconPos.y + mVertHilighterOffset;
+            position.x = iconPos.x + mHorizHilighterOffset;
+            mpHilighter->setPosition(position);
+            mpHilighter->setVisible(true);
+        } else {
+            mpHilighter->setVisible(false);
+        }
+    }
+    if (mpSelected) {
+        int index = mFirstVisibleRow * mMaxRewardColumns + mpSelected->getMiscData();
+        if (isRewardOwned(index)) {
+            int textureID = getIconID(index);
+            if (textureID < 0) {
+                mpSelected->setElement(getTextureElement(index));
+            } else {
+                mpSelected->setTexture(textureID);
+            }
+        }
+        mpSelected->setColour(D_004C6808);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", updateArrows__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
@@ -1201,7 +1488,56 @@ void cFEStateVideoPlayer::func_001D2638()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", cFEStateMountainRoom_cFEStateMountainRoom);
+INCLUDE_ASM("fe/festaterewards", __20cFEStateMountainRoomP9cUIEnginec);
+#ifdef SKIP_ASM
+cFEStateMountainRoom::cFEStateMountainRoom(cUIEngine* engine, char userNum) : cFEState(engine)
+{
+    mHashName = 43;
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+    mpPassGroup = 0;
+    mpPassIcon = 0;
+    mpHelpText = 0;
+    for (int i0 = 4; i0 >= 0; i0--) {
+        mpRaceMarkers[i0] = 0;
+    }
+    for (int i1 = 2; i1 >= 0; i1--) {
+        mpSlopeStyleMarkers[i1] = 0;
+    }
+    for (int i2 = 2; i2 >= 0; i2--) {
+        mpRaceBackCountryMarkers[i2] = 0;
+    }
+    for (int i3 = 2; i3 >= 0; i3--) {
+        mpFreestyleBackCountryMarkers[i3] = 0;
+    }
+    for (int i4 = 2; i4 >= 0; i4--) {
+        mpSuperPipeMarkers[i4] = 0;
+    }
+    for (int i5 = 2; i5 >= 0; i5--) {
+        mpBigAirMarkers[i5] = 0;
+    }
+    mpDoneElem = 0;
+    mpNotDoneElem = 0;
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    mCharID = player->getPlayerCharID(mUserNum);
+    int peak = 0;
+    do {
+        if (!player->isPeakLocked(mUserNum, static_cast<eBECharacters>(mCharID), static_cast<eBEPeakID>(peak))) {
+            mPeakNum = peak;
+            break;
+        }
+    } while (++peak < 3);
+    cBEStatInterface* stat = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+    mLevel = stat->getStatLevel(cBELibrary::getRiderIndex(mUserNum));
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    mpPeakPassInfo = reward->getPeakPass(mPeakNum, mCharID);
+    mTextureFileIndex = -1;
+    mFrontTextureID = -1;
+    mpNotDoneElem = engine->getElement(GetHashValue32("dot_loc arrow"));
+    mpDoneElem = engine->getElement(GetHashValue32("dot_visit arrow"));
+    loadPeakPass();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", _$_20cFEStateMountainRoom);
 #ifdef SKIP_ASM
@@ -1403,7 +1739,30 @@ void cFEStateMountainRoom::showPassFront()
 
 INCLUDE_ASM("fe/festaterewards", func_001D3340__20cFEStateMountainRoom);
 
-INCLUDE_ASM("fe/festaterewards", func_001D3780);
+INCLUDE_ASM("fe/festaterewards", __16cFEStatePeakRoomP9cUIEngineci);
+#ifdef SKIP_ASM
+cFEStatePeakRoom::cFEStatePeakRoom(cUIEngine* engine, char userNum, int peakNum) : cUIState(engine)
+{
+    mHashName = 44;
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+    mCharID = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                  ->getPlayerCharID(mUserNum);
+    mPeakNum = peakNum;
+    for (int i = 3; i >= 0; i--) {
+        mpTrophyIcons[i] = 0;
+    }
+    for (int j = 0; j < 5; j++) {
+        mpMedals[j] = 0;
+        mpMedalsBackground[j] = 0;
+        mpMedalsText[j] = 0;
+        mpMedalsTextBackground[j] = 0;
+        mpMedalsCheckMark[j] = 0;
+        mpMedalsCrossMark[j] = 0;
+    }
+    mpHelpText = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__16cFEStatePeakRoom);
 #ifdef SKIP_ASM
@@ -1426,7 +1785,43 @@ void cFEStatePeakRoom::onGainFocus(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D3C80);
+INCLUDE_ASM("fe/festaterewards", onWidgetEvent__16cFEStatePeakRoomP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStatePeakRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (!widget) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        if (reward->isTrophyOwned(mUserNum, mCharID, mPeakNum, widget->getMiscData())) {
+            cUIState* state =
+                getEngine()->getCustomInterface()->getNextState(this, (mPeakNum << 16) | widget->getMiscData());
+            getEngine()->getStateStack()->push(state);
+        }
+        break;
+    }
+    case 6: {
+        int id = (mPeakNum << 16) | widget->getMiscData();
+        for (int i = 0; i < 4; i++) {
+            if (mpTrophyIcons[i]) {
+                mpTrophyIcons[i]->setVisible(false);
+            }
+        }
+        cUIState* state = getEngine()->getCustomInterface()->getPrevState(this, id);
+        if (state) {
+            getEngine()->getStateStack()->push(state);
+        }
+        break;
+    }
+    case 1:
+        updateHelpText(widget->getMiscData());
+        updateMedalsList(widget->getMiscData());
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onWidgetMenu__16cFEStatePeakRoomP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -1450,9 +1845,9 @@ int cFEStatePeakRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D3EC8__16cFEStatePeakRoomi);
+INCLUDE_ASM("fe/festaterewards", updateHelpText__16cFEStatePeakRoomi);
 #ifdef SKIP_ASM
-void cFEStatePeakRoom::func_001D3EC8(int trophy)
+void cFEStatePeakRoom::updateHelpText(int trophy)
 {
     if (mpHelpText != 0) {
         cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
@@ -1466,9 +1861,62 @@ void cFEStatePeakRoom::func_001D3EC8(int trophy)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D3F80);
+INCLUDE_ASM("fe/festaterewards", updateMedalsList__16cFEStatePeakRoomi);
+#ifdef SKIP_ASM
+// Shows one row for each of the trophy event's medals: a cross, or the medal won and a check mark.
+void cFEStatePeakRoom::updateMedalsList(int trophy)
+{
+    int numMedals = func_001CE6F0(mPeakNum, trophy);
+    for (int i = 0; i < 5; i++) {
+        mpMedals[i]->setVisible(false);
+        mpMedalsBackground[i]->setVisible(false);
+        mpMedalsText[i]->setVisible(false);
+        mpMedalsTextBackground[i]->setVisible(false);
+        mpMedalsCheckMark[i]->setVisible(false);
+        mpMedalsCrossMark[i]->setVisible(false);
+    }
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    for (int j = 0; j < numMedals; j++) {
+        int medal = func_001CED90(mUserNum, mCharID, mPeakNum, trophy, j);
+        setChallengeName(mpMedalsText[j], mPeakNum, trophy, j);
+        mpMedalsText[j]->setVisible(true);
+        mpMedalsTextBackground[j]->setVisible(true);
+        mpMedalsBackground[j]->setVisible(true);
+        if (medal != -1) {
+            const tMedalInfo* info = reward->getMedal(trophy, medal);
+            mpMedals[j]->setElement(getEngine()->getElement(GetHashValue32(info->mpIconName)));
+            mpMedals[j]->setVisible(true);
+            mpMedalsCheckMark[j]->setVisible(true);
+        } else {
+            mpMedalsCrossMark[j]->setVisible(true);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D4268);
+INCLUDE_ASM("fe/festaterewards", __18cFEStateTrophyRoomP9cUIEnginecii);
+#ifdef SKIP_ASM
+cFEStateTrophyRoom::cFEStateTrophyRoom(cUIEngine* engine, char userNum, int peakNum, int trophyType)
+    : cUIState(engine)
+{
+    mHashName = 45;
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+    mpBigIcon = 0;
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    mCharID = player->getPlayerCharID(mUserNum);
+    player->discard();
+    mPeakNum = peakNum;
+    mTrophyType = trophyType;
+    mNumLoadingFiles = 0;
+    for (int i = 0; i < 5; i++) {
+        mTextureIDs[i] = -1;
+        mTextureFileIndex[i] = -1;
+    }
+    mCurSelection = -1;
+    loadTextures();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__18cFEStateTrophyRoom);
 #ifdef SKIP_ASM

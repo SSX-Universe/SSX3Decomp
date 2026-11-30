@@ -275,7 +275,7 @@ void cUIThing::setChannelDataKCP(unsigned int numChannels, short* data)
 }
 #endif
 
-INCLUDE_ASM("ui/uithing", func_003A0290);
+INCLUDE_ASM("ui/uithing", getAbsPosition__C8cUIThingR8t3Vector);
 
 INCLUDE_ASM("ui/uithing", getSound__C8cUIThingc);
 #ifdef SKIP_ASM
