@@ -46,7 +46,7 @@ void cResetControl::update(const tResetCmd& cmd)
         if (cBE::getBE()->getInterface(kInt_Newrace) && cBENewRaceInterface::newRace.cGameEvent == 2) {
             speed = 1000.0f;
         }
-        putAt(Unknown490, heading, speed, static_cast<tAIAnimID>(0x11F)); // no PSP name for the anim
+        putAt(PathPos, heading, speed, static_cast<tAIAnimID>(0x11F)); // no PSP name for the anim
         cleanupAfterPutAt(true);
         if (IsAutoReset) {
             flagEventBoostPowerUp(RiderMetrix->evReset(false), 1);

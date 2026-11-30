@@ -871,3 +871,12 @@ scheduling and registers only:
 - `func_0028E088__9cSSXAudioP16cMonitorInstance` (92.67%): the constant 1 lands in v1 where retail uses a0, and one load is placed differently.
 - `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
+
+## ai/motion/groundmotion: checkWallCollisions__13cGroundMotion (99.09%)
+
+Same behaviour and frame. The only difference is one instruction slot: after `Velocity - info.Ivel` retail
+loads the result for its copy into `relVel` after the `-1.0f` constant (`lui`/`mtc1`) of the unary minus; ours
+loads it first, so the copy and the qmtc2 use other registers (v1/a0 for v0/v1). Tried: copy-init, direct
+init, a const local, a separate assignment (worse), `info.Inorm * -1.0f` and the PSP's unary minus (same).
+include/vector.h was on hold (bulletin 103/106), so a clobber on the binary operator- wasn't tried.
+

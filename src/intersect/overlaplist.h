@@ -28,7 +28,7 @@ public:
     }
     void geteverything(const tBoundBox& box);
     // Intersects the terrain (patches and instances) in the test's box (PSP name and signature).
-    void terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info, tIntHint* hint);
+    float terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info, tIntHint* hint);
     // Collects the typed space nodes in the box into typed[] (up to 512; unnamed in the PSP and July builds).
     void func_00331450(const tBoundBox& box);
     // Collects the instances and patches in the box into instances[] and patches[] (unnamed in both builds).

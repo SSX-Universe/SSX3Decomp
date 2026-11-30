@@ -18,6 +18,7 @@ class cRiderHandler;
 
 class cAirPredictor;
 class cRiderAnim;
+class cRiderSphereTree;
 class cOverlapList;
 class cAIPath;
 struct tLightRecord;
@@ -200,7 +201,7 @@ public:
     /* 0x2D8 */ bool mWasFlipped; // PSP 0xEFA
     /* 0x2DC */ float SpinAngVel; // PSP 0xEFC
     /* 0x2E0 */ float FlipAngVel; // PSP 0xF00
-    /* 0x2E4 */ char Unknown2E4[0x4];
+    /* 0x2E4 */ float TerminalVelocity; // PSP 0xF04
     /* 0x2E8 */ float SpeedBoostSec; // PSP 0xF08
     /* 0x2EC */ float TrickBoostSec; // PSP 0xF0C
     /* 0x2F0 */ float UberStateSec;
@@ -243,7 +244,11 @@ public:
     /* 0x430 */ tResourceID PatchRID; // the ground patch under the rider (PSP 0x1040)
     /* 0x434 */ int SectionID; // eBESectionID of that patch (PSP 0x1044)
     /* 0x438 */ eSurfaceType SurfaceType; // PSP 0x1048
-    /* 0x43C */ char Unknown43C[0x24];
+    /* 0x43C */ char Unknown43C[0x4];
+    /* 0x440 */ t4Vector DownHill; // PSP 0x1050
+    /* 0x450 */ int TestSurfaceType; // PSP 0x1060
+    /* 0x454 */ float SnowOffset; // PSP 0x1064
+    /* 0x458 */ char Unknown458[0x8];
     /* 0x460 */ t4Vector SurfacePos; // PSP 0x1070
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
     /* 0x474 */ int StartTick; // PSP 0x1084
@@ -251,7 +256,7 @@ public:
     /* 0x47C */ int PenaltyTick; // PSP 0x108C
     /* 0x480 */ bool DidNotFinish;
     /* 0x484 */ char Unknown484[0xC];
-    /* 0x490 */ t4Vector Unknown490; // where cResetControl puts the rider back
+    /* 0x490 */ t4Vector PathPos; // PSP 0x10A0; where cResetControl puts the rider back
     /* 0x4A0 */ char Unknown4A0[0x20];
     /* 0x4C0 */ float Unknown4C0; // distance along the AI path
     /* 0x4C4 */ float Unknown4C4; // the computer looks for path events up to 50 past this
@@ -471,10 +476,19 @@ public:
     void updateActiveLights();
     float getDistanceLeft() const;
     bool isPastFinishLine() const { return PostFinishSec >= 0.0f; }
+    // PSP inlines: the section of the patch under the rider (sections 0-16 are the race courses).
+    int getSectionID() { return SectionID; }
+    bool isOnRaceCourse() { return getSectionID() < 17; }
+    bool isOnHalfPipeCourse()
+    {
+        int section = getSectionID();
+        return section >= 11 && section < 14;
+    }
 
-    /* 0x750 */ char Unknown750[0x8];
+    /* 0x750 */ float AudioBraking; // PSP 0x1360
+    /* 0x754 */ float AudioEdging;  // PSP 0x1364
     /* 0x758 */ float AudioPressure; // PSP 0x1368
-    /* 0x75C */ char Unknown75C[0x4];
+    /* 0x75C */ float AudioSpeed; // PSP 0x136C
     /* 0x760 */ int LastMotionType[2]; // PSP 0x1370
     /* 0x768 */ int LastSnowType[2]; // PSP 0x1378
     /* 0x770 */ char Unknown770[0x4];
@@ -489,7 +503,8 @@ public:
     /* 0x794 */ tLightRecord* ActiveLights[8]; // PSP 0x13A4
     /* 0x7B4 */ char Unknown7B4[0xAC];
     /* 0x860 */ cOverlapList* OverlapList;
-    /* 0x864 */ char Unknown864[0x8];
+    /* 0x864 */ tIntHint* LineHint; // PSP 0x140C
+    /* 0x868 */ tIntHint* WallHint; // PSP 0x1410
     /* 0x86C */ int AIIndex; // PSP 0x1414
     /* 0x870 */ int ViewIndex; // PSP 0x1418
     /* 0x874 */ bool Human; // PSP 0x141C
@@ -511,7 +526,7 @@ public:
     /* 0x9D0 */ t4Vector ResolveOffset; // PSP 0x14F0
     /* 0x9E0 */ tIntersectInfo CollideIntersectInfo; // PSP 0x1500
     /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580
-    /* 0xAA0 */ char UnknownAA0[0x4];
+    /* 0xAA0 */ cRiderSphereTree* SphereTree; // PSP 0x15C0
     /* 0xAA4 */ int UnknownAA4; // cleared at the start of updateSplit1 (PS2 only)
     /* 0xAA8 */ char UnknownAA8[0x10];
     /* 0xAB8 */ cAIPath* AIPath; // PSP name from getAIPath
