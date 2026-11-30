@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,842 | 45.29% |
+| Matching | 6,849 | 45.34% |
 | Partial | 129 | 0.85% |
-| Not started | 8,136 | 53.86% |
+| Not started | 8,129 | 53.81% |
 | **Total** | **15,107** | |
 
-Code matched: 866,632 of 3,330,556 bytes (26.02%).
+Code matched: 866,976 of 3,330,556 bytes (26.03%).
 
 ## Per-file summary
 
@@ -125,6 +125,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ui/uistatestack` | 15 | 2 | 5 | 22 |
 | `animation/gameanimmap` | 16 | 0 | 6 | 22 |
+| `bx/appman` | 16 | 0 | 2 | 18 |
 | `camera/race/racealgorithms` | 14 | 2 | 32 | 48 |
 | `camera/race/racecontroller` | 16 | 0 | 3 | 19 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
@@ -177,7 +178,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/worldpainterman` | 10 | 0 | 8 | 18 |
 | `be/bedbreward` | 9 | 0 | 4 | 13 |
-| `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
 | `intersect/intersect` | 9 | 0 | 2 | 11 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
@@ -25250,18 +25250,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/appman`
 
-9 matching, 0 partial, 9 not started (18 total)
+16 matching, 0 partial, 2 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAppMan::setNextModule(cAppModule *)` | Matching | 100.00% | 8 |
 | `cAppMan::checkHalt` | Matching | 100.00% | 32 |
 | `cAppMan::loadexecpurge` | Matching | 100.00% | 88 |
+| `cExecutionMan::func_00317478(void (*)(void *), void *)` | Matching | 100.00% | 48 |
 | `cExecutionMan::checkHalt(bool)` | Matching | 100.00% | 88 |
+| `cLoadTimer::endload` | Matching | 100.00% | 24 |
+| `cLoadTimer::update` | Matching | 99.96% | 96 |
+| `cLoadTimer::setnextpercent(float)` | Matching | 99.90% | 80 |
+| `cExecutionMan::timerFunction` | Matching | 99.88% | 32 |
 | `cAppMan::timerFunction` | Matching | 97.83% | 184 |
 | `cAppMan::cAppMan(void)` | Matching | 95.36% | 88 |
 | `cAppMan::~cAppMan(void)` | Matching | 92.79% | 56 |
+| `cAppMan::func_00317308(void (*)(void *), void *)` | Matching | 87.50% | 32 |
 | `cExecutionMan::cExecutionMan(void)` | Matching | 87.50% | 32 |
+| `cLoadTimer::startload(float)` | Matching | 87.50% | 32 |
 | `cExecutionMan::getTheExecutionMan` | Matching | 74.75% | 16 |
 
 ### `bx/bigfile`
