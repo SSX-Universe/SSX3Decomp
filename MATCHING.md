@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,849 | 45.34% |
-| Partial | 129 | 0.85% |
-| Not started | 8,129 | 53.81% |
+| Matching | 6,902 | 45.69% |
+| Partial | 132 | 0.87% |
+| Not started | 8,073 | 53.44% |
 | **Total** | **15,107** | |
 
-Code matched: 866,976 of 3,330,556 bytes (26.03%).
+Code matched: 877,488 of 3,330,556 bytes (26.35%).
 
 ## Per-file summary
 
@@ -34,6 +34,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 105 | 3 | 1 | 109 |
 | `fe/festatenetconfig` | 103 | 1 | 40 | 144 |
 | `fe/festaterewards` | 98 | 0 | 22 | 120 |
+| `sound/ssxSpeech` | 90 | 4 | 8 | 102 |
 | `camera/script/scriptcontroller` | 89 | 4 | 9 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
@@ -41,7 +42,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 76 | 5 | 33 | 114 |
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
-| `sound/ssxSpeech` | 70 | 2 | 30 | 102 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `ai/computer` | 64 | 0 | 11 | 75 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
@@ -77,6 +77,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscreen` | 35 | 0 | 3 | 38 |
 | `ai/rideranim` | 33 | 1 | 3 | 37 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
+| `main/game` | 32 | 1 | 4 | 37 |
 | `render/particle` | 32 | 1 | 13 | 46 |
 | `sound/icepick/worldtriggermanager` | 33 | 0 | 7 | 40 |
 | `visualfx/avalanche` | 33 | 0 | 7 | 40 |
@@ -94,7 +95,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxps2tex` | 27 | 1 | 20 | 48 |
 | `replay/frame` | 28 | 0 | 6 | 34 |
 | `bx/dlmall` | 26 | 0 | 5 | 31 |
-| `main/game` | 26 | 0 | 11 | 37 |
 | `fe/ovstates` | 24 | 1 | 12 | 37 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/flagnode` | 24 | 0 | 3 | 27 |
@@ -911,7 +911,34 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00229E58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00229F80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233B88` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00233B90` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00233BB0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00233BD0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00233BF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00233C10` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002340B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00234120` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00234188` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00234DE0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00234E00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00234EB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00234ED8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00234EF8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00235990` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00235A18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002361C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002361E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236208` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236728` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002367C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236868` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236AF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236AF8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236B18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236B70` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236B90` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236D60` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236D80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00237948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E8` | 1 | 0 | 0 | 1 |
@@ -12660,23 +12687,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00233B90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFEndState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00233BB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFEndState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00233BD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFEndWaitState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00233BF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFEndWaitState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00233C10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFFinishlineState::cGFFinishlineState(void)` | Matching | 99.94% | 64 |
 
 ### `_Unknown/func_00233C50`
 
@@ -12692,15 +12739,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002340B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFFinishlineState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 104 |
 
 ### `_Unknown/func_00234120`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFFinishlineState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 104 |
 
 ### `_Unknown/func_00234188`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFEventStartState::cGFEventStartState(void)` | Matching | 99.94% | 72 |
 
 ### `_Unknown/func_002341D0`
 
@@ -12728,11 +12787,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00234DE0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFGateState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00234E00`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFGateState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00234E20`
 
@@ -12740,23 +12807,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00234EB8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFRidingState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00234ED8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFRidingState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00234EF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFTrackStartState::cGFTrackStartState(void)` | Matching | 99.94% | 72 |
 
 ### `_Unknown/func_00235990`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFTrackStartState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.06% | 136 |
 
 ### `_Unknown/func_00235A18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFTrackStartState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 97.06% | 136 |
 
 ### `_Unknown/func_00235AA0`
 
@@ -12788,15 +12875,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002361C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFSessionTeleportState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_002361E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFSessionTeleportState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00236208`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFUserSelectState::cGFUserSelectState(void)` | Matching | 94.39% | 72 |
 
 ### `_Unknown/func_00236250`
 
@@ -12808,15 +12907,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236728`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFUserSelectState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 160 |
 
 ### `_Unknown/func_002367C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFUserSelectState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 160 |
 
 ### `_Unknown/func_00236868`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFSectionLoadState::cGFSectionLoadState(void)` | Matching | 92.79% | 56 |
 
 ### `_Unknown/func_002368A0`
 
@@ -12836,11 +12947,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236AF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFSectionLoadState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00236B18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFSectionLoadState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00236B38`
 
@@ -12848,11 +12967,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236B70`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFTransportWaitState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00236B90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFTransportWaitState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00236BB0`
 
@@ -12872,11 +12999,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236D60`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFPreEventState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00236D80`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFPreEventState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00236DA0`
 
@@ -27632,7 +27767,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/game`
 
-26 matching, 0 partial, 11 not started (37 total)
+32 matching, 1 partial, 4 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27642,18 +27777,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00230E90()` | Matching | 100.00% | 8 |
 | `cGame::setState(int, int, bool)` | Matching | 100.00% | 40 |
 | `cGame::setPreloadState(int)` | Matching | 100.00% | 8 |
+| `cGame::func_00231280` | Matching | 100.00% | 88 |
 | `cGame::isPreloadedStateReady` | Matching | 100.00% | 72 |
 | `cGame::doNextState` | Matching | 100.00% | 40 |
 | `cGame::restart` | Matching | 99.97% | 144 |
 | `cGame::renderBuckets` | Matching | 99.95% | 88 |
 | `cGame::canUserActivatePauseMenu` | Matching | 99.95% | 152 |
 | `cGameViewMan::updateViewState` | Matching | 99.94% | 480 |
+| `cGame::cGame(void)` | Matching | 99.92% | 608 |
 | `cGame::loseFocus` | Matching | 99.86% | 168 |
 | `cGame::partialRestart` | Matching | 99.82% | 296 |
 | `cGame::gainFocus` | Matching | 99.72% | 160 |
+| `cGame::func_00230558` | Matching | 99.54% | 112 |
 | `cGame::exit(bool)` | Matching | 99.52% | 208 |
+| `cGame::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.45% | 880 |
+| `cGame::updateState` | Matching | 99.37% | 784 |
+| `cGame::writeToReplayFrame(cReplayFramePtr *)` | Matching | 98.98% | 392 |
 | `cGameViewMan::cGameViewMan(unsigned int)` | Matching | 98.87% | 408 |
 | `cGame::sectionUnloading(unsigned int)` | Matching | 98.00% | 208 |
+| `cGame::activatePauseMenu(bool)` | Partial | 97.72% | 632 |
 | `cGameViewMan::~cGameViewMan(void)` | Matching | 97.37% | 152 |
 | `cGame::resetWorld` | Matching | 97.17% | 144 |
 | `cGameViewMan::updateAll` | Matching | 96.67% | 120 |
@@ -27804,8 +27946,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameState::preloadInit` | Matching | 100.00% | 8 |
 | `cGameState::preloadUpdate` | Matching | 100.00% | 8 |
 | `cGameState::preloadCancel` | Matching | 100.00% | 8 |
-| `func_00243CC8()` | Matching | 100.00% | 8 |
-| `func_00243CD0()` | Matching | 100.00% | 8 |
+| `cGameState::gainFocus(int)` | Matching | 100.00% | 8 |
+| `cGameState::update` | Matching | 100.00% | 8 |
 | `cGameState::loseFocus` | Matching | 100.00% | 8 |
 | `cGameState::isPreloadComplete` | Matching | 100.00% | 8 |
 | `cGameState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
@@ -27817,11 +27959,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGFGateState::~cGFGateState(void)` | Matching | 100.00% | 48 |
 | `cGFRidingState::~cGFRidingState(void)` | Matching | 100.00% | 48 |
 | `cGFTrackStartState::~cGFTrackStartState(void)` | Matching | 100.00% | 48 |
-| `cGFEndState::cGFEndState(void)` | Matching | 92.07% | 56 |
-| `cGFTransportWaitState::cGFTransportWaitState(void)` | Matching | 92.07% | 56 |
-| `cGFGateState::cGFGateState(void)` | Matching | 92.07% | 56 |
-| `cGFRidingState::cGFRidingState(void)` | Matching | 92.07% | 56 |
 | `cGameState::~cGameState(void)` | Matching | 0.00% | 48 |
+| `cGFEndState::cGFEndState(void)` | Matching | 0.00% | 56 |
+| `cGFTransportWaitState::cGFTransportWaitState(void)` | Matching | 0.00% | 56 |
+| `cGFGateState::cGFGateState(void)` | Matching | 0.00% | 56 |
+| `cGFRidingState::cGFRidingState(void)` | Matching | 0.00% | 56 |
 
 ### `main/inputsync`
 
@@ -30575,7 +30717,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSpeech`
 
-70 matching, 2 partial, 30 not started (102 total)
+90 matching, 4 partial, 8 not started (102 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30583,10 +30725,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_0029F2B0(int, int)` | Matching | 100.00% | 128 |
 | `cSSXAudio::func_0029F5E0` | Matching | 100.00% | 64 |
 | `cSSXAudio::func_002A10C0(int)` | Matching | 100.00% | 120 |
+| `cSSXAudio::func_002A1820(cRider *, cRider *)` | Matching | 100.00% | 440 |
 | `cSSXAudio::func_002A1B58(int, cRider *)` | Matching | 100.00% | 48 |
 | `cSSXAudio::func_002A1B88(int, int, int)` | Matching | 100.00% | 72 |
 | `cSSXAudio::func_002A1BD0` | Matching | 100.00% | 8 |
+| `cSSXAudio::func_002A1BD8(int, int)` | Matching | 100.00% | 368 |
 | `cSSXAudio::func_002A1D48(cRider *)` | Matching | 100.00% | 88 |
+| `cSSXAudio::func_002A1DA0(int, int)` | Matching | 100.00% | 128 |
 | `cSSXAudio::func_002A4040` | Matching | 100.00% | 56 |
 | `cSSXAudio::func_002A4078` | Matching | 100.00% | 104 |
 | `cSSXAudio::func_002A40E0(int)` | Matching | 100.00% | 8 |
@@ -30594,6 +30739,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A4248` | Matching | 100.00% | 72 |
 | `cSSXAudio::func_002A4290` | Matching | 100.00% | 56 |
 | `cSSXAudio::func_002A4590(int)` | Matching | 100.00% | 48 |
+| `cSSXAudio::func_002A3860` | Matching | 99.99% | 384 |
 | `cSSXAudio::func_002A3B18(cRider *, int)` | Matching | 99.98% | 232 |
 | `cSSXAudio::func_002A3C00(cRider *, int)` | Matching | 99.98% | 232 |
 | `cSSXAudio::func_002A23D0(int)` | Matching | 99.98% | 224 |
@@ -30611,15 +30757,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A2CF0(int)` | Matching | 99.98% | 176 |
 | `cSSXAudio::func_002A2DA0(int)` | Matching | 99.98% | 176 |
 | `cSSXAudio::func_002A45C0` | Matching | 99.97% | 160 |
-| `cSSXAudio::func_002A1DA0(int, int)` | Matching | 99.69% | 128 |
+| `cSSXAudio::func_002A34D0(cRider *, bool, int)` | Matching | 99.85% | 568 |
+| `cSSXAudio::func_002A49E8` | Matching | 99.25% | 80 |
+| `cSSXAudio::func_002A0E70(cRider *, int)` | Matching | 99.07% | 440 |
+| `cSSXAudio::func_002A43B8` | Matching | 99.02% | 408 |
+| `cSSXAudio::func_002A1400(cRider *)` | Matching | 98.84% | 352 |
+| `cSSXAudio::func_002A19D8(int)` | Matching | 98.80% | 384 |
+| `cSSXAudio::func_002A1560(cRider *)` | Matching | 98.79% | 336 |
+| `cSSXAudio::func_002A1138(cRider *, cRider *)` | Matching | 98.76% | 328 |
+| `cSSXAudio::func_002A3708(cRider *)` | Matching | 98.71% | 344 |
 | `cSSXAudio::func_002A26F0(int, int)` | Partial | 98.69% | 232 |
+| `cSSXAudio::func_002A1280(cRider *, cRider *)` | Matching | 98.45% | 264 |
 | `cSSXAudio::func_002A3CE8(cRider *, int)` | Matching | 98.37% | 248 |
 | `cSSXAudio::func_002A31C0` | Matching | 98.30% | 240 |
+| `cSSXAudio::func_0029F3F8` | Matching | 98.28% | 488 |
 | `cSSXAudio::func_002A3DE0(cRider *, int)` | Matching | 98.13% | 216 |
 | `cSSXAudio::func_002A3EB8(cRider *, int)` | Matching | 98.13% | 216 |
 | `cSSXAudio::func_002A2568(int)` | Matching | 98.06% | 208 |
+| `cSSXAudio::func_002A4A78` | Matching | 97.92% | 240 |
 | `cSSXAudio::func_002A2A10` | Matching | 97.90% | 192 |
 | `cSSXAudio::func_002A2C30` | Matching | 97.90% | 192 |
+| `cSSXAudio::func_002A39E0` | Matching | 97.90% | 192 |
 | `cSSXAudio::func_002A24B0(int)` | Matching | 97.80% | 184 |
 | `cSSXAudio::func_002A4660(int, int, int, bool)` | Matching | 97.80% | 184 |
 | `cSSXAudio::func_002A1778(int)` | Matching | 97.60% | 168 |
@@ -30629,21 +30787,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A1028(int)` | Partial | 97.08% | 152 |
 | `cSSXAudio::func_002A27D8` | Matching | 97.03% | 136 |
 | `cSSXAudio::func_0029F378(cRider *)` | Matching | 96.88% | 128 |
-| `cSSXAudio::func_002A1FA0(cRider *)` | Matching | 96.33% | 120 |
+| `cSSXAudio::func_0029F198` | Partial | 96.79% | 280 |
+| `cSSXAudio::func_002A1388(cMonitorInstance *)` | Matching | 96.67% | 120 |
+| `cSSXAudio::func_002A1FA0(cRider *)` | Matching | 96.67% | 120 |
+| `cSSXAudio::func_002A3AA0(cMonitorInstance *)` | Matching | 96.67% | 120 |
 | `cSSXAudio::func_002A4168` | Matching | 95.83% | 96 |
 | `cSSXAudio::func_002A41D8` | Matching | 95.83% | 96 |
 | `cSSXAudio::func_002A4718` | Matching | 95.45% | 88 |
+| `cSSXAudio::func_002A3170` | Matching | 95.00% | 80 |
 | `cSSXAudio::func_002A42C8` | Matching | 95.00% | 80 |
 | `cSSXAudio::func_002A4318` | Matching | 95.00% | 80 |
 | `cSSXAudio::func_002A4368` | Matching | 95.00% | 80 |
 | `func_0029F330(cRider*)` | Matching | 94.44% | 72 |
+| `cSSXAudio::func_002A1E20(int)` | Matching | 94.44% | 72 |
 | `cSSXAudio::func_002A3F90` | Matching | 94.44% | 72 |
 | `cSSXAudio::func_002A3FE8` | Matching | 94.44% | 72 |
-| `cSSXAudio::func_002A1E20(int)` | Matching | 93.89% | 72 |
+| `cSSXAudio::func_0029F620(cRider *)` | Matching | 93.75% | 64 |
 | `cSSXAudio::func_002A4550` | Matching | 93.75% | 64 |
 | `cSSXAudio::func_0029F0A0` | Matching | 92.86% | 56 |
 | `cSSXAudio::func_0029F128` | Matching | 92.86% | 56 |
 | `cSSXAudio::func_0029F160` | Matching | 92.86% | 56 |
+| `cSSXAudio::func_002A1E68(cRider *)` | Partial | 92.54% | 312 |
 | `cSSXAudio::func_002A4A38` | Matching | 91.67% | 48 |
 | `cSSXAudio::func_002A3FD8(int)` | Matching | 75.00% | 16 |
 | `cSSXAudio::func_002A4030(int)` | Matching | 75.00% | 16 |
