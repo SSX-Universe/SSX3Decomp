@@ -2,28 +2,154 @@
 #include "main/ssxapp.h"
 #include "fe/felocale.h"
 #include "bx/hashname.h"
+#include "fe/ovstatenewrecord.h"
+#include "network/gamecomm.h"
+#include "be/belibrary.h"
+#include "be/beintnewrace.h"
+#include "be/beintplayer.h"
+#include "main/gamemodeman.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "ui/uithing.h"
+#include "ui/uithread.h"
+#include <stdio.h>
 
 INCLUDE_ASM("fe/ovstatenewrecord", func_001FB6B8);
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FBBD8);
+INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__21cUnknownOVState472850P8cUIState);
+#ifdef SKIP_ASM
+void cUnknownOVState472850::onGainFocus(cUIState* previous)
+{
+    cUIState::onGainFocus(previous);
+    cBENewPlayerInterface* player =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* race =
+        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FBCC8);
+    char name[0x20];
+    sprintf(name, "rider%d", player->getHumanRider(false) + 1);
+    triggerTextFade(name, "@TextPulseWhiteOrange");
+    if (race->getGamePath() == 2) { // an eBEGamePath value
+        sprintf(name, "rider%d", player->getHumanRider(true) + 1);
+        triggerTextFade(name, "@TextPulseWhiteOrange");
+    }
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FBCE0);
+    if (cGameComm::instance) {
+        cGameComm::instance->mOverlayTimeout = 1200;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatenewrecord", onLoseFocus__21cUnknownOVState472850P8cUIState);
+#ifdef SKIP_ASM
+void cUnknownOVState472850::onLoseFocus(cUIState* next)
+{
+    if (cGameComm::instance) {
+        cGameComm::instance->mOverlayTimeout = -1;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatenewrecord", onUpdate__21cUnknownOVState472850);
+#ifdef SKIP_ASM
+void cUnknownOVState472850::onUpdate()
+{
+    cOVState::onUpdate();
+    if (cGameComm::instance && cGameComm::instance->isOverlayTimeout()) {
+        cGameComm::instance->mOverlayTimeout = -1;
+        cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", func_001FBD20);
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FC768);
+INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__21cUnknownOVState472778P8cUIState);
+#ifdef SKIP_ASM
+void cUnknownOVState472778::onGainFocus(cUIState* previous)
+{
+    cUIState::onGainFocus(previous);
+    cBENewRaceInterface* race =
+        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+
+    cGameModeMan* gameModeMan = SSXApp->getGameManager();
+    triggerTextFade("p0rider", "@TextPulseWhiteOrange");
+    if (gameModeMan->iHeatNum == 2) {
+        triggerTextFade("p0dashes", "@TextPulseWhiteOrange");
+    } else {
+        triggerTextFade("p0run1", "@TextPulseWhiteOrange");
+    }
+    if (race->getGamePath() == 2) { // an eBEGamePath value
+        triggerTextFade("p1rider", "@TextPulseWhiteOrange");
+        triggerTextFade("p1dashes", "@TextPulseWhiteOrange");
+    }
+
+    cAudioInterface::bxAudio()->func_00294F78(14);
+    cAudioInterface::bxAudio()->func_002A31C0();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", func_001FC878);
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FCEC0);
+INCLUDE_ASM("fe/ovstatenewrecord", onGainTransition__21cUnknownOVState4726A0b);
+#ifdef SKIP_ASM
+bool cUnknownOVState4726A0::onGainTransition(bool gained)
+{
+    if (gained) {
+        cBENewRaceInterface* race =
+            static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        int mode = race->getGameMode();
+        if (mode == kGAMEMODE_BIGAIR || mode == kGAMEMODE_TIMETRIAL) {
+            cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("screendata"));
+            t3Vector pos;
+            thing->getPosition(pos);
+            thing->setPosition(t3Vector(pos.x + 130.0f, pos.y, pos.z));
+        } else if (mode == kGAMEMODE_FREERIDE || mode == kGAMEMODE_TIMECHALLENGE) {
+            cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("vsGroup"));
+            t3Vector pos;
+            thing->getPosition(pos);
+            thing->setPosition(t3Vector(pos.x, pos.y + 40.0f, pos.z));
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FD0D8);
+            thing = mpScreen->getObjectByHashName(GetHashValue32("objectives"));
+            thing->getPosition(pos);
+            thing->setPosition(t3Vector(pos.x, pos.y + 67.0f, pos.z));
+
+            thing = mpScreen->getObjectByHashName(GetHashValue32("topScoreGroup"));
+            thing->getPosition(pos);
+            thing->setPosition(t3Vector(pos.x, pos.y - 48.0f, pos.z));
+        }
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__21cUnknownOVState4726A0P8cUIState);
+#ifdef SKIP_ASM
+void cUnknownOVState4726A0::onGainFocus(cUIState* previous)
+{
+    cUIState::onGainFocus(previous);
+    if (cGameComm::instance) {
+        cGameComm::instance->mOverlayTimeout = 1200;
+    }
+    cAudioInterface::bxAudio()->func_00294F78(14);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", func_001FD118);
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FD150);
+INCLUDE_ASM("fe/ovstatenewrecord", onUpdate__21cUnknownOVState4726A0);
+#ifdef SKIP_ASM
+void cUnknownOVState4726A0::onUpdate()
+{
+    cOVState::onUpdate();
+    if (cGameComm::instance && cGameComm::instance->isOverlayTimeout()) {
+        cGameComm::instance->mOverlayTimeout = -1;
+        cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", func_001FD190__Fi);
 #ifdef SKIP_ASM
@@ -49,7 +175,25 @@ unsigned short* func_001FD190(int event)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FD268);
+INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__21cUnknownOVState4725C8);
+#ifdef SKIP_ASM
+void cUnknownOVState4725C8::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("68rival_pre"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cUIScreen* background =
+        getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cOVState::onCreateScreen();
+    cAudioInterface::bxAudio()->func_00294F78(14);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", func_001FD320);
 

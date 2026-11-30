@@ -478,3 +478,7 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 ## replay/playbackman playback file path (2026-11-30)
 
 - `D_004A3414` is the sprintf format and `D_004A3430` its first string argument in cPlaybackMan::load (with the directory `D_004A3410`, the location and the mission ID).
+
+## fe/ovstatenewrecord (pre-event overlays, 2026-11-30)
+
+- `cUnknownOVState472850`, `cUnknownOVState472778`, `cUnknownOVState4726A0`, `cUnknownOVState4725C8`: overlay classes (all derive from cOVTemplate_Simple) named after their retail vtables; they load the screens 40race_pre, 41freestyle_pre, 50multifs_pre and 68rival_pre. Neither the PSP build nor July 17 names them; the method names come from the cUIState vtable slots.
