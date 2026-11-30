@@ -1,4 +1,5 @@
 #include "common.h"
+#include "world/chunkresolve.h"
 #include "world/world.h"
 #include "world/worldcache.h"
 #include "world/wscriptcache.h"
@@ -159,14 +160,6 @@ const tWScriptMissionData* cWorld::getMissionScripts(unsigned int section) const
 }
 #endif
 
-INCLUDE_ASM("world/world", getSphereTreeInfo__6cWorldPC15tInstanceRecord);
-#ifdef SKIP_ASM
-tSphTreeInfo* cWorld::getSphereTreeInfo(const tInstanceRecord* instance)
-{
-    return instance->m_pCollideRecord->CollideModel->m_pSphTreeInfo;
-}
-#endif
-
 INCLUDE_ASM("world/world", getPolyModelInfo__6cWorldPC15tInstanceRecord);
 #ifdef SKIP_ASM
 tPolyModelList* cWorld::getPolyModelInfo(const tInstanceRecord* instance)
@@ -175,9 +168,29 @@ tPolyModelList* cWorld::getPolyModelInfo(const tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("world/world", func_003A6CE8);
+INCLUDE_ASM("world/world", getSphereTreeInfo__6cWorldPC15tInstanceRecord);
+#ifdef SKIP_ASM
+tSphTreeList* cWorld::getSphereTreeInfo(const tInstanceRecord* instance)
+{
+    return instance->m_pCollideRecord->CollideModel->m_pSphTreeList;
+}
+#endif
 
-INCLUDE_ASM("world/world", func_003A6D00);
+INCLUDE_ASM("world/world", getMeshTree__12tSphTreeListi);
+#ifdef SKIP_ASM
+bxSphereTree* tSphTreeList::getMeshTree(int mesh)
+{
+    return &MeshTree[mesh];
+}
+#endif
+
+INCLUDE_ASM("world/world", getMeshPolyModel__14tPolyModelListi);
+#ifdef SKIP_ASM
+tPolyModelMesh* tPolyModelList::getMeshPolyModel(int mesh)
+{
+    return MeshPolyModel[mesh];
+}
+#endif
 
 INCLUDE_ASM("world/world", getWScriptScript__6cWorldRC11tResourceID);
 #ifdef SKIP_ASM

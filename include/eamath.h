@@ -174,6 +174,29 @@ inline float bracket(float lo, float x, float hi)
     return lo;
 }
 
+// The point at w on the cubic whose coefficient rows are emat: (w^3, w^2, w, 1) times emat (a global helper in the
+// PSP build).
+inline t4Vector splineEval(const t4Matrix& emat, float w)
+{
+    t4Vector v;
+    v.w = 1.0f;
+    v.z = w;
+    v.y = w * v.z;
+    v.x = w * v.y;
+    return emat * v;
+}
+
+// The cubic's tangent at w: (3w^2, 2w, 1, 0) times emat (a global helper in the PSP build).
+inline t4Vector splineSlope(const t4Matrix& emat, float w)
+{
+    t4Vector v;
+    v.w = 0.0f;
+    v.z = 1.0f;
+    v.y = w * 2.0f;
+    v.x = w * (w * 3.0f);
+    return emat * v;
+}
+
 // t4Matrix helpers that need fSinCos (t4mat in the PSP build).
 inline void t4Matrix::makeAnimMat(const t3Vector& pos, const t3Vector& rot)
 {
