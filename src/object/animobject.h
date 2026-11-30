@@ -2,6 +2,7 @@
 #define OBJECT_ANIMOBJECT_H
 
 #include "common.h"
+#include "wscript/wscriptnulltype.h"
 #include "object/animnode.h"
 #include "bx/appman.h"
 
@@ -25,16 +26,36 @@ public:
 
 // What a script asks for to animate an object (PSP layout). Times are in frames at 30 a second.
 struct tMakeAnimObjectData {
+    tMakeAnimObjectData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeAnimObjectData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 1;
+        Dir = 0;
+        FromTime = -1.0f;
+        ToTime = -1.0f;
+        Speed = 30.0f;
+        SpeedRange = 0.0f;
+        StartTime = -1.0f;
+        RandomStart = 0;
+        ForceVisible = 0;
+        Null = null;
+    }
+
     /* 0x00 */ tResourceID InstId;
     /* 0x04 */ int Type;
     /* 0x08 */ int Dir;
-    /* 0x0C */ float FromTime; // negative: the animation's start
-    /* 0x10 */ float ToTime;   // negative: the model's animation length
+    /* 0x0C */ float FromTime;
+    /* 0x10 */ float ToTime;
     /* 0x14 */ float Speed;
-    /* 0x18 */ float SpeedRange; // non-zero: a random speed
-    /* 0x1C */ float StartTime;  // negative: FromTime
+    /* 0x18 */ float SpeedRange;
+    /* 0x1C */ float StartTime;
     /* 0x20 */ int RandomStart;
     /* 0x24 */ int ForceVisible;
+    /* 0x28 */ WScriptNullType Null;
 };
 
 // An animated node driven by an object animation. Only what decompiled code uses is declared.

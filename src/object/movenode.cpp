@@ -724,7 +724,7 @@ int cMoveNode::getFocusCount() const
 }
 #endif
 
-INCLUDE_ASM("object/movenode", func_00356DB0);
+INCLUDE_ASM("object/movenode", __11cObjectNodeiP15tInstanceRecordib);
 
 INCLUDE_ASM("object/movenode", func_00356E60);
 

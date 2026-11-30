@@ -117,4 +117,10 @@ public:
     /* 0x28 */ bool TransferHack;
 };
 
+// A solid object instance (PSP name). Only the constructor decompiled code uses is declared.
+class cObjectNode : public cMoveNode {
+public:
+    cObjectNode(const int id, tInstanceRecord* instance, int solid, bool forceVisible);
+};
+
 #endif /* OBJECT_MOVENODE_H */

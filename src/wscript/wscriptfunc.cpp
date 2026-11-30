@@ -48,13 +48,6 @@ static inline bool IsRiderHumanPlayer(int being)
 // Whether the running script is for a human player's rider.
 static inline bool IsScriptRiderHuman() { return IsRiderHumanPlayer(cWScriptMan::TheWScriptMan->Being); }
 
-// The instance a script argument names, or the script's own instance.
-static inline tInstanceRecord* GetScriptInstance(const tResourceID& instId)
-{
-    return instId == tResourceID::Invalid() ? cWScriptMan::TheWScriptMan->Inst
-                                            : cWorld::getTheWorld()->getInstanceResource(instId);
-}
-
 // The section mode a script's mode number stands for.
 static inline eSectionManMode GetScriptSectionMode(unsigned int mode)
 {

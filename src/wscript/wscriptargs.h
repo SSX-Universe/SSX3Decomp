@@ -5,13 +5,16 @@
 #include "realmem.h"
 #include "luno/lunotable.h"
 #include "wscript/wscriptman.h"
+#include "wscript/wscriptnulltype.h"
+#include "object/animobject.h"
+#include "object/animcombo.h"
+#include "object/debouncenode.h"
+#include "object/instancenode.h"
+#include "world/world.h"
+#include "world/worldcache.h"
 
 // The argument structs of the script functions (wscript/wscriptfunc): each function keeps a static copy of its
 // defaults, copies it into a local and then overwrites the members the script passed.
-
-// The unused last member of an argument struct (PSP name).
-struct WScriptNullType {
-};
 
 // Copies the defaults over data and then stores each passed argument in the member its index picks; types gives
 // the type of each member. A macro: an inline function loads types before the copy, and retail loads it after.
@@ -571,5 +574,404 @@ struct tCameraData {
     /* 0x4 */ int Type;
     /* 0x8 */ WScriptNullType Null;
 };
+
+// A matching device with no known source name (see docs/problematic_functions.md): retail keeps the repeated
+// 0.0f defaults of some argument structs in an FP register and stores them with swc1. GCC 2.95 only does that
+// when each value comes back from an inline function; a literal is stored with sw $zero.
+inline float unknownDefaultFloat(float value) { return value; }
+
+// MakeDeadFadeFunc's arguments (PSP layout). Size 0x14.
+struct tMakeDeadFadeData {
+    tMakeDeadFadeData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeDeadFadeData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 0;
+        FadeTime = 2.0f;
+        ZVel = 25.0f;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ float FadeTime;
+    /* 0x0C */ float ZVel;
+    /* 0x10 */ WScriptNullType Null;
+};
+
+// MakeFenceFunc's arguments (PSP layout). Size 0x10.
+struct tMakeFenceData {
+    tMakeFenceData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeFenceData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 0;
+        Flexibility = 0.5f;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ float Flexibility;
+    /* 0x0C */ WScriptNullType Null;
+};
+
+// MakeFlagFunc's arguments (PSP layout). Size 0x6C.
+struct tMakeFlagData {
+    tMakeFlagData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeFlagData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        BaseSideHeld = 1;
+        OppositeSideHeld = 0;
+        PerpSideHeld = 0;
+        Speed1 = 1.0f;
+        Magnitude1 = 25.0f;
+        Frequency1 = 1.0f;
+        Speed2 = 1.0f;
+        Magnitude2 = unknownDefaultFloat(0.0f);
+        Frequency2 = 1.0f;
+        Speed3 = 1.0f;
+        Magnitude3 = unknownDefaultFloat(0.0f);
+        Frequency3 = 1.0f;
+        Speed4 = 1.0f;
+        Magnitude4 = unknownDefaultFloat(0.0f);
+        Frequency4 = 1.0f;
+        LowWindX = unknownDefaultFloat(0.0f);
+        LowWindY = unknownDefaultFloat(0.0f);
+        LowWindZ = unknownDefaultFloat(0.0f);
+        HighWindX = unknownDefaultFloat(0.0f);
+        HighWindY = unknownDefaultFloat(0.0f);
+        HighWindZ = unknownDefaultFloat(0.0f);
+        MinWindFactor = unknownDefaultFloat(0.0f);
+        UScroll = unknownDefaultFloat(0.0f);
+        VScroll = unknownDefaultFloat(0.0f);
+        OverSaturate = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int BaseSideHeld;
+    /* 0x08 */ int OppositeSideHeld;
+    /* 0x0C */ int PerpSideHeld;
+    /* 0x10 */ float Speed1;
+    /* 0x14 */ float Magnitude1;
+    /* 0x18 */ float Frequency1;
+    /* 0x1C */ float Speed2;
+    /* 0x20 */ float Magnitude2;
+    /* 0x24 */ float Frequency2;
+    /* 0x28 */ float Speed3;
+    /* 0x2C */ float Magnitude3;
+    /* 0x30 */ float Frequency3;
+    /* 0x34 */ float Speed4;
+    /* 0x38 */ float Magnitude4;
+    /* 0x3C */ float Frequency4;
+    /* 0x40 */ float LowWindX;
+    /* 0x44 */ float LowWindY;
+    /* 0x48 */ float LowWindZ;
+    /* 0x4C */ float HighWindX;
+    /* 0x50 */ float HighWindY;
+    /* 0x54 */ float HighWindZ;
+    /* 0x58 */ float MinWindFactor;
+    /* 0x5C */ float UScroll;
+    /* 0x60 */ float VScroll;
+    /* 0x64 */ int OverSaturate;
+    /* 0x68 */ WScriptNullType Null;
+};
+
+// MakeFlexBridgeFunc's arguments (PSP layout). Size 0x28.
+struct tMakeFlexBridgeData {
+    tMakeFlexBridgeData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeFlexBridgeData(const WScriptNullType& null)
+    {
+        LSpring = 500.0f;
+        LDamp = 1.0f;
+        ASpring = 2400.0f;
+        ADamp = 0.1f;
+        ForceScale = 0.1f;
+        TorqueScale = 10.0f;
+        LengthScale = 0.0f;
+        Width = 16;
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x00 */ float LSpring;
+    /* 0x04 */ float LDamp;
+    /* 0x08 */ float ASpring;
+    /* 0x0C */ float ADamp;
+    /* 0x10 */ float ForceScale;
+    /* 0x14 */ float TorqueScale;
+    /* 0x18 */ float LengthScale;
+    /* 0x1C */ int Width;
+    /* 0x20 */ tResourceID InstId;
+    /* 0x24 */ WScriptNullType Null;
+};
+
+// MakeMeshAnimFunc's arguments (PSP layout). Size 0x40.
+struct tMakeMeshAnimData {
+    tMakeMeshAnimData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        RootInstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeMeshAnimData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 0;
+        Drag = 0.1f;
+        VelScale = 1.0f;
+        Life = 2.0f;
+        DisperseX = 600.0f;
+        DisperseY = 600.0f;
+        DisperseZ = 300.0f;
+        VelX = unknownDefaultFloat(0.0f);
+        VelY = unknownDefaultFloat(0.0f);
+        VelZ = unknownDefaultFloat(0.0f);
+        AngVel = 360.0f;
+        FadeTime = -1.0f;
+        RootInstId.m_ID = 0xFFFFFFFF;
+        RootMesh = -1;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ float Drag;
+    /* 0x0C */ float VelScale;
+    /* 0x10 */ float Life;
+    /* 0x14 */ float DisperseX;
+    /* 0x18 */ float DisperseY;
+    /* 0x1C */ float DisperseZ;
+    /* 0x20 */ float VelX;
+    /* 0x24 */ float VelY;
+    /* 0x28 */ float VelZ;
+    /* 0x2C */ float AngVel;
+    /* 0x30 */ float FadeTime;
+    /* 0x34 */ tResourceID RootInstId;
+    /* 0x38 */ int RootMesh;
+    /* 0x3C */ WScriptNullType Null;
+};
+
+// MakeAnimDeltaFunc's arguments (PSP layout). Size 0x2C.
+struct tMakeAnimDeltaData {
+    tMakeAnimDeltaData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeAnimDeltaData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 1;
+        Dir = 0;
+        FromTime = -1.0f;
+        ToTime = -1.0f;
+        Speed = 30.0f;
+        SpeedRange = 0.0f;
+        StartTime = -1.0f;
+        RandomStart = 0;
+        ForceVisible = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ int Dir;
+    /* 0x0C */ float FromTime;
+    /* 0x10 */ float ToTime;
+    /* 0x14 */ float Speed;
+    /* 0x18 */ float SpeedRange;
+    /* 0x1C */ float StartTime;
+    /* 0x20 */ int RandomStart;
+    /* 0x24 */ int ForceVisible;
+    /* 0x28 */ WScriptNullType Null;
+};
+
+// MakeAnimTeeterFunc's arguments (PSP layout). Size 0x2C.
+struct tMakeAnimTeeterData {
+    tMakeAnimTeeterData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeAnimTeeterData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        TorqueScale = 0.6f;
+        BounceFactor = 0.0f;
+        MaxSpeed = 60.0f;
+        Spring = 0.02f;
+        PivotTime = -10.0f;
+        Damp = 0.6f;
+        AnimSign = 0;
+        FromTime = -1.0f;
+        ToTime = -1.0f;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ float TorqueScale;
+    /* 0x08 */ float BounceFactor;
+    /* 0x0C */ float MaxSpeed;
+    /* 0x10 */ float Spring;
+    /* 0x14 */ float PivotTime;
+    /* 0x18 */ float Damp;
+    /* 0x1C */ int AnimSign;
+    /* 0x20 */ float FromTime;
+    /* 0x24 */ float ToTime;
+    /* 0x28 */ WScriptNullType Null;
+};
+
+// MakeConveyorFunc's arguments (PSP layout). Size 0x34.
+struct tMakeConveyorData {
+    tMakeConveyorData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeConveyorData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Vel = 100.0f;
+        UScroll = unknownDefaultFloat(0.0f);
+        VScroll = unknownDefaultFloat(0.0f);
+        Rotate0 = 0;
+        Rotate1 = 0;
+        Rotate2 = 0;
+        Rotate3 = 0;
+        Rotate4 = 0;
+        Rotate5 = 0;
+        Rotate6 = 0;
+        Rotate7 = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ float Vel;
+    /* 0x08 */ float UScroll;
+    /* 0x0C */ float VScroll;
+    /* 0x10 */ int Rotate0;
+    /* 0x14 */ int Rotate1;
+    /* 0x18 */ int Rotate2;
+    /* 0x1C */ int Rotate3;
+    /* 0x20 */ int Rotate4;
+    /* 0x24 */ int Rotate5;
+    /* 0x28 */ int Rotate6;
+    /* 0x2C */ int Rotate7;
+    /* 0x30 */ WScriptNullType Null;
+};
+
+// MakeCounterFunc's arguments (PSP layout). Size 0xC.
+struct tMakeCounterData {
+    tMakeCounterData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeCounterData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        StartCount = 3;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int StartCount;
+    /* 0x08 */ WScriptNullType Null;
+};
+
+// MakeFloatingFunc's arguments (PSP layout). Size 0x20.
+struct tMakeFloatingData {
+    tMakeFloatingData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeFloatingData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        LSpring = 10.0f;
+        LDamp = 10.0f;
+        ASpring = 40.0f;
+        ADamp = 10.0f;
+        ForceScale = 0.2f;
+        TorqueScale = 10.0f;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ float LSpring;
+    /* 0x08 */ float LDamp;
+    /* 0x0C */ float ASpring;
+    /* 0x10 */ float ADamp;
+    /* 0x14 */ float ForceScale;
+    /* 0x18 */ float TorqueScale;
+    /* 0x1C */ WScriptNullType Null;
+};
+
+// MakeBoostFunc's arguments (PSP layout). Size 0x24.
+struct tMakeBoostData {
+    tMakeBoostData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeBoostData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 0;
+        BoostTime = 1.0f;
+        Drag = unknownDefaultFloat(0.0f);
+        MaxSpeed = 1.0f;
+        BoostX = unknownDefaultFloat(0.0f);
+        BoostY = 1.0f;
+        BoostZ = unknownDefaultFloat(0.0f);
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ float BoostTime;
+    /* 0x0C */ float Drag;
+    /* 0x10 */ float MaxSpeed;
+    /* 0x14 */ float BoostX;
+    /* 0x18 */ float BoostY;
+    /* 0x1C */ float BoostZ;
+    /* 0x20 */ WScriptNullType Null;
+};
+
+// MakeObjectFunc's arguments (PSP layout). Size 0x10.
+struct tMakeObjectData {
+    tMakeObjectData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeObjectData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Solid = 0;
+        ForceVisible = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Solid;
+    /* 0x08 */ int ForceVisible;
+    /* 0x0C */ WScriptNullType Null;
+};
+
+// The instance a script argument names, or the script's own instance.
+static inline tInstanceRecord* GetScriptInstance(const tResourceID& instId)
+{
+    return instId == tResourceID::Invalid() ? cWScriptMan::TheWScriptMan->Inst
+                                            : cWorld::getTheWorld()->getInstanceResource(instId);
+}
 
 #endif /* WSCRIPT_WSCRIPTARGS_H */

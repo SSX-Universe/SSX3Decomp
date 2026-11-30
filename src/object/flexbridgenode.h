@@ -34,6 +34,7 @@ public:
     /* 0x50 */ cSpring Mesh;
     /* 0x78 */ cGridMesh* GridMesh;
     /* 0x7C */ t4Vector* Verts;
+    char Unknown80[0x30]; // retail allocates 0xB0
 };
 
 #endif /* OBJECT_FLEXBRIDGENODE_H */

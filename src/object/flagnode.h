@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "object/objnode.h"
+#include "object/instancenode.h"
 #include "vector.h"
 #include "wscript/wscriptman.h"
 
@@ -100,6 +101,14 @@ public:
     /* 0x18 */ float mWindDelta;
     /* 0x1C */ float mWindTime;
     /* 0x20 */ cFlagSet mFlagSets[15];
+};
+
+struct tMakeFlagData;
+
+// A flag instance (PSP name). Only the constructor decompiled code uses is declared.
+class cFlagNode : public cInstanceNode {
+public:
+    cFlagNode(const int id, tInstanceRecord* instance, tMakeFlagData* data);
 };
 
 #endif /* OBJECT_FLAGNODE_H */
