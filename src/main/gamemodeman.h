@@ -181,4 +181,7 @@ public:
     /* 0x9C */ bool bAreResultsLocked;
 };
 
+// The AI order filled by sortScores/sortTimes.
+extern int D_00536708[10];
+
 #endif /* MAIN_GAMEMODEMAN_H */

@@ -44,6 +44,7 @@ public:
     // The only override declared so far, so the vtable (0x00481448) lives with its definition, elsewhere.
     virtual void populateData(char* data, int type, int size);
     float getBaseDistanceLeft() const;
+    float getFinishLineParam(); // PSP name; -1 when the path has no finish line
 
     /* 0x38 */ float BaseDistanceLeft;
 };
