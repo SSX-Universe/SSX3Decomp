@@ -27,6 +27,11 @@ struct tWScriptProcessData {
 };
 struct tWScriptEvent;
 
+// A global script's entry in the world data (PSP layout). Size 0x4.
+struct tWScriptGlobalData {
+    /* 0x0 */ tResourceID ScriptId;
+};
+
 // The part of a process's state that is saved into replays. Size 0x10.
 class cWScriptProcessState {
 public:

@@ -181,6 +181,17 @@ public:
     void failActiveLocalMission();
     bool hasOnExpireScript(tInstanceRecord* instance) const;
     void doOnExpireScript(tInstanceRecord* instance);
+    void func_00309618(unsigned int processId); // deletes the process
+    void func_003096F0(cWScriptProcess* process); // unlinks the process
+    void func_0030A610(tInstanceRecord* instance);
+    bool func_0030A660(tInstanceRecord* instance);
+    cWScriptMission* func_0030B458(unsigned int processId);
+    bool func_0030B590();
+    void func_0030B608();
+    void func_00309D20(const tResourceID& scriptId, tInstanceRecord* instance);
+    void processLocalMissionCmd();
+    void update();
+    int checkGate(tResourceID from, tResourceID gate, tResourceID to);
     void updateMissionPoints(int points, int goal);
     int getBeing() const { return Being; }
     bool isFunc(unsigned int sectionId, unsigned int funcId) const;
@@ -238,5 +249,7 @@ public:
     /* 0x3CC */ luno::cLunoTable* GlobalTables[50];
     // vtable pointer at 0x494
 };
+
+void func_0030B4B8();
 
 #endif /* WSCRIPT_WSCRIPTMAN_H */

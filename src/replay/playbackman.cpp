@@ -161,7 +161,7 @@ void cPlaybackMan::restart()
 }
 #endif
 
-INCLUDE_ASM("replay/playbackman", func_0026CAF8);
+INCLUDE_ASM("replay/playbackman", func_0026CAF8__12cPlaybackManUi);
 
 INCLUDE_ASM("replay/playbackman", reset__12cPlaybackMan);
 #ifdef SKIP_ASM
