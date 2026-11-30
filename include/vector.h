@@ -130,6 +130,7 @@ struct __attribute__((aligned(16))) t4Vector {
     static const t4Vector Origin; // (0, 0, 0, 1); t4vect::Origin in the PSP build
     static const t4Vector Zero;   // (0, 0, 0, 0)
     static const t4Vector XAxis;  // (1, 0, 0, 0)
+    static const t4Vector YAxis;  // (0, 1, 0, 0)
     static const t4Vector ZAxis;  // (0, 0, 1, 0)
 
     // PSP t4vect::operator!=
@@ -248,7 +249,7 @@ inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
                  "vsub.xyzw $vf5, $vf3, $vf4\n"
                  "sqc2 $vf5, %0"
                  : "=m"(result)
-                 : "m"(a), "m"(b));
+                 : "o"(a), "o"(b));
     return result;
 }
 
@@ -262,7 +263,7 @@ inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
         "vadd.xyzw $vf5, $vf3, $vf4\n"
         "sqc2 $vf5, %0"
         : "=m"(result)
-        : "m"(a), "m"(b)
+        : "o"(a), "o"(b)
         : "memory");
     return result;
 }
@@ -281,7 +282,7 @@ inline t4Vector operator*(const t4Vector& a, float scale)
         "vmulx.xyzw $vf5, $vf4, $vf3x\n"
         "sqc2 $vf5, %0"
         : "=m"(result), "=&r"(bits)
-        : "m"(a), "f"(scale)
+        : "o"(a), "f"(scale)
         : "memory");
     return result;
 }
@@ -301,7 +302,7 @@ inline t4Vector operator/(const t4Vector& a, float divisor)
                  "vmulq.xyzw $vf4, $vf4, Q\n"
                  "sqc2 $vf4, %0"
                  : "=m"(result), "=&r"(bits)
-                 : "m"(a), "f"(divisor)
+                 : "o"(a), "f"(divisor)
                  : "memory");
     return result;
 }
@@ -317,7 +318,7 @@ inline t4Vector operator%(const t4Vector& a, const t4Vector& b)
         "vsub.w $vf6, $vf6, $vf6\n"
         "sqc2 $vf6, %0"
         : "=m"(result)
-        : "m"(a), "m"(b)
+        : "o"(a), "o"(b)
         : "memory");
     return result;
 }
@@ -339,7 +340,7 @@ inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
 "
         ".set pop"
                  : "=m"(a)
-                 : "m"(a), "m"(b));
+                 : "o"(a), "o"(b));
     return a;
 }
 
@@ -353,7 +354,7 @@ inline t4Vector& operator-=(t4Vector& a, const t4Vector& b)
 "
                  "sqc2 $vf5, %0"
                  : "=m"(a)
-                 : "m"(a), "m"(b));
+                 : "o"(a), "o"(b));
     return a;
 }
 
@@ -370,7 +371,7 @@ inline t4Vector& operator*=(t4Vector& a, float scale)
 "
         "sqc2 $vf5, %0"
         : "=m"(a), "=&r"(bits)
-        : "m"(a), "f"(scale));
+        : "o"(a), "f"(scale));
     return a;
 }
 
@@ -471,7 +472,7 @@ inline float operator*(const t4Vector& a, const t4Vector& b)
 "
         "mtc1 %1, %0"
         : "=f"(result), "=r"(bits)
-        : "m"(a), "m"(b));
+        : "o"(a), "o"(b));
     return result;
 }
 

@@ -353,14 +353,46 @@ struct cChaseSetup {
     /* 0x00 */ t4Vector SavedPos;
     /* 0x10 */ t4Vector TPos;
     /* 0x20 */ t4Vector TVel;
-    /* 0x30 */ char Unknown30[0x10];
+    /* 0x30 */ t4Vector CameraDirection;
     /* 0x40 */ eMotionState MotionState;
     /* 0x44 */ float TargetSpeed;
     /* 0x48 */ float HandplantBlendOut;
     /* 0x4C */ float Boost;
-    /* 0x50 */ char Unknown50[0xC];
+    /* 0x50 */ float VisualBoost;
+    /* 0x54 */ float Crouch;
+    /* 0x58 */ bool WipedOut;
     /* 0x5C */ bool Handplanting;
     /* 0x60 */ bool Airborne;
+    /* 0x64 */ bool RailSliding;
+};
+
+// The filter that smooths the chase camera's turning (PSP names and layout). Size 0x4C.
+class cPIDFilter {
+public:
+    enum { kHistorySize = 5 };
+
+    cPIDFilter()
+    {
+        ProportionFactor = getDefaultProportionFactor();
+        ErrorHistoryFactor = getDefaultErrorHistoryFactor();
+        DerrivativeFactor = getDefaultDerrivativeFactor();
+        reset(0.0f);
+    }
+    void setProportionFactor(float factor) { ProportionFactor = factor; }
+    void setErrorHistoryFactor(float factor) { ErrorHistoryFactor = factor; }
+    void setDerrivativeFactor(float factor) { DerrivativeFactor = factor; }
+    static float getDefaultProportionFactor();
+    static float getDefaultErrorHistoryFactor();
+    static float getDefaultDerrivativeFactor();
+    void reset(float value);
+
+    /* 0x00 */ float InputHistory[kHistorySize];
+    /* 0x14 */ float ResultHistory[kHistorySize];
+    /* 0x28 */ float Difference[kHistorySize];
+    /* 0x3C */ int NextFreeIndex;
+    /* 0x40 */ float ProportionFactor;
+    /* 0x44 */ float ErrorHistoryFactor;
+    /* 0x48 */ float DerrivativeFactor;
 };
 
 // A chase camera that looks at the rider.
@@ -406,14 +438,63 @@ public:
     /* 0x40 */ t4Vector Position;
     /* 0x50 */ float Heading;
     /* 0x54 */ float Pitch;
-    /* 0x58 */ char Unknown58[0x8];
+    /* 0x58 */ float CamRoll;
+    /* 0x5C */ char Unknown5C[0x4];
     /* 0x60 */ tPose CalculatedPose;
-    /* 0x80 */ char Unknown80[0x158];
+    /* 0x80 */ t4Vector LastCamDir;
+    /* 0x90 */ t4Vector LastVelLookahead;
+    /* 0xA0 */ t4Vector LastRiderPos;
+    /* 0xB0 */ t4Vector LastHandplantLook;
+    /* 0xC0 */ t4Vector LastRailMove;
+    /* 0xD0 */ t4Vector LastHalfPipeMove;
+    /* 0xE0 */ t4Vector LastHalfPipeDistCorrection;
+    /* 0xF0 */ t4Vector LastLookaheadSkew;
+    /* 0x100 */ t4Vector LastHorizontalVel;
+    /* 0x110 */ t4Vector HalfPipeInboundLook;
+    /* 0x120 */ t4Vector HalfPipeExitLook;
+    /* 0x130 */ t4Vector HalfPipeRotator;
+    /* 0x140 */ t4Vector HalfPipeNewLook;
+    /* 0x150 */ t4Vector HalfPipeFullOut;
+    /* 0x160 */ t4Vector HalfPipeOut;
+    /* 0x170 */ t4Vector HalfPipeBlendOutLastLook;
+    /* 0x180 */ t4Vector HalfPipeBlendOutLastTargetDelta;
+    /* 0x190 */ t4Vector LastSlowVelocity;
+    /* 0x1A0 */ t4Vector SlowCamEnterLook;
+    /* 0x1B0 */ t4Vector LastOriginalVel;
+    /* 0x1C0 */ t4Vector LastDirectionVel;
+    /* 0x1D0 */ float LastDist;
+    /* 0x1D4 */ float LastDrop;
     /* 0x1D8 */ float LastPitch;
     /* 0x1DC */ float LastViewScalar;
-    /* 0x1E0 */ char Unknown1E0[0x4C];
+    /* 0x1E0 */ float SecondsSinceLastHandplant;
+    /* 0x1E4 */ float LastHeight;
+    /* 0x1E8 */ float ExtraBoostDist;
+    /* 0x1EC */ float LastBoostWarp;
+    /* 0x1F0 */ float LastCameraSwing;
+    /* 0x1F4 */ float AirCamTimeInAir;
+    /* 0x1F8 */ float AirSplineScalar;
+    /* 0x1FC */ float AirTimeScalar;
+    /* 0x200 */ float AirCamMaxTime;
+    /* 0x204 */ float LastCrouchFactor;
+    /* 0x208 */ float LastTargetCrouchFactor;
+    /* 0x20C */ float LastAirTargetDelta;
+    /* 0x210 */ float LastAirPositionDelta;
+    /* 0x214 */ float ViewCamLastFactor;
+    /* 0x218 */ float FullAirCamTimeInAir;
+    /* 0x21C */ float LastFullAirTargetDelta;
+    /* 0x220 */ float LastFullAirPositionDelta;
+    /* 0x224 */ float AirExitSmoothness;
+    /* 0x228 */ float VerticalJumpFactor;
     /* 0x22C */ float HalfPipeInitWait;
-    /* 0x230 */ char Unknown230[0x24];
+    /* 0x230 */ float HalfPipeTimeToLand;
+    /* 0x234 */ float HalfPipeTimeInAir;
+    /* 0x238 */ float HalfPipeRotatorAngle;
+    /* 0x23C */ float HalfPipeBlendOutTimeLeft;
+    /* 0x240 */ float HalfPipeCrossBlendTime;
+    /* 0x244 */ float HalfPipeCrossBlendFullTime;
+    /* 0x248 */ float SlowCamBlend;
+    /* 0x24C */ float LastHorizontalMoveLen;
+    /* 0x250 */ float LastEnemyPullback;
     /* 0x254 */ float ShakeNextXTime;
     /* 0x258 */ float ShakeNextYTime;
     /* 0x25C */ float ShakeNextZTime;
@@ -458,6 +539,7 @@ public:
     /* 0x31C */ cCubicSplineInterpolant FullAirTargetSpline;
     /* 0x328 */ cCubicSplineInterpolant FullAirPositionSpline;
     /* 0x334 */ cCubicSplineInterpolant HalfPipeAngleSpline;
+    /* 0x340 */ cPIDFilter TurningPIDFilter;
 };
 
 // Chase camera variants (PSP names). Only the methods used by decompiled code are declared.
