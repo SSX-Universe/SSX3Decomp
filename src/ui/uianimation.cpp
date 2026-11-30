@@ -107,9 +107,9 @@ cUIAnimation::~cUIAnimation()
 }
 #endif
 
-INCLUDE_ASM("ui/uianimation", func_00397440);
+INCLUDE_ASM("ui/uianimation", isLastFrame__C12cUIAnimation);
 
-INCLUDE_ASM("ui/uianimation", func_00397458);
+INCLUDE_ASM("ui/uianimation", getNumFrames__C12cUIAnimation);
 
 INCLUDE_ASM("ui/uianimation", start__12cUIAnimationUcUs);
 #ifdef SKIP_ASM

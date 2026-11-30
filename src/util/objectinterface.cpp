@@ -45,15 +45,21 @@ bool cObjectInterface::runOnLoseFocusScript(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1A78__16cObjectInterfaceP15tInstanceRecord);
+INCLUDE_ASM("util/objectinterface", runInitScript__16cObjectInterfaceP15tInstanceRecord);
 #ifdef SKIP_ASM
-void cObjectInterface::func_002D1A78(tInstanceRecord* instance)
+void cObjectInterface::runInitScript(tInstanceRecord* instance)
 {
     cWScriptMan::TheWScriptMan->func_0030A610(instance);
 }
 #endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1AA0);
+INCLUDE_ASM("util/objectinterface", runScript__16cObjectInterfaceRC11tResourceIDP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cObjectInterface::runScript(const tResourceID& scriptId, tInstanceRecord* instance)
+{
+    cWScriptMan::TheWScriptMan->func_00309D20(scriptId, instance);
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", runFrameUpdateScript__16cObjectInterfaceP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -137,7 +143,13 @@ const t4Vector& cObjectInterface::getCameraPosition(int view)
 }
 #endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1C40);
+INCLUDE_ASM("util/objectinterface", getNumCameras__16cObjectInterface);
+#ifdef SKIP_ASM
+int cObjectInterface::getNumCameras()
+{
+    return SSXApp->getGame()->getNumGameView();
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", getCurrentCameraNum__16cObjectInterface);
 #ifdef SKIP_ASM
@@ -155,7 +167,13 @@ float cObjectInterface::getUpdateTime()
 }
 #endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1C80);
+INCLUDE_ASM("util/objectinterface", getUpdateHz__16cObjectInterface);
+#ifdef SKIP_ASM
+float cObjectInterface::getUpdateHz()
+{
+    return SSXApp->getTimerHz();
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", getAITick__16cObjectInterface);
 #ifdef SKIP_ASM

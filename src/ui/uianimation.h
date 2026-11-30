@@ -31,6 +31,9 @@ public:
     void start(unsigned char mode, unsigned short FrameNum);
     void updateThing(cUIThing* pThing, unsigned char playback, unsigned short FrameNum);
     void updateFrame(unsigned char playback);
+    bool isLastFrame() const;
+    unsigned short getNumFrames() const;
+    void setFrameNumber(short frame) { mFrameNum = frame; }
 
     /* 0x00 */ tUIAnimation* mpAnimHeader;
     /* 0x04 */ cUIAnimationChannel* mpAnimChannels;
