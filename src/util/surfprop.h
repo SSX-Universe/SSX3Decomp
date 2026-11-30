@@ -1,6 +1,8 @@
 #ifndef UTIL_SURFPROP_H
 #define UTIL_SURFPROP_H
 
+#include "vector.h"
+
 // The kinds of surface a rider can be on (PSP names and values).
 enum eSurfaceType {
     eST_Undefined = -1,
@@ -37,7 +39,8 @@ struct tSurfData {
     /* 0x14 */ float PowderDepth1G;
     /* 0x18 */ float PowderDepth3G;
     /* 0x1C */ float PowderDamping;
-    /* 0x20 */ char Unknown20[0x90];
+    /* 0x20 */ char Unknown20[0x70];
+    /* 0x90 */ t2Vector SlipFriction[4]; // PSP name
 };
 
 #endif /* UTIL_SURFPROP_H */

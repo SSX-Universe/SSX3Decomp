@@ -3,6 +3,21 @@
 #include "camera/cameracontroller.h"
 #include "scripter/ssxscriptengine.h"
 #include "main/game.h"
+#include "synctask.h"
+#include "visualfx/renderstateman.h"
+#include "visualfx/lensfx.h"
+#include "visualfx/fogparticleman.h"
+#include "camera/trigger/cameratriggerman.h"
+#include "world/streamman.h"
+#include "intersect/bxnash.h"
+#include "sound/icepick/worldsound.h"
+#include "_Unknown/cSurfPropCache.h"
+#include "main/sectionman.h"
+#include "object/skybox.h"
+#include "bx/bigfile.h"
+#include "bx/bxstring.h"
+#include "be/belibrary.h"
+#include "be/beintnewrace.h"
 #include "main/loadscreens.h"
 #include "network/gamecomm.h"
 #include "bx/memman.h"
@@ -213,6 +228,46 @@ cGame::cGame()
 INCLUDE_ASM("main/game", load__5cGame);
 
 INCLUDE_ASM("main/game", loadTrack__5cGame);
+#ifdef SKIP_ASM
+// Opens the track's big file and world, creates the per-track managers and waits until the start location is
+// streamed in.
+void cGame::loadTrack()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBXString trackName;
+    if (cBENewRaceInterface::bIsBamLocation) {
+        trackName = "data/worlds/" + cBXString(race->getLocation()->bigfileName);
+    } else {
+        trackName = "data/worlds/" + cBXString(race->getLocation()->fileName);
+    }
+    mpTrackBigFile->open(trackName + ".big", 0);
+    World->load(trackName, BXNash);
+    SkyBox = new ("SkyBox", 0, 0) cSkyBox;
+    SectionMan = new ("SectionMan", 0, 0) cSectionMan(this);
+    SurfPropCache = new ("SurfPropCache", 0, 0) cSurfPropCache;
+    SurfPropCache->init();
+    WorldSound = new ("cWorldSound", 0, 0) cWorldSound(false);
+    BXNash->initTheAIFwdDiffCache();
+
+    cBXString worldName;
+    World->m_pWorldCache->m_StreamMan.limitBandWidth(false);
+    worldName = "data/worlds/" + cBXString(race->getLocation()->fileName);
+    eBELocationID location = race->getLocation()->locationID;
+    SectionMan->activate(location, kSMMode_None);
+    SectionMan->tiggerskyswap();
+    while (!SectionMan->isLoaded(location)) {
+        SectionMan->update();
+        World->update();
+        func_003E5398(0);
+    }
+    World->m_pWorldCache->m_StreamMan.limitBandWidth(true);
+    gCamTriggerMan.loadTriggersIfNotStreaming("|" + worldName + ".cam");
+
+    FogMan = new ("cPS2FogParticleMan", 0, 0) cPS2FogParticleMan;
+    LensFxMan = cLensFxMan::construct();
+    cRenderStateMan::init();
+}
+#endif
 
 INCLUDE_ASM("main/game", purge__5cGame);
 

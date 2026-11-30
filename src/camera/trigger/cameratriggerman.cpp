@@ -139,7 +139,7 @@ INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CA08__Fv);
 void func_0016CA08() {}
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CA10__Fv);
+INCLUDE_ASM("camera/trigger/cameratriggerman", loadTriggersIfNotStreaming__17cCameraTriggerManPCc);
 #ifdef SKIP_ASM
 void func_0016CA10() {}
 #endif

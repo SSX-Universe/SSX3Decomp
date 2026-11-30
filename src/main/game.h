@@ -56,6 +56,9 @@ class cReplayFramePtr;
 class cFXLoader;
 class cSplashManager;
 class cSkyBox;
+class cFogParticleMan;
+class cLensFxMan;
+class cBigFile;
 class cInputSync;
 class cOcclusionMan;
 class cBXLoadIndicator;
@@ -126,6 +129,7 @@ public:
     bool updateStreamLoading(); // PSP name
     bool updateUI(); // PSP name
     void preUpdateOnline(); // PSP name
+    void loadTrack(); // PSP name
     void gainFocus();
     bool loseFocus();
     cGame();
@@ -208,7 +212,8 @@ public:
     /* 0x0C */ cAI* AI;
     /* 0x10 */ cWorld* World; // PSP 0x18
     /* 0x14 */ cSkyBox* SkyBox; // PSP 0x1C
-    /* 0x18 */ char Unknown18[0x8];
+    /* 0x18 */ cFogParticleMan* FogMan; // PSP 0x20
+    /* 0x1C */ cLensFxMan* LensFxMan; // PSP 0x24
     /* 0x20 */ cBXNash* BXNash;
     /* 0x24 */ cFont* DebugFont; // PSP 0x2C
     /* 0x28 */ cReplay* Replay; // PSP 0x30
@@ -241,7 +246,8 @@ public:
     /* 0x9C */ int Unknown9C;
     /* 0xA0 */ int UnknownA0;
     /* 0xA4 */ cMenuSys* MenuSys; // PSP 0xAC
-    /* 0xA8 */ char UnknownA8[0x8];
+    /* 0xA8 */ cBigFile* mpTrackBigFile; // PSP 0xB0
+    /* 0xAC */ int mUpdateTick; // PSP 0xB4
     /* 0xB0 */ cGFEventStartState mEventStartState;
     /* 0xD0 */ cGFPreEventState mPreEventState;
     /* 0xE0 */ cGFGateState mGateState;
