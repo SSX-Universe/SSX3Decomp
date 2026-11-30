@@ -4,22 +4,89 @@
 #include "replay/frameptr.h"
 #include "render/graphicsman.h"
 #include "object/instancenode.h"
+#include "object/animobject.h"
 #include "string.h"
 #include "bx/appman.h"
 #include "bx/bxutil.h"
 #include "util/objectinterface.h"
 
 INCLUDE_ASM("object/flagnode", __10tFlagStateP13tMakeFlagData);
+#ifdef SKIP_ASM
+// The values are all read before the first is stored.
+static inline void setVector(t3Vector& v, float x, float y, float z)
+{
+    v.x = x;
+    v.y = y;
+    v.z = z;
+}
 
-INCLUDE_ASM("object/flagnode", __9cFlagNodeiP15tInstanceRecordP12tMakeFlagData);
+// Speeds are per second in the script data and per timer tick here.
+tFlagState::tFlagState(tMakeFlagData* data)
+{
+    mBaseSideHeld = data->BaseSideHeld != 0;
+    mOppositeSideHeld = data->OppositeSideHeld != 0;
+    mPerpSideHeld = data->PerpSideHeld != 0;
+    mOverSaturate = data->OverSaturate != 0;
+    setVector(mLowWindMovement, data->LowWindX, data->LowWindY, data->LowWindZ);
+    setVector(mHighWindMovement, data->HighWindX, data->HighWindY, data->HighWindZ);
+    mMinWindFactor = data->MinWindFactor;
+    mUScrollRate = data->UScroll * ticks2secs(1.0f);
+    mVScrollRate = data->VScroll * ticks2secs(1.0f);
+    mSpeed[0] = data->Speed1 * ticks2secs(1.0f);
+    mMagnitude[0] = data->Magnitude1;
+    mFrequency[0] = data->Frequency1;
+    mSpeed[1] = data->Speed2 * ticks2secs(1.0f);
+    mMagnitude[1] = data->Magnitude2;
+    mFrequency[1] = data->Frequency2;
+    mSpeed[2] = data->Speed3 * ticks2secs(1.0f);
+    mMagnitude[2] = data->Magnitude3;
+    mFrequency[2] = data->Frequency3;
+    mSpeed[3] = data->Speed4 * ticks2secs(1.0f);
+    mMagnitude[3] = data->Magnitude4;
+    mFrequency[3] = data->Frequency4;
+}
+#endif
 
-INCLUDE_ASM("object/flagnode", func_0034AE68);
+INCLUDE_ASM("object/flagnode", __9cFlagNodeiP15tInstanceRecordP13tMakeFlagData);
+#ifdef SKIP_ASM
+cFlagNode::cFlagNode(const int id, tInstanceRecord* instance, tMakeFlagData* data)
+    : cInstanceNode(id, static_cast<tObjNodeType>(0xA), instance)
+{
+    instance->m_iFlags = (instance->m_iFlags & ~2u) | 4;
+    tFlagState state(data);
+    cObjectInterface::getFlagManager()->AddFlag(instance, &state);
+}
+#endif
+
+INCLUDE_ASM("object/flagnode", __9cFlagNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cFlagNode::cFlagNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+{
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", _$_9cFlagNode);
+#ifdef SKIP_ASM
+cFlagNode::~cFlagNode()
+{
+    cObjectInterface::getFlagManager()->RemoveFlag(Instance);
+}
+#endif
 
-INCLUDE_ASM("object/flagnode", func_0034AEF8);
+INCLUDE_ASM("object/flagnode", writeToReplayFrame__9cFlagNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cFlagNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+}
+#endif
 
-INCLUDE_ASM("object/flagnode", func_0034AF18__Fv);
+INCLUDE_ASM("object/flagnode", render__9cFlagNode);
+#ifdef SKIP_ASM
+void cFlagNode::render()
+{
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", __13tFlagSetState);
 #ifdef SKIP_ASM

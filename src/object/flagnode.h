@@ -5,6 +5,7 @@
 #include "object/objnode.h"
 #include "vector.h"
 #include "wscript/wscriptman.h"
+#include "object/instancenode.h"
 
 struct tInstanceRecord;
 
@@ -26,6 +27,36 @@ public:
     virtual void Update(t3Vector* verts);
 };
 
+// What a script asks for to make a flag (PSP layout).
+struct tMakeFlagData {
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int BaseSideHeld;
+    /* 0x08 */ int OppositeSideHeld;
+    /* 0x0C */ int PerpSideHeld;
+    /* 0x10 */ float Speed1;
+    /* 0x14 */ float Magnitude1;
+    /* 0x18 */ float Frequency1;
+    /* 0x1C */ float Speed2;
+    /* 0x20 */ float Magnitude2;
+    /* 0x24 */ float Frequency2;
+    /* 0x28 */ float Speed3;
+    /* 0x2C */ float Magnitude3;
+    /* 0x30 */ float Frequency3;
+    /* 0x34 */ float Speed4;
+    /* 0x38 */ float Magnitude4;
+    /* 0x3C */ float Frequency4;
+    /* 0x40 */ float LowWindX;
+    /* 0x44 */ float LowWindY;
+    /* 0x48 */ float LowWindZ;
+    /* 0x4C */ float HighWindX;
+    /* 0x50 */ float HighWindY;
+    /* 0x54 */ float HighWindZ;
+    /* 0x58 */ float MinWindFactor;
+    /* 0x5C */ float UScroll;
+    /* 0x60 */ float VScroll;
+    /* 0x64 */ int OverSaturate;
+};
+
 // How a kind of flag moves (PSP layout). Size 0x58.
 struct tFlagState {
     /* 0x00 */ char mBaseSideHeld;
@@ -40,6 +71,9 @@ struct tFlagState {
     /* 0x4C */ float mMinWindFactor;
     /* 0x50 */ float mUScrollRate;
     /* 0x54 */ float mVScrollRate;
+
+    tFlagState() {}
+    tFlagState(tMakeFlagData* data);
 };
 
 // What identifies a set's kind of flag and how many flags it holds. Size 0x60.
@@ -81,6 +115,16 @@ public:
     /* 0x94 */ tInstanceRecord* mInstances[60];
     // vtable pointer at 0x184
     virtual ~cFlagSet();
+};
+
+// The node of a flag instance. Retail vtable 0x48FC10.
+class cFlagNode : public cInstanceNode {
+public:
+    cFlagNode(const int id, tInstanceRecord* instance, tMakeFlagData* data);
+    cFlagNode(const int id, cBxReplayFrame* data);
+    virtual ~cFlagNode();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void render();
 };
 
 // Keeps all the flags of the world. Only the members used by decompiled code are declared.
