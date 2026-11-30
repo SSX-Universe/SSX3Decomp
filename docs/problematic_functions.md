@@ -829,3 +829,9 @@ registers and instruction order.
 
 The camera helpers' "t4Vector::ZAxis address" difference is solved: the VU0 vector operators in include/vector.h take
 their vectors with the "o" (offsettable memory) constraint, so a global's address is formed in a register as in retail.
+
+## sound/icepick/worldsound: three partials
+- `ResolveAudioFile__11cWorldSoundPcG11tResourceID` (94.79%): the `instances` address is computed one instruction later than retail, and two loop-invariant copies swap places. Declaration order of `instances` and `numInstances` was tried both ways.
+- `AddInstanceToGrid__11cWorldSoundP14tInstanceAudio` (88.06%): `RemoveInstanceFromGrid` matches with the same box expression, but here retail loads the nash pointer and stores `Unknown08 = 5` around the box loads in another order. Local game, nash and box variants were tried.
+- `update__17cAudioOverlapListRC8t4Vector` (98.39%): one `lq` of the difference vector is scheduled before the 10.0f constant load instead of after it.
+- Not attempted: `CalcAudioVolumeBox` (246 instructions, oriented-box cross products) and `TriggerGridAudioNode` (546).
