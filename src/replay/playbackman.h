@@ -56,6 +56,7 @@ public:
     void stopPerform();
     void restoreFrame();
     void startPreview();
+    int func_0026CAF8(unsigned int id); // non-zero when it has something for this mission ID
     void saveFrame();
     bool isRecord() const;
     bool isPreview() const { return State == 1; } // PSP name

@@ -89,6 +89,8 @@ public:
     void func_002906B8();
     // A rider finish sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::updateFinishTest calls it with 2.
     void func_002A3C00(cRider* rider, int unknown);
+    void BigChallengeBegin(unsigned int missionId); // PSP name
+    void BigChallengeFailed(bool cancelled);        // PSP name
     // Empty on the PS2.
     void HandleWipeoutTumble(cBankMonitorInstance* instance, float value);
     void HandleWipeoutSlide(cBankMonitorInstance* instance, float value);

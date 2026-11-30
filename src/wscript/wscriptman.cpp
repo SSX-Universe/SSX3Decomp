@@ -27,6 +27,10 @@
 #include "sound/ssxaudio.h"
 #include "be/beintnewrace.h"
 #include "be/beintecon.h"
+#include "intersect/intersectinfo.h"
+#include "ai/being.h"
+#include "be/belibrary.h"
+#include "visualfx/avalanche.h"
 
 INCLUDE_ASM("wscript/wscriptman", __11cWScriptMan);
 
@@ -138,8 +142,57 @@ void cWScriptMan::activeSection(unsigned int sectionId)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", setupMissions__11cWScriptMan);
+#ifdef SKIP_ASM
+// Adds every section's missions in a mode-4 race with one player, then loads the location's playbacks.
+void cWScriptMan::setupMissions()
+{
+    SSXApp->getGame()->getPlaybackMan()->purgeLocation();
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getGameMode() == 4 && SSXApp->getGame()->getAI()->getNumPlayers() == 1) {
+        int numSections = World->getNumSections();
+        for (int section = 0; section < numSections; section++) {
+            int numMissions = World->getNumMissionScripts(section);
+            const tWScriptMissionData* missions = World->getMissionScripts(section);
+            for (int i = 0; i < numMissions; i++) {
+                addProcess(section, &missions[i], (section << 16) + section, false);
+            }
+        }
+        SSXApp->getGame()->getPlaybackMan()->initLocation(race->getLocation()->fileName);
+    }
+    updateWorld();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", updateWorld__11cWScriptMan);
+#ifdef SKIP_ASM
+// Runs the world-update script of every mission but the local one, each on a temporary table.
+void cWScriptMan::updateWorld()
+{
+    int numSections = World->getNumSections();
+    for (int section = 0; section < numSections; section++) {
+        int numMissions = World->getNumMissionScripts(section);
+        const tWScriptMissionData* missions = World->getMissionScripts(section);
+        for (int i = 0; i < numMissions; i++) {
+            if (missions[i].ProcessId != LocalMissionId) {
+                luno::cLunoTable* table = new ("SetupLocalTable", 0x20000000, 0) luno::cLunoTable(8);
+                const char* code = getScriptCode(missions[i].MissionScriptId[3]);
+                if (code) {
+                    luno::cLunoFunc func(code, 0);
+                    luno::cLunoVar result;
+                    luno::cLunoVM vm;
+                    vm.run(func, *table, result);
+                }
+                delete table;
+            }
+        }
+    }
+    Inst = 0;
+    CollideInfo = 0;
+    IntersectInfo = 0;
+    CurrentProcess = 0;
+    CurrentTask = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", purgeMissions__11cWScriptMan);
 #ifdef SKIP_ASM
@@ -197,8 +250,97 @@ void cWScriptMan::initMissions()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", processLocalMissionCmd__11cWScriptMan);
+#ifdef SKIP_ASM
+// Carries out the pending local-mission command.
+void cWScriptMan::processLocalMissionCmd()
+{
+    switch (LocalMissionCmd) {
+    case 1:
+        updateWorld();
+        doMissionCmd(LocalMissionCmdId, 1, 0);
+        cAudioInterface::bxAudio()->BigChallengeBegin(LocalMissionId);
+        SSXApp->getGame()->getReplay()->startRace();
+        break;
+    case 2:
+        doMissionCmd(LocalMissionCmdId, 3, 0);
+        break;
+    case 3:
+        doMissionCmd(LocalMissionCmdId, 0x12, 0);
+        updateWorld();
+        cAudioInterface::bxAudio()->BigChallengeFailed(true);
+        break;
+    case 4:
+        doMissionCmd(LocalMissionCmdId, 5, 0);
+        updateWorld();
+        cAudioInterface::bxAudio()->BigChallengeFailed(true);
+        break;
+    case 5:
+        SSXApp->getGame()->getPlaybackMan()->startPreview();
+        doMissionCmd(LocalMissionCmdId, 1, 1);
+        updateWorld();
+        break;
+    case 6:
+        doMissionCmd(LocalMissionCmdId, 0x12, 0);
+        updateWorld();
+        break;
+    }
+    LocalMissionCmd = 0;
+    LocalMissionCmdId = 0xFFFFFFFF;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", update__11cWScriptMan);
+#ifdef SKIP_ASM
+// Runs the pending mission command, starts the added processes, then hands the events to the active
+// processes and updates them.
+void cWScriptMan::update()
+{
+    processLocalMissionCmd();
+    MissionPointsEnable = false;
+    MissionCountEnable = false;
+    MissionTicksEnable = false;
+    MissionHeightEnable = false;
+    MissionTrickEnable = false;
+
+    cWScriptProcess* process;
+    while ((process = AddList.removeHead()) != 0) {
+        IdleList.addProcess(process);
+        startProcess(process);
+    }
+
+    tWScriptEventList events = Events;
+    Events.NumEvents = 0;
+    for (int i = 0; i < events.NumEvents; i++) {
+        tWScriptEvent& event = events.Events[i];
+        if (static_cast<unsigned short>(event.EventId) == 0) {
+            Inst = World->getInstanceResource(event.InstId);
+        }
+        cWScriptProcess* next = ActiveList.getHead();
+        while (next) {
+            cWScriptProcess* current = next;
+            next = current->getNext();
+            CurrentProcess = current;
+            if (event.EventId & 0x20000) {
+                current->dispatchProcessEvent(event);
+            }
+            if (event.EventId & 0x10000) {
+                current->dispatchTaskEvent(event);
+            }
+        }
+        Inst = 0;
+        CurrentProcess = 0;
+    }
+
+    cWScriptProcess* next = ActiveList.getHead();
+    while (next) {
+        cWScriptProcess* current = next;
+        next = current->getNext();
+        CurrentProcess = current;
+        current->update();
+    }
+    CurrentProcess = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", addProcess__11cWScriptManUiPC19tWScriptProcessDatab);
 #ifdef SKIP_ASM
@@ -230,9 +372,37 @@ cWScriptMission* cWScriptMan::addProcess(unsigned int sectionId, const tWScriptM
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_00309618);
+INCLUDE_ASM("wscript/wscriptman", func_00309618__11cWScriptManUi);
+#ifdef SKIP_ASM
+// Deletes the process with this ID.
+void cWScriptMan::func_00309618(unsigned int processId)
+{
+    cWScriptProcess* process;
+    if ((process = ActiveList.findProcess(processId)) != 0) {
+        ActiveList.removeProcess(process);
+        delete process;
+    } else if ((process = AddList.findProcess(processId)) != 0) {
+        AddList.removeProcess(process);
+        delete process;
+    } else if ((process = IdleList.findProcess(processId)) != 0) {
+        IdleList.removeProcess(process);
+        delete process;
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_003096F0);
+INCLUDE_ASM("wscript/wscriptman", func_003096F0__11cWScriptManP15cWScriptProcess);
+#ifdef SKIP_ASM
+// Unlinks the process from whichever list holds it.
+void cWScriptMan::func_003096F0(cWScriptProcess* process)
+{
+    if (!ActiveList.removeProcess(process)) {
+        if (!IdleList.removeProcess(process)) {
+            AddList.removeProcess(process);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", startProcess__11cWScriptManP15cWScriptProcess);
 #ifdef SKIP_ASM
@@ -394,7 +564,21 @@ void cWScriptMan::runScript(const tResourceID& scriptId)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_00309D20);
+INCLUDE_ASM("wscript/wscriptman", func_00309D20__11cWScriptManRC11tResourceIDP15tInstanceRecord);
+#ifdef SKIP_ASM
+// runScript with the given instance as the current one.
+void cWScriptMan::func_00309D20(const tResourceID& scriptId, tInstanceRecord* instance)
+{
+    tInstanceRecord* previous = Inst;
+    Inst = instance;
+    luno::cLunoFunc func(World->getWScriptScript(scriptId), 0);
+    luno::cLunoVar result;
+    const luno::cLunoTable* table = GlobalTables[scriptId.m_Section];
+    luno::cLunoVM vm;
+    vm.run(func, *table, result);
+    Inst = previous;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", isFunc__C11cWScriptManUiUi);
 #ifdef SKIP_ASM
@@ -423,8 +607,93 @@ void cWScriptMan::runFunc(unsigned int sectionId, unsigned int funcId)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", runGlobalScripts__11cWScriptMan);
+#ifdef SKIP_ASM
+// Runs the global scripts of every fully loaded section, with no being.
+void cWScriptMan::runGlobalScripts()
+{
+    cAvalanche::reset();
+    for (int i = 0; i < 1; i++) {
+        CollectPools[i].init();
+    }
+    int being = Being;
+    Being = -1;
+    Inst = 0;
+    CollideInfo = 0;
+    IntersectInfo = 0;
+    CurrentProcess = 0;
+    CurrentTask = 0;
+    int numSections = World->getNumSections();
+    for (int section = 0; section < numSections; section++) {
+        if (World->getWScriptCache()->isResolved(section)) {
+            const tWScriptGlobalData* scripts = World->getGlobalScripts(section);
+            if (scripts) {
+                int numScripts = World->getNumGlobalScripts(section);
+                for (int i = 0; i < numScripts; i++, scripts++) {
+                    runScript(scripts->ScriptId);
+                }
+            }
+        }
+    }
+    Being = being;
+    CollideInfo = 0;
+    IntersectInfo = 0;
+    CurrentProcess = 0;
+    CurrentTask = 0;
+    Inst = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", doOnCollideScript__11cWScriptManPC12tCollideInfoPC14tIntersectInfoP6cBeing);
+#ifdef SKIP_ASM
+// 99.89%: the script ID's stack slot. See docs/problematic_functions.md.
+// Runs the collision script of the instance a being hit, unless it is a rider who didn't finish.
+void cWScriptMan::doOnCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
+{
+    int previous = Being;
+    Being = being->getAIIndex();
+    Inst = intersect->Inst;
+    CollideInfo = collide;
+    IntersectInfo = intersect;
+    if (being->isHuman()) {
+        if (SSXApp->getGame()->getCurrentState() != 4 && static_cast<cRider*>(being)->getDidNotFinish()) {
+            Being = previous;
+            CollideInfo = 0;
+            IntersectInfo = 0;
+            Inst = 0;
+            return;
+        }
+        eventCollide(Inst->m_RID);
+    }
+    {
+        tResourceID scriptId = World->getWScriptHeaderId(Inst, 2);
+        if (scriptId != tResourceID::Invalid()) {
+            if (!CurrentProcess && !CurrentTask) {
+                runScript(scriptId);
+            } else {
+                luno::cLunoFunc func(World->getWScriptScript(scriptId), 0);
+                luno::cLunoVar result;
+                luno::cLunoVM vm;
+                luno::cLunoTable* table =
+                    CurrentTask ? CurrentTask->Process->getLocalTable() : CurrentProcess->getLocalTable();
+                if (table) {
+                    vm.run(func, *table, result);
+                } else {
+                    table = new ("SetupLocalTable", 0x20000000, 0) luno::cLunoTable(8);
+                    vm.run(func, *table, result);
+                    delete table;
+                }
+            }
+        }
+        if (Inst->m_pActiveNode) {
+            Inst->m_pActiveNode->setDebounce(0.5f);
+        }
+    }
+    Being = previous;
+    CollideInfo = 0;
+    IntersectInfo = 0;
+    Inst = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", hasOnFocusScript__C11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -547,9 +816,27 @@ void cWScriptMan::doOnExpireScript(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A610);
+INCLUDE_ASM("wscript/wscriptman", func_0030A610__11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Runs the instance's script of header type 0.
+void cWScriptMan::func_0030A610(tInstanceRecord* instance)
+{
+    Inst = instance;
+    tResourceID scriptId = World->getWScriptHeaderId(instance, 0);
+    if (scriptId != tResourceID::Invalid()) {
+        runScript(scriptId);
+    }
+    Inst = 0;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A660);
+INCLUDE_ASM("wscript/wscriptman", func_0030A660__11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+bool cWScriptMan::func_0030A660(tInstanceRecord* instance)
+{
+    return World->getWScriptHeaderId(instance, 5) != tResourceID::Invalid();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", doOnFrameUpdateScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -585,8 +872,201 @@ void cWScriptMan::advanceToTask(unsigned int taskId)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", doProcessCmd__11cWScriptManUii);
+#ifdef SKIP_ASM
+// Starts, stops or ends the process with this ID (the current one for 0xFFFFFFFF).
+void cWScriptMan::doProcessCmd(unsigned int processId, int cmd)
+{
+    cWScriptProcess* process = CurrentProcess;
+    switch (cmd) {
+    case 1:
+        if (processId != 0xFFFFFFFF) {
+            process = IdleList.findProcess(processId);
+        }
+        if (process) {
+            startProcess(process);
+        }
+        break;
+    case 0:
+        if (processId != 0xFFFFFFFF) {
+            process = ActiveList.findProcess(processId);
+        }
+        if (process) {
+            stopProcess(process);
+        }
+        break;
+    case 2:
+        if (processId != 0xFFFFFFFF) {
+            process = ActiveList.findProcess(processId);
+        }
+        if (process) {
+            process->endTask();
+        }
+        break;
+    case 0x12:
+        if (processId != 0xFFFFFFFF) {
+            process = ActiveList.findProcess(processId);
+        }
+        if (process) {
+            process->end();
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", doMissionCmd__11cWScriptManUiii);
+#ifdef SKIP_ASM
+// Runs a mission command. Commands 12 to 16 and 19 are queries that return their answer. Outside a mode-4
+// race with one player only commands 15 and 19 work.
+int cWScriptMan::doMissionCmd(unsigned int missionId, int cmd, int being)
+{
+    bool always = false;
+    if (cmd == 0xF || cmd == 0x13) {
+        always = true;
+    }
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (!always) {
+        if (race->getGameMode() != 4 || SSXApp->getGame()->getAI()->getNumPlayers() != 1) {
+            return 0;
+        }
+    }
+
+    int previous = Being;
+    if (being != -1) {
+        Being = being;
+    }
+
+    switch (cmd) {
+    case 0:
+    case 1:
+    case 2:
+    case 0x12:
+        doProcessCmd(missionId, cmd);
+        break;
+    case 8:
+    case 9:
+    case 0xB:
+        if (!SSXApp->getGame()->getReplay()->isPlayback()) {
+            MissionMenuQueue.addEntry(missionId, cmd, Being);
+        }
+        break;
+    }
+
+    int result = 0;
+    cWScriptMission* mission = getCurrentMission();
+    cBEMissionInterface* missions = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    switch (cmd) {
+    case 0:
+    case 1:
+    case 2:
+        break;
+    case 3:
+        if (missionId != 0xFFFFFFFF) {
+            mission = ActiveList.findMission(missionId);
+            if (!mission) {
+                mission = IdleList.findMission(missionId);
+            }
+        }
+        if (mission) {
+            mission->missionRestart();
+            cAudioInterface::bxAudio()->BigChallengeBegin(missionId);
+        }
+        break;
+    case 4:
+        if (missionId != 0xFFFFFFFF) {
+            mission = ActiveList.findMission(missionId);
+        }
+        if (mission) {
+            mission->processComplete();
+        }
+        break;
+    case 5:
+        if (missionId != 0xFFFFFFFF) {
+            mission = ActiveList.findMission(missionId);
+        }
+        if (mission) {
+            mission->missionFail();
+            cAudioInterface::bxAudio()->BigChallengeFailed(false);
+        }
+        break;
+    case 0x11:
+        if (missionId != 0xFFFFFFFF) {
+            mission = ActiveList.findMission(missionId);
+            if (!mission) {
+                mission = IdleList.findMission(missionId);
+            }
+        }
+        if (mission) {
+            mission->missionUpdateWorld();
+        }
+        break;
+    case 0xD:
+        if (missionId == 0xFFFFFFFF) {
+            if (mission) {
+                missionId = mission->getProcessId();
+            }
+        }
+        if (missionId != 0xFFFFFFFF) {
+            result = missions->isMissionLocked(missionId) != 0;
+        }
+        break;
+    case 0xC:
+        if (missionId == 0xFFFFFFFF) {
+            if (mission) {
+                missionId = mission->getProcessId();
+            }
+        }
+        if (missionId != 0xFFFFFFFF) {
+            result = missions->isMissionReady(missionId) != 0;
+        }
+        break;
+    case 0x10:
+        if (missionId == 0xFFFFFFFF) {
+            if (mission) {
+                missionId = mission->getProcessId();
+            }
+        }
+        if (missionId != 0xFFFFFFFF && LocalMissionCmd != 1 && !isLocalMissionActive()) {
+            if (missions->isMissionShowIcon(missionId)) {
+                result = 1;
+            }
+        }
+        break;
+    case 0x13:
+        if (missionId == 0xFFFFFFFF) {
+            if (mission) {
+                missionId = mission->getProcessId();
+            }
+        }
+        if (missionId != 0xFFFFFFFF) {
+            result = missions->getNextMissionID(missionId) == 0xFFFFFFFF;
+        }
+        break;
+    case 0xE:
+        if (missionId == 0xFFFFFFFF) {
+            if (mission) {
+                missionId = mission->getProcessId();
+            }
+        }
+        if (missionId != 0xFFFFFFFF) {
+            result = missions->isMissionAvailable(missionId) != 0;
+        }
+        break;
+    case 0xF:
+        if (missionId == 0xFFFFFFFF) {
+            if (mission) {
+                missionId = mission->getProcessId();
+            }
+        }
+        if (missionId != 0xFFFFFFFF) {
+            result = missions->isMissionCompleted(missionId) != 0;
+        }
+        break;
+    }
+    Being = previous;
+    return result;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", runScriptCode__11cWScriptManP15cWScriptProcessPCc);
 #ifdef SKIP_ASM
@@ -897,9 +1377,27 @@ bool cProcessList::findProcess(cWScriptProcess* process) const
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B458);
+INCLUDE_ASM("wscript/wscriptman", func_0030B458__11cWScriptManUi);
+#ifdef SKIP_ASM
+cWScriptMission* cWScriptMan::func_0030B458(unsigned int processId)
+{
+    cWScriptMission* mission;
+    if ((mission = ActiveList.findMission(processId)) != 0) {
+        return mission;
+    }
+    if ((mission = IdleList.findMission(processId)) != 0) {
+        return mission;
+    }
+    return AddList.findMission(processId);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", func_0030B4B8__Fv);
+#ifdef SKIP_ASM
+void func_0030B4B8()
+{
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", updateMissionPoints__11cWScriptManii);
 #ifdef SKIP_ASM
@@ -961,9 +1459,32 @@ void cWScriptMan::startLocalMission()
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B590);
+INCLUDE_ASM("wscript/wscriptman", func_0030B590__11cWScriptMan);
+#ifdef SKIP_ASM
+// Starts the current local mission's playback, if there is one for it.
+bool cWScriptMan::func_0030B590()
+{
+    SSXApp->getGame()->getPlaybackMan()->stop();
+    SSXApp->getGame()->getReplay()->reset();
+    if (SSXApp->getGame()->getPlaybackMan()->func_0026CAF8(LocalMissionId)) {
+        LocalMissionCmd = 5;
+        LocalMissionCmdId = LocalMissionId;
+        return true;
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B608);
+INCLUDE_ASM("wscript/wscriptman", func_0030B608__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::func_0030B608()
+{
+    SSXApp->getGame()->getPlaybackMan()->stop();
+    SSXApp->getGame()->getPlaybackMan()->reset();
+    LocalMissionCmd = 6;
+    LocalMissionCmdId = LocalMissionId;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", cancelLocalMission__11cWScriptMan);
 #ifdef SKIP_ASM
@@ -1121,6 +1642,31 @@ void cWScriptMan::collectInst(unsigned int poolId, tResourceID* instIds, int cou
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", writeToReplayFrame__11cWScriptManP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cWScriptMan::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(this), 0x28C);
+    for (int i = 0; i < 1; i++) {
+        CollectPools[i].writeToReplayFrame(frame);
+    }
+    writeReplayProcessList(ActiveList, frame);
+    writeReplayProcessList(AddList, frame);
+    int numTables = 0;
+    for (int i = 0; i < 50; i++) {
+        if (GlobalTables[i]) {
+            numTables++;
+        }
+    }
+    frame->write(reinterpret_cast<const char*>(&numTables), sizeof(numTables));
+    for (int table = 0; table < 50; table++) {
+        if (GlobalTables[table]) {
+            frame->write(reinterpret_cast<const char*>(&table), sizeof(table));
+            const char* base = reinterpret_cast<const char*>(World->getWScriptCache()->getScriptBase(table));
+            GlobalTables[table]->writeToReplayFrame(frame, base);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", writeReplayProcessList__11cWScriptManRC12cProcessListP15cReplayFramePtr);
 #ifdef SKIP_ASM
@@ -1198,6 +1744,62 @@ void cWScriptMan::readReplayProcessList(cProcessList& list, cReplayFramePtr* fra
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", checkGate__11cWScriptManG11tResourceIDN21);
+#ifdef SKIP_ASM
+// 95.75%: the second lookup's shape and some registers. See docs/problematic_functions.md.
+// How the current being stands to the gate instance gate between from and to (either may be invalid):
+// 1 while it is intersecting, 0 while it is near enough to the gate, otherwise -1.
+int cWScriptMan::checkGate(tResourceID from, tResourceID gate, tResourceID to)
+{
+    tInstanceRecord* gateInstance = 0;
+    tInstanceRecord* fromInstance = 0;
+    tInstanceRecord* toInstance = 0;
+    if (from != tResourceID::Invalid()) {
+        fromInstance = cWorld::getTheWorld()->getInstanceResource(from);
+    }
+    if (gate != tResourceID::Invalid()) {
+        gateInstance = cWorld::getTheWorld()->getInstanceResource(gate);
+    }
+    if (to != tResourceID::Invalid()) {
+        toInstance = cWorld::getTheWorld()->getInstanceResource(to);
+    }
+
+    cRider* being = SSXApp->getGame()->getAI()->getRider(Being);
+    if (being->isIntersecting()) {
+        return 1;
+    }
+    const t4Vector& position = being->getPosition();
+
+    float distance;
+    float limit;
+    float factor;
+    if (fromInstance) {
+        factor = 1.1f;
+        distance = ~(position - fromInstance->m_fmTransform.getOffset());
+        limit = ~(gateInstance->m_fmTransform.getOffset() - fromInstance->m_fmTransform.getOffset()) * factor;
+    } else {
+        factor = 1.5f;
+        distance = ~(position - gateInstance->m_fmTransform.getOffset());
+        limit = ~(toInstance->m_fmTransform.getOffset() - gateInstance->m_fmTransform.getOffset()) * factor;
+    }
+    if (distance <= limit) {
+        return 0;
+    }
+
+    if (toInstance) {
+        factor = 1.1f;
+        distance = ~(position - toInstance->m_fmTransform.getOffset());
+        limit = ~(toInstance->m_fmTransform.getOffset() - gateInstance->m_fmTransform.getOffset()) * factor;
+    } else {
+        factor = 1.5f;
+        distance = ~(position - gateInstance->m_fmTransform.getOffset());
+        limit = ~(gateInstance->m_fmTransform.getOffset() - fromInstance->m_fmTransform.getOffset()) * factor;
+    }
+    if (distance <= limit) {
+        return 0;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", init__12cCollectPool);
 #ifdef SKIP_ASM
