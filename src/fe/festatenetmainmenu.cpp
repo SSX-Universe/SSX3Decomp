@@ -130,8 +130,22 @@ cFEStateOnlineAgreement::cFEStateOnlineAgreement() : cFEStateNet(0, 0)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onCreateScreen__23cFEStateOnlineAgreement);
+#ifdef SKIP_ASM
+void cFEStateOnlineAgreement::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("259Online_Agreement"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        func_001C0540();
+    }
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("AgreementMenu")));
+    if (menu) {
+        menu->mDisableDirSound = 1;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C0540);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C0540__23cFEStateOnlineAgreement);
 
 INCLUDE_ASM("fe/festatenetmainmenu", _$_23cFEStateOnlineAgreement);
 #ifdef SKIP_ASM

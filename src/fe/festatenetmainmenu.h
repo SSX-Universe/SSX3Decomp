@@ -43,6 +43,8 @@ public:
     virtual void func_001DE868(cUIState* popup);
     virtual int func_001A8E40(int event, void* data);
 
+    void func_001C0540(); // loads the agreement text (unnamed)
+
     /* 0x6D0 */ unsigned int* Unknown6D0; // the agreement's string IDs (new[]), freed by the destructor
     /* 0x6D4 */ unsigned int Unknown6D4; // how many
     /* 0x6D8 */ unsigned int Unknown6D8; // how many onUpdate has added to the scroll text

@@ -2564,6 +2564,7 @@ __23cFEStateOnlineAgreementP9cUIEngineP8cUIState = 0x001C03D0; //type:func
 __23cFEStateOnlineAgreementP9cUIEngine = 0x001C0418; //type:func
 __23cFEStateOnlineAgreement = 0x001C0460; //type:func
 onCreateScreen__23cFEStateOnlineAgreement = 0x001C04A8; //type:func
+func_001C0540__23cFEStateOnlineAgreement = 0x001C0540; //type:func
 _$_23cFEStateOnlineAgreement = 0x001C0A28; //type:func
 onUpdate__23cFEStateOnlineAgreement = 0x001C0A80; //type:func
 onWidgetMenu__23cFEStateOnlineAgreementP7cUIMenuUiUi = 0x001C0B08; //type:func

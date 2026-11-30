@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,585 | 50.21% |
+| Matching | 7,586 | 50.22% |
 | Partial | 174 | 1.15% |
-| Not started | 7,348 | 48.64% |
+| Not started | 7,347 | 48.63% |
 | **Total** | **15,107** | |
 
-Code matched: 1,110,232 of 3,330,556 bytes (33.33%).
+Code matched: 1,110,384 of 3,330,556 bytes (33.34%).
 
 ## Per-file summary
 
@@ -49,8 +49,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 64 | 0 | 3 | 67 |
 | `sound/ssxAudio` | 61 | 2 | 20 | 83 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
+| `fe/festatenetmainmenu` | 56 | 3 | 29 | 88 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
-| `fe/festatenetmainmenu` | 55 | 3 | 30 | 88 |
 | `main/visualeffectsmenu` | 58 | 0 | 22 | 80 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
 | `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
@@ -26138,7 +26138,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-55 matching, 3 partial, 30 not started (88 total)
+56 matching, 3 partial, 29 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26157,6 +26157,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetQuickMessages::func_001C2C50(cUIState *, unsigned int)` | Matching | 99.60% | 200 |
 | `cFEStateOnlineAgreement::~cFEStateOnlineAgreement(void)` | Matching | 99.55% | 88 |
 | `cFEStateNetNews::onWidgetCreate(cUIThing *)` | Matching | 99.55% | 88 |
+| `cFEStateOnlineAgreement::onCreateScreen` | Matching | 99.47% | 152 |
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(cUIEngine *)` | Matching | 99.44% | 72 |
 | `cFEStateOnlineAgreement::onWidgetCreate(cUIThing *)` | Matching | 99.44% | 72 |
 | `cFEStateNetSSXWorld::cFEStateNetSSXWorld(cUIEngine *)` | Matching | 99.38% | 64 |
