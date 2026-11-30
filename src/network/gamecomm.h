@@ -24,6 +24,8 @@ struct tGameCommQueue {
     // The oldest packet, or 0 when there is none.
     tGameCommPacket* top() const { return mTail < mHead ? mQueue[mTail % 32] : 0; }
     tGameCommPacket* pop() { return mQueue[mTail++ % 32]; }
+    bool full() const { return mHead - mTail >= 31; }
+    void push(tGameCommPacket* packet) { mQueue[mHead++ % 32] = packet; }
 
     /* 0x00 */ int mHead;
     /* 0x04 */ int mTail;
@@ -93,6 +95,9 @@ public:
     // Takes the next received packet of this type and returns its data size; 0 if there is none. (No player ID
     // on the PS2.)
     int readPacket(int type, void* pData, int size);
+    // Unnamed (see docs/unnamed_symbols.md).
+    bool func_00258160(void* pData, int size);
+    void func_002583A8(unsigned int address, int seconds);
     void func_00257CD8(); // see docs/unnamed_symbols.md
     void asyncWrite(void* pData, int size);
     void asyncWriteUpdate();
@@ -175,7 +180,11 @@ public:
     /* 0x0AC */ bool mLoading; // when set, updateDisplayError does nothing
     /* 0x0B0 */ float Unknown0B0; // checkErrors reports an error at 3600.0f
     /* 0x0B4 */ int Unknown0B4; // checkActive counts it each time Unknown0A8 reaches 10
-    /* 0x0B8 */ char Unknown0B8[0x5C];
+    // The ping requests (descriptive names).
+    /* 0x0B8 */ int mNumPings;
+    /* 0x0BC */ int Unknown0BC;
+    /* 0x0C0 */ unsigned int mPingAddress;
+    /* 0x0C4 */ int mPingIDs[20];
     /* 0x114 */ float mNetLatency[2];
     /* 0x11C */ float mLatency;
     /* 0x120 */ int mNumSamples;
@@ -184,7 +193,8 @@ public:
     /* 0x12C */ char* mAsyncWriteData; // 0 once the asynchronous write is done
     /* 0x130 */ int mAsyncWriteSize;
     /* 0x134 */ tGameCommPacket* mPacketCache; // placed by the PSP destructor order
-    /* 0x138 */ char Unknown138[0x8];
+    /* 0x138 */ int mPingTimer; // descriptive name
+    /* 0x13C */ int Unknown13C;
     /* 0x140 */ ProtoPingRefT* mPing; // descriptive name
     /* 0x144 */ tGameCommQueue mReadQueue[4]; // by packet type (the PSP has a player dimension too)
     /* 0x364 */ tGameCommQueue mWriteQueue;
