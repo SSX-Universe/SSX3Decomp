@@ -8,7 +8,7 @@ INCLUDE_ASM("_Unknown/cRider_checkForPrewind", checkForPrewind__6cRiderbT1);
 bool cRider::checkForPrewind(bool pressed, bool force)
 {
     if (force) {
-        reinterpret_cast<cCheatFX*>(RiderHandler->CheatFX)->setCheatInput(1);
+        RiderHandler->setCheatInput(1);
     }
     if ((JumpHeldSec == 0.0f && pressed) || force) {
         if (getControlState() == CS_BoardPress) {

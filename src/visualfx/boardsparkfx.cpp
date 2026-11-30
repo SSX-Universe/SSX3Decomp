@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("visualfx/boardsparkfx", __13cBoardSparkFX);
+INCLUDE_ASM("visualfx/boardsparkfx", __13cBoardSparkFXi);
 
 INCLUDE_ASM("visualfx/boardsparkfx", func_002DA8E8);
 

@@ -274,20 +274,20 @@ class cRider : public cRiderState, public cBeing, public cScriptObjRider {
 public:
     cRider();
     virtual ~cRider(); // slot 1 of the rider and cScriptObject vtables (0x11B978)
-    // Virtual slots 9 to 20 of its vtable (0x459C18): 9 to 15 are cBeing's, 16 to 20 its own. Slot 16
-    // isn't declared with its real signature yet; the base versions of 17 and 18 are empty (see
-    // docs/unnamed_symbols.md).
+    // Virtual slots 9 to 20 of its vtable (0x459C18): 9 to 15 are cBeing's, 16 to 20 its own. The base
+    // versions of 16 to 19 are empty; cPlayer's drive the pad rumble (see docs/unnamed_symbols.md).
     bool isComputer() const; // slot 9 (cBeing); true when Human is false
     virtual void transport(const t4Matrix& mat); // slot 10
     virtual void initForMission(const t4Matrix& mat); // slot 12
     virtual void flagEventSpeedBoost(float seconds);          // slot 13
     virtual void flagEventTrickBoost(float seconds);          // slot 14
     virtual void flagEventTrickMultiplier(float multiplier); // slot 15
-    virtual void unknownSlot16();
+    virtual void func_00140C68(); // slot 16: empty on cRider; cPlayer stops the pad rumble
     virtual void func_00140C70(float speed);  // a wipeout hit the ground at this speed
     virtual void func_00140C78(float amount); // called while getting up, from 2 down to 0
-    virtual void unknownSlot19(); // 0x140C80
-    virtual void unknownSlot20(); // the vtable's last slot (0x411530)
+    virtual void func_00140C80(); // slot 19: empty on cRider; cPlayer updates the pad rumble
+    // Slot 20, the vtable's last (PSP name). Pure: cRider's entry is 0x411530, GCC's __pure_virtual.
+    virtual float scorePath(cAIPath* path) = 0;
     unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
     void updateTestSurface(); // empty on the PS2
     void updateTrackPath();

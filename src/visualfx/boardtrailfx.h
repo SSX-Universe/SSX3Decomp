@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
+#include "ai/rider.h"
 
 // The texture columns the board trails are drawn with (PSP names).
 class cBoardTrail {
@@ -24,12 +25,13 @@ struct tUnknownBoardTrailVertex {
     /* 0x0C */ char Unknown0C[0x24];
 };
 
-// A board's trail in the snow. Only the members reset() uses are declared; the PSP names are used.
-class cBoardTrailFX {
+// A board's trail in the snow (the PSP's cRiderHandler holds two as members; on the PS2 it is one of
+// cRiderHandler's bases). It derives from cRider virtually: its pointer to the shared cRider is at 0x0 (its
+// in-charge ctor __13cBoardTrailFXi builds the cRider at 0xF0). Only the members reset() uses are declared; the
+// PSP names are used.
+class cBoardTrailFX : virtual public cRider {
 public:
     void reset();
-
-    /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ float LeftRandWidth;
     /* 0x08 */ float RightRandWidth;
     /* 0x0C */ int BufId;

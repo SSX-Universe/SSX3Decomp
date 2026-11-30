@@ -32,6 +32,15 @@
 #include "ai/control/railslidecontrol.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerib);
+#ifdef SKIP_ASM
+cComputer::cComputer(bool isActor)
+{
+    if (isActor) {
+        Actor = true;
+    }
+    Init();
+}
+#endif
 
 INCLUDE_ASM("ai/computer", Init__9cComputer);
 #ifdef SKIP_ASM

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "visualfx/boardwakefx.h"
 
-INCLUDE_ASM("visualfx/boardwakefx", __12cBoardWakeFX);
+INCLUDE_ASM("visualfx/boardwakefx", __12cBoardWakeFXi);
 
 INCLUDE_ASM("visualfx/boardwakefx", func_002DCDA0);
 

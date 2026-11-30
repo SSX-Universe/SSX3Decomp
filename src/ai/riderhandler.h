@@ -24,6 +24,18 @@
 #include "ai/control/handplantcontrol.h"
 #include "ai/control/ubergrindcontrol.h"
 #include "ai/control/voidcontrol.h"
+#include "visualfx/boardwakefx.h"
+#include "visualfx/boardsparkfx.h"
+#include "visualfx/boardtrailfx.h"
+#include "visualfx/speedboostfx.h"
+#include "visualfx/trickboostfx.h"
+#include "visualfx/airstreamer.h"
+#include "visualfx/angerfx.h"
+#include "visualfx/playerindicatorfx.h"
+#include "visualfx/dynamicsprayfx.h"
+#include "visualfx/punchfx.h"
+#include "visualfx/cheatfx.h"
+#include "render/playerlights.h"
 
 
 
@@ -52,8 +64,21 @@ class cRiderHandler : public cGroundMotion,
                       public cFinishLineControl,
                       public cHandplantControl,
                       public cUberGrindControl,
-                      public cVoidControl {
+                      public cVoidControl,
+                      public cBoardWakeFX,
+                      public cBoardSparkFX,
+                      public cBoardTrailFX,
+                      public cSpeedBoostFX,
+                      public cTrickBoostFX,
+                      public cAirStreamerFX,
+                      public cAngerFX,
+                      public cPlayerIndicatorFX,
+                      public cDynamicSprayFX,
+                      public cPunchFX,
+                      public cCheatFX,
+                      public cPlayerLights {
 public:
+    cRiderHandler();
     // PSP names.
     void resetRiderFX();
     void updateRiderFX(bool unknown);
@@ -78,11 +103,11 @@ public:
     void updateControl(const tControlCmd& cmd);
 
     // 0x000-0x1C0: the six motion bases, 0x1C0-0x3B0: the fourteen control bases (offsets from the
-    // gain/loseMotionState and gain/loseControlState switches). Each reaches the shared cRider through its own
-    // pointer; cGroundMotion's is at 0x18.
-    /* 0x3B0 */ char Unknown3B0[0x970]; // the effect bases (cBoardWakeFX ... in the PSP) aren't declared yet
-    /* 0xD20 */ char CheatFX[0x10]; // the cCheatFX base in the PSP
-    /* 0xD30 */ char PlayerLights[0xB0]; // the cPlayerLights base in the PSP
+    // gain/loseMotionState and gain/loseControlState switches), 0x3B0-0xD30: the eleven effect bases (the order
+    // of the ctor calls; cBoardWakeFX 0x3B0, cBoardSparkFX 0x470, cBoardTrailFX 0x520, cSpeedBoostFX 0x610,
+    // cTrickBoostFX 0x9C0, cAirStreamerFX 0xAD0, cAngerFX 0xAF0, cPlayerIndicatorFX 0xB00, cDynamicSprayFX
+    // 0xB40, cPunchFX 0xC70, cCheatFX 0xD20), then cPlayerLights at 0xD30. Each base except cPlayerLights
+    // reaches the shared cRider through its own pointer; cGroundMotion's is at 0x18.
     /* 0xDE0 */ eMotionState MotionState;
     /* 0xDE4 */ eControlState ControlState;
     // vtable pointer at 0xDE8
