@@ -252,9 +252,9 @@ void luno::cLunoFunc::init(const char* chunk, int funcNum)
 }
 #endif
 
-INCLUDE_ASM("luno/lunotable", func_00226610);
+INCLUDE_ASM("luno/lunotable", castInt__CQ24luno8cLunoVar);
 
-INCLUDE_ASM("luno/lunotable", func_00226618);
+INCLUDE_ASM("luno/lunotable", castFloat__CQ24luno8cLunoVar);
 
 INCLUDE_ASM("luno/lunotable", castIndex__CQ24luno8cLunoVar);
 #ifdef SKIP_ASM

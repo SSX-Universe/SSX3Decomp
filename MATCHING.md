@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,460 | 42.76% |
-| Partial | 97 | 0.64% |
-| Not started | 8,550 | 56.60% |
+| Matching | 6,496 | 43.00% |
+| Partial | 103 | 0.68% |
+| Not started | 8,508 | 56.32% |
 | **Total** | **15,107** | |
 
-Code matched: 759,720 of 3,330,556 bytes (22.81%).
+Code matched: 769,648 of 3,330,556 bytes (23.11%).
 
 ## Per-file summary
 
@@ -61,6 +61,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintmission` | 43 | 0 | 9 | 52 |
 | `fe/fefullkeyboard` | 43 | 0 | 5 | 48 |
 | `fe/ovstatemap` | 43 | 0 | 16 | 59 |
+| `wscript/wscriptfunc` | 37 | 6 | 42 | 85 |
 | `ai/ai` | 40 | 0 | 20 | 60 |
 | `be/beintstat` | 40 | 0 | 7 | 47 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
@@ -1298,7 +1299,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boardtrailfx` | 1 | 0 | 2 | 3 |
 | `visualfx/transitions` | 1 | 0 | 0 | 1 |
 | `world/ps2chunkresolve` | 1 | 0 | 7 | 8 |
-| `wscript/wscriptfunc` | 1 | 0 | 84 | 85 |
 | `wscript/wscripttask` | 1 | 0 | 0 | 1 |
 
 ## Full per-file breakdown
@@ -31660,11 +31660,53 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptfunc`
 
-1 matching, 0 partial, 84 not started (85 total)
+37 matching, 6 partial, 42 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00303D88()` | Matching | 100.00% | 8 |
+| `func_00303D88(int)` | Matching | 100.00% | 8 |
+| `CurrentTaskFunc(int, luno::cLunoCArg*)` | Matching | 99.96% | 104 |
+| `RiderIsHumanFunc(int, luno::cLunoCArg*)` | Matching | 99.96% | 184 |
+| `RiderSpeedFunc(int, luno::cLunoCArg*)` | Matching | 99.95% | 176 |
+| `AnimDirFunc(int, luno::cLunoCArg*)` | Matching | 99.92% | 408 |
+| `SetCurrentInstanceFunc(int, luno::cLunoCArg*)` | Matching | 99.91% | 344 |
+| `SetGamePathFunc(int, luno::cLunoCArg*)` | Matching | 99.91% | 256 |
+| `CollectCountFunc(int, luno::cLunoCArg*)` | Matching | 99.90% | 288 |
+| `EndProcessFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 264 |
+| `EndTaskFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 264 |
+| `CurrentTrickFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 256 |
+| `GotoTaskFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 248 |
+| `AdvanceToTaskFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 248 |
+| `PassthroughGateFunc(int, luno::cLunoCArg*)` | Matching | 99.88% | 272 |
+| `RemoveModifierFunc(int, luno::cLunoCArg*)` | Matching | 99.80% | 496 |
+| `CollectFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 464 |
+| `NISFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 432 |
+| `CollectInstFunc(int, luno::cLunoCArg*)` | Matching | 99.72% | 464 |
+| `CollectPoolFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 296 |
+| `AIRandomFunc(int, luno::cLunoCArg*)` | Matching | 99.67% | 280 |
+| `ProcessFunc(int, luno::cLunoCArg*)` | Matching | 99.66% | 280 |
+| `UpdateDisplayPointsFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 272 |
+| `UpdateDisplayCountFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 272 |
+| `UpdateDisplayTicksFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 272 |
+| `CameraFunc(int, luno::cLunoCArg*)` | Matching | 99.64% | 256 |
+| `func_00303D90(unsigned int)` | Matching | 99.62% | 104 |
+| `func_00303DF8(unsigned int)` | Matching | 99.62% | 104 |
+| `func_00303E60(unsigned int)` | Matching | 99.62% | 104 |
+| `IsGamePathFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |
+| `IsGameModeFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |
+| `IsGameEventFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |
+| `AnimFrameFunc(int, luno::cLunoCArg*)` | Matching | 99.00% | 432 |
+| `SetGameModeFunc(int, luno::cLunoCArg*)` | Matching | 98.80% | 456 |
+| `RailFunc(int, luno::cLunoCArg*)` | Matching | 98.57% | 344 |
+| `MissionFunc(int, luno::cLunoCArg*)` | Matching | 98.52% | 336 |
+| `ReplayFunc(int, luno::cLunoCArg*)` | Matching | 98.46% | 280 |
+| `EndMissionFunc(int, luno::cLunoCArg*)` | Matching | 98.43% | 272 |
+| `RiderDistanceFunc(int, luno::cLunoCArg*)` | Matching | 97.85% | 192 |
+| `MovieFunc(int, luno::cLunoCArg*)` | Partial | 96.90% | 288 |
+| `FrameUpdateEventFunc(int, luno::cLunoCArg*)` | Partial | 96.51% | 448 |
+| `RiderInTunnelFunc(int, luno::cLunoCArg*)` | Matching | 96.36% | 112 |
+| `CurrentInstanceFunc(int, luno::cLunoCArg*)` | Matching | 95.79% | 96 |
+| `RiderInVolumeFunc(int, luno::cLunoCArg*)` | Partial | 94.66% | 464 |
 
 ### `wscript/wscriptman`
 

@@ -723,3 +723,10 @@ and four statement orders for the rest.
 ## fe/festatenetaccount: `func_001A89B0__11cFEStateNetP8cUIState` (94.42%)
 
 Same instructions; retail copies the state argument into a2 in the second instruction, ours after the saves. Tried: a result local, nested ifs, a local hash name and returning 0 or clearing the argument.
+
+## wscript/wscriptfunc: script functions (partials)
+
+- `IsGamePathFunc__FiPQ24luno9cLunoCArg`, `IsGameModeFunc__FiPQ24luno9cLunoCArg`, `IsGameEventFunc__FiPQ24luno9cLunoCArg` (99.34% each): only the registers holding `numArgs` and the result pointer are swapped (retail s1 = numArgs, ours s1 = result). Tried: the helper returning bool and int, a result local, a bool local, returning the cLunoVar through a local, and passing the argument through a local.
+- `MovieFunc__FiPQ24luno9cLunoCArg` (96.90%): retail keeps the dead test `InstId != invalid` (lw, nor) after the argument loop; ours drops it. PS2 plays no movie here.
+- `FrameUpdateEventFunc__FiPQ24luno9cLunoCArg` (96.51%): the node-null branch differs in delay-slot filling (retail beqz with the argument load in the slot, ours beqzl).
+- `RiderInVolumeFunc__FiPQ24luno9cLunoCArg` (94.66%): the instance-or-current lookup keeps retail's extra branch and copy through a1; ours collapses it. Same helper matches in the other four script functions that use it.

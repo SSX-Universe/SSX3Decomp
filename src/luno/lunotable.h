@@ -63,13 +63,26 @@ public:
         Type = kLunoVarNil;
         Int = 0;
     }
+    cLunoVar(int value)
+    {
+        Type = kLunoVarInt;
+        *castInt() = value;
+    }
+    cLunoVar(float value)
+    {
+        Type = kLunoVarFloat;
+        *castFloat() = value;
+    }
     cLunoVar(unsigned int index)
     {
         Type = kLunoVarIndex;
         *castIndex() = index;
     }
     ~cLunoVar();
-    unsigned int* castIndex() const; // the value's address; returns this
+    // The value's address in each type; they return this.
+    int* castInt() const;
+    float* castFloat() const;
+    unsigned int* castIndex() const;
     bool isFunc() const { return Type == kLunoVarFunc; }
     cLunoTable* castTable() { return reinterpret_cast<cLunoTable*>(this); }
     cLunoFunc* castFunc() const { return reinterpret_cast<cLunoFunc*>(const_cast<cLunoVar*>(this)); }
@@ -124,6 +137,23 @@ public:
     };
     /* 0x4 */ int Unknown4;
     /* 0x8 */ eLunoVarType Type;
+};
+
+// One argument of a script call: its position in the callee's argument struct and its value (PSP layout). Size 0x10.
+class cLunoCArg {
+public:
+    /* 0x0 */ int Index;
+    /* 0x4 */ cLunoVar Arg;
+
+    // Copies the value to data, converting an int to a float where type asks for one (the PSP's cLunoVar::getData).
+    void getData(char* data, eLunoVarType type) const
+    {
+        if (Arg.Type != type && type == kLunoVarFloat) {
+            *reinterpret_cast<float*>(data) = static_cast<float>(Arg.Int);
+        } else {
+            *reinterpret_cast<int*>(data) = Arg.Int;
+        }
+    }
 };
 
 // One key/value pair of a table, chained in its hash bucket. Size 0x20 (the PSP's has no vtable pointer).
