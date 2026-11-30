@@ -23,6 +23,7 @@ struct tUnknownChatMessage;
 // The challenge popup (retail vtable 0x00468E38; allocation tag "cFEStateChallengePopup").
 class cFEStateChallengePopup : public cFEStateNet {
 public:
+    cFEStateChallengePopup(cUIEngine* engine, cUIState* parentState);
     virtual void onGainFocus(cUIState* state);
     virtual int func_001A8E40(int event, void* data);
     virtual bool onGainTransition(bool gain);

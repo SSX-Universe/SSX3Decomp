@@ -2,8 +2,11 @@
 #define FE_FESTATENETBASE_H
 
 #include "common.h"
-#include "fe/festate.h"
+#include "fe/festate.h" // for the headers that include this one
+#include "ui/uistate.h"
 #include "bx/bxstring.h"
+#include "bx/bxlist.h"
+#include "online/event.h"
 
 class cUIThing;
 class cScreenPopup;
@@ -15,8 +18,10 @@ class cUIListBox;
 // Named from the July 17 prototype, whose cFEStateNet constructor (0x001D6890 there, vtable _vt$11cFEStateNet) has
 // the same shape (list link, then a 0xC-byte allocation into the last member) and whose cFEStateOnlineMainMenu derives
 // from it directly. That build also has inline getFEPath() and isProcessingEvents() const.
+// It derives from cUIState, not cFEState: retail's destructor goes straight to ~cUIState without storing cFEState's
+// vtable, and its vtable keeps cUIState::onLoseFocus.
 // Size 0x6D0; only what decompiled code uses is declared.
-class cFEStateNet : public cFEState {
+class cFEStateNet : public cUIState {
 protected:
     // For the derived classes whose constructors aren't declared yet.
     cFEStateNet() {}
@@ -28,6 +33,7 @@ public:
     virtual ~cFEStateNet();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
+    virtual bool onGainTransition(bool firstTime); // returns false
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
@@ -41,9 +47,10 @@ public:
     virtual void func_001AA9B0(); // screen set-up (likewise named allocRewards before)
     // True here, false on the Blank screen and the DNAS error screen; updateSkip picks the buddy presence from it.
     virtual bool func_001DE870();
-    virtual void func_001DE8A8();
+    virtual int func_001DE8A8(); // nonzero while events can be processed
     virtual int func_001A8E40(int event, void* data); // the events common to the online screens (0xDC-0x116)
     virtual void updateSkip();
+    void func_001A8AE8(online::Event* event);
     // Pushes popup onto the state stack from the bottom state of this one's parent chain.
     bool func_001A8A40(cUIState* popup);
     // The state's popup (allocation tag "createPopup"): made on first use, otherwise its info is cleared.
@@ -64,6 +71,8 @@ public:
     void func_001A9930(); // unnamed
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001A8F98();
+    const unsigned short* func_001AAF90(const struct tUnknownNetErrorReply* reply); // an error's message
+    void func_001A9CC0(cScreenPopup*& popup, cUIState* state, void* data); // fills the popup for an event
     void func_001A9890(const char* text);
     const char* func_001A98B0();
     void func_001A9A18(cUIListBox* list, int no);
@@ -92,7 +101,9 @@ public:
     void func_001A9BC0(cScreenPopup* popup);
 
     /* 0x048 */ int Unknown48; // set to 1 by onGainFocus
-    /* 0x04C */ char Unknown04C[0xC];
+    /* 0x04C */ int Unknown4C;
+    /* 0x050 */ int Unknown50;
+    /* 0x054 */ int Unknown54;
     /* 0x058 */ int Unknown58; // set when the connection popups drop back to an earlier screen
     /* 0x05C */ char Unknown05C[0x40]; // the last string func_001A98B8 masked
     /* 0x09C */ char Unknown09C[0x600];
@@ -102,11 +113,12 @@ public:
     /* 0x6A8 */ int Unknown6A8; // cleared by the derived screens' constructors
     /* 0x6AC */ int Unknown6AC; // set while the connection-lost popup is up
     /* 0x6B0 */ int Unknown6B0; // set by the login screen before it opens the network settings
-    /* 0x6B4 */ char Unknown6B4[0x8];
+    /* 0x6B4 */ int Unknown6B4;
+    /* 0x6B8 */ char* Unknown6B8; // freed by the destructor
     /* 0x6BC */ int Unknown6BC;
     /* 0x6C0 */ cBXString Unknown6C0;
     /* 0x6C4 */ int Unknown6C4; // set while the player-options popup follows the selection
-    /* 0x6C8 */ char Unknown6C8[0x8];
+    /* 0x6C8 */ list<const online::Event*, BXAllocator<online::Event*> > Unknown6C8; // events held back
 };
 
 // Stores the front-end path (D_004A1A70); path 0 also resets the buddy connection (unnamed).
