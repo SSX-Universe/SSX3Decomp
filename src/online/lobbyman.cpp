@@ -254,7 +254,7 @@ INCLUDE_ASM("online/lobbyman", func_0025DF00);
 
 INCLUDE_ASM("online/lobbyman", onNewsRetrieved__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025E0C8);
+INCLUDE_ASM("online/lobbyman", func_0025E0C8__8LobbyMani);
 
 INCLUDE_ASM("online/lobbyman", onRanklistRetrieved__8LobbyManP12LobbyApiMsgT);
 

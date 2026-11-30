@@ -3,6 +3,10 @@
 #include "fe/festatenetmainmenu.h"
 #include "online/lobbyman.h"
 #include "bx/hashname.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "ui/uithread.h"
+#include "ui/uimenu.h"
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_004654E0);
 
@@ -14,13 +18,29 @@ INCLUDE_RODATA("fe/festatenetmainmenu", D_00465530);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__22cFEStateOnlineMainMenuP8cUIThingUi);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C0138);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C0138__22cFEStateOnlineMainMenuP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C0218);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C0240);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C0240__22cFEStateOnlineMainMenuP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onPopupEvent__22cFEStateOnlineMainMenuP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateOnlineMainMenu::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (popup->miMiscData) {
+    case 0x82D:
+        func_001C0138(popup, event);
+        break;
+    case 0x846:
+        func_001C0240(popup, event);
+        break;
+    default:
+        cFEStateNet::onPopupEvent(popup, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001A8E40__22cFEStateOnlineMainMenuiPv);
 
@@ -322,6 +342,16 @@ cFEStateNetQuickMessages::cFEStateNetQuickMessages(cUIEngine* engine) : cFEState
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onCreateScreen__24cFEStateNetQuickMessages);
+#ifdef SKIP_ASM
+void cFEStateNetQuickMessages::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("206QuickMessages"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    Unknown6D0 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onUpdate__24cFEStateNetQuickMessages);
 #ifdef SKIP_ASM
@@ -386,10 +416,26 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__24cFEStateNetQuickMessagesP8
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2A18);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onPopupEvent__24cFEStateNetQuickMessagesP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateNetQuickMessages::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (popup->miMiscData) {
+    case 0x83A:
+        func_001C2C50(popup, event);
+        break;
+    case 0x83B:
+        func_001C2BA8(popup, event);
+        break;
+    default:
+        cFEStateNet::onPopupEvent(popup, event);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C2BA8);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C2BA8__24cFEStateNetQuickMessagesP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C2C50);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C2C50__24cFEStateNetQuickMessagesP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatenetmainmenu", __13cFEStateStatsP9cUIEngine);
 #ifdef SKIP_ASM
@@ -420,8 +466,24 @@ cFEStateStats::cFEStateStats() : cFEStateNet(0, 0)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onCreateScreen__13cFEStateStats);
+#ifdef SKIP_ASM
+void cFEStateStats::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("249Stats"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        func_001C3310();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", updateSkip__13cFEStateStats);
+#ifdef SKIP_ASM
+void cFEStateStats::updateSkip()
+{
+    BuddyMan::func_unknownInstance()->func_00262768(1, 5, 0, 0, 0);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onUpdate__13cFEStateStats);
 #ifdef SKIP_ASM
@@ -577,8 +639,24 @@ cFEStateNetNews::cFEStateNetNews() : cFEStateNet(0, 0) {}
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onCreateScreen__15cFEStateNetNews);
+#ifdef SKIP_ASM
+void cFEStateNetNews::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("252News"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        D_004A3028->func_0025E0C8(1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", updateSkip__15cFEStateNetNews);
+#ifdef SKIP_ASM
+void cFEStateNetNews::updateSkip()
+{
+    BuddyMan::func_unknownInstance()->func_00262768(1, 4, 0, 0, 0);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onUpdate__15cFEStateNetNews);
 #ifdef SKIP_ASM

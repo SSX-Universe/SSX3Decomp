@@ -20,6 +20,10 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void func_001DE868(cUIState* popup);
     virtual int func_001A8E40(int event, void* data);
+
+    // Popup handlers (unnamed): 0x82D and 0x846.
+    void func_001C0138(cUIState* popup, unsigned int event);
+    void func_001C0240(cUIState* popup, unsigned int event);
 };
 
 // The user agreement ("cFEStateOnlineAgreement", 0x6DC bytes). Retail vtable 0x0046AC38.
@@ -95,9 +99,13 @@ public:
     virtual void func_001DE868(cUIState* popup);
 
     void func_001C2418(); // unnamed; calls func_001C2468 for the ten messages
+    // Popup handlers (unnamed): 0x83A and 0x83B.
+    void func_001C2C50(cUIState* popup, unsigned int event);
+    void func_001C2BA8(cUIState* popup, unsigned int event);
     void func_001C2468(int index); // unnamed
 
-    /* 0x6D0 */ char Unknown6D0[0x2C];
+    /* 0x6D0 */ int Unknown6D0;
+    /* 0x6D4 */ char Unknown6D4[0x28];
 };
 
 // The player stats screen ("cFEStateStats", 0x6F0 bytes). Retail vtable 0x00468278.

@@ -143,6 +143,7 @@ public:
     void func_00259628(int unknown);
     void func_0025DD08(int unknown);
     void func_0025E348(int unknown);
+    void func_0025E0C8(int unknown); // unnamed; the news screen calls it with 1
     void func_0025EE20(int unknown, int unknown2);
     void func_0025F288(int unknown);
     void func_0025F388(int unknown, int unknown2);
