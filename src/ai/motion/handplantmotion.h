@@ -7,6 +7,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 // The handplant's saved state (names from the PSP build). Size 0xA0; only the members used by decompiled
 // code are declared.
 struct cHandplantMotionState {
@@ -27,6 +29,8 @@ public:
     void step();
     void resolve();
     void calcExitVel();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_MOTION_HANDPLANTMOTION_H */
