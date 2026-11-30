@@ -38,7 +38,22 @@ void cRealFE::func_001A2B00()
 }
 #endif
 
-INCLUDE_ASM("fe/fereal", func_001A2BC0);
+INCLUDE_ASM("fe/fereal", purgeCharAnimations__7cRealFE);
+#ifdef SKIP_ASM
+// Takes the animation sources loaded by func_001A2B00 out of the game's map and the database again.
+void cRealFE::purgeCharAnimations()
+{
+    for (int i = 0; i < 1; i++) {
+        cAdfDataSource* source = cAnimDataBase::TheAnimDataBase->DataSources[static_cast<unsigned char>(i)];
+        if (source != 0) {
+            cGameAnimMap::TheGameAnimMap->remSource(source);
+            cAnimDataBase::TheAnimDataBase->DataSources[static_cast<unsigned char>(i)] = 0;
+            cAnimDataBase::TheAnimDataBase->purgeChanCache();
+            delete source;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fereal", cRealFE_loadStartState);
 
