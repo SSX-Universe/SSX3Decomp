@@ -43,14 +43,15 @@ struct tUnknownGsTex0 {
 // One texture slot, allocated as "BTexInfo" or "NBTexInfo". Size 0x58; only what decompiled code uses is
 // declared.
 struct tPS2TexInfo {
-    /* 0x00 */ char Unknown00[0xC];
+    /* 0x00 */ int Unknown00; // nonzero when the record owns mData and mClut
+    /* 0x04 */ char Unknown04[0x8];
     /* 0x0C */ int Unknown0C; // 9 keeps the texture in the second memory manager
     /* 0x10 */ int mDataSize;
     /* 0x14 */ char Unknown14[0x4];
     /* 0x18 */ int mClutBits; // the clut is 4 << mClutBits bytes
     /* 0x1C */ void* mData;
     /* 0x20 */ void* mClut;
-    /* 0x24 */ char Unknown24[0x4];
+    /* 0x24 */ int Unknown24; // the last mip level
     /* 0x28 */ int Unknown28[2]; // -1 while the matching block isn't held
     /* 0x30 */ int mBlock[2];
     /* 0x38 */ tUnknownGsTex0 mTex0;
@@ -78,11 +79,17 @@ struct tUnknownTexBlock {
 // A texture memory manager (no source name). Size 0x23F0; only what decompiled code uses is declared. The
 // block table is used through mBlocks, which can point at its uncached address.
 struct tUnknownTexMemMan {
+    tUnknownTexBlock* GetBlock(int block) { return &mBlocks[block]; }
     void func_00365E40(int base, int size, tPS2TexSlot* slots); // sets the memory range up
     void func_00365F68();                                       // switches to the uncached block table
     void func_00365FA8();                                       // switches back
     int func_00365FE8();                                        // takes an unused block record
     void func_00366008(int block);                              // moves a block to the unused list
+    void func_003660A8(int block);                              // puts a block on its free list
+    void func_003662D0(int block, int size);                    // takes a free block, splitting off the rest
+    int func_003667F8(int size);                                // finds a free block of at least size, or -1
+    bool func_003668F8(int size, int id, int unknown1, int unknown2); // frees one block to make room
+    void func_003669F0(int size, int id, int unknown1, int unknown2);
     void func_00366238(int block);                              // takes a block off its free list
     void func_00366548();
     void func_00366618();
@@ -122,7 +129,9 @@ public:
     int AddLockedFrameTexture(int width, int height, eGMTexelFormat texelFormat);
     void SetNewTextureData(int id, const char* data, unsigned int width, unsigned int height, unsigned int depth,
                            eGMTexelFormat texelFormat, eGMClutFormat clutFormat, const char* clut, bool copy);
+    void func_00366E90(tPS2TexInfo* info);
     void func_00366FE0(int value);
+    void func_00390198(int width, int height, char* buffer, char* data); // in its own _Unknown unit
     // Negative IDs count as valid. The PSP keeps this table in cPSPGraphicsMan, whose IsValidTexture this is;
     // on the PS2 it is inlined into cPS2GraphicsMan::IsValidTexture.
     bool IsValidTexture(int id)
