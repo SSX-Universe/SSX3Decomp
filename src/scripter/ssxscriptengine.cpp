@@ -3138,7 +3138,7 @@ const char* func_0027C0C0(const char* data, int entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0F0);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraManualFrame__FP19cScriptPlayerEntityP21tSSXFrameCameraManual);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraTargetHeader__FP19cScriptPlayerEntity);
 #ifdef SKIP_ASM

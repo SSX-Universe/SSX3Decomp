@@ -965,3 +965,11 @@ a do-while, a reset() member on the entry, a helper on the instance and a refere
 Only the two registers of the restart loop are swapped (retail keeps the index in $s4 and the "still playing"
 flag in $s1). Reordering the declarations, moving the loop into an inline helper, `do`/`while` forms and
 function-scope variables all give the same allocation.
+
+## camera/script/scriptcontroller: cScriptManualAlgorithm::update (94.43%)
+
+`update__22cScriptManualAlgorithm`: same instructions as retail except where the first 0.0f is loaded. Retail loads it
+into $f22 in the prologue, before the two calls; ours loads it just before the first fATan2 compare (the other rows
+that differ are the prologue saves moving around it). Tried: heading and/or pitch locals initialised to 0.0f at the
+top, locals at the point of use, one local reused for both angles (best 95.32% with `float heading = 0.0f` at the top,
+which then adds register moves), a zero-initialised direction vector.
