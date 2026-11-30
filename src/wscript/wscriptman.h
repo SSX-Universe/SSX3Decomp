@@ -167,6 +167,8 @@ public:
     void processPass(cWScriptProcess* process);
     void startProcess(cWScriptProcess* process);
     void stopProcess(cWScriptProcess* process);
+    void doProcessCmd(unsigned int processId, int cmd);
+    int doMissionCmd(unsigned int missionId, int cmd, int being);
     void gotoTask(unsigned int taskId);
     void advanceToTask(unsigned int taskId);
     cWScriptMission* getCurrentMission();
