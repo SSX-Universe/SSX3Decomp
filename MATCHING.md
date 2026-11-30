@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,757 | 44.73% |
-| Partial | 123 | 0.81% |
-| Not started | 8,227 | 54.46% |
+| Matching | 6,768 | 44.80% |
+| Partial | 125 | 0.83% |
+| Not started | 8,214 | 54.37% |
 | **Total** | **15,107** | |
 
-Code matched: 841,912 of 3,330,556 bytes (25.28%).
+Code matched: 843,680 of 3,330,556 bytes (25.33%).
 
 ## Per-file summary
 
@@ -111,6 +111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxmusic` | 20 | 0 | 20 | 40 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `fe/festateruleselect` | 17 | 2 | 15 | 34 |
+| `intersect/tree` | 16 | 3 | 4 | 23 |
 | `object/crowdman3d` | 16 | 3 | 2 | 21 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/crowdsys` | 19 | 0 | 15 | 34 |
@@ -219,7 +220,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
 | `input/inputmap` | 6 | 0 | 1 | 7 |
-| `intersect/tree` | 5 | 1 | 17 | 23 |
 | `main/gamemodehandler` | 6 | 0 | 12 | 18 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
@@ -27366,16 +27366,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/tree`
 
-5 matching, 1 partial, 17 not started (23 total)
+16 matching, 3 partial, 4 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SphereTree::SphereTree(void)` | Matching | 100.00% | 56 |
 | `SphereTree::GetRadius(void) const` | Matching | 100.00% | 24 |
+| `SphereTree::AddOffset(t4Vector const &)` | Matching | 100.00% | 80 |
+| `SphereTree::MoveOffset(t4Vector const &)` | Matching | 100.00% | 24 |
+| `SphereTree::IsSphereCollision(t4Vector const &, float, t4Vector &, t4Vector &)` | Matching | 100.00% | 144 |
+| `SphereTree::IsBoxCollision(t3Vector const &, t3Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 144 |
+| `SphereTree::IsPlaneCollision(t4Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 192 |
+| `SphereTree::IsTreeCollision(SphereTree &, t4Vector &, t4Vector &)` | Matching | 100.00% | 160 |
+| `SphereTree::isTreeCollision(SphereTree const &, t4Vector const &, int, int, t4Vector &, t4Vector &) const` | Matching | 100.00% | 440 |
 | `SphereTree::purgeCache` | Matching | 99.68% | 264 |
 | `SphereTree::TransformRel(t4Matrix const &, float)` | Partial | 99.32% | 296 |
 | `SphereTree::initCache(int, int, int, int)` | Matching | 98.80% | 528 |
+| `func_0032DA40(int, int *, int *)` | Matching | 98.44% | 256 |
+| `SphereTree::IsTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 98.21% | 224 |
+| `SphereTree::populateSortAxis(t4Vector const &)` | Partial | 96.50% | 208 |
+| `SphereTree::TransformAbs(t4Matrix const &, float)` | Partial | 95.95% | 296 |
 | `SphereTree::init` | Matching | 95.00% | 80 |
+| `SphereTree::GetResolution(void) const` | Matching | 92.86% | 56 |
+| `SphereTree::isSphereInsideTri(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float) const` | Matching | 91.58% | 48 |
 
 ### `intersect/worldline`
 

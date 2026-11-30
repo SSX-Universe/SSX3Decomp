@@ -345,6 +345,20 @@ scaled value (getOffAxisScale). Tried: kStart constants, `/ kPi` and `/ 0.5f` fo
 local, a separate `scale -= 0.25f`, `1.0f < scale`. minradian (include/eamath.h) may be written differently in
 retail; check again once another minradian user matches.
 
+## intersect/tree: TransformAbs__10SphereTreeRC8t4Matrixf
+
+- **Best:** 95.95% (`scripts/check_func.py intersect/tree TransformAbs__10SphereTreeRC8t4Matrixf`).
+- **Differs:** only the `scale` store. Retail stores it after the last matrix product, just before the
+  `transCenter` store; ours is hoisted above the vector setup (the matrix `operator*` has no memory clobber).
+- **Tried (about 10):** both statement orders, a result local in several nestings, reading `scale` back,
+  a named t3Vector/t4Vector point. Re-check after the manager's sqc2 delay-slot pass.
+
+## intersect/tree: populateSortAxis__10SphereTreeRC8t4Vector
+
+- **Best:** 96.50%.
+- **Differs:** only which registers the four loop pointers (sortAxis from both ends, keys from both ends) get.
+- **Tried (about 12):** `7 - i` in a local before or after the key, the key kept in keys[i], local order.
+
 ## intersect/tree: TransformRel__10SphereTreeRC8t4Matrixf
 
 - **Best:** 99.32% (`scripts/check_func.py intersect/tree TransformRel__10SphereTreeRC8t4Matrixf`).

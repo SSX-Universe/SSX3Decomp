@@ -38,6 +38,38 @@ public:
     static void initCache(int numBuffers, int depth, int numBigBuffers, int bigDepth);
     static void purgeCache();
     void TransformRel(const t4Matrix& matrix, float scale);
+    void TransformAbs(const t4Matrix& matrix, float scale);
+    void AddOffset(const t4Vector& offset);
+    void MoveOffset(const t4Vector& offset);
+    float GetResolution() const;
+    bool IsSphereCollision(const t4Vector& center, float radius, t4Vector& hitPos, t4Vector& hitNorm);
+    bool IsTreeCollision(SphereTree& other, t4Vector& hitPos, t4Vector& hitNorm);
+    bool IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vector& hitNorm);
+    bool IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
+                        t4Vector& hitPos, t4Vector& hitNorm);
+    bool IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& hitPos, t4Vector& hitNorm);
+    bool isSphereCollision(const t4Vector& center, float radius, const t4Vector& nodeCenter, int level, int node,
+                           t4Vector& hitPos, t4Vector& hitNorm) const;
+    bool isBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& nodeCenter, int level,
+                        int node, t4Vector& hitPos, t4Vector& hitNorm) const;
+    bool isTreeCollision(const SphereTree& other, const t4Vector& nodeCenter, int level, int node,
+                         t4Vector& hitPos, t4Vector& hitNorm) const;
+    void checkTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
+                           const t4Vector& nodeCenter, int level, int node, t4Vector& hitPos, t4Vector& hitNorm);
+    void checkPlaneCollision(const t4Vector& plane, const t4Vector& nodeCenter, int level, int node,
+                             t4Vector& hitPos, t4Vector& hitNorm);
+    bool isSphereInsideTri(const t4Vector& center, const t4Vector& a, const t4Vector& b, const t4Vector& c,
+                           float epsilon) const;
+    void populateSortAxis(const t4Vector& direction);
+    static unsigned char* AllocBuf(tSphTreeInfo* info);
+
+    // Compressed trees are unpacked into a cache buffer before use.
+    void decompressTree()
+    {
+        if (treeInfo->isCompressed) {
+            treeInfo->bitTree = AllocBuf(treeInfo);
+        }
+    }
 
     /* 0x00 */ t4Vector axis[8];
     /* 0x80 */ t4Vector transCenter;
