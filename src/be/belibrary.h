@@ -325,7 +325,11 @@ struct tBEProfileCollectBits {
 
 // One career's trick table choices; its fields aren't known. Size 0x1FE.
 struct tUnknownBAGTData {
-    short Unknown00[0xFF];
+    struct tSlot {
+        /* 0x0 */ unsigned char UberVar[2]; // [1] is the second uber's
+        /* 0x2 */ unsigned short Unknown2;  // a bit per variant
+        /* 0x4 */ unsigned short Unknown4;  // a bit per variant
+    } Slots[85];
 };
 
 // How one character feels about another (PSP name).

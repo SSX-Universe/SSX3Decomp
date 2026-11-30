@@ -751,3 +751,9 @@ Left over from the ps2graphicsman groups (#3149-#3179); none has C++ yet. What e
   `func_003865D8` / 956 `func_003865E8` (push an object onto a list, next at +8 and vptr at +4; delete every object on a
   list through its virtual destructor; like the PSP cGarbageMan Trash/Purge, but the PS2 versions take the list
   explicitly, so the names aren't certain).
+## be/beintbagt: `func_0014FF90__C16cBEBAGTInterfaceiiPi` (79.00%)
+
+Stores the grab's uber variant count and returns its table. Retail loads both fields before the store and forms the
+two entry addresses separately; every form tried (locals in either order, a reference or pointer to the entry,
+pointer arithmetic) uses other registers or one address.
+

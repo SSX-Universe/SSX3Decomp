@@ -46,18 +46,86 @@ void cBEBAGTInterface::discard()
 #endif
 
 INCLUDE_ASM("be/beintbagt", func_0014FC40__Fi);
+#ifdef SKIP_ASM
+// Restores one career profile's working copy.
+void func_0014FC40(int profile)
+{
+    for (int character = 0; character < 10; character++) {
+        D_00530EC0[profile][character] = cBELibrary::profileLib[profile][character].UnknownBE6;
+    }
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_0014FD80);
+INCLUDE_ASM("be/beintbagt", func_0014FD80__16cBEBAGTInterfaceiii);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::func_0014FD80(int rider, int grab, int variant)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    D_00530EC0[profile][character].Slots[grab].UberVar[1] = variant;
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_0014FE08);
+INCLUDE_ASM("be/beintbagt", func_0014FE08__16cBEBAGTInterfaceiii);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::func_0014FE08(int rider, int grab, int variant)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    D_00530EC0[profile][character].Slots[grab].Unknown2 &= ~(1 << variant);
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_0014FEA8);
+INCLUDE_ASM("be/beintbagt", chooseUberVar__C16cBEBAGTInterfaceiib);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::chooseUberVar(int rider, int grab, bool secondUber) const
+{
+    if (D_0045AEB8[grab].NumUberVars == 0)
+        return -1;
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    int result;
+    if (secondUber)
+        result = D_00530EC0[profile][character].Slots[grab].UberVar[1];
+    else
+        result = D_00530EC0[profile][character].Slots[grab].UberVar[0];
+    return result;
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_0014FF90);
+INCLUDE_ASM("be/beintbagt", func_0014FF90__C16cBEBAGTInterfaceiiPi);
+#ifdef SKIP_ASM
+// 79.00%: retail computes the entry's address twice in other registers (docs/problematic_functions.md).
+tUnknownUberVar* cBEBAGTInterface::func_0014FF90(int rider, int grab, int* count) const
+{
+    tUnknownUberVar* vars = D_0045AEB8[grab].UberVars;
+    int num = D_0045AEB8[grab].NumUberVars;
+    *count = num;
+    return vars;
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_0014FFB8);
+INCLUDE_ASM("be/beintbagt", func_0014FFB8__C16cBEBAGTInterfaceiii);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::func_0014FFB8(int rider, int grab, int variant) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return (D_00530EC0[profile][character].Slots[grab].Unknown2 >> variant) & 1;
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_00150048);
+INCLUDE_ASM("be/beintbagt", func_00150048__C16cBEBAGTInterfaceiii);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::func_00150048(int rider, int grab, int variant) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return (D_00530EC0[profile][character].Slots[grab].Unknown4 >> variant) & 1;
+}
+#endif
 
 INCLUDE_ASM("be/beintbagt", getGrabAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
@@ -108,10 +176,97 @@ int cBEBAGTInterface::func_00150178(int aiIndex, int grab) const
 #endif
 
 INCLUDE_ASM("be/beintbagt", getUberAnim__C16cBEBAGTInterfaceiib);
+#ifdef SKIP_ASM
+tAIAnimID cBEBAGTInterface::getUberAnim(int rider, int grab, bool secondUber) const
+{
+    // Cheat characters have their own ubers.
+    int cheat = cBELibrary::getCheatCharacterID(rider);
+    if (cheat) {
+        switch (cheat) {
+        case 0x14:
+            if (grab == 4)
+                return static_cast<tAIAnimID>(0xA0);
+            break;
+        case 0x18:
+            if (grab == 4)
+                return static_cast<tAIAnimID>(0x9F);
+            break;
+        case 0x19:
+            if (grab == 9)
+                return static_cast<tAIAnimID>(0xA2);
+            break;
+        case 0x1C:
+            if (grab == 4)
+                return static_cast<tAIAnimID>(0xA1);
+            break;
+        }
+    }
+    int variant = chooseUberVar(rider, grab, secondUber);
+    return variant >= 0 ? static_cast<tAIAnimID>(D_0045AEB8[grab].UberVars[variant].Anim) : static_cast<tAIAnimID>(0x1B6);
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_001502C8);
+INCLUDE_ASM("be/beintbagt", getUberCycleAnim__C16cBEBAGTInterfaceiib);
+#ifdef SKIP_ASM
+tAIAnimID cBEBAGTInterface::getUberCycleAnim(int rider, int grab, bool secondUber) const
+{
+    // Cheat characters have their own ubers.
+    int cheat = cBELibrary::getCheatCharacterID(rider);
+    if (cheat) {
+        switch (cheat) {
+        case 0x14:
+            if (grab == 4)
+                return static_cast<tAIAnimID>(0xD2);
+            break;
+        case 0x18:
+            if (grab == 4)
+                return static_cast<tAIAnimID>(0xD1);
+            break;
+        case 0x19:
+            if (grab == 9)
+                return static_cast<tAIAnimID>(0xD4);
+            break;
+        case 0x1C:
+            if (grab == 4)
+                return static_cast<tAIAnimID>(0xD3);
+            break;
+        }
+    }
+    int variant = chooseUberVar(rider, grab, secondUber);
+    return variant >= 0 ? static_cast<tAIAnimID>(D_0045AEB8[grab].UberVars[variant].CycleAnim) : static_cast<tAIAnimID>(0x1B6);
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_001503F8);
+INCLUDE_ASM("be/beintbagt", getUberName__C16cBEBAGTInterfaceiib);
+#ifdef SKIP_ASM
+eTrickNameGrab cBEBAGTInterface::getUberName(int rider, int grab, bool secondUber) const
+{
+    // Cheat characters have their own ubers.
+    int cheat = cBELibrary::getCheatCharacterID(rider);
+    if (cheat) {
+        switch (cheat) {
+        case 0x14:
+            if (grab == 4)
+                return static_cast<eTrickNameGrab>(0x52);
+            break;
+        case 0x18:
+            if (grab == 4)
+                return static_cast<eTrickNameGrab>(0x51);
+            break;
+        case 0x19:
+            if (grab == 9)
+                return static_cast<eTrickNameGrab>(0x54);
+            break;
+        case 0x1C:
+            if (grab == 4)
+                return static_cast<eTrickNameGrab>(0x53);
+            break;
+        }
+    }
+    int variant = chooseUberVar(rider, grab, secondUber);
+    return variant >= 0 ? static_cast<eTrickNameGrab>(D_0045AEB8[grab].UberVars[variant].Name) : static_cast<eTrickNameGrab>(0);
+}
+#endif
 
 INCLUDE_ASM("be/beintbagt", getGrabPoints__C16cBEBAGTInterface14eTrickNameGrab);
 #ifdef SKIP_ASM
