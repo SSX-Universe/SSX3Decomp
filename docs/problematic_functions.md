@@ -871,3 +871,12 @@ scheduling and registers only:
 - `func_0028E088__9cSSXAudioP16cMonitorInstance` (92.67%): the constant 1 lands in v1 where retail uses a0, and one load is placed differently.
 - `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
+
+## sound/ps2soundman: `AllocSoundMem__16cPS2SoundManageri` (92.14%), `DeallocSoundMem__16cPS2SoundManageri` (85.47%)
+
+- AllocSoundMem: only the freed-list walk differs. Retail enters the loop by jumping past `prev = block`, which
+  sits at the top of the loop body. Tried: for and while forms, do-while, `prev` in the increment expression and
+  a break before `prev = block`.
+- DeallocSoundMem: same logic; retail keeps 0x18 in one register for every block index and merges the two
+  "put the block at the head of the freed list" stores. Tried: while(true) and for loops, with the empty-list
+  case as its own branch or shared with the insert-at-head case.

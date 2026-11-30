@@ -437,3 +437,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
 - `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
 - `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
+- sound/ps2soundman: cPS2SoundManager's methods are named from its vtable (0x004835F8) against cSoundManager's PSP virtual order; slot 8 is its destructor. func_002A92B8 takes a block off the unused list and func_002A92F8 gives back the lowest block. mSoundHeap is the allocation tag. snd.h gained func_003B4DD8, func_003B4FC0, func_003BC930, func_003B5478, func_003B5158, func_003B5320, func_003B5B20 and func_003B5B68.
