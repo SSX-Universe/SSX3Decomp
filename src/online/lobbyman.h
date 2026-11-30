@@ -231,7 +231,7 @@ public:
     /* 0x44 */ char Unknown44[0x4];
     /* 0x48 */ cBXString Unknown48; // the debug lobby's two account texts
     /* 0x4C */ cBXString Unknown4C;
-    /* 0x50 */ char Unknown50[0x4];
+    /* 0x50 */ int Unknown50; // the persona func_0025D428 logs in with (an index into Unknown70)
     /* 0x54 */ LobbyApiRefT* LobbyApi;
     /* 0x58 */ char Unknown58[0x14];
     /* 0x6C */ int Unknown6C; // the number of personas

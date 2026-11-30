@@ -108,6 +108,7 @@ class cGFEndState : public cGameState {
 public:
     cGFEndState() { mNextState = 8; }
     virtual ~cGFEndState();
+    virtual void gainFocus(int startupFlag);
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
@@ -135,6 +136,7 @@ class cGFTransportWaitState : public cGameState {
 public:
     cGFTransportWaitState() { mNextState = 10; }
     virtual ~cGFTransportWaitState();
+    virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };

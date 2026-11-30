@@ -39,7 +39,9 @@ public:
     virtual void func_001DE868(cUIState* popup);
     virtual int func_001A8E40(int event, void* data);
 
-    /* 0x6D0 */ char Unknown6D0[0xC];
+    /* 0x6D0 */ int Unknown6D0;
+    /* 0x6D4 */ char Unknown6D4[0x4];
+    /* 0x6D8 */ int Unknown6D8;
 };
 
 // The quick play options popup ("cFEStateNetQuickPlayPopup", 0x734 bytes). Retail vtable 0x0046AB28.

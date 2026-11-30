@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,530 | 49.84% |
+| Matching | 7,547 | 49.96% |
 | Partial | 171 | 1.13% |
-| Not started | 7,406 | 49.02% |
+| Not started | 7,389 | 48.91% |
 | **Total** | **15,107** | |
 
-Code matched: 1,104,088 of 3,330,556 bytes (33.15%).
+Code matched: 1,105,064 of 3,330,556 bytes (33.18%).
 
 ## Per-file summary
 
@@ -131,6 +131,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `world/world` | 18 | 0 | 1 | 19 |
+| `fe/festatenetmainmenu` | 17 | 0 | 71 | 88 |
 | `main/gamemodehandler` | 13 | 4 | 1 | 18 |
 | `render/font` | 16 | 1 | 4 | 21 |
 | `render/irradiance` | 16 | 1 | 6 | 23 |
@@ -145,6 +146,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `worldpainter/worldpainterman` | 16 | 0 | 2 | 18 |
 | `camera/trigger/cameratriggerlist` | 15 | 0 | 3 | 18 |
+| `online/lobbyman` | 13 | 2 | 197 | 212 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
 | `ui/uilistbox` | 15 | 0 | 3 | 18 |
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
@@ -154,7 +156,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
 | `movie/movieplayer` | 14 | 0 | 5 | 19 |
-| `online/lobbyman` | 12 | 2 | 198 | 212 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uidef` | 14 | 0 | 2 | 16 |
 | `ui/uiengine` | 14 | 0 | 3 | 17 |
@@ -1318,7 +1319,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fesound` | 1 | 0 | 0 | 1 |
 | `fe/festatecredits` | 1 | 0 | 1 | 2 |
-| `fe/festatenetmainmenu` | 1 | 0 | 87 | 88 |
 | `fe/ovstatehiscorelist` | 1 | 0 | 0 | 1 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
@@ -26138,11 +26138,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-1 matching, 0 partial, 87 not started (88 total)
+17 matching, 0 partial, 71 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateNetQuickPlayPopup::onWidgetPair(cUIPair *, unsigned int)` | Matching | 100.00% | 8 |
+| `cFEStateNetNews::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cPopupInfo::~cPopupInfo(void)` | Matching | 100.00% | 48 |
+| `cFEStateOnlineAgreement::cFEStateOnlineAgreement(cUIEngine *)` | Matching | 99.44% | 72 |
+| `cFEStateNetSSXWorld::cFEStateNetSSXWorld(cUIEngine *)` | Matching | 99.38% | 64 |
+| `cFEStateNetQuickMessages::cFEStateNetQuickMessages(cUIEngine *)` | Matching | 99.38% | 64 |
+| `cFEStateNetNews::cFEStateNetNews(cUIEngine *)` | Matching | 99.38% | 64 |
+| `cFEStateOnlineAgreement::cFEStateOnlineAgreement(cUIEngine *, cUIState *)` | Matching | 93.89% | 72 |
+| `cFEStateOnlineAgreement::cFEStateOnlineAgreement(void)` | Matching | 93.89% | 72 |
+| `cFEStateNetNews::cFEStateNetNews(void)` | Matching | 93.12% | 64 |
+| `cFEStateOnlineAgreement::func_001A8E40(int, void *)` | Matching | 87.50% | 32 |
+| `cFEStateNetSSXWorld::onUpdate` | Matching | 87.50% | 32 |
+| `cFEStateNetQuickMessages::onUpdate` | Matching | 87.50% | 32 |
+| `cFEStateStats::onUpdate` | Matching | 87.50% | 32 |
+| `cFEStateNetNews::onUpdate` | Matching | 87.50% | 32 |
+| `cFEStateOnlineAgreement::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
+| `cFEStateNetQuickPlayPopup::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
 
 ### `fe/festateoptions`
 
@@ -28505,13 +28521,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-12 matching, 2 partial, 198 not started (212 total)
+13 matching, 2 partial, 197 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00259390()` | Matching | 100.00% | 8 |
 | `func_0025FC20()` | Matching | 100.00% | 8 |
 | `BuddyMan::onBuddySend(BuddyApiMsgT *)` | Matching | 100.00% | 8 |
+| `LobbyMan::func_0025D428(int)` | Matching | 99.41% | 272 |
 | `LobbyMan::func_0025C1E0(char const *)` | Matching | 99.35% | 248 |
 | `LobbyMan::func_0025C3F8(char const *)` | Matching | 99.35% | 248 |
 | `LobbyMan::func_0025D1B8(char const *)` | Matching | 98.06% | 288 |

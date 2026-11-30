@@ -203,6 +203,20 @@ void LobbyMan::func_0025D1B8(const char* persona)
 INCLUDE_ASM("online/lobbyman", onpersonadeleted__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025D428__8LobbyMani);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025D428(int index)
+{
+    if (Unknown00) {
+        char request[0x200];
+        request[0] = 0;
+        int type = 0xD7;
+        TagFieldSetString(request, sizeof(request), "PERS", static_cast<const char*>(Unknown70[index]));
+        func_0025B608(11, 'dper', request, LobbyFunctor<&LobbyMan::onroomselected>::invoke, 20.0f);
+        Unknown50 = index;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onroomselected__8LobbyManP12LobbyApiMsgT);
 
