@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,304 | 48.35% |
+| Matching | 7,329 | 48.51% |
 | Partial | 165 | 1.09% |
-| Not started | 7,638 | 50.56% |
+| Not started | 7,613 | 50.39% |
 | **Total** | **15,107** | |
 
-Code matched: 1,010,672 of 3,330,556 bytes (30.35%).
+Code matched: 1,015,640 of 3,330,556 bytes (30.49%).
 
 ## Per-file summary
 
@@ -52,11 +52,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 54 | 3 | 3 | 60 |
 | `fe/festateoptions` | 56 | 0 | 4 | 60 |
 | `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
+| `replay/replay` | 53 | 2 | 0 | 55 |
 | `fe/ovstatemap` | 51 | 1 | 7 | 59 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
 | `sound/streamsys` | 51 | 0 | 6 | 57 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
-| `replay/replay` | 47 | 2 | 6 | 55 |
 | `be/beintplayer` | 48 | 0 | 8 | 56 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `main/visualeffectsmenu` | 48 | 0 | 32 | 80 |
@@ -123,6 +123,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/crowdman3d` | 16 | 3 | 2 | 21 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
+| `animation/animmodel` | 18 | 0 | 7 | 25 |
+| `camera/camera` | 18 | 0 | 5 | 23 |
 | `movie/ps2/ps2videodriver` | 18 | 0 | 7 | 25 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `world/world` | 18 | 0 | 1 | 19 |
@@ -137,7 +139,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 16 | 0 | 5 | 21 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `worldpainter/worldpainterman` | 16 | 0 | 2 | 18 |
-| `camera/camera` | 15 | 0 | 8 | 23 |
 | `camera/trigger/cameratriggerlist` | 15 | 0 | 2 | 17 |
 | `sound/icepick/worldsound` | 12 | 3 | 2 | 17 |
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
@@ -172,7 +173,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
-| `animation/animmodel` | 10 | 0 | 15 | 25 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -196,6 +196,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintbolt` | 8 | 0 | 8 | 16 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `bx/ps2main` | 8 | 0 | 0 | 8 |
+| `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
@@ -274,6 +275,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/resetcontrol` | 3 | 0 | 2 | 5 |
 | `ai/motion/handplantmotion` | 2 | 1 | 5 | 8 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
+| `fe/ovstateautosave` | 3 | 0 | 4 | 7 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -292,7 +294,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggeractions` | 2 | 0 | 0 | 2 |
 | `fe/fereal` | 2 | 0 | 9 | 11 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
-| `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `input/ps2pad` | 2 | 0 | 5 | 7 |
 | `intersect/bxtree` | 1 | 1 | 2 | 4 |
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
@@ -1345,7 +1346,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestaterace` | 1 | 0 | 1 | 2 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fesound` | 1 | 0 | 0 | 1 |
-| `fe/festatecharselect` | 1 | 0 | 7 | 8 |
 | `fe/festatecredits` | 1 | 0 | 1 | 2 |
 | `fe/festatenetmainmenu` | 1 | 0 | 87 | 88 |
 | `fe/ovstatehiscorelist` | 1 | 0 | 0 | 1 |
@@ -24770,16 +24770,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-10 matching, 0 partial, 15 not started (25 total)
+18 matching, 0 partial, 7 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimModel::init(int, int)` | Matching | 100.00% | 120 |
+| `func_0030DB90(void const *, void const *)` | Matching | 100.00% | 16 |
+| `cAnimModel::transformHotSpot(int, int)` | Matching | 100.00% | 216 |
 | `cAnimModel::applyOffset(t4Vector const &)` | Matching | 100.00% | 272 |
 | `cAnimModel::getBoneSkelIndex(int, char const *)` | Matching | 100.00% | 160 |
+| `cAnimModel::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
+| `cAnimModel::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::getGraftMask(int, char const *)` | Matching | 99.91% | 448 |
+| `cAnimModel::addModelPartLOD(int, tMdfModelHeader *, int)` | Matching | 99.43% | 696 |
 | `cAnimModel::func_0030EA80(int, int)` | Matching | 98.21% | 224 |
+| `cAnimModel::func_0030E9E0(int, int)` | Matching | 97.50% | 160 |
+| `cAnimModel::setModelPartVariant(int, int)` | Matching | 97.06% | 136 |
 | `cAnimModel::buildSkelMatrices` | Matching | 96.15% | 104 |
+| `cAnimModel::func_0030EB60` | Matching | 95.83% | 96 |
 | `cAnimModel::isPartEnabled(int, int) const` | Matching | 95.45% | 88 |
 | `cAnimModel::addAnimMinPart(int)` | Matching | 92.86% | 56 |
 | `cAnimModel::setScale(float, float)` | Matching | 91.67% | 48 |
@@ -25763,7 +25771,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-15 matching, 0 partial, 8 not started (23 total)
+18 matching, 0 partial, 5 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25772,11 +25780,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCamera::switchChaseControllerTargetRider(cRider *)` | Matching | 100.00% | 56 |
 | `cCamera::shakeCamera(eCamShakeType, float, float)` | Matching | 99.98% | 256 |
 | `cCamera::onRestart` | Matching | 99.98% | 192 |
+| `cCamera::snapChaseControllers` | Matching | 99.97% | 120 |
 | `cCamera::applyCameraShake` | Matching | 99.96% | 520 |
 | `cCamera::resetChaseControllerSwitches` | Matching | 99.95% | 88 |
+| `cSimpleCamera::getHeading` | Matching | 99.94% | 256 |
 | `cCamera::updateStreamFocus` | Matching | 99.92% | 304 |
 | `cCamera::init(float, float, float, int)` | Matching | 99.82% | 312 |
 | `cCamera::cCamera(int)` | Matching | 98.57% | 280 |
+| `cSimpleCamera::getPitch` | Matching | 97.62% | 168 |
 | `cSimpleCamera::init(float, float, float, int)` | Matching | 96.88% | 128 |
 | `cSimpleCamera::cSimpleCamera(void)` | Matching | 96.15% | 104 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
@@ -26635,11 +26646,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharselect`
 
-1 matching, 0 partial, 7 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateCharSelect::onWidgetCreate(cUIThing *)` | Matching | 98.55% | 456 |
+| `cFEStateCharSelect::onCreateScreen` | Matching | 99.95% | 240 |
+| `cFEStateCharSelect::onInputBegin(cUIInput *)` | Matching | 99.12% | 464 |
+| `cFEStateCharSelect::onWidgetCreate(cUIThing *)` | Matching | 98.99% | 456 |
+| `cFEStateCharSelect::onGainFocus(cUIState *)` | Matching | 98.18% | 248 |
+| `cFEStateCharSelect::onDestroyScreen` | Matching | 96.39% | 112 |
+| `cFEStateCharSelect::onGainTransition(bool)` | Matching | 95.83% | 96 |
+| `cFEStateCharSelect::onUpdate` | Matching | 91.67% | 48 |
+| `cFEStateCharSelect::onRender2D` | Matching | 87.50% | 32 |
 
 ### `fe/festatecharsetup`
 
@@ -27353,10 +27371,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateautosave`
 
-2 matching, 0 partial, 5 not started (7 total)
+3 matching, 0 partial, 4 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cOVState_AUTOSAVE::~cOVState_AUTOSAVE(void)` | Matching | 100.00% | 40 |
 | `cOVState_AUTOSAVE::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
 | `cOVState_AUTOSAVE::hideActionButtons(bool)` | Matching | 100.00% | 8 |
 
@@ -29936,7 +29955,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-47 matching, 2 partial, 6 not started (55 total)
+53 matching, 2 partial, 0 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29947,6 +29966,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::removeCache(cReplayCache *)` | Matching | 100.00% | 88 |
 | `cReplay::freeReplayFrame(cReplayFrame *)` | Matching | 100.00% | 72 |
 | `cReplay::rewind(cReplayFrame *)` | Matching | 100.00% | 128 |
+| `cReplay::lastFrame` | Matching | 100.00% | 120 |
+| `cReplay::purgeIdleFrames` | Matching | 100.00% | 112 |
 | `cReplay::beginMarkInstantReplay(tRiderStats const *)` | Matching | 100.00% | 8 |
 | `cReplay::startInstantReplay` | Matching | 100.00% | 24 |
 | `cReplay::startAutoReplay` | Matching | 100.00% | 56 |
@@ -29962,12 +29983,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::compareHighlights(int, cReplayFrame *, bool) const` | Matching | 100.00% | 144 |
 | `cReplay::endMarkHighlight(int, tRiderStats const *, bool)` | Matching | 100.00% | 248 |
 | `cReplay::cancelMarkHighlight(int)` | Matching | 100.00% | 56 |
+| `cReplay::cancelMarkHighlights` | Matching | 100.00% | 80 |
 | `cReplay::updateInput(bool)` | Matching | 99.98% | 712 |
 | `cReplay::eventWScript(int, int)` | Matching | 99.98% | 216 |
 | `cReplay::setupGameCamerasOnExitReplay` | Matching | 99.97% | 144 |
 | `cReplay::endMarkInstantReplay(tRiderStats const *, bool)` | Matching | 99.97% | 120 |
 | `cReplay::updateCameraSelect` | Matching | 99.96% | 272 |
+| `cReplay::update` | Matching | 99.94% | 784 |
 | `cReplay::setupGameCamerasOnExitInstantReplay` | Matching | 99.93% | 56 |
+| `cReplay::processInput` | Matching | 99.92% | 544 |
 | `cReplay::addCache` | Matching | 99.62% | 104 |
 | `cReplay::reset` | Partial | 99.12% | 512 |
 | `cReplay::stepFrame(bool)` | Matching | 98.77% | 328 |
@@ -29985,6 +30009,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::pushReplaySaveFrame` | Matching | 95.45% | 88 |
 | `cReplay::setupInstantReplayCameras` | Matching | 95.00% | 80 |
 | `cReplay::popReplaySaveFrame` | Matching | 94.44% | 72 |
+| `cReplay::stopInstantReplay` | Matching | 94.39% | 72 |
 | `cReplay::cycleReplayCameraAlgorithm` | Matching | 93.75% | 64 |
 | `cReplay::startRace` | Matching | 93.75% | 64 |
 | `cReplay::setupReplayCameras` | Matching | 92.86% | 56 |
