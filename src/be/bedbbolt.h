@@ -18,7 +18,7 @@ struct tUnknownCharBolt {
     /* 0x08 */ short Unknown08; // func_0014D7E8 matches it against a BoltID
     /* 0x0A */ char Unknown0A[2];
     /* 0x0C */ short Unknown0C;
-    /* 0x0E */ char Unknown0E[2];
+    /* 0x0E */ short Unknown0E; // read through getUnknown0E
     /* 0x10 */ signed char Unknown10;
     /* 0x11 */ char Unknown11[0x3];
     /* 0x14 */ const char* mName; // a string ID or a name
@@ -28,6 +28,10 @@ struct tUnknownCharBolt {
     /* 0x2C */ int Unknown2C;
     /* 0x30 */ char Unknown30[0x4];
     /* 0x34 */ int Unknown34; // flags
+
+    int getBoltID() { return BoltID; } // the name is in the prototype's assert strings
+    // Unknown0E, in tens when positive (no source name).
+    int getUnknown0E() { return Unknown0E > 0 ? Unknown0E * 10 : Unknown0E; }
 };
 
 // A record of the second table. Size 0xC.
@@ -35,13 +39,20 @@ struct tUnknownBoltRecord08 {
     /* 0x0 */ signed char CharID;
     /* 0x1 */ signed char Unknown01;
     /* 0x2 */ short Unknown02; // the records of a character are sorted by it
-    /* 0x4 */ char Unknown04[8];
+    /* 0x4 */ char Unknown04;
+    /* 0x5 */ signed char Unknown05;
+    /* 0x6 */ short Unknown06; // a bolt ID or -1
+    /* 0x8 */ char Unknown08;
+    /* 0x9 */ signed char Unknown09;
+    /* 0xA */ short Unknown0A; // a bolt ID or -1
 };
 
 // A record of the third and fourth tables. Size 0x8.
 struct tUnknownBoltRecord0C {
     /* 0x0 */ signed char CharID;
-    /* 0x1 */ char Unknown01[7];
+    /* 0x1 */ char Unknown01[3];
+    /* 0x4 */ short Unknown04;
+    /* 0x6 */ short Unknown06; // a bolt ID
 };
 
 class cUnknownBoltDB {
@@ -65,15 +76,14 @@ public:
     int func_0014D7E8(int charID, int key, tUnknownCharBolt** list, int depth, int all);
     tUnknownBoltRecord08* func_0014DB40(int charID, int group, int set, int* count);
     int func_0014D448(int charID, int boltID); // the bolt's index, or -1
-    // The bolt, or 0 (no source name).
-    tUnknownCharBolt* getBolt(int charID, int boltID)
+    // The bolt at an index, or 0 (no source names).
+    tUnknownCharBolt* getBoltAt(int index)
     {
-        int index = func_0014D448(charID, boltID);
-        tUnknownCharBolt* bolt = 0;
-        if (index >= 0)
-            bolt = &mpCharBolts[index];
-        return bolt;
+        if (index < 0)
+            return 0;
+        return &mpCharBolts[index];
     }
+    tUnknownCharBolt* getBolt(int charID, int boltID) { return getBoltAt(func_0014D448(charID, boltID)); }
     int func_0014D4C8(int charID, int parentBoltID);
     bool func_0014D908(tUnknownCharBolt* bolt, int parentBoltID);
     int func_0014D988(int charID);
@@ -86,6 +96,9 @@ public:
     tUnknownBoltRecord08* func_0014DAC0(int charID, int group, int* count);
     int func_0014DC00(int charID);
     tUnknownBoltRecord0C* func_0014DC10(int charID);
+    int func_0014DC40(int charID);                   // records in Unknown010
+    tUnknownBoltRecord0C* func_0014DC50(int charID); // the character's records in Unknown010, or 0
+    int func_0014D608(int charID, int key, tUnknownCharBolt** list, int depth, int all); // not decompiled yet
 
     /* 0x000 */ char* Unknown000; // delete[]d with the tables
     /* 0x004 */ tUnknownCharBolt* mpCharBolts;

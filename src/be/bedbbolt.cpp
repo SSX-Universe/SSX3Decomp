@@ -293,7 +293,7 @@ tUnknownCharBolt* cUnknownBoltDB::func_0014D558(int charID, int parentBoltID)
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014D608);
+INCLUDE_ASM("be/bedbbolt", func_0014D608__14cUnknownBoltDBiiPP16tUnknownCharBoltii);
 
 INCLUDE_ASM("be/bedbbolt", func_0014D7E8__14cUnknownBoltDBiiPP16tUnknownCharBoltii);
 #ifdef SKIP_ASM
