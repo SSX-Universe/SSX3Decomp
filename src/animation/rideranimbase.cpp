@@ -94,7 +94,16 @@ cRiderAnimBase::cRiderAnimBase()
 }
 #endif
 
-INCLUDE_ASM("animation/rideranimbase", func_00311958);
+INCLUDE_ASM("animation/rideranimbase", _$_14cRiderAnimBase);
+#ifdef SKIP_ASM
+cRiderAnimBase::~cRiderAnimBase()
+{
+    for (int i = 0; i < kSEQR_Num; i++) {
+        Sequencer[i].expireAll();
+    }
+    delete[] Sequencer;
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", func_003119E8);
 

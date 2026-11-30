@@ -3,6 +3,7 @@
 
 #include "common.h"
 
+class cBXString;
 class cWorldPainterQuery;
 class cWorldPainterLayer;
 struct tWorldPainterRegionType;
@@ -19,6 +20,10 @@ public:
     cWorldPainterSection();
     ~cWorldPainterSection();
     void unload();
+    void update();
+    void load(unsigned int section, tWPHeader* header);
+    // Unnamed (see docs/unnamed_symbols.md): starts loading the section's data from the file called name.
+    void func_002BB4D8(const cBXString& name);
     void resolve();
     cWorldPainterLayer** getWPLayers() { return reinterpret_cast<cWorldPainterLayer**>(m_pWPHeader + 1); }
     int getNumWPLayers() const { return m_pWPHeader->m_iNumLayers; }
@@ -35,6 +40,10 @@ public:
     cWorldPainterMan();
     ~cWorldPainterMan();
     void init(int numSections);
+    void update();
+    // Unnamed (see docs/unnamed_symbols.md): loads a section's data from the file called name.
+    void func_002BB318(unsigned int section, const cBXString& name);
+    void load(unsigned int section, tWPHeader* header);
     static void reset();
     cWorldPainterQuery* getQuery(const tWorldPainterRegionType& regionType);
 
