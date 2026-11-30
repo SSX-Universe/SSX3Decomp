@@ -66,23 +66,10 @@ segments:
       - [0x2310, cpp, ai/dangerman]
       - [0x2a28, cpp, ai/focusbox]
       - [0x46a0, cpp, ai/rideranim]
-      - [0x5e70, cpp, _Unknown/func_00104E70]  # needs to be sorted
-      - [0x6398, cpp, _Unknown/func_00105398]  # needs to be sorted
-      - [0x67b8, cpp, _Unknown/func_001057B8]  # needs to be sorted
-      - [0x6d98, cpp, _Unknown/func_00105D98]  # needs to be sorted
-      - [0x7538, cpp, _Unknown/func_00106538]  # needs to be sorted
-      - [0x75b0, cpp, _Unknown/func_001065B0]  # needs to be sorted
-      - [0x7828, cpp, _Unknown/func_00106828]  # needs to be sorted
-      - [0x7848, cpp, _Unknown/cRider_checkRailBoardCollisions]  # needs to be sorted
-      - [0x7f78, cpp, _Unknown/func_00106F78]  # needs to be sorted
-      - [0x8578, cpp, _Unknown/func_00107578]  # needs to be sorted
-      - [0x8888, cpp, _Unknown/func_00107888]  # needs to be sorted
-      - [0x8e70, cpp, _Unknown/func_00107E70]  # needs to be sorted
-      - [0x9388, cpp, _Unknown/func_00108388]  # needs to be sorted
-      - [0x96b8, cpp, _Unknown/func_001086B8]  # needs to be sorted
-      - [0x9a48, cpp, _Unknown/func_00108A48]  # needs to be sorted
-      - [0x9c28, cpp, _Unknown/func_00108C28]  # needs to be sorted
+      - [0x5e70, cpp, ai/ridercollide]
       - [0x9c80, cpp, ai/computer]
+      - [0xf028, cpp, ai/riderevent]
+      - [0x10398, cpp, ai/aigroup]
       - [0x10cd8, cpp, ai/riderhandler]
       - [0x13180, cpp, _Unknown/cRider_initPath]  # needs to be sorted
       - [0x13338, cpp, _Unknown/cRider_updateTrackPath]  # needs to be sorted
@@ -115,7 +102,7 @@ segments:
       - [0x17950, cpp, _Unknown/gGenTrickName]  # needs to be sorted
       - [0x17e08, cpp, _Unknown/gGenMonsterTrickReqName]  # needs to be sorted
       - [0x17fa8, cpp, ai/ridermetrix]
-      - [0x1b0c0, cpp, ai/rider]
+      - [0x1c2c0, cpp, ai/rider]
       - [0x26ad8, cpp, _Unknown/cRider_syncCheckSum]  # needs to be sorted
       - [0x26b18, cpp, ai/player]
       - [0x29660, cpp, _Unknown/func_00128660]  # needs to be sorted
@@ -4871,6 +4858,7 @@ segments:
       # --- .rodata
       - [0x357900, rodata]
       - [0x357a30, .rodata, ai/computer]
+      - [0x357af0, .rodata, ai/riderevent]
       - [0x357b10, .rodata, ai/riderhandler]
       - [0x357b50, rodata]
       - [0x358820, .rodata, ai/ridermetrix]
