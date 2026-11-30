@@ -9,7 +9,19 @@ struct tMdfModelHeader {
     /* 0x00 */ char mName[16];
     /* 0x10 */ int mDataOffset;
     /* 0x14 */ int mDataSize;
-    /* 0x18 */ char Unknown18[0x48];
+    // The offsets below are into the data after the header. Names are the PSP tMsfModelHeader members at the
+    // matching places.
+    /* 0x18 */ int mOffsetBones;
+    /* 0x1C */ int mOffsetHotSpots;
+    /* 0x20 */ char Unknown20[0xC];
+    /* 0x2C */ int mOffsetVerts;
+    /* 0x30 */ char Unknown30[0x1A];
+    /* 0x4A */ short mNumBones;
+    /* 0x4C */ short Unknown4C;
+    /* 0x4E */ short Unknown4E;
+    /* 0x50 */ short Unknown50;
+    /* 0x52 */ signed char mPartId;
+    /* 0x53 */ char Unknown53[0xD];
 };
 
 // The start of an MDF archive (PSP debug layout). Size 0xC.

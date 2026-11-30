@@ -1,5 +1,7 @@
 #include "common.h"
 #include "animation/animmodel.h"
+#include "animation/mdfarchive.h"
+#include "bx/replayframe.h"
 #include "bx/memman.h"
 #include "realmem.h"
 #include <string.h>
@@ -18,6 +20,38 @@ void cAnimModel::init(int maxModelParts, int maxModelVariants)
 #endif
 
 INCLUDE_ASM("animation/animmodel", addModelPartLOD__10cAnimModeliP15tMdfModelHeaderi);
+#ifdef SKIP_ASM
+// Adds a part's model as one variant of one level of detail, making the part first if it's new.
+void cAnimModel::addModelPartLOD(int lod, tMdfModelHeader* header, int variant)
+{
+    char* data = reinterpret_cast<char*>(header + 1);
+    for (int i = 0; i < NumModelParts; i++) {
+        if (ModelRefs[i].PartID == header->mPartId) {
+            ModelRefs[i].ModelLOD[lod].IsEnabled = 1;
+            ModelRefs[i].ModelLOD[lod].Variants[variant].Header = header;
+            ModelRefs[i].ModelLOD[lod].Variants[variant].Data = data;
+            return;
+        }
+    }
+    for (int j = 0; j < 4; j++) {
+        ModelRefs[NumModelParts].ModelLOD[j].Variants =
+            new ("ModelVariant", 0, 0) tModelPartVariant[MaxModelVariants];
+        MEM_fill(ModelRefs[NumModelParts].ModelLOD[j].Variants, 0, MaxModelVariants * sizeof(tModelPartVariant));
+    }
+    ModelRefs[NumModelParts].PartID = header->mPartId;
+    ModelRefs[NumModelParts].ModelLOD[lod].IsEnabled = 1;
+    ModelRefs[NumModelParts].ModelLOD[lod].Variants[variant].Header = header;
+    ModelRefs[NumModelParts].ModelLOD[lod].Variants[variant].Data = data;
+    ModelRefs[NumModelParts].Bones = reinterpret_cast<tMdfBone*>(data + header->mOffsetBones);
+    ModelRefs[NumModelParts].Unknown40 = data + header->mOffsetVerts;
+    ModelRefs[NumModelParts].HotSpots = reinterpret_cast<tUnknownHotSpot*>(data + header->mOffsetHotSpots);
+    ModelRefs[NumModelParts].NumBones = header->mNumBones;
+    ModelRefs[NumModelParts].Unknown48 = header->Unknown4E;
+    ModelRefs[NumModelParts].Unknown4C = header->Unknown50;
+    ModelRefs[NumModelParts].Variant = variant;
+    NumModelParts++;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", addTextureFile__10cAnimModelPCv);
 #ifdef SKIP_ASM
@@ -27,7 +61,14 @@ void cAnimModel::addTextureFile(const void* pFile)
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", func_0030DB90);
+INCLUDE_ASM("animation/animmodel", func_0030DB90__FPCvT0);
+#ifdef SKIP_ASM
+// Orders two records by their first word (a sort callback).
+int func_0030DB90(const void* a, const void* b)
+{
+    return *static_cast<const int*>(a) - *static_cast<const int*>(b);
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", setScale__10cAnimModelff);
 #ifdef SKIP_ASM
@@ -44,7 +85,25 @@ void cAnimModel::setScale(float lengthScale, float widthScale)
 
 INCLUDE_ASM("animation/animmodel", compile__10cAnimModelb);
 
-INCLUDE_ASM("animation/animmodel", func_0030E9E0);
+INCLUDE_ASM("animation/animmodel", func_0030E9E0__10cAnimModelii);
+#ifdef SKIP_ASM
+void cAnimModel::func_0030E9E0(int partID, int lod)
+{
+    int index;
+    if (partID > MaxPartID || PartModelOffset == 0 || (index = PartModelOffset[partID]) < 0) {
+        return;
+    }
+    tModelPartRef* ref = &ModelRefs[index];
+    AllEnabledPartsMask |= ref->PartMask;
+    if (lod < 0) {
+        for (int i = 0; i < 4; i++) {
+            ref->ModelLOD[i].IsEnabled = 1;
+        }
+        return;
+    }
+    ref->ModelLOD[lod].IsEnabled = 1;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", func_0030EA80__10cAnimModelii);
 #ifdef SKIP_ASM
@@ -72,7 +131,18 @@ void cAnimModel::func_0030EA80(int partID, int lod)
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", func_0030EB60);
+INCLUDE_ASM("animation/animmodel", func_0030EB60__10cAnimModel);
+#ifdef SKIP_ASM
+void cAnimModel::func_0030EB60()
+{
+    for (int i = 0; i < NumModelParts; i++) {
+        for (int j = 0; j < 4; j++) {
+            ModelRefs[i].ModelLOD[j].IsEnabled = 0;
+        }
+    }
+    AllEnabledPartsMask = 0;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", isPartEnabled__C10cAnimModelii);
 #ifdef SKIP_ASM
@@ -87,7 +157,22 @@ bool cAnimModel::isPartEnabled(int partID, int lod) const
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", func_0030EC18);
+INCLUDE_ASM("animation/animmodel", setModelPartVariant__10cAnimModelii);
+#ifdef SKIP_ASM
+void cAnimModel::setModelPartVariant(int partID, int variant)
+{
+    int index;
+    if (partID > MaxPartID || PartModelOffset == 0 || (index = PartModelOffset[partID]) < 0) {
+        return;
+    }
+    tModelPartRef* ref = &ModelRefs[index];
+    ref->Variant = variant;
+    AllEnabledPartsMask |= ref->PartMask;
+    for (int i = 0; i < 4; i++) {
+        ref->ModelLOD[i].IsEnabled = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", addAnimMinPart__10cAnimModeli);
 #ifdef SKIP_ASM
@@ -116,7 +201,19 @@ void cAnimModel::buildSkelMatrices()
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", func_00310458);
+INCLUDE_ASM("animation/animmodel", transformHotSpot__10cAnimModelii);
+#ifdef SKIP_ASM
+t4Vector cAnimModel::transformHotSpot(int partID, int hotSpot)
+{
+    for (int i = 0; i < NumModelParts; i++) {
+        if (ModelRefs[i].PartID == partID) {
+            return SkelMatricesScaled[ModelRefs[i].HotSpots[hotSpot].mBone + ModelRefs[i].PartBoneOffset] *
+                   t4Vector(ModelRefs[i].HotSpots[hotSpot].mPos, 1.0f);
+        }
+    }
+    return t4Vector::Origin;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", applyOffset__10cAnimModelRC8t4Vector);
 #ifdef SKIP_ASM
@@ -215,5 +312,17 @@ INCLUDE_RODATA("animation/animmodel", D_00489D30);
 INCLUDE_RODATA("animation/animmodel", D_00489D40);
 
 INCLUDE_ASM("animation/animmodel", writeToReplayFrame__10cAnimModelP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAnimModel::writeToReplayFrame(cBxReplayFrame* data)
+{
+    data->write(reinterpret_cast<const char*>(SkelPoses), TotalBones * sizeof(tPose));
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", readFromReplayFrame__10cAnimModelP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAnimModel::readFromReplayFrame(cBxReplayFrame* data)
+{
+    data->read(reinterpret_cast<char*>(SkelPoses), TotalBones * sizeof(tPose));
+}
+#endif
