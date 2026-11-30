@@ -24,6 +24,7 @@ public:
     void setupLocalSessionList();
     void setupMapPic();
     void onGainFocus(cUIState* pPrevState);
+    bool onGainTransition(bool gained);
     void onInputAlways(cUIInput* input);
     void showIndicators();
     void setupScreenExit();

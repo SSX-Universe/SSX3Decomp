@@ -25,6 +25,12 @@
 #include "sound/audiointerface.h"
 #include "main/game.h"
 #include "argb.h"
+#include "path/pathsys.h"
+#include "ai/ai.h"
+#include "ai/rider.h"
+#include "util/bxustr.h"
+#include "bx/memman.h"
+#include "be/beintecon.h"
 
 extern char D_004A26E8[]; // the transport overlay's screen name
 
@@ -145,6 +151,17 @@ bool cUITemplate_MAP::onGainTransition(bool gained)
 INCLUDE_ASM("fe/ovstatemap", onGainFocus__15cUITemplate_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", onDestroyScreen__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+// Unloads the map picture and removes the PDA template that onCreateScreen added for these events.
+void cUITemplate_MAP::onDestroyScreen()
+{
+    SSXApp->GetFEAsyncManager()->UnloadFEAsyncFile(mFEAsyncMapFileIndex);
+    if (mSelectedEvent == 1 || mSelectedEvent == 3 || mSelectedEvent == 4) {
+        cOVStateManager::removePDATemplate();
+    }
+    cAudioInterface::bxAudio()->func_0028F678(false);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", isMapEventCompleted__15cUITemplate_MAPG12tMapLocation9eBEPeakID);
 #ifdef SKIP_ASM
@@ -638,6 +655,70 @@ void cOVState_MAP::onWidgetCreate(cUIThing *) {}
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", onGainTransition__12cOVState_MAPb);
+#ifdef SKIP_ASM
+// Labels the track's session points (the first is the top of the run, the last the bottom unless there are
+// only two), hides the unused ones, highlights the point nearest the player and sets up the confirm menu.
+bool cOVState_MAP::onGainTransition(bool gained)
+{
+    if (gained) {
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        cBEMissionInterface* mission =
+            static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+        int numSessions = mission->getNumberSessionsOnTrack(race->getLocation()->locationID);
+        cUIText* text;
+        for (int i = 0; i < 8; i++) {
+            char name[32];
+            sprintf(name, "SessionPoint%d", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            if (i < numSessions) {
+                mbSessionUnlocked[i] = true;
+                const unsigned short* format =
+                    SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MAPSessionPt"));
+                if (format != 0) {
+                    unsigned short label[40];
+                    sprintf(label, "%s %d", format, i + 1);
+                    if (text != 0) {
+                        if (i == 0) {
+                            text->setUnicodeStringByID(GetHashValue32("kT_CMNTopOfRun"));
+                        } else if (i == numSessions - 1 && numSessions != 2) {
+                            text->setUnicodeStringByID(GetHashValue32("kT_CMNBottomOfRun"));
+                        } else {
+                            text->setUnicodeString(label);
+                        }
+                        text->setMiscData(i + 1);
+                    }
+                }
+            } else {
+                mbSessionUnlocked[i] = false;
+                text->setVisible(false);
+                text->setStatic(true);
+            }
+        }
+        cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("SessionViewPoints")));
+        if (SSXApp->getGame() != 0) {
+            t4Vector position = SSXApp->getGame()->getAI()->getRider(0)->getPosition();
+            t3Vector point(position.x, position.y, position.z);
+            int nearest = D_004D33A0.getNearestSessionPoint(point);
+            if (nearest == 0) {
+                nearest = 1;
+            }
+            menu->setSelectedByIndex(nearest - 1);
+        }
+        showIndicators();
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_Yes")));
+        if (text != 0) {
+            text->setMiscData(0);
+            text->setColour(D_004C8B58);
+        }
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No")));
+        if (text != 0) {
+            text->setMiscData(1);
+            text->setColour(D_004C8B58);
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onGainFocus__12cOVState_MAPP8cUIState);
 #ifdef SKIP_ASM
@@ -780,6 +861,78 @@ void cOVState_MAP::setupMapPic()
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPopup__12cOVState_MAP);
+#ifdef SKIP_ASM
+// Shows the confirm popup for the highlighted session point (its number, the player's cash and the $500
+// cost) with only a yes button, or hides it and gives the focus back to the session list.
+void cOVState_MAP::setupPopup()
+{
+    cUIMenu* confirmMenu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu")));
+    cUIMenu* sessionMenu =
+        static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("SessionViewPoints")));
+    if (mSessionPopupActive) {
+        showObjSafe("ConfirmPopup");
+        if (confirmMenu) {
+            confirmMenu->setSelectedByIndex(0);
+        }
+        showObjSafe("Popup1");
+        hideObjSafe("Popup2");
+        int session = 0;
+        if (sessionMenu) {
+            sessionMenu->setFocus(false);
+            session = sessionMenu->mScrollItemCurrent;
+        }
+        if (confirmMenu) {
+            confirmMenu->setFocus(true);
+            confirmMenu->setVisible(true);
+        }
+        unsigned short title[40];
+        const unsigned short* format = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MAPSessionPt"));
+        if (format != 0) {
+            sprintf(title, "%s: %d", format, session + 1);
+            cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("PopupTitle")));
+            if (text != 0) {
+                text->setUnicodeString(title);
+            }
+        }
+        cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+        int money = econ->getMoney(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)));
+        char cash[16];
+        sprintf(cash, "$%d", money);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("P1_CashAvailable")));
+        if (text) {
+            text->setAsciiString(cash);
+        }
+        sprintf(cash, "$%d", 500);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("P1_SessionCost")));
+        if (text) {
+            text->setAsciiString(cash);
+        }
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("P1_ExtraText")));
+        if (text) {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNSessArea"));
+        }
+        hideObjSafe("ConfirmMenu_No_x");
+        cUIText* yes = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_Yes")));
+        cUIThing* no = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No"));
+        if (yes) {
+            yes->setUnicodeStringByID(GetHashValue32("kT_CMNYes"));
+        }
+        if (no) {
+            no->setVisible(true);
+            no->setStatic(false);
+        }
+        showObjSafe("ConfirmMenu_No");
+    } else {
+        hideObjSafe("ConfirmPopup");
+        if (sessionMenu) {
+            sessionMenu->setFocus(true);
+        }
+        if (confirmMenu) {
+            confirmMenu->setFocus(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onInputAlways__12cOVState_MAPP8cUIInput);
 #ifdef SKIP_ASM
@@ -876,8 +1029,85 @@ void cOVState_MAP::setWidgetUnHiliteColor(cUIText* text, bool hilite)
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPlayerIndicator__12cOVState_MAP);
+#ifdef SKIP_ASM
+// Puts a marker on the map picture where the player is: the picture is 356 x 266 and sits at (252, 97) on the
+// screen; the marker is 17 x 17, centred.
+void cOVState_MAP::setupPlayerIndicator()
+{
+    cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    t3Vector mapPos;
+    mpMap->getPosition(mapPos);
+    t4Vector riderPos = SSXApp->getGame()->getAI()->getRider(0)->getPosition();
+    tBEPictureDB picture = mission->getPictureDBRecord(race->getLocation()->locationID);
+    float u = (riderPos.x - picture.world_topleft_x) / (picture.world_bottomright_x - picture.world_topleft_x);
+    if (u < 0.0f) {
+        u = -u;
+    }
+    float v = (riderPos.y - picture.world_topleft_y) / (picture.world_bottomright_y - picture.world_topleft_y);
+    unsigned int x = static_cast<int>(u * 356.0f);
+    if (v < 0.0f) {
+        v = -v;
+    }
+    unsigned int y = static_cast<int>(v * 266.0f);
+    mpPlayerIcon = new ("Player Indicator Icon", 0x20000000, 0) cUIIcon(mpScreen, 0);
+    mpPlayerIcon->setPosition(t3Vector(static_cast<float>(x + 252) - 5.0f, static_cast<float>(y + 97) - 5.0f, mapPos.z));
+    mpPlayerIcon->setSize(t3Vector(17.0f, 17.0f, 0.0f));
+    mpPlayerIcon->setTextureByHashValue(GetHashValue32("location"));
+    mpPlayerIcon->setVisible(false);
+    mpPlayerIcon->setDrawLayer(13);
+    mpScreen->rootGroupPushBack(mpPlayerIcon);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupLocalSessionList__12cOVState_MAP);
+#ifdef SKIP_ASM
+// Puts a dot and a (hidden) highlight on the map picture for each of the track's session start points, placed
+// like the player marker (setupPlayerIndicator); the highlights' first positions are kept for the pulse.
+void cOVState_MAP::setupLocalSessionList()
+{
+    cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    mSessionPointsOnPic = mission->getNumberSessionsOnTrack(race->getLocation()->locationID);
+    t3Vector mapPos;
+    mpMap->getPosition(mapPos);
+    for (int i = 0; i < mSessionPointsOnPic; i++) {
+        if (D_004D33A0.isStartpoint(kPATH_START_Session, i + 1)) {
+            t3Vector pos = D_004D33A0.getStartpoint(kPATH_START_Session, i + 1)->Pos;
+            tBEPictureDB picture = mission->getPictureDBRecord(race->getLocation()->locationID);
+            float u = (pos.x - picture.world_topleft_x) / (picture.world_bottomright_x - picture.world_topleft_x);
+            if (u < 0.0f) {
+                u = -u;
+            }
+            float v = (pos.y - picture.world_topleft_y) / (picture.world_bottomright_y - picture.world_topleft_y);
+            unsigned int x = static_cast<int>(u * 356.0f);
+            if (v < 0.0f) {
+                v = -v;
+            }
+            unsigned int y = static_cast<int>(v * 266.0f);
+
+            mpSessionIcons[i] = new ("Map Indicator Icon", 0x20000000, 0) cUIIcon(mpScreen, 0);
+            mpSessionIcons[i]->setPosition(
+                t3Vector(static_cast<float>(x + 252) - 5.0f, static_cast<float>(y + 97) - 5.0f, mapPos.z));
+            mpSessionIcons[i]->setSize(t3Vector(18.0f, 18.0f, 0.0f));
+            mpSessionIcons[i]->setTextureByHashValue(GetHashValue32("dot_visited"));
+            mpSessionIcons[i]->setVisible(false);
+            mpSessionIcons[i]->setDrawLayer(11);
+            mpScreen->rootGroupPushBack(mpSessionIcons[i]);
+
+            mpSessionHighlights[i] = new ("Map Indicator Highlight", 0x20000000, 0) cUIIcon(mpScreen, 0);
+            mHighlightOriginalPos[i] =
+                t3Vector(static_cast<float>(x + 252) - 5.0f, static_cast<float>(y + 97) - 5.0f, mapPos.z);
+            mpSessionHighlights[i]->setPosition(mHighlightOriginalPos[i]);
+            mpSessionHighlights[i]->setSize(t3Vector(18.0f, 18.0f, 0.0f));
+            mpSessionHighlights[i]->setTextureByHashValue(GetHashValue32("indicator"));
+            mpSessionHighlights[i]->setVisible(false);
+            mpSessionHighlights[i]->setDrawLayer(12);
+            mpScreen->rootGroupPushBack(mpSessionHighlights[i]);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", showIndicators__12cOVState_MAP);
 #ifdef SKIP_ASM
