@@ -99,6 +99,7 @@ public:
     void resetCounters();
     bool checkForReset();
     bool checkForBoardPress(bool& press);
+    bool checkForTargets(bool& attack);
     bool shouldRiderUber();
     bool checkForSpeedZone(float& speed, bool& inZone);
     bool shouldRiderTweak();

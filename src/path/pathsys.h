@@ -38,6 +38,46 @@ public:
     /* 0x3C */ bool IsResetPath;
 };
 
+// Centimetres per second to km/h (a PSP header inline).
+inline float cps2kph(float cps) { return cps * 0.036f; }
+
+// A path's speed limit code in km/h: 1-6 give 20-120, anything else 0 (PSP inline; it takes a tSpeedLimit,
+// whose PS2 values aren't confirmed).
+inline int SpeedLimitConvert(int limit)
+{
+    if (limit == 1) {
+        return 20;
+    } else if (limit == 2) {
+        return 40;
+    } else if (limit == 3) {
+        return 60;
+    } else if (limit == 4) {
+        return 80;
+    } else if (limit == 5) {
+        return 100;
+    } else if (limit == 6) {
+        return 120;
+    }
+    return 0;
+}
+
+// Unpacks an AI path's attribute word (PSP inline): a speed (bits 10 up, in tens), the speed rule (bits 4-6),
+// the speed limit code (bits 7-9) and the easy, medium, hard and shortcut flags (bits 3 to 0).
+inline void decodePathAttributes(int attributes, int& speed, int& speedRule, int& speedLimit, bool& isEasy,
+                                 bool& isMedium, bool& isHard, bool& isShortcut)
+{
+    speed = (attributes >> 10) * 10;
+    speedLimit = (attributes >> 7) & 7;
+    speedRule = (attributes >> 4) & 7;
+    isEasy = (attributes >> 3) & 1;
+    isMedium = (attributes >> 2) & 1;
+    isHard = (attributes >> 1) & 1;
+    isShortcut = attributes & 1;
+    if (speedLimit >= 9) {
+        speedLimit = 0;
+    }
+}
+
 // A track's main path. Size 0x3C; no members declared yet.
 class cTrackPath : public cPath {
 public:

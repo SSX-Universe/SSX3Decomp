@@ -103,11 +103,11 @@ void cWipeoutControl::updateRecover()
 {
     if (IsNewImpact) {
         IsNewImpact = false;
-        func_00140C70(~LatestImpact);
+        vibrationBump(~LatestImpact);
         cAudioInterface::bxAudio()->Land(this, 0.0f);
     }
     if (RiderHandler->getWipeoutMotionState() == 0) {
-        func_00140C78((1.0f - RiderAnim->getCurrentAnimFramePercent(kSEQR_Body)) * 2.0f);
+        vibrationRumble((1.0f - RiderAnim->getCurrentAnimFramePercent(kSEQR_Body)) * 2.0f);
     }
     if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
         if (RiderHandler->getWipeoutMotionState() == 0) {

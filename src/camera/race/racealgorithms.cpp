@@ -92,11 +92,6 @@ static inline float kph2cps(float kph)
     return kph * (100.0f / 3.6f);
 }
 
-// cps2kph in the PSP build.
-static inline float cps2kph(float cps)
-{
-    return cps * (3.6f / 100.0f);
-}
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupChaseData__21cLookAtChaseAlgorithmR11cChaseSetupffffffff);

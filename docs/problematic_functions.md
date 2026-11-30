@@ -89,6 +89,9 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/gamemodehandler | `riderCheckpointHit__17cGMMPSlopeHandlerii` | 95.61% | equivalent | Retail picks the other rider with `daddu v0, one` + `movn v0, zero, aiIndex`; ours zeroes v0 and uses movz |
 | main/gamemodehandler | `init__14cGMRaceHandler` | 99.86% | equivalent | In the second inlined addQualifiers fallback, retail loads iCharacters into v1, ours into v0 |
 | main/gamemodehandler | `func_0023B0A8__16cGMMPRaceHandler` | 97.58% | equivalent | Register numbers only (the countdown, slot, loop index and the cached game mode manager) |
+| ai/computer | `getPrewindCmd__9cComputerR11tPrewindCmd` | 92.70% | equivalent | Only the jump block: retail puts the event index shift (`sll a0, t0, 4`) in the delay slot of `beq jump, -1` and forms `&events[jump].ParamEnd` before the scale; ours fills the slot from the target with `beql` and forms the address after. Tried: an event pointer or a `const float&` (93.66%), the float loaded first (91.81%), the index set before or after JumpHeld, getPathPos inline in the subtraction (92.78%), `offset *= 0.5f` (88.43%). DevvyDont's body has the same order (its own VU0 asm): may change after the vector.h scale work |
+| ai/computer | `scorePath__9cComputerP7cAIPath` | 98.07% | equivalent | Only the 0.0f registers: retail clamps the distance score with a temporary zero (ft1) and loads the saved zero (fs1, for scores[1] and the empty-path score) late, right before scores[1]; ours shares one saved zero from the clamp on. Tried: the zero local at the top (91.26%), plain 0.0f constants (83.68%) |
+| ai/computer | `UpdateGroupAI__3cAI` | 98.95% | equivalent | Only where fATan2's 0.0f is loaded: retail does `mtc1 zero, fs2` before the first getPosition call, ours after the vector subtraction. Tried: the heading before the distance (89.11%) |
 
 <!--
 Template for the details section of an entry:

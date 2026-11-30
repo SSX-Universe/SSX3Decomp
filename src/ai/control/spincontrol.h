@@ -7,7 +7,25 @@
 
 struct tPose;
 
-struct tSpinCmd;
+// The in-air trick command (PSP layout).
+struct tSpinCmd {
+    /* 0x0 */ unsigned int Count : 12;
+    /* 0x0 */ unsigned int Reset : 1;
+    /* 0x0 */ unsigned int Handplant : 1;
+    /* 0x0 */ unsigned int Tweak : 1;
+    /* 0x0 */ unsigned int LateSpin : 1;
+    /* 0x0 */ int GrabID : 8;
+    /* 0x0 */ int SpinAdjust : 6;
+    /* 0x4 */ int FlipAdjust : 6;
+    /* 0x4 */ int AirAdjRotFB : 6;
+    /* 0x4 */ int AirAdjRotLR : 6;
+    /* 0x4 */ int BoardPress : 2;
+
+    // The stick values, -1 to 1 (PSP inlines).
+    void setSpinAdjust(float value) { SpinAdjust = static_cast<int>(value * 31.0f); }
+    void setFlipAdjust(float value) { FlipAdjust = static_cast<int>(value * 31.0f); }
+    void setAirAdjRotLR(float value) { AirAdjRotLR = static_cast<int>(value * 31.0f); }
+};
 
 // The spin control's saved state (PSP names). The PS2 has no CurrentUberVar (PSP 0x0C): gainFocus sets
 // CurrentGrab to -1 at 0x08 and MaxSpinAngVel/MaxFlipAngVel at 0x38/0x3C. Size 0x58.

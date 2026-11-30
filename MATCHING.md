@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,472 | 49.46% |
-| Partial | 163 | 1.08% |
-| Not started | 7,472 | 49.46% |
+| Matching | 7,478 | 49.50% |
+| Partial | 164 | 1.09% |
+| Not started | 7,465 | 49.41% |
 | **Total** | **15,107** | |
 
-Code matched: 1,081,392 of 3,330,556 bytes (32.47%).
+Code matched: 1,085,592 of 3,330,556 bytes (32.59%).
 
 ## Per-file summary
 
@@ -44,7 +44,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 70 | 7 | 8 | 85 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
-| `ai/computer` | 65 | 0 | 10 | 75 |
+| `ai/computer` | 71 | 1 | 3 | 75 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `sound/ssxAudio` | 61 | 2 | 20 | 83 |
@@ -5682,7 +5682,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPlayer::func_00140C68` | Matching | 75.00% | 16 |
+| `cPlayer::vibrationReset` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_001278D0`
 
@@ -5690,7 +5690,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPlayer::func_00140C70(float)` | Matching | 100.00% | 16 |
+| `cPlayer::vibrationBump(float)` | Matching | 100.00% | 16 |
 
 ### `_Unknown/func_001278E0`
 
@@ -5698,7 +5698,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPlayer::func_00140C78(float)` | Matching | 100.00% | 8 |
+| `cPlayer::vibrationRumble(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001278E8`
 
@@ -5706,7 +5706,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPlayer::func_00140C80` | Matching | 99.98% | 176 |
+| `cPlayer::vibrationUpdate` | Matching | 99.98% | 176 |
 
 ### `_Unknown/func_00127998`
 
@@ -6130,7 +6130,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cRider::func_00140C68` | Matching | 100.00% | 8 |
+| `cRider::vibrationReset` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00140C70`
 
@@ -6138,7 +6138,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cRider::func_00140C70(float)` | Matching | 100.00% | 8 |
+| `cRider::vibrationBump(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00140C78`
 
@@ -6146,7 +6146,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cRider::func_00140C78(float)` | Matching | 100.00% | 8 |
+| `cRider::vibrationRumble(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00140C80`
 
@@ -6154,7 +6154,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cRider::func_00140C80` | Matching | 100.00% | 8 |
+| `cRider::vibrationUpdate` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00140C88`
 
@@ -24200,7 +24200,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-65 matching, 0 partial, 10 not started (75 total)
+71 matching, 1 partial, 3 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24227,12 +24227,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::getGateCmd(tGateCmd &)` | Matching | 99.99% | 496 |
 | `cComputer::checkForJumpEvent(float &, bool &, bool &, bool &, bool &, bool &)` | Matching | 99.99% | 408 |
 | `cComputer::getBoardPressCmd(tBoardPressCmd &)` | Matching | 99.99% | 352 |
+| `cComputer::updateRiderDifficulty` | Matching | 99.99% | 592 |
+| `cRider::flagEventLand(bool, eRailslideMode, ePressMode, tIntersectInfo const &, float)` | Matching | 99.99% | 544 |
 | `cComputer::getRailslideCmd(tRailslideCmd &)` | Matching | 99.98% | 528 |
 | `cComputer::checkForBlock` | Matching | 99.98% | 480 |
 | `cComputer::checkForSpeedZone(float &, bool &)` | Matching | 99.98% | 224 |
 | `cRider::flagEventPathEvent(tPathEventNode const *, bool, bool)` | Matching | 99.98% | 408 |
 | `cComputer::calculateDifficultyScore(bool, bool, bool)` | Matching | 99.97% | 136 |
+| `cAI::UpdateGroupAI` | Matching | 99.96% | 792 |
 | `cComputer::setupWarp` | Matching | 99.96% | 312 |
+| `cComputer::checkForTargets(bool &)` | Matching | 99.96% | 664 |
 | `cComputer::setupEndSpin(float)` | Matching | 99.96% | 360 |
 | `cComputer::checkForReset` | Matching | 99.96% | 624 |
 | `cComputer::checkForPunching(bool &)` | Matching | 99.95% | 704 |
@@ -24241,6 +24245,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::getRival` | Matching | 99.94% | 64 |
 | `cComputer::setIndividualRiderDifficulty(int, eBEDifficultyLevel)` | Matching | 99.70% | 608 |
 | `cComputer::cComputer(int, bool)` | Matching | 99.65% | 520 |
+| `cComputer::getSpinCmd(tSpinCmd &)` | Matching | 99.51% | 832 |
+| `cComputer::getPrewindCmd(tPrewindCmd &)` | Matching | 99.48% | 776 |
 | `cComputer::chooseRandomUberGrab(float)` | Matching | 99.23% | 520 |
 | `cComputer::getNaturalAirCmd(tNaturalAirCmd &)` | Matching | 99.11% | 448 |
 | `cAI::RefreshGroupAI` | Matching | 99.05% | 424 |
@@ -24249,6 +24255,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::getControlCmd(tControlCmd &)` | Matching | 98.68% | 304 |
 | `cComputer::func_0010C9A8` | Matching | 98.53% | 272 |
 | `cComputer::setupPrewindState(bool, bool, bool, bool)` | Matching | 98.44% | 256 |
+| `cComputer::scorePath(cAIPath *)` | Partial | 98.07% | 1120 |
 | `cRider::flagEventBump(cRider *)` | Matching | 97.92% | 192 |
 | `cRider::flagEventBumpKnockdown(cRider *)` | Matching | 97.92% | 192 |
 | `cRider::flagEventPunch(cRider *)` | Matching | 97.92% | 192 |

@@ -87,6 +87,8 @@ public:
     const char* _getMotionStateName() const;
     const char* _getControlStateName() const;
     void renderRiderFX();
+    // Passes a landing (position, normal, surface, speed) on to the dynamic spray effect. See docs/unnamed_symbols.md.
+    void func_00111AA0(const t4Vector& pos, const t4Vector& normal, int surface, float speed);
     void _setMotionState(eMotionState state);
     void _setControlState(eControlState state);
     void loseMotionState(eMotionState state);

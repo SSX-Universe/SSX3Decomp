@@ -930,7 +930,7 @@ void cGame::update()
             updateAI();
             // updateVibration in the PSP build
             for (int i = 0; i < AI->getNumRiders(); i++) {
-                AI->getRider(i)->func_00140C80();
+                AI->getRider(i)->vibrationUpdate();
             }
         }
         if (InputSync) {

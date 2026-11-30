@@ -258,7 +258,8 @@ public:
     /* 0x478 */ int FinishTick; // PSP 0x1088
     /* 0x47C */ int PenaltyTick; // PSP 0x108C
     /* 0x480 */ bool DidNotFinish;
-    /* 0x484 */ char Unknown484[0xC];
+    /* 0x484 */ int Unknown484; // frames in a row with over 15 s of air left; the computer resets at 31
+    /* 0x488 */ char Unknown488[0x8];
     /* 0x490 */ t4Vector PathPos; // PSP 0x10A0; where cResetControl puts the rider back
     /* 0x4A0 */ char Unknown4A0[0x20];
     /* 0x4C0 */ float Unknown4C0; // distance along the AI path
@@ -290,10 +291,11 @@ public:
     virtual void flagEventSpeedBoost(float seconds);          // slot 13
     virtual void flagEventTrickBoost(float seconds);          // slot 14
     virtual void flagEventTrickMultiplier(float multiplier); // slot 15
-    virtual void func_00140C68(); // slot 16: empty on cRider; cPlayer stops the pad rumble
-    virtual void func_00140C70(float speed);  // a wipeout hit the ground at this speed
-    virtual void func_00140C78(float amount); // called while getting up, from 2 down to 0
-    virtual void func_00140C80(); // slot 19: empty on cRider; cPlayer updates the pad rumble
+    // Slots 16-19 (July 17 names).
+    virtual void vibrationReset(); // slot 16: empty on cRider; cPlayer stops the pad rumble
+    virtual void vibrationBump(float speed);  // a landing or a wipeout hit the ground at this speed
+    virtual void vibrationRumble(float amount); // called while getting up, from 2 down to 0
+    virtual void vibrationUpdate(); // slot 19: empty on cRider; cPlayer updates the pad rumble
     // Slot 20, the vtable's last (PSP name). Pure: cRider's entry is 0x411530, GCC's __pure_virtual.
     virtual float scorePath(cAIPath* path) = 0;
     unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
@@ -467,8 +469,8 @@ public:
     void checkRailBodyCollisions();
     bool checkHandplantCollisions(bool unknown);
     bool isRailLandSuccess(tIntersectInfo& info);
-    void flagEventLand(bool unknown, eRailslideMode railMode, ePressMode pressMode, const tIntersectInfo& info,
-                       float unknown2);
+    void flagEventLand(bool isPipe, eRailslideMode railMode, ePressMode pressMode, const tIntersectInfo& info,
+                       float speed);
     void flagEventWipeout(tAIAnimID anim, bool unknown, eSurfaceType surface, const tCollideInfo& collide);
     void flagEventAddPoints(int points); // PSP name
     void flagEventWorld(int event, float unknown); // PSP name

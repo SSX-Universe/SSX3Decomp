@@ -313,7 +313,7 @@ INCLUDE_ASM("ai/riderhandler", updateRiderFX__13cRiderHandlerb);
 
 INCLUDE_ASM("ai/riderhandler", renderRiderFX__13cRiderHandler);
 
-INCLUDE_ASM("ai/riderhandler", func_00111AA0);
+INCLUDE_ASM("ai/riderhandler", func_00111AA0__13cRiderHandlerRC8t4VectorT1if);
 
 INCLUDE_ASM("ai/riderhandler", writeToReplayFrame__13cRiderHandlerP15cReplayFramePtr);
 

@@ -6,10 +6,10 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001278E8", func_00140C80__7cPlayer);
+INCLUDE_ASM("_Unknown/func_001278E8", vibrationUpdate__7cPlayer);
 #ifdef SKIP_ASM
 // cRider slot 19 (0x4583A8): passes the rumble to the pad. It stays off while a replay plays back.
-void cPlayer::func_00140C80()
+void cPlayer::vibrationUpdate()
 {
     if (Pad) {
         bool on = false;
