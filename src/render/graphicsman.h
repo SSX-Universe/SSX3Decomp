@@ -284,7 +284,8 @@ public:
     virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
                            unsigned int unknown, int texelFormat, int clutFormat, const char* clut,
                            eGMTexLockType lockType, bool flag, int index);
-    virtual void UnknownVirtual48(); // SetNewTextureData in the PSP order
+    // slot 48 (PSP name, by its order and arguments): replaces a texture with a shape
+    virtual void SetNewTextureData(int textureId, const SHAPE* shape, bool copy);
     // slot 49 (PSP name): replaces a texture's pixels. The formats are eGMTexelFormat and eGMClutFormat values.
     virtual void SetNewTextureData(int textureId, const char* data, unsigned int width, unsigned int height,
                                    unsigned int depth, int texelFormat, int clutFormat, const char* clut, bool copy);
