@@ -120,6 +120,19 @@ inline float fATan2(float y, float x)
 // t2vect::operator~ in the PSP build: the vector's length.
 inline float t2Vector::operator~() const { return EA::Math::fSqrt(x * x + y * y); }
 
+inline t2Vector t2Vector::operator!() const return result
+{
+    float length = ~*this;
+    if (length != 0.0f) {
+        float inv = 1.0f / length;
+        result.x = x * inv;
+        result.y = y * inv;
+    } else {
+        result.x = x;
+        result.y = y;
+    }
+}
+
 // t3Vector operators that need the math helpers (t3vect in the PSP build).
 inline float t3Vector::operator~() const
 {

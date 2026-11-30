@@ -19,6 +19,35 @@ public:
     static int& IceCrystalMinGrouping() { return m_IceCrystalMinGrouping; }
     static int& IceCrystalMaxGrouping() { return m_IceCrystalMaxGrouping; }
     static float& DropMaxSize() { return m_DropMaxSize; }
+    static int& MaxSpawnPerCrystal() { return m_MaxSpawnPerCrystal; }
+    static float& PercentageIceCrystalSpawnChance() { return m_PercentageIceCrystalSpawnChance; }
+    static float& MinVelocityForPushoff() { return m_MinVelocityForPushoff; }
+    static float& DropMaxVelocityUsage() { return m_DropMaxVelocityUsage; }
+    static float& DropMinVelocityUsage() { return m_DropMinVelocityUsage; }
+    static float& DropMaxVelocity() { return m_DropMaxVelocity; }
+    static float& DropMaxPushOffSpeed() { return m_DropMaxPushOffSpeed; }
+    static float& DropMinPushOffSpeed() { return m_DropMinPushOffSpeed; }
+    static float& DropMaxSizeGrowth() { return m_DropMaxSizeGrowth; }
+    static float& DropMinSizeGrowth() { return m_DropMinSizeGrowth; }
+    static float& DropMaxVelocityJiggleY() { return m_DropMaxVelocityJiggleY; }
+    static float& DropMinVelocityJiggleY() { return m_DropMinVelocityJiggleY; }
+    static float& DropMaxVelocityJiggleX() { return m_DropMaxVelocityJiggleX; }
+    static float& DropMinVelocityJiggleX() { return m_DropMinVelocityJiggleX; }
+    static float& FarthestImpactDistance() { return m_FarthestImpactDistance; }
+    static float& LowestImpactItensity() { return m_LowestImpactItensity; }
+    static float& MinimumSnowfallForImpacts() { return m_MinimumSnowfallForImpacts; }
+    static float& ImpactMultiplier() { return m_ImpactMultiplier; }
+    static float& CrystalMaxVelocity() { return m_CrystalMaxVelocity; }
+    static float& CrystalMaxPushOffSpeed() { return m_CrystalMaxPushOffSpeed; }
+    static float& CrystalMinPushOffSpeed() { return m_CrystalMinPushOffSpeed; }
+    static float& CrystalMaxSizeGrowth() { return m_CrystalMaxSizeGrowth; }
+    static float& CrystalMinSizeGrowth() { return m_CrystalMinSizeGrowth; }
+    static float& CrystalMaxJiggleTime() { return m_CrystalMaxJiggleTime; }
+    static float& CrystalMinJiggleTime() { return m_CrystalMinJiggleTime; }
+    static float& CrystalMaxVelocityJiggleY() { return m_CrystalMaxVelocityJiggleY; }
+    static float& CrystalMinVelocityJiggleY() { return m_CrystalMinVelocityJiggleY; }
+    static float& CrystalMaxVelocityJiggleX() { return m_CrystalMaxVelocityJiggleX; }
+    static float& CrystalMinVelocityJiggleX() { return m_CrystalMinVelocityJiggleX; }
     static float& DropMinSize() { return m_DropMinSize; }
     static float& DropMaxWidthHeightDifference() { return m_DropMaxWidthHeightDifference; }
     static float& DropMinLifeSpan() { return m_DropMinLifeSpan; }
@@ -108,10 +137,15 @@ inline float FXRand(float range)
     return (*reinterpret_cast<float*>(&D_004A3AFC) - 1.0f) * range;
 }
 
+// Unnamed zero-filled global in .sbss: drops are pushed away from this screen point.
+extern t2Vector D_004A55B8;
+
 // One drop on the screen. Size 0x3C on the PS2 (0x50 in the PSP build); PSP member names.
 struct tDrop {
     tDrop();
     void init(t2Vector position, const t2Vector& velocity);
+    void update(float speed);
+    bool active() { return mActive; }
     void render(t2Vector& offset);
 
     /* 0x00 */ bool mActive;
@@ -129,6 +163,8 @@ struct tDrop {
 struct tCrystal {
     tCrystal();
     void init(t2Vector position, int index);
+    void update(float speed);
+    bool active() { return mActive; }
     void render(t2Vector& offset);
 
     /* 0x00 */ int mNumSpawned;
@@ -161,6 +197,8 @@ public:
     // Turns the whole part of mNumSplashesToAdd into drops and ice crystals at random screen positions.
     void AddSplashes();
     static void CameraSnapped(cCamera* camera);
+    static void ReportImpact(const t4Vector& position, float speed);
+    void ReportImpactLocal(float speed, const t4Vector& position);
 
     /* 0x0010 */ unsigned int mViewIndex;
     /* 0x0014 */ int mNumActiveDrops;

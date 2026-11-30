@@ -13,8 +13,10 @@ struct t2Vector {
     inline t2Vector(const struct t3Vector& v); // the x and y of v (t2Vector(const t3vect&) in the PSP build)
     inline t2Vector(const struct t4Vector& v); // the x and y components (PSP signature); defined after t4Vector
     inline float operator~() const;           // length (t2vect::operator~); defined in eamath.h
+    inline t2Vector operator!() const;        // unit vector (t2vect::operator!); defined in eamath.h
 
     t2Vector operator+(const t2Vector& v) const { return t2Vector(x + v.x, y + v.y); }
+    t2Vector operator-(const t2Vector& v) const { return t2Vector(x - v.x, y - v.y); }
     t2Vector operator-() const { return t2Vector(-x, -y); }
     t2Vector operator*(float scale) const { return t2Vector(x * scale, y * scale); }
     t2Vector& operator+=(const t2Vector& v)
@@ -29,6 +31,8 @@ struct t2Vector {
 
     static const t2Vector Zero; // t2vect::Zero in the PSP build
 };
+
+inline t2Vector operator*(float scale, const t2Vector& v) { return t2Vector(v.x * scale, v.y * scale); }
 
 // Evaluates a four-point piecewise linear graph at x, clamped to its end values (PSP name).
 inline float cfmGraphEval(const t2Vector* points, float x)

@@ -970,3 +970,24 @@ a do-while, a reset() member on the entry, a helper on the instance and a refere
 Only the two registers of the restart loop are swapped (retail keeps the index in $s4 and the "still playing"
 flag in $s1). Reordering the declarations, moving the loop into an inline helper, `do`/`while` forms and
 function-scope variables all give the same allocation.
+
+## visualfx/splashfx: `update__5tDropf` (99.46%) and `update__8tCrystalf` (99.45%)
+One instruction each: in the length-zero path of the second `t2Vector::operator!` (the velocity clamp), retail
+reloads y through the vector's address; ours still has it in a register. Tried: other else-branch forms (index
+off &x, a source pointer, swapped stores, *(&y)), assigning a t2Vector, copying first, spelling out the length,
+a named unit vector, vector * float. `component()` stands for the PSP's reference-returning t2vect::x()/y(); it
+is what makes retail's reloads of the random state.
+
+## visualfx/splashfx: `render__8tCrystalR8t2Vector` (85.60%)
+Same cause as render__5tDropR8t2Vector: ours loads D_004A5B80 early, which shifts the registers; retail also
+loads mAge before mDeath. Tried: an inline wrapper around the slot 79 call (worse).
+
+## visualfx/splashfx: `ReportImpactLocal__14cSplashManagerfRC8t4Vector` (95.48%)
+Retail loads the 0.0f after the vector subtraction; ours loads it first, which also swaps two registers.
+Tried: lo/hi declarations in each order and place, the literals inline, a named offset or distance, rampStep.
+
+## visualfx/splashfx: `update__14cSplashManager` (96.42%)
+What differs: `this` and the loop's byte offset swap s0/s1, the 0.036f load comes after the 59.999996f one at a
+different point, and the AddDrop argument set-up is ordered differently (4 bytes shorter). `randomBelow` is
+frand(count) with the count read after BXrand(), as retail does.
+
