@@ -60,7 +60,7 @@ void cAvalancheMenu::onLoseFocus()
 }
 #endif
 
-INCLUDE_ASM("main/aivisualeffectsmenu", func_00251630);
+INCLUDE_ASM("main/aivisualeffectsmenu", _$_24cAIVisualEffectsMainMenu);
 
 INCLUDE_ASM("main/aivisualeffectsmenu", func_00251690);
 

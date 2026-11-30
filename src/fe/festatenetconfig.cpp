@@ -692,7 +692,7 @@ bool cFEStateOnlineCharacterSelect::onInputBegin(cUIInput* input)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B15D8);
+INCLUDE_ASM("fe/festatenetconfig", func_001A8E40__29cFEStateOnlineCharacterSelectiPv);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B1760__29cFEStateOnlineCharacterSelecti);
 #ifdef SKIP_ASM

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_001DF608", func_001DF608);
+INCLUDE_ASM("_Unknown/func_001DF608", _$_22cFEStateOnlineMainMenu);

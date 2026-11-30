@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_001DE668", func_001DE668);
+INCLUDE_ASM("_Unknown/func_001DE668", _$_18cFEStateTransition);

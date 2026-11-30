@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00221AC8", func_00221AC8);
+INCLUDE_ASM("_Unknown/func_00221AC8", _$_24cOVState_PAUSE_QUICKPLAY);

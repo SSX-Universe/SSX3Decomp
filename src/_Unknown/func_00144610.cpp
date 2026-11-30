@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00144610", func_00144610);
+INCLUDE_ASM("_Unknown/func_00144610", _$_10cRiderAnim);

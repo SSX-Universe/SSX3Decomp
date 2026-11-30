@@ -309,7 +309,7 @@ void cOVTemplate_Dialog::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstates", func_0020D568);
+INCLUDE_ASM("fe/ovstates", onWidgetMenu__18cOVTemplate_DialogP7cUIMenuUiUi);
 
 INCLUDE_ASM("fe/ovstates", onWidgetEvent__18cOVTemplate_DialogP8cUIThingUi);
 

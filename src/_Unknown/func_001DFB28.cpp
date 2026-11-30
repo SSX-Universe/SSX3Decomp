@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_001DFB28", func_001DFB28);
+INCLUDE_ASM("_Unknown/func_001DFB28", _$_28cFEStateRewardGalleryPosters);

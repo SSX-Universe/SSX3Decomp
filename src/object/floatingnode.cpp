@@ -6,7 +6,7 @@ INCLUDE_ASM("object/floatingnode", __13cFloatingNodeiP15tInstanceRecordP17tMakeF
 
 INCLUDE_ASM("object/floatingnode", func_0034ED88);
 
-INCLUDE_ASM("object/floatingnode", func_0034EE68);
+INCLUDE_ASM("object/floatingnode", _$_13cFloatingNode);
 
 INCLUDE_ASM("object/floatingnode", initInfo__13cFloatingNode);
 #ifdef SKIP_ASM

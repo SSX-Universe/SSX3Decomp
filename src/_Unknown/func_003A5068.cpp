@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_003A5068", func_003A5068);
+INCLUDE_ASM("_Unknown/func_003A5068", _$_8cUIGroup);

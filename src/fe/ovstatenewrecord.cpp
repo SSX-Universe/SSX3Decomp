@@ -16,7 +16,7 @@
 #include "ui/uithread.h"
 #include <stdio.h>
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FB6B8);
+INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__21cUnknownOVState472850);
 
 INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__21cUnknownOVState472850P8cUIState);
 #ifdef SKIP_ASM
@@ -64,7 +64,7 @@ void cUnknownOVState472850::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FBD20);
+INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__21cUnknownOVState472778);
 
 INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__21cUnknownOVState472778P8cUIState);
 #ifdef SKIP_ASM
@@ -91,7 +91,7 @@ void cUnknownOVState472778::onGainFocus(cUIState* previous)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FC878);
+INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__21cUnknownOVState4726A0);
 
 INCLUDE_ASM("fe/ovstatenewrecord", onGainTransition__21cUnknownOVState4726A0b);
 #ifdef SKIP_ASM
@@ -137,7 +137,7 @@ void cUnknownOVState4726A0::onGainFocus(cUIState* previous)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FD118);
+INCLUDE_ASM("fe/ovstatenewrecord", onLoseFocus__21cUnknownOVState4726A0P8cUIState);
 
 INCLUDE_ASM("fe/ovstatenewrecord", onUpdate__21cUnknownOVState4726A0);
 #ifdef SKIP_ASM
@@ -195,5 +195,5 @@ void cUnknownOVState4725C8::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FD320);
+INCLUDE_ASM("fe/ovstatenewrecord", onGainTransition__21cUnknownOVState4725C8b);
 

@@ -103,7 +103,7 @@ INCLUDE_ASM("ai/aistate", func_00113D48);
 
 INCLUDE_ASM("ai/aistate", func_00113D80);
 
-INCLUDE_ASM("ai/aistate", func_00113D88);
+INCLUDE_ASM("ai/aistate", _$_12cRaceHandler);
 
 INCLUDE_ASM("ai/aistate", OnUpdate__12cRaceHandlerR3cAI);
 

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00186748", func_00186748);
+INCLUDE_ASM("_Unknown/func_00186748", onGainFocus__19cFEStateEventSelectP8cUIState);

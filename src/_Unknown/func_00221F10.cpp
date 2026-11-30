@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00221F10", func_00221F10);
+INCLUDE_ASM("_Unknown/func_00221F10", _$_21cUnknownOVState4726A0);

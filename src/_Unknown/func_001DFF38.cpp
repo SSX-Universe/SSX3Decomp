@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_001DFF38", func_001DFF38);
+INCLUDE_ASM("_Unknown/func_001DFF38", _$_31cFEStateRewardGalleryCheatChars);

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_001DE150", func_001DE150);
+INCLUDE_ASM("_Unknown/func_001DE150", _$_27cFEStateOptionsDeviceSelect);

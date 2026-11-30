@@ -7,7 +7,7 @@
 #include "movie/movieplayer.h"
 #include "filesys.h"
 
-INCLUDE_ASM("fe/fereal", func_001A1D50);
+INCLUDE_ASM("fe/fereal", _$_7cRealFE);
 
 INCLUDE_ASM("fe/fereal", func_001A1DC0);
 
