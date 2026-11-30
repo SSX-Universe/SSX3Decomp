@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,436 | 42.60% |
-| Partial | 96 | 0.64% |
-| Not started | 8,575 | 56.76% |
+| Matching | 6,460 | 42.76% |
+| Partial | 97 | 0.64% |
+| Not started | 8,550 | 56.60% |
 | **Total** | **15,107** | |
 
-Code matched: 757,392 of 3,330,556 bytes (22.74%).
+Code matched: 759,720 of 3,330,556 bytes (22.81%).
 
 ## Per-file summary
 
@@ -32,12 +32,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 98 | 0 | 22 | 120 |
 | `camera/script/scriptcontroller` | 89 | 4 | 9 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
+| `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `be/beintreward` | 88 | 1 | 12 | 101 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `ai/rider` | 76 | 5 | 33 | 114 |
 | `fe/festatenetcreate` | 77 | 2 | 56 | 135 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
-| `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `fe/festatenetaccount` | 70 | 3 | 75 | 148 |
 | `sound/ssxSpeech` | 70 | 2 | 30 | 102 |
 | `render/ps2graphicsman` | 63 | 5 | 80 | 148 |
@@ -90,6 +90,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/dlmall` | 26 | 0 | 5 | 31 |
 | `main/game` | 26 | 0 | 11 | 37 |
 | `object/splinemodifier` | 22 | 4 | 3 | 29 |
+| `fe/ovstates` | 24 | 1 | 12 | 37 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
@@ -122,7 +123,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racealgorithms` | 14 | 2 | 32 | 48 |
 | `camera/race/racecontroller` | 16 | 0 | 3 | 19 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
-| `fe/ovstates` | 15 | 1 | 21 | 37 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `world/world` | 16 | 0 | 3 | 19 |
@@ -26838,26 +26838,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstates`
 
-15 matching, 1 partial, 21 not started (37 total)
+24 matching, 1 partial, 12 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState::triggerTextFade(char *, char *)` | Matching | 100.00% | 136 |
+| `cOVTemplate_Simple::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cOVState::onUpdate` | Matching | 99.93% | 56 |
 | `cOVStateManager::removePDATemplate` | Matching | 99.83% | 72 |
 | `cOVState::onCreateScreen` | Matching | 99.75% | 176 |
+| `cOVTemplate_Dialog::onUpdate` | Matching | 99.71% | 152 |
 | `cOVState_REPLAY::onWidgetCreate(cUIThing *)` | Matching | 99.45% | 224 |
+| `cOVStateManager::replayOverlayActive` | Matching | 99.39% | 72 |
+| `cOVStateManager::pauseOverlayActive` | Matching | 99.39% | 72 |
 | `cOVState_REPLAY::onCreateScreen` | Matching | 99.16% | 456 |
 | `cOVState_REPLAY::onUpdate` | Matching | 99.00% | 384 |
 | `cOVTemplate_Dialog::onCreateScreen` | Matching | 98.73% | 440 |
 | `cPDATemplate::onCreateScreen` | Matching | 98.31% | 312 |
 | `cOVState_REPLAY::setupTicker` | Matching | 97.76% | 200 |
 | `cOVState::onDestroyScreen` | Matching | 97.48% | 176 |
+| `cOVStateManager::triggerFinishOverlay` | Matching | 97.34% | 152 |
 | `cOVState_REPLAY::setupCameraName` | Matching | 97.21% | 360 |
+| `cOVStateManager::allowPauseMenu` | Matching | 96.63% | 120 |
 | `cOVStateManager::addPDATemplate` | Matching | 96.47% | 128 |
+| `cOVTemplate_Dialog::onWidgetCreate(cUIThing *)` | Matching | 96.33% | 120 |
+| `cOVStateManager::getResultsOverlay(int, int)` | Matching | 94.44% | 72 |
 | `cOVState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 94.39% | 72 |
 | `cOVState_REPLAY::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 88.50% | 40 |
 | `cOVState::onRender2D` | Matching | 87.50% | 32 |
+| `cOVTemplate_Simple::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 87.38% | 32 |
 
 ### `fe/ovstatetrophy`
 
@@ -30604,7 +30613,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/bxps2memcard`
 
-75 matching, 0 partial, 18 not started (93 total)
+90 matching, 1 partial, 2 not started (93 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30619,6 +30628,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2MemCard::IsReadWaiting` | Matching | 100.00% | 16 |
 | `cPS2MemCard::IsBusy` | Matching | 100.00% | 40 |
 | `cPS2MemCard::DidFormatFail` | Matching | 100.00% | 104 |
+| `cPS2MemCard::func_002C51D0(int)` | Matching | 100.00% | 96 |
 | `cPS2MemCard::DidErrorOccur` | Matching | 100.00% | 32 |
 | `cPS2MemCard::func_002C5250` | Matching | 100.00% | 40 |
 | `cPS2MemCard::func_002C5278` | Matching | 100.00% | 96 |
@@ -30649,16 +30659,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2MemCard::func_002C6B50(char *, int)` | Matching | 100.00% | 40 |
 | `cPS2MemCard::func_002C6BD0(char *, int)` | Matching | 100.00% | 40 |
 | `cPS2MemCard::func_002C6C50(char const *, int)` | Matching | 100.00% | 56 |
+| `cPS2MemCard::func_002C4210` | Matching | 99.97% | 128 |
+| `cPS2MemCard::func_002C6848` | Matching | 99.97% | 128 |
+| `cPS2MemCard::func_002C6A88` | Matching | 99.95% | 88 |
+| `cPS2MemCard::func_002C6B78` | Matching | 99.95% | 88 |
+| `cPS2MemCard::func_002C6BF8` | Matching | 99.95% | 88 |
+| `cPS2MemCard::func_002C6C88` | Matching | 99.95% | 88 |
+| `cPS2MemCard::func_002C6D18` | Matching | 99.95% | 88 |
+| `cPS2MemCard::func_002C6B00` | Matching | 99.95% | 80 |
+| `cPS2MemCard::func_002C6A28` | Matching | 99.93% | 56 |
 | `cPS2MemCard::CleanUp` | Matching | 99.91% | 136 |
 | `cPS2MemCard::StartFileSlotWrite(unsigned short const *, char *, int)` | Matching | 99.67% | 120 |
 | `cPS2MemCard::StartFileSlotWrite(char const *, char *, int)` | Matching | 99.67% | 120 |
+| `cPS2MemCard::func_002C4788(char const *, char *, int)` | Matching | 99.67% | 120 |
 | `cPS2MemCard::func_002C4410` | Matching | 99.64% | 112 |
 | `cPS2MemCard::GetDeviceName(int, unsigned short *, int)` | Matching | 99.52% | 176 |
 | `cPS2MemCard::GetTitleString(int, unsigned short *)` | Matching | 98.30% | 344 |
 | `cPS2MemCard::func_002C6280` | Matching | 98.21% | 224 |
+| `cPS2MemCard::func_002C42B0` | Matching | 97.59% | 184 |
 | `cPS2MemCard::GetNumFiles` | Matching | 96.67% | 120 |
+| `cPS2MemCard::func_002C69A0` | Matching | 96.12% | 104 |
 | `cPS2MemCard::CheckDevice(int)` | Matching | 95.83% | 96 |
+| `cPS2MemCard::func_002C50E0` | Matching | 95.58% | 96 |
 | `cPS2MemCard::StartFileSlotRead(int, char *, int)` | Matching | 95.45% | 88 |
+| `cPS2MemCard::func_002C4388` | Matching | 95.41% | 88 |
 | `cPS2MemCard::CreateFileSlot(char const *)` | Matching | 95.00% | 88 |
 | `cPS2MemCard::CreateFileSlot(unsigned short const *)` | Matching | 95.00% | 88 |
 | `cPS2MemCard::ClearCardChanged` | Matching | 93.75% | 64 |
@@ -30668,6 +30692,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2MemCard::IsRemovable` | Matching | 91.67% | 48 |
 | `cPS2MemCard::SpaceRequired` | Matching | 91.67% | 48 |
 | `cPS2MemCard::IsDamaged` | Matching | 91.67% | 48 |
+| `cPS2MemCard::func_002C53E0(int, unsigned short *)` | Partial | 91.40% | 240 |
 | `cPS2MemCard::func_002C52D8` | Matching | 90.00% | 40 |
 | `cPS2MemCard::FileExistsError` | Matching | 90.00% | 40 |
 | `cPS2MemCard::GetFileDate(int, unsigned short *)` | Matching | 89.00% | 40 |
