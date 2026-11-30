@@ -507,3 +507,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `cPS2ExecutionMan::func_0031AC60` is the load thread: it calls the pending module's load().
 - D_004A3ECC is a global copy of the load thread's id.
 - sound/crowdsys: The OPTS_ methods of cSndPlayOpts are header inlines (July 17 has a .gnu.linkonce section for each). tUnknownConfigFile (0x2A77F8-0x2A8070) reads CROWD.INF; cCrowdSys::func_002A7468 / func_002A7678 open and play a level of options, func_002A8450 / func_002A86B8 (_Unknown) load and play a crowd file. tUnknownCrowdInstance::func_002A68B0 is the bank-monitor callback that swells the loop\x27s pitch bend.
+## online/dnasman and online/usbkeyboard (2026-11-30, worker 3)
+
+- online/usbkeyboard: `func_00266788` / `func_002667C0` create and destroy the cUsbKeyboard at `D_004A33F0`; `func_002668A8` is its per-keyboard library callback; `D_005371D0` is the library's state buffer. include/usbkb.h holds `func_003F61D0`, `func_003F62F8`, `func_003F6358`, `func_0040C7C0`, `func_0040D430`.
