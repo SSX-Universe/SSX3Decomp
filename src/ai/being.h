@@ -18,6 +18,13 @@ public:
     virtual int getAIIndex();
     virtual bool isHuman();
     virtual bool isComputer() const;
+    // Names of slots 10 to 15 from the July 17 build's cBeing vtable.
+    virtual void transport(const t4Matrix& mat);
+    virtual void resetToPath();
+    virtual void initForMission(const t4Matrix& mat);
+    virtual void flagEventSpeedBoost(float seconds);
+    virtual void flagEventTrickBoost(float seconds);
+    virtual void flagEventTrickMultiplier(float multiplier);
 };
 
 #endif /* AI_BEING_H */

@@ -80,6 +80,8 @@ public:
         cruiseLogic = mCruiseLogic[id];
         mCruiseLogicID = id;
     }
+    void func_00108F88();      // see docs/unnamed_symbols.md
+    bool func_0010BC98();      // see docs/unnamed_symbols.md
     float calculateDifficultyScore(bool first, bool second, bool third);
     void Init();
     void getCruiseCmd(tCruiseCmd& cmd);

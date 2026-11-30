@@ -167,7 +167,7 @@ public:
     /* 0x0F0 */ bool PissedOff; // PSP 0x98
     /* 0x0F4 */ int LastPunchTick;
     /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
-    /* 0x0FC */ char Unknown0FC[0x4];
+    /* 0x0FC */ int PissedOffType; // the PSP's eBEAggLevel
     /* 0x100 */ int Unknown100; // cFinishLineControl reacts positively when it's 1 (PSP ShouldCelebrateAtFinish?)
     /* 0x104 */ char Unknown104[0xC];
     /* 0x110 */ tPose Orientation; // P is the rider position (PSP 0xB0)
@@ -274,15 +274,15 @@ class cRider : public cRiderState, public cBeing, public cScriptObjRider {
 public:
     cRider();
     virtual ~cRider(); // slot 1 of the rider and cScriptObject vtables (0x11B978)
-    // cRider's own virtual slots, 9 to 20 of its vtable (0x459C18). 9 to 16 aren't declared with their real
-    // signatures yet; the base versions of 17 and 18 are empty (see docs/unnamed_symbols.md).
+    // Virtual slots 9 to 20 of its vtable (0x459C18): 9 to 15 are cBeing's, 16 to 20 its own. Slot 16
+    // isn't declared with its real signature yet; the base versions of 17 and 18 are empty (see
+    // docs/unnamed_symbols.md).
     bool isComputer() const; // slot 9 (cBeing); true when Human is false
     virtual void transport(const t4Matrix& mat); // slot 10
-    virtual void unknownSlot11();
     virtual void initForMission(const t4Matrix& mat); // slot 12
-    virtual void unknownSlot13();
-    virtual void unknownSlot14();
-    virtual void unknownSlot15();
+    virtual void flagEventSpeedBoost(float seconds);          // slot 13
+    virtual void flagEventTrickBoost(float seconds);          // slot 14
+    virtual void flagEventTrickMultiplier(float multiplier); // slot 15
     virtual void unknownSlot16();
     virtual void func_00140C70(float speed);  // a wipeout hit the ground at this speed
     virtual void func_00140C78(float amount); // called while getting up, from 2 down to 0
@@ -462,7 +462,6 @@ public:
     void flagEventLand(bool unknown, eRailslideMode railMode, ePressMode pressMode, const tIntersectInfo& info,
                        float unknown2);
     void flagEventWipeout(tAIAnimID anim, bool unknown, eSurfaceType surface, const tCollideInfo& collide);
-    void flagEventTrickMultiplier(float multiplier); // PSP name
     void flagEventAddPoints(int points); // PSP name
     void flagEventWorld(int event, float unknown); // PSP name
     bool isRailBoardIntersect(const t4Vector& start, const t4Vector& end); // PSP name
