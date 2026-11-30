@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "ai/control/boardpresscontrol.h"
 #include "ai/ridermetrix.h"
 #include "ai/riderhandler.h"
@@ -19,6 +20,44 @@ void cBoardPressControl::gainFocus(eControlState prev)
 #endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", update__18cBoardPressControlRC14tBoardPressCmd);
+#ifdef SKIP_ASM
+void cBoardPressControl::update(const tBoardPressCmd& cmd)
+{
+    if (checkForFinishLine() || checkForReset(cmd.Reset, static_cast<eAutoReset>(0))
+        || checkRailBoardCollisions() || checkAirMotion() || checkForPrewind(cmd.JumpHeld, cmd.JumpPressed)) {
+        return;
+    }
+    setupBoostWarp(cmd.BoostHeld, cmd.BoostPressed);
+    setupCrouchBrake(0.0f, 0.0f);
+    {
+        cRider* rider = this;
+        if (rider->RailslideMode != kRSM_None) {
+            rider->setupRailBalance(bracket(-0.5f, cmd.getRailBalance(), 0.5f));
+        } else {
+            // The turn the press leaves room for: none half way through a pivot.
+            float pivot = EA::Math::fAbs(rider->BoardPressPivot.Value);
+            float limit = pivot > 0.5f ? pivot - 0.5f : 0.5f - pivot;
+            setupLean(bracket(-limit, cmd.getCruiseTurn(), limit));
+        }
+    }
+    checkForReaction();
+    checkForProximityAction();
+    switch (State) {
+    case 0: // kBP_Into
+        handleIntoState(cmd);
+        break;
+    case 1: // kBP_Balance
+        handleBalanceState(cmd);
+        break;
+    case 2:
+        handleIntoAirState(cmd);
+        break;
+    case 3: // kBP_Exit
+        handleExitState(cmd);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", loseFocus__18cBoardPressControl13eControlState);
 #ifdef SKIP_ASM
@@ -299,6 +338,103 @@ bool cBoardPressControl::checkForOllie(const tBoardPressCmd& cmd)
 #endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForPivot__18cBoardPressControlRC14tBoardPressCmd);
+#ifdef SKIP_ASM
+// Turns the board pivot towards the angle of the stick. Part way round it plays the pivot animation for the
+// press and side, turning the rider round first when no pivot is playing yet. The raw animation IDs have no
+// PSP name.
+bool cBoardPressControl::checkForPivot(const tBoardPressCmd& cmd)
+{
+    float press = cmd.getBoardPress();
+    float pivot = cmd.getBoardPivot();
+    float stick = EA::Math::fAbs(pivot) < EA::Math::fAbs(press) ? EA::Math::fAbs(press) : EA::Math::fAbs(pivot);
+
+    if (stick < 0.1f || Velocity * SlipDir < 0.0f || IsOllieHeld) {
+        autoCompletePivot();
+        cRider* rider = this;
+        float amount = EA::Math::fAbs(rider->BoardPressPivot.Value);
+        if (!(amount <= 0.2f) && !(amount >= 0.8f)) {
+            return true;
+        }
+        if (stick < 0.1f) {
+            PressTimer = 1.0f;
+        }
+    } else {
+        if (IsRidingFakie) {
+            pivot = -pivot;
+        }
+        float angle = EA::Math::fATan2(pivot, press);
+        float current = BoardPressPivot.Value * EA::Math::kPi;
+        float diff = minradian(angle - current);
+
+        int anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
+        bool pivoting = false;
+        if (anim == 0x25 || anim == 0x26 || anim == 0x1D || anim == 0x1E) {
+            pivoting = true;
+        }
+
+        if (!pivoting && EA::Math::fAbs(diff) >= deg2rad(27.0f)) {
+            cRider* rider = this;
+            if (EA::Math::fAbs(rider->BoardPressPivot.Value) > 0.5f) {
+                if (diff > 0.0f) {
+                    rider->BoardPressPivot.Terminus = -0.85f;
+                    rider->BoardPressPivot.Value = -0.85f;
+                    rider->BoardPressPivot.Rate = 0.0f;
+                } else {
+                    rider->BoardPressPivot.Terminus = 0.85f;
+                    rider->BoardPressPivot.Value = 0.85f;
+                    rider->BoardPressPivot.Rate = 0.0f;
+                }
+            } else {
+                if (diff < 0.0f) {
+                    rider->BoardPressPivot.Terminus = -0.15f;
+                    rider->BoardPressPivot.Value = -0.15f;
+                    rider->BoardPressPivot.Rate = 0.0f;
+                } else {
+                    rider->BoardPressPivot.Terminus = 0.15f;
+                    rider->BoardPressPivot.Value = 0.15f;
+                    rider->BoardPressPivot.Rate = 0.0f;
+                }
+            }
+        } else {
+            float delta = diff * (1.0f / 60.0f) * (2.0f * TimeWarp);
+            float turned;
+            if (current < 0.0f && delta > 0.0f) {
+                turned = minradian(current + delta - 6.2831855f);
+            } else if (current > 0.0f && delta < 0.0f) {
+                turned = minradian(current + delta + 6.2831855f);
+            } else {
+                turned = minradian(current + delta);
+            }
+            float value = turned * (1.0f / EA::Math::kPi);
+            cRider* rider = this;
+            rider->BoardPressPivot.Terminus = value;
+            rider->BoardPressPivot.Value = value;
+            rider->BoardPressPivot.Rate = 0.0f;
+        }
+
+        cRider* rider = this;
+        float amount = EA::Math::fAbs(rider->BoardPressPivot.Value);
+        if (amount >= 0.15f && amount <= 0.85f) {
+            rider->BoardPressBal.RateSlide(0.5f, rider->TimeWarp * (1.0f / 60.0f));
+            int next;
+            if (PressMode == kPM_Nose) {
+                next = BoardPressPivot.Value > 0.0f ? 0x1D : 0x1E;
+            } else {
+                next = BoardPressPivot.Value > 0.0f ? 0x25 : 0x26;
+            }
+            if (anim != next) {
+                if (!pivoting) {
+                    changeFakieBoardPress();
+                }
+                RiderAnim->play(static_cast<tAIAnimID>(next), false, -1.0f);
+            }
+            return true;
+        }
+    }
+    blendOutOfPivot();
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForWipeout__18cBoardPressControlRC14tBoardPressCmd);
 
@@ -394,6 +530,18 @@ void cBoardPressControl::blendOutOfPivot()
 }
 #endif
 
-INCLUDE_ASM("ai/control/boardpresscontrol", func_00131598);
+INCLUDE_ASM("ai/control/boardpresscontrol", writeToReplayFrame__18cBoardPressControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cBoardPressControl::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cBoardPressControlState*>(this)), sizeof(cBoardPressControlState));
+}
+#endif
 
-INCLUDE_ASM("ai/control/boardpresscontrol", func_001315D0);
+INCLUDE_ASM("ai/control/boardpresscontrol", readFromReplayFrame__18cBoardPressControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cBoardPressControl::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cBoardPressControlState*>(this)), sizeof(cBoardPressControlState));
+}
+#endif

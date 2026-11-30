@@ -437,6 +437,7 @@ public:
     void flagEventMissionSuccess(int peak, int cash);
     void flagEventReaction(eReactionType type, float delay);
     void checkForReaction();
+    bool checkForProximityAction();
     void doChangeFakie();
     void snapAxisIncrement(float& y, float& x, float step, float eps);
     void flagEventPathCheckpoint(const tPathCheckpoint* checkpoint);

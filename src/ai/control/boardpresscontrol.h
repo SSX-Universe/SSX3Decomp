@@ -23,10 +23,14 @@ struct tBoardPressCmd {
     // The stick values, -1 to 1.
     float getBoardPress() const { return BoardPress * (1.0f / 31.0f); }
     float getBoardPivot() const { return BoardPivot * (1.0f / 31.0f); }
+    float getCruiseTurn() const { return CruiseTurn * (1.0f / 31.0f); }
+    float getRailBalance() const { return RailBalance * (1.0f / 31.0f); }
     void setCruiseTurn(float value) { CruiseTurn = static_cast<int>(value * 31.0f); }
     void setRailBalance(float value) { RailBalance = static_cast<int>(value * 31.0f); }
     void setBoardPress(float value) { BoardPress = static_cast<int>(value * 31.0f); }
 };
+
+class cReplayFramePtr;
 
 // Not mapped yet; sized so that cBoardPressControl is 0x20 bytes on the PS2.
 class cBoardPressControlState {
@@ -59,6 +63,8 @@ public:
     void forceExit();
     void autoCompletePivot();
     void blendOutOfPivot();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_CONTROL_BOARDPRESSCONTROL_H */
