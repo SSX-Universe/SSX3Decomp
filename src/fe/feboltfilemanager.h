@@ -42,8 +42,8 @@ struct tUnknownBoltFileSlot {
     /* 0x000 */ int mState; // -1, 0, 1 or 2
     /* 0x004 */ char mName[0x100];
     /* 0x104 */ void* mData;
-    /* 0x108 */ int Unknown108;
-    /* 0x10C */ char Unknown10C[0x4];
+    /* 0x108 */ int Unknown108; // the ASYNCFILE request of a background load
+    /* 0x10C */ int Unknown10C; // non-zero to load in the background
     /* 0x110 */ int Unknown110;
     /* 0x114 */ int Unknown114;
     /* 0x118 */ int mSize;
@@ -58,9 +58,19 @@ public:
     ~tUnknownBoltFileManager();
     void func_0019CE68(); // empties the slots and the index
     void func_0019CF40();
-    // Requests a file; returns its slot index. Not decompiled yet.
+    void func_0019D000(int group, tUnknownBoltFileSlot* slot);
+    void func_0019D140(int group);
+    void func_0019D250();
+    int func_0019D428(int group, const char* fileName);
+    void func_0019D4B8(int group, int slot);
+    void func_0019D578(int group, int size);
+    void func_0019D738(int group, int size);
+    void func_0019D8B8(int group, int slot);
+    // Requests a file; returns its slot index.
     int func_0019DA10(int group, const char* fileName, int arg3, int arg4, int arg5);
-    void func_0019DC20(int group, int slot); // not decompiled yet
+    void func_0019DC20(int group, int slot);
+    void func_0019DF20(int group);
+    void func_0019E070(int group);
     int func_0019D3B0(int group); // a free slot, else the least recently used idle one, else -1
     bool func_0019E1C0(int group); // no slot of the group is in state 2 or -1
     bool func_0019E208(int group, int slot);
@@ -75,6 +85,10 @@ public:
     /* 0xB4004 */ int UnknownB4004;
     /* 0xB4008 */ int UnknownB4008[10];
 };
+
+// qsort comparators for func_0019DF20 and func_0019E070.
+int func_0019DD10(const void* a, const void* b);
+int func_0019DE18(const void* a, const void* b);
 
 // The index (small data), and the manager (set while it exists).
 extern cBoltFileIndexManager* D_004A1968;

@@ -15,11 +15,18 @@ struct tUnknownCharBolt {
     /* 0x02 */ char Unknown02[2];
     /* 0x04 */ short BoltID;
     /* 0x06 */ short ParentBoltID; // -1 at the top of a chain, by its use
-    /* 0x08 */ char Unknown08[4];
+    /* 0x08 */ short Unknown08; // func_0014D7E8 matches it against a BoltID
+    /* 0x0A */ char Unknown0A[2];
     /* 0x0C */ short Unknown0C;
     /* 0x0E */ char Unknown0E[2];
     /* 0x10 */ signed char Unknown10;
-    /* 0x11 */ char Unknown11[0x27];
+    /* 0x11 */ char Unknown11[0x7];
+    /* 0x18 */ int Unknown18;
+    /* 0x1C */ char Unknown1C[0xC];
+    /* 0x28 */ int Unknown28;
+    /* 0x2C */ int Unknown2C;
+    /* 0x30 */ char Unknown30[0x4];
+    /* 0x34 */ int Unknown34; // flags
 };
 
 // A record of the second table. Size 0xC.
@@ -42,12 +49,20 @@ public:
     ~cUnknownBoltDB();
     // Counts each character's bolts and notes where they start.
     void func_0014C2B0();
+    void func_0014BE70(); // not decompiled yet
+    void func_0014C320();
+    void func_0014C3C8();
+    void func_0014C488();
     void func_0014C548(int charID, int boltID, int value);
     void func_0014C590(int charID, int boltID, int value);
     void func_0014C5D8(int charID, int boltID, int value);
     void func_0014C6A0(); // loads the tables
     void func_0014D068();
     void func_0014D240(); // frees the tables
+    int func_0014D368(tUnknownCharBolt* bolt);
+    tUnknownCharBolt* func_0014D558(int charID, int parentBoltID);
+    int func_0014D7E8(int charID, int key, tUnknownCharBolt** list, int depth, int all);
+    tUnknownBoltRecord08* func_0014DB40(int charID, int group, int set, int* count);
     int func_0014D448(int charID, int boltID); // the bolt's index, or -1
     int func_0014D4C8(int charID, int parentBoltID);
     bool func_0014D908(tUnknownCharBolt* bolt, int parentBoltID);
@@ -62,13 +77,13 @@ public:
     int func_0014DC00(int charID);
     tUnknownBoltRecord0C* func_0014DC10(int charID);
 
-    /* 0x000 */ int Unknown000;
+    /* 0x000 */ char* Unknown000; // delete[]d with the tables
     /* 0x004 */ tUnknownCharBolt* mpCharBolts;
     /* 0x008 */ tUnknownBoltRecord08* Unknown008;
     /* 0x00C */ tUnknownBoltRecord0C* Unknown00C;
     /* 0x010 */ tUnknownBoltRecord0C* Unknown010;
     /* 0x014 */ int Unknown014;
-    /* 0x018 */ int Unknown018;
+    /* 0x018 */ char* Unknown018;
     /* 0x01C */ int mTotalNumCharBolts;
     /* 0x020 */ int Unknown020; // records in Unknown008
     /* 0x024 */ int Unknown024; // records in Unknown00C
