@@ -59,6 +59,8 @@ public:
     static int getPlayerStartDelaySecs(int player);
     static int getAIStartDelaySecs();
     static int getMaxDelaySecs();
+    // Unnamed (see docs/unnamed_symbols.md): whether any rule, or any of the player's bragging rights, is set.
+    static bool func_0014F810(int player);
     static void reset();
 
     static tBERuleOptionDB mRules;
