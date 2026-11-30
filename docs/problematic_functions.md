@@ -970,3 +970,16 @@ a do-while, a reset() member on the entry, a helper on the instance and a refere
 Only the two registers of the restart loop are swapped (retail keeps the index in $s4 and the "still playing"
 flag in $s1). Reordering the declarations, moving the loop into an inline helper, `do`/`while` forms and
 function-scope variables all give the same allocation.
+
+## ai/motion/airmotion: `step__10cAirMotion` (98.58%)
+Only the surface-flag test differs: retail does `andi 8` then `sltu`; ours extracts the bit with shifts. Tried:
+bool and int results, `!= 0`, `!!`, `? true : false`, `> 0u`, the flags in a short, an int or read directly.
+
+## ai/motion/airmotion: `intersectBoard__10cAirMotionR14tIntersectInfo` (84.45%)
+Same size; retail sets up the cWorldLine constructor's arguments (and loads the ideal parameter) before the VU0
+code that builds the end points, ours after it. Tried: the end points as named locals (bigger difference).
+
+## ai/motion/airmotion: `checkTerrainCollisions__10cAirMotionR8t4Vector` (90.48%)
+Retail's frame is 0x10 bigger and keeps a second pointer to the cWorldRider for the early-return destructor call
+(s2 and s3). Tried: local order, the push inline, named or scoped, a named negated normal or up axis.
+

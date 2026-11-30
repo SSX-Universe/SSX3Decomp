@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 // The rider motion used while airborne. Only the members used by decompiled code are declared.
 class cAirMotionState {
 public:
@@ -15,7 +17,13 @@ public:
 class cAirMotion : public cAirMotionState, virtual public cRider {
 public:
     bool checkTerrainCollisions(t4Vector& pos); // PSP name
-    void intersectBoard(tIntersectInfo& info); // PSP name
+    // Tests a line through the board along the rider's up axis and tells a hit object; returns the hit depth.
+    float intersectBoard(tIntersectInfo& info); // PSP name
+    // Starts the landing animation that fits the spin speed (PSP names).
+    void chooseFakieLandAnim(float spinSpeed);
+    void chooseLandAnim(float spinSpeed);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
