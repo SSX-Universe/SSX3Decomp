@@ -104,6 +104,7 @@ public:
     void GetAudioVolumeTriggers(tInstanceRecord* instance, int& trigger0, int& trigger1, int& trigger2, int& trigger3);
 
     /* 0x000 */ cAudioOverlapList m_OverlapLists[2];
+    /* 0x240 */ char Unknown240[0x10]; // size 0x250 (cGame::loadTrack allocates it); the PSP has its cLinkMemory links here
 };
 
 #endif /* SOUND_ICEPICK_WORLDSOUND_H */

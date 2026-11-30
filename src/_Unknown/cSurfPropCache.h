@@ -6,6 +6,8 @@
 
 class cSurfPropCache {
 public:
+    cSurfPropCache() {}
+    void init();
     void purge();
     const tSurfData* getSurfData(eSurfaceType type) const { return &SurfData[type]; }
 

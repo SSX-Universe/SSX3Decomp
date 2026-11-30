@@ -1,0 +1,31 @@
+#ifndef VISUALFX_FOGPARTICLEMAN_H
+#define VISUALFX_FOGPARTICLEMAN_H
+
+#include "common.h"
+
+// The fog particle manager's platform-independent base (PSP name; July 17 has _$_15cFogParticleMan). Its vtable
+// pointer follows miNumSphere at 0x4.
+class cFogParticleMan {
+public:
+    cFogParticleMan();
+    virtual ~cFogParticleMan();
+
+    /* 0x0 */ int miNumSphere;
+};
+
+// One entry of the PS2 fog particle manager's 256-entry table; it has an empty constructor (cGame::loadTrack's
+// inlined cPS2FogParticleMan constructor keeps the remains of the array loop). No source name.
+struct tUnknownFogParticle {
+    tUnknownFogParticle() {}
+    /* 0x00 */ char Unknown00[0x30];
+};
+
+// The PS2 fog particle manager (cPSPFogParticleMan on the PSP; July 17 has _$_18cPS2FogParticleMan). 0x3010
+// bytes (cGame::loadTrack's allocation); its own members aren't mapped yet.
+class cPS2FogParticleMan : public cFogParticleMan {
+public:
+    /* 0x008 */ char Unknown008[0x8];
+    /* 0x010 */ tUnknownFogParticle Unknown010[256];
+};
+
+#endif /* VISUALFX_FOGPARTICLEMAN_H */

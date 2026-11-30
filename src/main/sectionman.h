@@ -69,6 +69,7 @@ public:
     bool isLoaded(eBELocationID location);
     void load(eBELocationID location, eSectionManMode mode);
     void activate(eBELocationID location, eSectionManMode mode);
+    void update();
     // Whether the location is loaded and activated (PS2 only; no PSP name).
     bool func_0022D390(eBELocationID location);
     // In the free-ride path (path 0), activates the location for free ride and asks for a mode reset (PS2 only).
