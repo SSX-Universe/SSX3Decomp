@@ -7,6 +7,11 @@
 #include "ui/uiscreen.h"
 #include "ui/uithread.h"
 #include "ui/uimenu.h"
+#include "ui/uitextscroll.h"
+#include "realmem.h"
+#include "be/berules.h"
+#include "fe/festatenethelppopup.h"
+#include "fe/festatenetconfig.h"
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_004654E0);
 
@@ -43,6 +48,18 @@ void cFEStateOnlineMainMenu::onPopupEvent(cUIState* popup, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001A8E40__22cFEStateOnlineMainMenuiPv);
+#ifdef SKIP_ASM
+int cFEStateOnlineMainMenu::func_001A8E40(int event, void* data)
+{
+    if (event == 0xEF) {
+    } else if (event == 0xF3) {
+        func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
+    } else {
+        return cFEStateNet::func_001A8E40(event, data);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", __23cFEStateOnlineAgreementP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
@@ -89,6 +106,19 @@ cFEStateOnlineAgreement::~cFEStateOnlineAgreement()
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onUpdate__23cFEStateOnlineAgreement);
+#ifdef SKIP_ASM
+void cFEStateOnlineAgreement::onUpdate()
+{
+    if (Unknown6D8 < Unknown6D4 && Unknown6D0) {
+        cUITextScroll* scroll =
+            static_cast<cUITextScroll*>(mpScreen->getObjectByHashName(GetHashValue32("AgTextScroll")));
+        if (scroll) {
+            scroll->addUnicodeStringByID(Unknown6D0[Unknown6D8++]);
+        }
+    }
+    cFEStateNet::onUpdate();
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__23cFEStateOnlineAgreementP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -182,10 +212,53 @@ int cFEStateOnlineAgreement::func_001A8E40(int event, void* data)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__23cFEStateOnlineAgreementP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateOnlineAgreement::func_001DE868(cUIState* popup)
+{
+    cFEStateNetHelpPopup* help = static_cast<cFEStateNetHelpPopup*>(popup);
+    help->func_001DA528(2);
+    help->muiScreenName = GetHashValue32("kT_HELP259MembershipAgreement");
+    help->func_001DA530(0, GetHashValue32("kT_HELP259MembershipAgreementMessage"));
+    help->func_001DA510(0, GetHashValue32("kT_HELP259ScrollAgreement"), 8);
+    help->func_001DA510(1, GetHashValue32("kT_HELPCmnPrevious"), 1);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", __25cFEStateNetQuickPlayPopupP9cUIEngineP8cUIState);
+#ifdef SKIP_ASM
+cFEStateNetQuickPlayPopup::cFEStateNetQuickPlayPopup(cUIEngine* engine, cUIState* parent) : cFEStateNet(engine, parent)
+{
+    mHashName = 0x48;
+    Unknown6EC = 0;
+    Unknown720[0] = 0;
+    Unknown720[1] = 0;
+    Unknown720[2] = 0;
+    Unknown720[3] = 0;
+    Unknown720[4] = 0;
+    Unknown6F8[0] = 0;
+    Unknown6F8[1] = 0;
+    Unknown6F8[2] = 0;
+    Unknown6F8[3] = 0;
+    Unknown6F8[4] = 0;
+    Unknown6F8[5] = 0;
+    Unknown6F8[6] = 0;
+    Unknown6F8[7] = 0;
+    Unknown6F8[8] = 0;
+    Unknown6F8[9] = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onCreateScreen__25cFEStateNetQuickPlayPopup);
+#ifdef SKIP_ASM
+void cFEStateNetQuickPlayPopup::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("233QuickPlayPopup"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onUpdate__25cFEStateNetQuickPlayPopup);
 #ifdef SKIP_ASM
@@ -300,6 +373,18 @@ cFEStateNetSSXWorld::cFEStateNetSSXWorld(cUIEngine* engine) : cFEStateNet(engine
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onCreateScreen__19cFEStateNetSSXWorld);
+#ifdef SKIP_ASM
+void cFEStateNetSSXWorld::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("234SSXWorld"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    if (!D_004A3028->Unknown00) {
+        func_001A9930();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onUpdate__19cFEStateNetSSXWorld);
 #ifdef SKIP_ASM

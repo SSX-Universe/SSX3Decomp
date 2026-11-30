@@ -43,9 +43,9 @@ public:
     virtual void func_001DE868(cUIState* popup);
     virtual int func_001A8E40(int event, void* data);
 
-    /* 0x6D0 */ char* Unknown6D0; // a text buffer (new[]), freed by the destructor
-    /* 0x6D4 */ char Unknown6D4[0x4];
-    /* 0x6D8 */ int Unknown6D8;
+    /* 0x6D0 */ unsigned int* Unknown6D0; // the agreement's string IDs (new[]), freed by the destructor
+    /* 0x6D4 */ unsigned int Unknown6D4; // how many
+    /* 0x6D8 */ unsigned int Unknown6D8; // how many onUpdate has added to the scroll text
 };
 
 // The quick play options popup ("cFEStateNetQuickPlayPopup", 0x734 bytes). Retail vtable 0x0046AB28.
@@ -69,7 +69,9 @@ public:
     /* 0x6D0 */ char Unknown6D0[0x18];
     /* 0x6E8 */ int Unknown6E8; // counts down; reset to 30
     /* 0x6EC */ int Unknown6EC; // while set, onUpdate counts Unknown6E8 down
-    /* 0x6F0 */ char Unknown6F0[0x44];
+    /* 0x6F0 */ char Unknown6F0[0x8];
+    /* 0x6F8 */ int Unknown6F8[10];
+    /* 0x720 */ int Unknown720[5];
 };
 
 // "cFEStateNetSSXWorld", 0x6D0 bytes (no members of its own). Retail vtable 0x0046AA18.
