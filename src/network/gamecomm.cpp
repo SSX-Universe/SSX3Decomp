@@ -340,6 +340,28 @@ int cGameComm::readPacket(int type, void* pData, int size)
 #endif
 
 INCLUDE_ASM("network/gamecomm", func_00257CD8__9cGameComm);
+#ifdef SKIP_ASM
+// Moves the packets the comm system has received into their queues, until one doesn't fit.
+void cGameComm::func_00257CD8()
+{
+    while (!mError) {
+        if (!mPacketCache) {
+            mPacketCache = allocPacket();
+            if (!cCommSystem::mCommSystem->readPacket(mChannel, mPacketCache, 0xF0)) {
+                delete mPacketCache;
+                mPacketCache = 0;
+                break;
+            }
+        }
+        tGameCommQueue& queue = mReadQueue[mPacketCache->mHeader.mType];
+        if (queue.full()) {
+            break;
+        }
+        queue.push(mPacketCache);
+        mPacketCache = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", updateWriteQueue__9cGameComm);
 #ifdef SKIP_ASM
@@ -449,7 +471,13 @@ void cGameComm::updateCmdQueue()
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_00258160);
+INCLUDE_ASM("network/gamecomm", func_00258160__9cGameCommPvi);
+#ifdef SKIP_ASM
+bool cGameComm::func_00258160(void* pData, int size)
+{
+    return readPacket(1, pData, size) > 0;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", allocPacket__9cGameComm);
 #ifdef SKIP_ASM
@@ -566,7 +594,27 @@ float cGameComm::getLatency()
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_002583A8);
+INCLUDE_ASM("network/gamecomm", func_002583A8__9cGameCommUii);
+#ifdef SKIP_ASM
+// "SSXPingServer" (defined in online/lobbyman).
+extern const char D_00481380[];
+
+// Pings the server unless a ping is still being waited for.
+void cGameComm::func_002583A8(unsigned int address, int seconds)
+{
+    if (mPingTimer <= 0) {
+        mNumPings = 0;
+        mPingAddress = address;
+        mPingIDs[mNumPings++] = ProtoPingRequestServer(mPing, address, D_00481380, 0xE);
+        Unknown0BC = 4;
+        mPingTimer = seconds * 60;
+        Unknown13C = 0;
+        if (!cCommSystem::mCommSystem->mBroadBand) {
+            Unknown13C = 1;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", syncGame__9cGameComm);
 
