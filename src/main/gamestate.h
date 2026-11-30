@@ -1,10 +1,13 @@
 #ifndef MAIN_GAMESTATE_H
 #define MAIN_GAMESTATE_H
 
+#pragma interface
+
 #include "common.h"
 
 class cUIThing;
 class cGame;
+class cReplayFramePtr;
 
 // Base class of the game states. Virtual slots (from scripts/vtable_slots.py): 1 destructor, 2 preloadInit,
 // 3 preloadUpdate, 4 preloadCancel, 5 gainFocus, 6 update, 7 loseFocus, 8 isPreloadComplete, 9 onWidgetEvent.
@@ -23,11 +26,13 @@ public:
     virtual void preloadInit();
     virtual void preloadUpdate();
     virtual void preloadCancel();
-    virtual void gainFocus();
+    virtual void gainFocus(int startupFlag);
     virtual void update();
     virtual void loseFocus();
     virtual bool isPreloadComplete();
     virtual void onWidgetEvent(cUIThing*, unsigned int);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 
     static cGame* mpGame;
 
@@ -36,61 +41,111 @@ public:
     /* 0x08 */ bool mOverlayDone;
 };
 
-// The state at the end of an event.
-class cGFEndState : public cGameState {
-public:
-    cGFEndState();
-    virtual ~cGFEndState();
-};
+// The states cGame embeds, in its member order (PSP layouts; bool is a word here, so the PS2 classes
+// with bools are larger, as cGame's constructor confirms). mNextState values are eGFState in the PSP build. Constructors cGame inlines are defined
+// here; the out-of-line ones sit before each state's gainFocus.
 
-// The state waiting after the end of an event.
-class cGFEndWaitState : public cGameState {
-public:
-    virtual ~cGFEndWaitState();
-};
-
-// The state at the finish line (only its destructor is declared here).
-class cGFFinishlineState : public cGameState {
-public:
-    virtual ~cGFFinishlineState();
-};
-
-// The state waiting for a transport.
-class cGFTransportWaitState : public cGameState {
-public:
-    cGFTransportWaitState();
-    virtual ~cGFTransportWaitState();
-};
-
-// The state at the start of an event (only its destructor is declared here).
+// The state at the start of an event.
 class cGFEventStartState : public cGameState {
 public:
+    cGFEventStartState();
     virtual ~cGFEventStartState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+
+    /* 0x10 */ bool mPurgeCPURiders;
+    /* 0x14 */ bool mHasTransitionNIS;
+    /* 0x18 */ bool mPauseOnLoad;
+    /* 0x1C */ int mSubState; // eEventStartSubState in the PSP build
 };
 
-// The state while riding.
-class cGFRidingState : public cGameState {
+// The state before an event (no members of its own).
+class cGFPreEventState : public cGameState {
 public:
-    cGFRidingState();
-    virtual ~cGFRidingState();
+    cGFPreEventState() { mNextState = 3; }
+    virtual ~cGFPreEventState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 // The state at the start gate (no members of its own).
 class cGFGateState : public cGameState {
 public:
-    cGFGateState();
+    cGFGateState() { mNextState = 4; }
     virtual ~cGFGateState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     virtual void update();
     // Runs the current location's world script function, if it has one.
     // The mangled name takes an argument the PS2 body doesn't use.
-    void gainFocus(int unused);
+    virtual void gainFocus(int unused);
     void runScript(unsigned int funcId);
+};
+
+// The state while riding.
+class cGFRidingState : public cGameState {
+public:
+    cGFRidingState() { mNextState = 5; }
+    virtual ~cGFRidingState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+};
+
+// The state at the finish line.
+class cGFFinishlineState : public cGameState {
+public:
+    cGFFinishlineState();
+    virtual ~cGFFinishlineState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+
+    /* 0x10 */ int mSubState;
+    /* 0x14 */ int mShowEventResultsDelay;
+};
+
+// The state at the end of an event.
+class cGFEndState : public cGameState {
+public:
+    cGFEndState() { mNextState = 8; }
+    virtual ~cGFEndState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+};
+
+// The state after an event (no members of its own).
+class cGFPostEventState : public cGameState {
+public:
+    cGFPostEventState() { mNextState = 8; }
+    virtual ~cGFPostEventState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+};
+
+// The state waiting after the end of an event.
+class cGFEndWaitState : public cGameState {
+public:
+    cGFEndWaitState() { mNextState = 11; }
+    virtual ~cGFEndWaitState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+};
+
+// The state waiting for a transport.
+class cGFTransportWaitState : public cGameState {
+public:
+    cGFTransportWaitState() { mNextState = 10; }
+    virtual ~cGFTransportWaitState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 // The state at the start of a track.
 class cGFTrackStartState : public cGameState {
 public:
+    cGFTrackStartState();
     virtual ~cGFTrackStartState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     virtual void loseFocus();
     virtual bool isPreloadComplete();
 
@@ -101,6 +156,76 @@ public:
     /* 0x14 */ bool mPlayFirstTimeBCVideo;
     /* 0x18 */ int mPreLoadTicks;
     /* 0x1C */ bool mCheckTransportEnd; // set until the transport sequence ends and the sky can swap
+};
+
+// The state loading a section.
+class cGFSectionLoadState : public cGameState {
+public:
+    cGFSectionLoadState();
+    virtual ~cGFSectionLoadState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+
+    /* 0x10 */ int mSubState;
+};
+
+// The state on the podium (no members of its own).
+class cGFPodiumState : public cGameState {
+public:
+    cGFPodiumState() { mNextState = 7; }
+    virtual ~cGFPodiumState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+};
+
+// The state between heats.
+class cGFNextHeatState : public cGameState {
+public:
+    cGFNextHeatState()
+    {
+        mNextState = 1;
+        mStartupFlag = 3;
+        WaitTicks = 0;
+        PlayTransport = false;
+    }
+    virtual ~cGFNextHeatState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+
+    /* 0x10 */ int CurrentNextHeatState; // eNextHeatStatus in the PSP build
+    /* 0x14 */ int WaitTicks;
+    /* 0x18 */ bool PlayTransport;
+};
+
+// The state choosing the next location.
+class cGFUserSelectState : public cGameState {
+public:
+    cGFUserSelectState();
+    virtual ~cGFUserSelectState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+
+    /* 0x10 */ int mCurrState; // eUserSelectStatus in the PSP build
+    /* 0x14 */ int mMode; // eUserSelectMode in the PSP build
+    /* 0x18 */ int mNextLocation;
+    /* 0x1C */ bool mWaitingForOverlay;
+    /* 0x20 */ bool mShowLoadMessage;
+};
+
+// The state teleporting to another session (no members of its own).
+class cGFSessionTeleportState : public cGameState {
+public:
+    cGFSessionTeleportState() { mNextState = 10; }
+    virtual ~cGFSessionTeleportState();
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+};
+
+// The state starting a replay (no members of its own).
+class cGFReplayStartState : public cGameState {
+public:
+    cGFReplayStartState() { mNextState = 4; }
+    virtual ~cGFReplayStartState();
 };
 
 #endif /* MAIN_GAMESTATE_H */

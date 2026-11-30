@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "gamestate.h"
+#endif
 #include "main/gamestate.h"
 
 INCLUDE_ASM("main/gamestate", _$_10cGameState);
@@ -18,14 +21,14 @@ INCLUDE_ASM("main/gamestate", preloadCancel__10cGameState);
 void cGameState::preloadCancel() {}
 #endif
 
-INCLUDE_ASM("main/gamestate", func_00243CC8__Fv);
+INCLUDE_ASM("main/gamestate", gainFocus__10cGameStatei);
 #ifdef SKIP_ASM
-void func_00243CC8() {}
+void cGameState::gainFocus(int) {}
 #endif
 
-INCLUDE_ASM("main/gamestate", func_00243CD0__Fv);
+INCLUDE_ASM("main/gamestate", update__10cGameState);
 #ifdef SKIP_ASM
-void func_00243CD0() {}
+void cGameState::update() {}
 #endif
 
 INCLUDE_ASM("main/gamestate", loseFocus__10cGameState);
@@ -53,10 +56,7 @@ cGFEndState::~cGFEndState() {}
 
 INCLUDE_ASM("main/gamestate", __11cGFEndState);
 #ifdef SKIP_ASM
-cGFEndState::cGFEndState()
-{
-    mNextState = 8;
-}
+// Emitted here by #pragma implementation (inline in gamestate.h).
 #endif
 
 INCLUDE_ASM("main/gamestate", _$_15cGFEndWaitState);
@@ -76,10 +76,7 @@ cGFTransportWaitState::~cGFTransportWaitState() {}
 
 INCLUDE_ASM("main/gamestate", __21cGFTransportWaitState);
 #ifdef SKIP_ASM
-cGFTransportWaitState::cGFTransportWaitState()
-{
-    mNextState = 10;
-}
+// Emitted here by #pragma implementation (inline in gamestate.h).
 #endif
 
 INCLUDE_ASM("main/gamestate", _$_18cGFEventStartState);
@@ -96,10 +93,7 @@ cGFGateState::~cGFGateState()
 
 INCLUDE_ASM("main/gamestate", __12cGFGateState);
 #ifdef SKIP_ASM
-cGFGateState::cGFGateState()
-{
-    mNextState = 4;
-}
+// Emitted here by #pragma implementation (inline in gamestate.h).
 #endif
 
 INCLUDE_ASM("main/gamestate", _$_14cGFRidingState);
@@ -109,10 +103,7 @@ cGFRidingState::~cGFRidingState() {}
 
 INCLUDE_ASM("main/gamestate", __14cGFRidingState);
 #ifdef SKIP_ASM
-cGFRidingState::cGFRidingState()
-{
-    mNextState = 5;
-}
+// Emitted here by #pragma implementation (inline in gamestate.h).
 #endif
 
 INCLUDE_ASM("main/gamestate", _$_18cGFTrackStartState);

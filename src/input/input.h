@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "input/inputmap.h"
+#include "input/inputpad.h"
 
 class cInputPad;
 
@@ -237,7 +238,7 @@ public:
     void func_00244408(cInputMap* map);
     float getValue(eInputStates state);
     bool getState(eInputStates state);
-    bool isActive() const; // inline in the PSP build; defined in util/menu.cpp until another unit needs it
+    bool isActive() const { return Pad && Pad->getNumButtons() != 0; } // PSP inline
 
     cInputPad* Pad;
     cInputMap* Map;

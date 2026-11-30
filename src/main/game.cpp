@@ -42,6 +42,16 @@
 #include "object/railmannode.h"
 #include "object/particlenode.h"
 #include "object/crowdman3d.h"
+#include "movie/movieplayer.h"
+#include "be/beintplayer.h"
+#include "be/be.h"
+#include "be/beintnetwork.h"
+#include "object/flagnode.h"
+#include "visualfx/snowfall.h"
+#include "replay/frameptr.h"
+#include "be/beintnetwork.h"
+#include "input/input.h"
+#include "ai/player.h"
 #include "main/crowdman2d.h"
 
 
@@ -187,6 +197,18 @@ bool cGameViewMan::isStreamReady()
 #endif
 
 INCLUDE_ASM("main/game", __5cGame);
+#ifdef SKIP_ASM
+cGame::cGame()
+    : AI(0), DebugFont(0), UI(0), InputSync(0), ViewMan(0)
+{
+    ControllerUnplugged = 0;
+    PauseOwner = -1;
+    for (int i = 0; i < 2; i++) {
+        TransitionMan[i] = 0;
+        SplashManager[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", load__5cGame);
 
@@ -343,7 +365,16 @@ void cGame::exit(bool restart)
 }
 #endif
 
-INCLUDE_ASM("main/game", func_00230558);
+INCLUDE_ASM("main/game", func_00230558__5cGame);
+#ifdef SKIP_ASM
+// Unnamed (not in the PSP build): pauses the game for a replay and starts playing it.
+void cGame::func_00230558()
+{
+    cPauseState::push(kPauseState_Replay);
+    getReplay()->startReplay(0, false, false);
+    getMenuSys()->activate(0);
+}
+#endif
 
 INCLUDE_ASM("main/game", stopReplay__5cGame);
 #ifdef SKIP_ASM
@@ -417,6 +448,168 @@ bool cGame::loseFocus()
 #endif
 
 INCLUDE_ASM("main/game", updateState__5cGame);
+#ifdef SKIP_ASM
+// State IDs (eGFState in the PSP build) count the embedded states in member order from 1; 0 is no state.
+void cGame::updateState()
+{
+    SSXApp->getBE()->getInterface(kInt_Network);
+    if (!cBENetworkInterface::networkOpt.bIsNetworkGame && ControllerUnplugged) {
+        return;
+    }
+    if (cPauseState::isPaused(0x20)) {
+        return;
+    }
+    if (mCurrentState != 0) {
+        if (mCurrentStateID != 3 || mPendingStateID == 0) {
+            mCurrentState->update();
+        }
+    }
+    if (mPendingPreloadStateID != 0) {
+        switch (mPendingPreloadStateID) {
+        case 1:
+            mPreloadingState = &mEventStartState;
+            break;
+        case 2:
+            mPreloadingState = &mPreEventState;
+            break;
+        case 3:
+            mPreloadingState = &mGateState;
+            break;
+        case 4:
+            mPreloadingState = &mRidingState;
+            break;
+        case 5:
+            mPreloadingState = &mFinishlineState;
+            break;
+        case 6:
+            mPreloadingState = &mEndState;
+            break;
+        case 7:
+            mPreloadingState = &mPostEventState;
+            break;
+        case 8:
+            mPreloadingState = &mEndWaitState;
+            break;
+        case 9:
+            mPreloadingState = &mTransportWaitState;
+            break;
+        case 10:
+            mPreloadingState = &mTrackStartState;
+            break;
+        case 11:
+            mPreloadingState = &mSectionLoadState;
+            break;
+        case 12:
+            mPreloadingState = &mPodiumState;
+            break;
+        case 13:
+            mPreloadingState = &mNextHeatState;
+            break;
+        case 14:
+            mPreloadingState = &mUserSelectState;
+            break;
+        case 15:
+            mPreloadingState = &mSessionTeleportState;
+            break;
+        case 16:
+            mPreloadingState = &mReplayStartState;
+            break;
+        }
+        mPreloadStateID = mPendingPreloadStateID;
+        mPendingPreloadStateID = 0;
+        mPreloadingState->preloadInit();
+    }
+    if (mPreloadingState != 0) {
+        mPreloadingState->preloadUpdate();
+    }
+    int nextState = mPendingStateID;
+    if (nextState == 0) {
+        return;
+    }
+    int startupFlag = mPendingStateStartupFlag;
+    if (mCurrentState != 0) {
+        mCurrentState->loseFocus();
+    }
+    mPrevStateID = mCurrentStateID;
+    mPrevState = mCurrentState;
+    switch (nextState) {
+    case 1:
+        mCurrentState = &mEventStartState;
+        mCurrentStateID = 1;
+        break;
+    case 2:
+        mCurrentState = &mPreEventState;
+        mCurrentStateID = 2;
+        break;
+    case 3:
+        mCurrentState = &mGateState;
+        mCurrentStateID = 3;
+        break;
+    case 4:
+        mCurrentState = &mRidingState;
+        mCurrentStateID = 4;
+        break;
+    case 5:
+        mCurrentState = &mFinishlineState;
+        mCurrentStateID = 5;
+        break;
+    case 6:
+        mCurrentState = &mEndState;
+        mCurrentStateID = 6;
+        break;
+    case 7:
+        mCurrentState = &mPostEventState;
+        mCurrentStateID = 7;
+        break;
+    case 8:
+        mCurrentState = &mEndWaitState;
+        mCurrentStateID = 8;
+        break;
+    case 9:
+        mCurrentState = &mTransportWaitState;
+        mCurrentStateID = 9;
+        break;
+    case 10:
+        mCurrentState = &mTrackStartState;
+        mCurrentStateID = 10;
+        break;
+    case 11:
+        mCurrentState = &mSectionLoadState;
+        mCurrentStateID = 11;
+        break;
+    case 12:
+        mCurrentState = &mPodiumState;
+        mCurrentStateID = 12;
+        break;
+    case 13:
+        mCurrentState = &mNextHeatState;
+        mCurrentStateID = 13;
+        break;
+    case 14:
+        mCurrentState = &mUserSelectState;
+        mCurrentStateID = 14;
+        break;
+    case 15:
+        mCurrentState = &mSessionTeleportState;
+        mCurrentStateID = 15;
+        break;
+    case 16:
+        mCurrentState = &mReplayStartState;
+        mCurrentStateID = 16;
+        break;
+    }
+    mPendingStateID = 0;
+    mPendingStateStartupFlag = 0;
+    if (mPreloadStateID == mCurrentStateID) {
+        mPreloadStateID = 0;
+        mPreloadingState = 0;
+    }
+    if (mCurrentState != 0) {
+        ViewMan->updateViewState();
+        mCurrentState->gainFocus(startupFlag);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", setState__5cGameiib);
 #ifdef SKIP_ASM
@@ -439,7 +632,21 @@ void cGame::setPreloadState(int iNextState)
 }
 #endif
 
-INCLUDE_ASM("main/game", func_00231280);
+INCLUDE_ASM("main/game", func_00231280__5cGame);
+#ifdef SKIP_ASM
+// Unnamed (not in the PSP build): drops a pending preload and cancels the one in progress.
+void cGame::func_00231280()
+{
+    if (mPendingPreloadStateID != 0) {
+        mPendingPreloadStateID = 0;
+    }
+    if (mPreloadStateID != 0) {
+        mPreloadingState->preloadCancel();
+        mPreloadStateID = 0;
+        mPreloadingState = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", isPreloadedStateReady__5cGame);
 #ifdef SKIP_ASM
@@ -466,10 +673,236 @@ void cGame::doNextState()
 #endif
 
 INCLUDE_ASM("main/game", writeToReplayFrame__5cGameP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGame::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    FlagManager->writeToReplayFrame(frame);
+    SnowFall->writeToReplayFrame(frame);
+    frame->write(reinterpret_cast<const char*>(&mCurrentStateID), sizeof(mCurrentStateID));
+    frame->write(reinterpret_cast<const char*>(&mPrevStateID), sizeof(mPrevStateID));
+    frame->write(reinterpret_cast<const char*>(&mPendingStateID), sizeof(mPendingStateID));
+    frame->write(reinterpret_cast<const char*>(&mPendingStateStartupFlag), sizeof(mPendingStateStartupFlag));
+    mEventStartState.writeToReplayFrame(frame);
+    mPreEventState.writeToReplayFrame(frame);
+    mGateState.writeToReplayFrame(frame);
+    mRidingState.writeToReplayFrame(frame);
+    mFinishlineState.writeToReplayFrame(frame);
+    mEndState.writeToReplayFrame(frame);
+    mPostEventState.writeToReplayFrame(frame);
+    mEndWaitState.writeToReplayFrame(frame);
+    mTransportWaitState.writeToReplayFrame(frame);
+    mTrackStartState.writeToReplayFrame(frame);
+    mSectionLoadState.writeToReplayFrame(frame);
+    mPodiumState.writeToReplayFrame(frame);
+    mNextHeatState.writeToReplayFrame(frame);
+    mUserSelectState.writeToReplayFrame(frame);
+    mSessionTeleportState.writeToReplayFrame(frame);
+}
+#endif
 
 INCLUDE_ASM("main/game", readFromReplayFrame__5cGameP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGame::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    FlagManager->readFromReplayFrame(frame);
+    SnowFall->readFromReplayFrame(frame);
+    frame->read(reinterpret_cast<char*>(&mCurrentStateID), sizeof(mCurrentStateID));
+    frame->read(reinterpret_cast<char*>(&mPrevStateID), sizeof(mPrevStateID));
+    frame->read(reinterpret_cast<char*>(&mPendingStateID), sizeof(mPendingStateID));
+    frame->read(reinterpret_cast<char*>(&mPendingStateStartupFlag), sizeof(mPendingStateStartupFlag));
+    mEventStartState.readFromReplayFrame(frame);
+    mPreEventState.readFromReplayFrame(frame);
+    mGateState.readFromReplayFrame(frame);
+    mRidingState.readFromReplayFrame(frame);
+    mFinishlineState.readFromReplayFrame(frame);
+    mEndState.readFromReplayFrame(frame);
+    mPostEventState.readFromReplayFrame(frame);
+    mEndWaitState.readFromReplayFrame(frame);
+    mTransportWaitState.readFromReplayFrame(frame);
+    mTrackStartState.readFromReplayFrame(frame);
+    mSectionLoadState.readFromReplayFrame(frame);
+    mPodiumState.readFromReplayFrame(frame);
+    mNextHeatState.readFromReplayFrame(frame);
+    mUserSelectState.readFromReplayFrame(frame);
+    mSessionTeleportState.readFromReplayFrame(frame);
+    switch (mCurrentStateID) {
+    case 0:
+        mCurrentState = 0;
+        break;
+    case 1:
+        mCurrentState = &mEventStartState;
+        break;
+    case 2:
+        mCurrentState = &mPreEventState;
+        break;
+    case 3:
+        mCurrentState = &mGateState;
+        break;
+    case 4:
+        mCurrentState = &mRidingState;
+        break;
+    case 5:
+        mCurrentState = &mFinishlineState;
+        break;
+    case 6:
+        mCurrentState = &mEndState;
+        break;
+    case 7:
+        mCurrentState = &mPostEventState;
+        break;
+    case 8:
+        mCurrentState = &mEndWaitState;
+        break;
+    case 9:
+        mCurrentState = &mTransportWaitState;
+        break;
+    case 10:
+        mCurrentState = &mTrackStartState;
+        break;
+    case 11:
+        mCurrentState = &mSectionLoadState;
+        break;
+    case 12:
+        mCurrentState = &mPodiumState;
+        break;
+    case 13:
+        mCurrentState = &mNextHeatState;
+        break;
+    case 14:
+        mCurrentState = &mUserSelectState;
+        break;
+    case 15:
+        mCurrentState = &mSessionTeleportState;
+        break;
+    case 16:
+        mCurrentState = &mReplayStartState;
+        break;
+    default:
+        mCurrentState = 0;
+        mCurrentStateID = 0;
+        break;
+    }
+    switch (mPrevStateID) {
+    case 0:
+        mPrevState = 0;
+        break;
+    case 1:
+        mPrevState = &mEventStartState;
+        break;
+    case 2:
+        mPrevState = &mPreEventState;
+        break;
+    case 3:
+        mPrevState = &mGateState;
+        break;
+    case 4:
+        mPrevState = &mRidingState;
+        break;
+    case 5:
+        mPrevState = &mFinishlineState;
+        break;
+    case 6:
+        mPrevState = &mEndState;
+        break;
+    case 7:
+        mPrevState = &mPostEventState;
+        break;
+    case 8:
+        mPrevState = &mEndWaitState;
+        break;
+    case 9:
+        mPrevState = &mTransportWaitState;
+        break;
+    case 10:
+        mPrevState = &mTrackStartState;
+        break;
+    case 11:
+        mPrevState = &mSectionLoadState;
+        break;
+    case 12:
+        mPrevState = &mPodiumState;
+        break;
+    case 13:
+        mPrevState = &mNextHeatState;
+        break;
+    case 14:
+        mPrevState = &mUserSelectState;
+        break;
+    case 15:
+        mPrevState = &mSessionTeleportState;
+        break;
+    case 16:
+        mPrevState = &mReplayStartState;
+        break;
+    default:
+        mPrevState = 0;
+        mPrevStateID = 0;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", activatePauseMenu__5cGameb);
+#ifdef SKIP_ASM
+// Works out who may pause: an unplugged controller of a local player pauses at once (and its player owns the
+// pause menu); otherwise the first local player holding the menu button does, if pausing is allowed now.
+// Never during an online race. Returns whether the pause menu should open.
+// 97.72%: the first loop's AI reload (see docs/problematic_functions.md).
+bool cGame::activatePauseMenu(bool activate)
+{
+    if (cGameComm::instance && cGameComm::instance->mDisplayError > 0) {
+        return false;
+    }
+    unsigned int unplugged = 0;
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int owner = -1;
+    if (Replay->Loaded) {
+        int pad = Replay->PadNum;
+        if (!SSXApp->getInput(pad)->isActive()) {
+            unplugged = 1 << pad;
+        } else if (!cMoviePlayer::m_isPlaying && SSXApp->getInput(pad)->getState(kIS_MenuButton)) {
+            owner = pad;
+        }
+    } else {
+        for (int i = 0; i < AI->NumberOfPlayersAllocated; i++) {
+            if (AI->Players[i]->Local) {
+                int pad = players->getRiderCtrlID(i);
+                if (!SSXApp->getInput(pad)->isActive()) {
+                    unplugged |= 1 << pad;
+                } else if (owner < 0 && !cMoviePlayer::m_isPlaying && SSXApp->getInput(pad)->getState(kIS_MenuButton)) {
+                    owner = pad;
+                }
+            }
+        }
+    }
+    ControllerUnplugged = unplugged;
+    if (unplugged) {
+        if (owner < 0) {
+            owner = 0;
+            for (int i = 0; i < AI->NumberOfPlayersAllocated; i++) {
+                if (AI->Players[i]->Local) {
+                    int pad = players->getRiderCtrlID(i);
+                    if (SSXApp->getInput(pad)->isActive()) {
+                        owner = pad;
+                        break;
+                    }
+                }
+            }
+        }
+        PauseOwner = owner;
+        return true;
+    }
+    if (owner < 0) {
+        return false;
+    }
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(cBE::getBE()->getInterface(kInt_Network));
+    if (network->getIsNetworkGame() || canUserActivatePauseMenu()) {
+        PauseOwner = owner;
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("main/game", canUserActivatePauseMenu__5cGame);
 #ifdef SKIP_ASM
