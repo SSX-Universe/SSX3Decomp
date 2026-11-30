@@ -437,3 +437,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
 - `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
 - `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
+- `0x002BB318` `cWorldPainterMan::func_002BB318(unsigned int, const cBXString&)` (worldpainter/worldpainterman): has section's data loaded from the named file (calls func_002BB4D8). No PSP counterpart seen.
+- `0x002BB4D8` `cWorldPainterSection::func_002BB4D8(const cBXString&)` (worldpainter/worldpainterman): starts an async load of "|" + name + ".swp".
