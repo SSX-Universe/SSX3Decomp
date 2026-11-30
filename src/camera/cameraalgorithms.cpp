@@ -1,5 +1,13 @@
 #include "common.h"
 #include "camera/cameraalgorithms.h"
+#include "camera/cameratarget.h"
+#include "ai/rider.h"
+#include "bx/bxutil.h"
+#include "eamath.h"
+#include "input/input.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "replay/replay.h"
 
 INCLUDE_ASM("camera/cameraalgorithms", __21cBasicCameraAlgorithm);
 #ifdef SKIP_ASM
@@ -57,50 +65,304 @@ cCameraJitterer::cCameraJitterer()
 #endif
 
 INCLUDE_ASM("camera/cameraalgorithms", updatePositionalJitter__15cCameraJittererf);
+#ifdef SKIP_ASM
+void cCameraJitterer::updatePositionalJitter(float focusJitter)
+{
+    FocusJitterFactor = focusJitter;
+    if (focusJitter != 0.0f) {
+        if (CurrFocusJitterTime > FocusJitterTime) {
+            OldRandomSideJitter = RandomSideJitter;
+            OldRandomUpJitter = RandomUpJitter;
+            RandomSideJitter = (frand(1.0f) - 0.5f) * 2.0f;
+            RandomUpJitter = (frand(1.0f) - 0.5f) * 2.0f;
+            CurrFocusJitterTime = 0.0f;
+        } else {
+            CurrFocusJitterTime += 1.0f / 60.0f;
+        }
+    } else {
+        OldRandomSideJitter = 0.0f;
+        OldRandomUpJitter = 0.0f;
+        RandomSideJitter = 0.0f;
+        RandomUpJitter = 0.0f;
+        CurrFocusJitterTime = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", updateRollJitter__15cCameraJittererf);
+#ifdef SKIP_ASM
+void cCameraJitterer::updateRollJitter(float rollJitter)
+{
+    RollJitterFactor = rollJitter;
+    if (rollJitter != 0.0f) {
+        if (CurrRollJitterTime > RollJitterTime) {
+            OldRandomRollJitter = RandomRollJitter;
+            while (EA::Math::fAbs(OldRandomRollJitter - RandomRollJitter) < 0.5f) {
+                RandomRollJitter = (frand(1.0f) - 0.5f) * 2.0f;
+            }
+            CurrRollJitterTime = 0.0f;
+        } else {
+            CurrRollJitterTime += 1.0f / 60.0f;
+        }
+    } else {
+        CurrRollJitterTime = 0.0f;
+        RandomRollJitter = 0.0f;
+        OldRandomRollJitter = 0.0f;
+    }
+}
+#endif
 
-INCLUDE_ASM("camera/cameraalgorithms", func_00160228);
+INCLUDE_ASM("camera/cameraalgorithms", func_00160228__15cCameraJittererff);
+#ifdef SKIP_ASM
+t4Vector cCameraJitterer::func_00160228(float heading, float pitch)
+{
+    if (FocusJitterFactor == 0.0f) {
+        return t4Vector::Zero;
+    }
+    t4Vector forward(EA::Math::fCos(pitch) * EA::Math::fCos(heading), EA::Math::fCos(pitch) * EA::Math::fSin(heading),
+                     -EA::Math::fSin(pitch), 0.0f);
+    t4Vector right(EA::Math::fSin(heading), -EA::Math::fCos(heading), 0.0f, 0.0f);
+    t4Vector up = forward % right;
+    float blend = CurrFocusJitterTime / FocusJitterTime;
+    float side = RandomSideJitter - OldRandomSideJitter;
+    float rise = RandomUpJitter - OldRandomUpJitter;
+    float factor = FocusJitterFactor;
+    t4Vector offset = (right * (blend * side) + up * (blend * rise)) * (factor * 10.0f);
+    return offset;
+}
+#endif
 
-INCLUDE_ASM("camera/cameraalgorithms", func_001603F0);
+INCLUDE_ASM("camera/cameraalgorithms", func_001603F0__15cCameraJitterer);
+#ifdef SKIP_ASM
+float cCameraJitterer::func_001603F0()
+{
+    if (RollJitterFactor == 0.0f) {
+        return 0.0f;
+    }
+    return RollJitterFactor * (CurrRollJitterTime / RollJitterTime * deg2rad(0.45f))
+        * (RandomRollJitter - OldRandomRollJitter);
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", __21cManualChaseAlgorithm);
+#ifdef SKIP_ASM
+cManualChaseAlgorithm::cManualChaseAlgorithm()
+{
+    AlgorithmType = CAMERA_ALGORITHM_CHASE_MANUAL;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", _$_21cManualChaseAlgorithm);
+#ifdef SKIP_ASM
+cManualChaseAlgorithm::~cManualChaseAlgorithm()
+{
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", getRestDrop__21cManualChaseAlgorithm);
+#ifdef SKIP_ASM
+float cManualChaseAlgorithm::getRestDrop()
+{
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", getRaceCamFinalPhaseData__21cManualChaseAlgorithmP22cRaceCamFinalPhaseData);
+#ifdef SKIP_ASM
+void cManualChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+{
+    data->DoPitchBlending = false;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", update__21cManualChaseAlgorithm);
+#ifdef SKIP_ASM
+// The free camera's heading, pitch and distance, kept between updates (see docs/unnamed_symbols.md).
+extern float D_004A127C;
+extern float D_004A1280;
+extern float D_004A1284;
+
+void cManualChaseAlgorithm::update()
+{
+    cChaseSetup setup;
+    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    cInput* input = SSXApp->getInput(SSXApp->getGame()->getReplay()->PadNum);
+    float forward = input->getValue(kIS_TestCameraFB);
+    float side = input->getValue(kIS_TestCameraLR);
+    float zoom = -input->getValue(kIS_TestCameraOnOff);
+    forward *= EA::Math::fAbs(forward);
+    side *= EA::Math::fAbs(side);
+    zoom *= EA::Math::fAbs(zoom);
+    D_004A127C += forward * 0.05f;
+    if (D_004A127C > 6.2831855f) {
+        D_004A127C -= 6.2831855f;
+    } else if (D_004A127C < 0.0f) {
+        D_004A127C += 6.2831855f;
+    }
+    D_004A1280 += side * 0.05f;
+    D_004A1280 = bracket(0.0f, D_004A1280, 1.5079645f);
+    Pitch = D_004A1280;
+    Heading = D_004A127C;
+    t4Vector look;
+    calcLookVectorFromPitchAndHeading(&look);
+    float scale = zoom * 0.05f + 1.0f;
+    look /= ~look;
+    D_004A1284 = bracket(150.0f, D_004A1284 * scale, 850.0f);
+    CamTargetPos = setup.TPos;
+    Position = CamTargetPos - look * D_004A1284;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", snap__21cManualChaseAlgorithmi);
+#ifdef SKIP_ASM
+void cManualChaseAlgorithm::snap(int viewIndex)
+{
+    if (viewIndex == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(viewIndex);
+        setupInitialCamDir(100.0f, 100.0f);
+        update();
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", __21cMatrixChaseAlgorithm);
+#ifdef SKIP_ASM
+cMatrixChaseAlgorithm::cMatrixChaseAlgorithm()
+{
+    AlgorithmType = CAMERA_ALGORITHM_CHASE_MATRIX;
+    LastAngle = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", _$_21cMatrixChaseAlgorithm);
+#ifdef SKIP_ASM
+cMatrixChaseAlgorithm::~cMatrixChaseAlgorithm()
+{
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", getRestDrop__21cMatrixChaseAlgorithm);
+#ifdef SKIP_ASM
+float cMatrixChaseAlgorithm::getRestDrop()
+{
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", getRaceCamFinalPhaseData__21cMatrixChaseAlgorithmP22cRaceCamFinalPhaseData);
+#ifdef SKIP_ASM
+void cMatrixChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+{
+    data->DoPitchBlending = false;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", update__21cMatrixChaseAlgorithm);
 
 INCLUDE_ASM("camera/cameraalgorithms", snap__21cMatrixChaseAlgorithmi);
+#ifdef SKIP_ASM
+void cMatrixChaseAlgorithm::snap(int viewIndex)
+{
+    if (viewIndex == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(viewIndex);
+        setupInitialCamDir(100.0f, 100.0f);
+        update();
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", __23cRelativeChaseAlgorithmf);
+#ifdef SKIP_ASM
+cRelativeChaseAlgorithm::cRelativeChaseAlgorithm(float angle)
+{
+    Angle = angle;
+    Initialized = false;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", _$_23cRelativeChaseAlgorithm);
+#ifdef SKIP_ASM
+cRelativeChaseAlgorithm::~cRelativeChaseAlgorithm()
+{
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", getRestDrop__23cRelativeChaseAlgorithm);
+#ifdef SKIP_ASM
+float cRelativeChaseAlgorithm::getRestDrop()
+{
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", getRaceCamFinalPhaseData__23cRelativeChaseAlgorithmP22cRaceCamFinalPhaseData);
+#ifdef SKIP_ASM
+void cRelativeChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+{
+    data->DoPitchBlending = false;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", update__23cRelativeChaseAlgorithm);
 
 INCLUDE_ASM("camera/cameraalgorithms", snap__23cRelativeChaseAlgorithmi);
+#ifdef SKIP_ASM
+void cRelativeChaseAlgorithm::snap(int viewIndex)
+{
+    if (viewIndex == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(viewIndex);
+        setupInitialCamDir(100.0f, 100.0f);
+        Initialized = false;
+        update();
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", __19cSplineCamAlgorithmRC8t4VectorN31ffff);
+#ifdef SKIP_ASM
+cSplineCamAlgorithm::cSplineCamAlgorithm(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
+                                         const t4Vector& p3, const float totalTime, const float leadDistance,
+                                         const float heightOffset, const float view)
+{
+    LeadDistance = leadDistance;
+    HeightOffset = heightOffset;
+    View = view;
+    AlgorithmType = CAMERA_ALGORITHM_SPLINE;
+    XOfT.initAsNatural(4);
+    YOfT.initAsNatural(4);
+    ZOfT.initAsNatural(4);
+    float time1 = totalTime * 0.333333f;
+    float time2 = totalTime * 0.666667f;
+    XOfT.addPoint(0.0f, p0.x);
+    XOfT.addPoint(time1, p1.x);
+    XOfT.addPoint(time2, p2.x);
+    XOfT.addPoint(totalTime, p3.x);
+    YOfT.addPoint(0.0f, p0.y);
+    YOfT.addPoint(time1, p1.y);
+    YOfT.addPoint(time2, p2.y);
+    YOfT.addPoint(totalTime, p3.y);
+    ZOfT.addPoint(0.0f, p0.z);
+    ZOfT.addPoint(time1, p1.z);
+    ZOfT.addPoint(time2, p2.z);
+    ZOfT.addPoint(totalTime, p3.z);
+    TotalTime = totalTime;
+    LastEvaluatedTime = 0.0f;
+    float length = 0.0f;
+    t4Vector last(XOfT.evaluate(0.0f), YOfT.evaluate(0.0f), ZOfT.evaluate(0.0f), 1.0f);
+    for (int i = 1; i <= 100; i++) {
+        float time = EA::Math::fMin(totalTime * i * 0.01f, totalTime);
+        t4Vector point(XOfT.evaluate(time), YOfT.evaluate(time), ZOfT.evaluate(time), 1.0f);
+        length += ~(point - last);
+        last = point;
+    }
+    Speed = length * 0.9f / totalTime;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", _$_19cSplineCamAlgorithm);
+#ifdef SKIP_ASM
+cSplineCamAlgorithm::~cSplineCamAlgorithm()
+{
+}
+#endif
 

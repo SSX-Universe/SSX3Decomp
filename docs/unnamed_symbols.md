@@ -584,3 +584,8 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - cRealFE::update's globals: `D_004A19D0` is the play flag of the movie being played; `D_00441248` / `D_0044124C` are the files for flags 1 and 2, `D_00441250` / `D_00441254` the two files for flag 4, with sound tracks `D_004A19E0` / `D_004A19E4`. `D_004A29EC` non-zero makes it service the connection managers.
 - cRealFE's callees with no name: `tUnknownFERiderList::func_001A04C8` (purge) and `func_001A0608` (update), `tUnknownConnMan::func_00263828` and `cGameConnMan::func_00263CF0` (per-frame updates), `cFELocale::func_00195E58` (gainFocus), `cSSXAudio::func_00289DE0` (picks the last movie).
 - `tUnknownFECamera` derives from cSimpleCamera (its first member, the field of view, is cSimpleCamera::View).
+## camera/cameraalgorithms (2026-12-01, w7)
+
+- `cCameraJitterer::func_00160228(float heading, float pitch)` returns the positional shake (a t4Vector along the view's right and up axes); `func_001603F0()` returns the roll shake.
+- `D_004A127C`, `D_004A1280`, `D_004A1284`: the free chase camera's heading, pitch and distance, kept between cManualChaseAlgorithm updates.
+
