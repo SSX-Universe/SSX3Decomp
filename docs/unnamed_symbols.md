@@ -576,3 +576,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
   order says ErrorEvent rather than BuddyErrorEvent, but it isn't confirmed).
 - online/lobbyman: LobbyMan `func_0025CFE0()` builds a tag-field request from the current room name (Unknown80)
   with D_004A3108 as the tag; onpersonaselected calls it before posting event 0xDA.
+- util/ssxstatsman: `D_004A3A00` is the cSSXStatsMan its constructor registers.

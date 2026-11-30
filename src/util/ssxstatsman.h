@@ -2,15 +2,23 @@
 #define UTIL_SSXSTATSMAN_H
 
 #include "common.h"
+#include "vector.h"
 
-// The SSX stats manager (members not decompiled yet). update and render are empty on the PS2.
+// The SSX stats manager (PSP names). The PS2 build keeps only stubs of the PSP build's stat cameras and has no
+// data: the cameras are empty and the queries return zero.
 class cSSXStatsMan {
 public:
-    static cSSXStatsMan* construct(); // PSP name
+    cSSXStatsMan();
+    static cSSXStatsMan* construct();
     void update();
     void render();
-
-    char Unknown0[4];
+    void nextCamera();
+    void prevCamera();
+    t4Vector playerPosition();
+    t4Vector playerFacing();
+    t4Vector cameraPosition();
+    float cameraPitch();
+    float cameraHeading();
 };
 
 #endif /* UTIL_SSXSTATSMAN_H */
