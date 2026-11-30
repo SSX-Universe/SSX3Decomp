@@ -29,6 +29,8 @@ public:
 extern int D_004A3488;
 // Allocates from a sequencer heap (unnamed; see docs/unnamed_symbols.md).
 void* func_00272488(unsigned int size, cScriptHeap& heap);
+// Single objects allocated from a sequencer heap.
+inline void* operator new(unsigned int size, cScriptHeap& heap) { return func_00272488(size, heap); }
 
 // Arrays allocated from a sequencer heap.
 void* operator new[](unsigned int size, cScriptHeap& heap);

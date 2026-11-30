@@ -959,3 +959,9 @@ uses `beqzl` (88.97%).
 The crowd instance constructor. Same size; in the loop over the three entries at 0xE0 retail keeps `this` as the
 loop pointer (offsets 0xE0..0x100), ours keeps `this + 0xE0`. Tried: indexed stores (four induction pointers),
 a do-while, a reset() member on the entry, a helper on the instance and a reference to the entry (the version kept).
+
+## inseq/inseq: `DoUpdateFrame__17cScriptPlayerMain` (99.90%)
+
+Only the two registers of the restart loop are swapped (retail keeps the index in $s4 and the "still playing"
+flag in $s1). Reordering the declarations, moving the loop into an inline helper, `do`/`while` forms and
+function-scope variables all give the same allocation.

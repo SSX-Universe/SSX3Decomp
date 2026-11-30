@@ -48,6 +48,11 @@ public:
     virtual void Stop();
     virtual bool Update(float currFrame, float frameDelta, int& eventBits);
     virtual ~cScriptPlayerChannelObject(); // slot 10, as in the event and block channels
+    virtual void* GetValue();
+    virtual void* GetCustom();
+    virtual int GetType();
+    virtual cScriptPlayerEntity* GetOwner();
+    virtual bool IsPlaying();
 
     int GetNextKeyFrame();
     // Puts a key's object in its track's entry and adds the entry to the active list.
