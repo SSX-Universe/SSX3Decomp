@@ -219,7 +219,7 @@ public:
     }
     void SetDepthMask(int mode) { CurrentDrawState()->depthMaskMode(mode); }
     void SetTextureClamp(int mode) { CurrentDrawState()->textureClampMode(mode); }
-    void SetTexture(int textureId, unsigned int stage) { m_currentDrawState->m_textureState.m_texid[stage] = textureId; }
+    void SetTexture(int textureId, unsigned int stage) { short* texid = m_currentDrawState->m_textureState.m_texid; texid[stage] = textureId; }
     void SetDrawState(const sDrawState& state) { *m_currentDrawState = state; }
     void SetDefaultDrawState() { SetDrawState(sDrawState::s_defaultDrawState); }
     int getEffectTexMap(int effect) const { return m_EffectTexMap[effect]; }
@@ -310,7 +310,8 @@ public:
     virtual void UnknownVirtual68();
     virtual void UnknownVirtual69();
     virtual void UnknownVirtual70();
-    virtual void UnknownVirtual71();
+    // slot 71: draws a list of the menu system's vertices as a strip (name unknown).
+    virtual void UnknownVirtual71(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);
     virtual void UnknownVirtual72();
     virtual void UnknownVirtual73();
     virtual void UnknownVirtual74();

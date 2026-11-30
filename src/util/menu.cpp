@@ -8,6 +8,7 @@
 #include "render/font.h"
 #include "vector.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 INCLUDE_ASM("util/menu", __9cMenuItemi);
@@ -366,6 +367,75 @@ void cMenu::onChange(cMenuItem* item)
 #endif
 
 INCLUDE_ASM("util/menu", render__5cMenu);
+#ifdef SKIP_ASM
+static inline int getScreenHeight()
+{
+    return 480;
+}
+
+// Draws the items centred on the screen. A list that doesn't fit scrolls so that the focused item stays
+// visible, with an arrow at each end that has more items.
+void cMenu::render()
+{
+    tRect area;
+    tRect rects[70];
+    area.X = area.Y = area.W = area.H = 0.0f;
+    for (int i = 0; i < NumItems; i++) {
+        if (Items[i]->isActive()) {
+            rects[i] = Items[i]->preRender();
+            area.H += rects[i].H;
+            if (area.W < rects[i].W) {
+                area.W = rects[i].W;
+            }
+        } else {
+            rects[i].W = rects[i].H = 0.0f;
+        }
+    }
+
+    float limit = getScreenHeight() - 106.0f;
+    area.X = (640.0f - area.W) * 0.5f;
+    if (area.H > limit) {
+        if (FocusItem < TopItem) {
+            TopItem = FocusItem;
+        }
+        float visible = 0.0f;
+        for (int i = TopItem; i <= FocusItem; i++) {
+            visible += rects[i].H;
+        }
+        while (TopItem < FocusItem && visible > 480 - MenuSys->getMenuYOffset() - 106.0f) {
+            visible -= rects[TopItem].H;
+            TopItem++;
+        }
+        area.Y = 53.0f;
+    } else {
+        TopItem = 0;
+        area.Y = (480 - MenuSys->getMenuYOffset() - area.H) * 0.5f;
+    }
+
+    preRender();
+    int item;
+    for (item = TopItem; item < NumItems; item++) {
+        if (Items[item]->isActive()) {
+            if (item != FocusItem && area.Y + rects[item].H > 480 - MenuSys->getMenuYOffset() - 53.0f) {
+                break;
+            }
+            rects[item].X = area.X;
+            rects[item].Y = MenuSys->getMenuYOffset() + area.Y;
+            rects[item].W = area.W;
+            area.Y += rects[item].H;
+            Items[item]->render(rects[item]);
+        }
+    }
+
+    if (TopItem != 0) {
+        renderUpArrow(tRect(309.0f, MenuSys->getMenuYOffset() + 32.0f, 22.0f, 15.0f));
+    }
+    if (item != NumItems) {
+        renderDownArrow(tRect(309.0f, 433.0f, 22.0f, 15.0f));
+    }
+    postRender();
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__5cMenu);
 #ifdef SKIP_ASM
@@ -392,9 +462,86 @@ void cMenu::postRender()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CB350);
+INCLUDE_ASM("util/menu", func_002CB350__FP18tUnknownMenuVertexRC5tRectT1);
+#ifdef SKIP_ASM
+void func_002CB350(tUnknownMenuVertex* vertices, const tRect& rect, const tRect& uv)
+{
+    vertices[0].Position = t4Vector(rect.X, rect.Y, 0.0f, 1.0f);
+    vertices[0].Uv.x = uv.X;
+    vertices[0].Uv.y = uv.Y;
+    vertices[1].Position = t4Vector(rect.X + rect.W, rect.Y, 0.0f, 1.0f);
+    vertices[1].Uv.x = uv.X + uv.W;
+    vertices[1].Uv.y = uv.Y;
+    vertices[2].Position = t4Vector(rect.X, rect.Y + rect.H, 0.0f, 1.0f);
+    vertices[2].Uv.x = uv.X;
+    vertices[2].Uv.y = uv.Y + uv.H;
+    vertices[3].Position = t4Vector(rect.X + rect.W, rect.Y + rect.H, 0.0f, 1.0f);
+    vertices[3].Uv.x = uv.X + uv.W;
+    vertices[3].Uv.y = uv.Y + uv.H;
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CB498);
+INCLUDE_ASM("util/menu", drawBox__5cMenuRC5tRectRC5tARGB);
+#ifdef SKIP_ASM
+// Draws the box as nine textured quads: four 5-pixel corners, four edges and the middle. It draws two layers
+// below the current one.
+void cMenu::drawBox(const tRect& rect, const tARGB& colour)
+{
+    tUnknownMenuVertex vertices[4];
+    for (int i = 0; i < 4; i++) {
+        vertices[i].A = static_cast<int>(colour.A * 128.0f);
+        vertices[i].R = static_cast<int>(colour.R * 128.0f);
+        vertices[i].G = static_cast<int>(colour.G * 128.0f);
+        vertices[i].B = static_cast<int>(colour.B * 128.0f);
+        vertices[i].Uv.z = 1.0f;
+    }
+
+    int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->getDrawLayer();
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer - 2) >? 0);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetTexture(MenuSys->getBoxTexture(), 0);
+
+    float left = rect.X + 5.0f;
+    float top = rect.Y + 5.0f;
+    float width = rect.W - 10.0f;
+    float height = rect.H - 10.0f;
+    float right = rect.X + rect.W - 5.0f;
+    float bottom = rect.Y + rect.H - 5.0f;
+
+    tRect pos;
+    tRect uv;
+    pos.set(rect.X, rect.Y, 5.0f, 5.0f);
+    uv.set(0.0f, 0.0f, 0.25f, 0.25f);
+    func_002CB350(vertices, pos, uv);
+    pos.set(right, rect.Y, 5.0f, 5.0f);
+    uv.set(0.75f, 0.0f, 0.25f, 0.25f);
+    func_002CB350(vertices, pos, uv);
+    pos.set(right, bottom, 5.0f, 5.0f);
+    uv.set(0.75f, 0.75f, 0.25f, 0.25f);
+    func_002CB350(vertices, pos, uv);
+    pos.set(rect.X, bottom, 5.0f, 5.0f);
+    uv.set(0.0f, 0.75f, 0.25f, 0.25f);
+    func_002CB350(vertices, pos, uv);
+    pos.set(left, rect.Y, width, 5.0f);
+    uv.set(0.25f, 0.0f, 0.5f, 0.25f);
+    func_002CB350(vertices, pos, uv);
+    pos.set(left, bottom, width, 5.0f);
+    uv.set(0.25f, 0.75f, 0.5f, 0.25f);
+    func_002CB350(vertices, pos, uv);
+    pos.set(rect.X, top, 5.0f, height);
+    uv.set(0.0f, 0.25f, 0.25f, 0.5f);
+    func_002CB350(vertices, pos, uv);
+    pos.set(right, top, 5.0f, height);
+    uv.set(0.75f, 0.25f, 0.25f, 0.5f);
+    func_002CB350(vertices, pos, uv);
+    pos.set(left, top, width, height);
+    uv.set(0.25f, 0.25f, 0.5f, 0.5f);
+    func_002CB350(vertices, pos, uv);
+
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(layer >? 0);
+}
+#endif
 
 INCLUDE_ASM("util/menu", drawBox__5cMenuRC5tRectb);
 #ifdef SKIP_ASM
@@ -409,8 +556,114 @@ void cMenu::drawBox(const tRect& rect, bool focused)
 #endif
 
 INCLUDE_ASM("util/menu", renderUpArrow__5cMenuRC5tRect);
+#ifdef SKIP_ASM
+// The box colours (see docs/unnamed_symbols.md).
+extern const tARGB D_004D5380;
+extern const tRGB D_004D53A0;
+
+void cMenu::renderUpArrow(const tRect& rect)
+{
+    drawBox(rect, D_004D5380);
+    cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+
+    tUnknownMenuVertex vertices[6];
+    for (int i = 0; i < 6; i++) {
+        vertices[i].A = 128;
+        vertices[i].R = static_cast<int>(D_004D53A0.R * 128.0f);
+        vertices[i].G = static_cast<int>(D_004D53A0.G * 128.0f);
+        vertices[i].B = static_cast<int>(D_004D53A0.B * 128.0f);
+        vertices[i].Uv.x = 0.0f;
+        vertices[i].Uv.y = 0.0f;
+        vertices[i].Uv.z = 1.0f;
+    }
+
+    float left = rect.X + 6.0f;
+    float right = rect.X + rect.W - 6.0f;
+    float middle = rect.X + rect.W * 0.5f;
+    float top = rect.Y + 3.0f;
+    float bottom = rect.Y + rect.H - 4.0f;
+    t4Vector position(left, bottom, 0.0f, 1.0f);
+    vertices[0].Position = position;
+
+    position.y = bottom - 3.0f;
+    position.z = 0.0f;
+    vertices[1].Position = position;
+
+    position.x = middle;
+    position.y = top + 3.0f;
+    position.z = 0.0f;
+    vertices[2].Position = position;
+
+    position.y = top;
+    position.z = 0.0f;
+    vertices[3].Position = position;
+
+    position.x = right;
+    position.y = bottom;
+    position.z = 0.0f;
+    vertices[4].Position = position;
+
+    position.y = bottom - 3.0f;
+    position.z = 0.0f;
+    vertices[5].Position = position;
+
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(6, vertices, 0);
+}
+#endif
 
 INCLUDE_ASM("util/menu", renderDownArrow__5cMenuRC5tRect);
+#ifdef SKIP_ASM
+void cMenu::renderDownArrow(const tRect& rect)
+{
+    drawBox(rect, D_004D5380);
+    cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+
+    tUnknownMenuVertex vertices[6];
+    for (int i = 0; i < 6; i++) {
+        vertices[i].A = 128;
+        vertices[i].R = static_cast<int>(D_004D53A0.R * 128.0f);
+        vertices[i].G = static_cast<int>(D_004D53A0.G * 128.0f);
+        vertices[i].B = static_cast<int>(D_004D53A0.B * 128.0f);
+        vertices[i].Uv.x = 0.0f;
+        vertices[i].Uv.y = 0.0f;
+        vertices[i].Uv.z = 1.0f;
+    }
+
+    float left = rect.X + 6.0f;
+    float top = rect.Y + 3.0f;
+    float right = rect.X + rect.W - 6.0f;
+    float bottom = rect.Y + rect.H - 4.0f;
+    float middle = rect.X + rect.W * 0.5f;
+    t4Vector position(left, top, 0.0f, 1.0f);
+    vertices[0].Position = position;
+
+    position.y = top + 3.0f;
+    position.z = 0.0f;
+    vertices[1].Position = position;
+
+    position.x = middle;
+    position.y = bottom - 3.0f;
+    position.z = 0.0f;
+    vertices[2].Position = position;
+
+    position.y = bottom;
+    position.z = 0.0f;
+    vertices[3].Position = position;
+
+    position.x = right;
+    position.y = top;
+    position.z = 0.0f;
+    vertices[4].Position = position;
+
+    position.y = top + 3.0f;
+    position.z = 0.0f;
+    vertices[5].Position = position;
+
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(6, vertices, 0);
+}
+#endif
 
 INCLUDE_ASM("util/menu", addItem__5cMenuP9cMenuItemi);
 #ifdef SKIP_ASM
@@ -468,7 +721,20 @@ void cMenu::remAllItems()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CBE20);
+INCLUDE_ASM("util/menu", func_002CBE20__5cMenuPFP9cMenuItemP9cMenuItem_i);
+#ifdef SKIP_ASM
+// The comparison used while sorting (see docs/unnamed_symbols.md).
+extern int (*D_004A54BC)(cMenuItem*, cMenuItem*);
+extern "C" int func_002D4008(const void* a, const void* b);
+
+void cMenu::func_002CBE20(int (*compare)(cMenuItem*, cMenuItem*))
+{
+    D_004A54BC = compare;
+    qsort(Items, NumItems, sizeof(cMenuItem*), func_002D4008);
+    D_004A54BC = 0;
+    checkFocus();
+}
+#endif
 
 INCLUDE_ASM("util/menu", setFocus__5cMenui);
 #ifdef SKIP_ASM
@@ -2185,9 +2451,25 @@ INCLUDE_ASM("util/menu", func_002D0D48);
 
 INCLUDE_ASM("util/menu", func_002D0EF8);
 
-INCLUDE_ASM("util/menu", func_002D1740);
+INCLUDE_ASM("util/menu", __19cUnknownMessageMenu);
+#ifdef SKIP_ASM
+cUnknownMessageMenu::cUnknownMessageMenu() : Title(0), Space(10), Back(0)
+{
+    addItem(&Title, -1);
+    addItem(&Space, -1);
+    addItem(&Back, -1);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002D17F0);
+INCLUDE_ASM("util/menu", __19cUnknownMessageMenuPCcT1);
+#ifdef SKIP_ASM
+cUnknownMessageMenu::cUnknownMessageMenu(const char* title, const char* back) : Title(title), Space(30), Back(back)
+{
+    addItem(&Title, -1);
+    addItem(&Space, -1);
+    addItem(&Back, -1);
+}
+#endif
 
 INCLUDE_RODATA("util/menu", D_004866B8);
 
