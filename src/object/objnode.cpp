@@ -351,3 +351,5 @@ void cBucketMan::purgeBucket(int bucket, unsigned int sectionId)
 }
 #endif
 
+INCLUDE_ASM("object/objnode", setsortflag__10cBucketMani);
+

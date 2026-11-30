@@ -537,3 +537,5 @@ void tUnknownSpeechSys::func_002B1720()
 }
 #endif
 
+INCLUDE_ASM("sound/speechsys", func_002B1758__17tUnknownSpeechSysi);
+

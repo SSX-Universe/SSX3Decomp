@@ -426,3 +426,5 @@ void cFERider::render()
 }
 #endif
 
+INCLUDE_ASM("fe/ferider", func_0019F138__8cFERider);
+

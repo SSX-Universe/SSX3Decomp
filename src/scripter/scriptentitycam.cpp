@@ -42,3 +42,5 @@ void cScriptEntityCamera::OnInSeqRelease(cScriptPlayerEntity* pEntity, int type)
 }
 #endif
 
+INCLUDE_ASM("scripter/scriptentitycam", IsMatchingEntity__19cScriptEntityCameraP19cScriptPlayerEntityi);
+

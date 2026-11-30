@@ -199,3 +199,5 @@ void cMagnetModifier::writeToReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
+INCLUDE_ASM("object/parentmodifier", __18cAvaSplineModifierP15tInstanceRecord);
+

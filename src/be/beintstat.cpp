@@ -583,3 +583,5 @@ float cBEStatInterface::getTrickAttrib(int rider, int level) const
 }
 #endif
 
+INCLUDE_ASM("be/beintstat", shouldCelebrateTrick__C16cBEStatInterfaceii);
+

@@ -3,6 +3,8 @@
 #include "realmem.h"
 #include "be/bedbreward.h"
 
+INCLUDE_ASM("be/bedbreward", __13cBEUserAwards);
+
 INCLUDE_ASM("be/bedbreward", clear__13cBEUserAwards);
 #ifdef SKIP_ASM
 void cBEUserAwards::clear()

@@ -243,3 +243,5 @@ INCLUDE_RODATA("ui/uilistbox", D_00493DE0);
 
 INCLUDE_RODATA("ui/uilistbox", D_00493DF0);
 
+INCLUDE_ASM("ui/uilistbox", func_0039A8D8__10cUIListBoxUc);
+

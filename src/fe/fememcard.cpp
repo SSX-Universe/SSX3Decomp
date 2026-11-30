@@ -1633,3 +1633,5 @@ void cFEPopupConfirm::initPopup(unsigned short* message, bool singleButton, bool
 }
 #endif
 
+INCLUDE_ASM("fe/fememcard", setButtonText__15cFEPopupConfirmPUsUi);
+

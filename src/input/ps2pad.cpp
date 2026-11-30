@@ -3,10 +3,21 @@
 #endif
 
 #include "common.h"
+#include "input/padcache.h"
 #include "input/ps2pad.h"
 #include "bx/memman.h"
 #include "libpad.h"
 #include "string.h"
+
+INCLUDE_ASM("input/ps2pad", clearAllVibrations__10cPadDevice);
+#ifdef SKIP_ASM
+void cPadDevice::clearAllVibrations()
+{
+    for (int i = 0; i < numActuators(); i++) {
+        setActuator(i, 0.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("input/ps2pad", func_00326D60__FPP10cPadDevicei);
 #ifdef SKIP_ASM

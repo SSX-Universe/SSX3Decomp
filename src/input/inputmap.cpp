@@ -94,3 +94,7 @@ float cInputMap::getValue(cInputPad* pad, int state)
 }
 #endif
 
+INCLUDE_ASM("input/inputmap", func_00321010);
+
+INCLUDE_ASM("input/inputmap", getState__9cInputMapP9cInputPadi);
+

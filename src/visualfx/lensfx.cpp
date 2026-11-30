@@ -1,6 +1,10 @@
 #include "common.h"
 #include "visualfx/lensfx.h"
 
+INCLUDE_ASM("visualfx/lensfx", func_002E2868);
+
+INCLUDE_ASM("visualfx/lensfx", func_002E2B00);
+
 INCLUDE_ASM("visualfx/lensfx", __10cLensFxMan);
 
 INCLUDE_ASM("visualfx/lensfx", Reset__10cLensFxMani);
@@ -36,4 +40,14 @@ void cLensFxMan::AddLightHalos(const tHaloRecord** halos, int numHalos, GMClipCo
 #endif
 
 INCLUDE_ASM("visualfx/lensfx", func_002E3060);
+
+INCLUDE_ASM("visualfx/lensfx", func_002E30D0);
+
+INCLUDE_ASM("visualfx/lensfx", func_002E3110);
+
+INCLUDE_ASM("visualfx/lensfx", func_002E3130);
+
+INCLUDE_ASM("visualfx/lensfx", ProcessLens__10cLensFxMani);
+
+INCLUDE_ASM("visualfx/lensfx", DrawLens__10cLensFxMani);
 

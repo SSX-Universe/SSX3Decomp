@@ -62,3 +62,62 @@ void cAI::forceAIState(tAIState state)
 }
 #endif
 
+INCLUDE_ASM("ai/aistate", AIStateUpdate__3cAI);
+
+INCLUDE_ASM("ai/aistate", func_00113CB8__Fv);
+#ifdef SKIP_ASM
+void func_00113CB8() {}
+#endif
+
+INCLUDE_ASM("ai/aistate", func_00113CC0);
+
+INCLUDE_ASM("ai/aistate", func_00113CE0__Fv);
+#ifdef SKIP_ASM
+void func_00113CE0() {}
+#endif
+
+INCLUDE_ASM("ai/aistate", func_00113CE8);
+
+INCLUDE_ASM("ai/aistate", func_00113CF0);
+
+INCLUDE_ASM("ai/aistate", func_00113D10__Fv);
+#ifdef SKIP_ASM
+void func_00113D10() {}
+#endif
+
+INCLUDE_ASM("ai/aistate", func_00113D18);
+
+INCLUDE_ASM("ai/aistate", func_00113D28__Fv);
+#ifdef SKIP_ASM
+void func_00113D28() {}
+#endif
+
+INCLUDE_ASM("ai/aistate", func_00113D30__Fv);
+#ifdef SKIP_ASM
+void func_00113D30() {}
+#endif
+
+INCLUDE_ASM("ai/aistate", func_00113D38);
+
+INCLUDE_ASM("ai/aistate", func_00113D48);
+
+INCLUDE_ASM("ai/aistate", func_00113D80);
+
+INCLUDE_ASM("ai/aistate", func_00113D88);
+
+INCLUDE_ASM("ai/aistate", OnUpdate__12cRaceHandlerR3cAI);
+
+INCLUDE_ASM("ai/aistate", func_00113E18);
+
+INCLUDE_ASM("ai/aistate", func_00113E40__Fv);
+#ifdef SKIP_ASM
+void func_00113E40() {}
+#endif
+
+INCLUDE_ASM("ai/aistate", func_00113E48__Fv);
+#ifdef SKIP_ASM
+void func_00113E48() {}
+#endif
+
+INCLUDE_ASM("ai/aistate", OnGainState__16cShutdownHandlerR3cAI);
+

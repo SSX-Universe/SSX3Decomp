@@ -56,3 +56,51 @@ cCameraJitterer::cCameraJitterer()
 }
 #endif
 
+INCLUDE_ASM("camera/cameraalgorithms", updatePositionalJitter__15cCameraJittererf);
+
+INCLUDE_ASM("camera/cameraalgorithms", updateRollJitter__15cCameraJittererf);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160228);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_001603F0);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160438);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160478);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_001604A0);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_001604B0);
+
+INCLUDE_ASM("camera/cameraalgorithms", update__21cManualChaseAlgorithm);
+
+INCLUDE_ASM("camera/cameraalgorithms", snap__21cManualChaseAlgorithmi);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160760);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_001607A0);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_001607C8);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_001607D8);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_001607E0);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160AE8);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160B70);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160BB8);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160BE0);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160BF0);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160BF8);
+
+INCLUDE_ASM("camera/cameraalgorithms", func_00160FD0);
+
+INCLUDE_ASM("camera/cameraalgorithms", __19cSplineCamAlgorithmRC8t4VectorN31ffff);
+
+INCLUDE_ASM("camera/cameraalgorithms", _$_19cSplineCamAlgorithm);
+

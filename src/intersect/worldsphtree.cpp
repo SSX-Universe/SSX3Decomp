@@ -83,3 +83,9 @@ void cWorldSphTree::Transform(const t4Matrix& matrix, float scale)
 }
 #endif
 
+INCLUDE_ASM("intersect/worldsphtree", func_00330778);
+
+INCLUDE_ASM("intersect/worldsphtree", func_00330788);
+
+INCLUDE_ASM("intersect/worldsphtree", Is2SidedTriInt__C13cWorldSphTreeRC8t4VectorN31R8t4VectorT5Rf);
+

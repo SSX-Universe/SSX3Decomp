@@ -2,6 +2,10 @@
 #include "ai/focusbox.h"
 #include "replay/frameptr.h"
 
+INCLUDE_ASM("ai/focusbox", addcell__10FocusQueryPCQ24nash4Cellb);
+
+INCLUDE_ASM("ai/focusbox", update__9cFocusMan);
+
 INCLUDE_ASM("ai/focusbox", addfocusinstance__9cFocusManP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Marks the instance as a focus instance (0x100); 0x200 is cleared on even updates and set otherwise.

@@ -1,1 +1,10 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("object/boostnode", __10cBoostNodei12tObjNodeTypeP15tInstanceRecordP14tMakeBoostData);
+
+INCLUDE_ASM("object/boostnode", func_00341548);
+
+INCLUDE_ASM("object/boostnode", func_003415A8);
+
+INCLUDE_ASM("object/boostnode", update__10cBoostNode);
+

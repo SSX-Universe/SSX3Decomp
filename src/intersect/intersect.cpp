@@ -418,3 +418,5 @@ int cBXNash::staticObjectIntersect(cWorldIntersectType& test, tIntersectInfo* in
 }
 #endif
 
+INCLUDE_ASM("intersect/intersect", staticObjectIntersect__7cBXNashR19cWorldIntersectTypeR14tIntersectInfob);
+

@@ -534,3 +534,5 @@ void SphereTree::purgeCache()
 }
 #endif
 
+INCLUDE_ASM("intersect/tree", AllocBuf__10SphereTreeP12tSphTreeInfo);
+

@@ -47,3 +47,7 @@ INCLUDE_RODATA("visualfx/boardtrailfx", D_00488BB8);
 
 INCLUDE_RODATA("visualfx/boardtrailfx", D_00488C00);
 
+INCLUDE_ASM("visualfx/boardtrailfx", func_002E86F0);
+
+INCLUDE_ASM("visualfx/boardtrailfx", shouldPlow__13cBoardTrailFXP6cRider);
+

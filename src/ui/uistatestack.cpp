@@ -420,3 +420,5 @@ cUIState* cUIStateStack::getCurrentState()
 }
 #endif
 
+INCLUDE_ASM("ui/uistatestack", func_0039FAE8__13cUIStateStack);
+

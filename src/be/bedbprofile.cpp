@@ -332,3 +332,31 @@ tBETrackScore* cBECharProfileDB::getScoreStats(eBELocationID location, eBEGameEv
 }
 #endif
 
+INCLUDE_ASM("be/bedbprofile", func_001523E8__13cBEProfileLib9eBEPeakID);
+#ifdef SKIP_ASM
+#include "be/belibrary.h"
+
+bool cBEProfileLib::func_001523E8(eBEPeakID peak)
+{
+    unsigned int masks[3] = { 0x64923, 0x18924C, 0x21A490 };
+    return (mVisitLocFlags & masks[peak]) != 0;
+}
+#endif
+
+INCLUDE_ASM("be/bedbprofile", setLocationVisited__13cBEProfileLib13eBELocationIDb);
+#ifdef SKIP_ASM
+void cBEProfileLib::setLocationVisited(eBELocationID location, bool visited)
+{
+    unsigned int bit = 1 << location;
+    if (visited) {
+        mVisitLocFlags |= bit;
+    } else {
+        mVisitLocFlags &= ~bit;
+    }
+}
+#endif
+
+INCLUDE_ASM("be/bedbprofile", func_00152460);
+
+INCLUDE_ASM("be/bedbprofile", func_00152528__16cBECharProfileDB13eBELocationID12eBEGameEventi);
+

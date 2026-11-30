@@ -6,6 +6,10 @@
 #include "bx/memman.h"
 #include "animation/animmodel.h"
 
+INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136980);
+
+INCLUDE_ASM("ai/motion/wipeoutmotion", _$_14cWipeoutMotion);
+
 INCLUDE_ASM("ai/motion/wipeoutmotion", gainFocus__14cWipeoutMotion12eMotionState);
 #ifdef SKIP_ASM
 // Starts a wipeout: on the ground the speed into the ground is removed, otherwise the rider is launched into the air.

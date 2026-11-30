@@ -6,6 +6,10 @@
 #include "realmem.h"
 #include <string.h>
 
+INCLUDE_ASM("animation/animmodel", __10cAnimModel);
+
+INCLUDE_ASM("animation/animmodel", _$_10cAnimModel);
+
 INCLUDE_ASM("animation/animmodel", init__10cAnimModelii);
 #ifdef SKIP_ASM
 void cAnimModel::init(int maxModelParts, int maxModelVariants)

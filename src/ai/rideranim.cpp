@@ -644,3 +644,9 @@ void cRiderAnim::linkToRider(cRider* rider)
 }
 #endif
 
+INCLUDE_ASM("ai/rideranim", linkToFERider__10cRiderAnimP8cFERider);
+
+INCLUDE_ASM("ai/rideranim", writeToReplayFrame__10cRiderAnimP15cReplayFramePtr);
+
+INCLUDE_ASM("ai/rideranim", readFromReplayFrame__10cRiderAnimP15cReplayFramePtr);
+

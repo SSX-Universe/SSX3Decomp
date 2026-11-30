@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "main/crowdman2d.h"
 #include "bx/memman.h"
 #include "bx/bxutil.h"
@@ -225,6 +226,32 @@ INCLUDE_ASM("main/crowdman2d", func_00229B90__11cCrowdMan2di);
 void cCrowdMan2d::func_00229B90(int slot)
 {
     mSlots[slot] = tUnknownCrowd2DSlot();
+}
+#endif
+
+INCLUDE_ASM("main/crowdman2d", func_00229BA8);
+
+INCLUDE_ASM("main/crowdman2d", func_00229E20__11cCrowdMan2dP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cCrowdMan2d::func_00229E20(cReplayFramePtr* data)
+{
+    data->write(reinterpret_cast<const char*>(mSlots), sizeof(mSlots));
+}
+#endif
+
+INCLUDE_ASM("main/crowdman2d", func_00229E58__11cCrowdMan2dP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cCrowdMan2d::func_00229E58(cReplayFramePtr* data)
+{
+    func_00229398();
+    func_002292E0();
+    tUnknownCrowd2DSlot slots[128];
+    data->read(reinterpret_cast<char*>(slots), sizeof(slots));
+    for (int i = 0; i < 128; i++) {
+        if (slots[i].Id.m_ID != 0xFFFFFFFF) {
+            func_00229910(i, slots[i].Id);
+        }
+    }
 }
 #endif
 

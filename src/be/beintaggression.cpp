@@ -120,3 +120,5 @@ void cBEAggressionInterface::applyAggression(int attacker, int victim, eBEAggBeh
 }
 #endif
 
+INCLUDE_ASM("be/beintaggression", regressAggression__22cBEAggressionInterface);
+

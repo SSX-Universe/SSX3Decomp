@@ -292,3 +292,5 @@ INCLUDE_RODATA("render/irradiance", D_00492E80);
 
 INCLUDE_RODATA("render/irradiance", D_00492E90);
 
+INCLUDE_ASM("render/irradiance", Purge__19cIrradianceDataBase);
+

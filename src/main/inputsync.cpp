@@ -5,6 +5,8 @@
 #include "bx/memman.h"
 #include "realmem.h"
 
+INCLUDE_ASM("main/inputsync", __10cInputSyncii);
+
 INCLUDE_ASM("main/inputsync", _$_10cInputSync);
 #ifdef SKIP_ASM
 cInputSync::~cInputSync()
@@ -44,4 +46,21 @@ INCLUDE_RODATA("main/inputsync", D_0047C078);
 INCLUDE_RODATA("main/inputsync", D_0047C088);
 
 INCLUDE_RODATA("main/inputsync", D_0047C098);
+
+INCLUDE_ASM("main/inputsync", preupdate__10cInputSync);
+
+INCLUDE_ASM("main/inputsync", postupdate__10cInputSync);
+#ifdef SKIP_ASM
+void cInputSync::postupdate() {}
+#endif
+
+INCLUDE_ASM("main/inputsync", aiinputready__C10cInputSync);
+
+INCLUDE_ASM("main/inputsync", aiupdate__10cInputSync);
+
+INCLUDE_ASM("main/inputsync", func_00237A98);
+
+INCLUDE_ASM("main/inputsync", func_00237B28);
+
+INCLUDE_ASM("main/inputsync", func_00237BE8);
 

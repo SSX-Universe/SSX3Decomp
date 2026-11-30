@@ -31,3 +31,11 @@ void cScriptObjRider::OnEndObjectUse(int playerId)
 }
 #endif
 
+INCLUDE_ASM("scripter/scriptobjrider", IsMatchingEntity__15cScriptObjRiderP19cScriptPlayerEntityi);
+
+INCLUDE_ASM("scripter/scriptobjrider", ScriptAnimIDToGameAnimInfo__15cScriptObjRideriRiT2);
+
+INCLUDE_ASM("scripter/scriptobjrider", func_00280548);
+
+INCLUDE_ASM("scripter/scriptobjrider", IsSuitableRole__15cScriptObjRiderP6cRideriP17cScriptPlayerMain);
+

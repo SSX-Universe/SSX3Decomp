@@ -16,3 +16,11 @@ cDEFAULT_3ChaseAlgorithm::~cDEFAULT_3ChaseAlgorithm()
 }
 #endif
 
+INCLUDE_ASM("camera/race/fromfrontchasealgo", getRestDrop__24cDEFAULT_3ChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", getRaceCamFinalPhaseData__24cDEFAULT_3ChaseAlgorithmP22cRaceCamFinalPhaseData);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", update__24cDEFAULT_3ChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", snap__24cDEFAULT_3ChaseAlgorithmi);
+

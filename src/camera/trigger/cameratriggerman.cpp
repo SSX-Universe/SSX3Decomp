@@ -344,3 +344,11 @@ cCameraTriggerStack::cCameraTriggerStack()
 }
 #endif
 
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016D238);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016D260);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", checkCollisions__17cCameraTriggerManR6cRider);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", doTriggerAction__17cCameraTriggerManP8cCTActionR6cRider);
+

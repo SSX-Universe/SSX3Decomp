@@ -487,3 +487,22 @@ tUnknownBoltRecord0C* cUnknownBoltDB::func_0014DC10(int charID)
 }
 #endif
 
+INCLUDE_ASM("be/bedbbolt", func_0014DC40__14cUnknownBoltDBi);
+#ifdef SKIP_ASM
+int cUnknownBoltDB::func_0014DC40(int charID)
+{
+    return Unknown3EC[charID];
+}
+#endif
+
+INCLUDE_ASM("be/bedbbolt", func_0014DC50__14cUnknownBoltDBi);
+#ifdef SKIP_ASM
+tUnknownBoltRecord0C* cUnknownBoltDB::func_0014DC50(int charID)
+{
+    if (Unknown3EC[charID] > 0) {
+        return &Unknown010[Unknown464[charID]];
+    }
+    return 0;
+}
+#endif
+

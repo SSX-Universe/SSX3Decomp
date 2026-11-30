@@ -200,3 +200,9 @@ INCLUDE_ASM("fe/ovstatehud", func_0021E7E0);
 
 INCLUDE_ASM("fe/ovstatehud", func_0021EA00);
 
+INCLUDE_ASM("fe/ovstatehud", func_0021ED48);
+
+INCLUDE_ASM("fe/ovstatehud", func_0021F338);
+
+INCLUDE_ASM("fe/ovstatehud", renderFinishMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoib);
+

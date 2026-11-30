@@ -1929,3 +1929,7 @@ void tMissionMenuQueue::addEntry(unsigned int missionId, int cmd, int being)
 }
 #endif
 
+INCLUDE_ASM("wscript/wscriptman", func_0030C820__17tMissionMenuQueue);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030C870__17tMissionMenuQueue);
+

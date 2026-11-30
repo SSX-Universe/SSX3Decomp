@@ -131,3 +131,9 @@ INCLUDE_RODATA("object/flexbridgenode", D_0048E7A8);
 
 INCLUDE_RODATA("object/flexbridgenode", D_0048E7B8);
 
+INCLUDE_ASM("object/flexbridgenode", func_00347268);
+
+INCLUDE_ASM("object/flexbridgenode", func_003475A8);
+
+INCLUDE_ASM("object/flexbridgenode", updateGrid__15cFlexBridgeNode);
+

@@ -2,6 +2,8 @@
 #include "bx/cubicspline.h"
 #include "bx/memman.h"
 
+INCLUDE_ASM("bx/cubicspline", evaluate__15cCSICubicSplinef);
+
 INCLUDE_ASM("bx/cubicspline", __23cCubicSplineInterpolant);
 
 INCLUDE_ASM("bx/cubicspline", _$_23cCubicSplineInterpolant);

@@ -699,3 +699,17 @@ void cBENewPlayerInterface::resetFromMissionMan(int rider)
 }
 #endif
 
+INCLUDE_ASM("be/beintplayer", func_00147908);
+
+INCLUDE_ASM("be/beintplayer", func_00147980);
+
+INCLUDE_ASM("be/beintplayer", func_00147A30);
+
+INCLUDE_ASM("be/beintplayer", func_00147B20);
+
+INCLUDE_ASM("be/beintplayer", func_00147BB0);
+
+INCLUDE_ASM("be/beintplayer", func_00147C40);
+
+INCLUDE_ASM("be/beintplayer", getDifficultyLevel__C21cBENewPlayerInterfaceb);
+

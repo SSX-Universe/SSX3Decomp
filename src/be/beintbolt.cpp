@@ -1,6 +1,57 @@
 #include "common.h"
+#include "be/belibrary.h"
 #include "be/beintbolt.h"
 #include "fe/festatecharequip.h"
+
+INCLUDE_ASM("be/beintbolt", func_0014AC30__20tUnknownBEInterface9i);
+#ifdef SKIP_ASM
+int tUnknownBEInterface9::func_0014AC30(int rider)
+{
+    return cBELibrary::getCharacterID(rider);
+}
+#endif
+
+INCLUDE_ASM("be/beintbolt", func_0014AC50__20tUnknownBEInterface9i);
+#ifdef SKIP_ASM
+int tUnknownBEInterface9::func_0014AC50(int rider)
+{
+    return cBELibrary::getProfileIndex(rider);
+}
+#endif
+
+INCLUDE_ASM("be/beintbolt", func_0014AC70);
+
+INCLUDE_ASM("be/beintbolt", func_0014ACB0);
+
+INCLUDE_ASM("be/beintbolt", func_0014ACF8);
+
+INCLUDE_ASM("be/beintbolt", func_0014AD28__20tUnknownBEInterface9ii);
+
+INCLUDE_ASM("be/beintbolt", func_0014AD50);
+
+INCLUDE_ASM("be/beintbolt", func_0014ADA8);
+
+INCLUDE_ASM("be/beintbolt", func_0014ADD8);
+
+INCLUDE_ASM("be/beintbolt", func_0014AE28);
+
+INCLUDE_ASM("be/beintbolt", func_0014AE60);
+
+INCLUDE_ASM("be/beintbolt", func_0014AEA8__20tUnknownBEInterface9ii);
+
+INCLUDE_ASM("be/beintbolt", func_0014AF10);
+
+INCLUDE_ASM("be/beintbolt", func_0014AFB0__20tUnknownBEInterface9iiii);
+
+INCLUDE_ASM("be/beintbolt", func_0014B0F0);
+
+INCLUDE_ASM("be/beintbolt", func_0014B170);
+
+INCLUDE_ASM("be/beintbolt", func_0014B1B0);
+
+INCLUDE_ASM("be/beintbolt", func_0014B218);
+
+INCLUDE_ASM("be/beintbolt", func_0014B290);
 
 INCLUDE_ASM("be/beintbolt", func_0014B2F8__16cBEBoltInterfacei);
 #ifdef SKIP_ASM
