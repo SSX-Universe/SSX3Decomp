@@ -126,9 +126,9 @@ void cCommSystem::update()
 }
 #endif
 
-INCLUDE_ASM("network/commsystem", openDSockChannel__11cCommSystemPCcUsbi);
+INCLUDE_ASM("network/commsystem", openDSockChannel__11cCommSystemPCcUsb);
 #ifdef SKIP_ASM
-int cCommSystem::openDSockChannel(const char* host, unsigned short port, bool isClient, int unused)
+int cCommSystem::openDSockChannel(const char* host, unsigned short port, bool isClient)
 {
     for (int i = 0; i < 1; i++) {
         if (mChannels[i] == 0) {
