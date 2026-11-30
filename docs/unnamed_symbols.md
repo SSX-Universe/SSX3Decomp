@@ -437,3 +437,14 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cSSXAudio::func_00289DC0()` returns the speaker list entry of the current mode (cFEStateOptionsSound::updateWidget).
 - `cSSXAudio::func_0029ED90(int)` is called with 1 after the game options screen changes the language.
 - `D_00440FB8`, `D_00440FC8`, `D_00440FD8`, `D_00440FE8`, `D_00440FF8`: the string tables of the game options rows (label, label string, list and help widget names).
+
+## worldpainter/quadtree (2026-11-30)
+
+No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP has only the readers).
+
+- `tQuadTreeNode::func_002C16A8(key, data)` makes a node a leaf; `func_002C16B8(c0..c3)` makes it a branch;
+  `func_002C1718()` clears the leaf.
+- `cQuadTree::func_002C18E8(n0..n3)` frees four nodes; `func_002C1950(x, y, size, key, data)` sets the leaf of
+  a square; `func_002C1A00` is its recursive part (splits and merges leaves).
+- The `__9cQuadTreeUiPvfff` constructor builds a one-leaf tree; the argument order of the floats and of the leaf
+  values is not confirmed.
