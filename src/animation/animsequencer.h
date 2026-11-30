@@ -97,6 +97,7 @@ public:
     void addTrigger(float time, int trigger);
     void addEndTrigger(int trigger);
     void removeEndTrigger(int trigger);
+    void removeTrigger(float time, int trigger);
     bool updateWeight(float timeStep);
     bool updateSubAnim(int index, float timeStep);
     // True when the sequence has finished and should expire.
@@ -112,6 +113,8 @@ public:
     void setSubAnimWeight(int index, float weight);
     void setSubAnimTime(int index, float time);
     void setSubAnimType(int index, eSequenceType type);
+    void setSubAnimTimeScale(int index, float scale);
+    void resetSubAnim(int index);
     bool isEndEventSet() { return EndEvent; }
     void setTimeScale(float scale) { TimeScale = scale; }
     float getTime(int index) { return SubAnims[index].Time; }
@@ -158,6 +161,9 @@ public:
     void expireAll();
     cAnimSequence* newSequence(int sequenceID);
     void appendSequence(cAnimSequence* sequence);
+    void removeSequence(cAnimSequence* sequence);
+    bool isPlaying(int sequenceID);
+    int getPosition(int sequenceID);
     cAnimSequence* getSequence(int index);
     void fadeOutAndExpireAll(float time);
     void removeAllEndTriggers(int trigger);

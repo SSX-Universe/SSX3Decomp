@@ -224,7 +224,21 @@ void cAnimSequence::addEndTrigger(int trigger)
 }
 #endif
 
-INCLUDE_ASM("animation/animsequencer", func_00313B38);
+INCLUDE_ASM("animation/animsequencer", removeTrigger__13cAnimSequencefi);
+#ifdef SKIP_ASM
+// Removes the first ordinary trigger with this ID and time.
+void cAnimSequence::removeTrigger(float time, int trigger)
+{
+    for (tTrigger** link = &Triggers; *link != 0; link = &(*link)->Next) {
+        tTrigger* t = *link;
+        if (t->ID == trigger && t->TriggerTime == time && !t->IsEndTrigger) {
+            *link = t->Next;
+            delete t;
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", removeEndTrigger__13cAnimSequencei);
 #ifdef SKIP_ASM
@@ -283,7 +297,13 @@ void cAnimSequence::setSubAnimTime(int index, float time)
 }
 #endif
 
-INCLUDE_ASM("animation/animsequencer", func_00313D10);
+INCLUDE_ASM("animation/animsequencer", setSubAnimTimeScale__13cAnimSequenceif);
+#ifdef SKIP_ASM
+void cAnimSequence::setSubAnimTimeScale(int index, float scale)
+{
+    SubAnims[index].TimeScale = scale;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", setSubAnimWeight__13cAnimSequenceif);
 #ifdef SKIP_ASM
@@ -301,7 +321,13 @@ void cAnimSequence::setSubAnimType(int index, eSequenceType type)
 }
 #endif
 
-INCLUDE_ASM("animation/animsequencer", func_00313D58);
+INCLUDE_ASM("animation/animsequencer", resetSubAnim__13cAnimSequencei);
+#ifdef SKIP_ASM
+void cAnimSequence::resetSubAnim(int index)
+{
+    SubAnims[index].IsActive = false;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", getNetWeight__13cAnimSequencei);
 #ifdef SKIP_ASM
@@ -430,7 +456,24 @@ void cAnimSequencer::appendSequence(cAnimSequence* sequence)
 }
 #endif
 
-INCLUDE_ASM("animation/animsequencer", func_003143C8);
+INCLUDE_ASM("animation/animsequencer", removeSequence__14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+// Takes a sequence off the play list without deleting it.
+void cAnimSequencer::removeSequence(cAnimSequence* sequence)
+{
+    if (PlayList == sequence) {
+        PlayList = sequence->Next;
+    } else {
+        cAnimSequence* previous = PlayList;
+        while (previous && previous->Next != sequence) {
+            previous = previous->Next;
+        }
+        previous->Next = sequence->Next;
+    }
+    sequence->Next = 0;
+    NumPlaying--;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", getAnimBlendFrames__14cAnimSequencerP15tAnimBlendFramei);
 #ifdef SKIP_ASM
@@ -547,9 +590,34 @@ cAnimSequence* cAnimSequencer::getSequence(int index)
 }
 #endif
 
-INCLUDE_ASM("animation/animsequencer", func_00314788);
+INCLUDE_ASM("animation/animsequencer", isPlaying__14cAnimSequenceri);
+#ifdef SKIP_ASM
+bool cAnimSequencer::isPlaying(int sequenceID)
+{
+    for (cAnimSequence* sequence = PlayList; sequence; sequence = sequence->Next) {
+        if (sequence->SequenceID == sequenceID) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("animation/animsequencer", func_003147B8);
+INCLUDE_ASM("animation/animsequencer", getPosition__14cAnimSequenceri);
+#ifdef SKIP_ASM
+// The sequence's place on the play list, or -1 if it isn't playing.
+int cAnimSequencer::getPosition(int sequenceID)
+{
+    int position = 0;
+    for (cAnimSequence* sequence = PlayList; sequence; sequence = sequence->Next) {
+        if (sequence->SequenceID == sequenceID) {
+            return position;
+        }
+        position++;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", writeToReplayFrame__14cAnimSequencerP14cBxReplayFrame);
 #ifdef SKIP_ASM
