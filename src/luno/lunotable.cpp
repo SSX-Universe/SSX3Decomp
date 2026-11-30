@@ -47,7 +47,17 @@ luno::cLunoTable::cLunoTable(int size)
 }
 #endif
 
-INCLUDE_ASM("luno/lunotable", func_00224DD0);
+INCLUDE_ASM("luno/lunotable", func_00224DD0__Q24luno10cLunoTableRCQ24luno10cLunoTable);
+#ifdef SKIP_ASM
+// This is the copy constructor (tables share their data). It is written as a method that returns this
+// because declaring the constructor changes the stack layout of cLunoVar::readFromReplayFrame.
+luno::cLunoTable* luno::cLunoTable::func_00224DD0(const luno::cLunoTable& other)
+{
+    Data = other.Data;
+    Data->RefCount++;
+    return this;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", _$_Q24luno10cLunoTable);
 #ifdef SKIP_ASM
@@ -82,6 +92,13 @@ void luno::cLunoTable::destroyTable()
 #endif
 
 INCLUDE_ASM("luno/lunotable", emptyTable__Q24luno10cLunoTable);
+#ifdef SKIP_ASM
+void luno::cLunoTable::emptyTable()
+{
+    delete[] Data->Entries;
+    Data->Entries = new ("TableData", 0xA0000000, 0) cLunoTableEntry[Data->Modulus + 1];
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", __as__Q24luno10cLunoTableRCQ24luno10cLunoTable);
 #ifdef SKIP_ASM
@@ -99,7 +116,23 @@ luno::cLunoTable& luno::cLunoTable::operator=(const luno::cLunoTable& other)
 }
 #endif
 
-INCLUDE_ASM("luno/lunotable", func_002250E0);
+INCLUDE_ASM("luno/lunotable", func_002250E0__CQ24luno10cLunoTableUi);
+#ifdef SKIP_ASM
+// get for an index key: each entry is compared with a temporary index value.
+const luno::cLunoVar& luno::cLunoTable::func_002250E0(unsigned int index) const
+{
+    const cLunoTableEntry* entry = &Data->Entries[index % Data->Modulus];
+    if (entry->Value.Type != kLunoVarNil) {
+        do {
+            if (entry->Index == cLunoVar(index)) {
+                return entry->Value;
+            }
+            entry = entry->Next;
+        } while (entry);
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", get__CQ24luno10cLunoTableRCQ24luno8cLunoVar);
 #ifdef SKIP_ASM
@@ -253,8 +286,20 @@ void luno::cLunoFunc::init(const char* chunk, int funcNum)
 #endif
 
 INCLUDE_ASM("luno/lunotable", castInt__CQ24luno8cLunoVar);
+#ifdef SKIP_ASM
+int* luno::cLunoVar::castInt() const
+{
+    return reinterpret_cast<int*>(const_cast<luno::cLunoVar*>(this));
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", castFloat__CQ24luno8cLunoVar);
+#ifdef SKIP_ASM
+float* luno::cLunoVar::castFloat() const
+{
+    return reinterpret_cast<float*>(const_cast<luno::cLunoVar*>(this));
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", castIndex__CQ24luno8cLunoVar);
 #ifdef SKIP_ASM
@@ -264,7 +309,27 @@ unsigned int* luno::cLunoVar::castIndex() const
 }
 #endif
 
-INCLUDE_ASM("luno/lunotable", func_00226628);
+INCLUDE_ASM("luno/lunotable", __pl__CQ24luno8cLunoVarRCQ24luno8cLunoVar);
+#ifdef SKIP_ASM
+// Adds two numeric values; the sum takes the left value's type. Other types give nil.
+luno::cLunoVar luno::cLunoVar::operator+(const luno::cLunoVar& other) const
+{
+    if (other.Type == Type) {
+        if (Type == kLunoVarFloat) {
+            return cLunoVar(Float + other.Float);
+        } else if (Type == kLunoVarInt) {
+            return cLunoVar(Int + other.Int);
+        } else if (Type == kLunoVarIndex) {
+            return cLunoVar(static_cast<unsigned int>(Int + other.Int));
+        }
+    } else if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
+        return cLunoVar(Float + static_cast<float>(other.Int));
+    } else if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
+        return cLunoVar(Int + static_cast<int>(other.Float));
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", _$_Q24luno15cLunoTableEntry);
 #ifdef SKIP_ASM

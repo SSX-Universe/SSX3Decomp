@@ -33,6 +33,7 @@ public:
 class cLunoTable {
 public:
     cLunoTable(int size);
+    cLunoTable* func_00224DD0(const cLunoTable& other);
     ~cLunoTable();
     cLunoTable& operator=(const cLunoTable& other);
     void constructTable(int size);
@@ -42,6 +43,7 @@ public:
     void readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase);
     const cLunoVar& get(const cLunoVar& index) const;
     void set(const cLunoVar& index, const cLunoVar& value);
+    const cLunoVar& func_002250E0(unsigned int index) const;
 
     /* 0x0 */ cLunoTableData* Data;
 };
@@ -79,6 +81,7 @@ public:
         *castIndex() = index;
     }
     ~cLunoVar();
+    cLunoVar operator+(const cLunoVar& other) const;
     // The value's address in each type; they return this.
     int* castInt() const;
     float* castFloat() const;
