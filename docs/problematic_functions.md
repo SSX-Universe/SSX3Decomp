@@ -130,6 +130,10 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   both in hand-written library asm), but our assembler moves the block's last sqc2 into a following jal/jr slot
   (cRider::putAtDropOffBC). The other helpers that end in sqc2 likely need the same.
 - eamath.h: `cSinCosTable::sincos` (PSP name; out of line in the PSP build) is plain C++ over the D_00504FB8 table.
+- vector.h: `t4Matrix::operator*(const t4Matrix&)` now lists its asm inputs as (result, other, this), same
+  instruction text: retail's reloads load `other` before `this` (intersect::instanceIntersect, whose root-matrix
+  branch only matched with this order). The unary `operator-(const t4Vector&)` (PSP t4vect::operator-) is the VU0
+  scale by -1 that retail inlines, added with t4Matrix::transposeInverse for the same function.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
 
@@ -824,3 +828,17 @@ One register: retail loads `SSXApp` into v1 for the second front-end rider, ours
 
 `cFEStateOptionsController::vibratePad` matches with the g++ `>?` (max) operator.
 
+
+## intersect::staticSplineSegmentIntersect (intersect/intersect, 0x00335128) - 84.85%
+
+`staticSplineSegmentIntersect__9intersectP20tSplineSegmentRecordRC9tBoundBoxRC8t4VectorRbRfP14tIntersectInfo`.
+Same behaviour (statement order from the PSP build and DevvyDont; the float constants match). Differs in
+scheduling and registers only:
+- **Differs:** (1) each vector assignment (lastp, nextp, chord) stores the shared temp at 0x30(sp) before the
+  variable in retail, after it in ours; (2) the bracket() clamp is a branch-likely `min.s` with the result preset
+  to 0 in retail, an if/else in ours; (3) ours stores splineEval's v.w through a hoisted address register, which
+  costs an extra callee-saved register (s0) and a frame 0x10 bigger.
+- **Tried:** splineEval through a named local (81%), a 4-float constructor (85.2%), z before w (79.8%), and
+  writing v through a float pointer like the PSP's float& accessors t4vect::w()/z()/y()/x() (87.7%: fixes (3),
+  but kept out of the shared helper as unidiomatic). Next: the temp-store order, maybe through a different return
+  form for the vector operators.

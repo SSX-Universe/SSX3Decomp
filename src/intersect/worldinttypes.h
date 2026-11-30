@@ -6,6 +6,8 @@
 struct tIntHint;
 struct tAIFwdDiff;
 struct tPatchRecord;
+struct tPolyModelMesh;
+class bxSphereTree;
 
 struct t4Matrix;
 
@@ -54,11 +56,22 @@ public:
     virtual void UnTransform();
     // The hit parameter this test prefers when several hits are found.
     virtual float GetIdealParam();
-    virtual void unknownSlot4();
-    virtual void unknownSlot5();
-    virtual void unknownSlot6();
-    // Intersects the box with corners min and max, filling in info; returns the number of hits.
-    virtual int unknownSlot7(const t3Vector& min, const t3Vector& max, tIntersectInfo* info, int mesh);
+    // Slots 4-9 (PSP names and signatures, in the order of cWorldLine's retail vtable).
+    virtual bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
+                          t4Vector& point, t4Vector& hitNormal, float& t) const;
+    virtual bool Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
+                                t4Vector& point, t4Vector& hitNormal, float& t) const;
+    // Intersects a sphere tree, filling in up to max hits; returns the number of hits.
+    virtual int IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* info, int max) const;
+    // Intersects the box with corners min and max, filling in up to max hits; returns the number of hits.
+    virtual int IsBoxInt(const t3Vector& min, const t3Vector& max, tIntersectInfo* info, int max) const;
+    virtual void IntersectSubPatch(const tPatchRecord* patch, float& u, float& v, t4Vector& point, t4Vector& normal,
+                                   float& t) const;
+    virtual bool IsInBoxTransformed(const t3Vector& min, const t3Vector& max) const;
+
+    // Intersects a polygon collision mesh, filling in up to max hits; returns the number of hits (PSP name and
+    // signature).
+    int IsMeshInt(tPolyModelMesh* mesh, bool flag, tIntersectInfo* info, int max);
 
     /* 0x00 */ tIntPrecision mPrecision;
     /* 0x04 */ bool isTransformed;

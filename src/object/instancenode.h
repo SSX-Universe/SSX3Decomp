@@ -43,9 +43,14 @@ struct tCollideModelRecord {
     };
 };
 
-// An instance's collision record (PSP layout). Size 0x10.
+struct tMeshCollideRecord;
+
+// An instance's collision record (PSP layout). Size 0x10, followed by one tMeshCollideRecord per mesh.
 struct tCollideRecord {
     tCollideRecord() { InstanceScriptId.m_ID = 0xFFFFFFFF; }
+
+    // The settings of mesh number mesh (PSP name). Defined in world/chunkresolve.h.
+    inline const tMeshCollideRecord& meshCollide(int mesh) const;
 
     /* 0x0 */ int Method;
     /* 0x4 */ int InitFlags;

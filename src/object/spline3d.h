@@ -38,7 +38,24 @@ struct tSplineRecord {
     /* 0x1C */ int m_iFlags; // bit 0: a rail you can handplant on (cHandplantControl::init); PSP name
     /* 0x20 */ int mNumSegments;
     /* 0x24 */ cSplineSegment* mpStartSegment;
-    /* 0x28 */ char Unknown28[0x8]; // size 0x30; the segments follow
+    /* 0x28 */ int m_eSurfaceType; // PSP name
+    /* 0x2C */ char Unknown2C[0x4]; // size 0x30; the segments follow
+};
+
+// A spline segment's world-data record (PSP names and layout). Size 0x90. In the PSP build cSplineSegment derives
+// from it; here cSplineSegment still declares the same members under its own names.
+struct tSplineSegmentRecord {
+    /* 0x00 */ int m_iIntersect[3];
+    /* 0x0C */ float m_fLength;
+    /* 0x10 */ t4Matrix m_fmBasisMat; // the cubic's coefficient rows
+    /* 0x50 */ t4Vector m_fvInv;
+    /* 0x60 */ tSplineSegmentRecord* m_PrevSeg;
+    /* 0x64 */ tSplineSegmentRecord* m_NextSeg;
+    /* 0x68 */ tSplineRecord* m_Parent;
+    /* 0x6C */ t3Vector m_fvMin;
+    /* 0x78 */ t3Vector m_fvMax;
+    /* 0x84 */ float m_fDistance;
+    /* 0x88 */ char m_PadBytes[0x8];
 };
 
 inline cSplineSegment* cSplineSegment::getStartSegment() const { return mpSpline->mpStartSegment; }

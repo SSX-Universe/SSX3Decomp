@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,902 | 45.69% |
-| Partial | 132 | 0.87% |
-| Not started | 8,073 | 53.44% |
+| Matching | 6,905 | 45.71% |
+| Partial | 133 | 0.88% |
+| Not started | 8,069 | 53.41% |
 | **Total** | **15,107** | |
 
-Code matched: 877,488 of 3,330,556 bytes (26.35%).
+Code matched: 879,744 of 3,330,556 bytes (26.41%).
 
 ## Per-file summary
 
@@ -118,6 +118,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
 | `movie/ps2/ps2videodriver` | 18 | 0 | 7 | 25 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
+| `world/world` | 18 | 0 | 1 | 19 |
 | `be/beintscore` | 17 | 0 | 6 | 23 |
 | `luno/lunotable` | 17 | 0 | 10 | 27 |
 | `render/font` | 16 | 1 | 4 | 21 |
@@ -131,7 +132,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
-| `world/world` | 16 | 0 | 3 | 19 |
 | `camera/camera` | 15 | 0 | 8 | 23 |
 | `camera/trigger/cameratriggerlist` | 15 | 0 | 2 | 17 |
 | `object/effectmodifier` | 15 | 0 | 9 | 24 |
@@ -161,6 +161,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderhandler` | 11 | 0 | 7 | 18 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
+| `intersect/intersect` | 10 | 1 | 0 | 11 |
 | `main/ssxapp` | 11 | 0 | 6 | 17 |
 | `object/animnode` | 10 | 1 | 3 | 14 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
@@ -179,7 +180,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterman` | 10 | 0 | 8 | 18 |
 | `be/bedbreward` | 9 | 0 | 4 | 13 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
-| `intersect/intersect` | 9 | 0 | 2 | 11 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
@@ -27606,7 +27606,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/intersect`
 
-9 matching, 0 partial, 2 not started (11 total)
+10 matching, 1 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27616,9 +27616,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `StaticObjectCallback::intersectinstance(tInstanceRecord *) const` | Matching | 100.00% | 496 |
 | `cBXNash::terrainIntersect(cWorldIntersectType &, tIntersectInfo *, int, tIntHint *)` | Matching | 99.86% | 2776 |
 | `cBXNash::staticObjectIntersect(cWorldIntersectType &, tIntersectInfo *, int, bool)` | Matching | 99.84% | 2448 |
+| `intersect::instanceIntersect(cWorldIntersectType &, tInstanceRecord *, tIntersectInfo *, int, int)` | Matching | 99.82% | 2208 |
 | `cBXNash::getGroundHeight(t4Vector const &, t4Vector &, t4Vector &)` | Matching | 99.54% | 872 |
 | `cBXNash::initTheAIFwdDiffCache` | Matching | 99.50% | 80 |
 | `TerrainCallback::intersectpatch(tPatchRecord *) const` | Matching | 99.29% | 560 |
+| `intersect::staticSplineSegmentIntersect(tSplineSegmentRecord *, tBoundBox const &, t4Vector const &, bool &, float &, tIntersectInfo *)` | Partial | 84.85% | 2104 |
 
 ### `intersect/nash`
 
@@ -31975,14 +31977,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/world`
 
-16 matching, 0 partial, 3 not started (19 total)
+18 matching, 0 partial, 1 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorld::resetMap` | Matching | 100.00% | 296 |
 | `cWorld::getWScriptHeaderId(tInstanceRecord const *, int) const` | Matching | 100.00% | 48 |
-| `cWorld::getSphereTreeInfo(tInstanceRecord const *)` | Matching | 100.00% | 16 |
 | `cWorld::getPolyModelInfo(tInstanceRecord const *)` | Matching | 100.00% | 16 |
+| `cWorld::getSphereTreeInfo(tInstanceRecord const *)` | Matching | 100.00% | 16 |
 | `cWorld::getWScriptScript(tResourceID const &)` | Matching | 100.00% | 56 |
 | `cWorld::cWorld(void)` | Matching | 97.80% | 184 |
 | `cWorld::~cWorld(void)` | Matching | 97.45% | 160 |
@@ -31995,6 +31997,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorld::getMissionScripts(unsigned int) const` | Matching | 91.67% | 48 |
 | `cWorld::init` | Matching | 87.50% | 32 |
 | `cWorld::update` | Matching | 87.50% | 32 |
+| `tSphTreeList::getMeshTree(int)` | Matching | 83.33% | 24 |
+| `tPolyModelList::getMeshPolyModel(int)` | Matching | 83.33% | 24 |
 
 ### `world/worldcache`
 

@@ -132,6 +132,8 @@ struct tPolyModelList {
         MeshPolyModel = 0;
     }
 
+    tPolyModelMesh* getMeshPolyModel(int mesh); // PSP name
+
     /* 0x0 */ tPolyModelMesh** MeshPolyModel;
     /* 0x4 */ int NumMesh;
 };
@@ -143,6 +145,8 @@ struct tSphTreeList {
         NumMesh = 0;
         MeshTree = 0;
     }
+
+    bxSphereTree* getMeshTree(int mesh); // PSP name
 
     /* 0x0 */ bxSphereTree* MeshTree;
     /* 0x4 */ int NumMesh;
@@ -161,7 +165,10 @@ union tMeshContextID {
 
 // A mesh (PSP names). Only the members used by decompiled code are declared.
 struct tMeshRecord {
-    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x00 */ t3Vector m_fvMin;
+    /* 0x0C */ t3Vector m_fvMax;
+    /* 0x18 */ int m_iFlags; // bit 0 is the bool cWorldIntersectType::IsMeshInt takes
+
     /* 0x1C */ int m_iNumContexts;
     // An offset from the start of the model until the chunk is resolved.
     union {
@@ -267,8 +274,13 @@ struct tMeshCollideRecord {
     /* 0x0 */ float Mass;
     /* 0x4 */ float Elasticity;
     /* 0x8 */ short Flags;
-    /* 0xA */ short SurfaceType;
+    /* 0xA */ short SurfaceType; // -1 for none
 };
+
+inline const tMeshCollideRecord& tCollideRecord::meshCollide(int mesh) const
+{
+    return reinterpret_cast<const tMeshCollideRecord*>(this + 1)[mesh];
+}
 
 // A collision record with room for its meshes (PSP layout). Size 0x130.
 struct tInstCollideRecord {

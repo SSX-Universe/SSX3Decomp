@@ -17,8 +17,9 @@ struct tBoundBox;
 namespace intersect {
 // Intersects the test with one instance, writing up to max hits to info; returns the number of hits.
 int instanceIntersect(cWorldIntersectType& test, tInstanceRecord* inst, tIntersectInfo* info, int max, int flags);
-int staticSplineSegmentIntersect(tSplineSegmentRecord* segment, const tBoundBox& box, const t4Vector& pos,
-                                 bool& hit, float& dist, tIntersectInfo* info);
+// Finds the point of the segment nearest pos; if it beats the hit so far, records it in info.
+void staticSplineSegmentIntersect(tSplineSegmentRecord* segment, const tBoundBox& box, const t4Vector& pos,
+                                  bool& hit, float& dist, tIntersectInfo* info);
 } // namespace intersect
 
 // Caches forward-difference data for the AI's terrain tests. Only what decompiled code uses is declared.

@@ -142,23 +142,6 @@ INCLUDE_ASM("object/instancenode", buildMeshMat__13cInstanceNodePC15tInstanceRec
 
 INCLUDE_ASM("object/instancenode", makeAnimMats__13cInstanceNodePC8t4MatrixP8t4Matrix);
 #ifdef SKIP_ASM
-// local * parent (local in parent space), with the translation of local scaled first (a global helper in the PSP build).
-static inline t4Matrix animscalemult(const t4Matrix& parent, const t4Matrix& local, const t4Vector& scale)
-{
-    t4Matrix scaled;
-    *reinterpret_cast<t4Vector*>(scaled.Unknown00[0]) = local.getXAxis();
-    *reinterpret_cast<t4Vector*>(scaled.Unknown00[1]) = local.getYAxis();
-    *reinterpret_cast<t4Vector*>(scaled.Unknown00[2]) = local.getZAxis();
-    t4Vector scaledOffset;
-    t4Vector offset = local.getOffset();
-    scaledOffset.x = offset.x * scale.x;
-    scaledOffset.y = offset.y * scale.y;
-    scaledOffset.z = offset.z * scale.z;
-    scaledOffset.w = offset.w * scale.w;
-    scaled.setOffset(scaledOffset);
-    return scaled * parent;
-}
-
 // Builds every mesh's matrix: its parent mesh's (or root, for the top meshes) times its own, with the
 // translation scaled by the instance's scale. Parents come before their children.
 void cInstanceNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)

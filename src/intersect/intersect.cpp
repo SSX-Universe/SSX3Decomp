@@ -1,10 +1,12 @@
 #include "common.h"
+#include "world/chunkresolve.h"
 #include "bx/memman.h"
 #include "intersect/bxnash.h"
 #include "eamath.h"
 #include "intersect/intersectinfo.h"
 #include "intersect/worldinttypes.h"
 #include "object/instancenode.h"
+#include "object/spline3d.h"
 #include "world/worldcache.h"
 
 // The nash query callback for terrain tests: collects patch and instance hits (PSP names and layout). Size 0x18.
@@ -105,8 +107,206 @@ void cBXNash::purgeTheAIFwdDiffCache()
 #endif
 
 INCLUDE_ASM("intersect/intersect", instanceIntersect__9intersectR19cWorldIntersectTypeP15tInstanceRecordP14tIntersectInfoii);
+#ifdef SKIP_ASM
+// An instance whose node does its own intersection hands the test to the node. Otherwise each mesh is tested in its
+// own space: by its box (method 2), its sphere tree (3) or its polygon mesh (1). flags 2 tests only the meshes with
+// a surface type, 1 only those without one.
+int intersect::instanceIntersect(cWorldIntersectType& test, tInstanceRecord* inst, tIntersectInfo* info, int max,
+                                 int flags)
+{
+    if (inst->m_pActiveNode != 0 && inst->m_pActiveNode->hasIntersect()) {
+        return inst->m_pActiveNode->intersect(test, info, max, flags);
+    }
+    int method = inst->m_pCollideRecord->Method;
+    if (method != 3 && method != 1 && method != 2) {
+        return 0;
+    }
+    cInstanceNode* node = inst->m_pActiveNode;
+    t4Matrix mats[24];
+    const t4Matrix* root = &inst->m_fmTransform;
+    int buildMats = true;
+    const t4Matrix* meshMats = mats;
+    if (node != 0) {
+        if (node->hasAnimMats()) {
+            buildMats = false;
+            meshMats = node->getInstAnimMats(inst);
+        } else {
+            root = node->getRootTransform(inst);
+        }
+    }
+    tModelRecord* model = inst->m_pModel;
+    tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    float s = inst->m_fScale;
+    t4Vector scale;
+    scale.x = s;
+    scale.y = s;
+    scale.z = s;
+    scale.w = 1.0f;
+    int num = 0;
+    const t4Matrix* meshMat = meshMats;
+    int i = 0;
+    int collideMesh = 0;
+    for (; i < model->m_iNumMeshes; i++, mesh++, meshMat++) {
+        if (buildMats) {
+            if (mesh->m_iParentID != -1) {
+                mats[i] = animscalemult(mats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
+            } else {
+                mats[i] = animscalemult(*root, *mesh->m_MeshMatrix.m_pMatrix, scale);
+            }
+        }
+        if (mesh->m_Mesh.m_pMesh == 0) {
+            continue;
+        }
+        if (flags == 2) {
+            if (inst->m_pCollideRecord->meshCollide(i).SurfaceType == -1) {
+                if (method != 2) {
+                    collideMesh++;
+                }
+                continue;
+            }
+        } else if (flags == 1) {
+            if (inst->m_pCollideRecord->meshCollide(i).SurfaceType != -1) {
+                if (method != 2) {
+                    collideMesh++;
+                }
+                continue;
+            }
+        }
+        tIntersectInfo hits[64];
+        t4Matrix inverse = *meshMat;
+        inverse.transposeInverse();
+        int numHits = 0;
+        bxSphereTree* tree = 0;
+        test.Transform(inverse, 1.0f / inst->m_fScale);
+        if (method == 2) {
+            numHits = test.IsBoxInt(mesh->m_Mesh.m_pMesh->m_fvMin, mesh->m_Mesh.m_pMesh->m_fvMax, hits, 64);
+        } else {
+            if (test.IsInBoxTransformed(mesh->m_Mesh.m_pMesh->m_fvMin, mesh->m_Mesh.m_pMesh->m_fvMax)) {
+                if (method == 3) {
+                    tree = cWorld::getTheWorld()->getSphereTreeInfo(inst)->getMeshTree(collideMesh);
+                    numHits = test.IsSphTreeInt(tree, hits, 64);
+                } else {
+                    numHits = test.IsMeshInt(cWorld::getTheWorld()->getPolyModelInfo(inst)->getMeshPolyModel(collideMesh),
+                                             mesh->m_Mesh.m_pMesh->m_iFlags & 1, hits, 64);
+                }
+            }
+            collideMesh++;
+        }
+        test.UnTransform();
+        for (int j = 0; j < numHits; j++) {
+            hits[j].Inorm = *meshMat * hits[j].Inorm;
+            info[num] = hits[j];
+            info[num].Ipos = *meshMat * info[num].Ipos.scale(scale);
+            info[num].HitType = 1;
+            info[num].Inst = inst;
+            info[num].Mesh = i;
+            info[num].Stype = -1;
+            info[num].SphTree = tree;
+            info[num].Ivel = t4Vector::Zero;
+            info[num].Iangvel = t4Vector::Zero;
+            info[num].Patch = 0;
+            if (inst->m_pCollideRecord->meshCollide(i).SurfaceType != -1) {
+                info[num].Stype = inst->m_pCollideRecord->meshCollide(i).SurfaceType;
+            }
+            num++;
+        }
+    }
+    return num;
+}
+#endif
 
 INCLUDE_ASM("intersect/intersect", staticSplineSegmentIntersect__9intersectP20tSplineSegmentRecordRC9tBoundBoxRC8t4VectorRbRfP14tIntersectInfo);
+#ifdef SKIP_ASM
+// Samples the segment at w = 0, 0.25 .. 1 and finds the chord nearest pos, then narrows the parameter range around it
+// with a golden-section search (at most 24 steps).
+void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* segment, const tBoundBox& box, const t4Vector& pos,
+                                             bool& hit, float& dist, tIntersectInfo* info)
+{
+    if (box.MaxPoint.x < segment->m_fvMin.x || box.MinPoint.x > segment->m_fvMax.x ||
+        box.MaxPoint.y < segment->m_fvMin.y || box.MinPoint.y > segment->m_fvMax.y ||
+        box.MaxPoint.z < segment->m_fvMin.z || box.MinPoint.z > segment->m_fvMax.z) {
+        return;
+    }
+    int i;
+    t4Vector lastp;
+    const float kTopSplit = 0.618034f;
+    const float kBottomSplit = 1.0f - kTopSplit;
+    float dist0, dist1, dist2, dist3;
+    float x0 = 0.0f;
+    float x3 = 1.0f;
+    t4Vector nextp;
+    t4Vector chord;
+    lastp = splineEval(segment->m_fmBasisMat, x0);
+    float closestDist = ~(pos - lastp);
+    int closest = 0;
+    for (i = 1; i < 5; i++) {
+        nextp = splineEval(segment->m_fmBasisMat, i * 0.25f);
+        chord = nextp - lastp;
+        float t = ((pos - lastp) * chord) / (chord * chord);
+        t = bracket(0.0f, t, 1.0f);
+        chord = lastp + chord * t;
+        float chordDist = ~(pos - chord);
+        if (chordDist < closestDist) {
+            closest = i;
+            closestDist = chordDist;
+        }
+        lastp = nextp;
+    }
+    const float minx[5] = {0.0f, 0.0f, 0.0f, 0.25f, 0.25f};
+    const float maxx[5] = {0.75f, 0.75f, 1.0f, 1.0f, 1.0f};
+    x0 = minx[closest];
+    x3 = maxx[closest];
+    float x1 = x0 + (x3 - x0) * kBottomSplit;
+    float x2 = x0 + (x3 - x0) * kTopSplit;
+    lastp = splineEval(segment->m_fmBasisMat, x0);
+    dist0 = ~(lastp - pos);
+    lastp = splineEval(segment->m_fmBasisMat, x1);
+    dist1 = ~(lastp - pos);
+    lastp = splineEval(segment->m_fmBasisMat, x2);
+    dist2 = ~(lastp - pos);
+    lastp = splineEval(segment->m_fmBasisMat, x3);
+    dist3 = ~(lastp - pos);
+    float lastd = dist2;
+    float lastt = x2;
+    for (i = 0; i < 24 && !(EA::Math::fAbs(x3 - x0) <= 0.0005f); i++) {
+        if (dist2 < dist1) {
+            x0 = x1;
+            x1 = x2;
+            x2 = x1 * kTopSplit + x3 * kBottomSplit;
+            lastp = splineEval(segment->m_fmBasisMat, x2);
+            dist0 = dist1;
+            dist1 = dist2;
+            dist2 = ~(lastp - pos);
+            lastt = x2;
+            lastd = dist2;
+        } else {
+            x3 = x2;
+            x2 = x1;
+            x1 = x2 * kTopSplit + x0 * kBottomSplit;
+            lastp = splineEval(segment->m_fmBasisMat, x1);
+            dist3 = dist2;
+            dist2 = dist1;
+            dist1 = ~(lastp - pos);
+            lastt = x1;
+            lastd = dist1;
+        }
+    }
+    if (!hit || lastd < dist) {
+        hit = true;
+        dist = lastd;
+        info->Init();
+        info->Ipos = lastp;
+        info->Inorm = !splineSlope(segment->m_fmBasisMat, lastt);
+        info->Stype = segment->m_Parent->m_eSurfaceType;
+        info->Inst = 0;
+        info->Mesh = -1;
+        info->Spline = segment->m_Parent;
+        info->T = lastt;
+        info->Seg = -1;
+        info->Patch = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("intersect/intersect", intersectpatch__C15TerrainCallbackP12tPatchRecord);
 #ifdef SKIP_ASM

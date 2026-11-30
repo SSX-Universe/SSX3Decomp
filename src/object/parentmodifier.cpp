@@ -157,7 +157,7 @@ int cMagnetModifier::intersect(cWorldIntersectType& type, tIntersectInfo* info, 
     if (flags & 1) {
         t3Vector min;
         t3Vector max;
-        count = type.unknownSlot7(min = BoundBox.MinPoint, max = BoundBox.MaxPoint, info, mesh);
+        count = type.IsBoxInt(min = BoundBox.MinPoint, max = BoundBox.MaxPoint, info, mesh);
         for (int i = 0; i < count; i++) {
             info[i].Init();
             info[i].HitType = 1;

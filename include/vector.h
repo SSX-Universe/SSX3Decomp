@@ -135,6 +135,9 @@ struct __attribute__((aligned(16))) t4Vector {
     // PSP t4vect::operator!=
     bool operator!=(const t4Vector& v) const { return x != v.x || y != v.y || z != v.z || w != v.w; }
 
+    // The component-wise product (t4vect::scale(const t4vect&) const in the PSP build).
+    t4Vector scale(const t4Vector& s) const { return t4Vector(x * s.x, y * s.y, z * s.z, w * s.w); }
+
     inline void normalizeInPlace(); // PSP name; defined with the VU0 operators below
 };
 
@@ -288,6 +291,9 @@ inline t4Vector operator*(const t4Vector& a, float scale)
 
 // The same scale with the factor first (operator*(float, const t4vect&) in the PSP build).
 inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
+
+// The negated vector (t4vect::operator-() const in the PSP build): retail scales by -1 on VU0.
+inline t4Vector operator-(const t4Vector& a) { return a * -1.0f; }
 
 inline t4Vector operator/(const t4Vector& a, float divisor)
 {
@@ -576,14 +582,14 @@ struct __attribute__((aligned(16))) t4Matrix {
     t4Matrix operator*(const t4Matrix& other) const
     {
         t4Matrix result;
-        asm volatile("lqc2 $vf4, 0x0(%2)\n"
-                     "lqc2 $vf5, 0x10(%2)\n"
-                     "lqc2 $vf6, 0x20(%2)\n"
-                     "lqc2 $vf7, 0x30(%2)\n"
-                     "lqc2 $vf8, 0x0(%1)\n"
-                     "lqc2 $vf9, 0x10(%1)\n"
-                     "lqc2 $vf10, 0x20(%1)\n"
-                     "lqc2 $vf11, 0x30(%1)\n"
+        asm volatile("lqc2 $vf4, 0x0(%1)\n"
+                     "lqc2 $vf5, 0x10(%1)\n"
+                     "lqc2 $vf6, 0x20(%1)\n"
+                     "lqc2 $vf7, 0x30(%1)\n"
+                     "lqc2 $vf8, 0x0(%2)\n"
+                     "lqc2 $vf9, 0x10(%2)\n"
+                     "lqc2 $vf10, 0x20(%2)\n"
+                     "lqc2 $vf11, 0x30(%2)\n"
                      "vmulax.xyzw ACC, $vf4, $vf8x\n"
                      "vmadday.xyzw ACC, $vf5, $vf8y\n"
                      "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
@@ -605,7 +611,7 @@ struct __attribute__((aligned(16))) t4Matrix {
                      "sqc2 $vf14, 0x20(%0)\n"
                      "sqc2 $vf15, 0x30(%0)"
                      :
-                     : "r"(&result), "r"(this), "r"(&other)
+                     : "r"(&result), "r"(&other), "r"(this)
                      : "memory");
         return result;
     }
@@ -627,6 +633,10 @@ struct __attribute__((aligned(16))) t4Matrix {
 
     // Sets the translation row (t4mat::setOffset in the PSP build).
     void setOffset(const t4Vector& offset) { *reinterpret_cast<t4Vector*>(Unknown00[3]) = offset; }
+
+    // Inverts the matrix in place, assuming its first three rows are a rotation (t4mat::transposeInverse in the
+    // PSP build). Defined after operator*(const t4Matrix&, const t4Vector&).
+    inline void transposeInverse();
 
     // Takes v back through the matrix, assuming its first three rows are a rotation: removes the offset
     // (scaled by v.w) and multiplies by the transposed rotation (t4mat::invMult in the PSP build).
@@ -685,6 +695,43 @@ inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
                  : "r"(&m), "m"(v)
                  : "memory");
     return result;
+}
+
+inline void t4Matrix::transposeInverse()
+{
+    float swap;
+    swap = Unknown00[0][1];
+    Unknown00[0][1] = Unknown00[1][0];
+    Unknown00[1][0] = swap;
+    swap = Unknown00[0][2];
+    Unknown00[0][2] = Unknown00[2][0];
+    Unknown00[2][0] = swap;
+    swap = Unknown00[1][2];
+    Unknown00[1][2] = Unknown00[2][1];
+    Unknown00[2][1] = swap;
+    t4Vector offset = -getOffset();
+    offset.w = 0.0f;
+    offset = *this * offset;
+    offset.w = 1.0f;
+    setOffset(offset);
+}
+
+// local * parent (local in parent space), with the translation of local scaled first (a global helper in the PSP
+// build).
+inline t4Matrix animscalemult(const t4Matrix& parent, const t4Matrix& local, const t4Vector& scale)
+{
+    t4Matrix scaled;
+    *reinterpret_cast<t4Vector*>(scaled.Unknown00[0]) = local.getXAxis();
+    *reinterpret_cast<t4Vector*>(scaled.Unknown00[1]) = local.getYAxis();
+    *reinterpret_cast<t4Vector*>(scaled.Unknown00[2]) = local.getZAxis();
+    t4Vector scaledOffset;
+    t4Vector offset = local.getOffset();
+    scaledOffset.x = offset.x * scale.x;
+    scaledOffset.y = offset.y * scale.y;
+    scaledOffset.z = offset.z * scale.z;
+    scaledOffset.w = offset.w * scale.w;
+    scaled.setOffset(scaledOffset);
+    return scaled * parent;
 }
 
 // A bone's pose: position, then rotation (a quaternion, not declared yet). Size 0x20.
