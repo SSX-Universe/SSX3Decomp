@@ -2,16 +2,31 @@
 #define OBJECT_DEBOUNCENODE_H
 
 #include "common.h"
+#include "wscript/wscriptnulltype.h"
 #include "object/movenode.h"
 
 class cBxReplayFrame;
 
 // What a script asks for to make a debounce node (PSP layout; only the members used so far).
 struct tMakeDebounceData {
-    /* 0x0 */ tResourceID InstId;
-    /* 0x4 */ float Time; // in seconds
-    /* 0x8 */ int Type;
-    /* 0xC */ int Visible;
+    tMakeDebounceData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeDebounceData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Time = 1.0f;
+        Type = 1;
+        Visible = -1;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ float Time;
+    /* 0x08 */ int Type;
+    /* 0x0C */ int Visible;
+    /* 0x10 */ WScriptNullType Null;
 };
 
 // A node that ignores further collisions for a while. Retail vtable D_004906F0. Only the members used by

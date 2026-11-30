@@ -2,6 +2,7 @@
 #define OBJECT_INSTANCENODE_H
 
 #include "common.h"
+#include "wscript/wscriptnulltype.h"
 #include "vector.h"
 #include "wscript/wscriptman.h"
 #include "object/objnode.h"
@@ -206,9 +207,20 @@ public:
 
 // What to do with an instance when it dies (PSP layout). Size 0xC.
 struct tMakeDeadData {
-    /* 0x0 */ tResourceID InstId;
-    /* 0x4 */ int Type;
-    /* 0x8 */ char Unknown8[0x4]; // WScriptNullType
+    tMakeDeadData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeDeadData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ WScriptNullType Null;
 };
 
 // An instance that fades out after dying. Only the members used by decompiled code are declared.

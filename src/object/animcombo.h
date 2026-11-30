@@ -2,6 +2,7 @@
 #define OBJECT_ANIMCOMBO_H
 
 #include "common.h"
+#include "wscript/wscriptnulltype.h"
 #include "object/animobject.h"
 
 // The saved state of a blend of two object animations (PSP layout). Size 0x18.
@@ -20,11 +21,45 @@ public:
 };
 
 // What a script asks for to blend two object animations (PSP layout): the first animation, then the second.
-struct tMakeAnimComboData : public tMakeAnimObjectData {
-    /* 0x28 */ float FromTime2; // negative: ToTime
-    /* 0x2C */ float ToTime2;   // negative: the model's animation length
+struct tMakeAnimComboData {
+    tMakeAnimComboData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeAnimComboData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 1;
+        Dir = 0;
+        FromTime = -1.0f;
+        ToTime = 30.0f;
+        Speed = 30.0f;
+        SpeedRange = 0.0f;
+        StartTime = -1.0f;
+        RandomStart = 0;
+        ForceVisible = 0;
+        FromTime2 = 31.0f;
+        ToTime2 = -1.0f;
+        Speed2 = 30.0f;
+        Stop = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ int Dir;
+    /* 0x0C */ float FromTime;
+    /* 0x10 */ float ToTime;
+    /* 0x14 */ float Speed;
+    /* 0x18 */ float SpeedRange;
+    /* 0x1C */ float StartTime;
+    /* 0x20 */ int RandomStart;
+    /* 0x24 */ int ForceVisible;
+    /* 0x28 */ float FromTime2;
+    /* 0x2C */ float ToTime2;
     /* 0x30 */ float Speed2;
-    /* 0x34 */ int Stop; // negative: stop in place
+    /* 0x34 */ int Stop;
+    /* 0x38 */ WScriptNullType Null;
 };
 
 // A node blending two object animations. Only what decompiled code uses is declared.

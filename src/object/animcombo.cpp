@@ -11,7 +11,8 @@ INCLUDE_ASM("object/animcombo", __14cAnimComboNodeiP15tInstanceRecordPC18tMakeAn
 #ifdef SKIP_ASM
 // 90.11%: only the order of the tick rate load differs (see docs/problematic_functions.md).
 cAnimComboNode::cAnimComboNode(int id, tInstanceRecord* instance, const tMakeAnimComboData* data)
-    : cAnimObjectNode(id, static_cast<tObjNodeType>(3), instance, data)
+    : cAnimObjectNode(id, static_cast<tObjNodeType>(3), instance,
+                      reinterpret_cast<const tMakeAnimObjectData*>(data))
 {
     tModelRecord* model = instance->m_pModel;
     float& fromTime = FromTime2;

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,765 | 44.78% |
+| Matching | 6,781 | 44.89% |
 | Partial | 122 | 0.81% |
-| Not started | 8,220 | 54.41% |
+| Not started | 8,204 | 54.31% |
 | **Total** | **15,107** | |
 
-Code matched: 843,400 of 3,330,556 bytes (25.32%).
+Code matched: 851,736 of 3,330,556 bytes (25.57%).
 
 ## Per-file summary
 
@@ -341,6 +341,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/MEM_allocaligna` | 1 | 0 | 0 | 1 |
 | `_Unknown/MEM_print` | 1 | 0 | 0 | 1 |
 | `_Unknown/MEM_printclass` | 1 | 0 | 0 | 1 |
+| `_Unknown/MakeDeadFadeFunc` | 1 | 0 | 0 | 1 |
+| `_Unknown/MakeDeadFunc` | 1 | 0 | 0 | 1 |
+| `_Unknown/MakeDebounceFunc` | 1 | 0 | 0 | 1 |
+| `_Unknown/MakeFenceFunc` | 1 | 0 | 0 | 1 |
+| `_Unknown/MakeFlagFunc` | 1 | 0 | 0 | 1 |
+| `_Unknown/MakeFlexBridgeFunc` | 1 | 0 | 0 | 1 |
+| `_Unknown/MakeMeshAnimFunc` | 1 | 0 | 0 | 1 |
 | `_Unknown/RemoveFromHead` | 1 | 0 | 0 | 1 |
 | `_Unknown/Reset` | 1 | 0 | 0 | 1 |
 | `_Unknown/RpcAlloc` | 1 | 0 | 0 | 1 |
@@ -1013,6 +1020,15 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002F8340` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F8FF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002FA5F8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002FB060` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002FB270` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002FB498` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002FB6B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002FB8D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002FBAB0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002FBCB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002FBEC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002FC0D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00314D60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00316CC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00317D20` | 1 | 0 | 0 | 1 |
@@ -1844,31 +1860,59 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/MakeDeadFadeFunc`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeDeadFadeFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 504 |
 
 ### `_Unknown/MakeDeadFunc`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeDeadFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 440 |
 
 ### `_Unknown/MakeDebounceFunc`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeDebounceFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 504 |
 
 ### `_Unknown/MakeFenceFunc`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeFenceFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 424 |
 
 ### `_Unknown/MakeFlagFunc`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeFlagFunc(int, luno::cLunoCArg*)` | Matching | 99.04% | 600 |
 
 ### `_Unknown/MakeFlexBridgeFunc`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeFlexBridgeFunc(int, luno::cLunoCArg*)` | Matching | 98.95% | 552 |
 
 ### `_Unknown/MakeMeshAnimFunc`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeMeshAnimFunc(int, luno::cLunoCArg*)` | Matching | 99.70% | 608 |
 
 ### `_Unknown/RemoveFromHead`
 
@@ -17516,39 +17560,75 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002FB060`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeAnimDeltaFunc(int, luno::cLunoCArg*)` | Matching | 98.91% | 528 |
 
 ### `_Unknown/func_002FB270`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeAnimComboFunc(int, luno::cLunoCArg*)` | Matching | 98.96% | 552 |
 
 ### `_Unknown/func_002FB498`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeAnimTeeterFunc(int, luno::cLunoCArg*)` | Matching | 98.93% | 544 |
 
 ### `_Unknown/func_002FB6B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeConveyorFunc(int, luno::cLunoCArg*)` | Matching | 98.93% | 536 |
 
 ### `_Unknown/func_002FB8D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeCounterFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 480 |
 
 ### `_Unknown/func_002FBAB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeFloatingFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 520 |
 
 ### `_Unknown/func_002FBCB8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeAnimObjectFunc(int, luno::cLunoCArg*)` | Matching | 99.67% | 528 |
 
 ### `_Unknown/func_002FBEC8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeBoostFunc(int, luno::cLunoCArg*)` | Matching | 99.66% | 520 |
 
 ### `_Unknown/func_002FC0D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MakeObjectFunc(int, luno::cLunoCArg*)` | Matching | 98.84% | 496 |
 
 ### `_Unknown/func_002FD250`
 

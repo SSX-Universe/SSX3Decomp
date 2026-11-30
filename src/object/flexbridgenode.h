@@ -5,6 +5,7 @@
 #include "vector.h"
 #include "object/instancenode.h"
 #include "object/spring.h"
+#include "wscript/wscriptnulltype.h"
 
 class cGridMesh;
 class cBxReplayFrame;
@@ -12,8 +13,26 @@ class cBxReplayFrame;
 // A flex bridge's settings in the world data (PSP layout). Size 0x28. The PSP debug info lists the spring
 // settings as its own members; they are laid out exactly as a tSpringData.
 struct tMakeFlexBridgeData : tSpringData {
+    tMakeFlexBridgeData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeFlexBridgeData(const WScriptNullType& null)
+    {
+        LSpring = 500.0f;
+        LDamp = 1.0f;
+        ASpring = 2400.0f;
+        ADamp = 0.1f;
+        ForceScale = 0.1f;
+        TorqueScale = 10.0f;
+        LengthScale = 0.0f;
+        Width = 16;
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
     /* 0x20 */ tResourceID InstId;
-    /* 0x24 */ int null; // WScriptNullType in the PSP build
+    /* 0x24 */ WScriptNullType Null;
 };
 
 // A flex bridge's saved state (PSP layout). Size 0x30.

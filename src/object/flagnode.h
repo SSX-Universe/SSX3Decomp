@@ -3,6 +3,8 @@
 
 #include "common.h"
 #include "object/objnode.h"
+#include "object/instancenode.h"
+#include "wscript/wscriptnulltype.h"
 #include "vector.h"
 #include "wscript/wscriptman.h"
 #include "object/instancenode.h"
@@ -28,7 +30,43 @@ public:
 };
 
 // What a script asks for to make a flag (PSP layout).
+// MakeFlagFunc's arguments (PSP layout). Size 0x6C.
 struct tMakeFlagData {
+    tMakeFlagData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMakeFlagData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        BaseSideHeld = 1;
+        OppositeSideHeld = 0;
+        PerpSideHeld = 0;
+        Speed1 = 1.0f;
+        Magnitude1 = 25.0f;
+        Frequency1 = 1.0f;
+        Speed2 = 1.0f;
+        Magnitude2 = unknownDefaultFloat(0.0f);
+        Frequency2 = 1.0f;
+        Speed3 = 1.0f;
+        Magnitude3 = unknownDefaultFloat(0.0f);
+        Frequency3 = 1.0f;
+        Speed4 = 1.0f;
+        Magnitude4 = unknownDefaultFloat(0.0f);
+        Frequency4 = 1.0f;
+        LowWindX = unknownDefaultFloat(0.0f);
+        LowWindY = unknownDefaultFloat(0.0f);
+        LowWindZ = unknownDefaultFloat(0.0f);
+        HighWindX = unknownDefaultFloat(0.0f);
+        HighWindY = unknownDefaultFloat(0.0f);
+        HighWindZ = unknownDefaultFloat(0.0f);
+        MinWindFactor = unknownDefaultFloat(0.0f);
+        UScroll = unknownDefaultFloat(0.0f);
+        VScroll = unknownDefaultFloat(0.0f);
+        OverSaturate = 0;
+        Null = null;
+    }
+
     /* 0x00 */ tResourceID InstId;
     /* 0x04 */ int BaseSideHeld;
     /* 0x08 */ int OppositeSideHeld;
@@ -55,6 +93,7 @@ struct tMakeFlagData {
     /* 0x5C */ float UScroll;
     /* 0x60 */ float VScroll;
     /* 0x64 */ int OverSaturate;
+    /* 0x68 */ WScriptNullType Null;
 };
 
 // How a kind of flag moves (PSP layout). Size 0x58.

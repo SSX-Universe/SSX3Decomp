@@ -9,6 +9,7 @@ class cBxReplayFrame;
 // An object animation applied as a delta.
 class cAnimDeltaNode : public cAnimObjectNode {
 public:
+    cAnimDeltaNode(const int id, tInstanceRecord* instance, const struct tMakeAnimDeltaData* data);
     cAnimDeltaNode(int id, tObjNodeType type, tInstanceRecord* instance, const tMakeAnimObjectData* data);
     virtual ~cAnimDeltaNode();
     virtual void* getNodeState();

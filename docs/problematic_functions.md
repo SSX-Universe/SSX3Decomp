@@ -788,3 +788,12 @@ Stores the grab's uber variant count and returns its table. Retail loads both fi
 two entry addresses separately; every form tried (locals in either order, a reference or pointer to the entry,
 pointer arithmetic) uses other registers or one address.
 
+
+## wscript: `unknownDefaultFloat` (matching device, unconfirmed)
+
+`src/wscript/wscriptargs.h` passes the repeated `0.0f` defaults of `tMakeFlagData`, `tMakeMeshAnimData`,
+`tMakeConveyorData` and `tMakeBoostData` through `unknownDefaultFloat`, an inline that returns its argument.
+Retail keeps that zero in an FP register (`mtc1 $zero` then `swc1`). GCC 2.95 stores a literal with `sw $zero`;
+a value returned by an inline stays in the register. `int` and `-0.0f` literals, chained assignment, setter
+inlines, initializer lists and the PSP all-parameter constructor did not do it. The original source form is
+unknown. All four functions match.
