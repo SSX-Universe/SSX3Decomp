@@ -1,0 +1,171 @@
+#ifndef INTERSECT_NASHCALLBACKS_H
+#define INTERSECT_NASHCALLBACKS_H
+
+#include "common.h"
+#include "vector.h"
+#include "intersect/nash.h"
+#include "world/worldcache.h"
+#include "object/flexrailnode.h"
+
+// The callbacks and tests the world's nash queries use (PSP names and layouts). The PSP file they come from isn't
+// known; cBXNash (intersect.cpp) and cOverlapList (overlaplist.cpp) run the queries, and intersect/nash holds the
+// query templates instantiated for them.
+class cWorldIntersectType;
+struct tIntersectInfo;
+struct tIntHint;
+class cAIFwdDiffCache;
+
+// Collects the instances in a cell that overlap the box (PSP names and layout). Size 0x10.
+struct OverlapInstancesCallback {
+    void operator()(const nash::Cell& cell) const;
+
+    /* 0x0 */ tInstanceRecord** instances;
+    /* 0x4 */ unsigned int& number;
+    /* 0x8 */ unsigned int maximum;
+    /* 0xC */ const tBoundBox& box;
+};
+
+// Collects the patches in a cell whose bounds overlap the box (PSP names and layout). Size 0x10.
+struct OverlapPatchesCallback {
+    // Each patch record starts with its nash::Node. The PSP asserts number < maximum.
+    void operator()(const nash::Cell& cell) const
+    {
+        for (nash::Node* node = cell.nodesinside[1].head; node; node = node->next) { // 1: patches
+            tPatchRecord* patch = reinterpret_cast<tPatchRecord*>(node);
+            if (box.isOverlaping(patch->m_fvMin, patch->m_fvMax)) {
+                patches[number++] = patch;
+            }
+        }
+    }
+
+    /* 0x0 */ tPatchRecord** patches;
+    /* 0x4 */ unsigned int& number;
+    /* 0x8 */ unsigned int maximum;
+    /* 0xC */ const tBoundBox& box;
+};
+
+// Collects every typed space node in a cell (PSP names and layout). Size 0x10.
+struct OverlapTypedCallback {
+    // The PSP asserts number < maximum.
+    void operator()(const nash::Cell& cell) const
+    {
+        for (nash::Node* node = cell.nodesinside[2].head; node; node = node->next) { // 2: typed space nodes
+            typed[number++] = static_cast<cTypedSpaceNode*>(node);
+        }
+    }
+
+    /* 0x0 */ cTypedSpaceNode** typed;
+    /* 0x4 */ unsigned int& number;
+    /* 0x8 */ unsigned int maximum;
+    /* 0xC */ const tBoundBox& box;
+};
+
+// Collects the instances, patches and typed space nodes in a cell (PSP names and layout). Size 0x30.
+struct OverlapEverythingCallback {
+    void operator()(const nash::Cell& cell) const
+    {
+        instancecallback(cell);
+        patchescallback(cell);
+        typedcallback(cell);
+    }
+
+    /* 0x00 */ OverlapInstancesCallback instancecallback;
+    /* 0x10 */ OverlapPatchesCallback patchescallback;
+    /* 0x20 */ OverlapTypedCallback typedcallback;
+};
+
+// Collects the instances and patches in a cell (PSP names and layout). Size 0x20.
+struct OverlapPatchesAndInstancesCallback {
+    void operator()(const nash::Cell& cell) const
+    {
+        instancecallback(cell);
+        patchescallback(cell);
+    }
+
+    /* 0x00 */ OverlapInstancesCallback instancecallback;
+    /* 0x10 */ OverlapPatchesCallback patchescallback;
+};
+
+// The nash query callback for terrain tests: collects patch and instance hits (PSP names and layout). Size 0x18.
+struct TerrainCallback {
+    TerrainCallback(cWorldIntersectType& test, tIntersectInfo* info, int max, int& num, tIntHint* hintIn,
+                    cAIFwdDiffCache* cache)
+        : intersecttype(test), intersectinfo(info), maxintersectinfo(max), numintersectinfo(num), hint(hintIn),
+          fwddiffcache(cache)
+    {
+    }
+    // Tests every patch, then every instance, in the cell (PSP name). Each record starts with its nash::Node.
+    void operator()(const nash::Cell& cell) const
+    {
+        nash::Node* node;
+        for (node = cell.nodesinside[1].head; node; node = node->next) { // 1: patches
+            intersectpatch(reinterpret_cast<tPatchRecord*>(node));
+        }
+        for (node = cell.nodesinside[nash::instance].head; node; node = node->next) {
+            intersectinstance(reinterpret_cast<tInstanceRecord*>(node));
+        }
+    }
+    void intersectpatch(tPatchRecord* patch) const;
+    void intersectinstance(tInstanceRecord* inst) const;
+
+    /* 0x00 */ cWorldIntersectType& intersecttype;
+    /* 0x04 */ tIntersectInfo* intersectinfo;
+    /* 0x08 */ int maxintersectinfo;
+    /* 0x0C */ int& numintersectinfo;
+    /* 0x10 */ tIntHint* hint;
+    /* 0x14 */ cAIFwdDiffCache* fwddiffcache;
+};
+
+// The nash query callback for static object tests: collects instance hits (PSP names and layout). Size 0x14.
+struct StaticObjectCallback {
+    StaticObjectCallback(cWorldIntersectType& test, tIntersectInfo* info, int max, int& num, bool ridable)
+        : intersecttype(test), intersectinfo(info), maxintersectinfo(max), numintersectinfo(num),
+          includeridable(ridable)
+    {
+    }
+    // Tests every instance in the cell (PSP name). Each record starts with its nash::Node.
+    void operator()(const nash::Cell& cell) const
+    {
+        for (nash::Node* node = cell.nodesinside[nash::instance].head; node; node = node->next) {
+            intersectinstance(reinterpret_cast<tInstanceRecord*>(node));
+        }
+    }
+    void intersectinstance(tInstanceRecord* inst) const;
+
+    /* 0x00 */ cWorldIntersectType& intersecttype;
+    /* 0x04 */ tIntersectInfo* intersectinfo;
+    /* 0x08 */ int maxintersectinfo;
+    /* 0x0C */ int& numintersectinfo;
+    /* 0x10 */ bool includeridable;
+};
+
+// The nash test for cells near the vertical line through a point (PSP name and layout). Size 0x4.
+struct VerticalLineProximityTest {
+    VerticalLineProximityTest(const t4Vector& pos) : position(pos)
+    {
+    }
+
+    // Whether the line passes through the key's cell, grown by 0.2 of a cell on each side (PSP name). It never
+    // reports the cell as inside.
+    nash::ProximityResult operator()(const nash::CellKey& key) const
+    {
+        float size = ipow2f(key.level);
+        if (position.x < (key.x - 0.2f) * size) {
+            return nash::outside;
+        }
+        if (position.x > (key.x + 1 + 0.2f) * size) {
+            return nash::outside;
+        }
+        if (position.y < (key.y - 0.2f) * size) {
+            return nash::outside;
+        }
+        if (position.y > (key.y + 1 + 0.2f) * size) {
+            return nash::outside;
+        }
+        return nash::crossing;
+    }
+
+    /* 0x0 */ const t4Vector& position;
+};
+
+#endif /* INTERSECT_NASHCALLBACKS_H */

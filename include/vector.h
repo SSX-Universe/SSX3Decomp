@@ -503,6 +503,12 @@ struct tBoundBox {
         MaxPoint = point;
     }
     t4Vector getCenter() { return (MinPoint + MaxPoint) * 0.5f; } // PSP name
+    // True when the box between min and max overlaps this one, touching included (PSP name and spelling).
+    bool isOverlaping(const t3Vector& min, const t3Vector& max) const
+    {
+        return MinPoint.x <= max.x && min.x <= MaxPoint.x && MinPoint.y <= max.y && min.y <= MaxPoint.y
+            && MinPoint.z <= max.z && min.z <= MaxPoint.z;
+    }
     // Grows the box by amount on every side.
     void expand(float amount)
     {

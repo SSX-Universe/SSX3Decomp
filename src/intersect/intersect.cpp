@@ -2,75 +2,13 @@
 #include "world/chunkresolve.h"
 #include "bx/memman.h"
 #include "intersect/bxnash.h"
+#include "intersect/nashcallbacks.h"
 #include "eamath.h"
 #include "intersect/intersectinfo.h"
 #include "intersect/worldinttypes.h"
 #include "object/instancenode.h"
 #include "object/spline3d.h"
 #include "world/worldcache.h"
-
-// The nash query callback for terrain tests: collects patch and instance hits (PSP names and layout). Size 0x18.
-struct TerrainCallback {
-    TerrainCallback(cWorldIntersectType& test, tIntersectInfo* info, int max, int& num, tIntHint* hintIn,
-                    cAIFwdDiffCache* cache)
-        : intersecttype(test), intersectinfo(info), maxintersectinfo(max), numintersectinfo(num), hint(hintIn),
-          fwddiffcache(cache)
-    {
-    }
-    // Tests every patch, then every instance, in the cell (PSP name). Each record starts with its nash::Node.
-    void operator()(const nash::Cell& cell) const
-    {
-        nash::Node* node;
-        for (node = cell.nodesinside[1].head; node; node = node->next) { // 1: patches
-            intersectpatch(reinterpret_cast<tPatchRecord*>(node));
-        }
-        for (node = cell.nodesinside[nash::instance].head; node; node = node->next) {
-            intersectinstance(reinterpret_cast<tInstanceRecord*>(node));
-        }
-    }
-    void intersectpatch(tPatchRecord* patch) const;
-    void intersectinstance(tInstanceRecord* inst) const;
-
-    /* 0x00 */ cWorldIntersectType& intersecttype;
-    /* 0x04 */ tIntersectInfo* intersectinfo;
-    /* 0x08 */ int maxintersectinfo;
-    /* 0x0C */ int& numintersectinfo;
-    /* 0x10 */ tIntHint* hint;
-    /* 0x14 */ cAIFwdDiffCache* fwddiffcache;
-};
-
-// The nash query callback for static object tests: collects instance hits (PSP names and layout). Size 0x14.
-struct StaticObjectCallback {
-    StaticObjectCallback(cWorldIntersectType& test, tIntersectInfo* info, int max, int& num, bool ridable)
-        : intersecttype(test), intersectinfo(info), maxintersectinfo(max), numintersectinfo(num),
-          includeridable(ridable)
-    {
-    }
-    // Tests every instance in the cell (PSP name). Each record starts with its nash::Node.
-    void operator()(const nash::Cell& cell) const
-    {
-        for (nash::Node* node = cell.nodesinside[nash::instance].head; node; node = node->next) {
-            intersectinstance(reinterpret_cast<tInstanceRecord*>(node));
-        }
-    }
-    void intersectinstance(tInstanceRecord* inst) const;
-
-    /* 0x00 */ cWorldIntersectType& intersecttype;
-    /* 0x04 */ tIntersectInfo* intersectinfo;
-    /* 0x08 */ int maxintersectinfo;
-    /* 0x0C */ int& numintersectinfo;
-    /* 0x10 */ bool includeridable;
-};
-
-// The nash test for cells near the vertical line through a point (PSP name and layout). Size 0x4. Its
-// operator() isn't decompiled yet.
-struct VerticalLineProximityTest {
-    VerticalLineProximityTest(const t4Vector& pos) : position(pos)
-    {
-    }
-
-    /* 0x0 */ const t4Vector& position;
-};
 
 // True when hit a should be preferred over hit b at an equal distance: instance hits beat patch hits, then the
 // lower resource ID wins (PSP name; inlined on the PS2).

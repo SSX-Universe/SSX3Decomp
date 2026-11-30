@@ -5,6 +5,13 @@
 #include "vector.h"
 #include "realmem.h"
 
+// 2 to the power n, built straight from the float exponent bits (PSP name).
+inline float ipow2f(int n)
+{
+    int bits = (n + 127) << 23;
+    return *reinterpret_cast<float*>(&bits);
+}
+
 // The collision octree library. Only the declarations used by decompiled code are here.
 namespace nash {
 
@@ -19,6 +26,13 @@ class Node {
 public:
     /* 0x0 */ Node* next;
     /* 0x4 */ Node* prev;
+};
+
+// Where a cell lies relative to a query's test (PSP names).
+enum ProximityResult {
+    inside = 0,
+    outside = 1,
+    crossing = 2,
 };
 
 struct CellKey {
@@ -79,7 +93,7 @@ public:
     template <class T> void descend(const T& callback) const;
     // Runs the test's query on this cell, whose key is key (PSP name).
     template <class A, class B, class C>
-    void query(const A& inside, const B& crossing, const C& test, const CellKey& key) const;
+    void query(const A& crossingcallback, const B& insidecallback, const C& test, const CellKey& key) const;
 
     bool empty()
     {
@@ -133,35 +147,41 @@ class Cell;
 namespace privy {
 
 // Walks the cells a test selects, calling the callbacks on their nodes (PS2 names from the retail symbols).
-// The query templates make one of these on the stack per octant.
+// The query templates make one of these on the stack per octant. The first callback gets the cells crossing the
+// test's edge, the second whole subtrees inside it. The out-of-line copies are in nash.cpp.
 template <class A, class B, class C> class QueryHelper {
 public:
-    void help(const A& inside, const B& crossing, const C& test, const Cell* cell, const CellKey& key);
-    void helpX(const A& inside, const B& crossing, const C& test, const Cell* cell, const CellKey& key);
+    void help(const A& crossingcallback, const B& insidecallback, const C& test, const Cell* cell,
+              const CellKey& key);
+    void helpX(const A& crossingcallback, const B& insidecallback, const C& test, const Cell* cell,
+               const CellKey& key);
 };
 
 // The box test: a cell inside the box gets the whole subtree, a cell crossing the box's edge is walked by helpX.
 template <class A, class B> class QueryHelper<A, B, tBoundBox> {
 public:
-    void help(const A& inside, const B& crossing, const tBoundBox& box, const Cell* cell, const CellKey& key)
+    void help(const A& crossingcallback, const B& insidecallback, const tBoundBox& box, const Cell* cell,
+              const CellKey& key)
     {
         int crossingbox = key.iscrossingbox(box);
-        if (crossingbox == 0) {
-            cell->descend(inside);
-        } else if (crossingbox == 2) {
-            helpX(inside, crossing, box, cell, key);
+        if (crossingbox == inside) {
+            cell->descend(insidecallback);
+        } else if (crossingbox == crossing) {
+            helpX(crossingcallback, insidecallback, box, cell, key);
         }
     }
-    void helpX(const A& inside, const B& crossing, const tBoundBox& box, const Cell* cell, const CellKey& key);
+    void helpX(const A& crossingcallback, const B& insidecallback, const tBoundBox& box, const Cell* cell,
+               const CellKey& key);
 };
 
 } // namespace privy
 
 template <class A, class B, class C>
-inline void Cell::query(const A& inside, const B& crossing, const C& test, const CellKey& key) const
+inline void Cell::query(const A& crossingcallback, const B& insidecallback, const C& test,
+                        const CellKey& key) const
 {
     privy::QueryHelper<A, B, C> helper;
-    helper.help(inside, crossing, test, this, key);
+    helper.help(crossingcallback, insidecallback, test, this, key);
 }
 
 // One of the eight trees around the origin. Size 0x14.
@@ -169,10 +189,11 @@ class Octant {
 public:
     ~Octant() {} // PSP has one; empty on the PS2 (cGame::purge's delete of the cBXNash runs its array loop)
     // Runs the test's query on this tree (PSP name).
-    template <class A, class B, class C> void query(const A& inside, const B& crossing, const C& test) const
+    template <class A, class B, class C>
+    void query(const A& crossingcallback, const B& insidecallback, const C& test) const
     {
         if (rootcell) {
-            rootcell->query(inside, crossing, test, rootkey);
+            rootcell->query(crossingcallback, insidecallback, test, rootkey);
         }
     }
 
@@ -194,23 +215,24 @@ public:
 
 class Nash {
 public:
-    // Runs the test's query with one callback for inside and crossing cells (PSP name).
+    // Runs the test's query with one callback for crossing and inside cells (PSP name).
     template <class T, class C> void intersect(const T& callback, const C& test) const
     {
         query(callback, callback, test);
     }
 
     // Runs the test's query on all eight trees (PSP name).
-    template <class A, class B, class C> void query(const A& inside, const B& crossing, const C& test) const
+    template <class A, class B, class C>
+    void query(const A& crossingcallback, const B& insidecallback, const C& test) const
     {
-        octant[0][0][0].query(inside, crossing, test);
-        octant[0][0][1].query(inside, crossing, test);
-        octant[0][1][0].query(inside, crossing, test);
-        octant[0][1][1].query(inside, crossing, test);
-        octant[1][0][0].query(inside, crossing, test);
-        octant[1][0][1].query(inside, crossing, test);
-        octant[1][1][0].query(inside, crossing, test);
-        octant[1][1][1].query(inside, crossing, test);
+        octant[0][0][0].query(crossingcallback, insidecallback, test);
+        octant[0][0][1].query(crossingcallback, insidecallback, test);
+        octant[0][1][0].query(crossingcallback, insidecallback, test);
+        octant[0][1][1].query(crossingcallback, insidecallback, test);
+        octant[1][0][0].query(crossingcallback, insidecallback, test);
+        octant[1][0][1].query(crossingcallback, insidecallback, test);
+        octant[1][1][0].query(crossingcallback, insidecallback, test);
+        octant[1][1][1].query(crossingcallback, insidecallback, test);
     }
 
     // Moves a node from the cells its old bounds covered to those of its new bounds.
