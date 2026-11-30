@@ -1095,7 +1095,7 @@ void cRider::updateSplit11()
         SectionID = SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(PatchRID.m_Section);
     }
     cRenderStateMan::update(static_cast<eRenderStateQueryId>(getAIIndex()), SurfacePos.x, SurfacePos.y, -99999.0f);
-    reinterpret_cast<cPlayerLights*>(RiderHandler ? RiderHandler->PlayerLights : 0)->Clear();
+    static_cast<cPlayerLights*>(RiderHandler)->Clear();
 }
 #endif
 

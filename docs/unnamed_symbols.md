@@ -144,7 +144,8 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)` (0x00314F30): for each animation in
   the source, maps its hash to a tAnimID with that source ID (calls func_00314EF0). DevvyDont calls it addSource.
 - `D_00489D60` (animation/rideranimbase): 472 AI animation IDs, one per probability variant; cAIAnimEventMap::initMaps copies it.
-- cRider virtual slots 17 and 18 (`func_00140C70(float)`, `func_00140C78(float)` in ai/rider.h; empty on cRider): cWipeoutControl::updateRecover passes the impact speed to 17, and to 18 twice the unplayed part of the get-up animation.
+- cRider virtual slots 16 to 19 (`func_00140C68()`, `func_00140C70(float)`, `func_00140C78(float)`, `func_00140C80()` in ai/rider.h, named from cRider's empty base versions; PS2 only): the pad rumble. cWipeoutControl::updateRecover passes the impact speed to 17, and to 18 twice the unplayed part of the get-up animation. cPlayer's overrides (0x1278C0-0x1278E8, same names) clear the two levels at cPlayer 0xDFC/0xE00 (16), keep the largest impact speed (17), store the get-up level (18) and hand both to the pad (19, off during replay playback).
+- `func_00125B18__FPfP10cPadDeviceb` (_Unknown, declared in ai/player.h): cPlayer's rumble update; scales and decays the two levels and sets the pad's vibration, or clears them and calls cPadDevice::clearAllVibrations when off.
 - `D_0045AAD8` (be/beintreward): `tUnknownTrophyEvent[3][4][5]`, the events of each peak trophy (track, kind; a negative track ends a list).
 - `D_004A19C0`: small data, one path pointer: the front end's character animation list file.
 - func_00257CD8__9cGameComm (network/gamecomm, cGameComm member): moves received packets into mReadQueue by packet type; update and readPacket call it.

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "visualfx/boardtrailfx.h"
 
-INCLUDE_ASM("visualfx/boardtrailfx", initialize__13cBoardTrailFX);
+INCLUDE_ASM("visualfx/boardtrailfx", __13cBoardTrailFXi);
 
 INCLUDE_ASM("visualfx/boardtrailfx", func_002E83F0);
 

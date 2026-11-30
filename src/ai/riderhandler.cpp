@@ -2,7 +2,7 @@
 #include "ai/riderhandler.h"
 #include "replay/replaycache.h"
 
-INCLUDE_ASM("ai/riderhandler", __13cRiderHandler);
+INCLUDE_ASM("ai/riderhandler", __13cRiderHandleri);
 
 INCLUDE_ASM("ai/riderhandler", _setMotionState__13cRiderHandler12eMotionState);
 #ifdef SKIP_ASM

@@ -4,7 +4,7 @@
 // File name from the prototype builds' file list (src/readme.md); the range is cCheatFX's methods
 // (the PSP has eleven, from the constructor to resetStates). See docs/notes/unconfirmed_file_names.md.
 
-INCLUDE_ASM("visualfx/cheatfx", func_002F6238);
+INCLUDE_ASM("visualfx/cheatfx", __8cCheatFXi);
 
 INCLUDE_ASM("visualfx/cheatfx", func_002F6388);
 

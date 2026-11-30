@@ -35,8 +35,23 @@ the end of the whole object.
 | | | 0x390 | cUberGrindControl |
 | | | 0x3A0 | cVoidControl |
 
-0x3B0 to 0xDE0 is still a placeholder member: in the PSP the effect bases (cBoardWakeFX, cBoardSparkFX,
-cPlayerIndicatorFX, cPunchFX, cCheatFX, cPlayerLights) come next. MotionState is at 0xDE0, ControlState 0xDE4.
+Then come the eleven effect bases, each also deriving from cRider virtually, with its cRider pointer at its
+offset 0 (the ctor calls their in-charge-0 ctors in this order):
+
+| Offset | Base | Offset | Base |
+|---|---|---|---|
+| 0x3B0 | cBoardWakeFX | 0xAF0 | cAngerFX |
+| 0x470 | cBoardSparkFX | 0xB00 | cPlayerIndicatorFX |
+| 0x520 | cBoardTrailFX | 0xB40 | cDynamicSprayFX |
+| 0x610 | cSpeedBoostFX | 0xC70 | cPunchFX |
+| 0x9C0 | cTrickBoostFX | 0xD20 | cCheatFX |
+| 0xAD0 | cAirStreamerFX | 0xD30 | cPlayerLights (no cRider) |
+
+The PSP has only six effect bases (cBoardWakeFX, cBoardSparkFX, cPlayerIndicatorFX, cPunchFX, cCheatFX,
+cPlayerLights) and holds the trail, speed boost, trick boost and air streamer effects as members; cAngerFX and
+cDynamicSprayFX are PS2 only (July 17 names; its `_vt$<Class>$6cRider` sections confirm each one derives from
+cRider). MotionState is at 0xDE0, ControlState 0xDE4, the vtable pointer at 0xDE8; cPlayer's and cComputer's
+own members start at 0xDF0.
 
 The control states' contents (`c*ControlState`) are opaque except where decompiled code needed a member;
 their sizes are what makes each control the size above. The PSP versions are larger (1-byte bools, and some

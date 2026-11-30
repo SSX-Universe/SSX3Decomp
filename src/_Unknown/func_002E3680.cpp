@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002E3680", func_002E3680);
+INCLUDE_ASM("_Unknown/func_002E3680", __18cPlayerIndicatorFXi);
