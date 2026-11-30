@@ -2439,6 +2439,46 @@ void cSSXScriptEngine::OnInSeqStop(cScriptPlayerMain* pPlayer)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayTransportSequence__16cSSXScriptEnginebT1);
+#ifdef SKIP_ASM
+// Queues and plays the gondola or helicopter transport scenes on the transition list: the leave scene if asked,
+// the start of the ride, then its loop (a separate one for split screen).
+void cSSXScriptEngine::PlayTransportSequence(bool isGondolaSequence, bool doLeave)
+{
+    if (isGondolaSequence) {
+        if (doLeave) {
+            AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransportgondolaleave, 1, true,
+                                         -1, -1, -1);
+        }
+        AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransportgondolaintransitstart, 0,
+                                     false, -1, -1, -1);
+        if (SSXApp->getGame()->getAI()->getNumPlayers() == 1) {
+            AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransportgondolaintransitloop,
+                                         8, false, -1, -1, -1);
+        } else {
+            AddToNISListByScriptCategory(keNISList_AuxTransition,
+                                         keSSXScriptCategory_wctransportgondolaintransitloopmp, 8, false, -1, -1, -1);
+        }
+    } else {
+        if (doLeave) {
+            AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransporthelileave, 1, true, -1,
+                                         -1, -1);
+        }
+        AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransportheliintransitstart, 0,
+                                     true, -1, -1, -1);
+        cGraphicsMan::TheGraphicsMan->SkipNextPageFlip();
+        if (SSXApp->getGame()->getAI()->getNumPlayers() == 1) {
+            AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransportheliintransitloop, 8,
+                                         true, -1, -1, -1);
+        } else {
+            AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransportheliintransitloopmp, 8,
+                                         false, -1, -1, -1);
+        }
+    }
+    ReadyNISList(keNISList_AuxTransition);
+    PlayNISList(keNISList_AuxTransition, false, true);
+    cAudioInterface::bxAudio()->func_0028E8C0(0x14, 1);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", EndTransportSequence__16cSSXScriptEngine);
 #ifdef SKIP_ASM
