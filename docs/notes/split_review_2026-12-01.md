@@ -49,3 +49,22 @@ where units start and end, not in function order.
   sound/icepick/worldtrigger (July 17 asserts put cWorldTriggerInstance in worldtriggermanager, so maybe merged);
   sound/midisys; util/gamelink_real; util/statemachine; visualfx/ps2lensfx (cPS2LensFxMan is unplaced);
   worldpainter/worldpainterlayer. Some were probably dropped or merged before retail.
+
+## Data sections split by unit (2026-12-01)
+
+`.data`, `.lit4` and `.sdata` were each one asm blob. `scripts/split_data.py data|lit4|sdata --apply` now cuts
+them the way `.rodata` was cut: each unit's piece runs from its lowest referenced object to the first label after
+its highest one, keeping only units whose ranges are in .text order. Result: `.data` 92 pieces (76 named),
+`.lit4` 309 (241 named), `.sdata` 285 (188 named); the unnamed pieces hold data that no unit references alone
+(shared, or used only by asm). `.sdata` got its own segment at 0x3A1E80 (it and the tail after it used to be
+inside the lit4 segment).
+
+Unlike `.rodata`, splat has no migration for these sections, so the pieces are plain asm segments named after
+their unit (`[off, data, unit]`, not `.data`): same bytes and labels in the same place, so the build stays
+byte-identical. Cuts are made only at 8-byte-aligned labels: the pieces use `.align 3`, and a cut at 0x43D607
+(the first attempt) lost the previous piece's last three bytes and shifted everything after it.
+
+The "Data" bar in docs/progress.svg counts data compiled from C++ (`.data`/`.lit4`/`.sdata` subsegments of a
+cpp unit), so this split doesn't move it. A unit's data moves into C++ when its piece is written as definitions
+(globals, tables) and the yaml line becomes `.data`/`.sdata`; floats in `.lit4` come out of the compiled code
+once every function that uses them matches.

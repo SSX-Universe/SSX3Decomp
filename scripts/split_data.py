@@ -6,10 +6,12 @@ Each source file's constants are contiguous and in the same link order as its co
 .text order (the longest increasing chain, so a stray reference can't scramble the layout). Each kept unit
 gets the piece from its lowest referenced constant up to the first label after its highest one; data in
 between units (used only by code still in asm segments, or not referenced at all) stays in unnamed
-pieces. Pieces are plain `rodata` / `lit4` asm segments named after their unit: the bytes and labels
-are unchanged, so the build stays byte-identical, and a unit can later switch to compiled `.rodata`.
+pieces. A .rodata piece becomes the unit's own `.rodata` (splat migrates it into INCLUDE_RODATA lines; run
+scripts/place_rodata.py after a link). .data, .lit4 and .sdata pieces are plain asm segments named after
+their unit (splat has no migration for them): the bytes and labels are unchanged, so the build stays
+byte-identical, and a unit can later take its data into C++.
 
-    python3 scripts/split_data.py rodata            print the plan
+    python3 scripts/split_data.py <rodata|data|lit4|sdata>   print the plan
     python3 scripts/split_data.py rodata --apply    rewrite that section's line in config/ssx3_us.yaml
 Run `python3 configure.py -c -o` first (it reads asm/) and scripts/verify_build.sh after.
 """
@@ -98,9 +100,18 @@ def main():
     sec = next(s for s in segs if s["kind"] == kind and not s["name"])
     nxt = segs[segs.index(sec) + 1]["start"] if segs.index(sec) + 1 < len(segs) else None
     path = section_file(kind, sec["start"])
-    if not path:
-        sys.exit(f"no asm/data file for {kind} at 0x{sec['start']:X}; run configure.py -c -o first")
-    lab = labels(path)
+    if path:
+        lab = labels(path)
+    else:
+        # the section is already cut into pieces: read the labels of every piece's file
+        pieces = glob.glob(os.path.join(ROOT, "asm", "data", "**", f"*.{kind}.s"), recursive=True)
+        if not pieces:
+            sys.exit(f"no asm/data file for {kind} at 0x{sec['start']:X}; run configure.py -c -o first")
+        lab = sorted({a for p in pieces for a in labels(p)})
+    if kind != "rodata":
+        # Cut only at 8-byte-aligned labels: the asm pieces use .align 3, and a piece that starts or ends off
+        # alignment is padded or loses its trailing bytes, which moves everything after it.
+        lab = [a for a in lab if a % 8 == 0]
     lo_v, hi_v = sec["start"] + DELTA, (nxt + DELTA) if nxt else lab[-1] + 1
     syms = symbol_table()
 
@@ -180,8 +191,13 @@ def main():
     new = []
     for v, u in pieces:
         off = v - DELTA
-        # a piece named after a code unit is that unit's own section (splat's rodata migration)
-        new.append(f"{sec['indent']}- [0x{off:x}, " + (f".{kind}, {u}]" if u else f"{kind}]"))
+        # a .rodata piece named after a code unit is that unit's own section (splat's rodata migration); splat
+        # has no migration for the other data sections, so their pieces stay plain asm segments named after
+        # the unit (same bytes and labels, linked in the same place)
+        if u:
+            new.append(f"{sec['indent']}- [0x{off:x}, " + (f".{kind}, {u}]" if kind == "rodata" else f"{kind}, {u}]"))
+        else:
+            new.append(f"{sec['indent']}- [0x{off:x}, {kind}]")
     lines[sec["line"]:sec["line"] + 1] = new
     open(YAML, "w", encoding="utf-8", newline="\n").write("\n".join(lines))
     print(f"wrote {len(new)} {kind} pieces")
