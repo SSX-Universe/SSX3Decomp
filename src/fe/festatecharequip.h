@@ -30,6 +30,7 @@ struct tUnknownEquipItem {
 class tUnknownBEInterface9 {
 public:
     cBEProfileLib* func_0014AD28(int profile, int character); // the career record
+    int func_0014B478(int profile, int character);
     int func_0014B560(int profile, int category, int item, int unknown); // an item's price
     void func_0014AEA8(int profile, int category);
     bool func_0014AFB0(int profile, int category, int item, int unknown);
@@ -43,9 +44,13 @@ public:
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
     virtual void onGainFocus(cUIState* previous);
+    virtual bool onInputBegin(cUIInput* input);
     virtual void onLoseFocus(cUIState* next);
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
     static int func_00198DA0(const void* first, const void* second); // qsort order of two items
     void func_0019A1E0(); // shows the item once its file has loaded
@@ -66,7 +71,8 @@ public:
     void func_0019AA08();
     void func_0019AB78();
     void func_0019ACA0();
-    void func_0019B180(int unknown);
+    void func_0019AD18(int delta); // scrolls the visible rows
+    int func_0019B180(int folder); // lists the folder's items; returns how many
     int func_0019B458(int index); // removes an item from the list
     int func_0019B518();          // fills the visible rows
     int func_0019B598();
@@ -84,7 +90,7 @@ public:
     /* 0x048 */ cUIText* mpTitleText;
     /* 0x04C */ cUIText* mpHelpText;
     /* 0x050 */ cUIText* mpBuyText;
-    /* 0x054 */ char Unknown054[0x4];
+    /* 0x054 */ cUIThing* mpButtonIcon; // the switch-mode button's icon
     /* 0x058 */ cUIText* mpHeadingText;
     /* 0x05C */ cUIMenu* mpMenu;
     /* 0x060 */ cUIThing* Unknown060;
@@ -93,7 +99,7 @@ public:
     /* 0x06C */ cUIThing* Unknown06C;
     /* 0x070 */ cUIThing* mpScrollThumb;
     /* 0x074 */ cUIThing* mpOutfitBar;
-    /* 0x078 */ char Unknown078[0x4];
+    /* 0x078 */ cUIThing* Unknown078;
     /* 0x07C */ cUIThing* Unknown07C;
     /* 0x080 */ cUIThing* Unknown080;
     /* 0x084 */ cUIIcon* mpIcon;
@@ -105,8 +111,8 @@ public:
     /* 0x0C4 */ int mScrollValue;
     /* 0x0C8 */ int mMode; // 1 while equipping
     /* 0x0CC */ int Unknown0CC; // -1, or the value an item's byte 2 must have
-    /* 0x0D0 */ char Unknown0D0[0x50];
-    /* 0x120 */ int Unknown120;
+    /* 0x0D0 */ int mFolderStack[20]; // the folders opened, from the root (D_004A11D0)
+    /* 0x120 */ int mCurrentStackPos; // PSP name
     /* 0x124 */ tUnknownEquipItem* mItems[525];
     /* 0x958 */ int mNumItems;
     /* 0x95C */ int Unknown95C;
@@ -122,22 +128,27 @@ public:
     /* 0xA94 */ const cTextureElement* mpTooDearElement;
     /* 0xA98 */ char UnknownA98[0x8];
     /* 0xAA0 */ const cTextureElement* mpFolderElement;
-    /* 0xAA4 */ int UnknownAA4;
-    /* 0xAA8 */ float UnknownAA8;
-    /* 0xAAC */ int UnknownAAC;
+    /* 0xAA4 */ float mZoom;           // the PSP build's names for these camera members
+    /* 0xAA8 */ float mPan;
+    /* 0xAAC */ float mPlayerRotation; // degrees
     /* 0xAB0 */ char UnknownAB0[0x30];
-    /* 0xAE0 */ int UnknownAE0;
-    /* 0xAE4 */ int UnknownAE4;
+    /* 0xAE0 */ int mCameraState;
+    /* 0xAE4 */ int mCanSwitchMode;
 };
 
 // The size of Unknown0D0's fill value, and the scroll bar's maximum (small data).
 extern int D_004A11D0;
 extern int D_004A18D8;
+// A folder id: opening it moves the camera (camera state 3), leaving it moves it back (4).
+extern int D_004A11E0;
 // The outfit bar's colours: over the limit, and within it.
 extern tARGB D_004C66E8;
 extern tARGB D_004C66F8;
 // The colour of the "empty" row.
 extern tARGB D_004C6708;
+// The widget names of the six rows' texts and icons.
+extern const char* D_00441218[6];
+extern const char* D_00441230[6];
 
 // The text for a money amount, e.g. "$1,000".
 const char* getDollarString(int amount);

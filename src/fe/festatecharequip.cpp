@@ -1,10 +1,12 @@
 #include "common.h"
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "fe/festatecharequip.h"
 #include "apt/aptfe.h"
 #include "main/ssxapp.h"
 #include "ui/uitext.h"
+#include "ui/uiinput.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "fe/fepopup.h"
@@ -20,6 +22,7 @@
 #include "render/graphicsman.h"
 #include "ui/uiicon.h"
 #include "shape.h"
+#include "eamath.h"
 
 // getDollarString's result (see docs/unnamed_symbols.md).
 extern char D_004C6310[];
@@ -134,9 +137,9 @@ void cFEStateCharEquip::onCreateScreen()
             anim->play(static_cast<tAIAnimID>(0x1B2), false, -1.0f);
         }
     }
-    UnknownAA4 = 0;
-    UnknownAAC = 0;
-    UnknownAA8 = -1.0f;
+    mZoom = 0;
+    mPlayerRotation = 0;
+    mPan = -1.0f;
     func_0019BFE8();
     cAudioInterface::bxAudio()->func_0028F140(2);
 }
@@ -176,7 +179,107 @@ void cFEStateCharEquip::onLoseFocus(cUIState* next)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", cFEStateCharEquip_onWidgetCreate);
+INCLUDE_ASM("fe/festatecharequip", onWidgetCreate__17cFEStateCharEquipP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hashName = widget->getHashName();
+    if (hashName == GetHashValue32("title equip character")) {
+        mpTitleText = static_cast<cUIText*>(widget);
+        bool equipping = mMode == 1;
+        if (equipping)
+            mpTitleText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
+        else
+            mpTitleText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
+    } else if (hashName == GetHashValue32("helptext")) {
+        mpHelpText = static_cast<cUIText*>(widget);
+        widget->setVisible(false);
+    } else if (hashName == GetHashValue32("btext5")) {
+        mpBuyText = static_cast<cUIText*>(widget);
+        if (mCanSwitchMode) {
+            bool equipping = mMode == 1;
+            unsigned int id = GetHashValue32(equipping ? "kT_CMNEquipGear" : "kT_CMNBuyGear");
+            mpBuyText->setUnicodeStringByID(id);
+        } else {
+            widget->setVisible(false);
+        }
+    } else if (hashName == GetHashValue32("ps2sq") || hashName == GetHashValue32("xby")
+               || hashName == GetHashValue32("ngcy")) {
+        mpButtonIcon = widget;
+        if (!mCanSwitchMode)
+            widget->setVisible(false);
+    } else if (hashName == GetHashValue32("heading")) {
+        mpHeadingText = static_cast<cUIText*>(widget);
+        updateHeading(D_004A11D0);
+    } else if (hashName == GetHashValue32("MnuGroups")) {
+        mpMenu = static_cast<cUIMenu*>(widget);
+        mpMenu->setScrollableMenu(mNumItems);
+    } else if (hashName == GetHashValue32("buytotals")) {
+        Unknown060 = widget;
+        bool equipping = mMode == 1;
+        if (!equipping)
+            widget->setVisible(false);
+    } else if (hashName == GetHashValue32("1right")) {
+        mpPriceText = static_cast<cUIText*>(widget);
+        func_0019BBA0();
+    } else if (hashName == GetHashValue32("2right")) {
+        mpItemCostText = static_cast<cUIText*>(widget);
+        mpItemCostText->setAsciiString("");
+    } else if (hashName == GetHashValue32("bolt01")) {
+        mpIcon = static_cast<cUIIcon*>(widget);
+    } else if (hashName == GetHashValue32("barandpoints")) {
+        Unknown06C = widget;
+        widget->setVisible(false);
+    } else if (hashName == GetHashValue32("overbar")) {
+        mpScrollThumb = widget;
+        widget->setVisible(false);
+    } else if (hashName == GetHashValue32("overbar2")) {
+        mpOutfitBar = widget;
+        widget->setVisible(false);
+    } else if (hashName == GetHashValue32("equip points")) {
+        Unknown078 = widget;
+    } else if (hashName == GetHashValue32("equip btm left")) {
+        Unknown080 = widget;
+        widget->setVisible(false);
+    } else if (hashName == GetHashValue32("points")) {
+        Unknown07C = widget;
+        static_cast<cUIText*>(widget)->setAsciiString("");
+    } else if (hashName == GetHashValue32("largeshape")) {
+        mpPreviewIcon = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else {
+        for (int i = 0; i < 6; i++) {
+            if (hashName == GetHashValue32(D_00441218[i])) {
+                mpRowText[i] = static_cast<cUIText*>(widget);
+                widget->setMiscData(i);
+                if (i < mNumItems) {
+                    bool equipping = mMode == 1;
+                    if (equipping)
+                        func_0019BA60(i);
+                    else
+                        func_0019B7E0(i);
+                } else {
+                    mpRowText[i]->setVisible(false);
+                }
+                return;
+            }
+            if (hashName == GetHashValue32(D_00441230[i])) {
+                mpRowIcon[i] = static_cast<cUIIcon*>(widget);
+                if (i < mNumItems) {
+                    bool equipping = mMode == 1;
+                    if (equipping)
+                        func_0019BA60(i);
+                    else
+                        func_0019B7E0(i);
+                } else {
+                    widget->setVisible(false);
+                }
+                return;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharequip", onPopupEvent__17cFEStateCharEquipP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -230,9 +333,107 @@ void cFEStateCharEquip::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_00199A38);
+INCLUDE_ASM("fe/festatecharequip", onInputBegin__17cFEStateCharEquipP8cUIInput);
+#ifdef SKIP_ASM
+bool cFEStateCharEquip::onInputBegin(cUIInput* input)
+{
+    bool handled = false;
+    bool equipping = mMode == 1;
+    if (!equipping && (mCameraState == 1 || mCameraState == 4)) {
+        if (input->isCamRotate()) {
+            mPlayerRotation += input->getCamRotate() * 3.0f;
+            while (mPlayerRotation >= 360.0f)
+                mPlayerRotation -= 360.0f;
+            while (mPlayerRotation < 0.0f)
+                mPlayerRotation += 360.0f;
+            handled = true;
+        }
+        if (input->isCamZoom()) {
+            mZoom = bracket(0.0f, mZoom + input->getCamZoom() * -0.1f, 1.0f);
+            handled = true;
+        }
+        if (input->isCamPan()) {
+            mPan = bracket(-1.0f, mPan + input->getCamPan() * -0.1f, 1.0f);
+            handled = true;
+        }
+    }
+    return handled;
+}
+#endif
 
-INCLUDE_ASM("fe/festatecharequip", func_00199C28);
+INCLUDE_ASM("fe/festatecharequip", onWidgetEvent__17cFEStateCharEquipP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (!widget)
+        return;
+    switch (event) {
+    case 5:
+        if (mpMenu) {
+            int index = mpMenu->mScrollItemOffset + widget->getMiscData();
+            if (index < mNumItems) {
+                tUnknownEquipItem* item = mItems[index];
+                if (item->mFlags & 0x20) {
+                    int folder = item->mId;
+                    mCurrentStackPos++;
+                    updateHeading(folder);
+                    mFolderStack[mCurrentStackPos] = folder;
+                    func_0019B180(folder);
+                    func_0019B618(1, 1);
+                    if (folder == D_004A11E0)
+                        mCameraState = 3;
+                } else if (item->mFlags & 4) {
+                    bool equipping = mMode == 1;
+                    if (equipping) {
+                        int cost = item->mCost;
+                        if (cost > 0)
+                            cost *= 10;
+                        if (mPrice >= cost)
+                            func_0019C7E8(item);
+                    } else {
+                        int* widths = mRowWidth;
+                        tUnknownBEInterface9* bolts =
+                            reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+                        if (!(widths[widget->getMiscData()] + mScrollValue > D_004A18D8)) {
+                            if (func_0019BEE8()) {
+                                mScrollValue = bolts->func_0014B478(mUserNum, mCategory);
+                                func_0019B618(0, 1);
+                                func_0019BC90();
+                                func_0019BD48(widths[widget->getMiscData()]);
+                                func_0019ACA0();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        break;
+    case 6:
+        if (mCurrentStackPos > 0) {
+            if (mFolderStack[mCurrentStackPos] == D_004A11E0)
+                mCameraState = 4;
+            updateHeading(mFolderStack[mCurrentStackPos - 1]);
+            func_0019B180(mFolderStack[mCurrentStackPos - 1]);
+            func_0019B618(1, 1);
+        } else {
+            cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+            rider->mSelected = false;
+            rider->mCustomized = true;
+            cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, 0);
+            if (previous)
+                getEngine()->getStateStack()->push(previous);
+        }
+        break;
+    case 1: {
+        bool equipping = mMode == 1;
+        if (equipping)
+            func_0019A4E8(true);
+        func_0019A9B8();
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festatecharequip", D_004607E8);
 
@@ -258,7 +459,68 @@ INCLUDE_RODATA("fe/festatecharequip", D_00460890);
 
 INCLUDE_RODATA("fe/festatecharequip", D_004608A0);
 
-INCLUDE_ASM("fe/festatecharequip", func_00199F20);
+INCLUDE_ASM("fe/festatecharequip", onWidgetMenu__17cFEStateCharEquipP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    int index = item;
+    switch (event) {
+    case 2:
+    case 3:
+        func_0019B618(0, 0);
+        return 1;
+    case 0:
+        if (index < mNumItems)
+        {
+            int flag = mItems[index]->mFlags & 4;
+            return flag != 0;
+        }
+        return 0;
+    case 1:
+        if (index == 0 || mNumItems == 0 || index < mNumItems)
+            return 1;
+        return 0;
+    case 6: {
+        int selected = static_cast<unsigned char>(mpMenu->getSelectedIndex());
+        if (selected < 0)
+            return 0x110;
+        if (selected < mNumItems) {
+            tUnknownEquipItem* entry = mItems[selected];
+            if (entry->mFlags & 0x20)
+                return 0x101;
+            bool equipping = mMode == 1;
+            if (equipping) {
+                int cost = entry->mCost;
+                if (cost > 0)
+                    cost *= 10;
+                // Both outcomes are accepted; retail still compares the price.
+                if (cost < mPrice)
+                    return 0x101;
+                break;
+            }
+            if (mRowWidth[selected - mpMenu->mScrollItemOffset] + mScrollValue <= D_004A18D8)
+                return 0x101;
+        }
+        return 0x110;
+    }
+    case 7:
+        if (mCurrentStackPos > 0) {
+            mCurrentStackPos--;
+            return 1;
+        }
+        break;
+    case 8:
+        if (mCanSwitchMode) {
+            func_0019A3D0();
+            return 0x101;
+        }
+        return 0x100;
+    case 9:
+        return 0x100;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharequip", func_0019A098__17cFEStateCharEquipPCc);
 #ifdef SKIP_ASM
@@ -312,7 +574,7 @@ void cFEStateCharEquip::func_0019A238()
     if (Unknown080)
         Unknown080->setVisible(true);
     SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(true);
-    UnknownAE0 = 1;
+    mCameraState = 1;
 }
 #endif
 
@@ -348,8 +610,8 @@ void cFEStateCharEquip::func_0019A3D0()
         if (mpBuyText)
             mpBuyText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
     }
-    Unknown120 = 0;
-    MEM_fill(Unknown0D0, D_004A11D0, sizeof(Unknown0D0));
+    mCurrentStackPos = 0;
+    MEM_fill(mFolderStack, D_004A11D0, sizeof(mFolderStack));
     updateHeading(D_004A11D0);
     func_0019B180(D_004A11D0);
     func_0019B618(1, 1);
@@ -456,7 +718,7 @@ void cFEStateCharEquip::func_0019A798()
             bool equipping = mMode == 1;
             const char* help;
             if (!equipping) {
-                if (UnknownAE4)
+                if (mCanSwitchMode)
                     help = "kT_HELPNoItemsCTM";
                 else
                     help = "kT_HELPBuyItemInCTM";
@@ -586,7 +848,51 @@ void cFEStateCharEquip::func_0019ACA0()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019AD18);
+INCLUDE_ASM("fe/festatecharequip", func_0019AD18__17cFEStateCharEquipi);
+#ifdef SKIP_ASM
+void cFEStateCharEquip::func_0019AD18(int delta)
+{
+    if (!mpMenu)
+        return;
+    if (delta < -6 || delta > 6) {
+        bool equipping = mMode == 1;
+        if (equipping)
+            func_0019B598();
+        else
+            func_0019B518();
+        return;
+    }
+    if (delta < 0) {
+        for (int i = 5; i >= -delta; i--) {
+            mpRowText[i]->setColour(mpRowText[i + delta]->mColour);
+            mpRowText[i]->setUnicodeString(mpRowText[i + delta]->getUnicodeString());
+            mpRowIcon[i]->setVisible(mpRowIcon[i + delta]->isVisible());
+        }
+        bool equipping = mMode == 1;
+        if (equipping) {
+            for (int i = 0; i < -delta; i++)
+                func_0019BA60(i);
+        } else {
+            for (int i = 0; i < -delta; i++)
+                func_0019B7E0(i);
+        }
+    } else if (delta > 0) {
+        for (int i = delta; i < 6; i++) {
+            mpRowText[i - delta]->setColour(mpRowText[i]->mColour);
+            mpRowText[i - delta]->setUnicodeString(mpRowText[i]->getUnicodeString());
+            mpRowIcon[i - delta]->setVisible(mpRowIcon[i]->isVisible());
+        }
+        bool equipping = mMode == 1;
+        if (equipping) {
+            for (int i = 6 - delta; i < 6; i++)
+                func_0019BA60(i);
+        } else {
+            for (int i = 6 - delta; i < 6; i++)
+                func_0019B7E0(i);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharequip", func_0019AFD0__17cFEStateCharEquipP14cUnknownBoltDBP13cBEProfileLibi);
 #ifdef SKIP_ASM
@@ -627,6 +933,63 @@ int cFEStateCharEquip::func_0019B098(cUnknownBoltDB* db, cBEProfileLib* profile,
 #endif
 
 INCLUDE_ASM("fe/festatecharequip", func_0019B180__17cFEStateCharEquipi);
+#ifdef SKIP_ASM
+int cFEStateCharEquip::func_0019B180(int folder)
+{
+    tUnknownCharBolt* list[525];
+    tUnknownBEInterface9* bolts = reinterpret_cast<tUnknownBEInterface9*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    cBEProfileLib* profile = bolts->func_0014AD28(mUserNum, mCategory);
+    int count = db->func_0014D7E8(mCategory, folder, list, -1, 0);
+    mNumItems = 0;
+    MEM_fill(mItems, 0, sizeof(mItems));
+    bool equipping = mMode == 1;
+    if (equipping) {
+        for (int i = 0; i < count; i++) {
+            tUnknownCharBolt* bolt = list[i];
+            if (!bolt->mName)
+                continue;
+            if (!(bolt->Unknown34 & 4)) {
+                if (!(bolt->Unknown34 & 0x20))
+                    continue;
+            }
+            int slot = profile->Unknown288[bolt->BoltID];
+            tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
+            if ((bolt->Unknown34 & 0x20) && !func_0019B098(db, profile, bolt->BoltID)) {
+                mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
+                mNumItems++;
+            } else if (!(bolt->Unknown34 & 0x20) && !(entry->Unknown2 & 2)
+                       && (Unknown0CC == -1 || Unknown0CC == bolt->Unknown02[0])) {
+                mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
+                mNumItems++;
+            }
+        }
+    } else {
+        tUnknownCharBolt** next = list;
+        for (int n = count; n != 0; n--) {
+            tUnknownCharBolt* bolt = *next++;
+            if (!bolt->mName)
+                continue;
+            if (!(bolt->Unknown34 & 4)) {
+                if (!(bolt->Unknown34 & 0x20))
+                    continue;
+            }
+            int slot = profile->Unknown288[bolt->BoltID];
+            tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
+            if (!(bolt->Unknown34 & 0x20)) {
+                if (!(entry->Unknown2 & 2))
+                    continue;
+            } else if (!func_0019AFD0(db, profile, bolt->BoltID)) {
+                continue;
+            }
+            mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
+            mNumItems++;
+        }
+    }
+    qsort(mItems, mNumItems, sizeof(mItems[0]), func_00198DA0);
+    return mNumItems;
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharequip", func_0019B458__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
