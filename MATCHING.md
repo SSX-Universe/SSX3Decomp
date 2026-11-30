@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,708 | 51.02% |
+| Matching | 7,720 | 51.10% |
 | Partial | 191 | 1.26% |
-| Not started | 7,208 | 47.71% |
+| Not started | 7,196 | 47.63% |
 | **Total** | **15,107** | |
 
-Code matched: 1,125,120 of 3,330,556 bytes (33.78%).
+Code matched: 1,125,792 of 3,330,556 bytes (33.80%).
 
 ## Per-file summary
 
@@ -156,6 +156,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
 | `ui/uilistbox` | 15 | 0 | 3 | 18 |
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
+| `ai/control/wipeoutcontrol` | 14 | 0 | 4 | 18 |
 | `be/beintoption` | 14 | 0 | 2 | 16 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
@@ -169,7 +170,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/parentmodifier` | 12 | 1 | 1 | 14 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
-| `ai/control/wipeoutcontrol` | 12 | 0 | 6 | 18 |
 | `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
@@ -185,6 +185,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
+| `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `ai/motion/groundmotion` | 9 | 1 | 0 | 10 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
@@ -204,7 +205,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/airpredictor` | 8 | 0 | 4 | 12 |
-| `ai/control/gatecontrol` | 8 | 0 | 2 | 10 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `bx/cubicspline` | 7 | 1 | 2 | 10 |
 | `camera/trigger/cameratriggervolumes` | 7 | 1 | 2 | 10 |
@@ -222,6 +222,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/worldlightman` | 8 | 0 | 4 | 12 |
 | `world/ps2chunkresolve` | 7 | 1 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
+| `ai/control/railslidecontrol` | 7 | 0 | 2 | 9 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 2 | 9 |
 | `ai/motion/wipeoutmotion` | 7 | 0 | 11 | 18 |
@@ -240,6 +241,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
 | `ai/aigroup` | 6 | 0 | 1 | 7 |
+| `ai/control/handplantcontrol` | 5 | 1 | 1 | 7 |
 | `ai/ridercontrol` | 6 | 0 | 5 | 11 |
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
@@ -256,7 +258,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/dnasman` | 6 | 0 | 4 | 10 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
-| `ai/control/railslidecontrol` | 5 | 0 | 4 | 9 |
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
 | `ai/motion/handplantmotion` | 4 | 1 | 3 | 8 |
 | `ai/player` | 5 | 0 | 5 | 10 |
@@ -281,7 +282,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/snowfall` | 5 | 0 | 6 | 11 |
 | `world/wscriptcache` | 5 | 0 | 3 | 8 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
-| `ai/control/handplantcontrol` | 3 | 1 | 3 | 7 |
+| `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
 | `ai/motion/railslidemotion` | 3 | 1 | 3 | 7 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `intersect/worldsphtree` | 4 | 0 | 4 | 8 |
@@ -298,7 +299,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentitycam` | 3 | 0 | 1 | 4 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/lensfx` | 3 | 0 | 9 | 12 |
-| `ai/control/naturalaircontrol` | 2 | 0 | 3 | 5 |
+| `ai/control/ubergrindcontrol` | 2 | 0 | 2 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `ai/ridercollide` | 2 | 0 | 14 | 16 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
@@ -23084,7 +23085,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/gatecontrol`
 
-8 matching, 0 partial, 2 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23096,26 +23097,32 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGateControl::gainFocus(eControlState)` | Matching | 98.77% | 328 |
 | `cGateControl::doGateLaunch(tGateCmd const &)` | Matching | 98.76% | 336 |
 | `cGateControl::update(tGateCmd const &)` | Matching | 97.92% | 192 |
+| `cGateControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cGateControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `ai/control/handplantcontrol`
 
-3 matching, 1 partial, 3 not started (7 total)
+5 matching, 1 partial, 1 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cHandplantControl::init(float, tIntersectInfo const &, bool)` | Matching | 99.97% | 128 |
 | `cHandplantControl::gainFocus(eControlState)` | Matching | 98.41% | 256 |
 | `cHandplantControl::playHandplantAnim(eHandplantMode, cHandplantControlState::eHandplantType)` | Partial | 98.08% | 256 |
+| `cHandplantControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cHandplantControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cHandplantControl::loseFocus(eControlState)` | Matching | 87.38% | 32 |
 
 ### `ai/control/naturalaircontrol`
 
-2 matching, 0 partial, 3 not started (5 total)
+4 matching, 0 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cNaturalAirControl::loseFocus(eControlState)` | Matching | 99.97% | 136 |
 | `cNaturalAirControl::gainFocus(eControlState)` | Matching | 99.93% | 272 |
+| `cNaturalAirControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cNaturalAirControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `ai/control/prewindcontrol`
 
@@ -23129,7 +23136,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/railslidecontrol`
 
-5 matching, 0 partial, 4 not started (9 total)
+7 matching, 0 partial, 2 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23137,6 +23144,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRailslideControl::gainFocus(eControlState)` | Matching | 99.90% | 40 |
 | `cRailslideControl::checkForUberGrind(int)` | Matching | 97.62% | 168 |
 | `cRailslideControl::playGainFocusAnim(bool)` | Matching | 97.62% | 168 |
+| `cRailslideControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cRailslideControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cRailslideControl::loseFocus(eControlState)` | Matching | 83.17% | 24 |
 
 ### `ai/control/resetcontrol`
@@ -23176,11 +23185,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/ubergrindcontrol`
 
-0 matching, 0 partial, 4 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUberGrindControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cUberGrindControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `ai/control/wipeoutcontrol`
 
-12 matching, 0 partial, 6 not started (18 total)
+14 matching, 0 partial, 4 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23196,6 +23210,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutControl::gainFocus(eControlState)` | Matching | 98.68% | 312 |
 | `cWipeoutControl::updateStuck` | Matching | 97.73% | 176 |
 | `cWipeoutControl::playWipeoutGroundImpactAnim` | Matching | 97.71% | 192 |
+| `cWipeoutControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cWipeoutControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `ai/dangerman`
 
