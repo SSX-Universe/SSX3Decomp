@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,902 | 45.69% |
-| Partial | 132 | 0.87% |
-| Not started | 8,073 | 53.44% |
+| Matching | 6,919 | 45.80% |
+| Partial | 134 | 0.89% |
+| Not started | 8,054 | 53.31% |
 | **Total** | **15,107** | |
 
-Code matched: 877,488 of 3,330,556 bytes (26.35%).
+Code matched: 879,512 of 3,330,556 bytes (26.41%).
 
 ## Per-file summary
 
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetconfig` | 103 | 1 | 40 | 144 |
 | `fe/festaterewards` | 98 | 0 | 22 | 120 |
 | `sound/ssxSpeech` | 90 | 4 | 8 | 102 |
-| `camera/script/scriptcontroller` | 89 | 4 | 9 | 102 |
+| `camera/script/scriptcontroller` | 90 | 3 | 9 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `be/beintreward` | 88 | 1 | 12 | 101 |
@@ -73,6 +73,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/speechsys` | 34 | 2 | 6 | 42 |
 | `world/worldcache` | 34 | 2 | 4 | 40 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
+| `camera/race/racealgorithms` | 30 | 5 | 13 | 48 |
 | `sound/bankmonitor` | 35 | 0 | 5 | 40 |
 | `ui/uiscreen` | 35 | 0 | 3 | 38 |
 | `ai/rideranim` | 33 | 1 | 3 | 37 |
@@ -126,7 +127,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistatestack` | 15 | 2 | 5 | 22 |
 | `animation/gameanimmap` | 16 | 0 | 6 | 22 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
-| `camera/race/racealgorithms` | 14 | 2 | 32 | 48 |
 | `camera/race/racecontroller` | 16 | 0 | 3 | 19 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
@@ -24399,8 +24399,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRailslideMotion::gainFocus(eMotionState)` | Matching | 99.97% | 160 |
+| `cRailslideMotion::getRailUpNorm(t4Vector const &)` | Partial | 98.47% | 552 |
 | `cRailslideMotion::setCrookedAngle(t4Vector const &)` | Partial | 98.11% | 360 |
-| `cRailslideMotion::getRailUpNorm(t4Vector const &)` | Partial | 97.34% | 552 |
 | `cRailslideMotion::loseFocus(eMotionState)` | Matching | 93.69% | 64 |
 
 ### `ai/motion/staticmotion`
@@ -25709,26 +25709,45 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/racealgorithms`
 
-14 matching, 2 partial, 32 not started (48 total)
+30 matching, 5 partial, 13 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cChaseAlgorithm::setTarget(cRiderCameraTarget *)` | Matching | 100.00% | 8 |
 | `cLookAtChaseAlgorithm::~cLookAtChaseAlgorithm(void)` | Matching | 100.00% | 144 |
 | `func_00162560()` | Matching | 100.00% | 8 |
+| `cLookAtChaseAlgorithm::updateLateralShift(cChaseSetup const &, float, float)` | Matching | 100.00% | 280 |
 | `func_001635C0()` | Matching | 100.00% | 8 |
+| `func_001635D8()` | Matching | 100.00% | 8 |
+| `func_001635E0()` | Matching | 100.00% | 8 |
+| `func_00164868()` | Matching | 100.00% | 8 |
 | `cLookAtChaseAlgorithm::getPose` | Matching | 100.00% | 24 |
 | `cLookAtChaseAlgorithm::setupCameraShake(float, float, float)` | Matching | 99.99% | 648 |
 | `cLookAtChaseAlgorithm::setupHandplantBlend(cChaseSetup &)` | Matching | 99.97% | 136 |
+| `cLookAtChaseAlgorithm::calcPitchHeading(bool)` | Matching | 99.97% | 632 |
 | `cLookAtChaseAlgorithm::updateFOVWithSpeed(cChaseSetup const &, float, float, float, float)` | Matching | 99.92% | 160 |
+| `func_001635E8()` | Matching | 99.50% | 8 |
+| `func_001635F0()` | Matching | 99.50% | 8 |
+| `func_00164870()` | Matching | 99.50% | 8 |
 | `cLookAtChaseAlgorithm::setupHalfPipeCam(cChaseSetup &)` | Matching | 98.84% | 352 |
+| `cLookAtChaseAlgorithm::cLookAtChaseAlgorithm(void)` | Matching | 98.71% | 320 |
 | `cLookAtChaseAlgorithm::updateRotation(float)` | Partial | 98.48% | 368 |
+| `cLookAtChaseAlgorithm::setupInitialCamDir(float, float)` | Matching | 98.33% | 240 |
+| `cLookAtChaseAlgorithm::updateCamTargetLate(cChaseSetup const &, float, float, float, float, float)` | Partial | 97.90% | 232 |
 | `cLookAtChaseAlgorithm::updateAlgorithm(bool)` | Matching | 96.67% | 120 |
 | `cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 96.67% | 120 |
 | `cLookAtChaseAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
 | `cLookAtChaseAlgorithm::updatePitchBlending(float, float, float, float)` | Partial | 95.44% | 656 |
+| `func_001673B8(void*, ...)` | Matching | 93.75% | 64 |
+| `cLookAtChaseAlgorithm::updateFollowDistance(cChaseSetup const &, float, float, float, float, float, float, float)` | Partial | 92.67% | 328 |
+| `cPIDFilter::reset(float)` | Matching | 91.67% | 48 |
+| `cLookAtChaseAlgorithm::updateDropWithSpeed(cChaseSetup const &, float, float, float, float, float)` | Partial | 91.20% | 320 |
 | `cLookAtChaseAlgorithm::updateDebugCam` | Matching | 87.50% | 32 |
 | `cLookAtChaseAlgorithm::updateCamTarget(cChaseSetup const &)` | Matching | 75.00% | 16 |
+| `func_001635C8()` | Matching | 75.00% | 16 |
+| `cPIDFilter::getDefaultProportionFactor` | Matching | 74.75% | 16 |
+| `cPIDFilter::getDefaultErrorHistoryFactor` | Matching | 74.75% | 16 |
+| `cPIDFilter::getDefaultDerrivativeFactor` | Matching | 74.75% | 16 |
 
 ### `camera/race/racecontroller`
 
@@ -25769,7 +25788,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptcontroller`
 
-89 matching, 4 partial, 9 not started (102 total)
+90 matching, 3 partial, 9 not started (102 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25822,6 +25841,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptAlgorithm::setScriptObj(cScriptObjCamera *)` | Matching | 100.00% | 8 |
 | `cScriptAlgorithm::getScriptObj` | Matching | 100.00% | 8 |
 | `cScriptManualAlgorithm::cScriptManualAlgorithm(void)` | Matching | 100.00% | 96 |
+| `cLookAtChaseAlgorithm::verify` | Matching | 99.99% | 328 |
 | `cLookBackChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
 | `cMidRightChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
 | `cMidLeftChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
@@ -25830,15 +25850,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMidLeftChaseAlgorithm::update` | Matching | 99.64% | 480 |
 | `cScriptCameraController::addCamera(cScriptObjCamera *)` | Matching | 98.29% | 328 |
 | `cScriptCameraController::~cScriptCameraController(void)` | Matching | 97.92% | 192 |
-| `cLookAtChaseAlgorithm::verify` | Partial | 97.78% | 328 |
 | `cScriptAlgorithm::cScriptAlgorithm(void)` | Matching | 97.17% | 144 |
-| `cLazyChaseAlgorithm::update` | Partial | 94.52% | 464 |
+| `cLazyChaseAlgorithm::update` | Partial | 95.56% | 464 |
+| `cLazyChaseAlgorithm::snap(int)` | Partial | 95.00% | 328 |
 | `cLazyChaseAlgorithm::cLazyChaseAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cLookBackChaseAlgorithm::cLookBackChaseAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cMidRightChaseAlgorithm::cMidRightChaseAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cMidLeftChaseAlgorithm::cMidLeftChaseAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cLookBackChaseAlgorithm::update` | Partial | 93.56% | 624 |
-| `cLazyChaseAlgorithm::snap(int)` | Partial | 93.34% | 328 |
 | `cMidRightChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
 | `cMidLeftChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
 | `cScriptCameraController::addAlgorithm(cCameraAlgorithm *, bool)` | Matching | 90.00% | 40 |
@@ -28607,9 +28626,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFlexBridgeNode::~cFlexBridgeNode(void)` | Matching | 99.85% | 312 |
 | `cFlexBridgeNode::cFlexBridgeNode(int, tInstanceRecord *, tMakeFlexBridgeData *)` | Matching | 98.89% | 400 |
+| `cFlexBridgeNode::updateIntersectInfo(tIntersectInfo &)` | Partial | 98.45% | 408 |
 | `cFlexBridgeNode::cFlexBridgeNode(int, cBxReplayFrame *)` | Matching | 96.76% | 136 |
 | `cFlexBridgeNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Partial | 95.87% | 664 |
-| `cFlexBridgeNode::updateIntersectInfo(tIntersectInfo &)` | Partial | 95.35% | 408 |
 | `cFlexBridgeNode::initSpringNodes` | Partial | 83.17% | 256 |
 
 ### `object/flexrailnode`
