@@ -89,6 +89,7 @@ int func_003B5B68(int* base);          // returns the memory's size and stores i
 // System
 void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
+void func_003BC6B8(int handle, int bend); // sets a playing sound's pitch bend
 void SNDSYS_add100hzclient(void (*callback)());
 
 // Speech events

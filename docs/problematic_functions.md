@@ -922,3 +922,9 @@ loads it first, so the copy and the qmtc2 use other registers (v1/a0 for v0/v1).
 init, a const local, a separate assignment (worse), `info.Inorm * -1.0f` and the PSP's unary minus (same).
 include/vector.h was on hold (bulletin 103/106), so a clobber on the binary operator- wasn't tried.
 
+
+## sound/crowdsys: `__21tUnknownCrowdInstance` (98.77%)
+
+The crowd instance constructor. Same size; in the loop over the three entries at 0xE0 retail keeps `this` as the
+loop pointer (offsets 0xE0..0x100), ours keeps `this + 0xE0`. Tried: indexed stores (four induction pointers),
+a do-while, a reset() member on the entry, a helper on the instance and a reference to the entry (the version kept).

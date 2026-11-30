@@ -479,3 +479,4 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 ## replay/playbackman playback file path (2026-11-30)
 
 - `D_004A3414` is the sprintf format and `D_004A3430` its first string argument in cPlaybackMan::load (with the directory `D_004A3410`, the location and the mission ID).
+- sound/crowdsys: The OPTS_ methods of cSndPlayOpts are header inlines (July 17 has a .gnu.linkonce section for each). tUnknownConfigFile (0x2A77F8-0x2A8070) reads CROWD.INF; cCrowdSys::func_002A7468 / func_002A7678 open and play a level of options, func_002A8450 / func_002A86B8 (_Unknown) load and play a crowd file. tUnknownCrowdInstance::func_002A68B0 is the bank-monitor callback that swells the loop\x27s pitch bend.
