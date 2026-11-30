@@ -9,6 +9,17 @@ struct tAIFwdDiff;
 class cWorldIntersectType;
 struct tIntersectInfo;
 struct tIntHint;
+struct tInstanceRecord;
+struct tSplineSegmentRecord;
+struct tBoundBox;
+
+// PSP names and signatures.
+namespace intersect {
+// Intersects the test with one instance, writing up to max hits to info; returns the number of hits.
+int instanceIntersect(cWorldIntersectType& test, tInstanceRecord* inst, tIntersectInfo* info, int max, int flags);
+int staticSplineSegmentIntersect(tSplineSegmentRecord* segment, const tBoundBox& box, const t4Vector& pos,
+                                 bool& hit, float& dist, tIntersectInfo* info);
+} // namespace intersect
 
 // Caches forward-difference data for the AI's terrain tests. Only what decompiled code uses is declared.
 class cAIFwdDiffCache {
@@ -39,8 +50,8 @@ public:
     float staticObjectIntersect(cWorldIntersectType& test, tIntersectInfo& info, bool unknown);
     void initTheAIFwdDiffCache();
     void purgeTheAIFwdDiffCache();
-    // Intersects the terrain along the test (PSP name and signature).
-    void terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info, tIntHint* hint);
+    // Returns the parameter of the terrain hit nearest the test's ideal one and copies that hit to info, or -1 (PSP name).
+    float terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info, tIntHint* hint);
     // Finds the ground below a point (PSP name and signature); false when there is none.
     bool getGroundHeight(const t4Vector& pos, t4Vector& groundPos, t4Vector& groundNormal);
 
