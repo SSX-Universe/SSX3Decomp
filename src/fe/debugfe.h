@@ -85,70 +85,6 @@ public:
     /* 0x8C44 */ char Unknown8C44[0x4];
 };
 
-// The debug lobby page (class name from the PAL build's mangled template names).
-class cDebugLobbyScreen : public cDebugScreen {
-public:
-    cDebugLobbyScreen();
-    virtual ~cDebugLobbyScreen();
-    virtual void update();
-    void func_0017DB18(); // unnamed; the last step of update
-    // Closes every menu, keeps both texts as the lobby's account name and second account text, then connects.
-    void func_0017E118(const char* first, const char* second);
-    void func_0017E2F8(const char* room); // closes every menu, then joins the room without a password
-    void func_0017E418(const char* message); // closes every menu, opens the one at 0x1044, then sends the text
-    void func_0017E030(const char* first, const char* second); // closes every menu, then passes both texts on
-    void func_0017E3B8(); // closes every menu and opens the one at 0x1534
-    void func_0017E368(); // closes every menu
-
-    // What RoomMenu runs when a user or the chat item is chosen (names from the mangled template arguments).
-    struct OnSelectUser {
-        /* 0x0 */ cDebugLobbyScreen* Screen;
-    };
-    struct OnChat {
-        /* 0x0 */ cDebugLobbyScreen* Screen;
-    };
-    void func_0017E490(); // run when a challenge is accepted
-    void func_0017E4F0(); // run when a challenge is declined
-
-    // What ChallengeResponseMenu runs for its two items (names from the mangled template arguments).
-    struct OnAcceptChallenge {
-        /* 0x0 */ cDebugLobbyScreen* Screen;
-    };
-    struct OnDeclineChallenge {
-        /* 0x0 */ cDebugLobbyScreen* Screen;
-    };
-    void func_0017E558(); // closes every menu and opens the one at 0x1044
-    void func_0017E228(int id); // closes every menu, then passes the chosen item's ID on
-    void func_0017E1C0(const char* name); // closes every menu, then passes the new persona's name on
-    void func_0017E290(int id); // like func_0017E228 and func_0017E1C0, for the chosen persona
-
-    // The callbacks the lobby's menus run (names from the mangled template arguments).
-    struct OnCreate { // AccountDetailsMenu
-        /* 0x0 */ cDebugLobbyScreen* Screen;
-    };
-    struct OnAbortChallenge { // AbortMenu
-        /* 0x0 */ cDebugLobbyScreen* Screen;
-    };
-    struct OnDeletePersona { // DeletePersonaMenu
-        /* 0x0 */ cDebugLobbyScreen* Screen;
-    };
-    struct OnCreatePersona { // CreatePersonaMenu
-        /* 0x0 */ cDebugLobbyScreen* Screen;
-    };
-    struct OnSelectPersona { // PersonaMenu (with OnCreatePersona and OnDeletePersona)
-        /* 0x0 */ cDebugLobbyScreen* Screen;
-    };
-
-    /* 0x0004 */ int Unknown0004; // which page the lobby shows (each handler sets its own value)
-    /* 0x0008 */ cMenuSys MenuSys;
-    /* 0x0070 */ char Unknown0070[0xFD4];
-    /* 0x1044 */ char Unknown1044[0x4F0]; // the menu the handlers open while they wait starts here
-    /* 0x1534 */ char Unknown1534[0x6D0]; // the menu func_0017E3B8 opens starts here
-    /* 0x1C04 */ cBXString Unknown1C04; // the two texts func_0017E118 keeps
-    /* 0x1C08 */ cBXString Unknown1C08;
-    /* 0x1C0C */ cBXString Unknown1C0C; // the other player of a challenge
-};
-
 // A menu with one "Continue" item (class name from the July 17 prototype's _vt$12ContinueMenu and
 // _$_12ContinueMenu sections; its destructor is implicit).
 class ContinueMenu : public cMenu {
@@ -195,10 +131,12 @@ public:
 template <class TSelect, class TCreate, class TDelete>
 class PersonaMenu : public cMenu {
 public:
+    PersonaMenu(const TSelect& select, const TCreate& create, const TDelete& remove);
     virtual tMIR onCommand(cMenuItem* item, int command);
 
     /* 0x130 */ char Unknown130[0x3B0];
     /* 0x4E0 */ TSelect SelectCallback;
+    /* 0x4E4 */ char Unknown4E4[0xFC]; // size 0x5E0 (cDebugLobbyScreen's layout)
 };
 
 // A menu with two text items for an account's details (name from the mangled symbols). Only the callback and
@@ -220,10 +158,12 @@ public:
 template <class TSelect, class TChat>
 class RoomMenu : public cMenu {
 public:
+    RoomMenu(const TSelect& select, const TChat& chat);
     virtual tMIR onCommand(cMenuItem* item, int command);
 
     /* 0x130 */ TSelect SelectCallback;
     /* 0x134 */ TChat ChatCallback;
+    /* 0x138 */ char Unknown138[0x3B8]; // size 0x4F0 (cDebugLobbyScreen's layout)
 };
 
 // The accept (item 0) or decline (item 1) menu for a challenge (name from the mangled symbols). Only the two
@@ -231,10 +171,135 @@ public:
 template <class TAccept, class TDecline>
 class ChallengeResponseMenu : public cMenu {
 public:
+    ChallengeResponseMenu(const TAccept& accept, const TDecline& decline);
     virtual tMIR onCommand(cMenuItem* item, int command);
 
     /* 0x130 */ TAccept AcceptCallback;
     /* 0x134 */ TDecline DeclineCallback;
+    /* 0x138 */ char Unknown138[0xB4]; // size 0x1EC (cDebugLobbyScreen's layout)
+};
+
+// The account menu (name from the mangled symbols). Only its size (0x594) is known.
+template <class TCreate, class TLogin>
+class AccountMenu : public cMenu {
+public:
+    AccountMenu(const TCreate& create, const TLogin& login);
+
+    /* 0x130 */ char Unknown130[0x464];
+};
+
+// The lobby's room list (name from the mangled symbols). Only its size (0x318) is known.
+template <class TCallback>
+class LobbyMenu : public cMenu {
+public:
+    LobbyMenu(const TCallback& callback);
+
+    /* 0x130 */ char Unknown130[0x1E8];
+};
+
+// The lobby's chat page (name from the mangled symbols). Only its size (0x38C) is known.
+template <class TCallback>
+class ChatMenu : public cMenu {
+public:
+    ChatMenu(const TCallback& callback);
+
+    /* 0x130 */ char Unknown130[0x25C];
+};
+
+// The debug lobby page (class name from the PAL build's mangled template names).
+class cDebugLobbyScreen : public cDebugScreen {
+public:
+    cDebugLobbyScreen();
+    virtual ~cDebugLobbyScreen();
+    virtual void update();
+    void func_0017DB18(); // unnamed; the last step of update
+    // Unnamed: keeps a lobby result and moves the page on from the one that was waiting for it (most pages then
+    // show the continue menu; page 5 logs in straight away under -autolobby).
+    void func_0017DA30(int result);
+    // Closes every menu, keeps both texts as the lobby's account name and second account text, then connects.
+    void func_0017E118(const char* first, const char* second);
+    void func_0017E2F8(const char* room); // closes every menu, then joins the room without a password
+    void func_0017E418(const char* message); // closes every menu, opens the one at 0x1044, then sends the text
+    void func_0017E030(const char* first, const char* second); // closes every menu, then passes both texts on
+    void func_0017E3B8(); // closes every menu and opens the one at 0x1534
+    void func_0017E368(); // closes every menu
+
+    // What RoomMenu runs when a user or the chat item is chosen (names from the mangled template arguments).
+    struct OnSelectUser {
+        OnSelectUser(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnChat {
+        OnChat(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    void func_0017E490(); // run when a challenge is accepted
+    void func_0017E4F0(); // run when a challenge is declined
+
+    // What ChallengeResponseMenu runs for its two items (names from the mangled template arguments).
+    struct OnAcceptChallenge {
+        OnAcceptChallenge(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnDeclineChallenge {
+        OnDeclineChallenge(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    void func_0017E558(); // closes every menu and opens the one at 0x1044
+    void func_0017E228(int id); // closes every menu, then passes the chosen item's ID on
+    void func_0017E1C0(const char* name); // closes every menu, then passes the new persona's name on
+    void func_0017E290(int id); // like func_0017E228 and func_0017E1C0, for the chosen persona
+
+    // The callbacks the lobby's menus run (names from the mangled template arguments).
+    // The callbacks of the account, lobby and chat menus (names from the mangled template arguments).
+    struct OnLogin {
+        OnLogin(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnSelectRoom {
+        OnSelectRoom(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnMessage {
+        OnMessage(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnCreate { // AccountDetailsMenu
+        OnCreate(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnAbortChallenge { // AbortMenu
+        OnAbortChallenge(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnDeletePersona { // DeletePersonaMenu
+        OnDeletePersona(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnCreatePersona { // CreatePersonaMenu
+        OnCreatePersona(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnSelectPersona { // PersonaMenu (with OnCreatePersona and OnDeletePersona)
+        OnSelectPersona(cDebugLobbyScreen* screen) : Screen(screen) {}
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+
+    /* 0x0004 */ int Unknown0004; // which page the lobby shows (each handler sets its own value)
+    /* 0x0008 */ cMenuSys MenuSys;
+    /* 0x0070 */ AccountMenu<OnCreate, OnLogin> mAccountMenu;
+    /* 0x0604 */ ContinueMenu mContinueMenu;
+    /* 0x074C */ PersonaMenu<OnSelectPersona, OnCreatePersona, OnDeletePersona> mPersonaMenu;
+    /* 0x0D2C */ LobbyMenu<OnSelectRoom> mLobbyMenu;
+    /* 0x1044 */ RoomMenu<OnSelectUser, OnChat> mRoomMenu; // the menu the handlers open while they wait
+    /* 0x1534 */ ChatMenu<OnMessage> mChatMenu; // the menu func_0017E3B8 opens
+    /* 0x18C0 */ ChallengeResponseMenu<OnAcceptChallenge, OnDeclineChallenge> mChallengeMenu;
+    /* 0x1AAC */ AbortMenu<OnAbortChallenge> mAbortMenu;
+    /* 0x1C04 */ cBXString Unknown1C04; // the two texts func_0017E118 keeps
+    /* 0x1C08 */ cBXString Unknown1C08;
+    /* 0x1C0C */ cBXString Unknown1C0C; // the other player of a challenge
+    /* 0x1C10 */ char Unknown1C10[0x4];
+    /* 0x1C14 */ int Unknown1C14; // the last result func_0017DA30 was given
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
@@ -256,5 +321,12 @@ public:
     /* 0x20 */ int BoxTID;
     /* 0x24 */ cHeartBeat HeartBeat;
 };
+
+// Unnamed: in a network game, connects to the other test machine (its address depends on this machine's own),
+// waits for the channel, then starts the game session and VoIP. The debug menu's update calls it.
+void func_0017D0A8();
+
+// The debug lobby page while it exists (unnamed; the constructor sets it and the destructor clears it).
+extern cDebugLobbyScreen* D_004A4E90;
 
 #endif

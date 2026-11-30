@@ -1,0 +1,13 @@
+#ifndef ONLINE_VOIPMAN_H
+#define ONLINE_VOIPMAN_H
+
+#include "common.h"
+
+// The VoIP manager's functions (online/voipman and the _Unknown units after it). No PSP or July 17 names; see
+// docs/unnamed_symbols.md. Each takes the VoIP object (D_004A33F4, declared in network/gamecomm.h).
+// Starts VoIP with the machine's local address (the debug menu's network game setup).
+void func_00266D58(void* voip, unsigned int address);
+// Called right after func_00266D58.
+void func_00266E30(void* voip);
+
+#endif /* ONLINE_VOIPMAN_H */
