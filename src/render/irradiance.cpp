@@ -293,4 +293,16 @@ INCLUDE_RODATA("render/irradiance", D_00492E80);
 INCLUDE_RODATA("render/irradiance", D_00492E90);
 
 INCLUDE_ASM("render/irradiance", Purge__19cIrradianceDataBase);
+#ifdef SKIP_ASM
+void cIrradianceDataBase::Purge()
+{
+    if (mNumItem != 0) {
+        delete[] mIrradianceNames;
+        delete[] reinterpret_cast<char*>(mIrradianceArray);
+        mIrradianceNames = 0;
+        mIrradianceArray = 0;
+        mNumItem = 0;
+    }
+}
+#endif
 

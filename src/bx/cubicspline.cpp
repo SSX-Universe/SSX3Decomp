@@ -81,6 +81,23 @@ void cCubicSplineInterpolant::purge()
 #endif
 
 INCLUDE_ASM("bx/cubicspline", addPoint__23cCubicSplineInterpolantff);
+#ifdef SKIP_ASM
+void cCubicSplineInterpolant::addPoint(float x, float y)
+{
+    // The points go into the splines' A/B until the last one, which lands in the last spline's C/D and
+    // completes the set.
+    if (LoadingIndex == NumSplines) {
+        CubicSplines[LoadingIndex - 1].C = x;
+        CubicSplines[LoadingIndex - 1].D = y;
+        calculateSplines();
+        Loaded = 1;
+    } else {
+        CubicSplines[LoadingIndex].A = x;
+        CubicSplines[LoadingIndex].B = y;
+        LoadingIndex++;
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/cubicspline", calculateSplines__23cCubicSplineInterpolant);
 

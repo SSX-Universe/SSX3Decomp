@@ -11,6 +11,16 @@ INCLUDE_ASM("ai/ridercollide", doObjectCollision__6cRiderP15tInstanceRecordRC12t
 INCLUDE_ASM("ai/ridercollide", reactToCollision__6cRiderRC12tCollideInfo12eSurfaceType);
 
 INCLUDE_ASM("ai/ridercollide", moveFromCollision__6cRiderRC8t4Vector);
+#ifdef SKIP_ASM
+void cRider::moveFromCollision(const t4Vector& offset)
+{
+    Orientation.P += offset;
+    ResolveOffset += offset;
+    SphereTree->ApplyOffset(offset);
+    BoundBox.MinPoint += offset;
+    BoundBox.MaxPoint += offset;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", turnFromCollision__6cRiderRC14tIntersectInfo);
 

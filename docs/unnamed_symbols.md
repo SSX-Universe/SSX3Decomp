@@ -570,3 +570,9 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - Award popups called by cBERewardInterface::awardUser and calculateUserTrackMedalRewards (_Unknown stubs): `func_001E1C10(peak)`, `func_001E1DD0(peak, gameEvent, n)`, `func_001E2370(peak)`, `func_001E2428(n)`, `func_001E2518()`, `func_001E2578()`, `func_001E38B8(profile)`.
 - dirtysock lobbyapi (asm/2E86A8.s, not split): `func_003E8B10(ref, tag, request, callback, userData)` queues a lobby request with a reply callback and returns its id; LobbyMan::func_0025B608 calls it. SSX 3's lobbyapi.o does not line up with Burnout 3's by size, so its real name is still unknown.
 - online/lobbyman: `D_004A2F18` and `D_004A2F20` (unit data returned by address by func_00259198 and func_002591A8, like func_002591B8's); purpose unknown.
+- online/lobbyman: `func_002591D0()` returns the object at SSXApp->[0x7C] + 0xB5ABC (its first word is checked);
+  `func_00263BA8(object, mode)` shuts it down (closes a comm channel); LobbyMan::onconnectionmsg calls it with 2
+  on a 'disc' message. The ErrorEvent vtable is `D_00481290` (type 0x102 with the lobby's error code; the July 17
+  order says ErrorEvent rather than BuddyErrorEvent, but it isn't confirmed).
+- online/lobbyman: LobbyMan `func_0025CFE0()` builds a tag-field request from the current room name (Unknown80)
+  with D_004A3108 as the tag; onpersonaselected calls it before posting event 0xDA.

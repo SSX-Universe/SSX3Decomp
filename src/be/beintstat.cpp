@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/beintstat.h"
+#include "be/beintplayer.h"
 #include "bx/memman.h"
 
 INCLUDE_ASM("be/beintstat", getThis__16cBEStatInterface);
@@ -584,4 +585,24 @@ float cBEStatInterface::getTrickAttrib(int rider, int level) const
 #endif
 
 INCLUDE_ASM("be/beintstat", shouldCelebrateTrick__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+// 94%: same logic; the clamp to 10 compares the other way round; see docs/problematic_functions.md
+bool cBEStatInterface::shouldCelebrateTrick(int rider, int trick) const
+{
+    if (cBENewPlayerInterface::isMissionMan(rider))
+        return false;
+    // the trick score a rider needs to celebrate, by stat level
+    int minScore[11] = { 3000, 5000, 7000, 9000, 12000, 15000, 20000, 25000, 30000, 40000, 50000 };
+    int level = getStatLevel(rider) - 1;
+    int index;
+    if (level >= 0) {
+        index = level;
+        if (10 < index)
+            index = 10;
+    } else {
+        index = 0;
+    }
+    return trick >= minScore[index];
+}
+#endif
 

@@ -134,6 +134,11 @@ struct tUnknownNetAccount {
 
 // The online lobby (names from the July 17 prototype). Only the members and methods used by decompiled code
 // are declared.
+// The object at SSXApp->[0x7C] + 0xB5ABC and a call on it with a mode (2 on a lobby disconnect). Unnamed; see
+// docs/unnamed_symbols.md.
+void* func_002591D0();
+void func_00263BA8(void* object, int mode);
+
 class LobbyMan {
 public:
     // Members found by their callers passing the instance or their own this (argument types provisional, from
@@ -198,6 +203,7 @@ public:
     void onranklistupdate(LobbyApiMsgT* msg);
     void onchatmsg(LobbyApiMsgT* msg);
     void onconnectionmsg(LobbyApiMsgT* msg);
+    void func_0025CFE0(); // sends the current room name (Unknown80) in a tag-field request; see docs/unnamed_symbols.md
     void onplaymsg(LobbyApiMsgT* msg);
     void onlobbyconnect(LobbyApiMsgT* msg);
     void onaccountcreated(LobbyApiMsgT* msg);
@@ -232,7 +238,8 @@ public:
     /* 0x04 */ char Unknown04[0x4];
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
-    /* 0x10 */ char Unknown10[0x30];
+    /* 0x10 */ int Unknown10; // set when the lobby disconnects
+    /* 0x14 */ char Unknown14[0x2C];
     /* 0x40 */ int mRequestId; // what the lobby library returned for the last request (func_0025B608)
     /* 0x44 */ char Unknown44[0x4];
     /* 0x48 */ cBXString Unknown48; // the debug lobby's two account texts

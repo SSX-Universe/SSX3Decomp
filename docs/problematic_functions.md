@@ -1119,3 +1119,18 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 - **Differs:** float register allocation only: retail loads D into $f4 before A and B and keeps dx*dx in $f2;
   ours swaps which of $f1/$f4 hold B and dx*dx. Same loads, multiplies and adds in the same order.
 - **Tried:** the plain polynomial `A*dx*dx*dx + B*dx*dx + C*dx + D`, `dx2 * B`, reusing `x` for dx.
+## be/beintstat: shouldCelebrateTrick__C16cBEStatInterfaceii
+
+- **Best:** 94.1% (level = getStatLevel - 1; `if (level >= 0) { index = level; if (10 < index) index = 10; }
+  else index = 0;`, then the 11-entry local score table).
+- **Differs:** retail builds the upper clamp as `slt v0, 10, index; movn index, 10, v0`; ours gives
+  `slti v0, index, 11; movz`. The table's address is our own .rodata until beintstat owns D_0045A2B0.
+- **Tried:** if/else-if clamp (89%), ternary min in the else branch (87%), clamp inside the `>= 0` branch (94%).
+## online/lobbyman: onNewsRetrieved__8LobbyManP12LobbyApiMsgT
+
+- **Best:** 79.5% (the onaccountedited shape with the error code read into a local first).
+- **Differs:** retail is 0x130 bytes, ours 0x108: retail keeps both list inserts nearly whole (the success branch
+  jumps into the error branch's tail one instruction late) and holds the type 0xE8 in $s0; the near-identical
+  onaccountedited/onpersonaselected match, so something in this function's source differs (maybe a second local
+  or a different event constructor).
+- **Tried:** a `type` local (78%), one push_back of an Event* chosen in the branches (44%).

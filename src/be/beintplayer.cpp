@@ -712,4 +712,13 @@ INCLUDE_ASM("be/beintplayer", func_00147BB0);
 INCLUDE_ASM("be/beintplayer", func_00147C40);
 
 INCLUDE_ASM("be/beintplayer", getDifficultyLevel__C21cBENewPlayerInterfaceb);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::getDifficultyLevel(bool race) const
+{
+    int character = cBELibrary::getCharacterID(0);
+    if (race)
+        return cBELibrary::profileLib[0][character].RaceDifficulty;
+    return cBELibrary::profileLib[0][character].FreestyleDifficulty;
+}
+#endif
 

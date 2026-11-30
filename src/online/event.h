@@ -25,6 +25,16 @@ public:
 // Retail adds two classes July 17 lacks: 0x2680A8 (0x10, type 0xDE, two strings) and 0x2683F0 (0x10, 0x102, one
 // string). Their layouts and hierarchy aren't declared yet.
 
+// A lobby request that failed (type 0x102), with the lobby's error code. Size 0xC.
+class ErrorEvent : public Event {
+public:
+    ErrorEvent(int error) : Event(0x102), Error(error) {}
+    virtual ~ErrorEvent();
+    virtual Event* clone() const;
+
+    /* 0x8 */ int Error;
+};
+
 // A news event (type 0xE2). Size 0xC.
 class NewsEvent : public Event {
 public:

@@ -75,8 +75,6 @@ void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSi
                    int first, int step);
 int func_00265CB0(tUnknownLoginState* login);
 void func_001AFA60(cUIScreen* screen, void* data);
-void* func_002591D0();
-void func_00263BA8(void* object, int unknown);
 void func_00256088();
 void func_00264F88(int handle, void* character);
 void func_00265018(int handle, void* character);

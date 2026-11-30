@@ -68,6 +68,17 @@ void LobbyMan::onincomingmsg(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", onconnectionmsg__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+void LobbyMan::onconnectionmsg(LobbyApiMsgT* msg)
+{
+    if (msg->Kind == 'disc') {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x115));
+        Unknown10 = 1;
+        if (*static_cast<int*>(func_002591D0()) != 0)
+            func_00263BA8(func_002591D0(), 2);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onuserlistupdate__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -153,6 +164,16 @@ INCLUDE_ASM("online/lobbyman", onaccountcreated__8LobbyManP12LobbyApiMsgT);
 INCLUDE_ASM("online/lobbyman", func_0025BF18__8LobbyManP18tUnknownNetAccount);
 
 INCLUDE_ASM("online/lobbyman", onaccountedited__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+void LobbyMan::onaccountedited(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    if (msg->Error == 0)
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xCE));
+    else
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025C1E0__8LobbyManPCc);
 #ifdef SKIP_ASM
@@ -168,6 +189,16 @@ void LobbyMan::func_0025C1E0(const char* name)
 #endif
 
 INCLUDE_ASM("online/lobbyman", onlostaccountrequestsent__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+void LobbyMan::onlostaccountrequestsent(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    if (msg->Error == 0)
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xCF));
+    else
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025C3F8__8LobbyManPCc);
 #ifdef SKIP_ASM
@@ -183,6 +214,16 @@ void LobbyMan::func_0025C3F8(const char* name)
 #endif
 
 INCLUDE_ASM("online/lobbyman", onlostpasswordrequestsent__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+void LobbyMan::onlostpasswordrequestsent(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    if (msg->Error == 0)
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xD2));
+    else
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025C610__8LobbyMan);
 
@@ -195,8 +236,20 @@ INCLUDE_ASM("online/lobbyman", func_0025CD28__8LobbyMani);
 INCLUDE_ASM("online/lobbyman", func_0025CD50);
 
 INCLUDE_ASM("online/lobbyman", onpersonaselected__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+void LobbyMan::onpersonaselected(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    if (msg->Error == 0) {
+        func_0025CFE0();
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xDA));
+    } else {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+    }
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_0025CFE0);
+INCLUDE_ASM("online/lobbyman", func_0025CFE0__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", onpersonacreated__8LobbyManP12LobbyApiMsgT);
 
@@ -269,6 +322,19 @@ INCLUDE_ASM("online/lobbyman", onAbuseReportReceived__8LobbyManP12LobbyApiMsgT);
 INCLUDE_ASM("online/lobbyman", func_0025DF00);
 
 INCLUDE_ASM("online/lobbyman", onNewsRetrieved__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// 79.5%: same calls and stores; retail keeps the error code and event type in other saved registers and
+// doesn't share the list-insert tail; see docs/problematic_functions.md
+void LobbyMan::onNewsRetrieved(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    int error = msg->Error;
+    if (error == 0)
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xE8));
+    else
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(error));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025E0C8__8LobbyMani);
 

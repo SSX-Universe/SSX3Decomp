@@ -4440,6 +4440,7 @@ func_0025C610__8LobbyMan = 0x0025C610; //type:func
 onauthentication__8LobbyManP12LobbyApiMsgT = 0x0025C8A8; //type:func
 func_0025CD28__8LobbyMani = 0x0025CD28; //type:func
 onpersonaselected__8LobbyManP12LobbyApiMsgT = 0x0025CEB0; //type:func
+func_0025CFE0__8LobbyMan = 0x0025CFE0; //type:func
 onpersonacreated__8LobbyManP12LobbyApiMsgT = 0x0025D048; //type:func
 func_0025D1B8__8LobbyManPCc = 0x0025D1B8; //type:func
 onpersonadeleted__8LobbyManP12LobbyApiMsgT = 0x0025D2D8; //type:func

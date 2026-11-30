@@ -17,6 +17,8 @@ public:
         /* 0x1 */ unsigned char m_ucFlags2;
     };
 
+    virtual void update(unsigned short FrameNum);
+
     /* 0x74 */ tAttrPair mAttrPair;
     /* 0x78 */ cUIThing* mpEntry;
     /* 0x7C */ cUIThing* mpWidget;

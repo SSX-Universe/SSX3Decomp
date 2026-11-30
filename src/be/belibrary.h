@@ -392,7 +392,10 @@ public:
     /* 0x278 */ unsigned int bPeak2FCLocked : 1;
     /* 0x278 */ unsigned int bPeak3FCLocked : 1;
     /* 0x27C */ eBELocationID locLastHub;
-    /* 0x280 */ char Unknown280[0x8];
+    /* 0x280 */ short RaceDifficulty; // cBENewPlayerInterface::getDifficultyLevel(true) (descriptive name)
+    /* 0x282 */ char Unknown282[0x2];
+    /* 0x284 */ short FreestyleDifficulty; // getDifficultyLevel(false) (descriptive name)
+    /* 0x286 */ char Unknown286[0x2];
     /* 0x288 */ short* Unknown288; // maps an ID back to its slot in Unknown290; each record keeps its own
     /* 0x28C */ int Unknown28C; // entries of Unknown290 in use, by its use
     /* 0x290 */ tBEProfileSlot Unknown290[525];

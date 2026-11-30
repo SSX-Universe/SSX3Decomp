@@ -5,7 +5,13 @@
 extern "C" {
 
 struct LobbyApiRefT;
-struct LobbyApiMsgT;
+// A lobby reply or message. Only what decompiled code uses is declared.
+struct LobbyApiMsgT {
+    /* 0x0 */ int Unknown00;
+    /* 0x4 */ int Kind; // the four-letter tag ('disc' for a disconnect)
+    /* 0x8 */ int Error; // 0 when the request succeeded
+    /* 0xC */ char* Data; // the reply's tag fields
+};
 typedef void (*LobbyApiCallbackT)(LobbyApiRefT* ref, LobbyApiMsgT* msg, void* userData);
 
 // Queues a request (a four-letter tag and its tag-field text) with a callback for the reply; returns the
