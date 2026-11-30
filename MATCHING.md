@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,700 | 44.35% |
-| Partial | 115 | 0.76% |
-| Not started | 8,292 | 54.89% |
+| Matching | 6,727 | 44.53% |
+| Partial | 122 | 0.81% |
+| Not started | 8,258 | 54.66% |
 | **Total** | **15,107** | |
 
-Code matched: 830,336 of 3,330,556 bytes (24.93%).
+Code matched: 837,288 of 3,330,556 bytes (25.14%).
 
 ## Per-file summary
 
@@ -66,6 +66,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintstat` | 40 | 0 | 7 | 47 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `main/loadscreens` | 39 | 0 | 6 | 45 |
+| `fe/feboltfilemanager` | 33 | 5 | 0 | 38 |
 | `online/sharedloginman` | 38 | 0 | 7 | 45 |
 | `camera/trigger/cameratriggervolumes` | 35 | 2 | 15 | 52 |
 | `sound/speechsys` | 34 | 2 | 6 | 42 |
@@ -84,6 +85,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `fe/festatecharsetup` | 30 | 0 | 13 | 43 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
+| `be/bedbbolt` | 27 | 1 | 5 | 33 |
 | `fe/ovstatepause` | 28 | 0 | 6 | 34 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `object/splinemodifier` | 24 | 4 | 1 | 29 |
@@ -97,17 +99,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
-| `fe/feboltfilemanager` | 23 | 0 | 15 | 38 |
 | `fe/festatecharequip` | 23 | 0 | 24 | 47 |
 | `visualfx/avalanche` | 23 | 0 | 17 | 40 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
+| `be/beintbagt` | 20 | 1 | 1 | 22 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `main/gamestate` | 21 | 0 | 0 | 21 |
 | `object/flexrailnode` | 19 | 2 | 5 | 26 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
 | `sound/ssxmusic` | 20 | 0 | 20 | 40 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
-| `be/bedbbolt` | 19 | 0 | 14 | 33 |
 | `fe/festateruleselect` | 17 | 2 | 15 | 34 |
 | `object/crowdman3d` | 16 | 3 | 2 | 21 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
@@ -155,7 +156,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `ai/riderhandler` | 11 | 0 | 7 | 18 |
-| `be/beintbagt` | 11 | 0 | 11 | 22 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/ssxapp` | 11 | 0 | 6 | 17 |
@@ -24565,10 +24565,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbbolt`
 
-19 matching, 0 partial, 14 not started (33 total)
+27 matching, 1 partial, 5 not started (33 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUnknownBoltDB::func_0014C3C8` | Matching | 100.00% | 192 |
+| `cUnknownBoltDB::func_0014C488` | Matching | 100.00% | 192 |
+| `cUnknownBoltDB::func_0014C6A0` | Matching | 100.00% | 256 |
 | `cUnknownBoltDB::func_0014D448(int, int)` | Matching | 100.00% | 128 |
 | `cUnknownBoltDB::func_0014D908(tUnknownCharBolt *, int)` | Matching | 100.00% | 128 |
 | `cUnknownBoltDB::func_0014D988(int)` | Matching | 100.00% | 16 |
@@ -24578,6 +24581,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownBoltDB::func_0014DAC0(int, int, int *)` | Matching | 100.00% | 128 |
 | `cUnknownBoltDB::func_0014DC00(int)` | Matching | 100.00% | 16 |
 | `cUnknownBoltDB::func_0014DC10(int)` | Matching | 100.00% | 48 |
+| `cUnknownBoltDB::func_0014D240` | Matching | 98.65% | 296 |
+| `cUnknownBoltDB::func_0014D7E8(int, int, tUnknownCharBolt **, int, int)` | Matching | 98.61% | 288 |
+| `cUnknownBoltDB::func_0014DB40(int, int, int, int *)` | Matching | 97.92% | 192 |
+| `cUnknownBoltDB::func_0014D558(int, int)` | Matching | 97.73% | 176 |
+| `cUnknownBoltDB::func_0014C320` | Matching | 97.62% | 168 |
 | `cUnknownBoltDB::func_0014D4C8(int, int)` | Matching | 97.22% | 144 |
 | `cUnknownBoltDB::func_0014C2B0` | Matching | 96.43% | 112 |
 | `cUnknownBoltDB::func_0014C548(int, int, int)` | Matching | 94.44% | 72 |
@@ -24588,6 +24596,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownBoltDB::func_0014D998(int)` | Matching | 92.86% | 56 |
 | `cUnknownBoltDB::func_0014D9D0(int)` | Matching | 92.86% | 56 |
 | `cUnknownBoltDB::func_0014DAA0(int, int)` | Matching | 87.50% | 32 |
+| `cUnknownBoltDB::func_0014D368(tUnknownCharBolt *)` | Partial | 84.36% | 224 |
 
 ### `be/bedbprofile`
 
@@ -24633,21 +24642,31 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintbagt`
 
-11 matching, 0 partial, 11 not started (22 total)
+20 matching, 1 partial, 1 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBEBAGTInterface::func_0014FD80(int, int, int)` | Matching | 100.00% | 136 |
+| `cBEBAGTInterface::func_0014FE08(int, int, int)` | Matching | 100.00% | 160 |
 | `cBEBAGTInterface::getGrabPoints(eTrickNameGrab) const` | Matching | 100.00% | 24 |
 | `cBEBAGTInterface::getGrabPointsPerSec(eTrickNameGrab) const` | Matching | 100.00% | 24 |
 | `cBEBAGTInterface::getThis` | Matching | 99.42% | 96 |
 | `cBEBAGTInterface::submit` | Matching | 98.80% | 368 |
 | `cBEBAGTInterface::discard` | Matching | 98.80% | 368 |
+| `cBEBAGTInterface::getUberAnim(int, int, bool) const` | Matching | 98.68% | 304 |
+| `cBEBAGTInterface::getUberCycleAnim(int, int, bool) const` | Matching | 98.68% | 304 |
+| `cBEBAGTInterface::getUberName(int, int, bool) const` | Matching | 98.68% | 304 |
+| `func_0014FC40(int)` | Matching | 98.62% | 320 |
+| `cBEBAGTInterface::chooseUberVar(int, int, bool) const` | Matching | 98.28% | 232 |
+| `cBEBAGTInterface::func_0014FFB8(int, int, int) const` | Matching | 97.22% | 144 |
+| `cBEBAGTInterface::func_00150048(int, int, int) const` | Matching | 97.22% | 144 |
 | `cBEBAGTInterface::getGrabAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::func_001500F8(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::func_00150118(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getTweakAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::func_00150158(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::func_00150178(int, int) const` | Matching | 87.50% | 32 |
+| `cBEBAGTInterface::func_0014FF90(int, int, int *) const` | Partial | 79.00% | 40 |
 
 ### `be/beintbolt`
 
@@ -25807,7 +25826,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/feboltfilemanager`
 
-23 matching, 0 partial, 15 not started (38 total)
+33 matching, 5 partial, 0 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25816,12 +25835,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoltFileIndexManager::func_0019CA70(tUnknownBoltIndexNode *)` | Matching | 100.00% | 200 |
 | `cBoltFileIndexManager::cBoltFileIndexManager(void)` | Matching | 100.00% | 40 |
 | `cBoltFileIndexManager::func_0019CB60` | Matching | 100.00% | 128 |
+| `tUnknownBoltFileManager::func_0019D250` | Matching | 100.00% | 352 |
+| `tUnknownBoltFileManager::func_0019D428(int, char const *)` | Matching | 100.00% | 144 |
+| `tUnknownBoltFileManager::func_0019D8B8(int, int)` | Matching | 100.00% | 344 |
+| `tUnknownBoltFileManager::func_0019DA10(int, char const *, int, int, int)` | Matching | 100.00% | 528 |
+| `tUnknownBoltFileManager::func_0019DC20(int, int)` | Matching | 100.00% | 240 |
 | `tUnknownBoltFileManager::func_0019E2B0(int, int)` | Matching | 100.00% | 64 |
 | `tUnknownBoltFileManager::func_0019E2F0(int, int)` | Matching | 100.00% | 64 |
 | `tUnknownBoltFileManager::func_0019E330(int, int)` | Matching | 100.00% | 80 |
 | `tUnknownBoltFileManager::func_0019CE68` | Matching | 99.96% | 216 |
+| `tUnknownBoltFileManager::func_0019CF40` | Matching | 99.96% | 192 |
 | `tUnknownBoltFileManager::~tUnknownBoltFileManager(void)` | Matching | 99.94% | 72 |
+| `tUnknownBoltFileManager::func_0019DF20(int)` | Partial | 99.29% | 336 |
+| `tUnknownBoltFileManager::func_0019E070(int)` | Partial | 99.29% | 336 |
+| `tUnknownBoltFileManager::func_0019D578(int, int)` | Matching | 99.11% | 448 |
+| `tUnknownBoltFileManager::func_0019D738(int, int)` | Matching | 98.96% | 384 |
+| `tUnknownBoltFileManager::func_0019D000(int, tUnknownBoltFileSlot *)` | Matching | 98.75% | 320 |
 | `cBoltFileIndexManager::func_0019C938(int, int, bool)` | Matching | 98.72% | 312 |
+| `tUnknownBoltFileManager::func_0019D4B8(int, int)` | Matching | 97.92% | 192 |
 | `cBoltFileIndexManager::func_0019CC30(int, int, int)` | Matching | 97.83% | 184 |
 | `cBoltFileIndexManager::func_0019CD38(int, int, int)` | Matching | 97.83% | 184 |
 | `tUnknownBoltFileManager::func_0019D3B0(int)` | Matching | 96.67% | 120 |
@@ -25834,6 +25865,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownBoltFileManager::tUnknownBoltFileManager(void)` | Matching | 91.58% | 48 |
 | `cBoltFileIndexManager::func_0019C8D0(tUnknownBoltIndexNode *)` | Matching | 90.00% | 40 |
 | `cBoltFileIndexManager::func_0019C8F8(tUnknownBoltIndexNode *)` | Matching | 90.00% | 40 |
+| `func_0019DD10(void const *, void const *)` | Partial | 88.94% | 264 |
+| `func_0019DE18(void const *, void const *)` | Partial | 88.94% | 264 |
+| `tUnknownBoltFileManager::func_0019D140(int)` | Partial | 79.25% | 272 |
 
 ### `fe/fefullkeyboard`
 
