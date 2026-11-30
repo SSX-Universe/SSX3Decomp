@@ -488,7 +488,7 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 
 ## fe/ovstatenewrecord (pre-event overlays, 2026-11-30)
 
-- `cUnknownOVState472850`, `cUnknownOVState472778`, `cUnknownOVState4726A0`, `cUnknownOVState4725C8`: overlay classes (all derive from cOVTemplate_Simple) named after their retail vtables; they load the screens 40race_pre, 41freestyle_pre, 50multifs_pre and 68rival_pre. Neither the PSP build nor July 17 names them; the method names come from the cUIState vtable slots.
+- `cOVState_HEAT_PREEVENT`, `cUnknownOVState472778`, `cUnknownOVState4726A0`, `cUnknownOVState4725C8`: overlay classes (all derive from cOVTemplate_Simple) named after their retail vtables; they load the screens 40race_pre, 41freestyle_pre, 50multifs_pre and 68rival_pre. Neither the PSP build nor July 17 names them; the method names come from the cUIState vtable slots.
 
 ## worldpainter/quadtree (2026-11-30)
 

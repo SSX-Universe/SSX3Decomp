@@ -16,11 +16,11 @@
 #include "ui/uithread.h"
 #include <stdio.h>
 
-INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__21cUnknownOVState472850);
+INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__22cOVState_HEAT_PREEVENT);
 
-INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__21cUnknownOVState472850P8cUIState);
+INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__22cOVState_HEAT_PREEVENTP8cUIState);
 #ifdef SKIP_ASM
-void cUnknownOVState472850::onGainFocus(cUIState* previous)
+void cOVState_HEAT_PREEVENT::onGainFocus(cUIState* previous)
 {
     cUIState::onGainFocus(previous);
     cBENewPlayerInterface* player =
@@ -42,9 +42,9 @@ void cUnknownOVState472850::onGainFocus(cUIState* previous)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatenewrecord", onLoseFocus__21cUnknownOVState472850P8cUIState);
+INCLUDE_ASM("fe/ovstatenewrecord", onLoseFocus__22cOVState_HEAT_PREEVENTP8cUIState);
 #ifdef SKIP_ASM
-void cUnknownOVState472850::onLoseFocus(cUIState* next)
+void cOVState_HEAT_PREEVENT::onLoseFocus(cUIState* next)
 {
     if (cGameComm::instance) {
         cGameComm::instance->mOverlayTimeout = -1;
@@ -52,9 +52,9 @@ void cUnknownOVState472850::onLoseFocus(cUIState* next)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatenewrecord", onUpdate__21cUnknownOVState472850);
+INCLUDE_ASM("fe/ovstatenewrecord", onUpdate__22cOVState_HEAT_PREEVENT);
 #ifdef SKIP_ASM
-void cUnknownOVState472850::onUpdate()
+void cOVState_HEAT_PREEVENT::onUpdate()
 {
     cOVState::onUpdate();
     if (cGameComm::instance && cGameComm::instance->isOverlayTimeout()) {

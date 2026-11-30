@@ -9,7 +9,7 @@
 // loads. Only what decompiled code uses is declared.
 
 // Screen "40race_pre".
-class cUnknownOVState472850 : public cOVTemplate_Simple {
+class cOVState_HEAT_PREEVENT : public cOVTemplate_Simple {
 public:
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);

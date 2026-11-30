@@ -26619,11 +26619,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUnknownOVState4726A0::onGainFocus(cUIState *)` | Matching | 99.94% | 64 |
-| `cUnknownOVState472850::onUpdate` | Matching | 99.88% | 64 |
+| `cOVState_HEAT_PREEVENT::onUpdate` | Matching | 99.88% | 64 |
 | `cUnknownOVState4726A0::onUpdate` | Matching | 99.88% | 64 |
-| `cUnknownOVState472850::onLoseFocus(cUIState *)` | Matching | 99.83% | 24 |
+| `cOVState_HEAT_PREEVENT::onLoseFocus(cUIState *)` | Matching | 99.83% | 24 |
 | `cUnknownOVState4725C8::onCreateScreen` | Matching | 99.57% | 184 |
-| `cUnknownOVState472850::onGainFocus(cUIState *)` | Matching | 99.55% | 240 |
+| `cOVState_HEAT_PREEVENT::onGainFocus(cUIState *)` | Matching | 99.55% | 240 |
 | `cUnknownOVState472778::onGainFocus(cUIState *)` | Matching | 98.96% | 272 |
 | `cUnknownOVState4726A0::onGainTransition(bool)` | Matching | 98.96% | 536 |
 | `func_001FD190(int)` | Matching | 98.59% | 216 |

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00221DF0", _$_21cUnknownOVState472850);
+INCLUDE_ASM("_Unknown/func_00221DF0", _$_22cOVState_HEAT_PREEVENT);
