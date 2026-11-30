@@ -311,6 +311,8 @@ struct tBEStatDefault {
 struct tBEProfileSlot {
     /* 0x0 */ short Unknown0; // an ID, -1 for none
     /* 0x2 */ short Unknown2; // flags
+
+    bool isEquipped() { return (Unknown2 & 0x10) > 0; } // no source name
 };
 
 // How many entries Unknown288 has (see docs/unnamed_symbols.md).
@@ -387,6 +389,8 @@ public:
     /* 0x28C */ int Unknown28C; // entries of Unknown290 in use, by its use
     /* 0x290 */ tBEProfileSlot Unknown290[525];
     tBEProfileSlot* getSlot(int id) { return &Unknown290[Unknown288[id]]; } // no source name
+    // getSlot for an ID that may have no slot (no source name).
+    tBEProfileSlot* findSlot(int id) { return Unknown288[id] >= 0 ? &Unknown290[Unknown288[id]] : 0; }
     /* 0xAC4 */ int mMoney;
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
     /* 0xACC */ unsigned int mVisitLocFlags; // a bit per eBELocationID (PSP name, cBECharProfileDB)
@@ -417,6 +421,13 @@ public:
     int func_00152368(int id, int mask);
     void func_00156810();
     void func_001519E0(int character);
+    // be/bedbprofile, unnamed (see docs/unnamed_symbols.md).
+    void func_001513B8(); // equips the character's default bolts
+    void func_00151A88(int character); // builds the slot table from the character's bolts
+    int func_00151C90(int boltID, bool equip); // equips or removes a bolt; 0 on failure
+    int func_00151EF0(int boltID, int equip); // applies the bolt's equip rules
+    int func_001520E8(int* found);
+    int func_001521F0();
 };
 
 // The points a grab trick earns.

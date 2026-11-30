@@ -541,3 +541,10 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `cAptFE` (an early PSP-mapped name) and `cRealFE` are one class, `cRealFE` (fe/fereal.h; manager ruling: the July 17 prototype has `_vt$7cRealFE` and the cRealFE inlines, and no cAptFE). Its constructor stays in the apt/aptfe unit.
 - 0x00245730 was named `cAptFE::getControlConfig`, but it is a UI state's screen setup in a cUIState vtable (D_0047C7A8), so it is back to `func_00245730`.
+
+## be/bedbprofile: bolt slots (2026-11-30, w7)
+
+- cBEProfileLib: `func_001513B8` equips the character's default bolts, `func_00151A88` (int character) builds the slot table from the character's bolts, `func_00151C90` (int boltID, bool equip) equips or removes a bolt, `func_00151EF0` (int boltID, int equip) applies the bolt's equip rules, `func_001520E8` (int* found) reapplies the rules of equipped bolts with flag 0x1000, `func_001521F0` equips each default whose key has nothing equipped.
+- cUnknownBoltDB: `func_0014DC40` and `func_0014DC50` (int charID) return the count and the records of a character in the table at 0x010; `func_0014D608` (still asm) lists bolts for a key, with the signature of func_0014D7E8.
+- `D_004406FC`: per character, two character indices (stride 0xC) that func_001519E0 uses to set the starting relations; `D_004A1218` is the default tBERelationDB.
+
