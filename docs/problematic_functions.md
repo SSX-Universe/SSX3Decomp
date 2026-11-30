@@ -1022,4 +1022,15 @@ Tried: lo/hi declarations in each order and place, the literals inline, a named 
 What differs: `this` and the loop's byte offset swap s0/s1, the 0.036f load comes after the 59.999996f one at a
 different point, and the AddDrop argument set-up is ordered differently (4 bytes shorter). `randomBelow` is
 frand(count) with the count read after BXrand(), as retail does.
+## ai/motion/airmotion: `step__10cAirMotion` (98.58%)
+Only the surface-flag test differs: retail does `andi 8` then `sltu`; ours extracts the bit with shifts. Tried:
+bool and int results, `!= 0`, `!!`, `? true : false`, `> 0u`, the flags in a short, an int or read directly.
+
+## ai/motion/airmotion: `intersectBoard__10cAirMotionR14tIntersectInfo` (84.45%)
+Same size; retail sets up the cWorldLine constructor's arguments (and loads the ideal parameter) before the VU0
+code that builds the end points, ours after it. Tried: the end points as named locals (bigger difference).
+
+## ai/motion/airmotion: `checkTerrainCollisions__10cAirMotionR8t4Vector` (90.48%)
+Retail's frame is 0x10 bigger and keeps a second pointer to the cWorldRider for the early-return destructor call
+(s2 and s3). Tried: local order, the push inline, named or scoped, a named negated normal or up axis.
 
