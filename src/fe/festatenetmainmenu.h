@@ -60,7 +60,12 @@ public:
     virtual void func_001DE868(cUIState* popup);
     virtual int func_001A8E40(int event, void* data);
 
-    /* 0x6D0 */ char Unknown6D0[0x64];
+    void func_001C1B88(cUIState* popup, unsigned int event); // handles popup 0x82F (unnamed)
+
+    /* 0x6D0 */ char Unknown6D0[0x18];
+    /* 0x6E8 */ int Unknown6E8; // counts down; reset to 30
+    /* 0x6EC */ int Unknown6EC; // while set, onUpdate counts Unknown6E8 down
+    /* 0x6F0 */ char Unknown6F0[0x44];
 };
 
 // "cFEStateNetSSXWorld", 0x6D0 bytes (no members of its own). Retail vtable 0x0046AA18.
@@ -110,7 +115,14 @@ public:
     virtual int func_001A8E40(int event, void* data);
     virtual void updateSkip();
 
-    /* 0x6D0 */ char Unknown6D0[0x20];
+    void func_001C3310(); // unnamed; onWidgetMenu calls it on event 4
+    void func_001C4B78(int unknown); // unnamed
+
+    /* 0x6D0 */ int Unknown6D0[4];
+    /* 0x6E0 */ int Unknown6E0;
+    /* 0x6E4 */ int Unknown6E4;
+    /* 0x6E8 */ int Unknown6E8; // the menu item onWidgetMenu was given
+    /* 0x6EC */ int Unknown6EC;
 };
 
 // The online news ("cFEStateNetNews", 0x6D0 bytes). Retail vtable 0x00468168.

@@ -1076,3 +1076,11 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 - **Differs:** the same source as onuserlistupdate and onranklistupdate (both match): retail loads the list's end
   into a0 and sets the size argument before `sd ra`; ours uses a2 and swaps the two.
 - **Tried:** push_back of a new online::Event (94.09%), a named local (94.09%), insert(end(), ...) (56%).
+## fe/festatenetmainmenu: onWidgetMenu__13cFEStateStatsP7cUIMenuUiUi
+
+- **Best:** 73.38% (`scripts/check_func.py fe/festatenetmainmenu onWidgetMenu__13cFEStateStatsP7cUIMenuUiUi`).
+- **Differs:** event 4 stores the item and calls func_001C3310, then returns 0x101; event 6 returns 0x100, others
+  0x101. Retail branches `bne event, 6` to a shared 0x101 return with 0x100 in a `b` delay slot; ours lays the
+  returns out separately.
+- **Tried:** switch with returns (73%), if/else-if chain (27%), if + conditional return (27%), switch with a result
+  variable (35%).

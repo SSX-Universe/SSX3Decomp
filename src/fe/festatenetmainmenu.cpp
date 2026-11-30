@@ -1,6 +1,8 @@
 #include "common.h"
 #include "fe/fepopup.h"
 #include "fe/festatenetmainmenu.h"
+#include "online/lobbyman.h"
+#include "bx/hashname.h"
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_004654E0);
 
@@ -70,6 +72,15 @@ int cFEStateOnlineAgreement::onWidgetMenu(cUIMenu* menu, unsigned int event, uns
 INCLUDE_ASM("fe/festatenetmainmenu", onGainTransition__23cFEStateOnlineAgreementb);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__23cFEStateOnlineAgreementP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateOnlineAgreement::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hash = widget->mHashName;
+    if (hash == GetHashValue32("AgreementSlider")) {
+        widget->mAttr.mOrientation = 1;
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_00465568);
 
@@ -148,6 +159,18 @@ INCLUDE_ASM("fe/festatenetmainmenu", __25cFEStateNetQuickPlayPopupP9cUIEngineP8c
 INCLUDE_ASM("fe/festatenetmainmenu", onCreateScreen__25cFEStateNetQuickPlayPopup);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onUpdate__25cFEStateNetQuickPlayPopup);
+#ifdef SKIP_ASM
+void cFEStateNetQuickPlayPopup::onUpdate()
+{
+    if (Unknown6EC) {
+        int count = Unknown6E8--;
+        if (count == 0) {
+            Unknown6E8 = 30;
+        }
+    }
+    cFEStateNet::onUpdate();
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__25cFEStateNetQuickPlayPopupP8cUIThing);
 
@@ -226,8 +249,18 @@ INCLUDE_RODATA("fe/festatenetmainmenu", D_00465958);
 INCLUDE_ASM("fe/festatenetmainmenu", func_001A8E40__25cFEStateNetQuickPlayPopupiPv);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onPopupEvent__25cFEStateNetQuickPlayPopupP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateNetQuickPlayPopup::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    if (popup->miMiscData == 0x82F) {
+        func_001C1B88(popup, event);
+    } else {
+        cFEStateNet::onPopupEvent(popup, event);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C1B88);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C1B88__25cFEStateNetQuickPlayPopupP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatenetmainmenu", __19cFEStateNetSSXWorldP9cUIEngine);
 #ifdef SKIP_ASM
@@ -332,8 +365,32 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001C2BA8);
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2C50);
 
 INCLUDE_ASM("fe/festatenetmainmenu", __13cFEStateStatsP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateStats::cFEStateStats(cUIEngine* engine) : cFEStateNet(engine, 0)
+{
+    Unknown6EC = 1;
+    mHashName = 0x42;
+    Unknown6E0 = 0;
+    Unknown6E4 = 0;
+    Unknown6E8 = 0;
+    for (int i = 3; i >= 0; i--) {
+        Unknown6D0[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", __13cFEStateStats);
+#ifdef SKIP_ASM
+cFEStateStats::cFEStateStats() : cFEStateNet(0, 0)
+{
+    Unknown6E0 = 0;
+    Unknown6E4 = 0;
+    Unknown6E8 = 0;
+    for (int i = 3; i >= 0; i--) {
+        Unknown6D0[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onCreateScreen__13cFEStateStats);
 
@@ -351,7 +408,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__13cFEStateStatsP8cUIThing);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onGainTransition__13cFEStateStatsb);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C3310);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C3310__13cFEStateStats);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001DE868__13cFEStateStatsP8cUIState);
 
@@ -421,9 +478,32 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001C47A8);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C49C8);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C4B78);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C4B78__13cFEStateStatsi);
+#ifdef SKIP_ASM
+void cFEStateStats::func_001C4B78(int unknown)
+{
+    Unknown6E8 = 0;
+    D_004A3028->func_0025E348(unknown);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__13cFEStateStatsP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// 73.38%: same logic; retail tests event 6 with bne and shares one return. See docs/problematic_functions.md
+// (fe/festatenetmainmenu onWidgetMenu__13cFEStateStats).
+int cFEStateStats::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    switch (event) {
+    case 4:
+        Unknown6E8 = item;
+        func_001C3310();
+        return 0x101;
+    case 6:
+        return 0x100;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onInputAlways__13cFEStateStatsP8cUIInput);
 
