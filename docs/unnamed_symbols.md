@@ -479,3 +479,4 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 ## replay/playbackman playback file path (2026-11-30)
 
 - `D_004A3414` is the sprintf format and `D_004A3430` its first string argument in cPlaybackMan::load (with the directory `D_004A3410`, the location and the mission ID).
+- animation/animmodel: func_0030DB90 orders two records by their first word (a sort callback). func_0030E9E0 / func_0030EB60 turn levels of detail on for one part / off for every part; the PSP names setModelPartVariant and transformHotSpot are matched to 0x30EC18 and 0x310458 by what they do (no PSP or July 17 symbol at those addresses).

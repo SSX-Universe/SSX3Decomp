@@ -23,7 +23,22 @@ inline void tquat::setAxisAngle(const t4Vector& axis, float angle)
     w = c;
 }
 
-struct tModelPartVariant;
+struct tMdfModelHeader;
+struct tMdfBone;
+
+// One variant of a level of detail (PSP names; only the first two members are declared). Size 0x10.
+struct tModelPartVariant {
+    /* 0x0 */ tMdfModelHeader* Header;
+    /* 0x4 */ char* Data;
+    /* 0x8 */ char Unknown8[0x8];
+};
+class cBxReplayFrame;
+
+// A point attached to one of a part's bones (no source name). Size 0x10.
+struct tUnknownHotSpot {
+    /* 0x0 */ t3Vector mPos;
+    /* 0xC */ int mBone; // within the part
+};
 struct tAnimBlendFrame;
 
 // One level of detail of a model part. Size 0x8 (the PS2 bool is 4 bytes).
@@ -47,9 +62,13 @@ struct tModelPartRef {
     /* 0x10 */ unsigned long PartMask; // 64-bit
     /* 0x18 */ tModelPartData ModelLOD[4];
     /* 0x38 */ tMdfBone* Bones;
-    /* 0x3C */ char Unknown3C[0x8];
+    /* 0x3C */ tUnknownHotSpot* HotSpots;
+    /* 0x40 */ char* Unknown40; // the model data at the header's mOffsetVerts
     /* 0x44 */ int NumBones;
-    /* 0x48 */ char Unknown48[0x10];
+    /* 0x48 */ int Unknown48;
+    /* 0x4C */ int Unknown4C;
+    /* 0x50 */ int Variant;
+    /* 0x54 */ char Unknown54[0x4];
 };
 
 // An animated skeletal model. Same offsets as the PSP build so far. Only the members used by decompiled code
@@ -64,11 +83,20 @@ public:
     void setScale(float lengthScale, float widthScale);
     bool isPartEnabled(int partID, int lod) const;
     void addTextureFile(const void* pFile);
+    void addModelPartLOD(int lod, tMdfModelHeader* header, int variant);
     void addAnimMinPart(int partID);
     // Turns off one level of detail of a part, or all of them when lod is negative (unnamed; see
     // docs/unnamed_symbols.md).
     void func_0030EA80(int partID, int lod);
     int getBoneSkelIndex(int partID, const char* boneName);
+    // Turns on one level of detail of a part, or all of them when lod is negative (unnamed).
+    void func_0030E9E0(int partID, int lod);
+    void func_0030EB60(); // turns off every level of detail of every part (unnamed)
+    // The PSP's setModelPartVariant, by what it does; it also turns on all the part's levels of detail.
+    void setModelPartVariant(int partID, int variant);
+    t4Vector transformHotSpot(int partID, int hotSpot);
+    void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
     unsigned long getGraftMask(int partID, const char* names);
     void buildSkelMatrices();
     // Moves every bone's pose and matrices.
