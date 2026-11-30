@@ -20,6 +20,19 @@
 #include "be/beintnewrace.h"
 #include "scripter/ssxscriptengine.h"
 #include "main/sectionman.h"
+#include "main/crowdman2d.h"
+#include "object/crowdman3d.h"
+#include "visualfx/avalanche.h"
+#include "visualfx/worldlightman.h"
+#include "ai/dangerman.h"
+#include "be/berules.h"
+#include "be/beintnetwork.h"
+#include "fe/messagecenter.h"
+#include "object/floatrailnode.h"
+#include "object/springrailnode.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
+#include "bx/memman.h"
 #include "object/movenode.h"
 #include "object/modifierblock.h"
 
@@ -48,6 +61,22 @@ static inline bool IsRiderHumanPlayer(int being)
 // Whether the running script is for a human player's rider.
 static inline bool IsScriptRiderHuman() { return IsRiderHumanPlayer(cWScriptMan::TheWScriptMan->Being); }
 
+// The instance sound calls of the audio system (PSP names).
+static inline void worldSound(tInstanceRecord* inst, int soundId)
+{
+    cAudioInterface::bxAudio()->func_002974A0(inst, soundId);
+}
+
+static inline void attachSound(tInstanceRecord* inst, int soundId, int mesh)
+{
+    cAudioInterface::bxAudio()->func_00297950(inst, soundId, mesh);
+}
+
+static inline void detachSound(tInstanceRecord* inst, int soundId, int mesh)
+{
+    cAudioInterface::bxAudio()->func_00297EB8(inst, soundId, mesh);
+}
+
 // The section mode a script's mode number stands for.
 static inline eSectionManMode GetScriptSectionMode(unsigned int mode)
 {
@@ -64,33 +93,322 @@ static inline eSectionManMode GetScriptSectionMode(unsigned int mode)
 
 INCLUDE_ASM("wscript/wscriptfunc", func_002FEE98);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_002FF1C8);
+INCLUDE_ASM("wscript/wscriptfunc", AddRailFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Hangs a rail spline on a moving instance.
+luno::cLunoVar AddRailFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tAddRailData sDefaults = tAddRailData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt};
+    tAddRailData data;
+    tAddRailData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_002FF390);
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (params->SplineId != tResourceID::Invalid()) {
+        cMoveNode* node = static_cast<cMoveNode*>(inst->m_pActiveNode);
+        if (node != 0 && node->isMoveNode()) {
+            node->addRail(*params);
+        }
+    }
+    return D_004C9098;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_002FF5E8);
+INCLUDE_ASM("wscript/wscriptfunc", MakeFloatRailFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Makes the instance a float rail.
+luno::cLunoVar MakeFloatRailFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tMakeFloatRailData sDefaults = tMakeFloatRailData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt};
+    tMakeFloatRailData data;
+    tMakeFloatRailData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_002FF850);
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst == 0) {
+        return D_004C9098;
+    }
+    cInstanceNode* node = inst->m_pActiveNode;
+    if (node != 0 && checkActiveNode(node, 0x14, params)) {
+        return D_004C9098;
+    }
+    new ("FloatRail", 0x20000000, 0) cFloatRailNode(inst, params);
+    return D_004C9098;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_002FF9A8);
+INCLUDE_ASM("wscript/wscriptfunc", MakeSpringRailFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Makes the instance a spring rail.
+luno::cLunoVar MakeSpringRailFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tMakeSpringRailData sDefaults = tMakeSpringRailData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt};
+    tMakeSpringRailData data;
+    tMakeSpringRailData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_002FFB50);
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst == 0) {
+        return D_004C9098;
+    }
+    cInstanceNode* node = inst->m_pActiveNode;
+    if (node != 0 && checkActiveNode(node, 0x15, params)) {
+        return D_004C9098;
+    }
+    params->TorqueScale *= 0.001f;
+    new ("SpringRail", 0x20000000, 0) cSpringRailNode(inst, params);
+    return D_004C9098;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_002FFD58);
+INCLUDE_ASM("wscript/wscriptfunc", AIEventFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Sends a world event to a rider.
+luno::cLunoVar AIEventFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tAIEventData sDefaults = tAIEventData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarFloat};
+    tAIEventData data;
+    tAIEventData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_002FFF00);
+    if (params->Being == -1) {
+        params->Being = cWScriptMan::TheWScriptMan->Being;
+    }
+    SSXApp->getGame()->AI->getRider(params->Being)->flagEventWorld(params->EventId, params->Arg);
+    return D_004C9098;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003000A8);
+INCLUDE_ASM("wscript/wscriptfunc", SignalFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Signals an instance's node.
+luno::cLunoVar SignalFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tSignalData sDefaults = tSignalData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarFloat};
+    tSignalData data;
+    tSignalData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00300260);
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    cInstanceNode* node = inst->m_pActiveNode;
+    if (node != 0) {
+        node->signal(params->Signal, params->Arg);
+    }
+    return D_004C9098;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00300418);
+INCLUDE_ASM("wscript/wscriptfunc", HideInstanceFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Hides an instance.
+luno::cLunoVar HideInstanceFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tHideInstanceData sDefaults = tHideInstanceData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tHideInstanceData data;
+    tHideInstanceData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003005E8);
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        cInstanceNode* node = inst->m_pActiveNode;
+        if (node != 0) {
+            if (node->isType(0x10) || node->isType(6)) {
+                return D_004C9098;
+            }
+            delete node;
+        }
+        new ("Hide", 0x20000000, 0) cHideNode(inst);
+    }
+    return D_004C9098;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00300770);
+INCLUDE_ASM("wscript/wscriptfunc", ShowInstanceFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Shows a hidden instance again.
+luno::cLunoVar ShowInstanceFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tShowInstanceData sDefaults = tShowInstanceData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tShowInstanceData data;
+    tShowInstanceData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00300948);
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        cInstanceNode* node = inst->m_pActiveNode;
+        if (node != 0 && node->isType(0x10)) {
+            delete node;
+        }
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", PlayAudioFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Plays a sound on an instance.
+luno::cLunoVar PlayAudioFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tPlayAudioData sDefaults = tPlayAudioData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarIndex};
+    tPlayAudioData data;
+    tPlayAudioData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        worldSound(inst, params->SoundId);
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", AttachAudioFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Attaches a sound to an instance.
+luno::cLunoVar AttachAudioFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tAttachAudioData sDefaults = tAttachAudioData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarIndex, luno::kLunoVarInt};
+    tAttachAudioData data;
+    tAttachAudioData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        attachSound(inst, params->SoundId, params->Mesh);
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", DetachAudioFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Detaches a sound from an instance.
+luno::cLunoVar DetachAudioFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tDetachAudioData sDefaults = tDetachAudioData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarIndex, luno::kLunoVarInt};
+    tDetachAudioData data;
+    tDetachAudioData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        detachSound(inst, params->SoundId, params->Mesh);
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", ExpireFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Expires an instance's node, with or without its expire script.
+luno::cLunoVar ExpireFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tExpireData sDefaults = tExpireData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt};
+    tExpireData data;
+    tExpireData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    cInstanceNode* node = inst->m_pActiveNode;
+    if (node != 0) {
+        if (params->Type == 0) {
+            node->expire(false);
+        } else if (params->Type == 1) {
+            node->expire(true);
+        }
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", LoseFocusFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Takes the focus from an instance's node.
+luno::cLunoVar LoseFocusFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tLoseFocusData sDefaults = tLoseFocusData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tLoseFocusData data;
+    tLoseFocusData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    cInstanceNode* node = inst->m_pActiveNode;
+    if (node != 0) {
+        node->loseFocus();
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", TransportFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Moves the script rider to an instance.
+luno::cLunoVar TransportFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tTransportData sDefaults = tTransportData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tTransportData data;
+    tTransportData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    int being = cWScriptMan::TheWScriptMan->Being;
+    if (being >= 0 && inst != 0) {
+        cInstanceNode* node = inst->m_pActiveNode;
+        const t4Matrix* transform = &inst->m_fmTransform;
+        if (node != 0) {
+            transform = node->getRootTransform();
+        }
+        SSXApp->getGame()->AI->getRider(being)->transport(*transform);
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", SetupMissionRiderFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Starts the script rider's mission at an instance.
+luno::cLunoVar SetupMissionRiderFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tTransportData sDefaults = tTransportData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tTransportData data;
+    tTransportData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    int being = cWScriptMan::TheWScriptMan->Being;
+    if (being >= 0 && inst != 0) {
+        cInstanceNode* node = inst->m_pActiveNode;
+        const t4Matrix* transform = &inst->m_fmTransform;
+        if (node != 0) {
+            transform = node->getRootTransform();
+        }
+        SSXApp->getGame()->AI->getRider(being)->initForMission(*transform);
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", RailFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
@@ -573,9 +891,103 @@ luno::cLunoVar EndTaskFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00302EF8);
+INCLUDE_ASM("wscript/wscriptfunc", RiderActionFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Asks the script rider about what it's doing.
+luno::cLunoVar RiderActionFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tRiderActionData sDefaults = tRiderActionData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tRiderActionData data;
+    tRiderActionData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00303130);
+    cRider* rider = GetScriptRider();
+    int value;
+    switch (params->Type) {
+    case kMQ_Wipeout:
+        value = rider->getMissionInt(kMQ_Wipeout);
+        break;
+    case kMQ_Reset:
+        value = rider->getMissionInt(kMQ_Reset);
+        break;
+    case kMQ_Air:
+        value = rider->getMissionInt(kMQ_Air);
+        break;
+    case kMQ_Ground:
+        value = rider->getMissionInt(kMQ_Ground);
+        break;
+    case kMQ_Railslide:
+        value = rider->getMissionInt(kMQ_Railslide);
+        break;
+    case kMQ_GrabHeld:
+        value = rider->getMissionInt(kMQ_GrabHeld);
+        break;
+    case kMQ_TweakHeld:
+        value = rider->getMissionInt(kMQ_TweakHeld);
+        break;
+    case kMQ_UberHeld:
+        value = rider->getMissionInt(kMQ_UberHeld);
+        break;
+    case kMQ_TotalPoints:
+        value = rider->getMissionInt(kMQ_TotalPoints);
+        break;
+    case kMQ_NosePress:
+        value = rider->getMissionInt(kMQ_NosePress);
+        break;
+    case kMQ_TailPress:
+        value = rider->getMissionInt(kMQ_TailPress);
+        break;
+    case kMQ_Boosting:
+        value = rider->getMissionInt(kMQ_Boosting);
+        break;
+    case kMQ_Stall:
+        value = rider->getMissionInt(kMQ_Stall);
+        break;
+    case kMQ_OffAxis:
+        value = rider->getMissionInt(kMQ_OffAxis);
+        break;
+    case kMQ_Inverted:
+        value = rider->getMissionInt(kMQ_Inverted);
+        break;
+    case kMQ_NumPerfectLanding:
+        value = rider->getMissionInt(kMQ_NumPerfectLanding);
+        break;
+    case kMQ_NumLastSecondLanding:
+        value = rider->getMissionInt(kMQ_NumLastSecondLanding);
+        break;
+    case kMQ_TotalStylePoints:
+        value = rider->getMissionInt(kMQ_TotalStylePoints);
+        break;
+    case kMQ_Punching:
+        value = rider->getMissionInt(kMQ_Punching);
+        break;
+    default:
+        value = 0;
+        break;
+    }
+    return luno::cLunoVar(value);
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", HasActiveObjectFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Whether an instance has an active node.
+luno::cLunoVar HasActiveObjectFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tHasActiveObjectData sDefaults = tHasActiveObjectData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt};
+    tHasActiveObjectData data;
+    tHasActiveObjectData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0 && inst->m_pActiveNode != 0) {
+        return luno::cLunoVar(1);
+    }
+    return luno::cLunoVar(0);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", RiderDistanceFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
@@ -654,11 +1066,138 @@ luno::cLunoVar CurrentTrickFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003037B0);
+INCLUDE_ASM("wscript/wscriptfunc", RiderMetricFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// One of the mission counts of the script rider.
+luno::cLunoVar RiderMetricFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tRiderMetricData sDefaults = tRiderMetricData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tRiderMetricData data;
+    tRiderMetricData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003039F0);
+    cRider* rider = GetScriptRider();
+    int value;
+    switch (params->Cmd) {
+    case kMQ_Wipeout:
+        value = rider->getMissionInt(kMQ_Wipeout);
+        break;
+    case kMQ_Reset:
+        value = rider->getMissionInt(kMQ_Reset);
+        break;
+    case kMQ_Air:
+        value = rider->getMissionInt(kMQ_Air);
+        break;
+    case kMQ_Ground:
+        value = rider->getMissionInt(kMQ_Ground);
+        break;
+    case kMQ_Railslide:
+        value = rider->getMissionInt(kMQ_Railslide);
+        break;
+    case kMQ_GrabHeld:
+        value = rider->getMissionInt(kMQ_GrabHeld);
+        break;
+    case kMQ_TweakHeld:
+        value = rider->getMissionInt(kMQ_TweakHeld);
+        break;
+    case kMQ_UberHeld:
+        value = rider->getMissionInt(kMQ_UberHeld);
+        break;
+    case kMQ_TotalPoints:
+        value = rider->getMissionInt(kMQ_TotalPoints);
+        break;
+    case kMQ_NosePress:
+        value = rider->getMissionInt(kMQ_NosePress);
+        break;
+    case kMQ_TailPress:
+        value = rider->getMissionInt(kMQ_TailPress);
+        break;
+    case kMQ_Boosting:
+        value = rider->getMissionInt(kMQ_Boosting);
+        break;
+    case kMQ_Stall:
+        value = rider->getMissionInt(kMQ_Stall);
+        break;
+    case kMQ_OffAxis:
+        value = rider->getMissionInt(kMQ_OffAxis);
+        break;
+    case kMQ_Inverted:
+        value = rider->getMissionInt(kMQ_Inverted);
+        break;
+    case kMQ_NumPerfectLanding:
+        value = rider->getMissionInt(kMQ_NumPerfectLanding);
+        break;
+    case kMQ_NumLastSecondLanding:
+        value = rider->getMissionInt(kMQ_NumLastSecondLanding);
+        break;
+    case kMQ_TotalStylePoints:
+        value = rider->getMissionInt(kMQ_TotalStylePoints);
+        break;
+    case kMQ_Punching:
+        value = rider->getMissionInt(kMQ_Punching);
+        break;
+    default:
+        value = 0;
+        break;
+    }
+    return luno::cLunoVar(value);
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00303BA0);
+INCLUDE_ASM("wscript/wscriptfunc", Crowd3dFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Adds an instance to the 3D crowd or removes it.
+luno::cLunoVar Crowd3dFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tCrowd3dData sDefaults = tCrowd3dData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt};
+    tCrowd3dData data;
+    tCrowd3dData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        tResourceID id = inst->m_RID;
+        if (params->Cmd == 0) {
+            TheCrowdMan3d->func_00343C60(id);
+        } else if (params->Cmd == 1) {
+            TheCrowdMan3d->func_00343F38(id);
+        }
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", Crowd2dFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Controls the 2D crowd of an instance.
+luno::cLunoVar Crowd2dFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tCrowd2dData sDefaults = tCrowd2dData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt};
+    tCrowd2dData data;
+    tCrowd2dData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        int context = params->Context;
+        tResourceID id = inst->m_RID;
+        int mesh = params->Mesh;
+        if (params->Cmd == 0) {
+            TheCrowdMan2d->func_00229820(id, mesh, context);
+        } else if (params->Cmd == 1) {
+        } else if (params->Cmd == 2) {
+            TheCrowdMan2d->func_00229788(id);
+        } else if (params->Cmd == 3) {
+            TheCrowdMan2d->func_002297D8(id);
+        }
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", func_00303D88__Fi);
 #ifdef SKIP_ASM
@@ -773,7 +1312,26 @@ luno::cLunoVar UpdateDisplayTicksFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00304320);
+INCLUDE_ASM("wscript/wscriptfunc", UpdateDisplayHeightFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Shows the mission height above an instance.
+luno::cLunoVar UpdateDisplayHeightFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tUpdateDisplayHeightData sDefaults = tUpdateDisplayHeightData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tUpdateDisplayHeightData data;
+    tUpdateDisplayHeightData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    cWScriptMan* man = cWScriptMan::TheWScriptMan;
+    int being = man->Being;
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        man->updateMissionHeight(being, inst);
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", PassthroughGateFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
@@ -793,7 +1351,26 @@ luno::cLunoVar PassthroughGateFunc(int numArgs, luno::cLunoCArg* args)
 
 INCLUDE_ASM("wscript/wscriptfunc", func_003045B8);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00304980);
+INCLUDE_ASM("wscript/wscriptfunc", AddFadeFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Fades a moving instance.
+luno::cLunoVar AddFadeFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tAddFadeData sDefaults = tAddFadeData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarFloat};
+    tAddFadeData data;
+    tAddFadeData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    cMoveNode* node = static_cast<cMoveNode*>(inst->m_pActiveNode);
+    if (node == 0 || !node->isMoveNode()) {
+        return D_004C9098;
+    }
+    node->addFade(*params);
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", ReplayFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
@@ -810,9 +1387,55 @@ luno::cLunoVar ReplayFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00304C50);
+INCLUDE_ASM("wscript/wscriptfunc", RiderHeightFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// The height of the script rider above an instance.
+luno::cLunoVar RiderHeightFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tRiderHeightData sDefaults = tRiderHeightData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tRiderHeightData data;
+    tRiderHeightData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00304E38);
+    int being = cWScriptMan::TheWScriptMan->Being;
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        cRider* rider = GetRider(being);
+        float height;
+        if (rider != 0) {
+            float z = rider->getPosition().z;
+            t4Vector origin = inst->m_fmTransform.getOffset();
+            height = z - origin.z;
+        } else {
+            height = 0.0f;
+        }
+        return luno::cLunoVar(height);
+    }
+    return luno::cLunoVar(0.0f);
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", AddDebounceFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Debounces a moving instance.
+luno::cLunoVar AddDebounceFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tAddDebounceData sDefaults = tAddDebounceData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarFloat};
+    tAddDebounceData data;
+    tAddDebounceData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    cMoveNode* node = static_cast<cMoveNode*>(inst->m_pActiveNode);
+    if (node == 0 || !node->isMoveNode()) {
+        return D_004C9098;
+    }
+    node->addDebounce(*params);
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", CameraFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
@@ -831,31 +1454,261 @@ luno::cLunoVar CameraFunc(int numArgs, luno::cLunoCArg* args)
 
 INCLUDE_ASM("wscript/wscriptfunc", cameraShake__FiiP15tInstanceRecordf);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00305478);
+INCLUDE_ASM("wscript/wscriptfunc", AddMagnetFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Makes a moving instance a magnet.
+luno::cLunoVar AddMagnetFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tAddMagnetData sDefaults = tAddMagnetData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarFloat};
+    tAddMagnetData data;
+    tAddMagnetData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00305660);
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        cMoveNode* node = static_cast<cMoveNode*>(inst->m_pActiveNode);
+        if (node != 0 && node->isMoveNode()) {
+            node->addMagnet(*node->getRootTransform(), params->Radius, params->Speed);
+        }
+    }
+    return D_004C9098;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003057C0);
+INCLUDE_ASM("wscript/wscriptfunc", LightningFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Flashes lightning for a human player's script.
+luno::cLunoVar LightningFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tLightningData sDefaults = tLightningData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tLightningData data;
+    tLightningData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    int being = cWScriptMan::TheWScriptMan->Being;
+    if (being != -1) {
+        cBeing* rider = SSXApp->getGame()->AI->getRider(being);
+        if (rider->isHuman()) {
+            func_00390EC8(0.0f);
+        }
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", AddHaloFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Gives a moving instance a halo.
+luno::cLunoVar AddHaloFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tAddHaloData sDefaults = tAddHaloData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarInt};
+    tAddHaloData data;
+    tAddHaloData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        cMoveNode* node = static_cast<cMoveNode*>(inst->m_pActiveNode);
+        if (node != 0 && node->isMoveNode()) {
+            node->addHalo(*params);
+        }
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", func_003059A0);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00305C88);
+INCLUDE_ASM("wscript/wscriptfunc", TriggerMiniAvalancheFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Triggers a mini avalanche.
+luno::cLunoVar TriggerMiniAvalancheFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tTriggerMiniAvalancheData sDefaults = tTriggerMiniAvalancheData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tTriggerMiniAvalancheData data;
+    tTriggerMiniAvalancheData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00305D90);
+    int id = params->Id;
+    if (!cAvalanche::m_badCookie) {
+        cAvalanche::triggerAvalanche(id);
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", AddAvaSplineFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Gives a moving instance an avalanche spline.
+luno::cLunoVar AddAvaSplineFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tAddAvaSplineData sDefaults = tAddAvaSplineData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tAddAvaSplineData data;
+    tAddAvaSplineData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        cMoveNode* node = static_cast<cMoveNode*>(inst->m_pActiveNode);
+        if (node != 0 && node->isMoveNode()) {
+            node->func_00355A78(inst);
+        }
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", func_00305F40);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003061B0);
+INCLUDE_ASM("wscript/wscriptfunc", IsIconEnabledFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Whether the rules show a script icon.
+luno::cLunoVar IsIconEnabledFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tIsIconEnabledData sDefaults = tIsIconEnabledData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tIsIconEnabledData data;
+    tIsIconEnabledData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00306300);
+    int enabled;
+    bool yes = true; // from a local, as retail stores the value with movz
+    switch (params->Type) {
+    case 0:
+        enabled = 0;
+        if (!cBERules::getUnknownBit6()) {
+            enabled = yes;
+        }
+        break;
+    case 1:
+        enabled = 0;
+        if (!cBERules::getUnknownBit8()) {
+            enabled = yes;
+        }
+        break;
+    case 2:
+        enabled = 0;
+        if (!cBERules::getUnknownBit7()) {
+            enabled = yes;
+        }
+        break;
+    default:
+        enabled = true;
+        break;
+    }
+    return luno::cLunoVar(static_cast<int>(enabled));
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00306438);
+INCLUDE_ASM("wscript/wscriptfunc", MessageCenterFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Adds a message to the message center, unless the game is online.
+luno::cLunoVar MessageCenterFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tMessageCenterData sDefaults = tMessageCenterData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarIndex, luno::kLunoVarIndex};
+    tMessageCenterData data;
+    tMessageCenterData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003065E8);
+    unsigned int titleId = params->TitleId;
+    unsigned int msgId = params->MsgId;
+    cBENetworkInterface* network =
+        static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(static_cast<eBE_Interface>(7)));
+    if (!network->getIsNetworkGame()) {
+        func_001E3510(titleId, msgId);
+    }
+    return D_004C9098;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00306770);
+INCLUDE_ASM("wscript/wscriptfunc", DangerStartFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Marks an instance as a danger.
+luno::cLunoVar DangerStartFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tDangerStartData sDefaults = tDangerStartData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarFloat};
+    tDangerStartData data;
+    tDangerStartData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00306908);
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        float radius = params->Radius;
+        float delay = params->Delay;
+        tResourceID id = inst->m_RID;
+        SSXApp->getGame()->AI->getDangerMan()->AddDangerElem(id, radius, delay);
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", DangerEndFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Stops an instance being a danger.
+luno::cLunoVar DangerEndFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tDangerEndData sDefaults = tDangerEndData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tDangerEndData data;
+    tDangerEndData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        tResourceID id = inst->m_RID;
+        SSXApp->getGame()->AI->getDangerMan()->RemoveDangerElem(id);
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", EnableDangerZoneFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Enables a danger zone.
+luno::cLunoVar EnableDangerZoneFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tEnableDangerZoneData sDefaults = tEnableDangerZoneData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt};
+    tEnableDangerZoneData data;
+    tEnableDangerZoneData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        int level = params->Level;
+        SSXApp->getGame()->AI->getDangerMan()->AddDangerVolume(inst->m_RID, level);
+    }
+    return D_004C9098;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptfunc", DisableDangerZoneFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Disables a danger zone.
+luno::cLunoVar DisableDangerZoneFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tDisableDangerZoneData sDefaults = tDisableDangerZoneData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt};
+    tDisableDangerZoneData data;
+    tDisableDangerZoneData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        SSXApp->getGame()->AI->getDangerMan()->RemoveDangerVolume(inst->m_RID);
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", MultiParticleFunc__FiPQ24luno9cLunoCArg);
 

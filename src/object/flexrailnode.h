@@ -2,6 +2,7 @@
 #define OBJECT_FLEXRAILNODE_H
 
 #include "common.h"
+#include "wscript/wscriptnulltype.h"
 #include "object/instancenode.h"
 #include "bx/replayframe.h"
 #include "intersect/nash.h"
@@ -49,17 +50,95 @@ struct tMakeFlexRailData {
     /* 0x44 */ int Flags;
 };
 
-// PSP layouts. Size 0x54.
+// PSP layouts. Size 0x58.
 struct tMakeFloatRailData : tMakeFlexRailData {
+    tMakeFloatRailData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        InstIds[0].m_ID = 0xFFFFFFFF;
+        InstIds[1].m_ID = 0xFFFFFFFF;
+        InstIds[2].m_ID = 0xFFFFFFFF;
+        InstIds[3].m_ID = 0xFFFFFFFF;
+        InstIds[4].m_ID = 0xFFFFFFFF;
+        InstIds[5].m_ID = 0xFFFFFFFF;
+        InstIds[6].m_ID = 0xFFFFFFFF;
+        InstIds[7].m_ID = 0xFFFFFFFF;
+    }
+    tMakeFloatRailData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        InstIds[0].m_ID = 0xFFFFFFFF;
+        InstIds[1].m_ID = 0xFFFFFFFF;
+        InstIds[2].m_ID = 0xFFFFFFFF;
+        InstIds[3].m_ID = 0xFFFFFFFF;
+        InstIds[4].m_ID = 0xFFFFFFFF;
+        InstIds[5].m_ID = 0xFFFFFFFF;
+        InstIds[6].m_ID = 0xFFFFFFFF;
+        InstIds[7].m_ID = 0xFFFFFFFF;
+        Meshes[0] = -1;
+        Meshes[1] = -1;
+        Meshes[2] = -1;
+        Meshes[3] = -1;
+        Meshes[4] = -1;
+        Meshes[5] = -1;
+        Meshes[6] = -1;
+        Meshes[7] = -1;
+        Flags = 1;
+        LSpring = 0.5f;
+        LDamp = 0.5f;
+        ForceScale = 1.0f;
+        Null = null;
+    }
+
     /* 0x48 */ float LSpring;
     /* 0x4C */ float LDamp;
     /* 0x50 */ float ForceScale;
+    /* 0x54 */ WScriptNullType Null;
 };
 
 struct tMakeSpringRailData : tMakeFlexRailData {
+    tMakeSpringRailData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        InstIds[0].m_ID = 0xFFFFFFFF;
+        InstIds[1].m_ID = 0xFFFFFFFF;
+        InstIds[2].m_ID = 0xFFFFFFFF;
+        InstIds[3].m_ID = 0xFFFFFFFF;
+        InstIds[4].m_ID = 0xFFFFFFFF;
+        InstIds[5].m_ID = 0xFFFFFFFF;
+        InstIds[6].m_ID = 0xFFFFFFFF;
+        InstIds[7].m_ID = 0xFFFFFFFF;
+    }
+    tMakeSpringRailData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        InstIds[0].m_ID = 0xFFFFFFFF;
+        InstIds[1].m_ID = 0xFFFFFFFF;
+        InstIds[2].m_ID = 0xFFFFFFFF;
+        InstIds[3].m_ID = 0xFFFFFFFF;
+        InstIds[4].m_ID = 0xFFFFFFFF;
+        InstIds[5].m_ID = 0xFFFFFFFF;
+        InstIds[6].m_ID = 0xFFFFFFFF;
+        InstIds[7].m_ID = 0xFFFFFFFF;
+        Meshes[0] = -1;
+        Meshes[1] = -1;
+        Meshes[2] = -1;
+        Meshes[3] = -1;
+        Meshes[4] = -1;
+        Meshes[5] = -1;
+        Meshes[6] = -1;
+        Meshes[7] = -1;
+        Flags = 1;
+        ASpring = 0.5f;
+        ADamp = 0.5f;
+        TorqueScale = 1.0f;
+        Null = null;
+    }
+
     /* 0x48 */ float ASpring;
     /* 0x4C */ float ADamp;
     /* 0x50 */ float TorqueScale;
+    /* 0x54 */ WScriptNullType Null;
 };
 
 // A bendable rail. Only what decompiled code uses is declared; updateNodes and updateMats are its own

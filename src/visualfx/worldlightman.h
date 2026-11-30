@@ -59,4 +59,7 @@ public:
     /* 0x3290 */ unsigned int m_uiNumLightCacheEntry;
 };
 
+// A lightning flash (unnamed).
+void func_00390EC8(float delay);
+
 #endif /* VISUALFX_WORLDLIGHTMAN_H */

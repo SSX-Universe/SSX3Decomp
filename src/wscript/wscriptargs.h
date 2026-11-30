@@ -12,6 +12,10 @@
 #include "object/instancenode.h"
 #include "object/flagnode.h"
 #include "object/flexbridgenode.h"
+#include "object/railmodifier.h"
+#include "object/flexrailnode.h"
+#include "object/effectmodifier.h"
+#include "object/movenode.h"
 #include "world/world.h"
 #include "world/worldcache.h"
 
@@ -865,6 +869,462 @@ struct tMakeObjectData {
     /* 0x04 */ int Solid;
     /* 0x08 */ int ForceVisible;
     /* 0x0C */ WScriptNullType Null;
+};
+
+// AIEventFunc's arguments (PSP layout). Size 0x10.
+struct tAIEventData {
+    tAIEventData() {}
+    tAIEventData(const WScriptNullType& null)
+    {
+        Being = -1;
+        EventId = 0;
+        Arg = 0.0f;
+        Null = null;
+    }
+
+    /* 0x0 */ int Being;
+    /* 0x4 */ int EventId;
+    /* 0x8 */ float Arg;
+    /* 0xC */ WScriptNullType Null;
+};
+
+// SignalFunc's arguments (PSP layout). Size 0x10.
+struct tSignalData {
+    tSignalData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tSignalData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Signal = -1;
+        Arg = 0.0f;
+        Null = null;
+    }
+
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ int Signal;
+    /* 0x8 */ float Arg;
+    /* 0xC */ WScriptNullType Null;
+};
+
+// HideInstanceFunc's arguments (PSP layout). Size 0x8.
+struct tHideInstanceData {
+    tHideInstanceData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tHideInstanceData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ WScriptNullType Null;
+};
+
+// ShowInstanceFunc's arguments (PSP layout). Size 0x8.
+struct tShowInstanceData {
+    tShowInstanceData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tShowInstanceData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ WScriptNullType Null;
+};
+
+// PlayAudioFunc's arguments (PSP layout). Size 0xC.
+struct tPlayAudioData {
+    tPlayAudioData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tPlayAudioData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        SoundId = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ unsigned int SoundId;
+    /* 0x8 */ WScriptNullType Null;
+};
+
+// AttachAudioFunc's arguments (PSP layout). Size 0x10.
+struct tAttachAudioData {
+    tAttachAudioData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAttachAudioData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        SoundId = 0xFFFFFFFF;
+        Mesh = -1;
+        Null = null;
+    }
+
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ unsigned int SoundId;
+    /* 0x8 */ int Mesh;
+    /* 0xC */ WScriptNullType Null;
+};
+
+// DetachAudioFunc's arguments (PSP layout). Size 0x10.
+struct tDetachAudioData {
+    tDetachAudioData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tDetachAudioData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        SoundId = 0xFFFFFFFF;
+        Mesh = -1;
+        Null = null;
+    }
+
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ unsigned int SoundId;
+    /* 0x8 */ int Mesh;
+    /* 0xC */ WScriptNullType Null;
+};
+
+// ExpireFunc's arguments (PSP layout). Size 0xC.
+struct tExpireData {
+    tExpireData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tExpireData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 0;
+        Null = null;
+    }
+
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ int Type;
+    /* 0x8 */ WScriptNullType Null;
+};
+
+// LoseFocusFunc's arguments (PSP layout). Size 0x8.
+struct tLoseFocusData {
+    tLoseFocusData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tLoseFocusData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ WScriptNullType Null;
+};
+
+// The arguments of TransportFunc and SetupMissionRiderFunc (PSP layout). Size 0x8.
+struct tTransportData {
+    tTransportData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tTransportData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ WScriptNullType Null;
+};
+
+// RiderActionFunc's arguments (PSP layout). Size 0x8.
+struct tRiderActionData {
+    tRiderActionData() {}
+    tRiderActionData(const WScriptNullType& null)
+    {
+        Type = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ int Type;
+    /* 0x04 */ WScriptNullType Null;
+};
+
+// HasActiveObjectFunc's arguments (no PSP layout). Size 0xC.
+struct tHasActiveObjectData {
+    tHasActiveObjectData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tHasActiveObjectData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Unknown04 = 1;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ WScriptNullType Null;
+};
+
+// RiderMetricFunc's arguments (PSP layout). Size 0x8.
+struct tRiderMetricData {
+    tRiderMetricData() {}
+    tRiderMetricData(const WScriptNullType& null)
+    {
+        Cmd = -1;
+        Null = null;
+    }
+
+    /* 0x00 */ int Cmd;
+    /* 0x04 */ WScriptNullType Null;
+};
+
+// Crowd3dFunc's arguments (PSP layout). Size 0xC.
+struct tCrowd3dData {
+    tCrowd3dData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tCrowd3dData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Cmd = -1;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Cmd;
+    /* 0x08 */ WScriptNullType Null;
+};
+
+// Crowd2dFunc's arguments (PSP layout). Size 0x14.
+struct tCrowd2dData {
+    tCrowd2dData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tCrowd2dData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Cmd = -1;
+        Mesh = 0;
+        Context = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Cmd;
+    /* 0x08 */ int Mesh;
+    /* 0x0C */ int Context;
+    /* 0x10 */ WScriptNullType Null;
+};
+
+// UpdateDisplayHeightFunc's arguments (PSP layout). Size 0x8.
+struct tUpdateDisplayHeightData {
+    tUpdateDisplayHeightData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tUpdateDisplayHeightData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ WScriptNullType Null;
+};
+
+// RiderHeightFunc's arguments (no PSP layout). Size 0x8.
+struct tRiderHeightData {
+    tRiderHeightData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tRiderHeightData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ WScriptNullType Null;
+};
+
+// AddMagnetFunc's arguments (PSP layout). Size 0x10.
+struct tAddMagnetData {
+    tAddMagnetData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddMagnetData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Radius = 400.0f;
+        Speed = 30.0f;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ float Radius;
+    /* 0x08 */ float Speed;
+    /* 0x0C */ WScriptNullType Null;
+};
+
+// LightningFunc's arguments (PSP layout). Size 0x8.
+struct tLightningData {
+    tLightningData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tLightningData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ WScriptNullType Null;
+};
+
+// TriggerMiniAvalancheFunc's arguments (no PSP layout). Size 0x8.
+struct tTriggerMiniAvalancheData {
+    tTriggerMiniAvalancheData() {}
+    tTriggerMiniAvalancheData(const WScriptNullType& null)
+    {
+        Id = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ int Id;
+    /* 0x04 */ WScriptNullType Null;
+};
+
+// AddAvaSplineFunc's arguments (no PSP layout). Size 0x8.
+struct tAddAvaSplineData {
+    tAddAvaSplineData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddAvaSplineData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ WScriptNullType Null;
+};
+
+// IsIconEnabledFunc's arguments (PSP layout). Size 0x8.
+struct tIsIconEnabledData {
+    tIsIconEnabledData() {}
+    tIsIconEnabledData(const WScriptNullType& null)
+    {
+        Type = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ int Type;
+    /* 0x04 */ WScriptNullType Null;
+};
+
+// MessageCenterFunc's arguments (PSP layout). Size 0xC.
+struct tMessageCenterData {
+    tMessageCenterData() {}
+    tMessageCenterData(const WScriptNullType& null)
+    {
+        TitleId = 0;
+        MsgId = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ unsigned int TitleId;
+    /* 0x04 */ unsigned int MsgId;
+    /* 0x08 */ WScriptNullType Null;
+};
+
+// DangerStartFunc's arguments (PSP layout). Size 0x10.
+struct tDangerStartData {
+    tDangerStartData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tDangerStartData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Radius = 1000.0f;
+        Delay = 0.0f;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ float Radius;
+    /* 0x08 */ float Delay;
+    /* 0x0C */ WScriptNullType Null;
+};
+
+// DangerEndFunc's arguments (PSP layout). Size 0x8.
+struct tDangerEndData {
+    tDangerEndData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tDangerEndData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ WScriptNullType Null;
+};
+
+// EnableDangerZoneFunc's arguments (PSP layout). Size 0xC.
+struct tEnableDangerZoneData {
+    tEnableDangerZoneData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tEnableDangerZoneData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Level = 0;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Level;
+    /* 0x08 */ WScriptNullType Null;
+};
+
+// DisableDangerZoneFunc's arguments (PSP layout). Size 0x8.
+struct tDisableDangerZoneData {
+    tDisableDangerZoneData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tDisableDangerZoneData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ WScriptNullType Null;
 };
 
 // The instance a script argument names, or the script's own instance.

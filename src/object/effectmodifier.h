@@ -2,6 +2,7 @@
 #define OBJECT_EFFECTMODIFIER_H
 
 #include "common.h"
+#include "wscript/wscriptnulltype.h"
 #include "render/particle.h"
 #include "wscript/wscriptman.h"
 
@@ -70,6 +71,24 @@ public:
 
 // What it takes to add a halo (PSP layout). Size 0x28.
 struct tAddHaloData {
+    tAddHaloData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddHaloData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 0;
+        Mesh = -1;
+        ColourA = 1.0f;
+        ColourR = 1.0f;
+        ColourG = 1.0f;
+        ColourB = 1.0f;
+        Radius = 100.0f;
+        Speed = 0;
+        Null = null;
+    }
+
     /* 0x00 */ tResourceID InstId;
     /* 0x04 */ int Type;
     /* 0x08 */ int Mesh;
@@ -79,7 +98,7 @@ struct tAddHaloData {
     /* 0x18 */ float ColourB;
     /* 0x1C */ float Radius;
     /* 0x20 */ int Speed;
-    /* 0x24 */ char Unknown24[0x4]; // a script null in the PSP build
+    /* 0x24 */ WScriptNullType Null;
 };
 
 // The part of a halo effect that describes how it looks (PSP layout). Size 0x30.

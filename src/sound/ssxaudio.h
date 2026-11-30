@@ -76,6 +76,10 @@ enum eIconType {
 
 class cSSXAudio {
 public:
+    // Instance sounds, for the script functions (unnamed; see docs/unnamed_symbols.md).
+    void func_002974A0(struct tInstanceRecord* inst, int soundId);
+    void func_00297950(struct tInstanceRecord* inst, int soundId, int mesh);
+    void func_00297EB8(struct tInstanceRecord* inst, int soundId, int mesh);
     // Unnamed (see docs/unnamed_symbols.md); the world map calls them as it opens and closes.
     void PlayIconSound(eIconType type, cRider* rider, float volume);
     void Lift(cRider* rider);

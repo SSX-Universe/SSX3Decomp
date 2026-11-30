@@ -15,14 +15,38 @@ struct tAddParticleData {
 
 // What a script asks for to fade an object.
 struct tAddFadeData {
+    tAddFadeData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddFadeData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Fade = 1.0f;
+        Null = null;
+    }
+
     /* 0x0 */ tResourceID InstId;
     /* 0x4 */ float Fade;
+    /* 0x8 */ WScriptNullType Null;
 };
 
 // What a script asks for to debounce an object.
 struct tAddDebounceData {
+    tAddDebounceData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddDebounceData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Time = 1.0f;
+        Null = null;
+    }
+
     /* 0x0 */ tResourceID InstId;
     /* 0x4 */ float Time;
+    /* 0x8 */ WScriptNullType Null;
 };
 
 // A moving object in the world. Only the members used by decompiled code are declared (PS2 offsets; the PSP
@@ -59,6 +83,7 @@ public:
     void addHalo(const tAddHaloData& data);
     void addRailModifier(cRailModifier* modifier);
     void addRail(const tAddRailData& data);
+    void func_00355A78(tInstanceRecord* instance); // adds an avalanche spline (unnamed)
     void addRoller(const tAddRollerData& data, const tIntersectInfo* intersect, const tCollideInfo* collide);
     void transferFromOld(cInstanceNode* oldNode);
     void addPosition(const t4Matrix& transform);
