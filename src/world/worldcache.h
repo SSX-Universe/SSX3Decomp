@@ -8,10 +8,16 @@
 #include "world/worldview.h"
 #include "world/streamman.h"
 
-// A loaded surface patch. Only the member decompiled code uses is declared (PSP _tPSPPatch name).
+// A loaded surface patch. Only the members decompiled code uses are declared (PSP _tPSPPatch names).
 struct tPatchRecord {
-    /* 0x0 */ char Unknown0[0xA];
+    /* 0x0 */ char Unknown0[0x8];
+    /* 0x8 */ short m_sSurfaceType;
     /* 0xA */ short m_sSurfaceFlags;
+    /* 0xC */ char UnknownC[0x144];
+    /* 0x150 */ tResourceID m_RID;
+    /* 0x154 */ char Unknown154[0x4];
+    /* 0x158 */ t3Vector m_fvMin;
+    /* 0x164 */ t3Vector m_fvMax;
 };
 
 // Streams the world's chunks. Only the members used by decompiled code are declared.
