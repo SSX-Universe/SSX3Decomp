@@ -1,25 +1,181 @@
 #include "common.h"
 #include "ui/uipair.h"
+#include "ui/uiengine.h"
+#include "ui/uiinput.h"
+#include "ui/uiscreen.h"
+#include "ui/uisound.h"
+#include "ui/uistate.h"
 
-INCLUDE_ASM("ui/uipair", func_0039BAB0);
+INCLUDE_ASM("ui/uipair", setUIData__7cUIPairP13tUIBaseObject);
+#ifdef SKIP_ASM
+void cUIPair::setUIData(tUIBaseObject* data)
+{
+    cUIThing::setUIData(data);
+}
+#endif
 
-INCLUDE_ASM("ui/uipair", func_0039BAD0);
+INCLUDE_ASM("ui/uipair", setActive__7cUIPairb);
+#ifdef SKIP_ASM
+void cUIPair::setActive(bool active)
+{
+    mAttr.mActive = active != 0;
+    mpEntry->setActive(active);
+    if (mpWidget)
+        mpWidget->setActive(active);
+}
+#endif
 
-INCLUDE_ASM("ui/uipair", func_0039BB50);
+INCLUDE_ASM("ui/uipair", setVisible__7cUIPairb);
+#ifdef SKIP_ASM
+void cUIPair::setVisible(bool visible)
+{
+    mAttr.mVisible = visible != 0;
+    if (mpEntry)
+        mpEntry->setVisible(visible);
+    if (mpWidget)
+        mpWidget->setVisible(visible);
+}
+#endif
 
 INCLUDE_ASM("ui/uipair", setFocus__7cUIPairb);
+#ifdef SKIP_ASM
+// The value widget also plays its focus keyframe and tells the screen's state.
+void cUIPair::setFocus(bool focus)
+{
+    mAttr.mFocused = focus != 0;
+    if (mpEntry)
+        mpEntry->setFocus(focus);
+    if (mpWidget) {
+        if (focus) {
+            unsigned short frame = mpWidget->getKeyframerEvent(0);
+            if (frame != 0xFFFF && mpWidget->getScreen())
+                mpWidget->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            mpWidget->setFocus(true);
+            mpScreen->mpState->onWidgetEvent(mpWidget, 1);
+        } else {
+            unsigned short frame = mpWidget->getKeyframerEvent(1);
+            if (frame != 0xFFFF && mpWidget->getScreen())
+                mpWidget->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            mpWidget->setFocus(false);
+            mpScreen->mpState->onWidgetEvent(mpWidget, 2);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("ui/uipair", func_0039BD38);
+INCLUDE_ASM("ui/uipair", traverseFlat__7cUIPairP13cListOperator);
+#ifdef SKIP_ASM
+void* cUIPair::traverseFlat(cListOperator* op)
+{
+    return op->onListNode(this);
+}
+#endif
 
-INCLUDE_ASM("ui/uipair", func_0039BD68);
+INCLUDE_ASM("ui/uipair", traverseRecurse__7cUIPairP13cListOperator);
+#ifdef SKIP_ASM
+// Stops at the first of the pair, its entry and its widget that the operator accepts.
+void* cUIPair::traverseRecurse(cListOperator* op)
+{
+    if (op->onListNode(this))
+        return this;
+    if (mpEntry && mpEntry->traverseRecurse(op))
+        return mpEntry;
+    if (mpWidget)
+        return mpWidget->traverseRecurse(op);
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("ui/uipair", func_0039BE10);
+INCLUDE_ASM("ui/uipair", updateLocale__7cUIPair);
+#ifdef SKIP_ASM
+void cUIPair::updateLocale()
+{
+    if (mpEntry)
+        mpEntry->updateLocale();
+    if (mpWidget)
+        mpWidget->updateLocale();
+}
+#endif
 
-INCLUDE_ASM("ui/uipair", func_0039BE70);
+INCLUDE_ASM("ui/uipair", destroyPair__7cUIPair);
+#ifdef SKIP_ASM
+void cUIPair::destroyPair()
+{
+    if (mpEntry) {
+        delete mpEntry;
+        mpEntry = 0;
+    }
+    if (mpWidget) {
+        delete mpWidget;
+        mpWidget = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uipair", onInput__7cUIPairPC8cUIInput);
+#ifdef SKIP_ASM
+// 89.53%, see docs/problematic_functions.md.
+// Left and right go to the screen's state, which says whether to play the pair's keyframe and which sound;
+// anything else goes to the value widget.
+bool cUIPair::onInput(const cUIInput* input)
+{
+    int soundID = 0;
+    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* engineSound = getEngine()->mpSound;
+    if (engineSound)
+        sound = engineSound;
+    if (input->isNext()) {
+        mpScreen->mpState->onWidgetEvent(this, 5);
+        int flags = mpScreen->mpState->onWidgetPair(this, 0);
+        if (flags & 0x100) {
+            unsigned short frame = getKeyframerEvent(2);
+            if (frame != 0xFFFF)
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+        if (flags & 1)
+            soundID = getSound(1);
+        else if (flags & 0x10)
+            soundID = getSound(0);
+    } else if (input->isPrevious()) {
+        mpScreen->mpState->onWidgetEvent(this, 6);
+        int flags = mpScreen->mpState->onWidgetPair(this, 1);
+        if (flags & 0x100) {
+            unsigned short frame = getKeyframerEvent(3);
+            if (frame != 0xFFFF)
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+        if (flags & 1)
+            soundID = getSound(1);
+        else if (flags & 0x10)
+            soundID = getSound(0);
+        if (sound)
+            sound->playSound(soundID);
+        return true;
+    } else {
+        if (input->isSelect()) {
+            mpScreen->mpState->onWidgetEvent(this, 4);
+            return true;
+        }
+        if (mpWidget)
+            return mpWidget->onInput(input);
+        return false;
+    }
+    if (sound)
+        sound->playSound(soundID);
+    return true;
+}
+#endif
 
-INCLUDE_ASM("ui/uipair", func_0039C130);
+INCLUDE_ASM("ui/uipair", render2D__7cUIPairff);
+#ifdef SKIP_ASM
+void cUIPair::render2D(float x, float y)
+{
+    if (mpEntry)
+        mpEntry->render2D(x + mPosition.x, y + mPosition.y);
+    if (mpWidget)
+        mpWidget->render2D(x + mPosition.x, y + mPosition.y);
+}
+#endif
 
 INCLUDE_ASM("ui/uipair", update__7cUIPairUs);
 #ifdef SKIP_ASM

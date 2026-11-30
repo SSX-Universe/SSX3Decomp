@@ -1165,4 +1165,8 @@ the table in a local first.
 
 ## be/beintbolt: `func_0014B988__16cBEBoltInterfaceiiP16tUnknownCharBoltPc` (97.01%)
 Same size; one move sits on the other side of a branch (its delay slot). Tried four forms of the character loop.
+## ui/uipair: `onInput__7cUIPairPC8cUIInput` (89.53%)
+Retail puts the shared playSound tail between the isPrevious branch and the isSelect one; ours puts it after the
+last branch. Tried: the tail once at the end, in both branches, in either one; the declaration order of the two
+locals; the engine's sound interface read once or twice, with an if or a conditional expression.
 

@@ -590,3 +590,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `D_004A127C`, `D_004A1280`, `D_004A1284`: the free chase camera's heading, pitch and distance, kept between cManualChaseAlgorithm updates.
 
 - util/ssxstatsman: `D_004A3A00` is the cSSXStatsMan its constructor registers.
+- ui/uipair: `D_004A5A58` is a cUISoundInterface object that cUIPair::onInput uses when the engine has no sound interface.
