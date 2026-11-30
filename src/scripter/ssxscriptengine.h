@@ -117,6 +117,14 @@ public:
     void StopScript(int requestHandle);
     cScriptPlayerMain* GetRequestPlayerByReqHandle(int requestHandle);
     int GetRequestScriptIndex(int requestHandle);
+    // PSP names (header inlines there).
+    bool SetScriptPlayRate(int requestHandle, float rate);
+    void* SetRequestUserData(cScriptPlayerMain* pPlayer, void* pUserData); // returns the old data
+    void* SetRequestUserData(int requestHandle, void* pUserData);          // returns the old data
+    void PauseAll();
+    void ResumeAll();
+    static cBXScriptEngine* GetScriptEngine();
+    void* GetRequestUserData(int requestHandle);
     void OnInSeqPlay(cScriptPlayerMain* pPlayer);
     void OnInSeqStop(cScriptPlayerMain* pPlayer);
     void OnInSeqRemoteScriptPlayerReady(cScriptPlayerMain* pPlayer);

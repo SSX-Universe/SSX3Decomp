@@ -28,6 +28,8 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 48 | `func_0030A660__11cWScriptManP15tInstanceRecord` | 0x0030A660 | wscript/wscriptman | Whether the instance has a script of header type 5 (the one `doOnFrameUpdateScript` runs). |
 | 49 | `func_0030B458__11cWScriptManUi` | 0x0030B458 | wscript/wscriptman | `findMission` on the active, idle and added lists. |
 | 50 | `func_0030B4B8__Fv` | 0x0030B4B8 | wscript/wscriptman | Empty. |
+| 51 | `func_0016CA18__17cCameraTriggerMan` | 0x0016CA18 | camera/trigger/cameratriggerman | Takes every trigger out of the spatial tree, empties both stacks, resets the trigger list and the chase controller switches. Maybe the PSP `streamOut`, which the PSP map lists without a body to compare. |
+| 52 | `func_0016CEA8__17cCameraTriggerMan` | 0x0016CEA8 | camera/trigger/cameratriggerman | Only calls #51. |
 | 51 | `func_0030B590__11cWScriptMan` | 0x0030B590 | wscript/wscriptman | Stops playback and resets the replay; if `cPlaybackMan::func_0026CAF8(LocalMissionId)` is non-zero, queues local-mission command 5 (preview) and returns true. |
 | 52 | `func_0030B608__11cWScriptMan` | 0x0030B608 | wscript/wscriptman | Stops and resets playback and queues local-mission command 6. |
 | 53 | `func_0026CAF8__12cPlaybackManUi` | 0x0026CAF8 | wscript/wscriptman | Takes a mission ID; non-zero lets `func_0030B590` start a preview. Still in asm (replay/playbackman). |

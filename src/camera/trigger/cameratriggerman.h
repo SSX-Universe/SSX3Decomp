@@ -11,6 +11,7 @@ class cCTAction;
 // The camera triggers a rider is inside, newest on top. Only the members used by decompiled code are declared.
 class cCameraTriggerStack {
 public:
+    cCameraTriggerStack(); // PSP name
     void init();
 
     /* 0x0 */ unsigned int NumTriggers;
@@ -40,7 +41,9 @@ public:
 // The triggers a rider is currently inside. Only what decompiled code uses is declared.
 class cActiveTriggerList {
 public:
+    cActiveTriggerList(); // PSP name
     ~cActiveTriggerList();
+    cActiveTriggerNode* remove(cActiveTriggerNode* node); // PSP name
     void purge();
     void clearFlags();
     cActiveTriggerNode* begin() { return Head; }
@@ -56,7 +59,12 @@ public:
     void loadTriggersIfNotStreaming(const char* name); // PSP name
     void checkCollisions(cRider& rider); // PSP name
     static void doTriggerAction(cCTAction* action, cRider& rider); // PSP name
+    cCameraTriggerMan(); // PSP name
     ~cCameraTriggerMan();
+    void unresolve(tResourceID resourceId); // PSP name
+    // Takes the triggers out of the spatial tree and empties the list (unnamed; see docs/unnamed_symbols.md).
+    void func_0016CA18();
+    void func_0016CEA8(); // calls func_0016CA18
     int loadTriggers(const char* fileName);
     void streamIn(char* fileBuffer);
     void setTriggers(int type);
@@ -72,6 +80,9 @@ public:
     /* 0x14 */ cActiveTriggerList ActiveTriggerList[2];
     /* 0x1C */ cCameraTriggerStack CameraTriggerStack[2];
 };
+
+// Unresolve callback for camera trigger chunks (PSP name).
+void gCamTriggerMan_unresolve(tResourceID resourceId);
 
 // The camera trigger manager (D_004C5830).
 extern cCameraTriggerMan gCamTriggerMan;
