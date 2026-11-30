@@ -11,6 +11,7 @@ class cBEEconInterface : public cBEInterface {
 public:
     int func_00150E50(int level); // see docs/unnamed_symbols.md
     // Sets, adds to and adds to the current rider's money (players 0 and 1 only).
+    int func_00151040(int medal, int location, int gameEvent); // the cash for a medal, by its use
     void func_00150A58(int profile, int character, int money);
     int func_00150A90(int profile, int character, int amount);
     int func_00150AE0(int rider, int amount);

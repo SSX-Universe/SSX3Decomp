@@ -370,12 +370,20 @@ public:
     /* 0x278 */ unsigned int bPeak3FreeRCLocked : 1;
     /* 0x278 */ unsigned int bPeak2Locked : 1;
     /* 0x278 */ unsigned int bPeak3Locked : 1;
+    /* 0x278 */ unsigned int bPeak1TCLocked : 1;
+    /* 0x278 */ unsigned int bPeak2TCLocked : 1;
+    /* 0x278 */ unsigned int bPeak3TCLocked : 1;
+    /* 0x278 */ unsigned int bPeak1FCLocked : 1;
+    /* 0x278 */ unsigned int bPeak2FCLocked : 1;
+    /* 0x278 */ unsigned int bPeak3FCLocked : 1;
     /* 0x27C */ eBELocationID locLastHub;
     /* 0x280 */ char Unknown280[0x8];
     /* 0x288 */ short* Unknown288; // maps an ID back to its slot in Unknown290; each record keeps its own
     /* 0x28C */ int Unknown28C; // entries of Unknown290 in use, by its use
     /* 0x290 */ tBEProfileSlot Unknown290[525];
     tBEProfileSlot* getSlot(int id) { return &Unknown290[Unknown288[id]]; } // no source name
+    // getSlot for an ID that may have no slot (no source name).
+    tBEProfileSlot* findSlot(int id) { return Unknown288[id] >= 0 ? &Unknown290[Unknown288[id]] : 0; }
     /* 0xAC4 */ int mMoney;
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
     /* 0xACC */ unsigned int mVisitLocFlags; // a bit per eBELocationID (PSP name, cBECharProfileDB)

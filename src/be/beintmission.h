@@ -53,6 +53,7 @@ public:
     int getCurrentCollectForPeakByChar(int profile, eBECharacters character, eBEPeakID peak) const;
     int func_00153688(int profile, eBECharacters character, eBEPeakID peak) const;
     int getNumberCompletedMissionsOnTrack(eBELocationID location, eBEMedalID medal) const;
+    int getCurrentCollectForPeak(int aiIndex, eBEPeakID peak) const;
     int getNumberCompletedMissionsOnPeak(eBEPeakID peak) const;
     tBEPictureDB getPictureDBRecord(eBELocationID location) const;
     const char* getPictureFileName(eBELocationID location) const;

@@ -49,7 +49,7 @@ bool cBEUserAwards::isBitSet(int bit, const unsigned char* bits) const
 }
 #endif
 
-INCLUDE_ASM("be/bedbreward", func_0015A628);
+INCLUDE_ASM("be/bedbreward", func_0015A628__13cBEUserAwardsiii);
 
 INCLUDE_ASM("be/bedbreward", getTotalNumAwards__C13cBEUserAwards);
 #ifdef SKIP_ASM

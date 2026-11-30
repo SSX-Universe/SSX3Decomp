@@ -16,6 +16,7 @@ struct tBETrackScore {
 class cBECharProfileDB {
 public:
     tBETrackScore* getScoreStats(eBELocationID location, eBEGameEvent event);
+    void func_00152528(eBELocationID location, eBEGameEvent event, int medal); // records a result, by its use
 
     /* 0x000 */ char Unknown000[0xAD0];
     /* 0xAD0 */ tBETrackScore mScoreStats[26];
