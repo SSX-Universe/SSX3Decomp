@@ -2,6 +2,7 @@
 #include "ai/ai.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
+#include "network/gamecomm.h"
 
 INCLUDE_ASM("ai/aistate", setAIState__3cAI8tAIState);
 #ifdef SKIP_ASM
@@ -65,47 +66,117 @@ void cAI::forceAIState(tAIState state)
 #endif
 
 INCLUDE_ASM("ai/aistate", AIStateUpdate__3cAI);
-
-INCLUDE_ASM("ai/aistate", func_00113CB8__Fv);
 #ifdef SKIP_ASM
-void func_00113CB8() {}
+void cAI::AIStateUpdate()
+{
+    if (PreviousAIState != CurrentAIState) {
+        if (PreviousAIStateHandler != 0) {
+            PreviousAIStateHandler->OnLoseState(*this);
+        }
+        CurrentAIStateHandler->OnGainState(*this);
+        PreviousAIStateHandler = 0;
+        PreviousAIState = CurrentAIState;
+    }
+    CurrentAIStateHandler->OnUpdate(*this);
+}
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00113CC0);
-
-INCLUDE_ASM("ai/aistate", func_00113CE0__Fv);
+INCLUDE_ASM("ai/aistate", OnGainState__16cGameInitHandlerR3cAI);
 #ifdef SKIP_ASM
-void func_00113CE0() {}
+void cGameInitHandler::OnGainState(cAI& ai) {}
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00113CE8);
-
-INCLUDE_ASM("ai/aistate", func_00113CF0);
-
-INCLUDE_ASM("ai/aistate", func_00113D10__Fv);
+INCLUDE_ASM("ai/aistate", OnUpdate__16cGameInitHandlerR3cAI);
 #ifdef SKIP_ASM
-void func_00113D10() {}
+void cGameInitHandler::OnUpdate(cAI& ai)
+{
+    ai.setAIState(AIS_Freeride);
+}
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00113D18);
-
-INCLUDE_ASM("ai/aistate", func_00113D28__Fv);
+INCLUDE_ASM("ai/aistate", OnLoseState__16cGameInitHandlerR3cAI);
 #ifdef SKIP_ASM
-void func_00113D28() {}
+void cGameInitHandler::OnLoseState(cAI& ai) {}
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00113D30__Fv);
+INCLUDE_ASM("ai/aistate", OnGainState__16cFreerideHandlerR3cAI);
 #ifdef SKIP_ASM
-void func_00113D30() {}
+void cFreerideHandler::OnGainState(cAI& ai)
+{
+    ai.ComputerRidersActive = false;
+}
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00113D38);
+INCLUDE_ASM("ai/aistate", OnUpdate__16cFreerideHandlerR3cAI);
+#ifdef SKIP_ASM
+void cFreerideHandler::OnUpdate(cAI& ai)
+{
+    ai.setAIState(AIS_Race);
+}
+#endif
 
-INCLUDE_ASM("ai/aistate", func_00113D48);
+INCLUDE_ASM("ai/aistate", OnLoseState__16cFreerideHandlerR3cAI);
+#ifdef SKIP_ASM
+void cFreerideHandler::OnLoseState(cAI& ai) {}
+#endif
 
-INCLUDE_ASM("ai/aistate", func_00113D80);
+INCLUDE_ASM("ai/aistate", OnGainState__15cPreRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+void cPreRaceHandler::OnGainState(cAI& ai)
+{
+    ai.EventTimerTick = 0;
+    mState = 0;
+}
+#endif
 
-INCLUDE_ASM("ai/aistate", _$_12cRaceHandler);
+INCLUDE_ASM("ai/aistate", OnUpdate__15cPreRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+void cPreRaceHandler::OnUpdate(cAI& ai) {}
+#endif
+
+INCLUDE_ASM("ai/aistate", OnLoseState__15cPreRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+void cPreRaceHandler::OnLoseState(cAI& ai) {}
+#endif
+
+INCLUDE_ASM("ai/aistate", OnGainState__17cCountdownHandlerR3cAI);
+#ifdef SKIP_ASM
+void cCountdownHandler::OnGainState(cAI& ai)
+{
+    ai.CountdownTicksLeft = 180;
+}
+#endif
+
+INCLUDE_ASM("ai/aistate", OnUpdate__17cCountdownHandlerR3cAI);
+#ifdef SKIP_ASM
+void cCountdownHandler::OnUpdate(cAI& ai)
+{
+    int ticksLeft = ai.CountdownTicksLeft;
+    if (ticksLeft <= 0) {
+        ai.setAIState(AIS_Race);
+    } else {
+        ai.CountdownTicksLeft = ticksLeft - 1;
+    }
+}
+#endif
+
+INCLUDE_ASM("ai/aistate", OnLoseState__17cCountdownHandlerR3cAI);
+#ifdef SKIP_ASM
+void cCountdownHandler::OnLoseState(cAI& ai)
+{
+    ai.CountdownTicksLeft = 0;
+}
+#endif
+
+INCLUDE_ASM("ai/aistate", OnGainState__12cRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+void cRaceHandler::OnGainState(cAI& ai)
+{
+    if (cGameComm::instance != 0) {
+        cGameComm::instance->gameStartRace();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/aistate", OnUpdate__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
@@ -120,6 +191,14 @@ void cRaceHandler::OnUpdate(cAI& ai)
 #endif
 
 INCLUDE_ASM("ai/aistate", OnGainState__15cEndRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+void cEndRaceHandler::OnGainState(cAI& ai)
+{
+    if (cGameComm::instance != 0) {
+        cGameComm::instance->gameEnded();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/aistate", OnUpdate__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
