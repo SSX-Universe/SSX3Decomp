@@ -6,6 +6,7 @@
 #include "common.h"
 #include "util/menu.h"
 #include "fe/fadescreen.h"
+#include "main/gamestate.h"
 
 class FrustumIntersector;
 
@@ -61,7 +62,6 @@ class cBXLoadIndicator;
 class cWScriptMan;
 class cPlaybackMan;
 class cUIEngine;
-class cGameState;
 class cSectionMan;
 class cStreamPause;
 class cWorldLightMan;
@@ -90,6 +90,11 @@ enum tPauseState {
 // build).
 class cPauseState {
 public:
+    cPauseState()
+    {
+        StackIdx = 0;
+        set(kPauseState_Init);
+    }
     static void set(tPauseState state);
     static bool isPaused(unsigned int mask) { return (Flags & mask) != 0; }
     static void push(tPauseState state)
@@ -172,6 +177,10 @@ public:
     void* func_00244330() { return Unknown3C; }
     // Unnamed: updates the stream focus, and flags the stream as paused when it isn't ready.
     bool func_00244888();
+    // Unnamed (not in the PSP build): pauses for a replay and starts it.
+    void func_00230558();
+    // Unnamed (not in the PSP build): drops a pending preload and cancels the one in progress.
+    void func_00231280();
     cGameState* getCurrentStateInstance() { return mCurrentState; }
     cBXNash* getNash() { return BXNash; }
     cWorld* getWorld() { return World; }
@@ -189,7 +198,7 @@ public:
     cFlagManager* getFlagManager() { return FlagManager; }
     void setPreloadState(int iNextState);
     bool canUserActivatePauseMenu();
-    void activatePauseMenu(bool activate);
+    bool activatePauseMenu(bool activate);
     cTransitionMan* getTransitionMan(int viewIndex);
 
     // The PSP build has AI at 0x14 and BXNash at 0x28 (8 bytes further on), the same managers up to
@@ -222,7 +231,7 @@ public:
     /* 0x74 */ cSnowFall* SnowFall; // PSP 0x78
     /* 0x78 */ cSectionMan* SectionMan; // PSP 0x7C
     /* 0x7C */ cInputSync* InputSync; // PSP 0x80
-    /* 0x80 */ char Unknown80[0x4];
+    /* 0x80 */ cPauseState PauseState; // no data: its constructor resets the static stack
     /* 0x84 */ cGameViewMan* ViewMan;
     /* 0x88 */ cInstanceMan* InstanceMan; // PSP 0x8C
     /* 0x8C */ cOcclusionMan* OcclusionMan;
@@ -232,7 +241,24 @@ public:
     /* 0x9C */ int Unknown9C;
     /* 0xA0 */ int UnknownA0;
     /* 0xA4 */ cMenuSys* MenuSys; // PSP 0xAC
-    /* 0xA8 */ char UnknownA8[0x158];
+    /* 0xA8 */ char UnknownA8[0x8];
+    /* 0xB0 */ cGFEventStartState mEventStartState;
+    /* 0xD0 */ cGFPreEventState mPreEventState;
+    /* 0xE0 */ cGFGateState mGateState;
+    /* 0xF0 */ cGFRidingState mRidingState;
+    /* 0x100 */ cGFFinishlineState mFinishlineState;
+    /* 0x118 */ cGFEndState mEndState;
+    /* 0x128 */ cGFPostEventState mPostEventState;
+    /* 0x138 */ cGFEndWaitState mEndWaitState;
+    /* 0x148 */ cGFTransportWaitState mTransportWaitState;
+    /* 0x158 */ cGFTrackStartState mTrackStartState;
+    /* 0x178 */ cGFSectionLoadState mSectionLoadState;
+    /* 0x18C */ cGFPodiumState mPodiumState;
+    /* 0x19C */ cGFNextHeatState mNextHeatState;
+    /* 0x1B8 */ cGFUserSelectState mUserSelectState;
+    /* 0x1DC */ cGFSessionTeleportState mSessionTeleportState;
+    /* 0x1EC */ cGFReplayStartState mReplayStartState;
+    /* 0x1FC */ cGameState* mPrevState; // the PSP build has the bool m_bNeedModelCaching before it
     /* 0x200 */ cGameState* mCurrentState;
     /* 0x204 */ cGameState* mPreloadingState;
     /* 0x208 */ int mPendingPreloadStateID;
@@ -243,7 +269,7 @@ public:
     /* 0x21C */ int mPendingStateStartupFlag;
     /* 0x220 */ char Unknown220[0x4];
     /* 0x224 */ int ControllerUnplugged;
-    /* 0x228 */ char Unknown228[0x4];
+    /* 0x228 */ int PauseOwner; // the controller that opened the pause menu (PSP name)
 };
 
 #endif /* MAIN_GAME_H */

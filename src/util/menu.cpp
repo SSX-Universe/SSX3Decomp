@@ -578,11 +578,6 @@ void cMenuSys::activate(int active)
 
 #ifdef SKIP_ASM
 // Inline in the PSP build: there is a pad with buttons to read.
-inline bool cInput::isActive() const
-{
-    return Pad && Pad->getNumButtons() != 0;
-}
-
 // The USB keyboard's object and reader (online/usbkeyboard, not decompiled).
 extern void* D_004A33F0;
 bool func_00266BA8(void* keyboard, int port, int* vkey, int* asciiKey);
