@@ -6,6 +6,7 @@
 #include "ai/rider.h"
 
 struct tPose;
+class cReplayFramePtr;
 
 // The in-air trick command (PSP layout).
 struct tSpinCmd {
@@ -76,6 +77,8 @@ public:
     float getFlipSpinInputAng(bool& noInput) const;
     float getInvertScale() const;
     float getOffAxisScale() const;
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_CONTROL_SPINCONTROL_H */

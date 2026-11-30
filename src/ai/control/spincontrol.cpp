@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "eamath.h"
 #include "ai/control/spincontrol.h"
 #include "ai/rideranim.h"
@@ -287,6 +288,18 @@ float cSpinControl::getOffAxisScale() const
 }
 #endif
 
-INCLUDE_ASM("ai/control/spincontrol", func_001361F8);
+INCLUDE_ASM("ai/control/spincontrol", writeToReplayFrame__12cSpinControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cSpinControl::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cSpinControlState*>(this)), sizeof(cSpinControlState));
+}
+#endif
 
-INCLUDE_ASM("ai/control/spincontrol", func_00136230);
+INCLUDE_ASM("ai/control/spincontrol", readFromReplayFrame__12cSpinControlP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cSpinControl::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cSpinControlState*>(this)), sizeof(cSpinControlState));
+}
+#endif
