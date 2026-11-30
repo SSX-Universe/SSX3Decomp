@@ -94,6 +94,8 @@ int func_003B7B48(int handle, tUnknownStreamStatus* status);
 void func_003B7D80(int request, int arg);
 void func_003B7E70(int handle, int volume);
 void func_003B7EB0(int handle, int a, int b);
+int func_003B65D0(int handle); // 1 while a bank sound is playing
+void func_003B80A0(int handle, int value);
 int func_003B80E0(int handle, int request);
 
 // Unnamed (0x003D0000-0x003D7FFF)
@@ -102,6 +104,8 @@ void func_003D1038(int id, int on);
 void func_003D11B8(int id, tUnknownStreamInfo* info);
 void func_003D15C8(int id);
 void func_003D16F0(int a, short value);
+int func_003D2A68(int id);
+void func_003D2DF8(int id, int a, int handle);
 int func_003D3030(int id);
 void func_003D5508(int id, int value);
 void func_003D6CA0(int bank); // ~cSpeechBank calls it with its bank handle (probably unloads it)
