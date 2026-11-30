@@ -2563,6 +2563,7 @@ func_001DE868__25cFEStateNetQuickPlayPopupP8cUIState = 0x001C1488; //type:func
 onWidgetEvent__25cFEStateNetQuickPlayPopupP8cUIThingUi = 0x001C1560; //type:func
 onWidgetPair__25cFEStateNetQuickPlayPopupP7cUIPairUi = 0x001C17D8; //type:func
 onWidgetMenu__25cFEStateNetQuickPlayPopupP7cUIMenuUiUi = 0x001C17E0; //type:func
+func_001C17F8__25cFEStateNetQuickPlayPopupi = 0x001C17F8; //type:func
 func_001A8E40__25cFEStateNetQuickPlayPopupiPv = 0x001C19C8; //type:func
 onPopupEvent__25cFEStateNetQuickPlayPopupP8cUIStateUi = 0x001C1B48; //type:func
 func_001C1B88__25cFEStateNetQuickPlayPopupP8cUIStateUi = 0x001C1B88; //type:func

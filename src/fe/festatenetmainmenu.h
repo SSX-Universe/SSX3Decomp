@@ -66,11 +66,14 @@ public:
 
     void func_001C1B88(cUIState* popup, unsigned int event); // handles popup 0x82F (unnamed)
     void func_001C13E0(bool visible); // shows or hides the options text and its button icon (unnamed)
+    void func_001C17F8(int unknown); // unnamed
 
-    /* 0x6D0 */ char Unknown6D0[0x18];
+    /* 0x6D0 */ char Unknown6D0[0x14];
+    /* 0x6E4 */ cUIThing* Unknown6E4; // hidden when popup 0x82F closes
     /* 0x6E8 */ int Unknown6E8; // counts down; reset to 30
-    /* 0x6EC */ int Unknown6EC; // while set, onUpdate counts Unknown6E8 down
-    /* 0x6F0 */ char Unknown6F0[0x8];
+    /* 0x6EC */ bool Unknown6EC; // while set, onUpdate counts Unknown6E8 down
+    /* 0x6F0 */ char Unknown6F0[0x4];
+    /* 0x6F4 */ cUIText* Unknown6F4; // the button text (kT_BTNOK)
     /* 0x6F8 */ int Unknown6F8[10];
     /* 0x720 */ int Unknown720[5];
 };

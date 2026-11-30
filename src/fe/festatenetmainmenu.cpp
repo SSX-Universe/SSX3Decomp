@@ -12,6 +12,8 @@
 #include "be/berules.h"
 #include "fe/festatenethelppopup.h"
 #include "fe/festatenetconfig.h"
+#include "fe/festateoptions.h"
+#include "ui/uitext.h"
 #include "ui/uistatestack.h"
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_004654E0);
@@ -344,7 +346,7 @@ int cFEStateNetQuickPlayPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, u
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C17F8);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C17F8__25cFEStateNetQuickPlayPopupi);
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_00465778);
 
@@ -409,6 +411,21 @@ void cFEStateNetQuickPlayPopup::onPopupEvent(cUIState* popup, unsigned int event
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C1B88__25cFEStateNetQuickPlayPopupP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateNetQuickPlayPopup::func_001C1B88(cUIState* popup, unsigned int event)
+{
+    if (event == 0xF || event == 0x14) {
+        Unknown6EC = false;
+        Unknown6E4->setVisible(false);
+        func_001C13E0(!Unknown6EC);
+        Unknown6F4->setUnicodeStringByID(GetHashValue32("kT_BTNOK"));
+        func_001C17F8(0);
+        cFEStateNet::onPopupEvent(popup, event);
+    } else {
+        cFEStateNet::onPopupEvent(popup, event);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", __19cFEStateNetSSXWorldP9cUIEngine);
 #ifdef SKIP_ASM
@@ -607,6 +624,24 @@ void cFEStateNetQuickMessages::onPopupEvent(cUIState* popup, unsigned int event)
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2BA8__24cFEStateNetQuickMessagesP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2C50__24cFEStateNetQuickMessagesP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateNetQuickMessages::func_001C2C50(cUIState* popup, unsigned int event)
+{
+    switch (event) {
+    case 0xF:
+        cFEStateNet::onPopupEvent(popup, 0xF);
+        func_001A8A40(new ("cFEStateOptionsDeviceSelect", 0, 0) cFEStateOptionsDeviceSelect(mpEngine, 2, true, true));
+        break;
+    case 0x10:
+        cFEStateNet::onPopupEvent(popup, 0x10);
+        func_001A8A40(new ("cFEStateNetSSXWorld", 0, 0) cFEStateNetSSXWorld(mpEngine));
+        break;
+    default:
+        cFEStateNet::onPopupEvent(popup, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", __13cFEStateStatsP9cUIEngine);
 #ifdef SKIP_ASM
@@ -865,6 +900,29 @@ void cFEStateNetNews::onWidgetCreate(cUIThing* widget)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__15cFEStateNetNewsP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateNetNews::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (!widget) {
+        return;
+    }
+    switch (event) {
+    case 5:
+        break;
+    case 8:
+        if (!mHasPopup) {
+            func_001A9B58();
+        }
+        break;
+    case 6:
+        func_001A8A40(new ("cFEStateNetSSXWorld", 0, 0) cFEStateNetSSXWorld(mpEngine));
+        break;
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__15cFEStateNetNewsP7cUIMenuUiUi);
 #ifdef SKIP_ASM
