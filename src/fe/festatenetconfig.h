@@ -277,6 +277,7 @@ public:
     virtual ~cFEStateNetAccountMem();
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gained);
+    virtual bool onLoseTransition(); // inline in July 17 (copy at 0x001E0C98)
     virtual int handleEvent(int event, void* data); // passes events to the screen that opened it
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onUpdate();
