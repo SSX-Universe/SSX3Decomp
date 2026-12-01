@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,311 | 55.01% |
+| Matching | 8,312 | 55.02% |
 | Partial | 243 | 1.61% |
-| Not started | 6,553 | 43.38% |
+| Not started | 6,552 | 43.37% |
 | **Total** | **15,107** | |
 
-Code matched: 1,304,304 of 3,330,616 bytes (39.16%).
+Code matched: 1,305,360 of 3,330,616 bytes (39.19%).
 
 ## Per-file summary
 
@@ -217,6 +217,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
+| `ai/ridercollide` | 7 | 2 | 7 | 16 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
 | `fe/ovstatemission` | 9 | 0 | 2 | 11 |
 | `intersect/worldsphere` | 7 | 2 | 3 | 12 |
@@ -226,7 +227,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/player` | 8 | 0 | 2 | 10 |
-| `ai/ridercollide` | 6 | 2 | 8 | 16 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `bx/cubicspline` | 7 | 1 | 2 | 10 |
 | `camera/trigger/cameratriggervolumes` | 7 | 1 | 2 | 10 |
@@ -22287,10 +22287,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercollide`
 
-6 matching, 2 partial, 8 not started (16 total)
+7 matching, 2 partial, 7 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cRider::checkObjectCollisions(t4Vector const *)` | Matching | 99.99% | 1056 |
 | `cRider::turnFromCollision(tIntersectInfo const &)` | Matching | 99.96% | 632 |
 | `cRider::doBump(tCollideInfo const &, bool)` | Matching | 99.47% | 816 |
 | `cRider::isRailLandSuccess(tIntersectInfo &)` | Matching | 99.15% | 480 |
