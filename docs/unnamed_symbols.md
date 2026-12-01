@@ -593,3 +593,5 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - ui/uipair: `D_004A5A58` is a cUISoundInterface object that cUIPair::onInput uses when the engine has no sound interface.
 - intersect/worldsphere: `func_003300F8(a, b)` returns minus the four-component dot product of its vectors (the plane offset
   of a normal and a point); only cWorldSphere::isIntersectingPlane (0x330360) calls it.
+- ai/rider `0x0011B2C0` `func_0011B2C0()`: fills the float[2][3][4][2] terminal velocity table `D_004A6310` (km/h) that cRider::updateTerminalVelocity interpolates, indexed [speed attribute end][surface step][boost warp step][crouch].
+- ai/rider `0x00122048` `func_00122048()`: gives cGraphicsMan::SetIrradiance an irradiance built from a null position. No jal reaches it; the PSP class lists SetRiderFXLights after SetRiderLights, which may be this.

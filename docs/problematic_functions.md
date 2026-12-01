@@ -95,6 +95,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | ai/computer | `scorePath__9cComputerP7cAIPath` | 98.07% | equivalent | Only the 0.0f registers: retail clamps the distance score with a temporary zero (ft1) and loads the saved zero (fs1, for scores[1] and the empty-path score) late, right before scores[1]; ours shares one saved zero from the clamp on. Tried: the zero local at the top (91.26%), plain 0.0f constants (83.68%) |
 | ai/computer | `UpdateGroupAI__3cAI` | 98.95% | equivalent | Only where fATan2's 0.0f is loaded: retail does `mtc1 zero, fs2` before the first getPosition call, ours after the vector subtraction. Tried: the heading before the distance (89.11%) |
 | camera/race/racealgorithms | `setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup` | 96.44% | equivalent | Float registers inside the inlined cPIDFilter::update and the stores at the end of the turning branch |
+| ai/rider | `updateTerminalVelocity__6cRider` | 98.22% | equivalent | Retail computes the surface step flag into v0, then copies it into v1 in the branch delay slot (ours sets v1 directly), and has one extra nop before the interpolation loop. Tried bool/int locals in several orders, a ternary and inline helpers |
+| ai/rider | `initAlways__6cRider` | 97.15% | equivalent | Only the switch that picks the start point: retail sets the arguments per branch (`bnezl` with this in the delay slot) and shares the call's tail. Tried every case order with a call per case and with index/type locals, and if chains |
 
 <!--
 Template for the details section of an entry:

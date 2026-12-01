@@ -2,11 +2,13 @@
 #include "render/playerlights.h"
 #include "ai/airpredictor.h"
 #include "render/graphicsman.h"
+#include "render/irradiance.h"
 #include "eamath.h"
 #include "be/beintstat.h"
 #include "be/beintplayer.h"
 #include "be/be.h"
 #include "be/berules.h"
+#include "be/beintnewrace.h"
 #include "realmem.h"
 #include "animation/animmodel.h"
 #include "ai/rideranim.h"
@@ -39,10 +41,100 @@
 #include "network/gamecomm.h"
 #include "camera/camera.h"
 #include "camera/cameracontroller.h"
+#include "_Unknown/cSurfPropCache.h"
 
-INCLUDE_ASM("ai/rider", func_0011B2C0);
+INCLUDE_ASM("ai/rider", func_0011B2C0__Fv);
+#ifdef SKIP_ASM
+// The terminal velocity table in km/h, indexed [attribute 0 or 1][surface step][boost warp step][crouch]:
+// updateTerminalVelocity interpolates it. No PSP name.
+extern float D_004A6310[2][3][4][2];
+
+void func_0011B2C0()
+{
+    for (int attrib = 0; attrib < 2; attrib++) {
+        for (int surface = 0; surface < 3; surface++) {
+            for (int boost = 0; boost < 4; boost++) {
+                for (int crouch = 0; crouch < 2; crouch++) {
+                    int attribValue = attrib == 0 ? 5 : 0;
+                    int surfaceValue = surface == 0 ? 20 : (surface == 1 ? 11 : 0);
+                    int boostValue = boost == 0 ? 20 : (boost == 1 ? 15 : (boost == 2 ? 10 : 0));
+                    int crouchValue = crouch == 0 ? 5 : 0;
+                    D_004A6310[attrib][surface][boost][crouch] =
+                        120.0f - (attribValue + surfaceValue + boostValue + crouchValue);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateTerminalVelocity__6cRider);
+#ifdef SKIP_ASM
+// Eases TerminalVelocity toward a value interpolated from the terminal velocity table by the speed attribute,
+// the surface, the boost warp and the crouch.
+void cRider::updateTerminalVelocity()
+{
+    float attrib = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
+                       ->getSpeedAttrib(AIIndex, mForcedAttribLevel) +
+                   1.0f - 1.0f;
+    const tSurfData* surfData = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
+    eMotionState state = getMotionState();
+    float surfaceBlend = 1.0f;
+    if (state == MS_Ground) {
+        surfaceBlend = surfData->TerminalVelocity;
+    }
+    bool positive = 0.0f < surfaceBlend;
+    float stepBlend = surfaceBlend;
+    if (!positive) {
+        stepBlend += 1.0f;
+    }
+    int surfaceStep = positive;
+    int boostStep = 0;
+    if (BoostWarp >= 0.1f) {
+        boostStep = 1;
+        if (BoostWarp >= 0.4f) {
+            boostStep = 3;
+            if (BoostWarp < 0.8f) {
+                boostStep = 2;
+            }
+        }
+    }
+    float crouch = 1.0f;
+    if (state == MS_Ground) {
+        crouch = Crouch.Value;
+    }
+    float speeds[2];
+    float weight00 = (1.0f - stepBlend) * (1.0f - crouch);
+    float weight01 = (1.0f - stepBlend) * crouch;
+    float weight10 = stepBlend * (1.0f - crouch);
+    float weight11 = stepBlend * crouch;
+    for (int i = 0; i < 2; i++) {
+        speeds[i] = weight00 * D_004A6310[i][surfaceStep][boostStep][0] +
+                    weight10 * D_004A6310[i][surfaceStep + 1][boostStep][0] +
+                    weight01 * D_004A6310[i][surfaceStep][boostStep][1] +
+                    weight11 * D_004A6310[i][surfaceStep + 1][boostStep][1];
+    }
+    float target;
+    if (state == MS_Air) {
+        target = 3333.3335f;
+    } else {
+        target = (attrib * speeds[1] + (1.0f - attrib) * speeds[0]) * (100.0f / 3.6f);
+        Unknown5A0 = 0;
+        float blend = 0.9f;
+        if (IsRidingFakie != IsGoofyStance && BoostWarp <= 0.0f) {
+            target *= 0.98f;
+        }
+        if (target < TerminalVelocity) {
+            blend = 0.97f;
+        }
+        target = (1.0f - blend) * target + blend * TerminalVelocity;
+    }
+    TerminalVelocity = target;
+    if (UberState >= eUS_UltraUber && BoostWarp > 0.0f) {
+        TerminalVelocity = mMinUltraBoostVelocity >? TerminalVelocity;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_0011B678__FPCcT0);
 #ifdef SKIP_ASM
@@ -114,6 +206,89 @@ void cRider::initOnce(bool async)
 INCLUDE_ASM("ai/rider", loadRider__6cRider);
 
 INCLUDE_ASM("ai/rider", initAlways__6cRider);
+#ifdef SKIP_ASM
+// Resets a loaded rider for a new run and puts it at its start: at the drop-off point and already in the air
+// for a first world-circuit run on the backcountry location, on a start point for the free-riding game modes,
+// else in the start gate.
+void cRider::initAlways()
+{
+    if (LoadingState != 7) {
+        return;
+    }
+    RiderHandler->MotionState = MS_Static;
+    RiderHandler->ControlState = CS_Void;
+    LoCheckOffset = 0.0f;
+    HiCheckOffset = 0.0f;
+    CheckID = -1;
+    RiderMetrix->reset();
+    RiderAnim->reset();
+    IsGoofyStance =
+        static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character))->getIsGoofyFoot(AIIndex);
+    initPath(true);
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->isFirstTimeWC(AIIndex) &&
+        newRace->getGamePath() == 0 && newRace->getLocation()->locationID == 0xE && newRace->getGameMode() == 4) {
+        putAtDropOffBC();
+        setMotionState(MS_Air);
+        setControlState(CS_NaturalAir);
+        RiderMetrix->evTakeoff(false, false);
+    } else if (newRace->getGameMode() == 4 || newRace->getGameMode() == 5 || newRace->getGameMode() == 6) {
+        int startIndex;
+        tPathStartType startType;
+        switch (newRace->getLocation()->locationID) {
+        case 17:
+        case 18:
+        case 19:
+        case 20:
+        case 21:
+            startIndex = 0;
+            startType = static_cast<tPathStartType>(2);
+            break;
+        case 14:
+        case 15:
+        case 16:
+            startIndex = AIIndex;
+            startType = static_cast<tPathStartType>(1);
+            break;
+        default:
+            startIndex = 1;
+            startType = static_cast<tPathStartType>(2);
+            break;
+        }
+        putAtStartpoint(startIndex, startType);
+        cleanupAfterPutAt(false);
+    } else {
+        setMotionState(MS_Static);
+        setControlState(CS_Gate);
+    }
+    if (newRace->getGamePath() != 0) {
+        initBoost();
+    }
+    PostFinishSec = -1.0f;
+    InTunnel = false;
+    UberStateSec = 0.0f;
+    UberState = eUS_None;
+    DidNotFinish = false;
+    StartTick = SSXApp->getGame()->getAI()->AITick;
+    FinishTick = 0;
+    PenaltyTick = 0;
+    Unknown59C = 0;
+    SpeedBoostSec = 0.0f;
+    TrickBoostSec = 0.0f;
+    Unknown5A0 = 0;
+    vibrationReset();
+    RiderHandler->resetRiderFX();
+    Unknown5A4 = 0;
+    Unknown5A8 = 0;
+    RidingFlexRail = false;
+    PissedOff = false;
+    LastPunchTick = 0;
+    PissedAIIndex = -1;
+    Unknown100 = 1;
+    cancelRiderTransitions();
+    DangerLevel = 0;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", isLoaded__6cRider);
 #ifdef SKIP_ASM
@@ -341,6 +516,66 @@ void cRider::updateTimeWarp(float target)
 #endif
 
 INCLUDE_ASM("ai/rider", updateBoost__6cRider);
+
+#ifdef SKIP_ASM
+// Moves cur towards zero by at most rate. The PSP calls rateslide(cur, 0.0f, rate) here, but retail has no
+// 0 + rate: it compares rate with cur and negates it, so the PS2 used a form without the target.
+inline float rateslide(float cur, float rate)
+{
+    float result;
+    if (rate < cur) {
+        result = cur - rate;
+    } else if (cur < -rate) {
+        result = cur + rate;
+    } else {
+        result = 0.0f;
+    }
+    return result;
+}
+
+// Runs down the boost and uber timers and drains the boost power bar in the draining boost modes.
+void cRider::updateBoost()
+{
+    float step = TimeWarp * (1.0f / 60.0f);
+    SpeedBoostSec = rateslide(SpeedBoostSec, step);
+    if (TrickBoostSec > 1.0f / 60.0f || getMotionState() != MS_Air) {
+        TrickBoostSec = rateslide(TrickBoostSec, step);
+    }
+    isComputer(); // the result is unused
+    if ((getMotionState() == MS_Air || getControlState() == CS_UberGrind) &&
+        UberStateSec > 0.0f && UberStateSec <= 1.0f / 60.0f) {
+        UberStateSec = 1.0f / 60.0f;
+    } else if (UberStateSec > 0.0f) {
+        UberStateSec = rateslide(UberStateSec, step);
+        if (UberStateSec == 0.0f) {
+            flagEventReaction(kREACT_UberOff, 0.0f);
+        }
+    }
+    if (UberState == eUS_SuperUberMax) {
+        BoostPowerBar = 1.0f;
+        if (UberStateSec == 0.0f) {
+            UberState = eUS_SuperUberCapable;
+            UberStateSec = 20.0f;
+        }
+    } else {
+        switch (mBoostMode) {
+        case 0: // kBOOST_Unlimited
+            BoostPowerBar = 1.0f;
+            break;
+        case 1:
+            if (getControlState() != CS_Gate) {
+                BoostPowerBar = rateslide(BoostPowerBar, step * 0.005f);
+            }
+            break;
+        case 2:
+            if (getControlState() != CS_Gate) {
+                BoostPowerBar = rateslide(BoostPowerBar, step * 0.023986111f);
+            }
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_00120378);
 
@@ -607,7 +842,17 @@ INCLUDE_ASM("ai/rider", alignRiderAxis__6cRiderRC8t4VectorT1ff);
 
 INCLUDE_ASM("ai/rider", func_00121F30);
 
-INCLUDE_ASM("ai/rider", func_00122048);
+INCLUDE_ASM("ai/rider", func_00122048__Fv);
+#ifdef SKIP_ASM
+// Gives the graphics manager the irradiance of no position. Nothing calls it; the PSP class lists a
+// SetRiderFXLights after SetRiderLights, which may be this.
+void func_00122048()
+{
+    cIrradiance irradiance;
+    irradiance.func_00389C38(0);
+    cGraphicsMan::TheGraphicsMan->SetIrradiance(irradiance, 0);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateActiveLights__6cRider);
 #ifdef SKIP_ASM
