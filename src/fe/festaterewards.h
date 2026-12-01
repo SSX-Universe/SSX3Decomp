@@ -305,6 +305,7 @@ public:
     virtual ~cFEStateRewardGalleryConceptArts();
     virtual const char* getIconsFileName();
     virtual int getIconID(int index);
+    virtual const cTextureElement* getTextureElement(int index);
     virtual void allocRewards();
     virtual void purgeRewards();
 
