@@ -651,3 +651,8 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `tUnknownChallengeInfo` (online/lobbyman.h): what `BuddyMan::func_00263270(const char*)` returns about a received challenge.
 
 - movie/movieplayer: `func_00253B18` is varargs and only returns its first argument (probably a compiled-out log call). The PspAvPlayer constructors at 0x3ADDC0 / 0x3ADE08 are declared with int flags; the PSP build types the last two as nested enums with unknown names.
+
+## ai/player (2026-12-01, w2)
+
+- `func_001276F0__7cPlayer` (0x001276F0) and `func_00127848__7cPlayer` (0x00127848): getControlCmd's helpers; the index of the first of the Trick1-15 / UberGrind1-4 inputs that is on, or -1.
+
