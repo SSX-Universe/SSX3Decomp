@@ -705,6 +705,38 @@ struct __attribute__((aligned(16))) t4Matrix {
     // eamath.h.
     inline void preRotate(const t4Vector& axis, float angle);
 
+    // Moves the offset row to this * v, on VU0 (t4mat::translate in the PSP build; v.w is 1).
+    void translate(const t4Vector& v)
+    {
+        asm volatile("lqc2 $vf4, %1
+"
+            "lqc2 $vf5, %2
+"
+            "lqc2 $vf6, %3
+"
+            "lqc2 $vf7, %4
+"
+            "lqc2 $vf8, %5
+"
+            "vmulax.xyzw ACC, $vf4, $vf8x
+"
+            "vmadday.xyzw ACC, $vf5, $vf8y
+"
+            "vmaddaz.xyzw ACC, $vf6, $vf8z
+"
+            "vmaddw.xyzw $vf12, $vf7, $vf8w
+"
+            "sqc2 $vf12, %0"
+            : "=m"(*reinterpret_cast<t4Vector*>(Unknown00[3]))
+            : "m"(*reinterpret_cast<const t4Vector*>(Unknown00[0])),
+              "m"(*reinterpret_cast<const t4Vector*>(Unknown00[1])),
+              "m"(*reinterpret_cast<const t4Vector*>(Unknown00[2])),
+              "m"(*reinterpret_cast<const t4Vector*>(Unknown00[3])), "m"(v)
+            : "memory");
+    }
+    // Rotates by angle about axis (t4mat::rotate in the PSP build). Defined in eamath.h.
+    inline void rotate(const t4Vector& axis, float angle);
+
     // VU0 product in place: row i becomes other[i].x * this[0] + other[i].y * this[1] + other[i].z * this[2] +
     // other[i].w * this[3] (t4mat::operator*=(const t4mat&) in the PSP build).
     void operator*=(const t4Matrix& other)

@@ -252,6 +252,9 @@ INCLUDE_ASM("camera/script/scriptcontroller", getEditorAlgo__23cManualCameraCont
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", _$_13cSimpleCamera);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", update__13cSimpleCamera);
 #ifdef SKIP_ASM
@@ -919,3 +922,16 @@ void cScriptManualAlgorithm::update()
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getPose__22cScriptManualAlgorithm);
+#ifdef SKIP_ASM
+// The camera's matrix: the jittered position, then roll, pitch and heading.
+tPose cScriptManualAlgorithm::getPose()
+{
+    t4Matrix transform;
+    transform.setIdentity();
+    transform.translate(Position + Jitterer.func_00160228(Heading, Pitch));
+    transform.rotate(t4Vector::XAxis, Roll + Jitterer.func_001603F0());
+    transform.rotate(t4Vector::YAxis, -Pitch);
+    transform.rotate(t4Vector::ZAxis, Heading);
+    return tPose(transform);
+}
+#endif
