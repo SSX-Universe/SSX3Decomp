@@ -701,10 +701,10 @@ public:
     virtual float getRestDrop();
 };
 
-// Derives from cDirectionChaseAlgorithm on the PS2 (its vtable keeps that class's snap; the PSP overrides it).
-class cDEFAULT_4ChaseAlgorithm : public cDirectionChaseAlgorithm {
+class cDEFAULT_4ChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cDEFAULT_4ChaseAlgorithm();
+    virtual void snap(int viewIndex); // 0x1772E0: only this class's vtable points at it
     virtual void update();
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
     virtual ~cDEFAULT_4ChaseAlgorithm();

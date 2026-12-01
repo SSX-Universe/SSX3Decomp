@@ -158,3 +158,12 @@ retail range's unique strings are looked up in July 17 and the hits fall in one 
 - Not split (thin evidence): util/statemachine, ai/topspeed, ai/riderpath, sound/icepick/worldtrigger,
   online/setupman, fe/feridermanager, object/fencenode, sound/midisys: the retail gaps between their July 17
   neighbours hold several unnamed classes with no clear first function.
+
+## camera/race: cDEFAULT_4ChaseAlgorithm's snap and cDirectionChaseAlgorithm (2026-12-02)
+
+`snap__24cDirectionChaseAlgorithmi` (0x1772E0) was misnamed: only cDEFAULT_4ChaseAlgorithm's vtable (0x45C9C0)
+points at it, and it follows cDEFAULT_4ChaseAlgorithm::update directly. It is cDEFAULT_4ChaseAlgorithm::snap and
+moved to fromfrontchasealgo; cDEFAULT_4ChaseAlgorithm derives from cLookAtChaseAlgorithm (its ctor calls that
+ctor). cDirectionChaseAlgorithm's own vtable (around 0x45CB4C) names its methods: snap 0x177588,
+getRaceCamFinalPhaseData 0x177558, getRestDrop 0x177548; with the ctor (0x1774C0, calls cLookAtChaseAlgorithm's)
+and dtor (0x177520) they joined directionchasealgo, which now starts at update (0x177368).

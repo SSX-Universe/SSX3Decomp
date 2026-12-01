@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,090 | 53.55% |
+| Matching | 8,102 | 53.63% |
 | Partial | 236 | 1.56% |
-| Not started | 6,781 | 44.89% |
+| Not started | 6,769 | 44.81% |
 | **Total** | **15,107** | |
 
-Code matched: 1,265,296 of 3,330,616 bytes (37.99%).
+Code matched: 1,266,832 of 3,330,616 bytes (38.04%).
 
 ## Per-file summary
 
@@ -137,6 +137,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
 | `animation/animmodel` | 18 | 0 | 9 | 27 |
 | `camera/camera` | 18 | 0 | 5 | 23 |
+| `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/race/racecontroller` | 18 | 0 | 1 | 19 |
 | `movie/ps2/ps2videodriver` | 18 | 0 | 7 | 25 |
 | `render/irradiance` | 17 | 1 | 5 | 23 |
@@ -269,7 +270,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
-| `camera/race/fromfrontchasealgo` | 6 | 0 | 11 | 17 |
 | `camera/race/idlechasealgo` | 5 | 1 | 0 | 6 |
 | `camera/race/lazychasealgo` | 6 | 0 | 0 | 6 |
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
@@ -7191,26 +7191,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00170D20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001774C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00177520`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00177548`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00177558`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00177588`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -23534,20 +23514,32 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/directionchasealgo`
 
-0 matching, 0 partial, 2 not started (2 total)
+0 matching, 0 partial, 6 not started (6 total)
 
 ### `camera/race/fromfrontchasealgo`
 
-6 matching, 0 partial, 11 not started (17 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDEFAULT_3ChaseAlgorithm::~cDEFAULT_3ChaseAlgorithm(void)` | Matching | 100.00% | 40 |
+| `cDEFAULT_2ChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
 | `cDEFAULT_3ChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
+| `cDEFAULT_4ChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
+| `cDEFAULT_2ChaseAlgorithm::update` | Matching | 99.66% | 464 |
+| `cDEFAULT_2ChaseAlgorithm::~cDEFAULT_2ChaseAlgorithm(void)` | Matching | 99.00% | 40 |
+| `cDEFAULT_4ChaseAlgorithm::~cDEFAULT_4ChaseAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cDEFAULT_3ChaseAlgorithm::update` | Matching | 98.78% | 464 |
+| `cDEFAULT_4ChaseAlgorithm::update` | Matching | 98.78% | 464 |
 | `cDEFAULT_3ChaseAlgorithm::cDEFAULT_3ChaseAlgorithm(void)` | Matching | 93.75% | 64 |
+| `cDEFAULT_2ChaseAlgorithm::cDEFAULT_2ChaseAlgorithm(void)` | Matching | 93.12% | 64 |
+| `cDEFAULT_4ChaseAlgorithm::cDEFAULT_4ChaseAlgorithm(void)` | Matching | 93.12% | 64 |
+| `cDEFAULT_2ChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
 | `cDEFAULT_3ChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
+| `cDEFAULT_4ChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
+| `cDEFAULT_2ChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
 | `cDEFAULT_3ChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
+| `cDEFAULT_4ChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
 
 ### `camera/race/idlechasealgo`
 

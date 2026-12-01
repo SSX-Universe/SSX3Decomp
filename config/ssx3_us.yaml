@@ -572,12 +572,7 @@ segments:
       - [0x72d58, cpp, camera/trigger/cameratriggervolumes]
       - [0x74208, cpp, camera/trigger/triggeralgorithms]
       - [0x77a68, cpp, camera/race/fromfrontchasealgo]
-      - [0x782e0, cpp, camera/race/directionchasealgo]
-      - [0x784c0, cpp, _Unknown/func_001774C0]  # needs to be sorted
-      - [0x78520, cpp, _Unknown/func_00177520]  # needs to be sorted
-      - [0x78548, cpp, _Unknown/func_00177548]  # needs to be sorted
-      - [0x78558, cpp, _Unknown/func_00177558]  # needs to be sorted
-      - [0x78588, cpp, _Unknown/func_00177588]  # needs to be sorted
+      - [0x78368, cpp, camera/race/directionchasealgo]
       - [0x78610, cpp, _Unknown/func_00177610]  # needs to be sorted
       - [0x78650, cpp, _Unknown/func_00177650]  # needs to be sorted
       - [0x78e28, cpp, _Unknown/func_00177E28]  # needs to be sorted
