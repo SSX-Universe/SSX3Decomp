@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,842 | 51.91% |
-| Partial | 205 | 1.36% |
-| Not started | 7,060 | 46.73% |
+| Matching | 7,849 | 51.96% |
+| Partial | 206 | 1.36% |
+| Not started | 7,052 | 46.68% |
 | **Total** | **15,107** | |
 
-Code matched: 1,168,296 of 3,330,556 bytes (35.08%).
+Code matched: 1,170,688 of 3,330,556 bytes (35.15%).
 
 ## Per-file summary
 
@@ -195,6 +195,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/math3d` | 8 | 2 | 5 | 15 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
+| `object/floatingnode` | 10 | 0 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
@@ -300,7 +301,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `fe/ovstateautosave` | 3 | 0 | 4 | 7 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
-| `object/floatingnode` | 3 | 0 | 7 | 10 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/scriptentitycam` | 3 | 0 | 1 | 4 |
@@ -1332,6 +1332,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/aifwddiff` | 1 | 0 | 0 | 1 |
+| `intersect/worldline` | 0 | 1 | 5 | 6 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
 | `mem/memblock` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
@@ -27148,7 +27149,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldline`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 1 partial, 5 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldLine::cWorldLine(t4Vector const &, t4Vector const &, float, tIntPrecision)` | Partial | 96.73% | 392 |
 
 ### `intersect/worldrider`
 
@@ -28209,13 +28214,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/floatingnode`
 
-3 matching, 0 partial, 7 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFloatingNode::~cFloatingNode(void)` | Matching | 100.00% | 80 |
+| `cFloatingNode::purgeInfo` | Matching | 100.00% | 56 |
+| `cFloatingNode::restoreOverlapSystem` | Matching | 100.00% | 216 |
+| `cFloatingNode::cFloatingNode(int, tInstanceRecord *, tMakeFloatingData *)` | Matching | 99.83% | 304 |
+| `cFloatingNode::makeAnimMats(t4Matrix const *, t4Matrix *)` | Matching | 99.68% | 1248 |
 | `cFloatingNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 99.04% | 416 |
 | `cFloatingNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 99.00% | 400 |
-| `cFloatingNode::initInfo` | Matching | 95.00% | 80 |
+| `cFloatingNode::updateOverlapSystem` | Matching | 98.48% | 264 |
+| `cFloatingNode::cFloatingNode(int, cBxReplayFrame *)` | Matching | 98.04% | 224 |
+| `cFloatingNode::initInfo` | Matching | 94.50% | 80 |
 
 ### `object/instancenode`
 
