@@ -3,15 +3,24 @@
 
 #include "common.h"
 #include "object/instancenode.h"
+#include "bx/replayframe.h"
 
 struct tMakeCounterData;
 
-// An instance that counts its collisions (PSP name). Only the constructor decompiled code uses is declared.
-class cCounterNode : public cInstanceNode {
+// A counter node's saved state (PSP layout). Size 0x8.
+class cCounterNodeState {
+public:
+    /* 0x0 */ int Count;
+    /* 0x4 */ int Counted;
+};
+
+// An instance that counts its collisions (PSP name). Only what decompiled code uses is declared.
+class cCounterNode : public cInstanceNode, public cCounterNodeState {
 public:
     cCounterNode(const int id, tInstanceRecord* instance, tMakeCounterData* data);
-
-    char Unknown1C[0x8];
+    cCounterNode(const int id, cBxReplayFrame* data);
+    virtual ~cCounterNode();
+    virtual void update();
 };
 
 #endif /* OBJECT_COUNTERNODE_H */
