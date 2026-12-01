@@ -58,4 +58,12 @@ public:
 
 } // namespace online
 
+// The event behind type 0xEC (a challenge from another player, going by how the debug lobby uses it). Only the
+// player's name is known; the class name and size aren't.
+struct tUnknownChallengeEvent : public online::Event {
+    tUnknownChallengeEvent(const char* player) : online::Event(0xEC), Player(player) {}
+
+    /* 0x8 */ cBXString Player;
+};
+
 #endif /* ONLINE_EVENT_H */

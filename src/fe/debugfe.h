@@ -9,6 +9,10 @@
 #include "bx/bxstring.h"
 
 class cFont;
+class LobbyMan;
+namespace online {
+class Event;
+}
 
 // One track in the debug menu's list (PSP names; PS2 bools are 4 bytes). Size 0x8C.
 struct tLocationInfo {
@@ -133,6 +137,7 @@ class PersonaMenu : public cMenu {
 public:
     PersonaMenu(const TSelect& select, const TCreate& create, const TDelete& remove);
     virtual tMIR onCommand(cMenuItem* item, int command);
+    void func_001DB418(LobbyMan* lobby); // unnamed; rebuilds the items from the lobby's personas
 
     /* 0x130 */ char Unknown130[0x3B0];
     /* 0x4E0 */ TSelect SelectCallback;
@@ -160,6 +165,7 @@ class RoomMenu : public cMenu {
 public:
     RoomMenu(const TSelect& select, const TChat& chat);
     virtual tMIR onCommand(cMenuItem* item, int command);
+    void updateusers(LobbyMan* lobby); // name from the mangled symbol
 
     /* 0x130 */ TSelect SelectCallback;
     /* 0x134 */ TChat ChatCallback;
@@ -176,7 +182,9 @@ public:
 
     /* 0x130 */ TAccept AcceptCallback;
     /* 0x134 */ TDecline DeclineCallback;
-    /* 0x138 */ char Unknown138[0xB4]; // size 0x1EC (cDebugLobbyScreen's layout)
+    /* 0x138 */ char Unknown138[0x4C];
+    /* 0x184 */ const char* Unknown184; // the challenging player's name
+    /* 0x188 */ char Unknown188[0x64]; // size 0x1EC (cDebugLobbyScreen's layout)
 };
 
 // The account menu (name from the mangled symbols). Only its size (0x594) is known.
@@ -193,6 +201,7 @@ template <class TCallback>
 class LobbyMenu : public cMenu {
 public:
     LobbyMenu(const TCallback& callback);
+    void updaterooms(LobbyMan* lobby); // name from the mangled symbol
 
     /* 0x130 */ char Unknown130[0x1E8];
 };
@@ -213,6 +222,10 @@ public:
     virtual ~cDebugLobbyScreen();
     virtual void update();
     void func_0017DB18(); // unnamed; the last step of update
+    void func_0017D6F0(online::Event* event); // unnamed; the page's response to a lobby event
+    // Unnamed: run for lobby event 0xEF. Sets up a two-player network race and opens the channel to the
+    // other player.
+    void func_0017DE70();
     // Unnamed: keeps a lobby result and moves the page on from the one that was waiting for it (most pages then
     // show the continue menu; page 5 logs in straight away under -autolobby).
     void func_0017DA30(int result);
@@ -298,7 +311,7 @@ public:
     /* 0x1C04 */ cBXString Unknown1C04; // the two texts func_0017E118 keeps
     /* 0x1C08 */ cBXString Unknown1C08;
     /* 0x1C0C */ cBXString Unknown1C0C; // the other player of a challenge
-    /* 0x1C10 */ char Unknown1C10[0x4];
+    /* 0x1C10 */ int Unknown1C10; // the race's DirtySock channel (func_0017DE70)
     /* 0x1C14 */ int Unknown1C14; // the last result func_0017DA30 was given
 };
 

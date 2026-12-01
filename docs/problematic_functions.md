@@ -785,12 +785,6 @@ Same calls, stack arguments and stores. The two flags that come from the mode's 
 registers differ. Tried: `x != 0` / `!x`, `x ? 1 : 0` / `x ? 0 : 1`, `? true : false`, and bool, int, short and char parameters.
 
 
-## fe/debugfe: `load__8cDebugFE` (98.48%, identical bytes)
-
-Matched until #3152 added cDebugLobbyScreen's cBXString members and handlers to debugfe.h/.cpp. Since then the only
-difference objdiff reports is the relocation of the second `lui a0, %hi(D_0045D4F8)` (0xF8): ours pairs it as
-`%hi([.rodata])` with `%lo([.rodata]+0xa0)`, retail as `%hi(D_0045D4F8)`. The instruction bytes and the linked ELF are
-identical. Likely fixed once the unit's rodata strings are split out as named symbols.
 ## render/ps2graphicsman: `SetTVDisplayFormat__15cPS2GraphicsMan15GMDisplayFormat` (88.8%)
 
 Same switch, constants and stores, but in another order. Retail stores mfYAspectAdjust, mfTVYScale and mfXAspectAdjust in that order,
