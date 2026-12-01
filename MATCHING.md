@@ -170,6 +170,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/parentmodifier` | 12 | 1 | 1 | 14 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
+| `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
 | `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
@@ -186,7 +187,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
-| `ai/motion/groundmotion` | 9 | 1 | 0 | 10 |
 | `ai/motion/wipeoutmotion` | 10 | 0 | 8 | 18 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
@@ -243,6 +243,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
 | `ai/aigroup` | 6 | 0 | 1 | 7 |
 | `ai/control/handplantcontrol` | 5 | 1 | 1 | 7 |
+| `ai/motion/railslidemotion` | 5 | 1 | 3 | 9 |
 | `ai/ridercontrol` | 6 | 0 | 5 | 11 |
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
@@ -284,7 +285,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/wscriptcache` | 5 | 0 | 3 | 8 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
-| `ai/motion/railslidemotion` | 3 | 1 | 3 | 7 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `intersect/worldsphtree` | 4 | 0 | 4 | 8 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
@@ -720,10 +720,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116930` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0013C5E0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0013C618` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0013F848` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0013F880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001406C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140708` | 1 | 0 | 0 | 1 |
@@ -5421,41 +5417,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0013C5E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cRailslideMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
-
-### `_Unknown/func_0013C618`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cRailslideMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
-
 ### `_Unknown/func_0013C650`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0013F848`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGroundMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
-
-### `_Unknown/func_0013F880`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGroundMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_0013F8B8`
 
@@ -23290,7 +23254,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/groundmotion`
 
-9 matching, 1 partial, 0 not started (10 total)
+11 matching, 1 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23304,6 +23268,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 99.50% | 936 |
 | `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 99.46% | 824 |
 | `cGroundMotion::step` | Partial | 94.02% | 6496 |
+| `cGroundMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cGroundMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `ai/motion/handplantmotion`
 
@@ -23319,7 +23285,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/railslidemotion`
 
-3 matching, 1 partial, 3 not started (7 total)
+5 matching, 1 partial, 3 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23327,6 +23293,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRailslideMotion::gainFocus(eMotionState)` | Matching | 99.97% | 160 |
 | `cRailslideMotion::setCrookedAngle(t4Vector const &)` | Partial | 98.11% | 360 |
 | `cRailslideMotion::loseFocus(eMotionState)` | Matching | 93.69% | 64 |
+| `cRailslideMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cRailslideMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `ai/motion/staticmotion`
 

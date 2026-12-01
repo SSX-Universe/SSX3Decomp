@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "eamath.h"
 #include "ai/motion/railslidemotion.h"
 
@@ -111,3 +112,18 @@ void cRailslideMotion::loseFocus(eMotionState next)
 }
 #endif
 
+INCLUDE_ASM("ai/motion/railslidemotion", writeToReplayFrame__16cRailslideMotionP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cRailslideMotion::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cRailslideMotionState*>(this)), sizeof(cRailslideMotionState));
+}
+#endif
+
+INCLUDE_ASM("ai/motion/railslidemotion", readFromReplayFrame__16cRailslideMotionP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cRailslideMotion::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cRailslideMotionState*>(this)), sizeof(cRailslideMotionState));
+}
+#endif

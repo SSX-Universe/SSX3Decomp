@@ -2,7 +2,14 @@
 #define BE_BELIBRARY_H
 
 #include "common.h"
-#include "fe/messagecenter.h"
+
+// A character's messages and which of them have been read (no source name). Kept in the career record
+// (cBEProfileLib::Messages); fe/messagecenter shows them.
+struct tUnknownMessageList {
+    /* 0x00 */ char Unknown00[0xC8];
+    /* 0xC8 */ unsigned int ReadFlags;
+    /* 0xCC */ unsigned char Count;
+};
 
 enum eBELocationID {
     kLOCATION_ARA1 = 0,

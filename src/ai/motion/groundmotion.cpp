@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "ai/motion/groundmotion.h"
 #include "eamath.h"
 #include "vector.h"
@@ -705,3 +706,18 @@ void cGroundMotion::checkWallCollisions()
 }
 #endif
 
+INCLUDE_ASM("ai/motion/groundmotion", writeToReplayFrame__13cGroundMotionP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGroundMotion::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cGroundMotionState*>(this)), sizeof(cGroundMotionState));
+}
+#endif
+
+INCLUDE_ASM("ai/motion/groundmotion", readFromReplayFrame__13cGroundMotionP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGroundMotion::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cGroundMotionState*>(this)), sizeof(cGroundMotionState));
+}
+#endif
