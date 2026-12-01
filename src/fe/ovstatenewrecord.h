@@ -39,6 +39,7 @@ class cUnknownOVState4725C8 : public cOVTemplate_Simple {
 public:
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gained);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
 };
 
 #endif /* FE_OVSTATENEWRECORD_H */
