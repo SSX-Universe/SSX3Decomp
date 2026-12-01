@@ -111,6 +111,7 @@ class cMusicSys {
 public:
     char* MUSIC_SongName(); // the name of the current song
     void MUSIC_SetDelay();
+    void MUSIC_StoreDefaultActiveMap(); // saves PlayedSongMask into Unknown400
     int MUSIC_GetStreamHandle(); // -1 without a stream
 
     void func_002B3A70();
