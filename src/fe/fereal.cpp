@@ -31,6 +31,11 @@
 #include "argb.h"
 
 INCLUDE_ASM("fe/fereal", _$_7cRealFE);
+#ifdef SKIP_ASM
+cRealFE::~cRealFE()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/fereal", gainFocus__7cRealFE);
 #ifdef SKIP_ASM
