@@ -13,6 +13,13 @@ public:
     // False when the box around the tree's bounding sphere lies wholly to one side of the box lo to hi.
     bool IsInBoxTransformed(const t3Vector& lo, const t3Vector& hi) const;
     void Transform(const t4Matrix& matrix, float scale);
+    ~cWorldSphTree();
+    // Goes back to the tree the shape was built from.
+    void UnTransform();
+    bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
+                  t4Vector& point, t4Vector& hitNormal, float& t) const;
+    bool Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
+                        t4Vector& point, t4Vector& hitNormal, float& t) const;
 
     /* 0x60 */ bxSphereTree* st;
     /* 0x64 */ bxSphereTree* origSt;

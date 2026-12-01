@@ -30,7 +30,13 @@ cWorldSphTree::cWorldSphTree(bxSphereTree* tree, bool isLow)
 }
 #endif
 
-INCLUDE_ASM("intersect/worldsphtree", func_003304E8);
+INCLUDE_ASM("intersect/worldsphtree", _$_13cWorldSphTree);
+#ifdef SKIP_ASM
+cWorldSphTree::~cWorldSphTree()
+{
+    delete localTree;
+}
+#endif
 
 INCLUDE_RODATA("intersect/worldsphtree", D_0048E550);
 
@@ -84,8 +90,41 @@ void cWorldSphTree::Transform(const t4Matrix& matrix, float scale)
 #endif
 
 INCLUDE_ASM("intersect/worldsphtree", UnTransform__13cWorldSphTree);
+#ifdef SKIP_ASM
+void cWorldSphTree::UnTransform()
+{
+    st = origSt;
+    isTransformed = false;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphtree", IsTriInt__C13cWorldSphTreeRC8t4VectorN31R8t4VectorT5Rf);
+#ifdef SKIP_ASM
+bool cWorldSphTree::IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
+                             t4Vector& point, t4Vector& hitNormal, float& t) const
+{
+    t4Vector offset;
+    bool hit = st->IsTriCollision(p0, p1, p2, normal, offset, point);
+    if (hit) {
+        t = ~offset;
+        hitNormal = offset / t;
+    }
+    return hit;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphtree", Is2SidedTriInt__C13cWorldSphTreeRC8t4VectorN31R8t4VectorT5Rf);
+#ifdef SKIP_ASM
+bool cWorldSphTree::Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
+                                   t4Vector& point, t4Vector& hitNormal, float& t) const
+{
+    t4Vector offset;
+    bool hit = st->Is2SidedTriCollision(p0, p1, p2, normal, offset, point);
+    if (hit) {
+        t = ~offset;
+        hitNormal = offset / t;
+    }
+    return hit;
+}
+#endif
 
