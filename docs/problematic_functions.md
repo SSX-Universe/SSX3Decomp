@@ -1064,7 +1064,7 @@ what precedes the function in the compiled object: removing any earlier SKIP_ASM
 before it, gives MATCH. The linked build uses the INCLUDE_ASM, so the binary is not affected. Retry whenever the
 unit's earlier code changes.
 
-## fe/festatecharsetup: `updateCharacter3DPos__17cFEStateCharSetup` (97.9%) and `onUpdate__17cFEStateUberTrick` (98.5%)
+## fe/festatecharsetup: `updateCharacter3DPos__17cFEStateCharSetup` (97.9%), `updateCharacter3DPos__18cFEStateCharSelect` (98.95%) and `onUpdate__17cFEStateUberTrick` (98.5%)
 Both build a tPose (position, identity rotation turned about X, Y and Z with tquat::rotate) for cFERider::setPose.
 The code is right; only the stack layout differs: retail keeps the rotation inside the pose (pose at sp+0x10, its Q
 at sp+0x20) and also copies the position to sp+0x0, which looks like the PSP's tPose(const t4Vector&, const
@@ -1200,3 +1200,17 @@ being an inline of a cPIDFilter header that racealgorithms implements (#pragma i
 its own header with that pragma matches snap and reset, but the copy is then a weak .gnu.linkonce symbol and
 check_func flags the constructor's `jal reset__10cPIDFilterf` (same name on both sides) as a difference, so the
 written-out loop stays until the checker accepts calls to such copies.
+## fe/festatecharsetup: `onWidgetEvent__18cFEStateCharSelectP8cUIThingUi` (97.11%)
+Same code; ours is 0x10 shorter because GCC cross-jumps case 5's `push(next)` into case 6's identical `push(previous)`
+tail, while retail keeps both. Tried: case 6 as `if (!previous) return;` and as `if (previous) { push; break; }
+return;`. The cases are in retail's block order (5, 6, 1, 2, 7, 8).
+
+## fe/festatecharsetup: `onWidgetEvent__17cFEStateUberTrickP8cUIThingUi` (99.12%)
+Same code. Two differences:
+- Case 6 resets the deselected trick's colour to black. Retail builds the tARGB temporary with `sw zero` stores
+  after loading the vtable, i.e. a temporary constructed in the argument by a constructor that takes its floats by
+  value. include/argb.h only has the by-reference constructor (cResetControl::gainFocus needs it), which stores the
+  zeros through an FPU register. Tried: set() on a local (right stores, wrong order), the tRGB constructor, a
+  by-value inline helper (adds a copy). Changing the shared constructor needs all 13 users rechecked.
+- In case 5, the delay-slot copy of `lui %hi(cBENewRaceInterface::newRace + 0x49)` loses its +0x49 addend in ours
+  (same bytes once linked; case 1's identical copy keeps it).

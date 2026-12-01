@@ -59,7 +59,7 @@ bool cFEStateCharSelect::onGainTransition(bool gaining)
         cBENewPlayerInterface* player =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         char charID = player->getPlayerCharID(mUserNum);
-        func_00181BD0(mUserNum, charID);
+        updateWidget(mUserNum, charID);
     }
     return false;
 }
@@ -83,7 +83,7 @@ void cFEStateCharSelect::onGainFocus(cUIState* state)
     }
     SSXApp->m_pAptFE->mRiders.func_001A0508(mUserNum, D_00440F68[0], 0);
     SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mAnimateBoard = false;
-    func_00181EF0();
+    updateCharacter3DPos();
     cUIState::onGainFocus(state);
 }
 #endif
@@ -100,7 +100,7 @@ INCLUDE_ASM("fe/festatecharselect", onUpdate__18cFEStateCharSelect);
 #ifdef SKIP_ASM
 void cFEStateCharSelect::onUpdate()
 {
-    func_00181EF0();
+    updateCharacter3DPos();
     cUIState::onUpdate();
 }
 #endif
