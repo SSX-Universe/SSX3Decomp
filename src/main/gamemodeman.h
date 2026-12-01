@@ -27,6 +27,7 @@ public:
 class cGMFreestyleHandler : public cGameModeHandler {
 public:
     virtual ~cGMFreestyleHandler();
+    virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
 
