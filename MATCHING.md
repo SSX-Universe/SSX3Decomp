@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,981 | 52.83% |
+| Matching | 7,999 | 52.95% |
 | Partial | 221 | 1.46% |
-| Not started | 6,905 | 45.71% |
+| Not started | 6,887 | 45.59% |
 | **Total** | **15,107** | |
 
-Code matched: 1,225,376 of 3,330,556 bytes (36.79%).
+Code matched: 1,231,280 of 3,330,556 bytes (36.97%).
 
 ## Per-file summary
 
@@ -43,6 +43,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
 | `wscript/wscriptfunc` | 71 | 7 | 7 | 85 |
 | `ai/rider` | 71 | 6 | 28 | 105 |
+| `main/visualeffectsmenu` | 76 | 0 | 4 | 80 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `sound/ssxAudio` | 69 | 5 | 9 | 83 |
 | `render/ps2graphicsman` | 65 | 8 | 57 | 130 |
@@ -52,7 +53,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/movenode` | 59 | 1 | 1 | 61 |
 | `fe/festatenetmainmenu` | 56 | 3 | 29 | 88 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
-| `main/visualeffectsmenu` | 58 | 0 | 22 | 80 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
 | `fe/ovstatemap` | 53 | 3 | 3 | 59 |
 | `sound/streamsys` | 56 | 0 | 1 | 57 |
@@ -27825,7 +27825,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/visualeffectsmenu`
 
-58 matching, 0 partial, 22 not started (80 total)
+76 matching, 0 partial, 4 not started (80 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27886,7 +27886,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTubeMenu::onLoseFocus` | Matching | 87.50% | 32 |
 | `cPathArrowMenu::onGainFocus(cMenuSys *)` | Matching | 87.50% | 32 |
 | `cPathArrowMenu::onLoseFocus` | Matching | 87.50% | 32 |
+| `cRenderTogglesMenu::~cRenderTogglesMenu(void)` | Matching | 0.00% | 648 |
+| `cVisualEffectsTestMenu::~cVisualEffectsTestMenu(void)` | Matching | 0.00% | 288 |
+| `cLightGlowMenu::~cLightGlowMenu(void)` | Matching | 0.00% | 432 |
+| `cDepthFogMenu::~cDepthFogMenu(void)` | Matching | 0.00% | 264 |
+| `cScreenTintMenu::~cScreenTintMenu(void)` | Matching | 0.00% | 560 |
+| `cBoardTrailMenu::~cBoardTrailMenu(void)` | Matching | 0.00% | 344 |
+| `cPowerUpFXTogglesMenu::~cPowerUpFXTogglesMenu(void)` | Matching | 0.00% | 264 |
+| `cSnowfallTogglesMenu::~cSnowfallTogglesMenu(void)` | Matching | 0.00% | 392 |
+| `cSplashTogglesMenu::~cSplashTogglesMenu(void)` | Matching | 0.00% | 1088 |
+| `cPathArrowMenu::~cPathArrowMenu(void)` | Matching | 0.00% | 272 |
 | `cVisualEffectsMainMenu::~cVisualEffectsMainMenu(void)` | Matching | 0.00% | 288 |
+| `cPlantsMenu::~cPlantsMenu(void)` | Matching | 0.00% | 224 |
+| `cHeightFogMenu::~cHeightFogMenu(void)` | Matching | 0.00% | 120 |
+| `cDetailSystemMenu::~cDetailSystemMenu(void)` | Matching | 0.00% | 200 |
+| `cShellRendererMenu::~cShellRendererMenu(void)` | Matching | 0.00% | 192 |
+| `cShadowMenu::~cShadowMenu(void)` | Matching | 0.00% | 192 |
+| `cSnowSurfaceMenu::~cSnowSurfaceMenu(void)` | Matching | 0.00% | 168 |
+| `cFlagsMenu::~cFlagsMenu(void)` | Matching | 0.00% | 104 |
+| `cTubeMenu::~cTubeMenu(void)` | Matching | 0.00% | 152 |
 
 ### `mem/memblock`
 
