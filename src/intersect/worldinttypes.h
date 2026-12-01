@@ -88,6 +88,13 @@ public:
 class cWorldLine : public cWorldIntersectType {
 public:
     cWorldLine(const t4Vector& start, const t4Vector& end, float ideal, tIntPrecision precision);
+    void Transform(const t4Matrix& matrix, float scale);
+    void UnTransform();
+    bool IsTriInt(const t4Vector& v0, const t4Vector& v1, const t4Vector& v2, const t4Vector& normal,
+                  t4Vector& point, t4Vector& hitNormal, float& t) const;
+    bool Is2SidedTriInt(const t4Vector& v0, const t4Vector& v1, const t4Vector& v2, const t4Vector& normal,
+                        t4Vector& point, t4Vector& hitNormal, float& t) const;
+    bool IsInBoxTransformed(const t3Vector& min, const t3Vector& max) const;
 
     /* 0x60 */ t4Vector p0;
     /* 0x70 */ t4Vector dp;
