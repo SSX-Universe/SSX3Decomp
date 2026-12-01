@@ -12,8 +12,8 @@ Snapshot as of 2026-12-02.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,332 | 55.15% |
-| Partial | 244 | 1.62% |
-| Not started | 6,531 | 43.23% |
+| Partial | 246 | 1.63% |
+| Not started | 6,529 | 43.22% |
 | **Total** | **15,107** | |
 
 Code matched: 1,314,144 of 3,330,616 bytes (39.46%).
@@ -187,6 +187,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
+| `ai/ridercollide` | 8 | 4 | 4 | 16 |
 | `bx/math3d` | 10 | 2 | 3 | 15 |
 | `camera/race/allspinchasealgo` | 11 | 1 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
@@ -195,7 +196,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
-| `ai/ridercollide` | 8 | 3 | 5 | 16 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstatenewrecord` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
@@ -251,6 +251,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 7 | 0 | 2 | 9 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 2 | 9 |
+| `ai/ridercontrol` | 6 | 1 | 4 | 11 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `be/beintnetwork` | 7 | 0 | 3 | 10 |
 | `camera/script/scriptalgorithms` | 7 | 0 | 4 | 11 |
@@ -271,7 +272,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/aigroup` | 6 | 0 | 1 | 7 |
 | `ai/control/handplantcontrol` | 5 | 1 | 1 | 7 |
 | `ai/motion/railslidemotion` | 5 | 1 | 3 | 9 |
-| `ai/ridercontrol` | 6 | 0 | 5 | 11 |
 | `animation/mdfarchive` | 6 | 0 | 0 | 6 |
 | `be/bestate` | 6 | 0 | 3 | 9 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
@@ -22348,12 +22348,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercollide`
 
-8 matching, 3 partial, 5 not started (16 total)
+8 matching, 4 partial, 4 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRider::checkObjectCollisions(t4Vector const *)` | Matching | 99.99% | 1056 |
 | `cRider::turnFromCollision(tIntersectInfo const &)` | Matching | 99.96% | 632 |
+| `cRider::checkOpponentCollisions` | Partial | 99.96% | 1512 |
 | `cRider::objectIntersect(cWorldIntersectType &, tIntersectInfo &)` | Matching | 99.69% | 1320 |
 | `cRider::doBump(tCollideInfo const &, bool)` | Matching | 99.47% | 816 |
 | `cRider::doOpponentCollision(cRider *, float, t4Vector &, bool)` | Partial | 99.29% | 1304 |
@@ -22366,7 +22367,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercontrol`
 
-6 matching, 0 partial, 5 not started (11 total)
+6 matching, 1 partial, 4 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22376,6 +22377,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::checkForReset(bool, eAutoReset)` | Matching | 97.70% | 176 |
 | `cRider::getStartGateKneeOffset` | Matching | 95.45% | 88 |
 | `cRider::getStartGateHorizOffset` | Matching | 95.00% | 80 |
+| `cRider::isChangeFakieGround` | Partial | 94.71% | 248 |
 
 ### `ai/riderevent`
 
