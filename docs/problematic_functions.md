@@ -14,6 +14,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 
 | Unit | Symbol | Best | Status | What differs |
 |---|---|---|---|---|
+| world/worldview | `isBoxValid__10cWorldViewRC9tBoundBox` | 93.21% | equivalent | The first test: retail keeps mp_Section in a register, indexes the hulls from a scratch register and reloads m_iGlobalHull for the call; ours loads it once into the argument register. Tried: a section pointer or reference, pointer arithmetic, getHull, a hull pointer or reference, flags and a cache local (best) |
 | main/crowdman2d | `func_00229910__11cCrowdMan2diG11tResourceID` | 95.6% | equivalent | Same instructions; retail loads the 0.45 edge scale and forms the area address after the first vector subtract, ours before it. Tried: literals, named constants at several points, a reference to the area, an inline helper and named intermediate vectors |
 | visualfx/lensfx | `DrawLens__10cLensFxMani` | 93.47% | equivalent | Only address arithmetic: retail forms this + 0x6070 before adding the sun halo offset, and swaps the operands and registers of the two halo loop pointers. Tried: pointer and row forms, inline accessors, and other array shapes |
 | visualfx/lensfx | `ProcessLens__10cLensFxMani` | 82.11% | equivalent | Same address arithmetic as DrawLens; ours also keeps one more saved register for the halo count (retail reuses view's), so the frame is 0x10 bigger. Tried: index, row pointer and pointer arithmetic forms |

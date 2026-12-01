@@ -72,6 +72,10 @@ struct tBxSection {
     /* 0x20 */ short m_iTable[28];
 };
 
+// Called when a section has been unloaded: flushes the light manager's overlap cache among other things
+// (see docs/unnamed_symbols.md).
+void func_003AD1A8();
+
 class cWorldView {
 public:
     enum eSectionState {
@@ -84,6 +88,11 @@ public:
         kSection_Active = 6,
     };
 
+    bool deactivateSection(unsigned int section);
+    const tBoundBox* getWorldBoundBox();
+    bool isBoxValid(const tBoundBox& box);
+    void recursiveIsValid(tBxBSPNode* node, const tBoundBox& box, bool& valid);
+    float getDistanceToBox(const t4Vector& point, const t4Vector& min, const t4Vector& max);
     void recursiveFlushPages(tBxBSPNode* node);
     void recursiveIsEmptyPages(tBxBSPNode* node, bool& isEmpty);
     bool init(tStreamDataHeader* pHeader, cWorldCache* pWorldCache);

@@ -622,3 +622,8 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `D_004A1270`: the pointer to the rewards file name that `cBERewardDB::init` loads.
 - render/ps2scratchpad (w4): `tUnknownScratchpadRing` (src/render/ps2scratchpad.h) is a ring of scratchpad output buffers. `func_0038F560(flags)` copies the current buffer to main memory with its recorded size, `func_0038F598(size, flags)` with a given size, `func_0038F668(end, flags)` up to a write pointer; `func_0038F6A8` advances. `func_00371DD8(sadr, madr, qwc, flags)` starts the fromSPR DMA and `func_0038F768()` waits for it. 0x38F460 to 0x38F7F8 use the same layout.
+
+## world/worldview (2026-12-01, w5)
+
+- `0x003AD1A8` `func_003AD1A8__Fv` (asm): called by cWorldView::update when a section has unloaded. It calls cWorldLightMan::flushOverlapCache and then walks a list on the object at +0xC of the game's +0x84 member.
+
