@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,217 | 54.39% |
+| Matching | 8,220 | 54.41% |
 | Partial | 244 | 1.62% |
-| Not started | 6,646 | 43.99% |
+| Not started | 6,643 | 43.97% |
 | **Total** | **15,107** | |
 
-Code matched: 1,281,112 of 3,330,616 bytes (38.46%).
+Code matched: 1,281,592 of 3,330,616 bytes (38.48%).
 
 ## Per-file summary
 
@@ -51,7 +51,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetconfig` | 63 | 3 | 0 | 66 |
 | `fe/fememcard` | 65 | 0 | 2 | 67 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
-| `fe/festatenetmainmenu` | 57 | 3 | 28 | 88 |
+| `fe/festatenetmainmenu` | 60 | 3 | 25 | 88 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
@@ -24981,7 +24981,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-57 matching, 3 partial, 28 not started (88 total)
+60 matching, 3 partial, 25 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24990,6 +24990,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetNews::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cPopupInfo::~cPopupInfo(void)` | Matching | 100.00% | 48 |
 | `cFEStateStats::func_001C4B78(int)` | Matching | 99.88% | 32 |
+| `cFEStateNetQuickMessages::func_001C2468(int)` | Matching | 99.84% | 272 |
 | `cFEStateOnlineAgreement::onUpdate` | Matching | 99.71% | 136 |
 | `cFEStateOnlineMainMenu::func_001C0138(cUIState *, unsigned int)` | Matching | 99.68% | 224 |
 | `cFEStateNetQuickPlayPopup::onCreateScreen` | Matching | 99.67% | 120 |
@@ -25014,6 +25015,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateStats::func_001DE868(cUIState *)` | Matching | 98.87% | 248 |
 | `cFEStateStats::onInputAlways(cUIInput *)` | Matching | 98.44% | 256 |
 | `cFEStateNetQuickPlayPopup::func_001C1B88(cUIState *, unsigned int)` | Matching | 97.80% | 200 |
+| `cFEStateNetQuickMessages::func_001C2BA8(cUIState *, unsigned int)` | Matching | 97.62% | 168 |
 | `cFEStateNetNews::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.61% | 184 |
 | `cFEStateOnlineMainMenu::func_001C0240(cUIState *, unsigned int)` | Matching | 97.52% | 184 |
 | `cFEStateNetQuickPlayPopup::func_001C13E0(bool)` | Matching | 97.14% | 168 |
@@ -25036,6 +25038,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetQuickPlayPopup::onPopupEvent(cUIState *, unsigned int)` | Matching | 93.75% | 64 |
 | `cFEStateNetNews::cFEStateNetNews(void)` | Matching | 93.12% | 64 |
 | `cPopupInfo::cPopupInfo(void)` | Matching | 92.86% | 56 |
+| `cFEStateOnlineMainMenu::func_001C0218(cUIState *, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateStats::func_001C4F58(char *, int)` | Partial | 89.35% | 192 |
 | `cFEStateOnlineAgreement::func_001A8E40(int, void *)` | Matching | 87.50% | 32 |
 | `cFEStateNetSSXWorld::onUpdate` | Matching | 87.50% | 32 |
