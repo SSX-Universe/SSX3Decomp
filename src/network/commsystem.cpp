@@ -62,7 +62,14 @@ cCommSystem::~cCommSystem()
 }
 #endif
 
-INCLUDE_ASM("network/commsystem", cCommSystem_getSignature);
+INCLUDE_ASM("network/commsystem", getSignature__11cCommSystem);
+#ifdef SKIP_ASM
+// Static: neither caller (LobbyMan::onchatmsg, func_0025F4C0) sets a0.
+const char* cCommSystem::getSignature()
+{
+    return "NA_R_F004";
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", update__11cCommSystem);
 #ifdef SKIP_ASM
