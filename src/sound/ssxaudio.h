@@ -8,6 +8,7 @@
 struct t4Vector;
 
 class cRider;
+class cWipeoutControl;
 class tWPInGameData;
 class cWorldPainterQuery;
 struct tResourceID;
@@ -146,6 +147,9 @@ public:
     void func_0028F2C0();
     void func_002A02D8(cRider* rider); // called by cWipeoutControl::loseFocus
     void ResetWipeoutRecoverHit(cRider* rider);
+    void WipeoutHit(cRider* rider);
+    void WipeoutSlideStart(cWipeoutControl* control);
+    void WipeoutTumbleStart(cWipeoutControl* control);
     void PlayWipeoutRecoverHit(cRider* rider, float percent);
     void PlayWipeoutRecoverFull(cRider* rider);
     void UberRailDeny(cRider* rider);
