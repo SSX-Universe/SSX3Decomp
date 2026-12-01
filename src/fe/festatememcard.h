@@ -10,6 +10,7 @@ public:
     cFEStateMemCard(cUIEngine* engine); // allocated as "cFEStateMemCard" (cStartScreen::load)
     virtual void onCreateScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual bool onInputBegin(cUIInput* input);
 
     /* 0x22C */ char Unknown22C[0x1C]; // size 0x248 (cStartScreen::load allocates it)
 };
