@@ -8,6 +8,7 @@
 #include "intersect/nash.h"
 
 class cFlexRailNode;
+class cRailModifier;
 class cSimpleTube;
 struct tIntersectInfo;
 
@@ -30,6 +31,12 @@ enum eSpaceNodeType {
 class cTypedSpaceNode : public nash::Node {
 public:
     /* 0x8 */ eSpaceNodeType type;
+};
+
+// A moving rail's node in the collision octree (PSP layout). Size 0x10.
+class cRailSpaceNode : public cTypedSpaceNode {
+public:
+    /* 0xC */ cRailModifier* Rail;
 };
 
 // A flex rail's node in the collision octree. Size 0x10.
@@ -164,6 +171,9 @@ public:
     virtual void updateMats();
     virtual int getMesh(int index);
     virtual void updateBoundBox();
+    // PSP name and signature (the same arguments as cRailModifier::splineIntersect).
+    void splineIntersect(const t4Vector& pos, const t4Vector& min, const t4Vector& max, unsigned int flags, bool& hit,
+                         float& dist, tIntersectInfo* info);
     void updateSpaceHash();
     void addSpaceHash();
     void remSpaceHash();
