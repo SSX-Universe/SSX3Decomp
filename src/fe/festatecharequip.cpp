@@ -1141,8 +1141,8 @@ void cFEStateCharEquip::updateHeading(int folder)
         if (folder == D_004A11D0) {
             mpHeadingText->setUnicodeStringByID(GetHashValue32("kT_FECategories"));
         } else {
-            cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
-            mpHeadingText->setUnicodeStringByID(GetHashValue32(db->getBolt(mCategory, folder)->mName));
+            tUnknownCharBolt* bolt = cBEBoltInterface::func_0014BDB8()->getBolt(mCategory, folder);
+            mpHeadingText->setUnicodeStringByID(GetHashValue32(bolt->mName));
         }
     }
 }
