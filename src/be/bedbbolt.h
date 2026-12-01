@@ -69,6 +69,7 @@ public:
     void func_0014C590(int charID, int boltID, int value);
     void func_0014C5D8(int charID, int boltID, int value);
     void func_0014C6A0(); // loads the tables
+    void func_0014C7A0(); // not decompiled yet
     void func_0014D068();
     void func_0014D240(); // frees the tables
     int func_0014D368(tUnknownCharBolt* bolt);
