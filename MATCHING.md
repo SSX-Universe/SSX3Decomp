@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,978 | 52.81% |
-| Partial | 220 | 1.46% |
-| Not started | 6,909 | 45.73% |
+| Matching | 7,981 | 52.83% |
+| Partial | 221 | 1.46% |
+| Not started | 6,905 | 45.71% |
 | **Total** | **15,107** | |
 
-Code matched: 1,224,272 of 3,330,556 bytes (36.76%).
+Code matched: 1,225,376 of 3,330,556 bytes (36.79%).
 
 ## Per-file summary
 
@@ -174,6 +174,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/parentmodifier` | 12 | 1 | 1 | 14 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
+| `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
 | `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
@@ -211,7 +212,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
-| `ai/airpredictor` | 8 | 0 | 4 | 12 |
 | `ai/ridercollide` | 6 | 2 | 8 | 16 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `bx/cubicspline` | 7 | 1 | 2 | 10 |
@@ -22933,13 +22933,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/airpredictor`
 
-8 matching, 0 partial, 4 not started (12 total)
+11 matching, 1 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAirPredictor::reset` | Matching | 100.00% | 104 |
 | `cAirPredictor::initLaunch(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 48 |
+| `cAirPredictor::land(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 8 |
 | `func_00113A98()` | Matching | 100.00% | 8 |
+| `cAirPredictor::simOneTick(t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 99.94% | 248 |
+| `cAirPredictor::updateFlightPath(float, t4Vector &, t4Vector &)` | Matching | 99.51% | 848 |
+| `cAirPredictor::simStep` | Partial | 99.50% | 952 |
 | `cAirPredictor::startLaunchIntoAir(t4Vector const &, t4Vector const &, float)` | Matching | 95.83% | 96 |
 | `cAirPredictor::cAirPredictor(void)` | Matching | 92.86% | 56 |
 | `cAirPredictor::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
