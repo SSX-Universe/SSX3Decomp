@@ -632,3 +632,8 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `cBECharProfileDB::func_00152460(location, gameEvent, score)` (still asm, be/bedbprofile): stores the score in the event's score table slot if it beats the saved one, and returns whether it did. processEventRiderStats keeps the result in `bNewHighScore`.
 - main/aivisualeffectsmenu: `func_00250CB0(int, int)` is the file's static initialiser/destroyer (called by the global constructor and destructor stubs func_00251690/func_002516B0 with 1/0 and 0xFFFF). It builds about 55 t4Vector globals at D_004D1908-D_004D1C78 (16 bytes apart, from .lit4 constants), probably file-static vectors defined in a shared header that each including unit copies, plus the menu objects D_004D1C88 (cAvalancheMenu) and the main menu. Matching it needs that header's statics identified first.
 - main/loadscreens: `cFELoadScreen::func_00233640(int kind)` loads the front end loading screen's pictures (it opens data/ui/charpic.big); cFELoadScreen::load calls it with 1 for the hint screen and 2 for the plain one. No name in the PSP (cFELoadScreen has no such method there).
+
+## render/ps2bezierman (2026-12-01, w2)
+
+- `func_0038D638__13cPS2BezierMan` (0x0038D638): only calls ClearPatches (virtually); Init calls it.
+- `func_0038CA08__13cPS2BezierManP12tPatchRecord` (0x0038CA08): returns cPS2GraphicsMan::func_0037DF88 for the patch's bounding box; called by 0x0038CA70 and 0x0038CE20.

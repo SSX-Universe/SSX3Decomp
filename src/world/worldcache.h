@@ -18,6 +18,11 @@ struct tPatchRecord {
     /* 0x154 */ char Unknown154[0x4];
     /* 0x158 */ t3Vector m_fvMin;
     /* 0x164 */ t3Vector m_fvMax;
+    /* 0x170 */ char Unknown170[0x36];
+    // One value per patch list of cPS2BezierMan, copied into the list entry by AddPatch.
+    /* 0x1A6 */ unsigned short Unknown1A6;
+    /* 0x1A8 */ unsigned short Unknown1A8;
+    /* 0x1AA */ unsigned short Unknown1AA;
 };
 
 // Streams the world's chunks. Only the members used by decompiled code are declared.

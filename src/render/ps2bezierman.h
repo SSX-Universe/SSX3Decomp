@@ -17,6 +17,25 @@ struct tUnknownBezierElement {
     char Unknown0[0x4];
 };
 
+// An entry of the three patch lists.
+struct tUnknownPatchEntry {
+    /* 0x0 */ tPatchRecord* Patch;
+    /* 0x4 */ int Flag; // the bool AddPatch is given
+    /* 0x8 */ int Type; // which list: 0, 1 or 2
+    /* 0xC */ unsigned short Unknown0C;
+    /* 0xE */ char Unknown0E[0x2];
+};
+
+// An entry of the list for patches whose four lod bytes do not agree on one of those three levels.
+struct tUnknownMixedPatchEntry {
+    /* 0x00 */ tPatchRecord* Patch;
+    /* 0x04 */ int Flag;
+    /* 0x08 */ int Type; // 2 if any lod byte is 8, else 0
+    /* 0x0C */ unsigned short Unknown0C;
+    /* 0x0E */ char Unknown0E[0x2];
+    /* 0x10 */ unsigned char Lod[4];
+};
+
 // The PS2 patch renderer (the PSP's cPSPBezierMan). Size 0x9C90. Only the members used by decompiled code are
 // declared.
 class cPS2BezierMan : public cBezierMan {
@@ -38,6 +57,13 @@ public:
     virtual bool IsLightMapsEnabled();
     virtual bool IsShadowsEnabled();
     virtual void ClearPatches();
+    virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag);
+    virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag,
+                          tLightMats* lights);
+    // Unnamed; Init calls it. It only clears the patch lists.
+    void func_0038D638();
+    // Unnamed: func_0037DF88 for the bounding box of the patch.
+    unsigned int func_0038CA08(tPatchRecord* patch);
     tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
 
     /* 0x0008 */ char Unknown008[0x8];
@@ -59,13 +85,14 @@ public:
     /* 0x0454 */ char Unknown454[0x4];
     // Four patch lists, each a count and its entries; ClearPatches empties them.
     /* 0x0458 */ int Unknown458;
-    /* 0x045C */ char Unknown45C[0x3840];
+    /* 0x045C */ tUnknownPatchEntry Unknown45C[900];
     /* 0x3C9C */ int Unknown3C9C;
-    /* 0x3CA0 */ char Unknown3CA0[0xDC0];
+    /* 0x3CA0 */ tUnknownPatchEntry Unknown3CA0[220];
     /* 0x4A60 */ int Unknown4A60;
-    /* 0x4A64 */ char Unknown4A64[0x320];
+    /* 0x4A64 */ tUnknownPatchEntry Unknown4A64[50];
     /* 0x4D84 */ int Unknown4D84;
-    /* 0x4D88 */ char Unknown4D88[0x4F08];
+    /* 0x4D88 */ tUnknownMixedPatchEntry Unknown4D88[75];
+    /* 0x5364 */ char Unknown5364[0x492C];
 };
 
 // Unnamed, empty; Purge calls it (render/ps2bezierman).
