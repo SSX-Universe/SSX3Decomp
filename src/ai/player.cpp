@@ -6,8 +6,33 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "replay/replay.h"
+#include "input/paddevice.h"
+#include "input/input.h"
 
 INCLUDE_ASM("ai/player", func_00125B18__FPfP10cPadDeviceb);
+#ifdef SKIP_ASM
+// Decays the two rumble levels one tick and drives the two actuators of the pad from them. The g++ >? operator
+// keeps the operand order of retail's max.s, which EA::Math::fMax does not here.
+void func_00125B18(float* rumble, cPadDevice* pad, bool on)
+{
+    if (!on) {
+        rumble[0] = rumble[1] = 0.0f;
+        pad->clearAllVibrations();
+    } else {
+        float impact = rumble[0] * 0.91333336f - 18.518518f;
+        float level = 0.0f;
+        if (0.0f <= impact) {
+            level = impact;
+        }
+        rumble[0] = level;
+        rumble[1] *= 0.99166667f;
+        if (pad->numActuators() == 2) {
+            pad->setActuator(0, (((rumble[1] - 0.5f) * 0.01f) >? ((rumble[0] - 2.0f) / 972.22223f)) >? 0.0f);
+            pad->setActuator(1, (((rumble[1] - 70.0f) * 0.00625f) >? ((rumble[0] - 100.0f) / 5000.0f)) >? 0.0f);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/player", __7cPlayeri);
 #ifdef SKIP_ASM
@@ -27,9 +52,78 @@ INCLUDE_RODATA("ai/player", D_00458360);
 
 INCLUDE_RODATA("ai/player", D_004583A8);
 
-INCLUDE_ASM("ai/player", func_001276F0);
+INCLUDE_ASM("ai/player", func_001276F0__7cPlayer);
+#ifdef SKIP_ASM
+int cPlayer::func_001276F0()
+{
+    if (Input->getState(kIS_Trick1)) {
+        return 0;
+    }
+    if (Input->getState(kIS_Trick2)) {
+        return 1;
+    }
+    if (Input->getState(kIS_Trick3)) {
+        return 2;
+    }
+    if (Input->getState(kIS_Trick4)) {
+        return 3;
+    }
+    if (Input->getState(kIS_Trick5)) {
+        return 4;
+    }
+    if (Input->getState(kIS_Trick6)) {
+        return 5;
+    }
+    if (Input->getState(kIS_Trick7)) {
+        return 6;
+    }
+    if (Input->getState(kIS_Trick8)) {
+        return 7;
+    }
+    if (Input->getState(kIS_Trick9)) {
+        return 8;
+    }
+    if (Input->getState(kIS_Trick10)) {
+        return 9;
+    }
+    if (Input->getState(kIS_Trick11)) {
+        return 10;
+    }
+    if (Input->getState(kIS_Trick12)) {
+        return 11;
+    }
+    if (Input->getState(kIS_Trick13)) {
+        return 12;
+    }
+    if (Input->getState(kIS_Trick14)) {
+        return 13;
+    }
+    if (Input->getState(kIS_Trick15)) {
+        return 14;
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("ai/player", func_00127848);
+INCLUDE_ASM("ai/player", func_00127848__7cPlayer);
+#ifdef SKIP_ASM
+int cPlayer::func_00127848()
+{
+    if (Input->getState(kIS_UberGrind1)) {
+        return 0;
+    }
+    if (Input->getState(kIS_UberGrind2)) {
+        return 1;
+    }
+    if (Input->getState(kIS_UberGrind3)) {
+        return 2;
+    }
+    if (Input->getState(kIS_UberGrind4)) {
+        return 3;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("ai/player", vibrationReset__7cPlayer);
 #ifdef SKIP_ASM

@@ -642,3 +642,8 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `func_0038D638__13cPS2BezierMan` (0x0038D638): only calls ClearPatches (virtually); Init calls it.
 - `func_0038CA08__13cPS2BezierManP12tPatchRecord` (0x0038CA08): returns cPS2GraphicsMan::func_0037DF88 for the patch's bounding box; called by 0x0038CA70 and 0x0038CE20.
+
+## ai/player (2026-12-01, w2)
+
+- `func_001276F0__7cPlayer` (0x001276F0) and `func_00127848__7cPlayer` (0x00127848): getControlCmd's helpers; the index of the first of the Trick1-15 / UberGrind1-4 inputs that is on, or -1.
+
