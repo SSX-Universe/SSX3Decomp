@@ -9,6 +9,8 @@
 #include "ai/rider.h"
 #include "ai/ridermetrix.h"
 #include "main/ssxapp.h"
+#include "main/game.h"
+#include "scripter/ssxscriptengine.h"
 #include "main/gamemodeman.h"
 #include "sound/bankmonitor.h"
 #include "sound/streamsys.h"
@@ -351,7 +353,91 @@ void cSSXAudio::func_002A02D8(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A0560);
+INCLUDE_ASM("sound/ssxSpeech", func_002A0560__9cSSXAudioP6cRiderT1);
+#ifdef SKIP_ASM
+// A rider passing another one close by, going somewhat faster (unnamed).
+void cSSXAudio::func_002A0560(cRider* rider, cRider* other)
+{
+    if (func_0029F0A0()) {
+        bool playing = ScriptEngine->mPlayingNISList != keNISList_Num;
+        if (playing || ReplayMode()) {
+            return;
+        }
+        if (rider->getCheatIdentity() || other->getCheatIdentity()) {
+            return;
+        }
+        if (cAudioInterface::getGame()->getAI()->getAITick() - Unknown582C < 600) {
+            return;
+        }
+        bool finished = rider->PostFinishSec >= 0.0f;
+        if (finished) {
+            return;
+        }
+        bool otherFinished = other->PostFinishSec >= 0.0f;
+        if (otherFinished) {
+            return;
+        }
+        bool riderAway = false;
+        if (rider->isComputer() || !rider->Local) {
+            riderAway = true;
+        }
+        bool otherAway = false;
+        if (other->isComputer() || !other->Local) {
+            otherAway = true;
+        }
+        cRider* focus = GetFocusRider(-1);
+        if (riderAway && otherAway && rider != focus && other != focus) {
+            return;
+        }
+        tUnknownSpeechSys* speech = GetSpeechSys();
+        if (speech->func_002B0E28(0)) {
+            int view = CameraInRange(rider->getPosition(), D_004A36D8);
+            if (view < 0) {
+                return;
+            }
+            if (view != CameraInRange(other->getPosition(), D_004A36D8)) {
+                return;
+            }
+            float sine;
+            float cosine;
+            EA::Math::fSinCos(other->PathHeading, sine, cosine);
+            t4Vector heading(cosine, sine, 0.0f, 0.0f);
+            float closing = heading * rider->getVelocity() - heading * other->getVelocity();
+            // 15, 40 and 30 miles per hour in cm/s.
+            if (closing > 15.0f * 44.704f && closing < 40.0f * 44.704f) {
+                int speaker = func_0029F330(rider);
+                int level = 1;
+                int name = func_002A1D48(other);
+                int listener = func_0029F330(other);
+                if (closing >= 30.0f * 44.704f) {
+                    level = 2;
+                }
+                int type = func_002A1820(rider, other);
+                if (type == 2) {
+                    if (speech->func_002B1458(0, 0x2081, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                             false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x2081), 2, speaker, level);
+                    }
+                    if (speech->func_002B1458(0, 0x207F, reinterpret_cast<int>(other), other->getIdentity(), 0.0f, 0,
+                                             false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x207F), 2, listener, level);
+                    }
+                } else if (type == 0 || type == 1) {
+                    if (speech->func_002B1458(0, 0x2080, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                             false)) {
+                        name |= 0x1000;
+                        D_004A482C(func_003D8008(1, 0, 0x2080), 3, speaker, level, name);
+                    }
+                    if (speech->func_002B1458(0, 0x207D, reinterpret_cast<int>(other), other->getIdentity(), 0.0f, 0,
+                                             false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x207D), 2, listener, level);
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A0A30__9cSSXAudioP6cRiderT1ii);
 
