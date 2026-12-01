@@ -834,6 +834,10 @@ struct tPose {
 
     static const tPose Identity;
 
+    tPose() {}
+    // The pose with a transform matrix's position and rotation (in bx/math3d).
+    tPose(const t4Matrix& m);
+
     // PSP tPose::operator==: the rotation, then the position.
     bool operator==(const tPose& other) const { return Q == other.Q && P == other.P; }
 

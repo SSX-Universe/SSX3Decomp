@@ -115,9 +115,16 @@ void adjoint(t4mat* mat)
 
 INCLUDE_ASM("bx/math3d", invert__5t4mat);
 
-INCLUDE_ASM("bx/math3d", func_0031B748);
+INCLUDE_ASM("bx/math3d", __5tPoseRC8t4Matrix);
+#ifdef SKIP_ASM
+tPose::tPose(const t4Matrix& m)
+{
+    P = t4Vector(m.Unknown00[3][0], m.Unknown00[3][1], m.Unknown00[3][2], m.Unknown00[3][3]);
+    Q = func_0031B7A8(m);
+}
+#endif
 
-INCLUDE_ASM("bx/math3d", func_0031B7A8);
+INCLUDE_ASM("bx/math3d", func_0031B7A8__FRC8t4Matrix);
 
 INCLUDE_ASM("bx/math3d", func_0031B9B0);
 
