@@ -3,9 +3,12 @@
 
 #include "common.h"
 
+struct tPatchRecord;
+struct tLightMats;
+
 // Draws the terrain patches. PSP names; only what decompiled code uses is declared. The virtuals are named from
 // their PS2 vtable slots (_vt$13cPS2BezierMan), whose bodies follow the PSP declaration order; the PS2 table
-// goes on past GetPatchDist (slots 21 and 22, not identified).
+// goes on past GetPatchDist with the two AddPatch overloads (slots 21 and 22).
 class cBezierMan {
 public:
     cBezierMan();
@@ -35,6 +38,9 @@ public:
     virtual void DrawPatches();
     virtual void SetPatchDist(float dist);
     virtual float GetPatchDist();
+    virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag) = 0;
+    virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag,
+                          tLightMats* lights);
 
     static cBezierMan* TheBezierMan;
 };
