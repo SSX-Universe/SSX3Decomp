@@ -77,6 +77,7 @@ enum eGMDrawLayer {
 class cFont;
 struct tARGB;
 struct tSnowBoxData;
+struct tBoardWakeVertex;
 
 // One entry of the graphics manager's draw state stack. Size 0x14; of the packed GS settings only the draw
 // layer is decoded.
@@ -345,7 +346,10 @@ public:
     virtual void UnknownVirtual87();
     virtual void UnknownVirtual88();
     virtual void UnknownVirtual89();
-    virtual void UnknownVirtual90();
+    // slot 90: draws the board wake strips (the PSP's RenderBoardWake is slot 88 there; cBoardWakeFX::render
+    // calls this one, which takes no offset vector).
+    virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,
+                                 float taperStart, float taperStep);
     virtual void UnknownVirtual91();
     virtual void UnknownVirtual92();
     // slot 93 (PSP name): how a box under a transform is clipped; 1 means it is entirely outside the view.
