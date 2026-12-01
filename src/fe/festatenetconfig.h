@@ -171,6 +171,7 @@ public:
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual bool onGainTransition(bool gaining);
+    virtual bool onLoseTransition();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
     virtual int handleEvent(int event, void* data);
