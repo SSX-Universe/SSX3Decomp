@@ -8,10 +8,64 @@
 #include "bx/bxutil.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "intersect/worldrider.h"
+#include "camera/trigger/cameratriggerman.h"
+#include "world/chunkresolve.h"
 
 INCLUDE_ASM("ai/ridercollide", objectIntersect__6cRiderR19cWorldIntersectTypeR14tIntersectInfo);
 
 INCLUDE_ASM("ai/ridercollide", checkObjectCollisions__6cRiderPC8t4Vector);
+#ifdef SKIP_ASM
+void cRider::checkObjectCollisions(const t4Vector* oldPos)
+{
+    tIntersectInfo info;
+    tCollideInfo collide;
+    if (getControlState() == 9) {
+        return;
+    }
+    checkRailBodyCollisions();
+    cWorldRider test(SphereTree, true);
+    float depth = objectIntersect(test, info);
+    if (depth >= 0.0f) {
+        if (isGroundNormalValid()) {
+            oldPos = &GroundNormal;
+        }
+        if (oldPos) {
+            // Flatten the contact normal against the ground normal.
+            t4Vector flat = info.Inorm - *oldPos * (info.Inorm * *oldPos);
+            float length = ~flat;
+            if (length < 0.001f) {
+                info.Inorm = *oldPos;
+            } else {
+                info.Inorm = flat / length;
+            }
+        } else if (getMotionState() == 4) {
+            const t4Vector& up = RiderHandler->RailNorm;
+            if (info.Inorm * up > 0.0f) {
+                info.Inorm = up;
+            } else {
+                info.Inorm = -up;
+            }
+        }
+        float speed = (-info.Inorm) * (Velocity - info.Ivel) >= 0.0f ? (-info.Inorm) * (Velocity - info.Ivel) : 0.0f;
+        collide.Pos = info.Ipos;
+        collide.Direct = !Velocity;
+        collide.Reflect = info.Inorm;
+        collide.Vel = speed;
+        if (info.Inst->m_pCollideRecord->meshCollide(info.Mesh).Flags & 2 && !(info.Inst->m_iFlags & 0x2000)) {
+            CollideIntersectInfo = info;
+            CollideInfo = collide;
+        }
+        if (info.Inst->m_pCollideRecord->meshCollide(info.Mesh).Flags & 1) {
+            doObjectCollision(info.Inst, collide, info, depth);
+        }
+        if (!(info.Inst->m_iFlags & 0x2000)) {
+            gSSXAudio->CollisionSound(this, info.Inst, info.Mesh);
+        }
+    }
+    gCamTriggerMan.checkCollisions(*this);
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", doObjectCollision__6cRiderP15tInstanceRecordRC12tCollideInfoRC14tIntersectInfof);
 
