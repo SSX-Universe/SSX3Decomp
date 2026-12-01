@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,999 | 52.95% |
-| Partial | 221 | 1.46% |
-| Not started | 6,887 | 45.59% |
+| Matching | 8,014 | 53.05% |
+| Partial | 224 | 1.48% |
+| Not started | 6,869 | 45.47% |
 | **Total** | **15,107** | |
 
-Code matched: 1,231,280 of 3,330,556 bytes (36.97%).
+Code matched: 1,240,976 of 3,330,556 bytes (37.26%).
 
 ## Per-file summary
 
@@ -28,9 +28,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 169 | 0 | 6 | 175 |
 | `scripter/ssxscriptengine` | 165 | 3 | 4 | 172 |
 | `fe/festatenetaccount` | 137 | 8 | 3 | 148 |
+| `fe/festatenetconfig` | 131 | 8 | 5 | 144 |
 | `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
-| `fe/festatenetconfig` | 121 | 5 | 18 | 144 |
 | `fe/festaterewards` | 114 | 5 | 0 | 119 |
 | `main/memcard` | 112 | 2 | 6 | 120 |
 | `wscript/wscriptman` | 105 | 3 | 3 | 111 |
@@ -78,6 +78,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
+| `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/speechsys` | 37 | 3 | 3 | 43 |
 | `camera/trigger/triggeralgorithms` | 39 | 0 | 15 | 54 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
@@ -87,7 +88,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
 | `object/instancenode` | 34 | 1 | 2 | 37 |
-| `sound/bankmonitor` | 35 | 0 | 5 | 40 |
 | `visualfx/avalanche` | 35 | 0 | 5 | 40 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
@@ -25960,7 +25960,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetconfig`
 
-121 matching, 5 partial, 18 not started (144 total)
+131 matching, 8 partial, 5 not started (144 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26000,6 +26000,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetConfig::cFEStateNetConfig(cUIEngine *)` | Matching | 99.72% | 160 |
 | `cFEStateChatRoom::updateSkip` | Matching | 99.72% | 128 |
 | `cFEStateNetConfig::~cFEStateNetConfig(void)` | Matching | 99.72% | 184 |
+| `cFEStateChatRoom::func_001B2378(int)` | Matching | 99.71% | 616 |
+| `cFEStateAuthDNAS::onCreateScreen` | Matching | 99.70% | 472 |
 | `cFEStateAuthDNAS::~cFEStateAuthDNAS(void)` | Matching | 99.69% | 128 |
 | `cFEStateOnlineCharacterSelect::onWidgetCreate(cUIThing *)` | Matching | 99.68% | 392 |
 | `cFEStateChallengePopup::updateSkip` | Matching | 99.68% | 112 |
@@ -26007,14 +26009,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChallengeReceivedPopup::func_001A8E40(int, void *)` | Matching | 99.67% | 328 |
 | `cFEStateChatRoom::func_001A8E40(int, void *)` | Matching | 99.63% | 448 |
 | `cFEStateAuthDNASError::onGainTransition(bool)` | Matching | 99.63% | 376 |
+| `func_001B25E0(const char*, unsigned short*)` | Matching | 99.59% | 464 |
 | `cFEStateNetConfig::func_001B47C0(int)` | Matching | 99.58% | 200 |
 | `cFEStateNetConfig::func_001A8E40(int, void *)` | Matching | 99.57% | 592 |
 | `cFEStateChatRoom::onInputBegin(cUIInput *)` | Matching | 99.52% | 168 |
 | `cFEStateAuthDNAS::cFEStateAuthDNAS(cUIEngine *, cUIState *)` | Matching | 99.45% | 224 |
+| `cFEStateAuthDNAS::onUpdate` | Matching | 99.32% | 760 |
+| `cFEStateNetAccountMem::func_001B70D0(int)` | Matching | 99.31% | 1408 |
 | `cFEStateChallengeReceivedPopup::func_001B0C08` | Matching | 99.26% | 296 |
 | `cFEStateChallengePopup::func_001AF688` | Matching | 99.25% | 160 |
 | `cFEStateNetConfig::func_001B5068(int)` | Matching | 99.22% | 512 |
 | `cFEStateNetConfig::onWidgetCreate(cUIThing *)` | Matching | 99.19% | 496 |
+| `cFEStateChallengeReceivedPopup::onCreateScreen` | Matching | 99.16% | 592 |
 | `cFEStateAuthDNASError::onWidgetCreate(cUIThing *)` | Matching | 99.11% | 224 |
 | `cFEStateNetConfig::func_001B5830(cUIState *, unsigned int)` | Matching | 99.07% | 552 |
 | `cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.03% | 600 |
@@ -26022,16 +26028,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineCharacterSelect::func_001DE868(cUIState *)` | Matching | 98.91% | 184 |
 | `cFEStateNetConfig::func_001DE868(cUIState *)` | Matching | 98.87% | 248 |
 | `cFEStateChatRoom::func_001DE868(cUIState *)` | Matching | 98.86% | 280 |
+| `cFEStateNetAccountMem::onUpdate` | Matching | 98.85% | 392 |
 | `cFEStateNetConfig::func_001B55B0(cUIState *, unsigned int)` | Matching | 98.82% | 400 |
 | `func_001AFA60(cUIScreen*, void*)` | Matching | 98.80% | 808 |
 | `cFEStateChatRoom::func_001B35B0(cUIState *, unsigned int)` | Partial | 98.77% | 432 |
 | `cFEStateNetConfig::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.75% | 480 |
 | `cFEStateNetAccountMem::cFEStateNetAccountMem(cUIEngine *, cUIState *, int, char const *, char const *)` | Matching | 98.75% | 352 |
+| `cFEStateOnlineCharacterSelect::func_001B1808` | Matching | 98.70% | 512 |
 | `cFEStateNetConfig::func_001B45E8` | Matching | 98.69% | 472 |
 | `cFEStateNetConfig::func_001B5A58(cUIState *, unsigned int)` | Matching | 98.67% | 384 |
 | `cFEStateNetAccountMem::func_001B7650(int, int, unsigned int, unsigned int, unsigned short const *, unsigned short const *)` | Matching | 98.65% | 296 |
 | `cFEStateChatRoom::onCreateScreen` | Matching | 98.64% | 560 |
 | `cFEStateChallengePopup::func_001AE680` | Matching | 98.60% | 288 |
+| `cFEStateChallengeReceivedPopup::func_001B0850(cBEInterface *, cUIScreen *)` | Matching | 98.57% | 952 |
+| `cFEStateOnlineCharacterSelect::func_001A8E40(int, void *)` | Matching | 98.49% | 392 |
 | `cFEStateChallengePopup::onCreateScreen` | Matching | 98.37% | 304 |
 | `cFEStateChatRoom::onWidgetCreate(cUIThing *)` | Matching | 98.33% | 744 |
 | `cFEStateChallengePopup::func_001AF728(cBENewRaceInterface *, cUIScreen *)` | Matching | 98.31% | 520 |
@@ -26056,6 +26066,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineCharacterSelect::func_001B1F18(cUIState *, unsigned int)` | Matching | 96.39% | 112 |
 | `cFEStateChatRoom::func_001B3760(cUIState *, unsigned int)` | Matching | 96.33% | 120 |
 | `cFEStateChatRoom::func_001B37D8(cUIState *, unsigned int)` | Matching | 96.33% | 120 |
+| `cFEStateOnlineCharacterSelect::func_001B1B98(int, int, bool)` | Partial | 96.27% | 808 |
 | `func_001AFD88(cUIScreen*, tUnknownNetPlayer*)` | Matching | 96.25% | 128 |
 | `cFEStateNetAccountMem::func_001B7BC0` | Matching | 96.12% | 104 |
 | `cFEStateNetConfig::func_001B5CF8(cUIState *, unsigned int)` | Matching | 95.83% | 96 |
@@ -26065,11 +26076,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine *, cUIState *, char const *)` | Matching | 95.38% | 96 |
 | `cFEStateOnlineCharacterSelect::cFEStateOnlineCharacterSelect(cUIEngine *)` | Matching | 95.00% | 80 |
 | `cFEStateNetAccountMem::~cFEStateNetAccountMem(void)` | Matching | 95.00% | 88 |
+| `cFEStateNetConfig::func_001B4CD8` | Partial | 94.98% | 712 |
 | `cFEStateChallengePopup::func_001AF098(bool)` | Partial | 94.50% | 368 |
 | `cFEStateChallengePopup::func_001AF3E0(cUIState *, unsigned int)` | Matching | 94.44% | 72 |
 | `cFEStateChallengeReceivedPopup::func_001B0628(cUIState *, unsigned int)` | Matching | 94.44% | 72 |
 | `cFEStateOnlineCharacterSelect::onInputBegin(cUIInput *)` | Matching | 94.39% | 72 |
 | `cFEStateChatRoom::onGainFocus(cUIState *)` | Matching | 93.75% | 64 |
+| `cFEStateNetConfig::func_001B4888(int, int, int)` | Partial | 93.19% | 888 |
 | `cFEStateOnlineCharacterSelect::func_001B1A08(bool, bool)` | Partial | 92.50% | 264 |
 | `cFEStateChallengePopup::onGainTransition(bool)` | Matching | 91.67% | 48 |
 | `cFEStateNetConfig::onDestroyScreen` | Matching | 91.67% | 48 |
@@ -28812,7 +28825,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00265D68(tUnknownLoginState*)` | Matching | 99.92% | 48 |
 | `func_00266240(const char*, const void*)` | Matching | 99.91% | 88 |
 | `tUnknownLoginState::func_002662E8(int, int)` | Matching | 99.86% | 56 |
-| `func_002659E8()` | Matching | 99.85% | 80 |
+| `func_002659E8(tUnknownLoginState*)` | Matching | 99.85% | 80 |
 | `func_002658B8()` | Matching | 99.80% | 40 |
 | `func_00266148()` | Matching | 99.80% | 40 |
 | `tUnknownLoginState::func_00266298(char *, int)` | Matching | 99.80% | 40 |
@@ -28829,9 +28842,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownLoginState::func_00265E80` | Matching | 94.39% | 72 |
 | `tUnknownLoginState::func_00265E40` | Matching | 93.69% | 64 |
 | `tUnknownLoginState::func_00265EC8` | Matching | 92.79% | 56 |
-| `func_00265A38()` | Matching | 91.58% | 48 |
-| `func_00265D08()` | Matching | 91.58% | 48 |
-| `func_00265D38()` | Matching | 91.58% | 48 |
+| `func_00265A38(tUnknownLoginState*)` | Matching | 91.58% | 48 |
+| `func_00265D08(tUnknownLoginState*)` | Matching | 91.58% | 48 |
+| `func_00265D38(tUnknownLoginState*)` | Matching | 91.58% | 48 |
 | `func_00266760(void*, char*)` | Matching | 90.00% | 40 |
 | `tUnknownLoginState::func_002659C0` | Matching | 89.90% | 40 |
 | `func_00266010(const void*)` | Matching | 89.90% | 40 |
@@ -30168,7 +30181,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmonitor`
 
-35 matching, 0 partial, 5 not started (40 total)
+40 matching, 0 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30180,9 +30193,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankMonitorInstance::SetLastDistance(cBankMonitor *)` | Matching | 100.00% | 72 |
 | `cBankMonitorInstance::PitchUpdate(int)` | Matching | 100.00% | 232 |
 | `cBankMonitorInstance::VolUpdate(int)` | Matching | 100.00% | 544 |
+| `cBankMonitorInstance::RestartSound(cBankMonitor *)` | Matching | 100.00% | 1488 |
+| `cBankMonitorInstance::Update3D(cBankMonitor *, float)` | Matching | 100.00% | 608 |
 | `cBankMonitorInstance::Pause` | Matching | 100.00% | 104 |
 | `cBankMonitorInstance::Resume` | Matching | 100.00% | 80 |
 | `cBankMonitorInstance::Fade(float, int, bool)` | Matching | 100.00% | 392 |
+| `cBankMonitor::BANKMONITOR_Create(int, int, eMonitorType)` | Matching | 100.00% | 712 |
 | `cBankMonitor::BANKMONITOR_Pause` | Matching | 100.00% | 88 |
 | `cBankMonitor::BANKMONITOR_Destroy(int)` | Matching | 100.00% | 40 |
 | `cBankMonitor::BANKMONITOR_DestroyAll(void (cController::*)(cBankMonitorInstance *, float))` | Matching | 100.00% | 200 |
@@ -30191,6 +30207,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankMonitor::BANKMONITOR_Active` | Matching | 100.00% | 120 |
 | `cBankMonitor::BANKMONITOR_Used` | Matching | 100.00% | 104 |
 | `cBankMonitor::cBankMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.68% | 312 |
+| `cBankMonitor::~cBankMonitor(void)` | Matching | 99.65% | 288 |
 | `cBankMonitorInstance::PosUpdate(int, int)` | Matching | 98.28% | 232 |
 | `cBankMonitorInstance::StopSound` | Matching | 97.50% | 160 |
 | `cBankMonitor::BANKMONITOR_GetHandle(int, eMonitorType)` | Matching | 97.50% | 160 |
@@ -30204,6 +30221,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankMonitorInstance::DistSq(t4Vector const &, t4Vector const &)` | Matching | 93.75% | 64 |
 | `cBankMonitor::BANKMONITOR_FadeOut(int, float, eMonitorType)` | Matching | 93.75% | 64 |
 | `cBankMonitor::BANKMONITOR_CameraChange` | Matching | 92.86% | 56 |
+| `cBankMonitorInstance::~cBankMonitorInstance(void)` | Matching | 90.00% | 40 |
 | `cBankMonitorInstance::Dist2Vol(int, float, float)` | Matching | 87.50% | 32 |
 | `cBankMonitorInstance::SetBank(int, int)` | Matching | 75.00% | 16 |
 | `cBankMonitorInstance::SetMIDI(int, int)` | Matching | 75.00% | 16 |
