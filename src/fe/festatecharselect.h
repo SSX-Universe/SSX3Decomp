@@ -16,10 +16,11 @@ public:
     virtual void onUpdate();
     virtual void onRender2D();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 
-    // Unnamed (see docs/unnamed_symbols.md); both are in fe/festatecharsetup's range.
-    void func_00181BD0(char userNum, char charID);
-    void func_00181EF0();
+    // PSP names, by method order; both are in fe/festatecharsetup's range.
+    void updateWidget(char userNum, char charID);
+    void updateCharacter3DPos();
 
     /* 0x48 */ cUIThing* mpSelectedCharWidget; // PSP names
     /* 0x4C */ int mCheatCharID;

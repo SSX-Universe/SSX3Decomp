@@ -527,7 +527,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source) maps every animation of the source to its game anim slot. 0x3158D8, 0x3158E8 and 0x3159A8 are retail's copies of the cRiderAnimBase inlines setIsFlipped, setHeadingOffset and clearGraftingMask (PSP method order and matching bodies). 0x315A00 (the unit's global-constructor stub) is still asm.
 ## fe/festatecharselect (2026-11-30, worker 3)
 
-- cFEStateCharSelect: `func_00181BD0` (user, character: fills the stats) and `func_00181EF0` are members defined in fe/festatecharsetup's range. `D_00440F68` is the character at each place in the names menu.
 - cRealFE + 0xB0's neighbour at +0x10 is tUnknownFECamera: `func_0015E050` (in camera/camera) points it from eye to target; its first float is the field of view.
 - animation/animmodel: func_0030DB90 orders two records by their first word (a sort callback). func_0030E9E0 / func_0030EB60 turn levels of detail on for one part / off for every part; the PSP names setModelPartVariant and transformHotSpot are matched to 0x30EC18 and 0x310458 by what they do (no PSP or July 17 symbol at those addresses).
 
@@ -593,3 +592,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - ui/uipair: `D_004A5A58` is a cUISoundInterface object that cUIPair::onInput uses when the engine has no sound interface.
 - intersect/worldsphere: `func_003300F8(a, b)` returns minus the four-component dot product of its vectors (the plane offset
   of a normal and a point); only cWorldSphere::isIntersectingPlane (0x330360) calls it.
+- fe/festatecharsetup: `D_00440F78` is const char*[10], the face picture name of each character ("mobyface", "kaoriface", ...), used by the cheat character select constructor. `D_004A13B0` is the small-data string "%.1f" that cFEStateCharSelect::updateWidget formats the stats with.
+- cFECustom::Unknown0C is set to 9 by the character select before it pushes the profile load (mProfileLaunchScreen in the PSP build, by its place).
+- `func_00116938(int)` returns a trick name's display string from the D_0043D160 table (declared in fe/festatecharsetup.cpp, symbol func_00116938__Fi). `cUIText::func_003A1030(t3Vector&)` (0x3A1030) gets the text's width and height from its font's textExtent.
+- cFEStateUberTrick::func_00183DE0 fills the uber trick list for the selected grab and lays out the button instructions.

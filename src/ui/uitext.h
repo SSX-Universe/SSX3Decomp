@@ -71,6 +71,7 @@ public:
     bool isUnicode() const { return mAttrText.mUnicode; }
 
     cFont* getFont();
+    void func_003A1030(t3Vector& size); // the text's width and height (unnamed, see docs/unnamed_symbols.md)
     void deleteText();
     char getNumTextLines();
     void updateLocale();

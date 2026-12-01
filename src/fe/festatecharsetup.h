@@ -16,6 +16,7 @@ void func_00183D08(cUIThing* thing, const cTextureElement* element, float scale)
 // build). Only the members used by decompiled code are declared.
 class cFEStateCheatCharSelect : public cFEState {
 public:
+    cFEStateCheatCharSelect(cUIEngine* engine, cUIState* parentState, char userNum, int character);
     virtual void onCreateScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     // Shows the six pictures that the menu is scrolled to (PSP name).
@@ -65,6 +66,7 @@ public:
     virtual void onPreRender2D();
     virtual void onRender2D();
     virtual void onUpdate();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 
     /* 0x50 */ bool Unknown050; // mbCheatCharEnable in the PSP build, by its place
 };
@@ -83,7 +85,7 @@ public:
     // Unnamed (see docs/unnamed_symbols.md).
     void func_00183B08(); // shows the "choose" help and its arrow
     void func_00183C08(); // shows the "custom" help and its arrow
-    void func_00183DE0();
+    void func_00183DE0(); // fills the trick list for the selected grab and lays out the button instructions
     void func_00184780(bool visible); // shows or hides the sixth button instruction
     void func_00184520();
     virtual void onUpdate();

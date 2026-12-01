@@ -1,5 +1,10 @@
 #include "common.h"
 #include "fe/festatecharsetup.h"
+#include "fe/festatecharselect.h"
+#include "fe/festateprofile.h"
+#include <stdio.h>
+#include "be/beintstat.h"
+#include "ui/uiprogress.h"
 #include "ui/uithing.h"
 #include "fe/ovstatepause.h"
 #include "fe/fecustom.h"
@@ -7,6 +12,8 @@
 #include "bx/hashname.h"
 #include "ui/uimenu.h"
 #include "ui/uitext.h"
+#include "ui/uiicon.h"
+#include "ui/uisound.h"
 #include "ui/uiscreen.h"
 #include "ui/uistatestack.h"
 #include "main/ssxapp.h"
@@ -15,6 +22,7 @@
 #include "be/be.h"
 #include "be/beintplayer.h"
 #include "be/beintreward.h"
+#include "be/bedbreward.h"
 #include "be/beintnewrace.h"
 #include "be/beintcharacter.h"
 #include "be/beintecon.h"
@@ -29,13 +37,223 @@
 #include "eamath.h"
 #include "animation/animmodel.h"
 
+// A trick name's display string (a lookup in the D_0043D160 table; see docs/unnamed_symbols.md).
+const char* func_00116938(int name);
+extern cUISoundInterface D_004A5A58; // the silent default sound interface
+
+// The character at each place in the names menu (see docs/unnamed_symbols.md).
+extern char D_00440F68[10];
 INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__18cFEStateCharSelectP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (!widget) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+        rider->mSelected = true;
+        rider->mCustomized = false;
+        char userNum = mUserNum;
+        char ctrl = mCurrentCtrl;
+        char charID = D_00440F68[widget->getMiscData()];
+        int cheatCharID = mCheatCharID;
+        cBENewPlayerInterface* players =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        players->setPlayerCtrlID(userNum, ctrl);
+        players->setPlayerCharID(userNum, charID);
+        players->setPlayerCheatCharID(userNum, cheatCharID);
+        players->submit();
+        unsigned char mask = 1 << mCurrentCtrl;
+        static_cast<cFECustom*>(getEngine()->getCustomInterface())->setPlayerCtrlMask(mUserNum, mask);
+        cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
+        if (next) {
+            getEngine()->getStateStack()->push(next);
+        }
+        break;
+    }
+    case 6: {
+        cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (!previous) {
+            return;
+        }
+        getEngine()->getStateStack()->push(previous);
+        break;
+    }
+    case 1: {
+        widget->setVisible(true);
+        updateWidget(mUserNum, D_00440F68[widget->getMiscData()]);
+        char userNum = mUserNum;
+        char charID = D_00440F68[widget->getMiscData()];
+        int cheatCharID = mCheatCharID;
+        char ctrl = mCurrentCtrl;
+        cBENewPlayerInterface* players =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        players->setPlayerCtrlID(userNum, ctrl);
+        players->setPlayerCharID(userNum, charID);
+        players->setPlayerCheatCharID(userNum, cheatCharID);
+        players->submit();
+        return;
+    }
+    case 2:
+        widget->setVisible(false);
+        return;
+    case 7: {
+        cBENewPlayerInterface* players =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        players->setPlayerCtrlID(mUserNum, mCurrentCtrl);
+        players->submit();
+        cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
+        options->setMode(1);
+        getEngine()->getStateStack()->pushSpecial(options, false, false);
+        break;
+    }
+    case 8: {
+        cBENewPlayerInterface* players =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        players->setPlayerCtrlID(mUserNum, mCurrentCtrl);
+        players->submit();
+        cFEStateProfileLoad* load =
+            new ("cFEStateProfileLoad", 0x100, 0) cFEStateProfileLoad(getEngine(), 2, 1 << mCurrentCtrl);
+        getEngine()->getStateStack()->push(load);
+        cFECustom* custom = static_cast<cFECustom*>(getEngine()->getCustomInterface());
+        if (custom) {
+            custom->Unknown0C = 9;
+        }
+        break;
+    }
+    default:
+        return;
+    }
+    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(false);
+    mbDraw3D = false;
+}
+#endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00181BD0__18cFEStateCharSelectcc);
+// "%.1f", the stat format (unnamed small data; retail reads it gp-relative).
+extern const char D_004A13B0[5];
 
-INCLUDE_ASM("fe/festatecharsetup", func_00181EF0__18cFEStateCharSelect);
+INCLUDE_ASM("fe/festatecharsetup", updateWidget__18cFEStateCharSelectcc);
+#ifdef SKIP_ASM
+// Shows the character's seven stats (as text and bars, five steps to a point) and their overall rating, then
+// loads the character.
+void cFEStateCharSelect::updateWidget(char userNum, char charID)
+{
+    char textName[9] = "NumAttr0";
+    char barName[8] = "0pb";
+    char text[0x70];
+    int stats[7];
+    int total = 0;
+    float scale = 0.2f;
+    cBEStatInterface* statInterface = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+    stats[0] = statInterface->getHumanAccel(userNum, charID);
+    stats[1] = statInterface->getHumanEdging(userNum, charID);
+    stats[2] = statInterface->getHumanSpeed(userNum, charID);
+    stats[3] = statInterface->getHumanSpin(userNum, charID);
+    stats[4] = statInterface->getHumanStability(userNum, charID);
+    stats[5] = statInterface->getHumanToughness(userNum, charID);
+    stats[6] = statInterface->getHumanTrick(userNum, charID);
+    for (int i = 0; i < 7; i++) {
+        textName[7] = '0' + i;
+        cUIText* value = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(textName)));
+        barName[0] = '0' + i;
+        cUIProgress* bar = static_cast<cUIProgress*>(mpScreen->getObjectByHashName(GetHashValue32(barName)));
+        if (value && bar) {
+            int stat = stats[i];
+            int shown = stat > -1 ? stat : 0;
+            total += stat;
+            sprintf(text, D_004A13B0, stat * scale);
+            value->setVisible(true);
+            value->setAsciiString(text);
+            bar->mNumValues = 55;
+            bar->setValue(shown);
+        }
+    }
+    const char* overallBar = "overall";
+    total -= total % 5;
+    cUIText* overall = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("NumAttrOver")));
+    sprintf(text, D_004A13B0, total * (0.2f / 7.0f));
+    overall->setAsciiString(text);
+    cUIProgress* bar = static_cast<cUIProgress*>(mpScreen->getObjectByHashName(GetHashValue32(overallBar)));
+    bar->mNumValues = 55;
+    bar->setValue(total / 7);
+    SSXApp->m_pAptFE->mRiders.func_001A0508(userNum, charID, 0);
+}
+#endif
 
-INCLUDE_ASM("fe/festatecharsetup", func_00182220);
+INCLUDE_ASM("fe/festatecharsetup", updateCharacter3DPos__18cFEStateCharSelect);
+#ifdef SKIP_ASM
+void cFEStateCharSelect::updateCharacter3DPos()
+{
+    cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+    if (rider->isLoaded() && mbDraw3D) {
+        const t4Vector& xAxis = t4Vector::XAxis;
+        const t4Vector& yAxis = t4Vector::YAxis;
+        const t4Vector& zAxis = t4Vector::ZAxis;
+        tQuaternion rotation(1.0f, 0.0f, 0.0f, 0.0f);
+        tPose pose;
+        pose.P = t4Vector(136.0f, -250.0f, -82.0f, 1.0f);
+        float angle = mPlayerRotation;
+        rotation.rotate(xAxis, 0.0f);
+        rotation.rotate(yAxis, 0.0f);
+        rotation.rotate(zAxis, deg2rad(angle + 100.0f));
+        pose.Q = rotation;
+        rider->setPose(pose);
+        if (mbIsFirst) {
+            cRiderAnim* anim = rider->mpRiderAnim;
+            if (anim) {
+                anim->reset();
+                anim->play(static_cast<tAIAnimID>(0x1B2), false, -1.0f);
+            }
+            rider->mAnimateBoard = false;
+            mbIsFirst = false;
+        }
+        pose.P = t4Vector(0.0f, 10000.0f, 0.0f, 1.0f);
+        rider->setBoardPose(pose);
+        rider->setVisible(true);
+    }
+}
+#endif
+
+// The face picture of each of the ten characters (see docs/unnamed_symbols.md).
+extern const char* D_00440F78[10];
+
+INCLUDE_ASM("fe/festatecharsetup", __23cFEStateCheatCharSelectP9cUIEngineP8cUIStateci);
+#ifdef SKIP_ASM
+// Lists the base character first, then every cheat character the profile owns for it.
+cFEStateCheatCharSelect::cFEStateCheatCharSelect(cUIEngine* engine, cUIState* parentState, char userNum,
+                                                 int character)
+    : cFEState(engine, parentState)
+{
+    setHashName(0xA);
+    mUserNum = userNum;
+    mNumCharacters = 1;
+    mCheatCharID = 0;
+    mCharIDs[0] = 0;
+    mpCharElem[0] = getEngine()->getElement(GetHashValue32(D_00440F78[character]));
+    cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    cBERewardDB* db = cBERewardInterface::getDB();
+    int count = db->mNumCheatChars;
+    for (int i = 0; i < count; i++) {
+        tCheatCharInfo* cheat = &db->mpCheatChars[i];
+        if (rewards->isCheatCharOwned(mUserNum, character, cheat->mCheatCharID)) {
+            const char* icon = cheat->mpIconName;
+            mCharIDs[mNumCharacters] = cheat->mCheatCharID;
+            mpCharElem[mNumCharacters] = getEngine()->getElement(GetHashValue32(icon));
+            mpCharNames[mNumCharacters] = cheat->mNameStringID;
+            mNumCharacters++;
+        }
+    }
+    mpCharNames[0] = const_cast<char*>(
+        static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character))->func_0014EEC8(character, 0));
+    for (int i = 0; i < 6; i++) {
+        mpCharWidget[i] = 0;
+    }
+    mDone = false;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(mUserNum);
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", onCreateScreen__23cFEStateCheatCharSelect);
 #ifdef SKIP_ASM
@@ -52,6 +270,7 @@ INCLUDE_ASM("fe/festatecharsetup", onWidgetCreate__23cFEStateCheatCharSelectP8cU
 #ifdef SKIP_ASM
 // The names of the six character picture widgets and the first picture's size (see docs/unnamed_symbols.md).
 extern const char* D_00440FA0[6];
+
 extern t3Vector D_004C66A8;
 extern t3Vector D_004C66B8;
 
@@ -503,6 +722,76 @@ void cFEStateRiderDetail::onPopupEvent(cUIState* popup, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__19cFEStateRiderDetailP8cUIThingUi);
+#ifdef SKIP_ASM
+// Option 8 renames the rider on a keyboard (eight characters, no space or punctuation), option 6 opens the cheat
+// character select when the profile owns any for this character.
+void cFEStateRiderDetail::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (!widget) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        int option = widget->getMiscData();
+        if (option == 8) {
+            cKeyboardPopup* keyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(getEngine(), this, false, 0xF);
+            keyboard->miCurrentKey = 0x37;
+            keyboard->setMaxCharacters(8);
+            keyboard->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+            keyboard->mbDisableForFirst = true;
+            keyboard->setDisableShiftNumbers(true);
+            keyboard->setIncludeKey(eKeyboard_TILDA, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_OPEN, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_CLOSE, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_SEMI, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_EQUALS, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_MINUS, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_COMA, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_PERIOD, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_FORWARDSLASH, false, eKeyStateType_Both);
+            getEngine()->getStateStack()->pushPopup(keyboard);
+            keyboard->setInputText(static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                                       ->getPlayerName(mUserNum));
+            show3DCharacter(0);
+        } else if (option == 6) {
+            int charID = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                             ->getPlayerCharID(mUserNum);
+            if (static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
+                    ->getNumOwnedCheatChars(mUserNum, charID) > 0) {
+                cFEStateCheatCharSelect* cheats = new ("cFEStateCheatCharSelect", 0, 0)
+                    cFEStateCheatCharSelect(getEngine(), this, mUserNum, charID);
+                cheats->mCtrlBits =
+                    static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(mUserNum);
+                getEngine()->getStateStack()->pushPopup(cheats);
+                show3DCharacter(0);
+            }
+        } else {
+            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, option);
+            if (next) {
+                getEngine()->getStateStack()->push(next);
+            }
+        }
+        show3DCharacter(0);
+        break;
+    }
+    case 6: {
+        cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (previous) {
+            getEngine()->getStateStack()->push(previous);
+            show3DCharacter(0);
+        }
+        break;
+    }
+    case 7: {
+        cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
+        options->setMode(1);
+        getEngine()->getStateStack()->pushSpecial(options, false, false);
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", __17cFEStateUberTrickP9cUIEnginec);
 #ifdef SKIP_ASM
@@ -657,6 +946,165 @@ void func_00183D08(cUIThing* thing, const cTextureElement* element, float scale)
 #endif
 
 INCLUDE_ASM("fe/festatecharsetup", func_00183DE0__17cFEStateUberTrick);
+#ifdef SKIP_ASM
+// Sizes a button instruction icon to its texture. Retail reloads the 0.8 for each button, as an inline does.
+static inline void setInstButton(cUIIcon* button, const cTextureElement* element)
+{
+    func_00183D08(button, element, 0.8f);
+    button->setElement(element);
+}
+
+// Fills the trick list with the selected grab's uber variants and lays out the button instructions.
+void cFEStateUberTrick::func_00183DE0()
+{
+    cUIText* trickTexts[9];
+    cUIIcon* checkIcons[9];
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+
+    for (int i = 0; i < 9; i++) {
+        char name[16];
+        sprintf(name, "Trick%02d", i);
+        cUIText* text = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32(name)));
+        if (text) {
+            trickTexts[i] = text;
+            text->setStatic(true);
+            text->setVisible(false);
+            text->setMiscData(-1);
+        } else {
+            trickTexts[i] = 0;
+        }
+        sprintf(name, "ck%02d", i);
+        cUIIcon* icon = static_cast<cUIIcon*>(screen->getObjectByHashName(GetHashValue32(name)));
+        if (icon) {
+            checkIcons[i] = icon;
+            icon->setVisible(false);
+            icon->setMiscData(-1);
+        } else {
+            checkIcons[i] = 0;
+        }
+    }
+
+    char grab = 1;
+    cUIThing* selected = mpMainMenu->getSelected();
+    if (selected) {
+        grab = selected->getMiscData();
+    }
+
+    cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
+    int count;
+    tUnknownUberVar* vars = bagt->func_0014FF90(mUserNum, grab, &count);
+    int chosen = bagt->chooseUberVar(mUserNum, grab, true);
+    int shown = 0;
+    for (int i = 0; i < count; i++) {
+        if (bagt->func_00150048(mUserNum, grab, i)) {
+            cUIText* text = trickTexts[shown];
+            if (text) {
+                text->setAsciiString(func_00116938(vars[i].Name));
+                text->setVisible(true);
+                text->setStatic(false);
+                text->setMiscData(i);
+            }
+            cUIIcon* icon = checkIcons[shown];
+            if (icon) {
+                icon->setVisible(true);
+                if (bagt->func_0014FFB8(mUserNum, grab, i)) {
+                    icon->setElement(mpDollarElem);
+                } else if (chosen == i) {
+                    icon->setElement(mpCheckboxElem);
+                } else {
+                    icon->setElement(mpEmptyBoxElem);
+                }
+            }
+            shown++;
+        }
+    }
+
+    const cTextureElement* elem0 = 0;
+    const cTextureElement* elem1 = 0;
+    const cTextureElement* bsl2 = getEngine()->getElement(GetHashValue32("bsl2"));
+    const cTextureElement* bsl1 = getEngine()->getElement(GetHashValue32("bsl1"));
+    const cTextureElement* bsr1 = getEngine()->getElement(GetHashValue32("bsr1"));
+    const cTextureElement* bsr2 = getEngine()->getElement(GetHashValue32("bsr2"));
+    const cTextureElement* square = getEngine()->getElement(GetHashValue32("square NML"));
+    switch (grab) {
+    case 1:
+        elem0 = bsl1;
+        break;
+    case 3:
+        elem0 = bsr2;
+        break;
+    case 0:
+        elem0 = bsl2;
+        break;
+    case 4:
+        elem0 = bsl2;
+        elem1 = bsl1;
+        break;
+    case 9:
+        elem1 = bsr2;
+        elem0 = bsr1;
+        break;
+    case 2:
+        elem0 = bsr1;
+        break;
+    }
+
+    cUIIcon* btn0 = static_cast<cUIIcon*>(screen->getObjectByHashName(GetHashValue32("InstBtn0")));
+    setInstButton(btn0, elem0);
+    cUIIcon* btn1 = static_cast<cUIIcon*>(screen->getObjectByHashName(GetHashValue32("InstBtn1")));
+    setInstButton(btn1, elem1);
+    cUIIcon* btn2 = static_cast<cUIIcon*>(screen->getObjectByHashName(GetHashValue32("InstBtn2")));
+    setInstButton(btn2, square);
+
+    cUIText* inst0 = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("inst0")));
+    cUIText* inst1 = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("inst1")));
+    cUIText* inst2 = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("inst2")));
+    t3Vector textSize0;
+    t3Vector textSize1;
+    t3Vector textSize2;
+    t3Vector textPos1; // unused; retail leaves its stack slot
+    t3Vector textPos0;
+    t3Vector pos;
+    t3Vector textPos2;
+    t3Vector btnPos0;
+    t3Vector btnPos1;
+    t3Vector btnPos2;
+    t3Vector btnSize0;
+    t3Vector btnSize1;
+    t3Vector btnSize2;
+    inst0->func_003A1030(textSize0);
+    textSize0.x += 10.0f;
+    inst1->func_003A1030(textSize1);
+    inst2->func_003A1030(textSize2);
+    textSize2.x += 10.0f;
+    inst0->getAbsPosition(textPos0);
+    inst2->getAbsPosition(textPos2);
+
+    btn0->getPosition(btnPos0);
+    btn1->getPosition(btnPos1);
+    btn2->getPosition(btnPos2);
+    btn0->getSize(btnSize0);
+    btn1->getSize(btnSize1);
+    btn2->getSize(btnSize2);
+    btnPos0.x = textPos0.x + textSize0.x;
+    btnPos1.x = btnPos0.x;
+    if (btn1->mpTextureElem) {
+        btnSize1.x += 10.0f;
+        btnPos1.x += btnSize0.x + 10.0f;
+    } else {
+        btnSize1 = t3Vector::Zero;
+    }
+    btnPos2.x = textPos2.x + textSize2.x;
+    btn0->setPosition(btnPos0);
+    btn1->setPosition(btnPos1);
+    btn2->setPosition(btnPos2);
+
+    inst0->getPosition(textPos0);
+    inst1->getPosition(pos);
+    pos.x = textPos0.x + textSize0.x + 10.0f + btnSize0.x + btnSize1.x;
+    inst1->setPosition(pos);
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", func_00184520__17cFEStateUberTrick);
 #ifdef SKIP_ASM
@@ -948,4 +1396,172 @@ void cFEStateUberTrick::onWidgetCreate(cUIThing* widget)
 #endif
 
 INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__17cFEStateUberTrickP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 5:
+        if (widget->mpParent == mpMainMenu) {
+            if (widget->getHashName() == GetHashValue32("done")) {
+                cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, 0);
+                if (previous) {
+                    getEngine()->getStateStack()->push(previous);
+                }
+                break;
+            }
+            mpMainMenu->setFocus(false);
+            mpTrickMenu->setSelectedByIndex(0);
+            mpTrickMenu->setFocus(true);
+            func_00183C08();
+            costVisible(true);
+            func_00184780(true);
+        } else if (widget->mpParent == mpTrickMenu) {
+            cUIThing* grabItem = mpMainMenu->getSelected();
+            cUIThing* trickItem = mpTrickMenu->getSelected();
+            if (!grabItem || !trickItem) {
+                break;
+            }
+            char grab = grabItem->getMiscData();
+            char trick = trickItem->getMiscData();
+            cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
+            cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+            if (bagt->func_00150048(mUserNum, grab, trick) && !bagt->func_0014FFB8(mUserNum, grab, trick)) {
+                bagt->func_0014FD80(mUserNum, grab, trick);
+                bagt->submit();
+                func_00183DE0();
+            } else if (!race->newRace.cGamePath) {
+                if (bagt->func_0014FFB8(mUserNum, grab, trick)) {
+                    cBENewPlayerInterface* players =
+                        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+                    char charID = players->getPlayerCharID(mUserNum);
+                    players->discard();
+                    cBEEconInterface* economy = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+                    int cash = economy->getMoney(mUserNum, static_cast<eBECharacters>(charID));
+                    int count;
+                    tUnknownUberVar* vars = bagt->func_0014FF90(mUserNum, grab, &count);
+                    const char* name = func_00116938(vars[trick].Name);
+                    if (cash >= vars[trick].Cost) {
+                        cUIStateBuyPopup* popup =
+                            new ("UITRICKBUY", 0x100, 0) cUIStateBuyPopup(getEngine(), this, mUserNum);
+                        popup->initBuyTrick(name, vars[trick].Cost, cash);
+                        getEngine()->getStateStack()->pushPopup(popup);
+                    } else {
+                        cUISoundInterface* sound = &D_004A5A58;
+                        cUISoundInterface* engineSound = getEngine()->mpSound;
+                        if (engineSound) {
+                            sound = engineSound;
+                        }
+                        if (sound) {
+                            sound->playSound(4);
+                        }
+                    }
+                }
+            } else {
+                cUISoundInterface* sound = &D_004A5A58;
+                cUISoundInterface* engineSound = getEngine()->mpSound;
+                if (engineSound) {
+                    sound = engineSound;
+                }
+                if (sound) {
+                    sound->playSound(4);
+                }
+            }
+        }
+        break;
+    case 6:
+        if (widget->mpParent == mpTrickMenu) {
+            mpMainMenu->setFocus(true);
+            mpTrickMenu->setFocus(false);
+            cUIThing* selected = mpTrickMenu->getSelected();
+            if (selected) {
+                selected->setColour(tARGB(1.0f, 0, 0, 0));
+            }
+            mpTrickMenu->setSelectedByIndex(0xFF);
+            func_00183B08();
+            costVisible(false);
+            func_00184780(false);
+        } else {
+            cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, 0);
+            if (previous) {
+                getEngine()->getStateStack()->push(previous);
+            }
+        }
+        break;
+    case 7:
+        if (widget->mpParent == mpTrickMenu) {
+            cUIThing* grabItem = mpMainMenu->getSelected();
+            cUIThing* trickItem = static_cast<cUIMenu*>(widget->mpParent)->getSelected();
+            if (!grabItem || !trickItem) {
+                break;
+            }
+            cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
+            char trick = trickItem->getMiscData();
+            char grab = grabItem->getMiscData();
+            int count = 0;
+            tUnknownUberVar* vars = bagt->func_0014FF90(mUserNum, grab, &count);
+            if (Unknown048) {
+                SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mpRiderAnim->play(
+                    static_cast<tAIAnimID>(vars[trick].Anim), false, -1.0f);
+            }
+        }
+        break;
+    case 1: {
+        SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mUberIrradiance = true;
+        if (widget->mpParent == mpMainMenu) {
+            if (mpTrickMenu && widget->getMiscData() != -1) {
+                trickVisible(true);
+                func_00183DE0();
+                cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext_choose")));
+                if (help) {
+                    help->setUnicodeStringByID(GetHashValue32("kT_66HELPChooseCat"));
+                }
+            } else {
+                trickVisible(false);
+                cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext_choose")));
+                if (help) {
+                    help->setUnicodeStringByID(GetHashValue32("kT_FEHELPAcceptTrick"));
+                }
+            }
+        } else if (mpTrickMenu && widget->mpParent == mpTrickMenu) {
+            cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext_custom")));
+            cUIThing* grabItem = mpMainMenu->getSelected();
+            cUIThing* trickItem = mpTrickMenu->getSelected();
+            if (!grabItem || !trickItem || !help) {
+                break;
+            }
+            char grab = grabItem->getMiscData();
+            char trick = trickItem->getMiscData();
+            cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
+            cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+            if (bagt->func_00150048(mUserNum, grab, trick) && !bagt->func_0014FFB8(mUserNum, grab, trick)) {
+                help->setUnicodeStringByID(GetHashValue32("kT_66HELPCustomUber"));
+            } else if (!race->newRace.cGamePath) {
+                if (bagt->func_0014FFB8(mUserNum, grab, trick)) {
+                    cBENewPlayerInterface* players =
+                        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+                    char charID = players->getPlayerCharID(mUserNum);
+                    players->discard();
+                    cBEEconInterface* economy = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+                    int cash = economy->getMoney(mUserNum, static_cast<eBECharacters>(charID));
+                    int count;
+                    tUnknownUberVar* vars = bagt->func_0014FF90(mUserNum, grab, &count);
+                    if (cash >= vars[trick].Cost) {
+                        help->setUnicodeStringByID(GetHashValue32("kT_FEHELPTrickAvailBuy"));
+                    } else {
+                        help->setUnicodeStringByID(GetHashValue32("kT_OVRCMNSaveCashUber"));
+                    }
+                }
+            } else {
+                help->setUnicodeStringByID(GetHashValue32("kT_FEHELPTrickBuyCTM"));
+            }
+            func_00184520();
+        }
+        break;
+    }
+    case 2:
+        SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mUberIrradiance = false;
+        break;
+    }
+}
+#endif
 
