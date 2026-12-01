@@ -7,6 +7,7 @@
 #include "world/world.h"
 #include "util/menu.h"
 #include "bx/bxstring.h"
+#include "realmem.h"
 
 class cFont;
 class LobbyMan;
@@ -65,6 +66,11 @@ public:
 // The pulsing heartbeat effect. Size 0x214.
 class cHeartBeat {
 public:
+    cHeartBeat() : Angle(0, 0), Phase(0, 0)
+    {
+        HistoryIdx = 0;
+        MEM_fill(History, 0, sizeof(History));
+    }
     void update();
     void draw(int textureId);
 

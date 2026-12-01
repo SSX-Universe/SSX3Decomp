@@ -1127,6 +1127,11 @@ void cHeartBeat::update()
 INCLUDE_ASM("fe/debugfe", draw__10cHeartBeati);
 
 INCLUDE_ASM("fe/debugfe", __8cDebugFE);
+#ifdef SKIP_ASM
+cDebugFE::cDebugFE()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", _$_8cDebugFE);
 #ifdef SKIP_ASM
