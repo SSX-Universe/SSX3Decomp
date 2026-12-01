@@ -5057,6 +5057,7 @@ func_00270E68__7cReplay = 0x00270E68; //type:func
 purgeSave__7cReplay = 0x00270ED8; //type:func
 initLoad__7cReplay = 0x00270EF8; //type:func
 purgeLoad__7cReplay = 0x00270F18; //type:func
+purgeSaveSpace__7cReplay = 0x00270F78; //type:func
 writeBuffered__7cReplay = 0x00270FC0; //type:func
 writeSetup__7cReplayPci = 0x00271058; //type:func
 getSaveData__7cReplayPP19tReplayMemCardBlockRi = 0x002710A8; //type:func
