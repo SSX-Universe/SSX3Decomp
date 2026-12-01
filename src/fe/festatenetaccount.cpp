@@ -1931,21 +1931,3 @@ void cFEStateSelectPersona::func_001ADC30(void* data)
     }
 }
 #endif
-
-INCLUDE_ASM("fe/festatenetaccount", __22cFEStateChallengePopupP9cUIEngineP8cUIState);
-#ifdef SKIP_ASM
-cFEStateChallengePopup::cFEStateChallengePopup(cUIEngine* engine, cUIState* parentState)
-    : cFEStateNet(engine, parentState), Unknown6D0(0), Unknown6D8(&D_00441268), Unknown6DC(0)
-{
-    mHashName = 0x3F;
-    D_004A4E88 = 0;
-    cBENewRaceInterface* newRace =
-        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    newRace->setLocationID(0);
-    newRace->setGameMode(static_cast<eBEGameMode>(0));
-    newRace->setGameEvent(static_cast<eBEGameEvent>(0));
-    newRace->submit();
-    Unknown6D4 = 1;
-}
-#endif
-

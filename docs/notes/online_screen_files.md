@@ -26,3 +26,15 @@ So the link order isn't alphabetical (messenger comes first). To do the split pr
 3. Move the INCLUDE_ASM blocks (and their C++) between the .cpp files in address order, and move the class
    declarations into matching headers (festatenetmessenger.h, festatenetchallenge.h, festatenetlobby.h).
 4. Full link (scripts/verify_build.sh) plus the lost-match check before landing.
+
+## Done (2026-12-01)
+
+- festatenetmessenger = 0x1A3DC8-0x1A8500 (cFEStateNetMessenger, cFEStateReadMessagePopup, func_001A83D8).
+- festatenetchallenge = 0x1ADDD0-0x1B3F78: cFEStateChallengePopup (its ctor was festatenetaccount's last
+  function), cFEStateChallengeReceivedPopup, cFEStateOnlineCharacterSelect and cFEStateChatRoom. July 17 places
+  the chat room's strings in the challenge file's range (0x1DB958-0x1DBA20, before festatenetconfig's first
+  assert at 0x1DDDFC), so the chat room is confirmed there.
+- Still to do: festatenetlobby (cFEStateLobbyMenu 0x1BCB58 to cFEStateOnlineMainMenu 0x1BFBB8, including
+  cFEStateNetCreateRoomPopup and cFEStateLogin: July 17 has their strings between lobby's assert 0x1E3B94 and
+  mainmenu's 0x1E5B00) and festatenetmainmenu's start at 0x1BFBB8. Both need festatenetcreate's .rodata piece
+  split as well, since that unit owns its constants through INCLUDE_RODATA.

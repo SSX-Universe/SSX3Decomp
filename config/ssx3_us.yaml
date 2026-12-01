@@ -838,7 +838,8 @@ segments:
       - [0xa4590, cpp, fe/feasyncfile]
       - [0xa4dc8, cpp, fe/festatenetmessenger]
       - [0xa9500, cpp, fe/festatenetaccount]
-      - [0xaee88, cpp, fe/festatenetconfig]
+      - [0xaedd0, cpp, fe/festatenetchallenge]
+      - [0xb4f78, cpp, fe/festatenetconfig]
       - [0xb8e40, cpp, fe/festatenetcreate]
       - [0xc0e70, cpp, fe/festatenetmainmenu]
       - [0xc6780, cpp, fe/fepopup]
@@ -4408,9 +4409,8 @@ segments:
       - [0x29cab0, cpp, ui/uipair]
       - [0x29d240, cpp, ui/uiprogress]
       - [0x29d518, cpp, ui/uiscreen]
-      - [0x29efb0, cpp, _Unknown/func_0039DFB0]  # needs to be sorted
-      - [0x29efe8, cpp, _Unknown/func_0039DFE8]  # needs to be sorted
-      - [0x29f130, cpp, _Unknown/func_0039E130]  # needs to be sorted
+      - [0x29e8c0, cpp, ui/uiscrollbar]
+      - [0x29ef28, cpp, ui/uislider]
       - [0x29f288, cpp, ui/uisound]
       - [0x29f2a0, cpp, _Unknown/cUIState_ctor]  # needs to be sorted
       - [0x29f318, cpp, _Unknown/cUIState_ctor_0039E318]  # needs to be sorted

@@ -117,3 +117,11 @@ July 17's assert paths give the file order; the retail code lines up with July 1
   text-scroll helper `func_001A83D8`, then cFEStateNet (0x1A8500). July 17's linkonce copies of
   cFEStateReadMessagePopup's inlines sit next to cFEStateNetMessenger's (0x433DE8-0x433E48), so the popup is in
   the messenger file: festatenetmessenger is 0x1A3DC8-0x1A8500.
+
+## ui/uiscrollbar, ui/uislider
+
+The uiscreen unit ended with cUIScrollBar's five functions (0x39D8C0) and cUISlider's dtor (0x39DF28); the
+slider's setUIData and onInput and `func_0039E130` followed as _Unknown stubs up to uisound (0x39E288). Both
+files are in the known list and empty, each block is one whole class, and the order uiscreen, uiscrollbar,
+uislider, uisound is the directory order. `func_0039E130` (86 instructions, float work, no calls) is placed with
+the slider on position only.
