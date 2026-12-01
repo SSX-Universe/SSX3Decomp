@@ -12,8 +12,8 @@ Snapshot as of 2026-12-02.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,323 | 55.09% |
-| Partial | 243 | 1.61% |
-| Not started | 6,541 | 43.30% |
+| Partial | 244 | 1.62% |
+| Not started | 6,540 | 43.29% |
 | **Total** | **15,107** | |
 
 Code matched: 1,309,176 of 3,330,616 bytes (39.31%).
@@ -206,6 +206,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
+| `ai/ridercollide` | 7 | 3 | 6 | 16 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 2 | 12 |
@@ -217,7 +218,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
-| `ai/ridercollide` | 7 | 2 | 7 | 16 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
 | `fe/ovstatemission` | 9 | 0 | 2 | 11 |
 | `intersect/worldsphere` | 7 | 2 | 3 | 12 |
@@ -22318,13 +22318,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercollide`
 
-7 matching, 2 partial, 7 not started (16 total)
+7 matching, 3 partial, 6 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRider::checkObjectCollisions(t4Vector const *)` | Matching | 99.99% | 1056 |
 | `cRider::turnFromCollision(tIntersectInfo const &)` | Matching | 99.96% | 632 |
 | `cRider::doBump(tCollideInfo const &, bool)` | Matching | 99.47% | 816 |
+| `cRider::doOpponentCollision(cRider *, float, t4Vector &, bool)` | Partial | 99.29% | 1304 |
 | `cRider::isRailLandSuccess(tIntersectInfo &)` | Matching | 99.15% | 480 |
 | `cRider::isRailBoardIntersect(t4Vector const &, t4Vector const &)` | Partial | 98.18% | 912 |
 | `cRider::checkHandplantCollisions(bool)` | Partial | 97.34% | 784 |
