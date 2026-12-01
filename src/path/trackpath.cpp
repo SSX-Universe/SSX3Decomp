@@ -2,9 +2,43 @@
 #include "path/pathsys.h"
 
 INCLUDE_ASM("path/trackpath", populateData__10cTrackPathPcii);
+#ifdef SKIP_ASM
+void cTrackPath::populateData(char* data, int type, int size)
+{
+    if (type == 0) {
+        pathREAD_float(&BaseDistanceLeft, data);
+    }
+}
+#endif
 
 INCLUDE_ASM("path/trackpath", getEventsInRange__10cTrackPathffP14tPathEventNodei);
+#ifdef SKIP_ASM
+// The track path measures distances back from the finish, so they're turned around before the base looks.
+int cTrackPath::getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents)
+{
+    return cPath::getEventsInRange(BaseDistanceLeft - start, BaseDistanceLeft - end, events, maxEvents);
+}
+#endif
 
 INCLUDE_ASM("path/trackpath", isForkInPath__10cTrackPathff);
+#ifdef SKIP_ASM
+bool cTrackPath::isForkInPath(float start, float end)
+{
+    float from = start >= 0.0f ? BaseDistanceLeft - start : 0.0f;
+    float to = end < 0.0f ? getLength() : BaseDistanceLeft - end;
+    return cPath::isForkInPath(from, to);
+}
+#endif
 
 INCLUDE_ASM("path/trackpath", getFinishLineParam__10cTrackPath);
+#ifdef SKIP_ASM
+float cTrackPath::getFinishLineParam()
+{
+    for (int i = 0; i < NumEvents; i++) {
+        if (Events[i].Type == PE_FinishLine) {
+            return Events[i].ParamStart;
+        }
+    }
+    return -1.0f;
+}
+#endif

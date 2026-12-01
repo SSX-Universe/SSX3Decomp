@@ -31,11 +31,13 @@ struct tPathStartpoint {
 // An AI rider's path. Size 0x40 (the PS2 build frees the array without destructors).
 class cAIPath : public cPath {
 public:
+    virtual void populateDataWithDefaults();
+    virtual void populateData(char* data, int type, int size);
     t4Vector getResetPos(float& dist) const; // PSP name
     int getPathAttributes() const;
     int getIsResetPath() const;
     /* 0x38 */ int PathAttributes;
-    /* 0x3C */ bool IsResetPath;
+    /* 0x3C */ int IsResetPath; // an int on the PSP too
 };
 
 // Centimetres per second to km/h (a PSP header inline).
@@ -81,7 +83,9 @@ inline void decodePathAttributes(int attributes, int& speed, int& speedRule, int
 // A track's main path. Size 0x3C; no members declared yet.
 class cTrackPath : public cPath {
 public:
-    // The only override declared so far, so the vtable (0x00481448) lives with its definition, elsewhere.
+    // Distances on the track path run back from the finish (BaseDistanceLeft); these overrides turn them around.
+    virtual int getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents);
+    virtual bool isForkInPath(float start, float end);
     virtual void populateData(char* data, int type, int size);
     float getBaseDistanceLeft() const;
     float getFinishLineParam(); // PSP name; -1 when the path has no finish line

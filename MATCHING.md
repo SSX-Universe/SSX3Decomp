@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,079 | 53.48% |
-| Partial | 234 | 1.55% |
-| Not started | 6,794 | 44.97% |
+| Matching | 8,090 | 53.55% |
+| Partial | 236 | 1.56% |
+| Not started | 6,781 | 44.89% |
 | **Total** | **15,107** | |
 
-Code matched: 1,264,544 of 3,330,616 bytes (37.97%).
+Code matched: 1,265,296 of 3,330,616 bytes (37.99%).
 
 ## Per-file summary
 
@@ -270,6 +270,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
 | `camera/race/fromfrontchasealgo` | 6 | 0 | 11 | 17 |
+| `camera/race/idlechasealgo` | 5 | 1 | 0 | 6 |
 | `camera/race/lazychasealgo` | 6 | 0 | 0 | 6 |
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
 | `fe/festateriderbio` | 6 | 0 | 2 | 8 |
@@ -309,6 +310,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `object/boostnode` | 3 | 1 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
+| `path/trackpath` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `ui/uiscrollbar` | 4 | 0 | 1 | 5 |
 | `visualfx/punchfx` | 4 | 0 | 1 | 5 |
@@ -316,6 +318,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
+| `path/aipath` | 2 | 1 | 2 | 5 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/scriptentitycam` | 3 | 0 | 1 | 4 |
@@ -23548,7 +23551,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/idlechasealgo`
 
-0 matching, 0 partial, 6 not started (6 total)
+5 matching, 1 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cIdleChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
+| `cIdleChaseAlgorithm::snap(int)` | Matching | 99.97% | 264 |
+| `cIdleChaseAlgorithm::~cIdleChaseAlgorithm(void)` | Matching | 99.00% | 40 |
+| `cIdleChaseAlgorithm::update` | Partial | 97.97% | 288 |
+| `cIdleChaseAlgorithm::cIdleChaseAlgorithm(void)` | Matching | 93.12% | 64 |
+| `cIdleChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
 
 ### `camera/race/lazychasealgo`
 
@@ -27663,7 +27675,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/aipath`
 
-0 matching, 0 partial, 5 not started (5 total)
+2 matching, 1 partial, 2 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAIPath::populateData(char *, int, int)` | Matching | 100.00% | 64 |
+| `cAIPath::populateDataWithDefaults` | Matching | 83.33% | 24 |
+| `cAIPath::getResetPos(float &) const` | Partial | 78.02% | 232 |
 
 ### `path/basepath`
 
@@ -27728,7 +27746,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/trackpath`
 
-0 matching, 0 partial, 4 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTrackPath::populateData(char *, int, int)` | Matching | 100.00% | 32 |
+| `cTrackPath::getFinishLineParam` | Matching | 100.00% | 72 |
+| `cTrackPath::isForkInPath(float, float)` | Matching | 96.88% | 128 |
+| `cTrackPath::getEventsInRange(float, float, tPathEventNode *, int)` | Matching | 90.00% | 40 |
 
 ### `render/2drender`
 

@@ -24,6 +24,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | sound/ssxAudio | `UpdateMix__9cSSXAudio` | 80.05% | equivalent | Same logic; retail reaches mMixFinalValue through the mMixLevel pointer (+0x5C) and strength-reduces one pointer fewer, so the loop registers differ. Tried a volume-control reference and the reversed comparison |
 | sound/ssxAudio | `GetClosestCamera__9cSSXAudioP8t4Vector` | 93.93% | equivalent | Retail zeroes the result straight into v0 and has no extra move or branch at the end. Tried early returns, ternaries, a negated return, if/else and several local orders |
 | object/boostnode | `update__10cBoostNode` | 91.04% | equivalent | Retail keeps the constant 1 in a saved register: it builds the first flag with movz from it and compares Type with it again after boostStart; ours uses sltu and reloads 1. Tried: bool and int flags, !=, if, switch, ternary, a named constant and inline type tests |
+| camera/race/idlechasealgo | `update__19cIdleChaseAlgorithm` | 98.0% | equivalent | Float registers of the zoom only |
+| path/aipath | `getResetPos__C7cAIPathRf` | 78.02% | equivalent | dist copy register and the loop's shared decrement |
 | camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
 | camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 97.5% | equivalent | Store order around the VU0 block (92.67% before operator- became non-volatile) |
 | camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 91.20% | equivalent | Float register choice, scheduling around the airborne branch and of the last store |
@@ -1363,3 +1365,11 @@ allocated (retail keeps the buffer pointer in a1 for the first copy; ours uses a
 readFromData ours keeps `data` in a saved register from the start, 16 bytes shorter). Tried: a second pointer
 variable for the first copy, `unsigned char*`, advancing the pointer inside the next call, inline and template
 pack helpers, a packer struct, and the memcpy return value.
+
+## path/aipath: `getResetPos__C7cAIPathRf` (78.02%)
+Same reads, compares, calls and stores. Retail keeps a copy of dist in its own register for the loop compares
+and shares one counter decrement at the loop's end; ours re-uses the first load and decrements in each branch.
+Tried: a switch (60%), a pointer loop counting down (76%), the final store as `!=` / `==` / a ?: expression.
+
+## camera/race/idlechasealgo: `update__19cIdleChaseAlgorithm` (98.0%)
+Only the float registers of the zoom (`fMin(531.66 / dist, 1) * pi/4`) differ; same instructions and order.
