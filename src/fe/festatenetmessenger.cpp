@@ -1329,8 +1329,8 @@ void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSi
             scroll->mLinesOffset = 0;
             scroll->mSelectedIndex = 0;
         } else {
-            int selected = oldSelected - removed;
             int offset = oldOffset - removed;
+            int selected = oldSelected - removed;
             if (selected <= 0) {
                 scroll->mSelectedIndex = 0;
                 scroll->mLinesOffset = 0;
