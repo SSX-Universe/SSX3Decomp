@@ -1232,3 +1232,11 @@ Same code. Two differences:
   by-value inline helper (adds a copy). Changing the shared constructor needs all 13 users rechecked.
 - In case 5, the delay-slot copy of `lui %hi(cBENewRaceInterface::newRace + 0x49)` loses its +0x49 addend in ours
   (same bytes once linked; case 1's identical copy keeps it).
+
+## main/inputsync: preupdate__10cInputSync (92.6%)
+
+- **Differs:** in the queue test, retail adds 1 to latency and then subtracts numsamples; GCC folds ours to
+  latency - (numsamples - 1), which also moves registers around it.
+- **Tried:** parentheses, `1 + latency`, reversed and <= forms; an inline returning latency + 1 gives 93.5% but has no
+  known source name.
+
