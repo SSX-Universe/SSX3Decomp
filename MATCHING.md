@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,323 | 55.09% |
+| Matching | 8,328 | 55.13% |
 | Partial | 244 | 1.62% |
-| Not started | 6,540 | 43.29% |
+| Not started | 6,535 | 43.26% |
 | **Total** | **15,107** | |
 
-Code matched: 1,309,176 of 3,330,616 bytes (39.31%).
+Code matched: 1,310,304 of 3,330,616 bytes (39.34%).
 
 ## Per-file summary
 
@@ -187,6 +187,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
+| `bx/math3d` | 10 | 2 | 3 | 15 |
 | `camera/race/allspinchasealgo` | 11 | 1 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
@@ -194,7 +195,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
-| `bx/math3d` | 9 | 2 | 4 | 15 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstatenewrecord` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
@@ -736,6 +736,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/free_003204D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_003204E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_00320500` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00100610` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116930` | 1 | 0 | 0 | 1 |
@@ -1004,6 +1005,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00280640` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00283C30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00283D70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002847A8` | 1 | 0 | 0 | 1 |
@@ -1131,6 +1133,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00320548` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320B08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003279D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
@@ -1296,6 +1299,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00396918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396958` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A4790` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
@@ -5223,7 +5227,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00100610`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cComputer::calculateTargetPos` | Matching | 96.39% | 112 |
 
 ### `_Unknown/func_00100680`
 
@@ -12611,7 +12619,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00280640`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptObjEvent::Update` | Matching | 98.32% | 240 |
 
 ### `_Unknown/func_00280730`
 
@@ -16499,7 +16511,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003279D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAIFwdDiffCache::GetFwdDiff(tPatchRecord const &, tAIFwdDiff **)` | Matching | 98.33% | 240 |
 
 ### `_Unknown/func_00327AC0`
 
@@ -20319,7 +20335,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A4790`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIAnimation::getHashName(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_003A47A0`
 
@@ -23543,13 +23563,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/math3d`
 
-9 matching, 2 partial, 4 not started (15 total)
+10 matching, 2 partial, 3 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `det2x2(float, float, float, float)` | Matching | 100.00% | 16 |
 | `det3x3(float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 224 |
 | `tPose::tPose(t4Matrix const &)` | Matching | 100.00% | 96 |
+| `func_0031B7A8(const t4Matrix&)` | Matching | 100.00% | 520 |
 | `EA::Math::fSinCos(float, float &, float &)` | Matching | 99.91% | 272 |
 | `EA::Math::fSin(float)` | Matching | 99.84% | 224 |
 | `adjoint(t4mat*)` | Matching | 99.58% | 952 |
