@@ -17,6 +17,7 @@ public:
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
+    virtual void onGainFocus(cUIState* previous);
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
 };
 
@@ -24,9 +25,13 @@ class cOVState_FINAL_STANDINGS : public cOVState {
 public:
     cOVState_FINAL_STANDINGS(cUIEngine* engine, tOVStateEnum id);
     virtual ~cOVState_FINAL_STANDINGS();
+    virtual bool onInputBegin(cUIInput* input);
+    virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* thing);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+
+    /* 0x9C */ int Unknown9C; // 1 once the screen is up; onGainTransition clears it
 };
 
 // Overlay states with no confirmed class name (neither the PSP build nor the July 17 prototype ties one to these
@@ -46,6 +51,7 @@ class cUnknownOVState473C50 : public cOVState {
 public:
     cUnknownOVState473C50(cUIEngine* engine, tOVStateEnum id);
     virtual ~cUnknownOVState473C50();
+    virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
 };
 
@@ -54,11 +60,12 @@ class cUnknownOVState473E00 : public cOVState {
 public:
     cUnknownOVState473E00(cUIEngine* engine, tOVStateEnum id);
     virtual ~cUnknownOVState473E00();
+    virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     virtual int handleEvent(int event, void* data);
 
-    /* 0x9C */ char Unknown9C[0x4];
+    /* 0x9C */ float Unknown9C; // seconds since the screen opened
     /* 0xA0 */ int Unknown0A0; // set by events 0/1; while set, the menu's back button moves on
 };
 
@@ -66,11 +73,12 @@ class cUnknownOVState473D28 : public cOVState {
 public:
     cUnknownOVState473D28(cUIEngine* engine, tOVStateEnum id);
     virtual ~cUnknownOVState473D28();
+    virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     virtual int handleEvent(int event, void* data);
 
-    /* 0x9C */ char Unknown9C[0x4];
+    /* 0x9C */ float Unknown9C; // seconds since the screen opened
     /* 0xA0 */ int Unknown0A0; // set by events 0/1; while set, the menu's back button moves on
 };
 

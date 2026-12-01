@@ -1,6 +1,13 @@
 #include "common.h"
+#include <stdio.h>
+#include "main/gamemodeman.h"
 #include "fe/ovstateeventresults.h"
 #include "be/beintnewrace.h"
+#include "be/beintplayer.h"
+#include "be/beintnetwork.h"
+#include "network/gamecomm.h"
+#include "ai/ai.h"
+#include "ai/rider.h"
 #include "be/be.h"
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
@@ -25,7 +32,29 @@ void cOVState_HEAT_STANDINGS::onUpdate()
 }
 #endif
 
+extern int D_00536730[10]; // medal of each finisher: 0, 1 or 2 (as in cGMTimeHandler::raceFinish)
+
 INCLUDE_ASM("fe/ovstateeventresults", onGainFocus__23cOVState_HEAT_STANDINGSP8cUIState);
+#ifdef SKIP_ASM
+void cOVState_HEAT_STANDINGS::onGainFocus(cUIState* previous)
+{
+    cUIState::onGainFocus(previous);
+    cGameModeMan* modes = SSXApp->GameModeMan;
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int heat = modes->iHeatNum;
+    int medal = D_00536730[players->getHumanRider(false)] + 1;
+    if (medal >= 7) {
+        medal = 6;
+    }
+    char name[0x20];
+    sprintf(name, "rider_%d", medal);
+    triggerTextFade(name, "@TextPulseWhiteOrange");
+    sprintf(name, "run_%d.%d", heat, medal);
+    triggerTextFade(name, "@TextPulseWhiteOrange");
+    cAudioInterface::bxAudio()->func_00294F78(14);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onInputBegin__23cOVState_HEAT_STANDINGSP8cUIInput);
 #ifdef SKIP_ASM
@@ -64,6 +93,24 @@ void cOVState_HEAT_STANDINGS::onWidgetEvent(cUIThing* thing, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__24cOVState_FINAL_STANDINGS);
+#ifdef SKIP_ASM
+void cOVState_FINAL_STANDINGS::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("43final_standings"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cUIScreen* background =
+        getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cOVState::onCreateScreen();
+    Unknown9C = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onGainTransition__24cOVState_FINAL_STANDINGSb);
 
@@ -90,6 +137,21 @@ void func_001E7920() {}
 INCLUDE_ASM("fe/ovstateeventresults", onUpdate__24cOVState_FINAL_STANDINGS);
 
 INCLUDE_ASM("fe/ovstateeventresults", onInputBegin__24cOVState_FINAL_STANDINGSP8cUIInput);
+#ifdef SKIP_ASM
+// As the heat standings, plus: in a connected network game the left shoulder button opens overlay 0x28.
+bool cOVState_FINAL_STANDINGS::onInputBegin(cUIInput* input)
+{
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("overlayMenu")));
+    if (menu && menu->mScrollItemCurrent == 2) {
+        SSXApp->getGame()->getReplay()->setReplayPadNum(input->mPadNum);
+    }
+    if (static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network))->getIsNetworkGame() &&
+        cGameComm::instance && cGameComm::instance->mConnected && input->isLShift1()) {
+        cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x28));
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__24cOVState_FINAL_STANDINGSP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -117,6 +179,25 @@ void cOVState_FINAL_STANDINGS::onWidgetEvent(cUIThing* thing, unsigned int event
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473E00);
 
 INCLUDE_ASM("fe/ovstateeventresults", onUpdate__21cUnknownOVState473E00);
+#ifdef SKIP_ASM
+// Waits 3 seconds (1 if the human rider did not finish) before moving on.
+void cUnknownOVState473E00::onUpdate()
+{
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    float delay = 3.0f;
+    int human = players->getHumanRider(false);
+    if (SSXApp->getGame()->getAI()->getRider(human)->DidNotFinish) {
+        delay = 1.0f;
+    }
+    cOVState::onUpdate();
+    Unknown9C += 1.0f / 60.0f;
+    if (Unknown0A0 && Unknown9C >= delay) {
+        SSXApp->getGame()->UI->getStateStack()->purgeNormalStates();
+        SSXApp->getGame()->doNextState();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473E00P8cUIThingUi);
 #ifdef SKIP_ASM
@@ -165,6 +246,25 @@ int cUnknownOVState473E00::handleEvent(int event, void* data)
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473D28);
 
 INCLUDE_ASM("fe/ovstateeventresults", onUpdate__21cUnknownOVState473D28);
+#ifdef SKIP_ASM
+// Waits 3 seconds (1 if the human rider did not finish) before moving on.
+void cUnknownOVState473D28::onUpdate()
+{
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    float delay = 3.0f;
+    int human = players->getHumanRider(false);
+    if (SSXApp->getGame()->getAI()->getRider(human)->DidNotFinish) {
+        delay = 1.0f;
+    }
+    cOVState::onUpdate();
+    Unknown9C += 1.0f / 60.0f;
+    if (Unknown0A0 && Unknown9C >= delay) {
+        SSXApp->getGame()->UI->getStateStack()->purgeNormalStates();
+        SSXApp->getGame()->doNextState();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473D28P8cUIThingUi);
 #ifdef SKIP_ASM
@@ -260,11 +360,31 @@ void cUnknownOVState473ED8::onGainFocus(cUIState* previous)
 }
 #endif
 
+void func_001E8FC0(cOVState* state);
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473C50);
-
-INCLUDE_ASM("fe/ovstateeventresults", func_001E8FC0__Fv);
 #ifdef SKIP_ASM
-void func_001E8FC0() {}
+void cUnknownOVState473C50::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("109MultiplayerStandings"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cUIScreen* background =
+        getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    func_001E8FC0(this);
+    cOVState::onCreateScreen();
+    cAudioInterface::bxAudio()->func_00294F78(14);
+}
+#endif
+
+INCLUDE_ASM("fe/ovstateeventresults", func_001E8FC0__FP8cOVState);
+#ifdef SKIP_ASM
+void func_001E8FC0(cOVState* state) {}
 #endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473C50P8cUIThingUi);
