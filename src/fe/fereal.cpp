@@ -228,7 +228,7 @@ void cRealFE::update()
         }
         if (EnableOnline) {
             ConnMan.func_00263828();
-            reinterpret_cast<cGameConnMan*>(UnknownB5ABC)->func_00263CF0();
+            GameConnMan.func_00263CF0();
             if (D_004A3028 != 0) {
                 D_004A3028->func_0025AC50();
             }
