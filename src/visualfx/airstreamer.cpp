@@ -1,6 +1,22 @@
 #include "common.h"
+#include "visualfx/airstreamer.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("visualfx/airstreamer", __14cAirStreamerFXi);
+#ifdef SKIP_ASM
+cAirStreamerFX::cAirStreamerFX()
+{
+    StreamBuf = new ("cAirStreamerFX", 0, 0) tAirStreamerSeg[25];
+    func_002EF6A0();
+}
+#endif
 
-INCLUDE_ASM("visualfx/airstreamer", func_002EF530);
-
+INCLUDE_ASM("visualfx/airstreamer", _$_14cAirStreamerFX);
+#ifdef SKIP_ASM
+cAirStreamerFX::~cAirStreamerFX()
+{
+    if (StreamBuf) {
+        delete[] StreamBuf;
+    }
+}
+#endif

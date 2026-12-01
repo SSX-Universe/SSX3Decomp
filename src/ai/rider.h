@@ -317,6 +317,9 @@ public:
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }
     bool isLocal() const { return Local; }
     bool isLocalHuman() const { return Human && Local; } // PSP inline
+    // PSP inlines.
+    bool DoForceBoardVisualFXForNIS() { return mPlayingNIS && !mHiddenNIS && mNISShowBoardVisualFX; }
+    bool IsOnGroundInNIS() { return mOnGroundNIS; }
     bool isUberGrabAllowed() { return (UbersAllowed & 1) != 0; }
     bool isFinishedRace() const { return PostFinishSec >= 10.0f; }
     void setDidNotFinish(bool didNotFinish) { DidNotFinish = didNotFinish; }
@@ -555,9 +558,12 @@ public:
     /* 0xABC */ char UnknownABC[0x8];
     /* 0xAC4 */ bool mPlayingNIS; // PSP 0x15F0
     /* 0xAC8 */ bool mHasTriggeredSpeechEvents; // PSP 0x15F1
-    /* 0xACC */ char UnknownACC[0x30];
+    /* 0xACC */ bool mFirstNISAnimPending; // PSP name
+    /* 0xAD0 */ bool mHiddenNIS; // PSP name
+    /* 0xAD4 */ char UnknownAD4[0x28];
     /* 0xAFC */ bool mNISShowBoardVisualFX; // PSP 0x161C
-    /* 0xB00 */ char UnknownB00[0x18];
+    /* 0xB00 */ bool mOnGroundNIS; // PSP name
+    /* 0xB04 */ char UnknownB04[0x14];
     /* 0xB18 */ bool mIsRiderOnScreen; // PSP 0x1634
     /* 0xB1C */ bool mUpdateMinAnimOnly;
     /* 0xB20 */ int mWipeoutRecoveryMode;

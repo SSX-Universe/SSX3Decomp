@@ -1,9 +1,40 @@
 #include "common.h"
 #include "visualfx/boardtrailfx.h"
+#include "bx/memman.h"
+#include "realmem.h"
+#include "ai/riderhandler.h"
+#include "ai/rideranim.h"
+#include "animation/animsequencer.h"
 
 INCLUDE_ASM("visualfx/boardtrailfx", __13cBoardTrailFXi);
+#ifdef SKIP_ASM
+cBoardTrailFX::cBoardTrailFX()
+{
+    CurSliceCap = 0;
+    int i;
+    for (i = 0; i < 48; i++) {
+        SliceCaps[i] = -1;
+    }
+    BufVerts[0] = new ("BoardTrailVertices", 0, 0) tUnknownBoardTrailVertex[6 * 54];
+    // The same index as the loop above: a second variable swaps the registers.
+    for (i = 1; i < 6; i++) {
+        BufVerts[i] = BufVerts[0] + i * 54;
+    }
+    BufId = 0;
+    MEM_fill(BufVerts[0], 0, 6 * 54 * sizeof(tUnknownBoardTrailVertex));
+    reset();
+}
+#endif
 
-INCLUDE_ASM("visualfx/boardtrailfx", func_002E83F0);
+INCLUDE_ASM("visualfx/boardtrailfx", _$_13cBoardTrailFX);
+#ifdef SKIP_ASM
+cBoardTrailFX::~cBoardTrailFX()
+{
+    if (BufVerts[0]) {
+        delete[] BufVerts[0];
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/boardtrailfx", reset__13cBoardTrailFX);
 #ifdef SKIP_ASM
@@ -47,7 +78,67 @@ INCLUDE_RODATA("visualfx/boardtrailfx", D_00488BB8);
 
 INCLUDE_RODATA("visualfx/boardtrailfx", D_00488C00);
 
-INCLUDE_ASM("visualfx/boardtrailfx", func_002E86F0);
+INCLUDE_ASM("visualfx/boardtrailfx", shouldSample__13cBoardTrailFXf);
+#ifdef SKIP_ASM
+bool cBoardTrailFX::shouldSample(float cosTurn)
+{
+    if (DelaySampling > 0) {
+        DelaySampling--;
+        return false;
+    }
+    float dist = ~(SurfacePos - LastCen);
+    float minDist = 110.0f;
+    if (DoForceBoardVisualFXForNIS()) {
+        minDist = 30.0f;
+    }
+    if (State == 1) {
+        DelaySampling = 2;
+    } else if (!(dist >= minDist || cosTurn < 0.999f)) {
+        return false;
+    }
+    LastCen = SurfacePos;
+    return true;
+}
+#endif
 
-INCLUDE_ASM("visualfx/boardtrailfx", shouldPlow__13cBoardTrailFXP6cRider);
+INCLUDE_ASM("visualfx/boardtrailfx", shouldPlow__13cBoardTrailFX);
+#ifdef SKIP_ASM
+bool cBoardTrailFX::shouldPlow()
+{
+    if (getMotionState() == MS_Wipeout) {
+        if (RiderHandler->getWipeoutMotionState() != 0) {
+            return false;
+        }
+    } else if (getMotionState() != 0) {
+        if (!(DoForceBoardVisualFXForNIS() && IsOnGroundInNIS())) {
+            return false;
+        }
+    }
+    if (RiderAnim->getCurrentAnimID(static_cast<tAIAnimSequencerID>(2)) == 0x16) {
+        if (RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2))->isEventSet(0)
+            && !RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2))->isEventSet(1)) {
+            return false;
+        }
+    }
+    switch (SurfaceType) {
+    case 1:
+        CurDepth = cBoardTrail::LooseDepthScale();
+        return true;
+    case 0:
+    case 5:
+    case 6:
+    case 12:
+        CurDepth = cBoardTrail::PackedDepthScale();
+        return true;
+    case 2:
+    case 13:
+        CurDepth = cBoardTrail::PowderDepthScale();
+        return true;
+    case 3:
+        CurDepth = cBoardTrail::DeepPowderDepthScale();
+        return true;
+    }
+    return false;
+}
+#endif
 
