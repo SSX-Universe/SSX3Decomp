@@ -13,6 +13,11 @@ A function matches when objdiff reports 100%, or when the only differences are:
     immediate (`addiu v1, gp, 0x1ce0` vs. `addiu v1, gp, %gp_rel(symbol)`), the address of a small-data object.
   - a vtable reference written the same on both sides (`%hi(_vt$7cCamera)`): retail's is a symbol of the
     asm data, the C++'s its own vtable, which objdiff counts as different symbols.
+  - a call written the same on both sides (`jal reset__10cPIDFilterf`): when the C++ unit emits its own copy
+    of the called inline (#pragma implementation), objdiff counts the call's target as a different symbol
+    from retail's, although symbol names are unique and the call is the same. Only a jal/j whose operand is
+    one named symbol counts (no section references or offsets); the copy itself is checked as its own
+    function.
   - a %lo immediate that splat left raw in the retail asm (it reuses an earlier %hi register, e.g.
     `addiu v0, a2, 0x2168`), where the C++ has `%lo(symbol)`: accepted only when the low 16 bits of the
     symbol's address in config/symbol_addrs.txt equal the immediate, so the linked code is identical.
@@ -24,6 +29,8 @@ A function matches when objdiff reports 100%, or when the only differences are:
 import re
 
 VT_REF = re.compile(r"%(?:hi|lo)\(_vt\$[\w$]+\)")
+# a call to one named function symbol (not a section, label or offset)
+SAME_CALL = re.compile(r"^\s*(?:jal|j)\s+[A-Za-z_$][\w$]*\s*$")
 DATA_SYM = re.compile(r"\b(?:D|jtbl|lit|literal)_[0-9A-Fa-f]{8}\b")
 
 
@@ -179,6 +186,9 @@ def compare(left, right):
         # the same vtable name on both sides: retail's _vt$ is a symbol of the asm data, the C++'s its own
         # (weak) vtable, so objdiff flags the row although the linked code is identical
         if a == b and VT_REF.search(a):
+            return True
+        # the same call on both sides, flagged only because the C++ object has its own copy of the callee
+        if a == b and SAME_CALL.match(a):
             return True
         # retail names an object the C++ defines itself (or points inside a sized named object, splat's
         # name+0xNN) while the C++ refers to a section of its own object: a data rename like D_
