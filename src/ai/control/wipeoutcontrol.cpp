@@ -96,6 +96,63 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", updateLaunch__15cWipeoutControl);
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateGround__15cWipeoutControl);
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateAir__15cWipeoutControl);
+#ifdef SKIP_ASM
+// The airborne part of a wipeout: a new impact either goes flat into the ground (stuck) or starts the ground
+// tumble or slide; without one, the rider recovers once the clip ends.
+void cWipeoutControl::updateAir()
+{
+    chooseTumbleAnimRate();
+    if (IsNewImpact) {
+        if (RiderHandler->getWipeoutMotionState() == 0) {
+            if (GroundNormal.z > 0.9f && LatestImpact * GroundNormal < ~LatestImpact * -0.9f) {
+                playWipeoutStuckAnim();
+                Velocity = GroundNormal * (GroundNormal * Velocity);
+                RiderState = kRS_Stuck;
+            } else {
+                if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlide
+                    || RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlideNoBoard) {
+                    playWipeoutGroundImpactAnim();
+                    cAudioInterface::bxAudio()->WipeoutSlideStart(this);
+                } else {
+                    float percent = RiderAnim->getCurrentAnimFramePercent(kSEQR_Body);
+                    playWipeoutGroundAnim();
+                    float totalTime = RiderAnim->getCurrentAnimSequence(kSEQR_Body)->getTotalTime(0);
+                    RiderAnim->getCurrentAnimSequence(kSEQR_Body)->setSubAnimTime(0, totalTime * percent);
+                    cAudioInterface::bxAudio()->WipeoutTumbleStart(this);
+                }
+                RiderState = kRS_Ground;
+            }
+            cAudioInterface::bxAudio()->WipeoutHit(this);
+        }
+        IsNewImpact = false;
+        vibrationBump(~LatestImpact);
+    } else if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)
+               || RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlide
+               || RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlideNoBoard) {
+        bool done = false;
+        if (RecoverPercent >= 1.0f || isPastFinishLine()) {
+            done = true;
+        }
+        if (done) {
+            // Retail reads this flag at 0x150 as a word and compares it with 1.
+            bool yardsale = *reinterpret_cast<int*>(&UseBoardOrientation) == 1;
+            if (!yardsale) {
+                flagEventWipeoutRecover(done);
+                playWipeoutAirRecoverAnim();
+                RiderState = kRS_Recover;
+            } else {
+                checkForReset(false, eAR_UberWipeout);
+                flagEventWipeoutRecover(true);
+            }
+        } else if (RiderHandler->getWipeoutMotionState() == 0) {
+            playWipeoutGroundAnim();
+            RiderState = kRS_Ground;
+        } else if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
+            playWipeoutAirAnim();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateRecover__15cWipeoutControl);
 #ifdef SKIP_ASM
