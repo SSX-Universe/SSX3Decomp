@@ -22,6 +22,7 @@ class cBoltOnFXInterface {
 public:
     cBoltOnFXInterface(cRider* rider, cAttachedEmitterFX* emitters);
     cBoltOnFXInterface(cFERider* rider, cAttachedEmitterFX* emitters);
+    void BoltOnsHaveBeenUpdated(); // sets Unknown00
     void func_002ECAF0();                       // marks every slot free
     int func_002ECBC0(int type, int unknown);   // the slot running that effect, else starts it
     int func_002ECC28(int type, int unknown);   // starts the effect in a free slot; returns the slot, or 0
