@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,952 | 52.64% |
+| Matching | 7,957 | 52.67% |
 | Partial | 220 | 1.46% |
-| Not started | 6,935 | 45.91% |
+| Not started | 6,930 | 45.87% |
 | **Total** | **15,107** | |
 
-Code matched: 1,212,848 of 3,330,556 bytes (36.42%).
+Code matched: 1,217,080 of 3,330,556 bytes (36.54%).
 
 ## Per-file summary
 
@@ -39,10 +39,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/script/scriptcontroller` | 96 | 0 | 6 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
+| `fe/fepopup` | 78 | 4 | 0 | 82 |
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
 | `wscript/wscriptfunc` | 71 | 7 | 7 | 85 |
 | `ai/rider` | 71 | 6 | 28 | 105 |
-| `fe/fepopup` | 74 | 3 | 5 | 82 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `sound/ssxAudio` | 69 | 5 | 9 | 83 |
 | `render/ps2graphicsman` | 65 | 8 | 57 | 130 |
@@ -68,7 +68,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `camera/race/racealgorithms` | 38 | 6 | 4 | 48 |
-| `fe/festatecharequip` | 40 | 4 | 3 | 47 |
+| `fe/festatecharequip` | 41 | 3 | 3 | 47 |
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `fe/debugfe` | 42 | 1 | 10 | 53 |
 | `fe/festatecharsetup` | 38 | 5 | 0 | 43 |
@@ -25500,7 +25500,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-74 matching, 3 partial, 5 not started (82 total)
+78 matching, 4 partial, 0 not started (82 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25521,7 +25521,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::FillTextEntryBox` | Matching | 100.00% | 416 |
 | `cScreenPopup::getStringSize(cUIText *, char const *, tRect *)` | Matching | 100.00% | 192 |
 | `cScreenPopup::getStringSize(cUIText *, unsigned short const *, tRect *)` | Matching | 100.00% | 192 |
+| `cScreenPopup::restoreElements` | Matching | 100.00% | 1208 |
 | `cUIStateBuyPopup::cUIStateBuyPopup(cUIEngine *, cUIState *, char)` | Matching | 100.00% | 136 |
+| `cScreenPopup::cScreenPopup(cUIEngine *, cUIState *)` | Matching | 99.99% | 424 |
 | `cScreenPopup::onGainTransition(bool)` | Matching | 99.97% | 416 |
 | `cScreenPopup::checkAndFixTextEntry(cUIText *, char const *)` | Matching | 99.92% | 512 |
 | `cScreenPopup::getTextBoxWrapSize(cUIText *, unsigned short const *, t3Vector &)` | Matching | 99.91% | 496 |
@@ -25530,9 +25532,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::func_001C8EF0(tPopupElement *, t3Vector &, float, bool)` | Matching | 99.87% | 328 |
 | `cScreenPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.84% | 496 |
 | `cScreenPopup::SetTextObjectsAlpha(float)` | Matching | 99.80% | 784 |
+| `cScreenPopup::setupBackgroundType(ePopupBackground)` | Matching | 99.62% | 1056 |
 | `cScreenPopup::setTextString(cBXString &, cUIText *)` | Matching | 99.60% | 200 |
 | `cScreenPopup::setTextString(cBXString &, tPopupElement const *)` | Matching | 99.55% | 368 |
 | `cUIStateBuyPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.55% | 88 |
+| `cScreenPopup::FillObjectPointers` | Matching | 99.54% | 1208 |
 | `cScreenPopup::resizeBackground(t3Vector, float, float)` | Matching | 99.50% | 800 |
 | `cUIStateBuyPopup::onWidgetCreate(cUIThing *)` | Matching | 99.38% | 576 |
 | `cScreenPopup::FillOptions(cPopupInfo *)` | Matching | 99.31% | 576 |
@@ -25581,6 +25585,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::onRender2D` | Matching | 87.50% | 32 |
 | `cPopupInfo::clearPopupConfirmation(int)` | Matching | 83.33% | 24 |
 | `cPopupInfo::getPopupConfirmation(int)` | Matching | 83.33% | 24 |
+| `cScreenPopup::adjustLayer(int)` | Partial | 76.72% | 1056 |
 
 ### `fe/fereal`
 
@@ -25665,7 +25670,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharequip`
 
-40 matching, 4 partial, 3 not started (47 total)
+41 matching, 3 partial, 3 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25694,6 +25699,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::func_0019AA08` | Matching | 98.91% | 368 |
 | `cFEStateCharEquip::func_0019BA60(int)` | Matching | 98.75% | 320 |
 | `cFEStateCharEquip::func_0019BD48(int)` | Matching | 98.71% | 312 |
+| `cFEStateCharEquip::func_0019A4E8(bool)` | Matching | 98.68% | 336 |
 | `cFEStateCharEquip::func_0019A098(char const *)` | Matching | 98.62% | 328 |
 | `cFEStateCharEquip::func_0019A638` | Matching | 98.43% | 288 |
 | `cFEStateCharEquip::onCreateScreen` | Matching | 98.37% | 272 |
@@ -25712,7 +25718,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::func_0019A498` | Matching | 94.95% | 80 |
 | `cFEStateCharEquip::onLoseFocus(cUIState *)` | Matching | 92.79% | 56 |
 | `cFEStateCharEquip::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 91.91% | 760 |
-| `cFEStateCharEquip::func_0019A4E8(bool)` | Partial | 88.89% | 336 |
 
 ### `fe/festatecharselect`
 
