@@ -886,6 +886,7 @@ func_0014C5D8__14cUnknownBoltDBiii = 0x0014C5D8; //type:func
 __14cUnknownBoltDB = 0x0014C620; //type:func
 _$_14cUnknownBoltDB = 0x0014C658; //type:func
 func_0014C6A0__14cUnknownBoltDB = 0x0014C6A0; //type:func
+func_0014C7A0__14cUnknownBoltDB = 0x0014C7A0; //type:func
 func_0014D068__14cUnknownBoltDB = 0x0014D068; //type:func
 func_0014D240__14cUnknownBoltDB = 0x0014D240; //type:func
 func_0014D368__14cUnknownBoltDBP16tUnknownCharBolt = 0x0014D368; //type:func

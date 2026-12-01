@@ -163,9 +163,44 @@ void cUnknownBoltDB::func_0014C6A0()
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014C7A0);
+INCLUDE_ASM("be/bedbbolt", func_0014C7A0__14cUnknownBoltDB);
 
 INCLUDE_ASM("be/bedbbolt", func_0014D068__14cUnknownBoltDB);
+#ifdef SKIP_ASM
+// After a load: equips the slots flagged 4, the second bolt of each such pair in the third table, and bolt 4.
+void cUnknownBoltDB::func_0014D068()
+{
+    for (int profile = 0; profile < 3; profile++) {
+        for (int character = 0; character < 10; character++) {
+            tUnknownBoltRecord0C* records = func_0014DC10(character);
+            int numRecords = func_0014DC00(character);
+            cBEProfileLib& career = cBELibrary::getCareer(profile, character);
+            int count = career.getNumSlots();
+            tBEProfileSlot* slot = career.getSlots();
+            for (int i = 0; i < count; i++, slot++) {
+                if (slot->Unknown2 & 4) {
+                    slot->Unknown2 |= 0x10;
+                }
+            }
+            for (int j = 0; j < numRecords; j++, records++) {
+                tBEProfileSlot* owner = career.findSlot(records->Unknown04);
+                if (owner->Unknown2 & 4) {
+                    if (records->Unknown06 >= 0) {
+                        career.findSlot(records->Unknown06)->Unknown2 |= 0x10;
+                    }
+                }
+            }
+            tBEProfileSlot* fixed = career.findSlot(4);
+            fixed->Unknown2 |= 0x10;
+        }
+    }
+    func_0014C7A0();
+    func_0014C2B0();
+    func_0014C320();
+    func_0014C3C8();
+    func_0014C488();
+}
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014D240__14cUnknownBoltDB);
 #ifdef SKIP_ASM
