@@ -257,12 +257,13 @@ public:
     virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
     virtual tRect GetViewportWindow(); // slot 28 (PSP name, from cSplashManager::render)
     virtual void UnknownVirtual29();
-    virtual void UnknownVirtual30();
+    // slot 30: writes the viewport's field of view and near and far planes (cLensFxMan::ProcessLens)
+    virtual void UnknownVirtual30(float* fov, float* zNear, float* zFar);
     virtual void PushView(); // slot 31 (PSP name)
     virtual void PopView();
     virtual void UnknownVirtual33();
     virtual void SetView(const t4Matrix& view); // slot 34 (PSP name)
-    virtual void UnknownVirtual35();
+    virtual const t4Matrix& UnknownVirtual35(); // slot 35: the view matrix (cLensFxMan::ProcessLens)
     virtual void UnknownVirtual36();
     virtual void UnknownVirtual37();
     virtual void UnknownVirtual38();
@@ -374,7 +375,8 @@ public:
     virtual int getCurrentFrameCount(); // slot 114 (PSP name)
     virtual void UnknownVirtual115();
     virtual void UnknownVirtual116();
-    virtual void UnknownVirtual117();
+    // slot 117: sets the function called with data as a frame is drawn; 0, 0 removes it (cLensFxMan)
+    virtual void UnknownVirtual117(void (*callback)(void* data), void* data);
     virtual void UnknownVirtual118();
     virtual void UnknownVirtual119();
     virtual void PlatformPurgeTextures(); // slot 120 (PSP name, the last two cGraphicsMan virtuals)
