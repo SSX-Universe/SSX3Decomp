@@ -1,6 +1,12 @@
 #include "common.h"
 #include "main/aivisualeffectsmenu.h"
 #include "visualfx/avalanche.h"
+#include "cfm_sav.h"
+
+#ifdef SKIP_ASM
+// The avalanche page that the main menu's "Avalanche Effects" item opens (a file static; PSP name).
+static cAvalancheMenu __AvalancheMenu;
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", __14cAvalancheMenu);
 #ifdef SKIP_ASM
@@ -79,11 +85,8 @@ cAvalancheMenu::cAvalancheMenu()
 
 INCLUDE_ASM("main/aivisualeffectsmenu", __24cAIVisualEffectsMainMenu);
 #ifdef SKIP_ASM
-// The avalanche page (unnamed; see docs/unnamed_symbols.md).
-extern cAvalancheMenu D_004D1C88;
-
 cAIVisualEffectsMainMenu::cAIVisualEffectsMainMenu()
-    : TitleItem("AIVisual Effects Main Menu"), SpaceItem(40), AvalancheItem(&D_004D1C88, "Avalanche Effects")
+    : TitleItem("AIVisual Effects Main Menu"), SpaceItem(40), AvalancheItem(&__AvalancheMenu, "Avalanche Effects")
 {
     addItem(&AvalancheItem, -1);
 }
@@ -120,6 +123,10 @@ INCLUDE_ASM("main/aivisualeffectsmenu", _$_14cAvalancheMenu);
 #endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", func_00250CB0);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from this file's statics and cfm_sav.h's. Its symbol gets this
+// name through config/static_inits.txt (scripts/rename_static_init.py).
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", onGainFocus__14cAvalancheMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -143,5 +150,11 @@ INCLUDE_ASM("main/aivisualeffectsmenu", _$_24cAIVisualEffectsMainMenu);
 #endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", func_00251690);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", func_002516B0);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$D$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
