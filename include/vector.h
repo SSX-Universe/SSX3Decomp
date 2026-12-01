@@ -785,7 +785,7 @@ inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
 "
                  "sqc2 $vf12, %0"
                  : "=m"(result)
-                 : "r"(&m), "m"(v)
+                 : "r"(&m), "o"(v)
                  : "memory");
     return result;
 }

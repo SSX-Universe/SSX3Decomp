@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "object/floatingnode.h"
+#include "intersect/intersectinfo.h"
 
 INCLUDE_ASM("object/floatingnode", __13cFloatingNodeiP15tInstanceRecordP17tMakeFloatingData);
 
@@ -27,7 +28,34 @@ INCLUDE_ASM("object/floatingnode", restoreOverlapSystem__13cFloatingNode);
 
 INCLUDE_ASM("object/floatingnode", func_0034F120);
 
-INCLUDE_ASM("object/floatingnode", func_0034F600);
+INCLUDE_ASM("object/floatingnode", applyForce__13cFloatingNodeRC14tIntersectInfoRC8t4Vector);
+#ifdef SKIP_ASM
+void cFloatingNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+{
+    const t4Matrix* root = getRootTransform();
+    t4Vector arm = info.Ipos - root->getOffset();
+    t4Vector xAxis = *root * t4Vector::XAxis;
+    t4Vector yAxis = *root * t4Vector::YAxis;
+    Force += force * info.Inorm;
+    t4Vector torque = force % arm;
+    TX += torque * xAxis;
+    TY += torque * yAxis;
+}
+#endif
 
 INCLUDE_ASM("object/floatingnode", updateIntersectInfo__13cFloatingNodeR14tIntersectInfo);
+#ifdef SKIP_ASM
+void cFloatingNode::updateIntersectInfo(tIntersectInfo& info)
+{
+    cMoveNode::updateIntersectInfo(info);
+    const t4Matrix* root = getRootTransform();
+    t4Vector arm = info.Ipos - root->getOffset();
+    t4Vector xAxis = *root * t4Vector::XAxis;
+    t4Vector yAxis = *root * t4Vector::YAxis;
+    t4Vector angVel = xAxis * WX + yAxis * WY;
+    t4Vector velocity = t4Vector(0.0f, 0.0f, Vel, 0.0f) + arm % angVel;
+    info.Ivel += velocity;
+    info.Iangvel += angVel;
+}
+#endif
 
