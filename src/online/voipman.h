@@ -3,6 +3,20 @@
 
 #include "common.h"
 
+// The VoIP manager. The class name is the retail allocation tag; its members have no names.
+class cVoipMan {
+public:
+    cVoipMan();
+    ~cVoipMan();
+
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ int Unknown4;
+};
+
+// Create and destroy the VoIP manager, D_004A33F4 (see docs/unnamed_symbols.md).
+void func_00266CA0();
+void func_00266CD8();
+
 // The VoIP manager's functions (online/voipman and the _Unknown units after it). No PSP or July 17 names; see
 // docs/unnamed_symbols.md. Each takes the VoIP object (D_004A33F4, declared in network/gamecomm.h).
 // Starts VoIP with the machine's local address (the debug menu's network game setup).

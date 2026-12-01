@@ -70,7 +70,7 @@ struct tGameCmdPacket {
 void func_0031AD18();
 extern int D_004A3ED0;
 void func_00266DF8(void* object);
-extern void* D_004A33F4;
+extern class cVoipMan* D_004A33F4;
 
 // The in-race network session. Size 0x5F0 on the PS2 (0x101C in the PSP build). Only the members used by decompiled code are declared.
 class cGameComm {
