@@ -33,6 +33,7 @@ public:
     void updateFrame(unsigned char playback);
     bool isLastFrame() const;
     short getNumFrames() const;
+    unsigned int getHashName() const;
     void setFrameNumber(short frame) { mFrameNum = frame; }
 
     /* 0x00 */ tUIAnimation* mpAnimHeader;
