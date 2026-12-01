@@ -14,4 +14,7 @@ void usprintf(unsigned short* dest, const char* format, ...);
 // Copies at most size units (unnamed; see docs/unnamed_symbols.md).
 unsigned short* func_002C25B8(unsigned short* dest, const unsigned short* src, int size);
 
+// Appends src to dest (unnamed; see docs/unnamed_symbols.md).
+unsigned short* func_002C2688(unsigned short* dest, const unsigned short* src);
+
 #endif /* UTIL_BXUSTR_H */

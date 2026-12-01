@@ -70,9 +70,9 @@ void tUnknownLoginState::func_002659C0()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002659E8__Fv);
+INCLUDE_ASM("online/sharedloginman", func_002659E8__FP18tUnknownLoginState);
 #ifdef SKIP_ASM
-void func_002659E8()
+void func_002659E8(tUnknownLoginState* login)
 {
     if (!D_004A33D8->IsBusy()) {
         D_004A33D8->CheckDevice(D_004A33DC);
@@ -80,9 +80,9 @@ void func_002659E8()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265A38__Fv);
+INCLUDE_ASM("online/sharedloginman", func_00265A38__FP18tUnknownLoginState);
 #ifdef SKIP_ASM
-int func_00265A38()
+int func_00265A38(tUnknownLoginState* login)
 {
     return D_004A33D8->GetFreeSpace();
 }
@@ -90,7 +90,7 @@ int func_00265A38()
 
 INCLUDE_RODATA("online/sharedloginman", D_00480F30);
 
-INCLUDE_ASM("online/sharedloginman", func_00265A68);
+INCLUDE_ASM("online/sharedloginman", func_00265A68__FP18tUnknownLoginState);
 
 INCLUDE_ASM("online/sharedloginman", func_00265CB0__FP18tUnknownLoginState);
 #ifdef SKIP_ASM
@@ -103,17 +103,17 @@ bool func_00265CB0()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D08__Fv);
+INCLUDE_ASM("online/sharedloginman", func_00265D08__FP18tUnknownLoginState);
 #ifdef SKIP_ASM
-void func_00265D08()
+void func_00265D08(tUnknownLoginState* login)
 {
     D_004A33D8->ClearCardChanged();
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D38__Fv);
+INCLUDE_ASM("online/sharedloginman", func_00265D38__FP18tUnknownLoginState);
 #ifdef SKIP_ASM
-bool func_00265D38()
+bool func_00265D38(tUnknownLoginState* login)
 {
     return D_004A33D8->CardChanged();
 }

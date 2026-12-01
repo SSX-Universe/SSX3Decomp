@@ -32,6 +32,8 @@ struct tUnknownBuddyNameList {
     unsigned int size() const { return mFinish - mStart; }
 };
 
+struct tUnknownChallengeInfo;
+
 // The buddy list (names from the July 17 prototype). Only the methods used by decompiled code are declared.
 class BuddyMan {
 public:
@@ -43,7 +45,8 @@ public:
     void func_00262A08();
     void func_00261070();
     void func_00261490();
-    void func_00263270(int unknown);
+    // The challenge received from the named player, or null.
+    tUnknownChallengeInfo* func_00263270(const char* player);
     void func_002633C8();
     void func_00263490();
     // Creates the instance (allocation tag "BuddyMan", 0xF0 bytes) and stores it in D_004A3328; the constructor is
@@ -148,6 +151,21 @@ struct tUnknownPlayerStats {
     /* 0x08 */ int NumGames;
     /* 0x0C */ int Disconnects;
     /* 0x10 */ int Unknown10;
+};
+
+// What BuddyMan::func_00263270 returns about a received challenge (no source name).
+struct tUnknownChallengeInfo {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ const char* Unknown04;
+    /* 0x08 */ int Location;
+    /* 0x0C */ int GameMode;
+    /* 0x10 */ int GameEvent;
+    /* 0x14 */ bool Ranked;
+    /* 0x18 */ int Unknown18; // rule bit 6
+    /* 0x1C */ int Unknown1C; // rule bit 8
+    /* 0x20 */ int NumberAI;
+    /* 0x24 */ int Unknown24; // rule bit 7
+    /* 0x28 */ tUnknownPlayerStats Stats; // the challenger's record
 };
 
 // What LobbyMan::func_0025F288 fills in about one player of the room's list (no source name).
@@ -273,14 +291,16 @@ public:
     /* 0x70 */ cBXString Unknown70[4]; // their names
     /* 0x80 */ const char* Unknown80; // the current room's name
     /* 0x84 */ char* Unknown84;
-    /* 0x88 */ char Unknown88[0x10];
+    /* 0x88 */ char Unknown88[0x4];
+    /* 0x8C */ cBXString Unknown8C; // the challenger's text (cFEStateChallengeReceivedPopup)
+    /* 0x90 */ char Unknown90[0x8];
     /* 0x98 */ cBXString Unknown98; // the player being challenged; also the buddy presence text
     /* 0x9C */ char Unknown9C[0xC];
     /* 0xA8 */ unsigned int UnknownA8; // the challenge's two IP addresses (the host connects to 0xAC)
     /* 0xAC */ unsigned int UnknownAC;
     /* 0xB0 */ char UnknownB0[0x4];
     /* 0xB4 */ bool UnknownB4; // this machine hosts the challenge race
-    /* 0xB8 */ char UnknownB8[0x14];
+    /* 0xB8 */ tUnknownPlayerStats UnknownB8; // this player's record
     /* 0xCC */ tUnknownPlayerStats UnknownCC; // the challenged player's record (func_001AFA60)
     /* 0xE0 */ float mRequestTimeout; // seconds (func_0025B608)
     /* 0xE4 */ char UnknownE4[0x8];

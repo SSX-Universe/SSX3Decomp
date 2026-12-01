@@ -42,6 +42,7 @@ struct tUnknownDNASResult {
 
 // The object the DNAS authentication screen drives (no source name).
 struct tUnknownDNASAuth {
+    tUnknownDNASAuth(); // 0x002561B8
     ~tUnknownDNASAuth();
     void func_00256228();
     void func_00256250(); // empty

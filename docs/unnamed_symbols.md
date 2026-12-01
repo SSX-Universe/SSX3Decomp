@@ -642,3 +642,11 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `func_0038D638__13cPS2BezierMan` (0x0038D638): only calls ClearPatches (virtually); Init calls it.
 - `func_0038CA08__13cPS2BezierManP12tPatchRecord` (0x0038CA08): returns cPS2GraphicsMan::func_0037DF88 for the patch's bounding box; called by 0x0038CA70 and 0x0038CE20.
+## fe/festatenetconfig helpers (2026-12-01, w3)
+
+- `func_00255F20__FiPCc` (network/commsystem, asm): reads a memory card's list of network settings into the 0x100-byte records at 0x00536790 and leaves the count in D_004A2EBC.
+- `func_00392680__C5cFontPCUsPUsiff` (render/font, asm): copies a UTF-16 string, shortened to fit a width; the order of the two float arguments is inferred.
+- `func_002C2688__FPUsPCUs` (_Unknown): appends one UTF-16 string to another (declared in util/bxustr.h).
+- `func_001B25E0__FPCcPUs` (fe/festatenetconfig): splits "<level>.<name>" and writes the localised level and the name.
+- `tUnknownChallengeInfo` (online/lobbyman.h): what `BuddyMan::func_00263270(const char*)` returns about a received challenge.
+
