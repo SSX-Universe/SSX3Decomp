@@ -12,7 +12,7 @@ INCLUDE_ASM("visualfx/punchfx", __8cPunchFXi);
 #ifdef SKIP_ASM
 cPunchFX::cPunchFX()
 {
-    func_002F1148();
+    reset();
 }
 #endif
 
@@ -24,10 +24,10 @@ cPunchFX::~cPunchFX()
 }
 #endif
 
-INCLUDE_ASM("visualfx/punchfx", func_002F1148__8cPunchFX);
+INCLUDE_ASM("visualfx/punchfx", reset__8cPunchFX);
 
 #ifdef SKIP_ASM
-void cPunchFX::func_002F1148()
+void cPunchFX::reset()
 {
     mActive = 0;
 }

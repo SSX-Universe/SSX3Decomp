@@ -30887,7 +30887,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPunchFX::func_002F1148` | Matching | 100.00% | 8 |
+| `cPunchFX::reset` | Matching | 100.00% | 8 |
 | `cPunchFX::update` | Matching | 99.53% | 960 |
 | `cPunchFX::cPunchFX(int)` | Matching | 99.49% | 352 |
 | `cPunchFX::~cPunchFX(void)` | Matching | 98.35% | 352 |

@@ -325,7 +325,7 @@ void cRiderHandler::resetRiderFX()
     cAngerFX::func_002D4BE0();
     cPlayerIndicatorFX::func_002E3930();
     cDynamicSprayFX::func_002DF3B0();
-    cPunchFX::func_002F1148();
+    cPunchFX::reset();
     cCheatFX::reset();
     cWorldPainterMan::reset();
     int viewIndex = getViewIndex();

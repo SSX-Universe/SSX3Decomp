@@ -1,12 +1,4 @@
-# PS2 functions named from the PSP map by order (scripts/psp_align_names.py): 9
+# PS2 functions named from the PSP map by order (scripts/psp_align_names.py): 1
 # address  old name  ->  new name   (PS2 size / PSP size)   between anchors
 
-0x001456A0 func_001456A0 -> getPlatinumGoal__C19cBENewRaceInterface13eBELocationID12eBEEventGoal   (0xac/0x17c)   cBENewRaceInterface::getPlatinumGoal(eBELocationID, eBEEventGoal) const   [getPeakSplitTimePoints__C19cBENewRaceInterface12eBEGameEventii .. getRival__C19cBENewRaceInterface]
-0x00196B90 func_00196B90 -> __19cFEStateRequestLineP9cUIEnginecb   (0x21c/0x3c0)   cFEStateRequestLine::cFEStateRequestLine(cUIEngine *, char, bool)   [onWidgetMenu__20cFEStateAudioOptionsP7cUIMenuUiUi .. onCreateScreen__19cFEStateRequestLine]
-0x002FB498 func_002FB498 -> MakeAnimTeeterFunc__FiPQ24luno9cLunoCArg   (0x21c/0x32c)   MakeAnimTeeterFunc(int, luno::cLunoCArg *)   [MakeAnimComboFunc__FiPQ24luno9cLunoCArg .. MakeConveyorFunc__FiPQ24luno9cLunoCArg]
-0x002FBAB0 func_002FBAB0 -> MakeFloatingFunc__FiPQ24luno9cLunoCArg   (0x204/0x314)   MakeFloatingFunc(int, luno::cLunoCArg *)   [MakeCounterFunc__FiPQ24luno9cLunoCArg .. MakeAnimObjectFunc__FiPQ24luno9cLunoCArg]
-0x002FBEC8 func_002FBEC8 -> MakeBoostFunc__FiPQ24luno9cLunoCArg   (0x208/0x310)   MakeBoostFunc(int, luno::cLunoCArg *)   [MakeAnimObjectFunc__FiPQ24luno9cLunoCArg .. MakeObjectFunc__FiPQ24luno9cLunoCArg]
-0x00350BE0 func_00350BE0 -> _$_13cDeadFadeNode   (0x54/0x94)   cDeadFadeNode::~cDeadFadeNode(void)   [__13cDeadFadeNodeiP14cBxReplayFrame .. update__13cDeadFadeNode]
-0x00350E90 func_00350E90 -> __9cHideNodeP15tInstanceRecord   (0x74/0x100)   cHideNode::cHideNode(tInstanceRecord *)   [writeToReplayFrame__13cDeadFadeNodeP14cBxReplayFrame .. __9cHideNodeiP14cBxReplayFrame]
-0x00350F40 func_00350F40 -> writeToReplayFrame__9cHideNodeP14cBxReplayFrame   (0x1c/0x2c)   cHideNode::writeToReplayFrame(cBxReplayFrame *)   [__9cHideNodeiP14cBxReplayFrame .. __12cRestoreNodeP15tInstanceRecord]
-0x0035DA38 func_0035DA38 -> readFromReplayFrame__10cRigidBodyP14cBxReplayFrame   (0x34/0x48)   cRigidBody::readFromReplayFrame(cBxReplayFrame *)   [writeToReplayFrame__10cRigidBodyP14cBxReplayFrame .. __15cRollerModifierRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo]
+0x002F1148 func_002F1148__8cPunchFX -> reset__8cPunchFX   (0x8/0x18)   cPunchFX::reset(void)   [_$_8cPunchFX .. update__8cPunchFX]
