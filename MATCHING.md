@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,931 | 52.50% |
-| Partial | 215 | 1.42% |
-| Not started | 6,961 | 46.08% |
+| Matching | 7,933 | 52.51% |
+| Partial | 217 | 1.44% |
+| Not started | 6,957 | 46.05% |
 | **Total** | **15,107** | |
 
-Code matched: 1,200,784 of 3,330,556 bytes (36.05%).
+Code matched: 1,202,192 of 3,330,556 bytes (36.10%).
 
 ## Per-file summary
 
@@ -210,6 +210,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
+| `visualfx/snowfall` | 7 | 2 | 2 | 11 |
 | `ai/airpredictor` | 8 | 0 | 4 | 12 |
 | `ai/ridercollide` | 6 | 2 | 8 | 16 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
@@ -288,7 +289,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
 | `visualfx/boardwakefx` | 4 | 1 | 3 | 8 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
-| `visualfx/snowfall` | 5 | 0 | 6 | 11 |
 | `world/wscriptcache` | 5 | 0 | 3 | 8 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
@@ -31838,13 +31838,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/snowfall`
 
-5 matching, 0 partial, 6 not started (11 total)
+7 matching, 2 partial, 2 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSnowBox::cSnowBox(int, eSnowBoxType, float, float, float, float)` | Matching | 100.00% | 392 |
 | `cSnowFall::~cSnowFall(void)` | Matching | 100.00% | 136 |
+| `cSnowFall::cSnowFall(int)` | Matching | 99.55% | 1016 |
 | `cSnowBox::updateForCameraPosition(t4Vector const &)` | Matching | 99.06% | 424 |
 | `cSnowFall::readFromReplayFrame(cBxReplayFrame *)` | Matching | 95.45% | 88 |
+| `cSnowFall::render` | Partial | 95.36% | 704 |
+| `cSnowFall::update` | Partial | 94.44% | 616 |
 | `cSnowBox::~cSnowBox(void)` | Matching | 90.00% | 40 |
 | `cSnowBox::resetWind` | Matching | 83.33% | 24 |
 

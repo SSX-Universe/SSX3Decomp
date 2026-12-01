@@ -629,6 +629,30 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "memory");
     }
 
+    // Each row scaled by one component of s: row 0 by s.x, row 1 by s.y, row 2 by s.z, row 3 by s.w
+    // (t4mat::scale(const t4vect&) const in the PSP build; VU0 as in retail cSnowBox::cSnowBox).
+    t4Matrix scale(const t4Vector& s) const
+    {
+        t4Matrix result;
+        asm volatile("lqc2 $vf1, %0\n"
+                     "lqc2 $vf4, 0x0(%1)\n"
+                     "lqc2 $vf5, 0x10(%1)\n"
+                     "lqc2 $vf6, 0x20(%1)\n"
+                     "lqc2 $vf7, 0x30(%1)\n"
+                     "vmulx.xyzw $vf8, $vf4, $vf1x\n"
+                     "vmuly.xyzw $vf9, $vf5, $vf1y\n"
+                     "vmulz.xyzw $vf10, $vf6, $vf1z\n"
+                     "vmulw.xyzw $vf11, $vf7, $vf1w\n"
+                     "sqc2 $vf8, 0x0(%2)\n"
+                     "sqc2 $vf9, 0x10(%2)\n"
+                     "sqc2 $vf10, 0x20(%2)\n"
+                     "sqc2 $vf11, 0x30(%2)"
+                     :
+                     : "o"(s), "r"(this), "r"(&result)
+                     : "memory");
+        return result;
+    }
+
     // VU0 matrix product, rows of this times other (t4mat::operator*(const t4mat&) const in the PSP build):
     // row i of the result is this[i].x * other[0] + this[i].y * other[1] + this[i].z * other[2] +
     // this[i].w * other[3].

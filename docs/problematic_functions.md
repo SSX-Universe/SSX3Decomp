@@ -1281,3 +1281,16 @@ Same code. Two differences:
 - **Tried:** the pointer declared before and after the length, a non-const pointer, the length declared in the for
   statement, an unsigned-cast length, while and do forms of the loop, strncpy from the other pointer.
 
+## visualfx/snowfall: update__9cSnowFall (94.44%)
+
+- **Differs:** retail hoists the %hi of cSnowfallToggles::m_SnowFlakeColour/m_SnowFluffColour out of the view loop
+  into s7/s6 (two more saved registers, a 0x20-bigger frame); ours rebuilds them inside the toggles branch. Same
+  loads, stores and calls in the same order.
+- **Tried:** a reference to params[view] (92.0%), indexing params[view] directly (94.4%, kept), references to the two
+  colours taken before the loop (92.0%).
+## visualfx/snowfall: render__9cSnowFall (95.36%)
+
+- **Differs:** retail's frame is 0xF0 (ours 0x100): it puts the camera direction copy in the slot of the dead
+  camera-delta temporary; and it loads cSnowfallToggles::m_TestAdditive after the draw-layer store, ours before.
+  Same draw-state settings, calls and box loop.
+- **Tried:** the direction copy in its own block scope (no change).

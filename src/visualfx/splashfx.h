@@ -196,6 +196,7 @@ public:
     void AddCrystal(const t2Vector& position, int count);
     // Turns the whole part of mNumSplashesToAdd into drops and ice crystals at random screen positions.
     void AddSplashes();
+    void ReportSnowfall(float intensity); // PSP name
     static void CameraSnapped(cCamera* camera);
     static void ReportImpact(const t4Vector& position, float speed);
     void ReportImpactLocal(float speed, const t4Vector& position);

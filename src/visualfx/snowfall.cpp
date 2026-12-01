@@ -1,6 +1,16 @@
 #include "common.h"
 #include "visualfx/snowfall.h"
 #include "bx/memman.h"
+#include "bx/bxutil.h"
+#include "ai/ai.h"
+#include "camera/camera.h"
+#include "render/graphicsman.h"
+#include "render/rendertoggles.h"
+#include "visualfx/splashfx.h"
+#include "visualfx/renderstateman.h"
+#include "render/snowfalltoggles.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 
 #ifdef SKIP_ASM
 // Wraps x back into [-range/2, range/2] by keeping its remainder modulo range.
@@ -19,6 +29,27 @@ inline void BringIntoRange(float& x, float range)
 #endif
 
 INCLUDE_ASM("visualfx/snowfall", __8cSnowBoxi12eSnowBoxTypeffff);
+#ifdef SKIP_ASM
+cSnowBox::cSnowBox(int viewNum, eSnowBoxType type, float boxScale, float flakeSize, float opacity, float gravity)
+    : mNumFlakes(0), mWindScale(0.0f), mOffset(0.0f, 0.0f, 0.0f, 1.0f), mWindNext(0.0f, 0.0f, 0.0f, 0.0f),
+      mWindLast(0.0f, 0.0f, 0.0f, 0.0f), mCurrentTimeToWindChange(0.0f), mTotalTimeToWindChange(0.0f),
+      mColourR(1.0f), mColourG(1.0f), mColourB(1.0f)
+{
+    mViewNum = viewNum;
+    mSnowBoxType = type;
+    mBoxScale = boxScale;
+    mFlakeSize = flakeSize;
+    mOpacity = opacity;
+    mGravity = gravity;
+    mResetWind = true;
+    mRandSeed = BXrand();
+    mRandSeed2 = BXrand();
+    mRandSeed3 = BXrand();
+    mBoxMatrix = t4Matrix::Identity;
+    mBoxMatrix = mBoxMatrix.scale(t4Vector(mBoxScale, mBoxScale, mBoxScale, 1.0f));
+    mOffset = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("visualfx/snowfall", resetWind__8cSnowBox);
 #ifdef SKIP_ASM
@@ -57,6 +88,35 @@ void cSnowBox::updateForCameraPosition(const t4Vector& cameraPos)
 INCLUDE_ASM("visualfx/snowfall", render__8cSnowBoxR8t4Matrixfff);
 
 INCLUDE_ASM("visualfx/snowfall", __9cSnowFalli);
+#ifdef SKIP_ASM
+// Six boxes of snow per view: four of flakes at three scales and two of fluff; the second view's only when two
+// players are allocated.
+cSnowFall::cSnowFall(const int id) : cObjNode(id)
+{
+    cMemMan::validate();
+    for (int i = 0; i < 12; i++) {
+        mSnowBoxes[i] = 0;
+    }
+    for (int i = 0; i < 2; i++) {
+        mLastCameraPosition[i] = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    }
+    mSnowBoxes[0] = new ("SnowBox", 0, 0) cSnowBox(0, eSnowBoxFlake, 1500.0f, 3.0f, 1.0f, -200.0f);
+    mSnowBoxes[1] = new ("SnowBox", 0, 0) cSnowBox(0, eSnowBoxFlake, 1500.0f, 3.0f, 1.0f, -200.0f);
+    mSnowBoxes[2] = new ("SnowBox", 0, 0) cSnowBox(0, eSnowBoxFlake, 2000.0f, 3.0f, 1.0f, -200.0f);
+    mSnowBoxes[3] = new ("SnowBox", 0, 0) cSnowBox(0, eSnowBoxFlake, 3000.0f, 3.0f, 1.0f, -200.0f);
+    mSnowBoxes[4] = new ("SnowBox", 0, 0) cSnowBox(0, eSnowBoxFluff, 2000.0f, 600.0f, 0.06f, -100.0f);
+    mSnowBoxes[5] = new ("SnowBox", 0, 0) cSnowBox(0, eSnowBoxFluff, 2000.0f, 600.0f, 0.06f, -100.0f);
+    if (SSXApp->Game->AI->NumberOfPlayersAllocated >= 2) {
+        mSnowBoxes[6] = new ("SnowBox", 0, 0) cSnowBox(1, eSnowBoxFlake, 1500.0f, 3.0f, 1.0f, -200.0f);
+        mSnowBoxes[7] = new ("SnowBox", 0, 0) cSnowBox(1, eSnowBoxFlake, 1500.0f, 3.0f, 1.0f, -200.0f);
+        mSnowBoxes[8] = new ("SnowBox", 0, 0) cSnowBox(1, eSnowBoxFlake, 2000.0f, 3.0f, 1.0f, -200.0f);
+        mSnowBoxes[9] = new ("SnowBox", 0, 0) cSnowBox(1, eSnowBoxFlake, 3000.0f, 3.0f, 1.0f, -200.0f);
+        mSnowBoxes[10] = new ("SnowBox", 0, 0) cSnowBox(1, eSnowBoxFluff, 2000.0f, 600.0f, 0.06f, -100.0f);
+        mSnowBoxes[11] = new ("SnowBox", 0, 0) cSnowBox(1, eSnowBoxFluff, 2000.0f, 600.0f, 0.06f, -100.0f);
+    }
+    cMemMan::validate();
+}
+#endif
 
 INCLUDE_ASM("visualfx/snowfall", _$_9cSnowFall);
 #ifdef SKIP_ASM
@@ -75,8 +135,106 @@ cSnowFall::~cSnowFall()
 #endif
 
 INCLUDE_ASM("visualfx/snowfall", update__9cSnowFall);
+#ifdef SKIP_ASM
+// 94.4%: same code; retail keeps the two colour globals' addresses in saved registers across the loop (see
+// docs/problematic_functions.md).
+// Reads each view's snowfall settings (the debug toggles when their test is on, else the render state of the
+// view's camera), reports the snow to the view's splashes and updates every box with its view's settings.
+void cSnowFall::update()
+{
+    tWorldPainterSnowfallParameters params[2];
+    for (unsigned int view = 0; view < SSXApp->Game->ViewMan->getNumView(); view++) {
+        if (cSnowfallToggles::m_EnableTest) {
+            params[view].mFlakeRatio = cSnowfallToggles::m_TestSnowIntensity;
+            params[view].mFlakeWindRatio = cSnowfallToggles::m_TestWindIntensity;
+            params[view].mFluffRatio = cSnowfallToggles::m_SnowFluffItensity;
+            params[view].mFluffWindRatio = cSnowfallToggles::m_SnowFluffWindIntensity;
+            params[view].mFlakeSize = cSnowfallToggles::m_TestFlakeSize;
+            params[view].mWindRotation = cSnowfallToggles::m_TestWindRotation;
+            params[view].mSnowFlurries = cSnowfallToggles::m_TestSnowFlurries;
+            params[view].mGravityMultiplier = cSnowfallToggles::m_SnowGravityMultiplier;
+            params[view].mFlakeColourA = cSnowfallToggles::m_SnowFlakeColour.A;
+            params[view].mFlakeColourR = cSnowfallToggles::m_SnowFlakeColour.R;
+            params[view].mFlakeColourG = cSnowfallToggles::m_SnowFlakeColour.G;
+            params[view].mFlakeColourB = cSnowfallToggles::m_SnowFlakeColour.B;
+            params[view].mFluffColourA = cSnowfallToggles::m_SnowFluffColour.A;
+            params[view].mFluffColourR = cSnowfallToggles::m_SnowFluffColour.R;
+            params[view].mFluffColourG = cSnowfallToggles::m_SnowFluffColour.G;
+            params[view].mFluffColourB = cSnowfallToggles::m_SnowFluffColour.B;
+        } else {
+            eRenderStateQueryId id = view == 0 ? eRSCamera0 : eRSCamera1;
+            params[view].mFlakeRatio = cRenderStateMan::SnowIntensity(id);
+            params[view].mFlakeWindRatio = cRenderStateMan::WindIntensity(id);
+            params[view].mFluffRatio = cRenderStateMan::SnowFluffItensity(id);
+            params[view].mFluffWindRatio = cRenderStateMan::SnowFluffWindIntensity(id);
+            params[view].mFlakeSize = cRenderStateMan::FlakeSize(id);
+            params[view].mWindRotation = cRenderStateMan::WindRotation(id);
+            params[view].mSnowFlurries = cRenderStateMan::SnowFlurries(id);
+            params[view].mGravityMultiplier = cRenderStateMan::SnowGravityMultiplier(id);
+            params[view].mFlakeColourA = cRenderStateMan::SnowFlakeColourA(id);
+            params[view].mFlakeColourR = cRenderStateMan::SnowFlakeColourR(id);
+            params[view].mFlakeColourG = cRenderStateMan::SnowFlakeColourG(id);
+            params[view].mFlakeColourB = cRenderStateMan::SnowFlakeColourB(id);
+            params[view].mFluffColourA = cRenderStateMan::SnowFluffColourA(id);
+            params[view].mFluffColourR = cRenderStateMan::SnowFluffColourR(id);
+            params[view].mFluffColourG = cRenderStateMan::SnowFluffColourG(id);
+            params[view].mFluffColourB = cRenderStateMan::SnowFluffColourB(id);
+        }
+        SSXApp->Game->getSplashManager(view)->ReportSnowfall(params[view].mFlakeRatio);
+    }
+    for (int i = 0; i < 12; i++) {
+        if (mSnowBoxes[i]) {
+            mSnowBoxes[i]->update(params[mSnowBoxes[i]->mViewNum]);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/snowfall", render__9cSnowFall);
+#ifdef SKIP_ASM
+// 95.4%: same code; retail's frame is 0x10 smaller (it reuses a dead vector temporary's slot) and it loads the
+// additive toggle later (see docs/problematic_functions.md).
+// Draws the current view's boxes: moves them by how far the camera went since last frame, then renders them in
+// the view with the snow texture (additive when the toggle asks for it).
+void cSnowFall::render()
+{
+    if (cRenderToggles::m_DisableSnowFall) {
+        return;
+    }
+    cGameViewMan* views = SSXApp->Game->ViewMan;
+    unsigned int view = views->getCurrentViewNum();
+    t4Vector cameraPos = views->getCurrentView()->Pose.P;
+    t4Vector moved = cameraPos - mLastCameraPosition[view];
+    mLastCameraPosition[view] = cameraPos;
+
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    graphics->PushDrawState();
+    graphics->SetDefaultDrawState();
+    graphics->SetDepthMask(1);
+    graphics->SetDrawLayer(7);
+    if (cSnowfallToggles::m_TestAdditive) {
+        graphics->SetBlendMode(7);
+    } else {
+        graphics->SetBlendMode(5);
+    }
+    graphics->SetAlphaSort(2, 0);
+    graphics->SetTexture(graphics->getEffectTexMap(8), 0);
+    t4Matrix viewMatrix = graphics->UnknownVirtual35();
+    t4Vector origin = t4Vector::Origin;
+    t4Vector direction = SSXApp->Game->ViewMan->getCurrentView()->Direction;
+    float dx = direction.x * 0.6f + -0.5f;
+    float dy = direction.y * 0.6f + -0.5f;
+    float dz = direction.z * 0.6f + -0.5f;
+    for (int i = 0; i < 12; i++) {
+        cSnowBox* box = mSnowBoxes[i];
+        if (box && box->mViewNum == view) {
+            box->updateForCameraPosition(moved);
+            mSnowBoxes[i]->render(viewMatrix, dx, dy, dz);
+        }
+    }
+    graphics->PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("visualfx/snowfall", readFromReplayFrame__9cSnowFallP14cBxReplayFrame);
 #ifdef SKIP_ASM
