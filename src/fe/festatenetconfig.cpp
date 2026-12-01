@@ -2372,7 +2372,7 @@ void cFEStateNetConfig::func_001B4CD8()
     tRect rect;
     t3Vector scale;
     t3Vector size;
-    func_00255F20(D_004A2EB8, D_004A1B90[D_004A1B80]);
+    cCommSystem::mCommSystem->func_00255F20(D_004A1B90[D_004A1B80]);
     Unknown6D4 = D_004A2EBC;
     if (Unknown6D4 > 4) {
         Unknown6D4 = 4;

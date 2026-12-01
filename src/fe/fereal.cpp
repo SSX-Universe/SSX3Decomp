@@ -98,7 +98,6 @@ INCLUDE_ASM("fe/fereal", update__7cRealFE);
 // The movie being played (as a movie play flag), the files of the movies the front end plays and the last
 // one's two sound tracks (see docs/unnamed_symbols.md).
 extern int D_004A19D0;
-extern int D_004A29EC;
 extern const char* D_00441248[];
 extern const char* D_0044124C[];
 extern const char* D_00441250[];
@@ -183,7 +182,7 @@ void cRealFE::update()
         if (SSXApp->FEAsyncManager != 0) {
             SSXApp->FEAsyncManager->Update();
         }
-        if (D_004A29EC != 0) {
+        if (EnableOnline) {
             ConnMan.func_00263828();
             reinterpret_cast<cGameConnMan*>(UnknownB5ABC)->func_00263CF0();
             if (D_004A3028 != 0) {

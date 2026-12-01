@@ -23,6 +23,8 @@ public:
     void update();
     static void construct();
     static void destroy();
+    // Stores func_003F3BC8(name, ...) in a global (0x4A2EBC) and returns true; the debug menu passes "mc0:" (unnamed).
+    bool func_00255F20(const char* name);
     int getNetConnError() const { return mNetConnError; }
     void netConnConnect(int netConn);
     void netConnDisconnect();
@@ -57,13 +59,11 @@ public:
     static NetConfigRecT mNetConns[10];
 };
 
-// Reads the network settings list of a memory card (unnamed).
-void func_00255F20(int handle, const char* path);
+
 
 // The listed settings are 0x100-byte records at 0x00536790; these point at their two strings.
 extern char D_00536794[10][0x100]; // names
 extern char D_005367D2[10][0x100]; // titles, in UTF-8
-extern int D_004A2EB8; // the handle func_00255F20 takes
 extern int D_004A2EBC; // how many it listed
 
 #endif /* NETWORK_COMMSYSTEM_H */

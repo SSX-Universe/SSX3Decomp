@@ -134,7 +134,7 @@ void LobbyMan::func_0025B608(int state, int tag, const char* request, LobbyApiCa
 
 INCLUDE_ASM("online/lobbyman", func_0025B650__8LobbyMan);
 
-INCLUDE_ASM("online/lobbyman", func_0025B688);
+INCLUDE_ASM("online/lobbyman", func_0025B688__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025B6D8__8LobbyMani);
 
@@ -421,7 +421,7 @@ INCLUDE_ASM("online/lobbyman", func_00260F10__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_00260F80__8BuddyMan);
 
-INCLUDE_ASM("online/lobbyman", func_00261008);
+INCLUDE_ASM("online/lobbyman", func_00261008__8BuddyMan);
 
 INCLUDE_ASM("online/lobbyman", func_00261058__8BuddyMan);
 #ifdef SKIP_ASM

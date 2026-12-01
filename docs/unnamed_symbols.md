@@ -656,3 +656,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `func_001276F0__7cPlayer` (0x001276F0) and `func_00127848__7cPlayer` (0x00127848): getControlCmd's helpers; the index of the first of the Trick1-15 / UberGrind1-4 inputs that is on, or -1.
 
+- fe/debugfe (cDebugMenuScreen ctor, 2026-12-01): `LobbyMan::func_0025B688` (static) resets and deletes the LobbyMan instance, then destroys cGameComm if it exists; `BuddyMan::func_00261008` (static) shuts down and deletes the BuddyMan instance. `cCommSystem::func_00255F20(const char*)` ignores this, stores func_003F3BC8(name, D_00536790, 10) in $gp-0x234 and returns true; the debug menu passes "mc0:" (D_004A12B0). cDebugMenuScreen 0x8C34 (index into cSSXAudio::Unknown60A4) and 0x8C44 are PS2-only members with no PSP name.

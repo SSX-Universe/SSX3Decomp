@@ -235,7 +235,7 @@ void cCommSystem::freeCommMsgElem(tCommMsgElem* elem)
 }
 #endif
 
-INCLUDE_ASM("network/commsystem", func_00255F20__FiPCc);
+INCLUDE_ASM("network/commsystem", func_00255F20__11cCommSystemPCc);
 
 INCLUDE_ASM("network/commsystem", netConnConnect__11cCommSystemi);
 #ifdef SKIP_ASM
