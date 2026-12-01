@@ -7,7 +7,10 @@
 // The state of vtable D_0046B570, a cFEMemCard. The class has no known symbols; the name is a placeholder.
 class cFEStateMemCard : public cFEMemCard {
 public:
+    cFEStateMemCard(cUIEngine* engine); // allocated as "cFEStateMemCard" (cStartScreen::load)
     virtual void onCreateScreen();
+
+    /* 0x22C */ char Unknown22C[0x1C]; // size 0x248 (cStartScreen::load allocates it)
 };
 
 #endif /* FE_FESTATEMEMCARD_H */

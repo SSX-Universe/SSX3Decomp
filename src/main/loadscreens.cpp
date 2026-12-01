@@ -1,5 +1,10 @@
 #include "common.h"
+#include "render/2drender.h"
+#include "render/graphicsman.h"
 #include "eamath.h"
+#include "fe/festatememcard.h"
+#include "fe/feinput.h"
+#include "fe/felocale.h"
 #include "_Unknown/cPreStartScreen.h"
 #include "main/loadscreens.h"
 #include "bx/memman.h"
@@ -77,6 +82,25 @@ void cFadeScreen::update()
 #endif
 
 INCLUDE_ASM("main/loadscreens", drawFade__11cFadeScreen);
+#ifdef SKIP_ASM
+// Darkens the whole screen by the fade's progress (fully black a fifth of a second in); returns true once black.
+int cFadeScreen::drawFade()
+{
+    if (FadeTimer > 0.0f) {
+        cGraphicsMan::TheGraphicsMan->PushDrawState();
+        cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
+        cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(-1.0f, -1.0f, 1.0f, 1.0f, 0.0f, 1.0f, false, false);
+        cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(31);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0);
+        float alpha = bracket(0.0f, FadeTimer * 5.0f, 1.0f);
+        D_004A28AC->drawRect(t2Vector(-1.0f, -1.0f), t2Vector(1.0f, 1.0f), tARGB(alpha, 0.0f, 0.0f, 0.0f), 0.0f);
+        cGraphicsMan::TheGraphicsMan->PopDrawState();
+        return alpha >= 1.0f;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", update__14cLoadIndicator);
 #ifdef SKIP_ASM
@@ -343,7 +367,27 @@ cStartScreen::cStartScreen(eStartScreenType type)
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00232B28);
+INCLUDE_ASM("main/loadscreens", load__12cStartScreen);
+#ifdef SKIP_ASM
+// Builds the start screen's own UI engine (the "su" screens) and opens on the memory card check or, for the
+// progressive-scan start, its prompt.
+void cStartScreen::load()
+{
+    cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
+    mEngine = new ("UIEngine", 0x100, 0) cUIEngine;
+    mEngine->loadFile("data/ui/su");
+    mEngine->setLocaleInterface(SSXApp->FELocale);
+    mEngine->setInput(new ("GLUIInput", 0x100, 0) cFEInput);
+    mEngine->setFontInterface(SSXApp->FontInterface);
+    if (meStartScreen_type == eStartScreen_Legal) {
+        cUIState* state = new ("cFEStateMemCard", 0, 0) cFEStateMemCard(mEngine);
+        mEngine->getStateStack()->push(state);
+    } else if (meStartScreen_type == eStartScreen_Progressive) {
+        cUIState* state = new ("cFEStateProgressive", 0, 0) cFEStateProgressive(mEngine);
+        mEngine->getStateStack()->push(state);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", gainFocus__12cStartScreen);
 #ifdef SKIP_ASM
@@ -405,7 +449,7 @@ bool cStartScreen::render()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00232E20);
+INCLUDE_ASM("main/loadscreens", load__15cGameLoadScreen);
 
 INCLUDE_ASM("main/loadscreens", loadTexture__15cGameLoadScreen);
 #ifdef SKIP_ASM
@@ -505,7 +549,7 @@ void cGameLoadScreen::update()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", cFELoadScreen_load);
+INCLUDE_ASM("main/loadscreens", load__13cFELoadScreen);
 
 INCLUDE_ASM("main/loadscreens", func_00233640);
 

@@ -2,6 +2,7 @@
 #define MAIN_LOADSCREENS_H
 
 #include "common.h"
+#include "ui/uistate.h"
 #include "_Unknown/cAppModule.h"
 #include "fe/fadescreen.h"
 #include "argb.h"
@@ -102,10 +103,17 @@ enum eStartScreenType {
 };
 
 // A start-up screen (PSP layout). Size 0x1C.
+// The start screen's progressive-scan prompt state (allocation tag; its methods aren't placed yet). Size 0x48.
+class cFEStateProgressive : public cUIState {
+public:
+    cFEStateProgressive(cUIEngine* engine) : cUIState(engine) {}
+};
+
 class cStartScreen : public cFadeScreen {
 public:
     cStartScreen(eStartScreenType type);
     virtual ~cStartScreen();
+    virtual void load();
     void purge();
     int loseFocus();
     void gainFocus();

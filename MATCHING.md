@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,936 | 52.53% |
+| Matching | 7,938 | 52.55% |
 | Partial | 218 | 1.44% |
-| Not started | 6,953 | 46.03% |
+| Not started | 6,951 | 46.01% |
 | **Total** | **15,107** | |
 
-Code matched: 1,203,328 of 3,330,556 bytes (36.13%).
+Code matched: 1,204,240 of 3,330,556 bytes (36.16%).
 
 ## Per-file summary
 
@@ -72,6 +72,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `fe/debugfe` | 42 | 1 | 10 | 53 |
 | `fe/festatecharsetup` | 38 | 5 | 0 | 43 |
+| `main/loadscreens` | 41 | 0 | 4 | 45 |
 | `online/sharedloginman` | 41 | 0 | 4 | 45 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
@@ -79,7 +80,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `sound/speechsys` | 37 | 3 | 3 | 43 |
 | `camera/trigger/triggeralgorithms` | 39 | 0 | 15 | 54 |
-| `main/loadscreens` | 39 | 0 | 6 | 45 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `scripter/bxscriptengine` | 38 | 0 | 2 | 40 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
@@ -27549,7 +27549,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-39 matching, 0 partial, 6 not started (45 total)
+41 matching, 0 partial, 4 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27580,6 +27580,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPreStartScreen::update` | Matching | 99.62% | 320 |
 | `cGameLoadScreen::loadTexture` | Matching | 99.53% | 536 |
 | `cPreGameLoadScreen::update` | Matching | 99.52% | 216 |
+| `cFadeScreen::drawFade` | Matching | 99.21% | 544 |
+| `cStartScreen::load` | Matching | 98.12% | 368 |
 | `cStartScreen::render` | Matching | 96.57% | 120 |
 | `cGameLoadScreen::render` | Matching | 96.57% | 120 |
 | `cGameLoadScreen::gainFocus` | Matching | 96.00% | 104 |
