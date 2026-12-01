@@ -23,5 +23,7 @@ void func_00266CD8();
 void func_00266D58(void* voip, unsigned int address);
 // Called right after func_00266D58.
 void func_00266E30(void* voip);
+// Stops the VoIP session if there is one (calls func_003F6B50 and clears the object's +0x4).
+void func_00266E88(void* voip);
 
 #endif /* ONLINE_VOIPMAN_H */

@@ -55,6 +55,8 @@ public:
     void postInitBE();
     // Unnamed; see docs/unnamed_symbols.md.
     void func_0014EB08();
+    // PSP name and order (after backupCharProfile); like the PSP it starts with cBEProfileLib's restoreCharProfile.
+    void restoreCharProfile(int player);
 };
 
 #endif /* BE_BEINTNETWORK_H */

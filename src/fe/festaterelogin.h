@@ -1,0 +1,16 @@
+#ifndef FE_FESTATERELOGIN_H
+#define FE_FESTATERELOGIN_H
+
+#include "common.h"
+#include "fe/festatenetcreate.h"
+
+// "cFEStateRelogin", 0x6D4 bytes (retail vtable 0x00468050): the login screen the front end starts on after an online
+// race (cRealFE::loadStartState). Named from its allocation tag and the July 17 vtable. Only what decompiled code uses
+// is declared.
+class cFEStateRelogin : public cFEStateLogin {
+public:
+    cFEStateRelogin(cUIEngine* engine);
+    virtual ~cFEStateRelogin();
+};
+
+#endif /* FE_FESTATERELOGIN_H */

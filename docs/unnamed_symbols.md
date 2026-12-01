@@ -214,6 +214,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - func_002A4040, func_00295028(int, int), func_00295628(int, int, int, int, int) (cSSXAudio members, sound unit): called in that order by cSSXAudio::RestartEvent after ResetAudioVariables; each of the first two returning nonzero skips the rest.
 - `0x00266DF8` `func_00266DF8(void*)` and `0x004A33F4` `D_004A33F4` (gp+0x304): cGameComm::displayError passes the global to the function when it is set (the PSP calls stopSyncInput at that point).
 - `0x00266D58` `func_00266D58(void*, unsigned int)` and `0x00266E30` `func_00266E30(void*)`: called on `D_004A33F4` by fe/debugfe func_0017D0A8 once its network channel is up, the first with the local address (VoIP setup, by their place after online/voipman). Declared in online/voipman.h.
+- `0x00266E88` `func_00266E88(void*)`: called on `D_004A33F4` by cRealFE::loadStartState (after an online race) just before func_00266DF8; stops the VoIP session if the object has one (func_003F6B50, then clears +0x4). Declared in online/voipman.h.
 - `0x00258CB0` `cGameComm::func_00258CB0()`: called by displayError before it drops the connection.
 - D_004A11C8: small-data instance pointer of an unnamed back end interface (by its place in cBELibrary::~cBELibrary, slot 9 of eBE_Interface; slot 13 was cBERewardInterface::instance).
 - `func_00136F30__14cWipeoutMotion`, `func_00137138__14cWipeoutMotion`: called first by cWipeoutMotion::step and
