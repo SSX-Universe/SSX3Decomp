@@ -230,7 +230,7 @@ inline tquat tquat::operator*(const t4Vector& q) const
 inline t4Vector tquat::xform(const t4Vector& v) const
 {
     t4Vector result;
-    asm volatile("lqc2 $vf4, %1\n"
+    asm("lqc2 $vf4, %1\n"
                  "lqc2 $vf5, %2\n"
                  "vsub.w $vf8, $vf8, $vf8\n"
                  "vopmula.xyz ACC, $vf4, $vf5\n"
@@ -244,7 +244,8 @@ inline t4Vector tquat::xform(const t4Vector& v) const
                  "vmaddw.xyz $vf8, $vf7, $vf0w\n"
                  "sqc2 $vf8, %0"
                  : "=m"(result)
-                 : "m"(*this), "m"(v));
+                 : "m"(*this), "m"(v)
+                 : "memory");
     return result;
 }
 
@@ -896,6 +897,9 @@ struct tPose {
     // The pose with a transform matrix's position and rotation (in bx/math3d).
     tPose(const t4Matrix& m);
 
+    // Moves P by v turned by Q (PSP tPose::translate).
+    void translate(const t4Vector& v) { P += static_cast<const tquat&>(Q).xform(v); }
+    inline void rotate(const t4Vector& axis, float angle); // defined in animation/animmodel.h
     // PSP tPose::operator==: the rotation, then the position.
     bool operator==(const tPose& other) const { return Q == other.Q && P == other.P; }
 
