@@ -3,6 +3,13 @@
 #include "bx/appman.h"
 #include "render/graphicsman.h"
 #include "scripter/ssxscriptengine.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "worldpainter/worldpainterman.h"
+#include "eamath.h"
+
+// Sets up the screen UVs the transitions draw with.
+void FigureOutTransitionUVs();
 
 extern void* D_004A3B1C;
 
@@ -82,7 +89,15 @@ bool cTransitionMan::StartTransition(eTransitionInitiator initiator, cTransition
 }
 #endif
 
-INCLUDE_ASM("visualfx/transitionman", func_002E44C8);
+INCLUDE_ASM("visualfx/transitionman", StartTransitionIn__14cTransitionMan20eTransitionInitiatorP14cTransitionObjff);
+#ifdef SKIP_ASM
+// Starts a transition that only has a way in.
+bool cTransitionMan::StartTransitionIn(eTransitionInitiator initiator, cTransitionObj* transition, float inTime,
+                                       float holdTime)
+{
+    return StartTransition(initiator, transition, 0, inTime, holdTime, 0.0f, false, 0);
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", StartTransitionOut__14cTransitionMan20eTransitionInitiatorP14cTransitionObjf);
 #ifdef SKIP_ASM
@@ -191,6 +206,66 @@ void cTransitionMan::update()
 #endif
 
 INCLUDE_ASM("visualfx/transitionman", render__14cTransitionMan);
+#ifdef SKIP_ASM
+// Grabs the screen once the way in is over, then draws the playing transition as a full-screen overlay.
+void cTransitionMan::render()
+{
+    if (mViewIndex != SSXApp->Game->ViewMan->getCurrentViewNum()) {
+        return;
+    }
+    FigureOutTransitionUVs();
+    cGraphicsMan* graphicsMan = D_004A5B80;
+    if (!mbPlayingTransition) {
+        return;
+    }
+    float time = mfCurrentTime;
+    if (mRequestingScreenGrab && mfInTime + mfHoldTime <= time) {
+        graphicsMan->TakeScreenGrab(mScreenGrabHandle);
+        mRequestingScreenGrab = false;
+    }
+    float alpha;
+    cTransitionObj* transition;
+    if (!mTransitionIn) {
+        alpha = 1.0f - (time - mfHoldTime) / mfOutTime;
+        transition = mTransitionOut;
+    } else if (time < mfInTime || !mTransitionOut) {
+        alpha = time / mfInTime;
+        transition = mTransitionIn;
+    } else if (time < mfInTime + mfHoldTime) {
+        alpha = 1.0f;
+        transition = mTransitionIn;
+    } else {
+        alpha = 1.0f - (time - (mfInTime + mfHoldTime)) / mfOutTime;
+        transition = mTransitionOut;
+    }
+    alpha = bracket(0.0f, alpha, 1.0f);
+    if (0.93f <= alpha) {
+        cWorldPainterMan::reset();
+    }
+    graphicsMan->PushDrawState();
+    graphicsMan->PushViewport();
+    graphicsMan->PushView();
+    graphicsMan->IdentityView();
+    graphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
+    graphicsMan->SetDrawLayer(GM_DRAWLAYER_TRAIL);
+    graphicsMan->SetDepthMask(1);
+    graphicsMan->SetPixelTest(2, 0, 0x14);
+    graphicsMan->SetBlendMode(5);
+    graphicsMan->SetTextureClamp(3);
+    graphicsMan->SetAlphaSort(2, 0);
+    if (mUsingScreenGrab) {
+        graphicsMan->SetTexture(mScreenGrabHandle.mTextureId, 0);
+    } else {
+        graphicsMan->SetTexture(-1, 0);
+    }
+    if (!(mUsingScreenGrab && mRequestingScreenGrab)) {
+        transition->Draw(alpha);
+    }
+    graphicsMan->PopView();
+    graphicsMan->PopViewport();
+    graphicsMan->PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", OnStartObjectUse__14cTransitionMani);
 #ifdef SKIP_ASM
@@ -259,7 +334,21 @@ void* cTransitionObj::operator new(unsigned int size)
 }
 #endif
 
-INCLUDE_ASM("visualfx/transitionman", func_002E4D30);
+INCLUDE_ASM("visualfx/transitionman", __dl__14cTransitionObjPv);
+#ifdef SKIP_ASM
+// Gives a buffer back.
+void cTransitionObj::operator delete(void* memory)
+{
+    if (memory) {
+        for (int i = 0; i < 4; i++) {
+            if (mBuffer[i] == memory) {
+                mbBufferUsed[i] = false;
+                return;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionObj);
 #ifdef SKIP_ASM
