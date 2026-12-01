@@ -70,6 +70,7 @@ public:
     virtual void onCreateScreen();
     virtual int func_001A8E40(int event, void* data);
     virtual bool onGainTransition(bool gain);
+    virtual bool onLoseTransition();
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
