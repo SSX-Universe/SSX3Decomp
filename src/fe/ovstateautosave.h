@@ -9,6 +9,7 @@ class cOVState_AUTOSAVE : public cFEMemCard {
 public:
     virtual bool onInputBegin(cUIInput* input);
     virtual void onCreateScreen();
+    cOVState_AUTOSAVE();
     cOVState_AUTOSAVE(cUIEngine* engine, int parentScreen);
     virtual ~cOVState_AUTOSAVE();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
