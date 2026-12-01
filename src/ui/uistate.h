@@ -42,6 +42,7 @@ public:
     void setExplicit(bool isExplicit) { mExplicit = isExplicit; }
     void setMode(unsigned char mode) { mMode = mode; }
     void setUserNum(char userNum);
+    char getUserNum() const; // PSP name
     unsigned char getMode() const { return mMode; }
     bool isPopup() const { return mIsPopup; }
     void setPopup(bool isPopup) { mIsPopup = isPopup; }

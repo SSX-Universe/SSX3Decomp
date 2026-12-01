@@ -70,7 +70,13 @@ void cUIState::setUserNum(char userNum)
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", func_003A5B00);
+INCLUDE_ASM("ui/uistate", getUserNum__C8cUIState);
+#ifdef SKIP_ASM
+char cUIState::getUserNum() const
+{
+    return mUserNum;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", onPopupEvent__8cUIStateP8cUIStateUi);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,136 | 53.86% |
+| Matching | 8,137 | 53.86% |
 | Partial | 237 | 1.57% |
-| Not started | 6,734 | 44.58% |
+| Not started | 6,733 | 44.57% |
 | **Total** | **15,107** | |
 
-Code matched: 1,269,712 of 3,330,616 bytes (38.12%).
+Code matched: 1,269,720 of 3,330,616 bytes (38.12%).
 
 ## Per-file summary
 
@@ -141,6 +141,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racecontroller` | 18 | 0 | 1 | 19 |
 | `movie/ps2/ps2videodriver` | 18 | 0 | 7 | 25 |
 | `render/irradiance` | 17 | 1 | 5 | 23 |
+| `ui/uistate` | 18 | 0 | 2 | 20 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
@@ -149,7 +150,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/movieplayer` | 16 | 1 | 2 | 19 |
 | `render/font` | 16 | 1 | 4 | 21 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
-| `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ai/control/spincontrol` | 14 | 2 | 3 | 19 |
 | `ai/motion/wipeoutmotion` | 15 | 1 | 2 | 18 |
 | `be/bedbprofile` | 15 | 1 | 3 | 19 |
@@ -30016,7 +30016,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistate`
 
-17 matching, 0 partial, 3 not started (20 total)
+18 matching, 0 partial, 2 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30029,6 +30029,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIState::onScreenEvent(cUIScreen *, unsigned int)` | Matching | 100.00% | 8 |
 | `cUIState::getParentState` | Matching | 100.00% | 8 |
 | `cUIState::setUserNum(char)` | Matching | 100.00% | 8 |
+| `cUIState::getUserNum(void) const` | Matching | 100.00% | 8 |
 | `cUIState::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 8 |
 | `cUIState::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
 | `cUIState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
