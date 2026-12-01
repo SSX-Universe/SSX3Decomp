@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,073 | 53.44% |
-| Partial | 232 | 1.54% |
-| Not started | 6,802 | 45.03% |
+| Matching | 8,079 | 53.48% |
+| Partial | 233 | 1.54% |
+| Not started | 6,795 | 44.98% |
 | **Total** | **15,107** | |
 
-Code matched: 1,263,240 of 3,330,556 bytes (37.93%).
+Code matched: 1,264,544 of 3,330,556 bytes (37.97%).
 
 ## Per-file summary
 
@@ -169,6 +169,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uidef` | 14 | 0 | 2 | 16 |
+| `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `ui/uitext` | 14 | 0 | 1 | 15 |
 | `ui/uitextscroll` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
@@ -188,7 +189,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/intersect` | 10 | 1 | 1 | 12 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `object/animnode` | 11 | 0 | 3 | 14 |
-| `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
@@ -210,6 +210,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldsphere` | 7 | 2 | 0 | 9 |
 | `main/aivisualeffectsmenu` | 9 | 0 | 3 | 12 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
+| `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
@@ -284,7 +285,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
-| `object/spline3d` | 5 | 0 | 4 | 9 |
 | `object/spring` | 5 | 0 | 0 | 5 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
@@ -28732,11 +28732,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/spline3d`
 
-5 matching, 0 partial, 4 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSpline::getPos(float, t4Vector &, t4Vector &, t4Vector &)` | Matching | 100.00% | 216 |
 | `cSpline::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 200 |
+| `cSplineSegment::isVisible(void) const` | Matching | 99.98% | 200 |
+| `cSplineSegment::getPos(float, t4Vector &, t4Vector &, t4Vector &) const` | Matching | 98.94% | 376 |
+| `cSpline::isVisible(void) const` | Matching | 98.51% | 272 |
 | `cSpline::draw(tARGB const &)` | Matching | 97.80% | 184 |
 | `cSpline::init(tResourceID)` | Matching | 97.06% | 136 |
 | `cSpline::calcLength` | Matching | 95.00% | 80 |
@@ -31055,7 +31059,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uimenu`
 
-11 matching, 0 partial, 3 not started (14 total)
+13 matching, 1 partial, 0 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31065,9 +31069,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIMenu::getNext` | Matching | 100.00% | 248 |
 | `cUIMenu::getPrev` | Matching | 100.00% | 240 |
 | `cUIMenu::onInputChangeItem(unsigned char)` | Matching | 100.00% | 360 |
+| `cUIMenu::setScrollBar(cUIScrollBar *)` | Matching | 100.00% | 8 |
 | `cUIMenu::findFirstHighlightable(unsigned char)` | Matching | 100.00% | 200 |
 | `cUIMenu::setSelected(cUIThing *, bool)` | Matching | 98.86% | 352 |
 | `cUIMenu::setSelectedByIndex(unsigned char)` | Matching | 98.81% | 336 |
+| `cUIMenu::reverseFindFirstHighlightable(unsigned char)` | Matching | 98.28% | 232 |
+| `cUIMenu::onInput(cUIInput const *)` | Partial | 98.00% | 1696 |
 | `cUIMenu::render2D(float, float)` | Matching | 97.92% | 192 |
 | `cUIMenu::setScrollableMenu(unsigned char)` | Matching | 94.44% | 72 |
 
