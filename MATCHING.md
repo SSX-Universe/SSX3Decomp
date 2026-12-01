@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,957 | 52.67% |
+| Matching | 7,973 | 52.78% |
 | Partial | 220 | 1.46% |
-| Not started | 6,930 | 45.87% |
+| Not started | 6,914 | 45.77% |
 | **Total** | **15,107** | |
 
-Code matched: 1,217,080 of 3,330,556 bytes (36.54%).
+Code matched: 1,221,920 of 3,330,556 bytes (36.69%).
 
 ## Per-file summary
 
@@ -222,6 +222,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/riderspheretree` | 8 | 0 | 1 | 9 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
+| `render/ps2bezierman` | 8 | 0 | 11 | 19 |
 | `scripter/datamanager` | 8 | 0 | 2 | 10 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
@@ -247,6 +248,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/meshanimnode` | 6 | 1 | 2 | 9 |
 | `object/railmodifier` | 6 | 1 | 3 | 10 |
 | `object/texflipmodifier` | 6 | 1 | 1 | 8 |
+| `render/beziercache` | 7 | 0 | 3 | 10 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
@@ -263,6 +265,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/fromfrontchasealgo` | 6 | 0 | 0 | 6 |
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
+| `intersect/worldline` | 5 | 1 | 0 | 6 |
 | `object/flexbridgenode` | 4 | 2 | 4 | 10 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
@@ -298,7 +301,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `object/boostnode` | 3 | 1 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
-| `render/ps2bezierman` | 4 | 0 | 15 | 19 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
@@ -1334,7 +1336,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/aifwddiff` | 1 | 0 | 0 | 1 |
-| `intersect/worldline` | 0 | 1 | 5 | 6 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
 | `mem/memblock` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
@@ -27206,10 +27207,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldline`
 
-0 matching, 1 partial, 5 not started (6 total)
+5 matching, 1 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWorldLine::UnTransform` | Matching | 100.00% | 24 |
+| `cWorldLine::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 99.97% | 280 |
+| `cWorldLine::Transform(t4Matrix const &, float)` | Matching | 98.61% | 288 |
+| `cWorldLine::IsInBoxTransformed(t3Vector const &, t3Vector const &) const` | Matching | 98.53% | 272 |
+| `cWorldLine::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 97.50% | 160 |
 | `cWorldLine::cWorldLine(t4Vector const &, t4Vector const &, float, tIntPrecision)` | Partial | 96.73% | 392 |
 
 ### `intersect/worldrider`
@@ -28902,7 +28908,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/beziercache`
 
-0 matching, 0 partial, 10 not started (10 total)
+7 matching, 0 partial, 3 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownBezierCache::func_003737D0` | Matching | 100.00% | 512 |
+| `tUnknownBezierCache::func_003739D0` | Matching | 100.00% | 600 |
+| `tUnknownBezierCache::func_00373C28(t3Vector const &, float const (*)[4][4], t3Vector const &, t3Vector &)` | Matching | 100.00% | 640 |
+| `tUnknownBezierCache::func_00374298(tPatchRecord const *, t2Vector *, int)` | Matching | 100.00% | 424 |
+| `tUnknownBezierCache::func_00374440(tPatchRecord const *, t2Vector *, int)` | Matching | 100.00% | 216 |
+| `tUnknownBezierCache::func_00373EA8(t4Vector const &, float const (*)[4][4], t4Vector const &, t3Vector &)` | Matching | 99.45% | 728 |
+| `tUnknownBezierCache::tUnknownBezierCache(void)` | Matching | 94.44% | 72 |
 
 ### `render/bezierman`
 
@@ -29156,12 +29172,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2bezierman`
 
-4 matching, 0 partial, 15 not started (19 total)
+8 matching, 0 partial, 11 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2BezierMan::Purge` | Matching | 100.00% | 96 |
+| `cPS2BezierMan::func_0038D638` | Matching | 100.00% | 40 |
 | `func_0038D660()` | Matching | 100.00% | 8 |
+| `cPS2BezierMan::func_0038CA08(tPatchRecord *)` | Matching | 99.96% | 104 |
+| `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool)` | Matching | 99.93% | 56 |
+| `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 99.06% | 424 |
 | `cPS2BezierMan::Reset` | Matching | 87.50% | 32 |
 | `cPS2BezierMan::ClearPatches` | Matching | 83.33% | 24 |
 
