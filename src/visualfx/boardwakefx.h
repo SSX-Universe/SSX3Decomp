@@ -55,6 +55,7 @@ public:
     void reset();
     void createSeg(const tSurfData* surface, const t4Vector& pos);
     void fillCurrentSeg(const t4Vector& pos, const t4Vector& unused, float extraVelocityFactor);
+    bool IsWakeActive();
     t4Vector GetChunkySprayVelocity();
 
     /* 0x04 */ int mNumWakeLines;
