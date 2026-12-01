@@ -19,7 +19,7 @@ void cFEStateBuyAttrib::updateCostPerLevel()
         sprintf(name, "cost%d", i);
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (text) {
-            text->setAsciiString(getDollarString(econ->func_00150E50(mExperienceLevel[i] - 1)));
+            text->setAsciiString(getDollarString(econ->getAttribCost(mExperienceLevel[i] - 1)));
             if (mExperienceLevel[i] > 10) {
                 text->setVisible(false);
             }

@@ -6,12 +6,30 @@
 #include "be/beintplayer.h"
 #include "be/belibrary.h"
 
+// The price of each attribute level (no source name).
+struct tUnknownAttributeCost {
+    /* 0x0 */ int Level;
+    /* 0x4 */ int Cost;
+};
+
+// What each medal is worth at a location, in hundreds (no source name). Size 0x14.
+struct tUnknownMedalCash {
+    /* 0x00 */ int Location;
+    /* 0x04 */ int Cash[4];
+};
+
+extern tUnknownAttributeCost D_00440550[10];
+extern tUnknownMedalCash D_004405A0[17];
+
 // Back-end interface to the riders' money. Only the members decompiled so far are declared.
 class cBEEconInterface : public cBEInterface {
 public:
-    int func_00150E50(int level); // see docs/unnamed_symbols.md
+    bool getPeakPass(int profile, eBECharacters character, eBEPeakID peak, bool pass);
+    bool buyAttribute(int profile, eBECharacters character, int attribute); // attribute: a tBEStatDB index
+    int getAttribCost(int level);
+    bool sellAttribute(int profile, eBECharacters character, int attribute);
+    int getCashReward(int medal, int location, int gameEvent);
     // Sets, adds to and adds to the current rider's money (players 0 and 1 only).
-    int func_00151040(int medal, int location, int gameEvent); // the cash for a medal, by its use
     void func_00150A58(int profile, int character, int money);
     int func_00150A90(int profile, int character, int amount);
     int func_00150AE0(int rider, int amount);

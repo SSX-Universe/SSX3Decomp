@@ -406,7 +406,7 @@ int cBENewRaceInterface::getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00145630);
+INCLUDE_ASM("be/beintnewrace", func_00145630__19cBENewRaceInterfaceii);
 
 INCLUDE_ASM("be/beintnewrace", getPeakSplitTimePoints__C19cBENewRaceInterface12eBEGameEventii);
 #ifdef SKIP_ASM
