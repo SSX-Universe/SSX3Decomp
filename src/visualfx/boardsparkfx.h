@@ -10,6 +10,10 @@
 // at 0x0 (its in-charge ctor __13cBoardSparkFXi builds the cRider at 0xB0). 0xB0 bytes without cRider.
 class cBoardSparkFX : virtual public cRider {
 public:
+    void update();
+    // Unnamed: what cRiderHandler::resetRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
+    void func_002DAA78(); // reset
+    void func_002DB478(); // render
     /* 0x04 */ char Unknown04[0xAC];
 };
 

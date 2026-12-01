@@ -50,6 +50,9 @@ struct tUnknownBoardTrailVertex {
 // PSP names are used.
 class cBoardTrailFX : virtual public cRider {
 public:
+    // Unnamed: what cRiderHandler::updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
+    void func_002E8938(); // update
+    void func_002EA480(); // render
     void reset();
     /* 0x04 */ float LeftRandWidth;
     /* 0x08 */ float RightRandWidth;

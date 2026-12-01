@@ -10,7 +10,7 @@ INCLUDE_RODATA("visualfx/boardsparkfx", D_00487598);
 
 INCLUDE_RODATA("visualfx/boardsparkfx", D_004875A8);
 
-INCLUDE_ASM("visualfx/boardsparkfx", func_002DAA78);
+INCLUDE_ASM("visualfx/boardsparkfx", func_002DAA78__13cBoardSparkFX);
 
 INCLUDE_ASM("visualfx/boardsparkfx", update__13cBoardSparkFX);
 

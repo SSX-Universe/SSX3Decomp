@@ -9,6 +9,10 @@
 // at 0x0 (its in-charge ctor __8cPunchFXi builds the cRider at 0xB0). 0xB0 bytes without cRider.
 class cPunchFX : virtual public cRider {
 public:
+    void update();
+    // Unnamed: what cRiderHandler::resetRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
+    void func_002F1148(); // reset
+    void func_002F1510(); // render
     /* 0x04 */ char Unknown04[0xAC];
 };
 
