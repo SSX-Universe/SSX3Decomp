@@ -16,6 +16,10 @@ public:
     void startLaunchIntoAir(const t4Vector& launchPos, const t4Vector& launchVel, float terminalVel);
     void initLaunch(const t4Vector& launchPos, const t4Vector& launchVel);
     void updateFlightPath(float timeStep, t4Vector& position, t4Vector& velocity);
+    void land(const t4Vector& position, const t4Vector& velocity);
+    // Advances a position and velocity by one 60th of a second; returns the new speed.
+    float simOneTick(const t4Vector& position, const t4Vector& velocity, t4Vector& newPosition, t4Vector& newVelocity);
+    void simStep();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
     bool isSimDone() const { return SimState == 1 || SimState == 3; }
@@ -29,7 +33,8 @@ public:
     /* 0x20 */ t4Vector GuessLandNormal;
     /* 0x30 */ tResourceID GuessLandPatchRID;
     /* 0x34 */ t2Vector GuessLandPatchUV;
-    /* 0x3C */ char Unknown3C[0x14];
+    /* 0x3C */ char Unknown3C[0x4];
+    /* 0x40 */ t4Vector ApexPos; // PSP getApexPos
     /* 0x50 */ t4Vector CurSimPos;
     /* 0x60 */ t4Vector CurSimVel;
     /* 0x70 */ t4Vector PrevTickPos;

@@ -1332,3 +1332,9 @@ first (in the `beqz` delay slot, in v0) and does the `andi` of the extracted fie
 word first, and in three blocks takes `beqzl` with a copy of the next block's `lui` in the delay slot. No change
 with `+=`, `setDrawLayer(mAttr.mLayer + layer)`, operand order, a reference or pointer to `mAttr`, int or uchar
 inline getters and setters, or `unsigned char`/`unsigned short` bitfield types (`int` and `unsigned long` are worse).
+## ai/airpredictor: simStep__13cAirPredictor (99.50%)
+The only code difference: retail keeps the address of the line's first endpoint (sp+0x40) in s5 and of the
+second (sp+0x30) in s6; ours swaps the two registers (the stack slots and all values agree). Tried: other
+declaration orders and split declarations for the two endpoints, a reference to the first one, and building the
+extension with the compound operators; the others move the stack slots or add copies.
+
