@@ -2,10 +2,53 @@
 #include "be/bedbbolt.h"
 #include "realmem.h"
 #include "be/belibrary.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("be/bedbbolt", func_0014BE70__14cUnknownBoltDB);
 
-INCLUDE_ASM("be/bedbbolt", func_0014C068);
+INCLUDE_ASM("be/bedbbolt", func_0014C068__14cUnknownBoltDB);
+#ifdef SKIP_ASM
+// Builds each character's tables by bolt ID: the bolt's index, and under each parent the number of bolts and
+// the first one's index.
+void cUnknownBoltDB::func_0014C068()
+{
+    int last = D_004A11E8; // no bolt ID reaches it
+    Unknown018 = reinterpret_cast<char*>(new (D_0045A610, 0, 0) short[D_004A11E8 * 90]);
+    short* table = reinterpret_cast<short*>(Unknown018);
+    for (int i = 0; i < 30; i++) {
+        Unknown11C[i] = table;
+        table += D_004A11E8;
+    }
+    for (int i = 0; i < 30; i++) {
+        Unknown194[i] = table;
+        table += D_004A11E8;
+    }
+    for (int i = 0; i < 30; i++) {
+        Unknown4DC[i] = table;
+        int count = D_004A11E8;
+        table += count;
+        MEM_fill(Unknown4DC[i], 0, count * sizeof(short));
+    }
+    for (int i = 0; i < mTotalNumCharBolts; i++) {
+        Unknown4DC[mpCharBolts[i].CharID][mpCharBolts[i].BoltID] = i;
+    }
+    for (int i = 0; i < 30; i++) {
+        MEM_fill(Unknown194[i], 0, D_004A11E8 * sizeof(short));
+        MEM_fill(Unknown11C[i], 0, D_004A11E8 * sizeof(short));
+    }
+    for (int i = 0; i < mTotalNumCharBolts; i++) {
+        int parent = mpCharBolts[i].ParentBoltID;
+        int charID = mpCharBolts[i].CharID;
+        if (parent != -1) {
+            Unknown11C[charID][parent]++;
+            if (last != parent) {
+                last = parent;
+                Unknown194[charID][parent] = i;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014C2B0__14cUnknownBoltDB);
 #ifdef SKIP_ASM

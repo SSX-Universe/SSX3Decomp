@@ -876,6 +876,7 @@ func_0014BDC8__16cBEBoltInterfaceiii = 0x0014BDC8; //type:func
 func_0014BE00__16cBEBoltInterfaceiii = 0x0014BE00; //type:func
 func_0014BE38__16cBEBoltInterfaceiii = 0x0014BE38; //type:func
 func_0014BE70__14cUnknownBoltDB = 0x0014BE70; //type:func
+func_0014C068__14cUnknownBoltDB = 0x0014C068; //type:func
 func_0014C2B0__14cUnknownBoltDB = 0x0014C2B0; //type:func
 func_0014C320__14cUnknownBoltDB = 0x0014C320; //type:func
 func_0014C3C8__14cUnknownBoltDB = 0x0014C3C8; //type:func
