@@ -93,6 +93,7 @@ public:
     virtual ~cFEStateReadMessagePopup();
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool firstTime);
+    virtual bool onLoseTransition();
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
