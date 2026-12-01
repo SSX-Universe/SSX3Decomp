@@ -198,8 +198,10 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
         mpBuyText = static_cast<cUIText*>(widget);
         if (mCanSwitchMode) {
             bool equipping = mMode == 1;
-            unsigned int id = GetHashValue32(equipping ? "kT_CMNEquipGear" : "kT_CMNBuyGear");
-            mpBuyText->setUnicodeStringByID(id);
+            if (equipping)
+                mpBuyText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
+            else
+                mpBuyText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
         } else {
             widget->setVisible(false);
         }
