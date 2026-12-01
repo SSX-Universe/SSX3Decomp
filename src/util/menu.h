@@ -563,6 +563,29 @@ public:
     /* 0x670 */ bool Normalize;
 };
 
+// A graph of draggable points, edited with the stick. Nothing in the game creates one, and its real
+// name isn't known. Size 0x44.
+class cUnknownGraphMenuItem : public cMenuItem {
+public:
+    cUnknownGraphMenuItem(int numPoints, int lockedX, int lockedY, int order, t2Vector* points,
+                          const t2Vector& min, const t2Vector& max);
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+    void gainFocus(tMIGainFocus from);
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ int NumPoints;
+    /* 0x1C */ int LockedX;       // bit n set: point n can't be moved sideways
+    /* 0x20 */ int LockedY;       // bit n set: point n can't be moved up or down
+    /* 0x24 */ int CurrentPoint;
+    /* 0x28 */ t2Vector* Points;
+    /* 0x2C */ t2Vector Min;
+    /* 0x34 */ t2Vector Max;
+    /* 0x3C */ int Order;         // 1 or -1 keeps the y values rising or falling; 0 leaves them free
+    /* 0x40 */ int Editing;
+};
+
 inline cFont& cMenuItem::getFont()
 {
     return *Menu->MenuSys->Font;
