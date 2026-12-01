@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,939 | 52.55% |
-| Partial | 219 | 1.45% |
-| Not started | 6,949 | 46.00% |
+| Matching | 7,945 | 52.59% |
+| Partial | 218 | 1.44% |
+| Not started | 6,944 | 45.97% |
 | **Total** | **15,107** | |
 
-Code matched: 1,204,760 of 3,330,556 bytes (36.17%).
+Code matched: 1,206,776 of 3,330,556 bytes (36.23%).
 
 ## Per-file summary
 
@@ -64,11 +64,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `render/bxps2tex` | 42 | 4 | 2 | 48 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
+| `fe/fefullkeyboard` | 44 | 1 | 4 | 49 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `camera/race/racealgorithms` | 38 | 6 | 4 | 48 |
-| `fe/fefullkeyboard` | 44 | 0 | 5 | 49 |
-| `fe/festatecharequip` | 38 | 6 | 3 | 47 |
+| `fe/festatecharequip` | 40 | 4 | 3 | 47 |
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `fe/debugfe` | 42 | 1 | 10 | 53 |
 | `fe/festatecharsetup` | 38 | 5 | 0 | 43 |
@@ -220,6 +220,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `intersect/riderspheretree` | 8 | 0 | 1 | 9 |
+| `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
 | `scripter/datamanager` | 8 | 0 | 2 | 10 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
@@ -293,7 +294,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
-| `intersect/worldsphtree` | 4 | 0 | 4 | 8 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `object/boostnode` | 3 | 1 | 0 | 4 |
@@ -25360,7 +25360,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fefullkeyboard`
 
-44 matching, 0 partial, 5 not started (49 total)
+44 matching, 1 partial, 4 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25396,6 +25396,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::handleMovementDownFromLast(bool)` | Matching | 98.00% | 200 |
 | `cKeyboardPopup::AddAsciiEdit(char)` | Matching | 98.00% | 200 |
 | `cKeyboardPopup::onWidgetCreate(cUIThing *)` | Matching | 97.83% | 264 |
+| `cKeyboardPopup::updateViewable(bool)` | Partial | 97.73% | 856 |
 | `cKeyboardPopup::handleMovementDownFromQuickKeyRow(bool)` | Matching | 97.50% | 160 |
 | `cKeyboardPopup::handleMovementUpFromLast(bool)` | Matching | 97.50% | 160 |
 | `cKeyboardPopup::onUpdate` | Matching | 97.00% | 136 |
@@ -25664,7 +25665,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharequip`
 
-38 matching, 6 partial, 3 not started (47 total)
+40 matching, 4 partial, 3 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25686,9 +25687,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::updateHeading(int)` | Matching | 99.75% | 176 |
 | `cFEStateCharEquip::func_0019A3D0` | Matching | 99.52% | 200 |
 | `cFEStateCharEquip::func_0019AD18(int)` | Matching | 99.43% | 696 |
+| `cFEStateCharEquip::func_0019A798` | Matching | 99.40% | 544 |
 | `cFEStateCharEquip::onInputBegin(cUIInput *)` | Matching | 99.18% | 496 |
+| `cFEStateCharEquip::onWidgetCreate(cUIThing *)` | Matching | 99.06% | 1048 |
 | `cFEStateCharEquip::func_0019AA08` | Matching | 98.91% | 368 |
-| `cFEStateCharEquip::onWidgetCreate(cUIThing *)` | Partial | 98.76% | 1048 |
 | `cFEStateCharEquip::func_0019BA60(int)` | Matching | 98.75% | 320 |
 | `cFEStateCharEquip::func_0019BD48(int)` | Matching | 98.71% | 312 |
 | `cFEStateCharEquip::func_0019A098(char const *)` | Matching | 98.62% | 328 |
@@ -25703,7 +25705,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::func_0019A308` | Matching | 97.76% | 200 |
 | `cFEStateCharEquip::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 97.65% | 376 |
 | `cFEStateCharEquip::func_0019C7E8(tUnknownEquipItem *)` | Matching | 97.11% | 152 |
-| `cFEStateCharEquip::func_0019A798` | Partial | 96.90% | 544 |
 | `cFEStateCharEquip::func_0019B518` | Matching | 96.88% | 128 |
 | `cFEStateCharEquip::func_0019B598` | Matching | 96.88% | 128 |
 | `cFEStateCharEquip::func_0019ACA0` | Matching | 96.63% | 120 |
@@ -27219,14 +27220,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldsphtree`
 
-4 matching, 0 partial, 4 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldSphTree::IsInBoxTransformed(t3Vector const &, t3Vector const &) const` | Matching | 100.00% | 408 |
 | `cWorldSphTree::GetIdealParam(void) const` | Matching | 100.00% | 56 |
+| `cWorldSphTree::UnTransform` | Matching | 100.00% | 16 |
+| `cWorldSphTree::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 160 |
+| `cWorldSphTree::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 160 |
 | `cWorldSphTree::cWorldSphTree(bxSphereTree *, bool)` | Matching | 99.84% | 248 |
 | `cWorldSphTree::Transform(t4Matrix const &, float)` | Matching | 96.15% | 104 |
+| `cWorldSphTree::~cWorldSphTree(void)` | Matching | 95.00% | 88 |
 
 ### `libc/ctime`
 
