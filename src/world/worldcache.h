@@ -13,7 +13,10 @@ struct tPatchRecord {
     /* 0x0 */ char Unknown0[0x8];
     /* 0x8 */ short m_sSurfaceType;
     /* 0xA */ short m_sSurfaceFlags;
-    /* 0xC */ char UnknownC[0x144];
+    /* 0xC */ char UnknownC[0x4];
+    /* 0x10 */ t2Vector m_fMapScale[2]; // the PSP's float m_fMapScale[4]: a start and a size
+    /* 0x20 */ t2Vector m_fUV0[4]; // the PSP's float m_fUV0[2][4]: the four corners
+    /* 0x40 */ char Unknown40[0x110];
     /* 0x150 */ tResourceID m_RID;
     /* 0x154 */ char Unknown154[0x4];
     /* 0x158 */ t3Vector m_fvMin;
