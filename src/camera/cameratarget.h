@@ -24,7 +24,7 @@ public:
     virtual t4Vector getLastGroundNormal();
     virtual void unknownSlot10(); // getHandplantSplineTangent
     virtual void unknownSlot11(); // getHandplantTarget
-    virtual void unknownSlot12(); // getTotalAirTime
+    virtual float getTotalAirTime(); // slot 12 (PSP name)
     virtual void unknownSlot13(); // getRemainingAirTime
     virtual void unknownSlot14(); // getApexPos
     virtual void unknownSlot15(); // getApexTime
