@@ -599,3 +599,5 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `func_00116938(int)` returns a trick name's display string from the D_0043D160 table (declared in fe/festatecharsetup.cpp, symbol func_00116938__Fi). `cUIText::func_003A1030(t3Vector&)` (0x3A1030) gets the text's width and height from its font's textExtent.
 - cFEStateUberTrick::func_00183DE0 fills the uber trick list for the selected grab and lays out the button instructions.
 - `func_00266CA0__Fv` / `func_00266CD8__Fv` (online/voipman): create and destroy the cVoipMan object D_004A33F4 (class name from its allocation tag).
+- ai/rider `0x0011B2C0` `func_0011B2C0()`: fills the float[2][3][4][2] terminal velocity table `D_004A6310` (km/h) that cRider::updateTerminalVelocity interpolates, indexed [speed attribute end][surface step][boost warp step][crouch].
+- ai/rider `0x00122048` `func_00122048()`: gives cGraphicsMan::SetIrradiance an irradiance built from a null position. No jal reaches it; the PSP class lists SetRiderFXLights after SetRiderLights, which may be this.

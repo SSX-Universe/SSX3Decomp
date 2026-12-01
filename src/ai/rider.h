@@ -269,7 +269,11 @@ public:
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
     /* 0x4D4 */ char Unknown4D4[0x4];
     /* 0x4D8 */ float TotalPathDistance;
-    /* 0x4DC */ char Unknown4DC[0xD0];
+    /* 0x4DC */ char Unknown4DC[0xC0];
+    /* 0x59C */ int Unknown59C; // 0x59C-0x5A8 are cleared by initAlways
+    /* 0x5A0 */ int Unknown5A0; // also cleared by updateTerminalVelocity on the ground
+    /* 0x5A4 */ int Unknown5A4;
+    /* 0x5A8 */ int Unknown5A8;
     /* 0x5AC */ bool RidingFlexRail; // PSP 0x11B9
     /* 0x5B0 */ int DangerLevel; // PSP 0x11BC
     /* 0x5B4 */ float VertAngle; // PSP 0x11C0
