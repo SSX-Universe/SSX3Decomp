@@ -151,10 +151,20 @@ def cmd_setup(args):
     print(f"next: cd {path} && . venv/bin/activate && DECOMP_AGENT={name} python3 scripts/agent_client.py next")
 
 
+GENERATED = ("MATCHING.md", "docs/progress.svg")
+
+
+def restore_generated():
+    """configure.py, ninja and check regenerate MATCHING.md and docs/progress.svg in the worktree. They are the
+    reviewer's job: put them back to HEAD so they never block next, a rebase or a commit."""
+    git("checkout", "-q", "HEAD", "--", *GENERATED, check=False)
+
+
 def cmd_next(args):
     if os.path.exists(TASK_FILE):
         t = json.load(open(TASK_FILE))
         sys.exit(f"you already have task {t['id']} ({t['symbol']}); submit, giveup or release it first")
+    restore_generated()
     if git("status", "--porcelain"):
         sys.exit("worktree has uncommitted changes; clean it up first")
     want = f"&task={int(args[args.index('--task') + 1])}" if "--task" in args else ""
@@ -249,6 +259,7 @@ def cmd_submit(args):
     # Rebase onto the local main (synced from GitHub) so the reviewer can merge it cleanly. On a conflict the
     # commit is undone and the changes are left in the worktree to resolve; then rebuild, check and submit again.
     if git("rev-parse", "--verify", "-q", "main", check=False):
+        restore_generated()
         before = git("rev-parse", "HEAD~1")
         r = subprocess.run(["git", *ident, "rebase", "-q", "main"], cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0 and resolve_symbols_conflict(ident):
@@ -277,6 +288,7 @@ def cmd_submit(args):
                 sys.exit("no longer a MATCH after rebasing onto main (nothing was submitted). Your changes are in the "
                          "worktree on top of main: fix, check and submit again.")
             matched, percent = matched2, percent2
+    restore_generated()
     # Last guard: whatever put them back (the pre-commit hook outside an agent/* branch, a manual commit), the
     # submitted commit must not carry the generated reports. Restore them from the parent and amend.
     if git("diff", "--name-only", "HEAD~1", "HEAD", "--", *generated_files, check=False):
