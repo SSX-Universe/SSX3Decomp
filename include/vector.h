@@ -531,6 +531,8 @@ struct tBoundBox {
         MaxPoint.z = max.z;
         MaxPoint.w = 1.0f;
     }
+    // The box between two corners (PSP signature).
+    tBoundBox(const t4Vector& min, const t4Vector& max) : MinPoint(min), MaxPoint(max) {}
     tBoundBox(const t4Vector& point)
     {
         MinPoint = point;

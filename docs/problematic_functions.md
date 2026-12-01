@@ -1294,3 +1294,11 @@ Same code. Two differences:
   camera-delta temporary; and it loads cSnowfallToggles::m_TestAdditive after the draw-layer store, ours before.
   Same draw-state settings, calls and box loop.
 - **Tried:** the direction copy in its own block scope (no change).
+## camera/trigger/cameratriggerman: checkCollisions__17cCameraTriggerManR6cRider (98.37%)
+
+- **Differs:** retail computes &ActiveTriggerList[view] twice (for clearFlags and again for the callback, after
+  loading the nash pointer); ours keeps the first in s0. That shifts a few registers, and four of the inlined
+  octant queries' spilled values sit in other stack slots. The query (all eight octants, inlined through
+  nash::Nash::intersect) and the exit/enter processing are the same.
+- **Tried:** member assignment of the callback (98.4%, kept), an aggregate initialiser (93.2%), the aggregate
+  after a nash local (93.8%).

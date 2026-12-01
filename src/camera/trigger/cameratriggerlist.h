@@ -4,6 +4,7 @@
 #include "common.h"
 #include "eamath.h"
 #include "util/comm/commendian.h"
+#include "object/flexrailnode.h"
 
 class cCTVolume;
 class cCTBoundObj;
@@ -193,12 +194,10 @@ int get_camboundobj(char** buffer, cCTBoundObj*& boundObj); // still in an asm s
 int readAction(char** buffer, cCTAction*& action, int version);
 
 // A trigger's node in the spatial tree (a cTypedSpaceNode in the PSP build). Size 0x10.
-class cCTNode {
+class cCTNode : public cTypedSpaceNode {
 public:
-    cCTNode() { Unknown8 = 4; }
+    cCTNode() { type = kSNT_CameraTrigger; }
 
-    /* 0x0 */ char Unknown0[0x8];
-    /* 0x8 */ int Unknown8; // set to 4 by the constructor
     /* 0xC */ tCameraTrigger* Trigger;
 };
 

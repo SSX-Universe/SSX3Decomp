@@ -12,8 +12,8 @@ Snapshot as of 2026-12-01.
 | | Count | % of total |
 |---|---|---|
 | Matching | 7,936 | 52.53% |
-| Partial | 217 | 1.44% |
-| Not started | 6,954 | 46.03% |
+| Partial | 218 | 1.44% |
+| Not started | 6,953 | 46.03% |
 | **Total** | **15,107** | |
 
 Code matched: 1,203,328 of 3,330,556 bytes (36.13%).
@@ -96,8 +96,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxmusic` | 31 | 3 | 6 | 40 |
 | `animation/rideranimbase` | 32 | 1 | 0 | 33 |
 | `replay/frame` | 33 | 0 | 1 | 34 |
+| `camera/trigger/cameratriggerman` | 31 | 1 | 2 | 34 |
 | `fe/ovstates` | 30 | 2 | 5 | 37 |
-| `camera/trigger/cameratriggerman` | 31 | 0 | 3 | 34 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `ui/uiscreen` | 30 | 0 | 3 | 33 |
@@ -25082,7 +25082,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-31 matching, 0 partial, 3 not started (34 total)
+31 matching, 1 partial, 2 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25103,6 +25103,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraTriggerMan::doTriggerAction(cCTAction *, cRider &)` | Matching | 99.50% | 904 |
 | `cCameraTriggerMan::setTriggers(int)` | Matching | 99.35% | 624 |
 | `cCameraTriggerMan::func_0016CA18` | Matching | 99.11% | 456 |
+| `cCameraTriggerMan::checkCollisions(cRider &)` | Partial | 98.37% | 3768 |
 | `cCameraTriggerStack::recordExitGetNext(unsigned int, bool *, unsigned int *)` | Matching | 97.92% | 192 |
 | `cCameraTriggerMan::cCameraTriggerMan(void)` | Matching | 97.06% | 136 |
 | `cCameraTriggerMan::init` | Matching | 95.00% | 80 |

@@ -12,8 +12,18 @@ class cSimpleTube;
 struct tIntersectInfo;
 
 // What a space node stands for. Only the values used by decompiled code are listed.
+// What an octree node stands for (PSP enum).
 enum eSpaceNodeType {
-    kSNT_FlexRail = 3, // PSP name
+    kSNT_Error = 0,
+    kSNT_SplineSegment = 1,
+    kSNT_Rail = 2,
+    kSNT_FlexRail = 3,
+    kSNT_CameraTrigger = 4,
+    kSNT_AudioVolume = 5,
+    kSNT_Light = 6,
+    kSNT_FogVol = 7,
+    kSNT_Halo = 8,
+    kSNT_Num = 9,
 };
 
 // An octree node tagged with what it stands for (PSP layout). Size 0xC.

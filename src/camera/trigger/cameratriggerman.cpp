@@ -387,6 +387,52 @@ bool cCameraTriggerStack::recordExitGetNext(unsigned int id, bool* haveNext, uns
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", checkCollisions__17cCameraTriggerManR6cRider);
+#ifdef SKIP_ASM
+// 98.4%: same code; retail recomputes &ActiveTriggerList[view] after the clearFlags call and keeps two loop
+// values in other stack slots (see docs/problematic_functions.md).
+// Finds the triggers a local human rider is inside. Each one it has left plays its exit action, or, while
+// triggers are still around it, the entry action of the one now on top; each new one plays its entry action.
+void cCameraTriggerMan::checkCollisions(cRider& rider)
+{
+    bool localHuman = rider.Human && rider.Local;
+    if (!localHuman) {
+        return;
+    }
+    int view = rider.ViewIndex;
+    ActiveTriggerList[view].clearFlags();
+    cBXNash* nash = SSXApp->Game->getNash();
+    CameraCollisionCallback callback;
+    callback.list = &ActiveTriggerList[view];
+    callback.rider = &rider;
+    nash->intersect(callback, tBoundBox(rider.getPosition(), rider.getPosition()));
+
+    cActiveTriggerNode* node = ActiveTriggerList[view].begin();
+    while (node) {
+        if (node->IsActiveFlag) {
+            node = node->getNext();
+            continue;
+        }
+        tCameraTrigger* trigger = node->getTrigger();
+        bool haveNext;
+        unsigned int next;
+        if (CameraTriggerStack[view].recordExitGetNext(trigger->TriggerID, &haveNext, &next)) {
+            doTriggerAction(trigger->ExitAction, rider);
+        } else if (haveNext) {
+            tCameraTrigger* top = ActiveTriggerList[view].find(next);
+            if (top) {
+                doTriggerAction(top->EnterAction, rider);
+            }
+        }
+        node = ActiveTriggerList[view].remove(node);
+    }
+    for (node = ActiveTriggerList[view].begin(); node; node = node->getNext()) {
+        if (node->IsNewFlag) {
+            CameraTriggerStack[view].recordEnter(node->getTrigger()->TriggerID);
+            doTriggerAction(node->getTrigger()->EnterAction, rider);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", doTriggerAction__17cCameraTriggerManP9cCTActionR6cRider);
 #ifdef SKIP_ASM

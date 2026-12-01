@@ -4,6 +4,9 @@
 #include "common.h"
 #include "wscript/wscriptman.h"
 #include "camera/trigger/cameratriggerlist.h"
+#include "camera/trigger/cameratriggervolumes.h"
+#include "intersect/nash.h"
+#include "ai/rider.h"
 
 class cCTAction;
 
@@ -57,6 +60,30 @@ public:
     tCameraTrigger* find(unsigned int triggerID);
 
     /* 0x0 */ cActiveTriggerNode* Head;
+};
+
+// The nash query callback of cCameraTriggerMan::checkCollisions: marks the triggers the rider is inside as active
+// in the list, adding the ones it has just entered (the name is retail's; the members are its stack layout).
+struct CameraCollisionCallback {
+    void operator()(const nash::Cell& cell) const
+    {
+        for (nash::Node* node = cell.nodesinside[2].head; node; node = node->next) { // 2: typed space nodes
+            if (static_cast<cTypedSpaceNode*>(node)->type == kSNT_CameraTrigger) {
+                tCameraTrigger* trigger = static_cast<cCTNode*>(node)->Trigger;
+                if (trigger->Volume->containsPoint(rider->getPosition())) {
+                    cActiveTriggerNode* active = list->find(trigger);
+                    if (active) {
+                        active->flagActive(true);
+                    } else {
+                        list->add(trigger);
+                    }
+                }
+            }
+        }
+    }
+
+    /* 0x0 */ cActiveTriggerList* list;
+    /* 0x4 */ cRider* rider;
 };
 
 class cCameraTriggerMan {
