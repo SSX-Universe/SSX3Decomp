@@ -1359,3 +1359,9 @@ extension with the compound operators; the others move the stack slots or add co
 copying the options (one register copied into a second) and clears them with `movz`/`movn`; ours builds them with
 `sltu`/`sltiu` and saves one register fewer. Tried: int and bool flags initialised first (either order, chained or
 copied from each other) and cleared with `if` or a ternary, which reach 91.70%.
+## be/belibrary: `writeToData__10cBELibraryPv` (93.24%) and `readFromData__10cBELibraryPv` (89.98%)
+Same copies, sizes, order and calls. The differences are in how the registers of the inlined `memcpy` copies are
+allocated (retail keeps the buffer pointer in a1 for the first copy; ours uses another register, and in
+readFromData ours keeps `data` in a saved register from the start, 16 bytes shorter). Tried: a second pointer
+variable for the first copy, `unsigned char*`, advancing the pointer inside the next call, inline and template
+pack helpers, a packer struct, and the memcpy return value.
