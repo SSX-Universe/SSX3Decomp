@@ -650,19 +650,18 @@ void cFEStateCharEquip::func_0019A4E8(bool delay)
                     Unknown95C = 0x14;
                 else
                     Unknown95C = 1;
-                char* buffer = Unknown960;
                 const char* file = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
                                        ->func_0014B700(mCategory);
                 char* extension = strrchr(file, '.');
                 int length = extension - file - 1;
-                strncpy(buffer, file, length);
-                buffer[length] = 0;
-                for (; *name; name++) {
-                    if (static_cast<unsigned char>(*name) - '0' < 10u) {
-                        sprintf(buffer, "%s_%s%s", buffer, name, extension);
+                strncpy(Unknown960, file, length);
+                Unknown960[length] = 0;
+                while (*name) {
+                    if (*name >= '0' && *name <= '9')
                         break;
-                    }
+                    name++;
                 }
+                sprintf(Unknown960, "%s_%s%s", Unknown960, name, extension);
             }
         }
     }
