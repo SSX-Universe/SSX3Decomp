@@ -210,8 +210,8 @@ def init_queue():
                 if addrs:
                     partial_addr[addrs[0]] = (unit, sym)   # tasks renamed since keep their address
                     partial_size[sym] = len(addrs)
-    reopened = 0
-    for row in conn.execute("SELECT id, symbol, state, address FROM tasks").fetchall():
+    reopened = noted = 0
+    for row in conn.execute("SELECT id, symbol, state, address, notes FROM tasks").fetchall():
         hit = partial_addr.get((row["address"] or "").upper())
         if row["symbol"] in partials or hit:
             if hit and row["symbol"] != hit[1]:
@@ -224,6 +224,12 @@ def init_queue():
                 add_note(conn, row["id"], "manager", "partial on main: open for an improved version "
                          "(see docs/problematic_functions.md)")
                 reopened += 1
+            elif "partial on main" not in (row["notes"] or ""):
+                # a partial whose task never closed (merged under another lead task): mark it the same way, so
+                # the queue doesn't offer it as a fresh function
+                add_note(conn, row["id"], "manager", "partial on main: open for an improved version "
+                         "(see docs/problematic_functions.md)")
+                noted += 1
         elif row["state"] in ("open", "claimed", "stuck") and row["symbol"] not in present:
             conn.execute("UPDATE tasks SET state='done' WHERE id=?", (row["id"],))
     # A partial that never had a task (decompiled by hand, or placed after the queue was built) gets one.
@@ -240,6 +246,8 @@ def init_queue():
         reopened += 1
     if reopened:
         print(f"reopened {reopened} task(s) of partial functions")
+    if noted:
+        print(f"marked {noted} open task(s) as partials already on main")
     conn.commit()
     print(f"queue: {added} added, {updated} refreshed")
     stats(conn)

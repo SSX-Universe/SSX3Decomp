@@ -130,6 +130,9 @@ tMIR cBoolMenuItem::input()
   the "Inline asm in the shared math headers" entry of docs/problematic_functions.md: that it is how the
   original was written is a reasoned guess, not confirmed. Nowhere else: no inline asm to force code
   generation in game code.
+- The one other exception: EE instructions that GCC can never generate (`sync`, and `ei`/`di` if they come up)
+  go through the macros in `include/eeasm.h` (`EE_SYNC()`), never loose inline asm in a .cpp. Add a macro
+  there only for an instruction like that; anything GCC could produce itself must be written as C++.
 - Use C++ casts in new code: `static_cast` between related classes (`static_cast<cUIThread*>(node->next())`),
   `reinterpret_cast` for pointer/integer reinterpretation. Avoid C-style casts.
 - Keep the statement order needed for a match, but otherwise write the most natural form. Split long
