@@ -324,6 +324,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/speedboostfx` | 3 | 0 | 3 | 6 |
 | `ai/control/ubergrindcontrol` | 2 | 0 | 2 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
+| `be/bestate` | 2 | 0 | 7 | 9 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
@@ -341,6 +342,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/angerfx` | 2 | 0 | 3 | 5 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
 | `visualfx/playerindicatorfx` | 2 | 0 | 3 | 5 |
+| `visualfx/ps2lensfx` | 2 | 0 | 2 | 4 |
 | `visualfx/trickboostfx` | 2 | 0 | 3 | 5 |
 | `worldpainter/worldpainterlayer` | 2 | 0 | 2 | 4 |
 | `_Unknown/AddToTail` | 1 | 0 | 0 | 1 |
@@ -426,8 +428,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cAsyncSys_ASYNCSYS_GetCurrOperationUserHandle` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAvaSplineModifier_setBoundBox` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBENewRaceInterface_getCmdLineTrack` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBEPostRaceState_getState` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBEPreRaceState_getState` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERaceState_getState` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERules_reset` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXLoadIndicator_DeInit` | 1 | 0 | 0 | 1 |
@@ -526,7 +526,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cInstanceNode_update` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_updateNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cKeyboardPopup_onLoseTransition` | 1 | 0 | 0 | 1 |
-| `_Unknown/cLensFxMan_construct` | 1 | 0 | 0 | 1 |
 | `_Unknown/cLightMan_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cListNode_destroyListNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cListOpOnInput_onListNode` | 1 | 0 | 0 | 1 |
@@ -585,7 +584,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cPS2GraphicsMan_PageFlip` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2GraphicsMan_WaitVSync` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2GridMesh_SetScale` | 1 | 0 | 0 | 1 |
-| `_Unknown/cPS2LensFxMan_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2MemCard_GetStatus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2MemCard_IsAvailable` | 1 | 0 | 0 | 1 |
 | `_Unknown/cParticleNode_dtor` | 1 | 0 | 0 | 1 |
@@ -2261,22 +2259,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/cBEPostRaceState_getState`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBEPostRaceState::getState(eBE_State)` | Matching | 99.41% | 88 |
-
-### `_Unknown/cBEPreRaceState_getState`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBEPreRaceState::getState(eBE_State)` | Matching | 99.41% | 88 |
-
 ### `_Unknown/cBERaceState_getState`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3181,14 +3163,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cKeyboardPopup::onLoseTransition` | Matching | 100.00% | 8 |
 
-### `_Unknown/cLensFxMan_construct`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLensFxMan::construct` | Matching | 92.14% | 56 |
-
 ### `_Unknown/cLightMan_ctor`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3712,14 +3686,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2GridMesh::SetScale(float)` | Matching | 83.17% | 24 |
-
-### `_Unknown/cPS2LensFxMan_ctor`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPS2LensFxMan::cPS2LensFxMan(void)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/cPS2MemCard_GetStatus`
 
@@ -6146,34 +6112,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001561B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001562B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00156390`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001564B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00156510`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001565C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001566E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00156750`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -15057,14 +14995,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002EC450`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002EC478`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002ECCB8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -23197,6 +23127,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEProfileLib::func_00156810` | Matching | 100.00% | 72 |
 | `cBEProfileLib::copy(cBEProfileLib const *)` | Matching | 99.97% | 248 |
 
+### `be/bestate`
+
+2 matching, 0 partial, 7 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEPostRaceState::getState(eBE_State)` | Matching | 99.41% | 88 |
+| `cBEPreRaceState::getState(eBE_State)` | Matching | 99.41% | 88 |
+
 ### `be/bestatepost`
 
 1 matching, 0 partial, 1 not started (2 total)
@@ -30796,6 +30735,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cPlayerIndicatorFX::cPlayerIndicatorFX(int)` | Matching | 99.46% | 336 |
 | `cPlayerIndicatorFX::~cPlayerIndicatorFX(void)` | Matching | 98.35% | 352 |
+
+### `visualfx/ps2lensfx`
+
+2 matching, 0 partial, 2 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2LensFxMan::cPS2LensFxMan(void)` | Matching | 92.86% | 56 |
+| `cLensFxMan::construct` | Matching | 92.14% | 56 |
 
 ### `visualfx/punchfx`
 

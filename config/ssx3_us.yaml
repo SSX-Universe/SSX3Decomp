@@ -364,15 +364,7 @@ segments:
       - [0x56a50, cpp, be/beintaggression]
       - [0x570a0, cpp, _Unknown/func_001560A0]  # needs to be sorted
       - [0x571b0, cpp, _Unknown/func_001561B0]  # needs to be sorted
-      - [0x572b8, cpp, _Unknown/func_001562B8]  # needs to be sorted
-      - [0x57338, cpp, _Unknown/cBEPostRaceState_getState]  # needs to be sorted
-      - [0x57390, cpp, _Unknown/func_00156390]  # needs to be sorted
-      - [0x574b0, cpp, _Unknown/func_001564B0]  # needs to be sorted
-      - [0x57510, cpp, _Unknown/func_00156510]  # needs to be sorted
-      - [0x57570, cpp, _Unknown/cBEPreRaceState_getState]  # needs to be sorted
-      - [0x575c8, cpp, _Unknown/func_001565C8]  # needs to be sorted
-      - [0x576e8, cpp, _Unknown/func_001566E8]  # needs to be sorted
-      - [0x57750, cpp, _Unknown/func_00156750]  # needs to be sorted
+      - [0x572b8, cpp, be/bestate]
       - [0x577b8, cpp, be/beprofilelib]
       - [0x57950, cpp, _Unknown/func_00156950]  # needs to be sorted
       - [0x57988, cpp, _Unknown/func_00156988]  # needs to be sorted
@@ -2784,10 +2776,7 @@ segments:
       - [0x1ece20, cpp, _Unknown/func_002EBE20]  # needs to be sorted
       - [0x1ecf48, cpp, _Unknown/func_002EBF48]  # needs to be sorted
       - [0x1ed060, cpp, _Unknown/func_002EC060]  # needs to be sorted
-      - [0x1ed3e0, cpp, _Unknown/cLensFxMan_construct]  # needs to be sorted
-      - [0x1ed418, cpp, _Unknown/cPS2LensFxMan_ctor]  # needs to be sorted
-      - [0x1ed450, cpp, _Unknown/func_002EC450]  # needs to be sorted
-      - [0x1ed478, cpp, _Unknown/func_002EC478]  # needs to be sorted
+      - [0x1ed3e0, cpp, visualfx/ps2lensfx]
       - [0x1ed9d0, cpp, visualfx/boltonfx]
       - [0x1edcb8, cpp, _Unknown/func_002ECCB8]  # needs to be sorted
       - [0x1edf78, cpp, _Unknown/func_002ECF78]  # needs to be sorted

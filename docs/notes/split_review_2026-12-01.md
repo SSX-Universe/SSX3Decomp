@@ -146,3 +146,15 @@ retail range's unique strings are looked up in July 17 and the hits fall in one 
   func_001FDBF0 (0x1FDB78-0x1FDC30), the text-pict helpers (0x1E92A8-0x1E9A30), cBXLoadIndicator
   (0x1F30C0-0x1F3700), and cOVStateHUD1P's methods (0x1E9A30-0x1F30C0), which July 17 puts in ovstatehud.cpp,
   while our fe/ovstatehud unit (0x21CBA0) only holds the HUD and standings screens' ctors and dtors.
+
+## be/bestate, visualfx/ps2lensfx (2026-12-02)
+
+- be/bestate = 0x1562B8-0x1567B8 (up to beprofilelib): cBEPostRaceState and cBEPreRaceState (getState,
+  getInterface and their helpers). July 17's bestate.cpp function shares its "BEPreRace" strings with
+  func_001562B8 and cBEPreRaceState::getState. The two functions before (0x1560A0, 0x1561B0: getProfileIndex /
+  getCharacterID callers) stay outside.
+- visualfx/ps2lensfx = 0x2EC3E0-0x2EC9D0 (up to boltonfx): cLensFxMan::construct (it news a cPS2LensFxMan with
+  the "LensFX" tag, as July 17's ps2lensfx.cpp function does), cPS2LensFxMan's ctor and dtor and func_002EC478.
+- Not split (thin evidence): util/statemachine, ai/topspeed, ai/riderpath, sound/icepick/worldtrigger,
+  online/setupman, fe/feridermanager, object/fencenode, sound/midisys: the retail gaps between their July 17
+  neighbours hold several unnamed classes with no clear first function.
