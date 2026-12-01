@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 // The ground motion's saved state (PSP names, 4-byte bool). Size 0x18.
 class cGroundMotionState {
 public:
@@ -30,6 +32,8 @@ public:
     float getDigForce(const tSurfData* surfData, float edge, float speed, float lean);
     // The push of the snow at a depth (positive is above the surface). The last argument is unused.
     float getSnowForce(const tSurfData* surfData, float depth, float depthSpeed, float arg3);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_MOTION_GROUNDMOTION_H */
