@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,725 | 51.14% |
-| Partial | 192 | 1.27% |
-| Not started | 7,190 | 47.59% |
+| Matching | 7,742 | 51.25% |
+| Partial | 194 | 1.28% |
+| Not started | 7,171 | 47.47% |
 | **Total** | **15,107** | |
 
-Code matched: 1,127,448 of 3,330,556 bytes (33.85%).
+Code matched: 1,130,376 of 3,330,556 bytes (33.94%).
 
 ## Per-file summary
 
@@ -46,6 +46,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
 | `ai/rider` | 67 | 5 | 33 | 105 |
 | `fe/fememcard` | 64 | 0 | 3 | 67 |
+| `be/beintplayer` | 63 | 0 | 0 | 63 |
 | `sound/ssxAudio` | 61 | 2 | 20 | 83 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
 | `fe/festatenetmainmenu` | 56 | 3 | 29 | 88 |
@@ -53,7 +54,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/visualeffectsmenu` | 58 | 0 | 22 | 80 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
 | `fe/ovstatemap` | 53 | 3 | 3 | 59 |
-| `be/beintplayer` | 55 | 0 | 8 | 63 |
 | `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
 | `replay/replay` | 53 | 2 | 0 | 55 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
@@ -201,6 +201,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbreward` | 9 | 0 | 5 | 14 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
 | `fe/ovstatenewrecord` | 9 | 0 | 5 | 14 |
+| `intersect/worldsphere` | 7 | 2 | 0 | 9 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
@@ -719,6 +720,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116930` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0013C5E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0013C618` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001406C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140708` | 1 | 0 | 0 | 1 |
@@ -5416,11 +5419,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0013C5E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRailslideMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_0013C618`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRailslideMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_0013C650`
 
@@ -24113,7 +24124,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintplayer`
 
-55 matching, 0 partial, 8 not started (63 total)
+63 matching, 0 partial, 0 not started (63 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24140,14 +24151,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::getPlayerID(int)` | Matching | 100.00% | 24 |
 | `cBENewPlayerInterface::func_001477B0(int)` | Matching | 100.00% | 56 |
 | `cBENewPlayerInterface::resetFromMissionMan(int)` | Matching | 100.00% | 112 |
+| `cBENewPlayerInterface::func_00147908(int)` | Matching | 100.00% | 120 |
+| `cBENewPlayerInterface::func_00147980(int, int)` | Matching | 100.00% | 176 |
+| `cBENewPlayerInterface::setDifficultyLevel(int, bool)` | Matching | 100.00% | 120 |
 | `cBENewPlayerInterface::getHumanRider(bool)` | Matching | 99.76% | 168 |
 | `cBENewPlayerInterface::isRivalEventLocked(int, eBECharacters, eBEPeakID, bool)` | Matching | 99.14% | 464 |
+| `cBENewPlayerInterface::isEventLocked(int, eBECharacters, eBEGameEvent)` | Matching | 98.94% | 416 |
+| `cBENewPlayerInterface::setEventLocked(int, eBECharacters, eBEGameEvent, bool)` | Matching | 98.88% | 392 |
 | `cBENewPlayerInterface::func_00146F88(int)` | Matching | 98.69% | 432 |
+| `cBENewPlayerInterface::func_00147A30(int, int, bool)` | Matching | 98.33% | 240 |
 | `cBENewPlayerInterface::setPeakLocked(int, eBEPeakID, bool)` | Matching | 98.21% | 224 |
 | `cBENewPlayerInterface::submit` | Matching | 98.20% | 224 |
 | `cBENewPlayerInterface::discard` | Matching | 97.83% | 184 |
 | `cBENewPlayerInterface::getPlayerName(int) const` | Matching | 97.48% | 176 |
 | `cBENewPlayerInterface::isFirstTimeOnTrack(int, eBELocationID) const` | Matching | 97.37% | 152 |
+| `cBENewPlayerInterface::getNumRaceMedalsOnPeak(int, eBEPeakID) const` | Matching | 97.22% | 144 |
+| `cBENewPlayerInterface::getNumFreestyleMedalsOnPeak(int, eBEPeakID) const` | Matching | 97.22% | 144 |
 | `cBENewPlayerInterface::ingameSubmit` | Matching | 97.06% | 136 |
 | `cBENewPlayerInterface::setIsFirstTimeWC(int, bool)` | Matching | 97.06% | 136 |
 | `cBENewPlayerInterface::setLastHub(int, eBELocationID)` | Matching | 97.06% | 136 |
@@ -27092,7 +27111,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldsphere`
 
-0 matching, 0 partial, 9 not started (9 total)
+7 matching, 2 partial, 0 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldSphere::IsInBoxTransformed(t3Vector const &, t3Vector const &) const` | Matching | 100.00% | 312 |
+| `cWorldSphere::UnTransform` | Matching | 100.00% | 24 |
+| `cWorldSphere::IsBoxInt(t3Vector const &, t3Vector const &, tIntersectInfo *, int) const` | Matching | 100.00% | 56 |
+| `cWorldSphere::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 99.99% | 344 |
+| `cWorldSphere::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Partial | 98.09% | 296 |
+| `cWorldSphere::cWorldSphere(t4Vector const &, float, bool)` | Matching | 97.71% | 192 |
+| `cWorldSphere::Transform(t4Matrix const &, float)` | Matching | 95.45% | 88 |
+| `cWorldSphere::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Partial | 94.17% | 144 |
+| `func_003300F8(t4Vector const &, t4Vector const &)` | Matching | 91.67% | 48 |
 
 ### `intersect/worldsphtree`
 
