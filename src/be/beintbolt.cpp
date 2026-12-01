@@ -78,11 +78,9 @@ cBEProfileLib* cBEBoltInterface::func_0014AD50(int rider)
 
 INCLUDE_ASM("be/beintbolt", func_0014ADA8__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
-// 99.17%, see docs/problematic_functions.md.
 tBEProfileSlot* cBEBoltInterface::func_0014ADA8(int profile, int character, int index)
 {
-    cBEProfileLib (*library)[10] = cBELibrary::profileLib;
-    return library[profile][character].Unknown290 + index;
+    return cBELibrary::profileLib[profile][character].getSlotAt(index);
 }
 #endif
 
@@ -98,13 +96,10 @@ tBEProfileSlot* cBEBoltInterface::func_0014ADD8(int rider, int index)
 
 INCLUDE_ASM("be/beintbolt", func_0014AE28__16cBEBoltInterfaceiiPi);
 #ifdef SKIP_ASM
-// 83.57%, see docs/problematic_functions.md.
 tBEProfileSlot* cBEBoltInterface::func_0014AE28(int profile, int character, int* count)
 {
-    cBEProfileLib (*library)[10] = cBELibrary::profileLib;
-    tBEProfileSlot* slots = library[profile][character].Unknown290;
-    *count = library[profile][character].Unknown28C;
-    return slots;
+    *count = cBELibrary::profileLib[profile][character].getNumSlots();
+    return cBELibrary::profileLib[profile][character].getSlots();
 }
 #endif
 
@@ -217,13 +212,12 @@ int cBEBoltInterface::func_0014B1B0(int rider, int id, int mask)
 
 INCLUDE_ASM("be/beintbolt", func_0014B218__16cBEBoltInterfaceiiiP14tBEProfileSlot);
 #ifdef SKIP_ASM
-// 92.33%, see docs/problematic_functions.md.
 // Copies the slots with all of mask's flags into list and returns how many.
 int cBEBoltInterface::func_0014B218(int profile, int character, int mask, tBEProfileSlot* list)
 {
+    int num = cBELibrary::profileLib[profile][character].getNumSlots();
+    tBEProfileSlot* slot = cBELibrary::profileLib[profile][character].getSlots();
     int count = 0;
-    tBEProfileSlot* slot = cBELibrary::profileLib[profile][character].Unknown290;
-    int num = cBELibrary::profileLib[profile][character].Unknown28C;
     for (int i = 0; i < num; i++, slot++) {
         if ((static_cast<unsigned short>(slot->Unknown2) & mask) == mask) {
             *list++ = *slot;
@@ -236,12 +230,11 @@ int cBEBoltInterface::func_0014B218(int profile, int character, int mask, tBEPro
 
 INCLUDE_ASM("be/beintbolt", func_0014B290__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
-// 91.15%, see docs/problematic_functions.md.
 int cBEBoltInterface::func_0014B290(int profile, int character, int mask)
 {
+    int num = cBELibrary::profileLib[profile][character].getNumSlots();
+    tBEProfileSlot* slot = cBELibrary::profileLib[profile][character].getSlots();
     int count = 0;
-    tBEProfileSlot* slot = cBELibrary::profileLib[profile][character].Unknown290;
-    int num = cBELibrary::profileLib[profile][character].Unknown28C;
     for (int i = 0; i < num; i++, slot++) {
         if ((static_cast<unsigned short>(slot->Unknown2) & mask) == mask) {
             count++;
@@ -399,7 +392,6 @@ int cBEBoltInterface::func_0014B920(int rider, char* paths)
 
 INCLUDE_ASM("be/beintbolt", func_0014B988__16cBEBoltInterfaceiiP16tUnknownCharBoltPc);
 #ifdef SKIP_ASM
-// 97.01%, see docs/problematic_functions.md.
 // A '$' in a model file name is a character that another equipped bolt-on of the same type fills in.
 bool cBEBoltInterface::func_0014B988(int profile, int character, tUnknownCharBolt* bolt, char* path)
 {
@@ -423,8 +415,8 @@ bool cBEBoltInterface::func_0014B988(int profile, int character, tUnknownCharBol
             }
             const char* name = other->Unknown2C;
             if (name && other->BoltID != bolt->BoltID && (career->findSlot(other->BoltID)->Unknown2 & 0x10)) {
-                int offset = mark - path;
-                for (char* c = mark; *c && *c != '.'; c++, offset++) {
+                char* c = mark;
+                for (int offset = c - path; *c && *c != '.'; offset++, c++) {
                     if (name[offset] != '$' && *c == '$') {
                         *c = name[offset];
                     }

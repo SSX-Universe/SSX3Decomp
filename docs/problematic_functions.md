@@ -1152,19 +1152,10 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   (other units would stop inlining it). They count as done when the tooling can map a duplicate name (local
   symbols) or the build drops the duplicate.
 
-## be/beintbolt: cBELibrary::profileLib address order
-`func_0014ADA8__16cBEBoltInterfaceiii` (99.17%: the last two addu are swapped),
-`func_0014AE28__16cBEBoltInterfaceiiPi` (83.57%), `func_0014B218__16cBEBoltInterfaceiiiP14tBEProfileSlot`
-(92.33%) and `func_0014B290__16cBEBoltInterfaceiii` (91.15%). Retail adds the two index products first and then,
-in the last three, adds the table's address twice, once per field. Tried: getCareer, profileLib[p][c] directly,
-a local pointer to the table's rows, flat indexing, the two fields read in either order.
-
 ## be/beintbolt: `func_0014B560__16cBEBoltInterfaceiiii` (98.8%)
 Retail keeps the bolt that getBolt returns in s0, ours in v0. Tried: reusing the loop's pointer, a new local,
 the table in a local first.
 
-## be/beintbolt: `func_0014B988__16cBEBoltInterfaceiiP16tUnknownCharBoltPc` (97.01%)
-Same size; one move sits on the other side of a branch (its delay slot). Tried four forms of the character loop.
 ## ui/uipair: `onInput__7cUIPairPC8cUIInput` (89.53%)
 Retail puts the shared playSound tail between the isPrevious branch and the isSelect one; ours puts it after the
 last branch. Tried: the tail once at the end, in both branches, in either one; the declaration order of the two
