@@ -541,6 +541,26 @@ void cMusicSys::func_002B3EB0()
 #endif
 
 INCLUDE_ASM("sound/musicsys", func_002B3EE8__9cMusicSysPCc);
+#ifdef SKIP_ASM
+// Marks the first song whose name contains the text as played.
+void cMusicSys::func_002B3EE8(const char* song)
+{
+    if (NumPlayedSongs < 0x40) {
+        for (int i = 0; i < Unknown3E4; i++) {
+            if (strstr(SongNames[i], song) != 0) {
+                PlayedSongMask |= 1L << i;
+                NumPlayedSongs++;
+                for (int j = 0; j < 5; j++) {
+                    if (SongGroups[i][j] != 0) {
+                        GroupPlayCounts[j]++;
+                    }
+                }
+                return;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B3FE8__9cMusicSysi);
 #ifdef SKIP_ASM
