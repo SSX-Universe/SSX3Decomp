@@ -119,9 +119,9 @@ bool func_00265D38()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D68__Fv);
+INCLUDE_ASM("online/sharedloginman", func_00265D68__FP18tUnknownLoginState);
 #ifdef SKIP_ASM
-bool func_00265D68()
+bool func_00265D68(tUnknownLoginState* login)
 {
     return !D_004A33D8->IsAvailable();
 }

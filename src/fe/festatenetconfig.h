@@ -272,8 +272,14 @@ public:
     virtual ~cFEStateNetAccountMem();
     virtual void onCreateScreen();
     virtual int handleEvent(int event, void* data); // passes events to the screen that opened it
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
     // Maps a popup option code to the step that follows it (unnamed).
     int func_001B8890(int code);
+    // Builds the memory card message for the current step into Unknown702 (both unnamed).
+    void func_001B8238();
+    void func_001B83C0();
+    // Shows the popup for a memory card result (unnamed).
+    void func_001B7E40(int result);
     // Shows a popup with up to two options (0 for none), and an optional title and message.
     void func_001B7650(int id, int defaultOption, unsigned int option0, unsigned int option1,
                        const unsigned short* title, const unsigned short* message);
@@ -294,13 +300,13 @@ public:
     void func_001B7C28();
     void func_001B7C70();
 
-    /* 0x6D0 */ char Unknown6D0[0x4];
+    /* 0x6D0 */ int Unknown6D0; // the event passed to the opening screen when its popup closes
     /* 0x6D4 */ int Unknown6D4;
     /* 0x6D8 */ int Unknown6D8;
-    /* 0x6DC */ char Unknown6DC[0x4];
+    /* 0x6DC */ int Unknown6DC; // the step the memory card messages depend on
     /* 0x6E0 */ char Unknown6E0[0x11];
     /* 0x6F1 */ char Unknown6F1[0x11];
-    /* 0x702 */ char Unknown702[0x402];
+    /* 0x702 */ unsigned short Unknown702[0x201]; // the popup's message
     /* 0xB04 */ int UnknownB04;
     /* 0xB08 */ int UnknownB08;
     /* 0xB0C */ int UnknownB0C; // size 0xB10 (the allocation)
