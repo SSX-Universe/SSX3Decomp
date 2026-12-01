@@ -10,6 +10,10 @@
 // at 0x0 (its in-charge ctor __14cAirStreamerFXi builds the cRider at 0x20). 0x20 bytes without cRider.
 class cAirStreamerFX : virtual public cRider {
 public:
+    // Unnamed: what cRiderHandler::resetRiderFX, updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
+    void func_002EF6A0(); // reset
+    void func_002EF6D0(); // update
+    void func_002EF950(); // render
     /* 0x04 */ char Unknown04[0x1C];
 };
 

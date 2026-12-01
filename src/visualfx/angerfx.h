@@ -9,6 +9,10 @@
 // at 0x0 (its in-charge ctor __8cAngerFXi builds the cRider at 0x10). 0x10 bytes without cRider.
 class cAngerFX : virtual public cRider {
 public:
+    // Unnamed: what cRiderHandler::resetRiderFX, updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
+    void func_002D4BE0(); // reset
+    void func_002D4C08(); // update
+    void func_002D5048(); // render
     /* 0x04 */ char Unknown04[0xC];
 };
 

@@ -35,6 +35,8 @@ struct tWakeLine {
 // the shared cRider is at 0x0. Only the members used by decompiled code are declared.
 class cBoardWakeFX : virtual public cRider {
 public:
+    void update();
+    void render();
     class cWakeParams {
     public:
         void Clear();

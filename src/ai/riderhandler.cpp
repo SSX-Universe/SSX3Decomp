@@ -1,6 +1,11 @@
 #include "common.h"
 #include "ai/riderhandler.h"
 #include "replay/replaycache.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
+#include "render/rendertoggles.h"
+#include "visualfx/splashfx.h"
+#include "worldpainter/worldpainterman.h"
 
 INCLUDE_ASM("ai/riderhandler", __13cRiderHandleri);
 
@@ -308,12 +313,81 @@ const char* cRiderHandler::_getControlStateName() const
 #endif
 
 INCLUDE_ASM("ai/riderhandler", resetRiderFX__13cRiderHandler);
+#ifdef SKIP_ASM
+void cRiderHandler::resetRiderFX()
+{
+    cBoardWakeFX::reset();
+    cBoardSparkFX::func_002DAA78();
+    cBoardTrailFX::reset();
+    cSpeedBoostFX::reset();
+    cTrickBoostFX::func_002EADC0();
+    cAirStreamerFX::func_002EF6A0();
+    cAngerFX::func_002D4BE0();
+    cPlayerIndicatorFX::func_002E3930();
+    cDynamicSprayFX::func_002DF3B0();
+    cPunchFX::func_002F1148();
+    cCheatFX::reset();
+    cWorldPainterMan::reset();
+    int viewIndex = getViewIndex();
+    if (viewIndex >= 0) {
+        cSplashManager* splashes = SSXApp->getGame()->getSplashManager(viewIndex);
+        if (splashes) {
+            splashes->reset();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", updateRiderFX__13cRiderHandlerb);
+#ifdef SKIP_ASM
+void cRiderHandler::updateRiderFX(bool unknown)
+{
+    if (cRenderToggles::m_DisableAIVisualFX && isComputer()) {
+        return;
+    }
+    cPlayerLights::Clear();
+    cBoardWakeFX::update();
+    cBoardSparkFX::update();
+    cBoardTrailFX::func_002E8938();
+    cSpeedBoostFX::func_002E66B8();
+    cTrickBoostFX::func_002EADD0();
+    cAirStreamerFX::func_002EF6D0();
+    cAngerFX::func_002D4C08();
+    cPlayerIndicatorFX::func_002E39D8();
+    cDynamicSprayFX::func_002DF920();
+    cPunchFX::update();
+    cCheatFX::update();
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", renderRiderFX__13cRiderHandler);
+#ifdef SKIP_ASM
+void cRiderHandler::renderRiderFX()
+{
+    if (cRenderToggles::m_DisableAIVisualFX && isComputer()) {
+        return;
+    }
+    cBoardWakeFX::render();
+    cBoardSparkFX::func_002DB478();
+    cBoardTrailFX::func_002EA480();
+    cSpeedBoostFX::func_002E7A10();
+    cTrickBoostFX::func_002EB198();
+    cAirStreamerFX::func_002EF950();
+    cAngerFX::func_002D5048();
+    cPlayerIndicatorFX::func_002E3AF8();
+    cDynamicSprayFX::func_002E24D0();
+    cPunchFX::func_002F1510();
+    cCheatFX::render();
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", func_00111AA0__13cRiderHandlerRC8t4VectorT1if);
+#ifdef SKIP_ASM
+void cRiderHandler::func_00111AA0(const t4Vector& pos, const t4Vector& normal, int surface, float speed)
+{
+    cDynamicSprayFX::func_002E23E0(pos, normal, surface, speed, 0);
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", writeToReplayFrame__13cRiderHandlerP15cReplayFramePtr);
 
