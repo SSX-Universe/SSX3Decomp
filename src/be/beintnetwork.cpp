@@ -57,6 +57,17 @@ void cBENetworkInterface::copyProfile(int source, int destination)
 #endif
 
 INCLUDE_ASM("be/beintnetwork", preInitBE__19cBENetworkInterface);
+#ifdef SKIP_ASM
+void cBENetworkInterface::preInitBE()
+{
+    cBELibrary::profileLib[2][0].func_001567B8(0);
+    if (!networkOpt.bIsHost) {
+        cBELibrary::playerDB[1] = cBELibrary::playerDB[0];
+        copyProfile(0, 1);
+    }
+    func_0014EB08();
+}
+#endif
 
 INCLUDE_ASM("be/beintnetwork", postInitBE__19cBENetworkInterface);
 #ifdef SKIP_ASM

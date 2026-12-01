@@ -51,6 +51,7 @@ public:
     const unsigned char* getOpponentAttributes() const;
     int getRankedGameCharacterLevel();
     int getOverallOpponentLevel() const;
+    void preInitBE();
     void postInitBE();
     // Unnamed; see docs/unnamed_symbols.md.
     void func_0014EB08();
