@@ -87,6 +87,15 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     ~cAnimSequence() { removeAllTriggers(); }
     void clearEvent(int event) { EventFlags.clear(event); }
+    bool isEventJustSet(int event)
+    {
+        bool result = false;
+        if (EventFlags.isSet(event) && EventFlags.isJustChanged(event)) {
+            result = true;
+        }
+        return result;
+    }
+    tAnimID getAnimID(int index) { return SubAnims[index].AnimID; }
     bool isEventSet(int event) { return EventFlags.isSet(event); }
     void removeAllTriggers();
     void fadeWeight(float target, float time);

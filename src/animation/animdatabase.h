@@ -90,6 +90,7 @@ public:
     int getNumAnims() const { return Archive->NumAnims; }
     unsigned int getHashName(int anim) const { return Anims[anim].mHashName; }
     int getNumTags(int anim) const { return Anims[anim].mNumTags; }
+    unsigned short getTagID(int anim, int tag) const { return Tags[Anims[anim].mTagIndex + tag].mTagID; }
     // The time of one of the animation's tags in seconds.
     float getTagTime(int anim, int tag) const
     {
@@ -119,6 +120,10 @@ public:
     void purgeChanCache();
 
     int getNumTags(tAnimID anim) const { return DataSources[anim.SourceID]->getNumTags(anim.AnimID); }
+    unsigned short getTagID(tAnimID anim, int tag) const
+    {
+        return DataSources[anim.SourceID]->getTagID(anim.AnimID, tag);
+    }
     float getTagTime(tAnimID anim, int tag) const
     {
         return DataSources[anim.SourceID]->getTagTime(anim.AnimID, tag);
