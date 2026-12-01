@@ -143,6 +143,8 @@ public:
     void func_00366E90(tPS2TexInfo* info);
     void func_00366FE0(int value);
     void func_00390198(int width, int height, char* buffer, char* data); // in its own _Unknown unit
+    // In its own _Unknown unit: sets two bits (35-36) of a texture's 64-bit register word at Info+0x38.
+    void func_003691B0(int id, int value);
     // Negative IDs count as valid. The PSP keeps this table in cPSPGraphicsMan, whose IsValidTexture this is;
     // on the PS2 it is inlined into cPS2GraphicsMan::IsValidTexture.
     bool IsValidTexture(int id)
