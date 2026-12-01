@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,203 | 54.30% |
+| Matching | 8,209 | 54.34% |
 | Partial | 242 | 1.60% |
-| Not started | 6,662 | 44.10% |
+| Not started | 6,656 | 44.06% |
 | **Total** | **15,107** | |
 
-Code matched: 1,279,088 of 3,330,616 bytes (38.40%).
+Code matched: 1,279,248 of 3,330,616 bytes (38.41%).
 
 ## Per-file summary
 
@@ -1271,6 +1271,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A5728` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5738` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5B48` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6330` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6338` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6368` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6378` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6398` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A63B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003ABE40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B11E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B5470` | 1 | 0 | 0 | 1 |
@@ -20887,11 +20893,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6330`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUITextScroll::getType` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6338`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUITextScroll::setFontIndex(unsigned char)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_003A6358`
 
@@ -20899,19 +20913,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6368`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUITextScroll::isUnicode(void) const` | Matching | 100.00% | 16 |
 
 ### `_Unknown/func_003A6378`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUITextScroll::setShadow(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_003A6398`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUITextScroll::setUnicode(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_003A63B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUITextScroll::setShadowColour(tARGB *)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_003A63E0`
 

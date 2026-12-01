@@ -16,6 +16,9 @@ public:
     void setAsciiString(const char* text);
     void deleteLineByIndex(int index);
     virtual void updateLocale();
+    void setFontIndex(unsigned char font);
+    bool isUnicode() const;
+    void setShadowColour(tARGB* colour);
     cFont* getFont();
     void setInputMap(char map);
     void clearBuffer();
