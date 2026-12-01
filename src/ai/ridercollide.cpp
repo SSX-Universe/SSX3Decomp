@@ -11,6 +11,8 @@
 #include "intersect/worldrider.h"
 #include "camera/trigger/cameratriggerman.h"
 #include "world/chunkresolve.h"
+#include "be/berules.h"
+#include "ai/airpredictor.h"
 
 INCLUDE_ASM("ai/ridercollide", objectIntersect__6cRiderR19cWorldIntersectTypeR14tIntersectInfo);
 
@@ -175,6 +177,96 @@ bool cRider::checkHandplantCollisions(bool unknown)
 INCLUDE_ASM("ai/ridercollide", checkOpponentCollisions__6cRider);
 
 INCLUDE_ASM("ai/ridercollide", doOpponentCollision__6cRiderP6cRiderfR8t4Vectorb);
+#ifdef SKIP_ASM
+extern float D_004A4C84; // high-speed collision speed threshold (unnamed)
+
+void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& direction, bool isPunch)
+{
+    if (getControlState() == 10) {
+        return;
+    }
+    float absImpulse = EA::Math::fAbs(impulse);
+    float clamped = bracket(-555.5555419921875f, impulse, 555.5555419921875f);
+    t4Vector push = direction * clamped;
+    if (isGroundNormalValid()) {
+        t4Vector slide = push - GroundNormal * (push * GroundNormal);
+        Velocity += slide;
+    } else {
+        Velocity += push;
+        if (getMotionState() == 1 || (getMotionState() == 2 && RiderHandler->WipeoutMotionState == 1)) {
+            AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
+            if (direction * getUp() * clamped > 0.0f) {
+                absImpulse = 0.0f;
+            }
+        }
+    }
+    if (getMotionState() == 2) {
+        return;
+    }
+    if (getControlState() == 9) {
+        return;
+    }
+    if (absImpulse < 39.99532699584961f) {
+        return;
+    }
+    tCollideInfo collide;
+    collide.Pos = Orientation.P + direction * Opponents[opponent->AIIndex].XYDist;
+    collide.Direct = !Velocity;
+    collide.Reflect = direction;
+    collide.Vel = clamped;
+    if ((reinterpret_cast<int&>(cBERules::mRules.MyRules) >> 5) & 1) { // retail tests the rule word with sra/andi
+        absImpulse = 599.9739990234375f;
+    }
+    if (absImpulse > 599.9739990234375f) {
+        float dx = RiderRoot.getXAxis() * direction;
+        float dy = RiderRoot.getYAxis() * direction;
+        float dz = RiderRoot.getZAxis() * direction;
+        tAIAnimID anim;
+        if (EA::Math::fAbs(dx) < EA::Math::fAbs(dy) && EA::Math::fAbs(dz) < EA::Math::fAbs(dy)) {
+            if (dy < 0.0f) {
+                unsigned int pick;
+                if (~Velocity > D_004A4C84) {
+                    pick = AIrand() % 6;
+                } else {
+                    pick = AIrand() % 3;
+                }
+                if (pick == 0) {
+                    anim = static_cast<tAIAnimID>(334);
+                } else if (pick == 1) {
+                    anim = static_cast<tAIAnimID>(335);
+                } else if (pick == 2) {
+                    anim = static_cast<tAIAnimID>(337);
+                } else if (pick == 3) {
+                    anim = static_cast<tAIAnimID>(333);
+                } else {
+                    anim = static_cast<tAIAnimID>(336);
+                }
+            } else {
+                anim = (AIrand() & 1) == 0 ? static_cast<tAIAnimID>(330) : static_cast<tAIAnimID>(331);
+            }
+        } else if (EA::Math::fAbs(dx) < EA::Math::fAbs(dz) && EA::Math::fAbs(dy) < EA::Math::fAbs(dz)) {
+            anim = static_cast<tAIAnimID>(331);
+        } else if (dx < 0.0f) {
+            anim = static_cast<tAIAnimID>(329);
+        } else {
+            anim = static_cast<tAIAnimID>(328);
+        }
+        flagEventWipeout(anim, isPunch, static_cast<eSurfaceType>(0), collide);
+        if (isPunch) {
+            flagEventPunchKnockdown(opponent);
+        } else {
+            flagEventBumpKnockdown(opponent);
+        }
+    } else {
+        doBump(collide, false);
+        if (isPunch) {
+            flagEventPunch(opponent);
+        } else {
+            flagEventBump(opponent);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", doBump__6cRiderRC12tCollideInfob);
 #ifdef SKIP_ASM
