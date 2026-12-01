@@ -841,19 +841,19 @@ void cFEStateStats::func_001C4B78(int unknown)
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__13cFEStateStatsP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-// 73.38%: same logic; retail tests event 6 with bne and shares one return. See docs/problematic_functions.md
+// 77.06%: same logic; retail tests event 6 with bne and shares one return (we get movn). See docs/problematic_functions.md
 // (fe/festatenetmainmenu onWidgetMenu__13cFEStateStats).
 int cFEStateStats::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    switch (event) {
-    case 4:
+    if (event == 4) {
         Unknown6E8 = item;
         func_001C3310();
         return 0x101;
-    case 6:
-        return 0x100;
     }
-    return 0x101;
+    if (event != 6) {
+        return 0x101;
+    }
+    return 0x100;
 }
 #endif
 
