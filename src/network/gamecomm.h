@@ -121,7 +121,9 @@ public:
     void setCommError();
     // Per-tick watchdog for a stalled or lost session.
     void checkActive();
+    void sendUnplugCmd();
     void func_00258C00(); // see docs/unnamed_symbols.md
+    void sendChat(const char* text);
     void func_00258F20(int tick, unsigned int checkSum); // see docs/unnamed_symbols.md
     void func_00258CB0(); // see docs/unnamed_symbols.md
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
@@ -152,7 +154,7 @@ public:
     /* 0x024 */ int mCheating[2];
     /* 0x02C */ int Unknown02C; // set when the Unknown094 countdown runs out
     /* 0x030 */ bool mCommError;
-    /* 0x034 */ char Unknown034[0x4];
+    /* 0x034 */ int Unknown034; // seconds when the race started
     /* 0x038 */ int LocalEndSec; // when this machine disconnected, in seconds (descriptive name)
     /* 0x03C */ int Unknown03C; // when the other machine left, in seconds
     /* 0x040 */ bool m_bInGame;
@@ -205,11 +207,11 @@ public:
     /* 0x3F4 */ bool mSyncWaitComplete;
     /* 0x3F8 */ int mUnPauseFlag;
     /* 0x3FC */ int mUnPauseTimer; // PSP 0xC40
-    /* 0x400 */ char Unknown400[0x4];
+    /* 0x400 */ int Unknown400; // set once this machine has sent its checksum, until the answer arrives
     /* 0x404 */ int Unknown404; // set when a checksum arrives (command 4)
-    /* 0x408 */ char Unknown408[0x4];
+    /* 0x408 */ int Unknown408; // the AI tick of the checksum last sent
     /* 0x40C */ int Unknown40C; // the AI tick of that checksum
-    /* 0x410 */ char Unknown410[0xF0];
+    /* 0x410 */ unsigned int Unknown410[60]; // the checksums sent, one per second
     /* 0x500 */ unsigned int Unknown500[60]; // the checksums received, one per second
 
     static cGameComm* instance;

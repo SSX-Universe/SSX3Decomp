@@ -2,6 +2,7 @@
 #include "realmem.h"
 #include "bx/memman.h"
 #include "network/gamecomm.h"
+#include "online/lobbyman.h"
 #include "network/commsystem.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
@@ -733,12 +734,89 @@ void cGameComm::gameStartGate()
 #endif
 
 INCLUDE_ASM("network/gamecomm", gameStartRace__9cGameComm);
+#ifdef SKIP_ASM
+void cGameComm::gameStartRace()
+{
+    if (mState < kGameComm_GameOver) {
+        if (!D_004A3328) {
+            BuddyMan::func_00260F80();
+        }
+        if (!D_004A3328->func_00261460()) {
+            D_004A3328->func_002613C8();
+        }
+        if (!D_004A3328) {
+            D_004A3028->func_0025B800();
+        }
+        BuddyMan* buddy = D_004A3328;
+        if (buddy) {
+            buddy->func_00262768(1, 9, D_004A3028->Unknown98, 0, 0);
+        }
+        Unknown034 = SSXApp->TimerTick / SSXApp->TimerHz;
+        mRaceInProgress = true;
+        Unknown094 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", gameEnded__9cGameComm);
+#ifdef SKIP_ASM
+void cGameComm::gameEnded()
+{
+    mRaceInProgress = false;
+    m_bInGame = false;
+    if (mState < kGameComm_GameOver) {
+        setState(kGameComm_GameOver);
+    }
+    if (LocalEndSec == 0) {
+        LocalEndSec = SSXApp->TimerTick / SSXApp->TimerHz;
+    }
+    if (Unknown03C == 0) {
+        Unknown03C = SSXApp->TimerTick / SSXApp->TimerHz;
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", gameExit__9cGameComm);
+#ifdef SKIP_ASM
+void cGameComm::gameExit()
+{
+    if (!D_004A3328) {
+        BuddyMan::func_00260F80();
+    }
+    if (!D_004A3328->func_00261460()) {
+        D_004A3328->func_002613C8();
+    }
+    if (!D_004A3328) {
+        D_004A3028->func_0025B800();
+    }
+    BuddyMan* buddy = D_004A3328;
+    if (buddy) {
+        buddy->func_00262768(1, 0, 0, 0, 0);
+    }
+    sendUnplugCmd();
+    gameEnded();
+    cBENetworkInterface* network =
+        static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+    if (!cBENetworkInterface::networkOpt.bIsHost) {
+        network->copyProfile(1, 0);
+        cBE::getBE()->getInterface(kInt_Stat)->discard();
+    }
+}
+#endif
 
-INCLUDE_ASM("network/gamecomm", func_00258BC8);
+INCLUDE_ASM("network/gamecomm", sendUnplugCmd__9cGameComm);
+#ifdef SKIP_ASM
+// Named by the PSP member order (sendPauseCmd, sendUnplugCmd, sendChat). Sends command 5 unless the session
+// has an error.
+void cGameComm::sendUnplugCmd()
+{
+    if (!mError) {
+        tGameCmdPacket packet;
+        packet.Cmd = 5;
+        writePacket(3, &packet, sizeof(packet));
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", func_00258C00__9cGameComm);
 #ifdef SKIP_ASM
@@ -754,9 +832,55 @@ void cGameComm::func_00258C00()
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_00258C50);
+INCLUDE_ASM("network/gamecomm", sendChat__9cGameCommPCc);
+#ifdef SKIP_ASM
+// Named by the PSP member order. Sends a text line (packet type 1) while connected with no error.
+void cGameComm::sendChat(const char* text)
+{
+    if (!mError && mConnected) {
+        writePacket(1, text, strlen(text) + 1);
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", func_00258CB0__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", func_00258F20__9cGameCommiUi);
+#ifdef SKIP_ASM
+// Called once a second by cAI::onlineAICheck: records and sends the local checksum, and compares it with
+// the one received for the same second (PSP name: updateSyncPacket).
+// 95.89%: same logic; see docs/problematic_functions.md (network/gamecomm func_00258F20).
+void cGameComm::func_00258F20(int tick, unsigned int checkSum)
+{
+    tAIState aiState = SSXApp->getGame()->getAI()->getAIState();
+    if (aiState == AIS_Race || (aiState == AIS_PreRace && SSXApp->getGame()->getCurrentState() == 3)) {
+        if (m_bInGame && !mError && mConnected && !mDesync) {
+            Unknown410[(tick / 60) % 60] = checkSum;
+            Unknown408 = tick;
+            if (Unknown400) {
+                if (Unknown404) {
+                    Unknown404 = 0;
+                    Unknown400 = 0;
+                }
+            } else {
+                tGameCmdPacket packet;
+                packet.Cmd = 4;
+                packet.AITick = tick;
+                packet.CheckSum = checkSum;
+                writePacket(3, &packet, sizeof(packet));
+                Unknown400 = 1;
+            }
+            if (Unknown408 >= 0) {
+                if (Unknown40C >= 0) {
+                    int compareTick = Unknown40C < Unknown408 ? Unknown40C : Unknown408;
+                    int index = (compareTick / 60) % 60;
+                    if (Unknown410[index] != Unknown500[index]) {
+                        mDesync = true;
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
