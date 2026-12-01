@@ -243,6 +243,68 @@ INCLUDE_ASM("sound/ssxSpeech", func_0029F660__9cSSXAudioP6cRiderii);
 INCLUDE_ASM("sound/ssxSpeech", func_0029FCC8);
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029FF80__9cSSXAudioP6cRideri);
+#ifdef SKIP_ASM
+void cSSXAudio::func_0029FF80(cRider* rider, int flag)
+{
+    if (func_0029F0A0() && !ReplayMode()) {
+        bool finished = rider->PostFinishSec >= 0.0f;
+        if (finished) {
+            return;
+        }
+        bool other = false;
+        if (rider->isComputer() || !rider->Local) {
+            other = true;
+        }
+        if (other && GetFocusRider(-1) != rider) {
+            return;
+        }
+        int speaker = func_0029F330(rider);
+        if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+            if (flag) {
+                cBENewRaceInterface* newRace =
+                    static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+                int track = func_002A1E20(newRace->getLocation()->locationID);
+                if (track == 1) {
+                    if (GetSpeechSys()->func_002B1458(0, 0x2090, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                                     false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x2090), 1, speaker);
+                    }
+                } else if (track == 2) {
+                    if (GetSpeechSys()->func_002B1458(0, 0x209B, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                                     false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x209B), 1, speaker);
+                    }
+                } else {
+                    if (GetSpeechSys()->func_002B1458(0, 0x209D, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                                     false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x209D), 1, speaker);
+                    }
+                }
+            } else {
+                cBENewRaceInterface* newRace =
+                    static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+                int track = func_002A1E20(newRace->getLocation()->locationID);
+                if (track == 1) {
+                    if (GetSpeechSys()->func_002B1458(0, 0x2082, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                                     false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x2082), 1, speaker);
+                    }
+                } else if (track == 2) {
+                    if (GetSpeechSys()->func_002B1458(0, 0x209A, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                                     false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x209A), 1, speaker);
+                    }
+                } else {
+                    if (GetSpeechSys()->func_002B1458(0, 0x209C, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0,
+                                                     false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x209C), 1, speaker);
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A02D8__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
