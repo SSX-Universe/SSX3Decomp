@@ -294,6 +294,44 @@ tUnknownCharBolt* cUnknownBoltDB::func_0014D558(int charID, int parentBoltID)
 #endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014D608__14cUnknownBoltDBiiPP16tUnknownCharBoltii);
+#ifdef SKIP_ASM
+// Lists the bolts under the parent key, then, depth levels down, those under each of them.
+int cUnknownBoltDB::func_0014D608(int charID, int key, tUnknownCharBolt** list, int depth, int all)
+{
+    int count = 0;
+    if (key == -1 || Unknown11C[charID] == 0) {
+        int i = Unknown0A4[charID];
+        int end = i + mNumCharBolts[charID];
+        tUnknownCharBolt* bolt = &mpCharBolts[i];
+        for (; i < end; i++, bolt++) {
+            if (bolt->ParentBoltID == key) {
+                *list++ = bolt;
+                count++;
+                if (depth && (!(bolt->Unknown34 & 0x20) || all)) {
+                    int found = func_0014D608(charID, bolt->BoltID, list, depth - 1, all);
+                    count += found;
+                    list += found;
+                }
+            } else if (key < bolt->ParentBoltID) {
+                break;
+            }
+        }
+    } else {
+        tUnknownCharBolt* bolt = func_0014D558(charID, key);
+        int num = Unknown11C[charID][key];
+        for (int j = 0; j < num; j++, bolt++) {
+            *list++ = bolt;
+            count++;
+            if (depth && (!(bolt->Unknown34 & 0x20) || all)) {
+                int found = func_0014D608(charID, bolt->BoltID, list, depth - 1, all);
+                count += found;
+                list += found;
+            }
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014D7E8__14cUnknownBoltDBiiPP16tUnknownCharBoltii);
 #ifdef SKIP_ASM
