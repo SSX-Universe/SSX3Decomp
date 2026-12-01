@@ -218,7 +218,8 @@ bool cUITemplate_MAP::isMapEventCompleted(tMapLocation location, eBEPeakID peak)
         if (peak == 2) {
             gameEvent = 8;
         }
-        return !players->func_00146A70(0, cBELibrary::getCharacterID(0), gameEvent);
+        return !players->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
+                                       static_cast<eBEGameEvent>(gameEvent));
     }
     if (location.gameEvent == 5) {
         int gameEvent = 9;
@@ -228,7 +229,8 @@ bool cUITemplate_MAP::isMapEventCompleted(tMapLocation location, eBEPeakID peak)
         if (peak == 2) {
             gameEvent = 11;
         }
-        return !players->func_00146A70(0, cBELibrary::getCharacterID(0), gameEvent);
+        return !players->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
+                                       static_cast<eBEGameEvent>(gameEvent));
     }
     return rewards->getTrackMedal(0, character, location.gameEvent, location.location) != -1;
 }
@@ -248,7 +250,7 @@ bool cUITemplate_MAP::isMapEventLocked(eBEGameEvent event, eBEPeakID peak)
     if (event == kGAMEEVENT_RIVALTIME)
         return player->isRivalEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), peak, false);
     if (event >= kGAMEEVENT_RIVALPOINTS && event <= kGAMEEVENT_POINTS_PEAK2)
-        return player->func_00146A70(0, cBELibrary::getCharacterID(0), event);
+        return player->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), event);
     return false;
 }
 #endif
