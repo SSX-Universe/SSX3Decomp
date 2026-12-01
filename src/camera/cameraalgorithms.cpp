@@ -366,3 +366,10 @@ cSplineCamAlgorithm::~cSplineCamAlgorithm()
 }
 #endif
 
+INCLUDE_ASM("camera/cameraalgorithms", getRestDrop__19cSplineCamAlgorithm);
+
+INCLUDE_ASM("camera/cameraalgorithms", getRaceCamFinalPhaseData__19cSplineCamAlgorithmP22cRaceCamFinalPhaseData);
+
+INCLUDE_ASM("camera/cameraalgorithms", update__19cSplineCamAlgorithm);
+
+INCLUDE_ASM("camera/cameraalgorithms", snap__19cSplineCamAlgorithmi);

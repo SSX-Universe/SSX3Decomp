@@ -1,5 +1,9 @@
 #ifdef SKIP_ASM
 #pragma implementation "pidfilter.h"
+// The out-of-line copies of these headers' inlines (they follow this unit's static initialiser).
+#pragma implementation "cameracontroller.h"
+#pragma implementation "camera.h"
+#pragma implementation "cameratarget.h"
 #endif
 #include "common.h"
 #include "bx/bxutil.h"
@@ -9,6 +13,16 @@
 #include "ai/rider.h"
 #include "ai/ai.h"
 #include "animation/animmodel.h"
+#include "bx/memman.h"
+#include "camera/cameracontroller.h"
+#include "camera/cameraalgolist.h"
+#include "scripter/scriptobjcam.h"
+#include "scripter/scriptentity.h"
+#include "camera/camera.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
+
+INCLUDE_ASM("camera/race/racealgorithms", __15cChaseAlgorithm);
 
 INCLUDE_ASM("camera/race/racealgorithms", setTarget__15cChaseAlgorithmP18cRiderCameraTarget);
 #ifdef SKIP_ASM
@@ -1337,3 +1351,426 @@ INCLUDE_ASM("camera/race/racealgorithms", reset__10cPIDFilterf);
 // Out-of-line copy of the camera/pidfilter.h inline (#pragma implementation).
 #endif
 
+INCLUDE_ASM("camera/race/racealgorithms", func_00167DE8);
+
+INCLUDE_ASM("camera/race/racealgorithms", snap__21cBasicCameraAlgorithmi);
+#ifdef SKIP_ASM
+void cBasicCameraAlgorithm::snap(int viewIndex)
+{
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", snapCurrent__21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+void cBasicCameraAlgorithm::snapCurrent()
+{
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", update__21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+void cBasicCameraAlgorithm::update()
+{
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getDefaultView__16cCameraAlgorithm);
+#ifdef SKIP_ASM
+float cCameraAlgorithm::getDefaultView()
+{
+    return EA::Math::kPi * 0.25f;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getTargetPos__16cCameraAlgorithm);
+#ifdef SKIP_ASM
+t4Vector cCameraAlgorithm::getTargetPos()
+{
+    return t4Vector::Zero;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getRaceCamFinalPhaseData__21cBasicCameraAlgorithmP22cRaceCamFinalPhaseData);
+#ifdef SKIP_ASM
+void cBasicCameraAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+{
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", doRaceCamFinalPhase__21cBasicCameraAlgorithmb);
+#ifdef SKIP_ASM
+void cBasicCameraAlgorithm::doRaceCamFinalPhase(bool finalPhase)
+{
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", updateAlgorithm__16cCameraAlgorithmb);
+#ifdef SKIP_ASM
+void cCameraAlgorithm::updateAlgorithm(bool ignoreCollisions)
+{
+    update();
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", notifyMoveZ__16cCameraAlgorithmb);
+#ifdef SKIP_ASM
+void cCameraAlgorithm::notifyMoveZ(bool moveZ)
+{
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", shouldSnapOnUpdate__16cCameraAlgorithm);
+#ifdef SKIP_ASM
+bool cCameraAlgorithm::shouldSnapOnUpdate()
+{
+    return false;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", _$_21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+cBasicCameraAlgorithm::~cBasicCameraAlgorithm() {}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setPosition__21cBasicCameraAlgorithmRC8t4Vector);
+#ifdef SKIP_ASM
+void cBasicCameraAlgorithm::setPosition(const t4Vector& position)
+{
+    Position = position;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setPitch__21cBasicCameraAlgorithmf);
+#ifdef SKIP_ASM
+void cBasicCameraAlgorithm::setPitch(float pitch)
+{
+    Pitch = pitch;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setHeading__21cBasicCameraAlgorithmf);
+#ifdef SKIP_ASM
+void cBasicCameraAlgorithm::setHeading(float heading)
+{
+    Heading = heading;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getPosition__21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+t4Vector cBasicCameraAlgorithm::getPosition()
+{
+    return Position;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getPitch__21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+float cBasicCameraAlgorithm::getPitch()
+{
+    return Pitch;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getHeading__21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+float cBasicCameraAlgorithm::getHeading()
+{
+    return Heading;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", _$_22cManualCameraAlgorithm);
+
+INCLUDE_ASM("camera/race/racealgorithms", _$_22cEditorCameraAlgorithm);
+
+INCLUDE_ASM("camera/race/racealgorithms", _$_15cChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/racealgorithms", getTargetPos__15cChaseAlgorithm);
+#ifdef SKIP_ASM
+t4Vector cChaseAlgorithm::getTargetPos()
+{
+    return CamTargetPos;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", shouldSnapOnUpdate__21cLookAtChaseAlgorithm);
+#ifdef SKIP_ASM
+bool cLookAtChaseAlgorithm::shouldSnapOnUpdate()
+{
+    return DoSnap;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", func_00167FB8__Fv);
+#ifdef SKIP_ASM
+void func_00167FB8() {}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setAlgorithmType__16cCameraAlgorithm12eCamAlgoType);
+#ifdef SKIP_ASM
+void cCameraAlgorithm::setAlgorithmType(eCamAlgoType type)
+{
+    AlgorithmType = type;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getAlgorithmType__16cCameraAlgorithm);
+#ifdef SKIP_ASM
+eCamAlgoType cCameraAlgorithm::getAlgorithmType()
+{
+    return AlgorithmType;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getType__17cCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getBlendType__17cCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getAlgorithmList__17cCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getLatestAlgoType__22cChaseCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getTarget__22cChaseCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", func_00167FF8__Fv);
+#ifdef SKIP_ASM
+void func_00167FF8() {}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", func_00168000__Fv);
+#ifdef SKIP_ASM
+void func_00168000() {}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", func_00168008__Fv);
+#ifdef SKIP_ASM
+void func_00168008() {}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", func_00168010__Fv);
+#ifdef SKIP_ASM
+void func_00168010() {}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getPreferredChaseAlgorithm__22cChaseCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getManualAlgo__23cManualCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getEditorAlgo__23cManualCameraController);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", _$_13cSimpleCamera);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", update__13cSimpleCamera);
+#ifdef SKIP_ASM
+void cSimpleCamera::update()
+{
+    updateCamMat();
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getFOV__13cSimpleCamera);
+#ifdef SKIP_ASM
+float cSimpleCamera::getFOV()
+{
+    return View;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getNear__13cSimpleCamera);
+#ifdef SKIP_ASM
+float cSimpleCamera::getNear()
+{
+    return Near;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getFar__13cSimpleCamera);
+#ifdef SKIP_ASM
+float cSimpleCamera::getFar()
+{
+    return Far;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getCamMat__13cSimpleCamera);
+#ifdef SKIP_ASM
+const t4Matrix& cSimpleCamera::getCamMat()
+{
+    return CamMat;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getPosition__13cSimpleCamera);
+#ifdef SKIP_ASM
+const t4Vector& cSimpleCamera::getPosition()
+{
+    return Pose.P;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getPose__13cSimpleCamera);
+#ifdef SKIP_ASM
+const tPose& cSimpleCamera::getPose()
+{
+    return Pose;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getDirection__13cSimpleCamera);
+#ifdef SKIP_ASM
+t4Vector& cSimpleCamera::getDirection()
+{
+    return Direction;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setPosition__13cSimpleCameraRC8t4Vector);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setOrientation__13cSimpleCameraRC8t4Vector);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setPose__13cSimpleCameraRC5tPose);
+#ifdef SKIP_ASM
+void cSimpleCamera::setPose(const tPose& pose)
+{
+    Pose = pose;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setFOV__13cSimpleCameraf);
+#ifdef SKIP_ASM
+void cSimpleCamera::setFOV(float view)
+{
+    View = view;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setMaxFar__13cSimpleCameraf);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setMinNear__13cSimpleCameraf);
+#ifdef SKIP_ASM
+void cSimpleCamera::setMinNear(float nearPlane)
+{
+    MinNear = nearPlane;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setMaxFOV__13cSimpleCameraf);
+#ifdef SKIP_ASM
+void cSimpleCamera::setMaxFOV(float maxView)
+{
+    MaxView = maxView;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getCurrentController__7cCamera);
+#ifdef SKIP_ASM
+cCameraController* cCamera::getCurrentController()
+{
+    return Controller;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getManualController__7cCamera);
+#ifdef SKIP_ASM
+cManualCameraController* cCamera::getManualController()
+{
+    return ManualController;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getChaseController__7cCamera);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getScriptController__7cCamera);
+#ifdef SKIP_ASM
+cScriptCameraController* cCamera::getScriptController()
+{
+    return ScriptController;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", isStreamReady__7cCamera);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getStreamFocusID__7cCamera);
+#ifdef SKIP_ASM
+int cCamera::getStreamFocusID()
+{
+    return StreamFocusID;
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", setRider__18cRiderCameraTargetP6cRider);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", getRider__18cRiderCameraTarget);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", verify__21cLookAtChaseAlgorithm);
+#ifdef SKIP_ASM
+// Snaps the camera behind and above its rider when it is too close to the target or far off.
+// 97.78%: only the t4Vector::ZAxis address set-up differs (see docs/problematic_functions.md).
+void cLookAtChaseAlgorithm::verify()
+{
+    float minDistance = 20.0f;
+    t4Vector delta = CamTargetPos - Position;
+    float distance = ~delta;
+    if (distance < minDistance || distance > 1.0e20f) {
+        t4Vector front = Target->getRider()->getFront();
+        t4Vector targetPos = Target->getPosition();
+        int one = 1;
+        float liftHeight = 50.0f;
+        t4Vector position = targetPos - front * 200.0f + t4Vector::ZAxis * liftHeight;
+        Position = position;
+        CamTargetPos = targetPos;
+        DoSnap = one;
+    }
+}
+#endif
+
+INCLUDE_ASM("camera/race/racealgorithms", func_00168298);

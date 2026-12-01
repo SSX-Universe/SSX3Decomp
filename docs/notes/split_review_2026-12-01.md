@@ -83,3 +83,19 @@ line up with them. The PS2 order is not the PSP's alphabetical one.
   shpgetoffset. `func_003B4458` (sets the allocator hooks) is shpmemalloc, whose PSP object has only data.
 - shpclut and shpistexture have no PS2 code identified; they stay empty. The code before 0x3B2528 and the
   refpack code from 0x3B4740 (unpackz, REF_decode, ...) stay asm.
+
+## camera: racealgorithms tail, the chase-algorithm files, idlechasealgo
+
+- `func_00168298` (0x168298) calls `func_001673F8(1, 0xFFFF)`, racealgorithms' static initialisation: it is that
+  unit's `_GLOBAL_$I`, which GCC emits at the very end of a unit. So racealgorithms runs to 0x1682B8, and the
+  out-of-line inline copies before it (0x167DE8-0x168298: cBasicCameraAlgorithm, cSimpleCamera, cCamera and
+  cRiderCameraTarget accessors, `#pragma implementation` of cameracontroller.h, camera.h and cameratarget.h)
+  are racealgorithms' deferred inlines. They moved from scriptcontroller to racealgorithms.
+- cLazyChaseAlgorithm (0x1682B8), cLookBackChaseAlgorithm (0x168650) and cMidRight/cMidLeftChaseAlgorithm
+  (0x1689C8) are whole classes between racealgorithms and cScriptCameraController (0x168FE8). July 17 has the
+  same order (ctors at 0x1709C0, 0x170E30, 0x171248, 0x1715F0, then scriptcontroller's assert at 0x1720A0).
+  They became camera/race/lazychasealgo, lookbackchasealgo and midslightsidechasealgo (MidRight and MidLeft
+  together: "mid slight side").
+- cSplineCamAlgorithm's remaining functions (0x1613D8-0x1616A8) joined camera/cameraalgorithms, which already
+  has its ctor and dtor. The whole cIdleChaseAlgorithm class (0x1616A8-0x161950, July 17 ctor at 0x162A98 just
+  before racecontroller's asserts) is camera/race/idlechasealgo.

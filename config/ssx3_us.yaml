@@ -537,20 +537,13 @@ segments:
       - [0x60918, cpp, _Unknown/func_0015F918]  # needs to be sorted
       - [0x60928, cpp, _Unknown/func_0015F928]  # needs to be sorted
       - [0x60938, cpp, camera/cameraalgorithms]
-      - [0x623d8, cpp, _Unknown/func_001613D8]  # needs to be sorted
-      - [0x623e8, cpp, _Unknown/func_001613E8]  # needs to be sorted
-      - [0x623f0, cpp, _Unknown/func_001613F0]  # needs to be sorted
-      - [0x62630, cpp, _Unknown/func_00161630]  # needs to be sorted
-      - [0x626a8, cpp, _Unknown/func_001616A8]  # needs to be sorted
-      - [0x626e8, cpp, _Unknown/func_001616E8]  # needs to be sorted
-      - [0x62710, cpp, _Unknown/func_00161710]  # needs to be sorted
-      - [0x62720, cpp, _Unknown/func_00161720]  # needs to be sorted
-      - [0x62728, cpp, _Unknown/func_00161728]  # needs to be sorted
-      - [0x62848, cpp, _Unknown/func_00161848]  # needs to be sorted
+      - [0x626a8, cpp, camera/race/idlechasealgo]
       - [0x62950, cpp, camera/race/racecontroller]
-      - [0x632b0, cpp, _Unknown/func_001622B0]  # needs to be sorted
-      - [0x63310, cpp, camera/race/racealgorithms]
-      - [0x68de8, cpp, camera/script/scriptcontroller]
+      - [0x632b0, cpp, camera/race/racealgorithms]
+      - [0x692b8, cpp, camera/race/lazychasealgo]
+      - [0x69650, cpp, camera/race/lookbackchasealgo]
+      - [0x699c8, cpp, camera/race/midslightsidechasealgo]
+      - [0x69fe8, cpp, camera/script/scriptcontroller]
       - [0x6acf8, cpp, camera/script/scriptalgorithms]
       - [0x6bd98, cpp, _Unknown/func_0016AD98]  # needs to be sorted
       - [0x6c150, cpp, _Unknown/func_0016B150]  # needs to be sorted

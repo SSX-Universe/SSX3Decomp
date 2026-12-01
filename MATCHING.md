@@ -34,9 +34,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 114 | 5 | 0 | 119 |
 | `main/memcard` | 112 | 2 | 6 | 120 |
 | `wscript/wscriptman` | 105 | 3 | 3 | 111 |
+| `camera/race/racealgorithms` | 98 | 7 | 8 | 113 |
 | `sound/ssxSpeech` | 99 | 3 | 0 | 102 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
-| `camera/script/scriptcontroller` | 97 | 0 | 5 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
@@ -62,7 +62,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 47 | 1 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
-| `camera/race/racealgorithms` | 39 | 7 | 2 | 48 |
 | `render/bxps2tex` | 42 | 4 | 2 | 48 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `fe/debugfe` | 44 | 1 | 8 | 53 |
@@ -106,7 +105,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
-| `camera/cameraalgorithms` | 26 | 1 | 4 | 31 |
+| `camera/cameraalgorithms` | 26 | 1 | 8 | 35 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
 | `online/lobbyman` | 23 | 3 | 186 | 212 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
@@ -166,6 +165,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `be/beintoption` | 14 | 0 | 2 | 16 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
+| `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uidef` | 14 | 0 | 2 | 16 |
@@ -180,6 +180,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
+| `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
@@ -266,6 +267,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
 | `camera/race/fromfrontchasealgo` | 6 | 0 | 0 | 6 |
+| `camera/race/lazychasealgo` | 6 | 0 | 0 | 6 |
+| `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
@@ -7328,50 +7331,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0015F928`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001613D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001613E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001613F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00161630`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001616A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001616E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00161710`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00161720`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00161728`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00161848`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001622B0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -24823,7 +24782,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameraalgorithms`
 
-26 matching, 1 partial, 4 not started (31 total)
+26 matching, 1 partial, 8 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24897,9 +24856,58 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDEFAULT_3ChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
 | `cDEFAULT_3ChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
 
+### `camera/race/idlechasealgo`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `camera/race/lazychasealgo`
+
+6 matching, 0 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLazyChaseAlgorithm::~cLazyChaseAlgorithm(void)` | Matching | 100.00% | 40 |
+| `cLazyChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
+| `cLazyChaseAlgorithm::snap(int)` | Matching | 100.00% | 328 |
+| `cLazyChaseAlgorithm::update` | Matching | 99.87% | 464 |
+| `cLazyChaseAlgorithm::cLazyChaseAlgorithm(void)` | Matching | 93.75% | 64 |
+| `cLazyChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
+
+### `camera/race/lookbackchasealgo`
+
+6 matching, 0 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLookBackChaseAlgorithm::~cLookBackChaseAlgorithm(void)` | Matching | 100.00% | 40 |
+| `cLookBackChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
+| `cLookBackChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
+| `cLookBackChaseAlgorithm::update` | Matching | 99.20% | 624 |
+| `cLookBackChaseAlgorithm::cLookBackChaseAlgorithm(void)` | Matching | 93.75% | 64 |
+| `cLookBackChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
+
+### `camera/race/midslightsidechasealgo`
+
+12 matching, 0 partial, 0 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMidRightChaseAlgorithm::~cMidRightChaseAlgorithm(void)` | Matching | 100.00% | 40 |
+| `cMidLeftChaseAlgorithm::~cMidLeftChaseAlgorithm(void)` | Matching | 100.00% | 40 |
+| `cMidRightChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
+| `cMidLeftChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
+| `cMidRightChaseAlgorithm::update` | Matching | 99.64% | 480 |
+| `cMidLeftChaseAlgorithm::update` | Matching | 99.64% | 480 |
+| `cMidRightChaseAlgorithm::cMidRightChaseAlgorithm(void)` | Matching | 93.75% | 64 |
+| `cMidLeftChaseAlgorithm::cMidLeftChaseAlgorithm(void)` | Matching | 93.75% | 64 |
+| `cMidRightChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
+| `cMidLeftChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
+| `cMidRightChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
+| `cMidLeftChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
+
 ### `camera/race/racealgorithms`
 
-39 matching, 7 partial, 2 not started (48 total)
+98 matching, 7 partial, 8 not started (113 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24912,8 +24920,47 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001635E0()` | Matching | 100.00% | 8 |
 | `func_00164868()` | Matching | 100.00% | 8 |
 | `cLookAtChaseAlgorithm::getPose` | Matching | 100.00% | 24 |
+| `cBasicCameraAlgorithm::snap(int)` | Matching | 100.00% | 8 |
+| `cBasicCameraAlgorithm::snapCurrent` | Matching | 100.00% | 8 |
+| `cBasicCameraAlgorithm::update` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::getTargetPos` | Matching | 100.00% | 24 |
+| `cBasicCameraAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
+| `cBasicCameraAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::updateAlgorithm(bool)` | Matching | 100.00% | 40 |
+| `cCameraAlgorithm::notifyMoveZ(bool)` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::shouldSnapOnUpdate` | Matching | 100.00% | 8 |
+| `cBasicCameraAlgorithm::~cBasicCameraAlgorithm(void)` | Matching | 100.00% | 48 |
+| `cBasicCameraAlgorithm::setPitch(float)` | Matching | 100.00% | 8 |
+| `cBasicCameraAlgorithm::setHeading(float)` | Matching | 100.00% | 8 |
+| `cBasicCameraAlgorithm::getPosition` | Matching | 100.00% | 16 |
+| `cBasicCameraAlgorithm::getPitch` | Matching | 100.00% | 8 |
+| `cBasicCameraAlgorithm::getHeading` | Matching | 100.00% | 8 |
+| `cChaseAlgorithm::getTargetPos` | Matching | 100.00% | 16 |
+| `cLookAtChaseAlgorithm::shouldSnapOnUpdate` | Matching | 100.00% | 8 |
+| `func_00167FB8()` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::setAlgorithmType(eCamAlgoType)` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::getAlgorithmType` | Matching | 100.00% | 8 |
+| `func_00167FF8()` | Matching | 100.00% | 8 |
+| `func_00168000()` | Matching | 100.00% | 8 |
+| `func_00168008()` | Matching | 100.00% | 8 |
+| `func_00168010()` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getFOV` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getNear` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getFar` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getCamMat` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getPosition` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getPose` | Matching | 100.00% | 8 |
+| `cSimpleCamera::getDirection` | Matching | 100.00% | 8 |
+| `cSimpleCamera::setFOV(float)` | Matching | 100.00% | 8 |
+| `cSimpleCamera::setMinNear(float)` | Matching | 100.00% | 8 |
+| `cSimpleCamera::setMaxFOV(float)` | Matching | 100.00% | 8 |
+| `cCamera::getCurrentController` | Matching | 100.00% | 8 |
+| `cCamera::getManualController` | Matching | 100.00% | 8 |
+| `cCamera::getScriptController` | Matching | 100.00% | 8 |
+| `cCamera::getStreamFocusID` | Matching | 100.00% | 8 |
 | `cLookAtChaseAlgorithm::setupCameraShake(float, float, float)` | Matching | 99.99% | 648 |
 | `cLookAtChaseAlgorithm::updateCameraShake(bool, bool, float, float, float)` | Matching | 99.99% | 2288 |
+| `cLookAtChaseAlgorithm::verify` | Matching | 99.99% | 328 |
 | `cLookAtChaseAlgorithm::updateSlowSpeedCam(cChaseSetup const &, float, float, float)` | Matching | 99.98% | 760 |
 | `cLookAtChaseAlgorithm::setupHandplantBlend(cChaseSetup &)` | Matching | 99.97% | 136 |
 | `cLookAtChaseAlgorithm::calcPitchHeading(bool)` | Matching | 99.97% | 632 |
@@ -24943,12 +24990,32 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001673B8(void*, ...)` | Matching | 93.75% | 64 |
 | `cLookAtChaseAlgorithm::updateDropWithSpeed(cChaseSetup const &, float, float, float, float, float)` | Partial | 91.20% | 320 |
 | `cLookAtChaseAlgorithm::updateDebugCam` | Matching | 87.50% | 32 |
+| `cSimpleCamera::update` | Matching | 87.50% | 32 |
+| `cSimpleCamera::setPose(tPose const &)` | Matching | 83.33% | 24 |
 | `cLookAtChaseAlgorithm::updateCamTarget(cChaseSetup const &)` | Matching | 75.00% | 16 |
 | `func_001635C8()` | Matching | 75.00% | 16 |
+| `cBasicCameraAlgorithm::setPosition(t4Vector const &)` | Matching | 75.00% | 16 |
+| `cCameraAlgorithm::getDefaultView` | Matching | 74.75% | 16 |
 | `cPIDFilter::getDefaultProportionFactor` | Matching | 0.00% | 16 |
 | `cPIDFilter::getDefaultErrorHistoryFactor` | Matching | 0.00% | 16 |
 | `cPIDFilter::getDefaultDerrivativeFactor` | Matching | 0.00% | 16 |
 | `cPIDFilter::reset(float)` | Matching | 0.00% | 48 |
+| `cCameraController::getType` | Matching | 0.00% | 8 |
+| `cCameraController::getBlendType` | Matching | 0.00% | 8 |
+| `cCameraController::getAlgorithmList` | Matching | 0.00% | 8 |
+| `cChaseCameraController::getLatestAlgoType` | Matching | 0.00% | 8 |
+| `cChaseCameraController::getTarget` | Matching | 0.00% | 8 |
+| `cChaseCameraController::getPreferredChaseAlgorithm` | Matching | 0.00% | 8 |
+| `cManualCameraController::getManualAlgo` | Matching | 0.00% | 8 |
+| `cManualCameraController::getEditorAlgo` | Matching | 0.00% | 8 |
+| `cSimpleCamera::~cSimpleCamera(void)` | Matching | 0.00% | 48 |
+| `cSimpleCamera::setPosition(t4Vector const &)` | Matching | 0.00% | 16 |
+| `cSimpleCamera::setOrientation(t4Vector const &)` | Matching | 0.00% | 16 |
+| `cSimpleCamera::setMaxFar(float)` | Matching | 0.00% | 8 |
+| `cCamera::getChaseController` | Matching | 0.00% | 8 |
+| `cCamera::isStreamReady` | Matching | 0.00% | 8 |
+| `cRiderCameraTarget::setRider(cRider *)` | Matching | 0.00% | 8 |
+| `cRiderCameraTarget::getRider` | Matching | 0.00% | 8 |
 
 ### `camera/race/racecontroller`
 
@@ -24991,55 +25058,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptcontroller`
 
-97 matching, 0 partial, 5 not started (102 total)
+14 matching, 0 partial, 0 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBasicCameraAlgorithm::snap(int)` | Matching | 100.00% | 8 |
-| `cBasicCameraAlgorithm::snapCurrent` | Matching | 100.00% | 8 |
-| `cBasicCameraAlgorithm::update` | Matching | 100.00% | 8 |
-| `cCameraAlgorithm::getTargetPos` | Matching | 100.00% | 24 |
-| `cBasicCameraAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
-| `cBasicCameraAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 100.00% | 8 |
-| `cCameraAlgorithm::updateAlgorithm(bool)` | Matching | 100.00% | 40 |
-| `cCameraAlgorithm::notifyMoveZ(bool)` | Matching | 100.00% | 8 |
-| `cCameraAlgorithm::shouldSnapOnUpdate` | Matching | 100.00% | 8 |
-| `cBasicCameraAlgorithm::~cBasicCameraAlgorithm(void)` | Matching | 100.00% | 48 |
-| `cBasicCameraAlgorithm::setPitch(float)` | Matching | 100.00% | 8 |
-| `cBasicCameraAlgorithm::setHeading(float)` | Matching | 100.00% | 8 |
-| `cBasicCameraAlgorithm::getPosition` | Matching | 100.00% | 16 |
-| `cBasicCameraAlgorithm::getPitch` | Matching | 100.00% | 8 |
-| `cBasicCameraAlgorithm::getHeading` | Matching | 100.00% | 8 |
-| `cChaseAlgorithm::getTargetPos` | Matching | 100.00% | 16 |
-| `cLookAtChaseAlgorithm::shouldSnapOnUpdate` | Matching | 100.00% | 8 |
-| `func_00167FB8()` | Matching | 100.00% | 8 |
-| `cCameraAlgorithm::setAlgorithmType(eCamAlgoType)` | Matching | 100.00% | 8 |
-| `cCameraAlgorithm::getAlgorithmType` | Matching | 100.00% | 8 |
-| `func_00167FF8()` | Matching | 100.00% | 8 |
-| `func_00168000()` | Matching | 100.00% | 8 |
-| `func_00168008()` | Matching | 100.00% | 8 |
-| `func_00168010()` | Matching | 100.00% | 8 |
-| `cSimpleCamera::getFOV` | Matching | 100.00% | 8 |
-| `cSimpleCamera::getNear` | Matching | 100.00% | 8 |
-| `cSimpleCamera::getFar` | Matching | 100.00% | 8 |
-| `cSimpleCamera::getCamMat` | Matching | 100.00% | 8 |
-| `cSimpleCamera::getPosition` | Matching | 100.00% | 8 |
-| `cSimpleCamera::getPose` | Matching | 100.00% | 8 |
-| `cSimpleCamera::getDirection` | Matching | 100.00% | 8 |
-| `cSimpleCamera::setFOV(float)` | Matching | 100.00% | 8 |
-| `cSimpleCamera::setMinNear(float)` | Matching | 100.00% | 8 |
-| `cSimpleCamera::setMaxFOV(float)` | Matching | 100.00% | 8 |
-| `cCamera::getCurrentController` | Matching | 100.00% | 8 |
-| `cCamera::getManualController` | Matching | 100.00% | 8 |
-| `cCamera::getScriptController` | Matching | 100.00% | 8 |
-| `cCamera::getStreamFocusID` | Matching | 100.00% | 8 |
-| `cLazyChaseAlgorithm::~cLazyChaseAlgorithm(void)` | Matching | 100.00% | 40 |
-| `cLazyChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
-| `cLazyChaseAlgorithm::snap(int)` | Matching | 100.00% | 328 |
-| `cLookBackChaseAlgorithm::~cLookBackChaseAlgorithm(void)` | Matching | 100.00% | 40 |
-| `cLookBackChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
-| `cMidRightChaseAlgorithm::~cMidRightChaseAlgorithm(void)` | Matching | 100.00% | 40 |
-| `cMidLeftChaseAlgorithm::~cMidLeftChaseAlgorithm(void)` | Matching | 100.00% | 40 |
 | `cScriptCameraController::removeCamera(cScriptObjCamera *)` | Matching | 100.00% | 104 |
 | `cScriptCameraController::update` | Matching | 100.00% | 176 |
 | `cScriptAlgorithm::setScriptObj(cScriptObjCamera *)` | Matching | 100.00% | 8 |
@@ -25047,51 +25069,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptManualAlgorithm::cScriptManualAlgorithm(void)` | Matching | 100.00% | 96 |
 | `cScriptManualAlgorithm::snap(int)` | Matching | 100.00% | 40 |
 | `cScriptManualAlgorithm::getPose` | Matching | 100.00% | 1232 |
-| `cLookAtChaseAlgorithm::verify` | Matching | 99.99% | 328 |
-| `cLookBackChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
-| `cMidRightChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
-| `cMidLeftChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
-| `cLazyChaseAlgorithm::update` | Matching | 99.87% | 464 |
 | `cScriptCameraController::cScriptCameraController(int, cCamera *)` | Matching | 99.66% | 232 |
-| `cMidRightChaseAlgorithm::update` | Matching | 99.64% | 480 |
-| `cMidLeftChaseAlgorithm::update` | Matching | 99.64% | 480 |
 | `cScriptManualAlgorithm::update` | Matching | 99.37% | 696 |
-| `cLookBackChaseAlgorithm::update` | Matching | 99.20% | 624 |
 | `cScriptCameraController::addCamera(cScriptObjCamera *)` | Matching | 98.29% | 328 |
 | `cScriptCameraController::~cScriptCameraController(void)` | Matching | 97.92% | 192 |
 | `cScriptAlgorithm::cScriptAlgorithm(void)` | Matching | 97.17% | 144 |
-| `cLazyChaseAlgorithm::cLazyChaseAlgorithm(void)` | Matching | 93.75% | 64 |
-| `cLookBackChaseAlgorithm::cLookBackChaseAlgorithm(void)` | Matching | 93.75% | 64 |
-| `cMidRightChaseAlgorithm::cMidRightChaseAlgorithm(void)` | Matching | 93.75% | 64 |
-| `cMidLeftChaseAlgorithm::cMidLeftChaseAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cScriptManualAlgorithm::snapCurrent` | Matching | 91.67% | 48 |
-| `cMidRightChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
-| `cMidLeftChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
 | `cScriptCameraController::addAlgorithm(cCameraAlgorithm *, bool)` | Matching | 90.00% | 40 |
-| `cSimpleCamera::update` | Matching | 87.50% | 32 |
-| `cSimpleCamera::setPose(tPose const &)` | Matching | 83.33% | 24 |
-| `cBasicCameraAlgorithm::setPosition(t4Vector const &)` | Matching | 75.00% | 16 |
-| `cLazyChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
-| `cLookBackChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
-| `cCameraAlgorithm::getDefaultView` | Matching | 74.75% | 16 |
-| `cMidRightChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
-| `cMidLeftChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
-| `cCameraController::getType` | Matching | 0.00% | 8 |
-| `cCameraController::getBlendType` | Matching | 0.00% | 8 |
-| `cCameraController::getAlgorithmList` | Matching | 0.00% | 8 |
-| `cChaseCameraController::getLatestAlgoType` | Matching | 0.00% | 8 |
-| `cChaseCameraController::getTarget` | Matching | 0.00% | 8 |
-| `cChaseCameraController::getPreferredChaseAlgorithm` | Matching | 0.00% | 8 |
-| `cManualCameraController::getManualAlgo` | Matching | 0.00% | 8 |
-| `cManualCameraController::getEditorAlgo` | Matching | 0.00% | 8 |
-| `cSimpleCamera::~cSimpleCamera(void)` | Matching | 0.00% | 48 |
-| `cSimpleCamera::setPosition(t4Vector const &)` | Matching | 0.00% | 16 |
-| `cSimpleCamera::setOrientation(t4Vector const &)` | Matching | 0.00% | 16 |
-| `cSimpleCamera::setMaxFar(float)` | Matching | 0.00% | 8 |
-| `cCamera::getChaseController` | Matching | 0.00% | 8 |
-| `cCamera::isStreamReady` | Matching | 0.00% | 8 |
-| `cRiderCameraTarget::setRider(cRider *)` | Matching | 0.00% | 8 |
-| `cRiderCameraTarget::getRider` | Matching | 0.00% | 8 |
 
 ### `camera/trigger/cameratriggerlist`
 

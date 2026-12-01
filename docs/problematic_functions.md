@@ -31,9 +31,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | camera/race/racealgorithms | `updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf` | 99.64% | equivalent | Store order of two assigned vector results (HalfPipeFullOut and HalfPipeRotator against their return temporaries); which product register the shared angleInRadians inline uses for (a.a)(b.b) (retail keeps the inbound look's; the (b.b)(a.a) form fixes it but breaks calcPitchHeading); two float registers in the inlined tquat::setAxisAngle. Tried assignment expressions, scoped and named quaternion temporaries, locals in the helper and both argument orders |
 | intersect/worldsphere | `IsTriInt__C12cWorldSphereRC8t4VectorN31R8t4VectorT5Rf` | 98.09% | equivalent | The registers holding this and p0 are swapped (s1/s2); Is2SidedTriInt, with the same body, matches. Tried: early returns, a result bool, offset and contact locals, a p0 reference, scalar-first multiply |
 | intersect/worldsphere | `IsSphTreeInt__C12cWorldSphereP12bxSphereTreeP14tIntersectInfoi` | 94.17% | equivalent | Retail normalises Inorm with the length it just stored in Iparam, with the return value loaded before the VU divide; operator/= (volatile asm) keeps the load after it, and normalizeInPlace takes a second square root |
-| camera/script/scriptcontroller | `update__19cLazyChaseAlgorithm` | 95.58% | equivalent | compare scheduling and register choice |
-| camera/script/scriptcontroller | `snap__19cLazyChaseAlgorithmi` | 94.95% | equivalent | register choice |
-| camera/script/scriptcontroller | `update__23cLookBackChaseAlgorithm` | 93.56% | equivalent | Instruction order only |
 | fe/fepopup | `getMessageLineWrapSize__12cScreenPopupP7cUITextPCcR8t3Vector` | 95.49% | equivalent | Loop loads: retail reuses the loop-test load of copy[i] as the next character (GCSE across the back edge) and reloads it on entry; ours reloads it at the top each time (v0/v1 swapped). `while ((ch = copy[i]) != 0)` gets the bottom right (95.98%) but loses the entry reload and the copy+i giv for charAdvance. Tried pointer loops (88%), for loops with continue-style i++, int/short/unsigned i, ch typed int, operand orders |
 | fe/fepopup | `onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi` | 56.30% | equivalent | Same result; retail tests event < 10 and then event < 7 with a movn, ours compiles the cases as separate branches |
 | luno/lunotable | `writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc` | 98.86% | equivalent | s4 and s5 are swapped (#2303) |
@@ -827,14 +824,6 @@ Same switch, constants and stores, but in another order. Retail stores mfYAspect
 and the full-screen and widescreen cases share a tail of the last two stores. Our scheduler reorders the stores
 whatever the source order (five orders tried), and with a reference to mTVDisplayFormat too.
 
-## camera/script/scriptcontroller: lazy and look-back chase cameras (94.52%, 93.34%, 93.56%)
-
-Same calls, constants and stack slots as retail. cLazyChaseAlgorithm's update and snap keep verify's difference:
-retail forms t4Vector::ZAxis's full address in a register, ours folds %lo into the lqc2. A reference or pointer local
-for ZAxis made snap worse. In update, a `nearDistance` local gives retail's early load of 188.07 (92.80% to 94.52%).
-cLookBackChaseAlgorithm::update differs only in instruction order: the prologue save of $f20, the a0/a1 set-up for
-updateLateralShift, the load of the 294.94 extension and the last two restores. Tried: the extension as a local,
-a separate dot-ratio local, a 0.0f local, and keeping the projection in one variable (a bigger frame).
 ## fe/fepopup: `getCurrentlySelected__12cScreenPopup` (94.17%), `getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector` (90.46%)
 
 - getCurrentlySelected: only the register of the selected index differs. Retail loads it into a1, the menu pointer
@@ -1228,7 +1217,7 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   shouldSnapOnUpdate, func_00176270 = a camera-algorithm destructor, func_00176438 = a one-line getter, and the
   2-instruction empty bodies (func_001762A0__Fv ...). triggeralgorithms starts with `#pragma implementation
   "cameraalgorithms.h"`, so GCC emits every inline of that header there as well.
-- **Why they can't match yet:** the real names are already taken by the first copies (scriptcontroller /
+- **Why they can't match yet:** the real names are already taken by the first copies (racealgorithms /
   cameraalgorithms), symbol_addrs.txt can't give two addresses one name, and objdiff pairs functions by name, so
   the pragma-emitted getTargetPos__16cCameraAlgorithm never pairs with func_001762C8.
 - **Ruling (2026-12-01):** leave them as INCLUDE_ASM with no SKIP_ASM block; don't redefine the inline in the .cpp
