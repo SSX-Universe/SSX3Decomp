@@ -7211,6 +7211,7 @@ RiderDistanceFunc__FiPQ24luno9cLunoCArg = 0x003032C0; //type:func
 RiderSpeedFunc__FiPQ24luno9cLunoCArg = 0x00303380; //type:func
 CurrentInstanceFunc__FiPQ24luno9cLunoCArg = 0x00303430; //type:func
 CurrentTaskFunc__FiPQ24luno9cLunoCArg = 0x00303490; //type:func
+func_003034F8__FiPQ24luno9cLunoCArg = 0x003034F8; //type:func
 AIRandomFunc__FiPQ24luno9cLunoCArg = 0x00303598; //type:func
 CurrentTrickFunc__FiPQ24luno9cLunoCArg = 0x003036B0; //type:func
 RiderMetricFunc__FiPQ24luno9cLunoCArg = 0x003037B0; //type:func

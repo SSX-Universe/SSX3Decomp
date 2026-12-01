@@ -15,6 +15,7 @@
 #include "replay/replay.h"
 #include "ai/ai.h"
 #include "ai/rider.h"
+#include "ai/riderhandler.h"
 #include "bx/bxutil.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
@@ -1036,7 +1037,21 @@ luno::cLunoVar CurrentTaskFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003034F8);
+INCLUDE_ASM("wscript/wscriptfunc", func_003034F8__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// The spline of the rail the script rider is sliding on, or invalid.
+luno::cLunoVar func_003034F8(int numArgs, luno::cLunoCArg* args)
+{
+    cRider* rider = GetScriptRider();
+    tResourceID splineId;
+    if (rider->getMissionInt(kMQ_Railslide)) {
+        splineId = rider->RiderHandler->SplineID;
+    } else {
+        splineId.m_ID = 0xFFFFFFFF;
+    }
+    return luno::cLunoVar(static_cast<int>(splineId.m_ID));
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", AIRandomFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
