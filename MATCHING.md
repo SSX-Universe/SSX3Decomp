@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,201 | 54.29% |
-| Partial | 244 | 1.62% |
+| Matching | 8,202 | 54.29% |
+| Partial | 243 | 1.61% |
 | Not started | 6,662 | 44.10% |
 | **Total** | **15,107** | |
 
-Code matched: 1,278,656 of 3,330,616 bytes (38.39%).
+Code matched: 1,278,792 of 3,330,616 bytes (38.40%).
 
 ## Per-file summary
 
@@ -121,7 +121,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
-| `ui/uistatestack` | 20 | 2 | 1 | 23 |
+| `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
 | `fe/ovstateeventresults` | 17 | 4 | 13 | 34 |
@@ -30117,7 +30117,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistatestack`
 
-20 matching, 2 partial, 1 not started (23 total)
+21 matching, 1 partial, 1 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30131,10 +30131,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIStateStack::popToFloor` | Matching | 100.00% | 152 |
 | `cUIStateStack::func_0039F698` | Matching | 100.00% | 128 |
 | `cUIStateStack::popToStateInclusive` | Matching | 100.00% | 160 |
+| `cUIStateStack::setVisibleToChain(cUIState *, bool, bool)` | Matching | 100.00% | 136 |
 | `cUIStateStack::purgeNormalStates` | Matching | 100.00% | 136 |
 | `cUIStateStack::getCurrentState` | Matching | 100.00% | 96 |
 | `cUIStateStack::~cUIStateStack(void)` | Matching | 99.78% | 184 |
-| `cUIStateStack::setVisibleToChain(cUIState *, bool, bool)` | Partial | 99.71% | 136 |
 | `cUIStateStack::pushCheck(cUIState *)` | Matching | 98.75% | 320 |
 | `cUIStateStack::destroyStates` | Matching | 98.53% | 272 |
 | `cUIStateStack::pushSpecial(cUIState *, bool, bool)` | Matching | 98.21% | 224 |
