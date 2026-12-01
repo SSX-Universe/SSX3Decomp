@@ -96,7 +96,7 @@ cMonitor::cMonitor(eSOUNDDEF_MODE mode)
 }
 #endif
 
-INCLUDE_ASM("sound/monitor", func_002ADAC8);
+INCLUDE_ASM("sound/monitor", _$_8cMonitor);
 
 INCLUDE_ASM("sound/monitor", MONITOR_BeginMonitoring__8cMonitor);
 #ifdef SKIP_ASM
