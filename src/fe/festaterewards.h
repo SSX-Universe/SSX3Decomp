@@ -346,6 +346,7 @@ class cFEStateRewardGalleryCheatChars : public cFEStateRewardGalleryBase {
 public:
     cFEStateRewardGalleryCheatChars(cUIEngine* engine, char userNum, bool inStore);
     virtual ~cFEStateRewardGalleryCheatChars();
+    virtual int getIconID(int index);
     virtual const cTextureElement* getTextureElement(int index);
     virtual void allocRewards();
     virtual void purgeRewards();
