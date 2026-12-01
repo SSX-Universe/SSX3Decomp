@@ -33,6 +33,7 @@ public:
     virtual ~cFEStateNetMessenger();
     virtual void onCreateScreen();
     virtual bool onInputBegin(cUIInput* input);
+    virtual bool onLoseTransition();
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onWidgetCreate(cUIThing* widget);
