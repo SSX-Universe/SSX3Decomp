@@ -6,6 +6,31 @@
 // The four bytes the downloaded configuration is XORed with (small data).
 extern const char D_004A2EE8[];
 
+// The key the library is given (small data).
+struct tUnknownDNASKey {
+    unsigned char Bytes[8];
+};
+extern const tUnknownDNASKey D_004A2ED8;
+
+// The parameters func_003FD0D8 starts the authentication with. Size 0xA0.
+struct tUnknownDNASParam {
+    /* 0x00 */ char Unknown00[0x48];
+    /* 0x48 */ unsigned char* Unknown48; // CONFIG.DAT
+    /* 0x4C */ int Unknown4C;            // its size
+    /* 0x50 */ tUnknownDNASKey Key;
+    /* 0x58 */ char Unknown58[0x8];
+    /* 0x60 */ int Unknown60;            // its length
+    /* 0x64 */ char Unknown64[0x4];
+    /* 0x68 */ int Unknown68;
+    /* 0x6C */ int Unknown6C;
+    /* 0x70 */ char Unknown70[0x4];
+    /* 0x74 */ char Unknown74[0x10];
+    /* 0x84 */ char Unknown84[0x10]; // the product code
+    /* 0x94 */ int Unknown94;
+    /* 0x98 */ int Unknown98;
+    /* 0x9C */ int Unknown9C;
+};
+
 // What the DNAS library reports once authentication has finished. Size 0x38C.
 struct tUnknownDNASResult {
     /* 0x000 */ char Unknown000[0x8];
@@ -18,6 +43,12 @@ struct tUnknownDNASResult {
 // The object the DNAS authentication screen drives (no source name).
 struct tUnknownDNASAuth {
     ~tUnknownDNASAuth();
+    void func_00256228();
+    void func_00256250(); // empty
+    // Starts step 1: loads OVERLAY.DAT.
+    void func_00256258(int unknown);
+    // Starts step 4: fills in Param and starts the library.
+    void func_002562D0();
     // Frees the two loaded files.
     void func_002563A8();
     // Advances the current step (all unnamed; see docs/unnamed_symbols.md).
@@ -37,7 +68,8 @@ struct tUnknownDNASAuth {
     /* 0x014 */ int Unknown14; // passed to func_003FD100
     /* 0x018 */ int Unknown18; // the asyncfile request
     /* 0x01C */ int Unknown1C; // set when authentication succeeded
-    /* 0x020 */ char Unknown20[0xA4];
+    /* 0x020 */ int Unknown20;
+    /* 0x024 */ tUnknownDNASParam Param;
     /* 0x0C4 */ tUnknownDNASResult Unknown0C4;
     /* 0x450 */ unsigned short Unknown450[0x100];
     /* 0x650 */ unsigned short Unknown650[0x100];

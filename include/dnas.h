@@ -7,6 +7,10 @@
 extern "C" {
 #endif
 
+struct tUnknownDNASParam;
+// A string that is copied into the parameters.
+char* func_003F3F78(void);
+void func_003FD0D8(struct tUnknownDNASParam* param);
 // Takes the loaded authentication data; negative on error.
 int func_003FCFD8(void* data, int size);
 // 0 once the authentication has finished.
