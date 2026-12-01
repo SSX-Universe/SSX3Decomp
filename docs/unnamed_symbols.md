@@ -611,3 +611,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - fe/ovstates (2026-12-01): `func_0020A1A8(time)` formats a time in seconds as minutes and seconds, punctuated by the language option, into the buffer D_004C6848. `cOVState::func_0020A4E0` adds a chat line from the other console to textScrollChat. `cOVStateManager::func_0020CA10` opens the pause menu (it may be the PSP triggerPauseMenu; not confirmed). 0x0020D1D8 is cOVTemplate_Simple::onCreateScreen (slot 4 of its derived vtables). 0x004A2700 is named cOVStateManager::mMiscData from the PSP statics order (right after mStatus). D_004A2468 (cleared by func_0020CA10) and D_004A2708 (cleared before overlay 0x17) may be mIsPauseDialog and mShowPeakPassOverlay. D_00441D10 (option label names) and D_004A2860 are unnamed.
 - wscript/wscriptfunc: `func_003034F8` is a script function: the SplineID of the rail the script rider is sliding on
   (kMQ_Railslide), or an invalid resource ID.
+
+## be/bedbreward (2026-12-01, w6)
+
+- `D_004A1270`: the pointer to the rewards file name that `cBERewardDB::init` loads.
