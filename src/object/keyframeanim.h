@@ -43,6 +43,7 @@ public:
     virtual ~cCamAnimFrame();
     void getAngles(t3Vector& angles) const; // channels 3-5
     void getPosition(t4Vector& position) const; // channels 0-2
+    void getFocalLength(float& focalLength) const; // channel 11
 };
 
 #endif /* OBJECT_KEYFRAMEANIM_H */
