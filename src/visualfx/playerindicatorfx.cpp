@@ -15,3 +15,10 @@ cPlayerIndicatorFX::~cPlayerIndicatorFX()
 {
 }
 #endif
+
+INCLUDE_ASM("visualfx/playerindicatorfx", func_002E3930__18cPlayerIndicatorFX);
+
+INCLUDE_ASM("visualfx/playerindicatorfx", func_002E39D8__18cPlayerIndicatorFX);
+
+INCLUDE_ASM("visualfx/playerindicatorfx", func_002E3AF8__18cPlayerIndicatorFX);
+

@@ -462,3 +462,5 @@ INCLUDE_RODATA("object/instancenode", D_0048E8A8);
 
 INCLUDE_RODATA("object/instancenode", D_0048E8C0);
 
+INCLUDE_ASM("object/instancenode", func_003512C0__12cInstanceManG11tResourceID);
+

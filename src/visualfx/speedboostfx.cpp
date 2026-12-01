@@ -46,3 +46,9 @@ void cSpeedBoostFX::reset()
 }
 #endif
 
+INCLUDE_ASM("visualfx/speedboostfx", func_002E66B8__13cSpeedBoostFX);
+
+INCLUDE_ASM("visualfx/speedboostfx", func_002E6C08);
+
+INCLUDE_ASM("visualfx/speedboostfx", func_002E7A10__13cSpeedBoostFX);
+

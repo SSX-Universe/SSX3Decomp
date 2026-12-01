@@ -20,3 +20,10 @@ cAngerFX::~cAngerFX()
     }
 }
 #endif
+
+INCLUDE_ASM("visualfx/angerfx", func_002D4BE0__8cAngerFX);
+
+INCLUDE_ASM("visualfx/angerfx", func_002D4C08__8cAngerFX);
+
+INCLUDE_ASM("visualfx/angerfx", func_002D5048__8cAngerFX);
+

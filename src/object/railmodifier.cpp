@@ -93,3 +93,7 @@ void cRailModifier::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_RODATA("object/railmodifier", D_0048EA60);
 
+INCLUDE_ASM("object/railmodifier", func_0035C5A0);
+
+INCLUDE_ASM("object/railmodifier", splineIntersect__13cRailModifierRC8t4VectorN21UiRbRfP14tIntersectInfo);
+

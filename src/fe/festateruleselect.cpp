@@ -39,6 +39,8 @@ INCLUDE_RODATA("fe/festateruleselect", D_0045FAC0);
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FAD8);
 
+INCLUDE_ASM("fe/festateruleselect", __18cFEStateRuleSelectP9cUIEngine);
+
 INCLUDE_ASM("fe/festateruleselect", setupMenu__18cFEStateRuleSelectSc);
 #ifdef SKIP_ASM
 void cFEStateRuleSelect::setupMenu(signed char first)

@@ -151,3 +151,5 @@ void cOVStateRewardsList::onCreateScreen()
 
 INCLUDE_RODATA("fe/ovstaterewardslist", D_004704B8);
 
+INCLUDE_ASM("fe/ovstaterewardslist", onWidgetEvent__19cOVStateRewardsListP8cUIThingUi);
+

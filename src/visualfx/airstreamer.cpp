@@ -20,3 +20,10 @@ cAirStreamerFX::~cAirStreamerFX()
     }
 }
 #endif
+
+INCLUDE_ASM("visualfx/airstreamer", func_002EF6A0__14cAirStreamerFX);
+
+INCLUDE_ASM("visualfx/airstreamer", func_002EF6D0__14cAirStreamerFX);
+
+INCLUDE_ASM("visualfx/airstreamer", func_002EF950__14cAirStreamerFX);
+

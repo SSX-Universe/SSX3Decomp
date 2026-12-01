@@ -111,3 +111,31 @@ INCLUDE_ASM("main/gamestate", _$_18cGFTrackStartState);
 cGFTrackStartState::~cGFTrackStartState() {}
 #endif
 
+INCLUDE_ASM("main/gamestate", _$_16cGFNextHeatState);
+
+INCLUDE_ASM("main/gamestate", func_00243F80);
+
+INCLUDE_ASM("main/gamestate", _$_23cGFSessionTeleportState);
+
+INCLUDE_ASM("main/gamestate", func_00243FF0);
+
+INCLUDE_ASM("main/gamestate", _$_18cGFUserSelectState);
+
+INCLUDE_ASM("main/gamestate", func_00244058);
+
+INCLUDE_ASM("main/gamestate", _$_19cGFSectionLoadState);
+
+INCLUDE_ASM("main/gamestate", _$_16cGFPreEventState);
+
+INCLUDE_ASM("main/gamestate", func_002440C0);
+
+INCLUDE_ASM("main/gamestate", _$_17cGFPostEventState);
+
+INCLUDE_ASM("main/gamestate", func_00244128);
+
+INCLUDE_ASM("main/gamestate", _$_14cGFPodiumState);
+
+INCLUDE_ASM("main/gamestate", func_00244190);
+
+INCLUDE_ASM("main/gamestate", _$_19cGFReplayStartState);
+

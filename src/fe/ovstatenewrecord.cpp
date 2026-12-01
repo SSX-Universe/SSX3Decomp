@@ -206,3 +206,7 @@ void cUnknownOVState4725C8::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatenewrecord", onGainTransition__21cUnknownOVState4725C8b);
 
+INCLUDE_ASM("fe/ovstatenewrecord", onWidgetMenu__21cUnknownOVState4725C8P7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstatenewrecord", onWidgetEvent__21cUnknownOVState4725C8P8cUIThingUi);
+

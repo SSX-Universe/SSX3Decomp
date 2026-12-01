@@ -14,3 +14,5 @@ INCLUDE_ASM("visualfx/boardsparkfx", func_002DAA78__13cBoardSparkFX);
 
 INCLUDE_ASM("visualfx/boardsparkfx", update__13cBoardSparkFX);
 
+INCLUDE_ASM("visualfx/boardsparkfx", func_002DB478__13cBoardSparkFX);
+

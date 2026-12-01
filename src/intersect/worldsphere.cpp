@@ -145,3 +145,9 @@ float func_003300F8(const t4Vector& a, const t4Vector& b)
 }
 #endif
 
+INCLUDE_ASM("intersect/worldsphere", func_00330128);
+
+INCLUDE_ASM("intersect/worldsphere", edgeSphereCollision__C12cWorldSphereRC8t4VectorN21);
+
+INCLUDE_ASM("intersect/worldsphere", isIntersectingPlane__C12cWorldSphereRC8t4VectorT1Rf);
+

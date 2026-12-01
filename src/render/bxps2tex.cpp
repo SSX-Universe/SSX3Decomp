@@ -1267,3 +1267,5 @@ void cPS2TexMan::func_00369130(int id, int mmin, int mmag, int l, int k)
 }
 #endif
 
+INCLUDE_ASM("render/bxps2tex", func_003691B0__10cPS2TexManii);
+

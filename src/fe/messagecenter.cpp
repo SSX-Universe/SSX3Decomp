@@ -3,6 +3,71 @@
 #include "be/be.h"
 #include "be/beintplayer.h"
 
+INCLUDE_ASM("fe/messagecenter", func_001E2BB8);
+
+INCLUDE_ASM("fe/messagecenter", func_001E2C60);
+
+INCLUDE_ASM("fe/messagecenter", func_001E2C80);
+
+INCLUDE_ASM("fe/messagecenter", func_001E2D58);
+
+INCLUDE_ASM("fe/messagecenter", func_001E2D98);
+
+INCLUDE_ASM("fe/messagecenter", func_001E2DC0);
+
+INCLUDE_ASM("fe/messagecenter", func_001E2E80);
+
+INCLUDE_ASM("fe/messagecenter", func_001E2EA0);
+
+INCLUDE_ASM("fe/messagecenter", func_001E2FE0);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3100);
+
+INCLUDE_ASM("fe/messagecenter", func_001E31B8);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3268);
+
+INCLUDE_ASM("fe/messagecenter", func_001E32C8);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3388);
+
+INCLUDE_ASM("fe/messagecenter", func_001E33E8);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3408__Fv);
+#ifdef SKIP_ASM
+int func_001E3408()
+{
+    tUnknownMessageList* list = func_001E39F8();
+    int unread = 0;
+    for (int i = 0; i < list->Count; i++) {
+        if (!(list->ReadFlags & (1 << i))) {
+            unread++;
+        }
+    }
+    return unread;
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", func_001E3460);
+
+INCLUDE_ASM("fe/messagecenter", func_001E34D8);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3510__FUiUi);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3570);
+
+INCLUDE_ASM("fe/messagecenter", func_001E35F0);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3620);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3650);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3680);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3760__Fii);
+
+INCLUDE_ASM("fe/messagecenter", func_001E38B8__Fi);
+
 INCLUDE_ASM("fe/messagecenter", func_001E39F8__Fv);
 #ifdef SKIP_ASM
 tUnknownMessageList* func_001E39F8()

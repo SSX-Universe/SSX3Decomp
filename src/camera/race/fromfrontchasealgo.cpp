@@ -3,6 +3,18 @@
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
 
+INCLUDE_ASM("camera/race/fromfrontchasealgo", __24cDEFAULT_2ChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", _$_24cDEFAULT_2ChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", getRestDrop__24cDEFAULT_2ChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", getRaceCamFinalPhaseData__24cDEFAULT_2ChaseAlgorithmP22cRaceCamFinalPhaseData);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", update__24cDEFAULT_2ChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", snap__24cDEFAULT_2ChaseAlgorithmi);
+
 INCLUDE_ASM("camera/race/fromfrontchasealgo", __24cDEFAULT_3ChaseAlgorithm);
 #ifdef SKIP_ASM
 cDEFAULT_3ChaseAlgorithm::cDEFAULT_3ChaseAlgorithm()
@@ -73,4 +85,14 @@ void cDEFAULT_3ChaseAlgorithm::snap(int viewIndex)
     }
 }
 #endif
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", __24cDEFAULT_4ChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", _$_24cDEFAULT_4ChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", getRestDrop__24cDEFAULT_4ChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", getRaceCamFinalPhaseData__24cDEFAULT_4ChaseAlgorithmP22cRaceCamFinalPhaseData);
+
+INCLUDE_ASM("camera/race/fromfrontchasealgo", update__24cDEFAULT_4ChaseAlgorithm);
 

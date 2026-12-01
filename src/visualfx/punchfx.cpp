@@ -81,3 +81,6 @@ void cPunchFX::update()
     }
 }
 #endif
+
+INCLUDE_ASM("visualfx/punchfx", func_002F1510__8cPunchFX);
+

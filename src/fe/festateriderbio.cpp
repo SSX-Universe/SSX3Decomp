@@ -707,3 +707,5 @@ INCLUDE_RODATA("fe/festateriderbio", D_0045F730);
 
 INCLUDE_RODATA("fe/festateriderbio", D_0045F7D0);
 
+INCLUDE_ASM("fe/festateriderbio", onWidgetEvent__16cFEStateRiderBioP8cUIThingUi);
+

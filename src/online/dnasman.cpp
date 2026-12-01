@@ -7,6 +7,8 @@
 #include "ustr.h"
 #include <string.h>
 
+INCLUDE_ASM("online/dnasman", __16tUnknownDNASAuth);
+
 INCLUDE_ASM("online/dnasman", _$_16tUnknownDNASAuth);
 #ifdef SKIP_ASM
 tUnknownDNASAuth::~tUnknownDNASAuth()

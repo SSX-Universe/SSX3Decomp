@@ -1565,3 +1565,5 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
+INCLUDE_ASM("fe/festatecharsetup", onWidgetMenu__17cFEStateUberTrickP7cUIMenuUiUi);
+

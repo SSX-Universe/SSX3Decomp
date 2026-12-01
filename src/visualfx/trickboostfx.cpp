@@ -15,3 +15,10 @@ cTrickBoostFX::~cTrickBoostFX()
 {
 }
 #endif
+
+INCLUDE_ASM("visualfx/trickboostfx", func_002EADC0__13cTrickBoostFX);
+
+INCLUDE_ASM("visualfx/trickboostfx", func_002EADD0__13cTrickBoostFX);
+
+INCLUDE_ASM("visualfx/trickboostfx", func_002EB198__13cTrickBoostFX);
+

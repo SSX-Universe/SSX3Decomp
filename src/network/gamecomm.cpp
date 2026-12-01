@@ -732,3 +732,31 @@ void cGameComm::gameStartGate()
 }
 #endif
 
+INCLUDE_ASM("network/gamecomm", gameStartRace__9cGameComm);
+
+INCLUDE_ASM("network/gamecomm", gameEnded__9cGameComm);
+
+INCLUDE_ASM("network/gamecomm", gameExit__9cGameComm);
+
+INCLUDE_ASM("network/gamecomm", func_00258BC8);
+
+INCLUDE_ASM("network/gamecomm", func_00258C00__9cGameComm);
+#ifdef SKIP_ASM
+// Sends command 2 to the other machine while the session is connected and has no error.
+void cGameComm::func_00258C00()
+{
+    if (!mError && mConnected) {
+        tGameCmdPacket packet;
+        packet.Cmd = 2;
+        Unknown054[0]++;
+        writePacket(3, &packet, sizeof(packet));
+    }
+}
+#endif
+
+INCLUDE_ASM("network/gamecomm", func_00258C50);
+
+INCLUDE_ASM("network/gamecomm", func_00258CB0__9cGameComm);
+
+INCLUDE_ASM("network/gamecomm", func_00258F20__9cGameCommiUi);
+

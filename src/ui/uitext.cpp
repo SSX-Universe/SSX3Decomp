@@ -291,3 +291,5 @@ INCLUDE_RODATA("ui/uitext", D_00494088);
 
 INCLUDE_RODATA("ui/uitext", D_00494098);
 
+INCLUDE_ASM("ui/uitext", func_003A1030__7cUITextR8t3Vector);
+

@@ -6,6 +6,8 @@
 
 #include "visualfx/transitions.h"
 
+INCLUDE_ASM("visualfx/transitions", _$_10cFade_TObj);
+
 INCLUDE_ASM("visualfx/transitions", __10cFade_TObjG5tARGB);
 #ifdef SKIP_ASM
 // Emitted by #pragma implementation: the inline cFade_TObj(tARGB) in transitions.h.

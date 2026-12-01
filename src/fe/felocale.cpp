@@ -174,3 +174,5 @@ void cFELocale::func_00195DE0()
 }
 #endif
 
+INCLUDE_ASM("fe/felocale", func_00195E58__9cFELocale);
+

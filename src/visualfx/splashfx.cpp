@@ -457,3 +457,5 @@ void cSplashManager::ReportImpactLocal(float speed, const t4Vector& position)
 }
 #endif
 
+INCLUDE_ASM("visualfx/splashfx", ReportSnowfall__14cSplashManagerf);
+
