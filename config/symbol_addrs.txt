@@ -7113,6 +7113,7 @@ construct__17cVisualEffectsMan = 0x002F0510; //type:func
 __20cPS2VisualEffectsMan = 0x002F0548; //type:func
 _$_20cPS2VisualEffectsMan = 0x002F0820; //type:func
 __8cPunchFXi = 0x002F0E88; //type:func
+_$_8cPunchFX = 0x002F0FE8; //type:func
 func_002F1148__8cPunchFX = 0x002F1148; //type:func
 update__8cPunchFX = 0x002F1150; //type:func
 func_002F1510__8cPunchFX = 0x002F1510; //type:func

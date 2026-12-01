@@ -534,7 +534,12 @@ public:
     /* 0x8A0 */ int BoardRootSkelIndex; // PSP 0x143C
     /* 0x8A4 */ int BoardChildSkelIndex; // PSP 0x1440
     /* 0x8A8 */ int HeadSkelIndex; // PSP 0x1458 (the PS2 has no ski or pole bones in between)
-    /* 0x8AC */ char Unknown8AC[0x1C];
+    /* 0x8AC */ int MidSpineSkelIndex; // PSP 0x145C; these five follow the PSP's order
+    /* 0x8B0 */ int LHandSkelIndex;    // PSP 0x1460
+    /* 0x8B4 */ int LForearmSkelIndex; // PSP 0x1464
+    /* 0x8B8 */ int RHandSkelIndex;    // PSP 0x1468
+    /* 0x8BC */ int RForearmSkelIndex; // PSP 0x146C
+    /* 0x8C0 */ char Unknown8C0[0x8];
     /* 0x8C8 */ unsigned long ReactionGraftingMask; // 64 bits: cRiderAnimBase::GraftingMask for reaction animations
     /* 0x8D0 */ char Unknown8D0[0x100];
     /* 0x9D0 */ t4Vector ResolveOffset; // PSP 0x14F0

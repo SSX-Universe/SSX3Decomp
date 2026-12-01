@@ -134,7 +134,7 @@ inline float FXRand(float lo, float hi)
 inline float FXRand(float range)
 {
     D_004A3AFC = ((D_004A3AFC * 0x18FCD + 0xE9507C) & 0x7FFFFF) | 0x3F800000;
-    return (*reinterpret_cast<float*>(&D_004A3AFC) - 1.0f) * range;
+    return range * (*reinterpret_cast<float*>(&D_004A3AFC) - 1.0f);
 }
 
 // Unnamed zero-filled global in .sbss: drops are pushed away from this screen point.
