@@ -4,8 +4,25 @@
 #include "util/objectinterface.h"
 #include "world/worldcache.h"
 #include "render/graphicsman.h"
+#include "eamath.h"
 
-INCLUDE_ASM("object/spline3d", func_00345048);
+INCLUDE_ASM("object/spline3d", getPos__C14cSplineSegmentfR8t4VectorN22);
+#ifdef SKIP_ASM
+void cSplineSegment::getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& ddir) const
+{
+    float s = distance - mDistance; // the distance into the segment
+    float t = ((mInv.x * s + mInv.y) * s + mInv.z) * s + mInv.w;
+    float t2 = t * t;
+    float t3 = t2 * t;
+    float dt = (mInv.x * (s * 3.0f) + 2.0f * mInv.y) * s + mInv.z;
+    t4Vector accel(6.0f * t, 2.0f, 0.0f, 0.0f);
+    ddir = (mBasisMat * accel) * dt;
+    t4Vector point(t3, t2, t, 1.0f);
+    pos = mBasisMat * point;
+    t4Vector tangent(3.0f * t2, 2.0f * t, 1.0f, 0.0f);
+    dir = mBasisMat * tangent;
+}
+#endif
 
 INCLUDE_ASM("object/spline3d", init__7cSplineG11tResourceID);
 #ifdef SKIP_ASM
@@ -19,8 +36,33 @@ void cSpline::init(tResourceID splineId)
 #endif
 
 INCLUDE_ASM("object/spline3d", getPos__7cSplinefR8t4VectorN22);
+#ifdef SKIP_ASM
+// Wraps distance into the spline's length, walks to the segment holding it and evaluates that segment.
+void cSpline::getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& ddir)
+{
+    distance -= EA::Math::fFloor(distance / Length) * Length;
+    while (distance < Seg->getDistance() && Seg->getPrevSegment()) {
+        Seg = Seg->getPrevSegment();
+        SegNum--;
+    }
+    while (Seg->getNextSegment() && Seg->getNextSegment()->getDistance() <= distance) {
+        Seg = Seg->getNextSegment();
+        SegNum++;
+    }
+    Seg->getPos(distance, pos, dir, ddir);
+}
+#endif
 
-INCLUDE_ASM("object/spline3d", func_00345320);
+INCLUDE_ASM("object/spline3d", isVisible__C7cSpline);
+#ifdef SKIP_ASM
+bool cSpline::isVisible() const
+{
+    tSplineRecord* spline = cObjectInterface::getWorld()->getSplineResource(SplineId);
+    t4Vector boxMin(spline->mBoxMin, 1.0f);
+    t4Vector boxMax(spline->mBoxMax, 1.0f);
+    return D_004A5B80->ClipBoundBox(boxMin, boxMax, D_004A5B80->GetNetMatrix()) != 1;
+}
+#endif
 
 INCLUDE_ASM("object/spline3d", draw__7cSplineRC5tARGB);
 #ifdef SKIP_ASM
@@ -34,8 +76,7 @@ void cSpline::draw(const tARGB& colour)
     graphics->SetBlendMode(1);
     for (int i = 0; i < numSegments; i++) {
         if (segment->isVisible()) {
-            // the segment's cubic coefficients are at 0x10
-            graphics->RenderSplineFast(*reinterpret_cast<const t4Matrix*>(segment->Unknown10), colour, 10);
+            graphics->RenderSplineFast(segment->mBasisMat, colour, 10);
         }
         segment = segment->getNextSegment();
     }
@@ -79,4 +120,11 @@ void cSpline::readFromReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/spline3d", isVisible__C14cSplineSegment);
+#ifdef SKIP_ASM
+bool cSplineSegment::isVisible() const
+{
+    return D_004A5B80->ClipBoundBox(t4Vector(mBoxMin, 1.0f), t4Vector(mBoxMax, 1.0f),
+                                    D_004A5B80->GetNetMatrix()) != 1;
+}
+#endif
 
