@@ -1,6 +1,8 @@
 #include "common.h"
 #include "sound/speechsys.h"
 #include "sound/ssxaudio.h"
+#include "sound/crowdsys.h"
+#include "ai/rider.h"
 #include "realmem.h"
 #include "filesys.h"
 #include "realtimer.h"
@@ -143,9 +145,117 @@ void cSpeechInstance::func_002AFD10(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002AFD40);
+INCLUDE_ASM("sound/speechsys", func_002AFD40__15cSpeechInstanceiPcii);
+#ifdef SKIP_ASM
+// 98.33%: two argument set-up orders differ (docs/problematic_functions.md).
+int cSpeechInstance::func_002AFD40(int unknown1, char* path, int index, int unknown2)
+{
+    void* archive = FILE_loadz(path, 0);
+    int slot;
+    if (unknown1)
+        slot = 0;
+    else
+        slot = 1;
+    mSlotData[mNumSlots][slot] = archive;
+    if (mSlotData[mNumSlots][slot]) {
+        char directory[0x60];
+        directory[0] = 0;
+        if (unknown1) {
+            sprintf(path, "%seventdat\\events.evt", mBasePath);
+            const char* file = path;
+            int length = strlen(path);
+            for (int i = 0; i < length; i++) {
+                if (path[i] == '|') {
+                    i++;
+                    strncpy(directory, path, i);
+                    file = path + i;
+                    directory[i] = 0;
+                    break;
+                }
+            }
+            mSlots[mNumSlots].mData = func_003E2DF0(mSlotData[mNumSlots][slot], file);
+            mSlots[mNumSlots].mLoaded = 0;
+            if (!mSlots[mNumSlots].mData) {
+                MEM_free(mSlotData[mNumSlots][slot]);
+                mSlotData[mNumSlots][slot] = 0;
+                return 0;
+            }
+            func_003D66C0(mSlots[mNumSlots].mData, index);
+        } else {
+            directory[1] = 0;
+            directory[0] = '|';
+        }
+        int count = func_003E2EE0(mSlotData[mNumSlots][slot]);
+        for (int i = 0; i < count; i++) {
+            char bank[0x60];
+            int offset;
+            char* name = BIG_locateentryz(mSlotData[mNumSlots][slot], 0, i, &offset, 0);
+            char* data = static_cast<char*>(mSlotData[mNumSlots][slot]) + offset;
+            if (data != mSlots[mNumSlots].mData) {
+                sprintf(bank, "%s%s", directory, name);
+                int length = strlen(bank) - 4;
+                bank[length] = 0;
+                int end;
+                end = length;
+                if (end >= 0) {
+                    do {
+                        if (bank[--end] == '\\')
+                            break;
+                    } while (end >= 0);
+                }
+                func_002B0348(bank, reinterpret_cast<int>(bank + end + 1), data);
+            }
+        }
+    } else {
+        sprintf(path, "%seventdat\\events.evt", mBasePath);
+        mSlots[mNumSlots].mData = FILE_loadz(path, 0);
+        if (!mSlots[mNumSlots].mData)
+            return 0;
+        mSlots[mNumSlots].mLoaded = 1;
+        func_003D66C0(mSlots[mNumSlots].mData, index);
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B0088__15cSpeechInstanceiii);
+#ifdef SKIP_ASM
+void cSpeechInstance::func_002B0088(int index, int unknown1, int unknown2)
+{
+    tUnknownConfigFile file(D_004A37B0, 0x100);
+    if (file.func_002A7C68(reinterpret_cast<const char*>(unknown1))) {
+        file.func_002A7A20();
+        char value[0x100];
+        char bigFile[0x40];
+        char bankPath[0x80];
+        char bankName[0x60];
+        while (!file.func_002A7F90()) {
+            char* key = file.func_002A7DA0();
+            if (strcasecmp("BIGFILE", key) == 0) {
+                file.func_002A7FF8("BIGFILE", bigFile);
+                D_004A37B4->mStreamSys->func_002AAB98(mStream, bigFile);
+            }
+            if (strcasecmp("BASEPATH", key) == 0) {
+                file.func_002A7FF8("BASEPATH", mBasePath);
+                sprintf(value, "%sheaders.big", mBasePath);
+                if (!func_002AFD40(1, value, index, unknown1))
+                    break;
+                if (unknown2) {
+                    sprintf(value, "%slanghead.big", mBasePath);
+                    func_002AFD40(0, value, index, unknown1);
+                }
+                mNumSlots++;
+            }
+            if (strcasecmp("BANK", key) == 0) {
+                // Retail reads the value into one buffer and formats the other.
+                file.func_002A7FF8("BANK", value);
+                sprintf(bankPath, "%s%s", mBasePath, bankName);
+                func_002B0348(bankPath, reinterpret_cast<int>(bankName), 0);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B0290__15cSpeechInstance);
 #ifdef SKIP_ASM
@@ -499,15 +609,47 @@ int tUnknownSpeechSys::func_002B1458(int channel, int id, int unknown3, int unkn
     entry.mTimer = 180;
     entry.mChannel = channel;
     entry.Unknown0C = id;
-    entry.Unknown10 = unknown3;
+    entry.mRider = reinterpret_cast<cRider*>(unknown3);
     entry.Unknown14 = unknown4;
     entry.Unknown18 = unknown5;
-    entry.Unknown1C = unknown6;
+    entry.mCallback = reinterpret_cast<void (*)(int)>(unknown6);
     return 1;
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002B1520);
+INCLUDE_ASM("sound/speechsys", func_002B1520__17tUnknownSpeechSysii);
+#ifdef SKIP_ASM
+int tUnknownSpeechSys::func_002B1520(int channel, int id)
+{
+    for (int i = 0; i < 10; i++) {
+        if (mEntries[i].mActive && mEntries[i].mChannel == channel && mEntries[i].Unknown0C == id) {
+            const t4Vector* position = 0;
+            int human = 0;
+            int view = -1;
+            if (mEntries[i].mRider) {
+                position = &mEntries[i].mRider->getPosition();
+                human = mEntries[i].mRider->isHuman();
+                view = mEntries[i].mRider->ViewIndex;
+            }
+            mChannels[channel]->Unknown8CC = reinterpret_cast<int>(position);
+            mChannels[channel]->Unknown8F8 = human;
+            mChannels[channel]->Unknown8FC = view;
+            mChannels[channel]->Unknown8F4 = mEntries[i].Unknown18;
+            mChannels[channel]->Unknown8D0 = mEntries[i].Unknown14;
+            void (*callback)(int) = mEntries[i].mCallback;
+            if (callback) {
+                mCallback = callback;
+                mCallbackIndex = channel;
+            } else {
+                mCallback = 0;
+                mCallbackIndex = -1;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B16A0__17tUnknownSpeechSysii);
 #ifdef SKIP_ASM
@@ -538,6 +680,12 @@ void tUnknownSpeechSys::func_002B1720()
 #endif
 
 INCLUDE_ASM("sound/speechsys", func_002B1758__17tUnknownSpeechSysi);
+#ifdef SKIP_ASM
+void tUnknownSpeechSys::func_002B1758(int index)
+{
+    mChannels[index]->func_002AFD10(index);
+}
+#endif
 
 INCLUDE_RODATA("sound/speechsys", D_004832B0);
 

@@ -1271,3 +1271,10 @@ Same code. Two differences:
 - **Tried:** parentheses, `1 + latency`, reversed and <= forms; an inline returning latency + 1 gives 93.5% but has no
   known source name.
 
+## sound/speechsys: `func_002AFD40__15cSpeechInstanceiPcii` (98.33%)
+
+- **Differs:** only two pairs of argument set-up instructions: around the strlen call retail copies the path into the
+  event-file pointer before the call and sets the length before the loop index, and before strncpy it loads a1 before a0.
+- **Tried:** the pointer declared before and after the length, a non-const pointer, the length declared in the for
+  statement, an unsigned-cast length, while and do forms of the loop, strncpy from the other pointer.
+

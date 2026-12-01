@@ -43,9 +43,9 @@ public:
     char* func_002A7DA0();                          // the next key
     char* func_002A7B08();                          // the next section's name, or 0
     bool func_002A7C68(const char* name);           // finds a section by name
-    void func_002A7A20();
+    void func_002A7A20();                           // resets the cursor (unnamed)
     bool func_002A7F90();                           // at the end of the section
-    char* func_002A7FF8(const char* key, char* out); // a key's string value
+    bool func_002A7FF8(const char* key, char* out); // copies a key's string value; false if the key isn't there
     void func_002A8070(const char* key, float* out); // a key's number value
     void rewind() { mCursor = mStart; }
 
