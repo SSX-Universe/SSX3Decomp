@@ -44,6 +44,9 @@ struct tVolumeControlInfo {
     /* 0xC */ float mAppliedVolume;
 };
 
+// Which set of volume scales InitSoundLevels applies (PSP name; its values are not known).
+enum eGameAudioStates { keGameAudioState_Unknown = 0 };
+
 // The audio update mode (PSP name; its values are not known yet).
 enum eUpdateState { keUpdateState_Unknown = 0 };
 
@@ -78,6 +81,10 @@ enum eIconType {
 
 class cSSXAudio {
 public:
+    // Retail's constructor has virtual bases (a cSoundSys at 0x7768), which are not modelled yet: inCharge is
+    // GCC's hidden argument, written out so that SSXAUDIO_Init can pass it.
+    cSSXAudio(int inCharge, int maxBanks, int unknown, eSOUNDDEF_MODE mode);
+
     // Instance sounds, for the script functions (unnamed; see docs/unnamed_symbols.md).
     void func_002974A0(struct tInstanceRecord* inst, int soundId);
     void func_00297950(struct tInstanceRecord* inst, int soundId, int mesh);
@@ -239,6 +246,24 @@ public:
     static void HandleUserChunk(SNDUSERDATACBINFO* info);
     void HandleStreamChunk(SNDUSERDATACBINFO* info);
     void CancelRMSData();
+    void Update(float elapsed, bool unused); // PSP name
+    // The per-frame steps Update runs (unnamed).
+    void func_002AB958(float elapsed);
+    void func_00291438(float value);
+    void func_0028C8C8();
+    void func_00295208();
+    void func_002947B0();
+    void func_00297FA0();
+    void func_0028E100();
+    void func_0029D290();
+    void func_0029AB40();
+    void func_0029B738();
+    void func_0029CCA8();
+    void func_0029D610();
+    void InitSoundLevels(eGameAudioStates state);
+    void ApplyRMSData();
+    void UnAttachAudioBank(tResourceID rid, char* data); // PSP name
+    int func_0029F088(int unknown); // sound/ssxSpeech (unnamed)
     int GetCharacterLevel(cRider* rider); // eCharacterLevel in the PSP build
     void ReactToWPMixEvent(cRider* rider, tWPInGameData* data);
     eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
@@ -303,7 +328,7 @@ public:
     /* 0x5790 */ int Unknown5790;
     /* 0x5794 */ int Unknown5794; // cleared by func_002A26F0
     /* 0x5798 */ int Unknown5798; // the announcement to play next, or -1
-    /* 0x579C */ char Unknown579C[0x5C];
+    /* 0x579C */ int Unknown579C[23]; // per location: isFirstTimeOnTrack, filled by InGameInit
     /* 0x57F8 */ int Unknown57F8;
     /* 0x57FC */ int Unknown57FC;
     /* 0x5800 */ int Unknown5800;
@@ -329,7 +354,10 @@ public:
     /* 0x5FA8 */ char Unknown5FA8[0x8];
     /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
-    /* 0x5FB8 */ char Unknown5FB8[0x1C];
+    /* 0x5FB8 */ char Unknown5FB8[0x8];
+    /* 0x5FC0 */ signed char Unknown5FC0; // InGameInit sets 50
+    /* 0x5FC4 */ int Unknown5FC4;
+    /* 0x5FC8 */ char Unknown5FC8[0xC];
     /* 0x5FD4 */ int Unknown5FD4; // while either of these is set, func_0028D630 ignores music codes
     /* 0x5FD8 */ int Unknown5FD8;
     /* 0x5FDC */ int mUberSpinHandle; // PSP 0x7B8
@@ -343,17 +371,24 @@ public:
     /* 0x6088 */ int Unknown6088; // set while func_0028F5B8 has paused the sound effects
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
     /* 0x6090 */ int Unknown6090;
-    /* 0x6094 */ char Unknown6094[0x1A8];
+    /* 0x6094 */ char Unknown6094[0x10];
+    /* 0x60A4 */ char Unknown60A4[20][20]; // the names func_00289470 reads from its file
+    /* 0x6234 */ int Unknown6234;          // how many were read
+    /* 0x6238 */ int Unknown6238;          // the index of the one func_00289520 was given, or 20
     /* 0x623C */ int Unknown623C;
     /* 0x6240 */ int Unknown6240;
     /* 0x6244 */ char Unknown6244[0x10];
     /* 0x6254 */ int Unknown6254; // while set, func_0028E888 sends music code 19
     /* 0x6258 */ int Unknown6258;
     /* 0x625C */ cWorldPainterQuery* Unknown625C[2]; // per view; its data goes to func_0028D988
-    /* 0x6264 */ char Unknown6264[0x10];
+    /* 0x6264 */ int Unknown6264; // InGameInit sets -1, -1, 0 and 1 here
+    /* 0x6268 */ int Unknown6268;
+    /* 0x626C */ int Unknown626C;
+    /* 0x6270 */ int Unknown6270;
     /* 0x6274 */ int Unknown6274; // set by the func_0028E088 monitor callback,
     /* 0x6278 */ int Unknown6278; // with its monitor's first data word
-    /* 0x627C */ char Unknown627C[0x8];
+    /* 0x627C */ int Unknown627C; // cleared when the finish music starts
+    /* 0x6280 */ char Unknown6280[0x4];
     /* 0x6284 */ int Unknown6284; // the location whose music is set up
     /* 0x6288 */ int Unknown6288;
     /* 0x628C */ int Unknown628C; // counts up to the length of func_0028F000's volume ramp
@@ -387,8 +422,12 @@ public:
     /* 0x646C */ char Unknown646C[0x4];
     /* 0x6470 */ int mPreset; // PSP name
     /* 0x6474 */ eUpdateState mUpdateState;
-    /* 0x6478 */ char Unknown6478[0x7E0];
-    /* 0x6C58 */ bool mValidRMSData; // PSP names for the RMS members
+    /* 0x6478 */ char Unknown6478[0x3EC];
+    /* 0x6864 */ int mRMSFrameTick; // PSP names for the RMS members
+    /* 0x6868 */ signed char mRMSData[1000];
+    /* 0x6C50 */ int mRMSSize;
+    /* 0x6C54 */ int mRMSDataFrameRate;
+    /* 0x6C58 */ bool mValidRMSData;
     /* 0x6C5C */ float mLastRMSDuckLevel;
     /* 0x6C60 */ int mRMSStepFrame;
     /* 0x6C64 */ float mRMSStepValue;
@@ -397,6 +436,7 @@ public:
     /* 0x6C70 */ int mBankAttached[2]; // the two attachable banks (slots 8 and 9)
     /* 0x6C78 */ int mAttachedSection[2]; // the section each one came from, or -1
     /* 0x6C80 */ cWorldPainterQuery* mpMixQuery[2]; // PSP name; per view
+    /* 0x6C88 */ char Unknown6C88[0xAF8];
     void func_00290F58(class cRider* rider, float power); // see docs/unnamed_symbols.md
     void func_0029B430(class cRider* rider, int numUbers, int totalUbers); // see docs/unnamed_symbols.md
     void func_0029A7D8(class cRider* rider, int points); // see docs/unnamed_symbols.md
@@ -411,6 +451,8 @@ public:
     void InGamePurge();
     void UpdateMix();
     void func_002872A8();
+    void func_00289470(); // reads the list of names at 0x60A4
+    void func_00289520(const char* name);
     int func_00289400();
     int func_00289448(); // the monitor callback func_00289400 posts
     void func_0029D678(float fadeTime); // _Unknown/func_0029D678

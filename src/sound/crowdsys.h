@@ -41,8 +41,11 @@ public:
     ~tUnknownConfigFile();
     bool func_002A7BF8(const char* section);        // finds a section
     char* func_002A7DA0();                          // the next key
+    char* func_002A7B08();                          // the next section's name, or 0
+    bool func_002A7C68(const char* name);           // finds a section by name
+    void func_002A7A20();
     bool func_002A7F90();                           // at the end of the section
-    void func_002A7FF8(const char* key, char* out); // a key's string value
+    char* func_002A7FF8(const char* key, char* out); // a key's string value
     void func_002A8070(const char* key, float* out); // a key's number value
     void rewind() { mCursor = mStart; }
 

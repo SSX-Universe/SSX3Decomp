@@ -314,7 +314,7 @@ int cSSXAudio::func_0028E088(cMonitorInstance* instance)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxmusic", func_0028E100);
+INCLUDE_ASM("sound/ssxmusic", func_0028E100__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxmusic", func_0028E510__9cSSXAudioP16cMonitorInstance);
 #ifdef SKIP_ASM

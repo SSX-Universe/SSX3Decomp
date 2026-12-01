@@ -14,6 +14,19 @@
 #include "be/beintstat.h"
 #include "sound/musicsys.h"
 #include "sound/speechsys.h"
+#include "sound/crowdsys.h"
+#include "filesys.h"
+#include "bx/appman.h"
+#include "ai/player.h"
+#include "be/beintreward.h"
+#include "be/beintplayer.h"
+#include "world/world.h"
+#include "worldpainter/worldpainterman.h"
+#include <stdio.h>
+#include "sound/streamsys.h"
+#include "render/screentint.h"
+#include "bx/memman.h"
+#include <string.h>
 #include "wscript/wscriptman.h"
 #include "ai/rider.h"
 #include "visualfx/renderstateman.h"
@@ -54,15 +67,42 @@ int StreamToDuckVolumeControl(int stream)
 }
 #endif
 
+// The file with the list of names (small data), and the key looked up in it (both unnamed).
+extern const char* D_004A355C;
+extern const char D_004A3608[];
+
+// FrontEndLoad's config file (a name, small data), its section and key names, and the front end's music.
+extern const char* D_004A3554;
+extern const char D_004828C0[]; // "BASEPATH"
+extern const char D_004A3570[];
+extern const char D_004A3578[];
+extern const char D_004A3580[];
+extern const char D_004A3588[];
+extern const char D_004A3590[];
+extern const char D_004A3598[];
+// The world painter regions of the three per-view queries.
+extern tWorldPainterRegionType D_004A5268;
+extern tWorldPainterRegionType D_004A5270;
+extern tWorldPainterRegionType D_004A5278;
+
 // A cSSXAudio method as a monitor callback.
 #define MUSIC_CALLBACK(method) \
     reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::method)
 
 INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_Init__Fi);
+#ifdef SKIP_ASM
+void SSXAUDIO_Init(int mode)
+{
+    if (!gSSXAudio) {
+        gSSXAudio = new ("SSXAudioSystem", 0x80000400, 0) cSSXAudio(1, 0x1C, 3, static_cast<eSOUNDDEF_MODE>(mode));
+    }
+    (*gSSXAudio->Unknown118)->MONITOR_BeginMonitoring();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_DeInit__Fv);
 
-INCLUDE_ASM("sound/ssxAudio", __9cSSXAudioii14eSOUNDDEF_MODE);
+INCLUDE_ASM("sound/ssxAudio", __9cSSXAudioiii14eSOUNDDEF_MODE);
 
 INCLUDE_ASM("sound/ssxAudio", func_00285210);
 
@@ -93,8 +133,94 @@ void cSSXAudio::SetAudioUpdateState(eUpdateState state)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", Update__9cSSXAudiofb);
+#ifdef SKIP_ASM
+void cSSXAudio::Update(float elapsed, bool unused)
+{
+    // Retail's name for this one is doubtful: it reads two small data flags and answers once.
+    if (cScreenTint::PlayThunder()) {
+        cAudioInterface::bxAudio()->func_00291438(0.0f);
+    }
+    func_002AB958(elapsed);
+    // The cStreamSys casts are stand-ins too: Unknown118 is the virtual-base pointer to cStreamSys
+    // (docs/notes/ssxaudio_layout.md), which isn't declared as a base yet.
+    if (mDuckStream != 3) {
+        if (!mDuckedStreamHasStarted) {
+            if (reinterpret_cast<cStreamSys*>(Unknown118)->func_002AB028(mDuckStream)) {
+                mDuckedStreamHasStarted = true;
+            }
+        } else if (!reinterpret_cast<cStreamSys*>(Unknown118)->func_002AB028(mDuckStream)) {
+            DuckToStream(3, 0.5f, 1.0f);
+        }
+    }
+    UpdateDuck();
+    UpdateMix();
+    if (cAudioInterface::getApp()->getGame()) {
+        func_0028C8C8();
+        if (mUpdateState == 6) {
+            if (!mAudioPaused) {
+                func_0028F000();
+            }
+            func_00295208();
+            if (cAudioInterface::getGame()->mCurrentStateID == 4) {
+                func_002947B0();
+            } else {
+                ResetLift();
+            }
+            func_00297FA0();
+            func_0028E100();
+            func_0029D290();
+            func_0029AB40();
+            func_0029B738();
+            func_0029CCA8();
+            func_0029D610();
+            if (mAudioPaused && !cPauseState::isPaused(2)) {
+                ResumeAudio();
+            }
+        }
+    }
+    ApplyRMSData();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", GetFocusRider__9cSSXAudioi);
+#ifdef SKIP_ASM
+// The rider the sounds follow. view -1: the local human with the best race ranking; -2: the first local
+// human; otherwise the rider in that view.
+cRider* cSSXAudio::GetFocusRider(int view)
+{
+    if (ReplayMode()) {
+        return cAudioInterface::getAI()->getPlayer(0);
+    }
+    if (view == -1) {
+        int focus = 0;
+        int bestRanking = 30000;
+        for (int i = 0; i < cAudioInterface::getAI()->getNumPlayers(); i++) {
+            cRider* rider = cAudioInterface::getAI()->getRider(i);
+            if (rider->isLocalHuman() && rider->RaceRanking < bestRanking) {
+                bestRanking = rider->RaceRanking;
+                focus = i;
+            }
+        }
+        return cAudioInterface::getAI()->getRider(focus);
+    }
+    if (view == -2) {
+        for (int i = 0; i < cAudioInterface::getAI()->getNumRiders(); i++) {
+            cRider* rider = cAudioInterface::getAI()->getRider(i);
+            if (rider->isLocalHuman()) {
+                return rider;
+            }
+        }
+    } else {
+        for (int i = 0; i < cAudioInterface::getAI()->getNumRiders(); i++) {
+            cRider* rider = cAudioInterface::getAI()->getRider(i);
+            if (rider->ViewIndex == view) {
+                return rider;
+            }
+        }
+    }
+    return cAudioInterface::getAI()->getRider(0);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", BANKMONITOR_DestroyAll__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -114,6 +240,46 @@ void cSSXAudio::BANKMONITOR_DestroyAll(tSndPlayCallback callback)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", FrontEndLoad__9cSSXAudio);
+#ifdef SKIP_ASM
+// Loads the front end's banks and starts its music.
+void cSSXAudio::FrontEndLoad()
+{
+    InitSoundLevels(static_cast<eGameAudioStates>(0));
+    SetAudioUpdateState(static_cast<eUpdateState>(1));
+    tUnknownConfigFile file(D_004A3554, 0x100);
+    char basePath[0x80];
+    file.rewind();
+    if (file.func_002A7BF8(D_004A3570)) {
+        while (!file.func_002A7F90()) {
+            file.func_002A7DA0();
+            file.func_002A7FF8(D_004828C0, basePath);
+        }
+    }
+    file.rewind();
+    if (file.func_002A7BF8(D_004A3578)) {
+        char path[0x80];
+        strcpy(path, basePath);
+        while (!file.func_002A7F90()) {
+            const char* key = file.func_002A7DA0();
+            file.func_002A7FF8(D_004828C0, path);
+            const char* mainKey = D_004A3580;
+            if (!strcasecmp(key, mainKey)) {
+                char name[0x60];
+                file.func_002A7FF8(D_004A3580, name);
+                char bankFile[0x40];
+                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                (*Unknown118)->BANK_SyncLoad(0, bankFile, 0);
+            }
+        }
+    }
+    DuckToStream(3, 0.5f, 1.0f);
+    GetMusicSys()->unknownSlot2(D_004A3598, 12, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 1);
+    GetMusicSys()->func_002B49C0(301);
+    Unknown6290 = 10;
+    Unknown6090 = Unknown608C;
+    ResumeAudio();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", FrontEndFadeSong__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -142,6 +308,56 @@ void cSSXAudio::FrontEndPurge()
 INCLUDE_ASM("sound/ssxAudio", InGameLoad__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxAudio", InGameInit__9cSSXAudio);
+#ifdef SKIP_ASM
+// Starts the event's music, makes the world painter queries and notes which tracks are new to the rider.
+void cSSXAudio::InGameInit()
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    int identity = cAudioInterface::getAI()->getRider(0)->getIdentity();
+    unsigned long playList = reward->getPlayList(0, identity);
+    int radioMode = reward->getRadioMode(0, identity);
+    func_0028BF78(radioMode);
+    func_0028C2D0(playList);
+    if (!Unknown0530 || GetMusicSys()->func_002B49E0() != 401) {
+        func_0028D488();
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        if (race->getGamePath() == 0) {
+            func_0028CF98(0, 0, -1, 0);
+        } else {
+            func_0028CF98(0x24, 0, -1, 0);
+        }
+    }
+    ResetLift();
+    cWorldPainterMan* painter = SSXApp->getGame()->World->m_pWorldPainterMan;
+    Unknown625C[0] = painter->getQuery(D_004A5268);
+    Unknown625C[1] = painter->getQuery(D_004A5268);
+    mpAmbienceQuery[0] = painter->getQuery(D_004A5278);
+    mpAmbienceQuery[1] = painter->getQuery(D_004A5278);
+    mpMixQuery[0] = painter->getQuery(D_004A5270);
+    mpMixQuery[1] = painter->getQuery(D_004A5270);
+    Unknown626C = 0;
+    Unknown6274 = 0;
+    Unknown5FC4 = 0;
+    Unknown6264 = -1;
+    Unknown6268 = -1;
+    Unknown6270 = 1;
+    Unknown5FC0 = 50;
+    DuckToStream(3, 0.5f, 1.0f);
+    Unknown6288 = 0;
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getGamePath() == 0) {
+        for (int location = 0; location < 23; location++) {
+            cBENewPlayerInterface* player =
+                static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+            Unknown579C[location] = player->isFirstTimeOnTrack(cAudioInterface::getAI()->getRider(0)->getAIIndex(),
+                                                               static_cast<eBELocationID>(location));
+        }
+    }
+    func_0028DF08();
+    StartEvent();
+    func_002A4A78();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", InGameDeInit__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -207,6 +423,29 @@ void cSSXAudio::func_00286CA8(tResourceID rid, char* data)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", UnAttachAudioBank__9cSSXAudioG11tResourceIDPc);
+#ifdef SKIP_ASM
+// Stops the section's sounds and detaches its bank.
+void cSSXAudio::UnAttachAudioBank(tResourceID rid, char* data)
+{
+    int bank = rid.m_Index;
+    if (mAttachedSection[bank] == rid.m_Section) {
+        switch (bank) {
+        case 0:
+            (*Unknown118)->stopBankSounds(8, 0.0f);
+            break;
+        default:
+            func_0029D678(0.0f);
+            (*Unknown118)->stopBankSounds(9, 0.0f);
+            break;
+        }
+        if (mBankAttached[bank]) {
+            (*Unknown118)->BANK_UnAttach(bank + 8);
+            mBankAttached[bank] = 0;
+            mAttachedSection[bank] = -1;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", StartEvent__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -224,6 +463,55 @@ void cSSXAudio::StartEvent()
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", OnFinishEvent__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A rider finished: ends their sounds and, for the focus rider, starts the finish music and speech.
+void cSSXAudio::OnFinishEvent(cRider* rider)
+{
+    if (rider == GetFocusRider(rider->ViewIndex)) {
+        // The cast is a stand-in, as in sound/crowdsys: cSSXAudio holds the crowd system's members at the same
+        // offsets (probably its base class), and the cSSXAudio bases aren't declared yet.
+        reinterpret_cast<cCrowdSys*>(gSSXAudio)->func_002A73A8(2, ReplayMode() ? 0 : rider->ViewIndex);
+        bool plainFinish = true;
+        WipeoutSlideEnd(rider);
+        WipeoutTumbleEnd(rider);
+        EndUberSpin(rider);
+        int nextHeat = SSXApp->getGameManager()->iNextHeat;
+        int heat = SSXApp->getGameManager()->iHeatNum;
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        if (static_cast<unsigned int>(race->getGameMode() - 2) < 2 && heat < nextHeat) {
+            if (func_0028D960()) {
+                GetMusicSys()->unknownSlot4(0x24);
+                plainFinish = false;
+                Unknown627C = 0;
+            }
+        }
+        if (plainFinish) {
+            if (func_0028D960()) {
+                GetMusicSys()->unknownSlot4(10);
+            }
+        }
+        race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        if (!rider->DidNotFinish) {
+            if (func_002A4078()) {
+                func_002A3708(rider);
+            } else if (race->getGamePath() == 2) {
+                if (cAudioInterface::getAI()->isRaceFinished()) {
+                    func_002A3708(rider);
+                } else {
+                    func_002A34D0(rider, false, -1);
+                }
+            } else if (heat < 3) {
+                func_002A34D0(rider, false, -1);
+            } else {
+                func_002A3708(rider);
+            }
+        }
+        if (race->getGamePath() == 0) {
+            func_002A45C0();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", RestartEvent__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -882,6 +1170,66 @@ int cSSXAudio::GetNumViews()
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", InitSoundLevels__9cSSXAudio16eGameAudioStates);
+#ifdef SKIP_ASM
+// Sets the tuning scales for a state (0 or 1; PSP percentages), then reapplies every control's volume.
+void cSSXAudio::InitSoundLevels(eGameAudioStates state)
+{
+    if (state == 0) {
+        D_004A3504 = 1.0f;
+        D_004A3508 = 1.0f;
+        D_004A350C = 60 * 0.01f;
+        D_004A3510 = 1.0f;
+        D_004A3514 = 1.0f;
+        D_004A3518 = 1.0f;
+        D_004A351C = 1.0f;
+        D_004A3520 = 1.0f;
+        D_004A3524 = 1.0f;
+        D_004A3528 = 1.0f;
+        D_004A352C = 1.0f;
+        D_004A3530 = 1.0f;
+        D_004A3534 = 1.0f;
+        D_004A3538 = 1.0f;
+        D_004A353C = 1.0f;
+        D_004A3540 = 1.0f;
+        D_004A3544 = 1.0f;
+        D_004A3548 = 1.0f;
+        D_004A354C = 1.0f;
+        D_004A3550 = 1.0f;
+    } else if (state == 1) {
+        D_004A3504 = 80 * 0.01f;
+        D_004A3508 = 1.0f;
+        D_004A350C = 80 * 0.01f;
+        D_004A3510 = 55 * 0.01f;
+        D_004A3514 = 43 * 0.01f;
+        D_004A3518 = 75 * 0.01f;
+        D_004A351C = 80 * 0.01f;
+        D_004A3520 = 50 * 0.01f;
+        D_004A3524 = 75 * 0.01f;
+        D_004A3528 = 75 * 0.01f;
+        D_004A352C = 90 * 0.01f;
+        D_004A3530 = 90 * 0.01f;
+        D_004A3534 = 90 * 0.01f;
+        D_004A3538 = 90 * 0.01f;
+        D_004A353C = 80 * 0.01f;
+        D_004A3540 = 85 * 0.01f;
+        D_004A3544 = 90 * 0.01f;
+        D_004A3548 = 1.0f;
+        D_004A354C = 1.0f;
+        D_004A3550 = 95 * 0.01f;
+    }
+    SetCurrVolume(keVolumeControl_Master, GetCurrSetVolume(keVolumeControl_Master));
+    SetCurrVolume(keVolumeControl_Music, GetCurrSetVolume(keVolumeControl_Music));
+    SetCurrVolume(keVolumeControl_DJ, GetCurrSetVolume(keVolumeControl_DJ));
+    SetCurrVolume(keVolumeControl_PA, GetCurrSetVolume(keVolumeControl_PA));
+    SetCurrVolume(keVolumeControl_Character, GetCurrSetVolume(keVolumeControl_Character));
+    SetCurrVolume(keVolumeControl_SFX, GetCurrSetVolume(keVolumeControl_SFX));
+    SetCurrVolume(keVolumeControl_Board, GetCurrSetVolume(keVolumeControl_Board));
+    SetCurrVolume(keVolumeControl_Collision, GetCurrSetVolume(keVolumeControl_Collision));
+    SetCurrVolume(keVolumeControl_Ambient, GetCurrSetVolume(keVolumeControl_Ambient));
+    SetCurrVolume(keVolumeControl_ArcadeSFX, GetCurrSetVolume(keVolumeControl_ArcadeSFX));
+    SetCurrVolume(keVolumeControl_ArcadeSpeech, GetCurrSetVolume(keVolumeControl_ArcadeSpeech));
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", SetPreset__9cSSXAudioi);
 
@@ -926,9 +1274,50 @@ int cSSXAudio::func_00289448()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00289470);
+INCLUDE_ASM("sound/ssxAudio", func_00289470__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::func_00289470()
+{
+    if (BXFILE_exists(D_004A355C)) {
+        tUnknownConfigFile file(D_004A355C, 0x100);
+        char* name;
+        for (Unknown6234 = 0; Unknown6234 < 20 && (name = file.func_002A7B08()); Unknown6234++) {
+            strcpy(Unknown60A4[Unknown6234], name);
+        }
+    } else {
+        Unknown6234 = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00289520);
+INCLUDE_ASM("sound/ssxAudio", func_00289520__9cSSXAudioPCc);
+#ifdef SKIP_ASM
+void cSSXAudio::func_00289520(const char* name)
+{
+    GetMusicSys()->func_002B3EB0();
+    tUnknownConfigFile file(D_004A355C, 0x100);
+    if (file.func_002A7C68(name)) {
+        file.func_002A7A20();
+        while (!file.func_002A7F90()) {
+            const char* key = file.func_002A7DA0();
+            if (!strcasecmp(D_004A3608, key)) {
+                char song[0x40];
+                file.func_002A7FF8(D_004A3608, song);
+                GetMusicSys()->func_002B3EE8(song);
+            }
+        }
+    }
+    Unknown6238 = 20;
+    for (int i = 0; i < 20; i++) {
+        if (!strcmp(Unknown60A4[i], name)) {
+            Unknown6238 = i;
+            break;
+        }
+    }
+    GetMusicSys()->func_002B4060();
+    GetMusicSys()->Unknown400 = GetMusicSys()->PlayedSongMask;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", HandleUserChunk__9cSSXAudioP17SNDUSERDATACBINFO);
 #ifdef SKIP_ASM
@@ -948,6 +1337,67 @@ void cSSXAudio::HandleStreamChunk(SNDUSERDATACBINFO* info)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", ApplyRMSData__9cSSXAudio);
+#ifdef SKIP_ASM
+// Every other frame, picks a duck level from the voice's RMS data, then ramps towards it.
+void cSSXAudio::ApplyRMSData()
+{
+    if (mValidRMSData) {
+        if (mRMSFrameTick / 2 * 2 == mRMSFrameTick) {
+            int frame = mRMSFrameTick * mRMSDataFrameRate;
+            mRMSStepFrame = 0;
+            mRMSCurValue = mRMSFinalValue;
+            int index = (int)((float)frame / TheAppMan->FrameRate);
+            if (index < mRMSSize) {
+                int level = mRMSData[index];
+                if (level > 0) {
+                    int low;
+                    int middle;
+                    int high;
+                    float middleDuck;
+                    float highDuck;
+                    if (func_0029F088(0) == 2) {
+                        low = 0;
+                        middle = 0;
+                        high = 30;
+                        middleDuck = 1.0f;
+                        highDuck = 0.0f;
+                    } else {
+                        low = 30;
+                        middle = 40;
+                        high = 50;
+                        middleDuck = 1.0f;
+                        highDuck = 1.0f;
+                    }
+                    if (level < low) {
+                        mRMSFinalValue = 1.0f;
+                    } else if (level < middle) {
+                        mRMSFinalValue = middleDuck;
+                    } else if (level < high) {
+                        mRMSFinalValue = middleDuck;
+                    } else {
+                        mRMSFinalValue = highDuck;
+                    }
+                } else {
+                    mRMSFinalValue = 1.0f;
+                }
+            } else {
+                mValidRMSData = false;
+                mRMSFinalValue = 1.0f;
+            }
+            mRMSStepValue = mRMSFinalValue - mRMSCurValue;
+        }
+        mRMSFrameTick++;
+    }
+    if (mRMSStepFrame <= 0) {
+        if (mRMSStepFrame == 0) {
+            DuckByRMS(mRMSFinalValue);
+        } else {
+            DuckByRMS(mRMSCurValue += mRMSStepValue);
+        }
+        mRMSStepFrame++;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", DuckByRMS__9cSSXAudiof);
 #ifdef SKIP_ASM
