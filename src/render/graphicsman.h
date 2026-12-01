@@ -76,6 +76,7 @@ enum eGMDrawLayer {
 
 class cFont;
 struct tARGB;
+struct tSnowBoxData;
 
 // One entry of the graphics manager's draw state stack. Size 0x14; of the packed GS settings only the draw
 // layer is decoded.
@@ -338,8 +339,9 @@ public:
     virtual void RenderDynamicParticleEmitter(const cDynamicEmitter* emitter);
     // slot 84 (PSP name, cPSPGraphicsMan): from the PSP call in cDynamicColourEmitter::render
     virtual void RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter);
-    virtual void UnknownVirtual85();
-    virtual void UnknownVirtual86();
+    // slots 85 and 86 (PSP names, cPSPGraphicsMan; PSP method order): cSnowBox::render's two box types
+    virtual void RenderSnowBoxFlakes(const tSnowBoxData& data);
+    virtual void RenderSnowBoxFluffs(const tSnowBoxData& data);
     virtual void UnknownVirtual87();
     virtual void UnknownVirtual88();
     virtual void UnknownVirtual89();

@@ -1305,6 +1305,16 @@ Same code. Two differences:
   camera-delta temporary; and it loads cSnowfallToggles::m_TestAdditive after the draw-layer store, ours before.
   Same draw-state settings, calls and box loop.
 - **Tried:** the direction copy in its own block scope (no change).
+## visualfx/snowfall: render__8cSnowBoxR8t4Matrixfff (80.78%)
+
+- **Differs:** scheduling only. Retail keeps every store to the stack in source order: the offset copy into the
+  reused temporary (0x90) before the one into tSnowBoxData (0x0), the colour channels between the other fields, and
+  the load of mParticleOffset.x for the first range test after the last store. Ours moves the temporary's stores, the
+  colour copy and that load above the tSnowBoxData stores, which also renames a few float registers. Same
+  instructions otherwise: matrix product, VU0 divide, field values, range tests and the two graphics-manager calls.
+- **Tried:** the colour as one t4Vector(...) or tARGB(...) assignment, the PSP statement order, devvy's order with
+  one reused temporary (kept: retail's store order), the temporary declared first, the colour floats written inline,
+  tSnowBoxData through a reference or a pointer, the temporary through a pointer.
 ## camera/trigger/cameratriggerman: checkCollisions__17cCameraTriggerManR6cRider (98.37%)
 
 - **Differs:** retail computes &ActiveTriggerList[view] twice (for clearFlags and again for the callback, after
