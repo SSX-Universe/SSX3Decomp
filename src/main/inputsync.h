@@ -22,6 +22,18 @@ public:
         /* 0x04 */ float Buttons[24];
     };
 
+    // A PadSample as it is sent to the other machine. Size 0x1C.
+    struct CompressedSample {
+        /* 0x00 */ unsigned char NumButtons;
+        /* 0x01 */ unsigned char Mask[3]; // a bit for each button that isn't zero
+        /* 0x04 */ unsigned char Values[24]; // those buttons' values, 0 to 255
+    };
+
+    // Packs a sample and returns the number of bytes to send (PSP names).
+    int compressinput(const PadSample& sample, CompressedSample& compressed) const;
+    void decompressinput(PadSample& sample, const CompressedSample& compressed) const;
+    void sendClientInput(PadSample& sample); // PSP name
+
     // A pad whose input goes through the sample queue. Size 0x18.
     struct SyncedPad {
         /* 0x00 */ PadSample* samples;

@@ -5,6 +5,7 @@
 #include "bx/memman.h"
 #include "realmem.h"
 #include "network/gamecomm.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("main/inputsync", __10cInputSyncii);
 #ifdef SKIP_ASM
@@ -53,6 +54,23 @@ cInput* cInputSync::createlocalinput(cInput* input)
 #endif
 
 INCLUDE_ASM("main/inputsync", createremoteinput__10cInputSyncP9cInputMap);
+#ifdef SKIP_ASM
+cInput* cInputSync::createremoteinput(cInputMap* map)
+{
+    SyncedPad& pad = syncedpads[numsyncedpads++];
+    pad.samples = new ("InputSamples", 0, 0) PadSample[latency];
+    MEM_fill(pad.samples, 0, latency * sizeof(PadSample));
+    for (int i = 0; i < latency; i++) {
+        pad.samples[i].NumButtons = 24;
+    }
+    pad.readpos = 0;
+    pad.writepos = sendlimit;
+    pad.sourcepad = 0;
+    pad.destinationpad = new ("SyncedPad", 0, 0) cInputPad;
+    pad.input = new ("SyncedInput", 0, 0) cInput(pad.destinationpad, map);
+    return pad.input;
+}
+#endif
 
 INCLUDE_RODATA("main/inputsync", D_0047C078);
 
@@ -61,6 +79,69 @@ INCLUDE_RODATA("main/inputsync", D_0047C088);
 INCLUDE_RODATA("main/inputsync", D_0047C098);
 
 INCLUDE_ASM("main/inputsync", preupdate__10cInputSync);
+#ifdef SKIP_ASM
+// 92.6%: same logic; retail keeps latency + 1 unfolded in the queue test. See docs/problematic_functions.md.
+void cInputSync::preupdate()
+{
+    if (cGameComm::instance->mState < 14)
+        return;
+    for (int i = 0; i < numsyncedpads; i++) {
+        SyncedPad& pad = syncedpads[i];
+        PadSample sample;
+        CompressedSample compressed;
+        if (!pad.sourcepad) {
+            bool connected = false;
+            if (cGameComm::instance->m_bInGame) {
+                if (!cGameComm::instance->mError)
+                    connected = cGameComm::instance->mConnected != 0;
+            }
+            if (connected) {
+                while (pad.writepos - pad.readpos < latency + 1 - numsamples) {
+                    if (!cGameComm::instance->readPacket(0, &compressed, sizeof(compressed)))
+                        break;
+                    decompressinput(sample, compressed);
+                    for (int j = 0; j < numsamples; j++) {
+                        pad.samples[pad.writepos % latency] = sample;
+                        pad.writepos++;
+                    }
+                }
+            } else {
+                // with nobody connected, queue empty samples
+                MEM_fill(&compressed, 0, sizeof(compressed));
+                compressed.NumButtons = 24;
+                decompressinput(sample, compressed);
+                while (pad.writepos - pad.readpos < latency + 1 - numsamples) {
+                    for (int j = 0; j < numsamples; j++) {
+                        pad.samples[pad.writepos % latency] = sample;
+                        pad.writepos++;
+                    }
+                }
+            }
+        } else if (pad.writepos - pad.readpos < latency + 1 - numsamples) {
+            tick = (tick + 1) % numsamples;
+            if (tick == 0) {
+                PadSample local;
+                local.NumButtons = pad.sourcepad->getNumButtons();
+                for (int button = 0; button < local.NumButtons; button++) {
+                    local.Buttons[button] = pad.sourcepad->getButtonValue(button);
+                }
+                sendClientInput(local);
+                for (int j = 0; j < numsamples; j++) {
+                    pad.samples[pad.writepos % latency] = local;
+                    pad.writepos++;
+                }
+                // send far enough ahead to cover the connection's latency, in whole samples
+                int delay = static_cast<int>(cGameComm::instance->getLatency() / SSXApp->TimerPeriod);
+                if (delay < 2)
+                    delay = 2;
+                sendlimit = delay * numsamples;
+                if (latency < sendlimit)
+                    sendlimit = latency;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/inputsync", postupdate__10cInputSync);
 #ifdef SKIP_ASM
@@ -88,10 +169,74 @@ bool cInputSync::aiinputready() const
 #endif
 
 INCLUDE_ASM("main/inputsync", aiupdate__10cInputSync);
+#ifdef SKIP_ASM
+bool cInputSync::aiupdate()
+{
+    if (cGameComm::instance->mState < 14)
+        return false;
+    if (!aiinputready())
+        return false;
+    for (int i = 0; i < numsyncedpads; i++) {
+        SyncedPad& pad = syncedpads[i];
+        PadSample& sample = pad.samples[pad.readpos % latency];
+        pad.destinationpad->update(sample.NumButtons, sample.Buttons);
+        pad.readpos++;
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("main/inputsync", func_00237A98);
+INCLUDE_ASM("main/inputsync", sendClientInput__10cInputSyncRQ210cInputSync9PadSample);
+#ifdef SKIP_ASM
+void cInputSync::sendClientInput(PadSample& sample)
+{
+    CompressedSample compressed;
+    int size = compressinput(sample, compressed);
+    // the local copy gets the same rounding as the one the other machine receives
+    decompressinput(sample, compressed);
+    bool connected = false;
+    if (cGameComm::instance->m_bInGame) {
+        if (!cGameComm::instance->mError)
+            connected = cGameComm::instance->mConnected != 0;
+    }
+    if (connected)
+        cGameComm::instance->writePacket(0, &compressed, size);
+}
+#endif
 
-INCLUDE_ASM("main/inputsync", func_00237B28);
+INCLUDE_ASM("main/inputsync", compressinput__C10cInputSyncRCQ210cInputSync9PadSampleRQ210cInputSync16CompressedSample);
+#ifdef SKIP_ASM
+int cInputSync::compressinput(const PadSample& sample, CompressedSample& compressed) const
+{
+    compressed.NumButtons = sample.NumButtons;
+    for (int j = 0; j < 3; j++) {
+        compressed.Mask[j] = 0;
+    }
+    int count = 0;
+    for (int i = 0; i < sample.NumButtons; i++) {
+        unsigned char value = static_cast<unsigned char>(static_cast<int>(sample.Buttons[i] * 255.0f));
+        if (value) {
+            compressed.Mask[i >> 3] |= 1 << (i & 7);
+            compressed.Values[count++] = value;
+        }
+    }
+    return count + 4;
+}
+#endif
 
-INCLUDE_ASM("main/inputsync", func_00237BE8);
+INCLUDE_ASM("main/inputsync", decompressinput__C10cInputSyncRQ210cInputSync9PadSampleRCQ210cInputSync16CompressedSample);
+#ifdef SKIP_ASM
+void cInputSync::decompressinput(PadSample& sample, const CompressedSample& compressed) const
+{
+    sample.NumButtons = compressed.NumButtons;
+    MEM_fill(sample.Buttons, 0, sizeof(sample.Buttons));
+    int count = 0;
+    for (int i = 0; i < sample.NumButtons; i++) {
+        if ((compressed.Mask[i >> 3] >> (i & 7)) & 1)
+            sample.Buttons[i] = compressed.Values[count++] * (1.0f / 255.0f);
+        else
+            sample.Buttons[i] = 0.0f;
+    }
+}
+#endif
 
