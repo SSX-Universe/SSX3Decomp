@@ -965,9 +965,8 @@ int cFEStateCharEquip::func_0019B180(int folder)
             }
         }
     } else {
-        tUnknownCharBolt** next = list;
-        for (int n = count; n != 0; n--) {
-            tUnknownCharBolt* bolt = *next++;
+        for (int i = 0; i < count; i++) {
+            tUnknownCharBolt* bolt = list[i];
             if (!bolt->mName)
                 continue;
             if (!(bolt->Unknown34 & 4)) {
@@ -976,14 +975,10 @@ int cFEStateCharEquip::func_0019B180(int folder)
             }
             int slot = profile->Unknown288[bolt->BoltID];
             tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
-            if (!(bolt->Unknown34 & 0x20)) {
-                if (!(entry->Unknown2 & 2))
-                    continue;
-            } else if (!func_0019AFD0(db, profile, bolt->BoltID)) {
-                continue;
+            if (!(bolt->Unknown34 & 0x20) ? (entry->Unknown2 & 2) : func_0019AFD0(db, profile, bolt->BoltID)) {
+                mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
+                mNumItems++;
             }
-            mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
-            mNumItems++;
         }
     }
     qsort(mItems, mNumItems, sizeof(mItems[0]), func_00198DA0);
