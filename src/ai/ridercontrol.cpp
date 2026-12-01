@@ -13,6 +13,21 @@
 #include "be/be.h"
 
 INCLUDE_ASM("ai/ridercontrol", isChangeFakieGround__6cRider);
+#ifdef SKIP_ASM
+bool cRider::isChangeFakieGround()
+{
+    float limit = 400.0f / 3.6f;
+    if (Brake.Value == 0.0f && !(-limit < Velocity * SlipDir)) {
+        tquat rotated = tquat(0.0f, getUp()) * Orientation.Q;
+        t4Vector t;
+        t = Orientation.Q = rotated;
+        updateOrientationImplicit();
+        doChangeFakie();
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercontrol", isChangeFakieAir__6cRider);
 
