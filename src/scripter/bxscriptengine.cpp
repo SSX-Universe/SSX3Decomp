@@ -466,6 +466,14 @@ void cBXScriptEngine::UpdatePendingRequestState(tScriptRequestInfo* request)
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqPlay__15cBXScriptEngineP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+void cBXScriptEngine::OnInSeqPlay(cScriptPlayerMain* pPlayer)
+{
+    tScriptRequestInfo* request = static_cast<tScriptRequestInfo*>(pPlayer->GetUserData());
+    OnStartScript(pPlayer, request->data.animFields.animScriptIndex, request->pUserData);
+    request->state = keScriptRequestState_Playing;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqStop__15cBXScriptEngineP17cScriptPlayerMain);
 #ifdef SKIP_ASM
