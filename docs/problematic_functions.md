@@ -92,6 +92,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | ai/computer | `getPrewindCmd__9cComputerR11tPrewindCmd` | 92.70% | equivalent | Only the jump block: retail puts the event index shift (`sll a0, t0, 4`) in the delay slot of `beq jump, -1` and forms `&events[jump].ParamEnd` before the scale; ours fills the slot from the target with `beql` and forms the address after. Tried: an event pointer or a `const float&` (93.66%), the float loaded first (91.81%), the index set before or after JumpHeld, getPathPos inline in the subtraction (92.78%), `offset *= 0.5f` (88.43%). DevvyDont's body has the same order (its own VU0 asm): may change after the vector.h scale work |
 | ai/computer | `scorePath__9cComputerP7cAIPath` | 98.07% | equivalent | Only the 0.0f registers: retail clamps the distance score with a temporary zero (ft1) and loads the saved zero (fs1, for scores[1] and the empty-path score) late, right before scores[1]; ours shares one saved zero from the clamp on. Tried: the zero local at the top (91.26%), plain 0.0f constants (83.68%) |
 | ai/computer | `UpdateGroupAI__3cAI` | 98.95% | equivalent | Only where fATan2's 0.0f is loaded: retail does `mtc1 zero, fs2` before the first getPosition call, ours after the vector subtraction. Tried: the heading before the distance (89.11%) |
+| camera/race/racealgorithms | `setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup` | 96.44% | equivalent | Float registers inside the inlined cPIDFilter::update and the stores at the end of the turning branch |
 
 <!--
 Template for the details section of an entry:
@@ -1170,3 +1171,20 @@ Retail puts the shared playSound tail between the isPrevious branch and the isSe
 last branch. Tried: the tail once at the end, in both branches, in either one; the declaration order of the two
 locals; the engine's sound interface read once or twice, with an if or a conditional expression.
 
+## camera/race/racealgorithms: `setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup` (96.44%) and cPIDFilter
+
+Same behaviour. The PS2 expands cPIDFilter::update (and its PSP helpers getLastResult, getErrorSum, getLastInput and
+updateHistory), so they are inlines in camera/cameraalgorithms.h, helpers first so that GCC can expand them inside
+update. Two differences are left: inside the expanded update retail keeps the last result in $f2 and the error in $f1
+(ours the other way round), and at the end of the turning branch retail stores the smoothed direction to LastCamDir
+and one stack temporary and shares the `direction` store with the else branch, while ours stores it three times.
+Tried: four forms of update (a `last` local, `result +=` steps; the PSP form is best), and thirteen forms of the
+LastCamDir/direction assignment (a chained `LastCamDir = direction = s = ...` is best). PSP calls
+asymptote(t4Vector&, t4Vector&, const t4Vector&, float) for the smoothing; a matching inline of it might fix the tail.
+
+cLookAtChaseAlgorithm::snap matches with cPIDFilter::reset(0.0f) written out in place. Retail expands reset there,
+while the constructor (earlier in the unit) calls the out-of-line copy at the end of the unit, which points to reset
+being an inline of a cPIDFilter header that racealgorithms implements (#pragma implementation). Moving cPIDFilter to
+its own header with that pragma matches snap and reset, but the copy is then a weak .gnu.linkonce symbol and
+check_func flags the constructor's `jal reset__10cPIDFilterf` (same name on both sides) as a difference, so the
+written-out loop stays until the checker accepts calls to such copies.
