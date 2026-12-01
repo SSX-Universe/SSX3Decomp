@@ -92,5 +92,7 @@ public:
 
 // The running application (small data, PSP name).
 extern cSSXApp* SSXApp;
+// Whether the online features are on (PSP name).
+extern bool EnableOnline;
 
 #endif /* MAIN_SSXAPP_H */

@@ -36,6 +36,12 @@ public:
     bool legalTrackMode(int location, eBEGameMode mode);
     int getNextLocation(int location, eBEGameMode mode);
     int getPrevLocation(int location, eBEGameMode mode);
+    // PSP inlines.
+    int getNumWCBAMStartLocation() { return NumWCBAMStartLocations; }
+    bool isWCBAMStartLocation(int location) { return LocationInfo[location].bIsWCBAMStart; }
+    eBELocationID getLocationID(int location) { return LocationInfo[location].locationID; }
+    bool isBAMLocation(int location) { return LocationInfo[location].bIsBAM; }
+    const char* getLocationFile(int location) { return LocationInfo[location].File; }
 
     /* 0x0000 */ int NumLocations;
     /* 0x0004 */ tLocationInfo LocationInfo[256];
@@ -84,9 +90,18 @@ public:
     int getMaxAIRiders(eBEGamePath path, eBEGameMode mode, eBEGameEvent event);
     void setGamePath(int path);
 
-    /* 0x0004 */ char Unknown0004[0x8C34];
+    // PSP names. The PS2 has no CurrentBoard, CurrentBoardTexture, CurrentMissionIdx or CurrentMovie.
+    /* 0x0004 */ cTrackFileMan TrackFileMan;
+    /* 0x8C10 */ cBackgroundMan BackgroundMan;
+    /* 0x8C1C */ int SelectedItem; // tItems on the PSP
+    /* 0x8C20 */ int currentLocation;
+    /* 0x8C24 */ int CurrentHomo; // tHomoTypes on the PSP
+    /* 0x8C28 */ int CurrentChar;
+    /* 0x8C2C */ int CurrentMap;
+    /* 0x8C30 */ int CurrentBack;
+    /* 0x8C34 */ int Unknown8C34; // PS2 only: index of the cSSXAudio name the menu plays (Unknown60A4)
     /* 0x8C38 */ int LastGamePathGameMode[3]; // PSP 0x8844
-    /* 0x8C44 */ char Unknown8C44[0x4];
+    /* 0x8C44 */ int Unknown8C44; // PS2 only; cleared by the constructor
 };
 
 // A menu with one "Continue" item (class name from the July 17 prototype's _vt$12ContinueMenu and

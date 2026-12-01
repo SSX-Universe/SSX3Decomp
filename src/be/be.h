@@ -92,7 +92,11 @@ public:
     static cBEState* aBEState[3];
     static int currentState;
 
-    /* 0x0 */ char Unknown000[0x4];
+    // The PSP cBE has BoardType, HomoType and BoardTexture; the PS2 keeps one word, which the debug menu sets through
+    // the PSP inline setHomoType.
+    void setHomoType(int type) { HomoType = type; }
+
+    /* 0x0 */ int HomoType;
 };
 
 #endif /* BE_BE_H */

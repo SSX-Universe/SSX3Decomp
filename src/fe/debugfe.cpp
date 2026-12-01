@@ -15,6 +15,7 @@
 #include "eamath.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "be/beintplayer.h"
 #include "bx/bigfile.h"
 #include "bx/bxstring.h"
 #include "network/commsystem.h"
@@ -24,11 +25,15 @@
 #include "be/beintnetwork.h"
 #include "network/gamecomm.h"
 #include "online/voipman.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 // "data/worlds/" (retail rodata, shared with other functions here).
 extern const char D_0045CE20[];
 // ".big", in retail small data (shared, so not a literal here).
 extern const char D_004A1298[];
+// "mc0:", in retail small data.
+extern const char D_004A12B0[];
 
 INCLUDE_ASM("fe/debugfe", testWCBAMStartLocation__13cTrackFileMan13eBELocationID);
 #ifdef SKIP_ASM
@@ -307,6 +312,71 @@ bool cBackgroundMan::loadImages()
 INCLUDE_ASM("fe/debugfe", renderImage__14cBackgroundMan);
 
 INCLUDE_ASM("fe/debugfe", __16cDebugMenuScreen);
+#ifdef SKIP_ASM
+// Sets up a default one-player race for the debug menu, and restarts the online managers when online is on.
+cDebugMenuScreen::cDebugMenuScreen()
+{
+    TrackFileMan.scanLocations();
+    BackgroundMan.loadImages();
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+    CurrentHomo = 0;
+    cBE::getBE()->setHomoType(CurrentHomo);
+    CurrentHomo = 0;
+    newRace->setNumberHumans(1);
+    for (int i = 0; i < 3; i++) {
+        LastGamePathGameMode[i] = kGAMEMODE_HALFPIPE;
+    }
+    newRace->setGamePath(kGAMEPATH_WORLDCIRCUIT);
+    newRace->setGameMode(kGAMEMODE_HALFPIPE);
+    newRace->setGameEvent(kGAMEEVENT_POINTS_PEAK3);
+    currentLocation = 0;
+    cBENetworkInterface::networkOpt.bIsNetworkGame = false;
+    if (EnableOnline) {
+        func_00266CD8();
+        BuddyMan::func_00261008();
+        LobbyMan::func_0025B688();
+        cCommSystem::destroy();
+        cCommSystem::construct();
+        cCommSystem::mCommSystem->func_00255F20(D_004A12B0);
+        LobbyMan::func_0025B650();
+        BuddyMan::func_00260F80();
+        func_00266CA0();
+    }
+    if (TrackFileMan.getNumWCBAMStartLocation()) {
+        if (!TrackFileMan.isWCBAMStartLocation(currentLocation)) {
+            currentLocation = TrackFileMan.getNextWCBAMStartLocation(currentLocation);
+        }
+    } else {
+        setGamePath(kGAMEPATH_SINGLEEVENT);
+    }
+    eBELocationID location = TrackFileMan.getLocationID(currentLocation);
+    newRace->setLocationID(location);
+    if (!TrackFileMan.isBAMLocation(currentLocation)) {
+        cBENewRaceInterface::bIsBamLocation = false; // the PSP setDebugNonBAMLocation, inline here
+    }
+    if (location == kLOCATION_DEBUG) {
+        newRace->setDebugLocationFile(TrackFileMan.getLocationFile(currentLocation));
+    }
+    SelectedItem = 4;
+    cBENetworkInterface::networkOpt.fLatency = 1.0f / 60.0f;
+    cBENetworkInterface::networkOpt.iPort = 3658;
+    cBENetworkInterface::networkOpt.bIsHost = false;
+    network->submit();
+    Unknown8C44 = 0;
+    Unknown8C34 = 0;
+    CurrentBack = -1;
+    cBENewPlayerInterface* newPlayer = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    newPlayer->setPlayerCtrlID(0, 0);
+    newPlayer->setPlayerCtrlID(1, 1);
+    CurrentChar = 2;
+    newPlayer->setPlayerCharID(0, CurrentChar);
+    CurrentMap = newPlayer->getControllerMapping(0);
+    cAudioInterface::bxAudio()->func_00289520(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
+    newPlayer->submit();
+    newRace->submit();
+}
+#endif
 
 INCLUDE_RODATA("fe/debugfe", D_0045CE20);
 

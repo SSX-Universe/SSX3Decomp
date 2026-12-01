@@ -642,3 +642,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `func_0038D638__13cPS2BezierMan` (0x0038D638): only calls ClearPatches (virtually); Init calls it.
 - `func_0038CA08__13cPS2BezierManP12tPatchRecord` (0x0038CA08): returns cPS2GraphicsMan::func_0037DF88 for the patch's bounding box; called by 0x0038CA70 and 0x0038CE20.
+- fe/debugfe (cDebugMenuScreen ctor, 2026-12-01): `LobbyMan::func_0025B688` (static) resets and deletes the LobbyMan instance, then destroys cGameComm if it exists; `BuddyMan::func_00261008` (static) shuts down and deletes the BuddyMan instance. `cCommSystem::func_00255F20(const char*)` ignores this, stores func_003F3BC8(name, D_00536790, 10) in $gp-0x234 and returns true; the debug menu passes "mc0:" (D_004A12B0). cDebugMenuScreen 0x8C34 (index into cSSXAudio::Unknown60A4) and 0x8C44 are PS2-only members with no PSP name.

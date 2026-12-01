@@ -49,6 +49,8 @@ public:
     // Creates the instance (allocation tag "BuddyMan", 0xF0 bytes) and stores it in D_004A3328; the constructor is
     // inline (unnamed).
     static void func_00260F80();
+    // Shuts down and deletes the instance (D_004A3328), then clears it (unnamed).
+    static void func_00261008();
     // The instance, made and reconnected when needed (inline in retail; no name known).
     static BuddyMan* func_unknownInstance();
     bool func_00261460(); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
@@ -184,6 +186,8 @@ public:
     LobbyMan();
     // Creates the instance (allocation tag "LobbyMan", 0x300 bytes) and stores it in D_004A3028 (unnamed).
     static void func_0025B650();
+    // Resets and deletes the instance (D_004A3028), then destroys cGameComm if it exists (unnamed).
+    static void func_0025B688();
     void func_0025B800(); // unnamed; resets the connection state
     void func_0025B9C8(tUnknownNetAccount* account); // unnamed; submits the account
     void func_0025BF18(tUnknownNetAccount* account); // unnamed; submits an edited account

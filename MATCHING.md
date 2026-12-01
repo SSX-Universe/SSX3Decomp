@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,999 | 52.95% |
+| Matching | 8,000 | 52.96% |
 | Partial | 221 | 1.46% |
-| Not started | 6,887 | 45.59% |
+| Not started | 6,886 | 45.58% |
 | **Total** | **15,107** | |
 
-Code matched: 1,231,280 of 3,330,556 bytes (36.97%).
+Code matched: 1,232,096 of 3,330,556 bytes (36.99%).
 
 ## Per-file summary
 
@@ -68,9 +68,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `camera/race/racealgorithms` | 38 | 6 | 4 | 48 |
+| `fe/debugfe` | 43 | 1 | 9 | 53 |
 | `fe/festatecharequip` | 41 | 3 | 3 | 47 |
 | `render/particle` | 38 | 6 | 2 | 46 |
-| `fe/debugfe` | 42 | 1 | 10 | 53 |
 | `fe/festatecharsetup` | 38 | 5 | 0 | 43 |
 | `main/loadscreens` | 42 | 1 | 2 | 45 |
 | `online/sharedloginman` | 41 | 0 | 4 | 45 |
@@ -25244,7 +25244,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-42 matching, 1 partial, 10 not started (53 total)
+43 matching, 1 partial, 9 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25273,6 +25273,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::func_0017DA30(int)` | Matching | 99.74% | 232 |
 | `cDebugMenuScreen::getMaxAIRiders(eBEGamePath, eBEGameMode, eBEGameEvent)` | Matching | 99.44% | 72 |
 | `func_0017D0A8()` | Matching | 99.44% | 272 |
+| `cDebugMenuScreen::cDebugMenuScreen(void)` | Matching | 99.43% | 816 |
 | `ContinueMenu::ContinueMenu(void)` | Matching | 99.17% | 96 |
 | `cTrackFileMan::scanLocations` | Matching | 99.05% | 504 |
 | `cDebugLobbyScreen::cDebugLobbyScreen(void)` | Matching | 98.53% | 280 |
