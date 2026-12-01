@@ -407,6 +407,9 @@ public:
     /* 0x28C */ int Unknown28C; // entries of Unknown290 in use, by its use
     /* 0x290 */ tBEProfileSlot Unknown290[525];
     tBEProfileSlot* getSlot(int id) { return &Unknown290[Unknown288[id]]; } // no source name
+    tBEProfileSlot* getSlotAt(int index) { return &Unknown290[index]; } // no source names
+    tBEProfileSlot* getSlots() { return Unknown290; }
+    int getNumSlots() { return Unknown28C; }
     // getSlot for an ID that may have no slot (no source name).
     tBEProfileSlot* findSlot(int id) { return Unknown288[id] >= 0 ? &Unknown290[Unknown288[id]] : 0; }
     /* 0xAC4 */ int mMoney;
