@@ -15,6 +15,7 @@ public:
         mAccept = 0;
     }
     virtual ~cFEPopupScreenPos();
+    virtual bool onLoseTransition();
 
     /* 0x48 */ int mX; // PSP names
     /* 0x4C */ int mY;
