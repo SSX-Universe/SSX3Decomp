@@ -16,6 +16,8 @@ public:
     virtual void onGainFocus(cUIState* previous);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual void onCreateScreen();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    void func_001F5300(); // buys the chosen levels (unnamed)
     void updateExperienceDisplay(); // descriptive name
     void updateTotalCost();
     void updateBank();
