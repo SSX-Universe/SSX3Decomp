@@ -43,6 +43,11 @@ def main():
         args = open(args[1], encoding="utf-8").read().split()
     if not args or len(args) % 2:
         sys.exit(__doc__)
+    # Python's int(x, 16) accepts underscores, so a name like cFE_cFE would pass as the address 0xCFECFE:
+    # only a plain hex number (with or without 0x) counts as an address.
+    for i in range(0, len(args), 2):
+        if not re.fullmatch(r"(0[xX])?[0-9A-Fa-f]+", args[i]):
+            sys.exit(f"not an address: {args[i]!r} (expected <address> <new_name> pairs)")
     pairs = [(int(args[i], 16), args[i + 1]) for i in range(0, len(args), 2)]
     for _addr, name in pairs:
         # _<len><Class> with nothing after it is a static member whose $member part a shell ate
