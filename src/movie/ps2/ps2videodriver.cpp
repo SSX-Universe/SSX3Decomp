@@ -1,6 +1,10 @@
+#ifdef SKIP_ASM
+#pragma implementation "ps2videodriver.h"
+#endif
 #include "common.h"
 #include "movie/ps2/ps2videodriver.h"
 #include "render/graphicsman.h"
+
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254350__Fi);
 #ifdef SKIP_ASM
@@ -16,6 +20,12 @@ int func_00254350(int value)
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", SSX_VD_create__4RCMPPQ24RCMP7DECODERPQ24RCMP5FRAMEP12cGraphicsMan12eGMDrawLayer);
+#ifdef SKIP_ASM
+RCMP::VIDEO_DRIVER* RCMP::SSX_VD_create(DECODER* decoder, FRAME* frame, cGraphicsMan* graphics, eGMDrawLayer layer)
+{
+    return new SSX_VD_PS2_SINGLE_BUFFERD(decoder, frame, graphics, layer);
+}
+#endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_002543F0__25SSX_VD_PS2_SINGLE_BUFFERDfff);
 #ifdef SKIP_ASM
@@ -36,13 +46,13 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_00254400(float x, float y)
 }
 #endif
 
-INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254410);
+INCLUDE_ASM("movie/ps2/ps2videodriver", __25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP7DECODERPQ24RCMP5FRAMEP12cGraphicsMan12eGMDrawLayer);
 
-INCLUDE_ASM("movie/ps2/ps2videodriver", func_002547B8);
+INCLUDE_ASM("movie/ps2/ps2videodriver", _$_25SSX_VD_PS2_SINGLE_BUFFERD);
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_002548D0__25SSX_VD_PS2_SINGLE_BUFFERD);
 
-INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254C48);
+INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254C48__25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP5FRAME);
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254DA0__25SSX_VD_PS2_SINGLE_BUFFERD);
 #ifdef SKIP_ASM
@@ -88,18 +98,12 @@ void RCMP::VIDEO_DRIVER::CompleteDraw() {}
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __nw__25SSX_VD_PS2_SINGLE_BUFFERDUi);
 #ifdef SKIP_ASM
-void* SSX_VD_PS2_SINGLE_BUFFERD::operator new(unsigned int size)
-{
-    return D_00509430.Alloc("", size, 0, 0, D_00509430.Unknown8);
-}
+// The out-of-line copy of the inline in ps2videodriver.h.
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __vn__25SSX_VD_PS2_SINGLE_BUFFERDUi);
 #ifdef SKIP_ASM
-void* SSX_VD_PS2_SINGLE_BUFFERD::operator new[](unsigned int size)
-{
-    return D_00509430.Alloc("", size, 0, 0, D_00509430.Unknown8);
-}
+// The out-of-line copy of the inline in ps2videodriver.h.
 #endif
 
 INCLUDE_RODATA("movie/ps2/ps2videodriver", D_00480258);
@@ -110,62 +114,42 @@ INCLUDE_RODATA("movie/ps2/ps2videodriver", D_004802B0);
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __nw__25SSX_VD_PS2_SINGLE_BUFFERDUiPCciii);
 #ifdef SKIP_ASM
-void* SSX_VD_PS2_SINGLE_BUFFERD::operator new(unsigned int size, const char* name, int align, int offset,
-                                             int flags)
-{
-    return D_00509430.Alloc(name, size, align, offset, flags);
-}
+// The out-of-line copy of the inline in ps2videodriver.h.
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __vn__25SSX_VD_PS2_SINGLE_BUFFERDUiPCciii);
 #ifdef SKIP_ASM
-void* SSX_VD_PS2_SINGLE_BUFFERD::operator new[](unsigned int size, const char* name, int align, int offset,
-                                             int flags)
-{
-    return D_00509430.Alloc(name, size, align, offset, flags);
-}
+// The out-of-line copy of the inline in ps2videodriver.h.
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __dl__25SSX_VD_PS2_SINGLE_BUFFERDPv);
 #ifdef SKIP_ASM
-void SSX_VD_PS2_SINGLE_BUFFERD::operator delete(void* ptr)
-{
-    D_00509430.Free(ptr);
-}
+// The out-of-line copy of the inline in ps2videodriver.h.
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __vd__25SSX_VD_PS2_SINGLE_BUFFERDPv);
 #ifdef SKIP_ASM
-void SSX_VD_PS2_SINGLE_BUFFERD::operator delete[](void* ptr)
-{
-    D_00509430.Free(ptr);
-}
+// The out-of-line copy of the inline in ps2videodriver.h.
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __nw__25SSX_VD_PS2_SINGLE_BUFFERDUiPv);
 #ifdef SKIP_ASM
-void* SSX_VD_PS2_SINGLE_BUFFERD::operator new(unsigned int size, void* ptr)
-{
-    return ptr;
-}
+// The out-of-line copy of the inline in ps2videodriver.h.
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __dl__25SSX_VD_PS2_SINGLE_BUFFERDPvT1);
 #ifdef SKIP_ASM
-void SSX_VD_PS2_SINGLE_BUFFERD::operator delete(void* ptr, void* place) {}
+// The out-of-line copy of the inline in ps2videodriver.h.
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __vn__25SSX_VD_PS2_SINGLE_BUFFERDUiPv);
 #ifdef SKIP_ASM
-void* SSX_VD_PS2_SINGLE_BUFFERD::operator new[](unsigned int size, void* ptr)
-{
-    return ptr;
-}
+// The out-of-line copy of the inline in ps2videodriver.h.
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __vd__25SSX_VD_PS2_SINGLE_BUFFERDPvT1);
 #ifdef SKIP_ASM
-void SSX_VD_PS2_SINGLE_BUFFERD::operator delete[](void* ptr, void* place) {}
+// The out-of-line copy of the inline in ps2videodriver.h.
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_002557C0);

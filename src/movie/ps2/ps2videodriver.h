@@ -1,5 +1,6 @@
 #ifndef MOVIE_PS2_PS2VIDEODRIVER_H
 #define MOVIE_PS2_PS2VIDEODRIVER_H
+#pragma interface
 
 #include "common.h"
 #include "movie/movieplayer.h"
@@ -8,19 +9,31 @@
 // too). Only what decompiled code uses is declared.
 class SSX_VD_PS2_SINGLE_BUFFERD : public RCMP::VIDEO_DRIVER {
 public:
-    void* operator new(unsigned int size);
-    void* operator new[](unsigned int size);
-    void* operator new(unsigned int size, const char* name, int align, int offset, int flags);
-    void* operator new[](unsigned int size, const char* name, int align, int offset, int flags);
-    void operator delete(void* ptr);
-    void operator delete[](void* ptr);
-    void* operator new(unsigned int size, void* ptr);
-    void operator delete(void* ptr, void* place);
-    void* operator new[](unsigned int size, void* ptr);
-    void operator delete[](void* ptr, void* place);
+    SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCMP::FRAME* frame, cGraphicsMan* graphics,
+                              eGMDrawLayer layer);
 
+    // Inline (the July 17 prototype has them as .gnu.linkonce copies); ps2videodriver.cpp emits the copies.
+    void* operator new(unsigned int size) { return D_00509430.Alloc("", size, 0, 0, D_00509430.Unknown8); }
+    void* operator new[](unsigned int size) { return D_00509430.Alloc("", size, 0, 0, D_00509430.Unknown8); }
+    void* operator new(unsigned int size, const char* name, int align, int offset, int flags)
+    {
+        return D_00509430.Alloc(name, size, align, offset, flags);
+    }
+    void* operator new[](unsigned int size, const char* name, int align, int offset, int flags)
+    {
+        return D_00509430.Alloc(name, size, align, offset, flags);
+    }
+    void operator delete(void* ptr) { D_00509430.Free(ptr); }
+    void operator delete[](void* ptr) { D_00509430.Free(ptr); }
+    void* operator new(unsigned int size, void* ptr) { return ptr; }
+    void operator delete(void* ptr, void* place) {}
+    void* operator new[](unsigned int size, void* ptr) { return ptr; }
+    void operator delete[](void* ptr, void* place) {}
+
+    virtual ~SSX_VD_PS2_SINGLE_BUFFERD();
     virtual void func_002543F0(float x, float y, float z);
     virtual void func_00254400(float x, float y);
+    virtual void func_00254C48(RCMP::FRAME* frame); // unnamed; takes the new frame
     virtual void func_00254DA0();
     virtual void CompleteDraw();
 
