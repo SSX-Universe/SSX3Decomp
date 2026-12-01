@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,849 | 51.96% |
-| Partial | 206 | 1.36% |
-| Not started | 7,052 | 46.68% |
+| Matching | 7,853 | 51.98% |
+| Partial | 207 | 1.37% |
+| Not started | 7,047 | 46.65% |
 | **Total** | **15,107** | |
 
-Code matched: 1,170,688 of 3,330,556 bytes (35.15%).
+Code matched: 1,171,496 of 3,330,556 bytes (35.17%).
 
 ## Per-file summary
 
@@ -40,12 +40,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
+| `wscript/wscriptfunc` | 71 | 7 | 7 | 85 |
 | `ai/rider` | 71 | 6 | 28 | 105 |
-| `wscript/wscriptfunc` | 70 | 7 | 8 | 85 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
+| `render/ps2graphicsman` | 65 | 8 | 57 | 130 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
-| `render/ps2graphicsman` | 62 | 7 | 61 | 130 |
 | `fe/fememcard` | 64 | 0 | 3 | 67 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
 | `sound/ssxAudio` | 61 | 2 | 20 | 83 |
@@ -29088,7 +29088,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-62 matching, 7 partial, 61 not started (130 total)
+65 matching, 8 partial, 57 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29105,6 +29105,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::PlatformPurgeTextures` | Matching | 100.00% | 112 |
 | `cPS2GraphicsMan::AddTexture(char const *, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, eGMTexLockType, bool, int)` | Matching | 100.00% | 88 |
 | `cPS2GraphicsMan::RemoveTexture(int)` | Matching | 100.00% | 64 |
+| `cPS2GraphicsMan::func_0037D668(unsigned long *&, int, int)` | Matching | 100.00% | 208 |
 | `cPS2GraphicsMan::AddProjectiveTexture(t4Vector const &, t4Matrix const &, t4Matrix const &, float, int)` | Matching | 100.00% | 168 |
 | `cPS2GraphicsMan::GetTextureWidth(int)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::GetTextureHeight(int)` | Matching | 100.00% | 48 |
@@ -29120,10 +29121,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGridMesh::~cGridMesh(void)` | Matching | 99.17% | 48 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
 | `cPS2GraphicsMan::func_0037C638` | Matching | 98.28% | 232 |
+| `cPS2GraphicsMan::func_0037BC40(int, int, int, int, int)` | Matching | 98.06% | 248 |
 | `cPS2GraphicsMan::func_0037C570(tRGB const &)` | Matching | 98.00% | 200 |
 | `cPS2GraphicsMan::func_00386D10(tUnknownStrip const *, int, int, int, bool, float, float)` | Matching | 97.92% | 192 |
 | `cPS2GraphicsMan::CreateGridMesh(int, int, int)` | Matching | 97.88% | 208 |
 | `cPS2GraphicsMan::func_0037DF88(t4Vector const &, t4Vector const &)` | Matching | 97.83% | 184 |
+| `cPS2GraphicsMan::func_0037BA50(t4Matrix const &, t4Vector const &, t4Vector const &)` | Matching | 97.71% | 192 |
 | `cPS2GridMesh::func_00385A38(short *, int, t3Vector const &)` | Partial | 97.69% | 104 |
 | `cPS2GraphicsMan::func_00386DD0(tUnknownStrip const *, int, int, int, bool)` | Matching | 97.62% | 168 |
 | `cPS2GraphicsMan::func_00383770(int, int, int, int, int)` | Matching | 97.37% | 152 |
@@ -29156,6 +29159,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::AddLockedFrameTexture(int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_00382740` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_00386CF0` | Matching | 87.50% | 32 |
+| `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
 | `cLineBuilder::func_00384FD0(tUnknownLineVertex const &, t4Vector const &)` | Partial | 81.65% | 216 |
 | `cPS2GraphicsMan::SetDisplayMode(int)` | Partial | 79.00% | 160 |
@@ -32239,7 +32243,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptfunc`
 
-70 matching, 7 partial, 8 not started (85 total)
+71 matching, 7 partial, 7 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32315,6 +32319,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `MessageCenterFunc(int, luno::cLunoCArg*)` | Matching | 98.41% | 312 |
 | `TriggerMiniAvalancheFunc(int, luno::cLunoCArg*)` | Matching | 98.38% | 264 |
 | `RiderDistanceFunc(int, luno::cLunoCArg*)` | Matching | 97.85% | 192 |
+| `func_003034F8(int, luno::cLunoCArg*)` | Matching | 97.45% | 160 |
 | `MovieFunc(int, luno::cLunoCArg*)` | Partial | 96.90% | 288 |
 | `UpdateDisplayHeightFunc(int, luno::cLunoCArg*)` | Partial | 96.64% | 392 |
 | `FrameUpdateEventFunc(int, luno::cLunoCArg*)` | Partial | 96.51% | 448 |
