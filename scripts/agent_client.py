@@ -258,9 +258,10 @@ def cmd_submit(args):
             subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
             # Leave the work as one commit on this worktree's own branch: rebasing that is per-worktree, unlike
             # git stash, whose refs/stash every worktree of the repo shares (one worker could pop another's).
+            who = f"-c user.name={agent_name()} -c user.email={agent_name()}@decomp.local"
             sys.exit("rebase onto main conflicts (nothing was submitted). Your work is committed on your branch:\n"
-                     "  git rebase main            then fix the conflicted files (keep both sides' header additions),\n"
-                     "  git add <files> && git rebase --continue\n"
+                     f"  git {who} rebase main            then fix the conflicted files (keep both sides' header additions),\n"
+                     f"  git add <files> && git {who} rebase --continue\n"
                      "  git reset --soft HEAD~1    to uncommit it again, then rebuild, check and submit.\n"
                      "Never use git stash: all worktrees share one stash.\n" + (r.stdout + r.stderr)[-1500:])
         if git("rev-parse", "HEAD~1") != before:
