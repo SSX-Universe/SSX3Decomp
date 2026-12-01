@@ -456,14 +456,6 @@ Same behaviour: calcExitVel(), then Velocity = ExitVel through the cRider pointe
 and the cRider pointer into v0; ours swaps them. Tried: direct assignment, a local cRider*, a t4Vector local,
 a const reference, and the PSP's inline cRider::setVelocity (kept, as the PSP writes it).
 
-## ai/control/spincontrol: getInvertScale__C12cSpinControl (93.92%), getOffAxisScale__C12cSpinControl (98.08%)
-
-Same behaviour: `fAbs(minradian(angle))` scaled, clamped with max.s. Only the float registers differ: retail puts
-the fFloor temp of the inlined minradian in fv1 (getInvertScale) and reuses the 2/pi constant's register for the
-scaled value (getOffAxisScale). Tried: kStart constants, `/ kPi` and `/ 0.5f` forms, an angle local, a CurSpin
-local, a separate `scale -= 0.25f`, `1.0f < scale`. minradian (include/eamath.h) may be written differently in
-retail; check again once another minradian user matches.
-
 ## intersect/tree: TransformAbs__10SphereTreeRC8t4Matrixf
 
 - **Best:** 95.95% (`scripts/check_func.py intersect/tree TransformAbs__10SphereTreeRC8t4Matrixf`).
