@@ -261,7 +261,8 @@ public:
     /* 0x484 */ int Unknown484; // frames in a row with over 15 s of air left; the computer resets at 31
     /* 0x488 */ char Unknown488[0x8];
     /* 0x490 */ t4Vector PathPos; // PSP 0x10A0; where cResetControl puts the rider back
-    /* 0x4A0 */ char Unknown4A0[0x20];
+    /* 0x4A0 */ char Unknown4A0[0x10];
+    /* 0x4B0 */ t4Vector Unknown4B0; // cComputer::calculateTargetPos returns it plus a tenth of (PathPos - Orientation.P)
     /* 0x4C0 */ float Unknown4C0; // distance along the AI path
     /* 0x4C4 */ float Unknown4C4; // the computer looks for path events up to 50 past this
     /* 0x4C8 */ float PathDistXY; // PSP 0x10D8
