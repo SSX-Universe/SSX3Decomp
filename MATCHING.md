@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,818 | 51.75% |
+| Matching | 7,820 | 51.76% |
 | Partial | 205 | 1.36% |
-| Not started | 7,084 | 46.89% |
+| Not started | 7,082 | 46.88% |
 | **Total** | **15,107** | |
 
-Code matched: 1,155,552 of 3,330,556 bytes (34.70%).
+Code matched: 1,158,424 of 3,330,556 bytes (34.78%).
 
 ## Per-file summary
 
@@ -34,8 +34,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 112 | 2 | 6 | 120 |
 | `fe/festaterewards` | 107 | 3 | 9 | 119 |
 | `wscript/wscriptman` | 105 | 3 | 3 | 111 |
+| `sound/ssxSpeech` | 98 | 4 | 0 | 102 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
-| `sound/ssxSpeech` | 96 | 4 | 2 | 102 |
 | `camera/script/scriptcontroller` | 96 | 0 | 6 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
@@ -30465,7 +30465,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSpeech`
 
-96 matching, 4 partial, 2 not started (102 total)
+98 matching, 4 partial, 0 not started (102 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30509,6 +30509,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A45C0` | Matching | 99.97% | 160 |
 | `cSSXAudio::func_002A0A30(cRider *, cRider *, int, int)` | Matching | 99.97% | 1088 |
 | `cSSXAudio::func_002A34D0(cRider *, bool, int)` | Matching | 99.92% | 568 |
+| `cSSXAudio::func_0029F660(cRider *, int, int)` | Matching | 99.75% | 1640 |
+| `cSSXAudio::func_002A0560(cRider *, cRider *)` | Matching | 99.64% | 1232 |
 | `cSSXAudio::func_0029FF80(cRider *, int)` | Matching | 99.52% | 856 |
 | `cSSXAudio::func_0029FCC8(cRider *)` | Matching | 99.40% | 696 |
 | `cSSXAudio::func_002A4770` | Matching | 99.37% | 632 |
