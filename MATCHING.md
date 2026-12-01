@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,265 | 54.71% |
-| Partial | 241 | 1.60% |
-| Not started | 6,601 | 43.69% |
+| Matching | 8,292 | 54.89% |
+| Partial | 242 | 1.60% |
+| Not started | 6,573 | 43.51% |
 | **Total** | **15,107** | |
 
-Code matched: 1,290,000 of 3,330,616 bytes (38.73%).
+Code matched: 1,293,408 of 3,330,616 bytes (38.83%).
 
 ## Per-file summary
 
@@ -86,6 +86,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 39 | 0 | 1 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
+| `fe/ovstatelodge` | 37 | 0 | 13 | 50 |
 | `main/game` | 37 | 0 | 0 | 37 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
@@ -95,7 +96,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/avalanche` | 35 | 0 | 5 | 40 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
-| `fe/ovstatelodge` | 34 | 0 | 16 | 50 |
 | `sound/ssxmusic` | 31 | 3 | 6 | 40 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
@@ -111,6 +111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
 | `fe/ovstateeventresults` | 23 | 4 | 7 | 34 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
+| `fe/messagecenter` | 26 | 0 | 36 | 62 |
 | `online/lobbyman` | 23 | 3 | 186 | 212 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
@@ -251,8 +252,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 2 | 9 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
+| `be/beintnetwork` | 7 | 0 | 3 | 10 |
 | `camera/script/scriptalgorithms` | 7 | 0 | 4 | 11 |
-| `fe/messagecenter` | 7 | 0 | 55 | 62 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `input/inputmap` | 7 | 0 | 2 | 9 |
 | `input/ps2pad` | 6 | 1 | 1 | 8 |
@@ -272,7 +273,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/railslidemotion` | 5 | 1 | 3 | 9 |
 | `ai/ridercontrol` | 6 | 0 | 5 | 11 |
 | `animation/mdfarchive` | 6 | 0 | 0 | 6 |
-| `be/beintnetwork` | 6 | 0 | 4 | 10 |
 | `be/bestate` | 6 | 0 | 3 | 9 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
@@ -301,6 +301,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spring` | 5 | 0 | 0 | 5 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
+| `shape/cmn/creates` | 4 | 1 | 1 | 6 |
 | `sound/asyncsys` | 5 | 0 | 3 | 8 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
@@ -22865,11 +22866,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnetwork`
 
-6 matching, 0 partial, 4 not started (10 total)
+7 matching, 0 partial, 3 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBENetworkInterface::getSyncDataSize(void) const` | Matching | 100.00% | 8 |
+| `cBENetworkInterface::preInitBE` | Matching | 99.34% | 152 |
 | `cBENetworkInterface::submit` | Matching | 98.00% | 200 |
 | `cBENetworkInterface::discard` | Matching | 98.00% | 200 |
 | `cBENetworkInterface::postInitBE` | Matching | 96.67% | 120 |
@@ -25503,16 +25505,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/messagecenter`
 
-7 matching, 0 partial, 55 not started (62 total)
+26 matching, 0 partial, 36 not started (62 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_001E2C80(int, int, bool)` | Matching | 100.00% | 216 |
+| `func_001E2DC0(int)` | Matching | 100.00% | 192 |
+| `func_001E2E80(int, int)` | Matching | 100.00% | 32 |
+| `func_001E31B8(int)` | Matching | 100.00% | 176 |
+| `func_001E3268(int)` | Matching | 100.00% | 96 |
+| `func_001E33E8()` | Matching | 100.00% | 32 |
+| `func_001E3620(int)` | Matching | 100.00% | 48 |
+| `func_001E3650(int)` | Matching | 100.00% | 48 |
 | `func_001E3A78(int, bool)` | Matching | 100.00% | 80 |
+| `func_001E2FE0(int, unsigned char)` | Matching | 99.85% | 288 |
+| `func_001E2EA0(int)` | Matching | 98.25% | 320 |
+| `func_001E32C8(int)` | Matching | 97.92% | 192 |
+| `func_001E3100(int)` | Matching | 97.83% | 184 |
+| `func_001E2BB8(int, bool)` | Matching | 97.62% | 168 |
+| `func_001E3460(int*)` | Matching | 96.67% | 120 |
+| `func_001E3388(int)` | Matching | 95.83% | 96 |
 | `func_001E3510(unsigned int, unsigned int)` | Matching | 95.79% | 96 |
 | `cOVState_ViewPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `func_001E3408()` | Matching | 95.45% | 88 |
 | `func_001E3A30(int)` | Matching | 94.44% | 72 |
+| `func_001E2D58(int, int)` | Matching | 93.75% | 64 |
 | `func_001E39F8()` | Matching | 92.86% | 56 |
+| `func_001E35F0(int)` | Matching | 91.67% | 48 |
+| `func_001E2D98(int, int)` | Matching | 90.00% | 40 |
+| `func_001E2C60(int)` | Matching | 87.50% | 32 |
 | `cOVState_ViewPopup::onUpdate` | Matching | 87.50% | 32 |
 
 ### `fe/ovstateautosave`
@@ -25602,14 +25623,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatelodge`
 
-34 matching, 0 partial, 16 not started (50 total)
+37 matching, 0 partial, 13 not started (50 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateLodge::cFEStateLodge(cUIEngine *)` | Matching | 100.00% | 144 |
 | `cFEStateBuyAttrib::onGainFocus(cUIState *)` | Matching | 100.00% | 64 |
+| `cFEStateBuyAttrib::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 48 |
 | `func_001F54A8()` | Matching | 100.00% | 8 |
 | `cFEStateCareerStats::onGainFocus(cUIState *)` | Matching | 100.00% | 48 |
+| `cFEStateCareerStats::func_001F6840(char const *, char const *)` | Matching | 100.00% | 80 |
 | `cOVState_ENTERLODGE::onDestroyScreen` | Matching | 100.00% | 32 |
 | `cFEStateBuyAttrib::updateCostPerLevel` | Matching | 99.83% | 240 |
 | `cFEStateBuyAttrib::updateExperienceDisplay` | Matching | 99.79% | 400 |
@@ -25633,6 +25656,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateLodgeRiderDetail::cFEStateLodgeRiderDetail(cUIEngine *)` | Matching | 95.00% | 88 |
 | `cFEStateLodgeRiderDetail::onPreRender2D` | Matching | 95.00% | 88 |
 | `cFEStateCareerStats::cFEStateCareerStats(cUIEngine *)` | Matching | 95.00% | 88 |
+| `cFEStateCareerStats::func_001F6EE0(unsigned int, int, int)` | Matching | 95.00% | 80 |
 | `cFEStateCareerStats::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 92.86% | 56 |
 | `cFEStateLodge::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateLodgeRiderDetail::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
@@ -29207,7 +29231,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/creates`
 
-0 matching, 0 partial, 6 not started (6 total)
+4 matching, 1 partial, 1 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SHAPE_create(int, int, int, int, int, int, int, int)` | Matching | 99.84% | 256 |
+| `SHAPE_imagesize(int, int, int, int)` | Matching | 98.68% | 304 |
+| `SHAPE_createsize(int, int, int, int, int, int, int)` | Partial | 94.37% | 272 |
+| `SHAPE_bpctobpp(int)` | Matching | 91.67% | 48 |
+| `GetNumberOfColours(int)` | Matching | 91.67% | 48 |
 
 ### `shape/cmn/locatshp`
 
