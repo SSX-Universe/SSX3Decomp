@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,264 | 54.70% |
+| Matching | 8,265 | 54.71% |
 | Partial | 241 | 1.60% |
-| Not started | 6,602 | 43.70% |
+| Not started | 6,601 | 43.69% |
 | **Total** | **15,107** | |
 
-Code matched: 1,289,984 of 3,330,616 bytes (38.73%).
+Code matched: 1,290,000 of 3,330,616 bytes (38.73%).
 
 ## Per-file summary
 
@@ -1175,6 +1175,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361150` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361170` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361198` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003613F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003614C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003614C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003614F8` | 1 | 0 | 0 | 1 |
@@ -17478,7 +17479,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003613F0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCamAnimFrame::getFocalLength(float &) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_00361488`
 
