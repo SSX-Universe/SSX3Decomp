@@ -32,6 +32,7 @@ struct tUnknownFERiderList {
     cFERider* func_001A0548(int index);
     // Unnamed (see docs/unnamed_symbols.md): cRealFE's purge and update call these.
     void func_001A04C8();
+    void func_001A0498(); // cRealFE::load calls it
     void func_001A0608();
     // Unnamed (see docs/unnamed_symbols.md): both forward to one of the two riders.
     void func_001A0508(int index, int charID, int arg);
@@ -71,7 +72,7 @@ public:
     virtual void loadStartState();
     static void playAttractMovie() { D_004A19CC |= 4; }
     // Loads the front end's character animations into the animation database and the game's map.
-    static void func_001A2B00();
+    void func_001A2B00();
     void purgeCharAnimations();
     static void setStartState(int state) { mStartState = state; }
     tUnknownConnMan* getConnMan();
