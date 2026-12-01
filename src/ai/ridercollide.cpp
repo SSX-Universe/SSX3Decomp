@@ -13,6 +13,12 @@
 #include "world/chunkresolve.h"
 #include "be/berules.h"
 #include "ai/airpredictor.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "be/beintstat.h"
+#include "be/be.h"
+#include "ai/rideranim.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("ai/ridercollide", objectIntersect__6cRiderR19cWorldIntersectTypeR14tIntersectInfo);
 
@@ -175,6 +181,85 @@ bool cRider::checkHandplantCollisions(bool unknown)
 #endif
 
 INCLUDE_ASM("ai/ridercollide", checkOpponentCollisions__6cRider);
+#ifdef SKIP_ASM
+void cRider::checkOpponentCollisions()
+{
+    bool busy = false;
+    float mass = getMass();
+    if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) != 13
+        || RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->EventFlags.isSet(1)
+        || !RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->EventFlags.isSet(0)) {
+        busy = true;
+    }
+    for (int i = 0; i < 6; i++) {
+        if (!Opponents[i].IsValid) {
+            continue;
+        }
+        cRider* other = SSXApp->getGame()->getAI()->getRider(i);
+        if (other->Actor) {
+            continue;
+        }
+        tOpponentInfo& mine = other->Opponents[AIIndex];
+        if (mine.OverlapTick < AITick()) {
+            tOpponentInfo& theirs = Opponents[other->AIIndex];
+            theirs.OverlapTick = AITick();
+            mine.OverlapTick = AITick();
+            t4Vector direction;
+            t4Vector position;
+            if (SphereTree->IsRiderCollision(*other->SphereTree, direction, position)) {
+                float otherMass = other->getMass();
+                t4Vector selfPush = direction * -0.55f;
+                t4Vector otherPush = direction * 0.55f;
+                if (isGroundNormalValid()) {
+                    selfPush -= GroundNormal * (selfPush * GroundNormal);
+                }
+                if (other->isGroundNormalValid()) {
+                    otherPush -= other->GroundNormal * (otherPush * other->GroundNormal);
+                }
+                moveFromCollision(selfPush);
+                other->moveFromCollision(otherPush);
+                if (theirs.CollideTick < AITick() - 3) {
+                    t4Vector normal = !direction;
+                    float impulse = ((other->Velocity * normal) - (Velocity * normal)) / (mass + otherMass);
+                    doOpponentCollision(other, otherMass * impulse, normal, false);
+                    other->doOpponentCollision(this, -mass * impulse, normal, false);
+                    theirs.CollideTick = AITick();
+                    mine.CollideTick = AITick();
+                }
+            }
+        }
+        if (busy) {
+            continue;
+        }
+        if (mine.PunchTick >= AITick() - 3) {
+            continue;
+        }
+        if (other->RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) == 3
+            && other->RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->EventFlags.isSet(0)
+            && !other->RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(1))->EventFlags.isSet(1)) {
+            continue;
+        }
+        t4Vector toOther = other->Orientation.P - Orientation.P;
+        float distance = ~toOther;
+        if (distance > 150.0f || distance < 0.001f) {
+            continue;
+        }
+        t4Vector direction = toOther / distance;
+        if (!(direction * PunchVect > 0.0f)) {
+            continue;
+        }
+        cBEStatInterface* stats = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+        float striking = stats->getStrikingAttrib(AIIndex, mForcedAttribLevel);
+        float speed = ~Velocity;
+        float strength = (striking * 3.0001144f + 1.0f) * (PunchStrength + 0.5f) * 599.974f;
+        if (0.001f < speed) {
+            direction = direction * 0.5f + Velocity * (0.5f / speed);
+        }
+        other->doOpponentCollision(this, strength, direction, true);
+        mine.PunchTick = AITick();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", doOpponentCollision__6cRiderP6cRiderfR8t4Vectorb);
 #ifdef SKIP_ASM
