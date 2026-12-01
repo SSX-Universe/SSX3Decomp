@@ -2,6 +2,7 @@
 #include "bx/memman.h"
 #include "animation/animdatabase.h"
 #include "filesys.h"
+#include <string.h>
 
 INCLUDE_ASM("animation/animdatabase", gGenCacheBucket__Fii);
 #ifdef SKIP_ASM
@@ -21,11 +22,35 @@ tCmpChanCache* gGenCacheBucket(int bucket, int numChannels)
 }
 #endif
 
-INCLUDE_ASM("animation/animdatabase", func_00311048);
+INCLUDE_ASM("animation/animdatabase", __13cAnimDataBase);
+#ifdef SKIP_ASM
+cAnimDataBase::cAnimDataBase()
+{
+    TheAnimDataBase = this;
+    memset(DataSources, 0, sizeof(DataSources));
+    initChanCache();
+}
+#endif
 
-INCLUDE_ASM("animation/animdatabase", func_00311088);
+INCLUDE_ASM("animation/animdatabase", _$_13cAnimDataBase);
+#ifdef SKIP_ASM
+cAnimDataBase::~cAnimDataBase()
+{
+    TheAnimDataBase = 0;
+    purgeChanCache();
+}
+#endif
 
-INCLUDE_ASM("animation/animdatabase", func_003110D0);
+INCLUDE_ASM("animation/animdatabase", initChanCache__13cAnimDataBase);
+#ifdef SKIP_ASM
+void cAnimDataBase::initChanCache()
+{
+    for (int i = 0; i < 48; i++) {
+        gChanCache[i] = 0;
+        gChanCacheLRU[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animdatabase", purgeChanCache__13cAnimDataBase);
 #ifdef SKIP_ASM

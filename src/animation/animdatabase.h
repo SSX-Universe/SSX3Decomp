@@ -108,6 +108,10 @@ public:
 // Every loaded animation file. Only the members used by decompiled code are declared.
 class cAnimDataBase {
 public:
+    cAnimDataBase();
+    ~cAnimDataBase();
+    // Empties the channel cache tables.
+    void initChanCache();
     float getLength(tAnimID anim) const { return DataSources[anim.SourceID]->getLength(anim.AnimID); }
     void addSource(unsigned char sourceID, cAdfDataSource* source) { DataSources[sourceID] = source; }
     static cAnimDataBase* getAnimDataBase() { return TheAnimDataBase; }
