@@ -591,3 +591,5 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - util/ssxstatsman: `D_004A3A00` is the cSSXStatsMan its constructor registers.
 - ui/uipair: `D_004A5A58` is a cUISoundInterface object that cUIPair::onInput uses when the engine has no sound interface.
+- intersect/worldsphere: `func_003300F8(a, b)` returns minus the four-component dot product of its vectors (the plane offset
+  of a normal and a point); only cWorldSphere::isIntersectingPlane (0x330360) calls it.
