@@ -5,6 +5,7 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "sound/bankmanager.h"
+#include "sound/crowdsys.h"
 #include "object/instancenode.h"
 #include "sound/icepick/worldsound.h"
 #include "main/game.h"
@@ -82,7 +83,7 @@ void cWorldTriggerInstance::Stop()
 {
     if (m_bCrowdTrigger) {
         if (m_iAudioHandle != -9999) {
-            cAudioInterface::bxAudio()->func_002A72D8(m_iAudioHandle, 0.25f);
+            reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())->func_002A72D8(m_iAudioHandle, 0.25f);
         }
     } else if (m_iAudioHandle != -9999) {
         (*cAudioInterface::bxAudio()->Unknown118)->BANKMONITOR_StopHandle(m_iAudioHandle, 0.25f, MONITOR_BANK);
