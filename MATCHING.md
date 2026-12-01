@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,768 | 51.42% |
-| Partial | 195 | 1.29% |
-| Not started | 7,144 | 47.29% |
+| Matching | 7,775 | 51.47% |
+| Partial | 197 | 1.30% |
+| Not started | 7,135 | 47.23% |
 | **Total** | **15,107** | |
 
-Code matched: 1,139,952 of 3,330,556 bytes (34.23%).
+Code matched: 1,141,192 of 3,330,556 bytes (34.26%).
 
 ## Per-file summary
 
@@ -40,11 +40,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
+| `ai/rider` | 70 | 7 | 28 | 105 |
 | `wscript/wscriptfunc` | 70 | 7 | 8 | 85 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
-| `ai/rider` | 67 | 5 | 33 | 105 |
 | `fe/fememcard` | 64 | 0 | 3 | 67 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
 | `sound/ssxAudio` | 61 | 2 | 20 | 83 |
@@ -289,6 +289,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldsphtree` | 4 | 0 | 4 | 8 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
+| `online/voipman` | 4 | 0 | 0 | 4 |
 | `render/ps2bezierman` | 4 | 0 | 15 | 19 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
@@ -23336,10 +23337,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-67 matching, 5 partial, 33 not started (105 total)
+70 matching, 7 partial, 28 not started (105 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_0011B2C0()` | Matching | 100.00% | 312 |
 | `cRider::initOnce(bool)` | Matching | 100.00% | 104 |
 | `cRider::isLoaded` | Matching | 100.00% | 32 |
 | `cRider::updateOrientationImplicit` | Matching | 100.00% | 184 |
@@ -23359,8 +23361,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::estimateFinishTick` | Matching | 99.98% | 216 |
 | `cRider::updateSplit1` | Matching | 99.98% | 328 |
 | `cRider::getMass(void) const` | Matching | 99.97% | 160 |
+| `cRider::updateBoost` | Matching | 99.97% | 680 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
 | `cRider::updateSplit11` | Matching | 99.94% | 128 |
+| `func_00122048()` | Matching | 99.94% | 64 |
 | `cRider::updateWind` | Matching | 99.93% | 352 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
@@ -23370,12 +23374,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateSplit3` | Matching | 98.74% | 328 |
 | `cRider::updateSplit12` | Matching | 98.70% | 336 |
 | `cRider::doFinishEvent` | Matching | 98.56% | 288 |
+| `cRider::updateTerminalVelocity` | Partial | 98.22% | 640 |
 | `cRider::putAtDropOffBC` | Matching | 97.98% | 200 |
 | `cRider::putAtStartpoint(int, tPathStartType)` | Matching | 97.83% | 184 |
 | `cRider::updateSplit10` | Matching | 97.80% | 184 |
 | `cRider::updateSplit8` | Matching | 97.62% | 168 |
 | `cRider::updateLegIK` | Matching | 97.38% | 160 |
 | `cRider::estimateFinishScore` | Matching | 97.37% | 152 |
+| `cRider::initAlways` | Partial | 97.15% | 688 |
 | `cRider::updateDangerLevel` | Matching | 97.03% | 136 |
 | `cRider::quitEvent` | Matching | 96.67% | 120 |
 | `cRider::isGroundNormalValid(void) const` | Matching | 96.15% | 104 |
@@ -28690,7 +28696,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/voipman`
 
-0 matching, 0 partial, 4 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cVoipMan::cVoipMan(void)` | Matching | 100.00% | 16 |
+| `func_00266CA0()` | Matching | 99.93% | 56 |
+| `func_00266CD8()` | Matching | 99.80% | 40 |
+| `cVoipMan::~cVoipMan(void)` | Matching | 94.44% | 72 |
 
 ### `path/basepath`
 
