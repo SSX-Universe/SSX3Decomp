@@ -383,5 +383,34 @@ void cSplineCamAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 #endif
 
 INCLUDE_ASM("camera/cameraalgorithms", update__19cSplineCamAlgorithm);
+#ifdef SKIP_ASM
+// 93.87%: stack layout of the vector temporaries (see docs/problematic_functions.md).
+void cSplineCamAlgorithm::update()
+{
+    float time = EA::Math::fMin(LastEvaluatedTime + 1.0f / 60.0f, TotalTime);
+    t4Vector last = Position;
+    float step = Speed * (1.0f / 60.0f);
+    t4Vector point(XOfT.evaluate(time), YOfT.evaluate(time), ZOfT.evaluate(time), 1.0f);
+    float distance = ~(point - last);
+    if (distance > 0.0f) {
+        float speed = distance / step;
+        float evaluated = LastEvaluatedTime;
+        evaluated = EA::Math::fMin(evaluated + (time - evaluated) / speed, TotalTime);
+        LastEvaluatedTime = evaluated;
+        Position = t4Vector(XOfT.evaluate(evaluated), YOfT.evaluate(evaluated), ZOfT.evaluate(evaluated), 1.0f);
+    }
+    t4Vector focus = Target->getPosition() + t4Vector::ZAxis * HeightOffset;
+    CamTargetPos = focus + Target->getFront() * LeadDistance;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", snap__19cSplineCamAlgorithmi);
+#ifdef SKIP_ASM
+void cSplineCamAlgorithm::snap(int viewIndex)
+{
+    if (viewIndex == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(viewIndex);
+        update();
+    }
+}
+#endif

@@ -1386,3 +1386,9 @@ different order. Tried: the status in a local or read directly (no change).
 Returns 0x100 for event 9 on the trick menu and for events 8-9 elsewhere, 0x101 otherwise, as retail. Retail
 branches to shared returns where ours selects with movn. Tried: if/else returns (48.5%), switches (48.4%), early
 returns with a nested range test (73.31%).
+
+## camera/cameraalgorithms: `update__19cSplineCamAlgorithm` (93.87%)
+Same instructions, but retail's vector temporaries sit at other stack slots (the point at 0x30 and the focus temporaries 0x10 apart from
+ours) and its first float loads are ordered LastEvaluatedTime, TotalTime, then Speed after the Position copy. Tried: a `delta` local and a
+`result` local (retail seems to have both, but the frame then grows by 0x10: 93.7%), moving the Position copy before the Speed load, a
+local for the advanced time (that one helped: 86% to 94%).
