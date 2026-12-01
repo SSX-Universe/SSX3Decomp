@@ -7,6 +7,8 @@
 // The trophy overlay. Only the members used by decompiled code are declared.
 class cOVStateTrophy : public cOVState {
 public:
+    cOVStateTrophy();
+    cOVStateTrophy(cUIEngine* engine, tOVStateEnum id);
     virtual ~cOVStateTrophy();
     virtual void onCreateScreen();
 };

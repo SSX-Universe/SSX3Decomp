@@ -1,7 +1,14 @@
 #include "common.h"
 #include "fe/ovstateautosave.h"
+#include "fe/ovstaterewardslist.h"
+#include "fe/ovstatetrophy.h"
 
-INCLUDE_ASM("fe/ovstateautosave", func_00222218);
+INCLUDE_ASM("fe/ovstateautosave", __16cOVState_REWARDSP9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cOVState_REWARDS::cOVState_REWARDS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+{
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateautosave", _$_17cOVState_AUTOSAVE);
 #ifdef SKIP_ASM
@@ -24,9 +31,24 @@ void cOVState_AUTOSAVE::hideActionButtons(bool hide)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateautosave", func_002222B8);
+INCLUDE_ASM("fe/ovstateautosave", __17cOVState_AUTOSAVE);
+#ifdef SKIP_ASM
+cOVState_AUTOSAVE::cOVState_AUTOSAVE() : cFEMemCard(0, 0)
+{
+}
+#endif
 
-INCLUDE_ASM("fe/ovstateautosave", func_002222F8);
+INCLUDE_ASM("fe/ovstateautosave", __14cOVStateTrophy);
+#ifdef SKIP_ASM
+cOVStateTrophy::cOVStateTrophy() : cOVState(0, kOVSTATE_NULL)
+{
+}
+#endif
 
-INCLUDE_ASM("fe/ovstateautosave", func_00222358);
+INCLUDE_ASM("fe/ovstateautosave", __14cOVStateTrophyP9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cOVStateTrophy::cOVStateTrophy(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+{
+}
+#endif
 
