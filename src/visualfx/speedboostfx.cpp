@@ -1,6 +1,7 @@
 #include "common.h"
 #include "visualfx/speedboostfx.h"
 #include "bx/memman.h"
+#include "render/ps2graphicsman.h"
 
 INCLUDE_ASM("visualfx/speedboostfx", __13cSpeedBoostFXi);
 #ifdef SKIP_ASM
@@ -11,7 +12,16 @@ cSpeedBoostFX::cSpeedBoostFX()
 }
 #endif
 
-INCLUDE_ASM("visualfx/speedboostfx", func_002E64C0);
+INCLUDE_ASM("visualfx/speedboostfx", _$_13cSpeedBoostFX);
+#ifdef SKIP_ASM
+cSpeedBoostFX::~cSpeedBoostFX()
+{
+    if (mStreamBuf) {
+        delete[] mStreamBuf;
+    }
+    static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->SetScreenBrightness(0.0f);
+}
+#endif
 
 INCLUDE_ASM("visualfx/speedboostfx", reset__13cSpeedBoostFX);
 #ifdef SKIP_ASM

@@ -11,6 +11,10 @@ public:
     static float& BaseU() { return m_BaseU; }
     static float& InnerU() { return m_InnerU; }
     static float& OuterU() { return m_OuterU; }
+    static float& PackedDepthScale() { return m_PackedDepthScale; }
+    static float& LooseDepthScale() { return m_LooseDepthScale; }
+    static float& PowderDepthScale() { return m_PowderDepthScale; }
+    static float& DeepPowderDepthScale() { return m_DeepPowderDepthScale; }
     static float m_BaseU;
     static float m_InnerU;
     static float m_OuterU;
@@ -38,6 +42,7 @@ public:
 // One entry of a board trail's vertex strips: 0x30 bytes on the PS2, of which reset() sets the texture
 // coordinates. No PSP name for the PS2 form.
 struct tUnknownBoardTrailVertex {
+    tUnknownBoardTrailVertex() {}
     /* 0x00 */ float u;
     /* 0x04 */ float v;
     /* 0x08 */ float q;
@@ -50,15 +55,22 @@ struct tUnknownBoardTrailVertex {
 // PSP names are used.
 class cBoardTrailFX : virtual public cRider {
 public:
+    cBoardTrailFX();
+    ~cBoardTrailFX();
     // Unnamed: what cRiderHandler::updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
     void func_002E8938(); // update
     void func_002EA480(); // render
     void reset();
+    // PSP names; the PSP passes the rider to both, which the PS2 reaches through its virtual base. shouldSample
+    // takes the cosine of the turn since the last sample.
+    bool shouldSample(float cosTurn);
+    bool shouldPlow();
     /* 0x04 */ float LeftRandWidth;
     /* 0x08 */ float RightRandWidth;
     /* 0x0C */ int BufId;
     /* 0x10 */ tUnknownBoardTrailVertex* BufVerts[6];
-    /* 0x28 */ char Unknown28[0x64];
+    /* 0x28 */ int CurSliceCap;
+    /* 0x2C */ short SliceCaps[48];
     /* 0x8C */ int BufHead;
     /* 0x90 */ int BufLen;
     /* 0x94 */ int State; // eBoardTrailState
