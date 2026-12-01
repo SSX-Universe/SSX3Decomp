@@ -25,7 +25,7 @@ enum eMonitorType {
 class cBankMonitorInstance {
 public:
     cBankMonitorInstance();
-    ~cBankMonitorInstance() {}
+    ~cBankMonitorInstance();
     void StopSound();
     void RestartSound(cBankMonitor* monitor);
     bool CheckActive(cBankMonitor* monitor, float dist);
@@ -43,10 +43,39 @@ public:
     void Pause();
     void Resume();
     int Dist2Vol(int Vol, float Dist, float Vanish);
-    static float Doppler(float delta, float time);
+    float Doppler(float delta, float time);
     void PosUpdate(int azimuth, int elevation);
     void SetLastDistance(cBankMonitor* monitor);
     void InvalidateDoppler() { mLastDist = -1.0f; }
+    // The setters below are PSP inlines.
+    void SetType(eMonitorType type) { mMonitorType = type; }
+    void SetHandle(int handle) { mHandle = handle; }
+    void SetVolControl(float* control) { mVolControl = control; }
+    void SetBaseVol(int vol) { mBaseVol = vol; }
+    void SetPosition(const t4Vector* position) { mPosition = position; }
+    void SetCallback(tSndPlayCallback callback) { mCallback = callback; }
+    void SetPtr(void* ptr) { mPtr = ptr; }
+    void SetViewport(int viewport) { mViewport = viewport; }
+    void SetVanish(float vanish) { mVanish = vanish; }
+    void SetRadius(float radius) { mRadius = radius; }
+    void SetVolMultiplier(float multiplier) { mVolMultiplier = multiplier; }
+    void SetExternalVol(bool external) { mExternalVol = external; }
+    void SetMapToMaxVol(int vol) { mMapToMaxVol = vol; }
+    void SetTwoPlayerPan(bool pan) { mTwoPlayerPan = pan; }
+    void SetTwoPlayerSide(int side) { mTwoPlayerSide = side; }
+    void SetActive(bool active) { mActive = active; }
+    // Keeps a copy of the position, for a sound that stays where it started.
+    void SetStatic()
+    {
+        mConstPos = *mPosition;
+        mPosition = &mConstPos;
+    }
+    void SetCloseOnEnd(bool closeOnEnd)
+    {
+        if (!mCloseStateLocked) {
+            mCloseOnEnd = closeOnEnd;
+        }
+    }
     void Fade(float time, int volume, bool stopAtEnd);
     void Update3D(cBankMonitor* monitor, float delta);
     void Update(cController* controller, float delta);
@@ -67,15 +96,21 @@ public:
     /* 0x54 */ int mFading;
     /* 0x58 */ bool mCloseStateLocked;
     /* 0x5C */ float mLastDist;
-    /* 0x60 */ char Unknown60[0x10];
+    /* 0x60 */ float* mVolControl;
+    /* 0x64 */ int mBaseVol;
+    /* 0x68 */ const t4Vector* mPosition;
+    /* 0x6C */ char Unknown6C[0x4];
     /* 0x70 */ t4Vector mConstPos;
     /* 0x80 */ void* mPtr;
-    /* 0x84 */ char Unknown84[0x8];
+    /* 0x84 */ int mViewport;
+    /* 0x88 */ float mVanish;
     /* 0x8C */ float mRadius;
     /* 0x90 */ float mVolMultiplier;
-    /* 0x94 */ char Unknown94[0x8];
+    /* 0x94 */ bool mExternalVol;
+    /* 0x98 */ int mMapToMaxVol;
     /* 0x9C */ bool mCloseOnEnd;
-    /* 0xA0 */ char UnknownA0[0x8];
+    /* 0xA0 */ bool mTwoPlayerPan;
+    /* 0xA4 */ int mTwoPlayerSide;
     /* 0xA8 */ tSndPlayCallback mCallback;
     /* 0xB0 */ int mLastPitch;
     /* 0xB4 */ int mLastVolume;
@@ -114,6 +149,8 @@ public:
     int BANKMONITOR_Used();
     void func_002ADDA0(); // unnamed (_Unknown/func_002ADDA0)
     cBankMonitorInstance* BANKMONITOR_GetHandle(int handle, eMonitorType type);
+    // Takes a free instance for a sound the library has just started, set up from the current play options.
+    cBankMonitorInstance* BANKMONITOR_Create(int handle, int vol, eMonitorType type);
 
     /* 0x8DC */ volatile int mReEntry;
     /* 0x8E0 */ bool mDopplerEnable;

@@ -4,6 +4,7 @@
 #include "sound/bankmonitor.h"
 #include "sound/streamsys.h"
 #include "bx/memman.h"
+#include "debug.h"
 
 INCLUDE_ASM("sound/bankmonitor", __20cBankMonitorInstance);
 #ifdef SKIP_ASM
@@ -19,7 +20,12 @@ cBankMonitorInstance::cBankMonitorInstance()
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002ABA18);
+INCLUDE_ASM("sound/bankmonitor", _$_20cBankMonitorInstance);
+#ifdef SKIP_ASM
+cBankMonitorInstance::~cBankMonitorInstance()
+{
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", DonePlaying__20cBankMonitorInstance);
 #ifdef SKIP_ASM
@@ -320,6 +326,36 @@ void cBankMonitorInstance::StopSound()
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", RestartSound__20cBankMonitorInstanceP12cBankMonitor);
+#ifdef SKIP_ASM
+// Starts the instance's bank sound or MIDI sequence again, silent, with its own volume control.
+void cBankMonitorInstance::RestartSound(cBankMonitor* monitor)
+{
+    mActive = true;
+    mFading = 0;
+    switch (mMonitorType) {
+    case MONITOR_BANK:
+        monitor->OPTS_Open();
+        monitor->OPTS_VolControl(mVolControl);
+        monitor->OPTS_Vol(0);
+        SNDSYS_entercritical();
+        mHandle = func_003B6820(mRestartBank, mRestartPatch, monitor->OPTS_Current());
+        SNDSYS_leavecritical();
+        monitor->OPTS_Close();
+        break;
+    case MONITOR_MIDI:
+        monitor->OPTS_Open();
+        monitor->OPTS_VolControl(mVolControl);
+        monitor->OPTS_Vol(0);
+        SNDSYS_entercritical();
+        mHandle = func_003B9A00(monitor->OPTS_Current(), mRestartBank, mRestartPatch, -1);
+        SNDSYS_leavecritical();
+        monitor->OPTS_Close();
+        break;
+    case MONITOR_STREAM: // streams are not restarted
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", CheckActive__20cBankMonitorInstanceP12cBankMonitorf);
 #ifdef SKIP_ASM
@@ -346,6 +382,66 @@ bool cBankMonitorInstance::CheckActive(cBankMonitor* monitor, float dist)
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", Update3D__20cBankMonitorInstanceP12cBankMonitorf);
+#ifdef SKIP_ASM
+// Repositions a playing sound and updates its pitch and volume; frees the slot once a faded sound is done.
+void cBankMonitorInstance::Update3D(cBankMonitor* monitor, float delta)
+{
+    if (mMonitorType == MONITOR_NONE) {
+        return;
+    }
+    int vol = 0;
+    if (mMonitorType == MONITOR_STREAM) {
+        SNDREQUESTSTATUS status;
+        SNDSYS_entercritical();
+        int result = SNDSTRM_requeststatus(mHandle, &status);
+        SNDSYS_leavecritical();
+        if (result <= 0 && status.state != 2) {
+            return;
+        }
+    }
+    if (monitor->mPositionalEnable && mPosition) {
+        SNDPLAYOPTS opts;
+        float dist = EA::Math::fSqrt(monitor->Calc3DPos(this, &opts));
+        if (mExternalVol || CheckActive(monitor, dist)) {
+            float pitch;
+            if (mLastDist != -1.0f && monitor->mDopplerEnable) {
+                pitch = Doppler(mLastDist - dist, delta);
+            } else {
+                pitch = 1.0f;
+            }
+            PosUpdate(opts.azimuth, opts.elevation);
+            PitchUpdate(static_cast<int>(pitch * 4096.0f));
+            if (mExternalVol) {
+                vol = mBaseVol;
+            } else {
+                if (mVanish == 0.0f) {
+                    vol = Dist2Vol(mBaseVol, dist, 30.0f);
+                } else {
+                    vol = Dist2Vol(mBaseVol, dist, mVanish);
+                }
+                if (mMapToMaxVol != 127) {
+                    vol = vol * 127 / mMapToMaxVol;
+                    vol = (vol <? 127) >? 0;
+                }
+            }
+        }
+        vol = (vol <? 127) >? 0;
+        mLastDist = dist;
+    } else {
+        vol = mBaseVol;
+    }
+    if (!mFading) {
+        if (mVolControl) {
+            vol = static_cast<int>(vol * *mVolControl);
+        }
+        VolUpdate(vol);
+    } else if (DonePlaying()) {
+        mHandle = -1;
+        mFading = 0;
+        mActive = false;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", Pause__20cBankMonitorInstance);
 #ifdef SKIP_ASM
@@ -434,6 +530,12 @@ cBankMonitor::cBankMonitor(eSOUNDDEF_MODE mode) : cSoundSys(mode), cMonitor(mode
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", _$_12cBankMonitor);
+#ifdef SKIP_ASM
+cBankMonitor::~cBankMonitor()
+{
+    delete[] mBankMonitorInstance;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", FindFreeInstance__12cBankMonitori);
 #ifdef SKIP_ASM
@@ -450,6 +552,53 @@ int cBankMonitor::FindFreeInstance(int which)
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Create__12cBankMonitorii12eMonitorType);
+#ifdef SKIP_ASM
+cBankMonitorInstance* cBankMonitor::BANKMONITOR_Create(int handle, int vol, eMonitorType type)
+{
+    cBankMonitorInstance* instance = 0;
+    mReEntry++;
+    int index = FindFreeInstance(mReEntry);
+    if (index >= 0) {
+        instance = &mBankMonitorInstance[index];
+        instance->Reset();
+        instance->SetType(type);
+        instance->SetHandle(handle);
+        instance->SetVolControl(OPTS_GetVolControl());
+        instance->SetBaseVol(vol);
+        instance->SetPosition(OPTS_GetPos());
+        instance->SetCallback(OPTS_GetCallback());
+        instance->SetPtr(OPTS_GetPtr());
+        instance->SetViewport(OPTS_GetViewport());
+        if (OPTS_GetStaticPos()) {
+            instance->SetStatic();
+        }
+        instance->SetVanish(OPTS_GetVanish());
+        instance->SetRadius(OPTS_GetRadius());
+        instance->SetExternalVol(OPTS_GetExternalVol());
+        instance->SetMapToMaxVol(OPTS_GetMapToMaxVol());
+        instance->SetCloseOnEnd(OPTS_GetCloseOnEnd());
+        instance->SetVolMultiplier(-1.0f);
+        instance->SetTwoPlayerPan(OPTS_GetTwoPlayerPan());
+        instance->SetTwoPlayerSide(OPTS_GetTwoPlayerSide());
+        if (OPTS_GetPos()) {
+            instance->SetLastDistance(this);
+        }
+        instance->SetActive(handle >= 0);
+    } else {
+        bxLogPrint("************* WARNING: Out of BankMonitor instances\n");
+        switch (type) {
+        case MONITOR_BANK:
+            func_003B89E0(handle);
+            break;
+        case MONITOR_MIDI:
+            func_003B9920(handle);
+            break;
+        }
+    }
+    mReEntry--;
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Pause__12cBankMonitor);
 #ifdef SKIP_ASM
