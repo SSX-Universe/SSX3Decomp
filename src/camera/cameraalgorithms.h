@@ -644,6 +644,8 @@ public:
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
     virtual ~cDirectionChaseAlgorithm();
     virtual float getRestDrop();
+
+    /* 0x390 */ float Angle; // PSP name
 };
 
 class cRelativeChaseAlgorithm : public cLookAtChaseAlgorithm {

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fe/fecustom.h"
 #include "fe/festateruleselect.h"
 #include "ui/uistate.h"
 #include "ui/uithing.h"
@@ -40,6 +41,16 @@ INCLUDE_RODATA("fe/festateruleselect", D_0045FAC0);
 INCLUDE_RODATA("fe/festateruleselect", D_0045FAD8);
 
 INCLUDE_ASM("fe/festateruleselect", __18cFEStateRuleSelectP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateRuleSelect::cFEStateRuleSelect(cUIEngine* engine)
+    : cFEState(engine)
+{
+    mpGameEventMapping = 0;
+    mUserNum = 0;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(0);
+    mHashName = 0x14;
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", setupMenu__18cFEStateRuleSelectSc);
 #ifdef SKIP_ASM

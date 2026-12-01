@@ -23,6 +23,12 @@
 #include "main/ssxapp.h"
 
 INCLUDE_ASM("camera/race/racealgorithms", __15cChaseAlgorithm);
+#ifdef SKIP_ASM
+cChaseAlgorithm::cChaseAlgorithm()
+{
+    AlgorithmType = CAMERA_ALGORITHM_CHASE_GENERIC;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setTarget__15cChaseAlgorithmP18cRiderCameraTarget);
 #ifdef SKIP_ASM

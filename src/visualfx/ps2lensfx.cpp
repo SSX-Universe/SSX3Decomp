@@ -18,5 +18,10 @@ cPS2LensFxMan::cPS2LensFxMan()
 #endif
 
 INCLUDE_ASM("visualfx/ps2lensfx", _$_13cPS2LensFxMan);
+#ifdef SKIP_ASM
+cPS2LensFxMan::~cPS2LensFxMan()
+{
+}
+#endif
 
 INCLUDE_ASM("visualfx/ps2lensfx", func_002EC478);

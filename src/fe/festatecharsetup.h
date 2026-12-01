@@ -91,6 +91,7 @@ public:
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
     /* 0x48 */ int Unknown048;
     /* 0x4C */ cUIMenu* mpMainMenu;

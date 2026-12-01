@@ -90,6 +90,7 @@ extern int D_004A33CC;
 // The rule selection screen (PSP and July 17 class name). Only what decompiled code uses is declared.
 class cFEStateRuleSelect : public cFEState {
 public:
+    cFEStateRuleSelect(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
