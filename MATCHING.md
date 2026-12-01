@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,014 | 53.05% |
-| Partial | 224 | 1.48% |
-| Not started | 6,869 | 45.47% |
+| Matching | 8,019 | 53.08% |
+| Partial | 225 | 1.49% |
+| Not started | 6,863 | 45.43% |
 | **Total** | **15,107** | |
 
-Code matched: 1,240,976 of 3,330,556 bytes (37.26%).
+Code matched: 1,244,200 of 3,330,556 bytes (37.36%).
 
 ## Per-file summary
 
@@ -147,6 +147,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ai/control/spincontrol` | 14 | 2 | 3 | 19 |
+| `ai/motion/wipeoutmotion` | 15 | 1 | 2 | 18 |
 | `be/bedbprofile` | 15 | 1 | 3 | 19 |
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
@@ -190,7 +191,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
-| `ai/motion/wipeoutmotion` | 10 | 0 | 8 | 18 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -23316,17 +23316,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/wipeoutmotion`
 
-10 matching, 0 partial, 8 not started (18 total)
+15 matching, 1 partial, 2 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWipeoutMotion::step` | Matching | 100.00% | 72 |
 | `cWipeoutMotion::resolve` | Matching | 100.00% | 72 |
 | `cWipeoutMotion::loseFocus(eMotionState)` | Matching | 100.00% | 8 |
+| `cWipeoutMotion::resolveGroundMotion` | Matching | 99.98% | 800 |
 | `cWipeoutMotion::throwRider(t4Vector const &, t4Vector const &)` | Matching | 99.98% | 184 |
 | `cWipeoutMotion::stepAirMotion` | Matching | 99.94% | 272 |
+| `cWipeoutMotion::~cWipeoutMotion(void)` | Matching | 99.89% | 368 |
+| `cWipeoutMotion::resolveAirMotion` | Matching | 99.65% | 1208 |
+| `cWipeoutMotion::updateBoardSphereTree` | Matching | 99.14% | 512 |
 | `cWipeoutMotion::intersectGround(tIntersectInfo &, t4Vector const &)` | Matching | 98.93% | 376 |
+| `cWipeoutMotion::cWipeoutMotion(int)` | Matching | 98.69% | 336 |
 | `cWipeoutMotion::gainFocus(eMotionState)` | Matching | 98.27% | 256 |
+| `cWipeoutMotion::func_00137138` | Partial | 98.05% | 1048 |
 | `cWipeoutMotion::func_00136D40(t4Vector const &, t4Vector const &, tPose const &)` | Matching | 97.50% | 160 |
 | `cWipeoutMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cWipeoutMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |

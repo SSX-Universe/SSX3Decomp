@@ -24,6 +24,8 @@ public:
 // The rider motion used during a wipeout. Size 0x70 on the PS2 (without cRider); its cRider pointer is at 0x40.
 class cWipeoutMotion : public cWipeoutMotionState, virtual public cRider {
 public:
+    cWipeoutMotion();
+    ~cWipeoutMotion();
     float intersectGround(tIntersectInfo& info, const t4Vector& axis); // PSP name
     int getWipeoutMotionState() const { return WipeoutMotionState; }
     void gainFocus(eMotionState prev);
@@ -36,6 +38,7 @@ public:
     const t4Vector& getRiderAngVel() { return RiderAngVelocity; }
     void func_00136F30(); // see docs/unnamed_symbols.md
     void func_00137138();
+    void updateBoardSphereTree(); // name by its PSP place (docs/unnamed_symbols.md has its callers)
     void stepAirMotion();
     void resolveAirMotion();
     void stepGroundMotion();

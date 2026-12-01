@@ -30,6 +30,8 @@ public:
     const cRiderSphereTree& operator=(const cRiderSphereTree& other);
     void Init(float cursorRadius);
     void Init(const tPose* poses, int numSpheres, const int* bones, const float* radii, int bone, float radius);
+    // Sets the spheres from a list of centres and radii, not attached to bones (PSP name).
+    void Update(int numSpheres, const t4Vector* centres, const float* radii, const t4Vector& center, float radius);
     // Moves the bounding sphere and every collision sphere by an offset.
     void ApplyOffset(const t4Vector& offset);
     void ClearSphereMask() { sphMask = 0xFFFFFFFF; }
