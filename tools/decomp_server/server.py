@@ -380,6 +380,18 @@ class Handler(BaseHTTPRequestHandler):
                 # A specific task, e.g. the manager pointing an agent at a near miss. Open or stuck only.
                 row = conn.execute("SELECT * FROM tasks WHERE id=? AND state IN ('open','stuck')", (want,)).fetchone()
                 if row is None:
+                    # The agent's own pending submission holds the task: let it take the task back to rework
+                    # it. The pending submission is withdrawn, since the new one will replace it.
+                    row = conn.execute("SELECT * FROM tasks WHERE id=? AND state='submitted' AND agent=?",
+                                       (want, agent)).fetchone()
+                    if row is not None:
+                        for old in conn.execute("SELECT id FROM submissions WHERE task_id=? AND agent=? AND "
+                                                "state='pending'", (want, agent)).fetchall():
+                            conn.execute("UPDATE submissions SET state='rejected', review_notes=?, reviewed=? "
+                                         "WHERE id=?", ("withdrawn: the agent took the task back to rework it",
+                                                         time.time(), old["id"]))
+                        add_note(conn, want, agent, "took the task back from its pending submission to rework it")
+                if row is None:
                     return self.reply(409, {"error": f"task {want} is not open or stuck"})
             else:
                 row = conn.execute("SELECT * FROM tasks WHERE state='open' ORDER BY priority, id LIMIT 1").fetchone()
