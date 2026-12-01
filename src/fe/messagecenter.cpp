@@ -1,5 +1,8 @@
 #include "common.h"
 #include "fe/messagecenter.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "bx/hashname.h"
 #include "be/be.h"
 #include "be/beintplayer.h"
 
@@ -135,8 +138,23 @@ INCLUDE_ASM("fe/messagecenter", func_001E5148);
 INCLUDE_ASM("fe/messagecenter", func_001E51D0);
 
 INCLUDE_ASM("fe/messagecenter", onCreateScreen__18cOVState_ViewPopup);
+#ifdef SKIP_ASM
+void cOVState_ViewPopup::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("113ViewMessage"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onUpdate__18cOVState_ViewPopup);
+#ifdef SKIP_ASM
+void cOVState_ViewPopup::onUpdate()
+{
+    cUIState::onUpdate();
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onGainTransition__18cOVState_ViewPopupb);
 

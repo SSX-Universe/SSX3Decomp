@@ -367,8 +367,20 @@ cSplineCamAlgorithm::~cSplineCamAlgorithm()
 #endif
 
 INCLUDE_ASM("camera/cameraalgorithms", getRestDrop__19cSplineCamAlgorithm);
+#ifdef SKIP_ASM
+float cSplineCamAlgorithm::getRestDrop()
+{
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", getRaceCamFinalPhaseData__19cSplineCamAlgorithmP22cRaceCamFinalPhaseData);
+#ifdef SKIP_ASM
+void cSplineCamAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+{
+    data->DoPitchBlending = false;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", update__19cSplineCamAlgorithm);
 

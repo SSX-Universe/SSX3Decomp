@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,177 | 54.13% |
+| Matching | 8,184 | 54.17% |
 | Partial | 242 | 1.60% |
-| Not started | 6,688 | 44.27% |
+| Not started | 6,681 | 44.22% |
 | **Total** | **15,107** | |
 
-Code matched: 1,273,104 of 3,330,616 bytes (38.22%).
+Code matched: 1,273,368 of 3,330,616 bytes (38.23%).
 
 ## Per-file summary
 
@@ -104,11 +104,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `sound/crowdsys` | 29 | 1 | 4 | 34 |
+| `camera/cameraalgorithms` | 28 | 1 | 6 | 35 |
 | `fe/ovstatepause` | 29 | 0 | 5 | 34 |
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
-| `camera/cameraalgorithms` | 26 | 1 | 8 | 35 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
 | `online/lobbyman` | 23 | 3 | 186 | 212 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
@@ -279,6 +279,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/lazychasealgo` | 6 | 0 | 0 | 6 |
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
 | `fe/festateriderbio` | 6 | 0 | 2 | 8 |
+| `fe/messagecenter` | 6 | 0 | 56 | 62 |
 | `fe/ovstaterewardslist` | 6 | 0 | 3 | 9 |
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
 | `object/flexbridgenode` | 4 | 2 | 4 | 10 |
@@ -308,7 +309,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
-| `fe/messagecenter` | 4 | 0 | 58 | 62 |
 | `intersect/overlaplist` | 1 | 3 | 5 | 9 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
@@ -321,6 +321,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
+| `camera/race/directionchasealgo` | 3 | 0 | 3 | 6 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/aipath` | 2 | 1 | 2 | 5 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
@@ -23464,7 +23465,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameraalgorithms`
 
-26 matching, 1 partial, 8 not started (35 total)
+28 matching, 1 partial, 6 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23481,6 +23482,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRelativeChaseAlgorithm::~cRelativeChaseAlgorithm(void)` | Matching | 100.00% | 40 |
 | `cRelativeChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
 | `cSplineCamAlgorithm::~cSplineCamAlgorithm(void)` | Matching | 100.00% | 104 |
+| `cSplineCamAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
 | `cSplineCamAlgorithm::cSplineCamAlgorithm(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float, float, float, float)` | Matching | 99.98% | 784 |
 | `cBasicCameraAlgorithm::cBasicCameraAlgorithm(void)` | Matching | 99.97% | 128 |
 | `cCameraJitterer::func_001603F0` | Matching | 99.94% | 72 |
@@ -23495,6 +23497,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cManualChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
 | `cMatrixChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
 | `cRelativeChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
+| `cSplineCamAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
 
 ### `camera/cameracontroller`
 
@@ -23538,7 +23541,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/directionchasealgo`
 
-0 matching, 0 partial, 6 not started (6 total)
+3 matching, 0 partial, 3 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cDirectionChaseAlgorithm::~cDirectionChaseAlgorithm(void)` | Matching | 99.00% | 40 |
+| `cDirectionChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
+| `cDirectionChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
 
 ### `camera/race/fromfrontchasealgo`
 
@@ -25347,14 +25356,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/messagecenter`
 
-4 matching, 0 partial, 58 not started (62 total)
+6 matching, 0 partial, 56 not started (62 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001E3A78(int, bool)` | Matching | 100.00% | 80 |
+| `cOVState_ViewPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `func_001E3408()` | Matching | 95.45% | 88 |
 | `func_001E3A30(int)` | Matching | 94.44% | 72 |
 | `func_001E39F8()` | Matching | 92.86% | 56 |
+| `cOVState_ViewPopup::onUpdate` | Matching | 87.50% | 32 |
 
 ### `fe/ovstateautosave`
 

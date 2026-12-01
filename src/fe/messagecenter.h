@@ -2,6 +2,7 @@
 #define FE_MESSAGECENTER_H
 
 #include "common.h"
+#include "ui/uistate.h"
 #include "be/belibrary.h" // tUnknownMessageList (kept in each character's career record)
 
 // Unnamed (see docs/unnamed_symbols.md).
@@ -13,5 +14,14 @@ void func_001E3A78(int flag, bool value);
 void func_001E3510(unsigned int titleId, unsigned int msgId);
 // The number of unread messages.
 int func_001E3408();
+
+// The popup that shows one message (screen 113ViewMessage). It derives from cUIState directly: its onUpdate calls
+// cUIState's.
+class cOVState_ViewPopup : public cUIState {
+public:
+    virtual ~cOVState_ViewPopup();
+    virtual void onCreateScreen();
+    virtual void onUpdate();
+};
 
 #endif /* FE_MESSAGECENTER_H */
