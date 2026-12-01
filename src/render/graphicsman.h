@@ -265,7 +265,7 @@ public:
     virtual void SetView(const t4Matrix& view); // slot 34 (PSP name)
     virtual const t4Matrix& UnknownVirtual35(); // slot 35: the view matrix (cLensFxMan::ProcessLens)
     virtual void UnknownVirtual36();
-    virtual void UnknownVirtual37();
+    virtual void IdentityView(); // slot 37 (PSP name, from the PSP call in cTransitionMan::render)
     virtual void UnknownVirtual38();
     virtual void UnknownVirtual39();
     virtual void SetTVDisplayFormat(GMDisplayFormat format); // slot 40 (PSP name): cVidEngine restores its saved one
@@ -299,7 +299,8 @@ public:
     virtual void CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width,
                                          unsigned int height); // slot 59 (PSP name)
     virtual void RemoveScreenGrabTexture(tScreenGrabHandle& handle); // slot 60 (PSP name)
-    virtual void UnknownVirtual61();
+    // slot 61 (PSP name, from the PSP call in cTransitionMan::render)
+    virtual void TakeScreenGrab(const tScreenGrabHandle& handle);
     virtual void UnknownVirtual62();
     virtual void UnknownVirtual63();
     virtual void UnknownVirtual64();

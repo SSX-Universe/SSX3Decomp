@@ -15,6 +15,7 @@ public:
     {
     }
     virtual ~cFade_TObj();
+    virtual void Draw(float alpha);
 
     /* 0x4 */ tARGB mColour; // PSP 0x10
 };
@@ -37,6 +38,7 @@ class cWipe_TObj : public cTransitionObj {
 public:
     cWipe_TObj(tARGB colour, eTransitionHorizontal hDir, eTransitionVertical vDir);
     virtual ~cWipe_TObj();
+    virtual void Draw(float alpha);
 
     /* 0x04 */ tARGB mColour; // PSP 0x10
     /* 0x14 */ eTransitionHorizontal mHDir;
@@ -48,6 +50,7 @@ class cCircle_TObj : public cTransitionObj {
 public:
     cCircle_TObj(tARGB screenColour);
     virtual ~cCircle_TObj();
+    virtual void Draw(float alpha);
 
     /* 0x04 */ tARGB mScreenColour; // PSP 0x10
     /* 0x14 */ float mOriginX;

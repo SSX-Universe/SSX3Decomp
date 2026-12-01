@@ -18,9 +18,11 @@ class cTransitionObj {
 public:
     cTransitionObj();
     virtual ~cTransitionObj();
+    virtual void Draw(float alpha) = 0; // PSP name
     static void InitializeBuffers();
     // Transitions are built in a fixed set of buffers.
     void* operator new(unsigned int size);
+    void operator delete(void* memory); // PSP name
 
     static char mBuffer[4][100];
     static bool mbBufferUsed[4];
@@ -47,8 +49,10 @@ public:
     virtual void OnStartObjectUse(int playerId);
     virtual void OnEndObjectUse(int playerId);
     void EndTransition();
+    void render();
     void update();
     void PauseTransition(bool pause);
+    bool StartTransitionIn(eTransitionInitiator initiator, cTransitionObj* transition, float inTime, float holdTime);
     bool StartTransitionOut(eTransitionInitiator initiator, cTransitionObj* transition, float time);
     bool StartTransition(eTransitionInitiator initiator, cTransitionObj* transitionIn, cTransitionObj* transitionOut,
                          float inTime, float holdTime, float outTime, bool screenGrab, float* pTimePercentage);
