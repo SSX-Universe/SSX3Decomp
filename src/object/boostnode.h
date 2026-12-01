@@ -5,13 +5,30 @@
 #include "object/instancenode.h"
 
 struct tMakeBoostData;
+class cBeing;
 
-// A boost pad (PSP name). Only the constructor decompiled code uses is declared.
-class cBoostNode : public cInstanceNode {
+// A boost pad's state (PSP names). Size 0x30, saved whole in the replay.
+struct cBoostNodeState {
+    /* 0x00 */ t4Vector Boost; // the direction it pushes
+    /* 0x10 */ float MaxSpeed; // negative for type 2
+    /* 0x14 */ float Drag;     // below 0 the node drags instead of boosting
+    /* 0x18 */ int BoostTime;  // timer ticks
+    /* 0x1C */ int Time;
+    /* 0x20 */ int Type;
+};
+
+// A boost pad (PSP name). cInstanceNode is followed by the state at 0x20.
+class cBoostNode : public cInstanceNode, public cBoostNodeState {
 public:
     cBoostNode(const int id, const tObjNodeType type, tInstanceRecord* instance, tMakeBoostData* data);
-
-    char Unknown1C[0x34];
+    cBoostNode(const int id, cBxReplayFrame* data);
+    virtual ~cBoostNode();
+    virtual void update();
+    // New virtuals, in the PSP declaration order (retail vtable 0x004914E0, slots 47 to 50).
+    virtual void applyBoost(cBeing* being);
+    virtual void applyDrag(cBeing* being);
+    virtual void boostStart();
+    virtual void boostEnd();
 };
 
 #endif /* OBJECT_BOOSTNODE_H */

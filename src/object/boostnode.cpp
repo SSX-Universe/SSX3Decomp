@@ -1,10 +1,89 @@
 #include "common.h"
+#include "object/boostnode.h"
+#include "wscript/wscriptargs.h"
+#include "bx/appman.h"
+#include "bx/replayframe.h"
+#include "ai/being.h"
+#include "util/objectinterface.h"
 
 INCLUDE_ASM("object/boostnode", __10cBoostNodei12tObjNodeTypeP15tInstanceRecordP14tMakeBoostData);
+#ifdef SKIP_ASM
+// Without a direction in the data, type 2 points up its instance's y axis and the others nowhere.
+cBoostNode::cBoostNode(const int id, const tObjNodeType type, tInstanceRecord* instance, tMakeBoostData* data)
+    : cInstanceNode(id, type, instance)
+{
+    Type = static_cast<short>(data->Type); // retail loads only the low half
+    BoostTime = static_cast<int>(data->BoostTime * TheAppMan->TimerHz);
+    if (data->BoostX == 0.0f && data->BoostY == 0.0f && data->BoostZ == 0.0f) {
+        if (Type == 2) {
+            Boost = t4Vector::YAxis;
+        } else {
+            Boost = t4Vector::Zero;
+        }
+    } else {
+        Boost = !t4Vector(data->BoostX, data->BoostY, data->BoostZ, 0.0f);
+    }
+    MaxSpeed = data->MaxSpeed * (100.0f / 3.6f);
+    Drag = data->Drag;
+    Time = Type ? BoostTime : 0;
+    if (Type == 2) {
+        const t4Matrix& transform = Instance->m_fmTransform;
+        Boost = transform * (Boost * -1.0f);
+        MaxSpeed = -MaxSpeed;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/boostnode", __10cBoostNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cBoostNode::cBoostNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cBoostNodeState*>(this)), sizeof(cBoostNodeState));
+}
+#endif
 
 INCLUDE_ASM("object/boostnode", _$_10cBoostNode);
+#ifdef SKIP_ASM
+cBoostNode::~cBoostNode()
+{
+}
+#endif
 
 INCLUDE_ASM("object/boostnode", update__10cBoostNode);
-
+#ifdef SKIP_ASM
+// Type 1 stays for good; the others work while their time runs out, then once more, and expire when nothing
+// touches them.
+void cBoostNode::update()
+{
+    bool alive = true;
+    if (Type == 1) {
+        alive = false;
+    }
+    if (Time > 0) {
+        if (--Time > 0) {
+            alive = true;
+        }
+    }
+    boostStart();
+    if (Type == 1 || Time <= 0) {
+        for (int i = 0; i < cObjectInterface::getNumBeings(); i++) {
+            cBeing* being = cObjectInterface::getBeing(i);
+            if (Type == 2 && being->isComputer()) {
+                continue;
+            }
+            if (being->isIntersecting(Instance)) {
+                if (Drag < 0.0f) {
+                    applyDrag(being);
+                } else {
+                    applyBoost(being);
+                }
+                alive = true;
+            }
+        }
+    }
+    boostEnd();
+    if (!alive) {
+        expire(true);
+    }
+}
+#endif
