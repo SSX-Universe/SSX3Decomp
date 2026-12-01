@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,030 | 53.15% |
+| Matching | 8,034 | 53.18% |
 | Partial | 229 | 1.52% |
-| Not started | 6,848 | 45.33% |
+| Not started | 6,844 | 45.30% |
 | **Total** | **15,107** | |
 
-Code matched: 1,246,232 of 3,330,556 bytes (37.42%).
+Code matched: 1,247,296 of 3,330,556 bytes (37.45%).
 
 ## Per-file summary
 
@@ -209,6 +209,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldsphere` | 7 | 2 | 0 | 9 |
 | `main/aivisualeffectsmenu` | 9 | 0 | 3 | 12 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
+| `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
@@ -283,7 +284,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
-| `object/spline3d` | 5 | 0 | 4 | 9 |
 | `object/spring` | 5 | 0 | 0 | 5 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
@@ -28695,11 +28695,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/spline3d`
 
-5 matching, 0 partial, 4 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSpline::getPos(float, t4Vector &, t4Vector &, t4Vector &)` | Matching | 100.00% | 216 |
 | `cSpline::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 200 |
+| `cSplineSegment::isVisible(void) const` | Matching | 99.98% | 200 |
+| `cSplineSegment::getPos(float, t4Vector &, t4Vector &, t4Vector &) const` | Matching | 98.94% | 376 |
+| `cSpline::isVisible(void) const` | Matching | 98.51% | 272 |
 | `cSpline::draw(tARGB const &)` | Matching | 97.80% | 184 |
 | `cSpline::init(tResourceID)` | Matching | 97.06% | 136 |
 | `cSpline::calcLength` | Matching | 95.00% | 80 |

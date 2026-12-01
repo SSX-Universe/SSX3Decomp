@@ -14,14 +14,19 @@ class cSplineSegment {
 public:
     float getLength() const { return mLength; }
     bool isVisible() const; // PSP name
+    // The point, direction and change of direction at distance along the spline (PSP name and signature).
+    void getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& ddir) const;
     float getDistance() const { return mDistance; }
     cSplineSegment* getNextSegment() const { return mpNext; }
+    cSplineSegment* getPrevSegment() const { return mpPrevious; }
     inline cSplineSegment* getStartSegment() const;
     inline int getNumSegments() const;
 
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ float mLength;
-    /* 0x10 */ char Unknown10[0x50];
+    // The cubic: its coefficient rows, and the cubic giving the curve parameter from the distance into the segment.
+    /* 0x10 */ t4Matrix mBasisMat;
+    /* 0x50 */ t4Vector mInv;
     // In the world data the links are -1 or not; the chunk resolver points them at the neighbours.
     /* 0x60 */ cSplineSegment* mpPrevious;
     /* 0x64 */ cSplineSegment* mpNext;
@@ -34,7 +39,9 @@ public:
 
 // A spline in the world data.
 struct tSplineRecord {
-    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x00 */ char Unknown00[0x4];
+    /* 0x04 */ t3Vector mBoxMin; // the spline's bounding box
+    /* 0x10 */ t3Vector mBoxMax;
     /* 0x1C */ int m_iFlags; // bit 0: a rail you can handplant on (cHandplantControl::init); PSP name
     /* 0x20 */ int mNumSegments;
     /* 0x24 */ cSplineSegment* mpStartSegment;
@@ -67,6 +74,7 @@ struct tARGB;
 class cSpline {
 public:
     float getLength() const { return Length; }
+    bool isVisible() const; // PSP name
     cSplineSegment* getStartSegment() { return Seg->getStartSegment(); }
     int getNumSegments() { return Seg->getNumSegments(); }
     void init(tResourceID splineId);
