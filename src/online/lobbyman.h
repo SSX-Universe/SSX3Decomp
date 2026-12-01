@@ -73,6 +73,8 @@ public:
     int func_00262938();                       // the number of messages
     const cBXString* func_00263308(int index); // an entry of Unknown0BC, or 0
     int func_00263338(int index);              // a test of the buddy at index
+    bool func_002633F8(int index);             // another test of the buddy at index
+    int func_00262468(const char* name);       // the index of the buddy with this name, or -1
     cPrivateMessage* func_00263630(int index); // the message at index, or 0
     void func_002635A8(int index);             // deletes the message at index
     void onBuddySend(BuddyApiMsgT* msg);
