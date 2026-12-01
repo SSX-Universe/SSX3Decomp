@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,862 | 52.04% |
-| Partial | 208 | 1.38% |
-| Not started | 7,037 | 46.58% |
+| Matching | 7,874 | 52.12% |
+| Partial | 211 | 1.40% |
+| Not started | 7,022 | 46.48% |
 | **Total** | **15,107** | |
 
-Code matched: 1,173,384 of 3,330,556 bytes (35.23%).
+Code matched: 1,178,664 of 3,330,556 bytes (35.39%).
 
 ## Per-file summary
 
@@ -44,11 +44,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 71 | 6 | 28 | 105 |
 | `fe/fepopup` | 74 | 3 | 5 | 82 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
+| `sound/ssxAudio` | 69 | 5 | 9 | 83 |
 | `render/ps2graphicsman` | 65 | 8 | 57 | 130 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
 | `fe/fememcard` | 64 | 0 | 3 | 67 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
-| `sound/ssxAudio` | 61 | 2 | 20 | 83 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
 | `fe/festatenetmainmenu` | 56 | 3 | 29 | 88 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
@@ -69,6 +69,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 44 | 0 | 5 | 49 |
 | `fe/festatecharequip` | 37 | 7 | 3 | 47 |
 | `render/particle` | 38 | 6 | 2 | 46 |
+| `fe/debugfe` | 42 | 1 | 10 | 53 |
 | `fe/festatecharsetup` | 38 | 5 | 0 | 43 |
 | `camera/race/racealgorithms` | 37 | 5 | 6 | 48 |
 | `online/sharedloginman` | 41 | 0 | 4 | 45 |
@@ -76,7 +77,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `camera/trigger/triggeralgorithms` | 39 | 0 | 15 | 54 |
-| `fe/debugfe` | 38 | 1 | 14 | 53 |
 | `main/loadscreens` | 39 | 0 | 6 | 45 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `scripter/bxscriptengine` | 38 | 0 | 2 | 40 |
@@ -25211,7 +25211,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-38 matching, 1 partial, 14 not started (53 total)
+42 matching, 1 partial, 10 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25230,8 +25230,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::func_0017E4F0` | Matching | 99.96% | 104 |
 | `cDebugLobbyScreen::func_0017E490` | Matching | 99.96% | 96 |
 | `cHeartBeat::update` | Matching | 99.95% | 560 |
+| `func_0017D260(LobbyMan*, online::Event*)` | Matching | 99.93% | 56 |
 | `cDebugLobbyScreen::func_0017E118(char const *, char const *)` | Matching | 99.93% | 168 |
 | `cDebugLobbyScreen::update` | Matching | 99.92% | 104 |
+| `cDebugLobbyScreen::func_0017DE70` | Matching | 99.87% | 448 |
+| `cDebugLobbyScreen::func_0017DB18` | Matching | 99.85% | 856 |
+| `cDebugLobbyScreen::func_0017D6F0(online::Event *)` | Matching | 99.82% | 832 |
 | `cDebugLobbyScreen::func_0017E030(char const *, char const *)` | Matching | 99.79% | 232 |
 | `cDebugLobbyScreen::func_0017DA30(int)` | Matching | 99.74% | 232 |
 | `cDebugMenuScreen::getMaxAIRiders(eBEGamePath, eBEGameMode, eBEGameEvent)` | Matching | 99.44% | 72 |
@@ -30439,11 +30443,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-61 matching, 2 partial, 20 not started (83 total)
+69 matching, 5 partial, 9 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSSXAudio::SetMode(eSOUNDDEF_MODE)` | Matching | 100.00% | 80 |
+| `cSSXAudio::GetFocusRider(int)` | Matching | 100.00% | 432 |
 | `cSSXAudio::FrontEndFadeSong` | Matching | 100.00% | 48 |
 | `cSSXAudio::FrontEndPurge` | Matching | 100.00% | 168 |
 | `cSSXAudio::RestartEvent` | Matching | 100.00% | 104 |
@@ -30467,21 +30472,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::ResumeAudio` | Matching | 100.00% | 96 |
 | `cSSXAudio::GetCharacterLevel(cRider *)` | Matching | 100.00% | 128 |
 | `cSSXAudio::ReactToWPMixEvent(cRider *, tWPInGameData *)` | Matching | 100.00% | 112 |
+| `cSSXAudio::func_00289520(char const *)` | Matching | 99.99% | 304 |
 | `cSSXAudio::StartEvent` | Matching | 99.97% | 128 |
 | `cSSXAudio::ChangeMixFinalAndStepValues(int, float, float, bool)` | Matching | 99.95% | 80 |
 | `cSSXAudio::Volume2Float(int)` | Matching | 99.93% | 56 |
 | `cSSXAudio::HandleUserChunk(SNDUSERDATACBINFO *)` | Matching | 99.92% | 48 |
 | `cSSXAudio::func_00289448` | Matching | 99.90% | 40 |
+| `cSSXAudio::InGameInit` | Partial | 99.86% | 664 |
 | `cSSXAudio::SetCurrVolume(eVolumeControl, float)` | Matching | 99.78% | 544 |
 | `cSSXAudio::UpdateDuck` | Matching | 99.37% | 696 |
+| `cSSXAudio::FrontEndLoad` | Matching | 99.26% | 544 |
 | `cSSXAudio::DuckVolume(unsigned int, float, float)` | Matching | 99.22% | 568 |
+| `cSSXAudio::OnFinishEvent(cRider *)` | Matching | 99.20% | 512 |
 | `cSSXAudio::func_00289400` | Matching | 99.17% | 72 |
+| `cSSXAudio::Update(float, bool)` | Matching | 99.03% | 416 |
+| `cSSXAudio::InitSoundLevels(eGameAudioStates)` | Matching | 98.99% | 584 |
 | `cSSXAudio::InGameDeInit` | Matching | 98.96% | 384 |
 | `cSSXAudio::UpdateAudioWorldPainter(cRider *)` | Matching | 98.72% | 320 |
 | `cSSXAudio::ReactToWPAmbienceEvent(cRider *, tWPInGameData const *)` | Matching | 98.39% | 248 |
 | `cSSXAudio::ResetAudioVariables` | Matching | 98.37% | 248 |
 | `cSSXAudio::DuckToStream(int, float, float)` | Matching | 98.00% | 200 |
 | `cSSXAudio::CameraInRange(t4Vector const &, float)` | Matching | 98.00% | 200 |
+| `cSSXAudio::func_00289470` | Matching | 97.68% | 176 |
 | `cSSXAudio::InGamePurge` | Matching | 97.62% | 168 |
 | `cSSXAudio::PartialRestart` | Matching | 97.60% | 168 |
 | `cSSXAudio::SetArcadeSFX(bool)` | Matching | 97.50% | 160 |
@@ -30489,6 +30501,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_00287410(int)` | Matching | 96.67% | 120 |
 | `cSSXAudio::func_00287558(bool)` | Matching | 96.67% | 120 |
 | `cSSXAudio::func_00286CA8(tResourceID, char *)` | Matching | 96.43% | 112 |
+| `SSXAUDIO_Init(int)` | Matching | 96.23% | 120 |
 | `cSSXAudio::BEAudioModeToAudioMode(unsigned char)` | Matching | 95.45% | 88 |
 | `cSSXAudio::PauseAudio` | Matching | 94.44% | 72 |
 | `cSSXAudio::GetClosestCamera(t4Vector *)` | Partial | 94.02% | 224 |
@@ -30502,8 +30515,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::IncCurrVolume(eVolumeControl)` | Matching | 91.58% | 48 |
 | `cSSXAudio::DecCurrVolume(eVolumeControl)` | Matching | 91.58% | 48 |
 | `cSSXAudio::CancelRMSData` | Matching | 90.00% | 40 |
+| `cSSXAudio::ApplyRMSData` | Partial | 88.84% | 424 |
 | `cSSXAudio::RiderDeleted(cRider *)` | Matching | 87.50% | 32 |
 | `cSSXAudio::SetAudioUpdateState(eUpdateState)` | Matching | 83.33% | 24 |
+| `cSSXAudio::UnAttachAudioBank(tResourceID, char *)` | Partial | 82.32% | 264 |
 | `cSSXAudio::UpdateMix` | Partial | 80.05% | 328 |
 | `StreamToDuckVolumeControl(int)` | Matching | 75.00% | 16 |
 
