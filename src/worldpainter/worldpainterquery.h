@@ -22,7 +22,9 @@ public:
     static void reset();
     tWPRegion* lookupRegion(cWorldPainterLayer* layer, float x, float y);
 
-    /* 0x08 */ char Unknown08[0xC];
+    /* 0x08 */ float m_x; // the last position queried
+    /* 0x0C */ float m_y;
+    /* 0x10 */ tWorldPainterRegionType m_regionType;
     /* 0x14 */ cWorldPainterQuery* m_next;
 
     static cWorldPainterQuery* m_queryListStart;

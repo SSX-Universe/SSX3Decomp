@@ -1,4 +1,8 @@
 #include "common.h"
+#include "world/world.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
+#include "eamath.h"
 #include "worldpainter/wpingamedata.h"
 #include "replay/frameptr.h"
 #include "worldpainter/worldpainterquery.h"
@@ -1556,6 +1560,63 @@ INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D90);
 INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483DA0);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", __18cWorldPainterQueryG23tWorldPainterRegionType);
+#ifdef SKIP_ASM
+// Creates the result block for the queried layer and puts the query on the list.
+cWorldPainterQuery::cWorldPainterQuery(tWorldPainterRegionType regionType)
+{
+    m_regionType.m_layer = regionType.m_layer;
+    m_regionType.m_id = regionType.m_id;
+    // 0xFF800000 (the bit pattern of -infinity) converted as an integer value: 4286578688.0f.
+    m_x = 0xFF800000u;
+    m_y = 0xFF800000u;
+    switch (m_regionType.m_id) {
+    case 0:
+        m_data = new ("tWPIGD_MusicTrigger", 0, 0) tWPInGameData_MusicTrigger;
+        break;
+    case 1:
+        m_data = new ("tWPIGD_Mix", 0, 0) tWPInGameData_Mix;
+        break;
+    case 2:
+        m_data = new ("tWPIGD_Ambience", 0, 0) tWPInGameData_Ambience;
+        break;
+    case 3:
+        m_data = new ("tWPIGD_Speech", 0, 0) tWPInGameData_Speech;
+        break;
+    case 4:
+        m_data = new ("tWPIGD_Camera", 0, 0) tWPInGameData_Camera;
+        break;
+    case 5:
+        m_data = new ("tWPIGD_Fog", 0, 0) tWPInGameData_Fog;
+        break;
+    case 6:
+        m_data = new ("tWPIGD_LightGlow", 0, 0) tWPInGameData_LightGlow;
+        break;
+    case 7:
+        m_data = new ("tWPIGD_ScreenTint", 0, 0) tWPInGameData_ScreenTint;
+        break;
+    case 8:
+        m_data = new ("tWPIGD_SkyBox", 0, 0) tWPInGameData_SkyBox;
+        break;
+    case 9:
+        m_data = new ("tWPIGD_Sun", 0, 0) tWPInGameData_Sun;
+        break;
+    case 10:
+        m_data = new ("tWPIGD_Surface", 0, 0) tWPInGameData_Surface;
+        break;
+    case 11:
+        m_data = new ("tWPIGD_Lighting", 0, 0) tWPInGameData_Lighting;
+        break;
+    case 12:
+        m_data = new ("tWPIGD_Weather", 0, 0) tWPInGameData_Weather;
+        break;
+    case 13:
+        m_data = new ("tWPIGD_Danger", 0, 0) tWPInGameData_Danger;
+        break;
+    }
+    m_next = m_queryListStart;
+    m_queryListStart = this;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", _$_18cWorldPainterQuery);
 #ifdef SKIP_ASM
@@ -1578,6 +1639,58 @@ cWorldPainterQuery::~cWorldPainterQuery()
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", queryPosition__18cWorldPainterQueryfff);
+#ifdef SKIP_ASM
+// Moves the query to a position and returns its values there: they are blended towards the painted region's data
+// by the distance travelled since the last query, and set to the defaults where nothing is painted.
+tWPInGameData* cWorldPainterQuery::queryPosition(float x, float y, float travelDistance)
+{
+    cWorldPainterMan* man = SSXApp->getGame()->getWorld()->m_pWorldPainterMan;
+    bool first = m_data->m_wpTravelDistance == -99999.0f;
+    if (!first) {
+        float dx = m_x - x;
+        float dy = m_y - y;
+        m_data->m_wpTravelDistance += EA::Math::fSqrt(dx * dx + dy * dy);
+    }
+    unsigned int section = cWorldPainterMan::getCurrSection();
+    m_x = x;
+    m_y = y;
+    while (man->hasLayerData(section)) {
+        cWorldPainterLayer* layer = man->getWPSection(section)->getWPLayer(m_regionType.m_layer);
+        if (!layer) {
+            if (first) {
+                m_data->setDefaults();
+            }
+            break;
+        }
+        tWPRegion* region = lookupRegion(layer, m_x, m_y);
+        if (!region) {
+            break;
+        }
+        if (region->m_iRegionType == m_regionType.m_id) {
+            if (m_data->isEqual(region->getData())) {
+                m_data->m_wpTravelDistance = 0.0f;
+            }
+            if (first) {
+                m_data->blend(region->getData(), -1.0f);
+                m_data->m_wpTravelDistance = 0.0f;
+            } else if (travelDistance == -99999.0f) {
+                travelDistance = 0.0f;
+                if (travelDistance <= region->getData()->m_blendData && region->getData()->m_blendData <= m_data->m_wpTravelDistance) {
+                    m_data->blend(region->getData(), 1.0f);
+                    m_data->m_wpTravelDistance = travelDistance;
+                } else {
+                    m_data->blend(region->getData(), -region->getData()->m_blendData);
+                }
+            } else {
+                m_data->blend(region->getData(), travelDistance);
+            }
+        }
+        return m_data;
+    }
+    m_data->setDefaults();
+    return m_data;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", lookupRegion__18cWorldPainterQueryP18cWorldPainterLayerff);
 #ifdef SKIP_ASM

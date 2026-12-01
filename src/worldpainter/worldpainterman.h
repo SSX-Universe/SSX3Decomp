@@ -27,6 +27,9 @@ public:
     void resolve();
     cWorldPainterLayer** getWPLayers() { return reinterpret_cast<cWorldPainterLayer**>(m_pWPHeader + 1); }
     int getNumWPLayers() const { return m_pWPHeader->m_iNumLayers; }
+    cWorldPainterLayer* getWPLayer(int layer) { return getWPLayers()[layer]; }
+    // Whether the section's data is resolved and has any layers.
+    bool hasLayerData() const { return m_iState == 3 && m_pWPHeader && getNumWPLayers() > 0; }
 
     /* 0x0 */ short m_iState;
     /* 0x2 */ short m_iStreamed;
@@ -46,6 +49,11 @@ public:
     void load(unsigned int section, tWPHeader* header);
     static void reset();
     cWorldPainterQuery* getQuery(const tWorldPainterRegionType& regionType);
+    bool hasLayerData(unsigned int section) const { return m_pCache[section].hasLayerData(); }
+    cWorldPainterSection* getWPSection(int section) { return &m_pCache[section]; }
+    static unsigned int getCurrSection() { return m_iCurrSection; }
+
+    static unsigned int m_iCurrSection;
 
     /* 0x0 */ unsigned int m_uiNumSections;
     /* 0x4 */ cWorldPainterSection* m_pCache;

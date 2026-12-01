@@ -6,6 +6,9 @@
 
 // Unnamed (see docs/unnamed_symbols.md).
 tUnknownMessageList* func_001E39F8();
+// The message list's per-message flags of the first rider (see docs/unnamed_symbols.md).
+bool func_001E3A30(int flag);
+void func_001E3A78(int flag, bool value);
 // Adds a message by its title and text string IDs.
 void func_001E3510(unsigned int titleId, unsigned int msgId);
 // The number of unread messages.

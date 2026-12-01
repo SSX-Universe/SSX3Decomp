@@ -38,11 +38,31 @@ cWScriptCache::~cWScriptCache()
 }
 #endif
 
-INCLUDE_ASM("world/wscriptcache", func_003AC980);
+INCLUDE_ASM("world/wscriptcache", update__13cWScriptCache);
+#ifdef SKIP_ASM
+void cWScriptCache::update()
+{
+    for (unsigned int i = 0; i < mNumSections; i++) {
+        mpCache[i].update();
+    }
+}
+#endif
 
-INCLUDE_ASM("world/wscriptcache", func_003AC9E0);
+INCLUDE_ASM("world/wscriptcache", load__13cWScriptCacheUiRC9cBXString);
+#ifdef SKIP_ASM
+void cWScriptCache::load(unsigned int section, const cBXString& name)
+{
+    mpCache[section].load(name);
+}
+#endif
 
-INCLUDE_ASM("world/wscriptcache", func_003ACA10);
+INCLUDE_ASM("world/wscriptcache", load__13cWScriptCacheUiP14tWScriptHeader);
+#ifdef SKIP_ASM
+void cWScriptCache::load(unsigned int section, tWScriptHeader* header)
+{
+    mpCache[section].load(section, header);
+}
+#endif
 
 INCLUDE_ASM("world/wscriptcache", getScriptBase__C13cWScriptCacheUi);
 #ifdef SKIP_ASM

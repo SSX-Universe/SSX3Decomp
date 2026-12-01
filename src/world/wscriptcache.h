@@ -4,6 +4,7 @@
 #include "common.h"
 #include "object/instancenode.h"
 #include "wscript/wscriptman.h"
+#include "bx/bxstring.h"
 
 class cWorld;
 struct tWScriptMissionData;
@@ -16,6 +17,12 @@ class cWScriptCacheEntry {
 public:
     cWScriptCacheEntry();
     ~cWScriptCacheEntry();
+    // Finishes an asynchronous load: unpacks the file and keeps the data.
+    void update();
+    // Starts loading a script file by name.
+    void load(const cBXString& name);
+    // Takes script data that is already in memory (streamed with its section) and resolves it.
+    void load(unsigned int section, tWScriptHeader* header);
     const char* getWScriptScript(unsigned int index) const;
     int getNumProcessScripts() const;
     int getNumGlobalScripts() const;
@@ -40,6 +47,9 @@ public:
     cWScriptCache(cWorld* world);
     ~cWScriptCache();
     void init(int numSections);
+    void update();
+    void load(unsigned int section, const cBXString& name);
+    void load(unsigned int section, tWScriptHeader* header);
     void unload(unsigned int section) { mpCache[section].unload(); }
     bool hasScriptData(unsigned int section) const { return mpCache[section].hasScriptData(); }
     const tWScriptHeader* getScriptBase(unsigned int section) const;
