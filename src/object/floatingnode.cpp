@@ -2,12 +2,68 @@
 #include "bx/memman.h"
 #include "object/floatingnode.h"
 #include "intersect/intersectinfo.h"
+#include "eamath.h"
+#include "world/chunkresolve.h"
+#include "intersect/bxnash.h"
+#include "util/objectinterface.h"
+#include "bx/replayframe.h"
+#include "wscript/wscriptargs.h"
 
 INCLUDE_ASM("object/floatingnode", __13cFloatingNodeiP15tInstanceRecordP17tMakeFloatingData);
+#ifdef SKIP_ASM
+cFloatingNode::cFloatingNode(const int id, tInstanceRecord* instance, tMakeFloatingData* data)
+    : cMoveNode(id, ATYPE_FLOATING, instance)
+{
+    ZSpring = data->LSpring;
+    ZDamp = data->LDamp;
+    ForceScale = data->ForceScale;
+    ASpring = data->ASpring;
+    ADamp = data->ADamp;
+    TorqueScale = data->TorqueScale * 0.000001f;
+    t4Vector offset = Instance->m_fmTransform.getOffset();
+    OX = 0.0f;
+    WX = 0.0f;
+    TX = 0.0f;
+    OY = 0.0f;
+    WY = 0.0f;
+    TY = 0.0f;
+    Vel = 0.0f;
+    Force = 0.0f;
+    Info = 0;
+    Zo = offset.z;
+    Z = offset.z;
+    initInfo();
+    AnimMats = new ("FloatingMats", 0x20000000, 0) t4Matrix[Instance->m_pModel->m_iNumMeshes];
+    setRootTransformDirty();
+    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+}
+#endif
 
 INCLUDE_ASM("object/floatingnode", __13cFloatingNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cFloatingNode::cFloatingNode(const int id, cBxReplayFrame* data)
+    : cMoveNode(id, data)
+{
+    Info = 0;
+    int hasInfo;
+    data->read(reinterpret_cast<char*>(&hasInfo), sizeof(hasInfo));
+    if (hasInfo) {
+        initInfo();
+    }
+    data->read(reinterpret_cast<char*>(static_cast<cFloatingNodeState*>(this)), sizeof(cFloatingNodeState));
+    AnimMats = new ("FloatingMats", 0x20000000, 0) t4Matrix[Instance->m_pModel->m_iNumMeshes];
+    setRootTransformDirty();
+}
+#endif
 
 INCLUDE_ASM("object/floatingnode", _$_13cFloatingNode);
+#ifdef SKIP_ASM
+cFloatingNode::~cFloatingNode()
+{
+    restoreOverlapSystem();
+    delete AnimMats;
+}
+#endif
 
 INCLUDE_ASM("object/floatingnode", initInfo__13cFloatingNode);
 #ifdef SKIP_ASM
@@ -20,13 +76,96 @@ void cFloatingNode::initInfo()
 
 INCLUDE_RODATA("object/floatingnode", D_0048E890);
 
-INCLUDE_ASM("object/floatingnode", func_0034EF08);
+INCLUDE_ASM("object/floatingnode", purgeInfo__13cFloatingNode);
+#ifdef SKIP_ASM
+void cFloatingNode::purgeInfo()
+{
+    if (Info != 0) {
+        delete Info;
+        Info = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/floatingnode", updateOverlapSystem__13cFloatingNode);
+#ifdef SKIP_ASM
+void cFloatingNode::updateOverlapSystem()
+{
+    if (Info != 0) {
+        tBoundBox box;
+        tBoundBox oldBox = Info->BoundBox;
+        float radius = Info->Radius;
+        t4Vector extent;
+        extent.x = radius;
+        extent.y = radius;
+        extent.z = radius;
+        extent.w = 0.0f;
+        box.MinPoint = getRootTransform()->getOffset() - extent;
+        box.MaxPoint = getRootTransform()->getOffset() + extent;
+        Info->BoundBox = box;
+        nash::Node* node = reinterpret_cast<nash::Node*>(Instance); // starts with the node's links
+        cObjectInterface::getNash()->movenode(nash::instance, node, box, oldBox);
+    } else {
+        cMoveNode::updateOverlapSystem();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/floatingnode", restoreOverlapSystem__13cFloatingNode);
+#ifdef SKIP_ASM
+void cFloatingNode::restoreOverlapSystem()
+{
+    if (Info != 0) {
+        tBoundBox box;
+        tBoundBox oldBox = Info->BoundBox;
+        t4Vector point;
+        point.x = Instance->m_fvMin.x;
+        point.y = Instance->m_fvMin.y;
+        point.z = Instance->m_fvMin.z;
+        point.w = 1.0f;
+        box.MinPoint = point;
+        point.x = Instance->m_fvMax.x;
+        point.y = Instance->m_fvMax.y;
+        point.z = Instance->m_fvMax.z;
+        box.MaxPoint = point;
+        Info->BoundBox = box;
+        nash::Node* node = reinterpret_cast<nash::Node*>(Instance); // starts with the node's links
+        cObjectInterface::getNash()->movenode(nash::instance, node, box, oldBox);
+        purgeInfo();
+    } else {
+        cMoveNode::restoreOverlapSystem();
+    }
+}
+#endif
 
-INCLUDE_ASM("object/floatingnode", func_0034F120);
+INCLUDE_ASM("object/floatingnode", makeAnimMats__13cFloatingNodePC8t4MatrixP8t4Matrix);
+#ifdef SKIP_ASM
+// As cInstanceNode::makeAnimMats, with the floating motion applied to the root.
+void cFloatingNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
+{
+    t4Matrix anim;
+    t4Vector offset = root->getOffset();
+    t3Vector pos(0.0f, 0.0f, Z - offset.z);
+    t3Vector rot(OX, OY, 0.0f);
+    anim.makeAnimMat(pos, rot);
+    tModelRecord* model = Instance->m_pModel;
+    tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    float s = Instance->m_fScale;
+    t4Vector scale;
+    scale.x = s;
+    scale.y = s;
+    scale.z = s;
+    scale.w = 1.0f;
+    for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->m_iParentID != -1) {
+            mats[i] = animscalemult(mats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
+        } else {
+            mats[i] = animscalemult(anim * *root, *mesh->m_MeshMatrix.m_pMatrix, scale);
+        }
+    }
+    resetRootTransformDirty();
+}
+#endif
 
 INCLUDE_ASM("object/floatingnode", applyForce__13cFloatingNodeRC14tIntersectInfoRC8t4Vector);
 #ifdef SKIP_ASM
