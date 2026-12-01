@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,312 | 55.02% |
+| Matching | 8,314 | 55.03% |
 | Partial | 243 | 1.61% |
-| Not started | 6,552 | 43.37% |
+| Not started | 6,550 | 43.36% |
 | **Total** | **15,107** | |
 
-Code matched: 1,305,360 of 3,330,616 bytes (39.19%).
+Code matched: 1,307,672 of 3,330,616 bytes (39.26%).
 
 ## Per-file summary
 
@@ -24,8 +24,8 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
+| `worldpainter/worldpainterquery` | 173 | 0 | 2 | 175 |
 | `scripter/ssxscriptengine` | 169 | 3 | 0 | 172 |
-| `worldpainter/worldpainterquery` | 171 | 0 | 4 | 175 |
 | `util/menu` | 165 | 4 | 4 | 173 |
 | `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
@@ -31580,7 +31580,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/worldpainterquery`
 
-171 matching, 0 partial, 4 not started (175 total)
+173 matching, 0 partial, 2 not started (175 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31682,6 +31682,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tWPInGameData_Weather::SnowFluffColourB` | Matching | 100.00% | 8 |
 | `tWPInGameData_Danger::Level` | Matching | 100.00% | 8 |
 | `tWPInGameData_Danger::PointRate` | Matching | 100.00% | 8 |
+| `func_002C1688` | Matching | 100.00% | 32 |
 | `cWorldPainterQuery::queryPosition(float, float, float)` | Matching | 99.97% | 664 |
 | `tWPInGameData_Weather::setDefaults` | Matching | 99.96% | 112 |
 | `tWPInGameData_Camera::setDefaults` | Matching | 99.75% | 16 |
@@ -31714,6 +31715,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tWPInGameData_Sun::isEqual(tWPData const *)` | Matching | 98.08% | 208 |
 | `tWPInGameData_Weather::tWPInGameData_Weather(void)` | Matching | 97.93% | 216 |
 | `tWPInGameData_Danger::blend(tWPData const *, float)` | Matching | 97.92% | 192 |
+| `func_002C0B70` | Matching | 97.79% | 2280 |
 | `tWPInGameData_Mix::blend(tWPData const *, float)` | Matching | 97.50% | 160 |
 | `tWPInGameData_Ambience::blend(tWPData const *, float)` | Matching | 97.50% | 160 |
 | `tWPInGameData_Speech::blend(tWPData const *, float)` | Matching | 97.50% | 160 |
