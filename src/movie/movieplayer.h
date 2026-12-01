@@ -34,6 +34,13 @@ struct DECODER {
 
 class PspAvPlayer {
 public:
+    // Allocates through the movie library's memory callbacks (inline in the PSP build too).
+    static void* operator new(unsigned int size);
+    // The PSP build's last two arguments are nested enums whose names aren't known. The PS2 build has a
+    // second constructor for a movie with its own audio file.
+    PspAvPlayer(const char* videoFile, int videoBufferSize, int preload, int noSound);
+    PspAvPlayer(const char* videoFile, int videoBufferSize, const char* audioFile, int audioBufferSize,
+                int preload, int noSound);
     ~PspAvPlayer();
     FRAME* GetFirstFrame(unsigned int flags, int timeout);
     DECODER* GetDecoder() const { return mDecoder; }
@@ -48,6 +55,7 @@ public:
     /* 0x48 */ float mGoalFrame;
     /* 0x4C */ char Unknown4C[0x18];
     /* 0x64 */ DECODER* mDecoder;
+    /* 0x68 */ char Unknown68[0x10];
 };
 
 VIDEO_DRIVER* SSX_VD_create(DECODER* decoder, FRAME* frame, cGraphicsMan* graphics, eGMDrawLayer layer);
@@ -76,6 +84,12 @@ struct tRealMemFuncs {
 };
 
 extern tRealMemFuncs D_00509430; // the movie player's memory callbacks (name unknown; size 0xC)
+extern const char D_004A2E98[];  // the empty allocation name
+
+inline void* RCMP::PspAvPlayer::operator new(unsigned int size)
+{
+    return D_00509430.Alloc(D_004A2E98, size, 0, 0, D_00509430.Unknown8);
+}
 
 // Plays an FMV. Only the members used by decompiled code are declared.
 class cMoviePlayer {
@@ -84,6 +98,7 @@ public:
     ~cMoviePlayer();
     // Opens the movie; false if it can't be played.
     bool init(tMoviePlayOptions& options);
+    bool init(const char* videoFile); // with the default options
     void purge();
     static void* SSXAllocMemFunc(const char* name, int size, int align, int offset, int flags);
     static void SSXFreeMemFunc(void* ptr);

@@ -642,3 +642,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `func_0038D638__13cPS2BezierMan` (0x0038D638): only calls ClearPatches (virtually); Init calls it.
 - `func_0038CA08__13cPS2BezierManP12tPatchRecord` (0x0038CA08): returns cPS2GraphicsMan::func_0037DF88 for the patch's bounding box; called by 0x0038CA70 and 0x0038CE20.
+- movie/movieplayer: `func_00253B18` is varargs and only returns its first argument (probably a compiled-out log call). The PspAvPlayer constructors at 0x3ADDC0 / 0x3ADE08 are declared with int flags; the PSP build types the last two as nested enums with unknown names.
