@@ -19,6 +19,10 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "ai/rider.h"
+#include "animation/mdfarchive.h"
+#include "be/belibrary.h"
+#include "be/beintbolt.h"
+#include "be/bedbbolt.h"
 #include "be/beintcharacter.h"
 #include "scripter/ssxscriptengine.h"
 #include "path/pathsys.h"
@@ -167,7 +171,40 @@ void cRider::addRiderMetrix()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011BBE8);
+INCLUDE_ASM("ai/rider", func_0011BBE8__6cRiderPP16tUnknownCharBolt);
+#ifdef SKIP_ASM
+int cRider::func_0011BBE8(tUnknownCharBolt** bolts)
+{
+    int count = 0;
+    cBEBoltInterface* equipment =
+        static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    int character = cBELibrary::getCharacterID(AIIndex);
+    int cheat = cBELibrary::getCheatCharacterID(AIIndex);
+    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+
+    if (cheat) {
+        character = cheat;
+        tUnknownCharBolt* bolt = db->func_0014D998(character);
+        int total = db->func_0014D988(character);
+        for (int i = 0; i < total; i++, bolt++) {
+            bolts[count++] = bolt;
+        }
+        return count;
+    }
+
+    cBEProfileLib* career = equipment->func_0014AD50(AIIndex);
+    int total = db->func_0014D988(character);
+    tUnknownCharBolt* bolt = db->func_0014D998(character);
+    for (int i = 0; i < total; i++, bolt++) {
+        int index = career->Unknown288[bolt->BoltID];
+        tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
+        if (item->isEquipped()) {
+            bolts[count++] = bolt;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_0011BD60);
 
@@ -186,6 +223,29 @@ bool cRider::isSafeToDelete()
 #endif
 
 INCLUDE_ASM("ai/rider", parsePartsFromBuf__6cRiderPv);
+#ifdef SKIP_ASM
+// Adds the model parts of the rider's bolt-ons, at each LOD that names one, from the MDF archive in buf.
+void cRider::parsePartsFromBuf(void* buf)
+{
+    cMdfArchive archive;
+    archive.attachArchive(buf);
+
+    tUnknownCharBolt* bolts[50];
+    int count = func_0011BBE8(bolts);
+    for (int i = 0; i < count; i++) {
+        tUnknownCharBolt* bolt = bolts[i];
+        for (int lod = 0; lod < 4; lod++) {
+            const char* name = bolt->Unknown18[lod];
+            if (name) {
+                tMdfModelHeader* part = archive.getModelPart(name);
+                if (part) {
+                    AnimModel->addModelPartLOD(lod, part, 0);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", initOnce__6cRiderb);
 #ifdef SKIP_ASM

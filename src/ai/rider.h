@@ -328,6 +328,10 @@ public:
     void doFinishEvent();
     bool isUberRailAllowed() { return (UbersAllowed & 2) != 0; }
     bool isSafeToDelete();
+    void parsePartsFromBuf(void* buf);
+    // Unnamed (no PSP counterpart): fills bolts with the rider's bolt-on records (all of a cheat character's,
+    // else the equipped ones) and returns how many.
+    int func_0011BBE8(struct tUnknownCharBolt** bolts);
     cAIPath* getAIPath() { return AIPath; }
     float getStartGateKneeOffset();
     float getStartGateHorizOffset();
