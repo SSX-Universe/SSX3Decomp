@@ -134,7 +134,7 @@ bool cOVState::func_0020A4E0()
             cBXString line(cBENetworkInterface::networkOpt.Unknown498);
             line += ": ";
             line += mszChatBuff;
-            chat->func_003A19F8(line);
+            chat->addAsciiString(line);
             func_001A83D8(chat, 0x28, 4, lineSize, selected, linesOffset, empty, true);
             chat->setVisible(true);
         }

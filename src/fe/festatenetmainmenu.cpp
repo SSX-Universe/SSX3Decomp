@@ -1019,7 +1019,7 @@ int cFEStateNetNews::func_001A8E40(int event, void* data)
                     text.setAt(pos, ' ');
                 }
             }
-            scroll->func_003A19F8(text);
+            scroll->addAsciiString(text);
         }
         return 0;
     }

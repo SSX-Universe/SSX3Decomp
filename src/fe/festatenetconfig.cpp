@@ -1385,7 +1385,7 @@ void cFEStateChatRoom::onCreateScreen()
         func_001B3978(D_004A3028->Unknown80);
         Unknown6F0->mAttrTextScroll.mMode = 1;
         Unknown6F0->setInputMap(1);
-        Unknown6F0->mUnknownA8 = Unknown72C;
+        Unknown6F0->mSelectedColour = Unknown72C;
         Unknown6F0->mpScrollBar = Unknown6F4;
         cUIThing* up = mpScreen->getObjectByHashName(GetHashValue32("ChatUpArrow"));
         cUIThing* down = mpScreen->getObjectByHashName(GetHashValue32("ChatDownArrow"));
@@ -1536,7 +1536,7 @@ void cFEStateChatRoom::func_001B2CD0(tUnknownChatMessage* message)
         cBXString line(message->Unknown08);
         line += ": ";
         line += message->Unknown0C;
-        Unknown6F0->func_003A19F8(line);
+        Unknown6F0->addAsciiString(line);
         func_001A83D8(Unknown6F0, 0x40, 6, lineSize, selected, linesOffset, empty, true);
     }
 }

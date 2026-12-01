@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,014 | 53.05% |
+| Matching | 8,018 | 53.07% |
 | Partial | 224 | 1.48% |
-| Not started | 6,869 | 45.47% |
+| Not started | 6,865 | 45.44% |
 | **Total** | **15,107** | |
 
-Code matched: 1,240,976 of 3,330,556 bytes (37.26%).
+Code matched: 1,242,640 of 3,330,556 bytes (37.31%).
 
 ## Per-file summary
 
@@ -169,6 +169,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uidef` | 14 | 0 | 2 | 16 |
 | `ui/uitext` | 14 | 0 | 1 | 15 |
+| `ui/uitextscroll` | 14 | 0 | 0 | 14 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 12 | 1 | 1 | 14 |
@@ -201,7 +202,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/floatingnode` | 10 | 0 | 0 | 10 |
 | `online/dnasman` | 9 | 1 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
-| `ui/uitextscroll` | 10 | 0 | 4 | 14 |
 | `visualfx/snowfall` | 8 | 2 | 1 | 11 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
@@ -31159,7 +31159,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uitextscroll`
 
-10 matching, 0 partial, 4 not started (14 total)
+14 matching, 0 partial, 0 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31167,9 +31167,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITextScroll::updateLocale` | Matching | 100.00% | 128 |
 | `cUITextScroll::onInput(cUIInput const *)` | Matching | 100.00% | 424 |
 | `cUITextScroll::clearBuffer` | Matching | 100.00% | 152 |
-| `cUITextScroll::addUnicodeString(unsigned short const *)` | Matching | 100.00% | 136 |
+| `cUITextScroll::setAsciiString(char const *)` | Matching | 100.00% | 112 |
 | `cUITextScroll::addUnicodeStringByID(unsigned int)` | Matching | 100.00% | 120 |
+| `cUITextScroll::render2D(float, float)` | Matching | 99.99% | 824 |
+| `cUITextScroll::addUnicodeString(unsigned short const *)` | Matching | 99.71% | 136 |
+| `cUITextScroll::addAsciiString(char const *)` | Matching | 99.14% | 512 |
 | `cUITextScroll::addUnicodeStringWrap(unsigned short const *)` | Matching | 99.10% | 488 |
+| `cUITextScroll::deleteLineByIndex(int)` | Matching | 98.15% | 216 |
 | `cUITextScroll::allocLine` | Matching | 97.50% | 160 |
 | `cUITextScroll::getFont` | Matching | 93.75% | 64 |
 | `cUITextScroll::setUnicodeStringWrap(unsigned short const *)` | Matching | 93.75% | 64 |

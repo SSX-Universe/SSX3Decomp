@@ -3,7 +3,10 @@
 #include "bx/memman.h"
 #include "render/font.h"
 #include "ustr.h"
+#include "util/bxustr.h"
 #include "ui/uiinput.h"
+#include "render/graphicsman.h"
+#include "util/menu.h"
 #include <string.h>
 
 INCLUDE_ASM("ui/uitextscroll", getFont__13cUITextScroll);
@@ -101,6 +104,62 @@ bool cUITextScroll::onInput(const cUIInput* input)
 #endif
 
 INCLUDE_ASM("ui/uitextscroll", render2D__13cUITextScrollff);
+#ifdef SKIP_ASM
+// Draws as many lines as fit, from the line the view starts at, and updates the scroll bar.
+void cUITextScroll::render2D(float x, float y)
+{
+    bool cached = mAttr.mCached; // cUIThing::isCached, which our header only declares
+    if (!cached) {
+        updateLocale();
+    }
+    cFont* font = getFont();
+    if (!font) {
+        return;
+    }
+    t2Vector scale(mScale.x, mScale.y);
+    font->setScale(scale);
+    if (hasShadow()) {
+        tARGB colour = mShadowColour;
+        colour.A = mColour.A;
+        font->ShadowColor = colour;
+        font->setShadowOffset(t2Vector(2.0f, 2.0f));
+    } else {
+        font->clearShadowOffset();
+    }
+    // cUIThing::getDrawLayer, which our header only declares: retail loads mAttr's second byte (mLayer is its low five
+    // bits). Reading the bitfield loads the whole word instead.
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer((reinterpret_cast<const unsigned char*>(&mAttr)[1] & 0x1F) + 9);
+    t3Vector position;
+    position.z = 0.0f;
+    position.x = mPosition.x + x;
+    position.y = mPosition.y + y;
+    float lineHeight = mScale.y * font->getMaxCharHeight() + 3.0f;
+    signed char visibleLines = static_cast<int>(mSize.y / lineHeight);
+    for (int i = 0; i < visibleLines; i++) {
+        unsigned short line = mLinesOffset + i;
+        if (line < mLineSize) {
+            if (isChatWindowMode() && line == mSelectedIndex) {
+                font->Color = mSelectedColour;
+            } else {
+                font->Color = mColour;
+            }
+            const unsigned short* string = mpLineOffset[i + mLinesOffset];
+            tRect bounds;
+            font->textExtent(mScale.x, mScale.y, string, &bounds, false);
+            t3Vector size(bounds.W, mScale.y * font->getMaxCharHeight(), 0.0f);
+            t3Vector textPosition = position;
+            applyPivot(&textPosition, size);
+            position.y += lineHeight;
+            font->text(textPosition.x, textPosition.y + mPixelOffset, string);
+        } else {
+            break;
+        }
+    }
+    if (mpScrollBar) {
+        mpScrollBar->setValues(mLinesOffset, visibleLines, mLineSize);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", clearBuffer__13cUITextScroll);
 #ifdef SKIP_ASM
@@ -137,7 +196,65 @@ unsigned short cUITextScroll::allocLine()
 }
 #endif
 
-INCLUDE_ASM("ui/uitextscroll", func_003A19F8__13cUITextScrollPCc);
+INCLUDE_ASM("ui/uitextscroll", addAsciiString__13cUITextScrollPCc);
+#ifdef SKIP_ASM
+// Appends text as lines that fit the widget's width, broken at spaces. A carriage return or two backslashes also end
+// a line.
+void cUITextScroll::addAsciiString(const char* string)
+{
+    setCached(true);
+    cFont* font = getFont();
+    if (font) {
+        int length = strlen(string);
+        int lastSpace = -1;
+        int i = 0;
+        float width = 0.0f;
+        unsigned short* text = new ("UITEXTTEMP", 0x100, 0) unsigned short[length + 1];
+        int start = 0;
+        strcpy(text, string);
+        while (i < length) {
+            if (text[i] == '\\' && text[i + 1] == '\\') {
+                text[i] = 0;
+                i += 2;
+                addUnicodeString(text + start);
+                lastSpace = -1;
+                width = 0.0f;
+                start = i;
+            } else if (text[i] == '\r') {
+                text[i] = 0;
+                i++;
+                addUnicodeString(text + start);
+                lastSpace = -1;
+                width = 0.0f;
+                start = i;
+            } else {
+                width += font->charAdvance(text[i]) * mScale.x;
+                if (text[i] == ' ') {
+                    lastSpace = i;
+                }
+                if (mSize.x < width) {
+                    if (lastSpace < 0) {
+                        lastSpace = i - 1;
+                    }
+                    if (lastSpace > 0) {
+                        text[lastSpace] = 0;
+                        i = lastSpace;
+                        width = 0.0f;
+                        addUnicodeString(text + start);
+                        lastSpace = -1;
+                        start = i + 1;
+                    }
+                }
+                i++;
+            }
+        }
+        if (start != i) {
+            addUnicodeString(text + start);
+        }
+        delete[] text;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", addUnicodeString__13cUITextScrollPCUs);
 #ifdef SKIP_ASM
@@ -151,7 +268,18 @@ void cUITextScroll::addUnicodeString(const unsigned short* text)
 }
 #endif
 
-INCLUDE_ASM("ui/uitextscroll", func_003A1C80);
+INCLUDE_ASM("ui/uitextscroll", setAsciiString__13cUITextScrollPCc);
+#ifdef SKIP_ASM
+// Replaces the whole buffer with the wrapped text.
+void cUITextScroll::setAsciiString(const char* text)
+{
+    clearBuffer();
+    mStringID = 0;
+    setCached(true);
+    setUnicode(false);
+    addAsciiString(text);
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", setUnicodeStringWrap__13cUITextScrollPCUs);
 #ifdef SKIP_ASM
@@ -231,7 +359,25 @@ void cUITextScroll::addUnicodeStringByID(unsigned int stringID)
 }
 #endif
 
-INCLUDE_ASM("ui/uitextscroll", func_003A1F90__13cUITextScrolli);
+INCLUDE_ASM("ui/uitextscroll", deleteLineByIndex__13cUITextScrolli);
+#ifdef SKIP_ASM
+// Frees one line and shrinks the line table.
+void cUITextScroll::deleteLineByIndex(int index)
+{
+    if (mpLineOffset && index < mLineSize) {
+        unsigned short** lines = new ("UITEXTSCBUF", 0x100, 0) unsigned short*[mLineSize - 1];
+        if (index > 0) {
+            memcpy(lines, mpLineOffset, index * sizeof(unsigned short*));
+        }
+        if (index < mLineSize - 1) {
+            memcpy(lines + index, mpLineOffset + index + 1, (mLineSize - index - 1) * sizeof(unsigned short*));
+        }
+        delete[] mpLineOffset;
+        mpLineOffset = lines;
+        mLineSize--;
+    }
+}
+#endif
 
 INCLUDE_RODATA("ui/uitextscroll", D_004940A8);
 
