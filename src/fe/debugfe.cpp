@@ -1,11 +1,13 @@
 #include "common.h"
 #include "realmem.h"
 #include <string.h>
+#include <stdio.h>
 #include "filesys.h"
 #include "shape.h"
 #include "bx/memman.h"
 #include "fe/debugfe.h"
 #include "main/ssxapp.h"
+#include "main/loadscreens.h"
 #include "render/font.h"
 #include "render/graphicsman.h"
 #include "render/depthfog.h"
@@ -438,7 +440,17 @@ ContinueMenu::ContinueMenu() : ContinueItem("Continue")
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017D260);
+INCLUDE_ASM("fe/debugfe", func_0017D260__FP8LobbyManPQ26online5Event);
+#ifdef SKIP_ASM
+// Unnamed: what LobbyMan runs for each event it queues; the debug lobby page sees it first, if it exists.
+void func_0017D260(LobbyMan* lobby, online::Event* event)
+{
+    if (D_004A4E90) {
+        D_004A4E90->func_0017D6F0(event);
+    }
+    func_00259230(event);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", __17cDebugLobbyScreen);
 #ifdef SKIP_ASM
@@ -477,7 +489,111 @@ void cDebugLobbyScreen::update()
 
 INCLUDE_RODATA("fe/debugfe", D_0045D060);
 
-INCLUDE_ASM("fe/debugfe", func_0017D6F0);
+INCLUDE_ASM("fe/debugfe", func_0017D6F0__17cDebugLobbyScreenPQ26online5Event);
+#ifdef SKIP_ASM
+// Pops every open menu (the lobby handlers inline this before opening the next one).
+static inline void closeMenus(cMenuSys* menus)
+{
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+}
+
+void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
+{
+    switch (event->Type) {
+    case 0x115:
+        closeMenus(&MenuSys);
+        if (SSXApp->Unknown74) {
+            Unknown0004 = 0;
+            break;
+        }
+        Unknown0004 = 0x13;
+        MenuSys.pushMenu(&mContinueMenu);
+        break;
+    case 0x102:
+        func_0017DA30(static_cast<online::ErrorEvent*>(event)->Error);
+        break;
+    case 0xC9:
+        if (SSXApp->Unknown74) {
+            D_004A3028->Unknown48 = static_cast<const char*>(SSXApp->UserName);
+            D_004A3028->Unknown4C = static_cast<const char*>(SSXApp->Password);
+            D_004A3028->func_0025C610();
+            Unknown0004 = 5;
+        } else {
+            Unknown0004 = 3;
+            MenuSys.pushMenu(&mAccountMenu);
+        }
+        break;
+    case 0xCB:
+        Unknown0004 = 5;
+        D_004A3028->Unknown48 = static_cast<const char*>(Unknown1C04);
+        D_004A3028->Unknown4C = static_cast<const char*>(Unknown1C08);
+        D_004A3028->func_0025C610();
+        break;
+    case 0xD4:
+        if (SSXApp->Unknown74) {
+            Unknown0004 = 7;
+            D_004A3028->func_0025CD28(0);
+        } else {
+            mPersonaMenu.func_001DB418(D_004A3028);
+            MenuSys.pushMenu(&mPersonaMenu);
+            Unknown0004 = 6;
+        }
+        break;
+    case 0xDA:
+        if (SSXApp->Unknown74) {
+            for (int i = 0; i < D_004A3028->func_0025F120(); i++) {
+                if (strcmp(D_004A3028->func_0025F150(reinterpret_cast<const char*>(i)), "A.West") == 0) {
+                    D_004A3028->func_0025D800(reinterpret_cast<const char*>(i), 0);
+                    Unknown0004 = 0xB;
+                }
+            }
+        } else {
+            MenuSys.pushMenu(&mLobbyMenu);
+            Unknown0004 = 0xA;
+        }
+        break;
+    case 0xD6:
+    case 0xD8:
+        mPersonaMenu.func_001DB418(D_004A3028);
+        MenuSys.pushMenu(&mPersonaMenu);
+        Unknown0004 = 6;
+        break;
+    case 0xDC:
+        if (D_004A3028->func_0025F430()) {
+            MenuSys.pushMenu(&mRoomMenu);
+            Unknown0004 = 0xC;
+        } else {
+            MenuSys.pushMenu(&mLobbyMenu);
+            Unknown0004 = 0xA;
+        }
+        break;
+    case 0xED:
+    case 0xF0:
+    case 0xF1:
+        Unknown0004 = 0x11;
+        closeMenus(&MenuSys);
+        MenuSys.pushMenu(&mContinueMenu);
+        break;
+    case 0xEF:
+        func_0017DE70();
+        Unknown0004 = 0x10;
+        break;
+    case 0xEC:
+        if (Unknown0004 == 0xC) {
+            closeMenus(&MenuSys);
+            Unknown0004 = 0xF;
+            Unknown1C0C = static_cast<tUnknownChallengeEvent*>(event)->Player;
+            mChallengeMenu.Unknown184 = Unknown1C0C;
+            MenuSys.pushMenu(&mChallengeMenu);
+        } else {
+            D_004A3028->func_0025FC28(static_cast<tUnknownChallengeEvent*>(event)->Player);
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017DA30__17cDebugLobbyScreeni);
 #ifdef SKIP_ASM
@@ -528,8 +644,168 @@ void cDebugLobbyScreen::func_0017DA30(int result)
 #endif
 
 INCLUDE_ASM("fe/debugfe", func_0017DB18__17cDebugLobbyScreen);
+#ifdef SKIP_ASM
+// True while the network connection is idle (state 1).
+static inline bool netConnIdle(cCommSystem* comm)
+{
+    return comm->mNetConnState == 1;
+}
 
-INCLUDE_ASM("fe/debugfe", func_0017DE70);
+void cDebugLobbyScreen::func_0017DB18()
+{
+    int page;
+    do {
+        page = Unknown0004;
+        switch (page) {
+        case 0:
+            if (netConnIdle(cCommSystem::mCommSystem)) {
+                cCommSystem::mCommSystem->netConnConnect(0);
+            }
+            Unknown0004 = 1;
+            break;
+        case 1:
+            if (cCommSystem::mCommSystem->mNetConnState != 3 && cCommSystem::mCommSystem->mNetConnState != 4) {
+                D_004A3028->func_0025B6D8(0);
+                Unknown0004 = 2;
+            }
+            break;
+        case 13:
+            if (!MenuSys.isActive()) {
+                MenuSys.pushMenu(&mAbortMenu);
+            }
+            break;
+        case 17:
+            if (!MenuSys.isActive()) {
+                Unknown0004 = 0xC;
+                MenuSys.pushMenu(&mRoomMenu);
+            }
+            break;
+        case 24:
+            if (!MenuSys.isActive()) {
+                MenuSys.pushMenu(&mRoomMenu);
+                Unknown0004 = 0xC;
+            }
+            break;
+        case 21:
+            if (!MenuSys.isActive()) {
+                Unknown0004 = 3;
+                MenuSys.pushMenu(&mAccountMenu);
+            }
+            break;
+        case 20:
+            if (!MenuSys.isActive()) {
+                Unknown0004 = 3;
+                MenuSys.pushMenu(&mAccountMenu);
+            }
+            break;
+        case 18:
+        case 19:
+            if (!MenuSys.isActive()) {
+                Unknown0004 = 0;
+            }
+            break;
+        case 22:
+            if (!MenuSys.isActive()) {
+                mPersonaMenu.func_001DB418(D_004A3028);
+                MenuSys.pushMenu(&mPersonaMenu);
+                Unknown0004 = 6;
+            }
+            break;
+        case 23:
+            if (!MenuSys.isActive()) {
+                MenuSys.pushMenu(&mLobbyMenu);
+                Unknown0004 = 0xA;
+            }
+            break;
+        case 15:
+            if (!MenuSys.MenuDepth) {
+                MenuSys.pushMenu(&mChallengeMenu);
+            }
+            break;
+        case 6:
+            if (!MenuSys.MenuDepth) {
+                MenuSys.pushMenu(&mPersonaMenu);
+            }
+            break;
+        case 10:
+            if (!MenuSys.MenuDepth) {
+                MenuSys.pushMenu(&mLobbyMenu);
+            }
+            mLobbyMenu.updaterooms(D_004A3028);
+            break;
+        case 12:
+            if (!MenuSys.MenuDepth) {
+                int room = -1; // the argument is a room index (-1: the default room); see lobbyman.h
+                D_004A3028->func_0025D800(reinterpret_cast<const char*>(room), 0);
+                Unknown0004 = 0xB;
+            } else {
+                mRoomMenu.updateusers(D_004A3028);
+            }
+            break;
+        case 3:
+            if (!MenuSys.MenuDepth) {
+                MenuSys.pushMenu(&mAccountMenu);
+            }
+            break;
+        case 14:
+            if (!MenuSys.MenuDepth) {
+                Unknown0004 = 0xC;
+                MenuSys.pushMenu(&mRoomMenu);
+            }
+            break;
+        case 16:
+            if (cCommSystem::mCommSystem->isChannelConnected(Unknown1C10)) {
+                cGameComm::construct(Unknown1C10, D_004A3028->UnknownB4);
+                SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
+                unsigned int address;
+                cCommSystem::mCommSystem->netConnLocalAddr(&address);
+                func_00266D58(D_004A33F4, address);
+                func_00266E30(D_004A33F4);
+            }
+            break;
+        }
+    } while (Unknown0004 != page);
+}
+#endif
+
+INCLUDE_ASM("fe/debugfe", func_0017DE70__17cDebugLobbyScreen);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017DE70()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    race->setGamePath(static_cast<eBEGamePath>(1));
+    race->setGameMode(static_cast<eBEGameMode>(4));
+    race->setNumberAI(0);
+    race->setLocationID(0);
+    race->submit();
+
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    for (int i = 2; i < 6; i++) {
+        players->setRiderCtrlID(i, -1);
+        players->setRiderCharID(i, 0);
+    }
+    players->setPlayerCtrlID(0, 0);
+    players->setPlayerCtrlID(1, -1);
+    players->submit();
+
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+    cBENetworkInterface::networkOpt.bIsNetworkGame = true;
+    cBENetworkInterface::networkOpt.bIsHost = D_004A3028->UnknownB4;
+    network->submit();
+
+    unsigned int address;
+    if (cBENetworkInterface::networkOpt.bIsHost) {
+        address = D_004A3028->UnknownAC;
+    } else {
+        address = D_004A3028->UnknownA8;
+    }
+    char host[256];
+    sprintf(host, "%d.%d.%d.%d", address >> 24, (address >> 16) & 0xFF, (address >> 8) & 0xFF, address & 0xFF);
+    Unknown1C10 = cCommSystem::mCommSystem->openDSockChannel(host, cBENetworkInterface::networkOpt.iPort,
+                                                              cBENetworkInterface::networkOpt.bIsHost);
+    Unknown0004 = 0x10;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E030__17cDebugLobbyScreenPCcT1);
 #ifdef SKIP_ASM

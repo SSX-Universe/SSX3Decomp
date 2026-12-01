@@ -157,6 +157,9 @@ struct tUnknownRoomPlayer {
     /* 0x14 */ char Unknown14[0xC];
 };
 
+// Unnamed: hands a lobby event to the state on top of the UI state stack.
+void func_00259230(online::Event* event);
+
 class LobbyMan {
 public:
     // Members found by their callers passing the instance or their own this (argument types provisional, from
@@ -176,7 +179,7 @@ public:
     void func_0025EE20(int unknown, int unknown2);
     void func_0025F288(int player, tUnknownRoomPlayer* info); // unnamed; the shown player at index
     void func_0025F388(int unknown, int unknown2);
-    void func_0025F430();
+    int func_0025F430(); // unnamed; nonzero once the lobby is in a room
     void func_0025FD50(int unknown, int unknown2, int unknown3, int unknown4, int unknown5);
     LobbyMan();
     // Creates the instance (allocation tag "LobbyMan", 0x300 bytes) and stores it in D_004A3028 (unnamed).
@@ -272,7 +275,12 @@ public:
     /* 0x84 */ char* Unknown84;
     /* 0x88 */ char Unknown88[0x10];
     /* 0x98 */ cBXString Unknown98; // the player being challenged; also the buddy presence text
-    /* 0x9C */ char Unknown9C[0x30];
+    /* 0x9C */ char Unknown9C[0xC];
+    /* 0xA8 */ unsigned int UnknownA8; // the challenge's two IP addresses (the host connects to 0xAC)
+    /* 0xAC */ unsigned int UnknownAC;
+    /* 0xB0 */ char UnknownB0[0x4];
+    /* 0xB4 */ bool UnknownB4; // this machine hosts the challenge race
+    /* 0xB8 */ char UnknownB8[0x14];
     /* 0xCC */ tUnknownPlayerStats UnknownCC; // the challenged player's record (func_001AFA60)
     /* 0xE0 */ float mRequestTimeout; // seconds (func_0025B608)
     /* 0xE4 */ char UnknownE4[0x8];

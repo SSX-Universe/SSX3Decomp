@@ -32,7 +32,7 @@ INCLUDE_ASM("online/lobbyman", func_002591E8);
 
 INCLUDE_ASM("online/lobbyman", func_00259210);
 
-INCLUDE_ASM("online/lobbyman", func_00259230);
+INCLUDE_ASM("online/lobbyman", func_00259230__FPQ26online5Event);
 
 INCLUDE_ASM("online/lobbyman", func_00259288);
 
