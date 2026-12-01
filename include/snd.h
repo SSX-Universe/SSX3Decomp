@@ -152,6 +152,9 @@ void func_003D6CA0(int bank); // ~cSpeechBank calls it with its bank handle (pro
 int func_003D7EC8(int value);
 int func_003D8040(int value);
 int func_003D69F0(void* data); // returns a speech bank handle
+void func_003D66C0(void* data, int index);
+void* func_003E2DF0(void* data, const char* name); // an entry of a speech header archive, by name
+int func_003E2EE0(void* data);                     // the archive's entry count
 // What func_003D6768 returns; only the member used by decompiled code is declared.
 struct tUnknownSpeechLib {
     /* 0x00 */ char Unknown00[0x8];

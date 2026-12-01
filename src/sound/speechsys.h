@@ -35,6 +35,8 @@ public:
     void func_002AFC88(int index);
     void func_002AFD10(int value);
     void func_002B0088(int index, int unknown1, int unknown2);
+    // Loads the speech headers from the archive at path (also used as a scratch buffer). 0 if that fails.
+    int func_002AFD40(int unknown1, char* path, int index, int unknown2);
     int func_002B0290();
     void func_002B0320();
     void func_002B0348(const char* name, int unknown, void* data); // adds a bank
@@ -45,7 +47,8 @@ public:
     /* 0x000 */ int mIndex;
     /* 0x004 */ int mStream;
     /* 0x008 */ int Unknown008;
-    /* 0x00C */ char Unknown00C[0xC0];
+    /* 0x00C */ char Unknown00C[0x60];
+    /* 0x06C */ char mBasePath[0x60]; // the config file's BASEPATH
     /* 0x0CC */ struct {
         void* mData;
         int mLoaded;
@@ -59,9 +62,13 @@ public:
     /* 0x8D0 */ int Unknown8D0;
     /* 0x8D4 */ void* mSlotData[4][2]; // freed with MEM_free
     /* 0x8F4 */ float Unknown8F4;
-    /* 0x8F8 */ char Unknown8F8[0x8];
+    /* 0x8F8 */ int Unknown8F8; // the queued rider's isHuman()
+    /* 0x8FC */ int Unknown8FC; // the queued rider's ViewIndex, or -1
     /* 0x900 */ int Unknown900;
 };
+
+// The speech config file's name (small data).
+extern const char* D_004A37B0;
 
 // The speech library's request callback (_Unknown/func_002AF8A8; calls func_002B0F48).
 int func_002AF8A8(int range);
@@ -78,10 +85,10 @@ struct tUnknownSpeechEntry {
     /* 0x04 */ int mTimer; // counted down by func_002B1720; the entry ends at 0
     /* 0x08 */ int mChannel;
     /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
+    /* 0x10 */ class cRider* mRider; // the speaking rider, or 0
     /* 0x14 */ int Unknown14;
     /* 0x18 */ float Unknown18;
-    /* 0x1C */ int Unknown1C;
+    /* 0x1C */ void (*mCallback)(int);
 };
 
 // Looks at a bank name's suffix: 1 "_eng", 2 "_frn", 3 "_grm", 4 "_spn", else 0.
@@ -107,8 +114,9 @@ public:
     int func_002B1220(int index); // the channel's mStream, or -1
     int func_002B1248(cMonitorInstance* instance); // forwards a monitor callback to cStreamSys::func_002AB1A0
     void func_002B0C78();
-    void func_002B1758(int unknown);           // _Unknown/func_002B1758
+    void func_002B1758(int index);             // passes index on to that channel
     void func_002B1428();                      // clears the entries
+    int func_002B1520(int channel, int id);    // hands a queued entry to its channel; 1 if one was found
     void func_002B16A0(int channel, int value); // ends the matching entries
     void func_002B1720();                      // counts the entries down
     // Queues a speech request in a free entry (180 ticks), or, for one already queued on the same channel and id,
