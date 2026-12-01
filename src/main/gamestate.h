@@ -63,7 +63,6 @@ public:
 class cGFPreEventState : public cGameState {
 public:
     cGFPreEventState() { mNextState = 3; }
-    virtual ~cGFPreEventState();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
@@ -118,7 +117,6 @@ public:
 class cGFPostEventState : public cGameState {
 public:
     cGFPostEventState() { mNextState = 8; }
-    virtual ~cGFPostEventState();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
@@ -165,7 +163,6 @@ public:
 class cGFSectionLoadState : public cGameState {
 public:
     cGFSectionLoadState();
-    virtual ~cGFSectionLoadState();
     virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
@@ -177,7 +174,6 @@ public:
 class cGFPodiumState : public cGameState {
 public:
     cGFPodiumState() { mNextState = 7; }
-    virtual ~cGFPodiumState();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
@@ -192,7 +188,6 @@ public:
         WaitTicks = 0;
         PlayTransport = false;
     }
-    virtual ~cGFNextHeatState();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 
@@ -205,7 +200,7 @@ public:
 class cGFUserSelectState : public cGameState {
 public:
     cGFUserSelectState();
-    virtual ~cGFUserSelectState();
+    void setNextLocation(int location) { mNextLocation = location; } // PSP name
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 
@@ -220,7 +215,6 @@ public:
 class cGFSessionTeleportState : public cGameState {
 public:
     cGFSessionTeleportState() { mNextState = 10; }
-    virtual ~cGFSessionTeleportState();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
@@ -229,7 +223,6 @@ public:
 class cGFReplayStartState : public cGameState {
 public:
     cGFReplayStartState() { mNextState = 4; }
-    virtual ~cGFReplayStartState();
 };
 
 #endif /* MAIN_GAMESTATE_H */

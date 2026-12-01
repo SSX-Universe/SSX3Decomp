@@ -5,6 +5,9 @@
 #include "main/gamestate.h"
 
 INCLUDE_ASM("main/gamestate", _$_10cGameState);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("main/gamestate", preloadInit__10cGameState);
 #ifdef SKIP_ASM
@@ -112,30 +115,72 @@ cGFTrackStartState::~cGFTrackStartState() {}
 #endif
 
 INCLUDE_ASM("main/gamestate", _$_16cGFNextHeatState);
+#ifdef SKIP_ASM
+// The implicit destructor (no user-declared one: retail only stores the base vtable).
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00243F80);
+INCLUDE_ASM("main/gamestate", __16cGFNextHeatState);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("main/gamestate", _$_23cGFSessionTeleportState);
+#ifdef SKIP_ASM
+// The implicit destructor (no user-declared one: retail only stores the base vtable).
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00243FF0);
+INCLUDE_ASM("main/gamestate", __23cGFSessionTeleportState);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("main/gamestate", _$_18cGFUserSelectState);
+#ifdef SKIP_ASM
+// The implicit destructor (no user-declared one: retail only stores the base vtable).
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00244058);
+INCLUDE_ASM("main/gamestate", setNextLocation__18cGFUserSelectStatei);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("main/gamestate", _$_19cGFSectionLoadState);
+#ifdef SKIP_ASM
+// The implicit destructor (no user-declared one: retail only stores the base vtable).
+#endif
 
 INCLUDE_ASM("main/gamestate", _$_16cGFPreEventState);
+#ifdef SKIP_ASM
+// The implicit destructor (no user-declared one: retail only stores the base vtable).
+#endif
 
-INCLUDE_ASM("main/gamestate", func_002440C0);
+INCLUDE_ASM("main/gamestate", __16cGFPreEventState);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("main/gamestate", _$_17cGFPostEventState);
+#ifdef SKIP_ASM
+// The implicit destructor (no user-declared one: retail only stores the base vtable).
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00244128);
+INCLUDE_ASM("main/gamestate", __17cGFPostEventState);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("main/gamestate", _$_14cGFPodiumState);
+#ifdef SKIP_ASM
+// The implicit destructor (no user-declared one: retail only stores the base vtable).
+#endif
 
-INCLUDE_ASM("main/gamestate", func_00244190);
+INCLUDE_ASM("main/gamestate", __14cGFPodiumState);
+#ifdef SKIP_ASM
+// Out-of-line copy of the header inline (#pragma implementation).
+#endif
 
 INCLUDE_ASM("main/gamestate", _$_19cGFReplayStartState);
+#ifdef SKIP_ASM
+// The implicit destructor (no user-declared one: retail only stores the base vtable).
+#endif
 

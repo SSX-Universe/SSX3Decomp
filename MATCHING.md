@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,117 | 53.73% |
+| Matching | 8,131 | 53.82% |
 | Partial | 237 | 1.57% |
-| Not started | 6,753 | 44.70% |
+| Not started | 6,739 | 44.61% |
 | **Total** | **15,107** | |
 
-Code matched: 1,268,296 of 3,330,616 bytes (38.08%).
+Code matched: 1,268,976 of 3,330,616 bytes (38.10%).
 
 ## Per-file summary
 
@@ -88,6 +88,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/game` | 37 | 0 | 0 | 37 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
+| `main/gamestate` | 35 | 0 | 0 | 35 |
 | `network/gamecomm` | 34 | 1 | 10 | 45 |
 | `object/instancenode` | 34 | 1 | 3 | 38 |
 | `visualfx/avalanche` | 35 | 0 | 5 | 40 |
@@ -123,7 +124,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
 | `fe/ovstatehud` | 21 | 0 | 8 | 29 |
-| `main/gamestate` | 21 | 0 | 14 | 35 |
 | `object/flexrailnode` | 20 | 1 | 5 | 26 |
 | `world/chunkresolve` | 20 | 1 | 4 | 25 |
 | `animation/gameanimmap` | 20 | 0 | 2 | 22 |
@@ -26332,7 +26332,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamestate`
 
-21 matching, 0 partial, 14 not started (35 total)
+35 matching, 0 partial, 0 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26357,6 +26357,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGFTransportWaitState::cGFTransportWaitState(void)` | Matching | 0.00% | 56 |
 | `cGFGateState::cGFGateState(void)` | Matching | 0.00% | 56 |
 | `cGFRidingState::cGFRidingState(void)` | Matching | 0.00% | 56 |
+| `cGFNextHeatState::~cGFNextHeatState(void)` | Matching | 0.00% | 48 |
+| `cGFNextHeatState::cGFNextHeatState(void)` | Matching | 0.00% | 64 |
+| `cGFSessionTeleportState::~cGFSessionTeleportState(void)` | Matching | 0.00% | 48 |
+| `cGFSessionTeleportState::cGFSessionTeleportState(void)` | Matching | 0.00% | 56 |
+| `cGFUserSelectState::~cGFUserSelectState(void)` | Matching | 0.00% | 48 |
+| `cGFUserSelectState::setNextLocation(int)` | Matching | 0.00% | 8 |
+| `cGFSectionLoadState::~cGFSectionLoadState(void)` | Matching | 0.00% | 48 |
+| `cGFPreEventState::~cGFPreEventState(void)` | Matching | 0.00% | 48 |
+| `cGFPreEventState::cGFPreEventState(void)` | Matching | 0.00% | 56 |
+| `cGFPostEventState::~cGFPostEventState(void)` | Matching | 0.00% | 48 |
+| `cGFPostEventState::cGFPostEventState(void)` | Matching | 0.00% | 56 |
+| `cGFPodiumState::~cGFPodiumState(void)` | Matching | 0.00% | 48 |
+| `cGFPodiumState::cGFPodiumState(void)` | Matching | 0.00% | 56 |
+| `cGFReplayStartState::~cGFReplayStartState(void)` | Matching | 0.00% | 48 |
 
 ### `main/inputsync`
 
