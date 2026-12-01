@@ -5693,6 +5693,7 @@ func_0029F3F8__9cSSXAudio = 0x0029F3F8; //type:func
 func_0029F5E0__9cSSXAudio = 0x0029F5E0; //type:func
 func_0029F620__9cSSXAudioP6cRider = 0x0029F620; //type:func
 func_0029F660__9cSSXAudioP6cRiderii = 0x0029F660; //type:func
+func_0029FCC8__9cSSXAudioP6cRider = 0x0029FCC8; //type:func
 func_0029FF80__9cSSXAudioP6cRideri = 0x0029FF80; //type:func
 func_002A02D8__9cSSXAudioP6cRider = 0x002A02D8; //type:func
 func_002A0A30__9cSSXAudioP6cRiderT1ii = 0x002A0A30; //type:func
