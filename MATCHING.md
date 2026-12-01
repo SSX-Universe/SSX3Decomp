@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,314 | 55.03% |
+| Matching | 8,323 | 55.09% |
 | Partial | 243 | 1.61% |
-| Not started | 6,550 | 43.36% |
+| Not started | 6,541 | 43.30% |
 | **Total** | **15,107** | |
 
-Code matched: 1,307,672 of 3,330,616 bytes (39.26%).
+Code matched: 1,309,176 of 3,330,616 bytes (39.31%).
 
 ## Per-file summary
 
@@ -328,6 +328,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/aipath` | 2 | 1 | 2 | 5 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
+| `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `ui/uislider` | 2 | 1 | 1 | 4 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
@@ -866,6 +867,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DA530` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DAAC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DABD0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DAE20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB2B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB718` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCC08` | 1 | 0 | 0 | 1 |
@@ -912,6 +914,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DF5C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF630` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF8E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DFAA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFAA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFAC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFAC8` | 1 | 0 | 0 | 1 |
@@ -924,9 +927,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E07B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E07B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0948` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E0A00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0AB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0BA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C20` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E0C78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C90` | 1 | 0 | 0 | 1 |
@@ -1344,10 +1349,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/onCommand` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand_001DBAD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand_001DBB48` | 1 | 0 | 0 | 1 |
+| `_Unknown/onCommand_001DBB90` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand_001DBBC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand_001DBBE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand_001DBC10` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand_001DBC38` | 1 | 0 | 0 | 1 |
+| `_Unknown/onCommand_001DBC68` | 1 | 0 | 0 | 1 |
 | `_Unknown/remnode` | 1 | 0 | 0 | 1 |
 | `_Unknown/sprintf` | 1 | 0 | 0 | 1 |
 | `_Unknown/sprintf_002C27C0` | 1 | 0 | 0 | 1 |
@@ -8096,7 +8103,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DAE20`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `LobbyMenu<cDebugLobbyScreen::OnSelectRoom>::LobbyMenu(cDebugLobbyScreen::OnSelectRoom const &)` | Matching | 0.00% | 232 |
 
 ### `_Unknown/func_001DAF08`
 
@@ -9416,7 +9427,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DFAA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRewardGalleryCheatChars::getIconID(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DFAA8`
 
@@ -9848,7 +9863,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E0A00`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateChallengePopup::onLoseTransition` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E0A08`
 
@@ -9920,7 +9939,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E0C78`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateAuthDNASError::onLoseTransition` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E0C80`
 
@@ -21508,7 +21531,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/onCommand_001DBB90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `LobbyMenu<cDebugLobbyScreen::OnSelectRoom>::onCommand(cMenuItem *, int)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/onCommand_001DBBC0`
 
@@ -21544,7 +21571,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/onCommand_001DBC68`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `AccountDetailsMenu<cDebugLobbyScreen::OnLogin>::onCommand(cMenuItem *, int)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/remnode`
 
@@ -28025,7 +28056,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/patheditmenu`
 
-0 matching, 0 partial, 3 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::AccountDetailsMenu(cDebugLobbyScreen::OnCreate const &, char const *)` | Matching | 0.00% | 416 |
+| `AccountDetailsMenu<cDebugLobbyScreen::OnLogin>::AccountDetailsMenu(cDebugLobbyScreen::OnLogin const &, char const *)` | Matching | 0.00% | 416 |
+| `AccountMenu<cDebugLobbyScreen::OnCreate, cDebugLobbyScreen::OnLogin>::AccountMenu(cDebugLobbyScreen::OnCreate const &, cDebugLobbyScreen::OnLogin const &)` | Matching | 0.00% | 320 |
 
 ### `path/pathsys`
 
