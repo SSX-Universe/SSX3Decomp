@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,804 | 51.66% |
-| Partial | 201 | 1.33% |
-| Not started | 7,102 | 47.01% |
+| Matching | 7,818 | 51.75% |
+| Partial | 205 | 1.36% |
+| Not started | 7,084 | 46.89% |
 | **Total** | **15,107** | |
 
-Code matched: 1,153,592 of 3,330,556 bytes (34.64%).
+Code matched: 1,155,552 of 3,330,556 bytes (34.70%).
 
 ## Per-file summary
 
@@ -26,7 +26,7 @@ Only files with at least one Matching or Partial function are listed here; files
 |---|---|---|---|---|
 | `worldpainter/worldpainterquery` | 169 | 0 | 6 | 175 |
 | `scripter/ssxscriptengine` | 165 | 3 | 4 | 172 |
-| `util/menu` | 161 | 3 | 9 | 173 |
+| `util/menu` | 161 | 4 | 8 | 173 |
 | `fe/festatenetaccount` | 130 | 8 | 10 | 148 |
 | `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
@@ -45,9 +45,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
+| `render/ps2graphicsman` | 62 | 7 | 61 | 130 |
 | `fe/fememcard` | 64 | 0 | 3 | 67 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
-| `render/ps2graphicsman` | 56 | 7 | 67 | 130 |
 | `sound/ssxAudio` | 61 | 2 | 20 | 83 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
 | `fe/festatenetmainmenu` | 56 | 3 | 29 | 88 |
@@ -181,6 +181,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 10 | 1 | 1 | 12 |
+| `main/inputsync` | 10 | 1 | 0 | 11 |
 | `object/animnode` | 11 | 0 | 3 | 14 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
@@ -222,6 +223,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
 | `sound/audiointerface` | 8 | 0 | 1 | 9 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
+| `visualfx/lensfx` | 6 | 2 | 4 | 12 |
 | `visualfx/worldlightman` | 8 | 0 | 4 | 12 |
 | `world/ps2chunkresolve` | 7 | 1 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
@@ -270,7 +272,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `fe/ovstatelodge` | 5 | 0 | 0 | 5 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
-| `main/inputsync` | 5 | 0 | 6 | 11 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spline3d` | 5 | 0 | 4 | 9 |
@@ -303,7 +304,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/scriptentitycam` | 3 | 0 | 1 | 4 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
-| `visualfx/lensfx` | 3 | 0 | 9 | 12 |
 | `ai/control/ubergrindcontrol` | 2 | 0 | 2 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
@@ -27463,15 +27463,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/inputsync`
 
-5 matching, 0 partial, 6 not started (11 total)
+10 matching, 1 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cInputSync::~cInputSync(void)` | Matching | 100.00% | 160 |
 | `cInputSync::createlocalinput(cInput *)` | Matching | 100.00% | 320 |
+| `cInputSync::createremoteinput(cInputMap *)` | Matching | 100.00% | 312 |
 | `cInputSync::postupdate` | Matching | 100.00% | 8 |
+| `cInputSync::aiupdate` | Matching | 98.06% | 208 |
+| `cInputSync::decompressinput(cInputSync::PadSample &, cInputSync::CompressedSample const &) const` | Matching | 97.98% | 200 |
+| `cInputSync::compressinput(cInputSync::PadSample const &, cInputSync::CompressedSample &) const` | Matching | 97.92% | 192 |
+| `cInputSync::sendClientInput(cInputSync::PadSample &)` | Matching | 97.17% | 144 |
 | `cInputSync::aiinputready(void) const` | Matching | 96.63% | 120 |
 | `cInputSync::cInputSync(int, int)` | Matching | 93.75% | 64 |
+| `cInputSync::preupdate` | Partial | 92.58% | 1424 |
 
 ### `main/loadscreens`
 
@@ -29052,7 +29058,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-56 matching, 7 partial, 67 not started (130 total)
+62 matching, 7 partial, 61 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29073,7 +29079,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::GetTextureWidth(int)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::GetTextureHeight(int)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::func_0037DEE0(t4Vector const &)` | Matching | 100.00% | 96 |
+| `func_0037E040(const t4Matrix&, unsigned long*&)` | Matching | 100.00% | 88 |
+| `func_0037E098(t4Vector const *, t4Vector const &, t4Vector const *, unsigned long *&)` | Matching | 100.00% | 136 |
+| `cPS2GraphicsMan::func_0037E120(t4Matrix const &, t4Vector const *, int, t4Matrix const *, t4Vector const *, int, unsigned long *&)` | Matching | 100.00% | 280 |
 | `cPS2GraphicsMan::func_00382688` | Matching | 100.00% | 88 |
+| `cPS2GraphicsMan::func_00386640(int)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
 | `cPS2GraphicsMan::func_00389118` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
@@ -29095,6 +29105,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::LockFrameToTexture(int, bool)` | Partial | 95.98% | 264 |
 | `cPS2GraphicsMan::ShadowClearLockTexture(int, tARGB const &)` | Partial | 95.83% | 264 |
 | `cPS2GraphicsMan::func_003825F8` | Matching | 95.45% | 88 |
+| `cPS2GraphicsMan::func_00386688(int)` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::func_0037BD38(int, int)` | Matching | 95.42% | 96 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::func_003826E0` | Matching | 95.00% | 80 |
@@ -29110,6 +29121,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
 | `cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat)` | Partial | 88.75% | 144 |
 | `cPS2GraphicsMan::SetTextureMemType(int)` | Matching | 87.50% | 32 |
+| `cPS2GraphicsMan::func_0037CBC8(int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_0037D090(int, int, int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::AddLockedFrameTexture(int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_00382740` | Matching | 87.50% | 32 |
@@ -31172,7 +31184,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-161 matching, 3 partial, 9 not started (173 total)
+161 matching, 4 partial, 8 not started (173 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31279,6 +31291,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTextMenuItem::preRender` | Matching | 98.17% | 240 |
 | `cBoolMenuItem::input` | Matching | 98.08% | 208 |
 | `cMenu::remItem(int)` | Matching | 97.92% | 192 |
+| `cTextMenuItem::input` | Partial | 97.74% | 920 |
 | `cUnknownMessageMenu::cUnknownMessageMenu(char const *, char const *)` | Matching | 97.71% | 192 |
 | `cMenu::setFocus(int)` | Matching | 97.50% | 160 |
 | `cVectorTitleMenuItem::preRender` | Matching | 97.50% | 176 |
@@ -31293,9 +31306,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAngleMenuItem::cAngleMenuItem(int, float *, float, float, char const *)` | Matching | 96.56% | 128 |
 | `cPopMenuItem::input` | Matching | 96.43% | 112 |
 | `cCallbackMenuItem::input` | Matching | 96.43% | 112 |
-| `cTextMenuItem::cTextMenuItem(char const *, char const *)` | Matching | 96.43% | 112 |
 | `cBoolMenuItem::cBoolMenuItem(int, bool *, char const *, char const *, char const *)` | Matching | 96.33% | 120 |
 | `cEnumMenuItem::cEnumMenuItem(int, int *, char const *, int, tCFMEnumTag const *)` | Matching | 96.33% | 120 |
+| `cTextMenuItem::cTextMenuItem(char const *, char const *)` | Matching | 96.07% | 112 |
 | `cMenu::renderUpArrow(tRect const &)` | Partial | 96.04% | 512 |
 | `cMenu::checkFocus` | Matching | 95.45% | 88 |
 | `cCommandMenuItem::preRender` | Matching | 95.45% | 88 |
@@ -31596,13 +31609,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/lensfx`
 
-3 matching, 0 partial, 9 not started (12 total)
+6 matching, 2 partial, 4 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cLensFxMan::Reset(int)` | Matching | 100.00% | 16 |
 | `cLensFxMan::AddHalo(tHaloRecord *, int)` | Matching | 100.00% | 80 |
 | `cLensFxMan::AddLightHalos(tHaloRecord const **, int, GMClipCodes, int)` | Matching | 100.00% | 104 |
+| `cLensFxMan::~cLensFxMan(void)` | Matching | 96.00% | 112 |
+| `cLensFxMan::render(int)` | Matching | 93.75% | 64 |
+| `cLensFxMan::DrawLens(int)` | Partial | 93.47% | 256 |
+| `cLensFxMan::func_002E3110(void *)` | Matching | 87.50% | 32 |
+| `cLensFxMan::ProcessLens(int)` | Partial | 82.11% | 320 |
 
 ### `visualfx/playerindicatorfx`
 
