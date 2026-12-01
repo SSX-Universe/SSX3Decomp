@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00270F78", func_00270F78);
+INCLUDE_ASM("_Unknown/func_00270F78", purgeSaveSpace__7cReplay);
