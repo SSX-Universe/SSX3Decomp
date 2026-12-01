@@ -20,6 +20,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
 | camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 97.5% | equivalent | Store order around the VU0 block (92.67% before operator- became non-volatile) |
 | camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 91.20% | equivalent | Float register choice, scheduling around the airborne branch and of the last store |
+| intersect/worldsphere | `IsTriInt__C12cWorldSphereRC8t4VectorN31R8t4VectorT5Rf` | 98.09% | equivalent | The registers holding this and p0 are swapped (s1/s2); Is2SidedTriInt, with the same body, matches. Tried: early returns, a result bool, offset and contact locals, a p0 reference, scalar-first multiply |
+| intersect/worldsphere | `IsSphTreeInt__C12cWorldSphereP12bxSphereTreeP14tIntersectInfoi` | 94.17% | equivalent | Retail normalises Inorm with the length it just stored in Iparam, with the return value loaded before the VU divide; operator/= (volatile asm) keeps the load after it, and normalizeInPlace takes a second square root |
 | camera/script/scriptcontroller | `update__19cLazyChaseAlgorithm` | 95.58% | equivalent | compare scheduling and register choice |
 | camera/script/scriptcontroller | `snap__19cLazyChaseAlgorithmi` | 94.95% | equivalent | register choice |
 | camera/script/scriptcontroller | `update__23cLookBackChaseAlgorithm` | 93.56% | equivalent | Instruction order only |
