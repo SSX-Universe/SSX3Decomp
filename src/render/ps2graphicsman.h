@@ -27,9 +27,9 @@ struct tDisplayMode {
     /* 0x84 */ int Unknown84;
     /* 0x88 */ int Unknown88; // width?
     /* 0x8C */ int Unknown8C; // height?
-    /* 0x90 */ int Unknown90; // a colour depth code (24, 16 or 32 is asked for)
-    /* 0x94 */ int Unknown94; // a z depth code, likewise
-    /* 0x98 */ int Unknown98;
+    /* 0x90 */ int Unknown90; // a GS frame buffer PSM
+    /* 0x94 */ int Unknown94; // a GS frame buffer PSM: 0, 1 and 2 name the mode 32, 24 and 16 bpp
+    /* 0x98 */ int Unknown98; // the GS z buffer PSM
     /* 0x9C */ int Unknown9C;
     /* 0xA0 */ int UnknownA0;
 };
@@ -198,6 +198,10 @@ public:
     unsigned int func_0037DF88(const t4Vector& min, const t4Vector& max); // the projected textures the box is in
     void func_0037D090(int textureId, int mmin, int mmag, int l, int k); // sets a texture's TEX1 filtering
     void func_0037C808();
+    void EnumerateDisplayModes(); // PSP name
+    void func_0037BA50(const t4Matrix& matrix, const t4Vector& v1, const t4Vector& v2); // slot 101
+    void func_0037D668(unsigned long*& packet, int fbMask, int which); // a FRAME_1/FRAME_2 packet
+    int func_0037BC40(int width, int height, int psm1, int psm2, int zpsm); // GS memory for the buffers, in blocks
     int func_003826E0();
     bool func_00382730();
     void func_00382740();
