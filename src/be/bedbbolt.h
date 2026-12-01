@@ -58,6 +58,7 @@ class cUnknownBoltDB {
 public:
     cUnknownBoltDB();
     ~cUnknownBoltDB();
+    void func_0014C068(); // builds the lookup tables by bolt ID
     // Counts each character's bolts and notes where they start.
     void func_0014C2B0();
     void func_0014BE70(); // reads the tables from the file
@@ -128,6 +129,8 @@ public:
 extern const char* D_004A11CC;
 // The memory tracker name of the file buffer, "BoltsFile".
 extern const char D_0045A600[];
+// The memory tracker name of the lookup tables.
+extern const char D_0045A610[];
 
 // The one bolt table (see docs/unnamed_symbols.md).
 extern cUnknownBoltDB D_004A6750;
