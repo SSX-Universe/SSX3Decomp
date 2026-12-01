@@ -12,6 +12,11 @@
 #include "fe/felocale.h"
 #include "fe/feasyncfile.h"
 #include "input/input.h"
+#include "bx/appman.h"
+#include "fe/fecustom.h"
+#include "fe/feinput.h"
+#include "be/beintbolt.h"
+#include "render/graphicsman.h"
 #include "main/ssxapp.h"
 #include "online/lobbyman.h"
 #include "realmem.h"
@@ -54,7 +59,46 @@ void cRealFE::gainFocus()
 }
 #endif
 
-INCLUDE_ASM("fe/fereal", cRealFE_load);
+INCLUDE_ASM("fe/fereal", load__7cRealFE);
+#ifdef SKIP_ASM
+void cRealFE::load()
+{
+    TheAppMan->LoadTimer.startload(3.5f);
+    TheAppMan->LoadTimer.setnextpercent(20.0f);
+    cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)));
+    bolts->func_0014BD78();
+    bolts->func_0014AF10();
+    SSXApp->FELocale->func_00195BE0();
+    TheAppMan->LoadTimer.setnextpercent(50.0f);
+    cGraphicsMan::TheGraphicsMan->InitTextures(0);
+    const char path[11] = "data/ui/fe";
+    mpUIEngine->loadFile(path);
+    TheAppMan->LoadTimer.setnextpercent(75.0f);
+    func_001A2B00();
+    mBoltFiles.func_0019CE68();
+    mRiders.func_001A0498();
+    cRealFE* apt = SSXApp->m_pAptFE;
+    tPose pose;
+    pose.P = t4Vector(0.0f, 0.0f, -195.0f, 0.0f);
+    pose.Q = t4Vector(0.0f, 1.0f, 0.0f, 1.0f);
+    cSimpleCamera* camera = &apt->mCamera;
+    camera->Pose = pose;
+    camera->update();
+    TheAppMan->LoadTimer.setnextpercent(99.0f);
+    mpUIEngine->setInput(new ("FEUIInput", 0, 0) cFEInput());
+    cFECustom* custom = new ("FEUICustom", 0, 0) cFECustom(mpUIEngine);
+    mpUIEngine->mpCustomInterface = custom;
+    tUnknownFEUISound* sound = new ("FEUISound", 0, 0) tUnknownFEUISound();
+    cSSXApp* app = SSXApp;
+    mpUIEngine->mpSound = sound;
+    cUILocaleInterface* locale = app->FELocale;
+    mpUIEngine->mpLocaleInterface = locale;
+    cUIFontInterface* font = app->FontInterface;
+    mpUIEngine->mpFontInterface = font;
+    cIrradianceDataBase::TheDataBase.Load();
+    cAudioInterface::bxAudio()->FrontEndLoad();
+}
+#endif
 
 INCLUDE_ASM("fe/fereal", loseFocus__7cRealFE);
 #ifdef SKIP_ASM
