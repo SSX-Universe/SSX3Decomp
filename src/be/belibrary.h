@@ -3,10 +3,17 @@
 
 #include "common.h"
 
+// One message of a character's list (no source name): which record of fe/messagecenter's table at 0x004C6C08 it
+// shows, and its variant.
+struct tUnknownMessageEntry {
+    /* 0x00 */ int Item;
+    /* 0x04 */ unsigned char Variant;
+};
+
 // A character's messages and which of them have been read (no source name). Kept in the career record
 // (cBEProfileLib::Messages); fe/messagecenter shows them.
 struct tUnknownMessageList {
-    /* 0x00 */ char Unknown00[0xC8];
+    /* 0x00 */ tUnknownMessageEntry Entries[25];
     /* 0xC8 */ unsigned int ReadFlags;
     /* 0xCC */ unsigned char Count;
 };

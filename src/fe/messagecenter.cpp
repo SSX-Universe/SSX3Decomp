@@ -7,36 +7,282 @@
 #include "bx/hashname.h"
 #include "be/be.h"
 #include "be/beintplayer.h"
+#include "bx/bxutil.h"
+#include "ui/uistatestack.h"
+#include "main/ssxapp.h"
 
-INCLUDE_ASM("fe/messagecenter", func_001E2BB8);
+INCLUDE_ASM("fe/messagecenter", func_001E2BB8__Fib);
+#ifdef SKIP_ASM
+// The number of message slots in the categories of one type: a category counts all its records when `flag` is set
+// or when it has a folder and the first rider has already been posted that category's message, else one.
+int func_001E2BB8(int type, bool flag)
+{
+    int total = 0;
+    for (int i = 0; i < 61; i++) {
+        if (D_00441630[i].Type == type) {
+            if (flag || (D_00441630[i].Folder != 0 && func_001E3A30(i))) {
+                total += D_00441630[i].Count;
+            } else {
+                total++;
+            }
+        }
+    }
+    return total;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E2C60);
+INCLUDE_ASM("fe/messagecenter", func_001E2C60__Fi);
+#ifdef SKIP_ASM
+// The number of records in a category.
+int func_001E2C60(int category)
+{
+    return D_00441630[category].Count;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E2C80);
+INCLUDE_ASM("fe/messagecenter", func_001E2C80__Fiib);
+#ifdef SKIP_ASM
+// The record at a slot of the categories of one type (see func_001E2BB8 for how the slots are counted), or -1.
+int func_001E2C80(int type, int index, bool flag)
+{
+    int slot = 0;
+    int result = -1;
+    for (int i = 0; i < 61; i++) {
+        if (D_00441630[i].Type == type) {
+            int n;
+            if (!flag || D_00441630[i].Folder == 0 || func_001E3A30(i)) {
+                n = D_00441630[i].Count;
+            } else {
+                n = 1;
+            }
+            n += slot;
+            if (index < n) {
+                result = D_00441630[i].FirstItem + (index - slot);
+                break;
+            }
+            slot = n;
+        }
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E2D58);
+INCLUDE_ASM("fe/messagecenter", func_001E2D58__Fii);
+#ifdef SKIP_ASM
+// Whether a record's category is of the given kind.
+bool func_001E2D58(int kind, int item)
+{
+    const tUnknownMessageRecord* r = &D_004C6C08[item];
+    const tUnknownMessageCategory* c = &D_00441630[r->Category];
+    return c->Kind == kind;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E2D98);
+INCLUDE_ASM("fe/messagecenter", func_001E2D98__Fii);
+#ifdef SKIP_ASM
+// Whether a category is of the given kind.
+bool func_001E2D98(int kind, int category)
+{
+    const tUnknownMessageCategory* c = &D_00441630[category];
+    return c->Kind == kind;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E2DC0);
+INCLUDE_ASM("fe/messagecenter", func_001E2DC0__Fi);
+#ifdef SKIP_ASM
+// The position of a record among the records of all the categories of its kind, or -1.
+int func_001E2DC0(int item)
+{
+    int pos = 0;
+    int j = 0;
+    const tUnknownMessageRecord* rec = &D_004C6C08[item];
+    const tUnknownMessageCategory* cat = &D_00441630[rec->Category];
+    while (j <= item) {
+        const tUnknownMessageRecord* r = &D_004C6C08[j];
+        const tUnknownMessageCategory* c = &D_00441630[r->Category];
+        if (c->FirstItem + c->Count - 1 >= item) {
+            if (c->Kind == cat->Kind) {
+                pos += 1 + (item - c->FirstItem);
+            }
+            break;
+        }
+        if (c->Kind == cat->Kind) {
+            pos += c->Count;
+        }
+        j += c->Count;
+    }
+    return pos - 1;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E2E80);
+INCLUDE_ASM("fe/messagecenter", func_001E2E80__Fii);
+#ifdef SKIP_ASM
+// The nth record of a category.
+int func_001E2E80(int category, int n)
+{
+    return D_00441630[category].FirstItem + n;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E2EA0);
+INCLUDE_ASM("fe/messagecenter", func_001E2EA0__Fi);
+#ifdef SKIP_ASM
+// The key of the text that names a message's sender: 0..9 the riders, 10 the game title (FAQs), 11 the DJ
+// (mountain notices), 12 the FAQ folder.
+unsigned int func_001E2EA0(int sender)
+{
+    switch (sender) {
+    case 0:
+        return GetHashValue32("kT_CHARMoby");
+    case 1:
+        return GetHashValue32("kT_CHARKaori");
+    case 2:
+        return GetHashValue32("kT_CHARAllegra");
+    case 3:
+        return GetHashValue32("kT_CHARMac");
+    case 4:
+        return GetHashValue32("kT_CHARZoe");
+    case 5:
+        return GetHashValue32("kT_CHARGriff");
+    case 6:
+        return GetHashValue32("kT_CHARElise");
+    case 7:
+        return GetHashValue32("kT_CHARNate");
+    case 8:
+        return GetHashValue32("kT_CHARPsymon");
+    case 9:
+        return GetHashValue32("kT_CHARViggo");
+    case 10:
+        return GetHashValue32("kT_CMNGameTitle");
+    case 11:
+        return GetHashValue32("kT_CMNDJAtomica");
+    case 12:
+        return GetHashValue32("kT_FAQFolder");
+    default:
+        return 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E2FE0);
+INCLUDE_ASM("fe/messagecenter", func_001E2FE0__FiUc);
+#ifdef SKIP_ASM
+// Posts a message (a full inbox drops its oldest one first) and tells the HUD.
+void func_001E2FE0(int item, unsigned char variant)
+{
+    tUnknownMessageList* list = func_001E39F8();
+    if (list->Count == 25) {
+        func_001E31B8(0);
+    }
+    if (D_004C6C08[item].Flag == 1) {
+        variant = func_001E3100(item);
+    }
+    list->Entries[list->Count].Item = item;
+    list->Entries[list->Count].Variant = variant;
+    list->ReadFlags &= ~(1 << list->Count);
+    cUIEngine* ui = SSXApp->getGame()->getUI();
+    if (ui != 0) {
+        cUIState* hud = ui->getStateStack()->findState(GetHashValue32("hud"));
+        if (hud != 0) {
+            hud->handleEvent(8, 0);
+        }
+    }
+    list->Count++;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3100);
+INCLUDE_ASM("fe/messagecenter", func_001E3100__Fi);
+#ifdef SKIP_ASM
+// The variant of a message whose record has the flag 1: a random number that depends on the kind of its category
+// (0xFF when the kind has none).
+unsigned char func_001E3100(int item)
+{
+    unsigned char variant = 0xFF;
+    if (func_001E2D58(3, item)) {
+        variant = BXrand() % 10;
+    } else if (func_001E2D58(5, item)) {
+        variant = BXrand() % 11;
+    } else if (func_001E2D58(8, item)) {
+        variant = BXrand() & 3;
+    } else if (func_001E2D58(4, item)) {
+        variant = BXrand() % 10;
+    }
+    return variant;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E31B8);
+INCLUDE_ASM("fe/messagecenter", func_001E31B8__Fi);
+#ifdef SKIP_ASM
+// Removes a message from the first rider's list, shifting the later ones (and their read flags) down.
+void func_001E31B8(int index)
+{
+    tUnknownMessageList* list = func_001E39F8();
+    for (int i = index; i < list->Count - 1; i++) {
+        list->Entries[i] = list->Entries[i + 1];
+        if (list->ReadFlags & (1 << (i + 1))) {
+            list->ReadFlags |= 1 << i;
+        } else {
+            list->ReadFlags &= ~(1 << i);
+        }
+    }
+    list->Count--;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3268);
+INCLUDE_ASM("fe/messagecenter", func_001E3268__Fi);
+#ifdef SKIP_ASM
+// Removes the first message with the given record from the list.
+void func_001E3268(int item)
+{
+    tUnknownMessageList* list = func_001E39F8();
+    for (int i = 0; i < list->Count; i++) {
+        if (item == list->Entries[i].Item) {
+            func_001E31B8(i);
+            break;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E32C8);
+INCLUDE_ASM("fe/messagecenter", func_001E32C8__Fi);
+#ifdef SKIP_ASM
+// Removes every message whose record is in the given category from the list.
+void func_001E32C8(int category)
+{
+    tUnknownMessageList* list = func_001E39F8();
+    int j = 0;
+    for (int i = 0; i < list->Count; i++) {
+        const tUnknownMessageRecord* rec = &D_004C6C08[list->Entries[j].Item];
+        if (category == rec->Category) {
+            func_001E31B8(j);
+        } else {
+            j++;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3388);
+INCLUDE_ASM("fe/messagecenter", func_001E3388__Fi);
+#ifdef SKIP_ASM
+// The index in the list of the first message with the given record, or -1.
+int func_001E3388(int item)
+{
+    tUnknownMessageList* list = func_001E39F8();
+    for (int i = 0; i < list->Count; i++) {
+        if (item == list->Entries[i].Item) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E33E8);
+INCLUDE_ASM("fe/messagecenter", func_001E33E8__Fv);
+#ifdef SKIP_ASM
+// The number of messages in the list.
+int func_001E33E8()
+{
+    return func_001E39F8()->Count;
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", func_001E3408__Fv);
 #ifdef SKIP_ASM
@@ -53,9 +299,23 @@ int func_001E3408()
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3460);
+INCLUDE_ASM("fe/messagecenter", func_001E3460__FPi);
+#ifdef SKIP_ASM
+// The first unread message in the list: stores its index and returns its record, or -1.
+int func_001E3460(int* index)
+{
+    tUnknownMessageList* list = func_001E39F8();
+    for (int i = 0; i < list->Count; i++) {
+        if (!(list->ReadFlags & (1 << i))) {
+            *index = i;
+            return func_001E3620(i);
+        }
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E34D8);
+INCLUDE_ASM("fe/messagecenter", func_001E34D8__Fi);
 
 INCLUDE_ASM("fe/messagecenter", func_001E3510__FUiUi);
 #ifdef SKIP_ASM
@@ -72,11 +332,32 @@ void func_001E3510(unsigned int titleId, unsigned int msgId)
 
 INCLUDE_ASM("fe/messagecenter", func_001E3570);
 
-INCLUDE_ASM("fe/messagecenter", func_001E35F0);
+INCLUDE_ASM("fe/messagecenter", func_001E35F0__Fi);
+#ifdef SKIP_ASM
+// A message of the list.
+tUnknownMessageEntry* func_001E35F0(int index)
+{
+    return &func_001E39F8()->Entries[index];
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3620);
+INCLUDE_ASM("fe/messagecenter", func_001E3620__Fi);
+#ifdef SKIP_ASM
+// The record of a message of the list.
+int func_001E3620(int index)
+{
+    return func_001E39F8()->Entries[index].Item;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3650);
+INCLUDE_ASM("fe/messagecenter", func_001E3650__Fi);
+#ifdef SKIP_ASM
+// The variant of a message of the list.
+unsigned char func_001E3650(int index)
+{
+    return func_001E39F8()->Entries[index].Variant;
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", func_001E3680);
 
