@@ -158,7 +158,13 @@ void cCommSystem::closeChannel(int channel)
 }
 #endif
 
-INCLUDE_ASM("network/commsystem", func_00255D38);
+INCLUDE_ASM("network/commsystem", isChannelOpen__C11cCommSystemi);
+#ifdef SKIP_ASM
+bool cCommSystem::isChannelOpen(int channel) const
+{
+    return mChannels[channel] != 0;
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", isChannelConnected__C11cCommSystemi);
 #ifdef SKIP_ASM
@@ -203,9 +209,31 @@ bool cCommSystem::getError(int channel) const
 }
 #endif
 
-INCLUDE_ASM("network/commsystem", func_00255E68);
+INCLUDE_ASM("network/commsystem", allocCommMsgElem__11cCommSystem);
+#ifdef SKIP_ASM
+tCommMsgElem* cCommSystem::allocCommMsgElem()
+{
+    MUTEX_lock(&mCommMsgAllocMutex);
+    tCommMsgElem* elem = mFree;
+    mFree = elem->link;
+    MUTEX_unlock(&mCommMsgAllocMutex);
+    elem->link = 0;
+    return elem;
+}
+#endif
 
-INCLUDE_ASM("network/commsystem", func_00255EC0);
+INCLUDE_ASM("network/commsystem", freeCommMsgElem__11cCommSystemP12tCommMsgElem);
+#ifdef SKIP_ASM
+void cCommSystem::freeCommMsgElem(tCommMsgElem* elem)
+{
+    MUTEX_lock(&mCommMsgAllocMutex);
+    elem->link = mFree;
+    elem->mSize = 0;
+    elem->mOffset = 0;
+    mFree = elem;
+    MUTEX_unlock(&mCommMsgAllocMutex);
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", func_00255F20);
 

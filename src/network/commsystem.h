@@ -30,6 +30,9 @@ public:
     void netConnLocalAddr(unsigned int* address);
     void netConnFailed(int error);
     void closeChannel(int channel);
+    bool isChannelOpen(int channel) const;
+    tCommMsgElem* allocCommMsgElem();
+    void freeCommMsgElem(tCommMsgElem* elem);
     // Puts a new DirtySock channel in a free slot and connects it or listens; returns the slot, or -1.
     int openDSockChannel(const char* host, unsigned short port, bool isClient);
     bool getError(int channel) const;
