@@ -6,7 +6,7 @@ INCLUDE_ASM("_Unknown/onCommand_001DBC38", onCommand__t18AccountDetailsMenu1ZQ21
 template <class TCallback>
 tMIR AccountDetailsMenu<TCallback>::onCommand(cMenuItem* item, int command)
 {
-    Callback.Screen->func_0017E030(FirstItem.Text, SecondItem.Text);
+    Callback(FirstItem.Text, SecondItem.Text);
     return MIR_Null;
 }
 

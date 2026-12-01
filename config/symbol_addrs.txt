@@ -10740,6 +10740,7 @@ _vt$12cScreenPopup = 0x0046CBD8;
 _vt$10cPopupInfo = 0x0046CCA8; // size:0x10
 _vt$23cFEStateCheatCharSelect = 0x0046CF30;
 _vt$17cDebugLobbyScreen = 0x0046D350;
+_vt$t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoom = 0x0046D4D8;
 _vt$7cRealFE = 0x0046D7C0;
 _vt$18cUILocaleInterface = 0x0046D848; // size:0x28
 _vt$3cFE = 0x0046D878;
