@@ -9,8 +9,40 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "replay/replay.h"
+#include <stdio.h>
+#include "fe/felocale.h"
+#include "ui/uitext.h"
+#include "main/memcard.h"
 
 INCLUDE_ASM("fe/ovstatereplay", onCreateScreen__19cOVState_SAVEREPLAY);
+#ifdef SKIP_ASM
+void cOVState_SAVEREPLAY::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("119Save Replay"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1percentage")))->setAsciiString("");
+        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("title_Save Replay"));
+        thing->setVisible(true);
+        thing = mpScreen->getObjectByHashName(GetHashValue32("title_Save Records"));
+        thing->setVisible(false);
+        thing = mpScreen->getObjectByHashName(GetHashValue32("helptext01"));
+        thing->setVisible(false);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Memory card info")))->setAsciiString("");
+        char name[32];
+        for (int i = 1; i < 5; i++) {
+            sprintf(name, "%dmemory card", i);
+            mpScreen->getObjectByHashName(GetHashValue32(name))->setMiscData(i - 1);
+        }
+    }
+    cUIScreen* background = getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cPauseState::push(kPauseState_Menu);
+    cOVState::onCreateScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatereplay", onDestroyScreen__19cOVState_SAVEREPLAY);
 #ifdef SKIP_ASM
@@ -39,6 +71,82 @@ void cOVState_SAVEREPLAY::updateDone()
 #endif
 
 INCLUDE_ASM("fe/ovstatereplay", displayStatus__19cOVState_SAVEREPLAY);
+#ifdef SKIP_ASM
+// The four save slots: each card title, the first empty slot offered, the rest greyed out; then the arrows.
+void cOVState_SAVEREPLAY::displayStatus()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short display[800];
+    if (displayFileOK()) {
+        if (!manager->mpMemCard->IsAvailable()) {
+            callbackDisplayNoCards();
+        } else if (mScreenStatus != 3) {
+            triggerDisplayState(3);
+        }
+    }
+    if (displayFileOK()) {
+        bool newSet = false;
+        setMenuHighlight();
+        manager->GetDeviceDisplayString(manager->mSelectedDevice, display, 800);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Memory card info")))
+            ->setUnicodeStringWrap(display);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1percentage")));
+        manager->mpMemCard->GetStatus(display);
+        text->setUnicodeString(display);
+        text->setVisible(false);
+        SSXApp->getFELocale()->getString("kT_MEMEmpty");
+        for (int i = 1; i < 5; i++) {
+            char name[64];
+            sprintf(name, "%dmemory card", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            manager->mpMemCard->GetTitleString(i - 1, mTitle);
+            text->setUnicodeString(mTitle);
+            if (!manager->mpMemCard->HasFileName(i - 1) && !manager->mpMemCard->IsFileSlotDisabled(i - 1)
+                && manager->mpMemCard->IsFormatted()) {
+                if (!newSet) {
+                    newSet = true;
+                    text->setUseStaticColour(false);
+                    text->setStatic(false);
+                } else {
+                    text->setUseStaticColour(true);
+                    text->setStatic(true);
+                }
+            } else if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+                if (manager->mpMemCard->IsFileSlotDisabled(i - 1)) {
+                    text->setStatic(true);
+                    text->setUseStaticColour(true);
+                } else {
+                    text->setStatic(false);
+                    text->setUseStaticColour(false);
+                }
+            } else {
+                text->setUseStaticColour(true);
+                text->setStatic(true);
+            }
+        }
+        if (checkNextAvailableDevice(manager, manager->mSelectedDevice, true) == -1) {
+            mpScreen->getObjectByHashName(GetHashValue32("arrw_left"))->setVisible(false);
+        } else {
+            mpScreen->getObjectByHashName(GetHashValue32("arrw_left"))->setVisible(true);
+        }
+        if (checkNextAvailableDevice(manager, manager->mSelectedDevice, false) == -1) {
+            mpScreen->getObjectByHashName(GetHashValue32("arrw_right"))->setVisible(false);
+        } else {
+            mpScreen->getObjectByHashName(GetHashValue32("arrw_right"))->setVisible(true);
+        }
+    }
+    if (mScreenStatus != 3) {
+        for (int i = 1; i < 5;) {
+            char name[64];
+            sprintf(name, "%dmemory card", i);
+            i++;
+            cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            text->setUseStaticColour(false);
+            text->setStatic(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatereplay", hideActionButtons__19cOVState_SAVEREPLAYb);
 #ifdef SKIP_ASM
@@ -82,6 +190,63 @@ void cOVState_SAVEREPLAY::hideMainButton(bool hide, bool other)
 #endif
 
 INCLUDE_ASM("fe/ovstatereplay", onWidgetEvent__19cOVState_SAVEREPLAYP8cUIThingUi);
+#ifdef SKIP_ASM
+// 96.02%: register choice for the constants 1/6 and the order of the last stores differ
+// (see docs/problematic_functions.md).
+// 5 saves into the chosen slot, 6 cancels and 7 deletes the highlighted file.
+void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0 || mIsProcessing) {
+        return;
+    }
+    switch (event) {
+    case 5:
+        if (mState != 6) {
+            cMCOverlayManager* manager = SSXApp->getMCManager();
+            if (mScreenStatus == 3) {
+                mSlot = widget->getMiscData();
+                manager->mFileCursor = mSlot;
+                mIsProcessing = true;
+                if (mIsReplayAlloc == true) {
+                    SSXApp->getGame()->getReplay()->purgeSave();
+                    mIsReplayAlloc = false;
+                }
+                manager->writeSetFileType(static_cast<tMCFileType>(0), -1);
+                mState = 3;
+                mIsProcessing = true;
+                mIsSavePressed = true;
+            }
+        }
+        break;
+    case 6: {
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        if (mIsProcessing != true && mState != 6) {
+            mIsCancelPressed = true;
+            if (mState == 0 || mState == 2 || mState == 1) {
+                manager->SetState(static_cast<tMCOverlayManagerState>(0));
+            }
+            mState = 6;
+        }
+        break;
+    }
+    case 7:
+        if (mState != 6) {
+            cMCOverlayManager* manager = SSXApp->getMCManager();
+            if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+                mSlot = widget->getMiscData();
+                manager->mFileCursor = mSlot;
+                if (mState == 1 && manager->mpMemCard->HasFileName(mSlot)) {
+                    mIsProcessing = true;
+                    mState = 4;
+                    manager->SetAction(kMCOVAction_LoadSave);
+                    manager->SetState(static_cast<tMCOverlayManagerState>(0x18));
+                }
+            }
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatereplay", onPopupEvent__19cOVState_SAVEREPLAYP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -105,6 +270,45 @@ cOVState_SAVEOPTIONS::cOVState_SAVEOPTIONS(cUIEngine* engine, tOVStateEnum state
 #endif
 
 INCLUDE_ASM("fe/ovstatereplay", onCreateScreen__20cOVState_SAVEOPTIONS);
+#ifdef SKIP_ASM
+// Shares the save replay screen: only the first slot is offered, the other three are disabled and hidden.
+void cOVState_SAVEOPTIONS::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("119Save Replay"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1percentage")))->setAsciiString("");
+        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("title_Save Replay"));
+        thing->setVisible(false);
+        thing = mpScreen->getObjectByHashName(GetHashValue32("title_Save Records"));
+        thing->setVisible(true);
+        thing = mpScreen->getObjectByHashName(GetHashValue32("helptext01"));
+        thing->setVisible(true);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Memory card info")))->setAsciiString("");
+        char name[32];
+        for (int i = 1; i < 5; i++) {
+            sprintf(name, "%dmemory card", i);
+            thing = mpScreen->getObjectByHashName(GetHashValue32(name));
+            if (i == 1) {
+                thing->setMiscData(0);
+            } else {
+                thing->setStatic(true);
+                thing->setVisible(false);
+            }
+            sprintf(name, "%d", i);
+            thing = mpScreen->getObjectByHashName(GetHashValue32(name));
+            if (i >= 2) {
+                thing->setVisible(false);
+            }
+        }
+    }
+    cUIScreen* background = getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVState::onCreateScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatereplay", onDestroyScreen__20cOVState_SAVEOPTIONS);
 #ifdef SKIP_ASM
@@ -126,6 +330,71 @@ void cOVState_SAVEOPTIONS::updateDone()
 #endif
 
 INCLUDE_ASM("fe/ovstatereplay", displayStatus__20cOVState_SAVEOPTIONS);
+#ifdef SKIP_ASM
+// The single save slot's line: the card's title for it, greyed out unless it can be used, and the arrows to
+// the other cards.
+void cOVState_SAVEOPTIONS::displayStatus()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short display[800];
+    if (displayFileOK()) {
+        if (!manager->mpMemCard->IsAvailable()) {
+            callbackDisplayNoCards();
+        } else if (mScreenStatus != 3) {
+            triggerDisplayState(3);
+        }
+    }
+    if (displayFileOK()) {
+        setMenuHighlight();
+        manager->GetDeviceDisplayString(manager->mSelectedDevice, display, 800);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Memory card info")))
+            ->setUnicodeStringWrap(display);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1percentage")));
+        manager->mpMemCard->GetStatus(display);
+        text->setUnicodeString(display);
+        text->setVisible(false);
+        SSXApp->getFELocale()->getString("kT_MEMEmpty");
+        char name[64];
+        sprintf(name, "%dmemory card", 1);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        manager->mpMemCard->GetTitleString(0, mTitle);
+        text->setUnicodeString(mTitle);
+        if (!manager->mpMemCard->HasFileName(0) && !manager->mpMemCard->IsFileSlotDisabled(0)
+            && manager->mpMemCard->IsFormatted()) {
+            text->setUseStaticColour(false);
+            text->setStatic(false);
+        } else if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            if (manager->mpMemCard->IsFileSlotDisabled(0)) {
+                text->setStatic(true);
+                text->setUseStaticColour(true);
+            } else {
+                text->setStatic(false);
+                text->setUseStaticColour(false);
+            }
+        } else {
+            text->setUseStaticColour(true);
+            text->setStatic(true);
+        }
+        if (checkNextAvailableDevice(manager, manager->mSelectedDevice, true) == -1) {
+            mpScreen->getObjectByHashName(GetHashValue32("arrw_left"))->setVisible(false);
+        } else {
+            mpScreen->getObjectByHashName(GetHashValue32("arrw_left"))->setVisible(true);
+        }
+        if (checkNextAvailableDevice(manager, manager->mSelectedDevice, false) == -1) {
+            mpScreen->getObjectByHashName(GetHashValue32("arrw_right"))->setVisible(false);
+        } else {
+            mpScreen->getObjectByHashName(GetHashValue32("arrw_right"))->setVisible(true);
+        }
+    }
+    if (mScreenStatus != 3) {
+        char name[64];
+        sprintf(name, "%dmemory card", 1);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        text->setUseStaticColour(false);
+        text->setStatic(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatereplay", hideActionButtons__20cOVState_SAVEOPTIONSb);
 #ifdef SKIP_ASM
@@ -169,3 +438,55 @@ void cOVState_SAVEOPTIONS::hideMainButton(bool hide, bool other)
 #endif
 
 INCLUDE_ASM("fe/ovstatereplay", onWidgetEvent__20cOVState_SAVEOPTIONSP8cUIThingUi);
+#ifdef SKIP_ASM
+// 93.09%: as SAVEREPLAY's (see docs/problematic_functions.md).
+// 5 saves the options into the slot, 6 cancels and 7 deletes the highlighted file.
+void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0 || mIsProcessing) {
+        return;
+    }
+    switch (event) {
+    case 5:
+        if (mState != 6) {
+            cMCOverlayManager* manager = SSXApp->getMCManager();
+            int status = mScreenStatus;
+            if (status == 3) {
+                mSlot = widget->getMiscData();
+                manager->mFileCursor = mSlot;
+                manager->writeSetFileType(static_cast<tMCFileType>(2), -1);
+                mIsProcessing = true;
+                mState = status;
+                mIsSavePressed = true;
+            }
+        }
+        break;
+    case 6: {
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        if (mIsProcessing != true && mState != 6) {
+            mIsCancelPressed = true;
+            if (mState == 0 || mState == 2 || mState == 1) {
+                manager->SetState(static_cast<tMCOverlayManagerState>(0));
+            }
+            mState = 6;
+        }
+        break;
+    }
+    case 7:
+        if (mState != 6) {
+            cMCOverlayManager* manager = SSXApp->getMCManager();
+            if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+                mSlot = widget->getMiscData();
+                manager->mFileCursor = mSlot;
+                if (mState == 1 && manager->mpMemCard->HasFileName(mSlot)) {
+                    mIsProcessing = true;
+                    mState = 4;
+                    manager->SetAction(kMCOVAction_LoadSave);
+                    manager->SetState(static_cast<tMCOverlayManagerState>(0x18));
+                }
+            }
+        }
+        break;
+    }
+}
+#endif

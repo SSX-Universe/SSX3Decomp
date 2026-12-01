@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,184 | 54.17% |
-| Partial | 242 | 1.60% |
-| Not started | 6,681 | 44.22% |
+| Matching | 8,188 | 54.20% |
+| Partial | 244 | 1.62% |
+| Not started | 6,675 | 44.18% |
 | **Total** | **15,107** | |
 
-Code matched: 1,273,368 of 3,330,616 bytes (38.23%).
+Code matched: 1,277,208 of 3,330,616 bytes (38.35%).
 
 ## Per-file summary
 
@@ -140,6 +140,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/camera` | 18 | 0 | 5 | 23 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/race/racecontroller` | 18 | 0 | 1 | 19 |
+| `fe/ovstatereplay` | 16 | 2 | 0 | 18 |
 | `movie/ps2/ps2videodriver` | 18 | 0 | 7 | 25 |
 | `render/irradiance` | 17 | 1 | 5 | 23 |
 | `ui/uistate` | 18 | 0 | 2 | 20 |
@@ -187,7 +188,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
 | `camera/race/allspinchasealgo` | 11 | 1 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
-| `fe/ovstatereplay` | 12 | 0 | 6 | 18 |
 | `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
@@ -25638,21 +25638,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatereplay`
 
-12 matching, 0 partial, 6 not started (18 total)
+16 matching, 2 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_SAVEREPLAY::updateDone` | Matching | 100.00% | 64 |
 | `cOVState_SAVEOPTIONS::updateDone` | Matching | 100.00% | 64 |
 | `cOVState_SAVEREPLAY::onDestroyScreen` | Matching | 99.85% | 160 |
+| `cOVState_SAVEOPTIONS::displayStatus` | Matching | 99.73% | 1232 |
 | `cOVState_SAVEREPLAY::hideMainButton(bool, bool)` | Matching | 99.50% | 160 |
 | `cOVState_SAVEOPTIONS::hideMainButton(bool, bool)` | Matching | 99.50% | 160 |
+| `cOVState_SAVEREPLAY::displayStatus` | Matching | 99.47% | 1384 |
 | `cOVState_SAVEOPTIONS::cOVState_SAVEOPTIONS(cUIEngine *, tOVStateEnum)` | Matching | 99.38% | 64 |
+| `cOVState_SAVEREPLAY::onCreateScreen` | Matching | 99.34% | 560 |
+| `cOVState_SAVEOPTIONS::onCreateScreen` | Matching | 98.80% | 664 |
 | `cOVState_SAVEREPLAY::hideActionButtons(bool)` | Matching | 97.88% | 264 |
 | `cOVState_SAVEOPTIONS::hideActionButtons(bool)` | Matching | 97.88% | 264 |
 | `cOVState_SAVEREPLAY::hideDeleteButton(bool)` | Matching | 96.84% | 152 |
 | `cOVState_SAVEOPTIONS::hideDeleteButton(bool)` | Matching | 96.84% | 152 |
 | `cOVState_SAVEREPLAY::onPopupEvent(cUIState *, unsigned int)` | Matching | 96.63% | 120 |
+| `cOVState_SAVEREPLAY::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 96.02% | 520 |
+| `cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 93.09% | 480 |
 | `cOVState_SAVEOPTIONS::onDestroyScreen` | Matching | 87.50% | 32 |
 
 ### `fe/ovstaterewardslist`

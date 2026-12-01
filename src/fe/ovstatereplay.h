@@ -20,6 +20,7 @@ public:
     virtual void hideMainButton(bool hide, bool other); // slot 39
 
     /* 0x22C */ bool mIsHidden; // the action button prompts are hidden
+    /* 0x230 */ unsigned short mTitle[32]; // scratch for each slot's title
 };
 
 class cOVState_SAVEOPTIONS : public cFEMemCard {
@@ -36,6 +37,7 @@ public:
     virtual void hideMainButton(bool hide, bool other); // slot 39
 
     /* 0x22C */ bool mIsHidden;
+    /* 0x230 */ unsigned short mTitle[32]; // the save slot's title
 };
 
 #endif /* FE_OVSTATEREPLAY_H */

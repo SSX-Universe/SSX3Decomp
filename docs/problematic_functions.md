@@ -24,6 +24,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | sound/ssxAudio | `UpdateMix__9cSSXAudio` | 80.05% | equivalent | Same logic; retail reaches mMixFinalValue through the mMixLevel pointer (+0x5C) and strength-reduces one pointer fewer, so the loop registers differ. Tried a volume-control reference and the reversed comparison |
 | sound/ssxAudio | `GetClosestCamera__9cSSXAudioP8t4Vector` | 93.93% | equivalent | Retail zeroes the result straight into v0 and has no extra move or branch at the end. Tried early returns, ternaries, a negated return, if/else and several local orders |
 | object/boostnode | `update__10cBoostNode` | 91.04% | equivalent | Retail keeps the constant 1 in a saved register: it builds the first flag with movz from it and compares Type with it again after boostStart; ours uses sltu and reloads 1. Tried: bool and int flags, !=, if, switch, ternary, a named constant and inline type tests |
+| fe/ovstatereplay | `onWidgetEvent__19cOVState_SAVEREPLAYP8cUIThingUi` | 96.02% | equivalent | Registers for the 1/6 constants, order of the last stores |
+| fe/ovstatereplay | `onWidgetEvent__20cOVState_SAVEOPTIONSP8cUIThingUi` | 93.09% | equivalent | As SAVEREPLAY's |
 | fe/ovstateeventresults | `onWidgetMenu__21cUnknownOVState473E00P7cUIMenuUiUi` | 88.12% | equivalent | v0/v1 swapped around the movz |
 | fe/ovstateeventresults | `handleEvent__21cUnknownOVState473E00iPv` | 91.67% | equivalent | Return paths: one instruction longer |
 | fe/ovstateeventresults | `onWidgetMenu__21cUnknownOVState473D28P7cUIMenuUiUi` | 88.12% | equivalent | v0/v1 swapped around the movz |
@@ -1394,3 +1396,8 @@ array element.
 onWidgetMenu: same instructions, v0/v1 swapped around the `movz`. Tried `?:` (76%), a result local (88%), early
 return with an if (76%). handleEvent (events 0 and 1 set Unknown0A0): retail shares the `return 0` delay slot.
 Tried a switch (91.67%), if/else storing `event` (39.6%).
+
+## fe/ovstatereplay: the save screens' `onWidgetEvent` (96.02%, 93.09%)
+Same calls, tests and stores as retail (cFEStateOptionsDeviceSelect::onWidgetEvent's shape, one file type).
+Retail keeps 1 and 6 in s-registers across the switch and stores mState/mIsProcessing/mIsSavePressed in a
+different order. Tried: the status in a local or read directly (no change).
