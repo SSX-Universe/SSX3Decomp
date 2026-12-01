@@ -33,7 +33,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/ovstateeventresults | `handleEvent__21cUnknownOVState473D28iPv` | 91.67% | equivalent | Return paths: one instruction longer |
 | animation/animmodel | `transform__10cAnimModeliPC5tPose` | 59.82% | equivalent | scale() returns a copy; retail writes the scaled rows in place |
 | camera/race/allspinchasealgo | `getIdealPosition__24cSUPERPIPEChaseAlgorithm` | 98.68% | equivalent | Stack slots: retail's frame is 0x10 bigger |
-| camera/race/idlechasealgo | `update__19cIdleChaseAlgorithm` | 98.0% | equivalent | Float registers of the zoom only |
 | path/aipath | `getResetPos__C7cAIPathRf` | 78.02% | equivalent | dist copy register and the loop's shared decrement |
 | camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
 | camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 97.5% | equivalent | Store order around the VU0 block (92.67% before operator- became non-volatile) |
@@ -1371,9 +1370,6 @@ pack helpers, a packer struct, and the memcpy return value.
 Same reads, compares, calls and stores. Retail keeps a copy of dist in its own register for the loop compares
 and shares one counter decrement at the loop's end; ours re-uses the first load and decrements in each branch.
 Tried: a switch (60%), a pointer loop counting down (76%), the final store as `!=` / `==` / a ?: expression.
-
-## camera/race/idlechasealgo: `update__19cIdleChaseAlgorithm` (98.0%)
-Only the float registers of the zoom (`fMin(531.66 / dist, 1) * pi/4`) differ; same instructions and order.
 
 ## camera/race/allspinchasealgo: `getIdealPosition__24cSUPERPIPEChaseAlgorithm` (98.68%)
 Same instructions; retail's frame is 0xA0 (ours 0x90), so the VU0 temporaries sit 0x10 higher. Tried: one
