@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,775 | 51.47% |
+| Matching | 7,782 | 51.51% |
 | Partial | 197 | 1.30% |
-| Not started | 7,135 | 47.23% |
+| Not started | 7,128 | 47.18% |
 | **Total** | **15,107** | |
 
-Code matched: 1,141,192 of 3,330,556 bytes (34.26%).
+Code matched: 1,141,744 of 3,330,556 bytes (34.28%).
 
 ## Per-file summary
 
@@ -127,6 +127,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `world/worldview` | 20 | 0 | 7 | 27 |
 | `be/beintscore` | 19 | 0 | 4 | 23 |
+| `network/commsystem` | 19 | 0 | 2 | 21 |
 | `object/crowdman3d` | 16 | 3 | 3 | 22 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `visualfx/splashfx` | 13 | 6 | 0 | 19 |
@@ -150,7 +151,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerlist` | 16 | 0 | 2 | 18 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
-| `network/commsystem` | 16 | 0 | 5 | 21 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `worldpainter/worldpainterman` | 16 | 0 | 2 | 18 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
@@ -246,6 +246,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/railslidemotion` | 5 | 1 | 3 | 9 |
 | `ai/ridercontrol` | 6 | 0 | 5 | 11 |
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
+| `animation/mdfarchive` | 6 | 0 | 0 | 6 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
@@ -304,7 +305,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/ubergrindcontrol` | 2 | 0 | 2 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `ai/ridercollide` | 2 | 0 | 14 | 16 |
-| `animation/mdfarchive` | 2 | 0 | 4 | 6 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `camera/race/fromfrontchasealgo` | 2 | 0 | 4 | 6 |
@@ -23724,12 +23724,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/mdfarchive`
 
-2 matching, 0 partial, 4 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMdfArchive::getModelPartPtr(char const *) const` | Matching | 100.00% | 144 |
 | `cMdfArchive::getModelPart(char const *) const` | Matching | 100.00% | 152 |
 | `cMdfArchive::getModelPartByIndex(int) const` | Matching | 100.00% | 176 |
+| `cMdfArchive::findModelPart(char const *) const` | Matching | 97.22% | 144 |
+| `cMdfArchive::getNumModelParts(void) const` | Matching | 87.50% | 32 |
+| `cMdfArchive::getModelPartPtrByIndex(int) const` | Matching | 83.33% | 24 |
 
 ### `animation/rideranimbase`
 
@@ -27853,11 +27857,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/commsystem`
 
-16 matching, 0 partial, 5 not started (21 total)
+19 matching, 0 partial, 2 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCommSystem::~cCommSystem(void)` | Matching | 100.00% | 96 |
+| `cCommSystem::allocCommMsgElem` | Matching | 100.00% | 88 |
 | `cCommSystem::netConnConnect(int)` | Matching | 100.00% | 80 |
 | `cCommSystem::netConnFailed(int)` | Matching | 100.00% | 80 |
 | `cCommSystem::netConnLocalAddr(unsigned int *)` | Matching | 100.00% | 80 |
@@ -27867,12 +27872,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCommSystem::update` | Matching | 99.07% | 472 |
 | `cCommSystem::openDSockChannel(char const *, unsigned short, bool)` | Matching | 97.88% | 208 |
 | `cCommSystem::closeChannel(int)` | Matching | 96.43% | 112 |
+| `cCommSystem::freeCommMsgElem(tCommMsgElem *)` | Matching | 95.83% | 96 |
 | `cCommSystem::netConnDisconnect` | Matching | 94.44% | 72 |
 | `cCommSystem::readPacket(int, void *, int)` | Matching | 93.75% | 64 |
 | `cCommSystem::writePacket(int, void const *, int)` | Matching | 93.75% | 64 |
 | `cCommSystem::isChannelConnected(int) const` | Matching | 92.86% | 56 |
 | `cCommSystem::getLatency(int) const` | Matching | 92.86% | 56 |
 | `cCommSystem::getError(int) const` | Matching | 90.00% | 40 |
+| `cCommSystem::isChannelOpen(int) const` | Matching | 83.33% | 24 |
 
 ### `network/dsockchannel`
 
