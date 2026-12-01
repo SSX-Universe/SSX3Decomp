@@ -27,3 +27,68 @@ void func_001E3A78(int flag, bool value)
 }
 #endif
 
+INCLUDE_ASM("fe/messagecenter", func_001E3AC8);
+
+INCLUDE_ASM("fe/messagecenter", func_001E3C00);
+
+INCLUDE_ASM("fe/messagecenter", onCreateScreen__22cOVState_MESSAGECENTER);
+
+INCLUDE_ASM("fe/messagecenter", onDestroyScreen__22cOVState_MESSAGECENTER);
+
+INCLUDE_ASM("fe/messagecenter", onWidgetCreate__22cOVState_MESSAGECENTERP8cUIThing);
+
+INCLUDE_ASM("fe/messagecenter", onGainFocus__22cOVState_MESSAGECENTERP8cUIState);
+
+INCLUDE_ASM("fe/messagecenter", onWidgetEvent__22cOVState_MESSAGECENTERP8cUIThingUi);
+
+INCLUDE_ASM("fe/messagecenter", func_001E4458);
+
+INCLUDE_ASM("fe/messagecenter", onWidgetMenu__22cOVState_MESSAGECENTERP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/messagecenter", onPopupEvent__22cOVState_MESSAGECENTERP8cUIStateUi);
+
+INCLUDE_ASM("fe/messagecenter", func_001E4658);
+
+INCLUDE_ASM("fe/messagecenter", func_001E4758);
+
+INCLUDE_ASM("fe/messagecenter", func_001E4840);
+
+INCLUDE_ASM("fe/messagecenter", func_001E4878);
+
+INCLUDE_ASM("fe/messagecenter", func_001E48B0);
+
+INCLUDE_ASM("fe/messagecenter", func_001E4B80);
+
+INCLUDE_ASM("fe/messagecenter", func_001E4C78);
+
+INCLUDE_ASM("fe/messagecenter", func_001E4F70);
+
+INCLUDE_ASM("fe/messagecenter", func_001E50C8);
+
+INCLUDE_ASM("fe/messagecenter", func_001E5148);
+
+INCLUDE_ASM("fe/messagecenter", func_001E51D0);
+
+INCLUDE_ASM("fe/messagecenter", onCreateScreen__18cOVState_ViewPopup);
+
+INCLUDE_ASM("fe/messagecenter", onUpdate__18cOVState_ViewPopup);
+
+INCLUDE_ASM("fe/messagecenter", onGainTransition__18cOVState_ViewPopupb);
+
+INCLUDE_ASM("fe/messagecenter", onWidgetCreate__18cOVState_ViewPopupP8cUIThing);
+
+INCLUDE_ASM("fe/messagecenter", func_001E5428);
+
+INCLUDE_ASM("fe/messagecenter", func_001E55D0);
+
+INCLUDE_ASM("fe/messagecenter", func_001E5638);
+
+INCLUDE_ASM("fe/messagecenter", func_001E5780);
+
+INCLUDE_ASM("fe/messagecenter", onWidgetEvent__18cOVState_ViewPopupP8cUIThingUi);
+
+INCLUDE_ASM("fe/messagecenter", func_001E58E0);
+
+INCLUDE_ASM("fe/messagecenter", onWidgetMenu__18cOVState_ViewPopupP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/messagecenter", func_001E5AA0);

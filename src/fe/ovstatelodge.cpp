@@ -9,6 +9,556 @@
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "ui/uithing.h"
+#include "sound/ssxaudio.h"
+#include "sound/audiointerface.h"
+#include "fe/festatelodge.h"
+#include "be/beintplayer.h"
+#include "be/be.h"
+#include "ui/uitext.h"
+#include "bx/memman.h"
+#include "fe/fecustom.h"
+#include "fe/felocale.h"
+#include "fe/fepopup.h"
+#include "fe/festateprofile.h"
+#include "be/beintreward.h"
+#include "fe/festatelodgeriderdetail.h"
+#include "be/beintcharacter.h"
+#include "be/beintecon.h"
+#include "be/belibrary.h"
+#include "fe/festatebuyattrib.h"
+#include <stdio.h>
+#include "fe/festatecharequip.h"
+#include "vector.h"
+#include "fe/festatecareerstats.h"
+
+INCLUDE_ASM("fe/ovstatelodge", func_001F3700);
+
+INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__13cFEStateLodge);
+#ifdef SKIP_ASM
+// Cleared when the lodge opens (unnamed; see docs/unnamed_symbols.md).
+extern int D_00441B14[]; // unsized: it is not in small data
+
+void cFEStateLodge::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("28lodge"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    mCheatCharID = players->getPlayerCheatCharID(mUserNum);
+    D_00441B14[0] = 0;
+    cAudioInterface::bxAudio()->func_0028F140(1);
+
+    bToNextState = false;
+    mPathToSaveProfile = 0x12;
+    mbIsYesOrNo = false;
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetCreate__13cFEStateLodgeP8cUIThing);
+#ifdef SKIP_ASM
+// Numbers the lodge menu's options and titles the screen after the last hub's peak.
+void cFEStateLodge::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hash = widget->getHashName();
+    if (hash == GetHashValue32("option_0")) {
+        widget->setMiscData(0);
+    } else if (hash == GetHashValue32("option_1")) {
+        widget->setMiscData(1);
+    } else if (hash == GetHashValue32("option_2")) {
+        widget->setMiscData(2);
+    } else if (hash == GetHashValue32("option_3")) {
+        widget->setMiscData(3);
+    } else if (hash == GetHashValue32("option_4")) {
+        widget->setMiscData(4);
+    } else if (hash == GetHashValue32("option_5")) {
+        widget->setMiscData(5);
+    } else if (hash == GetHashValue32("option_5b")) {
+        widget->setMiscData(8);
+    } else if (hash == GetHashValue32("option_6")) {
+        widget->setMiscData(6);
+    } else if (hash == GetHashValue32("option_7")) {
+        widget->setMiscData(7);
+        widget->setStatic(true);
+        widget->setVisible(false);
+    } else if (hash == GetHashValue32("title_lodge")) {
+        cBENewPlayerInterface* players =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        cUIText* text = static_cast<cUIText*>(widget);
+        switch (players->getLastHub(0)) {
+        case 0x11:
+        case 0x12:
+            text->setUnicodeStringByID(GetHashValue32("kT_TITLELodgePeak1"));
+            break;
+        case 0x13:
+        case 0x14:
+            text->setUnicodeStringByID(GetHashValue32("kT_TITLELodgePeak2"));
+            break;
+        default:
+            text->setUnicodeStringByID(GetHashValue32("kT_TITLELodgePeak3"));
+            break;
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__13cFEStateLodgeP8cUIThingUi);
+#ifdef SKIP_ASM
+// Non-zero for the lodge menu entries that do something, by the widget's data.
+extern int D_00441AF8[];
+
+// Saving and quitting ask for confirmation, the profile entry loads one, and the rest move to the state the
+// front end gives.
+void cFEStateLodge::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        if (D_00441AF8[widget->getMiscData()] == 0) {
+            break;
+        }
+        cBE::getBE()->getInterface(kInt_Option);
+        if (widget->getMiscData() == 0 && !bToNextState) {
+            unsigned short* message = SSXApp->getFELocale()->getString("kT_CMNSaveProgress");
+            cFEPopupConfirm* popup = new ("cFEPopupConfirm", 0x100, 0)
+                cFEPopupConfirm(getEngine(), this, message, false, false, 0, false, false);
+            mPathToSaveProfile = 0x10;
+            getEngine()->getStateStack()->pushPopup(popup);
+            break;
+        }
+        unsigned int action = widget->getMiscData();
+        if (action == 6 && !bToNextState) {
+            unsigned short* message = SSXApp->getFELocale()->getString("kT_OVRCMNQuitTitlePrompt");
+            cFEPopupConfirm* popup = new ("cFEPopupConfirm", 0x100, 0)
+                cFEPopupConfirm(getEngine(), this, message, false, false, 0, false, false);
+            mPathToSaveProfile = action;
+            getEngine()->getStateStack()->pushPopup(popup);
+        } else if (action == 8) {
+            static_cast<cFECustom*>(getEngine()->getCustomInterface())->Unknown0C = 0x27;
+            cFEStateProfileLoad* load = new ("cFEStateProfileLoad", 0, 0)
+                cFEStateProfileLoad(getEngine(), 3, 1 << mCurrentCtrl);
+            getEngine()->getStateStack()->push(load);
+        } else {
+            int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
+            if (next != 0) {
+                getEngine()->getStateStack()->push(next);
+            }
+        }
+        break;
+    }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__13cFEStateLodgeP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Events 7-9 give 0x100.
+int cFEStateLodge::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    switch (event) {
+    case 7:
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", onPopupEvent__13cFEStateLodgeP8cUIStateUi);
+#ifdef SKIP_ASM
+// Answers to the save and quit prompts: mPathToSaveProfile is the prompt that is up.
+void cFEStateLodge::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (event) {
+    case 15:
+        mbIsYesOrNo = true;
+        if (mPathToSaveProfile == 6 || mPathToSaveProfile == 0x10 || mPathToSaveProfile == 0x11) {
+            getEngine()->getStateStack()->pop(1);
+        }
+        break;
+    case 16:
+        mbIsYesOrNo = false;
+        getEngine()->getStateStack()->pop(1);
+        switch (mPathToSaveProfile) {
+        case 0x10:
+            bToNextState = true;
+            onWidgetEvent(mpScreen->getObjectByHashName(GetHashValue32("option_0")), 5);
+            break;
+        case 0x11: {
+            bToNextState = true;
+            int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, 6);
+            if (next != 0) {
+                getEngine()->getStateStack()->pushCheck(next);
+            }
+            break;
+        }
+        }
+        break;
+    case 22:
+        if (popup->getHashName() != 0) {
+            break;
+        }
+        if (!mbIsYesOrNo) {
+            break;
+        }
+        switch (mPathToSaveProfile) {
+        case 0x10: {
+            cFEStateProfileLoad* load = new ("cFEStateProfileLoad", 0x100, 0)
+                cFEStateProfileLoad(getEngine(), 3, mCtrlBits);
+            load->mTypeOfQuit = 1;
+            load->setMode(1);
+            getEngine()->getStateStack()->pushSpecial(load, false, true);
+            break;
+        }
+        case 0x11: {
+            cFEStateProfileLoad* load = new ("cFEStateProfileLoad", 0x100, 0)
+                cFEStateProfileLoad(getEngine(), 3, mCtrlBits);
+            load->mTypeOfQuit = 2;
+            load->setMode(1);
+            getEngine()->getStateStack()->pushSpecial(load, false, true);
+            break;
+        }
+        case 6: {
+            unsigned short* message = SSXApp->getFELocale()->getString("kT_CMNSaveBeforeQuit");
+            cFEPopupConfirm* confirm = new ("cFEPopupConfirm", 0x100, 0)
+                cFEPopupConfirm(getEngine(), this, message, false, false, 0, false, false);
+            mPathToSaveProfile = 0x11;
+            getEngine()->getStateStack()->pushPopup(confirm);
+            break;
+        }
+        }
+        break;
+    case 21:
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", __24cFEStateLodgeRiderDetailP9cUIEngine);
+
+INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__24cFEStateLodgeRiderDetail);
+#ifdef SKIP_ASM
+void cFEStateLodgeRiderDetail::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("155rider_details_conquer"), 0);
+    if (mpScreen != 0) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    mbCheatCharEnable = true;
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int character = player->getPlayerCharID(mUserNum);
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    if (reward->getNumOwnedCheatChars(mUserNum, character) == 0) {
+        mbCheatCharEnable = false;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", onPopupEvent__24cFEStateLodgeRiderDetailP8cUIStateUi);
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetCreate__24cFEStateLodgeRiderDetailP8cUIThing);
+#ifdef SKIP_ASM
+// Tags the seven menu options and writes the current rider's name.
+void cFEStateLodgeRiderDetail::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hashName = widget->getHashName();
+    if (hashName == GetHashValue32("Option_1")) {
+        widget->setMiscData(9);
+    } else if (hashName == GetHashValue32("Option_2")) {
+        widget->setMiscData(0xA);
+    } else if (hashName == GetHashValue32("Option_3")) {
+        widget->setMiscData(0xB);
+    } else if (hashName == GetHashValue32("Option_4")) {
+        widget->setMiscData(0xC);
+    } else if (hashName == GetHashValue32("Option_5")) {
+        widget->setMiscData(0xD);
+    } else if (hashName == GetHashValue32("Option_6")) {
+        widget->setMiscData(0xE);
+    } else if (hashName == GetHashValue32("Option_7")) {
+        widget->setMiscData(0xF);
+    } else if (hashName == GetHashValue32("rider name")) {
+        cBENewPlayerInterface* players =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        signed char character = players->getRiderCharID(players->getHumanRider(false));
+        cBECharacterInterface* characters =
+            static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+        static_cast<cUIText*>(widget)->setAsciiString(characters->func_0014EEC8(character, 0));
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", onPreRender2D__24cFEStateLodgeRiderDetail);
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__24cFEStateLodgeRiderDetailP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__24cFEStateLodgeRiderDetailP8cUIThingUi);
+
+INCLUDE_ASM("fe/ovstatelodge", func_001F4728);
+
+INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__17cFEStateBuyAttrib);
+#ifdef SKIP_ASM
+void cFEStateBuyAttrib::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("33buyattribs"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    mBank = econ->getMoney(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)));
+    UnknownA8 = 0;
+    mTotalCost = 0;
+    updateTotalCost();
+    updateLevels();
+    updateCostPerLevel();
+    updateExperienceDisplay();
+    updateBank();
+    cAudioInterface::bxAudio()->func_0028F140(3);
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetCreate__17cFEStateBuyAttribP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateBuyAttrib::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("BuyAttributesPrompt")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_OVRCMNBuyAttributesColon"));
+    } else if (widget->getHashName() == GetHashValue32("AttribMenu")) {
+        mpAttribMenu = widget;
+    } else if (widget->getHashName() == GetHashValue32("Buy_yes")) {
+        widget->setMiscData(0);
+    } else if (widget->getHashName() == GetHashValue32("Buy_no")) {
+        widget->setMiscData(1);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", onGainTransition__17cFEStateBuyAttribb);
+
+INCLUDE_ASM("fe/ovstatelodge", onGainFocus__17cFEStateBuyAttribP8cUIState);
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__17cFEStateBuyAttribP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstatelodge", onPopupEvent__17cFEStateBuyAttribP8cUIStateUi);
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__17cFEStateBuyAttribP8cUIThingUi);
+
+INCLUDE_ASM("fe/ovstatelodge", onInputAlways__17cFEStateBuyAttribP8cUIInput);
+
+INCLUDE_ASM("fe/ovstatelodge", updateLevels__17cFEStateBuyAttrib);
+#ifdef SKIP_ASM
+// Each attribute is shown as a level and tenths: five experience points make a level.
+void cFEStateBuyAttrib::updateLevels()
+{
+    for (int i = 0; i < 7; i++) {
+        int level = mExperience[i] / 5;
+        if (level > mExperienceLevel[i]) {
+            mExperienceLevel[i] = level;
+        }
+        int points = mExperience[i] - level * 5;
+        char name[32];
+        sprintf(name, "lvl%d", i);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (text) {
+            char value[16];
+            sprintf(value, "%d.%d", level, points * 2);
+            text->setAsciiString(value);
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", updateCostPerLevel__17cFEStateBuyAttrib);
+#ifdef SKIP_ASM
+// The price of each attribute next level; nothing past level ten.
+void cFEStateBuyAttrib::updateCostPerLevel()
+{
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    for (int i = 0; i < 7; i++) {
+        char name[32];
+        sprintf(name, "cost%d", i);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (text) {
+            text->setAsciiString(getDollarString(econ->getAttribCost(mExperienceLevel[i] - 1)));
+            if (mExperienceLevel[i] > 10) {
+                text->setVisible(false);
+            }
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", updateExperienceDisplay__17cFEStateBuyAttrib);
+#ifdef SKIP_ASM
+// Draws each attribute's experience bar and the bar with the bought experience added.
+void cFEStateBuyAttrib::updateExperienceDisplay()
+{
+    for (int i = 0; i < 7; i++) {
+        char name[32];
+        sprintf(name, "Vector%d", i);
+        cUIThing* bar = mpScreen->getObjectByHashName(GetHashValue32(name));
+        if (bar) {
+            t3Vector size;
+            size.y = 12.0f;
+            size.z = 0.0f;
+            size.x = mExperience[i] * (370.0f / 110.0f);
+            bar->setSize(size);
+            bar->setVisible(true);
+        }
+        sprintf(name, "under%d", i);
+        cUIThing* potential = mpScreen->getObjectByHashName(GetHashValue32(name));
+        if (potential) {
+            t3Vector size;
+            size.y = 12.0f;
+            size.z = 0.0f;
+            size.x = (mPotentialExperience[i] + mExperience[i]) * (370.0f / 110.0f);
+            potential->setSize(size);
+            potential->setVisible(true);
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", updateTotalCost__17cFEStateBuyAttrib);
+#ifdef SKIP_ASM
+// Shows the total cost in the screen's "AttributeCost" text.
+void cFEStateBuyAttrib::updateTotalCost()
+{
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("AttributeCost")));
+    if (text != 0) {
+        text->setAsciiString(getDollarString(mTotalCost));
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", updateBank__17cFEStateBuyAttrib);
+#ifdef SKIP_ASM
+// Shows the money in the bank in the screen's "CurrentMoney" text.
+void cFEStateBuyAttrib::updateBank()
+{
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("CurrentMoney")));
+    if (text != 0) {
+        text->setAsciiString(getDollarString(mBank));
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", func_001F5300);
+
+INCLUDE_ASM("fe/ovstatelodge", func_001F54A8__Fv);
+#ifdef SKIP_ASM
+void func_001F54A8() {}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", __19cFEStateCareerStatsP9cUIEngine);
+
+INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__19cFEStateCareerStats);
+
+#ifdef SKIP_ASM
+void cFEStateCareerStats::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("35car_stat"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    mTopHighlightNumber = 0;
+    mTopRaceEvent = 0;
+    mTopFreestyleEvent = 0;
+    mTotalRaceEvent = 0;
+    mTotalOwnedRaceEvent = 0;
+    mbitOpenedRace = 0;
+    mbitOwnedRaceMedal = 0;
+    mTotalFreestyleEvent = 0;
+    mbitOwnedFSMedal = 0;
+    mTotalOwnedFSEvent = 0;
+    mbitOpenedFS = 0;
+    mStatsState = 0;
+    func_001F6F30();
+    func_001F5A38();
+    cAudioInterface::bxAudio()->func_0028F140(8);
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", onGainTransition__19cFEStateCareerStatsb);
+
+INCLUDE_ASM("fe/ovstatelodge", onGainFocus__19cFEStateCareerStatsP8cUIState);
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__19cFEStateCareerStatsP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__19cFEStateCareerStatsP8cUIThingUi);
+
+INCLUDE_ASM("fe/ovstatelodge", cFEStateCareerStats_onInputBegin);
+
+INCLUDE_ASM("fe/ovstatelodge", func_001F5A38__19cFEStateCareerStats);
+
+INCLUDE_ASM("fe/ovstatelodge", setupMenuFocus__19cFEStateCareerStatsi);
+#ifdef SKIP_ASM
+void cFEStateCareerStats::setupMenuFocus(int statsState)
+{
+    mStatsState = statsState;
+
+    cUIThing* highlightsMenu = mpScreen->getObjectByHashName(GetHashValue32("highlightsMenu"));
+    if (highlightsMenu) {
+        highlightsMenu->setFocus(false);
+    }
+
+    cUIThing* racesMenu = mpScreen->getObjectByHashName(GetHashValue32("race_platinumdummyMenu"));
+    if (racesMenu) {
+        racesMenu->setFocus(false);
+    }
+
+    cUIThing* freestyleMenu = mpScreen->getObjectByHashName(GetHashValue32("fs_platinumdummyMenu"));
+    if (freestyleMenu) {
+        freestyleMenu->setFocus(false);
+    }
+
+    cUIThing* ridersBestMenu = mpScreen->getObjectByHashName(GetHashValue32("ridersbestDummyMenu"));
+    if (ridersBestMenu) {
+        ridersBestMenu->setFocus(false);
+    }
+
+    switch (mStatsState) {
+    case 0:
+        highlightsMenu->setFocus(true);
+        setupHighlightsList();
+        break;
+    case 1:
+        racesMenu->setFocus(true);
+        func_001F60E0();
+        break;
+    case 2:
+        freestyleMenu->setFocus(true);
+        func_001F6490();
+        break;
+    case 3:
+        ridersBestMenu->setFocus(true);
+        setupRidersBest();
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatelodge", setupHighlightsList__19cFEStateCareerStats);
+
+INCLUDE_ASM("fe/ovstatelodge", func_001F60E0__19cFEStateCareerStats);
+
+INCLUDE_ASM("fe/ovstatelodge", func_001F6490__19cFEStateCareerStats);
+
+INCLUDE_ASM("fe/ovstatelodge", func_001F6840);
+
+INCLUDE_ASM("fe/ovstatelodge", setupRidersBest__19cFEStateCareerStats);
+
+INCLUDE_ASM("fe/ovstatelodge", func_001F6EE0);
+
+INCLUDE_ASM("fe/ovstatelodge", func_001F6F30__19cFEStateCareerStats);
 
 INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__19cOVState_ENTERLODGE);
 #ifdef SKIP_ASM

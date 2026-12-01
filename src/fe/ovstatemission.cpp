@@ -101,3 +101,12 @@ void cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing* thing, unsigned int ev
 }
 #endif
 
+INCLUDE_ASM("fe/ovstatemission", onCreateScreen__26cOVState_BIGCHALLENGE_FAIL);
+
+INCLUDE_ASM("fe/ovstatemission", func_001F7738);
+
+INCLUDE_ASM("fe/ovstatemission", onWidgetCreate__26cOVState_BIGCHALLENGE_FAILP8cUIThing);
+
+INCLUDE_ASM("fe/ovstatemission", onWidgetMenu__26cOVState_BIGCHALLENGE_FAILP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstatemission", onWidgetEvent__26cOVState_BIGCHALLENGE_FAILP8cUIThingUi);

@@ -10645,6 +10645,7 @@ _vt$10cAppModule = 0x0046D970;
 _vt$17cUISoundInterface = 0x0046DD60;
 _vt$17cOVState_AUTOSAVE = 0x00471F80;
 _vt$16cOVState_PROFILE = 0x00472928;
+_vt$13cFEStateLodge = 0x00473AA8;
 _vt$13cOVStateHUD1P = 0x00474160;
 _vt$12cPDATemplate = 0x004743F0;
 _vt$8cOVState = 0x00474E08;

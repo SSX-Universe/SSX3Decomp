@@ -54,3 +54,14 @@ void cOVStateHiScoreList::onCreateScreen()
 }
 #endif
 
+INCLUDE_ASM("fe/ovstatehiscorelist", onWidgetEvent__19cOVStateHiScoreListP8cUIThingUi);
+
+INCLUDE_ASM("fe/ovstatehiscorelist", func_001E91A8);
+
+INCLUDE_ASM("fe/ovstatehiscorelist", func_001E91D0);
+
+INCLUDE_ASM("fe/ovstatehiscorelist", func_001E91F8);
+
+INCLUDE_ASM("fe/ovstatehiscorelist", func_001E9220);
+
+INCLUDE_ASM("fe/ovstatehiscorelist", func_001E9290);

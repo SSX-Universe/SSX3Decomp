@@ -125,3 +125,24 @@ slider's setUIData and onInput and `func_0039E130` followed as _Unknown stubs up
 files are in the known list and empty, each block is one whole class, and the order uiscreen, uiscrollbar,
 uislider, uisound is the directory order. `func_0039E130` (86 instructions, float work, no calls) is placed with
 the slider on position only.
+
+## fe/ovstate* and messagecenter (2026-12-02)
+
+July 17's assert paths and the strings each retail range shares with July 17 (scratchpad strmap/rev tools: a
+retail range's unique strings are looked up in July 17 and the hits fall in one file's assert range):
+- cOVState_MESSAGECENTER and cOVState_ViewPopup (0x1E3AC8-0x1E5B80) -> July 17 0x19DE80-0x19EA60, just before
+  ovstateeventresults: appended to fe/messagecenter.
+- cOVState_HEAT_STANDINGS, cOVState_FINAL_STANDINGS and cUnknownOVState473E00/473D28/473ED8/473C50
+  (0x1E5B80-0x1E8FF0) -> July 17 ovstateeventresults (0x19EF14-0x1A4920): new unit fe/ovstateeventresults.
+- cOVStateHiScoreList::onWidgetEvent and five helpers (0x1E9130-0x1E92A8): appended to ovstatehiscorelist.
+- cFEStateLodge (ctor `func_001F3700`, its vtable 0x473AA8 has onCreateScreen 0x1F3790 in slot 9),
+  cFEStateLodgeRiderDetail, cFEStateBuyAttrib and cFEStateCareerStats (0x1F3700-0x1F7198): July 17's file list
+  has no .cpp for them, and they sit right before cOVState_ENTERLODGE, so ovstatelodge now starts at 0x1F3700.
+- cOVState_BIGCHALLENGE_FAIL (0x1F76B8-0x1F7958) -> July 17 0x1B2070, after ovstatemission's asserts:
+  appended to ovstatemission.
+- cOVState_SAVEREPLAY's onCreateScreen (0x1FDC30) and the rest of SAVEREPLAY and cOVState_SAVEOPTIONS
+  (0x1FDF00-0x1FF590) -> July 17 replay range: ovstatereplay now runs 0x1FDC30-0x1FF590.
+- Left: cOVState_TOPTIMES (0x1F7958-0x1F8168; its strings hit two July 17 files), cUnknownOVState4725C8 and
+  func_001FDBF0 (0x1FDB78-0x1FDC30), the text-pict helpers (0x1E92A8-0x1E9A30), cBXLoadIndicator
+  (0x1F30C0-0x1F3700), and cOVStateHUD1P's methods (0x1E9A30-0x1F30C0), which July 17 puts in ovstatehud.cpp,
+  while our fe/ovstatehud unit (0x21CBA0) only holds the HUD and standings screens' ctors and dtors.

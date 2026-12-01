@@ -118,6 +118,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunotable` | 23 | 0 | 4 | 27 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
+| `fe/ovstatelodge` | 22 | 0 | 28 | 50 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
@@ -286,8 +287,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintaggression` | 5 | 0 | 2 | 7 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
-| `fe/ovstatelodge` | 5 | 0 | 0 | 5 |
-| `fe/ovstatemission` | 5 | 0 | 1 | 6 |
+| `fe/ovstatemission` | 5 | 0 | 6 | 11 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spring` | 5 | 0 | 0 | 5 |
@@ -314,7 +314,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
-| `fe/messagecenter` | 3 | 0 | 0 | 3 |
+| `fe/messagecenter` | 3 | 0 | 33 | 36 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -327,6 +327,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
+| `fe/ovstateeventresults` | 2 | 0 | 32 | 34 |
 | `intersect/bxtree` | 1 | 1 | 2 | 4 |
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
@@ -461,25 +462,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEStateAudioOptions_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateBackground_onCreateScreen` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateBonusMaterial_onCreateScreen` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateBuyAttrib_onCreateScreen` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateBuyAttrib_onWidgetCreate` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateBuyAttrib_updateBank` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateBuyAttrib_updateCostPerLevel` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateBuyAttrib_updateExperienceDisplay` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateBuyAttrib_updateLevels` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateBuyAttrib_updateTotalCost` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateCareerStats_onCreateScreen` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateCareerStats_setupMenuFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateEventSelect_onCreateScreen` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLegal_onCreateScreen` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateLodgeRiderDetail_onCreateScreen` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateLodgeRiderDetail_onWidgetCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_dtor` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateLodge_onCreateScreen` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateLodge_onPopupEvent` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateLodge_onWidgetCreate` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateLodge_onWidgetEvent` | 1 | 0 | 0 | 1 |
-| `_Unknown/cFEStateLodge_onWidgetMenu` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateMPCircuit_onCreateScreen` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateMainMenu_onWidgetCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateMemCard_onCreateScreen` | 1 | 0 | 0 | 1 |
@@ -933,10 +918,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E1450` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1548` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E3408` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001E7920` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001E8FC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E92A8` | 0 | 1 | 0 | 1 |
-| `_Unknown/func_001F54A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00212208` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002122E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002124C8` | 1 | 0 | 0 | 1 |
@@ -1347,7 +1329,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fesound` | 1 | 0 | 0 | 1 |
 | `fe/festatecredits` | 1 | 0 | 1 | 2 |
-| `fe/ovstatehiscorelist` | 1 | 0 | 0 | 1 |
+| `fe/ovstatehiscorelist` | 1 | 0 | 6 | 7 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
@@ -2609,90 +2591,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEStateBonusMaterial::onCreateScreen` | Matching | 95.77% | 104 |
 
-### `_Unknown/cFEStateBuyAttrib_onCreateScreen`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateBuyAttrib::onCreateScreen` | Matching | 98.04% | 224 |
-
-### `_Unknown/cFEStateBuyAttrib_onWidgetCreate`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateBuyAttrib::onWidgetCreate(cUIThing *)` | Matching | 98.96% | 192 |
-
-### `_Unknown/cFEStateBuyAttrib_updateBank`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateBuyAttrib::updateBank` | Matching | 99.58% | 96 |
-
-### `_Unknown/cFEStateBuyAttrib_updateCostPerLevel`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateBuyAttrib::updateCostPerLevel` | Matching | 99.83% | 240 |
-
-### `_Unknown/cFEStateBuyAttrib_updateExperienceDisplay`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateBuyAttrib::updateExperienceDisplay` | Matching | 99.79% | 400 |
-
-### `_Unknown/cFEStateBuyAttrib_updateLevels`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateBuyAttrib::updateLevels` | Matching | 98.29% | 280 |
-
-### `_Unknown/cFEStateBuyAttrib_updateTotalCost`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateBuyAttrib::updateTotalCost` | Matching | 99.58% | 96 |
-
-### `_Unknown/cFEStateCareerStats_onCreateScreen`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateCareerStats::onCreateScreen` | Matching | 99.78% | 184 |
-
-### `_Unknown/cFEStateCareerStats_onInputBegin`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cFEStateCareerStats_setupHighlightsList`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cFEStateCareerStats_setupMenuFocus`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateCareerStats::setupMenuFocus(int)` | Matching | 99.68% | 504 |
-
-### `_Unknown/cFEStateCareerStats_setupRidersBest`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cFEStateEventSelect_onCreateScreen`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2709,22 +2607,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEStateLegal::onCreateScreen` | Matching | 99.62% | 104 |
 
-### `_Unknown/cFEStateLodgeRiderDetail_onCreateScreen`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateLodgeRiderDetail::onCreateScreen` | Matching | 97.61% | 184 |
-
-### `_Unknown/cFEStateLodgeRiderDetail_onWidgetCreate`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateLodgeRiderDetail::onWidgetCreate(cUIThing *)` | Matching | 99.11% | 360 |
-
 ### `_Unknown/cFEStateLodge_dtor`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2732,46 +2614,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateLodge::~cFEStateLodge(void)` | Matching | 99.00% | 40 |
-
-### `_Unknown/cFEStateLodge_onCreateScreen`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateLodge::onCreateScreen` | Matching | 99.77% | 176 |
-
-### `_Unknown/cFEStateLodge_onPopupEvent`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateLodge::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.69% | 776 |
-
-### `_Unknown/cFEStateLodge_onWidgetCreate`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateLodge::onWidgetCreate(cUIThing *)` | Matching | 98.13% | 504 |
-
-### `_Unknown/cFEStateLodge_onWidgetEvent`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateLodge::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.01% | 656 |
-
-### `_Unknown/cFEStateLodge_onWidgetMenu`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFEStateLodge::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 
 ### `_Unknown/cFEStateMPCircuit_onCreateScreen`
 
@@ -10777,306 +10619,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_001E3AC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E3C00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E3D58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E3E30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E3EC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4168`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4200`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4458`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4578`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4610`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4658`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4758`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4840`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4878`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E48B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4B80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4C78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E4F70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E50C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E5148`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E51D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E5248`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E52B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E52D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E52F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E5428`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E55D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E5638`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E5780`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E5800`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E58E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E5A18`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E5AA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E5B80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E64A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E64C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E65B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E6630`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E6640`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E6668`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E6718`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E7558`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E75D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E7920`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001E7920()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001E7928`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E7AA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E7B78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E7B88`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E7BB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8098`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8160`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E81B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E81D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8200`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E87B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8880`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E88D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E88F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8920`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8E70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8E90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8E98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8EA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8ED0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8F00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E8FC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001E8FC0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001E8FC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E9130`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E91A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E91D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E91F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E9220`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001E9290`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_001E92A8`
 
 0 matching, 1 partial, 0 not started (1 total)
@@ -11149,134 +10691,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_001F3700`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F3FF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F4108`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F4380`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F43D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F4400`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F4728`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F49D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F49F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F4A38`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F4A60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F4A90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F4C30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F5300`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F54A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001F54A8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001F54B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F55C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F55E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F5618`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F5650`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F5A38`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F60E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F6490`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F6840`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F6EE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F6F30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F76B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F7738`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F7770`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F77F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001F7800`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_001F7958`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -11290,74 +10704,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001FDBF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FDC30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FDF00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FDF40`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FE4A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FE5B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FE648`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FE6E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FE8F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FE968`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FE9A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FEC40`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FEC60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FECA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FF170`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FF278`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FF310`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001FF3B0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -26576,7 +25922,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/messagecenter`
 
-3 matching, 0 partial, 0 not started (3 total)
+3 matching, 0 partial, 33 not started (36 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26598,9 +25944,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateTrophy::cOVStateTrophy(void)` | Matching | 99.17% | 96 |
 | `cOVState_AUTOSAVE::cOVState_AUTOSAVE(void)` | Matching | 93.75% | 64 |
 
+### `fe/ovstateeventresults`
+
+2 matching, 0 partial, 32 not started (34 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_001E7920()` | Matching | 100.00% | 8 |
+| `func_001E8FC0()` | Matching | 100.00% | 8 |
+
 ### `fe/ovstatehiscorelist`
 
-1 matching, 0 partial, 0 not started (1 total)
+1 matching, 0 partial, 6 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26636,14 +25991,31 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatelodge`
 
-5 matching, 0 partial, 0 not started (5 total)
+22 matching, 0 partial, 28 not started (50 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_001F54A8()` | Matching | 100.00% | 8 |
 | `cOVState_ENTERLODGE::onDestroyScreen` | Matching | 100.00% | 32 |
+| `cFEStateBuyAttrib::updateCostPerLevel` | Matching | 99.83% | 240 |
+| `cFEStateBuyAttrib::updateExperienceDisplay` | Matching | 99.79% | 400 |
+| `cFEStateCareerStats::onCreateScreen` | Matching | 99.78% | 184 |
+| `cFEStateLodge::onCreateScreen` | Matching | 99.77% | 176 |
+| `cFEStateLodge::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.69% | 776 |
+| `cFEStateCareerStats::setupMenuFocus(int)` | Matching | 99.68% | 504 |
+| `cFEStateBuyAttrib::updateTotalCost` | Matching | 99.58% | 96 |
+| `cFEStateBuyAttrib::updateBank` | Matching | 99.58% | 96 |
+| `cFEStateLodgeRiderDetail::onWidgetCreate(cUIThing *)` | Matching | 99.11% | 360 |
+| `cFEStateLodge::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.01% | 656 |
+| `cFEStateBuyAttrib::onWidgetCreate(cUIThing *)` | Matching | 98.96% | 192 |
+| `cFEStateBuyAttrib::updateLevels` | Matching | 98.29% | 280 |
+| `cFEStateLodge::onWidgetCreate(cUIThing *)` | Matching | 98.13% | 504 |
+| `cFEStateBuyAttrib::onCreateScreen` | Matching | 98.04% | 224 |
 | `cOVState_ENTERLODGE::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.94% | 200 |
+| `cFEStateLodgeRiderDetail::onCreateScreen` | Matching | 97.61% | 184 |
 | `cOVState_ENTERLODGE::onGainFocus(cUIState *)` | Matching | 96.47% | 136 |
 | `cOVState_ENTERLODGE::onCreateScreen` | Matching | 96.33% | 120 |
+| `cFEStateLodge::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 | `cOVState_ENTERLODGE::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 
 ### `fe/ovstatemap`
@@ -26711,7 +26083,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemission`
 
-5 matching, 0 partial, 1 not started (6 total)
+5 matching, 0 partial, 6 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26794,7 +26166,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatereplay`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 18 not started (18 total)
 
 ### `fe/ovstaterewardslist`
 
