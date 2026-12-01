@@ -5,7 +5,7 @@
 
 // One image's header (EA's SHAPE). Only the members used by decompiled code are declared.
 struct SHAPE {
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ int Unknown00; // its low byte is the pixel type (SHAPE_depth reads it)
     /* 0x04 */ short width;
     /* 0x06 */ short height;
     /* 0x08 */ char Unknown08[0x4];
@@ -60,6 +60,10 @@ SHAPE* SHAPE_locatez(void* file, const char* name);
 char* SHAPE_name(const void* file, int index, char* name);
 // Finds a shape in a shape file by its name.
 SHAPE* SHAPE_locate(void* file, const char* name);
+// Maps a pixel format (bits per pixel: 4, 8, 0xF, 0x10, 0x20 and a few others) to a type number, and a shape to
+// its depth by a table lookup on the shape type byte (unnamed: shape/cmn/shptype and shpdepth).
+int SHAPE_type(int format);
+int SHAPE_depth(const SHAPE* shape);
 // Pixel-offset code (PSP getoffset.cpp, names not assigned): 0x3B4448 is the 32-bit pixel offset, ((y * width) + x) * 32.
 int func_003B4448(int x, int y, int width);
 int func_003B42B0(int x, int y, int width);
