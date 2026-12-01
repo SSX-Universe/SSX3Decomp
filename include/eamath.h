@@ -215,13 +215,10 @@ inline float rateslide(float cur, float target, float rate)
 }
 
 // Clamps x to [lo, hi] (a global helper in the PSP build). The upper clamp is the g++ minimum operator, which
-// compiles to min.s.
+// compiles to min.s. One conditional expression, not two returns: the callers keep the result apart from its use.
 inline float bracket(float lo, float x, float hi)
 {
-    if (lo <= x) {
-        return x <? hi;
-    }
-    return lo;
+    return lo <= x ? (x <? hi) : lo;
 }
 
 // 0 below lo, 1 above hi, and the fraction of the way from lo to hi in between (a global helper in the PSP build).

@@ -11,7 +11,7 @@ void cHandplantMotion::gainFocus(eMotionState prev)
 }
 #endif
 
-INCLUDE_ASM("ai/motion/handplantmotion", func_00138BA0);
+INCLUDE_ASM("ai/motion/handplantmotion", init__16cHandplantMotionfRC14tIntersectInfo);
 
 INCLUDE_ASM("ai/motion/handplantmotion", loseFocus__16cHandplantMotion12eMotionState);
 #ifdef SKIP_ASM
