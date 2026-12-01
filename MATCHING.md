@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,102 | 53.63% |
-| Partial | 236 | 1.56% |
-| Not started | 6,769 | 44.81% |
+| Matching | 8,117 | 53.73% |
+| Partial | 237 | 1.57% |
+| Not started | 6,753 | 44.70% |
 | **Total** | **15,107** | |
 
-Code matched: 1,266,832 of 3,330,616 bytes (38.04%).
+Code matched: 1,268,296 of 3,330,616 bytes (38.08%).
 
 ## Per-file summary
 
@@ -184,6 +184,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
+| `camera/race/allspinchasealgo` | 11 | 1 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
@@ -267,6 +268,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercontrol` | 6 | 0 | 5 | 11 |
 | `animation/mdfarchive` | 6 | 0 | 0 | 6 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
+| `be/bestate` | 6 | 0 | 3 | 9 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
@@ -327,7 +329,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/speedboostfx` | 3 | 0 | 3 | 6 |
 | `ai/control/ubergrindcontrol` | 2 | 0 | 2 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
-| `be/bestate` | 2 | 0 | 7 | 9 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
@@ -23112,12 +23113,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bestate`
 
-2 matching, 0 partial, 7 not started (9 total)
+6 matching, 0 partial, 3 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBEPostRaceState::onEnter` | Matching | 99.54% | 96 |
+| `cBEPreRaceState::onEnter` | Matching | 99.54% | 104 |
 | `cBEPostRaceState::getState(eBE_State)` | Matching | 99.41% | 88 |
 | `cBEPreRaceState::getState(eBE_State)` | Matching | 99.41% | 88 |
+| `cBEPreRaceState::onExit` | Matching | 95.69% | 104 |
+| `cBEPostRaceState::onExit` | Matching | 95.38% | 96 |
 
 ### `be/bestatepost`
 
@@ -23510,7 +23515,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/allspinchasealgo`
 
-0 matching, 0 partial, 16 not started (16 total)
+11 matching, 1 partial, 4 not started (16 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPOST_RACE_1ChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
+| `cPOST_RACE_1ChaseAlgorithm::snap(int)` | Matching | 100.00% | 136 |
+| `cSUPERPIPEChaseAlgorithm::snap(int)` | Matching | 99.98% | 176 |
+| `cSUPERPIPEChaseAlgorithm::~cSUPERPIPEChaseAlgorithm(void)` | Matching | 99.00% | 40 |
+| `cPOST_RACE_1ChaseAlgorithm::~cPOST_RACE_1ChaseAlgorithm(void)` | Matching | 99.00% | 40 |
+| `cSUPERPIPEChaseAlgorithm::update` | Matching | 98.73% | 344 |
+| `cSUPERPIPEChaseAlgorithm::getIdealPosition` | Partial | 98.68% | 360 |
+| `cSUPERPIPEChaseAlgorithm::getIdealTargetPos` | Matching | 97.06% | 136 |
+| `cSUPERPIPEChaseAlgorithm::cSUPERPIPEChaseAlgorithm(t4Vector const &, t4Vector const &)` | Matching | 95.77% | 104 |
+| `cSUPERPIPEChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
+| `cPOST_RACE_1ChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
+| `cSUPERPIPEChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
 
 ### `camera/race/directionchasealgo`
 

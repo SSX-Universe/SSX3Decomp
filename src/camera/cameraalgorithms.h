@@ -719,16 +719,24 @@ public:
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
     virtual ~cPOST_RACE_1ChaseAlgorithm();
     virtual float getRestDrop();
+
+    /* 0x390 */ t4Vector StartDir; // PSP names
+    /* 0x3A0 */ int AgeInFrames;
 };
 
 class cSUPERPIPEChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
-    cSUPERPIPEChaseAlgorithm(const t4Vector& position, const t4Vector& target);
+    cSUPERPIPEChaseAlgorithm(const t4Vector& point1, const t4Vector& point2);
     virtual void snap(int viewIndex);
     virtual void update();
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
     virtual ~cSUPERPIPEChaseAlgorithm();
     virtual float getRestDrop();
+    t4Vector getIdealPosition(); // PSP names
+    t4Vector getIdealTargetPos();
+
+    /* 0x390 */ t4Vector Point1; // PSP names; the pipe's axis runs from Point2 to Point1
+    /* 0x3A0 */ t4Vector Point2;
 };
 
 // A camera on a spline (PSP name; derives from cLookAtChaseAlgorithm on the PS2, by its vtable).

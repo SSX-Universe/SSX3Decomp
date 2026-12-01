@@ -11,6 +11,8 @@ public:
     cBEPostRaceState() {}
     static cBEState* getState(eBE_State state);
     virtual cBEInterface* getInterface(eBE_Interface kind);
+    virtual void onExit();
+    virtual void onEnter();
 
     static cBEPostRaceState* instance;
 };

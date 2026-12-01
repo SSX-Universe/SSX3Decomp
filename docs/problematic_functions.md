@@ -24,6 +24,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | sound/ssxAudio | `UpdateMix__9cSSXAudio` | 80.05% | equivalent | Same logic; retail reaches mMixFinalValue through the mMixLevel pointer (+0x5C) and strength-reduces one pointer fewer, so the loop registers differ. Tried a volume-control reference and the reversed comparison |
 | sound/ssxAudio | `GetClosestCamera__9cSSXAudioP8t4Vector` | 93.93% | equivalent | Retail zeroes the result straight into v0 and has no extra move or branch at the end. Tried early returns, ternaries, a negated return, if/else and several local orders |
 | object/boostnode | `update__10cBoostNode` | 91.04% | equivalent | Retail keeps the constant 1 in a saved register: it builds the first flag with movz from it and compares Type with it again after boostStart; ours uses sltu and reloads 1. Tried: bool and int flags, !=, if, switch, ternary, a named constant and inline type tests |
+| camera/race/allspinchasealgo | `getIdealPosition__24cSUPERPIPEChaseAlgorithm` | 98.68% | equivalent | Stack slots: retail's frame is 0x10 bigger |
 | camera/race/idlechasealgo | `update__19cIdleChaseAlgorithm` | 98.0% | equivalent | Float registers of the zoom only |
 | path/aipath | `getResetPos__C7cAIPathRf` | 78.02% | equivalent | dist copy register and the loop's shared decrement |
 | camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
@@ -1373,3 +1374,7 @@ Tried: a switch (60%), a pointer loop counting down (76%), the final store as `!
 
 ## camera/race/idlechasealgo: `update__19cIdleChaseAlgorithm` (98.0%)
 Only the float registers of the zoom (`fMin(531.66 / dist, 1) * pi/4`) differ; same instructions and order.
+
+## camera/race/allspinchasealgo: `getIdealPosition__24cSUPERPIPEChaseAlgorithm` (98.68%)
+Same instructions; retail's frame is 0xA0 (ours 0x90), so the VU0 temporaries sit 0x10 higher. Tried: one
+expression (0x80 frame), named projection/along locals (0x90), a named `back` vector (no change).
