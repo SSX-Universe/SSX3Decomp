@@ -129,6 +129,8 @@ public:
     void freeInstance(tInstanceRecord* instance);
     tInstanceRecord* allocInstance();
     tInstanceRecord* allocInstance(tResourceID id);
+    // Unnamed (docs/unnamed_symbols.md): readReplayInstance tries it before the world's own instances.
+    tInstanceRecord* func_003512C0(tResourceID id);
 
     /* 0x0 */ unsigned int InstanceSectionId;
     /* 0x4 */ int NumInstances;
