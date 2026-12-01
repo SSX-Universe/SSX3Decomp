@@ -62,7 +62,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | bx/math3d | `fASin__Q22EA4Mathf` | 96.31% | equivalent | The same delay-slot difference as fATan, in the x < -1/sqrt(2) branch: retail loads the first coefficient (D_004A3EE0) in the bc1f delay slot, ours the last. Tried: t first, an x*x local, no coefficient locals, a 1.0f local |
 | ai/rider | `EulerToQuat__6cRiderR11tQuaternionfff` | 90.07% | equivalent | Same products and sums; only the float register assignment differs. Tried (1): the PS2 grouping (cy*cx and sy*sx shared) |
 | ai/rider | `rotateOrientation__6cRiderRC8t4Vectorf` | 85.39% | equivalent | Retail builds the rotation quaternion at sp+0x10 and swaps which saved register holds this/axis; the VU0 product and the call match. Tried (2): tquat local, t4Vector local cast to tquat |
-| ai/rider | `initForMission__6cRiderRC8t4Matrix` | 92.86% | equivalent | `mat * t4Vector::XAxis` (vector.h's VU0 matrix-vector product): retail materialises &XAxis with lui/addiu and loads `lqc2 vf8, 0(v0)`, and loads RiderMetrix after the asm; our "m" operand folds %lo(XAxis) into the lqc2 and schedules the RiderMetrix load first. Tried: a reference local for XAxis, an "r"(&v) form of the operator (91.5%) |
 | ai/rider | `cleanupAfterPutAt__6cRiderb` | 95.8% | equivalent | Only the first instruction of the reset branch: retail puts `lw a0, SSXApp` in the beqz delay slot, ours the `this + 0x6C0` adjust for the getAIIndex virtual call. Tried: locals for the controller, the game and the app, a cBeing cast |
 | ai/ai | `InitPlayers__3cAI` | 94.14% | equivalent | Register allocation: retail keeps the player counter in $fp and the human count on the stack; ours is the other way round, which also swaps two saved registers and adds two instructions. Tried: declaration order, const/reference count, no count local, counter increment placement, indexing the arrays by each counter |
 | main/sectionman | `activate__11cSectionMan13eBELocationID15eSectionManMode` | 98.23% | equivalent | Only the `sky != 49` test after setSky differs: retail does `xori v0,s6,0x31; beqz`, ours `li v0,0x31; beq` (one instruction shorter). Everything else matches with `int sky = 49; if (...)`, which may help load too. Tried: bool and int locals, inline predicates, `sky ^ 49`, `== false` forms and ternary sky declarations; separate locals get hoisted above the loop |
@@ -169,6 +168,12 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   instruction text: retail's reloads load `other` before `this` (intersect::instanceIntersect, whose root-matrix
   branch only matched with this order). The unary `operator-(const t4Vector&)` (PSP t4vect::operator-) is the VU0
   scale by -1 that retail inlines, added with t4Matrix::transposeInverse for the same function.
+- vector.h: `operator*(const t4Matrix&, const t4Vector&)` takes its vector as `"o"(v)` (an offsettable memory
+  operand), not `"m"(v)`. With "m", GCC folds a global vector's address into the load (`lqc2 vf8, %lo(XAxis)(reg)`)
+  and hoists the lui. "o" only accepts an address that stays valid with an offset added, which a lo_sum isn't, so GCC
+  first puts the whole address in a register at the point of use: retail's lui/addiu + `lqc2 vf8, 0(reg)`. Matched
+  cRider::initForMission and cFloatingNode::applyForce and updateIntersectInfo (w6). That "o" is needed is observed;
+  the explanation is our reading of GCC's constraint handling.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
 

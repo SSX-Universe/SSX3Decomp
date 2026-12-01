@@ -3,10 +3,11 @@
 
 #include "common.h"
 #include "vector.h"
-#include "object/instancenode.h"
+#include "object/movenode.h"
 
 struct t4Matrix;
 struct tMakeFloatingData;
+class cBxReplayFrame;
 
 // The bounding box of a floating node's instance and its radius. Size 0x30.
 struct tFloatBoundBoxInfo {
@@ -14,15 +15,44 @@ struct tFloatBoundBoxInfo {
     /* 0x20 */ float Radius;
 };
 
-// An object that floats on water. Derives from cMoveNode (a cInstanceNode with a modifier block) and
-// cFloatingNodeState (at 0x2C on PS2). Only the members used by decompiled code are declared.
-class cFloatingNode : public cInstanceNode {
+// The spring simulation of a floating node, saved in replays (PSP names). Size 0x48.
+class cFloatingNodeState {
+public:
+    /* 0x00 */ float ZSpring;
+    /* 0x04 */ float ZDamp;
+    /* 0x08 */ float ForceScale;
+    /* 0x0C */ float ASpring;
+    /* 0x10 */ float ADamp;
+    /* 0x14 */ float TorqueScale;
+    /* 0x18 */ float Force;
+    /* 0x1C */ float Vel;
+    /* 0x20 */ float Zo;
+    /* 0x24 */ float Z;
+    /* 0x28 */ float OX;
+    /* 0x2C */ float OoX;
+    /* 0x30 */ float WX;
+    /* 0x34 */ float TX;
+    /* 0x38 */ float OY;
+    /* 0x3C */ float OoY;
+    /* 0x40 */ float WY;
+    /* 0x44 */ float TY;
+};
+
+// An object that floats on water. cFloatingNodeState is at 0x2C (PSP 0x28). Size 0x7C.
+class cFloatingNode : public cMoveNode, public cFloatingNodeState {
 public:
     cFloatingNode(const int id, tInstanceRecord* instance, tMakeFloatingData* data);
+    cFloatingNode(const int id, cBxReplayFrame* data);
+    virtual ~cFloatingNode();
 
     void initInfo();
+    void purgeInfo();
+    virtual void restoreOverlapSystem();
+    virtual void updateOverlapSystem();
+    virtual void updateIntersectInfo(tIntersectInfo& info);
+    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    virtual void makeAnimMats(const t4Matrix* root, t4Matrix* mats);
 
-    /* 0x1C */ char Unknown1C[0x58];
     /* 0x74 */ t4Matrix* AnimMats;
     /* 0x78 */ tFloatBoundBoxInfo* Info;
 };

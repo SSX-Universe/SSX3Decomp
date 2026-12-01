@@ -8092,6 +8092,7 @@ _$_13cFloatingNode = 0x0034EE68; //type:func
 initInfo__13cFloatingNode = 0x0034EEB8; //type:func
 updateOverlapSystem__13cFloatingNode = 0x0034EF40; //type:func
 restoreOverlapSystem__13cFloatingNode = 0x0034F048; //type:func
+applyForce__13cFloatingNodeRC14tIntersectInfoRC8t4Vector = 0x0034F600; //type:func
 updateIntersectInfo__13cFloatingNodeR14tIntersectInfo = 0x0034F790; //type:func
 __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord = 0x0034FB00; //type:func
 __13cInstanceNodeiP14cBxReplayFrame = 0x0034FB90; //type:func
