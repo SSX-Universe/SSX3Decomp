@@ -139,6 +139,69 @@ void cSnowBox::updateForCameraPosition(const t4Vector& cameraPos)
 #endif
 
 INCLUDE_ASM("visualfx/snowfall", render__8cSnowBoxR8t4Matrixfff);
+#ifdef SKIP_ASM
+// Draws the box's flakes in the cell from (minX, minY, minZ) to one unit beyond, in box units: the particle offset is
+// the box offset over the box size, moved by a whole box towards the cell and then centred.
+void cSnowBox::render(t4Matrix& view, float minX, float minY, float minZ)
+{
+    if (mNumFlakes == 0)
+        return;
+    float maxX = minX + 1.0f;
+    float maxY = minY + 1.0f;
+    float maxZ = minZ + 1.0f;
+    tSnowBoxData data;
+    data.mSnowBoxToWorldMatrix = mBoxMatrix * view;
+    t4Vector temp = mOffset / mBoxScale;
+    data.mParticleOffset = temp;
+    float red = mColourR * 128.0f;
+    float green = mColourG * 128.0f;
+    float blue = mColourB * 128.0f;
+    float alpha = mOpacity * 128.0f;
+    // The colour is built in the same temporary; this statement order gives retail's store order.
+    temp.y = green;
+    data.mNumFlakes = mNumFlakes;
+    data.mRandSeed = mRandSeed;
+    data.mRandSeed2 = mRandSeed2;
+    data.mRandSeed3 = mRandSeed3;
+    data.mFlakeSize = mFlakeSize;
+    data.mBoxScale = mBoxScale;
+    temp.x = red;
+    temp.z = blue;
+    data.mMinX = minX;
+    data.mMinY = minY;
+    data.mMinZ = minZ;
+    data.mMaxX = maxX;
+    data.mMaxY = maxY;
+    data.mMaxZ = maxZ;
+    temp.w = alpha;
+    data.mColour = temp;
+    if (data.mParticleOffset.x < minX + -0.5f)
+        data.mParticleOffset += t4Vector::XAxis;
+    if (data.mParticleOffset.x > maxX + 0.5f)
+        data.mParticleOffset -= t4Vector::XAxis;
+    if (data.mParticleOffset.y < minY + -0.5f)
+        data.mParticleOffset += t4Vector::YAxis;
+    if (data.mParticleOffset.y > maxY + 0.5f)
+        data.mParticleOffset -= t4Vector::YAxis;
+    if (data.mParticleOffset.z < minZ + -0.5f)
+        data.mParticleOffset += t4Vector::ZAxis;
+    if (data.mParticleOffset.z > maxZ + 0.5f)
+        data.mParticleOffset -= t4Vector::ZAxis;
+    temp.x = 1.5f;
+    temp.y = 1.5f;
+    temp.z = 1.5f;
+    temp.w = 0.0f;
+    data.mParticleOffset -= temp;
+    switch (mSnowBoxType) {
+    case eSnowBoxFlake:
+        cGraphicsMan::TheGraphicsMan->RenderSnowBoxFlakes(data);
+        break;
+    case eSnowBoxFluff:
+        cGraphicsMan::TheGraphicsMan->RenderSnowBoxFluffs(data);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/snowfall", __9cSnowFalli);
 #ifdef SKIP_ASM

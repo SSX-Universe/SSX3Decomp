@@ -12,8 +12,8 @@ Snapshot as of 2026-12-01.
 | | Count | % of total |
 |---|---|---|
 | Matching | 7,999 | 52.95% |
-| Partial | 221 | 1.46% |
-| Not started | 6,887 | 45.59% |
+| Partial | 222 | 1.47% |
+| Not started | 6,886 | 45.58% |
 | **Total** | **15,107** | |
 
 Code matched: 1,231,280 of 3,330,556 bytes (36.97%).
@@ -189,6 +189,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
+| `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `ai/motion/wipeoutmotion` | 10 | 0 | 8 | 18 |
 | `be/be` | 10 | 0 | 2 | 12 |
@@ -202,7 +203,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/dnasman` | 9 | 1 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
-| `visualfx/snowfall` | 8 | 2 | 1 | 11 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
@@ -31908,7 +31908,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/snowfall`
 
-8 matching, 2 partial, 1 not started (11 total)
+8 matching, 3 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31922,6 +31922,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSnowFall::update` | Partial | 94.44% | 616 |
 | `cSnowBox::~cSnowBox(void)` | Matching | 90.00% | 40 |
 | `cSnowBox::resetWind` | Matching | 83.33% | 24 |
+| `cSnowBox::render(t4Matrix &, float, float, float)` | Partial | 80.78% | 840 |
 
 ### `visualfx/speedboostfx`
 

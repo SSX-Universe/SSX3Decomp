@@ -34,6 +34,25 @@ struct tWorldPainterSnowfallParameters {
     /* 0x3C */ float mFluffColourB;
 };
 
+// What cSnowBox::render hands to the graphics manager for one box (PSP layout). Size 0x90.
+struct tSnowBoxData {
+    /* 0x00 */ t4Vector mParticleOffset;
+    /* 0x10 */ t4Vector mColour; // R, G, B, A in 0..128 (a tARGB in the PSP build; retail copies it as a quadword)
+    /* 0x20 */ int mNumFlakes;
+    /* 0x24 */ int mRandSeed;
+    /* 0x28 */ int mRandSeed2;
+    /* 0x2C */ int mRandSeed3;
+    /* 0x30 */ float mMinX;
+    /* 0x34 */ float mMinY;
+    /* 0x38 */ float mMinZ;
+    /* 0x3C */ float mFlakeSize;
+    /* 0x40 */ float mMaxX;
+    /* 0x44 */ float mMaxY;
+    /* 0x48 */ float mMaxZ;
+    /* 0x4C */ float mBoxScale;
+    /* 0x50 */ t4Matrix mSnowBoxToWorldMatrix;
+};
+
 // One box of falling snow (PSP layout). Size 0xC0.
 class cSnowBox {
 public:
