@@ -245,6 +245,49 @@ INCLUDE_ASM("sound/ssxSpeech", func_0029FCC8);
 INCLUDE_ASM("sound/ssxSpeech", func_0029FF80__9cSSXAudioP6cRideri);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A02D8__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A02D8(cRider* rider)
+{
+    if (func_0029F0A0() && !ReplayMode()) {
+        bool finished = rider->PostFinishSec >= 0.0f;
+        if (finished) {
+            return;
+        }
+        bool other = false;
+        if (rider->isComputer() || !rider->Local) {
+            other = true;
+        }
+        if (other && GetFocusRider(-1) != rider) {
+            return;
+        }
+        if (GetSpeechSys()->func_002B0E28(0)) {
+            int speaker = func_0029F330(rider);
+            int kind = (func_002A3F90() || func_002A4040()) ? 1 : 3;
+            if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+                cBENewRaceInterface* newRace =
+                    static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+                int track = func_002A1E20(newRace->getLocation()->locationID);
+                if (track == 1) {
+                    if (GetSpeechSys()->func_002B1458(0, 0x2088, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
+                                              0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x2088), 2, speaker, kind);
+                    }
+                } else if (track == 2) {
+                    if (GetSpeechSys()->func_002B1458(0, 0x20A0, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
+                                              0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x20A0), 2, speaker, kind);
+                    }
+                } else {
+                    if (GetSpeechSys()->func_002B1458(0, 0x20A1, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f,
+                                              0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x20A1), 2, speaker, kind);
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A0560);
 
