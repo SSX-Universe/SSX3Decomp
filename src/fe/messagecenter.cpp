@@ -1,5 +1,7 @@
 #include "common.h"
 #include "fe/messagecenter.h"
+#include "main/game.h"
+#include "be/beintnewrace.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 #include "bx/hashname.h"
@@ -56,6 +58,17 @@ INCLUDE_ASM("fe/messagecenter", func_001E3460);
 INCLUDE_ASM("fe/messagecenter", func_001E34D8);
 
 INCLUDE_ASM("fe/messagecenter", func_001E3510__FUiUi);
+#ifdef SKIP_ASM
+// The message itself isn't stored here: on the world circuit, the first rider's new-message flag is raised and the
+// pending network error code is cleared.
+void func_001E3510(unsigned int titleId, unsigned int msgId)
+{
+    if (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
+        D_004A20CC = 0;
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->func_001475C0(0, true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", func_001E3570);
 

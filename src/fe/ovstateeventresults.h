@@ -24,6 +24,7 @@ class cOVState_FINAL_STANDINGS : public cOVState {
 public:
     cOVState_FINAL_STANDINGS(cUIEngine* engine, tOVStateEnum id);
     virtual ~cOVState_FINAL_STANDINGS();
+    virtual void onWidgetCreate(cUIThing* thing);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
 };

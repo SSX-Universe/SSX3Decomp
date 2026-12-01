@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,188 | 54.20% |
+| Matching | 8,191 | 54.22% |
 | Partial | 244 | 1.62% |
-| Not started | 6,675 | 44.18% |
+| Not started | 6,672 | 44.16% |
 | **Total** | **15,107** | |
 
-Code matched: 1,277,208 of 3,330,616 bytes (38.35%).
+Code matched: 1,277,480 of 3,330,616 bytes (38.36%).
 
 ## Per-file summary
 
@@ -51,8 +51,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetconfig` | 63 | 3 | 0 | 66 |
 | `fe/fememcard` | 64 | 0 | 3 | 67 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
+| `fe/festatenetmainmenu` | 57 | 3 | 28 | 88 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
-| `fe/festatenetmainmenu` | 56 | 3 | 29 | 88 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
 | `fe/festatenetmessenger` | 53 | 4 | 1 | 58 |
@@ -123,12 +123,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
+| `fe/ovstateeventresults` | 17 | 4 | 13 | 34 |
 | `fe/ovstatehud` | 21 | 0 | 8 | 29 |
 | `object/flexrailnode` | 20 | 1 | 5 | 26 |
 | `world/chunkresolve` | 20 | 1 | 4 | 25 |
 | `animation/animmodel` | 19 | 1 | 7 | 27 |
 | `animation/gameanimmap` | 20 | 0 | 2 | 22 |
-| `fe/ovstateeventresults` | 16 | 4 | 14 | 34 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistatestack` | 18 | 2 | 3 | 23 |
 | `network/commsystem` | 19 | 0 | 2 | 21 |
@@ -252,6 +252,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `camera/script/scriptalgorithms` | 7 | 0 | 4 | 11 |
 | `fe/fereal` | 7 | 0 | 4 | 11 |
+| `fe/messagecenter` | 7 | 0 | 55 | 62 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `input/inputmap` | 7 | 0 | 2 | 9 |
 | `input/ps2pad` | 6 | 1 | 1 | 8 |
@@ -279,7 +280,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/lazychasealgo` | 6 | 0 | 0 | 6 |
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
 | `fe/festateriderbio` | 6 | 0 | 2 | 8 |
-| `fe/messagecenter` | 6 | 0 | 56 | 62 |
 | `fe/ovstaterewardslist` | 6 | 0 | 3 | 9 |
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
 | `object/flexbridgenode` | 4 | 2 | 4 | 10 |
@@ -24942,7 +24942,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-56 matching, 3 partial, 29 not started (88 total)
+57 matching, 3 partial, 28 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24996,6 +24996,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(void)` | Matching | 93.89% | 72 |
 | `cFEStateNetQuickPlayPopup::onPopupEvent(cUIState *, unsigned int)` | Matching | 93.75% | 64 |
 | `cFEStateNetNews::cFEStateNetNews(void)` | Matching | 93.12% | 64 |
+| `cPopupInfo::cPopupInfo(void)` | Matching | 92.86% | 56 |
 | `cFEStateStats::func_001C4F58(char *, int)` | Partial | 89.35% | 192 |
 | `cFEStateOnlineAgreement::func_001A8E40(int, void *)` | Matching | 87.50% | 32 |
 | `cFEStateNetSSXWorld::onUpdate` | Matching | 87.50% | 32 |
@@ -25356,11 +25357,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/messagecenter`
 
-6 matching, 0 partial, 56 not started (62 total)
+7 matching, 0 partial, 55 not started (62 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001E3A78(int, bool)` | Matching | 100.00% | 80 |
+| `func_001E3510(unsigned int, unsigned int)` | Matching | 95.79% | 96 |
 | `cOVState_ViewPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `func_001E3408()` | Matching | 95.45% | 88 |
 | `func_001E3A30(int)` | Matching | 94.44% | 72 |
@@ -25383,7 +25385,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateeventresults`
 
-16 matching, 4 partial, 14 not started (34 total)
+17 matching, 4 partial, 13 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25396,6 +25398,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001E8FC0()` | Matching | 100.00% | 8 |
 | `cUnknownOVState473E00::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.95% | 80 |
 | `cUnknownOVState473D28::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.95% | 80 |
+| `cOVState_FINAL_STANDINGS::onWidgetCreate(cUIThing *)` | Matching | 96.33% | 120 |
 | `cOVState_HEAT_STANDINGS::onInputBegin(cUIInput *)` | Matching | 96.30% | 120 |
 | `cUnknownOVState473E00::handleEvent(int, void *)` | Partial | 91.67% | 48 |
 | `cUnknownOVState473D28::handleEvent(int, void *)` | Partial | 91.67% | 48 |

@@ -1,5 +1,7 @@
 #include "common.h"
 #include "fe/ovstateeventresults.h"
+#include "be/beintnewrace.h"
+#include "be/be.h"
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
@@ -66,6 +68,17 @@ INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__24cOVState_FINAL_STANDINGS
 INCLUDE_ASM("fe/ovstateeventresults", onGainTransition__24cOVState_FINAL_STANDINGSb);
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetCreate__24cOVState_FINAL_STANDINGSP8cUIThing);
+#ifdef SKIP_ASM
+// In a single event, the overlay menu starts on its second item.
+void cOVState_FINAL_STANDINGS::onWidgetCreate(cUIThing* thing)
+{
+    if (thing->getHashName() == GetHashValue32("overlayMenu")) {
+        if (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath() == kGAMEPATH_SINGLEEVENT) {
+            static_cast<cUIMenu*>(thing)->setSelectedByIndex(1);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onGainFocus__24cOVState_FINAL_STANDINGSP8cUIState);
 

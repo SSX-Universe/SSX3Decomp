@@ -1042,6 +1042,12 @@ void cFEStateNetNews::func_001DE868(cUIState* popup)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", __10cPopupInfo);
+#ifdef SKIP_ASM
+cPopupInfo::cPopupInfo()
+{
+    clear();
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", clear__10cPopupInfo);
 
