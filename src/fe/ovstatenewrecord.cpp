@@ -207,6 +207,15 @@ void cUnknownOVState4725C8::onCreateScreen()
 INCLUDE_ASM("fe/ovstatenewrecord", onGainTransition__21cUnknownOVState4725C8b);
 
 INCLUDE_ASM("fe/ovstatenewrecord", onWidgetMenu__21cUnknownOVState4725C8P7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cUnknownOVState4725C8::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+{
+    if (event == 6) {
+        return 0x101;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", onWidgetEvent__21cUnknownOVState4725C8P8cUIThingUi);
 

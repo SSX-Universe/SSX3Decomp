@@ -18,13 +18,13 @@
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="94" width="227.4" height="18" rx="4" class="done"/>
   <rect x="251.4" y="94" width="24.3" height="18" class="partial"/>
-  <text x="24" y="130" class="detail">1,279,088 of 3,330,616 bytes of code matched</text>
+  <text x="24" y="130" class="detail">1,279,104 of 3,330,616 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
-  <text x="616" y="158" class="pct" text-anchor="end">54.30%</text>
+  <text x="616" y="158" class="pct" text-anchor="end">54.31%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="168" width="321.5" height="18" rx="4" class="done"/>
   <rect x="345.5" y="168" width="9.5" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">8,203 of 15,107 functions matched · 242 partial</text>
+  <text x="24" y="204" class="detail">8,204 of 15,107 functions matched · 242 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">14.64%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>

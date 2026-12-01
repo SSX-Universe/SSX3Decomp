@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,203 | 54.30% |
+| Matching | 8,204 | 54.31% |
 | Partial | 242 | 1.60% |
-| Not started | 6,662 | 44.10% |
+| Not started | 6,661 | 44.09% |
 | **Total** | **15,107** | |
 
-Code matched: 1,279,088 of 3,330,616 bytes (38.40%).
+Code matched: 1,279,104 of 3,330,616 bytes (38.40%).
 
 ## Per-file summary
 
@@ -194,6 +194,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `bx/math3d` | 9 | 2 | 4 | 15 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
+| `fe/ovstatenewrecord` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 10 | 1 | 1 | 12 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
@@ -206,7 +207,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/be` | 10 | 0 | 2 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 2 | 12 |
-| `fe/ovstatenewrecord` | 10 | 0 | 6 | 16 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/floatingnode` | 10 | 0 | 0 | 10 |
 | `online/dnasman` | 9 | 1 | 1 | 11 |
@@ -25576,10 +25576,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatenewrecord`
 
-10 matching, 0 partial, 6 not started (16 total)
+11 matching, 0 partial, 5 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUnknownOVState4725C8::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cUnknownOVState4726A0::onGainFocus(cUIState *)` | Matching | 99.94% | 64 |
 | `cOVState_HEAT_PREEVENT::onUpdate` | Matching | 99.88% | 64 |
 | `cUnknownOVState4726A0::onUpdate` | Matching | 99.88% | 64 |
