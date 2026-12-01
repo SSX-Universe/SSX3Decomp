@@ -185,6 +185,41 @@ void cLookAtChaseAlgorithm::updateCamTargetLate(const cChaseSetup& setup, float 
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup);
+#ifdef SKIP_ASM
+// 96.44%: see docs/problematic_functions.md (camera/race/racealgorithms: setupCamDirection).
+// Turns the camera towards the rider's direction of travel: the faster the rider turns (filtered), the more
+// quickly the camera follows.
+void cLookAtChaseAlgorithm::setupCamDirection(cChaseSetup& setup)
+{
+    t4Vector direction;
+    if (setup.TargetSpeed > kph2cps(1.0f)) {
+        t4Vector velocity = Target->getVelocity();
+        if (velocity * velocity < 1.0f) {
+            velocity = LastDirectionVel;
+        }
+        LastDirectionVel = velocity;
+        float angle = angleInRadians(LastCamDir, LastDirectionVel);
+        angle -= 0.19082478f;
+        angle = angle >? 0.0f; // g++ max/min: retail's max.s and min.s
+        float turn = TurningPIDFilter.update(angle);
+        float blend = turn * 2.521413f;
+        blend = blend <? 1.0f;
+        blend = blend >? 0.0f;
+        blend = (1.0f - blend) * 0.039464056f + 0.9555266f;
+        if (Target->getRider()->isOnHalfPipeCourse()) {
+            blend = EA::Math::fSqrt(EA::Math::fSqrt(blend));
+        }
+        t4Vector travel = (1.0f / setup.TargetSpeed) * setup.TVel;
+        t4Vector smoothed;
+        // asymptote in the PSP build
+        LastCamDir = direction = smoothed = LastCamDir * blend + travel * (1.0f - blend);
+    } else {
+        direction = LastCamDir;
+    }
+    direction.normalizeInPlace();
+    setup.CameraDirection = direction;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff);
 #ifdef SKIP_ASM
@@ -461,6 +496,29 @@ void cLookAtChaseAlgorithm::updateSlowSpeedCam(const cChaseSetup& setup, float s
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateRailCam__21cLookAtChaseAlgorithmRC11cChaseSetupff);
+#ifdef SKIP_ASM
+// Follows the rider along a rail: moves the camera towards the spot behind the target, smoothing the move.
+void cLookAtChaseAlgorithm::updateRailCam(const cChaseSetup& setup, float height, float smoothness)
+{
+    t4Vector newPos;
+    if (setup.TargetSpeed > 0.0f) {
+        t4Vector move = CamTargetPos - Position;
+        float dist = ~move;
+        move = setup.TVel;
+        move *= dist / ~move; // makeLength in the PSP build
+        move -= height * t4Vector::ZAxis;
+        newPos = CamTargetPos - move;
+    } else {
+        newPos = Position;
+    }
+    t4Vector move = newPos - Position;
+    t4Vector railMove = setup.RailSliding ? move : t4Vector::Zero;
+    t4Vector smoothed;
+    LastRailMove = smoothed = LastRailMove * smoothness + railMove * (1.0f - smoothness);
+    Position += smoothed;
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", func_00164868__Fv);
 #ifdef SKIP_ASM
@@ -662,6 +720,79 @@ void cLookAtChaseAlgorithm::calcLookVectorFromPitchAndHeading(t4Vector* look)
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", snap__21cLookAtChaseAlgorithmi);
+#ifdef SKIP_ASM
+// Puts the camera straight behind the rider for this view and resets all the smoothing state.
+void cLookAtChaseAlgorithm::snap(int viewIndex)
+{
+    if (viewIndex != Target->getRider()->getAIIndex()) {
+        return;
+    }
+    t4Vector front = Target->getFront();
+    t4Vector velocity = Target->getVelocity();
+    LastViewScalar = 1.0f;
+    SecondsSinceLastHandplant = 10.0f;
+    FramesSinceHandplant = 5000;
+    LastHeight = 0.0f;
+    DoingHalfPipeCam = false;
+    HalfPipeCamInitialized = false;
+    LastRailMove = t4Vector::Zero;
+    LastHalfPipeMove = t4Vector::Zero;
+    LastHalfPipeDistCorrection = t4Vector::Zero;
+    LastCamDir = front;
+    LastDrop = getRestDrop();
+    ExtraBoostDist = 0.0f;
+    LastBoostWarp = 0.0f;
+    LastLookaheadSkew = t4Vector::ZAxis % front;
+    LastCameraSwing = 0.0f;
+    AirCamSetupCountdown = -1;
+    JiggleFrameCount = 0;
+    BoostingLastFrame = false;
+    AirSplineScalar = 0.0f;
+    ApplyingAirFunc = false;
+    LastCrouchFactor = 0.0f;
+    LastTargetCrouchFactor = 0.0f;
+    LastAirPositionDelta = 0.0f;
+    LastAirTargetDelta = 0.0f;
+    LastFullAirPositionDelta = 0.0f;
+    LastFullAirTargetDelta = 0.0f;
+    HitGroundSinceStartingAirFunc = true;
+    ViewCamLastFactor = 0.0f;
+    ApplyingFullAirFunc = false;
+    AirExitSmoothness = 0.92f;
+    VerticalJumpFactor = 1.0f;
+    LastAirFrame = 0;
+    HalfPipeBlendOutTimeLeft = 0.0f;
+    HalfPipeBlendOutLastLook = t4Vector::Zero;
+    HalfPipeCrossBlendFullTime = 0.0f;
+    HalfPipeCrossBlendTime = 0.0f;
+    LastSlowVelocity = velocity;
+    SlowCamEnterLook = 250.0f * front;
+    SlowCamState = static_cast<eCamAttributeBlendState>(1);
+    SlowCamBlend = 0.5f;
+    LastHorizontalMoveLen = 0.0f;
+    LastEnemyPullback = 0.0f;
+    LastOriginalVel = Target->getFront();
+    ShakingLastFrame = false;
+    ShakeBlendOutTime = 0.0f;
+    LastHandplantRise = 0.0f;
+    DoSnap = false;
+    SteerTime = 0.0f;
+    // cPIDFilter::reset(0.0f), expanded in place: retail inlines it here although the constructor calls it
+    // (see problematic_functions.md)
+    cPIDFilter* filter = &TurningPIDFilter;
+    filter->NextFreeIndex = 0;
+    for (int i = 0; i < cPIDFilter::kHistorySize; i++) {
+        filter->InputHistory[i] = 0.0f;
+        filter->ResultHistory[i] = 0.0f;
+        filter->Difference[i] = 0.0f;
+    }
+    LastDirectionVel = 2.0f * Target->getFront();
+    LastHorizontalVel = velocity;
+    LastHorizontalVel.z = 0.0f; // setz in the PSP build
+    update();
+    doRaceCamFinalPhase(true);
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", snapCurrent__21cLookAtChaseAlgorithm);
 #ifdef SKIP_ASM
