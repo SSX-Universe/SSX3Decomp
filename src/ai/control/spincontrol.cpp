@@ -286,24 +286,23 @@ float cSpinControl::getFlipSpinInputAng(bool& noInput) const
 
 INCLUDE_ASM("ai/control/spincontrol", getInvertScale__C12cSpinControl);
 #ifdef SKIP_ASM
-// 93.92%: float register allocation differs (docs/problematic_functions.md)
 float cSpinControl::getInvertScale() const
 {
     float scale = EA::Math::fAbs(minradian(CurFlip)) * (1.0f / EA::Math::kPi);
-    return EA::Math::fMax(scale - 0.5f, 0.0f) * 2.0f;
+    return ((scale - 0.5f) >? 0.0f) * 2.0f; // >? because EA::Math::fMax does not match
 }
 #endif
 
 INCLUDE_ASM("ai/control/spincontrol", getOffAxisScale__C12cSpinControl);
 #ifdef SKIP_ASM
-// 98.08%: float register allocation differs (docs/problematic_functions.md)
 float cSpinControl::getOffAxisScale() const
 {
     float scale = EA::Math::fAbs(minradian(CurSpin)) * (2.0f / EA::Math::kPi);
     if (scale > 1.0f) {
         scale = 2.0f - scale;
     }
-    return EA::Math::fMax(scale - 0.25f, 0.0f) * (1.0f / 0.75f);
+    scale = (scale - 0.25f) >? 0.0f; // >? because EA::Math::fMax does not match
+    return scale * (1.0f / 0.75f);
 }
 #endif
 
