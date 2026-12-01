@@ -5773,6 +5773,7 @@ func_00294F78__9cSSXAudioi = 0x00294F78; //type:func
 func_00295028__9cSSXAudioii = 0x00295028; //type:func
 func_00295208__9cSSXAudio = 0x00295208; //type:func
 func_00295628__9cSSXAudioiiiii = 0x00295628; //type:func
+CollisionSound__9cSSXAudioPC6cRiderP15tInstanceRecordi = 0x00296088; //type:func
 func_00296308__Fv = 0x00296308; //type:func
 WipeoutHit__9cSSXAudioP6cRider = 0x00296310; //type:func
 WipeoutSlideStart__9cSSXAudioP15cWipeoutControl = 0x00296868; //type:func

@@ -94,6 +94,7 @@ public:
     void PlayIconSound(eIconType type, cRider* rider, float volume);
     void Lift(cRider* rider);
     void WallCollision(cRider* rider); // PSP name
+    void CollisionSound(const cRider* rider, tInstanceRecord* inst, int mesh); // PSP name
     void OnFinishEvent(cRider* rider); // PSP name
     void UpdateAudioWorldPainter(cRider* rider); // PSP name
     void BoostBar(cRider* rider, float bar, float amount);
