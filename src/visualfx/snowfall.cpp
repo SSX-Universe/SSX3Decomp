@@ -1,6 +1,8 @@
 #include "common.h"
 #include "visualfx/snowfall.h"
 #include "bx/memman.h"
+#include "bx/appman.h"
+#include "eamath.h"
 #include "bx/bxutil.h"
 #include "ai/ai.h"
 #include "camera/camera.h"
@@ -69,6 +71,57 @@ cSnowBox::~cSnowBox()
 #endif
 
 INCLUDE_ASM("visualfx/snowfall", update__8cSnowBoxRC31tWorldPainterSnowfallParameters);
+#ifdef SKIP_ASM
+void cSnowBox::update(const tWorldPainterSnowfallParameters& params)
+{
+    switch (mSnowBoxType) {
+    case eSnowBoxFlake:
+        mOpacity = params.mFlakeColourA;
+        mColourR = params.mFlakeColourR;
+        mColourG = params.mFlakeColourG;
+        mColourB = params.mFlakeColourB;
+        mNumFlakes = static_cast<int>(params.mFlakeRatio * 500.0f);
+        mWindScale = params.mFlakeWindRatio * 500.0f;
+        mFlakeSize = params.mFlakeSize;
+        break;
+    case eSnowBoxFluff:
+        mOpacity = params.mFluffColourA;
+        mColourR = params.mFluffColourR;
+        mColourG = params.mFluffColourG;
+        mColourB = params.mFluffColourB;
+        mNumFlakes = static_cast<int>(params.mFluffRatio * 6.0f);
+        mWindScale = params.mFluffWindRatio * 250.0f;
+        break;
+    }
+    float timeDiff = 1.0f / static_cast<float>(TheAppMan->TimerHz);
+    mCurrentTimeToWindChange -= timeDiff;
+    if (mCurrentTimeToWindChange < 0.0f) {
+        mWindLast = mWindNext;
+        float windSin;
+        float windCos;
+        cSinCosTable::sincos(deg2rad(params.mWindRotation), windSin, windCos);
+        t4Vector windBase(mWindScale * windCos, mWindScale * windSin, 0.0f, 0.0f);
+        mWindNext = t4Vector(windBase.x * (1.0f - params.mSnowFlurries) + params.mSnowFlurries * FXRand(-mWindScale, mWindScale),
+                             windBase.y * (1.0f - params.mSnowFlurries) + params.mSnowFlurries * FXRand(-mWindScale, mWindScale),
+                             params.mSnowFlurries * FXRand(-mWindScale, mWindScale), 0.0f);
+        mCurrentTimeToWindChange = mTotalTimeToWindChange = FXRand(1.0f, 5.0f);
+        if (mResetWind) {
+            mWindLast = mWindNext;
+            mResetWind = false;
+        }
+    }
+    float windBlend = mCurrentTimeToWindChange / mTotalTimeToWindChange;
+    mOffset += (mWindNext * (1.0f - windBlend) + mWindLast * windBlend) * timeDiff;
+    mOffset += t4Vector::ZAxis * (mGravity * params.mGravityMultiplier * timeDiff);
+    float x = mOffset.x;
+    float y = mOffset.y;
+    float z = mOffset.z;
+    BringIntoRange(x, mBoxScale);
+    BringIntoRange(y, mBoxScale);
+    BringIntoRange(z, mBoxScale);
+    mOffset = t4Vector(x, y, z, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("visualfx/snowfall", updateForCameraPosition__8cSnowBoxRC8t4Vector);
 #ifdef SKIP_ASM
