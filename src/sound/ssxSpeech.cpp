@@ -10,6 +10,7 @@
 #include "ai/airpredictor.h"
 #include "ai/ridermetrix.h"
 #include "main/ssxapp.h"
+#include "scripter/ssxscriptengine.h"
 #include "main/gamemodeman.h"
 #include "sound/bankmonitor.h"
 #include "sound/streamsys.h"
@@ -403,6 +404,82 @@ void cSSXAudio::func_002A02D8(cRider* rider)
 INCLUDE_ASM("sound/ssxSpeech", func_002A0560);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A0A30__9cSSXAudioP6cRiderT1ii);
+#ifdef SKIP_ASM
+void cSSXAudio::func_002A0A30(cRider* attacker, cRider* victim, int arg3, int knockdown)
+{
+    if (func_0029F0A0()) {
+        bool playing = ScriptEngine->mPlayingNISList != keNISList_Num;
+        if (playing || ReplayMode()) {
+            return;
+        }
+        if (attacker->getCheatIdentity() || victim->getCheatIdentity()) {
+            return;
+        }
+        bool finished = attacker->PostFinishSec >= 0.0f;
+        if (finished) {
+            return;
+        }
+        bool otherFinished = victim->PostFinishSec >= 0.0f;
+        if (otherFinished) {
+            return;
+        }
+        bool riderAway = false;
+        if (attacker->isComputer() || !attacker->Local) {
+            riderAway = true;
+        }
+        bool otherAway = false;
+        if (victim->isComputer() || !victim->Local) {
+            otherAway = true;
+        }
+        cRider* focus = GetFocusRider(-1);
+        if (riderAway && otherAway && attacker != focus && victim != focus) {
+            return;
+        }
+        func_0029F660(victim, 0, 1);
+        tUnknownSpeechSys* speech = GetSpeechSys();
+        if (speech->func_002B0E28(0)) {
+            bool otherSeen = CameraInRange(victim->getPosition(), D_004A36D8) >= 0;
+            bool riderSeen = CameraInRange(attacker->getPosition(), D_004A36D8) >= 0;
+            if (!otherSeen && !riderSeen) {
+                return;
+            }
+            int speaker = func_0029F330(attacker);
+            int listener = func_0029F330(victim);
+            if (!knockdown && !arg3) {
+                int type = func_002A1820(attacker, victim);
+                if (type == 2) {
+                    if (speech->func_002B1458(0, 0x208F, reinterpret_cast<int>(victim), victim->getIdentity(),
+                                              0.0f, 0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x208F), 2, listener, 3);
+                    }
+                    if (speech->func_002B1458(0, 0x208A, reinterpret_cast<int>(attacker), attacker->getIdentity(),
+                                              0.0f, 0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x208A), 2, speaker, 3);
+                    }
+                } else if (type == 1) {
+                    if (speech->func_002B1458(0, 0x207E, reinterpret_cast<int>(victim), victim->getIdentity(),
+                                              0.0f, 0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x207E), 2, listener, 3);
+                    }
+                    if (speech->func_002B1458(0, 0x208A, reinterpret_cast<int>(attacker), attacker->getIdentity(),
+                                              0.0f, 0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x208A), 2, speaker, 3);
+                    }
+                } else if (type == 0) {
+                    if (speech->func_002B1458(0, 0x2078, reinterpret_cast<int>(victim), victim->getIdentity(),
+                                              0.0f, 0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x2078), 2, listener, 3);
+                    }
+                    if (speech->func_002B1458(0, 0x208E, reinterpret_cast<int>(attacker), attacker->getIdentity(),
+                                              0.0f, 0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x208E), 2, speaker, 3);
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A0E70__9cSSXAudioP6cRideri);
 #ifdef SKIP_ASM
