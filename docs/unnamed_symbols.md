@@ -307,7 +307,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - input/inputmap: `0x00320D50` `func_00320D50__9cInputMapPCc` (const char* fileName): loads a whole file, passes it to cInputMap::loadMapFile and frees the buffer.
 - `0x0028E8C0` `cSSXAudio::func_0028E8C0(int code, int unknown)` (sound/ssxmusic): handles NIS and travel music codes (19 arrival, 20 travel); called by func_0028E888 with (19, 1).
 - fe: `0x00441B14` `D_00441B14` (int, not small data), cleared by cFEStateLodge::onCreateScreen before it changes the music state (the PSP clears a byte at +7 of an unnamed object there).
-- main/aivisualeffectsmenu: `0x004D1C88` `D_004D1C88` (cAvalancheMenu), the page that cAIVisualEffectsMainMenu's "Avalanche Effects" item opens.
 - `0x004A4540` `D_004A4540` (gp+0x1450, main/ssxapp): set by cSSXApp::parseCommandLine to 1 when -nohud cleared cSSXApp+0x64, else 0.
 - `0x0045AFE8` `D_0045AFE8` (int[3][4]): the collectibles targets per peak and medal that cBERewardInterface::calculateNextCollectiblesLevel reads.
 - fe/festatecareerstats: `func_001F60E0` and `func_001F6490` (cFEStateCareerStats members): fill the race (page 1) and freestyle (page 2) lists; setupMenuFocus calls them.
@@ -637,7 +636,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - Free `func_001E25D8(gameEvent, location, rank)`, `func_001E1EB8()` and `func_001E1550()` (still asm, in _Unknown): career message checks that `cBEScoreInterface::processRiderRanking` runs on game path 0. 0x1E25D8 dispatches on events 4 and 5; 0x1E1550 looks up the human rider's character. The argument lists come from the call site.
 - `cBECharProfileDB::func_00152460(location, gameEvent, score)` (still asm, be/bedbprofile): stores the score in the event's score table slot if it beats the saved one, and returns whether it did. processEventRiderStats keeps the result in `bNewHighScore`.
-- main/aivisualeffectsmenu: `func_00250CB0(int, int)` is the file's static initialiser/destroyer (called by the global constructor and destructor stubs func_00251690/func_002516B0 with 1/0 and 0xFFFF). It builds about 55 t4Vector globals at D_004D1908-D_004D1C78 (16 bytes apart, from .lit4 constants), probably file-static vectors defined in a shared header that each including unit copies, plus the menu objects D_004D1C88 (cAvalancheMenu) and the main menu. Matching it needs that header's statics identified first.
+- main/aivisualeffectsmenu: `func_00250CB0(int, int)` is the file's static initialiser/destroyer (GCC's `__static_initialization_and_destruction_0`; called by the global constructor and destructor stubs func_00251690/func_002516B0, GCC's `_GLOBAL_$I$`/`$D$`, with 1/0 and 0xFFFF). It builds include/cfm_sav.h's file-static colours (D_004D1908-D_004D1C78) and world painter region types, plus the file static `__AvalancheMenu` (0x004D1C88, PSP name). Paired with retail through config/static_inits.txt (docs/decomp_workflow.md).
 - main/loadscreens: `cFELoadScreen::func_00233640(int kind)` loads the front end loading screen's pictures (it opens data/ui/charpic.big); cFELoadScreen::load calls it with 1 for the hint screen and 2 for the plain one. No name in the PSP (cFELoadScreen has no such method there).
 
 ## render/ps2bezierman (2026-12-01, w2)

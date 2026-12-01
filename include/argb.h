@@ -7,8 +7,9 @@ struct tRGB;
 // known yet. Only the members used by decompiled code are declared.
 struct tARGB {
     tARGB() {}
-    // By reference: retail takes the address of the second temporary (cResetControl::gainFocus).
-    tARGB(const float& a, const float& r, const float& g, const float& b) : A(a), R(r), G(g), B(b) {}
+    // By value: retail builds temporaries with `sw zero` stores (cDebugFE::render, cFEStateUberTrick::onWidgetEvent,
+    // the cfm_sav.h statics). cResetControl::gainFocus matches either way.
+    tARGB(float a, float r, float g, float b) : A(a), R(r), G(g), B(b) {}
     inline tARGB(const tRGB& rgb); // alpha 1
     float& operator[](int channel) { return (&A)[channel]; }  // 0 alpha, 1 red, 2 green, 3 blue
     void set(float a, float r, float g, float b)

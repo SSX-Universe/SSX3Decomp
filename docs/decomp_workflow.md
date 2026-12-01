@@ -236,6 +236,13 @@ example, when you replace a stub header they included).
   the build compiler is SN V1.36 patched to fire its `vec_mark` peephole (scripts/patch_vecmark.py), as
   EA's compiler did. Retail then keeps only the loop's `li N; li -1` setup. decomp.me's compiler isn't
   patched, so its scratches still show the loop; trust `check_func.py`. See docs/notes/compiler_versions.md.
+- **Static initialisers get random names.** GCC 2.95 names a unit's initialiser
+  `__static_initialization_and_destruction_0` and its stubs `_GLOBAL_$I$`/`$D$<file><random>`, so objdiff
+  can't pair them with retail's `func_` placeholders. To decompile one, add a line `<unit> <initialiser>
+  <$I stub> <$D stub>` to `config/static_inits.txt` and rerun `configure.py -a`. That unit's `obj/current`
+  object is then compiled with `scripts/rename_static_init.py`, which gives the three symbols the retail names.
+  Units without a line build exactly as before, and the linked ELF never changes. Shared file statics (such as
+  `include/cfm_sav.h`'s colours) are defined only under `SKIP_ASM`.
 - **`bool` is 4 bytes** with this compiler (loads and stores of `bool` members are `lw`/`sw`).
 - **Inline virtual functions are emitted at the end of the translation unit** that emits the vtable. That's
   why some small methods, such as `cMenuItem::zeroValue`, sit after the rest of a file's code.

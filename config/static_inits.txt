@@ -1,0 +1,2 @@
+# unit  initialiser  $I stub  $D stub   (see scripts/rename_static_init.py)
+main/aivisualeffectsmenu func_00250CB0 func_00251690 func_002516B0

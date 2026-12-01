@@ -116,6 +116,37 @@ _ASM_RE = re.compile(r'INCLUDE_(?:ASM|RODATA)\("([^"]+)",\s*([^)\s]+)\s*\)')
 _dep_cache: Dict[str, Set[str]] = {}
 
 
+def static_init_units() -> Set[str]:
+    """The units (src paths without .cpp) listed in config/static_inits.txt. NTSC only: the table holds
+    NTSC placeholder names, so the PAL builds never use it."""
+    table = ROOT / "config" / "static_inits.txt"
+    if VERSION != "us" or not table.exists():
+        return set()
+    units = set()
+    for line in table.read_text().splitlines():
+        fields = line.split("#", 1)[0].split()
+        if len(fields) == 4:
+            units.add(fields[0])
+    return units
+
+
+STATIC_INIT_UNITS = static_init_units()
+
+
+def cpp_current_rule(src_paths) -> str:
+    """The rule for a C++ unit's -DSKIP_ASM object: cpp_ee_as_sti for a unit with a static_inits.txt entry
+    (its object's static initialiser names get rewritten), plain cpp_ee_as for everything else."""
+    src = Path(src_paths[0]) if src_paths else None
+    if src is not None and src.suffix == ".cpp":
+        try:
+            unit = (ROOT / src).resolve().relative_to(ROOT / "src").with_suffix("").as_posix()
+        except ValueError:
+            unit = None
+        if unit in STATIC_INIT_UNITS:
+            return "cpp_ee_as_sti"
+    return "cpp_ee_as"
+
+
 def source_deps(path: str) -> List[str]:
     """Everything a source file's objects depend on besides itself: the headers it includes (transitively,
     resolved like the compiler's -I list) and the asm files its INCLUDE_ASM/INCLUDE_RODATA lines pull in.
@@ -330,6 +361,15 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         command=f"{COMPILE_CXX_RULE} $cflags -o $out && {cross}strip $out -N dummy-symbol-name",
     )
 
+    # The same, for the units listed in config/static_inits.txt: their static initialiser and its two
+    # stubs get the retail placeholder names, so objdiff pairs them (see scripts/rename_static_init.py).
+    ninja.rule(
+        "cpp_ee_as_sti",
+        description="cpp $in",
+        command=f"{COMPILE_CXX_RULE} $cflags -o $out && {cross}strip $out -N dummy-symbol-name"
+        " && python3 scripts/rename_static_init.py $in $out",
+    )
+
     ninja.rule(
         "ld",
         description="link $out",
@@ -378,7 +418,8 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         elif isinstance(seg, splat.segtypes.common.cpp.CommonSegCpp):
             if dual_objects:
                 t = build(entry.object_path, entry.src_paths, "cpp", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cpp_ee_as", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
+                      out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
                 if link_too:
                     link_copy(entry, t)
             else:

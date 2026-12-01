@@ -1233,7 +1233,6 @@ void cDebugFE::update()
 
 INCLUDE_ASM("fe/debugfe", render__8cDebugFE);
 #ifdef SKIP_ASM
-// 91.24%, see docs/problematic_functions.md: the clear colour temporary is built differently.
 bool cDebugFE::render()
 {
     if (!cGraphicsMan::TheGraphicsMan->IsRenderReady()) {

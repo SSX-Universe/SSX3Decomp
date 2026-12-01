@@ -123,6 +123,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/festatenetconfig | `func_001B4CD8__17cFEStateNetConfig` | 94.98% | equivalent | Registers (the loaded count and the loop bound) and the order of the last two stores in the no-settings branch and at the end. Tried: a count local, name pointer placements, store orders |
 | fe/festatenetchallenge | `func_001B1B98__29cFEStateOnlineCharacterSelectiib` | 96.27% | equivalent | The char digit adds three shift instructions; with an int digit retail's instructions match less well (92.86%): retail keeps one widget name pointer on the stack, ours in a saved register. Tried: declaration and assignment orders, a shared loop counter, number inside the loop |
 | ui/uimenu | `onInput__7cUIMenuPC8cUIInput` | 98.0% | equivalent | Retail tests the inlined cUIThing::isEnabled and isHorizontal as bool values (sra/andi, xori/andi). With both defined in the class in uithing.h the function MATCHES, but _Unknown/cUIThing_isEnabled and cUIThing_isHorizontal define them out of line, so this needs those two stubs folded into the header (a split with #pragma implementation). Tried casts, == 0, ^ 1 and negated forms on the mAttr reads |
+| main/aivisualeffectsmenu | `func_00250CB0` | 97.87% | equivalent | The static initialiser (paired through config/static_inits.txt). Identical once linked: only 3 stores differ in spelling, where retail's splat left the %lo raw in a memory operand (`swc1 fv0, 0x1b28(v1)` against `%lo(_7cfm_sav$...)(v1)`), which match_rules' raw-%lo rule doesn't cover (it only takes a trailing immediate). The 3 statics are named in symbol_addrs.txt. A match_rules change for raw `0xNNNN(reg)` offsets would make it MATCH (checker change, needs the user) |
 
 <!--
 Template for the details section of an entry:
@@ -596,12 +597,6 @@ copy assignment, ++i. The tail needed t3Vector::operator=(const t4Vector&) (the 
 t3Vector::operator=(const t3vect&) there).
 
 
-## cDebugFE::render (fe/debugfe, 0x0017FBF0), 91.24%
-`render__8cDebugFE`. Same behaviour. Only the clear colour differs: retail stores the tARGB temporary's zero channels
-with `sw zero`, reloads R into $f20 and uses it for all three tRGB channels and the later 0.0f arguments; ours keeps
-0.0f in a float register while building the temporaries. Tried: tRGB(tARGB(...)) with the by-reference tARGB
-constructor (the PSP's calls), an implicit conversion, tRGB(0, 0, 0) (82.59%), a named tARGB, assigning the four
-tARGB members in several orders (best 92.55%) and a separate tRGB local.
 ## object/splinemodifier: `updateIntersectInfo__15cSplineModifierR14tIntersectInfo` (99.08%)
 
 Behaves like retail. Only the two sq stores of the Transform * angVel copy come in the other order (retail
@@ -1264,15 +1259,6 @@ Same code; ours is 0x10 shorter because GCC cross-jumps case 5's `push(next)` in
 tail, while retail keeps both. Tried: case 6 as `if (!previous) return;` and as `if (previous) { push; break; }
 return;`. The cases are in retail's block order (5, 6, 1, 2, 7, 8).
 
-## fe/festatecharsetup: `onWidgetEvent__17cFEStateUberTrickP8cUIThingUi` (99.12%)
-Same code. Two differences:
-- Case 6 resets the deselected trick's colour to black. Retail builds the tARGB temporary with `sw zero` stores
-  after loading the vtable, i.e. a temporary constructed in the argument by a constructor that takes its floats by
-  value. include/argb.h only has the by-reference constructor (cResetControl::gainFocus needs it), which stores the
-  zeros through an FPU register. Tried: set() on a local (right stores, wrong order), the tRGB constructor, a
-  by-value inline helper (adds a copy). Changing the shared constructor needs all 13 users rechecked.
-- In case 5, the delay-slot copy of `lui %hi(cBENewRaceInterface::newRace + 0x49)` loses its +0x49 addend in ours
-  (same bytes once linked; case 1's identical copy keeps it).
 
 ## fe/festatenetcreate: func_001B7E40__21cFEStateNetAccountMemi (94%)
 
