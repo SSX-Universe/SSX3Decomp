@@ -1904,7 +1904,87 @@ int cSSXAudio::func_002A4718()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A4770);
+INCLUDE_ASM("sound/ssxSpeech", func_002A4770__9cSSXAudio);
+#ifdef SKIP_ASM
+// Plays one of the queued announcements, avoiding the one played last when there is a choice (unnamed).
+int cSSXAudio::func_002A4770()
+{
+    if (Unknown57F8) {
+        Unknown57F8 = 0;
+        int queued[3];
+        for (int i = 2; i >= 0; i--) {
+            queued[i] = 0;
+        }
+        int count = 0;
+        if (Unknown57FC) {
+            if (!Unknown5800) {
+                queued[0] = 1;
+                count++;
+            }
+            if (Unknown5804 >= 5) {
+                queued[1] = 1;
+                count++;
+            }
+            int limit;
+            if (func_002A40E0(Unknown5810)) {
+                limit = 0x1B;
+            } else if (func_002A4158(Unknown5810)) {
+                limit = 0x1B;
+            } else {
+                limit = func_002A4238(Unknown5810) ? 0x1B : 0x18;
+            }
+            if (Unknown5808 >= limit) {
+                queued[2] = 1;
+                count++;
+            }
+        }
+        Unknown57FC = 0;
+        if (!count) {
+            if (Unknown6254 && Unknown5814 != 0x17) {
+                if (func_002A3FD8(Unknown5814)) {
+                    func_002A2E50(0);
+                } else if (func_002A4030(Unknown5814)) {
+                    func_002A23D0(Unknown5814);
+                } else {
+                    func_002A24B0(Unknown5814);
+                }
+                return 1;
+            }
+        } else {
+            if (count >= 2) {
+                if (Unknown580C != -1) {
+                    if (queued[Unknown580C]) {
+                        queued[Unknown580C] = 0;
+                        count--;
+                    }
+                }
+            }
+            int choice = -1;
+            int pick = ((*Unknown118)->SndRand() & 0x7FFF) * count / 0x7FFFu + 1;
+            while (pick > 0) {
+                choice++;
+                if (queued[choice]) {
+                    pick--;
+                }
+            }
+            switch (choice) {
+            case 0:
+                func_002A2938();
+                break;
+            case 1:
+                func_002A2CF0(Unknown5810);
+                break;
+            case 2:
+                func_002A2DA0(Unknown5810);
+                break;
+            }
+            Unknown580C = choice;
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A49E8__9cSSXAudio);
 #ifdef SKIP_ASM
