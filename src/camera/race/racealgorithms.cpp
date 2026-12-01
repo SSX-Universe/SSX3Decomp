@@ -1318,6 +1318,23 @@ void cLookAtChaseAlgorithm::snapCurrent()
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", calcPose__21cLookAtChaseAlgorithm);
+#ifdef SKIP_ASM
+// The camera's pose: at Position, turned by the pitch about Y and then the heading about Z. The rotation is stored
+// inverted (tquat::invert in the PSP build: the conjugate).
+void cLookAtChaseAlgorithm::calcPose()
+{
+    t4Matrix m;
+    Position.w = 1.0f;
+    m.setIdentity();
+    m.translate(Position);
+    m.preRotate(t4Vector::YAxis, -Pitch);
+    m.preRotate(t4Vector::ZAxis, -Heading);
+    CalculatedPose = tPose(m);
+    tquat q;
+    q = tQuaternion(CalculatedPose.Q.w, -CalculatedPose.Q.x, -CalculatedPose.Q.y, -CalculatedPose.Q.z);
+    CalculatedPose.Q = q;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", getPose__21cLookAtChaseAlgorithm);
 #ifdef SKIP_ASM
