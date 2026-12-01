@@ -99,7 +99,7 @@ public:
     tUnknownBoltRecord0C* func_0014DC10(int charID);
     int func_0014DC40(int charID);                   // records in Unknown010
     tUnknownBoltRecord0C* func_0014DC50(int charID); // the character's records in Unknown010, or 0
-    int func_0014D608(int charID, int key, tUnknownCharBolt** list, int depth, int all); // not decompiled yet
+    int func_0014D608(int charID, int key, tUnknownCharBolt** list, int depth, int all);
 
     /* 0x000 */ char* Unknown000; // delete[]d with the tables
     /* 0x004 */ tUnknownCharBolt* mpCharBolts;
