@@ -488,6 +488,7 @@ public:
     void func_002A45C0();
     void func_002A4660(int value, int frags, int ubers, bool unknown);
     int func_002A1BD8(int value, int unknown);
+    void func_002A0560(cRider* rider, cRider* other); // a close pass (unnamed)
     int func_002A1D48(cRider* rider); // the rider's identity bit
     int func_002A1FA0(cRider* rider);
     void func_002A2018();
