@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,211 | 54.35% |
-| Partial | 243 | 1.61% |
-| Not started | 6,653 | 44.04% |
+| Matching | 8,217 | 54.39% |
+| Partial | 244 | 1.62% |
+| Not started | 6,646 | 43.99% |
 | **Total** | **15,107** | |
 
-Code matched: 1,279,992 of 3,330,616 bytes (38.43%).
+Code matched: 1,281,112 of 3,330,616 bytes (38.46%).
 
 ## Per-file summary
 
@@ -265,6 +265,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/beziercache` | 7 | 0 | 3 | 10 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
+| `visualfx/boardwakefx` | 5 | 2 | 1 | 8 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
 | `ai/aigroup` | 6 | 0 | 1 | 7 |
 | `ai/control/handplantcontrol` | 5 | 1 | 1 | 7 |
@@ -305,7 +306,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
 | `visualfx/boardtrailfx` | 4 | 1 | 2 | 7 |
-| `visualfx/boardwakefx` | 4 | 1 | 3 | 8 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
@@ -329,6 +329,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `ui/uislider` | 2 | 1 | 1 | 4 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
+| `visualfx/dynamicsprayfx` | 3 | 0 | 17 | 20 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
 | `visualfx/speedboostfx` | 3 | 0 | 3 | 6 |
 | `ai/control/ubergrindcontrol` | 2 | 0 | 2 | 4 |
@@ -343,6 +344,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/conveyornode` | 2 | 0 | 0 | 2 |
 | `object/counternode` | 2 | 0 | 0 | 2 |
 | `render/bezierman` | 2 | 0 | 1 | 3 |
+| `shape/cmn/shpgetoffset` | 2 | 0 | 5 | 7 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
@@ -29101,7 +29103,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpgetoffset`
 
-0 matching, 0 partial, 7 not started (7 total)
+2 matching, 0 partial, 5 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B4448` | Matching | 100.00% | 16 |
+| `func_003B4218` | Matching | 97.11% | 152 |
 
 ### `shape/cmn/shpisclut`
 
@@ -30788,13 +30795,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/boardwakefx`
 
-4 matching, 1 partial, 3 not started (8 total)
+5 matching, 2 partial, 1 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBoardWakeFX::createSeg(tSurfData const *, t4Vector const &)` | Matching | 99.99% | 784 |
 | `cBoardWakeFX::reset` | Matching | 99.96% | 400 |
+| `cBoardWakeFX::cBoardWakeFX(int)` | Matching | 99.66% | 536 |
 | `cBoardWakeFX::~cBoardWakeFX(void)` | Matching | 98.52% | 392 |
+| `cBoardWakeFX::render` | Partial | 97.80% | 632 |
 | `cBoardWakeFX::fillCurrentSeg(t4Vector const &, t4Vector const &, float)` | Partial | 95.98% | 808 |
 | `cBoardWakeFX::cWakeParams::Clear` | Matching | 91.67% | 48 |
 
@@ -30861,7 +30870,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/dynamicsprayfx`
 
-0 matching, 0 partial, 20 not started (20 total)
+3 matching, 0 partial, 17 not started (20 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cDynamicSprayFX::func_002DF3B0` | Matching | 100.00% | 152 |
+| `cDynamicSprayFX::func_002DF448` | Matching | 100.00% | 136 |
+| `cDynamicSprayFX::func_002E24D0` | Matching | 96.88% | 128 |
 
 ### `visualfx/fog`
 
