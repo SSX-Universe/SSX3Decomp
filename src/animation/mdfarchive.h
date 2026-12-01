@@ -35,6 +35,10 @@ struct tMdfArchive {
 // A loaded MDF model archive: model headers plus packed model data. Same layout as the PSP build.
 class cMdfArchive {
 public:
+    int getNumModelParts() const;
+    bool findModelPart(const char* name) const;
+    const tMdfModelHeader* getModelPartPtr(const char* name) const;
+    const tMdfModelHeader* getModelPartPtrByIndex(int index) const;
     tMdfModelHeader* getModelPart(const char* name) const;
     tMdfModelHeader* getModelPartByIndex(int index) const;
 
