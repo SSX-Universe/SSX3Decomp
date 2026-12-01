@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,894 | 52.25% |
-| Partial | 212 | 1.40% |
-| Not started | 7,001 | 46.34% |
+| Matching | 7,908 | 52.35% |
+| Partial | 214 | 1.42% |
+| Not started | 6,985 | 46.24% |
 | **Total** | **15,107** | |
 
-Code matched: 1,183,584 of 3,330,556 bytes (35.54%).
+Code matched: 1,186,688 of 3,330,556 bytes (35.63%).
 
 ## Per-file summary
 
@@ -96,8 +96,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/rideranimbase` | 32 | 1 | 0 | 33 |
 | `replay/frame` | 33 | 0 | 1 | 34 |
 | `fe/ovstates` | 30 | 2 | 5 | 37 |
+| `be/bedbbolt` | 29 | 2 | 4 | 35 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
-| `be/bedbbolt` | 29 | 1 | 5 | 35 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `ui/uiscreen` | 30 | 0 | 3 | 33 |
 | `fe/ovstatepause` | 29 | 0 | 5 | 34 |
@@ -107,6 +107,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 28 | 0 | 6 | 34 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
 | `camera/cameraalgorithms` | 26 | 1 | 4 | 31 |
+| `world/worldview` | 26 | 1 | 0 | 27 |
 | `online/lobbyman` | 23 | 3 | 186 | 212 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
@@ -121,11 +122,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatehud` | 21 | 0 | 8 | 29 |
 | `main/gamestate` | 21 | 0 | 0 | 21 |
 | `object/flexrailnode` | 20 | 1 | 5 | 26 |
+| `world/chunkresolve` | 20 | 1 | 4 | 25 |
 | `animation/gameanimmap` | 20 | 0 | 2 | 22 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistatestack` | 18 | 2 | 3 | 23 |
-| `world/chunkresolve` | 19 | 1 | 5 | 25 |
-| `world/worldview` | 20 | 0 | 7 | 27 |
 | `be/beintscore` | 19 | 0 | 4 | 23 |
 | `network/commsystem` | 19 | 0 | 2 | 21 |
 | `object/crowdman3d` | 16 | 3 | 3 | 22 |
@@ -143,6 +143,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/world` | 18 | 0 | 1 | 19 |
 | `main/gamemodehandler` | 13 | 4 | 1 | 18 |
 | `render/font` | 16 | 1 | 4 | 21 |
+| `ui/uiengine` | 17 | 0 | 0 | 17 |
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ai/control/spincontrol` | 14 | 2 | 3 | 19 |
 | `be/bedbprofile` | 15 | 1 | 3 | 19 |
@@ -167,7 +168,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/movieplayer` | 14 | 0 | 5 | 19 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uidef` | 14 | 0 | 2 | 16 |
-| `ui/uiengine` | 14 | 0 | 3 | 17 |
 | `ui/uitext` | 14 | 0 | 1 | 15 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
@@ -299,6 +299,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostnode` | 3 | 1 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `render/ps2bezierman` | 4 | 0 | 15 | 19 |
+| `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
@@ -23810,7 +23811,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbbolt`
 
-29 matching, 1 partial, 5 not started (35 total)
+29 matching, 2 partial, 4 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23830,6 +23831,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownBoltDB::func_0014DC50(int)` | Matching | 100.00% | 48 |
 | `cUnknownBoltDB::func_0014D240` | Matching | 98.65% | 296 |
 | `cUnknownBoltDB::func_0014D7E8(int, int, tUnknownCharBolt **, int, int)` | Matching | 98.61% | 288 |
+| `cUnknownBoltDB::func_0014D068` | Partial | 98.60% | 472 |
 | `cUnknownBoltDB::func_0014DB40(int, int, int, int *)` | Matching | 97.92% | 192 |
 | `cUnknownBoltDB::func_0014D558(int, int)` | Matching | 97.73% | 176 |
 | `cUnknownBoltDB::func_0014C320` | Matching | 97.62% | 168 |
@@ -29213,7 +29215,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2scratchpad`
 
-0 matching, 0 partial, 4 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownScratchpadRing::func_0038F598(int, int)` | Matching | 100.00% | 208 |
+| `tUnknownScratchpadRing::func_0038F668(char *, int)` | Matching | 93.75% | 64 |
+| `tUnknownScratchpadRing::func_0038F560(int)` | Matching | 92.86% | 56 |
+| `tUnknownScratchpadRing::func_0038F6A8` | Matching | 90.00% | 40 |
 
 ### `render/screentint`
 
@@ -30809,7 +30818,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiengine`
 
-14 matching, 0 partial, 3 not started (17 total)
+17 matching, 0 partial, 0 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30817,6 +30826,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIEngine::cUIEngine(void)` | Matching | 100.00% | 104 |
 | `cUIEngine::update` | Matching | 100.00% | 64 |
 | `cUITextureBank::getElementByHashname(unsigned int)` | Matching | 100.00% | 56 |
+| `cUITextureBank::getTextureByHashname(unsigned int)` | Matching | 100.00% | 56 |
 | `cUIFontInterface::getFontByHashName(unsigned int)` | Matching | 100.00% | 72 |
 | `cUIFontInterface::addFontEntry(int, char *, unsigned int)` | Matching | 100.00% | 56 |
 | `cUIFontInterface::loadFonts` | Matching | 99.77% | 176 |
@@ -30825,8 +30835,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIEngine::addScreenByHashName(cUIState *, unsigned int, cUIScreen *)` | Matching | 98.46% | 312 |
 | `cUIEngine::~cUIEngine(void)` | Matching | 98.08% | 208 |
 | `cUITextureBank::~cUITextureBank(void)` | Matching | 97.88% | 192 |
+| `cUIFontInterface::setData(tUIFontTableHeader *)` | Matching | 96.88% | 128 |
 | `cUIFontInterface::purgeFonts` | Matching | 96.67% | 120 |
 | `cUIEngine::loadFile(char const *)` | Matching | 96.56% | 128 |
+| `cUIEngine::render3D` | Matching | 87.50% | 32 |
 
 ### `ui/uigroup`
 
@@ -30996,7 +31008,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIStateStack::checkForState(char)` | Matching | 100.00% | 128 |
-| `func_0039ECA8()` | Matching | 100.00% | 8 |
+| `cUIStateStack::render3D` | Matching | 100.00% | 8 |
 | `cUIStateStack::func_0039F200(cUIState *)` | Matching | 100.00% | 56 |
 | `cUIStateStack::pushExplicit(cUIState *)` | Matching | 100.00% | 88 |
 | `cUIStateStack::pushPopup(cUIState *)` | Matching | 100.00% | 144 |
@@ -31906,12 +31918,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/chunkresolve`
 
-19 matching, 1 partial, 5 not started (25 total)
+20 matching, 1 partial, 4 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cChunkResolve::resolveModel(tModelRecord *)` | Matching | 100.00% | 72 |
 | `cChunkResolve::resolveParticleModelHeirarchy(tParticleModelRecord *)` | Matching | 100.00% | 224 |
+| `cChunkResolve::resolveParticleInstance(tParticleInstanceRecord *)` | Matching | 100.00% | 88 |
 | `cChunkResolve::resolveSpline(tSplineRecord *)` | Matching | 100.00% | 168 |
 | `cChunkResolve::resolveCollideModel(tResourceID, tCollideModelRecord *)` | Matching | 100.00% | 464 |
 | `cChunkResolve::unresolveLight(tLightRecord *)` | Matching | 100.00% | 56 |
@@ -32038,7 +32051,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldview`
 
-20 matching, 0 partial, 7 not started (27 total)
+26 matching, 1 partial, 0 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32050,12 +32063,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldView::getFocus(eStreamFocusID, t4Vector &, float &)` | Matching | 100.00% | 144 |
 | `cWorldView::getTestFocus(eStreamFocusID, t4Vector &, float &)` | Matching | 100.00% | 144 |
 | `cWorldView::isSectionLoaded(unsigned int)` | Matching | 100.00% | 56 |
+| `cWorldView::loadSection(unsigned int, float)` | Matching | 100.00% | 144 |
 | `cWorldView::activateSection(unsigned int)` | Matching | 100.00% | 112 |
-| `cWorldView::loadSection(unsigned int, float)` | Matching | 99.72% | 144 |
+| `cWorldView::deactivateSection(unsigned int)` | Matching | 100.00% | 72 |
+| `cWorldView::getWorldBoundBox` | Matching | 100.00% | 8 |
+| `cWorldView::recursiveTreeFocus(tBxBSPNode *, eStreamFocusID, bool)` | Matching | 99.99% | 688 |
+| `cWorldView::update` | Matching | 99.73% | 768 |
+| `cWorldView::getDistanceToBox(t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 99.15% | 472 |
+| `cWorldView::recursiveIsValid(tBxBSPNode *, tBoundBox const &, bool &)` | Matching | 99.06% | 424 |
 | `cWorldView::refreshStreamFocus(eStreamFocusID)` | Matching | 98.32% | 240 |
 | `cWorldView::reset` | Matching | 98.08% | 208 |
-| `cWorldView::unloadSection(unsigned int)` | Matching | 96.56% | 128 |
+| `cWorldView::unloadSection(unsigned int)` | Matching | 96.88% | 128 |
 | `cWorldView::~cWorldView(void)` | Matching | 94.44% | 72 |
+| `cWorldView::isBoxValid(tBoundBox const &)` | Partial | 93.21% | 248 |
 | `cWorldView::cWorldView(void)` | Matching | 92.86% | 56 |
 | `cWorldView::getSectionName(unsigned int)` | Matching | 92.86% | 56 |
 | `cWorldView::isSectionUnLoaded(unsigned int)` | Matching | 92.86% | 56 |
