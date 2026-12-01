@@ -84,7 +84,7 @@ public:
 // A page of the debug front end.
 class cDebugScreen {
 public:
-    virtual ~cDebugScreen();
+    virtual ~cDebugScreen() {} // inline on the PS2 (no out-of-line copy)
     virtual void update();
     virtual void draw();
 };
@@ -130,29 +130,35 @@ public:
     /* 0x134 */ cCommandMenuItem AbortItem;
 };
 
-// A menu of personas to delete (name from the mangled symbols). Only the callback is declared.
+// A menu of personas to delete (name from the mangled symbols). Size 0x1F8.
 template <class TCallback>
 class DeletePersonaMenu : public cMenu {
 public:
     virtual tMIR onCommand(cMenuItem* item, int command);
 
+    // Item types from the constructor; plain descriptive names.
     /* 0x130 */ TCallback Callback;
+    /* 0x134 */ cNullMenuItem TitleItem;
+    /* 0x150 */ cSpaceMenuItem SpaceItem;
+    /* 0x168 */ cCommandMenuItem PersonaItems[4];
 };
 
-// A menu that asks for a new persona's name (name from the mangled symbols). Only the callback and the
-// name's text item are declared.
+// A menu that asks for a new persona's name (name from the mangled symbols). Size 0x1B8.
 template <class TCallback>
 class CreatePersonaMenu : public cMenu {
 public:
     CreatePersonaMenu(const TCallback& callback);
     virtual tMIR onCommand(cMenuItem* item, int command);
 
+    // Item types from the constructor; plain descriptive names.
     /* 0x130 */ TCallback Callback;
-    /* 0x134 */ char Unknown134[0x34];
+    /* 0x134 */ cNullMenuItem TitleItem;
+    /* 0x150 */ cSpaceMenuItem SpaceItem;
     /* 0x168 */ cTextMenuItem NameItem;
+    /* 0x194 */ cCommandMenuItem CreateItem;
 };
 
-// The personas menu (name from the mangled symbols). Only the select callback is declared.
+// The personas menu (name from the mangled symbols). Size 0x5E0.
 template <class TSelect, class TCreate, class TDelete>
 class PersonaMenu : public cMenu {
 public:
@@ -160,23 +166,32 @@ public:
     virtual tMIR onCommand(cMenuItem* item, int command);
     void func_001DB418(LobbyMan* lobby); // unnamed; rebuilds the items from the lobby's personas
 
-    /* 0x130 */ char Unknown130[0x3B0];
+    // Item types from the constructor; plain descriptive names.
+    /* 0x130 */ CreatePersonaMenu<TCreate> CreateMenu;
+    /* 0x2E8 */ DeletePersonaMenu<TDelete> DeleteMenu;
     /* 0x4E0 */ TSelect SelectCallback;
-    /* 0x4E4 */ char Unknown4E4[0xFC]; // size 0x5E0 (cDebugLobbyScreen's layout)
+    /* 0x4E4 */ cNullMenuItem TitleItem;
+    /* 0x500 */ cSpaceMenuItem SpaceItem;
+    /* 0x518 */ cCommandMenuItem PersonaItems[4];
+    /* 0x5A8 */ cSubMenuItem CreateItem; // opens CreateMenu
+    /* 0x5C4 */ cSubMenuItem DeleteItem; // opens DeleteMenu
 };
 
-// A menu with two text items for an account's details (name from the mangled symbols). Only the callback and
-// the two text items are declared.
+// A menu with two text items for an account's details (name from the mangled symbols). Size 0x1FC.
 template <class TCallback>
 class AccountDetailsMenu : public cMenu {
 public:
     AccountDetailsMenu(const TCallback& callback);
     virtual tMIR onCommand(cMenuItem* item, int command);
 
+    // Item types from the constructor; plain descriptive names.
     /* 0x130 */ TCallback Callback;
-    /* 0x134 */ char Unknown134[0x34];
+    /* 0x134 */ cNullMenuItem TitleItem;
+    /* 0x150 */ cSpaceMenuItem SpaceItem;
     /* 0x168 */ cTextMenuItem FirstItem;
     /* 0x194 */ cTextMenuItem SecondItem;
+    /* 0x1C0 */ cCommandMenuItem DoneItem;
+    /* 0x1E4 */ cPopMenuItem BackItem;
 };
 
 // A lobby room's menu (name from the mangled symbols). Only the two callbacks are declared. Item ID -2 is
@@ -188,9 +203,13 @@ public:
     virtual tMIR onCommand(cMenuItem* item, int command);
     void updateusers(LobbyMan* lobby); // name from the mangled symbol
 
+    // Item types from the constructor; plain descriptive names.
     /* 0x130 */ TSelect SelectCallback;
     /* 0x134 */ TChat ChatCallback;
-    /* 0x138 */ char Unknown138[0x3B8]; // size 0x4F0 (cDebugLobbyScreen's layout)
+    /* 0x138 */ cNullMenuItem TitleItem; // "Room Occupants"
+    /* 0x154 */ cSpaceMenuItem SpaceItem;
+    /* 0x16C */ cCommandMenuItem UserItems[24];
+    /* 0x4CC */ cCommandMenuItem ChatItem; // "Chat"; size 0x4F0
 };
 
 // The accept (item 0) or decline (item 1) menu for a challenge (name from the mangled symbols). Only the two
@@ -201,39 +220,58 @@ public:
     ChallengeResponseMenu(const TAccept& accept, const TDecline& decline);
     virtual tMIR onCommand(cMenuItem* item, int command);
 
+    // Item types from the constructor; plain descriptive names.
     /* 0x130 */ TAccept AcceptCallback;
     /* 0x134 */ TDecline DeclineCallback;
-    /* 0x138 */ char Unknown138[0x4C];
-    /* 0x184 */ const char* Unknown184; // the challenging player's name
-    /* 0x188 */ char Unknown188[0x64]; // size 0x1EC (cDebugLobbyScreen's layout)
+    /* 0x138 */ cNullMenuItem TitleItem; // "You've been Challenged!"
+    /* 0x154 */ cNullMenuItem ByItem;    // "by"
+    /* 0x170 */ cNullMenuItem NameItem;  // its caption is the challenging player's name
+    /* 0x18C */ cSpaceMenuItem SpaceItem;
+    /* 0x1A4 */ cCommandMenuItem AcceptItem;  // "Accept"
+    /* 0x1C8 */ cCommandMenuItem DeclineItem; // "Decline"; size 0x1EC
 };
 
-// The account menu (name from the mangled symbols). Only its size (0x594) is known.
+// The account menu (name from the mangled symbols). Size 0x594.
 template <class TCreate, class TLogin>
 class AccountMenu : public cMenu {
 public:
     AccountMenu(const TCreate& create, const TLogin& login);
 
-    /* 0x130 */ char Unknown130[0x464];
+    // Item types from the constructor; plain descriptive names.
+    /* 0x130 */ AccountDetailsMenu<TCreate> CreateMenu;
+    /* 0x32C */ AccountDetailsMenu<TLogin> LoginMenu;
+    /* 0x528 */ cNullMenuItem TitleItem;
+    /* 0x544 */ cSpaceMenuItem SpaceItem;
+    /* 0x55C */ cSubMenuItem CreateItem; // opens CreateMenu
+    /* 0x578 */ cSubMenuItem LoginItem;  // opens LoginMenu
 };
 
-// The lobby's room list (name from the mangled symbols). Only its size (0x318) is known.
+// The lobby's room list (name from the mangled symbols). Size 0x318.
 template <class TCallback>
 class LobbyMenu : public cMenu {
 public:
     LobbyMenu(const TCallback& callback);
     void updaterooms(LobbyMan* lobby); // name from the mangled symbol
 
-    /* 0x130 */ char Unknown130[0x1E8];
+    // Item types from the constructor; plain descriptive names.
+    /* 0x130 */ TCallback Callback;
+    /* 0x134 */ cNullMenuItem TitleItem; // "Select Room"
+    /* 0x150 */ cSpaceMenuItem SpaceItem;
+    /* 0x168 */ cCommandMenuItem RoomItems[12];
 };
 
-// The lobby's chat page (name from the mangled symbols). Only its size (0x38C) is known.
+// The lobby's chat page (name from the mangled symbols). Size 0x38C.
 template <class TCallback>
 class ChatMenu : public cMenu {
 public:
     ChatMenu(const TCallback& callback);
 
-    /* 0x130 */ char Unknown130[0x25C];
+    // Item types from the constructor; plain descriptive names.
+    /* 0x130 */ TCallback Callback;
+    /* 0x134 */ cNullMenuItem TitleItem; // "Chat Menu"
+    /* 0x150 */ cSpaceMenuItem SpaceItem;
+    /* 0x168 */ cTextMenuItem TextItem; // "Enter Chat:"
+    /* 0x194 */ cCommandMenuItem MessageItems[14];
 };
 
 // The debug lobby page (class name from the PAL build's mangled template names).

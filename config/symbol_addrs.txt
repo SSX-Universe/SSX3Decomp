@@ -10697,6 +10697,7 @@ _vt$17cDebugLobbyScreen = 0x0046D350;
 _vt$7cRealFE = 0x0046D7C0;
 _vt$18cUILocaleInterface = 0x0046D848; // size:0x28
 _vt$15cPrivateMessage = 0x0046D8C0;
+_vt$12cDebugScreen = 0x0046D948;
 _vt$10cAppModule = 0x0046D970;
 _vt$17cUISoundInterface = 0x0046DD60;
 _vt$17cOVState_AUTOSAVE = 0x00471F80;
