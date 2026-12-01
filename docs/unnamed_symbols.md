@@ -593,3 +593,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - ui/uipair: `D_004A5A58` is a cUISoundInterface object that cUIPair::onInput uses when the engine has no sound interface.
 - intersect/worldsphere: `func_003300F8(a, b)` returns minus the four-component dot product of its vectors (the plane offset
   of a normal and a point); only cWorldSphere::isIntersectingPlane (0x330360) calls it.
+- `func_003512C0__12cInstanceManG11tResourceID` (0x003512C0, _Unknown): cInstanceMan lookup by tResourceID, tried by cReplayFramePtr::readReplayInstance before the world resource (placeholder).

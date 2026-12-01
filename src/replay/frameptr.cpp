@@ -1,6 +1,11 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "replay/frameptr.h"
+#include "world/worldcache.h"
+#include "world/world.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
+#include "object/instancenode.h"
 #include "realmem.h"
 #include "huff.h"
 
@@ -111,13 +116,75 @@ bool cReplayFramePtr::loadBlock(char** data, tFramePtrSave* save)
 }
 #endif
 
-INCLUDE_ASM("replay/frameptr", func_0026EB48);
+INCLUDE_ASM("replay/frameptr", readReplayInstance__15cReplayFramePtr);
+#ifdef SKIP_ASM
+tInstanceRecord* cReplayFramePtr::readReplayInstance()
+{
+    tInstanceRecord* instance = 0;
+    tResourceID id;
+    unsigned int invalid = 0xFFFFFFFF;
+    id.m_ID = invalid;
+    read(reinterpret_cast<char*>(&id), sizeof(id));
+    if (id != tResourceID::Invalid()) {
+        instance = SSXApp->Game->InstanceMan->func_003512C0(id);
+        if (!instance) {
+            instance = cWorld::m_pTheWorld->getInstanceResource(id);
+        }
+    }
+    return instance;
+}
+#endif
 
-INCLUDE_ASM("replay/frameptr", func_0026EC08);
+INCLUDE_ASM("replay/frameptr", readReplayInstance__15cReplayFramePtrP13cInstanceNode);
+#ifdef SKIP_ASM
+// Also gives the instance back its node and its saved flags.
+tInstanceRecord* cReplayFramePtr::readReplayInstance(cInstanceNode* node)
+{
+    tInstanceRecord* instance = 0;
+    tUnknownReplayInstance save;
+    unsigned int invalid = 0xFFFFFFFF;
+    save.Id.m_ID = invalid;
+    read(reinterpret_cast<char*>(&save), sizeof(save));
+    if (save.Id != tResourceID::Invalid()) {
+        instance = cWorld::m_pTheWorld->getInstanceResource(save.Id);
+        instance->m_pActiveNode = node;
+        instance->m_iFlags = (instance->m_iFlags & 0xFFFF0300) | (save.Flags & 0xFCFF);
+    }
+    return instance;
+}
+#endif
 
-INCLUDE_ASM("replay/frameptr", func_0026ECD8);
+INCLUDE_ASM("replay/frameptr", writeReplayInstance__15cReplayFramePtrPC15tInstanceRecord);
+#ifdef SKIP_ASM
+void cReplayFramePtr::writeReplayInstance(const tInstanceRecord* record)
+{
+    tResourceID id;
+    unsigned int invalid = 0xFFFFFFFF;
+    id.m_ID = invalid;
+    if (record) {
+        id = record->m_RID;
+    }
+    write(reinterpret_cast<const char*>(&id), sizeof(id));
+}
+#endif
 
-INCLUDE_ASM("replay/frameptr", func_0026ED28);
+INCLUDE_ASM("replay/frameptr", writeReplayInstance__15cReplayFramePtrP13cInstanceNode);
+#ifdef SKIP_ASM
+void cReplayFramePtr::writeReplayInstance(cInstanceNode* node)
+{
+    tUnknownReplayInstance save;
+    unsigned int invalid = 0xFFFFFFFF;
+    save.Id.m_ID = invalid;
+    tInstanceRecord* record = node->Instance;
+    if (record) {
+        save.Id = record->m_RID;
+        save.Flags = record->m_iFlags;
+    } else {
+        save.Flags = 0;
+    }
+    write(reinterpret_cast<const char*>(&save), sizeof(save));
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", putFrameBlock__15cReplayFramePtrb);
 #ifdef SKIP_ASM

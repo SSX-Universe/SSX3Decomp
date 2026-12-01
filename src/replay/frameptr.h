@@ -4,6 +4,7 @@
 #include "common.h"
 #include "bx/replayframe.h"
 #include "object/objnode.h"
+#include "wscript/wscriptman.h"
 
 class cInstanceNode;
 struct tInstanceRecord;
@@ -29,6 +30,12 @@ struct tNumObj {
     /* 0x4 */ int Flags;
 };
 
+// A node's instance as saved in a replay frame: which one it is and its flags (no source name). Size 0x8.
+struct tUnknownReplayInstance {
+    /* 0x0 */ tResourceID Id;
+    /* 0x4 */ unsigned short Flags;
+};
+
 // The first part of every saved object node state. Size 0x4.
 class cTypeObjNodeState {
 public:
@@ -46,6 +53,10 @@ public:
     cReplayFramePtr();
     virtual void write(const char* data, int size);
     virtual void read(char* data, int size);
+    virtual tInstanceRecord* readReplayInstance();
+    virtual tInstanceRecord* readReplayInstance(cInstanceNode* node);
+    virtual void writeReplayInstance(const tInstanceRecord* record);
+    virtual void writeReplayInstance(cInstanceNode* node);
     virtual ~cReplayFramePtr() {} // slot 7, after the six cBxReplayFrame slots
 
     void initBlock(int size);
