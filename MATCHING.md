@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,723 | 51.12% |
-| Partial | 191 | 1.26% |
-| Not started | 7,193 | 47.61% |
+| Matching | 7,725 | 51.14% |
+| Partial | 192 | 1.27% |
+| Not started | 7,190 | 47.59% |
 | **Total** | **15,107** | |
 
-Code matched: 1,126,280 of 3,330,556 bytes (33.82%).
+Code matched: 1,127,448 of 3,330,556 bytes (33.85%).
 
 ## Per-file summary
 
@@ -69,11 +69,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 44 | 0 | 5 | 49 |
 | `fe/festatecharequip` | 37 | 7 | 3 | 47 |
 | `render/particle` | 38 | 6 | 2 | 46 |
+| `camera/race/racealgorithms` | 37 | 5 | 6 | 48 |
 | `online/sharedloginman` | 41 | 0 | 4 | 45 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
-| `camera/race/racealgorithms` | 35 | 4 | 9 | 48 |
 | `camera/trigger/triggeralgorithms` | 39 | 0 | 15 | 54 |
 | `fe/debugfe` | 38 | 1 | 14 | 53 |
 | `main/loadscreens` | 39 | 0 | 6 | 45 |
@@ -24810,7 +24810,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/racealgorithms`
 
-35 matching, 4 partial, 9 not started (48 total)
+37 matching, 5 partial, 6 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24832,7 +24832,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001635E8()` | Matching | 99.50% | 8 |
 | `func_001635F0()` | Matching | 99.50% | 8 |
 | `func_00164870()` | Matching | 99.50% | 8 |
+| `cLookAtChaseAlgorithm::snap(int)` | Matching | 99.43% | 712 |
 | `cLookAtChaseAlgorithm::updateViewCam(cChaseSetup const &, float, float, float, float)` | Matching | 99.18% | 488 |
+| `cLookAtChaseAlgorithm::updateRailCam(cChaseSetup const &, float, float)` | Matching | 99.12% | 456 |
 | `cLookAtChaseAlgorithm::updatePitchBlending(float, float, float, float)` | Partial | 99.10% | 656 |
 | `cLookAtChaseAlgorithm::updateRotation(float)` | Matching | 98.91% | 368 |
 | `cLookAtChaseAlgorithm::updateHandplant(cChaseSetup const &, float, float, float, float, float, float, float, float)` | Matching | 98.90% | 368 |
@@ -24843,6 +24845,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::updateFollowDistance(cChaseSetup const &, float, float, float, float, float, float, float)` | Partial | 97.55% | 328 |
 | `cLookAtChaseAlgorithm::updateAlgorithm(bool)` | Matching | 96.67% | 120 |
 | `cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 96.67% | 120 |
+| `cLookAtChaseAlgorithm::setupCamDirection(cChaseSetup &)` | Partial | 96.44% | 920 |
 | `cLookAtChaseAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
 | `func_001673B8(void*, ...)` | Matching | 93.75% | 64 |
 | `cPIDFilter::reset(float)` | Matching | 91.67% | 48 |
