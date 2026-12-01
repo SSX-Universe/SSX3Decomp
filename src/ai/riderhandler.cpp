@@ -317,7 +317,7 @@ INCLUDE_ASM("ai/riderhandler", resetRiderFX__13cRiderHandler);
 void cRiderHandler::resetRiderFX()
 {
     cBoardWakeFX::reset();
-    cBoardSparkFX::func_002DAA78();
+    cBoardSparkFX::reset();
     cBoardTrailFX::reset();
     cSpeedBoostFX::reset();
     cTrickBoostFX::func_002EADC0();
@@ -368,7 +368,7 @@ void cRiderHandler::renderRiderFX()
         return;
     }
     cBoardWakeFX::render();
-    cBoardSparkFX::func_002DB478();
+    cBoardSparkFX::render();
     cBoardTrailFX::func_002EA480();
     cSpeedBoostFX::func_002E7A10();
     cTrickBoostFX::func_002EB198();
