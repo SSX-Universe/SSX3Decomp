@@ -48,6 +48,32 @@ cTriggerAlgorithm::~cTriggerAlgorithm()
 #endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", snap__17cTriggerAlgorithmi);
+#ifdef SKIP_ASM
+// 99.07%: one float load is scheduled earlier (see docs/problematic_functions.md).
+void cTriggerAlgorithm::snap(int viewIndex)
+{
+    if (viewIndex == Target->getRider()->getAIIndex()) {
+        t4Vector pos;
+        t4Vector dir;
+        t4Vector look;
+        pos = Target->getPosition();
+        dir = Target->getFront();
+        pos += t4Vector::ZAxis * HeightOffset;
+        pos += dir * LeadDistance;
+        Heading = minradian(EA::Math::fATan2(dir.y, dir.x));
+        Pitch = minradian(EA::Math::fATan2(dir.z, ~t2Vector(dir)) * -PitchMultiplier + deg2rad(-PitchOffset));
+        float sinH, cosH, sinP, cosP;
+        EA::Math::fSinCos(Heading, sinH, cosH);
+        EA::Math::fSinCos(-Pitch, sinP, cosP);
+        look.x = cosP * cosH;
+        look.y = cosP * sinH;
+        look.z = -sinP;
+        look.w = 0.0f;
+        Position = pos - look * IdealDist;
+        update();
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", snapCurrent__17cTriggerAlgorithm);
 #ifdef SKIP_ASM

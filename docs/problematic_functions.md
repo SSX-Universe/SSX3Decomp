@@ -1392,3 +1392,8 @@ Same instructions, but retail's vector temporaries sit at other stack slots (the
 ours) and its first float loads are ordered LastEvaluatedTime, TotalTime, then Speed after the Position copy. Tried: a `delta` local and a
 `result` local (retail seems to have both, but the frame then grows by 0x10: 93.7%), moving the Position copy before the Speed load, a
 local for the advanced time (that one helped: 86% to 94%).
+## camera/trigger/triggeralgorithms: `snap__17cTriggerAlgorithmi` (99.07%)
+Same instructions and the same 0xC0-byte frame. Retail loads LeadDistance (0x74) after the first `pos += ZAxis * HeightOffset`
+has been stored; ours hoists that float load ahead of the store (6 instructions earlier). Tried: a local float for it, writing
+`pos = pos + ...` (98.6%, bigger frame). Declaring `look` up front (before the vector temporaries) is what fixes the frame; the
+pitch is `fATan2(...) * -PitchMultiplier + deg2rad(-PitchOffset)`.
