@@ -22,11 +22,10 @@ struct tUnknownCharBolt {
     /* 0x10 */ signed char Unknown10;
     /* 0x11 */ char Unknown11[0x3];
     /* 0x14 */ const char* mName; // a string ID or a name
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ char Unknown1C[0xC];
+    /* 0x18 */ const char* Unknown18[4]; // strings, by the loader
     /* 0x28 */ const char* Unknown28; // a file name, by its use
     /* 0x2C */ const char* Unknown2C; // the model file name
-    /* 0x30 */ char Unknown30[0x4];
+    /* 0x30 */ const char* Unknown30; // a string
     /* 0x34 */ int Unknown34; // flags
 
     int getBoltID() { return BoltID; } // the name is in the prototype's assert strings
@@ -61,7 +60,7 @@ public:
     ~cUnknownBoltDB();
     // Counts each character's bolts and notes where they start.
     void func_0014C2B0();
-    void func_0014BE70(); // not decompiled yet
+    void func_0014BE70(); // reads the tables from the file
     void func_0014C320();
     void func_0014C3C8();
     void func_0014C488();
@@ -105,7 +104,7 @@ public:
     /* 0x008 */ tUnknownBoltRecord08* Unknown008;
     /* 0x00C */ tUnknownBoltRecord0C* Unknown00C;
     /* 0x010 */ tUnknownBoltRecord0C* Unknown010;
-    /* 0x014 */ int Unknown014;
+    /* 0x014 */ char* Unknown014; // the string table
     /* 0x018 */ char* Unknown018;
     /* 0x01C */ int mTotalNumCharBolts;
     /* 0x020 */ int Unknown020; // records in Unknown008
@@ -123,6 +122,11 @@ public:
     /* 0x464 */ int Unknown464[30];
     /* 0x4DC */ short* Unknown4DC[30]; // by bolt ID: the bolt's index
 };
+
+// The tables' file name, "data/char/boltps2.dat" (small data; unnamed).
+extern const char* D_004A11CC;
+// The memory tracker name of the file buffer, "BoltsFile".
+extern const char D_0045A600[];
 
 // The one bolt table (see docs/unnamed_symbols.md).
 extern cUnknownBoltDB D_004A6750;
