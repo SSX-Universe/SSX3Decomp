@@ -22,6 +22,7 @@ class cFEStatePeakRoom : public cUIState {
 public:
     cFEStatePeakRoom(cUIEngine* engine, char userNum, int peakNum);
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
@@ -38,7 +39,8 @@ public:
     /* 0x0A8 */ cUIIcon* mpMedalsCheckMark[5];
     /* 0x0BC */ cUIIcon* mpMedalsCrossMark[5];
     /* 0x0D0 */ cUIText* mpHelpText;
-    /* 0x0D4 */ char Unknown0D4[0x8];
+    /* 0x0D4 */ const cTextureElement* mpCheckElem;
+    /* 0x0D8 */ const cTextureElement* mpNoCheckElem;
     /* 0x0DC */ int mCharID;
     /* 0x0E0 */ int mPeakNum;
 };
@@ -48,6 +50,7 @@ class cFEStateMountainRoom : public cFEState {
 public:
     cFEStateMountainRoom(cUIEngine* engine, char userNum);
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onGainFocus(cUIState* state);
     virtual void onUpdate();
@@ -60,8 +63,7 @@ public:
     void showPassFront(); // shows the pass, and its front when that texture is loaded
     bool isPassVisible() { return mpPassGroup && mpPassGroup->isVisible(); }
     bool isPassFrontVisible() { return isPassVisible() && mpPassFrontGroup && mpPassFrontGroup->isVisible(); }
-    // Unnamed (see docs/unnamed_symbols.md).
-    void func_001D3340();
+    void updateMarkers();
 
     /* 0x048 */ cUIThing* mpPassGroup;
     /* 0x04C */ cUIThing* mpPassFrontGroup;
@@ -104,6 +106,7 @@ class cFEStateTrophyRoom : public cUIState {
 public:
     cFEStateTrophyRoom(cUIEngine* engine, char userNum, int peakNum, int trophyType);
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
     virtual void onGainFocus(cUIState* state);
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
@@ -134,6 +137,7 @@ class cFEStatePreviewReward : public cFEState {
 public:
     cFEStatePreviewReward(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
     void setReward(int rewardType, const void* reward);
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
@@ -192,6 +196,7 @@ class cFEStateRewardGalleryBase : public cUIState {
 public:
     cFEStateRewardGalleryBase(cUIEngine* engine, char userNum, bool inStore, int rewardType);
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
     virtual void onGainFocus(cUIState* state);
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
@@ -348,9 +353,9 @@ public:
     /* 0xA28 */ const tCheatCharInfo* mpCheatChars[28];
 };
 
-// Writes one trophy medal's challenge name into the text (not decompiled yet).
+// Writes one trophy medal's challenge name into the text.
 void setChallengeName(cUIText* text, int peak, int trophy, int medal);
-// Formats one trophy medal's statistics into the text (not decompiled yet).
+// Formats one trophy medal's statistics into the text.
 void setChallengeStats(cUIText* text, int userNum, int character, int peak, int trophy, int medal);
 // The best medal level of one trophy event (see docs/unnamed_symbols.md).
 int func_001CED90(int userNum, int character, int peak, int trophy, int medal);

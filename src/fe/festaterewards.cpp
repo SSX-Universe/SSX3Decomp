@@ -36,6 +36,8 @@
 #include "fe/fepopup.h"
 #include "be/beintecon.h"
 #include "be/beintstat.h"
+#include "be/beintnewrace.h"
+#include "be/beintmission.h"
 
 #ifdef SKIP_ASM
 extern cUISoundInterface D_004A5A58; // the silent default sound interface
@@ -53,6 +55,8 @@ extern tUnknownTrophyTrack D_0045AAD8[3][4][5];
 extern tARGB D_004C6808;
 // The tint given to the icons of a gallery row.
 extern tARGB D_004C6818;
+// A format string retail loads by absolute address (it is the single conversion for the dollar string).
+extern const char D_004A1EE0[];
 
 int func_001CE6F0(int a, int b)
 {
@@ -69,8 +73,127 @@ int func_001CE6F0(int a, int b)
 #endif
 
 INCLUDE_ASM("fe/festaterewards", setChallengeName__FP7cUITextiii);
+#ifdef SKIP_ASM
+// Writes one trophy medal's challenge name into the text.
+void setChallengeName(cUIText* text, int peak, int trophy, int medal)
+{
+    if (trophy == 3) {
+        text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNEarnings"));
+    } else if (trophy == 2) {
+        if (medal == 0) {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCollectibles"));
+        } else {
+            text->setUnicodeStringByID(GetHashValue32("kT_TITLEBigChallenges"));
+        }
+    } else {
+        cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        int gameEvent = D_0045AAD8[peak][trophy][medal].mGameEvent;
+        int location = D_0045AAD8[peak][trophy][medal].mLocation;
+        if (gameEvent == 4) {
+            unsigned short string[200];
+            unsigned short format[32];
+            if (peak == 0) {
+                strcpy(format, "Happiness %s");
+            } else if (peak == 1) {
+                strcpy(format, "Ruthless %s");
+            } else if (peak == 2) {
+                strcpy(format, "Throne %s");
+            }
+            sprintf(string, format, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnRaceCaps")));
+            text->setUnicodeString(string);
+        } else if (gameEvent == 5) {
+            if (peak == 0) {
+                text->setAsciiString("Happiness Jam");
+            } else if (peak == 1) {
+                text->setAsciiString("Ruthless Jam");
+            } else if (peak == 2) {
+                text->setAsciiString("Throne Jam");
+            }
+        } else if (gameEvent == 6) {
+            text->setUnicodeStringByID(GetHashValue32("kT_EventPk1Race"));
+        } else if (gameEvent == 7) {
+            text->setUnicodeStringByID(GetHashValue32("kT_EventPk2Race"));
+        } else if (gameEvent == 8) {
+            text->setUnicodeStringByID(GetHashValue32("kT_EventAllPeakRace"));
+        } else if (gameEvent == 9) {
+            text->setUnicodeStringByID(GetHashValue32("kT_EventPk1Jam"));
+        } else if (gameEvent == 10) {
+            text->setUnicodeStringByID(GetHashValue32("kT_EventPk2Jam"));
+        } else if (gameEvent == 11) {
+            text->setUnicodeStringByID(GetHashValue32("kT_EventAllPeakJam"));
+        } else {
+            text->setAsciiString(newRace->getLocationName(location));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", setChallengeStats__FP7cUITextiiiii);
+#ifdef SKIP_ASM
+// Formats one trophy medal's statistics into the text.
+void setChallengeStats(cUIText* text, int userNum, int character, int peak, int trophy, int medal)
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    if (trophy == 3) {
+        cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+        int money = econ->getTotalMoneyEarned(userNum, static_cast<eBECharacters>(character));
+        unsigned short string[104];
+        unsigned short value[104];
+        unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_CMNYouEarnedNum"));
+        sprintf(value, D_004A1EE0, getDollarString(money));
+        if (format) {
+            sprintf(string, format, value);
+            text->setUnicodeString(string);
+        }
+    } else if (trophy == 2) {
+        cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+        if (medal == 0) {
+            int total = mission->getTotalCollectForPeak(static_cast<eBEPeakID>(peak));
+            int count = mission->func_00153688(userNum, static_cast<eBECharacters>(character),
+                                               static_cast<eBEPeakID>(peak));
+            unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_CMNColllectNum"));
+            if (format) {
+                unsigned short string[104];
+                sprintf(string, format, count, total);
+                text->setUnicodeString(string);
+            }
+        } else {
+            int total = mission->getNumberMissionsOnPeak(static_cast<eBEPeakID>(peak));
+            int count = mission->getNumberCompletedMissionsOnPeakByChar(userNum,
+                                                                        static_cast<eBECharacters>(character),
+                                                                        static_cast<eBEPeakID>(peak));
+            unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_CMNChalCompNum"));
+            if (format) {
+                unsigned short string[104];
+                sprintf(string, format, count, total);
+                text->setUnicodeString(string);
+            }
+        }
+    } else if (trophy == 0) {
+        int location = D_0045AAD8[peak][trophy][medal].mLocation;
+        unsigned int time = reward->getTrackHighScore(userNum, character, D_0045AAD8[peak][trophy][medal].mGameEvent, location);
+        unsigned short string[104];
+        char value[208];
+        int minutes = time / 60;
+        int seconds = time % 60;
+        sprintf(value, "%02.0f:%02.0f", static_cast<float>(minutes), static_cast<float>(seconds));
+        unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_OVRCMNYourBestTime"));
+        if (format) {
+            sprintf(string, format, value);
+            text->setUnicodeString(string);
+        }
+    } else if (trophy == 1) {
+        int location = D_0045AAD8[peak][trophy][medal].mLocation;
+        int score = reward->getTrackHighScore(userNum, character, D_0045AAD8[peak][trophy][medal].mGameEvent, location);
+        unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_OVRCMNYourBestScore"));
+        if (format) {
+            unsigned short string[104];
+            sprintf(string, format, score);
+            text->setUnicodeString(string);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001CED90__Fiiiii);
 #ifdef SKIP_ASM
@@ -263,6 +386,123 @@ void cFEStateRewardGalleryBase::onUpdate()
 #endif
 
 INCLUDE_ASM("fe/festaterewards", onInputBegin__25cFEStateRewardGalleryBaseP8cUIInput);
+#ifdef SKIP_ASM
+bool cFEStateRewardGalleryBase::onInputBegin(cUIInput* input)
+{
+    // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
+    cUIEngine* engine = getEngine();
+    cUISoundInterface* sound = &D_004A5A58;
+    if (engine->mpSound) {
+        sound = engine->mpSound;
+    }
+    if (input->isPrevious()) {
+        sound->playSound(3);
+        for (int row = 0; row < 4; row++) {
+            for (int column = 0; column < 8; column++) {
+                if (mpIcons[row][column]) {
+                    mpIcons[row][column]->setVisible(false);
+                }
+            }
+        }
+        mpScreen->playFrame(mpScreen->getFrameByLabel(GetHashValue32("TransitionOut")), cUIThread::kTHREAD_NORMAL);
+        cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, mStoreNum >= 0);
+        getEngine()->getStateStack()->push(previous);
+        return true;
+    }
+    int selected = mpSelected ? mpSelected->getMiscData() : 0;
+    int row = selected / mMaxRewardColumns;
+    int column = selected % mMaxRewardColumns;
+    bool moved = false;
+    int firstRow = mFirstVisibleRow;
+    if (input->isNext()) {
+        int index = mFirstVisibleRow * mMaxRewardColumns + selected;
+        if (mNumTotalRewards > 0) {
+            if (isRewardOwned(index)) {
+                if (mRewardType != 8) {
+                    sound->playSound(6);
+                    showReward(index);
+                } else {
+                    sound->playSound(4);
+                }
+            } else if (mStoreNum >= 0) {
+                const void* reward = getReward(index);
+                int storeNum = mStoreNum;
+                if (storeNum == getRewardStoreNum(reward) && mMoney >= getRewardCost(reward)) {
+                    sound->playSound(6);
+                    showBuyPopup(index);
+                } else {
+                    sound->playSound(4);
+                }
+            } else {
+                sound->playSound(4);
+            }
+        } else {
+            sound->playSound(4);
+        }
+        return true;
+    }
+    if (input->isLeft()) {
+        column--;
+        if (column < 0) {
+            column = mMaxRewardColumns - 1;
+        }
+        moved = true;
+    } else if (input->isRight()) {
+        column++;
+        if (column >= mMaxRewardColumns ||
+            (mFirstVisibleRow + row) * mMaxRewardColumns + column >= mNumTotalRewards) {
+            column = 0;
+        }
+        moved = true;
+    } else if (input->isUp()) {
+        row--;
+        if (row < 0) {
+            row = mMaxRewardRows - 1;
+        }
+        moved = true;
+    } else if (input->isDown()) {
+        row++;
+        if (row >= mMaxRewardRows || mFirstVisibleRow + row > mNumRows) {
+            row = 0;
+        }
+        moved = true;
+    } else if (input->isLShift1()) {
+        firstRow -= mMaxRewardRows;
+        if (firstRow < 0) {
+            firstRow = (mNumRows - 1) / mMaxRewardRows * mMaxRewardRows;
+        }
+        moved = true;
+    } else if (input->isRShift1()) {
+        firstRow += mMaxRewardRows;
+        if (firstRow >= mNumRows) {
+            firstRow = 0;
+        }
+        moved = true;
+    }
+    if (!moved) {
+        return false;
+    }
+    int index = row * mMaxRewardColumns + column + firstRow * mMaxRewardColumns;
+    if (index >= mNumTotalRewards) {
+        index = mNumTotalRewards - 1;
+    }
+    int local = index - firstRow * mMaxRewardColumns;
+    if (selected != local || firstRow != mFirstVisibleRow) {
+        mFirstVisibleRow = firstRow;
+        mpSelected = mpIcons[local / mMaxRewardColumns][local % mMaxRewardColumns];
+        updateList();
+        updateHelpText(index);
+        if (input->isUp() || input->isDown()) {
+            sound->playSound(2);
+        } else {
+            sound->playSound(1);
+        }
+    } else {
+        sound->playSound(4);
+    }
+    return true;
+}
+#endif
 
 INCLUDE_RODATA("fe/festaterewards", D_00466D88);
 
@@ -312,7 +552,138 @@ INCLUDE_RODATA("fe/festaterewards", D_00466F20);
 
 INCLUDE_RODATA("fe/festaterewards", D_00466F30);
 
-INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_onWidgetCreate);
+INCLUDE_ASM("fe/festaterewards", onWidgetCreate__25cFEStateRewardGalleryBaseP8cUIThing);
+#ifdef SKIP_ASM
+// Strings retail loads by absolute address because they belong to other units or to .sdata: the menu
+// widget's name, the reward name captions, "%d", "slash", "/" and the empty string.
+extern const char D_0045DB90[];
+extern const char D_00466210[];
+extern const char D_00466228[];
+extern const char D_00466240[];
+extern const char D_00466258[];
+extern const char D_00466270[];
+extern const char D_00466288[];
+extern const char D_004A12C0[];
+extern const char D_004A1EE8[];
+extern const char D_004A1EF0[];
+extern const char D_004A1408[];
+// The help text widget name (helptext).
+extern const char D_00460488[];
+// The widget names of the gallery's icons and their backgrounds, by row and column.
+extern const char* D_00441440[4][8];
+extern const char* D_004414C0[4][8];
+
+void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int name = widget->getHashName();
+    if (name == GetHashValue32(D_00460488)) {
+        mpHelpText = static_cast<cUIText*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("arrow_up")) {
+        mpArrowUp = widget;
+    } else if (name == GetHashValue32("arrow_down")) {
+        mpArrowDown = widget;
+    } else if (name == GetHashValue32("orange select bar")) {
+        mpHilighter = widget;
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("max_rewards")) {
+        mpTotalRewards = static_cast<cUIText*>(widget);
+        char value[16];
+        sprintf(value, D_004A12C0, mNumTotalRewards);
+        mpTotalRewards->setAsciiString(value);
+    } else if (name == GetHashValue32("num_rewards")) {
+        mpNumRewards = static_cast<cUIText*>(widget);
+        char value[16];
+        sprintf(value, D_004A12C0, mNumUnlockedRewards);
+        mpNumRewards->setAsciiString(value);
+    } else if (name == GetHashValue32(D_004A1EE8)) {
+        static_cast<cUIText*>(widget)->setAsciiString(D_004A1EF0);
+    } else if (name == GetHashValue32(D_0045DB90)) {
+        mpMenu = widget;
+    } else if (name == GetHashValue32("Poster icon")) {
+        cUIIcon* icon = static_cast<cUIIcon*>(widget);
+        switch (mRewardType) {
+        case 3:
+            icon->setElement(getEngine()->getElement(GetHashValue32("poster icon")));
+            break;
+        case 4:
+            icon->setElement(getEngine()->getElement(GetHashValue32("trading card icon")));
+            break;
+        case 5:
+            icon->setElement(getEngine()->getElement(GetHashValue32("art icon")));
+            break;
+        case 6:
+            icon->setElement(getEngine()->getElement(GetHashValue32("video icon")));
+            break;
+        case 7:
+            icon->setElement(getEngine()->getElement(GetHashValue32("toys icon")));
+            break;
+        }
+    } else if (name == GetHashValue32("screentitle")) {
+        cUIText* text = static_cast<cUIText*>(widget);
+        switch (mRewardType) {
+        case 3:
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNPosters"));
+            break;
+        case 4:
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNTradeCard"));
+            break;
+        case 5:
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNArt"));
+            break;
+        case 6:
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNVideos"));
+            break;
+        case 7:
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNToys"));
+            break;
+        case 8:
+            text->setUnicodeStringByID(GetHashValue32("kT_TITLECheatCharacter"));
+            break;
+        }
+    } else if (name == GetHashValue32("Page of text")) {
+        mpPageNumberText = static_cast<cUIText*>(widget);
+        mpPageNumberText->setAsciiString(D_004A1408);
+    } else if (name == GetHashValue32("reward name colon")) {
+        cUIText* text = static_cast<cUIText*>(widget);
+        if (mRewardType == 3) {
+            text->setUnicodeStringByID(GetHashValue32(D_00466210));
+        } else if (mRewardType == 4) {
+            text->setUnicodeStringByID(GetHashValue32(D_00466228));
+        } else if (mRewardType == 5) {
+            text->setUnicodeStringByID(GetHashValue32(D_00466240));
+        } else if (mRewardType == 6) {
+            text->setUnicodeStringByID(GetHashValue32(D_00466258));
+        } else if (mRewardType == 7) {
+            text->setUnicodeStringByID(GetHashValue32(D_00466270));
+        } else if (mRewardType == 8) {
+            text->setUnicodeStringByID(GetHashValue32(D_00466288));
+        }
+    } else if (name == GetHashValue32("reward name")) {
+        mpRewardNameText = static_cast<cUIText*>(widget);
+        mpRewardNameText->setAsciiString(D_004A1408);
+    } else if (name == GetHashValue32("reward cost")) {
+        mpRewardCostText = static_cast<cUIText*>(widget);
+        mpRewardCostText->setAsciiString(D_004A1408);
+    } else if (name == GetHashValue32("you have amount")) {
+        mpAvailableCashText = static_cast<cUIText*>(widget);
+        updateAvailableCash();
+    } else {
+        for (int row = 0; row < mMaxRewardRows; row++) {
+            for (int column = 0; column < mMaxRewardColumns; column++) {
+                if (name == GetHashValue32(D_00441440[row][column])) {
+                    widget->setMiscData(row * mMaxRewardColumns + column);
+                    widget->setVisible(false);
+                    mpIcons[row][column] = static_cast<cUIIcon*>(widget);
+                } else if (name == GetHashValue32(D_004414C0[row][column])) {
+                    mpIconBacks[row][column] = widget;
+                    widget->setVisible(false);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onPopupEvent__25cFEStateRewardGalleryBaseP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -1213,7 +1584,85 @@ INCLUDE_RODATA("fe/festaterewards", D_004671A8);
 
 INCLUDE_RODATA("fe/festaterewards", D_004671C0);
 
-INCLUDE_ASM("fe/festaterewards", cFEStatePreviewReward_onWidgetCreate);
+INCLUDE_ASM("fe/festaterewards", onWidgetCreate__21cFEStatePreviewRewardP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStatePreviewReward::onWidgetCreate(cUIThing* widget)
+{
+    if (widget == 0) {
+        return;
+    }
+    unsigned int name = widget->getHashName();
+    if (name == GetHashValue32("Poster icon")) {
+        cUIIcon* icon = static_cast<cUIIcon*>(widget);
+        switch (mRewardType) {
+        case 3:
+            icon->setElement(getEngine()->getElement(GetHashValue32("poster icon")));
+            break;
+        case 4:
+            icon->setElement(getEngine()->getElement(GetHashValue32("trading card icon")));
+            break;
+        case 5:
+            icon->setElement(getEngine()->getElement(GetHashValue32("art icon")));
+            break;
+        case 7:
+            icon->setElement(getEngine()->getElement(GetHashValue32("toys icon")));
+            break;
+        }
+    } else if (name == GetHashValue32("screentitle")) {
+        cUIText* text = static_cast<cUIText*>(widget);
+        switch (mRewardType) {
+        case 3:
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNPosters"));
+            break;
+        case 4:
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNTradeCard"));
+            break;
+        case 5:
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNArt"));
+            break;
+        case 6:
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNVideo"));
+            break;
+        case 7:
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNToys"));
+            break;
+        }
+    } else if (name == GetHashValue32("reward name")) {
+        switch (mRewardType) {
+        case 4:
+            widget->setVisible(false);
+            break;
+        case 3:
+        case 5:
+        case 7:
+            // The reward's name is the first member of every reward record.
+            static_cast<cUIText*>(widget)->setAsciiString(*static_cast<const char* const*>(mpReward));
+            break;
+        case 6:
+            break;
+        }
+    } else if (name == GetHashValue32("Square shape")) {
+        mpGroup[0] = widget;
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("Horizontal shape")) {
+        mpGroup[1] = widget;
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("Vertical shape")) {
+        mpGroup[2] = widget;
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("Square bitmap")) {
+        mpIcon[0] = static_cast<cUIIcon*>(widget);
+    } else if (name == GetHashValue32("Horizontal bitmap")) {
+        mpIcon[1] = static_cast<cUIIcon*>(widget);
+    } else if (name == GetHashValue32("Vertical bitmap")) {
+        mpIcon[2] = static_cast<cUIIcon*>(widget);
+    }
+    if (mOrientation >= 0 && mpIcon[mOrientation] && mpGroup[mOrientation]) {
+        mpIcon[mOrientation]->setTexture(mTextureID);
+        mpGroup[mOrientation]->setVisible(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onWidgetMenu__21cFEStatePreviewRewardP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -1553,12 +2002,111 @@ INCLUDE_ASM("fe/festaterewards", onGainFocus__20cFEStateMountainRoomP8cUIState);
 #ifdef SKIP_ASM
 void cFEStateMountainRoom::onGainFocus(cUIState* state)
 {
-    func_001D3340();
+    updateMarkers();
     cFEState::onGainFocus(state);
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", cFEStateMountainRoom_onWidgetCreate);
+INCLUDE_ASM("fe/festaterewards", onWidgetCreate__20cFEStateMountainRoomP8cUIThing);
+#ifdef SKIP_ASM
+// The widget names "Front" and "peak1" to "peak3", loaded by absolute address.
+extern const char D_004A1F20[];
+extern const char D_004A1F28[];
+extern const char D_004A1F30[];
+extern const char D_004A1F38[];
+
+void cFEStateMountainRoom::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int name = widget->getHashName();
+    if (name == GetHashValue32("screentitle")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_TITLETrophyRoom"));
+    } else if (name == GetHashValue32("Group peak pass")) {
+        mpPassGroup = widget;
+        widget->setVisible(false);
+    } else if (name == GetHashValue32(D_004A1F20)) {
+        mpPassFrontGroup = widget;
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("peak pass")) {
+        mpPassIcon = static_cast<cUIIcon*>(widget);
+    } else if (name == GetHashValue32("level numb back") || name == GetHashValue32("level numb front")) {
+        // The third character of the texture name is the level.
+        char textureName[20] = "nm1w";
+        textureName[2] = mLevel + '0';
+        static_cast<cUIIcon*>(widget)->setElement(getEngine()->getElement(GetHashValue32(textureName)));
+    } else if (name == GetHashValue32("mrk_race_0")) {
+        mpRaceMarkers[0] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_race_1")) {
+        mpRaceMarkers[1] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_race_2")) {
+        mpRaceMarkers[2] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_race_3")) {
+        mpRaceMarkers[3] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_race_4")) {
+        mpRaceMarkers[4] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_slopestyle_0")) {
+        mpSlopeStyleMarkers[0] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_slopestyle_1")) {
+        mpSlopeStyleMarkers[1] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_slopestyle_2")) {
+        mpSlopeStyleMarkers[2] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_superpipe_0")) {
+        mpSuperPipeMarkers[0] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_superpipe_1")) {
+        mpSuperPipeMarkers[1] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_superpipe_2")) {
+        mpSuperPipeMarkers[2] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_racebackcountry_0")) {
+        mpRaceBackCountryMarkers[0] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_racebackcountry_1")) {
+        mpRaceBackCountryMarkers[1] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_racebackcountry_2")) {
+        mpRaceBackCountryMarkers[2] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_freestylebackcountry_0")) {
+        mpFreestyleBackCountryMarkers[0] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_freestylebackcountry_1")) {
+        mpFreestyleBackCountryMarkers[1] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_freestylebackcountry_2")) {
+        mpFreestyleBackCountryMarkers[2] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_bigair_0")) {
+        mpBigAirMarkers[0] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_bigair_1")) {
+        mpBigAirMarkers[1] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("mrk_bigair_2")) {
+        mpBigAirMarkers[2] = static_cast<cUIIcon*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("Peak pass text")) {
+        widget->setMiscData(0);
+    } else if (name == GetHashValue32(D_004A1F28)) {
+        widget->setMiscData(1);
+    } else if (name == GetHashValue32(D_004A1F30)) {
+        widget->setMiscData(2);
+    } else if (name == GetHashValue32(D_004A1F38)) {
+        widget->setMiscData(3);
+    } else if (name == GetHashValue32(D_00460488)) {
+        mpHelpText = static_cast<cUIText*>(widget);
+        widget->setVisible(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onInputBegin__20cFEStateMountainRoomP8cUIInput);
 #ifdef SKIP_ASM
@@ -1708,7 +2256,60 @@ void cFEStateMountainRoom::showPassFront()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D3340__20cFEStateMountainRoom);
+INCLUDE_ASM("fe/festaterewards", updateMarkers__20cFEStateMountainRoom);
+#ifdef SKIP_ASM
+// Shows one marker per trophy medal, grouped by game event, with the done or not-done element.
+// Partial: see problematic_functions.md.
+void cFEStateMountainRoom::updateMarkers()
+{
+    int numRace = 0;
+    int numSlopeStyle = 0;
+    int numSuperPipe = 0;
+    int numBigAir = 0;
+    int numRaceBackCountry = 0;
+    int numFreestyleBackCountry = 0;
+    for (int peak = 0; peak < 3; peak++) {
+        for (int trophy = 0; trophy < 4; trophy++) {
+            if (trophy == 2 || trophy == 3) {
+                continue;
+            }
+            for (int medal = 0; medal < 5; medal++) {
+                int gameEvent = D_0045AAD8[peak][trophy][medal].mGameEvent;
+                if (gameEvent < 0) {
+                    break;
+                }
+                unsigned int level = func_001CED90(mUserNum, mCharID, peak, trophy, medal);
+                if (gameEvent == 0) {
+                    mpRaceMarkers[numRace]->setElement(level < 4 ? mpDoneElem : mpNotDoneElem);
+                    mpRaceMarkers[numRace]->setVisible(true);
+                    numRace++;
+                } else if (gameEvent == 1) {
+                    mpSlopeStyleMarkers[numSlopeStyle]->setElement(level < 4 ? mpDoneElem : mpNotDoneElem);
+                    mpSlopeStyleMarkers[numSlopeStyle]->setVisible(true);
+                    numSlopeStyle++;
+                } else if (gameEvent == 2) {
+                    mpSuperPipeMarkers[numSuperPipe]->setElement(level < 4 ? mpDoneElem : mpNotDoneElem);
+                    mpSuperPipeMarkers[numSuperPipe]->setVisible(true);
+                    numSuperPipe++;
+                } else if (gameEvent == 3) {
+                    mpBigAirMarkers[numBigAir]->setElement(level < 4 ? mpDoneElem : mpNotDoneElem);
+                    mpBigAirMarkers[numBigAir]->setVisible(true);
+                    numBigAir++;
+                } else if (gameEvent == 4) {
+                    mpRaceBackCountryMarkers[numRaceBackCountry]->setElement(level < 4 ? mpDoneElem : mpNotDoneElem);
+                    mpRaceBackCountryMarkers[numRaceBackCountry]->setVisible(true);
+                    numRaceBackCountry++;
+                } else if (gameEvent == 5) {
+                    mpFreestyleBackCountryMarkers[numFreestyleBackCountry]->setElement(
+                        level < 4 ? mpDoneElem : mpNotDoneElem);
+                    mpFreestyleBackCountryMarkers[numFreestyleBackCountry]->setVisible(true);
+                    numFreestyleBackCountry++;
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", __16cFEStatePeakRoomP9cUIEngineci);
 #ifdef SKIP_ASM
@@ -1746,7 +2347,95 @@ void cFEStatePeakRoom::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", cFEStatePeakRoom_onWidgetCreate);
+INCLUDE_ASM("fe/festaterewards", onWidgetCreate__16cFEStatePeakRoomP8cUIThing);
+#ifdef SKIP_ASM
+// The widget names "check" and "nocheck", loaded by absolute address.
+extern const char D_004A1FA8[];
+extern const char D_004A1FB0[];
+// The widget names of the four trophy rows and of their icons.
+extern const char* D_004415E0[4];
+extern const char* D_004415F0[4];
+// The widget names of the five medal rows: backgrounds, medals, texts, text blocks, check and cross marks.
+extern const char* D_00441588[5];
+extern const char* D_00441570[5];
+extern const char* D_00441540[5];
+extern const char* D_00441558[5];
+extern const char* D_004415A0[5];
+extern const char* D_004415B8[5];
+
+void cFEStatePeakRoom::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int name = widget->getHashName();
+    if (name == GetHashValue32("screentitle")) {
+        cUIText* text = static_cast<cUIText*>(widget);
+        if (mPeakNum == 2) {
+            text->setUnicodeStringByID(GetHashValue32("kT_Peak3name"));
+        } else if (mPeakNum == 1) {
+            text->setUnicodeStringByID(GetHashValue32("kT_Peak2name"));
+        } else {
+            text->setUnicodeStringByID(GetHashValue32("kT_Peak1name"));
+        }
+    }
+    if (name == GetHashValue32(D_004A1FA8)) {
+        mpCheckElem = static_cast<cUIIcon*>(widget)->mpTextureElem;
+    } else if (name == GetHashValue32(D_004A1FB0)) {
+        mpNoCheckElem = static_cast<cUIIcon*>(widget)->mpTextureElem;
+    } else if (name == GetHashValue32(D_00460488)) {
+        mpHelpText = static_cast<cUIText*>(widget);
+        widget->setVisible(false);
+    } else {
+        cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        for (int i = 0; i < 4; i++) {
+            if (name == GetHashValue32(D_004415F0[i])) {
+                mpTrophyIcons[i] = static_cast<cUIIcon*>(widget);
+                if (reward->isTrophyOwned(mUserNum, mCharID, mPeakNum, i)) {
+                    const char* iconName = reward->getTrophy(mPeakNum, i)->mpIconName;
+                    mpTrophyIcons[i]->setElement(getEngine()->getElement(GetHashValue32(iconName)));
+                    return;
+                }
+                mpTrophyIcons[i]->setVisible(false);
+                return;
+            } else if (name == GetHashValue32(D_004415E0[i])) {
+                widget->setMiscData(i);
+                return;
+            }
+        }
+        for (int j = 0; j < 5; j++) {
+            if (name == GetHashValue32(D_00441588[j])) {
+                mpMedalsBackground[j] = static_cast<cUIIcon*>(widget);
+                widget->setVisible(false);
+                widget->setMiscData(j);
+                return;
+            } else if (name == GetHashValue32(D_00441570[j])) {
+                mpMedals[j] = static_cast<cUIIcon*>(widget);
+                widget->setVisible(false);
+                widget->setMiscData(j);
+                return;
+            } else if (name == GetHashValue32(D_00441540[j])) {
+                mpMedalsText[j] = static_cast<cUIText*>(widget);
+                widget->setVisible(false);
+                widget->setMiscData(j);
+                return;
+            } else if (name == GetHashValue32(D_00441558[j])) {
+                mpMedalsTextBackground[j] = widget;
+                widget->setVisible(false);
+                widget->setMiscData(j);
+                return;
+            } else if (name == GetHashValue32(D_004415A0[j])) {
+                mpMedalsCheckMark[j] = static_cast<cUIIcon*>(widget);
+                widget->setVisible(false);
+                widget->setMiscData(j);
+                return;
+            } else if (name == GetHashValue32(D_004415B8[j])) {
+                mpMedalsCrossMark[j] = static_cast<cUIIcon*>(widget);
+                widget->setVisible(false);
+                widget->setMiscData(j);
+                return;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onGainFocus__16cFEStatePeakRoomP8cUIState);
 #ifdef SKIP_ASM
@@ -1908,7 +2597,67 @@ void cFEStateTrophyRoom::onGainFocus(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", cFEStateTrophyRoom_onWidgetCreate);
+INCLUDE_ASM("fe/festaterewards", onWidgetCreate__18cFEStateTrophyRoomP8cUIThing);
+#ifdef SKIP_ASM
+// The widget names "bitmap" and "stats", loaded by absolute address.
+extern const char D_004A1FE8[];
+extern const char D_004A1FF0[];
+// The names of the title row and the five event rows, and of their "<n>text blocks" backgrounds.
+extern const char* D_00441600[6];
+extern const char* D_00441618[6];
+
+void cFEStateTrophyRoom::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int name = widget->getHashName();
+    if (name == GetHashValue32(D_004A1FE8)) {
+        mpBigIcon = static_cast<cUIIcon*>(widget);
+        updateBigArt(mCurSelection);
+    } else if (name == GetHashValue32(D_004A1FF0)) {
+        mpStats = static_cast<cUIText*>(widget);
+        widget->setVisible(false);
+    } else if (name == GetHashValue32("screentitle")) {
+        unsigned int title = 0;
+        switch (mTrophyType) {
+        case 3:
+            title = GetHashValue32("kT_TITLEEarningsTrophy");
+            break;
+        case 2:
+            title = GetHashValue32("kT_TITLEExploreTrophy");
+            break;
+        case 0:
+            title = GetHashValue32("kT_TITLERaceTrophy");
+            break;
+        case 1:
+            title = GetHashValue32("kT_TITLEFSTrophy");
+            break;
+        }
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(title);
+    } else {
+        for (int i = 0; i < 6; i++) {
+            if (name == GetHashValue32(D_00441600[i])) {
+                int count = func_001CE6F0(mPeakNum, mTrophyType);
+                widget->setMiscData(i);
+                if (count < i) {
+                    widget->setVisible(false);
+                    widget->setStatic(true);
+                } else if (i == 0) {
+                    cBERewardInterface* reward =
+                        static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+                    static_cast<cUIText*>(widget)->setAsciiString(
+                        reward->getTrophy(mPeakNum, mTrophyType)->mNameStringID);
+                } else {
+                    setChallengeName(static_cast<cUIText*>(widget), mPeakNum, mTrophyType, i - 1);
+                }
+            } else if (name == GetHashValue32(D_00441618[i])) {
+                if (func_001CE6F0(mPeakNum, mTrophyType) < i) {
+                    widget->setVisible(false);
+                    widget->setStatic(true);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onWidgetMenu__18cFEStateTrophyRoomP7cUIMenuUiUi);
 #ifdef SKIP_ASM
