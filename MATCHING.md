@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,800 | 51.63% |
+| Matching | 7,801 | 51.64% |
 | Partial | 202 | 1.34% |
-| Not started | 7,105 | 47.03% |
+| Not started | 7,104 | 47.02% |
 | **Total** | **15,107** | |
 
-Code matched: 1,151,680 of 3,330,556 bytes (34.58%).
+Code matched: 1,152,480 of 3,330,556 bytes (34.60%).
 
 ## Per-file summary
 
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 107 | 3 | 9 | 119 |
 | `wscript/wscriptman` | 105 | 3 | 3 | 111 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
-| `sound/ssxSpeech` | 95 | 4 | 3 | 102 |
+| `sound/ssxSpeech` | 96 | 4 | 2 | 102 |
 | `camera/script/scriptcontroller` | 96 | 0 | 6 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
@@ -30451,7 +30451,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSpeech`
 
-95 matching, 4 partial, 3 not started (102 total)
+96 matching, 4 partial, 2 not started (102 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30466,6 +30466,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A1BD8(int, int)` | Matching | 100.00% | 368 |
 | `cSSXAudio::func_002A1D48(cRider *)` | Matching | 100.00% | 88 |
 | `cSSXAudio::func_002A1DA0(int, int)` | Matching | 100.00% | 128 |
+| `cSSXAudio::func_002A2E50(int)` | Matching | 100.00% | 800 |
 | `cSSXAudio::func_002A4040` | Matching | 100.00% | 56 |
 | `cSSXAudio::func_002A4078` | Matching | 100.00% | 104 |
 | `cSSXAudio::func_002A40E0(int)` | Matching | 100.00% | 8 |
@@ -30493,7 +30494,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A2DA0(int)` | Matching | 99.98% | 176 |
 | `cSSXAudio::func_002A45C0` | Matching | 99.97% | 160 |
 | `cSSXAudio::func_002A0A30(cRider *, cRider *, int, int)` | Matching | 99.97% | 1088 |
-| `cSSXAudio::func_002A34D0(cRider *, bool, int)` | Matching | 99.85% | 568 |
+| `cSSXAudio::func_002A34D0(cRider *, bool, int)` | Matching | 99.92% | 568 |
 | `cSSXAudio::func_0029FF80(cRider *, int)` | Matching | 99.52% | 856 |
 | `cSSXAudio::func_0029FCC8(cRider *)` | Matching | 99.40% | 696 |
 | `cSSXAudio::func_002A4770` | Matching | 99.37% | 632 |

@@ -20,6 +20,7 @@
 #include "be/beintaggression.h"
 #include "be/beintreward.h"
 #include "be/beintoption.h"
+#include "be/beintplayer.h"
 #include <stdio.h>
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F0A0__9cSSXAudio);
@@ -1355,6 +1356,90 @@ void cSSXAudio::func_002A2DA0(int value)
 #endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A2E50__9cSSXAudioi);
+#ifdef SKIP_ASM
+// Plays the next announcement of the current rotation: a queued one, the one asked for, or a random one that has not
+// played yet (unnamed). A non-zero shortList keeps the rotation to its first five.
+void cSSXAudio::func_002A2E50(int shortList)
+{
+    int choice = 0;
+    if (!Unknown5790 && !Unknown6258) {
+        Unknown5790 = 1;
+        Unknown5798 = 3;
+        Unknown573C |= 0x80;
+        Unknown578C = 0;
+    } else {
+        if (func_002A4770()) {
+            return;
+        }
+        if (Unknown5798 != -1 && !Unknown6258) {
+            choice = Unknown5798;
+            Unknown5798 = -1;
+        } else {
+            int count = !shortList ? 8 : 5;
+            int left = 0;
+            for (int i = 0; i < count; i++) {
+                left += ((Unknown573C >> i) ^ 1) & 1;
+            }
+            if (!left) {
+                Unknown573C = 0;
+                left = count;
+                cBENewPlayerInterface* players =
+                    static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+                signed char character = players->getRiderCharID(players->getHumanRider(false));
+                cBENewRaceInterface* newRace =
+                    static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+                int track = func_002A1E20(newRace->getLocation()->locationID);
+                int location = 0xE;
+                if (track != 1) {
+                    location = track == 2 ? 0xF : 0x10;
+                }
+                cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+                bool first = reward->getTrackMedal(0, character, 4, location) != -1;
+                bool second = reward->getTrackMedal(0, character, 5, location) != -1;
+                if (first && second) {
+                    Unknown573C |= 8;
+                }
+            }
+            int pick = ((*Unknown118)->SndRand() & 0x7FFF) * left / 0x7FFFu + 1;
+            int found = 0;
+            while (found < pick) {
+                found += ((Unknown573C >> choice) ^ 1) & 1;
+                if (found < pick) {
+                    choice++;
+                }
+            }
+        }
+    }
+    Unknown573C |= 1 << choice;
+    switch (choice) {
+    case 0:
+        func_002A2188();
+        break;
+    case 1:
+        func_002A23D0(-1);
+        break;
+    case 2:
+        func_002A2018();
+        break;
+    case 3:
+        func_002A2A10();
+        break;
+    case 4:
+        func_002A2B88();
+        break;
+    case 5:
+        func_002A2260();
+        break;
+    case 6:
+        func_002A2318();
+        break;
+    case 7:
+        func_002A20D0();
+        break;
+    }
+    GetSpeechSys()->func_002B1758(0);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A3170__9cSSXAudio);
 #ifdef SKIP_ASM

@@ -270,7 +270,8 @@ public:
     /* 0x0530 */ int Unknown0530;
     /* 0x0534 */ char Unknown0534[0x502C];
     // The speech system (tUnknownSpeechSys, sound/speechsys). Its methods use only its first 0x158 bytes.
-    /* 0x5560 */ char Unknown5560[0x1E0];
+    /* 0x5560 */ char Unknown5560[0x1DC];
+    /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (func_002A2E50)
     // The speech state, which func_002A4550 clears. Only cSSXAudio's own code uses it, not tUnknownSpeechSys's.
     /* 0x5740 */ int Unknown5740;
     /* 0x5744 */ int Unknown5744;
@@ -292,9 +293,10 @@ public:
     /* 0x5784 */ int Unknown5784;
     /* 0x5788 */ int Unknown5788;
     /* 0x578C */ int Unknown578C;
-    /* 0x5790 */ char Unknown5790[0x4];
+    /* 0x5790 */ int Unknown5790;
     /* 0x5794 */ int Unknown5794; // cleared by func_002A26F0
-    /* 0x5798 */ char Unknown5798[0x60];
+    /* 0x5798 */ int Unknown5798; // the announcement to play next, or -1
+    /* 0x579C */ char Unknown579C[0x5C];
     /* 0x57F8 */ int Unknown57F8;
     /* 0x57FC */ int Unknown57FC;
     /* 0x5800 */ int Unknown5800;
