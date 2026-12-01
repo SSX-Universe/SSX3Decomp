@@ -478,7 +478,7 @@ No PSP or July 17 name for these; they are declared for their callers and not de
 
 ## fe/ovstatehud (2026-11-30)
 
-- `tUnknownHUDRiderPart` (0x84 bytes, ctor 0x20EAA0, dtor 0x20EB08): the member at 0x8 of cOVStateHUD1P::tHUDRiderInfo; no source name.
+- `tUnknownHUDRiderPart` (0x3C bytes with its vtable pointer at 0x38; ctor 0x20EAA0, dtor 0x20EB08, vtable D_00474230): the member at 0x8 of cOVStateHUD1P::tHUDRiderInfo; no source name. `func_0020EC18__20tUnknownHUDRiderPartRC5tRectT1` (rect, area) sets its positions at 0x00-0x1C and a rect at 0x20; `func_0020EB50` loads its 11 icons and font once. `D_004A276C` counts live instances; `D_004A2768` is set while the icons and font are loaded (cleared with the last instance).
 
 ## main/gamemodehandler (2026-11-30)
 
