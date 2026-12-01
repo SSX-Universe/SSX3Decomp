@@ -10,6 +10,7 @@
 #include "ai/ai.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "cfm_sav.h"
 
 INCLUDE_ASM("replay/replaysaveload", writeBuffered__7cReplay);
 #ifdef SKIP_ASM
@@ -365,6 +366,10 @@ const char* func_002718A8(const char* format, ...)
 #endif
 
 INCLUDE_ASM("replay/replaysaveload", func_002718E8);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from cfm_sav.h's statics. Its symbol gets this name through
+// config/static_inits.txt (scripts/rename_static_init.py).
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", func_002721D0);
 
@@ -427,3 +432,6 @@ void cReplayHighlight::reset()
 #endif
 
 INCLUDE_ASM("replay/replaysaveload", func_002722C0);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
