@@ -8,6 +8,7 @@
 #include "bx/memman.h"
 #include "eekernel.h"
 #include "render/bxps2tex.h"
+#include "render/ps2defermanager.h"
 #include "visualfx/transitionman.h"
 
 #ifdef SKIP_ASM
@@ -60,20 +61,144 @@ void cPS2GraphicsMan::SetDTV(bool dtv)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003765B8);
+INCLUDE_ASM("render/ps2graphicsman", PushViewport__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Saves the view state into the top of the viewport stack, then pushes a copy of it.
+void cPS2GraphicsMan::PushViewport()
+{
+    sViewportStack& top = ViewportStack[CurrentViewport];
+    top.Scissor = Scissor;
+    top.ScissorIndex = mpDeferMan->Unknown69CC4;
+    top.Unknown024 = Unknown590C;
+    top.Unknown028 = Unknown5908;
+    top.Unknown060 = Unknown6AF0;
+    top.Unknown030 = Unknown6B70;
+    top.Unknown040 = Unknown6B80;
+    top.Unknown0A0 = Unknown5780;
+    top.Unknown0E0 = Unknown57C0;
+    top.Unknown120 = Unknown5800;
+    top.Unknown160 = Unknown5840;
+    top.Unknown170 = Unknown5850;
+    top.Unknown180 = Unknown5860;
+    top.Unknown1C0 = Unknown58A0;
+    top.Unknown200 = Unknown58E0;
+    top.Unknown210 = Unknown58F0;
+    top.Unknown02C = Unknown5910;
+    top.Unknown050 = Unknown5920;
+    CurrentViewport++;
+    ViewportStack[CurrentViewport] = top;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376768);
+INCLUDE_ASM("render/ps2graphicsman", PopViewport__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Pops the viewport stack and restores the view state saved in the new top.
+void cPS2GraphicsMan::PopViewport()
+{
+    CurrentViewport--;
+    sViewportStack& top = ViewportStack[CurrentViewport];
+    Scissor = top.Scissor;
+    if (top.ScissorIndex == -1) {
+        mpDeferMan->func_00364B88(Scissor);
+    } else {
+        mpDeferMan->Unknown69CC4 = top.ScissorIndex;
+    }
+    Unknown590C = top.Unknown024;
+    Unknown5908 = top.Unknown028;
+    Unknown6AF0 = top.Unknown060;
+    Unknown6B70 = top.Unknown030;
+    Unknown6B80 = top.Unknown040;
+    Unknown5780 = top.Unknown0A0;
+    Unknown57C0 = top.Unknown0E0;
+    Unknown5800 = top.Unknown120;
+    Unknown5840 = top.Unknown160;
+    Unknown5850 = top.Unknown170;
+    Unknown5860 = top.Unknown180;
+    Unknown58A0 = top.Unknown1C0;
+    Unknown58E0 = top.Unknown200;
+    Unknown58F0 = top.Unknown210;
+    Unknown5910 = top.Unknown02C;
+    Unknown5920 = top.Unknown050;
+    Unknown6B90 = 0;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376938);
+INCLUDE_ASM("render/ps2graphicsman", func_00376938__15cPS2GraphicsManffff);
+#ifdef SKIP_ASM
+// Clips the window to the screen and keeps it, in whole pixels, as the scissor.
+void cPS2GraphicsMan::func_00376938(float x, float y, float w, float h)
+{
+    int width = GetScreenWidth();
+    int height = GetScreenHeight();
+    if (x < 0.0f) {
+        w += x;
+        x = 0.0f;
+    }
+    if (y < 0.0f) {
+        h += y;
+        y = 0.0f;
+    }
+    int ix = static_cast<int>(x);
+    int iy = static_cast<int>(y);
+    int iw = static_cast<int>(w);
+    Scissor.X = ix < width - 1 ? ix : width - 1;
+    Scissor.Y = iy < height - 1 ? iy : height - 1;
+    int maxW = width - Scissor.X;
+    int sw;
+    if (iw >= 0) {
+        sw = maxW < iw ? maxW : iw;
+    } else {
+        sw = 0;
+    }
+    Scissor.W = sw;
+    int maxH = height - Scissor.Y;
+    int ih = static_cast<int>(h);
+    int sh;
+    if (ih >= 0) {
+        sh = maxH < ih ? maxH : ih;
+    } else {
+        sh = 0;
+    }
+    Scissor.H = sh;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376A70);
+INCLUDE_ASM("render/ps2graphicsman", SetViewportWindow__15cPS2GraphicsManffffb);
+#ifdef SKIP_ASM
+// Sets the top viewport's window, kept inside the TV's safe area, and its scissor. flag is unused on the PS2.
+void cPS2GraphicsMan::SetViewportWindow(float x, float y, float w, float h, bool flag)
+{
+    int height = GetScreenHeight();
+    switch (mTVDisplayFormat.mDisplayFormat) {
+    case GM_FULLSCREEN:
+    case GM_WIDESCREEN:
+    case GM_ANIMORPHIC: {
+        float screenHeight = height;
+        float top = mTVDisplayFormat.mfTVYOffset * screenHeight;
+        if (y < top) {
+            y = top;
+        }
+        float bottom = mTVDisplayFormat.mfTVYScale * screenHeight;
+        if (bottom < h) {
+            h = bottom;
+        }
+    }
+    }
+    ViewportStack[CurrentViewport].Window.X = x;
+    ViewportStack[CurrentViewport].Window.Y = y;
+    ViewportStack[CurrentViewport].Window.W = w;
+    ViewportStack[CurrentViewport].Window.H = h;
+    func_00376938(x, y, w, h);
+    mpDeferMan->func_00364B88(Scissor);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetViewportWindow__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // The current viewport's window, in whole pixels.
 tRect cPS2GraphicsMan::GetViewportWindow()
 {
-    tRect& window = Viewports[CurrentViewport].Window;
+    tRect& window = ViewportStack[CurrentViewport].Window;
     return tRect((int)window.X, (int)window.Y, (int)window.W, (int)window.H);
 }
 #endif
@@ -82,7 +207,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetViewportFOV__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 float cPS2GraphicsMan::GetViewportFOV()
 {
-    return Viewports[CurrentViewport].FOV;
+    return ViewportStack[CurrentViewport].FOV;
 }
 #endif
 
@@ -90,7 +215,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetViewportPerspective__15cPS2GraphicsManRf
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& farZ)
 {
-    tUnknownPS2Viewport* viewport = &Viewports[CurrentViewport];
+    sViewportStack* viewport = &ViewportStack[CurrentViewport];
     fov = viewport->FOV;
     nearZ = viewport->NearZ;
     farZ = viewport->FarZ;
@@ -99,7 +224,42 @@ void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& fa
 
 INCLUDE_ASM("render/ps2graphicsman", func_00376C58);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00377278);
+INCLUDE_ASM("render/ps2graphicsman", SetViewportZBias__15cPS2GraphicsManfRC8t4Vector);
+#ifdef SKIP_ASM
+// Offsets the top viewport's depth by how far bias moves pos along the view's z axis, in z buffer units.
+void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
+{
+    sViewportStack* viewport = &ViewportStack[CurrentViewport];
+    if (Unknown6B90 == 0) {
+        func_0037D968();
+    }
+    float zBias;
+    if (bias != 0.0f) {
+        t4Vector axis(CurrentView->Unknown00[0][2], CurrentView->Unknown00[1][2], CurrentView->Unknown00[2][2], 0.0f);
+        t4Vector nearPos = Unknown58A0 * pos;
+        t4Vector farPos = Unknown58A0 * (pos + axis * bias);
+        float nearZ = nearPos.z / nearPos.w;
+        float farZ = farPos.z / farPos.w;
+        if (nearZ >= -1.0f && nearZ <= 1.0f && farZ >= -1.0f && farZ <= 1.0f) {
+            zBias = Unknown58E0.z * (farZ - nearZ);
+        } else {
+            zBias = 0.0f;
+        }
+    } else {
+        zBias = 0.0f;
+    }
+    if (zBias != viewport->Unknown01C) {
+        viewport->Unknown01C = zBias;
+        float zCentre = 32767.5f;
+        if (Unknown5A40 == 0x31) {
+            zCentre = 8388467.5f;
+        }
+        Unknown58F0.z = zCentre + zBias;
+        Unknown5850.z = zCentre + viewport->Unknown01C;
+        Unknown6B90 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00377458);
 
@@ -378,9 +538,66 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const char* data, unsigne
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D348);
+INCLUDE_ASM("render/ps2graphicsman", LockFrameToTexture__15cPS2GraphicsManib);
+#ifdef SKIP_ASM
+// Points the GS at a texture so later drawing goes into it. flag is unused on the PS2.
+bool cPS2GraphicsMan::LockFrameToTexture(int textureId, bool flag)
+{
+    unsigned long* start = Unknown5A00;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    mpTexMan->func_00367DB8(textureId, packet);
+    Unknown5A00 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
+    AddDMAToWorld(start, Unknown5A00, false);
+    return true;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D450);
+INCLUDE_ASM("render/ps2graphicsman", RestoreFrameLock__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Points the GS back at the frame buffer.
+bool cPS2GraphicsMan::RestoreFrameLock()
+{
+    unsigned long* start = Unknown5A00;
+    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    p[0] = 0x10000006;         // DMA cnt, 6 quadwords
+    p[1] = 0;                  // VIF NOP
+    p[2] = 0x1100000000000000; // VIF FLUSH
+    p[3] = 0x5000000500000000; // VIF DIRECT, 5 quadwords
+    p[4] = 0x1000000000008004; // GIF tag: 4 A+D registers, end of packet
+    p[5] = 0xE;
+    // FRAME_1: FBP, FBW, PSM
+    p[6] = static_cast<unsigned long>(Unknown5A84) | (static_cast<unsigned long>(Unknown5A50) << 16) |
+           (static_cast<unsigned long>(Unknown5A3C) << 24);
+    p[7] = 0x4C;
+    // SCISSOR_1 and SCISSOR_2: the scissor
+    {
+        int right = Scissor.X - 1;
+        right += Scissor.W;
+        int bottom = Scissor.Y - 1;
+        bottom += Scissor.H;
+        p[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(right) << 16) |
+               (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(bottom) << 48);
+    }
+    p[9] = 0x40;
+    {
+        int right = Scissor.X - 1;
+        right += Scissor.W;
+        int bottom = Scissor.Y - 1;
+        bottom += Scissor.H;
+        p[10] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(right) << 16) |
+                (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(bottom) << 48);
+    }
+    p[11] = 0x41;
+    // XYOFFSET_1: the frame centred on the GS's 2048 origin
+    p[12] = static_cast<unsigned long>((0x800 - (Unknown5A30 >> 1)) << 4) |
+            (static_cast<unsigned long>((0x800 - (Unknown5A34 >> 1)) << 4) << 32);
+    p[13] = 0x18;
+    p += 14;
+    Unknown5A00 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    AddDMAToWorld(start, Unknown5A00, true);
+    return false;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D668);
 
@@ -406,7 +623,18 @@ void cPS2GraphicsMan::AddProjectiveTexture(const t4Vector& position, const t4Mat
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D800);
+INCLUDE_ASM("render/ps2graphicsman", ShadowClearLockTexture__15cPS2GraphicsManiRC5tARGB);
+#ifdef SKIP_ASM
+// Fills a locked texture with a colour.
+void cPS2GraphicsMan::ShadowClearLockTexture(int textureId, const tARGB& colour)
+{
+    unsigned long* start = Unknown5A00;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    mpTexMan->func_00367F18(textureId, colour, packet);
+    Unknown5A00 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
+    AddDMAToWorld(start, Unknown5A00, true);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetTextureWidth__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
@@ -424,7 +652,7 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D968);
+INCLUDE_ASM("render/ps2graphicsman", func_0037D968__15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037DBE8);
 

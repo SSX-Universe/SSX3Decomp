@@ -5,8 +5,10 @@
 #include "common.h"
 #include "render/graphicsman.h"
 #include "util/menu.h"
+#include "render/ps2defermanager.h"
 
 class cPS2TexMan;
+class cPS2DeferManager;
 struct tLightRecord;
 
 // One strip for func_00386D10/func_00386DD0 (no source name). Size 0x14.
@@ -32,13 +34,13 @@ struct tDisplayMode {
     /* 0xA0 */ int UnknownA0;
 };
 
-// One entry of the viewport stack. Size 0x230; only the perspective values are known.
-struct tUnknownPS2Viewport {
-    /* 0x000 */ tRect Window;
-    /* 0x010 */ float NearZ;
-    /* 0x014 */ float FarZ;
-    /* 0x018 */ float FOV;
-    /* 0x01C */ char Unknown01C[0x214];
+// Four halfwords set from the viewport window (no source name): func_00376938 fits the window to the screen,
+// and cPS2DeferManager::func_00364B88 finds or adds them in its table.
+struct tUnknownScissor {
+    /* 0x0 */ unsigned short X;
+    /* 0x2 */ unsigned short Y;
+    /* 0x4 */ unsigned short W;
+    /* 0x6 */ unsigned short H;
 };
 
 // One projected texture (cPS2GraphicsMan::GetProjTexInfo in the July 17 prototype returns these). Size 0xA0.
@@ -54,6 +56,36 @@ struct tUnknownProjTexInfo {
 // The PS2 graphics manager. Only what decompiled code uses is declared.
 class cPS2GraphicsMan : public cGraphicsMan {
 public:
+    // One entry of the viewport stack (name from the retail operator= symbol). Size 0x230. The window and
+    // perspective live in the top entry; PushViewport saves the rest of the manager's view state into it.
+    // The member order is the order of the retail (implicit) operator= at 0x003950C0.
+    struct sViewportStack {
+        /* 0x000 */ tRect Window;
+        /* 0x010 */ float NearZ;
+        /* 0x014 */ float FarZ;
+        /* 0x018 */ float FOV;
+        /* 0x01C */ float Unknown01C;
+        /* 0x020 */ int Unknown020;
+        /* 0x024 */ float Unknown024; // cPS2GraphicsMan::Unknown590C
+        /* 0x028 */ float Unknown028; // cPS2GraphicsMan::Unknown5908
+        /* 0x02C */ float Unknown02C; // cPS2GraphicsMan::Unknown5910
+        /* 0x030 */ t4Vector Unknown030; // cPS2GraphicsMan::Unknown6B70
+        /* 0x040 */ t4Vector Unknown040; // cPS2GraphicsMan::Unknown6B80
+        /* 0x050 */ t4Vector Unknown050; // cPS2GraphicsMan::Unknown5920
+        /* 0x060 */ t4Matrix Unknown060; // cPS2GraphicsMan::Unknown6AF0
+        /* 0x0A0 */ t4Matrix Unknown0A0; // cPS2GraphicsMan::Unknown5780
+        /* 0x0E0 */ t4Matrix Unknown0E0; // cPS2GraphicsMan::Unknown57C0
+        /* 0x120 */ t4Matrix Unknown120; // cPS2GraphicsMan::Unknown5800
+        /* 0x160 */ t4Vector Unknown160; // cPS2GraphicsMan::Unknown5840
+        /* 0x170 */ t4Vector Unknown170; // cPS2GraphicsMan::Unknown5850
+        /* 0x180 */ t4Matrix Unknown180; // cPS2GraphicsMan::Unknown5860
+        /* 0x1C0 */ t4Matrix Unknown1C0; // cPS2GraphicsMan::Unknown58A0
+        /* 0x200 */ t4Vector Unknown200; // cPS2GraphicsMan::Unknown58E0
+        /* 0x210 */ t4Vector Unknown210; // cPS2GraphicsMan::Unknown58F0
+        /* 0x220 */ tUnknownScissor Scissor;
+        /* 0x228 */ int ScissorIndex; // the defer manager's Unknown69CC4
+    };
+
     // Unnamed (see docs/unnamed_symbols.md): sets two texture settings and empties the extra texture list.
     void func_00369890(int unknown1, int unknown2);
     // Unnamed: copies count texture references into that list.
@@ -70,6 +102,38 @@ public:
     const char* GetDisplayModeName(int mode);
     void SetTVDisplayFormat(const tTVDisplayFormat& format);
     float GetViewportFOV();
+    // Slots 21-23 (PSP names and order: PushViewport, PopViewport, SetViewportWindow).
+    virtual void PushViewport();
+    virtual void PopViewport();
+    virtual void SetViewportWindow(float x, float y, float w, float h, bool flag);
+    virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
+    void func_0037D968();
+    // Slots 53-55 (PSP names and order).
+    virtual bool LockFrameToTexture(int textureId, bool flag);
+    virtual bool RestoreFrameLock();
+    virtual void ShadowClearLockTexture(int textureId, const tARGB& colour);
+    // July 17 prototype inline: queues the packet from start to end with the current draw state and scissor.
+    // Retail skips it when the queue is full (the prototype asserts) and then steps past a quadword.
+    void AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag)
+    {
+        cPS2DeferManager* deferMan = mpDeferMan;
+        sDrawState* drawState = m_currentDrawState;
+        if (deferMan->NumPackets < 0xA28) {
+            drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->Unknown69CC4 & 0x1F);
+            int unknown = deferMan->Unknown69CC0;
+            tUnknownDeferPacket* packets = reinterpret_cast<tUnknownDeferPacket*>(
+                reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000);
+            tUnknownDeferPacket* packet = &packets[deferMan->NumPackets++];
+            packet->DrawState = *drawState;
+            packet->Start = start;
+            packet->End = end;
+            packet->Unknown1C = unknown;
+            packet->Flag = flag;
+        }
+        Unknown5A00 += 2;
+    }
+    // Unnamed: fits the window to the screen and stores it in Scissor.
+    void func_00376938(float x, float y, float w, float h);
     void GetViewportPerspective(float& fov, float& nearZ, float& farZ);
     // Inline names from the July 17 prototype.
     void SetScreenBrightness(float brightness);
@@ -135,32 +199,53 @@ public:
     // The object is 0x75E0 bytes.
     // cGraphicsMan is 0x10DC bytes, its vtable pointer at 0x10D8.
     /* 0x10DC */ int CurrentViewport;
-    /* 0x10E0 */ char Unknown10E0[0x30C];
+    /* 0x10E0 */ char Unknown10E0[0x300];
+    /* 0x13E0 */ int Unknown13E0; // the view stack depth (0x810 in the July 17 prototype's PushView/PopView)
+    /* 0x13E4 */ t4Matrix* CurrentView; // PSP name; GetView in the July 17 prototype returns it
+    /* 0x13E8 */ char Unknown13E8[0x4];
     /* 0x13EC */ int NumProjTextures; // GetNumProjTextures in the July 17 prototype
     /* 0x13F0 */ tUnknownProjTexInfo ProjTextures[8];
-    /* 0x18F0 */ char Unknown18F0[0x4];
+    /* 0x18F0 */ cPS2DeferManager* mpDeferMan; // GetDeferMan in the July 17 prototype (next to the texture manager)
     /* 0x18F4 */ cPS2TexMan* mpTexMan; // inferred from the bxps2tex calls on it
     /* 0x18F8 */ int TextureUsed[2000];
     /* 0x3838 */ int TextureUsedSaved[2000];
-    /* 0x5778 */ char Unknown5778[0x128];
+    /* 0x5778 */ char Unknown5778[0x8];
+    /* 0x5780 */ t4Matrix Unknown5780;
+    /* 0x57C0 */ t4Matrix Unknown57C0;
+    /* 0x5800 */ t4Matrix Unknown5800;
+    /* 0x5840 */ t4Vector Unknown5840;
+    /* 0x5850 */ t4Vector Unknown5850;
+    /* 0x5860 */ t4Matrix Unknown5860;
     /* 0x58A0 */ t4Matrix Unknown58A0; // projects to the screen (func_0037DEE0, func_0037DF40)
     /* 0x58E0 */ t4Vector Unknown58E0; // screen scale
     /* 0x58F0 */ t4Vector Unknown58F0; // screen offset
-    /* 0x5900 */ char Unknown5900[0xC4];
+    /* 0x5900 */ tUnknownScissor Scissor;
+    /* 0x5908 */ float Unknown5908;
+    /* 0x590C */ float Unknown590C;
+    /* 0x5910 */ float Unknown5910;
+    /* 0x5914 */ char Unknown5914[0xC];
+    /* 0x5920 */ t4Vector Unknown5920;
+    /* 0x5930 */ char Unknown5930[0x94];
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;
     /* 0x59D0 */ char Unknown59D0[0x1C];
     /* 0x59EC */ unsigned int Unknown59EC[3]; // an RGB scale, 128 is 1.0 (func_0037C570/func_0037C638)
     /* 0x59F8 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
-    /* 0x59FC */ char Unknown59FC[0x14];
+    /* 0x59FC */ char Unknown59FC[0x4];
+    /* 0x5A00 */ unsigned long* Unknown5A00; // where the next DMA packet is written
+    /* 0x5A04 */ char Unknown5A04[0xC];
     /* 0x5A10 */ int Unknown5A10;
     /* 0x5A14 */ char Unknown5A14[0x1C];
-    /* 0x5A30 */ int Unknown5A30;
-    /* 0x5A34 */ char Unknown5A34[0x8];
-    /* 0x5A3C */ int Unknown5A3C;
-    /* 0x5A40 */ char Unknown5A40[0x44];
-    /* 0x5A84 */ int Unknown5A84;
+    /* 0x5A30 */ unsigned int Unknown5A30; // the frame buffer's width in pixels (XYOFFSET centres on it)
+    /* 0x5A34 */ unsigned int Unknown5A34; // its height
+    /* 0x5A38 */ char Unknown5A38[0x4];
+    /* 0x5A3C */ unsigned int Unknown5A3C; // the frame buffer's PSM (FRAME register)
+    /* 0x5A40 */ int Unknown5A40; // a GS z buffer format (0x31 is PSMZ24)
+    /* 0x5A44 */ char Unknown5A44[0xC];
+    /* 0x5A50 */ unsigned int Unknown5A50; // the frame buffer's width in 64-pixel units (FRAME register)
+    /* 0x5A54 */ char Unknown5A54[0x30];
+    /* 0x5A84 */ unsigned int Unknown5A84; // the frame buffer's base page (FRAME register)
     /* 0x5A88 */ char Unknown5A88[0x4];
     /* 0x5A8C */ volatile int Unknown5A8C; // a state the interrupt handlers move on
     /* 0x5A90 */ int Unknown5A90[2];
@@ -172,13 +257,18 @@ public:
     /* 0x5AC8 */ int SemaId; // signalled from the interrupt handlers
     /* 0x5ACC */ char Unknown5ACC[0x1014];
     /* 0x6AE0 */ unsigned int ScreenClearColour; // 0xBBGGRR
-    /* 0x6AE4 */ char Unknown6AE4[0xB0];
+    /* 0x6AE4 */ char Unknown6AE4[0xC];
+    /* 0x6AF0 */ t4Matrix Unknown6AF0;
+    /* 0x6B30 */ char Unknown6B30[0x40];
+    /* 0x6B70 */ t4Vector Unknown6B70;
+    /* 0x6B80 */ t4Vector Unknown6B80;
+    /* 0x6B90 */ int Unknown6B90; // PopViewport clears it
     /* 0x6B94 */ tTVDisplayFormat mTVDisplayFormat;
     /* 0x6BA8 */ char Unknown6BA8[0x164];
     /* 0x6D0C */ int Unknown6D0C;
     /* 0x6D10 */ int Unknown6D10;
     /* 0x6D14 */ char Unknown6D14[0xC];
-    /* 0x6D20 */ tUnknownPS2Viewport Viewports[4];
+    /* 0x6D20 */ sViewportStack ViewportStack[4]; // PSP name
     /* 0x75E0 */ char Unknown75E0[0x0];
 };
 

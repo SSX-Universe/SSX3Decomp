@@ -96,7 +96,7 @@ struct sDrawState {
     void textureClampMode(int mode) { Unknown0[0] = (Unknown0[0] & ~0xC) | ((mode << 2) & 0xC); }
 
     /* 0x0 */ int Unknown0[2];
-    /* 0x8 */ int Unknown8; // bits 5-9: the draw layer
+    /* 0x8 */ int Unknown8; // bits 0-4: the scissor index (cPS2GraphicsMan::AddDMAToWorld); bits 5-9: the draw layer
     /* 0xC */ unsigned int UnknownC;
     /* 0x10 */ sTextureState m_textureState;
 };
@@ -248,13 +248,13 @@ public:
     virtual void DrawFrame(); // slot 20 (PSP name)
     virtual void PushViewport(); // slot 21 (PSP name)
     virtual void PopViewport();
-    virtual void UnknownVirtual23();
+    virtual void SetViewportWindow(float x, float y, float w, float h, bool flag); // slot 23 (PSP name and order)
     // slots 24 and 25 (PSP names, from the calls in cAvalanche::render)
     virtual void SetViewportWindow(const tRect& rect, bool flag);
     virtual void SetViewportPerspective(float fov, float nearPlane, float farPlane);
     virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ,
                                          float farZ, bool unknown1, bool unknown2); // slot 26 (PSP name)
-    virtual void UnknownVirtual27();
+    virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
     virtual tRect GetViewportWindow(); // slot 28 (PSP name, from cSplashManager::render)
     virtual void UnknownVirtual29();
     virtual void UnknownVirtual30();
@@ -289,9 +289,9 @@ public:
     virtual void RemoveTexture(int textureId);
     virtual bool IsValidTexture(int textureId);                               // slot 51 (PSP name)
     virtual int AddLockedFrameTexture(int width, int height, int texelFormat); // slot 52 (PSP name)
-    virtual void UnknownVirtual53(); // LockFrameToTexture in the PSP order
-    virtual void UnknownVirtual54(); // RestoreFrameLock in the PSP order
-    virtual void UnknownVirtual55(); // ShadowClearLockTexture in the PSP order
+    virtual bool LockFrameToTexture(int textureId, bool flag); // slot 53 (PSP name and order)
+    virtual bool RestoreFrameLock(); // slot 54 (PSP name and order)
+    virtual void ShadowClearLockTexture(int textureId, const tARGB& colour); // slot 55 (PSP name and order)
     virtual unsigned int GetTextureWidth(int textureId);  // slot 56 (PSP name)
     virtual unsigned int GetTextureHeight(int textureId); // slot 57 (PSP name)
     virtual void UnknownVirtual58();
