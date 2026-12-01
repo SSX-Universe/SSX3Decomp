@@ -173,6 +173,11 @@ struct tquat : public t4Vector {
     tquat operator*(const t4Vector& q) const;
     t4Vector xform(const t4Vector& v) const;
     inline void normalize(); // PSP name; scales to unit length in place (VU0, below)
+    // The rotated x axis (PSP tquat::getXAxis).
+    t4Vector getXAxis() const
+    {
+        return t4Vector(1.0f - 2.0f * (y * y + z * z), 2.0f * (x * y + w * z), 2.0f * (x * z - w * y), 0.0f);
+    }
 };
 
 // A quaternion with its own constructors (PSP name; derives from tquat there too).

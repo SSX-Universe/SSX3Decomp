@@ -8,6 +8,7 @@
 #include "ai/rider.h"
 
 class cReplayFramePtr;
+struct tIntersectInfo;
 
 // The handplant's saved state (names from the PSP build). Size 0xA0; only the members used by decompiled
 // code are declared.
@@ -18,7 +19,9 @@ struct cHandplantMotionState {
     /* 0x30 */ t4Vector SplinePos;
     /* 0x40 */ char Unknown40[0x44];
     /* 0x84 */ float EnterSec;
-    /* 0x88 */ char Unknown88[0x18];
+    /* 0x88 */ char Unknown88[0xC];
+    /* 0x94 */ bool Toeside; // passed to cHandplantControl::init
+    /* 0x98 */ char Unknown98[0x8];
 };
 
 // The rider motion used during a handplant.
@@ -29,6 +32,8 @@ public:
     void step();
     void resolve();
     void calcExitVel();
+    void init(float enterSec, const tIntersectInfo& info);
+    bool isToeside() const { return Toeside; } // PSP inline
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };

@@ -1,6 +1,13 @@
 #include "common.h"
 #include "ai/rider.h"
 #include "intersect/riderspheretree.h"
+#include "object/instancenode.h"
+#include "eamath.h"
+#include "animation/animsequencer.h"
+#include "ai/riderhandler.h"
+#include "bx/bxutil.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("ai/ridercollide", objectIntersect__6cRiderR19cWorldIntersectTypeR14tIntersectInfo);
 
@@ -23,6 +30,27 @@ void cRider::moveFromCollision(const t4Vector& offset)
 #endif
 
 INCLUDE_ASM("ai/ridercollide", turnFromCollision__6cRiderRC14tIntersectInfo);
+#ifdef SKIP_ASM
+void cRider::turnFromCollision(const tIntersectInfo& info)
+{
+    t4Vector side = !(getUp() % info.Inorm);
+    t4Vector forward = getUp() % side;
+    float x = getFront() * forward;
+    float y = getFront() * side;
+    float angle = EA::Math::fATan2(y, x);
+    float maxAngle = deg2rad(110.0f);
+    float maxTurn = deg2rad(20.0f);
+    float turn;
+    if (angle > 0.0f) {
+        turn = bracket(0.0f, maxAngle - angle, maxTurn);
+    } else {
+        turn = bracket(-maxTurn, -maxAngle - angle, 0.0f);
+    }
+    if (turn != 0.0f) {
+        static_cast<tquat&>(Orientation.Q).rotate(getUp(), -turn);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", updateCollideInfo__6cRider);
 #ifdef SKIP_ASM
@@ -37,15 +65,204 @@ INCLUDE_ASM("ai/ridercollide", checkRailBoardCollisions__6cRider);
 INCLUDE_ASM("ai/ridercollide", checkRailBodyCollisions__6cRider);
 
 INCLUDE_ASM("ai/ridercollide", checkHandplantCollisions__6cRiderb);
+#ifdef SKIP_ASM
+bool cRider::checkHandplantCollisions(bool unknown)
+{
+    RiderHandler->setCheatInput(2);
+    if (getMotionState() == MS_Air) {
+        if (Velocity.z < -555.55554f) {
+            return false;
+        }
+        if (RiderRoot.getZAxis().z < 0.0f) {
+            return false;
+        }
+        tAIAnimCategoryID category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
+        if (category >= kANCAT_Grab && category <= kANCAT_Uber) {
+            return false;
+        }
+    }
+
+    float speed = ~Velocity;
+    t4Vector direction;
+    if (speed > 27.777779f) {
+        direction = Velocity / speed;
+    } else {
+        direction = getFront();
+    }
+
+    tIntersectInfo info;
+    t4Vector point = Orientation.P + direction * 300.0f;
+    if (!OverlapList->splineIntersect(point, &info, 2, 300.0f)) {
+        return false;
+    }
+    if (EA::Math::fAbs(info.Inorm.z) > 0.9f) {
+        return false;
+    }
+    if (~(info.Ipos - point) > 300.0f) {
+        return false;
+    }
+    if ((info.Ipos - Orientation.P) * Velocity < 0.0f) {
+        return false;
+    }
+
+    float enterSec = bracket(0.5f, 1388.8889f / (speed >? 277.77777f), 1.5f) * 0.5f;
+    if (info.Inorm * Velocity < 0.0f) {
+        info.Inorm *= -1.0f;
+    }
+    setControlState(CS_Void);
+    RiderHandler->cHandplantMotion::init(enterSec, info);
+    RiderHandler->cHandplantControl::init(enterSec, info, RiderHandler->isToeside());
+    setControlState(CS_Handplant);
+    setMotionState(MS_Handplant);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", checkOpponentCollisions__6cRider);
 
 INCLUDE_ASM("ai/ridercollide", doOpponentCollision__6cRiderP6cRiderfR8t4Vectorb);
 
 INCLUDE_ASM("ai/ridercollide", doBump__6cRiderRC12tCollideInfob);
+#ifdef SKIP_ASM
+void cRider::doBump(const tCollideInfo& collide, bool playSound)
+{
+    if (getMotionState() != MS_Ground && getMotionState() != MS_Railslide) {
+        return;
+    }
+    if (getControlState() == CS_BoardPress) {
+        RiderHandler->forceExit();
+    } else if (getControlState() != CS_Cruise && getControlState() != CS_Prewind &&
+               getControlState() != CS_Railslide) {
+        return;
+    }
+
+    bool spun = false;
+    float ahead = getFront() * collide.Reflect;
+    if (ahead > 0.70710677f) {
+        RiderAnim->play(static_cast<tAIAnimID>(0x37), false, -1.0f);
+    } else if (ahead < -0.70710677f) {
+        RiderAnim->play(static_cast<tAIAnimID>(0x38), false, -1.0f);
+    } else {
+        float side = Transform.getXAxis() * collide.Reflect;
+        if (IsRidingFakie) {
+            side = -side;
+        }
+        if (collide.Vel < 1111.1111f && ~Velocity > 1388.8889f && getMotionState() != MS_Railslide) {
+            if (EA::Math::fAbs(SpinAngVel) < 6.2831855f) {
+                if (SpinAngVel < 0.0f) {
+                    SpinAngVel += static_cast<int>(AIrand() % 3) * -3.1415927f;
+                } else if (SpinAngVel > 0.0f) {
+                    SpinAngVel += static_cast<int>(AIrand() % 3) * 3.1415927f;
+                } else {
+                    SpinAngVel += (static_cast<int>(AIrand() % 5) - 2) * 3.1415927f;
+                }
+            }
+            RiderAnim->play(static_cast<tAIAnimID>(side < 0.0f ? 0x3A : 0x3C), false, -1.0f);
+            spun = true;
+        } else {
+            RiderAnim->play(static_cast<tAIAnimID>(side < 0.0f ? 0x39 : 0x3B), false, -1.0f);
+        }
+    }
+
+    if (playSound) {
+        cAudioInterface::bxAudio()->func_002A0E70(this, spun);
+    }
+    setControlState(CS_Bump);
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", isRailBoardIntersect__6cRiderRC8t4VectorT1);
+#ifdef SKIP_ASM
+bool cRider::isRailBoardIntersect(const t4Vector& start, const t4Vector& end)
+{
+    tPose& pose = AnimModel->getSkelPose()[BoardRootSkelIndex];
+    const t4Vector& axis = static_cast<tquat&>(pose.Q).getXAxis();
+    t4Vector center = pose.P + ResolveOffset;
+    float tolScale = RailBoardTolScale.Value;
+    float tolerance = tolScale * 50.0f + (1.0f - tolScale) * 30.0f;
+    float reach;
+    if (PressMode == kPM_None) {
+        reach = tolScale * 170.0f + (1.0f - tolScale) * 100.0f;
+    } else {
+        reach = tolScale * 170.0f + (1.0f - tolScale) * 50.0f;
+    }
+
+    float along = bracket(tolerance - reach, axis * (start - center), reach - tolerance);
+    t4Vector first = center + along * axis;
+    float distance = ~(first - start);
+    if (distance <= tolerance) {
+        return true;
+    }
+
+    float dot = end * axis;
+    float denom = 1.0f - dot * dot;
+    if (denom < 0.001f) {
+        return false;
+    }
+
+    t4Vector offset = (center - start) / denom;
+    along = bracket(tolerance - reach, offset * (end * dot - axis), reach - tolerance);
+    t4Vector point = center + along * axis;
+    tIntersectInfo hit;
+    if (!OverlapList->splineIntersect(point, &hit, 1, 300.0f)) {
+        return false;
+    }
+    distance = ~(point - hit.Ipos);
+    return distance <= tolerance;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", isRailLandSuccess__6cRiderR14tIntersectInfo);
+#ifdef SKIP_ASM
+bool cRider::isRailLandSuccess(tIntersectInfo& info)
+{
+    if (getMotionState() != 0 && getMotionState() != 1) {
+        return false;
+    }
 
-INCLUDE_ASM("ai/ridercollide", func_00108C28);
+    tPose& pose = AnimModel->getSkelPose()[BoardRootSkelIndex];
+    t4Vector center = pose.P + ResolveOffset;
+    if (!OverlapList->splineIntersect(center, &info, 1, 300.0f)) {
+        return false;
+    }
+
+    float speed = ~Velocity;
+    if (speed > 0.001f) {
+        t4Vector delta = info.Ipos - center;
+        if (delta * Velocity < speed * -0.2f) {
+            return false;
+        }
+    }
+
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab) {
+        if (!RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(2) &&
+            RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(0)) {
+            return false;
+        }
+    } else if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak ||
+               RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
+        if (!RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(2)) {
+            return false;
+        }
+    }
+    return isRailBoardIntersect(info.Ipos, info.Inorm);
+}
+#endif
+
+INCLUDE_ASM("ai/ridercollide", isIntersecting__C6cRiderP15tInstanceRecord);
+#ifdef SKIP_ASM
+bool cRider::isIntersecting(tInstanceRecord* instance) const
+{
+    // Retail tests the first entry against Invalid() and the later ones against an unsigned literal.
+    int i = 0;
+    if (IntersectRIDList[0] != tResourceID::Invalid()) {
+        do {
+            if (IntersectRIDList[i] == instance->m_RID) {
+                return true;
+            }
+            i++;
+        } while (i < 64 && IntersectRIDList[i].m_ID != 0xFFFFFFFF);
+    }
+    return false;
+}
+#endif

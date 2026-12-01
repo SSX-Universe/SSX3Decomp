@@ -34,7 +34,7 @@ public:
     // Collects the instances and patches in the box into instances[] and patches[] (unnamed in both builds).
     void func_00331E90(const tBoundBox& box);
     // Intersects the splines near a point: queries a box of the radius around it (PSP name and signature).
-    void splineIntersect(const t4Vector& point, tIntersectInfo* info, unsigned int flags, float radius);
+    int splineIntersect(const t4Vector& point, tIntersectInfo* info, unsigned int flags, float radius);
     unsigned int getNumTyped() { return numtyped; }
     unsigned int getdeletecount() { return deletecount; } // PSP name
     cTypedSpaceNode* getTyped(int index) { return typed[index]; }

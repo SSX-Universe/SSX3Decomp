@@ -290,6 +290,8 @@ public:
     // Virtual slots 9 to 20 of its vtable (0x459C18): 9 to 15 are cBeing's, 16 to 20 its own. The base
     // versions of 16 to 19 are empty; cPlayer's drive the pad rumble (see docs/unnamed_symbols.md).
     bool isComputer() const; // slot 9 (cBeing); true when Human is false
+    // Slot 3 (cBeing): true when the instance is in this rider's IntersectRIDList.
+    virtual bool isIntersecting(tInstanceRecord* instance) const;
     virtual void transport(const t4Matrix& mat); // slot 10
     virtual void initForMission(const t4Matrix& mat); // slot 12
     virtual void flagEventSpeedBoost(float seconds);          // slot 13
