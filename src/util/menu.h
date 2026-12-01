@@ -421,6 +421,7 @@ public:
     void remAllItems();
     void setFocus(int item);
     int getFocus();
+    cMenuItem* getItem(int index);
     cMenuItem* getFocusItem();
     void drawBox(const tRect& rect, bool focused);
     void checkFocus();
