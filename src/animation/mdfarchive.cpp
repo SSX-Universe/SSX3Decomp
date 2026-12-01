@@ -6,11 +6,43 @@
 #include <string.h>
 #include <stdio.h>
 
-INCLUDE_ASM("animation/mdfarchive", func_00314AC0);
+INCLUDE_ASM("animation/mdfarchive", getNumModelParts__C11cMdfArchive);
+#ifdef SKIP_ASM
+int cMdfArchive::getNumModelParts() const
+{
+    if (ArchiveHeader) {
+        return ArchiveHeader->mNumModels;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("animation/mdfarchive", func_00314AE0);
+INCLUDE_ASM("animation/mdfarchive", findModelPart__C11cMdfArchivePCc);
+#ifdef SKIP_ASM
+bool cMdfArchive::findModelPart(const char* name) const
+{
+    for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
+        if (strcasecmp(name, ModelHeaders[i].mName) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("animation/mdfarchive", func_00314B70);
+INCLUDE_ASM("animation/mdfarchive", getModelPartPtr__C11cMdfArchivePCc);
+#ifdef SKIP_ASM
+// The model's header in the archive itself (case ignored), or 0.
+const tMdfModelHeader* cMdfArchive::getModelPartPtr(const char* name) const
+{
+    for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
+        if (strcasecmp(name, ModelHeaders[i].mName) == 0) {
+            return &ModelHeaders[i];
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("animation/mdfarchive", getModelPart__C11cMdfArchivePCc);
 #ifdef SKIP_ASM
@@ -26,7 +58,13 @@ tMdfModelHeader* cMdfArchive::getModelPart(const char* name) const
 }
 #endif
 
-INCLUDE_ASM("animation/mdfarchive", func_00314C98);
+INCLUDE_ASM("animation/mdfarchive", getModelPartPtrByIndex__C11cMdfArchivei);
+#ifdef SKIP_ASM
+const tMdfModelHeader* cMdfArchive::getModelPartPtrByIndex(int index) const
+{
+    return &ModelHeaders[index];
+}
+#endif
 
 INCLUDE_ASM("animation/mdfarchive", getModelPartByIndex__C11cMdfArchivei);
 #ifdef SKIP_ASM
