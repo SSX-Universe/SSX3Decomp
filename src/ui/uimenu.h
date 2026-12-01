@@ -54,6 +54,7 @@ public:
     void setUIData(tUIBaseObject* data);
     virtual void setFocus(bool focus);
     virtual void render2D(float x, float y);
+    virtual bool onInput(const cUIInput* input);
     virtual char getType();
     void setInputMap(char map);
     void setScrollableMenu(unsigned char numItems);
@@ -61,9 +62,12 @@ public:
     // Moves the selection to thing; playAnim plays its gain-focus animation instead of jumping to it.
     void setSelected(cUIThing* thing, bool playAnim);
     bool onInputChangeItem(unsigned char index);
+    bool isDisableDirSound() const { return mDisableDirSound; }
     char getSelectedIndex() const { return mScrollItemCurrent; }
     cUIThing* getSelected() const { return mpSelected; }
     unsigned char findFirstHighlightable(unsigned char start);
+    unsigned char reverseFindFirstHighlightable(unsigned char start);
+    void setScrollBar(cUIScrollBar* scrollBar);
     unsigned char getNext();
     unsigned char getPrev();
 
