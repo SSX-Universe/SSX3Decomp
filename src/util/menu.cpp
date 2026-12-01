@@ -2003,6 +2003,118 @@ cTextMenuItem::cTextMenuItem(const char* caption, const char* text) : cMenuItem(
 #endif
 
 INCLUDE_ASM("util/menu", input__13cTextMenuItem);
+#ifdef SKIP_ASM
+// Left/right move the cursor, the shoulder keys cycle the character under it, and a keyboard types
+// into the text. The accepted characters are letters, '_' and '!'.
+tMIR cTextMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
+    if (result == MIR_Null)
+    {
+    int length = strlen(Text);
+    int positions = (length + 1) <? 15;  // the cursor can sit one past the end
+
+    tMenuKeys key = getKey();
+    if (key == kMenuKeyLeft)
+    {
+        CursorPos = (CursorPos + positions - 1) % positions;
+    }
+    else if (key == kMenuKeyRight)
+    {
+        CursorPos = (CursorPos + 1) % positions;
+    }
+    else if (key == kMenuKeyLeftShift)
+    {
+        char& c = Text[CursorPos];
+        bool valid;
+        do
+        {
+            char changed = --c;
+            valid = false;
+            if ((changed >= 'a' && changed <= 'z') || (changed >= 'A' && changed <= 'Z') || changed == '_' || changed == '!')
+            {
+                valid = true;
+            }
+        } while (!valid);
+    }
+    else if (key == kMenuKeyRightShift)
+    {
+        char& c = Text[CursorPos];
+        bool valid;
+        do
+        {
+            char changed = ++c;
+            valid = false;
+            if ((changed >= 'a' && changed <= 'z') || (changed >= 'A' && changed <= 'Z') || changed == '_' || changed == '!')
+            {
+                valid = true;
+            }
+        } while (!valid);
+    }
+    else if (key == kMenuKeyOpt1)
+    {
+        if (length < 14)
+        {
+            for (int i = CursorPos; i < length; i++)
+            {
+                Text[i + 1] = Text[i];
+            }
+            Text[CursorPos] = '_';
+        }
+    }
+    else if (key == kMenuKeyOpt2)
+    {
+        if (length != 0 && CursorPos < length)
+        {
+            for (int i = CursorPos; i < length - 1; i++)
+            {
+                Text[i] = Text[i + 1];
+            }
+            Text[length - 1] = 0;
+        }
+    }
+    else if (key == kMenuKeySelect)
+    {
+        result = MIR_NextItem;
+    }
+    else
+    {
+        int vkey = getMenu().getMenuSys()->getVKey();
+        int ascii = getMenu().getMenuSys()->getAsciiKey();
+        if (vkey == 8)  // backspace
+        {
+            if (length != 0 && CursorPos > 0)
+            {
+                for (int i = CursorPos; i < length - 1; i++)
+                {
+                    Text[i] = Text[i + 1];
+                }
+                Text[length - 1] = 0;
+                CursorPos--;
+            }
+        }
+        else
+        {
+            char c = ascii;
+            bool valid = false;
+            if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || c == '!')
+            {
+                valid = true;
+            }
+            if (valid && length < 14)
+            {
+                for (int i = CursorPos; i < length; i++)
+                {
+                    Text[i + 1] = Text[i];
+                }
+                Text[CursorPos++] = ascii;
+            }
+        }
+    }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__13cTextMenuItem);
 #ifdef SKIP_ASM
