@@ -39,8 +39,8 @@ void cFELoadHintState::onCreateScreen()
         bodyText->setUnicodeStringByID(GetHashValue32(body));
     }
     cUIIcon* bitmap = static_cast<cUIIcon*>(mpScreen->getObjectByHashName(GetHashValue32("Bitmap0000")));
-    if (bitmap && mpParentModule && mpParentModule->mTexID[1]) {
-        bitmap->setTexture(mpParentModule->mTexID[1]);
+    if (bitmap && mpParentModule && mpParentModule->mTexID[0]) {
+        bitmap->setTexture(mpParentModule->mTexID[0]);
     }
 }
 #endif

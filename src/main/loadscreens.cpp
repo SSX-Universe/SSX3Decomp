@@ -2,6 +2,12 @@
 #include "render/2drender.h"
 #include "render/graphicsman.h"
 #include "eamath.h"
+#include "_Unknown/cGameLoadState.h"
+#include "fe/festateload.h"
+#include "fe/feloadstateinlodge.h"
+#include "fe/feloadhintstate.h"
+#include "fe/fereal.h"
+#include "main/gamemodeman.h"
 #include "fe/festatememcard.h"
 #include "fe/feinput.h"
 #include "fe/felocale.h"
@@ -449,7 +455,52 @@ bool cStartScreen::render()
 }
 #endif
 
+// Set to show the leaving-the-lodge loading screen next (cleared once shown), and a second flag cleared with the
+// world circuit one (small data; unnamed).
+extern int D_004A19D8;
+extern int D_004A19DC;
+
+#ifdef SKIP_ASM
+// A world circuit event rather than a free ride or time challenge from the lodge (no source name).
+static inline bool isWorldCircuitEvent(cBENewRaceInterface* race)
+{
+    return race->getGamePath() == kGAMEPATH_WORLDCIRCUIT &&
+           !(race->getGameMode() == kGAMEMODE_FREERIDE || race->getGameMode() == kGAMEMODE_TIMECHALLENGE);
+}
+#endif
+
 INCLUDE_ASM("main/loadscreens", load__15cGameLoadScreen);
+#ifdef SKIP_ASM
+// 97.6%: same code; retail passes a 0 in a1 to loadTexture (which never reads it, so its real signature may
+// take an argument) and tests the game mode with xori (see docs/problematic_functions.md).
+// Builds the loading screen's UI engine (the "gl" screens) and picks the state for the coming game: leaving
+// the lodge (also forced once by D_004A19D8), a world circuit event, or the plain loading screen.
+void cGameLoadScreen::load()
+{
+    cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    mEngine = new ("UIEngine", 0x100, 0) cUIEngine;
+    mEngine->loadFile("data/ui/gl");
+    mEngine->setFontInterface(SSXApp->FontInterface);
+    mEngine->setLocaleInterface(SSXApp->FELocale);
+    mEngine->setInput(new ("GLUIInput", 0x100, 0) cFEInput);
+    cUIState* state;
+    if (D_004A19D8 || (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT &&
+                       (race->getGameMode() == kGAMEMODE_FREERIDE || race->getGameMode() == kGAMEMODE_TIMECHALLENGE))) {
+        state = new ("cGameLoadStateOutLodge", 0, 0) cGameLoadStateOutLodge(mEngine);
+        D_004A19D8 = 0;
+    } else if (isWorldCircuitEvent(race)) {
+        state = new ("cGameLoadStateConquer", 0, 0) cGameLoadStateConquer(mEngine);
+        D_004A19DC = 0;
+    } else {
+        cGameLoadState* loadState = new ("cGameLoadState", 0, 0) cGameLoadState(mEngine);
+        state = loadState;
+        loadState->mpParentModule = this;
+        loadTexture();
+    }
+    mEngine->getStateStack()->push(state);
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", loadTexture__15cGameLoadScreen);
 #ifdef SKIP_ASM
@@ -550,6 +601,37 @@ void cGameLoadScreen::update()
 #endif
 
 INCLUDE_ASM("main/loadscreens", load__13cFELoadScreen);
+#ifdef SKIP_ASM
+// Builds the front end loading screen's UI engine (the "fl" screens) and picks its state: going into the lodge,
+// the plain loading screen once results are locked in a single event or circuit, else the hint screen.
+void cFELoadScreen::load()
+{
+    cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
+    mEngine = new ("UIEngine", 0x100, 0) cUIEngine;
+    mEngine->loadFile("data/ui/fl");
+    mEngine->setFontInterface(SSXApp->FontInterface);
+    mEngine->setLocaleInterface(SSXApp->FELocale);
+    mEngine->setInput(new ("FLUIInput", 0x100, 0) cFEInput);
+    cGameModeMan* modes = SSXApp->GameModeMan;
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cUIState* state;
+    if (cRealFE::mStartState == 0x27) {
+        state = new ("cFELoadStateInLodge", 0, 0) cFELoadStateInLodge(mEngine);
+    } else if (!modes->bAreResultsLocked || race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
+        cFELoadHintState* hint = new ("cFELoadHintState", 0, 0) cFELoadHintState(mEngine);
+        state = hint;
+        hint->mpParentModule = this;
+        func_00233640(1);
+    } else {
+        cFELoadState* plain = new ("cFELoadState", 0, 0) cFELoadState(mEngine);
+        state = plain;
+        plain->mpParentModule = this;
+        func_00233640(2);
+    }
+    mEngine->getStateStack()->push(state);
+    SplashTexID = -1;
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00233640);
+INCLUDE_ASM("main/loadscreens", func_00233640__13cFELoadScreeni);
 

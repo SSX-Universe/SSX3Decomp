@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,938 | 52.55% |
-| Partial | 218 | 1.44% |
-| Not started | 6,951 | 46.01% |
+| Matching | 7,939 | 52.55% |
+| Partial | 219 | 1.45% |
+| Not started | 6,949 | 46.00% |
 | **Total** | **15,107** | |
 
-Code matched: 1,204,240 of 3,330,556 bytes (36.16%).
+Code matched: 1,204,760 of 3,330,556 bytes (36.17%).
 
 ## Per-file summary
 
@@ -72,7 +72,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `fe/debugfe` | 42 | 1 | 10 | 53 |
 | `fe/festatecharsetup` | 38 | 5 | 0 | 43 |
-| `main/loadscreens` | 41 | 0 | 4 | 45 |
+| `main/loadscreens` | 42 | 1 | 2 | 45 |
 | `online/sharedloginman` | 41 | 0 | 4 | 45 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
@@ -27549,7 +27549,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-41 matching, 0 partial, 4 not started (45 total)
+42 matching, 1 partial, 2 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27581,7 +27581,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameLoadScreen::loadTexture` | Matching | 99.53% | 536 |
 | `cPreGameLoadScreen::update` | Matching | 99.52% | 216 |
 | `cFadeScreen::drawFade` | Matching | 99.21% | 544 |
+| `cFELoadScreen::load` | Matching | 99.20% | 520 |
 | `cStartScreen::load` | Matching | 98.12% | 368 |
+| `cGameLoadScreen::load` | Partial | 97.64% | 552 |
 | `cStartScreen::render` | Matching | 96.57% | 120 |
 | `cGameLoadScreen::render` | Matching | 96.57% | 120 |
 | `cGameLoadScreen::gainFocus` | Matching | 96.00% | 104 |

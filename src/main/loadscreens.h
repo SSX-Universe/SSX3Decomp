@@ -45,6 +45,22 @@ public:
     /* 0x4 */ bool ending;
 };
 
+class cGameLoadScreen;
+
+// The game loading screen's states (allocation tags; their methods aren't placed yet). Each is a cUIState of
+// the screen's own UI engine.
+// Leaving the lodge for a free ride or a time challenge. Size 0x48.
+class cGameLoadStateOutLodge : public cUIState {
+public:
+    cGameLoadStateOutLodge(cUIEngine* engine) : cUIState(engine) {}
+};
+
+// Going to a world circuit event. Size 0x48.
+class cGameLoadStateConquer : public cUIState {
+public:
+    cGameLoadStateConquer(cUIEngine* engine) : cUIState(engine) {}
+};
+
 // The loading screen shown while the game loads (retail vtable 0x0047D788). Only the members used by
 // decompiled code are declared. Size 0x18.
 class cGameLoadScreen : public cUnknownFadeScreen47D818 {
@@ -55,6 +71,7 @@ public:
         mTexID[0] = 0;
         mTexID[1] = 0;
     }
+    virtual void load();
     void gainFocus();
     void loadTexture();
     void purge();
@@ -126,20 +143,26 @@ public:
     /* 0x18 */ eStartScreenType meStartScreen_type;
 };
 
-// The front end's loading screen (retail vtable 0x0047D740). PSP names; size 0x1C.
+class cFELoadScreen;
+
+// The front end's loading screen (retail vtable 0x0047D740). PSP names (the PSP puts the engine in a cLoadScreen
+// base); size 0x1C.
 class cFELoadScreen : public cFadeScreen {
 public:
     cFELoadScreen()
     {
+        mEngine = 0;
         mTexID[0] = 0;
         mTexID[1] = 0;
-        SplashTexID = 0;
     }
     virtual ~cFELoadScreen();
+    virtual void load();
+    // Loads the screen's pictures for kind 1 (hint) or 2 (plain) (unnamed; see docs/unnamed_symbols.md).
+    void func_00233640(int kind);
 
-    /* 0x0C */ int mTexID[2]; // 0x10 in the PSP build
-    /* 0x14 */ int SplashTexID;
-    /* 0x18 */ char Unknown18[0x4];
+    /* 0x0C */ cUIEngine* mEngine;
+    /* 0x10 */ int mTexID[2];
+    /* 0x18 */ int SplashTexID;
 };
 
 // The first loading screen, shown while the application loads. Only the members used by decompiled code

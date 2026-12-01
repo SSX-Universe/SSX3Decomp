@@ -1302,3 +1302,10 @@ Same code. Two differences:
   nash::Nash::intersect) and the exit/enter processing are the same.
 - **Tried:** member assignment of the callback (98.4%, kept), an aggregate initialiser (93.2%), the aggregate
   after a nash local (93.8%).
+## main/loadscreens: load__15cGameLoadScreen (97.64%)
+
+- **Differs:** retail sets a1 = 0 before calling loadTexture, which never reads a1, so the real loadTexture may
+  take an (unused) argument and have a different mangled name; and the world-circuit test compares the game mode
+  with `xori`/`beqz` where ours uses `addiu`/`beq`. Same states, tags, flags and calls.
+- **Tried:** the second condition inline (90.4%), as a static inline bool helper (97.6%, kept), the helper with
+  `!(mode == 5 || mode == 6)` (no change).
