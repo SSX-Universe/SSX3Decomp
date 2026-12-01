@@ -1,2 +1,3 @@
-# unit  initialiser  $I stub  $D stub   (see scripts/rename_static_init.py)
+# unit  initialiser  $I stub  $D stub   (see scripts/rename_static_init.py; - = not in this unit)
 main/aivisualeffectsmenu func_00250CB0 func_00251690 func_002516B0
+_Unknown/func_002B8818 func_002B8818 - -
