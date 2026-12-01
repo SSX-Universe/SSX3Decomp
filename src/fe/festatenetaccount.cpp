@@ -171,6 +171,72 @@ int cFEStateNetMessenger::onWidgetMenu(cUIMenu* menu, unsigned int event, unsign
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__20cFEStateNetMessengerP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 6:
+        mpParentState->onPopupEvent(this, 0x14);
+        break;
+    case 8:
+        func_001A9150(0, GetHashValue32("kT_231FindPlayer"), "", false, 1, 0x10);
+        static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = 1;
+        static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
+        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x35), false,
+                                                                eKeyStateType_Both);
+        break;
+    case 5: {
+        int index = widget->mMiscData;
+        if (index >= 0) {
+            const char* name = BuddyMan::func_unknownInstance()->func_002625C8(index);
+            if (name) {
+                func_001A9890(name);
+                func_001AB370(func_001A98B0(), 0);
+            }
+        }
+        break;
+    }
+    case 0xD:
+        func_001A4750();
+        break;
+    case 1:
+        for (int i = 0; i < 15; i++) {
+            char name[0x20];
+            sprintf(name, "persona%02d", i);
+            if (widget->getHashName() == GetHashValue32(name)) {
+                func_001A6070(i + Unknown6F4);
+                func_001A5FB8(i);
+                func_001A5128(i + Unknown6F4, Unknown6E4.size());
+                func_001A66A8(i, true);
+                break;
+            }
+        }
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    case 2:
+        for (int j = 0; j < 15; j++) {
+            char name[0x20];
+            sprintf(name, "persona%02d", j);
+            if (widget->getHashName() == GetHashValue32(name)) {
+                sprintf(name, "ps2X%02d", j);
+                cUIThing* cross = mpScreen->getObjectByHashName(GetHashValue32(name));
+                if (cross) {
+                    cross->setVisible(false);
+                }
+                widget->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+                func_001A66A8(j, false);
+                break;
+            }
+        }
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A4670__20cFEStateNetMessengeri);
 #ifdef SKIP_ASM
@@ -604,6 +670,54 @@ int cFEStateNetMessenger::func_001A5800(const cBXString& name)
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A5898__20cFEStateNetMessenger);
+#ifdef SKIP_ASM
+// Rebuilds the listed names: the buddies in Unknown0BC first, then the others by their two flags.
+void cFEStateNetMessenger::func_001A5898()
+{
+    if (!BuddyMan::func_unknownInstance()->UnknownE8) {
+        return;
+    }
+    func_001A5450();
+    int count = BuddyMan::func_unknownInstance()->func_00262598();
+    if (!count) {
+        return;
+    }
+    int i;
+    for (int n = 0; n < static_cast<int>(BuddyMan::func_unknownInstance()->Unknown0BC.size()); n++) {
+        const cBXString* entry = BuddyMan::func_unknownInstance()->func_00263308(n);
+        if (entry && BuddyMan::func_unknownInstance()->func_00262468(*entry) >= 0) {
+            Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(*entry));
+        }
+    }
+    for (i = 0; i < count; i++) {
+        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i);
+        if (name && name[0xA7] && !BuddyMan::func_unknownInstance()->func_00263128(name)
+            && !BuddyMan::func_unknownInstance()->func_00262400(i)) {
+            Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
+        }
+    }
+    for (i = 0; i < count; i++) {
+        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i);
+        if (name && BuddyMan::func_unknownInstance()->func_00262400(i)
+            && !BuddyMan::func_unknownInstance()->func_00263128(name)) {
+            Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
+        }
+    }
+    for (i = 0; i < count; i++) {
+        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i);
+        if (name && !name[0xA7] && !BuddyMan::func_unknownInstance()->func_00263128(name)
+            && !BuddyMan::func_unknownInstance()->func_00262400(i)) {
+            Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
+        }
+    }
+    if (mpScreen) {
+        cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("playerMenu")));
+        if (menu->mScrollItemNum != Unknown6E4.size()) {
+            menu->setScrollableMenu(Unknown6E4.size());
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A5FB8__20cFEStateNetMessengeri);
 #ifdef SKIP_ASM
@@ -623,6 +737,50 @@ void cFEStateNetMessenger::func_001A5FB8(int selected)
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A6070__20cFEStateNetMessengeri);
+#ifdef SKIP_ASM
+// Shows the buddy listed at index in the name and location texts; false when there is none.
+int cFEStateNetMessenger::func_001A6070(int index)
+{
+    if (!mpScreen) {
+        return 0;
+    }
+    cUIThing* nameText = mpScreen->getObjectByHashName(GetHashValue32("TextBuddyName"));
+    cUIThing* location = mpScreen->getObjectByHashName(GetHashValue32("TextBuddyLocation"));
+    if (!location || !nameText) {
+        return 0;
+    }
+    int count = static_cast<int>(Unknown6E4.size());
+    if (count == 0) {
+        static_cast<cUIText*>(nameText)->setAsciiString(" ");
+        if (BuddyMan::func_unknownInstance()->UnknownE8) {
+            static_cast<cUIText*>(location)->setUnicodeStringByID(GetHashValue32("kT_279NoBuddies"));
+        } else {
+            static_cast<cUIText*>(location)->setUnicodeStringByID(GetHashValue32("kT_CMNUpdateEAMsgr"));
+            BuddyMan::func_unknownInstance();
+        }
+        return 0;
+    }
+    if (index >= count) {
+        return 0;
+    }
+    cBXString* listed = Unknown6E4[index];
+    int buddy = BuddyMan::func_unknownInstance()->func_002624F8(listed);
+    const char* name = BuddyMan::func_unknownInstance()->func_002625C8(buddy);
+    if (!name) {
+        return 0;
+    }
+    Unknown6E0 = name;
+    static_cast<cUIText*>(nameText)->setAsciiString(name);
+    nameText->setVisible(true);
+    location->setVisible(true);
+    if (BuddyMan::func_unknownInstance()->func_00263338(buddy)) {
+        func_001A7390(name, BuddyMan::func_unknownInstance()->func_002633F8(buddy));
+    } else {
+        static_cast<cUIText*>(location)->setUnicodeStringByID(GetHashValue32("kT_279PresenceOffline"));
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A63C8__20cFEStateNetMessengerii);
 #ifdef SKIP_ASM
@@ -867,6 +1025,24 @@ void cFEStateNetMessenger::func_001A6E70()
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A6F70__20cFEStateNetMessenger);
+#ifdef SKIP_ASM
+// Calls func_00261EF8 for each flagged buddy that is in neither of the two name lists.
+void cFEStateNetMessenger::func_001A6F70()
+{
+    int count = BuddyMan::func_unknownInstance()->func_00262598();
+    for (int i = 0; i < count; i++) {
+        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i);
+        if (name && BuddyMan::func_unknownInstance()->func_00262400(i)) {
+            bool listed = BuddyMan::func_unknownInstance()->func_00263128(name);
+            bool other = BuddyMan::func_unknownInstance()->func_00262A38(name);
+            if (!listed && !other) {
+                int result;
+                BuddyMan::func_unknownInstance()->func_00261EF8(name, 2, &result);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A71B0__20cFEStateNetMessengeriPCci);
 #ifdef SKIP_ASM
@@ -894,7 +1070,7 @@ void cFEStateNetMessenger::func_001A71B0(int row, const char* name, int index)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A7390);
+INCLUDE_ASM("fe/festatenetaccount", func_001A7390__20cFEStateNetMessengerPCcb);
 
 INCLUDE_ASM("fe/festatenetaccount", __24cFEStateReadMessagePopupP9cUIEngineP8cUIStatePCc);
 #ifdef SKIP_ASM
@@ -1940,6 +2116,47 @@ void cFEStateNet::func_001AAB68()
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAD50__FP9cUIScreenii);
+#ifdef SKIP_ASM
+// Colours the "quality<n><a-e>" bars of row no and shows as many as the ping allows.
+void func_001AAD50(cUIScreen* screen, int no, int ping)
+{
+    if (screen) {
+        tARGB colour(1.0f, 0.22f, 0.54f, 0.1f);
+        int count = 5;
+        char name[0x20];
+        cUIThing* bars[5];
+        for (unsigned char i = 0; i < 5; i++) {
+            sprintf(name, "quality%d%c", no + 1, i + 'a');
+            cUIThing* bar = screen->getObjectByHashName(GetHashValue32(name));
+            if (bar) {
+                bars[i] = bar;
+            }
+        }
+        if (ping >= 201 && ping < 300) {
+            count = 4;
+            colour = tARGB(1.0f, 0.22f, 0.54f, 0.1f);
+        } else if (ping >= 301 && ping < 400) {
+            count = 3;
+            colour = tARGB(1.0f, 0.95f, 0.82f, 0.2f);
+        } else if (ping >= 401 && ping < 500) {
+            count = 2;
+            colour = tARGB(1.0f, 0.95f, 0.82f, 0.2f);
+        } else if (ping > 500) {
+            count = 1;
+            colour = tARGB(1.0f, 0.8f, 0.16f, 0.02f);
+        }
+        for (int j = 0; j < 5; j++) {
+            cUIThing* bar = bars[j];
+            if (j < count) {
+                bar->setVisible(true);
+                bar->setColour(colour);
+            } else {
+                bar->setVisible(false);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAF90__11cFEStateNetPC21tUnknownNetErrorReply);
 #ifdef SKIP_ASM
@@ -2388,6 +2605,90 @@ int cFEUseExistingAccount::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__21cFEUseExistingAccountP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 5:
+        switch (widget->mMiscData) {
+        case 4:
+            if (func_001AC408()) {
+                cScreenPopup* popup = createPopup();
+                popup->info.setPopupType(1);
+                popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
+                popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
+                popup->info.miMiscData = 0x80E;
+                func_001A9BC0(popup);
+                Unknown6D8 = 4;
+                D_004A3028->func_0025B6D8(0);
+            }
+            break;
+        case 2:
+            if (func_001AC360()) {
+                cScreenPopup* popup = createPopup();
+                popup->info.setPopupType(0);
+                popup->info.mtMessage.Data = GetHashValue32("kT_POPUP204RequestPassword");
+                popup->info.mtMessage.eType = 3;
+                popup->info.setReceivePrevCommand(false);
+                popup->info.miMiscData = 0x812;
+                func_001A9BC0(popup);
+                Unknown6D8 = 2;
+                D_004A3028->func_0025B6D8(0);
+            }
+            break;
+        case 3: {
+            cScreenPopup* popup = createPopup();
+            popup->info.setPopupType(-1);
+            popup->info.miMaxChars = 0x32;
+            popup->info.setPopupMessage(GetHashValue32("kT_POPUP204CheckAccount"));
+            popup->info.setEntryBoxTitle(GetHashValue32("kT_210EmailAddress"));
+            popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+            popup->info.miMiscData = 0x80F;
+            func_001A9BC0(popup);
+            break;
+        }
+        case 0: {
+            cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("EnterAccountName"));
+            if (text) {
+                const char* input = D_004A3028->Unknown48;
+                func_001A9150(static_cast<cUIText*>(text), GetHashValue32("kT_204AccountName"),
+                              input, false, 6, 0x10);
+                static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
+                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x35),
+                                                                        false, eKeyStateType_Both);
+            }
+            break;
+        }
+        case 1: {
+            cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("EnterPassword"));
+            if (text) {
+                const char* input = D_004A3028->Unknown4C;
+                func_001A9150(static_cast<cUIText*>(text), GetHashValue32("kT_210Password"), input,
+                              true, 7, 0x10);
+                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x35),
+                                                                        false, eKeyStateType_Both);
+            }
+            break;
+        }
+        }
+        break;
+    case 6: {
+        cFEStateNetAccountMem* account =
+            new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
+        account->miMiscData = 0x832;
+        mpScreen->getEngine()->getStateStack()->pushPopup(account);
+        break;
+    }
+    case 0xD:
+        func_001ACDD0();
+        break;
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__21cFEUseExistingAccountP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -2726,6 +3027,61 @@ void cFEStateSelectPersona::func_001DE868(cUIState* state)
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__21cFEStateSelectPersonaP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 5:
+        if (widget->mMiscData == -1) {
+            func_001A8A40(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, 0));
+        } else if (widget->mMiscData >= D_004A3028->Unknown6C) {
+            func_001A9150(static_cast<cUIText*>(widget), GetHashValue32("kT_220CreateNewPersona"), "", false, -1, 0xC);
+            static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
+            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(static_cast<eScreenFullKeyboard>(0x35), false,
+                                                                    eKeyStateType_Both);
+            Unknown6D0 = 0;
+        } else {
+            D_004A3028->func_0025CD28(widget->mMiscData);
+            Unknown6D0 = 1;
+        }
+        break;
+    case 6: {
+        BuddyMan::func_unknownInstance()->func_00261408();
+        D_004A3028->func_0025B800();
+        cFEStateNetAccountMem* account =
+            new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
+        account->miMiscData = 0x832;
+        mpScreen->getEngine()->getStateStack()->pushPopup(account);
+        break;
+    }
+    case 8: {
+        int persona = widget->mMiscData;
+        if (persona >= 0 && persona < D_004A3028->Unknown6C) {
+            Unknown6D4 = persona;
+            cScreenPopup* popup = createPopup();
+            popup->info.setPopupType(2);
+            popup->info.setPopupMessage(GetHashValue32("kT_POPUP220DeleteInitial"));
+            popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNDelete"));
+            popup->info.setPopupOptionNames(1, GetHashValue32("kT_BTNCancel"));
+            popup->info.setPopupConfirmation(0, GetHashValue32("kT_POPUP220DeleteFinal"), 1);
+            popup->info.setDefaultOption(1);
+            popup->info.miMiscData = 0x816;
+            func_001A9BC0(popup);
+        }
+        break;
+    }
+    case 0xD:
+        func_001AD208(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        break;
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    case 0xE:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__21cFEStateSelectPersonaP8cUIStateUi);
 #ifdef SKIP_ASM

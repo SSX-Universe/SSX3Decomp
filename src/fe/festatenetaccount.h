@@ -72,6 +72,8 @@ public:
     void func_001A6C40(int index);
     void func_001A6CA0();
     void func_001A6E70();
+    void func_001A6F70();
+    void func_001A7390(const char* record, bool unknown); // shows a buddy's presence
     void func_001A71B0(int row, const char* name, int index);
 
     /* 0x6D0 */ cBXString Unknown6D0; // the user found by a search
