@@ -324,7 +324,10 @@ public:
     virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
     virtual cGridMesh* CreateGridMesh(int width, int height, int flags); // slot 76 (PSP name and signature)
     virtual void DeleteGridMesh(cGridMesh* mesh);
-    virtual void UnknownVirtual78();
+    // slot 78 (PSP name, from the PSP's slot order DeleteGridMesh, DrawSprite, DrawRotatedSprite): the PS2 call
+    // in cBoardSparkFX::render draws one sprite at a position, with a size, a UV range and a colour.
+    virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
+                            const tARGB& colour);
     virtual void UnknownVirtual79(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
                                   const t2Vector& uv1, const tARGB& colour, int unknown,
                                   float rotation); // slot 79: draws a rotated textured quad
