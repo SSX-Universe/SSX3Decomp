@@ -619,6 +619,135 @@ cCubicSplineInterpolant* func_00164870()
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf);
+#ifdef SKIP_ASM
+// Set while the half pipe camera's swing evaluates its curve (unnamed debug global; see func_001635F8 above).
+extern int D_004A128C;
+
+// The part of v along onto (t4vect::projectedOnto in the PSP build, inlined here).
+static inline t4Vector projectedOnto(const t4Vector& v, const t4Vector& onto)
+{
+    return ((v * onto) / (onto * onto)) * onto;
+}
+
+// Swings the eye around the rider through a half pipe air, then blends it back to the chase pose over blendOutTime
+// seconds. Once the target's air predictor is done it mirrors the inbound look about the half pipe's normal, bends
+// it toward the wall and builds the swing's ease curve; during the air the inbound look turns toward the exit look
+// along that curve. Afterwards the eye is kept at least 60% of its starting distance from the target.
+void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float blendOutTime)
+{
+    D_004A128C = 0;
+    t4Vector startLook = CamTargetPos - Position;
+    t4Vector startPosition = Position;
+    if (DoingHalfPipeCam) {
+        if (!HalfPipeCamInitialized) {
+            HalfPipeInitWait += 1.0f / 60.0f;
+            if (Target->isAirPredictorDone()) {
+                HalfPipeInboundLook = CamTargetPos - Position;
+                float dist = ~HalfPipeInboundLook;
+                HalfPipeTimeToLand = 2.3f <= Target->getTotalAirTime() - HalfPipeInitWait
+                                         ? Target->getTotalAirTime() - HalfPipeInitWait
+                                         : 2.3f;
+                HalfPipeBlendOutTimeLeft = blendOutTime;
+                HalfPipeTimeInAir = 0.0f;
+                const t4Vector& normal = Target->getHalfPipeNormal();
+                t4Vector side = t4Vector::ZAxis % normal;
+                side.normalizeInPlace();
+                if (side * setup.TVel < 0.0f) {
+                    side *= -1.0f;
+                }
+                side *= dist / ~side; // makeLength in the PSP build
+                HalfPipeExitLook = HalfPipeInboundLook - 2.0f * projectedOnto(HalfPipeInboundLook, normal);
+                HalfPipeExitLook.z = -HalfPipeExitLook.z;
+                if (HalfPipeExitLook * HalfPipeExitLook <= 0.0f) {
+                    HalfPipeExitLook = side;
+                }
+                HalfPipeExitLook *= 0.8f;
+                HalfPipeExitLook += 0.2f * side;
+                HalfPipeExitLook *= dist / ~HalfPipeExitLook; // makeLength in the PSP build
+                HalfPipeFullOut = projectedOnto(HalfPipeExitLook, normal);
+                t4Vector lateral = HalfPipeExitLook - HalfPipeFullOut;
+                if (lateral * lateral < 40000.0f) {
+                    lateral.z = 0.0f;
+                    float length = ~lateral;
+                    if (1.0f < length) {
+                        lateral *= 200.0f / length;
+                        HalfPipeExitLook += lateral;
+                        HalfPipeExitLook -= 100.0f * t4Vector::ZAxis;
+                    }
+                }
+                HalfPipeRotator = HalfPipeInboundLook % HalfPipeExitLook;
+                HalfPipeRotator.normalizeInPlace();
+                HalfPipeRotatorAngle = angleInRadians(HalfPipeInboundLook, HalfPipeExitLook);
+                HalfPipeAngleSpline.initAsClamped(9, 0.0f, 0.0f);
+                HalfPipeAngleSpline.addPoint(0.0f, 0.0f);
+                HalfPipeAngleSpline.addPoint(0.125f, 0.06397259f);
+                HalfPipeAngleSpline.addPoint(0.25f, 0.3078525f);
+                HalfPipeAngleSpline.addPoint(0.375f, 0.5528385f);
+                HalfPipeAngleSpline.addPoint(0.5f, 0.6577425f);
+                HalfPipeAngleSpline.addPoint(0.625f, 0.7288736f);
+                HalfPipeAngleSpline.addPoint(0.75f, 0.82708687f);
+                HalfPipeAngleSpline.addPoint(0.875f, 0.94143844f);
+                HalfPipeAngleSpline.addPoint(1.0f, 1.0f);
+                HalfPipeCamInitialized = true;
+            }
+        }
+        if (HalfPipeCamInitialized) {
+            HalfPipeTimeInAir += 1.0f / 60.0f;
+            if (HalfPipeTimeInAir < HalfPipeTimeToLand) {
+                float timeFraction = HalfPipeTimeInAir / HalfPipeTimeToLand;
+                D_004A128C = 1;
+                D_004A4DE0 = &HalfPipeAngleSpline;
+                float fraction = HalfPipeAngleSpline.evaluate(timeFraction);
+                tquat rotation;
+                {
+                    tquat axisAngle;
+                    axisAngle.setAxisAngle(HalfPipeRotator, fraction * HalfPipeRotatorAngle);
+                    rotation = axisAngle;
+                }
+                HalfPipeNewLook = rotation.xform(HalfPipeInboundLook);
+                HalfPipeOut = fraction * HalfPipeFullOut;
+            }
+            float blend = (HalfPipeTimeInAir / (HalfPipeTimeToLand * 0.3f)) <? 1.0f >? 0.0f;
+            blend = smoothStep_0_to_1(blend);
+            CamTargetPos = (1.0f - blend) * CamTargetPos + blend * setup.TPos;
+            Position = CamTargetPos - HalfPipeNewLook + HalfPipeOut;
+        }
+    } else if (0.0f < HalfPipeBlendOutTimeLeft) {
+        float timeLeft = (HalfPipeBlendOutTimeLeft - 1.0f / 60.0f) >? 0.0f; // g++ maximum
+        float fraction = timeLeft / blendOutTime;
+        HalfPipeBlendOutTimeLeft = timeLeft;
+        fraction = smoothStep_0_to_1(fraction);
+        t4Vector oldTarget = CamTargetPos;
+        CamTargetPos = (1.0f - fraction) * CamTargetPos + fraction * setup.TPos;
+        Position = (1.0f - fraction) * Position + fraction * (setup.TPos - HalfPipeNewLook + HalfPipeOut);
+        HalfPipeBlendOutLastLook = CamTargetPos - Position;
+        HalfPipeBlendOutLastTargetDelta = CamTargetPos - oldTarget;
+        HalfPipeCrossBlendFullTime = HalfPipeCrossBlendTime = HalfPipeBlendOutTimeLeft;
+    }
+    if (DoingHalfPipeCam && 0.0f < HalfPipeCrossBlendTime && 0.0f < HalfPipeCrossBlendFullTime) {
+        float timeLeft = (HalfPipeCrossBlendTime - 1.0f / 60.0f) >? 0.0f; // g++ maximum
+        float fraction = timeLeft / HalfPipeCrossBlendFullTime;
+        HalfPipeCrossBlendTime = timeLeft;
+        fraction = smoothStep_0_to_1(fraction);
+        t4Vector look = CamTargetPos - Position;
+        t4Vector blendedLook = fraction * HalfPipeBlendOutLastLook + (1.0f - fraction) * look;
+        CamTargetPos += fraction * HalfPipeBlendOutLastTargetDelta;
+        Position = CamTargetPos - blendedLook;
+    }
+    t4Vector look = CamTargetPos - Position;
+    float minDist = ~startLook * 0.6f;
+    float length = ~look;
+    if (length < minDist) {
+        if (1.0f < length) {
+            look *= minDist / length;
+            Position = CamTargetPos - look;
+        } else {
+            Position = startPosition;
+        }
+    }
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateRotation__21cLookAtChaseAlgorithmf);
 #ifdef SKIP_ASM
