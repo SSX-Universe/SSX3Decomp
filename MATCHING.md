@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,210 | 54.35% |
-| Partial | 242 | 1.60% |
-| Not started | 6,655 | 44.05% |
+| Matching | 8,211 | 54.35% |
+| Partial | 243 | 1.61% |
+| Not started | 6,653 | 44.04% |
 | **Total** | **15,107** | |
 
-Code matched: 1,279,264 of 3,330,616 bytes (38.41%).
+Code matched: 1,279,992 of 3,330,616 bytes (38.43%).
 
 ## Per-file summary
 
@@ -64,9 +64,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 47 | 1 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
+| `fe/debugfe` | 45 | 1 | 7 | 53 |
 | `render/bxps2tex` | 42 | 4 | 3 | 49 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
-| `fe/debugfe` | 44 | 1 | 8 | 53 |
 | `fe/fefullkeyboard` | 44 | 1 | 4 | 49 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
@@ -228,6 +228,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `bx/cubicspline` | 7 | 1 | 2 | 10 |
 | `camera/trigger/cameratriggervolumes` | 7 | 1 | 2 | 10 |
+| `fe/fereal` | 7 | 1 | 3 | 11 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
@@ -251,7 +252,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/focusbox` | 7 | 0 | 2 | 9 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `camera/script/scriptalgorithms` | 7 | 0 | 4 | 11 |
-| `fe/fereal` | 7 | 0 | 4 | 11 |
 | `fe/messagecenter` | 7 | 0 | 55 | 62 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `input/inputmap` | 7 | 0 | 2 | 9 |
@@ -24020,7 +24020,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-44 matching, 1 partial, 8 not started (53 total)
+45 matching, 1 partial, 7 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24032,6 +24032,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::func_0017E368` | Matching | 100.00% | 80 |
 | `cDebugFE::~cDebugFE(void)` | Matching | 100.00% | 48 |
 | `cDebugFE::loseFocus` | Matching | 100.00% | 32 |
+| `cDebugLobbyScreen::~cDebugLobbyScreen(void)` | Matching | 99.99% | 728 |
 | `cDebugMenuScreen::setGamePath(int)` | Matching | 99.97% | 160 |
 | `cDebugLobbyScreen::func_0017E1C0(char const *)` | Matching | 99.96% | 104 |
 | `cDebugLobbyScreen::func_0017E228(int)` | Matching | 99.96% | 104 |
@@ -24373,7 +24374,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fereal`
 
-7 matching, 0 partial, 4 not started (11 total)
+7 matching, 1 partial, 3 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24382,6 +24383,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRealFE::purgeCharAnimations` | Matching | 99.91% | 128 |
 | `cRealFE::update` | Matching | 99.87% | 864 |
 | `cRealFE::gainFocus` | Matching | 98.30% | 256 |
+| `cRealFE::load` | Partial | 98.27% | 616 |
 | `cRealFE::func_001A2B00` | Matching | 97.42% | 192 |
 | `cRealFE::purge` | Matching | 96.60% | 120 |
 
@@ -25040,7 +25042,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetNews::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateOnlineAgreement::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
 | `cFEStateNetQuickPlayPopup::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
-| `cFEStateStats::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 73.38% | 64 |
+| `cFEStateStats::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 77.06% | 64 |
 
 ### `fe/festatenetmessenger`
 
