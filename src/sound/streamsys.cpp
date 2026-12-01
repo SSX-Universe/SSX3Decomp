@@ -4,9 +4,43 @@
 #include "realmem.h"
 #include "string.h"
 
-INCLUDE_ASM("sound/streamsys", cStreamInstance_cStreamInstance);
+INCLUDE_ASM("sound/streamsys", __15cStreamInstanceP12cSndPlayOptsii);
+#ifdef SKIP_ASM
+// A stream that allocates its own buffer: the library's overhead plus size bytes.
+cStreamInstance::cStreamInstance(cSndPlayOpts* opts, int memflags, int size)
+{
+    mFileHeader = 0;
+    mHandle = -1;
+    Unknown78 = 0;
+    Unknown7C = memflags;
+    Unknown80 = 0;
+    mVolumeScale = opts->OPTS_GetVolControl();
+    mBaseVol = opts->OPTS_GetVol();
+    if (mVolumeScale) {
+        opts->OPTS_ScaleVol(*mVolumeScale);
+    }
+    int bytes = SNDSTRM_overhead(8, 300) + size;
+    mBuffer = new ("Stream", memflags, 0) char[bytes];
+    mExternalBuffer = false;
+    mHandle = func_003B7818(opts->OPTS_Current(), 8, 300, mBuffer, bytes);
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002A9C00);
+INCLUDE_ASM("sound/streamsys", __15cStreamInstanceP12cSndPlayOptsPciii);
+#ifdef SKIP_ASM
+// A stream in a buffer the caller owns.
+cStreamInstance::cStreamInstance(cSndPlayOpts* opts, char* buffer, int size, int requests, int priority)
+{
+    mVolumeScale = opts->OPTS_GetVolControl();
+    mBaseVol = opts->OPTS_GetVol();
+    if (mVolumeScale) {
+        opts->OPTS_ScaleVol(*mVolumeScale);
+    }
+    mBuffer = buffer;
+    mExternalBuffer = true;
+    mHandle = func_003B7818(opts->OPTS_Current(), requests, priority, buffer, size);
+}
+#endif
 
 INCLUDE_ASM("sound/streamsys", __15cStreamInstancei);
 #ifdef SKIP_ASM
@@ -322,11 +356,33 @@ cStreamSys::cStreamSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
 
 INCLUDE_ASM("sound/streamsys", _$_10cStreamSys);
 
-INCLUDE_ASM("sound/streamsys", func_002AA7F0);
+INCLUDE_ASM("sound/streamsys", STREAM_CreateInstance__10cStreamSysiii);
+#ifdef SKIP_ASM
+void cStreamSys::STREAM_CreateInstance(int stream, int memflags, int size)
+{
+    mStreamInstance[stream] = new ("StreamBuffer", memflags, 0) cStreamInstance(this, memflags, size);
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA870);
+INCLUDE_ASM("sound/streamsys", STREAM_CreateInstance__10cStreamSysiiPciii);
+#ifdef SKIP_ASM
+void cStreamSys::STREAM_CreateInstance(int stream, int memflags, char* buffer, int size, int requests, int priority)
+{
+    mStreamInstance[stream] = new ("StreamBuffer", memflags, 0) cStreamInstance(this, buffer, size, requests, priority);
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA910__10cStreamSysiiii);
+INCLUDE_ASM("sound/streamsys", STREAM_Create__10cStreamSysiPfii);
+#ifdef SKIP_ASM
+// Creates a stream under its own level of play options, with the given volume control.
+void cStreamSys::STREAM_Create(int stream, float* volumeScale, int memflags, int size)
+{
+    OPTS_Open();
+    OPTS_VolControl(volumeScale);
+    STREAM_CreateInstance(stream, memflags, size);
+    OPTS_Close();
+}
+#endif
 
 INCLUDE_ASM("sound/streamsys", func_002AAB98__10cStreamSysiPCc);
 #ifdef SKIP_ASM

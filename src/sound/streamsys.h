@@ -15,6 +15,8 @@ int func_0028B240(); // see docs/unnamed_symbols.md
 class cStreamInstance {
 public:
     cStreamInstance(int handle);
+    cStreamInstance(cSndPlayOpts* opts, int memflags, int size);
+    cStreamInstance(cSndPlayOpts* opts, char* buffer, int size, int requests, int priority);
     ~cStreamInstance();
     void SetBaseVolume(int Vol);
     void SetPitch(int pitch);
@@ -64,7 +66,9 @@ public:
     /* 0x4 */ int mNumStreams;
     /* 0x8 */ cStreamInstance** mStreamInstance;
     // Unnamed per-stream calls (no PSP counterpart found).
-    void func_002AA910(int stream, int unknown1, int unknown2, int size); // not decompiled yet
+    void STREAM_CreateInstance(int stream, int memflags, int size);
+    void STREAM_CreateInstance(int stream, int memflags, char* buffer, int size, int requests, int priority);
+    void STREAM_Create(int stream, float* volumeScale, int memflags, int size);
     void func_002AAB98(int stream, const char* path);
     void func_002AABD0(int stream);
     void func_002AAC28();
