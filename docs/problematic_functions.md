@@ -1341,3 +1341,10 @@ second (sp+0x30) in s6; ours swaps the two registers (the stack slots and all va
 declaration orders and split declarations for the two endpoints, a reference to the first one, and building the
 extension with the compound operators; the others move the stack slots or add copies.
 
+
+## movie/movieplayer: cMoviePlayer::init(tMoviePlayOptions&)
+
+`init__12cMoviePlayerR17tMoviePlayOptions` (93.36%, equivalent): retail sets both constructor flags to 1 before
+copying the options (one register copied into a second) and clears them with `movz`/`movn`; ours builds them with
+`sltu`/`sltiu` and saves one register fewer. Tried: int and bool flags initialised first (either order, chained or
+copied from each other) and cleared with `if` or a ternary, which reach 91.70%.

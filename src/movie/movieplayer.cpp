@@ -43,9 +43,37 @@ cMoviePlayer::~cMoviePlayer()
 }
 #endif
 
-INCLUDE_ASM("movie/movieplayer", func_00253460);
+INCLUDE_ASM("movie/movieplayer", init__12cMoviePlayerPCc);
+#ifdef SKIP_ASM
+bool cMoviePlayer::init(const char* videoFile)
+{
+    purge();
+    tMoviePlayOptions options;
+    options.SetDefaults();
+    options.sVideoFileName = videoFile;
+    return init(options);
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", init__12cMoviePlayerR17tMoviePlayOptions);
+#ifdef SKIP_ASM
+// Partial: see problematic_functions.md.
+bool cMoviePlayer::init(tMoviePlayOptions& options)
+{
+    purge();
+    m_PlayOp = options;
+    int preload = m_PlayOp.bPreLoad ? 1 : 0;
+    int noSound = m_PlayOp.bSoundOn ? 0 : 1;
+    m_fSpeed = m_PlayOp.fPlaySpeed;
+    if (m_PlayOp.sAudioFileName && *m_PlayOp.sAudioFileName) {
+        m_pPlayer = new RCMP::PspAvPlayer(m_PlayOp.sVideoFileName, 0x60000, m_PlayOp.sAudioFileName, 0x20000,
+                                          preload, noSound);
+    } else {
+        m_pPlayer = new RCMP::PspAvPlayer(m_PlayOp.sVideoFileName, 0x80000, preload, noSound);
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", purge__12cMoviePlayer);
 #ifdef SKIP_ASM
@@ -231,7 +259,14 @@ void cMoviePlayer::SSXFreeMemFunc(void* ptr)
 }
 #endif
 
-INCLUDE_ASM("movie/movieplayer", func_00253B18);
+INCLUDE_ASM("movie/movieplayer", func_00253B18__FPCce);
+#ifdef SKIP_ASM
+// A varargs function that only returns its first argument (probably a compiled-out log call).
+const char* func_00253B18(const char* format, ...)
+{
+    return format;
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", func_00253B58);
 
