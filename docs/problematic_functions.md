@@ -805,6 +805,17 @@ a separate dot-ratio local, a 0.0f local, and keeping the projection in one vari
 ## fe/festatenetaccount: `func_001AC408__21cFEUseExistingAccount` (90.00%)
 
 Returns true when both func_001AC360 and func_001AC2B8 do. Only the last two instructions differ (retail `addiu v1,1; movz v1,zero,v0`, ours `sltu v1,zero,v0`). Tried: `return a && b`, early returns, if/else, ternaries and a local holding 1 (bulletin 51) in int and bool.
+## render/ps2graphicsman: `LockFrameToTexture__15cPS2GraphicsManib` (95.98%), `ShadowClearLockTexture__15cPS2GraphicsManiRC5tARGB` (95.83%), `RestoreFrameLock__15cPS2GraphicsMan` (97.20%)
+
+All three end in the July 17 inline cPS2GraphicsMan::AddDMAToWorld (header). Same instructions; only the registers in it
+differ: retail builds the uncached packet array base in a2 and the new packet's address in v0 (count in v1, the 0x69CC0
+word in a0); ours uses v1 for both and a2 for the word. Reading Unknown69CC0 into an int before the increment gets
+retail's `lw` and its place (a short or a direct read gives `lhu` after the copy). Tried: `packets + index`, the base
+cast in one expression, a cast of `&Packets[n]`, unsigned arithmetic, the increment as a separate statement or a
+pre-increment, the mask statement before or after, and a helper inline returning the packet. RestoreFrameLock also
+needs each scissor term as `int right = X - 1; right += W;` in its own block (fold otherwise reassociates X + W - 1);
+its other differences are a3/a4 swaps for the 0xE and 0x800 constants and the halfword loads.
+
 ## render/ps2graphicsman: `func_00384FD0__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector` (81.6%)
 
 Same three packet words. Retail moves the S float to an int through the stack (`swc1`/`lw`, sign-extended) and T with
