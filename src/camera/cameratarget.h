@@ -28,7 +28,7 @@ public:
     virtual void unknownSlot13(); // getRemainingAirTime
     virtual void unknownSlot14(); // getApexPos
     virtual void unknownSlot15(); // getApexTime
-    virtual void unknownSlot16(); // getHalfPipeNormal
+    virtual const t4Vector& getHalfPipeNormal(); // slot 16 (PSP name)
     virtual float getBoostWarp(); // slot 17
     virtual float getCrouch();
     virtual bool isAirPredictorDone();
