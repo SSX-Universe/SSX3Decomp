@@ -15,21 +15,28 @@ struct tUnknownTrophyEvent {
 // The awards a rider has won (PSP name). Only what decompiled code uses is declared.
 class cBEUserAwards {
 public:
+    cBEUserAwards();
     void clear();
 
     // clear() zeroes all of it (the PSP's tUserAwardsData).
     /* 0x000 */ unsigned int mCash;
     /* 0x004 */ short iCharBoltID; // -1 when cleared
     /* 0x006 */ signed char mAwards[32][10];
-    /* 0x146 */ char Unknown146[0x2E];
-    /* 0x174 */ int Unknown174[1]; // past what clear() zeroes
+    /* 0x146 */ unsigned char bTrophies[1];
+    /* 0x147 */ unsigned char bPosters[6];
+    /* 0x14D */ unsigned char bTradingCards[15];
+    /* 0x15C */ unsigned char bConceptArts[13];
+    /* 0x169 */ unsigned char bToys[4];
+    /* 0x16D */ unsigned char bCheatChars[3];
+    /* 0x170 */ unsigned char bPeakPasses[1];
+    /* 0x174 */ unsigned char* mpAwardBits[10]; // by award kind; past what clear() zeroes
     int coutBits(int count, const unsigned char* bits) const;
     void setBit(int bit, unsigned char* bits) const;
     bool isBitSet(int bit, const unsigned char* bits) const;
     int getTotalNumAwards() const;
     int getNumAwards(int group, int kind) const;
     void func_0015A628(int award, int kind, int value); // notes one thing an award gave
-    int func_0015A768(int index) const;
+    unsigned char* func_0015A768(int index) const; // the bit set of an award kind
 };
 
 // Popups for new awards, in files not identified yet (see docs/unnamed_symbols.md).

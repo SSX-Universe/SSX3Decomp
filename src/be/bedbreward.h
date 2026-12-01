@@ -139,12 +139,16 @@ struct tCheatCharInfo {
     /* 0xF */ char mCheatCharID;
 };
 
+// The rewards file's name (see docs/unnamed_symbols.md).
+extern char* D_004A1270;
+
 // The reward database loaded from the rewards file. Names from the PSP build.
 class cBERewardDB {
 public:
     cBERewardDB();
     ~cBERewardDB();
-    void init(bool unknown);
+    void init(bool bAsync);
+    void initRewards(char* data);
     void purge();
     tPosterInfo* getPoster(int index) const { return &mpPosters[index]; }
     tTradingCardInfo* getTradingCard(int index) const { return &mpTradingCards[index]; }

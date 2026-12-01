@@ -617,3 +617,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - fe/debugfe lobby events (opus-2, 2026-12-01): free `func_0017D260(LobbyMan*, online::Event*)` is what LobbyMan::func_0025AC50 runs for each queued event: `cDebugLobbyScreen::func_0017D6F0(event)` (the debug lobby page's response, a switch on the event type) if the page exists, then `func_00259230(event)` (online/lobbyman, still asm), which hands the event to the state on top of the UI stack. `cDebugLobbyScreen::func_0017DE70` (event 0xEF) sets up a two-player network race and opens the channel to the other player (LobbyMan 0xA8/0xAC: the two addresses; 0xB4: this machine hosts). `PersonaMenu<...>::func_001DB418(LobbyMan*)` (still asm) rebuilds the persona items. `tUnknownChallengeEvent` (online/event.h) is the type 0xEC event with the challenging player's name.
 - `LobbyMan::func_0025D800` and `func_0025F150` take a room index (-1: the default room at D_004A2F40), not a string; their placeholder names and declarations still say `const char*`, so callers cast. Fixing them also changes `cDebugLobbyScreen::func_0017E2F8` and `cFEStateLobbyMenu::func_001BD460`.
 
+
+## be/bedbreward (2026-12-01, w6)
+
+- `D_004A1270`: the pointer to the rewards file name that `cBERewardDB::init` loads.
