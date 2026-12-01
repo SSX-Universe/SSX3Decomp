@@ -174,6 +174,7 @@ public:
 class cGFPodiumState : public cGameState {
 public:
     cGFPodiumState() { mNextState = 7; }
+    virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
