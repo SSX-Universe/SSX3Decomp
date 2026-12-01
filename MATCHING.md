@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,328 | 55.13% |
+| Matching | 8,332 | 55.15% |
 | Partial | 244 | 1.62% |
-| Not started | 6,535 | 43.26% |
+| Not started | 6,531 | 43.23% |
 | **Total** | **15,107** | |
 
-Code matched: 1,310,304 of 3,330,616 bytes (39.34%).
+Code matched: 1,314,144 of 3,330,616 bytes (39.46%).
 
 ## Per-file summary
 
@@ -50,8 +50,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
 | `fe/festatenetconfig` | 63 | 3 | 0 | 66 |
 | `fe/fememcard` | 65 | 0 | 2 | 67 |
+| `fe/festatenetmainmenu` | 61 | 3 | 24 | 88 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
-| `fe/festatenetmainmenu` | 60 | 3 | 25 | 88 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
@@ -195,6 +195,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
+| `ai/ridercollide` | 8 | 3 | 5 | 16 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstatenewrecord` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
@@ -206,7 +207,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
-| `ai/ridercollide` | 7 | 3 | 6 | 16 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 2 | 12 |
@@ -1037,6 +1037,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B8818` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BACC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002BBC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C25B8` | 1 | 0 | 0 | 1 |
@@ -1073,6 +1074,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D3980` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D39A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3A28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7AB0` | 1 | 0 | 0 | 1 |
@@ -14059,7 +14061,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002BBC38`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002BBC38` | Matching | 97.84% | 2216 |
 
 ### `_Unknown/func_002BC4E0`
 
@@ -14791,7 +14797,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3A28`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMenu::getItem(int)` | Matching | 100.00% | 16 |
 
 ### `_Unknown/func_002D3A38`
 
@@ -22338,12 +22348,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercollide`
 
-7 matching, 3 partial, 6 not started (16 total)
+8 matching, 3 partial, 5 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRider::checkObjectCollisions(t4Vector const *)` | Matching | 99.99% | 1056 |
 | `cRider::turnFromCollision(tIntersectInfo const &)` | Matching | 99.96% | 632 |
+| `cRider::objectIntersect(cWorldIntersectType &, tIntersectInfo &)` | Matching | 99.69% | 1320 |
 | `cRider::doBump(tCollideInfo const &, bool)` | Matching | 99.47% | 816 |
 | `cRider::doOpponentCollision(cRider *, float, t4Vector &, bool)` | Partial | 99.29% | 1304 |
 | `cRider::isRailLandSuccess(tIntersectInfo &)` | Matching | 99.15% | 480 |
@@ -25181,13 +25192,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-60 matching, 3 partial, 25 not started (88 total)
+61 matching, 3 partial, 24 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateNetQuickPlayPopup::onWidgetPair(cUIPair *, unsigned int)` | Matching | 100.00% | 8 |
 | `cFEStateStats::func_001A8E40(int, void *)` | Matching | 100.00% | 80 |
 | `cFEStateNetNews::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
+| `cPopupInfo::clear` | Matching | 100.00% | 288 |
 | `cPopupInfo::~cPopupInfo(void)` | Matching | 100.00% | 48 |
 | `cFEStateStats::func_001C4B78(int)` | Matching | 99.88% | 32 |
 | `cFEStateNetQuickMessages::func_001C2468(int)` | Matching | 99.84% | 272 |
