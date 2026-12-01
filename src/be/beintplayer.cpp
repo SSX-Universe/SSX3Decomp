@@ -330,9 +330,60 @@ void cBENewPlayerInterface::setRivalEventLocked(int rider, eBECharacters charact
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00146A70__21cBENewPlayerInterfaceiii);
+INCLUDE_ASM("be/beintplayer", isEventLocked__21cBENewPlayerInterfacei13eBECharacters12eBEGameEvent);
+#ifdef SKIP_ASM
+// Events 6-11 are the peak challenges: one less than the PSP's eBEGameEvent values.
+bool cBENewPlayerInterface::isEventLocked(int rider, eBECharacters character, eBEGameEvent gameEvent)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    switch (gameEvent) {
+    case static_cast<eBEGameEvent>(6): // time challenge, peak 1
+        return cBELibrary::profileLib[profile][character].bPeak1TCLocked;
+    case static_cast<eBEGameEvent>(7): // time challenge, peak 2
+        return cBELibrary::profileLib[profile][character].bPeak2TCLocked;
+    case static_cast<eBEGameEvent>(8): // time challenge, peak 3
+        return cBELibrary::profileLib[profile][character].bPeak3TCLocked;
+    case static_cast<eBEGameEvent>(9): // freestyle challenge, peak 1
+        return cBELibrary::profileLib[profile][character].bPeak1FCLocked;
+    case static_cast<eBEGameEvent>(10): // freestyle challenge, peak 2
+        return cBELibrary::profileLib[profile][character].bPeak2FCLocked;
+    case static_cast<eBEGameEvent>(11): // freestyle challenge, peak 3
+        return cBELibrary::profileLib[profile][character].bPeak3FCLocked;
+    default:
+        return false;
+    }
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00146C10);
+INCLUDE_ASM("be/beintplayer", setEventLocked__21cBENewPlayerInterfacei13eBECharacters12eBEGameEventb);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setEventLocked(int rider, eBECharacters character, eBEGameEvent gameEvent, bool locked)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    switch (gameEvent) {
+    case static_cast<eBEGameEvent>(6): // time challenge, peak 1
+        cBELibrary::profileLib[profile][character].bPeak1TCLocked = locked;
+        break;
+    case static_cast<eBEGameEvent>(7): // time challenge, peak 2
+        cBELibrary::profileLib[profile][character].bPeak2TCLocked = locked;
+        break;
+    case static_cast<eBEGameEvent>(8): // time challenge, peak 3
+        cBELibrary::profileLib[profile][character].bPeak3TCLocked = locked;
+        break;
+    case static_cast<eBEGameEvent>(9): // freestyle challenge, peak 1
+        cBELibrary::profileLib[profile][character].bPeak1FCLocked = locked;
+        break;
+    case static_cast<eBEGameEvent>(10): // freestyle challenge, peak 2
+        cBELibrary::profileLib[profile][character].bPeak2FCLocked = locked;
+        break;
+    case static_cast<eBEGameEvent>(11): // freestyle challenge, peak 3
+        cBELibrary::profileLib[profile][character].bPeak3FCLocked = locked;
+        break;
+    default:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", getLastHub__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
@@ -699,17 +750,66 @@ void cBENewPlayerInterface::resetFromMissionMan(int rider)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147908);
+INCLUDE_ASM("be/beintplayer", func_00147908__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+tUnknownMessageList* cBENewPlayerInterface::func_00147908(int rider)
+{
+    return &cBELibrary::profileLib[cBELibrary::getProfileIndex(rider)][tempPlayers[getPlayerID(rider)].cCharacterID].Messages;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00147980);
+INCLUDE_ASM("be/beintplayer", func_00147980__21cBENewPlayerInterfaceii);
+#ifdef SKIP_ASM
+bool cBENewPlayerInterface::func_00147980(int rider, int flag)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    return cBELibrary::profileLib[profile][tempPlayers[getPlayerID(rider)].cCharacterID].getFlag(flag);
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00147A30);
+INCLUDE_ASM("be/beintplayer", func_00147A30__21cBENewPlayerInterfaceiib);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::func_00147A30(int rider, int flag, bool value)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    cBELibrary::profileLib[profile][tempPlayers[getPlayerID(rider)].cCharacterID].setFlag(flag, value);
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00147B20);
+INCLUDE_ASM("be/beintplayer", getNumRaceMedalsOnPeak__C21cBENewPlayerInterfacei9eBEPeakID);
+#ifdef SKIP_ASM
+unsigned int cBENewPlayerInterface::getNumRaceMedalsOnPeak(int rider, eBEPeakID peak) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    return (cBELibrary::profileLib[profile] + tempPlayers[getPlayerID(rider)].cCharacterID)
+        ->mPeakMainEventMedals[peak].uiNumRaceMedals;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00147BB0);
+INCLUDE_ASM("be/beintplayer", getNumFreestyleMedalsOnPeak__C21cBENewPlayerInterfacei9eBEPeakID);
+#ifdef SKIP_ASM
+unsigned int cBENewPlayerInterface::getNumFreestyleMedalsOnPeak(int rider, eBEPeakID peak) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    return (cBELibrary::profileLib[profile] + tempPlayers[getPlayerID(rider)].cCharacterID)
+        ->mPeakMainEventMedals[peak].uiNumFreeStyleMedals;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00147C40);
+INCLUDE_ASM("be/beintplayer", setDifficultyLevel__21cBENewPlayerInterfaceib);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setDifficultyLevel(int level, bool race)
+{
+    int character = cBELibrary::getCharacterID(0);
+    if (race) {
+        cBELibrary::profileLib[0][character].RaceDifficulty = level;
+        cBELibrary::profileLib[0][character].RaceDifference = 0;
+    } else {
+        cBELibrary::profileLib[0][character].FreestyleDifficulty = level;
+        cBELibrary::profileLib[0][character].FreestyleDifference = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", getDifficultyLevel__C21cBENewPlayerInterfaceb);
 #ifdef SKIP_ASM

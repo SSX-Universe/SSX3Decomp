@@ -57,8 +57,9 @@ public:
     // The rider's name (0x146F88; see docs/unnamed_symbols.md).
     const char* func_00146F88(int rider);
     bool isRivalEventLocked(int rider, eBECharacters character, eBEPeakID peak, bool isTime);
-    // Whether one of events 6-11 is locked (0x146A70; see docs/unnamed_symbols.md).
-    bool func_00146A70(int rider, int character, int gameEvent);
+    // The peak challenges (events 6-11).
+    bool isEventLocked(int rider, eBECharacters character, eBEGameEvent gameEvent);
+    void setEventLocked(int rider, eBECharacters character, eBEGameEvent gameEvent, bool locked);
     bool isPeakLocked(int profile, eBECharacters character, eBEPeakID peak) const;
     static bool isMissionMan(int rider);
     static void setToMissionMan(int rider);
@@ -92,6 +93,13 @@ public:
     int func_00147718(int rider);
     void func_00147758(int rider, int value);
     int func_001477B0(int player);
+    // The rider's message list, one of its flags, and setting a flag (see docs/unnamed_symbols.md).
+    tUnknownMessageList* func_00147908(int rider);
+    bool func_00147980(int rider, int flag);
+    void func_00147A30(int rider, int flag, bool value);
+    unsigned int getNumRaceMedalsOnPeak(int rider, eBEPeakID peak) const;
+    unsigned int getNumFreestyleMedalsOnPeak(int rider, eBEPeakID peak) const;
+    void setDifficultyLevel(int level, bool race);
 };
 
 #endif /* BE_BEINTPLAYER_H */

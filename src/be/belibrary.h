@@ -2,6 +2,7 @@
 #define BE_BELIBRARY_H
 
 #include "common.h"
+#include "fe/messagecenter.h"
 
 enum eBELocationID {
     kLOCATION_ARA1 = 0,
@@ -352,6 +353,12 @@ struct tBERelationDB { // size 0x3
     /* 0x2 */ char tick;
 };
 
+// Main event medals won on one peak (PSP debug layout). Size 0x8.
+struct tBEPeakMedals {
+    /* 0x0 */ unsigned int uiNumRaceMedals;
+    /* 0x4 */ unsigned int uiNumFreeStyleMedals;
+};
+
 // A character's saved career in one profile. Size 0xF88 on the PS2 (the PSP's cBECharProfileDB is 0xF98, where
 // mMissions is at 0x130, mTotalMoneyEarned at 0x2E0 and mCareerHighlights at 0x458). Only the members used by
 // decompiled code are declared.
@@ -393,9 +400,9 @@ public:
     /* 0x278 */ unsigned int bPeak3FCLocked : 1;
     /* 0x27C */ eBELocationID locLastHub;
     /* 0x280 */ short RaceDifficulty; // cBENewPlayerInterface::getDifficultyLevel(true) (descriptive name)
-    /* 0x282 */ char Unknown282[0x2];
+    /* 0x282 */ short RaceDifference; // setDifficultyLevel clears it (PSP mDifference)
     /* 0x284 */ short FreestyleDifficulty; // getDifficultyLevel(false) (descriptive name)
-    /* 0x286 */ char Unknown286[0x2];
+    /* 0x286 */ short FreestyleDifference; // as RaceDifference
     /* 0x288 */ short* Unknown288; // maps an ID back to its slot in Unknown290; each record keeps its own
     /* 0x28C */ int Unknown28C; // entries of Unknown290 in use, by its use
     /* 0x290 */ tBEProfileSlot Unknown290[525];
@@ -405,13 +412,35 @@ public:
     /* 0xAC4 */ int mMoney;
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
     /* 0xACC */ unsigned int mVisitLocFlags; // a bit per eBELocationID (PSP name, cBECharProfileDB)
-    /* 0xAD0 */ char UnknownAD0[0xE8];
+    /* 0xAD0 */ char UnknownAD0[0xD0]; // mScoreStats (see cBECharProfileDB)
+    /* 0xBA0 */ tBEPeakMedals mPeakMainEventMedals[3];
     /* 0xBB8 */ char mCareerHighlights[8];
     /* 0xBC0 */ char UnknownBC0;
     /* 0xBC1 */ tBERelationDB mAggression[10]; // toward each character (PSP: cBEAggressionInterface, [4][4])
     /* 0xBDF */ tBEStatDB statDB; // PSP 0x460
     /* 0xBE6 */ tUnknownBAGTData UnknownBE6; // cBEBAGTInterface::submit stores it
-    /* 0xDE4 */ char UnknownDE4[0x144];
+    /* 0xDE4 */ char UnknownDE4[0x54];
+    /* 0xE38 */ tUnknownMessageList Messages; // the character's message list
+    /* 0xF08 */ int UnknownF08[8]; // a bit per flag, set from fe/messagecenter
+    // No source names. The pointer locals give retail's code.
+    bool getFlag(int flag)
+    {
+        int mask = 1 << (flag % 32);
+        return (UnknownF08[flag / 32] & mask) != 0;
+    }
+    void setFlag(int flag, bool value)
+    {
+        int word = flag / 32;
+        int bit = flag - word * 32;
+        int* flags = UnknownF08;
+        if (value) {
+            int* slot = &flags[word];
+            *slot |= 1 << bit;
+        } else {
+            int* slot = &flags[word];
+            *slot &= ~(1 << bit);
+        }
+    }
     /* 0xF28 */ unsigned char UnknownF28[8]; // a bit per award received
     /* 0xF30 */ char bPosters[6]; // owned bits
     /* 0xF36 */ char bTradingCards[15];
