@@ -6,6 +6,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+class cReplayFramePtr;
+
 class cRiderSphereTree;
 struct tPose;
 
@@ -22,7 +24,7 @@ public:
 // The rider motion used during a wipeout. Size 0x70 on the PS2 (without cRider); its cRider pointer is at 0x40.
 class cWipeoutMotion : public cWipeoutMotionState, virtual public cRider {
 public:
-    void intersectGround(tIntersectInfo& info, const t4Vector& pos); // PSP name
+    float intersectGround(tIntersectInfo& info, const t4Vector& axis); // PSP name
     int getWipeoutMotionState() const { return WipeoutMotionState; }
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
@@ -42,6 +44,8 @@ public:
     /* 0x44 */ cRiderSphereTree* BoardSphereTree;
     /* 0x48 */ char Unknown48[0x8];
     /* 0x50 */ tBoundBox BoardIntersectBox; // PSP name
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_MOTION_WIPEOUTMOTION_H */
