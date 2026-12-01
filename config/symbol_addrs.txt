@@ -5777,6 +5777,7 @@ func_002A4590__9cSSXAudioi = 0x002A4590; //type:func
 func_002A45C0__9cSSXAudio = 0x002A45C0; //type:func
 func_002A4660__9cSSXAudioiiib = 0x002A4660; //type:func
 func_002A4718__9cSSXAudio = 0x002A4718; //type:func
+func_002A4770__9cSSXAudio = 0x002A4770; //type:func
 func_002A49E8__9cSSXAudio = 0x002A49E8; //type:func
 func_002A4A38__9cSSXAudio = 0x002A4A38; //type:func
 func_002A4A68__9cSSXAudio = 0x002A4A68; //type:func

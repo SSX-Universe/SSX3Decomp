@@ -453,6 +453,7 @@ public:
     void func_0029F3F8(); // loads the two grunt banks
     void func_002A0E70(cRider* rider, int local);
     void func_0029F660(cRider* rider, int unknown1, int unknown2);
+    int func_002A4770();
     void func_002A2E50(int unknown);
     void func_0028D488(); // sound/ssxmusic
     void func_0028CD48(); // sound/ssxmusic, as are the next seven
