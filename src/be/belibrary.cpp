@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/belibrary.h"
+#include "be/berules.h"
 #include "be/beintnewrace.h"
 #include "be/beintplayer.h"
 #include "be/beintcharacter.h"
@@ -160,10 +161,64 @@ void func_0014A180() {}
 #endif
 
 INCLUDE_ASM("be/belibrary", writeToData__10cBELibraryPv);
+#ifdef SKIP_ASM
+// The save data: the race setup, the players, the first two players' careers, the third career row and the
+// rules, packed one after another.
+void cBELibrary::writeToData(void* data)
+{
+    char* out = static_cast<char*>(data);
+    memcpy(out, &raceDB, sizeof(raceDB));
+    out += sizeof(raceDB);
+    memcpy(out, playerDB, 6 * sizeof(cBEPlayerDB));
+    out += 6 * sizeof(cBEPlayerDB);
+    memcpy(out, &profileLib[0][playerDB[0].cCharacterID], sizeof(cBEProfileLib));
+    out += sizeof(cBEProfileLib);
+    if (playerDB[1].cCharacterID >= 0) {
+        memcpy(out, &profileLib[1][playerDB[1].cCharacterID], sizeof(cBEProfileLib));
+        out += sizeof(cBEProfileLib);
+    }
+    memcpy(out, profileLib[2], sizeof(profileLib[2]));
+    out += sizeof(profileLib[2]);
+    memcpy(out, &cBERules::mRules, sizeof(cBERules::mRules));
+}
+#endif
 
 INCLUDE_ASM("be/belibrary", readFromData__10cBELibraryPv);
+#ifdef SKIP_ASM
+// Loads what writeToData saved; each interface then drops its edits so that it picks up the new data.
+void cBELibrary::readFromData(void* data)
+{
+    char* in = static_cast<char*>(data);
+    memcpy(&raceDB, in, sizeof(raceDB));
+    in += sizeof(raceDB);
+    cBENewRaceInterface::getThis()->discard();
+    memcpy(playerDB, in, 6 * sizeof(cBEPlayerDB));
+    in += 6 * sizeof(cBEPlayerDB);
+    cBENewPlayerInterface::getThis()->discard();
+    memcpy(&profileLib[0][playerDB[0].cCharacterID], in, sizeof(cBEProfileLib));
+    in += sizeof(cBEProfileLib);
+    if (playerDB[1].cCharacterID >= 0) {
+        memcpy(&profileLib[1][playerDB[1].cCharacterID], in, sizeof(cBEProfileLib));
+        in += sizeof(cBEProfileLib);
+    }
+    memcpy(profileLib[2], in, sizeof(profileLib[2]));
+    in += sizeof(profileLib[2]);
+    memcpy(&cBERules::mRules, in, sizeof(cBERules::mRules));
+    cBEBAGTInterface::getThis()->discard();
+    cBEMissionInterface::getThis()->discard();
+    cBEScoreInterface::getThis()->discard();
+    cBEStatInterface::getThis()->discard();
+}
+#endif
 
 INCLUDE_ASM("be/belibrary", func_0014AB20__10cBELibraryii);
+#ifdef SKIP_ASM
+tBEHighScore* cBELibrary::func_0014AB20(int location, int gameEvent)
+{
+    int type = getScoreType(static_cast<eBELocationID>(location), static_cast<eBEGameEvent>(gameEvent));
+    return type != 26 ? highScores[type] : 0;
+}
+#endif
 
 INCLUDE_ASM("be/belibrary", getScoreType__10cBELibrary13eBELocationID12eBEGameEvent);
 #ifdef SKIP_ASM
