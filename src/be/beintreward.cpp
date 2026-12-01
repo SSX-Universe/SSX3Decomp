@@ -1264,7 +1264,7 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
     } else if (gameEvent == 8 || gameEvent == 11) {
         peak = 2;
     }
-    cash = econ->func_00151040(medal, location, gameEvent);
+    cash = econ->getCashReward(medal, location, gameEvent);
 
     switch (gameEvent) {
     case 0:

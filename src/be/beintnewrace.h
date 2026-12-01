@@ -58,6 +58,8 @@ public:
     // The score to beat and the time limit (seconds) of a peak event.
     int getPeakGoal(eBEGameEvent gameEvent, int difficulty) const;
     int getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty) const;
+    // The cash for a peak event's last split, times 100 (see docs/unnamed_symbols.md).
+    int func_00145630(int gameEvent, int difficulty);
     // The time limit of a heat, in seconds.
     int getTimeLimit(int heat) const;
     int getRival() const;
