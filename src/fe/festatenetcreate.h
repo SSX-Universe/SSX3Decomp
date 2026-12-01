@@ -163,6 +163,7 @@ class cFEStateNetCreateRoomPopup : public cFEStateNet {
 public:
     cFEStateNetCreateRoomPopup(cUIEngine* engine, cUIState* parentState);
     virtual void onCreateScreen();
+    virtual bool onLoseTransition();
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
