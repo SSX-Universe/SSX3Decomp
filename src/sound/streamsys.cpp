@@ -355,6 +355,17 @@ cStreamSys::cStreamSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
 #endif
 
 INCLUDE_ASM("sound/streamsys", _$_10cStreamSys);
+#ifdef SKIP_ASM
+cStreamSys::~cStreamSys()
+{
+    for (int i = 0; i < mNumStreams; i++) {
+        if (mStreamInstance[i] != 0) {
+            delete mStreamInstance[i];
+        }
+    }
+    delete[] mStreamInstance;
+}
+#endif
 
 INCLUDE_ASM("sound/streamsys", STREAM_CreateInstance__10cStreamSysiii);
 #ifdef SKIP_ASM
