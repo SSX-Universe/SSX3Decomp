@@ -21,6 +21,7 @@ class cOVState_ViewPopup : public cUIState {
 public:
     virtual ~cOVState_ViewPopup();
     virtual void onCreateScreen();
+    virtual bool onLoseTransition();
     virtual void onUpdate();
 };
 
