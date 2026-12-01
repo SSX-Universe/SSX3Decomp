@@ -150,6 +150,7 @@ public:
     void func_002C4788(const char* name, char* data, int size); // starts reading the named file
     void func_002C48C0(int state); // runs the card state machine from this state
     int func_002C51D0(int device); // the device's error result, or -10
+    int GetLastError(); // the current device's error result
     void func_002C5278(); // clears the file list
     int func_002C5320(int device);
     bool func_002C53C8(int device); // the device's Changed flag
