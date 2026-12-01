@@ -116,7 +116,13 @@ void cUIEngine::render2D()
 }
 #endif
 
-INCLUDE_ASM("ui/uiengine", func_00398018);
+INCLUDE_ASM("ui/uiengine", render3D__9cUIEngine);
+#ifdef SKIP_ASM
+void cUIEngine::render3D()
+{
+    mStateStack.render3D();
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", update__9cUIEngine);
 #ifdef SKIP_ASM
@@ -189,7 +195,18 @@ cTextureElement* cUITextureBank::getElementByHashname(unsigned int hash)
 }
 #endif
 
-INCLUDE_ASM("ui/uiengine", func_003983B8);
+INCLUDE_ASM("ui/uiengine", getTextureByHashname__14cUITextureBankUi);
+#ifdef SKIP_ASM
+unsigned int cUITextureBank::getTextureByHashname(unsigned int hash)
+{
+    for (int i = 0; i < mNumElements; i++) {
+        if (mpElements[i].mHashID == hash) {
+            return mpElements[i].mSourceShape;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", getFontByHashName__16cUIFontInterfaceUi);
 #ifdef SKIP_ASM
@@ -237,7 +254,18 @@ INCLUDE_RODATA("ui/uiengine", D_00493DA0);
 
 INCLUDE_RODATA("ui/uiengine", D_00493DB0);
 
-INCLUDE_ASM("ui/uiengine", func_003984E8);
+INCLUDE_ASM("ui/uiengine", setData__16cUIFontInterfaceP18tUIFontTableHeader);
+#ifdef SKIP_ASM
+void cUIFontInterface::setData(tUIFontTableHeader* header)
+{
+    mpFontTableHeader = header;
+    tUnknownUIFontTableEntry* entry = reinterpret_cast<tUnknownUIFontTableEntry*>(header + 1);
+    for (unsigned int i = 0; i < mpFontTableHeader->mNumEntries; i++) {
+        addFontEntry(i, reinterpret_cast<char*>(entry + 1), entry->mHashName);
+        entry = reinterpret_cast<tUnknownUIFontTableEntry*>(reinterpret_cast<char*>(entry + 1) + entry->mNameSize);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", loadFonts__16cUIFontInterface);
 #ifdef SKIP_ASM

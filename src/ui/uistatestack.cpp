@@ -74,9 +74,9 @@ void cUIStateStack::render2D()
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", func_0039ECA8__Fv);
+INCLUDE_ASM("ui/uistatestack", render3D__13cUIStateStack);
 #ifdef SKIP_ASM
-void func_0039ECA8() {}
+void cUIStateStack::render3D() {}
 #endif
 
 INCLUDE_ASM("ui/uistatestack", updateLoop__13cUIStateStack);

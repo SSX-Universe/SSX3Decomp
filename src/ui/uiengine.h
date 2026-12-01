@@ -10,6 +10,17 @@ class cUIState;
 class cUIScreen;
 class cFont;
 
+// The font table of a .lui file (PSP name); mNumEntries entries follow it.
+struct tUIFontTableHeader {
+    /* 0x0 */ unsigned int mNumEntries;
+};
+
+// One font table entry; no source name. The file name follows, mNameSize bytes of it.
+struct tUnknownUIFontTableEntry {
+    /* 0x0 */ unsigned int mHashName;
+    /* 0x4 */ int mNameSize;
+};
+
 // The UI's fonts. Only the font table is declared; each entry is 0xC bytes (hash, file name, font).
 struct cUIFontEntry {
     cFont* getFont() { return mpFont; }
@@ -27,6 +38,7 @@ struct cUIFontEntry {
 class cUIFontInterface {
 public:
     ~cUIFontInterface() { purgeFonts(); }
+    void setData(tUIFontTableHeader* header); // PSP name
     cFont* getFont(unsigned char index) { return mFontEntry[index].getFont(); }
     void addFontEntry(int index, char* pFileName, unsigned int hashName);
     cFont* getFontByHashName(unsigned int hashName);
@@ -34,7 +46,7 @@ public:
     void loadFonts();
     void setFont(char index, cFont* font) { mFontEntry[index].setFont(font); }
 
-    /* 0x00 */ char Unknown00[0x4];
+    /* 0x00 */ tUIFontTableHeader* mpFontTableHeader;
     /* 0x04 */ cUIFontEntry mFontEntry[4];
     /* 0x34 */ char mFontCount;
 };
@@ -130,6 +142,7 @@ class cUITextureBank {
 public:
     ~cUITextureBank();
     cTextureElement* getElementByHashname(unsigned int hash);
+    unsigned int getTextureByHashname(unsigned int hash); // PSP name
     void setData(const char* pFileName, char* pData);
 
     /* 0x00 */ tUITextureTableHeader* mpTextureTableHeader;
@@ -160,6 +173,7 @@ public:
     cUIEngine();
     ~cUIEngine();
     void render2D();
+    void render3D(); // PSP name
     void update();
     bool loadFile(const char* pName);
     const tUIHeaderBlock* getHeaderBlock() const { return reinterpret_cast<const tUIHeaderBlock*>(mpData); }
