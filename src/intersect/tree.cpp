@@ -1,5 +1,6 @@
 #include "common.h"
 #include "intersect/tree.h"
+#include "intersect/worldinttypes.h"
 #include "bx/memman.h"
 #include "eamath.h"
 
@@ -11,7 +12,6 @@ extern const int D_0044AF98[];
 
 bool gIsBoxSphereInt(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& center, float radius,
                      t4Vector& normal, t4Vector& dir, float& distance);
-bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
 void func_0032DA40(int num, int* keys, int* values);
 #endif
 

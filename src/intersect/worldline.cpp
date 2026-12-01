@@ -1,8 +1,6 @@
 #include "common.h"
 #include "intersect/worldinttypes.h"
 
-bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
-
 INCLUDE_ASM("intersect/worldline", __10cWorldLineRC8t4VectorT1f13tIntPrecision);
 #ifdef SKIP_ASM
 // The box is the segment's bounds.

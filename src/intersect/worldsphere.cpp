@@ -6,7 +6,6 @@
 #ifdef SKIP_ASM
 bool gIsBoxSphereInt(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& center, float radius,
                      t4Vector& normal, t4Vector& dir, float& distance);
-bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
 #endif
 
 INCLUDE_ASM("intersect/worldsphere", __12cWorldSphereRC8t4Vectorfb);
