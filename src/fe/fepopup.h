@@ -280,9 +280,12 @@ public:
     /* 0x1A0 */ t3Vector mvPosMenu; // PSP 0x198
     /* 0x1AC */ t3Vector mvPosButtons;
     /* 0x1B8 */ t3Vector mvPosTitle;
-    /* 0x1C4 */ char Unknown1C4[0x30];
+    /* 0x1C4 */ t3Vector mvPosText; // PSP 0x1BC
+    /* 0x1D0 */ t3Vector mvPosPost;
+    /* 0x1DC */ t3Vector mvPosEntryText;
+    /* 0x1E8 */ t3Vector mvPosTextBoxPair;
     /* 0x1F4 */ t3Vector mvSizeBackWhite; // PSP 0x1EC
-    /* 0x200 */ char Unknown200[0xC];
+    /* 0x200 */ t3Vector mvPosBackEnterBox; // PSP 0x1F8
     /* 0x20C */ t3Vector mvSizeBackEnterBox; // PSP 0x204
     /* 0x218 */ t3Vector mvSizeBackSmall; // PSP 0x210
     /* 0x224 */ t3Vector mvPosBackLarge; // PSP 0x21C

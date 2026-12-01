@@ -26,6 +26,18 @@ extern const char D_004A1C48[];
 extern char D_004A1C38;
 // "...", in retail small data (shared, so not a literal here).
 extern const char D_004A1BD0[];
+// UI object names in retail small data.
+extern const char D_004A1C60[]; // "whitefg"
+extern const char D_004A1C68[]; // "redbg"
+extern const char D_004A1C70[]; // "Shadow"
+extern const char D_004A1C78[]; // "buttons"
+extern const char D_004A1C50[];
+extern const char D_004A1C58[];
+extern const char D_004A15E0[];
+// Front-end colours set up by the static initialiser around 0x001DBC98.
+extern tARGB D_004C6788;
+extern tARGB D_004C6798;
+extern tARGB D_004C67A8;
 
 INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiPCc);
 #ifdef SKIP_ASM
@@ -125,6 +137,50 @@ tConfirmElement* cPopupInfo::getPopupConfirmation(int index)
 #endif
 
 INCLUDE_ASM("fe/fepopup", __12cScreenPopupP9cUIEngineP8cUIState);
+#ifdef SKIP_ASM
+cScreenPopup::cScreenPopup(cUIEngine* engine, cUIState* parentState) : cUIState(engine, parentState)
+{
+    mpKeyboard = 0;
+    mbShowing = false;
+    mbFirstGainTran = false;
+    meType = ePopupType_NoButton;
+    mbPassUpdate = false;
+    miDefaultOption = -1;
+    miLayerOffset = 0;
+    for (int i = 0; i < 5; i++) {
+        memset(&mtConfirmation[i], 0, sizeof(tConfirmElement));
+    }
+    mbReceivePrev = true;
+    mpBackGroundWhite = 0;
+    mpBackGroundRed = 0;
+    mpMenu = 0;
+    mpButtonGroup = 0;
+    mpMessageText = 0;
+    mpPostText = 0;
+    mpTitleText = 0;
+    mpEntryText = 0;
+    mpTextBoxPair = 0;
+    mpStaticBox = 0;
+    mpEnterBoxBackground = 0;
+    mpBackGroundGreyFade = 0;
+    mpBackGroundLarge = 0;
+    mpBackGroundLargeOutline = 0;
+    mpBackGroundSmall = 0;
+    mpBackGroundSmallOutline = 0;
+    mpBackGroundShadow = 0;
+    mpBackGroundBlack = 0;
+    for (int j = 0; j < 5; j++) {
+        mpOptions[j] = 0;
+    }
+    meBackgroundType = ePopupBackground_Online;
+    mvCurrentScale = t3Vector(1.0f, 1.0f, 1.0f);
+    mbCenterOptions = false;
+    mbCenterText = false;
+    mtHighlightedColor = D_004C6788;
+    mtUnhighlightColor = D_004C6798;
+    miMaxCharacters = 0x3F;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", _$_12cScreenPopup);
 #ifdef SKIP_ASM
@@ -322,8 +378,194 @@ void cScreenPopup::SetTextObjectsAlpha(float alpha)
 #endif
 
 INCLUDE_ASM("fe/fepopup", FillObjectPointers__12cScreenPopup);
+#ifdef SKIP_ASM
+void cScreenPopup::FillObjectPointers()
+{
+    cUIThing* white = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C60));
+    if (white) {
+        white->getPosition(mvPosBackWhite);
+        white->getSize(mvSizeBackWhite);
+        mpBackGroundWhite = white;
+    }
+    cUIThing* red = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C68));
+    if (red) {
+        red->getPosition(mvPosBackRed);
+        mpBackGroundRed = red;
+    }
+    cUIThing* grey = mpScreen->getObjectByHashName(GetHashValue32("grey background"));
+    if (grey) {
+        mpBackGroundGreyFade = grey;
+    }
+    cUIThing* largeOutline = mpScreen->getObjectByHashName(GetHashValue32("Big outline"));
+    if (largeOutline) {
+        largeOutline->getPosition(mvPosBackLargeOutline);
+        mpBackGroundLargeOutline = largeOutline;
+    }
+    cUIThing* large = mpScreen->getObjectByHashName(GetHashValue32("Big shape"));
+    if (large) {
+        large->getPosition(mvPosBackLarge);
+        mpBackGroundLarge = large;
+    }
+    cUIThing* smallOutline = mpScreen->getObjectByHashName(GetHashValue32("Small outline"));
+    if (smallOutline) {
+        smallOutline->getPosition(mvPosBackSmallOutline);
+        mpBackGroundSmallOutline = smallOutline;
+    }
+    cUIThing* smallShape = mpScreen->getObjectByHashName(GetHashValue32("Small shape"));
+    if (smallShape) {
+        smallShape->getPosition(mvPosBackSmall);
+        smallShape->getSize(mvSizeBackSmall);
+        mpBackGroundSmall = smallShape;
+    }
+    cUIThing* shadow = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C70));
+    if (shadow) {
+        shadow->getPosition(mvPosBackShadow);
+        mpBackGroundShadow = shadow;
+    }
+    cUIThing* black = mpScreen->getObjectByHashName(GetHashValue32("black bg"));
+    if (black) {
+        mpBackGroundBlack = black;
+    }
+    cUIThing* menu = mpScreen->getObjectByHashName(GetHashValue32("Menu0000"));
+    if (menu) {
+        menu->getPosition(mvPosMenu);
+        mpMenu = static_cast<cUIMenu*>(menu);
+    }
+    cUIThing* buttons = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C78));
+    if (buttons) {
+        buttons->getPosition(mvPosButtons);
+        mpButtonGroup = static_cast<cUIGroup*>(buttons);
+    }
+    cUIThing* title = mpScreen->getObjectByHashName(GetHashValue32("popupText"));
+    if (title) {
+        title->getPosition(mvPosText);
+        mpMessageText = static_cast<cUIText*>(title);
+    }
+    cUIThing* heading = mpScreen->getObjectByHashName(GetHashValue32("popupTitle"));
+    if (heading) {
+        heading->getPosition(mvPosTitle);
+        mpTitleText = static_cast<cUIText*>(heading);
+    }
+    cUIThing* post = mpScreen->getObjectByHashName(GetHashValue32("popupPost"));
+    if (post) {
+        post->getPosition(mvPosPost);
+        mpPostText = static_cast<cUIText*>(post);
+    }
+    cUIThing* entry = mpScreen->getObjectByHashName(GetHashValue32("EnterTextBox"));
+    if (entry) {
+        entry->getPosition(mvPosEntryText);
+        mpEntryText = static_cast<cUIText*>(entry);
+    }
+    cUIThing* pair = mpScreen->getObjectByHashName(GetHashValue32("TextBoxPair"));
+    if (pair) {
+        pair->getPosition(mvPosTextBoxPair);
+        mpTextBoxPair = pair;
+    }
+    cUIThing* label = mpScreen->getObjectByHashName(GetHashValue32("StaticTextBoxLabel"));
+    if (label) {
+        mpStaticBox = label;
+    }
+    cUIThing* enterBack = mpScreen->getObjectByHashName(GetHashValue32("EnterBackground"));
+    if (enterBack) {
+        enterBack->getPosition(mvPosBackEnterBox);
+        enterBack->getSize(mvSizeBackEnterBox);
+        mpEnterBoxBackground = enterBack;
+    }
+    for (int i = 0; i < 5; i++) {
+        char name[32];
+        sprintf(name, "Option%d", i);
+        cUIThing* option = mpScreen->getObjectByHashName(GetHashValue32(name));
+        if (option) {
+            mpOptions[i] = static_cast<cUIText*>(option);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", setupBackgroundType__12cScreenPopup16ePopupBackground);
+#ifdef SKIP_ASM
+// The parameter is unused: the popup draws the art named by meBackgroundType.
+void cScreenPopup::setupBackgroundType(ePopupBackground type)
+{
+    switch (meBackgroundType) {
+    case ePopupBackground_Online:
+        showWidgetSafe(mpBackGroundGreyFade);
+        showWidgetSafe(mpBackGroundWhite);
+        showWidgetSafe(mpBackGroundRed);
+        hideWidgetSafe(mpBackGroundLarge);
+        hideWidgetSafe(mpBackGroundLargeOutline);
+        hideWidgetSafe(mpBackGroundSmall);
+        hideWidgetSafe(mpBackGroundSmallOutline);
+        hideWidgetSafe(mpBackGroundShadow);
+        hideWidgetSafe(mpBackGroundBlack);
+        if (mpMessageText) {
+            mpMessageText->setColour(D_004C6798);
+        }
+        if (mpPostText) {
+            mpPostText->setColour(D_004C6798);
+        }
+        if (mpTitleText) {
+            mpTitleText->setColour(D_004C6798);
+        }
+        if (mpEntryText) {
+            mpEntryText->setColour(D_004C6798);
+        }
+        mtHighlightedColor = D_004C6788;
+        mtUnhighlightColor = D_004C6798;
+        break;
+    case ePopupBackground_Blue:
+        showWidgetSafe(mpBackGroundGreyFade);
+        showWidgetSafe(mpBackGroundLarge);
+        showWidgetSafe(mpBackGroundLargeOutline);
+        showWidgetSafe(mpBackGroundSmall);
+        showWidgetSafe(mpBackGroundSmallOutline);
+        showWidgetSafe(mpBackGroundShadow);
+        hideWidgetSafe(mpBackGroundWhite);
+        hideWidgetSafe(mpBackGroundRed);
+        hideWidgetSafe(mpBackGroundBlack);
+        if (mpMessageText) {
+            mpMessageText->setColour(D_004C6798);
+        }
+        if (mpPostText) {
+            mpPostText->setColour(D_004C6798);
+        }
+        if (mpTitleText) {
+            mpTitleText->setColour(D_004C6798);
+        }
+        if (mpEntryText) {
+            mpEntryText->setColour(D_004C6798);
+        }
+        mtHighlightedColor = D_004C6788;
+        mtUnhighlightColor = D_004C6798;
+        break;
+    case ePopupBackground_Black:
+        hideWidgetSafe(mpBackGroundWhite);
+        hideWidgetSafe(mpBackGroundRed);
+        hideWidgetSafe(mpBackGroundLarge);
+        hideWidgetSafe(mpBackGroundLargeOutline);
+        hideWidgetSafe(mpBackGroundSmall);
+        hideWidgetSafe(mpBackGroundSmallOutline);
+        hideWidgetSafe(mpBackGroundShadow);
+        hideWidgetSafe(mpBackGroundGreyFade);
+        showWidgetSafe(mpBackGroundBlack);
+        if (mpMessageText) {
+            mpMessageText->setColour(D_004C6788);
+        }
+        if (mpPostText) {
+            mpPostText->setColour(D_004C6788);
+        }
+        if (mpTitleText) {
+            mpTitleText->setColour(D_004C6788);
+        }
+        if (mpEntryText) {
+            mpEntryText->setColour(D_004C6788);
+        }
+        mtHighlightedColor = D_004C67A8;
+        mtUnhighlightColor = D_004C6788;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", initScreenPopup__12cScreenPopupP10cPopupInfo);
 #ifdef SKIP_ASM
@@ -1072,6 +1314,79 @@ void cScreenPopup::changePivot(cUIText* text, unsigned char pivot, float offset)
 #endif
 
 INCLUDE_ASM("fe/fepopup", restoreElements__12cScreenPopup);
+#ifdef SKIP_ASM
+// Puts every part of the popup back where the screen file had it. The title and footer branches re-pivot the
+// message text, not their own.
+void cScreenPopup::restoreElements()
+{
+    if (mpBackGroundWhite) {
+        mpBackGroundWhite->mScale = t3Vector(1.0f, 1.0f, 1.0f);
+        mpBackGroundWhite->setPosition(mvPosBackWhite);
+    }
+    if (mpBackGroundRed) {
+        mpBackGroundRed->mScale = t3Vector(1.0f, 1.0f, 1.0f);
+        mpBackGroundRed->setPosition(mvPosBackRed);
+    }
+    if (mpBackGroundLarge) {
+        mpBackGroundLarge->mScale = t3Vector(1.0f, 1.0f, 1.0f);
+        mpBackGroundLarge->setPosition(mvPosBackLarge);
+    }
+    if (mpBackGroundLargeOutline) {
+        mpBackGroundLargeOutline->mScale = t3Vector(1.0f, 1.0f, 1.0f);
+        mpBackGroundLargeOutline->setPosition(mvPosBackLargeOutline);
+    }
+    if (mpBackGroundSmall) {
+        mpBackGroundSmall->mScale = t3Vector(1.0f, 1.0f, 1.0f);
+        mpBackGroundSmall->setPosition(mvPosBackSmall);
+    }
+    if (mpBackGroundSmallOutline) {
+        mpBackGroundSmallOutline->mScale = t3Vector(1.0f, 1.0f, 1.0f);
+        mpBackGroundSmallOutline->setPosition(mvPosBackSmallOutline);
+    }
+    if (mpBackGroundShadow) {
+        mpBackGroundShadow->mScale = t3Vector(1.0f, 1.0f, 1.0f);
+        mpBackGroundShadow->setPosition(mvPosBackShadow);
+    }
+    if (mpEnterBoxBackground) {
+        mpEnterBoxBackground->mScale = t3Vector(1.0f, 1.0f, 1.0f);
+        mpEnterBoxBackground->setPosition(mvPosBackEnterBox);
+    }
+    if (mpMenu) {
+        mpMenu->setPosition(mvPosMenu);
+    }
+    if (mpButtonGroup) {
+        mpButtonGroup->setPosition(mvPosButtons);
+    }
+    if (mpMessageText) {
+        mpMessageText->setPosition(mvPosText);
+        changePivot(mpMessageText, 9, 0.0f);
+    }
+    if (mpTitleText) {
+        mpTitleText->setPosition(mvPosTitle);
+        changePivot(mpMessageText, 9, 0.0f);
+    }
+    if (mpPostText) {
+        mpPostText->setPosition(mvPosPost);
+        changePivot(mpMessageText, 9, 0.0f);
+    }
+    if (mpEntryText) {
+        mpEntryText->setPosition(mvPosEntryText);
+    }
+    if (mpTextBoxPair) {
+        mpTextBoxPair->setPosition(mvPosTextBoxPair);
+    }
+    for (int i = 0; i < 5; i++) {
+        if (mpOptions[i]) {
+            changePivot(mpOptions[i], 10, mvLargestOption.x * 0.5f);
+        }
+    }
+    t3Vector size = t3Vector::Zero;
+    size.x = 472.0f;
+    setTextObjectSize(size);
+    mvCurrentScale = t3Vector(1.0f, 1.0f, 1.0f);
+    adjustLayer(-miLayerOffset);
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", func_001C8EF0__12cScreenPopupP13tPopupElementR8t3Vectorfb);
 #ifdef SKIP_ASM
@@ -1449,6 +1764,73 @@ void cScreenPopup::createConfirmationPopup(int index)
 #endif
 
 INCLUDE_ASM("fe/fepopup", adjustLayer__12cScreenPopupi);
+#ifdef SKIP_ASM
+void cScreenPopup::adjustLayer(int layer)
+{
+    if (mpBackGroundWhite) {
+        mpBackGroundWhite->setDrawLayer(mpBackGroundWhite->mAttr.mLayer + layer);
+    }
+    if (mpBackGroundRed) {
+        mpBackGroundRed->setDrawLayer(mpBackGroundRed->mAttr.mLayer + layer);
+    }
+    if (mpBackGroundLarge) {
+        mpBackGroundLarge->setDrawLayer(mpBackGroundLarge->mAttr.mLayer + layer);
+    }
+    if (mpBackGroundLargeOutline) {
+        mpBackGroundLargeOutline->setDrawLayer(mpBackGroundLargeOutline->mAttr.mLayer + layer);
+    }
+    if (mpBackGroundSmall) {
+        mpBackGroundSmall->setDrawLayer(mpBackGroundSmall->mAttr.mLayer + layer);
+    }
+    if (mpBackGroundSmallOutline) {
+        mpBackGroundSmallOutline->setDrawLayer(mpBackGroundSmallOutline->mAttr.mLayer + layer);
+    }
+    if (mpBackGroundShadow) {
+        mpBackGroundShadow->setDrawLayer(mpBackGroundShadow->mAttr.mLayer + layer);
+    }
+    if (mpBackGroundGreyFade) {
+        mpBackGroundGreyFade->setDrawLayer(mpBackGroundGreyFade->mAttr.mLayer + layer);
+    }
+    if (mpBackGroundBlack) {
+        mpBackGroundBlack->setDrawLayer(mpBackGroundBlack->mAttr.mLayer + layer);
+    }
+    if (mpMessageText) {
+        mpMessageText->setDrawLayer(mpMessageText->mAttr.mLayer + layer);
+    }
+    if (mpTitleText) {
+        mpTitleText->setDrawLayer(mpTitleText->mAttr.mLayer + layer);
+    }
+    if (mpPostText) {
+        mpPostText->setDrawLayer(mpPostText->mAttr.mLayer + layer);
+    }
+    if (mpEntryText) {
+        mpEntryText->setDrawLayer(mpEntryText->mAttr.mLayer + layer);
+    }
+    if (mpStaticBox) {
+        mpStaticBox->setDrawLayer(mpStaticBox->mAttr.mLayer + layer);
+    }
+    if (mpEnterBoxBackground) {
+        mpEnterBoxBackground->setDrawLayer(mpEnterBoxBackground->mAttr.mLayer + layer);
+    }
+    cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C50));
+    if (back) {
+        back->setDrawLayer(back->mAttr.mLayer + layer);
+    }
+    cUIThing* cross = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C58));
+    if (cross) {
+        cross->setDrawLayer(cross->mAttr.mLayer + layer);
+    }
+    cUIThing* confirm = mpScreen->getObjectByHashName(GetHashValue32(D_004A15E0));
+    if (confirm) {
+        confirm->setDrawLayer(confirm->mAttr.mLayer + layer);
+    }
+    for (int i = 0; i < 5; i++) {
+        if (mpOptions[i]) {
+            mpOptions[i]->setDrawLayer(mpOptions[i]->mAttr.mLayer + layer);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", func_001CA0F0__12cScreenPopupib);
 #ifdef SKIP_ASM
