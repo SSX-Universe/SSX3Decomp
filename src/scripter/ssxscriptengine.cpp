@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/be.h"
+#include "camera/cameraalgorithms.h"
 #include "be/beintoption.h"
 #include "be/beintnewrace.h"
 #include "be/beintnetwork.h"
@@ -3139,6 +3140,21 @@ const char* func_0027C0C0(const char* data, int entity, int variation)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraManualFrame__FP19cScriptPlayerEntityP21tSSXFrameCameraManual);
+#ifdef SKIP_ASM
+void GetSSXCameraManualFrame(cScriptPlayerEntity* entity, tSSXFrameCameraManual* frame)
+{
+    frame->posX = *static_cast<float*>(entity->GetChannel(0)->GetValue());
+    frame->posY = *static_cast<float*>(entity->GetChannel(1)->GetValue());
+    frame->posZ = *static_cast<float*>(entity->GetChannel(2)->GetValue());
+    frame->targetX = *static_cast<float*>(entity->GetChannel(3)->GetValue());
+    frame->targetY = *static_cast<float*>(entity->GetChannel(4)->GetValue());
+    frame->targetZ = *static_cast<float*>(entity->GetChannel(5)->GetValue());
+    frame->roll = *static_cast<float*>(entity->GetChannel(6)->GetValue());
+    frame->fov = *static_cast<float*>(entity->GetChannel(7)->GetValue());
+    frame->jitterFocus = *static_cast<float*>(entity->GetChannel(8)->GetValue());
+    frame->jitterRoll = *static_cast<float*>(entity->GetChannel(9)->GetValue());
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraTargetHeader__FP19cScriptPlayerEntity);
 #ifdef SKIP_ASM
@@ -3165,7 +3181,22 @@ const char* func_0027C2D0(const char* data, int entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C300);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraTargetFrame__FP19cScriptPlayerEntityP21tSSXFrameCameraTarget);
+#ifdef SKIP_ASM
+void GetSSXCameraTargetFrame(cScriptPlayerEntity* entity, tSSXFrameCameraTarget* frame)
+{
+    frame->targetX = *static_cast<float*>(entity->GetChannel(0)->GetValue());
+    frame->targetY = *static_cast<float*>(entity->GetChannel(1)->GetValue());
+    frame->targetZ = *static_cast<float*>(entity->GetChannel(2)->GetValue());
+    frame->targetDistance = *static_cast<float*>(entity->GetChannel(3)->GetValue());
+    frame->pitch = *static_cast<float*>(entity->GetChannel(4)->GetValue());
+    frame->heading = *static_cast<float*>(entity->GetChannel(5)->GetValue());
+    frame->roll = *static_cast<float*>(entity->GetChannel(6)->GetValue());
+    frame->fov = *static_cast<float*>(entity->GetChannel(7)->GetValue());
+    frame->jitterFocus = *static_cast<float*>(entity->GetChannel(8)->GetValue());
+    frame->jitterRoll = *static_cast<float*>(entity->GetChannel(9)->GetValue());
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraSubjectHeader__FP19cScriptPlayerEntity);
 #ifdef SKIP_ASM
@@ -3192,7 +3223,21 @@ const char* func_0027C4E0(const char* data, int entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C510);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraSubjectFrame__FP19cScriptPlayerEntityP22tSSXFrameCameraSubject);
+#ifdef SKIP_ASM
+void GetSSXCameraSubjectFrame(cScriptPlayerEntity* entity, tSSXFrameCameraSubject* frame)
+{
+    frame->posX = *static_cast<float*>(entity->GetChannel(0)->GetValue());
+    frame->posY = *static_cast<float*>(entity->GetChannel(1)->GetValue());
+    frame->posZ = *static_cast<float*>(entity->GetChannel(2)->GetValue());
+    frame->targetLeadDistance = *static_cast<float*>(entity->GetChannel(3)->GetValue());
+    frame->targetLeadHeight = *static_cast<float*>(entity->GetChannel(4)->GetValue());
+    frame->roll = *static_cast<float*>(entity->GetChannel(5)->GetValue());
+    frame->fov = *static_cast<float*>(entity->GetChannel(6)->GetValue());
+    frame->jitterFocus = *static_cast<float*>(entity->GetChannel(7)->GetValue());
+    frame->jitterRoll = *static_cast<float*>(entity->GetChannel(8)->GetValue());
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraAlgorithmicHeader__FP19cScriptPlayerEntity);
 #ifdef SKIP_ASM
@@ -3220,7 +3265,21 @@ const char* func_0027C6C8(const char* data, int entity, int variation)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6F8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraAlgorithmicFrame__FP19cScriptPlayerEntityP26tSSXFrameCameraAlgorithmic);
+#ifdef SKIP_ASM
+void GetSSXCameraAlgorithmicFrame(cScriptPlayerEntity* entity, tSSXFrameCameraAlgorithmic* frame)
+{
+    frame->targetLeadDistance = *static_cast<float*>(entity->GetChannel(0)->GetValue());
+    frame->targetLeadHeight = *static_cast<float*>(entity->GetChannel(1)->GetValue());
+    frame->optimalTargetDistance = *static_cast<float*>(entity->GetChannel(2)->GetValue());
+    frame->optimalPitch = *static_cast<float*>(entity->GetChannel(3)->GetValue());
+    frame->optimalHeading = *static_cast<float*>(entity->GetChannel(4)->GetValue());
+    frame->roll = *static_cast<float*>(entity->GetChannel(5)->GetValue());
+    frame->fov = *static_cast<float*>(entity->GetChannel(6)->GetValue());
+    frame->jitterFocus = *static_cast<float*>(entity->GetChannel(7)->GetValue());
+    frame->jitterRoll = *static_cast<float*>(entity->GetChannel(8)->GetValue());
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraManagerHeader__FP19cScriptPlayerEntity);
 #ifdef SKIP_ASM

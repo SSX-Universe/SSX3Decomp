@@ -198,6 +198,49 @@ struct tSSXFrameCameraManual {
 class cScriptPlayerEntity;
 void GetSSXCameraManualFrame(cScriptPlayerEntity* entity, tSSXFrameCameraManual* frame);
 
+// A target camera script's current frame (PSP layout).
+struct tSSXFrameCameraTarget {
+    /* 0x00 */ float targetX;
+    /* 0x04 */ float targetY;
+    /* 0x08 */ float targetZ;
+    /* 0x0C */ float targetDistance;
+    /* 0x10 */ float pitch;
+    /* 0x14 */ float heading;
+    /* 0x18 */ float roll;
+    /* 0x1C */ float fov;
+    /* 0x20 */ float jitterFocus;
+    /* 0x24 */ float jitterRoll;
+};
+void GetSSXCameraTargetFrame(cScriptPlayerEntity* entity, tSSXFrameCameraTarget* frame);
+
+// A subject camera script's current frame (PSP layout).
+struct tSSXFrameCameraSubject {
+    /* 0x00 */ float posX;
+    /* 0x04 */ float posY;
+    /* 0x08 */ float posZ;
+    /* 0x0C */ float targetLeadDistance;
+    /* 0x10 */ float targetLeadHeight;
+    /* 0x14 */ float roll;
+    /* 0x18 */ float fov;
+    /* 0x1C */ float jitterFocus;
+    /* 0x20 */ float jitterRoll;
+};
+void GetSSXCameraSubjectFrame(cScriptPlayerEntity* entity, tSSXFrameCameraSubject* frame);
+
+// A algorithmic camera script's current frame (PSP layout).
+struct tSSXFrameCameraAlgorithmic {
+    /* 0x00 */ float targetLeadDistance;
+    /* 0x04 */ float targetLeadHeight;
+    /* 0x08 */ float optimalTargetDistance;
+    /* 0x0C */ float optimalPitch;
+    /* 0x10 */ float optimalHeading;
+    /* 0x14 */ float roll;
+    /* 0x18 */ float fov;
+    /* 0x1C */ float jitterFocus;
+    /* 0x20 */ float jitterRoll;
+};
+void GetSSXCameraAlgorithmicFrame(cScriptPlayerEntity* entity, tSSXFrameCameraAlgorithmic* frame);
+
 // An algorithm driven by a script camera. Only the methods used by decompiled code are declared.
 class cScriptAlgorithm : public cCameraAlgorithm {
 public:
@@ -243,7 +286,7 @@ public:
     /* 0x40 */ float Roll;
     /* 0x44 */ float Heading;
     /* 0x48 */ float Pitch;
-    /* 0x4C */ char Unknown4C[0x28]; // tSSXFrameCameraTarget FrameInfo in the PSP build
+    /* 0x4C */ tSSXFrameCameraTarget FrameInfo;
     /* 0x74 */ cCameraJitterer Jitterer; // size 0xB0 with the alignment padding
 };
 
@@ -261,7 +304,7 @@ public:
     /* 0x40 */ float Roll;
     /* 0x44 */ float Heading;
     /* 0x48 */ float Pitch;
-    /* 0x4C */ char Unknown4C[0x24]; // FrameInfo in the PSP build
+    /* 0x4C */ tSSXFrameCameraSubject FrameInfo;
     /* 0x70 */ cCameraJitterer Jitterer;
 };
 
@@ -275,7 +318,7 @@ public:
     /* 0x40 */ float Roll;
     /* 0x44 */ float Heading;
     /* 0x48 */ float Pitch;
-    /* 0x4C */ char Unknown4C[0x24]; // tSSXFrameCameraAlgorithmic FrameInfo in the PSP build
+    /* 0x4C */ tSSXFrameCameraAlgorithmic FrameInfo;
     /* 0x70 */ cCameraJitterer Jitterer; // size 0xA0
 };
 
