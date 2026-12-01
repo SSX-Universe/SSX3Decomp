@@ -716,16 +716,14 @@ void cFEStateCharEquip::func_0019A798()
         if (index < 0 || index >= mNumItems) {
             mpHelpText->setVisible(true);
             bool equipping = mMode == 1;
-            const char* help;
             if (!equipping) {
                 if (mCanSwitchMode)
-                    help = "kT_HELPNoItemsCTM";
+                    mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPNoItemsCTM"));
                 else
-                    help = "kT_HELPBuyItemInCTM";
+                    mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPBuyItemInCTM"));
             } else {
-                help = "kT_HELPBoughtMaxItems";
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPBoughtMaxItems"));
             }
-            mpHelpText->setUnicodeStringByID(GetHashValue32(help));
         } else {
             tUnknownEquipItem* item = mItems[index];
             if (item->mFlags & 0x20) {
