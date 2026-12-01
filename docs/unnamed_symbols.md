@@ -230,8 +230,9 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   and UseBoardOrientation, the board's velocity and angular velocity, and removes the ground-normal part of the
   velocity on the ground. The PSP has throwItem(const t4Vector&, const t4Vector&, int) here (a yardsale item
   index), so the PS2 version is the board-only form under another name.
-- bx/math3d: `func_0031B6C8` (matrix inverse: det4x4, adjoint, scale by 1/det with VU0), `func_0031B748` and
-  `func_0031B7A8` (pose/matrix conversion; B748 copies row 3 and calls B7A8), `func_0031B9B0` and `func_0031BB30`
+- bx/math3d: `func_0031B6C8` (matrix inverse: det4x4, adjoint, scale by 1/det with VU0),
+  `func_0031B7A8` (matrix to quaternion, the rotation part of the matrix-to-pose conversion, declared in bx/math3d.h; the tPose(const t4Matrix&) ctor at 0x31B748
+  copies row 3 and calls it), `func_0031B9B0` and `func_0031BB30`
   (quaternion slerps: fASin + fSinCos), `func_0031BCB0` (a slerp using fASin and fSin). The PSP has no out-of-line
   copies to name them from.
 - ai/control/prewindcontrol: `D_0043D788` is a table of tAIAnimID (rows of 5 ids, 9 rows) that cPrewindControl::setupPrewind takes on
