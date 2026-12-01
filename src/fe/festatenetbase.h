@@ -34,6 +34,7 @@ public:
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual bool onGainTransition(bool firstTime); // returns false
+    virtual bool onInputBegin(cUIInput* input); // returns Unknown58
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
@@ -106,7 +107,7 @@ public:
     /* 0x04C */ int Unknown4C;
     /* 0x050 */ int Unknown50;
     /* 0x054 */ int Unknown54;
-    /* 0x058 */ int Unknown58; // set when the connection popups drop back to an earlier screen
+    /* 0x058 */ bool Unknown58; // set when the connection popups drop back to an earlier screen
     /* 0x05C */ char Unknown05C[0x40]; // the last string func_001A98B8 masked
     /* 0x09C */ char Unknown09C[0x600];
     /* 0x69C */ cUIState* Unknown69C; // a popup whose events go to func_001A94E0
