@@ -134,6 +134,15 @@ bool cChunkResolve::resolveParticleMesh(tParticleMeshRecord* mesh)
 #endif
 
 INCLUDE_ASM("world/chunkresolve", resolveParticleInstance__13cChunkResolveP23tParticleInstanceRecord);
+#ifdef SKIP_ASM
+// Swaps the instance's model ID for the loaded particle model.
+bool cChunkResolve::resolveParticleInstance(tParticleInstanceRecord* instance)
+{
+    instance->m_pModel = mp_World->getParticleModelResource(instance->m_ModelRID);
+    instance->m_pInstanceAudio = 0;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveMaterial__13cChunkResolveP15tMaterialRecord);
 #ifdef SKIP_ASM

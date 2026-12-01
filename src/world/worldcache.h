@@ -25,6 +25,7 @@ class tStreamDataHeader;
 class cChunkResolve;
 struct tMaterialRecord;
 struct tSplineRecord;
+struct tParticleModelRecord;
 
 // A block of world memory (PSP layout, bool is 4 bytes on the PS2).
 struct tWorldMemBlock {
@@ -259,6 +260,14 @@ public:
         }
         return static_cast<tInstanceRecord*>(table->get(kBxStreamData_Instance, id.m_Index));
     }
+    tParticleModelRecord* getParticleModel(tResourceID id) const
+    {
+        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        if (table == 0) {
+            return 0;
+        }
+        return static_cast<tParticleModelRecord*>(table->get(kBxStreamData_ParticleModel, id.m_Index));
+    }
     int getNumInstances(unsigned int section) const
     {
         return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Instance];
@@ -350,6 +359,11 @@ inline tModelRecord* cWorld::getModelResource(tResourceID id)
 inline tInstanceRecord* cWorld::getInstanceResource(tResourceID id)
 {
     return m_pWorldCache->getInstance(id);
+}
+
+inline tParticleModelRecord* cWorld::getParticleModelResource(tResourceID id)
+{
+    return m_pWorldCache->getParticleModel(id);
 }
 
 inline int cWorld::getNumInstances(unsigned int section) const
