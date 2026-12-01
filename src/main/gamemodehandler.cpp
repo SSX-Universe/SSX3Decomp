@@ -94,9 +94,9 @@ INCLUDE_ASM("main/gamemodehandler", riderCheckpointHit__17cGMMPSlopeHandlerii);
 bool cGMMPSlopeHandler::riderCheckpointHit(int aiIndex, int checkpoint)
 {
     short hits = ++LastCheckpointHit[aiIndex];
-    int other = 1;
-    if (aiIndex != 0) {
-        other = 0;
+    int other = 0;
+    if (aiIndex == 0) {
+        other = 1;
     }
     if (LastCheckpointHit[other] >= hits) {
         return false;
@@ -419,17 +419,18 @@ INCLUDE_ASM("main/gamemodehandler", func_0023B0A8__16cGMMPRaceHandler);
 void cGMMPRaceHandler::func_0023B0A8()
 {
     int order[10];
-    for (int i = 0; i < 10; i++) {
+    int i;
+    for (i = 0; i < 10; i++) {
         order[i] = i;
     }
     func_0023C770(order, 10);
     int slot = 2;
-    for (int n = 0; n < 10; n++) {
-        if (order[n] != D_004A2C70->iCharacters[0] && order[n] != D_004A2C70->iCharacters[1]) {
+    for (i = 0; i < 10; i++) {
+        if (order[i] != D_004A2C70->iCharacters[0] && order[i] != D_004A2C70->iCharacters[1]) {
             if (slot >= 10) {
                 break;
             }
-            D_004A2C70->iCharacters[slot] = order[n];
+            D_004A2C70->iCharacters[slot] = order[i];
             D_004A2C70->iCheatCharacters[slot] = 0;
             slot++;
         }
