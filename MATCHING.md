@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,820 | 51.76% |
+| Matching | 7,831 | 51.84% |
 | Partial | 205 | 1.36% |
-| Not started | 7,082 | 46.88% |
+| Not started | 7,071 | 46.81% |
 | **Total** | **15,107** | |
 
-Code matched: 1,158,424 of 3,330,556 bytes (34.78%).
+Code matched: 1,165,240 of 3,330,556 bytes (34.99%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 169 | 0 | 6 | 175 |
 | `scripter/ssxscriptengine` | 165 | 3 | 4 | 172 |
 | `util/menu` | 161 | 4 | 8 | 173 |
-| `fe/festatenetaccount` | 130 | 8 | 10 | 148 |
+| `fe/festatenetaccount` | 137 | 8 | 3 | 148 |
 | `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `fe/festatenetconfig` | 121 | 5 | 18 | 144 |
@@ -153,6 +153,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `worldpainter/worldpainterman` | 16 | 0 | 2 | 18 |
+| `ai/riderhandler` | 15 | 0 | 3 | 18 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
 | `ui/uilistbox` | 15 | 0 | 3 | 18 |
@@ -176,7 +177,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
-| `ai/riderhandler` | 11 | 0 | 7 | 18 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
@@ -23517,7 +23517,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/riderhandler`
 
-11 matching, 0 partial, 7 not started (18 total)
+15 matching, 0 partial, 3 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23525,6 +23525,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderHandler::loseMotionState(eMotionState)` | Matching | 100.00% | 136 |
 | `cRiderHandler::gainMotionState(eMotionState)` | Matching | 100.00% | 136 |
 | `cRiderHandler::_setControlState(eControlState)` | Matching | 100.00% | 64 |
+| `cRiderHandler::func_00111AA0(t4Vector const &, t4Vector const &, int, float)` | Matching | 100.00% | 32 |
+| `cRiderHandler::resetRiderFX` | Matching | 99.98% | 184 |
 | `cRiderHandler::updateControl(tControlCmd const &)` | Matching | 99.85% | 264 |
 | `cRiderHandler::gainControlState(eControlState)` | Matching | 99.84% | 248 |
 | `cRiderHandler::loseControlState(eControlState)` | Matching | 99.78% | 184 |
@@ -23532,6 +23534,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderHandler::resolveMotion` | Matching | 99.74% | 152 |
 | `cRiderHandler::_getMotionStateName(void) const` | Matching | 99.17% | 48 |
 | `cRiderHandler::_getControlStateName(void) const` | Matching | 99.17% | 48 |
+| `cRiderHandler::updateRiderFX(bool)` | Matching | 97.70% | 176 |
+| `cRiderHandler::renderRiderFX` | Matching | 97.60% | 168 |
 
 ### `ai/ridermetrix`
 
@@ -25753,7 +25757,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-130 matching, 8 partial, 10 not started (148 total)
+137 matching, 8 partial, 3 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25801,6 +25805,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateReadMessagePopup::func_001A7F78` | Matching | 99.70% | 632 |
 | `cFEStateNet::func_001A9268(cUIState *, unsigned int)` | Matching | 99.64% | 112 |
 | `cFEStateNet::func_001AB108` | Matching | 99.64% | 112 |
+| `cFEStateNetMessenger::func_001A5898` | Matching | 99.64% | 1824 |
 | `cFEStateNet::func_001A9B58` | Matching | 99.62% | 104 |
 | `cFEStateNet::func_001ABB30(char const *, cUIState *, unsigned int)` | Matching | 99.61% | 288 |
 | `cFEUseExistingAccount::func_001ACCD0(cUIState *, unsigned int)` | Matching | 99.59% | 256 |
@@ -25812,6 +25817,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetMessenger::func_001A4810(char const *)` | Matching | 99.56% | 280 |
 | `cFEStateNet::func_001A8F98` | Matching | 99.55% | 248 |
 | `cFEStateReadMessagePopup::func_001A81F0` | Matching | 99.54% | 488 |
+| `cFEStateNetMessenger::func_001A6070(int)` | Matching | 99.50% | 856 |
 | `cFEUseExistingAccount::~cFEUseExistingAccount(void)` | Matching | 99.50% | 80 |
 | `cFEUseExistingAccount::func_001AC2B8` | Matching | 99.50% | 168 |
 | `cFEUseExistingAccount::func_001AC360` | Matching | 99.50% | 168 |
@@ -25824,11 +25830,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNet::func_001A9578(cUIState *, unsigned int)` | Matching | 99.44% | 192 |
 | `cFEStateSelectPersona::func_001ADC30(void *)` | Matching | 99.42% | 416 |
 | `cFEStateNetMessenger::func_001A66A8(int, bool)` | Matching | 99.24% | 720 |
+| `cFEStateNetMessenger::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.19% | 832 |
 | `cFEStateNet::func_001AB288(int)` | Matching | 99.14% | 232 |
+| `func_001AAD50(cUIScreen*, int, int)` | Matching | 99.10% | 576 |
 | `cFEStateSelectPersona::onWidgetCreate(cUIThing *)` | Matching | 99.09% | 224 |
 | `cFEUseExistingAccount::onWidgetCreate(cUIThing *)` | Matching | 99.02% | 328 |
 | `cFEStateNetMessenger::onWidgetCreate(cUIThing *)` | Matching | 99.00% | 320 |
+| `cFEUseExistingAccount::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.97% | 864 |
+| `cFEStateNetMessenger::func_001A6F70` | Matching | 98.97% | 576 |
 | `cFEUseExistingAccount::func_001DE868(cUIState *)` | Matching | 98.91% | 184 |
+| `cFEStateSelectPersona::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.90% | 728 |
 | `cFEStateNetMessenger::func_001A54D8` | Matching | 98.88% | 504 |
 | `cFEStateNetMessenger::func_001DE868(cUIState *)` | Matching | 98.82% | 304 |
 | `cFEStateNetMessenger::func_001A52B0` | Matching | 98.74% | 416 |
