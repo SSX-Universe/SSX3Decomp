@@ -313,13 +313,13 @@ INCLUDE_ASM("online/lobbyman", func_0025DAC0__8LobbyManPCcN21);
 
 INCLUDE_ASM("online/lobbyman", onPingReceived__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025DD08__8LobbyMani);
+INCLUDE_ASM("online/lobbyman", func_0025DD08__8LobbyManPCci);
 
 INCLUDE_ASM("online/lobbyman", func_0025DD68);
 
 INCLUDE_ASM("online/lobbyman", onAbuseReportReceived__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025DF00);
+INCLUDE_ASM("online/lobbyman", func_0025DF00__8LobbyManPCc);
 
 INCLUDE_ASM("online/lobbyman", onNewsRetrieved__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -372,7 +372,7 @@ INCLUDE_ASM("online/lobbyman", func_0025F1E0__8LobbyManiPi);
 
 INCLUDE_ASM("online/lobbyman", func_0025F248__8LobbyMani);
 
-INCLUDE_ASM("online/lobbyman", func_0025F288__8LobbyMani);
+INCLUDE_ASM("online/lobbyman", func_0025F288__8LobbyManiP18tUnknownRoomPlayer);
 
 INCLUDE_ASM("online/lobbyman", func_0025F338);
 

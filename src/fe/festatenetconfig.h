@@ -18,6 +18,15 @@ class cUITextScroll;
 struct tUnknownNetPlayer;
 struct tUnknownChatMessage;
 
+// Which of the challenge popup's rule list boxes an event allows (no source name). Size 0x10.
+struct tUnknownEventOptions {
+    /* 0x0 */ int Unknown00;
+    /* 0x4 */ int Unknown04;
+    /* 0x8 */ int Unknown08;
+    /* 0xC */ int Unknown0C;
+};
+extern tUnknownEventOptions D_00441268; // the first per-event table
+
 // The online screens' class names come from the memory tags their allocations pass (cFEStateAuthDNAS from
 // the July 17 prototype). Only what decompiled code uses is declared.
 
@@ -25,6 +34,7 @@ struct tUnknownChatMessage;
 class cFEStateChallengePopup : public cFEStateNet {
 public:
     cFEStateChallengePopup(cUIEngine* engine, cUIState* parentState);
+    virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual int func_001A8E40(int event, void* data);
     virtual bool onGainTransition(bool gain);
@@ -39,11 +49,13 @@ public:
     void func_001AF688();
     void func_001AE680(); // writes the chosen settings to the back end
     void func_001AF098(bool ranked);
+    void func_001AF208(cUIThing* widget, bool visible);
+    void func_001AF728(class cBENewRaceInterface* newRace, cUIScreen* screen); // fills the settings
     void func_001AF568(); // shows that the challenge was sent
 
     /* 0x6D0 */ int Unknown6D0;
     /* 0x6D4 */ int Unknown6D4;
-    /* 0x6D8 */ const char* Unknown6D8; // a per-event table at 0x00441268
+    /* 0x6D8 */ const tUnknownEventOptions* Unknown6D8; // a per-event table at 0x00441268
     /* 0x6DC */ cUIListBox* Unknown6DC; // ranked or not
     /* 0x6E0 */ cUIListBox* Unknown6E0; // the number of AI riders
     /* 0x6E4 */ cUIListBox* Unknown6E4; // rule bit 8
@@ -55,6 +67,7 @@ public:
 class cFEStateChallengeReceivedPopup : public cFEStateNet {
 public:
     cFEStateChallengeReceivedPopup(cUIEngine* engine, cUIState* parentState, const char* name);
+    virtual int func_001A8E40(int event, void* data);
     virtual bool onGainTransition(bool gain);
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
@@ -118,6 +131,7 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
     virtual void updateSkip();
     virtual void func_001DE868(cUIState* popup); // fills the help popup
+    virtual int func_001A8E40(int event, void* data);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B2CD0(tUnknownChatMessage* message); // adds "name: text" to the chat window
     void func_001B33D8();
@@ -129,6 +143,7 @@ public:
     void func_001B3760(cUIState* state, unsigned int event);
     void func_001B37D8(cUIState* state, unsigned int event);
     void func_001B3BF0();
+    void func_001B27B0(int player);
 
     /* 0x6D0 */ cUIThing* Unknown6D0[6]; // the connection quality icons "quality1" to "quality6"
     /* 0x6E8 */ cUIThing* Unknown6E8;    // "TextRoomName"
@@ -285,9 +300,10 @@ public:
     /* 0x6DC */ char Unknown6DC[0x4];
     /* 0x6E0 */ char Unknown6E0[0x11];
     /* 0x6F1 */ char Unknown6F1[0x11];
-    /* 0x702 */ char Unknown702[0x406];
+    /* 0x702 */ char Unknown702[0x402];
+    /* 0xB04 */ int UnknownB04;
     /* 0xB08 */ int UnknownB08;
-    /* 0xB0C */ char UnknownB0C[0x4]; // size 0xB10 (the allocation)
+    /* 0xB0C */ int UnknownB0C; // size 0xB10 (the allocation)
 };
 
 // Shows a player's connection quality (unnamed).
