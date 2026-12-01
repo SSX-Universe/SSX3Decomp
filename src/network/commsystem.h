@@ -23,6 +23,7 @@ public:
     void update();
     static void construct();
     static void destroy();
+    static const char* getSignature();
     // Stores func_003F3BC8(name, ...) in a global (0x4A2EBC) and returns true; the debug menu passes "mc0:" (unnamed).
     bool func_00255F20(const char* name);
     int getNetConnError() const { return mNetConnError; }
