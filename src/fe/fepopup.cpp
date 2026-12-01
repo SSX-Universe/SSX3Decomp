@@ -1275,6 +1275,51 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* text, const unsigned short* s
 #endif
 
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCcR8t3Vector);
+#ifdef SKIP_ASM
+// Sets size.x to the width of the string's first line: up to the character that passes the widget's width.
+// A doubled backslash or a carriage return starts the width again.
+void cScreenPopup::getMessageLineWrapSize(cUIText* text, const char* string, t3Vector& size)
+{
+    text->setWrap(true);
+    cFont* font = text->getFont();
+    if (font != 0) {
+        float width = 0.0f;
+        bool wrapped = false;
+        char* copy = new ("getMessageLineWrapSize", 0x100, 0) char[strlen(string) + 1];
+        strcpy(copy, string);
+        t3Vector scale;
+        t3Vector textSize;
+        text->getSize(textSize);
+        text->getScale(scale);
+        int i = 0;
+        while (copy[i] != 0) {
+            char ch = copy[i];
+            if (ch == '\\' && copy[i + 1] == ch) {
+                width = 0.0f;
+                i += 2;
+            } else if (ch == '\r') {
+                width = 0.0f;
+                i++;
+            } else {
+                float advance = font->charAdvance(copy[i]) * scale.x;
+                width += advance;
+                if (width > textSize.x) {
+                    size.x = width - advance;
+                    wrapped = true;
+                    break;
+                }
+                i++;
+            }
+        }
+        if (!wrapped) {
+            size.x = width;
+        }
+        if (copy != 0) {
+            delete[] copy;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getTextBoxWrapSize__12cScreenPopupP13tPopupElementR8t3Vectorfb);
 #ifdef SKIP_ASM
