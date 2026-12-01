@@ -17,6 +17,7 @@ class Nash;
 #include "world/worldview.h"
 
 struct tModelRecord;
+struct tParticleModelRecord;
 struct tMaterialRecord;
 struct tSplineRecord;
 struct tWScriptMissionData;
@@ -44,6 +45,7 @@ public:
     tMaterialRecord* getMaterialResource(tResourceID id); // inline in world/worldcache.h
     tSplineRecord* getSplineResource(tResourceID id); // inline in world/worldcache.h
     tInstanceRecord* getInstanceResource(tResourceID id); // inline in world/worldcache.h
+    tParticleModelRecord* getParticleModelResource(tResourceID id); // inline in world/worldcache.h
     int getNumInstances(unsigned int section) const; // inline in world/worldcache.h
     unsigned int getNumSections(); // inline in world/worldcache.h
     const char* getSectionName(unsigned int section); // inline in world/worldcache.h

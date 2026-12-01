@@ -299,6 +299,20 @@ struct tInstCollideRecord {
     /* 0x10 */ tMeshCollideRecord Mesh[24];
 };
 
+// The PS2 particle instance record (PSP tParticleInstanceRecord, size 0x90). Only the members used by decompiled
+// code are declared.
+struct tParticleInstanceRecord {
+    /* 0x00 */ char Unknown00[0x64]; // m_iIntersect, m_iFlags, m_fmTransform, m_fvBSphere and m_RID in the PSP build
+    // The model's resource ID in the file; a pointer once the chunk is resolved (PSP tParticleModelID).
+    union {
+        /* 0x64 */ tResourceID m_ModelRID;
+        /* 0x64 */ tParticleModelRecord* m_pModel;
+    };
+    /* 0x68 */ char Unknown68[0x1C]; // m_fvMin, m_fvMax and m_pActiveNode in the PSP build
+    /* 0x84 */ tInstanceAudio* m_pInstanceAudio;
+    /* 0x88 */ char m_PadBytes[8];
+};
+
 namespace nash {
 class Nash;
 }
