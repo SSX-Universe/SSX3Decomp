@@ -95,6 +95,8 @@ public:
     bxSphereTree& operator=(const bxSphereTree& other);
     // Reads the tree from data; returns the number of bytes read (0 if data is null).
     int Load(unsigned char* data, int treeID);
+    bool Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
+                              t4Vector& hitPos, t4Vector& hitNorm);
 
     /* 0xC0 */ tSphTreeInfo staticInfo;
 };

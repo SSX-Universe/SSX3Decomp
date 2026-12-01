@@ -7987,6 +7987,7 @@ func_003300F8__FRC8t4VectorT0 = 0x003300F8; //type:func
 edgeSphereCollision__C12cWorldSphereRC8t4VectorN21 = 0x00330250; //type:func
 isIntersectingPlane__C12cWorldSphereRC8t4VectorT1Rf = 0x00330360; //type:func
 __13cWorldSphTreeP12bxSphereTreeb = 0x003303F0; //type:func
+_$_13cWorldSphTree = 0x003304E8; //type:func
 IsInBoxTransformed__C13cWorldSphTreeRC8t3VectorT1 = 0x00330540; //type:func
 GetIdealParam__C13cWorldSphTree = 0x003306D8; //type:func
 Transform__13cWorldSphTreeRC8t4Matrixf = 0x00330710; //type:func
