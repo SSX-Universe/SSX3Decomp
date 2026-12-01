@@ -12,6 +12,15 @@
 #include "fe/felocale.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "be/beintnetwork.h"
+#include "be/beintoption.h"
+#include "be/beintreward.h"
+#include "main/gamemodeman.h"
+#include "fe/ovstatemap.h"
+#include "bx/bxstring.h"
+#include "ui/uitextscroll.h"
+#include "fe/festatenetaccount.h"
+#include "wscript/wscriptman.h"
 #include "network/gamecomm.h"
 #include "ui/uitext.h"
 #include "ui/uimenu.h"
@@ -21,7 +30,37 @@
 #include <stdio.h>
 #include <string.h>
 
-INCLUDE_ASM("fe/ovstates", func_0020A1A8);
+// The overlay menus' option label names, and the labels of a one-option menu (unnamed globals).
+extern const char* D_00441D10[];
+extern int D_004A2860[2];
+
+// The text func_0020A1A8 returns, and a flag the pause menu clears (unnamed globals).
+extern char D_004C6848[];
+extern char D_004A2468;
+// Cleared before overlay 0x17 is shown (unnamed global).
+extern int D_004A2708;
+
+INCLUDE_ASM("fe/ovstates", func_0020A1A8__Fi);
+#ifdef SKIP_ASM
+// A time in seconds as text: minutes and seconds, punctuated for the language option.
+char* func_0020A1A8(int time)
+{
+    cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(4)));
+    int minutes = time / 60;
+    int seconds = time % 60;
+    switch (option->getOptions().iLanguage) {
+    case 0:
+    case 2:
+        sprintf(D_004C6848, "%02.0f:%02.0f", static_cast<float>(minutes), static_cast<float>(seconds));
+        break;
+    case 1:
+    case 3:
+        sprintf(D_004C6848, "%02.0f\x27%02.0f\"", static_cast<float>(minutes), static_cast<float>(seconds));
+        break;
+    }
+    return D_004C6848;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onCreateScreen__8cOVState);
 #ifdef SKIP_ASM
@@ -66,7 +105,41 @@ void cOVState::onDestroyScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstates", func_0020A4E0);
+INCLUDE_ASM("fe/ovstates", func_0020A4E0__8cOVState);
+#ifdef SKIP_ASM
+bool cOVState::func_0020A4E0()
+{
+    bool added = false;
+    cBENetworkInterface* network =
+        static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
+    if (network->getIsNetworkGame() && mpScreen && cGameComm::instance && cGameComm::instance->mConnected) {
+        if (cGameComm::instance->func_00258160(mszChatBuff, 0x41)) {
+            cUIThing* help = mpScreen->getObjectByHashName(GetHashValue32("helptext"));
+            if (help) {
+                help->setVisible(false);
+            }
+            cUIThing* helps = mpScreen->getObjectByHashName(GetHashValue32("helptexts"));
+            if (helps) {
+                helps->setVisible(false);
+            }
+            added = true;
+            cUITextScroll* chat =
+                static_cast<cUITextScroll*>(mpScreen->getObjectByHashName(GetHashValue32("textScrollChat")));
+            unsigned short lineSize = chat->mLineSize;
+            unsigned short selected = chat->mSelectedIndex;
+            unsigned short linesOffset = chat->mLinesOffset;
+            bool empty = lineSize == 0;
+            cBXString line(cBENetworkInterface::networkOpt.Unknown498);
+            line += ": ";
+            line += mszChatBuff;
+            chat->func_003A19F8(line);
+            func_001A83D8(chat, 0x28, 4, lineSize, selected, linesOffset, empty, true);
+            chat->setVisible(true);
+        }
+    }
+    return added;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onWidgetEvent__8cOVStateP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -145,6 +218,36 @@ INCLUDE_ASM("fe/ovstates", triggerOverlay__15cOVStateManager12tOVStateEnum);
 INCLUDE_ASM("fe/ovstates", func_0020BAB8);
 
 INCLUDE_ASM("fe/ovstates", func_0020CA10__15cOVStateManager);
+#ifdef SKIP_ASM
+void cOVStateManager::func_0020CA10()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0)));
+    cBENetworkInterface* network =
+        static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
+    if (network->getIsNetworkGame()) {
+        if (cGameComm::instance) {
+            if (SSXApp->Game && SSXApp->Game->ControllerUnplugged) {
+                cGameComm::instance->func_00258C00();
+            }
+            cGameComm::instance->sendPauseCmd(true);
+            cGameComm::instance->mPauseTimeout = 0xE10;
+            cGameComm::instance->mOverlayTimeout = 0x708;
+        }
+        triggerOverlay(static_cast<tOVStateEnum>(6));
+    } else if (cWScriptMan::TheWScriptMan->isLocalMissionActive()) {
+        triggerOverlay(static_cast<tOVStateEnum>(2));
+    } else if (!race->getGamePath() && (race->getGameMode() ^ 4) != 0) {
+        triggerOverlay(static_cast<tOVStateEnum>(1));
+    } else if (SSXApp->Game->mCurrentStateID == 0xB) {
+        triggerOverlay(static_cast<tOVStateEnum>(4));
+    } else if (race->getGameMode() == 4) {
+        triggerOverlay(static_cast<tOVStateEnum>(3));
+    } else {
+        triggerOverlay(static_cast<tOVStateEnum>(5));
+    }
+    D_004A2468 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", replayOverlayActive__15cOVStateManager);
 #ifdef SKIP_ASM
@@ -201,8 +304,144 @@ void cOVStateManager::triggerFinishOverlay()
 #endif
 
 INCLUDE_ASM("fe/ovstates", gotoNextOverlay__15cOVStateManager);
+#ifdef SKIP_ASM
+void cOVStateManager::gotoNextOverlay()
+{
+    mStatus = kOVSTATUS_IDLE;
+    cOVState* state = static_cast<cOVState*>(SSXApp->Game->getUI()->mStateStack.getCurrentState());
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0)));
+    int gameEvent = race->getGameEvent();
+    int heat = SSXApp->getGameManager()->iHeatNum;
+    switch (state->mOVID) {
+    case 10:
+    case 11:
+        switch (mMiscData) {
+        case 3:
+            SSXApp->Game->getReplay()->stopAutoReplay();
+            cUITemplate_MAP::mMapStyle = kMAPSTYLE_BE_SELECTPEAKEVENT;
+            triggerOverlay(static_cast<tOVStateEnum>(0x21));
+            break;
+        case 1:
+            SSXApp->Game->getReplay()->stopAutoReplay();
+            SSXApp->Game->setState(0xD, 0, true);
+            break;
+        case 4:
+            triggerOverlay(static_cast<tOVStateEnum>(0x23));
+            break;
+        case 6:
+            SSXApp->Game->getReplay()->stopAutoReplay();
+            triggerOverlay(static_cast<tOVStateEnum>(0x11));
+            SSXApp->Game->getReplay()->startReplay(0, false, false);
+            break;
+        case 7:
+            mMiscData = 1;
+            triggerOverlay(static_cast<tOVStateEnum>(0xF));
+            break;
+        case 8: {
+            cBENetworkInterface* network =
+                static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
+            if (network->getIsNetworkGame()) {
+                if (cGameComm::instance) {
+                    cGameComm::instance->localDisconnected(false);
+                }
+                SSXApp->Game->exit(false);
+            } else {
+                triggerOverlay(static_cast<tOVStateEnum>(0x18));
+            }
+            break;
+        }
+        case 2:
+            SSXApp->Game->getReplay()->stopAutoReplay();
+            mStatus = kOVSTATUS_GOTOMAP;
+            break;
+        case 5:
+            D_004A2708 = 0;
+            triggerOverlay(static_cast<tOVStateEnum>(0x17));
+            break;
+        }
+        break;
+    case 15:
+        if (mMiscData == 0x13) {
+            triggerOverlay(static_cast<tOVStateEnum>(0x13));
+        } else {
+            cBERewardInterface* reward =
+                static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0xD)));
+            if (reward->getTotalNumUserAwards() > 0 || reward->mLastEventCashReward) {
+                triggerOverlay(static_cast<tOVStateEnum>(0x10));
+            } else {
+                triggerOverlay(static_cast<tOVStateEnum>(getResultsOverlay(gameEvent, heat)));
+            }
+        }
+        break;
+    case 16:
+        triggerOverlay(static_cast<tOVStateEnum>(getResultsOverlay(gameEvent, heat)));
+        break;
+    case 8:
+    case 9:
+    case 20:
+    case 21:
+        mStatus = kOVSTATUS_EXIT;
+        break;
+    case 35: // listed so the jump table reaches it, as retail's does
+        break;
+    case 22:
+        switch (mMiscData) {
+        case 2:
+            SSXApp->Game->getReplay()->stopAutoReplay();
+            mStatus = kOVSTATUS_GOTOMAP;
+            break;
+        case 5:
+            D_004A2708 = 0;
+            triggerOverlay(static_cast<tOVStateEnum>(0x17));
+            break;
+        case 8:
+            triggerOverlay(static_cast<tOVStateEnum>(0x18));
+            break;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", update__15cOVStateManager);
+#ifdef SKIP_ASM
+void cOVStateManager::update()
+{
+    cUIEngine* ui = SSXApp->getGame()->getUI();
+    cUIState* state = 0;
+    if (&ui->mStateStack) {
+        state = ui->mStateStack.getCurrentState();
+    }
+    switch (mStatus) {
+    case kOVSTATUS_IDLE:
+        break;
+    case kOVSTATUS_GOTONEXT:
+        gotoNextOverlay();
+        break;
+    case kOVSTATUS_EXIT:
+        mStatus = kOVSTATUS_IDLE;
+        SSXApp->Game->getReplay()->stopAutoReplay();
+        SSXApp->Game->mCurrentState->overlayDone();
+        if (state && SSXApp->Game->mCurrentStateID == 2 && static_cast<cOVState*>(state)->mOVID == 8) {
+            cBENetworkInterface* network =
+                static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(static_cast<eBE_Interface>(7)));
+            if (network->getIsNetworkGame()) {
+                ui->mStateStack.purgeNormalStates();
+            }
+        }
+        break;
+    case kOVSTATUS_PURGENORMAL:
+        mStatus = kOVSTATUS_IDLE;
+        removePDATemplate();
+        SSXApp->getGame()->getUI()->mStateStack.purgeNormalStates();
+        break;
+    case kOVSTATUS_GOTOMAP:
+        mStatus = kOVSTATUS_IDLE;
+        SSXApp->Game->setState(0xE, 2, false);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", addPDATemplate__15cOVStateManager);
 #ifdef SKIP_ASM
@@ -229,7 +468,31 @@ void cOVStateManager::removePDATemplate()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstates", func_0020D1D8);
+INCLUDE_ASM("fe/ovstates", onCreateScreen__18cOVTemplate_Simple);
+#ifdef SKIP_ASM
+// One option in the overlay menu; the other four are hidden.
+void cOVTemplate_Simple::onCreateScreen()
+{
+    cOVState::onCreateScreen();
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("overlayMenu")));
+    menu->mDisableDirSound = 1;
+    for (int i = 0; i < 5; i++) {
+        char name[0x20];
+        sprintf(name, "overlayOpt%d", i);
+        cUIThing* option = mpScreen->getObjectByHashName(GetHashValue32(name));
+        if (option) {
+            if (i <= 0) {
+                int id = D_004A2860[i];
+                static_cast<cUIText*>(option)->setUnicodeStringByID(GetHashValue32(D_00441D10[id]));
+                option->mMiscData = id;
+            } else {
+                option->setVisible(false);
+                option->setStatic(true);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onWidgetMenu__18cOVTemplate_SimpleP7cUIMenuUiUi);
 #ifdef SKIP_ASM
