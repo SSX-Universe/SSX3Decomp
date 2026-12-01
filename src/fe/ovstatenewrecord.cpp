@@ -138,6 +138,15 @@ void cUnknownOVState4726A0::onGainFocus(cUIState* previous)
 #endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", onLoseFocus__21cUnknownOVState4726A0P8cUIState);
+#ifdef SKIP_ASM
+void cUnknownOVState4726A0::onLoseFocus(cUIState* next)
+{
+    if (cGameComm::instance) {
+        cGameComm::instance->mOverlayTimeout = -1;
+    }
+    cAudioInterface::bxAudio()->func_002872A8();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", onUpdate__21cUnknownOVState4726A0);
 #ifdef SKIP_ASM
