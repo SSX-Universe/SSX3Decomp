@@ -168,6 +168,7 @@ public:
     void ResetVideoEngine();
     void PauseVideo(bool pause);
     bool IsVideoOnLastFrame();
+    bool IsVideoEngineBusy();
 
     // The PSP build packs the bools into one word each of 1 byte; the PS2 ones are 4 bytes.
     /* 0x00 */ cMoviePlayer* mpPlayer;
