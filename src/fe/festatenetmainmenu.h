@@ -23,6 +23,7 @@ public:
 
     // Popup handlers (unnamed): 0x82D and 0x846.
     void func_001C0138(cUIState* popup, unsigned int event);
+    void func_001C0218(cUIState* popup, unsigned int event); // only forwards other events; nothing calls it
     void func_001C0240(cUIState* popup, unsigned int event);
 };
 
@@ -110,10 +111,11 @@ public:
     // Popup handlers (unnamed): 0x83A and 0x83B.
     void func_001C2C50(cUIState* popup, unsigned int event);
     void func_001C2BA8(cUIState* popup, unsigned int event);
-    void func_001C2468(int index); // unnamed
+    void func_001C2468(int index); // unnamed; shows the index+1 label and the message text
+    void func_001C2578(cUIText* text, const char* string); // unnamed
 
     /* 0x6D0 */ int Unknown6D0;
-    /* 0x6D4 */ char Unknown6D4[0x28];
+    /* 0x6D4 */ cUIText* Unknown6D4[10]; // the ten message widgets
 };
 
 // The player stats screen ("cFEStateStats", 0x6F0 bytes). Retail vtable 0x00468278.

@@ -55,6 +55,8 @@ public:
     void setUseDJSpeechSFX(bool use);
     void setUseVOIP(bool use);
     void setQuickKeyMessage(int message, const char* text);
+    void resetQuickKey(int message); // names by PSP order; 0x14F758 loops over the ten messages
+    void resetAllQuickKeys();
     void setHUDDetail(int detail);
 
     static cBEOptionInterface* getThis();
