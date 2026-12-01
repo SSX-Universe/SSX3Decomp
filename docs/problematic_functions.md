@@ -1019,6 +1019,13 @@ of the angle-correction expression (`-mForward * ~Velocity` and `-Velocity`) kee
 so every later VU0 temporary sits 0x20 higher, and three constant loads (mSpeed, 0.85, 1.0) are scheduled earlier. Tried:
 a named correction local, named forward and velocity locals, a length local, a named product local (89.44% at best).
 Retry after the pending vector.h operator changes (#3223) land.
+## visualfx/boardwakefx: `render__12cBoardWakeFX` (97.8%)
+
+Same instructions and order apart from the two copies of the line count. Retail keeps `mNumWakeLines` in two registers
+(a5 for the clamped draw count, a6 for the copy that feeds the newest-line index and the float conversion); ours
+propagates the copy and uses one register for both, so the `addu` for the index and the `mtc1` read a5 instead of a6.
+Tried: either variable first, one local or two, a second read of the member, computing the overflow before or after the
+index, and `over = n + 2; over -= max` (matches retail's `(n + 2) - max` scheduling but not the registers).
 ## ai/motion/groundmotion: checkWallCollisions__13cGroundMotion (99.09%)
 
 Same behaviour and frame. The only difference is one instruction slot: after `Velocity - info.Ivel` retail

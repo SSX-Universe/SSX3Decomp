@@ -1,9 +1,24 @@
 #include "common.h"
 #include "visualfx/boardwakefx.h"
 #include "visualfx/renderstateman.h"
+#include "render/graphicsman.h"
+#include "render/rendertoggles.h"
 #include "eamath.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("visualfx/boardwakefx", __12cBoardWakeFXi);
+#ifdef SKIP_ASM
+cBoardWakeFX::cBoardWakeFX()
+{
+    mWakeLines = new ("WakeLines_cBoardWakeFX", 0, 0) tWakeLine[32];
+    mWakeVerts[0] = new ("WakeVerts_cBoardWakeFX", 0, 0) tBoardWakeVertex[5 * 32];
+    for (int i = 1; i < 5; i++) {
+        mWakeVerts[i] = mWakeVerts[0] + i * 32;
+    }
+    mWakeLineSegs = -1;
+    reset();
+}
+#endif
 
 INCLUDE_ASM("visualfx/boardwakefx", _$_12cBoardWakeFX);
 #ifdef SKIP_ASM
@@ -55,6 +70,47 @@ void cBoardWakeFX::reset()
 INCLUDE_ASM("visualfx/boardwakefx", update__12cBoardWakeFX);
 
 INCLUDE_ASM("visualfx/boardwakefx", render__12cBoardWakeFX);
+#ifdef SKIP_ASM
+void cBoardWakeFX::render()
+{
+    if (cRenderToggles::m_DisableBoardWake) {
+        return;
+    }
+    if (!mNumWakeLines) {
+        return;
+    }
+    cGraphicsMan::TheGraphicsMan->PushDrawState();
+    cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
+    cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x38), 0);
+    cGraphicsMan::TheGraphicsMan->SetTextureClamp(0);
+    cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(0, 0, 0x14);
+    cGraphicsMan::TheGraphicsMan->SetAlphaSort(2, 0);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(7);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    int drawLines = mNumWakeLines;
+    int numLines = drawLines;
+    int newest = (mCurrentWakeLine + numLines - 1) % mWakeMaxNumLines;
+    int over = drawLines + 2;
+    over -= mWakeMaxNumLines;
+    // The PS2 never draws more than two fewer lines than the strips hold.
+    if (over > 0) {
+        drawLines -= over;
+    }
+    float fade = (mWakeLife - mWakeLines[newest].mAge) / mWakeLife;
+    float taperStart = 1.25f;
+    float taper = 1.0f;
+    if (fade <= 0.8f) {
+        taper = fade * taperStart;
+    }
+    float taperStep = (taper - taperStart) / static_cast<float>(numLines);
+    if (drawLines >= 2) {
+        cGraphicsMan::TheGraphicsMan->RenderBoardWake(mWakeVerts, mWakeLineSegs, mCurrentWakeLine, mWakeMaxNumLines, drawLines,
+                                  taperStart, taperStep);
+    }
+    cGraphicsMan::TheGraphicsMan->PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("visualfx/boardwakefx", fillCurrentSeg__12cBoardWakeFXRC8t4VectorT1f);
 #ifdef SKIP_ASM

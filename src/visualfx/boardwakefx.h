@@ -50,6 +50,7 @@ public:
         /* 0x3C */ char Unknown3C[0x4];
     };
 
+    cBoardWakeFX();
     virtual ~cBoardWakeFX();
     void reset();
     void createSeg(const tSurfData* surface, const t4Vector& pos);
