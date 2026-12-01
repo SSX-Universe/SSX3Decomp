@@ -167,7 +167,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   at 0x0047D0E8 (slot 2 returns its argument, slot 3 returns 1; slot 1 is func_002443C0).
 - `func_001CE6F0(int a, int b)` (fe/festaterewards): counts the entries of `D_0045AAD8[a][b]` (5 two-byte
   entries) before the first negative one.
-- fe/festaterewards: `cFEStateMountainRoom::func_001D3340()` (run by onGainFocus) is probably the PSP updateMarkers.
 - `0x002668E8` `func_002668E8(void*)` and `D_004A33F0`: the object of the online/usbkeyboard unit (destroyed by func_002667C0); `cSSXApp::preUpdate` calls func_002668E8 on it each frame. Class not named yet.
 
 - `D_004D5380` / `D_004D5390` (tARGB) and `D_004D53A0` / `D_004D53B0` (tRGB): the caption and value colours

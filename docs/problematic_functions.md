@@ -1020,14 +1020,22 @@ loads it first, so the copy and the qmtc2 use other registers (v1/a0 for v0/v1).
 init, a const local, a separate assignment (worse), `info.Inorm * -1.0f` and the PSP's unary minus (same).
 include/vector.h was on hold (bulletin 103/106), so a clobber on the binary operator- wasn't tried.
 
-## fe/festaterewards: three partials
+## fe/festaterewards: five partials
 
 - `__25cFEStateRewardGalleryBaseP9cUIEnginecbi` (95.24%, equivalent): retail keeps six separate return blocks
   after the store-number jump table (1, 1, 2, 2, 3 and the default 1); ours merges the identical ones.
   Tried: a return per case or one assigned local, and if/else, direct and ternary forms at the call.
+- `onInputBegin__25cFEStateRewardGalleryBaseP8cUIInput` (93.55%, equivalent): retail keeps three separate
+  playSound(4) return blocks on the buy path (and another for the unchanged selection); ours cross-jumps them.
+  The selection arithmetic also uses other registers. Tried: a return per branch, one shared return, reordered
+  and inverted branches, and five forms of the index clamp.
 - `__20cFEStateMountainRoomP9cUIEnginec` (97.31%, equivalent): retail leaves the first-unlocked-peak loop with
   a branch-likely whose delay slot stores mPeakNum, and sets up four of the clear loops' pointers before their
   counter. Tried: for, while, do/while, an endless loop with two breaks, `continue` and an enum counter.
+- `updateMarkers__20cFEStateMountainRoom` (52.86%, equivalent): six marker counters live on the stack with their
+  strength-reduced offsets; ours assigns the spill slots and registers differently and copies each marker array's
+  base through another register. Tried: a switch or a shared element local (both merge the six branches),
+  a loop condition for the table's end test, a wrapped or ranged trophy test and function-scope loop counters.
 - `updateMedalsList__16cFEStatePeakRoomi` (99.98%, equivalent): two strength-reduced pointers use each other's
   stack spill slot. Tried: shared or separate loop counters and locals declared in other places.
 - `SetCurrVolume__9cSSXAudio14eVolumeControlf`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp.
