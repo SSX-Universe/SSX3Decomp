@@ -1,10 +1,50 @@
 #include "common.h"
+#include "eeasm.h"
+#include "render/ps2scratchpad.h"
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F560);
+INCLUDE_ASM("render/ps2scratchpad", func_0038F560__22tUnknownScratchpadRingi);
+#ifdef SKIP_ASM
+char* tUnknownScratchpadRing::func_0038F560(int flags)
+{
+    return func_0038F598(Sizes[CurBuffer] << 4, flags);
+}
+#endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F598);
+INCLUDE_ASM("render/ps2scratchpad", func_0038F598__22tUnknownScratchpadRingii);
+#ifdef SKIP_ASM
+char* tUnknownScratchpadRing::func_0038F598(int size, int flags)
+{
+    if (size == 0) {
+        if (flags & 6) {
+            func_0038F768();
+        }
+        char* dest = DestAddrs[CurBuffer];
+        func_0038F6A8();
+        return dest;
+    }
+    size >>= 4;
+    EE_SYNC();
+    func_00371DD8(ScratchpadBuffers[CurBuffer], DestAddrs[CurBuffer], size, flags);
+    char* end = DestAddrs[CurBuffer] + (size << 4);
+    CurBuffer = (CurBuffer + 1) % BufferCount;
+    return end;
+}
+#endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F668);
+INCLUDE_ASM("render/ps2scratchpad", func_0038F668__22tUnknownScratchpadRingPci);
+#ifdef SKIP_ASM
+char* tUnknownScratchpadRing::func_0038F668(char* end, int flags)
+{
+    int size = end - ScratchpadBuffers[CurBuffer];
+    return func_0038F598(size + (-size & 0xF), flags);
+}
+#endif
 
-INCLUDE_ASM("render/ps2scratchpad", func_0038F6A8);
+INCLUDE_ASM("render/ps2scratchpad", func_0038F6A8__22tUnknownScratchpadRing);
+#ifdef SKIP_ASM
+void tUnknownScratchpadRing::func_0038F6A8()
+{
+    CurBuffer = (CurBuffer + 1) % BufferCount;
+}
+#endif
 
