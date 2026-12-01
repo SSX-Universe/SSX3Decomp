@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,853 | 51.98% |
-| Partial | 207 | 1.37% |
-| Not started | 7,047 | 46.65% |
+| Matching | 7,862 | 52.04% |
+| Partial | 208 | 1.38% |
+| Not started | 7,037 | 46.58% |
 | **Total** | **15,107** | |
 
-Code matched: 1,171,496 of 3,330,556 bytes (35.17%).
+Code matched: 1,173,384 of 3,330,556 bytes (35.23%).
 
 ## Per-file summary
 
@@ -42,7 +42,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
 | `wscript/wscriptfunc` | 71 | 7 | 7 | 85 |
 | `ai/rider` | 71 | 6 | 28 | 105 |
-| `fe/fepopup` | 74 | 2 | 6 | 82 |
+| `fe/fepopup` | 74 | 3 | 5 | 82 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `render/ps2graphicsman` | 65 | 8 | 57 | 130 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
@@ -146,6 +146,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ai/control/spincontrol` | 14 | 2 | 3 | 19 |
 | `be/bedbprofile` | 15 | 1 | 3 | 19 |
+| `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `camera/trigger/cameratriggerlist` | 16 | 0 | 2 | 18 |
@@ -177,7 +178,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
-| `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 10 | 1 | 1 | 12 |
@@ -234,6 +234,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `camera/script/scriptalgorithms` | 7 | 0 | 4 | 11 |
 | `fe/fereal` | 7 | 0 | 4 | 11 |
+| `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `input/inputmap` | 7 | 0 | 2 | 9 |
 | `input/ps2pad` | 6 | 1 | 1 | 8 |
 | `intersect/nash` | 7 | 0 | 0 | 7 |
@@ -299,7 +300,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
-| `fe/ovstateautosave` | 3 | 0 | 4 | 7 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -23981,7 +23981,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintecon`
 
-11 matching, 0 partial, 5 not started (16 total)
+16 matching, 0 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23992,6 +23992,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEEconInterface::func_00150A90(int, int, int)` | Matching | 100.00% | 80 |
 | `cBEEconInterface::func_00150AE0(int, int)` | Matching | 100.00% | 104 |
 | `cBEEconInterface::reduceMoney(int, eBECharacters, unsigned int)` | Matching | 100.00% | 64 |
+| `cBEEconInterface::getPeakPass(int, eBECharacters, eBEPeakID, bool)` | Matching | 100.00% | 152 |
+| `cBEEconInterface::getAttribCost(int)` | Matching | 100.00% | 24 |
+| `cBEEconInterface::getCashReward(int, int, int)` | Matching | 100.00% | 312 |
+| `cBEEconInterface::buyAttribute(int, eBECharacters, int)` | Matching | 99.89% | 560 |
+| `cBEEconInterface::sellAttribute(int, eBECharacters, int)` | Matching | 99.07% | 472 |
 | `cBEEconInterface::getThis` | Matching | 94.35% | 80 |
 | `cBEEconInterface::func_00150A58(int, int, int)` | Matching | 92.86% | 56 |
 | `cBEEconInterface::getCollectableCash(eBEPeakID) const` | Matching | 92.86% | 56 |
@@ -25462,7 +25467,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-74 matching, 2 partial, 6 not started (82 total)
+74 matching, 3 partial, 5 not started (82 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25524,6 +25529,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::func_001CA0F0(int, bool)` | Matching | 95.83% | 96 |
 | `cBuyPopupInfo::clear` | Matching | 95.83% | 96 |
 | `cUIStateBuyPopup::onCreateScreen` | Matching | 95.77% | 104 |
+| `cScreenPopup::getMessageLineWrapSize(cUIText *, char const *, t3Vector &)` | Partial | 95.49% | 408 |
 | `cScreenPopup::setPrivateDefaultOption(cUIMenu *, int, ePopupType)` | Matching | 95.45% | 88 |
 | `cScreenPopup::getStringSize(cUIText *, tRect *)` | Matching | 95.00% | 80 |
 | `cScreenPopup::onUpdate` | Matching | 95.00% | 80 |
@@ -26530,13 +26536,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateautosave`
 
-3 matching, 0 partial, 4 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_AUTOSAVE::~cOVState_AUTOSAVE(void)` | Matching | 100.00% | 40 |
 | `cOVState_AUTOSAVE::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
 | `cOVState_AUTOSAVE::hideActionButtons(bool)` | Matching | 100.00% | 8 |
+| `cOVState_REWARDS::cOVState_REWARDS(cUIEngine *, tOVStateEnum)` | Matching | 99.23% | 104 |
+| `cOVStateTrophy::cOVStateTrophy(cUIEngine *, tOVStateEnum)` | Matching | 99.23% | 104 |
+| `cOVStateTrophy::cOVStateTrophy(void)` | Matching | 99.17% | 96 |
+| `cOVState_AUTOSAVE::cOVState_AUTOSAVE(void)` | Matching | 93.75% | 64 |
 
 ### `fe/ovstatehiscorelist`
 
