@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,974 | 52.78% |
+| Matching | 7,978 | 52.81% |
 | Partial | 220 | 1.46% |
-| Not started | 6,913 | 45.76% |
+| Not started | 6,909 | 45.73% |
 | **Total** | **15,107** | |
 
-Code matched: 1,223,168 of 3,330,556 bytes (36.73%).
+Code matched: 1,224,272 of 3,330,556 bytes (36.76%).
 
 ## Per-file summary
 
@@ -140,6 +140,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/irradiance` | 17 | 1 | 5 | 23 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
+| `visualfx/transitionman` | 18 | 0 | 0 | 18 |
 | `world/world` | 18 | 0 | 1 | 19 |
 | `main/gamemodehandler` | 13 | 4 | 1 | 18 |
 | `render/font` | 16 | 1 | 4 | 21 |
@@ -159,7 +160,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
 | `ui/uilistbox` | 15 | 0 | 3 | 18 |
-| `visualfx/transitionman` | 15 | 0 | 3 | 18 |
 | `ai/control/wipeoutcontrol` | 14 | 0 | 4 | 18 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `be/beintoption` | 14 | 0 | 2 | 16 |
@@ -195,6 +195,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `bx/math3d` | 8 | 2 | 5 | 15 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
+| `fe/ovstatenewrecord` | 10 | 0 | 4 | 14 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/floatingnode` | 10 | 0 | 0 | 10 |
 | `online/dnasman` | 9 | 1 | 0 | 10 |
@@ -204,7 +205,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
-| `fe/ovstatenewrecord` | 9 | 0 | 5 | 14 |
 | `intersect/worldsphere` | 7 | 2 | 0 | 9 |
 | `main/aivisualeffectsmenu` | 9 | 0 | 3 | 12 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
@@ -26721,7 +26721,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatenewrecord`
 
-9 matching, 0 partial, 5 not started (14 total)
+10 matching, 0 partial, 4 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26734,6 +26734,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownOVState472778::onGainFocus(cUIState *)` | Matching | 98.96% | 272 |
 | `cUnknownOVState4726A0::onGainTransition(bool)` | Matching | 98.96% | 536 |
 | `func_001FD190(int)` | Matching | 98.59% | 216 |
+| `cUnknownOVState4726A0::onLoseFocus(cUIState *)` | Matching | 92.79% | 56 |
 
 ### `fe/ovstatepause`
 
@@ -31941,15 +31942,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/transitionman`
 
-15 matching, 0 partial, 3 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cTransitionMan::StartTransitionIn(eTransitionInitiator, cTransitionObj *, float, float)` | Matching | 100.00% | 40 |
 | `cTransitionMan::StartTransitionScreenGrab(eTransitionInitiator, cTransitionObj *, float, float *)` | Matching | 100.00% | 56 |
 | `cTransitionMan::GetTransitionTimeLeft` | Matching | 100.00% | 80 |
 | `cTransitionMan::OnEndObjectUse(int)` | Matching | 100.00% | 48 |
+| `cTransitionObj::operator delete(void *)` | Matching | 100.00% | 64 |
 | `cTransitionMan::StartTransition(eTransitionInitiator, cTransitionObj *, cTransitionObj *, float, float, float, bool, float *)` | Matching | 99.99% | 344 |
 | `cTransitionObj::operator new(unsigned int)` | Matching | 99.94% | 72 |
+| `cTransitionMan::render` | Matching | 99.56% | 944 |
 | `cTransitionMan::update` | Matching | 98.58% | 288 |
 | `cTransitionMan::OnStartObjectUse(int)` | Matching | 97.96% | 200 |
 | `cTransitionMan::EndTransition` | Matching | 97.90% | 192 |
