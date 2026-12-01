@@ -47,7 +47,7 @@ void cIdleChaseAlgorithm::update()
     t4Vector offset = CamTargetPos - Position;
     float distance = ~offset;
     if (distance > 0.0f) {
-        View = EA::Math::fMin(531.66046f / distance, 1.0f) * 0.78539819f;
+        View = ((531.66046f / distance) <? 1.0f) * 0.78539819f; // <? because EA::Math::fMin does not match
     }
 }
 #endif
