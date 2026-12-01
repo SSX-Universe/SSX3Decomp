@@ -304,6 +304,7 @@ public:
     virtual void vibrationUpdate(); // slot 19: empty on cRider; cPlayer updates the pad rumble
     // Slot 20, the vtable's last (PSP name). Pure: cRider's entry is 0x411530, GCC's __pure_virtual.
     virtual float scorePath(cAIPath* path) = 0;
+    virtual cRider* GetAttachedRider(); // slot 6 of its cScriptEntity vtable (0x459B90)
     unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
     void updateTestSurface(); // empty on the PS2
     void updateTrackPath();

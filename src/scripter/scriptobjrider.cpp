@@ -1,5 +1,9 @@
 #include "common.h"
 #include "scripter/scriptobjrider.h"
+#include "scripter/scanimmgr.h"
+#include "scripter/scsndmgr.h"
+#include "scripter/ssxscriptengine.h"
+#include "ai/rider.h"
 
 INCLUDE_ASM("scripter/scriptobjrider", __15cScriptObjRider);
 #ifdef SKIP_ASM
@@ -32,10 +36,54 @@ void cScriptObjRider::OnEndObjectUse(int playerId)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjrider", IsMatchingEntity__15cScriptObjRiderP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+bool cScriptObjRider::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
+{
+    if (type == 5) {
+        cRider* rider = GetAttachedRider();
+        if (rider->isLoaded()) {
+            int identity = rider->getIdentity();
+            int characterBit = D_00481BB0[identity];
+            const tSSXHeaderActor* header = GetSSXActorHeader(pEntity);
+            if (header->character == 0 || (header->character & characterBit) != 0) {
+                return IsSuitableRole(rider, header->role, pEntity->GetOwner());
+            }
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjrider", ScriptAnimIDToGameAnimInfo__15cScriptObjRideriRiT2);
+#ifdef SKIP_ASM
+void cScriptObjRider::ScriptAnimIDToGameAnimInfo(int scriptAnim, int& anim, int& bankNum)
+{
+    bankNum = mpAnimBankInfo->bankNum;
+    anim = mpAnimBankInfo->pTableAnimID[scriptAnim];
+}
+#endif
 
-INCLUDE_ASM("scripter/scriptobjrider", func_00280548);
+INCLUDE_ASM("scripter/scriptobjrider", ScriptSoundIDToGameSoundInfo__15cScriptObjRideriRiT2);
+#ifdef SKIP_ASM
+void cScriptObjRider::ScriptSoundIDToGameSoundInfo(int scriptSound, int& sound, int& bankNum)
+{
+    bankNum = mpSoundBankInfo->bankNum;
+    sound = scriptSound;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjrider", IsSuitableRole__15cScriptObjRiderP6cRideriP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+bool cScriptObjRider::IsSuitableRole(cRider* rider, int role, cScriptPlayerMain* player)
+{
+    switch (role) {
+    case 1 ... 21:
+        return ScriptEngine->GetSubjectRider(role - 1, player) == rider;
+    case 0:
+        return true;
+    default:
+        return false;
+    }
+}
+#endif
 
