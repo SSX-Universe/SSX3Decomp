@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,014 | 53.05% |
-| Partial | 224 | 1.48% |
-| Not started | 6,869 | 45.47% |
+| Matching | 8,028 | 53.14% |
+| Partial | 226 | 1.50% |
+| Not started | 6,853 | 45.36% |
 | **Total** | **15,107** | |
 
-Code matched: 1,240,976 of 3,330,556 bytes (37.26%).
+Code matched: 1,245,024 of 3,330,556 bytes (37.38%).
 
 ## Per-file summary
 
@@ -95,8 +95,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/gamecomm` | 33 | 1 | 3 | 37 |
 | `sound/ssxmusic` | 31 | 3 | 6 | 40 |
 | `animation/rideranimbase` | 32 | 1 | 0 | 33 |
+| `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `replay/frame` | 33 | 0 | 1 | 34 |
-| `camera/trigger/cameratriggerman` | 31 | 1 | 2 | 34 |
 | `fe/ovstates` | 30 | 2 | 5 | 37 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
@@ -143,6 +143,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
 | `world/world` | 18 | 0 | 1 | 19 |
 | `main/gamemodehandler` | 13 | 4 | 1 | 18 |
+| `movie/movieplayer` | 16 | 1 | 2 | 19 |
 | `render/font` | 16 | 1 | 4 | 21 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
 | `ui/uistate` | 17 | 0 | 3 | 20 |
@@ -165,7 +166,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintoption` | 14 | 0 | 2 | 16 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
-| `movie/movieplayer` | 14 | 0 | 5 | 19 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uidef` | 14 | 0 | 2 | 16 |
 | `ui/uitext` | 14 | 0 | 1 | 15 |
@@ -189,6 +189,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
+| `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `ai/motion/wipeoutmotion` | 10 | 0 | 8 | 18 |
 | `be/be` | 10 | 0 | 2 | 12 |
@@ -202,7 +203,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/dnasman` | 9 | 1 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
-| `visualfx/snowfall` | 8 | 2 | 1 | 11 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
@@ -212,6 +212,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
+| `ai/player` | 8 | 0 | 2 | 10 |
 | `ai/ridercollide` | 6 | 2 | 8 | 16 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `bx/cubicspline` | 7 | 1 | 2 | 10 |
@@ -275,7 +276,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
 | `ai/motion/handplantmotion` | 4 | 1 | 3 | 8 |
-| `ai/player` | 5 | 0 | 5 | 10 |
 | `be/beintaggression` | 5 | 0 | 2 | 7 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
@@ -302,6 +302,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostnode` | 3 | 1 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
+| `visualfx/punchfx` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
@@ -323,7 +324,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
+| `visualfx/playerindicatorfx` | 2 | 0 | 0 | 2 |
 | `visualfx/speedboostfx` | 2 | 0 | 1 | 3 |
+| `visualfx/trickboostfx` | 2 | 0 | 0 | 2 |
 | `_Unknown/AddToTail` | 1 | 0 | 0 | 1 |
 | `_Unknown/BXFILE_size` | 1 | 0 | 0 | 1 |
 | `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_35onconnect` | 1 | 0 | 0 | 1 |
@@ -23333,14 +23336,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/player`
 
-5 matching, 0 partial, 5 not started (10 total)
+8 matching, 0 partial, 2 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPlayer::func_00127848` | Matching | 100.00% | 120 |
 | `cPlayer::vibrationBump(float)` | Matching | 100.00% | 16 |
 | `cPlayer::vibrationRumble(float)` | Matching | 100.00% | 8 |
 | `cPlayer::vibrationUpdate` | Matching | 99.98% | 176 |
 | `cPlayer::cPlayer(int)` | Matching | 99.62% | 584 |
+| `cPlayer::func_001276F0` | Matching | 98.84% | 344 |
+| `func_00125B18(float*, cPadDevice*, bool)` | Matching | 98.76% | 344 |
 | `cPlayer::vibrationReset` | Matching | 75.00% | 16 |
 
 ### `ai/rider`
@@ -25087,7 +25093,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-31 matching, 1 partial, 2 not started (34 total)
+32 matching, 1 partial, 1 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25102,6 +25108,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraTriggerMan::streamIn(char *)` | Matching | 100.00% | 120 |
 | `gCamTriggerMan_resolve(tResourceID, char *)` | Matching | 100.00% | 40 |
 | `cCameraTriggerMan::unresolve(tResourceID)` | Matching | 100.00% | 8 |
+| `cCameraTriggerMan::getTriggerList` | Matching | 100.00% | 8 |
 | `cCameraTriggerStack::cCameraTriggerStack(void)` | Matching | 100.00% | 40 |
 | `cCameraTriggerMan::purge` | Matching | 99.99% | 488 |
 | `cActiveTriggerList::add(tCameraTrigger *)` | Matching | 99.58% | 96 |
@@ -27949,10 +27956,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `movie/movieplayer`
 
-14 matching, 0 partial, 5 not started (19 total)
+16 matching, 1 partial, 2 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMoviePlayer::init(char const *)` | Matching | 100.00% | 72 |
 | `cMoviePlayer::asyncUpdate` | Matching | 100.00% | 168 |
 | `cMoviePlayer::asyncPause` | Matching | 100.00% | 96 |
 | `cMoviePlayer::SSXAllocMemFunc(char const *, int, int, int, int)` | Matching | 100.00% | 40 |
@@ -27963,6 +27971,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMoviePlayer::asyncResume` | Matching | 95.83% | 96 |
 | `cMoviePlayer::cMoviePlayer(void)` | Matching | 95.00% | 80 |
 | `cMoviePlayer::~cMoviePlayer(void)` | Matching | 94.44% | 72 |
+| `func_00253B18(const char*, ...)` | Matching | 93.75% | 64 |
+| `cMoviePlayer::init(tMoviePlayOptions &)` | Partial | 93.36% | 336 |
 | `tMoviePlayOptions::SetDefaults` | Matching | 92.86% | 56 |
 | `cMoviePlayer::asyncPlay` | Matching | 91.67% | 48 |
 | `cMoviePlayer::SetSSXREALDefaults` | Matching | 91.67% | 48 |
@@ -31838,11 +31848,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/playerindicatorfx`
 
-0 matching, 0 partial, 2 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayerIndicatorFX::cPlayerIndicatorFX(int)` | Matching | 99.46% | 336 |
+| `cPlayerIndicatorFX::~cPlayerIndicatorFX(void)` | Matching | 98.35% | 352 |
 
 ### `visualfx/punchfx`
 
-0 matching, 0 partial, 4 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPunchFX::func_002F1148` | Matching | 100.00% | 8 |
+| `cPunchFX::update` | Matching | 99.53% | 960 |
+| `cPunchFX::cPunchFX(int)` | Matching | 99.49% | 352 |
+| `cPunchFX::~cPunchFX(void)` | Matching | 98.35% | 352 |
 
 ### `visualfx/renderstateman`
 
@@ -31926,7 +31948,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/snowfall`
 
-8 matching, 2 partial, 1 not started (11 total)
+8 matching, 3 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31940,6 +31962,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSnowFall::update` | Partial | 94.44% | 616 |
 | `cSnowBox::~cSnowBox(void)` | Matching | 90.00% | 40 |
 | `cSnowBox::resetWind` | Matching | 83.33% | 24 |
+| `cSnowBox::render(t4Matrix &, float, float, float)` | Partial | 80.78% | 840 |
 
 ### `visualfx/speedboostfx`
 
@@ -32015,7 +32038,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/trickboostfx`
 
-0 matching, 0 partial, 2 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTrickBoostFX::cTrickBoostFX(int)` | Matching | 99.53% | 384 |
+| `cTrickBoostFX::~cTrickBoostFX(void)` | Matching | 98.35% | 352 |
 
 ### `visualfx/visualeffectsman`
 
