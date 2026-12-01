@@ -92,6 +92,7 @@ public:
     // A rider reaction sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::checkForReaction calls it.
     void func_0028FC38(); // unnamed
     void func_0028FC58(); // unnamed
+    void func_0029FCC8(cRider* rider);             // long-air speech (unnamed)
     void func_0029FF80(cRider* rider, int unknown);
     // Uses only this; called by most of the rider sound events (unnamed, ~52 callers).
     void func_002906B8();

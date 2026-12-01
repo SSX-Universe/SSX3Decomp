@@ -7,6 +7,7 @@
 #include "sound/audiointerface.h"
 #include "ai/ai.h"
 #include "ai/rider.h"
+#include "ai/airpredictor.h"
 #include "ai/ridermetrix.h"
 #include "main/ssxapp.h"
 #include "main/gamemodeman.h"
@@ -240,7 +241,55 @@ int cSSXAudio::func_0029F620(cRider* rider)
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F660__9cSSXAudioP6cRiderii);
 
-INCLUDE_ASM("sound/ssxSpeech", func_0029FCC8);
+INCLUDE_ASM("sound/ssxSpeech", func_0029FCC8__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A rider about to be in the air for a long time (unnamed).
+void cSSXAudio::func_0029FCC8(cRider* rider)
+{
+    if (func_0029F0A0() && !func_002A3FE8() && !ReplayMode()) {
+        bool finished = rider->PostFinishSec >= 0.0f;
+        if (finished) {
+            return;
+        }
+        if (rider->AirPredictor->TotalAirTime < 4.000256f) {
+            return;
+        }
+        bool other = false;
+        if (rider->isComputer() || !rider->Local) {
+            other = true;
+        }
+        if (other && GetFocusRider(-1) != rider) {
+            return;
+        }
+        bool done = rider->PostFinishSec >= 0.0f;
+        if (done) {
+            return;
+        }
+        tUnknownSpeechSys* speech = GetSpeechSys();
+        if (speech->func_002B0E28(0)) {
+            int speaker = func_0029F330(rider);
+            if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
+                cBENewRaceInterface* newRace =
+                    static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+                int track = func_002A1E20(newRace->getLocation()->locationID);
+                if (track == 1) {
+                    if (speech->func_002B1458(0, 0x2084, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x2084), 2, speaker, 3);
+                    }
+                } else if (track == 2) {
+                    if (speech->func_002B1458(0, 0x2083, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x2083), 2, speaker, 3);
+                    }
+                } else {
+                    if (speech->func_002B1458(0, 0x2091, reinterpret_cast<int>(rider), rider->getIdentity(), 0.0f, 0, false)) {
+                        D_004A482C(func_003D8008(1, 0, 0x2091), 2, speaker, 3);
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029FF80__9cSSXAudioP6cRideri);
 
