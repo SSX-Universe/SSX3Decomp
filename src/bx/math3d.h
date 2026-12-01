@@ -8,6 +8,8 @@ struct tquat;
 
 // The plain float form of a 4x4 matrix, row by row (the PSP build derives t4Matrix from it). Size 0x40.
 struct t4mat {
+    void invert(); // in place: the adjoint over the determinant
+
     /* 0x00 */ float Rows[4][4];
 };
 

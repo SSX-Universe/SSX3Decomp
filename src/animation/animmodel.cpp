@@ -7,6 +7,28 @@
 #include <string.h>
 
 INCLUDE_ASM("animation/animmodel", __10cAnimModel);
+#ifdef SKIP_ASM
+cAnimModel::cAnimModel()
+{
+    ScaleVect = t4Vector(1.0f, 1.0f, 1.0f, 1.0f);
+    InvDefaultMatrices = 0;
+    SkelMatrices = 0;
+    SkelMatricesScaled = 0;
+    SkelPoses = 0;
+    ModelRefs = 0;
+    PartModelOffset = 0;
+    MorphChannels = 0;
+    NumModelParts = 0;
+    NumTextureRefs = 0;
+    TextureRefs = 0;
+    BoneOffset = 0;
+    BoneQuaternion = 0;
+    BoneChannelOffset = 0;
+    for (int i = 3; i >= 0; i--) {
+        Unknown040[i].Unknown04 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", _$_10cAnimModel);
 
@@ -191,7 +213,16 @@ INCLUDE_ASM("animation/animmodel", func_0030ECD8);
 
 INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 
-INCLUDE_ASM("animation/animmodel", func_00310120__10cAnimModeliP5tPose);
+INCLUDE_ASM("animation/animmodel", transform__10cAnimModeliPC5tPose);
+#ifdef SKIP_ASM
+// 59.82%: same VU0 work; retail scales straight into SkelMatricesScaled[bone], ours copies scale()'s result
+// (see docs/problematic_functions.md).
+void cAnimModel::transform(int bone, const tPose* pose)
+{
+    pose->matrix(SkelMatrices[bone]);
+    SkelMatricesScaled[bone] = SkelMatrices[bone].scale(ScaleVect);
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", transform__10cAnimModelPC5tPose);
 
@@ -200,7 +231,7 @@ INCLUDE_ASM("animation/animmodel", buildSkelMatrices__10cAnimModel);
 void cAnimModel::buildSkelMatrices()
 {
     for (int bone = 0; bone < TotalBones; bone++) {
-        func_00310120(bone, &SkelPoses[bone]);
+        transform(bone, &SkelPoses[bone]);
     }
 }
 #endif

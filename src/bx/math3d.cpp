@@ -114,6 +114,15 @@ void adjoint(t4mat* mat)
 #endif
 
 INCLUDE_ASM("bx/math3d", invert__5t4mat);
+#ifdef SKIP_ASM
+void t4mat::invert()
+{
+    float det = det4x4(this);
+    adjoint(this);
+    // The VU0 row scale is t4Matrix's (on the PSP t4Matrix derives from t4mat; the layouts are the same).
+    *reinterpret_cast<t4Matrix*>(this) *= 1.0f / det;
+}
+#endif
 
 INCLUDE_ASM("bx/math3d", __5tPoseRC8t4Matrix);
 #ifdef SKIP_ASM

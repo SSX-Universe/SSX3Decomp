@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,137 | 53.86% |
-| Partial | 237 | 1.57% |
-| Not started | 6,733 | 44.57% |
+| Matching | 8,139 | 53.88% |
+| Partial | 238 | 1.58% |
+| Not started | 6,730 | 44.55% |
 | **Total** | **15,107** | |
 
-Code matched: 1,269,720 of 3,330,616 bytes (38.12%).
+Code matched: 1,269,984 of 3,330,616 bytes (38.13%).
 
 ## Per-file summary
 
@@ -126,6 +126,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatehud` | 21 | 0 | 8 | 29 |
 | `object/flexrailnode` | 20 | 1 | 5 | 26 |
 | `world/chunkresolve` | 20 | 1 | 4 | 25 |
+| `animation/animmodel` | 19 | 1 | 7 | 27 |
 | `animation/gameanimmap` | 20 | 0 | 2 | 22 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistatestack` | 18 | 2 | 3 | 23 |
@@ -135,7 +136,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/splashfx` | 13 | 6 | 1 | 20 |
 | `ai/control/boardpresscontrol` | 18 | 0 | 1 | 19 |
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
-| `animation/animmodel` | 18 | 0 | 9 | 27 |
 | `camera/camera` | 18 | 0 | 5 | 23 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/race/racecontroller` | 18 | 0 | 1 | 19 |
@@ -190,6 +190,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
+| `bx/math3d` | 9 | 2 | 4 | 15 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 10 | 1 | 1 | 12 |
@@ -202,7 +203,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
-| `bx/math3d` | 8 | 2 | 5 | 15 |
 | `fe/felocale` | 10 | 0 | 2 | 12 |
 | `fe/ovstatenewrecord` | 10 | 0 | 6 | 16 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
@@ -22294,10 +22294,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-18 matching, 0 partial, 9 not started (27 total)
+19 matching, 1 partial, 7 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAnimModel::cAnimModel(void)` | Matching | 100.00% | 136 |
 | `cAnimModel::init(int, int)` | Matching | 100.00% | 120 |
 | `func_0030DB90(void const *, void const *)` | Matching | 100.00% | 16 |
 | `cAnimModel::transformHotSpot(int, int)` | Matching | 100.00% | 216 |
@@ -22316,6 +22317,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::addAnimMinPart(int)` | Matching | 92.86% | 56 |
 | `cAnimModel::setScale(float, float)` | Matching | 91.67% | 48 |
 | `cAnimModel::addTextureFile(void const *)` | Matching | 87.50% | 32 |
+| `cAnimModel::transform(int, tPose const *)` | Partial | 59.82% | 224 |
 
 ### `animation/animsequencer`
 
@@ -23338,7 +23340,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/math3d`
 
-8 matching, 2 partial, 5 not started (15 total)
+9 matching, 2 partial, 4 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23350,6 +23352,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `adjoint(t4mat*)` | Matching | 99.58% | 952 |
 | `det4x4(t4mat*)` | Matching | 99.02% | 408 |
 | `EA::Math::fCos(float)` | Matching | 98.12% | 232 |
+| `t4mat::invert` | Matching | 96.88% | 128 |
 | `EA::Math::fATan(float)` | Partial | 96.84% | 296 |
 | `EA::Math::fASin(float)` | Partial | 96.31% | 256 |
 

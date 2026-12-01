@@ -118,7 +118,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x0014FC40` `func_0014FC40(int)`: for each of 10 characters copies 0x1FE bytes from
   the profile library (source D_004A788E, stride 0xF88 per character) to D_00530EC0[profile][character].
   Called by `cBE::newProfile`. Real name and block type unknown.
-- `0x00310120` `cAnimModel::func_00310120(int, tPose*)`: per-bone step of `buildSkelMatrices` (builds the bone's skeleton matrices; the PSP build inlines it).
 - `D_004C8B28` / `D_004C8B38` (tARGB, bss): the world map's normal and highlighted text colours (used by `cOVState_MAP::setWidgetHiliteColor` and `func_002083D8`). Real names unknown.
 - `D_004C8B48` / `D_004C8B58` (tARGB, bss): the two colours `cOVState_MAP::setWidgetUnHiliteColor` picks between. Real names unknown.
 - `func_002DBA08(void*, int, int, eAnimPlayType*)` (visualfx/crowdrender2d): steps a 2D crowd animation's frame (the object isn't used). DevvyDont calls it cCrowdAnim2D::advanceFrame; unconfirmed.

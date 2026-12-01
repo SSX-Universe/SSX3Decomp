@@ -116,7 +116,7 @@ public:
     void applyOffset(const t4Vector& offset);
     void blend(int numFrames, const tAnimBlendFrame* frames, bool minimalOnly);
     // Builds one bone's skeleton matrices from its pose. Real name unknown (inline in the PSP build).
-    void func_00310120(int bone, tPose* pose);
+    void transform(int bone, const tPose* pose); // PSP name: one bone's matrices from its pose
 
     /* 0x000 */ int MaxModelParts;
     /* 0x004 */ int MaxModelVariants;
@@ -124,16 +124,27 @@ public:
     /* 0x00C */ tModelPartRef* ModelRefs;
     /* 0x010 */ int TotalBones;
     /* 0x014 */ int MaxPartID;
-    /* 0x018 */ char Unknown018[0x4];
+    /* 0x018 */ bool AllowVariance; // PSP names from here to MorphChannels
     /* 0x01C */ int* PartModelOffset;
-    /* 0x020 */ char Unknown020[0xC];
+    /* 0x020 */ int* BoneChannelOffset;
+    /* 0x024 */ t4Vector* BoneOffset;
+    /* 0x028 */ void* BoneQuaternion; // tQuaternion* on the PSP
     /* 0x02C */ tPose* SkelPoses;
     /* 0x030 */ t4Matrix* SkelMatrices;
     /* 0x034 */ t4Matrix* SkelMatricesScaled;
-    /* 0x038 */ char Unknown038[0x28];
+    /* 0x038 */ t4Matrix* InvDefaultMatrices;
+    /* 0x03C */ float* MorphChannels;
+    // Four 8-byte entries where the PSP has its MatrixTable; the constructor clears each one's second word.
+    struct tUnknownEntry {
+        /* 0x0 */ int Unknown00;
+        /* 0x4 */ void* Unknown04;
+    };
+    /* 0x040 */ tUnknownEntry Unknown040[4];
     /* 0x060 */ int NumTextureFiles; // PSP 0x6C0
-    /* 0x064 */ const void* TextureFiles[1]; // the PS2 length isn't known
-    /* 0x068 */ char Unknown068[0xD8];
+    /* 0x064 */ const void* TextureFiles[50];
+    /* 0x12C */ int NumTextureRefs; // PSP names
+    /* 0x130 */ void* TextureRefs; // tTextureRef* on the PSP
+    /* 0x134 */ char Unknown134[0xC];
     /* 0x140 */ t4Vector ScaleVect;
     /* 0x150 */ unsigned long AllEnabledPartsMask; // 64-bit
     /* 0x158 */ unsigned long AnimMinPartsMask; // 64-bit
