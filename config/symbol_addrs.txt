@@ -10627,6 +10627,7 @@ _vt$13cExecutionMan = 0x0048DC30;
 InitSeed = 0x0048DCB0; // cRandom default state (PSP name)
 _vt$13cPS2PadDevice = 0x0048E488;
 _vt$10cPadDevice = 0x0048E4B8; // size:0x30
+_vt$10cWorldLine = 0x0048E6A8;
 _vt$14cAnimDeltaNode = 0x0048EA70;
 _vt$14cAnimComboNode = 0x0048EC28;
 _vt$12cRailManNode = 0x0048EDE0;
