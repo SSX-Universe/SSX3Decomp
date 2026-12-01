@@ -251,6 +251,7 @@ template <class TCallback>
 class LobbyMenu : public cMenu {
 public:
     LobbyMenu(const TCallback& callback);
+    virtual tMIR onCommand(cMenuItem* item, int command);
     void updaterooms(LobbyMan* lobby); // name from the mangled symbol
 
     // Item types from the constructor; plain descriptive names.
@@ -326,6 +327,8 @@ public:
     // The callbacks of the account, lobby and chat menus (names from the mangled template arguments).
     struct OnLogin {
         OnLogin(cDebugLobbyScreen* screen) : Screen(screen) {}
+        // What AccountDetailsMenu<OnLogin>::onCommand runs with the two texts.
+        void operator()(const char* first, const char* second) const { Screen->func_0017E118(first, second); }
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
     struct OnSelectRoom {
@@ -338,6 +341,8 @@ public:
     };
     struct OnCreate { // AccountDetailsMenu
         OnCreate(cDebugLobbyScreen* screen) : Screen(screen) {}
+        // What AccountDetailsMenu<OnCreate>::onCommand runs with the two texts.
+        void operator()(const char* first, const char* second) const { Screen->func_0017E030(first, second); }
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
     struct OnAbortChallenge { // AbortMenu

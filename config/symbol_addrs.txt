@@ -10742,6 +10742,7 @@ _vt$12cScreenPopup = 0x0046CBD8;
 _vt$10cPopupInfo = 0x0046CCA8; // size:0x10
 _vt$23cFEStateCheatCharSelect = 0x0046CF30;
 _vt$17cDebugLobbyScreen = 0x0046D350;
+_vt$t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoom = 0x0046D4D8;
 _vt$t11AccountMenu2ZQ217cDebugLobbyScreen8OnCreateZQ217cDebugLobbyScreen7OnLogin = 0x0046D638;
 _vt$t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate = 0x0046D690;
 _vt$t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLogin = 0x0046D6E8;
