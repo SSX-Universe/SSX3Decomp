@@ -1324,3 +1324,11 @@ miViewableEndIndex into v0, copies it to a0, then does `slt v0, v0, v1`; ours lo
 (which also leaves ee-as adding a short-loop nop). Tried: a local for the end index (several forms), reversed and
 negated comparisons, ++ / += forms and one combined while condition. All give the same code or worse.
 
+
+## fe/fepopup: `adjustLayer__12cScreenPopupi` (76.72%)
+
+Same behaviour, 12 bytes longer. Each block adds `layer` to the 5-bit `mAttr.mLayer`. Retail loads the clear mask
+first (in the `beqz` delay slot, in v0) and does the `andi` of the extracted field after the `and`; ours loads the
+word first, and in three blocks takes `beqzl` with a copy of the next block's `lui` in the delay slot. No change
+with `+=`, `setDrawLayer(mAttr.mLayer + layer)`, operand order, a reference or pointer to `mAttr`, int or uchar
+inline getters and setters, or `unsigned char`/`unsigned short` bitfield types (`int` and `unsigned long` are worse).
