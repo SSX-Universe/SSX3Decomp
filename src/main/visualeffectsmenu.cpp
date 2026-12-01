@@ -973,24 +973,54 @@ int func_0024D6D0(int value, ...)
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_18cRenderTogglesMenu);
+#ifdef SKIP_ASM
+// cRenderTogglesMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_22cVisualEffectsTestMenu);
+#ifdef SKIP_ASM
+// cVisualEffectsTestMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_14cLightGlowMenu);
+#ifdef SKIP_ASM
+// cLightGlowMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_13cDepthFogMenu);
+#ifdef SKIP_ASM
+// cDepthFogMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_15cScreenTintMenu);
+#ifdef SKIP_ASM
+// cScreenTintMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_15cBoardTrailMenu);
+#ifdef SKIP_ASM
+// cBoardTrailMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_21cPowerUpFXTogglesMenu);
+#ifdef SKIP_ASM
+// cPowerUpFXTogglesMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_20cSnowfallTogglesMenu);
+#ifdef SKIP_ASM
+// cSnowfallTogglesMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_18cSplashTogglesMenu);
+#ifdef SKIP_ASM
+// cSplashTogglesMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_14cPathArrowMenu);
+#ifdef SKIP_ASM
+// cPathArrowMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", func_0024E8D8);
 
@@ -1032,6 +1062,9 @@ void cVisualEffectsTestMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_11cPlantsMenu);
+#ifdef SKIP_ASM
+// cPlantsMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__11cPlantsMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -1082,6 +1115,9 @@ void cDepthFogMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_14cHeightFogMenu);
+#ifdef SKIP_ASM
+// cHeightFogMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__14cHeightFogMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -1100,6 +1136,9 @@ void cHeightFogMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_17cDetailSystemMenu);
+#ifdef SKIP_ASM
+// cDetailSystemMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__17cDetailSystemMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -1118,6 +1157,9 @@ void cDetailSystemMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_18cShellRendererMenu);
+#ifdef SKIP_ASM
+// cShellRendererMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__18cShellRendererMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -1152,6 +1194,9 @@ void cScreenTintMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_11cShadowMenu);
+#ifdef SKIP_ASM
+// cShadowMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__11cShadowMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -1170,6 +1215,9 @@ void cShadowMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_16cSnowSurfaceMenu);
+#ifdef SKIP_ASM
+// cSnowSurfaceMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__16cSnowSurfaceMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -1204,6 +1252,9 @@ void cBoardTrailMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_10cFlagsMenu);
+#ifdef SKIP_ASM
+// cFlagsMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__10cFlagsMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -1270,6 +1321,9 @@ void cSplashTogglesMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_9cTubeMenu);
+#ifdef SKIP_ASM
+// cTubeMenu's implicit destructor (emitted with the vtable).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__9cTubeMenuP8cMenuSys);
 #ifdef SKIP_ASM
