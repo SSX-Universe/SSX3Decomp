@@ -287,7 +287,6 @@ int cRiderAnim::onUpdateASYNC_PREWIND(cAnimSequencer* sequencer, cAnimSequence* 
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_AIR_ADJ__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
-// 96.90%: same behaviour; the clamp's registers differ (see docs/problematic_functions.md).
 // Mid-air adjustments: each air adjust sequence layers its own animation (the IDs have no PSP names) over the
 // base pose, weighted by the stronger of the two air adjust sliders.
 int cRiderAnim::onUpdateASYNC_AIR_ADJ(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
