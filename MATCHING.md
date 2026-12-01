@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,831 | 51.84% |
+| Matching | 7,841 | 51.90% |
 | Partial | 205 | 1.36% |
-| Not started | 7,071 | 46.81% |
+| Not started | 7,061 | 46.74% |
 | **Total** | **15,107** | |
 
-Code matched: 1,165,240 of 3,330,556 bytes (34.99%).
+Code matched: 1,168,200 of 3,330,556 bytes (35.08%).
 
 ## Per-file summary
 
@@ -95,6 +95,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxmusic` | 31 | 3 | 6 | 40 |
 | `animation/rideranimbase` | 32 | 1 | 0 | 33 |
 | `replay/frame` | 33 | 0 | 1 | 34 |
+| `fe/ovstates` | 30 | 2 | 5 | 37 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `be/bedbbolt` | 29 | 1 | 5 | 35 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
@@ -106,7 +107,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 28 | 0 | 6 | 34 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
 | `camera/cameraalgorithms` | 26 | 1 | 4 | 31 |
-| `fe/ovstates` | 24 | 2 | 11 | 37 |
 | `online/lobbyman` | 23 | 3 | 186 | 212 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
@@ -262,6 +262,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
 | `online/dnasman` | 6 | 0 | 4 | 10 |
+| `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
@@ -314,7 +315,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
 | `render/bezierman` | 2 | 0 | 1 | 3 |
-| `scripter/scriptobjrider` | 2 | 0 | 5 | 7 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
@@ -26748,7 +26748,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstates`
 
-24 matching, 2 partial, 11 not started (37 total)
+30 matching, 2 partial, 5 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26756,14 +26756,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVTemplate_Simple::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cOVState::onUpdate` | Matching | 99.93% | 56 |
 | `cOVStateManager::removePDATemplate` | Matching | 99.83% | 72 |
+| `cOVStateManager::gotoNextOverlay` | Matching | 99.77% | 728 |
 | `cOVState::onCreateScreen` | Matching | 99.75% | 176 |
 | `cOVTemplate_Dialog::onUpdate` | Matching | 99.71% | 152 |
+| `cOVState::func_0020A4E0` | Matching | 99.59% | 456 |
 | `cOVState_REPLAY::onWidgetCreate(cUIThing *)` | Matching | 99.45% | 224 |
 | `cOVStateManager::replayOverlayActive` | Matching | 99.39% | 72 |
 | `cOVStateManager::pauseOverlayActive` | Matching | 99.39% | 72 |
 | `cOVState_REPLAY::onCreateScreen` | Matching | 99.16% | 456 |
 | `cOVState_REPLAY::onUpdate` | Matching | 99.00% | 384 |
+| `func_0020A1A8(int)` | Matching | 98.98% | 472 |
 | `cOVTemplate_Dialog::onCreateScreen` | Matching | 98.73% | 440 |
+| `cOVStateManager::func_0020CA10` | Matching | 98.68% | 328 |
+| `cOVStateManager::update` | Matching | 98.51% | 320 |
+| `cOVTemplate_Simple::onCreateScreen` | Matching | 98.41% | 304 |
 | `cPDATemplate::onCreateScreen` | Matching | 98.31% | 312 |
 | `cOVState_REPLAY::setupTicker` | Matching | 97.76% | 200 |
 | `cOVState::onDestroyScreen` | Matching | 97.48% | 176 |
@@ -29719,12 +29725,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptobjrider`
 
-2 matching, 0 partial, 5 not started (7 total)
+6 matching, 0 partial, 1 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptObjRider::OnEndObjectUse(int)` | Matching | 100.00% | 104 |
+| `cScriptObjRider::IsMatchingEntity(cScriptPlayerEntity *, int)` | Matching | 100.00% | 200 |
+| `cScriptObjRider::ScriptAnimIDToGameAnimInfo(int, int &, int &)` | Matching | 100.00% | 40 |
+| `cScriptObjRider::IsSuitableRole(cRider *, int, cScriptPlayerMain *)` | Matching | 99.95% | 88 |
 | `cScriptObjRider::cScriptObjRider(void)` | Matching | 97.22% | 144 |
+| `cScriptObjRider::ScriptSoundIDToGameSoundInfo(int, int &, int &)` | Matching | 83.33% | 24 |
 
 ### `scripter/scriptobjtransition`
 
