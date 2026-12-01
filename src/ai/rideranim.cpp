@@ -8,12 +8,133 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "replay/frameptr.h"
+#include "animation/animdatabase.h"
 
 INCLUDE_ASM("ai/rideranim", updateRule__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// Advances a sequence by its update rule. Unless the rule expired it, the local human's rider plays the
+// sounds of the tags it passed.
+void cRiderAnim::updateRule(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    int expired = false;
+    switch (cAIAnimEventMap::getUpdateRule(static_cast<tAIAnimID>(sequence->SequenceID))) {
+    case 0:
+        expired = onUpdateFWD(sequencer, sequence, time);
+        break;
+    case 1:
+        expired = onUpdateHOLD_LAST(sequencer, sequence, time);
+        break;
+    case 2:
+        expired = onUpdateCYCLE(sequencer, sequence, time);
+        break;
+    case 3:
+        expired = onUpdateASYNC_CRUISE3(sequencer, sequence, time);
+        break;
+    case 4:
+        expired = onUpdateASYNC_CRUISE5(sequencer, sequence, time);
+        break;
+    case 5:
+        expired = onUpdateASYNC_RAIL(sequencer, sequence, time);
+        break;
+    case 6:
+        expired = onUpdateASYNC_BRAKE(sequencer, sequence, time);
+        break;
+    case 7:
+        expired = onUpdateASYNC_PREWIND(sequencer, sequence, time);
+        break;
+    case 8:
+        expired = onUpdateASYNC_GATEROCK(sequencer, sequence, time);
+        break;
+    case 9:
+        expired = onUpdateASYNC_HANDPLANT(sequencer, sequence, time);
+        break;
+    case 10:
+        expired = onUpdateASYNC_UBERGRIND(sequencer, sequence, time);
+        break;
+    case 11:
+        expired = onUpdateASYNC_AIR_ADJ(sequencer, sequence, time);
+        break;
+    case 12:
+        expired = onUpdateASYNC_AIR_CYC(sequencer, sequence, time);
+        break;
+    case 13:
+        expired = onUpdateASYNC_BP_PIVOT(sequencer, sequence, time);
+        break;
+    case 14:
+        expired = onUpdateASYNC_BP_INTO(sequencer, sequence, time);
+        break;
+    case 15:
+        expired = onUpdateASYNC_BP_BAL(sequencer, sequence, time);
+        break;
+    }
+    if (!expired && Rider && Rider->isLocalHuman()) {
+        checkForSoundEvents(sequence);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", expireRule__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+// Runs the finished animation's expire rule; the handler returns what now plays on that sequencer.
+void cRiderAnim::expireRule(cAnimSequencer* sequencer, cAnimSequence* sequence)
+{
+    int index = sequencer - Sequencer;
+    switch (cAIAnimEventMap::getExpireRule(static_cast<tAIAnimID>(sequence->SequenceID))) {
+    case 0:
+        CurrentAnimID[index] = onExpireNOP(sequencer, sequence);
+        break;
+    case 1:
+        CurrentAnimID[index] = onExpireINTO_AIR(sequencer, sequence);
+        break;
+    case 2:
+        CurrentAnimID[index] = onExpireINTO_SPIN_CYC(sequencer, sequence);
+        break;
+    case 3:
+        CurrentAnimID[index] = onExpireINTO_CRUISE(sequencer, sequence);
+        break;
+    case 4:
+        CurrentAnimID[index] = onExpireBLENDTO_CRUISE(sequencer, sequence);
+        break;
+    case 5:
+        CurrentAnimID[index] = onExpireBLENDTO_AIR(sequencer, sequence);
+        break;
+    case 6:
+        CurrentAnimID[index] = onExpireBLENDTO_RAIL(sequencer, sequence);
+        break;
+    case 7:
+        CurrentAnimID[index] = onExpireINTO_FL_STAND(sequencer, sequence);
+        break;
+    case 8:
+        CurrentAnimID[index] = onExpireINTO_RSFS(sequencer, sequence);
+        break;
+    case 9:
+        CurrentAnimID[index] = onExpireINTO_PRESS(sequencer, sequence);
+        break;
+    case 10:
+        CurrentAnimID[index] = onExpireBLENDTO_GEAR_CYC(sequencer, sequence);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", checkForSoundEvents__10cRiderAnimP13cAnimSequence);
+#ifdef SKIP_ASM
+// Plays the sound of each tag the animation has just reached (tag IDs with the top bit set are sounds).
+void cRiderAnim::checkForSoundEvents(cAnimSequence* sequence)
+{
+    tAnimID anim = sequence->getAnimID(0);
+    int numTags = cAnimDataBase::getAnimDataBase()->getNumTags(anim);
+    for (int i = 0; i < numTags; i++) {
+        if (sequence->isEventJustSet(i)) {
+            unsigned short tag = cAnimDataBase::getAnimDataBase()->getTagID(sequence->getAnimID(0), i);
+            if (tag & 0x8000) {
+                sequence->clearEvent(i);
+                triggerAnimSound(tag & 0x7FFF);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", updatePosNegSlider__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDT4f);
 #ifdef SKIP_ASM
@@ -141,7 +262,7 @@ int cRiderAnim::updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequen
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_CRUISE3__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
 // The lean slider is negated when the rider is riding fakie.
-void cRiderAnim::onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+int cRiderAnim::onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
 {
     float lean = Rider->IsRidingFakie ? -Rider->AnimLean.Value : Rider->AnimLean.Value;
     tGameAnimDataID first;
@@ -160,14 +281,14 @@ void cRiderAnim::onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence*
         second = static_cast<tGameAnimDataID>(0x17);
         third = static_cast<tGameAnimDataID>(0x19);
     }
-    update3Cycle(sequencer, sequence, time, first, second, third, lean);
+    return update3Cycle(sequencer, sequence, time, first, second, third, lean);
 }
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_CRUISE5__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
 // As onUpdateASYNC_CRUISE3, with a five-way blend.
-void cRiderAnim::onUpdateASYNC_CRUISE5(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+int cRiderAnim::onUpdateASYNC_CRUISE5(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
 {
     float lean = Rider->IsRidingFakie ? -Rider->AnimLean.Value : Rider->AnimLean.Value;
     tGameAnimDataID first;
@@ -206,14 +327,14 @@ void cRiderAnim::onUpdateASYNC_CRUISE5(cAnimSequencer* sequencer, cAnimSequence*
         fourth = static_cast<tGameAnimDataID>(0x1D);
         fifth = static_cast<tGameAnimDataID>(0x1E);
     }
-    update5Cycle(sequencer, sequence, time, first, second, third, fourth, fifth, lean);
+    return update5Cycle(sequencer, sequence, time, first, second, third, fourth, fifth, lean);
 }
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_RAIL__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
 // The balance slider is negated when the rider is riding fakie (the sequence and animation IDs are unnamed).
-void cRiderAnim::onUpdateASYNC_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+int cRiderAnim::onUpdateASYNC_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
 {
     float balance = Rider->IsRidingFakie ? -Rider->AnimRailBalance.Value : Rider->AnimRailBalance.Value;
     tGameAnimDataID first;
@@ -232,17 +353,17 @@ void cRiderAnim::onUpdateASYNC_RAIL(cAnimSequencer* sequencer, cAnimSequence* se
         second = static_cast<tGameAnimDataID>(0x42);
         third = static_cast<tGameAnimDataID>(0x43);
     }
-    update3Cycle(sequencer, sequence, time, first, second, third, balance);
+    return update3Cycle(sequencer, sequence, time, first, second, third, balance);
 }
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BRAKE__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
 // The brake slider is negated unless the rider is riding fakie.
-void cRiderAnim::onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+int cRiderAnim::onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
 {
     float brake = Rider->IsRidingFakie ? Rider->Brake.Value : -Rider->Brake.Value;
-    update3Cycle(sequencer, sequence, time, kGAD_R_BRAKE_HS2_CYC, kGAD_R_BRAKE_FWD_CYC, kGAD_R_BRAKE_TS2_CYC,
+    return update3Cycle(sequencer, sequence, time, kGAD_R_BRAKE_HS2_CYC, kGAD_R_BRAKE_FWD_CYC, kGAD_R_BRAKE_TS2_CYC,
                  brake);
 }
 #endif
@@ -341,9 +462,9 @@ int cRiderAnim::onUpdateASYNC_AIR_ADJ(cAnimSequencer* sequencer, cAnimSequence* 
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_AIR_CYC__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
-void cRiderAnim::onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+int cRiderAnim::onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
 {
-    updateIntoCycle(sequencer, sequence, time, kGAD_A_CYC_1, kGAD_A_CYC_2);
+    return updateIntoCycle(sequencer, sequence, time, kGAD_A_CYC_1, kGAD_A_CYC_2);
 }
 #endif
 
@@ -381,7 +502,7 @@ int cRiderAnim::onUpdateASYNC_HANDPLANT(cAnimSequencer* sequencer, cAnimSequence
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_BAL__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
 // The board press balance slider runs from -1 to 1 (the sequence and animation IDs are unnamed).
-void cRiderAnim::onUpdateASYNC_BP_BAL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+int cRiderAnim::onUpdateASYNC_BP_BAL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
 {
     float balance = bracket(-1.0f, Rider->BoardPressBal.Value * 2.0f - 1.0f, 1.0f);
     tGameAnimDataID first;
@@ -396,7 +517,7 @@ void cRiderAnim::onUpdateASYNC_BP_BAL(cAnimSequencer* sequencer, cAnimSequence* 
         second = static_cast<tGameAnimDataID>(0x30);
         third = static_cast<tGameAnimDataID>(0x32);
     }
-    update3Cycle(sequencer, sequence, time, first, second, third, balance);
+    return update3Cycle(sequencer, sequence, time, first, second, third, balance);
 }
 #endif
 
@@ -471,9 +592,9 @@ int cRiderAnim::onUpdateCYCLE(cAnimSequencer* sequencer, cAnimSequence* sequence
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_AIR__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
-void cRiderAnim::onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence)
+tAIAnimID cRiderAnim::onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
-    playInto(sequencer, sequence, kAID_AirCycle);
+    return playInto(sequencer, sequence, kAID_AirCycle);
 }
 #endif
 
@@ -526,25 +647,25 @@ tAIAnimID cRiderAnim::onExpireBLENDTO_AIR(cAnimSequencer* sequencer, cAnimSequen
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_CRUISE__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
-void cRiderAnim::onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence)
+tAIAnimID cRiderAnim::onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
-    playInto(sequencer, sequence, kAID_CruiseFwd);
+    return playInto(sequencer, sequence, kAID_CruiseFwd);
 }
 #endif
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_FL_STAND__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
-void cRiderAnim::onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence)
+tAIAnimID cRiderAnim::onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
-    playInto(sequencer, sequence, kAID_FinishStand);
+    return playInto(sequencer, sequence, kAID_FinishStand);
 }
 #endif
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_RSFS__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
-void cRiderAnim::onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence)
+tAIAnimID cRiderAnim::onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
-    playInto(sequencer, sequence, static_cast<tAIAnimID>(0x13)); // what INTO_RSFS leads into; unnamed
+    return playInto(sequencer, sequence, static_cast<tAIAnimID>(0x13)); // what INTO_RSFS leads into; unnamed
 }
 #endif
 
@@ -562,16 +683,16 @@ tAIAnimID cRiderAnim::onExpireINTO_PRESS(cAnimSequencer* sequencer, cAnimSequenc
 
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_CRUISE__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
-void cRiderAnim::onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence)
+tAIAnimID cRiderAnim::onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
-    playBlendIn(sequencer, sequence, kAID_CruiseFwd);
+    return playBlendIn(sequencer, sequence, kAID_CruiseFwd);
 }
 #endif
 
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_RAIL__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
 // Picks the rail animation that follows the blend that just ended (the IDs are unnamed).
-void cRiderAnim::onExpireBLENDTO_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence)
+tAIAnimID cRiderAnim::onExpireBLENDTO_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
     tAIAnimID anim;
     switch (sequence->SequenceID) {
@@ -585,15 +706,15 @@ void cRiderAnim::onExpireBLENDTO_RAIL(cAnimSequencer* sequencer, cAnimSequence* 
         anim = static_cast<tAIAnimID>(0x12);
         break;
     }
-    playBlendIn(sequencer, sequence, anim);
+    return playBlendIn(sequencer, sequence, anim);
 }
 #endif
 
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_GEAR_CYC__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
-void cRiderAnim::onExpireBLENDTO_GEAR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence)
+tAIAnimID cRiderAnim::onExpireBLENDTO_GEAR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
-    playBlendIn(sequencer, sequence, static_cast<tAIAnimID>(0x1B2)); // what BLENDTO_GEAR_CYC blends into; unnamed
+    return playBlendIn(sequencer, sequence, static_cast<tAIAnimID>(0x1B2)); // what BLENDTO_GEAR_CYC blends into; unnamed
 }
 #endif
 
@@ -645,6 +766,14 @@ void cRiderAnim::linkToRider(cRider* rider)
 #endif
 
 INCLUDE_ASM("ai/rideranim", linkToFERider__10cRiderAnimP8cFERider);
+#ifdef SKIP_ASM
+void cRiderAnim::linkToFERider(cFERider* rider)
+{
+    FERider = rider;
+    Rider = 0;
+    AnimModel = rider->mpAnimModel;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", writeToReplayFrame__10cRiderAnimP15cReplayFramePtr);
 #ifdef SKIP_ASM

@@ -262,19 +262,21 @@ public:
     cRiderAnim();
     void linkToRider(cRider* rider);
     void linkToFERider(cFERider* rider);
+    virtual void updateRule(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    virtual void expireRule(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
     tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
     void triggerAnimSound(unsigned short tag);
     tAIAnimID onExpireINTO_SPIN_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    void onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    void onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    void onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    tAIAnimID onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    tAIAnimID onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    tAIAnimID onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
     tAIAnimID onExpireBLENDTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    void onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    void onExpireBLENDTO_GEAR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    void onExpireBLENDTO_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    void onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    tAIAnimID onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    tAIAnimID onExpireBLENDTO_GEAR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    tAIAnimID onExpireBLENDTO_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    tAIAnimID onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence);
     tAIAnimID onExpireINTO_PRESS(cAnimSequencer* sequencer, cAnimSequence* sequence);
     tAIAnimID onExpireNOP(cAnimSequencer* sequencer, cAnimSequence* sequence);
     int updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
@@ -291,15 +293,15 @@ public:
                       tGameAnimDataID second, tGameAnimDataID third, float value);
     int onUpdateASYNC_UBERGRIND(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateASYNC_AIR_ADJ(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    void onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    void onUpdateASYNC_CRUISE5(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    int onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    int onUpdateASYNC_CRUISE5(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int update5Cycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                       tGameAnimDataID second, tGameAnimDataID third, tGameAnimDataID fourth, tGameAnimDataID fifth,
                       float value);
-    void onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    void onUpdateASYNC_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    void onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    void onUpdateASYNC_BP_BAL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    int onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    int onUpdateASYNC_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    int onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    int onUpdateASYNC_BP_BAL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateASYNC_BP_INTO(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateASYNC_BP_PIVOT(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
 
