@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,751 | 51.31% |
-| Partial | 189 | 1.25% |
-| Not started | 7,167 | 47.44% |
+| Matching | 7,768 | 51.42% |
+| Partial | 195 | 1.29% |
+| Not started | 7,144 | 47.29% |
 | **Total** | **15,107** | |
 
-Code matched: 1,131,464 of 3,330,556 bytes (33.97%).
+Code matched: 1,139,952 of 3,330,556 bytes (34.23%).
 
 ## Per-file summary
 
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 130 | 8 | 10 | 148 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `fe/festatenetcreate` | 123 | 7 | 5 | 135 |
-| `fe/festatenetconfig` | 112 | 2 | 30 | 144 |
+| `fe/festatenetconfig` | 121 | 5 | 18 | 144 |
 | `main/memcard` | 112 | 2 | 6 | 120 |
 | `fe/festaterewards` | 107 | 3 | 9 | 119 |
 | `wscript/wscriptman` | 105 | 3 | 3 | 111 |
@@ -69,6 +69,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 44 | 0 | 5 | 49 |
 | `fe/festatecharequip` | 37 | 7 | 3 | 47 |
 | `render/particle` | 38 | 6 | 2 | 46 |
+| `fe/festatecharsetup` | 38 | 5 | 0 | 43 |
 | `camera/race/racealgorithms` | 37 | 5 | 6 | 48 |
 | `online/sharedloginman` | 41 | 0 | 4 | 45 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
@@ -82,7 +83,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
 | `main/game` | 37 | 0 | 0 | 37 |
 | `ai/rideranim` | 35 | 1 | 4 | 40 |
-| `fe/festatecharsetup` | 34 | 2 | 7 | 43 |
 | `sound/speechsys` | 34 | 2 | 7 | 43 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
@@ -153,6 +153,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 16 | 0 | 5 | 21 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `worldpainter/worldpainterman` | 16 | 0 | 2 | 18 |
+| `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
 | `ui/uilistbox` | 15 | 0 | 3 | 18 |
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
@@ -181,7 +182,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 10 | 1 | 1 | 12 |
 | `object/animnode` | 11 | 0 | 3 | 14 |
-| `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
@@ -25670,10 +25670,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharsetup`
 
-34 matching, 2 partial, 7 not started (43 total)
+38 matching, 5 partial, 0 not started (43 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateCheatCharSelect::cFEStateCheatCharSelect(cUIEngine *, cUIState *, char, int)` | Matching | 100.00% | 512 |
 | `cFEStateCheatCharSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 376 |
 | `cFEStateCheatCharSelect::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 104 |
 | `cFEStateCheatCharSelect::updateCharWidgets` | Matching | 100.00% | 80 |
@@ -25686,13 +25687,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharSetup::updateWidget` | Matching | 99.82% | 264 |
 | `cFEStateUberTrick::func_00184520` | Matching | 99.76% | 328 |
 | `cFEStateUberTrick::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.75% | 320 |
+| `cFEStateUberTrick::func_00183DE0` | Matching | 99.69% | 1856 |
 | `cFEStateUberTrick::cFEStateUberTrick(cUIEngine *, char)` | Matching | 99.64% | 112 |
 | `cFEStateCharSetup::cFEStateCharSetup(cUIEngine *, char)` | Matching | 99.62% | 104 |
 | `cFEStateUberTrick::onCreateScreen` | Matching | 99.61% | 448 |
 | `cFEStateRiderDetail::onGainFocus(cUIState *)` | Matching | 99.48% | 384 |
+| `cFEStateRiderDetail::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.42% | 904 |
 | `cFEStateUberTrick::func_00183B08` | Matching | 99.38% | 256 |
 | `cFEStateUberTrick::func_00183C08` | Matching | 99.38% | 256 |
 | `cFEStateCharSetup::onCreateScreen` | Matching | 99.36% | 736 |
+| `cFEStateCharSelect::updateWidget(char, char)` | Matching | 99.28% | 800 |
+| `cFEStateUberTrick::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 99.12% | 1904 |
+| `cFEStateCharSelect::updateCharacter3DPos` | Partial | 98.95% | 816 |
 | `cFEStateCheatCharSelect::onWidgetCreate(cUIThing *)` | Matching | 98.85% | 520 |
 | `cFEStateUberTrick::onWidgetCreate(cUIThing *)` | Matching | 98.73% | 488 |
 | `cFEStateUberTrick::onUpdate` | Partial | 98.54% | 736 |
@@ -25700,6 +25706,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateUberTrick::costVisible(bool)` | Matching | 98.00% | 280 |
 | `cFEStateCharSetup::updateCharacter3DPos` | Partial | 97.86% | 784 |
 | `cFEStateUberTrick::func_00184780(bool)` | Matching | 97.14% | 168 |
+| `cFEStateCharSelect::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 97.11% | 1000 |
 | `cFEStateUberTrick::onGainFocus(cUIState *)` | Matching | 96.88% | 128 |
 | `cFEStateRiderDetail::cFEStateRiderDetail(cUIEngine *, char)` | Matching | 96.07% | 112 |
 | `cFEStateCheatCharSelect::onCreateScreen` | Matching | 95.77% | 104 |
@@ -25875,7 +25882,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetconfig`
 
-112 matching, 2 partial, 30 not started (144 total)
+121 matching, 5 partial, 18 not started (144 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25905,6 +25912,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetAccountMem::func_001B7C70` | Matching | 99.94% | 72 |
 | `cFEStateNetConfig::func_001B5740(cUIState *, unsigned int)` | Matching | 99.87% | 240 |
 | `cFEStateNetConfig::func_001B5BD8(cUIState *, unsigned int)` | Matching | 99.86% | 288 |
+| `cFEStateChatRoom::func_001B3BF0` | Matching | 99.83% | 304 |
 | `cFEStateNetConfig::onUpdate` | Matching | 99.81% | 512 |
 | `cFEStateChatRoom::func_001B2CD0(tUnknownChatMessage *)` | Matching | 99.81% | 208 |
 | `cFEStateChatRoom::func_001B33D8` | Matching | 99.80% | 184 |
@@ -25918,6 +25926,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineCharacterSelect::onWidgetCreate(cUIThing *)` | Matching | 99.68% | 392 |
 | `cFEStateChallengePopup::updateSkip` | Matching | 99.68% | 112 |
 | `cFEStateChallengePopup::func_001A8E40(int, void *)` | Matching | 99.68% | 248 |
+| `cFEStateChallengeReceivedPopup::func_001A8E40(int, void *)` | Matching | 99.67% | 328 |
+| `cFEStateChatRoom::func_001A8E40(int, void *)` | Matching | 99.63% | 448 |
 | `cFEStateAuthDNASError::onGainTransition(bool)` | Matching | 99.63% | 376 |
 | `cFEStateNetConfig::func_001B47C0(int)` | Matching | 99.58% | 200 |
 | `cFEStateNetConfig::func_001A8E40(int, void *)` | Matching | 99.57% | 592 |
@@ -25935,13 +25945,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetConfig::func_001DE868(cUIState *)` | Matching | 98.87% | 248 |
 | `cFEStateChatRoom::func_001DE868(cUIState *)` | Matching | 98.86% | 280 |
 | `cFEStateNetConfig::func_001B55B0(cUIState *, unsigned int)` | Matching | 98.82% | 400 |
+| `func_001AFA60(cUIScreen*, void*)` | Matching | 98.80% | 808 |
+| `cFEStateChatRoom::func_001B35B0(cUIState *, unsigned int)` | Partial | 98.77% | 432 |
 | `cFEStateNetConfig::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.75% | 480 |
+| `cFEStateNetAccountMem::cFEStateNetAccountMem(cUIEngine *, cUIState *, int, char const *, char const *)` | Matching | 98.75% | 352 |
 | `cFEStateNetConfig::func_001B45E8` | Matching | 98.69% | 472 |
 | `cFEStateNetConfig::func_001B5A58(cUIState *, unsigned int)` | Matching | 98.67% | 384 |
 | `cFEStateNetAccountMem::func_001B7650(int, int, unsigned int, unsigned int, unsigned short const *, unsigned short const *)` | Matching | 98.65% | 296 |
 | `cFEStateChatRoom::onCreateScreen` | Matching | 98.64% | 560 |
 | `cFEStateChallengePopup::func_001AE680` | Matching | 98.60% | 288 |
+| `cFEStateChallengePopup::onCreateScreen` | Matching | 98.37% | 304 |
 | `cFEStateChatRoom::onWidgetCreate(cUIThing *)` | Matching | 98.33% | 744 |
+| `cFEStateChallengePopup::func_001AF728(cBENewRaceInterface *, cUIScreen *)` | Matching | 98.31% | 520 |
 | `cFEStateChallengeReceivedPopup::func_001B0E10` | Matching | 98.30% | 280 |
 | `cFEStateNetAccountMem::func_001B7820` | Matching | 98.06% | 208 |
 | `cFEStateNetAccountMem::func_001B7938` | Matching | 98.06% | 208 |
@@ -25949,11 +25964,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetConfig::func_001B43A8` | Matching | 97.96% | 200 |
 | `cFEStateChatRoom::cFEStateChatRoom(cUIEngine *)` | Matching | 97.90% | 192 |
 | `cFEStateNetConfig::onPopupEvent(cUIState *, unsigned int)` | Matching | 97.88% | 208 |
+| `cFEStateChallengePopup::func_001AF208(cUIThing *, bool)` | Matching | 97.88% | 472 |
 | `cFEStateChallengeReceivedPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.60% | 168 |
 | `cFEStateAuthDNAS::onWidgetCreate(cUIThing *)` | Matching | 97.58% | 248 |
 | `cFEStateChallengeReceivedPopup::func_001B0D30` | Matching | 97.50% | 224 |
 | `cFEStateOnlineCharacterSelect::func_001B1760(int)` | Matching | 97.38% | 168 |
 | `cFEStateNetConfig::func_001B4C40(cUIState *, unsigned int)` | Matching | 97.34% | 152 |
+| `func_001AF930(cUIScreen*)` | Matching | 97.11% | 304 |
 | `cFEStateOnlineCharacterSelect::onCreateScreen` | Matching | 97.11% | 152 |
 | `cFEStateNetConfig::onCreateScreen` | Matching | 97.08% | 152 |
 | `cFEStateOnlineCharacterSelect::func_001B1B10(int, int)` | Matching | 97.06% | 136 |
@@ -25970,6 +25987,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine *, cUIState *, char const *)` | Matching | 95.38% | 96 |
 | `cFEStateOnlineCharacterSelect::cFEStateOnlineCharacterSelect(cUIEngine *)` | Matching | 95.00% | 80 |
 | `cFEStateNetAccountMem::~cFEStateNetAccountMem(void)` | Matching | 95.00% | 88 |
+| `cFEStateChallengePopup::func_001AF098(bool)` | Partial | 94.50% | 368 |
 | `cFEStateChallengePopup::func_001AF3E0(cUIState *, unsigned int)` | Matching | 94.44% | 72 |
 | `cFEStateChallengeReceivedPopup::func_001B0628(cUIState *, unsigned int)` | Matching | 94.44% | 72 |
 | `cFEStateOnlineCharacterSelect::onInputBegin(cUIInput *)` | Matching | 94.39% | 72 |
@@ -25986,6 +26004,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateAuthDNAS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateAuthDNASError::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateNetAccountMem::func_001B70A8` | Matching | 90.00% | 40 |
+| `cFEStateChatRoom::func_001B3D20(int, bool)` | Partial | 87.79% | 600 |
 | `cFEStateChallengePopup::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateChallengeReceivedPopup::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateOnlineCharacterSelect::onUpdate` | Matching | 87.50% | 32 |
@@ -29133,7 +29152,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/frameptr`
 
-11 matching, 0 partial, 4 not started (15 total)
+15 matching, 0 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29141,10 +29160,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplayFramePtr::setBlock(char *, int)` | Matching | 100.00% | 24 |
 | `cReplayFramePtr::writeRewind` | Matching | 100.00% | 16 |
 | `cReplayFramePtr::peekObjNodeType` | Matching | 100.00% | 80 |
+| `cReplayFramePtr::writeReplayInstance(cInstanceNode *)` | Matching | 100.00% | 96 |
 | `cReplayFramePtr::putFrameBlock(bool)` | Matching | 100.00% | 8 |
 | `cReplayFramePtr::getFrameBlock(bool)` | Matching | 100.00% | 8 |
+| `cReplayFramePtr::readReplayInstance(cInstanceNode *)` | Matching | 99.98% | 208 |
+| `cReplayFramePtr::readReplayInstance` | Matching | 99.96% | 192 |
 | `cReplayFramePtr::loadBlock(char **, tFramePtrSave *)` | Matching | 97.22% | 144 |
 | `cReplayFramePtr::write(char const *, int)` | Matching | 95.00% | 80 |
+| `cReplayFramePtr::writeReplayInstance(tInstanceRecord const *)` | Matching | 95.00% | 80 |
 | `cReplayFramePtr::purgeBlock` | Matching | 94.44% | 72 |
 | `cReplayFramePtr::read(char *, int)` | Matching | 94.44% | 72 |
 | `cReplayFramePtr::readRewind` | Matching | 75.00% | 16 |
