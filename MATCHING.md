@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,841 | 51.90% |
+| Matching | 7,842 | 51.91% |
 | Partial | 205 | 1.36% |
-| Not started | 7,061 | 46.74% |
+| Not started | 7,060 | 46.73% |
 | **Total** | **15,107** | |
 
-Code matched: 1,168,200 of 3,330,556 bytes (35.08%).
+Code matched: 1,168,296 of 3,330,556 bytes (35.08%).
 
 ## Per-file summary
 
@@ -192,6 +192,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/be` | 10 | 0 | 2 | 12 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
+| `bx/math3d` | 8 | 2 | 5 | 15 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
@@ -200,7 +201,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/bedbreward` | 9 | 0 | 5 | 14 |
-| `bx/math3d` | 7 | 2 | 6 | 15 |
 | `fe/ovstatenewrecord` | 9 | 0 | 5 | 14 |
 | `intersect/worldsphere` | 7 | 2 | 0 | 9 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
@@ -24644,12 +24644,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/math3d`
 
-7 matching, 2 partial, 6 not started (15 total)
+8 matching, 2 partial, 5 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `det2x2(float, float, float, float)` | Matching | 100.00% | 16 |
 | `det3x3(float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 224 |
+| `tPose::tPose(t4Matrix const &)` | Matching | 100.00% | 96 |
 | `EA::Math::fSinCos(float, float &, float &)` | Matching | 99.91% | 272 |
 | `EA::Math::fSin(float)` | Matching | 99.84% | 224 |
 | `adjoint(t4mat*)` | Matching | 99.58% | 952 |
