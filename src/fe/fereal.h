@@ -17,6 +17,7 @@ extern unsigned int D_004A19CC;
 // clears 0x0 and sets a vtable (D_004810C8) at 0x8.
 struct tUnknownConnMan {
     tUnknownConnMan();
+    ~tUnknownConnMan();
     void func_00263828(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it
 
     char Unknown0[0xC];
@@ -26,6 +27,7 @@ struct tUnknownConnMan {
 class cGameConnMan {
 public:
     cGameConnMan();
+    ~cGameConnMan();
     void func_00263CF0(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it
 
     char Unknown0[0x18];
