@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,973 | 52.78% |
+| Matching | 7,974 | 52.78% |
 | Partial | 220 | 1.46% |
-| Not started | 6,914 | 45.77% |
+| Not started | 6,913 | 45.76% |
 | **Total** | **15,107** | |
 
-Code matched: 1,221,920 of 3,330,556 bytes (36.69%).
+Code matched: 1,223,168 of 3,330,556 bytes (36.73%).
 
 ## Per-file summary
 
@@ -200,6 +200,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/dnasman` | 9 | 1 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
+| `visualfx/snowfall` | 8 | 2 | 1 | 11 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
@@ -210,7 +211,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
-| `visualfx/snowfall` | 7 | 2 | 2 | 11 |
 | `ai/airpredictor` | 8 | 0 | 4 | 12 |
 | `ai/ridercollide` | 6 | 2 | 8 | 16 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
@@ -31885,12 +31885,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/snowfall`
 
-7 matching, 2 partial, 2 not started (11 total)
+8 matching, 2 partial, 1 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSnowBox::cSnowBox(int, eSnowBoxType, float, float, float, float)` | Matching | 100.00% | 392 |
 | `cSnowFall::~cSnowFall(void)` | Matching | 100.00% | 136 |
+| `cSnowBox::update(tWorldPainterSnowfallParameters const &)` | Matching | 99.64% | 1248 |
 | `cSnowFall::cSnowFall(int)` | Matching | 99.55% | 1016 |
 | `cSnowBox::updateForCameraPosition(t4Vector const &)` | Matching | 99.06% | 424 |
 | `cSnowFall::readFromReplayFrame(cBxReplayFrame *)` | Matching | 95.45% | 88 |
