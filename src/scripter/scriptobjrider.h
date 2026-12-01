@@ -8,11 +8,19 @@
 
 struct tScriptAnimBankInfo;
 struct tScriptSoundBankInfo;
+class cRider;
 
 // A rider driven by scripts. PSP debug layout; only what decompiled code uses is declared.
 class cScriptObjRider : public cScriptEntity, public cScriptObject {
 public:
-    void ScriptAnimIDToGameAnimInfo(int scriptAnim, int& anim, int& flags); // PSP name
+    // The anim or sound at a script index, and the number of the bank it comes from (PSP names).
+    void ScriptAnimIDToGameAnimInfo(int scriptAnim, int& anim, int& bankNum);
+    void ScriptSoundIDToGameSoundInfo(int scriptSound, int& sound, int& bankNum);
+    // Whether the rider fits an actor role: 0 is anyone, 1 to 21 name one of the script's subject riders.
+    bool IsSuitableRole(cRider* rider, int role, cScriptPlayerMain* player);
+    // Slot 6 (+0x30) of the cScriptEntity vtable (PSP name); cRider overrides it.
+    virtual cRider* GetAttachedRider() = 0;
+    virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     cScriptObjRider();
     virtual ~cScriptObjRider();
     virtual void OnEndObjectUse(int playerId);

@@ -5309,6 +5309,7 @@ OnStartObjectUse__15cScriptObjRideri = 0x0027F9F8; //type:func
 OnEndObjectUse__15cScriptObjRideri = 0x002803F0; //type:func
 IsMatchingEntity__15cScriptObjRiderP19cScriptPlayerEntityi = 0x00280458; //type:func
 ScriptAnimIDToGameAnimInfo__15cScriptObjRideriRiT2 = 0x00280520; //type:func
+ScriptSoundIDToGameSoundInfo__15cScriptObjRideriRiT2 = 0x00280548; //type:func
 IsSuitableRole__15cScriptObjRiderP6cRideriP17cScriptPlayerMain = 0x00280560; //type:func
 __15cScriptObjEvent = 0x002805B8; //type:func
 Update__15cScriptObjEvent = 0x00280640; //type:func
