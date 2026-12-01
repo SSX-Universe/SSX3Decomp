@@ -8,8 +8,104 @@
 #include "bx/bxutil.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "world/chunkresolve.h"
+#include "intersect/worldinttypes.h"
+#include "intersect/intersectorder.h"
+#include "intersect/overlaplist.h"
 
 INCLUDE_ASM("ai/ridercollide", objectIntersect__6cRiderR19cWorldIntersectTypeR14tIntersectInfo);
+#ifdef SKIP_ASM
+// True when the hit's mesh is solid: a collision flag of 1 and a nonzero mass (PSP name; inlined on the PS2).
+static inline bool isSolidMesh(const tIntersectInfo& info)
+{
+    const tMeshCollideRecord& mesh = info.Inst->m_pCollideRecord->meshCollide(info.Mesh);
+    return (mesh.Flags & 1) && mesh.Mass != 0.0f;
+}
+
+// True when the hit's normal faces back towards center (PSP name; inlined on the PS2).
+static inline bool isRigidMesh(const tIntersectInfo& info, const t4Vector& center)
+{
+    return (info.Ipos - center) * info.Inorm < 0.0f;
+}
+
+float cRider::objectIntersect(cWorldIntersectType& test, tIntersectInfo& info)
+{
+    int numIDs = 0;
+    tIntersectInfo hits[64];
+    int count = OverlapList->staticObjectIntersect(test, hits, 64, false);
+    if (count == 0) {
+        return -1.0f;
+    }
+    if (hits[0].Inst) {
+        *(IntersectRIDList + numIDs++) = hits[0].Inst->m_RID;
+    }
+    int best = 0;
+    float ideal = test.GetIdealParam();
+    float bestDist = EA::Math::fAbs(hits[0].Iparam - ideal);
+    bool bestSolid = isSolidMesh(hits[0]);
+    bool bestRigid = isRigidMesh(hits[0], SphereTree->boundCen);
+    for (int i = 1; i < count; i++) {
+        if (hits[i].Inst) {
+            int j;
+            for (j = 0; j < numIDs; j++) {
+                if (*(IntersectRIDList + j) == hits[i].Inst->m_RID) {
+                    break;
+                }
+            }
+            if (j >= numIDs) {
+                *(IntersectRIDList + numIDs++) = hits[i].Inst->m_RID;
+            }
+        }
+        float dist = EA::Math::fAbs(hits[i].Iparam - ideal);
+        bool solid = isSolidMesh(hits[i]);
+        if (solid && !bestSolid) {
+            best = i;
+            bestDist = dist;
+            bestSolid = true;
+            continue;
+        } else if (bestSolid && !solid) {
+            continue;
+        }
+        bool rigid = isRigidMesh(hits[i], SphereTree->boundCen);
+        if (rigid && !bestRigid) {
+            best = i;
+            bestDist = dist;
+            bestRigid = true;
+            continue;
+        } else if (bestRigid && !rigid) {
+            continue;
+        }
+        if (dist < bestDist) {
+            best = i;
+            bestDist = dist;
+            continue;
+        }
+        if (dist == bestDist) {
+            if (orderIntersectInfo(*(hits + i), *(hits + best))) {
+                best = i;
+            }
+        }
+    }
+    info = hits[best];
+    if (count >= 2) {
+        t4Vector sum = t4Vector::Zero;
+        for (int i = 0; i < count; i++) {
+            if (isSolidMesh(hits[i])) {
+                sum += hits[i].Inorm;
+            }
+        }
+        float length = ~sum;
+        if (length > 0.001f) {
+            info.Inorm = sum / length;
+        }
+    }
+    (IntersectRIDList + numIDs)->m_ID = 0xFFFFFFFF;
+    if (info.Inst && info.Inst->m_pActiveNode) {
+        info.Inst->m_pActiveNode->updateIntersectInfo(info);
+    }
+    return info.Iparam;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", checkObjectCollisions__6cRiderPC8t4Vector);
 
