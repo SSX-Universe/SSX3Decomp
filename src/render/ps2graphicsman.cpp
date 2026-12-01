@@ -493,7 +493,13 @@ bool cPS2GraphicsMan::IsValidTexture(int textureId)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037CBC8);
+INCLUDE_ASM("render/ps2graphicsman", func_0037CBC8__15cPS2GraphicsManii);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_0037CBC8(int textureId, int value)
+{
+    mpTexMan->func_003691B0(textureId, value);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", CreateScreenGrabTexture__15cPS2GraphicsManR17tScreenGrabHandleUiUi);
 #ifdef SKIP_ASM
@@ -726,11 +732,70 @@ unsigned int cPS2GraphicsMan::func_0037DF88(const t4Vector& min, const t4Vector&
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037E040);
+INCLUDE_ASM("render/ps2graphicsman", func_0037E040__FRC8t4MatrixRPUl);
+#ifdef SKIP_ASM
+// DMA cnt (5 quadwords), then a VIF unpack of the matrix to VU memory 5.
+void func_0037E040(const t4Matrix& matrix, unsigned long*& packet)
+{
+    unsigned long* p = packet;
+    *reinterpret_cast<u_long128*>(p) = 0x10000005;
+    p[3] = static_cast<unsigned long>(0x6C048005) << 32;
+    p[2] = 0;
+    *reinterpret_cast<t4Matrix*>(p + 4) = matrix;
+    packet = p + 12;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037E098);
+INCLUDE_ASM("render/ps2graphicsman", func_0037E098__FPC8t4VectorRC8t4VectorT0RPUl);
+#ifdef SKIP_ASM
+// DMA cnt (15 quadwords): three rows unpacked to VU memory 9, then ten quadwords to 15. unused isn't read.
+void func_0037E098(const t4Vector* data, const t4Vector& unused, const t4Vector* rows, unsigned long*& packet)
+{
+    unsigned long* p = packet;
+    p[0] = 0x1000000F;
+    p[3] = static_cast<unsigned long>(0x6C038009) << 32;
+    p[1] = 0;
+    p[2] = 0;
+    t4Vector* q = reinterpret_cast<t4Vector*>(p + 4);
+    q[0] = rows[0];
+    q[1] = rows[1];
+    q[2] = rows[2];
+    p[11] = static_cast<unsigned long>(0x6C0A800F) << 32;
+    p[10] = 0;
+    p += 12;
+    t4Vector* dst = reinterpret_cast<t4Vector*>(p);
+    for (int i = 9; i >= 0; i--) {
+        *dst++ = *data++;
+    }
+    p += 20;
+    packet = p;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037E120);
+INCLUDE_ASM("render/ps2graphicsman", func_0037E120__15cPS2GraphicsManRC8t4MatrixPC8t4VectoriPC8t4MatrixT2iRPUl);
+#ifdef SKIP_ASM
+// DMA cnt (6 quadwords): the matrix unpacked to VU memory 0, then flags in the next quadword; matrix2 and
+// (when flags bit 0 is set) data follow. unknown isn't read.
+void cPS2GraphicsMan::func_0037E120(const t4Matrix& matrix, const t4Vector* rows, int unknown,
+                                    const t4Matrix* matrix2, const t4Vector* data, int flags, unsigned long*& packet)
+{
+    unsigned long* p = packet;
+    *reinterpret_cast<u_long128*>(p) = 0x10000006;
+    p[2] = 0x20000000;
+    p[3] = static_cast<unsigned long>(0x6C058000) << 32 | 0x01000101;
+    *reinterpret_cast<t4Matrix*>(p + 4) = matrix;
+    p[12] = 0;
+    p[13] = static_cast<unsigned long>(flags) << 32;
+    p += 14;
+    if (matrix2 != 0) {
+        func_0037E040(*matrix2, p);
+    }
+    if (flags & 1) {
+        func_0037E098(data, t4Vector(*reinterpret_cast<const t4Vector*>(matrix.Unknown00[3])), rows, p);
+    }
+    packet = p;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037E238);
 
@@ -989,9 +1054,25 @@ INCLUDE_ASM("render/ps2graphicsman", func_003865D8);
 
 INCLUDE_ASM("render/ps2graphicsman", func_003865E8);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386640);
+INCLUDE_ASM("render/ps2graphicsman", func_00386640__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_00386640(int index)
+{
+    func_0036ABA0(index);
+    func_00390458(index);
+    func_0036C740(index);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386688);
+INCLUDE_ASM("render/ps2graphicsman", func_00386688__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_00386688(int index)
+{
+    Unknown5930[index] = Unknown6AF0;
+    Unknown59B0[index] = Scissor;
+    Unknown59C0 = index + 1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_003866E0__15cPS2GraphicsManii);
 #ifdef SKIP_ASM

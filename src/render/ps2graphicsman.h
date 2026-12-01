@@ -181,6 +181,15 @@ public:
     void func_0037BD98(int unknown80, int unknown84, int unknown88, int unknown8C, int unknown90, int unknown94,
                        int unknown98, int unknown1, bool unknown2, bool unknown3, int unknownA0);
     void func_00389118(); // removes the GS and DMA interrupt handlers (slot 119)
+    void func_0037CBC8(int textureId, int value); // passes both on to the texture manager's func_003691B0
+    void func_00386640(int index); // slot 115: resets entry index of three tables (each in its own _Unknown unit)
+    void func_00386688(int index); // slot 116: saves Unknown6AF0 and the scissor as entry index
+    void func_0036ABA0(int index); // Unknown6C64[index]: defaults and cDepthFog::m_Colour
+    void func_00390458(int index); // Unknown6CA4[index]: six float defaults
+    void func_0036C740(int index); // Unknown6CD4[index]: seven float defaults
+    // Writes a VU packet: the matrix, flags, then matrix2 and data if given (unknown isn't read).
+    void func_0037E120(const t4Matrix& matrix, const t4Vector* rows, int unknown, const t4Matrix* matrix2,
+                       const t4Vector* data, int flags, unsigned long*& packet);
     bool func_0037BD38(int frameFormat, int zFormat); // whether a z buffer format suits a frame buffer format
     void func_0037C570(const tRGB& colour);
     tRGB func_0037C638();
@@ -225,7 +234,9 @@ public:
     /* 0x5910 */ float Unknown5910;
     /* 0x5914 */ char Unknown5914[0xC];
     /* 0x5920 */ t4Vector Unknown5920;
-    /* 0x5930 */ char Unknown5930[0x94];
+    /* 0x5930 */ t4Matrix Unknown5930[2]; // Unknown6AF0 saved by func_00386688
+    /* 0x59B0 */ tUnknownScissor Unknown59B0[2]; // Scissor saved by func_00386688
+    /* 0x59C0 */ int Unknown59C0; // the number of saved entries
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;
@@ -306,5 +317,9 @@ int func_00382650(int channel, void* arg, void* addr);
 bool func_0038A530(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist,
                    float* facing);
 bool func_0038A618(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist);
+// Packet pieces for cPS2GraphicsMan::func_0037E120 (no source names).
+void func_0037E040(const t4Matrix& matrix, unsigned long*& packet);
+void func_0037E098(const t4Vector* data, const t4Vector& unused, const t4Vector* rows,
+                   unsigned long*& packet);
 
 #endif /* RENDER_PS2GRAPHICSMAN_H */
