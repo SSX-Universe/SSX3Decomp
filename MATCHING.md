@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,749 | 51.29% |
+| Matching | 7,751 | 51.31% |
 | Partial | 189 | 1.25% |
-| Not started | 7,169 | 47.45% |
+| Not started | 7,167 | 47.44% |
 | **Total** | **15,107** | |
 
-Code matched: 1,131,352 of 3,330,556 bytes (33.97%).
+Code matched: 1,131,464 of 3,330,556 bytes (33.97%).
 
 ## Per-file summary
 
@@ -922,6 +922,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002124C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002212C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00229F80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00233AF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00233B28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233B88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233B90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233BB0` | 1 | 0 | 0 | 1 |
@@ -12061,11 +12063,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00233AF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_00233B28`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_00233B60`
 
