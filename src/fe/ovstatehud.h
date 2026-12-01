@@ -5,14 +5,23 @@
 #include "fe/ovstates.h"
 #include "fe/ovstateeventresults.h"
 
+struct tRect;
+
 // A member of the HUD's per-rider data that has a constructor and destructor (retail 0x20EAA0 and 0x20EB08).
-// Size 0x84.
+// Size 0x3C, vtable pointer at 0x38. The constructor lays it out for the 640x480 screen; the instance count
+// and the shared "loaded" flag are file statics.
 struct tUnknownHUDRiderPart {
     tUnknownHUDRiderPart();
-    ~tUnknownHUDRiderPart();
+    virtual ~tUnknownHUDRiderPart();
+    // Unnamed (see docs/unnamed_symbols.md): sets the positions at 0x00-0x1C and the rect at 0x20 from the
+    // two rects.
+    void func_0020EC18(const tRect& rect, const tRect& area);
 
-    /* 0x00 */ char Unknown00[0x84];
+    /* 0x00 */ char Unknown00[0x38];
+    // 0x38: vtable pointer
 };
+extern int D_004A2768; // set while the parts' icons and font are loaded; cleared with the last instance
+extern int D_004A276C; // number of live tUnknownHUDRiderPart instances
 
 // The single player heads-up display (PSP and July 17 name). Only what decompiled code uses is declared.
 class cOVStateHUD1P : public cUIState {
@@ -21,6 +30,7 @@ public:
     struct tHUDRiderInfo {
         /* 0x00 */ char Unknown00[0x8];
         /* 0x08 */ tUnknownHUDRiderPart Unknown08;
+        /* 0x44 */ char Unknown44[0x48];
     };
 
     cOVStateHUD1P();
