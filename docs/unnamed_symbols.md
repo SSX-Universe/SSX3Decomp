@@ -602,3 +602,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `func_00266CA0__Fv` / `func_00266CD8__Fv` (online/voipman): create and destroy the cVoipMan object D_004A33F4 (class name from its allocation tag).
 - ai/rider `0x0011B2C0` `func_0011B2C0()`: fills the float[2][3][4][2] terminal velocity table `D_004A6310` (km/h) that cRider::updateTerminalVelocity interpolates, indexed [speed attribute end][surface step][boost warp step][crouch].
 - ai/rider `0x00122048` `func_00122048()`: gives cGraphicsMan::SetIrradiance an irradiance built from a null position. No jal reaches it; the PSP class lists SetRiderFXLights after SetRiderLights, which may be this.
+- visualfx/lensfx (w7): `cLensFxMan::func_002E3110(data)` is the draw frame callback the constructor registers through `cGraphicsMan` slot 117; it calls `func_002E3130`, which reads back the halos' Z samples. `D_004A3B18` is set while the manager exists and gates the sun halo.
