@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
+#include <stdio.h>
 #include "render/ps2gridmesh.h"
 #include "render/irradiance.h"
 #include "world/chunkresolve.h"
@@ -13,6 +14,7 @@
 
 #ifdef SKIP_ASM
 void func_00369FF0();
+extern tDisplayMode D_0044B440[8]; // the PS2 display modes (EnumerateDisplayModes)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetDisplayMode__15cPS2GraphicsManiiiiii);
@@ -341,11 +343,113 @@ INCLUDE_ASM("render/ps2graphicsman", func_0037A610);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037B548);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037BA50);
+INCLUDE_ASM("render/ps2graphicsman", func_0037BA50__15cPS2GraphicsManRC8t4MatrixRC8t4VectorT2);
+#ifdef SKIP_ASM
+// Slot 101. Writes a DMA ret packet (seven quadwords: VIF codes, the matrix and the two vectors) through the
+// uncached segment and points the current draw state at it.
+void cPS2GraphicsMan::func_0037BA50(const t4Matrix& matrix, const t4Vector& v1, const t4Vector& v2)
+{
+    unsigned long* start = Unknown5A00;
+    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    p[0] = 0x60000007;
+    p[1] = 0;
+    p[2] = 0x1000000000000000;
+    p[3] = 0x6C06000000000000;
+    *reinterpret_cast<t4Matrix*>(p + 4) = matrix;
+    *reinterpret_cast<t4Vector*>(p + 12) = v1;
+    *reinterpret_cast<t4Vector*>(p + 14) = v2;
+    p += 16;
+    Unknown5A00 = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
+    m_currentDrawState->Unknown0[0] = (m_currentDrawState->Unknown0[0] & ~0x3C0) | 0x1C0;
+    m_currentDrawState->UnknownC =
+        (m_currentDrawState->UnknownC & 0xC0000000) | (reinterpret_cast<unsigned int>(start) & 0x3FFFFFFF);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037BB10);
+INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// 83.87%: the 0x90 word is addressed differently (see docs/problematic_functions.md).
+// PSP name: the PS2 build also calls it from Init (slot 2). Names each mode "WxHxBPP (size k)".
+void cPS2GraphicsMan::EnumerateDisplayModes()
+{
+    NumDisplayModes = 8;
+    DisplayModes = D_0044B440;
+    for (int i = 0; i < NumDisplayModes; i++) {
+        int bpp;
+        if (D_0044B440[i].Unknown94 == 2) {
+            bpp = 16;
+        } else if (D_0044B440[i].Unknown94 == 1) {
+            bpp = 24;
+        } else {
+            bpp = 32;
+        }
+        float size = (func_0037BC40(D_0044B440[i].Unknown88, D_0044B440[i].Unknown8C, D_0044B440[i].Unknown90,
+                                    D_0044B440[i].Unknown94, D_0044B440[i].Unknown98) << 8) / 1024.0f;
+        sprintf(D_0044B440[i].Name, "%dx%dx%d (%.2fk)", D_0044B440[i].Unknown88, D_0044B440[i].Unknown8C, bpp, size);
+    }
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037BC40);
+INCLUDE_ASM("render/ps2graphicsman", func_0037BC40__15cPS2GraphicsManiiiii);
+#ifdef SKIP_ASM
+// The GS memory two frame buffers and a z buffer of this size take, in 256-byte blocks (2048-pixel pages
+// times 32): 32- and 24-bit formats fit 64x32 pixels in a page, 16-bit ones 64x64.
+int cPS2GraphicsMan::func_0037BC40(int width, int height, int psm1, int psm2, int zpsm)
+{
+    int pagesWide = (width + 63) >> 6;
+    int pages1;
+    switch (psm1) {
+    case 0x00: // PSMCT32
+    case 0x01: // PSMCT24
+    case 0x30: // PSMZ32
+    case 0x31: // PSMZ24
+        pages1 = pagesWide * ((height + 31) >> 5);
+        break;
+    case 0x02: // PSMCT16
+    case 0x0A: // PSMCT16S
+    case 0x32: // PSMZ16
+    case 0x3A: // PSMZ16S
+        pages1 = pagesWide * ((height + 63) >> 6);
+        break;
+    default:
+        pages1 = 0;
+        break;
+    }
+    int pages2;
+    switch (psm2) {
+    case 0x00:
+    case 0x01:
+    case 0x30:
+    case 0x31:
+        pages2 = pagesWide * ((height + 31) >> 5);
+        break;
+    case 0x02:
+    case 0x0A:
+    case 0x32:
+    case 0x3A:
+        pages2 = pagesWide * ((height + 63) >> 6);
+        break;
+    default:
+        pages2 = 0;
+        break;
+    }
+    int pagesZ;
+    switch (zpsm) {
+    case 0x30:
+    case 0x31:
+        pagesZ = pagesWide * ((height + 31) >> 5);
+        break;
+    case 0x32:
+    case 0x3A:
+        pagesZ = pagesWide * ((height + 63) >> 6);
+        break;
+    default:
+        pagesZ = 0;
+        break;
+    }
+    return (pages1 + pages2 + pagesZ) * 32;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037BD38__15cPS2GraphicsManii);
 #ifdef SKIP_ASM
@@ -605,7 +709,38 @@ bool cPS2GraphicsMan::RestoreFrameLock()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D668);
+INCLUDE_ASM("render/ps2graphicsman", func_0037D668__15cPS2GraphicsManRPUlii);
+#ifdef SKIP_ASM
+// Nothing calls it. Writes a GIF A+D packet that sets FRAME_1 (which 0) or FRAME_2 (which 1) from the frame
+// buffer's base, width and PSM, with fbMask as FBMSK.
+void cPS2GraphicsMan::func_0037D668(unsigned long*& packet, int fbMask, int which)
+{
+    unsigned long* p = packet;
+    switch (which) {
+    case 0:
+        p[1] = 0x5000000111000000;
+        p[2] = 0x1000000000008001;
+        p[3] = 0xE;
+        p[0] = 0;
+        p[4] = Unknown5A84 | static_cast<unsigned long>(Unknown5A50) << 16 |
+               static_cast<unsigned long>(Unknown5A3C) << 24 | static_cast<unsigned long>(fbMask) << 32;
+        p[5] = 0x4C;
+        p += 6;
+        break;
+    case 1:
+        p[1] = 0x5000000211000000;
+        p[2] = 0x1000000000008001;
+        p[3] = 0xE;
+        p[0] = 0;
+        p[4] = Unknown5A84 | static_cast<unsigned long>(Unknown5A50) << 16 |
+               static_cast<unsigned long>(Unknown5A3C) << 24 | static_cast<unsigned long>(fbMask) << 32;
+        p[5] = 0x4D;
+        p += 6;
+        break;
+    }
+    packet = p;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", AddLockedFrameTexture__15cPS2GraphicsManiii);
 #ifdef SKIP_ASM

@@ -785,6 +785,16 @@ Same calls, stack arguments and stores. The two flags that come from the mode's 
 registers differ. Tried: `x != 0` / `!x`, `x ? 1 : 0` / `x ? 0 : 1`, `? true : false`, and bool, int, short and char parameters.
 
 
+## render/ps2graphicsman: `EnumerateDisplayModes__15cPS2GraphicsMan` (83.87%)
+
+Same calls, arguments and stores. Retail reads each mode's 0x90 word through its own induction variable (i * 0xA4
+plus the table address + 0x90, kept in fp), while ours reads it through the same pointer as the other fields. That
+frees a register, so ours keeps the format string address in a saved register instead of rebuilding it before
+each sprintf, and the saved-register allocation differs. Tried: a tDisplayMode reference or pointer per mode, mixing
+the reference with `D_0044B440[i].Unknown90`, a sized and an unsized extern table, the bpp choice as if/else, a
+ternary and a switch, computing the size before the bpp, and `/ 1024.0f` versus `* (1.0f / 1024.0f)`.
+
+
 ## fe/debugfe: `load__8cDebugFE` (98.48%, identical bytes)
 
 Matched until #3152 added cDebugLobbyScreen's cBXString members and handlers to debugfe.h/.cpp. Since then the only
