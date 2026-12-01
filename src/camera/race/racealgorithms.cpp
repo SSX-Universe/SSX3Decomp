@@ -97,7 +97,86 @@ static inline float kph2cps(float kph)
 
 #endif
 
+#ifdef SKIP_ASM
+// The vector form of asymptote: moves current toward target, keeping smoothness of the old value, and returns the
+// new value (a global helper in the PSP build).
+static inline t4Vector asymptote(t4Vector& current, const t4Vector& target, float smoothness)
+{
+    current = smoothness * current + (1.0f - smoothness) * target;
+    return current;
+}
+
+#endif
+
 INCLUDE_ASM("camera/race/racealgorithms", setupChaseData__21cLookAtChaseAlgorithmR11cChaseSetupffffffff);
+#ifdef SKIP_ASM
+// Fills setup with the rider's state for this frame. The horizontal velocity is smoothed, less so the more the rider
+// moves up or down (a..d on most surfaces, e..h on powder, deep powder and impassable surfaces).
+void cLookAtChaseAlgorithm::setupChaseData(cChaseSetup& setup, float minSmoothness, float maxSmoothness,
+                                           float minVertical, float maxVertical, float powderMinSmoothness,
+                                           float powderMaxSmoothness, float powderMinVertical,
+                                           float powderMaxVertical)
+{
+    t4Vector velocity = Target->getVelocity();
+    eMotionState motionState = Target->getRider()->getMotionState();
+    if (~velocity < kph2cps(1.0f)) {
+        velocity = LastOriginalVel;
+    }
+    LastOriginalVel = velocity;
+    t4Vector horizontal = velocity;
+    horizontal.z = 0.0f;
+    t4Vector vertical = velocity - horizontal;
+    t4Vector direction = velocity * velocity > 0.0f ? !velocity : t4Vector::Zero;
+    float lo;
+    float hi;
+    float start;
+    float end;
+    eSurfaceType surface = Target->getSurfaceType();
+    if (surface == eST_Snow_Powder || surface == eST_Snow_DeepPowder || surface == eST_Impassable) {
+        lo = powderMinSmoothness;
+        hi = powderMaxSmoothness;
+        start = powderMinVertical;
+        end = powderMaxVertical;
+    } else {
+        lo = minSmoothness;
+        hi = maxSmoothness;
+        start = minVertical;
+        end = maxVertical;
+    }
+    float smoothness = lo + (hi - lo) * rampStep(start, end, EA::Math::fAbs(direction.z));
+    if (motionState == MS_Air) {
+        if (~horizontal < kph2cps(1.0f)) {
+            horizontal = LastHorizontalVel;
+        }
+    }
+    t4Vector smoothed = asymptote(LastHorizontalVel, horizontal, smoothness);
+    t4Vector moveVel = smoothed + vertical;
+    setup.MotionState = motionState;
+    setup.WipedOut = motionState == MS_Wipeout;
+    setup.Handplanting = motionState == MS_Handplant;
+    setup.Airborne = motionState == MS_Air;
+    setup.RailSliding = motionState == MS_Railslide;
+    setup.Boost = Target->getBoostWarp();
+    setup.Crouch = Target->getCrouch();
+    t4Vector velocityOut = moveVel;
+    t4Vector position;
+    position = Target->getPosition();
+    setup.SavedPos = Position;
+    setup.TPos = position;
+    setup.TVel = velocityOut;
+    setup.TargetSpeed = ~setup.TVel;
+    float visualBoost;
+    if (setup.Boost > 0.0f) {
+        visualBoost = (setup.Boost + 1.0f) * 0.5f;
+    } else {
+        visualBoost = 0.0f;
+    }
+    setup.VisualBoost = visualBoost;
+    Setup_Boost = setup.Boost;
+    Setup_VisualBoost = setup.VisualBoost;
+    Setup_IsTargetHandplanting = setup.Handplanting;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupHandplantBlend__21cLookAtChaseAlgorithmR11cChaseSetup);
 #ifdef SKIP_ASM
@@ -608,6 +687,110 @@ void cLookAtChaseAlgorithm::setupCameraShake(float time, float timeRange, float 
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateCameraShake__21cLookAtChaseAlgorithmbT1fff);
+#ifdef SKIP_ASM
+// 0 below lo, 1 above hi, and the smoothed fraction of the way to hi in between (a global helper in the PSP build,
+// through smoothTransition). Retail divides by hi alone, so it is only right for lo = 0, which every caller passes.
+static inline float smoothStep(const float lo, const float hi, const float x)
+{
+    if (lo <= x) {
+        if (x <= hi) {
+            float t = x / hi;
+            float s = 3.0f * (t * t) - 2.0f * t * (t * t);
+            if (s > 1.0f) {
+                s = 1.0f;
+            }
+            return s;
+        }
+        return 1.0f;
+    }
+    return 0.0f;
+}
+
+// Shakes the look-at point: each axis blends between random targets picked at random intervals, plus a secondary
+// shake at half the time and size. When the shake stops it fades out over two seconds. With useDistance, the size
+// grows with the distance to the target, up to 150. On the PS2 only the main shake's counters advance.
+void cLookAtChaseAlgorithm::updateCameraShake(bool shaking, bool useDistance, float base, float spread,
+                                              float variance)
+{
+    const float kBlendOutTime = 2.0f;
+    if (shaking) {
+        ShakeBlendOutTime = 0.0f;
+    } else if (ShakingLastFrame) {
+        ShakeBlendOutTime = kBlendOutTime;
+    }
+    ShakingLastFrame = shaking;
+    if (ShakeBlendOutTime > 0.0f) {
+        ShakeBlendOutTime = (ShakeBlendOutTime - 1.0f / 60.0f) >? 0.0f; // g++ max operator; fMax does not match here
+    }
+    float blend = ShakeBlendOutTime > 0.0f ? ShakeBlendOutTime / kBlendOutTime : 1.0f;
+    if (!shaking && !(ShakeBlendOutTime > 0.0f)) {
+        return;
+    }
+    ShakeXCounter += 1.0f / 60.0f;
+    ShakeYCounter += 1.0f / 60.0f;
+    ShakeZCounter += 1.0f / 60.0f;
+    if (ShakeXCounter > ShakeNextXTime) {
+        ShakeNextXTime = base + spread * frand(1.0f);
+        ShakeLastXTarget = ShakeXTarget;
+        ShakeXTarget = frand(-variance, variance);
+        ShakeXCounter -= ShakeNextXTime;
+    }
+    if (ShakeYCounter > ShakeNextYTime) {
+        ShakeNextYTime = base + spread * frand(1.0f);
+        ShakeLastYTarget = ShakeYTarget;
+        ShakeYTarget = frand(-variance, variance);
+        ShakeYCounter -= ShakeNextYTime;
+    }
+    float zVariance = variance * 1.6f;
+    if (ShakeZCounter > ShakeNextZTime) {
+        ShakeNextZTime = base + spread * frand(1.0f);
+        ShakeLastZTarget = ShakeZTarget;
+        ShakeZTarget = frand(-zVariance, zVariance);
+        ShakeZCounter -= ShakeNextZTime;
+    }
+    float secondaryVariance = variance * 0.5f;
+    float secondaryBase = base * 0.5f;
+    float secondarySpread = spread * 0.5f;
+    zVariance *= 0.5f;
+    if (SecondaryShakeXCounter > SecondaryShakeNextXTime) {
+        SecondaryShakeNextXTime = secondaryBase + secondarySpread * frand(1.0f);
+        SecondaryShakeLastXTarget = SecondaryShakeXTarget;
+        SecondaryShakeXTarget = frand(-secondaryVariance, secondaryVariance);
+        SecondaryShakeXCounter -= SecondaryShakeNextXTime;
+    }
+    if (SecondaryShakeYCounter > SecondaryShakeNextYTime) {
+        SecondaryShakeNextYTime = secondaryBase + secondarySpread * frand(1.0f);
+        SecondaryShakeLastYTarget = SecondaryShakeYTarget;
+        SecondaryShakeYTarget = frand(-secondaryVariance, secondaryVariance);
+        SecondaryShakeYCounter -= SecondaryShakeNextYTime;
+    }
+    if (SecondaryShakeZCounter > SecondaryShakeNextZTime) {
+        SecondaryShakeNextZTime = secondaryBase + secondarySpread * frand(1.0f);
+        SecondaryShakeLastZTarget = SecondaryShakeZTarget;
+        SecondaryShakeZTarget = frand(-zVariance, zVariance);
+        SecondaryShakeZCounter -= SecondaryShakeNextZTime;
+    }
+    float x = smoothStep(0.0f, ShakeNextXTime, ShakeXCounter);
+    float y = smoothStep(0.0f, ShakeNextYTime, ShakeYCounter);
+    float z = smoothStep(0.0f, ShakeNextZTime, ShakeZCounter);
+    float secondaryX = smoothStep(0.0f, SecondaryShakeNextXTime, SecondaryShakeXCounter);
+    float secondaryY = smoothStep(0.0f, SecondaryShakeNextYTime, SecondaryShakeYCounter);
+    float secondaryZ = smoothStep(0.0f, SecondaryShakeNextZTime, SecondaryShakeZCounter);
+    float shakeX = x * ShakeXTarget + (1.0f - x) * ShakeLastXTarget;
+    float shakeY = y * ShakeYTarget + (1.0f - y) * ShakeLastYTarget;
+    float shakeZ = z * ShakeZTarget + (1.0f - z) * ShakeLastZTarget;
+    shakeX += secondaryX * SecondaryShakeXTarget + (1.0f - secondaryX) * SecondaryShakeLastXTarget;
+    shakeY += secondaryY * SecondaryShakeYTarget + (1.0f - secondaryY) * SecondaryShakeLastYTarget;
+    shakeZ += secondaryZ * SecondaryShakeZTarget + (1.0f - secondaryZ) * SecondaryShakeLastZTarget;
+    float size;
+    if (useDistance && ~(CamTargetPos - Position) <= 150.0f) {
+        size = ~(CamTargetPos - Position) * 0.1f;
+    } else {
+        size = 15.0f;
+    }
+    CamTargetPos += (blend * size) * t4Vector(shakeX, shakeY, shakeZ, 0.0f);
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", doRaceCamFinalPhase__21cLookAtChaseAlgorithmb);
 #ifdef SKIP_ASM

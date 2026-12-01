@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "vector.h"
+#include "util/surfprop.h"
 
 class cRider;
 
@@ -31,7 +32,7 @@ public:
     virtual float getBoostWarp(); // slot 17
     virtual float getCrouch();
     virtual bool isAirPredictorDone();
-    virtual void unknownSlot20(); // getSurfaceType
+    virtual eSurfaceType getSurfaceType(); // slot 20
     virtual float getVerticalJump();
     virtual bool didPop();
     virtual float getLandingAngle();
