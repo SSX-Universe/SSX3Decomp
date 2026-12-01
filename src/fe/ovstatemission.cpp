@@ -4,6 +4,7 @@
 #include "ui/uithing.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
+#include "ui/uistatestack.h"
 #include "ui/uitext.h"
 #include "be/be.h"
 #include "be/beintmission.h"
@@ -102,11 +103,80 @@ void cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing* thing, unsigned int ev
 #endif
 
 INCLUDE_ASM("fe/ovstatemission", onCreateScreen__26cOVState_BIGCHALLENGE_FAIL);
+#ifdef SKIP_ASM
+void cOVState_BIGCHALLENGE_FAIL::onCreateScreen()
+{
+    mHashName = GetHashValue32("90bc_fail");
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("90bc_fail"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVState::onCreateScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemission", func_001F7738);
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetCreate__26cOVState_BIGCHALLENGE_FAILP8cUIThing);
+#ifdef SKIP_ASM
+void cOVState_BIGCHALLENGE_FAIL::onWidgetCreate(cUIThing* thing)
+{
+    if (thing->getHashName() == GetHashValue32("yes")) {
+        thing->setMiscData(0);
+    } else if (thing->getHashName() == GetHashValue32("no")) {
+        thing->setMiscData(1);
+    } else if (thing->getHashName() == GetHashValue32("info")) {
+        thing->setMiscData(2);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetMenu__26cOVState_BIGCHALLENGE_FAILP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cOVState_BIGCHALLENGE_FAIL::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
+{
+    if (Event == 6) {
+        return 0x101;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetEvent__26cOVState_BIGCHALLENGE_FAILP8cUIThingUi);
+#ifdef SKIP_ASM
+// Yes (0) retries the challenge, info (2) opens its overlay; no (1) or backing out cancels it.
+void cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing* thing, unsigned int event)
+{
+    if (thing) {
+        switch (event) {
+        case 5: {
+            unsigned int choice = thing->getMiscData();
+            if (choice == 0) {
+                cWScriptMan::TheWScriptMan->setLocalMissionId(mMissionId);
+                cWScriptMan::TheWScriptMan->restartLocalMission();
+                getEngine()->getStateStack()->pop(1);
+                cPauseState::pop();
+                cAudioInterface::bxAudio()->func_0029D6D0();
+                break;
+            }
+            if (choice == 2) {
+                cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1D));
+                break;
+            }
+            goto cancel;
+        }
+        case 6: {
+            int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+        }
+        cancel:
+            cWScriptMan::TheWScriptMan->cancelLocalMission();
+            getEngine()->getStateStack()->pop(1);
+            cPauseState::pop();
+            break;
+        }
+    }
+}
+#endif

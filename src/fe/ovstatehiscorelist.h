@@ -11,6 +11,7 @@ public:
     cOVStateHiScoreList(cUIEngine* engine, tOVStateEnum id);
     virtual ~cOVStateHiScoreList();
     virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 };
 
 #endif /* FE_OVSTATEHISCORELIST_H */

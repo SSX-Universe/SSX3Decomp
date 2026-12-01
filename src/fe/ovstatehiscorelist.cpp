@@ -2,6 +2,8 @@
 #include "fe/ovstatehiscorelist.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
+#include "ui/uithing.h"
+#include "ui/uistatestack.h"
 #include "bx/hashname.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
@@ -55,6 +57,19 @@ void cOVStateHiScoreList::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatehiscorelist", onWidgetEvent__19cOVStateHiScoreListP8cUIThingUi);
+#ifdef SKIP_ASM
+// Leaving the list: misc data 1 asks the front end for the next state; the stack gets whatever comes back.
+void cOVStateHiScoreList::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget != 0 && event == 5) {
+        cUIState* next = 0;
+        if (widget->getMiscData() == 1) {
+            next = getEngine()->getCustomInterface()->getNextState(this, 1);
+        }
+        getEngine()->getStateStack()->push(next);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehiscorelist", func_001E91A8);
 

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,131 | 53.82% |
+| Matching | 8,136 | 53.86% |
 | Partial | 237 | 1.57% |
-| Not started | 6,739 | 44.61% |
+| Not started | 6,734 | 44.58% |
 | **Total** | **15,107** | |
 
-Code matched: 1,268,976 of 3,330,616 bytes (38.10%).
+Code matched: 1,269,712 of 3,330,616 bytes (38.12%).
 
 ## Per-file summary
 
@@ -213,6 +213,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
+| `fe/ovstatemission` | 9 | 0 | 2 | 11 |
 | `intersect/worldsphere` | 7 | 2 | 3 | 12 |
 | `main/aivisualeffectsmenu` | 9 | 0 | 3 | 12 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
@@ -290,7 +291,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintaggression` | 5 | 0 | 2 | 7 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
-| `fe/ovstatemission` | 5 | 0 | 6 | 11 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spring` | 5 | 0 | 0 | 5 |
@@ -333,6 +333,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `fe/ovstateeventresults` | 2 | 0 | 32 | 34 |
+| `fe/ovstatehiscorelist` | 2 | 0 | 5 | 7 |
 | `intersect/bxtree` | 1 | 1 | 2 | 4 |
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
@@ -1329,7 +1330,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fesound` | 1 | 0 | 0 | 1 |
 | `fe/festatecredits` | 1 | 0 | 1 | 2 |
-| `fe/ovstatehiscorelist` | 1 | 0 | 6 | 7 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
@@ -25377,11 +25377,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatehiscorelist`
 
-1 matching, 0 partial, 6 not started (7 total)
+2 matching, 0 partial, 5 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVStateHiScoreList::onCreateScreen` | Matching | 99.88% | 320 |
+| `cOVStateHiScoreList::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 96.67% | 120 |
 
 ### `fe/ovstatehud`
 
@@ -25505,13 +25506,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemission`
 
-5 matching, 0 partial, 6 not started (11 total)
+9 matching, 0 partial, 2 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_BIGCHALLENGE_START::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
+| `cOVState_BIGCHALLENGE_FAIL::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.81% | 280 |
 | `cOVState_BIGCHALLENGE_START::onGainTransition(bool)` | Matching | 99.50% | 200 |
+| `cOVState_BIGCHALLENGE_FAIL::onWidgetCreate(cUIThing *)` | Matching | 99.06% | 128 |
+| `cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.63% | 344 |
+| `cOVState_BIGCHALLENGE_FAIL::onCreateScreen` | Matching | 96.56% | 128 |
 | `cOVState_BIGCHALLENGE_START::onCreateScreen` | Matching | 96.07% | 112 |
 | `cOVState_BIGCHALLENGE_START::onWidgetCreate(cUIThing *)` | Matching | 95.38% | 104 |
 
