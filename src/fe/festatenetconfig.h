@@ -276,6 +276,7 @@ public:
                              const char* password);
     virtual ~cFEStateNetAccountMem();
     virtual void onCreateScreen();
+    virtual bool onGainTransition(bool gained);
     virtual int handleEvent(int event, void* data); // passes events to the screen that opened it
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onUpdate();
