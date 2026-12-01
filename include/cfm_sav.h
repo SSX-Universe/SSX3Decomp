@@ -3,11 +3,10 @@
 
 #include "common.h"
 #include "argb.h"
-#include "worldpainter/worldpainterquery.h"
 
-// The tunable colours and world painter region types that every unit including this header gets its own
-// copy of (file statics, set up by the unit's static initialiser). Names and order from the PSP debug build
-// (cfm_sav::*, kWPR_*); the original header's name isn't known. Retail has three colours more than the
+// The tunable colours that every unit including this header gets its own copy of (file statics, set up by
+// the unit's static initialiser). Names and order from the PSP debug build (cfm_sav::*); the original
+// header's name isn't known. kNullNameField and the kWPR_* region types are worldpainter/worldpainterquery.h's. Retail has three colours more than the
 // PSP between PtChallenge and SlopeStyle (Unknown0-2; no PSP names).
 //
 // Only the -DSKIP_ASM objects define them: the normal build takes each unit's initialiser from its asm.
@@ -71,23 +70,6 @@ namespace cfm_sav {
     static tARGB FE_HUD_Trick_kTrickMultAnimColour = tARGB(1.0f, 0.0f, 1.0f, 0.0f);
     static tARGB FE_HUD_WipeoutMeter_kWipeoutRecoverFillColour = tARGB(1.0f, 1.0f, 0.0f, 0.0f);
 } // namespace cfm_sav
-
-static tWPNameField kNullNameField;
-
-static tWorldPainterRegionType kWPR_MusicTrigger(0, 0);
-static tWorldPainterRegionType kWPR_Mix(1, 1);
-static tWorldPainterRegionType kWPR_Ambience(2, 2);
-static tWorldPainterRegionType kWPR_Speech(3, 3);
-static tWorldPainterRegionType kWPR_Camera(4, 4);
-static tWorldPainterRegionType kWPR_Fog(5, 5);
-static tWorldPainterRegionType kWPR_LightGlow(6, 6);
-static tWorldPainterRegionType kWPR_ScreenTint(7, 7);
-static tWorldPainterRegionType kWPR_SkyBox(8, 8);
-static tWorldPainterRegionType kWPR_Sun(9, 9);
-static tWorldPainterRegionType kWPR_Surface(10, 10);
-static tWorldPainterRegionType kWPR_Lighting(11, 11);
-static tWorldPainterRegionType kWPR_Weather(12, 12);
-static tWorldPainterRegionType kWPR_Danger(13, 13);
 #endif
 
 #endif /* CFM_SAV_H */

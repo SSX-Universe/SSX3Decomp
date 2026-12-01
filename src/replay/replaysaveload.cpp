@@ -11,6 +11,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "cfm_sav.h"
+#include "worldpainter/worldpainterquery.h"
 
 INCLUDE_ASM("replay/replaysaveload", writeBuffered__7cReplay);
 #ifdef SKIP_ASM
