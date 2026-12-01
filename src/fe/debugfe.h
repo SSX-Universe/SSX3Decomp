@@ -181,7 +181,7 @@ public:
 template <class TCallback>
 class AccountDetailsMenu : public cMenu {
 public:
-    AccountDetailsMenu(const TCallback& callback);
+    AccountDetailsMenu(const TCallback& callback, const char* doneCaption);
     virtual tMIR onCommand(cMenuItem* item, int command);
 
     // Item types from the constructor; plain descriptive names.
