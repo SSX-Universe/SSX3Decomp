@@ -998,8 +998,13 @@ the pending vector.h constraint changes.
   normalise, and stores Vr1 before its stack copy.
 - `setMotion__16tParticleEmitterRC8t4Vectorf` (85.00%): retail reads Damp between the `lq` and `sq` that copy the
   scaled vector.
-- `init__16tParticleEmitteriiffRC8t4Vectorf` (63.29%): same statements, different order of the scalar stores
-  around the two divisions of the force (all orders tried).
+- `init__16tParticleEmitteriiffRC8t4Vectorf` (71.19%, was 63.29%): same statements in the PSP order (Force from
+  the damp argument, not setForce, which reads Damp before it is stored). Left: retail schedules the 1.0f load, the
+  NumParticles store and the t4Vector::Zero address (in a1) before the two VU0 divides, and the BlurStep store first
+  after them; our volatile, memory-clobbering operator/ acts as a barrier, so those land after it (t0 holds Zero).
+  Tried every order of the scalar stores before and after the divides, UpperUV/LowerUV/BlurStep orders (UpperUV,
+  BlurStep, LowerUV is best), a 1.0f local, a LowerUV local, a force temporary and setForce. Probably needs a
+  non-volatile operator/ (vector.h queue).
 ## fe/ferider: `__8cFERider` (99.56%)
 
 The cFERider constructor. Same instructions; retail loads the -1 for the texture refs (`li a0,-1`) before taking
