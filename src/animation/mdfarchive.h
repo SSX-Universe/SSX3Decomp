@@ -3,6 +3,9 @@
 
 #include "common.h"
 
+// "Mdf" in these names may really be "Mpf"; being checked (docs/notes/unconfirmed_file_names.md). The July 17
+// assert path (animation/mdfarchive.cpp) and retail's "MdfModel %s" tag both say Mdf.
+
 // One model's header in an MDF archive, followed in memory by its unpacked data. Size 0x60 on the PS2 (the
 // PSP's tMsfModelHeader is 0x50). Only the members used by decompiled code are declared.
 struct tMdfModelHeader {
