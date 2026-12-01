@@ -35,6 +35,8 @@ public:
     // Moves the bounding sphere and every collision sphere by an offset.
     void ApplyOffset(const t4Vector& offset);
     void ClearSphereMask() { sphMask = 0xFFFFFFFF; }
+    // True when the two trees touch; fills the contact vector and position (PSP signature).
+    bool IsRiderCollision(const cRiderSphereTree& other, t4Vector& direction, t4Vector& position);
 
     /* 0x000 */ const tPose* bonePoses;
     /* 0x010 */ t4Vector boundCen;
