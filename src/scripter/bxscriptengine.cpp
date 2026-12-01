@@ -6,6 +6,15 @@
 #include "scripter/scriptentity.h"
 
 INCLUDE_ASM("scripter/bxscriptengine", __15cBXScriptEngine);
+#ifdef SKIP_ASM
+cBXScriptEngine::cBXScriptEngine()
+{
+    mpInstance = this;
+    mpScriptDatabase = 0;
+    mScriptDatabaseSize = 0;
+    ResetInstVars();
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", _$_15cBXScriptEngine);
 #ifdef SKIP_ASM
