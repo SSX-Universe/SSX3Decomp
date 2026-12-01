@@ -9,7 +9,7 @@ class cUIState;
 // The stack of active UI states. Size 0x38. Only the methods used by decompiled code are declared.
 class cUIStateStack {
 public:
-    void updateLoop(); // PSP name
+    bool updateLoop(); // PSP name; true when it should run again
     void update();
     void render2D();
     void render3D(); // PSP name; empty

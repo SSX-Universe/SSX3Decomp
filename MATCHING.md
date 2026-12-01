@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,197 | 54.26% |
+| Matching | 8,199 | 54.27% |
 | Partial | 244 | 1.62% |
-| Not started | 6,666 | 44.13% |
+| Not started | 6,664 | 44.11% |
 | **Total** | **15,107** | |
 
-Code matched: 1,278,280 of 3,330,616 bytes (38.38%).
+Code matched: 1,278,456 of 3,330,616 bytes (38.38%).
 
 ## Per-file summary
 
@@ -121,6 +121,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
+| `ui/uistatestack` | 20 | 2 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
 | `fe/ovstateeventresults` | 17 | 4 | 13 | 34 |
@@ -130,7 +131,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animmodel` | 19 | 1 | 7 | 27 |
 | `animation/gameanimmap` | 20 | 0 | 2 | 22 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
-| `ui/uistatestack` | 18 | 2 | 3 | 23 |
 | `network/commsystem` | 19 | 0 | 2 | 21 |
 | `object/crowdman3d` | 16 | 3 | 3 | 22 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
@@ -30115,12 +30115,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistatestack`
 
-18 matching, 2 partial, 3 not started (23 total)
+20 matching, 2 partial, 1 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIStateStack::checkForState(char)` | Matching | 100.00% | 128 |
 | `cUIStateStack::render3D` | Matching | 100.00% | 8 |
+| `cUIStateStack::update` | Matching | 100.00% | 144 |
 | `cUIStateStack::func_0039F200(cUIState *)` | Matching | 100.00% | 56 |
 | `cUIStateStack::pushExplicit(cUIState *)` | Matching | 100.00% | 88 |
 | `cUIStateStack::pushPopup(cUIState *)` | Matching | 100.00% | 144 |
@@ -30138,6 +30139,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIStateStack::enableState(char)` | Matching | 98.08% | 208 |
 | `cUIStateStack::render2D` | Matching | 98.00% | 200 |
 | `cUIStateStack::findState(unsigned int)` | Matching | 97.73% | 176 |
+| `cUIStateStack::func_0039FAE8` | Matching | 87.50% | 32 |
 | `cUIStateStack::pop(int)` | Partial | 85.00% | 112 |
 
 ### `ui/uitext`

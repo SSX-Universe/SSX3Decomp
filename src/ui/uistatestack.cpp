@@ -82,6 +82,25 @@ void cUIStateStack::render3D() {}
 INCLUDE_ASM("ui/uistatestack", updateLoop__13cUIStateStack);
 
 INCLUDE_ASM("ui/uistatestack", update__13cUIStateStack);
+#ifdef SKIP_ASM
+// Runs the stack's update (again if it asks), then updates the explicit states and every state's screens.
+void cUIStateStack::update()
+{
+    if (updateLoop()) {
+        updateLoop();
+    }
+    cUIState* state = static_cast<cUIState*>(mExplicitStack.first());
+    if (state) {
+        do {
+            if (state->isEnabled()) {
+                state->onUpdate();
+            }
+            state->updateScreens();
+            state = static_cast<cUIState*>(state->next());
+        } while (!state->isSentinel());
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", pop__13cUIStateStacki);
 #ifdef SKIP_ASM
@@ -421,4 +440,10 @@ cUIState* cUIStateStack::getCurrentState()
 #endif
 
 INCLUDE_ASM("ui/uistatestack", func_0039FAE8__13cUIStateStack);
+#ifdef SKIP_ASM
+cUIState* cUIStateStack::func_0039FAE8()
+{
+    return static_cast<cUIState*>(mStack.first());
+}
+#endif
 
