@@ -3,6 +3,14 @@
 
 #include "common.h"
 #include "ai/rider.h"
+#include "render/particle.h"
+#include "object/particlenode.h"
+
+// One spray emitter's profile: a tParticleData and 0x10 more bytes (stride 0xE8 in the ctor and func_002DF448).
+struct tUnknownSprayProfile {
+    /* 0x00 */ tParticleData Data;
+    /* 0xD8 */ char Unknown[0x10];
+};
 
 // The snow spray particle profiles (July 17 name, from dynamicsprayfx.cpp and _vt$15cDynamicSprayFX$6cRider;
 // not in the PSP build). Its ctor fills ten emitter profiles; the members aren't mapped yet.
@@ -16,7 +24,35 @@ public:
     void func_002E24D0(); // render
     // Unnamed: takes a landing (see docs/unnamed_symbols.md).
     void func_002E23E0(const t4Vector& pos, const t4Vector& normal, int surface, float speed, int unknown);
-    /* 0x04 */ char Unknown04[0x12C];
+    // Unnamed: sets up each emitter from its particle data (see docs/unnamed_symbols.md).
+    void func_002DF448();
+    // Unnamed: set from the rider's view index (see docs/unnamed_symbols.md).
+    void func_002E26B8();
+    void func_002E2550();
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ char Unknown08[8];
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ char Unknown14[8];
+    /* 0x1C */ int Unknown1C;
+    /* 0x20 */ char Unknown20[8];
+    /* 0x28 */ cDynamicColourEmitter* Emitters; // ten emitters
+    /* 0x2C */ tUnknownSprayProfile* Profiles; // ten, one per emitter
+    /* 0x30 */ char Unknown30[0x30];
+    /* 0x60 */ int Unknown60;
+    /* 0x64 */ char Unknown64[0x10];
+    /* 0x74 */ int Unknown74;
+    /* 0x78 */ int Unknown78;
+    /* 0x7C */ char Unknown7C[4];
+    /* 0x80 */ int Unknown80;
+    /* 0x84 */ char Unknown84[0xC];
+    /* 0x90 */ t4Vector Unknown90;
+    /* 0xA0 */ char UnknownA0[0x40];
+    /* 0xE0 */ int UnknownE0;
+    /* 0xE4 */ char UnknownE4[0x3C];
+    /* 0x120 */ float Unknown120;
+    /* 0x124 */ int Unknown124; // 1 when the rider's view index is not negative
+    /* 0x128 */ int Unknown128;
+    /* 0x12C */ int Unknown12C;
 };
 
 #endif /* VISUALFX_DYNAMICSPRAYFX_H */
