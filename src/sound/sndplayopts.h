@@ -75,6 +75,8 @@ public:
     void OPTS_Callback(tSndPlayCallback callback);
     void OPTS_ExternalVol(bool external);
     void OPTS_MapToMaxVol(int vol);
+    // Sets mRadius, and mVanish to vanish, or to radius when vanish is negative (unnamed; _Unknown/func_002A9988).
+    void func_002A9988(float radius, float vanish);
 
     // virtual base pointer (cSoundSys) at 0x0
     /* 0x04 */ SNDPLAYOPTS mDefault;

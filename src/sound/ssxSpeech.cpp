@@ -243,6 +243,73 @@ int cSSXAudio::func_0029F620(cRider* rider)
 #endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F660__9cSSXAudioP6cRiderii);
+#ifdef SKIP_ASM
+// A rider says one line of the given kind (unnamed): picks the grunt bank and patch, sets up the play options and
+// plays it. Unless forced, someone other than a local human stays quiet while already speaking.
+void cSSXAudio::func_0029F660(cRider* rider, int kind, int force)
+{
+    if (func_0029F0A0() && !ReplayMode()) {
+        if (!rider->isLocalHuman() && !force) {
+            if (func_002A10C0(rider->getIdentity())) {
+                return;
+            }
+        }
+        bool finished = rider->PostFinishSec >= 0.0f;
+        if (finished) {
+            return;
+        }
+        if (func_00295028(3, 0)) {
+            return;
+        }
+        func_002A1028(rider->getIdentity());
+        int bank = func_0029F620(rider);
+        int patch;
+        if (bank == 0xE) {
+            if (kind == 1) {
+                patch = ((*Unknown118)->SndRand() & 0x7FFF) * 3 / 0x7FFFu;
+            } else if (kind == 0) {
+                patch = ((*Unknown118)->SndRand() & 0x7FFF) * 3 / 0x7FFFu + 3;
+            } else {
+                patch = Unknown5734;
+                Unknown5734 = patch + 1;
+                if (Unknown5734 >= 6) {
+                    Unknown5734 = 0;
+                }
+            }
+        } else if (kind == 1) {
+            patch = func_0029F378(rider) * 2 + 1;
+        } else {
+            patch = func_0029F378(rider) * 2;
+        }
+        bool twoPlayer = false;
+        if (rider->isLocalHuman()) {
+            cBE::getBE()->getInterface(kInt_Newrace);
+            if (cBENewRaceInterface::newRace.cGamePath == 2) {
+                twoPlayer = ReplayMode() == 0;
+            }
+        }
+        int volume = func_00290C40(rider);
+        Unknown0000->OPTS_Open();
+        Unknown0004[Unknown0000->mInst] = bank;
+        Unknown0008[Unknown0000->mInst] = patch;
+        (*Unknown118)->OPTS_Vol(volume);
+        (*Unknown118)->OPTS_Viewport(GetClosestCamera(rider));
+        (*Unknown118)->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Character, rider->getIdentity()));
+        if (rider->isLocalHuman()) {
+            (*Unknown118)->func_002A9988(29.997713f, -1.0f);
+        } else {
+            (*Unknown118)->func_002A9988(100.0f, -1.0f);
+        }
+        (*Unknown118)->OPTS_Position(&rider->getPosition());
+        if (twoPlayer) {
+            (*Unknown118)->mTwoPlayerPan[(*Unknown118)->mInst] = true;
+            (*Unknown118)->mTwoPlayerSide[(*Unknown118)->mInst] = rider->ViewIndex;
+        }
+        int slot = func_002906B8();
+        func_00295628(3, slot, (*Unknown118)->mCounter + 50, 0, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029FCC8__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM

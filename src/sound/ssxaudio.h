@@ -95,7 +95,8 @@ public:
     void func_0029FCC8(cRider* rider);             // long-air speech (unnamed)
     void func_0029FF80(cRider* rider, int unknown);
     // Uses only this; called by most of the rider sound events (unnamed, ~52 callers).
-    void func_002906B8();
+    int func_002906B8();
+    int func_00290C40(cRider* rider); // the volume of a rider's grunts (_Unknown/func_00290C40)
     // A rider finish sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::updateFinishTest calls it with 2.
     void func_002A3C00(cRider* rider, int unknown);
     void BigChallengeBegin(unsigned int missionId); // PSP name
@@ -261,7 +262,11 @@ public:
     int CameraInRange(const t4Vector& position, float range);
     bool InCameraView(const t4Vector& position, float range);
 
-    /* 0x0000 */ char Unknown0000[0x118];
+    // The bank manager, and the bank and patch to play for each level of its play options (func_0029F660).
+    /* 0x0000 */ class cBankManager* Unknown0000;
+    /* 0x0004 */ int* Unknown0004;
+    /* 0x0008 */ int* Unknown0008;
+    /* 0x000C */ char Unknown000C[0x10C];
     // Points at an object (unidentified) whose first member is the bank manager.
     /* 0x0118 */ class cBankManager** Unknown118; // retail loads [0x118][0] to get the bank manager; may be a virtual-base pointer rather than a member
     /* 0x011C */ char Unknown011C[0x3EC];
@@ -270,7 +275,9 @@ public:
     /* 0x0530 */ int Unknown0530;
     /* 0x0534 */ char Unknown0534[0x502C];
     // The speech system (tUnknownSpeechSys, sound/speechsys). Its methods use only its first 0x158 bytes.
-    /* 0x5560 */ char Unknown5560[0x1DC];
+    /* 0x5560 */ char Unknown5560[0x1D4];
+    /* 0x5734 */ int Unknown5734; // the next patch of the in-turn grunts (func_0029F660)
+    /* 0x5738 */ char Unknown5738[0x4];
     /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (func_002A2E50)
     // The speech state, which func_002A4550 clears. Only cSSXAudio's own code uses it, not tUnknownSpeechSys's.
     /* 0x5740 */ int Unknown5740;
