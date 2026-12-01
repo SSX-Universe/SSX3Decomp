@@ -32,6 +32,8 @@
 
 // The overlay menus' option label names, and the labels of a one-option menu (unnamed globals).
 extern const char* D_00441D10[];
+// Declared with 2 entries although up to 5 may be indexed (only [0] is read in retail): an object of 8 bytes or
+// less is small data, which gives retail's gp-relative access. The real size isn't known.
 extern int D_004A2860[2];
 
 // The text func_0020A1A8 returns, and a flag the pause menu clears (unnamed globals).

@@ -664,6 +664,7 @@ vibrationReset__6cRider = 0x00140C68; //type:func
 vibrationBump__6cRiderf = 0x00140C70; //type:func
 vibrationRumble__6cRiderf = 0x00140C78; //type:func
 vibrationUpdate__6cRider = 0x00140C80; //type:func
+GetAttachedRider__6cRider = 0x00140CE0; //type:func
 func_00144068__Fv = 0x00144068; //type:func
 incrementEventTimerTick__3cAI = 0x00144120; //type:func
 getRaceTimeElapsed__3cAI = 0x00144138; //type:func
