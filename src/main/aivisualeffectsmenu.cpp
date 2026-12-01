@@ -1,7 +1,81 @@
 #include "common.h"
 #include "main/aivisualeffectsmenu.h"
+#include "visualfx/avalanche.h"
 
 INCLUDE_ASM("main/aivisualeffectsmenu", __14cAvalancheMenu);
+#ifdef SKIP_ASM
+cAvalancheMenu::cAvalancheMenu()
+    : TitleItem("Avalanche Menu"),
+      SpaceItem(40),
+      EnableItem(0, &cAvalanche::m_Enable, 0, 1, "Enable"),
+      RecalcItem(1, &cAvalanche::m_Recalc, -1, 1, "Recalc"),
+      BrightnessItem(2, &cAvalanche::m_Brightness, 0.0f, 4.0f, "Brightness"),
+      UseLightMapColourItem(3, &cAvalanche::m_UseLightMapColour, 0, 1, "Use Light Map Colour"),
+      UseEndColourItem(4, &cAvalanche::m_UseEndColour, 0, 1, "Use End Colour"),
+      SquareLerpItem(5, &cAvalanche::m_SquareLerp, 0, 1, "Square Lerp Value"),
+      SaveItem(6, &cAvalanche::m_Save, 0, 1, "Save"),
+      LoadItem(7, &cAvalanche::m_Load, 0, 1, "Load"),
+      MinImpactVelocityItem(8, &cAvalanche::m_MinImpactVelocity, 0.0f, 120.0f, "Min Impact Velocity"),
+      RenderEmittersItem(9, &cAvalanche::m_RenderEmitters, 0, 1, "Render Emitters"),
+      RenderLinesItem(10, &cAvalanche::m_RenderLines, 0, 63, "Render N Lines"),
+      TriggerItem(11, &cAvalanche::m_Trigger, -1, 1, "Trigger Avalanche"),
+      UpdateItem(12, &cAvalanche::m_Update, -1, 1, "Update"),
+      UpdateTimeStepItem(13, &cAvalanche::m_UpdateTimeStep, 0.0f, 1.0f, "Update Time Step"),
+      RotationalVelocityScaleItem(14, &cAvalanche::m_RotationalVelocityScale, 0.0f, 1000.0f, "Rotational Velocity Scale"),
+      RandomBounceChanceItem(15, &cAvalanche::m_RandomBounceChance, 0.0f, 1.0f, "Random Bounce Chance"),
+      RandomBounceVelocityScaleXYItem(16, &cAvalanche::m_RandomBounceVelocityScaleXY, 0.0f, 1000.0f, "Random Bounce Velocity Scale XY"),
+      RandomBounceVelocityScaleZItem(17, &cAvalanche::m_RandomBounceVelocityScaleZ, 0.0f, 1000.0f, "Random Bounce Velocity Scale Z"),
+      RandomBounceVelocityScaleItem(18, &cAvalanche::m_RandomBounceVelocityScale, 1.0f, 1000.0f, "Random Bounce Velocity Scale"),
+      AvalancheIdItem(19, &cAvalanche::m_AvalancheId, 0, 1000, "Avalanche Id"),
+      GravityItem(20, &cAvalanche::m_Gravity, 0.0f, 127.0f, "Gravity"),
+      VelocityDampingItem(21, &cAvalanche::m_VelocityDamping, 0.0f, 1.0f, "Velocity Damping"),
+      NormalVelocityScaleItem(22, &cAvalanche::m_NormalVelocityScale, 0.0f, 1.0f, "Normal Velocity Scale"),
+      ForwardVelocityScaleItem(23, &cAvalanche::m_ForwardVelocityScale, 0.0f, 1.0f, "Forward Velocity Scale"),
+      NormalToForwardScaleItem(24, &cAvalanche::m_NormalToForwardScale, 0.0f, 1.0f, "Normal To Forward Scale"),
+      MaxVelocityItem(25, &cAvalanche::m_MaxVelocity, 1.0f, 119.0f, "Max Velocity"),
+      DampingItem(26, &cAvalanche::m_Damping, 0.0f, 1.0f, "Damping"),
+      NumParticlesItem(27, &cAvalanche::m_NumParticles, 1, 1024, "Num Particles"),
+      DefaultSizeItem(28, &cAvalanche::m_DefaultSize, 1.0f, 1000.0f, "Default Size"),
+      PatchColourScaleItem(29, &cAvalanche::m_PatchColourScale, 0.0f, 10.0f, "Patch Colour Scale"),
+      PatchColourScale2Item(30, &cAvalanche::m_PatchColourScale2, 0.0f, 10.0f, "Patch Colour Scale 2"),
+      SeedItem(31, &cAvalanche::m_Seed, -1.0f, 1000.0f, "Seed")
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&EnableItem, -1);
+    addItem(&RecalcItem, -1);
+    addItem(&BrightnessItem, -1);
+    addItem(&UseLightMapColourItem, -1);
+    addItem(&UseEndColourItem, -1);
+    addItem(&SquareLerpItem, -1);
+    addItem(&SaveItem, -1);
+    addItem(&LoadItem, -1);
+    addItem(&MinImpactVelocityItem, -1);
+    addItem(&RenderEmittersItem, -1);
+    addItem(&RenderLinesItem, -1);
+    addItem(&TriggerItem, -1);
+    addItem(&UpdateItem, -1);
+    addItem(&UpdateTimeStepItem, -1);
+    addItem(&RotationalVelocityScaleItem, -1);
+    addItem(&RandomBounceChanceItem, -1);
+    addItem(&RandomBounceVelocityScaleXYItem, -1);
+    addItem(&RandomBounceVelocityScaleZItem, -1);
+    addItem(&RandomBounceVelocityScaleItem, -1);
+    addItem(&AvalancheIdItem, -1);
+    addItem(&GravityItem, -1);
+    addItem(&VelocityDampingItem, -1);
+    addItem(&NormalVelocityScaleItem, -1);
+    addItem(&ForwardVelocityScaleItem, -1);
+    addItem(&NormalToForwardScaleItem, -1);
+    addItem(&MaxVelocityItem, -1);
+    addItem(&DampingItem, -1);
+    addItem(&NumParticlesItem, -1);
+    addItem(&DefaultSizeItem, -1);
+    addItem(&PatchColourScaleItem, -1);
+    addItem(&PatchColourScale2Item, -1);
+    addItem(&SeedItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", __24cAIVisualEffectsMainMenu);
 #ifdef SKIP_ASM
@@ -41,6 +115,9 @@ const char* func_00250AA0(const char* format, ...)
 #endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", _$_14cAvalancheMenu);
+#ifdef SKIP_ASM
+// The implicit destructor (no user-declared one: retail doesn't reset the vtable pointer).
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", func_00250CB0);
 
@@ -61,6 +138,9 @@ void cAvalancheMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", _$_24cAIVisualEffectsMainMenu);
+#ifdef SKIP_ASM
+// The implicit destructor (no user-declared one: retail doesn't reset the vtable pointer).
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", func_00251690);
 

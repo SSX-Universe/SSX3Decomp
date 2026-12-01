@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,928 | 52.48% |
+| Matching | 7,931 | 52.50% |
 | Partial | 215 | 1.42% |
-| Not started | 6,964 | 46.10% |
+| Not started | 6,961 | 46.08% |
 | **Total** | **15,107** | |
 
-Code matched: 1,198,192 of 3,330,556 bytes (35.98%).
+Code matched: 1,200,784 of 3,330,556 bytes (36.05%).
 
 ## Per-file summary
 
@@ -205,6 +205,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `fe/ovstatenewrecord` | 9 | 0 | 5 | 14 |
 | `intersect/worldsphere` | 7 | 2 | 0 | 9 |
+| `main/aivisualeffectsmenu` | 9 | 0 | 3 | 12 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
@@ -260,7 +261,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/fromfrontchasealgo` | 6 | 0 | 0 | 6 |
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
-| `main/aivisualeffectsmenu` | 6 | 0 | 6 | 12 |
 | `object/flexbridgenode` | 4 | 2 | 4 | 10 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
@@ -27273,16 +27273,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/aivisualeffectsmenu`
 
-6 matching, 0 partial, 6 not started (12 total)
+9 matching, 0 partial, 3 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAvalancheMenu::cAvalancheMenu(void)` | Matching | 99.29% | 2032 |
 | `cAIVisualEffectsMainMenu::cAIVisualEffectsMainMenu(void)` | Matching | 96.47% | 136 |
 | `func_00250AA0(const char*, ...)` | Matching | 93.75% | 64 |
 | `cAIVisualEffectsMainMenu::onGainFocus(cMenuSys *)` | Matching | 87.50% | 32 |
 | `cAIVisualEffectsMainMenu::onLoseFocus` | Matching | 87.50% | 32 |
 | `cAvalancheMenu::onGainFocus(cMenuSys *)` | Matching | 87.50% | 32 |
 | `cAvalancheMenu::onLoseFocus` | Matching | 87.50% | 32 |
+| `cAvalancheMenu::~cAvalancheMenu(void)` | Matching | 0.00% | 464 |
+| `cAIVisualEffectsMainMenu::~cAIVisualEffectsMainMenu(void)` | Matching | 0.00% | 96 |
 
 ### `main/crowdman2d`
 
