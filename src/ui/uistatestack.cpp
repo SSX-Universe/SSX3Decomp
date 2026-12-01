@@ -327,21 +327,20 @@ cUIState* cUIStateStack::popToStateInclusive()
 
 INCLUDE_ASM("ui/uistatestack", setVisibleToChain__13cUIStateStackP8cUIStatebT2);
 #ifdef SKIP_ASM
-// 99.71%: retail keeps the loop's bit-field mask in another register. See docs/problematic_functions.md.
 // Shows or hides state and the states under it that have a parent; with includeLast, the one the walk stops
 // at too. States marked for deletion (mode 6 and up) are left alone.
 void cUIStateStack::setVisibleToChain(cUIState* state, bool visible, bool includeLast)
 {
-    if (state) {
-        while (state->mpParentState) {
-            if (state->getMode() < 6) {
-                state->setVisible(visible);
+    cUIState* cur = state;
+    if (cur) {
+        for (; cur->mpParentState; cur = static_cast<cUIState*>(cur->next())) {
+            if (cur->getMode() < 6) {
+                cur->setVisible(visible);
             }
-            state = static_cast<cUIState*>(state->next());
         }
         if (includeLast) {
-            if (state->getMode() < 6) {
-                state->setVisible(visible);
+            if (cur->getMode() < 6) {
+                cur->setVisible(visible);
             }
         }
     }
