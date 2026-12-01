@@ -8,6 +8,10 @@ the retail names to give them:
 
     <unit> <initialiser> <$I stub> <$D stub>        e.g.  main/aivisualeffectsmenu func_00250CB0 func_00251690 func_002516B0
 
+A `-` for a stub means it isn't in this unit's retail code: retail has no $D stub when nothing needs
+destroying, and an _Unknown unit's $I stub may sit in another _Unknown file until the split. Such a symbol
+keeps its random GCC name (objdiff leaves it unpaired).
+
 Usage (from the C++ compile rule, after the strip; obj/current objects only):
     python3 scripts/rename_static_init.py <source .cpp> <object>
 Units without an entry are left untouched, so this is a no-op for them.
@@ -54,8 +58,11 @@ def main():
             renames.append((name, init_stub))
         elif name.startswith("_GLOBAL_$D$"):
             renames.append((name, fini_stub))
-    if len(renames) != 3:
-        sys.exit(f"rename_static_init: {unit} is listed in {TABLE} but {obj} has {len(renames)} of the 3 symbols")
+    wanted = [n for n in entry if n != "-"]
+    renames = [(old, new) for old, new in renames if new != "-"]
+    if len(renames) != len(wanted):
+        sys.exit(f"rename_static_init: {unit} is listed in {TABLE} but {obj} has {len(renames)} of the "
+                 f"{len(wanted)} symbols")
     args = [CROSS + "objcopy"]
     for old, new in renames:
         args += ["--redefine-sym", f"{old}={new}"]

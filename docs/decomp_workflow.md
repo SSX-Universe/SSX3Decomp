@@ -241,6 +241,9 @@ example, when you replace a stub header they included).
   can't pair them with retail's `func_` placeholders. To decompile one, add a line `<unit> <initialiser>
   <$I stub> <$D stub>` to `config/static_inits.txt` and rerun `configure.py -a`. That unit's `obj/current`
   object is then compiled with `scripts/rename_static_init.py`, which gives the three symbols the retail names.
+  Write `-` for a stub the unit's retail code doesn't have: no `$D` stub when nothing needs destroying (e.g.
+  units whose only statics are cfm_sav.h's), and an `_Unknown` initialiser's `$I` stub sitting in another
+  `_Unknown` file until the split.
   Units without a line build exactly as before, and the linked ELF never changes. Shared file statics (such as
   `include/cfm_sav.h`'s colours) are defined only under `SKIP_ASM`.
 - **`bool` is 4 bytes** with this compiler (loads and stores of `bool` members are `lw`/`sw`).
