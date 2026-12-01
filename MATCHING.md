@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,307 | 54.99% |
+| Matching | 8,311 | 55.01% |
 | Partial | 243 | 1.61% |
-| Not started | 6,557 | 43.40% |
+| Not started | 6,553 | 43.38% |
 | **Total** | **15,107** | |
 
-Code matched: 1,301,856 of 3,330,616 bytes (39.09%).
+Code matched: 1,304,304 of 3,330,616 bytes (39.16%).
 
 ## Per-file summary
 
@@ -118,11 +118,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `object/flagnode` | 24 | 0 | 3 | 27 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
+| `replay/replaysaveload` | 24 | 0 | 5 | 29 |
 | `intersect/tree` | 22 | 1 | 1 | 24 |
 | `luno/lunotable` | 23 | 0 | 4 | 27 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
-| `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
@@ -1356,6 +1356,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/strcpy_002C2540` | 1 | 0 | 0 | 1 |
 | `_Unknown/strcpy_002C2580` | 1 | 0 | 0 | 1 |
 | `_Unknown/strlen` | 1 | 0 | 0 | 1 |
+| `_Unknown/t2Vector_ctor` | 1 | 0 | 0 | 1 |
+| `_Unknown/t2Vector_ctor_0021CB70` | 1 | 0 | 0 | 1 |
 | `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
@@ -21614,11 +21616,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/t2Vector_ctor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownHUDRiderPart::tUnknownHUDRiderPart(void)` | Matching | 99.54% | 104 |
 
 ### `_Unknown/t2Vector_ctor_0021CB70`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tRadarRiderInfo::Reset` | Matching | 100.00% | 32 |
 
 ### `_Unknown/tParticleEmitter_ctor`
 
@@ -28332,7 +28342,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tParticleEmitter::setMotion(t4Vector const &, float)` | Partial | 85.00% | 96 |
 | `tParticleEmitter::stopMotion` | Matching | 83.33% | 24 |
 | `tParticleEmitter::stepContinous(float)` | Partial | 81.11% | 216 |
-| `tParticleEmitter::init(int, int, float, float, t4Vector const &, float)` | Partial | 63.29% | 192 |
+| `tParticleEmitter::init(int, int, float, float, t4Vector const &, float)` | Partial | 71.19% | 192 |
 
 ### `render/playerlights`
 
@@ -28644,7 +28654,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replaysaveload`
 
-22 matching, 0 partial, 7 not started (29 total)
+24 matching, 0 partial, 5 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28657,10 +28667,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplayFramePtr::func_00272210` | Matching | 100.00% | 8 |
 | `cReplayFramePtr::func_00272238` | Matching | 100.00% | 8 |
 | `cReplayFramePtr::func_00272240` | Matching | 100.00% | 8 |
+| `func_002722C0` | Matching | 100.00% | 32 |
 | `cReplay::writeHeaderStart` | Matching | 99.97% | 152 |
 | `cReplay::getSaveData(tReplayMemCardBlock **, int &)` | Matching | 98.85% | 384 |
 | `cReplay::load(char *)` | Matching | 98.80% | 336 |
 | `cReplay::writeInput` | Matching | 98.53% | 272 |
+| `func_002718E8` | Matching | 97.79% | 2280 |
 | `cReplay::writePadStart` | Matching | 96.15% | 104 |
 | `cReplay::writePad` | Matching | 96.15% | 104 |
 | `cReplay::writeSetup(char *, int)` | Matching | 95.00% | 80 |
