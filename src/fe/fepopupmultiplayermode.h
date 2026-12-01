@@ -9,6 +9,7 @@ public:
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void* getData(int);
+    virtual bool onLoseTransition();
 
     /* 0x48 */ char mMultiMode;
 };
