@@ -2,8 +2,62 @@
 #include "be/bedbbolt.h"
 #include "realmem.h"
 #include "be/belibrary.h"
+#include "bx/bx.h"
+#include "bx/memman.h"
+#include "filesys.h"
 
 INCLUDE_ASM("be/bedbbolt", func_0014BE70__14cUnknownBoltDB);
+#ifdef SKIP_ASM
+// Reads the tables: the slot count, then each table behind its record count, then the strings, whose
+// fields hold offsets one past their place in the string table.
+void cUnknownBoltDB::func_0014BE70()
+{
+    int size = BXFILE_sizez(D_004A11CC);
+    Unknown000 = new (D_0045A600, 0, 0) char[size];
+    FILE_loadatz(D_004A11CC, Unknown000, size);
+    D_004A11E8 = *reinterpret_cast<int*>(Unknown000);
+    mTotalNumCharBolts = *reinterpret_cast<int*>(Unknown000 + 4);
+    int offset = 8;
+    mpCharBolts = reinterpret_cast<tUnknownCharBolt*>(Unknown000 + offset);
+    offset += mTotalNumCharBolts * sizeof(tUnknownCharBolt);
+    Unknown020 = *reinterpret_cast<int*>(Unknown000 + offset);
+    offset += 4;
+    Unknown008 = reinterpret_cast<tUnknownBoltRecord08*>(Unknown000 + offset);
+    offset += Unknown020 * sizeof(tUnknownBoltRecord08);
+    Unknown024 = *reinterpret_cast<int*>(Unknown000 + offset);
+    offset += 4;
+    Unknown00C = reinterpret_cast<tUnknownBoltRecord0C*>(Unknown000 + offset);
+    offset += Unknown024 * sizeof(tUnknownBoltRecord0C);
+    Unknown028 = *reinterpret_cast<int*>(Unknown000 + offset);
+    offset += 4;
+    Unknown010 = reinterpret_cast<tUnknownBoltRecord0C*>(Unknown000 + offset);
+    offset += Unknown028 * sizeof(tUnknownBoltRecord0C);
+    offset += 4;
+    Unknown014 = Unknown000 + offset;
+    if (D_004A11E8 & 1) {
+        D_004A11E8++;
+    }
+    for (int i = 0; i < mTotalNumCharBolts; i++) {
+        if (mpCharBolts[i].mName) {
+            mpCharBolts[i].mName = Unknown014 + (reinterpret_cast<int>(mpCharBolts[i].mName) - 1);
+        }
+        if (mpCharBolts[i].Unknown28) {
+            mpCharBolts[i].Unknown28 = Unknown014 + (reinterpret_cast<int>(mpCharBolts[i].Unknown28) - 1);
+        }
+        if (mpCharBolts[i].Unknown2C) {
+            mpCharBolts[i].Unknown2C = Unknown014 + (reinterpret_cast<int>(mpCharBolts[i].Unknown2C) - 1);
+        }
+        if (mpCharBolts[i].Unknown30) {
+            mpCharBolts[i].Unknown30 = Unknown014 + (reinterpret_cast<int>(mpCharBolts[i].Unknown30) - 1);
+        }
+        for (int j = 0; j < 4; j++) {
+            if (mpCharBolts[i].Unknown18[j]) {
+                mpCharBolts[i].Unknown18[j] = Unknown014 + (reinterpret_cast<int>(mpCharBolts[i].Unknown18[j]) - 1);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/bedbbolt", func_0014C068);
 
@@ -253,7 +307,7 @@ int cUnknownBoltDB::func_0014D368(tUnknownCharBolt* bolt)
         for (; i < end; i++) {
             tUnknownCharBolt* other = &bolts[i];
             if (other->BoltID == bolt->BoltID && other->Unknown01 == bolt->Unknown01 &&
-            other->Unknown28 == bolt->Unknown28 && other->Unknown18 == bolt->Unknown18 &&
+            other->Unknown28 == bolt->Unknown28 && other->Unknown18[0] == bolt->Unknown18[0] &&
             other->Unknown2C == bolt->Unknown2C) {
                 index = i;
                 break;
