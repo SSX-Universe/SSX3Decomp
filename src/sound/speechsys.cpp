@@ -85,7 +85,8 @@ cSpeechInstance::cSpeechInstance(int index, int stream, int unknown1, int unknow
         mSlots[i].mData = 0;
         mSlots[i].mLoaded = 0;
     }
-    D_004A37B4->mStreamSys->func_002AA910(mStream, unknown2, 0, 0x20000);
+    // unknown2 is the stream's volume control
+    D_004A37B4->mStreamSys->STREAM_Create(mStream, reinterpret_cast<float*>(unknown2), 0, 0x20000);
     func_002B0088(index, unknown1, unknown3);
 }
 #endif

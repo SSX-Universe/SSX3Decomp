@@ -128,6 +128,9 @@ int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status);
 void SNDSTRM_pitchmult(int handle, int pitch);
 void SNDSTRM_setazimuth(int handle, int azimuth, int elevation);
 void SNDSTRM_purge(int handle);
+int SNDSTRM_overhead(int requests, int priority);
+// Creates a stream in buffer; returns its handle.
+int func_003B7818(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size);
 int func_003B7838(int handle);                                             // destroys a stream
 int func_003B78D8(int handle, int priority, const char* name, int offset); // queues a file
 int func_003B7B48(int handle, tUnknownStreamStatus* status);
