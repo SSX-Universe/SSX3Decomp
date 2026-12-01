@@ -2,6 +2,19 @@
 #include "world/worldcache.h"
 #include "bx/appman.h"
 #include "world/worldview.h"
+#include "render/graphicsman.h"
+#include "eamath.h"
+#include <string.h>
+
+#ifdef SKIP_ASM
+// The PSP build's tBoundBox::isOverlaping(const t4Vector&, const t4Vector&), touching included. It belongs in
+// include/vector.h beside the t3Vector one, whose comparisons load the other way round.
+static inline bool isOverlaping(const tBoundBox& box, const t4Vector& min, const t4Vector& max)
+{
+    return box.MinPoint.x <= max.x && box.MaxPoint.x >= min.x && box.MinPoint.y <= max.y && box.MaxPoint.y >= min.y
+        && box.MinPoint.z <= max.z && box.MaxPoint.z >= min.z;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", __10cWorldView);
 #ifdef SKIP_ASM
@@ -97,6 +110,70 @@ void cWorldView::reset()
 #endif
 
 INCLUDE_ASM("world/worldview", update__10cWorldView);
+#ifdef SKIP_ASM
+// Moves every section on through its load states, then refreshes the stream focuses. The sky sections get the
+// small memory blocks.
+void cWorldView::update()
+{
+    if (!mp_Hdr) {
+        return;
+    }
+    m_uiNumSectionsLoaded = 0;
+    m_uiNumSectionsActive = 0;
+    for (unsigned int i = 0; i < mp_Hdr->m_uiNumSections; i++) {
+        switch (mp_SectionState[i].state) {
+        case kSection_Empty:
+            break;
+        case kSection_LoadQueue:
+            if (strncmp(mp_Section[i].m_sSectionName, "ASKY", 4) == 0
+                || strncmp(mp_Section[i].m_sSectionName, "BSKY", 4) == 0
+                || strncmp(mp_Section[i].m_sSectionName, "CSKY", 4) == 0
+                || strncmp(mp_Section[i].m_sSectionName, "DSKY", 4) == 0
+                || strncmp(mp_Section[i].m_sSectionName, "ESKY", 4) == 0) {
+                mp_WorldCache->activateSectionMem(i, kWBlockMem_16k);
+            } else {
+                mp_WorldCache->activateSectionMem(i, kWBlockMem_128k);
+            }
+            mp_WorldCache->touchPage(mp_Section[i].m_iGlobalHull, mp_SectionState[i].priority);
+            mp_WorldCache->setPageLock(mp_Section[i].m_iGlobalHull, true);
+            mp_SectionState[i].state = kSection_Loading;
+            break;
+        case kSection_Loading:
+            if (mp_WorldCache->isPageLoaded(mp_Section[i].m_iGlobalHull)) {
+                mp_SectionState[i].state = kSection_Loaded;
+                D_004A5B80->UnknownVirtual102(i);
+            }
+            break;
+        case kSection_UnLoading:
+            if (mp_WorldCache->isPageEmpty(mp_Section[i].m_iGlobalHull)) {
+                bool isEmpty = true;
+                recursiveIsEmptyPages(mp_Section[i].m_pRootNode, isEmpty);
+                if (isEmpty) {
+                    mp_SectionState[i].state = kSection_Empty;
+                    mp_WorldCache->deactivateSectionMem(i);
+                    func_003AD1A8();
+                }
+            }
+            break;
+        case kSection_Loaded:
+            m_uiNumSectionsLoaded++;
+            break;
+        case kSection_Active:
+            m_uiNumSectionsLoaded++;
+            m_uiNumSectionsActive++;
+            break;
+        case kSection_UnLoadQueue:
+            mp_WorldCache->flushPage(mp_Section[i].m_iGlobalHull);
+            recursiveFlushPages(mp_Section[i].m_pRootNode);
+            mp_SectionState[i].state = kSection_UnLoading;
+            break;
+        }
+    }
+    for (int focus = 0; focus < kStreamFocus_Num; focus++) {
+        refreshStreamFocus(static_cast<eStreamFocusID>(focus));
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldview", recursiveFlushPages__10cWorldViewP10tBxBSPNode);
 #ifdef SKIP_ASM
@@ -304,9 +381,28 @@ bool cWorldView::activateSection(unsigned int section)
 }
 #endif
 
-INCLUDE_ASM("world/worldview", func_003A9A48);
+INCLUDE_ASM("world/worldview", deactivateSection__10cWorldViewUi);
+#ifdef SKIP_ASM
+// Makes an active section just loaded again. Fails for a section that doesn't exist.
+bool cWorldView::deactivateSection(unsigned int section)
+{
+    if (mp_Hdr != 0 && section < mp_Hdr->m_uiNumSections) {
+        if (mp_SectionState[section].state == kSection_Active) {
+            mp_SectionState[section].state = kSection_Loaded;
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("world/worldview", func_003A9A90);
+INCLUDE_ASM("world/worldview", getWorldBoundBox__10cWorldView);
+#ifdef SKIP_ASM
+const tBoundBox* cWorldView::getWorldBoundBox()
+{
+    return &m_WorldBoundBox;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", getHull__C10cWorldViewUi);
 #ifdef SKIP_ASM
@@ -324,9 +420,54 @@ unsigned int cWorldView::getNumHull() const
 }
 #endif
 
-INCLUDE_ASM("world/worldview", func_003A9AC0);
+INCLUDE_ASM("world/worldview", isBoxValid__10cWorldViewRC9tBoundBox);
+#ifdef SKIP_ASM
+// True when every page the box needs is loaded: the first section's global hull (if it has chunks) and the
+// pages of each active section's tree.
+bool cWorldView::isBoxValid(const tBoundBox& box)
+{
+    cWorldCache* cache = mp_WorldCache;
+    if (mp_Hulls[mp_Section->m_iGlobalHull].m_uiNumChunk != 0
+        && !cache->isPageLoaded(mp_Section->m_iGlobalHull)) {
+        return false;
+    }
+    bool valid = true;
+    for (unsigned int i = 0; i < mp_Hdr->m_uiNumSections; i++) {
+        if (mp_SectionState[i].state == kSection_Active) {
+            recursiveIsValid(mp_Section[i].m_pRootNode, box, valid);
+        }
+    }
+    return valid;
+}
+#endif
 
-INCLUDE_ASM("world/worldview", func_003A9BB8);
+INCLUDE_ASM("world/worldview", recursiveIsValid__10cWorldViewP10tBxBSPNodeRC9tBoundBoxRb);
+#ifdef SKIP_ASM
+// Clears valid if a page under node that the box touches isn't loaded.
+void cWorldView::recursiveIsValid(tBxBSPNode* node, const tBoundBox& box, bool& valid)
+{
+    if (!valid) {
+        return;
+    }
+    if (isOverlaping(box, node->m_v4BoxMin, node->m_v4BoxMax)) {
+        if (node->m_pHull) {
+            if (!mp_WorldCache->isPageLoaded(node->m_pHull->m_uiHullIndex)) {
+                valid = false;
+                return;
+            }
+        }
+        if (node->m_pFront && node->m_v4SplitPlaneIn * box.MinPoint < 0.0f) {
+            recursiveIsValid(node->m_pFront, box, valid);
+            if (!valid) {
+                return;
+            }
+        }
+        if (node->m_pBack && node->m_v4SplitPlaneOut * box.MaxPoint < 0.0f) {
+            recursiveIsValid(node->m_pBack, box, valid);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldview", refreshStreamFocus__10cWorldView14eStreamFocusID);
 #ifdef SKIP_ASM
@@ -348,7 +489,121 @@ void cWorldView::refreshStreamFocus(eStreamFocusID id)
 }
 #endif
 
-INCLUDE_ASM("world/worldview", func_003A9E50);
+INCLUDE_ASM("world/worldview", getDistanceToBox__10cWorldViewRC8t4VectorN21);
+#ifdef SKIP_ASM
+// The distance from a point to a box, or -1 when the point is inside it. Outside along one axis only, it is
+// that axis's difference; otherwise the length over the axes that are outside.
+float cWorldView::getDistanceToBox(const t4Vector& point, const t4Vector& min, const t4Vector& max)
+{
+    bool insideX = min.x <= point.x && point.x <= max.x;
+    bool insideY = min.y <= point.y && point.y <= max.y;
+    bool insideZ = min.z <= point.z && point.z <= max.z;
+    if (insideX && insideY && insideZ) {
+        return -1.0f;
+    }
+    float distance = 0.0f;
+    bool useX = false;
+    bool useY = false;
+    bool useZ = false;
+    bool square = false;
+    if (insideX) {
+        if (insideY) {
+            useZ = true;
+        } else if (insideZ) {
+            useY = true;
+        } else {
+            useY = true;
+            useZ = true;
+            square = true;
+        }
+    } else if (insideY) {
+        if (insideZ) {
+            useX = true;
+        } else {
+            useX = true;
+            useZ = true;
+            square = true;
+        }
+    } else if (insideZ) {
+        useX = true;
+        useY = true;
+        square = true;
+    } else {
+        useX = true;
+        useY = true;
+        useZ = true;
+        square = true;
+    }
+    if (useX) {
+        float delta = point.x - max.x;
+        if (delta < 0.0f) {
+            delta = min.x - point.x;
+        }
+        distance += square ? delta * delta : delta;
+    }
+    if (useY) {
+        float delta = point.y - max.y;
+        if (delta < 0.0f) {
+            delta = min.y - point.y;
+        }
+        distance += square ? delta * delta : delta;
+    }
+    if (useZ) {
+        float delta = point.z - max.z;
+        if (delta < 0.0f) {
+            delta = min.z - point.z;
+        }
+        distance += square ? delta * delta : delta;
+    }
+    if (square) {
+        distance = EA::Math::fSqrt(distance);
+    }
+    return distance;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", recursiveTreeFocus__10cWorldViewP10tBxBSPNode14eStreamFocusIDb);
+#ifdef SKIP_ASM
+// Touches the pages near a stream focus (the nearer, the higher the priority) and shrinks the focus's safe
+// radii to the nearest page that isn't loaded yet.
+void cWorldView::recursiveTreeFocus(tBxBSPNode* node, eStreamFocusID id, const bool active)
+{
+    if (isOverlaping(m_StreamFocus[id].m_FocusBox, node->m_v4BoxMin, node->m_v4BoxMax)) {
+        if (node->m_pHull) {
+            float distance = getDistanceToBox(m_StreamFocus[id].m_v4LoadPos, node->m_v4BoxMin, node->m_v4BoxMax);
+            float safeRadius = m_StreamFocus[id].m_fSafeRadius;
+            float priority;
+            if (distance < 0.0f) {
+                priority = 0.8f;
+                if (!mp_WorldCache->isPageLoaded(node->m_pHull->m_uiHullIndex)) {
+                    safeRadius = 0.0f;
+                }
+            } else {
+                if (m_StreamFocus[id].m_fLoadRadius < distance) {
+                    return;
+                }
+                priority = (1.0f - distance / m_StreamFocus[id].m_fLoadRadius) * 0.8f;
+                if (distance < safeRadius) {
+                    if (!mp_WorldCache->isPageLoaded(node->m_pHull->m_uiHullIndex)) {
+                        safeRadius = distance;
+                    }
+                }
+            }
+            if (active) {
+                m_StreamFocus[id].m_fSafeRadius = safeRadius;
+            }
+            if (safeRadius < m_StreamFocus[id].m_fSafeTestRadius) {
+                m_StreamFocus[id].m_fSafeTestRadius = safeRadius;
+            }
+            mp_WorldCache->touchPage(node->m_pHull->m_uiHullIndex, priority);
+        }
+        if (node->m_pFront && node->m_v4SplitPlaneIn * m_StreamFocus[id].m_FocusBox.MinPoint < 0.0f) {
+            recursiveTreeFocus(node->m_pFront, id, active);
+        }
+        if (node->m_pBack && node->m_v4SplitPlaneOut * m_StreamFocus[id].m_FocusBox.MaxPoint < 0.0f) {
+            recursiveTreeFocus(node->m_pBack, id, active);
+        }
+    }
+}
+#endif
 

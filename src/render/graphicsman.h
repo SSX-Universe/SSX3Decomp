@@ -360,7 +360,7 @@ public:
     virtual void UnknownVirtual99();
     virtual void UnknownVirtual100();
     virtual void UnknownVirtual101();
-    virtual void UnknownVirtual102();
+    virtual void UnknownVirtual102(unsigned int section); // cWorldView::update: a section has loaded
     virtual void UnknownVirtual103();
     virtual void UnknownVirtual104();
     virtual void UnknownVirtual105();
