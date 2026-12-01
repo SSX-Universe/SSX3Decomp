@@ -129,6 +129,7 @@ public:
     void func_002B3D80(signed char value, float seconds);
     int func_002B3E20(cController& controller, cMonitorInstance* instance); // the fade's monitor callback
     void func_002B3EB0(); // clears the played-song counts
+    void func_002B3EE8(const char* song);
     void func_002B4070(unsigned long songs); // marks each song in the mask as played
     void func_002B41E8(int a, int group); // steps CurrentSong back
     void func_002B43D8();
@@ -179,7 +180,7 @@ public:
     /* 0x3F0 */ int CurrentSong;
     /* 0x3F4 */ char Unknown3F4[0x4];
     /* 0x3F8 */ unsigned long PlayedSongMask;
-    /* 0x400 */ char Unknown400[0x8];
+    /* 0x400 */ unsigned long Unknown400; // a copy of PlayedSongMask (cSSXAudio::func_00289520)
     /* 0x408 */ tUnknownMusicStream* Unknown408;
     /* 0x40C */ float Unknown40C; // volume fade: step per call,
     /* 0x410 */ float Unknown410; // current volume

@@ -540,7 +540,7 @@ void cMusicSys::func_002B3EB0()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B3EE8);
+INCLUDE_ASM("sound/musicsys", func_002B3EE8__9cMusicSysPCc);
 
 INCLUDE_ASM("sound/musicsys", func_002B3FE8__9cMusicSysi);
 #ifdef SKIP_ASM

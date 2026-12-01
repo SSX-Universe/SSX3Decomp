@@ -25,3 +25,9 @@ cController at 0x0", so the PS2 classes differ; the PS2 cRiderHandler groundwork
 follow. Next steps: identify func_002AB200's class (its own constructor body and vtable), the subobject at
 ~0x5560, then declare the classes with `virtual public` bases so GCC 2.95 emits the same pointer slots, and
 check with the constructor plus SSXAUDIO_Init/DeInit.
+
+**Mangling (bulletin 136):** our EE GCC 2.95.3 puts the in-charge int into a constructor's mangled name when the
+class has virtual bases (`cVirt(int, int)` with a virtual base gives `__5cVirtiii` and passes 1 in a1). So retail's
+constructor is `__9cSSXAudioiii14eSOUNDDEF_MODE`: in-charge, then (int, int, eSOUNDDEF_MODE). The PSP name has one
+`i` fewer. SSXAUDIO_Init passes a1 = 1; until the bases are declared, the in-charge int is written out as an
+explicit parameter. The older `ii14e` name in the text above is the same function.
