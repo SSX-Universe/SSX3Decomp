@@ -134,7 +134,7 @@ void cMoviePlayer::syncPlay()
         if (mbReDraw) {
             m_pVd->func_00254DA0();
         } else {
-            m_pVd->unknownSlot4(mpCurrFrame);
+            m_pVd->func_00254C48(mpCurrFrame);
         }
         D_004A5B80->DrawFrame();
         SYNCTASK_run(0);
@@ -177,7 +177,7 @@ void cMoviePlayer::asyncRender(bool skip)
         if (skip || mbPaused || (!mbNewFrame && mbReDraw) || mbMovieFinished) {
             m_pVd->func_00254DA0();
         } else {
-            m_pVd->unknownSlot4(mpCurrFrame);
+            m_pVd->func_00254C48(mpCurrFrame);
             mbNewFrame = false;
         }
     }

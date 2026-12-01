@@ -16,7 +16,7 @@ struct VIDEO_DRIVER {
     virtual ~VIDEO_DRIVER();
     virtual void func_002543F0(float x, float y, float z) = 0;
     virtual void func_00254400(float x, float y) = 0;
-    virtual void unknownSlot4(FRAME* frame) = 0; // cMoviePlayer::asyncRender passes the new frame
+    virtual void func_00254C48(FRAME* frame) = 0; // cMoviePlayer::asyncRender passes the new frame
     virtual void func_00254DA0() = 0;
     virtual void CompleteDraw();
 };
