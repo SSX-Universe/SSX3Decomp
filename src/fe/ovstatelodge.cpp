@@ -428,6 +428,15 @@ int cFEStateBuyAttrib::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onPopupEvent__17cFEStateBuyAttribP8cUIStateUi);
+#ifdef SKIP_ASM
+// The purchase popup was accepted.
+void cFEStateBuyAttrib::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    if (event == 0x16 && static_cast<cUIStateBuyPopup*>(popup)->mAccept) {
+        func_001F5300();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__17cFEStateBuyAttribP8cUIThingUi);
 
@@ -531,7 +540,7 @@ void cFEStateBuyAttrib::updateBank()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F5300);
+INCLUDE_ASM("fe/ovstatelodge", func_001F5300__17cFEStateBuyAttrib);
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F54A8__Fv);
 #ifdef SKIP_ASM
@@ -689,11 +698,35 @@ INCLUDE_ASM("fe/ovstatelodge", func_001F60E0__19cFEStateCareerStats);
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F6490__19cFEStateCareerStats);
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F6840);
+INCLUDE_ASM("fe/ovstatelodge", func_001F6840__19cFEStateCareerStatsPCcT1);
+#ifdef SKIP_ASM
+void cFEStateCareerStats::func_001F6840(const char* name, const char* text)
+{
+    cUIText* widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+    if (widget) {
+        widget->setAsciiString(text);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", setupRidersBest__19cFEStateCareerStats);
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F6EE0);
+INCLUDE_ASM("fe/ovstatelodge", func_001F6EE0__19cFEStateCareerStatsUiii);
+#ifdef SKIP_ASM
+int cFEStateCareerStats::func_001F6EE0(unsigned int bits, int n, int count)
+{
+    int found = -1;
+    for (int i = 0; i < count; i++) {
+        if (bits & (1 << i)) {
+            found++;
+            if (found == n) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F6F30__19cFEStateCareerStats);
 
