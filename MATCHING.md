@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,782 | 51.51% |
-| Partial | 197 | 1.30% |
-| Not started | 7,128 | 47.18% |
+| Matching | 7,789 | 51.56% |
+| Partial | 200 | 1.32% |
+| Not started | 7,118 | 47.12% |
 | **Total** | **15,107** | |
 
-Code matched: 1,141,744 of 3,330,556 bytes (34.28%).
+Code matched: 1,145,224 of 3,330,556 bytes (34.39%).
 
 ## Per-file summary
 
@@ -36,7 +36,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 105 | 3 | 3 | 111 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
 | `camera/script/scriptcontroller` | 96 | 0 | 6 | 102 |
-| `sound/ssxSpeech` | 90 | 4 | 8 | 102 |
+| `sound/ssxSpeech` | 92 | 4 | 6 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
@@ -47,6 +47,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
 | `fe/fememcard` | 64 | 0 | 3 | 67 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
+| `render/ps2graphicsman` | 56 | 7 | 67 | 130 |
 | `sound/ssxAudio` | 61 | 2 | 20 | 83 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
 | `fe/festatenetmainmenu` | 56 | 3 | 29 | 88 |
@@ -54,7 +55,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/visualeffectsmenu` | 58 | 0 | 22 | 80 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
 | `fe/ovstatemap` | 53 | 3 | 3 | 59 |
-| `render/ps2graphicsman` | 51 | 4 | 75 | 130 |
 | `replay/replay` | 53 | 2 | 0 | 55 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
 | `sound/streamsys` | 51 | 0 | 6 | 57 |
@@ -29040,12 +29040,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-51 matching, 4 partial, 75 not started (130 total)
+56 matching, 7 partial, 67 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2GraphicsMan::SetDisplayMode(int, int, int, int, int, int)` | Matching | 100.00% | 88 |
 | `cPS2GraphicsMan::SetDTV(bool)` | Matching | 100.00% | 64 |
+| `cPS2GraphicsMan::PushViewport` | Matching | 100.00% | 432 |
+| `cPS2GraphicsMan::func_00376938(float, float, float, float)` | Matching | 100.00% | 312 |
+| `cPS2GraphicsMan::SetViewportWindow(float, float, float, float, bool)` | Matching | 100.00% | 288 |
 | `cPS2GraphicsMan::GetViewportFOV` | Matching | 100.00% | 24 |
 | `cPS2GraphicsMan::GetViewportPerspective(float &, float &, float &)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::SetTVDisplayFormat(tTVDisplayFormat const &)` | Matching | 100.00% | 48 |
@@ -29061,7 +29064,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_00382688` | Matching | 100.00% | 88 |
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
 | `cPS2GraphicsMan::func_00389118` | Matching | 100.00% | 72 |
+| `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
 | `cGridMesh::~cGridMesh(void)` | Matching | 99.17% | 48 |
+| `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
 | `cPS2GraphicsMan::func_0037C638` | Matching | 98.28% | 232 |
 | `cPS2GraphicsMan::func_0037C570(tRGB const &)` | Matching | 98.00% | 200 |
 | `cPS2GraphicsMan::func_00386D10(tUnknownStrip const *, int, int, int, bool, float, float)` | Matching | 97.92% | 192 |
@@ -29072,8 +29077,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_00383770(int, int, int, int, int)` | Matching | 97.37% | 152 |
 | `cLineBuilder::func_00384DC0` | Matching | 97.22% | 144 |
 | `cLineBuilder::func_003850A8(tUnknownLineVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
+| `cPS2GraphicsMan::RestoreFrameLock` | Partial | 97.20% | 536 |
 | `cPS2GraphicsMan::GetViewportWindow` | Matching | 96.88% | 128 |
 | `cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 96.15% | 104 |
+| `cPS2GraphicsMan::LockFrameToTexture(int, bool)` | Partial | 95.98% | 264 |
+| `cPS2GraphicsMan::ShadowClearLockTexture(int, tARGB const &)` | Partial | 95.83% | 264 |
 | `cPS2GraphicsMan::func_003825F8` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::func_0037BD38(int, int)` | Matching | 95.42% | 96 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
@@ -30433,7 +30441,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSpeech`
 
-90 matching, 4 partial, 8 not started (102 total)
+92 matching, 4 partial, 6 not started (102 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30459,6 +30467,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A3B18(cRider *, int)` | Matching | 99.98% | 232 |
 | `cSSXAudio::func_002A3C00(cRider *, int)` | Matching | 99.98% | 232 |
 | `cSSXAudio::func_002A23D0(int)` | Matching | 99.98% | 224 |
+| `cSSXAudio::func_002A02D8(cRider *)` | Matching | 99.98% | 648 |
 | `cSSXAudio::func_002A2188` | Matching | 99.98% | 216 |
 | `cSSXAudio::func_002A2860(int)` | Matching | 99.98% | 216 |
 | `cSSXAudio::func_002A2938` | Matching | 99.98% | 216 |
@@ -30474,6 +30483,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A2DA0(int)` | Matching | 99.98% | 176 |
 | `cSSXAudio::func_002A45C0` | Matching | 99.97% | 160 |
 | `cSSXAudio::func_002A34D0(cRider *, bool, int)` | Matching | 99.85% | 568 |
+| `cSSXAudio::func_0029FF80(cRider *, int)` | Matching | 99.52% | 856 |
 | `cSSXAudio::func_002A49E8` | Matching | 99.25% | 80 |
 | `cSSXAudio::func_002A0E70(cRider *, int)` | Matching | 99.07% | 440 |
 | `cSSXAudio::func_002A43B8` | Matching | 99.02% | 408 |
