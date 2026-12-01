@@ -766,6 +766,62 @@ void cKeyboardPopup::updateEdit(bool flag)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", updateViewable__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Picks the part of the string that fits the entry box, scrolling from the start (or, with flag, from the
+// end), and shows the arrows for the text left out.
+void cKeyboardPopup::updateViewable(bool flag)
+{
+    if (strlen(mszEditString)) {
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterValue")));
+        int length = miViewableEndIndex - miViewableStartIndex;
+        strncpy(mszViewableString, &mszEditString[miViewableStartIndex], length);
+        mszViewableString[length] = 0;
+        tRect rect;
+        setScale(text);
+        text->getFont()->textExtent(mszViewableString, &rect, false);
+
+        float width = mvSizeEnter.x;
+        if (miCursorPos == strlen(mszEditString)) {
+            width -= mvSizeCursor.x;
+            if (width < rect.W) {
+                if (flag) {
+                    width += mvSizeCursor.x;
+                }
+            }
+        }
+        while (width < rect.W) {
+            if (flag) {
+                miViewableEndIndex--;
+            } else {
+                miViewableStartIndex++;
+            }
+            length = miViewableEndIndex - miViewableStartIndex;
+            strncpy(mszViewableString, &mszEditString[miViewableStartIndex], length);
+            mszViewableString[length] = 0;
+            setScale(text);
+            text->getFont()->textExtent(mszViewableString, &rect, false);
+        }
+        while (rect.W < mvSizeEnter.x - mvSizeCursor.x && miViewableEndIndex < miMaxCharacters) {
+            miViewableEndIndex++;
+            length = miViewableEndIndex - miViewableStartIndex;
+            strncpy(mszViewableString, &mszEditString[miViewableStartIndex], length);
+            mszViewableString[length] = 0;
+            setScale(text);
+            text->getFont()->textExtent(mszViewableString, &rect, false);
+        }
+    } else {
+        mszViewableString[0] = 0;
+    }
+    cUIThing* arrow = mpScreen->getObjectByHashName(GetHashValue32("ExtendCursorLeft"));
+    arrow->setVisible(miViewableStartIndex != 0);
+    arrow = mpScreen->getObjectByHashName(GetHashValue32("ExtendCursorRight"));
+    if (strlen(mszEditString)) {
+        arrow->setVisible(miViewableEndIndex < strlen(mszEditString));
+    } else {
+        arrow->setVisible(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", updateCursor__14cKeyboardPopup);
 #ifdef SKIP_ASM

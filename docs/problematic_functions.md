@@ -1302,3 +1302,10 @@ Same code. Two differences:
   nash::Nash::intersect) and the exit/enter processing are the same.
 - **Tried:** member assignment of the callback (98.4%, kept), an aggregate initialiser (93.2%), the aggregate
   after a nash local (93.8%).
+
+## fe/fefullkeyboard: updateViewable__14cKeyboardPopupb (97.73%)
+The only code difference is the scroll loop's end test, in both copies of the rotated loop condition. Retail loads
+miViewableEndIndex into v0, copies it to a0, then does `slt v0, v0, v1`; ours loads it into v1 and needs no copy
+(which also leaves ee-as adding a short-loop nop). Tried: a local for the end index (several forms), reversed and
+negated comparisons, ++ / += forms and one combined while condition. All give the same code or worse.
+
