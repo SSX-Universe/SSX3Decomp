@@ -510,6 +510,193 @@ cCubicSplineInterpolant* func_001635F0()
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateAirCam__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
+#ifdef SKIP_ASM
+// Set while the air camera's curves run, with the two curves they read (unnamed debug globals; see
+// func_001635E8/func_001635F0 above).
+extern int D_004A1288;
+
+// Adds the jump camera's vertical swoop: at take-off builds height curves for the look-at point and the eye (13 keys
+// over 4 s for a full air, the same keys stretched over the predicted air time once it is known), plays them while
+// airborne and lets them decay by AirExitSmoothness after landing. fullScalar scales the full-air curves, blendTime is
+// how long the air curves take to take over from them, amplitude scales both and exitSmoothness is the landing decay
+// after long airs.
+void cLookAtChaseAlgorithm::updateAirCam(const cChaseSetup& setup, float fullScalar, float blendTime, float amplitude,
+                                         float exitSmoothness)
+{
+    float dist = ~(CamTargetPos - Position);
+    if (setup.Airborne && !DoingHalfPipeCam) {
+        float start = 0.0f;
+        if (--AirCamSetupCountdown > 0 && Target->isAirPredictorDone()) {
+            start = (16 - AirCamSetupCountdown) * (1.0f / 60.0f);
+            AirCamSetupCountdown = 0;
+        }
+        if (AirCamSetupCountdown == 14) {
+            FullAirCamTimeInAir = 1.0f / 60.0f;
+            float jump = rampStep(300.0f, 500.0f, Target->getVerticalJump());
+            float amp = amplitude * fullScalar * jump;
+            VerticalJumpFactor = jump;
+            if (0.0f < amp) {
+                FullAirTargetSpline.initAsNatural(13);
+                FullAirTargetSpline.addPoint(0.0f, 0.0f);
+                FullAirTargetSpline.addPoint(0.33f, amp * -121.13467f);
+                FullAirTargetSpline.addPoint(0.66f, amp * -217.74011f);
+                FullAirTargetSpline.addPoint(0.99888545f, amp * -254.97467f);
+                FullAirTargetSpline.addPoint(1.33f, amp * -250.59221f);
+                FullAirTargetSpline.addPoint(1.66f, amp * -193.38156f);
+                FullAirTargetSpline.addPoint(2.0f, amp * -63.029514f);
+                FullAirTargetSpline.addPoint(2.33f, amp * 110.80419f);
+                FullAirTargetSpline.addPoint(2.66f, amp * 307.4677f);
+                FullAirTargetSpline.addPoint(3.0f, amp * 496.44952f);
+                FullAirTargetSpline.addPoint(3.33f, amp * 689.6501f);
+                FullAirTargetSpline.addPoint(3.66f, amp * 820.5334f);
+                FullAirTargetSpline.addPoint(4.0f, amp * 849.3922f);
+                FullAirPositionSpline.initAsNatural(13);
+                FullAirPositionSpline.addPoint(0.0f, 0.0f);
+                FullAirPositionSpline.addPoint(0.33f, amp * -22.06366f);
+                FullAirPositionSpline.addPoint(0.66f, amp * -34.630375f);
+                FullAirPositionSpline.addPoint(1.0f, amp * 13.823331f);
+                FullAirPositionSpline.addPoint(1.3290001f, amp * 92.12851f);
+                FullAirPositionSpline.addPoint(1.6595f, amp * 213.19124f);
+                FullAirPositionSpline.addPoint(2.0000672f, amp * 383.46198f);
+                FullAirPositionSpline.addPoint(2.3337116f, amp * 624.283f);
+                FullAirPositionSpline.addPoint(2.6603856f, amp * 813.0821f);
+                FullAirPositionSpline.addPoint(3.0f, amp * 977.6587f);
+                FullAirPositionSpline.addPoint(3.33f, amp * 1070.9467f);
+                FullAirPositionSpline.addPoint(3.6596754f, amp * 1104.7699f);
+                FullAirPositionSpline.addPoint(4.0f, amp * 1131.4308f);
+                AirCamMaxTime = 4.0f;
+                ApplyingFullAirFunc = true;
+                AirSplineScalar = 1.0f;
+                AirTimeScalar = 1.0f;
+                HitGroundSinceStartingAirFunc = false;
+            }
+        }
+        if (AirCamSetupCountdown == 0) {
+            AirCamTimeInAir = start;
+            float totalTime = Target->getTotalAirTime();
+            float airTime = totalTime * 0.25f;
+            float weight; // smoothStep(1.7, 2.8, totalTime) in the PSP build
+            if (1.7f <= totalTime) {
+                if (totalTime <= 2.8f) {
+                    float t = (totalTime - 1.7f) / (2.8f - 1.7f);
+                    float tSquared = t * t;
+                    weight = tSquared * 3.0f - (t + t) * tSquared;
+                    if (weight > 1.0f) {
+                        weight = 1.0f;
+                    }
+                } else {
+                    weight = 1.0f;
+                }
+            } else {
+                weight = 0.0f;
+            }
+            float amp = weight * amplitude * VerticalJumpFactor;
+            if (0.0f < amp) {
+                AirTargetSpline.initAsNatural(13);
+                AirTargetSpline.addPoint(0.0f, 0.0f);
+                AirTargetSpline.addPoint(airTime * 0.33f, amp * -121.13467f);
+                AirTargetSpline.addPoint(airTime * 0.66f, amp * -217.74011f);
+                AirTargetSpline.addPoint(airTime * 0.99888545f, amp * -254.97467f);
+                AirTargetSpline.addPoint(airTime * 1.33f, amp * -250.59221f);
+                AirTargetSpline.addPoint(airTime * 1.66f, amp * -193.38156f);
+                AirTargetSpline.addPoint(airTime * 2.0f, amp * -63.029514f);
+                AirTargetSpline.addPoint(airTime * 2.33f, amp * 110.80419f);
+                AirTargetSpline.addPoint(airTime * 2.66f, amp * 307.4677f);
+                AirTargetSpline.addPoint(airTime * 3.0f, amp * 496.44952f);
+                AirTargetSpline.addPoint(airTime * 3.33f, amp * 689.6501f);
+                AirTargetSpline.addPoint(airTime * 3.66f, amp * 820.5334f);
+                AirTargetSpline.addPoint(airTime * 4.0f, amp * 849.3922f);
+                AirPositionSpline.initAsNatural(13);
+                AirPositionSpline.addPoint(0.0f, 0.0f);
+                AirPositionSpline.addPoint(airTime * 0.33f, amp * -22.06366f);
+                AirPositionSpline.addPoint(airTime * 0.66f, amp * -34.630375f);
+                AirPositionSpline.addPoint(airTime * 1.0f, amp * 13.823331f);
+                AirPositionSpline.addPoint(airTime * 1.3290001f, amp * 92.12851f);
+                AirPositionSpline.addPoint(airTime * 1.6595f, amp * 213.19124f);
+                AirPositionSpline.addPoint(airTime * 2.0000672f, amp * 383.46198f);
+                AirPositionSpline.addPoint(airTime * 2.3337116f, amp * 624.283f);
+                AirPositionSpline.addPoint(airTime * 2.6603856f, amp * 813.0821f);
+                AirPositionSpline.addPoint(airTime * 3.0f, amp * 977.6587f);
+                AirPositionSpline.addPoint(airTime * 3.33f, amp * 1070.9467f);
+                AirPositionSpline.addPoint(airTime * 3.6596754f, amp * 1104.7699f);
+                AirPositionSpline.addPoint(airTime * 4.0f, amp * 1131.4308f);
+                ApplyingAirFunc = true;
+                AirSplineScalar = 1.0f;
+                AirTimeScalar = 1.0f;
+                AirCamMaxTime = totalTime;
+                HitGroundSinceStartingAirFunc = false;
+            }
+        }
+    }
+    if (ApplyingFullAirFunc) {
+        if (4.0f - 1.0f / 60.0f <= FullAirCamTimeInAir) {
+            FullAirCamTimeInAir = 4.0f;
+        } else {
+            FullAirCamTimeInAir = (FullAirCamTimeInAir + 1.0f / 60.0f) <? 4.0f; // g++ minimum (min.s)
+        }
+        float position = AirSplineScalar * FullAirPositionSpline.evaluate(AirTimeScalar * FullAirCamTimeInAir);
+        float target = AirSplineScalar * FullAirTargetSpline.evaluate(AirTimeScalar * FullAirCamTimeInAir);
+        LastFullAirPositionDelta = position;
+        LastFullAirTargetDelta = target;
+    }
+    if (ApplyingAirFunc) {
+        if (AirCamMaxTime - 1.0f / 60.0f <= AirCamTimeInAir) {
+            AirCamTimeInAir = AirCamMaxTime;
+        } else {
+            AirCamTimeInAir = (AirCamTimeInAir + 1.0f / 60.0f) <? AirCamMaxTime; // g++ minimum (min.s)
+        }
+        float position = AirSplineScalar * AirPositionSpline.evaluate(AirTimeScalar * AirCamTimeInAir);
+        float target = AirSplineScalar * AirTargetSpline.evaluate(AirTimeScalar * AirCamTimeInAir);
+        LastAirPositionDelta = position;
+        LastAirTargetDelta = target;
+        D_004A1288 = 1;
+        D_004A4DD8 = &AirPositionSpline;
+        D_004A4DDC = &AirTargetSpline;
+    } else {
+        D_004A1288 = 0;
+        D_004A4DD8 = 0;
+        D_004A4DDC = 0;
+    }
+    if (!setup.Airborne) {
+        if (!HitGroundSinceStartingAirFunc) {
+            float fullFraction = rampStep(1.2f, 2.2f, FullAirCamTimeInAir);
+            AirExitSmoothness = fullFraction * exitSmoothness + (1.0f - fullFraction) * 0.93f;
+            float landingAngle = Target->getLandingAngle();
+            float harder = AirExitSmoothness + (1.0f - AirExitSmoothness) * 0.5f;
+            float impact = rampStep(1.05f, 1.4f, landingAngle);
+            AirExitSmoothness = impact * harder + (1.0f - impact) * AirExitSmoothness;
+        }
+        ApplyingAirFunc = false;
+        HitGroundSinceStartingAirFunc = true;
+        ApplyingFullAirFunc = false;
+    }
+    if (HitGroundSinceStartingAirFunc) {
+        LastAirTargetDelta *= AirExitSmoothness;
+        LastAirPositionDelta *= AirExitSmoothness;
+        LastFullAirTargetDelta *= AirExitSmoothness;
+        LastFullAirPositionDelta *= AirExitSmoothness;
+    }
+    float blend;
+    if (ApplyingAirFunc) {
+        blend = (AirCamTimeInAir / blendTime) <? 1.0f; // g++ minimum (min.s)
+    } else {
+        blend = 0.0f;
+    }
+    float scale = ~(CamTargetPos - Position) * (1.0f / 300.0f);
+    float fullTarget = scale * LastFullAirTargetDelta;
+    float airTarget = scale * LastAirTargetDelta;
+    float targetDelta = blend * airTarget + (1.0f - blend) * fullTarget;
+    float fullPosition = scale * LastFullAirPositionDelta;
+    float airPosition = scale * LastAirPositionDelta;
+    float positionDelta = blend * airPosition + (1.0f - blend) * fullPosition;
+    CamTargetPos += targetDelta * t4Vector::ZAxis;
+    Position += positionDelta * t4Vector::ZAxis;
+    verify();
+    t4Vector look = CamTargetPos - Position;
+    look *= (dist >? 50.0f) / ~look; // makeLength in the PSP build; g++ maximum
+    Position = CamTargetPos - look;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateViewCam__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
 #ifdef SKIP_ASM

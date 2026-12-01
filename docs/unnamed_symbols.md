@@ -650,3 +650,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `func_001B25E0__FPCcPUs` (fe/festatenetconfig): splits "<level>.<name>" and writes the localised level and the name.
 - `tUnknownChallengeInfo` (online/lobbyman.h): what `BuddyMan::func_00263270(const char*)` returns about a received challenge.
 
+- camera/race/racealgorithms (updateAirCam, 2026-12-01): `D_004A1288` ($gp-0x1E68, int) is 1 while the air camera evaluates its curves and 0 otherwise; with D_004A4DD8/D_004A4DDC (the two curves) it is read by debug code.
