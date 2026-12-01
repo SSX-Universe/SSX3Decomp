@@ -135,6 +135,7 @@ public:
     void setMiscData(int data) { mMiscData = data; }
     int getMiscData() const { return mMiscData; }
     void deleteAnimation();
+    bool isPlayingAnimation(); // no PSP name: July 17 retail symbol
     void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);
     void applyPivot(t3Vector* pos, const t3Vector& size);
     void setPosition(const t3Vector& pos) { mPosition = pos; }
