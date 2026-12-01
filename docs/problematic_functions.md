@@ -1384,3 +1384,9 @@ different order. Tried: the status in a local or read directly (no change).
 Returns 0x100 for event 9 on the trick menu and for events 8-9 elsewhere, 0x101 otherwise, as retail. Retail
 branches to shared returns where ours selects with movn. Tried: if/else returns (48.5%), switches (48.4%), early
 returns with a nested range test (73.31%).
+
+## camera/trigger/triggeralgorithms: `snap__17cTriggerAlgorithmi` (99.07%)
+Same instructions and the same 0xC0-byte frame. Retail loads LeadDistance (0x74) after the first `pos += ZAxis * HeightOffset`
+has been stored; ours hoists that float load ahead of the store (6 instructions earlier). Tried: a local float for it, writing
+`pos = pos + ...` (98.6%, bigger frame). Declaring `look` up front (before the vector temporaries) is what fixes the frame; the
+pitch is `fATan2(...) * -PitchMultiplier + deg2rad(-PitchOffset)`.
