@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,801 | 51.64% |
-| Partial | 202 | 1.34% |
-| Not started | 7,104 | 47.02% |
+| Matching | 7,804 | 51.66% |
+| Partial | 201 | 1.33% |
+| Not started | 7,102 | 47.01% |
 | **Total** | **15,107** | |
 
-Code matched: 1,152,480 of 3,330,556 bytes (34.60%).
+Code matched: 1,153,592 of 3,330,556 bytes (34.64%).
 
 ## Per-file summary
 
@@ -40,7 +40,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `sound/musicsys` | 78 | 0 | 7 | 85 |
-| `ai/rider` | 70 | 7 | 28 | 105 |
+| `ai/rider` | 71 | 6 | 28 | 105 |
 | `wscript/wscriptfunc` | 70 | 7 | 8 | 85 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
@@ -298,6 +298,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `fe/ovstateautosave` | 3 | 0 | 4 | 7 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
+| `object/floatingnode` | 3 | 0 | 7 | 10 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/scriptentitycam` | 3 | 0 | 1 | 4 |
@@ -1335,7 +1336,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memblock` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
-| `object/floatingnode` | 1 | 0 | 9 | 10 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `render/playerlights` | 1 | 0 | 0 | 1 |
@@ -23337,7 +23337,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-70 matching, 7 partial, 28 not started (105 total)
+71 matching, 6 partial, 28 not started (105 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23361,6 +23361,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::estimateFinishTick` | Matching | 99.98% | 216 |
 | `cRider::updateSplit1` | Matching | 99.98% | 328 |
 | `cRider::getMass(void) const` | Matching | 99.97% | 160 |
+| `cRider::initForMission(t4Matrix const &)` | Matching | 99.97% | 296 |
 | `cRider::updateBoost` | Matching | 99.97% | 680 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
 | `cRider::updateSplit11` | Matching | 99.94% | 128 |
@@ -23386,7 +23387,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::quitEvent` | Matching | 96.67% | 120 |
 | `cRider::isGroundNormalValid(void) const` | Matching | 96.15% | 104 |
 | `cRider::cleanupAfterPutAt(bool)` | Partial | 95.84% | 200 |
-| `cRider::initForMission(t4Matrix const &)` | Partial | 95.57% | 296 |
 | `cRider::isSafeToDelete` | Matching | 95.41% | 88 |
 | `cRider::getGrabAnimSpeedScale(void) const` | Matching | 95.41% | 88 |
 | `cRider::addFocusBox` | Matching | 94.95% | 88 |
@@ -28185,10 +28185,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/floatingnode`
 
-1 matching, 0 partial, 9 not started (10 total)
+3 matching, 0 partial, 7 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFloatingNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 99.04% | 416 |
+| `cFloatingNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 99.00% | 400 |
 | `cFloatingNode::initInfo` | Matching | 95.00% | 80 |
 
 ### `object/instancenode`
