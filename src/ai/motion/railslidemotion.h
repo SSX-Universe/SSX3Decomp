@@ -8,6 +8,8 @@
 #include "ai/rider.h"
 #include "wscript/wscriptman.h"
 
+class cReplayFramePtr;
+
 // The rail slide saved state (PSP layout with a 4-byte bool). Size 0x50.
 struct cRailslideMotionState {
     /* 0x00 */ t4Vector RailNorm;
@@ -32,6 +34,8 @@ public:
     t4Vector getRailUpNorm(const t4Vector& railNorm);
     // Sets CrookedSlideAngle, the angle between the rider's front and the rail, held within 45 degrees.
     void setCrookedAngle(const t4Vector& railNorm);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 #endif /* AI_MOTION_RAILSLIDEMOTION_H */
