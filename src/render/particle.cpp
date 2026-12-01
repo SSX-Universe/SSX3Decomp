@@ -20,14 +20,14 @@ void tParticleEmitter::init(int numParticles, int numBlur, float endTime, float 
     endTime *= damp;
     blurStep *= damp;
     NumParticles = numParticles;
-    Damp = damp;
     NumBlur = numBlur;
-    TimeStep = endTime / NumParticles;
-    setForce(force);
+    TimeStep = endTime / numParticles;
+    Force = force / damp / damp;
+    Damp = damp;
     BlurAlpha = 1.0f / NumBlur;
+    UpperUV = zero;
     BlurStep = blurStep;
     LowerUV = t4Vector(1.0f, 1.0f, 0.0f, 0.0f);
-    UpperUV = zero;
 }
 #endif
 
