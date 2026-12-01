@@ -24,6 +24,10 @@ Add new entries at the bottom of the table, and put details in a section below i
 | sound/ssxAudio | `UpdateMix__9cSSXAudio` | 80.05% | equivalent | Same logic; retail reaches mMixFinalValue through the mMixLevel pointer (+0x5C) and strength-reduces one pointer fewer, so the loop registers differ. Tried a volume-control reference and the reversed comparison |
 | sound/ssxAudio | `GetClosestCamera__9cSSXAudioP8t4Vector` | 93.93% | equivalent | Retail zeroes the result straight into v0 and has no extra move or branch at the end. Tried early returns, ternaries, a negated return, if/else and several local orders |
 | object/boostnode | `update__10cBoostNode` | 91.04% | equivalent | Retail keeps the constant 1 in a saved register: it builds the first flag with movz from it and compares Type with it again after boostStart; ours uses sltu and reloads 1. Tried: bool and int flags, !=, if, switch, ternary, a named constant and inline type tests |
+| fe/ovstateeventresults | `onWidgetMenu__21cUnknownOVState473E00P7cUIMenuUiUi` | 88.12% | equivalent | v0/v1 swapped around the movz |
+| fe/ovstateeventresults | `handleEvent__21cUnknownOVState473E00iPv` | 91.67% | equivalent | Return paths: one instruction longer |
+| fe/ovstateeventresults | `onWidgetMenu__21cUnknownOVState473D28P7cUIMenuUiUi` | 88.12% | equivalent | v0/v1 swapped around the movz |
+| fe/ovstateeventresults | `handleEvent__21cUnknownOVState473D28iPv` | 91.67% | equivalent | Return paths: one instruction longer |
 | animation/animmodel | `transform__10cAnimModeliPC5tPose` | 59.82% | equivalent | scale() returns a copy; retail writes the scaled rows in place |
 | camera/race/allspinchasealgo | `getIdealPosition__24cSUPERPIPEChaseAlgorithm` | 98.68% | equivalent | Stack slots: retail's frame is 0x10 bigger |
 | camera/race/idlechasealgo | `update__19cIdleChaseAlgorithm` | 98.0% | equivalent | Float registers of the zoom only |
@@ -1385,3 +1389,8 @@ pose->matrix(SkelMatrices[bone]) matches. Retail then scales SkelMatrices[bone] 
 into SkelMatricesScaled[bone]; t4Matrix::scale returns a temporary, so ours adds the copy (lqc2/sqc2 x4) and a
 bigger frame. Needs an in-place form of the scale (the PSP name isn't known) or return-value elision into the
 array element.
+
+## fe/ovstateeventresults: cUnknownOVState473E00/473D28 `onWidgetMenu` (88.12%) and `handleEvent` (91.67%)
+onWidgetMenu: same instructions, v0/v1 swapped around the `movz`. Tried `?:` (76%), a result local (88%), early
+return with an if (76%). handleEvent (events 0 and 1 set Unknown0A0): retail shares the `return 0` delay slot.
+Tried a switch (91.67%), if/else storing `event` (39.6%).

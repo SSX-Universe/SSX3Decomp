@@ -1,1 +1,76 @@
-//Known file in project
+#ifndef FE_OVSTATEEVENTRESULTS_H
+#define FE_OVSTATEEVENTRESULTS_H
+
+#include "common.h"
+#include "fe/ovstates.h"
+
+class cUIInput;
+class cUIMenu;
+class cUIThing;
+
+// The standings after a heat and after the final (PSP names; they show the screens 42freestyle_standings and
+// 43final_standings).
+class cOVState_HEAT_STANDINGS : public cOVState {
+public:
+    cOVState_HEAT_STANDINGS(cUIEngine* engine, tOVStateEnum id);
+    virtual ~cOVState_HEAT_STANDINGS();
+    virtual void onUpdate();
+    virtual bool onInputBegin(cUIInput* input);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
+    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+};
+
+class cOVState_FINAL_STANDINGS : public cOVState {
+public:
+    cOVState_FINAL_STANDINGS(cUIEngine* engine, tOVStateEnum id);
+    virtual ~cOVState_FINAL_STANDINGS();
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
+    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+};
+
+// Overlay states with no confirmed class name (neither the PSP build nor the July 17 prototype ties one to these
+// vtables), named by retail vtable. 0x473ED8 shows 70peakchal_results and 0x473C50 shows 109MultiplayerStandings.
+class cUnknownOVState473ED8 : public cOVState {
+public:
+    cUnknownOVState473ED8(cUIEngine* engine, tOVStateEnum id);
+    virtual ~cUnknownOVState473ED8();
+    virtual void onUpdate();
+    virtual bool onInputBegin(cUIInput* input);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
+    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual void onGainFocus(cUIState* previous);
+};
+
+class cUnknownOVState473C50 : public cOVState {
+public:
+    cUnknownOVState473C50(cUIEngine* engine, tOVStateEnum id);
+    virtual ~cUnknownOVState473C50();
+    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+};
+
+// Two states that show the finishov screen.
+class cUnknownOVState473E00 : public cOVState {
+public:
+    cUnknownOVState473E00(cUIEngine* engine, tOVStateEnum id);
+    virtual ~cUnknownOVState473E00();
+    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
+    virtual int handleEvent(int event, void* data);
+
+    /* 0x9C */ char Unknown9C[0x4];
+    /* 0xA0 */ int Unknown0A0; // set by events 0/1; while set, the menu's back button moves on
+};
+
+class cUnknownOVState473D28 : public cOVState {
+public:
+    cUnknownOVState473D28(cUIEngine* engine, tOVStateEnum id);
+    virtual ~cUnknownOVState473D28();
+    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
+    virtual int handleEvent(int event, void* data);
+
+    /* 0x9C */ char Unknown9C[0x4];
+    /* 0xA0 */ int Unknown0A0; // set by events 0/1; while set, the menu's back button moves on
+};
+
+#endif /* FE_OVSTATEEVENTRESULTS_H */
