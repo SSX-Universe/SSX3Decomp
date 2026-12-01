@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,199 | 54.27% |
+| Matching | 8,201 | 54.29% |
 | Partial | 244 | 1.62% |
-| Not started | 6,664 | 44.11% |
+| Not started | 6,662 | 44.10% |
 | **Total** | **15,107** | |
 
-Code matched: 1,278,456 of 3,330,616 bytes (38.38%).
+Code matched: 1,278,656 of 3,330,616 bytes (38.39%).
 
 ## Per-file summary
 
@@ -49,7 +49,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2graphicsman` | 65 | 8 | 57 | 130 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
 | `fe/festatenetconfig` | 63 | 3 | 0 | 66 |
-| `fe/fememcard` | 64 | 0 | 3 | 67 |
+| `fe/fememcard` | 65 | 0 | 2 | 67 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
 | `fe/festatenetmainmenu` | 57 | 3 | 28 | 88 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
@@ -317,6 +317,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
+| `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uiscrollbar` | 4 | 0 | 1 | 5 |
 | `visualfx/punchfx` | 4 | 0 | 1 | 5 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
@@ -326,7 +327,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/aipath` | 2 | 1 | 2 | 5 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
-| `scripter/scriptentitycam` | 3 | 0 | 1 | 4 |
 | `ui/uislider` | 2 | 1 | 1 | 4 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
@@ -24182,7 +24182,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-64 matching, 0 partial, 3 not started (67 total)
+65 matching, 0 partial, 2 not started (67 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24239,6 +24239,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEMemCard::setMenuHighlight` | Matching | 97.50% | 176 |
 | `cFEMemCard::displayStatusPopup` | Matching | 96.63% | 120 |
 | `cFEMemCard::createReadBuffer(int)` | Matching | 96.56% | 128 |
+| `cFEMemCard::cFEMemCard(cUIEngine *, int)` | Matching | 96.33% | 120 |
 | `cFEMemCard::callbackFileNotFound` | Matching | 96.32% | 112 |
 | `cFEMemCard::SetLoadPressed(bool)` | Matching | 95.79% | 96 |
 | `cFEMemCard::cancel` | Matching | 95.45% | 88 |
@@ -28726,12 +28727,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptentitycam`
 
-3 matching, 0 partial, 1 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptEntityCamera::cScriptEntityCamera(void)` | Matching | 100.00% | 64 |
 | `cScriptEntityCamera::OnInSeqLock(cScriptPlayerEntity *, int)` | Matching | 100.00% | 184 |
+| `cScriptEntityCamera::IsMatchingEntity(cScriptPlayerEntity *, int)` | Matching | 99.95% | 80 |
 | `cScriptEntityCamera::OnInSeqRelease(cScriptPlayerEntity *, int)` | Matching | 91.67% | 48 |
 
 ### `scripter/scriptobj`

@@ -1,5 +1,7 @@
 #include "common.h"
 #include "scripter/scriptentity.h"
+#include "scripter/ssxscriptengine.h"
+#include "scripter/scriptobjcammgr.h"
 
 INCLUDE_ASM("scripter/scriptentitycam", __19cScriptEntityCamera);
 #ifdef SKIP_ASM
@@ -43,4 +45,15 @@ void cScriptEntityCamera::OnInSeqRelease(cScriptPlayerEntity* pEntity, int type)
 #endif
 
 INCLUDE_ASM("scripter/scriptentitycam", IsMatchingEntity__19cScriptEntityCameraP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+// Lock types below 4 match when the sequence plays in this camera manager's view.
+bool cScriptEntityCamera::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
+{
+    if (type >= 4) {
+        return false;
+    } else {
+        return ScriptEngine->GetScriptSetupInfo(pEntity->GetOwner())->viewIndex == mpCamManager->mViewIndex;
+    }
+}
+#endif
 
