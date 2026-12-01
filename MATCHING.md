@@ -16,7 +16,7 @@ Snapshot as of 2026-12-01.
 | Not started | 6,795 | 44.98% |
 | **Total** | **15,107** | |
 
-Code matched: 1,264,544 of 3,330,556 bytes (37.97%).
+Code matched: 1,264,544 of 3,330,616 bytes (37.97%).
 
 ## Per-file summary
 
@@ -1373,7 +1373,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `2B21F0`
 
-0 matching, 0 partial, 77 not started (77 total)
+0 matching, 0 partial, 28 not started (28 total)
+
+### `2B5740`
+
+0 matching, 0 partial, 12 not started (12 total)
 
 ### `2B6478`
 
@@ -30177,6 +30181,62 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cVidEngine::ReadyVideo(char const *)` | Matching | 97.71% | 192 |
 | `cVidEngine::UpdateVideo` | Matching | 95.45% | 88 |
 | `cVidEngine::cVidEngine(void)` | Matching | 91.67% | 48 |
+
+### `shape/cmn/cluttype`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `shape/cmn/creates`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `shape/cmn/locatshp`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `shape/cmn/shpclone`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `shape/cmn/shpdepth`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `shape/cmn/shpdestroy`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `shape/cmn/shpgetoffset`
+
+0 matching, 0 partial, 7 not started (7 total)
+
+### `shape/cmn/shpisclut`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `shape/cmn/shplongname`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `shape/cmn/shpmemalloc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `shape/cmn/shpsize`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `shape/cmn/shpsubs`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `shape/cmn/shptype`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `shape/cmn/unpackf`
+
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `sound/asyncsys`
 

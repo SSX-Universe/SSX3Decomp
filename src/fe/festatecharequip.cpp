@@ -534,7 +534,7 @@ int cFEStateCharEquip::func_0019A098(const char* name)
             int count = INLINESHAPE_count(file);
             for (int i = 0; i < count; i++) {
                 char shapeName[8];
-                func_003B3D00(file, i, shapeName);
+                SHAPE_name(file, i, shapeName);
                 shapeName[4] = 0;
                 if (strcmp(shapeName, name) == 0) {
                     SHAPE* shape = static_cast<SHAPE*>(INLINESHAPE_pointer(file, i));

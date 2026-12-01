@@ -765,7 +765,7 @@ void cFEStateRewardGalleryBase::allocIcons(tShapeFile* file)
     } else {
         mNumIcons = file->ImageCount;
         for (int i = 0; i < mNumIcons; i++) {
-            func_003B3D00(file, i, mIcons[i].mName);
+            SHAPE_name(file, i, mIcons[i].mName);
             mIcons[i].mName[4] = 0;
             mIcons[i].mID = cGraphicsMan::TheGraphicsMan->AddTexture(
                 static_cast<SHAPE*>(INLINESHAPE_pointer(file, i)), mIcons[i].mName, static_cast<eGMTexLockType>(0),
@@ -1764,7 +1764,7 @@ void cFEStatePreviewReward::updateTextureLoad()
             mOrientation = 0;
         }
         char name[16];
-        func_003B3D00(file, 0, name);
+        SHAPE_name(file, 0, name);
         name[4] = 0;
         mTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(shape, name, static_cast<eGMTexLockType>(0), true, -1);
         files->func_0019DC20(mCharID, mTextureFileIndex);

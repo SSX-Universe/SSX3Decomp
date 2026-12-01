@@ -1,1 +1,3 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("shape/cmn/cluttype", SHAPE_cluttype);

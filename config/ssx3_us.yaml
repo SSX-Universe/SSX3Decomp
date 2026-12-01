@@ -4732,6 +4732,21 @@ segments:
       - [0x2ada70, asm]
       - [0x2b21e8, cpp, _Unknown/func_003B11E8]  # needs to be sorted
       - [0x2b21f0, asm]
+      - [0x2b3528, cpp, shape/cmn/creates]
+      - [0x2b3b68, cpp, shape/cmn/shpdestroy]
+      - [0x2b3b90, cpp, shape/cmn/unpackf]
+      - [0x2b48b8, cpp, shape/cmn/cluttype]
+      - [0x2b4900, cpp, shape/cmn/locatshp]
+      - [0x2b49d8, cpp, shape/cmn/shpdepth]
+      - [0x2b4a10, cpp, shape/cmn/shplongname]
+      - [0x2b4a50, cpp, shape/cmn/shpsize]
+      - [0x2b4cd8, cpp, shape/cmn/shpsubs]
+      - [0x2b4da8, cpp, shape/cmn/shptype]
+      - [0x2b4e40, cpp, shape/cmn/shpgetoffset]
+      - [0x2b5458, cpp, shape/cmn/shpmemalloc]
+      - [0x2b5478, cpp, shape/cmn/shpclone]
+      - [0x2b5708, cpp, shape/cmn/shpisclut]
+      - [0x2b5740, asm]
       - [0x2b6470, cpp, _Unknown/func_003B5470]  # needs to be sorted
       - [0x2b6478, asm]
       - [0x2c3438, cpp, _Unknown/func_003C2438]  # needs to be sorted

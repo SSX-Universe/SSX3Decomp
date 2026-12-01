@@ -36,7 +36,7 @@ cFXLoader::cFXLoader(bool particlesOnly)
     for (int effect = 0; effect < 81; effect++) {
         shape = 0;
         for (int i = 0; i < numFiles; i++) {
-            shape = func_003B3900(files[i], D_004891B0[effect].Name);
+            shape = SHAPE_locatez(files[i], D_004891B0[effect].Name);
             if (shape) {
                 break;
             }

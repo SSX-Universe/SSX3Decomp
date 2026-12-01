@@ -68,3 +68,18 @@ The "Data" bar in docs/progress.svg counts data compiled from C++ (`.data`/`.lit
 cpp unit), so this split doesn't move it. A unit's data moves into C++ when its piece is written as definitions
 (globals, tables) and the yaml line becomes `.data`/`.sdata`; floats in `.lit4` come out of the compiled code
 once every function that uses them matches.
+
+## shape/cmn (EA shape library, 0x3B2528-0x3B4740)
+
+Carved out of the `[0x2b21f0, asm]` segment into the known shape/cmn files. Evidence: the PSP map
+(`librealshapea.a`) lists the functions of each object (creates, shpdestroy, unpackf, cluttype, locatshp,
+shpdepth, shplongname, shpsize, shpsubs, shptype, shpgetoffset, shpclone, shpisclut), and the retail names
+line up with them. The PS2 order is not the PSP's alphabetical one.
+
+- `func_003B2B68` = SHAPE_destroy, `func_003B3900` = SHAPE_locatez (SHAPE_locate wraps it, as on the PSP),
+  `func_003B39F8` = SHAPE_depth(int), `func_003B3D00` = SHAPE_name (PSP cAnimModel::compile calls SHAPE_name).
+- `func_003B3CCC` starts on a 4-byte boundary, so it can't begin an object: it stays at the end of shpsize.
+- The PSP's separate getoffset.cpp isn't in the PS2 file list, so its PS2 code (0x3B4218-0x3B4458) stays in
+  shpgetoffset. `func_003B4458` (sets the allocator hooks) is shpmemalloc, whose PSP object has only data.
+- shpclut and shpistexture have no PS2 code identified; they stay empty. The code before 0x3B2528 and the
+  refpack code from 0x3B4740 (unpackz, REF_decode, ...) stay asm.

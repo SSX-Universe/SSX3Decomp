@@ -54,10 +54,10 @@ extern "C" {
 
 // Returns the shape unpacked: a new buffer if it was packed, otherwise the shape itself.
 void* SHAPE_unpack(void* shape);
-// Finds a shape in a loaded shape file by its name; 0 when it isn't there (unnamed; see docs/unnamed_symbols.md).
-SHAPE* func_003B3900(void* file, const char* name);
-// Copies the 4-character name of image index into name (unnamed; it was labelled bxFailAssert).
-char* func_003B3D00(const void* file, int index, char* name);
+// Finds a shape in a loaded shape file by its name; 0 when it isn't there (PSP name, shape/cmn/locatshp).
+SHAPE* SHAPE_locatez(void* file, const char* name);
+// Copies the 4-character name of image index into name (PSP name, shape/cmn/shpsubs).
+char* SHAPE_name(const void* file, int index, char* name);
 // Finds a shape in a shape file by its name.
 SHAPE* SHAPE_locate(void* file, const char* name);
 
