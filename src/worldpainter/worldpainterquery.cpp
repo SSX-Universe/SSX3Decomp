@@ -1,4 +1,5 @@
 #include "common.h"
+#include "cfm_sav.h"
 #include "world/world.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
@@ -10,7 +11,6 @@
 #include "bx/memman.h"
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterquery.h"
-#include "cfm_sav.h"
 
 INCLUDE_ASM("worldpainter/worldpainterquery", __26tWPInGameData_MusicTrigger);
 #ifdef SKIP_ASM

@@ -3,3 +3,4 @@ main/aivisualeffectsmenu func_00250CB0 func_00251690 func_002516B0
 _Unknown/func_002B8818 func_002B8818 - -
 replay/replaysaveload func_002718E8 func_002722C0 -
 worldpainter/worldpainterquery func_002C0B70 func_002C1688 -
+_Unknown/func_002BBC38 func_002BBC38 - -

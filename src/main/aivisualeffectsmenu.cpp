@@ -2,6 +2,7 @@
 #include "main/aivisualeffectsmenu.h"
 #include "visualfx/avalanche.h"
 #include "cfm_sav.h"
+#include "worldpainter/worldpainterquery.h"
 
 #ifdef SKIP_ASM
 // The avalanche page that the main menu's "Avalanche Effects" item opens (a file static; PSP name).
