@@ -102,6 +102,7 @@ public:
     void setTriggers(int type);
     void setInGameTriggers();
     void setReplayTriggers();
+    cCameraTriggerList& getTriggerList();
     void resolve(tResourceID resourceId, char* fileBuffer);
     void initOnRestart();
     void purge();

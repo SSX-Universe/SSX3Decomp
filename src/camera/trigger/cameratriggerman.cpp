@@ -329,7 +329,13 @@ void cCameraTriggerMan::setReplayTriggers()
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016D1F8);
+INCLUDE_ASM("camera/trigger/cameratriggerman", getTriggerList__17cCameraTriggerMan);
+#ifdef SKIP_ASM
+cCameraTriggerList& cCameraTriggerMan::getTriggerList()
+{
+    return TriggerList;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", init__19cCameraTriggerStack);
 #ifdef SKIP_ASM
