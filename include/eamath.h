@@ -316,6 +316,13 @@ inline void t4Matrix::setRotation(const t4Vector& axis, float angle)
     Unknown00[3][3] = 1.0f;
 }
 
+inline void t4Matrix::rotate(const t4Vector& axis, float angle)
+{
+    t4Matrix rotation;
+    rotation.setRotation(axis, angle);
+    *this *= rotation;
+}
+
 inline void t4Matrix::preRotate(const t4Vector& axis, float angle)
 {
     t4Matrix old(*this);

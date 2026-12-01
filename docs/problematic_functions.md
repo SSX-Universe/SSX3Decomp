@@ -149,6 +149,12 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 - vector.h: operator+ now has a "memory" clobber too (cAnimModel::applyOffset reloads its matrix pointer after
   the add; all dependent units were rechecked with no lost matches).
 - vector.h: `operator/=(t4Vector&, float)` (in-place VU0 vdiv into vf5), added for cGroundMotion::step.
+- vector.h: `t4Matrix::translate(const t4Vector&)` (PSP t4mat::translate; "m" operands on the four rows and v,
+  volatile: without it GCC moves the 1.0 load above the call before it) and eamath.h t4Matrix::rotate (PSP name),
+  added for cScriptManualAlgorithm::getPose.
+  The two retail callers disagree on the vector operand: getPose matches with "m"(v) (retail loads 0x40(sp)
+  directly), but the other, calcPose in camera/race/racealgorithms (99.59% with "m"), would match with "r"(&v) and
+  `lqc2 $vf8, 0(%5)`, which drops getPose to 98.91% (tested by opus-1). The "m" form is kept.
 - vector.h: the t4Vector dot product `operator*(const t4Vector&, const t4Vector&)`, added for
   cInstanceNode::getBoundBoxInfo.
 - vector.h: `operator*(const t4Matrix&, const t4Vector&)` (VU0 vmulax/vmadday/vmaddaz/vmaddw into vf12), added for
