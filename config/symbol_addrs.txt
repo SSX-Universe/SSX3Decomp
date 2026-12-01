@@ -1637,6 +1637,7 @@ unresolve__17cCameraTriggerManG11tResourceID = 0x0016CF40; //type:func
 setTriggers__17cCameraTriggerMani = 0x0016CF48; //type:func
 setInGameTriggers__17cCameraTriggerMan = 0x0016D1B8; //type:func
 setReplayTriggers__17cCameraTriggerMan = 0x0016D1D8; //type:func
+getTriggerList__17cCameraTriggerMan = 0x0016D1F8; //type:func
 init__19cCameraTriggerStack = 0x0016D200; //type:func
 __19cCameraTriggerStack = 0x0016D210; //type:func
 recordEnter__19cCameraTriggerStackUi = 0x0016D238; //type:func
