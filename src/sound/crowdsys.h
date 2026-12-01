@@ -141,6 +141,7 @@ public:
         }
     }
     void func_002A72C0(int handle, int* instance, int* slot); // splits a crowd handle
+    void func_002A72D8(int handle, float fadeTime); // stops a crowd sound
     void func_002A7340(int handle, int value);
     void func_002A73A8(int intensity, int instance);
     void func_002A73D8(int intensity, int instance);

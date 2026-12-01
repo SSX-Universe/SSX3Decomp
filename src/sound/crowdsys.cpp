@@ -362,7 +362,19 @@ void cCrowdSys::func_002A72C0(int handle, int* instance, int* slot)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A72D8__9cSSXAudioif);
+INCLUDE_ASM("sound/crowdsys", func_002A72D8__9cCrowdSysif);
+#ifdef SKIP_ASM
+// Stops a crowd sound over fadeTime.
+void cCrowdSys::func_002A72D8(int handle, float fadeTime)
+{
+    if (handle >= 0 && mInstances) {
+        int instance;
+        int slot;
+        func_002A72C0(handle, &instance, &slot);
+        mInstances[instance].func_002A62F0(slot, fadeTime);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", func_002A7340__9cCrowdSysii);
 #ifdef SKIP_ASM
