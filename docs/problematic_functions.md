@@ -303,14 +303,6 @@ after the null test and returns through its own path. Tried: `break` on null (69
 condition (69%), `if (state) {...} else break;` (31%), the PSP's `if (state) {...}` without a break (70.5%), and
 `return 0` / `return state` inside the loop (85%).
 
-## ui/uistatestack: setVisibleToChain__13cUIStateStackP8cUIStatebT2 (99.71%)
-
-Same behaviour and instruction count. The only difference: retail keeps the loop's `~8` mask for the mVisible
-bit field in `$t1`, this build in `$v1` (3 rows). Tried: `while`, `for`, `do`/`while`, an early return,
-`&&` on the last test, `<= 5`, an inline parent getter, `setVisible` taking `int` or `unsigned int`, and direct
-bit-field stores (all 99.71%); a ternary store or a local copy of `visible` (96.2%); an `isDeleting()` getter
-(87%).
-
 ## scripter/scriptdbobject: GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi (88.39%)
 
 Copies up to maxEntities entities that aren't in use and aren't reserved for another player into the output
