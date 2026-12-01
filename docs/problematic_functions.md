@@ -148,6 +148,8 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 - vector.h: the existing VU0 t4Vector operators, and #1544's t4Matrix operator=, operator*=(float) (its
   float goes through a temp register to match retail's registers) and setOffset, and #1563's t4Vector
   operator+ and operator*(float) (not volatile, so constant loads can move above it, as in retail).
+- vector.h: tquat::xform is no longer volatile and has a "memory" clobber, like operator+: retail schedules float
+  work and address loads around it in cSpinControl::applyFlipSpinAngle (47.97% without the change).
 - vector.h: operator- is no longer volatile and has a "memory" clobber, like operator+ (opus-2): matched
   cLookAtChaseAlgorithm::updateRotation, cAI::teleportRiderToEnd and teleportRiderToEndInPosition,
   cRailslideMotion::getRailUpNorm and the cSpringRailNode ctor. Without the clobber,

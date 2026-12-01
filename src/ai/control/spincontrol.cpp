@@ -3,6 +3,7 @@
 #include "eamath.h"
 #include "ai/control/spincontrol.h"
 #include "ai/rideranim.h"
+#include "animation/animmodel.h"
 #include "animation/animsequencer.h"
 #include "be/be.h"
 #include "be/beintstat.h"
@@ -111,6 +112,24 @@ void cSpinControl::loseFocus(eControlState next)
 #endif
 
 INCLUDE_ASM("ai/control/spincontrol", applyFlipSpinAngle__12cSpinControlR5tPose);
+#ifdef SKIP_ASM
+// Turns the pose about the hip bone: the spin about the z axis, then the flip about an axis blended from x and
+// y, which slides towards calcFlipAxisWeight.
+void cSpinControl::applyFlipSpinAngle(tPose& pose)
+{
+    float spin = TrickSpin + AirAdjSpin;
+    float flip = TrickFlip + AirAdjFlip;
+    t4Vector offset = AnimModel->getBoneOffset(HipSkelIndex) - t4Vector::Origin;
+    pose.translate(offset);
+    pose.rotate(t4Vector::ZAxis, -spin);
+    float weight = calcFlipAxisWeight();
+    FlipAxisWeight = rateslide(FlipAxisWeight, weight, EA::Math::fAbs(FlipAxisWeight - weight) * (2.0f / 60.0f));
+    t4Vector axis = !(FlipAxisWeight * t4Vector::YAxis - (1.0f - FlipAxisWeight) * t4Vector::XAxis);
+    pose.rotate(axis, flip);
+    t4Vector back = -offset;
+    pose.translate(back);
+}
+#endif
 
 INCLUDE_ASM("ai/control/spincontrol", calcFlipAxisWeight__C12cSpinControl);
 #ifdef SKIP_ASM

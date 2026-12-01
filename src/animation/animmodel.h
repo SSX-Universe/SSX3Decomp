@@ -32,6 +32,18 @@ inline void tquat::rotate(const t4Vector& axis, float angle)
     *this = *this * tQuaternion(c, s * axis.x, s * axis.y, s * axis.z);
 }
 
+// Turns the pose by angle about axis (PSP tPose::rotate). The two quaternion locals give retail copies.
+inline void tPose::rotate(const t4Vector& axis, float angle)
+{
+    float s;
+    float c;
+    EA::Math::fSinCos(angle * 0.5f, s, c);
+    tquat q;
+    tQuaternion turn(c, s * axis.x, s * axis.y, s * axis.z);
+    q = turn;
+    static_cast<tquat&>(Q) = static_cast<tquat&>(Q) * q;
+}
+
 struct tMdfModelHeader;
 struct tMdfBone;
 
@@ -104,6 +116,12 @@ public:
     // The PSP's setModelPartVariant, by what it does; it also turns on all the part's levels of detail.
     void setModelPartVariant(int partID, int variant);
     t4Vector transformHotSpot(int partID, int hotSpot);
+    // A bone offset, scaled by ScaleVect (PSP inline).
+    t4Vector getBoneOffset(int bone) const
+    {
+        return t4Vector(BoneOffset[bone].x * ScaleVect.x, BoneOffset[bone].y * ScaleVect.y,
+                        BoneOffset[bone].z * ScaleVect.z, BoneOffset[bone].w * ScaleVect.w);
+    }
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
     unsigned long getGraftMask(int partID, const char* names);
