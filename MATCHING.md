@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,202 | 54.29% |
-| Partial | 243 | 1.61% |
+| Matching | 8,203 | 54.30% |
+| Partial | 242 | 1.60% |
 | Not started | 6,662 | 44.10% |
 | **Total** | **15,107** | |
 
-Code matched: 1,278,792 of 3,330,616 bytes (38.40%).
+Code matched: 1,279,088 of 3,330,616 bytes (38.40%).
 
 ## Per-file summary
 
@@ -55,7 +55,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/movenode` | 59 | 1 | 1 | 61 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
-| `fe/festatenetmessenger` | 53 | 4 | 1 | 58 |
+| `fe/festatenetmessenger` | 54 | 3 | 1 | 58 |
 | `fe/ovstatemap` | 53 | 3 | 3 | 59 |
 | `sound/streamsys` | 56 | 0 | 1 | 57 |
 | `replay/replay` | 53 | 2 | 0 | 55 |
@@ -25014,7 +25014,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmessenger`
 
-53 matching, 4 partial, 1 not started (58 total)
+54 matching, 3 partial, 1 not started (58 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25057,10 +25057,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetMessenger::func_001DE868(cUIState *)` | Matching | 98.82% | 304 |
 | `cFEStateNetMessenger::func_001A52B0` | Matching | 98.74% | 416 |
 | `cFEStateNetMessenger::func_001A4B20(cUIState *, unsigned int)` | Matching | 98.72% | 312 |
+| `func_001A83D8(cUITextScroll*, int, int, int, int, int, int, int)` | Matching | 98.65% | 296 |
 | `cFEStateReadMessagePopup::func_001A7DD8(cPrivateMessage const *)` | Matching | 98.44% | 256 |
 | `cFEStateNetMessenger::func_001A6978` | Partial | 98.37% | 712 |
 | `cFEStateNetMessenger::func_001A4E28(tUnknownUserReply *)` | Partial | 98.23% | 392 |
-| `func_001A83D8(cUITextScroll*, int, int, int, int, int, int, int)` | Partial | 98.15% | 296 |
 | `cFEStateNetMessenger::~cFEStateNetMessenger(void)` | Matching | 97.80% | 200 |
 | `cFEStateNetMessenger::func_001A4670(int)` | Matching | 97.77% | 208 |
 | `cFEStateNetMessenger::func_001A5FB8(int)` | Matching | 97.61% | 184 |
