@@ -25,6 +25,12 @@ A function matches when objdiff reports 100%, or when the only differences are:
     compared by resolved address.
   - the same for a raw `lui rd, 0xNN` against `lui rd, %hi(symbol)`: accepted when 0xNN is the symbol's
     carry-adjusted high half (splat leaves a %hi raw when two branch paths share one lui).
+  - a raw `op rt, 0xNNNN(reg)` against `op rt, %lo(symbol)(reg)` (a load/store whose %lo splat left raw):
+    accepted when the low 16 bits are the symbol's address and the function also uses the symbol's %hi.
+  - static-initialiser file statics (a mangled `_N<file>$name`, e.g. include/cfm_sav.h's colours): every
+    including unit has its own copy at its own address, so each static is paired with the one retail address
+    it meets as %hi/%lo(D_XXXXXXXX) in the same function, and that function's raw rows for the static
+    (lui, 0xNNNN(reg), op rd, rs, 0xNNNN) must equal that address. Only these file statics; user approved.
 """
 import re
 
@@ -96,6 +102,29 @@ def _same_raw_lo(a, b):
     return (int(r.group(1), 16) & 0xFFFF) == (addr & 0xFFFF)
 
 
+LO_MEM_SYM = re.compile(r"%lo\(([A-Za-z_$][\w$]*)([+-]0x[0-9a-fA-F]+)?\)\((\w+)\)$")
+RAW_MEM_END = re.compile(r"(-?0x[0-9a-fA-F]+)\((\w+)\)$")
+
+
+def _same_raw_lo_mem(a, b, hi_syms):
+    """`op rt, 0xNNNN(reg)` in retail against `op rt, %lo(symbol[+off])(reg)` in the C++: the raw %lo of a load
+    or store (splat leaves it raw when the lui feeds several such accesses). Accepted only when the low 16 bits
+    equal the symbol's address in config/symbol_addrs.txt AND the same function's code also pairs the symbol
+    through its %hi (hi_syms): the static-initialiser file statics that every including unit copies."""
+    m = LO_MEM_SYM.search(b.strip())
+    r = RAW_MEM_END.search(a.strip())
+    if not m or not r or m.group(3) != r.group(2) or a[:r.start()].strip() != b[:m.start()].strip():
+        return False
+    if m.group(1) not in hi_syms:
+        return False
+    addr = _symbol_address(m.group(1))
+    if addr is None:
+        return False
+    if m.group(2):
+        addr += int(m.group(2), 16)
+    return (int(r.group(1), 16) & 0xFFFF) == (addr & 0xFFFF)
+
+
 def _same_raw_hi(a, b):
     """`lui rd, 0xNN` on one side against `lui rd, %hi(symbol[+off])` on the other, where 0xNN is the symbol's
     carry-adjusted high half ((address + 0x8000) >> 16). splat leaves a %hi raw when one lui is shared by
@@ -151,6 +180,56 @@ def _same_address(a, b):
     return x & 0xFFFF == y & 0xFFFF
 
 
+FILE_STATIC = re.compile(r"^_\d+[A-Za-z_]\w*\$")   # a file static's mangled name, e.g. _7cfm_sav$Render_...
+
+
+def _static_pairs(lr, rr):
+    """{file static: retail address} from the rows where retail names the address as a splat placeholder
+    (%hi/%lo(D_XXXXXXXX)) and the C++ names a file static in the same instruction. Only statics paired with
+    exactly one address are kept. Every unit that includes a header with file statics (cfm_sav.h) gets its
+    own copies, but symbol_addrs.txt can give a name only one address, so the static-initialiser copies are
+    resolved from the function's own pairing instead."""
+    seen = {}
+    for (a, _), (b, _) in zip(lr, rr):
+        ma, mb = SYM_OPERAND.search(a), SYM_OPERAND.search(b)
+        if not ma or not mb or ma.group(1) != mb.group(1) or not FILE_STATIC.match(mb.group(2)):
+            continue
+        if a[:ma.start()].strip() != b[:mb.start()].strip() or a[ma.end():].strip() != b[mb.end():].strip():
+            continue
+        d = re.fullmatch(r"D_([0-9A-Fa-f]{8})", ma.group(2))
+        if not d:
+            continue
+        addr = int(d.group(1), 16) + (int(ma.group(3), 16) if ma.group(3) else 0) \
+            - (int(mb.group(3), 16) if mb.group(3) else 0)
+        seen.setdefault(mb.group(2), set()).add(addr)
+    return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+
+
+def _same_static_copy(a, b, smap):
+    """A file static's row: retail has the address as a placeholder (%hi/%lo(D_XXXXXXXX)), a raw `lui rd, 0xNN`,
+    a raw `op rd, rs, 0xNNNN` or a raw `op rt, 0xNNNN(reg)`; the C++ has %hi/%lo(static). Accepted when the
+    value equals the static's address as paired elsewhere in this function (_static_pairs)."""
+    mb = SYM_OPERAND.search(b)
+    if not mb or mb.group(2) not in smap:
+        return False
+    addr = smap[mb.group(2)] + (int(mb.group(3), 16) if mb.group(3) else 0)
+    want = ((addr + 0x8000) >> 16) & 0xFFFF if mb.group(1) == "hi" else addr & 0xFFFF
+    ma = SYM_OPERAND.search(a)
+    if ma:
+        if ma.group(1) != mb.group(1) or a[:ma.start()].strip() != b[:mb.start()].strip() \
+                or a[ma.end():].strip() != b[mb.end():].strip():
+            return False
+        got = _resolve(ma.group(2), ma.group(3))
+        if got is None:
+            return False
+        return (((got + 0x8000) >> 16) if mb.group(1) == "hi" else got) & 0xFFFF == want
+    tail = b[mb.end():].strip()            # "(reg)" for a load/store, "" for lui/addiu
+    raw = re.search(r"(-?0x[0-9a-fA-F]+)" + re.escape(tail) + r"$", a.strip())
+    if not raw or a.strip()[:raw.start()].strip() != b[:mb.start()].strip():
+        return False
+    return int(raw.group(1), 16) & 0xFFFF == want
+
+
 def _strip_syms(text):
     # $gp-relative operands: retail shows a raw offset, the C++ a section reference or %gp_rel(symbol).
     text = GP_SECTION.sub("gpsym(gp)", text)
@@ -167,6 +246,9 @@ def compare(left, right):
         return False, pct, []
     lr, rr = rows(left), rows(right)
     data_renames = set()
+    # symbols the C++ side addresses through a %hi somewhere in this function (for _same_raw_lo_mem)
+    hi_syms = {m.group(1) for t, _ in rr for m in HI_SYM.finditer(t)}
+    smap = _static_pairs(lr, rr)
 
     def same_but_data_name(i):
         if i >= len(lr) or i >= len(rr):
@@ -178,6 +260,11 @@ def compare(left, right):
         if _same_raw_hi(a, b):
             raw, sym = (a, b) if HI_SYM.search(b) else (b, a)
             data_renames.add((RAW_IMM_END.search(raw.strip()).group(1), HI_SYM.search(sym).group(0)))
+            return True
+        if smap and _same_static_copy(a, b, smap):
+            return True
+        if _same_raw_lo_mem(a, b, hi_syms):
+            data_renames.add((RAW_MEM_END.search(a.strip()).group(1), LO_MEM_SYM.search(b.strip()).group(0)))
             return True
         if _same_raw_lo(a, b):
             raw, sym = (a, b) if LO_SYM.search(b) else (b, a)

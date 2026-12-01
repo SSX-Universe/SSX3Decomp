@@ -246,6 +246,11 @@ example, when you replace a stub header they included).
   `_Unknown` file until the split.
   Units without a line build exactly as before, and the linked ELF never changes. Shared file statics (such as
   `include/cfm_sav.h`'s colours) are defined only under `SKIP_ASM`.
+  Every unit that includes such a header has its own copy of each static, at its own address, but a name can
+  have only one address in symbol_addrs.txt. So scripts/match_rules.py pairs each file static (a mangled
+  `_N<file>$name`) with the retail address it meets as `%hi/%lo(D_XXXXXXXX)` in the same function. Retail
+  rows where splat left that address raw (`lui rd, 0xNN`, `0xNNNN(reg)`, `op rd, rs, 0xNNNN`) are accepted
+  when the value is that address. A different address still fails. The rule covers only these file statics.
 - **`bool` is 4 bytes** with this compiler (loads and stores of `bool` members are `lw`/`sw`).
 - **Inline virtual functions are emitted at the end of the translation unit** that emits the vtable. That's
   why some small methods, such as `cMenuItem::zeroValue`, sit after the rest of a file's code.

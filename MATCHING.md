@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,305 | 54.97% |
-| Partial | 245 | 1.62% |
+| Matching | 8,307 | 54.99% |
+| Partial | 243 | 1.61% |
 | Not started | 6,557 | 43.40% |
 | **Total** | **15,107** | |
 
-Code matched: 1,297,208 of 3,330,616 bytes (38.95%).
+Code matched: 1,301,856 of 3,330,616 bytes (39.09%).
 
 ## Per-file summary
 
@@ -189,7 +189,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
 | `camera/race/allspinchasealgo` | 11 | 1 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
-| `main/aivisualeffectsmenu` | 11 | 1 | 0 | 12 |
+| `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
@@ -1028,7 +1028,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E570` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002B8818` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_002B8818` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002BACC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
@@ -13750,11 +13750,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002B8818`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002B8818` | Partial | 97.79% | 2280 |
+| `func_002B8818` | Matching | 97.79% | 2280 |
 
 ### `_Unknown/func_002B9138`
 
@@ -26388,14 +26388,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/aivisualeffectsmenu`
 
-11 matching, 1 partial, 0 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00251690` | Matching | 100.00% | 32 |
 | `func_002516B0` | Matching | 100.00% | 32 |
 | `cAvalancheMenu::cAvalancheMenu(void)` | Matching | 99.29% | 2032 |
-| `func_00250CB0` | Partial | 97.91% | 2368 |
+| `func_00250CB0` | Matching | 97.91% | 2368 |
 | `cAIVisualEffectsMainMenu::cAIVisualEffectsMainMenu(void)` | Matching | 96.18% | 136 |
 | `func_00250AA0(const char*, ...)` | Matching | 93.75% | 64 |
 | `cAIVisualEffectsMainMenu::onGainFocus(cMenuSys *)` | Matching | 87.50% | 32 |
