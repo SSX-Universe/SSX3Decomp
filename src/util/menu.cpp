@@ -2553,15 +2553,175 @@ tMIR cVectorMenuItem::input()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002D0808);
+INCLUDE_ASM("util/menu", __21cUnknownGraphMenuItemiiiiP8t2VectorRC8t2VectorT6);
+#ifdef SKIP_ASM
+cUnknownGraphMenuItem::cUnknownGraphMenuItem(int numPoints, int lockedX, int lockedY, int order,
+                                             t2Vector* points, const t2Vector& min, const t2Vector& max)
+    : cMenuItem(-1)
+{
+    NumPoints = numPoints;
+    Points = points;
+    LockedX = lockedX;
+    LockedY = lockedY;
+    Order = order;
+    Min = min;
+    Max = max;
+    Caption = "Hello there!";
+    CurrentPoint = 0;
+    Editing = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002D08E0);
+INCLUDE_ASM("util/menu", gainFocus__21cUnknownGraphMenuItem12tMIGainFocus);
+#ifdef SKIP_ASM
+void cUnknownGraphMenuItem::gainFocus(tMIGainFocus from)
+{
+    cMenuItem::gainFocus(from);
+    Editing = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002D0908);
+INCLUDE_ASM("util/menu", input__21cUnknownGraphMenuItem);
+#ifdef SKIP_ASM
+// Select toggles editing. While editing, the shoulder keys pick a point and the stick moves it.
+tMIR cUnknownGraphMenuItem::input()
+{
+    tMIR result = MIR_Null;
 
-INCLUDE_ASM("util/menu", func_002D0D48);
+    if (!isLocked()) {
+    bool changed = false;
 
-INCLUDE_ASM("util/menu", func_002D0EF8);
+    if (getKey() == kMenuKeySelect) {
+        Editing ^= 1;
+    }
+
+    if (Editing) {
+        if (getKey() == kMenuKeyBack) {
+            Editing = 0;
+        } else if (getKey() == kMenuKeyCancel) {
+            Editing = 0;
+        } else if (Editing) {
+            if (getKey() == kMenuKeyLeftShift) {
+                if (CurrentPoint > 0) {
+                    CurrentPoint--;
+                    changed = true;
+                }
+            } else if (getKey() == kMenuKeyRightShift) {
+                if (CurrentPoint < NumPoints - 1) {
+                    CurrentPoint++;
+                    changed = true;
+                }
+            }
+
+            // The closest two points may get sideways.
+            float minGap = (Max.x - Min.x) / (NumPoints * 2 >? 50);
+
+            float stick = getUp() - getDown();
+            if (stick != 0.0f) {
+                int pointBit = 1 << CurrentPoint;
+                if (!(LockedY & pointBit)) {
+                    Points[CurrentPoint].y += stick * (Max.y - Min.y) * (1.0f / 120.0f);
+                    changed = true;
+                    if (Points[CurrentPoint].y > Max.y) {
+                        Points[CurrentPoint].y = Max.y;
+                    }
+                    if (Points[CurrentPoint].y < Min.y) {
+                        Points[CurrentPoint].y = Min.y;
+                    }
+                    if (CurrentPoint < NumPoints - 1) {
+                        if (Order > 0 && Points[CurrentPoint + 1].y < Points[CurrentPoint].y) {
+                            Points[CurrentPoint].y = Points[CurrentPoint + 1].y;
+                        } else if (Order < 0 && Points[CurrentPoint].y < Points[CurrentPoint + 1].y) {
+                            Points[CurrentPoint].y = Points[CurrentPoint + 1].y;
+                        }
+                    }
+                    if (CurrentPoint > 0) {
+                        if (Order > 0 && Points[CurrentPoint].y < Points[CurrentPoint - 1].y) {
+                            Points[CurrentPoint].y = Points[CurrentPoint - 1].y;
+                        } else if (Order < 0 && Points[CurrentPoint - 1].y < Points[CurrentPoint].y) {
+                            Points[CurrentPoint].y = Points[CurrentPoint - 1].y;
+                        }
+                    }
+                }
+            }
+
+            stick = getRight() - getLeft();
+            if (stick != 0.0f) {
+                int pointBit = 1 << CurrentPoint;
+                if (!(LockedX & pointBit)) {
+                    Points[CurrentPoint].x += stick * (Max.x - Min.x) * (1.0f / 120.0f);
+                    changed = true;
+                    if (Points[CurrentPoint].x > Max.x) {
+                        Points[CurrentPoint].x = Max.x;
+                    }
+                    if (Points[CurrentPoint].x < Min.x) {
+                        Points[CurrentPoint].x = Min.x;
+                    }
+                    if (CurrentPoint < NumPoints - 1) {
+                        float limit = Points[CurrentPoint + 1].x - minGap;
+                        if (limit < Points[CurrentPoint].x) {
+                            Points[CurrentPoint].x = limit;
+                        }
+                    }
+                    if (CurrentPoint > 0) {
+                        float limit = Points[CurrentPoint - 1].x + minGap;
+                        if (Points[CurrentPoint].x < limit) {
+                            Points[CurrentPoint].x = limit;
+                        }
+                    }
+                }
+            }
+        } else {
+            result = cMenuItem::input();
+        }
+    } else {
+        result = cMenuItem::input();
+    }
+
+    if (changed) {
+        getMenu().onChange(this);
+    }
+    }
+    return result;
+}
+#endif
+
+INCLUDE_ASM("util/menu", preRender__21cUnknownGraphMenuItem);
+#ifdef SKIP_ASM
+// The box is taller while the graph is being edited.
+tRect cUnknownGraphMenuItem::preRender()
+{
+    bool editing = this == getMenu().getFocusItem() && Editing;
+    int graphHeight = editing ? 80 : 20;
+    int graphWidth = 100;
+    float lineHeight = getFont().getMaxCharHeight();
+
+    float width = getFont().textExtent(Caption, 0, false);
+    float sampleWidth = getFont().textExtent("9.999,9.999", 0, false);
+    if (width < sampleWidth) {
+        width = sampleWidth;
+    }
+
+    tRect rect;
+    rect.X = rect.Y = 0.0f;
+    if (editing) {
+        float textHeight = lineHeight * 2.0f + 6.0f;
+        float boxHeight;
+        if (textHeight < graphHeight) {
+            boxHeight = graphHeight + 24.0f;
+        } else {
+            boxHeight = textHeight + 24.0f;
+        }
+        rect.H = boxHeight;
+    } else {
+        rect.H = getFont().getMaxCharHeight() + 12.0f;
+    }
+    rect.W = graphWidth + width + 64.0f;
+    return rect;
+}
+#endif
+
+INCLUDE_ASM("util/menu", render__21cUnknownGraphMenuItemRC5tRect);
 
 INCLUDE_ASM("util/menu", __19cUnknownMessageMenu);
 #ifdef SKIP_ASM
