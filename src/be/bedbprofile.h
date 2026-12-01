@@ -16,6 +16,8 @@ struct tBETrackScore {
 class cBECharProfileDB {
 public:
     tBETrackScore* getScoreStats(eBELocationID location, eBEGameEvent event);
+    // Keeps the event's score if it beats the saved one. Returns whether it did.
+    bool func_00152460(eBELocationID location, eBEGameEvent event, unsigned int score);
     void func_00152528(eBELocationID location, eBEGameEvent event, int medal); // records a result, by its use
 
     /* 0x000 */ char Unknown000[0xAD0];

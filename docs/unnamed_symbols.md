@@ -627,3 +627,8 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `0x003AD1A8` `func_003AD1A8__Fv` (asm): called by cWorldView::update when a section has unloaded. It calls cWorldLightMan::flushOverlapCache and then walks a list on the object at +0xC of the game's +0x84 member.
 
+## be/beintscore result processing (2026-12-01, w6)
+
+- Free `func_001E25D8(gameEvent, location, rank)`, `func_001E1EB8()` and `func_001E1550()` (still asm, in _Unknown): career message checks that `cBEScoreInterface::processRiderRanking` runs on game path 0. 0x1E25D8 dispatches on events 4 and 5; 0x1E1550 looks up the human rider's character. The argument lists come from the call site.
+- `cBECharProfileDB::func_00152460(location, gameEvent, score)` (still asm, be/bedbprofile): stores the score in the event's score table slot if it beats the saved one, and returns whether it did. processEventRiderStats keeps the result in `bNewHighScore`.
+

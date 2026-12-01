@@ -356,7 +356,7 @@ void cBEProfileLib::setLocationVisited(eBELocationID location, bool visited)
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_00152460);
+INCLUDE_ASM("be/bedbprofile", func_00152460__16cBECharProfileDB13eBELocationID12eBEGameEventUi);
 
 INCLUDE_ASM("be/bedbprofile", func_00152528__16cBECharProfileDB13eBELocationID12eBEGameEventi);
 

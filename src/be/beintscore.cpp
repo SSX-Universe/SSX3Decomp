@@ -8,6 +8,9 @@
 #include "be/belibrary.h"
 #include "be/bedbprofile.h"
 #include "realmem.h"
+#include "be/beintreward.h"
+#include "ai/ridermetrix.h"
+#include <string.h>
 
 INCLUDE_ASM("be/beintscore", getThis__17cBEScoreInterface);
 #ifdef SKIP_ASM
@@ -70,8 +73,129 @@ void cBEScoreInterface::processRiderStats(int iRider, const tRiderStats* riderSt
 #endif
 
 INCLUDE_ASM("be/beintscore", processEventRiderStats__17cBEScoreInterfaceiPC11tRiderStatsUi);
+#ifdef SKIP_ASM
+// Records a rider's result in an event: keeps a copy of the stats, enters a high score into the event's
+// table and updates the bests. In a race or time trial the score is a time in ticks (lower is better).
+void cBEScoreInterface::processEventRiderStats(int iRider, const tRiderStats* riderStat, unsigned int uiScore)
+{
+    int profile = cBELibrary::getProfileIndex(iRider);
+    if (profile < 2) {
+        LastEventStats[profile].ridingStats = *riderStat;
+        LastEventStats[profile].rank = -1;
+        int gameEvent;
+        cBECharProfileDB* career;
+        bool bTimed = false;
+        processRiderStats(iRider, riderStat);
+        cBENewRaceInterface* newRace =
+            static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        int character = cBELibrary::getCharacterID(iRider);
+        gameEvent = newRace->getGameEvent();
+        int location = cBELibrary::locationDB[cBELibrary::raceDB.iLocationIdx].locationID;
+        career = reinterpret_cast<cBECharProfileDB*>(&cBELibrary::getCareer(profile, character));
+        bNewHighScore[profile] = false;
+        mNewTrackHighScoreIndex[profile] = -1;
+        if (location == kLOCATION_DEBUG) {
+            location = 0;
+        }
+        if (cBELibrary::raceDB.cGameMode == 0 || cBELibrary::raceDB.cGameMode == 5) {
+            bTimed = true;
+            uiScore = static_cast<int>(uiScore * (1.0f / 60.0f));
+        }
+        if (isEligibleForHighScore(profile)) {
+            tBEHighScore* table = cBELibrary::func_0014AB20(location, gameEvent);
+            if (table) {
+                for (int i = 0; i < 5; i++) {
+                    if (bTimed ? table[i].uiHighScore < uiScore : uiScore < table[i].uiHighScore) {
+                        continue;
+                    }
+                    for (int j = 4; j > i; j--) {
+                        table[j] = table[j - 1];
+                    }
+                    table[i].cCharacter = character;
+                    table[i].uiHighScore = uiScore;
+                    strcpy(table[i].strUserName,
+                           static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                               ->getPlayerName(iRider));
+                    mNewTrackHighScoreIndex[profile] = i;
+                    // The other player's entry moves down with the rest of the table.
+                    if (cBENewRaceInterface::newRace.iNumberHumans >= 2) {
+                        int other = 1 - profile;
+                        if (mNewTrackHighScoreIndex[other] >= i) {
+                            if (++mNewTrackHighScoreIndex[other] >= 5) {
+                                mNewTrackHighScoreIndex[other] = -1;
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        if (bTimed) {
+            processRiderBest(iRider, riderStat, -1, uiScore);
+        } else {
+            processRiderBest(iRider, riderStat, uiScore, -1);
+        }
+        if (cBELibrary::raceDB.cGamePath == 0) {
+            bNewHighScore[profile] = career->func_00152460(static_cast<eBELocationID>(location),
+                                                           static_cast<eBEGameEvent>(gameEvent), uiScore);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", processRiderRanking__17cBEScoreInterfaceiiUi);
+#ifdef SKIP_ASM
+// A rider's finishing rank: posts the career messages and awards the event's medal.
+void cBEScoreInterface::processRiderRanking(int iRider, int iRank, unsigned int uiScore)
+{
+    int profile = cBELibrary::getProfileIndex(iRider);
+    if (profile < 2) {
+        LastEventStats[profile].rank = iRank;
+        cBENewRaceInterface* newRace =
+            static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        int character = cBELibrary::getCharacterID(iRider);
+        int gameEvent = newRace->getGameEvent();
+        int location = cBELibrary::locationDB[cBELibrary::raceDB.iLocationIdx].locationID;
+        if (location == kLOCATION_DEBUG) {
+            location = 0;
+        }
+        int medal = convertRankToMedal(iRank);
+        if (gameEvent == 4 || gameEvent == 5) {
+            medal = iRank == 0 ? 1 : -1;
+        }
+        if (cBELibrary::raceDB.cGamePath == 0) {
+            func_001E25D8(gameEvent, location, iRank);
+        }
+        if (medal != -1) {
+            if (cBELibrary::raceDB.cGamePath == 0) {
+                func_001E1EB8();
+            }
+            if (cBELibrary::raceDB.cGamePath == 0 && gameEvent != 4 && gameEvent != 5) {
+                func_001E1550();
+            }
+            cBERewardInterface* reward =
+                static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+            if (cBELibrary::raceDB.cGamePath == 0 && cBELibrary::raceDB.cGameMode != 4) {
+                int platinum = newRace->getPlatinumGoal(static_cast<eBELocationID>(location),
+                                                        static_cast<eBEEventGoal>(gameEvent));
+                if (platinum != -1) {
+                    // Timed events have their goal in seconds and the score in ticks.
+                    if (gameEvent == 0 || gameEvent == 4) {
+                        if (platinum * 60 >= static_cast<int>(uiScore)) {
+                            medal = 0;
+                        }
+                    } else if (static_cast<int>(uiScore) >= platinum) {
+                        medal = 0;
+                    }
+                }
+                reward->calculateUserTrackMedalRewards(profile, character, static_cast<eBEGameEvent>(gameEvent),
+                                                       static_cast<eBELocationID>(location),
+                                                       static_cast<eBEMedalID>(medal));
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", func_001550E8__17cBEScoreInterfaceiii);
 #ifdef SKIP_ASM
@@ -207,6 +331,125 @@ void cBEScoreInterface::processHighlight(cBECharProfileDB* profile, eBEChallenge
 #endif
 
 INCLUDE_ASM("be/beintscore", processRiderBest__17cBEScoreInterfaceiPC11tRiderStatsii);
+#ifdef SKIP_ASM
+// Updates the character's career bests and the highlights they reach (only on game path 0). The first
+// eight come from the rider's stats; the last two are the race time and the score.
+void cBEScoreInterface::processRiderBest(int iRider, const tRiderStats* riderStat, int iScore, int iTime)
+{
+    if (cBELibrary::raceDB.cGamePath == 0) {
+        int profileIndex = cBELibrary::getProfileIndex(iRider);
+        if (static_cast<unsigned int>(profileIndex) < 3) {
+            int character = cBELibrary::getCharacterID(iRider);
+            cBEProfileLib* career = &cBELibrary::getCareer(profileIndex, character);
+            cBECharProfileDB* profile = reinterpret_cast<cBECharProfileDB*>(career);
+            int location = cBELibrary::locationDB[cBELibrary::raceDB.iLocationIdx].locationID;
+            int gameMode = cBELibrary::raceDB.cGameMode;
+            int gameEvent = cBELibrary::raceDB.cGameEvent;
+            if (location == kLOCATION_DEBUG) {
+                location = 0;
+            }
+            tUnknownCareerBests* bests = &career->mCareerBests;
+            int first = 0;
+            if (!riderStat || gameEvent == 12) {
+                first = 8;
+            }
+            for (int i = first; i < 10; i++) {
+                tUnknownCareerBest* best = &bests->Best[i];
+                switch (i) {
+                case 0: {
+                    int value = riderStat->NumFrags;
+                    if (value >= best->Value) {
+                        best->Value = value;
+                        best->Location = location;
+                        processHighlight(profile, kKOHighlight, value);
+                    }
+                    break;
+                }
+                case 1: {
+                    int value = riderStat->NumUberTricks;
+                    if (value >= best->Value) {
+                        best->Value = value;
+                        best->Location = location;
+                    }
+                    break;
+                }
+                case 2: {
+                    int value = riderStat->NumSuperUberTricks;
+                    if (value >= best->Value) {
+                        best->Value = value;
+                        best->Location = location;
+                        processHighlight(profile, kSuperUberHighlight, value);
+                    }
+                    break;
+                }
+                case 3: {
+                    int value = riderStat->NumUberGrindTricks;
+                    if (value >= best->Value) {
+                        best->Value = value;
+                        best->Location = location;
+                        processHighlight(profile, kUberGrindHighlight, value);
+                    }
+                    break;
+                }
+                case 4: {
+                    int value = riderStat->LongestCombo;
+                    if (value >= best->Value) {
+                        best->Value = value;
+                        best->Location = location;
+                        processHighlight(profile, kComboHighlight, value);
+                    }
+                    break;
+                }
+                case 5: {
+                    int value = static_cast<int>(riderStat->BiggestHandplantTime + 0.5f);
+                    if (value >= best->Value) {
+                        best->Value = value;
+                        best->Location = location;
+                        processHighlight(profile, kHandplantHighlight, value);
+                    }
+                    break;
+                }
+                case 6: {
+                    int value = static_cast<int>(riderStat->BiggestRailDist + 0.5f);
+                    if (value >= best->Value) {
+                        best->Value = value;
+                        best->Location = location;
+                        processHighlight(profile, kRailHighlight, value);
+                    }
+                    break;
+                }
+                case 7: {
+                    int value = static_cast<int>(riderStat->BiggestAirTime + 0.5f);
+                    if (value >= best->Value) {
+                        best->Value = value;
+                        best->Location = location;
+                        processHighlight(profile, kAirtimeHighlight, value);
+                    }
+                    break;
+                }
+                case 8:
+                    if (iTime > 0 && gameEvent == 0 && (best->Value == 0 || best->Value >= iTime)) {
+                        best->Value = iTime;
+                        best->Location = location;
+                    }
+                    break;
+                case 9:
+                    if (iScore > 0 && ((gameEvent >= 1 && gameEvent <= 3) || gameMode == 6) &&
+                        iScore >= best->Value) {
+                        best->Value = iScore;
+                        best->Location = location;
+                        processHighlight(profile, kPointHighlight, iScore / 100);
+                    }
+                    break;
+                }
+            }
+            if (riderStat && riderStat->LongestCombo >= bests->LongestCombo) {
+                bests->LongestCombo = riderStat->LongestCombo;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", isEligibleForHighScore__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
