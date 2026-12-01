@@ -24856,7 +24856,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::updateRotation(float)` | Matching | 98.91% | 368 |
 | `cLookAtChaseAlgorithm::updateHandplant(cChaseSetup const &, float, float, float, float, float, float, float, float)` | Matching | 98.90% | 368 |
 | `cLookAtChaseAlgorithm::setupHalfPipeCam(cChaseSetup &)` | Matching | 98.84% | 352 |
-| `cLookAtChaseAlgorithm::cLookAtChaseAlgorithm(void)` | Matching | 98.71% | 320 |
+| `cLookAtChaseAlgorithm::cLookAtChaseAlgorithm(void)` | Matching | 98.46% | 320 |
 | `cLookAtChaseAlgorithm::setupInitialCamDir(float, float)` | Matching | 98.33% | 240 |
 | `cLookAtChaseAlgorithm::updateCamTargetLate(cChaseSetup const &, float, float, float, float, float)` | Partial | 97.90% | 232 |
 | `cLookAtChaseAlgorithm::updateFollowDistance(cChaseSetup const &, float, float, float, float, float, float, float)` | Partial | 97.55% | 328 |
@@ -24865,14 +24865,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::setupCamDirection(cChaseSetup &)` | Partial | 96.44% | 920 |
 | `cLookAtChaseAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
 | `func_001673B8(void*, ...)` | Matching | 93.75% | 64 |
-| `cPIDFilter::reset(float)` | Matching | 91.67% | 48 |
 | `cLookAtChaseAlgorithm::updateDropWithSpeed(cChaseSetup const &, float, float, float, float, float)` | Partial | 91.20% | 320 |
 | `cLookAtChaseAlgorithm::updateDebugCam` | Matching | 87.50% | 32 |
 | `cLookAtChaseAlgorithm::updateCamTarget(cChaseSetup const &)` | Matching | 75.00% | 16 |
 | `func_001635C8()` | Matching | 75.00% | 16 |
-| `cPIDFilter::getDefaultProportionFactor` | Matching | 74.75% | 16 |
-| `cPIDFilter::getDefaultErrorHistoryFactor` | Matching | 74.75% | 16 |
-| `cPIDFilter::getDefaultDerrivativeFactor` | Matching | 74.75% | 16 |
+| `cPIDFilter::getDefaultProportionFactor` | Matching | 0.00% | 16 |
+| `cPIDFilter::getDefaultErrorHistoryFactor` | Matching | 0.00% | 16 |
+| `cPIDFilter::getDefaultDerrivativeFactor` | Matching | 0.00% | 16 |
+| `cPIDFilter::reset(float)` | Matching | 0.00% | 48 |
 
 ### `camera/race/racecontroller`
 

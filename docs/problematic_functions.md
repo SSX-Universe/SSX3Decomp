@@ -1199,7 +1199,7 @@ locals; the engine's sound interface read once or twice, with an if or a conditi
 ## camera/race/racealgorithms: `setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup` (96.44%) and cPIDFilter
 
 Same behaviour. The PS2 expands cPIDFilter::update (and its PSP helpers getLastResult, getErrorSum, getLastInput and
-updateHistory), so they are inlines in camera/cameraalgorithms.h, helpers first so that GCC can expand them inside
+updateHistory), so they are inlines in camera/pidfilter.h, helpers first so that GCC can expand them inside
 update. Two differences are left: inside the expanded update retail keeps the last result in $f2 and the error in $f1
 (ours the other way round), and at the end of the turning branch retail stores the smoothed direction to LastCamDir
 and one stack temporary and shares the `direction` store with the else branch, while ours stores it three times.
@@ -1213,6 +1213,11 @@ being an inline of a cPIDFilter header that racealgorithms implements (#pragma i
 its own header with that pragma matches snap and reset, but the copy is then a weak .gnu.linkonce symbol and
 check_func flags the constructor's `jal reset__10cPIDFilterf` (same name on both sides) as a difference, so the
 written-out loop stays until the checker accepts calls to such copies.
+
+cPIDFilter now lives in camera/pidfilter.h (#pragma interface), implemented by racealgorithms.cpp: snap
+expands reset, and the constructor's calls to the out-of-line reset and getDefault* copies match under
+match_rules' identical-call rule.
+
 ## fe/festatecharsetup: `onWidgetEvent__18cFEStateCharSelectP8cUIThingUi` (97.11%)
 Same code; ours is 0x10 shorter because GCC cross-jumps case 5's `push(next)` into case 6's identical `push(previous)`
 tail, while retail keeps both. Tried: case 6 as `if (!previous) return;` and as `if (previous) { push; break; }

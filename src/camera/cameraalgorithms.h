@@ -8,6 +8,7 @@
 #include "common.h"
 
 #include "vector.h"
+#include "camera/pidfilter.h"
 #include "ai/riderhandler.h"
 
 // Camera algorithm types (PSP debug info).
@@ -388,63 +389,6 @@ struct cChaseSetup {
     /* 0x5C */ bool Handplanting;
     /* 0x60 */ bool Airborne;
     /* 0x64 */ bool RailSliding;
-};
-
-// The filter that smooths the chase camera's turning (PSP names and layout). Size 0x4C.
-class cPIDFilter {
-public:
-    enum { kHistorySize = 5 };
-
-    cPIDFilter()
-    {
-        ProportionFactor = getDefaultProportionFactor();
-        ErrorHistoryFactor = getDefaultErrorHistoryFactor();
-        DerrivativeFactor = getDefaultDerrivativeFactor();
-        reset(0.0f);
-    }
-    void setProportionFactor(float factor) { ProportionFactor = factor; }
-    void setErrorHistoryFactor(float factor) { ErrorHistoryFactor = factor; }
-    void setDerrivativeFactor(float factor) { DerrivativeFactor = factor; }
-    static float getDefaultProportionFactor();
-    static float getDefaultErrorHistoryFactor();
-    static float getDefaultDerrivativeFactor();
-    void reset(float value);
-
-    // PSP methods, inline on the PS2 (cLookAtChaseAlgorithm::setupCamDirection expands update). The helpers come
-    // first so that GCC can expand them inside update.
-    float getLastInput() const { return InputHistory[(NextFreeIndex + kHistorySize - 1) % kHistorySize]; }
-    float getLastResult() const { return ResultHistory[(NextFreeIndex + kHistorySize - 1) % kHistorySize]; }
-    float getErrorSum() const
-    {
-        float sum = 0.0f;
-        for (int i = 0; i < kHistorySize; i++) {
-            sum += Difference[i];
-        }
-        return sum;
-    }
-    void updateHistory(float input, float result)
-    {
-        InputHistory[NextFreeIndex] = input;
-        ResultHistory[NextFreeIndex] = result;
-        Difference[NextFreeIndex] = input - result;
-        NextFreeIndex = (NextFreeIndex + 1) % kHistorySize;
-    }
-    float update(float input)
-    {
-        float error = input - getLastResult();
-        float result = getLastResult() + error * ProportionFactor + getErrorSum() * ErrorHistoryFactor +
-                       (getLastInput() - input) * DerrivativeFactor;
-        updateHistory(input, result);
-        return result;
-    }
-
-    /* 0x00 */ float InputHistory[kHistorySize];
-    /* 0x14 */ float ResultHistory[kHistorySize];
-    /* 0x28 */ float Difference[kHistorySize];
-    /* 0x3C */ int NextFreeIndex;
-    /* 0x40 */ float ProportionFactor;
-    /* 0x44 */ float ErrorHistoryFactor;
-    /* 0x48 */ float DerrivativeFactor;
 };
 
 // Where a camera blend is (PSP debug info).

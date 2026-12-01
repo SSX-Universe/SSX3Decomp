@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#pragma implementation "pidfilter.h"
+#endif
 #include "common.h"
 #include "bx/bxutil.h"
 #include "eamath.h"
@@ -777,15 +780,7 @@ void cLookAtChaseAlgorithm::snap(int viewIndex)
     LastHandplantRise = 0.0f;
     DoSnap = false;
     SteerTime = 0.0f;
-    // cPIDFilter::reset(0.0f), expanded in place: retail inlines it here although the constructor calls it
-    // (see problematic_functions.md)
-    cPIDFilter* filter = &TurningPIDFilter;
-    filter->NextFreeIndex = 0;
-    for (int i = 0; i < cPIDFilter::kHistorySize; i++) {
-        filter->InputHistory[i] = 0.0f;
-        filter->ResultHistory[i] = 0.0f;
-        filter->Difference[i] = 0.0f;
-    }
+    TurningPIDFilter.reset(0.0f);
     LastDirectionVel = 2.0f * Target->getFront();
     LastHorizontalVel = velocity;
     LastHorizontalVel.z = 0.0f; // setz in the PSP build
@@ -825,38 +820,21 @@ INCLUDE_ASM("camera/race/racealgorithms", func_001673F8);
 
 INCLUDE_ASM("camera/race/racealgorithms", getDefaultProportionFactor__10cPIDFilter);
 #ifdef SKIP_ASM
-float cPIDFilter::getDefaultProportionFactor()
-{
-    return 0.1f;
-}
+// Out-of-line copy of the camera/pidfilter.h inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", getDefaultErrorHistoryFactor__10cPIDFilter);
 #ifdef SKIP_ASM
-float cPIDFilter::getDefaultErrorHistoryFactor()
-{
-    return 0.1f;
-}
+// Out-of-line copy of the camera/pidfilter.h inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", getDefaultDerrivativeFactor__10cPIDFilter);
 #ifdef SKIP_ASM
-float cPIDFilter::getDefaultDerrivativeFactor()
-{
-    return 0.1f;
-}
+// Out-of-line copy of the camera/pidfilter.h inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", reset__10cPIDFilterf);
 #ifdef SKIP_ASM
-void cPIDFilter::reset(float value)
-{
-    NextFreeIndex = 0;
-    for (int i = 0; i < kHistorySize; i++) {
-        InputHistory[i] = value;
-        ResultHistory[i] = value;
-        Difference[i] = 0.0f;
-    }
-}
+// Out-of-line copy of the camera/pidfilter.h inline (#pragma implementation).
 #endif
 
