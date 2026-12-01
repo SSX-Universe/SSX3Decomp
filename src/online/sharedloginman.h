@@ -55,6 +55,11 @@ struct tUnknownLoginState {
 };
 
 void func_00265880(); // unnamed; allocates D_004A33D0
+void func_00265D08(tUnknownLoginState* login); // unnamed; ignores its argument
+int func_00265A38(tUnknownLoginState* login); // unnamed; ignores its argument
+void func_00265A68(tUnknownLoginState* login); // unnamed
+void func_002659E8(tUnknownLoginState* login); // unnamed; ignores its argument
+bool func_00265D38(tUnknownLoginState* login); // unnamed; ignores its argument
 void func_002658B8(); // unnamed
 int func_00265CB0(tUnknownLoginState* login); // unnamed
 bool func_00265D68(tUnknownLoginState* login); // unnamed; ignores its argument

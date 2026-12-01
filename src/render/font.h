@@ -48,6 +48,8 @@ public:
     void vtextf(float x, float y, const char* format, char* args);
     void textf(float x, float y, const char* format, ...);
     void centertext(float x, float y, const char* str);
+    // Copies src into dest, shortened to fit width at scale (unnamed; see docs/unnamed_symbols.md).
+    void func_00392680(const unsigned short* src, unsigned short* dest, int max, float scale, float width) const;
     void vcentertextf(float x, float y, const char* format, char* args);
     void righttext(float x, float y, const char* str);
     void vrighttextf(float x, float y, const char* format, char* args);

@@ -67,6 +67,7 @@ public:
 class cFEStateChallengeReceivedPopup : public cFEStateNet {
 public:
     cFEStateChallengeReceivedPopup(cUIEngine* engine, cUIState* parentState, const char* name);
+    virtual void onCreateScreen();
     virtual int func_001A8E40(int event, void* data);
     virtual bool onGainTransition(bool gain);
     virtual void onUpdate();
@@ -98,6 +99,7 @@ public:
     virtual void func_001DE868(cUIState* popup); // fills the help popup
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int func_001A8E40(int event, void* data);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B1F18(cUIState* state, unsigned int event);
     void func_001B1760(int index);
@@ -185,6 +187,8 @@ class cFEStateAuthDNAS : public cFEStateNet {
 public:
     cFEStateAuthDNAS(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateAuthDNAS();
+    virtual void onCreateScreen();
+    virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
@@ -273,6 +277,7 @@ public:
     virtual void onCreateScreen();
     virtual int handleEvent(int event, void* data); // passes events to the screen that opened it
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onUpdate();
     // Maps a popup option code to the step that follows it (unnamed).
     int func_001B8890(int code);
     // Builds the memory card message for the current step into Unknown702 (both unnamed).
@@ -314,6 +319,9 @@ public:
 
 // Shows a player's connection quality (unnamed).
 void func_001AFD88(cUIScreen* screen, tUnknownNetPlayer* player);
+
+// Splits "<level>.<name>" and writes the localised level, a space and the name (unnamed).
+void func_001B25E0(const char* source, unsigned short* dest);
 
 // Returns the index of c in the ten characters at D_00440F68, or -1.
 int func_001B0F28(int c);

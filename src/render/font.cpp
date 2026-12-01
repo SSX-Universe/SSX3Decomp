@@ -318,7 +318,7 @@ float cFont::textExtent(float scaleX, float scaleY, const unsigned short* str, t
 
 INCLUDE_ASM("render/font", func_00392430);
 
-INCLUDE_ASM("render/font", func_00392680);
+INCLUDE_ASM("render/font", func_00392680__C5cFontPCUsPUsiff);
 
 INCLUDE_ASM("render/font", centertext__5cFontffPCc);
 #ifdef SKIP_ASM
