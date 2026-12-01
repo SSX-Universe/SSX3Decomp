@@ -28,6 +28,9 @@ enum tOVStateEnum {
     kOVSTATE_NULL = 0,
 };
 
+// A time in seconds as text (unnamed).
+char* func_0020A1A8(int time);
+
 // Manages the overlay states. Its unit isn't split yet; only what decompiled code uses is declared.
 class cOVStateManager {
 public:
@@ -47,6 +50,7 @@ public:
 
     static cPDATemplate* mpPDATemplate;
     static tOVManagerStatus mStatus; // gp-0x9F4
+    static int mMiscData; // PSP name, by the PSP statics' order: gotoNextOverlay switches on it
 };
 
 // An overlay (in-game menu) state. Members from the PSP build (bools are 4 bytes on the PS2). Only what
@@ -67,6 +71,8 @@ public:
     void onCreateScreen();
     void onDestroyScreen();
     void triggerTextFade(char* pTextName, char* pAnimName);
+    // Adds a chat line from the other console to the chat window; true when one arrived (unnamed).
+    bool func_0020A4E0();
     virtual void onRender2D();
     virtual void onUpdate();
     virtual bool allowPauseMenu(); // slot 25
@@ -94,6 +100,7 @@ public:
 // declared.
 class cOVTemplate_Simple : public cOVState {
 public:
+    virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 };
