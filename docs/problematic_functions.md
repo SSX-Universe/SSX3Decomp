@@ -104,6 +104,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | camera/race/racealgorithms | `setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup` | 96.44% | equivalent | Float registers inside the inlined cPIDFilter::update and the stores at the end of the turning branch |
 | ai/rider | `updateTerminalVelocity__6cRider` | 98.22% | equivalent | Retail computes the surface step flag into v0, then copies it into v1 in the branch delay slot (ours sets v1 directly), and has one extra nop before the interpolation loop. Tried bool/int locals in several orders, a ternary and inline helpers |
 | ai/rider | `initAlways__6cRider` | 97.15% | equivalent | Only the switch that picks the start point: retail sets the arguments per branch (`bnezl` with this in the delay slot) and shares the call's tail. Tried every case order with a call per case and with index/type locals, and if chains |
+| online/dnasman | `func_002562D0__16tUnknownDNASAuth` | 97.74% | equivalent | Only the 8-byte key copy: retail loads it with ldl/ldr straight off $gp, ours forms the address in a register first (-fforce-addr). Tried a struct copy, memcpy from an array or struct, const, non-const and unit-defined data, and a packed 64-bit field |
 
 <!--
 Template for the details section of an entry:

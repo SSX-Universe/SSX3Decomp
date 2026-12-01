@@ -8,17 +8,66 @@
 #include <string.h>
 
 INCLUDE_ASM("online/dnasman", _$_16tUnknownDNASAuth);
-
-INCLUDE_ASM("online/dnasman", func_00256228);
-
-INCLUDE_ASM("online/dnasman", func_00256250__Fv);
 #ifdef SKIP_ASM
-void func_00256250() {}
+tUnknownDNASAuth::~tUnknownDNASAuth()
+{
+    func_00256250();
+}
 #endif
 
-INCLUDE_ASM("online/dnasman", func_00256258);
+INCLUDE_ASM("online/dnasman", func_00256228__16tUnknownDNASAuth);
+#ifdef SKIP_ASM
+void tUnknownDNASAuth::func_00256228()
+{
+    Unknown18 = -1;
+    Unknown04 = 0;
+    Unknown08 = 0;
+    Unknown0C = 0;
+    Unknown10 = 0;
+    Unknown14 = 0;
+    Unknown00 = 0;
+}
+#endif
 
-INCLUDE_ASM("online/dnasman", func_002562D0);
+INCLUDE_ASM("online/dnasman", func_00256250__16tUnknownDNASAuth);
+#ifdef SKIP_ASM
+void tUnknownDNASAuth::func_00256250() {}
+#endif
+
+INCLUDE_ASM("online/dnasman", func_00256258__16tUnknownDNASAuthi);
+#ifdef SKIP_ASM
+void tUnknownDNASAuth::func_00256258(int unknown)
+{
+    Unknown20 = unknown;
+    Unknown14 = 0;
+    Unknown1C = 0;
+    Unknown00 = 1;
+    Unknown04 = new ("ElfData", 0x4000100, 0) char[0x195000];
+    Unknown18 = ASYNCFILE_loadat("OVERLAY.DAT", Unknown04, 0x195000);
+}
+#endif
+
+INCLUDE_ASM("online/dnasman", func_002562D0__16tUnknownDNASAuth);
+#ifdef SKIP_ASM
+void tUnknownDNASAuth::func_002562D0()
+{
+    Unknown1C = 0;
+    MEM_fill(&Param, 0, sizeof(Param));
+    Param.Unknown48 = Unknown0C;
+    Param.Unknown4C = Unknown10;
+    Param.Unknown6C = 0;
+    Param.Unknown68 = 0;
+    Param.Key = D_004A2ED8;
+    Param.Unknown60 = sizeof(D_004A2ED8);
+    strcpy(Param.Unknown74, func_003F3F78());
+    strcpy(Param.Unknown84, "SLUS_20772");
+    Param.Unknown94 = 0;
+    Param.Unknown98 = Unknown20;
+    Param.Unknown9C = 1;
+    Unknown00 = 4;
+    func_003FD0D8(&Param);
+}
+#endif
 
 INCLUDE_ASM("online/dnasman", func_002563A8__16tUnknownDNASAuth);
 #ifdef SKIP_ASM
