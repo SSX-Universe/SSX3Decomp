@@ -1405,3 +1405,10 @@ Same instructions and the same 0xC0-byte frame. Retail loads LeadDistance (0x74)
 has been stored; ours hoists that float load ahead of the store (6 instructions earlier). Tried: a local float for it, writing
 `pos = pos + ...` (98.6%, bigger frame). Declaring `look` up front (before the vector temporaries) is what fixes the frame; the
 pitch is `fATan2(...) * -PitchMultiplier + deg2rad(-PitchOffset)`.
+
+## ai/ridercontrol: `undoRailslideModeOrientation__6cRider` (99.29%)
+Same instructions; only the branch layout differs. Retail keeps the in-air animation pick (0x11A / 0x115 / 0x10C) as three
+`bne`/`b` arms into one private `play` block, separate from the on-ground `play(5)`. GCC cross-jumps our three air
+`play` calls and also merges the first two with the on-ground one (the `b` at 0xCC/0xDC lands on the ground block).
+Tried: a local anim id (gives `xori`/`movz`), a switch (beq/beq layout), default-then-override (movz), a local
+animator pointer, and an `!= MS_Ground` early arm.

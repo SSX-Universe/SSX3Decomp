@@ -63,6 +63,46 @@ void cRider::doChangeFakie()
 INCLUDE_ASM("ai/ridercontrol", doRailslideModeOrientation__6cRider);
 
 INCLUDE_ASM("ai/ridercontrol", undoRailslideModeOrientation__6cRider);
+#ifdef SKIP_ASM
+// Leaves a front-side or back-side rail stance: the rider is turned back a quarter turn about its up axis (on the
+// ground), or its orientation offset is cleared (in the air), then it returns to its cruise animation.
+void cRider::undoRailslideModeOrientation()
+{
+    if (RailslideMode == kRSM_None) {
+        return;
+    }
+    if (getMotionState() == MS_Air) {
+        if (static_cast<unsigned int>(RailslideMode - kRSM_FS) < 2) {
+            RiderAnim->setHeadingOffset(0.0f);
+        }
+        if (RailslideMode == kRSM_FS) {
+            RiderAnim->play(static_cast<tAIAnimID>(0x11A), false, -1.0f);
+        } else if (RailslideMode == kRSM_BS) {
+            RiderAnim->play(static_cast<tAIAnimID>(0x115), false, -1.0f);
+        } else {
+            RiderAnim->play(static_cast<tAIAnimID>(0x10C), false, -1.0f);
+        }
+        RailslideMode = kRSM_None;
+    } else if (getMotionState() != MS_Ground) {
+        RailslideMode = kRSM_None;
+    } else {
+        if (RailslideMode == kRSM_FS) {
+            float turn = EA::Math::kPi * 0.5f;
+            rotateOrientation(getUp(), turn);
+            RiderAnim->changeHeadingOffset(turn);
+            RiderAnim->setHeadingOffset(0.0f);
+        } else if (RailslideMode == kRSM_BS) {
+            float turn = EA::Math::kPi * -0.5f;
+            rotateOrientation(getUp(), turn);
+            RiderAnim->changeHeadingOffset(turn);
+            RiderAnim->setHeadingOffset(0.0f);
+        }
+        RiderAnim->play(kAID_CruiseFwd, false, -1.0f);
+        RailslideMode = kRSM_None;
+    }
+    verifyRailslideModeDEBUG();
+}
+#endif
 
 INCLUDE_ASM("ai/ridercontrol", snapAxisIncrement__6cRiderRfT1ff);
 #ifdef SKIP_ASM
