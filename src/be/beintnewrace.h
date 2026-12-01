@@ -57,6 +57,7 @@ public:
     int getPeakSplitTimePoints(eBEGameEvent gameEvent, int difficulty, int split) const;
     // The score to beat and the time limit (seconds) of a peak event.
     int getPeakGoal(eBEGameEvent gameEvent, int difficulty) const;
+    int getPlatinumGoal(eBELocationID location, eBEEventGoal goal) const;
     int getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty) const;
     // The cash for a peak event's last split, times 100 (see docs/unnamed_symbols.md).
     int func_00145630(int gameEvent, int difficulty);

@@ -611,3 +611,9 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - fe/ovstates (2026-12-01): `func_0020A1A8(time)` formats a time in seconds as minutes and seconds, punctuated by the language option, into the buffer D_004C6848. `cOVState::func_0020A4E0` adds a chat line from the other console to textScrollChat. `cOVStateManager::func_0020CA10` opens the pause menu (it may be the PSP triggerPauseMenu; not confirmed). 0x0020D1D8 is cOVTemplate_Simple::onCreateScreen (slot 4 of its derived vtables). 0x004A2700 is named cOVStateManager::mMiscData from the PSP statics order (right after mStatus). D_004A2468 (cleared by func_0020CA10) and D_004A2708 (cleared before overlay 0x17) may be mIsPauseDialog and mShowPeakPassOverlay. D_00441D10 (option label names) and D_004A2860 are unnamed.
 - wscript/wscriptfunc: `func_003034F8` is a script function: the SplineID of the rail the script rider is sliding on
   (kMQ_Railslide), or an invalid resource ID.
+
+## be/beintscore result processing (2026-12-01, w6)
+
+- Free `func_001E25D8(gameEvent, location, rank)`, `func_001E1EB8()` and `func_001E1550()` (still asm, in _Unknown): career message checks that `cBEScoreInterface::processRiderRanking` runs on game path 0. 0x1E25D8 dispatches on events 4 and 5; 0x1E1550 looks up the human rider's character. The argument lists come from the call site.
+- `cBECharProfileDB::func_00152460(location, gameEvent, score)` (still asm, be/bedbprofile): stores the score in the event's score table slot if it beats the saved one, and returns whether it did. processEventRiderStats keeps the result in `bNewHighScore`.
+

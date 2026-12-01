@@ -77,6 +77,10 @@ enum eBEGameEvent {
     kGAMEEVENT_NUM = 15,
 };
 
+// The goal getPlatinumGoal looks up. Its enumerators aren't known: callers pass a game event.
+enum eBEEventGoal {
+};
+
 // PSP values; the PS2 values haven't been checked one by one.
 enum eBETrophyID {
     kTROPHY_NONE = -1,
@@ -366,6 +370,18 @@ struct tBEPeakMedals {
     /* 0x4 */ unsigned int uiNumFreeStyleMedals;
 };
 
+// A career best and where it was set (no source name). Size 0x8.
+struct tUnknownCareerBest {
+    /* 0x0 */ int Value;
+    /* 0x4 */ int Location; // eBELocationID
+};
+
+// A character's career bests (no source name). Size 0x54.
+struct tUnknownCareerBests {
+    /* 0x00 */ tUnknownCareerBest Best[10];
+    /* 0x50 */ int LongestCombo;
+};
+
 // A character's saved career in one profile. Size 0xF88 on the PS2 (the PSP's cBECharProfileDB is 0xF98, where
 // mMissions is at 0x130, mTotalMoneyEarned at 0x2E0 and mCareerHighlights at 0x458). Only the members used by
 // decompiled code are declared.
@@ -429,7 +445,7 @@ public:
     /* 0xBC1 */ tBERelationDB mAggression[10]; // toward each character (PSP: cBEAggressionInterface, [4][4])
     /* 0xBDF */ tBEStatDB statDB; // PSP 0x460
     /* 0xBE6 */ tUnknownBAGTData UnknownBE6; // cBEBAGTInterface::submit stores it
-    /* 0xDE4 */ char UnknownDE4[0x54];
+    /* 0xDE4 */ tUnknownCareerBests mCareerBests; // written by cBEScoreInterface::processRiderBest
     /* 0xE38 */ tUnknownMessageList Messages; // the character's message list
     /* 0xF08 */ int UnknownF08[8]; // a bit per flag, set from fe/messagecenter
     // No source names. The pointer locals give retail's code.

@@ -3,12 +3,17 @@
 
 #include "common.h"
 #include "be/beintplayer.h"
+#include "ai/ridermetrix.h"
 
 class cReplayFramePtr;
 // The name used when there is no high score table (see docs/unnamed_symbols.md).
 extern char* D_004A1244;
-struct tRiderStats;
 class cBECharProfileDB;
+
+// The career message checks run after an event (unnamed; see docs/unnamed_symbols.md).
+void func_001E25D8(int gameEvent, int location, int rank);
+void func_001E1EB8();
+void func_001E1550();
 
 // The categories of career highlight (PSP values).
 enum eBEChallengeType {
@@ -25,7 +30,7 @@ enum eBEChallengeType {
 
 // A rider's result in the last event. Size 0xB0 on PS2 (0xB4 on PSP).
 struct tLastEventRiderStats {
-    /* 0x00 */ char ridingStats[0xAC]; // tRiderStats
+    /* 0x00 */ tRiderStats ridingStats;
     /* 0xAC */ int rank;
 };
 
@@ -38,10 +43,13 @@ public:
     virtual void submit();
     virtual void discard();
     static void processRiderStats(int iRider, const tRiderStats* riderStat);
-    static void processRiderBest(int iRider, const tRiderStats* riderStat, int iEvent, int iLocation);
+    // iScore and iTime are -1 when the event doesn't have one.
+    static void processRiderBest(int iRider, const tRiderStats* riderStat, int iScore, int iTime);
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     int getCurrentHighlightLevel(int highlight);
+    void processEventRiderStats(int iRider, const tRiderStats* riderStat, unsigned int uiScore);
+    void processRiderRanking(int iRider, int iRank, unsigned int uiScore);
     int convertRankToMedal(int rank);
     tLastEventRiderStats* func_00155270(int rider);
     int func_001552F8(int first, int second); // -1 is "none" for either
