@@ -218,8 +218,12 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00258CB0` `cGameComm::func_00258CB0()`: called by displayError before it drops the connection.
 - D_004A11C8: small-data instance pointer of an unnamed back end interface (by its place in cBELibrary::~cBELibrary, slot 9 of eBE_Interface; slot 13 was cBERewardInterface::instance).
 - `func_00136F30__14cWipeoutMotion`, `func_00137138__14cWipeoutMotion`: called first by cWipeoutMotion::step and
-  ::resolve. The PSP inlines a loop over the yardsale items there (cYardsaleItem::stepMotion / resolveMotion), so
-  these are likely the PS2's out-of-line versions of that loop; no PSP name.
+  ::resolve, and do nothing unless UseBoardOrientation is set. The first moves the loose board (gravity, drag,
+  rotation by BoardAngVelocity); the second collides it with the terrain. The PSP inlines a loop over the yardsale
+  items there (cYardsaleItem::stepMotion / resolveMotion), so these are likely the PS2's single-board versions; no
+  PSP name.
+- `cWipeoutMotion::updateBoardSphereTree()` (0x00137550): a PSP method name with no out-of-line PSP copy; placed
+  by what it does (it fills BoardSphereTree from the loose board's pose) and its one caller, func_00137138.
 - `func_00131CC0__14cCruiseControl`: returns true after switching to CS_NaturalAir when the motion state is
   MS_Air. No PSP counterpart found.
 - `D_004A4C8C` (float, .sbss): cFinishLineControl::gainFocus goes straight into the finish stance only when the

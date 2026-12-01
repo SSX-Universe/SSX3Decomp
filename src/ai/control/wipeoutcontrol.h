@@ -53,6 +53,12 @@ public:
     float chooseTumbleAnimRate();
     void playWipeoutGroundImpactAnim();
     bool canRecover() const { return RiderState != kRS_Recover; }
+    // The wipeout hit something at this velocity (PSP name).
+    void impact(const t4Vector& velocity)
+    {
+        IsNewImpact = true;
+        LatestImpact = velocity;
+    }
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
