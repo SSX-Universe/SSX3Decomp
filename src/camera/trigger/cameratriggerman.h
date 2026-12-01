@@ -13,6 +13,11 @@ class cCameraTriggerStack {
 public:
     cCameraTriggerStack(); // PSP name
     void init();
+    // Pushes a trigger the rider entered (PSP name).
+    void recordEnter(unsigned int id);
+    // Takes out a trigger the rider left. With triggers left, *haveNext says whether the new top differs from the
+    // last one entered and *next is that top; returns true when the stack is now empty (PSP name).
+    bool recordExitGetNext(unsigned int id, bool* haveNext, unsigned int* next);
 
     /* 0x0 */ unsigned int NumTriggers;
     /* 0x4 */ unsigned int LastEnterPlayed;

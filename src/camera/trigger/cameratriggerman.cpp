@@ -6,6 +6,10 @@
 #include "intersect/bxnash.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "ai/rider.h"
+#include "camera/trigger/cameratriggerlist.h"
+#include "camera/cameraalgorithms.h"
+#include "camera/cameracontroller.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", __18cActiveTriggerList);
 #ifdef SKIP_ASM
@@ -344,11 +348,295 @@ cCameraTriggerStack::cCameraTriggerStack()
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016D238);
+INCLUDE_ASM("camera/trigger/cameratriggerman", recordEnter__19cCameraTriggerStackUi);
+#ifdef SKIP_ASM
+void cCameraTriggerStack::recordEnter(unsigned int id)
+{
+    TriggerIDStack[NumTriggers] = id;
+    LastEnterPlayed = id;
+    NumTriggers++;
+}
+#endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016D260);
+INCLUDE_ASM("camera/trigger/cameratriggerman", recordExitGetNext__19cCameraTriggerStackUiPbPUi);
+#ifdef SKIP_ASM
+bool cCameraTriggerStack::recordExitGetNext(unsigned int id, bool* haveNext, unsigned int* next)
+{
+    for (unsigned int i = 0; i < NumTriggers; i++) {
+        if (TriggerIDStack[i] == id) {
+            for (unsigned int j = i + 1; j < NumTriggers; j++) {
+                TriggerIDStack[j - 1] = TriggerIDStack[j];
+            }
+            NumTriggers--;
+            break;
+        }
+    }
+    if (NumTriggers != 0) {
+        unsigned int top = TriggerIDStack[NumTriggers - 1];
+        if (top == LastEnterPlayed) {
+            *haveNext = false;
+        } else {
+            *haveNext = true;
+            *next = top;
+        }
+        return false;
+    }
+    *haveNext = false;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", checkCollisions__17cCameraTriggerManR6cRider);
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", doTriggerAction__17cCameraTriggerManP8cCTActionR6cRider);
+INCLUDE_ASM("camera/trigger/cameratriggerman", doTriggerAction__17cCameraTriggerManP9cCTActionR6cRider);
+#ifdef SKIP_ASM
+// Switches the rider's view to the camera the action asks for. A blend time of 0 cuts at once; otherwise the
+// blend runs at 1/time per second (per frame at 60 frames per second).
+void cCameraTriggerMan::doTriggerAction(cCTAction* action, cRider& rider)
+{
+    cChaseCameraController* controller = SSXApp->Game->ViewMan->getView(rider.ViewIndex)->ChaseController;
+    switch (action->Type) {
+    case eCTActionSpline: {
+        cCTActionSpline* spline = static_cast<cCTActionSpline*>(action);
+        float blend = spline->BlendTime == 0.0f ? 1.0f : 1.0f / spline->BlendTime * (1.0f / 60.0f);
+        controller->switchCamera_Volume(CAMERA_ALGORITHM_TRIGGER_SPLINE, action, blend);
+        break;
+    }
+    case eCTActionBoundedCam: {
+        cCTActionBoundedCam* bounded = static_cast<cCTActionBoundedCam*>(action);
+        float blend = bounded->BlendTime == 0.0f ? 1.0f : 1.0f / bounded->BlendTime * (1.0f / 60.0f);
+        controller->switchCamera_Volume(CAMERA_ALGORITHM_TRIGGER_BOUNDED, action, blend);
+        break;
+    }
+    case eCTActionSwitchCam: {
+        cCTActionSwitchCam* switchCam = static_cast<cCTActionSwitchCam*>(action);
+        float blend = 0.0f; // compared with directly: retail tests BlendTime against blend's register
+        if (switchCam->BlendTime == blend) {
+            blend = 1.0f;
+        } else {
+            blend = 1.0f / switchCam->BlendTime * (1.0f / 60.0f);
+        }
+        eCamAlgoType type;
+        switch (switchCam->SwitchType) {
+        case eCTSwitchHalfPipe:
+            type = CAMERA_ALGORITHM_CHASE_HALFPIPE;
+            break;
+        case eCTSwitchFirstPerson:
+            type = CAMERA_ALGORITHM_CHASE_FIRST_PERSON;
+            break;
+        case eCTSwitchNear:
+            type = CAMERA_ALGORITHM_CHASE_NEAR;
+            break;
+        case eCTSwitchFar:
+            type = CAMERA_ALGORITHM_CHASE_FAR;
+            break;
+        case eCTSwitchIdle:
+            type = CAMERA_ALGORITHM_CHASE_IDLE;
+            break;
+        case eCTSwitchTight:
+            type = CAMERA_ALGORITHM_CHASE_TIGHT;
+            break;
+        case eCTSwitchSlopeStyle:
+            type = CAMERA_ALGORITHM_CHASE_SLOPE_STYLE;
+            break;
+        case eCTSwitchTricky:
+            type = CAMERA_ALGORITHM_CHASE_TRICKY;
+            break;
+        case eCTSwitchMidRight:
+            type = CAMERA_ALGORITHM_CHASE_MID_RIGHT;
+            break;
+        case eCTSwitchMidLeft:
+            type = CAMERA_ALGORITHM_CHASE_MID_LEFT;
+            break;
+        case eCTSwitchManual:
+            type = CAMERA_ALGORITHM_CHASE_MANUAL;
+            break;
+        case eCTSwitchMidFOV:
+            type = CAMERA_ALGORITHM_CHASE_MID_FOV;
+            break;
+        case eCTSwitchLazy:
+            type = CAMERA_ALGORITHM_CHASE_LAZY;
+            break;
+        case eCTSwitchStubborn:
+            type = CAMERA_ALGORITHM_CHASE_STUBBORN;
+            break;
+        case eCTSwitchVeryFar:
+            type = CAMERA_ALGORITHM_CHASE_VERY_FAR;
+            break;
+        case eCTSwitchBootLeft:
+            type = CAMERA_ALGORITHM_CHASE_BOOT_LEFT;
+            break;
+        case eCTSwitchBootRight:
+            type = CAMERA_ALGORITHM_CHASE_BOOT_RIGHT;
+            break;
+        case eCTSwitchDirection_N:
+            type = CAMERA_ALGORITHM_CHASE_DIRECTION_N;
+            break;
+        case eCTSwitchDirection_NW:
+            type = CAMERA_ALGORITHM_CHASE_DIRECTION_NW;
+            break;
+        case eCTSwitchDirection_W:
+            type = CAMERA_ALGORITHM_CHASE_DIRECTION_W;
+            break;
+        case eCTSwitchDirection_SW:
+            type = CAMERA_ALGORITHM_CHASE_DIRECTION_SW;
+            break;
+        case eCTSwitchDirection_S:
+            type = CAMERA_ALGORITHM_CHASE_DIRECTION_S;
+            break;
+        case eCTSwitchDirection_SE:
+            type = CAMERA_ALGORITHM_CHASE_DIRECTION_SE;
+            break;
+        case eCTSwitchDirection_E:
+            type = CAMERA_ALGORITHM_CHASE_DIRECTION_E;
+            break;
+        case eCTSwitchDirection_NE:
+            type = CAMERA_ALGORITHM_CHASE_DIRECTION_NE;
+            break;
+        case eCTSwitchPaulStubborn:
+            type = CAMERA_ALGORITHM_CHASE_PAUL_STUBBORN;
+            break;
+        case eCTSwitchLarryStubborn:
+            type = CAMERA_ALGORITHM_CHASE_LARRY_STUBBORN;
+            break;
+        case eCTSwitchDynamicLarryStubborn:
+            type = CAMERA_ALGORITHM_CHASE_DYNAMIC_LARRY_STUBBORN;
+            break;
+        case eCTSwitchDynamicPaulStubborn:
+            type = CAMERA_ALGORITHM_CHASE_DYNAMIC_PAUL_STUBBORN;
+            break;
+        case eCTSwitchDynamicStubborn:
+            type = CAMERA_ALGORITHM_CHASE_DYNAMIC_STUBBORN;
+            break;
+        case eCTSwitchHighStubborn:
+            type = CAMERA_ALGORITHM_CHASE_HIGH_STUBBORN;
+            break;
+        case eCTSwitchLookBack:
+            type = CAMERA_ALGORITHM_CHASE_LOOKBACK;
+            break;
+        case eCTSwitchMatrix:
+            type = CAMERA_ALGORITHM_CHASE_MATRIX;
+            break;
+        case eCTSwitchRelativeFront:
+        case eCTSwitchRelativeFrontLeft:
+        case eCTSwitchRelativeLeft:
+        case eCTSwitchRelativeRearLeft:
+        case eCTSwitchRelativeRear:
+        case eCTSwitchRelativeRearRight:
+        case eCTSwitchRelativeRight:
+        case eCTSwitchRelativeFrontRight:
+            // the relative cameras are in the same order in both enums
+            type = static_cast<eCamAlgoType>(switchCam->SwitchType - eCTSwitchRelativeFront + CAMERA_ALGORITHM_CHASE_RELATIVE_FRONT);
+            break;
+        case eCTSwitchARA1:
+            type = CAMERA_ALGORITHM_CHASE_ARA1;
+            break;
+        case eCTSwitchASS1:
+            type = CAMERA_ALGORITHM_CHASE_ASS1;
+            break;
+        case eCTSwitchABA1:
+            type = CAMERA_ALGORITHM_CHASE_ABA1;
+            break;
+        case eCTSwitchABC1:
+            type = CAMERA_ALGORITHM_CHASE_ABC1;
+            break;
+        case eCTSwitchBRA2:
+            type = CAMERA_ALGORITHM_CHASE_BRA2;
+            break;
+        case eCTSwitchBHP1:
+            type = CAMERA_ALGORITHM_CHASE_BHP1;
+            break;
+        case eCTSwitchCRA3:
+            type = CAMERA_ALGORITHM_CHASE_CRA3;
+            break;
+        case eCTSwitchCHP2:
+            type = CAMERA_ALGORITHM_CHASE_CHP2;
+            break;
+        case eCTSwitchCBA2:
+            type = CAMERA_ALGORITHM_CHASE_CBA2;
+            break;
+        case eCTSwitchDRA4:
+            type = CAMERA_ALGORITHM_CHASE_DRA4;
+            break;
+        case eCTSwitchDBC2:
+            type = CAMERA_ALGORITHM_CHASE_DBC2;
+            break;
+        case eCTSwitchDSS2:
+            type = CAMERA_ALGORITHM_CHASE_DSS2;
+            break;
+        case eCTSwitchERA5:
+            type = CAMERA_ALGORITHM_CHASE_ERA5;
+            break;
+        case eCTSwitchESS3:
+            type = CAMERA_ALGORITHM_CHASE_ESS3;
+            break;
+        case eCTSwitchEBA3:
+            type = CAMERA_ALGORITHM_CHASE_EBA3;
+            break;
+        case eCTSwitchEHP3:
+            type = CAMERA_ALGORITHM_CHASE_EHP3;
+            break;
+        case eCTSwitchEBC3:
+            type = CAMERA_ALGORITHM_CHASE_EBC3;
+            break;
+        case eCTSwitchDEFAULT_1:
+            type = CAMERA_ALGORITHM_CHASE_DEFAULT_1;
+            break;
+        case eCTSwitchDEFAULT_2:
+            type = CAMERA_ALGORITHM_CHASE_DEFAULT_2;
+            break;
+        case eCTSwitchDEFAULT_3:
+            type = CAMERA_ALGORITHM_CHASE_DEFAULT_3;
+            break;
+        case eCTSwitchDEFAULT_4:
+            type = CAMERA_ALGORITHM_CHASE_DEFAULT_4;
+            break;
+        case eCTSwitchDEFAULT_5:
+            type = CAMERA_ALGORITHM_CHASE_DEFAULT_5;
+            break;
+        case eCTSwitchSAFE_LOW:
+            type = CAMERA_ALGORITHM_CHASE_SAFE_LOW;
+            break;
+        case eCTSwitchSAFE_HIGH:
+            type = CAMERA_ALGORITHM_CHASE_SAFE_HIGH;
+            break;
+        case eCTSwitchSPOKE:
+            type = CAMERA_ALGORITHM_CHASE_SPOKE;
+            break;
+        case eCTSwitchSUPERPIPE:
+            type = CAMERA_ALGORITHM_CHASE_SUPERPIPE;
+            break;
+        case eCTSwitchPOST_RACE_1:
+            type = CAMERA_ALGORITHM_CHASE_POST_RACE_1;
+            break;
+        case eCTSwitchPOST_RACE_2:
+            type = CAMERA_ALGORITHM_CHASE_POST_RACE_2;
+            break;
+        case eCTSwitchPOST_RACE_3:
+            type = CAMERA_ALGORITHM_CHASE_POST_RACE_3;
+            break;
+        case eCTSwitchPOST_RACE_4:
+            type = CAMERA_ALGORITHM_CHASE_POST_RACE_4;
+            break;
+        case eCTSwitchPOST_RACE_5:
+            type = CAMERA_ALGORITHM_CHASE_POST_RACE_5;
+            break;
+        case eCTSwitchPOST_RACE_6:
+            type = CAMERA_ALGORITHM_CHASE_POST_RACE_6;
+            break;
+        case eCTSwitchPreferred:
+            type = CAMERA_ALGORITHM_CHASE_PREFERRED;
+            break;
+        case eCTSwitchMid:
+        case eCTSwitchCustom:
+        default:
+            type = CAMERA_ALGORITHM_CHASE_MID;
+            break;
+        }
+        controller->switchCamera_Volume(type, 0, blend);
+        break;
+    }
+    }
+}
+#endif
 

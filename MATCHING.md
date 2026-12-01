@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,933 | 52.51% |
+| Matching | 7,936 | 52.53% |
 | Partial | 217 | 1.44% |
-| Not started | 6,957 | 46.05% |
+| Not started | 6,954 | 46.03% |
 | **Total** | **15,107** | |
 
-Code matched: 1,202,192 of 3,330,556 bytes (36.10%).
+Code matched: 1,203,328 of 3,330,556 bytes (36.13%).
 
 ## Per-file summary
 
@@ -97,6 +97,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/rideranimbase` | 32 | 1 | 0 | 33 |
 | `replay/frame` | 33 | 0 | 1 | 34 |
 | `fe/ovstates` | 30 | 2 | 5 | 37 |
+| `camera/trigger/cameratriggerman` | 31 | 0 | 3 | 34 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `ui/uiscreen` | 30 | 0 | 3 | 33 |
@@ -104,7 +105,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `sound/crowdsys` | 28 | 1 | 5 | 34 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
-| `camera/trigger/cameratriggerman` | 28 | 0 | 6 | 34 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
 | `camera/cameraalgorithms` | 26 | 1 | 4 | 31 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
@@ -25082,7 +25082,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-28 matching, 0 partial, 6 not started (34 total)
+31 matching, 0 partial, 3 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25100,8 +25100,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraTriggerStack::cCameraTriggerStack(void)` | Matching | 100.00% | 40 |
 | `cCameraTriggerMan::purge` | Matching | 99.99% | 488 |
 | `cActiveTriggerList::add(tCameraTrigger *)` | Matching | 99.58% | 96 |
+| `cCameraTriggerMan::doTriggerAction(cCTAction *, cRider &)` | Matching | 99.50% | 904 |
 | `cCameraTriggerMan::setTriggers(int)` | Matching | 99.35% | 624 |
 | `cCameraTriggerMan::func_0016CA18` | Matching | 99.11% | 456 |
+| `cCameraTriggerStack::recordExitGetNext(unsigned int, bool *, unsigned int *)` | Matching | 97.92% | 192 |
 | `cCameraTriggerMan::cCameraTriggerMan(void)` | Matching | 97.06% | 136 |
 | `cCameraTriggerMan::init` | Matching | 95.00% | 80 |
 | `cActiveTriggerList::~cActiveTriggerList(void)` | Matching | 94.44% | 72 |
@@ -25109,6 +25111,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cActiveTriggerList::find(unsigned int)` | Matching | 92.86% | 56 |
 | `cCameraTriggerMan::resolve(tResourceID, char *)` | Matching | 90.00% | 40 |
 | `gCamTriggerMan_unresolve(tResourceID)` | Matching | 90.00% | 40 |
+| `cCameraTriggerStack::recordEnter(unsigned int)` | Matching | 90.00% | 40 |
 | `cCameraTriggerMan::func_0016CEA8` | Matching | 87.50% | 32 |
 | `cCameraTriggerMan::setInGameTriggers` | Matching | 87.50% | 32 |
 | `cCameraTriggerMan::setReplayTriggers` | Matching | 87.50% | 32 |
