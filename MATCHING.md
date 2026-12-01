@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,720 | 51.10% |
+| Matching | 7,723 | 51.12% |
 | Partial | 191 | 1.26% |
-| Not started | 7,196 | 47.63% |
+| Not started | 7,193 | 47.61% |
 | **Total** | **15,107** | |
 
-Code matched: 1,125,792 of 3,330,556 bytes (33.80%).
+Code matched: 1,126,280 of 3,330,556 bytes (33.82%).
 
 ## Per-file summary
 
@@ -187,6 +187,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `ai/motion/groundmotion` | 9 | 1 | 0 | 10 |
+| `ai/motion/wipeoutmotion` | 10 | 0 | 8 | 18 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -225,7 +226,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 7 | 0 | 2 | 9 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 2 | 9 |
-| `ai/motion/wipeoutmotion` | 7 | 0 | 11 | 18 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `camera/script/scriptalgorithms` | 7 | 0 | 4 | 11 |
 | `fe/fereal` | 7 | 0 | 4 | 11 |
@@ -23308,7 +23308,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/wipeoutmotion`
 
-7 matching, 0 partial, 11 not started (18 total)
+10 matching, 0 partial, 8 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23317,8 +23317,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutMotion::loseFocus(eMotionState)` | Matching | 100.00% | 8 |
 | `cWipeoutMotion::throwRider(t4Vector const &, t4Vector const &)` | Matching | 99.98% | 184 |
 | `cWipeoutMotion::stepAirMotion` | Matching | 99.94% | 272 |
+| `cWipeoutMotion::intersectGround(tIntersectInfo &, t4Vector const &)` | Matching | 98.93% | 376 |
 | `cWipeoutMotion::gainFocus(eMotionState)` | Matching | 98.27% | 256 |
 | `cWipeoutMotion::func_00136D40(t4Vector const &, t4Vector const &, tPose const &)` | Matching | 97.50% | 160 |
+| `cWipeoutMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cWipeoutMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `ai/player`
 
