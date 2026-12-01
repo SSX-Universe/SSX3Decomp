@@ -99,3 +99,21 @@ line up with them. The PS2 order is not the PSP's alphabetical one.
 - cSplineCamAlgorithm's remaining functions (0x1613D8-0x1616A8) joined camera/cameraalgorithms, which already
   has its ctor and dtor. The whole cIdleChaseAlgorithm class (0x1616A8-0x161950, July 17 ctor at 0x162A98 just
   before racecontroller's asserts) is camera/race/idlechasealgo.
+
+## path/aipath, path/trackpath, worldpainter/worldpainterlayer, fe/festatenetmessenger
+
+July 17's assert paths give the file order; the retail code lines up with July 17's functions.
+
+- path: July 17 has aipath (0x235B24) < trackpath (0x235D10) < pathsys (0x236B70). Retail `func_00269EA0` is the
+  previous unit's static initialiser (end of unit), so aipath runs 0x269EC0-0x26A070: populateDataWithDefaults
+  (sets 0x38/0x3C), populateData (two pathREAD_tInt32 calls; July 17's has the two asserts), getResetPos, two
+  unnamed ones. trackpath runs 0x26A070-0x26A180 (basepath): populateData, getEventsInRange, isForkInPath,
+  getFinishLineParam. PSP names for all but `func_0026A000`/`func_0026A068`.
+- worldpainterlayer (July 17 asserts 0x28AA18-0x28AB38) comes before worldpainterman (0x28ADB0): resolve,
+  getQuadTreeContents, `func_002BAFB0` and `func_002BB0E0` (0x2BAF08-0x2BB100). `operator!=(tWPNameField)` at
+  0x2BB100, right before cWorldPainterMan's ctor, stays in worldpainterman: nothing decides its file.
+- festatenetmessenger (July 17 assert 0x1D5444) comes before festatenetaccount (0x1D9DD0). The retail
+  festatenetaccount unit started with 43 cFEStateNetMessenger functions, then cFEStateReadMessagePopup and the
+  text-scroll helper `func_001A83D8`, then cFEStateNet (0x1A8500). July 17's linkonce copies of
+  cFEStateReadMessagePopup's inlines sit next to cFEStateNetMessenger's (0x433DE8-0x433E48), so the popup is in
+  the messenger file: festatenetmessenger is 0x1A3DC8-0x1A8500.

@@ -836,7 +836,8 @@ segments:
       - [0xa44b0, cpp, _Unknown/func_001A34B0]  # needs to be sorted
       - [0xa44b8, cpp, _Unknown/func_001A34B8]  # needs to be sorted
       - [0xa4590, cpp, fe/feasyncfile]
-      - [0xa4dc8, cpp, fe/festatenetaccount]
+      - [0xa4dc8, cpp, fe/festatenetmessenger]
+      - [0xa9500, cpp, fe/festatenetaccount]
       - [0xaee88, cpp, fe/festatenetconfig]
       - [0xb8e40, cpp, fe/festatenetcreate]
       - [0xc0e70, cpp, fe/festatenetmainmenu]
@@ -2276,15 +2277,8 @@ segments:
       - [0x16ae20, cpp, _Unknown/func_00269E20]  # needs to be sorted
       - [0x16ae40, cpp, _Unknown/func_00269E40]  # needs to be sorted
       - [0x16aea0, cpp, _Unknown/func_00269EA0]  # needs to be sorted
-      - [0x16aec0, cpp, _Unknown/func_00269EC0]  # needs to be sorted
-      - [0x16aed8, cpp, _Unknown/func_00269ED8]  # needs to be sorted
-      - [0x16af18, cpp, _Unknown/func_00269F18]  # needs to be sorted
-      - [0x16b000, cpp, _Unknown/func_0026A000]  # needs to be sorted
-      - [0x16b068, cpp, _Unknown/func_0026A068]  # needs to be sorted
-      - [0x16b070, cpp, _Unknown/func_0026A070]  # needs to be sorted
-      - [0x16b090, cpp, _Unknown/func_0026A090]  # needs to be sorted
-      - [0x16b0b8, cpp, _Unknown/func_0026A0B8]  # needs to be sorted
-      - [0x16b138, cpp, _Unknown/func_0026A138]  # needs to be sorted
+      - [0x16aec0, cpp, path/aipath]
+      - [0x16b070, cpp, path/trackpath]
       - [0x16b180, cpp, path/basepath]
       - [0x16b428, cpp, _Unknown/func_0026A428]  # needs to be sorted
       - [0x16b638, cpp, _Unknown/func_0026A638]  # needs to be sorted
@@ -2723,7 +2717,8 @@ segments:
       - [0x1bbdc8, cpp, _Unknown/func_002BADC8]  # needs to be sorted
       - [0x1bbdd0, cpp, _Unknown/func_002BADD0]  # needs to be sorted
       - [0x1bbee8, cpp, _Unknown/func_002BAEE8]  # needs to be sorted
-      - [0x1bbf08, cpp, worldpainter/worldpainterman]
+      - [0x1bbf08, cpp, worldpainter/worldpainterlayer]
+      - [0x1bc100, cpp, worldpainter/worldpainterman]
       - [0x1bc6b8, cpp, _Unknown/func_002BB6B8]  # needs to be sorted
       - [0x1bc6e0, cpp, _Unknown/func_002BB6E0]  # needs to be sorted
       - [0x1bc928, cpp, _Unknown/func_002BB928]  # needs to be sorted
