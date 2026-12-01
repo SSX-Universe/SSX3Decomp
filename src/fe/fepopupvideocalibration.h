@@ -13,6 +13,7 @@ public:
         setHashName(0x1B);
     }
     virtual void onCreateScreen();
+    virtual bool onLoseTransition();
 
     /* 0x48 */ char Unknown048;
 };
