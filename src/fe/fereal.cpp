@@ -29,6 +29,16 @@
 #include "ui/uiengine.h"
 #include "visualfx/lightglow.h"
 #include "argb.h"
+#include "be/beintnetwork.h"
+#include "fe/festatebackground.h"
+#include "fe/festatelodge.h"
+#include "fe/festateoptions.h"
+#include "fe/festaterelogin.h"
+#include "fe/festatetitle.h"
+#include "network/commsystem.h"
+#include "network/gamecomm.h"
+#include "online/voipman.h"
+#include "ui/uistatestack.h"
 
 INCLUDE_ASM("fe/fereal", _$_7cRealFE);
 #ifdef SKIP_ASM
@@ -278,7 +288,46 @@ void cRealFE::purgeCharAnimations()
 }
 #endif
 
-INCLUDE_ASM("fe/fereal", cRealFE_loadStartState);
+INCLUDE_ASM("fe/fereal", loadStartState__7cRealFE);
+#ifdef SKIP_ASM
+// Pushes the background and the screen the front end starts on: the title, the lodge (after a race) or the online
+// login again (after an online race, which also shuts the session down).
+void cRealFE::loadStartState()
+{
+    cFEStateBackground* background = new ("cFEStateBackground", 0, 0) cFEStateBackground(mpUIEngine);
+    background->onCreateScreen();
+    mpUIEngine->getStateStack()->pushExplicit(background);
+    switch (mStartState) {
+    case 0: {
+        D_004A19D8 = 0;
+        cFEStateTitle* title = new ("cFEStateTitle", 0, 0) cFEStateTitle(mpUIEngine);
+        mpUIEngine->getStateStack()->push(title);
+        break;
+    }
+    case 0x27: {
+        D_004A19D8 = 1;
+        cFEStateLodge* lodge = new ("cFEStateLodge", 0, 0) cFEStateLodge(mpUIEngine);
+        mpUIEngine->getStateStack()->push(lodge);
+        mStartState = 0;
+        break;
+    }
+    case 0x34: {
+        D_004A19D8 = 0;
+        cFEStateRelogin* relogin = new ("cFEStateRelogin", 0, 0) cFEStateRelogin(mpUIEngine);
+        mpUIEngine->getStateStack()->push(relogin);
+        cCommSystem::mCommSystem->closeChannel(cGameComm::instance->mChannel);
+        func_00266E88(D_004A33F4);
+        func_00266DF8(D_004A33F4);
+        D_004A3028->func_0025B6D8(1);
+        static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network))->restoreCharProfile(0);
+        cBE::getBE()->newProfile(1);
+        cBE::getBE()->newProfile(2);
+        mStartState = 0;
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fereal", __17tUnknownFEUISound);
 #ifdef SKIP_ASM

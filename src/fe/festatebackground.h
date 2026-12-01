@@ -7,6 +7,8 @@
 // The front end's animated background (retail vtable 0x0046BC58). Only what decompiled code uses is declared.
 class cFEStateBackground : public cUIState {
 public:
+    cFEStateBackground(cUIEngine* engine) : cUIState(engine) {} // inline (July 17 linkonce)
+    virtual ~cFEStateBackground();
     virtual void onCreateScreen();
 };
 
