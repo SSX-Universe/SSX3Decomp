@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,028 | 53.14% |
-| Partial | 226 | 1.50% |
-| Not started | 6,853 | 45.36% |
+| Matching | 8,030 | 53.15% |
+| Partial | 229 | 1.52% |
+| Not started | 6,848 | 45.33% |
 | **Total** | **15,107** | |
 
-Code matched: 1,245,024 of 3,330,556 bytes (37.38%).
+Code matched: 1,246,232 of 3,330,556 bytes (37.42%).
 
 ## Per-file summary
 
@@ -68,9 +68,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `camera/race/racealgorithms` | 38 | 6 | 4 | 48 |
+| `fe/debugfe` | 43 | 1 | 9 | 53 |
 | `fe/festatecharequip` | 41 | 3 | 3 | 47 |
 | `render/particle` | 38 | 6 | 2 | 46 |
-| `fe/debugfe` | 42 | 1 | 10 | 53 |
 | `fe/festatecharsetup` | 38 | 5 | 0 | 43 |
 | `main/loadscreens` | 42 | 1 | 2 | 45 |
 | `online/sharedloginman` | 41 | 0 | 4 | 45 |
@@ -297,6 +297,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
+| `intersect/overlaplist` | 1 | 3 | 5 | 9 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `object/boostnode` | 3 | 1 | 0 | 4 |
@@ -25251,7 +25252,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-42 matching, 1 partial, 10 not started (53 total)
+43 matching, 1 partial, 9 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25280,6 +25281,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::func_0017DA30(int)` | Matching | 99.74% | 232 |
 | `cDebugMenuScreen::getMaxAIRiders(eBEGamePath, eBEGameMode, eBEGameEvent)` | Matching | 99.44% | 72 |
 | `func_0017D0A8()` | Matching | 99.44% | 272 |
+| `cDebugMenuScreen::cDebugMenuScreen(void)` | Matching | 99.43% | 816 |
 | `ContinueMenu::ContinueMenu(void)` | Matching | 99.17% | 96 |
 | `cTrackFileMan::scanLocations` | Matching | 99.05% | 504 |
 | `cDebugLobbyScreen::cDebugLobbyScreen(void)` | Matching | 98.53% | 280 |
@@ -26081,9 +26083,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineCharacterSelect::onPopupEvent(cUIState *, unsigned int)` | Matching | 95.45% | 88 |
 | `cFEStateChatRoom::onUpdate` | Matching | 95.41% | 88 |
 | `cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine *, cUIState *, char const *)` | Matching | 95.38% | 96 |
+| `cFEStateNetConfig::func_001B4CD8` | Partial | 95.12% | 712 |
 | `cFEStateOnlineCharacterSelect::cFEStateOnlineCharacterSelect(cUIEngine *)` | Matching | 95.00% | 80 |
 | `cFEStateNetAccountMem::~cFEStateNetAccountMem(void)` | Matching | 95.00% | 88 |
-| `cFEStateNetConfig::func_001B4CD8` | Partial | 94.98% | 712 |
 | `cFEStateChallengePopup::func_001AF098(bool)` | Partial | 94.50% | 368 |
 | `cFEStateChallengePopup::func_001AF3E0(cUIState *, unsigned int)` | Matching | 94.44% | 72 |
 | `cFEStateChallengeReceivedPopup::func_001B0628(cUIState *, unsigned int)` | Matching | 94.44% | 72 |
@@ -27179,7 +27181,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/overlaplist`
 
-0 matching, 0 partial, 9 not started (9 total)
+1 matching, 3 partial, 5 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOverlapList::terrainIntersect(cWorldIntersectType &, tIntersectInfo &, tIntHint *)` | Matching | 100.00% | 392 |
+| `cOverlapList::terrainIntersect(cWorldIntersectType &, tIntersectInfo *, int, tIntHint *)` | Partial | 99.42% | 984 |
+| `cOverlapList::splineIntersect(t4Vector const &, tIntersectInfo *, unsigned int, float)` | Partial | 96.88% | 384 |
+| `cOverlapList::staticObjectIntersect(cWorldIntersectType &, tIntersectInfo *, int, bool)` | Partial | 96.01% | 552 |
 
 ### `intersect/riderspheretree`
 
