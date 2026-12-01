@@ -141,9 +141,9 @@ char* cBEOptionInterface::getQuickKeyMessage(int message)
 }
 #endif
 
-INCLUDE_ASM("be/beintoption", func_0014F6E8);
+INCLUDE_ASM("be/beintoption", resetQuickKey__18cBEOptionInterfacei);
 
-INCLUDE_ASM("be/beintoption", func_0014F758);
+INCLUDE_ASM("be/beintoption", resetAllQuickKeys__18cBEOptionInterface);
 
 INCLUDE_ASM("be/beintoption", getPlayerStartDelaySecs__8cBERulesi);
 #ifdef SKIP_ASM

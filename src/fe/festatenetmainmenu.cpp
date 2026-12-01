@@ -11,11 +11,17 @@
 #include "ui/uitextscroll.h"
 #include "realmem.h"
 #include "be/berules.h"
+#include "be/beintoption.h"
+#include "be/be.h"
 #include "fe/festatenethelppopup.h"
 #include "fe/festatenetconfig.h"
 #include "fe/festateoptions.h"
 #include "fe/festatemainmenu.h"
 #include "ui/uitext.h"
+#include "main/ssxapp.h"
+#include "ustr.h"
+#include "fe/felocale.h"
+#include "bx/bxstring.h"
 #include "ui/uiinput.h"
 #include "ui/uistatestack.h"
 
@@ -47,7 +53,15 @@ void cFEStateOnlineMainMenu::func_001C0138(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C0218);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C0218__22cFEStateOnlineMainMenuP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateOnlineMainMenu::func_001C0218(cUIState* popup, unsigned int event)
+{
+    if (event != 0xF) {
+        cFEStateNet::onPopupEvent(popup, event);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C0240__22cFEStateOnlineMainMenuP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -609,8 +623,28 @@ void cFEStateNetQuickMessages::func_001C2418()
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2468__24cFEStateNetQuickMessagesi);
+#ifdef SKIP_ASM
+void cFEStateNetQuickMessages::func_001C2468(int index)
+{
+    cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    char label[16];
+    sprintf(label, "Q%d: ", index + 1);
+    cBXString text(label);
+    char* message = option->getQuickKeyMessage(index);
+    if (message == 0) {
+        char buffer[0x40];
+        unsigned short* defaultText =
+            SSXApp->getFELocale()->getStringByHash(option->getDefaultQuickKeyMessageHashValue(index));
+        USTR_strcpyW(buffer, defaultText);
+        text += buffer;
+    } else {
+        text += message;
+    }
+    func_001C2578(Unknown6D4[index], text);
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C2578);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C2578__24cFEStateNetQuickMessagesP7cUITextPCc);
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_00465B20);
 
@@ -655,6 +689,21 @@ void cFEStateNetQuickMessages::onPopupEvent(cUIState* popup, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2BA8__24cFEStateNetQuickMessagesP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateNetQuickMessages::func_001C2BA8(cUIState* popup, unsigned int event)
+{
+    if (event == 0xF) {
+        cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+        option->resetAllQuickKeys();
+        Unknown6D0 = 1;
+        option->submit();
+        func_001C2418();
+        cFEStateNet::onPopupEvent(popup, 0xF);
+    } else {
+        cFEStateNet::onPopupEvent(popup, event);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2C50__24cFEStateNetQuickMessagesP8cUIStateUi);
 #ifdef SKIP_ASM
