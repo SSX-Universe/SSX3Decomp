@@ -1099,6 +1099,32 @@ cPopupInfo::cPopupInfo()
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", clear__10cPopupInfo);
+#ifdef SKIP_ASM
+void cPopupInfo::clear()
+{
+    memset(&mtMessage, 0, sizeof(tPopupElement));
+    memset(&mtTitle, 0, sizeof(tPopupElement));
+    memset(&mtEntryBoxTitle, 0, sizeof(tPopupElement));
+    memset(&mtEntryBoxInitial, 0, sizeof(tPopupElement));
+    for (int i = 0; i < 5; i++) {
+        memset(&mtOptionNames[i], 0, sizeof(tPopupElement));
+        memset(&mtConfirmation[i], 0, sizeof(tConfirmElement));
+    }
+    memset(&mtPostPending, 0, sizeof(tPopupElement));
+    mbPassUpdate = false;
+    mbReceivePrev = true;
+    mbCenterText = true;
+    miMiscData = 0;
+    mbCenterOptions = false;
+    mfMinSize = 0.0f;
+    meType = 0;
+    miLayerOffset = 0;
+    mvOffset = t3Vector::Zero;
+    miDefaultOption = -1;
+    meBackgroundType = ePopupBackground_Online;
+    mbDeferEventsFlag = false;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", _$_10cPopupInfo);
 #ifdef SKIP_ASM
