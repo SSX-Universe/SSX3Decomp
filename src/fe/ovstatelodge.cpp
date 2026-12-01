@@ -22,6 +22,7 @@
 #include "fe/festateprofile.h"
 #include "be/beintreward.h"
 #include "fe/festatelodgeriderdetail.h"
+#include "fe/ovstatepause.h"
 #include "be/beintcharacter.h"
 #include "be/beintecon.h"
 #include "be/belibrary.h"
@@ -31,7 +32,25 @@
 #include "vector.h"
 #include "fe/festatecareerstats.h"
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F3700);
+INCLUDE_ASM("fe/ovstatelodge", __13cFEStateLodgeP9cUIEngine);
+#ifdef SKIP_ASM
+// The lodge belongs to player 0: their controller becomes the state's (and the front end's) control mask.
+cFEStateLodge::cFEStateLodge(cUIEngine* engine)
+    : cFEState(engine)
+{
+    mHashName = 0x27;
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int ctrl = players->getPlayerCtrlID(0);
+    mUserNum = 0;
+    cFECustom* custom = static_cast<cFECustom*>(getEngine()->getCustomInterface());
+    if (custom != 0) {
+        unsigned char mask = 1 << ctrl;
+        custom->setPlayerCtrlMask(0, mask);
+        mCtrlBits = mask;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__13cFEStateLodge);
 #ifdef SKIP_ASM
@@ -244,6 +263,15 @@ void cFEStateLodge::onPopupEvent(cUIState* popup, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", __24cFEStateLodgeRiderDetailP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateLodgeRiderDetail::cFEStateLodgeRiderDetail(cUIEngine* engine)
+    : cFEState(engine)
+{
+    mHashName = 0x28;
+    mUserNum = 0;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(0);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__24cFEStateLodgeRiderDetail);
 #ifdef SKIP_ASM
@@ -297,8 +325,32 @@ void cFEStateLodgeRiderDetail::onWidgetCreate(cUIThing* widget)
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onPreRender2D__24cFEStateLodgeRiderDetail);
+#ifdef SKIP_ASM
+// Without the cheat characters, the third option's text is greyed out.
+void cFEStateLodgeRiderDetail::onPreRender2D()
+{
+    if (!mbCheatCharEnable) {
+        cUIThing* option = mpScreen->getObjectByHashName(GetHashValue32("Option_3"));
+        if (option) {
+            DisableTextWidget(option);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__24cFEStateLodgeRiderDetailP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Events 8 and 9 give 0x100.
+int cFEStateLodgeRiderDetail::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    switch (event) {
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__24cFEStateLodgeRiderDetailP8cUIThingUi);
 
@@ -342,10 +394,38 @@ void cFEStateBuyAttrib::onWidgetCreate(cUIThing* widget)
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onGainTransition__17cFEStateBuyAttribb);
+#ifdef SKIP_ASM
+bool cFEStateBuyAttrib::onGainTransition(bool firstTime)
+{
+    if (firstTime) {
+        updateExperienceDisplay();
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onGainFocus__17cFEStateBuyAttribP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateBuyAttrib::onGainFocus(cUIState* previous)
+{
+    cFEState::onGainFocus(previous);
+    mpAttribMenu->setFocus(true);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__17cFEStateBuyAttribP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Events 8 and 9 give 0x100.
+int cFEStateBuyAttrib::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    switch (event) {
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onPopupEvent__17cFEStateBuyAttribP8cUIStateUi);
 
@@ -459,6 +539,15 @@ void func_001F54A8() {}
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", __19cFEStateCareerStatsP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateCareerStats::cFEStateCareerStats(cUIEngine* engine)
+    : cFEState(engine)
+{
+    mHashName = 0x2A;
+    mUserNum = 0;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(0);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__19cFEStateCareerStats);
 
@@ -488,12 +577,60 @@ void cFEStateCareerStats::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onGainTransition__19cFEStateCareerStatsb);
+#ifdef SKIP_ASM
+bool cFEStateCareerStats::onGainTransition(bool firstTime)
+{
+    if (firstTime) {
+        setupHighlightsList();
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onGainFocus__19cFEStateCareerStatsP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateCareerStats::onGainFocus(cUIState* previous)
+{
+    cFEState::onGainFocus(previous);
+    setupMenuFocus(mStatsState);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__19cFEStateCareerStatsP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Events 6, 8 and 9 give 0x100.
+int cFEStateCareerStats::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    switch (event) {
+    case 6:
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__19cFEStateCareerStatsP8cUIThingUi);
+#ifdef SKIP_ASM
+// Backing out (6) asks the front end for the previous state by the widget's misc data.
+void cFEStateCareerStats::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget) {
+        switch (event) {
+        case 5:
+            break;
+        case 6: {
+            cUIState* next = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+            if (next) {
+                getEngine()->getStateStack()->push(next);
+            }
+            break;
+        }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", cFEStateCareerStats_onInputBegin);
 

@@ -5,8 +5,17 @@
 #include "fe/festate.h"
 
 // The career statistics screen (retail vtable slot 4 is onCreateScreen). PSP names.
+class cUIMenu;
+class cUIThing;
+class cUIEngine;
+
 class cFEStateCareerStats : public cFEState {
 public:
+    cFEStateCareerStats(cUIEngine* engine);
+    virtual bool onGainTransition(bool firstTime);
+    virtual void onGainFocus(cUIState* previous);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onCreateScreen();
     // Unnamed; see docs/unnamed_symbols.md. onCreateScreen calls them after clearing the statistics.
     void func_001F6F30();

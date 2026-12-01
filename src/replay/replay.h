@@ -176,6 +176,7 @@ public:
     void stopReplay();
     // Plays back from this frame. The second flag only suppresses the sound call (its real name isn't known).
     void startReplay(cReplayFrame* frame, bool instant, bool silent);
+    void purgeSave();
     void stepFrame(bool unknown);
     // Starts playback at this frame, or at the oldest one.
     void rewind(cReplayFrame* frame);

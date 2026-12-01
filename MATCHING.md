@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,153 | 53.97% |
+| Matching | 8,177 | 54.13% |
 | Partial | 242 | 1.60% |
-| Not started | 6,712 | 44.43% |
+| Not started | 6,688 | 44.27% |
 | **Total** | **15,107** | |
 
-Code matched: 1,270,592 of 3,330,616 bytes (38.15%).
+Code matched: 1,273,104 of 3,330,616 bytes (38.22%).
 
 ## Per-file summary
 
@@ -95,6 +95,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
 | `fe/festateruleselect` | 33 | 1 | 1 | 35 |
+| `fe/ovstatelodge` | 34 | 0 | 16 | 50 |
 | `sound/ssxmusic` | 31 | 3 | 6 | 40 |
 | `animation/rideranimbase` | 32 | 1 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
@@ -119,7 +120,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunotable` | 23 | 0 | 4 | 27 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
-| `fe/ovstatelodge` | 22 | 0 | 28 | 50 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
@@ -187,6 +187,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
 | `camera/race/allspinchasealgo` | 11 | 1 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
+| `fe/ovstatereplay` | 12 | 0 | 6 | 18 |
 | `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
@@ -25435,11 +25436,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatelodge`
 
-22 matching, 0 partial, 28 not started (50 total)
+34 matching, 0 partial, 16 not started (50 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateLodge::cFEStateLodge(cUIEngine *)` | Matching | 100.00% | 144 |
+| `cFEStateBuyAttrib::onGainFocus(cUIState *)` | Matching | 100.00% | 64 |
 | `func_001F54A8()` | Matching | 100.00% | 8 |
+| `cFEStateCareerStats::onGainFocus(cUIState *)` | Matching | 100.00% | 48 |
 | `cOVState_ENTERLODGE::onDestroyScreen` | Matching | 100.00% | 32 |
 | `cFEStateBuyAttrib::updateCostPerLevel` | Matching | 99.83% | 240 |
 | `cFEStateBuyAttrib::updateExperienceDisplay` | Matching | 99.79% | 400 |
@@ -25457,9 +25461,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateBuyAttrib::onCreateScreen` | Matching | 98.04% | 224 |
 | `cOVState_ENTERLODGE::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.94% | 200 |
 | `cFEStateLodgeRiderDetail::onCreateScreen` | Matching | 97.61% | 184 |
+| `cFEStateCareerStats::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 96.67% | 120 |
 | `cOVState_ENTERLODGE::onGainFocus(cUIState *)` | Matching | 96.47% | 136 |
 | `cOVState_ENTERLODGE::onCreateScreen` | Matching | 96.33% | 120 |
+| `cFEStateLodgeRiderDetail::cFEStateLodgeRiderDetail(cUIEngine *)` | Matching | 95.00% | 88 |
+| `cFEStateLodgeRiderDetail::onPreRender2D` | Matching | 95.00% | 88 |
+| `cFEStateCareerStats::cFEStateCareerStats(cUIEngine *)` | Matching | 95.00% | 88 |
+| `cFEStateCareerStats::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 92.86% | 56 |
 | `cFEStateLodge::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+| `cFEStateLodgeRiderDetail::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+| `cFEStateBuyAttrib::onGainTransition(bool)` | Matching | 90.00% | 40 |
+| `cFEStateBuyAttrib::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+| `cFEStateCareerStats::onGainTransition(bool)` | Matching | 90.00% | 40 |
 | `cOVState_ENTERLODGE::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 
 ### `fe/ovstatemap`
@@ -25614,7 +25627,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatereplay`
 
-0 matching, 0 partial, 18 not started (18 total)
+12 matching, 0 partial, 6 not started (18 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_SAVEREPLAY::updateDone` | Matching | 100.00% | 64 |
+| `cOVState_SAVEOPTIONS::updateDone` | Matching | 100.00% | 64 |
+| `cOVState_SAVEREPLAY::onDestroyScreen` | Matching | 99.85% | 160 |
+| `cOVState_SAVEREPLAY::hideMainButton(bool, bool)` | Matching | 99.50% | 160 |
+| `cOVState_SAVEOPTIONS::hideMainButton(bool, bool)` | Matching | 99.50% | 160 |
+| `cOVState_SAVEOPTIONS::cOVState_SAVEOPTIONS(cUIEngine *, tOVStateEnum)` | Matching | 99.38% | 64 |
+| `cOVState_SAVEREPLAY::hideActionButtons(bool)` | Matching | 97.88% | 264 |
+| `cOVState_SAVEOPTIONS::hideActionButtons(bool)` | Matching | 97.88% | 264 |
+| `cOVState_SAVEREPLAY::hideDeleteButton(bool)` | Matching | 96.84% | 152 |
+| `cOVState_SAVEOPTIONS::hideDeleteButton(bool)` | Matching | 96.84% | 152 |
+| `cOVState_SAVEREPLAY::onPopupEvent(cUIState *, unsigned int)` | Matching | 96.63% | 120 |
+| `cOVState_SAVEOPTIONS::onDestroyScreen` | Matching | 87.50% | 32 |
 
 ### `fe/ovstaterewardslist`
 

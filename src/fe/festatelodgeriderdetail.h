@@ -6,9 +6,14 @@
 
 // A front-end screen (PSP class name and base). Only what decompiled code uses is declared.
 class cUIThing;
+class cUIMenu;
+class cUIEngine;
 
 class cFEStateLodgeRiderDetail : public cFEState {
 public:
+    cFEStateLodgeRiderDetail(cUIEngine* engine);
+    virtual void onPreRender2D();
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
 

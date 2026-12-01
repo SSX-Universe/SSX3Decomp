@@ -5,8 +5,12 @@
 #include "fe/festate.h"
 
 // The lodge front-end screen. Only what decompiled code uses is declared.
+class cUIMenu;
+class cUIEngine;
+
 class cFEStateLodge : public cFEState {
 public:
+    cFEStateLodge(cUIEngine* engine);
     virtual ~cFEStateLodge();
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
