@@ -60,6 +60,13 @@ SHAPE* SHAPE_locatez(void* file, const char* name);
 char* SHAPE_name(const void* file, int index, char* name);
 // Finds a shape in a shape file by its name.
 SHAPE* SHAPE_locate(void* file, const char* name);
+// Pixel-offset code (PSP getoffset.cpp, names not assigned): 0x3B4448 is the 32-bit pixel offset, ((y * width) + x) * 32.
+int func_003B4448(int x, int y, int width);
+int func_003B42B0(int x, int y, int width);
+int func_003B4338(int x, int y, int width);
+int func_003B43C0(int x, int y, int width);
+// Dispatches on the pixel format (4, 8, 0xF, 0x10 or 0x20 bits).
+int func_003B4218(int x, int y, int width, int unused, int format);
 
 #ifdef __cplusplus
 }
