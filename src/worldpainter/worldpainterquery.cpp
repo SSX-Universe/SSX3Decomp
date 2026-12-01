@@ -10,6 +10,7 @@
 #include "bx/memman.h"
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterquery.h"
+#include "cfm_sav.h"
 
 INCLUDE_ASM("worldpainter/worldpainterquery", __26tWPInGameData_MusicTrigger);
 #ifdef SKIP_ASM
@@ -1739,6 +1740,10 @@ void tWPInGameData::func_002C0AF0(float& value, const float& target, float blend
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0B30);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0B70);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from cfm_sav.h's statics. Its symbol gets this name through
+// config/static_inits.txt (scripts/rename_static_init.py).
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C1458__Fv);
 #ifdef SKIP_ASM
@@ -2286,3 +2291,6 @@ const float& tWPInGameData_Danger::PointRate()
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C1688);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
