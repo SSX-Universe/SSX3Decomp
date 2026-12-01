@@ -1124,7 +1124,7 @@ void cFEStateReadMessagePopup::onCreateScreen()
         chat->setWrap(true);
         tARGB colour;
         chat->setColour(unknownSetColour(colour, 1.0f, 0.0f, 0.0f, 0.0f));
-        chat->mUnknownA8 = Unknown6EC;
+        chat->mSelectedColour = Unknown6EC;
         chat->mpScrollBar = slider;
     }
 }
@@ -1292,7 +1292,7 @@ void cFEStateReadMessagePopup::func_001A81F0()
                 strcpy(line, message->Unknown00);
                 strcat(line, ": ");
                 strcat(line, message->Unknown04);
-                chat->func_003A19F8(line);
+                chat->addAsciiString(line);
             }
             func_001A83D8(chat, 0x28, 8, lineSize, selected, offset, Unknown6E8, 0);
             Unknown6E8 = 0;
@@ -1314,7 +1314,7 @@ void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSi
         int extra = scroll->mLineSize - width;
         if (extra > 0 && step) {
             for (removed = extra; removed != 0; removed--) {
-                scroll->func_003A1F90(0);
+                scroll->deleteLineByIndex(0);
             }
             removed = extra;
         }
