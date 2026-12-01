@@ -12,6 +12,7 @@ public:
     void updateLoop(); // PSP name
     void update();
     void render2D();
+    void render3D(); // PSP name; empty
     ~cUIStateStack();
     cUIState* pop(int count);
     cUIState* popToStateInclusive();
