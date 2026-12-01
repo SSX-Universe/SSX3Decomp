@@ -11,12 +11,12 @@ Snapshot as of 2026-12-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,792 | 51.58% |
-| Partial | 200 | 1.32% |
-| Not started | 7,115 | 47.10% |
+| Matching | 7,800 | 51.63% |
+| Partial | 202 | 1.34% |
+| Not started | 7,105 | 47.03% |
 | **Total** | **15,107** | |
 
-Code matched: 1,147,640 of 3,330,556 bytes (34.46%).
+Code matched: 1,151,680 of 3,330,556 bytes (34.58%).
 
 ## Per-file summary
 
@@ -28,8 +28,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 165 | 3 | 4 | 172 |
 | `util/menu` | 161 | 3 | 9 | 173 |
 | `fe/festatenetaccount` | 130 | 8 | 10 | 148 |
+| `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
-| `fe/festatenetcreate` | 123 | 7 | 5 | 135 |
 | `fe/festatenetconfig` | 121 | 5 | 18 | 144 |
 | `main/memcard` | 112 | 2 | 6 | 120 |
 | `fe/festaterewards` | 107 | 3 | 9 | 119 |
@@ -82,7 +82,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 38 | 0 | 2 | 40 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
 | `main/game` | 37 | 0 | 0 | 37 |
-| `ai/rideranim` | 35 | 1 | 4 | 40 |
+| `ai/rideranim` | 36 | 0 | 4 | 40 |
 | `sound/speechsys` | 34 | 2 | 7 | 43 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
@@ -207,6 +207,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/airpredictor` | 8 | 0 | 4 | 12 |
+| `ai/ridercollide` | 6 | 2 | 8 | 16 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `bx/cubicspline` | 7 | 1 | 2 | 10 |
 | `camera/trigger/cameratriggervolumes` | 7 | 1 | 2 | 10 |
@@ -304,7 +305,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/lensfx` | 3 | 0 | 9 | 12 |
 | `ai/control/ubergrindcontrol` | 2 | 0 | 2 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
-| `ai/ridercollide` | 2 | 0 | 14 | 16 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `camera/race/fromfrontchasealgo` | 2 | 0 | 4 | 6 |
@@ -23268,7 +23268,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGroundMotion::gainFocus(eMotionState)` | Matching | 99.92% | 208 |
 | `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 99.50% | 936 |
 | `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 99.46% | 824 |
-| `cGroundMotion::step` | Partial | 94.02% | 6496 |
+| `cGroundMotion::step` | Partial | 94.37% | 6496 |
 | `cGroundMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cGroundMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
@@ -23421,7 +23421,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rideranim`
 
-35 matching, 1 partial, 4 not started (40 total)
+36 matching, 0 partial, 4 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23443,9 +23443,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderAnim::update5Cycle(cAnimSequencer *, cAnimSequence *, float, tGameAnimDataID, tGameAnimDataID, tGameAnimDataID, tGameAnimDataID, tGameAnimDataID, float)` | Matching | 99.97% | 464 |
 | `cRiderAnim::updatePosNegSlider(cAnimSequencer *, cAnimSequence *, float, tGameAnimDataID, tGameAnimDataID, float)` | Matching | 99.95% | 232 |
 | `cRiderAnim::updateIntoCycle(cAnimSequencer *, cAnimSequence *, float, tGameAnimDataID, tGameAnimDataID)` | Matching | 99.93% | 280 |
+| `cRiderAnim::onUpdateASYNC_AIR_ADJ(cAnimSequencer *, cAnimSequence *, float)` | Matching | 99.89% | 448 |
 | `cRiderAnim::onExpireINTO_SPIN_CYC(cAnimSequencer *, cAnimSequence *)` | Matching | 99.83% | 232 |
 | `cRiderAnim::onUpdateASYNC_GATEROCK(cAnimSequencer *, cAnimSequence *, float)` | Matching | 97.03% | 136 |
-| `cRiderAnim::onUpdateASYNC_AIR_ADJ(cAnimSequencer *, cAnimSequence *, float)` | Partial | 96.90% | 448 |
 | `cRiderAnim::onUpdateFWD(cAnimSequencer *, cAnimSequence *, float)` | Matching | 96.84% | 128 |
 | `cRiderAnim::onUpdateHOLD_LAST(cAnimSequencer *, cAnimSequence *, float)` | Matching | 96.84% | 128 |
 | `cRiderAnim::onUpdateCYCLE(cAnimSequencer *, cAnimSequence *, float)` | Matching | 96.84% | 128 |
@@ -23464,11 +23464,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercollide`
 
-2 matching, 0 partial, 14 not started (16 total)
+6 matching, 2 partial, 8 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cRider::turnFromCollision(tIntersectInfo const &)` | Matching | 99.96% | 632 |
+| `cRider::doBump(tCollideInfo const &, bool)` | Matching | 99.47% | 816 |
+| `cRider::isRailLandSuccess(tIntersectInfo &)` | Matching | 99.15% | 480 |
+| `cRider::isRailBoardIntersect(t4Vector const &, t4Vector const &)` | Partial | 98.18% | 912 |
+| `cRider::checkHandplantCollisions(bool)` | Partial | 97.34% | 784 |
 | `cRider::moveFromCollision(t4Vector const &)` | Matching | 96.67% | 120 |
+| `cRider::isIntersecting(tInstanceRecord *) const` | Matching | 95.45% | 88 |
 | `cRider::updateCollideInfo` | Matching | 87.50% | 32 |
 
 ### `ai/ridercontrol`
@@ -26025,7 +26031,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetcreate`
 
-123 matching, 7 partial, 5 not started (135 total)
+126 matching, 8 partial, 1 not started (135 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26042,6 +26048,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateLobbyMenu::func_001BE038` | Matching | 100.00% | 112 |
 | `cFEStateNetCreateRoomPopup::onWidgetPair(cUIPair *, unsigned int)` | Matching | 100.00% | 8 |
 | `cFEStateOnlineMainMenu::cFEStateOnlineMainMenu(cUIEngine *)` | Matching | 100.00% | 64 |
+| `cFEStateNetAccountMem::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.95% | 904 |
 | `cFEStateLobbyMenu::func_001BE0A8` | Matching | 99.91% | 768 |
 | `cFEStateLobbyMenu::func_001BE540(int)` | Matching | 99.90% | 480 |
 | `cFEStateLobbyMenu::func_001BE3A8(cUIThing *)` | Matching | 99.84% | 360 |
@@ -26084,6 +26091,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCreateStep2::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.29% | 672 |
 | `cFEStateCreateStep1::onWidgetCreate(cUIThing *)` | Matching | 99.22% | 408 |
 | `cFEStateCreateStep1::func_001B9950(cUIText *, char const *)` | Matching | 99.12% | 456 |
+| `cFEStateNetAccountMem::func_001B83C0` | Matching | 99.09% | 280 |
 | `cFEStateLogin::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.08% | 904 |
 | `cFEStateCreateStep2::func_001BB5D0(cUIListBox *, int)` | Matching | 98.95% | 456 |
 | `cFEStateCreateDuplicate::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.94% | 632 |
@@ -26104,6 +26112,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateLogin::func_001A8E40(int, void *)` | Matching | 98.42% | 336 |
 | `cFEStateLobbyMenu::func_001BDA88(void *)` | Matching | 98.40% | 400 |
 | `cFEStateCreateStep1::func_001B9FA0` | Matching | 98.37% | 368 |
+| `cFEStateNetAccountMem::func_001B8238` | Matching | 98.33% | 392 |
 | `cFEStateLogin::func_001BF5A8(cUIState *, unsigned int)` | Matching | 98.31% | 280 |
 | `cFEStateLobbyMenu::func_001A8E40(int, void *)` | Matching | 98.24% | 272 |
 | `cFEStateLogin::func_001BF438(cUIState *, unsigned int)` | Matching | 98.15% | 368 |
@@ -26143,6 +26152,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCreateStep2::func_001BB098(cUIState *, unsigned int)` | Matching | 95.00% | 80 |
 | `cFEStateCreateDuplicate::cFEStateCreateDuplicate(cUIEngine *, tUnknownNetAccount *)` | Matching | 95.00% | 88 |
 | `cFEStateNetCreateRoomPopup::cFEStateNetCreateRoomPopup(cUIEngine *, cUIState *)` | Matching | 94.45% | 80 |
+| `cFEStateNetAccountMem::func_001B7E40(int)` | Partial | 94.42% | 1016 |
 | `cFEStateCreateStep2::cFEStateCreateStep2(cUIEngine *)` | Matching | 93.89% | 72 |
 | `cFEStateCreateStep2::func_001BBAC8(int)` | Partial | 93.62% | 376 |
 | `cFEStateCreateStep1::func_001B9F68(signed char, signed char, signed char)` | Matching | 92.86% | 56 |
@@ -27049,7 +27059,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXNash::getGroundHeight(t4Vector const &, t4Vector &, t4Vector &)` | Matching | 99.54% | 872 |
 | `cBXNash::initTheAIFwdDiffCache` | Matching | 99.50% | 80 |
 | `TerrainCallback::intersectpatch(tPatchRecord *) const` | Matching | 99.29% | 560 |
-| `intersect::staticSplineSegmentIntersect(tSplineSegmentRecord *, tBoundBox const &, t4Vector const &, bool &, float &, tIntersectInfo *)` | Partial | 89.55% | 2104 |
+| `intersect::staticSplineSegmentIntersect(tSplineSegmentRecord *, tBoundBox const &, t4Vector const &, bool &, float &, tIntersectInfo *)` | Partial | 90.12% | 2104 |
 
 ### `intersect/nash`
 
@@ -28653,7 +28663,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00265880()` | Matching | 99.93% | 56 |
 | `func_00266170(const char*, int, const void*)` | Matching | 99.92% | 104 |
 | `func_002661D8(char const *, char const *, void const *)` | Matching | 99.92% | 104 |
-| `func_00265D68()` | Matching | 99.92% | 48 |
+| `func_00265D68(tUnknownLoginState*)` | Matching | 99.92% | 48 |
 | `func_00266240(const char*, const void*)` | Matching | 99.91% | 88 |
 | `tUnknownLoginState::func_002662E8(int, int)` | Matching | 99.86% | 56 |
 | `func_002659E8()` | Matching | 99.85% | 80 |
@@ -31714,11 +31724,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplashManager::AddCrystal(t2Vector const &, int)` | Matching | 99.91% | 360 |
 | `cSplashManager::ReportImpactLocal(float, t4Vector const &)` | Matching | 99.90% | 208 |
 | `cSplashManager::AddSplashes` | Matching | 99.89% | 440 |
+| `tCrystal::init(t2Vector, int)` | Partial | 99.85% | 704 |
 | `tDrop::update(float)` | Partial | 99.46% | 1056 |
 | `tCrystal::update(float)` | Partial | 99.45% | 1000 |
 | `tDrop::init(t2Vector, t2Vector const &)` | Matching | 99.25% | 632 |
 | `tCrystal::render(t2Vector &)` | Partial | 98.38% | 312 |
-| `tCrystal::init(t2Vector, int)` | Partial | 98.34% | 704 |
 | `cSplashManager::CameraSnapped(cCamera *)` | Matching | 97.70% | 184 |
 | `cSplashManager::update` | Partial | 97.15% | 1096 |
 | `cSplashManager::ReportImpact(t4Vector const &, float)` | Matching | 97.11% | 144 |
