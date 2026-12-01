@@ -1227,3 +1227,11 @@ Same code. Two differences:
   by-value inline helper (adds a copy). Changing the shared constructor needs all 13 users rechecked.
 - In case 5, the delay-slot copy of `lui %hi(cBENewRaceInterface::newRace + 0x49)` loses its +0x49 addend in ours
   (same bytes once linked; case 1's identical copy keeps it).
+
+## fe/festatenetcreate: func_001B7E40__21cFEStateNetAccountMemi (94%)
+
+- **Differs:** which saved register holds `this`, the result and the second option, and the order retail loads
+  sprintf's destination where the buffer address is also copied into `message`.
+- **Tried:** assigning `message` before, after and inside the sprintf call, a local destination pointer, a temporary
+  inline buffer accessor, `getString` in place of `getStringByHash(GetHashValue32())`, and a second text pointer in
+  the cases (it helps only for case 2).

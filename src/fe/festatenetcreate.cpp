@@ -47,11 +47,145 @@ INCLUDE_RODATA("fe/festatenetcreate", D_004644F0);
 
 INCLUDE_RODATA("fe/festatenetcreate", D_00464508);
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B7E40);
+INCLUDE_ASM("fe/festatenetcreate", func_001B7E40__21cFEStateNetAccountMemi);
+#ifdef SKIP_ASM
+// 94%: same calls; register allocation and where retail loads sprintf's destination differ. See
+// docs/problematic_functions.md.
+void cFEStateNetAccountMem::func_001B7E40(int result)
+{
+    unsigned int option0 = GetHashValue32("kT_BTNOK");
+    unsigned int option1 = 0;
+    unsigned short* message = 0;
+    bool showCardRemoved = true;
+    unsigned short slot[0x10];
+    usprintf(slot, "%d", 1);
+    switch (result) {
+    case 2: {
+        unsigned short* text;
+        if (UnknownB04 == 0) {
+            if (func_00265CB0(D_004A33D0)) {
+                sprintf(Unknown702,
+                        SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVNotFormattedPS2")), slot);
+                text = Unknown702;
+            } else {
+                func_001B8238();
+                text = Unknown702;
+            }
+        } else {
+            func_001B83C0();
+            text = Unknown702;
+        }
+        message = text;
+        showCardRemoved = false;
+        option0 = GetHashValue32("kT_MEMOVRetry");
+        option1 = GetHashValue32("kT_CMNContinue");
+        break;
+    }
+    case 3:
+        sprintf(Unknown702, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOnlineTooBigPS2")), slot,
+                0x11);
+        message = Unknown702;
+        showCardRemoved = false;
+        option0 = GetHashValue32("kT_MEMOVRetry");
+        option1 = GetHashValue32("kT_CMNContinue");
+        break;
+    case 5:
+        if (Unknown6DC == 3) {
+            const unsigned short* login =
+                SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_POPUPCMNEABigLogin"));
+            const unsigned short* format =
+                SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOnlineCorruptPS2"));
+            sprintf(Unknown702, format, login, slot);
+            message = Unknown702;
+            showCardRemoved = false;
+        } else {
+            func_001B83C0();
+            message = Unknown702;
+        }
+        option0 = GetHashValue32("kT_MEMOVRetry");
+        option1 = GetHashValue32("kT_CMNContinue");
+        break;
+    case 1:
+    case 4:
+    case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15:
+    case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
+        func_001B83C0();
+        message = Unknown702;
+        option0 = GetHashValue32("kT_MEMOVRetry");
+        option1 = GetHashValue32("kT_CMNContinue");
+        break;
+    case 0: {
+        bool failed = D_004A33D0->State == 0x16;
+        if (failed) {
+            if (func_00265D68(D_004A33D0)) {
+                sprintf(Unknown702,
+                        SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVNotDetectedPS2")), slot);
+                message = Unknown702;
+            } else {
+                sprintf(Unknown702, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFEFormatFailed")),
+                        slot);
+                message = Unknown702;
+            }
+            option0 = GetHashValue32("kT_MEMOVRetry");
+            option1 = GetHashValue32("kT_CMNContinue");
+        }
+        break;
+    }
+    }
+    if (showCardRemoved && Unknown6D8) {
+        sprintf(Unknown702, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_POPUPCMNCardRemoved")), slot);
+        message = Unknown702;
+        option0 = GetHashValue32("kT_MEMOVRetry");
+        option1 = GetHashValue32("kT_CMNContinue");
+    }
+    int defaultOption = -1;
+    if (option1 == 0) {
+        defaultOption = 0;
+    }
+    if (Unknown6DC == 0x17) {
+        option1 = 0;
+        option0 = GetHashValue32("kT_CMNContinue");
+    }
+    func_001B7650(defaultOption, 0, option0, option1, 0, message);
+}
+#endif
 
 INCLUDE_RODATA("fe/festatenetcreate", D_00464588);
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B8238);
+INCLUDE_ASM("fe/festatenetcreate", func_001B8238__21cFEStateNetAccountMem);
+#ifdef SKIP_ASM
+// The format goes in a local so the destination's address is taken after the lookup, as in retail.
+void cFEStateNetAccountMem::func_001B8238()
+{
+    unsigned short slot[0x10];
+    usprintf(slot, "%d", 1);
+    switch (Unknown6DC) {
+    case 3:
+    case 0x17: {
+        const unsigned short* login =
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_POPUPCMNEABigLogin"));
+        const unsigned short* format =
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFENotDetectedFile"));
+        sprintf(Unknown702, format, 1, login);
+        break;
+    }
+    case 9:
+    case 0xF:
+    case 0x11: {
+        const unsigned short* format =
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFENotDetectedSize"));
+        sprintf(Unknown702, format, 1, 0x11);
+        break;
+    }
+    case 0x1C: {
+        const unsigned short* format =
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVNotDetectedPS2"));
+        sprintf(Unknown702, format, slot);
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festatenetcreate", D_00464608);
 
@@ -59,9 +193,181 @@ INCLUDE_RODATA("fe/festatenetcreate", D_00464628);
 
 INCLUDE_RODATA("fe/festatenetcreate", D_00464640);
 
-INCLUDE_ASM("fe/festatenetcreate", func_001B83C0);
+INCLUDE_ASM("fe/festatenetcreate", func_001B83C0__21cFEStateNetAccountMem);
+#ifdef SKIP_ASM
+void cFEStateNetAccountMem::func_001B83C0()
+{
+    unsigned short slot[0x10];
+    usprintf(slot, "%d", 1);
+    switch (Unknown6DC) {
+    case 3: {
+        const unsigned short* format =
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVLoadFailedPS2NGC"));
+        sprintf(Unknown702, format, slot);
+        break;
+    }
+    case 9:
+    case 0x11:
+    case 0x1C: {
+        const unsigned short* format =
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVSaveFailed"));
+        sprintf(Unknown702, format, slot);
+        break;
+    }
+    case 0x17: {
+        const unsigned short* format =
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVDeleteFailedError"));
+        sprintf(Unknown702, format, slot);
+        break;
+    }
+    case 0xF: {
+        const unsigned short* format =
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFEFormatFailed"));
+        sprintf(Unknown702, format, slot);
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", onPopupEvent__21cFEStateNetAccountMemP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateNetAccountMem::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (Unknown6DC) {
+    case 7:
+    case 0xD:
+    case 0x15:
+    case 0x19:
+        switch (event) {
+        case 0xF:
+            cFEStateNet::onPopupEvent(popup, 0xF);
+            if (func_00265D68(D_004A33D0)) {
+                Unknown6D4 = 2;
+                func_001B70D0(func_001B8890(Unknown6DC));
+            } else if (Unknown6D8) {
+                Unknown6D4 = 6;
+                func_001B70D0(func_001B8890(Unknown6DC));
+            } else if (popup->getMiscData()) {
+                func_001B70D0(popup->getMiscData());
+            }
+            break;
+        case 0x10:
+        case 0x14:
+            cFEStateNet::onPopupEvent(popup, event);
+            if (Unknown6DC == 0x19 || Unknown6DC == 0xD || Unknown6DC == 7) {
+                Unknown6D0 = 0x11;
+            } else {
+                Unknown6D0 = 0x10;
+            }
+            break;
+        case 0x16:
+            cFEStateNet::onPopupEvent(popup, 0x16);
+            mpParentState->onPopupEvent(this, Unknown6D0);
+            break;
+        default:
+            cFEStateNet::onPopupEvent(popup, event);
+            break;
+        }
+        break;
+    case 3:
+        switch (event) {
+        case 0xF:
+            cFEStateNet::onPopupEvent(popup, 0xF);
+            if (miMiscData) {
+                Unknown6D0 = 0;
+                Unknown6D4 = 0;
+                Unknown6D8 = 0;
+                func_001B70D0(UnknownB0C);
+            } else {
+                Unknown6D0 = 0x10;
+            }
+            break;
+        case 0x10:
+        case 0x14:
+            cFEStateNet::onPopupEvent(popup, event);
+            Unknown6D0 = 0xF;
+            break;
+        case 0x16:
+            cFEStateNet::onPopupEvent(popup, 0x16);
+            if (Unknown6D0) {
+                mpParentState->onPopupEvent(this, Unknown6D0);
+            }
+            break;
+        default:
+            cFEStateNet::onPopupEvent(popup, event);
+            break;
+        }
+        break;
+    case 9:
+    case 0xF:
+    case 0x11:
+    case 0x1C:
+        switch (event) {
+        case 0xF:
+            cFEStateNet::onPopupEvent(popup, 0xF);
+            Unknown6D0 = 0x11;
+            break;
+        case 0x10:
+        case 0x14:
+            cFEStateNet::onPopupEvent(popup, event);
+            Unknown6D0 = 0xF;
+            break;
+        case 0x16:
+            cFEStateNet::onPopupEvent(popup, 0x16);
+            if (Unknown6D0) {
+                mpParentState->onPopupEvent(this, Unknown6D0);
+            }
+            break;
+        default:
+            cFEStateNet::onPopupEvent(popup, event);
+            break;
+        }
+        break;
+    case 0x17:
+        switch (event) {
+        case 0xF:
+            cFEStateNet::onPopupEvent(popup, 0xF);
+            if (UnknownB08 == 0) {
+                Unknown6D0 = 0x10;
+            } else {
+                Unknown6D0 = 0;
+                Unknown6D4 = 0;
+                Unknown6D8 = 0;
+                UnknownB08 = 0;
+                UnknownB0C = 0;
+                func_001B70D0(0);
+            }
+            break;
+        case 0x16:
+            cFEStateNet::onPopupEvent(popup, 0x16);
+            if (Unknown6D0) {
+                mpParentState->onPopupEvent(this, Unknown6D0);
+            }
+            break;
+        default:
+            cFEStateNet::onPopupEvent(popup, event);
+            break;
+        }
+        break;
+    case 4:
+    case 0xA:
+    case 0x12:
+    case 0x18:
+    case 0x1D:
+        if (event == 0x16) {
+            cFEStateNet::onPopupEvent(popup, 0x16);
+            mpParentState->onPopupEvent(this, 0xF);
+        } else {
+            cFEStateNet::onPopupEvent(popup, event);
+        }
+        break;
+    default:
+        cFEStateNet::onPopupEvent(popup, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetcreate", handleEvent__21cFEStateNetAccountMemiPv);
 #ifdef SKIP_ASM
