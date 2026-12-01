@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,203 | 54.30% |
+| Matching | 8,204 | 54.31% |
 | Partial | 242 | 1.60% |
-| Not started | 6,662 | 44.10% |
+| Not started | 6,661 | 44.09% |
 | **Total** | **15,107** | |
 
-Code matched: 1,279,088 of 3,330,616 bytes (38.40%).
+Code matched: 1,279,816 of 3,330,616 bytes (38.43%).
 
 ## Per-file summary
 
@@ -64,9 +64,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 47 | 1 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
+| `fe/debugfe` | 45 | 1 | 7 | 53 |
 | `render/bxps2tex` | 42 | 4 | 3 | 49 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
-| `fe/debugfe` | 44 | 1 | 8 | 53 |
 | `fe/fefullkeyboard` | 44 | 1 | 4 | 49 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
@@ -23990,7 +23990,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-44 matching, 1 partial, 8 not started (53 total)
+45 matching, 1 partial, 7 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24002,6 +24002,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::func_0017E368` | Matching | 100.00% | 80 |
 | `cDebugFE::~cDebugFE(void)` | Matching | 100.00% | 48 |
 | `cDebugFE::loseFocus` | Matching | 100.00% | 32 |
+| `cDebugLobbyScreen::~cDebugLobbyScreen(void)` | Matching | 99.99% | 728 |
 | `cDebugMenuScreen::setGamePath(int)` | Matching | 99.97% | 160 |
 | `cDebugLobbyScreen::func_0017E1C0(char const *)` | Matching | 99.96% | 104 |
 | `cDebugLobbyScreen::func_0017E228(int)` | Matching | 99.96% | 104 |

@@ -542,6 +542,11 @@ cDebugLobbyScreen::cDebugLobbyScreen()
 #endif
 
 INCLUDE_ASM("fe/debugfe", _$_17cDebugLobbyScreen);
+#ifdef SKIP_ASM
+cDebugLobbyScreen::~cDebugLobbyScreen() {
+    D_004A4E90 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", update__17cDebugLobbyScreen);
 #ifdef SKIP_ASM
@@ -655,7 +660,7 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
             closeMenus(&MenuSys);
             Unknown0004 = 0xF;
             Unknown1C0C = static_cast<tUnknownChallengeEvent*>(event)->Player;
-            mChallengeMenu.Unknown184 = Unknown1C0C;
+            mChallengeMenu.NameItem.Caption = Unknown1C0C;
             MenuSys.pushMenu(&mChallengeMenu);
         } else {
             D_004A3028->func_0025FC28(static_cast<tUnknownChallengeEvent*>(event)->Player);
