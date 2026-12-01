@@ -79,9 +79,8 @@ INCLUDE_ASM("sound/ssxSpeech", func_0029F198__9cSSXAudio);
 #ifdef SKIP_ASM
 int cSSXAudio::func_0029F198()
 {
-    tBEOptionDB options =
-        static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getOptions();
-    switch (static_cast<unsigned int>(options.iLanguage)) {
+    unsigned int language = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getOptions().iLanguage;
+    switch (language) {
     case 0:
         return 0x1;
     case 1:
