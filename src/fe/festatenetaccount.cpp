@@ -34,7 +34,6 @@
 
 extern int D_004A1A70;
 extern int D_004A4E8C; // unnamed; set to 4 before the challenge popup opens
-extern char D_00441268[]; // the challenge popup's per-event table (no source name)
 
 // The data of event 0x102 (no source name).
 struct tUnknownNetErrorReply {
@@ -2879,7 +2878,7 @@ void cFEStateSelectPersona::func_001ADC30(void* data)
 INCLUDE_ASM("fe/festatenetaccount", __22cFEStateChallengePopupP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
 cFEStateChallengePopup::cFEStateChallengePopup(cUIEngine* engine, cUIState* parentState)
-    : cFEStateNet(engine, parentState), Unknown6D0(0), Unknown6D8(D_00441268), Unknown6DC(0)
+    : cFEStateNet(engine, parentState), Unknown6D0(0), Unknown6D8(&D_00441268), Unknown6DC(0)
 {
     mHashName = 0x3F;
     D_004A4E88 = 0;

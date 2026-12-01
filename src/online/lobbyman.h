@@ -139,6 +139,22 @@ struct tUnknownNetAccount {
 void* func_002591D0();
 void func_00263BA8(void* object, int mode);
 
+// A player's lobby record (no source name). Size 0x14.
+struct tUnknownPlayerStats {
+    /* 0x00 */ int Rank;
+    /* 0x04 */ int Wins;
+    /* 0x08 */ int NumGames;
+    /* 0x0C */ int Disconnects;
+    /* 0x10 */ int Unknown10;
+};
+
+// What LobbyMan::func_0025F288 fills in about one player of the room's list (no source name).
+struct tUnknownRoomPlayer {
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Unknown10; // the connection quality
+    /* 0x14 */ char Unknown14[0xC];
+};
+
 class LobbyMan {
 public:
     // Members found by their callers passing the instance or their own this (argument types provisional, from
@@ -151,11 +167,12 @@ public:
     void func_0025F858();
     void func_0025AB40(int unknown0, int unknown1);
     void func_00259628(int unknown);
-    void func_0025DD08(int unknown);
+    void func_0025DD08(const char* player, int unknown); // unnamed
+    void func_0025DF00(const char* player); // unnamed; reports the player
     void func_0025E348(int unknown);
     void func_0025E0C8(int unknown); // unnamed; the news screen calls it with 1
     void func_0025EE20(int unknown, int unknown2);
-    void func_0025F288(int unknown);
+    void func_0025F288(int player, tUnknownRoomPlayer* info); // unnamed; the shown player at index
     void func_0025F388(int unknown, int unknown2);
     void func_0025F430();
     void func_0025FD50(int unknown, int unknown2, int unknown3, int unknown4, int unknown5);
@@ -253,7 +270,8 @@ public:
     /* 0x84 */ char* Unknown84;
     /* 0x88 */ char Unknown88[0x10];
     /* 0x98 */ cBXString Unknown98; // the player being challenged; also the buddy presence text
-    /* 0x9C */ char Unknown9C[0x44];
+    /* 0x9C */ char Unknown9C[0x30];
+    /* 0xCC */ tUnknownPlayerStats UnknownCC; // the challenged player's record (func_001AFA60)
     /* 0xE0 */ float mRequestTimeout; // seconds (func_0025B608)
     /* 0xE4 */ char UnknownE4[0x8];
     // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
