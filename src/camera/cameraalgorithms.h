@@ -327,6 +327,7 @@ class cBasicCameraAlgorithm : public cCameraAlgorithm {
 public:
     cBasicCameraAlgorithm();
     virtual ~cBasicCameraAlgorithm();
+    virtual tPose getPose();
     virtual void snap(int viewIndex);
     virtual void snapCurrent();
     virtual void update();
@@ -351,6 +352,7 @@ class cManualCameraAlgorithm : public cBasicCameraAlgorithm {
 public:
     cManualCameraAlgorithm();
     virtual void snap(int);
+    virtual void update();
 };
 
 // The editor's freely moved camera. Size 0x40.

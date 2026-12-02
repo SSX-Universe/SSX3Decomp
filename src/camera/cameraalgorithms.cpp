@@ -1,5 +1,7 @@
 #include "common.h"
 #include "camera/cameraalgorithms.h"
+#include "camera/camera.h"
+#include "camera/cameracontroller.h"
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
 #include "bx/bxutil.h"
@@ -21,6 +23,16 @@ cBasicCameraAlgorithm::cBasicCameraAlgorithm()
 #endif
 
 INCLUDE_ASM("camera/cameraalgorithms", getPose__21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+tPose cBasicCameraAlgorithm::getPose()
+{
+    t4Matrix matrix = t4Matrix::Identity;
+    matrix.translate(Position);
+    matrix.rotate(t4Vector::YAxis, -Pitch);
+    matrix.rotate(t4Vector::ZAxis, Heading);
+    return tPose(matrix);
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", __22cManualCameraAlgorithm);
 #ifdef SKIP_ASM
@@ -38,6 +50,34 @@ void cManualCameraAlgorithm::snap(int)
 #endif
 
 INCLUDE_ASM("camera/cameraalgorithms", update__22cManualCameraAlgorithm);
+#ifdef SKIP_ASM
+// Flies the free camera from the viewing pad's camera axes: pitch is clamped to +-pi/2, the heading wraps into
+// [0, 2pi), and boost scales the turn rates (at least 2x) and the move and strafe steps.
+void cManualCameraAlgorithm::update()
+{
+    cInput* input = SSXApp->Game->ViewMan->PlayerCamera[0]->ManualController->Input;
+    float boost = input->getValue(kIS_CameraBoost);
+    float pitchRate = input->getValue(kIS_CameraPitch);
+    float turnRate = input->getValue(kIS_CameraTurn);
+    float move = input->getValue(kIS_CameraMove);
+    float strafe = input->getValue(kIS_CameraStrafe);
+
+    float turnBoost = boost >? 2.0f; // EA::Math::fMax does not match here
+    float pitch = bracket(-(EA::Math::kPi / 2.0f),
+                          Pitch + turnBoost * (pitchRate * (EA::Math::kPi / 5.0f)) * (1.0f / 60.0f), EA::Math::kPi / 2.0f);
+    float heading = Heading + turnBoost * (turnRate * (EA::Math::kPi / 5.0f)) * (1.0f / 60.0f);
+    heading -= EA::Math::fFloor(heading * (1.0f / (2.0f * EA::Math::kPi))) * (2.0f * EA::Math::kPi);
+    t4Vector forward(EA::Math::fCos(pitch) * EA::Math::fCos(heading), EA::Math::fCos(pitch) * EA::Math::fSin(heading),
+                     EA::Math::fSin(pitch), 0.0f);
+    t4Vector side(EA::Math::fSin(heading), -EA::Math::fCos(heading), 0.0f, 0.0f);
+    t4Vector position = t4Vector(Position) + forward * (boost * (move * 25.0f));
+    position += side * (boost * (strafe * -25.0f));
+
+    Pitch = pitch;
+    Heading = heading;
+    Position = position;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", __22cEditorCameraAlgorithm);
 #ifdef SKIP_ASM
