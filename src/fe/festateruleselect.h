@@ -91,6 +91,7 @@ extern int D_004A33CC;
 class cFEStateRuleSelect : public cFEState {
 public:
     cFEStateRuleSelect(cUIEngine* engine);
+    virtual ~cFEStateRuleSelect();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
