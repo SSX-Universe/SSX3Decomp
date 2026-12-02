@@ -49,7 +49,7 @@ public:
 // The object cMusicSys keeps at 0x408 (no known name).
 struct tUnknownMusicStream {
     tUnknownMusicStream(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
-                        signed char volume, int unknown, int bank, int load);
+                        signed char volume, float* volControl, int bank, int load);
     ~tUnknownMusicStream();
     int func_002B27C0(cBankManager* banks); // whether the stream's bank is still in use
     void func_002B2018(); // sets the stream's pitch to 0 and calls func_003D1038(..., 1)
@@ -88,7 +88,7 @@ struct tUnknownMusicStream {
     /* 0x30 */ int Unknown30;
     /* 0x34 */ int Unknown34; // the stream's bank
     /* 0x38 */ int Unknown38; // playback state
-    /* 0x3C */ int Unknown3C;
+    /* 0x3C */ float* Unknown3C;
     /* 0x40 */ signed char Unknown40;
     /* 0x41 */ char Unknown41[0x3];
     /* 0x44 */ int Unknown44;
@@ -103,7 +103,7 @@ struct tUnknownMusicStream {
 
 // Allocates a stream and constructs it (sound/musicsys).
 tUnknownMusicStream* func_002B1B98(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
-                                   signed char volume, int unknown, int bank, int load);
+                                   signed char volume, float* volControl, int bank, int load);
 
 // The music system: cSSXAudio's base at 0x118 (see docs/notes/musicsys.md). Only the members used by decompiled
 // code are declared. Not in the PSP debug build.
@@ -116,6 +116,7 @@ public:
 
     void func_002B3A70();
     void func_002B35A0();
+    void func_002B3838(const char* name, int bank, int load);
     void func_002B3B88(int value);
     int func_002B3BC0(int value); // calls unknownSlot3 when the value changes
     void func_002B3C28(int unused); // callers pass 0x7F

@@ -7,6 +7,9 @@
 #include "filesys.h"
 #include "stdio.h"
 #include "string.h"
+#include "eamath.h"
+
+extern float D_004A3508; // the music volume scale (see sound/ssxAudio)
 
 // cSSXAudio's shape as the monitor callbacks see it: cMusicSys sits at 0x118. The retail member-pointer
 // constants have that delta, so the callbacks are converted through this class to cController members.
@@ -53,16 +56,16 @@ cSongConfiguration::~cSongConfiguration()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B1B98__FPCcT0P18cSongConfigurationP8cMonitorSciii);
+INCLUDE_ASM("sound/musicsys", func_002B1B98__FPCcT0P18cSongConfigurationP8cMonitorScPfii);
 #ifdef SKIP_ASM
 tUnknownMusicStream* func_002B1B98(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
-                                   signed char volume, int unknown, int bank, int load)
+                                   signed char volume, float* volControl, int bank, int load)
 {
-    return new ("SongInstance", 0, 0) tUnknownMusicStream(path, name, song, monitor, volume, unknown, bank, load);
+    return new ("SongInstance", 0, 0) tUnknownMusicStream(path, name, song, monitor, volume, volControl, bank, load);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", __19tUnknownMusicStreamPCcT1P18cSongConfigurationP8cMonitorSciii);
+INCLUDE_ASM("sound/musicsys", __19tUnknownMusicStreamPCcT1P18cSongConfigurationP8cMonitorScPfii);
 
 INCLUDE_ASM("sound/musicsys", _$_19tUnknownMusicStream);
 #ifdef SKIP_ASM
@@ -159,6 +162,50 @@ void tUnknownMusicStream::func_002B2160(int value)
 #endif
 
 INCLUDE_ASM("sound/musicsys", func_002B21E0__19tUnknownMusicStreami);
+#ifdef SKIP_ASM
+// The per-frame update: the first call (once the bank is ready) starts loading the song's MUSDATA and LOOPDATA
+// streams; later ones set the stream volume from the song, the path and the channel.
+void tUnknownMusicStream::func_002B21E0(int value)
+{
+    if (Unknown2C == 0) {
+        if (gMusicSys->func_002B4AA0(value)) {
+            Unknown2C = 1;
+            char path[0x100];
+            func_003D2350(gMusicSys->func_002B4AE8());
+            sprintf(path, "%s%s", Unknown60, Song->Unknown20);
+            *reinterpret_cast<int*>(&Unknown04[0x18]) =
+                func_003D25F0(0x11000001, path, 500, Unknown04, 2, 0x96, Unknown24, 0x37000);
+            if (static_cast<int>(Song->Unknown40) > 0) {
+                sprintf(path, "%s%s", Unknown60, Song->Unknown44[0]);
+                *reinterpret_cast<int*>(&Unknown04[0x1C]) =
+                    func_003D25F0(0x11000002, path, 10, Unknown04, 1, 0, Unknown28, 0x6A400);
+            }
+            if (Unknown30 != -1) {
+                func_002B20C8(Unknown30, 1);
+                Unknown30 = -1;
+            }
+        }
+    } else {
+        func_002B2160(Song->Unknown9C);
+        if (Unknown48 == 0 && Unknown54 != 0) {
+            float volume;
+            if (Unknown3C) {
+                volume = Unknown40 * 0.01f * Song->Unknown88 * *Unknown3C;
+            } else {
+                volume = Unknown40 * 0.01f * Song->Unknown88;
+            }
+            volume *= D_004A3508;
+            SNDSYS_entercritical();
+            int handle = func_002B2488();
+            if (handle >= 0) {
+                func_003B7E70(handle,
+                              static_cast<signed char>(static_cast<int>(EA::Math::fMax(EA::Math::fMin(volume, 127.0f), 0.0f))));
+            }
+            SNDSYS_leavecritical();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B23E8__19tUnknownMusicStreamSc);
 #ifdef SKIP_ASM
@@ -363,7 +410,39 @@ INCLUDE_ASM("sound/musicsys", func_002B3398);
 
 INCLUDE_ASM("sound/musicsys", func_002B35A0__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_002B3838);
+INCLUDE_ASM("sound/musicsys", func_002B3838__9cMusicSysPCcii);
+#ifdef SKIP_ASM
+// Starts the named song (or the current one) as a stream, with the volume the play options hold.
+void cMusicSys::func_002B3838(const char* name, int bank, int load)
+{
+    func_002B3AC0();
+    cBankManager* banks = *Unknown000;
+    // Partial (63.8%): retail reads the play options through the bank manager's cSndPlayOpts base in one
+    // register and allocates the arguments differently.
+    float* volControl = banks->mVolControl[banks->mInst];
+    signed char volume = banks->mBaseVol[banks->mInst];
+    if (volControl) {
+        banks->mBaseVol[banks->mInst] = SNDOPTS_MAX(SNDOPTS_MIN(volume * *volControl, 127.0f), 0.0f);
+        banks->mCurrent[banks->mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(banks->mBaseVol[banks->mInst], 127), 0);
+    }
+    cSongConfiguration* song;
+    if (name) {
+        int i = Unknown3E4 - 1;
+        while (i >= 0 && strcmp(SongNames[i], name) != 0) {
+            i--;
+        }
+        CurrentSong = i;
+        song = Songs[i];
+    } else {
+        name = SongNames[CurrentSong];
+        song = Songs[CurrentSong];
+    }
+    Unknown408 = func_002B1B98(Unknown104, name, song, *Unknown000, volume, volControl, bank, load);
+    func_002B43D8();
+    Unknown418 = 1;
+    Unknown41C = -1;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B3A70__9cMusicSys);
 #ifdef SKIP_ASM
