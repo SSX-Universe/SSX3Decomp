@@ -80,6 +80,23 @@ enum eIconType {
     keIcon_Collectable = 5,
 };
 
+// One mix preset from data/config/mix.inf (PSP names and layout). Size 0x28.
+struct tAudioMix {
+    /* 0x00 */ int musicLevel;
+    /* 0x04 */ int djLevel;
+    /* 0x08 */ int paLevel;
+    /* 0x0C */ int characterLevel;
+    /* 0x10 */ int boardLevel;
+    /* 0x14 */ int collisionLevel;
+    /* 0x18 */ int ambientLevel;
+    /* 0x1C */ int arcadeSFXLevel;
+    /* 0x20 */ int arcadeSpeechLevel;
+    /* 0x24 */ float time;
+};
+
+// The mix preset file's name, "data/config/mix.inf" (unnamed).
+extern const char* D_004A3560;
+
 class cSSXAudio {
 public:
     // Retail's constructor has virtual bases (a cSoundSys at 0x7768), which are not modelled yet: inCharge is
@@ -197,6 +214,7 @@ public:
     void func_0028F700();
     void func_0028F730();
     void func_0028FA98(float fadeTime);
+    void LoadMixes(); // PSP name
     void SetAudioUpdateState(eUpdateState state);
     void CountdownStart();
     void CountdownBeep(int count);
@@ -428,7 +446,8 @@ public:
     /* 0x646C */ char Unknown646C[0x4];
     /* 0x6470 */ int mPreset; // PSP name
     /* 0x6474 */ eUpdateState mUpdateState;
-    /* 0x6478 */ char Unknown6478[0x3EC];
+    /* 0x6478 */ int mNumAudioMixes; // PSP names
+    /* 0x647C */ tAudioMix mAudioMixes[25];
     /* 0x6864 */ int mRMSFrameTick; // PSP names for the RMS members
     /* 0x6868 */ signed char mRMSData[1000];
     /* 0x6C50 */ int mRMSSize;

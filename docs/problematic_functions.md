@@ -1474,3 +1474,9 @@ with branch-likely `s3--` from the loop bottom. Ours sets the first func_0030E9E
 the test, so the null arm has no branch and the delay slots fill differently (8 bytes shorter). The same expression
 matches in func_0011BBE8. Tried: if/else for the pointer, the pointer inline in the condition, a bool local, the
 `continue` form, and a count-down loop (92.50%).
+
+## sound/ssxAudio: `LoadMixes__9cSSXAudio` (96.68%)
+Same instructions, stack slots and constants. Retail spills the hoisted `&mAudioMixes[0].musicLevel` to
+`paLevel`-style addresses through a0/v0 in a different order in the prologue, and each `mAudioMixes[mNumAudioMixes].x =
+value` store puts the index in v1 and the value in v0 (ours swaps them). Tried: `value` at function or loop scope, the
+config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch copy of `value`.

@@ -992,6 +992,66 @@ void cSSXAudio::DuckToStream(int stream, float time, float scale)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", LoadMixes__9cSSXAudio);
+#ifdef SKIP_ASM
+// 96.68%: same code; the hoisted field addresses and the stores take other scratch registers
+// (see docs/problematic_functions.md). Reads up to 25 mix presets: every level defaults to 100 and the time to 0.
+void cSSXAudio::LoadMixes()
+{
+    int value;
+    mNumAudioMixes = 0;
+    tUnknownConfigFile file(D_004A3560, 0x100);
+    file.rewind();
+    for (int i = 0; i < 25; i++) {
+        mAudioMixes[i].musicLevel = 100;
+        mAudioMixes[i].djLevel = 100;
+        mAudioMixes[i].paLevel = 100;
+        mAudioMixes[i].characterLevel = 100;
+        mAudioMixes[i].boardLevel = 100;
+        mAudioMixes[i].collisionLevel = 100;
+        mAudioMixes[i].ambientLevel = 100;
+        mAudioMixes[i].arcadeSFXLevel = 100;
+        mAudioMixes[i].arcadeSpeechLevel = 100;
+        mAudioMixes[i].time = 0.0f;
+    }
+    while (mNumAudioMixes < 25 && file.func_002A7B08()) {
+        while (!file.func_002A7F90()) {
+            char* name = file.func_002A7DA0();
+            if (strcasecmp(name, "MUSIC") == 0) {
+                file.func_002A80D8("MUSIC", &value);
+                mAudioMixes[mNumAudioMixes].musicLevel = value;
+            } else if (strcasecmp(name, "DJ") == 0) {
+                file.func_002A80D8("DJ", &value);
+                mAudioMixes[mNumAudioMixes].djLevel = value;
+            } else if (strcasecmp(name, "PA") == 0) {
+                file.func_002A80D8("PA", &value);
+                mAudioMixes[mNumAudioMixes].paLevel = value;
+            } else if (strcasecmp(name, "CHARACTER") == 0) {
+                file.func_002A80D8("CHARACTER", &value);
+                mAudioMixes[mNumAudioMixes].characterLevel = value;
+            } else if (strcasecmp(name, "BOARD") == 0) {
+                file.func_002A80D8("BOARD", &value);
+                mAudioMixes[mNumAudioMixes].boardLevel = value;
+            } else if (strcasecmp(name, "COLLISION") == 0) {
+                file.func_002A80D8("COLLISION", &value);
+                mAudioMixes[mNumAudioMixes].collisionLevel = value;
+            } else if (strcasecmp(name, "AMBIENT") == 0) {
+                file.func_002A80D8("AMBIENT", &value);
+                mAudioMixes[mNumAudioMixes].ambientLevel = value;
+            } else if (strcasecmp(name, "ARCADESFX") == 0) {
+                file.func_002A80D8("ARCADESFX", &value);
+                mAudioMixes[mNumAudioMixes].arcadeSFXLevel = value;
+            } else if (strcasecmp(name, "ARCADESPEECH") == 0) {
+                file.func_002A80D8("ARCADESPEECH", &value);
+                mAudioMixes[mNumAudioMixes].arcadeSpeechLevel = value;
+            } else if (strcasecmp(name, "TIME") == 0) {
+                file.func_002A80D8("TIME", &value);
+                mAudioMixes[mNumAudioMixes].time = value * 0.001f; // milliseconds
+            }
+        }
+        mNumAudioMixes++;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", MixIntToFloat__9cSSXAudioii);
 #ifdef SKIP_ASM
