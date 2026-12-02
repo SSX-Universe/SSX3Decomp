@@ -3,6 +3,10 @@
 
 #include "common.h"
 #include "ui/uistate.h"
+#include "fe/ovstates.h"
+class cUIText;
+class cUIIcon;
+class cTextureElement;
 #include "be/belibrary.h" // tUnknownMessageList (kept in each character's career record)
 
 // One career message category (no source name; table at 0x00441630, 61 entries). See docs/notes/data.md.
@@ -66,15 +70,76 @@ void func_001E38B8(int rider);
 unsigned char func_001E3680(int item);
 // Unnamed global (see docs/unnamed_symbols.md): when set, func_001E3680 returns its argument unchanged.
 extern int D_004A20C4;
+// Unnamed global (see docs/unnamed_symbols.md): set while the message center is shown.
+extern int D_004A20C0;
+
+// The career message center overlay (screen 112messagecenter). No PSP class: unnamed methods keep placeholders.
+class cOVState_MESSAGECENTER : public cOVState {
+public:
+    cOVState_MESSAGECENTER(cUIEngine* engine, tOVStateEnum id);
+    virtual ~cOVState_MESSAGECENTER();
+    virtual void onCreateScreen();
+    virtual void onDestroyScreen();
+    virtual void onGainFocus(cUIState* state);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001E4458();
+    void func_001E4658();
+    void func_001E4758();
+    void func_001E4840(cUIThing* thing);
+    void func_001E4878(cUIThing* thing);
+    void func_001E48B0();
+    unsigned char func_001E4B80(int record);
+    void func_001E4C78(int item, int row, int record, unsigned char variant);
+    void func_001E4F70(int row, int record, unsigned char variant);
+    void func_001E50C8(int item, int row);
+    void func_001E5148(int item);
+
+    /* 0x09C */ cUIThing* mUnreadMail[8];   // UnreadMail%d
+    /* 0x0BC */ cUIIcon* mFAQIcon[8];       // FAQIcon%d
+    /* 0x0DC */ cUIText* mFrom[8];          // From%d
+    /* 0x0FC */ cUIText* mSubject[8];       // Subject%d
+    /* 0x11C */ cUIText* mNumber[8];        // Number%d
+    /* 0x13C */ cUIText* mTotalMessagesLabel;
+    /* 0x140 */ cUIText* mUnreadMessagesLabel;
+    /* 0x144 */ cUIMenu* mMenuFroms;
+    /* 0x148 */ cUIThing* mNoMessage;
+    /* 0x14C */ cUIThing* mButtonSquare;    // ps2sq
+    /* 0x150 */ cUIThing* mButtonText3;     // btext3
+    /* 0x154 */ cUIThing* mButtonCross;     // ps2x
+    /* 0x158 */ cUIText* mButtonText1;      // btext1
+    /* 0x15C */ cUIThing* mArrowUp;         // arr_up
+    /* 0x160 */ cUIThing* mArrowDown;       // arr_down
+    /* 0x164 */ cTextureElement* mFolderTexture;      // folder
+    /* 0x168 */ cTextureElement* mMinusFolderTexture; // minus folder
+    /* 0x16C */ cTextureElement* mQuestmarkTexture;   // questmark
+    /* 0x170 */ int mCanDelete;
+    /* 0x174 */ int mFirstRow; // the index of the message shown in the first row
+    /* 0x178 */ char Unknown178[0x4];
+    /* 0x17C */ cUIScreen* mMessageScreen;
+};
 
 // The popup that shows one message (screen 113ViewMessage). It derives from cUIState directly: its onUpdate calls
 // cUIState's.
 class cOVState_ViewPopup : public cUIState {
 public:
+    cOVState_ViewPopup(cUIEngine* engine, cUIState* parent, int item, int row);
     virtual ~cOVState_ViewPopup();
     virtual void onCreateScreen();
     virtual bool onLoseTransition();
     virtual void onUpdate();
+
+    /* 0x48 */ int Unknown48[4]; // zeroed by the constructor
+    /* 0x58 */ int Unknown58;
+    /* 0x5C */ int Unknown5C;
+    /* 0x60 */ int Unknown60;
+    /* 0x64 */ int Unknown64;
+    /* 0x68 */ int mItem; // the message record shown (or 0x25 for the folder)
+    /* 0x6C */ int mRow;  // the row it was opened from (-1 for none)
 };
 
 #endif /* FE_MESSAGECENTER_H */
