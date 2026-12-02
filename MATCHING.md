@@ -23020,7 +23020,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGameAnimMap::setMap(unsigned int, tAnimID)` | Matching | 100.00% | 64 |
-| `cGameAnimMap::func_00314F30(int, cAdfDataSource *)` | Matching | 100.00% | 184 |
+| `cGameAnimMap::addSource(int, cAdfDataSource *)` | Matching | 100.00% | 184 |
 | `cGameAnimMap::func_00315070(tAnimID)` | Matching | 100.00% | 64 |
 | `cGameAnimMap::func_003150B0` | Matching | 100.00% | 8 |
 | `cRiderAnimBase::getFrameRateFactor(void) const` | Matching | 100.00% | 8 |

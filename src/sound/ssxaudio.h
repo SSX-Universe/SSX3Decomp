@@ -486,7 +486,7 @@ public:
     int func_00289400();
     int func_00289448(); // the monitor callback func_00289400 posts
     void StopTone(float fadeTime); // _Unknown/StopTone
-    void func_002980B0();
+    void ResetAttachedSounds();
     void func_0028D988(cRider* rider, tWPInGameData* data); // sound/ssxmusic
     // Unnamed speech tests and state (sound/ssxSpeech); see docs/unnamed_symbols.md.
     int func_0029F0A0();

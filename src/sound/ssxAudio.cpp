@@ -505,7 +505,7 @@ void cSSXAudio::InGameDeInit()
     mpMixQuery[0] = 0;
     delete mpMixQuery[1];
     mpMixQuery[1] = 0;
-    func_002980B0();
+    ResetAttachedSounds();
     MixVolume(0);
     (*Unknown118)->func_002ADDA0();
     (*Unknown118)->UnknownSlot2();

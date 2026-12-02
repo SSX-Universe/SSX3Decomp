@@ -46,7 +46,7 @@ public:
     // Unnamed (see docs/unnamed_symbols.md): the name of the first slot mapped to anim.
     const char* func_00315070(tAnimID anim);
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_00314F30(int sourceID, cAdfDataSource* source);
+    void addSource(int sourceID, cAdfDataSource* source);
     void func_003150B0();
 
     /* 0x0000 */ unsigned int GameAnimHashes[518];

@@ -830,7 +830,7 @@ void cAI::loadAnims()
     for (int i = 0; i < 1; i++) {
         cAdfDataSource* source = new ("AdfDataSource", 0, 0) cAdfDataSource(animFiles[i]);
         cAnimDataBase::getAnimDataBase()->addSource(i, source);
-        cGameAnimMap::TheGameAnimMap->func_00314F30(i, source);
+        cGameAnimMap::TheGameAnimMap->addSource(i, source);
     }
     cGameAnimMap::TheGameAnimMap->func_003150B0();
     FILESYS_delbigsync(handle, 100);

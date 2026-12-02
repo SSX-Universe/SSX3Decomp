@@ -264,7 +264,7 @@ void cRealFE::func_001A2B00()
     for (int i = 0; i < 1; i++) {
         cAdfDataSource* source = new ("AdfDataSourceFE", 0, 0) cAdfDataSource(D_004A19C0[i]);
         cAnimDataBase::TheAnimDataBase->DataSources[static_cast<unsigned char>(i)] = source;
-        cGameAnimMap::TheGameAnimMap->func_00314F30(i, source);
+        cGameAnimMap::TheGameAnimMap->addSource(i, source);
     }
     cGameAnimMap::TheGameAnimMap->func_003150B0();
     FILESYS_delbigsync(handle, 100);

@@ -58,7 +58,7 @@ void cGameAnimMap::setMap(unsigned int hash, tAnimID anim)
 }
 #endif
 
-INCLUDE_ASM("animation/gameanimmap", func_00314F30__12cGameAnimMapiP14cAdfDataSource);
+INCLUDE_ASM("animation/gameanimmap", addSource__12cGameAnimMapiP14cAdfDataSource);
 #ifdef SKIP_ASM
 // Filling the ID through a reference gives retail's read-modify-write of both bit-fields.
 static inline void setAnimID(tAnimID& id, int sourceID, int animID)
@@ -67,7 +67,7 @@ static inline void setAnimID(tAnimID& id, int sourceID, int animID)
     id.AnimID = animID;
 }
 
-void cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)
+void cGameAnimMap::addSource(int sourceID, cAdfDataSource* source)
 {
     for (int i = 0; i < source->getNumAnims(); i++) {
         tAnimID anim;
