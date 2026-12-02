@@ -584,6 +584,9 @@ luno::cLunoVar MissionFunc(int numArgs, luno::cLunoCArg* args)
 
 INCLUDE_ASM("wscript/wscriptfunc", MovieFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
+// Plays a movie on an instance (PSP name); empty on PS2.
+static inline void movie(tInstanceRecord* inst, int cmd) {}
+
 // Movies are not played from scripts on PS2.
 luno::cLunoVar MovieFunc(int numArgs, luno::cLunoCArg* args)
 {
@@ -593,7 +596,9 @@ luno::cLunoVar MovieFunc(int numArgs, luno::cLunoCArg* args)
     tMovieData* params = &data;
     GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
-    if (params->InstId != tResourceID::Invalid()) {
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    if (inst != 0) {
+        movie(inst, params->Cmd);
     }
     return D_004C9098;
 }
