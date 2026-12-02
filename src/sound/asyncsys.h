@@ -1,6 +1,9 @@
 #ifndef SOUND_ASYNCSYS_H
 #define SOUND_ASYNCSYS_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "bx/memman.h"
 

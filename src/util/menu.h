@@ -1,6 +1,9 @@
 #ifndef UTIL_MENU_H
 #define UTIL_MENU_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "bx/bxstring.h"
 #include "vector.h"

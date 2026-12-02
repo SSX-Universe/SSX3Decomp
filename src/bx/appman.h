@@ -1,6 +1,9 @@
 #ifndef BX_APPMAN_H
 #define BX_APPMAN_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 
 class cAppModule;

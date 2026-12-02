@@ -1,6 +1,9 @@
 #ifndef WSCRIPT_WSCRIPTPROCESS_H
 #define WSCRIPT_WSCRIPTPROCESS_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "wscript/wscriptman.h"
 

@@ -1,6 +1,9 @@
 #ifndef FE_FESTATEBIGRADIO_H
 #define FE_FESTATEBIGRADIO_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "fe/festate.h"
 

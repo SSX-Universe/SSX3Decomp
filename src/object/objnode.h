@@ -1,6 +1,9 @@
 #ifndef OBJECT_OBJNODE_H
 #define OBJECT_OBJNODE_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 
 class cBxReplayFrame;

@@ -1,6 +1,9 @@
 #ifndef WSCRIPT_WSCRIPTTASK_H
 #define WSCRIPT_WSCRIPTTASK_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 
 class cWScriptProcess;
