@@ -116,6 +116,13 @@ void cOVState_BIGCHALLENGE_FAIL::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatemission", getChallengeData__26cOVState_BIGCHALLENGE_FAIL);
+#ifdef SKIP_ASM
+// The failed mission is the next one the front end queued (no check for an empty queue, unlike START).
+void cOVState_BIGCHALLENGE_FAIL::getChallengeData()
+{
+    mMissionId = cWScriptMan::TheWScriptMan->MissionMenuQueue.func_0030C820()->MissionId;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetCreate__26cOVState_BIGCHALLENGE_FAILP8cUIThing);
 #ifdef SKIP_ASM

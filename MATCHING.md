@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,730 | 57.79% |
+| Matching | 8,732 | 57.80% |
 | Partial | 298 | 1.97% |
-| Not started | 6,079 | 40.24% |
+| Not started | 6,077 | 40.23% |
 | **Total** | **15,107** | |
 
-Code matched: 1,484,872 of 3,330,616 bytes (44.58%).
+Code matched: 1,484,984 of 3,330,616 bytes (44.59%).
 
 ## Per-file summary
 
@@ -218,6 +218,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 2 | 12 |
 | `fe/fereal` | 9 | 1 | 1 | 11 |
+| `fe/ovstatemission` | 10 | 0 | 1 | 11 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
 | `object/floatingnode` | 10 | 0 | 2 | 12 |
@@ -228,7 +229,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
-| `fe/ovstatemission` | 9 | 0 | 2 | 11 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
@@ -1392,6 +1392,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00374C90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00374CA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00375A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038AE28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038AEB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC20` | 1 | 0 | 0 | 1 |
@@ -19013,7 +19014,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00375A08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGraphicsMan::construct` | Matching | 92.14% | 56 |
 
 ### `_Unknown/func_00375A40`
 
@@ -26627,7 +26632,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemission`
 
-9 matching, 0 partial, 2 not started (11 total)
+10 matching, 0 partial, 1 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26640,6 +26645,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_BIGCHALLENGE_FAIL::onCreateScreen` | Matching | 96.56% | 128 |
 | `cOVState_BIGCHALLENGE_START::onCreateScreen` | Matching | 96.07% | 112 |
 | `cOVState_BIGCHALLENGE_START::onWidgetCreate(cUIThing *)` | Matching | 95.38% | 104 |
+| `cOVState_BIGCHALLENGE_FAIL::getChallengeData` | Matching | 92.79% | 56 |
 
 ### `fe/ovstatenewrecord`
 
