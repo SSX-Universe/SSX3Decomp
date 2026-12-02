@@ -12,6 +12,7 @@ class cFEStateNetHelpPopup : public cUIState {
 public:
     cFEStateNetHelpPopup(cUIEngine* engine, cUIState* parentState); // allocation tag "cFEStateNetHelpPopup", 0x140 bytes
     virtual void onCreateScreen();
+    virtual bool onLoseTransition();
     virtual bool onInputBegin(cUIInput* input);
     virtual void onWidgetCreate(cUIThing* widget);
 
