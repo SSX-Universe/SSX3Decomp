@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,629 | 57.12% |
-| Partial | 295 | 1.95% |
-| Not started | 6,183 | 40.93% |
+| Matching | 8,630 | 57.13% |
+| Partial | 297 | 1.97% |
+| Not started | 6,180 | 40.91% |
 | **Total** | **15,107** | |
 
-Code matched: 1,467,984 of 3,330,616 bytes (44.08%).
+Code matched: 1,468,824 of 3,330,616 bytes (44.10%).
 
 ## Per-file summary
 
@@ -35,8 +35,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racealgorithms` | 101 | 6 | 6 | 113 |
 | `sound/ssxSpeech` | 99 | 3 | 0 | 102 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
+| `ai/rider` | 84 | 8 | 13 | 105 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
-| `ai/rider` | 84 | 7 | 14 | 105 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
@@ -122,6 +122,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunotable` | 23 | 1 | 3 | 27 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `replay/replaysaveload` | 24 | 0 | 5 | 29 |
+| `fe/ovstatehud` | 22 | 1 | 6 | 29 |
 | `intersect/tree` | 22 | 1 | 1 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
@@ -129,7 +130,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 21 | 1 | 3 | 25 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
-| `fe/ovstatehud` | 21 | 0 | 8 | 29 |
 | `movie/ps2/ps2videodriver` | 21 | 0 | 4 | 25 |
 | `render/font` | 20 | 1 | 0 | 21 |
 | `animation/gameanimmap` | 20 | 0 | 2 | 22 |
@@ -22607,7 +22607,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-84 matching, 7 partial, 14 not started (105 total)
+84 matching, 8 partial, 13 not started (105 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22646,6 +22646,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateSplit4` | Matching | 99.68% | 1256 |
 | `cRider::RenderShadow` | Partial | 99.55% | 912 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
+| `cRider::doLegIK(cRider::tLegInfo &, tPose const &, float)` | Partial | 99.43% | 1592 |
 | `cRider::cRider(void)` | Matching | 99.39% | 736 |
 | `cRider::func_0011BE88(tUnknownCharBolt **, int)` | Matching | 99.33% | 600 |
 | `cRider::GetNISEndPosition` | Matching | 99.29% | 648 |
@@ -26207,7 +26208,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatehud`
 
-21 matching, 0 partial, 8 not started (29 total)
+22 matching, 1 partial, 6 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26220,10 +26221,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHiScoreList::~cOVStateHiScoreList(void)` | Matching | 100.00% | 40 |
 | `cFont::textf(float, float, char const *, ...)` | Matching | 100.00% | 64 |
 | `cOVStateHUD1P::calcElemPosX(float, float, float, int, int, bool)` | Matching | 100.00% | 88 |
+| `cOVStateHUD1P::func_0021EA00(tARGB const &, t2Vector &, float, float, float, float, float, float)` | Matching | 99.51% | 840 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine *, tOVStateEnum)` | Matching | 99.23% | 104 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(void)` | Matching | 99.17% | 96 |
 | `cOVStateHUD1P::cOVStateHUD1P(void)` | Matching | 97.50% | 160 |
 | `cOVStateHUD1P::~cOVStateHUD1P(void)` | Matching | 97.06% | 136 |
+| `cOVStateHUD1P::func_0021E7E0(tARGB const &, t2Vector &, t2Vector &, float, float, float, float, float)` | Partial | 95.79% | 544 |
 | `cOVStateHUD1P::calcElemPosY(float, float, float, int)` | Matching | 92.86% | 56 |
 | `cUIIcon::tAttrIcon::tAttrIcon(void)` | Matching | 83.33% | 24 |
 | `cOVState_HEAT_STANDINGS::cOVState_HEAT_STANDINGS(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
