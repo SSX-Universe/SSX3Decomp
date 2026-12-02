@@ -11619,6 +11619,7 @@ _8t4Vector$XAxis = 0x004FF140; // size:0x10
 _8t4Vector$YAxis = 0x004FF150;
 _8t4Vector$ZAxis = 0x004FF160; // size:0x10
 _8t4Matrix$Identity = 0x004FF1A0; // size:0x40
+_5tquat$Identity = 0x004FF220; // size:0x10
 _5tPose$Identity = 0x004FF230; // size:0x20
 TheDynamicMemMan = 0x004FF250;
 sFlexRailBasis = 0x004FF6C0; // size:0x80
