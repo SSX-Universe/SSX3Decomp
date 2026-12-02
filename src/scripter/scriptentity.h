@@ -222,6 +222,8 @@ struct tSSXHeaderCameraSubject {
     /* 0x1C */ float baseRotX;
     /* 0x20 */ signed char anchorPos;
     /* 0x21 */ signed char subType;
+    /* 0x22 */ signed char subject; // PSP names
+    /* 0x23 */ signed char padding;
 };
 
 tSSXHeaderCameraSubject* GetSSXCameraSubjectHeader(cScriptPlayerEntity* entity);
