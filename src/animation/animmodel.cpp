@@ -366,7 +366,44 @@ void cAnimModel::render(int lod, bool unknown2, bool unknown3)
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", func_00310948);
+INCLUDE_ASM("animation/animmodel", rendershadow__10cAnimModelibT2);
+#ifdef SKIP_ASM
+// render's shadow twin: unscaled skeleton matrices and the shadow draw. Parts 1 and 2 take unknown2, the others
+// unknown3.
+void cAnimModel::rendershadow(int lod, bool unknown2, bool unknown3)
+{
+    static t4Matrix sMatrices[64];
+    cGraphicsMan* graphics = D_004A5B80;
+    for (int bone = 0; bone < TotalBones; bone++) {
+        t4Matrix* skel = SkelMatrices;
+        sMatrices[bone] = InvDefaultMatrices[bone] * skel[bone];
+    }
+    if (AllowVariance) {
+        for (int i = 0; i < NumModelParts; i++) {
+            if (ModelRefs[i].ModelLOD[lod].IsEnabled) {
+                tModelPartVariant* variant = &ModelRefs[i].ModelLOD[lod].Variants[ModelRefs[i].Variant];
+                if (variant->Header) {
+                    graphics->GenerateBlendedMatrices(sMatrices, 0, variant->BlendTable.Table,
+                                                      variant->BlendTable.NumEntries, 0);
+                    bool useUnknown2 = ModelRefs[i].PartID == 1 || ModelRefs[i].PartID == 2;
+                    graphics->DrawCharShadowModel(variant->Header, variant->Data, useUnknown2 ? unknown2 : unknown3);
+                }
+            }
+        }
+    } else {
+        graphics->GenerateBlendedMatrices(sMatrices, 0, MatrixTable[lod].Table, MatrixTable[lod].NumEntries, 0);
+        for (int i = 0; i < NumModelParts; i++) {
+            if (ModelRefs[i].ModelLOD[lod].IsEnabled) {
+                tModelPartVariant* variant = ModelRefs[i].ModelLOD[lod].Variants;
+                if (variant->Header) {
+                    bool useUnknown2 = ModelRefs[i].PartID == 1 || ModelRefs[i].PartID == 2;
+                    graphics->DrawCharShadowModel(variant->Header, variant->Data, useUnknown2 ? unknown2 : unknown3);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", getBoneSkelIndex__10cAnimModeliPCc);
 #ifdef SKIP_ASM

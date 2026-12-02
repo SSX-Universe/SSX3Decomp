@@ -160,6 +160,7 @@ public:
     unsigned long getGraftMask(int partID, const char* names);
     void buildSkelMatrices();
     void render(int lod, bool unknown2, bool unknown3);
+    void rendershadow(int lod, bool unknown2, bool unknown3);
     void compile(bool unknown);
     // Places the rider and board parts at the two poses.
     void transform(const tPose* poses);

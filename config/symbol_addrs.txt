@@ -7710,6 +7710,7 @@ buildSkelMatrices__10cAnimModel = 0x003103F0; //type:func
 transformHotSpot__10cAnimModelii = 0x00310458; //type:func
 applyOffset__10cAnimModelRC8t4Vector = 0x00310530; //type:func
 render__10cAnimModelibT2 = 0x00310640; //type:func
+rendershadow__10cAnimModelibT2 = 0x00310948; //type:func
 getBoneSkelIndex__10cAnimModeliPCc = 0x00310C48; //type:func
 getGraftMask__10cAnimModeliPCc = 0x00310CE8; //type:func
 writeToReplayFrame__10cAnimModelP14cBxReplayFrame = 0x00310EA8; //type:func
