@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,606 | 56.97% |
-| Partial | 287 | 1.90% |
-| Not started | 6,214 | 41.13% |
+| Matching | 8,611 | 57.00% |
+| Partial | 286 | 1.89% |
+| Not started | 6,210 | 41.11% |
 | **Total** | **15,107** | |
 
-Code matched: 1,451,736 of 3,330,616 bytes (43.59%).
+Code matched: 1,454,832 of 3,330,616 bytes (43.68%).
 
 ## Per-file summary
 
@@ -90,18 +90,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `be/beintnewrace` | 37 | 1 | 0 | 38 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
+| `visualfx/avalanche` | 37 | 1 | 2 | 40 |
 | `fe/ovstates` | 35 | 2 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
 | `object/instancenode` | 35 | 1 | 2 | 38 |
-| `visualfx/avalanche` | 36 | 0 | 4 | 40 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
+| `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
 | `main/gamestate` | 35 | 0 | 0 | 35 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
-| `camera/cameraalgorithms` | 31 | 2 | 2 | 35 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `replay/frame` | 33 | 0 | 1 | 34 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
@@ -194,7 +194,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercollide` | 8 | 4 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/ovstatenewrecord` | 12 | 0 | 4 | 16 |
-| `intersect/worldsphere` | 9 | 3 | 0 | 12 |
+| `intersect/worldsphere` | 10 | 2 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `object/railmodifier` | 8 | 4 | 0 | 12 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
@@ -22524,7 +22524,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGroundMotion::gainFocus(eMotionState)` | Matching | 99.92% | 208 |
 | `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 99.50% | 936 |
 | `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 99.46% | 824 |
-| `cGroundMotion::step` | Partial | 94.70% | 6496 |
+| `cGroundMotion::step` | Partial | 94.87% | 6496 |
 | `cGroundMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cGroundMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
@@ -24113,7 +24113,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameraalgorithms`
 
-31 matching, 2 partial, 2 not started (35 total)
+34 matching, 1 partial, 0 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24134,14 +24134,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplineCamAlgorithm::cSplineCamAlgorithm(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float, float, float, float)` | Matching | 99.98% | 784 |
 | `cBasicCameraAlgorithm::cBasicCameraAlgorithm(void)` | Matching | 99.97% | 128 |
 | `cCameraJitterer::func_001603F0` | Matching | 99.94% | 72 |
+| `cRelativeChaseAlgorithm::update` | Matching | 99.94% | 984 |
+| `cMatrixChaseAlgorithm::update` | Matching | 99.93% | 776 |
 | `cCameraJitterer::cCameraJitterer(void)` | Matching | 99.86% | 56 |
 | `cBasicCameraAlgorithm::getPose` | Matching | 99.53% | 848 |
 | `cManualCameraAlgorithm::update` | Matching | 99.30% | 608 |
+| `cManualChaseAlgorithm::update` | Matching | 99.10% | 544 |
 | `cCameraJitterer::updatePositionalJitter(float)` | Matching | 98.47% | 264 |
 | `cCameraJitterer::updateRollJitter(float)` | Matching | 98.37% | 248 |
 | `cRelativeChaseAlgorithm::snap(int)` | Matching | 97.22% | 144 |
 | `cSplineCamAlgorithm::snap(int)` | Matching | 96.67% | 120 |
-| `cManualChaseAlgorithm::update` | Partial | 95.98% | 544 |
 | `cSplineCamAlgorithm::update` | Partial | 93.87% | 576 |
 | `cManualCameraAlgorithm::cManualCameraAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cEditorCameraAlgorithm::cEditorCameraAlgorithm(void)` | Matching | 93.75% | 64 |
@@ -26898,12 +26900,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldsphere`
 
-9 matching, 3 partial, 0 not started (12 total)
+10 matching, 2 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldSphere::IsInBoxTransformed(t3Vector const &, t3Vector const &) const` | Matching | 100.00% | 312 |
 | `cWorldSphere::UnTransform` | Matching | 100.00% | 24 |
+| `cWorldSphere::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Matching | 100.00% | 144 |
 | `cWorldSphere::IsBoxInt(t3Vector const &, t3Vector const &, tIntersectInfo *, int) const` | Matching | 100.00% | 56 |
 | `func_00330128(t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 296 |
 | `cWorldSphere::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 99.99% | 344 |
@@ -26911,7 +26914,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldSphere::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Partial | 98.09% | 296 |
 | `cWorldSphere::cWorldSphere(t4Vector const &, float, bool)` | Matching | 97.71% | 192 |
 | `cWorldSphere::Transform(t4Matrix const &, float)` | Matching | 95.45% | 88 |
-| `cWorldSphere::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Partial | 94.17% | 144 |
 | `func_003300F8(t4Vector const &, t4Vector const &)` | Matching | 91.67% | 48 |
 | `cWorldSphere::isIntersectingPlane(t4Vector const &, t4Vector const &, float &) const` | Partial | 88.06% | 144 |
 
@@ -31626,7 +31628,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/avalanche`
 
-36 matching, 0 partial, 4 not started (40 total)
+37 matching, 1 partial, 2 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31641,6 +31643,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::init` | Matching | 99.98% | 200 |
 | `cAvalanche::end` | Matching | 99.96% | 192 |
 | `cAvalanche::SaveData(bool, char const *)` | Matching | 99.95% | 1048 |
+| `tActiveAvalanche::render` | Matching | 99.90% | 648 |
 | `cAvalanche::writeData(bool, int, int, char *, int, int)` | Matching | 99.86% | 280 |
 | `cAvalanche::reset` | Matching | 99.83% | 192 |
 | `tActiveAvalanche::update` | Matching | 99.78% | 696 |
@@ -31653,6 +31656,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::resolveDataPointers` | Matching | 98.98% | 408 |
 | `cAvalanche::render` | Matching | 98.96% | 416 |
 | `cAvalanche::setAvalancheNodeEmitterData(tInstanceRecord *, tParticleData *)` | Matching | 98.64% | 296 |
+| `tActiveAvalancheNode::renderLines` | Partial | 98.48% | 1192 |
 | `cAvalanche::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.83% | 184 |
 | `cAvalanche::getTransform(tInstanceRecord *, t4Matrix &)` | Matching | 97.73% | 176 |
 | `tActiveAvalancheNode::calculateScale(float)` | Matching | 97.62% | 168 |
