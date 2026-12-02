@@ -1442,3 +1442,6 @@ and merges the Q store / updateOrientationImplicit / doChangeFakie tail of the f
 - `buildXform__13cRailModifier` (95.83%): same instructions; the pointer temporaries of the parent-chain loop (matrix temps at
   sp+0x30/0x70/0xD0) are allocated to different registers (t4/a6 instead of a6/a5). Tried: local `xform` pointer, the scaled
   offset declared before/after the copy (the order in the file fixes the stack layout).
+## shape/cmn/unpackf: DXT decoders (partial)
+- decodeAlpha__FPUiiPCUci (83.1%): logic checked against the asm (DXT3 nibble expand into the top byte with 64-bit `long` read-modify-writes, DXT5 8-value or 6-value alpha table, 3-bit indices through the jump table). Retail keeps the six interpolated alphas in t-registers and the stride/row counters in a different set than ours (frame 0x20 against our 0x30, one more saved register), and retail schedules the DXT3 second `ld` after the first `sd` with a single 0xFFFFFF mask register. Tried: `*src++` reads, a copied input pointer, `dst += 2` steps in place of an offset.
+- decodeRGB__FPUiiPCUc is still asm (64-bit SWAR 565 to 888 expansion with `long` lanes; not attempted).

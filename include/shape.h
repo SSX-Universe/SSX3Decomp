@@ -54,6 +54,15 @@ extern "C" {
 
 // Returns the shape unpacked: a new buffer if it was packed, otherwise the shape itself.
 void* SHAPE_unpack(void* shape);
+// Shape allocator hook (PSP global SHAPE_memalloc): name, size, flags. Set by func_003B4458.
+extern void* (*SHAPE_memalloc)(const char* name, int size, int flags) __attribute__((section(".bss")));
+// Size of a shape in bytes, and of its attached blocks (shape/cmn/shpsize and shpclone, not decompiled yet).
+int SHAPE_size(const SHAPE* shape);
+int SHAPE_clonesize(const SHAPE* shape);
+void SHAPE_cloneat(void* dest, const SHAPE* shape);
+SHAPE* SHAPE_clone(const SHAPE* shape);
+// Pointer to pixel (x, y) of a mip level (shpgetoffset.cpp, also declared by another pending change).
+void* func_003B4010(const SHAPE* shape, int x, int y, int level);
 // Finds a shape in a loaded shape file by its name; 0 when it isn't there (PSP name, shape/cmn/locatshp).
 SHAPE* SHAPE_locatez(void* file, const char* name);
 // Copies the 4-character name of image index into name (PSP name, shape/cmn/shpsubs).
