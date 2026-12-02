@@ -595,6 +595,48 @@ void cRider::updateAnimation(float timeWarp)
 INCLUDE_ASM("ai/rider", updateSkeleton__6cRider);
 
 INCLUDE_ASM("ai/rider", doLegIK__6cRiderRQ26cRider8tLegInfoRC5tPosef);
+#ifdef SKIP_ASM
+// Two-bone leg IK: blends the foot toward target, bends the knee so the thigh and calf span the hip to foot
+// distance, turns the thigh so the leg reaches the foot, then rebuilds the calf pose. The PSP build's asserts
+// on the quaternions' w are compiled out.
+void cRider::doLegIK(tLegInfo& leg, const tPose& target, float blend)
+{
+    tPose* foot = &AnimModel->getSkelPose()[leg.FootSkelIndex];
+    if (blend == 1.0f) {
+        *foot = target;
+    } else {
+        foot->P = foot->P + (target.P - foot->P) * blend;
+        foot->Q = static_cast<const tquat&>(foot->Q).slerp(blend, static_cast<const tquat&>(target.Q));
+    }
+    tPose* poses = AnimModel->getSkelPose();
+    float thighLength = AnimModel->getBoneOffset(leg.CalfSkelIndex).x;
+    tPose* calf = &poses[leg.CalfSkelIndex];
+    float calfLength = AnimModel->getBoneOffset(leg.FootSkelIndex).x;
+    tPose* thigh = &poses[leg.ThighSkelIndex];
+    t4Vector toFoot = foot->P - thigh->P;
+    float cosKnee = ((toFoot * toFoot - thighLength * thighLength - calfLength * calfLength) * 0.5f) /
+                    (thighLength * calfLength);
+    float kneeAngle = EA::Math::fASin(bracket(-1.0f, cosKnee, 1.0f)) - EA::Math::kPi / 2.0f;
+    tPose knee;
+    knee.P = t4Vector(thighLength, 0.0f, 0.0f, 1.0f);
+    tquat bend;
+    bend.setAxisAngle(t4Vector::ZAxis, kneeAngle);
+    knee.Q = bend;
+    // The calf's end in the bent knee's frame (the PSP calls tPose::xform).
+    tPose kneeWorld = *thigh * knee;
+    t4Vector calfEnd(calfLength, 0.0f, 0.0f, 1.0f);
+    t4Vector kneeFoot = static_cast<const tquat&>(kneeWorld.Q).xform(calfEnd - t4Vector::Origin) + kneeWorld.P;
+    t4Vector axis = !(kneeFoot - thigh->P) % !toFoot;
+    float sine = ~axis;
+    if (sine > 0.00001f) {
+        axis /= sine;
+        tquat turn;
+        turn.setAxisAngle(axis, EA::Math::fASin(sine));
+        thigh->Q = tquat(turn) * thigh->Q; // the copy reproduces retail's (it builds turn, then copies it)
+    }
+    *calf = *thigh * knee;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", doLeanPoseAdjust__6cRiderR5tPose);
 
