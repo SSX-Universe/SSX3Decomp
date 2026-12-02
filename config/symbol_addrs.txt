@@ -4859,6 +4859,7 @@ func_002662E8__18tUnknownLoginStateii = 0x002662E8; //type:func
 func_00266320__Fv = 0x00266320; //type:func
 func_00266348__Fv = 0x00266348; //type:func
 func_00266550__FPc = 0x00266550; //type:func
+func_00266578__Fi = 0x00266578; //type:func
 func_00266728__FPvii = 0x00266728; //type:func
 func_00266760__FPvPc = 0x00266760; //type:func
 func_00266788__Fv = 0x00266788; //type:func

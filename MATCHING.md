@@ -28612,7 +28612,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00266038(const void*)` | Matching | 89.90% | 40 |
 | `func_002660A0(const void*)` | Matching | 89.90% | 40 |
 | `tUnknownLoginState::func_00265F00` | Matching | 83.17% | 24 |
-| `func_00266578` | Partial | 76.69% | 432 |
+| `func_00266578(int)` | Partial | 76.69% | 432 |
 | `tUnknownLoginState::func_00265DF0` | Matching | 75.00% | 16 |
 | `tUnknownLoginState::func_00265E00` | Matching | 75.00% | 16 |
 | `tUnknownLoginState::func_00265E10` | Matching | 75.00% | 16 |

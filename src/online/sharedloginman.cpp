@@ -501,10 +501,10 @@ void func_00266550(char* dest)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266578);
+INCLUDE_ASM("online/sharedloginman", func_00266578__Fi);
 #ifdef SKIP_ASM
 // Maps a memory card error code to a result code, depending on the request in D_004A33D4. 3 when unknown.
-extern "C" int func_00266578(int error)
+int func_00266578(int error)
 {
     switch (D_004A33D4) {
     case 1:
