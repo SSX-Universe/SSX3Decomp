@@ -1494,3 +1494,10 @@ result code (3 when unknown). Same switch tables and values as retail, but retai
 `return 9`, one `return 3`, reached by jumps from several states) and tests with branches, where ours makes separate
 returns or movn/movz conditional moves. Tried: nested switches everywhere, `if` chains, `!=` forms for the -2 test, and
 `break` vs `return 3` for the default states 1/3/10.
+
+## fe/ovstatehud: `func_0021E7E0__13cOVStateHUD1PRC5tARGBR8t2VectorT2fffff` (95.79%)
+Same instructions and constants. The only differences are scheduling: retail loads `TheGraphicsMan` and its
+draw state after the size updates, ours hoists the `TheGraphicsMan` load above the grow multiplies (retail
+also multiplies size.y by (sy - 1) first). Tried: dh before dw (95.60%), a local `id` for the texture id,
+`SetTexture(Unknown474, 0)`, a `sDrawState*` local, `tARGB*` local versus `tARGB&` (the pointer local fixed the
+stack frame and the saved-register copy of &col).

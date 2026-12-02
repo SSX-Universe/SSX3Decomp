@@ -69,13 +69,19 @@ public:
     // for right aligned; flags bit 0 mirrors the position, and bit 1 then keeps the alignment.
     float calcElemPosX(float x, float width, float scale, int align, int flags, bool unused);
     float calcElemPosY(float y, float height, float scale, int align);
+    // Unnamed (see docs/unnamed_symbols.md): draws the glow texture as a pulsing nine-slice halo around a box.
+    void func_0021E7E0(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
+                       float alphaMin, float alphaMax);
+    // Unnamed: draws one column of the glow (rows of 36 and a stretched middle) at pos.
+    void func_0021EA00(const tARGB& colour, t2Vector& pos, float width, float height, float u0, float v0, float u1,
+                       float v1);
 
     /* 0x048 */ tHUDRiderInfo mRiderInfo[2]; // PSP name (0x50 on the PSP)
     /* 0x160 */ char Unknown160[0x314];
-    /* 0x474 */ int mRenderFlags; // PSP name (PSP offset 0x374)
+    /* 0x474 */ int Unknown474; // set to -1 by the ctor; the glow code stores it as the draw state texture id (the PSP has mRenderFlags at 0x374, a different member)
     /* 0x478 */ float Unknown478;
     /* 0x47C */ float Unknown47C;
-    /* 0x480 */ float Unknown480;
+    /* 0x480 */ float Unknown480; // glow texture UVs: 0x480 top, 0x484 left, 0x488 right, 0x48C bottom
     /* 0x484 */ float Unknown484;
     /* 0x488 */ float Unknown488;
     /* 0x48C */ float Unknown48C;
