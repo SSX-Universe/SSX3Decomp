@@ -33,6 +33,7 @@ struct tUnknownEquipItem {
 // retail vtable at 0x46A548 follows cUIState's slot order). Only what decompiled code uses is declared.
 class cFEStateCharEquip : public cFEState {
 public:
+    cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip, bool canSwitch);
     virtual ~cFEStateCharEquip();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
@@ -119,12 +120,16 @@ public:
     /* 0xA78 */ int mRowWidth[6];
     /* 0xA90 */ const cTextureElement* mpAffordElement;
     /* 0xA94 */ const cTextureElement* mpTooDearElement;
-    /* 0xA98 */ char UnknownA98[0x8];
+    /* 0xA98 */ const cTextureElement* UnknownA98;
+    /* 0xA9C */ const cTextureElement* UnknownA9C;
     /* 0xAA0 */ const cTextureElement* mpFolderElement;
     /* 0xAA4 */ float mZoom;           // the PSP build's names for these camera members
     /* 0xAA8 */ float mPan;
     /* 0xAAC */ float mPlayerRotation; // degrees
-    /* 0xAB0 */ char UnknownAB0[0x30];
+    /* 0xAB0 */ float mBoardRotation;
+    /* 0xAB4 */ char UnknownAB4[0xC];
+    /* 0xAC0 */ t4Vector mCharPos;
+    /* 0xAD0 */ t4Vector mBoardPos;
     /* 0xAE0 */ int mCameraState;
     /* 0xAE4 */ int mCanSwitchMode;
 };
