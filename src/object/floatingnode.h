@@ -52,6 +52,9 @@ public:
     virtual void updateIntersectInfo(tIntersectInfo& info);
     virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
     virtual void makeAnimMats(const t4Matrix* root, t4Matrix* mats);
+    void* getNodeState();
+    bool hasBoundBox();
+    bool hasAnimMats() const;
 
     /* 0x74 */ t4Matrix* AnimMats;
     /* 0x78 */ tFloatBoundBoxInfo* Info;

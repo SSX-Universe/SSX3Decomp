@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,641 | 57.20% |
-| Partial | 297 | 1.97% |
-| Not started | 6,169 | 40.84% |
+| Matching | 8,648 | 57.24% |
+| Partial | 296 | 1.96% |
+| Not started | 6,163 | 40.80% |
 | **Total** | **15,107** | |
 
-Code matched: 1,482,472 of 3,330,616 bytes (44.51%).
+Code matched: 1,482,528 of 3,330,616 bytes (44.51%).
 
 ## Per-file summary
 
@@ -342,7 +342,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `render/tube` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
-| `ui/uislider` | 2 | 1 | 1 | 4 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/airstreamer` | 3 | 0 | 2 | 5 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
@@ -358,6 +357,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/conveyornode` | 2 | 0 | 4 | 6 |
 | `object/counternode` | 2 | 0 | 3 | 5 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
+| `ui/uislider` | 2 | 0 | 2 | 4 |
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
@@ -1270,10 +1270,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003614C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003614C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003614F8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361528` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361580` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361588` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361590` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361768` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361770` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003617B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003618C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003618F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361900` | 1 | 0 | 0 | 1 |
@@ -1386,6 +1390,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A5738` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5C98` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6000` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6168` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6220` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6330` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6338` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6368` | 1 | 0 | 0 | 1 |
@@ -17822,7 +17829,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361528`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cConveyorNode::getNodeState` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361530`
 
@@ -17898,11 +17909,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361768`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFloatingNode::getNodeState` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361770`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFloatingNode::hasBoundBox` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361778`
 
@@ -17910,7 +17929,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003617B0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFloatingNode::hasAnimMats(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003617B8`
 
@@ -21158,7 +21181,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6000`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIScrollBar::getType` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6008`
 
@@ -21206,7 +21233,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6168`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIProgress::getType` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6170`
 
@@ -21234,7 +21265,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6220`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUISlider::getType` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A6228`
 
@@ -30840,13 +30875,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uislider`
 
-2 matching, 1 partial, 1 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUISlider::onInput(cUIInput const *)` | Matching | 99.99% | 328 |
 | `cUISlider::setUIData(tUIBaseObject *)` | Matching | 92.86% | 56 |
-| `cUISlider::~cUISlider(void)` | Partial | 0.00% | 136 |
 
 ### `ui/uisound`
 

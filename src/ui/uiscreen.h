@@ -144,6 +144,7 @@ public:
 class cUIScrollBar : public cUIThing {
 public:
     virtual ~cUIScrollBar();
+    virtual char getType();
     virtual void setUIData(tUIBaseObject* data);
     virtual void render2D(float x, float y);
 

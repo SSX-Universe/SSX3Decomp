@@ -8,6 +8,7 @@
 class cUIProgress : public cUIThing {
 public:
     virtual ~cUIProgress();
+    virtual char getType();
     virtual void setUIData(tUIBaseObject* data);
     virtual void render2D(float x, float y);
     virtual void update(unsigned short frame);
