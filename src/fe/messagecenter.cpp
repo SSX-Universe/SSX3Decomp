@@ -1153,14 +1153,14 @@ INCLUDE_ASM("fe/messagecenter", __18cOVState_ViewPopupP9cUIEngineP8cUIStateii);
 cOVState_ViewPopup::cOVState_ViewPopup(cUIEngine* engine, cUIState* parent, int item, int row)
     : cUIState(engine, parent), mItem(item), mRow(row)
 {
-    Unknown48[0] = 0;
-    Unknown48[1] = 0;
-    Unknown48[2] = 0;
-    Unknown48[3] = 0;
-    Unknown5C = 0;
-    Unknown60 = 0;
-    Unknown64 = 0;
-    Unknown58 = 0;
+    mNumberLabel = 0;
+    mNumber = 0;
+    mFrom = 0;
+    mSubject = 0;
+    mButtonCross = 0;
+    mDeleteMessage = 0;
+    mKeepMessage = 0;
+    mMessageLine0 = 0;
 }
 #endif
 
@@ -1184,21 +1184,267 @@ void cOVState_ViewPopup::onUpdate()
 #endif
 
 INCLUDE_ASM("fe/messagecenter", onGainTransition__18cOVState_ViewPopupb);
+#ifdef SKIP_ASM
+bool cOVState_ViewPopup::onGainTransition(bool gain)
+{
+    if (gain) {
+        func_001E5428();
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onWidgetCreate__18cOVState_ViewPopupP8cUIThing);
+#ifdef SKIP_ASM
+void cOVState_ViewPopup::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hash = widget->getHashName();
+    widget->setVisible(true);
+    if (hash == GetHashValue32("From")) {
+        mFrom = static_cast<cUIText*>(widget);
+    } else if (hash == GetHashValue32("Subject")) {
+        mSubject = static_cast<cUIText*>(widget);
+    } else if (hash == GetHashValue32("NumberLabel")) {
+        mNumberLabel = widget;
+    } else if (hash == GetHashValue32("Number")) {
+        mNumber = static_cast<cUIText*>(widget);
+    } else if (hash == GetHashValue32("MV_KeepMessage")) {
+        mKeepMessage = static_cast<cUIText*>(widget);
+    } else if (hash == GetHashValue32(sCrossButtonName)) {
+        mButtonCross = widget;
+    } else if (hash == GetHashValue32("MV_DeleteMessage")) {
+        mDeleteMessage = widget;
+    } else if (hash == GetHashValue32("MessageLine0")) {
+        mMessageLine0 = static_cast<cUIText*>(widget);
+    } else if (hash == GetHashValue32("MenuDummy")) {
+        static_cast<cUIMenu*>(widget)->mDisableDirSound = true;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E5428);
+INCLUDE_ASM("fe/messagecenter", func_001E5428__18cOVState_ViewPopup);
+#ifdef SKIP_ASM
+// Fills in the popup's widgets from the message record being shown.
+void cOVState_ViewPopup::func_001E5428()
+{
+    tUnknownMessageRecord* rec = &D_004C6C08[mItem];
+    tUnknownMessageCategory* cat = &D_00441630[rec->Category];
+    if (cat->Type == 4) {
+        if (mButtonCross) {
+            mButtonCross->setVisible(false);
+        }
+        if (mDeleteMessage) {
+            mDeleteMessage->setVisible(false);
+        }
+        if (mKeepMessage) {
+            mKeepMessage->setUnicodeStringByID(GetHashValue32("kT_BTNKeepMsg"));
+        }
+    }
+    if (mNumber) {
+        if (cat->Type == 4) {
+            unsigned short text[24];
+            sprintf(text, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_MSGFAQNumber")), func_001E2DC0(mItem));
+            mNumber->setUnicodeString(text);
+        } else {
+            char text[48];
+            sprintf(text, "%d", mRow);
+            mNumber->setAsciiString(text);
+        }
+    }
+    if (mFrom) {
+        mFrom->setUnicodeStringByID(func_001E2EA0(rec->Sender));
+    }
+    func_001E55D0(mItem);
+    func_001E5780(mItem);
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E55D0);
+INCLUDE_ASM("fe/messagecenter", func_001E55D0__18cOVState_ViewPopupi);
+#ifdef SKIP_ASM
+// Sets the subject line (a message flagged 1 builds its own, see func_001E5638).
+void cOVState_ViewPopup::func_001E55D0(int item)
+{
+    tUnknownMessageRecord* rec = &D_004C6C08[item];
+    if (rec->Flag == 1) {
+        func_001E5638(item);
+    } else if (mSubject) {
+        mSubject->setUnicodeStringByID(rec->SubjectKey);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E5638);
+INCLUDE_ASM("fe/messagecenter", func_001E5638__18cOVState_ViewPopupi);
+#ifdef SKIP_ASM
+// Sets the subject line of a generated message from a "kT_MSGSubject..." string, numbered by its position.
+void cOVState_ViewPopup::func_001E5638(int item)
+{
+    char name[32];
+    int number;
+    if (D_004A20C4) {
+        number = func_001E5AA0(item);
+    } else {
+        number = func_001E3650(func_001E3388(item));
+    }
+    if (func_001E2D58(3, item)) {
+        switch (item) {
+        case 0x73:
+        case 0x75:
+        case 0x77:
+        case 0x79:
+        case 0x7B:
+        case 0x7D:
+        case 0x7F:
+        case 0x81:
+        case 0x83:
+        case 0x85:
+        case 0x87:
+        case 0x89:
+            sprintf(name, "kT_MSGSubjectBCFinishLoss%d", number);
+            break;
+        case 0x74:
+        case 0x76:
+        case 0x78:
+        case 0x7A:
+        case 0x7C:
+        case 0x7E:
+        case 0x80:
+        case 0x82:
+        case 0x84:
+        case 0x86:
+        case 0x88:
+        case 0x8A:
+            sprintf(name, "kT_MSGSubjectBCFinishWin%d", number);
+            break;
+        }
+    } else if (func_001E2D58(5, item)) {
+        sprintf(name, "kT_MSGSubjectAggression%d", number);
+    } else if (func_001E2D58(4, item)) {
+        sprintf(name, "kT_MSGSubjectForeshadow%d", number);
+    } else if (func_001E2D58(8, item)) {
+        sprintf(name, "kT_MSGSubjectBeatThePeak%d", number);
+    }
+    if (mSubject) {
+        mSubject->setUnicodeStringByID(GetHashValue32(name));
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E5780);
+INCLUDE_ASM("fe/messagecenter", func_001E5780__18cOVState_ViewPopupi);
+#ifdef SKIP_ASM
+// Shows the message body for a message flagged 0 or 1.
+void cOVState_ViewPopup::func_001E5780(int item)
+{
+    tUnknownMessageRecord* rec = &D_004C6C08[item];
+    int flag = rec->Flag;
+    if (flag < 2) {
+        if (flag >= 0) {
+            mMessageLine0->mAttr.mWrap = 1;
+            mMessageLine0->setUnicodeStringByID(rec->BodyKey);
+            mMessageLine0->setVisible(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onWidgetEvent__18cOVState_ViewPopupP8cUIThingUi);
+#ifdef SKIP_ASM
+void cOVState_ViewPopup::onWidgetEvent(cUIThing*, unsigned int event)
+{
+    switch (event) {
+    case 7: {
+        tUnknownMessageRecord* rec = &D_004C6C08[mItem];
+        if (D_00441630[rec->Category].Type == 4) {
+            break;
+        }
+        func_001E3268(mItem);
+    }
+    // fall through
+    case 5:
+        mpParentState->onPopupEvent(this, 0x14);
+        break;
+    case 6:
+        mpParentState->onPopupEvent(this, 0x14);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E58E0);
+INCLUDE_ASM("fe/messagecenter", func_001E58E0__18cOVState_ViewPopup);
+#ifdef SKIP_ASM
+// Moves on to the next message (the next FAQ message, or the next unread one), or closes the popup when there is none.
+void cOVState_ViewPopup::func_001E58E0()
+{
+    int item = mItem;
+    tUnknownMessageRecord* rec = &D_004C6C08[item];
+    if (D_00441630[rec->Category].Type == 4) {
+        int next = func_001E34D8(item);
+        if (next == -1) {
+            mpParentState->onPopupEvent(this, 0x14);
+            return;
+        }
+        mItem = next;
+        mRow = mRow + 1;
+        func_001E5428();
+    } else if (func_001E3408() > 0) {
+        int index;
+        tUnknownMessageList* list = func_001E39F8();
+        mItem = func_001E3460(&index);
+        list->ReadFlags |= 1 << index;
+        mRow = func_001E33E8() - index;
+        func_001E5428();
+    } else {
+        mpParentState->onPopupEvent(this, 0x14);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onWidgetMenu__18cOVState_ViewPopupP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cOVState_ViewPopup::onWidgetMenu(cUIMenu*, unsigned int event, unsigned int)
+{
+    switch (event) {
+    case 6:
+    case 7:
+        return 1;
+    case 9:
+        return 0;
+    case 8: {
+        tUnknownMessageRecord* rec = &D_004C6C08[mItem];
+        return D_00441630[rec->Category].Type != 4;
+    }
+    }
+    return 0x101;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E5AA0);
+INCLUDE_ASM("fe/messagecenter", func_001E5AA0__18cOVState_ViewPopupi);
+#ifdef SKIP_ASM
+// The position of a message within its numbered series (for the "kT_MSGSubject..." strings), or 0xFF when the
+// message center is not shown.
+unsigned char cOVState_ViewPopup::func_001E5AA0(int item)
+{
+    if (D_004A20C4 == 0) {
+        return 0xFF;
+    }
+    int number = func_001E2DC0(item);
+    int divisor = 1;
+    tUnknownMessageRecord* rec = &D_004C6C08[item];
+    tUnknownMessageCategory* cat = &D_00441630[rec->Category];
+    switch (cat->Kind) {
+    case 3:
+        divisor = 10;
+        number /= 2;
+        break;
+    case 5:
+        divisor = 11;
+        break;
+    case 4:
+        divisor = 10;
+        break;
+    case 8:
+        divisor = 4;
+        break;
+    }
+    return number % divisor;
+}
+#endif

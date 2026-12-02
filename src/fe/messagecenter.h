@@ -132,12 +132,27 @@ public:
     virtual void onCreateScreen();
     virtual bool onLoseTransition();
     virtual void onUpdate();
+    virtual bool onGainTransition(bool gain);
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
-    /* 0x48 */ int Unknown48[4]; // zeroed by the constructor
-    /* 0x58 */ int Unknown58;
-    /* 0x5C */ int Unknown5C;
-    /* 0x60 */ int Unknown60;
-    /* 0x64 */ int Unknown64;
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001E5428();
+    void func_001E55D0(int item);
+    void func_001E5638(int item);
+    void func_001E5780(int item);
+    void func_001E58E0();
+    unsigned char func_001E5AA0(int item);
+
+    /* 0x48 */ cUIThing* mNumberLabel; // NumberLabel
+    /* 0x4C */ cUIText* mNumber;       // Number
+    /* 0x50 */ cUIText* mFrom;         // From
+    /* 0x54 */ cUIText* mSubject;      // Subject
+    /* 0x58 */ cUIText* mMessageLine0; // MessageLine0
+    /* 0x5C */ cUIThing* mButtonCross; // ps2x
+    /* 0x60 */ cUIThing* mDeleteMessage; // MV_DeleteMessage
+    /* 0x64 */ cUIText* mKeepMessage;  // MV_KeepMessage
     /* 0x68 */ int mItem; // the message record shown (or 0x25 for the folder)
     /* 0x6C */ int mRow;  // the row it was opened from (-1 for none)
 };
