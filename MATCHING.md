@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,756 | 57.96% |
+| Matching | 8,758 | 57.97% |
 | Partial | 302 | 2.00% |
-| Not started | 6,049 | 40.04% |
+| Not started | 6,047 | 40.03% |
 | **Total** | **15,107** | |
 
-Code matched: 1,487,368 of 3,330,616 bytes (44.66%).
+Code matched: 1,487,576 of 3,330,616 bytes (44.66%).
 
 ## Per-file summary
 
@@ -1309,6 +1309,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00359270` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003592D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003593D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00359410` | 1 | 0 | 0 | 1 |
@@ -1379,6 +1380,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003617B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003617B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361800` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361858` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003618C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003618F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361900` | 1 | 0 | 0 | 1 |
@@ -17666,7 +17668,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00359270`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimDeltaNode::cAnimDeltaNode(int, cBxReplayFrame *)` | Matching | 95.83% | 96 |
 
 ### `_Unknown/func_003592D0`
 
@@ -18454,7 +18460,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361858`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFloatingNode::updateRootTransform` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_003618C8`
 

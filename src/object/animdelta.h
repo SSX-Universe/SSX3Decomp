@@ -11,6 +11,7 @@ class cAnimDeltaNode : public cAnimObjectNode {
 public:
     cAnimDeltaNode(const int id, tInstanceRecord* instance, const struct tMakeAnimDeltaData* data);
     cAnimDeltaNode(int id, tObjNodeType type, tInstanceRecord* instance, const tMakeAnimObjectData* data);
+    cAnimDeltaNode(int id, cBxReplayFrame* data);
     virtual ~cAnimDeltaNode();
     virtual void* getNodeState();
     virtual void signal(int signal, float value);

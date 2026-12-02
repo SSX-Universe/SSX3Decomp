@@ -59,6 +59,7 @@ public:
     const t4Matrix* getAnimMats();
     const t4Matrix* getAnimMat(int index);
     void writeToReplayFrame(cBxReplayFrame* data);
+    void updateRootTransform();
 
     /* 0x74 */ t4Matrix* AnimMats;
     /* 0x78 */ tFloatBoundBoxInfo* Info;
