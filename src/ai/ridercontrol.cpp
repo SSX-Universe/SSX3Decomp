@@ -14,6 +14,7 @@
 #include "_Unknown/cSurfPropCache.h"
 #include "ai/airpredictor.h"
 #include "animation/animmodel.h"
+#include "bx/bxutil.h"
 
 INCLUDE_ASM("ai/ridercontrol", isChangeFakieGround__6cRider);
 #ifdef SKIP_ASM
@@ -316,6 +317,62 @@ void cRider::checkForReaction()
 #endif
 
 INCLUDE_ASM("ai/ridercontrol", checkForProximityAction__6cRider);
+#ifdef SKIP_ASM
+// Once a second, outside special animations: usually taunts a nearby opponent that is well off to one side
+// (at most once every 600 ticks per opponent), otherwise turns the head towards any nearby opponent.
+void cRider::checkForProximityAction()
+{
+    if (RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) != 0) {
+        ProximityActionDelay = 0.0f;
+        return;
+    }
+    ProximityActionDelay += 1.0f / 60.0f;
+    if (ProximityActionDelay < 1.0f) {
+        return;
+    }
+    float heading = EA::Math::fATan2(getFront().y, getFront().x); // the inlined cRider::getHeading
+    if (static_cast<int>(AIrand() % 100) < 90) {
+        for (int i = 0; i < 6; i++) {
+            if (Opponents[i].IsValid && Opponents[i].ShouldTaunt && Opponents[i].LastTauntTick + 600 <= AITick()) {
+                float diff = minradian(Opponents[i].Theta - heading);
+                if (Opponents[i].XYDist < 1000.0f) {
+                    float angle = EA::Math::fAbs(diff);
+                    if (deg2rad(60.0f) < angle) {
+                        Opponents[i].LastTauntTick = AITick();
+                        RiderAnim->GraftingMask = GraftFromLowerSpine;
+                        if (deg2rad(135.0f) < angle) {
+                            RiderAnim->play(static_cast<tAIAnimID>(0x13F), false, -1.0f);
+                        } else if ((diff < 0.0f) == IsRidingFakie) {
+                            RiderAnim->play(static_cast<tAIAnimID>(0x141), false, -1.0f);
+                        } else {
+                            RiderAnim->play(static_cast<tAIAnimID>(0x140), false, -1.0f);
+                        }
+                        RiderAnim->clearGraftingMask();
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    if (static_cast<int>(AIrand() % 100) < 100) {
+        for (int i = 0; i < 6; i++) {
+            if (Opponents[i].IsValid) {
+                float diff = minradian(Opponents[i].Theta - heading);
+                if (Opponents[i].XYDist < 1000.0f && deg2rad(120.0f) < EA::Math::fAbs(diff)) {
+                    RiderAnim->GraftingMask = GraftFromClavicles;
+                    if ((diff < 0.0f) == IsRidingFakie) {
+                        RiderAnim->play(static_cast<tAIAnimID>(0x13D), false, -1.0f);
+                    } else {
+                        RiderAnim->play(static_cast<tAIAnimID>(0x13C), false, -1.0f);
+                    }
+                    RiderAnim->clearGraftingMask();
+                    return;
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridercontrol", checkForReset__6cRiderb10eAutoReset);
 #ifdef SKIP_ASM
