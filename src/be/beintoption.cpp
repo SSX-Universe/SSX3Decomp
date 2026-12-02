@@ -199,3 +199,14 @@ INCLUDE_RODATA("be/beintoption", D_0045A6B0);
 
 INCLUDE_RODATA("be/beintoption", D_0045A6C0);
 
+INCLUDE_ASM("be/beintoption", func_0014F898__8cBERules);
+#ifdef SKIP_ASM
+// Swaps the two players' bragging rights.
+void cBERules::func_0014F898()
+{
+    tBEBraggingRights temp = mRules.Bragging[0];
+    mRules.Bragging[0] = mRules.Bragging[1];
+    mRules.Bragging[1] = temp;
+}
+#endif
+

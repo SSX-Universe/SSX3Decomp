@@ -198,3 +198,7 @@ void cFloatingNode::updateIntersectInfo(tIntersectInfo& info)
 }
 #endif
 
+INCLUDE_ASM("object/floatingnode", updateNode__13cFloatingNode);
+
+INCLUDE_ASM("object/floatingnode", writeToReplayFrame__13cFloatingNodeP14cBxReplayFrame);
+

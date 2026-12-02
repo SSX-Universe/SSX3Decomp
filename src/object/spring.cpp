@@ -69,3 +69,5 @@ void cSpring::setupNodes()
 
 INCLUDE_RODATA("object/spring", D_0048E9C8);
 
+INCLUDE_ASM("object/spring", update__7cSpring);
+

@@ -6,6 +6,26 @@
 #include <string.h>
 #include <stdio.h>
 
+INCLUDE_ASM("animation/mdfarchive", __11cMdfArchive);
+#ifdef SKIP_ASM
+cMdfArchive::cMdfArchive()
+{
+    Archive = 0;
+}
+#endif
+
+INCLUDE_ASM("animation/mdfarchive", _$_11cMdfArchive);
+
+INCLUDE_ASM("animation/mdfarchive", purge__11cMdfArchive);
+
+INCLUDE_ASM("animation/mdfarchive", attachArchive__11cMdfArchivePv);
+
+INCLUDE_ASM("animation/mdfarchive", func_00314A40);
+
+INCLUDE_ASM("animation/mdfarchive", func_00314A60);
+
+INCLUDE_ASM("animation/mdfarchive", func_00314AA0);
+
 INCLUDE_ASM("animation/mdfarchive", getNumModelParts__C11cMdfArchive);
 #ifdef SKIP_ASM
 int cMdfArchive::getNumModelParts() const

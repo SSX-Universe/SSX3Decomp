@@ -494,3 +494,8 @@ int cBENewRaceInterface::getRival() const
     }
 }
 #endif
+
+INCLUDE_ASM("be/beintnewrace", func_00145818);
+
+INCLUDE_ASM("be/beintnewrace", func_00145870__19cBENewRaceInterfacei);
+

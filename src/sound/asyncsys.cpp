@@ -131,3 +131,5 @@ INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Cancel__9cAsyncSysi);
 
 INCLUDE_RODATA("sound/asyncsys", D_00482988);
 
+INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Update__9cAsyncSys);
+

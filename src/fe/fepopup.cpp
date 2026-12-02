@@ -2342,3 +2342,6 @@ void cUIStateBuyPopup::initBuyTrick(const char* name, int cost, int cash)
     mInfo.mQuestion.Data = question;
 }
 #endif
+
+INCLUDE_ASM("fe/fepopup", func_001CAFC0__16cUIStateBuyPopupiii);
+

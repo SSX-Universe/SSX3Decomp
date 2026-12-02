@@ -81,3 +81,11 @@ void cBENetworkInterface::postInitBE()
 
 INCLUDE_ASM("be/beintnetwork", func_0014EB08__19cBENetworkInterface);
 
+INCLUDE_ASM("be/beintnetwork", func_0014EBB8);
+
+INCLUDE_ASM("be/beintnetwork", func_0014EBD8);
+
+INCLUDE_ASM("be/beintnetwork", func_0014EBF8);
+
+INCLUDE_ASM("be/beintnetwork", restoreCharProfile__19cBENetworkInterfacei);
+

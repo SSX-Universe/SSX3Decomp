@@ -9,6 +9,10 @@
 #include "util/menu.h"
 #include <string.h>
 
+INCLUDE_ASM("ui/uitextscroll", __13cUITextScrollP9cUIScreenP8cUIThing);
+
+INCLUDE_ASM("ui/uitextscroll", setUIData__13cUITextScrollP13tUIBaseObject);
+
 INCLUDE_ASM("ui/uitextscroll", getFont__13cUITextScroll);
 #ifdef SKIP_ASM
 cFont* cUITextScroll::getFont()

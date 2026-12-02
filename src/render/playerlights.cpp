@@ -11,3 +11,26 @@ void cPlayerLights::Clear()
     mBoardIsAdditive = false;
 }
 #endif
+
+INCLUDE_ASM("render/playerlights", func_00392D58);
+
+INCLUDE_ASM("render/playerlights", AddDirectional__13cPlayerLightsRC8t4VectorRC4tRGB);
+#ifdef SKIP_ASM
+void cPlayerLights::AddDirectional(const t4Vector& direction, const tRGB& colour)
+{
+    mDirectionalLightColours[mNumDirectionalLights] = colour;
+    mDirectionalLightDirections[mNumDirectionalLights] = direction;
+    mNumDirectionalLights++;
+}
+#endif
+
+INCLUDE_ASM("render/playerlights", func_00392DE0);
+
+INCLUDE_ASM("render/playerlights", BoardIsAdditive__13cPlayerLightsb);
+#ifdef SKIP_ASM
+void cPlayerLights::BoardIsAdditive(bool additive)
+{
+    mBoardIsAdditive = additive;
+}
+#endif
+

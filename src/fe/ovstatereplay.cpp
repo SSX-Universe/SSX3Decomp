@@ -14,6 +14,15 @@
 #include "ui/uitext.h"
 #include "main/memcard.h"
 
+INCLUDE_ASM("fe/ovstatereplay", __19cOVState_SAVEREPLAYP9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cOVState_SAVEREPLAY::cOVState_SAVEREPLAY(cUIEngine* engine, tOVStateEnum state)
+    : cFEMemCard(engine, 1, state)
+{
+    mIsHidden = false;
+}
+#endif
+
 INCLUDE_ASM("fe/ovstatereplay", onCreateScreen__19cOVState_SAVEREPLAY);
 #ifdef SKIP_ASM
 void cOVState_SAVEREPLAY::onCreateScreen()

@@ -27,3 +27,12 @@ cConveyorNode::cConveyorNode(const int id, cBxReplayFrame* data)
     data->read(reinterpret_cast<char*>(static_cast<cConveyorNodeState*>(this)), sizeof(cConveyorNodeState));
 }
 #endif
+
+INCLUDE_ASM("object/conveyornode", updateIntersectInfo__13cConveyorNodeR14tIntersectInfo);
+
+INCLUDE_ASM("object/conveyornode", update__13cConveyorNode);
+
+INCLUDE_ASM("object/conveyornode", render__13cConveyorNode);
+
+INCLUDE_ASM("object/conveyornode", writeToReplayFrame__13cConveyorNodeP14cBxReplayFrame);
+

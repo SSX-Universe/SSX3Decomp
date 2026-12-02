@@ -593,3 +593,11 @@ INCLUDE_RODATA("object/flexrailnode", D_0048E820);
 
 INCLUDE_RODATA("object/flexrailnode", D_0048E830);
 
+INCLUDE_ASM("object/flexrailnode", applyForce__15cSpringRailNodeRC14tIntersectInfoRC8t4Vector);
+
+INCLUDE_ASM("object/flexrailnode", updateIntersectInfo__15cSpringRailNodeR14tIntersectInfo);
+
+INCLUDE_ASM("object/flexrailnode", updateNodes__15cSpringRailNode);
+
+INCLUDE_ASM("object/flexrailnode", writeToReplayFrame__15cSpringRailNodeP14cBxReplayFrame);
+

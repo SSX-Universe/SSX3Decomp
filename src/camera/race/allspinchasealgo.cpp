@@ -8,6 +8,10 @@
 #include "main/game.h"
 #include "animation/animmodel.h"
 
+INCLUDE_ASM("camera/race/allspinchasealgo", getRiderPosition__20cSPOKEChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/allspinchasealgo", getDesiredPosition__20cSPOKEChaseAlgorithmRC8t4Vector);
+
 INCLUDE_ASM("camera/race/allspinchasealgo", update__20cSPOKEChaseAlgorithm);
 #ifdef SKIP_ASM
 // Eases the eye towards getDesiredPosition: the weight kept on the old eye falls from 0.988 at an eye distance of 150

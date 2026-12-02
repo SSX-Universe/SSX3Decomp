@@ -21,3 +21,9 @@ cCounterNode::cCounterNode(const int id, cBxReplayFrame* data) : cInstanceNode(i
 }
 #endif
 
+INCLUDE_ASM("object/counternode", update__12cCounterNode);
+
+INCLUDE_ASM("object/counternode", signal__12cCounterNodeif);
+
+INCLUDE_ASM("object/counternode", writeToReplayFrame__12cCounterNodeP14cBxReplayFrame);
+
