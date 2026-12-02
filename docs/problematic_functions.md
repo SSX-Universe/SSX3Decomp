@@ -1483,3 +1483,11 @@ store; ours uses a1 and hoists the address. Tried: a `count` local (helped: 96.6
 ## shape/cmn/unpackf: DXT decoders (partial)
 - decodeAlpha__FPUiiPCUci (83.1%): logic checked against the asm (DXT3 nibble expand into the top byte with 64-bit `long` read-modify-writes, DXT5 8-value or 6-value alpha table, 3-bit indices through the jump table). Retail keeps the six interpolated alphas in t-registers and the stride/row counters in a different set than ours (frame 0x20 against our 0x30, one more saved register), and retail schedules the DXT3 second `ld` after the first `sd` with a single 0xFFFFFF mask register. Tried: `*src++` reads, a copied input pointer, `dst += 2` steps in place of an offset.
 - decodeRGB__FPUiiPCUc is still asm (64-bit SWAR 565 to 888 expansion with `long` lanes; not attempted).
+
+## ai/rider: `OnEndObjectUse__6cRideri` (92.79%)
+Same behaviour; only the illegal-bolt loop differs. Retail computes the profile slot pointer
+(`index >= 0 ? &Unknown290[index] : 0`) in v0 with a `b` over the null arm, and fills the two `continue` branches
+with branch-likely `s3--` from the loop bottom. Ours sets the first func_0030E9E0 call's a1/a2, and a3 = 0, before
+the test, so the null arm has no branch and the delay slots fill differently (8 bytes shorter). The same expression
+matches in func_0011BBE8. Tried: if/else for the pointer, the pointer inline in the condition, a bool local, the
+`continue` form, and a count-down loop (92.50%).

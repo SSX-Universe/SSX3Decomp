@@ -23,6 +23,11 @@ public:
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     cScriptObjRider();
     virtual ~cScriptObjRider();
+    virtual void OnStartObjectUse(int playerId);
+    // The base rotation (PSP names).
+    float GetBaseRotX() { return mBaseRotX; }
+    float GetBaseRotY() { return mBaseRotY; }
+    float GetBaseRotZ() { return mBaseRotZ; }
     virtual void OnEndObjectUse(int playerId);
 
     /* 0x1C */ tScriptAnimBankInfo* mpAnimBankInfo;

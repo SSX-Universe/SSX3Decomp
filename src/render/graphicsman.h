@@ -258,7 +258,7 @@ public:
                                          float farZ, bool unknown1, bool unknown2); // slot 26 (PSP name)
     virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
     virtual tRect GetViewportWindow(); // slot 28 (PSP name, from cSplashManager::render)
-    virtual void UnknownVirtual29();
+    virtual float GetViewportFOV(); // slot 29 (PSP name and order; returns the FOV cRider::func_00121F30 uses)
     // slot 30: writes the viewport's field of view and near and far planes (cLensFxMan::ProcessLens)
     virtual void UnknownVirtual30(float* fov, float* zNear, float* zFar);
     virtual void PushView(); // slot 31 (PSP name)

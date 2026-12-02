@@ -46,6 +46,9 @@
 #include "camera/camera.h"
 #include "camera/cameracontroller.h"
 #include "_Unknown/cSurfPropCache.h"
+#include "stdlib.h"
+#include "intersect/worldinttypes.h"
+#include "sound/bankmanager.h"
 
 INCLUDE_ASM("ai/rider", func_0011B2C0__Fv);
 #ifdef SKIP_ASM
@@ -206,9 +209,46 @@ int cRider::func_0011BBE8(tUnknownCharBolt** bolts)
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011BD60);
+INCLUDE_ASM("ai/rider", func_0011BD60__6cRiderPP16tUnknownCharBolti);
+#ifdef SKIP_ASM
+// Adds the model file of each bolt to the load list, then sorts the model files by name.
+void cRider::func_0011BD60(tUnknownCharBolt** bolts, int count)
+{
+    for (int i = 0; i < count; i++, bolts++) {
+        MdlTexLoader->addMdlFile((*bolts)->Unknown28);
+    }
+    qsort(MdlTexLoader->LoadList, MdlTexLoader->MdlLoadNum, sizeof(tRiderLoader),
+          reinterpret_cast<int (*)(const void*, const void*)>(func_0011B678));
+}
+#endif
 
-INCLUDE_ASM("ai/rider", func_0011BE88);
+INCLUDE_ASM("ai/rider", func_0011BE88__6cRiderPP16tUnknownCharBolti);
+#ifdef SKIP_ASM
+// Adds the texture file of each bolt to the load list, then sorts the texture files by name. A cheat character
+// uses the bolts' own textures; otherwise the bolt interface builds the path for the rider's profile.
+void cRider::func_0011BE88(tUnknownCharBolt** bolts, int count)
+{
+    cBEBoltInterface* equipment =
+        static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    int character = cBEBoltInterface::func_0014AC30(AIIndex);
+
+    if (cBELibrary::getCheatCharacterID(AIIndex)) {
+        for (int i = 0; i < count; i++) {
+            MdlTexLoader->addTexFile(bolts[i]->Unknown2C);
+        }
+    } else {
+        int profile = cBEBoltInterface::func_0014AC50(AIIndex);
+        for (int i = 0; i < count; i++) {
+            char path[256];
+            if (equipment->func_0014B988(profile, character, bolts[i], path)) {
+                MdlTexLoader->addTexFile(path);
+            }
+        }
+    }
+    qsort(&MdlTexLoader->LoadList[MdlTexLoader->MdlLoadNum], MdlTexLoader->TexLoadNum, sizeof(tRiderLoader),
+          reinterpret_cast<int (*)(const void*, const void*)>(func_0011B678));
+}
+#endif
 
 INCLUDE_ASM("ai/rider", isSafeToDelete__6cRider);
 #ifdef SKIP_ASM
@@ -900,7 +940,29 @@ void cRider::updateSplit12()
 
 INCLUDE_ASM("ai/rider", alignRiderAxis__6cRiderRC8t4VectorT1ff);
 
-INCLUDE_ASM("ai/rider", func_00121F30);
+INCLUDE_ASM("ai/rider", func_00121F30__6cRider);
+#ifdef SKIP_ASM
+// Picks the rider's model LOD from its depth in the view, scaled by the field of view: 0 below 6, 1 below 10,
+// else 2.
+void cRider::func_00121F30()
+{
+    const t4Matrix& view = cGraphicsMan::TheGraphicsMan->UnknownVirtual35();
+    t4Vector viewPos = view * getPosition();
+    float depth = viewPos.z;
+    float sinFov;
+    float cosFov;
+    EA::Math::fSinCos(cGraphicsMan::TheGraphicsMan->GetViewportFOV(), sinFov, cosFov);
+    depth *= sinFov / cosFov;
+    depth *= 0.01f;
+    if (depth < 6.0f) {
+        mRiderLOD = 0;
+    } else if (depth < 10.0f) {
+        mRiderLOD = 1;
+    } else {
+        mRiderLOD = 2;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_00122048__Fv);
 #ifdef SKIP_ASM
@@ -929,6 +991,31 @@ INCLUDE_ASM("ai/rider", SetRiderLights__6cRider);
 INCLUDE_ASM("ai/rider", renderClip__6cRider);
 
 INCLUDE_ASM("ai/rider", renderBody__6cRider);
+#ifdef SKIP_ASM
+void cRider::renderBody()
+{
+    if (mIsRiderOnScreen) {
+        cPlayerLights* lights = RiderHandler;
+        bool playerAdditive = false;
+        if (lights->mPlayerIsAdditive || UberState >= eUS_UltraUber) {
+            playerAdditive = true;
+        }
+        bool boardAdditive = false;
+        if (lights->mBoardIsAdditive || UberState >= eUS_UltraUber) {
+            boardAdditive = true;
+        }
+        func_00121F30();
+        cGraphicsMan::TheGraphicsMan->SetIrradiance(PlayerIrradiance, 1);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+        cGraphicsMan::TheGraphicsMan->SetViewportZBias(0.0f, Orientation.P);
+        AnimModel->render(mRiderLOD, boardAdditive, playerAdditive);
+        cGraphicsMan::TheGraphicsMan->SetViewportZBias(0.0f, t4Vector::Zero);
+    }
+    if (SSXApp->getGame()->getCurrentRenderViewNum() == 0 || mUpdateMinAnimOnly) {
+        mUpdateMinAnimOnly = !mIsRiderOnScreen || mRiderLOD == 2;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", renderLights__6cRider);
 #ifdef SKIP_ASM
@@ -1175,6 +1262,42 @@ bool cRider::isGroundNormalValid() const
 #endif
 
 INCLUDE_ASM("ai/rider", transport__6cRiderRC8t4Matrix);
+#ifdef SKIP_ASM
+// Moves the rider to mat: its position, offset sideways by the rider's slot so that riders don't overlap, facing
+// along mat's x axis, keeping its speed.
+void cRider::transport(const t4Matrix& mat)
+{
+    SSXApp->Game->Replay->eventReset(AIIndex);
+    t4Vector position = mat.getOffset();
+    t4Vector offset(0.0f, 0.0f, 0.0f, 0.0f);
+    if (AIIndex == 0) {
+        offset = t4Vector(2.0f, 0.0f, 0.0f, 0.0f);
+    } else if (AIIndex == 1) {
+        offset = t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
+    } else if (AIIndex == 2) {
+        offset = t4Vector(2.0f, -2.0f, 0.0f, 0.0f);
+    } else if (AIIndex == 3) {
+        offset = t4Vector(2.0f, 2.0f, 0.0f, 0.0f);
+    } else if (AIIndex == 4) {
+        offset = t4Vector(1.0f, -2.0f, 0.0f, 0.0f);
+    } else if (AIIndex == 5) {
+        offset = t4Vector(2.0f, 1.0f, 0.0f, 0.0f);
+    }
+    offset = (mat * offset) * 100.0f;
+    position += offset;
+    t4Vector direction = mat * t4Vector::XAxis;
+    RiderMetrix->evReset(true);
+    setMotionState(MS_Ground);
+    setControlState(CS_Cruise);
+    cancelRiderTransitions();
+    SSXApp->Game->ViewMan->getView(0)->Controller->snap(getAIIndex());
+    float speed = ~Velocity;
+    putAt(position, direction, 0.0f, kAID_CruiseFwd);
+    Velocity = getFront() * speed;
+    RiderHandler->resetRiderFX();
+    Unknown88C->func_002F1A00();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", initForMission__6cRiderRC8t4Matrix);
 #ifdef SKIP_ASM
@@ -1214,8 +1337,196 @@ void cRider::resetForMission()
 #endif
 
 INCLUDE_ASM("ai/rider", OnStartObjectUse__6cRideri);
+#ifdef SKIP_ASM
+// A script takes the rider: stops its control and motion, puts it at the script's start position and rotation,
+// clears its sliders, swaps in the script's model parts (hiding the illegal bolts if the script asks) and drops
+// any boost warp.
+void cRider::OnStartObjectUse(int playerId)
+{
+    cScriptObjRider::OnStartObjectUse(playerId);
+    setControlState(CS_Void);
+    setMotionState(MS_Static);
+    RiderAnim->reset();
+    RiderAnim->play(kAID_CruiseFwd, false, -1.0f);
+    mPlayingNIS = true;
+    mWasFlipped = IsRidingFakie;
+    mHasTriggeredSpeechEvents = false;
+    for (int i = 3; i >= 0; i--) {
+        mSoundHandles[i] = -1;
+    }
+
+    const tSSXHeaderActor* header = GetSSXActorHeader(GetPlayer());
+    mNISShowBoardVisualFX = header->isRidingBoard != 0;
+    mOnGroundNIS = true;
+    mHiddenNIS = header->hidden != 0;
+    tSSXFrameActor frame;
+    GetSSXActorFrame(GetPlayer(), &frame);
+    mScriptCurrPosOffset = t4Vector(frame.posX, frame.posY, frame.posZ, 1.0f);
+    mScriptCurrRotX = deg2rad(frame.rotX);
+    mScriptCurrRotY = deg2rad(frame.rotY);
+    mScriptCurrRotZ = deg2rad(frame.rotZ);
+    Orientation.P = mBaseTransform * mScriptCurrPosOffset;
+    tQuaternion rotation;
+    EulerToQuat(rotation, 0.0f, mScriptCurrRotY + GetBaseRotY(), mScriptCurrRotX + GetBaseRotX());
+    {
+        tquat spin;
+        spin.setAxisAngle(t4Vector::ZAxis, mScriptCurrRotZ + GetBaseRotZ() - EA::Math::kPi / 2.0f);
+        Orientation.Q = spin;
+    }
+    Orientation.Q = rotation * Orientation.Q;
+    updateOrientationImplicit();
+    Velocity = t4Vector::Zero;
+    mLastSpeed = 0.0f;
+    RiderHandler->resetRiderFX();
+
+    cRider* rider = this;
+    rider->Lean.Terminus = 0.0f;
+    rider->Lean.Value = 0.0f;
+    rider->Lean.Rate = 0.0f;
+    rider->AnimLean.Terminus = 0.0f;
+    rider->AnimLean.Value = 0.0f;
+    rider->AnimLean.Rate = 0.0f;
+    rider->TiltBwd.Terminus = 0.0f;
+    rider->TiltBwd.Value = 0.0f;
+    rider->TiltBwd.Rate = 0.0f;
+    rider->Brake.Terminus = 0.0f;
+    rider->Brake.Value = 0.0f;
+    rider->Brake.Rate = 0.0f;
+    rider->Crouch.Terminus = 0.0f;
+    rider->Crouch.Value = 0.0f;
+    rider->Crouch.Rate = 0.0f;
+    rider->RailBalance.Terminus = 0.0f;
+    rider->RailBalance.Value = 0.0f;
+    rider->RailBalance.Rate = 0.0f;
+    rider->AnimRailBalance.Terminus = 0.0f;
+    rider->AnimRailBalance.Value = 0.0f;
+    rider->AnimRailBalance.Rate = 0.0f;
+    rider->HandplantBalance.Terminus = 0.0f;
+    rider->HandplantBalance.Value = 0.0f;
+    rider->HandplantBalance.Rate = 0.0f;
+    rider->HandplantTilt.Terminus = 0.0f;
+    rider->HandplantTilt.Value = 0.0f;
+    rider->HandplantTilt.Rate = 0.0f;
+    rider->RailBoardTolScale.Terminus = 1.0f;
+    rider->RailBoardTolScale.Value = 1.0f;
+    rider->RailBoardTolScale.Rate = 0.0f;
+    rider->BoardPressInto.Terminus = 0.0f;
+    rider->BoardPressInto.Value = 0.0f;
+    rider->BoardPressInto.Rate = 0.0f;
+    rider->BoardPressBal.Terminus = 0.0f;
+    rider->BoardPressBal.Value = 0.0f;
+    rider->BoardPressBal.Rate = 0.0f;
+    rider->BoardPressPivot.Terminus = 0.0f;
+    rider->BoardPressPivot.Value = 0.0f;
+    rider->BoardPressPivot.Rate = 0.0f;
+    rider->AirAdjRotFB.Terminus = 0.0f;
+    rider->AirAdjRotFB.Value = 0.0f;
+    rider->AirAdjRotFB.Rate = 0.0f;
+    rider->AirAdjRotLR.Terminus = 0.0f;
+    rider->AirAdjRotLR.Value = 0.0f;
+    rider->AirAdjRotLR.Rate = 0.0f;
+    rider->PrewindSpin.Terminus = 0.0f;
+    rider->PrewindSpin.Value = 0.0f;
+    rider->PrewindSpin.Rate = 0.0f;
+    rider->PrewindFlip.Terminus = 0.0f;
+    rider->PrewindFlip.Value = 0.0f;
+    rider->PrewindFlip.Rate = 0.0f;
+    rider->BoardAlign.Terminus = 0.0f;
+    rider->BoardAlign.Value = 0.0f;
+    rider->BoardAlign.Rate = 0.0f;
+    rider->KneeOffset.Terminus = 0.0f;
+    rider->KneeOffset.Value = 0.0f;
+    rider->KneeOffset.Rate = 0.0f;
+
+    AnimModel->func_0030E9E0(5, 0);
+    AnimModel->func_0030E9E0(6, 0);
+    AnimModel->func_0030E9E0(8, 0);
+    AnimModel->func_0030E9E0(9, 0);
+    AnimModel->func_0030EA80(4, 0);
+    AnimModel->func_0030EA80(7, 0);
+
+    if (header->hideIllegalBoltOn) {
+        cBEBoltInterface* equipment =
+            static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+        cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+        cBEProfileLib* career = equipment->func_0014AD50(AIIndex);
+        int character = getIdentity();
+        int total = db->func_0014D988(character);
+        tUnknownCharBolt* bolt = db->func_0014D998(character);
+        for (int i = 0; i < total; i++, bolt++) {
+            int part = bolt->Unknown10;
+            if (part >= 0 && (bolt->Unknown34 & 0x40)) {
+                int index = career->Unknown288[bolt->BoltID];
+                tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
+                if (item->isEquipped()) {
+                    AnimModel->func_0030EA80(part, 0);
+                    AnimModel->func_0030EA80(part, 1);
+                    AnimModel->func_0030EA80(part, 2);
+                    AnimModel->func_0030EA80(part, 3);
+                }
+            }
+        }
+    }
+    setupBoostWarp(false, false);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", OnEndObjectUse__6cRideri);
+#ifdef SKIP_ASM
+// 92.79% (same behaviour): see docs/problematic_functions.md.
+// A script lets go of the rider: resets it, puts its model parts back (and the illegal bolts the script hid),
+// and stops the script's sounds.
+void cRider::OnEndObjectUse(int playerId)
+{
+    cScriptObjRider::OnEndObjectUse(playerId);
+    initAlways();
+    if (mHasTriggeredSpeechEvents) {
+        cAudioInterface::bxAudio()->func_002A1BD0();
+    }
+    mNISShowBoardVisualFX = false;
+    mLastSpeed = 0.0f;
+    mPlayingNIS = false;
+    mHiddenNIS = false;
+    mOnGroundNIS = true;
+    AnimModel->func_0030EA80(5, 0);
+    AnimModel->func_0030EA80(6, 0);
+    AnimModel->func_0030EA80(8, 0);
+    AnimModel->func_0030EA80(9, 0);
+    AnimModel->func_0030EA80(11, 0);
+    AnimModel->func_0030E9E0(4, 0);
+    AnimModel->func_0030E9E0(7, 0);
+
+    if (GetSSXActorHeader(GetPlayer())->hideIllegalBoltOn) {
+        cBEBoltInterface* equipment =
+            static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+        cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+        cBEProfileLib* career = equipment->func_0014AD50(AIIndex);
+        int character = getIdentity();
+        int total = db->func_0014D988(character);
+        tUnknownCharBolt* bolt = db->func_0014D998(character);
+        for (int i = 0; i < total; i++, bolt++) {
+            int part = bolt->Unknown10;
+            if (part >= 0 && (bolt->Unknown34 & 0x40)) {
+                int index = career->Unknown288[bolt->BoltID];
+                tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
+                if (item->isEquipped()) {
+                    AnimModel->func_0030E9E0(part, 0);
+                    AnimModel->func_0030E9E0(part, 1);
+                    AnimModel->func_0030E9E0(part, 2);
+                    AnimModel->func_0030E9E0(part, 3);
+                }
+            }
+        }
+    }
+
+    for (int i = 0; i < 4; i++) {
+        if (mSoundHandles[i] >= 0) {
+            (*cAudioInterface::bxAudio()->Unknown118)->BANKMONITOR_StopHandle(mSoundHandles[i], 0.0f, MONITOR_BANK);
+        }
+        mSoundHandles[i] = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", OnInSeqUpdate__6cRiderP19cScriptPlayerEntityiffi);
 #ifdef SKIP_ASM
@@ -1261,6 +1572,63 @@ void cRider::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time,
 #endif
 
 INCLUDE_ASM("ai/rider", GetNISEndPosition__6cRider);
+#ifdef SKIP_ASM
+// Where the rider ends up after a script: its own position, or the start point the script's actor header asks
+// for, dropped onto the terrain below.
+t4Vector cRider::GetNISEndPosition()
+{
+    if (!IsInUse()) {
+        return Orientation.P;
+    }
+    float lift = 0.0f;
+    const tSSXHeaderActor* header = GetSSXActorHeader(GetPlayer());
+    t4Vector position = Orientation.P;
+    tPathStartpoint* start;
+    switch (header->scriptEndLocation) {
+    case 0:
+        break;
+    case 1:
+        start = D_004D33A0.getStartpoint(kPATH_START_Default, AIIndex);
+        position = t4Vector(start->Pos, 1.0f);
+        break;
+    case 2:
+        start = D_004D33A0.getStartpoint(kPATH_START_Session, 0);
+        position = t4Vector(start->Pos, 1.0f);
+        break;
+    case 3: {
+        switch (SSXApp->Game->getSectionMan()->mBELocationID) {
+        case kLOCATION_HUB_A ... kLOCATION_HUB_E:
+            start = D_004D33A0.getStartpoint(kPATH_START_Session, 0);
+            position = t4Vector(start->Pos, 1.0f);
+            break;
+        case kLOCATION_ABC1 ... kLOCATION_EBC3:
+            start = D_004D33A0.getStartpoint(kPATH_START_Session, AIIndex);
+            position = t4Vector(start->Pos, 1.0f);
+            break;
+        default:
+            start = D_004D33A0.getStartpoint(kPATH_START_Session, 1);
+            position = t4Vector(start->Pos, 1.0f);
+            break;
+        }
+        break;
+    }
+    case 4:
+        start = D_004D33A0.getStartpoint(kPATH_START_Session, AIIndex);
+        lift = 2999.9426f;
+        position = t4Vector(start->Pos, 1.0f);
+        break;
+    }
+    t4Vector below = position + t4Vector::ZAxis * -7000.0f;
+    t4Vector above = position + t4Vector::ZAxis * 200.0f;
+    tIntersectInfo info;
+    cWorldLine line(below, above, 0.9791667f, kIntPrecision_High);
+    if (SSXApp->Game->getNash()->terrainIntersect(line, info, 0) >= 0.0f) {
+        position = info.Ipos;
+    }
+    position += t4Vector::ZAxis * lift;
+    return position;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", EulerToQuat__6cRiderR11tQuaternionfff);
 #ifdef SKIP_ASM

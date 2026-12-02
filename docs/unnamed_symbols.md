@@ -686,3 +686,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 ## shape/cmn/unpackf name strings (2026-12-02, w3)
 - `kUnpackedName` (D_004956E0, "unShp") and `kDxtName` (D_004956E8, "undxt"): file statics of shape/cmn/unpackf.cpp, the allocation names SHAPE_unpack passes to SHAPE_memalloc. Descriptive placeholders; no PSP or prototype name found.
+
+## ai/rider load-list builders (2026-12-02, opus-1)
+- `0x0011BD60` `cRider::func_0011BD60(tUnknownCharBolt**, int)` and `0x0011BE88` `cRider::func_0011BE88(tUnknownCharBolt**, int)`: add each bolt's model (0x28) or texture (0x2C, or the profile path from cBEBoltInterface::func_0014B988) file to MdlTexLoader through the inlined PSP tRiderLoadList::addMdlFile/addTexFile, then qsort that part of the list. Candidate PSP names: cRider::populateMdlLoadList(const char*) and cRider::populateTexLoadList(const char*, int), by body only; the PS2 arguments differ, so they stay placeholders.
