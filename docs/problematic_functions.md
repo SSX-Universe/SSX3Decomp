@@ -34,6 +34,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | animation/animmodel | `transform__10cAnimModeliPC5tPose` | 59.82% | equivalent | scale() returns a copy; retail writes the scaled rows in place |
 | camera/race/allspinchasealgo | `getIdealPosition__24cSUPERPIPEChaseAlgorithm` | 98.68% | equivalent | Stack slots: retail's frame is 0x10 bigger |
 | path/aipath | `getResetPos__C7cAIPathRf` | 78.02% | equivalent | dist copy register and the loop's shared decrement |
+| camera/camera | `updateCamMat__13cSimpleCamera` | 98.81% | equivalent | The three position loads/negations come out x, y, z where retail does z, x, y; the matrix code matches. Tried: member stores in z, x, y order, a position local |
+| camera/camera | `func_0015E050__16tUnknownFECameraRC8t4VectorT1` | 95.01% | equivalent | updateCamMat inlined: retail keeps &Pose.Q (this+0x30) in a1 and CamMat (this+0x40) in a2, we have them swapped; same position-order difference as updateCamMat. Tried: a const tquat& local for Q, swapping the two w stores |
 | camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
 | camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 97.5% | equivalent | Store order around the VU0 block (92.67% before operator- became non-volatile) |
 | camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 91.20% | equivalent | Float register choice, scheduling around the airborne branch and of the last store |
