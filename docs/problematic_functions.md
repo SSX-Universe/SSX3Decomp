@@ -1179,6 +1179,13 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 - **Tried:** func_001C3D68: the sum in a local before or after the position copy, getPosition/setPosition, the
   divisor as a local, the quotient stored in pos.y first (80.6 to 84.6%). func_001C2A18: reloading Unknown69C for the
   source (kept), a separate source variable (87.8%), the text pointer taken before or inside the if (98.2% best).
+## fe/festatenetmainmenu: func_001C2578__24cFEStateNetQuickMessagesP7cUITextPCc
+
+- **Best:** 93.11% (`scripts/check_func.py fe/festatenetmainmenu func_001C2578__24cFEStateNetQuickMessagesP7cUITextPCc`).
+- **Differs:** register allocation only. Retail copies the buffer pointer into s4 for the final strcat and
+  setAsciiString and passes the rect addresses as plain addiu; ours keeps one &rect register in s4 and uses s0.
+- **Tried:** a local copy of the buffer pointer, taking strcpy's return value (88.4%), a pointer to the "..."
+  literal, rect declaration order (fixed the 0x70/0x80 slots), the last-index decrement form.
 ## fe/festatenetmainmenu: func_001A8E40__15cFEStateNetNewsiPv
 
 - **Best:** 93.9% (`scripts/check_func.py fe/festatenetmainmenu func_001A8E40__15cFEStateNetNewsiPv`).
