@@ -1810,7 +1810,8 @@ void cFEStateChatRoom::func_001B35B0(cUIState* state, unsigned int event)
         lobby->func_0025DF00(func_001A98B0());
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(0);
-        popup->info.setPopupMessage(GetHashValue32("kT_POPUP235SubmittingAbuse"));
+        popup->info.mtMessage.Data = GetHashValue32("kT_POPUP235SubmittingAbuse");
+        popup->info.mtMessage.eType = 3;
         popup->info.setReceivePrevCommand(false);
         popup->info.miMiscData = 0x805;
         func_001A9BC0(popup);
