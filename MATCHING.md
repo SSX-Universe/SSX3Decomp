@@ -13,10 +13,10 @@ Snapshot as of 2026-12-02.
 |---|---|---|
 | Matching | 8,641 | 57.20% |
 | Partial | 297 | 1.97% |
-| Not started | 6,168 | 40.83% |
-| **Total** | **15,106** | |
+| Not started | 6,169 | 40.84% |
+| **Total** | **15,107** | |
 
-Code matched: 1,482,472 of 3,330,512 bytes (44.51%).
+Code matched: 1,482,472 of 3,330,616 bytes (44.51%).
 
 ## Per-file summary
 
@@ -13710,6 +13710,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0029D370`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029D610`
 
 0 matching, 0 partial, 1 not started (1 total)
 
