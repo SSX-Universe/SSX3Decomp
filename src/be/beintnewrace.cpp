@@ -2,6 +2,7 @@
 #include "be/beintnewrace.h"
 #include "be/beintplayer.h"
 #include "bx/memman.h"
+#include "main/gamemode.h"
 
 INCLUDE_ASM("be/beintnewrace", getThis__19cBENewRaceInterface);
 #ifdef SKIP_ASM
@@ -360,7 +361,30 @@ const char* cBENewRaceInterface::getModeName(int mode) const
 
 INCLUDE_RODATA("be/beintnewrace", D_0045A0F0);
 
-INCLUDE_ASM("be/beintnewrace", func_001453D0);
+INCLUDE_ASM("be/beintnewrace", func_001453D0__19cBENewRaceInterfaceiii);
+#ifdef SKIP_ASM
+int cBENewRaceInterface::func_001453D0(int heat, int column, int level)
+{
+    float scale = 1.0f;
+    if (heat == 0) {
+        heat = 1;
+    }
+    if (level == 0 && column != 0) {
+        scale = 0.9f;
+    } else if (level == 2 && column != 0) {
+        scale = 1.2f;
+    }
+    for (int i = 0; i < 30; i++) {
+        if (D_00440B38[i].Location == newRace.iLocationIdx && D_00440B38[i].Heat == heat) {
+            int score = static_cast<int>(static_cast<float>(D_00440B38[i].Score[column] * 100) * scale);
+            int jitter = static_cast<int>(GMrand() % 200) - 100;
+            score += static_cast<int>(static_cast<float>(score * jitter) * 0.0005f);
+            return score - score % 20;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", getTimeLimit__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
@@ -407,6 +431,13 @@ int cBENewRaceInterface::getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty
 #endif
 
 INCLUDE_ASM("be/beintnewrace", func_00145630__19cBENewRaceInterfaceii);
+#ifdef SKIP_ASM
+int cBENewRaceInterface::func_00145630(int gameEvent, int difficulty)
+{
+    difficulty += (gameEvent - 6) * 3;
+    return D_00440D18[difficulty].SplitPoints[5] * 100;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", getPeakSplitTimePoints__C19cBENewRaceInterface12eBEGameEventii);
 #ifdef SKIP_ASM
@@ -419,6 +450,30 @@ int cBENewRaceInterface::getPeakSplitTimePoints(eBEGameEvent gameEvent, int diff
 #endif
 
 INCLUDE_ASM("be/beintnewrace", getPlatinumGoal__C19cBENewRaceInterface13eBELocationID12eBEEventGoal);
+#ifdef SKIP_ASM
+// The platinum threshold of an event at a location: seconds for races, points (stored x100 for some) for
+// freestyle. Peak events have none.
+int cBENewRaceInterface::getPlatinumGoal(eBELocationID location, eBEEventGoal goal) const
+{
+    if (static_cast<unsigned int>(goal - 9) < 3 || goal == 6 || goal == 7 || goal == 8) {
+        return -1;
+    }
+    if (location < 14) {
+        if (goal == 0) {
+            return D_00440E80[static_cast<short>(location)].Value[0];
+        }
+        return D_00440E80[static_cast<short>(location)].Value[0] * 100;
+    } else {
+        if (goal == 4) {
+            return D_00440E80[static_cast<short>(location)].Value[0];
+        }
+        if (goal == 5) {
+            return D_00440E80[static_cast<short>(location)].Value[6] * 100;
+        }
+        return -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", getRival__C19cBENewRaceInterface);
 #ifdef SKIP_ASM
