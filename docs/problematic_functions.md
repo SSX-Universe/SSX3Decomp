@@ -829,12 +829,6 @@ Matched until #3152 added cDebugLobbyScreen's cBXString members and handlers to 
 difference objdiff reports is the relocation of the second `lui a0, %hi(D_0045D4F8)` (0xF8): ours pairs it as
 `%hi([.rodata])` with `%lo([.rodata]+0xa0)`, retail as `%hi(D_0045D4F8)`. The instruction bytes and the linked ELF are
 identical. Likely fixed once the unit's rodata strings are split out as named symbols.
-## render/ps2graphicsman: `SetTVDisplayFormat__15cPS2GraphicsMan15GMDisplayFormat` (88.8%)
-
-Same switch, constants and stores, but in another order. Retail stores mfYAspectAdjust, mfTVYScale and mfXAspectAdjust in that order,
-and the full-screen and widescreen cases share a tail of the last two stores. Our scheduler reorders the stores
-whatever the source order (five orders tried), and with a reference to mTVDisplayFormat too.
-
 ## fe/fepopup: `getCurrentlySelected__12cScreenPopup` (94.17%), `getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector` (90.46%)
 
 - getCurrentlySelected: only the register of the selected index differs. Retail loads it into a1, the menu pointer
