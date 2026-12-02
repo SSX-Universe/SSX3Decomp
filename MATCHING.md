@@ -12,8 +12,8 @@ Snapshot as of 2026-12-02.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,616 | 57.03% |
-| Partial | 289 | 1.91% |
-| Not started | 6,202 | 41.05% |
+| Partial | 290 | 1.92% |
+| Not started | 6,201 | 41.05% |
 | **Total** | **15,107** | |
 
 Code matched: 1,457,984 of 3,330,616 bytes (43.78%).
@@ -43,9 +43,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
 | `sound/musicsys` | 80 | 1 | 4 | 85 |
 | `main/visualeffectsmenu` | 76 | 0 | 4 | 80 |
+| `sound/ssxAudio` | 70 | 6 | 7 | 83 |
 | `fe/festatenetmainmenu` | 70 | 5 | 13 | 88 |
 | `render/ps2graphicsman` | 68 | 7 | 55 | 130 |
-| `sound/ssxAudio` | 70 | 5 | 8 | 83 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `fe/festatenetchallenge` | 69 | 5 | 5 | 79 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
@@ -30478,7 +30478,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-70 matching, 5 partial, 8 not started (83 total)
+70 matching, 6 partial, 7 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30534,6 +30534,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::PartialRestart` | Matching | 97.60% | 168 |
 | `cSSXAudio::SetArcadeSFX(bool)` | Matching | 97.50% | 160 |
 | `cSSXAudio::GetClosestCamera(cRider const *)` | Matching | 97.50% | 160 |
+| `cSSXAudio::LoadMixes` | Partial | 96.68% | 936 |
 | `cSSXAudio::func_00287410(int)` | Matching | 96.67% | 120 |
 | `cSSXAudio::func_00287558(bool)` | Matching | 96.67% | 120 |
 | `cSSXAudio::func_00286CA8(tResourceID, char *)` | Matching | 96.43% | 112 |
