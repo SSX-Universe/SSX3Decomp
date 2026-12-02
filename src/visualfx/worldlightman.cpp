@@ -2,6 +2,7 @@
 #include "bx/memman.h"
 #include "visualfx/renderstateman.h"
 #include "visualfx/worldlightman.h"
+#include "render/irradiance.h"
 #include "eamath.h"
 #include "world/chunkresolve.h"
 #include "main/ssxapp.h"
@@ -114,9 +115,53 @@ tLightCacheEntry* cWorldLightMan::evictHashTableEntry(int tick)
 }
 #endif
 
-INCLUDE_ASM("visualfx/worldlightman", func_002F5A70);
+INCLUDE_ASM("visualfx/worldlightman", func_002F5A70__14cWorldLightMani);
+#ifdef SKIP_ASM
+// A free node, else the one last used before tick.
+tOverlapListNode* cWorldLightMan::func_002F5A70(int tick)
+{
+    tOverlapListNode* result = 0;
+    int oldestTick = tick + 1;
+    unsigned int i = 0;
+    tOverlapListNode* node = &OverlapNodeList[0];
+    if (~node->RID.m_ID == 0) {
+        result = node;
+    } else {
+        for (;;) {
+            if (node->iTick < oldestTick) {
+                oldestTick = node->iTick;
+                result = &OverlapNodeList[i];
+            }
+            i++;
+            node++;
+            if (i >= 8) {
+                break;
+            }
+            if (node->RID.m_ID == 0xFFFFFFFF) {
+                result = &OverlapNodeList[i];
+                break;
+            }
+        }
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("visualfx/worldlightman", func_002F5AF0);
+INCLUDE_ASM("visualfx/worldlightman", func_002F5AF0__14cWorldLightManRC8t4VectorP12cOverlapListP11cIrradiancei);
+#ifdef SKIP_ASM
+// Adds the lights at position (at most maxLights) to irradiance.
+void cWorldLightMan::func_002F5AF0(const t4Vector& position, cOverlapList* overlapList, cIrradiance* irradiance,
+                                   int maxLights)
+{
+    tLightRecord* lights[32];
+    IntersectLights(position, overlapList, lights, maxLights);
+    for (int i = 0; i < maxLights; i++) {
+        if (lights[i] != 0) {
+            irradiance->func_0038A6A8(position, lights[i]);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/worldlightman", IntersectLights__14cWorldLightManRC8t4VectorP12cOverlapListPP12tLightRecordi);
 #ifdef SKIP_ASM

@@ -238,7 +238,7 @@ bool func_0038A618(const t3Vector& pos, t4Vector& dir, const tLightRecord* light
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_0038A6A8);
+INCLUDE_ASM("render/irradiance", func_0038A6A8__11cIrradianceRC8t4VectorPC12tLightRecord);
 
 INCLUDE_ASM("render/irradiance", Get__19cIrradianceDataBasei);
 #ifdef SKIP_ASM
