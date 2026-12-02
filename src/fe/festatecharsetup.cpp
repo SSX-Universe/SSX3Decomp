@@ -282,7 +282,7 @@ void cFEStateCheatCharSelect::onWidgetCreate(cUIThing* widget)
     if (hashName == GetHashValue32("6pics")) {
         mpMenu = static_cast<cUIMenu*>(widget);
         widget->setMiscData(0);
-        mpMenu->setOrientation(0);
+        mpMenu->setOrientation(cUIThing::kOrientation_Horizontal);
         if (mNumCharacters >= 6) {
             mpMenu->setScrollableMenu(mNumCharacters);
         }

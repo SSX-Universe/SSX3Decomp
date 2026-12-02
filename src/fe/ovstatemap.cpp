@@ -1030,7 +1030,7 @@ void cUITemplate_MAP::setupLayout()
 INCLUDE_ASM("fe/ovstatemap", setupMenuFocus__15cUITemplate_MAP9eMapState);
 #ifdef SKIP_ASM
 // Hides every menu of the map and gives the focus to the one for the new state (the transport popup's
-// confirm menu while it is up). setOrientation(1) is a raw cUIThing::tOrientation value.
+// confirm menu while it is up). it sets kOrientation_Vertical.
 void cUITemplate_MAP::setupMenuFocus(eMapState state)
 {
     setShowInfo(false);
@@ -1124,7 +1124,7 @@ void cUITemplate_MAP::setupMenuFocus(eMapState state)
     case kMAPSTATE_SELECTPEAK:
         setupPeakInfo();
         if (peakList) {
-            peakList->setOrientation(1);
+            peakList->setOrientation(cUIThing::kOrientation_Vertical);
             peakList->setFocus(true);
             peakList->setVisible(true);
         }
@@ -1136,15 +1136,15 @@ void cUITemplate_MAP::setupMenuFocus(eMapState state)
     case kMAPSTATE_SELECTGOAL:
         setupPeakGoals();
         if (mPeak == 0 && peak1Goals) {
-            peak1Goals->setOrientation(1);
+            peak1Goals->setOrientation(cUIThing::kOrientation_Vertical);
             peak1Goals->setVisible(true);
             peak1Goals->setFocus(true);
         } else if (mPeak == 1 && peak2Goals) {
-            peak2Goals->setOrientation(1);
+            peak2Goals->setOrientation(cUIThing::kOrientation_Vertical);
             peak2Goals->setVisible(true);
             peak2Goals->setFocus(true);
         } else if (peak3Goals) {
-            peak3Goals->setOrientation(1);
+            peak3Goals->setOrientation(cUIThing::kOrientation_Vertical);
             peak3Goals->setVisible(true);
             peak3Goals->setFocus(true);
         }
@@ -1181,7 +1181,7 @@ void cUITemplate_MAP::setupMenuFocus(eMapState state)
             }
         }
         if (locations) {
-            locations->setOrientation(1);
+            locations->setOrientation(cUIThing::kOrientation_Vertical);
             locations->setVisible(true);
             locations->setFocus(true);
         }

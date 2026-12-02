@@ -214,7 +214,7 @@ void cFEStateRuleSelect::onCreateScreen()
     char rowName[3] = "0b";
     char labelName[2] = "0";
     for (signed char i = 0; i < 11; i++) {
-        mpScreen->getObjectByHashName(GetHashValue32(rowName))->setOrientation(0);
+        mpScreen->getObjectByHashName(GetHashValue32(rowName))->setOrientation(cUIThing::kOrientation_Horizontal);
         cUIThing* label = mpScreen->getObjectByHashName(GetHashValue32(labelName));
         if (i >= numRules) {
             label->setVisible(false);
@@ -944,7 +944,7 @@ void cFEStateBraggingRights::onWidgetCreate(cUIThing* widget)
                     cUIListBox* listBox = static_cast<cUIListBox*>(widget);
                     menuCtrl.mpListBox[row] = listBox;
                     listBox->setMiscData(player);
-                    listBox->setOrientation(0);
+                    listBox->setOrientation(cUIThing::kOrientation_Horizontal);
                     listBox->setUseStaticColour(true);
                 }
             }

@@ -152,7 +152,7 @@ void cFEStateNetMessenger::onWidgetCreate(cUIThing* widget)
         widget->setVisible(false);
         static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_279GoToNext"));
     } else if (widget->getHashName() == GetHashValue32("playerMenu")) {
-        widget->setOrientation(1);
+        widget->setOrientation(cUIThing::kOrientation_Vertical);
     }
 }
 #endif
@@ -1107,7 +1107,7 @@ void cFEStateReadMessagePopup::onCreateScreen()
     }
     cUIScrollBar* slider = static_cast<cUIScrollBar*>(
         mpScreen->getObjectByHashName(GetHashValue32("AgreementSlider")));
-    slider->setOrientation(1);
+    slider->setOrientation(cUIThing::kOrientation_Vertical);
     cUIThing* up = mpScreen->getObjectByHashName(GetHashValue32("ChatUpArrow"));
     cUIThing* down = mpScreen->getObjectByHashName(GetHashValue32("ChatDownArrow"));
     cUIThing* outline = mpScreen->getObjectByHashName(GetHashValue32("slideroutline2"));

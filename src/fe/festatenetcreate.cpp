@@ -1601,7 +1601,7 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BB520__19cFEStateCreateStep2P10cUILis
 #ifdef SKIP_ASM
 void cFEStateCreateStep2::func_001BB520(cUIListBox* list, int gender)
 {
-    list->setOrientation(0);
+    list->setOrientation(cUIThing::kOrientation_Horizontal);
     list->setWrap(true);
     unsigned char index = 0;
     list->addEntryByStringID(GetHashValue32("kT_CMNMale"), 0);
@@ -1617,7 +1617,7 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BB5D0__19cFEStateCreateStep2P10cUILis
 // Retail never reads month; January is always selected first.
 void cFEStateCreateStep2::func_001BB5D0(cUIListBox* list, int month)
 {
-    list->setOrientation(0);
+    list->setOrientation(cUIThing::kOrientation_Horizontal);
     list->setWrap(true);
     unsigned char index = 0;
     list->addEntryByStringID(GetHashValue32("kT_CMNJanuary"), reinterpret_cast<void*>(1));
@@ -1644,7 +1644,7 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BB798__19cFEStateCreateStep2P10cUILis
 void cFEStateCreateStep2::func_001BB798(cUIListBox* list, int year)
 {
     list->deleteAllEntries();
-    list->setOrientation(0);
+    list->setOrientation(cUIThing::kOrientation_Horizontal);
     list->setWrap(true);
     list->setCallbackListBox(0x67);
     char text[16];
@@ -1661,7 +1661,7 @@ void cFEStateCreateStep2::func_001BB840(cUIListBox* list, int month, int year, i
 {
     int days = func_001BB9B0(month, year);
     list->deleteAllEntries();
-    list->setOrientation(0);
+    list->setOrientation(cUIThing::kOrientation_Horizontal);
     list->setWrap(true);
     char text[16];
     for (int i = 1; i < days + 1; i++) {
@@ -2315,7 +2315,7 @@ void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
         Unknown6D0->setFocus(true);
         Unknown6D0->setScrollableMenu(1);
         Unknown6D0->setWrap(false);
-        Unknown6D0->setOrientation(1);
+        Unknown6D0->setOrientation(cUIThing::kOrientation_Vertical);
     } else if (hashName == GetHashValue32("TextVoiceChannel")) {
         static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_231VoiceChannel"));
     } else if (hashName == GetHashValue32("3inroom")) {
@@ -2353,16 +2353,16 @@ void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
         Unknown72C = widget;
     } else if (hashName == GetHashValue32("ListBoxBeginnerChannel")) {
         Unknown708[0] = static_cast<cUIListBox*>(widget);
-        widget->setOrientation(0);
+        widget->setOrientation(cUIThing::kOrientation_Horizontal);
     } else if (hashName == GetHashValue32("ListBoxVoiceChannel")) {
         Unknown708[1] = static_cast<cUIListBox*>(widget);
-        widget->setOrientation(0);
+        widget->setOrientation(cUIThing::kOrientation_Horizontal);
     } else if (hashName == GetHashValue32("ListBoxAdvancedChannel")) {
         Unknown708[2] = static_cast<cUIListBox*>(widget);
-        widget->setOrientation(0);
+        widget->setOrientation(cUIThing::kOrientation_Horizontal);
     } else if (hashName == GetHashValue32("ListBoxExpertChannel")) {
         Unknown708[3] = static_cast<cUIListBox*>(widget);
-        widget->setOrientation(0);
+        widget->setOrientation(cUIThing::kOrientation_Horizontal);
     } else if (hashName == GetHashValue32("LockBeginner")) {
         Unknown740[0] = widget;
         widget->setVisible(false);

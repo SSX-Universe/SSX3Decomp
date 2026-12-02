@@ -15,7 +15,7 @@ void cFEStateMPCircuit::onCreateScreen()
     }
     cUIThing* list = mpScreen->getObjectByHashName(GetHashValue32("ListBox"));
     if (list != 0) {
-        list->setOrientation(0);
+        list->setOrientation(cUIThing::kOrientation_Horizontal);
         list->setWrap(true);
         func_001A34A0(list);
     }

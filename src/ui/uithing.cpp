@@ -104,7 +104,7 @@ void cUIThing::setUIData(tUIBaseObject* data)
 {
     setHashName(data->mHashID);
     setDrawLayer(data->mBaseFlags & 0x1F);
-    setOrientation((data->mBaseFlags & 0x40) != 0);
+    setOrientation(static_cast<tOrientation>(static_cast<int>((data->mBaseFlags & 0x40) != 0)));
     setVisible((data->mBaseFlags & 0x200) != 0);
     setWrap((data->mBaseFlags & 0x80) != 0);
     mpEvents = data->mEventAnims;

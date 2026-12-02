@@ -129,7 +129,12 @@ public:
     void setHashName(unsigned int hashName) { mHashName = hashName; }
     void setDrawLayer(unsigned char layer) { mAttr.mLayer = layer; }
     unsigned char getDrawLayer() const;
-    void setOrientation(int orientation) { mAttr.mOrientation = orientation; }
+    // Orientation 0 is horizontal (isHorizontal); the value names are descriptive.
+    enum tOrientation {
+        kOrientation_Horizontal = 0,
+        kOrientation_Vertical = 1,
+    };
+    void setOrientation(tOrientation orientation) { mAttr.mOrientation = orientation; }
     void setWrap(bool wrap) { mAttr.mWrap = wrap; }
     unsigned char getPivot() const { return mAttr.mPivot; }
     void setPivot(unsigned char pivot) { mAttr.mPivot = pivot; }

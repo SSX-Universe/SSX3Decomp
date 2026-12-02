@@ -10,7 +10,7 @@ void cFEPopupSelectMultiplayerMode::onWidgetCreate(cUIThing* widget)
 {
     if (widget->getHashName() == GetHashValue32("menu0000")) {
         cUIMenu* menu = static_cast<cUIMenu*>(widget);
-        menu->setOrientation(1);
+        menu->setOrientation(cUIThing::kOrientation_Vertical);
         menu->setScrollableMenu(2);
         menu->setWrap(true);
     } else if (widget->getHashName() == GetHashValue32("0")) {

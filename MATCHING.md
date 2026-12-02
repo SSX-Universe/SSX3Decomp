@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,811 | 58.32% |
+| Matching | 8,812 | 58.33% |
 | Partial | 304 | 2.01% |
-| Not started | 5,992 | 39.66% |
+| Not started | 5,991 | 39.66% |
 | **Total** | **15,107** | |
 
-Code matched: 1,494,584 of 3,330,616 bytes (44.87%).
+Code matched: 1,494,616 of 3,330,616 bytes (44.88%).
 
 ## Per-file summary
 
@@ -770,6 +770,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cUIThing_setDrawLayer` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_setEnabled` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_setFocus` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_setOrientation` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_setPivot` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_setPosition` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_setScale` | 1 | 0 | 0 | 1 |
@@ -5453,7 +5454,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_setOrientation`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::setOrientation(cUIThing::tOrientation)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/cUIThing_setPivot`
 
