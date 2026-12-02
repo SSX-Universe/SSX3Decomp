@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,469 | 56.06% |
-| Partial | 275 | 1.82% |
+| Matching | 8,471 | 56.07% |
+| Partial | 273 | 1.81% |
 | Not started | 6,363 | 42.12% |
 | **Total** | **15,107** | |
 
-Code matched: 1,363,856 of 3,330,616 bytes (40.95%).
+Code matched: 1,364,592 of 3,330,616 bytes (40.97%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
-| `wscript/wscriptfunc` | 76 | 9 | 0 | 85 |
+| `wscript/wscriptfunc` | 78 | 7 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
 | `ai/rider` | 74 | 5 | 26 | 105 |
 | `sound/musicsys` | 79 | 0 | 6 | 85 |
@@ -32196,7 +32196,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptfunc`
 
-76 matching, 9 partial, 0 not started (85 total)
+78 matching, 7 partial, 0 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32222,6 +32222,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PassthroughGateFunc(int, luno::cLunoCArg*)` | Matching | 99.88% | 272 |
 | `UpdateDisplayTrickFunc(int, luno::cLunoCArg*)` | Matching | 99.86% | 968 |
 | `RemoveModifierFunc(int, luno::cLunoCArg*)` | Matching | 99.80% | 496 |
+| `FrameUpdateEventFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 448 |
 | `CollectFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 464 |
 | `HasActiveObjectFunc(int, luno::cLunoCArg*)` | Matching | 99.75% | 400 |
 | `EnableDangerZoneFunc(int, luno::cLunoCArg*)` | Matching | 99.75% | 408 |
@@ -32230,6 +32231,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `MakeSpringRailFunc(int, luno::cLunoCArg*)` | Matching | 99.71% | 616 |
 | `MakeFloatRailFunc(int, luno::cLunoCArg*)` | Matching | 99.71% | 600 |
 | `AddRailFunc(int, luno::cLunoCArg*)` | Matching | 99.70% | 456 |
+| `MovieFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 288 |
 | `DangerStartFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 432 |
 | `CollectPoolFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 296 |
 | `AIRandomFunc(int, luno::cLunoCArg*)` | Matching | 99.67% | 280 |
@@ -32280,9 +32282,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `RiderDistanceFunc(int, luno::cLunoCArg*)` | Matching | 97.85% | 192 |
 | `func_003034F8(int, luno::cLunoCArg*)` | Matching | 97.45% | 160 |
 | `MiniAvalancheFunc(int, luno::cLunoCArg*)` | Partial | 97.24% | 744 |
-| `MovieFunc(int, luno::cLunoCArg*)` | Partial | 96.90% | 288 |
 | `UpdateDisplayHeightFunc(int, luno::cLunoCArg*)` | Partial | 96.64% | 392 |
-| `FrameUpdateEventFunc(int, luno::cLunoCArg*)` | Partial | 96.51% | 448 |
 | `RiderInTunnelFunc(int, luno::cLunoCArg*)` | Matching | 96.36% | 112 |
 | `CurrentInstanceFunc(int, luno::cLunoCArg*)` | Matching | 95.79% | 96 |
 
