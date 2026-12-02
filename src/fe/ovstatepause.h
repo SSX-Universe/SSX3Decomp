@@ -13,6 +13,7 @@ public:
 
 class cOVState_PAUSE_BIGCHAL : public cOVTemplate_PauseMenu {
 public:
+    virtual ~cOVState_PAUSE_BIGCHAL();
     void onCreateScreen();
 };
 
