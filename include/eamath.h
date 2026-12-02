@@ -238,14 +238,19 @@ inline float rampStep(const float lo, const float hi, const float x)
 }
 
 // The point at w on the cubic whose coefficient rows are emat: (w^3, w^2, w, 1) times emat (a global helper in the
-// PSP build).
+// PSP build). The PSP writes v through the float& accessors t4vect::w()/z()/y()/x(); the references stand in for
+// them, so that GCC does not keep the address of v.w in a callee-saved register across a caller loop.
 inline t4Vector splineEval(const t4Matrix& emat, float w)
 {
     t4Vector v;
-    v.w = 1.0f;
-    v.z = w;
-    v.y = w * v.z;
-    v.x = w * v.y;
+    float& vx = v.x;
+    float& vy = v.y;
+    float& vz = v.z;
+    float& vw = v.w;
+    vw = 1.0f;
+    vz = w;
+    vy = w * vz;
+    vx = w * vy;
     return emat * v;
 }
 
@@ -253,10 +258,14 @@ inline t4Vector splineEval(const t4Matrix& emat, float w)
 inline t4Vector splineSlope(const t4Matrix& emat, float w)
 {
     t4Vector v;
-    v.w = 0.0f;
-    v.z = 1.0f;
-    v.y = w * 2.0f;
-    v.x = w * (w * 3.0f);
+    float& vx = v.x;
+    float& vy = v.y;
+    float& vz = v.z;
+    float& vw = v.w;
+    vw = 0.0f;
+    vz = 1.0f;
+    vy = w * 2.0f;
+    vx = w * (w * 3.0f);
     return emat * v;
 }
 
