@@ -4,6 +4,8 @@
 #include "common.h"
 #include "vector.h"
 
+struct tLightRecord;
+
 // One lighting set. Size 0xA0 on the PS2: ten four-float rows (the PS2 functions work on all ten, VU0 a row
 // at a time). The PSP build's 0x44-byte layout (a name, an ambient colour and two lights) doesn't apply.
 class cIrradiance {
@@ -19,6 +21,7 @@ public:
     void func_00389620(const cIrradiance& other, float scale); // adds other's fourth components
     void func_00389660(const t4Vector& colour);
     void func_003896C0(const t4Vector& colour, float scale);
+    void func_0038A6A8(const t4Vector& position, const tLightRecord* light); // adds one light (not decompiled yet)
     void func_00389C38(const t4Vector* pos);
     void func_00389CB8(const t4Vector* pos, float scale);
     cIrradiance& operator*(float scale); // PSP name: scales every row in place

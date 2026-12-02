@@ -7,6 +7,7 @@
 #include "wscript/wscriptman.h"
 
 struct tLightRecord;
+class cIrradiance;
 class cBXNash;
 struct tWorldPainterQuery;
 
@@ -49,6 +50,8 @@ public:
     // light's direction and the direction from the light to position.
     bool CalcLightDist(const t4Vector* position, const tLightRecord* light, float* distance,
                        float* invDistance, float* cosAngle);
+    tOverlapListNode* func_002F5A70(int tick);
+    void func_002F5AF0(const t4Vector& position, cOverlapList* overlapList, cIrradiance* irradiance, int maxLights);
     float GetIntensity(const t4Vector& position, const tLightRecord& light);
     // Fills lights with the maxLights (at most 32) strongest lights at position, strongest first.
     void IntersectLights(const t4Vector& position, cOverlapList* overlapList, tLightRecord** lights, int maxLights);
