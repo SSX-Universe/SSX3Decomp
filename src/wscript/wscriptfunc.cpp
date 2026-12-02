@@ -6,6 +6,7 @@
 #include "wscript/wscriptprocess.h"
 #include "wscript/wscriptargs.h"
 #include "object/railmannode.h"
+#include "object/particlenode.h"
 #include "object/instancenode.h"
 #include "world/world.h"
 #include "world/worldcache.h"
@@ -1726,4 +1727,30 @@ luno::cLunoVar DisableDangerZoneFunc(int numArgs, luno::cLunoCArg* args)
 #endif
 
 INCLUDE_ASM("wscript/wscriptfunc", MultiParticleFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Adds a particle effect to one of the multi-particle manager's slots.
+luno::cLunoVar MultiParticleFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tMultiParticleData sDefaults = tMultiParticleData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarInt,
+        luno::kLunoVarInt};
+    tMultiParticleData data;
+    tMultiParticleData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    cMultiParticleMan::TheMultiParticleMan->addParticle(params->Id, params, params->MaxInst);
+    return D_004C9098;
+}
+#endif
 
