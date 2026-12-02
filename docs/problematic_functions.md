@@ -180,6 +180,7 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 - vector.h/eamath.h: t4Matrix::makeAnimDerivMat (PSP t4mat::makeAnimDerivMat, plain C++) and an explicit
   t3Vector(const t4Vector&) (PSP t3Vector(const t4vect&)), added for the same function.
 - vector.h: `operator/=(t4Vector&, float)` (in-place VU0 vdiv into vf5), added for cGroundMotion::step.
+- vector.h: `operator/=(t4Vector&, float)` is no longer volatile (opus-1, 2026-12-02): retail hoists constant loads above the `v /= ~v` normalise, which volatile asm (a scheduling barrier) prevents. It matched cMatrixChaseAlgorithm::update, cRelativeChaseAlgorithm::update and cManualChaseAlgorithm::update (95.98% before).
 - vector.h: `t4Matrix::transpose()` (PSP t4mat::transpose; EE MMI lq/pextlw/pextuw/pcpyld/pcpyud/sq in place,
   rows and temporaries as "=&r" 128-bit operands so GCC picks each call site's registers, volatile with a "memory"
   clobber), added with the plain t4Matrix::setXAxis/setYAxis/setZAxis for cFlexRailNode::updateMat
@@ -409,7 +410,6 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | fe/feboltfilemanager | `func_0019DE18__FPCvT0` | 88.94% | equivalent | As func_0019DD10 (type 0xB) |
 | fe/feboltfilemanager | `func_0019DF20__23tUnknownBoltFileManageri` | 99.29% | equivalent | Only the register and scheduling of the entry slot address (a0 in retail, a1 in ours), plus retail's %lo(D_B4008) splat symbol for the constant 0x4008. Tried: a slots pointer outside or inside the loop, index-first addition |
 | fe/feboltfilemanager | `func_0019E070__23tUnknownBoltFileManageri` | 99.29% | equivalent | As func_0019DF20 (type 0xB) |
-| camera/cameraalgorithms | `update__21cManualChaseAlgorithm` | 95.98% | equivalent | Only the scheduling of the zoom scale's add and the distance load around the VU0 normalise of the look vector. Tried: the scale inline, in a local before the normalise, applied with *= before or after it, normalizeInPlace, operator! and operator/= |
 | be/bedbprofile | `func_00151C90__13cBEProfileLibib` | 96.25% | equivalent | Only the last condition's branches (and a return-0 block that follows from them) differ: after the equip/wasEquipped tests retail keeps `bnez equip` to the return 1, ours knows equip is set there and branches unconditionally. Tried both clause orders, nested ifs, early returns, xor and ternary forms, a bool return type and local result flags |
 | fe/festateruleselect | `func_00193DE0__22cFEStateBraggingRightsiii` | 95.23% | equivalent | Assembler layout artifact: the source is unchanged and matched on main; ee-as adds a nop before each of the four backward branches once the unit's earlier functions are decompiled (cc1's output has none). An 8-byte dummy function anywhere before it makes it MATCH again |
 | be/bedbbolt | `func_0014D368__14cUnknownBoltDBP16tUnknownCharBolt` | 84.36% | equivalent | The pointer-difference prologue's register order and the loop's single exit. Tried: early returns, a single index result, an index loop and a pointer loop |

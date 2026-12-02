@@ -298,6 +298,35 @@ void cMatrixChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* dat
 #endif
 
 INCLUDE_ASM("camera/cameraalgorithms", update__21cMatrixChaseAlgorithm);
+#ifdef SKIP_ASM
+// Circles the rider: the angle steps on each update and the camera sits on a fixed-radius ring around the target,
+// in the plane of the rider's flat direction of travel (or its front, or the x axis when both are near zero).
+void cMatrixChaseAlgorithm::update()
+{
+    cChaseSetup setup;
+    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    float epsilon = 0.001f;
+    t4Vector front;
+    if (EA::Math::fAbs(setup.TVel.x) > epsilon || EA::Math::fAbs(setup.TVel.y) > epsilon) {
+        front = setup.TVel;
+    } else {
+        front = Target->getFront();
+        if (EA::Math::fAbs(front.x) < epsilon && EA::Math::fAbs(front.y) < epsilon) {
+            front = t4Vector::XAxis;
+        }
+    }
+    front.z = 0.0f;
+    t4Vector side = t4Vector::ZAxis % front;
+    front /= ~front;
+    side /= ~side;
+    LastAngle += 0.06135241f;
+    LastAngle = minradian(LastAngle);
+    float radius = 216.23183f;
+    CamTargetPos = Target->getPosition() + t4Vector::ZAxis * 0.0f;
+    Position = CamTargetPos + front * (EA::Math::fCos(LastAngle) * radius) + side * (EA::Math::fSin(LastAngle) * radius) +
+               t4Vector::ZAxis * -0.5597707f;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", snap__21cMatrixChaseAlgorithmi);
 #ifdef SKIP_ASM
@@ -344,6 +373,44 @@ void cRelativeChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* d
 #endif
 
 INCLUDE_ASM("camera/cameraalgorithms", update__23cRelativeChaseAlgorithm);
+#ifdef SKIP_ASM
+// Holds the camera at a fixed angle from the rider's flat direction of travel (or its front, or the x axis), then
+// smooths the target and the look vector against the previous update's once initialised.
+void cRelativeChaseAlgorithm::update()
+{
+    cChaseSetup setup;
+    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    float epsilon = 0.001f;
+    t4Vector front;
+    if (EA::Math::fAbs(setup.TVel.x) > epsilon || EA::Math::fAbs(setup.TVel.y) > epsilon) {
+        front = setup.TVel;
+    } else {
+        front = Target->getFront();
+        if (EA::Math::fAbs(front.x) < epsilon && EA::Math::fAbs(front.y) < epsilon) {
+            front = t4Vector::XAxis;
+        }
+    }
+    front.z = 0.0f;
+    t4Vector side = t4Vector::ZAxis % front;
+    front /= ~front;
+    side /= ~side;
+    CamTargetPos = Target->getPosition() + t4Vector::ZAxis * 0.0f;
+    if (Initialized) {
+        CamTargetPos = LastCamTargetPos * 0.64f + CamTargetPos * 0.36f;
+    }
+    LastCamTargetPos = CamTargetPos;
+    float radius = 385.9184f;
+    Position = CamTargetPos + front * (EA::Math::fCos(Angle) * radius) + side * (EA::Math::fSin(Angle) * radius) +
+               t4Vector::ZAxis * 53.241573f;
+    if (Initialized) {
+        t4Vector look = CamTargetPos - Position;
+        t4Vector smoothed = LastLook * 0.97f + look * (1.0f - 0.97f);
+        Position = CamTargetPos - smoothed;
+    }
+    LastLook = CamTargetPos - Position;
+    Initialized = true;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", snap__23cRelativeChaseAlgorithmi);
 #ifdef SKIP_ASM
