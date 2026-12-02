@@ -15,6 +15,11 @@
 #include "ui/uistatestack.h"
 #include "ui/uithing.h"
 #include "ui/uimenu.h"
+#include "ui/uitext.h"
+#include "be/beintscore.h"
+#include "be/beintreward.h"
+#include "util/bxustr.h"
+#include "fe/felocale.h"
 #include "ui/uiinput.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
@@ -243,7 +248,116 @@ int cUnknownOVState473E00::handleEvent(int event, void* data)
 }
 #endif
 
+extern int D_004A213C; // 1 when a platinum medal is shown on the results screen
+
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473D28);
+#ifdef SKIP_ASM
+// The results screen after a heat in the multi-heat modes: the run label, place (1-6), the medal, the total
+// points and the new record flag.
+void cUnknownOVState473D28::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("finishov"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    cOVState::onCreateScreen();
+    Unknown9C = 0;
+
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu0000")));
+    if (menu) {
+        menu->mDisableDirSound = true;
+    }
+    cBE::getBE()->getInterface(kInt_Newrace);
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    cGameModeMan* modes = SSXApp->GameModeMan;
+    int mode = cBENewRaceInterface::newRace.cGameMode;
+    hideObjSafe("firstrun");
+    hideObjSafe("secondrun");
+    hideObjSafe("thirdrun");
+    hideObjSafe("finalrun");
+    int heat = modes->iHeatNum;
+    if (mode != 6) {
+        switch (heat) {
+        case 0:
+        case 1:
+            showObjSafe("firstrun");
+            break;
+        case 2:
+            showObjSafe("secondrun");
+            break;
+        case 3:
+            showObjSafe("finalrun");
+            break;
+        }
+    }
+
+    int human = players->getHumanRider(false);
+    int medal = D_00536730[human];
+    if (rewards->mLastEventMedal == 0 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4
+                                          || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+        D_004A213C = 1;
+        showObjSafe("platinum");
+    } else {
+        D_004A213C = 0;
+        hideObjSafe("platinum");
+    }
+    if (rewards->mLastEventMedal == 1 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+        showObjSafe("gold");
+    } else {
+        hideObjSafe("gold");
+    }
+    if (rewards->mLastEventMedal == 2 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+        showObjSafe("silver");
+    } else {
+        hideObjSafe("silver");
+    }
+    if (rewards->mLastEventMedal == 3 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+        showObjSafe("bronze");
+    } else {
+        hideObjSafe("bronze");
+    }
+
+    char name[0x20];
+    for (int place = 1; place < 7; place++) {
+        sprintf(name, "place%d", place);
+        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(name));
+        thing->setVisible(false);
+        if (place == medal + 1) {
+            thing->setVisible(true);
+        }
+    }
+    if (static_cast<unsigned int>(medal) >= 6) {
+        showObjSafe("place6");
+    }
+
+    cUIText* total = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("pointstotal")));
+    unsigned short format[0x68];
+    unsigned short text[0x68];
+    strcpy(format, SSXApp->FELocale->getString("kT_OVRCMNPointstotal"));
+    sprintf(text, format, cGameModeMan::uiFinalScores[human]);
+    total->setUnicodeString(text);
+
+    cUIThing* record = mpScreen->getObjectByHashName(GetHashValue32("new_record"));
+    bool isRecord = score->mNewTrackHighScoreIndex[0] >= 0 || score->mNewTrackHighScoreIndex[1] >= 0;
+    if (isRecord) {
+        record->setVisible(true);
+    } else {
+        record->setVisible(false);
+    }
+
+    if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
+        || SSXApp->getGame()->getAI()->getRider(human)->DidNotFinish
+        || cBENewRaceInterface::newRace.cGameEvent == 9 || cBENewRaceInterface::newRace.cGameEvent == 10
+        || cBENewRaceInterface::newRace.cGameEvent == 11 || (heat == 1 && modes->iNextHeat == 3)) {
+        hideObjSafe("screendata");
+        hideObjSafe("3D Ov");
+    }
+    cAudioInterface::bxAudio()->func_00294F78(14);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onUpdate__21cUnknownOVState473D28);
 #ifdef SKIP_ASM
