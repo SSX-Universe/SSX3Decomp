@@ -729,6 +729,21 @@ public:
     /* 0x3A0 */ int AgeInFrames;
 };
 
+// PSP name and methods (virtuals in the PSP order). Only the members used by decompiled code are declared.
+class cSPOKEChaseAlgorithm : public cLookAtChaseAlgorithm {
+public:
+    cSPOKEChaseAlgorithm();
+    virtual ~cSPOKEChaseAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void update();
+    virtual float getRestDrop();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    t4Vector getDesiredPosition(const t4Vector& velocity);
+    t4Vector getRiderPosition();
+
+    /* 0x390 */ t4Vector LastLookDir; // PSP name (0x380 in the PSP build)
+};
+
 class cSUPERPIPEChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cSUPERPIPEChaseAlgorithm(const t4Vector& point1, const t4Vector& point2);
