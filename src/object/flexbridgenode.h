@@ -9,6 +9,7 @@
 
 class cGridMesh;
 class cBxReplayFrame;
+class cWorldIntersectType;
 
 // A flex bridge's settings in the world data (PSP layout). Size 0x28. The PSP debug info lists the spring
 // settings as its own members; they are laid out exactly as a tSpringData.
@@ -57,6 +58,7 @@ public:
     void initSpringNodes();
     virtual void updateIntersectInfo(tIntersectInfo& info);
     virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int max, int flags);
 
     /* 0x50 */ cSpring Mesh;
     /* 0x78 */ cGridMesh* GridMesh;

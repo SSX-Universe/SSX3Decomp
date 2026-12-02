@@ -1,6 +1,9 @@
 #include "common.h"
 #include "object/flexbridgenode.h"
+#include "object/flagnode.h"
 #include "intersect/intersectinfo.h"
+#include "intersect/worldinttypes.h"
+#include "world/chunkresolve.h"
 #include "intersect/bxnash.h"
 #include "bx/replayframe.h"
 #include "render/graphicsman.h"
@@ -131,7 +134,43 @@ INCLUDE_RODATA("object/flexbridgenode", D_0048E7A8);
 
 INCLUDE_RODATA("object/flexbridgenode", D_0048E7B8);
 
-INCLUDE_ASM("object/flexbridgenode", func_00347268);
+INCLUDE_ASM("object/flexbridgenode", intersect__15cFlexBridgeNodeR19cWorldIntersectTypeP14tIntersectInfoii);
+#ifdef SKIP_ASM
+// Tests the grid as a collision mesh in the bridge's own space, then moves the hits back into the world.
+int cFlexBridgeNode::intersect(cWorldIntersectType& type, tIntersectInfo* info, int max, int flags)
+{
+    if (!(flags & 2)) {
+        return 0;
+    }
+    tPolyModelMesh mesh;
+    int width = Mesh.Width;
+    mesh.NumFaces = (width - 1) * 2;
+    mesh.NumVertices = width * 2;
+    mesh.Face = Faces;
+    mesh.Vertex = Verts;
+    mesh.Normal = FaceNorms;
+    const t4Matrix* xform = getRootTransform();
+    t4Matrix inverse(*xform);
+    inverse.transposeInverse();
+    type.Transform(inverse, 1.0f / Instance->m_fScale);
+    int numHits = type.IsMeshInt(&mesh, true, info, max);
+    type.UnTransform();
+    for (int i = 0; i < numHits; i++) {
+        info[i].Init();
+        float scale = Instance->m_fScale;
+        info[i].Ipos = *xform * info[i].Ipos.scale(t4Vector(scale, scale, scale, 1.0f));
+        info[i].Inorm = *xform * info[i].Inorm;
+        info[i].HitType = 1;
+        info[i].Inst = Instance;
+        info[i].Mesh = Instance->m_pModel->m_iNumMeshes - 1;
+        info[i].SphTree = 0;
+        info[i].Ivel = t4Vector::Zero;
+        info[i].Iangvel = t4Vector::Zero;
+        info[i].Stype = Instance->m_pCollideRecord->meshCollide(info[i].Mesh).SurfaceType;
+    }
+    return numHits;
+}
+#endif
 
 INCLUDE_ASM("object/flexbridgenode", update__15cFlexBridgeNode);
 #ifdef SKIP_ASM
@@ -143,4 +182,48 @@ void cFlexBridgeNode::update()
 #endif
 
 INCLUDE_ASM("object/flexbridgenode", updateGrid__15cFlexBridgeNode);
+#ifdef SKIP_ASM
+// Turns each grid row about its spring node by the node's angle, recomputes the two face normals of each grid
+// cell, refits the bounds to the moved vertices and hands them to the grid mesh.
+void cFlexBridgeNode::updateGrid()
+{
+    int width = Mesh.Width;
+    t4Vector rightUp = t4Vector::ZAxis * ~BottomRightOffset;
+    t4Vector leftUp = t4Vector::ZAxis * ~BottomLeftOffset;
+    int numVerts = width * 2;
+    int numFaces = (width - 1) * 2;
+    tSpringNode* node = Mesh.Nodes;
+    for (int i = 0; i < width; i++) {
+        float sine, cosine;
+        EA::Math::fSinCos(node->O, sine, cosine);
+        Verts[i] = node->P + cosine * BottomRightOffset + sine * rightUp;
+        Verts[width + i] = node->P + cosine * BottomLeftOffset - sine * leftUp;
+        node++;
+    }
+    for (int face = 0, row = 0; face < numFaces; face += 2, row++) {
+        FaceNorms[face] = !((Verts[width + row + 1] - Verts[row]) % (Verts[width + row] - Verts[row]));
+        FaceNorms[face + 1] = !((Verts[row + 1] - Verts[row]) % (Verts[width + row + 1] - Verts[row]));
+    }
+    t3Vector gridVerts[32];
+    float minX = 1e10f, minY = 1e10f, minZ = 1e10f;
+    float maxX = -1e10f, maxY = -1e10f, maxZ = -1e10f;
+    const t4Matrix& xform = *getRootTransform();
+    for (int i = 0; i < numVerts; i++) {
+        gridVerts[i] = Verts[i];
+        t4Vector pos = xform * Verts[i];
+        minX = pos.x < minX ? pos.x : minX;
+        maxX = maxX < pos.x ? pos.x : maxX;
+        minY = pos.y < minY ? pos.y : minY;
+        maxY = maxY < pos.y ? pos.y : maxY;
+        minZ = pos.z < minZ ? pos.z : minZ;
+        maxZ = maxZ < pos.z ? pos.z : maxZ;
+    }
+    tBoundBox oldBox = BoundBox;
+    BoundBox.MinPoint = t4Vector(minX, minY, minZ, 1.0f);
+    BoundBox.MaxPoint = t4Vector(maxX, maxY, maxZ, 1.0f);
+    nash::Node* instance = reinterpret_cast<nash::Node*>(Instance); // starts with the node's links
+    cObjectInterface::getNash()->movenode(nash::instance, instance, BoundBox, oldBox);
+    GridMesh->Update(gridVerts);
+}
+#endif
 

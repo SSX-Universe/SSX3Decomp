@@ -8328,6 +8328,7 @@ setupGrid__15cFlexBridgeNode = 0x003466A0; //type:func
 initSpringNodes__15cFlexBridgeNode = 0x00346D38; //type:func
 applyForce__15cFlexBridgeNodeRC14tIntersectInfoRC8t4Vector = 0x00346E38; //type:func
 updateIntersectInfo__15cFlexBridgeNodeR14tIntersectInfo = 0x003470D0; //type:func
+intersect__15cFlexBridgeNodeR19cWorldIntersectTypeP14tIntersectInfoii = 0x00347268; //type:func
 update__15cFlexBridgeNode = 0x003475A8; //type:func
 updateGrid__15cFlexBridgeNode = 0x003475D8; //type:func
 __13cFlexRailNode12tObjNodeTypeP15tInstanceRecordPC17tMakeFlexRailData = 0x00347D90; //type:func
