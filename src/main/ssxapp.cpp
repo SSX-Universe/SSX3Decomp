@@ -206,7 +206,13 @@ cMCOverlayManager* cSSXApp::getMCManager()
 }
 #endif
 
-INCLUDE_ASM("main/ssxapp", func_00227FA0);
+INCLUDE_ASM("main/ssxapp", hasMCManager__7cSSXApp);
+#ifdef SKIP_ASM
+bool cSSXApp::hasMCManager()
+{
+    return cMCOverlayManager::hasManager();
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", purge__7cSSXApp);
 #ifdef SKIP_ASM
@@ -325,6 +331,28 @@ void cSSXApp::loadexecpurge()
 #endif
 
 INCLUDE_ASM("main/ssxapp", activateBEOptions__7cSSXApp);
+#ifdef SKIP_ASM
+// Applies the saved display options: the TV display format (a value above 2 counts as 0) and the screen offset.
+void cSSXApp::activateBEOptions()
+{
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    switch (options->getOptions().iUseWidescreen) {
+    case 0:
+        cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(GM_FULLSCREEN);
+        break;
+    case 1:
+        cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(GM_WIDESCREEN);
+        break;
+    case 2:
+        cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(GM_ANIMORPHIC);
+        break;
+    default:
+        cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(GM_FULLSCREEN);
+        break;
+    }
+    cGraphicsMan::TheGraphicsMan->SetScreenOffset(options->getOptions().iHzDelta, options->getOptions().iVtDelta);
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", initOnline);
 
