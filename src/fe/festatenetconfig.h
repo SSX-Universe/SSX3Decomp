@@ -192,6 +192,7 @@ public:
     virtual ~cFEStateAuthDNAS();
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual bool onGainTransition(bool gaining);
     virtual bool onInputBegin(cUIInput* input);
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
