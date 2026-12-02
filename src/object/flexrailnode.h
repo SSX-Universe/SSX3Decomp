@@ -166,6 +166,7 @@ public:
     cFlexRailNode(const int id, cBxReplayFrame* data);
     virtual ~cFlexRailNode();
     virtual void update();
+    virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void updateNodes();
     virtual void updateMats();

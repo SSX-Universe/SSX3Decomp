@@ -51,6 +51,7 @@ public:
     cFlexBridgeNode(const int id, tInstanceRecord* instance, tMakeFlexBridgeData* data);
     cFlexBridgeNode(const int id, cBxReplayFrame* data);
     virtual ~cFlexBridgeNode();
+    virtual void update();
 
     void setupGrid();
     void initSpringNodes();
