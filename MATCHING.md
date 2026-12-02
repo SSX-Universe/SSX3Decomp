@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,590 | 56.86% |
-| Partial | 280 | 1.85% |
-| Not started | 6,237 | 41.29% |
+| Matching | 8,597 | 56.91% |
+| Partial | 283 | 1.87% |
+| Not started | 6,227 | 41.22% |
 | **Total** | **15,107** | |
 
-Code matched: 1,436,832 of 3,330,616 bytes (43.14%).
+Code matched: 1,445,472 of 3,330,616 bytes (43.40%).
 
 ## Per-file summary
 
@@ -67,10 +67,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `fe/fefullkeyboard` | 45 | 1 | 3 | 49 |
+| `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `fe/ovstatelodge` | 46 | 0 | 4 | 50 |
 | `render/bxps2tex` | 42 | 4 | 3 | 49 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
-| `fe/festatecharequip` | 42 | 3 | 2 | 47 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `fe/festatecharsetup` | 39 | 5 | 0 | 44 |
@@ -160,6 +160,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
+| `camera/race/allspinchasealgo` | 15 | 1 | 0 | 16 |
 | `camera/trigger/cameratriggerlist` | 16 | 0 | 2 | 18 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
@@ -190,7 +191,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
 | `ai/ridercollide` | 8 | 4 | 4 | 16 |
-| `camera/race/allspinchasealgo` | 11 | 1 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/ovstatenewrecord` | 12 | 0 | 4 | 16 |
 | `intersect/worldsphere` | 9 | 3 | 0 | 12 |
@@ -228,6 +228,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
 | `fe/ovstatemission` | 9 | 0 | 2 | 11 |
+| `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
@@ -317,7 +318,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
-| `intersect/overlaplist` | 2 | 2 | 5 | 9 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `object/boostnode` | 3 | 1 | 0 | 4 |
@@ -24170,17 +24170,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/allspinchasealgo`
 
-11 matching, 1 partial, 4 not started (16 total)
+15 matching, 1 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPOST_RACE_1ChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
 | `cPOST_RACE_1ChaseAlgorithm::snap(int)` | Matching | 100.00% | 136 |
+| `cSUPERPIPEChaseAlgorithm::getIdealPosition` | Matching | 99.99% | 360 |
+| `cSPOKEChaseAlgorithm::snap(int)` | Matching | 99.99% | 320 |
 | `cSUPERPIPEChaseAlgorithm::snap(int)` | Matching | 99.98% | 176 |
+| `cSPOKEChaseAlgorithm::update` | Matching | 99.90% | 472 |
+| `cPOST_RACE_1ChaseAlgorithm::cPOST_RACE_1ChaseAlgorithm(cRiderCameraTarget *)` | Matching | 99.89% | 392 |
+| `cPOST_RACE_1ChaseAlgorithm::update` | Partial | 99.67% | 736 |
 | `cSUPERPIPEChaseAlgorithm::~cSUPERPIPEChaseAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cPOST_RACE_1ChaseAlgorithm::~cPOST_RACE_1ChaseAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cSUPERPIPEChaseAlgorithm::update` | Matching | 98.73% | 344 |
-| `cSUPERPIPEChaseAlgorithm::getIdealPosition` | Partial | 98.68% | 360 |
 | `cSUPERPIPEChaseAlgorithm::getIdealTargetPos` | Matching | 97.06% | 136 |
 | `cSUPERPIPEChaseAlgorithm::cSUPERPIPEChaseAlgorithm(t4Vector const &, t4Vector const &)` | Matching | 95.77% | 104 |
 | `cSUPERPIPEChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
@@ -25090,7 +25094,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharequip`
 
-42 matching, 3 partial, 2 not started (47 total)
+42 matching, 4 partial, 1 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25124,8 +25128,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::func_0019A098(char const *)` | Matching | 98.62% | 328 |
 | `cFEStateCharEquip::func_0019A638` | Matching | 98.43% | 288 |
 | `cFEStateCharEquip::onCreateScreen` | Matching | 98.37% | 272 |
+| `cFEStateCharEquip::~cFEStateCharEquip(void)` | Matching | 98.32% | 248 |
 | `cFEStateCharEquip::func_0019B098(cUnknownBoltDB *, cBEProfileLib *, int)` | Matching | 98.28% | 232 |
-| `cFEStateCharEquip::~cFEStateCharEquip(void)` | Matching | 98.16% | 248 |
 | `cFEStateCharEquip::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.00% | 200 |
 | `cFEStateCharEquip::func_0019B458(int)` | Matching | 97.92% | 192 |
 | `cFEStateCharEquip::func_0019A238` | Matching | 97.85% | 208 |
@@ -25139,6 +25143,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::func_0019A498` | Matching | 94.95% | 80 |
 | `cFEStateCharEquip::onLoseFocus(cUIState *)` | Matching | 92.79% | 56 |
 | `cFEStateCharEquip::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 91.91% | 760 |
+| `cFEStateCharEquip::cFEStateCharEquip(cUIEngine *, char, bool, bool)` | Partial | 85.79% | 912 |
 
 ### `fe/festatecharselect`
 
@@ -26803,12 +26808,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/overlaplist`
 
-2 matching, 2 partial, 5 not started (9 total)
+5 matching, 4 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cOverlapList::getinstances(tBoundBox const &)` | Matching | 100.00% | 2216 |
 | `cOverlapList::terrainIntersect(cWorldIntersectType &, tIntersectInfo &, tIntHint *)` | Matching | 100.00% | 392 |
+| `cOverlapList::getpatchesandinstances(tBoundBox const &)` | Partial | 99.99% | 3880 |
+| `cOverlapList::gettyped(tBoundBox const &)` | Partial | 99.98% | 2624 |
+| `cOverlapList::geteverything(tBoundBox const &)` | Matching | 99.91% | 4416 |
 | `cOverlapList::terrainIntersect(cWorldIntersectType &, tIntersectInfo *, int, tIntHint *)` | Partial | 99.42% | 984 |
+| `OverlapInstancesCallback::operator()(nash::Cell const &) const` | Matching | 99.14% | 464 |
 | `cOverlapList::splineIntersect(t4Vector const &, tIntersectInfo *, unsigned int, float)` | Matching | 98.96% | 384 |
 | `cOverlapList::staticObjectIntersect(cWorldIntersectType &, tIntersectInfo *, int, bool)` | Partial | 96.01% | 552 |
 
