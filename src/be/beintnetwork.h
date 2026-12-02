@@ -19,6 +19,8 @@ public:
     bool getIsRankedGame() const { return networkOpt.bIsRankedGame; }
     bool getIsHost() const { return networkOpt.bIsHost; }
     int getSyncDataSize() const;
+    void getSyncData(int player, void* data) const;
+    void setSyncData(int player, void* data);
     void copyProfile(int source, int destination);
     static void purgeInterface();
     void setIsNetworkGame(bool value);

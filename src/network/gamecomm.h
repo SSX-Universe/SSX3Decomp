@@ -32,6 +32,12 @@ struct tGameCommQueue {
     /* 0x08 */ tGameCommPacket* mQueue[32];
 };
 
+// What each machine sends in syncGame (no source name). Size 0x14.
+struct tUnknownSyncSettings {
+    /* 0x00 */ int Broadband; // cCommSystem's mBroadBand
+    /* 0x04 */ char Version[16];
+};
+
 // The data of a pause packet (type 3). Size 0xC; only the first byte is set. No source name.
 struct tUnknownPauseCmd {
     /* 0x0 */ unsigned char mUnPause;
@@ -159,7 +165,7 @@ public:
     /* 0x038 */ int LocalEndSec; // when this machine disconnected, in seconds (descriptive name)
     /* 0x03C */ int Unknown03C; // when the other machine left, in seconds
     /* 0x040 */ bool m_bInGame;
-    /* 0x044 */ char Unknown044[0x4];
+    /* 0x044 */ int mNumPlayers; // descriptive name
     /* 0x048 */ bool mAlone;
     // The next three are placed by the PSP statement order in sendPauseCmd (PSP per-player arrays).
     /* 0x04C */ int mPauseCount[2];
@@ -178,7 +184,7 @@ public:
     /* 0x08C */ bool mRemoteEndGame;
     /* 0x090 */ int Unknown090; // bit 9 of mFlagsOnCommError
     /* 0x094 */ int Unknown094; // a countdown (see checkErrors); syncWait clears it after the wait
-    /* 0x098 */ char Unknown098[0x4];
+    /* 0x098 */ int Unknown098;
     /* 0x09C */ int Unknown09C; // cleared by cOVState_PAUSE_ONLINE_ERROR::onUpdate when the ping times out
     /* 0x0A0 */ bool mLocalFinishedRace;
     /* 0x0A4 */ bool mRemoteFinishedRace;
@@ -190,7 +196,9 @@ public:
     /* 0x0B8 */ int mNumPings;
     /* 0x0BC */ int Unknown0BC;
     /* 0x0C0 */ unsigned int mPingAddress;
-    /* 0x0C4 */ int mPingIDs[20];
+    /* 0x0C4 */ int mPingIDs[4];
+    /* 0x0D4 */ unsigned int mAIRandSeed[6]; // the AI random seed that syncGame saves and restores
+    /* 0x0EC */ tUnknownSyncSettings mSync[2]; // [0] is the host's, [1] the client's (descriptive names)
     /* 0x114 */ float mNetLatency[2];
     /* 0x11C */ float mLatency;
     /* 0x120 */ int mNumSamples;
@@ -205,7 +213,7 @@ public:
     /* 0x144 */ tGameCommQueue mReadQueue[4]; // by packet type (the PSP has a player dimension too)
     /* 0x364 */ tGameCommQueue mWriteQueue;
     /* 0x3EC */ char* mBEBuffer; // placed by the PSP destructor order
-    /* 0x3F0 */ char Unknown3F0[0x4];
+    /* 0x3F0 */ int mSyncDataSize; // descriptive name
     /* 0x3F4 */ bool mSyncWaitComplete;
     /* 0x3F8 */ int mUnPauseFlag;
     /* 0x3FC */ int mUnPauseTimer; // PSP 0xC40

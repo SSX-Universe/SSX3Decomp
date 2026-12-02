@@ -962,6 +962,7 @@ getPlayerStartDelaySecs__8cBERulesi = 0x0014F7A8; //type:func
 getAIStartDelaySecs__8cBERules = 0x0014F7E8; //type:func
 func_0014F810__8cBERulesi = 0x0014F810; //type:func
 getMaxDelaySecs__8cBERules = 0x0014F870; //type:func
+func_0014F898__8cBERules = 0x0014F898; //type:func
 getThis__16cBEBAGTInterface = 0x0014F900; //type:func
 submit__16cBEBAGTInterface = 0x0014F960; //type:func
 discard__16cBEBAGTInterface = 0x0014FAD0; //type:func
