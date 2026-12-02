@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,739 | 57.85% |
+| Matching | 8,743 | 57.87% |
 | Partial | 298 | 1.97% |
-| Not started | 6,070 | 40.18% |
+| Not started | 6,066 | 40.15% |
 | **Total** | **15,107** | |
 
-Code matched: 1,485,520 of 3,330,616 bytes (44.60%).
+Code matched: 1,485,912 of 3,330,616 bytes (44.61%).
 
 ## Per-file summary
 
@@ -1139,6 +1139,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267EC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267F58` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267FE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00268240` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
@@ -13013,7 +13017,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00267EC8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::ErrorEvent::clone(void) const` | Matching | 95.00% | 96 |
 
 ### `_Unknown/func_00267F28`
 
@@ -13021,7 +13029,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00267F58`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::BuddyErrorEvent::clone(void) const` | Matching | 95.00% | 96 |
 
 ### `_Unknown/func_00267FB8`
 
@@ -13029,7 +13041,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00267FE8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::NetErrorEvent::clone(void) const` | Matching | 95.00% | 96 |
 
 ### `_Unknown/func_00268048`
 
@@ -13049,7 +13065,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00268240`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::AcctTooYoungEvent::clone(void) const` | Matching | 99.23% | 104 |
 
 ### `_Unknown/func_00268308`
 

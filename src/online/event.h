@@ -35,6 +35,34 @@ public:
     /* 0x8 */ int Error;
 };
 
+// Clones as a plain ErrorEvent (its clone builds one: same vtable 0x00481290 and type). Size 0xC.
+class BuddyErrorEvent : public ErrorEvent {
+public:
+    BuddyErrorEvent(int error) : ErrorEvent(error) {}
+    virtual ~BuddyErrorEvent();
+    virtual Event* clone() const;
+};
+
+// A network error (type 0x116) with its error code. Size 0xC.
+class NetErrorEvent : public Event {
+public:
+    NetErrorEvent(int error) : Event(0x116), Error(error) {}
+    virtual ~NetErrorEvent();
+    virtual Event* clone() const;
+
+    /* 0x8 */ int Error;
+};
+
+// A login refused because the account holder is too young: an ErrorEvent whose code is 'tooy'. Size 0x10.
+class AcctTooYoungEvent : public ErrorEvent {
+public:
+    AcctTooYoungEvent(int value) : ErrorEvent('tooy'), Unknown0C(value) {}
+    virtual ~AcctTooYoungEvent();
+    virtual Event* clone() const;
+
+    /* 0xC */ int Unknown0C;
+};
+
 // A news event (type 0xE2). Size 0xC.
 class NewsEvent : public Event {
 public:
