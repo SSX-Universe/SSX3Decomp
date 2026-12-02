@@ -30,6 +30,7 @@ public:
     void scanLocations();
     // Marks the sections found in the big file; false if it couldn't be read.
     bool checkLocation(int count, cWorld::tWorldSectionScan* sections, const char* bigFile);
+    bool checkLocation(const char* file, const char* bigFile);
     // Whether a location can start a world circuit or big mountain run.
     bool testWCBAMStartLocation(eBELocationID location);
     int getNextWCBAMStartLocation(int location);
