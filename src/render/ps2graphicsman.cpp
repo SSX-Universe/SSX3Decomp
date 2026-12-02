@@ -1185,9 +1185,27 @@ INCLUDE_ASM("render/ps2graphicsman", func_00385EB0);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00386128);
 
-INCLUDE_ASM("render/ps2graphicsman", func_003865D8);
+INCLUDE_ASM("render/ps2graphicsman", func_003865D8__FP19tUnknownGarbageNodePP19tUnknownGarbageNode);
+#ifdef SKIP_ASM
+void func_003865D8(tUnknownGarbageNode* node, tUnknownGarbageNode** head)
+{
+    node->mNext = *head;
+    *head = node;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003865E8);
+INCLUDE_ASM("render/ps2graphicsman", func_003865E8__FP19tUnknownGarbageNode);
+#ifdef SKIP_ASM
+void func_003865E8(tUnknownGarbageNode* node)
+{
+    tUnknownGarbageNode* next;
+    while (node) {
+        next = node->mNext;
+        delete node;
+        node = next;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00386640__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
