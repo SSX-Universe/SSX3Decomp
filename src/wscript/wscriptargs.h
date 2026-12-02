@@ -33,6 +33,28 @@
         arg->getData(buffer + index * 4, (types)[index]);           \
     }
 
+// CameraShakeFunc's arguments (PSP layout). Size 0x14.
+struct tCameraShakeData {
+    tCameraShakeData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tCameraShakeData(int type, int proximity, tResourceID instId, float scale, const WScriptNullType& null)
+    {
+        Type = type;
+        Proximity = proximity;
+        InstId = instId;
+        Scale = scale;
+        Null = null;
+    }
+
+    /* 0x0 */ int Type;
+    /* 0x4 */ int Proximity; // shake by distance from InstId
+    /* 0x8 */ tResourceID InstId;
+    /* 0xC */ float Scale;
+    /* 0x10 */ WScriptNullType Null;
+};
+
 // RailFunc's arguments (PSP layout). Size 0xC.
 struct tRailData {
     tRailData()

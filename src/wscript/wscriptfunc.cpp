@@ -35,6 +35,8 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "bx/memman.h"
+#include "camera/camera.h"
+#include "ai/player.h"
 #include "object/movenode.h"
 #include "object/modifierblock.h"
 
@@ -1512,7 +1514,58 @@ luno::cLunoVar CameraFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", cameraShake__FiiP15tInstanceRecordf);
+INCLUDE_ASM("wscript/wscriptfunc", CameraShakeFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Shakes the local players' cameras (the PSP's inline cameraShake): by their distance from inst when there is one,
+// otherwise only the camera of the being's own rider.
+static inline void cameraShake(int being, int type, tInstanceRecord* inst, float scale)
+{
+    if (type >= 0 && type < 1) {
+        static eCamShakeType sShakeTypes[] = {eCST_Avalanche};
+        cGame* game = SSXApp->getGame();
+        int numPlayers = game->getAI()->getNumPlayers();
+        if (inst != 0) {
+            for (int i = 0; i < numPlayers; i++) {
+                const t4Vector& pos = game->getAI()->getPlayer(i)->getPosition();
+                cInstanceNode* node = inst->m_pActiveNode;
+                const t4Matrix* transform = node != 0 ? node->getRootTransform() : &inst->m_fmTransform;
+                float dist = ~(pos - transform->getOffset());
+                int view = game->getAI()->getPlayer(i)->getViewIndex();
+                if (game->getAI()->getPlayer(i)->isLocal()) {
+                    game->getViewMan()->getView(view)->shakeCamera(sShakeTypes[type], 1.0f, dist * scale);
+                }
+            }
+        } else {
+            for (int i = 0; i < numPlayers; i++) {
+                if (game->getAI()->getPlayer(i)->getAIIndex() == being) {
+                    int view = game->getAI()->getPlayer(i)->getViewIndex();
+                    if (game->getAI()->getPlayer(i)->isLocal()) {
+                        game->getViewMan()->getView(view)->shakeCamera(sShakeTypes[type], 1.0f, 0.0f);
+                    }
+                    break;
+                }
+            }
+        }
+    }
+}
+
+luno::cLunoVar CameraShakeFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tCameraShakeData sDefaults = tCameraShakeData(0, 1, tResourceID::Invalid(), 1.0f, WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+                                                luno::kLunoVarFloat};
+    tCameraShakeData data;
+    tCameraShakeData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tInstanceRecord* inst = 0;
+    if (params->Proximity != 0) {
+        inst = GetScriptInstance(params->InstId);
+    }
+    cameraShake(cWScriptMan::TheWScriptMan->Being, params->Type, inst, params->Scale);
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", AddMagnetFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
