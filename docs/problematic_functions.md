@@ -1421,3 +1421,8 @@ verified). Frame is 0x110 against retail 0xD0 and we are 7 instructions longer: 
 and merges the Q store / updateOrientationImplicit / doChangeFakie tail of the first two. Nested scopes (shared slots,
 85.6%, frame 0xB0), one shared `rotated` + `t` (frame 0xD0 but cross-jumps the first block away, 83.9%) and one `t` with two
 `rotated` (0xE0) were tried.
+## shape/cmn/shpgetoffset: swizzle offset code (partials)
+- func_003B42B0 (99.65%): the 4-bit offset. Same instructions; the only difference is that two independent andi (y & 0x70, y & 2) swap places. Written in the DevvyDont statement order (pairSwap, lo, lx, then y, x reassigned).
+- func_003B4338 (57%): the 8-bit offset. Same operations, but GCC schedules the y/x term loads and the register assignment differently (retail also copies both arguments with daddu first). DevvyDont needs a register pin for it; we do not use one.
+- func_003B43C0 (58%): the 16-bit offset (retail branches on page x < width / 128 with a delay-slot add). Same arithmetic; scheduling and registers differ.
+- func_003B3E40 (80.9%) and func_003B4010 (79.8%): the shape pixel offset and pixel address. Logic checked branch by branch against the asm; retail keeps the shape pointer in s2 with x and y in s4/s5 and the working copies in s6/s7, and keeps a second copy of the type byte; our allocator numbers them differently and one block of the 0x60 (DXT) path is scheduled differently. Tried locals declared before/after the depth call, a ternary or an if for bpp (the ternary matches retail movn/movz).
