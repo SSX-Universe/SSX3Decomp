@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,368 | 55.39% |
+| Matching | 8,369 | 55.40% |
 | Partial | 246 | 1.63% |
-| Not started | 6,493 | 42.98% |
+| Not started | 6,492 | 42.97% |
 | **Total** | **15,107** | |
 
-Code matched: 1,322,496 of 3,330,616 bytes (39.71%).
+Code matched: 1,322,824 of 3,330,616 bytes (39.72%).
 
 ## Per-file summary
 
@@ -64,7 +64,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 47 | 1 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
-| `fe/debugfe` | 46 | 0 | 7 | 53 |
+| `fe/debugfe` | 47 | 0 | 6 | 53 |
 | `render/bxps2tex` | 42 | 4 | 3 | 49 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `fe/fefullkeyboard` | 44 | 1 | 4 | 49 |
@@ -24343,13 +24343,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-46 matching, 0 partial, 7 not started (53 total)
+47 matching, 0 partial, 6 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cTrackFileMan::getNextWCBAMStartLocation(int)` | Matching | 100.00% | 144 |
 | `cTrackFileMan::legalTrackMode(int, eBEGameMode)` | Matching | 100.00% | 200 |
 | `cTrackFileMan::getNextLocation(int, eBEGameMode)` | Matching | 100.00% | 168 |
+| `cTrackFileMan::checkLocation(char const *, char const *)` | Matching | 100.00% | 328 |
 | `cTrackFileMan::checkLocation(int, cWorld::tWorldSectionScan *, char const *)` | Matching | 100.00% | 592 |
 | `cBackgroundMan::cBackgroundMan(void)` | Matching | 100.00% | 24 |
 | `cDebugLobbyScreen::func_0017E368` | Matching | 100.00% | 80 |
