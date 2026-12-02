@@ -9,6 +9,7 @@ class cFEStateSelectMultiplayerMode : public cFEState {
 public:
     virtual ~cFEStateSelectMultiplayerMode();
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
 };
 
 #endif /* FE_FESTATESELECTMULTIPLAYERMODE_H */

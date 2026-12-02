@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,774 | 58.08% |
+| Matching | 8,782 | 58.13% |
 | Partial | 302 | 2.00% |
-| Not started | 6,031 | 39.92% |
+| Not started | 6,023 | 39.87% |
 | **Total** | **15,107** | |
 
-Code matched: 1,488,808 of 3,330,616 bytes (44.70%).
+Code matched: 1,489,416 of 3,330,616 bytes (44.72%).
 
 ## Per-file summary
 
@@ -563,7 +563,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cMemCard_CreateInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMemCard_DeleteInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMenuItem_zeroValue` | 1 | 0 | 0 | 1 |
+| `_Unknown/cMoveNode_getMaterialBlock` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_getParentMesh` | 1 | 0 | 0 | 1 |
+| `_Unknown/cMoveNode_getTextureMat` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_getTransformModifier` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_hasMaterialBlock` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_hasTextureMat` | 1 | 0 | 0 | 1 |
@@ -914,6 +916,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0015C7D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C7E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C808` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0016B150` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00177650` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00177E28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00178F58` | 1 | 0 | 0 | 1 |
@@ -942,6 +945,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001A03C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A1CB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001A30F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3218` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3300` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A0` | 1 | 0 | 0 | 1 |
@@ -961,6 +965,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DAE20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB2B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB718` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DC9D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DCA40` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DCA80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCC08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCC40` | 1 | 0 | 0 | 1 |
@@ -1170,6 +1177,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00270F78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00280640` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002808D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00283C30` | 1 | 0 | 0 | 1 |
@@ -3548,7 +3556,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cMoveNode_getMaterialBlock`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMoveNode::getMaterialBlock(void) const` | Matching | 100.00% | 64 |
 
 ### `_Unknown/cMoveNode_getParentMesh`
 
@@ -3560,7 +3572,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cMoveNode_getTextureMat`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMoveNode::getTextureMat(t4Matrix &) const` | Matching | 95.00% | 80 |
 
 ### `_Unknown/cMoveNode_getTransformModifier`
 
@@ -7580,7 +7596,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0016B150`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptRelativeAlgorithm::snapCurrent` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_0016B180`
 
@@ -8420,7 +8440,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001A30F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateSelectMultiplayerMode::onWidgetCreate(cUIThing *)` | Matching | 95.38% | 104 |
 
 ### `_Unknown/func_001A3160`
 
@@ -8700,15 +8724,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DC9D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFont::textf(float, float, float, float, char const *, ...)` | Matching | 100.00% | 112 |
 
 ### `_Unknown/func_001DCA40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFont::centertextf(float, float, char const *, ...)` | Matching | 100.00% | 64 |
 
 ### `_Unknown/func_001DCA80`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFont::righttextf(float, float, char const *, ...)` | Matching | 100.00% | 64 |
 
 ### `_Unknown/func_001DCAC0`
 
@@ -13420,7 +13456,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00270F78`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cReplay::purgeSaveSpace` | Matching | 94.44% | 72 |
 
 ### `_Unknown/func_00280640`
 
