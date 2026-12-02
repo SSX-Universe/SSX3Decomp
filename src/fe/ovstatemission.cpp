@@ -58,7 +58,7 @@ void cOVState_BIGCHALLENGE_START::onWidgetCreate(cUIThing* thing)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatemission", func_001F7548);
+INCLUDE_ASM("fe/ovstatemission", getChallengeData__27cOVState_BIGCHALLENGE_START);
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetMenu__27cOVState_BIGCHALLENGE_STARTP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -115,7 +115,7 @@ void cOVState_BIGCHALLENGE_FAIL::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatemission", func_001F7738);
+INCLUDE_ASM("fe/ovstatemission", getChallengeData__26cOVState_BIGCHALLENGE_FAIL);
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetCreate__26cOVState_BIGCHALLENGE_FAILP8cUIThing);
 #ifdef SKIP_ASM

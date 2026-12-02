@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "ovstateeventresults.h"
+#endif
 #include "ui/uiicon.h"
 #include <stdarg.h>
 #include "bx/hashname.h"
@@ -46,9 +49,7 @@ cOVState_HEAT_STANDINGS::~cOVState_HEAT_STANDINGS()
 
 INCLUDE_ASM("fe/ovstatehud", __23cOVState_HEAT_STANDINGSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-cOVState_HEAT_STANDINGS::cOVState_HEAT_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
-{
-}
+// Emitted by #pragma implementation: cOVState_HEAT_STANDINGS::cOVState_HEAT_STANDINGS(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", _$_24cOVState_FINAL_STANDINGS);
@@ -60,9 +61,7 @@ cOVState_FINAL_STANDINGS::~cOVState_FINAL_STANDINGS()
 
 INCLUDE_ASM("fe/ovstatehud", __24cOVState_FINAL_STANDINGSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-cOVState_FINAL_STANDINGS::cOVState_FINAL_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
-{
-}
+// Emitted by #pragma implementation: cOVState_FINAL_STANDINGS::cOVState_FINAL_STANDINGS(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473ED8);
@@ -74,9 +73,7 @@ cUnknownOVState473ED8::~cUnknownOVState473ED8()
 
 INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473ED8P9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-cUnknownOVState473ED8::cUnknownOVState473ED8(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
-{
-}
+// Emitted by #pragma implementation: cUnknownOVState473ED8::cUnknownOVState473ED8(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473E00);
@@ -88,11 +85,7 @@ cUnknownOVState473E00::~cUnknownOVState473E00()
 
 INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473E00P9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-cUnknownOVState473E00::cUnknownOVState473E00(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
-{
-    Unknown0A0 = 1;
-    setHashName(GetHashValue32("finishov"));
-}
+// Emitted by #pragma implementation: cUnknownOVState473E00::cUnknownOVState473E00(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473D28);
@@ -104,11 +97,7 @@ cUnknownOVState473D28::~cUnknownOVState473D28()
 
 INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473D28P9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-cUnknownOVState473D28::cUnknownOVState473D28(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
-{
-    Unknown0A0 = 1;
-    setHashName(GetHashValue32("finishov"));
-}
+// Emitted by #pragma implementation: cUnknownOVState473D28::cUnknownOVState473D28(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473C50);
@@ -120,9 +109,7 @@ cUnknownOVState473C50::~cUnknownOVState473C50()
 
 INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473C50P9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-cUnknownOVState473C50::cUnknownOVState473C50(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
-{
-}
+// Emitted by #pragma implementation: cUnknownOVState473C50::cUnknownOVState473C50(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", __19cOVStateHiScoreList);

@@ -8,36 +8,44 @@
 // The pause menus. Each one fills in its option list and menu type, then runs the template's setup.
 class cOVState_PAUSE_COMPETE : public cOVTemplate_PauseMenu {
 public:
+    cOVState_PAUSE_COMPETE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
 
 class cOVState_PAUSE_BIGCHAL : public cOVTemplate_PauseMenu {
 public:
+    cOVState_PAUSE_BIGCHAL(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     virtual ~cOVState_PAUSE_BIGCHAL();
     void onCreateScreen();
 };
 
 class cOVState_PAUSE_FREERIDE : public cOVTemplate_PauseMenu {
 public:
+    cOVState_PAUSE_FREERIDE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
 
 class cOVState_PAUSE_SPOKE : public cOVTemplate_PauseMenu {
 public:
+    cOVState_PAUSE_SPOKE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
 
 class cOVState_PAUSE_ONLINE : public cOVTemplate_PauseMenu {
 public:
+    cOVState_PAUSE_ONLINE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
 
 class cUIPair;
 class cUIListBox;
 
-class cOVState_PAUSE_OPTIONS : public cOVTemplate_PauseMenu {
+class cOVState_PAUSE_OPTIONS : public cOVState {
 public:
+    cOVState_PAUSE_OPTIONS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cOVState_PAUSE_OPTIONS();
+    virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onUpdate();
     void onPreRender2D();
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
@@ -48,6 +56,7 @@ public:
 // PSP layout: derives from cOVState directly (members 0xC further on in the PS2; PS2 bools are 4 bytes).
 class cOVState_PAUSE_ONLINE_ERROR : public cOVState {
 public:
+    cOVState_PAUSE_ONLINE_ERROR(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { mbShouldDisplayAuxInfo = true; miStartPingTick = 0; }
     virtual ~cOVState_PAUSE_ONLINE_ERROR();
     virtual void onCreateScreen();
     void displayPingTimedOut();
@@ -68,6 +77,7 @@ public:
 
 class cOVState_PAUSE_QUICKPLAY : public cOVTemplate_PauseMenu {
 public:
+    cOVState_PAUSE_QUICKPLAY(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
 

@@ -9,6 +9,28 @@ class cUIThing;
 class cGame;
 class cReplayFramePtr;
 
+// The game-flow states (PSP names and values; cOVStateManager::gotoOverlay confirms PreEvent 2 and PostEvent 7).
+enum eGFState {
+    kGFSM_Null = 0,
+    kGFSM_EventStart = 1,
+    kGFSM_PreEvent = 2,
+    kGFSM_Gate = 3,
+    kGFSM_Riding = 4,
+    kGFSM_Finishline = 5,
+    kGFSM_End = 6,
+    kGFSM_PostEvent = 7,
+    kGFSM_EndWait = 8,
+    kGFSM_TransportWait = 9,
+    kGFSM_TrackStart = 10,
+    kGFSM_SectionLoad = 11,
+    kGFSM_Podium = 12,
+    kGFSM_NextHeat = 13,
+    kGFSM_UserSelect = 14,
+    kGFSM_SessionTeleport = 15,
+    kGFSM_ReplayStart = 16,
+    kGFSM_NumStates = 17,
+};
+
 // Base class of the game states. Virtual slots (from scripts/vtable_slots.py): 1 destructor, 2 preloadInit,
 // 3 preloadUpdate, 4 preloadCancel, 5 gainFocus, 6 update, 7 loseFocus, 8 isPreloadComplete, 9 onWidgetEvent.
 // The vtable pointer sits at 0xC, after the data members.

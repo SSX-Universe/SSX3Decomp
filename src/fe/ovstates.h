@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uistate.h"
+#include "main/gamestate.h"
 #include <string.h>
 
 class cUIThing;
@@ -43,13 +44,17 @@ public:
     static void update(); // PSP name
     static void addPDATemplate();
     static void removePDATemplate();
+    static void gotoOverlay(eGFState state); // PSP name
     static void triggerOverlay(tOVStateEnum state);
+    // Unnamed (see docs/unnamed_symbols.md): builds an overlay like triggerOverlay and pushes it as a popup.
+    static void func_0020BAB8(tOVStateEnum state);
     // Unnamed (see docs/unnamed_symbols.md): opens the pause menu (tells the other console in a network game).
     static void func_0020CA10();
     static void setStatus(tOVManagerStatus status) { mStatus = status; }
 
     static cPDATemplate* mpPDATemplate;
     static tOVManagerStatus mStatus; // gp-0x9F4
+    static bool mShowPeakPassOverlay; // PSP name; gp-0x9EC
     static int mIsPauseDialog; // PSP name (a bool there); a word on the PS2, gp-0x9E8
     static int mMiscData; // PSP name, by the PSP statics' order: gotoNextOverlay switches on it
 };
@@ -89,18 +94,94 @@ public:
 // The yes/no dialog overlay. Only what decompiled code uses is declared.
 class cOVTemplate_Dialog : public cOVState {
 public:
+    cOVTemplate_Dialog(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
     /* 0x9C */ int mDialogType; // PSP 0x90
 };
 
+// The dialog overlays (PSP names). cOVStateManager::triggerOverlay builds them in the PSP's order, and the
+// dialog types they set match the PSP constructors (RESTART 0, QUIT 1, GIVEUP 5, SAVEPROMPT 6). Retail vtables:
+// RESTART 0x004749D0, QUIT 0x004748F8, RESTARTCHALLENGE 0x00474820, QUITCHALLENGE 0x00474748,
+// QUITCOMPETITION 0x00474670, GIVEUP 0x00474598, SAVEPROMPT 0x004744C0.
+class cOVState_RESTART : public cOVTemplate_Dialog {
+public:
+    cOVState_RESTART(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 0; }
+    virtual ~cOVState_RESTART();
+};
+
+class cOVState_QUIT : public cOVTemplate_Dialog {
+public:
+    cOVState_QUIT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 1; }
+    virtual ~cOVState_QUIT();
+};
+
+class cOVState_RESTARTCHALLENGE : public cOVTemplate_Dialog {
+public:
+    cOVState_RESTARTCHALLENGE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id)
+    {
+        mDialogType = 2;
+    }
+    virtual ~cOVState_RESTARTCHALLENGE();
+};
+
+class cOVState_QUITCHALLENGE : public cOVTemplate_Dialog {
+public:
+    cOVState_QUITCHALLENGE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id)
+    {
+        mDialogType = 3;
+    }
+    virtual ~cOVState_QUITCHALLENGE();
+};
+
+class cOVState_QUITCOMPETITION : public cOVTemplate_Dialog {
+public:
+    cOVState_QUITCOMPETITION(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id)
+    {
+        mDialogType = 4;
+    }
+    virtual ~cOVState_QUITCOMPETITION();
+};
+
+class cOVState_GIVEUP : public cOVTemplate_Dialog {
+public:
+    cOVState_GIVEUP(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 5; }
+    virtual ~cOVState_GIVEUP();
+};
+
+class cOVState_SAVEPROMPT : public cOVTemplate_Dialog {
+public:
+    cOVState_SAVEPROMPT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 6; }
+    virtual ~cOVState_SAVEPROMPT();
+};
+
+// An overlay with no virtual functions of its own besides its destructor (unnamed; retail vtable 0x00474B80).
+// cOVStateManager::triggerOverlay builds it for state 0xE.
+class cUnknownOVState474B80 : public cOVState {
+public:
+    cUnknownOVState474B80(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    virtual ~cUnknownOVState474B80();
+};
+
+// An overlay built by cOVStateManager::triggerOverlay for state 0x28 (unnamed; retail vtable 0x00473248, size
+// 0xE4). Only what decompiled code uses is declared.
+class cUnknownOVState473248 : public cOVState {
+public:
+    cUnknownOVState473248(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    virtual ~cUnknownOVState473248();
+
+    /* 0x9C */ char Unknown9C[0x48];
+};
+
 // An overlay with no state of its own (name from the July 17 prototype). Only what decompiled code uses is
 // declared.
 class cOVTemplate_Simple : public cOVState {
 public:
+    cOVTemplate_Simple(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
@@ -109,10 +190,12 @@ public:
 // The replay overlay. Only what decompiled code uses is declared.
 class cOVState_REPLAY : public cOVState {
 public:
+    cOVState_REPLAY(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cOVState_REPLAY();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* thing);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    virtual bool onInputBegin(cUIInput* input);
     virtual void onUpdate();
     void setupTicker();
     void setupCameraName();
@@ -129,6 +212,7 @@ public:
 // The top times overlay. Only what decompiled code uses is declared.
 class cOVState_TOPTIMES : public cOVState {
 public:
+    cOVState_TOPTIMES(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cOVState_TOPTIMES();
     virtual void onWidgetCreate(cUIThing* thing);
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);

@@ -1,13 +1,14 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "ovstaterewardslist.h"
+#endif
 #include "fe/ovstateautosave.h"
 #include "fe/ovstaterewardslist.h"
 #include "fe/ovstatetrophy.h"
 
 INCLUDE_ASM("fe/ovstateautosave", __16cOVState_REWARDSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-cOVState_REWARDS::cOVState_REWARDS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
-{
-}
+// Emitted by #pragma implementation: cOVState_REWARDS::cOVState_REWARDS(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
 INCLUDE_ASM("fe/ovstateautosave", _$_17cOVState_AUTOSAVE);

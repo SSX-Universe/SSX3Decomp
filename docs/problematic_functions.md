@@ -331,6 +331,15 @@ at the end. Tried: a switch on cases 2-5 (compare tree), `event >= 2 && event <=
 forms as ternaries, early returns, if/else, and with or without a `result` local (best: a local initialised
 to 0 and assigned the ternary).
 
+## fe/ovstates: gotoOverlay__15cOVStateManager8eGFState (95.05%)
+
+Same behaviour; only the post-event "start the auto replay unless the event is 6-11" test differs. Retail
+evaluates it as a short-circuit chain into a0 (`xori`/`beqz` per value, `sltu a0, zero, v0` last); ours either
+folds it into a range test or builds it branchless with `movz`. Tried: `!=` and `==` chains (with `!`, a `skip`
+bool, an int flag, a ternary, nested ifs), a switch with cases 6-11, six separate ifs on a bool (closest),
+comparing `newRace.cGameEvent` or `race->getGameEvent()` each time (gives the chain but keeps the interface
+pointer in an extra saved register), and a char or enum local.
+
 ## object/movenode: __11cObjectNodeiP15tInstanceRecordib (94.30%)
 Retail tests `(m_iFlags & 3) == 3` and then reloads `Instance` for the store; ours keeps it in a register, so
 we are one instruction short. The PSP build tests the two bits separately, as the C++ does now. Tried: nested
@@ -1209,13 +1218,6 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   func_001AC408 (cFEUseExistingAccount, 90%) has the same shape. The callees return bool and match, so their types
   were not changed.
 - **Tried:** case orders and `break` for 0x19; plain `&&` and stepwise `ok = ...; if (ok) ok = ...` for the chains.
-## fe/ovstates: onWidgetMenu__18cOVTemplate_DialogP7cUIMenuUiUi
-
-- **Best:** 57.3% (switch with cases 8 and 9 returning 0x100, else 0x101).
-- **Differs:** retail: `v0 = 0x101; if (event < 10) v0 = event < 8 ? 0x101 : 0x100` with two sltiu and a movn
-  in one block; GCC gives a range test with a separate return.
-- **Tried:** ==10 then ==8 (4%), early return for >= 10 (25%), result variable with a nested conditional (45%),
-  switch (57%).
 ## bx/cubicspline: evaluate__15cCSICubicSplinef
 
 - **Best:** 91.1% (`dx = x - X0; dx2 = dx * dx; return dx * A * dx2 + (C * dx + D + B * dx2);`).

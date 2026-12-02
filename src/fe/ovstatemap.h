@@ -75,8 +75,9 @@ public:
     int onWidgetEvent(cUIThing* widget, unsigned int event);
     // Hides the map as the screen starts to leave (PSP name).
     void setupScreenExit();
-    // Unnamed (see docs/unnamed_symbols.md): takes the peak from the race location unless a peak event is selected.
-    static void func_002006B8();
+    // Takes the peak from the race location unless a peak event is selected (PSP name: the PSP's
+    // cOVState_TRANSPORT constructor calls it on its map, as retail's inlined one does).
+    void init();
     void setWidgetHiliteColor(cUIText* text, bool hilite);
     bool onInputBegin(cUIInput* input);
     void onInputAlways(cUIInput* input);
@@ -132,6 +133,7 @@ public:
 // Retail vtable 0x004733F8.
 class cOVState_TRANSPORT : public cOVState {
 public:
+    cOVState_TRANSPORT(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { mMap.init(); }
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
     virtual void onGainFocus(cUIState* state);
