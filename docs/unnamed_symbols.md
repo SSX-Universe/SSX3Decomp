@@ -705,3 +705,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `0x0021E7E0` `cOVStateHUD1P::func_0021E7E0(const tARGB&, t2Vector&, t2Vector&, float phase, float sx, float sy, float alphaMin, float alphaMax)` (fe/ovstatehud): draws the HUD glow texture as a pulsing nine-slice halo (alpha follows a triangle of phase, box grown about its centre). No PSP name (the PSP cOVStateHUD1P has no glow method); callers are renderRank and onRender2D.
 - `0x0021EA00` `cOVStateHUD1P::func_0021EA00(const tARGB&, t2Vector&, float width, float height, float u0, float v0, float u1, float v1)` (fe/ovstatehud): draws one glow column (one quad, or three rows when taller than 72) through GraphicsMan slot 71; helper of #above.
 - fe/fefullkeyboard: `func_001CC6E8__14cKeyboardPopupc` (0x001CC6E8) selects the key that types a given character (backtick gives the tilde key; `*` and a lone `@` are skipped) and returns whether allowSelection took it; called by onInputBegin. No PSP counterpart found yet, so no PSP name.
+
+## render/screentint thunder flag (2026-12-02, manager)
+- `D_004A46B4`: a file static of render/screentint (PSP 0x4ED214, no name in the map). cScreenTint::PlayThunder sets it to -1 when it queues a thunder clap and only fires while it's 0; something else clears it.

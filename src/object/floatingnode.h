@@ -55,6 +55,7 @@ public:
     void* getNodeState();
     bool hasBoundBox();
     bool hasAnimMats() const;
+    const tBoundBox* getBoundBox() const;
 
     /* 0x74 */ t4Matrix* AnimMats;
     /* 0x78 */ tFloatBoundBoxInfo* Info;
