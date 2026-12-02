@@ -5780,6 +5780,7 @@ func_0028E068__9cSSXAudio = 0x0028E068; //type:func
 func_0028E088__9cSSXAudioP16cMonitorInstance = 0x0028E088; //type:func
 func_0028E100__9cSSXAudio = 0x0028E100; //type:func
 func_0028E510__9cSSXAudioP16cMonitorInstance = 0x0028E510; //type:func
+func_0028E548__9cSSXAudioP16cMonitorInstance = 0x0028E548; //type:func
 func_0028E888__9cSSXAudio = 0x0028E888; //type:func
 func_0028E8C0__9cSSXAudioii = 0x0028E8C0; //type:func
 func_0028EF90__9cSSXAudio = 0x0028EF90; //type:func
