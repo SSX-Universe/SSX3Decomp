@@ -12,6 +12,7 @@ class cUIEngine;
 class cFEStateLodgeRiderDetail : public cFEState {
 public:
     cFEStateLodgeRiderDetail(cUIEngine* engine);
+    virtual ~cFEStateLodgeRiderDetail();
     virtual void onPreRender2D();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual void onCreateScreen();

@@ -8,6 +8,7 @@
 // The front end's event selection screen, built on the world map template (PSP names).
 class cFEStateEventSelect : public cFEState {
 public:
+    virtual ~cFEStateEventSelect();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual bool onGainTransition(bool gained);

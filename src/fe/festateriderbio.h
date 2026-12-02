@@ -8,6 +8,7 @@
 // decompiled code are declared.
 class cFEStateRiderBio : public cFEState {
 public:
+    virtual ~cFEStateRiderBio();
     virtual void onCreateScreen();
     // Unnamed; see docs/unnamed_symbols.md.
     void func_00190A08();

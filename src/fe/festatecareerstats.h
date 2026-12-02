@@ -12,6 +12,7 @@ class cUIEngine;
 class cFEStateCareerStats : public cFEState {
 public:
     cFEStateCareerStats(cUIEngine* engine);
+    virtual ~cFEStateCareerStats();
     virtual bool onGainTransition(bool firstTime);
     virtual void onGainFocus(cUIState* previous);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);

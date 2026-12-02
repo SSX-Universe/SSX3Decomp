@@ -901,7 +901,7 @@ void cFEStateOptionsHUD::updateWidget()
 
 INCLUDE_ASM("fe/festateoptions", __25cFEStateOptionsControllerP9cUIEngine);
 #ifdef SKIP_ASM
-cFEStateOptionsController::cFEStateOptionsController(cUIEngine* engine) : cUIState(engine)
+cFEStateOptionsController::cFEStateOptionsController(cUIEngine* engine) : cFEState(engine)
 {
     setHashName(0x1F);
     mVibrateOn = 0;

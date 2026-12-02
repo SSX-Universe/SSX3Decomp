@@ -26,6 +26,7 @@ public:
 class cFEStateOptionsSound : public cFEState {
 public:
     cFEStateOptionsSound(cUIEngine* engine);
+    virtual ~cFEStateOptionsSound();
     virtual void onLoseFocus(cUIState* state);
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
@@ -38,9 +39,10 @@ public:
 };
 
 // The controller options screen (PSP class). Only what decompiled code uses is declared.
-class cFEStateOptionsController : public cUIState {
+class cFEStateOptionsController : public cFEState {
 public:
     cFEStateOptionsController(cUIEngine* engine);
+    virtual ~cFEStateOptionsController();
     virtual void onLoseFocus(cUIState* state);
     virtual void onDestroyScreen();
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
@@ -63,6 +65,7 @@ public:
 class cFEStateOptionsGame : public cFEState {
 public:
     cFEStateOptionsGame(cUIEngine* engine);
+    virtual ~cFEStateOptionsGame();
     virtual void onLoseFocus(cUIState* state);
     virtual void onGainFocus(cUIState* state);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
@@ -82,6 +85,7 @@ public:
 class cFEStateOptionsHUD : public cFEState {
 public:
     cFEStateOptionsHUD(cUIEngine* engine);
+    virtual ~cFEStateOptionsHUD();
     virtual void onLoseFocus(cUIState* state);
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
@@ -158,6 +162,7 @@ public:
 class cFEStateOptions : public cFEState {
 public:
     cFEStateOptions(cUIEngine* engine, bool resetSelection);
+    virtual ~cFEStateOptions();
     virtual bool onInputBegin(cUIInput* input);
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);

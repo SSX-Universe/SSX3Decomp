@@ -17,6 +17,7 @@ void func_00183D08(cUIThing* thing, const cTextureElement* element, float scale)
 class cFEStateCheatCharSelect : public cFEState {
 public:
     cFEStateCheatCharSelect(cUIEngine* engine, cUIState* parentState, char userNum, int character);
+    virtual ~cFEStateCheatCharSelect();
     virtual void onCreateScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     // Shows the six pictures that the menu is scrolled to (PSP name).
@@ -42,6 +43,7 @@ public:
 class cFEStateCharSetup : public cFEState {
 public:
     cFEStateCharSetup(cUIEngine* engine, char userNum);
+    virtual ~cFEStateCharSetup();
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onDestroyScreen();
@@ -75,6 +77,7 @@ public:
 class cFEStateUberTrick : public cFEState {
 public:
     cFEStateUberTrick(cUIEngine* engine, char userNum);
+    virtual ~cFEStateUberTrick();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
     virtual void onGainFocus(cUIState* state);
