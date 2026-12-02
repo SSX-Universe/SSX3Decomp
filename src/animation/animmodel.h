@@ -32,6 +32,15 @@ inline void tquat::rotate(const t4Vector& axis, float angle)
     *this = *this * tQuaternion(c, s * axis.x, s * axis.y, s * axis.z);
 }
 
+// The same turn applied on the left (PSP tquat::prerotate).
+inline void tquat::prerotate(const t4Vector& axis, float angle)
+{
+    float s;
+    float c;
+    EA::Math::fSinCos(angle * 0.5f, s, c);
+    *this = tQuaternion(c, s * axis.x, s * axis.y, s * axis.z) * *this;
+}
+
 // Turns the pose by angle about axis (PSP tPose::rotate). The two quaternion locals give retail copies.
 inline void tPose::rotate(const t4Vector& axis, float angle)
 {

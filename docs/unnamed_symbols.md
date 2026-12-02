@@ -235,9 +235,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   index), so the PS2 version is the board-only form under another name.
 - bx/math3d: `func_0031B6C8` (matrix inverse: det4x4, adjoint, scale by 1/det with VU0),
   `func_0031B7A8` (matrix to quaternion, the rotation part of the matrix-to-pose conversion, declared in bx/math3d.h; the tPose(const t4Matrix&) ctor at 0x31B748
-  copies row 3 and calls it), `func_0031B9B0` and `func_0031BB30`
-  (quaternion slerps: fASin + fSinCos), `func_0031BCB0` (a slerp using fASin and fSin). The PSP has no out-of-line
-  copies to name them from.
+  copies row 3 and calls it), `func_0031B9B0` and `func_0031BB30` are now tquat::rotateto and prerotateto (rotate/prerotate inlined) and `func_0031BCB0` is tquat::slerp(float, const tquat&) const, named from the PSP.
 - ai/control/prewindcontrol: `D_0043D788` is a table of tAIAnimID (rows of 5 ids, 9 rows) that cPrewindControl::setupPrewind takes on
   the PS2; update and gainFocus pass it.
 - visualfx/transitionman: `D_004A3B1C` is the small-data word cTransitionObj::operator new returns when all four buffers
