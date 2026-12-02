@@ -35,6 +35,7 @@ public:
     virtual bool hasAnimMats() const;
     virtual const t4Matrix* getAnimMats();
     virtual float getAnimFrame() const;
+    virtual void makeAnimMats(const t4Matrix* root, t4Matrix* mats);
 
     // PSP inline.
     void clearFrameEvent()
@@ -49,6 +50,7 @@ public:
     void setAnimMeshCache();
     void calcPosition(tInstanceRecord* instance, int mesh, t4Vector& position);
     void updateMeshVelocity();
+    const t4Matrix* getFrameMat(int index) const; // PSP name
     void updateIntersectInfo(tIntersectInfo& info);
     bool frameUpdate();
 
