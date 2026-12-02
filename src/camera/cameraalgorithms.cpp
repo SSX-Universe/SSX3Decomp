@@ -172,9 +172,9 @@ t4Vector cCameraJitterer::getPositionalJitter(float heading, float pitch)
 }
 #endif
 
-INCLUDE_ASM("camera/cameraalgorithms", func_001603F0__15cCameraJitterer);
+INCLUDE_ASM("camera/cameraalgorithms", getRollJitter__15cCameraJitterer);
 #ifdef SKIP_ASM
-float cCameraJitterer::func_001603F0()
+float cCameraJitterer::getRollJitter()
 {
     if (RollJitterFactor == 0.0f) {
         return 0.0f;

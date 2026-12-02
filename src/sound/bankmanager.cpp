@@ -78,10 +78,10 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
     case 7: {
         int newSize = func_003B6528(mBankHandle);
         if (mAllocLocation == 2) {
-            func_003B6548(mpMainMemData, mBankHandle);
+            SNDbankheadercopy(mpMainMemData, mBankHandle);
         } else {
             mpMainMemData = static_cast<char*>(MEM_alloc(pFilename, newSize, 0));
-            func_003B6548(mpMainMemData, mBankHandle);
+            SNDbankheadercopy(mpMainMemData, mBankHandle);
             MEM_free(data);
             mMainMemDataSize = newSize;
         }

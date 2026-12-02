@@ -13,10 +13,10 @@ Snapshot as of 2026-12-02.
 |---|---|---|
 | Matching | 8,641 | 57.20% |
 | Partial | 297 | 1.97% |
-| Not started | 6,169 | 40.84% |
-| **Total** | **15,107** | |
+| Not started | 6,168 | 40.83% |
+| **Total** | **15,106** | |
 
-Code matched: 1,482,472 of 3,330,616 bytes (44.51%).
+Code matched: 1,482,472 of 3,330,512 bytes (44.51%).
 
 ## Per-file summary
 
@@ -13713,10 +13713,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0029D610`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_0029D678`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -24146,7 +24142,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplineCamAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
 | `cSplineCamAlgorithm::cSplineCamAlgorithm(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float, float, float, float)` | Matching | 99.98% | 784 |
 | `cBasicCameraAlgorithm::cBasicCameraAlgorithm(void)` | Matching | 99.97% | 128 |
-| `cCameraJitterer::func_001603F0` | Matching | 99.94% | 72 |
+| `cCameraJitterer::getRollJitter` | Matching | 99.94% | 72 |
 | `cRelativeChaseAlgorithm::update` | Matching | 99.94% | 984 |
 | `cMatrixChaseAlgorithm::update` | Matching | 99.93% | 776 |
 | `cCameraJitterer::cCameraJitterer(void)` | Matching | 99.86% | 56 |

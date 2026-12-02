@@ -102,7 +102,7 @@ extern void (*D_004A482C)(int header, int numArgs, ...);
 int SNDbankadd(int* pHandle, void* pData);
 // For a bank SNDbankadd returns 7 for: the size of the part to keep, and copying that part to dest.
 int func_003B6528(int bankHandle);
-int func_003B6548(void* dest, int bankHandle);
+int SNDbankheadercopy(void* dest, int bankHandle);
 int SNDbankremove(int handle);
 void SNDplaysetdef(SNDPLAYOPTS* opts);
 int SNDover(int handle);

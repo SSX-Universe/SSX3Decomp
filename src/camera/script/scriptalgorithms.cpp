@@ -74,7 +74,7 @@ tPose cScriptPointAlgorithm::getPose()
 {
     t4Matrix matrix = t4Matrix::Identity;
     matrix.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
-    matrix.rotate(t4Vector::XAxis, Roll + Jitterer.func_001603F0());
+    matrix.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
     matrix.rotate(t4Vector::YAxis, -Pitch);
     matrix.rotate(t4Vector::ZAxis, Heading);
     return tPose(matrix);
@@ -148,7 +148,7 @@ tPose cScriptTargetAlgorithm::getPose()
 {
     t4Matrix matrix = t4Matrix::Identity;
     matrix.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
-    matrix.rotate(t4Vector::XAxis, Roll + Jitterer.func_001603F0());
+    matrix.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
     matrix.rotate(t4Vector::YAxis, -Pitch);
     matrix.rotate(t4Vector::ZAxis, Heading);
     return tPose(matrix);

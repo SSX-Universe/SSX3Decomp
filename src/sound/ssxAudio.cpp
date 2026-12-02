@@ -209,7 +209,7 @@ void cSSXAudio::Update(float elapsed, bool unused)
             func_0029AB40();
             UpdateLandedUber();
             func_0029CCA8();
-            func_0029D610();
+            UpdateTone();
             if (mAudioPaused && !cPauseState::isPaused(2)) {
                 ResumeAudio();
             }

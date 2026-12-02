@@ -165,7 +165,7 @@ public:
     void updatePositionalJitter(float focusJitter);
     void updateRollJitter(float rollJitter);
     t4Vector getPositionalJitter(float heading, float pitch); // the positional shake (see docs/unnamed_symbols.md)
-    float func_001603F0();                              // the roll shake
+    float getRollJitter();                              // the roll shake
 
     /* 0x00 */ float OldRandomSideJitter;
     /* 0x04 */ float OldRandomUpJitter;

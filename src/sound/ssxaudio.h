@@ -284,7 +284,7 @@ public:
     void func_0029AB40();
     void UpdateLandedUber();
     void func_0029CCA8();
-    void func_0029D610();
+    void UpdateTone();
     void InitSoundLevels(eGameAudioStates state);
     void ApplyRMSData();
     void UnAttachAudioBank(tResourceID rid, char* data); // PSP name
