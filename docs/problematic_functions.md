@@ -1428,3 +1428,6 @@ verified). Frame is 0x110 against retail 0xD0 and we are 7 instructions longer: 
 and merges the Q store / updateOrientationImplicit / doChangeFakie tail of the first two. Nested scopes (shared slots,
 85.6%, frame 0xB0), one shared `rotated` + `t` (frame 0xD0 but cross-jumps the first block away, 83.9%) and one `t` with two
 `rotated` (0xE0) were tried.
+## shape/cmn/shpsubs: shape file helpers (partials)
+- func_003B3CD8 (45%) and SHAPE_name (40%): retail is hand-written assembler (the assembler bgeu macro, an sltu with at, and the usw macro for the unaligned 4-byte name store, swr before swl, with a nop after the load). GCC emits the bounds check as sltu/bnez and a packed-int store as swl then swr, so the instruction order cannot match from C. The logic matches.
+- func_003B3D40 (62%): same length and logic as retail (104 bytes); retail keeps an extra copy of the shape pointer in a1 and uses bnel with the type constant in v0, we put the constant in v1 and add one more addiu. Tried a plain while loop (55%), a do/while with the type test duplicated before the loop (62%).
