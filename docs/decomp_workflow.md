@@ -255,6 +255,11 @@ example, when you replace a stub header they included).
   `worldpainter/worldpainterquery.h` kNullNameField and the kWPR_* region types. A unit's initialiser sets
   them up in the order the unit includes the two headers (most units retail colours first, some region types
   first, some have only the colours), so match that order with the unit's includes.
+- **Calls to identical inline copies.** GCC emits a `#pragma implementation` inline once per unit that uses it,
+  so retail can hold several byte-identical copies (e.g. the five cFont varargs `textf` copies). Only one can
+  carry the name, so retail may call `func_001DC990` where your C++ calls `textf__5cFontffPCce`.
+  scripts/match_rules.py accepts that call when docs/proto_linkonce_matches.txt lists both addresses in the same
+  group of identical copies. Nothing else counts, and you don't need to write anything special for it (user approved).
 - **`bool` is 4 bytes** with this compiler (loads and stores of `bool` members are `lw`/`sw`).
 - **Inline virtual functions are emitted at the end of the translation unit** that emits the vtable. That's
   why some small methods, such as `cMenuItem::zeroValue`, sit after the rest of a file's code.

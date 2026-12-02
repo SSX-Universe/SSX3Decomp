@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,464 | 56.03% |
-| Partial | 274 | 1.81% |
+| Matching | 8,465 | 56.03% |
+| Partial | 273 | 1.81% |
 | Not started | 6,369 | 42.16% |
 | **Total** | **15,107** | |
 
-Code matched: 1,360,504 of 3,330,616 bytes (40.85%).
+Code matched: 1,363,080 of 3,330,616 bytes (40.93%).
 
 ## Per-file summary
 
@@ -59,7 +59,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
 | `fe/ovstatemap` | 53 | 3 | 3 | 59 |
 | `replay/replay` | 53 | 2 | 0 | 55 |
-| `fe/debugfe` | 51 | 2 | 0 | 53 |
+| `fe/debugfe` | 52 | 1 | 0 | 53 |
 | `fe/messagecenter` | 47 | 5 | 10 | 62 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
@@ -24478,7 +24478,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-51 matching, 2 partial, 0 not started (53 total)
+52 matching, 1 partial, 0 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24509,7 +24509,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::func_0017E030(char const *, char const *)` | Matching | 99.79% | 232 |
 | `cDebugLobbyScreen::func_0017DA30(int)` | Matching | 99.74% | 232 |
 | `cDebugFE::cDebugFE(void)` | Matching | 99.69% | 128 |
-| `cDebugMenuScreen::draw` | Partial | 99.56% | 2576 |
+| `cDebugMenuScreen::draw` | Matching | 99.56% | 2576 |
 | `cBackgroundMan::renderImage` | Matching | 99.53% | 944 |
 | `cDebugLobbyScreen::draw` | Matching | 99.45% | 3336 |
 | `cDebugMenuScreen::getMaxAIRiders(eBEGamePath, eBEGameMode, eBEGameEvent)` | Matching | 99.44% | 72 |

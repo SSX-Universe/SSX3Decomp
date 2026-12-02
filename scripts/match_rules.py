@@ -31,6 +31,10 @@ A function matches when objdiff reports 100%, or when the only differences are:
     including unit has its own copy at its own address, so each static is paired with the one retail address
     it meets as %hi/%lo(D_XXXXXXXX) in the same function, and that function's raw rows for the static
     (lui, 0xNNNN(reg), op rd, rs, 0xNNNN) must equal that address. Only these file statics; user approved.
+  - a call to an identical linkonce copy: retail calls X (`jal func_001DC990`), the C++ calls Y
+    (`jal textf__5cFontffPCce`), and docs/proto_linkonce_matches.txt lists X's and Y's addresses among the
+    places of one group of byte-identical inline copies. A name can only have one address, so the other copies
+    can't share it. Only the listed groups count (no name matching); user approved.
 """
 import re
 
@@ -239,6 +243,49 @@ def _strip_syms(text):
     return GP_RAW.sub("gpsym(gp)", text)
 
 
+_linkonce_groups = None
+CALL_OPERAND = re.compile(r"^\s*(jal|j)\s+([A-Za-z_$][\w$]*)\s*$")
+
+
+def _linkonce_group(addr):
+    """The set of addresses of identical linkonce copies (docs/proto_linkonce_matches.txt) holding addr."""
+    global _linkonce_groups
+    if _linkonce_groups is None:
+        import os
+        _linkonce_groups = {}
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs",
+                            "proto_linkonce_matches.txt")
+        try:
+            for line in open(path):
+                m = re.search(r"\d+ places: ([0-9A-Fa-f ]+)", line)
+                if not m:
+                    continue
+                group = frozenset(int(a, 16) for a in m.group(1).split())
+                if len(group) > 1:
+                    for a in group:
+                        _linkonce_groups[a] = group
+        except OSError:
+            pass
+    return _linkonce_groups.get(addr)
+
+
+def _call_address(name):
+    m = re.fullmatch(r"func_([0-9A-Fa-f]{8})(?:__\w*)?", name)
+    return int(m.group(1), 16) if m else _symbol_address(name)
+
+
+def _same_linkonce_call(a, b):
+    """`jal X` against `jal Y` where X and Y are listed as identical linkonce copies of each other."""
+    ma, mb = CALL_OPERAND.match(a), CALL_OPERAND.match(b)
+    if not ma or not mb or ma.group(1) != mb.group(1) or ma.group(2) == mb.group(2):
+        return False
+    xa, ya = _call_address(ma.group(2)), _call_address(mb.group(2))
+    if xa is None or ya is None:
+        return False
+    group = _linkonce_group(xa)
+    return group is not None and ya in group
+
+
 def compare(left, right):
     """left = retail symbol, right = compiled symbol (objdiff JSON). Returns (matched, percent, notes)."""
     pct = left.get("match_percent") or 0.0
@@ -276,6 +323,9 @@ def compare(left, right):
             return True
         # the same call on both sides, flagged only because the C++ object has its own copy of the callee
         if a == b and SAME_CALL.match(a):
+            return True
+        if _same_linkonce_call(a, b):
+            data_renames.add((CALL_OPERAND.match(a).group(2), CALL_OPERAND.match(b).group(2)))
             return True
         # retail names an object the C++ defines itself (or points inside a sized named object, splat's
         # name+0xNN) while the C++ refers to a section of its own object: a data rename like D_
