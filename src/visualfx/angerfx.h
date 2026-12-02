@@ -3,12 +3,34 @@
 
 #include "common.h"
 #include "ai/rider.h"
+#include "argb.h"
 
-// One of the two 0x2C-byte records the anger effect allocates. No source name.
+// One of the two 0x2C-byte records the anger effect allocates, one per viewing player: how angry the rider
+// that player follows is with this rider. No source name; the member names describe what update does with them.
 struct tUnknownAngerStreamer {
     tUnknownAngerStreamer() {}
-    /* 0x00 */ char Unknown00[0x2C];
+    /* 0x00 */ float Level; // 0 to 1, how visible the indicator is
+    /* 0x04 */ tARGB Colour; // by aggression; update sets the alpha to Level * 0.8
+    /* 0x14 */ float GlowA;
+    /* 0x18 */ float GlowB;
+    /* 0x1C */ int Aggression;
+    /* 0x20 */ int PulseA; // counts up to 40 once started
+    /* 0x24 */ int PulseB; // counts up to 30
+    /* 0x28 */ int PulseC; // counts up to 23
 };
+
+// Colours by aggression level (4 or more, 3, 2, below) and the pulse tables of cAngerFX::update, which are
+// indexed by its three counters (41, 31 and 24 entries each, one table per glow). Unnamed data.
+extern tARGB D_004D5B30;
+extern tARGB D_004D5B40;
+extern tARGB D_004D5B50;
+extern tARGB D_004D5B60;
+extern float D_00488EA0[41];
+extern float D_00488F48[41];
+extern float D_00488FF0[31];
+extern float D_00489070[31];
+extern float D_004890F0[24];
+extern float D_00489150[24];
 
 // The anger effect (July 17 name, from angerfx.cpp and _vt$8cAngerFX$6cRider; not in the PSP build).
 // One of cRiderHandler's bases on the PS2. It derives from cRider virtually; its pointer to the shared cRider is
