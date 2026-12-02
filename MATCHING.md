@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,625 | 57.09% |
-| Partial | 294 | 1.95% |
-| Not started | 6,188 | 40.96% |
+| Matching | 8,629 | 57.12% |
+| Partial | 295 | 1.95% |
+| Not started | 6,183 | 40.93% |
 | **Total** | **15,107** | |
 
-Code matched: 1,465,688 of 3,330,616 bytes (44.01%).
+Code matched: 1,467,984 of 3,330,616 bytes (44.08%).
 
 ## Per-file summary
 
@@ -36,8 +36,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxSpeech` | 99 | 3 | 0 | 102 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
+| `ai/rider` | 84 | 7 | 14 | 105 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
-| `ai/rider` | 83 | 7 | 15 | 105 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
@@ -77,7 +77,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `main/loadscreens` | 42 | 1 | 2 | 45 |
 | `network/gamecomm` | 39 | 4 | 2 | 45 |
-| `online/sharedloginman` | 41 | 0 | 4 | 45 |
+| `online/sharedloginman` | 42 | 1 | 2 | 45 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `camera/trigger/triggeralgorithms` | 40 | 0 | 14 | 54 |
@@ -329,6 +329,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscrollbar` | 4 | 0 | 1 | 5 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
+| `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
@@ -359,7 +360,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
-| `visualfx/playerindicatorfx` | 2 | 0 | 3 | 5 |
 | `worldpainter/worldpainterlayer` | 2 | 0 | 2 | 4 |
 | `_Unknown/AddToTail` | 1 | 0 | 0 | 1 |
 | `_Unknown/BXFILE_size` | 1 | 0 | 0 | 1 |
@@ -22607,7 +22607,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-83 matching, 7 partial, 15 not started (105 total)
+84 matching, 7 partial, 14 not started (105 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22643,6 +22643,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00122048()` | Matching | 99.94% | 64 |
 | `cRider::updateWind` | Matching | 99.93% | 352 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |
+| `cRider::updateSplit4` | Matching | 99.68% | 1256 |
 | `cRider::RenderShadow` | Partial | 99.55% | 912 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRider::cRider(void)` | Matching | 99.39% | 736 |
@@ -28571,7 +28572,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/sharedloginman`
 
-41 matching, 0 partial, 4 not started (45 total)
+42 matching, 1 partial, 2 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28592,6 +28593,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00266320()` | Matching | 99.80% | 40 |
 | `func_00266060(const void*)` | Matching | 99.75% | 64 |
 | `func_00266728(void*, int, int)` | Matching | 99.29% | 56 |
+| `func_00265A68(tUnknownLoginState*)` | Matching | 99.16% | 584 |
 | `func_00266550(char*)` | Matching | 98.90% | 40 |
 | `tUnknownLoginState::func_00265950` | Matching | 95.79% | 112 |
 | `func_00265F18(const char*)` | Matching | 95.00% | 80 |
@@ -28610,6 +28612,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00266038(const void*)` | Matching | 89.90% | 40 |
 | `func_002660A0(const void*)` | Matching | 89.90% | 40 |
 | `tUnknownLoginState::func_00265F00` | Matching | 83.17% | 24 |
+| `func_00266578` | Partial | 76.69% | 432 |
 | `tUnknownLoginState::func_00265DF0` | Matching | 75.00% | 16 |
 | `tUnknownLoginState::func_00265E00` | Matching | 75.00% | 16 |
 | `tUnknownLoginState::func_00265E10` | Matching | 75.00% | 16 |
@@ -31848,12 +31851,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/playerindicatorfx`
 
-2 matching, 0 partial, 3 not started (5 total)
+4 matching, 0 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPlayerIndicatorFX::cPlayerIndicatorFX(int)` | Matching | 99.46% | 336 |
+| `cPlayerIndicatorFX::func_002E39D8` | Matching | 98.56% | 288 |
 | `cPlayerIndicatorFX::~cPlayerIndicatorFX(void)` | Matching | 98.35% | 352 |
+| `cPlayerIndicatorFX::func_002E3930` | Matching | 97.60% | 168 |
 
 ### `visualfx/ps2lensfx`
 
