@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,387 | 55.52% |
+| Matching | 8,388 | 55.52% |
 | Partial | 248 | 1.64% |
-| Not started | 6,472 | 42.84% |
+| Not started | 6,471 | 42.83% |
 | **Total** | **15,107** | |
 
-Code matched: 1,327,568 of 3,330,616 bytes (39.86%).
+Code matched: 1,327,608 of 3,330,616 bytes (39.86%).
 
 ## Per-file summary
 
@@ -908,6 +908,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE010` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE078` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE0E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DE1F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE550` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE860` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE868` | 1 | 0 | 0 | 1 |
@@ -2638,7 +2639,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateAudioOptions::~cFEStateAudioOptions(void)` | Matching | 99.00% | 40 |
+| `cFEStateAudioOptions::~cFEStateAudioOptions(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cFEStateBackground_onCreateScreen`
 
@@ -2678,7 +2679,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateLodge::~cFEStateLodge(void)` | Matching | 99.00% | 40 |
+| `cFEStateLodge::~cFEStateLodge(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cFEStateMPCircuit_onCreateScreen`
 
@@ -2758,7 +2759,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateRequestLine::~cFEStateRequestLine(void)` | Matching | 99.00% | 40 |
+| `cFEStateRequestLine::~cFEStateRequestLine(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cFEStateRequestLine_getNumOwnedSongs`
 
@@ -2810,7 +2811,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateTitle::~cFEStateTitle(void)` | Matching | 99.00% | 40 |
+| `cFEStateTitle::~cFEStateTitle(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cFEStateTransition_onCreateScreen`
 
@@ -4742,7 +4743,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUIStateBuyPopup::~cUIStateBuyPopup(void)` | Matching | 99.00% | 40 |
+| `cUIStateBuyPopup::~cUIStateBuyPopup(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cUIState_addScreen`
 
@@ -8950,7 +8951,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DE1F0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateProfileSelect::~cFEStateProfileSelect(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_001DE218`
 
@@ -9322,7 +9327,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateRuleSelect::~cFEStateRuleSelect(void)` | Matching | 99.00% | 40 |
+| `cFEStateRuleSelect::~cFEStateRuleSelect(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_001DF470`
 
@@ -24850,7 +24855,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::func_0019A638` | Matching | 98.43% | 288 |
 | `cFEStateCharEquip::onCreateScreen` | Matching | 98.37% | 272 |
 | `cFEStateCharEquip::func_0019B098(cUnknownBoltDB *, cBEProfileLib *, int)` | Matching | 98.28% | 232 |
-| `cFEStateCharEquip::~cFEStateCharEquip(void)` | Matching | 98.00% | 248 |
+| `cFEStateCharEquip::~cFEStateCharEquip(void)` | Matching | 98.16% | 248 |
 | `cFEStateCharEquip::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.00% | 200 |
 | `cFEStateCharEquip::func_0019B458(int)` | Matching | 97.92% | 192 |
 | `cFEStateCharEquip::func_0019A238` | Matching | 97.85% | 208 |
@@ -25587,6 +25592,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryCheatChars::cFEStateRewardGalleryCheatChars(cUIEngine *, char, bool)` | Matching | 100.00% | 104 |
 | `cFEStateRewardGalleryCheatChars::getTextureElement(int)` | Matching | 100.00% | 64 |
 | `cFEStateVideoPlayer::cFEStateVideoPlayer(cUIEngine *, cUIState *, char)` | Matching | 100.00% | 144 |
+| `cFEStateVideoPlayer::~cFEStateVideoPlayer(void)` | Matching | 100.00% | 96 |
 | `cFEStateVideoPlayer::onDestroyScreen` | Matching | 100.00% | 56 |
 | `cFEStateVideoPlayer::onRender2D` | Matching | 100.00% | 64 |
 | `cFEStateVideoPlayer::setVideoSourceFiles(char const *, char const *)` | Matching | 100.00% | 80 |
@@ -25611,7 +25617,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryBase::onCreateScreen` | Matching | 99.78% | 184 |
 | `cFEStateRewardsRoom::onCreateScreen` | Matching | 99.67% | 120 |
 | `cFEStateRewardGalleryBase::showReward(int)` | Matching | 99.64% | 280 |
-| `cFEStateVideoPlayer::~cFEStateVideoPlayer(void)` | Matching | 99.58% | 96 |
 | `cFEStateRewardGalleryBase::updateRewardInfo` | Matching | 99.57% | 328 |
 | `cFEStatePeakRoom::updateHelpText(int)` | Matching | 99.57% | 184 |
 | `setChallengeStats(cUIText*, int, int, int, int, int)` | Matching | 99.56% | 944 |
@@ -25642,6 +25647,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryBase::purgeIcons` | Matching | 97.88% | 192 |
 | `cFEStateRewardGalleryBase::loadRewards` | Matching | 97.83% | 184 |
 | `cFEStateRewardGalleryBase::loadIcons` | Matching | 97.70% | 176 |
+| `cFEStatePreviewReward::~cFEStatePreviewReward(void)` | Matching | 97.45% | 160 |
 | `cFEStateRewardsRoom::func_001D4F90(int, cUIThing *)` | Matching | 97.38% | 168 |
 | `cFEStateRewardGalleryPosters::allocRewards` | Matching | 97.37% | 152 |
 | `cFEStateRewardGalleryTradingCards::allocRewards` | Matching | 97.37% | 152 |
@@ -25652,11 +25658,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateMountainRoom::onCreateScreen` | Matching | 97.34% | 256 |
 | `cFEStateMountainRoom::cFEStateMountainRoom(cUIEngine *, char)` | Partial | 97.31% | 640 |
 | `cFEStateRewardGalleryBase::getIconID(char const *)` | Matching | 97.22% | 144 |
-| `cFEStatePreviewReward::~cFEStatePreviewReward(void)` | Matching | 97.20% | 160 |
 | `cFEStateRewardsRoom::cFEStateRewardsRoom(cUIEngine *, char, int)` | Matching | 97.11% | 152 |
+| `cFEStateMountainRoom::~cFEStateMountainRoom(void)` | Matching | 97.05% | 152 |
 | `cFEStateRewardGalleryBase::updateArrows` | Matching | 96.88% | 128 |
 | `cFEStateVideoPlayer::onInputBegin(cUIInput *)` | Matching | 96.88% | 128 |
-| `cFEStateMountainRoom::~cFEStateMountainRoom(void)` | Matching | 96.79% | 152 |
 | `cFEStatePreviewReward::setReward(int, void const *)` | Matching | 96.67% | 120 |
 | `cFEStateVideoPlayer::onUpdate` | Matching | 96.43% | 112 |
 | `func_001CE6F0(int, int)` | Matching | 96.15% | 104 |

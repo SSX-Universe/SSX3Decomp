@@ -13,7 +13,7 @@
 
 INCLUDE_ASM("fe/festatetitle", __13cFEStateTitleP9cUIEngine);
 #ifdef SKIP_ASM
-cFEStateTitle::cFEStateTitle(cUIEngine* engine) : cUIState(engine)
+cFEStateTitle::cFEStateTitle(cUIEngine* engine) : cFEState(engine)
 {
     mNumTicksIdle = 0;
     mHashName = 0;
