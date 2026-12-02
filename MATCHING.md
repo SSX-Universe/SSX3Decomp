@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,809 | 58.31% |
+| Matching | 8,811 | 58.32% |
 | Partial | 304 | 2.01% |
-| Not started | 5,994 | 39.68% |
+| Not started | 5,992 | 39.66% |
 | **Total** | **15,107** | |
 
-Code matched: 1,493,896 of 3,330,616 bytes (44.85%).
+Code matched: 1,494,584 of 3,330,616 bytes (44.87%).
 
 ## Per-file summary
 
@@ -943,6 +943,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001946A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00194A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00194DD0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00195328` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195498` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195540` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001955B8` | 0 | 1 | 0 | 1 |
@@ -1139,6 +1140,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00235F20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00235F48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00235FD0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236058` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002361C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002361E8` | 1 | 0 | 0 | 1 |
@@ -8279,7 +8281,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00195328`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMainMenu::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.48% | 368 |
 
 ### `_Unknown/func_00195498`
 
@@ -12219,7 +12225,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236058`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFSessionTeleportState::gainFocus(int)` | Matching | 98.67% | 320 |
 
 ### `_Unknown/func_00236198`
 

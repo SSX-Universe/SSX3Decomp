@@ -253,6 +253,7 @@ public:
 class cGFSessionTeleportState : public cGameState {
 public:
     cGFSessionTeleportState() { mNextState = 10; }
+    virtual void gainFocus(int startupFlag);
     void update();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);

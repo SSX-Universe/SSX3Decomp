@@ -12,11 +12,13 @@ public:
     virtual ~cFEStateMainMenu();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onUpdate();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
 
     // PSP names and layout. Size 0x58 (the allocation).
     /* 0x48 */ bool mGoToNextState;
     /* 0x4C */ cUIThing* mpSelectMultiModeWidget;
-    /* 0x50 */ int mSaveCurrentCtrl;
+    /* 0x50 */ signed char mSaveCurrentCtrl; // an int in the PSP build; retail loads a signed byte
+    /* 0x51 */ char Unknown51[0x3];
     /* 0x54 */ char mHackCheatTotal;
     /* 0x55 */ char mNumOfCtrl; // the pads plugged in
 };
