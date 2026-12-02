@@ -8,7 +8,7 @@
 
 // The save and load options screen. The PSP build derives it from cFEState; only what decompiled code uses
 // is declared.
-class cFEStateOptionsSaveLoad : public cUIState {
+class cFEStateOptionsSaveLoad : public cFEState {
 public:
     cFEStateOptionsSaveLoad(cUIEngine* engine);
     virtual ~cFEStateOptionsSaveLoad();
@@ -23,7 +23,7 @@ public:
 };
 
 // The sound options screen (PSP class). Only what decompiled code uses is declared.
-class cFEStateOptionsSound : public cUIState {
+class cFEStateOptionsSound : public cFEState {
 public:
     cFEStateOptionsSound(cUIEngine* engine);
     virtual void onLoseFocus(cUIState* state);
@@ -60,7 +60,7 @@ public:
 };
 
 // The game options screen (PSP class). Only what decompiled code uses is declared.
-class cFEStateOptionsGame : public cUIState {
+class cFEStateOptionsGame : public cFEState {
 public:
     cFEStateOptionsGame(cUIEngine* engine);
     virtual void onLoseFocus(cUIState* state);
@@ -79,7 +79,7 @@ public:
 };
 
 // The heads-up display options screen (PSP class). Only what decompiled code uses is declared.
-class cFEStateOptionsHUD : public cUIState {
+class cFEStateOptionsHUD : public cFEState {
 public:
     cFEStateOptionsHUD(cUIEngine* engine);
     virtual void onLoseFocus(cUIState* state);

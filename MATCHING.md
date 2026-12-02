@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,404 | 55.63% |
-| Partial | 250 | 1.65% |
+| Matching | 8,405 | 55.64% |
+| Partial | 249 | 1.65% |
 | Not started | 6,453 | 42.72% |
 | **Total** | **15,107** | |
 
-Code matched: 1,340,880 of 3,330,616 bytes (40.26%).
+Code matched: 1,340,920 of 3,330,616 bytes (40.26%).
 
 ## Per-file summary
 
@@ -910,7 +910,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE010` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE078` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE0E8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DE128` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_001DE128` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE1F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE550` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE860` | 1 | 0 | 0 | 1 |
@@ -8954,11 +8954,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DE128`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateOptionsSaveLoad::~cFEStateOptionsSaveLoad(void)` | Partial | 99.00% | 40 |
+| `cFEStateOptionsSaveLoad::~cFEStateOptionsSaveLoad(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_001DE150`
 

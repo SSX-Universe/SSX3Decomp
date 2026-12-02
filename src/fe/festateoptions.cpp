@@ -241,7 +241,7 @@ void cFEStateOptions::saveOptionPrompt()
 
 INCLUDE_ASM("fe/festateoptions", __19cFEStateOptionsGameP9cUIEngine);
 #ifdef SKIP_ASM
-cFEStateOptionsGame::cFEStateOptionsGame(cUIEngine* engine) : cUIState(engine)
+cFEStateOptionsGame::cFEStateOptionsGame(cUIEngine* engine) : cFEState(engine)
 {
     setHashName(0x1C);
 }
@@ -497,7 +497,7 @@ void cFEStateOptionsGame::updateWidget()
 
 INCLUDE_ASM("fe/festateoptions", __20cFEStateOptionsSoundP9cUIEngine);
 #ifdef SKIP_ASM
-cFEStateOptionsSound::cFEStateOptionsSound(cUIEngine* engine) : cUIState(engine)
+cFEStateOptionsSound::cFEStateOptionsSound(cUIEngine* engine) : cFEState(engine)
 {
     setHashName(0x1D);
     D_004A14D4 = 0;
@@ -774,7 +774,7 @@ void cFEStateOptionsSound::setSoundMode(unsigned int mode)
 
 INCLUDE_ASM("fe/festateoptions", __18cFEStateOptionsHUDP9cUIEngine);
 #ifdef SKIP_ASM
-cFEStateOptionsHUD::cFEStateOptionsHUD(cUIEngine* engine) : cUIState(engine)
+cFEStateOptionsHUD::cFEStateOptionsHUD(cUIEngine* engine) : cFEState(engine)
 {
     setHashName(0x1E);
     D_004A14D8 = 0;
@@ -1271,7 +1271,7 @@ INCLUDE_RODATA("fe/festateoptions", D_0045E0B0);
 
 INCLUDE_ASM("fe/festateoptions", __23cFEStateOptionsSaveLoadP9cUIEngine);
 #ifdef SKIP_ASM
-cFEStateOptionsSaveLoad::cFEStateOptionsSaveLoad(cUIEngine* engine) : cUIState(engine)
+cFEStateOptionsSaveLoad::cFEStateOptionsSaveLoad(cUIEngine* engine) : cFEState(engine)
 {
     setHashName(0x20);
     mCurrentCtrl = 0;

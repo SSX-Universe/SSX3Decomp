@@ -281,7 +281,7 @@ static inline int getStoreNum(eBELocationID hub)
 }
 
 cFEStateRewardGalleryBase::cFEStateRewardGalleryBase(cUIEngine* engine, char userNum, bool inStore, int rewardType)
-    : cUIState(engine)
+    : cFEState(engine)
 {
     mHashName = 47;
     mUserNum = userNum;
@@ -2313,7 +2313,7 @@ void cFEStateMountainRoom::updateMarkers()
 
 INCLUDE_ASM("fe/festaterewards", __16cFEStatePeakRoomP9cUIEngineci);
 #ifdef SKIP_ASM
-cFEStatePeakRoom::cFEStatePeakRoom(cUIEngine* engine, char userNum, int peakNum) : cUIState(engine)
+cFEStatePeakRoom::cFEStatePeakRoom(cUIEngine* engine, char userNum, int peakNum) : cFEState(engine)
 {
     mHashName = 44;
     mUserNum = userNum;
@@ -2557,7 +2557,7 @@ void cFEStatePeakRoom::updateMedalsList(int trophy)
 INCLUDE_ASM("fe/festaterewards", __18cFEStateTrophyRoomP9cUIEnginecii);
 #ifdef SKIP_ASM
 cFEStateTrophyRoom::cFEStateTrophyRoom(cUIEngine* engine, char userNum, int peakNum, int trophyType)
-    : cUIState(engine)
+    : cFEState(engine)
 {
     mHashName = 45;
     mUserNum = userNum;

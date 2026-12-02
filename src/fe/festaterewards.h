@@ -18,7 +18,7 @@ struct tShapeFile;
 
 // The peak room screen of the rewards menus. The PSP build derives it from cFEState; only what decompiled
 // code uses is declared.
-class cFEStatePeakRoom : public cUIState {
+class cFEStatePeakRoom : public cFEState {
 public:
     cFEStatePeakRoom(cUIEngine* engine, char userNum, int peakNum);
     virtual void onCreateScreen();
@@ -102,7 +102,7 @@ public:
 };
 
 // The trophy room screen of the rewards menus, derived from cFEState in the PSP build too.
-class cFEStateTrophyRoom : public cUIState {
+class cFEStateTrophyRoom : public cFEState {
 public:
     cFEStateTrophyRoom(cUIEngine* engine, char userNum, int peakNum, int trophyType);
     virtual void onCreateScreen();
@@ -192,7 +192,7 @@ struct tIconInfo {
 
 // The base of the reward gallery screens (member names from the PSP build, whose class has the same size,
 // 0xA24). Only what decompiled code uses is declared.
-class cFEStateRewardGalleryBase : public cUIState {
+class cFEStateRewardGalleryBase : public cFEState {
 public:
     cFEStateRewardGalleryBase(cUIEngine* engine, char userNum, bool inStore, int rewardType);
     virtual void onCreateScreen();
