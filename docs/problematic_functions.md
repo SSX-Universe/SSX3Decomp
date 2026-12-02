@@ -356,6 +356,21 @@ we are one instruction short. The PSP build tests the two bits separately, as th
 ifs, a switch, a local record pointer, two separate flag stores, bitfields, and inline predicates returning
 bool or int.
 
+## fe/fefullkeyboard: onGainTransition__14cKeyboardPopupb (96.05%)
+
+Same code and same size; only the registers differ. Retail keeps `this` in s0 and the constant 1 (mbTransistionDone,
+the caps store and the `meType == 1` compare) in s1; ours puts `this` in s1 and the constant in s0, so every
+`this`-relative operand differs. Tried: the three layout bools declared before or after redrawScreen() and in every
+order, a switch with an explicit case 1 sharing the default (this gave the right branch layout), the caps flag as a
+ternary, and storing mbCapsOn before mbTransistionDone.
+
+## fe/fefullkeyboard: onInputBegin__14cKeyboardPopupP8cUIInput (97.64%)
+
+Same code, 12 bytes shorter; the sound id (`sound`, 1/5/6) and the key-press flag (`fromScan`) are in swapped
+saved registers (s4/s5), and the key cases' shared failure label is reached by different branches. Tried: declaring
+the locals in each order, `fromScan` declared at the top, the help flag as a bool local (matches retail's xori test),
+and `if (!allowSelection(..))` on the ESC and F1-F10 cases (retail's branch-likely form).
+
 ## Function boundaries added from DevvyDont's split (review later)
 
 Not unmatched functions: splat had merged these into the function before them (or left them as local labels),

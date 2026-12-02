@@ -10,6 +10,10 @@
 #include "bx/memman.h"
 #include "ustr.h"
 #include "fe/fefullkeyboard.h"
+#include "fe/festatenethelppopup.h"
+#include "ui/uiinput.h"
+#include "ui/uisound.h"
+#include "ui/uipair.h"
 #include "ui/uiengine.h"
 #include "ui/uitext.h"
 #include "render/font.h"
@@ -703,6 +707,150 @@ void cKeyboardPopup::moveDownRows()
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", pressKey__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Applies the selected key to the text: typing, backspace, clear, cursor moves, caps and shift, enter and escape.
+// The first key press after a preset text clears it, as if clear had been pressed. fromScan skips the key itself.
+void cKeyboardPopup::pressKey(bool fromScan)
+{
+    bool clearedFirst = false;
+    bool changed;
+    if (mbClearOnFirst) {
+        int savedKey = miCurrentKey;
+        if (savedKey != eKeyboard_ENTER && savedKey != eKeyboard_CLEAR) {
+            mbClearOnFirst = false;
+            miCurrentKey = eKeyboard_CLEAR;
+            pressKey(false);
+            clearedFirst = true;
+            miCurrentKey = savedKey;
+        }
+    }
+    changed = false;
+    if (!fromScan) {
+        if (allowSelection(miCurrentKey, 0)) {
+            switch (miCurrentKey) {
+            case eKeyboard_BACKSPACE:
+                if (miCursorPos != strlen(mszEditString)) {
+                    if (miCursorPos != 0) {
+                        if (miCursorPos > 0) {
+                            miCursorPos--;
+                        }
+                        strcpy(&mszEditString[miCursorPos], &mszEditString[miCursorPos + 1]);
+                        if (miViewableStartIndex == miCursorPos + 1) {
+                            miViewableStartIndex = miCursorPos;
+                            changed = true;
+                        }
+                        if (strlen(mszEditString) < miViewableEndIndex) {
+                            miViewableEndIndex = strlen(mszEditString);
+                        }
+                    }
+                } else if (miViewableStartIndex == miCursorPos) {
+                    miViewableStartIndex = 0;
+                } else {
+                    if (miCursorPos > 0) {
+                        miCursorPos--;
+                    }
+                    mszEditString[miCursorPos] = 0;
+                    miViewableEndIndex = miCursorPos;
+                }
+                break;
+            case eKeyboard_CAPS:
+                mbCapsOn = !mbCapsOn;
+                redrawScreen();
+                break;
+            case eKeyboard_LSHIFT:
+                mbShiftOn = !mbShiftOn;
+                redrawScreen();
+                break;
+            case eKeyboard_CLEAR:
+                memset(mszEditString, 0, 0x40);
+                mszEditString[0] = 0;
+                miCursorPos = 0;
+                miViewableEndIndex = 0;
+                miViewableStartIndex = 0;
+                break;
+            case eKeyboard_LARROW:
+                if (miCursorPos == miViewableStartIndex) {
+                    if (miCursorPos != 0) {
+                        miViewableStartIndex = miCursorPos - 1;
+                    }
+                    changed = true;
+                }
+                if (miCursorPos > 0) {
+                    miCursorPos--;
+                }
+                break;
+            case eKeyboard_RARROW:
+                if (miCursorPos != strlen(mszEditString)) {
+                    if (miCursorPos < miMaxCharacters - 1) {
+                        miCursorPos++;
+                    }
+                    if (miViewableEndIndex == miCursorPos) {
+                        miViewableEndIndex++;
+                    }
+                }
+                break;
+            case eKeyboard_ENTER:
+                if (mbPopOnEnd) {
+                    mpEngine->mStateStack.pop(1);
+                }
+                mbAcceptText = true;
+                mpParentState->onWidgetEvent(0, 0xD);
+                break;
+            case eKeyboard_SPACE:
+                if (allowSelection(eKeyboard_SPACE, 0)) {
+                    AddCharacterEdit();
+                }
+                break;
+            case eKeyboard_ESC:
+                mpEngine->mStateStack.pop(1);
+                mpParentState->onWidgetEvent(0, 0xE);
+                break;
+            case eKeyboard_Q1:
+            case eKeyboard_Q2:
+            case eKeyboard_Q3:
+            case eKeyboard_Q4:
+            case eKeyboard_Q5:
+            case eKeyboard_Q6:
+            case eKeyboard_Q7:
+            case eKeyboard_Q8:
+            case eKeyboard_Q9:
+            case eKeyboard_Q10:
+                handleQuickKeyPress(miCurrentKey - 4);
+                break;
+            case eKeyboard_TAB:
+            case eKeyboard_UARROW:
+            case eKeyboard_DARROW:
+                break;
+            default:
+                AddCharacterEdit();
+                break;
+            }
+        }
+    }
+    if (miCurrentKey != eKeyboard_LSHIFT && mbShiftOn) {
+        mbShiftOn = !mbShiftOn;
+        redrawScreen();
+    }
+    updateEdit(changed);
+    if (mbDisableForFirst) {
+        setIncludeKey(eKeyboard_SPACE, strlen(mszEditString) != 0, eKeyStateType_Both);
+    }
+    if (static_cast<int>(strlen(mszEditString)) < miMinCharacters) {
+        setIncludeKey(eKeyboard_ENTER, false, eKeyStateType_Both);
+    } else {
+        setIncludeKey(eKeyboard_ENTER, true, eKeyStateType_Both);
+    }
+    redrawScreen();
+    if (clearedFirst) {
+        char name[32];
+        getObjName(eKeyboard_CLEAR, name, true);
+        cUIThing* key = mpScreen->getObjectByHashName(GetHashValue32(name));
+        if (key) {
+            key->setColour(tARGB(0.3f, 0.0f, 0.0f, 0.0f));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", AddAsciiEdit__14cKeyboardPopupc);
 #ifdef SKIP_ASM
@@ -1075,6 +1223,104 @@ void cKeyboardPopup::onGainFocus(cUIState* previous)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", onGainTransition__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Resets the typing state, picks the compact/regular/expanded layout of the keyboard, measures the cursor and
+// the input box from the screen, and shows the text that was waiting for the screen.
+bool cKeyboardPopup::onGainTransition(bool gain)
+{
+    if (gain) {
+        mbCapsOn = true;
+        mbTransistionDone = true;
+        if (D_004A33F0) {
+            mbCapsOn = (D_004A33F0->Unknown88 >> 1) & 1;
+        }
+        mbShiftOn = false;
+        if (!mbSetInputText) {
+            mszEditString[0] = 0;
+        }
+        miViewableStartIndex = 0;
+        miViewableEndIndex = 0;
+        miCursorPos = 0;
+        redrawScreen();
+        char frameName[16];
+        bool compact = false;
+        bool expanded = false;
+        bool regular = false;
+        switch (meType) {
+        case 0:
+            regular = true;
+            sprintf(frameName, "regular");
+            break;
+        case 2:
+            expanded = true;
+            sprintf(frameName, "expanded");
+            break;
+        case 1:
+        default:
+            compact = true;
+            sprintf(frameName, "compact");
+            break;
+        }
+        if (mpBackCompact) {
+            mpBackCompact->setVisible(compact);
+        }
+        if (mpBackExpand) {
+            mpBackExpand->setVisible(expanded);
+        }
+        if (mpBackRegular) {
+            mpBackRegular->setVisible(regular);
+        }
+        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32(frameName));
+        if (frame != 0xFFFF) {
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("CharacterCursor"));
+        if (thing) {
+            thing->getSize(mvSizeCursor);
+            mvPosCursor = thing->mPosition;
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("EnterValue"));
+        if (thing) {
+            thing->getSize(mvSizeEnter);
+            mvPosEnter = thing->mPosition;
+            mvPosCursor.y = mvSizeEnter.y + mvPosEnter.y;
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("Name bar"));
+        if (thing) {
+            t3Vector offset = thing->mPosition;
+            mvPosEnter.x += offset.x;
+            mvPosEnter.y += offset.y;
+            mvPosEnter.z += offset.z;
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("ExtendCursorLeft"));
+        if (thing) {
+            thing->setVisible(false);
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("ExtendCursorRight"));
+        if (thing) {
+            thing->setVisible(false);
+        }
+        if (mbSetInputText) {
+            setInputText(mszEditString);
+        }
+        if (muiStatic) {
+            setStatic(muiStatic);
+            muiStatic = 0;
+        } else if (mpustrStatic) {
+            setStatic(mpustrStatic);
+            delete[] mpustrStatic;
+            mpustrStatic = 0;
+        } else if (mszStatic.length()) {
+            setStatic(static_cast<const char*>(mszStatic));
+            mszStatic.release();
+        } else {
+            setStatic("");
+        }
+        updateCursor();
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", redrawScreen__14cKeyboardPopup);
 #ifdef SKIP_ASM
@@ -1220,6 +1466,205 @@ void cKeyboardPopup::SetNameForKey(cUIText* pText, int key)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", onInputBegin__14cKeyboardPopupP8cUIInput);
+#ifdef SKIP_ASM
+// Moves the cursor with the pad, presses the selected key with Select, opens the keyboard help with Option,
+// cancels with Previous, flips caps and shift with the shoulder buttons, and types what a USB keyboard sends.
+// The key under the cursor is dimmed while the input is handled and restored after.
+bool cKeyboardPopup::onInputBegin(cUIInput* input)
+{
+    if (input->isMisc()) {
+        return true;
+    }
+    char name[32];
+    getObjName(miCurrentKey, name, true);
+    bool play = false;
+    bool fromScan;
+    int sound = 1;
+    cUIThing* key = mpScreen->getObjectByHashName(GetHashValue32(name));
+    if (key) {
+        key->setColour(tARGB(0.3f, 0.0f, 0.0f, 0.0f));
+    }
+    if (input->isLeft()) {
+        play = true;
+        kbMoveLeft(true);
+    } else if (input->isRight()) {
+        play = true;
+        kbMoveRight(true);
+    } else if (input->isUp()) {
+        play = true;
+        kbMoveUp(true);
+    } else if (input->isDown()) {
+        play = true;
+        kbMoveDown(true);
+    } else if (input->isNext()) {
+        play = true;
+        pressKey(false);
+    } else if (input->isOption()) {
+        bool showHelp = D_004A1A70 == 1;
+        if (showHelp) {
+            sound = 5;
+            if (!SSXApp->InGame()) {
+                cFEStateNetHelpPopup* help = new ("cFEStateNetHelpPopup", 0x100, 0) cFEStateNetHelpPopup(mpEngine, this);
+                play = true;
+                help->func_001DA528(6);
+                help->muiScreenName = GetHashValue32("kT_HELPKeyboard");
+                help->func_001DA530(0, GetHashValue32("kT_HELPKeyboardMessage"));
+                const char* navigate = "kT_HELPKeyboardNavigateKeyboard";
+                help->func_001DA510(0, GetHashValue32(navigate), 4);
+                help->func_001DA510(1, GetHashValue32(navigate), 3);
+                help->func_001DA510(2, GetHashValue32("kT_HELPKeyboardCapsLock"), 5);
+                help->func_001DA510(3, GetHashValue32("kT_HELPKeyboardShift"), 6);
+                help->func_001DA510(4, GetHashValue32("kT_HELPKeyboardSelectCharacter"), 0);
+                help->func_001DA510(5, GetHashValue32("kT_HELPKeyboardCancel"), 1);
+                mpEngine->mStateStack.pushPopup(help);
+            }
+        }
+    } else if (input->isPrevious()) {
+        mpEngine->mStateStack.pop(1);
+        play = true;
+        sound = 6;
+        mpParentState->onWidgetEvent(0, 0xE);
+    } else if (input->isRShift1()) {
+        play = true;
+        mbCapsOn = !mbCapsOn;
+        redrawScreen();
+    } else if (input->isLShift1()) {
+        play = true;
+        mbShiftOn = !mbShiftOn;
+        redrawScreen();
+    } else {
+        bool failed = false;
+        if (input->getKeyReady()) {
+            fromScan = false;
+            switch (input->getVKey()) {
+            case 8:
+                if (allowSelection(eKeyboard_BACKSPACE, 0)) {
+                    miCurrentKey = eKeyboard_BACKSPACE;
+                } else {
+                    failed = true;
+                }
+                break;
+            case 13:
+                miCurrentKey = eKeyboard_ENTER;
+                break;
+            case 16:
+                if (allowSelection(eKeyboard_LSHIFT, 0)) {
+                    miCurrentKey = eKeyboard_LSHIFT;
+                } else {
+                    failed = true;
+                }
+                break;
+            case 20:
+                if (allowSelection(eKeyboard_CAPS, 0)) {
+                    miCurrentKey = eKeyboard_CAPS;
+                } else {
+                    failed = true;
+                }
+                break;
+            case 27:
+                if (!allowSelection(eKeyboard_ESC, 0)) {
+                    failed = true;
+                } else {
+                    miCurrentKey = eKeyboard_ESC;
+                }
+                break;
+            case 37:
+                if (allowSelection(eKeyboard_LARROW, 0)) {
+                    miCurrentKey = eKeyboard_LARROW;
+                } else {
+                    failed = true;
+                }
+                break;
+            case 39:
+                if (allowSelection(eKeyboard_RARROW, 0)) {
+                    miCurrentKey = eKeyboard_RARROW;
+                } else {
+                    failed = true;
+                }
+                break;
+            case 38:
+                if (allowSelection(eKeyboard_UARROW, 0)) {
+                    miCurrentKey = eKeyboard_UARROW;
+                } else {
+                    failed = true;
+                }
+                break;
+            case 40:
+                if (allowSelection(eKeyboard_DARROW, 0)) {
+                    miCurrentKey = eKeyboard_DARROW;
+                } else {
+                    failed = true;
+                }
+                break;
+            case 9:
+                if (allowSelection(eKeyboard_TAB, 0)) {
+                    miCurrentKey = eKeyboard_TAB;
+                } else {
+                    failed = true;
+                }
+                break;
+            case 112:
+            case 113:
+            case 114:
+            case 115:
+            case 116:
+            case 117:
+            case 118:
+            case 119:
+            case 120:
+            case 121: {
+                // F1 to F10 are the ten quick-message keys.
+                int quickKey = input->getVKey() - 0x6C;
+                if (!allowSelection(quickKey, 0)) {
+                    failed = true;
+                } else {
+                    miCurrentKey = quickKey;
+                }
+                break;
+            }
+            default:
+                fromScan = true;
+                if (input->getAsciiKey() >= 0x20) {
+                    char ch = input->getAsciiKey();
+                    failed = !func_001CC6E8(ch);
+                    fromScan = true;
+                    if (!failed) {
+                        if (allowSelection(miCurrentKey, 0)) {
+                            if (ch == 0x60) {
+                                AddAsciiEdit('~');
+                            } else {
+                                AddAsciiEdit(ch);
+                            }
+                            fromScan = true;
+                        } else {
+                            failed = true;
+                            fromScan = true;
+                        }
+                    }
+                }
+                break;
+            }
+            if (!failed) {
+                play = true;
+                pressKey(fromScan);
+            }
+        }
+    }
+    getObjName(miCurrentKey, name, true);
+    key = mpScreen->getObjectByHashName(GetHashValue32(name));
+    if (key) {
+        key->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    }
+    cUISoundInterface* snd = &D_004A5A58;
+    if (mpEngine->mpSound) {
+        snd = mpEngine->mpSound;
+    }
+    if (play && snd) {
+        snd->playSound(sound);
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", fillSelectableKeys__14cKeyboardPopup);
 #ifdef SKIP_ASM
