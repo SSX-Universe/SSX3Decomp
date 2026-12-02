@@ -9,6 +9,7 @@
 #include "path/pathsys.h"
 #include "ai/rideranim.h"
 #include "vector.h"
+#include "eamath.h"
 #include "render/irradiance.h"
 #include "animation/animmodel.h"
 #include "intersect/overlaplist.h"
@@ -127,6 +128,8 @@ struct cSlider {
         Terminus = terminus;
         Rate = rate;
     }
+    // Moves Value one step toward Terminus (PSP cSlider::Update; inline on the PS2).
+    void Update() { Value = rateslide(Value, Terminus, Rate); }
 
     /* 0x0 */ float Value;
     /* 0x4 */ float Rate;
@@ -409,6 +412,8 @@ public:
     void updateSplit1();
     void updateSplit2();
     void updateSplit3();
+    void updateSplit4();
+    void func_00120378(); // updates the animation sequence speeds; called first by updateSplit4 (no PSP counterpart found)
     void updateSplit12();
     void updateWind();
     void updateBoost();

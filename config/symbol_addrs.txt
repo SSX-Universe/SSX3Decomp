@@ -350,6 +350,7 @@ getMass__C6cRider = 0x0011FF98; //type:func
 getGrabAnimSpeedScale__C6cRider = 0x00120038; //type:func
 updateTimeWarp__6cRiderf = 0x00120090; //type:func
 updateBoost__6cRider = 0x001200D0; //type:func
+func_00120378__6cRider = 0x00120378; //type:func
 initBoost__6cRider = 0x00120D58; //type:func
 updateLegIK__6cRider = 0x00120D90; //type:func
 updateFocus__6cRider = 0x00120E30; //type:func
