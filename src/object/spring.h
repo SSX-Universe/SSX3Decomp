@@ -50,6 +50,7 @@ public:
     cSpring();
     cSpring(cBxReplayFrame* data);
     ~cSpring();
+    void update(); // func_00353FC0 in the _Unknown unit: steps the strip (PSP name, first method after the dtor)
     // Allocates the nodes and zeroes them.
     void setupNodes();
     void setupSpring(tSpringData* data, float length);
