@@ -726,7 +726,31 @@ void cKeyboardPopup::AddAsciiEdit(char ch)
 }
 #endif
 
-INCLUDE_ASM("fe/fefullkeyboard", func_001CC6E8);
+INCLUDE_ASM("fe/fefullkeyboard", func_001CC6E8__14cKeyboardPopupc);
+#ifdef SKIP_ASM
+bool cKeyboardPopup::func_001CC6E8(char ch)
+{
+    if (ch == '`') {
+        miCurrentKey = eKeyboard_TILDA;
+        return true;
+    }
+    for (int i = 0; i < eKeyboard_Count; i++) {
+        if (m_KeyValues[i] == ch || m_AltValues[i] == ch) {
+            // '*' and the "@" key that has no other character are never selected.
+            if (m_KeyValues[i] == '*' || (m_KeyValues[i] == '@' && m_AltValues[i] == '@')) {
+                continue;
+            }
+            // The first usable key decides.
+            if (allowSelection(i, 0)) {
+                miCurrentKey = i;
+                return true;
+            }
+            return false;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", AddCharacterEdit__14cKeyboardPopup);
 #ifdef SKIP_ASM
