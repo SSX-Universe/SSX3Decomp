@@ -1103,6 +1103,67 @@ float cSSXAudio::MixIntToFloat(int control, int value)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", MixVolume__9cSSXAudioi);
+#ifdef SKIP_ASM
+// Moves the mix levels to audio mix preset `mix`: at once when its time is 0, else stepped over that time.
+void cSSXAudio::MixVolume(int mix)
+{
+    if (mix < 0) {
+        mix = 0;
+    }
+    if (mix == mLastMix) {
+        return;
+    }
+    mLastMix = mix;
+    float music = MixIntToFloat(keVolumeControl_Music, mAudioMixes[mix].musicLevel);
+    float dj = MixIntToFloat(keVolumeControl_DJ, mAudioMixes[mix].djLevel);
+    float pa = MixIntToFloat(keVolumeControl_PA, mAudioMixes[mix].paLevel);
+    float character = MixIntToFloat(keVolumeControl_Character, mAudioMixes[mix].characterLevel);
+    float board = MixIntToFloat(keVolumeControl_Board, mAudioMixes[mix].boardLevel);
+    float collision = MixIntToFloat(keVolumeControl_Collision, mAudioMixes[mix].collisionLevel);
+    float ambient = MixIntToFloat(keVolumeControl_Ambient, mAudioMixes[mix].ambientLevel);
+    float arcadeSFX = MixIntToFloat(keVolumeControl_ArcadeSFX, mAudioMixes[mix].arcadeSFXLevel);
+    float arcadeSpeech = MixIntToFloat(keVolumeControl_ArcadeSpeech, mAudioMixes[mix].arcadeSpeechLevel);
+    float time = mAudioMixes[mix].time;
+    if (time == 0.0f) {
+        mMixLevel[keVolumeControl_Music] = music;
+        mMixLevel[keVolumeControl_DJ] = dj;
+        mMixLevel[keVolumeControl_PA] = pa;
+        mMixLevel[keVolumeControl_Character] = character;
+        mMixLevel[keVolumeControl_Board] = board;
+        mMixLevel[keVolumeControl_Collision] = collision;
+        mMixLevel[keVolumeControl_Ambient] = ambient;
+        mMixLevel[keVolumeControl_ArcadeSFX] = arcadeSFX;
+        mMixLevel[keVolumeControl_ArcadeSpeech] = arcadeSpeech;
+        for (int i = 0; i < keVolumeControl_Num; i++) {
+            mVolumeControl[i].mAppliedVolume = mVolumeControl[i].mDuckedVolume * mMixLevel[i];
+        }
+        float applied = mVolumeControl[keVolumeControl_Character].mAppliedVolume;
+        mCharacterAppliedVolume[0] = applied * D_004A352C;
+        mCharacterAppliedVolume[1] = applied * D_004A3530;
+        mCharacterAppliedVolume[2] = applied * D_004A3534;
+        mCharacterAppliedVolume[3] = applied * D_004A3538;
+        mCharacterAppliedVolume[4] = applied * D_004A353C;
+        mCharacterAppliedVolume[5] = applied * D_004A3540;
+        mCharacterAppliedVolume[6] = applied * D_004A3544;
+        mCharacterAppliedVolume[7] = applied * D_004A3548;
+        mCharacterAppliedVolume[8] = applied * D_004A354C;
+        mCharacterAppliedVolume[9] = applied * D_004A3550;
+    } else {
+        // A level of -1 means "leave this control alone": it is stepped without a final value.
+        ChangeMixFinalAndStepValues(keVolumeControl_Music, music, time, mAudioMixes[mix].musicLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_DJ, dj, time, mAudioMixes[mix].djLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_PA, pa, time, mAudioMixes[mix].paLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_Character, character, time, mAudioMixes[mix].characterLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_Board, board, time, mAudioMixes[mix].boardLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_Collision, collision, time, mAudioMixes[mix].collisionLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_Ambient, ambient, time, mAudioMixes[mix].ambientLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_ArcadeSFX, arcadeSFX, time, mAudioMixes[mix].arcadeSFXLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_ArcadeSpeech, arcadeSpeech, time,
+                                    mAudioMixes[mix].arcadeSpeechLevel != -1);
+        mMixing = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", ChangeMixFinalAndStepValues__9cSSXAudioiffb);
 #ifdef SKIP_ASM
