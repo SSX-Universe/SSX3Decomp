@@ -62,7 +62,7 @@ public:
 // What a rail is made from (PSP layout; the PSP names the arrays InstId1-8 and Mesh1-8). Size 0x48.
 struct tMakeFlexRailData {
     /* 0x00 */ tResourceID InstId;
-    /* 0x04 */ tResourceID InstIds[8];
+    /* 0x04 */ _tResourceID InstIds[8]; // the plain base: retail builds no array constructor loop
     /* 0x24 */ int Meshes[8];
     /* 0x44 */ int Flags;
 };

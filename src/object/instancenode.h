@@ -89,7 +89,7 @@ struct tInstanceRecord {
     // The model's resource ID in the file; a pointer once the chunk is resolved.
     union {
         /* 0x80 */ tModelRecord* m_pModel;
-        /* 0x80 */ tResourceID m_ModelID;
+        /* 0x80 */ _tResourceID m_ModelID;
     };
     /* 0x84 */ float m_fScale; // PSP 0xC
     /* 0x88 */ tCollideRecord* m_pCollideRecord; // PSP 0x9C

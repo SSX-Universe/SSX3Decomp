@@ -1629,7 +1629,7 @@ static inline void cameraShake(int being, int type, tInstanceRecord* inst, float
 
 luno::cLunoVar CameraShakeFunc(int numArgs, luno::cLunoCArg* args)
 {
-    static tCameraShakeData sDefaults = tCameraShakeData(0, 1, tResourceID::Invalid(), 1.0f, WScriptNullType());
+    static tCameraShakeData sDefaults = tCameraShakeData(0, 1, tResourceID(0xFFFFFFFF), 1.0f, WScriptNullType());
     static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
                                                 luno::kLunoVarFloat};
     tCameraShakeData data;
@@ -1732,7 +1732,7 @@ luno::cLunoVar MiniAvalancheFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
     int id = params->Id;
-    tResourceID* instIds = params->InstId;
+    _tResourceID* instIds = params->InstId;
     int* types = params->Type;
     float* life = params->Life;
     float* fadeIn = params->FadeIn;

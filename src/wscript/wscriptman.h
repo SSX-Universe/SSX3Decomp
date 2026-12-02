@@ -10,8 +10,23 @@ class cBeing;
 struct tCollideInfo;
 struct tIntersectInfo;
 
-// An instance reference: section in the low byte, index above it; -1 when invalid.
-struct tResourceID {
+// An instance reference: section in the low byte, index above it; -1 when invalid. The plain base (PSP name)
+// has no constructors, so it can sit in unions.
+struct _tResourceID {
+    union {
+        unsigned int m_ID;
+        struct {
+            unsigned int m_Section : 8;
+            unsigned int m_Index : 24;
+        };
+    };
+};
+
+// The instance reference with the PSP build's constructors.
+struct tResourceID : _tResourceID {
+    tResourceID() {}
+    tResourceID(unsigned int id) { m_ID = id; }
+    tResourceID(const _tResourceID& id) { m_ID = id.m_ID; }
     static tResourceID Invalid()
     {
         tResourceID id;
@@ -20,14 +35,6 @@ struct tResourceID {
     }
     bool operator==(const tResourceID& other) const { return m_ID == other.m_ID; }
     bool operator!=(const tResourceID& other) const { return m_ID != other.m_ID; }
-
-    union {
-        unsigned int m_ID;
-        struct {
-            unsigned int m_Section : 8;
-            unsigned int m_Index : 24;
-        };
-    };
 };
 
 // A pool of collectibles (instance IDs). Size 0x10C.
@@ -110,7 +117,7 @@ class cLunoTable;
 struct tWScriptEvent {
     /* 0x0 */ int EventId; // tWScriptEventBase
     union {
-        tResourceID InstId;
+        _tResourceID InstId;
         int Data[2];
         tTrickNameDef Trick;
     };
