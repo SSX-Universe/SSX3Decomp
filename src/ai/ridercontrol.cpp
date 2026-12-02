@@ -11,6 +11,9 @@
 #include "ai/ai.h"
 #include "be/beintcharacter.h"
 #include "be/be.h"
+#include "_Unknown/cSurfPropCache.h"
+#include "ai/airpredictor.h"
+#include "animation/animmodel.h"
 
 INCLUDE_ASM("ai/ridercontrol", isChangeFakieGround__6cRider);
 #ifdef SKIP_ASM
@@ -30,6 +33,54 @@ bool cRider::isChangeFakieGround()
 #endif
 
 INCLUDE_ASM("ai/ridercontrol", isChangeFakieAir__6cRider);
+#ifdef SKIP_ASM
+// Switches to fakie in the air when the predicted landing would be backwards: slow forward speed, a landing
+// that isn't too steep and the flattened front facing against the flattened landing velocity. The rider is
+// turned about the hips and the flight is predicted again.
+bool cRider::isChangeFakieAir()
+{
+    float maxSpeed = 10.0f * (100000.0f / 3600.0f); // kph2cps(10) in the PSP build
+    if (!AirPredictor->isSimDone()) {
+        return false;
+    }
+    cSurfPropCache* cache = SSXApp->getGame()->getSurfPropCache();
+    eSurfaceType landSurface = static_cast<eSurfaceType>(AirPredictor->GuessLandSurface);
+    const tSurfData* surfData = cache->getSurfData(landSurface);
+    t4Vector normal;
+    t4Vector velocity;
+    t4Vector up = RiderRoot.getZAxis();
+    if (landSurface == eST_Rock_WipeOut || surfData->IsResetSurface) {
+        normal = up;
+        velocity = Velocity;
+    } else {
+        normal = AirPredictor->getLandNormal();
+        velocity = AirPredictor->getLandVelocity();
+    }
+    if (up * normal < 0.0f) {
+        return false;
+    }
+    t4Vector front = RiderRoot.getYAxis();
+    if (maxSpeed < front * Velocity) {
+        return false;
+    }
+    float slope = front * normal;
+    if (0.9f < slope) {
+        return false;
+    }
+    t4Vector flatFront = !(front - slope * normal);
+    velocity = !(velocity - (velocity * normal) * normal);
+    if (-0.0f < flatFront * velocity) {
+        return false;
+    }
+    t4Vector hip = AnimModel->getBoneOffset(HipSkelIndex) - t4Vector::Origin;
+    hip.z = 0.0f;
+    Orientation.P += static_cast<const tquat&>(Orientation.Q).xform(2.0f * hip);
+    updateOrientationImplicit();
+    doChangeFakie();
+    AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 120.0f * (100000.0f / 3600.0f));
+    return true;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercontrol", doChangeFakie__6cRider);
 #ifdef SKIP_ASM
