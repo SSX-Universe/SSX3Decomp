@@ -963,6 +963,50 @@ struct tHideInstanceData {
     /* 0x4 */ WScriptNullType Null;
 };
 
+// UpdateDisplayTrickFunc's arguments (PSP layout): the parts of a trick name. Size 0x44.
+struct tUpdateDisplayTrickData {
+    tUpdateDisplayTrickData() {}
+    tUpdateDisplayTrickData(int rail, int railSpin, int takeOff, int orient, int spin, int reps, int flip, int special, int postSpin, int uberGrind, int grab, int toLate, int lateGrab, int handPlant, int land, int press,
+                            const WScriptNullType& null)
+    {
+        Rail = rail;
+        RailSpin = railSpin;
+        TakeOff = takeOff;
+        Orient = orient;
+        Spin = spin;
+        Reps = reps;
+        Flip = flip;
+        Special = special;
+        PostSpin = postSpin;
+        UberGrind = uberGrind;
+        Grab = grab;
+        ToLate = toLate;
+        LateGrab = lateGrab;
+        HandPlant = handPlant;
+        Land = land;
+        Press = press;
+        Null = null;
+    }
+
+    /* 0x0 */ int Rail;
+    /* 0x4 */ int RailSpin;
+    /* 0x8 */ int TakeOff;
+    /* 0xC */ int Orient;
+    /* 0x10 */ int Spin;
+    /* 0x14 */ int Reps;
+    /* 0x18 */ int Flip;
+    /* 0x1C */ int Special;
+    /* 0x20 */ int PostSpin;
+    /* 0x24 */ int UberGrind;
+    /* 0x28 */ int Grab;
+    /* 0x2C */ int ToLate;
+    /* 0x30 */ int LateGrab;
+    /* 0x34 */ int HandPlant;
+    /* 0x38 */ int Land;
+    /* 0x3C */ int Press;
+    /* 0x40 */ WScriptNullType Null;
+};
+
 // ShowInstanceFunc's arguments (PSP layout). Size 0x8.
 struct tShowInstanceData {
     tShowInstanceData()
