@@ -9,6 +9,7 @@ public:
     virtual ~cFEStateBonusMaterial();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
+    int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
 };
 
 #endif /* FE_FESTATEBONUSMATERIAL_H */

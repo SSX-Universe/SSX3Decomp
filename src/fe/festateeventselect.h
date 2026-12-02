@@ -13,6 +13,7 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual bool onGainTransition(bool gained);
     virtual bool onInputBegin(cUIInput* input);
+    int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
     /* 0x48 */ cUITemplate_MAP mMap;
 };

@@ -1506,3 +1506,9 @@ draw state after the size updates, ours hoists the `TheGraphicsMan` load above t
 also multiplies size.y by (sy - 1) first). Tried: dh before dw (95.60%), a local `id` for the texture id,
 `SetTexture(Unknown474, 0)`, a `sDrawState*` local, `tARGB*` local versus `tARGB&` (the pointer local fixed the
 stack frame and the saved-register copy of &col).
+
+## fe: `onWidgetMenu__21cFEStateBonusMaterialP7cUIMenuUiUi` and `onWidgetMenu__19cFEPopupOptionResetP7cUIMenuUiUi` (63%)
+Both return 0x100 for menu events 8-9 (OptionReset: 7-9) and 0x101 otherwise. Retail branches out on
+`event >= 10`, then picks 0x100/0x101 with `sltiu`+`movn` on `event < 8`. Tried: one `&&` range test (GCC folds
+it into `event - 8 < 2`, 18%), a switch (57%), a ternary inside `if (event < 10)` (51%); two early returns are
+closest (63%).

@@ -198,6 +198,7 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
     virtual int handleEvent(int event, void* data);
+    bool onLoseTransition();
 
     /* 0x6D0 */ tUnknownDNASAuth* Unknown6D0;
     /* 0x6D4 */ cUIText* mpTextAuth;

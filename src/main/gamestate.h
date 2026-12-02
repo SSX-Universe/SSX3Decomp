@@ -139,6 +139,7 @@ public:
 class cGFPostEventState : public cGameState {
 public:
     cGFPostEventState() { mNextState = 8; }
+    void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
@@ -247,6 +248,7 @@ public:
 class cGFReplayStartState : public cGameState {
 public:
     cGFReplayStartState() { mNextState = 4; }
+    void loseFocus();
 };
 
 #endif /* MAIN_GAMESTATE_H */
