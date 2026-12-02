@@ -36,7 +36,6 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `0x002A3CE8` `cSSXAudio::func_002A3CE8(cRider*, int)` (sound/ssxSpeech): called by `cRiderMetrix::evCheckpoint` with 1 for a local human rider after the checkpoint HUD effect (checkpoint speech or sound; the PSP calls a cSSXAudio virtual with 0x8A instead).
 - `0x001E3760` `func_001E3760(int, int)` (fe unit): takes the rider's AI index and the cash earned; called by `cRiderMetrix::evAddCash` before the cash is added. Probably the earnings-goal notice (docs/notes/functions/fe.md).
 - `0x001597B0` `cBERewardInterface::func_001597B0(int, int)`: takes the AI index and cash; called by `cRiderMetrix::evAddCash` where the PSP calls `awardUserCash`.
-- `0x00290F58` `cSSXAudio::func_00290F58(cRider*, float)`: called by `cRiderMetrix::update` with the current trick power, where the PSP calls `cSSXAudio::SetCurTrickPower(cRider*, float)`.
 - `0x0014EB08` `cBENetworkInterface::func_0014EB08()` (be/beintnetwork): called by preInitBE and postInitBE; it appears to swap the two players' option records (DevvyDont's reading, not checked).
 - `D_0043D608` (ai/rider, `checkForMonsterTrick__12cRiderMetrixR13tTrickNameDef`): monster trick table, 24 entries of 0x10 bytes (monster id, points, then the orient, spin, reps, flip, postSpin, grab and lateGrab bytes).
 - `0x0029B7E0` `cSSXAudio::func_0029B7E0(cRider*)`: called by `cRiderMetrix::earnName` after a monster trick, where the PSP calls `cSSXAudio::LandedMonsterCombo(cRider*)`.
@@ -218,7 +217,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00266DF8` `func_00266DF8(void*)` and `0x004A33F4` `D_004A33F4` (gp+0x304): cGameComm::displayError passes the global to the function when it is set (the PSP calls stopSyncInput at that point).
 - `0x00266D58` `func_00266D58(void*, unsigned int)` and `0x00266E30` `func_00266E30(void*)`: called on `D_004A33F4` by fe/debugfe func_0017D0A8 once its network channel is up, the first with the local address (VoIP setup, by their place after online/voipman). Declared in online/voipman.h.
 - `0x00266E88` `func_00266E88(void*)`: called on `D_004A33F4` by cRealFE::loadStartState (after an online race) just before func_00266DF8; stops the VoIP session if the object has one (func_003F6B50, then clears +0x4). Declared in online/voipman.h.
-- `0x00258CB0` `cGameComm::func_00258CB0()`: called by displayError before it drops the connection.
 - D_004A11C8: small-data instance pointer of an unnamed back end interface (by its place in cBELibrary::~cBELibrary, slot 9 of eBE_Interface; slot 13 was cBERewardInterface::instance).
 - `func_00136F30__14cWipeoutMotion`, `func_00137138__14cWipeoutMotion`: called first by cWipeoutMotion::step and
   ::resolve, and do nothing unless UseBoardOrientation is set. The first moves the loose board (gravity, drag,
@@ -227,7 +225,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   PSP name.
 - `cWipeoutMotion::updateBoardSphereTree()` (0x00137550): a PSP method name with no out-of-line PSP copy; placed
   by what it does (it fills BoardSphereTree from the loose board's pose) and its one caller, func_00137138.
-- `func_00131CC0__14cCruiseControl`: returns true after switching to CS_NaturalAir when the motion state is
   MS_Air. No PSP counterpart found.
 - `D_004A4C8C` (float, .sbss): cFinishLineControl::gainFocus goes straight into the finish stance only when the
   rider's speed is at most this value. Uninitialised, so it is set at runtime (the PSP compares with one of its
@@ -581,7 +578,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - be/beintbolt: `cBEBoltInterface::func_0014B378(charID, list)` copies the character's bolts with Unknown01 clear. `cBEBoltInterface::func_0014AC50(rider)` / `func_0014AC30(rider)` (static) give a rider's profile index and character; `func_0014B920` / `func_0014BBA0` are the per-rider forms of func_0014B7A8 / func_0014B988.
 - fe/festatecharsetup: `cFEStateUberTrick::func_00184520()` shows the selected uber trick's cost and the rider's money (cost_num, have_num). `cFERider::func_001A0358()` (_Unknown) clears mCustomized, or else mSelected, telling cSSXAudio.
 - be/beintreward cBERewardInterface `func_00156C70(profile, character, category)` and `func_00156EE0(profile, character)`: a random bolt-on the career doesn't have (bolt flags 0x100/0x200/0x400 for category 0-2, or flag 0x800); -1 when none. PS2 only (no PSP method). `D_004A1260` is the next earnings target awardUserCash watches.
-- cBEUserAwards `func_0015A628(award, kind, value)` (be/bedbreward): notes one thing an award gave. cBECharProfileDB `func_00152528(location, gameEvent, medal)`: records a result.
 - Award popups called by cBERewardInterface::awardUser and calculateUserTrackMedalRewards (_Unknown stubs): `func_001E1C10(peak)`, `func_001E1DD0(peak, gameEvent, n)`, `func_001E2370(peak)`, `func_001E2428(n)`, `func_001E2518()`, `func_001E2578()`, `func_001E38B8(profile)`.
 - dirtysock lobbyapi (asm/2E86A8.s, not split): `func_003E8B10(ref, tag, request, callback, userData)` queues a lobby request with a reply callback and returns its id; LobbyMan::func_0025B608 calls it. SSX 3's lobbyapi.o does not line up with Burnout 3's by size, so its real name is still unknown.
 - online/lobbyman: `D_004A2F18` and `D_004A2F20` (unit data returned by address by func_00259198 and func_002591A8, like func_002591B8's); purpose unknown.
@@ -600,7 +596,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `tUnknownFECamera` derives from cSimpleCamera (its first member, the field of view, is cSimpleCamera::View).
 ## camera/cameraalgorithms (2026-12-01, w7)
 
-- `cCameraJitterer::func_00160228(float heading, float pitch)` returns the positional shake (a t4Vector along the view's right and up axes); `func_001603F0()` returns the roll shake.
 - `D_004A127C`, `D_004A1280`, `D_004A1284`: the free chase camera's heading, pitch and distance, kept between cManualChaseAlgorithm updates.
 
 - util/ssxstatsman: `D_004A3A00` is the cSSXStatsMan its constructor registers.

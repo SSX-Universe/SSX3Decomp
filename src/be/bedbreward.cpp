@@ -73,10 +73,10 @@ bool cBEUserAwards::isBitSet(int bit, const unsigned char* bits) const
 }
 #endif
 
-INCLUDE_ASM("be/bedbreward", func_0015A628__13cBEUserAwardsiii);
+INCLUDE_ASM("be/bedbreward", setAward__13cBEUserAwardsiii);
 #ifdef SKIP_ASM
 // Kinds 0-7 set the bit of the thing given and count it. 8 and 9 record the value itself.
-void cBEUserAwards::func_0015A628(int award, int kind, int value)
+void cBEUserAwards::setAward(int award, int kind, int value)
 {
     switch (kind) {
     case 0:

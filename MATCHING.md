@@ -22324,7 +22324,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCruiseControl::loseFocus(eControlState)` | Matching | 97.19% | 144 |
-| `cCruiseControl::func_00131CC0` | Matching | 94.44% | 72 |
+| `cCruiseControl::checkAirMotion` | Matching | 94.44% | 72 |
 | `cCruiseControl::gainFocus(eControlState)` | Matching | 83.33% | 24 |
 
 ### `ai/control/finishlinecontrol`
@@ -23192,7 +23192,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cBEUserAwards::cBEUserAwards(void)` | Matching | 100.00% | 136 |
 | `cBEUserAwards::coutBits(int, unsigned char const *) const` | Matching | 100.00% | 104 |
-| `cBEUserAwards::func_0015A628(int, int, int)` | Matching | 100.00% | 200 |
+| `cBEUserAwards::setAward(int, int, int)` | Matching | 100.00% | 200 |
 | `cBEUserAwards::getNumAwards(int, int) const` | Matching | 100.00% | 24 |
 | `cBEUserAwards::func_0015A768(int) const` | Matching | 100.00% | 16 |
 | `cBERewardDB::cBERewardDB(void)` | Matching | 100.00% | 88 |
@@ -24131,7 +24131,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cManualCameraAlgorithm::snap(int)` | Matching | 100.00% | 8 |
-| `cCameraJitterer::func_00160228(float, float)` | Matching | 100.00% | 456 |
+| `cCameraJitterer::getPositionalJitter(float, float)` | Matching | 100.00% | 456 |
 | `cManualChaseAlgorithm::~cManualChaseAlgorithm(void)` | Matching | 100.00% | 40 |
 | `cManualChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
 | `cManualChaseAlgorithm::snap(int)` | Matching | 100.00% | 136 |

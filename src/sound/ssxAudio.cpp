@@ -207,7 +207,7 @@ void cSSXAudio::Update(float elapsed, bool unused)
             func_0028E100();
             func_0029D290();
             func_0029AB40();
-            func_0029B738();
+            UpdateLandedUber();
             func_0029CCA8();
             func_0029D610();
             if (mAudioPaused && !cPauseState::isPaused(2)) {
@@ -490,7 +490,7 @@ void cSSXAudio::InGameDeInit()
     ResumeAudio();
     SetAudioUpdateState(static_cast<eUpdateState>(0));
     GetMusicSys()->func_002B3AC0();
-    func_0029D678(0.0f);
+    StopTone(0.0f);
     func_002A4550();
     StopAllRiderSounds();
     delete Unknown625C[0];
@@ -558,7 +558,7 @@ void cSSXAudio::UnAttachAudioBank(tResourceID rid, char* data)
             (*Unknown118)->stopBankSounds(8, 0.0f);
             break;
         default:
-            func_0029D678(0.0f);
+            StopTone(0.0f);
             (*Unknown118)->stopBankSounds(9, 0.0f);
             break;
         }
@@ -892,7 +892,7 @@ void cSSXAudio::SetCurrVolume(eVolumeControl control, float volume)
     info.mAppliedVolume = info.mDuckedVolume * mMixLevel[control];
     switch (control) {
     case keVolumeControl_Master:
-        func_003B8160(static_cast<char>(info.mAppliedVolume * 127.0f));
+        SNDmastervol(static_cast<char>(info.mAppliedVolume * 127.0f));
         break;
     case keVolumeControl_Music:
         GetMusicSys()->func_002B4388();

@@ -14,7 +14,7 @@ public:
     void update(const tCruiseCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
-    bool func_00131CC0(); // see docs/unnamed_symbols.md
+    bool checkAirMotion(); // see docs/unnamed_symbols.md
 
     // On the PS2 the cRider pointer comes first (gainFocus loads it from 0x0); the PSP's cCruiseControlState
     // isn't a base here. What follows isn't mapped yet.

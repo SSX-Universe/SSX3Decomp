@@ -321,7 +321,7 @@ void cGameComm::displayError()
         if (D_004A33F4) {
             func_00266DF8(D_004A33F4);
         }
-        func_00258CB0();
+        updateMessageDisplay();
         m_bInGame = false;
         mError = true;
         mConnected = false;
@@ -988,7 +988,7 @@ void cGameComm::sendChat(const char* text)
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_00258CB0__9cGameComm);
+INCLUDE_ASM("network/gamecomm", updateMessageDisplay__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", func_00258F20__9cGameCommiUi);
 #ifdef SKIP_ASM

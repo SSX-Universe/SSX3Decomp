@@ -1168,7 +1168,7 @@ void cBERewardInterface::awardUserPeakPass(int profile, int character, int award
         bool locked3 = cBELibrary::profileLib[profile][character].bPeak3Locked;
         if (locked3) {
             cBELibrary::profileLib[profile][character].bPeak3Locked = 0;
-            awards.func_0015A628(award, 2, character * 3 + 2);
+            awards.setAward(award, 2, character * 3 + 2);
         }
         }
         // fall through
@@ -1176,7 +1176,7 @@ void cBERewardInterface::awardUserPeakPass(int profile, int character, int award
         bool locked2 = cBELibrary::profileLib[profile][character].bPeak2Locked;
         if (locked2) {
             cBELibrary::profileLib[profile][character].bPeak2Locked = 0;
-            awards.func_0015A628(award, 2, character * 3 + 1);
+            awards.setAward(award, 2, character * 3 + 1);
         }
         break;
     }
@@ -1537,12 +1537,12 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
     case 14: {
         for (int i = 0; i < 4 && (cards[i] = getRandomLockedRewardIndex(profile, character, 4)) >= 0; i++) {
             buyTradingCard(profile, character, cards[i], false);
-            awards.func_0015A628(award, 4, cards[i]);
+            awards.setAward(award, 4, cards[i]);
         }
         int poster = getRandomLockedRewardIndex(profile, character, 3);
         if (poster >= 0) {
             buyPoster(profile, character, poster, false);
-            awards.func_0015A628(award, 3, poster);
+            awards.setAward(award, 3, poster);
         }
         if (award == 11) {
             func_001E38B8(profile);
@@ -1557,11 +1557,11 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
         int toy = getRandomLockedRewardIndex(profile, character, 7);
         if (toy >= 0) {
             buyToy(profile, character, toy, false);
-            awards.func_0015A628(award, 7, toy);
+            awards.setAward(award, 7, toy);
         }
         for (int i = 0; i < 2 && (arts[i] = getRandomLockedRewardIndex(profile, character, 5)) >= 0; i++) {
             buyConceptArt(profile, character, arts[i], false);
-            awards.func_0015A628(award, 5, arts[i]);
+            awards.setAward(award, 5, arts[i]);
         }
         if (award == 12) {
             func_001E38B8(profile);
@@ -1607,13 +1607,13 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
     }
     setBit(award, career.UnknownF28);
     if (cheatChar != 0) {
-        awards.func_0015A628(award, 8, cheatChar);
+        awards.setAward(award, 8, cheatChar);
         buyCheatChar(profile, character, cheatChar, false);
     }
     if (bolt[0] != -1) {
         cBEBoltInterface* items = static_cast<cBEBoltInterface*>(
             cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)));
-        awards.func_0015A628(award, 9, bolt[0]);
+        awards.setAward(award, 9, bolt[0]);
         items->func_0014B560(profile, character, bolt[0], 0);
     }
     if (isMountainConquered(profile, character) && !isAwardReceived(profile, character, 0)) {

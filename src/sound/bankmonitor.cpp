@@ -256,7 +256,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
         mLastVolume = Vol;
         SNDSYS_entercritical();
         if (requested == -1) {
-            func_003B89E0(mHandle);
+            SNDstop(mHandle);
         } else {
             SNDvol(mHandle, Vol);
         }
@@ -588,7 +588,7 @@ cBankMonitorInstance* cBankMonitor::BANKMONITOR_Create(int handle, int vol, eMon
         bxLogPrint("************* WARNING: Out of BankMonitor instances\n");
         switch (type) {
         case MONITOR_BANK:
-            func_003B89E0(handle);
+            SNDstop(handle);
             break;
         case MONITOR_MIDI:
             func_003B9920(handle);

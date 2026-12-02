@@ -73,7 +73,7 @@ INCLUDE_ASM("camera/script/scriptalgorithms", getPose__21cScriptPointAlgorithm);
 tPose cScriptPointAlgorithm::getPose()
 {
     t4Matrix matrix = t4Matrix::Identity;
-    matrix.translate(Position + Jitterer.func_00160228(Heading, Pitch));
+    matrix.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
     matrix.rotate(t4Vector::XAxis, Roll + Jitterer.func_001603F0());
     matrix.rotate(t4Vector::YAxis, -Pitch);
     matrix.rotate(t4Vector::ZAxis, Heading);
@@ -147,7 +147,7 @@ INCLUDE_ASM("camera/script/scriptalgorithms", getPose__22cScriptTargetAlgorithm)
 tPose cScriptTargetAlgorithm::getPose()
 {
     t4Matrix matrix = t4Matrix::Identity;
-    matrix.translate(Position + Jitterer.func_00160228(Heading, Pitch));
+    matrix.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
     matrix.rotate(t4Vector::XAxis, Roll + Jitterer.func_001603F0());
     matrix.rotate(t4Vector::YAxis, -Pitch);
     matrix.rotate(t4Vector::ZAxis, Heading);

@@ -123,7 +123,7 @@ INCLUDE_ASM("sound/ps2soundman", Shutdown__16cPS2SoundManager);
 void cPS2SoundManager::Shutdown()
 {
     func_003B5B20(-1, -1);
-    func_003B5320();
+    SNDSYS_restore();
     delete[] mSoundHeap;
     mSoundHeap = 0;
 }

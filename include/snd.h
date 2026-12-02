@@ -82,7 +82,7 @@ void func_003B4FC0(tUnknownSoundSysOptions* options);
 void func_003BC930();
 void func_003B5478();
 void func_003B5158(void* heap, int size, int unknown);
-void func_003B5320();
+void SNDSYS_restore();
 void func_003B5B20(int low, int high); // limits where loads may go; (-1, top) is everything below top
 int func_003B5B68(int* base);          // returns the memory's size and stores its base address
 
@@ -110,11 +110,11 @@ void SND3dpos(int handle, int azimuth, int elevation);
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDvol(int handle, int volume);
 void SNDpitchmult(int handle, int pitch);
-void func_003B89E0(int handle); // stops a bank sound
+void SNDstop(int handle); // stops a bank sound
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
 int func_003B6820(int bank, int patch, SNDPLAYOPTS* opts);
 int func_003B9A00(SNDPLAYOPTS* opts, int bank, int patch, int unknown);
-void func_003B8160(char volume); // sets the master volume (0 to 127)
+void SNDmastervol(char volume); // sets the master volume (0 to 127)
 
 // MIDI sequences
 int SNDseqstatus(int handle);

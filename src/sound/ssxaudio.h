@@ -282,7 +282,7 @@ public:
     void func_0028E100();
     void func_0029D290();
     void func_0029AB40();
-    void func_0029B738();
+    void UpdateLandedUber();
     void func_0029CCA8();
     void func_0029D610();
     void InitSoundLevels(eGameAudioStates state);
@@ -467,7 +467,7 @@ public:
     /* 0x6C78 */ int mAttachedSection[2]; // the section each one came from, or -1
     /* 0x6C80 */ cWorldPainterQuery* mpMixQuery[2]; // PSP name; per view
     /* 0x6C88 */ char Unknown6C88[0xAF8];
-    void func_00290F58(class cRider* rider, float power); // see docs/unnamed_symbols.md
+    void SetCurTrickPower(class cRider* rider, float power); // see docs/unnamed_symbols.md
     void func_0029B430(class cRider* rider, int numUbers, int totalUbers); // see docs/unnamed_symbols.md
     void func_0029A7D8(class cRider* rider, int points); // see docs/unnamed_symbols.md
     void func_0029B0E0(class cRider* rider);
@@ -485,7 +485,7 @@ public:
     void func_00289520(const char* name);
     int func_00289400();
     int func_00289448(); // the monitor callback func_00289400 posts
-    void func_0029D678(float fadeTime); // _Unknown/func_0029D678
+    void StopTone(float fadeTime); // _Unknown/StopTone
     void func_002980B0();
     void func_0028D988(cRider* rider, tWPInGameData* data); // sound/ssxmusic
     // Unnamed speech tests and state (sound/ssxSpeech); see docs/unnamed_symbols.md.

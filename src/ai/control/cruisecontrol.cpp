@@ -28,9 +28,9 @@ void cCruiseControl::loseFocus(eControlState next)
 }
 #endif
 
-INCLUDE_ASM("ai/control/cruisecontrol", func_00131CC0__14cCruiseControl);
+INCLUDE_ASM("ai/control/cruisecontrol", checkAirMotion__14cCruiseControl);
 #ifdef SKIP_ASM
-bool cCruiseControl::func_00131CC0()
+bool cCruiseControl::checkAirMotion()
 {
     if (getMotionState() == MS_Air) {
         setControlState(CS_NaturalAir);

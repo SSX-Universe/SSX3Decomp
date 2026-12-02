@@ -731,7 +731,7 @@ void cSSXAudio::func_0028E8C0(int code, int unknown)
         (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E088));
         (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E548));
         (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E068));
-        func_0029D678(5.029984f); // retail 0x40A0F5A1; no natural expression found
+        StopTone(5.029984f); // retail 0x40A0F5A1; no natural expression found
         WipeoutSlideEnd(cAudioInterface::getAI()->Riders[0]);
         WipeoutTumbleEnd(cAudioInterface::getAI()->Riders[0]);
         EndUberSpin(0);

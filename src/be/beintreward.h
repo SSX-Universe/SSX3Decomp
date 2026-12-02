@@ -35,7 +35,7 @@ public:
     bool isBitSet(int bit, const unsigned char* bits) const;
     int getTotalNumAwards() const;
     int getNumAwards(int group, int kind) const;
-    void func_0015A628(int award, int kind, int value); // notes one thing an award gave
+    void setAward(int award, int kind, int value); // notes one thing an award gave
     unsigned char* func_0015A768(int index) const; // the bit set of an award kind
 };
 

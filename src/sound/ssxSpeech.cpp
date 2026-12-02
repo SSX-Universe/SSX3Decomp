@@ -295,9 +295,9 @@ void cSSXAudio::func_0029F660(cRider* rider, int kind, int force)
         (*Unknown118)->OPTS_Viewport(GetClosestCamera(rider));
         (*Unknown118)->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Character, rider->getIdentity()));
         if (rider->isLocalHuman()) {
-            (*Unknown118)->func_002A9988(29.997713f, -1.0f);
+            (*Unknown118)->OPTS_Radius(29.997713f, -1.0f);
         } else {
-            (*Unknown118)->func_002A9988(100.0f, -1.0f);
+            (*Unknown118)->OPTS_Radius(100.0f, -1.0f);
         }
         (*Unknown118)->OPTS_Position(&rider->getPosition());
         if (twoPlayer) {

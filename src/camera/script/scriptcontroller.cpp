@@ -207,7 +207,7 @@ tPose cScriptManualAlgorithm::getPose()
 {
     t4Matrix transform;
     transform.setIdentity();
-    transform.translate(Position + Jitterer.func_00160228(Heading, Pitch));
+    transform.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
     transform.rotate(t4Vector::XAxis, Roll + Jitterer.func_001603F0());
     transform.rotate(t4Vector::YAxis, -Pitch);
     transform.rotate(t4Vector::ZAxis, Heading);

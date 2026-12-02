@@ -596,7 +596,7 @@ void cRiderMetrix::update()
     }
     memset(ActiveFXListCache, 0, sizeof(ActiveFXListCache));
     IsActiveFXListCacheInvalid = true;
-    cAudioInterface::bxAudio()->func_00290F58(Rider, CurTrickPower);
+    cAudioInterface::bxAudio()->SetCurTrickPower(Rider, CurTrickPower);
 }
 #endif
 
