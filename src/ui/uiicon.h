@@ -18,6 +18,8 @@ public:
         unsigned char mIconRotate : 2;
     };
 
+    virtual ~cUIIcon();
+
     // Inline in the PSP build too.
     cUIIcon(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
     {
