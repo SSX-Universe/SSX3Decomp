@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,832 | 58.46% |
-| Partial | 304 | 2.01% |
-| Not started | 5,971 | 39.52% |
+| Matching | 8,833 | 58.47% |
+| Partial | 305 | 2.02% |
+| Not started | 5,969 | 39.51% |
 | **Total** | **15,107** | |
 
-Code matched: 1,497,576 of 3,330,616 bytes (44.96%).
+Code matched: 1,497,872 of 3,330,616 bytes (44.97%).
 
 ## Per-file summary
 
@@ -1224,6 +1224,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00284878` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00284880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002849C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00290B58` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00290F58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002913D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00291430` | 1 | 0 | 0 | 1 |
@@ -1232,6 +1233,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00292DA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00292EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293018` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00293168` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293290` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293350` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293410` | 1 | 0 | 0 | 1 |
@@ -14056,7 +14058,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00290B58`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TABLE_Scale(AudioTable*, float)` | Partial | 99.57% | 184 |
 
 ### `_Unknown/func_00290C10`
 
@@ -14152,7 +14158,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00293168`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::ChatterProgram(cRider *, int &, int &)` | Matching | 99.73% | 296 |
 
 ### `_Unknown/func_00293290`
 

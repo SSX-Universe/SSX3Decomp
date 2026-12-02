@@ -99,6 +99,13 @@ extern const char* D_004A3560;
 
 class tInstanceRecord;
 
+// A curve of five points for scaling a sound by a 0-1 value (PSP name and layout).
+struct AudioTable {
+    /* 0x00 */ float x[5];
+    /* 0x14 */ float y[5];
+};
+float TABLE_Scale(AudioTable* table, float value); // PSP name
+
 // A sound attached to a world instance (PSP layout; bool is a word here). Size 0x30.
 struct tAttachSoundStruct {
     /* 0x00 */ bool used;
