@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,821 | 58.39% |
+| Matching | 8,822 | 58.40% |
 | Partial | 304 | 2.01% |
-| Not started | 5,982 | 39.60% |
+| Not started | 5,981 | 39.59% |
 | **Total** | **15,107** | |
 
-Code matched: 1,495,696 of 3,330,616 bytes (44.91%).
+Code matched: 1,495,704 of 3,330,616 bytes (44.91%).
 
 ## Per-file summary
 
@@ -1234,6 +1234,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00297430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297498` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002980B0` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_00298D88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002992D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029AB08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B7E0` | 1 | 0 | 0 | 1 |
@@ -14297,7 +14298,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00298D88`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::TurboUseCheck(cMonitorInstance *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00298D90`
 
