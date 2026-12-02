@@ -1169,19 +1169,22 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   returns out separately.
 - **Tried:** event==4 {store, call, return 0x101} then if (event != 6) return 0x101; return 0x100 (77%, GCC emits xori+movn for the 6 test), switch with returns (73%), if/else-if chain (27%), if + conditional return (27%), switch with a result
   variable (35%).
+## fe/festatenetmainmenu: func_001C3D68__13cFEStateStatsii, func_001C2A18__24cFEStateNetQuickMessages
+
+- **Best:** 84.58% and 98.16% (`scripts/check_func.py fe/festatenetmainmenu <name>`).
+- **Differs:** func_001C3D68 (places the stats slider along its box) only in the float schedule: retail copies the
+  slider's position to the stack after the slti/movz that picks the divisor and does all the float arithmetic after
+  that copy; ours loads the box y and computes earlier. func_001C2A18 differs only in a delay slot: retail loads the
+  popup pointer for the strcpy source into the bnel's delay slot, ours loads it inside the else block.
+- **Tried:** func_001C3D68: the sum in a local before or after the position copy, getPosition/setPosition, the
+  divisor as a local, the quotient stored in pos.y first (80.6 to 84.6%). func_001C2A18: reloading Unknown69C for the
+  source (kept), a separate source variable (87.8%), the text pointer taken before or inside the if (98.2% best).
 ## fe/festatenetmainmenu: func_001A8E40__15cFEStateNetNewsiPv
 
 - **Best:** 93.9% (`scripts/check_func.py fe/festatenetmainmenu func_001A8E40__15cFEStateNetNewsiPv`).
 - **Differs:** only block layout: retail ends the base-class call with a branch over a separate `return 0` that the
   null-scroll path takes; ours shares one exit. The text loop and calls are identical.
 - **Tried:** if/return base (93.9%), a result variable (93.9%), an early return for a null scroll (90.1%).
-## fe/festatenetmainmenu: func_001C4F58__13cFEStateStatsPci
-
-- **Best:** 89.35% (`scripts/check_func.py fe/festatenetmainmenu func_001C4F58__13cFEStateStatsPci`).
-- **Differs:** register allocation only (retail keeps the buffer in t2 and copies the whole seconds through v0 to t0;
-  ours uses a0/t0 directly and swaps fv0/fv1). The arithmetic (frames / 60, the fraction * 1000, minutes and hours)
-  and both sprintf calls are the same.
-- **Tried:** one form; not pursued further (fail fast).
 ## fe/festatenetcreate: func_001B8890__21cFEStateNetAccountMemi, func_001B9558__19cFEStateCreateStep1, func_001BA110__19cFEStateCreateStep1
 
 - **Best:** 95.0%, 59.6% and 67.1%.

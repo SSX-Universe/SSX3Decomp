@@ -112,11 +112,23 @@ public:
     void func_001C2C50(cUIState* popup, unsigned int event);
     void func_001C2BA8(cUIState* popup, unsigned int event);
     void func_001C2468(int index); // unnamed; shows the index+1 label and the message text
+    void func_001C2A18(); // unnamed; stores the text the keyboard popup returned for message Unknown69C->miMiscData
     void func_001C2578(cUIText* text, const char* string); // unnamed
 
     /* 0x6D0 */ int Unknown6D0;
     /* 0x6D4 */ cUIText* Unknown6D4[10]; // the ten message widgets
 };
+
+// One row of the stats screen's course table (retail .rodata at 0x0046D9B8, 0x1D rows of 0x10 bytes).
+struct tUnknownStatsCourse {
+    /* 0x0 */ int Id;
+    /* 0x4 */ int Location; // for getLocationName
+    /* 0x8 */ int Event; // matches the entry data of the event list
+    /* 0xC */ int Mode; // matches cFEStateStats::Unknown6E0
+};
+extern tUnknownStatsCourse D_0046D9B8[0x1D];
+extern int D_0046DB88[]; // the event modes listed for Unknown6E0 == 2 (4 is the "back country" entry)
+extern int D_0046DB98[]; // and for Unknown6E0 == 1
 
 // The player stats screen ("cFEStateStats", 0x6F0 bytes). Retail vtable 0x00468278.
 class cFEStateStats : public cFEStateNet {
@@ -139,6 +151,10 @@ public:
     void func_001C3310(); // unnamed; onWidgetMenu calls it on event 4
     void func_001C3EE8(int unknown); // unnamed; onGainTransition calls it the first time
     void func_001C4B78(int unknown); // unnamed
+    void func_001C3D68(int index, int count); // places the slider along its box for entry index of count (unnamed)
+    void func_001C4538(bool visible); // shows or hides the event and course widgets (unnamed)
+    void func_001C47A8(); // refills the event list for the mode in Unknown6E0 (unnamed)
+    void func_001C49C8(); // refills the course list for the selected event (unnamed)
     void func_001C4D28(); // scrolls down (unnamed)
     // Writes a time given in frames as "mm:ss.xx", or "hh:mm:ss.xx" from an hour up (unnamed).
     void func_001C4F58(char* buffer, int frames);
