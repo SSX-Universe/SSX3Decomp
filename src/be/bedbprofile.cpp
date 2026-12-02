@@ -357,6 +357,63 @@ void cBEProfileLib::setLocationVisited(eBELocationID location, bool visited)
 #endif
 
 INCLUDE_ASM("be/bedbprofile", func_00152460__16cBECharProfileDB13eBELocationID12eBEGameEventUi);
+#ifdef SKIP_ASM
+bool cBECharProfileDB::func_00152460(eBELocationID location, eBEGameEvent event, unsigned int score)
+{
+    int type = cBELibrary::getScoreType(location, event);
+    if (type == 26)
+        return false;
+    if (score == 0)
+        return false;
+    tBETrackScore* entry = &mScoreStats[type];
+    if (entry->uiHighScore != 0) {
+        switch (event) {
+        case kGAMEEVENT_RACE:
+        case kGAMEEVENT_TIMETRIAL:
+        case kGAMEEVENT_RIVALPOINTS:
+        case kGAMEEVENT_TIME_PEAK1:
+        case kGAMEEVENT_TIME_PEAK2:
+            if (!(score < entry->uiHighScore))
+                return false;
+            break;
+        default:
+            if (!(entry->uiHighScore < score))
+                return false;
+            break;
+        }
+    }
+    entry->uiHighScore = score;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("be/bedbprofile", func_00152528__16cBECharProfileDB13eBELocationID12eBEGameEventi);
+#ifdef SKIP_ASM
+bool cBECharProfileDB::func_00152528(eBELocationID location, eBEGameEvent event, int medal)
+{
+    if (medal != -1) {
+        int type = cBELibrary::getScoreType(location, event);
+        if (type != 26) {
+            tBETrackScore* entry = &mScoreStats[type];
+            entry->hasPlayed = 1;
+            if (static_cast<unsigned int>(medal) < 2)
+                entry->iNumGoldOrPlat++;
+            if (entry->BestMedal != -1) {
+                if (!(medal < entry->BestMedal))
+                    return false;
+                entry->BestMedal = medal;
+                return true;
+            }
+            int peak = cBELibrary::locationDB[location].segmentID;
+            if (event == kGAMEEVENT_RACE)
+                UnknownBA0[peak].raceCount++;
+            else if (static_cast<unsigned int>(event - 1) < 3)
+                UnknownBA0[peak].scoreCount++;
+            entry->BestMedal = medal;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
