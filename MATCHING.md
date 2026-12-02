@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,461 | 56.01% |
-| Partial | 270 | 1.79% |
-| Not started | 6,376 | 42.21% |
+| Matching | 8,464 | 56.03% |
+| Partial | 274 | 1.81% |
+| Not started | 6,369 | 42.16% |
 | **Total** | **15,107** | |
 
-Code matched: 1,359,856 of 3,330,616 bytes (40.83%).
+Code matched: 1,360,504 of 3,330,616 bytes (40.85%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
-| `wscript/wscriptfunc` | 75 | 8 | 2 | 85 |
+| `wscript/wscriptfunc` | 75 | 9 | 1 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
 | `ai/rider` | 74 | 5 | 26 | 105 |
 | `sound/musicsys` | 79 | 0 | 6 | 85 |
@@ -154,6 +154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemodehandler` | 15 | 2 | 1 | 18 |
 | `render/font` | 16 | 1 | 4 | 21 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
+| `ui/uilistbox` | 16 | 1 | 1 | 18 |
 | `ai/motion/wipeoutmotion` | 15 | 1 | 2 | 18 |
 | `be/bedbprofile` | 15 | 1 | 3 | 19 |
 | `be/beintecon` | 16 | 0 | 0 | 16 |
@@ -168,7 +169,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
-| `ui/uilistbox` | 15 | 0 | 3 | 18 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `be/beintoption` | 14 | 0 | 2 | 16 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
@@ -192,6 +192,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/allspinchasealgo` | 11 | 1 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/ovstatenewrecord` | 12 | 0 | 4 | 16 |
+| `intersect/worldsphere` | 9 | 3 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
@@ -223,7 +224,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercontrol` | 6 | 3 | 2 | 11 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
 | `fe/ovstatemission` | 9 | 0 | 2 | 11 |
-| `intersect/worldsphere` | 7 | 2 | 3 | 12 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
@@ -312,6 +312,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boardtrailfx` | 4 | 1 | 2 | 7 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
 | `visualfx/dynamicsprayfx` | 5 | 0 | 15 | 20 |
+| `visualfx/punchfx` | 4 | 1 | 0 | 5 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
@@ -325,7 +326,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uiscrollbar` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
-| `visualfx/punchfx` | 4 | 0 | 1 | 5 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
@@ -26690,19 +26690,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldsphere`
 
-7 matching, 2 partial, 3 not started (12 total)
+9 matching, 3 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldSphere::IsInBoxTransformed(t3Vector const &, t3Vector const &) const` | Matching | 100.00% | 312 |
 | `cWorldSphere::UnTransform` | Matching | 100.00% | 24 |
 | `cWorldSphere::IsBoxInt(t3Vector const &, t3Vector const &, tIntersectInfo *, int) const` | Matching | 100.00% | 56 |
+| `func_00330128(t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 296 |
 | `cWorldSphere::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 99.99% | 344 |
+| `cWorldSphere::edgeSphereCollision(t4Vector const &, t4Vector const &, t4Vector const &) const` | Matching | 98.53% | 272 |
 | `cWorldSphere::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Partial | 98.09% | 296 |
 | `cWorldSphere::cWorldSphere(t4Vector const &, float, bool)` | Matching | 97.71% | 192 |
 | `cWorldSphere::Transform(t4Matrix const &, float)` | Matching | 95.45% | 88 |
 | `cWorldSphere::IsSphTreeInt(bxSphereTree *, tIntersectInfo *, int) const` | Partial | 94.17% | 144 |
 | `func_003300F8(t4Vector const &, t4Vector const &)` | Matching | 91.67% | 48 |
+| `cWorldSphere::isIntersectingPlane(t4Vector const &, t4Vector const &, float &) const` | Partial | 88.06% | 144 |
 
 ### `intersect/worldsphtree`
 
@@ -30609,7 +30612,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uilistbox`
 
-15 matching, 0 partial, 3 not started (18 total)
+16 matching, 1 partial, 1 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30627,6 +30630,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIListBox::setUIData(tUIBaseObject *)` | Matching | 98.42% | 256 |
 | `cUIListBox::setEntryByAsciiString(unsigned char, char const *, void *)` | Matching | 98.19% | 232 |
 | `cUIListBox::cUIListBox(cUIScreen *, cUIThing *)` | Matching | 97.83% | 184 |
+| `cUIListBox::setCallbackListBox(unsigned char)` | Matching | 95.00% | 80 |
+| `cUIListBox::onInput(cUIInput const *)` | Partial | 91.02% | 1040 |
 | `cUIListBox::setCurrentEntryByIndex(unsigned char)` | Matching | 87.50% | 32 |
 
 ### `ui/uimenu`
@@ -31565,7 +31570,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/punchfx`
 
-4 matching, 0 partial, 1 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31573,6 +31578,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPunchFX::update` | Matching | 99.53% | 960 |
 | `cPunchFX::cPunchFX(int)` | Matching | 99.49% | 352 |
 | `cPunchFX::~cPunchFX(void)` | Matching | 98.35% | 352 |
+| `cPunchFX::render` | Partial | 83.31% | 600 |
 
 ### `visualfx/renderstateman`
 
@@ -32185,7 +32191,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptfunc`
 
-75 matching, 8 partial, 2 not started (85 total)
+75 matching, 9 partial, 1 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32267,6 +32273,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TriggerMiniAvalancheFunc(int, luno::cLunoCArg*)` | Matching | 98.38% | 264 |
 | `RiderDistanceFunc(int, luno::cLunoCArg*)` | Matching | 97.85% | 192 |
 | `func_003034F8(int, luno::cLunoCArg*)` | Matching | 97.45% | 160 |
+| `MiniAvalancheFunc(int, luno::cLunoCArg*)` | Partial | 97.24% | 744 |
 | `MovieFunc(int, luno::cLunoCArg*)` | Partial | 96.90% | 288 |
 | `UpdateDisplayHeightFunc(int, luno::cLunoCArg*)` | Partial | 96.64% | 392 |
 | `FrameUpdateEventFunc(int, luno::cLunoCArg*)` | Partial | 96.51% | 448 |
