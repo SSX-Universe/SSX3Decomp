@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,580 | 56.79% |
+| Matching | 8,590 | 56.86% |
 | Partial | 280 | 1.85% |
-| Not started | 6,247 | 41.35% |
+| Not started | 6,237 | 41.29% |
 | **Total** | **15,107** | |
 
-Code matched: 1,431,928 of 3,330,616 bytes (42.99%).
+Code matched: 1,436,832 of 3,330,616 bytes (43.14%).
 
 ## Per-file summary
 
@@ -66,9 +66,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 47 | 1 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
+| `fe/fefullkeyboard` | 45 | 1 | 3 | 49 |
+| `fe/ovstatelodge` | 46 | 0 | 4 | 50 |
 | `render/bxps2tex` | 42 | 4 | 3 | 49 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
-| `fe/fefullkeyboard` | 44 | 1 | 4 | 49 |
 | `fe/festatecharequip` | 42 | 3 | 2 | 47 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
@@ -89,7 +90,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `be/beintnewrace` | 37 | 1 | 0 | 38 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
-| `fe/ovstatelodge` | 37 | 0 | 13 | 50 |
 | `fe/ovstates` | 35 | 2 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
 | `object/instancenode` | 35 | 1 | 2 | 38 |
@@ -24775,7 +24775,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fefullkeyboard`
 
-44 matching, 1 partial, 4 not started (49 total)
+45 matching, 1 partial, 3 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24806,6 +24806,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::fillSelectableKeys` | Matching | 98.61% | 288 |
 | `cKeyboardPopup::handleQuickKeyPress(int)` | Matching | 98.51% | 272 |
 | `cKeyboardPopup::setInputText(char const *)` | Matching | 98.28% | 232 |
+| `cKeyboardPopup::func_001CC6E8(char)` | Matching | 98.21% | 224 |
 | `cKeyboardPopup::handleMovementUpFromQuickKeyRow(bool)` | Matching | 98.15% | 216 |
 | `cKeyboardPopup::handleMovementDownToLast(bool)` | Matching | 98.08% | 208 |
 | `cKeyboardPopup::handleMovementDownFromLast(bool)` | Matching | 98.00% | 200 |
@@ -26203,7 +26204,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatelodge`
 
-37 matching, 0 partial, 13 not started (50 total)
+46 matching, 0 partial, 4 not started (50 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26214,6 +26215,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCareerStats::onGainFocus(cUIState *)` | Matching | 100.00% | 48 |
 | `cFEStateCareerStats::func_001F6840(char const *, char const *)` | Matching | 100.00% | 80 |
 | `cOVState_ENTERLODGE::onDestroyScreen` | Matching | 100.00% | 32 |
+| `cFEStateLodgeRiderDetail::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.85% | 272 |
+| `cFEStateLodgeRiderDetail::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.85% | 808 |
+| `cFEStateBuyAttrib::cFEStateBuyAttrib(cUIEngine *)` | Matching | 99.85% | 264 |
 | `cFEStateBuyAttrib::updateCostPerLevel` | Matching | 99.83% | 240 |
 | `cFEStateBuyAttrib::updateExperienceDisplay` | Matching | 99.79% | 400 |
 | `cFEStateCareerStats::onCreateScreen` | Matching | 99.78% | 184 |
@@ -26222,11 +26226,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCareerStats::setupMenuFocus(int)` | Matching | 99.68% | 504 |
 | `cFEStateBuyAttrib::updateTotalCost` | Matching | 99.58% | 96 |
 | `cFEStateBuyAttrib::updateBank` | Matching | 99.58% | 96 |
+| `cFEStateCareerStats::func_001F6F30` | Matching | 99.35% | 616 |
+| `cFEStateCareerStats::onInputBegin(cUIInput *)` | Matching | 99.18% | 880 |
+| `cFEStateBuyAttrib::onInputAlways(cUIInput *)` | Matching | 99.16% | 632 |
 | `cFEStateLodgeRiderDetail::onWidgetCreate(cUIThing *)` | Matching | 99.11% | 360 |
 | `cFEStateLodge::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.01% | 656 |
+| `cFEStateBuyAttrib::func_001F5300` | Matching | 98.96% | 424 |
 | `cFEStateBuyAttrib::onWidgetCreate(cUIThing *)` | Matching | 98.96% | 192 |
+| `cFEStateBuyAttrib::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.74% | 416 |
 | `cFEStateBuyAttrib::updateLevels` | Matching | 98.29% | 280 |
 | `cFEStateLodge::onWidgetCreate(cUIThing *)` | Matching | 98.13% | 504 |
+| `cFEStateCareerStats::func_001F5A38` | Matching | 98.10% | 368 |
 | `cFEStateBuyAttrib::onCreateScreen` | Matching | 98.04% | 224 |
 | `cOVState_ENTERLODGE::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.94% | 200 |
 | `cFEStateLodgeRiderDetail::onCreateScreen` | Matching | 97.61% | 184 |
