@@ -9,6 +9,12 @@
 #include "ui/uimenu.h"
 #include "bx/hashname.h"
 #include "network/gamecomm.h"
+#include "fe/festatebigradio.h"
+#include "fe/ovstatemap.h"
+#include "ui/uisound.h"
+#include "ui/uipair.h"
+#include "online/lobbyman.h"
+#include "bx/appman.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "ui/uitext.h"
@@ -239,6 +245,127 @@ int cOVTemplate_PauseMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__21cOVTemplate_PauseMenuP8cUIThingUi);
+#ifdef SKIP_ASM
+// The pause menu's help text names by option (unnamed).
+extern const char* D_00441BF8[];
+
+// Runs the chosen option, resumes on back, and updates the colours, icon and help text on highlight changes.
+void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        cUISoundInterface* sound = &D_004A5A58;
+        cUISoundInterface* engineSound = getEngine()->mpSound;
+        if (engineSound) {
+            sound = engineSound;
+        }
+        cUIMenu* menu = static_cast<cUIMenu*>(UnknownC0->getObjectByHashName(GetHashValue32("Menu")));
+        if (!UnknownD8[widget->mMiscData]) {
+            sound->playSound(4);
+            return;
+        }
+        sound->playSound(6);
+        D_004A2468 = menu->getSelectedIndex();
+        int frame = UnknownC0->getFrameByLabel(GetHashValue32("trans_out"));
+        UnknownC0->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        mScreenExiting = true;
+        switch (widget->mMiscData) {
+        case 1:
+            if (cGameComm::instance) {
+                cGameComm::instance->sendPauseCmd(false);
+                cGameComm::instance->stopPauseTimeout();
+            }
+            cOVStateManager::removePDATemplate();
+            getEngine()->getStateStack()->pop(1);
+            cPauseState::pop();
+            cAudioInterface::bxAudio()->ResumeAudio();
+            break;
+        case 2:
+            cOVStateManager::mIsPauseDialog = 1;
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x17));
+            break;
+        case 3:
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(7));
+            break;
+        case 4: {
+            cUIEngine* engine = SSXApp->getGame()->getUI();
+            cFEStateAudioOptions* options = new ("cFEStateAudioOptions", 0, 0) cFEStateAudioOptions(engine, 0, false);
+            options->mAttrState.mMode = 1;
+            engine->getStateStack()->pushSpecial(options, false, false);
+            break;
+        }
+        case 5:
+        case 13:
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x18));
+            break;
+        case 6:
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1C));
+            break;
+        case 7:
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x19));
+            break;
+        case 8:
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1A));
+            break;
+        case 9:
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1B));
+            break;
+        case 10:
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x20));
+            break;
+        case 11:
+            cUITemplate_MAP::mMapStyle = static_cast<eMapStyle>(2);
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x21));
+            break;
+        case 12:
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x22));
+            break;
+        }
+        break;
+    }
+    case 6:
+        if (cGameComm::instance) {
+            cGameComm::instance->sendPauseCmd(false);
+            cGameComm::instance->stopPauseTimeout();
+        }
+        cOVStateManager::removePDATemplate();
+        cPauseState::pop();
+        getEngine()->getStateStack()->pop(1);
+        cAudioInterface::bxAudio()->ResumeAudio();
+        break;
+    case 1:
+        if (!mScreenExiting) {
+            setWidgetHiliteColor(static_cast<cUIText*>(widget), UnknownD8[widget->mMiscData]);
+            if (!mScreenExiting) {
+                setPDAIconColor(widget->mMiscData, true);
+            }
+        }
+        {
+            cUIText* help = static_cast<cUIText*>(UnknownC0->getObjectByHashName(GetHashValue32("help0")));
+            if (help) {
+                help->setUnicodeStringByID(GetHashValue32(D_00441BF8[widget->mMiscData]));
+            }
+        }
+        break;
+    case 2:
+        if (mScreenExiting) {
+            return;
+        }
+        setWidgetUnHiliteColor(static_cast<cUIText*>(widget), UnknownD8[widget->mMiscData]);
+        if (!mScreenExiting) {
+            setPDAIconColor(widget->mMiscData, false);
+        }
+        break;    case 3:
+    case 4:
+    case 7:
+    case 8:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onInputBegin__21cOVTemplate_PauseMenuP8cUIInput);
 #ifdef SKIP_ASM
@@ -462,6 +589,100 @@ int cOVState_PAUSE_OPTIONS::onWidgetPair(cUIPair* pair, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__27cOVState_PAUSE_ONLINE_ERROR);
+#ifdef SKIP_ASM
+// Builds the online error screen, picks the text for the cGameComm error and starts checking the server.
+void cOVState_PAUSE_ONLINE_ERROR::onCreateScreen()
+{
+    cUIEngine* engine = getEngine();
+    mpScreen = engine->addScreenByHashName(this, GetHashValue32("265InGameError"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    cOVState::onCreateScreen();
+    cUIText* subTitle = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SubTitle")));
+    if (subTitle) {
+        subTitle->setUnicodeStringByID(GetHashValue32("kT_OVROnlineError"));
+    }
+    cUIText* errorText = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextError")));
+    if (errorText) {
+        errorText->setVisible(true);
+        errorText->setWrap(true);
+        cGameComm* comm = cGameComm::instance;
+        int localCheating = comm->mCheating[0];
+        int one = 1;
+        if (localCheating) {
+            if (localCheating == one) {
+                errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNExcessiveDelay"));
+            } else if (localCheating == 2) {
+                errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNExcessiveDelay"));
+            } else if (localCheating == 3) {
+                errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNExcessiveDelay"));
+            } else {
+                errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNCheatDetected"));
+            }
+        } else if (comm->mCheating[1]) {
+            mbShouldDisplayAuxInfo = false;
+            int peerCheating = comm->mCheating[1];
+            if (peerCheating == one) {
+                errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNConnectionLost"));
+            } else if (peerCheating == 2) {
+                errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNConnectionLost"));
+            } else if (peerCheating == 3) {
+                errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNConnectionLost"));
+            } else {
+                errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNConnectionLost"));
+            }
+        } else if (comm->mRemoteEndGame) {
+            errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNOpponentQuit"));
+            mbShouldDisplayAuxInfo = false;
+        } else if (comm->mRemoteDisconnected) {
+            mbShouldDisplayAuxInfo = false;
+            errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNOpponentQuit"));
+        } else {
+            mbShouldDisplayAuxInfo = false;
+            errorText->setUnicodeStringByID(GetHashValue32("kT_POPUPCMNConnectionLost"));
+        }
+        cUIText* widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Text_CancelGame")));
+        if (widget) {
+            if (cGameComm::instance->mLocalFinishedRace) {
+                widget->setUnicodeStringByID(GetHashValue32("kT_BTNOK"));
+            } else {
+                widget->setUnicodeStringByID(GetHashValue32("kT_OVRCancelEvent"));
+            }
+            widget->setVisible(false);
+            widget->setMiscData(0);
+        }
+        widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Cancelps2X")));
+        if (widget) {
+            widget->setVisible(false);
+        }
+        widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Continueps2X")));
+        if (widget) {
+            widget->setVisible(false);
+        }
+        widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("CancelButtonBack")));
+        if (widget) {
+            widget->setVisible(false);
+        }
+        widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ContinueButtonBack")));
+        if (widget) {
+            widget->setVisible(false);
+        }
+        setContinueOptionVisible(false);
+    }
+    if (cGameComm::instance) {
+        cGameComm::instance->func_002583A8(D_004A3028->Unknown04, 3);
+        miStartPingTick = TheAppMan->TimerTick;
+        enableCancelButton(false);
+        cUIText* info = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextInfo")));
+        if (info) {
+            info->setUnicodeStringByID(GetHashValue32("kT_PauseErrorCheckingServer"));
+        }
+    } else {
+        enableCancelButton(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onGainTransition__27cOVState_PAUSE_ONLINE_ERRORb);
 #ifdef SKIP_ASM
@@ -472,6 +693,33 @@ bool cOVState_PAUSE_ONLINE_ERROR::onGainTransition(bool bFirstTime)
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", onUpdate__27cOVState_PAUSE_ONLINE_ERROR);
+#ifdef SKIP_ASM
+// Reports the result of the connection ping once it is known.
+void cOVState_PAUSE_ONLINE_ERROR::onUpdate()
+{
+    cOVState::onUpdate();
+    cGameComm* comm = cGameComm::instance;
+    if (comm && miStartPingTick) {
+        bool timedOut = comm->mPingTimer <= 0 && comm->Unknown13C == 0;
+        if (timedOut) {
+            comm->Unknown09C = 0;
+            displayPingTimedOut();
+        } else {
+            if (comm->Unknown13C == 0) {
+                return;
+            }
+            bool received = comm->mRaceInProgress && !comm->mLocalFinishedRace && !comm->mCheating[0];
+            if (received) {
+                displayPingReceived();
+            } else {
+                mpScreen->getObjectByHashName(GetHashValue32("TextInfo"))->setVisible(false);
+            }
+        }
+        enableCancelButton(true);
+        miStartPingTick = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", enableCancelButton__27cOVState_PAUSE_ONLINE_ERRORb);
 #ifdef SKIP_ASM

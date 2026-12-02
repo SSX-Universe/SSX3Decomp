@@ -281,7 +281,7 @@ public:
     };
 
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ char Unknown04[0x4];
+    /* 0x04 */ unsigned int Unknown04; // server address (cOVState_PAUSE_ONLINE_ERROR::onCreateScreen pings it)
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10; // set when the lobby disconnects

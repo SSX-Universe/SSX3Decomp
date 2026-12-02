@@ -158,6 +158,8 @@ void cFlexRailNode::render()
         int j = 7;
         do {
             j--;
+            // Retail keeps this counted loop with five nops per pass: an inline-asm delay (likely a GS/VU wait)
+            // whose loop GCC can't remove. Nothing else in the build produces the nops.
             asm volatile("nop\nnop\nnop\nnop\nnop");
         } while (j >= 0);
     }
