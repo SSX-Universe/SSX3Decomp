@@ -32,10 +32,10 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/ovstateeventresults | `onWidgetMenu__21cUnknownOVState473D28P7cUIMenuUiUi` | 88.12% | equivalent | v0/v1 swapped around the movz |
 | fe/ovstateeventresults | `handleEvent__21cUnknownOVState473D28iPv` | 91.67% | equivalent | Return paths: one instruction longer |
 | animation/animmodel | `transform__10cAnimModeliPC5tPose` | 59.82% | equivalent | scale() returns a copy; retail writes the scaled rows in place |
-| camera/race/allspinchasealgo | `getIdealPosition__24cSUPERPIPEChaseAlgorithm` | 98.68% | equivalent | Stack slots: retail's frame is 0x10 bigger |
 | path/aipath | `getResetPos__C7cAIPathRf` | 78.02% | equivalent | dist copy register and the loop's shared decrement |
 | camera/camera | `updateCamMat__13cSimpleCamera` | 98.81% | equivalent | The three position loads/negations come out x, y, z where retail does z, x, y; the matrix code matches. Tried: member stores in z, x, y order, a position local |
 | camera/camera | `func_0015E050__16tUnknownFECameraRC8t4VectorT1` | 95.01% | equivalent | updateCamMat inlined: retail keeps &Pose.Q (this+0x30) in a1 and CamMat (this+0x40) in a2, we have them swapped; same position-order difference as updateCamMat. Tried: a const tquat& local for Q, swapping the two w stores |
+| camera/race/allspinchasealgo | `update__26cPOST_RACE_1ChaseAlgorithm` | 99.67% | equivalent | Float registers inside the inlined tquat::setAxisAngle: retail stores the quaternion z, w, y, x, we store z, x, y, w. Tried: the turn/rotation temporaries (as racealgorithms), a single tquat local, a tquat copy-initialised from turn |
 | camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
 | camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 97.5% | equivalent | Store order around the VU0 block (92.67% before operator- became non-volatile) |
 | camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 91.20% | equivalent | Float register choice, scheduling around the airborne branch and of the last store |
@@ -1365,10 +1365,6 @@ pack helpers, a packer struct, and the memcpy return value.
 Same reads, compares, calls and stores. Retail keeps a copy of dist in its own register for the loop compares
 and shares one counter decrement at the loop's end; ours re-uses the first load and decrements in each branch.
 Tried: a switch (60%), a pointer loop counting down (76%), the final store as `!=` / `==` / a ?: expression.
-
-## camera/race/allspinchasealgo: `getIdealPosition__24cSUPERPIPEChaseAlgorithm` (98.68%)
-Same instructions; retail's frame is 0xA0 (ours 0x90), so the VU0 temporaries sit 0x10 higher. Tried: one
-expression (0x80 frame), named projection/along locals (0x90), a named `back` vector (no change).
 
 ## animation/animmodel: `transform__10cAnimModeliPC5tPose` (59.82%)
 pose->matrix(SkelMatrices[bone]) matches. Retail then scales SkelMatrices[bone] by ScaleVect row by row straight
