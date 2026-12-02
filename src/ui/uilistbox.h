@@ -22,6 +22,7 @@ class cUIListBox : public cUIThing {
 public:
     cUIListBox(cUIScreen* screen, cUIThing* parent);
     virtual void setUIData(tUIBaseObject* data);
+    virtual bool onInput(const cUIInput* input);
     virtual void updateLocale();
     virtual char getType();
     virtual void setShadow(bool shadow);
@@ -41,7 +42,7 @@ public:
     void setEntryDataByIndex(unsigned char index, void* data);
     unsigned char addEntryByUnicodeString(const unsigned short* string, void* data);
     void deleteAllEntries();
-    void func_0039A8D8(unsigned char numEntries); // unnamed; sets the entry count
+    void setCallbackListBox(unsigned char numEntries); // PSP name, placed by method order
     void setUnicodePrivate(unsigned char index, const unsigned short* string);
     bool getEntryByData(void* data, unsigned char* index);
 
