@@ -5,19 +5,6 @@
 #include "worldpainter/worldpainterlayer.h"
 #include "visualfx/renderstateman.h"
 
-// Which painted layer and region id a query is about. Size 0x4 (names from the PSP build).
-struct tWorldPainterRegionType {
-    tWorldPainterRegionType() {}
-    tWorldPainterRegionType(unsigned int layer, unsigned int id)
-    {
-        m_layer = layer;
-        m_id = id;
-    }
-
-    unsigned int m_layer : 8;
-    unsigned int m_id : 24;
-};
-
 // The null name field and the region types that every unit including this header gets its own copy of
 // (file statics, set up by the unit's static initialiser; PSP names). Only the -DSKIP_ASM objects
 // define them. A unit's initialiser sets them up in include order: before cfm_sav.h's colours if this
