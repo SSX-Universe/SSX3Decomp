@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,630 | 57.13% |
-| Partial | 297 | 1.97% |
-| Not started | 6,180 | 40.91% |
+| Matching | 8,632 | 57.14% |
+| Partial | 296 | 1.96% |
+| Not started | 6,179 | 40.90% |
 | **Total** | **15,107** | |
 
-Code matched: 1,468,824 of 3,330,616 bytes (44.10%).
+Code matched: 1,472,744 of 3,330,616 bytes (44.22%).
 
 ## Per-file summary
 
@@ -47,7 +47,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetmainmenu` | 70 | 5 | 13 | 88 |
 | `render/ps2graphicsman` | 68 | 7 | 55 | 130 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
-| `fe/festatenetchallenge` | 69 | 5 | 5 | 79 |
+| `fe/festatenetchallenge` | 70 | 4 | 5 | 79 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
 | `fe/festatenetconfig` | 63 | 3 | 0 | 66 |
 | `fe/fememcard` | 65 | 0 | 2 | 67 |
@@ -57,8 +57,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
 | `ai/ai` | 56 | 1 | 3 | 60 |
 | `fe/festatenetmessenger` | 54 | 3 | 1 | 58 |
+| `fe/ovstatemap` | 54 | 3 | 2 | 59 |
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
-| `fe/ovstatemap` | 53 | 3 | 3 | 59 |
 | `replay/replay` | 53 | 2 | 0 | 55 |
 | `fe/debugfe` | 52 | 1 | 0 | 53 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
@@ -25346,7 +25346,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetchallenge`
 
-69 matching, 5 partial, 5 not started (79 total)
+70 matching, 4 partial, 5 not started (79 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25381,9 +25381,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.03% | 600 |
 | `cFEStateChatRoom::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.99% | 568 |
 | `cFEStateOnlineCharacterSelect::func_001DE868(cUIState *)` | Matching | 98.91% | 184 |
+| `cFEStateChatRoom::func_001B35B0(cUIState *, unsigned int)` | Matching | 98.88% | 432 |
 | `cFEStateChatRoom::func_001DE868(cUIState *)` | Matching | 98.86% | 280 |
 | `func_001AFA60(cUIScreen*, void*)` | Matching | 98.80% | 808 |
-| `cFEStateChatRoom::func_001B35B0(cUIState *, unsigned int)` | Partial | 98.77% | 432 |
 | `cFEStateOnlineCharacterSelect::func_001B1808` | Matching | 98.70% | 512 |
 | `cFEStateChatRoom::onCreateScreen` | Matching | 98.64% | 560 |
 | `cFEStateChallengePopup::func_001AE680` | Matching | 98.60% | 288 |
@@ -26295,7 +26295,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemap`
 
-53 matching, 3 partial, 3 not started (59 total)
+54 matching, 3 partial, 2 not started (59 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26314,6 +26314,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITemplate_MAP::onGainFocus` | Matching | 99.92% | 48 |
 | `cUITemplate_MAP::onDestroyScreen` | Matching | 99.92% | 96 |
 | `cUITemplate_MAP::setupMapPic` | Matching | 99.90% | 200 |
+| `cUITemplate_MAP::showEventPath(char *)` | Matching | 99.70% | 3488 |
 | `cOVState_MAP::setupLocalSessionList` | Matching | 99.50% | 1288 |
 | `cUITemplate_MAP::setupMenus` | Partial | 99.46% | 2360 |
 | `cUITemplate_MAP::onUpdate` | Matching | 99.44% | 688 |
