@@ -73,6 +73,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - `D_00459D70` (const char*[6], ai/riderhandler): the eMotionState names read by cRiderHandler::_getMotionStateName; a file-static array in the PSP build (0x18 bytes before ControlStateNames, no symbol).
 - `D_00504FB8` (float[], eamath.h): the sine table behind cSinCosTable::sincos (512 steps per turn, cosine 128 entries on); the PSP build reaches it through a relocation only.
+- `D_004FFAC0` (t4Matrix, bss, object/flexrailnode): the spline basis `cFlexRailNode::updateMat` multiplies the control points by (filled by a static initialiser). Candidate PSP name `CatmullRom` (the PSP map's only 0x40 data symbol of that kind, but its data addresses are shifted, so it is not confirmed).
 
 | # | Symbol | Address | Seen in | Note |
 |---|---|---|---|---|
