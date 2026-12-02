@@ -71,6 +71,10 @@ int func_003B4338(int x, int y, int width);
 int func_003B43C0(int x, int y, int width);
 // Dispatches on the pixel format (4, 8, 0xF, 0x10 or 0x20 bits).
 int func_003B4218(int x, int y, int width, int unused, int format);
+// Bit offset of pixel (x, y) in mip level `level` of a shape (shpgetoffset.cpp; PSP names not assigned), and the same as
+// a pointer into the shape's pixels (offset >> 3).
+int func_003B3E40(const SHAPE* shape, int x, int y, int level);
+void* func_003B4010(const SHAPE* shape, int x, int y, int level);
 
 #ifdef __cplusplus
 }

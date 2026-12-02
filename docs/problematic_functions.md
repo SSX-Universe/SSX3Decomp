@@ -1455,3 +1455,8 @@ Matches except one call target: retail calls the cFont textf copy at 0x1DC990 (`
 copies of the varargs inlines (docs/proto_linkonce_matches.txt), while textf__5cFontffPCce already names the 0x21D160
 copy. Waits on a naming or match_rules decision for duplicate linkonce copies. The colours are `200 * (1 / 255.0f)`
 and `100 * (1 / 255.0f)` (the PSP's 200 / 255 is one ulp lower).
+## shape/cmn/shpgetoffset: swizzle offset code (partials)
+- func_003B42B0 (99.65%): the 4-bit offset. Same instructions; the only difference is that two independent andi (y & 0x70, y & 2) swap places. Written in the DevvyDont statement order (pairSwap, lo, lx, then y, x reassigned).
+- func_003B4338 (57%): the 8-bit offset. Same operations, but GCC schedules the y/x term loads and the register assignment differently (retail also copies both arguments with daddu first). DevvyDont needs a register pin for it; we do not use one.
+- func_003B43C0 (58%): the 16-bit offset (retail branches on page x < width / 128 with a delay-slot add). Same arithmetic; scheduling and registers differ.
+- func_003B3E40 (80.9%) and func_003B4010 (79.8%): the shape pixel offset and pixel address. Logic checked branch by branch against the asm; retail keeps the shape pointer in s2 with x and y in s4/s5 and the working copies in s6/s7, and keeps a second copy of the type byte; our allocator numbers them differently and one block of the 0x60 (DXT) path is scheduled differently. Tried locals declared before/after the depth call, a ternary or an if for bpp (the ternary matches retail movn/movz).
