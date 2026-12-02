@@ -146,6 +146,8 @@ int func_003B80E0(int handle, int request);
 
 // Unnamed (0x003D0000-0x003D7FFF)
 void func_003D0D70(int id);
+unsigned int func_003D2350(int slot); // sets a slot up
+int func_003D25F0(int id, const char* path, int latency, void* stream, int requests, int unknown, char* buffer, int size);
 void func_003D1038(int id, int on);
 void func_003D11B8(int id, tUnknownStreamInfo* info);
 void func_003D15C8(int id);
