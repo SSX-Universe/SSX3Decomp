@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,604 | 56.95% |
+| Matching | 8,606 | 56.97% |
 | Partial | 287 | 1.90% |
-| Not started | 6,216 | 41.15% |
+| Not started | 6,214 | 41.13% |
 | **Total** | **15,107** | |
 
-Code matched: 1,450,976 of 3,330,616 bytes (43.56%).
+Code matched: 1,451,736 of 3,330,616 bytes (43.59%).
 
 ## Per-file summary
 
@@ -175,6 +175,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
+| `main/ssxapp` | 14 | 0 | 3 | 17 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uidef` | 14 | 0 | 2 | 16 |
@@ -195,7 +196,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatenewrecord` | 12 | 0 | 4 | 16 |
 | `intersect/worldsphere` | 9 | 3 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
-| `main/ssxapp` | 12 | 0 | 5 | 17 |
 | `object/railmodifier` | 8 | 4 | 0 | 12 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
@@ -27491,10 +27491,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/ssxapp`
 
-12 matching, 0 partial, 5 not started (17 total)
+14 matching, 0 partial, 3 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSSXApp::activateBEOptions` | Matching | 99.98% | 728 |
 | `cSSXApp::cSSXApp(void)` | Matching | 99.98% | 208 |
 | `cSSXApp::purge` | Matching | 99.92% | 536 |
 | `cSSXApp::initLocale` | Matching | 99.88% | 320 |
@@ -27507,6 +27508,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXApp::flush(void) const` | Matching | 91.58% | 48 |
 | `cSSXApp::timerCallback` | Matching | 89.90% | 40 |
 | `cSSXApp::getMCManager` | Matching | 87.50% | 32 |
+| `cSSXApp::hasMCManager` | Matching | 87.50% | 32 |
 
 ### `main/streampause`
 
