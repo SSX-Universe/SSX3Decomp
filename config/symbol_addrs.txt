@@ -3874,6 +3874,7 @@ flush__C7cSSXApp = 0x00227E68; //type:func
 preUpdate__7cSSXApp = 0x00227E98; //type:func
 timerCallback__7cSSXApp = 0x00227F58; //type:func
 getMCManager__7cSSXApp = 0x00227F80; //type:func
+hasMCManager__7cSSXApp = 0x00227FA0; //type:func
 purge__7cSSXApp = 0x00227FC0; //type:func
 startGameLoad__7cSSXApp = 0x002281D8; //type:func
 startFELoad__7cSSXApp = 0x00228238; //type:func

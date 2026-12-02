@@ -52,6 +52,7 @@ public:
     cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
     cGameModeMan* getGameManager() { return GameModeMan; }
     cMCOverlayManager* getMCManager();
+    bool hasMCManager();
     cFELocale* getFELocale() { return FELocale; }
     cFEAsyncManager* GetFEAsyncManager() { return FEAsyncManager; }
 
