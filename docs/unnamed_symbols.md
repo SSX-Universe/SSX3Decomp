@@ -686,3 +686,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 ## shape/cmn/unpackf name strings (2026-12-02, w3)
 - `kUnpackedName` (D_004956E0, "unShp") and `kDxtName` (D_004956E8, "undxt"): file statics of shape/cmn/unpackf.cpp, the allocation names SHAPE_unpack passes to SHAPE_memalloc. Descriptive placeholders; no PSP or prototype name found.
+## render/font text fitting (2026-12-02, w6)
+- cFont::func_00392430 (char) and func_00392680 (unsigned short) copy as much of a string as fits in a width into a buffer, breaking after a whole word, and return where the rest starts (0 when it all fits). DevvyDont calls the char one textSmartLimit, not confirmed, so both stay placeholders; the PSP has no matching method. The two flags passed with the scale and width are inferred from the asm.
+- cFont::centertext / righttext (unsigned short overloads, 0x392980 / 0x392AD0) are the PSP overloads by their call to text(unsigned short*) and textExtent(unsigned short*).

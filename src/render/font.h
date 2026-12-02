@@ -49,11 +49,15 @@ public:
     void textf(float x, float y, const char* format, ...);
     void textf(float x, float y, float scaleX, float scaleY, const char* format, ...);
     void centertext(float x, float y, const char* str);
+    void centertext(float x, float y, const unsigned short* str);
     // Copies src into dest, shortened to fit width at scale (unnamed; see docs/unnamed_symbols.md).
-    void func_00392680(const unsigned short* src, unsigned short* dest, int max, float scale, float width) const;
+    // Char version of func_00392680: returns where the rest of str starts, or 0 (unnamed; see docs/unnamed_symbols.md).
+    const char* func_00392430(const char* str, char* dest, int max, float scale, float width) const;
+    const unsigned short* func_00392680(const unsigned short* src, unsigned short* dest, int max, float scale, float width) const;
     void vcentertextf(float x, float y, const char* format, char* args);
     void centertextf(float x, float y, const char* format, ...);
     void righttext(float x, float y, const char* str);
+    void righttext(float x, float y, const unsigned short* str);
     void vrighttextf(float x, float y, const char* format, char* args);
     void righttextf(float x, float y, const char* format, ...);
     // Width of str drawn at the given scale; fills rect with its bounds if rect isn't null.
