@@ -65,6 +65,75 @@ struct tParticleData {
     /* 0xD4 */ float FlipTextureRate;
 };
 
+// MultiParticleFunc's arguments (PSP layout, which repeats tParticleData's fields). Size 0xE4.
+struct tMultiParticleData : public tParticleData {
+    tMultiParticleData() {}
+    tMultiParticleData(const WScriptNullType& null)
+    {
+        NumParticles = 1;
+        NumBlur = 0;
+        Duration = -1.0f;
+        Damp = 1.0f;
+        Size = 4.0f;
+        Life = unknownDefaultFloat(0.0f);
+        SizeR = unknownDefaultFloat(0.0f);
+        LifeR = unknownDefaultFloat(0.0f);
+        BlurStep = unknownDefaultFloat(0.0f);
+        OffX = unknownDefaultFloat(0.0f);
+        OffY = unknownDefaultFloat(0.0f);
+        OffZ = unknownDefaultFloat(0.0f);
+        R0X = unknownDefaultFloat(0.0f);
+        R0Y = unknownDefaultFloat(0.0f);
+        R0Z = unknownDefaultFloat(0.0f);
+        R1X = unknownDefaultFloat(0.0f);
+        R1Y = unknownDefaultFloat(0.0f);
+        R1Z = unknownDefaultFloat(0.0f);
+        VelX = unknownDefaultFloat(0.0f);
+        VelY = unknownDefaultFloat(0.0f);
+        VelZ = unknownDefaultFloat(0.0f);
+        R0VX = unknownDefaultFloat(0.0f);
+        R0VY = unknownDefaultFloat(0.0f);
+        R0VZ = unknownDefaultFloat(0.0f);
+        R1VX = unknownDefaultFloat(0.0f);
+        R1VY = unknownDefaultFloat(0.0f);
+        R1VZ = unknownDefaultFloat(0.0f);
+        R2VX = unknownDefaultFloat(0.0f);
+        R2VY = unknownDefaultFloat(0.0f);
+        R2VZ = unknownDefaultFloat(0.0f);
+        ForceX = unknownDefaultFloat(0.0f);
+        ForceY = unknownDefaultFloat(0.0f);
+        ForceZ = unknownDefaultFloat(0.0f);
+        StartColA = 1.0f;
+        StartColR = unknownDefaultFloat(0.0f);
+        StartColG = unknownDefaultFloat(0.0f);
+        StartColB = unknownDefaultFloat(0.0f);
+        EndColA = 1.0f;
+        EndColR = 1.0f;
+        EndColG = 1.0f;
+        EndColB = 1.0f;
+        R0A = 1.0f;
+        R0R = unknownDefaultFloat(0.0f);
+        R0G = unknownDefaultFloat(0.0f);
+        R0B = unknownDefaultFloat(0.0f);
+        R1A = 1.0f;
+        R1R = unknownDefaultFloat(0.0f);
+        R1G = unknownDefaultFloat(0.0f);
+        R1B = unknownDefaultFloat(0.0f);
+        TextureId = 16;
+        BlendMode = 0;
+        SizeFinal = unknownDefaultFloat(0.0f);
+        NumFlipTextures = 1;
+        FlipTextureRate = 20.0f;
+        Id = 0;
+        MaxInst = 128;
+        Null = null;
+    }
+
+    /* 0xD8 */ int Id; // which cMultiParticleMan slot
+    /* 0xDC */ int MaxInst;
+    /* 0xE0 */ WScriptNullType Null;
+};
+
 // What a particle node is made from; the same layout as tAddParticleData.
 struct tMakeParticleData : public tAddParticleData {
     tMakeParticleData() {}
