@@ -11,6 +11,7 @@ class cFEStateRelogin : public cFEStateLogin {
 public:
     cFEStateRelogin(cUIEngine* engine);
     virtual ~cFEStateRelogin();
+    virtual bool onLoseTransition();
 };
 
 #endif /* FE_FESTATERELOGIN_H */
