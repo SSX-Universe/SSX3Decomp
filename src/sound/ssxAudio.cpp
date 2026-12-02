@@ -1327,6 +1327,94 @@ void cSSXAudio::InitSoundLevels(eGameAudioStates state)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", SetPreset__9cSSXAudioi);
+#ifdef SKIP_ASM
+// Applies one of the six fixed volume presets (each control at 10/11 or off) and remembers it.
+void cSSXAudio::SetPreset(int preset)
+{
+    const float kLevel = 10.0f / 11.0f;
+    mPreset = preset;
+    switch (preset) {
+    case 0:
+        SetCurrVolume(keVolumeControl_Music, kLevel);
+        SetCurrVolume(keVolumeControl_SFX, kLevel);
+        SetCurrVolume(keVolumeControl_DJ, kLevel);
+        SetCurrVolume(keVolumeControl_PA, kLevel);
+        SetCurrVolume(keVolumeControl_Character, kLevel);
+        SetCurrVolume(keVolumeControl_Board, kLevel);
+        SetCurrVolume(keVolumeControl_Collision, kLevel);
+        SetCurrVolume(keVolumeControl_Ambient, kLevel);
+        SetCurrVolume(keVolumeControl_ArcadeSFX, kLevel);
+        SetCurrVolume(keVolumeControl_ArcadeSpeech, kLevel);
+        SetArcadeSFX(true);
+        break;
+    case 1:
+        SetCurrVolume(keVolumeControl_Music, kLevel);
+        SetCurrVolume(keVolumeControl_SFX, kLevel);
+        SetCurrVolume(keVolumeControl_DJ, 0.0f);
+        SetCurrVolume(keVolumeControl_PA, 0.0f);
+        SetCurrVolume(keVolumeControl_Character, 0.0f);
+        SetCurrVolume(keVolumeControl_Board, kLevel);
+        SetCurrVolume(keVolumeControl_Collision, kLevel);
+        SetCurrVolume(keVolumeControl_Ambient, kLevel);
+        SetCurrVolume(keVolumeControl_ArcadeSFX, 0.0f);
+        SetCurrVolume(keVolumeControl_ArcadeSpeech, 0.0f);
+        SetArcadeSFX(true);
+        break;
+    case 2:
+        SetCurrVolume(keVolumeControl_Music, 0.0f);
+        SetCurrVolume(keVolumeControl_SFX, kLevel);
+        SetCurrVolume(keVolumeControl_DJ, kLevel);
+        SetCurrVolume(keVolumeControl_PA, kLevel);
+        SetCurrVolume(keVolumeControl_Character, kLevel);
+        SetCurrVolume(keVolumeControl_Board, kLevel);
+        SetCurrVolume(keVolumeControl_Collision, kLevel);
+        SetCurrVolume(keVolumeControl_Ambient, kLevel);
+        SetCurrVolume(keVolumeControl_ArcadeSFX, kLevel);
+        SetCurrVolume(keVolumeControl_ArcadeSpeech, kLevel);
+        SetArcadeSFX(true);
+        break;
+    case 3:
+        SetCurrVolume(keVolumeControl_Music, 0.0f);
+        SetCurrVolume(keVolumeControl_SFX, kLevel);
+        SetCurrVolume(keVolumeControl_DJ, 0.0f);
+        SetCurrVolume(keVolumeControl_PA, 0.0f);
+        SetCurrVolume(keVolumeControl_Character, 0.0f);
+        SetCurrVolume(keVolumeControl_Board, kLevel);
+        SetCurrVolume(keVolumeControl_Collision, kLevel);
+        SetCurrVolume(keVolumeControl_Ambient, kLevel);
+        SetCurrVolume(keVolumeControl_ArcadeSFX, 0.0f);
+        SetCurrVolume(keVolumeControl_ArcadeSpeech, 0.0f);
+        SetArcadeSFX(true);
+        break;
+    case 4:
+        SetCurrVolume(keVolumeControl_Music, kLevel);
+        SetCurrVolume(keVolumeControl_SFX, 0.0f);
+        SetCurrVolume(keVolumeControl_DJ, 0.0f);
+        SetCurrVolume(keVolumeControl_PA, 0.0f);
+        SetCurrVolume(keVolumeControl_Character, 0.0f);
+        SetCurrVolume(keVolumeControl_Board, 0.0f);
+        SetCurrVolume(keVolumeControl_Collision, 0.0f);
+        SetCurrVolume(keVolumeControl_Ambient, 0.0f);
+        SetCurrVolume(keVolumeControl_ArcadeSFX, 0.0f);
+        SetCurrVolume(keVolumeControl_ArcadeSpeech, 0.0f);
+        SetArcadeSFX(false);
+        break;
+    case 5:
+        SetCurrVolume(keVolumeControl_Music, 0.0f);
+        SetCurrVolume(keVolumeControl_SFX, 0.0f);
+        SetCurrVolume(keVolumeControl_DJ, 0.0f);
+        SetCurrVolume(keVolumeControl_PA, 0.0f);
+        SetCurrVolume(keVolumeControl_Character, 0.0f);
+        SetCurrVolume(keVolumeControl_Board, 0.0f);
+        SetCurrVolume(keVolumeControl_Collision, 0.0f);
+        SetCurrVolume(keVolumeControl_Ambient, 0.0f);
+        SetCurrVolume(keVolumeControl_ArcadeSFX, 0.0f);
+        SetCurrVolume(keVolumeControl_ArcadeSpeech, 0.0f);
+        SetArcadeSFX(false);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", PrevPreset__9cSSXAudio);
 #ifdef SKIP_ASM
