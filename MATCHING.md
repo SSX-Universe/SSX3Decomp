@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,383 | 55.49% |
+| Matching | 8,387 | 55.52% |
 | Partial | 248 | 1.64% |
-| Not started | 6,476 | 42.87% |
+| Not started | 6,472 | 42.84% |
 | **Total** | **15,107** | |
 
-Code matched: 1,326,880 of 3,330,616 bytes (39.84%).
+Code matched: 1,327,568 of 3,330,616 bytes (39.86%).
 
 ## Per-file summary
 
@@ -41,7 +41,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
 | `ai/rider` | 74 | 5 | 26 | 105 |
 | `sound/musicsys` | 79 | 0 | 6 | 85 |
-| `wscript/wscriptfunc` | 71 | 7 | 7 | 85 |
+| `wscript/wscriptfunc` | 72 | 7 | 6 | 85 |
 | `main/visualeffectsmenu` | 76 | 0 | 4 | 80 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `fe/festatenetchallenge` | 69 | 5 | 5 | 79 |
@@ -322,6 +322,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uiscrollbar` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
+| `visualfx/dynamicsprayfx` | 4 | 0 | 16 | 20 |
 | `visualfx/punchfx` | 4 | 0 | 1 | 5 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
@@ -334,7 +335,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `ui/uislider` | 2 | 1 | 1 | 4 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
-| `visualfx/dynamicsprayfx` | 3 | 0 | 17 | 20 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
 | `visualfx/speedboostfx` | 3 | 0 | 3 | 6 |
 | `ai/control/ubergrindcontrol` | 2 | 0 | 2 | 4 |
@@ -945,6 +945,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E0A00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0AB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0BA0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E0C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C80` | 1 | 0 | 0 | 1 |
@@ -1003,6 +1004,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00236B90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236D60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236D80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236EC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236EE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236FA8` | 1 | 0 | 0 | 1 |
@@ -10004,7 +10006,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E0C10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateAuthDNAS::onGainTransition(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E0C18`
 
@@ -11628,7 +11634,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236EC8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFPostEventState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00236EE8`
 
@@ -31314,12 +31324,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/dynamicsprayfx`
 
-3 matching, 0 partial, 17 not started (20 total)
+4 matching, 0 partial, 16 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDynamicSprayFX::func_002DF3B0` | Matching | 100.00% | 152 |
 | `cDynamicSprayFX::func_002DF448` | Matching | 100.00% | 136 |
+| `cDynamicSprayFX::func_002E10B8` | Matching | 99.81% | 104 |
 | `cDynamicSprayFX::func_002E24D0` | Matching | 96.88% | 128 |
 
 ### `visualfx/fog`
@@ -31994,7 +32005,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptfunc`
 
-71 matching, 7 partial, 7 not started (85 total)
+72 matching, 7 partial, 6 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32046,6 +32057,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TransportFunc(int, luno::cLunoCArg*)` | Matching | 99.07% | 472 |
 | `SetupMissionRiderFunc(int, luno::cLunoCArg*)` | Matching | 99.07% | 472 |
 | `HideInstanceFunc(int, luno::cLunoCArg*)` | Matching | 99.05% | 520 |
+| `MultiParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.02% | 544 |
 | `AnimFrameFunc(int, luno::cLunoCArg*)` | Matching | 99.00% | 432 |
 | `AddAvaSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.00% | 432 |
 | `ExpireFunc(int, luno::cLunoCArg*)` | Matching | 98.92% | 464 |
