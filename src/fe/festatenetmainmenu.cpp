@@ -8,6 +8,12 @@
 #include "ui/uiscreen.h"
 #include "ui/uithread.h"
 #include "ui/uimenu.h"
+#include "fe/fefullkeyboard.h"
+#include "be/beintoption.h"
+#include "ui/uilistbox.h"
+#include "be/beintnewrace.h"
+#include "ui/uisound.h"
+#include "ui/uipair.h"
 #include "ui/uitextscroll.h"
 #include "realmem.h"
 #include "be/berules.h"
@@ -668,7 +674,34 @@ INCLUDE_RODATA("fe/festatenetmainmenu", D_00465C00);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__24cFEStateNetQuickMessagesP8cUIThingUi);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C2A18);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C2A18__24cFEStateNetQuickMessages);
+#ifdef SKIP_ASM
+// Stores the quick message the keyboard popup returned (the empty string resets it to the default).
+// 98.16%: one delay slot differs. See docs/problematic_functions.md (fe/festatenetmainmenu func_001C2A18).
+void cFEStateNetQuickMessages::func_001C2A18()
+{
+    cUIState* keyboard = Unknown69C;
+    unsigned int index = keyboard->miMiscData;
+    const char* text = static_cast<cKeyboardPopup*>(keyboard)->mszEditString;
+    if (index < 10) {
+        cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+        if (strlen(text) == 0) {
+            cScreenPopup* popup = createPopup();
+            popup->info.setPopupType(1);
+            popup->info.setPopupMessage(GetHashValue32("kT_POPUP206EmptyMessages"));
+            popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+            popup->info.miMiscData = 0x83C;
+            func_001A9BC0(popup);
+            option->resetQuickKey(index);
+        } else {
+            strcpy(cBEOptionInterface::mOption.QuickKeyMessage[index], static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        }
+        Unknown6D0 = 1;
+        option->submit();
+        func_001C2468(index);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onPopupEvent__24cFEStateNetQuickMessagesP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -869,15 +902,153 @@ INCLUDE_RODATA("fe/festatenetmainmenu", D_00465E20);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__13cFEStateStatsP8cUIThingUi);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C3D68);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C3D68__13cFEStateStatsii);
+#ifdef SKIP_ASM
+// 84.58%: the float schedule differs. See docs/problematic_functions.md (fe/festatenetmainmenu func_001C3D68).
+void cFEStateStats::func_001C3D68(int index, int count)
+{
+    if (mpScreen && index >= 0 && count >= index && count > 0) {
+        cUIThing* box = mpScreen->getObjectByHashName(GetHashValue32("sliderbox"));
+        cUIThing* slider = mpScreen->getObjectByHashName(GetHashValue32("slider"));
+        if (slider && box) {
+            t3Vector size;
+            box->getSize(size);
+            t3Vector boxPos = box->mPosition;
+            if (count > 1) {
+                count--;
+            }
+            float y = boxPos.y + index * ((size.y + -17.0f) / count) + 20.0f;
+            t3Vector pos = slider->mPosition;
+            pos.y = y;
+            slider->mPosition = pos;
+            slider->setVisible(true);
+            box->setVisible(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C3EE8__13cFEStateStatsi);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C4538);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C4538__13cFEStateStatsb);
+#ifdef SKIP_ASM
+void cFEStateStats::func_001C4538(bool visible)
+{
+    if (mpScreen) {
+        if (cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("Txt_event"))) {
+            thing->setVisible(visible);
+        }
+        if (cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("EventsMenu"))) {
+            thing->setVisible(visible);
+        }
+        if (cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("EventList"))) {
+            thing->setVisible(visible);
+        }
+        if (cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("txt_Course"))) {
+            thing->setVisible(visible);
+        }
+        if (cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("CoursesMenu"))) {
+            thing->setVisible(visible);
+        }
+        if (cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("CourseList"))) {
+            thing->setVisible(visible);
+        }
+        if (cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("coursebox"))) {
+            thing->setVisible(visible);
+        }
+        if (cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("eventbox"))) {
+            thing->setVisible(visible);
+        }
+        if (!visible) {
+            if (cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("event_hl"))) {
+                thing->setVisible(false);
+            }
+            if (cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("course_hl"))) {
+                thing->setVisible(false);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C47A8);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C47A8__13cFEStateStats);
+#ifdef SKIP_ASM
+void cFEStateStats::func_001C47A8()
+{
+    cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("EventList")));
+    if (list) {
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        switch (Unknown6E0) {
+        case 0:
+            list->deleteAllEntries();
+            list->setStatic(true);
+            break;
+        case 1:
+            list->deleteAllEntries();
+            list->setStatic(false);
+            for (int i = 0; i < 2; i++) {
+                int mode = D_0046DB98[i];
+                if (mode == 4) {
+                    list->addEntryByStringID(GetHashValue32("kT_CMNBackCountry"), reinterpret_cast<void*>(4));
+                } else {
+                    list->addEntryByAsciiString(race->getModeName(mode), reinterpret_cast<void*>(mode));
+                }
+            }
+            func_001C49C8();
+            break;
+        case 2:
+            list->deleteAllEntries();
+            list->setStatic(false);
+            for (int i = 0; i < 4; i++) {
+                int mode = D_0046DB88[i];
+                if (mode == 4) {
+                    list->addEntryByStringID(GetHashValue32("kT_CMNBackCountry"), reinterpret_cast<void*>(4));
+                } else {
+                    list->addEntryByAsciiString(race->getModeName(mode), reinterpret_cast<void*>(mode));
+                }
+            }
+            func_001C49C8();
+            break;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C49C8);
+INCLUDE_ASM("fe/festatenetmainmenu", func_001C49C8__13cFEStateStats);
+#ifdef SKIP_ASM
+void cFEStateStats::func_001C49C8()
+{
+    cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("EventList")));
+    if (list) {
+        void* event = list->getCurrentEntryData();
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("CourseList")));
+        if (list) {
+            bool found = false;
+            tUnknownStatsCourse first;
+            list->deleteAllEntries();
+            for (int i = 0; i < 0x1D; i++) {
+                tUnknownStatsCourse course = D_0046D9B8[i];
+                if (reinterpret_cast<void*>(course.Event) == event && course.Mode == Unknown6E0) {
+                    list->addEntryByAsciiString(race->getLocationName(course.Location), reinterpret_cast<void*>(course.Id));
+                    if (!found) {
+                        found = true;
+                        first = course;
+                    }
+                }
+            }
+            if (first.Id >= 0) {
+                if (first.Id < 0x1D) {
+                    func_001C4B78(first.Id);
+                    list->setCurrentEntryByIndex(0);
+                    static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ResultsMenu")))->setSelectedByIndex(0);
+                }
+            }
+            func_001C3310();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C4B78__13cFEStateStatsi);
 #ifdef SKIP_ASM
@@ -935,18 +1106,80 @@ int cFEStateStats::func_001A8E40(int event, void* data)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C4D28__13cFEStateStats);
+#ifdef SKIP_ASM
+void cFEStateStats::func_001C4D28()
+{
+    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* engineSound = getEngine()->mpSound;
+    if (engineSound) {
+        sound = engineSound;
+    }
+    if (sound) {
+        sound->playSound(1);
+    }
+    if (Unknown6E4 != 3) {
+        Unknown6D0[Unknown6E4]->setFocus(false);
+    }
+    Unknown6E4 = Unknown6E4 + 1;
+    if (Unknown6E4 > 3) {
+        Unknown6E4 = 0;
+    }
+    if (Unknown6E4 == 3) {
+        Unknown6D0[3]->setFocus(true);
+        func_001C4D28();
+    } else {
+        cUIMenu* menu = Unknown6D0[Unknown6E4];
+        if (menu->isVisible()) {
+            menu->setFocus(true);
+        } else {
+            func_001C4D28();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C4E40__13cFEStateStats);
+#ifdef SKIP_ASM
+void cFEStateStats::func_001C4E40()
+{
+    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* engineSound = getEngine()->mpSound;
+    if (engineSound) {
+        sound = engineSound;
+    }
+    if (sound) {
+        sound->playSound(1);
+    }
+    if (Unknown6E4 != 3) {
+        Unknown6D0[Unknown6E4]->setFocus(false);
+    }
+    Unknown6E4 = Unknown6E4 - 1;
+    if (Unknown6E4 > 3) {
+        Unknown6E4 = 3;
+    }
+    if (Unknown6E4 == 3) {
+        Unknown6D0[3]->setFocus(true);
+        func_001C4E40();
+    } else {
+        cUIMenu* menu = Unknown6D0[Unknown6E4];
+        if (menu->isVisible()) {
+            menu->setFocus(true);
+        } else {
+            func_001C4E40();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C4F58__13cFEStateStatsPci);
 #ifdef SKIP_ASM
-// 89.35%: same arithmetic and calls; only register allocation differs. See docs/problematic_functions.md
-// (fe/festatenetmainmenu func_001C4F58__13cFEStateStats).
+// (matches with the explicit float casts)
 void cFEStateStats::func_001C4F58(char* buffer, int frames)
 {
-    float time = frames * (1.0f / 60.0f);
-    int seconds = static_cast<int>(time);
-    int fraction = static_cast<int>((time - seconds) * 1000.0f);
+    float time = static_cast<float>(frames) * (1.0f / 60.0f);
+    int total = static_cast<int>(time);
+    int fraction = static_cast<int>((time - static_cast<float>(total)) * 1000.0f);
+    int seconds = total;
     int minutes = seconds / 60;
     int hours = minutes / 60;
     seconds -= minutes * 60;
@@ -1001,6 +1234,29 @@ void cFEStateNetNews::onUpdate()
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onGainTransition__15cFEStateNetNewsb);
+#ifdef SKIP_ASM
+bool cFEStateNetNews::onGainTransition(bool firstTime)
+{
+    if (firstTime) {
+        cUIScrollBar* slider = static_cast<cUIScrollBar*>(mpScreen->getObjectByHashName(GetHashValue32("NewsSlider")));
+        cUIThing* up = mpScreen->getObjectByHashName(GetHashValue32("ChatUpArrow"));
+        cUIThing* down = mpScreen->getObjectByHashName(GetHashValue32("ChatDownArrow"));
+        cUIThing* outline = mpScreen->getObjectByHashName(GetHashValue32("slideroutline2"));
+        slider->mpUpArrow = up;
+        slider->mpDownArrow = down;
+        slider->setUpHighlight("top arrow");
+        slider->setDownHighlight("bot arrow");
+        slider->mpHideOnEmpty = outline;
+        cUITextScroll* news = static_cast<cUITextScroll*>(mpScreen->getObjectByHashName(GetHashValue32("TextScroll_News")));
+        news->mpScrollBar = slider;
+        news->setFocus(true);
+        if (slider) {
+            slider->setVisible(true);
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__15cFEStateNetNewsP8cUIThing);
 #ifdef SKIP_ASM
