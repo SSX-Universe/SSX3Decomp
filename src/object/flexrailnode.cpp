@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/flexrailnode.h"
+#include "eamath.h"
 #include "object/floatrailnode.h"
 #include "object/springrailnode.h"
 #include "util/objectinterface.h"
@@ -10,6 +11,7 @@
 #include "render/graphicsman.h"
 #include "world/world.h"
 #include "world/worldcache.h"
+#include "world/chunkresolve.h"
 
 // The rail's instance ids while a constructor gathers them: an array of these starts out invalid.
 struct tUnknownRailInstId {
@@ -167,6 +169,113 @@ void cFlexRailNode::render()
 #endif
 
 INCLUDE_ASM("object/flexrailnode", splineIntersect__13cFlexRailNodeRC8t4VectorN21UiRbRfP14tIntersectInfo);
+#ifdef SKIP_ASM
+// Finds the point of the rail's spline closest to bpos and records it in intInfo when it is nearer than dist. Each
+// segment is sampled at quarters to choose the nearest chord, then the bracket for that quarter is narrowed by a
+// golden-section search. minBpos and maxBpos are not used.
+void cFlexRailNode::splineIntersect(const t4Vector& minBpos, const t4Vector& maxBpos, const t4Vector& bpos,
+                                    unsigned int splineFilterMask, bool& hit, float& dist, tIntersectInfo* intInfo)
+{
+    if (RailFlags & splineFilterMask) {
+        for (int seg = 0; seg < NumNodes - 1; seg++) {
+            int i;
+            t4Vector lastp;
+            const float kTopSplit = 0.618034f;
+            const float kBottomSplit = 1.0f - kTopSplit;
+            float distLo;
+            float distMidLo;
+            float distMidHi;
+            float distHi;
+            float x0 = 0.0f;
+            float x3 = 1.0f;
+            t4Vector nextp;
+            t4Vector tmp;
+            const t4Matrix& mat = Mats[seg];
+            lastp = splineEval(mat, x0);
+            float cd = ~(bpos - lastp);
+            int ci = 0;
+            for (i = 1; i < 5; i++) {
+                nextp = splineEval(mat, i * 0.25f);
+                tmp = nextp - lastp;
+                float chordParam = (bpos - lastp) * tmp / (tmp * tmp);
+                chordParam = bracket(0.0f, chordParam, 1.0f);
+                tmp = lastp + tmp * chordParam;
+                float chordDist = ~(bpos - tmp);
+                if (chordDist < cd) {
+                    ci = i;
+                    cd = chordDist;
+                }
+                lastp = nextp;
+            }
+
+            const float minx[5] = {0.0f, 0.0f, 0.0f, 0.25f, 0.25f};
+            const float maxx[5] = {0.75f, 0.75f, 1.0f, 1.0f, 1.0f};
+            x0 = minx[ci];
+            x3 = maxx[ci];
+            float x1 = x0 + (x3 - x0) * kBottomSplit;
+            float x2 = x0 + (x3 - x0) * kTopSplit;
+            lastp = splineEval(mat, x0);
+            distLo = ~(lastp - bpos);
+            lastp = splineEval(mat, x1);
+            distMidLo = ~(lastp - bpos);
+            lastp = splineEval(mat, x2);
+            distMidHi = ~(lastp - bpos);
+            lastp = splineEval(mat, x3);
+            distHi = ~(lastp - bpos);
+            float lastd = distMidHi;
+            float lastt = x2;
+            for (i = 0; i < 24 && !(EA::Math::fAbs(x3 - x0) <= 0.0005f); i++) {
+                if (distMidHi < distMidLo) {
+                    x0 = x1;
+                    x1 = x2;
+                    x2 = x1 * kTopSplit + x3 * kBottomSplit;
+                    lastp = splineEval(mat, x2);
+                    float d = ~(lastp - bpos);
+                    distLo = distMidLo;
+                    distMidLo = distMidHi;
+                    distMidHi = d;
+                    lastt = x2;
+                    lastd = d;
+                } else {
+                    x3 = x2;
+                    x2 = x1;
+                    x1 = x2 * kTopSplit + x0 * kBottomSplit;
+                    lastp = splineEval(mat, x1);
+                    float d = ~(lastp - bpos);
+                    distHi = distMidHi;
+                    distMidHi = distMidLo;
+                    distMidLo = d;
+                    lastt = x1;
+                    lastd = d;
+                }
+            }
+
+            if (!hit || lastd < dist) {
+                hit = true;
+                dist = lastd;
+                intInfo->Init();
+                intInfo->Ipos = lastp;
+                intInfo->Inorm = !splineSlope(mat, lastt);
+                intInfo->Inst = Instance;
+                intInfo->Mesh = getMesh(seg);
+                intInfo->Seg = seg;
+                intInfo->Spline = 0;
+                intInfo->T = lastt;
+                int mesh = intInfo->Mesh;
+                if (mesh <= 0) {
+                    mesh = 0;
+                }
+                const tMeshCollideRecord& collide = Instance->m_pCollideRecord->meshCollide(mesh);
+                if (collide.SurfaceType == -1) {
+                    intInfo->Stype = 0;
+                } else {
+                    intInfo->Stype = collide.SurfaceType;
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flexrailnode", writeToReplayFrame__13cFlexRailNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
