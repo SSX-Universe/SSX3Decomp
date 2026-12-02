@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,618 | 57.05% |
-| Partial | 291 | 1.93% |
-| Not started | 6,198 | 41.03% |
+| Matching | 8,622 | 57.07% |
+| Partial | 292 | 1.93% |
+| Not started | 6,193 | 40.99% |
 | **Total** | **15,107** | |
 
-Code matched: 1,458,792 of 3,330,616 bytes (43.80%).
+Code matched: 1,462,248 of 3,330,616 bytes (43.90%).
 
 ## Per-file summary
 
@@ -37,7 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintreward` | 99 | 1 | 1 | 101 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
-| `ai/rider` | 82 | 6 | 17 | 105 |
+| `ai/rider` | 83 | 6 | 16 | 105 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
@@ -62,13 +62,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replay` | 53 | 2 | 0 | 55 |
 | `fe/debugfe` | 52 | 1 | 0 | 53 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
+| `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `ai/computer` | 47 | 1 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `fe/fefullkeyboard` | 45 | 1 | 3 | 49 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
-| `fe/ovstatelodge` | 46 | 0 | 4 | 50 |
 | `render/bxps2tex` | 42 | 4 | 3 | 49 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -22607,7 +22607,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-82 matching, 6 partial, 17 not started (105 total)
+83 matching, 6 partial, 16 not started (105 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22644,6 +22644,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateWind` | Matching | 99.93% | 352 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
+| `cRider::cRider(void)` | Matching | 99.39% | 736 |
 | `cRider::func_0011BE88(tUnknownCharBolt **, int)` | Matching | 99.33% | 600 |
 | `cRider::GetNISEndPosition` | Matching | 99.29% | 648 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
@@ -26232,7 +26233,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatelodge`
 
-46 matching, 0 partial, 4 not started (50 total)
+49 matching, 1 partial, 0 not started (50 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26254,14 +26255,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCareerStats::setupMenuFocus(int)` | Matching | 99.68% | 504 |
 | `cFEStateBuyAttrib::updateTotalCost` | Matching | 99.58% | 96 |
 | `cFEStateBuyAttrib::updateBank` | Matching | 99.58% | 96 |
+| `cFEStateCareerStats::setupHighlightsList` | Matching | 99.38% | 832 |
 | `cFEStateCareerStats::func_001F6F30` | Matching | 99.35% | 616 |
+| `cFEStateCareerStats::func_001F6490` | Matching | 99.26% | 944 |
 | `cFEStateCareerStats::onInputBegin(cUIInput *)` | Matching | 99.18% | 880 |
 | `cFEStateBuyAttrib::onInputAlways(cUIInput *)` | Matching | 99.16% | 632 |
 | `cFEStateLodgeRiderDetail::onWidgetCreate(cUIThing *)` | Matching | 99.11% | 360 |
 | `cFEStateLodge::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.01% | 656 |
 | `cFEStateBuyAttrib::func_001F5300` | Matching | 98.96% | 424 |
 | `cFEStateBuyAttrib::onWidgetCreate(cUIThing *)` | Matching | 98.96% | 192 |
+| `cFEStateCareerStats::func_001F60E0` | Matching | 98.90% | 944 |
 | `cFEStateBuyAttrib::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.74% | 416 |
+| `cFEStateCareerStats::setupRidersBest` | Partial | 98.50% | 1616 |
 | `cFEStateBuyAttrib::updateLevels` | Matching | 98.29% | 280 |
 | `cFEStateLodge::onWidgetCreate(cUIThing *)` | Matching | 98.13% | 504 |
 | `cFEStateCareerStats::func_001F5A38` | Matching | 98.10% | 368 |
