@@ -4092,6 +4092,7 @@ readFromReplayFrame__21cGFTransportWaitStateP15cReplayFramePtr = 0x00236B90; //t
 gainFocus__16cGFPreEventStatei = 0x00236BB0; //type:func
 update__16cGFPreEventState = 0x00236C48; //type:func
 loseFocus__16cGFPreEventState = 0x00236C88; //type:func
+ResetGameState__16cGFPreEventState = 0x00236CD8; //type:func
 writeToReplayFrame__16cGFPreEventStateP15cReplayFramePtr = 0x00236D60; //type:func
 readFromReplayFrame__16cGFPreEventStateP15cReplayFramePtr = 0x00236D80; //type:func
 gainFocus__17cGFPostEventStatei = 0x00236DA0; //type:func

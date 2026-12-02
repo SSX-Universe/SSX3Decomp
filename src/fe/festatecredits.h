@@ -19,4 +19,24 @@ public:
     /* 0x58 */ cUIIcon* mpDolbyIcon;
 };
 
+// The scrolling credits text state (the retail name; the screen is set up by cFEStateCredits). Only what
+// decompiled code uses is declared.
+class cFEOptionsCredits : public cFEState {
+public:
+    cFEOptionsCredits(cUIEngine* engine);
+    virtual ~cFEOptionsCredits();
+    virtual bool onInputBegin(cUIInput* input);
+    virtual void onUpdate();
+    virtual void onRender2D();
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+
+    /* 0x48 */ int Unknown48;
+    /* 0x4C */ char Unknown4C[0xC];
+    /* 0x58 */ int Unknown58;
+    /* 0x5C */ int Unknown5C;
+    /* 0x60 */ int mScrollPos;   // advanced by mScrollSpeed every update; starts at -100
+    /* 0x64 */ int mScrollSpeed; // up and down change it within -8..8
+};
+
 #endif /* FE_FESTATECREDITS_H */

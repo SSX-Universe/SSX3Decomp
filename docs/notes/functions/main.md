@@ -123,7 +123,7 @@ Segment `0x00234AD0`-`0x00237CF8`.
 - **`0x00236418`** - World state 14 transport handler part (arg 1 in the source reading), paired with `0x00236250`. *[static]*
 - **`0x00236960`** - Transport loading loop (screen 11 with transport flag `+0x1C8`): waits on the residency check `0x0022D278` while the destination rows stream in. *[static]*
 - **`0x00236BB0`** - World state 2 enter: round/objectives card over the start-gate idle (overlay 8 '40race_pre', pause context 1); idle and world are frozen (script #73 time 1.0). Card enter plays UI sound 0xE and, for qualifiers, PA_Sponsor_Intro via `0x001FB588` -> `0x002A31C0`. *[PS2]*
-- **`0x00236CD8`** - World state 2 exit: stops the idle NIS (`0x002790A0`), issues HUD commands 1 and 5, switches to the race camera (camera vtable `+0x28` with 3), starts race audio `0x002871B0`, and moves world state 2 -> 3. Race HUD flags 0x1530C047. *[PS2]*
+- **`0x00236CD8`** `ResetGameState__16cGFPreEventState` (PSP name) - Resets the main NIS list, restarts the AI in pre-race (and turns the computer riders on) unless the event is a halfpipe, and resets the audio variables. Called by cGFPreEventState::loseFocus. *[PS2]*
 - **`0x00236DA0`** - World state 7: results screen. *[static]*
 - **`0x00236EE8`** - Calls the podium music `0x0028CDF8`. *[static]*
 - **`0x00237948`** - Post-camera game-update step (no visual-RNG draws in the race). *[static]*

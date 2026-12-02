@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-02.
+Snapshot as of 2026-12-03.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,759 | 57.98% |
+| Matching | 8,774 | 58.08% |
 | Partial | 302 | 2.00% |
-| Not started | 6,046 | 40.02% |
+| Not started | 6,031 | 39.92% |
 | **Total** | **15,107** | |
 
-Code matched: 1,487,688 of 3,330,616 bytes (44.67%).
+Code matched: 1,488,808 of 3,330,616 bytes (44.70%).
 
 ## Per-file summary
 
@@ -918,6 +918,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00177E28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00178F58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00179730` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00185A18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00185A70` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001863B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001863E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00186478` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001864B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186728` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186748` | 1 | 0 | 0 | 1 |
@@ -944,7 +950,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001D5078` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D50E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D5240` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001D9E20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9F30` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DA478` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA510` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA528` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA530` | 1 | 0 | 0 | 1 |
@@ -1057,6 +1065,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E0EF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0F58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0FB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E0FC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1040` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1078` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1080` | 1 | 0 | 0 | 1 |
@@ -1116,14 +1125,20 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00236AF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236AF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236B18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236B38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236B70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236B90` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236C48` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236C88` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236CD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236D60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236D80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236E60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236EA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236EC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236EE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236F08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236F40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236FA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236FC8` | 1 | 0 | 0 | 1 |
@@ -7933,11 +7948,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00185A18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEOptionsCredits::cFEOptionsCredits(cUIEngine *)` | Matching | 99.55% | 88 |
 
 ### `_Unknown/func_00185A70`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEOptionsCredits::~cFEOptionsCredits(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_00185F40`
 
@@ -7945,19 +7968,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001863B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEOptionsCredits::onUpdate` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_001863E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEOptionsCredits::onInputBegin(cUIInput *)` | Matching | 100.00% | 144 |
 
 ### `_Unknown/func_00186478`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEOptionsCredits::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_001864B0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEOptionsCredits::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 104 |
 
 ### `_Unknown/func_00186610`
 
@@ -8489,7 +8528,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001D9E20`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetHelpPopup::handleEvent(int, void *)` | Matching | 100.00% | 72 |
 
 ### `_Unknown/func_001D9E68`
 
@@ -8513,7 +8556,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DA478`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetHelpPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_001DA4A8`
 
@@ -10685,7 +10732,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E0FC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetMessenger::onGainTransition(bool)` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_001E0FF0`
 
@@ -12137,7 +12188,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236B38`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFTransportWaitState::loseFocus` | Matching | 92.79% | 56 |
 
 ### `_Unknown/func_00236B70`
 
@@ -12161,15 +12216,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236C48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFPreEventState::update` | Matching | 99.94% | 64 |
 
 ### `_Unknown/func_00236C88`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFPreEventState::loseFocus` | Matching | 99.85% | 80 |
 
 ### `_Unknown/func_00236CD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFPreEventState::ResetGameState` | Matching | 96.97% | 136 |
 
 ### `_Unknown/func_00236D60`
 
@@ -12225,11 +12292,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236F08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFPodiumState::gainFocus(int)` | Matching | 99.93% | 56 |
 
 ### `_Unknown/func_00236F40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFPodiumState::update` | Matching | 94.95% | 80 |
 
 ### `_Unknown/func_00236F90`
 

@@ -15,6 +15,8 @@ public:
     virtual bool onLoseTransition();
     virtual bool onInputBegin(cUIInput* input);
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int handleEvent(int event, void* data);
 
     // PSP names and layout.
     // Unnamed setters (kept out of line in retail).

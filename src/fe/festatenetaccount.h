@@ -32,6 +32,7 @@ public:
     cFEStateNetMessenger(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateNetMessenger();
     virtual void onCreateScreen();
+    virtual bool onGainTransition(bool firstTime);
     virtual bool onInputBegin(cUIInput* input);
     virtual bool onLoseTransition();
     virtual void onUpdate();
