@@ -15,13 +15,19 @@ public:
     ~cTrickBoostFX();
     // Unnamed: what cRiderHandler::resetRiderFX, updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
     void func_002EADC0(); // reset
-    void func_002EADD0(); // update
+    void func_002EADD0(); // update (the PSP's takes the rider and a trail type; the PS2 uses its cRider base)
     void func_002EB198(); // render
-    /* 0x004 */ char Unknown04[0x1C];
+    /* 0x004 */ int mAttachedLeftSparkleID; // PSP 0x0 (the PS2 shifts everything by the 4-byte cRider pointer)
+    /* 0x008 */ int mAttachedRightSparkleID; // PSP 0x4
+    /* 0x00C */ int mNumActiveBlurBuffers; // PSP 0x8
+    /* 0x010 */ int mCurrentBlurBuffer; // PSP 0xC
+    /* 0x014 */ char Unknown14[0xC];
     // The nested empty array ctor loop in the ctor (3 x 4). The PSP's mPositionBuffer is [4][3]; the name is
     // carried over, the other PSP members below aren't mapped yet.
     /* 0x020 */ t4Vector mPositionBuffer[3][4];
-    /* 0x0E0 */ char UnknownE0[0x30];
+    /* 0x0E0 */ t4Vector mConnectVertLeft;
+    /* 0x0F0 */ t4Vector mConnectVertRight;
+    /* 0x100 */ char Unknown100[0x10]; // PSP mVOffset is at 0xF0 there
 };
 
 #endif /* VISUALFX_TRICKBOOSTFX_H */
