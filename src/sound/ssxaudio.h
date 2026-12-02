@@ -368,7 +368,11 @@ public:
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
     /* 0x5830 */ int Unknown5830; // cleared once every rider's sounds have started
-    /* 0x5834 */ char Unknown5834[0x158];
+    /* 0x5834 */ char Unknown5834[0x4];
+    /* 0x5838 */ char Unknown5838[0x40]; // the attached audio bank's name (AttachAudioBank); emptied by InGameLoad
+    /* 0x5878 */ int Unknown5878;
+    /* 0x587C */ char Unknown587C[0x80]; // the WORLD banks' base path (InGameLoad, AttachAudioBank)
+    /* 0x58FC */ char Unknown58FC[0x90];
     /* 0x598C */ int Unknown598C; // the surface Surface() uses in motion state 4
     /* 0x5990 */ char Unknown5990[0x50];
     /* 0x59E0 */ int Unknown59E0; // a sound bank handle
@@ -527,7 +531,7 @@ public:
     int func_002A1820(cRider* rider, cRider* other);
     int func_002A19D8(int event);
     void func_002A43B8(); // runs one queued speech event
-    void func_0029F3F8(); // loads the two grunt banks
+    void func_0029F3F8(int unused); // loads the two grunt banks (InGameLoad passes 0; the body ignores it)
     void func_002A0E70(cRider* rider, int local);
     void func_0029F660(cRider* rider, int unknown1, int unknown2);
     int func_002A4770();
