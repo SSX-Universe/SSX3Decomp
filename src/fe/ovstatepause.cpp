@@ -27,6 +27,16 @@
 #include "be/beintnetwork.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "be/beintoption.h"
+#include "fe/ovstateprofile.h"
+#include "ui/uilistbox.h"
+#include "ui/uislider.h"
+#include "camera/camera.h"
+#include "camera/cameracontroller.h"
+#include "online/voipman.h"
+#include "bx/memman.h"
+#include "fe/felocale.h"
+#include "util/bxustr.h"
 #include <string.h>
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
@@ -500,6 +510,148 @@ void cOVState_PAUSE_ONLINE::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__22cOVState_PAUSE_OPTIONS);
+#ifdef SKIP_ASM
+// Builds the in-game options screen and loads each widget from the current options: HUD detail, both players'
+// cameras (near, mid or far), the music, effects and character volume sliders (12 steps) and the DJ speech and
+// arcade sound switches, applying the sound settings again. The voice (EA Talk) widgets are only shown in a network
+// game, where the voice slider (10 steps) starts at the VoIP level; elsewhere its label is greyed out and hidden.
+void cOVState_PAUSE_OPTIONS::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("37beoptions"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVState::onCreateScreen();
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    unsigned char index;
+    cUIListBox* listBox = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("0lb")));
+    if (listBox) {
+        listBox->addEntryByStringID(GetHashValue32("kT_CMNHUDFull"), reinterpret_cast<void*>(0));
+        listBox->addEntryByStringID(GetHashValue32("kT_CMNHUDMinimal"), reinterpret_cast<void*>(1));
+        listBox->addEntryByStringID(GetHashValue32("kT_CMNHUDNone"), reinterpret_cast<void*>(2));
+        if (listBox->getEntryByData(reinterpret_cast<void*>(options->getOptions().iHUDDetail), &index)) {
+            listBox->setCurrentEntryByIndex(index);
+        }
+    }
+    listBox = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("1lb")));
+    if (listBox) {
+        listBox->addEntryByStringID(GetHashValue32("kT_OVRCMNNear"), reinterpret_cast<void*>(0x3C));
+        listBox->addEntryByStringID(GetHashValue32("kT_OVRCMNMid"), reinterpret_cast<void*>(0x3D));
+        listBox->addEntryByStringID(GetHashValue32("kT_OVRCMNFar"), reinterpret_cast<void*>(0x3E));
+        if (listBox->getEntryByData(
+                reinterpret_cast<void*>(SSXApp->getGame()->ViewMan->getView(0)->getChaseController()->getLatestAlgoType()),
+                &index)) {
+            listBox->setCurrentEntryByIndex(index);
+        }
+        cUIText* label = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("camera select")));
+        if (label) {
+            const unsigned short* format = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_CMNCameraVar"));
+            if (format) {
+                unsigned short text[320];
+                sprintf(text, format, 1);
+                label->setUnicodeString(text);
+            }
+        }
+    }
+    listBox = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("2lb")));
+    if (listBox) {
+        listBox->addEntryByStringID(GetHashValue32("kT_OVRCMNNear"), reinterpret_cast<void*>(0x3C));
+        listBox->addEntryByStringID(GetHashValue32("kT_OVRCMNMid"), reinterpret_cast<void*>(0x3D));
+        listBox->addEntryByStringID(GetHashValue32("kT_OVRCMNFar"), reinterpret_cast<void*>(0x3E));
+        cGameViewMan* views = SSXApp->getGame()->ViewMan;
+        if (views->getNumView() >= 2) {
+            if (listBox->getEntryByData(reinterpret_cast<void*>(views->getView(1)->getChaseController()->getLatestAlgoType()),
+                                        &index)) {
+                listBox->setCurrentEntryByIndex(index);
+            }
+        }
+        cUIText* label = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("camera 2 select")));
+        if (label) {
+            const unsigned short* format = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_CMNCameraVar"));
+            if (format) {
+                unsigned short text[320];
+                sprintf(text, format, 2);
+                label->setUnicodeString(text);
+            }
+        }
+    }
+    cUISlider* slider = static_cast<cUISlider*>(mpScreen->getObjectByHashName(GetHashValue32("4sl")));
+    if (slider) {
+        slider->setNumValues(12);
+        slider->setValue(options->getOptions().iRadioBigVolume);
+        cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+    }
+    slider = static_cast<cUISlider*>(mpScreen->getObjectByHashName(GetHashValue32("5sl")));
+    if (slider) {
+        slider->setNumValues(12);
+        slider->setValue(options->getOptions().iSFXVolume);
+        cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
+    }
+    slider = static_cast<cUISlider*>(mpScreen->getObjectByHashName(GetHashValue32("6sl")));
+    if (slider) {
+        slider->setNumValues(12);
+        slider->setValue(options->getOptions().iCharVolume);
+        cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+    }
+    listBox = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("7lb")));
+    if (listBox) {
+        listBox->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+        listBox->addEntryByStringID(GetHashValue32("kT_CMNOn"), reinterpret_cast<void*>(1));
+        unsigned char entry;
+        if (listBox->getEntryByData(reinterpret_cast<void*>(options->getOptions().iUseDJSpeech), &entry)) {
+            listBox->setCurrentEntryByIndex(entry);
+        }
+        cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+    }
+    listBox = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("8lb")));
+    if (listBox) {
+        listBox->addEntryByStringID(GetHashValue32("kT_CMNOff"), reinterpret_cast<void*>(0));
+        listBox->addEntryByStringID(GetHashValue32("kT_CMNOn"), reinterpret_cast<void*>(1));
+        unsigned char entry;
+        if (listBox->getEntryByData(reinterpret_cast<void*>(options->getOptions().iUseArcadeSFX), &entry)) {
+            listBox->setCurrentEntryByIndex(entry);
+        }
+        cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
+    }
+    cUIThing* talkPair = mpScreen->getObjectByHashName(GetHashValue32("EATalkPair"));
+    if (talkPair) {
+        talkPair->setVisible(false);
+        talkPair->setStatic(true);
+    }
+    SSXApp->getBE()->getInterface(kInt_Network);
+    if (cBENetworkInterface::networkOpt.bIsNetworkGame) {
+        cUIThing* pair = mpScreen->getObjectByHashName(GetHashValue32("EATalkPair"));
+        cUIThing* talk = mpScreen->getObjectByHashName(GetHashValue32("EATalk"));
+        cUISlider* talkSlider = static_cast<cUISlider*>(mpScreen->getObjectByHashName(GetHashValue32("EATalksl")));
+        if (pair && talk && talkSlider) {
+            pair->setVisible(true);
+            pair->setStatic(false);
+            talk->setVisible(true);
+            talk->setStatic(false);
+            talkSlider->setVisible(true);
+            talkSlider->setStatic(false);
+            talkSlider->setNumValues(10);
+            int level;
+            int unknown;
+            func_00266F90(D_004A33F4, &level, &unknown);
+            talkSlider->setValue(level / 10);
+            if (level < 10) {
+                func_00266E88(D_004A33F4);
+            } else {
+                func_00266E30(D_004A33F4);
+            }
+        }
+    } else {
+        cUIText* talk = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EATalk")));
+        if (talk) {
+            talk->setUseStaticColour(true);
+            talk->mStaticColour = D_004C66C8;
+            talk->setStatic(true);
+            talk->setVisible(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onPreRender2D__22cOVState_PAUSE_OPTIONS);
 #ifdef SKIP_ASM
@@ -537,6 +689,78 @@ void cOVState_PAUSE_OPTIONS::onPreRender2D()
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__22cOVState_PAUSE_OPTIONSP8cUIThingUi);
+#ifdef SKIP_ASM
+// Cross on "save" opens the profile save and back closes the screen. A changed widget stores its value in the
+// options and applies it at once: HUD detail, either player's camera, the music, effects and character volumes,
+// DJ speech and arcade sounds. In a network game the voice slider sets the VoIP level (ten per step), which turns
+// VoIP off below 10. The options are then submitted.
+void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    switch (event) {
+    case 5:
+        if (widget->getHashName() == GetHashValue32("save")) {
+            cUIEngine* ui = SSXApp->getGame()->getUI();
+            cOVState_PROFILE* profile = new ("Save Profile", 0x100, 0)
+                cOVState_PROFILE(getEngine(), mCurrentCtrl, static_cast<tOVStateEnum>(0x2A));
+            profile->setMode(1);
+            ui->mStateStack.pushSpecial(profile, false, false);
+        }
+        break;
+    case 6:
+        getEngine()->mStateStack.pop(1);
+        break;
+    case 9:
+        // The option stores are the PSP's cBEOptionInterface setters (setHUDDetail, setRadioBigVolume...), inline here.
+        if (widget->getHashName() == GetHashValue32("0lb")) {
+            cBEOptionInterface::mOption.iHUDDetail = static_cast<cUIListBox*>(widget)->mCurrentEntry;
+        } else if (widget->getHashName() == GetHashValue32("1lb")) {
+            eCamAlgoType type =
+                static_cast<eCamAlgoType>(reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()));
+            SSXApp->getGame()->ViewMan->getView(0)->getChaseController()->switchCamera_UserChange(type);
+        } else if (widget->getHashName() == GetHashValue32("2lb")) {
+            eCamAlgoType type =
+                static_cast<eCamAlgoType>(reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()));
+            SSXApp->getGame()->ViewMan->getView(1)->getChaseController()->switchCamera_UserChange(type);
+        } else if (widget->getHashName() == GetHashValue32("4sl")) {
+            cBEOptionInterface::mOption.iRadioBigVolume = static_cast<unsigned char>(static_cast<cUISlider*>(widget)->getValue());
+            cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+        } else if (widget->getHashName() == GetHashValue32("5sl")) {
+            unsigned char volume = static_cast<cUISlider*>(widget)->getValue();
+            cBEOptionInterface::mOption.iSFXVolume = volume;
+            cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
+        } else if (widget->getHashName() == GetHashValue32("6sl")) {
+            unsigned char volume = static_cast<cUISlider*>(widget)->getValue();
+            cBEOptionInterface::mOption.iCharVolume = volume;
+            cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+        } else if (widget->getHashName() == GetHashValue32("7lb")) {
+            cBEOptionInterface::mOption.iUseDJSpeech = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
+            cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+        } else if (widget->getHashName() == GetHashValue32("8lb")) {
+            cBEOptionInterface::mOption.iUseArcadeSFX = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
+            cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
+        }
+        SSXApp->getBE()->getInterface(kInt_Network);
+        if (cBENetworkInterface::networkOpt.bIsNetworkGame && widget->getHashName() == GetHashValue32("EATalksl")) {
+            int level;
+            int unknown;
+            func_00266F90(D_004A33F4, &level, &unknown);
+            level = static_cast<cUISlider*>(widget)->getValue() * 10;
+            func_00266F58(D_004A33F4, level, unknown);
+            if (level < 10) {
+                func_00266E88(D_004A33F4);
+            } else {
+                func_00266E30(D_004A33F4);
+            }
+        }
+        options->submit();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onUpdate__22cOVState_PAUSE_OPTIONS);
 #ifdef SKIP_ASM

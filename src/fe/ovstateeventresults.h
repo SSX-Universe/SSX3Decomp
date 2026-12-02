@@ -1,8 +1,11 @@
 #ifndef FE_OVSTATEEVENTRESULTS_H
 #define FE_OVSTATEEVENTRESULTS_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/ovstates.h"
+#include "bx/hashname.h"
 
 class cUIInput;
 class cUIMenu;
@@ -12,7 +15,7 @@ class cUIThing;
 // 43final_standings).
 class cOVState_HEAT_STANDINGS : public cOVState {
 public:
-    cOVState_HEAT_STANDINGS(cUIEngine* engine, tOVStateEnum id);
+    cOVState_HEAT_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cOVState_HEAT_STANDINGS();
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
@@ -23,7 +26,7 @@ public:
 
 class cOVState_FINAL_STANDINGS : public cOVState {
 public:
-    cOVState_FINAL_STANDINGS(cUIEngine* engine, tOVStateEnum id);
+    cOVState_FINAL_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cOVState_FINAL_STANDINGS();
     virtual bool onInputBegin(cUIInput* input);
     virtual void onCreateScreen();
@@ -38,7 +41,7 @@ public:
 // vtables), named by retail vtable. 0x473ED8 shows 70peakchal_results and 0x473C50 shows 109MultiplayerStandings.
 class cUnknownOVState473ED8 : public cOVState {
 public:
-    cUnknownOVState473ED8(cUIEngine* engine, tOVStateEnum id);
+    cUnknownOVState473ED8(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cUnknownOVState473ED8();
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
@@ -49,16 +52,24 @@ public:
 
 class cUnknownOVState473C50 : public cOVState {
 public:
-    cUnknownOVState473C50(cUIEngine* engine, tOVStateEnum id);
+    cUnknownOVState473C50(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cUnknownOVState473C50();
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
 };
 
+// "finishov": retail keeps one copy of the string in shared rodata. A literal in these inline ctors would put a
+// copy into every unit that includes this header and change the linked ELF.
+extern const char D_0046E340[];
+
 // Two states that show the finishov screen.
 class cUnknownOVState473E00 : public cOVState {
 public:
-    cUnknownOVState473E00(cUIEngine* engine, tOVStateEnum id);
+    cUnknownOVState473E00(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+    {
+        Unknown0A0 = 1;
+        setHashName(GetHashValue32(D_0046E340));
+    }
     virtual ~cUnknownOVState473E00();
     virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
@@ -71,7 +82,11 @@ public:
 
 class cUnknownOVState473D28 : public cOVState {
 public:
-    cUnknownOVState473D28(cUIEngine* engine, tOVStateEnum id);
+    cUnknownOVState473D28(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+    {
+        Unknown0A0 = 1;
+        setHashName(GetHashValue32(D_0046E340));
+    }
     virtual ~cUnknownOVState473D28();
     virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);

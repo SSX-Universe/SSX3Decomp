@@ -8,6 +8,7 @@
 // are cFEMemCard's.
 class cOVState_SAVEREPLAY : public cFEMemCard {
 public:
+    cOVState_SAVEREPLAY(cUIEngine* engine, tOVStateEnum state);
     virtual ~cOVState_SAVEREPLAY();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
@@ -21,6 +22,7 @@ public:
 
     /* 0x22C */ bool mIsHidden; // the action button prompts are hidden
     /* 0x230 */ unsigned short mTitle[32]; // scratch for each slot's title
+    /* 0x270 */ char Unknown270[4]; // retail allocates 0x274 bytes (cOVStateManager::triggerOverlay)
 };
 
 class cOVState_SAVEOPTIONS : public cFEMemCard {
@@ -38,6 +40,7 @@ public:
 
     /* 0x22C */ bool mIsHidden;
     /* 0x230 */ unsigned short mTitle[32]; // the save slot's title
+    /* 0x270 */ char Unknown270[4]; // retail allocates 0x274 bytes (cOVStateManager::triggerOverlay)
 };
 
 #endif /* FE_OVSTATEREPLAY_H */

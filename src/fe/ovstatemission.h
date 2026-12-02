@@ -10,6 +10,9 @@ class cUIThing;
 // The big challenge start screen. Only what decompiled code uses is declared.
 class cOVState_BIGCHALLENGE_START : public cOVState {
 public:
+    cOVState_BIGCHALLENGE_START(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { getChallengeData(); }
+    // Reads the mission id of the queued (or current) big challenge (PSP name; the PSP constructor calls it).
+    void getChallengeData();
     void onCreateScreen();
     void onWidgetCreate(cUIThing* thing);
     void onWidgetEvent(cUIThing* thing, unsigned int event);
@@ -23,6 +26,8 @@ public:
 // The screen after a big challenge is failed: retry, quit, or look at the challenge's info.
 class cOVState_BIGCHALLENGE_FAIL : public cOVState {
 public:
+    cOVState_BIGCHALLENGE_FAIL(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { getChallengeData(); }
+    void getChallengeData(); // PSP name; the PSP constructor calls it
     void onCreateScreen();
     void onWidgetCreate(cUIThing* thing);
     void onWidgetEvent(cUIThing* thing, unsigned int event);
@@ -30,6 +35,7 @@ public:
     virtual ~cOVState_BIGCHALLENGE_FAIL();
 
     /* 0x9C */ unsigned int mMissionId;
+    /* 0xA0 */ char UnknownA0[4];
 };
 
 #endif /* FE_OVSTATEMISSION_H */

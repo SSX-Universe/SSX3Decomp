@@ -5,6 +5,25 @@
 #include "ui/uiscreen.h"
 #include "visualfx/cutscenetransitionman.h"
 #include "fe/ovstates.h"
+#include "be/beintscore.h"
+#include "be/beintsavefile.h"
+#include "fe/ovstatepause.h"
+#include "_Unknown/cOVTemplate_PauseMenu.h"
+#include "fe/ovstatenewrecord.h"
+#include "fe/ovstateeventresults.h"
+#include "fe/ovstaterewardslist.h"
+#include "fe/ovstatereplay.h"
+#include "fe/ovstatemission.h"
+#include "fe/ovstatelodge.h"
+#include "_Unknown/cOVState_MAP.h"
+#include "fe/messagecenter.h"
+#include "fe/ovstateprofile.h"
+#include "fe/ovstateautosave.h"
+#include "ui/uistatestack.h"
+#include "ui/uiinput.h"
+#include "ui/uisound.h"
+#include "ui/uipair.h" // D_004A5A58, the silent default sound interface
+#include "input/input.h"
 #include "replay/replay.h"
 #include "main/game.h"
 #include "main/gamestate.h"
@@ -15,6 +34,9 @@
 #include "be/beintnetwork.h"
 #include "be/beintoption.h"
 #include "be/beintreward.h"
+#include "be/beintmission.h"
+#include "ai/ai.h"
+#include "ai/player.h"
 #include "main/gamemodeman.h"
 #include "fe/ovstatemap.h"
 #include "bx/bxstring.h"
@@ -213,11 +235,367 @@ int cOVStateManager::getResultsOverlay(int unknown, int unknown2)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstates", func_0020A8F8);
+INCLUDE_ASM("fe/ovstates", gotoOverlay__15cOVStateManager8eGFState);
+#ifdef SKIP_ASM
+// 95.05%: see docs/problematic_functions.md (fe/ovstates: gotoOverlay).
+// Picks the overlay that follows a game-flow state: the pre-event overlays before an event, and the results,
+// top times or rewards after one (the PS2's choices differ from the PSP build's). With none, the manager exits.
+void cOVStateManager::gotoOverlay(eGFState state)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    int overlay = 0;
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    int gameMode = race->getGameMode();
+    int heat = SSXApp->getGameManager()->getCurrentHeat();
+    int gamePath = race->getGamePath();
+    int gameEvent = race->getGameEvent();
+    switch (state) {
+    case kGFSM_PreEvent:
+        mShowPeakPassOverlay = false;
+        if (cBESaveInterface::bDoReplay) {
+            overlay = 0x11;
+        } else if (gameMode == 4) {
+            setStatus(kOVSTATUS_EXIT);
+        } else {
+            setStatus(kOVSTATUS_IDLE);
+            if (gameEvent == 0) {
+                overlay = 8;
+            } else if (gamePath == 2) {
+                overlay = 0x15;
+            } else if (static_cast<unsigned int>(gameEvent - 4) <= 7) {
+                overlay = 0x14;
+            } else {
+                overlay = 9;
+            }
+        }
+        break;
+    case kGFSM_PostEvent: {
+        SSXApp->getBE()->getInterface(kInt_Network);
+        if (gameMode == 4) {
+            setStatus(kOVSTATUS_GOTOMAP);
+            return;
+        }
+        setStatus(kOVSTATUS_IDLE);
+        cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+        cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        bool newHighScore = score->mNewTrackHighScoreIndex[0] >= 0 || score->mNewTrackHighScoreIndex[1] >= 0;
+        if (newHighScore) {
+            if (cBENetworkInterface::networkOpt.bIsNetworkGame) {
+                overlay = getResultsOverlay(gameEvent, heat);
+            } else {
+                mMiscData = 0;
+                overlay = 0xF;
+            }
+        } else {
+            if (reward->getTotalNumUserAwards() > 0 || reward->mLastEventCashReward != 0) {
+                overlay = 0x10;
+            } else {
+                overlay = getResultsOverlay(gameEvent, heat);
+            }
+        }
+        bool autoReplay = true;
+        if (gameEvent == 6) {
+            autoReplay = false;
+        }
+        if (gameEvent == 7) {
+            autoReplay = false;
+        }
+        if (gameEvent == 8) {
+            autoReplay = false;
+        }
+        if (gameEvent == 9) {
+            autoReplay = false;
+        }
+        if (gameEvent == 10) {
+            autoReplay = false;
+        }
+        if (gameEvent == 11) {
+            autoReplay = false;
+        }
+        if (autoReplay) {
+            SSXApp->getGame()->getReplay()->startAutoReplay();
+        }
+        if (cBENetworkInterface::networkOpt.bIsNetworkGame) {
+            cGameComm::instance->startOverlayTimeout(600);
+        }
+        break;
+    }
+    }
+    if (!overlay) {
+        setStatus(kOVSTATUS_EXIT);
+    } else {
+        triggerOverlay(static_cast<tOVStateEnum>(overlay));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", triggerOverlay__15cOVStateManager12tOVStateEnum);
+#ifdef SKIP_ASM
+// Builds the overlay for the given id (the PS2 ids; each test is separate, as in the PSP build) and pushes it on
+// the game UI's state stack.
+void cOVStateManager::triggerOverlay(tOVStateEnum state)
+{
+    cUIEngine* ui = SSXApp->getGame()->getUI();
+    cUIState* overlay = 0;
+    if (state == 0x1) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_COMPETE(ui, state);
+    }
+    if (state == 0x2) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_BIGCHAL(ui, state);
+    }
+    if (state == 0x3) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_FREERIDE(ui, state);
+    }
+    if (state == 0x4) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_SPOKE(ui, state);
+    }
+    if (state == 0x5) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_QUICKPLAY(ui, state);
+    }
+    if (state == 0x6) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_ONLINE(ui, state);
+    }
+    if (state == 0x7) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_OPTIONS(ui, state);
+    }
+    if (state == 0x8) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_PREEVENT(ui, state);
+    }
+    if (state == 0x9) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState472778(ui, state);
+    }
+    if (state == 0xA) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_STANDINGS(ui, state);
+    }
+    if (state == 0xB) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_FINAL_STANDINGS(ui, state);
+    }
+    if (state == 0xC) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473E00(ui, state);
+    }
+    if (state == 0xD) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473D28(ui, state);
+    }
+    if (state == 0xE) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState474B80(ui, state);
+    }
+    if (state == 0xF) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_TOPTIMES(ui, state);
+    }
+    if (state == 0x10) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_REWARDS(ui, state);
+    }
+    if (state == 0x11) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_REPLAY(ui, state);
+    }
+    if (state == 0x12) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEREPLAY(ui, state);
+    }
+    if (state == 0x13) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEOPTIONS(ui, state);
+    }
+    if (state == 0x14) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4725C8(ui, state);
+    }
+    if (state == 0x15) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4726A0(ui, state);
+    }
+    if (state == 0x16) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473ED8(ui, state);
+    }
+    if (state == 0x17) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_RESTART(ui, state);
+    }
+    if (state == 0x18) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUIT(ui, state);
+    }
+    if (state == 0x19) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_RESTARTCHALLENGE(ui, state);
+    }
+    if (state == 0x1A) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUITCHALLENGE(ui, state);
+    }
+    if (state == 0x1B) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUITCOMPETITION(ui, state);
+    }
+    if (state == 0x1C) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_GIVEUP(ui, state);
+    }
+    if (state == 0x1D) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_BIGCHALLENGE_START(ui, state);
+    }
+    if (state == 0x1E) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_BIGCHALLENGE_FAIL(ui, state);
+    }
+    if (state == 0x1F) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_ENTERLODGE(ui, state);
+    }
+    if (state == 0x20) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_MAP(ui, state);
+    }
+    if (state == 0x21) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_TRANSPORT(ui, state);
+    }
+    if (state == 0x22) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_MESSAGECENTER(ui, state);
+    }
+    if (state == 0x23) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473C50(ui, state);
+    }
+    if (state == 0x24) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PROFILE(ui, state, static_cast<tOVStateEnum>(0x2A));
+    }
+    if (state == 0x25) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_AUTOSAVE(ui, state);
+    }
+    if (state == 0x26) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEPROMPT(ui, state);
+    }
+    if (state == 0x27) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_ONLINE_ERROR(ui, state);
+    }
+    if (state == 0x28) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473248(ui, state);
+    }
+    overlay->setMode(1);
+    ui->getStateStack()->pushSpecial(overlay, false, false);
+}
+#endif
 
-INCLUDE_ASM("fe/ovstates", func_0020BAB8);
+INCLUDE_ASM("fe/ovstates", func_0020BAB8__15cOVStateManager12tOVStateEnum);
+#ifdef SKIP_ASM
+// Builds the overlay for the given id, as triggerOverlay does, and pushes it as a popup of the current state.
+void cOVStateManager::func_0020BAB8(tOVStateEnum state)
+{
+    cUIState* overlay = 0;
+    cUIEngine* ui = SSXApp->getGame()->getUI();
+    cUIState* current = ui->getStateStack()->getCurrentState();
+    if (state == 0x1) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_COMPETE(ui, state);
+    }
+    if (state == 0x2) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_BIGCHAL(ui, state);
+    }
+    if (state == 0x3) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_FREERIDE(ui, state);
+    }
+    if (state == 0x4) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_SPOKE(ui, state);
+    }
+    if (state == 0x5) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_QUICKPLAY(ui, state);
+    }
+    if (state == 0x6) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_ONLINE(ui, state);
+    }
+    if (state == 0x7) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_OPTIONS(ui, state);
+    }
+    if (state == 0x8) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_PREEVENT(ui, state);
+    }
+    if (state == 0x9) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState472778(ui, state);
+    }
+    if (state == 0xA) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_STANDINGS(ui, state);
+    }
+    if (state == 0xB) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_FINAL_STANDINGS(ui, state);
+    }
+    if (state == 0xC) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473E00(ui, state);
+    }
+    if (state == 0xD) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473D28(ui, state);
+    }
+    if (state == 0xE) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState474B80(ui, state);
+    }
+    if (state == 0xF) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_TOPTIMES(ui, state);
+    }
+    if (state == 0x10) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_REWARDS(ui, state);
+    }
+    if (state == 0x11) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_REPLAY(ui, state);
+    }
+    if (state == 0x12) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEREPLAY(ui, state);
+    }
+    if (state == 0x13) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEOPTIONS(ui, state);
+    }
+    if (state == 0x14) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4725C8(ui, state);
+    }
+    if (state == 0x15) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4726A0(ui, state);
+    }
+    if (state == 0x16) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473ED8(ui, state);
+    }
+    if (state == 0x17) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_RESTART(ui, state);
+    }
+    if (state == 0x18) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUIT(ui, state);
+    }
+    if (state == 0x19) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_RESTARTCHALLENGE(ui, state);
+    }
+    if (state == 0x1A) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUITCHALLENGE(ui, state);
+    }
+    if (state == 0x1B) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_QUITCOMPETITION(ui, state);
+    }
+    if (state == 0x1C) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_GIVEUP(ui, state);
+    }
+    if (state == 0x1D) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_BIGCHALLENGE_START(ui, state);
+    }
+    if (state == 0x1E) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_BIGCHALLENGE_FAIL(ui, state);
+    }
+    if (state == 0x1F) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_ENTERLODGE(ui, state);
+    }
+    if (state == 0x20) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_MAP(ui, state);
+    }
+    if (state == 0x21) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_TRANSPORT(ui, state);
+    }
+    if (state == 0x22) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_MESSAGECENTER(ui, state);
+    }
+    if (state == 0x23) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473C50(ui, state);
+    }
+    if (state == 0x24) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PROFILE(ui, state, static_cast<tOVStateEnum>(0x2A));
+    }
+    if (state == 0x25) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_AUTOSAVE(ui, state);
+    }
+    if (state == 0x26) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEPROMPT(ui, state);
+    }
+    if (state == 0x27) {
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_ONLINE_ERROR(ui, state);
+    }
+    if (state == 0x28) {
+        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473248(ui, state);
+    }
+    overlay->mpParentState = current;
+    ui->getStateStack()->pushPopup(overlay);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", func_0020CA10__15cOVStateManager);
 #ifdef SKIP_ASM
@@ -576,20 +954,173 @@ void cOVTemplate_Dialog::onWidgetCreate(cUIThing* widget)
 
 INCLUDE_ASM("fe/ovstates", onWidgetMenu__18cOVTemplate_DialogP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-// 57.3%: same result; retail tests event < 10, then event < 8 with movn. See docs/problematic_functions.md.
+// Events 8 and 9 are handled (0x100); the others get cUIState::onWidgetMenu's result (inline).
 int cOVTemplate_Dialog::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
-    // Events 8 and 9 are handled (0x100); the others aren't.
     switch (event) {
     case 8:
     case 9:
         return 0x100;
     }
-    return 0x101;
+    return defaultWidgetMenuResult();
 }
 #endif
 
 INCLUDE_ASM("fe/ovstates", onWidgetEvent__18cOVTemplate_DialogP8cUIThingUi);
+#ifdef SKIP_ASM
+// Carries out the dialog's answer. Yes (misc data 0) does what the dialog type asks: 0 restarts the event (for
+// game events 6-11 it goes back through the front end to a new race), 1 quits to the front end, 2 opens overlay
+// 0x1D, 3 quits the local mission, 4 switches to free ride at the start point, 5 makes the rider quit the event
+// and 6 opens the profile save. No (misc data 1) closes the dialog, or quits without saving for type 6; back
+// closes it unless it is type 6.
+void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    cBE::getBE()->getInterface(kInt_Newrace);
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+        if (frame != 0xFFFF) {
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+        switch (widget->getMiscData()) {
+        case 0:
+            mRemovePDA = true;
+            switch (mDialogType) {
+            case 0: {
+                int gameEvent = cBENewRaceInterface::newRace.cGameEvent;
+                if (gameEvent >= 6 && gameEvent <= 11) {
+                    if (cOVStateManager::mIsPauseDialog) {
+                        cPauseState::pop();
+                        cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
+                    } else {
+                        SSXApp->getGame()->getReplay()->stopAutoReplay();
+                        cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
+                    }
+                    int location = 0xE;
+                    if (gameEvent == 7 || gameEvent == 10) {
+                        location = 0xF;
+                    } else if (gameEvent == 8 || gameEvent == 11) {
+                        location = 0x10;
+                    }
+                    cBENewRaceInterface* race =
+                        static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
+                    cGameModeMan* gameModeMan = SSXApp->getGameManager();
+                    cBE::setState(0);
+                    race->setGameMode(static_cast<eBEGameMode>(cBENewRaceInterface::newRace.cGameMode));
+                    race->setGameEvent(static_cast<eBEGameEvent>(gameEvent));
+                    cBENewRaceInterface::mNextLocation = location;
+                    race->setLocationID(location);
+                    race->submit();
+                    gameModeMan->initGameMode(cBENewRaceInterface::newRace.cGameEvent);
+                    SSXApp->getGame()->exit(true);
+                } else if (cOVStateManager::mIsPauseDialog) {
+                    cPauseState::pop();
+                    cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
+                    SSXApp->getGame()->restart();
+                } else {
+                    SSXApp->getGame()->getReplay()->stopAutoReplay();
+                    SSXApp->getGameManager()->restorePreviousHeat();
+                    SSXApp->getGame()->setState(0xD, 0, true);
+                    cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
+                }
+                break;
+            }
+            case 1: {
+                SSXApp->getGame()->getReplay()->stopAutoReplay();
+                mRemovePDA = false;
+                cBE::getBE()->getInterface(kInt_Option); // the PSP build asserts this and asks it getUseAutoLoad()
+                if (cGameComm::instance) {
+                    cGameComm::instance->localDisconnected(false);
+                }
+                bool autoLoad = false; // retail has no getUseAutoLoad() call, so the auto-save branch is dead
+                cBENetworkInterface* network =
+                    static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+                if (network->getIsNetworkGame()) {
+                    autoLoad = false;
+                }
+                cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+                if (race->getGamePath() != 0) {
+                    SSXApp->getGame()->exit(false);
+                } else if (autoLoad) {
+                    cUIEngine* ui = SSXApp->getGame()->getUI();
+                    cOVState_AUTOSAVE* save = new ("Save Profile", 0x100, 0) cOVState_AUTOSAVE(getEngine(), 1);
+                    save->setMode(1);
+                    ui->mStateStack.pushSpecial(save, false, false);
+                } else {
+                    cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x26));
+                    cOVStateManager::addPDATemplate();
+                }
+                break;
+            }
+            case 2:
+                cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1D));
+                break;
+            case 3:
+                cPauseState::pop();
+                cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
+                cWScriptMan::TheWScriptMan->quitLocalMission();
+                break;
+            case 4: {
+                SSXApp->getGame()->getReplay()->stopAutoReplay();
+                cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
+                cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+                cBEMissionInterface* missions =
+                    static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+                cBE::setState(0);
+                race->setGameEvent(static_cast<eBEGameEvent>(0xC));
+                race->setGameMode(static_cast<eBEGameMode>(4));
+                race->submit();
+                SSXApp->getGameManager()->initGameMode(0xC);
+                SSXApp->getGame()->getAI()->initFreeride();
+                missions->Unknown10 = 1;
+                SSXApp->getGame()->setState(1, 1, false);
+                SSXApp->getGame()->partialRestart();
+                SSXApp->getGame()->getAI()->getPlayer(0)->putAtStartpoint(1, kPATH_START_Session);
+                SSXApp->getGame()->getAI()->getPlayer(0)->cleanupAfterPutAt(true);
+                break;
+            }
+            case 5:
+                cPauseState::pop();
+                cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
+                SSXApp->getGame()->getAI()->getPlayer(0)->quitEvent();
+                break;
+            case 6: {
+                mRemovePDA = false;
+                cUIEngine* ui = SSXApp->getGame()->getUI();
+                cOVState_PROFILE* profile = new ("Save Profile", 0x100, 0)
+                    cOVState_PROFILE(getEngine(), mCurrentCtrl, static_cast<tOVStateEnum>(0x18));
+                profile->setMode(1);
+                ui->mStateStack.pushSpecial(profile, false, false);
+                break;
+            }
+            }
+            break;
+        case 1:
+            if (mDialogType != 6) {
+                getEngine()->mStateStack.pop(1);
+            } else {
+                mRemovePDA = true;
+                SSXApp->getGame()->exit(false);
+            }
+            break;
+        }
+        break;
+    }
+    case 6:
+        if (mDialogType != event) {
+            int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+            getEngine()->mStateStack.pop(1);
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onUpdate__18cOVTemplate_Dialog);
 #ifdef SKIP_ASM
@@ -690,6 +1221,116 @@ int cOVState_REPLAY::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned in
 #endif
 
 INCLUDE_ASM("fe/ovstates", onInputBegin__15cOVState_REPLAYP8cUIInput);
+#ifdef SKIP_ASM
+// Replay input before the menu sees it; input from a pad other than the replay's is swallowed. With the popup
+// menu closed: menu up/down slide the bottom bar (a sound when it starts from an end or turns round), the time
+// line button shows or hides the time line, and Start opens the popup menu. With it open, Cross runs the selected
+// entry (0 save the replay, 1 exit, 2 continue) and Triangle closes it. A loaded replay's menu can't reach the
+// (hidden) save entry. Returns true when handled here, false while the menu is open, else the replay's input.
+bool cOVState_REPLAY::onInputBegin(cUIInput* input)
+{
+    cUISoundInterface* sound = &D_004A5A58;
+    cUISoundInterface* engineSound = getEngine()->mpSound;
+    if (engineSound) {
+        sound = engineSound;
+    }
+    if (input->getPadNum() != SSXApp->getGame()->getReplay()->PadNum) {
+        return true;
+    }
+    // The PS2's input states 0xCA-0xCC are the PSP's kIS_ReplayMenuUp, kIS_ReplayMenuDown and kIS_ReplayTimeLine.
+    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(static_cast<eInputStates>(0xCA))) {
+        if (mBottom_y == mMaxBottom_y || mBottom_ydiff == 4) {
+            sound->playSound(2);
+        }
+        mBottom_ydiff = -4;
+        return true;
+    }
+    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(static_cast<eInputStates>(0xCB))) {
+        if (mBottom_y == mMinBottom_y || mBottom_ydiff == -4) {
+            sound->playSound(2);
+        }
+        mBottom_ydiff = 4;
+        return true;
+    }
+    if (input->isStart() && !mShowPopupMenu) {
+        sound->playSound(6);
+        cPauseState::push(kPauseState_Menu);
+        mShowPopupMenu = true;
+        cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ReplayMenu")));
+        menu->mDisableDirSound = false;
+        return true;
+    }
+    if (mShowPopupMenu && input->isNext()) {
+        sound->playSound(6);
+        cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ReplayMenu")));
+        switch (menu->getSelected()->getMiscData()) {
+        case 0:
+            SSXApp->getGame()->getReplay()->stopReplay();
+            cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x12));
+            cPauseState::pop();
+            break;
+        case 1: {
+            getEngine()->mStateStack.pop(1);
+            unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+            SSXApp->getGame()->getReplay()->stopReplay();
+            if (!mLoaded) {
+                SSXApp->getGame()->getReplay()->startAutoReplay();
+            }
+            if (SSXApp->getGame()->getReplay()->Loaded) {
+                SSXApp->getGame()->exit(false);
+            }
+            cPauseState::pop();
+            break;
+        }
+        case 2:
+            mShowPopupMenu = false;
+            cPauseState::pop();
+            break;
+        }
+        return true;
+    }
+    if (mShowPopupMenu && input->isPrevious()) {
+        sound->playSound(3);
+        cPauseState::pop();
+        mShowPopupMenu = false;
+        cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ReplayMenu")));
+        menu->mDisableDirSound = true;
+        return true;
+    }
+    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(static_cast<eInputStates>(0xCC))) {
+        sound->playSound(6);
+        mTimeLineHidden = !mTimeLineHidden;
+        if (mTimeLineHidden) {
+            hideObjSafe("top");
+            hideObjSafe("hidetimeline");
+            showObjSafe("showtimeline");
+        } else {
+            showObjSafe("top");
+            showObjSafe("hidetimeline");
+            hideObjSafe("showtimeline");
+        }
+        return true;
+    }
+    if (input->isUp()) {
+        cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ReplayMenu")));
+        if (menu && mLoaded && menu->mScrollItemCurrent == 1) {
+            return true;
+        }
+    } else if (input->isDown()) {
+        cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ReplayMenu")));
+        if (menu && mLoaded && menu->mScrollItemCurrent == 2) {
+            return true;
+        }
+    }
+    if (mShowPopupMenu) {
+        return false;
+    }
+    return SSXApp->getGame()->getReplay()->updateInput(false);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onUpdate__15cOVState_REPLAY);
 #ifdef SKIP_ASM

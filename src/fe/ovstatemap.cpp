@@ -65,9 +65,9 @@ tMapLocation getMapLocationInfo(int peak, int index, int event)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatemap", func_002006B8__15cUITemplate_MAP);
+INCLUDE_ASM("fe/ovstatemap", init__15cUITemplate_MAP);
 #ifdef SKIP_ASM
-void cUITemplate_MAP::func_002006B8()
+void cUITemplate_MAP::init()
 {
     if (static_cast<unsigned int>(mMapStyle) > kMAPSTYLE_BE_SELECTPEAKEVENT) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0)));

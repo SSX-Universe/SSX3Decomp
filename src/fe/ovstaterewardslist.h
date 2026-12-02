@@ -1,6 +1,8 @@
 #ifndef FE_OVSTATEREWARDSLIST_H
 #define FE_OVSTATEREWARDSLIST_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/ovstates.h"
 
@@ -13,7 +15,7 @@ public:
 // The rewards list screen. Only what decompiled code uses is declared.
 class cOVState_REWARDS : public cOVState {
 public:
-    cOVState_REWARDS(cUIEngine* engine, tOVStateEnum id);
+    cOVState_REWARDS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cOVState_REWARDS();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);

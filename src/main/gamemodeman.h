@@ -162,6 +162,7 @@ class cGameModeMan {
 public:
     ~cGameModeMan() {}
     static cGameModeMan* getGM();
+    int getCurrentHeat() const { return iHeatNum; } // PSP name
     // Deletes the mode handlers and the manager.
     void purgeGM();
     void restartHeat();

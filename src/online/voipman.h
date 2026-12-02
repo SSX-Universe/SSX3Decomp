@@ -25,5 +25,10 @@ void func_00266D58(void* voip, unsigned int address);
 void func_00266E30(void* voip);
 // Stops the VoIP session if there is one (calls func_003F6B50 and clears the object's +0x4).
 void func_00266E88(void* voip);
+// Sets the VoIP level and a second value (passed on to func_003F6C10 when there is a session) and keeps the
+// level. The in-game options pass the voice slider times 10, with the second value from func_00266F90.
+void func_00266F58(void* voip, int level, int unknown);
+// Reads the VoIP level and a second value (from func_003F6BA0) when there is a session.
+void func_00266F90(void* voip, int* level, int* unknown);
 
 #endif /* ONLINE_VOIPMAN_H */
