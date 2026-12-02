@@ -713,6 +713,7 @@ getEventName__C19cBENewRaceInterfacei = 0x00145360; //type:func
 getPathName__C19cBENewRaceInterface = 0x00145378; //type:func
 getModeName__C19cBENewRaceInterface = 0x00145398; //type:func
 getModeName__C19cBENewRaceInterfacei = 0x001453B8; //type:func
+func_001453D0__19cBENewRaceInterfaceiii = 0x001453D0; //type:func
 getTimeLimit__C19cBENewRaceInterfacei = 0x001454F8; //type:func
 getPeakGoal__C19cBENewRaceInterface12eBEGameEventi = 0x001455D0; //type:func
 getPeakTimeLimit__C19cBENewRaceInterface12eBEGameEventi = 0x00145600; //type:func

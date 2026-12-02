@@ -18,7 +18,7 @@ struct tUnknownPeakSplitPoints {
 struct tUnknownHeatTimeLimit {
     /* 0x00 */ short Location;
     /* 0x02 */ short Heat;
-    /* 0x04 */ char Unknown04[0xA];
+    /* 0x04 */ short Score[5]; // score / 100 for heat 1, heat 2 and the solo final (func_001453D0)
     /* 0x0E */ short TimeLimit; // seconds
 };
 
@@ -31,6 +31,13 @@ extern char D_0043E7D0[][0x3C];
 
 // [peak race game event - 6][difficulty]
 extern tUnknownPeakSplitPoints D_00440D18[];
+
+// The platinum thresholds, four bytes per location (see getPlatinumGoal).
+struct tUnknownPlatinumGoal {
+    /* 0x00 */ short Unknown00;
+    /* 0x02 */ short Value[1]; // indexed past its end for the later columns
+};
+extern tUnknownPlatinumGoal D_00440E80[];
 
 // Back-end interface for setting up a new race. Only the members decompiled so far are declared.
 class cBENewRaceInterface : public cBEInterface {
@@ -61,6 +68,9 @@ public:
     int getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty) const;
     // The cash for a peak event's last split, times 100 (see docs/unnamed_symbols.md).
     int func_00145630(int gameEvent, int difficulty);
+    // The posted freestyle score of a heat (column 0/1/2 of the heat table), scaled by difficulty level and
+    // jittered by +-5%, rounded down to a multiple of 20.
+    int func_001453D0(int heat, int column, int level);
     // The time limit of a heat, in seconds.
     int getTimeLimit(int heat) const;
     int getRival() const;
