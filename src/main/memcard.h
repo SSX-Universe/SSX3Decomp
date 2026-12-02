@@ -288,6 +288,9 @@ public:
     void GetDeviceFreeString(int device, unsigned short* string);
     void setTitleString(int slot);
     void GetDeviceTotalString(int device, unsigned short* string);
+    void func_0023E8A0(bool proceed);
+    int func_002419D8(int device);
+    char func_00241DC0();
     bool hasCardStatusCriticalError();
     void ManagerLoseState();
     void UpdateLoadClosing();

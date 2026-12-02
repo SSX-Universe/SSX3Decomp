@@ -64,6 +64,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | intersect/overlaplist | `staticObjectIntersect__12cOverlapListR19cWorldIntersectTypeP14tIntersectInfoib` | 96.01% | equivalent | Registers of flags, info and max are rotated (retail s7/s6/s5). Tried: a ternary, flags before count, unsigned flags, flags set inside the loop or in the call |
 | intersect/overlaplist | `terrainIntersect__12cOverlapListR19cWorldIntersectTypeP14tIntersectInfoiP8tIntHint` | 99.42% | equivalent | Only the registers of info and &t4Vector::Zero are swapped (s7/s8). Tried: a walking output pointer, a per-hit reference and a per-hit pointer |
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
+| main/memcard | `func_0023E8A0__17cMCOverlayManagerb` | 95.90% | equivalent | The no-card state test: retail uses `xori`/`beqz`, ours `li`/`beq` (same pattern as managerDeviceSelectUpdate) |
 | main/memcard | `OnHighlightNextDevice__17cMCOverlayManager` | 97.44% | equivalent | The `mMaxDevices == -1` early return: retail branches to the shared epilogue, ours restores s0 in the delay slot. Tried for(;;)/while(true), operand order of the final compare |
 | main/memcard | `OnHighlightPrevDevice__17cMCOverlayManager` | 93.59% | equivalent | Loop entry: retail jumps into the loop with `s2 = 1` set in the branch delay slot; ours sets s2 before. Same attempts as OnHighlightNextDevice |
 | sound/asyncsys | `DoCancel__9cAsyncSysb` | 96.29% | equivalent | The first of three identical queue pops: retail sets -1 in the branch delay slot and keeps the other two as a branch to a separate -1, ours lays all three out alike, which also moves two register saves. Tried (6): Pop with a preset -1, a positive test, a post-increment index, a conditional-expression wrap, Peek plus Remove |
@@ -1385,6 +1386,12 @@ pose->matrix(SkelMatrices[bone]) matches. Retail then scales SkelMatrices[bone] 
 into SkelMatricesScaled[bone]; t4Matrix::scale returns a temporary, so ours adds the copy (lqc2/sqc2 x4) and a
 bigger frame. Needs an in-place form of the scale (the PSP name isn't known) or return-value elision into the
 array element.
+
+## main/memcard: `func_0023E8A0__17cMCOverlayManagerb` (95.90%)
+Same calls, tests and states as retail. Retail tests the no-card state as `xori v0, state, 4; beqz v0` right after the
+IsWrongDevice test (the same pattern as managerDeviceSelectUpdate above); ours loads 4 into a register and uses beq.
+Tried: `!=` with a nested SetState, `==` with an early return, `mState ^ 4`, and int/unsigned casts of the compare
+(all 95.90%).
 
 ## fe/ovstateeventresults: cUnknownOVState473E00/473D28 `onWidgetMenu` (88.12%) and `handleEvent` (91.67%)
 onWidgetMenu: same instructions, v0/v1 swapped around the `movz`. Tried `?:` (76%), a result local (88%), early
