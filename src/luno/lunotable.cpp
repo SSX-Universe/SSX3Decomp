@@ -153,6 +153,42 @@ const luno::cLunoVar& luno::cLunoTable::get(const luno::cLunoVar& index) const
 #endif
 
 INCLUDE_ASM("luno/lunotable", set__Q24luno10cLunoTableRCQ24luno8cLunoVarT1);
+#ifdef SKIP_ASM
+// Stores value under index in the key's hash bucket chain; storing nil removes a chained entry.
+// PARTIAL (94.18%): retail needs one fewer saved register (s0-s4); see docs/problematic_functions.md.
+void luno::cLunoTable::set(const luno::cLunoVar& index, const luno::cLunoVar& value)
+{
+    if (index.Type != kLunoVarNil) {
+        cLunoTableEntry* entry = &Data->Entries[static_cast<unsigned int>(index.Int) % Data->Modulus];
+        if (entry->Value.Type == kLunoVarNil) {
+            entry->Index = index;
+            entry->Value = value;
+        } else if (entry->Index == index) {
+            entry->Value = value;
+        } else {
+            cLunoTableEntry* prev = entry;
+            while ((entry = prev->Next) != 0) {
+                if (entry->Index == index) {
+                    entry->Value = value;
+                    if (entry->Value.Type == kLunoVarNil) {
+                        prev->Next = entry->Next;
+                        delete entry;
+                    }
+                    return;
+                }
+                prev = entry;
+            }
+            if (value.Type != kLunoVarNil) {
+                entry = new ("cLunoTableEntry", 0x20000000, 0) cLunoTableEntry;
+                entry->Index = index;
+                entry->Value = value;
+                entry->Next = 0;
+                prev->Next = entry;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
