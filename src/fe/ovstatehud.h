@@ -5,7 +5,11 @@
 #include "fe/ovstates.h"
 #include "fe/ovstateeventresults.h"
 
+#include "vector.h"
+#include "argb.h"
+
 struct tRect;
+class cTextureElement;
 
 // A member of the HUD's per-rider data that has a constructor and destructor (retail 0x20EAA0 and 0x20EB08).
 // Size 0x3C, vtable pointer at 0x38. The constructor lays it out for the 640x480 screen; the instance count
@@ -31,6 +35,30 @@ public:
         /* 0x00 */ char Unknown00[0x8];
         /* 0x08 */ tUnknownHUDRiderPart Unknown08;
         /* 0x44 */ char Unknown44[0x48];
+    };
+
+    // One element's placement on the HUD (PSP name and layout, size 0x24).
+    struct tHUDDef {
+        void getColour(tARGB& colour) const;
+        void getColour(t4Vector& colour) const;
+        void getPos(t2Vector& pos) const;
+        void getSize(t2Vector& size, cTextureElement* texture) const;
+        void getScale(t2Vector& scale) const;
+
+        /* 0x00 */ short px;
+        /* 0x02 */ short py;
+        /* 0x04 */ short sx;
+        /* 0x06 */ short sy;
+        /* 0x08 */ float xx;
+        /* 0x0C */ float xy;
+        /* 0x10 */ float a;
+        /* 0x14 */ float r;
+        /* 0x18 */ float g;
+        /* 0x1C */ float b;
+        /* 0x20 */ char pivotX;
+        /* 0x21 */ char pivotY;
+        /* 0x22 */ char layer;
+        /* 0x23 */ char Unknown23;
     };
 
     cOVStateHUD1P();

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "fe/ovstatehiscorelist.h"
+#include "fe/ovstatehud.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "ui/uithing.h"
@@ -71,12 +72,65 @@ void cOVStateHiScoreList::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehiscorelist", func_001E91A8);
+INCLUDE_ASM("fe/ovstatehiscorelist", getColour__CQ213cOVStateHUD1P7tHUDDefR5tARGB);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::tHUDDef::getColour(tARGB& colour) const
+{
+    colour.A = a;
+    colour.R = r;
+    colour.G = g;
+    colour.B = b;
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatehiscorelist", func_001E91D0);
+INCLUDE_ASM("fe/ovstatehiscorelist", getColour__CQ213cOVStateHUD1P7tHUDDefR8t4Vector);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::tHUDDef::getColour(t4Vector& colour) const
+{
+    colour.w = a;
+    colour.x = r;
+    colour.y = g;
+    colour.z = b;
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatehiscorelist", func_001E91F8);
+INCLUDE_ASM("fe/ovstatehiscorelist", getPos__CQ213cOVStateHUD1P7tHUDDefR8t2Vector);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::tHUDDef::getPos(t2Vector& pos) const
+{
+    pos.x = px;
+    pos.y = py;
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatehiscorelist", func_001E9220);
+INCLUDE_ASM("fe/ovstatehiscorelist", getSize__CQ213cOVStateHUD1P7tHUDDefR8t2VectorP15cTextureElement);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::tHUDDef::getSize(t2Vector& size, cTextureElement* texture) const
+{
+    if (sx >= 0.0f) {
+        size.x = sx;
+    } else {
+        size.x = 0.0f;
+        if (texture) {
+            size.x = texture->mWidth;
+        }
+    }
+    if (sy >= 0.0f) {
+        size.y = sy;
+    } else {
+        size.y = 0.0f;
+        if (texture) {
+            size.y = texture->mHeight;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatehiscorelist", func_001E9290);
+INCLUDE_ASM("fe/ovstatehiscorelist", getScale__CQ213cOVStateHUD1P7tHUDDefR8t2Vector);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::tHUDDef::getScale(t2Vector& scale) const
+{
+    scale.x = xx;
+    scale.y = xy;
+}
+#endif
