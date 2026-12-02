@@ -693,7 +693,7 @@ void cFEStateBraggingRights::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
     }
-    bool firstTime = mFirstTime;
+    bool firstTime = mAttrState.mFirstTime;
     if (firstTime) {
         mMenuCtrl[0].setConfirmed(false);
         mMenuCtrl[1].setConfirmed(false);

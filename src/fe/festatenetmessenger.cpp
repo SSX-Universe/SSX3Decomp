@@ -493,7 +493,7 @@ INCLUDE_ASM("fe/festatenetmessenger", func_001A4FB0__20cFEStateNetMessengeriP17t
 #ifdef SKIP_ASM
 int cFEStateNetMessenger::func_001A4FB0(int event, tUnknownUserReply* reply)
 {
-    if (mHasPopup) {
+    if (mAttrState.mHasPopup) {
         if (mPopup->getMiscData() == 0x807) {
             func_001A4E28(reply);
         } else {

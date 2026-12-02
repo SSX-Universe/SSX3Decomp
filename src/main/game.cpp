@@ -381,7 +381,7 @@ void cGame::load()
     UI->setSoundInterface(new ("OVUISound", 0, 0) cOVSound);
     UI->setFontInterface(SSXApp->FontInterface);
     cOVStateHUD1P* hud = new ("cOVStateHUD1P", 0, 0) cOVStateHUD1P(UI, 0);
-    hud->mMode = 5;
+    hud->mAttrState.mMode = 5;
     UI->getStateStack()->pushExplicit(hud);
 
     mPreloadingState = 0;

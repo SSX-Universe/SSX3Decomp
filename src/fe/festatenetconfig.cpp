@@ -916,7 +916,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001A8E40__17cFEStateNetConfigiPv);
 int cFEStateNetConfig::func_001A8E40(int event, void* data)
 {
     if (event == 0x105) {
-        if (mHasPopup) {
+        if (mAttrState.mHasPopup) {
             mpEngine->getStateStack()->pop(1);
         }
     } else {

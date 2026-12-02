@@ -1687,7 +1687,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case 8:
-        if (mHasPopup == 0) {
+        if (mAttrState.mHasPopup == 0) {
             func_001A9B58();
         }
         break;

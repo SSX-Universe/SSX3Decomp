@@ -2492,7 +2492,7 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case 8:
-        if (mHasPopup == 0) {
+        if (mAttrState.mHasPopup == 0) {
             func_001A9B58();
         }
         break;
@@ -2626,7 +2626,7 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BD848__17cFEStateLobbyMenuiPv);
 #ifdef SKIP_ASM
 void cFEStateLobbyMenu::func_001BD848(int event, void* data)
 {
-    if (mHasPopup) {
+    if (mAttrState.mHasPopup) {
         switch (mPopup->miMiscData) {
         case 0x828:
             func_001BDA88(data);

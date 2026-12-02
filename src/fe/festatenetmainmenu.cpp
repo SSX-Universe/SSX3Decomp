@@ -781,7 +781,7 @@ void cFEStateNetQuickMessages::onWidgetEvent(cUIThing* widget, unsigned int even
         }
         break;
     case 8:
-        if (mHasPopup == 0) {
+        if (mAttrState.mHasPopup == 0) {
             func_001A9B58();
         }
         break;
@@ -1412,7 +1412,7 @@ void cFEStateNetNews::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 5:
         break;
     case 8:
-        if (!mHasPopup) {
+        if (!mAttrState.mHasPopup) {
             func_001A9B58();
         }
         break;
