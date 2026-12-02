@@ -8,6 +8,8 @@
 #include "ui/uiscreen.h"
 #include "ui/uithread.h"
 #include "ui/uimenu.h"
+#include "render/font.h"
+#include "util/menu.h"
 #include "fe/fefullkeyboard.h"
 #include "be/beintoption.h"
 #include "ui/uilistbox.h"
@@ -605,6 +607,35 @@ void cFEStateNetQuickMessages::func_001DE868(cUIState* popup)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetCreate__24cFEStateNetQuickMessagesP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateNetQuickMessages::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hash = widget->mHashName;
+    if (hash == GetHashValue32("username")) {
+        static_cast<cUIText*>(widget)->setAsciiString(" ");
+        widget->setVisible(true);
+    } else {
+        hash = widget->mHashName;
+        if (hash == GetHashValue32("Menu")) {
+            widget->mAttr.mOrientation = 1;
+        } else {
+            cUIText** slot = &Unknown6D4[0];
+            for (int i = 0; i < 10; i++) {
+                char name[0x20];
+                sprintf(name, "message%02d", i);
+                hash = widget->mHashName;
+                if (hash == GetHashValue32(name)) {
+                    static_cast<cUIText*>(widget)->setAsciiString(" ");
+                    widget->setVisible(true);
+                    widget->mMiscData = i;
+                    *slot = static_cast<cUIText*>(widget);
+                }
+                slot++;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", onGainTransition__24cFEStateNetQuickMessagesb);
 #ifdef SKIP_ASM
@@ -651,6 +682,46 @@ void cFEStateNetQuickMessages::func_001C2468(int index)
 #endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2578__24cFEStateNetQuickMessagesP7cUITextPCc);
+#ifdef SKIP_ASM
+// Sets the text, cut short with an ellipsis if it is wider than the widget.
+// 93.11%: register allocation differs. See docs/problematic_functions.md (fe/festatenetmainmenu func_001C2578).
+void cFEStateNetQuickMessages::func_001C2578(cUIText* text, const char* string)
+{
+    bool truncated = false;
+    t3Vector scale;
+    text->getScale(scale);
+    t3Vector size;
+    text->getSize(size);
+    text->getFont()->setScale(scale.x, scale.y);
+    int last = strlen(string) - 1;
+    char storage[0x50];
+    char* buffer = storage;
+    strcpy(buffer, string);
+    char* result = buffer;
+    const char* dots = "...";
+    tRect rect;
+    tRect ellipsis;
+    cFont* font = text->getFont();
+    font->textExtent(font->Scale.x, font->Scale.y, dots, &ellipsis, false);
+    font = text->getFont();
+    font->textExtent(font->Scale.x, font->Scale.y, buffer, &rect, false);
+    if (size.x - ellipsis.W < rect.W) {
+        truncated = true;
+        do {
+            buffer[last] = 0;
+            last--;
+            font = text->getFont();
+            font->textExtent(font->Scale.x, font->Scale.y, buffer, &rect, false);
+        } while (size.x - ellipsis.W < rect.W);
+    }
+    if (truncated) {
+        strcat(result, dots);
+        text->setAsciiString(result);
+    } else {
+        text->setAsciiString(string);
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_00465B20);
 
@@ -673,6 +744,67 @@ INCLUDE_RODATA("fe/festatenetmainmenu", D_00465BE0);
 INCLUDE_RODATA("fe/festatenetmainmenu", D_00465C00);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__24cFEStateNetQuickMessagesP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateNetQuickMessages::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 5: {
+        unsigned int index = widget->mMiscData;
+        if (index < 10) {
+            cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+            char* message = option->getQuickKeyMessage(index);
+            if (message == 0) {
+                char buffer[0x40];
+                unsigned short* defaultText =
+                    SSXApp->getFELocale()->getStringByHash(option->getDefaultQuickKeyMessageHashValue(index));
+                USTR_strcpyW(buffer, defaultText);
+                func_001A9150(0, GetHashValue32("kT_POPUP206EditQuickMessage"), buffer, false, index, 0x3F);
+            } else {
+                func_001A9150(0, GetHashValue32("kT_POPUP206EditQuickMessage"), message, false, index, 0x3F);
+            }
+            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+        }
+        break;
+    }
+    case 6:
+        if (Unknown6D0 != 0) {
+            cScreenPopup* popup = createPopup();
+            popup->info.setPopupType(2);
+            popup->info.setPopupMessage(GetHashValue32("kT_POPUP206SaveQuickMessage"));
+            popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
+            popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
+            popup->info.setDefaultOption(0);
+            popup->info.miMiscData = 0x83A;
+            func_001A9BC0(popup);
+        } else {
+            func_001A8A40(new ("cFEStateNetSSXWorld", 0, 0) cFEStateNetSSXWorld(mpEngine));
+        }
+        break;
+    case 8:
+        if (mHasPopup == 0) {
+            func_001A9B58();
+        }
+        break;
+    case 0xD:
+        func_001C2A18();
+        break;
+    case 4: {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(2);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP206CheckResetMessages"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
+        popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
+        popup->info.miMiscData = 0x83B;
+        popup->info.setDefaultOption(1);
+        func_001A9BC0(popup);
+        break;
+    }
+    default:
+        cFEStateNet::onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C2A18__24cFEStateNetQuickMessages);
 #ifdef SKIP_ASM
