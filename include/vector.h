@@ -98,6 +98,9 @@ inline t2Vector::t2Vector(const t3Vector& v)
     y = v.y;
 }
 
+// A 128-bit EE quadword (lq/sq, MMI registers): t4Vector::clear and t4Matrix::transpose.
+typedef int tQuadWord __attribute__((mode(TI)));
+
 // Only the components are declared so far. The PSP build derives t4Vector from t4vect, which holds them in an
 // anonymous union and has static Zero/Origin/XAxis/YAxis/ZAxis constants. Size 0x10, 16-byte aligned (the PS2
 // build copies it with lq/sq).
@@ -132,6 +135,12 @@ struct __attribute__((aligned(16))) t4Vector {
         y = y_;
         z = z_;
         w = w_;
+    }
+
+    // Zeroes all four components with one 128-bit store (t4vect::clear in the PSP build).
+    void clear()
+    {
+        *reinterpret_cast<tQuadWord*>(this) = 0;
     }
 
     static const t4Vector Origin; // (0, 0, 0, 1); t4vect::Origin in the PSP build
@@ -823,7 +832,6 @@ struct __attribute__((aligned(16))) t4Matrix {
     // build). The rows go through operands, so GCC picks the registers per call site as retail does.
     void transpose()
     {
-        typedef int tQuadWord __attribute__((mode(TI)));
         tQuadWord row0, row1, row2, row3, lo01, hi01, lo23, hi23;
         asm volatile("lq %0, 0x0(%8)\n"
                      "lq %1, 0x10(%8)\n"
