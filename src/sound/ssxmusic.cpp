@@ -5,6 +5,7 @@
 #include "sound/bankmanager.h"
 #include "sound/audiointerface.h"
 #include "ai/rider.h"
+#include "ai/ai.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
 #include "be/beintplayer.h"
@@ -668,6 +669,120 @@ void cSSXAudio::func_0028E888()
 #endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028E8C0__9cSSXAudioii);
+#ifdef SKIP_ASM
+void cSSXAudio::func_0028E8C0(int code, int unknown)
+{
+    if (code == 19 && unknown && Unknown627C) {
+        if (func_002A3FE8() && !Unknown578C) {
+            if (func_0028D960()) {
+                cBENewRaceInterface* race =
+                    static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+                int mode = race->getGameMode();
+                if (mode != kGAMEMODE_FREERIDE && mode != kGAMEMODE_TIMECHALLENGE) {
+                    if (!Unknown6258) {
+                        (*Unknown118)->MONITOR_Create(0, MUSIC_CALLBACK(func_0028E548), 0, 4,
+                                                      GetMusicSys()->func_002B4908(), 0, 0);
+                    } else {
+                        (*Unknown118)->MONITOR_Create(0, MUSIC_CALLBACK(func_0028E548), 0, 5,
+                                                      GetMusicSys()->func_002B4908(), 0, 0);
+                    }
+                    GetMusicSys()->unknownSlot4(0);
+                }
+            }
+        } else if (Unknown578C) {
+            if (func_0028D960()) {
+                int peak = 1;
+                cBENewRaceInterface* race =
+                    static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+                int track = func_002A1E20(race->getLocation()->locationID);
+                if (!mUseDJSpeech) {
+                    GetMusicSys()->func_002B3D48(2.0f);
+                }
+                if (track == peak) {
+                    if (func_0028DEF0(11)) {
+                        (*Unknown118)->MONITOR_Create(0xBB8, MUSIC_CALLBACK(func_0028E088), 0, 0, 1, 0, 0);
+                        (*Unknown118)->MONITOR_Create(0x9C4, MUSIC_CALLBACK(func_0028E548), 0, 0, 0, 0, 0);
+                    }
+                } else {
+                    func_0028DF08();
+                    func_0028D488();
+                    (*Unknown118)->MONITOR_Create(0x7D0, MUSIC_CALLBACK(func_0028E088), 0, 1, 1, 0, 0);
+                    (*Unknown118)->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 7, 0, 0, 0);
+                }
+            }
+        } else if (func_002A3F90() && !Unknown6258) {
+            func_002A26F0(0, 1);
+            GetSpeechSys()->func_002B1758(0);
+            Unknown574C = 1;
+        }
+        Unknown6258 = 0;
+    } else if (code == 20) {
+        if (!unknown) {
+            return;
+        }
+        cMusicSys* music = GetMusicSys();
+        Unknown6258 = 0;
+        Unknown577C = 0;
+        Unknown6254 = 1;
+        Unknown5814 = Unknown6284;
+        func_0028DF08();
+        Unknown578C = 0;
+        func_002A4550();
+        (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E088));
+        (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E548));
+        (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E068));
+        func_0029D678(5.029984f); // retail 0x40A0F5A1; no natural expression found
+        WipeoutSlideEnd(cAudioInterface::getAI()->Riders[0]);
+        WipeoutTumbleEnd(cAudioInterface::getAI()->Riders[0]);
+        EndUberSpin(0);
+        if (func_0028D960()) {
+            int restart = 1;
+            if (!func_002A4040() && (func_002A4078() || func_002A40E8()) && SSXApp->GameModeMan->iHeatNum >= 2) {
+                func_0028D488();
+                restart = 0;
+                (*Unknown118)->MONITOR_Create(10, MUSIC_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
+            }
+            if (Unknown6284 == 23 || !func_002A4030(Unknown6284) || Unknown579C[Unknown6284] != 1) {
+                if (restart && Unknown6284 != 23) {
+                    func_0028D488();
+                    (*Unknown118)->MONITOR_Create(10, MUSIC_CALLBACK(func_0028E088), 0, 2, 1, 0, 0);
+                }
+                if (func_002A4718() && !func_002A4A38()) {
+                    func_002A26F0(0, 1);
+                    GetSpeechSys()->func_002B1758(0);
+                    Unknown5754 = 1;
+                    Unknown6258 = 1;
+                }
+            } else {
+                if (!func_002A4A38()) {
+                    func_002B11B0(GetSpeechSys(), 0);
+                }
+                GetMusicSys()->unknownSlot2("pktrans", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 1);
+                GetMusicSys()->func_002B49C0(0x191);
+                if (func_002A1E20(Unknown6284) == 2) {
+                    GetMusicSys()->unknownSlot4(2);
+                } else {
+                    GetMusicSys()->unknownSlot4(3);
+                }
+                GetMusicSys()->func_002B3C28(0x7F);
+                GetMusicSys()->func_002B3A70();
+            }
+        } else {
+            func_0028D5A0(Unknown6284);
+            music->unknownSlot4(0x1E);
+        }
+        Unknown627C = 1;
+    } else if (code >= 21 && code <= 25) {
+        if (func_0028D960()) {
+            func_0028D488();
+            GetMusicSys()->func_002B3D48(1.0f);
+            (*Unknown118)->MONITOR_Create(0xBB8, MUSIC_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
+        }
+    } else {
+        GetMusicSys()->unknownSlot4(code);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028EF90__9cSSXAudio);
 #ifdef SKIP_ASM
