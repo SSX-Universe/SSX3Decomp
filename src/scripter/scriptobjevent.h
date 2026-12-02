@@ -28,6 +28,7 @@ struct tScriptObjEventSound {
 };
 
 struct tScriptSoundBankInfo;
+class cScriptPlayerEntity;
 
 // The script object that runs scripted events (aborting world scripts, sounds). Size 0xFC (PSP 0xF8).
 // Only what decompiled code uses is declared.
@@ -37,6 +38,7 @@ public:
     // Inline: the engine destructor expands it (linkonce in the July 17 build).
     virtual ~cScriptObjEvent() {}
     void Update();
+    bool IsMatchingEntity(cScriptPlayerEntity* entity, int type);
 
     /* 0x1C */ tScriptObjEventWSAbort mAbortWorldScripts[20];
     /* 0xBC */ tScriptObjEventSound mSounds[4];
