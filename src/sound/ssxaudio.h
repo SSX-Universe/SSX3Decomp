@@ -392,7 +392,7 @@ public:
     /* 0x6274 */ int Unknown6274; // set by the func_0028E088 monitor callback,
     /* 0x6278 */ int Unknown6278; // with its monitor's first data word
     /* 0x627C */ int Unknown627C; // cleared when the finish music starts
-    /* 0x6280 */ char Unknown6280[0x4];
+    /* 0x6280 */ int Unknown6280; // set while a world painter ambience song plays (func_0028CF98)
     /* 0x6284 */ int Unknown6284; // the location whose music is set up
     /* 0x6288 */ int Unknown6288;
     /* 0x628C */ int Unknown628C; // counts up to the length of func_0028F000's volume ramp
