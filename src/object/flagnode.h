@@ -6,6 +6,7 @@
 #include "object/instancenode.h"
 #include "wscript/wscriptnulltype.h"
 #include "vector.h"
+#include "argb.h"
 #include "wscript/wscriptman.h"
 #include "object/instancenode.h"
 
@@ -27,6 +28,11 @@ public:
     virtual ~cGridMesh();
     virtual bool IsOk();
     virtual void Update(t3Vector* verts);
+    // Two more of the PSP Update overloads sit in slots 3 and 4; their PS2 signatures are not known.
+    virtual void unknownSlot3();
+    virtual void unknownSlot4();
+    virtual void Update(t3Vector* verts, tARGB* colours, t2Vector* uvs);
+    virtual void Render(const t4Matrix* instanceMatrix, int materialBlock, t4Matrix* textureMatrix);
 };
 
 // What a script asks for to make a flag (PSP layout).
@@ -145,7 +151,10 @@ public:
     static int mgFrameToUpdateGridCounter;
 
     /* 0x60 */ cGridMesh* mGridMesh;
-    /* 0x64 */ char Unknown64[0x10];
+    /* 0x64 */ int mFlagVertsHorizontal;
+    /* 0x68 */ int mFlagVertsVertical;
+    /* 0x6C */ float mfFlagVertsHorizontalMinusOne;
+    /* 0x70 */ float mfFlagVertsVerticalMinusOne;
     /* 0x74 */ t3Vector* mVerts;
     /* 0x78 */ float mFlagTime[4];
     /* 0x88 */ float mScrollU;
