@@ -267,28 +267,28 @@ INCLUDE_ASM("render/ps2graphicsman", func_00377458);
 
 INCLUDE_ASM("render/ps2graphicsman", SetTVDisplayFormat__15cPS2GraphicsMan15GMDisplayFormat);
 #ifdef SKIP_ASM
-// 88.8%: the float stores come out in another order (see docs/problematic_functions.md).
+// Store order: the last source statement is hoisted to the front of each case, so the source order is rotated.
 void cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat format)
 {
     mTVDisplayFormat.mDisplayFormat = format;
     switch (format) {
     case GM_FULLSCREEN:
         mTVDisplayFormat.mfTVYOffset = 0.0f;
-        mTVDisplayFormat.mfYAspectAdjust = 1.0f;
         mTVDisplayFormat.mfTVYScale = 1.0f;
         mTVDisplayFormat.mfXAspectAdjust = 1.0f;
+        mTVDisplayFormat.mfYAspectAdjust = 1.0f;
         break;
     case GM_WIDESCREEN:
-        mTVDisplayFormat.mfYAspectAdjust = 0.75f;
         mTVDisplayFormat.mfTVYOffset = 0.125f;
         mTVDisplayFormat.mfTVYScale = 0.75f;
         mTVDisplayFormat.mfXAspectAdjust = 0.75f;
+        mTVDisplayFormat.mfYAspectAdjust = 0.75f;
         break;
     case GM_ANIMORPHIC:
-        mTVDisplayFormat.mfYAspectAdjust = 1.0f;
         mTVDisplayFormat.mfXAspectAdjust = 0.75f;
         mTVDisplayFormat.mfTVYOffset = 0.0f;
         mTVDisplayFormat.mfTVYScale = 1.0f;
+        mTVDisplayFormat.mfYAspectAdjust = 1.0f;
         break;
     }
 }
