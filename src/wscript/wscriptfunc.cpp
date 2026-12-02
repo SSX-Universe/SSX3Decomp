@@ -17,6 +17,7 @@
 #include "ai/ai.h"
 #include "ai/rider.h"
 #include "ai/riderhandler.h"
+#include "ai/trickname.h"
 #include "bx/bxutil.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
@@ -1410,6 +1411,42 @@ luno::cLunoVar PassthroughGateFunc(int numArgs, luno::cLunoCArg* args)
 #endif
 
 INCLUDE_ASM("wscript/wscriptfunc", UpdateDisplayTrickFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Shows the trick a mission asks for.
+luno::cLunoVar UpdateDisplayTrickFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tUpdateDisplayTrickData sDefaults =
+        tUpdateDisplayTrickData(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt};
+    tUpdateDisplayTrickData data;
+    tUpdateDisplayTrickData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    tTrickNameDef trick;
+    trick.rail = params->Rail;
+    trick.railSpin = params->RailSpin;
+    trick.takeoff = params->TakeOff;
+    trick.orient = params->Orient;
+    trick.spin = params->Spin;
+    trick.reps = params->Reps;
+    trick.flip = params->Flip;
+    trick.special = params->Special;
+    trick.postSpin = params->PostSpin;
+    trick.uberGrind = params->UberGrind;
+    trick.grab = params->Grab;
+    trick.toLate = params->ToLate;
+    trick.lateGrab = params->LateGrab;
+    trick.handplant = params->HandPlant;
+    trick.land = params->Land;
+    trick.press = params->Press;
+    trick.monster = 0;
+    cWScriptMan::TheWScriptMan->updateMissionTrick(trick);
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", AddFadeFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
