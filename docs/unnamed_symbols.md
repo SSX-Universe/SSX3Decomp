@@ -714,3 +714,5 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 ## Noise table (2026-12-03, manager)
 - `D_00445AB0`: the 161-float table (160 samples plus the wrap) that noiseValue(float) interpolates; perlinNoise sums octaves of it for cBoardWakeFX.
+- `D_00441128` (bonus material, 2026-12-03): the table of the three bonus movie paths (`data\movies\nfsxsell.mpc`, `nflxsell.mpc`, `st3xsell.mpc`) that cFEStateBonusMaterial::onWidgetEvent indexes with the button's misc data.
+- `func_001A34A8__17cFEStateMPCircuit` (0x001A34A8): an empty member called after the circuit list changes (onGainFocus and onWidgetEvent); no PSP counterpart (the PSP build has no cFEStateMPCircuit).

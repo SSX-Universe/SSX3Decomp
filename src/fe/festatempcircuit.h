@@ -13,6 +13,8 @@ public:
     virtual ~cFEStateMPCircuit();
     virtual void onCreateScreen();
     void func_001A34A0(cUIThing* list); // fills the list box (see docs/unnamed_symbols.md)
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    void func_001A34A8(); // empty; called after a circuit is picked (see docs/unnamed_symbols.md)
 };
 
 #endif /* FE_FESTATEMPCIRCUIT_H */

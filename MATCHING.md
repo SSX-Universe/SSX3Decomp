@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,804 | 58.28% |
-| Partial | 303 | 2.01% |
-| Not started | 6,000 | 39.72% |
+| Matching | 8,806 | 58.29% |
+| Partial | 304 | 2.01% |
+| Not started | 5,997 | 39.70% |
 | **Total** | **15,107** | |
 
-Code matched: 1,492,648 of 3,330,616 bytes (44.82%).
+Code matched: 1,493,160 of 3,330,616 bytes (44.83%).
 
 ## Per-file summary
 
@@ -947,6 +947,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00195540` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001955B8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001955E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00195600` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001A03C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A1CB8` | 1 | 0 | 0 | 1 |
@@ -954,6 +955,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001A3160` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3218` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3300` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001A33A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D5038` | 1 | 0 | 0 | 1 |
@@ -1094,6 +1096,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001F3188` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001F36C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F36D8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0020E9A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00212208` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002122E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002124C8` | 1 | 0 | 0 | 1 |
@@ -8310,7 +8313,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00195600`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateBonusMaterial::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 95.00% | 248 |
 
 ### `_Unknown/func_00195EB8`
 
@@ -8518,7 +8525,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001A33A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMPCircuit::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.44% | 256 |
 
 ### `_Unknown/func_001A34A0`
 
@@ -8534,7 +8545,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001A34A8()` | Matching | 100.00% | 8 |
+| `cFEStateMPCircuit::func_001A34A8` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001A34B0`
 
@@ -11278,7 +11289,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0020E9A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVStateTrophy::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.44% | 256 |
 
 ### `_Unknown/func_0020EB08`
 

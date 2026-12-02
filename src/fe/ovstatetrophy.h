@@ -11,6 +11,7 @@ public:
     cOVStateTrophy(cUIEngine* engine, tOVStateEnum id);
     virtual ~cOVStateTrophy();
     virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 };
 
 #endif /* FE_OVSTATETROPHY_H */

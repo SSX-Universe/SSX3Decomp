@@ -11,6 +11,7 @@ public:
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
 };
 

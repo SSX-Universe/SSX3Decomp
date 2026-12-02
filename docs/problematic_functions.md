@@ -1531,3 +1531,4 @@ Same logic (skip key -1, walk the sorted chain, unlink the matching key, stop on
 when stepping (`v0 = *link; link = &v0->mHashLink`) and branches into the compare first. Tried:
 `link = &(*link)->mHashLink` (73%), a `for` loop with the early exit first (53%); the `while` kept is closest.
 | _Unknown/func_002980B0 | `ResetAttachedSounds__9cSSXAudio` | 84.21% | equivalent | Same loop over AttachedSounds[30] (stop the handle and clear `used` when it is 1). Our build reverses the loop into a down-counter with a pointer at 0x5A00; retail steps a byte offset from `this` up to 0x5A0 and loads with the 0x5A00 displacement. Tried int, unsigned and `<= 29` loop bounds. |
+| _Unknown/func_00195600 | `onWidgetEvent__21cFEStateBonusMaterialP8cUIThingUi` | 95.04% | equivalent | Every call and store matches; retail's switch tests `event == 5`, then `event < 6` (exit), then `event == 6`, ours drops the `< 6` test. Tried extra empty cases 7 and 7/8 (both worse, 91%). |
