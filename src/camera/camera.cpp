@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "camera/race/fromfrontchasealgo.h"
+#include "fe/fe.h"
+#endif
 #include "bx/memman.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
@@ -98,6 +102,19 @@ float cSimpleCamera::getPitch()
 #endif
 
 INCLUDE_ASM("camera/camera", updateCamMat__13cSimpleCamera);
+#ifdef SKIP_ASM
+// The view matrix: the rotation of Pose.Q, then the position moved to the camera's origin.
+void cSimpleCamera::updateCamMat()
+{
+    CamMat = t4Matrix::Identity;
+    t4Matrix rotation;
+    static_cast<const tquat&>(Pose.Q).matrix(rotation);
+    CamMat *= rotation;
+    t3Vector position(Pose.P.x, Pose.P.y, Pose.P.z);
+    t3Vector negated(-position.x, -position.y, -position.z);
+    CamMat.translate(t4Vector(negated, 1.0f));
+}
+#endif
 
 INCLUDE_ASM("camera/camera", invalidateSafePosition__7cCamera);
 #ifdef SKIP_ASM
@@ -262,6 +279,32 @@ void cCamera::snapResultAlgorithm()
 #endif
 
 INCLUDE_ASM("camera/camera", func_0015E050__16tUnknownFECameraRC8t4VectorT1);
+#ifdef SKIP_ASM
+void tUnknownFECamera::func_0015E050(const t4Vector& eye, const t4Vector& target)
+{
+    cDEFAULT_3ChaseAlgorithm algorithm;
+    algorithm.CamTargetPos = target;
+    algorithm.Position = eye;
+    algorithm.Position.w = 1.0f;
+    algorithm.CamTargetPos.w = 1.0f;
+    algorithm.calcPitchHeading(true);
+    algorithm.calcPose();
+    Pose = algorithm.getPose();
+    // updateCamMat() inlined by retail.
+    const tquat& orientation = static_cast<const tquat&>(Pose.Q);
+    CamMat = t4Matrix::Identity;
+    t4Matrix rotation;
+    orientation.matrix(rotation);
+    CamMat *= rotation;
+    t3Vector position(Pose.P.x, Pose.P.y, Pose.P.z);
+    t3Vector negated(-position.x, -position.y, -position.z);
+    CamMat.translate(t4Vector(negated, 1.0f));
+    Direction.x = CamMat.Unknown00[0][2];
+    Direction.y = CamMat.Unknown00[1][2];
+    Direction.z = CamMat.Unknown00[2][2];
+    Direction.w = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("camera/camera", func_0015E2A8);
 

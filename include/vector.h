@@ -155,6 +155,8 @@ inline t2Vector::t2Vector(const t4Vector& v)
 }
 
 // A quaternion (PSP name). setAxisAngle is defined in animation/animmodel.h.
+struct t4Matrix;
+
 struct tquat : public t4Vector {
     tquat() {}
     tquat(float w_, const t4Vector& v)
@@ -177,6 +179,7 @@ struct tquat : public t4Vector {
     tquat slerp(float t, const tquat& other) const;
     inline void prerotate(const t4Vector& axis, float angle); // defined in animation/animmodel.h
     inline void normalize(); // PSP name; scales to unit length in place (VU0, below)
+    inline void matrix(t4Matrix& m) const; // PSP name; the rotation as a matrix (VU0, below)
     // The rotated x axis (PSP tquat::getXAxis).
     t4Vector getXAxis() const
     {
@@ -888,6 +891,50 @@ inline t4Matrix animscalemult(const t4Matrix& parent, const t4Matrix& local, con
     scaledOffset.w = offset.w * scale.w;
     scaled.setOffset(scaledOffset);
     return scaled * parent;
+}
+
+// The rotation as a matrix: three rows from the quaternion (which must be unit length), then (0, 0, 0, 1)
+// (VU0; tquat::matrix(t4mat&) const in the PSP build). The same block as tPose::matrix without the position.
+inline void tquat::matrix(t4Matrix& m) const
+{
+    asm(".set push\n"
+        ".set noreorder\n"
+        "lqc2 $vf4, %0\n"
+        "vaddw.xyz $vf1, $vf0, $vf0w\n"
+        "vadd.xyz $vf5, $vf4, $vf4\n"
+        "vsub.w $vf10, $vf10, $vf10\n"
+        "vsub.w $vf11, $vf11, $vf11\n"
+        "vsub.w $vf12, $vf12, $vf12\n"
+        "vmul.xyz $vf6, $vf5, $vf4\n"
+        "vmulw.xyz $vf7, $vf5, $vf4w\n"
+        "vopmula.xyz ACC, $vf5, $vf4\n"
+        "vmadd.xyz $vf8, $vf0, $vf0\n"
+        "vsubay.x ACC, $vf1, $vf6y\n"
+        "vmsubz.x $vf10, $vf1, $vf6z\n"
+        "vsubaz.y ACC, $vf1, $vf6z\n"
+        "vmsubx.y $vf11, $vf1, $vf6x\n"
+        "vsubax.z ACC, $vf1, $vf6x\n"
+        "vmsuby.z $vf12, $vf1, $vf6y\n"
+        "vaddaz.y ACC, $vf0, $vf8z\n"
+        "vmaddz.y $vf10, $vf1, $vf7z\n"
+        "vaddax.z ACC, $vf0, $vf8x\n"
+        "vmaddx.z $vf11, $vf1, $vf7x\n"
+        "vaddax.y ACC, $vf0, $vf8x\n"
+        "vmsubx.y $vf12, $vf1, $vf7x\n"
+        "vadday.z ACC, $vf0, $vf8y\n"
+        "vmsuby.z $vf10, $vf1, $vf7y\n"
+        "vaddaz.x ACC, $vf0, $vf8z\n"
+        "vmsubz.x $vf11, $vf1, $vf7z\n"
+        "vadday.x ACC, $vf0, $vf8y\n"
+        "vmaddy.x $vf12, $vf1, $vf7y\n"
+        "sqc2 $vf0, 0x30(%1)\n"
+        "sqc2 $vf10, 0x0(%1)\n"
+        "sqc2 $vf11, 0x10(%1)\n"
+        "sqc2 $vf12, 0x20(%1)\n"
+        ".set pop"
+        :
+        : "m"(*this), "r"(&m)
+        : "memory");
 }
 
 // A bone's pose: position, then rotation (a quaternion, not declared yet). Size 0x20.
