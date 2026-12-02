@@ -77,6 +77,7 @@ struct t3Vector {
     }
     t3Vector operator+(const t3Vector& v) const { return t3Vector(x + v.x, y + v.y, z + v.z); }
     t3Vector operator-(const t3Vector& v) const { return t3Vector(x - v.x, y - v.y, z - v.z); }
+    t3Vector operator*(float scale) const { return t3Vector(x * scale, y * scale, z * scale); } // t3vect::operator*(float)
     float operator~() const; // length (t3vect::operator~ in the PSP build)
     t3Vector operator!() const; // unit vector, or the vector itself when its length is 0 (t3vect::operator!)
     // Takes x, y and z from a four-component vector (operator=(const t3vect&) in the PSP build).
