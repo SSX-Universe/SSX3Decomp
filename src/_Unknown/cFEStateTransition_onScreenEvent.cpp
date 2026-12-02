@@ -11,10 +11,10 @@ bool cFEStateTransition::onScreenEvent(cUIScreen* screen, unsigned int event)
     unsigned int end = GetHashValue32("end");
     unsigned int start = GetHashValue32("start");
     if (event == end) {
-        mVisible = false;
+        mAttrState.mVisible = false;
         screen->mRootGroup.mAttr.mVisible = false;
     } else if (event == start) {
-        mVisible = true;
+        mAttrState.mVisible = true;
         screen->mRootGroup.mAttr.mVisible = true;
     }
     return false;

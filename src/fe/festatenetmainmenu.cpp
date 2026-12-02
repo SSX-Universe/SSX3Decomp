@@ -1412,7 +1412,7 @@ void cFEStateNetNews::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 5:
         break;
     case 8:
-        if (!mHasPopup) {
+        if (!mAttrState.mHasPopup) {
             func_001A9B58();
         }
         break;

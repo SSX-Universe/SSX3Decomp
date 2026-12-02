@@ -256,7 +256,7 @@ int cFEStateNet::handleEvent(int event, void* data)
             if (!func_001DE8A8()) {
                 return 0;
             }
-            if (mHasPopup && mPopup) {
+            if (mAttrState.mHasPopup && mPopup) {
                 cPopupInfo* info = &mPopup->info;
                 if (info && info->mbDeferEventsFlag) {
                     return 0;
@@ -1000,7 +1000,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001AB3D0__11cFEStateNetPCci);
 // Rebuilds the player-options popup (0x80B or 0x80C) while it is up, keeping the selection.
 void cFEStateNet::func_001AB3D0(const char* name, int unknown)
 {
-    if (mHasPopup && mPopup && Unknown6C4
+    if (mAttrState.mHasPopup && mPopup && Unknown6C4
         && (mPopup->getMiscData() == 0x80B || mPopup->getMiscData() == 0x80C) && mPopup->getMode() < 6) {
         int selected = mPopup->getCurrentlySelected();
         func_001AB478(mPopup, name, unknown, selected);

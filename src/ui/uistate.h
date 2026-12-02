@@ -28,6 +28,29 @@ protected:
     cUIState() {}
 
 public:
+    // PSP name and layout: bit fields from the least significant bit in one 16-bit word. Its constructor sets every
+    // bit, which retail folds into one sh of 0x218 (visible, first time, mode 2).
+    struct tAttrState {
+        tAttrState()
+        {
+            mPopFloor = false;
+            mEnabled = mIsPopup = mHasPopup = mPendingDelete = mExplicit = mPushCheck = false;
+            mMode = 2;
+            mVisible = true;
+            mFirstTime = true;
+        }
+        /* 0x0 */ unsigned short mIsPopup : 1;
+        /* 0x0 */ unsigned short mHasPopup : 2;
+        /* 0x0 */ unsigned short mVisible : 1;
+        /* 0x0 */ unsigned short mFirstTime : 1;
+        /* 0x0 */ unsigned short mEnabled : 1;
+        /* 0x0 */ unsigned short mExplicit : 1;
+        /* 0x0 */ unsigned short mPendingDelete : 1;
+        /* 0x0 */ unsigned short mMode : 6;
+        /* 0x0 */ unsigned short mPushCheck : 1;
+        /* 0x0 */ unsigned short mPopFloor : 1;
+    };
+
     cUIState(cUIEngine* engine);
     cUIState(cUIEngine* engine, cUIState* parentState);
     cUIEngine* getEngine() { return mpEngine; }
@@ -35,23 +58,23 @@ public:
     unsigned int getHashName() const { return mHashName; }
     void setHashName(unsigned int hashName) { mHashName = hashName; }
     unsigned int getMiscData() const { return miMiscData; }
-    void setEnabled(bool enabled) { mEnabled = enabled; }
-    void setFirstTime(bool firstTime) { mFirstTime = firstTime; }
-    void setVisible(bool visible) { mVisible = visible; }
-    bool isVisible() const { return mVisible; }
-    void setExplicit(bool isExplicit) { mExplicit = isExplicit; }
-    void setMode(unsigned char mode) { mMode = mode; }
+    void setEnabled(bool enabled) { mAttrState.mEnabled = enabled; }
+    void setFirstTime(bool firstTime) { mAttrState.mFirstTime = firstTime; }
+    void setVisible(bool visible) { mAttrState.mVisible = visible; }
+    bool isVisible() const { return mAttrState.mVisible; }
+    void setExplicit(bool isExplicit) { mAttrState.mExplicit = isExplicit; }
+    void setMode(unsigned char mode) { mAttrState.mMode = mode; }
     void setUserNum(char userNum);
     char getUserNum() const; // PSP name
-    unsigned char getMode() const { return mMode; }
-    bool isPopup() const { return mIsPopup; }
-    void setPopup(bool isPopup) { mIsPopup = isPopup; }
-    void incrementPopup() { mHasPopup++; }
-    bool isEnabled() const { return mEnabled; }
-    bool isExplicit() const { return mExplicit; }
-    void setPushCheck(bool pushCheck) { mPushCheck = pushCheck; }
-    bool isPopFloor() const { return mPopFloor; }
-    void setPendingDelete(bool pendingDelete) { mPendingDelete = pendingDelete; }
+    unsigned char getMode() const { return mAttrState.mMode; }
+    bool isPopup() const { return mAttrState.mIsPopup; }
+    void setPopup(bool isPopup) { mAttrState.mIsPopup = isPopup; }
+    void incrementPopup() { mAttrState.mHasPopup++; }
+    bool isEnabled() const { return mAttrState.mEnabled; }
+    bool isExplicit() const { return mAttrState.mExplicit; }
+    void setPushCheck(bool pushCheck) { mAttrState.mPushCheck = pushCheck; }
+    bool isPopFloor() const { return mAttrState.mPopFloor; }
+    void setPendingDelete(bool pendingDelete) { mAttrState.mPendingDelete = pendingDelete; }
 
     // Show or hide the named screen object, if there is one.
     void updateScreens();
@@ -87,18 +110,7 @@ public:
     /* 0x15 */ unsigned char mCtrlBits;
     /* 0x16 */ char Unknown16[0x2];
     /* 0x18 */ unsigned int miMiscData;
-    // tAttrState (PSP name): bit fields from the least significant bit in one 16-bit word, as in the PSP build.
-    // The constructors set the whole word with one sh (see docs/problematic_functions.md, cUIState ctors).
-    /* 0x1C */ unsigned short mIsPopup : 1;
-    /* 0x1C */ unsigned short mHasPopup : 2;
-    /* 0x1C */ unsigned short mVisible : 1;
-    /* 0x1C */ unsigned short mFirstTime : 1;
-    /* 0x1C */ unsigned short mEnabled : 1;
-    /* 0x1C */ unsigned short mExplicit : 1;
-    /* 0x1C */ unsigned short mPendingDelete : 1;
-    /* 0x1C */ unsigned short mMode : 6;
-    /* 0x1C */ unsigned short mPushCheck : 1;
-    /* 0x1C */ unsigned short mPopFloor : 1;
+    /* 0x1C */ tAttrState mAttrState;
     /* 0x20 */ cUIState* mpParentState;
     /* 0x24 */ cList mScreens;
     /* 0x40 */ cUIScreen* mpScreen;
