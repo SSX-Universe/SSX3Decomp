@@ -1,6 +1,7 @@
 #include "common.h"
+#include "sound/ssxaudio.h"
 
-INCLUDE_ASM("_Unknown/func_0029E560", func_0029E560__Fv);
+INCLUDE_ASM("_Unknown/func_0029E560", AvalancheGroundHit__9cSSXAudioRC8t4Vector);
 #ifdef SKIP_ASM
-void func_0029E560() {}
+void cSSXAudio::AvalancheGroundHit(const t4Vector& pos) {}
 #endif
