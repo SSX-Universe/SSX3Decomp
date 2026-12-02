@@ -177,7 +177,8 @@ public:
     /* 0x08C */ bool mRemoteEndGame;
     /* 0x090 */ int Unknown090; // bit 9 of mFlagsOnCommError
     /* 0x094 */ int Unknown094; // a countdown (see checkErrors); syncWait clears it after the wait
-    /* 0x098 */ char Unknown098[0x8];
+    /* 0x098 */ char Unknown098[0x4];
+    /* 0x09C */ int Unknown09C; // cleared by cOVState_PAUSE_ONLINE_ERROR::onUpdate when the ping times out
     /* 0x0A0 */ bool mLocalFinishedRace;
     /* 0x0A4 */ bool mRemoteFinishedRace;
     /* 0x0A8 */ int Unknown0A8;

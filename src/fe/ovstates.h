@@ -50,6 +50,7 @@ public:
 
     static cPDATemplate* mpPDATemplate;
     static tOVManagerStatus mStatus; // gp-0x9F4
+    static int mIsPauseDialog; // PSP name (a bool there); a word on the PS2, gp-0x9E8
     static int mMiscData; // PSP name, by the PSP statics' order: gotoNextOverlay switches on it
 };
 

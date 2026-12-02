@@ -22,6 +22,7 @@ public:
     void onDestroyScreen();
     void setPDAIconColor(int icon, bool selected);
     void onUpdate();
+    void onWidgetEvent(cUIThing* widget, unsigned int event);
 
     // The PSP layout; the PS2 members are 0xC further on, and its bools are 4 bytes.
     /* 0x09C */ int mPauseMenuOptions[8];
