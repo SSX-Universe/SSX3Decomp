@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,369 | 55.40% |
+| Matching | 8,372 | 55.42% |
 | Partial | 246 | 1.63% |
-| Not started | 6,492 | 42.97% |
+| Not started | 6,489 | 42.95% |
 | **Total** | **15,107** | |
 
-Code matched: 1,322,824 of 3,330,616 bytes (39.72%).
+Code matched: 1,324,008 of 3,330,616 bytes (39.75%).
 
 ## Per-file summary
 
@@ -165,6 +165,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `ai/control/wipeoutcontrol` | 15 | 0 | 3 | 18 |
 | `ai/riderhandler` | 15 | 0 | 3 | 18 |
+| `bx/math3d` | 13 | 2 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
 | `ui/uilistbox` | 15 | 0 | 3 | 18 |
@@ -188,7 +189,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
 | `ai/ridercollide` | 8 | 4 | 4 | 16 |
-| `bx/math3d` | 10 | 2 | 3 | 15 |
 | `camera/race/allspinchasealgo` | 11 | 1 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
@@ -23690,7 +23690,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/math3d`
 
-10 matching, 2 partial, 3 not started (15 total)
+13 matching, 2 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23698,10 +23698,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `det3x3(float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 224 |
 | `tPose::tPose(t4Matrix const &)` | Matching | 100.00% | 96 |
 | `func_0031B7A8(const t4Matrix&)` | Matching | 100.00% | 520 |
+| `tquat::slerp(float, tquat const &) const` | Matching | 99.98% | 416 |
 | `EA::Math::fSinCos(float, float &, float &)` | Matching | 99.91% | 272 |
 | `EA::Math::fSin(float)` | Matching | 99.84% | 224 |
 | `adjoint(t4mat*)` | Matching | 99.58% | 952 |
 | `det4x4(t4mat*)` | Matching | 99.02% | 408 |
+| `tquat::rotateto(t4Vector const &, t4Vector const &)` | Matching | 98.94% | 384 |
+| `tquat::prerotateto(t4Vector const &, t4Vector const &)` | Matching | 98.94% | 384 |
 | `EA::Math::fCos(float)` | Matching | 98.12% | 232 |
 | `t4mat::invert` | Matching | 96.88% | 128 |
 | `EA::Math::fATan(float)` | Partial | 96.84% | 296 |
