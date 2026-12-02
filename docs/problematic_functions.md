@@ -992,19 +992,6 @@ their vectors with the "o" (offsettable memory) constraint, so a global's addres
 - `update__17cAudioOverlapListRC8t4Vector` (98.39%): one `lq` of the difference vector is scheduled before the 10.0f constant load instead of after it.
 - Not attempted: `CalcAudioVolumeBox` (246 instructions, oriented-box cross products) and `TriggerGridAudioNode` (546).
 
-## intersect::staticSplineSegmentIntersect (intersect/intersect, 0x00335128) - 84.85%
-
-`staticSplineSegmentIntersect__9intersectP20tSplineSegmentRecordRC9tBoundBoxRC8t4VectorRbRfP14tIntersectInfo`.
-Same behaviour (statement order from the PSP build and DevvyDont; the float constants match). Differs in
-scheduling and registers only:
-- **Differs:** (1) each vector assignment (lastp, nextp, chord) stores the shared temp at 0x30(sp) before the
-  variable in retail, after it in ours; (2) the bracket() clamp is a branch-likely `min.s` with the result preset
-  to 0 in retail, an if/else in ours; (3) ours stores splineEval's v.w through a hoisted address register, which
-  costs an extra callee-saved register (s0) and a frame 0x10 bigger.
-- **Tried:** splineEval through a named local (81%), a 4-float constructor (85.2%), z before w (79.8%), and
-  writing v through a float pointer like the PSP's float& accessors t4vect::w()/z()/y()/x() (87.7%: fixes (3),
-  but kept out of the shared helper as unidiomatic). Next: the temp-store order, maybe through a different return
-  form for the vector operators.
 ## sound/ssxmusic: three partials and one operator match
 - `func_0028D488__9cSSXAudio` (93.79%): the second random roll keeps its quotient in one register where retail adds 1 into a second one before the loop test. Loop and temporary variants were tried.
 - `func_0028E088__9cSSXAudioP16cMonitorInstance` (92.67%): the constant 1 lands in v1 where retail uses a0, and one load is placed differently.

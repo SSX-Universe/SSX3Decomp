@@ -10,6 +10,8 @@
 #include "world/world.h"
 #include "world/worldcache.h"
 #include "object/spline3d.h"
+#include "eamath.h"
+#include "intersect/intersectinfo.h"
 
 INCLUDE_ASM("object/railmodifier", add__9cRailLinkP9cRailLink);
 #ifdef SKIP_ASM
@@ -207,4 +209,106 @@ void cRailModifier::getInvMat(t4Matrix& mat)
 #endif
 
 INCLUDE_ASM("object/railmodifier", splineIntersect__13cRailModifierRC8t4VectorN21UiRbRfP14tIntersectInfo);
+#ifdef SKIP_ASM
+// Finds the point of the rail's spline nearest to point. Each segment's cubic is taken through the rail's transform,
+// sampled at five points (the nearest point on each chord between them), then narrowed by a golden-section search
+// around the best sample. A hit closer than dist (or the first one) is recorded in info. minPos and maxPos are not
+// used.
+void cRailModifier::splineIntersect(const t4Vector& minPos, const t4Vector& maxPos, const t4Vector& point,
+                                    unsigned int flags, bool& hit, float& dist, tIntersectInfo* info)
+{
+    tSplineRecord* spline = cObjectInterface::getWorld()->getSplineResource(SplineId);
+    if (!(spline->m_iFlags & flags)) {
+        return;
+    }
+    t4Matrix invMat;
+    getInvMat(invMat);
+    tSplineSegmentRecord* seg = reinterpret_cast<tSplineSegmentRecord*>(spline->mpStartSegment);
+    for (int i = 0; i < spline->mNumSegments; i++) {
+        float tLo = 0.0f;
+        float tHi = 1.0f;
+        t4Vector pos;
+        t4Vector next;
+        t4Vector chord;
+        t4Matrix segMat(seg->m_fmBasisMat * invMat);
+
+        // The chord samples.
+        pos = splineEval(segMat, tLo);
+        float best = ~(point - pos);
+        int bestIdx = 0;
+        int k;
+        for (k = 1; k < 5; k++) {
+            next = splineEval(segMat, k * 0.25f);
+            chord = next - pos;
+            float s = bracket(0.0f, ((point - pos) * chord) / (chord * chord), 1.0f);
+            chord = pos + s * chord;
+            float d = ~(point - chord);
+            if (d < best) {
+                best = d;
+                bestIdx = k;
+            }
+            pos = next;
+        }
+
+        // The golden-section search over the samples either side of the best one.
+        const float minx[5] = {0.0f, 0.0f, 0.0f, 0.25f, 0.25f};
+        const float maxx[5] = {0.75f, 0.75f, 1.0f, 1.0f, 1.0f};
+        tLo = minx[bestIdx];
+        tHi = maxx[bestIdx];
+        float tc = tLo + (tHi - tLo) * 0.381966f;
+        float td = tLo + (tHi - tLo) * 0.618034f;
+        pos = splineEval(segMat, tLo);
+        float fa = ~(pos - point);
+        pos = splineEval(segMat, tc);
+        float fc = ~(pos - point);
+        pos = splineEval(segMat, td);
+        float fd = ~(pos - point);
+        float t = td;
+        float d = fd;
+        pos = splineEval(segMat, tHi);
+        float fb = ~(pos - point);
+        for (k = 0; k < 24; k++) {
+            if (EA::Math::fAbs(tHi - tLo) <= 0.0005f) {
+                break;
+            }
+            if (fd < fc) {
+                tLo = tc;
+                tc = td;
+                td = tc * 0.618034f + tHi * 0.381966f;
+                pos = splineEval(segMat, td);
+                float probe = ~(pos - point);
+                fc = fd;
+                fd = probe;
+                t = td;
+                d = fd;
+            } else {
+                tHi = td;
+                td = tc;
+                tc = td * 0.618034f + tLo * 0.381966f;
+                pos = splineEval(segMat, tc);
+                float probe = ~(pos - point);
+                fd = fc;
+                fc = probe;
+                t = tc;
+                d = fc;
+            }
+        }
+
+        if (!hit || d < dist) {
+            hit = true;
+            dist = d;
+            info->Init();
+            info->Ipos = pos;
+            info->Inorm = !splineSlope(segMat, t);
+            info->Stype = spline->m_eSurfaceType;
+            info->Inst = Instance;
+            info->Mesh = Mesh;
+            info->T = t;
+            info->Spline = spline;
+            info->Patch = 0;
+        }
+        seg = seg->m_NextSeg;
+    }
+}
+#endif
 

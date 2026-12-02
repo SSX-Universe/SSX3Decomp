@@ -65,8 +65,8 @@ public:
     cRailModifier(cBxReplayFrame* data);
     virtual ~cRailModifier();
     // PSP name and signature (the same arguments as cFlexRailNode::splineIntersect).
-    void splineIntersect(const t4Vector& pos, const t4Vector& min, const t4Vector& max, unsigned int flags, bool& hit,
-                         float& dist, tIntersectInfo* info);
+    void splineIntersect(const t4Vector& minPos, const t4Vector& maxPos, const t4Vector& point, unsigned int flags,
+                         bool& hit, float& dist, tIntersectInfo* info);
     void update();
     void updateBoundBox();
     void buildXform();
