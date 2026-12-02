@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,597 | 56.91% |
-| Partial | 283 | 1.87% |
-| Not started | 6,227 | 41.22% |
+| Matching | 8,602 | 56.94% |
+| Partial | 286 | 1.89% |
+| Not started | 6,219 | 41.17% |
 | **Total** | **15,107** | |
 
-Code matched: 1,445,472 of 3,330,616 bytes (43.40%).
+Code matched: 1,449,784 of 3,330,616 bytes (43.53%).
 
 ## Per-file summary
 
@@ -41,7 +41,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
-| `sound/musicsys` | 79 | 0 | 6 | 85 |
+| `sound/musicsys` | 80 | 1 | 4 | 85 |
 | `main/visualeffectsmenu` | 76 | 0 | 4 | 80 |
 | `fe/festatenetmainmenu` | 70 | 5 | 13 | 88 |
 | `render/ps2graphicsman` | 68 | 7 | 55 | 130 |
@@ -142,6 +142,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/splashfx` | 13 | 6 | 1 | 20 |
 | `ai/control/boardpresscontrol` | 18 | 0 | 1 | 19 |
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
+| `be/bedbprofile` | 15 | 3 | 1 | 19 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/race/racecontroller` | 18 | 0 | 1 | 19 |
 | `fe/ovstatereplay` | 16 | 2 | 0 | 18 |
@@ -156,7 +157,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
 | `ui/uilistbox` | 16 | 1 | 1 | 18 |
 | `ai/motion/wipeoutmotion` | 15 | 1 | 2 | 18 |
-| `be/bedbprofile` | 15 | 1 | 3 | 19 |
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
@@ -202,6 +202,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `visualfx/dynamicsprayfx` | 9 | 3 | 8 | 20 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
+| `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 11 | 0 | 1 | 12 |
@@ -260,7 +261,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/focusbox` | 7 | 0 | 2 | 9 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `be/beintnetwork` | 7 | 0 | 3 | 10 |
-| `camera/script/scriptalgorithms` | 7 | 0 | 4 | 11 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
 | `input/inputmap` | 7 | 0 | 2 | 9 |
@@ -23146,7 +23146,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbprofile`
 
-15 matching, 1 partial, 3 not started (19 total)
+15 matching, 3 partial, 1 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23160,8 +23160,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEProfileLib::func_001513B8` | Matching | 99.22% | 512 |
 | `cBEProfileLib::func_001521F0` | Matching | 98.81% | 336 |
 | `cBEProfileLib::func_001520E8(int *)` | Matching | 98.48% | 264 |
+| `cBECharProfileDB::func_00152528(eBELocationID, eBEGameEvent, int)` | Partial | 97.79% | 272 |
 | `cBEProfileLib::func_00151C90(int, bool)` | Partial | 96.25% | 608 |
 | `cBECharProfileDB::getScoreStats(eBELocationID, eBEGameEvent)` | Matching | 95.00% | 80 |
+| `cBECharProfileDB::func_00152460(eBELocationID, eBEGameEvent, unsigned int)` | Partial | 94.80% | 200 |
 | `cBEProfileLib::func_001515B8` | Matching | 94.44% | 72 |
 | `cBEProfileLib::func_001523E8(eBEPeakID)` | Matching | 93.89% | 72 |
 | `cBEProfileLib::func_00152368(int, int)` | Matching | 91.67% | 48 |
@@ -24427,15 +24429,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptalgorithms`
 
-7 matching, 0 partial, 4 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptPointAlgorithm::cScriptPointAlgorithm(void)` | Matching | 100.00% | 96 |
 | `cScriptPointAlgorithm::snap(int)` | Matching | 100.00% | 40 |
+| `cScriptPointAlgorithm::getPose` | Matching | 100.00% | 1232 |
 | `cScriptTargetAlgorithm::cScriptTargetAlgorithm(void)` | Matching | 100.00% | 96 |
 | `cScriptTargetAlgorithm::snap(int)` | Matching | 100.00% | 40 |
+| `cScriptTargetAlgorithm::getPose` | Matching | 100.00% | 1232 |
 | `cScriptRelativeAlgorithm::cScriptRelativeAlgorithm(void)` | Matching | 100.00% | 96 |
+| `cScriptTargetAlgorithm::update` | Matching | 99.48% | 856 |
+| `cScriptPointAlgorithm::update` | Matching | 99.14% | 472 |
 | `cScriptPointAlgorithm::snapCurrent` | Matching | 91.67% | 48 |
 | `cScriptTargetAlgorithm::snapCurrent` | Matching | 91.67% | 48 |
 
@@ -30241,12 +30247,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/musicsys`
 
-79 matching, 0 partial, 6 not started (85 total)
+80 matching, 1 partial, 4 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSongConfiguration::~cSongConfiguration(void)` | Matching | 100.00% | 48 |
-| `func_002B1B98(char const *, char const *, cSongConfiguration *, cMonitor *, signed char, int, int, int)` | Matching | 100.00% | 184 |
+| `func_002B1B98(char const *, char const *, cSongConfiguration *, cMonitor *, signed char, float *, int, int)` | Matching | 100.00% | 184 |
 | `tUnknownMusicStream::func_002B2018` | Matching | 100.00% | 88 |
 | `tUnknownMusicStream::func_002B2070` | Matching | 100.00% | 88 |
 | `tUnknownMusicStream::func_002B20C8(int, int)` | Matching | 100.00% | 88 |
@@ -30280,6 +30286,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownMusicStream::~tUnknownMusicStream(void)` | Matching | 99.97% | 160 |
 | `tUnknownMusicStream::func_002B24C0` | Matching | 99.94% | 64 |
 | `cMusicSys::func_002B43D8` | Matching | 99.74% | 152 |
+| `tUnknownMusicStream::func_002B21E0(int)` | Matching | 99.12% | 520 |
 | `cMusicSys::func_002B44D8` | Matching | 98.85% | 104 |
 | `cMusicSys::func_002B41E8(int, int)` | Matching | 98.08% | 208 |
 | `cMusicSys::func_002B4620` | Matching | 97.73% | 176 |
@@ -30324,6 +30331,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMusicSys::func_002B4A08(int)` | Matching | 83.33% | 24 |
 | `tUnknownMusicStream::func_002B4868` | Matching | 75.00% | 16 |
 | `tUnknownMusicStream::func_002B48B8` | Matching | 75.00% | 16 |
+| `cMusicSys::func_002B3838(char const *, int, int)` | Partial | 63.80% | 568 |
 
 ### `sound/ps2soundman`
 
