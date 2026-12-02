@@ -14,6 +14,16 @@
 #include "bx/bxutil.h"
 #include "ui/uistatestack.h"
 #include "main/ssxapp.h"
+#include "fe/felocale.h"
+#include "fe/ovstates.h"
+#include <stdio.h>
+#include "util/bxustr.h"
+#include "ui/uitext.h"
+#include "ui/uimenu.h"
+#include "ui/uithing.h"
+#include "ui/uithread.h"
+#include "ui/uiicon.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("fe/messagecenter", func_001E2BB8__Fib);
 #ifdef SKIP_ASM
@@ -528,45 +538,631 @@ void func_001E3AC8(float a, float b, char pad)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3C00);
+#ifdef SKIP_ASM
+// Button names the message center looks up (retail keeps them as pointers in .sdata; no source names, see
+// docs/unnamed_symbols.md).
+static char* sCrossButtonName = "ps2x";
+static char* sSquareButtonName = "ps2sq";
+#endif
+
+INCLUDE_ASM("fe/messagecenter", __22cOVState_MESSAGECENTERP9cUIEngine12tOVStateEnum);
+#ifdef SKIP_ASM
+cOVState_MESSAGECENTER::cOVState_MESSAGECENTER(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+{
+    for (int i = 0; i < 8; i++) {
+        mUnreadMail[i] = 0;
+        mFAQIcon[i] = 0;
+        mFrom[i] = 0;
+        mSubject[i] = 0;
+        mNumber[i] = 0;
+    }
+    mTotalMessagesLabel = 0;
+    mUnreadMessagesLabel = 0;
+    mMenuFroms = 0;
+    mButtonSquare = 0;
+    mButtonText3 = 0;
+    mButtonCross = 0;
+    mButtonText1 = 0;
+    mArrowUp = 0;
+    mArrowDown = 0;
+    {
+        cUIEngine* e = mpEngine;
+        mFolderTexture = e->getElement(GetHashValue32("folder"));
+    }
+    {
+        cUIEngine* e = mpEngine;
+        mMinusFolderTexture = e->getElement(GetHashValue32("minus folder"));
+    }
+    {
+        cUIEngine* e = mpEngine;
+        mQuestmarkTexture = e->getElement(GetHashValue32("questmark"));
+    }
+    if (~D_004A20CC) {
+        if (func_001E3A30(7)) {
+            miMiscData = 0;
+        } else {
+            miMiscData = 1;
+        }
+        func_001E3A78(7, true);
+    } else {
+        miMiscData = 2;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onCreateScreen__22cOVState_MESSAGECENTER);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::onCreateScreen()
+{
+    mMessageScreen = getEngine()->addScreenByHashName(this, GetHashValue32("112messagecenter"), 0);
+    if (mMessageScreen) {
+        mMessageScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVState::onCreateScreen();
+    if (getMiscData() == 0 || getMiscData() == 1) {
+        cOVStateManager::addPDATemplate();
+    }
+    mFirstRow = 0;
+    int unread = func_001E33E8();
+    mMenuFroms->setScrollableMenu(unread + func_001E2BB8(4, true));
+    func_001E48B0();
+    func_001E4758();
+    func_001E4458();
+    func_001E4658();
+    D_004A20C0 = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onDestroyScreen__22cOVState_MESSAGECENTER);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::onDestroyScreen()
+{
+    if (miMiscData == 1) {
+        func_001E3A78(7, false);
+        cOVStateManager::removePDATemplate();
+        cPauseState::pop();
+    } else if (miMiscData == 0) {
+        func_001E3A78(7, true);
+        cOVStateManager::removePDATemplate();
+        cPauseState::pop();
+    }
+    cOVState::onDestroyScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onWidgetCreate__22cOVState_MESSAGECENTERP8cUIThing);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hash = widget->getHashName();
+    if (hash == GetHashValue32(sSquareButtonName)) {
+        mButtonSquare = widget;
+    } else if (hash == GetHashValue32("btext3")) {
+        mButtonText3 = widget;
+    }
+    if (hash == GetHashValue32(sCrossButtonName)) {
+        mButtonCross = widget;
+    } else if (hash == GetHashValue32("btext1")) {
+        mButtonText1 = static_cast<cUIText*>(widget);
+    } else if (hash == GetHashValue32("TotalMessagesLabel")) {
+        mTotalMessagesLabel = static_cast<cUIText*>(widget);
+    } else if (hash == GetHashValue32("UnreadMessagesLabel")) {
+        mUnreadMessagesLabel = static_cast<cUIText*>(widget);
+    } else if (hash == GetHashValue32("MessageView")) {
+        widget->setVisible(false);
+    } else if (hash == GetHashValue32("MenuFroms")) {
+        mMenuFroms = static_cast<cUIMenu*>(widget);
+    } else if (hash == GetHashValue32("arr_down")) {
+        mArrowDown = widget;
+    } else if (hash == GetHashValue32("arr_up")) {
+        mArrowUp = widget;
+    } else if (hash == GetHashValue32("NoMessage")) {
+        mNoMessage = widget;
+        widget->setVisible(false);
+    } else {
+        for (int i = 0; i < 8; i++) {
+            char name[32];
+            sprintf(name, "UnreadMail%d", i);
+            if (hash == GetHashValue32(name)) {
+                mUnreadMail[i] = widget;
+                break;
+            }
+            sprintf(name, "FAQIcon%d", i);
+            if (hash == GetHashValue32(name)) {
+                mFAQIcon[i] = static_cast<cUIIcon*>(widget);
+                break;
+            }
+            sprintf(name, "From%d", i);
+            if (hash == GetHashValue32(name)) {
+                mFrom[i] = static_cast<cUIText*>(widget);
+                break;
+            }
+            sprintf(name, "Subject%d", i);
+            if (hash == GetHashValue32(name)) {
+                mSubject[i] = static_cast<cUIText*>(widget);
+                mSubject[i]->setEllipses(true);
+                break;
+            }
+            sprintf(name, "Number%d", i);
+            if (hash == GetHashValue32(name)) {
+                mNumber[i] = static_cast<cUIText*>(widget);
+                break;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onGainFocus__22cOVState_MESSAGECENTERP8cUIState);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::onGainFocus(cUIState*)
+{
+    if (getMiscData() == 0 || getMiscData() == 1) {
+        mMenuFroms->setSelectedByIndex(func_001E3680(0x25));
+        mMenuFroms->setFocus(true);
+        func_001E50C8(0x25, -1);
+    } else {
+        mMenuFroms->setFocus(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onWidgetEvent__22cOVState_MESSAGECENTERP8cUIThingUi);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (!widget) {
+        return;
+    }
+    tUnknownMessageList* list = func_001E39F8();
+    int extra = func_001E2BB8(4, true);
+    int total = func_001E33E8();
+    switch (event) {
+    case 5: {
+        if (extra + total <= 0) {
+            return;
+        }
+        unsigned char current = mMenuFroms->mScrollItemCurrent;
+        int index = total - current - 1;
+        if (index >= 0) {
+            int item = func_001E3620(index);
+            list->ReadFlags |= 1 << index;
+            func_001E50C8(item, current + 1);
+        } else if (index + extra >= 0) {
+            int item = widget->mMiscData;
+            tUnknownMessageRecord* entry = &D_004C6C08[item];
+            tUnknownMessageCategory* info = &D_00441630[entry->Category];
+            if (info->Folder != 0 && item == info->FirstItem) {
+                func_001E3A78(entry->Category, !func_001E3A30(entry->Category));
+                func_001E48B0();
+                func_001E4658();
+                func_001E4458();
+            } else {
+                func_001E50C8(item, current + 1);
+            }
+        }
+        break;
+    }
+    case 7:
+        mCanDelete = 0;
+        if (total <= 0) {
+            return;
+        }
+        {
+            int index = total - mMenuFroms->mScrollItemCurrent - 1;
+            if (index >= 0) {
+                func_001E5148(index);
+                mCanDelete = 1;
+            }
+        }
+        func_001E4458();
+        break;
+    case 6: {
+        int frame = mMessageScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+        if (frame != 0xFFFF) {
+            mMessageScreen->playFrame(static_cast<unsigned short>(frame), cUIThread::kTHREAD_NORMAL);
+        }
+        mpEngine->mStateStack.pop(1);
+        D_004A20C0 = 0;
+        break;
+    }
+    case 1:
+        for (int i = 0; i < 8; i++) {
+            mSubject[i]->setCached(false);
+        }
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E4458);
+INCLUDE_ASM("fe/messagecenter", func_001E4458__22cOVState_MESSAGECENTER);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::func_001E4458()
+{
+    unsigned char current = mMenuFroms->mScrollItemCurrent;
+    int row = func_001E33E8() - current;
+    if (row - 1 >= 0) {
+        func_001E4878(mButtonSquare);
+        func_001E4878(mButtonText3);
+        if (mButtonText1) {
+            mButtonText1->setUnicodeStringByID(GetHashValue32("kT_BTNView"));
+        }
+    } else {
+        func_001E4840(mButtonSquare);
+        func_001E4840(mButtonText3);
+        if (mButtonText1) {
+            int record = func_001E2C80(4, -row, true);
+            tUnknownMessageRecord* entry = &D_004C6C08[record];
+            int category = entry->Category;
+            tUnknownMessageCategory* info = &D_00441630[category];
+            if (record == info->FirstItem) {
+                if (func_001E3A30(category)) {
+                    mButtonText1->setUnicodeStringByID(GetHashValue32("kT_BTNCollapse"));
+                } else {
+                    mButtonText1->setUnicodeStringByID(GetHashValue32("kT_BTNExpand"));
+                }
+            } else {
+                mButtonText1->setUnicodeStringByID(GetHashValue32("kT_BTNView"));
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onWidgetMenu__22cOVState_MESSAGECENTERP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cOVState_MESSAGECENTER::onWidgetMenu(cUIMenu*, unsigned int event, unsigned int value)
+{
+    switch (event) {
+    case 4:
+        mFirstRow = value;
+        func_001E4658();
+        func_001E48B0();
+        return 0x101;
+    case 5:
+        func_001E4458();
+        return 0x101;
+    case 9:
+        return 0;
+    case 8:
+        return mCanDelete != 0;
+    case 6:
+    case 7:
+        return 1;
+    default:
+        return 0x101;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onPopupEvent__22cOVState_MESSAGECENTERP8cUIStateUi);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::onPopupEvent(cUIState*, unsigned int event)
+{
+    if (event == 0x14) {
+        func_001E48B0();
+        func_001E4758();
+        mpEngine->mStateStack.pop(1);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E4658);
+INCLUDE_ASM("fe/messagecenter", func_001E4658__22cOVState_MESSAGECENTER);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::func_001E4658()
+{
+    if (mFirstRow == 0) {
+        mArrowUp->setVisible(false);
+    } else {
+        mArrowUp->setVisible(true);
+    }
+    int count;
+    if (D_004A20C4) {
+        count = func_001E33E8() + func_001E2BB8(4, true);
+    } else {
+        count = func_001E33E8() + func_001E2BB8(4, false);
+    }
+    if (count <= mFirstRow + 8) {
+        mArrowDown->setVisible(false);
+    } else {
+        mArrowDown->setVisible(true);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E4758);
+INCLUDE_ASM("fe/messagecenter", func_001E4758__22cOVState_MESSAGECENTER);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::func_001E4758()
+{
+    unsigned short text[56];
+    if (mTotalMessagesLabel) {
+        sprintf(text, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_OVRCMNTotalMsg")), func_001E33E8());
+        mTotalMessagesLabel->setUnicodeString(text);
+    }
+    if (mUnreadMessagesLabel) {
+        sprintf(text, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_OVRCMNUnread")), func_001E3408());
+        mUnreadMessagesLabel->setUnicodeString(text);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E4840);
+INCLUDE_ASM("fe/messagecenter", func_001E4840__22cOVState_MESSAGECENTERP8cUIThing);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::func_001E4840(cUIThing* thing)
+{
+    if (thing) {
+        thing->setVisible(false);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E4878);
+INCLUDE_ASM("fe/messagecenter", func_001E4878__22cOVState_MESSAGECENTERP8cUIThing);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::func_001E4878(cUIThing* thing)
+{
+    if (thing) {
+        thing->setVisible(true);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E48B0);
+INCLUDE_ASM("fe/messagecenter", func_001E48B0__22cOVState_MESSAGECENTER);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::func_001E48B0()
+{
+    int extra;
+    if (D_004A20C4) {
+        extra = func_001E2BB8(4, true);
+    } else {
+        extra = func_001E2BB8(4, false);
+    }
+    int total = func_001E33E8();
+    int sum = total + extra;
+    int count;
+    if (sum == 0) {
+        count = 0;
+        hideObjSafe("MessageNumbers");
+        hideObjSafe("MessageFroms");
+        hideObjSafe("MessageSubjects");
+        hideObjSafe("UnreadMailBitmaps");
+        hideObjSafe("MessageHighlights");
+        showObjSafe("NoMessages");
+        func_001E4840(mButtonCross);
+        func_001E4840(mButtonText1);
+        func_001E4840(mButtonSquare);
+        func_001E4840(mButtonText3);
+    } else {
+        count = sum;
+        showObjSafe("MessageNumbers");
+        showObjSafe("MessageFroms");
+        showObjSafe("MessageSubjects");
+        showObjSafe("UnreadMailBitmaps");
+        hideObjSafe("NoMessages");
+        func_001E4878(mButtonCross);
+        func_001E4878(mButtonText1);
+        int row = 0;
+        do {
+            int next = row + 1;
+            int index = total - mFirstRow - next;
+            if (index >= 0) {
+                int record = func_001E3620(index);
+                func_001E4C78(index, row, record, func_001E3650(index));
+            } else if (index + extra >= 0) {
+                int inverse = ~index;
+                int record;
+                if (D_004A20C4) {
+                    record = func_001E2C80(4, inverse, false);
+                } else {
+                    record = func_001E2C80(4, inverse, true);
+                }
+                int variant = func_001E4B80(record);
+                func_001E4C78(-1, row, record, variant);
+            } else {
+                func_001E4840(mUnreadMail[row]);
+                func_001E4840(mFAQIcon[row]);
+                func_001E4840(mFrom[row]);
+                func_001E4840(mNumber[row]);
+                func_001E4840(mSubject[row]);
+            }
+            row++;
+        } while (row < 8);
+    }
+    unsigned char selected = mMenuFroms->mScrollItemCurrent;
+    mMenuFroms->setScrollableMenu(count);
+    mMenuFroms->mScrollItemCurrent = selected;
+    cUIMenu* menu = mMenuFroms;
+    menu->mScrollItemOffset = mFirstRow;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E4B80);
+INCLUDE_ASM("fe/messagecenter", func_001E4B80__22cOVState_MESSAGECENTERi);
+#ifdef SKIP_ASM
+unsigned char cOVState_MESSAGECENTER::func_001E4B80(int record)
+{
+    unsigned char result = 0xFF;
+    if (D_004A20C4 == 0) {
+        return 0xFF;
+    }
+    tUnknownMessageRecord* entry = &D_004C6C08[record];
+    if (entry->Flag == 1) {
+        int n = func_001E2DC0(record);
+        int divisor = 1;
+        tUnknownMessageCategory* info = &D_00441630[entry->Category];
+        switch (info->Kind) {
+        case 3:
+            divisor = 10;
+            n /= 2;
+            break;
+        case 5:
+            divisor = 11;
+            break;
+        case 4:
+            divisor = 10;
+            break;
+        case 8:
+            divisor = 4;
+            break;
+        }
+        result = n % divisor;
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E4C78);
+INCLUDE_ASM("fe/messagecenter", func_001E4C78__22cOVState_MESSAGECENTERiiiUc);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::func_001E4C78(int item, int row, int record, unsigned char variant)
+{
+    tUnknownMessageRecord* entry = &D_004C6C08[record];
+    tUnknownMessageCategory* info = &D_00441630[entry->Category];
+    tUnknownMessageList* list = func_001E39F8();
+    cUIIcon** icons = mFAQIcon;
+    if (item == -1) {
+        if (info->Folder != 0) {
+            const cTextureElement* texture;
+            if (record == info->FirstItem) {
+                if (func_001E3A30(entry->Category)) {
+                    texture = mMinusFolderTexture;
+                } else {
+                    texture = mFolderTexture;
+                }
+            } else {
+                texture = mQuestmarkTexture;
+            }
+            icons[row]->setElement(texture);
+        }
+        func_001E4840(mUnreadMail[row]);
+        func_001E4878(icons[row]);
+    } else if (list->ReadFlags & (1 << item)) {
+        func_001E4840(mUnreadMail[row]);
+        func_001E4840(mFAQIcon[row]);
+    } else {
+        func_001E4878(mUnreadMail[row]);
+        func_001E4840(mFAQIcon[row]);
+    }
+    if (mNumber[row]) {
+        char text[16];
+        if (info->Folder != 0) {
+            if (record == info->FirstItem) {
+                if (!func_001E3A30(entry->Category)) {
+                    sprintf(text, "+");
+                } else {
+                    sprintf(text, "-");
+                }
+            } else {
+                sprintf(text, " >");
+            }
+        } else {
+            sprintf(text, "%d.", mFirstRow + row + 1);
+        }
+        mNumber[row]->setAsciiString(text);
+        mNumber[row]->setVisible(true);
+    }
+    if (mFrom[row]) {
+        mFrom[row]->setUnicodeStringByID(func_001E2EA0(entry->Sender));
+        mFrom[row]->setVisible(true);
+        mFrom[row]->setMiscData(record);
+    }
+    if (entry->Flag == 1) {
+        func_001E4F70(row, record, variant);
+    } else if (mSubject[row]) {
+        mSubject[row]->setUnicodeStringByID(entry->SubjectKey);
+        mSubject[row]->setVisible(true);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E4F70);
+INCLUDE_ASM("fe/messagecenter", func_001E4F70__22cOVState_MESSAGECENTERiiUc);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::func_001E4F70(int row, int record, unsigned char variant)
+{
+    char name[48];
+    if (func_001E2D58(3, record)) {
+        switch (record) {
+        case 0x73:
+        case 0x75:
+        case 0x77:
+        case 0x79:
+        case 0x7B:
+        case 0x7D:
+        case 0x7F:
+        case 0x81:
+        case 0x83:
+        case 0x85:
+        case 0x87:
+        case 0x89:
+            sprintf(name, "kT_MSGSubjectBCFinishLoss%d", variant);
+            break;
+        case 0x74:
+        case 0x76:
+        case 0x78:
+        case 0x7A:
+        case 0x7C:
+        case 0x7E:
+        case 0x80:
+        case 0x82:
+        case 0x84:
+        case 0x86:
+        case 0x88:
+        case 0x8A:
+            sprintf(name, "kT_MSGSubjectBCFinishWin%d", variant);
+            break;
+        }
+    } else if (func_001E2D58(5, record)) {
+        sprintf(name, "kT_MSGSubjectAggression%d", variant);
+    } else if (func_001E2D58(4, record)) {
+        sprintf(name, "kT_MSGSubjectForeshadow%d", variant);
+    } else if (func_001E2D58(8, record)) {
+        sprintf(name, "kT_MSGSubjectBeatThePeak%d", variant);
+    }
+    if (mSubject[row]) {
+        mSubject[row]->setUnicodeStringByID(GetHashValue32(name));
+        mSubject[row]->setVisible(true);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E50C8);
+INCLUDE_ASM("fe/messagecenter", func_001E50C8__22cOVState_MESSAGECENTERii);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::func_001E50C8(int item, int row)
+{
+    cOVState_ViewPopup* popup = new ("cOVState_ViewPopup", 0, 0) cOVState_ViewPopup(mpEngine, this, item, row);
+    mMessageScreen->getEngine()->mStateStack.pushPopup(popup);
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E5148);
+INCLUDE_ASM("fe/messagecenter", func_001E5148__22cOVState_MESSAGECENTERi);
+#ifdef SKIP_ASM
+void cOVState_MESSAGECENTER::func_001E5148(int item)
+{
+    func_001E31B8(item);
+    int selected = mMenuFroms->mScrollItemCurrent;
+    int count = func_001E2BB8(4, true) + func_001E33E8();
+    if (count <= selected) {
+        selected--;
+    }
+    mMenuFroms->mScrollItemCurrent = selected;
+    func_001E48B0();
+    func_001E4758();
+    func_001E4658();
+}
+#endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E51D0);
+INCLUDE_ASM("fe/messagecenter", __18cOVState_ViewPopupP9cUIEngineP8cUIStateii);
+#ifdef SKIP_ASM
+cOVState_ViewPopup::cOVState_ViewPopup(cUIEngine* engine, cUIState* parent, int item, int row)
+    : cUIState(engine, parent), mItem(item), mRow(row)
+{
+    Unknown48[0] = 0;
+    Unknown48[1] = 0;
+    Unknown48[2] = 0;
+    Unknown48[3] = 0;
+    Unknown5C = 0;
+    Unknown60 = 0;
+    Unknown64 = 0;
+    Unknown58 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", onCreateScreen__18cOVState_ViewPopup);
 #ifdef SKIP_ASM
