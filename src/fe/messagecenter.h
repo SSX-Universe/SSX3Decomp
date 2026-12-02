@@ -56,6 +56,16 @@ void func_001E3A78(int flag, bool value);
 void func_001E3510(unsigned int titleId, unsigned int msgId);
 // The number of unread messages.
 int func_001E3408();
+// Whether the first rider's message list can take a new message.
+bool func_001E3570();
+// Posts the peak earnings-target messages for the first rider (see docs/unnamed_symbols.md).
+void func_001E3760(int rider, int amount);
+// Posts the peak trophy messages for the first rider (see docs/unnamed_symbols.md).
+void func_001E38B8(int rider);
+// The position of a record among the message center's type-4 messages, or 0xFF.
+unsigned char func_001E3680(int item);
+// Unnamed global (see docs/unnamed_symbols.md): when set, func_001E3680 returns its argument unchanged.
+extern int D_004A20C4;
 
 // The popup that shows one message (screen 113ViewMessage). It derives from cUIState directly: its onUpdate calls
 // cUIState's.

@@ -7,6 +7,10 @@
 #include "bx/hashname.h"
 #include "be/be.h"
 #include "be/beintplayer.h"
+#include "be/beintecon.h"
+#include "input/padcache.h"
+#include "input/paddevice.h"
+#include "be/beintreward.h"
 #include "bx/bxutil.h"
 #include "ui/uistatestack.h"
 #include "main/ssxapp.h"
@@ -316,6 +320,20 @@ int func_001E3460(int* index)
 #endif
 
 INCLUDE_ASM("fe/messagecenter", func_001E34D8__Fi);
+#ifdef SKIP_ASM
+// The record after this one when it is in the same category, else -1.
+int func_001E34D8(int item)
+{
+    int next = item + 1;
+    int result = -1;
+    const tUnknownMessageRecord* b = &D_004C6C08[next];
+    const tUnknownMessageRecord* a = &D_004C6C08[item];
+    if (b->Category == a->Category) {
+        result = next;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", func_001E3510__FUiUi);
 #ifdef SKIP_ASM
@@ -330,7 +348,22 @@ void func_001E3510(unsigned int titleId, unsigned int msgId)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3570);
+INCLUDE_ASM("fe/messagecenter", func_001E3570__Fv);
+#ifdef SKIP_ASM
+// Whether the first rider's message list can take a new message (world circuit, and not events 6 and 9).
+bool func_001E3570()
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (newRace->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
+        return false;
+    }
+    int event = newRace->getGameEvent();
+    if (event == 6 || event == 9) {
+        return false;
+    }
+    return static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->func_00147580(0) == 0;
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", func_001E35F0__Fi);
 #ifdef SKIP_ASM
@@ -359,11 +392,94 @@ unsigned char func_001E3650(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3680);
+INCLUDE_ASM("fe/messagecenter", func_001E3680__Fi);
+#ifdef SKIP_ASM
+// The position of a record in the message center's list of type-4 messages (the list's messages count backwards
+// from the end, then the category slots), or 0xFF.
+unsigned char func_001E3680(int item)
+{
+    if (D_004A20C4) {
+        return item;
+    }
+    int slots = func_001E2BB8(4, false);
+    int count = func_001E33E8();
+    int next;
+    for (int i = 0; i < slots + count; i = next) {
+        next = i + 1;
+        int j = count - next;
+        if (j >= 0) {
+            if (func_001E3620(j) == item) {
+                return i;
+            }
+        } else if (j + slots >= 0) {
+            if (func_001E2C80(4, ~j, true) == item) {
+                return i;
+            }
+        }
+    }
+    return 0xFF;
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", func_001E3760__Fii);
+#ifdef SKIP_ASM
+// Posts the message for a peak's earnings target (items 0xF7 and 0xF8, flags 0x34 and 0x35) once the first rider's
+// total money plus `amount` reaches it. Does nothing for riders other than the first.
+void func_001E3760(int rider, int amount)
+{
+    if (rider == 0) {
+        cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+        cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        cBENewPlayerInterface* newPlayer = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        if (newPlayer->isPeakLocked(0, kPEAK_2)) {
+            if (!(econ->getTotalMoneyEarned(0) + amount < static_cast<unsigned int>(rewards->getEarningsTarget(0)))) {
+                if (!func_001E3A30(0x34)) {
+                    func_001E3A78(0x34, true);
+                    func_001E2FE0(0xF7, 0);
+                }
+            }
+        }
+        if (newPlayer->isPeakLocked(rider, kPEAK_3)) {
+            if (!(econ->getTotalMoneyEarned(rider) + amount < static_cast<unsigned int>(rewards->getEarningsTarget(1)))) {
+                if (!func_001E3A30(0x35)) {
+                    func_001E3A78(0x35, true);
+                    func_001E2FE0(0xF8, 0);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", func_001E38B8__Fi);
+#ifdef SKIP_ASM
+// Posts the message for owning a peak's trophy 2 (items 0xF9 and 0xFA, flags 0x36 and 0x37) for the first rider.
+// Does nothing for riders other than the first.
+void func_001E38B8(int rider)
+{
+    if (rider == 0) {
+        cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        cBENewPlayerInterface* newPlayer = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        int character = newPlayer->getRiderCharID(newPlayer->getHumanRider(false));
+        if (newPlayer->isPeakLocked(0, kPEAK_2)) {
+            if (rewards->isTrophyOwned(0, character, 0, 2)) {
+                if (!func_001E3A30(0x36)) {
+                    func_001E3A78(0x36, true);
+                    func_001E2FE0(0xF9, 0);
+                }
+            }
+        }
+        if (newPlayer->isPeakLocked(rider, kPEAK_3)) {
+            if (rewards->isTrophyOwned(rider, character, 1, 2)) {
+                if (!func_001E3A30(0x37)) {
+                    func_001E3A78(0x37, true);
+                    func_001E2FE0(0xFA, 0);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", func_001E39F8__Fv);
 #ifdef SKIP_ASM
@@ -389,7 +505,28 @@ void func_001E3A78(int flag, bool value)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E3AC8);
+INCLUDE_ASM("fe/messagecenter", func_001E3AC8__Fffc);
+#ifdef SKIP_ASM
+// Sets the two actuators (vibration motors) of a pad that has two from two scaled inputs; no source name.
+void func_001E3AC8(float a, float b, char pad)
+{
+    float zero = 0.0f;
+    float scaled = a * 0.91333336f - 18.518518f;
+    float lo = zero;
+    if (zero <= scaled) {
+        lo = scaled;
+    }
+    b = b * 0.9916667f;
+    cPadDevice* device = 0;
+    if (PadCache) {
+        device = PadCache->PadDevices[pad];
+    }
+    if (device->numActuators() == 2) {
+        device->setActuator(0, (((b - 0.5f) * 0.01f) >? ((lo - 2.0f) / 972.2222f)) >? zero);
+        device->setActuator(1, (((b - 70.0f) * 0.00625f) >? ((lo - 100.0f) / 5000.0f)) >? zero);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/messagecenter", func_001E3C00);
 
