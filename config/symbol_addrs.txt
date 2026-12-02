@@ -7471,6 +7471,7 @@ CameraShakeFunc__FiPQ24luno9cLunoCArg = 0x003050F0; //type:func
 AddMagnetFunc__FiPQ24luno9cLunoCArg = 0x00305478; //type:func
 LightningFunc__FiPQ24luno9cLunoCArg = 0x00305660; //type:func
 AddHaloFunc__FiPQ24luno9cLunoCArg = 0x003057C0; //type:func
+MiniAvalancheFunc__FiPQ24luno9cLunoCArg = 0x003059A0; //type:func
 TriggerMiniAvalancheFunc__FiPQ24luno9cLunoCArg = 0x00305C88; //type:func
 AddAvaSplineFunc__FiPQ24luno9cLunoCArg = 0x00305D90; //type:func
 IsIconEnabledFunc__FiPQ24luno9cLunoCArg = 0x003061B0; //type:func
