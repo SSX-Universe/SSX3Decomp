@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,458 | 55.99% |
+| Matching | 8,461 | 56.01% |
 | Partial | 270 | 1.79% |
-| Not started | 6,379 | 42.23% |
+| Not started | 6,376 | 42.21% |
 | **Total** | **15,107** | |
 
-Code matched: 1,357,424 of 3,330,616 bytes (40.76%).
+Code matched: 1,359,856 of 3,330,616 bytes (40.83%).
 
 ## Per-file summary
 
@@ -101,12 +101,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `replay/frame` | 33 | 0 | 1 | 34 |
+| `fe/ovstatepause` | 32 | 0 | 2 | 34 |
 | `fe/ovstates` | 30 | 2 | 5 | 37 |
 | `camera/cameraalgorithms` | 29 | 2 | 4 | 35 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `sound/crowdsys` | 29 | 1 | 4 | 34 |
-| `fe/ovstatepause` | 29 | 0 | 5 | 34 |
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
@@ -26172,7 +26172,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatepause`
 
-29 matching, 0 partial, 5 not started (34 total)
+32 matching, 0 partial, 2 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26183,12 +26183,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_PAUSE_ONLINE_ERROR::onGainTransition(bool)` | Matching | 100.00% | 8 |
 | `cOVTemplate_PauseMenu::onGainFocus(cUIState *)` | Matching | 99.88% | 352 |
 | `cOVTemplate_PauseMenu::onGainTransition(bool)` | Matching | 99.84% | 376 |
+| `cOVState_PAUSE_ONLINE_ERROR::onUpdate` | Matching | 99.81% | 232 |
 | `cOVState_PAUSE_OPTIONS::onUpdate` | Matching | 99.71% | 152 |
 | `cOVState_PAUSE_OPTIONS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 99.67% | 120 |
 | `cOVTemplate_PauseMenu::setPDAIconColor(int, bool)` | Matching | 99.66% | 232 |
 | `cOVState_PAUSE_ONLINE_ERROR::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.58% | 192 |
+| `cOVTemplate_PauseMenu::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.38% | 1192 |
 | `cOVTemplate_PauseMenu::onCreateScreen` | Matching | 99.21% | 736 |
 | `cOVTemplate_PauseMenu::onUpdate` | Matching | 98.83% | 448 |
+| `cOVState_PAUSE_ONLINE_ERROR::onCreateScreen` | Matching | 98.61% | 1008 |
 | `cOVState_PAUSE_ONLINE_ERROR::setContinueHighLight(bool)` | Matching | 98.29% | 304 |
 | `cOVState_PAUSE_ONLINE_ERROR::setCancelHighLight(bool)` | Matching | 98.29% | 304 |
 | `cOVState_PAUSE_OPTIONS::onPreRender2D` | Matching | 98.06% | 312 |
