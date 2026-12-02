@@ -94,6 +94,76 @@ void cSSXAudio::func_0028CDF8()
 #endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028CF98__9cSSXAudioiiii);
+#ifdef SKIP_ASM
+// Starts the event's music. With world painter ambience (mode 2) it plays the peak's ambience song; on a hub it
+// plays the peak song, unless unknown2 or unknown4 is set; otherwise the request line playlist, with song
+// unknown1 (0x24 on a hub when unknown4 is set). unknown3 is the track, or -1 for the current location's.
+void cSSXAudio::func_0028CF98(int unknown1, int unknown2, int unknown3, int unknown4)
+{
+    if (ReplayMode() && !Unknown6294) {
+        return;
+    }
+    Unknown6280 = 0;
+    Unknown62A0 = -1;
+    Unknown623C = 0;
+    Unknown6240 = 0;
+    if (Unknown608C == 2) {
+        int track;
+        if (unknown3 == -1) {
+            cBENewRaceInterface* race =
+                static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+            track = func_002A1E20(race->getLocation()->locationID);
+        } else {
+            track = unknown3;
+        }
+        if (track == 1) {
+            GetMusicSys()->unknownSlot2("Peak1Amb", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Ambient, 0), 0);
+            GetMusicSys()->func_002B49C0(0x65);
+        } else if (track == 2) {
+            GetMusicSys()->unknownSlot2("Peak2Amb", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Ambient, 0), 0);
+            GetMusicSys()->func_002B49C0(0x66);
+        } else {
+            GetMusicSys()->unknownSlot2("Peak3Amb", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Ambient, 0), 0);
+            GetMusicSys()->func_002B49C0(0x67);
+        }
+        GetMusicSys()->func_002B46D0();
+        Unknown6280 = 1;
+        GetMusicSys()->func_002B3CC0(0);
+        GetMusicSys()->func_002B3C28(0x7F);
+        return;
+    }
+    tBELocationDB location =
+        *static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getLocation();
+    if (location.locationID >= kLOCATION_HUB_A && !unknown2 && !unknown4 && !func_002A42C8()) {
+        cBENewRaceInterface* race =
+            static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+        int track = func_002A1E20(race->getLocation()->locationID);
+        if (track == 1) {
+            GetMusicSys()->unknownSlot2("Peak1", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
+            GetMusicSys()->func_002B49C0(1);
+        } else if (track == 2) {
+            GetMusicSys()->unknownSlot2("Peak2", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
+            GetMusicSys()->func_002B49C0(2);
+        } else {
+            GetMusicSys()->unknownSlot2("Peak3", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
+            GetMusicSys()->func_002B49C0(3);
+        }
+        GetMusicSys()->func_002B3CC0(1);
+        GetMusicSys()->unknownSlot4(0xC);
+        GetMusicSys()->func_002B3C28(0x7F);
+        return;
+    }
+    GetMusicSys()->unknownSlot2(0, 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
+    Unknown62A4 = Unknown0508;
+    Unknown5778 = GetMusicSys()->func_002B4908();
+    GetMusicSys()->func_002B3CC0(1);
+    if (unknown4 && location.locationID >= kLOCATION_HUB_A) {
+        unknown1 = 0x24;
+    }
+    GetMusicSys()->unknownSlot4(unknown1);
+    func_0028F108(GetFocusRider(-1));
+}
+#endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028D488__9cSSXAudio);
 #ifdef SKIP_ASM
