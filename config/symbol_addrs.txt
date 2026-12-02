@@ -11229,6 +11229,7 @@ _10cAvalanche$m_fileDataDeleteable = 0x004A3AB8; // size:0x4
 _10cAvalanche$m_resolved = 0x004A3ABC; // size:0x4
 _10cAvalanche$m_numNodes = 0x004A3AC0; // size:0x4
 _10cAvalanche$m_badCookie = 0x004A3AC4; // size:0x4
+D_004A3ACC = 0x004A3ACC; // size:0x4
 _15cRenderStateMan$m_initialized = 0x004A3B54; // size:0x4
 _15cRenderStateMan$m_inNIS = 0x004A3B5C; // size:0x4
 _15cRenderStateMan$m_indoor = 0x004A3B60; // size:0x4

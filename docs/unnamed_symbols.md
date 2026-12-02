@@ -115,6 +115,8 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 40 | `func_002BA6B0__8cBankSysii` | 0x002BA6B0 | `cBankSys` vtable slot 1 | The only entry of the cBankSys vtable (D_00483A48). D_004A3664 is the one cBankSys, set by its constructor. |
 | 38 | `func_0029C7B0__9cSSXAudio` | 0x0029C7B0 | `cGFGateState::update` | Called when the start gate opens. |
 | 39 | `func_0028C8C0__9cSSXAudioi` | 0x0028C8C0 | `cGFGateState::update` | Stores its argument at cSSXAudio+0x6250 (called with 120). |
+| 42 | `+0x9D8($gp)` | 0x004A3AC8 | `calculate__14tAvalancheNodeP10tAvalanche` (visualfx/avalanche) | `D_004A3AC8`, int 2: the physics sub-steps per history frame. The PSP build has a function-local static there, set once to `(int)(60.0f / <float global>)`; the PS2 folds it to a constant. |
+| 43 | `+0x9DC($gp)` | 0x004A3ACC | `calculate__14tAvalancheNodeP10tAvalanche` (visualfx/avalanche) | `D_004A3ACC`, int 0: when set, a node that hits a static object bounces off it (velocity, position and spin). A bool read with lbu in the PSP build. |
 
 - `0x0014FC40` `func_0014FC40(int)`: for each of 10 characters copies 0x1FE bytes from
   the profile library (source D_004A788E, stride 0xF88 per character) to D_00530EC0[profile][character].

@@ -57,6 +57,11 @@ inline tARGB operator+(const tARGB& a, const tARGB& b)
     return tARGB(a.A + b.A, a.R + b.R, a.G + b.G, a.B + b.B);
 }
 
+inline tARGB operator-(const tARGB& a, const tARGB& b)
+{
+    return tARGB(a.A - b.A, a.R - b.R, a.G - b.G, a.B - b.B);
+}
+
 inline tRGB::tRGB(const tARGB& argb)
 {
     R = argb.R;

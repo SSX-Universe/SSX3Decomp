@@ -7,6 +7,7 @@
 #include "argb.h"
 
 class cReplayFramePtr;
+struct tPatchRecord;
 
 // A world painter name that is swapped for its database ID the first time it is used. Size 0x8.
 struct tWPNameField {
@@ -226,6 +227,8 @@ public:
     static void init();
     static void purge();
     static float calculateIrradianceBlend(const tARGB& colour);
+    // The colour and light-map colour of patch at (u, v) (PSP name and signature).
+    static void calculatePatchColour(tPatchRecord* patch, float u, float v, tARGB& colour, tARGB& lightMapColour);
     static void writeToReplayFrame(cReplayFramePtr* frame);
     static void readFromReplayFrame(cReplayFramePtr* frame);
     static bool m_initialized;
