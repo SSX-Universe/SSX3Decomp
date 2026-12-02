@@ -119,7 +119,8 @@ public:
     /* 0xA78 */ int mRowWidth[6];
     /* 0xA90 */ const cTextureElement* mpAffordElement;
     /* 0xA94 */ const cTextureElement* mpTooDearElement;
-    /* 0xA98 */ char UnknownA98[0x8];
+    /* 0xA98 */ const cTextureElement* UnknownA98;
+    /* 0xA9C */ const cTextureElement* UnknownA9C;
     /* 0xAA0 */ const cTextureElement* mpFolderElement;
     /* 0xAA4 */ float mZoom;           // the PSP build's names for these camera members
     /* 0xAA8 */ float mPan;
