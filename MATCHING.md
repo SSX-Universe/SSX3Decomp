@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,758 | 57.97% |
+| Matching | 8,759 | 57.98% |
 | Partial | 302 | 2.00% |
-| Not started | 6,047 | 40.03% |
+| Not started | 6,046 | 40.02% |
 | **Total** | **15,107** | |
 
-Code matched: 1,487,576 of 3,330,616 bytes (44.66%).
+Code matched: 1,487,688 of 3,330,616 bytes (44.67%).
 
 ## Per-file summary
 
@@ -1306,6 +1306,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00327BB0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003422E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
@@ -17508,7 +17509,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003422E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimTeeterNode::cAnimTeeterNode(int, cBxReplayFrame *)` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_003424D0`
 

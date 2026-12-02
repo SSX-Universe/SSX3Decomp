@@ -26,6 +26,7 @@ class cAnimTeeterNode : public cAnimTeeterNodeState, public cAnimNode {
 public:
     cAnimTeeterNode(const int id, tInstanceRecord* instance, const struct tMakeAnimTeeterData* data);
     cAnimTeeterNode(const int id, tObjNodeType type, tInstanceRecord* instance);
+    cAnimTeeterNode(const int id, cBxReplayFrame* data);
     virtual ~cAnimTeeterNode();
     virtual void* getNodeState();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
