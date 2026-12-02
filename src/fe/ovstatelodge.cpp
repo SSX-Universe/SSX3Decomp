@@ -36,9 +36,13 @@
 #include "be/belibrary.h"
 #include "fe/festatebuyattrib.h"
 #include <stdio.h>
+#include <string.h>
 #include "fe/festatecharequip.h"
 #include "vector.h"
 #include "fe/festatecareerstats.h"
+#include "ai/trickname.h"
+#include "fe/ovstates.h"
+#include "be/beintscore.h"
 
 INCLUDE_ASM("fe/ovstatelodge", __13cFEStateLodgeP9cUIEngine);
 #ifdef SKIP_ASM
@@ -1097,10 +1101,228 @@ void cFEStateCareerStats::setupMenuFocus(int statsState)
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", setupHighlightsList__19cFEStateCareerStats);
+#ifdef SKIP_ASM
+// Retail data owned by _Unknown/cFEStateCareerStats_setupHighlightsList: the monster trick of each highlight, and
+// the name prefix of each of the eight highlight categories.
+extern unsigned int D_00441B40[24];
+extern char* D_00441BA0[8];
+
+// Fills the three visible rows of the highlights list from the scroll position (3 tiers in each of 8 categories).
+void cFEStateCareerStats::setupHighlightsList()
+{
+    cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    if (mTopHighlightNumber > 0) {
+        showObjSafe("HL_arrowup");
+    } else {
+        hideObjSafe("HL_arrowup");
+    }
+    if (mTopHighlightNumber + 3 < 24) {
+        showObjSafe("HL_arrowdown");
+    } else {
+        hideObjSafe("HL_arrowdown");
+    }
+    char name[32];
+    union {
+        char buf[32];
+        tTrickNameDef trick;
+    } scratch;
+    char onName[32];
+    char offName[32];
+    char trickText[112];
+    char text[112];
+    for (int i = 0; i < 3; i++) {
+        int highlight = i + mTopHighlightNumber;
+        int category = highlight / 3;
+        int tier = highlight % 3;
+        bool reached = false;
+        sprintf(name, "hl%d", i + 1);
+        cUIText* title = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (title) {
+            sprintf(scratch.buf, "%s%d", D_00441BA0[category], tier + 1);
+            title->setUnicodeStringByID(GetHashValue32(scratch.buf));
+            sprintf(onName, "checkmark%d", i + 1);
+            sprintf(offName, "checkbox%d", i + 1);
+            if (tier < score->getCurrentHighlightLevel(category)) {
+                showObjSafe(onName);
+                reached = true;
+                hideObjSafe(offName);
+            } else {
+                hideObjSafe(onName);
+                showObjSafe(offName);
+            }
+        }
+        sprintf(name, "hlsec%d", i + 1);
+        cUIText* trickLine = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (trickLine) {
+            MEM_fill(&scratch.trick, 0, 8);
+            scratch.trick.monster = D_00441B40[highlight];
+            gGenTrickName(trickText, &scratch.trick, 100);
+            sprintf(text, "%s Monster Trick", trickText);
+            trickLine->setAsciiString(text);
+        }
+        sprintf(name, "hlsec%da", i + 1);
+        cUIText* requirement = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (requirement) {
+            if (reached) {
+                gGenMonsterTrickReqName(scratch.buf, D_00441B40[highlight], 100);
+                requirement->setAsciiString(scratch.buf);
+            } else {
+                requirement->setUnicodeStringByID(GetHashValue32("kT_FEUnlockMonsterTrick"));
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F60E0__19cFEStateCareerStats);
+#ifdef SKIP_ASM
+extern const int D_004780D0[8];
+extern const int D_004780F0[8];
+
+// Fills the five visible rows of the races platinum-medal list from the scroll position.
+void cFEStateCareerStats::func_001F60E0()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (mTopRaceEvent > 0) {
+        showObjSafe("race_arrowup");
+    } else {
+        hideObjSafe("race_arrowup");
+    }
+    if (mTopRaceEvent + 5 < mTotalRaceEvent) {
+        showObjSafe("race_arrowdown");
+    } else {
+        hideObjSafe("race_arrowdown");
+    }
+    char count[32];
+    cUIText* widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("race_medals")));
+    sprintf(count, "%d / %d", mTotalOwnedRaceEvent, mTotalRaceEvent);
+    widget->setAsciiString(count);
+    for (int i = 0; i < 5; i++) {
+        int event = i + mTopRaceEvent;
+        if (event < mTotalRaceEvent) {
+            char peakName[32];
+            char peakNumber[16];
+            char trackName[32];
+            char text[32];
+            char medalName[80];
+            sprintf(peakName, "race_peakNum%d", i);
+            widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(peakName)));
+            sprintf(peakNumber, "%d", D_004780F0[event] + 1);
+            widget->setAsciiString(peakNumber);
+            sprintf(trackName, "race_track%d", i);
+            widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(trackName)));
+            int goal;
+            if (event % 3 == 0) {
+                sprintf(text, "%s Race", race->getLocationName(D_004780D0[event]));
+                goal = race->getPlatinumGoal(static_cast<eBELocationID>(D_004780D0[event]), static_cast<eBEEventGoal>(4));
+                widget->setAsciiString(text);
+            } else {
+                goal = race->getPlatinumGoal(static_cast<eBELocationID>(D_004780D0[event]), static_cast<eBEEventGoal>(0));
+                widget->setAsciiString(race->getLocationName(D_004780D0[event]));
+            }
+            sprintf(text, "time%d", i);
+            widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(text)));
+            widget->setAsciiString(func_0020A1A8(goal));
+            sprintf(medalName, "race_medal%d", i);
+            if (mbitOwnedRaceMedal & (1 << event)) {
+                showObjSafe(medalName);
+            } else {
+                hideObjSafe(medalName);
+            }
+        } else {
+            char peakName[32];
+            char trackName[32];
+            char timeName[32];
+            char medalName[32];
+            sprintf(peakName, "race_peakNum%d", i);
+            hideObjSafe(peakName);
+            sprintf(trackName, "race_track%d", i);
+            hideObjSafe(trackName);
+            sprintf(timeName, "time%d", i);
+            hideObjSafe(timeName);
+            sprintf(medalName, "race_medal%d", i);
+            hideObjSafe(medalName);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F6490__19cFEStateCareerStats);
+#ifdef SKIP_ASM
+extern const int D_00478110[12];
+
+// Fills the five visible rows of the freestyle platinum-medal list from the scroll position.
+void cFEStateCareerStats::func_001F6490()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (mTopFreestyleEvent > 0) {
+        showObjSafe("fs_arrowup");
+    } else {
+        hideObjSafe("fs_arrowup");
+    }
+    if (mTopFreestyleEvent + 5 < mTotalFreestyleEvent) {
+        showObjSafe("fs_arrowdown");
+    } else {
+        hideObjSafe("fs_arrowdown");
+    }
+    char count[32];
+    cUIText* medals = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("fs_medals")));
+    sprintf(count, "%d / %d", mTotalOwnedFSEvent, mTotalFreestyleEvent);
+    medals->setAsciiString(count);
+    cUIText* widget;
+    for (int i = 0; i < 5; i++) {
+        int event = i + mTopFreestyleEvent;
+        if (event < mTotalFreestyleEvent) {
+            int heat = event / 4;
+            char peakName[32];
+            char peakNumber[16];
+            char trackName[32];
+            char text[16];
+            char pointsName[32];
+            char medalName[64];
+            sprintf(peakName, "fs_peakNum%d", i);
+            widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(peakName)));
+            sprintf(peakNumber, "%d", heat + 1);
+            widget->setAsciiString(peakNumber);
+            sprintf(trackName, "fs_track%d", i);
+            widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(trackName)));
+            int goal;
+            if (event % 4 == 0) {
+                sprintf(text, "%s Jam", race->getLocationName(D_00478110[event]));
+                widget->setAsciiString(text);
+                goal = race->getPlatinumGoal(static_cast<eBELocationID>(D_00478110[event]), static_cast<eBEEventGoal>(5));
+            } else {
+                widget->setAsciiString(race->getLocationName(D_00478110[event]));
+                goal = race->getPlatinumGoal(static_cast<eBELocationID>(D_00478110[event]),
+                    static_cast<eBEEventGoal>(race->func_00145870(D_00478110[event])));
+            }
+            sprintf(text, "%d", goal);
+            sprintf(pointsName, "fs_points%d", i);
+            widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(pointsName)));
+            widget->setAsciiString(text);
+            sprintf(medalName, "fs_medal%d", i);
+            if (mbitOwnedFSMedal & (1 << event)) {
+                showObjSafe(medalName);
+            } else {
+                hideObjSafe(medalName);
+            }
+        } else {
+            char peakName[32];
+            char trackName[32];
+            char pointsName[32];
+            char medalName[32];
+            sprintf(peakName, "fs_peakNum%d", i);
+            hideObjSafe(peakName);
+            sprintf(trackName, "fs_track%d", i);
+            hideObjSafe(trackName);
+            sprintf(pointsName, "fs_points%d", i);
+            hideObjSafe(pointsName);
+            sprintf(medalName, "fs_medal%d", i);
+            hideObjSafe(medalName);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F6840__19cFEStateCareerStatsPCcT1);
 #ifdef SKIP_ASM
@@ -1114,6 +1336,112 @@ void cFEStateCareerStats::func_001F6840(const char* name, const char* text)
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", setupRidersBest__19cFEStateCareerStats);
+#ifdef SKIP_ASM
+// Fills the rider's best page: the career bests of player 0's character, each with the location it was set at.
+void cFEStateCareerStats::setupRidersBest()
+{
+    char text[112];
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    tUnknownCareerBests best = *score->func_00155288(0, cBELibrary::getCharacterID(0));
+    int value;
+    int location;
+
+    value = best.Best[0].Value;
+    location = best.Best[0].Location;
+    if (value > 0) {
+        sprintf(text, "%d", value);
+        func_001F6840("ko", text);
+        sprintf(text, "[%s]", race->getLocationName(location));
+        func_001F6840("ko_event", text);
+    } else {
+        func_001F6840("ko", "-");
+        func_001F6840("ko_event", "- - -");
+    }
+
+    value = best.Best[5].Value;
+    location = best.Best[5].Location;
+    if (value > 0) {
+        sprintf(text, "%d sec.", value);
+        func_001F6840("handplants", text);
+        sprintf(text, "[%s]", race->getLocationName(location));
+        func_001F6840("handplants_event", text);
+    } else {
+        func_001F6840("handplants", "-");
+        func_001F6840("handplants_event", "- - -");
+    }
+
+    value = best.Best[1].Value;
+    location = best.Best[1].Location;
+    if (value > 0) {
+        sprintf(text, "%d", value);
+        func_001F6840("ubers", text);
+        sprintf(text, "[%s]", race->getLocationName(location));
+        func_001F6840("ubers_event", text);
+    } else {
+        func_001F6840("ubers", "-");
+        func_001F6840("ubers_event", "- - -");
+    }
+
+    value = best.Best[2].Value;
+    location = best.Best[2].Location;
+    if (value > 0) {
+        sprintf(text, "%d", value);
+        func_001F6840("superubers", text);
+        sprintf(text, "[%s]", race->getLocationName(location));
+        func_001F6840("superubers_event", text);
+    } else {
+        func_001F6840("superubers", "-");
+        func_001F6840("superubers_event", "- - -");
+    }
+
+    value = best.Best[3].Value;
+    location = best.Best[3].Location;
+    if (value > 0) {
+        sprintf(text, "%d", value);
+        func_001F6840("ubergrinds", text);
+        sprintf(text, "[%s]", race->getLocationName(location));
+        func_001F6840("ubergrinds_event", text);
+    } else {
+        func_001F6840("ubergrinds", "-");
+        func_001F6840("ubergrinds_event", "- - -");
+    }
+
+    value = best.Best[6].Value;
+    location = best.Best[6].Location;
+    if (value > 0) {
+        sprintf(text, "%0.1f m.", value * 0.01f);
+        func_001F6840("longrail", text);
+        sprintf(text, "[%s]", race->getLocationName(location));
+        func_001F6840("longrail_event", text);
+    } else {
+        func_001F6840("longrail", "-");
+        func_001F6840("longrail_event", "- - -");
+    }
+
+    value = best.Best[7].Value;
+    location = best.Best[7].Location;
+    if (value > 0) {
+        sprintf(text, "%d sec.", value);
+        func_001F6840("airtime", text);
+        sprintf(text, "[%s]", race->getLocationName(location));
+        func_001F6840("airtime_event", text);
+    } else {
+        func_001F6840("airtime", "-");
+        func_001F6840("airtime_event", "- - -");
+    }
+
+    // The label's text widget is not null-checked.
+    cUIText* label = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("favoriteEvent_label")));
+    label->setUnicodeStringByID(GetHashValue32("kT_ovrcmnBestCombo"));
+    if (best.Best[4].Value > 0) {
+        sprintf(text, "%d", best.Best[4].Value);
+    } else {
+        strcpy(text, "-");
+    }
+    func_001F6840("favoriteEvent", text);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F6EE0__19cFEStateCareerStatsUiii);
 #ifdef SKIP_ASM
@@ -1135,8 +1463,6 @@ int cFEStateCareerStats::func_001F6EE0(unsigned int bits, int n, int count)
 INCLUDE_ASM("fe/ovstatelodge", func_001F6F30__19cFEStateCareerStats);
 #ifdef SKIP_ASM
 // Stat ids (as the rodata tables hold them) of the race and freestyle events whose medals the page counts.
-extern const int D_004780D0[8];
-extern const int D_00478110[12];
 
 // Counts the races and freestyle events of the profile's rider and which of them already have a medal.
 void cFEStateCareerStats::func_001F6F30()
