@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,755 | 57.95% |
-| Partial | 301 | 1.99% |
-| Not started | 6,051 | 40.05% |
+| Matching | 8,756 | 57.96% |
+| Partial | 302 | 2.00% |
+| Not started | 6,049 | 40.04% |
 | **Total** | **15,107** | |
 
-Code matched: 1,487,256 of 3,330,616 bytes (44.65%).
+Code matched: 1,487,368 of 3,330,616 bytes (44.66%).
 
 ## Per-file summary
 
@@ -1301,6 +1301,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00320C48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003279D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00327AC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00327B30` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00327BB0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
@@ -17280,11 +17282,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00327AC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAIFwdDiffCache::MoveToAgeQueueTail(tAIFwdDiff *)` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_00327B30`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAIFwdDiffCache::RemoveFromHash(tAIFwdDiff *)` | Partial | 78.91% | 128 |
 
 ### `_Unknown/func_00327BB0`
 

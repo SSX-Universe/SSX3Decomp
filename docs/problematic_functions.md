@@ -1525,3 +1525,8 @@ copies it (`mov.s`). Tried: a plain `while (mAnimFrame > 2)` (82.6%), a local pl
 Same result (`mNumSplashesToAdd += intensity * (mLastCameraSpeed + 10) * (multiplier * (1/130))`). Retail stores
 mLastSnowfallIntensity first and loads the multiplier after the compare; GCC moves the store into the branch delay.
 Tried: dividing by 130 (62%, a real div.s), the reciprocal literal (81.9%).
+
+## intersect: `RemoveFromHash__15cAIFwdDiffCacheP10tAIFwdDiff` (78.91%)
+Same logic (skip key -1, walk the sorted chain, unlink the matching key, stop once past it). Retail re-reads `*link`
+when stepping (`v0 = *link; link = &v0->mHashLink`) and branches into the compare first. Tried:
+`link = &(*link)->mHashLink` (73%), a `for` loop with the early exit first (53%); the `while` kept is closest.
