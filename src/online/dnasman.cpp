@@ -8,6 +8,12 @@
 #include <string.h>
 
 INCLUDE_ASM("online/dnasman", __16tUnknownDNASAuth);
+#ifdef SKIP_ASM
+tUnknownDNASAuth::tUnknownDNASAuth()
+{
+    func_00256228();
+}
+#endif
 
 INCLUDE_ASM("online/dnasman", _$_16tUnknownDNASAuth);
 #ifdef SKIP_ASM
