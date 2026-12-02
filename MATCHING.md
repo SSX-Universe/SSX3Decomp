@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,602 | 56.94% |
-| Partial | 286 | 1.89% |
-| Not started | 6,219 | 41.17% |
+| Matching | 8,604 | 56.95% |
+| Partial | 287 | 1.90% |
+| Not started | 6,216 | 41.15% |
 | **Total** | **15,107** | |
 
-Code matched: 1,449,784 of 3,330,616 bytes (43.53%).
+Code matched: 1,450,976 of 3,330,616 bytes (43.56%).
 
 ## Per-file summary
 
@@ -93,10 +93,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstates` | 35 | 2 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
 | `object/instancenode` | 35 | 1 | 2 | 38 |
+| `visualfx/avalanche` | 36 | 0 | 4 | 40 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
 | `main/gamestate` | 35 | 0 | 0 | 35 |
-| `visualfx/avalanche` | 35 | 0 | 5 | 40 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
@@ -123,6 +123,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaysaveload` | 24 | 0 | 5 | 29 |
 | `intersect/tree` | 22 | 1 | 1 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
+| `animation/animmodel` | 20 | 2 | 5 | 27 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `world/chunkresolve` | 21 | 1 | 3 | 25 |
@@ -131,7 +132,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatehud` | 21 | 0 | 8 | 29 |
 | `movie/ps2/ps2videodriver` | 21 | 0 | 4 | 25 |
 | `render/font` | 20 | 1 | 0 | 21 |
-| `animation/animmodel` | 19 | 1 | 7 | 27 |
 | `animation/gameanimmap` | 20 | 0 | 2 | 22 |
 | `camera/camera` | 18 | 2 | 3 | 23 |
 | `network/commsystem` | 20 | 0 | 1 | 21 |
@@ -13750,7 +13750,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0029E560()` | Matching | 100.00% | 8 |
+| `cSSXAudio::AvalancheGroundHit(t4Vector const &)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0029E568`
 
@@ -22924,7 +22924,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-19 matching, 1 partial, 7 not started (27 total)
+20 matching, 2 partial, 5 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22936,8 +22936,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::getBoneSkelIndex(int, char const *)` | Matching | 100.00% | 160 |
 | `cAnimModel::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
+| `cAnimModel::~cAnimModel(void)` | Partial | 99.97% | 768 |
 | `cAnimModel::getGraftMask(int, char const *)` | Matching | 99.91% | 448 |
 | `cAnimModel::addModelPartLOD(int, tMdfModelHeader *, int)` | Matching | 99.43% | 696 |
+| `cAnimModel::transform(tPose const *)` | Matching | 99.19% | 496 |
 | `cAnimModel::func_0030EA80(int, int)` | Matching | 98.21% | 224 |
 | `cAnimModel::func_0030E9E0(int, int)` | Matching | 97.50% | 160 |
 | `cAnimModel::setModelPartVariant(int, int)` | Matching | 97.06% | 136 |
@@ -31622,7 +31624,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/avalanche`
 
-35 matching, 0 partial, 5 not started (40 total)
+36 matching, 0 partial, 4 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31639,6 +31641,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::SaveData(bool, char const *)` | Matching | 99.95% | 1048 |
 | `cAvalanche::writeData(bool, int, int, char *, int, int)` | Matching | 99.86% | 280 |
 | `cAvalanche::reset` | Matching | 99.83% | 192 |
+| `tActiveAvalanche::update` | Matching | 99.78% | 696 |
 | `cAvalanche::addAvalancheNode(int, tInstanceRecord *, int, float, float, float, float)` | Matching | 99.78% | 616 |
 | `cAvalanche::resolve(void *)` | Matching | 99.71% | 112 |
 | `cAvalanche::LoadData` | Matching | 99.67% | 376 |
