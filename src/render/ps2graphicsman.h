@@ -11,6 +11,25 @@ class cPS2TexMan;
 class cPS2DeferManager;
 struct tLightRecord;
 
+// Node of a singly linked list of objects owned by the list (func_003865D8 pushes one, func_003865E8 deletes every
+// one through its virtual destructor). Like the PSP cGarbageMan::Trash/Purge, but the list is passed in.
+struct tUnknownGarbageNodeBase {
+    /* 0x00 */ int Unknown00;
+};
+
+class tUnknownGarbageNodeVirtual : public tUnknownGarbageNodeBase {
+public:
+    /* 0x04 */ virtual ~tUnknownGarbageNodeVirtual();
+};
+
+class tUnknownGarbageNode : public tUnknownGarbageNodeVirtual {
+public:
+    /* 0x08 */ tUnknownGarbageNode* mNext;
+};
+
+void func_003865D8(tUnknownGarbageNode* node, tUnknownGarbageNode** head);
+void func_003865E8(tUnknownGarbageNode* node);
+
 // One strip for func_00386D10/func_00386DD0 (no source name). Size 0x14.
 struct tUnknownStrip {
     /* 0x00 */ const void* Unknown00;
