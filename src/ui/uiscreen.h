@@ -112,6 +112,7 @@ public:
     void update();
     virtual bool onInput(const cUIInput* input); // slot 4 (retail vtable 0x494670)
     bool hasFocus() const { return mAttrScreen.mFocused; }
+    unsigned int getHashName() const; // PSP inline (not in its map)
     cUIThing* getObjectByHashName(unsigned int hashname);
     // Creates the object with this hash name from the object block, or returns 0.
     cUIThing* createObjectByHashName(unsigned int hashname);
