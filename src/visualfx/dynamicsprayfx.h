@@ -28,13 +28,17 @@ public:
     void func_002DF448();
     // Unnamed: set from the rider's view index (see docs/unnamed_symbols.md).
     void func_002E26B8();
+    // Unnamed: sets 0x18 to 1, clears 0x20 and picks 0x24 at random (see docs/unnamed_symbols.md).
+    void func_002E10B8();
     void func_002E2550();
     /* 0x04 */ int Unknown04;
     /* 0x08 */ char Unknown08[8];
     /* 0x10 */ int Unknown10;
-    /* 0x14 */ char Unknown14[8];
+    /* 0x14 */ char Unknown14[4];
+    /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C;
-    /* 0x20 */ char Unknown20[8];
+    /* 0x20 */ int Unknown20;
+    /* 0x24 */ float Unknown24; // a random value in [0.4, 0.5) after func_002E10B8
     /* 0x28 */ cDynamicColourEmitter* Emitters; // ten emitters
     /* 0x2C */ tUnknownSprayProfile* Profiles; // ten, one per emitter
     /* 0x30 */ char Unknown30[0x30];

@@ -7053,6 +7053,7 @@ __15cDynamicSprayFXi = 0x002DE4A8; //type:func
 func_002DF3B0__15cDynamicSprayFX = 0x002DF3B0; //type:func
 func_002DF448__15cDynamicSprayFX = 0x002DF448; //type:func
 func_002DF920__15cDynamicSprayFX = 0x002DF920; //type:func
+func_002E10B8__15cDynamicSprayFX = 0x002E10B8; //type:func
 func_002E23E0__15cDynamicSprayFXRC8t4VectorT1ifi = 0x002E23E0; //type:func
 func_002E24D0__15cDynamicSprayFX = 0x002E24D0; //type:func
 func_002E2550__15cDynamicSprayFX = 0x002E2550; //type:func
