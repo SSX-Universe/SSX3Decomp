@@ -84,6 +84,9 @@ public:
     void onWidgetCreate(cUIThing* widget);
     void setupPeakInfo();
     void setupPeakGoals();
+    // Colours the map's event paths: the one named by `name` (a path, a group of paths or an object on the
+    // screen) with the highlight colour, the rest with the dim one.
+    void showEventPath(char* name);
     void setupPopup();
     void setupLayout();
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);

@@ -1647,6 +1647,235 @@ unsigned short* cUITemplate_MAP::getMedalStr(int medal)
 INCLUDE_ASM("fe/ovstatemap", setupPeakGoals__15cUITemplate_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", showEventPath__15cUITemplate_MAPPc);
+#ifdef SKIP_ASM
+void cUITemplate_MAP::showEventPath(char* name)
+{
+    tARGB col0(1.0f, 0.8901961445808411f, 0.16470588743686676f, 0.03529411926865578f);
+    tARGB col1(1.0f, 0.8705883026123047f, 0.5176470875740051f, 0.13333334028720856f);
+    const char* namesA[6] = { "abc1path", "ass1path", "ara1path", "aba1path", "bra0path", "bhp1path" };
+    const char* namesB[6] = { "cra3path", "cba2path", "chp2path", "dbc2path", "dss2path", "dra4path" };
+    const char* namesC[5] = { "ebc3path", "era5path", "eba3path", "ehp3path", "ess3path" };
+    const char* peak1Race[3] = { "abc1path", "ara1path", "bra0path" };
+    const char* peak1Freestyle[2] = { "abc1path", "ass1path" };
+    const char* peak2Race[2] = { "dbc2path", "dra4path" };
+    const char* peak2Freestyle[2] = { "dbc2path", "dss2path" };
+    const char* peak3Race[2] = { "ebc3path", "era5path" };
+    const char* peak3Freestyle[2] = { "ebc3path", "ess3path" };
+    cUIThing* obj;
+
+    if (mpScreen->getObjectByHashName(GetHashValue32(name)) || strcmp(name, "") == 0) {
+        switch (mPeak) {
+        case 0:
+            for (int i = 0; i < 6; i++) {
+                obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
+                if (obj) {
+                    if (strcmp(namesA[i], name) == 0) {
+                        obj->setColour(col0);
+                    } else {
+                        obj->setColour(col1);
+                    }
+                }
+            }
+            break;
+        case 1:
+            for (int i = 0; i < 6; i++) {
+                obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
+                if (obj) {
+                    if (strcmp(namesB[i], name) == 0) {
+                        obj->setColour(col0);
+                    } else {
+                        obj->setColour(col1);
+                    }
+                }
+            }
+            break;
+        case 2:
+            for (int i = 0; i < 5; i++) {
+                obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
+                if (obj) {
+                    if (strcmp(namesC[i], name) == 0) {
+                        obj->setColour(col0);
+                    } else {
+                        obj->setColour(col1);
+                    }
+                }
+            }
+            break;
+        }
+    } else if (strcmp(name, "peak1racepath") == 0) {
+        for (int i = 0; i < 6; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
+            if (obj) {
+                obj->setColour(col1);
+                for (int j = 0; j < 3; j++) {
+                    if (strcmp(namesA[i], peak1Race[j]) == 0) {
+                        obj->setColour(col0);
+                    }
+                }
+            }
+        }
+    } else if (strcmp(name, "peak1fspath") == 0) {
+        for (int i = 0; i < 6; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
+            if (obj) {
+                obj->setColour(col1);
+                for (int j = 0; j < 2; j++) {
+                    if (strcmp(namesA[i], peak1Freestyle[j]) == 0) {
+                        obj->setColour(col0);
+                    }
+                }
+            }
+        }
+    } else if (strcmp(name, "peak2racepath") == 0) {
+        for (int i = 0; i < 6; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
+            if (obj) {
+                obj->setColour(col1);
+                for (int j = 0; j < 2; j++) {
+                    if (strcmp(namesB[i], peak2Race[j]) == 0) {
+                        obj->setColour(col0);
+                    }
+                }
+            }
+        }
+    } else if (strcmp(name, "peak2fspath") == 0) {
+        for (int i = 0; i < 6; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
+            if (obj) {
+                obj->setColour(col1);
+                for (int j = 0; j < 2; j++) {
+                    if (strcmp(namesB[i], peak2Freestyle[j]) == 0) {
+                        obj->setColour(col0);
+                    }
+                }
+            }
+        }
+    } else if (strcmp(name, "peak3racepath") == 0) {
+        for (int i = 0; i < 5; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
+            if (obj) {
+                obj->setColour(col1);
+                for (int j = 0; j < 2; j++) {
+                    if (strcmp(namesC[i], peak3Race[j]) == 0) {
+                        obj->setColour(col0);
+                    }
+                }
+            }
+        }
+    } else if (strcmp(name, "peak3fspath") == 0) {
+        for (int i = 0; i < 5; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
+            if (obj) {
+                obj->setColour(col1);
+                for (int j = 0; j < 2; j++) {
+                    if (strcmp(namesC[i], peak3Freestyle[j]) == 0) {
+                        obj->setColour(col0);
+                    }
+                }
+            }
+        }
+    } else if (strcmp(name, "peak1racegroup") == 0) {
+        for (int i = 0; i < 6; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
+            if (obj) {
+                obj->setColour(col1);
+            }
+        }
+        for (int i = 0; i < 3; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(kPeakRaceLocations[0][i].pathName));
+            if (obj) {
+                obj->setColour(col0);
+            }
+        }
+    } else if (strcmp(name, "peak1fsgroup") == 0) {
+        for (int i = 0; i < 6; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
+            if (obj) {
+                obj->setColour(col1);
+            }
+        }
+        for (int i = 0; i < 4; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(kPeakFreestyleLocations[0][i].pathName));
+            if (obj) {
+                obj->setColour(col0);
+            }
+        }
+    } else if (strcmp(name, "peak1freeridegroup") == 0) {
+        for (int i = 0; i < 6; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
+            if (obj) {
+                obj->setColour(col0);
+            }
+        }
+    } else if (strcmp(name, "peak2racegroup") == 0) {
+        for (int i = 0; i < 6; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
+            if (obj) {
+                obj->setColour(col1);
+            }
+        }
+        for (int i = 0; i < 3; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(kPeakRaceLocations[1][i].pathName));
+            if (obj) {
+                obj->setColour(col0);
+            }
+        }
+    } else if (strcmp(name, "peak2fsgroup") == 0) {
+        for (int i = 0; i < 6; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
+            if (obj) {
+                obj->setColour(col1);
+            }
+        }
+        for (int i = 0; i < 4; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(kPeakFreestyleLocations[1][i].pathName));
+            if (obj) {
+                obj->setColour(col0);
+            }
+        }
+    } else if (strcmp(name, "peak2freeridegroup") == 0) {
+        for (int i = 0; i < 6; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
+            if (obj) {
+                obj->setColour(col0);
+            }
+        }
+    } else if (strcmp(name, "peak3racegroup") == 0) {
+        for (int i = 0; i < 5; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
+            if (obj) {
+                obj->setColour(col1);
+            }
+        }
+        for (int i = 0; i < 2; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(kPeakRaceLocations[2][i].pathName));
+            if (obj) {
+                obj->setColour(col0);
+            }
+        }
+    } else if (strcmp(name, "peak3fsgroup") == 0) {
+        for (int i = 0; i < 5; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
+            if (obj) {
+                obj->setColour(col1);
+            }
+        }
+        for (int i = 0; i < 4; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(kPeakFreestyleLocations[2][i].pathName));
+            if (obj) {
+                obj->setColour(col0);
+            }
+        }
+    } else if (strcmp(name, "peak3freeridegroup") == 0) {
+        for (int i = 0; i < 5; i++) {
+            obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
+            if (obj) {
+                obj->setColour(col0);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupLocationInfo__15cUITemplate_MAP);
 
