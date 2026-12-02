@@ -388,6 +388,7 @@ public:
     cEnumMenuItem();
     cEnumMenuItem(int id);
     cEnumMenuItem(int id, int* value, const char* caption, int numTags, const tCFMEnumTag* tags);
+    void setEnumTags(int numTags, const tCFMEnumTag* tags);
     void setEnumTagsNullTerm(const tCFMEnumTag* tags);
     tMIR input();
     tRect preRender();
