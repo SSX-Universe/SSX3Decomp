@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,613 | 57.01% |
+| Matching | 8,614 | 57.02% |
 | Partial | 286 | 1.89% |
-| Not started | 6,208 | 41.09% |
+| Not started | 6,207 | 41.09% |
 | **Total** | **15,107** | |
 
-Code matched: 1,455,992 of 3,330,616 bytes (43.72%).
+Code matched: 1,456,840 of 3,330,616 bytes (43.74%).
 
 ## Per-file summary
 
@@ -107,9 +107,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `sound/crowdsys` | 29 | 1 | 4 | 34 |
+| `fe/ovstateeventresults` | 25 | 4 | 5 | 34 |
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
-| `fe/ovstateeventresults` | 24 | 4 | 6 | 34 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
@@ -26144,7 +26144,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateeventresults`
 
-24 matching, 4 partial, 6 not started (34 total)
+25 matching, 4 partial, 5 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26159,6 +26159,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownOVState473D28::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.95% | 80 |
 | `cUnknownOVState473C50::onCreateScreen` | Matching | 99.58% | 192 |
 | `cOVState_HEAT_STANDINGS::onGainFocus(cUIState *)` | Matching | 99.48% | 240 |
+| `cOVState_FINAL_STANDINGS::onGainFocus(cUIState *)` | Matching | 99.42% | 848 |
 | `cOVState_FINAL_STANDINGS::onUpdate` | Matching | 99.40% | 384 |
 | `cUnknownOVState473E00::onUpdate` | Matching | 97.92% | 200 |
 | `cUnknownOVState473D28::onUpdate` | Matching | 97.92% | 200 |
