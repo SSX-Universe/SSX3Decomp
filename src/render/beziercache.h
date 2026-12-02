@@ -28,6 +28,7 @@ struct tUnknownBezierCacheElement {
 struct tUnknownBezierCache {
     tUnknownBezierCache();
     // Unnamed (see docs/unnamed_symbols.md).
+    void func_00372B78(int a, int b, int c, int d, int e, int f);
     void func_003737D0();
     void func_003739D0();
     void func_00373C28(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out);

@@ -14,7 +14,7 @@ struct tUnknownVifCacheEntry {
 struct tUnknownBezierElement {
     tUnknownBezierElement() {}
 
-    char Unknown0[0x4];
+    float Unknown0; // Init sets the first to 8.0f
 };
 
 // An entry of the three patch lists.
@@ -71,18 +71,17 @@ public:
     /* 0x033C */ float mNearLODcm;
     /* 0x0340 */ float mFarLODcm;
     /* 0x0344 */ bool mWireModeEnabled;
-    /* 0x0348 */ char Unknown348[0x4]; // the PSP's mBasePassEnabled would sit here
+    /* 0x0348 */ bool mBasePassEnabled;
     /* 0x034C */ bool mLightMapsEnabled;
     /* 0x0350 */ bool mShadowsEnabled;
     /* 0x0354 */ int mLmapStart;
     /* 0x0358 */ tUnknownBezierElement Unknown358[2];
     /* 0x0360 */ char Unknown360[0xE0];
     // Three buffers that Purge frees; their element types aren't known.
-    /* 0x0440 */ char* Unknown440;
-    /* 0x0444 */ char* Unknown444;
-    /* 0x0448 */ char* Unknown448;
-    /* 0x044C */ tUnknownVifCacheEntry* VifCache[2]; // the array length is not confirmed
-    /* 0x0454 */ char Unknown454[0x4];
+    /* 0x0440 */ tUnknownVifCacheEntry* Unknown440; // 900 entries
+    /* 0x0444 */ tUnknownVifCacheEntry* Unknown444; // 220 entries
+    /* 0x0448 */ tUnknownVifCacheEntry* Unknown448; // 140 entries
+    /* 0x044C */ tUnknownVifCacheEntry* VifCache[3]; // the same three buffers
     // Four patch lists, each a count and its entries; ClearPatches empties them.
     /* 0x0458 */ int Unknown458;
     /* 0x045C */ tUnknownPatchEntry Unknown45C[900];
@@ -94,6 +93,10 @@ public:
     /* 0x4D88 */ tUnknownMixedPatchEntry Unknown4D88[75];
     /* 0x5364 */ char Unknown5364[0x492C];
 };
+
+// Unnamed: see docs/unnamed_symbols.md.
+void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n);
+void func_0038D668(float* value);
 
 // Unnamed, empty; Purge calls it (render/ps2bezierman).
 void func_0038D660();

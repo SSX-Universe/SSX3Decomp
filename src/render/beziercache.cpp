@@ -16,7 +16,7 @@ tUnknownBezierCache::tUnknownBezierCache()
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", func_00372B78);
+INCLUDE_ASM("render/beziercache", func_00372B78__19tUnknownBezierCacheiiiiii);
 
 INCLUDE_ASM("render/beziercache", func_003737D0__19tUnknownBezierCache);
 
