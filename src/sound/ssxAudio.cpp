@@ -419,7 +419,8 @@ void cSSXAudio::InGameLoad()
     (*Unknown118)->BANK_AllocMem(3, 0x19000, 0, 0);
     (*Unknown118)->BANK_AllocMem(12, 0x6A400, 0, 0);
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    // One crowd instance per view: two in multiplayer.
+    // One crowd instance per view: two in multiplayer. (cCrowdSys is one of cSSXAudio's bases, not modelled yet:
+    // the cast stands in for the base call until they are.)
     if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
         reinterpret_cast<cCrowdSys*>(this)->func_002A6D78(D_004A3558, world, 2, 5);
     } else {
