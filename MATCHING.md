@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,559 | 56.66% |
-| Partial | 278 | 1.84% |
-| Not started | 6,270 | 41.50% |
+| Matching | 8,566 | 56.70% |
+| Partial | 279 | 1.85% |
+| Not started | 6,262 | 41.45% |
 | **Total** | **15,107** | |
 
-Code matched: 1,417,672 of 3,330,616 bytes (42.56%).
+Code matched: 1,421,864 of 3,330,616 bytes (42.69%).
 
 ## Per-file summary
 
@@ -37,10 +37,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintreward` | 99 | 1 | 1 | 101 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
+| `ai/rider` | 81 | 6 | 18 | 105 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
-| `ai/rider` | 74 | 5 | 26 | 105 |
 | `sound/musicsys` | 79 | 0 | 6 | 85 |
 | `main/visualeffectsmenu` | 76 | 0 | 4 | 80 |
 | `fe/festatenetmainmenu` | 70 | 5 | 13 | 88 |
@@ -22597,11 +22597,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-74 matching, 5 partial, 26 not started (105 total)
+81 matching, 6 partial, 18 not started (105 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0011B2C0()` | Matching | 100.00% | 312 |
+| `cRider::func_0011BD60(tUnknownCharBolt **, int)` | Matching | 100.00% | 296 |
 | `cRider::initOnce(bool)` | Matching | 100.00% | 104 |
 | `cRider::isLoaded` | Matching | 100.00% | 32 |
 | `cRider::updateOrientationImplicit` | Matching | 100.00% | 184 |
@@ -22618,6 +22619,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::EulerToQuat(tQuaternion &, float, float, float)` | Matching | 100.00% | 240 |
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
 | `cRider::updateTestSurface` | Matching | 100.00% | 8 |
+| `cRider::OnStartObjectUse(int)` | Matching | 99.99% | 1288 |
+| `cRider::transport(t4Matrix const &)` | Matching | 99.99% | 704 |
 | `cRider::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 99.98% | 264 |
 | `cRider::estimateFinishTick` | Matching | 99.98% | 216 |
 | `cRider::updateSplit1` | Matching | 99.98% | 328 |
@@ -22625,11 +22628,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::initForMission(t4Matrix const &)` | Matching | 99.97% | 296 |
 | `cRider::updateBoost` | Matching | 99.97% | 680 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
+| `cRider::renderBody` | Matching | 99.95% | 376 |
 | `cRider::updateSplit11` | Matching | 99.94% | 128 |
 | `func_00122048()` | Matching | 99.94% | 64 |
 | `cRider::updateWind` | Matching | 99.93% | 352 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
+| `cRider::func_0011BE88(tUnknownCharBolt **, int)` | Matching | 99.33% | 600 |
+| `cRider::GetNISEndPosition` | Matching | 99.29% | 648 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
 | `cRider::updateFinishTest` | Matching | 99.03% | 424 |
 | `cRider::rotateOrientation(t4Vector const &, float)` | Partial | 99.00% | 184 |
@@ -22637,6 +22643,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateSplit3` | Matching | 98.74% | 328 |
 | `cRider::updateSplit12` | Matching | 98.70% | 336 |
 | `cRider::doFinishEvent` | Matching | 98.56% | 288 |
+| `cRider::func_00121F30` | Matching | 98.53% | 280 |
 | `cRider::parsePartsFromBuf(void *)` | Matching | 98.39% | 248 |
 | `cRider::updateTerminalVelocity` | Partial | 98.22% | 640 |
 | `cRider::putAtDropOffBC` | Matching | 97.98% | 200 |
@@ -22659,6 +22666,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateTimeWarp(float)` | Matching | 93.69% | 64 |
 | `cRider::updateAnimation(float)` | Matching | 92.86% | 56 |
 | `cRider::updateOverlapList` | Matching | 92.86% | 56 |
+| `cRider::OnEndObjectUse(int)` | Partial | 92.79% | 608 |
 | `cRider::isInVertZone` | Matching | 92.79% | 56 |
 | `cRider::getControlCmd(tControlCmd &)` | Matching | 91.67% | 48 |
 | `cRider::getHipPosition(void) const` | Matching | 90.00% | 40 |
