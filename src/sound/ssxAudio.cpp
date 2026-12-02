@@ -461,7 +461,7 @@ void cSSXAudio::InGameInit()
     mpMixQuery[1] = painter->getQuery(D_004A5270);
     Unknown626C = 0;
     Unknown6274 = 0;
-    Unknown5FC4 = 0;
+    mTonePlaying = 0;
     Unknown6264 = -1;
     Unknown6268 = -1;
     Unknown6270 = 1;

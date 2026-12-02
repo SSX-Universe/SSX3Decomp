@@ -144,6 +144,7 @@ public:
     // Empty on the PS2.
     void HandleWipeoutTumble(cBankMonitorInstance* instance, float value);
     // Monitor callbacks (PSP names; StopAllRiderSounds passes them in the PSP order).
+    void HandleWind(cBankMonitorInstance* instance, float value); // empty on the PS2
     void HandleChatter(cBankMonitorInstance* instance, float value);
     void HandleGlide(cBankMonitorInstance* instance, float value);
     void HandleAIGlide(cBankMonitorInstance* instance, float value);
@@ -306,6 +307,7 @@ public:
     void UpdateLandedUber();
     void func_0029CCA8();
     void UpdateTone();
+    void func_0029D370(); // PS2 only: UpdateTone calls it once the tone ends (see docs/unnamed_symbols.md)
     void InitSoundLevels(eGameAudioStates state);
     void ApplyRMSData();
     void UnAttachAudioBank(tResourceID rid, char* data); // PSP name
@@ -389,7 +391,7 @@ public:
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
     /* 0x5830 */ int Unknown5830; // cleared once every rider's sounds have started
-    /* 0x5834 */ char Unknown5834[0x4];
+    /* 0x5834 */ int Unknown5834; // cleared with Unknown5830 by EndWind
     /* 0x5838 */ char Unknown5838[0x40]; // the attached audio bank's name (AttachAudioBank); emptied by InGameLoad
     /* 0x5878 */ int Unknown5878;
     /* 0x587C */ char Unknown587C[0x80]; // the WORLD banks' base path (InGameLoad, AttachAudioBank)
@@ -406,8 +408,9 @@ public:
     /* 0x5FB4 */ bool mAudioPaused;
     /* 0x5FB8 */ char Unknown5FB8[0x8];
     /* 0x5FC0 */ signed char Unknown5FC0; // InGameInit sets 50
-    /* 0x5FC4 */ int Unknown5FC4;
-    /* 0x5FC8 */ char Unknown5FC8[0x8];
+    /* 0x5FC4 */ int mTonePlaying; // descriptive names: the tone UpdateTone and StopTone look after
+    /* 0x5FC8 */ int mToneHandle;  // its bank handle, or -1
+    /* 0x5FCC */ char Unknown5FCC[0x4];
     /* 0x5FD0 */ int Unknown5FD0; // cleared with Unknown5FD4 when a big challenge fails
     /* 0x5FD4 */ int Unknown5FD4; // while either of these is set, func_0028D630 ignores music codes
     /* 0x5FD8 */ int Unknown5FD8;

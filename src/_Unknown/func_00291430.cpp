@@ -1,6 +1,9 @@
 #include "common.h"
+#include "sound/ssxaudio.h"
 
-INCLUDE_ASM("_Unknown/func_00291430", func_00291430__Fv);
+INCLUDE_ASM("_Unknown/func_00291430", HandleWind__9cSSXAudioP20cBankMonitorInstancef);
 #ifdef SKIP_ASM
-void func_00291430() {}
+void cSSXAudio::HandleWind(cBankMonitorInstance* instance, float value)
+{
+}
 #endif

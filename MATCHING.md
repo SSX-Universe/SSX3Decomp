@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,814 | 58.34% |
+| Matching | 8,817 | 58.36% |
 | Partial | 304 | 2.01% |
-| Not started | 5,989 | 39.64% |
+| Not started | 5,986 | 39.62% |
 | **Total** | **15,107** | |
 
-Code matched: 1,494,728 of 3,330,616 bytes (44.88%).
+Code matched: 1,495,008 of 3,330,616 bytes (44.89%).
 
 ## Per-file summary
 
@@ -1223,6 +1223,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00284880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002849C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00290F58` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002913D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00291430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00292B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296308` | 1 | 0 | 0 | 1 |
@@ -1234,6 +1235,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0029AB08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B7E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B960` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0029D610` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0029D678` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029DBB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E560` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
@@ -14063,7 +14066,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002913D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::EndWind` | Matching | 94.77% | 88 |
 
 ### `_Unknown/func_00291430`
 
@@ -14071,7 +14078,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00291430()` | Matching | 100.00% | 8 |
+| `cSSXAudio::HandleWind(cBankMonitorInstance *, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00291438`
 
@@ -14371,11 +14378,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0029D610`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::UpdateTone` | Matching | 100.00% | 104 |
 
 ### `_Unknown/func_0029D678`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::StopTone(float)` | Matching | 95.45% | 88 |
 
 ### `_Unknown/func_0029D6D0`
 
