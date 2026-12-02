@@ -71,6 +71,7 @@ public:
         setHashName(GetHashValue32(D_0046E340));
     }
     virtual ~cUnknownOVState473E00();
+    virtual void onCreateScreen();
     virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
