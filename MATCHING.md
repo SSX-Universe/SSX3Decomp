@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,611 | 57.00% |
+| Matching | 8,613 | 57.01% |
 | Partial | 286 | 1.89% |
-| Not started | 6,210 | 41.11% |
+| Not started | 6,208 | 41.09% |
 | **Total** | **15,107** | |
 
-Code matched: 1,454,832 of 3,330,616 bytes (43.68%).
+Code matched: 1,455,992 of 3,330,616 bytes (43.72%).
 
 ## Per-file summary
 
@@ -109,8 +109,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/crowdsys` | 29 | 1 | 4 | 34 |
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
+| `fe/ovstateeventresults` | 24 | 4 | 6 | 34 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
-| `fe/ovstateeventresults` | 23 | 4 | 7 | 34 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
 | `object/flexrailnode` | 25 | 1 | 0 | 26 |
@@ -121,9 +121,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunotable` | 23 | 1 | 3 | 27 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `replay/replaysaveload` | 24 | 0 | 5 | 29 |
+| `animation/animmodel` | 21 | 2 | 4 | 27 |
 | `intersect/tree` | 22 | 1 | 1 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
-| `animation/animmodel` | 20 | 2 | 5 | 27 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `world/chunkresolve` | 21 | 1 | 3 | 25 |
@@ -22924,7 +22924,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-20 matching, 2 partial, 5 not started (27 total)
+21 matching, 2 partial, 4 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22938,6 +22938,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::~cAnimModel(void)` | Partial | 99.97% | 768 |
 | `cAnimModel::getGraftMask(int, char const *)` | Matching | 99.91% | 448 |
+| `cAnimModel::render(int, bool, bool)` | Matching | 99.83% | 776 |
 | `cAnimModel::addModelPartLOD(int, tMdfModelHeader *, int)` | Matching | 99.43% | 696 |
 | `cAnimModel::transform(tPose const *)` | Matching | 99.19% | 496 |
 | `cAnimModel::func_0030EA80(int, int)` | Matching | 98.21% | 224 |
@@ -26143,7 +26144,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateeventresults`
 
-23 matching, 4 partial, 7 not started (34 total)
+24 matching, 4 partial, 6 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26158,6 +26159,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownOVState473D28::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.95% | 80 |
 | `cUnknownOVState473C50::onCreateScreen` | Matching | 99.58% | 192 |
 | `cOVState_HEAT_STANDINGS::onGainFocus(cUIState *)` | Matching | 99.48% | 240 |
+| `cOVState_FINAL_STANDINGS::onUpdate` | Matching | 99.40% | 384 |
 | `cUnknownOVState473E00::onUpdate` | Matching | 97.92% | 200 |
 | `cUnknownOVState473D28::onUpdate` | Matching | 97.92% | 200 |
 | `cOVState_FINAL_STANDINGS::onInputBegin(cUIInput *)` | Matching | 97.79% | 208 |
