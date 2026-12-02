@@ -159,7 +159,7 @@ public:
     void readFromReplayFrame(cBxReplayFrame* data);
     unsigned long getGraftMask(int partID, const char* names);
     void buildSkelMatrices();
-    void render(int unknown1, bool unknown2, bool unknown3);
+    void render(int lod, bool unknown2, bool unknown3);
     void compile(bool unknown);
     // Places the rider and board parts at the two poses.
     void transform(const tPose* poses);
@@ -185,12 +185,7 @@ public:
     /* 0x034 */ t4Matrix* SkelMatricesScaled;
     /* 0x038 */ t4Matrix* InvDefaultMatrices;
     /* 0x03C */ float* MorphChannels;
-    // Four 8-byte entries where the PSP has its MatrixTable; the constructor clears each one's second word.
-    struct tUnknownEntry {
-        /* 0x0 */ int Unknown00;
-        /* 0x4 */ void* Unknown04;
-    };
-    /* 0x040 */ tUnknownEntry Unknown040[4];
+    /* 0x040 */ tBlendedMatrixTable MatrixTable[4]; // one per level of detail (PSP name; render passes it on)
     /* 0x060 */ int NumTextureFiles; // PSP 0x6C0
     /* 0x064 */ const void* TextureFiles[50];
     /* 0x12C */ int NumTextureRefs; // PSP names

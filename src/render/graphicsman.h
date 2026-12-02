@@ -376,7 +376,8 @@ public:
     virtual void GetMeshQuad(const tInstanceRecord* instance, int quad, t3Vector* verts, t2Vector* uvs,
                              tARGB* colours);
     virtual void UnknownVirtual98();
-    virtual void UnknownVirtual99();
+    // slot 99 (PSP name, called by cAnimModel::render; the PS2 passes no matrix list)
+    virtual void DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag, int unknown);
     virtual void UnknownVirtual100();
     virtual void UnknownVirtual101();
     virtual void UnknownVirtual102(unsigned int section); // cWorldView::update: a section has loaded
@@ -388,7 +389,9 @@ public:
     virtual void UnknownVirtual108();
     virtual void UnknownVirtual109();
     virtual void UnknownVirtual110();
-    virtual void UnknownVirtual111();
+    // slot 111 (PSP name and signature, just before PurgeCharModel as on the PSP; cAnimModel::render)
+    virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* unknown, const tMdfBlendedMatrix* table,
+                                         int count, t4Matrix* out);
     virtual void PurgeCharModel(tMdfModelHeader* header); // slot 112 (PSP name: ~cAnimModel calls it here)
     virtual void UnknownVirtual113();
     virtual int getCurrentFrameCount(); // slot 114 (PSP name)
