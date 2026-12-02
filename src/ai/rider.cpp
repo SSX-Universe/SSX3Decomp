@@ -38,6 +38,10 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "thread.h"
+#include "render/bxshadow.h"
+#include "intersect/riderspheretree.h"
+#include "visualfx/boltonfxinterface.h"
+#include "visualfx/attachedemitterfx.h"
 #include "visualfx/transitionman.h"
 #include "visualfx/renderstateman.h"
 #include "main/sectionman.h"
@@ -155,6 +159,30 @@ int func_0011B678(const char* a, const char* b)
 INCLUDE_ASM("ai/rider", __6cRider);
 
 INCLUDE_ASM("ai/rider", _$_6cRider);
+#ifdef SKIP_ASM
+cRider::~cRider()
+{
+    cAudioInterface::bxAudio()->RiderDeleted(this);
+    DeInitScriptObject();
+    delete RiderAnim;
+    delete AnimModel;
+    delete SphereTree;
+    delete TrackPathIntersect;
+    delete AIPathIntersect;
+    delete AirPredictor;
+    if (FocusBox) {
+        SSXApp->getGame()->getAI()->FocusMan->removebox(FocusBox);
+    }
+    delete FocusBox;
+    delete RiderMetrix;
+    delete OverlapList;
+    delete WallHint;
+    delete LineHint;
+    delete Unknown890;
+    delete Unknown88C;
+    delete mBoarderShadow;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", addFocusBox__6cRider);
 #ifdef SKIP_ASM

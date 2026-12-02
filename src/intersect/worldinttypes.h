@@ -17,6 +17,15 @@ enum tIntPrecision {
     kIntPrecision_High = 2,
 };
 
+// A remembered patch for the next intersection test (PSP names and layout). Size 0x10.
+struct tIntHint {
+    /* 0x0 */ const tPatchRecord* mPatch;
+    /* 0x4 */ unsigned short mU;
+    /* 0x6 */ unsigned short mV;
+    /* 0x8 */ bool mFirstTri;
+    /* 0xC */ tIntPrecision mPrecision;
+};
+
 // The base of a world object's intersection shape (names from the PSP build). Size 0x60. Only the members
 // used by decompiled code are declared.
 struct tIntersectInfo;

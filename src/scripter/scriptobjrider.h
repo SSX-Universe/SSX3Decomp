@@ -1,5 +1,6 @@
 #ifndef SCRIPTER_SCRIPTOBJRIDER_H
 #define SCRIPTER_SCRIPTOBJRIDER_H
+#pragma interface
 
 #include "common.h"
 #include "vector.h"
@@ -22,7 +23,8 @@ public:
     virtual cRider* GetAttachedRider() = 0;
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     cScriptObjRider();
-    virtual ~cScriptObjRider();
+    // Inline (~cRider inlines it); its out-of-line copy is _Unknown/cScriptObjRider_dtor (#pragma implementation).
+    virtual ~cScriptObjRider() {}
     virtual void OnStartObjectUse(int playerId);
     // The base rotation (PSP names).
     float GetBaseRotX() { return mBaseRotX; }

@@ -28,6 +28,7 @@ public:
     /* 0x17c */ int ShadowBone[6];
     
     cPlayerShadow();
+    ~cPlayerShadow(); // frees the lock texture (0x375918; the PSP ~cRider calls it here)
 };
 
 #endif // RENDER_BXSHADOW_H
