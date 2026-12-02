@@ -12,8 +12,8 @@ Snapshot as of 2026-12-02.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,618 | 57.05% |
-| Partial | 290 | 1.92% |
-| Not started | 6,199 | 41.03% |
+| Partial | 291 | 1.93% |
+| Not started | 6,198 | 41.03% |
 | **Total** | **15,107** | |
 
 Code matched: 1,458,792 of 3,330,616 bytes (43.80%).
@@ -87,10 +87,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/speechsys` | 37 | 3 | 3 | 43 |
 | `sound/ssxmusic` | 37 | 3 | 0 | 40 |
+| `visualfx/avalanche` | 37 | 2 | 1 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `be/beintnewrace` | 37 | 1 | 0 | 38 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
-| `visualfx/avalanche` | 37 | 1 | 2 | 40 |
 | `fe/ovstates` | 35 | 2 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
 | `object/instancenode` | 35 | 1 | 2 | 38 |
@@ -31643,7 +31643,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/avalanche`
 
-37 matching, 1 partial, 2 not started (40 total)
+37 matching, 2 partial, 1 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31680,6 +31680,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tAvalanchePackedFrameData::setColour(float, float, float)` | Matching | 97.34% | 152 |
 | `tActiveAvalanche::buildArray` | Matching | 97.11% | 152 |
 | `tActiveAvalancheNode::end(bool)` | Matching | 97.06% | 136 |
+| `tActiveAvalancheNode::getFrameData(float)` | Partial | 96.20% | 2840 |
 | `tActiveAvalancheNode::~tActiveAvalancheNode(void)` | Matching | 96.15% | 104 |
 | `tAvalanchePackedFrameData::setRotation(float, float, float, float)` | Matching | 95.45% | 88 |
 | `cAvalanche::calculate` | Matching | 95.41% | 88 |
