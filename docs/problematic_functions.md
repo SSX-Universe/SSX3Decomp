@@ -1487,3 +1487,10 @@ Same instructions, stack slots and constants. Retail spills the hoisted `&mAudio
 `paLevel`-style addresses through a0/v0 in a different order in the prologue, and each `mAudioMixes[mNumAudioMixes].x =
 value` store puts the index in v1 and the value in v0 (ours swaps them). Tried: `value` at function or loop scope, the
 config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch copy of `value`.
+
+## fe/ovstatehud: `func_0021E7E0__13cOVStateHUD1PRC5tARGBR8t2VectorT2fffff` (95.79%)
+Same instructions and constants. The only differences are scheduling: retail loads `TheGraphicsMan` and its
+draw state after the size updates, ours hoists the `TheGraphicsMan` load above the grow multiplies (retail
+also multiplies size.y by (sy - 1) first). Tried: dh before dw (95.60%), a local `id` for the texture id,
+`SetTexture(Unknown474, 0)`, a `sDrawState*` local, `tARGB*` local versus `tARGB&` (the pointer local fixed the
+stack frame and the saved-register copy of &col).

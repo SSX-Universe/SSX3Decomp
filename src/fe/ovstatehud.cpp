@@ -8,6 +8,8 @@
 #include "fe/ovstatehud.h"
 #include "fe/ovstatehiscorelist.h"
 #include "render/font.h"
+#include "render/graphicsman.h"
+#include "util/menu.h"
 
 INCLUDE_ASM("fe/ovstatehud", __13cOVStateHUD1P);
 #ifdef SKIP_ASM
@@ -19,7 +21,7 @@ cOVStateHUD1P::cOVStateHUD1P() : cUIState(0)
     Unknown484 = 0.0f;
     Unknown488 = 1.0f;
     Unknown48C = 1.0f;
-    mRenderFlags = -1;
+    Unknown474 = -1;
 }
 #endif
 
@@ -183,9 +185,100 @@ float cOVStateHUD1P::calcElemPosY(float y, float height, float scale, int align)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021E7E0);
+INCLUDE_ASM("fe/ovstatehud", func_0021E7E0__13cOVStateHUD1PRC5tARGBR8t2VectorT2fffff);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::func_0021E7E0(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
+                                  float alphaMin, float alphaMax)
+{
+    tARGB col = colour;
+    tARGB* c = &col;
+    float range = alphaMax - alphaMin;
+    c->A = c->A * (alphaMin + (phase > 1.0f ? range * (2.0f - phase) : range * phase));
+    float dw = size.x * (sx - 1.0f);
+    float dh = size.y * (sy - 1.0f);
+    pos.x -= dw * 0.5f;
+    pos.y -= dh * 0.5f;
+    size.x += dw;
+    size.y += dh;
+    int id = Unknown474;
+    sDrawState* ds = cGraphicsMan::TheGraphicsMan->m_currentDrawState;
+    ds->m_textureState.m_texid[0] = id;
+    if (size.x > 72.0f) {
+        float mid = (Unknown484 + Unknown488) * 0.5f;
+        func_0021EA00(*c, pos, 36.0f, size.y, Unknown484, Unknown480, mid, Unknown48C);
+        pos.x += 36.0f;
+        func_0021EA00(*c, pos, size.x - 72.0f, size.y, mid, Unknown480, mid, Unknown48C);
+        pos.x += size.x - 72.0f;
+        func_0021EA00(*c, pos, 36.0f, size.y, mid, Unknown480, Unknown488, Unknown48C);
+    } else {
+        func_0021EA00(*c, pos, size.x, size.y, Unknown484, Unknown480, Unknown488, Unknown48C);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021EA00);
+INCLUDE_ASM("fe/ovstatehud", func_0021EA00__13cOVStateHUD1PRC5tARGBR8t2Vectorffffff);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::func_0021EA00(const tARGB& colour, t2Vector& pos, float width, float height, float u0, float v0,
+                                  float u1, float v1)
+{
+    if (height > 72.0f) {
+        tUnknownMenuVertex verts[8];
+        for (int i = 0; i < 8; i++) {
+            verts[i].A = static_cast<int>(colour.A * 128.0f);
+            verts[i].R = static_cast<int>(colour.R * 128.0f);
+            verts[i].G = static_cast<int>(colour.G * 128.0f);
+            verts[i].B = static_cast<int>(colour.B * 128.0f);
+            verts[i].Uv.z = 1.0f;
+            if (i & 1) {
+                verts[i].Uv.x = u1;
+            } else {
+                verts[i].Uv.x = u0;
+            }
+        }
+        float mid = (v0 + v1) * 0.5f;
+        verts[0].Uv.y = v0;
+        verts[1].Uv.y = v0;
+        verts[2].Uv.y = mid;
+        verts[3].Uv.y = mid;
+        verts[4].Uv.y = mid;
+        verts[5].Uv.y = mid;
+        verts[6].Uv.y = v1;
+        verts[7].Uv.y = v1;
+        verts[0].Position = t4Vector(pos.x, pos.y, 0.0f, 1.0f);
+        verts[1].Position = t4Vector(pos.x + width, pos.y, 0.0f, 1.0f);
+        verts[2].Position = t4Vector(pos.x, pos.y + 36.0f, 0.0f, 1.0f);
+        verts[3].Position = t4Vector(pos.x + width, pos.y + 36.0f, 0.0f, 1.0f);
+        verts[4].Position = t4Vector(pos.x, pos.y + height - 36.0f, 0.0f, 1.0f);
+        verts[5].Position = t4Vector(pos.x + width, pos.y + height - 36.0f, 0.0f, 1.0f);
+        verts[6].Position = t4Vector(pos.x, pos.y + height, 0.0f, 1.0f);
+        verts[7].Position = t4Vector(pos.x + width, pos.y + height, 0.0f, 1.0f);
+        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(8, verts, 0);
+    } else {
+        tUnknownMenuVertex verts[4];
+        for (int i = 0; i < 4; i++) {
+            verts[i].A = static_cast<int>(colour.A * 128.0f);
+            verts[i].R = static_cast<int>(colour.R * 128.0f);
+            verts[i].G = static_cast<int>(colour.G * 128.0f);
+            verts[i].B = static_cast<int>(colour.B * 128.0f);
+            verts[i].Uv.z = 1.0f;
+            if (i & 1) {
+                verts[i].Uv.x = u1;
+            } else {
+                verts[i].Uv.x = u0;
+            }
+        }
+        verts[0].Uv.y = v0;
+        verts[1].Uv.y = v0;
+        verts[2].Uv.y = v1;
+        verts[3].Uv.y = v1;
+        verts[0].Position = t4Vector(pos.x, pos.y, 0.0f, 1.0f);
+        verts[1].Position = t4Vector(pos.x + width, pos.y, 0.0f, 1.0f);
+        verts[2].Position = t4Vector(pos.x, pos.y + height, 0.0f, 1.0f);
+        verts[3].Position = t4Vector(pos.x + width, pos.y + height, 0.0f, 1.0f);
+        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", func_0021ED48);
 
