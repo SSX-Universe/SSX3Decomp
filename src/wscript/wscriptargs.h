@@ -1352,7 +1352,7 @@ struct tMiniAvalancheData {
     }
 
     /* 0x00 */ int Id;
-    /* 0x04 */ tResourceID InstId[8];
+    /* 0x04 */ _tResourceID InstId[8]; // the plain base: retail builds no array constructor loop
     /* 0x24 */ int Type[8];
     /* 0x44 */ float Life[8]; // seconds
     /* 0x64 */ float FadeIn[8];

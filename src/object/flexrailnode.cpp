@@ -209,7 +209,7 @@ cFloatRailNode::cFloatRailNode(tInstanceRecord* instance, const tMakeFloatRailDa
     tUnknownRailInstId ids[8];
     int meshes[8];
     int count = 0;
-    const tResourceID* id = data->InstIds;
+    const _tResourceID* id = data->InstIds;
     const int* mesh = data->Meshes;
     for (int n = 0; n < 8; n++, id++, mesh++) {
         if (id->m_ID != 0xFFFFFFFF) {
@@ -348,7 +348,7 @@ cSpringRailNode::cSpringRailNode(tInstanceRecord* instance, const tMakeSpringRai
     tUnknownRailInstId ids[8];
     int meshes[8];
     int count = 0;
-    const tResourceID* id = data->InstIds;
+    const _tResourceID* id = data->InstIds;
     const int* mesh = data->Meshes;
     for (int n = 0; n < 8; n++, id++, mesh++) {
         if (id->m_ID != 0xFFFFFFFF) {
