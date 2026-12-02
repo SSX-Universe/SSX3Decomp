@@ -18,6 +18,7 @@ public:
     virtual void hideActionButtons(bool hide);
     virtual void updateDone();
     virtual void onUpdate();
+    virtual void onDestroyScreen();
 
     /* 0x22C */ int mParentScreen; // PSP 0x168
     /* 0x230 */ bool mLastProcessState;

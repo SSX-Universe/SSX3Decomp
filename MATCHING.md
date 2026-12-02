@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,819 | 58.38% |
+| Matching | 8,820 | 58.38% |
 | Partial | 304 | 2.01% |
-| Not started | 5,984 | 39.61% |
+| Not started | 5,983 | 39.60% |
 | **Total** | **15,107** | |
 
-Code matched: 1,495,216 of 3,330,616 bytes (44.89%).
+Code matched: 1,495,592 of 3,330,616 bytes (44.90%).
 
 ## Per-file summary
 
@@ -1105,6 +1105,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00212208` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002122E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002124C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00212508` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0021CB68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00220DD0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00220E30` | 1 | 0 | 0 | 1 |
@@ -11431,7 +11432,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00212508`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_AUTOSAVE::onDestroyScreen` | Matching | 98.59% | 376 |
 
 ### `_Unknown/func_00212680`
 
