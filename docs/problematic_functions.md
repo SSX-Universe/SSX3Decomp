@@ -1512,3 +1512,16 @@ Both return 0x100 for menu events 8-9 (OptionReset: 7-9) and 0x101 otherwise. Re
 `event >= 10`, then picks 0x100/0x101 with `sltiu`+`movn` on `event < 8`. Tried: one `&&` range test (GCC folds
 it into `event - 8 < 2`, 18%), a switch (57%), a ternary inside `if (event < 10)` (51%); two early returns are
 closest (63%).
+
+## intersect: `AddToHash__15cAIFwdDiffCacheP10tAIFwdDiff` (89.70%)
+A sorted insert into the hash chain. Retail's loop starts with the load at its top; GCC rotates the `while` (an extra
+`b`/`lw` in front). Tried: `for (;;)` with a break (53.5%, worse) and the `while` form (89.7%, kept).
+
+## main: `Update__16cBXLoadIndicator` (85.64%)
+Same result. Retail keeps 2.0f in one FPU register for the wrap loop (and the `&mAnimFrame` pointer in v0); ours
+copies it (`mov.s`). Tried: a plain `while (mAnimFrame > 2)` (82.6%), a local plus pointer with a `do`/`while` (85.6%).
+
+## visualfx/splashfx: `ReportSnowfall__14cSplashManagerf` (81.90%)
+Same result (`mNumSplashesToAdd += intensity * (mLastCameraSpeed + 10) * (multiplier * (1/130))`). Retail stores
+mLastSnowfallIntensity first and loads the multiplier after the compare; GCC moves the store into the branch delay.
+Tried: dividing by 130 (62%, a real div.s), the reciprocal literal (81.9%).

@@ -458,4 +458,16 @@ void cSplashManager::ReportImpactLocal(float speed, const t4Vector& position)
 #endif
 
 INCLUDE_ASM("visualfx/splashfx", ReportSnowfall__14cSplashManagerf);
+#ifdef SKIP_ASM
+// 81.90%: same result; retail stores mLastSnowfallIntensity before the first load. See
+// docs/problematic_functions.md.
+// Heavier snow and a faster camera queue more splashes.
+void cSplashManager::ReportSnowfall(float intensity)
+{
+    mLastSnowfallIntensity = intensity;
+    if (intensity > cSplashToggles::m_LowestSnowfallAmount) {
+        mNumSplashesToAdd += intensity * (mLastCameraSpeed + 10.0f) * (cSplashToggles::m_SnowfallMultiplier * (1.0f / 130.0f));
+    }
+}
+#endif
 

@@ -12,8 +12,8 @@ Snapshot as of 2026-12-02.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,749 | 57.91% |
-| Partial | 298 | 1.97% |
-| Not started | 6,060 | 40.11% |
+| Partial | 301 | 1.99% |
+| Not started | 6,057 | 40.09% |
 | **Total** | **15,107** | |
 
 Code matched: 1,486,424 of 3,330,616 bytes (44.63%).
@@ -137,10 +137,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 20 | 0 | 1 | 21 |
 | `object/crowdman3d` | 17 | 3 | 2 | 22 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
+| `visualfx/splashfx` | 13 | 7 | 0 | 20 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
-| `visualfx/splashfx` | 13 | 6 | 1 | 20 |
 | `ai/control/boardpresscontrol` | 18 | 0 | 1 | 19 |
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
@@ -1066,6 +1066,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E1450` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1548` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E92A8` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_001F3188` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001F36C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F36D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00212208` | 1 | 0 | 0 | 1 |
@@ -1296,6 +1297,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00320C48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003279D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00327BB0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
@@ -11090,7 +11092,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001F3188`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBXLoadIndicator::Update` | Partial | 85.64% | 88 |
 
 ### `_Unknown/func_001F31E0`
 
@@ -17262,7 +17268,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00327BB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAIFwdDiffCache::AddToHash(tAIFwdDiff *)` | Partial | 89.70% | 80 |
 
 ### `_Unknown/func_00327C00`
 
@@ -32343,7 +32353,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/splashfx`
 
-13 matching, 6 partial, 1 not started (20 total)
+13 matching, 7 partial, 0 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32364,6 +32374,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplashManager::update` | Partial | 97.15% | 1096 |
 | `cSplashManager::ReportImpact(t4Vector const &, float)` | Matching | 97.11% | 144 |
 | `tDrop::render(t2Vector &)` | Partial | 96.87% | 304 |
+| `cSplashManager::ReportSnowfall(float)` | Partial | 81.90% | 80 |
 | `tDrop::tDrop(void)` | Matching | 75.00% | 16 |
 | `tCrystal::tCrystal(void)` | Matching | 75.00% | 16 |
 
