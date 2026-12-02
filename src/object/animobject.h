@@ -44,6 +44,23 @@ struct tMakeAnimObjectData {
         ForceVisible = 0;
         Null = null;
     }
+    // Every field given (PSP signature).
+    tMakeAnimObjectData(tResourceID instId, int type, int dir, float fromTime, float toTime, float speed,
+                        float speedRange, float startTime, int randomStart, int forceVisible,
+                        const WScriptNullType& null)
+    {
+        InstId = instId;
+        Type = type;
+        Dir = dir;
+        FromTime = fromTime;
+        ToTime = toTime;
+        Speed = speed;
+        SpeedRange = speedRange;
+        StartTime = startTime;
+        RandomStart = randomStart;
+        ForceVisible = forceVisible;
+        Null = null;
+    }
 
     /* 0x00 */ tResourceID InstId;
     /* 0x04 */ int Type;

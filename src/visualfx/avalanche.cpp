@@ -5,6 +5,7 @@
 #include "visualfx/renderstateman.h"
 #include "eamath.h"
 #include "bx/memman.h"
+#include "object/animobject.h"
 #include "ai/ai.h"
 #include "ai/dangerman.h"
 #include "main/game.h"
@@ -300,6 +301,53 @@ void tActiveAvalanche::buildArray()
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", update__16tActiveAvalanche);
+#ifdef SKIP_ASM
+// Moves every node on one update step, then plays the collisions and ground hits that are now due.
+void tActiveAvalanche::update()
+{
+    if (!isActive()) {
+        return;
+    }
+    m_currTime += cAvalanche::m_UpdateTimeStep;
+
+    bool stillActive = false;
+    int i = 0;
+    for (tActiveAvalancheNode* node = m_activeNodeList; node != 0; node = node->m_next, i++) {
+        bool active = node->update(m_currTime);
+        stillActive = active | stillActive;
+        if (!active) {
+            m_activeNodeArray[i] = 0;
+        }
+    }
+
+    while (m_nextCollision < m_avalanche->m_numCollisions &&
+           m_avalanche->m_collisions[m_nextCollision].m_time <= m_currTime) {
+        if (m_avalanche->m_collisions[m_nextCollision].m_inst->m_pActiveNode == 0) {
+            static tMakeAnimObjectData data(tResourceID(0xFFFFFFFF), 1, 0, -1.0f, -1.0f, 30.0f, 0.0f, -1.0f, 0, 1,
+                                            WScriptNullType());
+            new ("AnimObject", 0x20000000, 0) cAnimObjectNode(1, static_cast<tObjNodeType>(1),
+                                                               m_avalanche->m_collisions[m_nextCollision].m_inst,
+                                                               &data);
+        }
+        cAudioInterface::bxAudio()->AvalancheGroundHit(
+            m_avalanche->m_collisions[m_nextCollision].m_inst->m_fmTransform.getOffset());
+        m_nextCollision++;
+    }
+
+    for (; m_nextGroundCollision < m_avalanche->m_numGroundCollisions &&
+           m_avalanche->m_groundCollisions[m_nextGroundCollision].m_time <= m_currTime * 30.0f;
+         m_nextGroundCollision++) {
+        tActiveAvalancheNode* node = m_activeNodeArray[m_avalanche->m_groundCollisions[m_nextGroundCollision].m_nodeId];
+        if (node != 0) {
+            cAudioInterface::bxAudio()->AvalancheGroundHit(node->m_position);
+        }
+    }
+
+    if (!stillActive) {
+        end();
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", end__16tActiveAvalanche);
 #ifdef SKIP_ASM

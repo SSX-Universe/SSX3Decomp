@@ -114,6 +114,8 @@ public:
     void HandleWipeoutTumble(cBankMonitorInstance* instance, float value);
     void HandleWipeoutSlide(cBankMonitorInstance* instance, float value);
     void Avalanche(bool active);
+    // Empty in retail (PSP name; the PSP tActiveAvalanche::update calls it).
+    void AvalancheGroundHit(const t4Vector& pos);
     bool GetSFXPaused() const { return mSFXPaused; }
     void SwapBankStopped(char* swapString); // does nothing on the PS2
     void Land(cRider* rider, float speed);
