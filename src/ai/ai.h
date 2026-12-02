@@ -1,6 +1,9 @@
 #ifndef AI_AI_H
 #define AI_AI_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "be/be.h"
 #include "ai/focusbox.h"
@@ -108,7 +111,7 @@ public:
     int getEndOfRaceTimer() const { return EndOfRaceTimer; }
     int getEventTimerTick() const { return EventTimerTick; }
     void incrementEventTimerTick();
-    int getRaceTimeElapsed() const { return (int)(EventTimerTick * (1.0f / 60.0f)); }
+    int getRaceTimeElapsed() { return (int)(EventTimerTick * (1.0f / 60.0f)); }
     int getCountdownTicksLeft() const { return CountdownTicksLeft; }
 
 private:

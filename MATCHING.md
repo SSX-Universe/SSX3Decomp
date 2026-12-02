@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,701 | 57.60% |
+| Matching | 8,708 | 57.64% |
 | Partial | 296 | 1.96% |
-| Not started | 6,110 | 40.44% |
+| Not started | 6,103 | 40.40% |
 | **Total** | **15,107** | |
 
-Code matched: 1,483,592 of 3,330,616 bytes (44.54%).
+Code matched: 1,483,848 of 3,330,616 bytes (44.55%).
 
 ## Per-file summary
 
@@ -425,6 +425,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cAIFwdDiffCache_Init` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAIFwdDiffCache_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAIFwdDiffCache_dtor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cAI_getRaceTimeElapsed` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAI_incrementEventTimerTick` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAnimFrame_getStartTime` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAnimFrame_init` | 1 | 0 | 0 | 1 |
@@ -493,6 +494,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEStateProfileSelect_onCreateScreen` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateRequestLine_countBits` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateRequestLine_dtor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEStateRequestLine_getNumOwnedSongs` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEStateRequestLine_getNumSongsInPlaylist` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEStateRequestLine_isOnlySongInPlaylist` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEStateRequestLine_isSongOwned` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEStateRequestLine_isSongSelected` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateRequestLine_ownSong` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateRequestLine_selectSong` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateRequestLine_unselectSong` | 1 | 0 | 0 | 1 |
@@ -1009,6 +1015,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E04F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0500` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0508` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E0648` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0770` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0778` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0780` | 1 | 0 | 0 | 1 |
@@ -2274,7 +2281,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cAI_getRaceTimeElapsed`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAI::getRaceTimeElapsed` | Matching | 0.00% | 32 |
 
 ### `_Unknown/cAI_incrementEventTimerTick`
 
@@ -2878,23 +2889,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cFEStateRequestLine_getNumOwnedSongs`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRequestLine::getNumOwnedSongs` | Matching | 0.00% | 56 |
 
 ### `_Unknown/cFEStateRequestLine_getNumSongsInPlaylist`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRequestLine::getNumSongsInPlaylist` | Matching | 0.00% | 56 |
 
 ### `_Unknown/cFEStateRequestLine_isOnlySongInPlaylist`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRequestLine::isOnlySongInPlaylist(int)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/cFEStateRequestLine_isSongOwned`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRequestLine::isSongOwned(int)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/cFEStateRequestLine_isSongSelected`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRequestLine::isSongSelected(int)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/cFEStateRequestLine_ownSong`
 
@@ -10198,7 +10229,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E0648`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRequestLine::isEmptyPlaylist` | Matching | 0.00% | 16 |
 
 ### `_Unknown/func_001E0740`
 

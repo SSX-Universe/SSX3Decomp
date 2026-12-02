@@ -69,12 +69,12 @@ public:
     void updateHelpText(int);
     void updateCash();
     void unselectSong(int song);
-    bool isEmptyPlaylist() const { return mPlaylist == 0; }
+    bool isEmptyPlaylist() { return mPlaylist == 0; }
     void updateFreeSongMarkers();
     void buySong(int song);
     // Asks the player to buy the song: with a free credit while fewer than six songs are owned.
     void showBuyPopup(int song);
-    int getNumSongsInPlaylist() const
+    int getNumSongsInPlaylist()
     {
         int num = 0;
         for (int i = 0; i < 64; i++) {
@@ -84,12 +84,12 @@ public:
     }
     int countBits(unsigned long bits);
     void generatePlayList();
-    int isOnlySongInPlaylist(int song) const { return (mPlaylist & ~(1UL << song)) == 0; }
-    bool isSongSelected(int song) const { return (mPlaylist & (1UL << song)) != 0; }
-    bool isSongOwned(int song) const { return (mOwnedSong & (1UL << song)) != 0; }
+    int isOnlySongInPlaylist(int song) { return (mPlaylist & ~(1UL << song)) == 0; }
+    bool isSongSelected(int song) { return (mPlaylist & (1UL << song)) != 0; }
+    bool isSongOwned(int song) { return (mOwnedSong & (1UL << song)) != 0; }
     void ownSong(int song) { mOwnedSong |= 1UL << song; }
     void selectSong(int song) { mPlaylist |= 1UL << song; }
-    int getNumOwnedSongs() const
+    int getNumOwnedSongs()
     {
         // The PSP build calls countBits(mOwnedSong); the copy stands for its by-value argument.
         unsigned long bits = mOwnedSong;
