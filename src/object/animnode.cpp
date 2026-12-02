@@ -71,8 +71,50 @@ void cAnimNode::updateRootTransform()
 #endif
 
 INCLUDE_ASM("object/animnode", makeAnimMats__9cAnimNodePC8t4MatrixP8t4Matrix);
+#ifdef SKIP_ASM
+// Builds every mesh's matrix: its parent mesh's (or root, for the top meshes) times its own, with the translation
+// scaled by the instance's scale. An animated mesh uses its next animation frame's matrix instead of the model's.
+void cAnimNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
+{
+    const t4Matrix* top = root; // the top meshes' parent (a copy, which gives retail's stack slots)
+    tModelRecord* model = Instance->m_pModel;
+    float s = Instance->m_fScale;
+    tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    t4Vector scale;
+    scale.x = s;
+    scale.y = s;
+    scale.z = s;
+    scale.w = 1.0f;
+    int frame = 0;
+    for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->m_MeshAnim.m_pAnim) {
+            if (mesh->m_iParentID != -1) {
+                mats[i] = animscalemult(mats[mesh->m_iParentID], *getFrameMat(frame++), scale);
+            } else {
+                mats[i] = animscalemult(*top, *getFrameMat(frame++), scale);
+            }
+        } else {
+            if (mesh->m_iParentID != -1) {
+                mats[i] = animscalemult(mats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
+            } else {
+                mats[i] = animscalemult(*top, *mesh->m_MeshMatrix.m_pMatrix, scale);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("object/animnode", func_0034E320);
+INCLUDE_ASM("object/animnode", getFrameMat__C9cAnimNodei);
+#ifdef SKIP_ASM
+// The matrix of an animation frame, or the identity when the node has no frames (PSP name).
+const t4Matrix* cAnimNode::getFrameMat(int index) const
+{
+    if (!AnimFrames) {
+        return &t4Matrix::Identity;
+    }
+    return &AnimFrames[index].FrameMatrix;
+}
+#endif
 
 INCLUDE_ASM("object/animnode", cacheFrame__9cAnimNode);
 #ifdef SKIP_ASM

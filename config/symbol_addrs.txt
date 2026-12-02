@@ -8389,6 +8389,7 @@ __9cAnimNodeiP14cBxReplayFrame = 0x0034DAC8; //type:func
 _$_9cAnimNode = 0x0034DBA8; //type:func
 updateRootTransform__9cAnimNode = 0x0034DC90; //type:func
 makeAnimMats__9cAnimNodePC8t4MatrixP8t4Matrix = 0x0034DD18; //type:func
+getFrameMat__C9cAnimNodei = 0x0034E320; //type:func
 cacheFrame__9cAnimNode = 0x0034E348; //type:func
 writeToReplayFrame__9cAnimNodeP14cBxReplayFrame = 0x0034E3D8; //type:func
 setAnimMeshCache__9cAnimNode = 0x0034E448; //type:func
