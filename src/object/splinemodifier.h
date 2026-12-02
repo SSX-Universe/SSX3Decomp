@@ -5,6 +5,7 @@
 #include "object/transformmodifier.h"
 #include "object/spline3d.h"
 #include "argb.h"
+#include "wscript/wscriptnulltype.h"
 
 struct tInstanceRecord;
 struct tIntersectInfo;
@@ -28,10 +29,67 @@ struct cSplineModifierState {
     float getVelocity() const { return Velocity; }
 };
 
-struct tAddSplineData;
+// What a script asks for to move a model along a spline (AddSplineFunc; PSP layout). Size 0x30.
+struct tAddSplineData {
+    tAddSplineData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        SplineId.m_ID = 0xFFFFFFFF;
+    }
+    tAddSplineData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        SplineId.m_ID = 0xFFFFFFFF;
+        Sequence = 1;
+        Orient = 3;
+        Speed = 20.0f;
+        Heading = unknownDefaultFloat(0.0f);
+        StartDistance = unknownDefaultFloat(0.0f);
+        RandomDistance = unknownDefaultFloat(0.0f);
+        Start = 1;
+        Force = unknownDefaultFloat(0.0f);
+        ForceTime = unknownDefaultFloat(0.0f);
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ tResourceID SplineId;
+    /* 0x08 */ int Sequence;
+    /* 0x0C */ int Orient;
+    /* 0x10 */ float Speed;
+    /* 0x14 */ float Heading;
+    /* 0x18 */ float StartDistance;
+    /* 0x1C */ float RandomDistance;
+    /* 0x20 */ int Start;
+    /* 0x24 */ float Force;
+    /* 0x28 */ float ForceTime;
+    /* 0x2C */ WScriptNullType Null;
+};
 
 // What a script asks for to move copies of a model along a spline (PSP layout). Size 0x34.
 struct tAddMultiSplineData {
+    tAddMultiSplineData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        SplineId.m_ID = 0xFFFFFFFF;
+    }
+    tAddMultiSplineData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        SplineId.m_ID = 0xFFFFFFFF;
+        Orient = 3;
+        Speed = 20.0f;
+        Heading = unknownDefaultFloat(0.0f);
+        StartDistance = unknownDefaultFloat(0.0f);
+        ColourA = 1.0f;
+        ColourR = unknownDefaultFloat(0.0f);
+        ColourG = unknownDefaultFloat(0.0f);
+        ColourB = unknownDefaultFloat(0.0f);
+        DrawSpline = 1;
+        NumModels = 2;
+        Null = null;
+    }
+
     /* 0x00 */ tResourceID InstId;
     /* 0x04 */ tResourceID SplineId;
     /* 0x08 */ int Orient;
@@ -44,7 +102,7 @@ struct tAddMultiSplineData {
     /* 0x24 */ float ColourB;
     /* 0x28 */ int DrawSpline;
     /* 0x2C */ int NumModels;
-    /* 0x30 */ char Unknown30[0x4]; // WScriptNullType
+    /* 0x30 */ WScriptNullType Null;
 };
 
 // One copy's place on a multi-spline modifier's spline (PSP layout). Size 0x60.

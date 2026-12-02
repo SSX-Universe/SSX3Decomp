@@ -16,6 +16,27 @@ struct tInstanceRecord;
 
 // What a script asks for to scroll an object's texture (PSP layout; its last member is a null placeholder).
 struct tAddUVScrollData {
+    tAddUVScrollData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddUVScrollData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 5;
+        UStart = unknownDefaultFloat(0.0f);
+        VStart = unknownDefaultFloat(0.0f);
+        UScroll = 0.0166667f;
+        VScroll = 0.0166667f;
+        TimeOn = 1.0f;
+        TimeOff = unknownDefaultFloat(0.0f);
+        AngVel = unknownDefaultFloat(0.0f);
+        AxisX = unknownDefaultFloat(0.0f);
+        AxisY = unknownDefaultFloat(0.0f);
+        AxisZ = 1.0f;
+        Null = null;
+    }
+
     /* 0x00 */ tResourceID InstId;
     /* 0x04 */ int Type;
     /* 0x08 */ float UStart;
@@ -28,7 +49,7 @@ struct tAddUVScrollData {
     /* 0x24 */ float AxisX;
     /* 0x28 */ float AxisY;
     /* 0x2C */ float AxisZ;
-    /* 0x30 */ int Unknown30;
+    /* 0x30 */ WScriptNullType Null;
 };
 
 // The saved state of a texture scroll (PSP layout; the PS2 bool is 4 bytes). Size 0x50.
@@ -60,11 +81,26 @@ public:
 
 // What a script asks for to flip an object's textures (PSP layout).
 struct tAddTexFlipData {
+    tAddTexFlipData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddTexFlipData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 0;
+        StartId = 0;
+        Dir = 0;
+        Speed = 2.0f;
+        Null = null;
+    }
+
     /* 0x00 */ tResourceID InstId;
     /* 0x04 */ int Type;
     /* 0x08 */ int StartId; // a random first texture when negative
     /* 0x0C */ int Dir;
     /* 0x10 */ float Speed; // per second
+    /* 0x14 */ WScriptNullType Null;
 };
 
 // The saved state of a texture flip (PSP layout). Size 0x18.

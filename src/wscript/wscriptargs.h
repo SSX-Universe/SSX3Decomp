@@ -1327,6 +1327,84 @@ struct tDisableDangerZoneData {
     /* 0x04 */ WScriptNullType Null;
 };
 
+// AddRiderPositionFunc's arguments (PSP layout). Size 0x18.
+struct tAddRiderPositionData {
+    tAddRiderPositionData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddRiderPositionData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Being = -1;
+        OffsetX = unknownDefaultFloat(0.0f);
+        OffsetY = unknownDefaultFloat(0.0f);
+        OffsetZ = unknownDefaultFloat(0.0f);
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Being; // the rider's index in cAI::Riders, or -1
+    /* 0x08 */ float OffsetX;
+    /* 0x0C */ float OffsetY;
+    /* 0x10 */ float OffsetZ;
+    /* 0x14 */ WScriptNullType Null;
+};
+
+// AddParentFunc's arguments (PSP layout). Size 0x1C.
+struct tAddParentData {
+    tAddParentData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        ParentId.m_ID = 0xFFFFFFFF;
+    }
+    tAddParentData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        ParentId.m_ID = 0xFFFFFFFF;
+        Mesh = 0;
+        OffsetX = unknownDefaultFloat(0.0f);
+        OffsetY = unknownDefaultFloat(0.0f);
+        OffsetZ = unknownDefaultFloat(0.0f);
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ tResourceID ParentId;
+    /* 0x08 */ int Mesh;
+    /* 0x0C */ float OffsetX;
+    /* 0x10 */ float OffsetY;
+    /* 0x14 */ float OffsetZ;
+    /* 0x18 */ WScriptNullType Null;
+};
+
+// AddChildFunc's arguments (PSP layout). Size 0x1C.
+struct tAddChildData {
+    tAddChildData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        ChildId.m_ID = 0xFFFFFFFF;
+    }
+    tAddChildData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        ChildId.m_ID = 0xFFFFFFFF;
+        Mesh = 0;
+        OffsetX = unknownDefaultFloat(0.0f);
+        OffsetY = unknownDefaultFloat(0.0f);
+        OffsetZ = unknownDefaultFloat(0.0f);
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ tResourceID ChildId;
+    /* 0x08 */ int Mesh;
+    /* 0x0C */ float OffsetX;
+    /* 0x10 */ float OffsetY;
+    /* 0x14 */ float OffsetZ;
+    /* 0x18 */ WScriptNullType Null;
+};
+
 // The instance a script argument names, or the script's own instance.
 static inline tInstanceRecord* GetScriptInstance(const tResourceID& instId)
 {

@@ -6,6 +6,7 @@
 #include "common.h"
 #include "vector.h"
 #include "wscript/wscriptman.h"
+#include "wscript/wscriptnulltype.h"
 
 // The base of an object's physics modifiers. Size 0x8. Only what decompiled code uses is declared.
 class cPhysicsModifier {
@@ -28,6 +29,23 @@ struct tInstanceRecord;
 
 // The data of a script's add-boost command (PSP layout; its last member is a null placeholder). Size 0x24.
 struct tAddBoostData {
+    tAddBoostData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddBoostData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Type = 1;
+        BoostTime = unknownDefaultFloat(0.0f);
+        Drag = 0.1f;
+        MaxSpeed = 20.0f;
+        BoostX = unknownDefaultFloat(0.0f);
+        BoostY = unknownDefaultFloat(0.0f);
+        BoostZ = 1.0f;
+        Null = null;
+    }
+
     /* 0x00 */ tResourceID InstId;
     /* 0x04 */ int Type;
     /* 0x08 */ float BoostTime;
@@ -36,7 +54,7 @@ struct tAddBoostData {
     /* 0x14 */ float BoostX;
     /* 0x18 */ float BoostY;
     /* 0x1C */ float BoostZ;
-    /* 0x20 */ int Unknown20;
+    /* 0x20 */ WScriptNullType Null;
 };
 
 // A boost modifier's saved state (PSP layout). Size 0x30.
