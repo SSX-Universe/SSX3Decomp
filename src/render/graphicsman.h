@@ -236,7 +236,7 @@ public:
     virtual void UnknownVirtual06();
     virtual void UnknownVirtual07();
     virtual void SetDTV(bool dtv); // slot 8 (PSP name)
-    virtual void UnknownVirtual09();
+    virtual bool GetDTV(); // slot 9 (PSP name and order)
     virtual unsigned int GetScreenWidth();  // slot 10 (PSP name)
     virtual unsigned int GetScreenHeight(); // slot 11 (PSP name)
     virtual void SetScreenOffset(int x, int y); // slot 12 (retail vtable entry and PSP name)

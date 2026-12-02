@@ -8,14 +8,17 @@
 #include "fe/debugfe.h"
 #include "main/ssxapp.h"
 #include "main/loadscreens.h"
+#include "input/input.h"
 #include "render/font.h"
 #include "render/graphicsman.h"
 #include "render/depthfog.h"
+#include "render/2drender.h"
 #include "argb.h"
 #include "eamath.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
 #include "be/beintplayer.h"
+#include "be/beintcharacter.h"
 #include "bx/bigfile.h"
 #include "bx/bxstring.h"
 #include "network/commsystem.h"
@@ -34,6 +37,25 @@ extern const char D_0045CE20[];
 extern const char D_004A1298[];
 // "mc0:", in retail small data.
 extern const char D_004A12B0[];
+// The board names the debug menu shows (one on the PS2), indexed by CurrentHomo.
+extern const char* D_004A12E0[1];
+// Unnamed functions of the comm system (0x256088 is also called by cFEStateNetConfig).
+void func_00256088();
+void func_002560B0();
+
+#ifdef SKIP_ASM
+// PSP free functions, inlined on the PS2.
+static inline bool isSpace(char c)
+{
+    return c == ' ' || c == '\t' || c == '\n' || c == '\r';
+}
+
+static inline bool isFileChar(char c)
+{
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '.' ||
+           c == '-' || c == '/';
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", testWCBAMStartLocation__13cTrackFileMan13eBELocationID);
 #ifdef SKIP_ASM
@@ -164,6 +186,67 @@ int cTrackFileMan::getPrevLocation(int location, eBEGameMode mode)
 #endif
 
 INCLUDE_ASM("fe/debugfe", scanTrackIndex__13cTrackFileManPCc);
+#ifdef SKIP_ASM
+// Reads a list of track file names and adds each one the big file has.
+void cTrackFileMan::scanTrackIndex(const char* indexFile)
+{
+    int size;
+    char* buf = FILE_loadsizez(indexFile, &size, 0x100);
+    if (buf == 0) {
+        return;
+    }
+    char* p = buf;
+    while (true) {
+        while (p < buf + size && isSpace(*p)) {
+            p++;
+        }
+        if (p >= buf + size) {
+            break;
+        }
+        if (*p == '"' || *p == '\'') {
+            p++;
+        }
+        if (p >= buf + size) {
+            break;
+        }
+        char* start = p;
+        char* ext = 0;
+        while (true) {
+            while (p < buf + size && isFileChar(*p)) {
+                if (ext == 0 && *p == '.') {
+                    ext = p;
+                }
+                p++;
+            }
+            if ((p < buf + size && *p == '\\') || *p == ':') {
+                start = p + 1;
+                ext = 0;
+                p = start;
+            } else {
+                break;
+            }
+        }
+        if (ext == 0) {
+            ext = p;
+        }
+        if (p < buf + size && (*p == '"' || *p == '\'')) {
+            p++;
+        }
+        if (ext == start) {
+            continue;
+        }
+        cBXString name(start, ext - start);
+        if (checkLocation(name, name)) {
+            strcpy(LocationInfo[NumLocations].File, name);
+            strcpy(LocationInfo[NumLocations].BigFile, name);
+            LocationInfo[NumLocations].locationID = kLOCATION_DEBUG;
+            LocationInfo[NumLocations].bIsBAM = false;
+            NumLocations++;
+        }
+    }
+    MEM_free(buf);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", scanLocations__13cTrackFileMan);
 #ifdef SKIP_ASM
@@ -291,9 +374,9 @@ cBackgroundMan::~cBackgroundMan()
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017AC98__14cBackgroundMani);
+INCLUDE_ASM("fe/debugfe", setActiveImage__14cBackgroundMani);
 #ifdef SKIP_ASM
-bool cBackgroundMan::func_0017AC98(int image)
+bool cBackgroundMan::setActiveImage(int image)
 {
     if (image >= 0 && image < miNumImage) {
         miActiveImage = image;
@@ -330,6 +413,52 @@ bool cBackgroundMan::loadImages()
 #endif
 
 INCLUDE_ASM("fe/debugfe", renderImage__14cBackgroundMan);
+#ifdef SKIP_ASM
+// Draws the active background over the whole 640x480 screen.
+void cBackgroundMan::renderImage()
+{
+    if (miActiveImage >= 0 && miActiveImage < miNumImage) {
+        cGraphicsMan::TheGraphicsMan->PushViewport();
+        cGraphicsMan::TheGraphicsMan->PushView();
+        cGraphicsMan::TheGraphicsMan->PushDrawState();
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+        cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
+        cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+        // PSP tBxVertex; tUnknownMenuVertex has its layout.
+        tUnknownMenuVertex verts[4];
+        for (int i = 0; i < 4; i++) {
+            verts[i].A = 0x80;
+            verts[i].R = 0x80;
+            verts[i].G = 0x80;
+            verts[i].B = 0x80;
+            verts[i].Uv.z = 1.0f;
+        }
+        verts[0].Position = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+        verts[0].Uv.x = 0.0f;
+        verts[0].Uv.y = 0.0f;
+        verts[1].Position = t4Vector(640.0f, 0.0f, 0.0f, 1.0f);
+        verts[1].Uv.x = 1.0f;
+        verts[1].Uv.y = 0.0f;
+        verts[2].Position = t4Vector(0.0f, 480.0f, 0.0f, 1.0f);
+        verts[2].Uv.x = 0.0f;
+        verts[2].Uv.y = 1.0f;
+        verts[3].Position = t4Vector(640.0f, 480.0f, 0.0f, 1.0f);
+        verts[3].Uv.x = 1.0f;
+        verts[3].Uv.y = 1.0f;
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
+        cGraphicsMan::TheGraphicsMan->SetTexture(mpiImageTID[miActiveImage], 0);
+        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+        cGraphicsMan::TheGraphicsMan->PopDrawState();
+        cGraphicsMan::TheGraphicsMan->PopView();
+        cGraphicsMan::TheGraphicsMan->PopViewport();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", __16cDebugMenuScreen);
 #ifdef SKIP_ASM
@@ -407,8 +536,516 @@ INCLUDE_RODATA("fe/debugfe", D_0045CE48);
 INCLUDE_RODATA("fe/debugfe", D_0045CE60);
 
 INCLUDE_ASM("fe/debugfe", update__16cDebugMenuScreen);
+#ifdef SKIP_ASM
+// Starts the race (or the real front end) on advance, moves the selection up and down (skipping the network lines
+// while there is no connection), and changes the selected setting with left and right.
+void cDebugMenuScreen::update()
+{
+    if (SSXApp->getInput(0)->getState(kIS_FEAdvance)) {
+        func_0017D0A8();
+        if (SelectedItem == 14) {
+            SSXApp->UseRealFE = true;
+            SSXApp->setNextModule(new ("cPreFELoadScreen", 0x100, 0) cPreFELoadScreen);
+        } else {
+            SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
+        }
+    }
+    int key = static_cast<int>(SSXApp->getInput(0)->getValue(kIS_MenuKey));
+    if (key == 0 && CurrentBack == -1) {
+        SelectedItem = (SelectedItem - 1 + 15) % 15;
+        if (SelectedItem == 13) {
+            // Skip the lobby without a connection, and the network line too without the comm system.
+            if (!cCommSystem::mCommSystem) {
+                SelectedItem = (SelectedItem - 2 + 15) % 15;
+            } else if (cCommSystem::mNumNetConn <= 0) {
+                SelectedItem = (SelectedItem - 1 + 15) % 15;
+            }
+        }
+        return;
+    }
+    if (key == 1 && CurrentBack == -1) {
+        SelectedItem = (SelectedItem + 1) % 15;
+        if (SelectedItem == 12 && !cCommSystem::mCommSystem) {
+            SelectedItem = (SelectedItem + 2 + 15) % 15;
+        }
+        if (SelectedItem == 13 && (!cCommSystem::mCommSystem || cCommSystem::mNumNetConn <= 0)) {
+            SelectedItem = (SelectedItem + 1 + 15) % 15;
+        }
+        return;
+    }
+    {
+        switch (SelectedItem) {
+        case 0: {
+            cBENewRaceInterface* newRace =
+                static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
+            int path = newRace->getGamePath();
+            if (key == 3) {
+                path = (path + 1) % 3;
+                if (path == kGAMEPATH_WORLDCIRCUIT) {
+                    if (TrackFileMan.getNumWCBAMStartLocation()) {
+                        if (!TrackFileMan.isWCBAMStartLocation(currentLocation)) {
+                            currentLocation = TrackFileMan.getNextWCBAMStartLocation(currentLocation);
+                        }
+                        newRace->setLocationID(TrackFileMan.getLocationID(currentLocation));
+                    } else {
+                        path = (path + 1) % 3;
+                    }
+                }
+                setGamePath(path);
+            } else if (key == 2) {
+                path = (path + 2) % 3;
+                if (path == kGAMEPATH_WORLDCIRCUIT) {
+                    if (TrackFileMan.getNumWCBAMStartLocation()) {
+                        if (!TrackFileMan.isWCBAMStartLocation(currentLocation)) {
+                            currentLocation = TrackFileMan.getNextWCBAMStartLocation(currentLocation);
+                        }
+                        newRace->setLocationID(TrackFileMan.getLocationID(currentLocation));
+                    } else {
+                        path = (path + 2) % 3;
+                    }
+                }
+                setGamePath(path);
+            }
+            bool moved = false;
+            eBEGameMode mode = newRace->getGameMode();
+            do {
+                while (!newRace->setGameMode(mode)) {
+                    mode = static_cast<eBEGameMode>((mode + 1) % 7);
+                }
+                if (!TrackFileMan.legalTrackMode(currentLocation, mode)) {
+                    moved = true;
+                    currentLocation = TrackFileMan.getNextLocation(currentLocation, mode);
+                }
+            } while (currentLocation < 0);
+            if (moved) {
+                newRace->setLocationID(TrackFileMan.getLocationID(currentLocation));
+                if (!TrackFileMan.isBAMLocation(currentLocation)) {
+                    cBENewRaceInterface::bIsBamLocation = false;
+                }
+                if (cBENewRaceInterface::newRace.iLocationIdx == kLOCATION_DEBUG) {
+                    newRace->setDebugLocationFile(TrackFileMan.getLocationFile(currentLocation));
+                }
+            }
+            newRace->submit();
+            int event = newRace->getGameEvent();
+            if (!newRace->setGameEvent(static_cast<eBEGameEvent>(event))) {
+                for (event = (event + 1) % 14; !newRace->setGameEvent(static_cast<eBEGameEvent>(event));
+                     event = (event + 1) % 14) {
+                }
+                newRace->submit();
+            }
+            int numAI = newRace->getAIRiders_Num();
+            int maxAI = getMaxAIRiders(newRace->getGamePath(), newRace->getGameMode(),
+                                       static_cast<eBEGameEvent>(newRace->getGameEvent()));
+            if (numAI > maxAI) {
+                newRace->setNumberAI(maxAI);
+                newRace->submit();
+            }
+            break;
+        }
+        case 1: {
+            cBENewRaceInterface* newRace =
+                static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
+            if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
+                newRace->setGameMode(kGAMEMODE_HALFPIPE);
+                newRace->setNumberAI(0);
+                newRace->submit();
+            } else {
+                eBEGameMode mode = newRace->getGameMode();
+                if (key == 3 || key == 2) {
+                    bool moved = false;
+                    do {
+                        do {
+                            if (key == 3) {
+                                mode = static_cast<eBEGameMode>((mode + 1) % 7);
+                            } else if (key == 2) {
+                                mode = static_cast<eBEGameMode>((mode + 6) % 7);
+                            }
+                        } while (!newRace->setGameMode(mode));
+                        if (!TrackFileMan.legalTrackMode(currentLocation, mode)) {
+                            moved = true;
+                            currentLocation = TrackFileMan.getNextLocation(currentLocation, mode);
+                        }
+                    } while (currentLocation < 0);
+                    if (moved) {
+                        newRace->setLocationID(TrackFileMan.getLocationID(currentLocation));
+                        if (!TrackFileMan.isBAMLocation(currentLocation)) {
+                            cBENewRaceInterface::bIsBamLocation = false;
+                        }
+                        if (cBENewRaceInterface::newRace.iLocationIdx == kLOCATION_DEBUG) {
+                            newRace->setDebugLocationFile(TrackFileMan.getLocationFile(currentLocation));
+                        }
+                    }
+                    newRace->submit();
+                    int event = newRace->getGameEvent();
+                    if (!newRace->setGameEvent(static_cast<eBEGameEvent>(event))) {
+                        for (event = (event + 1) % 14; !newRace->setGameEvent(static_cast<eBEGameEvent>(event));
+                             event = (event + 1) % 14) {
+                        }
+                        newRace->submit();
+                    }
+                    int numAI = newRace->getAIRiders_Num();
+                    int maxAI = getMaxAIRiders(newRace->getGamePath(), newRace->getGameMode(),
+                                               static_cast<eBEGameEvent>(newRace->getGameEvent()));
+                    if (numAI > maxAI) {
+                        newRace->setNumberAI(maxAI);
+                        newRace->submit();
+                    }
+                }
+            }
+            break;
+        }
+        case 2: {
+            cBENewRaceInterface* newRace =
+                static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
+            int event = newRace->getGameEvent();
+            if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
+                newRace->setGameMode(kGAMEMODE_HALFPIPE);
+                newRace->setNumberAI(0);
+            } else if (key == 3 || key == 2) {
+                do {
+                    if (key == 3) {
+                        event = (event + 1) % 14;
+                    } else if (key == 2) {
+                        event = (event + 13) % 14;
+                    }
+                } while (!newRace->setGameEvent(static_cast<eBEGameEvent>(event)));
+            }
+            newRace->submit();
+            int numAI = newRace->getAIRiders_Num();
+            int maxAI = getMaxAIRiders(newRace->getGamePath(), newRace->getGameMode(),
+                                       static_cast<eBEGameEvent>(newRace->getGameEvent()));
+            if (numAI > maxAI) {
+                newRace->setNumberAI(maxAI);
+                newRace->submit();
+            }
+            break;
+        }
+        case 3: {
+            cBENewRaceInterface* newRace =
+                static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
+            cBENewPlayerInterface* newPlayer =
+                static_cast<cBENewPlayerInterface*>(SSXApp->getBE()->getInterface(kInt_Newplayer));
+            bool firstTime = newPlayer->isFirstTimeWC(0);
+            if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT && (key == 3 || key == 2)) {
+                if (key == 3) {
+                    firstTime = true;
+                } else if (key == 2) {
+                    firstTime = false;
+                }
+                newPlayer->setIsFirstTimeWC(0, firstTime);
+                newPlayer->setFirstTimeOnTrack(firstTime, 0, kLOCATION_ABC1);
+                newPlayer->submit();
+            }
+            break;
+        }
+        case 4: {
+            cBENewRaceInterface* newRace =
+                static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
+            if (key == 3 || key == 2) {
+                if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
+                    if (key == 3) {
+                        currentLocation = TrackFileMan.getNextWCBAMStartLocation(currentLocation);
+                    } else if (key == 2) {
+                        currentLocation = TrackFileMan.getPrevWCBAMStartLocation(currentLocation);
+                    }
+                } else {
+                    eBEGameMode mode = newRace->getGameMode();
+                    do {
+                        if (key == 3) {
+                            currentLocation = TrackFileMan.getNextLocation(currentLocation, newRace->getGameMode());
+                        } else {
+                            currentLocation = TrackFileMan.getPrevLocation(currentLocation, newRace->getGameMode());
+                        }
+                        if (currentLocation >= 0) {
+                            break;
+                        }
+                        do {
+                            mode = static_cast<eBEGameMode>((mode + 1) % 7);
+                        } while (!newRace->setGameMode(mode));
+                    } while (currentLocation < 0);
+                    newRace->submit();
+                }
+                newRace->setLocationID(TrackFileMan.getLocationID(currentLocation));
+                if (!TrackFileMan.isBAMLocation(currentLocation)) {
+                    cBENewRaceInterface::bIsBamLocation = false;
+                }
+                if (cBENewRaceInterface::newRace.iLocationIdx == kLOCATION_DEBUG) {
+                    newRace->setDebugLocationFile(TrackFileMan.getLocationFile(currentLocation));
+                }
+                newRace->submit();
+            }
+            break;
+        }
+        case 7:
+            // The PS2 has one board (homo) type, so both directions wrap to it.
+            if (key == 3) {
+                CurrentHomo = (CurrentHomo + 1) % 1;
+            } else if (key == 2) {
+                CurrentHomo = (CurrentHomo + 1 - 1) % 1;
+            }
+            SSXApp->getBE()->setHomoType(CurrentHomo);
+            break;
+        case 5: {
+            cBENewPlayerInterface* newPlayer =
+                static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+            if (key == 3) {
+                CurrentChar = (CurrentChar + 1) % 10;
+            } else if (key == 2) {
+                CurrentChar = (CurrentChar + 9) % 10;
+            }
+            newPlayer->setPlayerCharID(0, CurrentChar);
+            newPlayer->submit();
+            break;
+        }
+        case 6: {
+            if (key == 3 || key == 2) {
+                CurrentMap = !CurrentMap;
+            }
+            cBENewPlayerInterface* newPlayer =
+                static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+            newPlayer->setControllerMapping(0, CurrentMap);
+            newPlayer->submit();
+            break;
+        }
+        case 8: {
+            cBENewRaceInterface* newRace =
+                static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
+            int number = newRace->getAIRiders_Num();
+            int maxAI = getMaxAIRiders(newRace->getGamePath(), newRace->getGameMode(),
+                                       static_cast<eBEGameEvent>(newRace->getGameEvent()));
+            if (maxAI < number) {
+                number = maxAI;
+            }
+            do {
+                if (key == 3) {
+                    number = (newRace->getAIRiders_Num() + 1) % (maxAI + 1);
+                } else if (key == 2) {
+                    number = (newRace->getAIRiders_Num() + maxAI) % (maxAI + 1);
+                }
+            } while (!newRace->setNumberAI(number) && (key == 3 || key == 2));
+            newRace->submit();
+            break;
+        }
+        case 9:
+            if (key == 3) {
+                CurrentBack = (CurrentBack + 2) % (BackgroundMan.getNumImages() + 1) - 1;
+            } else if (key == 2) {
+                CurrentBack = (CurrentBack + BackgroundMan.getNumImages() + 1) % (BackgroundMan.getNumImages() + 1) - 1;
+            }
+            BackgroundMan.setActiveImage(CurrentBack);
+            break;
+        case 10:
+            if (key == 3 || key == 2) {
+                cGraphicsMan::TheGraphicsMan->SetDTV(!cGraphicsMan::TheGraphicsMan->GetDTV());
+            }
+            break;
+        case 11:
+            if (key == 3) {
+                Unknown8C34 = (Unknown8C34 + 1) % cAudioInterface::bxAudio()->Unknown6234;
+            } else if (key == 2) {
+                int count = cAudioInterface::bxAudio()->Unknown6234;
+                Unknown8C34 = (Unknown8C34 + count - 1) % cAudioInterface::bxAudio()->Unknown6234;
+            } else {
+                break;
+            }
+            cAudioInterface::bxAudio()->func_00289520(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
+            break;
+        case 12: {
+            if (key == 6) {
+                if (Unknown8C44 == 3) {
+                    func_00256088();
+                }
+                if (Unknown8C44 == 4) {
+                    func_002560B0();
+                }
+            }
+            if (!cCommSystem::mCommSystem) {
+                return;
+            }
+            if (key == 3) {
+                Unknown8C44++;
+                if (cCommSystem::mNumNetConn <= 0 && (Unknown8C44 == 1 || Unknown8C44 == 2)) {
+                    Unknown8C44 = 3;
+                }
+            } else if (key == 2) {
+                Unknown8C44--;
+                if (cCommSystem::mNumNetConn <= 0 && (Unknown8C44 == 1 || Unknown8C44 == 2)) {
+                    Unknown8C44 = 0;
+                }
+            }
+            if (Unknown8C44 > 4) {
+                Unknown8C44 = 0;
+            }
+            if (Unknown8C44 < 0) {
+                Unknown8C44 = 4;
+            }
+            cBENetworkInterface* network =
+                static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+            cBENetworkInterface::networkOpt.bIsNetworkGame = Unknown8C44 != 0 && Unknown8C44 < 3;
+            cBENetworkInterface::networkOpt.bIsHost = Unknown8C44 == 1;
+            network->submit();
+            if (Unknown8C44 != 0) {
+                if (Unknown8C44 != 3) {
+                    bool idle = cCommSystem::mCommSystem->mNetConnState == 1;
+                    if (idle) {
+                        cCommSystem::mCommSystem->netConnConnect(0);
+                        while (cCommSystem::mCommSystem->mNetConnState == 3 ||
+                               cCommSystem::mCommSystem->mNetConnState == 4) {
+                            cCommSystem::mCommSystem->update();
+                            SYNCTASK_run(0);
+                            THREAD_yieldticks(1);
+                        }
+                    }
+                }
+            } else {
+                bool idle = cCommSystem::mCommSystem->mNetConnState == 1;
+                if (!idle) {
+                    cCommSystem::mCommSystem->netConnDisconnect();
+                }
+            }
+            break;
+        }
+        case 13:
+            if (!cCommSystem::mCommSystem || cCommSystem::mNumNetConn <= 0) {
+                return;
+            }
+            if (key == 6) {
+                SSXApp->DebugFE->ActiveScreen = SSXApp->DebugFE->Screens[1];
+            }
+            break;
+        case 14:
+            break;
+        }
+    }
+    if (key == 3 || key == 2) {
+        cBENewPlayerInterface* newPlayer =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        CurrentHomo = SSXApp->getBE()->HomoType;
+        CurrentChar = newPlayer->getPlayerCharID(0);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", draw__16cDebugMenuScreen);
+#ifdef SKIP_ASM
+// Lists the race settings, highlighting the selected line, or shows the chosen background instead.
+void cDebugMenuScreen::draw()
+{
+    if (BackgroundMan.getActiveImage() >= 0) {
+        BackgroundMan.renderImage();
+    } else {
+        cFont* font = SSXApp->DebugFE->Font;
+        cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        cBECharacterInterface* character =
+            static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+        cBENewPlayerInterface* newPlayer =
+            static_cast<cBENewPlayerInterface*>(SSXApp->getBE()->getInterface(kInt_Newplayer));
+        font->setScale(1.0f, 1.0f);
+        float lineHeight = font->getMaxCharHeight();
+        tARGB selected(1.0f, 200.0f * (1.0f / 255.0f), 0.0f, 0.0f);
+        tARGB normal(1.0f, 200.0f * (1.0f / 255.0f), 200.0f * (1.0f / 255.0f), 200.0f * (1.0f / 255.0f));
+        tARGB disabled(1.0f, 100.0f * (1.0f / 255.0f), 100.0f * (1.0f / 255.0f), 100.0f * (1.0f / 255.0f));
+        float y = 20.0f;
+
+        font->setColor(SelectedItem == 0 ? selected : normal);
+        font->text(60.0f, y, "Game Path: ");
+        font->righttext(580.0f, y, newRace->getPathName());
+        y += lineHeight;
+
+        font->setColor(SelectedItem == 1 ? selected : normal);
+        font->text(60.0f, y, "Game Mode: ");
+        font->righttext(580.0f, y, newRace->getModeName());
+        y += lineHeight;
+
+        font->setColor(SelectedItem == 2 ? selected : normal);
+        font->text(60.0f, y, "Game Event: ");
+        font->righttext(580.0f, y, newRace->getEventName());
+        y += lineHeight;
+
+        font->setColor(SelectedItem == 3 ? selected : normal);
+        font->text(60.0f, y, "1st Time WC Flag: ");
+        font->righttextf(580.0f, y, "%d", newPlayer->isFirstTimeWC(0));
+        y += lineHeight;
+
+        char track[128];
+        if (cBENewRaceInterface::bIsBamLocation) {
+            sprintf(track, "%s (%s-%s)", newRace->getLocation()->locationName, newRace->getLocation()->bigfileName,
+                    newRace->getLocation()->fileName);
+        } else {
+            sprintf(track, "%s (%s)", newRace->getLocation()->fileName, newRace->getLocation()->fileName);
+        }
+        font->setColor(SelectedItem == 4 ? selected : normal);
+        font->text(60.0f, y, "Track: ");
+        font->righttext(580.0f, y, track);
+        y += lineHeight;
+
+        font->setColor(SelectedItem == 5 ? selected : normal);
+        font->text(60.0f, y, "Character: ");
+        font->righttext(580.0f, y, character->getName(0));
+        y += lineHeight;
+
+        font->setColor(SelectedItem == 6 ? selected : normal);
+        font->text(60.0f, y, "Control Map: ");
+        font->righttextf(580.0f, y, "%d", newPlayer->getControllerMapping(0));
+        y += lineHeight;
+
+        font->setColor(SelectedItem == 7 ? selected : normal);
+        font->text(60.0f, y, "Board: ");
+        font->righttext(580.0f, y, D_004A12E0[CurrentHomo]);
+        y += lineHeight;
+
+        font->setColor(SelectedItem == 8 ? selected : normal);
+        font->text(60.0f, y, "Number of AI riders: ");
+        font->righttextf(580.0f, y, "%d", newRace->getAIRiders_Num());
+        y += lineHeight;
+
+        font->setColor(SelectedItem == 9 ? selected : normal);
+        font->text(60.0f, y, "Screen Calibration: ");
+        font->righttextf(580.0f, y, "%d", CurrentBack);
+        y += lineHeight;
+
+        font->setColor(SelectedItem == 10 ? selected : normal);
+        font->text(60.0f, y, "HDTV: ");
+        font->righttextf(580.0f, y, "%s", cGraphicsMan::TheGraphicsMan->GetDTV() ? "On (480p)" : "Off (NTSC)");
+        y += lineHeight;
+
+        font->setColor(SelectedItem == 11 ? selected : normal);
+        font->text(60.0f, y, "Playlist: ");
+        font->righttextf(580.0f, y, "%s", cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
+        y += lineHeight;
+
+        unsigned int address = 0;
+        if (cCommSystem::mCommSystem) {
+            cCommSystem::mCommSystem->netConnLocalAddr(&address);
+        }
+        char ip[32];
+        sprintf(ip, "%d.%d.%d.%d", address >> 24, (address >> 16) & 0xFF, (address >> 8) & 0xFF, address & 0xFF);
+        const char* netModes[5] = { "Disabled", "Host", "Join", "NetGui", "DNAS" };
+        if (cCommSystem::mCommSystem) {
+            font->setColor(SelectedItem == 12 ? selected : normal);
+        } else {
+            font->setColor(SelectedItem == 12 ? selected : disabled);
+        }
+        font->textf(60.0f, y, "Network: %s", ip);
+        font->righttextf(580.0f, y, "%s", netModes[Unknown8C44]);
+        y += lineHeight;
+        y += 5.0f;
+
+        font->setColor(SelectedItem == 13 ? selected : disabled);
+        font->centertextf(320.0f, y, "Lobby");
+        font->setColor(SelectedItem == 14 ? selected : normal);
+        font->centertextf(320.0f, y + lineHeight, "Real Front End");
+
+        if (SSXApp->LoadingModule == 0) {
+            font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.0f));
+            font->centertext(320.0f, 420.0f, "press <start> to play");
+        }
+        font->setColor(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
+        font->textf(60.0f, 420.0f, 0.5f, 0.5f, "Anims: %d", 7);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", setGamePath__16cDebugMenuScreeni);
 #ifdef SKIP_ASM
@@ -423,9 +1060,9 @@ void cDebugMenuScreen::setGamePath(int path)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017D0A8__Fv);
+INCLUDE_ASM("fe/debugfe", func_0017D0A8__16cDebugMenuScreen);
 #ifdef SKIP_ASM
-void func_0017D0A8()
+void cDebugMenuScreen::func_0017D0A8()
 {
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     if (network->getIsNetworkGame()) {
@@ -1123,7 +1760,174 @@ INCLUDE_RODATA("fe/debugfe", D_0045D428);
 
 INCLUDE_RODATA("fe/debugfe", D_0045D438);
 
-INCLUDE_ASM("fe/debugfe", func_0017E5C8);
+INCLUDE_ASM("fe/debugfe", draw__17cDebugLobbyScreen);
+#ifdef SKIP_ASM
+// Shows what the lobby is doing (or the error and its text, or the challenge's details), the open menu and, once
+// connected, this machine's address.
+void cDebugLobbyScreen::draw()
+{
+    cFont* font = SSXApp->DebugFE->Font;
+    switch (Unknown0004) {
+    case 0:
+    case 1:
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 200.0f, "Connecting to network");
+        break;
+    case 2:
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 200.0f, "Connecting to lobby");
+        break;
+    case 4:
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 200.0f, "Creating account");
+        break;
+    case 5:
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 200.0f, "Authenticating account");
+        break;
+    case 8:
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 200.0f, "Creating Persona");
+        break;
+    case 9:
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 200.0f, "Deleting Persona");
+        break;
+    case 7:
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 200.0f, "Selecting Persona");
+        break;
+    case 11:
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 200.0f, "Selecting Room");
+        break;
+    case 13:
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 100.0f, "Waiting for reponse");
+        break;
+    case 17:
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 100.0f, "Challenge Declined!");
+        break;
+    case 18: {
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 100.0f, "Error Connecting!");
+        font->setScale(0.8f, 0.8f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
+        font->centertext(320.0f, 150.0f, D_004A3028->func_00260E50(Unknown1C14));
+        break;
+    }
+    case 19: {
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 100.0f, "Disconnected from server!");
+        font->setScale(0.8f, 0.8f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
+        font->centertext(320.0f, 150.0f, D_004A3028->func_00260E50(Unknown1C14));
+        break;
+    }
+    case 20: {
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 100.0f, "Error Creating Account!");
+        font->setScale(0.8f, 0.8f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
+        font->centertext(320.0f, 150.0f, D_004A3028->func_00260E50(Unknown1C14));
+        break;
+    }
+    case 22: {
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 100.0f, "Persona Error!");
+        font->setScale(0.8f, 0.8f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
+        font->centertext(320.0f, 150.0f, D_004A3028->func_00260E50(Unknown1C14));
+        break;
+    }
+    case 21: {
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 100.0f, "Error Authenticating Account!");
+        font->setScale(0.8f, 0.8f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
+        font->centertext(320.0f, 150.0f, D_004A3028->func_00260E50(Unknown1C14));
+        break;
+    }
+    case 23: {
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 100.0f, "Error Entering room!");
+        font->setScale(0.8f, 0.8f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
+        font->centertext(320.0f, 150.0f, D_004A3028->func_00260E50(Unknown1C14));
+        break;
+    }
+    case 24: {
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 100.0f, "Error Issueing Challenge!");
+        font->setScale(0.8f, 0.8f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
+        font->centertext(320.0f, 150.0f, D_004A3028->func_00260E50(Unknown1C14));
+        break;
+    }
+    case 16: {
+        font->setScale(1.5f, 1.5f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.2f, 0.2f));
+        font->centertext(320.0f, 100.0f, "Play Game!");
+        font->setScale(0.7f, 0.7f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.6f));
+        float y = 200.0f;
+        font->text(110.0f, y, "Game:");
+        font->righttext(530.0f, y, D_004A3028->Unknown88);
+        y += 20.0f;
+        font->text(110.0f, y, "Opponent:");
+        font->righttext(530.0f, y, D_004A3028->Unknown98);
+        y += 20.0f;
+        font->text(110.0f, y, "Host/Client:");
+        font->righttext(530.0f, y, D_004A3028->UnknownB4 ? "Host" : "Client");
+        y += 20.0f;
+        font->text(110.0f, y, "Host Address:");
+        unsigned int host = D_004A3028->UnknownA8;
+        font->righttextf(530.0f, y, "%d.%d.%d.%d", host >> 24, (host >> 16) & 0xFF, (host >> 8) & 0xFF, host & 0xFF);
+        y += 20.0f;
+        font->text(110.0f, y, "Client Address:");
+        unsigned int client = D_004A3028->UnknownAC;
+        font->righttextf(530.0f, y, "%d.%d.%d.%d", client >> 24, (client >> 16) & 0xFF, (client >> 8) & 0xFF,
+                         client & 0xFF);
+        y += 20.0f;
+        font->text(110.0f, y, "Seed:");
+        font->righttextf(530.0f, y, "%d", D_004A3028->UnknownB0);
+        break;
+    }
+    }
+    font->setScale(0.9f, 0.9f);
+    cMenu* menu = MenuSys.MenuDepth > 0 ? MenuSys.MenuStack[MenuSys.MenuDepth - 1] : 0;
+    if (menu) {
+        MenuSys.render();
+    }
+    bool connected = cCommSystem::mCommSystem->mNetConnState == 5;
+    if (connected) {
+        unsigned int address;
+        cCommSystem::mCommSystem->netConnLocalAddr(&address);
+        font->setScale(0.8f, 0.8f);
+        font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.2f));
+        font->centertextf(320.0f, 420.0f, "%d.%d.%d.%d", address >> 24, (address >> 16) & 0xFF, (address >> 8) & 0xFF,
+                          address & 0xFF);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", update__10cHeartBeat);
 #ifdef SKIP_ASM
@@ -1150,6 +1954,24 @@ void cHeartBeat::update()
 #endif
 
 INCLUDE_ASM("fe/debugfe", draw__10cHeartBeati);
+#ifdef SKIP_ASM
+// Draws the trail oldest first, fading in as it gets newer, then the current point.
+void cHeartBeat::draw(int textureId)
+{
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 3, 13);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
+    t2Vector size(6.0f, 6.0f);
+    cGraphicsMan::TheGraphicsMan->SetTexture(textureId, 0);
+    for (int i = 1; i < 64; i++) {
+        const t2Vector& point = History[(HistoryIdx + i) % 64];
+        float t = i / 64.0f;
+        D_004A28AC->drawRect(point - 0.5f * size, point + 0.5f * size,
+                             tARGB(t * t * 0.15f, 0.5f, t * 0.2f + 0.3f, t * (t * 0.5f)), 0.0f);
+    }
+    D_004A28AC->drawRect(History[HistoryIdx] - size, History[HistoryIdx] + size, tARGB(0.5f, 0.25f, 0.25f, 0.5f), 0.0f);
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", __8cDebugFE);
 #ifdef SKIP_ASM
