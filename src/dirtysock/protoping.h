@@ -7,6 +7,7 @@ extern "C" {
 
 typedef struct ProtoPingRefT ProtoPingRefT;
 
+ProtoPingRefT* ProtoPingCreate(void);
 void ProtoPingDestroy(ProtoPingRefT* ref);
 int ProtoPingRequestServer(ProtoPingRefT* ref, unsigned int address, const char* data, int length);
 

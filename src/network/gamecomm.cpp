@@ -13,6 +13,11 @@
 #include "eamath.h"
 #include "be/be.h"
 #include "be/beintnetwork.h"
+#include "be/beintplayer.h"
+#include "be/berules.h"
+#include "bx/bxutil.h"
+#include "main/gamemode.h"
+#include <string.h>
 #include "thread.h"
 #include "realmem.h"
 
@@ -36,6 +41,96 @@ void cGameComm::destroy()
 #endif
 
 INCLUDE_ASM("network/gamecomm", __9cGameCommii);
+#ifdef SKIP_ASM
+cGameComm::cGameComm(int playerID, int numPlayers)
+{
+    mChannel = playerID;
+    mNumPlayers = numPlayers;
+    setState(kGameComm_Init);
+    mSyncDataSize = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network))->getSyncDataSize();
+    mWaitingTimer = 30;
+    mPauseTimeout = -1;
+    mLoading = true;
+    mConnected = true;
+    mBEBuffer = 0;
+    m_bInGame = true;
+    mCheating[0] = 0;
+    mCheating[1] = 0;
+    mSyncInputDelay = 0;
+    Unknown02C = 0;
+    mOverlayTimeout = -1;
+    mAlone = false;
+    mGameStartGate = false;
+    mRaceInProgress = false;
+    mWaitingMessage = false;
+    mCommError = false;
+    mCommErrorWasSignificant = false;
+    Unknown094 = 0;
+    mRemoteExitGame = false;
+    mRemoteEndGame = false;
+    Unknown090 = 0;
+    Unknown09C = 1;
+    mLocalFinishedRace = false;
+    mRemoteFinishedRace = false;
+    Unknown0B0 = 0;
+    Unknown0A8 = 0;
+    Unknown098 = 0;
+    mPauseCount[0] = 0;
+    mPauseCount[1] = 0;
+    Unknown054[0] = 0;
+    Unknown054[1] = 0;
+    mAsyncReadData = 0;
+    mAsyncWriteData = 0;
+    mAsyncReadSize = 0;
+    mNetLatency[0] = SSXApp->TimerPeriod;
+    mNetLatency[1] = SSXApp->TimerPeriod;
+    mNumSamples = 3;
+    mLatency = SSXApp->TimerPeriod;
+    mError = false;
+    mDisplayError = 0;
+    mLocalDisconnected = false;
+    mRemoteDisconnected = false;
+    mPacketCache = 0;
+    mPauseMenu[0] = false;
+    mPauseMenu[1] = false;
+    mSyncWaitComplete = false;
+    mDesync = false;
+    mUnPauseFlag = 0;
+    mUnPauseTimer = 0;
+    Unknown0B4 = 0;
+    mNumPings = 0;
+    Unknown0BC = 0;
+    mPingAddress = 0;
+    for (int i = 3; i >= 0; i--) {
+        mPingIDs[i] = 0;
+    }
+    Unknown034 = SSXApp->TimerTick / SSXApp->TimerHz;
+    LocalEndSec = 0;
+    Unknown03C = 0;
+    mPingTimer = 0;
+    mPing = 0;
+    Unknown13C = 0;
+    tGameCommQueue* queue = mReadQueue;
+    tGameCommPacket** packets = mReadQueue[0].mQueue;
+    for (int i = 3; i >= 0; i--) {
+        queue->mHead = 0;
+        queue->mTail = 0;
+        MEM_fill(packets, 0, 0x80);
+        packets += 34;
+        queue++;
+    }
+    mWriteQueue.mHead = 0;
+    mWriteQueue.mTail = 0;
+    MEM_fill(mWriteQueue.mQueue, 0, sizeof(mWriteQueue.mQueue));
+    Unknown400 = 0;
+    Unknown404 = 0;
+    Unknown40C = -1;
+    Unknown408 = -1;
+    MEM_fill(Unknown410, 0, sizeof(Unknown410));
+    MEM_fill(Unknown500, 0, sizeof(Unknown500));
+    mPing = ProtoPingCreate();
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", _$_9cGameComm);
 #ifdef SKIP_ASM
@@ -618,6 +713,56 @@ void cGameComm::func_002583A8(unsigned int address, int seconds)
 #endif
 
 INCLUDE_ASM("network/gamecomm", syncGame__9cGameComm);
+#ifdef SKIP_ASM
+// Exchanges the session settings with the other machine and waits for the state machine to reach the end (state 14).
+void cGameComm::syncGame()
+{
+    cBENetworkInterface* network =
+        static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
+    mBEBuffer = new ("bebuffer", 0x100, 0) char[mSyncDataSize];
+    network->preInitBE();
+    if (cBENetworkInterface::networkOpt.bIsHost) {
+        MEM_fill(mSync[0].Version, 0, sizeof(mSync[0].Version));
+        strncpy(mSync[0].Version, "NA_R_F004", 15);
+        mSync[0].Broadband = cCommSystem::mCommSystem->mBroadBand;
+        network->getSyncData(0, mBEBuffer);
+        network->setSyncData(0, mBEBuffer);
+    } else {
+        cBERules::func_0014F898();
+        MEM_fill(mSync[1].Version, 0, sizeof(mSync[1].Version));
+        strncpy(mSync[1].Version, "NA_R_F004", 15);
+        mSync[1].Broadband = cCommSystem::mCommSystem->mBroadBand;
+        network->getSyncData(1, mBEBuffer);
+        network->setSyncData(1, mBEBuffer);
+        cBENewPlayerInterface* player =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        player->setPlayerCtrlID(1, player->getPlayerCtrlID(0));
+        player->submit();
+    }
+    unsigned int* seed = mAIRandSeed;
+    AIgetseed(seed);
+    while (mState != kGameComm_GameActive && !mError) {
+        update();
+        THREAD_yieldticks(1);
+    }
+    delete[] mBEBuffer;
+    mNumSamples = 3;
+    mBEBuffer = 0;
+    if (!mError) {
+        network->postInitBE();
+        AIsetseed(seed);
+        GMsrand(AIrand());
+        cBENetworkInterface::networkOpt.fLatency = mLatency;
+        if (mSync[0].Broadband && mSync[1].Broadband) {
+            mNumSamples = 2;
+        }
+        if (!mError && strncmp(mSync[0].Version, mSync[1].Version, 9)) {
+            setCommError();
+            displayError();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", syncWait__9cGameComm);
 #ifdef SKIP_ASM
