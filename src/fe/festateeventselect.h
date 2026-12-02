@@ -10,6 +10,7 @@ class cFEStateEventSelect : public cFEState {
 public:
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual bool onGainTransition(bool gained);
 
     /* 0x48 */ cUITemplate_MAP mMap;
 };
