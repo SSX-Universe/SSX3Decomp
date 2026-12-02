@@ -73,6 +73,8 @@ extern const char D_004A3608[];
 
 // FrontEndLoad's config file (a name, small data), its section and key names, and the front end's music.
 extern const char* D_004A3554;
+// InGameLoad's crowd config file, "data/config/crowd.inf" (small data, unnamed).
+extern const char* D_004A3558;
 extern const char D_004828C0[]; // "BASEPATH"
 extern const char D_004A3570[];
 extern const char D_004A3578[];
@@ -341,6 +343,92 @@ void cSSXAudio::FrontEndPurge()
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", InGameLoad__9cSSXAudio);
+#ifdef SKIP_ASM
+// Loads the in-game banks: each WORLD section of the bank list names its banks by slot (MAIN, BOARD, ...).
+void cSSXAudio::InGameLoad()
+{
+    char world[0x40];
+    strcpy(world, "WORLD");
+    InitSoundLevels(static_cast<eGameAudioStates>(1));
+    (*Unknown118)->ASYNCSYS_Init(0, 0);
+    strcpy(Unknown5838, "");
+    Unknown5878 = 0;
+    char basePath[0x80];
+    tUnknownConfigFile file(D_004A3554, 0x100);
+    file.rewind();
+    if (file.func_002A7BF8(D_004A3570)) {
+        while (!file.func_002A7F90()) {
+            if (!strcasecmp(file.func_002A7DA0(), D_004828C0)) {
+                file.func_002A7FF8(D_004828C0, basePath);
+            }
+        }
+    }
+    char path[0x80];
+    char name[0x60];
+    char bankFile[0x70];
+    file.rewind();
+    const char* section;
+    while ((section = file.func_002A7B08()) != 0) {
+        if (strcmp(section, world)) {
+            continue;
+        }
+        strcpy(path, basePath);
+        strcpy(Unknown587C, path);
+        while (!file.func_002A7F90()) {
+            const char* key = file.func_002A7DA0();
+            file.func_002A7FF8(D_004828C0, path);
+            if (!strcasecmp(key, D_004A3580)) {
+                file.func_002A7FF8(D_004A3580, name);
+                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                (*Unknown118)->BANK_SyncLoad(0, bankFile, 0);
+            } else if (!strcasecmp(key, "BOARD")) {
+                file.func_002A7FF8("BOARD", name);
+                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                (*Unknown118)->BANK_SyncLoad(1, bankFile, 0);
+            } else if (!strcasecmp(key, "SPUBOARD")) {
+                file.func_002A7FF8("SPUBOARD", name);
+                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                (*Unknown118)->BANK_SyncLoad(16, bankFile, 0);
+            } else if (!strcasecmp(key, "CROWD")) {
+                file.func_002A7FF8("CROWD", name);
+                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                (*Unknown118)->BANK_SyncLoad(5, bankFile, 0);
+            } else if (!strcasecmp(key, "AUX")) {
+                file.func_002A7FF8("AUX", name);
+                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                (*Unknown118)->BANK_SyncLoad(6, bankFile, 0);
+            } else if (!strcasecmp(key, "TRICKY")) {
+                file.func_002A7FF8("TRICKY", name);
+                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                (*Unknown118)->BANK_SyncLoad(7, bankFile, 0);
+            } else if (!strcasecmp(key, "MOUNTAIN")) {
+                file.func_002A7FF8("MOUNTAIN", name);
+                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                (*Unknown118)->BANK_SyncLoad(2, bankFile, 0);
+            } else if (!strcasecmp(key, "TRANSPORT")) {
+                file.func_002A7FF8("TRANSPORT", name);
+                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                (*Unknown118)->BANK_SyncLoad(4, bankFile, 0);
+            } else if (!strcasecmp(key, "LAND")) {
+                file.func_002A7FF8("LAND", name);
+                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                (*Unknown118)->BANK_SyncLoad(10, bankFile, 0);
+            }
+        }
+    }
+    (*Unknown118)->BANK_AllocMem(3, 0x19000, 0, 0);
+    (*Unknown118)->BANK_AllocMem(12, 0x6A400, 0, 0);
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    // One crowd instance per view: two in multiplayer.
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
+        reinterpret_cast<cCrowdSys*>(this)->func_002A6D78(D_004A3558, world, 2, 5);
+    } else {
+        reinterpret_cast<cCrowdSys*>(this)->func_002A6D78(D_004A3558, world, 1, 5);
+    }
+    func_0029F3F8(0);
+    Unknown627C = 1;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", InGameInit__9cSSXAudio);
 #ifdef SKIP_ASM

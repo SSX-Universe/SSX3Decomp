@@ -178,9 +178,9 @@ INCLUDE_RODATA("sound/ssxSpeech", D_00482F38);
 
 INCLUDE_RODATA("sound/ssxSpeech", D_00482F48);
 
-INCLUDE_ASM("sound/ssxSpeech", func_0029F3F8__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", func_0029F3F8__9cSSXAudioi);
 #ifdef SKIP_ASM
-void cSSXAudio::func_0029F3F8()
+void cSSXAudio::func_0029F3F8(int unused)
 {
     char fileName[64];
     switch (func_0029F378(cAudioInterface::getAI()->getRider(0))) {
