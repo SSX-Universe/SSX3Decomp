@@ -149,6 +149,8 @@ public:
     void HandleGlide(cBankMonitorInstance* instance, float value);
     void HandleAIGlide(cBankMonitorInstance* instance, float value);
     void HandleCarve(cBankMonitorInstance* instance, float value);
+    // Which glide/carve program a surface uses: 0 none, 1 soft, 2 hard (3 is hard only on a rail).
+    int GetSurfaceProgramType(int surface, class cRider* rider); // PSP name
     int TurboUseCheck(class cMonitorInstance* instance);
     void EndWind(); // PSP name
     void HandleWipeoutSlide(cBankMonitorInstance* instance, float value);
