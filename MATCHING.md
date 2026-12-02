@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,503 | 56.29% |
-| Partial | 279 | 1.85% |
-| Not started | 6,325 | 41.87% |
+| Matching | 8,510 | 56.33% |
+| Partial | 278 | 1.84% |
+| Not started | 6,319 | 41.83% |
 | **Total** | **15,107** | |
 
-Code matched: 1,372,024 of 3,330,616 bytes (41.19%).
+Code matched: 1,378,920 of 3,330,616 bytes (41.40%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
-| `wscript/wscriptfunc` | 78 | 7 | 0 | 85 |
+| `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
 | `ai/rider` | 74 | 5 | 26 | 105 |
 | `sound/musicsys` | 79 | 0 | 6 | 85 |
@@ -183,6 +183,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
+| `object/animnode` | 13 | 0 | 1 | 14 |
 | `object/parentmodifier` | 12 | 1 | 2 | 15 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
@@ -202,13 +203,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 10 | 1 | 1 | 12 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
-| `object/animnode` | 11 | 0 | 3 | 14 |
 | `object/railmodifier` | 7 | 4 | 1 | 12 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
+| `ai/ridercontrol` | 7 | 3 | 1 | 11 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 2 | 12 |
@@ -223,7 +224,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
-| `ai/ridercontrol` | 6 | 3 | 2 | 11 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
 | `fe/ovstatemission` | 9 | 0 | 2 | 11 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
@@ -326,6 +326,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uiscrollbar` | 4 | 0 | 1 | 5 |
+| `visualfx/angerfx` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
@@ -356,7 +357,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
 | `visualfx/airstreamer` | 2 | 0 | 3 | 5 |
-| `visualfx/angerfx` | 2 | 0 | 3 | 5 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
 | `visualfx/playerindicatorfx` | 2 | 0 | 3 | 5 |
 | `worldpainter/worldpainterlayer` | 2 | 0 | 2 | 4 |
@@ -1059,6 +1059,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00245EC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
@@ -12590,7 +12591,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00267468`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00267468` | Matching | 97.74% | 2336 |
 
 ### `_Unknown/func_00267D88`
 
@@ -22718,11 +22723,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercontrol`
 
-6 matching, 3 partial, 2 not started (11 total)
+7 matching, 3 partial, 1 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRider::doChangeFakie` | Matching | 99.98% | 496 |
+| `cRider::isChangeFakieAir` | Matching | 99.94% | 944 |
 | `cRider::undoRailslideModeOrientation` | Partial | 99.29% | 632 |
 | `cRider::snapAxisIncrement(float &, float &, float, float)` | Matching | 99.17% | 504 |
 | `cRider::checkForReaction` | Matching | 99.11% | 496 |
@@ -27712,10 +27718,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animnode`
 
-11 matching, 0 partial, 3 not started (14 total)
+13 matching, 0 partial, 1 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAnimNode::makeAnimMats(t4Matrix const *, t4Matrix *)` | Matching | 100.00% | 1544 |
+| `cAnimNode::getFrameMat(int) const` | Matching | 100.00% | 40 |
 | `cAnimNode::setAnimMeshCache` | Matching | 99.82% | 440 |
 | `cAnimNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 98.44% | 256 |
 | `cAnimNode::cAnimNode(int, tObjNodeType, tInstanceRecord *, bool)` | Matching | 98.41% | 280 |
@@ -31459,12 +31467,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/angerfx`
 
-2 matching, 0 partial, 3 not started (5 total)
+4 matching, 0 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAngerFX::func_002D4C08` | Matching | 99.60% | 1088 |
 | `cAngerFX::~cAngerFX(void)` | Matching | 99.51% | 368 |
 | `cAngerFX::cAngerFX(int)` | Matching | 99.43% | 384 |
+| `cAngerFX::func_002D4BE0` | Matching | 90.00% | 40 |
 
 ### `visualfx/attachedemitterfx`
 
@@ -32322,7 +32332,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptfunc`
 
-78 matching, 7 partial, 0 not started (85 total)
+79 matching, 6 partial, 0 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32347,6 +32357,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `AdvanceToTaskFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 248 |
 | `PassthroughGateFunc(int, luno::cLunoCArg*)` | Matching | 99.88% | 272 |
 | `UpdateDisplayTrickFunc(int, luno::cLunoCArg*)` | Matching | 99.86% | 968 |
+| `CameraShakeFunc(int, luno::cLunoCArg*)` | Matching | 99.83% | 904 |
 | `RemoveModifierFunc(int, luno::cLunoCArg*)` | Matching | 99.80% | 496 |
 | `FrameUpdateEventFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 448 |
 | `CollectFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 464 |
@@ -32398,7 +32409,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SignalFunc(int, luno::cLunoCArg*)` | Matching | 98.74% | 424 |
 | `Crowd2dFunc(int, luno::cLunoCArg*)` | Partial | 98.70% | 488 |
 | `RailFunc(int, luno::cLunoCArg*)` | Matching | 98.57% | 344 |
-| `CameraShakeFunc(int, luno::cLunoCArg*)` | Partial | 98.53% | 904 |
 | `MissionFunc(int, luno::cLunoCArg*)` | Matching | 98.52% | 336 |
 | `ReplayFunc(int, luno::cLunoCArg*)` | Matching | 98.46% | 280 |
 | `AIEventFunc(int, luno::cLunoCArg*)` | Matching | 98.43% | 344 |
@@ -32524,7 +32534,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::updateMissionPoints(int, int)` | Matching | 83.33% | 24 |
 | `cWScriptMan::updateMissionCount(int, int)` | Matching | 83.33% | 24 |
 | `cWScriptMan::updateMissionTicks(int, int)` | Matching | 83.33% | 24 |
-| `cCollectPool::init` | Partial | 77.30% | 80 |
+| `cCollectPool::init` | Partial | 81.45% | 80 |
 | `cProcessList::cProcessList(void)` | Matching | 75.00% | 16 |
 
 ### `wscript/wscriptmission`
