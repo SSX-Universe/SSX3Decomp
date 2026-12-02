@@ -2,13 +2,14 @@
 #define RENDER_TUBE_H
 
 #include "common.h"
+#include "ui/uivector.h"
+#include "_Unknown/cVisualEffect.h"
 
 struct t4Vector;
 
 // The tube effect. Only the settings used by decompiled code are declared (PSP names).
-class cTube {
+class cTube : public cVisualEffect {
 public:
-    virtual ~cTube();
 
     static int m_Enable;
     static float m_ScaleWidth;
@@ -22,6 +23,14 @@ public:
 class cSimpleTube : public cTube {
 public:
     cSimpleTube(int numSegments);
+    virtual ~cSimpleTube();
+    static void updateColours();
+
+    static tBxVertex m_vertices[262];
+    static int m_initialized;
+    static float m_lastR; // colours updateColours last wrote into m_vertices (no PSP name)
+    static float m_lastG;
+    static float m_lastB;
 
     /* 0x4 */ int m_numSegments;
     /* 0x8 */ t4Vector* m_positions;
