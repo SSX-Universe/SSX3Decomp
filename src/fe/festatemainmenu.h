@@ -11,10 +11,14 @@ public:
     cFEStateMainMenu(cUIEngine* engine);
     virtual ~cFEStateMainMenu();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onUpdate();
 
-    /* 0x48 */ int Unknown48; // cleared by the constructor
-    /* 0x4C */ int Unknown4C;
-    /* 0x50 */ char Unknown50[0x8]; // size 0x58 (the allocation)
+    // PSP names and layout. Size 0x58 (the allocation).
+    /* 0x48 */ bool mGoToNextState;
+    /* 0x4C */ cUIThing* mpSelectMultiModeWidget;
+    /* 0x50 */ int mSaveCurrentCtrl;
+    /* 0x54 */ char mHackCheatTotal;
+    /* 0x55 */ char mNumOfCtrl; // the pads plugged in
 };
 
 #endif /* FE_FESTATEMAINMENU_H */

@@ -10,6 +10,7 @@ public:
     virtual ~cFEStateSelectMultiplayerMode();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 };
 
 #endif /* FE_FESTATESELECTMULTIPLAYERMODE_H */

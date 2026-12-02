@@ -14,6 +14,7 @@ public:
     virtual void onCreateScreen();
     virtual bool onLoseTransition();
     virtual bool onInputBegin(cUIInput* input);
+    virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int handleEvent(int event, void* data);

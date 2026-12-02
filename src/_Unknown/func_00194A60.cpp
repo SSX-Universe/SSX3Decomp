@@ -6,7 +6,7 @@ INCLUDE_ASM("_Unknown/func_00194A60", __16cFEStateMainMenuP9cUIEngine);
 cFEStateMainMenu::cFEStateMainMenu(cUIEngine* engine) : cFEState(engine)
 {
     mHashName = 2;
-    Unknown48 = 0;
-    Unknown4C = 0;
+    mGoToNextState = false;
+    mpSelectMultiModeWidget = 0;
 }
 #endif
