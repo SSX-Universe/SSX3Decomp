@@ -37,6 +37,7 @@ public:
 // Screen "68rival_pre".
 class cUnknownOVState4725C8 : public cOVTemplate_Simple {
 public:
+    virtual ~cUnknownOVState4725C8();
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gained);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
