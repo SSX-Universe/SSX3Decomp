@@ -1707,7 +1707,46 @@ luno::cLunoVar AddHaloFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003059A0);
+INCLUDE_ASM("wscript/wscriptfunc", MiniAvalancheFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Makes up to eight instances the nodes of a mini avalanche (PS2 only: the PSP's MiniAvalancheFunc is empty).
+luno::cLunoVar MiniAvalancheFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tMiniAvalancheData sDefaults = tMiniAvalancheData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarNil};
+    tMiniAvalancheData data;
+    tMiniAvalancheData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    int id = params->Id;
+    tResourceID* instIds = params->InstId;
+    int* types = params->Type;
+    float* life = params->Life;
+    float* fadeIn = params->FadeIn;
+    float* fadeOut = params->FadeOut;
+    float* speed = params->Speed;
+    for (int i = 0; i < 8; i++) {
+        if (instIds->m_ID != 0xFFFFFFFF) {
+            tInstanceRecord* inst = cWorld::getTheWorld()->getInstanceResource(*instIds);
+            cAvalanche::addAvalancheNode(id, inst, *types, *life, *fadeIn, *fadeOut, *speed);
+        }
+        instIds++;
+        types++;
+        life++;
+        fadeIn++;
+        fadeOut++;
+        speed++;
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", TriggerMiniAvalancheFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM

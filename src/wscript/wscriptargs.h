@@ -1283,6 +1283,84 @@ struct tLightningData {
     /* 0x04 */ WScriptNullType Null;
 };
 
+// MiniAvalancheFunc's arguments (no PSP layout: the PSP's MiniAvalancheFunc is empty). Up to eight instances
+// become nodes of avalanche Id. Size 0xC8.
+struct tMiniAvalancheData {
+    tMiniAvalancheData()
+    {
+        InstId[0].m_ID = 0xFFFFFFFF;
+        InstId[1].m_ID = 0xFFFFFFFF;
+        InstId[2].m_ID = 0xFFFFFFFF;
+        InstId[3].m_ID = 0xFFFFFFFF;
+        InstId[4].m_ID = 0xFFFFFFFF;
+        InstId[5].m_ID = 0xFFFFFFFF;
+        InstId[6].m_ID = 0xFFFFFFFF;
+        InstId[7].m_ID = 0xFFFFFFFF;
+    }
+    tMiniAvalancheData(const WScriptNullType& null)
+    {
+        Id = 0;
+        InstId[0].m_ID = 0xFFFFFFFF;
+        InstId[1].m_ID = 0xFFFFFFFF;
+        InstId[2].m_ID = 0xFFFFFFFF;
+        InstId[3].m_ID = 0xFFFFFFFF;
+        InstId[4].m_ID = 0xFFFFFFFF;
+        InstId[5].m_ID = 0xFFFFFFFF;
+        InstId[6].m_ID = 0xFFFFFFFF;
+        InstId[7].m_ID = 0xFFFFFFFF;
+        Type[0] = 0;
+        Type[1] = 0;
+        Type[2] = 0;
+        Type[3] = 0;
+        Type[4] = 0;
+        Type[5] = 0;
+        Type[6] = 0;
+        Type[7] = 0;
+        Life[0] = 10.0f;
+        Life[1] = 10.0f;
+        Life[2] = 10.0f;
+        Life[3] = 10.0f;
+        Life[4] = 10.0f;
+        Life[5] = 10.0f;
+        Life[6] = 10.0f;
+        Life[7] = 10.0f;
+        FadeIn[0] = unknownDefaultFloat(0.0f);
+        FadeIn[1] = unknownDefaultFloat(0.0f);
+        FadeIn[2] = unknownDefaultFloat(0.0f);
+        FadeIn[3] = unknownDefaultFloat(0.0f);
+        FadeIn[4] = unknownDefaultFloat(0.0f);
+        FadeIn[5] = unknownDefaultFloat(0.0f);
+        FadeIn[6] = unknownDefaultFloat(0.0f);
+        FadeIn[7] = unknownDefaultFloat(0.0f);
+        FadeOut[0] = 3.0f;
+        FadeOut[1] = 3.0f;
+        FadeOut[2] = 3.0f;
+        FadeOut[3] = 3.0f;
+        FadeOut[4] = 3.0f;
+        FadeOut[5] = 3.0f;
+        FadeOut[6] = 3.0f;
+        FadeOut[7] = 3.0f;
+        Speed[0] = 1.0f;
+        Speed[1] = 1.0f;
+        Speed[2] = 1.0f;
+        Speed[3] = 1.0f;
+        Speed[4] = 1.0f;
+        Speed[5] = 1.0f;
+        Speed[6] = 1.0f;
+        Speed[7] = 1.0f;
+        Null = null;
+    }
+
+    /* 0x00 */ int Id;
+    /* 0x04 */ tResourceID InstId[8];
+    /* 0x24 */ int Type[8];
+    /* 0x44 */ float Life[8]; // seconds
+    /* 0x64 */ float FadeIn[8];
+    /* 0x84 */ float FadeOut[8];
+    /* 0xA4 */ float Speed[8];
+    /* 0xC4 */ WScriptNullType Null;
+};
+
 // TriggerMiniAvalancheFunc's arguments (no PSP layout). Size 0x8.
 struct tTriggerMiniAvalancheData {
     tTriggerMiniAvalancheData() {}
