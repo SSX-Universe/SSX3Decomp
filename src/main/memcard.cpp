@@ -608,7 +608,47 @@ void cMCOverlayManager::UpdateNoCardsError()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_0023E8A0);
+INCLUDE_ASM("main/memcard", func_0023E8A0__17cMCOverlayManagerb);
+#ifdef SKIP_ASM
+// Unnamed: moves to the state that matches the card's status. A usable card only moves on when asked to
+// (the flag).
+void cMCOverlayManager::func_0023E8A0(bool proceed)
+{
+    if (!mpMemCard->IsAvailable())
+    {
+        if (mpMemCard->IsInvalid() || mpMemCard->IsDamaged() || mpMemCard->IsWrongDevice())
+        {
+            SetState(kMCOverlay_CardInvalid);
+        }
+        else
+        {
+            if (mState != kMCOverlay_NoCardsError)
+            {
+                SetState(kMCOverlay_NoCardsError);
+            }
+        }
+    }
+    else if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
+             !mpMemCard->IsWrongDevice())
+    {
+        if (proceed)
+        {
+            SetState(kMCOverlay_ReadingCard);
+        }
+    }
+    else
+    {
+        if (mSave)
+        {
+            SetState(kMCOverlay_Save);
+        }
+        else
+        {
+            SetState(kMCOverlay_Load);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", CancelCardOp__17cMCOverlayManagerb);
 #ifdef SKIP_ASM
@@ -1997,7 +2037,14 @@ void cMCOverlayManager::GetDeviceFreeString(int device, unsigned short* string)
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_002419D8);
+INCLUDE_ASM("main/memcard", func_002419D8__17cMCOverlayManageri);
+#ifdef SKIP_ASM
+// Unnamed: the free space of a device (the PSP GetFreeSpace has no device argument).
+int cMCOverlayManager::func_002419D8(int device)
+{
+    return mDevices[device].iFreeSpace;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", GetDeviceTotalString__17cMCOverlayManageriPUs);
 #ifdef SKIP_ASM
@@ -2101,7 +2148,14 @@ void cMCOverlayManager::getFileName(tMCFileType type, unsigned short* name, int 
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_00241DC0);
+INCLUDE_ASM("main/memcard", func_00241DC0__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Unnamed: returns the character '0' (PSP getExpansionSlot returns a char; placed by file order only).
+char cMCOverlayManager::func_00241DC0()
+{
+    return 0x30;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", getDeviceNumberString__17cMCOverlayManagerPUsi);
 #ifdef SKIP_ASM
