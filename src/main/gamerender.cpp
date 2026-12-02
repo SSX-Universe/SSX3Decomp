@@ -3,6 +3,7 @@
 #pragma implementation "memcard.h"
 #endif
 #include "common.h"
+#include "network/gamecomm.h"
 #include "main/gamemodeman.h"
 #include "visualfx/aivisualeffectsman.h"
 #include "object/objnode.h"
@@ -525,7 +526,13 @@ bool cMCOverlayManager::Callbackpdate(int)
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", func_00244880);
+INCLUDE_ASM("main/gamerender", stopSyncInput__9cGameComm);
+#ifdef SKIP_ASM
+void cGameComm::stopSyncInput()
+{
+    m_bInGame = false;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00244888__5cGame);
 #ifdef SKIP_ASM

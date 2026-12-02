@@ -72,6 +72,7 @@ class cGFEventStartState : public cGameState {
 public:
     cGFEventStartState();
     virtual ~cGFEventStartState();
+    void ReadyEvent(); // PSP name
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 
@@ -85,6 +86,7 @@ public:
 class cGFPreEventState : public cGameState {
 public:
     cGFPreEventState() { mNextState = 3; }
+    virtual void gainFocus(int startupFlag);
     virtual void update();
     virtual void loseFocus();
     void ResetGameState(); // PSP name
@@ -111,6 +113,7 @@ class cGFRidingState : public cGameState {
 public:
     cGFRidingState() { mNextState = 5; }
     virtual ~cGFRidingState();
+    virtual void gainFocus(int startupFlag);
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
@@ -120,6 +123,7 @@ class cGFFinishlineState : public cGameState {
 public:
     cGFFinishlineState();
     virtual ~cGFFinishlineState();
+    virtual void gainFocus(int startupFlag);
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 

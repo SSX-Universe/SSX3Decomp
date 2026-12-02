@@ -11,6 +11,8 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void* getData(int);
     virtual bool onLoseTransition();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
 
     /* 0x48 */ char mMultiMode;
 };

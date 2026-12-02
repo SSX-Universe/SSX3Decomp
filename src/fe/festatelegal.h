@@ -9,6 +9,7 @@ class cFEStateLegal : public cFEState {
 public:
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gained);
+    virtual void onUpdate();
 
     /* 0x48 */ int mDisplayTicks;
 };

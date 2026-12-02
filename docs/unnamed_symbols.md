@@ -708,3 +708,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 ## render/screentint thunder flag (2026-12-02, manager)
 - `D_004A46B4`: a file static of render/screentint (PSP 0x4ED214, no name in the map). cScreenTint::PlayThunder sets it to -1 when it queues a thunder clap and only fires while it's 0; something else clears it.
+
+## Multiplayer mode choice (2026-12-03, manager)
+- `D_004A19D4` (`$gp`-0x171C): cFEPopupSelectMultiplayerMode::onWidgetEvent sets it to whether the accepted button's misc data is nonzero (button "2" of cFEStateSelectMultiplayerMode carries 1); cFECustom::getNextState reads it.

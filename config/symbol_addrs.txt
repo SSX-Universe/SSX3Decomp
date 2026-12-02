@@ -4426,6 +4426,7 @@ CallbackMemcard__17cMCOverlayManager = 0x00244860; //type:func
 CallbackFalse__17cMCOverlayManager = 0x00244868; //type:func
 CallbackTrue__17cMCOverlayManager = 0x00244870; //type:func
 Callbackpdate__17cMCOverlayManageri = 0x00244878; //type:func
+stopSyncInput__9cGameComm = 0x00244880; //type:func
 func_00244888__5cGame = 0x00244888; //type:func
 _$_23cAIVisualEffectsObjNode = 0x002448E0; //type:func
 update__23cAIVisualEffectsObjNode = 0x00244948; //type:func

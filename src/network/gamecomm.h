@@ -92,6 +92,12 @@ public:
     tGameCommPacket* allocPacket();
     void gameStartGate();
     void gameStartRace();
+    void stopSyncInput(); // PSP name (in main/gamerender)
+    void finishLine()                           // PSP name (inlined on the PS2)
+    {
+        stopSyncInput();
+        Unknown090 = 1;
+    }
     void gameEnded();
     void freePacket(tGameCommPacket* pPacket);
     void updateWriteQueue();

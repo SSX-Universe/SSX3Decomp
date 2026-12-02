@@ -8,6 +8,7 @@ class cFEStateTransition : public cUIState {
 public:
     virtual void onCreateScreen();
     virtual bool onScreenEvent(cUIScreen* screen, unsigned int event);
+    virtual int handleEvent(int event, void* data);
 
     /* 0x48 */ cUIScreen* mpSnow;
     /* 0x4C */ cUIScreen* mpWhite;
