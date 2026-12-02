@@ -343,6 +343,14 @@ public:
 // cScriptEntity vtable at 0x6D0 and its cScriptObject one at 0x6E8.
 class cRider : public cRiderState, public cBeing, public cScriptObjRider {
 public:
+    // One leg's skeleton bones (PSP layout and size).
+    struct tLegInfo {
+        /* 0x00 */ int ThighSkelIndex;
+        /* 0x04 */ int CalfSkelIndex;
+        /* 0x08 */ int FootSkelIndex;
+        /* 0x10 */ tPose BoardRelativePose;
+    };
+
     cRider();
     virtual ~cRider(); // slot 1 of the rider and cScriptObject vtables (0x11B978)
     // Virtual slots 9 to 20 of its vtable (0x459C18): 9 to 15 are cBeing's, 16 to 20 its own. The base
@@ -615,12 +623,15 @@ public:
     /* 0x8C0 */ unsigned long GraftFromLowerSpine; // 64 bits, PSP 0x1470
     /* 0x8C8 */ unsigned long ReactionGraftingMask; // 64 bits: cRiderAnimBase::GraftingMask for reaction animations
     /* 0x8D0 */ unsigned long GraftFromClavicles; // 64 bits, PSP 0x1480
-    /* 0x8D8 */ char Unknown8D8[0xF8];
+    /* 0x8D8 */ char Unknown8D8[0x8];
+    /* 0x8E0 */ tLegInfo RightLeg; // PSP 0x1490
+    /* 0x910 */ tLegInfo LeftLeg;  // PSP 0x14C0
+    /* 0x940 */ char Unknown940[0x90];
     /* 0x9D0 */ t4Vector ResolveOffset; // PSP 0x14F0
     /* 0x9E0 */ tIntersectInfo CollideIntersectInfo; // PSP 0x1500
     /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580
     /* 0xAA0 */ cRiderSphereTree* SphereTree; // PSP 0x15C0
-    /* 0xAA4 */ int UnknownAA4; // cleared at the start of updateSplit1 (PS2 only)
+    /* 0xAA4 */ int UnknownAA4; // PS2 only: cleared at the start of updateSplit1; RenderShadow draws only while 0, then sets it
     /* 0xAA8 */ cPlayerShadow* mBoarderShadow; // PSP 0x15C4
     /* 0xAAC */ t2Vector PatchUV; // PSP 0x15C8: the ground patch's u and v at the hit (from tIntersectInfo u and v)
     /* 0xAB4 */ char UnknownAB4[0x4];

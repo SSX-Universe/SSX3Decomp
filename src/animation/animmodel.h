@@ -78,6 +78,7 @@ struct tModelPartVariant {
     /* 0x8 */ tBlendedMatrixTable BlendTable;
 };
 class cBxReplayFrame;
+struct tARGB;
 struct tTextureRef; // ai/rideranim.h
 
 // A point attached to one of a part's bones (no source name). Size 0x10.
@@ -160,7 +161,7 @@ public:
     unsigned long getGraftMask(int partID, const char* names);
     void buildSkelMatrices();
     void render(int lod, bool unknown2, bool unknown3);
-    void rendershadow(int lod, bool unknown2, bool unknown3);
+    void rendershadow(int lod, const tARGB& shade12, const tARGB& shade);
     void compile(bool unknown);
     // Places the rider and board parts at the two poses.
     void transform(const tPose* poses);
