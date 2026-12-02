@@ -8158,6 +8158,7 @@ IsBoxInt__C12cWorldSphereRC8t3VectorT1P14tIntersectInfoi = 0x0032FE40; //type:fu
 IsTriInt__C12cWorldSphereRC8t4VectorN31R8t4VectorT5Rf = 0x0032FE78; //type:func
 Is2SidedTriInt__C12cWorldSphereRC8t4VectorN31R8t4VectorT5Rf = 0x0032FFA0; //type:func
 func_003300F8__FRC8t4VectorT0 = 0x003300F8; //type:func
+func_00330128__FRC8t4VectorN20 = 0x00330128; //type:func
 edgeSphereCollision__C12cWorldSphereRC8t4VectorN21 = 0x00330250; //type:func
 isIntersectingPlane__C12cWorldSphereRC8t4VectorT1Rf = 0x00330360; //type:func
 __13cWorldSphTreeP12bxSphereTreeb = 0x003303F0; //type:func
