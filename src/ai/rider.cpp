@@ -593,6 +593,69 @@ void cRider::updateAnimation(float timeWarp)
 #endif
 
 INCLUDE_ASM("ai/rider", updateSkeleton__6cRider);
+#ifdef SKIP_ASM
+// Poses the skeleton: the rider (spun and leaned), the knee offset, the board (its own orientation when set,
+// aligned to the ground and shaken by chatter), then leg IK to the board, and the rider root matrix.
+void cRider::updateSkeleton()
+{
+    tPose pose = Orientation;
+    if (getControlState() == CS_Spin) {
+        RiderHandler->applyFlipSpinAngle(pose);
+    }
+    doLeanPoseAdjust(pose);
+    tPose poses[2];
+    poses[1] = pose;
+    poses[0] = pose;
+    if (getControlState() != CS_Void && KneeOffset.Value != 0.0f) {
+        poses[0].translate(t4Vector::ZAxis * KneeOffset.Value);
+    }
+    if (UseBoardOrientation) {
+        AnimModel->BoneOffset[BoardRootSkelIndex] = t4Vector::Origin;
+        static_cast<t4Vector*>(AnimModel->BoneQuaternion)[BoardRootSkelIndex] = tquat::Identity;
+        AnimModel->BoneOffset[BoardChildSkelIndex] = t4Vector::Origin;
+        static_cast<t4Vector*>(AnimModel->BoneQuaternion)[BoardChildSkelIndex] = tquat::Identity;
+        poses[1] = BoardOrientation;
+    }
+    AnimModel->transform(poses);
+    if (BoardAlign.Value != 0.0f) {
+        tPose* board = &AnimModel->getSkelPose()[BoardRootSkelIndex];
+        t4Vector boardSide = static_cast<const tquat&>(board->Q).getXAxis();
+        t4Vector axis = DampGroundNormal % boardSide;
+        float sine = ~axis;
+        if (sine > 1e-8f) {
+            axis /= sine;
+            sine = sine <? 1.0f; // min.s: EA::Math::fMin schedules differently
+            tquat turn;
+            if (DampGroundNormal * boardSide < 0.0f) {
+                tquat q;
+                q.setAxisAngle(axis, (EA::Math::fASin(sine) - EA::Math::kPi / 2.0f) * BoardAlign.Value);
+                turn = q;
+            } else {
+                tquat q;
+                q.setAxisAngle(axis, (EA::Math::kPi / 2.0f - EA::Math::fASin(sine)) * BoardAlign.Value);
+                turn = q;
+            }
+            board->Q = turn * board->Q;
+        }
+        if (ChatterMag > 0.0f) {
+            board->P += GroundNormal * ChatterMag * BoardAlign.Value;
+        }
+        tPose child;
+        child.P = AnimModel->getBoneOffset(BoardChildSkelIndex);
+        child.Q = static_cast<t4Vector*>(AnimModel->BoneQuaternion)[BoardChildSkelIndex];
+        AnimModel->getSkelPose()[BoardChildSkelIndex] = *board * child;
+    }
+    if (getControlState() != CS_Void && LegIK != 0.0f) {
+        tPose* boardChild = &AnimModel->getSkelPose()[BoardChildSkelIndex];
+        tPose target = *boardChild * RightLeg.BoardRelativePose;
+        doLegIK(RightLeg, target, LegIK);
+        target = *boardChild * LeftLeg.BoardRelativePose;
+        doLegIK(LeftLeg, target, LegIK);
+    }
+    pose.matrix(RiderRoot);
+    updateCollideInfo();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", doLegIK__6cRiderRQ26cRider8tLegInfoRC5tPosef);
 #ifdef SKIP_ASM

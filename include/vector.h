@@ -170,6 +170,7 @@ inline t2Vector::t2Vector(const t4Vector& v)
 struct t4Matrix;
 
 struct tquat : public t4Vector {
+    static const struct tQuaternion Identity; // (0, 0, 0, 1); PSP name and type
     tquat() {}
     tquat(float w_, const t4Vector& v)
     {
