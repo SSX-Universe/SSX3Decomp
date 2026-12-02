@@ -12,8 +12,8 @@ Snapshot as of 2026-12-02.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,625 | 57.09% |
-| Partial | 292 | 1.93% |
-| Not started | 6,190 | 40.97% |
+| Partial | 293 | 1.94% |
+| Not started | 6,189 | 40.97% |
 | **Total** | **15,107** | |
 
 Code matched: 1,465,688 of 3,330,616 bytes (44.01%).
@@ -87,7 +87,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/speechsys` | 37 | 3 | 3 | 43 |
 | `sound/ssxmusic` | 37 | 3 | 0 | 40 |
-| `visualfx/avalanche` | 37 | 2 | 1 | 40 |
+| `visualfx/avalanche` | 37 | 3 | 0 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `be/beintnewrace` | 37 | 1 | 0 | 38 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
@@ -31651,7 +31651,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/avalanche`
 
-37 matching, 2 partial, 1 not started (40 total)
+37 matching, 3 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31666,11 +31666,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::init` | Matching | 99.98% | 200 |
 | `cAvalanche::end` | Matching | 99.96% | 192 |
 | `cAvalanche::SaveData(bool, char const *)` | Matching | 99.95% | 1048 |
+| `cAvalanche::addAvalancheNode(int, tInstanceRecord *, int, float, float, float, float)` | Matching | 99.91% | 616 |
 | `tActiveAvalanche::render` | Matching | 99.90% | 648 |
 | `cAvalanche::writeData(bool, int, int, char *, int, int)` | Matching | 99.86% | 280 |
+| `tActiveAvalanche::update` | Matching | 99.84% | 696 |
 | `cAvalanche::reset` | Matching | 99.83% | 192 |
-| `tActiveAvalanche::update` | Matching | 99.78% | 696 |
-| `cAvalanche::addAvalancheNode(int, tInstanceRecord *, int, float, float, float, float)` | Matching | 99.78% | 616 |
 | `cAvalanche::resolve(void *)` | Matching | 99.71% | 112 |
 | `cAvalanche::LoadData` | Matching | 99.67% | 376 |
 | `cAvalanche::triggerAvalanche(int)` | Matching | 99.44% | 728 |
@@ -31680,13 +31680,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::render` | Matching | 98.96% | 416 |
 | `cAvalanche::setAvalancheNodeEmitterData(tInstanceRecord *, tParticleData *)` | Matching | 98.64% | 296 |
 | `tActiveAvalancheNode::renderLines` | Partial | 98.48% | 1192 |
+| `tAvalancheNode::calculate(tAvalanche *)` | Partial | 98.41% | 5472 |
 | `cAvalanche::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.83% | 184 |
 | `cAvalanche::getTransform(tInstanceRecord *, t4Matrix &)` | Matching | 97.73% | 176 |
 | `tActiveAvalancheNode::calculateScale(float)` | Matching | 97.62% | 168 |
 | `tActiveAvalanche::end` | Matching | 97.60% | 168 |
 | `cAvalanche::update` | Matching | 97.52% | 184 |
+| `tActiveAvalanche::buildArray` | Matching | 97.37% | 152 |
 | `tAvalanchePackedFrameData::setColour(float, float, float)` | Matching | 97.34% | 152 |
-| `tActiveAvalanche::buildArray` | Matching | 97.11% | 152 |
 | `tActiveAvalancheNode::end(bool)` | Matching | 97.06% | 136 |
 | `tActiveAvalancheNode::getFrameData(float)` | Partial | 96.20% | 2840 |
 | `tActiveAvalancheNode::~tActiveAvalancheNode(void)` | Matching | 96.15% | 104 |
