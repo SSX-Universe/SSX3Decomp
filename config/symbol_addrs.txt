@@ -5851,6 +5851,7 @@ HandleChatter__9cSSXAudioP20cBankMonitorInstancef = 0x00292CB8; //type:func
 HandleGlide__9cSSXAudioP20cBankMonitorInstancef = 0x00292DA0; //type:func
 HandleAIGlide__9cSSXAudioP20cBankMonitorInstancef = 0x00292EF8; //type:func
 HandleCarve__9cSSXAudioP20cBankMonitorInstancef = 0x00293018; //type:func
+GetSurfaceProgramType__9cSSXAudioiP6cRider = 0x002934D0; //type:func
 Lift__9cSSXAudioP6cRider = 0x00294170; //type:func
 func_002947B0__9cSSXAudio = 0x002947B0; //type:func
 ResetLift__9cSSXAudio = 0x002948A0; //type:func

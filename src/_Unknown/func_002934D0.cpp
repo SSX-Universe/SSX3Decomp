@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002934D0", func_002934D0);
+INCLUDE_ASM("_Unknown/func_002934D0", GetSurfaceProgramType__9cSSXAudioiP6cRider);
