@@ -2879,6 +2879,7 @@ moveUpRows__14cKeyboardPopup = 0x001CC140; //type:func
 moveDownRows__14cKeyboardPopup = 0x001CC190; //type:func
 pressKey__14cKeyboardPopupb = 0x001CC1E0; //type:func
 AddAsciiEdit__14cKeyboardPopupc = 0x001CC620; //type:func
+func_001CC6E8__14cKeyboardPopupc = 0x001CC6E8; //type:func
 AddCharacterEdit__14cKeyboardPopup = 0x001CC7C8; //type:func
 updateEdit__14cKeyboardPopupb = 0x001CC848; //type:func
 updateViewable__14cKeyboardPopupb = 0x001CC8D8; //type:func
