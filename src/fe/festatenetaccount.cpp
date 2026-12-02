@@ -1342,7 +1342,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
             popup->info.setPopupType(-1);
             popup->info.miMaxChars = 0x32;
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP204CheckAccount"));
-            popup->info.setEntryBoxTitle(GetHashValue32("kT_210EmailAddress"));
+            popup->info.setPopupEntryBoxTitle(GetHashValue32("kT_210EmailAddress"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
             popup->info.miMiscData = 0x80F;
             func_001A9BC0(popup);

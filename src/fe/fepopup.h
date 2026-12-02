@@ -1,6 +1,10 @@
 #ifndef FE_FEPOPUP_H
 #define FE_FEPOPUP_H
 
+// The cPopupInfo setters are inline; their out-of-line copies are the _Unknown/cPopupInfo_* units
+// (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "fe/festate.h"
 #include "bx/bxstring.h"
@@ -79,34 +83,87 @@ public:
     void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; }
     void setReceivePrevCommand(bool receive) { mbReceivePrev = receive; }
     void setLayerOffset(int offset) { miLayerOffset = offset; }
-    // Element type 3 is a string ID.
-    void setPopupTitle(unsigned int stringID)
+    // Each sets one element to an ASCII string, a wide string or a string ID (retail linkonce names).
+    void setPopupMessage(const char* text)
     {
-        mtTitle.eType = 3;
-        mtTitle.Data = stringID;
+        mtMessage.eType = ePopupStringType_Ascii;
+        mtMessage.Data = reinterpret_cast<int>(text);
+    }
+    void setPopupMessage(const unsigned short* text)
+    {
+        mtMessage.eType = ePopupStringType_Unicode;
+        mtMessage.Data = reinterpret_cast<int>(text);
     }
     void setPopupMessage(unsigned int stringID)
     {
-        mtMessage.eType = 3;
+        mtMessage.eType = ePopupStringType_ID;
         mtMessage.Data = stringID;
     }
-    // The setters below have no PSP names.
-    void setEntryBoxTitle(unsigned int stringID)
+    void setPopupMessage(const tPopupElement* element) { mtMessage = *element; }
+    void setPopupTitle(const char* text)
     {
-        mtEntryBoxTitle.eType = 3;
+        mtTitle.eType = ePopupStringType_Ascii;
+        mtTitle.Data = reinterpret_cast<int>(text);
+    }
+    void setPopupTitle(const unsigned short* text)
+    {
+        mtTitle.eType = ePopupStringType_Unicode;
+        mtTitle.Data = reinterpret_cast<int>(text);
+    }
+    void setPopupTitle(unsigned int stringID)
+    {
+        mtTitle.eType = ePopupStringType_ID;
+        mtTitle.Data = stringID;
+    }
+    void setPopupTitle(const tPopupElement* element) { mtTitle = *element; }
+    void setPopupEntryBoxTitle(const char* text)
+    {
+        mtEntryBoxTitle.eType = ePopupStringType_Ascii;
+        mtEntryBoxTitle.Data = reinterpret_cast<int>(text);
+    }
+    void setPopupEntryBoxTitle(const unsigned short* text)
+    {
+        mtEntryBoxTitle.eType = ePopupStringType_Unicode;
+        mtEntryBoxTitle.Data = reinterpret_cast<int>(text);
+    }
+    void setPopupEntryBoxTitle(unsigned int stringID)
+    {
+        mtEntryBoxTitle.eType = ePopupStringType_ID;
         mtEntryBoxTitle.Data = stringID;
     }
-    void setEntryBoxInitial(const char* text)
+    void setPopupEntryBoxTitle(const tPopupElement* element) { mtEntryBoxTitle = *element; }
+    void setPopupEntryBoxInitial(const char* text)
     {
-        mtEntryBoxInitial.eType = 2;
+        mtEntryBoxInitial.eType = ePopupStringType_Ascii;
         mtEntryBoxInitial.Data = reinterpret_cast<int>(text);
     }
-    // Element type 1 is a wide string.
-    void setPopupMessage(const unsigned short* message)
+    void setPopupEntryBoxInitial(const unsigned short* text)
     {
-        mtMessage.eType = 1;
-        mtMessage.Data = reinterpret_cast<int>(message);
+        mtEntryBoxInitial.eType = ePopupStringType_Unicode;
+        mtEntryBoxInitial.Data = reinterpret_cast<int>(text);
     }
+    void setPopupEntryBoxInitial(unsigned int stringID)
+    {
+        mtEntryBoxInitial.eType = ePopupStringType_ID;
+        mtEntryBoxInitial.Data = stringID;
+    }
+    void setPopupEntryBoxInitial(const tPopupElement* element) { mtEntryBoxInitial = *element; }
+    void setPopupPostPending(const char* text)
+    {
+        mtPostPending.eType = ePopupStringType_Ascii;
+        mtPostPending.Data = reinterpret_cast<int>(text);
+    }
+    void setPopupPostPending(const unsigned short* text)
+    {
+        mtPostPending.eType = ePopupStringType_Unicode;
+        mtPostPending.Data = reinterpret_cast<int>(text);
+    }
+    void setPopupPostPending(unsigned int stringID)
+    {
+        mtPostPending.eType = ePopupStringType_ID;
+        mtPostPending.Data = stringID;
+    }
+    void setPopupPostPending(const tPopupElement* element) { mtPostPending = *element; }
 
     /* 0x00 */ int meType;
     /* 0x04 */ tPopupElement mtMessage;

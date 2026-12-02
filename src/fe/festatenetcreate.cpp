@@ -1762,8 +1762,8 @@ int cFEStateCreateStep2::func_001BBAC8(int age)
         popup->info.setPopupType(-1);
         popup->info.miMaxChars = 0x32;
         popup->info.setPopupTitle(GetHashValue32("kT_POPUPParentEmail"));
-        popup->info.setEntryBoxTitle(GetHashValue32("kT_POPUPParentEmail"));
-        popup->info.setEntryBoxInitial(mpAccount->Unknown10);
+        popup->info.setPopupEntryBoxTitle(GetHashValue32("kT_POPUPParentEmail"));
+        popup->info.setPopupEntryBoxInitial(mpAccount->Unknown10);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211Age13to17"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x821;

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,648 | 57.24% |
+| Matching | 8,668 | 57.38% |
 | Partial | 296 | 1.96% |
-| Not started | 6,163 | 40.80% |
+| Not started | 6,143 | 40.66% |
 | **Total** | **15,107** | |
 
-Code matched: 1,482,528 of 3,330,616 bytes (44.51%).
+Code matched: 1,482,888 of 3,330,616 bytes (44.52%).
 
 ## Per-file summary
 
@@ -610,6 +610,26 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cPlaybackMan_isRecord` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPopupInfo_getOffset` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPopupInfo_setOffset` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupEntryBoxInitial` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupEntryBoxInitial_001DDB30` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupEntryBoxInitial_001DDB40` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupEntryBoxInitial_001DDB50` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupEntryBoxTitle` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupEntryBoxTitle_001DDAE0` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupEntryBoxTitle_001DDAF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupEntryBoxTitle_001DDB00` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupMessage` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupMessage_001DDA40` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupMessage_001DDA50` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupMessage_001DDA60` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupPostPending` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupPostPending_001DDB80` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupPostPending_001DDB90` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupPostPending_001DDBA0` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupTitle` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupTitle_001DDA90` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupTitle_001DDAA0` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPopupInfo_setPopupTitle_001DDAB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPositionModifier_getRootTransform` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPositionModifier_setBoundBox` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPositionModifier_updateRootTransform` | 1 | 0 | 0 | 1 |
@@ -3897,83 +3917,163 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cPopupInfo_setPopupEntryBoxInitial`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupEntryBoxInitial(char const *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupEntryBoxInitial_001DDB30`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupEntryBoxInitial(unsigned short const *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupEntryBoxInitial_001DDB40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupEntryBoxInitial(unsigned int)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupEntryBoxInitial_001DDB50`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupEntryBoxInitial(tPopupElement const *)` | Matching | 0.00% | 24 |
 
 ### `_Unknown/cPopupInfo_setPopupEntryBoxTitle`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupEntryBoxTitle(char const *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupEntryBoxTitle_001DDAE0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupEntryBoxTitle(unsigned short const *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupEntryBoxTitle_001DDAF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupEntryBoxTitle(unsigned int)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupEntryBoxTitle_001DDB00`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupEntryBoxTitle(tPopupElement const *)` | Matching | 0.00% | 24 |
 
 ### `_Unknown/cPopupInfo_setPopupMessage`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupMessage(char const *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupMessage_001DDA40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupMessage(unsigned short const *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupMessage_001DDA50`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupMessage(unsigned int)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupMessage_001DDA60`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupMessage(tPopupElement const *)` | Matching | 0.00% | 24 |
 
 ### `_Unknown/cPopupInfo_setPopupPostPending`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupPostPending(char const *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupPostPending_001DDB80`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupPostPending(unsigned short const *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupPostPending_001DDB90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupPostPending(unsigned int)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupPostPending_001DDBA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupPostPending(tPopupElement const *)` | Matching | 0.00% | 24 |
 
 ### `_Unknown/cPopupInfo_setPopupTitle`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupTitle(char const *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupTitle_001DDA90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupTitle(unsigned short const *)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupTitle_001DDAA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupTitle(unsigned int)` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cPopupInfo_setPopupTitle_001DDAB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopupInfo::setPopupTitle(tPopupElement const *)` | Matching | 0.00% | 24 |
 
 ### `_Unknown/cPositionModifier_getRootTransform`
 
