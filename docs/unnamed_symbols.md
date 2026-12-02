@@ -696,3 +696,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 ## ai/rider load-list builders (2026-12-02, opus-1)
 - `0x0011BD60` `cRider::func_0011BD60(tUnknownCharBolt**, int)` and `0x0011BE88` `cRider::func_0011BE88(tUnknownCharBolt**, int)`: add each bolt's model (0x28) or texture (0x2C, or the profile path from cBEBoltInterface::func_0014B988) file to MdlTexLoader through the inlined PSP tRiderLoadList::addMdlFile/addTexFile, then qsort that part of the list. Candidate PSP names: cRider::populateMdlLoadList(const char*) and cRider::populateTexLoadList(const char*, int), by body only; the PS2 arguments differ, so they stay placeholders.
+## render/font text fitting (2026-12-02, w6)
+- cFont::func_00392430 (char) and func_00392680 (unsigned short) copy as much of a string as fits in a width into a buffer, breaking after a whole word, and return where the rest starts (0 when it all fits). DevvyDont calls the char one textSmartLimit, not confirmed, so both stay placeholders; the PSP has no matching method. The two flags passed with the scale and width are inferred from the asm.
+- cFont::centertext / righttext (unsigned short overloads, 0x392980 / 0x392AD0) are the PSP overloads by their call to text(unsigned short*) and textExtent(unsigned short*).

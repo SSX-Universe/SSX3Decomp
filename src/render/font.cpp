@@ -3,6 +3,8 @@
 #include "filesys.h"
 #include "bx/bxstring.h"
 #include "stdio.h"
+#include <math.h>
+#include "eamath.h"
 #include "bx/memman.h"
 #include "realmem.h"
 #include "shape.h"
@@ -316,9 +318,122 @@ float cFont::textExtent(float scaleX, float scaleY, const unsigned short* str, t
 }
 #endif
 
-INCLUDE_ASM("render/font", func_00392430);
+INCLUDE_ASM("render/font", func_00392430__C5cFontPCcPciff);
+#ifdef SKIP_ASM
+// Copies the part of str that fits in width at scale into dest (max characters, breaking after a whole word) and
+// returns where the rest starts, or 0 when it all fits (see docs/unnamed_symbols.md).
+const char* cFont::func_00392430(const char* str, char* dest, int max, float scale, float width) const
+{
+    width -= EA::Math::fAbs(ShadowOffset.x);
+    if (width < 0.0f)
+        width = 0.0f;
+    const char* start = str;
+    float extent = 0.0f;
+    float trailing = extent;
+    int lastSpace = -1;
+    int count = 0;
+    int index = 0;
+    while (*str) {
+        int isSpace = *str == 0x20;
+        if (isSpace) {
+            if (width <= extent) {
+                dest[lastSpace + 1] = 0;
+                const char* rest = start + lastSpace;
+                do {
+                    rest++;
+                } while (*rest == ' ');
+                return rest;
+            }
+            if (index > 0 && start[index - 1] != ' ')
+                lastSpace = index - 1;
+        }
+        const tGlyph* glyph = findChar(static_cast<unsigned char>(*str));
+        if (glyph) {
+            float right = (glyph->xoffset + glyph->width) * scale;
+            extent += trailing + right;
+            trailing = glyph->advance * scale - right;
+        }
+        if (width <= extent && lastSpace == -1) {
+            dest[count] = 0;
+            return str;
+        }
+        dest[count] = *str;
+        count++;
+        index++;
+        str++;
+        if (count == max - 1)
+            break;
+    }
+    if (width <= extent) {
+        dest[lastSpace + 1] = 0;
+        const char* rest = start + lastSpace;
+        do {
+            rest++;
+        } while (*rest == ' ');
+        return rest;
+    }
+    dest[count] = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("render/font", func_00392680__C5cFontPCUsPUsiff);
+#ifdef SKIP_ASM
+// The unsigned short version of func_00392430.
+const unsigned short* cFont::func_00392680(const unsigned short* str, unsigned short* dest, int max, float scale, float width) const
+{
+    width -= EA::Math::fAbs(ShadowOffset.x);
+    if (width < 0.0f)
+        width = 0.0f;
+    const unsigned short* start = str;
+    float extent = 0.0f;
+    float trailing = extent;
+    int lastSpace = -1;
+    int count = 0;
+    int index = 0;
+    while (*str) {
+        int isSpace = *str == 0x20;
+        if (isSpace) {
+            if (width <= extent) {
+                dest[lastSpace + 1] = 0;
+                const unsigned short* rest = start + lastSpace;
+                do {
+                    rest++;
+                } while (*rest == 0x20);
+                return rest;
+            }
+            if (index > 0 && start[index - 1] != 0x20)
+                lastSpace = index - 1;
+        }
+        const tGlyph* glyph = findChar(*str);
+        if (glyph) {
+            float right = (glyph->xoffset + glyph->width) * scale;
+            extent += trailing + right;
+            trailing = glyph->advance * scale - right;
+        }
+        if (width <= extent && lastSpace == -1) {
+            dest[count] = 0;
+            return str;
+        }
+        dest[count] = *str;
+        count++;
+        index++;
+        str++;
+        if (count == max - 1)
+            break;
+    }
+    if (width <= extent) {
+        dest[lastSpace + 1] = 0;
+        const unsigned short* rest = start + lastSpace;
+        do {
+            rest++;
+        } while (*rest == 0x20);
+        return rest;
+    }
+    dest[count] = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("render/font", centertext__5cFontffPCc);
 #ifdef SKIP_ASM
@@ -328,7 +443,13 @@ void cFont::centertext(float x, float y, const char* str)
 }
 #endif
 
-INCLUDE_ASM("render/font", func_00392980);
+INCLUDE_ASM("render/font", centertext__5cFontffPCUs);
+#ifdef SKIP_ASM
+void cFont::centertext(float x, float y, const unsigned short* str)
+{
+    text(x - textExtent(str, 0, false) * 0.5f, y, str);
+}
+#endif
 
 INCLUDE_ASM("render/font", vcentertextf__5cFontffPCcPc);
 #ifdef SKIP_ASM
@@ -348,7 +469,13 @@ void cFont::righttext(float x, float y, const char* str)
 }
 #endif
 
-INCLUDE_ASM("render/font", func_00392AD0);
+INCLUDE_ASM("render/font", righttext__5cFontffPCUs);
+#ifdef SKIP_ASM
+void cFont::righttext(float x, float y, const unsigned short* str)
+{
+    text(x - textExtent(str, 0, false), y, str);
+}
+#endif
 
 INCLUDE_ASM("render/font", vrighttextf__5cFontffPCcPc);
 #ifdef SKIP_ASM
