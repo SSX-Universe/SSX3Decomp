@@ -1079,6 +1079,62 @@ void cFEStateCharEquip::func_0019B618(int reset, int select)
 #endif
 
 INCLUDE_ASM("fe/festatecharequip", func_0019B7E0__17cFEStateCharEquipi);
+#ifdef SKIP_ASM
+// A slot table copy that starts out empty (retail runs a per-element constructor loop here).
+struct tEmptySlot : tBEProfileSlot {
+    tEmptySlot()
+    {
+        Unknown0 = -1;
+        Unknown2 = 0;
+    }
+};
+
+void cFEStateCharEquip::func_0019B7E0(int row)
+{
+    int offset = mpMenu ? mpMenu->mScrollItemOffset : 0;
+    tUnknownEquipItem* item = mItems[offset + row];
+    cUIText* text = mpRowText[row];
+    cUIIcon* icon = mpRowIcon[row];
+    mRowWidth[row] = 0xFFFE7961;
+    const cTextureElement* element = 0;
+    if (item->mFlags & 0x20) {
+        element = mpFolderElement;
+    } else {
+        cBEBoltInterface* bolts =
+            static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+        cBEProfileLib* career = bolts->func_0014AD28(mUserNum, mCategory);
+        int slot = career->Unknown288[item->mId];
+        tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
+        tEmptySlot saved[525];
+        MEM_copy(saved, career->Unknown290, sizeof(saved));
+        int before = bolts->func_0014B478(mUserNum, mCategory);
+        int owned = entry->Unknown2 & 4;
+        if (bolts->func_0014AFB0(mUserNum, mCategory, item->mId, owned == 0)) {
+            mRowWidth[row] = bolts->func_0014B478(mUserNum, mCategory) - before;
+            if (entry->Unknown2 & 4)
+                element = UnknownA98;
+            else
+                element = UnknownA9C;
+        }
+        bolts->func_0014ACB0(mUserNum, mCategory, saved);
+    }
+    if (text) {
+        if (item->mFlags & 0x20)
+            text->setUnicodeStringByID(GetHashValue32(item->mName));
+        else
+            text->setAsciiString(item->mName);
+        text->setVisible(true);
+    }
+    if (icon) {
+        if (element) {
+            icon->setVisible(true);
+            icon->setElement(element);
+        } else {
+            icon->setVisible(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharequip", func_0019BA60__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
