@@ -208,6 +208,7 @@ public:
     static void getTransform(tInstanceRecord* instance, t4Matrix& matrix);
     static void reset();
     static void resolve(void* data);
+    static void unresolve();
     static void resolveDataPointers();
     static void* m_filedata;
     static bool m_fileDataDeleteable;
