@@ -7,6 +7,7 @@
 class cFEStateBonusMaterial : public cUIState {
 public:
     virtual void onCreateScreen();
+    virtual void onGainFocus(cUIState* state);
 };
 
 #endif /* FE_FESTATEBONUSMATERIAL_H */
