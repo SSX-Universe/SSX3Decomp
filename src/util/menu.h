@@ -313,6 +313,7 @@ public:
     cFloatMenuItem(int id, float* value, float min, float max, const char* caption);
     float getValue() { return ValueScale * *Value + ValueOffset; }
     void setValue(float value) { *Value = value; }
+    void setValueScale(float scale, float offset);
     void zeroValue();
     tMIR input();
     tRect preRender();
