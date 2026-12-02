@@ -41,6 +41,7 @@ public:
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gained);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
+    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
 };
 
 #endif /* FE_OVSTATENEWRECORD_H */

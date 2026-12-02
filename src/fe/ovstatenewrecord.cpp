@@ -1,5 +1,8 @@
 #include "common.h"
+#include "main/game.h"
+#include "main/gamestate.h"
 #include "main/ssxapp.h"
+#include "ui/uistatestack.h"
 #include "fe/felocale.h"
 #include "bx/hashname.h"
 #include "fe/ovstatenewrecord.h"
@@ -218,4 +221,16 @@ int cUnknownOVState4725C8::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 #endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", onWidgetEvent__21cUnknownOVState4725C8P8cUIThingUi);
+#ifdef SKIP_ASM
+// Event 5 closes the screen and the overlay.
+void cUnknownOVState4725C8::onWidgetEvent(cUIThing* thing, unsigned int event)
+{
+    if (thing && event == 5) {
+        cOVStateManager::mStatus = kOVSTATUS_PURGENORMAL;
+        SSXApp->getGame()->getCurrentStateInstance()->overlayDone();
+        cAudioInterface::bxAudio()->func_002872A8();
+        getEngine()->getStateStack()->pop(1);
+    }
+}
+#endif
 
