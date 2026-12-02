@@ -362,7 +362,9 @@ public:
     virtual void RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, float alpha, const t4Matrix* animMats,
                              const t4Matrix* animMats2, int flags);
-    virtual void UnknownVirtual96();
+    // slot 96 (PSP name and signature): draws an instance's model with no material block.
+    virtual void RenderModel(const tInstanceRecord* instance, const t4Matrix* animMats, const t4Matrix* textureMat,
+                             int flags);
     // slot 97 (PSP name and signature): the corners, UVs and colours of one quad of an instance's mesh.
     virtual void GetMeshQuad(const tInstanceRecord* instance, int quad, t3Vector* verts, t2Vector* uvs,
                              tARGB* colours);

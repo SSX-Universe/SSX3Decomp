@@ -591,6 +591,16 @@ components must be assigned member by member.
 Tried: constructed box locals, the vectors inline in the call, a tBoundBox local, the manager as a reference,
 const pointer, early local or the global at each use, and a local for the clip result.
 const pointer, early local or the global at each use, a local for the clip result, the offset as a named local.
+## cFlagSet::render (object/flagnode, render__8cFlagSet) - 94.52%
+
+Same behaviour. The cDeadFadeNode::render pattern again: retail loads the graphics manager's vtable pointer (s1) and
+ClipBoundBox's adjusted this (s0) before it stores the box and calls GetNetMatrix; ours does the vtable lookup after
+GetNetMatrix. Two separate t4Vector locals for the box give the frame and stack slots (an array gave a constructor
+loop and 82%); the draw-state alpha mask also takes its two constants in the other register order (v1/a0 swapped).
+
+Tried: box as t4Vector[2] (loop, 82-87%), a t4Matrix local for the net matrix (copy, 82%), box and texture matrix
+in sibling or nested blocks, continue instead of nested if, the mask as `~0xFF000u` and as a shifted constant.
+
 ## cFXLoader::cFXLoader (visualfx/fxloader, __9cFXLoaderb)
 
 99.72%. In the 81-effect loop, retail keeps effect * 4 in s2 and effect + 1 in s3; ours has them the other way
