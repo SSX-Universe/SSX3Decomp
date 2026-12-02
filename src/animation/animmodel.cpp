@@ -27,7 +27,7 @@ cAnimModel::cAnimModel()
     BoneQuaternion = 0;
     BoneChannelOffset = 0;
     for (int i = 3; i >= 0; i--) {
-        Unknown040[i].Unknown04 = 0;
+        MatrixTable[i].Table = 0;
     }
 }
 #endif
@@ -40,7 +40,7 @@ cAnimModel::~cAnimModel()
     delete[] InvDefaultMatrices;
     if (ModelRefs != 0) {
         for (int lod = 0; lod < 4; lod++) {
-            delete[] static_cast<char*>(Unknown040[lod].Unknown04);
+            delete[] reinterpret_cast<char*>(MatrixTable[lod].Table);
             for (int part = 0; part < NumModelParts; part++) {
                 for (int variant = 0; variant < MaxModelVariants; variant++) {
                     delete[] ModelRefs[part].ModelLOD[lod].Variants[variant].BlendTable.Table;
@@ -329,6 +329,42 @@ void cAnimModel::applyOffset(const t4Vector& offset)
 #endif
 
 INCLUDE_ASM("animation/animmodel", render__10cAnimModelibT2);
+#ifdef SKIP_ASM
+// Draws every enabled part at one level of detail. Part 2 takes unknown2, the others unknown3.
+void cAnimModel::render(int lod, bool unknown2, bool unknown3)
+{
+    cGraphicsMan* graphics = D_004A5B80;
+    static t4Matrix sMatrices[64];
+    for (int bone = 0; bone < TotalBones; bone++) {
+        t4Matrix* scaled = SkelMatricesScaled;
+        sMatrices[bone] = InvDefaultMatrices[bone] * scaled[bone];
+    }
+    if (AllowVariance) {
+        for (int i = 0; i < NumModelParts; i++) {
+            if (ModelRefs[i].ModelLOD[lod].IsEnabled) {
+                tModelPartVariant* variant = &ModelRefs[i].ModelLOD[lod].Variants[ModelRefs[i].Variant];
+                if (variant->Header) {
+                    graphics->GenerateBlendedMatrices(sMatrices, 0, variant->BlendTable.Table,
+                                                      variant->BlendTable.NumEntries, 0);
+                    graphics->DrawCharModel(variant->Header, variant->Data, ScaleVect.y,
+                                            ModelRefs[i].PartID == 2 ? unknown2 : unknown3, 0);
+                }
+            }
+        }
+    } else {
+        graphics->GenerateBlendedMatrices(sMatrices, 0, MatrixTable[lod].Table, MatrixTable[lod].NumEntries, 0);
+        for (int i = 0; i < NumModelParts; i++) {
+            if (ModelRefs[i].ModelLOD[lod].IsEnabled) {
+                tModelPartVariant* variant = ModelRefs[i].ModelLOD[lod].Variants;
+                if (variant->Header) {
+                    graphics->DrawCharModel(variant->Header, variant->Data, ScaleVect.y,
+                                            ModelRefs[i].PartID == 2 ? unknown2 : unknown3, 0);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", func_00310948);
 
