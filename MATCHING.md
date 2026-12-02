@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,743 | 57.87% |
+| Matching | 8,749 | 57.91% |
 | Partial | 298 | 1.97% |
-| Not started | 6,066 | 40.15% |
+| Not started | 6,060 | 40.11% |
 | **Total** | **15,107** | |
 
-Code matched: 1,485,912 of 3,330,616 bytes (44.61%).
+Code matched: 1,486,424 of 3,330,616 bytes (44.63%).
 
 ## Per-file summary
 
@@ -158,6 +158,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uilistbox` | 16 | 1 | 1 | 18 |
 | `ai/motion/wipeoutmotion` | 15 | 1 | 2 | 18 |
 | `be/beintecon` | 16 | 0 | 0 | 16 |
+| `be/beintoption` | 16 | 0 | 1 | 17 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `camera/race/allspinchasealgo` | 15 | 1 | 2 | 18 |
@@ -167,7 +168,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `ai/control/wipeoutcontrol` | 15 | 0 | 3 | 18 |
 | `ai/riderhandler` | 15 | 0 | 3 | 18 |
-| `be/beintoption` | 15 | 0 | 2 | 17 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
@@ -941,6 +941,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001A34A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D5038` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001D5078` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001D50E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001D5240` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9F30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA510` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA528` | 1 | 0 | 0 | 1 |
@@ -1002,6 +1005,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE940` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE9F0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DEA20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEA80` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001DEB50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB80` | 1 | 0 | 0 | 1 |
@@ -1177,6 +1181,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0029E560` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E570` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002A9988` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B8818` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B9E70` | 1 | 0 | 0 | 1 |
@@ -8429,11 +8434,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001D5078`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRelogin::onCreateScreen` | Matching | 95.77% | 104 |
 
 ### `_Unknown/func_001D50E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRelogin::onWidgetCreate(cUIThing *)` | Matching | 99.09% | 88 |
 
 ### `_Unknown/func_001D5138`
 
@@ -8441,7 +8454,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001D5240`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRelogin::onPopupEvent(cUIState *, unsigned int)` | Matching | 93.75% | 64 |
 
 ### `_Unknown/func_001D5280`
 
@@ -9673,7 +9690,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DEA20`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEPopupOptionReset::onCreateScreen` | Matching | 95.42% | 96 |
 
 ### `_Unknown/func_001DEA80`
 
@@ -14241,7 +14262,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002A9988`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSndPlayOpts::OPTS_Radius(float, float)` | Matching | 100.00% | 80 |
 
 ### `_Unknown/func_002AB200`
 
@@ -23747,7 +23772,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintoption`
 
-15 matching, 0 partial, 2 not started (17 total)
+16 matching, 0 partial, 1 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23760,6 +23785,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEOptionInterface::submit` | Matching | 97.83% | 184 |
 | `cBEOptionInterface::discard` | Matching | 97.83% | 184 |
 | `cBERules::func_0014F898` | Matching | 96.15% | 104 |
+| `cBEOptionInterface::resetAllQuickKeys` | Matching | 95.00% | 80 |
 | `cBEOptionInterface::getThis` | Matching | 94.86% | 88 |
 | `cBEOptionInterface::defaultHUD` | Matching | 94.39% | 72 |
 | `cBEOptionInterface::revert` | Matching | 93.75% | 64 |

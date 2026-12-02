@@ -144,6 +144,14 @@ char* cBEOptionInterface::getQuickKeyMessage(int message)
 INCLUDE_ASM("be/beintoption", resetQuickKey__18cBEOptionInterfacei);
 
 INCLUDE_ASM("be/beintoption", resetAllQuickKeys__18cBEOptionInterface);
+#ifdef SKIP_ASM
+void cBEOptionInterface::resetAllQuickKeys()
+{
+    for (int i = 0; i < 10; i++) {
+        resetQuickKey(i);
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", getPlayerStartDelaySecs__8cBERulesi);
 #ifdef SKIP_ASM

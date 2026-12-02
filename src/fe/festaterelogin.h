@@ -12,6 +12,9 @@ public:
     cFEStateRelogin(cUIEngine* engine);
     virtual ~cFEStateRelogin();
     virtual bool onLoseTransition();
+    void onCreateScreen();
+    void onWidgetCreate(cUIThing* widget);
+    void onPopupEvent(cUIState* popup, unsigned int event);
 };
 
 #endif /* FE_FESTATERELOGIN_H */
