@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,726 | 57.76% |
+| Matching | 8,730 | 57.79% |
 | Partial | 298 | 1.97% |
-| Not started | 6,083 | 40.27% |
+| Not started | 6,079 | 40.24% |
 | **Total** | **15,107** | |
 
-Code matched: 1,484,608 of 3,330,616 bytes (44.57%).
+Code matched: 1,484,872 of 3,330,616 bytes (44.58%).
 
 ## Per-file summary
 
@@ -929,14 +929,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00186B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187C10` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00194A60` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00195498` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001955B8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001955E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A03C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A1CB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001A3218` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3300` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001D5038` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9F30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA510` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA528` | 1 | 0 | 0 | 1 |
@@ -8129,7 +8133,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00194A60`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMainMenu::cFEStateMainMenu(cUIEngine *)` | Matching | 93.89% | 72 |
 
 ### `_Unknown/func_00194BF0`
 
@@ -8149,7 +8157,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00195498`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateBonusMaterial::cFEStateBonusMaterial(cUIEngine *)` | Matching | 93.12% | 64 |
 
 ### `_Unknown/func_00195540`
 
@@ -8353,7 +8365,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001A3218`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMPCircuit::cFEStateMPCircuit(cUIEngine *)` | Matching | 93.12% | 64 |
 
 ### `_Unknown/func_001A3300`
 
@@ -8397,7 +8413,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001D5038`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRelogin::cFEStateRelogin(cUIEngine *)` | Matching | 93.12% | 64 |
 
 ### `_Unknown/func_001D5078`
 

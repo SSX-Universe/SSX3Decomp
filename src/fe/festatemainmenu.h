@@ -12,7 +12,9 @@ public:
     virtual ~cFEStateMainMenu();
     virtual void onWidgetCreate(cUIThing* widget);
 
-    /* 0x48 */ char Unknown48[0x10]; // size 0x58 (the allocation)
+    /* 0x48 */ int Unknown48; // cleared by the constructor
+    /* 0x4C */ int Unknown4C;
+    /* 0x50 */ char Unknown50[0x8]; // size 0x58 (the allocation)
 };
 
 #endif /* FE_FESTATEMAINMENU_H */
