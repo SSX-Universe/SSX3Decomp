@@ -1750,7 +1750,37 @@ luno::cLunoVar AddAvaSplineFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00305F40);
+INCLUDE_ASM("wscript/wscriptfunc", SetAvalancheEmitterDataFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Gives an avalanche node's instance a particle emitter (PS2 only: the PSP's SetAvalancheEmitterDataFunc is
+// empty). The arguments have tAddParticleData's layout and defaults.
+luno::cLunoVar SetAvalancheEmitterDataFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tAddParticleData sDefaults = tAddParticleData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarInt,
+        luno::kLunoVarNil};
+    tAddParticleData data;
+    tAddParticleData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    if (params->InstId != tResourceID::Invalid()) {
+        tInstanceRecord* inst = cWorld::getTheWorld()->getInstanceResource(params->InstId);
+        cAvalanche::setAvalancheNodeEmitterData(inst, reinterpret_cast<tParticleData*>(params));
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", IsIconEnabledFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
