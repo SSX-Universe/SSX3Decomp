@@ -29,10 +29,12 @@ public:
     void geteverything(const tBoundBox& box);
     // Intersects the terrain (patches and instances) in the test's box (PSP name and signature).
     float terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info, tIntHint* hint);
-    // Collects the typed space nodes in the box into typed[] (up to 512; unnamed in the PSP and July builds).
-    void func_00331450(const tBoundBox& box);
-    // Collects the instances and patches in the box into instances[] and patches[] (unnamed in both builds).
-    void func_00331E90(const tBoundBox& box);
+    // Collect what is in the box into instances[] (up to 64), typed[] (up to 512), or instances[] and patches[]
+    // (PSP names: the PSP class lists them in this order, and the query templates each one inlines are
+    // instantiated for the matching callback).
+    void getinstances(const tBoundBox& box);
+    void gettyped(const tBoundBox& box);
+    void getpatchesandinstances(const tBoundBox& box);
     // Intersects the splines near a point: queries a box of the radius around it (PSP name and signature).
     int splineIntersect(const t4Vector& point, tIntersectInfo* info, unsigned int flags, float radius);
     unsigned int getNumTyped() { return numtyped; }
