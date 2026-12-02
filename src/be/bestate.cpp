@@ -12,8 +12,12 @@
 #include "be/beintscore.h"
 #include "be/beintbagt.h"
 #include "be/beintecon.h"
+#include "be/beintmission.h"
 #include "be/beintaggression.h"
 #include "be/beintreward.h"
+
+// Creates the interface at slot 9 (see docs/unnamed_symbols.md).
+cBEInterface* func_0014ABE0();
 
 INCLUDE_ASM("be/bestate", func_001562B8);
 
@@ -30,6 +34,43 @@ cBEState* cBEPostRaceState::getState(eBE_State state)
 #endif
 
 INCLUDE_ASM("be/bestate", getInterface__16cBEPostRaceState13eBE_Interface);
+#ifdef SKIP_ASM
+// Every interface is reachable in every state; the cases follow retail's block order.
+cBEInterface* cBEPostRaceState::getInterface(eBE_Interface kind)
+{
+    switch (kind) {
+    case kInt_Newrace:
+        return cBENewRaceInterface::getThis();
+    case kInt_Newplayer:
+        return cBENewPlayerInterface::getThis();
+    case kInt_Character:
+        return cBECharacterInterface::getThis();
+    case kInt_Stat:
+        return cBEStatInterface::getThis();
+    case kInt_Option:
+        return cBEOptionInterface::getThis();
+    case kInt_Save:
+        return cBESaveInterface::getThis();
+    case kInt_Network:
+        return cBENetworkInterface::getThis();
+    case kInt_Score:
+        return cBEScoreInterface::getThis();
+    case kInt_Unknown9:
+        return func_0014ABE0();
+    case kInt_BAGT:
+        return cBEBAGTInterface::getThis();
+    case kInt_Economy:
+        return cBEEconInterface::getThis();
+    case kInt_Mission:
+        return cBEMissionInterface::getThis();
+    case kInt_Aggression:
+        return cBEAggressionInterface::getThis();
+    case kInt_Reward:
+        return cBERewardInterface::getThis();
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/bestate", onExit__16cBEPostRaceState);
 #ifdef SKIP_ASM
@@ -82,6 +123,43 @@ cBEState* cBEPreRaceState::getState(eBE_State state)
 #endif
 
 INCLUDE_ASM("be/bestate", getInterface__15cBEPreRaceState13eBE_Interface);
+#ifdef SKIP_ASM
+// Same switch as cBEPostRaceState::getInterface.
+cBEInterface* cBEPreRaceState::getInterface(eBE_Interface kind)
+{
+    switch (kind) {
+    case kInt_Newrace:
+        return cBENewRaceInterface::getThis();
+    case kInt_Newplayer:
+        return cBENewPlayerInterface::getThis();
+    case kInt_Character:
+        return cBECharacterInterface::getThis();
+    case kInt_Stat:
+        return cBEStatInterface::getThis();
+    case kInt_Option:
+        return cBEOptionInterface::getThis();
+    case kInt_Save:
+        return cBESaveInterface::getThis();
+    case kInt_Network:
+        return cBENetworkInterface::getThis();
+    case kInt_Score:
+        return cBEScoreInterface::getThis();
+    case kInt_Unknown9:
+        return func_0014ABE0();
+    case kInt_BAGT:
+        return cBEBAGTInterface::getThis();
+    case kInt_Economy:
+        return cBEEconInterface::getThis();
+    case kInt_Mission:
+        return cBEMissionInterface::getThis();
+    case kInt_Aggression:
+        return cBEAggressionInterface::getThis();
+    case kInt_Reward:
+        return cBERewardInterface::getThis();
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/bestate", onExit__15cBEPreRaceState);
 #ifdef SKIP_ASM
