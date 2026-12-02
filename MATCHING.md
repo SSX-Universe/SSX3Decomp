@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,502 | 56.28% |
-| Partial | 278 | 1.84% |
-| Not started | 6,327 | 41.88% |
+| Matching | 8,503 | 56.29% |
+| Partial | 279 | 1.85% |
+| Not started | 6,325 | 41.87% |
 | **Total** | **15,107** | |
 
-Code matched: 1,370,144 of 3,330,616 bytes (41.14%).
+Code matched: 1,372,024 of 3,330,616 bytes (41.19%).
 
 ## Per-file summary
 
@@ -214,6 +214,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/felocale` | 10 | 0 | 2 | 12 |
 | `fe/fereal` | 9 | 1 | 1 | 11 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
+| `object/flexbridgenode` | 6 | 4 | 0 | 10 |
 | `object/floatingnode` | 10 | 0 | 0 | 10 |
 | `online/dnasman` | 9 | 1 | 1 | 11 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
@@ -226,7 +227,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
 | `fe/ovstatemission` | 9 | 0 | 2 | 11 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
-| `object/flexbridgenode` | 6 | 3 | 1 | 10 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
@@ -313,6 +313,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
 | `visualfx/dynamicsprayfx` | 5 | 0 | 15 | 20 |
 | `visualfx/punchfx` | 4 | 1 | 0 | 5 |
+| `visualfx/trickboostfx` | 4 | 1 | 0 | 5 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
@@ -326,7 +327,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uiscrollbar` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
-| `visualfx/trickboostfx` | 3 | 1 | 1 | 5 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
@@ -27905,13 +27905,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flexbridgenode`
 
-6 matching, 3 partial, 1 not started (10 total)
+6 matching, 4 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFlexBridgeNode::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Matching | 100.00% | 832 |
 | `cFlexBridgeNode::update` | Matching | 100.00% | 48 |
 | `cFlexBridgeNode::~cFlexBridgeNode(void)` | Matching | 99.85% | 312 |
+| `cFlexBridgeNode::setupGrid` | Partial | 99.74% | 1688 |
 | `cFlexBridgeNode::updateGrid` | Partial | 99.03% | 1448 |
 | `cFlexBridgeNode::cFlexBridgeNode(int, tInstanceRecord *, tMakeFlexBridgeData *)` | Matching | 98.89% | 400 |
 | `cFlexBridgeNode::updateIntersectInfo(tIntersectInfo &)` | Partial | 98.45% | 408 |
@@ -31878,10 +31879,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/trickboostfx`
 
-3 matching, 1 partial, 1 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cTrickBoostFX::func_002EB198` | Matching | 99.99% | 1880 |
 | `cTrickBoostFX::func_002EADD0` | Partial | 99.62% | 968 |
 | `cTrickBoostFX::cTrickBoostFX(int)` | Matching | 99.53% | 384 |
 | `cTrickBoostFX::~cTrickBoostFX(void)` | Matching | 98.35% | 352 |
