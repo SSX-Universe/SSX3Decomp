@@ -674,7 +674,8 @@ luno::cLunoVar FrameUpdateEventFunc(int numArgs, luno::cLunoCArg* args)
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst != 0) {
         cInstanceNode* node = inst->m_pActiveNode;
-        return luno::cLunoVar(node != 0 ? node->frameUpdateEvent(params->Frame * (1.0f / 30.0f)) : 0);
+        float frame = params->Frame;
+        return luno::cLunoVar(node != 0 ? node->frameUpdateEvent(frame * (1.0f / 30.0f)) : 0);
     }
     return luno::cLunoVar(0);
 }
