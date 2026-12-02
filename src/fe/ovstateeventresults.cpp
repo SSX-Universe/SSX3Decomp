@@ -15,6 +15,8 @@
 #include "ui/uistatestack.h"
 #include "ui/uithing.h"
 #include "ui/uimenu.h"
+#include "ui/uitext.h"
+#include "ui/uitextscroll.h"
 #include "ui/uiinput.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
@@ -127,7 +129,65 @@ void cOVState_FINAL_STANDINGS::onWidgetCreate(cUIThing* thing)
 }
 #endif
 
+extern tARGB D_004C8408; // the chat window's selected line colour
+
 INCLUDE_ASM("fe/ovstateeventresults", onGainFocus__24cOVState_FINAL_STANDINGSP8cUIState);
+#ifdef SKIP_ASM
+// Fades in the rider and time rows (both riders in a split-screen race that is not one of the single-rider
+// modes), then sets up the online chat window.
+void cOVState_FINAL_STANDINGS::onGainFocus(cUIState* previous)
+{
+    bool secondRider = false;
+    cUIState::onGainFocus(previous);
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBE::getBE()->getInterface(kInt_Newrace);
+    int firstRider = 1;
+    char mode = cBENewRaceInterface::newRace.cGameMode;
+    if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
+        secondRider = true;
+        if (static_cast<unsigned int>(mode - 1) < 3 || mode == 5 || mode == 6) {
+            firstRider = false;
+            secondRider = false;
+        }
+    }
+    char name[0x20];
+    if (firstRider) {
+        sprintf(name, "rider%d", D_00536730[players->getHumanRider(false)] + 1);
+        triggerTextFade(name, "@TextPulseWhiteOrange");
+        sprintf(name, "timePoints%d", D_00536730[players->getHumanRider(false)] + 1);
+        triggerTextFade(name, "@TextPulseWhiteOrange");
+    }
+    if (secondRider) {
+        sprintf(name, "rider%d", D_00536730[players->getHumanRider(true)] + 1);
+        triggerTextFade(name, "@TextPulseWhiteOrange");
+        sprintf(name, "timePoints%d", D_00536730[players->getHumanRider(true)] + 1);
+        triggerTextFade(name, "@TextPulseWhiteOrange");
+    }
+    SSXApp->BE->getInterface(kInt_Network);
+    if (cBENetworkInterface::networkOpt.bIsNetworkGame && cGameComm::instance && cGameComm::instance->mConnected) {
+        cUIThing* group = mpScreen->getObjectByHashName(GetHashValue32("ChatGroup"));
+        if (group) {
+            group->setVisible(true);
+        }
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("chatText")));
+        if (text) {
+            text->setUnicodeStringByID(GetHashValue32("kT_POPUP235Chat"));
+        }
+        cUIThing* helps = mpScreen->getObjectByHashName(GetHashValue32("helptexts"));
+        if (helps) {
+            helps->setVisible(true);
+        }
+        cUITextScroll* chat =
+            static_cast<cUITextScroll*>(mpScreen->getObjectByHashName(GetHashValue32("textScrollChat")));
+        chat->mAttrTextScroll.mMode = 1;
+        chat->mSelectedColour = D_004C8408;
+        chat->setInputMap(1);
+        chat->setVisible(false);
+    }
+    cAudioInterface::bxAudio()->func_00294F78(14);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", func_001E7920__Fv);
 #ifdef SKIP_ASM
