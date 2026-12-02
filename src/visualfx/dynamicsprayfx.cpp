@@ -1,5 +1,6 @@
 #include "common.h"
 #include "visualfx/dynamicsprayfx.h"
+#include "visualfx/splashfx.h"
 
 INCLUDE_ASM("visualfx/dynamicsprayfx", func_002DE398);
 
@@ -56,7 +57,15 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E02B8);
 
 INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E0EE8);
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E10B8);
+INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E10B8__15cDynamicSprayFX);
+#ifdef SKIP_ASM
+void cDynamicSprayFX::func_002E10B8()
+{
+    Unknown18 = 1;
+    Unknown20 = 0;
+    Unknown24 = FXRand(0.4f, 0.5f);
+}
+#endif
 
 INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E1120);
 
