@@ -2,9 +2,47 @@
 #include "render/ps2bezierman.h"
 #include "render/ps2graphicsman.h"
 #include "render/rendertoggles.h"
+#include "util/menu.h"
+#include "eamath.h"
 #include "world/worldcache.h"
 
 INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
+#ifdef SKIP_ASM
+// Two tables of texture coordinates for the 6x6 and 8x8 patch grids (see gBezierUvGrid6x6 and gBezierUvGrid8x8 in
+// docs/unnamed_symbols.md).
+extern t2Vector gBezierUvGrid6x6[6][6];
+extern t2Vector gBezierUvGrid8x8[8][8];
+
+void cPS2BezierMan::Init()
+{
+    mCache.func_00372B78(900, 0xDC, 0x8C, 0, 0x92, 0x5D);
+    Unknown440 = new ("4x4VifCache", 0, 0) tUnknownVifCacheEntry[900];
+    Unknown444 = new ("6x6VifCache", 0, 0) tUnknownVifCacheEntry[220];
+    Unknown448 = new ("8x8VifCache", 0, 0) tUnknownVifCacheEntry[140];
+    VifCache[0] = Unknown440;
+    mLmapStart = 0;
+    VifCache[1] = Unknown444;
+    mNearLODcm = 3000.0f;
+    VifCache[2] = Unknown448;
+    mWireModeEnabled = true;
+    mBasePassEnabled = true;
+    mLightMapsEnabled = true;
+    mShadowsEnabled = true;
+    mFarLODcm = 15000.0f;
+    Unknown358[0].Unknown0 = 8.0f;
+    func_0038D638();
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 6; j++) {
+            gBezierUvGrid6x6[j][i] = t2Vector(j * 0.2f, i * 0.2f);
+        }
+    }
+    for (int i = 0; i < 8; i++) {
+        for (int j = 0; j < 8; j++) {
+            gBezierUvGrid8x8[j][i] = t2Vector(j * (1.0f / 7.0f), i * (1.0f / 7.0f));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", Purge__13cPS2BezierMan);
 #ifdef SKIP_ASM
@@ -104,7 +142,46 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
 
 INCLUDE_ASM("render/ps2bezierman", func_0038B370);
 
-INCLUDE_ASM("render/ps2bezierman", func_0038C590);
+INCLUDE_ASM("render/ps2bezierman", func_0038C590__FPC8t3VectorPC8t2Vectori);
+#ifdef SKIP_ASM
+// Draws a square grid of n x n points as n strips along its rows, then n strips along its columns, with
+// texture coordinates from uvs and a flat grey colour.
+void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n)
+{
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    tUnknownMenuVertex verts[64];
+    for (int row = 0; row < n; row++) {
+        for (int i = 0; i < n; i++) {
+            int index = row * n + i;
+            t4Vector position(points[index], 1.0f);
+            verts[i].Position = position;
+            verts[i].Uv.x = uvs[index].x;
+            verts[i].Uv.y = uvs[index].y;
+            verts[i].Uv.z = 1.0f;
+            verts[i].B = 0x80;
+            verts[i].G = 0x80;
+            verts[i].R = 0x80;
+            verts[i].A = 0x80;
+        }
+        graphics->UnknownVirtual73(n, verts, 0);
+    }
+    for (int column = 0; column < n; column++) {
+        for (int i = 0; i < n; i++) {
+            int index = i * n + column;
+            t4Vector position(points[index], 1.0f);
+            verts[i].Position = position;
+            verts[i].Uv.x = uvs[index].x;
+            verts[i].Uv.y = uvs[index].y;
+            verts[i].Uv.z = 1.0f;
+            verts[i].B = 0x80;
+            verts[i].G = 0x80;
+            verts[i].R = 0x80;
+            verts[i].A = 0x80;
+        }
+        graphics->UnknownVirtual73(n, verts, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_0038C788);
 
@@ -138,7 +215,14 @@ INCLUDE_ASM("render/ps2bezierman", func_0038D660__Fv);
 void func_0038D660() {}
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_0038D668);
+INCLUDE_ASM("render/ps2bezierman", func_0038D668__FPf);
+#ifdef SKIP_ASM
+// Replaces *value with the next number of the VU0 random sequence, seeded by its old bits.
+void func_0038D668(float* value)
+{
+    *value = EA::Math::fVURandom(*value);
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_0038D690);
 

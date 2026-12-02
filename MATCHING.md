@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,537 | 56.51% |
-| Partial | 274 | 1.81% |
-| Not started | 6,296 | 41.68% |
+| Matching | 8,539 | 56.52% |
+| Partial | 275 | 1.82% |
+| Not started | 6,293 | 41.66% |
 | **Total** | **15,107** | |
 
-Code matched: 1,388,680 of 3,330,616 bytes (41.69%).
+Code matched: 1,389,224 of 3,330,616 bytes (41.71%).
 
 ## Per-file summary
 
@@ -206,6 +206,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `object/railmodifier` | 7 | 4 | 1 | 12 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
+| `render/ps2bezierman` | 10 | 1 | 8 | 19 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
@@ -242,7 +243,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/riderspheretree` | 8 | 0 | 1 | 9 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
-| `render/ps2bezierman` | 8 | 0 | 11 | 19 |
 | `scripter/datamanager` | 8 | 0 | 2 | 10 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
@@ -28914,16 +28914,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2bezierman`
 
-8 matching, 0 partial, 11 not started (19 total)
+10 matching, 1 partial, 8 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2BezierMan::Purge` | Matching | 100.00% | 96 |
 | `cPS2BezierMan::func_0038D638` | Matching | 100.00% | 40 |
 | `func_0038D660()` | Matching | 100.00% | 8 |
+| `func_0038C590(const t3Vector*, const t2Vector*, int)` | Matching | 99.99% | 504 |
 | `cPS2BezierMan::func_0038CA08(tPatchRecord *)` | Matching | 99.96% | 104 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool)` | Matching | 99.93% | 56 |
+| `cPS2BezierMan::Init` | Partial | 99.67% | 456 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 99.06% | 424 |
+| `func_0038D668(float*)` | Matching | 90.00% | 40 |
 | `cPS2BezierMan::Reset` | Matching | 87.50% | 32 |
 | `cPS2BezierMan::ClearPatches` | Matching | 83.33% | 24 |
 

@@ -318,7 +318,8 @@ public:
     // slot 71: draws a list of the menu system's vertices as a strip (name unknown).
     virtual void UnknownVirtual71(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);
     virtual void UnknownVirtual72();
-    virtual void UnknownVirtual73();
+    // slot 73: draws a list of the menu system vertices as a line strip (name unknown; same arguments as slot 71).
+    virtual void UnknownVirtual73(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);
     virtual void UnknownVirtual74();
     // slot 75 (the PSP's RenderSplineFast): draws a cubic segment as lines.
     virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
