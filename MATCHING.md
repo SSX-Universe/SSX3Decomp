@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,616 | 57.03% |
+| Matching | 8,618 | 57.05% |
 | Partial | 290 | 1.92% |
-| Not started | 6,201 | 41.05% |
+| Not started | 6,199 | 41.03% |
 | **Total** | **15,107** | |
 
-Code matched: 1,457,984 of 3,330,616 bytes (43.78%).
+Code matched: 1,458,792 of 3,330,616 bytes (43.80%).
 
 ## Per-file summary
 
@@ -118,10 +118,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
+| `animation/animmodel` | 22 | 2 | 3 | 27 |
 | `luno/lunotable` | 23 | 1 | 3 | 27 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `replay/replaysaveload` | 24 | 0 | 5 | 29 |
-| `animation/animmodel` | 21 | 2 | 4 | 27 |
 | `intersect/tree` | 22 | 1 | 1 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
@@ -1237,6 +1237,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00360A58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360A68` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00360A70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360AE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360AE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360AF0` | 1 | 0 | 0 | 1 |
@@ -17582,7 +17583,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00360A70`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cHideNode::~cHideNode(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_00360A98`
 
@@ -22925,7 +22930,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-21 matching, 2 partial, 4 not started (27 total)
+22 matching, 2 partial, 3 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22940,6 +22945,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::~cAnimModel(void)` | Partial | 99.97% | 768 |
 | `cAnimModel::getGraftMask(int, char const *)` | Matching | 99.91% | 448 |
 | `cAnimModel::render(int, bool, bool)` | Matching | 99.83% | 776 |
+| `cAnimModel::rendershadow(int, bool, bool)` | Matching | 99.83% | 768 |
 | `cAnimModel::addModelPartLOD(int, tMdfModelHeader *, int)` | Matching | 99.43% | 696 |
 | `cAnimModel::transform(tPose const *)` | Matching | 99.19% | 496 |
 | `cAnimModel::func_0030EA80(int, int)` | Matching | 98.21% | 224 |
