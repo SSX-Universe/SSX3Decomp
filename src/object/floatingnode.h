@@ -58,6 +58,7 @@ public:
     const tBoundBox* getBoundBox() const;
     const t4Matrix* getAnimMats();
     const t4Matrix* getAnimMat(int index);
+    void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x74 */ t4Matrix* AnimMats;
     /* 0x78 */ tFloatBoundBoxInfo* Info;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/replayframe.h"
 #include "object/flexrailnode.h"
 #include "eamath.h"
 #include "object/floatrailnode.h"
@@ -600,4 +601,12 @@ INCLUDE_ASM("object/flexrailnode", updateIntersectInfo__15cSpringRailNodeR14tInt
 INCLUDE_ASM("object/flexrailnode", updateNodes__15cSpringRailNode);
 
 INCLUDE_ASM("object/flexrailnode", writeToReplayFrame__15cSpringRailNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cSpringRailNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cFlexRailNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(static_cast<cSpringRailNodeState*>(this)), sizeof(cSpringRailNodeState));
+    data->write(reinterpret_cast<const char*>(Nodes), NumNodes * sizeof(tSpringRailNode));
+}
+#endif
 

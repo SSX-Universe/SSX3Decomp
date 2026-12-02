@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,749 | 57.91% |
+| Matching | 8,753 | 57.94% |
 | Partial | 301 | 1.99% |
-| Not started | 6,057 | 40.09% |
+| Not started | 6,053 | 40.07% |
 | **Total** | **15,107** | |
 
-Code matched: 1,486,424 of 3,330,616 bytes (44.63%).
+Code matched: 1,486,936 of 3,330,616 bytes (44.64%).
 
 ## Per-file summary
 
@@ -112,8 +112,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
+| `object/flexrailnode` | 26 | 1 | 3 | 30 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
-| `object/flexrailnode` | 25 | 1 | 4 | 30 |
 | `online/lobbyman` | 23 | 3 | 186 | 212 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
@@ -207,6 +207,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 11 | 0 | 1 | 12 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
+| `object/floatingnode` | 11 | 0 | 1 | 12 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `render/ps2bezierman` | 10 | 1 | 8 | 19 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
@@ -221,7 +222,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemission` | 10 | 0 | 1 | 11 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
-| `object/floatingnode` | 10 | 0 | 2 | 12 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
 | `visualfx/worldlightman` | 9 | 1 | 2 | 12 |
@@ -1102,6 +1102,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00235990` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00235A18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00235F20` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00235F48` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00235FD0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002361C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002361E8` | 1 | 0 | 0 | 1 |
@@ -12004,11 +12006,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00235F48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFNextHeatState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.06% | 136 |
 
 ### `_Unknown/func_00235FD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFNextHeatState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 97.06% | 136 |
 
 ### `_Unknown/func_00236058`
 
@@ -28404,7 +28414,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flexrailnode`
 
-25 matching, 1 partial, 4 not started (30 total)
+26 matching, 1 partial, 3 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28431,13 +28441,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpringRailNode::getPosition(tSpringRailNode &) const` | Matching | 97.06% | 136 |
 | `cFlexRailNode::~cFlexRailNode(void)` | Matching | 96.67% | 120 |
 | `cFloatRailNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 96.67% | 120 |
+| `cSpringRailNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 96.67% | 120 |
 | `cFloatRailNode::~cFloatRailNode(void)` | Matching | 95.83% | 96 |
 | `cSpringRailNode::~cSpringRailNode(void)` | Matching | 95.83% | 96 |
 | `cFlexRailNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 
 ### `object/floatingnode`
 
-10 matching, 0 partial, 2 not started (12 total)
+11 matching, 0 partial, 1 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28450,6 +28461,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFloatingNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 99.00% | 400 |
 | `cFloatingNode::updateOverlapSystem` | Matching | 98.48% | 264 |
 | `cFloatingNode::cFloatingNode(int, cBxReplayFrame *)` | Matching | 98.04% | 224 |
+| `cFloatingNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 96.67% | 120 |
 | `cFloatingNode::initInfo` | Matching | 94.50% | 80 |
 
 ### `object/instancenode`

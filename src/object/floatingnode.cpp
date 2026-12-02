@@ -201,4 +201,14 @@ void cFloatingNode::updateIntersectInfo(tIntersectInfo& info)
 INCLUDE_ASM("object/floatingnode", updateNode__13cFloatingNode);
 
 INCLUDE_ASM("object/floatingnode", writeToReplayFrame__13cFloatingNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Whether the node has its bound-box info, then its state.
+void cFloatingNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cMoveNode::writeToReplayFrame(data);
+    int hasInfo = Info != 0;
+    data->write(reinterpret_cast<const char*>(&hasInfo), sizeof(hasInfo));
+    data->write(reinterpret_cast<const char*>(static_cast<cFloatingNodeState*>(this)), sizeof(cFloatingNodeState));
+}
+#endif
 
