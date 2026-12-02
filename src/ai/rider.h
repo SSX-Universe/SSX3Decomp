@@ -463,6 +463,7 @@ public:
     void flagEventPunchKnockdown(cRider* puncher);
     void setupBoostWarp(bool unknown1, bool unknown2);
     void setupCrouchBrake(float crouch, float brake);
+    void doRailslideModeOrientation();
     void undoRailslideModeOrientation();
     bool checkForFinishLine();
     bool checkRailBoardCollisions();

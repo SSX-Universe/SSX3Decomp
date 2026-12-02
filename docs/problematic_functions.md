@@ -1411,3 +1411,10 @@ Same instructions; only the branch layout differs. Retail keeps the in-air anima
 `play` calls and also merges the first two with the on-ground one (the `b` at 0xCC/0xDC lands on the ground block).
 Tried: a local anim id (gives `xori`/`movz`), a switch (beq/beq layout), default-then-override (movz), a local
 animator pointer, and an `!= MS_Ground` early arm.
+## ai/ridercontrol: `doRailslideModeOrientation__6cRider` (93.98%)
+Logic is right (mode 2 flips to regular, mode 1 to fakie, others flip then turn +/-pi/2 and set the heading offset; floats
+verified). Frame is 0x110 against retail 0xD0 and we are 7 instructions longer: retail keeps the three
+`tquat(0, up) * Orientation.Q` flips as separate blocks but reuses stack slots (rotated at 0x40/0x50, one `t` at 0x0),
+and merges the Q store / updateOrientationImplicit / doChangeFakie tail of the first two. Nested scopes (shared slots,
+85.6%, frame 0xB0), one shared `rotated` + `t` (frame 0xD0 but cross-jumps the first block away, 83.9%) and one `t` with two
+`rotated` (0xE0) were tried.
