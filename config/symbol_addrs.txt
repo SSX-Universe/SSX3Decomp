@@ -1772,6 +1772,7 @@ getNextLocation__13cTrackFileMani11eBEGameMode = 0x0017A220; //type:func
 getPrevLocation__13cTrackFileMani11eBEGameMode = 0x0017A2C8; //type:func
 scanTrackIndex__13cTrackFileManPCc = 0x0017A378; //type:func
 scanLocations__13cTrackFileMan = 0x0017A638; //type:func
+checkLocation__13cTrackFileManPCcT1 = 0x0017A830; //type:func
 checkLocation__13cTrackFileManiPQ26cWorld17tWorldSectionScanPCc = 0x0017A978; //type:func
 __14cBackgroundMan = 0x0017ABC8; //type:func
 _$_14cBackgroundMan = 0x0017ABE0; //type:func

@@ -198,7 +198,27 @@ void cTrackFileMan::scanLocations()
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017A830);
+INCLUDE_ASM("fe/debugfe", checkLocation__13cTrackFileManPCcT1);
+#ifdef SKIP_ASM
+// Whether the big file has this section and the list doesn't have it yet.
+bool cTrackFileMan::checkLocation(const char* file, const char* bigFile)
+{
+    for (int i = 0; i < NumLocations; i++) {
+        if (strcasecmp(file, LocationInfo[i].File) == 0 && strcasecmp(bigFile, LocationInfo[i].BigFile) == 0) {
+            return false;
+        }
+    }
+    cBXString path = D_0045CE20 + cBXString(bigFile);
+    cBigFile big(path + D_004A1298, 0x100);
+    cWorld::tWorldSectionScan scan;
+    scan.sectionName = file;
+    bool found = false;
+    if (cWorld::isValidMap(path, 1, &scan)) {
+        found = scan.bFound;
+    }
+    return found;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", checkLocation__13cTrackFileManiPQ26cWorld17tWorldSectionScanPCc);
 #ifdef SKIP_ASM
