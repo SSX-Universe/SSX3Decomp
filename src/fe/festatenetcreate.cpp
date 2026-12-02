@@ -1646,7 +1646,7 @@ void cFEStateCreateStep2::func_001BB798(cUIListBox* list, int year)
     list->deleteAllEntries();
     list->setOrientation(0);
     list->setWrap(true);
-    list->func_0039A8D8(0x67);
+    list->setCallbackListBox(0x67);
     char text[16];
     sprintf(text, "%d", year);
     list->setEntryByAsciiString(0, text, 0);

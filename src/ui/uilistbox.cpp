@@ -2,6 +2,9 @@
 #include "ui/uilistbox.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
+#include "ui/uistate.h"
+#include "ui/uiinput.h"
+#include "ui/uisound.h"
 #include "ui/uitext.h"
 #include "bx/memman.h"
 #include "ustr.h"
@@ -9,6 +12,7 @@
 
 // Unnamed (see docs/unnamed_symbols.md).
 extern tARGB D_004C66C8;
+extern cUISoundInterface D_004A5A58; // the silent default sound interface
 
 INCLUDE_ASM("ui/uilistbox", __10cUIListBoxP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
@@ -54,6 +58,94 @@ cFont* cUIListBox::getFont()
 #endif
 
 INCLUDE_ASM("ui/uilistbox", onInput__10cUIListBoxPC8cUIInput);
+#ifdef SKIP_ASM
+// Direction keys step the current entry (wrapping if the thing wraps) and tell the screen's state (widget event
+// 9, then list box event 0 to 3). A press of the previous button is event 6 / list box event 4. Bit 0 of the
+// state's answer plays sound 1, bit 4 the thing's sound 0.
+bool cUIListBox::onInput(const cUIInput* input)
+{
+    if (mNumEntries != 0) {
+        cUISoundInterface* sound = &D_004A5A58;
+        cUISoundInterface* engineSound = getEngine()->mpSound;
+        if (engineSound) {
+            sound = engineSound;
+        }
+        int soundID = 0;
+        if ((input->isLeft() && (mAttr.mOrientation == 0)) || (input->isDown() && mAttr.mOrientation)) {
+            if (mCurrentEntry != 0) {
+                mCurrentEntry--;
+                mpScreen->getParentState()->onWidgetEvent(this, 9);
+            } else if (isWrap()) {
+                mCurrentEntry = mNumEntries - 1;
+                mpScreen->getParentState()->onWidgetEvent(this, 9);
+            }
+            int flags;
+            if ((mAttr.mOrientation == 0)) {
+                flags = mpScreen->getParentState()->onWidgetListBox(this, 0);
+            } else {
+                flags = mpScreen->getParentState()->onWidgetListBox(this, 3);
+            }
+            if (flags & 0x100) {
+                unsigned short frame = getKeyframerEvent(8);
+                if (frame != 0xFFFF && getScreen() != 0) {
+                    getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+                }
+            }
+            if (flags & 1) {
+                soundID = 1;
+            } else if (flags & 0x10) {
+                soundID = getSound(0);
+            }
+        } else if ((input->isRight() && (mAttr.mOrientation == 0)) || (input->isUp() && mAttr.mOrientation)) {
+            if (mCurrentEntry + 1 < mNumEntries) {
+                mCurrentEntry++;
+                mpScreen->getParentState()->onWidgetEvent(this, 9);
+            } else if (isWrap()) {
+                mCurrentEntry = 0;
+                mpScreen->getParentState()->onWidgetEvent(this, 9);
+            }
+            int flags;
+            if ((mAttr.mOrientation == 0)) {
+                flags = mpScreen->getParentState()->onWidgetListBox(this, 1);
+            } else {
+                flags = mpScreen->getParentState()->onWidgetListBox(this, 2);
+            }
+            if (flags & 0x100) {
+                unsigned short frame = getKeyframerEvent(9);
+                if (frame != 0xFFFF && getScreen() != 0) {
+                    getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+                }
+            }
+            if (flags & 1) {
+                soundID = 1;
+            } else if (flags & 0x10) {
+                soundID = getSound(0);
+            }
+        } else if (input->isPrevious()) {
+            mpScreen->getParentState()->onWidgetEvent(this, 6);
+            int flags = mpScreen->getParentState()->onWidgetListBox(this, 4);
+            if (flags & 0x100) {
+                unsigned short frame = getKeyframerEvent(3);
+                if (frame != 0xFFFF) {
+                    mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+                }
+            }
+            if (flags & 1) {
+                soundID = getSound(1);
+            } else if (flags & 0x10) {
+                soundID = getSound(0);
+            }
+        } else {
+            return false;
+        }
+        if (sound) {
+            sound->playSound(soundID);
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", setUnicodePrivate__10cUIListBoxUcPCUs);
 #ifdef SKIP_ASM
@@ -243,5 +335,15 @@ INCLUDE_RODATA("ui/uilistbox", D_00493DE0);
 
 INCLUDE_RODATA("ui/uilistbox", D_00493DF0);
 
-INCLUDE_ASM("ui/uilistbox", func_0039A8D8__10cUIListBoxUc);
+INCLUDE_ASM("ui/uilistbox", setCallbackListBox__10cUIListBoxUc);
+#ifdef SKIP_ASM
+// Sets the entry count for a list box whose strings are supplied by the state (PSP name, placed by method order after setEntryByAsciiString).
+void cUIListBox::setCallbackListBox(unsigned char numEntries)
+{
+    mNumEntries = numEntries;
+    mCurrentEntry = 0;
+    mAttrListBox.mCallback = 1;
+    mpScreen->getParentState()->onWidgetEvent(this, 9);
+}
+#endif
 
