@@ -61,6 +61,50 @@ void cRider::doChangeFakie()
 #endif
 
 INCLUDE_ASM("ai/ridercontrol", doRailslideModeOrientation__6cRider);
+#ifdef SKIP_ASM
+// Turns the rider to face the way a rail stance needs: switches fakie when the stance wants the other direction
+// (the stance for mode 2 needs a regular stance, the others a fakie one), then quarter-turns the rider for the
+// front-side and back-side grinds.
+void cRider::doRailslideModeOrientation()
+{
+    tquat rotated1, rotated2, rotated3;
+    t4Vector t1, t2, t3;
+    if (RailslideMode == kRSM_Fakie) {
+        if (!IsRidingFakie) {
+            rotated1 = tquat(0.0f, getUp()) * Orientation.Q;
+            t1 = Orientation.Q = rotated1;
+            updateOrientationImplicit();
+            doChangeFakie();
+        }
+    } else if (RailslideMode == kRSM_Riding) {
+        if (IsRidingFakie) {
+            rotated2 = tquat(0.0f, getUp()) * Orientation.Q;
+            t2 = Orientation.Q = rotated2;
+            updateOrientationImplicit();
+            doChangeFakie();
+        }
+    } else {
+        if (IsRidingFakie) {
+            rotated3 = tquat(0.0f, getUp()) * Orientation.Q;
+            t3 = Orientation.Q = rotated3;
+            updateOrientationImplicit();
+            doChangeFakie();
+        }
+        if (RailslideMode == kRSM_BS) {
+            float turn = EA::Math::kPi * 0.5f;
+            rotateOrientation(getUp(), turn);
+            RiderAnim->changeHeadingOffset(turn);
+            RiderAnim->setHeadingOffset(turn);
+        } else {
+            float turn = EA::Math::kPi * -0.5f;
+            rotateOrientation(getUp(), turn);
+            RiderAnim->changeHeadingOffset(turn);
+            RiderAnim->setHeadingOffset(turn);
+        }
+    }
+    verifyRailslideModeDEBUG();
+}
+#endif
 
 INCLUDE_ASM("ai/ridercontrol", undoRailslideModeOrientation__6cRider);
 #ifdef SKIP_ASM
