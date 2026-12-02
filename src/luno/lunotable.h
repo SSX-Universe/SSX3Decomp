@@ -87,7 +87,7 @@ public:
     float* castFloat() const;
     unsigned int* castIndex() const;
     bool isFunc() const { return Type == kLunoVarFunc; }
-    cLunoTable* castTable() { return reinterpret_cast<cLunoTable*>(this); }
+    cLunoTable* castTable() const { return reinterpret_cast<cLunoTable*>(const_cast<cLunoVar*>(this)); }
     cLunoFunc* castFunc() const { return reinterpret_cast<cLunoFunc*>(const_cast<cLunoVar*>(this)); }
     const cLunoFunc& asFunc() const { return *castFunc(); }
     // Releases a table value and leaves the value nil.
@@ -98,6 +98,19 @@ public:
         }
         Type = kLunoVarNil;
         Int = 0;
+    }
+    const cLunoVar& operator=(const cLunoVar& other)
+    {
+        remove();
+        if (other.Type == kLunoVarTable) {
+            *castTable() = *other.castTable();
+        } else if (other.Type == kLunoVarFunc) {
+            *castFunc() = other.asFunc();
+        } else {
+            Int = other.Int;
+        }
+        Type = other.Type;
+        return *this;
     }
     const cLunoVar& operator=(const cLunoTable& table)
     {
