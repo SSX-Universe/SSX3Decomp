@@ -117,16 +117,6 @@ static inline float kph2cps(float kph)
 
 #endif
 
-#ifdef SKIP_ASM
-// The vector form of asymptote: moves current toward target, keeping smoothness of the old value, and returns the
-// new value (a global helper in the PSP build).
-static inline t4Vector asymptote(t4Vector& current, const t4Vector& target, float smoothness)
-{
-    current = smoothness * current + (1.0f - smoothness) * target;
-    return current;
-}
-
-#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupChaseData__21cLookAtChaseAlgorithmR11cChaseSetupffffffff);
 #ifdef SKIP_ASM
@@ -169,7 +159,8 @@ void cLookAtChaseAlgorithm::setupChaseData(cChaseSetup& setup, float minSmoothne
             horizontal = LastHorizontalVel;
         }
     }
-    t4Vector smoothed = asymptote(LastHorizontalVel, horizontal, smoothness);
+    t4Vector smoothed;
+    asymptote(smoothed, LastHorizontalVel, horizontal, smoothness);
     t4Vector moveVel = smoothed + vertical;
     setup.MotionState = motionState;
     setup.WipedOut = motionState == MS_Wipeout;
@@ -288,7 +279,6 @@ void cLookAtChaseAlgorithm::updateCamTargetLate(const cChaseSetup& setup, float 
 
 INCLUDE_ASM("camera/race/racealgorithms", setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup);
 #ifdef SKIP_ASM
-// 96.44%: see docs/problematic_functions.md (camera/race/racealgorithms: setupCamDirection).
 // Turns the camera towards the rider's direction of travel: the faster the rider turns (filtered), the more
 // quickly the camera follows.
 void cLookAtChaseAlgorithm::setupCamDirection(cChaseSetup& setup)
@@ -303,18 +293,15 @@ void cLookAtChaseAlgorithm::setupCamDirection(cChaseSetup& setup)
         float angle = angleInRadians(LastCamDir, LastDirectionVel);
         angle -= 0.19082478f;
         angle = angle >? 0.0f; // g++ max/min: retail's max.s and min.s
-        float turn = TurningPIDFilter.update(angle);
-        float blend = turn * 2.521413f;
-        blend = blend <? 1.0f;
-        blend = blend >? 0.0f;
-        blend = (1.0f - blend) * 0.039464056f + 0.9555266f;
+        float turn = TurningPIDFilter.update(angle) * 2.521413f;
+        turn = turn <? 1.0f;
+        turn = turn >? 0.0f;
+        float blend = (1.0f - turn) * 0.039464056f + 0.9555266f;
         if (Target->getRider()->isOnHalfPipeCourse()) {
             blend = EA::Math::fSqrt(EA::Math::fSqrt(blend));
         }
         t4Vector travel = (1.0f / setup.TargetSpeed) * setup.TVel;
-        t4Vector smoothed;
-        // asymptote in the PSP build
-        LastCamDir = direction = smoothed = LastCamDir * blend + travel * (1.0f - blend);
+        asymptote(direction, LastCamDir, travel, blend);
     } else {
         direction = LastCamDir;
     }

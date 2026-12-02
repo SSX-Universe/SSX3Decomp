@@ -237,6 +237,14 @@ inline float rampStep(const float lo, const float hi, const float x)
     return result;
 }
 
+// Moves current part of the way towards target, keeping the fraction smoothness of the old value, and puts the
+// result in both result and current (a global helper in the PSP build).
+inline void asymptote(t4Vector& result, t4Vector& current, const t4Vector& target, float smoothness)
+{
+    result = smoothness * current + (1.0f - smoothness) * target;
+    current = result;
+}
+
 // The point at w on the cubic whose coefficient rows are emat: (w^3, w^2, w, 1) times emat (a global helper in the
 // PSP build).
 inline t4Vector splineEval(const t4Matrix& emat, float w)

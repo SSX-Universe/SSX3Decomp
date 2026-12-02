@@ -39,7 +39,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
 | camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 97.5% | equivalent | Store order around the VU0 block (92.67% before operator- became non-volatile) |
 | camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 91.20% | equivalent | Float register choice, scheduling around the airborne branch and of the last store |
-| camera/race/racealgorithms | `setupChaseData__21cLookAtChaseAlgorithmR11cChaseSetupffffffff` | 99.94% | equivalent | Order of the three stores of the inlined vector asymptote result (LastHorizontalVel, the return temporary, the smoothed local); tried a result local, return-assignment, named return value, an unnamed temporary and assignment to a declared local |
 | camera/race/racealgorithms | `updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf` | 99.64% | equivalent | Store order of two assigned vector results (HalfPipeFullOut and HalfPipeRotator against their return temporaries); which product register the shared angleInRadians inline uses for (a.a)(b.b) (retail keeps the inbound look's; the (b.b)(a.a) form fixes it but breaks calcPitchHeading); two float registers in the inlined tquat::setAxisAngle. Tried assignment expressions, scoped and named quaternion temporaries, locals in the helper and both argument orders |
 | intersect/worldsphere | `IsTriInt__C12cWorldSphereRC8t4VectorN31R8t4VectorT5Rf` | 98.09% | equivalent | The registers holding this and p0 are swapped (s1/s2); Is2SidedTriInt, with the same body, matches. Tried: early returns, a result bool, offset and contact locals, a p0 reference, scalar-first multiply |
 | intersect/worldsphere | `isIntersectingPlane__C12cWorldSphereRC8t4VectorT1Rf` | 88.06% | equivalent | Retail stores dist after the abs.s and sets v0=1 early (bc1fl); we store dist first and branch with bc1t. Tried: dist then fabsf(dist), locals for the sum and the abs, a hit bool, if/return true/false |
@@ -123,7 +122,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | ai/computer | `getPrewindCmd__9cComputerR11tPrewindCmd` | 92.70% | equivalent | Only the jump block: retail puts the event index shift (`sll a0, t0, 4`) in the delay slot of `beq jump, -1` and forms `&events[jump].ParamEnd` before the scale; ours fills the slot from the target with `beql` and forms the address after. Tried: an event pointer or a `const float&` (93.66%), the float loaded first (91.81%), the index set before or after JumpHeld, getPathPos inline in the subtraction (92.78%), `offset *= 0.5f` (88.43%). DevvyDont's body has the same order (its own VU0 asm): may change after the vector.h scale work |
 | ai/computer | `scorePath__9cComputerP7cAIPath` | 98.07% | equivalent | Only the 0.0f registers: retail clamps the distance score with a temporary zero (ft1) and loads the saved zero (fs1, for scores[1] and the empty-path score) late, right before scores[1]; ours shares one saved zero from the clamp on. Tried: the zero local at the top (91.26%), plain 0.0f constants (83.68%) |
 | ai/computer | `UpdateGroupAI__3cAI` | 98.95% | equivalent | Only where fATan2's 0.0f is loaded: retail does `mtc1 zero, fs2` before the first getPosition call, ours after the vector subtraction. Tried: the heading before the distance (89.11%) |
-| camera/race/racealgorithms | `setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup` | 96.44% | equivalent | Float registers inside the inlined cPIDFilter::update and the stores at the end of the turning branch |
 | ai/rider | `updateTerminalVelocity__6cRider` | 98.22% | equivalent | Retail computes the surface step flag into v0, then copies it into v1 in the branch delay slot (ours sets v1 directly), and has one extra nop before the interpolation loop. Tried bool/int locals in several orders, a ternary and inline helpers |
 | ai/rider | `initAlways__6cRider` | 97.15% | equivalent | Only the switch that picks the start point: retail sets the arguments per branch (`bnezl` with this in the delay slot) and shares the call's tail. Tried every case order with a call per case and with index/type locals, and if chains |
 | online/dnasman | `func_002562D0__16tUnknownDNASAuth` | 97.74% | equivalent | Only the 8-byte key copy: retail loads it with ldl/ldr straight off $gp, ours forms the address in a register first (-fforce-addr). Tried a struct copy, memcpy from an array or struct, const, non-const and unit-defined data, and a packed 64-bit field |
@@ -1259,28 +1257,6 @@ the table in a local first.
 Retail puts the shared playSound tail between the isPrevious branch and the isSelect one; ours puts it after the
 last branch. Tried: the tail once at the end, in both branches, in either one; the declaration order of the two
 locals; the engine's sound interface read once or twice, with an if or a conditional expression.
-
-## camera/race/racealgorithms: `setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup` (96.44%) and cPIDFilter
-
-Same behaviour. The PS2 expands cPIDFilter::update (and its PSP helpers getLastResult, getErrorSum, getLastInput and
-updateHistory), so they are inlines in camera/pidfilter.h, helpers first so that GCC can expand them inside
-update. Two differences are left: inside the expanded update retail keeps the last result in $f2 and the error in $f1
-(ours the other way round), and at the end of the turning branch retail stores the smoothed direction to LastCamDir
-and one stack temporary and shares the `direction` store with the else branch, while ours stores it three times.
-Tried: four forms of update (a `last` local, `result +=` steps; the PSP form is best), and thirteen forms of the
-LastCamDir/direction assignment (a chained `LastCamDir = direction = s = ...` is best). PSP calls
-asymptote(t4Vector&, t4Vector&, const t4Vector&, float) for the smoothing; a matching inline of it might fix the tail.
-
-cLookAtChaseAlgorithm::snap matches with cPIDFilter::reset(0.0f) written out in place. Retail expands reset there,
-while the constructor (earlier in the unit) calls the out-of-line copy at the end of the unit, which points to reset
-being an inline of a cPIDFilter header that racealgorithms implements (#pragma implementation). Moving cPIDFilter to
-its own header with that pragma matches snap and reset, but the copy is then a weak .gnu.linkonce symbol and
-check_func flags the constructor's `jal reset__10cPIDFilterf` (same name on both sides) as a difference, so the
-written-out loop stays until the checker accepts calls to such copies.
-
-cPIDFilter now lives in camera/pidfilter.h (#pragma interface), implemented by racealgorithms.cpp: snap
-expands reset, and the constructor's calls to the out-of-line reset and getDefault* copies match under
-match_rules' identical-call rule.
 
 ## fe/festatecharsetup: `onWidgetEvent__18cFEStateCharSelectP8cUIThingUi` (97.11%)
 Same code; ours is 0x10 shorter because GCC cross-jumps case 5's `push(next)` into case 6's identical `push(previous)`
