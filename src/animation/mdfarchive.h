@@ -41,6 +41,7 @@ public:
     cMdfArchive();
     ~cMdfArchive();
     void attachArchive(void* archive);
+    void purge();
     int getNumModelParts() const;
     bool findModelPart(const char* name) const;
     const tMdfModelHeader* getModelPartPtr(const char* name) const;

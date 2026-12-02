@@ -250,6 +250,7 @@ public:
 class cGFReplayStartState : public cGameState {
 public:
     cGFReplayStartState() { mNextState = 4; }
+    void gainFocus(int startupFlag);
     void loseFocus();
 };
 

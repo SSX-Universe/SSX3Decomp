@@ -21,6 +21,7 @@ public:
     cCounterNode(const int id, cBxReplayFrame* data);
     virtual ~cCounterNode();
     virtual void update();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 
 #endif /* OBJECT_COUNTERNODE_H */

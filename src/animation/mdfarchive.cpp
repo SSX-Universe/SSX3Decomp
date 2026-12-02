@@ -17,6 +17,18 @@ cMdfArchive::cMdfArchive()
 INCLUDE_ASM("animation/mdfarchive", _$_11cMdfArchive);
 
 INCLUDE_ASM("animation/mdfarchive", purge__11cMdfArchive);
+#ifdef SKIP_ASM
+void cMdfArchive::purge()
+{
+    if (Archive) {
+        delete[] static_cast<char*>(Archive);
+    }
+    Archive = 0;
+    ArchiveHeader = 0;
+    ModelHeaders = 0;
+    Data = 0;
+}
+#endif
 
 INCLUDE_ASM("animation/mdfarchive", attachArchive__11cMdfArchivePv);
 

@@ -56,6 +56,8 @@ public:
     bool hasBoundBox();
     bool hasAnimMats() const;
     const tBoundBox* getBoundBox() const;
+    const t4Matrix* getAnimMats();
+    const t4Matrix* getAnimMat(int index);
 
     /* 0x74 */ t4Matrix* AnimMats;
     /* 0x78 */ tFloatBoundBoxInfo* Info;

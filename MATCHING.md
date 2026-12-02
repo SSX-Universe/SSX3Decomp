@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,732 | 57.80% |
+| Matching | 8,739 | 57.85% |
 | Partial | 298 | 1.97% |
-| Not started | 6,077 | 40.23% |
+| Not started | 6,070 | 40.18% |
 | **Total** | **15,107** | |
 
-Code matched: 1,484,984 of 3,330,616 bytes (44.59%).
+Code matched: 1,485,520 of 3,330,616 bytes (44.60%).
 
 ## Per-file summary
 
@@ -236,6 +236,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/player` | 8 | 0 | 2 | 10 |
+| `animation/mdfarchive` | 8 | 0 | 5 | 13 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `be/bestate` | 8 | 0 | 1 | 9 |
 | `bx/cubicspline` | 7 | 1 | 2 | 10 |
@@ -260,7 +261,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 7 | 0 | 2 | 9 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 2 | 9 |
-| `animation/mdfarchive` | 7 | 0 | 6 | 13 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `be/beintnetwork` | 7 | 0 | 7 | 14 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
@@ -321,6 +321,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `object/boostnode` | 3 | 1 | 0 | 4 |
+| `object/counternode` | 4 | 0 | 1 | 5 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
@@ -334,6 +335,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
+| `object/conveyornode` | 3 | 0 | 3 | 6 |
 | `path/aipath` | 2 | 1 | 2 | 5 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
@@ -354,8 +356,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/bxtree` | 1 | 1 | 2 | 4 |
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
-| `object/conveyornode` | 2 | 0 | 4 | 6 |
-| `object/counternode` | 2 | 0 | 3 | 5 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `ui/uislider` | 2 | 0 | 2 | 4 |
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
@@ -1118,6 +1118,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00236F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236FA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236FC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236FE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00237038` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E8` | 1 | 0 | 0 | 1 |
@@ -1359,6 +1360,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361770` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361778` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003617B0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003617B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361800` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003618C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003618F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361900` | 1 | 0 | 0 | 1 |
@@ -12198,7 +12201,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236FE8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFReplayStartState::gainFocus(int)` | Matching | 94.28% | 72 |
 
 ### `_Unknown/func_00237030`
 
@@ -18346,11 +18353,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003617B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFloatingNode::getAnimMats` | Matching | 100.00% | 72 |
 
 ### `_Unknown/func_00361800`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFloatingNode::getAnimMat(int)` | Matching | 100.00% | 88 |
 
 ### `_Unknown/func_00361858`
 
@@ -23309,7 +23324,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/mdfarchive`
 
-7 matching, 0 partial, 6 not started (13 total)
+8 matching, 0 partial, 5 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23317,6 +23332,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMdfArchive::getModelPart(char const *) const` | Matching | 100.00% | 152 |
 | `cMdfArchive::getModelPartByIndex(int) const` | Matching | 100.00% | 176 |
 | `cMdfArchive::findModelPart(char const *) const` | Matching | 97.22% | 144 |
+| `cMdfArchive::purge` | Matching | 94.44% | 72 |
 | `cMdfArchive::getNumModelParts(void) const` | Matching | 87.50% | 32 |
 | `cMdfArchive::getModelPartPtrByIndex(int) const` | Matching | 83.33% | 24 |
 | `cMdfArchive::cMdfArchive(void)` | Matching | 75.00% | 16 |
@@ -28188,21 +28204,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/conveyornode`
 
-2 matching, 0 partial, 4 not started (6 total)
+3 matching, 0 partial, 3 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cConveyorNode::cConveyorNode(int, tInstanceRecord *, tMakeConveyorData *)` | Matching | 100.00% | 192 |
 | `cConveyorNode::cConveyorNode(int, cBxReplayFrame *)` | Matching | 95.83% | 96 |
+| `cConveyorNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 
 ### `object/counternode`
 
-2 matching, 0 partial, 3 not started (5 total)
+4 matching, 0 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCounterNode::cCounterNode(int, cBxReplayFrame *)` | Matching | 95.83% | 96 |
 | `cCounterNode::cCounterNode(int, tInstanceRecord *, tMakeCounterData *)` | Matching | 95.45% | 88 |
+| `cCounterNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
+| `cCounterNode::update` | Matching | 94.44% | 72 |
 
 ### `object/crowdman3d`
 

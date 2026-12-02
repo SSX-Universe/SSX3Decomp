@@ -35,4 +35,11 @@ INCLUDE_ASM("object/conveyornode", update__13cConveyorNode);
 INCLUDE_ASM("object/conveyornode", render__13cConveyorNode);
 
 INCLUDE_ASM("object/conveyornode", writeToReplayFrame__13cConveyorNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cConveyorNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(static_cast<cConveyorNodeState*>(this)), sizeof(cConveyorNodeState));
+}
+#endif
 

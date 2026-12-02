@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/replayframe.h"
 #include "object/counternode.h"
 #include "wscript/wscriptargs.h"
 
@@ -22,8 +23,25 @@ cCounterNode::cCounterNode(const int id, cBxReplayFrame* data) : cInstanceNode(i
 #endif
 
 INCLUDE_ASM("object/counternode", update__12cCounterNode);
+#ifdef SKIP_ASM
+// When the count runs out the node expires once (Count becomes -1).
+void cCounterNode::update()
+{
+    if (Count == 0) {
+        Count = -1;
+        expire(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/counternode", signal__12cCounterNodeif);
 
 INCLUDE_ASM("object/counternode", writeToReplayFrame__12cCounterNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cCounterNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(static_cast<cCounterNodeState*>(this)), sizeof(cCounterNodeState));
+}
+#endif
 
