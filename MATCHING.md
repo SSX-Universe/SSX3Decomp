@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,833 | 58.47% |
+| Matching | 8,836 | 58.49% |
 | Partial | 305 | 2.02% |
-| Not started | 5,969 | 39.51% |
+| Not started | 5,966 | 39.49% |
 | **Total** | **15,107** | |
 
-Code matched: 1,497,872 of 3,330,616 bytes (44.97%).
+Code matched: 1,499,432 of 3,330,616 bytes (45.02%).
 
 ## Per-file summary
 
@@ -1238,6 +1238,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00293350` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293410` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002934D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00293538` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00293740` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00293948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293B70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293B90` | 1 | 0 | 0 | 1 |
@@ -14198,15 +14201,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00293538`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::HardGlideProgram(cRider *, int &, int &)` | Matching | 99.03% | 520 |
 
 ### `_Unknown/func_00293740`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::SoftGlideProgram(cRider *, int &, int &)` | Matching | 99.03% | 520 |
 
 ### `_Unknown/func_00293948`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::RailGlideProgram(cRider *, int &, int &)` | Matching | 99.03% | 520 |
 
 ### `_Unknown/func_00293B50`
 

@@ -420,7 +420,9 @@ public:
     /* 0x587C */ char Unknown587C[0x80]; // the WORLD banks' base path (InGameLoad, AttachAudioBank)
     /* 0x58FC */ char Unknown58FC[0x90];
     /* 0x598C */ int Unknown598C; // the surface Surface() uses in motion state 4
-    /* 0x5990 */ char Unknown5990[0x50];
+    /* 0x5990 */ char Unknown5990[0x28];
+    /* 0x59B8 */ float mGlidePressure[6]; // descriptive name: the smoothed pressure of each rider's glide (by AI index)
+    /* 0x59D0 */ char Unknown59D0[0x10];
     /* 0x59E0 */ int Unknown59E0; // a sound bank handle
     /* 0x59E4 */ int Unknown59E4; // while above 0, ResetAudioVariables stops that sound
     /* 0x59E8 */ bool mNeedLift[6]; // PSP 0x1D0
