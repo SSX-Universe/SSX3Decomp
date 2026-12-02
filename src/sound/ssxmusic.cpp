@@ -609,6 +609,19 @@ void cSSXAudio::func_0028F730()
 #endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028F768__9cSSXAudio);
+#ifdef SKIP_ASM
+// Starts the load screen's looping sound (bank 13, patch 0) on the music volume.
+void cSSXAudio::func_0028F768()
+{
+    int bank = 13;
+    Unknown0000->OPTS_Open();
+    Unknown0004[Unknown0000->mInst] = bank;
+    Unknown0008[Unknown0000->mInst] = 0;
+    (*Unknown118)->OPTS_Vol(127);
+    (*Unknown118)->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Music, 0));
+    Unknown62A8 = func_002906B8();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028FA98__9cSSXAudiof);
 #ifdef SKIP_ASM
