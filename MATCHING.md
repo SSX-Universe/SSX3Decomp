@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,632 | 57.14% |
+| Matching | 8,641 | 57.20% |
 | Partial | 296 | 1.96% |
-| Not started | 6,179 | 40.90% |
+| Not started | 6,170 | 40.84% |
 | **Total** | **15,107** | |
 
-Code matched: 1,472,744 of 3,330,616 bytes (44.22%).
+Code matched: 1,482,472 of 3,330,616 bytes (44.51%).
 
 ## Per-file summary
 
@@ -63,11 +63,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 52 | 1 | 0 | 53 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
+| `fe/fefullkeyboard` | 46 | 3 | 0 | 49 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `ai/computer` | 47 | 1 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
-| `fe/fefullkeyboard` | 45 | 1 | 3 | 49 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `render/bxps2tex` | 42 | 4 | 3 | 49 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
@@ -175,6 +175,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
+| `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `main/ssxapp` | 14 | 0 | 3 | 17 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
@@ -182,6 +183,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `ui/uitext` | 14 | 0 | 2 | 16 |
 | `ui/uitextscroll` | 14 | 0 | 0 | 14 |
+| `visualfx/dynamicsprayfx` | 14 | 0 | 6 | 20 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
@@ -193,14 +195,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
 | `ai/ridercollide` | 8 | 4 | 4 | 16 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
-| `fe/ovstatenewrecord` | 12 | 0 | 4 | 16 |
 | `intersect/worldsphere` | 10 | 2 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `object/railmodifier` | 8 | 4 | 0 | 12 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
-| `visualfx/dynamicsprayfx` | 9 | 3 | 8 | 20 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
@@ -242,6 +242,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggervolumes` | 7 | 1 | 2 | 10 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
+| `fe/ovstaterewardslist` | 8 | 0 | 1 | 9 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `intersect/riderspheretree` | 8 | 0 | 1 | 9 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
@@ -287,7 +288,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/lazychasealgo` | 6 | 0 | 0 | 6 |
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
 | `fe/festateriderbio` | 6 | 0 | 2 | 8 |
-| `fe/ovstaterewardslist` | 6 | 0 | 3 | 9 |
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
@@ -24801,7 +24801,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fefullkeyboard`
 
-45 matching, 1 partial, 3 not started (49 total)
+46 matching, 3 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24823,6 +24823,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::checkAndFixConflict` | Matching | 100.00% | 64 |
 | `cKeyboardPopup::allowSelection(int, bool *)` | Matching | 100.00% | 128 |
 | `cKeyboardPopup::cKeyboardPopup(cUIEngine *, cUIState *, bool, unsigned char)` | Matching | 99.97% | 264 |
+| `cKeyboardPopup::pressKey(bool)` | Matching | 99.96% | 1088 |
 | `cKeyboardPopup::updateCursor` | Matching | 99.84% | 616 |
 | `cKeyboardPopup::setStatic(unsigned short const *)` | Matching | 99.55% | 176 |
 | `cKeyboardPopup::redrawScreen` | Matching | 99.40% | 664 |
@@ -24839,6 +24840,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::AddAsciiEdit(char)` | Matching | 98.00% | 200 |
 | `cKeyboardPopup::onWidgetCreate(cUIThing *)` | Matching | 97.83% | 264 |
 | `cKeyboardPopup::updateViewable(bool)` | Partial | 97.73% | 856 |
+| `cKeyboardPopup::onInputBegin(cUIInput *)` | Partial | 97.65% | 1808 |
 | `cKeyboardPopup::handleMovementDownFromQuickKeyRow(bool)` | Matching | 97.50% | 160 |
 | `cKeyboardPopup::handleMovementUpFromLast(bool)` | Matching | 97.50% | 160 |
 | `cKeyboardPopup::onUpdate` | Matching | 97.00% | 136 |
@@ -24846,6 +24848,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::~cKeyboardPopup(void)` | Matching | 96.15% | 104 |
 | `cKeyboardPopup::setPasswordText(char *)` | Matching | 96.15% | 104 |
 | `cKeyboardPopup::setStatic(char const *)` | Matching | 96.07% | 112 |
+| `cKeyboardPopup::onGainTransition(bool)` | Partial | 96.04% | 960 |
 | `cKeyboardPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `cKeyboardPopup::setStatic(unsigned int)` | Matching | 95.77% | 104 |
 | `cKeyboardPopup::onGainFocus(cUIState *)` | Matching | 95.45% | 88 |
@@ -26375,7 +26378,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatenewrecord`
 
-12 matching, 0 partial, 4 not started (16 total)
+13 matching, 1 partial, 2 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26389,7 +26392,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_HEAT_PREEVENT::onGainFocus(cUIState *)` | Matching | 99.55% | 240 |
 | `cUnknownOVState472778::onGainFocus(cUIState *)` | Matching | 98.96% | 272 |
 | `cUnknownOVState4726A0::onGainTransition(bool)` | Matching | 98.96% | 536 |
+| `cUnknownOVState4726A0::onCreateScreen` | Matching | 98.82% | 1608 |
 | `func_001FD190(int)` | Matching | 98.59% | 216 |
+| `cOVState_HEAT_PREEVENT::onCreateScreen` | Partial | 95.85% | 1312 |
 | `cUnknownOVState4726A0::onLoseFocus(cUIState *)` | Matching | 92.79% | 56 |
 
 ### `fe/ovstatepause`
@@ -26478,13 +26483,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstaterewardslist`
 
-6 matching, 0 partial, 3 not started (9 total)
+8 matching, 0 partial, 1 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_REWARDS::onGainFocus(cUIState *)` | Matching | 100.00% | 48 |
 | `cOVState_REWARDS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 99.64% | 112 |
+| `cOVState_REWARDS::onGainTransition(bool)` | Matching | 99.26% | 672 |
 | `cOVState_REWARDS::updateMenu(int)` | Matching | 99.24% | 624 |
+| `cOVStateRewardsList::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.44% | 256 |
 | `cOVState_REWARDS::onCreateScreen` | Matching | 98.06% | 320 |
 | `cOVStateRewardsList::onCreateScreen` | Matching | 96.07% | 112 |
 | `cOVState_REWARDS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 94.39% | 72 |
@@ -31804,7 +31811,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/dynamicsprayfx`
 
-9 matching, 3 partial, 8 not started (20 total)
+14 matching, 0 partial, 6 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31812,14 +31819,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicSprayFX::func_002DF448` | Matching | 100.00% | 136 |
 | `cDynamicSprayFX::func_002E2550` | Matching | 100.00% | 360 |
 | `cDynamicSprayFX::func_002E26B8` | Matching | 100.00% | 304 |
+| `cDynamicSprayFX::func_002E0EE8` | Matching | 99.97% | 464 |
+| `cDynamicSprayFX::func_002E1F70` | Matching | 99.96% | 752 |
+| `cDynamicSprayFX::func_002E1120` | Matching | 99.95% | 1144 |
 | `cDynamicSprayFX::func_002DE398(t4Vector &)` | Matching | 99.91% | 272 |
+| `cDynamicSprayFX::cDynamicSprayFX(int)` | Matching | 99.89% | 3360 |
 | `cDynamicSprayFX::func_002E10B8` | Matching | 99.81% | 104 |
-| `cDynamicSprayFX::func_002E0EE8` | Partial | 99.79% | 464 |
 | `cDynamicSprayFX::~cDynamicSprayFX(void)` | Matching | 99.63% | 488 |
+| `cDynamicSprayFX::func_002E2260` | Matching | 98.93% | 384 |
 | `cDynamicSprayFX::func_002E23E0(t4Vector const &, t4Vector const &, int, float, int)` | Matching | 98.33% | 240 |
 | `cDynamicSprayFX::func_002E24D0` | Matching | 96.88% | 128 |
-| `cDynamicSprayFX::func_002E2260` | Partial | 93.45% | 384 |
-| `cDynamicSprayFX::func_002E1F70` | Partial | 90.93% | 752 |
 
 ### `visualfx/fog`
 
