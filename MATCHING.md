@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,668 | 57.38% |
+| Matching | 8,673 | 57.41% |
 | Partial | 296 | 1.96% |
-| Not started | 6,143 | 40.66% |
+| Not started | 6,138 | 40.63% |
 | **Total** | **15,107** | |
 
-Code matched: 1,482,888 of 3,330,616 bytes (44.52%).
+Code matched: 1,482,968 of 3,330,616 bytes (44.53%).
 
 ## Per-file summary
 
@@ -732,11 +732,15 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cUIText_setUseStaticColour` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_getColour` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_getDrawLayer` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_getPivot` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_getSize` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_isActive` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_isCached` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_isEnabled` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_isFocused` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_isHorizontal` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_isStatic` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_isVisible` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_onInput` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render2D` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render3D` | 1 | 0 | 0 | 1 |
@@ -1401,6 +1405,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00396958` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4790` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4940` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A49D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
@@ -5081,7 +5086,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_getPivot`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::getPivot(void) const` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cUIThing_getPosition`
 
@@ -5125,7 +5134,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_isFocused`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::isFocused(void) const` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cUIThing_isHorizontal`
 
@@ -5137,11 +5150,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_isStatic`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::isStatic(void) const` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cUIThing_isVisible`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::isVisible(void) const` | Matching | 0.00% | 16 |
 
 ### `_Unknown/cUIThing_onInput`
 
@@ -20705,7 +20726,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A49D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::isWrap(void) const` | Matching | 0.00% | 16 |
 
 ### `_Unknown/func_003A4AA8`
 

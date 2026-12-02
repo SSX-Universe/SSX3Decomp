@@ -1,6 +1,9 @@
 #ifndef UI_UITHING_H
 #define UI_UITHING_H
 
+// Inline getters have out-of-line copies in _Unknown/cUIThing_* (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 
 class cUIScreen;
