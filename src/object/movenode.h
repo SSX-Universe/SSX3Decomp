@@ -8,9 +8,129 @@
 struct tModifierBlock;
 struct tMaterialBlockRecord;
 
-// The settings of a particle burst. Size 0xE0 in the PSP build; the fields aren't needed yet.
+// A script's particle effect (AddParticleFunc and, as tMakeParticleData, MakeParticleFunc; PSP layout). Size 0xE0.
+// It starts with the fields of tParticleData.
 struct tAddParticleData {
-    char Unknown00[0xE0];
+    tAddParticleData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddParticleData(const WScriptNullType& null)
+    {
+        NumParticles = 1;
+        NumBlur = 0;
+        Duration = -1.0f;
+        Damp = 1.0f;
+        Size = 4.0f;
+        Life = unknownDefaultFloat(0.0f);
+        SizeR = unknownDefaultFloat(0.0f);
+        LifeR = unknownDefaultFloat(0.0f);
+        BlurStep = unknownDefaultFloat(0.0f);
+        OffX = unknownDefaultFloat(0.0f);
+        OffY = unknownDefaultFloat(0.0f);
+        OffZ = unknownDefaultFloat(0.0f);
+        R0X = unknownDefaultFloat(0.0f);
+        R0Y = unknownDefaultFloat(0.0f);
+        R0Z = unknownDefaultFloat(0.0f);
+        R1X = unknownDefaultFloat(0.0f);
+        R1Y = unknownDefaultFloat(0.0f);
+        R1Z = unknownDefaultFloat(0.0f);
+        VelX = unknownDefaultFloat(0.0f);
+        VelY = unknownDefaultFloat(0.0f);
+        VelZ = unknownDefaultFloat(0.0f);
+        R0VX = unknownDefaultFloat(0.0f);
+        R0VY = unknownDefaultFloat(0.0f);
+        R0VZ = unknownDefaultFloat(0.0f);
+        R1VX = unknownDefaultFloat(0.0f);
+        R1VY = unknownDefaultFloat(0.0f);
+        R1VZ = unknownDefaultFloat(0.0f);
+        R2VX = unknownDefaultFloat(0.0f);
+        R2VY = unknownDefaultFloat(0.0f);
+        R2VZ = unknownDefaultFloat(0.0f);
+        ForceX = unknownDefaultFloat(0.0f);
+        ForceY = unknownDefaultFloat(0.0f);
+        ForceZ = unknownDefaultFloat(0.0f);
+        StartColA = 1.0f;
+        StartColR = unknownDefaultFloat(0.0f);
+        StartColG = unknownDefaultFloat(0.0f);
+        StartColB = unknownDefaultFloat(0.0f);
+        EndColA = 1.0f;
+        EndColR = 1.0f;
+        EndColG = 1.0f;
+        EndColB = 1.0f;
+        R0A = 1.0f;
+        R0R = unknownDefaultFloat(0.0f);
+        R0G = unknownDefaultFloat(0.0f);
+        R0B = unknownDefaultFloat(0.0f);
+        R1A = 1.0f;
+        R1R = unknownDefaultFloat(0.0f);
+        R1G = unknownDefaultFloat(0.0f);
+        R1B = unknownDefaultFloat(0.0f);
+        TextureId = 16;
+        BlendMode = 0;
+        SizeFinal = unknownDefaultFloat(0.0f);
+        NumFlipTextures = 1;
+        FlipTextureRate = 20.0f;
+        InstId.m_ID = 0xFFFFFFFF;
+        Null = null;
+    }
+
+    /* 0x00 */ int NumParticles;
+    /* 0x04 */ int NumBlur;
+    /* 0x08 */ float Duration; // negative plays forever
+    /* 0x0C */ float Damp;
+    /* 0x10 */ float Size;
+    /* 0x14 */ float Life;
+    /* 0x18 */ float SizeR;
+    /* 0x1C */ float LifeR;
+    /* 0x20 */ float BlurStep;
+    /* 0x24 */ float OffX;
+    /* 0x28 */ float OffY;
+    /* 0x2C */ float OffZ;
+    /* 0x30 */ float R0X;
+    /* 0x34 */ float R0Y;
+    /* 0x38 */ float R0Z;
+    /* 0x3C */ float R1X;
+    /* 0x40 */ float R1Y;
+    /* 0x44 */ float R1Z;
+    /* 0x48 */ float VelX;
+    /* 0x4C */ float VelY;
+    /* 0x50 */ float VelZ;
+    /* 0x54 */ float R0VX;
+    /* 0x58 */ float R0VY;
+    /* 0x5C */ float R0VZ;
+    /* 0x60 */ float R1VX;
+    /* 0x64 */ float R1VY;
+    /* 0x68 */ float R1VZ;
+    /* 0x6C */ float R2VX;
+    /* 0x70 */ float R2VY;
+    /* 0x74 */ float R2VZ;
+    /* 0x78 */ float ForceX;
+    /* 0x7C */ float ForceY;
+    /* 0x80 */ float ForceZ;
+    /* 0x84 */ float StartColA;
+    /* 0x88 */ float StartColR;
+    /* 0x8C */ float StartColG;
+    /* 0x90 */ float StartColB;
+    /* 0x94 */ float EndColA;
+    /* 0x98 */ float EndColR;
+    /* 0x9C */ float EndColG;
+    /* 0xA0 */ float EndColB;
+    /* 0xA4 */ float R0A;
+    /* 0xA8 */ float R0R;
+    /* 0xAC */ float R0G;
+    /* 0xB0 */ float R0B;
+    /* 0xB4 */ float R1A;
+    /* 0xB8 */ float R1R;
+    /* 0xBC */ float R1G;
+    /* 0xC0 */ float R1B;
+    /* 0xC4 */ int TextureId;
+    /* 0xC8 */ int BlendMode;
+    /* 0xCC */ float SizeFinal;
+    /* 0xD0 */ int NumFlipTextures;
+    /* 0xD4 */ float FlipTextureRate;
+    /* 0xD8 */ tResourceID InstId;
+    /* 0xDC */ WScriptNullType Null;
 };
 
 // What a script asks for to fade an object.

@@ -67,6 +67,8 @@ struct tParticleData {
 
 // What a particle node is made from; the same layout as tAddParticleData.
 struct tMakeParticleData : public tAddParticleData {
+    tMakeParticleData() {}
+    tMakeParticleData(const WScriptNullType& null) : tAddParticleData(null) {}
 };
 
 // A moving node that emits particles.
