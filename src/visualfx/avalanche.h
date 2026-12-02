@@ -93,8 +93,10 @@ struct tActiveAvalancheNode {
     /* 0x0D0 */ cDynamicColourEmitter m_emitter;
     /* 0x2E0 */ tAvalancheNode* m_node;
     /* 0x2E4 */ tActiveAvalancheNode* m_next;
-    /* 0x2E8 */ char Unknown2E8[0x4];
-    /* 0x2EC */ int Unknown2EC; // set when a replay is restored and the node has an emitter
+    /* 0x2E8 */ unsigned int m_endFrame;
+    // Set when a replay is restored and the node has an emitter: getFrameData then updates the emitter
+    // along the way (a bool on the PSP; the PS2 reads a word).
+    /* 0x2EC */ int m_updateEmitters;
 };
 
 // The path arrow effect (PSP name). Only the switch cAvalanche::render reads is declared.
