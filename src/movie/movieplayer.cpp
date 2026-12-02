@@ -3,6 +3,7 @@
 #include "realmem.h"
 #include "render/graphicsman.h"
 #include "synctask.h"
+#include "cfm_sav.h"
 
 INCLUDE_ASM("movie/movieplayer", SetDefaults__17tMoviePlayOptions);
 #ifdef SKIP_ASM
@@ -269,5 +270,12 @@ const char* func_00253B18(const char* format, ...)
 #endif
 
 INCLUDE_ASM("movie/movieplayer", func_00253B58);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from cfm_sav.h's colours. Its symbol gets this name through
+// config/static_inits.txt (scripts/rename_static_init.py).
+#endif
 
 INCLUDE_ASM("movie/movieplayer", func_00254330);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif

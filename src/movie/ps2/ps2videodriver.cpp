@@ -4,6 +4,7 @@
 #include "common.h"
 #include "movie/ps2/ps2videodriver.h"
 #include "render/graphicsman.h"
+#include "cfm_sav.h"
 
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254350__Fi);
@@ -85,6 +86,10 @@ const char* func_00254E20(const char* format, ...)
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254E60);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from cfm_sav.h's colours. Its symbol gets this name through
+// config/static_inits.txt (scripts/rename_static_init.py).
+#endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", _$_Q24RCMP12VIDEO_DRIVER);
 #ifdef SKIP_ASM
@@ -153,3 +158,6 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", __vd__25SSX_VD_PS2_SINGLE_BUFFERDPvT1);
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_002557C0);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
