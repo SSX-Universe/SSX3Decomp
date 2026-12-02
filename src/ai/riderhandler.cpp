@@ -376,7 +376,7 @@ void cRiderHandler::renderRiderFX()
     cAngerFX::func_002D5048();
     cPlayerIndicatorFX::func_002E3AF8();
     cDynamicSprayFX::func_002E24D0();
-    cPunchFX::func_002F1510();
+    cPunchFX::render();
     cCheatFX::render();
 }
 #endif
