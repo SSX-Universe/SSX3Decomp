@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,806 | 58.29% |
+| Matching | 8,808 | 58.30% |
 | Partial | 304 | 2.01% |
-| Not started | 5,997 | 39.70% |
+| Not started | 5,995 | 39.68% |
 | **Total** | **15,107** | |
 
-Code matched: 1,493,160 of 3,330,616 bytes (44.83%).
+Code matched: 1,493,528 of 3,330,616 bytes (44.84%).
 
 ## Per-file summary
 
@@ -49,8 +49,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `fe/festatenetchallenge` | 70 | 4 | 5 | 79 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
+| `fe/fememcard` | 66 | 0 | 1 | 67 |
 | `fe/festatenetconfig` | 63 | 3 | 0 | 66 |
-| `fe/fememcard` | 65 | 0 | 2 | 67 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
 | `fe/messagecenter` | 57 | 5 | 0 | 62 |
 | `object/movenode` | 59 | 1 | 1 | 61 |
@@ -955,6 +955,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001A3160` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3218` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3300` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001A3308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A33A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A8` | 1 | 0 | 0 | 1 |
@@ -8521,7 +8522,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001A3308`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMPCircuit::onGainFocus(cUIState *)` | Matching | 99.74% | 152 |
 
 ### `_Unknown/func_001A33A0`
 
@@ -25501,7 +25506,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-65 matching, 0 partial, 2 not started (67 total)
+66 matching, 0 partial, 1 not started (67 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25551,6 +25556,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEMemCard::onInputBegin(cUIInput *)` | Matching | 98.29% | 280 |
 | `cFEMemCard::onDestroyScreen` | Matching | 98.26% | 232 |
 | `cFEMemCard::callbackSaveFileCorrupt` | Matching | 98.21% | 280 |
+| `cFEPopupConfirm::setButtonText(unsigned short *, unsigned int)` | Matching | 98.15% | 216 |
 | `cFEMemCard::callbackFileExists` | Matching | 98.11% | 264 |
 | `cFEMemCard::callbackDisplayNoCards` | Matching | 98.10% | 280 |
 | `cFEMemCard::func_001D69E0` | Matching | 97.95% | 240 |

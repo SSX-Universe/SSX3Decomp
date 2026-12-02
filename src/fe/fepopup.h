@@ -398,7 +398,7 @@ public:
     static bool mUsePreFE;
 
     /* 0x360 */ unsigned short mDisplayText[800];
-    /* 0x9A0 */ char Unknown9A0[0x258];
+    /* 0x9A0 */ unsigned short mButtonText[3][100]; // copies of the button names (descriptive name)
     /* 0xBF8 */ int mNumButtons; // size 0xBFC (getPopup and cFEStateOptionsSaveLoad::onWidgetEvent allocate 0xBFC)
 };
 

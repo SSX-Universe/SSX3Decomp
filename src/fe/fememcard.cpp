@@ -1640,4 +1640,28 @@ void cFEPopupConfirm::initPopup(unsigned short* message, bool singleButton, bool
 #endif
 
 INCLUDE_ASM("fe/fememcard", setButtonText__15cFEPopupConfirmPUsUi);
+#ifdef SKIP_ASM
+// Button 1 only takes a name when the popup has two buttons; any other button makes it a three-button popup.
+void cFEPopupConfirm::setButtonText(unsigned short* text, unsigned int button)
+{
+    cPopupInfo* pInfo = &info;
+    if (button == 0) {
+        strcpy(mButtonText[0], text);
+        pInfo->setPopupOptionNames(0, mButtonText[0]);
+    } else if (button == 1) {
+        if (mNumButtons >= 2) {
+            strcpy(mButtonText[1], text);
+            pInfo->setPopupOptionNames(1, mButtonText[1]);
+        }
+    } else {
+        mNumButtons = 3;
+        pInfo->meType = 3;
+        strcpy(mButtonText[2], text);
+        pInfo->setPopupOptionNames(2, mButtonText[2]);
+    }
+    if (mpScreen) {
+        redrawPopup();
+    }
+}
+#endif
 
