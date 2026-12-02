@@ -36,6 +36,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/ovstateeventresults | `handleEvent__21cUnknownOVState473D28iPv` | 91.67% | equivalent | Return paths: one instruction longer |
 | fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473E00` | 84.89% | equivalent | Register allocation: retail keeps human rider in s4 and rewards in s5 (spilling human*4); ours spills the raw index and puts rewards in s6. new_record test is 5 instructions shorter |
 | fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473ED8` | 93.92% | equivalent | Register allocation (retail keeps event-6 late in s7, human in s8) and the 0..3 medal test: retail is a four-compare chain, ours folds to one range test (slti 4) |
+| fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473D28` | 96.57% | equivalent | Register allocation only (same size): retail has human in s0 and medal in s1 (ours swapped), keeps the new_record widget in s2, and the setUnicodeString call args are scheduled in the other order |
 | animation/animmodel | `_$_10cAnimModel` | 99.97% | equivalent | Two stack spill slots swapped: retail keeps the in-charge flag at sp+0x4 and the LOD counter at sp+0x8, ours the reverse. Tried: lod declared first, a do-while LOD loop, a tModelPartData& local |
 | animation/animmodel | `transform__10cAnimModeliPC5tPose` | 59.82% | equivalent | scale() returns a copy; retail writes the scaled rows in place |
 | path/aipath | `getResetPos__C7cAIPathRf` | 78.02% | equivalent | dist copy register and the loop's shared decrement |
