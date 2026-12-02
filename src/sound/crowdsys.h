@@ -47,6 +47,7 @@ public:
     bool func_002A7F90();                           // at the end of the section
     bool func_002A7FF8(const char* key, char* out); // copies a key's string value; false if the key isn't there
     void func_002A8070(const char* key, float* out); // a key's number value
+    void func_002A80D8(const char* key, int* out);  // a key's integer value
     void rewind() { mCursor = mStart; }
 
     /* 0x000 */ int Unknown000;

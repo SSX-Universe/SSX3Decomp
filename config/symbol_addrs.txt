@@ -6045,6 +6045,7 @@ func_002A7DA0__18tUnknownConfigFile = 0x002A7DA0; //type:func
 func_002A7F90__18tUnknownConfigFile = 0x002A7F90; //type:func
 func_002A7FF8__18tUnknownConfigFilePCcPc = 0x002A7FF8; //type:func
 func_002A8070__18tUnknownConfigFilePCcPf = 0x002A8070; //type:func
+func_002A80D8__18tUnknownConfigFilePCcPi = 0x002A80D8; //type:func
 __11cControllerii14eSOUNDDEF_MODE = 0x002A8140; //type:func
 func_002A8450__9cCrowdSysiPc = 0x002A8450; //type:func
 func_002A86B8__9cCrowdSys = 0x002A86B8; //type:func
