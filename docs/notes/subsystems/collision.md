@@ -473,7 +473,7 @@ crash-air (2/1) it restarts the air predictor; there an upward impulse suppresse
 magnitude but keeps the velocity change. After the velocity change, motion 2 and control 9 skip the reaction.
 Otherwise the uncapped magnitude must exceed 39.995327 cm/s; above 599.974 cm/s a crash semantic is chosen
 from presentation-axis dominance and the shared random generator and `0x0010EB30` is called; otherwise the
-soft routine `0x00108388`. The knockdown cheat sets the magnitude to exactly the hard threshold, so the strict
+soft routine `0x00108388`. The No Knockdowns rule sets the magnitude to exactly the hard threshold, so the strict
 comparison takes the soft branch. The reaction point uses the cached planar distance, not the overlap point.
 `0x00107E70` does not rotate the heading.
 

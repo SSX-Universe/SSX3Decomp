@@ -394,7 +394,7 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
     collide.Direct = !Velocity;
     collide.Reflect = direction;
     collide.Vel = clamped;
-    if ((reinterpret_cast<int&>(cBERules::mRules.MyRules) >> 5) & 1) { // retail tests the rule word with sra/andi
+    if ((reinterpret_cast<int&>(cBERules::mRules.MyRules) >> 5) & 1) { // NoKnockdowns (bit 5); retail tests the rule word with sra/andi
         absImpulse = 599.9739990234375f;
     }
     if (absImpulse > 599.9739990234375f) {

@@ -22,7 +22,7 @@ struct tBEMyRules {
     /* 0x0 */ unsigned int UnknownBits2 : 1;
     /* 0x0 */ unsigned int NoBoost : 1;
     /* 0x0 */ unsigned int KOBoostOnly : 1;
-    /* 0x0 */ unsigned int UnknownBit5 : 1;
+    /* 0x0 */ unsigned int NoKnockdowns : 1; // the "No Knockdowns" custom rule (kT_11NoKnockdowns)
     /* 0x0 */ unsigned int UnknownBit6 : 1; // the online challenge popup sets bits 6-8
     /* 0x0 */ unsigned int UnknownBit7 : 1;
     /* 0x0 */ unsigned int UnknownBit8 : 1;
@@ -51,7 +51,7 @@ public:
     static int getStartingPoints(int player) { return mRules.Bragging[player].StartingPoints; }
     // Unnamed bits 2 and 5.
     static bool getUnknownBit2() { return mRules.MyRules.UnknownBits2; }
-    static bool getUnknownBit5() { return mRules.MyRules.UnknownBit5; }
+    static bool getNoKnockdowns() { return mRules.MyRules.NoKnockdowns; }
     // Unnamed bits 6-8 (the script icons).
     static bool getUnknownBit6() { return mRules.MyRules.UnknownBit6; }
     static bool getUnknownBit7() { return mRules.MyRules.UnknownBit7; }

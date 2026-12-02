@@ -376,7 +376,7 @@ void cFEStateRuleSelect::updateBE(int rule, int value)
         cBERules::mRules.MyRules.KOBoostOnly = value;
         break;
     case 9:
-        cBERules::mRules.MyRules.UnknownBit5 = value;
+        cBERules::mRules.MyRules.NoKnockdowns = value;
         break;
     case 10:
         cBERules::mRules.MyRules.UnknownBit6 = value;
@@ -418,7 +418,7 @@ int cFEStateRuleSelect::getBEData(int rule)
     case 6:
         return cBERules::getKOBoostOnly();
     case 9:
-        return cBERules::getUnknownBit5();
+        return cBERules::getNoKnockdowns();
     case 10:
         return cBERules::getUnknownBit6();
     case 11:
