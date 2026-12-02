@@ -20,6 +20,7 @@
 #include "ui/uitextscroll.h"
 #include "be/beintscore.h"
 #include "be/beintreward.h"
+#include "fe/ovstatemap.h"
 #include "ui/uiinput.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
@@ -495,7 +496,108 @@ int cUnknownOVState473D28::handleEvent(int event, void* data)
 }
 #endif
 
+extern int D_005366A8[10]; // 1 for a rider that did not finish (set by the game mode handlers' raceFinish)
+extern const char* D_00441D10[]; // the overlay option label names (see unnamed_symbols.md)
+
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473ED8);
+#ifdef SKIP_ASM
+// The peak challenge results: the target and the rider's time or score, the verdict text and the option buttons.
+void cUnknownOVState473ED8::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("70peakchal_results"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    cUIScreen* background = getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    cOVState::onCreateScreen();
+
+    cBE::getBE()->getInterface(kInt_Newrace);
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int event = cBENewRaceInterface::newRace.cGameEvent;
+    cGameModeMan* modes = SSXApp->GameModeMan;
+    int human = players->getHumanRider(false);
+
+    cUIText* title1 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title1")));
+    title1->setUnicodeStringByID(GetHashValue32("kT_TITLERivalChallenge"));
+    cUIText* title2 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title2")));
+    if (event < 12) {
+        if (event >= 6) {
+            title2->setUnicodeString(func_001FD190(event));
+        }
+    }
+    cUIText* targetLabel =
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("label_target_timescore")));
+    cUIText* target = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("target_timescore")));
+    cUIText* label = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("label_timescore")));
+    cUIText* result = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("timescore")));
+    int kind = event - 6;
+    if (static_cast<unsigned int>(kind) < 3) {
+        targetLabel->setUnicodeStringByID(GetHashValue32("kT_OVRCMNTimeToBeatColon"));
+        label->setUnicodeStringByID(GetHashValue32("kT_OVRCMNYourTimeColon"));
+        target->setAsciiString(func_0020A1A8(static_cast<unsigned int>(modes->uiTimeLimit * (1.0f / 60.0f))));
+        if (D_005366A8[0]) {
+            result->setAsciiString("DNF");
+        } else {
+            result->setAsciiString(
+                func_0020A1A8(static_cast<unsigned int>(cGameModeMan::uiFinalScores[0] * (1.0f / 60.0f))));
+        }
+    } else {
+        targetLabel->setUnicodeStringByID(GetHashValue32("kT_OVRCMNScoreToBeatColon"));
+        label->setUnicodeStringByID(GetHashValue32("kT_CMNYourScore"));
+        char buffer[0x20];
+        sprintf(buffer, "%d", modes->uiPointTarget);
+        target->setAsciiString(buffer);
+        if (D_005366A8[0]) {
+            result->setAsciiString("DNF");
+        } else {
+            sprintf(buffer, "%d", cGameModeMan::uiFinalScores[0]);
+            result->setAsciiString(buffer);
+        }
+    }
+
+    cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext")));
+    int medal = D_00536730[human];
+    switch (medal) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        help->setUnicodeStringByID(GetHashValue32("kT_HELPCongratWonChal"));
+        break;
+    default:
+        if (static_cast<unsigned int>(kind) < 3) {
+            help->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatTime"));
+        } else {
+            help->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatScore"));
+        }
+        break;
+    }
+    if (cGameModeMan::bGiveUp[human]) {
+        help->setVisible(false);
+    }
+
+    const char** names = D_00441D10;
+    int rows[3] = {2, 5, 8};
+    for (int i = 0; i < 5; i++) {
+        char name[0x20];
+        sprintf(name, "overlayOpt%d", i);
+        cUIText* option = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (option) {
+            if (i < 3) {
+                option->setUnicodeStringByID(GetHashValue32(names[rows[i]]));
+                option->mMiscData = rows[i];
+            } else {
+                option->setVisible(false);
+                option->setStatic(true);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onUpdate__21cUnknownOVState473ED8);
 #ifdef SKIP_ASM

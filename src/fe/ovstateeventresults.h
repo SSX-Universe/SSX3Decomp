@@ -45,6 +45,7 @@ class cUnknownOVState473ED8 : public cOVState {
 public:
     cUnknownOVState473ED8(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cUnknownOVState473ED8();
+    virtual void onCreateScreen();
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
