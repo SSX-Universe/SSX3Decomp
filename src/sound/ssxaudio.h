@@ -444,7 +444,7 @@ public:
     /* 0x6410 */ bool mMixing;
     /* 0x6414 */ float mMixStep[11];
     /* 0x6440 */ float mMixFinalValue[11];
-    /* 0x646C */ char Unknown646C[0x4];
+    /* 0x646C */ int mLastMix; // PSP name
     /* 0x6470 */ int mPreset; // PSP name
     /* 0x6474 */ eUpdateState mUpdateState;
     /* 0x6478 */ int mNumAudioMixes; // PSP names
