@@ -8,6 +8,16 @@
 #include "ui/uitext.h"
 #include "be/be.h"
 #include "be/beintreward.h"
+#include "fe/ovstatemap.h"
+#include "main/gamemodeman.h"
+#include "be/beintplayer.h"
+#include "be/beintnewrace.h"
+#include "be/beintcharacter.h"
+#include "util/bxustr.h"
+#include "fe/felocale.h"
+#include "main/ssxapp.h"
+#include "ui/uithing.h"
+#include "ui/uistatestack.h"
 
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__16cOVState_REWARDS);
 #ifdef SKIP_ASM
@@ -136,6 +146,71 @@ void cOVState_REWARDS::updateMenu(int selection)
 #endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", onGainTransition__16cOVState_REWARDSb);
+#ifdef SKIP_ASM
+bool cOVState_REWARDS::onGainTransition(bool gained)
+{
+    unsigned short line[0x68];
+    unsigned short format[0x10];
+    unsigned short congrats[0x68];
+    unsigned short name[0x20];
+    if (!mDoneTransition) {
+        cBECharacterInterface* character =
+            static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+        cBENewPlayerInterface* player =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        cBENewRaceInterface* race =
+            static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        int event = race->getGameEvent();
+        int mode = race->getGameMode();
+        switch (event) {
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+            strcpy(line, func_001FD190(event));
+            break;
+        case 5:
+            strcpy(format, "%S - Jam");
+            sprintf(line, format, race->getLocationName());
+            break;
+        default: {
+            unsigned short* caps = 0;
+            switch (mode) {
+            case 0:
+            case 5:
+                caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnRaceCaps"));
+                break;
+            case 1:
+                caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnSlopeCaps"));
+                break;
+            case 2:
+                caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnBigAirCaps"));
+                break;
+            case 3:
+                caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnPipeCaps"));
+                break;
+            }
+            strcpy(format, "%S - %s");
+            sprintf(line, format, race->getLocationName(), caps);
+        }
+        }
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title_rewardlisting")))
+            ->setUnicodeString(line);
+
+        int human = player->getHumanRider(false);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1text")));
+        sprintf(name, "%S", character->getShortName(human));
+        unsigned short* congratsFormat =
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVRCMNCongratUser"));
+        sprintf(congrats, congratsFormat, name);
+        text->setUnicodeString(congrats);
+    }
+    mDoneTransition = true;
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__19cOVStateRewardsList);
 #ifdef SKIP_ASM
@@ -152,4 +227,29 @@ void cOVStateRewardsList::onCreateScreen()
 INCLUDE_RODATA("fe/ovstaterewardslist", D_004704B8);
 
 INCLUDE_ASM("fe/ovstaterewardslist", onWidgetEvent__19cOVStateRewardsListP8cUIThingUi);
+#ifdef SKIP_ASM
+void cOVStateRewardsList::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget) {
+        switch (event) {
+        case 5: {
+            widget->setColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+            cUIState* next = 0;
+            if (widget->getMiscData() == 1) {
+                next = getEngine()->getCustomInterface()->getNextState(this, 1);
+            }
+            getEngine()->getStateStack()->push(next);
+            break;
+        }
+        case 6: {
+            cUIState* next = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+            if (next) {
+                getEngine()->getStateStack()->push(next);
+            }
+            break;
+        }
+        }
+    }
+}
+#endif
 

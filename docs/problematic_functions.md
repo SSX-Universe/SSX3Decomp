@@ -30,6 +30,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/festatecharsetup | `onWidgetMenu__17cFEStateUberTrickP7cUIMenuUiUi` | 73.31% | equivalent | Branch layout of the event tests |
 | fe/ovstatereplay | `onWidgetEvent__19cOVState_SAVEREPLAYP8cUIThingUi` | 96.02% | equivalent | Registers for the 1/6 constants, order of the last stores |
 | fe/ovstatereplay | `onWidgetEvent__20cOVState_SAVEOPTIONSP8cUIThingUi` | 93.09% | equivalent | As SAVEREPLAY's |
+| fe/ovstatenewrecord | `onCreateScreen__22cOVState_HEAT_PREEVENT` | 95.85% | equivalent | Register allocation only (same size apart from one hoisted instruction): retail keeps this in s5, the heat in s4 and the character interface in fp, spills the loop limit and spills the score interface; ours swaps this/heat, keeps the loop limit in s7 and spills the character interface. Tried statement order, argument temporaries, array-pointer locals and a format-string local |
 | fe/ovstateeventresults | `onWidgetMenu__21cUnknownOVState473E00P7cUIMenuUiUi` | 88.12% | equivalent | v0/v1 swapped around the movz |
 | fe/ovstateeventresults | `handleEvent__21cUnknownOVState473E00iPv` | 91.67% | equivalent | Return paths: one instruction longer |
 | fe/ovstateeventresults | `onWidgetMenu__21cUnknownOVState473D28P7cUIMenuUiUi` | 88.12% | equivalent | v0/v1 swapped around the movz |

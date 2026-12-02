@@ -9,6 +9,11 @@
 #include "network/gamecomm.h"
 #include "be/belibrary.h"
 #include "be/beintnewrace.h"
+#include "be/beintcharacter.h"
+#include "be/beintscore.h"
+#include "ai/ai.h"
+#include "ui/uitext.h"
+#include "util/bxustr.h"
 #include "be/beintplayer.h"
 #include "main/gamemodeman.h"
 #include "sound/audiointerface.h"
@@ -20,6 +25,106 @@
 #include <stdio.h>
 
 INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__22cOVState_HEAT_PREEVENT);
+#ifdef SKIP_ASM
+void cOVState_HEAT_PREEVENT::onCreateScreen()
+{
+    char name[0x20];
+    unsigned short location[0x38];
+    unsigned short line[0x68];
+    char buf[0xD0];
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("40race_pre"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cUIScreen* background =
+        getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cOVTemplate_Simple::onCreateScreen();
+
+    cBENewPlayerInterface* player =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBECharacterInterface* character =
+        static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+    cBENewRaceInterface* race =
+        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBEScoreInterface* score =
+        static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    cGameModeMan* gameModeMan = SSXApp->getGameManager();
+    int heat = gameModeMan->iHeatNum;
+    int human0 = player->getHumanRider(false);
+    int human1 = player->getHumanRider(true);
+
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("track_event")));
+    strcpy(location, race->getLocationName());
+    unsigned short* caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnRaceCaps"));
+    sprintf(line, "%s - %s", location, caps);
+    text->setUnicodeString(line);
+
+    hideObjSafe("tab_qualifier");
+    hideObjSafe("tab_semifinal");
+    hideObjSafe("tab_final");
+    if (race->getGamePath() == 0) {
+        switch (heat) {
+        case 0:
+        case 1:
+            showObjSafe("tab_qualifier");
+            break;
+        case 2:
+            showObjSafe("tab_semifinal");
+            break;
+        case 3:
+            showObjSafe("tab_final");
+            break;
+        }
+        hideObjSafe("title");
+    } else {
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title")));
+        if (race->getGamePath() == 2) { // an eBEGamePath value
+            text->setUnicodeStringByID(GetHashValue32("kT_CMNStateMultiPlay"));
+        } else {
+            text->setUnicodeStringByID(GetHashValue32("kT_CMNStateQuickPlay"));
+        }
+    }
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("objTextLine1")));
+    if (heat == 1) {
+        text->setUnicodeStringByID(GetHashValue32("kT_CMNRaceTop3SemiFinal"));
+    } else if (heat == 2) {
+        text->setUnicodeStringByID(GetHashValue32("kT_OVRRaceObjectives20"));
+    } else {
+        text->setUnicodeStringByID(GetHashValue32("kT_OVRRaceObjectives15"));
+    }
+
+    int* chrs = gameModeMan->iCharacters;
+    int* alts = gameModeMan->iCheatCharacters;
+    int numRiders = SSXApp->Game->AI->NumberOfRidersAllocated;
+    for (int i = 0; i < 6; i++) {
+        int chr = chrs[i];
+        int alt = alts[i];
+        sprintf(name, "rider%d", i + 1);
+        cUIText* rider = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (i < numRiders) {
+            if (race->getGamePath() == 2 && (i == human0 || i == human1)) { // an eBEGamePath value
+                sprintf(buf, "%s (%s)", character->func_0014EEC8(chr, alt), player->func_00146F88(i));
+                rider->setAsciiString(buf);
+            } else {
+                rider->setAsciiString(character->func_0014EEC8(chr, alt));
+            }
+        } else {
+            rider->setVisible(false);
+        }
+    }
+
+    cUIText* topTime = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topTime")));
+    topTime->setAsciiString(func_0020A1A8(score->func_00155130(0)));
+    cAudioInterface::bxAudio()->func_00294F78(14);
+    cAudioInterface::bxAudio()->func_002A31C0();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__22cOVState_HEAT_PREEVENTP8cUIState);
 #ifdef SKIP_ASM
@@ -95,6 +200,128 @@ void cUnknownOVState472778::onGainFocus(cUIState* previous)
 #endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__21cUnknownOVState4726A0);
+#ifdef SKIP_ASM
+void cUnknownOVState4726A0::onCreateScreen()
+{
+    unsigned short location[0x38];
+    unsigned short line[0x68];
+    char riderName[0x20];
+    unsigned short versus[0x130];
+    char number[0x20];
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("50multifs_pre"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cUIScreen* background =
+        getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+
+    cOVState::onCreateScreen();
+
+    cBENewPlayerInterface* player =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* race =
+        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBECharacterInterface* character =
+        static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+    cBEScoreInterface* score =
+        static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    int event = race->getGameEvent();
+    int mode = race->getGameMode();
+
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title1")));
+    text->setUnicodeStringByID(GetHashValue32("kT_CMNStateMultiPlay"));
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title2")));
+    strcpy(location, race->getLocationName());
+    unsigned short* caps = 0;
+    switch (race->getGameMode()) {
+    case 5:
+        caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnRaceCaps"));
+        break;
+    case 1:
+        caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnSlopeCaps"));
+        break;
+    case 2:
+        caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnBigAirCaps"));
+        break;
+    case 3:
+        caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnPipeCaps"));
+        break;
+    }
+    const char* format = "%s - %s";
+    if (mode == 6) {
+        sprintf(line, "%s - Jam", location);
+    } else {
+        sprintf(line, format, location, caps);
+    }
+    text->setUnicodeString(line);
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("name")));
+    if (race->getGamePath() == 2) { // an eBEGamePath value
+        text->setAsciiString(player->func_00146F88(0));
+    } else {
+        text->setAsciiString(character->getShortName(player->getHumanRider(false)));
+    }
+
+    cUIText* objective = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("obj1")));
+    if (mode >= 1 && mode <= 3) {
+        showObjSafe("obj2");
+        showObjSafe("bullet2");
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("obj2")));
+        if (mode == 1) {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCollPointAndMulti"));
+        } else {
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCollPointIcons"));
+        }
+    } else {
+        hideObjSafe("obj2");
+        hideObjSafe("bullet2");
+    }
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title1")));
+    text->setUnicodeStringByID(GetHashValue32("kT_CMNStateMultiPlay"));
+
+    if (race->getGamePath() == 2) { // an eBEGamePath value
+        strcpy(riderName, player->func_00146F88(1));
+    } else {
+        strcpy(riderName, character->getShortName(player->getHumanRider(true)));
+    }
+    unsigned short* versusFormat = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVRCMNVs"));
+    sprintf(versus, versusFormat, riderName);
+    static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("vs")))->setUnicodeString(versus);
+
+    if (mode == 2 || mode == 3) {
+        hideObjSafe("screendata1");
+    } else if (mode == 5 || mode == 6) {
+        hideObjSafe("screendata");
+        hideObjSafe("screendata1");
+    }
+
+    if (event == 4) {
+        objective->setUnicodeStringByID(GetHashValue32("kT_HELPFirstToBottom"));
+    } else {
+        objective->setUnicodeStringByID(GetHashValue32("kT_OVRCMNBeatOppMaxTrick"));
+    }
+
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScoreLabel")));
+    if (event == 4 || event == 0) {
+        text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNRecordTime"));
+        int best = score->func_00155130(0);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScore")));
+        text->setAsciiString(func_0020A1A8(best));
+    } else {
+        text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNRecordScore"));
+        int best = score->func_00155130(0);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScore")));
+        sprintf(number, "%d", best);
+        text->setAsciiString(number);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatenewrecord", onGainTransition__21cUnknownOVState4726A0b);
 #ifdef SKIP_ASM
