@@ -711,3 +711,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 ## Multiplayer mode choice (2026-12-03, manager)
 - `D_004A19D4` (`$gp`-0x171C): cFEPopupSelectMultiplayerMode::onWidgetEvent sets it to whether the accepted button's misc data is nonzero (button "2" of cFEStateSelectMultiplayerMode carries 1); cFECustom::getNextState reads it.
+
+## Noise table (2026-12-03, manager)
+- `D_00445AB0`: the 161-float table (160 samples plus the wrap) that noiseValue(float) interpolates; perlinNoise sums octaves of it for cBoardWakeFX.

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,794 | 58.21% |
+| Matching | 8,798 | 58.24% |
 | Partial | 303 | 2.01% |
-| Not started | 6,010 | 39.78% |
+| Not started | 6,006 | 39.76% |
 | **Total** | **15,107** | |
 
-Code matched: 1,490,936 of 3,330,616 bytes (44.76%).
+Code matched: 1,491,488 of 3,330,616 bytes (44.78%).
 
 ## Per-file summary
 
@@ -936,12 +936,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00186998` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001869D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186B48` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00186BF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187CB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001946A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00194A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195498` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00195540` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001955B8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001955E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A03C0` | 1 | 0 | 0 | 1 |
@@ -1251,6 +1253,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C2E40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C4198` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D18B0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D1928` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37D8` | 1 | 0 | 0 | 1 |
@@ -8120,7 +8124,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00186BF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMemCard::onUpdate` | Matching | 96.88% | 168 |
 
 ### `_Unknown/func_00186C98`
 
@@ -8268,7 +8276,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00195540`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateBonusMaterial::onWidgetCreate(cUIThing *)` | Matching | 99.00% | 120 |
 
 ### `_Unknown/func_001955B8`
 
@@ -15472,11 +15484,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D18B0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `noiseValue(float)` | Matching | 96.67% | 120 |
 
 ### `_Unknown/func_002D1928`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `perlinNoise(float, int)` | Matching | 100.00% | 144 |
 
 ### `_Unknown/func_002D1CF0`
 

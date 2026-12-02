@@ -9,6 +9,7 @@ class cFEStateMemCard : public cFEMemCard {
 public:
     cFEStateMemCard(cUIEngine* engine); // allocated as "cFEStateMemCard" (cStartScreen::load)
     virtual void onCreateScreen();
+    virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual bool onInputBegin(cUIInput* input);
 
