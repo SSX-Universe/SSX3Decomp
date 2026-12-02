@@ -535,8 +535,80 @@ void cAvalanche::update()
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", renderLines__20tActiveAvalancheNode);
+#ifdef SKIP_ASM
+// Draws the node's path so far as a line strip, coloured by its history.
+void tActiveAvalancheNode::renderLines()
+{
+    if (!isActive()) {
+        return;
+    }
+    t4Matrix rotation = t4Matrix::Identity;
+    cGraphicsMan::TheGraphicsMan->PushDrawState();
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+    if (cAvalanche::m_RenderLines) {
+        int i = 0;
+        t4Vector position = m_node->m_start;
+        for (; i < static_cast<int>(m_node->m_life); i++) {
+            position += t4Vector(m_node->m_history[i].m_x * 2.0f, m_node->m_history[i].m_y * 2.0f,
+                                 m_node->m_history[i].m_z * 2.0f, 0.0f);
+            rotation.preRotate(t4Vector(!t3Vector(m_node->m_history[i].m_rx * (1.0f / 127.0f),
+                                                  m_node->m_history[i].m_ry * (1.0f / 127.0f),
+                                                  m_node->m_history[i].m_rz * (1.0f / 127.0f)),
+                                        0.0f),
+                               m_node->m_history[i].m_rs * ((2.0f * EA::Math::kPi / 3.0f) * (1.0f / 255.0f)));
+            rotation.setOffset(position);
+            D_004D5B70[i].r = m_node->m_history[i].m_r;
+            D_004D5B70[i].g = m_node->m_history[i].m_g;
+            D_004D5B70[i].b = m_node->m_history[i].m_b;
+            D_004D5B70[i].p = position;
+        }
+        cGraphicsMan::TheGraphicsMan->RenderLineStrip(static_cast<int>(m_node->m_life),
+                                                      reinterpret_cast<const tUnknownMenuVertex*>(D_004D5B70), 0);
+    }
+    cGraphicsMan::TheGraphicsMan->PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", render__16tActiveAvalanche);
+#ifdef SKIP_ASM
+// Draws the nodes debug lines and emitters, then a line from each collision to the first rider.
+void tActiveAvalanche::render()
+{
+    cGraphicsMan* graphics = D_004A5B80;
+    if (!isActive()) {
+        return;
+    }
+
+    int i = 0;
+    for (tActiveAvalancheNode* node = m_activeNodeList; node != 0; node = node->m_next, i++) {
+        if (node->isActive()) {
+            if (i < cAvalanche::m_RenderLines) {
+                node->renderLines();
+            }
+            if (cAvalanche::m_RenderEmitters && node->m_node->m_hasEmitter) {
+                node->m_emitter.render(static_cast<eGMDrawLayer>(7));
+            }
+        }
+    }
+
+    if (!cAvalanche::m_RenderLines) {
+        return;
+    }
+    for (int c = 0; c < m_avalanche->m_numCollisions; c++) {
+        D_004EDB70[c * 2].p = m_avalanche->m_collisions[c].m_inst->m_fmTransform.getOffset();
+        D_004EDB70[c * 2].r = m_avalanche->m_collisions[c].m_time < m_currTime ? 255 : 0;
+        D_004EDB70[c * 2].g = m_currTime <= m_avalanche->m_collisions[c].m_time ? 255 : 0;
+        D_004EDB70[c * 2 + 1].p = SSXApp->getGame()->getAI()->getRider(0)->getPosition();
+        D_004EDB70[c * 2 + 1].r = m_avalanche->m_collisions[c].m_time < m_currTime ? 255 : 0;
+        D_004EDB70[c * 2 + 1].g = m_currTime <= m_avalanche->m_collisions[c].m_time ? 255 : 0;
+    }
+    int depthTest = graphics->CurrentDrawState()->depthTestMode();
+    graphics->CurrentDrawState()->depthTestMode(2);
+    graphics->RenderLineStrip(m_avalanche->m_numCollisions, reinterpret_cast<const tUnknownMenuVertex*>(D_004EDB70),
+                              0);
+    graphics->CurrentDrawState()->depthTestMode(depthTest);
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", render__10cAvalanche);
 #ifdef SKIP_ASM

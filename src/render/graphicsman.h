@@ -87,6 +87,7 @@ struct sDrawState {
     int getDrawLayer() const { return static_cast<unsigned int>(Unknown8 & 0x3E0) >> 5; }
     void setDrawLayer(int layer) { Unknown8 = (Unknown8 & ~0x3E0) | ((layer << 5) & 0x3E0); }
     // Packed GS settings in the second word (PSP method names).
+    int depthTestMode() const { return static_cast<unsigned int>(Unknown0[1] & 0x1800000) >> 23; }
     void depthTestMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x1800000) | ((mode << 23) & 0x1800000); }
     void alphaTestMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x300000) | ((mode << 20) & 0x300000); }
     void alphaTestRef(int ref) { Unknown0[1] = (Unknown0[1] & ~0xFF000) | ((ref << 12) & 0xFF000); }
@@ -320,8 +321,11 @@ public:
     // slot 71: draws a list of the menu system's vertices as a strip (name unknown).
     virtual void UnknownVirtual71(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);
     virtual void UnknownVirtual72();
-    // slot 73: draws a list of the menu system vertices as a line strip (name unknown; same arguments as slot 71).
-    virtual void UnknownVirtual73(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);
+    // slot 73: PSP name (the PSP tActiveAvalanche::render calls cPSPGraphicsMan::RenderLineStrip(int, const tBxVertex*,
+    // bool) where the PS2 calls this slot; the PSP method order RenderTriStrip, RenderEyeTriStrip, RenderLineStrip x2,
+    // RenderSplineFast fits slots 71-75). The PSP takes a const tBxVertex* and a bool; tUnknownMenuVertex has the
+    // tBxVertex layout.
+    virtual void RenderLineStrip(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);
     virtual void UnknownVirtual74();
     // slot 75 (the PSP's RenderSplineFast): draws a cubic segment as lines.
     virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
