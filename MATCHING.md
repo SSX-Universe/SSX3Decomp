@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,822 | 58.40% |
+| Matching | 8,823 | 58.40% |
 | Partial | 304 | 2.01% |
-| Not started | 5,981 | 39.59% |
+| Not started | 5,980 | 39.58% |
 | **Total** | **15,107** | |
 
-Code matched: 1,495,704 of 3,330,616 bytes (44.91%).
+Code matched: 1,495,936 of 3,330,616 bytes (44.91%).
 
 ## Per-file summary
 
@@ -1228,6 +1228,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002913D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00291430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00292B48` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00292CB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002934D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296E18` | 1 | 0 | 0 | 1 |
@@ -14110,7 +14111,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00292CB8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::HandleChatter(cBankMonitorInstance *, float)` | Matching | 98.26% | 232 |
 
 ### `_Unknown/func_00292DA0`
 

@@ -39,6 +39,8 @@ public:
     bool DonePlaying();
     bool IsFree();
     void PitchUpdate(int Pitch);
+    void* GetPtr() const { return mPtr; }     // PSP name (out of line there)
+    void UpdateVol(int vol) { mBaseVol = vol; } // PSP name (out of line there)
     void VolUpdate(int Vol);
     void Pause();
     void Resume();

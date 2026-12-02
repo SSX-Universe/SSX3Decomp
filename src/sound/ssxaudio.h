@@ -146,6 +146,7 @@ public:
     // Monitor callbacks (PSP names; StopAllRiderSounds passes them in the PSP order).
     void HandleWind(cBankMonitorInstance* instance, float value); // empty on the PS2
     void HandleChatter(cBankMonitorInstance* instance, float value);
+    void ChatterProgram(class cRider* rider, int& vol, int& pitch); // PSP name
     void HandleGlide(cBankMonitorInstance* instance, float value);
     void HandleAIGlide(cBankMonitorInstance* instance, float value);
     void HandleCarve(cBankMonitorInstance* instance, float value);
