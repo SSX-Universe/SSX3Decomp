@@ -769,7 +769,7 @@ void cRider::updateBoost()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00120378);
+INCLUDE_ASM("ai/rider", func_00120378__6cRider);
 
 INCLUDE_ASM("ai/rider", initBoost__6cRider);
 #ifdef SKIP_ASM
@@ -920,6 +920,32 @@ void cRider::updateSplit3()
 #endif
 
 INCLUDE_ASM("ai/rider", updateSplit4__6cRider);
+#ifdef SKIP_ASM
+// Updates the animation speeds (func_00120378), then steps every slider toward its terminus.
+void cRider::updateSplit4()
+{
+    func_00120378();
+    Lean.Update();
+    AnimLean.Update();
+    TiltBwd.Update();
+    Brake.Update();
+    Crouch.Update();
+    RailBalance.Update();
+    AnimRailBalance.Update();
+    HandplantBalance.Update();
+    HandplantTilt.Update();
+    RailBoardTolScale.Update();
+    BoardPressInto.Update();
+    BoardPressBal.Update();
+    BoardPressPivot.Update();
+    AirAdjRotFB.Update();
+    AirAdjRotLR.Update();
+    PrewindSpin.Update();
+    PrewindFlip.Update();
+    BoardAlign.Update();
+    KneeOffset.Update();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit5__6cRider);
 #ifdef SKIP_ASM
