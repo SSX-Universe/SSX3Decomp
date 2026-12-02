@@ -1486,3 +1486,10 @@ Same instructions, stack slots and constants. Retail spills the hoisted `&mAudio
 `paLevel`-style addresses through a0/v0 in a different order in the prologue, and each `mAudioMixes[mNumAudioMixes].x =
 value` store puts the index in v1 and the value in v0 (ours swaps them). Tried: `value` at function or loop scope, the
 config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch copy of `value`.
+## online/sharedloginman: `func_00266578` (76.69%)
+
+The memory card error mapper: a switch on D_004A33D4 (the request) and, inside, one on the error code (-2 to -8) giving a
+result code (3 when unknown). Same switch tables and values as retail, but retail shares its tails (one `return 4`, one
+`return 9`, one `return 3`, reached by jumps from several states) and tests with branches, where ours makes separate
+returns or movn/movz conditional moves. Tried: nested switches everywhere, `if` chains, `!=` forms for the -2 test, and
+`break` vs `return 3` for the default states 1/3/10.

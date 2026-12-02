@@ -91,6 +91,85 @@ int func_00265A38(tUnknownLoginState* login)
 INCLUDE_RODATA("online/sharedloginman", D_00480F30);
 
 INCLUDE_ASM("online/sharedloginman", func_00265A68__FP18tUnknownLoginState);
+#ifdef SKIP_ASM
+void func_00265A68(tUnknownLoginState* login)
+{
+    D_004A33D8->Update();
+    int status = 0;
+    switch (login->State) {
+    case 0:
+    case 1:
+    case 5:
+    case 9:
+    case 13:
+    case 17:
+    case 22:
+        break;
+    case 2:
+        if (!D_004A33D8->IsBusy()) {
+            login->func_00265D98();
+        }
+        break;
+    case 6:
+        if (!D_004A33D8->IsBusy()) {
+            login->func_00265E40();
+        }
+        break;
+    case 10:
+        if (!D_004A33D8->IsBusy()) {
+            login->func_00265E80();
+        }
+        break;
+    case 14:
+        if (!D_004A33D8->IsBusy()) {
+            login->func_00265EC8();
+        }
+        break;
+    case 18:
+        if (!D_004A33D8->IsBusy()) {
+            login->func_00265F00();
+        }
+        break;
+    case 3:
+    case 7:
+    case 11:
+    case 15:
+        login->Unknown4 = func_003F80E0(&status);
+        if (login->Unknown4 == 0) {
+            if (status == 2) {
+                login->State += 1;
+            }
+        } else {
+            login->State += 2;
+        }
+        break;
+    case 4:
+    case 8:
+    case 12:
+    case 16:
+    case 21:
+        if (!D_004A33D8->IsBusy()) {
+            D_004A33D8->CheckDevice(0);
+        }
+        break;
+    case 19:
+        if (!D_004A33D8->IsBusy()) {
+            D_004A33D8->Format();
+            login->State = 0x14;
+        }
+        break;
+    case 20:
+        if (!D_004A33D8->IsBusy()) {
+            if (D_004A3940) {
+                login->State = 0x16;
+            } else {
+                login->State = 0x15;
+            }
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_00265CB0__FP18tUnknownLoginState);
 #ifdef SKIP_ASM
@@ -423,6 +502,120 @@ void func_00266550(char* dest)
 #endif
 
 INCLUDE_ASM("online/sharedloginman", func_00266578);
+#ifdef SKIP_ASM
+// Maps a memory card error code to a result code, depending on the request in D_004A33D4. 3 when unknown.
+extern "C" int func_00266578(int error)
+{
+    switch (D_004A33D4) {
+    case 1:
+    case 3:
+    case 10:
+        break;
+    case 2:
+        switch (error) {
+        case -4:
+            return 4;
+        case -2:
+            return 9;
+        }
+        return 3;
+    case 9:
+        switch (error) {
+        case -2:
+            return 0x11;
+        }
+        return 3;
+    case 4:
+        switch (error) {
+        case -7:
+        case -5:
+        case -3:
+            return 0xD;
+        case -4:
+            return 4;
+        case -2:
+            return 9;
+        }
+        return 3;
+    case 8:
+        switch (error) {
+        case -4:
+            return 4;
+        case -2:
+            return 9;
+        }
+        return 0x11;
+    case 5:
+        switch (error) {
+        case -8:
+        case -5:
+            return 0xD;
+        case -4:
+            return 4;
+        case -3:
+            return 0xE;
+        case -2:
+            return 9;
+        }
+        return 3;
+    case 7:
+        switch (error) {
+        case -4:
+            return 4;
+        case -2:
+            return 9;
+        }
+        return 3;
+    case 6:
+        switch (error) {
+        case -4:
+            return 4;
+        case -5:
+            return 0xD;
+        case -2:
+            return 9;
+        }
+        return 3;
+    case 14:
+        switch (error) {
+        case -8:
+        case -5:
+            return 0xD;
+        case -4:
+            return 4;
+        case -3:
+            return 0xE;
+        case -2:
+            return 9;
+        }
+        return 3;
+    case 11:
+        switch (error) {
+        case -3:
+            return 0xE;
+        case -4:
+            return 8;
+        case -2:
+            return 9;
+        }
+        return 3;
+    case 12:
+    case 13:
+        switch (error) {
+        case -5:
+            return 5;
+        case -6:
+            return 6;
+        case -4:
+            return 4;
+        case -2:
+            return 9;
+        }
+        return 3;
+    }
+    return 3;
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_00266728__FPvii);
 #ifdef SKIP_ASM
