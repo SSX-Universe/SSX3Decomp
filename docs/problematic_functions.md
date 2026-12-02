@@ -66,7 +66,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | util/menu | `render__5cMenu` | 93.45% | equivalent | Instruction scheduling only: the first height test against the layout, and the order the arrow rectangles load their constants |
 | util/menu | `renderUpArrow__5cMenuRC5tRect` | 96.04% | equivalent | FPU register numbering while building the six vertex positions, and where the graphics manager is reloaded before the draw call |
 | util/menu | `renderDownArrow__5cMenuRC5tRect` | 91.02% | equivalent | As renderUpArrow, plus the order of the coordinate calculations |
-| util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
 | util/menu | `input__13cTextMenuItem` | 97.74% | equivalent | Only the address of `Text[CursorPos]` before the two shoulder-key loops: retail adds CursorPos to this, then 0x18; ours adds 0x18 to CursorPos first. Tried: a char reference or pointer (several spellings), an index local, an array reference (uses the Text base register instead) |
 | intersect/worldline | `__10cWorldLineRC8t4VectorT1f13tIntPrecision` | 96.73% | equivalent | Only where the returned this is copied into v0: retail does it before the volatile vector divide, ours after, so the two quadword copies before it use v0 instead of v1. Tried (3): a named sum local, an explicit operator/ call |
 | intersect/overlaplist | `gettyped__12cOverlapListRC9tBoundBox` | 99.98% | equivalent | Same code; only the stack slots of four spilled octant addresses differ (retail 0x18-0x24 in one order, ours two pairs swapped). Tried: either order of the two invalidating stores, deletecount after the callback, a local nash pointer |
@@ -269,14 +268,6 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 - **Tried (render):** a limit local before the layout, named arrow rectangles and `tRect::set`; no change.
 - **Needed for the match:** cGraphicsMan::SetTexture stores through a `short*`, which makes retail's reload of
   TheGraphicsMan; the layout totals are a tRect declared before the rectangle array.
-
-## util/menu: input__14cAngleMenuItem
-
-- **Best:** 97.83%
-- **Differs:** FPU register numbering from the `fMax` to the store of `*Value`.
-- **Tried:** step as a statement, folded into the expression, a `range` local, a `value` local; no change.
-- **Ideas:** same as cFloatMenuItem::input. cColorMenuItem::input matched once the channel value was loaded into
-  a local and then added to (`value = channel; value += stick * step;`).
 
 ## fMax register order (cAngleMenuItem::input)
 
