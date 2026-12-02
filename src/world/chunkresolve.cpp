@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eamath.h"
 #include "world/chunkresolve.h"
 #include "object/spline3d.h"
 #include "world/worldinterface.h"
@@ -362,7 +363,25 @@ bool cChunkResolve::unresolveLight(tLightRecord* light)
 }
 #endif
 
-INCLUDE_ASM("world/chunkresolve", func_003AACE0);
+INCLUDE_ASM("world/chunkresolve", calcMaxLightDistance__13cChunkResolvefP12tLightRecord);
+#ifdef SKIP_ASM
+float cChunkResolve::calcMaxLightDistance(float threshold, tLightRecord* light)
+{
+    float x = (light->m_fIntensity * light->m_fRGBIntensity) / threshold;
+    switch (light->m_cDecayRate) {
+    case 1:
+        return x * 100.0f;
+    case 2:
+        return EA::Math::fSqrt(x) * 100.0f;
+    case 3: {
+        float third = 1.0f / 3.0f;
+        float logX = EA::Math::fLog(x);
+        return EA::Math::fExp(logX * third) * 100.0f;
+    }
+    }
+    return 10000000.0f;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", construct__13cChunkResolve);
 #ifdef SKIP_ASM

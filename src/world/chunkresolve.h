@@ -105,6 +105,8 @@ struct tLightRecord {
     /* 0x20 */ t3Vector m_fvColor;
     /* 0x2C */ t3Vector m_fvDirection;
     /* 0x38 */ t3Vector m_fvWorldPos;
+    /* 0x44 */ char Unknown44[0x20];
+    /* 0x64 */ char m_cDecayRate;
 };
 
 // Turns the offsets in a loaded world chunk into pointers. Only the members used by decompiled code are
@@ -325,6 +327,8 @@ class cChunkResolve {
 public:
     cChunkResolve();
     static cChunkResolve* construct();
+    // Distance at which a light falls to threshold, by decay rate (1 linear, 2 square root, 3 cube root); name from the PSP class.
+    float calcMaxLightDistance(float threshold, tLightRecord* light);
 
     virtual ~cChunkResolve() {}
     virtual void init(nash::Nash* nash);

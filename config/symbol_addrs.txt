@@ -9765,6 +9765,7 @@ resolveCollideModel__13cChunkResolveG11tResourceIDP19tCollideModelRecord = 0x003
 resolveHalo__13cChunkResolveP11tHaloRecord = 0x003AABD8; //type:func
 resolveLight__13cChunkResolveP12tLightRecord = 0x003AAC50; //type:func
 unresolveLight__13cChunkResolveP12tLightRecord = 0x003AACA8; //type:func
+calcMaxLightDistance__13cChunkResolvefP12tLightRecord = 0x003AACE0; //type:func
 construct__13cChunkResolve = 0x003AAD98; //type:func
 _$_16cPS2ChunkResolve = 0x003AADE8; //type:func
 purge__16cPS2ChunkResolve = 0x003AAE60; //type:func
