@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,341 | 55.21% |
+| Matching | 8,346 | 55.25% |
 | Partial | 247 | 1.64% |
-| Not started | 6,519 | 43.15% |
+| Not started | 6,514 | 43.12% |
 | **Total** | **15,107** | |
 
-Code matched: 1,314,888 of 3,330,616 bytes (39.48%).
+Code matched: 1,315,040 of 3,330,616 bytes (39.48%).
 
 ## Per-file summary
 
@@ -500,6 +500,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cGFTrackStartState_preloadCancel` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGFTrackStartState_update` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMFreestyleHandler_getHeatScore` | 1 | 0 | 0 | 1 |
+| `_Unknown/cGMFreestyleHandler_riderCheckpointHit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMPointHandler_init` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMPointHandler_raceFinish` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMPointHandler_riderCheckpointHit` | 1 | 0 | 0 | 1 |
@@ -865,6 +866,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001A3300` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001D9F30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA510` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA528` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA530` | 1 | 0 | 0 | 1 |
@@ -903,6 +905,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE078` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE0E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE550` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DE860` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE868` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE870` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE908` | 1 | 0 | 0 | 1 |
@@ -992,6 +995,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00236D60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236D80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236EE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243B50` | 1 | 0 | 0 | 1 |
@@ -1009,6 +1013,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00280640` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00283C30` | 1 | 0 | 0 | 1 |
@@ -2904,7 +2909,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cGMFreestyleHandler_riderCheckpointHit`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGMFreestyleHandler::riderCheckpointHit(int, int)` | Matching | 94.90% | 80 |
 
 ### `_Unknown/cGMPointHandler_init`
 
@@ -8056,7 +8065,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001D9F30`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetHelpPopup::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DA110`
 
@@ -9096,7 +9109,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DE860`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNet::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE868`
 
@@ -11584,7 +11601,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236F90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFPodiumState::loseFocus` | Matching | 83.17% | 24 |
 
 ### `_Unknown/func_00236FA8`
 
@@ -12624,7 +12645,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00270ED8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cReplay::purgeSave` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00270EF8`
 
