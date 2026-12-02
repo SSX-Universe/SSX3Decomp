@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,355 | 55.31% |
+| Matching | 8,368 | 55.39% |
 | Partial | 246 | 1.63% |
-| Not started | 6,506 | 43.07% |
+| Not started | 6,493 | 42.98% |
 | **Total** | **15,107** | |
 
-Code matched: 1,315,632 of 3,330,616 bytes (39.50%).
+Code matched: 1,322,496 of 3,330,616 bytes (39.71%).
 
 ## Per-file summary
 
@@ -215,6 +215,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/floatingnode` | 10 | 0 | 0 | 10 |
 | `online/dnasman` | 9 | 1 | 1 | 11 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
+| `viewer/viewer` | 10 | 0 | 0 | 10 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
@@ -862,6 +863,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00186B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187C10` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001955E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A03C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A1CB8` | 1 | 0 | 0 | 1 |
@@ -966,6 +968,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002124C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0021CB68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002212C0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00222098` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00229F80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233AF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233B28` | 1 | 0 | 0 | 1 |
@@ -1020,6 +1023,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00280640` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002808D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00283C30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00283D70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002847A8` | 1 | 0 | 0 | 1 |
@@ -7804,7 +7808,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001955E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateBonusMaterial::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00195600`
 
@@ -11084,7 +11092,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00222098`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_SAVEOPTIONS::~cOVState_SAVEOPTIONS(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_002220C0`
 
@@ -12712,7 +12724,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002808D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptObjEvent::IsMatchingEntity(cScriptPlayerEntity *, int)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_002808E8`
 
@@ -26030,13 +26046,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_SAVEREPLAY::updateDone` | Matching | 100.00% | 64 |
+| `cOVState_SAVEOPTIONS::cOVState_SAVEOPTIONS(cUIEngine *, tOVStateEnum)` | Matching | 100.00% | 64 |
 | `cOVState_SAVEOPTIONS::updateDone` | Matching | 100.00% | 64 |
 | `cOVState_SAVEREPLAY::onDestroyScreen` | Matching | 99.85% | 160 |
 | `cOVState_SAVEOPTIONS::displayStatus` | Matching | 99.73% | 1232 |
 | `cOVState_SAVEREPLAY::hideMainButton(bool, bool)` | Matching | 99.50% | 160 |
 | `cOVState_SAVEOPTIONS::hideMainButton(bool, bool)` | Matching | 99.50% | 160 |
 | `cOVState_SAVEREPLAY::displayStatus` | Matching | 99.47% | 1384 |
-| `cOVState_SAVEOPTIONS::cOVState_SAVEOPTIONS(cUIEngine *, tOVStateEnum)` | Matching | 99.38% | 64 |
 | `cOVState_SAVEREPLAY::onCreateScreen` | Matching | 99.34% | 560 |
 | `cOVState_SAVEOPTIONS::onCreateScreen` | Matching | 98.80% | 664 |
 | `cOVState_SAVEREPLAY::hideActionButtons(bool)` | Matching | 97.88% | 264 |
@@ -31053,7 +31069,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `viewer/viewer`
 
-0 matching, 0 partial, 10 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `AddParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.83% | 1624 |
+| `MakeParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 824 |
+| `AddMultiSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.73% | 512 |
+| `AddSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.73% | 496 |
+| `AddRiderPositionFunc(int, luno::cLunoCArg*)` | Matching | 99.19% | 672 |
+| `AddChildFunc(int, luno::cLunoCArg*)` | Matching | 99.13% | 624 |
+| `AddParentFunc(int, luno::cLunoCArg*)` | Matching | 99.12% | 616 |
+| `AddUVScrollFunc(int, luno::cLunoCArg*)` | Matching | 98.89% | 488 |
+| `AddBoostFunc(int, luno::cLunoCArg*)` | Matching | 98.86% | 472 |
+| `AddTexFlipFunc(int, luno::cLunoCArg*)` | Matching | 98.80% | 448 |
 
 ### `visualfx/airstreamer`
 
