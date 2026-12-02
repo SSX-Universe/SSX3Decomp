@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,423 | 55.76% |
-| Partial | 254 | 1.68% |
-| Not started | 6,430 | 42.56% |
+| Matching | 8,427 | 55.78% |
+| Partial | 264 | 1.75% |
+| Not started | 6,416 | 42.47% |
 | **Total** | **15,107** | |
 
-Code matched: 1,343,592 of 3,330,616 bytes (40.34%).
+Code matched: 1,349,272 of 3,330,616 bytes (40.51%).
 
 ## Per-file summary
 
@@ -59,12 +59,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
 | `fe/ovstatemap` | 53 | 3 | 3 | 59 |
 | `replay/replay` | 53 | 2 | 0 | 55 |
+| `fe/debugfe` | 51 | 2 | 0 | 53 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `ai/computer` | 47 | 1 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
-| `fe/debugfe` | 47 | 0 | 6 | 53 |
 | `render/bxps2tex` | 42 | 4 | 3 | 49 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `fe/fefullkeyboard` | 44 | 1 | 4 | 49 |
@@ -268,6 +268,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/texflipmodifier` | 6 | 1 | 1 | 8 |
 | `render/beziercache` | 7 | 0 | 3 | 10 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
+| `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/boardwakefx` | 5 | 2 | 1 | 8 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
@@ -334,6 +335,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
+| `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
 | `ui/uislider` | 2 | 1 | 1 | 4 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
@@ -348,7 +350,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animdelta` | 2 | 0 | 0 | 2 |
 | `object/conveyornode` | 2 | 0 | 0 | 2 |
 | `object/counternode` | 2 | 0 | 0 | 2 |
-| `shape/cmn/shpgetoffset` | 2 | 0 | 5 | 7 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
@@ -24463,13 +24464,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-47 matching, 0 partial, 6 not started (53 total)
+51 matching, 2 partial, 0 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cTrackFileMan::getNextWCBAMStartLocation(int)` | Matching | 100.00% | 144 |
 | `cTrackFileMan::legalTrackMode(int, eBEGameMode)` | Matching | 100.00% | 200 |
 | `cTrackFileMan::getNextLocation(int, eBEGameMode)` | Matching | 100.00% | 168 |
+| `cTrackFileMan::scanTrackIndex(char const *)` | Matching | 100.00% | 704 |
 | `cTrackFileMan::checkLocation(char const *, char const *)` | Matching | 100.00% | 328 |
 | `cTrackFileMan::checkLocation(int, cWorld::tWorldSectionScan *, char const *)` | Matching | 100.00% | 592 |
 | `cBackgroundMan::cBackgroundMan(void)` | Matching | 100.00% | 24 |
@@ -24493,12 +24495,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::func_0017E030(char const *, char const *)` | Matching | 99.79% | 232 |
 | `cDebugLobbyScreen::func_0017DA30(int)` | Matching | 99.74% | 232 |
 | `cDebugFE::cDebugFE(void)` | Matching | 99.69% | 128 |
+| `cDebugMenuScreen::draw` | Partial | 99.56% | 2576 |
+| `cBackgroundMan::renderImage` | Matching | 99.53% | 944 |
+| `cDebugLobbyScreen::draw` | Matching | 99.45% | 3336 |
 | `cDebugMenuScreen::getMaxAIRiders(eBEGamePath, eBEGameMode, eBEGameEvent)` | Matching | 99.44% | 72 |
-| `func_0017D0A8()` | Matching | 99.44% | 272 |
+| `cDebugMenuScreen::func_0017D0A8` | Matching | 99.44% | 272 |
 | `cDebugMenuScreen::cDebugMenuScreen(void)` | Matching | 99.43% | 816 |
+| `cHeartBeat::draw(int)` | Matching | 99.39% | 696 |
 | `ContinueMenu::ContinueMenu(void)` | Matching | 99.17% | 96 |
 | `cDebugFE::render` | Matching | 99.16% | 512 |
 | `cTrackFileMan::scanLocations` | Matching | 99.05% | 504 |
+| `cDebugMenuScreen::update` | Partial | 98.90% | 4376 |
 | `cDebugLobbyScreen::cDebugLobbyScreen(void)` | Matching | 98.53% | 280 |
 | `cDebugFE::load` | Matching | 98.49% | 504 |
 | `cBackgroundMan::loadImages` | Matching | 98.32% | 312 |
@@ -24513,7 +24520,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::func_0017E3B8` | Matching | 95.83% | 96 |
 | `cDebugFE::update` | Matching | 95.41% | 88 |
 | `cDebugFE::gainFocus` | Matching | 94.85% | 80 |
-| `cBackgroundMan::func_0017AC98(int)` | Matching | 91.67% | 48 |
+| `cBackgroundMan::setActiveImage(int)` | Matching | 91.67% | 48 |
 
 ### `fe/fe`
 
@@ -29647,12 +29654,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpgetoffset`
 
-2 matching, 0 partial, 5 not started (7 total)
+2 matching, 5 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003B4448` | Matching | 100.00% | 16 |
+| `func_003B42B0` | Partial | 99.65% | 136 |
 | `func_003B4218` | Matching | 97.11% | 152 |
+| `func_003B3E40` | Partial | 80.94% | 464 |
+| `func_003B4010` | Partial | 79.79% | 520 |
+| `func_003B43C0` | Partial | 58.03% | 136 |
+| `func_003B4338` | Partial | 57.29% | 136 |
 
 ### `shape/cmn/shpisclut`
 
@@ -29672,7 +29684,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpsubs`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 3 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B3D40` | Partial | 62.31% | 104 |
+| `func_003B3CD8` | Partial | 45.50% | 40 |
+| `SHAPE_name` | Partial | 40.00% | 64 |
 
 ### `shape/cmn/shptype`
 
