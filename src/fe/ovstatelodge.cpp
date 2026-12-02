@@ -9,6 +9,9 @@
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "ui/uithing.h"
+#include "ui/uisound.h"
+#include "ui/uimenu.h"
+#include "ui/uiinput.h"
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
 #include "fe/festatelodge.h"
@@ -21,7 +24,12 @@
 #include "fe/fepopup.h"
 #include "fe/festateprofile.h"
 #include "be/beintreward.h"
+#include "be/beintnewrace.h"
+#include "be/beintstat.h"
+#include "realmem.h"
 #include "fe/festatelodgeriderdetail.h"
+#include "fe/festatecharsetup.h"
+#include "fe/fefullkeyboard.h"
 #include "fe/ovstatepause.h"
 #include "be/beintcharacter.h"
 #include "be/beintecon.h"
@@ -292,6 +300,35 @@ void cFEStateLodgeRiderDetail::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onPopupEvent__24cFEStateLodgeRiderDetailP8cUIStateUi);
+#ifdef SKIP_ASM
+// Stores the cheat character picked in the cheat popup, or the name typed into the keyboard popup.
+void cFEStateLodgeRiderDetail::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    if (event == 0x16) {
+        if (popup->getHashName() == GetHashValue32("131cheat_char")) {
+            cFEStateCheatCharSelect* select = static_cast<cFEStateCheatCharSelect*>(popup);
+            bool done = select->mDone;
+            int cheatCharID = select->mCheatCharID;
+            if (done) {
+                cBENewPlayerInterface* current =
+                    static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+                current->setPlayerCheatCharID(mUserNum, cheatCharID);
+                current->submit();
+            }
+        } else if (popup->getHashName() == 0) {
+            cKeyboardPopup* keyboard = static_cast<cKeyboardPopup*>(popup);
+            if (keyboard->mbAcceptText) {
+                char* name = keyboard->mszEditString;
+                if (strlen(name)) {
+                    players->setPlayerName(mUserNum, name);
+                    players->submit();
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetCreate__24cFEStateLodgeRiderDetailP8cUIThing);
 #ifdef SKIP_ASM
@@ -353,8 +390,89 @@ int cFEStateLodgeRiderDetail::onWidgetMenu(cUIMenu* menu, unsigned int event, un
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__24cFEStateLodgeRiderDetailP8cUIThingUi);
+#ifdef SKIP_ASM
+// Option 14 renames the rider on a keyboard (eight characters, no space or punctuation), option 11 opens the cheat
+// character select when the profile owns any for this character; the other entries play TransitionOut and move on.
+void cFEStateLodgeRiderDetail::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        if (D_00441AF8[widget->getMiscData()] == 0) {
+            break;
+        }
+        unsigned int option = widget->getMiscData();
+        if (option == 14) {
+            cKeyboardPopup* keyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(getEngine(), this, false, mCtrlBits);
+            keyboard->mUserNum = 0;
+            keyboard->miCurrentKey = 0x37;
+            keyboard->setMaxCharacters(8);
+            keyboard->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+            keyboard->mbDisableForFirst = true;
+            keyboard->setDisableShiftNumbers(true);
+            keyboard->setIncludeKey(eKeyboard_TILDA, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_OPEN, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_CLOSE, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_SEMI, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_EQUALS, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_MINUS, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_COMA, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_PERIOD, false, eKeyStateType_Both);
+            keyboard->setIncludeKey(eKeyboard_FORWARDSLASH, false, eKeyStateType_Both);
+            getEngine()->getStateStack()->pushPopup(keyboard);
+            keyboard->setInputText(static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                                       ->getPlayerName(mUserNum));
+        } else if (option == 11) {
+            int charID = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                             ->getPlayerCharID(mUserNum);
+            if (static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
+                    ->getNumOwnedCheatChars(mUserNum, charID) > 0) {
+                cFEStateCheatCharSelect* cheats = new ("cFEStateCheatCharSelect", 0, 0)
+                    cFEStateCheatCharSelect(getEngine(), this, mUserNum, charID);
+                getEngine()->getStateStack()->pushPopup(cheats);
+            }
+        } else {
+            int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
+            if (next != 0) {
+                getEngine()->getStateStack()->push(next);
+            }
+        }
+        break;
+    }
+    case 6: {
+        cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, 0);
+        if (previous != 0) {
+            getEngine()->getStateStack()->push(previous);
+        }
+        break;
+    }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F4728);
+INCLUDE_ASM("fe/ovstatelodge", __17cFEStateBuyAttribP9cUIEngine);
+#ifdef SKIP_ASM
+// The attribute each of the seven levels is read from (stat ids, in the order of the PSP arrays).
+extern const int D_004780B0[7];
+
+cFEStateBuyAttrib::cFEStateBuyAttrib(cUIEngine* engine) : cFEState(engine)
+{
+    setHashName(0x29);
+    mUserNum = 0;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(0);
+    cBEStatInterface* stats = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+    MEM_fill(mPotentialExperience, 0, sizeof(mPotentialExperience));
+    for (int i = 0; i < 7; i++) {
+        mExperience[i] = stats->getStatFromProfile(0, D_004780B0[i]);
+        mExperienceLevel[i] = static_cast<char>(stats->getStatFromProfile(0, D_004780B0[i]) / 5);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__17cFEStateBuyAttrib);
 #ifdef SKIP_ASM
@@ -439,8 +557,109 @@ void cFEStateBuyAttrib::onPopupEvent(cUIState* popup, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__17cFEStateBuyAttribP8cUIThingUi);
+#ifdef SKIP_ASM
+// The silent default sound interface, used when the engine has none.
+extern cUISoundInterface D_004A5A58;
+
+static inline void playEngineSound(cUIEngine* engine, int sound)
+{
+    cUISoundInterface* interface = engine->mpSound;
+    if (!interface) {
+        interface = &D_004A5A58;
+    }
+    if (interface) {
+        interface->playSound(sound);
+    }
+}
+
+// Select opens the purchase popup when there is something to buy and the bank covers it (else sound 4); back
+// closes the prompt or goes to the previous state.
+void cFEStateBuyAttrib::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5:
+        if (mBank >= mTotalCost && mTotalCost > 0) {
+            cUIStateBuyPopup* popup = new ("UITRICKBUY", 0x100, 0) cUIStateBuyPopup(getEngine(), this, mUserNum);
+            popup->func_001CAFC0(0, mTotalCost, mBank);
+            getEngine()->getStateStack()->pushPopup(popup);
+        } else {
+            playEngineSound(getEngine(), 4);
+        }
+        break;
+    case 6:
+        if (UnknownA8 != 0) {
+            UnknownA8 = 0;
+            hideObjSafe("PopupGroup");
+            mpAttribMenu->setFocus(true);
+        } else {
+            cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+            if (previous != 0) {
+                int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+                if (frame != 0xFFFF) {
+                    mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+                }
+                getEngine()->getStateStack()->push(previous);
+            }
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onInputAlways__17cFEStateBuyAttribP8cUIInput);
+#ifdef SKIP_ASM
+// Left takes a level off the highlighted attribute and right adds one (each level of the attribute asks for
+// the experience of its next level); sound 4 for a step that can't be done, sound 1 and the arrow's frame for
+// one that can.
+void cFEStateBuyAttrib::onInputAlways(cUIInput* input)
+{
+    bool changed = false;
+    cUIState::onInputAlways(input);
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    int attrib = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("AttribMenu")))->mScrollItemCurrent;
+    if (UnknownA8 == 0) {
+        if (input->isLeft()) {
+            changed = true;
+            if (mPotentialExperience[attrib] > 0) {
+                mPotentialExperience[attrib]--;
+                mTotalCost -= econ->getAttribCost(mExperienceLevel[attrib] - 1);
+                updateTotalCost();
+                unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("hl left"));
+                if (frame != 0xFFFF) {
+                    mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+                }
+                playEngineSound(getEngine(), 1);
+            } else {
+                playEngineSound(getEngine(), 4);
+            }
+        } else if (input->isRight()) {
+            changed = true;
+            int cost = econ->getAttribCost(mExperienceLevel[attrib] - 1) + mTotalCost;
+            int level = mExperienceLevel[attrib];
+            if (level < 11 && mBank >= cost) {
+                if (mExperience[attrib] + mPotentialExperience[attrib] < (level + 1) * 5) {
+                    mPotentialExperience[attrib]++;
+                    mTotalCost += econ->getAttribCost(mExperienceLevel[attrib] - 1);
+                    updateTotalCost();
+                    unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("hl right"));
+                    if (frame != 0xFFFF) {
+                        mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+                    }
+                    playEngineSound(getEngine(), 1);
+                }
+            } else {
+                playEngineSound(getEngine(), 4);
+            }
+        }
+    }
+    if (changed) {
+        updateExperienceDisplay();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", updateLevels__17cFEStateBuyAttrib);
 #ifdef SKIP_ASM
@@ -541,6 +760,33 @@ void cFEStateBuyAttrib::updateBank()
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F5300__17cFEStateBuyAttrib);
+#ifdef SKIP_ASM
+// Pays for the chosen levels (PSP buyExperience, going by the PSP onPopupEvent that calls it).
+void cFEStateBuyAttrib::func_001F5300()
+{
+    mBank -= mTotalCost;
+    mTotalCost = 0;
+    updateTotalCost();
+    UnknownA8 = 0;
+    hideObjSafe("PopupGroup");
+    mpAttribMenu->setFocus(true);
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    for (int i = 0; i < 7; i++) {
+        for (int level = 0; level < mPotentialExperience[i]; level++) {
+            econ->buyAttribute(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), D_004780B0[i]);
+        }
+    }
+    econ->submit();
+    for (int i = 0; i < 7; i++) {
+        mExperience[i] += mPotentialExperience[i];
+        mPotentialExperience[i] = 0;
+    }
+    updateLevels();
+    updateCostPerLevel();
+    updateExperienceDisplay();
+    updateBank();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F54A8__Fv);
 #ifdef SKIP_ASM
@@ -641,9 +887,167 @@ void cFEStateCareerStats::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatelodge", cFEStateCareerStats_onInputBegin);
+INCLUDE_ASM("fe/ovstatelodge", onInputBegin__19cFEStateCareerStatsP8cUIInput);
+#ifdef SKIP_ASM
+// Left and right switch the page (races, freestyle, ...), up and down scroll the list of the current page by one
+// entry. Sound 1 for a page change, 2 for a scroll and 4 when the list is at its end.
+bool cFEStateCareerStats::onInputBegin(cUIInput* input)
+{
+    int sound = 0;
+    bool handled = false;
+    if (input->isLeft()) {
+        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("hll"));
+        if (frame != 0xFFFF) {
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+        sound = 1;
+        handled = true;
+        mStatsState--;
+        if (mStatsState < 0) {
+            mStatsState = 3;
+        }
+    } else if (input->isRight()) {
+        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("hlr"));
+        if (frame != 0xFFFF) {
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+        sound = 1;
+        handled = true;
+        mStatsState++;
+        if (mStatsState >= 4) {
+            mStatsState = 0;
+        }
+    }
+    if (handled) {
+        setupMenuFocus(mStatsState);
+        func_001F5A38();
+    }
+    if (mStatsState == 0) {
+        if (input->isUp()) {
+            if (mTopHighlightNumber > 0) {
+                mTopHighlightNumber--;
+                setupHighlightsList();
+                handled = true;
+                unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("high up"));
+                if (frame != 0xFFFF) {
+                    mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+                }
+                sound = 2;
+            } else {
+                sound = 4;
+            }
+        } else if (input->isDown()) {
+            if (mTopHighlightNumber + 3 < 0x18) {
+                mTopHighlightNumber++;
+                setupHighlightsList();
+                handled = true;
+                unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("high down"));
+                if (frame != 0xFFFF) {
+                    mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+                }
+                sound = 2;
+            } else {
+                sound = 4;
+            }
+        }
+    } else if (mStatsState == 1) {
+        if (input->isUp()) {
+            if (mTopRaceEvent > 0) {
+                mTopRaceEvent--;
+                func_001F60E0();
+                handled = true;
+                unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("race up"));
+                if (frame != 0xFFFF) {
+                    mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+                }
+                sound = 2;
+            } else {
+                sound = 4;
+            }
+        } else if (input->isDown()) {
+            if (mTopRaceEvent + 5 < mTotalRaceEvent) {
+                mTopRaceEvent++;
+                handled = true;
+                func_001F60E0();
+                unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("race down"));
+                if (frame != 0xFFFF) {
+                    mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+                }
+                sound = 2;
+            } else {
+                sound = 4;
+            }
+        }
+    } else if (mStatsState == 2) {
+        if (input->isUp()) {
+            if (mTopFreestyleEvent > 0) {
+                mTopFreestyleEvent--;
+                func_001F6490();
+                handled = true;
+                unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("free up"));
+                if (frame != 0xFFFF) {
+                    mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+                }
+                sound = 2;
+            } else {
+                sound = 4;
+            }
+        } else if (input->isDown()) {
+            if (mTopFreestyleEvent + 5 < mTotalFreestyleEvent) {
+                mTopFreestyleEvent++;
+                handled = true;
+                func_001F6490();
+                unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("free down"));
+                if (frame != 0xFFFF) {
+                    mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+                }
+                sound = 2;
+            } else {
+                sound = 4;
+            }
+        }
+    }
+    playEngineSound(getEngine(), sound);
+    return handled;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F5A38__19cFEStateCareerStats);
+#ifdef SKIP_ASM
+// Shows the title graphic of the current page (the two dashes only on the race and freestyle pages).
+void cFEStateCareerStats::func_001F5A38()
+{
+    hideObjSafe("highlights");
+    hideObjSafe("race_platinum");
+    hideObjSafe("freestyle_platinum");
+    hideObjSafe("ridersbest");
+    bool dashes = true;
+    switch (mStatsState) {
+    case 0:
+        showObjSafe("highlights");
+        dashes = false;
+        break;
+    case 1:
+        showObjSafe("race_platinum");
+        break;
+    case 2:
+        showObjSafe("freestyle_platinum");
+        break;
+    case 3:
+        showObjSafe("ridersbest");
+        dashes = false;
+        break;
+    }
+    cUIThing* horizontal = mpScreen->getObjectByHashName(GetHashValue32("horizontal dash"));
+    if (horizontal) {
+        horizontal->setVisible(dashes);
+    }
+    cUIThing* vertical = mpScreen->getObjectByHashName(GetHashValue32("vertical dash"));
+    if (vertical) {
+        vertical->setVisible(dashes);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", setupMenuFocus__19cFEStateCareerStatsi);
 #ifdef SKIP_ASM
@@ -729,6 +1133,54 @@ int cFEStateCareerStats::func_001F6EE0(unsigned int bits, int n, int count)
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", func_001F6F30__19cFEStateCareerStats);
+#ifdef SKIP_ASM
+// Stat ids (as the rodata tables hold them) of the race and freestyle events whose medals the page counts.
+extern const int D_004780D0[8];
+extern const int D_00478110[12];
+
+// Counts the races and freestyle events of the profile's rider and which of them already have a medal.
+void cFEStateCareerStats::func_001F6F30()
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    char character = players->getRiderCharID(players->getHumanRider(false));
+    if (!reward->isPeakLocked(players->getHumanRider(false), 0)) {
+        mTotalRaceEvent += 3;
+        mTotalFreestyleEvent += 4;
+    }
+    if (!reward->isPeakLocked(players->getHumanRider(false), 1)) {
+        mTotalRaceEvent += 3;
+        mTotalFreestyleEvent += 4;
+    }
+    if (!reward->isPeakLocked(players->getHumanRider(false), 2)) {
+        mTotalRaceEvent += 2;
+        mTotalFreestyleEvent += 4;
+    }
+    for (int i = 0; i < 8; i++) {
+        int event = 0;
+        if (i % 3 == 0) {
+            event = 4;
+        }
+        if (static_cast<char>(reward->getTrackMedal(0, character, event, D_004780D0[i])) == 0) {
+            mbitOwnedRaceMedal |= 1 << i;
+            mTotalOwnedRaceEvent++;
+        }
+    }
+    for (int i = 0; i < 12; i++) {
+        int event;
+        if ((i & 3) == 0) {
+            event = 5;
+        } else {
+            event = newRace->func_00145870(D_00478110[i]);
+        }
+        if (static_cast<char>(reward->getTrackMedal(0, character, event, D_00478110[i])) == 0) {
+            mbitOwnedFSMedal |= 1 << i;
+            mTotalOwnedFSEvent++;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__19cOVState_ENTERLODGE);
 #ifdef SKIP_ASM
