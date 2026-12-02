@@ -121,6 +121,41 @@ eSOUNDMANAGER_SETMODE cSSXAudio::SetMode(eSOUNDDEF_MODE mode)
 INCLUDE_ASM("sound/ssxAudio", func_002854F8);
 
 INCLUDE_ASM("sound/ssxAudio", Calc3DPos__9cSSXAudioPC20cBankMonitorInstanceP11SNDPLAYOPTS);
+#ifdef SKIP_ASM
+// Sets a sound's azimuth and elevation from where it is relative to its viewport's camera, and returns its
+// squared distance in metres.
+float cSSXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts)
+{
+    if (!cAudioInterface::getApp()->InGame()) {
+        return 1.0f;
+    }
+    cGame* game = cAudioInterface::getGame();
+    const t4Vector* pos = instance->mPosition;
+    t3Vector rel(game->getGameView(instance->mViewport)->CamMat * t4Vector(pos->x, pos->y, pos->z, 1.0f));
+    rel.z += -100.0f;
+    rel.y += 25.0f;
+    rel.x *= 0.01f;
+    rel.y *= 0.01f;
+    rel.z *= 0.01f;
+    if (mAudioMode == 0) {
+        opts->azimuth = 0;
+        opts->elevation = 0;
+    } else {
+        if (instance->mTwoPlayerPan) {
+            if (instance->mTwoPlayerSide) {
+                opts->azimuth = 0x4000;
+            } else {
+                opts->azimuth = 0xC000;
+            }
+        } else {
+            opts->azimuth = static_cast<int>(EA::Math::fATan2(rel.x, rel.z) * (32768.0f / EA::Math::kPi));
+        }
+        opts->elevation = static_cast<int>(
+            EA::Math::fATan2(rel.y, EA::Math::fSqrt(rel.x * rel.x + rel.z * rel.z)) * (32768.0f / EA::Math::kPi));
+    }
+    return rel.x * rel.x + rel.y * rel.y + rel.z * rel.z;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", SetAudioUpdateState__9cSSXAudio12eUpdateState);
 #ifdef SKIP_ASM

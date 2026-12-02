@@ -197,6 +197,7 @@ public:
     void func_0028F700();
     void func_0028F730();
     void func_0028FA98(float fadeTime);
+    float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts); // PSP name
     void SetAudioUpdateState(eUpdateState state);
     void CountdownStart();
     void CountdownBeep(int count);
