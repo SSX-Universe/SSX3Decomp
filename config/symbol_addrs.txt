@@ -662,6 +662,7 @@ func_00140718__Fv = 0x00140718; //type:func
 func_00140720__Fv = 0x00140720; //type:func
 func_00140728__Fv = 0x00140728; //type:func
 func_00140730__Fv = 0x00140730; //type:func
+__11cRiderState = 0x00140738; //type:func
 getFront__C6cRider = 0x001408C0; //type:func
 getSide__C6cRider = 0x001408D0; //type:func
 getUp__C6cRider = 0x001408E0; //type:func

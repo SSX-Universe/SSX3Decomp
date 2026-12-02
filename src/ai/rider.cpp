@@ -157,6 +157,70 @@ int func_0011B678(const char* a, const char* b)
 #endif
 
 INCLUDE_ASM("ai/rider", __6cRider);
+#ifdef SKIP_ASM
+cRider::cRider()
+{
+    unsigned int none = 0xFFFFFFFF;
+    AIIndex = -1;
+    ViewIndex = -1;
+    SafeRenderTick = -1;
+    SectionID = 0x31;
+    LoadingState = 0;
+    RenderRider = true;
+    Human = false;
+    Actor = false;
+    Local = true;
+    RiderAnim = 0;
+    AnimModel = 0;
+    SphereTree = 0;
+    InTunnel = false;
+    PatchRID = none;
+    PatchUV = t2Vector::Zero;
+    TrackPathIntersect = new ("Track path intersect info", 0, 0) tPathIntersectInfo;
+    AIPathIntersect = new ("AI path intersect info", 0, 0) tPathIntersectInfo;
+    OverlapList = new ("OverlapList", 0, 0) cOverlapList(SSXApp->getGame()->getNash());
+    Unknown88C = new ("AttachedEmitterFX", 0, 0) cAttachedEmitterFX(this);
+    Unknown890 = new ("cBoltOnFXInterface", 0, 0) cBoltOnFXInterface(this, Unknown88C);
+    LineHint = new ("Line Intersect Hint", 0, 0) tIntHint;
+    WallHint = new ("Wall Intersect Hint", 0, 0) tIntHint;
+    MEM_fill(ActiveLights, 0, sizeof(ActiveLights));
+    FocusBox = 0;
+    DangerLevel = 0;
+    mPlayingNIS = false;
+    mHasTriggeredSpeechEvents = false;
+    mHiddenNIS = false;
+    mScriptCurrPosOffset.clear();
+    mScriptCurrRotX = 0.0f;
+    mScriptCurrRotY = 0.0f;
+    mScriptCurrRotZ = 0.0f;
+    mNISShowBoardVisualFX = false;
+    mOnGroundNIS = true;
+    mLastSpeed = 0.0f;
+    for (int i = 3; i >= 0; i--) {
+        mSoundHandles[i] = -1;
+    }
+    mBoarderShadow = new ("BoaderShadow", 0, 0) cPlayerShadow;
+    TestSurfaceType = -1;
+    UnknownAA4 = 0;
+    mIsRiderOnScreen = false;
+    mUpdateMinAnimOnly = false;
+    InitScriptObject();
+    mWipeoutSlideHandle = -1;
+    mWipeoutTumbleHandle = -1;
+    cAudioInterface::bxAudio()->RiderCreated(this);
+    mInitialBoostPower = 0.0f;
+    mBoostMode = 1;
+    mWipeoutRecoveryMode = 1;
+    mAllowedBoostPowerSources = 0x1F;
+    UbersAllowed = 3;
+    mAllowNaturalAir = 1;
+    mMinUltraBoostVelocity = 4000.0f;
+    mUltraTightTurningRate = 0.18f;
+    mUltraBoostAccelerationRate = 0.015f;
+    mLaunchDelaySecs = 0;
+    mForcedAttribLevel = 0;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", _$_6cRider);
 #ifdef SKIP_ASM

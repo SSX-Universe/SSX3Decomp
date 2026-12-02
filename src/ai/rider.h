@@ -214,6 +214,7 @@ void func_002ECF78(void* fx); // see docs/unnamed_symbols.md
 
 class cRiderState {
 public:
+    cRiderState(); // clears the sliders and invalidates IntersectRIDList
     /* 0x000 */ tOpponentInfo Opponents[6]; // 4 in the PSP build
     /* 0x0D8 */ int CheckID;
     /* 0x0DC */ float LoCheckOffset; // PSP 0x84
@@ -621,8 +622,7 @@ public:
     /* 0xAA0 */ cRiderSphereTree* SphereTree; // PSP 0x15C0
     /* 0xAA4 */ int UnknownAA4; // cleared at the start of updateSplit1 (PS2 only)
     /* 0xAA8 */ cPlayerShadow* mBoarderShadow; // PSP 0x15C4
-    /* 0xAAC */ float PatchU; // the ground patch's u and v at the hit (from tIntersectInfo u and v)
-    /* 0xAB0 */ float PatchV;
+    /* 0xAAC */ t2Vector PatchUV; // PSP 0x15C8: the ground patch's u and v at the hit (from tIntersectInfo u and v)
     /* 0xAB4 */ char UnknownAB4[0x4];
     /* 0xAB8 */ cAIPath* AIPath; // PSP name from getAIPath
     /* 0xABC */ tPathIntersectInfo* AIPathIntersect;    // PSP 0x15D8
