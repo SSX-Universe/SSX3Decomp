@@ -150,6 +150,16 @@ public:
     void GlideProgram(int surface, class cRider* rider, int& vol, int& pitch); // PSP name
     void AIGlideProgram(int surface, class cRider* rider, int& vol, int& pitch); // PSP name
     void CarveProgram(int surface, class cRider* rider, int& vol, int& pitch); // PSP name
+    // The surface programs (PSP names): GetSurfaceProgramType picks hard, soft or rail.
+    void HardGlideProgram(class cRider* rider, int& vol, int& pitch);
+    void SoftGlideProgram(class cRider* rider, int& vol, int& pitch);
+    void RailGlideProgram(class cRider* rider, int& vol, int& pitch);
+    void AIHardGlideProgram(class cRider* rider, int& vol, int& pitch);
+    void AISoftGlideProgram(class cRider* rider, int& vol, int& pitch);
+    void AIRailGlideProgram(class cRider* rider, int& vol, int& pitch);
+    void HardCarveProgram(class cRider* rider, int& vol, int& pitch);
+    void SoftCarveProgram(class cRider* rider, int& vol, int& pitch);
+    void RailCarveProgram(class cRider* rider, int& vol, int& pitch);
     void HandleGlide(cBankMonitorInstance* instance, float value);
     void HandleAIGlide(cBankMonitorInstance* instance, float value);
     void HandleCarve(cBankMonitorInstance* instance, float value);
