@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,836 | 58.49% |
+| Matching | 8,837 | 58.50% |
 | Partial | 305 | 2.02% |
-| Not started | 5,966 | 39.49% |
+| Not started | 5,965 | 39.49% |
 | **Total** | **15,107** | |
 
-Code matched: 1,499,432 of 3,330,616 bytes (45.02%).
+Code matched: 1,499,960 of 3,330,616 bytes (45.04%).
 
 ## Per-file summary
 
@@ -1244,6 +1244,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00293B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293B70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293B90` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00293BB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296E18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297430` | 1 | 0 | 0 | 1 |
@@ -14249,7 +14250,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00293BB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::HardCarveProgram(cRider *, int &, int &)` | Matching | 99.83% | 528 |
 
 ### `_Unknown/func_00293DC0`
 
