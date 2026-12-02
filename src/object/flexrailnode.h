@@ -175,6 +175,9 @@ public:
     // PSP name and signature (the same arguments as cRailModifier::splineIntersect).
     void splineIntersect(const t4Vector& pos, const t4Vector& min, const t4Vector& max, unsigned int flags, bool& hit,
                          float& dist, tIntersectInfo* info);
+    // Inline on the PS2.
+    inline void updateMat(t4Matrix& mat, const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
+                          const t4Vector& p3);
     void updateSpaceHash();
     void addSpaceHash();
     void remSpaceHash();

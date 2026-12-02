@@ -175,6 +175,10 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 - vector.h/eamath.h: t4Matrix::makeAnimDerivMat (PSP t4mat::makeAnimDerivMat, plain C++) and an explicit
   t3Vector(const t4Vector&) (PSP t3Vector(const t4vect&)), added for the same function.
 - vector.h: `operator/=(t4Vector&, float)` (in-place VU0 vdiv into vf5), added for cGroundMotion::step.
+- vector.h: `t4Matrix::transpose()` (PSP t4mat::transpose; EE MMI lq/pextlw/pextuw/pcpyld/pcpyud/sq in place,
+  rows and temporaries as "=&r" 128-bit operands so GCC picks each call site's registers, volatile with a "memory"
+  clobber), added with the plain t4Matrix::setXAxis/setYAxis/setZAxis for cFlexRailNode::updateMat
+  (cFloatRailNode and cSpringRailNode updateMats).
 - vector.h: `t4Matrix::translate(const t4Vector&)` (PSP t4mat::translate; "m" operands on the four rows and v,
   volatile: without it GCC moves the 1.0 load above the call before it) and eamath.h t4Matrix::rotate (PSP name),
   added for cScriptManualAlgorithm::getPose.

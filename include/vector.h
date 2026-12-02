@@ -808,6 +808,39 @@ struct __attribute__((aligned(16))) t4Matrix {
     // Sets the translation row (t4mat::setOffset in the PSP build).
     void setOffset(const t4Vector& offset) { *reinterpret_cast<t4Vector*>(Unknown00[3]) = offset; }
 
+    // Set the first three rows (t4mat::setXAxis, setYAxis and setZAxis in the PSP build).
+    void setXAxis(const t4Vector& axis) { *reinterpret_cast<t4Vector*>(Unknown00[0]) = axis; }
+    void setYAxis(const t4Vector& axis) { *reinterpret_cast<t4Vector*>(Unknown00[1]) = axis; }
+    void setZAxis(const t4Vector& axis) { *reinterpret_cast<t4Vector*>(Unknown00[2]) = axis; }
+
+    // Transposes the matrix in place with the EE's 128-bit MMI word interleaves (t4mat::transpose in the PSP
+    // build). The rows go through operands, so GCC picks the registers per call site as retail does.
+    void transpose()
+    {
+        typedef int tQuadWord __attribute__((mode(TI)));
+        tQuadWord row0, row1, row2, row3, lo01, hi01, lo23, hi23;
+        asm volatile("lq %0, 0x0(%8)\n"
+                     "lq %1, 0x10(%8)\n"
+                     "lq %2, 0x20(%8)\n"
+                     "lq %3, 0x30(%8)\n"
+                     "pextlw %4, %1, %0\n"
+                     "pextuw %5, %1, %0\n"
+                     "pextlw %6, %3, %2\n"
+                     "pextuw %7, %3, %2\n"
+                     "pcpyld %0, %6, %4\n"
+                     "pcpyud %1, %4, %6\n"
+                     "pcpyld %2, %7, %5\n"
+                     "pcpyud %3, %5, %7\n"
+                     "sq %0, 0x0(%8)\n"
+                     "sq %1, 0x10(%8)\n"
+                     "sq %2, 0x20(%8)\n"
+                     "sq %3, 0x30(%8)"
+                     : "=&r"(row0), "=&r"(row1), "=&r"(row2), "=&r"(row3), "=&r"(lo01), "=&r"(hi01), "=&r"(lo23),
+                       "=&r"(hi23)
+                     : "r"(this)
+                     : "memory");
+    }
+
     // Inverts the matrix in place, assuming its first three rows are a rotation (t4mat::transposeInverse in the
     // PSP build). Defined after operator*(const t4Matrix&, const t4Vector&).
     inline void transposeInverse();
