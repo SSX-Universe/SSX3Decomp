@@ -237,7 +237,7 @@ public:
     void func_00244400(cInputPad* pad);
     void func_00244408(cInputMap* map);
     float getValue(eInputStates state);
-    bool getState(eInputStates state);
+    int getState(eInputStates state);
     bool isActive() const { return Pad && Pad->getNumButtons() != 0; } // PSP inline
 
     cInputPad* Pad;
