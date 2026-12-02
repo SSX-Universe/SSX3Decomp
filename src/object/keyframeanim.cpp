@@ -17,16 +17,7 @@ INCLUDE_ASM("object/keyframeanim", _$_10cAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", getAngles__C10cAnimFrameR8t4Vector);
 #ifdef SKIP_ASM
-// The animated angles are channels 3-5, negated.
-void cAnimFrame::getAngles(t4Vector& angles) const
-{
-    t4Vector result;
-    result.x = -Vals[3];
-    result.y = -Vals[4];
-    result.z = -Vals[5];
-    result.w = 0.0f;
-    angles = result;
-}
+// Inline in keyframeanim.h; emitted here by the #pragma implementation.
 #endif
 
 INCLUDE_ASM("object/keyframeanim", __14cMeshAnimFrame);

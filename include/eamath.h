@@ -287,6 +287,29 @@ inline void t4Matrix::makeAnimMat(const t3Vector& pos, const t3Vector& rot)
     Unknown00[3][3] = 1.0f;
 }
 
+inline void t4Matrix::makeAnimDerivMat(const t3Vector& rot)
+{
+    float sy, cy, sz, cz;
+    EA::Math::fSinCos(rot.y, sy, cy);
+    EA::Math::fSinCos(rot.z, sz, cz);
+    Unknown00[0][0] = cy * cz;
+    Unknown00[0][1] = -cy * sz;
+    Unknown00[0][2] = sy;
+    Unknown00[0][3] = 0.0f;
+    Unknown00[1][0] = sz;
+    Unknown00[1][1] = cz;
+    Unknown00[1][2] = 0.0f;
+    Unknown00[1][3] = 0.0f;
+    Unknown00[2][0] = 0.0f;
+    Unknown00[2][1] = 0.0f;
+    Unknown00[2][2] = 1.0f;
+    Unknown00[2][3] = 0.0f;
+    Unknown00[3][0] = 0.0f;
+    Unknown00[3][1] = 0.0f;
+    Unknown00[3][2] = 0.0f;
+    Unknown00[3][3] = 1.0f;
+}
+
 inline void t4Matrix::setRotation(const t4Vector& axis, float angle)
 {
     float s, c;

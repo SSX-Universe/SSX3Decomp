@@ -80,6 +80,8 @@ struct t3Vector {
     t3Vector operator*(float scale) const { return t3Vector(x * scale, y * scale, z * scale); } // t3vect::operator*(float)
     float operator~() const; // length (t3vect::operator~ in the PSP build)
     t3Vector operator!() const; // unit vector, or the vector itself when its length is 0 (t3vect::operator!)
+    // The x, y and z of a four-component vector (t3Vector(const t4vect&) in the PSP build); defined after t4Vector.
+    explicit inline t3Vector(const struct t4Vector& v);
     // Takes x, y and z from a four-component vector (operator=(const t3vect&) in the PSP build).
     inline t3Vector& operator=(const t4Vector& v);
 
@@ -257,6 +259,13 @@ inline t4Vector tquat::xform(const t4Vector& v) const
     return result;
 }
 
+inline t3Vector::t3Vector(const t4Vector& v)
+{
+    x = v.x;
+    y = v.y;
+    z = v.z;
+}
+
 inline t3Vector& t3Vector::operator=(const t4Vector& v)
 {
     x = v.x;
@@ -371,7 +380,8 @@ inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
 "
         ".set pop"
                  : "=m"(a)
-                 : "o"(a), "o"(b));
+                 : "o"(a), "o"(b)
+                 : "memory");
     return a;
 }
 
@@ -402,7 +412,8 @@ inline t4Vector& operator*=(t4Vector& a, float scale)
 "
         "sqc2 $vf5, %0"
         : "=m"(a), "=&r"(bits)
-        : "o"(a), "f"(scale));
+        : "o"(a), "f"(scale)
+        : "memory");
     return a;
 }
 
@@ -707,6 +718,9 @@ struct __attribute__((aligned(16))) t4Matrix {
     // Rotation by the Euler angles in rot (x, then y, then z) with pos as the offset row (t4mat::makeAnimMat in the
     // PSP build). Defined in eamath.h.
     inline void makeAnimMat(const t3Vector& pos, const t3Vector& rot);
+    // The derivative rotation for the Euler angles in rot, from y and z only (t4mat::makeAnimDerivMat in the PSP
+    // build). Defined in eamath.h.
+    inline void makeAnimDerivMat(const t3Vector& rot);
     // Rotation by angle radians about axis (unit length, w 0), with no offset (t4mat::setRotation in the PSP
     // build). Defined in eamath.h.
     inline void setRotation(const t4Vector& axis, float angle);

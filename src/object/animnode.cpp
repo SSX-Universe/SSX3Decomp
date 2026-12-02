@@ -7,6 +7,8 @@
 #include "object/keyframeanim.h"
 #include "world/chunkresolve.h"
 #include "bx/replayframe.h"
+#include "bx/appman.h"
+#include "eamath.h"
 
 INCLUDE_ASM("object/animnode", __9cAnimNodei12tObjNodeTypeP15tInstanceRecordb);
 #ifdef SKIP_ASM
@@ -217,6 +219,46 @@ void cAnimNode::updateIntersectInfo(tIntersectInfo& info)
 #endif
 
 INCLUDE_ASM("object/animnode", updateMeshVelocity__9cAnimNode);
+#ifdef SKIP_ASM
+// Each mesh's linear and angular velocity in world space, from its animation's derivative and its parent's motion.
+void cAnimNode::updateMeshVelocity()
+{
+    if (isRootTransformDirty()) {
+        updateRootTransform();
+    }
+    tModelRecord* model = Instance->m_pModel;
+    tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    int frame = 0;
+    for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        MeshVelocity[i].Vel = t4Vector::Zero;
+        MeshVelocity[i].AngVel = t4Vector::Zero;
+        if (mesh->m_MeshAnim.m_pAnim) {
+            cMeshAnimFrame* animFrame = &AnimFrames[frame++];
+            float speed = getAnimSpeed();
+            t4Vector pos;
+            t4Vector rot;
+            t4Vector angles;
+            animFrame->getDeriv(CacheTime, pos, rot);
+            animFrame->getAngles(angles);
+            pos *= speed * cAppMan::getAppMan()->getTimerHz();
+            rot *= speed * cAppMan::getAppMan()->getTimerHz() * deg2rad(1.0f);
+            t4Matrix deriv;
+            deriv.makeAnimDerivMat(t3Vector(angles));
+            rot = deriv * rot;
+            pos = AnimMats[i] * pos;
+            rot = AnimMats[i] * rot;
+            if (mesh->m_iParentID >= 0) {
+                t4Vector offset = AnimMats[i].getOffset() - AnimMats[mesh->m_iParentID].getOffset();
+                rot += MeshVelocity[mesh->m_iParentID].AngVel;
+                pos += MeshVelocity[mesh->m_iParentID].Vel + offset % MeshVelocity[mesh->m_iParentID].AngVel;
+            }
+            MeshVelocity[i].Vel = pos;
+            MeshVelocity[i].AngVel += rot;
+        }
+    }
+    MeshVelocityDirty = false;
+}
+#endif
 
 INCLUDE_ASM("object/animnode", frameUpdate__9cAnimNode);
 #ifdef SKIP_ASM
