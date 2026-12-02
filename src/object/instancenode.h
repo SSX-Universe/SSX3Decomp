@@ -208,6 +208,7 @@ class cHideNode : public cInstanceNode {
 public:
     cHideNode(tInstanceRecord* instance);
     cHideNode(const int id, cBxReplayFrame* data);
+    virtual ~cHideNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 
