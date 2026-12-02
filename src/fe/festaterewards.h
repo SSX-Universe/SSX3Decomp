@@ -21,6 +21,7 @@ struct tShapeFile;
 class cFEStatePeakRoom : public cFEState {
 public:
     cFEStatePeakRoom(cUIEngine* engine, char userNum, int peakNum);
+    virtual ~cFEStatePeakRoom();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onGainFocus(cUIState* state);
@@ -90,6 +91,7 @@ public:
 class cFEStateRewardsRoom : public cFEState {
 public:
     cFEStateRewardsRoom(cUIEngine* engine, char userNum, int arg);
+    virtual ~cFEStateRewardsRoom();
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onWidgetCreate(cUIThing* widget);

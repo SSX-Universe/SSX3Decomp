@@ -12,6 +12,7 @@ class cUIEngine;
 // The attribute-buying screen (PSP class and member names). Only what decompiled code uses is declared.
 class cFEStateBuyAttrib : public cFEState {
 public:
+    virtual ~cFEStateBuyAttrib();
     virtual bool onGainTransition(bool firstTime);
     virtual void onGainFocus(cUIState* previous);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);

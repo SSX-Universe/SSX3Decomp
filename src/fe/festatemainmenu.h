@@ -9,6 +9,7 @@
 class cFEStateMainMenu : public cFEState {
 public:
     cFEStateMainMenu(cUIEngine* engine);
+    virtual ~cFEStateMainMenu();
     virtual void onWidgetCreate(cUIThing* widget);
 
     /* 0x48 */ char Unknown48[0x10]; // size 0x58 (the allocation)

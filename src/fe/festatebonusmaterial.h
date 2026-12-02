@@ -6,6 +6,7 @@
 // Only the parts used by decompiled code are declared.
 class cFEStateBonusMaterial : public cFEState {
 public:
+    virtual ~cFEStateBonusMaterial();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
 };
