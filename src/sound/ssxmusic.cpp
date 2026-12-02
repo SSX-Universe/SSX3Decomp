@@ -317,6 +317,73 @@ int cSSXAudio::func_0028E088(cMonitorInstance* instance)
 #endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028E100__9cSSXAudio);
+#ifdef SKIP_ASM
+// Runs the music request the func_0028E088 monitor callback posted (0x6274, with its code at 0x6278): starts the
+// peak song of the track, or a song through func_0028CF98.
+void cSSXAudio::func_0028E100()
+{
+    if (!Unknown6274) {
+        return;
+    }
+    int code = Unknown6278;
+    if (code == 0) {
+        if (func_0028D960()) {
+            int track;
+            if (Unknown6284 == 23) {
+                cBENewRaceInterface* race =
+                    static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+                track = func_002A1E20(race->getLocation()->locationID);
+            } else {
+                track = func_002A1E20(Unknown6284);
+                Unknown6284 = 23;
+            }
+            if (track == 1) {
+                GetMusicSys()->unknownSlot2("Peak1", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
+                GetMusicSys()->func_002B49C0(1);
+            } else if (track == 2) {
+                GetMusicSys()->unknownSlot2("Peak2", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
+                GetMusicSys()->func_002B49C0(2);
+            } else {
+                GetMusicSys()->unknownSlot2("Peak3", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
+                GetMusicSys()->func_002B49C0(3);
+            }
+            GetMusicSys()->unknownSlot4(0xC);
+            GetMusicSys()->func_002B3C28(0x7F);
+        }
+    } else if (code == 2) {
+        if (func_0028D960() && Unknown6284 != 23) {
+            if (func_002A4030(Unknown6284)) {
+                func_0028D488();
+                func_0028CF98(0x24, 1, -1, 0);
+            } else {
+                int track = func_002A1E20(Unknown6284);
+                if (track == 1) {
+                    GetMusicSys()->unknownSlot2("Peak1", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
+                    GetMusicSys()->func_002B49C0(1);
+                } else if (track == 2) {
+                    GetMusicSys()->unknownSlot2("Peak2", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
+                    GetMusicSys()->func_002B49C0(2);
+                } else {
+                    GetMusicSys()->unknownSlot2("Peak3", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
+                    GetMusicSys()->func_002B49C0(3);
+                }
+                GetMusicSys()->unknownSlot4(0xC);
+                GetMusicSys()->func_002B3C28(0x7F);
+            }
+            Unknown6284 = 23;
+        }
+    } else if (code == 4) {
+        func_0028CF98(0, 0, -1, 0);
+    } else if (func_0028D960()) {
+        if (Unknown6278 == 3) {
+            func_0028CF98(0x24, 0, -1, 0);
+        } else {
+            func_0028CF98(0, 0, -1, 0);
+        }
+    }
+    Unknown6274 = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028E510__9cSSXAudioP16cMonitorInstance);
 #ifdef SKIP_ASM
