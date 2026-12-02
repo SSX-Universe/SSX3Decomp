@@ -11,6 +11,7 @@
 class cFEStateOptionsSaveLoad : public cUIState {
 public:
     cFEStateOptionsSaveLoad(cUIEngine* engine);
+    virtual ~cFEStateOptionsSaveLoad();
     virtual void onPreRender2D();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
     virtual void onCreateScreen();
