@@ -143,6 +143,13 @@ public:
     void BigChallengeFailed(bool cancelled);        // PSP name
     // Empty on the PS2.
     void HandleWipeoutTumble(cBankMonitorInstance* instance, float value);
+    // Monitor callbacks (PSP names; StopAllRiderSounds passes them in the PSP order).
+    void HandleChatter(cBankMonitorInstance* instance, float value);
+    void HandleGlide(cBankMonitorInstance* instance, float value);
+    void HandleAIGlide(cBankMonitorInstance* instance, float value);
+    void HandleCarve(cBankMonitorInstance* instance, float value);
+    int TurboUseCheck(class cMonitorInstance* instance);
+    void EndWind(); // PSP name
     void HandleWipeoutSlide(cBankMonitorInstance* instance, float value);
     void Avalanche(bool active);
     // Empty in retail (PSP name; the PSP tActiveAvalanche::update calls it).

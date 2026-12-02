@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,808 | 58.30% |
+| Matching | 8,809 | 58.31% |
 | Partial | 304 | 2.01% |
-| Not started | 5,995 | 39.68% |
+| Not started | 5,994 | 39.68% |
 | **Total** | **15,107** | |
 
-Code matched: 1,493,528 of 3,330,616 bytes (44.84%).
+Code matched: 1,493,896 of 3,330,616 bytes (44.85%).
 
 ## Per-file summary
 
@@ -1220,6 +1220,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002849C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00290F58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00291430` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00292B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296E18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297430` | 1 | 0 | 0 | 1 |
@@ -14062,7 +14063,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00292B48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::StopAllRiderSounds` | Matching | 98.86% | 368 |
 
 ### `_Unknown/func_00292CB8`
 
