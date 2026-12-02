@@ -3,11 +3,13 @@
 
 #include "util/surfprop.h"
 #include "common.h"
+#include "string.h"
 #include "ai/being.h"
 #include "ai/riderstates.h"
 #include "path/pathsys.h"
 #include "ai/rideranim.h"
 #include "vector.h"
+#include "render/irradiance.h"
 #include "animation/animmodel.h"
 #include "intersect/overlaplist.h"
 #include "intersect/intersectinfo.h"
@@ -48,6 +50,57 @@ enum eUberState {
     eUS_SuperUberMax = 10,
     eUS_UltraUber = 11,
     eAS_Num = 12
+};
+
+// One file of a rider's model and texture load list (PSP tRiderLoader). The PS2 drops the PSP's origFileName and
+// processingState. Size 0x108.
+struct tRiderLoader {
+    /* 0x000 */ char FileName[256];
+    /* 0x100 */ int FileOp;
+    /* 0x104 */ void* DataPtr;
+
+    void init(const char* name)
+    {
+        strcpy(FileName, name);
+        FileOp = -1;
+        DataPtr = 0;
+    }
+    bool isSameFile(const char* name) const { return strcmp(name, FileName) == 0; }
+};
+
+// The files a rider loads (PSP tRiderLoadList): MdlLoadNum models first, then TexLoadNum textures. Size 0x2948.
+struct tRiderLoadList {
+    /* 0x0000 */ tRiderLoader LoadList[40];
+    /* 0x2940 */ int MdlLoadNum;
+    /* 0x2944 */ int TexLoadNum;
+
+    void addMdlFile(const char* name)
+    {
+        if (!name || !*name) {
+            return;
+        }
+        for (int i = 0; i < MdlLoadNum; i++) {
+            if (LoadList[i].isSameFile(name)) {
+                return;
+            }
+        }
+        LoadList[MdlLoadNum].init(name);
+        MdlLoadNum++;
+    }
+    void addTexFile(const char* name)
+    {
+        if (!name || !*name) {
+            return;
+        }
+        int end = TexLoadNum + MdlLoadNum;
+        for (int i = MdlLoadNum; i < end; i++) {
+            if (LoadList[i].isSameFile(name)) {
+                return;
+            }
+        }
+        LoadList[end].init(name);
+        TexLoadNum++;
+    }
 };
 
 // What a rider knows about one other rider (PSP layout with 4-byte bools). Size 0x24.
@@ -332,6 +385,8 @@ public:
     // Unnamed (no PSP counterpart): fills bolts with the rider's bolt-on records (all of a cheat character's,
     // else the equipped ones) and returns how many.
     int func_0011BBE8(struct tUnknownCharBolt** bolts);
+    void func_0011BD60(struct tUnknownCharBolt** bolts, int count); // PSP populateMdlLoadList, by its body
+    void func_0011BE88(struct tUnknownCharBolt** bolts, int count); // PSP populateTexLoadList, by its body
     cAIPath* getAIPath() { return AIPath; }
     float getStartGateKneeOffset();
     float getStartGateHorizOffset();
@@ -386,12 +441,14 @@ public:
     void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int channel, float currFrame, float frameDelta, int flags);
     void OnStartObjectUse(int playerId);
     void OnEndObjectUse(int playerId);
+    t4Vector GetNISEndPosition();
     void DoInSeqAnimUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
     void DoInSeqSoundUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
     bool isInVertZone();
     void renderShadow();
     void RenderShadow();
     bool renderLights();
+    void renderBody();
     void SetRiderLights();
     void flushActiveLights();
     void initBoost();
@@ -436,6 +493,7 @@ public:
     float getVertDangerAngleMin();
     void func_00120EB8(bool unknown); // PS2 only: forwards to cRiderHandler::updateRiderFX
     void func_00122638(); // PS2 only: renders Unknown88C's emitters
+    void func_00121F30(); // PS2 only: picks mRiderLOD from the rider's view depth
     bool isLoaded();
     void initOnce(bool async);
     void loadRider();
@@ -524,7 +582,8 @@ public:
     /* 0x78C */ cFocusBox* FocusBox; // PSP 0x139C
     /* 0x790 */ cRiderMetrix* RiderMetrix; // PSP 0x13A0
     /* 0x794 */ tLightRecord* ActiveLights[8]; // PSP 0x13A4
-    /* 0x7B4 */ char Unknown7B4[0xAC];
+    /* 0x7B4 */ char Unknown7B4[0xC];
+    /* 0x7C0 */ cIrradiance PlayerIrradiance; // PSP 0x13C4 (a tIrradianceInfo there)
     /* 0x860 */ cOverlapList* OverlapList;
     /* 0x864 */ tIntHint* LineHint; // PSP 0x140C
     /* 0x868 */ tIntHint* WallHint; // PSP 0x1410
@@ -538,7 +597,7 @@ public:
     /* 0x888 */ int SafeRenderTick; // PSP 0x142C
     /* 0x88C */ cAttachedEmitterFX* Unknown88C; // updated by updateSplitMiscFX, rendered by func_00122638
     /* 0x890 */ void* Unknown890; // passed to func_002ECF78 in updateSplitMiscFX
-    /* 0x894 */ char Unknown894[0x4]; // PSP MdlTexLoader (tRiderLoadList*, 0x1430)
+    /* 0x894 */ tRiderLoadList* MdlTexLoader; // PSP 0x1430
     /* 0x898 */ int mRiderLOD; // PSP 0x1434 (const int)
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
     /* 0x8A0 */ int BoardRootSkelIndex; // PSP 0x143C
@@ -568,10 +627,15 @@ public:
     /* 0xAC8 */ bool mHasTriggeredSpeechEvents; // PSP 0x15F1
     /* 0xACC */ bool mFirstNISAnimPending; // PSP name
     /* 0xAD0 */ bool mHiddenNIS; // PSP name
-    /* 0xAD4 */ char UnknownAD4[0x28];
+    /* 0xAD4 */ char UnknownAD4[0xC];
+    /* 0xAE0 */ t4Vector mScriptCurrPosOffset; // PSP 0x1600
+    /* 0xAF0 */ float mScriptCurrRotX; // PSP 0x1610
+    /* 0xAF4 */ float mScriptCurrRotY;
+    /* 0xAF8 */ float mScriptCurrRotZ;
     /* 0xAFC */ bool mNISShowBoardVisualFX; // PSP 0x161C
     /* 0xB00 */ bool mOnGroundNIS; // PSP name
-    /* 0xB04 */ char UnknownB04[0x14];
+    /* 0xB04 */ float mLastSpeed; // PSP 0x1620
+    /* 0xB08 */ int mSoundHandles[4]; // PSP 0x1624
     /* 0xB18 */ bool mIsRiderOnScreen; // PSP 0x1634
     /* 0xB1C */ bool mUpdateMinAnimOnly;
     /* 0xB20 */ int mWipeoutRecoveryMode;

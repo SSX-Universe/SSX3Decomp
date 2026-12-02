@@ -23,8 +23,8 @@ struct tUnknownCharBolt {
     /* 0x11 */ char Unknown11[0x3];
     /* 0x14 */ const char* mName; // a string ID or a name
     /* 0x18 */ const char* Unknown18[4]; // strings, by the loader
-    /* 0x28 */ const char* Unknown28; // a file name, by its use
-    /* 0x2C */ const char* Unknown2C; // the model file name
+    /* 0x28 */ const char* Unknown28; // the model file name (cRider::func_0011BD60 adds it to the model list)
+    /* 0x2C */ const char* Unknown2C; // the texture file name (cRider::func_0011BE88 adds it to the texture list)
     /* 0x30 */ const char* Unknown30; // a string
     /* 0x34 */ int Unknown34; // flags
 

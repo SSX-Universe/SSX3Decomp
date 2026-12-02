@@ -1475,3 +1475,10 @@ defines them (or the .bss split gives them a home); then this matches through th
 | visualfx/dynamicsprayfx | `func_002E0EE8__15cDynamicSprayFX` | 99.79% | equivalent | Same instructions; in the speed test (`UnknownBC > 800/3.6`) retail loads the .lit4 constant before the field, ours loads the field first. Tried: both operand orders, a hoisted local, nested ifs. |
 | visualfx/dynamicsprayfx | `func_002E2260__15cDynamicSprayFX` | 93.45% | equivalent | Same instructions and constants; retail loads the 1.0 for the alpha clamp together with the 1.5 before the multiply and the speed constant before the field, ours loads them later and picks other registers for the skeleton index (a5 vs v1). Tried: fMin vs <?, ternary clamp, operand order of the speed test. |
 | visualfx/dynamicsprayfx | `func_002E1F70__15cDynamicSprayFX` | 90.93% | equivalent | Same logic and constants; retail keeps 0, 1.0 and the alpha in f20-f22 across the getVelocity calls (the 1.0 and 1.25 are loaded together before the first clamp) while ours loads the constants per use and needs one register less (frame 0xE0 vs 0xF0). Tried: a shared clamp01 inline, inline <? and >? forms, if/else order of the grow/decay branches. |
+## ai/rider: `OnEndObjectUse__6cRideri` (92.79%)
+Same behaviour; only the illegal-bolt loop differs. Retail computes the profile slot pointer
+(`index >= 0 ? &Unknown290[index] : 0`) in v0 with a `b` over the null arm, and fills the two `continue` branches
+with branch-likely `s3--` from the loop bottom. Ours sets the first func_0030E9E0 call's a1/a2, and a3 = 0, before
+the test, so the null arm has no branch and the delay slots fill differently (8 bytes shorter). The same expression
+matches in func_0011BBE8. Tried: if/else for the pointer, the pointer inline in the condition, a bool local, the
+`continue` form, and a count-down loop (92.50%).
