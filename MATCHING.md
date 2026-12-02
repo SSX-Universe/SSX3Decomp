@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,614 | 57.02% |
+| Matching | 8,615 | 57.03% |
 | Partial | 286 | 1.89% |
-| Not started | 6,207 | 41.09% |
+| Not started | 6,206 | 41.08% |
 | **Total** | **15,107** | |
 
-Code matched: 1,456,840 of 3,330,616 bytes (43.74%).
+Code matched: 1,457,296 of 3,330,616 bytes (43.75%).
 
 ## Per-file summary
 
@@ -37,7 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintreward` | 99 | 1 | 1 | 101 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
-| `ai/rider` | 81 | 6 | 18 | 105 |
+| `ai/rider` | 82 | 6 | 17 | 105 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
@@ -4462,7 +4462,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cScriptObjRider::~cScriptObjRider(void)` | Matching | 96.15% | 104 |
+| `cScriptObjRider::~cScriptObjRider(void)` | Matching | 0.00% | 104 |
 
 ### `_Unknown/cSndPlayOpts_ctor`
 
@@ -22602,7 +22602,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-81 matching, 6 partial, 18 not started (105 total)
+82 matching, 6 partial, 17 not started (105 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22645,6 +22645,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateFinishTest` | Matching | 99.03% | 424 |
 | `cRider::rotateOrientation(t4Vector const &, float)` | Partial | 99.00% | 184 |
 | `cRider::func_0011BBE8(tUnknownCharBolt **)` | Matching | 98.94% | 376 |
+| `cRider::~cRider(void)` | Matching | 98.85% | 456 |
 | `cRider::updateSplit3` | Matching | 98.74% | 328 |
 | `cRider::updateSplit12` | Matching | 98.70% | 336 |
 | `cRider::doFinishEvent` | Matching | 98.56% | 288 |
