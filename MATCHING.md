@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,465 | 56.03% |
-| Partial | 273 | 1.81% |
-| Not started | 6,369 | 42.16% |
+| Matching | 8,469 | 56.06% |
+| Partial | 275 | 1.82% |
+| Not started | 6,363 | 42.12% |
 | **Total** | **15,107** | |
 
-Code matched: 1,363,080 of 3,330,616 bytes (40.93%).
+Code matched: 1,363,856 of 3,330,616 bytes (40.95%).
 
 ## Per-file summary
 
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `fe/festaterewards` | 114 | 5 | 0 | 119 |
-| `main/memcard` | 112 | 2 | 6 | 120 |
+| `main/memcard` | 114 | 3 | 3 | 120 |
 | `wscript/wscriptman` | 105 | 3 | 3 | 111 |
 | `camera/race/racealgorithms` | 99 | 8 | 6 | 113 |
 | `sound/ssxSpeech` | 99 | 3 | 0 | 102 |
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
-| `wscript/wscriptfunc` | 75 | 9 | 1 | 85 |
+| `wscript/wscriptfunc` | 76 | 9 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
 | `ai/rider` | 74 | 5 | 26 | 105 |
 | `sound/musicsys` | 79 | 0 | 6 | 85 |
@@ -218,6 +218,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/dnasman` | 9 | 1 | 1 | 11 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
+| `visualfx/worldlightman` | 9 | 1 | 2 | 12 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
@@ -247,7 +248,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/audiointerface` | 8 | 0 | 1 | 9 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `visualfx/lensfx` | 6 | 2 | 4 | 12 |
-| `visualfx/worldlightman` | 8 | 0 | 4 | 12 |
 | `world/ps2chunkresolve` | 7 | 1 | 0 | 8 |
 | `world/wscriptcache` | 8 | 0 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
@@ -27111,7 +27111,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-112 matching, 2 partial, 6 not started (120 total)
+114 matching, 3 partial, 3 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27159,6 +27159,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::OnHighlightNextDevice` | Matching | 100.00% | 320 |
 | `cMCOverlayManager::OnHighlightPrevFile` | Matching | 100.00% | 72 |
 | `func_00241AA0(unsigned short*, int)` | Matching | 100.00% | 32 |
+| `cMCOverlayManager::func_00241DC0` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::SettingsWriteStart` | Matching | 99.98% | 224 |
 | `cMCOverlayManager::setTitleString(int)` | Matching | 99.98% | 392 |
 | `cMCOverlayManager::RetryCardOp` | Matching | 99.98% | 192 |
@@ -27194,6 +27195,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::RecheckCard` | Matching | 96.67% | 120 |
 | `cMCOverlayManager::UpdateCardChanged` | Matching | 96.43% | 112 |
 | `cMCOverlayManager::updateDeviceStateMonitor` | Matching | 96.15% | 104 |
+| `cMCOverlayManager::func_0023E8A0(bool)` | Partial | 95.90% | 400 |
 | `cMCOverlayManager::ReturnToDevSelectScreen` | Matching | 95.83% | 96 |
 | `cMCOverlayManager::UpdateDeleteFailed` | Matching | 95.83% | 96 |
 | `cMCOverlayManager::UpdateInitFormatFailed` | Matching | 95.83% | 96 |
@@ -27227,6 +27229,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::writeSetSize(int)` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::UpdateCardUnusable` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::GatherDeviceInfo` | Matching | 87.50% | 32 |
+| `cMCOverlayManager::func_002419D8(int)` | Matching | 83.33% | 24 |
 | `cMCOverlayManager::hasManager` | Matching | 74.75% | 16 |
 | `cMCOverlayManager::isSaveInProgress` | Matching | 74.75% | 16 |
 
@@ -31766,7 +31769,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/worldlightman`
 
-8 matching, 0 partial, 4 not started (12 total)
+9 matching, 1 partial, 2 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31776,8 +31779,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldLightMan::IntersectLights(t4Vector const &, cOverlapList *, tLightRecord **, int)` | Matching | 99.12% | 456 |
 | `cWorldLightMan::initLightCache` | Matching | 98.43% | 280 |
 | `cWorldLightMan::evictHashTableEntry(int)` | Matching | 97.50% | 160 |
+| `cWorldLightMan::func_002F5AF0(t4Vector const &, cOverlapList *, cIrradiance *, int)` | Matching | 96.67% | 120 |
 | `cWorldLightMan::purgeLightCache` | Matching | 95.00% | 80 |
 | `cWorldLightMan::flushOverlapCache` | Matching | 92.86% | 56 |
+| `cWorldLightMan::func_002F5A70(int)` | Partial | 72.34% | 128 |
 
 ### `world/chunkresolve`
 
@@ -32191,7 +32196,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptfunc`
 
-75 matching, 9 partial, 1 not started (85 total)
+76 matching, 9 partial, 0 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32243,6 +32248,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_002FEE98(int, luno::cLunoCArg*)` | Matching | 99.29% | 816 |
 | `RiderMetricFunc(int, luno::cLunoCArg*)` | Matching | 99.18% | 576 |
 | `RiderActionFunc(int, luno::cLunoCArg*)` | Matching | 99.17% | 568 |
+| `SetAvalancheEmitterDataFunc(int, luno::cLunoCArg*)` | Matching | 99.15% | 624 |
 | `TransportFunc(int, luno::cLunoCArg*)` | Matching | 99.07% | 472 |
 | `SetupMissionRiderFunc(int, luno::cLunoCArg*)` | Matching | 99.07% | 472 |
 | `HideInstanceFunc(int, luno::cLunoCArg*)` | Matching | 99.05% | 520 |
