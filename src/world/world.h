@@ -5,6 +5,7 @@
 
 class cWorldCache;
 struct tInstanceRecord;
+struct tPatchRecord;
 struct tSphTreeList;
 struct tPolyModelList;
 class cWScriptCache;
@@ -55,6 +56,7 @@ public:
     tSphTreeList* getSphereTreeInfo(const tInstanceRecord* instance);
     void update();
     bool isValid(tInstanceRecord* instance); // inline in world/worldcache.h
+    bool isValid(tPatchRecord* patch); // inline in world/worldcache.h
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
     void resetMap();
     int getNumGlobalScripts(unsigned int section) const;

@@ -34,6 +34,17 @@ inline float frand(float range)
     value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
     return (value.f - 1.0f) * range;
 }
+// The same with range as the first operand of the multiply (no PSP name; cMeshAnimNode::init and
+// tAvalancheNode::calculate).
+inline float frandScaled(float range)
+{
+    union {
+        unsigned int i;
+        float f;
+    } value;
+    value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
+    return range * (value.f - 1.0f);
+}
 // A random float in [lo, hi) (the PSP build's two-argument frand).
 inline float frand(float lo, float hi)
 {

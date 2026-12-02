@@ -8,6 +8,13 @@
 #include "world/worldview.h"
 #include "world/streamman.h"
 
+// Where a resource streams from (PSP names and layout). Size 0x4.
+struct tStreamMap {
+    /* 0x0 */ unsigned char m_uiLocked;
+    /* 0x1 */ unsigned char m_uiSectionID;
+    /* 0x2 */ short m_iHullID;
+};
+
 // A loaded surface patch. Only the members decompiled code uses are declared (PSP _tPSPPatch names).
 struct tPatchRecord {
     /* 0x0 */ char Unknown0[0x8];
@@ -18,7 +25,7 @@ struct tPatchRecord {
     /* 0x20 */ t2Vector m_fUV0[4]; // the PSP's float m_fUV0[2][4]: the four corners
     /* 0x40 */ char Unknown40[0x110];
     /* 0x150 */ tResourceID m_RID;
-    /* 0x154 */ char Unknown154[0x4];
+    /* 0x154 */ tStreamMap m_SMap;
     /* 0x158 */ t3Vector m_fvMin;
     /* 0x164 */ t3Vector m_fvMax;
     /* 0x170 */ char Unknown170[0x36];
@@ -355,6 +362,19 @@ inline bool cWorld::isValid(tInstanceRecord* instance)
     }
     if (cache->m_WorldView.isSectionIDActive(instance->Unknown7D)) {
         return cache->m_HullPages[instance->Unknown7E].m_State == cWorldCache::kHullPage_Active;
+    }
+    return false;
+}
+
+// True when the patch has a hull page, its section is active and the page is loaded (PSP name).
+inline bool cWorld::isValid(tPatchRecord* patch)
+{
+    cWorldCache* cache = m_pWorldCache;
+    if (patch->m_SMap.m_iHullID < 0) {
+        return false;
+    }
+    if (cache->m_WorldView.isSectionIDActive(patch->m_SMap.m_uiSectionID)) {
+        return cache->m_HullPages[patch->m_SMap.m_iHullID].m_State == cWorldCache::kHullPage_Active;
     }
     return false;
 }

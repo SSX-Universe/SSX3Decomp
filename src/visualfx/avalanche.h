@@ -47,6 +47,12 @@ struct tAvalancheNode {
     void calculate(tAvalanche* avalanche);
     void fixVelocity(t4Vector& velocity); // doesn't use the node
     unsigned short getBaseType() const { return m_baseType; }
+    // PSP name.
+    void setStartPosition(const t4Vector& position)
+    {
+        m_start = position;
+        m_start.w = 1.0f;
+    }
 
     /* 0x000 */ tParticleData m_data;
     /* 0x0D8 */ char Unknown0D8[0x8];

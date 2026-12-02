@@ -3,6 +3,13 @@
 #include "visualfx/avalanche.h"
 #include "object/particlenode.h"
 #include "visualfx/renderstateman.h"
+#include "world/world.h"
+#include "world/worldcache.h"
+#include "intersect/worldsphere.h"
+#include "intersect/bxnash.h"
+#include "intersect/intersectinfo.h"
+#include "bx/bxutil.h"
+#include <stdlib.h>
 #include "eamath.h"
 #include "bx/memman.h"
 #include "object/animobject.h"
@@ -301,6 +308,194 @@ void tAvalancheNode::fixVelocity(t4Vector& velocity)
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", calculate__14tAvalancheNodeP10tAvalanche);
+#ifdef SKIP_ASM
+// Sub-steps per frame (2). Unnamed: a function-local static in the PSP build (see docs/unnamed_symbols.md).
+extern int D_004A3AC8;
+// Whether static-object hits bounce the node (0). Unnamed: a bool in the PSP build (see docs/unnamed_symbols.md).
+extern int D_004A3ACC;
+
+// Works out the node's path for its whole life: each frame of the history gets a position offset, a colour from the
+// patch below it and a rotation. Hits on animated instances and on the ground are added to avalanche, and both
+// lists are then padded and sorted by time.
+void tAvalancheNode::calculate(tAvalanche* avalanche)
+{
+    cBXNash* nash = SSXApp->getGame()->getNash();
+    setStartPosition(m_instance->m_fmTransform.getOffset());
+    m_history = new ("AvaNodeHistory", 0, 0) tAvalanchePackedFrameData[static_cast<int>(m_life)];
+    m_historyDeleteable = 1;
+    memset(m_history, 0, 4);
+
+    t4Vector rotation(0.0f, 0.0f, 0.0f, 1.0f);
+    t4Vector axis = t4Vector::XAxis;
+    float angle = 0.0f;
+    t4Vector velocity = t4Vector::Zero;
+    t4Vector position = m_start;
+    int lastColourFrame = -1;
+    tARGB lastColour;
+    float gravity = cAvalanche::m_Gravity;
+    t4Vector gravityVector(frand(-gravity * 0.05f, gravity * 0.05f), frand(-gravity * 0.05f, gravity * 0.05f),
+                           gravity, 0.0f);
+
+    for (int i = 0; i < m_life; i++) {
+        t4Vector forward(0.0f, 0.0f, 0.0f, 0.4f);
+        float radius;
+        if (i <= m_life - m_fadeout) {
+            radius = m_radius;
+        } else {
+            radius = m_radius * (m_life - i) / m_fadeout;
+            if (radius > 0.0f) {
+                radius = EA::Math::fSqrt(radius);
+            }
+        }
+        // g++ min/max: retail uses min.s/max.s.
+        radius = radius <? 280.0f;
+        radius = radius >? 60.0f;
+        t4Vector lastPosition = position;
+        tARGB colour;
+        tARGB lightMapColour;
+        tIntersectInfo info;
+        float hit = -1.0f;
+
+        for (int j = 0; j < D_004A3AC8; j++) {
+            velocity -= gravityVector;
+            position = position + velocity;
+            fixVelocity(velocity);
+            rotation = axis;
+            rotation.w = angle;
+
+            cWorldSphere sphere(position, radius, false);
+            int hits = nash->staticObjectIntersect(sphere, info, true);
+            if (hits > 0 && info.Inst) {
+                if (avalanche->m_numCollisions < 32 && cInstanceNode::hasAnimationChannels(info.Inst)) {
+                    int k;
+                    for (k = 0; k < avalanche->m_numCollisions; k++) {
+                        if (avalanche->m_collisions[k].m_inst == info.Inst) {
+                            break;
+                        }
+                    }
+                    if (k == avalanche->m_numCollisions) {
+                        avalanche->m_collisions[k].m_time = i * (1.0f / 30.0f);
+                        avalanche->m_collisions[avalanche->m_numCollisions].m_inst = info.Inst;
+                        avalanche->m_numCollisions++;
+                    }
+                }
+                if (D_004A3ACC) {
+                    t4Vector normal = -(info.Inorm * (info.Inorm * velocity));
+                    t4Vector along = velocity + normal;
+                    t4Vector push = !along * (~normal * cAvalanche::m_NormalToForwardScale);
+                    if (isBadVector(push)) {
+                        push = t4Vector::Zero;
+                    }
+                    along += push;
+                    velocity = along * cAvalanche::m_ForwardVelocityScale;
+                    position = info.Ipos + info.Inorm * radius;
+                    fixVelocity(velocity);
+                    axis = !(velocity % info.Inorm);
+                    axis.w = 0.0f;
+                    if (isBadVector(axis)) {
+                        angle = 0.0f;
+                        axis = t4Vector::XAxis;
+                    } else {
+                        angle = cAvalanche::m_RotationalVelocityScale * ~velocity / (radius * (2.0f * EA::Math::kPi));
+                    }
+                    angle = angle <? 2.0f * EA::Math::kPi / 3.0f;
+                }
+            }
+
+            cWorldSphere groundSphere(position, radius, false);
+            hit = nash->terrainIntersect(groundSphere, info, 0);
+            if (hit >= 0.0f && info.Stype != -1) {
+                if (EA::Math::fAbs(info.Inorm * velocity) > cAvalanche::m_MinImpactVelocity) {
+                    avalanche->addGroundCollision(i, this);
+                }
+                if (getBaseType() == 0 && frand(1.0f) < cAvalanche::m_RandomBounceChance) {
+                    t4Vector normal = -(info.Inorm * (info.Inorm * velocity));
+                    forward = velocity + normal;
+                    forward += !forward * (~normal * cAvalanche::m_NormalToForwardScale);
+                    velocity = normal * cAvalanche::m_NormalVelocityScale + forward * cAvalanche::m_ForwardVelocityScale;
+                    // Then a random push sideways and up from the ground.
+                    t4Vector side = !(info.Inorm % forward);
+                    if (isBadVector(side)) {
+                        side = t4Vector::Zero;
+                    }
+                    velocity += side * frand(-cAvalanche::m_RandomBounceVelocityScaleXY,
+                                             cAvalanche::m_RandomBounceVelocityScaleXY);
+                    velocity += !info.Inorm * frandScaled(cAvalanche::m_RandomBounceVelocityScaleZ);
+                    velocity *= cAvalanche::m_RandomBounceVelocityScale;
+                } else {
+                    t4Vector normal = -(info.Inorm * (info.Inorm * velocity));
+                    forward = velocity + normal;
+                    t4Vector push = !forward * (~normal * cAvalanche::m_NormalToForwardScale);
+                    if (isBadVector(push)) {
+                        push = t4Vector::Zero;
+                    }
+                    forward += push;
+                    velocity = forward * cAvalanche::m_ForwardVelocityScale;
+                }
+                position = info.Ipos + info.Inorm * radius;
+                velocity *= 1.0f - cAvalanche::m_VelocityDamping;
+                fixVelocity(velocity);
+                axis = !(velocity % info.Inorm);
+                axis.w = 0.0f;
+                if (isBadVector(axis)) {
+                    angle = 0.0f;
+                    axis = t4Vector::XAxis;
+                } else {
+                    angle = cAvalanche::m_RotationalVelocityScale * ~velocity / (radius * (2.0f * EA::Math::kPi));
+                }
+                angle = angle <? 2.0f * EA::Math::kPi / 3.0f;
+            }
+            velocity *= 1.0f - cAvalanche::m_VelocityDamping;
+            fixVelocity(velocity);
+        }
+
+        if (hit >= 0.0f && info.Patch && cWorld::getTheWorld()->isValid(info.Patch)) {
+            cRenderStateMan::calculatePatchColour(info.Patch, info.u, info.v, colour, lightMapColour);
+            tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
+            colour = white - (white - colour) * cAvalanche::m_PatchColourScale;
+            if (lastColourFrame == -1) {
+                lastColour = colour;
+                lastColourFrame = 0;
+            }
+            // Fill in the frames since the last patch colour by blending towards this one.
+            tARGB blend = lastColour;
+            for (int k = 0; k < i - lastColourFrame; k++) {
+                float t = k / (i - static_cast<float>(lastColourFrame));
+                blend = (colour - lastColour) * t + lastColour;
+                m_history[lastColourFrame + k].setColour(blend.R, blend.G, blend.B);
+            }
+            lastColourFrame = i;
+            m_history[i].setColour(colour.R, colour.G, colour.B);
+            lastColour = colour;
+        }
+
+        m_history[i].setRotation(rotation.x, rotation.y, rotation.z, rotation.w * (3.0f / (2.0f * EA::Math::kPi)));
+        // The history holds half the movement, limited to 120 units.
+        t4Vector offset((position.x - lastPosition.x) / 2.0f, (position.y - lastPosition.y) / 2.0f,
+                        (position.z - lastPosition.z) / 2.0f, 0.0f);
+        if (~offset > 120.0f) {
+            offset = !offset * 120.0f;
+        }
+        m_history[i].setPositionOffset(offset.x, offset.y, offset.z);
+        // Carry on from the stored (rounded) position.
+        position = lastPosition + t4Vector(m_history[i].m_x * 2.0f, m_history[i].m_y * 2.0f, m_history[i].m_z * 2.0f, 0.0f);
+    }
+
+    int k;
+    for (k = avalanche->m_numCollisions; k < 32; k++) {
+        avalanche->m_collisions[k].m_time = 999999.0f;
+        avalanche->m_collisions[k].m_inst = 0;
+    }
+    for (k = avalanche->m_numGroundCollisions; k < 64; k++) {
+        avalanche->m_groundCollisions[k].m_time = 0xFFFF;
+        avalanche->m_groundCollisions[k].m_nodeId = 0;
+    }
+    qsort(avalanche->m_collisions, avalanche->m_numCollisions, sizeof(tAvalancheCollision),
+          compareAvalancheCollisions);
+    qsort(avalanche->m_groundCollisions, avalanche->m_numGroundCollisions, sizeof(tAvalancheGroundCollision),
+          compareAvalancheGroundCollisions);
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", calculateScale__20tActiveAvalancheNodef);
 #ifdef SKIP_ASM

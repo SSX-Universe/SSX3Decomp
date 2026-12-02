@@ -27,17 +27,6 @@ cMeshAnimNode::~cMeshAnimNode()
 
 INCLUDE_ASM("object/meshanimnode", init__13cMeshAnimNode);
 #ifdef SKIP_ASM
-// A random float in [0, range), multiplied range first (bxutil.h's frand(range) has the other operand order).
-static inline float frandScaled(float range)
-{
-    union {
-        unsigned int i;
-        float f;
-    } value;
-    value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
-    return range * (value.f - 1.0f);
-}
-
 // Gives each mesh a random spin (rate and unit axis) and a velocity: the initial velocity per tick plus a random
 // spread of up to Disperse per second (x and y in either direction).
 void cMeshAnimNode::init()
