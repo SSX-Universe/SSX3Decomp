@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,615 | 57.03% |
-| Partial | 286 | 1.89% |
-| Not started | 6,206 | 41.08% |
+| Matching | 8,616 | 57.03% |
+| Partial | 289 | 1.91% |
+| Not started | 6,202 | 41.05% |
 | **Total** | **15,107** | |
 
-Code matched: 1,457,296 of 3,330,616 bytes (43.75%).
+Code matched: 1,457,984 of 3,330,616 bytes (43.78%).
 
 ## Per-file summary
 
@@ -45,9 +45,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/visualeffectsmenu` | 76 | 0 | 4 | 80 |
 | `fe/festatenetmainmenu` | 70 | 5 | 13 | 88 |
 | `render/ps2graphicsman` | 68 | 7 | 55 | 130 |
+| `sound/ssxAudio` | 70 | 5 | 8 | 83 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `fe/festatenetchallenge` | 69 | 5 | 5 | 79 |
-| `sound/ssxAudio` | 69 | 5 | 9 | 83 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
 | `fe/festatenetconfig` | 63 | 3 | 0 | 66 |
 | `fe/fememcard` | 65 | 0 | 2 | 67 |
@@ -104,10 +104,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `replay/frame` | 33 | 0 | 1 | 34 |
+| `fe/ovstateeventresults` | 25 | 7 | 2 | 34 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `sound/crowdsys` | 29 | 1 | 4 | 34 |
-| `fe/ovstateeventresults` | 25 | 4 | 5 | 34 |
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
@@ -26145,7 +26145,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateeventresults`
 
-25 matching, 4 partial, 5 not started (34 total)
+25 matching, 7 partial, 2 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26166,8 +26166,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownOVState473D28::onUpdate` | Matching | 97.92% | 200 |
 | `cOVState_FINAL_STANDINGS::onInputBegin(cUIInput *)` | Matching | 97.79% | 208 |
 | `cOVState_FINAL_STANDINGS::onCreateScreen` | Matching | 97.27% | 176 |
+| `cUnknownOVState473D28::onCreateScreen` | Partial | 96.57% | 1464 |
 | `cOVState_FINAL_STANDINGS::onWidgetCreate(cUIThing *)` | Matching | 96.33% | 120 |
 | `cOVState_HEAT_STANDINGS::onInputBegin(cUIInput *)` | Matching | 96.30% | 120 |
+| `cUnknownOVState473ED8::onCreateScreen` | Partial | 93.92% | 1360 |
 | `cUnknownOVState473E00::handleEvent(int, void *)` | Partial | 91.67% | 48 |
 | `cUnknownOVState473D28::handleEvent(int, void *)` | Partial | 91.67% | 48 |
 | `cOVState_HEAT_STANDINGS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
@@ -26178,6 +26180,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownOVState473D28::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 88.12% | 32 |
 | `cOVState_HEAT_STANDINGS::onUpdate` | Matching | 87.50% | 32 |
 | `cUnknownOVState473ED8::onUpdate` | Matching | 87.50% | 32 |
+| `cUnknownOVState473E00::onCreateScreen` | Partial | 84.89% | 1256 |
 
 ### `fe/ovstatehiscorelist`
 
@@ -30475,7 +30478,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-69 matching, 5 partial, 9 not started (83 total)
+70 matching, 5 partial, 8 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30507,6 +30510,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_00289520(char const *)` | Matching | 99.99% | 304 |
 | `cSSXAudio::StartEvent` | Matching | 99.97% | 128 |
 | `cSSXAudio::ChangeMixFinalAndStepValues(int, float, float, bool)` | Matching | 99.95% | 80 |
+| `cSSXAudio::Calc3DPos(cBankMonitorInstance const *, SNDPLAYOPTS *)` | Matching | 99.94% | 688 |
 | `cSSXAudio::Volume2Float(int)` | Matching | 99.93% | 56 |
 | `cSSXAudio::HandleUserChunk(SNDUSERDATACBINFO *)` | Matching | 99.92% | 48 |
 | `cSSXAudio::func_00289448` | Matching | 99.90% | 40 |
