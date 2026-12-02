@@ -734,7 +734,51 @@ luno::cLunoVar SetGameModeFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", sectionCommand__Fiii);
+INCLUDE_ASM("wscript/wscriptfunc", SectionFunc__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Loads, activates or switches a world section for the script's human rider (the PSP's inline sectionCommand).
+static inline void sectionCommand(int location, int cmd, int modeNum)
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cSectionMan* sectionMan = SSXApp->getGame()->getSectionMan();
+    eSectionManMode mode = GetScriptSectionMode(modeNum);
+    eBELocationID locationID = race->getLocationIDFromScript(location);
+    switch (cmd) {
+    case 0:
+        sectionMan->load(locationID, mode);
+        break;
+    case 1:
+        break;
+    case 2:
+        sectionMan->activate(locationID, mode);
+        break;
+    case 3:
+        SSXApp->getGame()->setState(0xE, 2, false);
+        cAudioInterface::bxAudio()->func_002A49E8();
+        break;
+    case 4:
+        SSXApp->getGame()->setState(0xE, 0, false);
+        break;
+    case 5:
+        sectionMan->tiggerskyswap();
+        break;
+    }
+}
+
+luno::cLunoVar SectionFunc(int numArgs, luno::cLunoCArg* args)
+{
+    static tSectionData sDefaults = tSectionData(-1, -1, -1, WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt};
+    tSectionData data;
+    tSectionData* params = &data;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    if (IsScriptRiderHuman()) {
+        sectionCommand(params->Location, params->Cmd, params->Mode);
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", RemoveModifierFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM

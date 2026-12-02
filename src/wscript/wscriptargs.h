@@ -358,6 +358,23 @@ struct tSetGameModeData {
     /* 0x8 */ WScriptNullType Null;
 };
 
+// SectionFunc's arguments (PSP layout). Size 0x10.
+struct tSectionData {
+    tSectionData() {}
+    tSectionData(int location, int cmd, int mode, const WScriptNullType& null)
+    {
+        Location = location;
+        Cmd = cmd;
+        Mode = mode;
+        Null = null;
+    }
+
+    /* 0x0 */ int Location;
+    /* 0x4 */ int Cmd;
+    /* 0x8 */ int Mode;
+    /* 0xC */ WScriptNullType Null;
+};
+
 // IsGamePathFunc's arguments (PSP layout). Size 0x8.
 struct tIsGamePathData {
     tIsGamePathData() {}
