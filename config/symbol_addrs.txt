@@ -7054,6 +7054,7 @@ render__12cBoardWakeFX = 0x002DDAB8; //type:func
 fillCurrentSeg__12cBoardWakeFXRC8t4VectorT1f = 0x002DDD30; //type:func
 createSeg__12cBoardWakeFXPC9tSurfDataRC8t4Vector = 0x002DE058; //type:func
 Clear__Q212cBoardWakeFX11cWakeParams = 0x002DE368; //type:func
+func_002DE398__15cDynamicSprayFXR8t4Vector = 0x002DE398; //type:func
 __15cDynamicSprayFXi = 0x002DE4A8; //type:func
 func_002DF3B0__15cDynamicSprayFX = 0x002DF3B0; //type:func
 func_002DF448__15cDynamicSprayFX = 0x002DF448; //type:func

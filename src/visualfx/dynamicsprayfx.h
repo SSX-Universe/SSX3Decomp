@@ -30,6 +30,8 @@ public:
     void func_002E26B8();
     // Unnamed: sets 0x18 to 1, clears 0x20 and picks 0x24 at random (see docs/unnamed_symbols.md).
     void func_002E10B8();
+    // Unnamed: nudges pos by two random offsets along 0x50 and 0x40 (see docs/unnamed_symbols.md).
+    void func_002DE398(t4Vector& pos);
     void func_002E2550();
     /* 0x04 */ int Unknown04;
     /* 0x08 */ char Unknown08[8];
@@ -41,7 +43,9 @@ public:
     /* 0x24 */ float Unknown24; // a random value in [0.4, 0.5) after func_002E10B8
     /* 0x28 */ cDynamicColourEmitter* Emitters; // ten emitters
     /* 0x2C */ tUnknownSprayProfile* Profiles; // ten, one per emitter
-    /* 0x30 */ char Unknown30[0x30];
+    /* 0x30 */ char Unknown30[0x10];
+    /* 0x40 */ t4Vector Unknown40;
+    /* 0x50 */ t4Vector Unknown50;
     /* 0x60 */ int Unknown60;
     /* 0x64 */ char Unknown64[0x10];
     /* 0x74 */ int Unknown74;
@@ -56,7 +60,7 @@ public:
     /* 0x120 */ float Unknown120;
     /* 0x124 */ int Unknown124; // 1 when the rider's view index is not negative
     /* 0x128 */ int Unknown128;
-    /* 0x12C */ int Unknown12C;
+    /* 0x12C */ float Unknown12C;
 };
 
 #endif /* VISUALFX_DYNAMICSPRAYFX_H */
