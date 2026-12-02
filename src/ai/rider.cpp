@@ -1161,6 +1161,45 @@ void cRider::flushActiveLights()
 INCLUDE_ASM("ai/rider", func_00122680);
 
 INCLUDE_ASM("ai/rider", RenderShadow__6cRider);
+#ifdef SKIP_ASM
+// Once a frame (UnknownAA4), projects the rider into the shadow's lock texture from between the feet, then adds
+// the shadow to the world.
+void cRider::RenderShadow()
+{
+    if (UnknownAA4 == 0) {
+        UnknownAA4 = 1;
+        cGraphicsMan::TheGraphicsMan->PushDrawState();
+        t3Vector pos(
+            (AnimModel->SkelMatrices[LeftLeg.FootSkelIndex].getOffset() +
+             AnimModel->SkelMatrices[RightLeg.FootSkelIndex].getOffset()) *
+            0.5f);
+        static t3Vector sLightDir(0.0f, 0.0f, -1.0f);
+        t3Vector up(getUp());
+        float shade = 0.3f;
+        mBoarderShadow->CalculateShadowProjection(pos, up, sLightDir, AnimModel->SkelMatrices, 0);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(1);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0x14);
+        cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+        cGraphicsMan::TheGraphicsMan->PushView();
+        cGraphicsMan::TheGraphicsMan->LockFrameToTexture(mBoarderShadow->GetShadowLockTID(), true);
+        cGraphicsMan::TheGraphicsMan->ShadowClearLockTexture(mBoarderShadow->GetShadowLockTID(),
+                                                             tARGB(0.0f, 0.0f, 0.0f, 0.0f));
+        if (getMotionState() == MS_Ground) {
+            shade = 0.0f;
+        }
+        const t4Matrix& uvProjMat = mBoarderShadow->GetTUVProjMat();
+        const t4Vector& uvScale = mBoarderShadow->GetTUVScale();
+        const t4Vector& uvTrans = mBoarderShadow->GetTUVTrans();
+        cGraphicsMan::TheGraphicsMan->SetShadowCharMatrices(uvProjMat, uvScale, uvTrans);
+        AnimModel->rendershadow(3, tARGB(1.0f, shade, shade, shade), tARGB(1.0f, 0.3f, 0.3f, 0.3f));
+        cGraphicsMan::TheGraphicsMan->RestoreFrameLock();
+        cGraphicsMan::TheGraphicsMan->PopView();
+        cGraphicsMan::TheGraphicsMan->PopDrawState();
+    }
+    mBoarderShadow->AddShadow();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", getEventStartPos__6cRider);
 #ifdef SKIP_ASM

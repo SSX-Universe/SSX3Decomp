@@ -379,9 +379,9 @@ public:
     // slot 99 (PSP name, called by cAnimModel::render; the PS2 passes no matrix list)
     virtual void DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag, int unknown);
     // slot 100 (PSP name, next after DrawCharModel as on the PSP; cAnimModel::rendershadow).
-    // The PSP passes a const tARGB& shade; the PS2 passes a bool.
-    virtual void DrawCharShadowModel(const tMdfModelHeader* header, const char* data, bool flag);
-    virtual void UnknownVirtual101();
+    virtual void DrawCharShadowModel(const tMdfModelHeader* header, const char* data, const tARGB& shade);
+    // slot 101 (PSP name and signature, next after DrawCharShadowModel as on the PSP; cRider::RenderShadow)
+    virtual void SetShadowCharMatrices(const t4Matrix& uvProjMat, const t4Vector& uvScale, const t4Vector& uvTrans);
     virtual void UnknownVirtual102(unsigned int section); // cWorldView::update: a section has loaded
     virtual void UnknownVirtual103();
     virtual void UnknownVirtual104();

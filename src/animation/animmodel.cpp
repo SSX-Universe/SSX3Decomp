@@ -366,11 +366,11 @@ void cAnimModel::render(int lod, bool unknown2, bool unknown3)
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", rendershadow__10cAnimModelibT2);
+INCLUDE_ASM("animation/animmodel", rendershadow__10cAnimModeliRC5tARGBT2);
 #ifdef SKIP_ASM
-// render's shadow twin: unscaled skeleton matrices and the shadow draw. Parts 1 and 2 take unknown2, the others
-// unknown3.
-void cAnimModel::rendershadow(int lod, bool unknown2, bool unknown3)
+// render's shadow twin: unscaled skeleton matrices and the shadow draw. Parts 1 and 2 take shade12, the others
+// shade (the shadow colours; cRider::RenderShadow passes them).
+void cAnimModel::rendershadow(int lod, const tARGB& shade12, const tARGB& shade)
 {
     static t4Matrix sMatrices[64];
     cGraphicsMan* graphics = D_004A5B80;
@@ -385,8 +385,8 @@ void cAnimModel::rendershadow(int lod, bool unknown2, bool unknown3)
                 if (variant->Header) {
                     graphics->GenerateBlendedMatrices(sMatrices, 0, variant->BlendTable.Table,
                                                       variant->BlendTable.NumEntries, 0);
-                    bool useUnknown2 = ModelRefs[i].PartID == 1 || ModelRefs[i].PartID == 2;
-                    graphics->DrawCharShadowModel(variant->Header, variant->Data, useUnknown2 ? unknown2 : unknown3);
+                    bool useShade12 = ModelRefs[i].PartID == 1 || ModelRefs[i].PartID == 2;
+                    graphics->DrawCharShadowModel(variant->Header, variant->Data, useShade12 ? shade12 : shade);
                 }
             }
         }
@@ -396,8 +396,8 @@ void cAnimModel::rendershadow(int lod, bool unknown2, bool unknown3)
             if (ModelRefs[i].ModelLOD[lod].IsEnabled) {
                 tModelPartVariant* variant = ModelRefs[i].ModelLOD[lod].Variants;
                 if (variant->Header) {
-                    bool useUnknown2 = ModelRefs[i].PartID == 1 || ModelRefs[i].PartID == 2;
-                    graphics->DrawCharShadowModel(variant->Header, variant->Data, useUnknown2 ? unknown2 : unknown3);
+                    bool useShade12 = ModelRefs[i].PartID == 1 || ModelRefs[i].PartID == 2;
+                    graphics->DrawCharShadowModel(variant->Header, variant->Data, useShade12 ? shade12 : shade);
                 }
             }
         }
