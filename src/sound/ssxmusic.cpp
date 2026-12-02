@@ -1,11 +1,13 @@
 #include "common.h"
 #include "sound/ssxaudio.h"
 #include "sound/musicsys.h"
+#include "sound/speechsys.h"
 #include "sound/bankmanager.h"
 #include "sound/audiointerface.h"
 #include "ai/rider.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "be/beintplayer.h"
 #include "be/belibrary.h"
 #include "main/game.h"
 #include "ui/uiengine.h"
@@ -325,7 +327,89 @@ int cSSXAudio::func_0028E510(cMonitorInstance* instance)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxmusic", func_0028E548);
+INCLUDE_ASM("sound/ssxmusic", func_0028E548__9cSSXAudioP16cMonitorInstance);
+#ifdef SKIP_ASM
+// A speech monitor callback: ends the current speech stream and updates the speech state for the event in the
+// monitor's first data word.
+int cSSXAudio::func_0028E548(cMonitorInstance* instance)
+{
+    if (instance->mData1 == 0) {
+        tUnknownSpeechSys* speech = GetSpeechSys();
+        func_002B11B0(speech, 0);
+        func_002A26F0(1, 0);
+        speech->func_002B1758(0);
+        if (!func_002A42C8()) {
+            Unknown576C = 1;
+            cBENewRaceInterface* race =
+                static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+            int track = func_002A1E20(race->getLocation()->locationID);
+            if (track == 1) {
+                Unknown577C = track;
+                Unknown5780 = 2;
+                Unknown579C[14] = 0;
+            }
+        }
+    } else if (instance->mData1 == 1 || instance->mData1 == 2) {
+        func_002B11B0(GetSpeechSys(), 0);
+        if (instance->mData1 == 2) {
+            func_002A26F0(0, 1);
+        } else {
+            func_002A26F0(1, 1);
+        }
+        GetSpeechSys()->func_002B1758(0);
+        if (!func_002A42C8()) {
+            Unknown574C = 1;
+        }
+    } else if (instance->mData1 == 3 || instance->mData1 == 5 || instance->mData1 == 4) {
+        if (instance->mData2 != -1) {
+            if (instance->mData1 == 3 || instance->mData1 == 4) {
+                func_002B11B0(GetSpeechSys(), 0);
+                if (instance->mData1 == 4) {
+                    func_002A26F0(0, 0);
+                } else {
+                    func_002A26F0(1, 0);
+                }
+                GetSpeechSys()->func_002B1758(0);
+            }
+            if (!func_002A42C8()
+                && static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                       ->isPeakLocked(0, kPEAK_2)) {
+                cBENewRaceInterface* race =
+                    static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+                int location = race->getLocation()->locationID;
+                int track = func_002A1E20(location);
+                if (track == 1) {
+                    int first = Unknown579C[location];
+                    if (first == track) {
+                        if (func_002A40E0(location) || func_002A4158(location)) {
+                            Unknown5770 = first;
+                        }
+                        Unknown579C[location] = 0;
+                    }
+                }
+            }
+            Unknown5774 = 1;
+            Unknown5778 = instance->mData2;
+        }
+    } else if (instance->mData1 == 7) {
+        tUnknownSpeechSys* speech = GetSpeechSys();
+        func_002B11B0(speech, 0);
+        func_002A26F0(1, 0);
+        speech->func_002B1758(0);
+        Unknown5784 = 1;
+        Unknown5774 = 1;
+        Unknown5778 = GetMusicSys()->func_002B4908();
+        cBENewRaceInterface* race =
+            static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
+        if (func_002A1E20(race->getLocation()->locationID) == 2) {
+            Unknown579C[15] = 0;
+        } else {
+            Unknown579C[16] = 0;
+        }
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028E888__9cSSXAudio);
 #ifdef SKIP_ASM
