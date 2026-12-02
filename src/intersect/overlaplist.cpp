@@ -2,6 +2,7 @@
 #include "intersect/overlaplist.h"
 #include "intersect/intersectinfo.h"
 #include "intersect/bxnash.h"
+#include "intersect/nashcallbacks.h"
 #include "intersect/worldinttypes.h"
 #include "intersect/intersectorder.h"
 #include "eamath.h"
@@ -11,14 +12,76 @@
 #include "object/spline3d.h"
 
 INCLUDE_ASM("intersect/overlaplist", __cl__C24OverlapInstancesCallbackRCQ24nash4Cell);
+#ifdef SKIP_ASM
+// Adds each instance in the cell whose bounds overlap the box: its own bounds when flag 0x20 is set, else (flag
+// 0x40) its active node's, if that node has any. Each instance record starts with its nash::Node. The PSP asserts
+// number < maximum before each add.
+void OverlapInstancesCallback::operator()(const nash::Cell& cell) const
+{
+    for (nash::Node* node = cell.nodesinside[nash::instance].head; node; node = node->next) {
+        tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(node);
+        if (inst->m_iFlags & 0x20) {
+            if (box.isOverlaping(inst->m_fvMin, inst->m_fvMax)) {
+                instances[number++] = inst;
+            }
+        } else if (inst->m_iFlags & 0x40) {
+            if (inst->m_pActiveNode->hasBoundBox() && box.isOverlaping(*inst->m_pActiveNode->getBoundBox())) {
+                instances[number++] = inst;
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("intersect/overlaplist", func_00330BA8);
+INCLUDE_ASM("intersect/overlaplist", getinstances__12cOverlapListRC9tBoundBox);
+#ifdef SKIP_ASM
+// Collects the instances in the box (PSP name).
+void cOverlapList::getinstances(const tBoundBox& box)
+{
+    deletecount = nash->getdeletecount();
+    OverlapInstancesCallback callback(box, instances, numinstances, 64);
+    nash->intersect(callback, box);
+    numpatches = 0xFFFFFFFF; // not collected
+    numtyped = 0xFFFFFFFF;
+}
+#endif
 
-INCLUDE_ASM("intersect/overlaplist", func_00331450__12cOverlapListRC9tBoundBox);
+INCLUDE_ASM("intersect/overlaplist", gettyped__12cOverlapListRC9tBoundBox);
+#ifdef SKIP_ASM
+// Collects the typed space nodes in the box (PSP name).
+void cOverlapList::gettyped(const tBoundBox& box)
+{
+    deletecount = nash->getdeletecount();
+    OverlapTypedCallback callback(box, typed, numtyped, 512);
+    nash->intersect(callback, box);
+    numinstances = 0xFFFFFFFF; // not collected
+    numpatches = 0xFFFFFFFF;
+}
+#endif
 
-INCLUDE_ASM("intersect/overlaplist", func_00331E90__12cOverlapListRC9tBoundBox);
+INCLUDE_ASM("intersect/overlaplist", getpatchesandinstances__12cOverlapListRC9tBoundBox);
+#ifdef SKIP_ASM
+// Collects the instances and patches in the box (PSP name).
+void cOverlapList::getpatchesandinstances(const tBoundBox& box)
+{
+    deletecount = nash->getdeletecount();
+    OverlapPatchesAndInstancesCallback callback(box, instances, numinstances, 64, patches, numpatches, 64);
+    nash->intersect(callback, box);
+    numtyped = 0xFFFFFFFF; // not collected
+}
+#endif
 
 INCLUDE_ASM("intersect/overlaplist", geteverything__12cOverlapListRC9tBoundBox);
+#ifdef SKIP_ASM
+// Collects the instances, patches and typed space nodes in the box (PSP name).
+void cOverlapList::geteverything(const tBoundBox& box)
+{
+    deletecount = nash->getdeletecount();
+    OverlapEverythingCallback callback(box, instances, numinstances, 64, patches, numpatches, 64, typed, numtyped,
+                                       512);
+    nash->intersect(callback, box);
+}
+#endif
 
 INCLUDE_ASM("intersect/overlaplist", terrainIntersect__12cOverlapListR19cWorldIntersectTypeP14tIntersectInfoiP8tIntHint);
 #ifdef SKIP_ASM
