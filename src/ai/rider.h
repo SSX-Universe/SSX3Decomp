@@ -452,7 +452,7 @@ public:
     void flagEventMissionSuccess(int peak, int cash);
     void flagEventReaction(eReactionType type, float delay);
     void checkForReaction();
-    bool checkForProximityAction();
+    void checkForProximityAction();
     void doChangeFakie();
     void snapAxisIncrement(float& y, float& x, float step, float eps);
     void flagEventPathCheckpoint(const tPathCheckpoint* checkpoint);
@@ -548,9 +548,10 @@ public:
     /* 0x8B4 */ int LForearmSkelIndex; // PSP 0x1464
     /* 0x8B8 */ int RHandSkelIndex;    // PSP 0x1468
     /* 0x8BC */ int RForearmSkelIndex; // PSP 0x146C
-    /* 0x8C0 */ char Unknown8C0[0x8];
+    /* 0x8C0 */ unsigned long GraftFromLowerSpine; // 64 bits, PSP 0x1470
     /* 0x8C8 */ unsigned long ReactionGraftingMask; // 64 bits: cRiderAnimBase::GraftingMask for reaction animations
-    /* 0x8D0 */ char Unknown8D0[0x100];
+    /* 0x8D0 */ unsigned long GraftFromClavicles; // 64 bits, PSP 0x1480
+    /* 0x8D8 */ char Unknown8D8[0xF8];
     /* 0x9D0 */ t4Vector ResolveOffset; // PSP 0x14F0
     /* 0x9E0 */ tIntersectInfo CollideIntersectInfo; // PSP 0x1500
     /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580
