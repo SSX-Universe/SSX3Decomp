@@ -17615,7 +17615,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360AE0()` | Matching | 100.00% | 8 |
+| `cRestoreNode::expire(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360AE8`
 
@@ -17623,7 +17623,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360AE8()` | Matching | 100.00% | 8 |
+| `cRestoreNode::signal(int, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360AF0`
 
@@ -17999,7 +17999,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00361578()` | Matching | 100.00% | 8 |
+| `cFlexRailNode::updateNodes` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361580`
 
@@ -18015,7 +18015,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00361588()` | Matching | 100.00% | 8 |
+| `cFlexRailNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361590`
 
@@ -18023,7 +18023,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00361590()` | Matching | 100.00% | 8 |
+| `cFlexRailNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361598`
 
@@ -27309,8 +27309,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cPreStartScreen::loseFocus` | Matching | 100.00% | 40 |
 | `cInitLoadScreen::~cInitLoadScreen(void)` | Matching | 100.00% | 48 |
-| `func_00232710()` | Matching | 100.00% | 8 |
-| `func_00232718()` | Matching | 100.00% | 8 |
+| `cPreGameLoadScreen::load` | Matching | 100.00% | 8 |
+| `cPreFELoadScreen::load` | Matching | 100.00% | 8 |
 | `cPreGameLoadScreen::cPreGameLoadScreen(void)` | Matching | 100.00% | 24 |
 | `cPreFELoadScreen::cPreFELoadScreen(void)` | Matching | 100.00% | 24 |
 | `cPreGameLoadScreen::~cPreGameLoadScreen(void)` | Matching | 100.00% | 48 |

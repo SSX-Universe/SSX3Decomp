@@ -1,6 +1,7 @@
 #include "common.h"
+#include "object/flexrailnode.h"
 
-INCLUDE_ASM("_Unknown/func_00361590", func_00361590__Fv);
+INCLUDE_ASM("_Unknown/func_00361590", updateIntersectInfo__13cFlexRailNodeR14tIntersectInfo);
 #ifdef SKIP_ASM
-void func_00361590() {}
+void cFlexRailNode::updateIntersectInfo(tIntersectInfo& info) {}
 #endif

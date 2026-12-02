@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0034F930", func_0034F930);
+INCLUDE_ASM("_Unknown/func_0034F930", updateNode__13cFloatingNode);

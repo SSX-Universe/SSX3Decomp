@@ -150,7 +150,7 @@ void cRealFE::purge()
 }
 #endif
 
-INCLUDE_ASM("fe/fereal", func_001A2208);
+INCLUDE_ASM("fe/fereal", render__7cRealFE);
 
 INCLUDE_ASM("fe/fereal", update__7cRealFE);
 #ifdef SKIP_ASM

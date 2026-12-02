@@ -24,6 +24,7 @@ class cPreGameLoadScreen : public cAppModule {
 public:
     cPreGameLoadScreen();
     virtual ~cPreGameLoadScreen();
+    void load(); // empty override of cAppModule::load (PSP vtable slot)
     bool loseFocus();
     void update();
     bool render();
@@ -37,6 +38,7 @@ class cPreFELoadScreen : public cAppModule {
 public:
     cPreFELoadScreen();
     virtual ~cPreFELoadScreen();
+    void load(); // empty override of cAppModule::load (PSP vtable slot)
     void update();
     bool loseFocus();
     bool render();

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_003A6000", func_003A6000);
+INCLUDE_ASM("_Unknown/func_003A6000", getType__12cUIScrollBar);

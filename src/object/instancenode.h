@@ -218,6 +218,8 @@ public:
     cRestoreNode(tInstanceRecord* instance);
     cRestoreNode(const int id, cBxReplayFrame* data);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+    void expire(const bool runScript); // PSP vtable slot (empty on the PS2)
+    void signal(int signal, float value); // PSP vtable slot (empty on the PS2)
 };
 
 // What to do with an instance when it dies (PSP layout). Size 0xC.

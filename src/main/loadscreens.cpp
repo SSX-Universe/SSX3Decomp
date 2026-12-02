@@ -243,14 +243,14 @@ bool cInitLoadScreen::loseFocus()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00232710__Fv);
+INCLUDE_ASM("main/loadscreens", load__18cPreGameLoadScreen);
 #ifdef SKIP_ASM
-void func_00232710() {}
+void cPreGameLoadScreen::load() {}
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00232718__Fv);
+INCLUDE_ASM("main/loadscreens", load__16cPreFELoadScreen);
 #ifdef SKIP_ASM
-void func_00232718() {}
+void cPreFELoadScreen::load() {}
 #endif
 
 INCLUDE_ASM("main/loadscreens", __18cPreGameLoadScreen);

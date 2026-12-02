@@ -1,6 +1,7 @@
 #include "common.h"
+#include "object/instancenode.h"
 
-INCLUDE_ASM("_Unknown/func_00360AE0", func_00360AE0__Fv);
+INCLUDE_ASM("_Unknown/func_00360AE0", expire__12cRestoreNodeb);
 #ifdef SKIP_ASM
-void func_00360AE0() {}
+void cRestoreNode::expire(const bool runScript) {}
 #endif

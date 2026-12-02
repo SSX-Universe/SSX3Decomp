@@ -9,6 +9,9 @@ lui'd register) and looks for the same fingerprint at an 8-byte-aligned address 
 
     python3 scripts/proto_linkonce.py                 report matches (default: docs/proto_linkonce_matches.txt)
     python3 scripts/proto_linkonce.py --vtables Cls    dump prototype vtables whose class name contains Cls
+    python3 scripts/proto_linkonce.py --proto disc_SSX3PS2Demo/SSX3.ELF --out docs/proto_linkonce_demo.txt
+                                                       the same for another prototype (the PS2 demo has 285
+                                                       linkonce names July 17 lacks)
 
 A match is "unique" when exactly one retail address has the fingerprint and every prototype function with
 that fingerprint has the same name. Short functions (a getter is 2-3 instructions) match many places, so
@@ -19,9 +22,14 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROTO = os.path.join(ROOT, "disc_july17", "SLUS_207.72")
+# --proto PATH: another prototype with linkonce section names (e.g. disc_SSX3PS2Demo/SSX3.ELF); --out PATH
+if "--proto" in sys.argv:
+    PROTO = os.path.abspath(sys.argv[sys.argv.index("--proto") + 1])
 RETAIL = os.path.join(ROOT, "disc", "SLUS_207.72")
 SYMS = os.path.join(ROOT, "config", "symbol_addrs.txt")
 OUT = os.path.join(ROOT, "docs", "proto_linkonce_matches.txt")
+if "--out" in sys.argv:
+    OUT = os.path.abspath(sys.argv[sys.argv.index("--out") + 1])
 MIN_WORDS = 4  # shorter functions are too generic to place
 RCMP_START = 0x0042E000  # retail address of the RCMP library code (linkonce order not reversed there)
 

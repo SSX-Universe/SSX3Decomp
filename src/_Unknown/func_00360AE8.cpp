@@ -1,6 +1,7 @@
 #include "common.h"
+#include "object/instancenode.h"
 
-INCLUDE_ASM("_Unknown/func_00360AE8", func_00360AE8__Fv);
+INCLUDE_ASM("_Unknown/func_00360AE8", signal__12cRestoreNodeif);
 #ifdef SKIP_ASM
-void func_00360AE8() {}
+void cRestoreNode::signal(int signal, float value) {}
 #endif

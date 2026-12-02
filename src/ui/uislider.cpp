@@ -63,4 +63,4 @@ bool cUISlider::onInput(const cUIInput* input)
 }
 #endif
 
-INCLUDE_ASM("ui/uislider", func_0039E130);
+INCLUDE_ASM("ui/uislider", render2D__9cUISliderff);
