@@ -130,7 +130,7 @@ public:
     virtual void UnknownSlot2();
     // Destroys the instances that call callback (from its one caller, cCrowdSys's func_002A7718).
     virtual void UnknownSlot3(tSndPlayCallback callback);
-    virtual void UnknownSlot4();
+    virtual void UnknownSlot4(void* ptr); // cSSXAudio::StopRiderSound passes the rider
     virtual void UnknownSlot5();
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts);
 

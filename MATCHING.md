@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,817 | 58.36% |
+| Matching | 8,819 | 58.38% |
 | Partial | 304 | 2.01% |
-| Not started | 5,986 | 39.62% |
+| Not started | 5,984 | 39.61% |
 | **Total** | **15,107** | |
 
-Code matched: 1,495,008 of 3,330,616 bytes (44.89%).
+Code matched: 1,495,216 of 3,330,616 bytes (44.89%).
 
 ## Per-file summary
 
@@ -153,12 +153,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
 | `world/world` | 18 | 0 | 1 | 19 |
 | `ai/control/spincontrol` | 17 | 0 | 2 | 19 |
+| `be/beintoption` | 17 | 0 | 0 | 17 |
 | `main/gamemodehandler` | 15 | 2 | 1 | 18 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
 | `ui/uilistbox` | 16 | 1 | 1 | 18 |
 | `ai/motion/wipeoutmotion` | 15 | 1 | 2 | 18 |
 | `be/beintecon` | 16 | 0 | 0 | 16 |
-| `be/beintoption` | 16 | 0 | 1 | 17 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `camera/race/allspinchasealgo` | 15 | 1 | 2 | 18 |
@@ -678,6 +678,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cSSXAudio_ResetLift` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_ResetWipeoutRecoverHit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_ResumeSFX` | 1 | 0 | 0 | 1 |
+| `_Unknown/cSSXAudio_StopRiderSound` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_Surface` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_WipeoutSlideEnd` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_WipeoutTumbleEnd` | 1 | 0 | 0 | 1 |
@@ -4678,7 +4679,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cSSXAudio_StopRiderSound`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::StopRiderSound(cRider *)` | Matching | 95.21% | 96 |
 
 ### `_Unknown/cSSXAudio_Surface`
 
@@ -24112,7 +24117,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintoption`
 
-16 matching, 0 partial, 1 not started (17 total)
+17 matching, 0 partial, 0 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24121,6 +24126,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERules::func_0014F810(int)` | Matching | 100.00% | 96 |
 | `cBERules::getMaxDelaySecs` | Matching | 100.00% | 40 |
 | `cBEOptionInterface::defaultSound` | Matching | 99.97% | 160 |
+| `cBEOptionInterface::resetQuickKey(int)` | Matching | 99.96% | 112 |
 | `cBEOptionInterface::defaultGame` | Matching | 98.45% | 264 |
 | `cBEOptionInterface::submit` | Matching | 97.83% | 184 |
 | `cBEOptionInterface::discard` | Matching | 97.83% | 184 |

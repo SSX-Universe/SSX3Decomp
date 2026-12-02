@@ -5,6 +5,8 @@
 #include "main/ssxapp.h"
 #include "util/consoleconfig.h"
 #include "bx/hashname.h"
+#include "ustr.h"
+#include "fe/felocale.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -142,6 +144,14 @@ char* cBEOptionInterface::getQuickKeyMessage(int message)
 #endif
 
 INCLUDE_ASM("be/beintoption", resetQuickKey__18cBEOptionInterfacei);
+#ifdef SKIP_ASM
+// Puts a quick message back to its default text in the current language.
+void cBEOptionInterface::resetQuickKey(int message)
+{
+    unsigned short* text = SSXApp->getFELocale()->getStringByHash(getDefaultQuickKeyMessageHashValue(message));
+    USTR_strcpyW(mOption.QuickKeyMessage[message], text);
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", resetAllQuickKeys__18cBEOptionInterface);
 #ifdef SKIP_ASM
