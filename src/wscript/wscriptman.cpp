@@ -1930,6 +1930,26 @@ void tMissionMenuQueue::addEntry(unsigned int missionId, int cmd, int being)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", func_0030C820__17tMissionMenuQueue);
+#ifdef SKIP_ASM
+tMissionMenuQueueEntry* tMissionMenuQueue::func_0030C820()
+{
+    if (Current == Next) {
+        return 0;
+    }
+    tMissionMenuQueueEntry* entry = &Queue[Current];
+    Current = (Current + 1) % 16;
+    return entry;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", func_0030C870__17tMissionMenuQueue);
+#ifdef SKIP_ASM
+tMissionMenuQueueEntry* tMissionMenuQueue::func_0030C870()
+{
+    if (Current == Next) {
+        return 0;
+    }
+    return &Queue[Current];
+}
+#endif
 
