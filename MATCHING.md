@@ -12,8 +12,8 @@ Snapshot as of 2026-12-02.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,625 | 57.09% |
-| Partial | 293 | 1.94% |
-| Not started | 6,189 | 40.97% |
+| Partial | 294 | 1.95% |
+| Not started | 6,188 | 40.96% |
 | **Total** | **15,107** | |
 
 Code matched: 1,465,688 of 3,330,616 bytes (44.01%).
@@ -37,7 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintreward` | 99 | 1 | 1 | 101 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
-| `ai/rider` | 83 | 6 | 16 | 105 |
+| `ai/rider` | 83 | 7 | 15 | 105 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
@@ -22607,7 +22607,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-83 matching, 6 partial, 16 not started (105 total)
+83 matching, 7 partial, 15 not started (105 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22643,6 +22643,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00122048()` | Matching | 99.94% | 64 |
 | `cRider::updateWind` | Matching | 99.93% | 352 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |
+| `cRider::RenderShadow` | Partial | 99.55% | 912 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRider::cRider(void)` | Matching | 99.39% | 736 |
 | `cRider::func_0011BE88(tUnknownCharBolt **, int)` | Matching | 99.33% | 600 |
@@ -22946,7 +22947,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::~cAnimModel(void)` | Partial | 99.97% | 768 |
 | `cAnimModel::getGraftMask(int, char const *)` | Matching | 99.91% | 448 |
 | `cAnimModel::render(int, bool, bool)` | Matching | 99.83% | 776 |
-| `cAnimModel::rendershadow(int, bool, bool)` | Matching | 99.83% | 768 |
+| `cAnimModel::rendershadow(int, tARGB const &, tARGB const &)` | Matching | 99.83% | 768 |
 | `cAnimModel::addModelPartLOD(int, tMdfModelHeader *, int)` | Matching | 99.43% | 696 |
 | `cAnimModel::transform(tPose const *)` | Matching | 99.19% | 496 |
 | `cAnimModel::func_0030EA80(int, int)` | Matching | 98.21% | 224 |
