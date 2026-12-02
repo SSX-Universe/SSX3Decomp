@@ -172,6 +172,10 @@ struct tquat : public t4Vector {
     inline void rotate(const t4Vector& axis, float angle); // PSP name; defined in animation/animmodel.h
     tquat operator*(const t4Vector& q) const;
     t4Vector xform(const t4Vector& v) const;
+    void rotateto(const t4Vector& from, const t4Vector& to);    // PSP names; defined in bx/math3d.cpp
+    void prerotateto(const t4Vector& from, const t4Vector& to);
+    tquat slerp(float t, const tquat& other) const;
+    inline void prerotate(const t4Vector& axis, float angle); // defined in animation/animmodel.h
     inline void normalize(); // PSP name; scales to unit length in place (VU0, below)
     // The rotated x axis (PSP tquat::getXAxis).
     t4Vector getXAxis() const

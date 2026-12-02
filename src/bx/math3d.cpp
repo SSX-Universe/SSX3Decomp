@@ -174,11 +174,93 @@ tquat func_0031B7A8(const t4Matrix& m) return q
 }
 #endif
 
-INCLUDE_ASM("bx/math3d", func_0031B9B0);
+INCLUDE_ASM("bx/math3d", rotateto__5tquatRC8t4VectorT1);
+#ifdef SKIP_ASM
+// Turns this by the shortest rotation taking the direction from to the direction to (PSP tquat::rotateto, with rotate inlined).
+void tquat::rotateto(const t4Vector& from, const t4Vector& to)
+{
+    t4Vector axis = from % to;
+    float len = ~axis;
+    if (len != 0.0f) {
+        float limit = 0.99999f;
+        axis /= len;
+        if (limit < len) {
+            len = limit;
+        }
+        float angle;
+        if (from * to < 0.0f) {
+            angle = EA::Math::kPi - EA::Math::fASin(len);
+        } else {
+            angle = EA::Math::fASin(len);
+        }
+        rotate(axis, angle);
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/math3d", func_0031BB30);
+INCLUDE_ASM("bx/math3d", prerotateto__5tquatRC8t4VectorT1);
+#ifdef SKIP_ASM
+// The same turn applied on the left (PSP tquat::prerotateto, prerotate inlined).
+void tquat::prerotateto(const t4Vector& from, const t4Vector& to)
+{
+    t4Vector axis = from % to;
+    float len = ~axis;
+    if (len != 0.0f) {
+        float limit = 0.99999f;
+        axis /= len;
+        if (limit < len) {
+            len = limit;
+        }
+        float angle;
+        if (from * to < 0.0f) {
+            angle = EA::Math::kPi - EA::Math::fASin(len);
+        } else {
+            angle = EA::Math::fASin(len);
+        }
+        prerotate(axis, angle);
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/math3d", func_0031BCB0);
+INCLUDE_ASM("bx/math3d", slerp__C5tquatfRC5tquat);
+#ifdef SKIP_ASM
+// Spherical interpolation from this (t = 0) to other (t = 1) along the shorter arc (PSP tquat::slerp, minus its
+// range assert). Nearly parallel quaternions fall back to a linear blend.
+tquat tquat::slerp(float t, const tquat& other) const
+{
+    float dot = x * other.x + y * other.y + z * other.z + w * other.w;
+    tquat target;
+    if (dot < 0.0f) {
+        target.x = -other.x;
+        target.y = -other.y;
+        target.z = -other.z;
+        target.w = -other.w;
+        dot = -dot;
+    } else {
+        target.x = other.x;
+        target.y = other.y;
+        target.z = other.z;
+        target.w = other.w;
+    }
+    float a;
+    float b;
+    if (1.0f - dot > 0.001f) {
+        float angle = EA::Math::kPi / 2.0f - EA::Math::fASin(dot);
+        float sine = EA::Math::fSin(angle);
+        a = EA::Math::fSin((1.0f - t) * angle) / sine;
+        b = EA::Math::fSin(t * angle) / sine;
+    } else {
+        a = 1.0f - t;
+        b = t;
+    }
+    tquat result;
+    result.x = a * x + b * target.x;
+    result.y = a * y + b * target.y;
+    result.z = a * z + b * target.z;
+    result.w = a * w + b * target.w;
+    return result;
+}
+#endif
 
 INCLUDE_ASM("bx/math3d", fSinCos__Q22EA4MathfRfT2);
 #ifdef SKIP_ASM
