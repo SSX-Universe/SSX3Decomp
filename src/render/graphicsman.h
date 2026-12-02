@@ -149,6 +149,8 @@ enum eGMFilterMode {
     GM_FILTER_NUMSTATES = 2,
 };
 
+struct tMdfModelHeader;
+
 class cGraphicsMan {
 public:
     // Makes the matrix's weights those of a near-equal matrix in the history, or adds it.
@@ -383,7 +385,7 @@ public:
     virtual void UnknownVirtual109();
     virtual void UnknownVirtual110();
     virtual void UnknownVirtual111();
-    virtual void UnknownVirtual112();
+    virtual void PurgeCharModel(tMdfModelHeader* header); // slot 112 (PSP name: ~cAnimModel calls it here)
     virtual void UnknownVirtual113();
     virtual int getCurrentFrameCount(); // slot 114 (PSP name)
     virtual void UnknownVirtual115();
