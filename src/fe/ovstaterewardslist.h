@@ -10,6 +10,7 @@
 class cOVStateRewardsList : public cOVState {
 public:
     void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 };
 
 // The rewards list screen. Only what decompiled code uses is declared.
@@ -19,6 +20,7 @@ public:
     virtual ~cOVState_REWARDS();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
+    virtual bool onGainTransition(bool gained);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     void checkRewardList(unsigned short* rewards, int index);
