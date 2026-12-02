@@ -16,7 +16,20 @@ public:
     virtual void update(float time); // slot 2 (0x351538 in cAnimFrame's vtable)
     void init();
     void setAnimRecord(const tAnimRecord* record);
-    void getAngles(t4Vector& angles) const;
+    void getDeriv(float time, t4Vector& pos, t4Vector& rot); // PSP name
+    // The animated angles are channels 3-5, negated (inline: cAnimNode::updateMeshVelocity inlines it).
+    void getAngles(t4Vector& angles) const
+    {
+        float x = -Vals[3];
+        float y = -Vals[4];
+        float z = -Vals[5];
+        t4Vector result;
+        result.x = x;
+        result.y = y;
+        result.z = z;
+        result.w = 0.0f;
+        angles = result;
+    }
     float getStartTime() const;
 
     /* 0x00 */ char Unknown00[0x40]; // cAnimFrameState base
