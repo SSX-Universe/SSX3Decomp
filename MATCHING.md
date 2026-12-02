@@ -12,8 +12,8 @@ Snapshot as of 2026-12-02.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,641 | 57.20% |
-| Partial | 296 | 1.96% |
-| Not started | 6,170 | 40.84% |
+| Partial | 297 | 1.97% |
+| Not started | 6,169 | 40.84% |
 | **Total** | **15,107** | |
 
 Code matched: 1,482,472 of 3,330,616 bytes (44.51%).
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racealgorithms` | 101 | 6 | 6 | 113 |
 | `sound/ssxSpeech` | 99 | 3 | 0 | 102 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
-| `ai/rider` | 84 | 8 | 13 | 105 |
+| `ai/rider` | 84 | 9 | 12 | 105 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
@@ -22607,7 +22607,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-84 matching, 8 partial, 13 not started (105 total)
+84 matching, 9 partial, 12 not started (105 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22649,6 +22649,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::doLegIK(cRider::tLegInfo &, tPose const &, float)` | Partial | 99.43% | 1592 |
 | `cRider::cRider(void)` | Matching | 99.39% | 736 |
 | `cRider::func_0011BE88(tUnknownCharBolt **, int)` | Matching | 99.33% | 600 |
+| `cRider::updateSkeleton` | Partial | 99.30% | 2112 |
 | `cRider::GetNISEndPosition` | Matching | 99.29% | 648 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
 | `cRider::updateFinishTest` | Matching | 99.03% | 424 |
