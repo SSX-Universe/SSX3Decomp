@@ -16,6 +16,8 @@ public:
     virtual void onPreRender2D();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onWidgetCreate(cUIThing* widget);
 
     /* 0x48 */ bool mbCheatCharEnable;

@@ -8,15 +8,19 @@ class cUIScreen;
 class cUIThing;
 class cUIMenu;
 class cUIEngine;
+class cUIInput;
 
 // The attribute-buying screen (PSP class and member names). Only what decompiled code uses is declared.
 class cFEStateBuyAttrib : public cFEState {
 public:
+    cFEStateBuyAttrib(cUIEngine* engine);
     virtual ~cFEStateBuyAttrib();
     virtual bool onGainTransition(bool firstTime);
     virtual void onGainFocus(cUIState* previous);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual void onCreateScreen();
+    virtual void onInputAlways(cUIInput* input);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     void func_001F5300(); // buys the chosen levels (unnamed)
     void updateExperienceDisplay(); // descriptive name

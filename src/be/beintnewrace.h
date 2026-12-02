@@ -54,6 +54,7 @@ public:
     // Returns whether the event belongs to the current game mode.
     bool setGameEvent(eBEGameEvent gameEvent);
     cBXString getCmdLineTrack() const;
+    int func_00145870(int gameEvent); // jump table over 17 values (unnamed)
     int getAIRiders_Num() const { return newRace.iNumberAI; }
     void setLocationID(int location) { newRace.iLocationIdx = location; bIsBamLocation = true; }
     void assignPlayer(int player, int rider);

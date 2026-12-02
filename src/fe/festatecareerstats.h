@@ -8,6 +8,7 @@
 class cUIMenu;
 class cUIThing;
 class cUIEngine;
+class cUIInput;
 
 class cFEStateCareerStats : public cFEState {
 public:
@@ -18,6 +19,7 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onCreateScreen();
+    virtual bool onInputBegin(cUIInput* input);
     // Unnamed; see docs/unnamed_symbols.md. onCreateScreen calls them after clearing the statistics.
     void func_001F6F30();
     void func_001F5A38();
