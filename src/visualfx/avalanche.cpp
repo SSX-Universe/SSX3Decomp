@@ -104,6 +104,101 @@ int compareAvalancheGroundCollisions(const void* a, const void* b)
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", getFrameData__20tActiveAvalancheNodef);
+#ifdef SKIP_ASM
+// Where the node is at currTime: steps the last key frame along the packed history to the frame before
+// currTime (from the start when time went back), then lerps toward the next frame. After a replay restore,
+// the emitter is updated at each step on the way.
+tUnknownAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
+{
+    calculateScale(currTime);
+    tAvalancheNode* node = m_node;
+    int keyFrame = static_cast<int>(currTime * 30.0f);
+    float t = currTime * 30.0f - keyFrame;
+    if (keyFrame >= static_cast<int>(node->m_life) - 1) {
+        keyFrame = static_cast<int>(node->m_life) - 2;
+        t = 1.0f;
+    }
+    float s = 1.0f - t;
+    if (keyFrame != m_lastKeyFrame) {
+        if (keyFrame == 0) {
+            m_lastKeyFrame = keyFrame;
+            m_lastKeyFramePosition = m_node->m_start;
+            m_lastKeyFrameRotation = t4Matrix::Identity;
+        } else {
+            if (keyFrame < m_lastKeyFrame) {
+                m_lastKeyFrame = 0;
+                m_lastKeyFramePosition = m_node->m_start;
+                m_lastKeyFrameRotation = t4Matrix::Identity;
+            }
+            float time = 0.0f;
+            while (m_lastKeyFrame != keyFrame) {
+                if (m_updateEmitters) {
+                    while (static_cast<int>(time * 30.0f) == m_lastKeyFrame) {
+                        float frameTime = time * 30.0f;
+                        int frame = static_cast<int>(frameTime);
+                        float ft = frameTime - frame;
+                        if (frame >= static_cast<int>(m_node->m_life) - 1) {
+                            frame = static_cast<int>(m_node->m_life) - 2;
+                            ft = 1.0f;
+                        }
+                        float fs = 1.0f - ft;
+                        float next = time + cAvalanche::m_UpdateTimeStep * m_node->m_speed;
+                        float last = m_node->m_life * (1.0f / 30.0f);
+                        float nextTime = next < last ? next : last;
+                        time = nextTime;
+                        if (!(frameTime < m_node->m_life)) {
+                            break;
+                        }
+                        tAvalanchePackedFrameData* history = &m_node->m_history[frame];
+                        t4Vector position = t4Vector(history->m_x * ft * 2.0f, history->m_y * ft * 2.0f,
+                                                     history->m_z * ft * 2.0f, 0.0f) +
+                                            m_lastKeyFramePosition;
+                        history = &m_node->m_history[frame];
+                        t4Vector colour =
+                            t4Vector((history[0].m_r * fs + history[1].m_r * ft) * (1.0f / 128.0f),
+                                     (history[0].m_g * fs + history[1].m_g * ft) * (1.0f / 128.0f),
+                                     (history[0].m_b * fs + history[1].m_b * ft) * (1.0f / 128.0f),
+                                     m_emitterAlphaScale) *
+                            cAvalanche::m_PatchColourScale2;
+                        m_emitter.m_emitter.Cr0.w = m_emitterAlphaScale;
+                        m_emitter.update(&position, &t4Vector::Zero, &colour, frameTime < m_node->m_life,
+                                         1.0f / 60.0f);
+                    }
+                }
+                tAvalanchePackedFrameData* history = &m_node->m_history[m_lastKeyFrame];
+                m_lastKeyFramePosition +=
+                    t4Vector(history->m_x * 2.0f, history->m_y * 2.0f, history->m_z * 2.0f, 0.0f);
+                history = &m_node->m_history[m_lastKeyFrame];
+                m_lastKeyFrameRotation.preRotate(
+                    t4Vector(!t3Vector(history->m_rx * (1.0f / 127.0f), history->m_ry * (1.0f / 127.0f),
+                                       history->m_rz * (1.0f / 127.0f)),
+                             0.0f),
+                    m_node->m_history[m_lastKeyFrame].m_rs * ((2.0f * EA::Math::kPi / 3.0f) * (1.0f / 255.0f)));
+                m_lastKeyFrame++;
+            }
+            m_updateEmitters = 0;
+        }
+    }
+    tUnknownAvalancheFrameData data;
+    tAvalanchePackedFrameData* history = &m_node->m_history[keyFrame];
+    data.position =
+        t4Vector(history->m_x * t * 2.0f, history->m_y * t * 2.0f, history->m_z * t * 2.0f, 0.0f) +
+        m_lastKeyFramePosition;
+    history = &m_node->m_history[keyFrame];
+    data.colour = t4Vector((history[0].m_r * s + history[1].m_r * t) * (1.0f / 128.0f),
+                           (history[0].m_g * s + history[1].m_g * t) * (1.0f / 128.0f),
+                           (history[0].m_b * s + history[1].m_b * t) * (1.0f / 128.0f), m_emitterAlphaScale) *
+                  cAvalanche::m_PatchColourScale2;
+    data.rotation = m_lastKeyFrameRotation;
+    history = &m_node->m_history[keyFrame];
+    data.rotation.preRotate(
+        t4Vector(!t3Vector(history->m_rx * (1.0f / 127.0f), history->m_ry * (1.0f / 127.0f),
+                           history->m_rz * (1.0f / 127.0f)),
+                 0.0f),
+        t * (history->m_rs * (2.0f * EA::Math::kPi / 3.0f)) * (1.0f / 255.0f));
+    return data;
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", getColour__10cAvalancheP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -778,7 +873,7 @@ inline void tActiveAvalancheNode::init(tAvalancheNode* node, tActiveAvalanche* a
     m_lastKeyFrame = 0;
     m_lastKeyFramePosition = node->m_start;
     m_lastKeyFrameRotation = t4Matrix::Identity;
-    Unknown2EC = 0;
+    m_updateEmitters = 0;
     m_position = node->m_instance->m_fmTransform.getOffset();
     m_rotation = t4Matrix::Identity;
     m_colour = t4Vector(1.0f, 1.0f, 1.0f, 1.0f);
@@ -959,7 +1054,7 @@ void cAvalanche::readFromReplayFrame(cReplayFramePtr* frame)
                 if (state.currTime[i] != 0.0f) {
                     for (tActiveAvalancheNode* node = active.m_activeNodeList; node; node = node->m_next) {
                         if (node->m_node->m_hasEmitter) {
-                            node->Unknown2EC = 1;
+                            node->m_updateEmitters = 1;
                         }
                         node->calculateScale(state.currTime[i]);
                         node->getFrameData(active.m_currTime);
