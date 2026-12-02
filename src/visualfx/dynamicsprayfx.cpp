@@ -1,8 +1,17 @@
 #include "common.h"
+#include "eamath.h"
 #include "visualfx/dynamicsprayfx.h"
 #include "visualfx/splashfx.h"
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002DE398);
+INCLUDE_ASM("visualfx/dynamicsprayfx", func_002DE398__15cDynamicSprayFXR8t4Vector);
+#ifdef SKIP_ASM
+void cDynamicSprayFX::func_002DE398(t4Vector& pos)
+{
+    float spread = (1.0f - EA::Math::fAbs(Unknown12C)) * 55.0f;
+    pos += Unknown50 * (Unknown12C * 55.0f + FXRand(-spread, spread));
+    pos += Unknown40 * FXRand(-10.0f, 10.0f);
+}
+#endif
 
 INCLUDE_ASM("visualfx/dynamicsprayfx", __15cDynamicSprayFXi);
 
