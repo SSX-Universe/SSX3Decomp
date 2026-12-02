@@ -116,6 +116,8 @@ public:
     virtual ~cKeyboardPopup();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
+    virtual bool onGainTransition(bool gain);
+    virtual bool onInputBegin(cUIInput* input);
     virtual bool onLoseTransition();
     void onWidgetCreate(cUIThing* widget);
     virtual void onUpdate();
@@ -150,6 +152,7 @@ public:
     // calls it, see docs/unnamed_symbols.md).
     bool func_001CC6E8(char ch);
     // user is true for the player's own move, which remembers where it came from.
+    void pressKey(bool fromScan);
     void kbMoveLeft(bool user);
     void kbMoveRight(bool user);
     void kbMoveUp(bool user);
