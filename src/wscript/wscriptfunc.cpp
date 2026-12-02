@@ -96,7 +96,42 @@ static inline eSectionManMode GetScriptSectionMode(unsigned int mode)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptfunc", func_002FEE98);
+INCLUDE_ASM("wscript/wscriptfunc", func_002FEE98__FiPQ24luno9cLunoCArg);
+#ifdef SKIP_ASM
+// Adds a particle effect to a mesh of a moving instance (PS2 only; no source name, see docs/unnamed_symbols.md).
+luno::cLunoVar func_002FEE98(int numArgs, luno::cLunoCArg* args)
+{
+    static tUnknownDynamicParticleData sDefaults = tUnknownDynamicParticleData(WScriptNullType());
+    static const luno::eLunoVarType sTypes[] = {
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
+        luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarNil};
+    tUnknownDynamicParticleData* params = new ("AddDynamicParticleData", 0x20000000, 0) tUnknownDynamicParticleData;
+    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+
+    if (params->LifeR > params->Life) {
+        params->LifeR = params->Life;
+    }
+    tInstanceRecord* inst = GetScriptInstance(params->InstId);
+    cMoveNode* node = static_cast<cMoveNode*>(inst->m_pActiveNode);
+    if (node != 0 && node->isMoveNode()) {
+        // The node keeps the data.
+        node->addDynamicParticle(params, params->Mesh, t4Vector(params->OffsetX, params->OffsetY, params->OffsetZ, 1.0f));
+        return D_004C9098;
+    }
+    delete params;
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptfunc", AddRailFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM

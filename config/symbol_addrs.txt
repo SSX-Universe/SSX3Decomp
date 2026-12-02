@@ -7384,6 +7384,7 @@ AddUVScrollFunc__FiPQ24luno9cLunoCArg = 0x002FE2C0; //type:func
 AddTexFlipFunc__FiPQ24luno9cLunoCArg = 0x002FE4A8; //type:func
 AddBoostFunc__FiPQ24luno9cLunoCArg = 0x002FE668; //type:func
 AddParticleFunc__FiPQ24luno9cLunoCArg = 0x002FE840; //type:func
+func_002FEE98__FiPQ24luno9cLunoCArg = 0x002FEE98; //type:func
 AddRailFunc__FiPQ24luno9cLunoCArg = 0x002FF1C8; //type:func
 MakeFloatRailFunc__FiPQ24luno9cLunoCArg = 0x002FF390; //type:func
 MakeSpringRailFunc__FiPQ24luno9cLunoCArg = 0x002FF5E8; //type:func
