@@ -2,7 +2,10 @@
 #ifdef SKIP_ASM
 #include "ai/riderhandler.h"
 #include "animation/animmodel.h"
+#include "render/graphicsman.h"
 #include "render/powerupfxtoggles.h"
+#include "ui/uivector.h"
+#include "util/menu.h"
 #endif
 #include "visualfx/trickboostfx.h"
 
@@ -65,4 +68,65 @@ void cTrickBoostFX::func_002EADD0()
 #endif
 
 INCLUDE_ASM("visualfx/trickboostfx", func_002EB198__13cTrickBoostFX);
+#ifdef SKIP_ASM
+// Writes one blur-trail vertex: an 8-bit colour from colour (alpha out of 128), UVs and a position.
+static inline void addVertex(tBxVertex* vertex, const tARGB& colour, float u, float v, const t4Vector& position)
+{
+    vertex->r = static_cast<int>(colour.R * 255.0f);
+    vertex->g = static_cast<int>(colour.G * 255.0f);
+    vertex->b = static_cast<int>(colour.B * 255.0f);
+    vertex->a = static_cast<int>(colour.A * 128.0f);
+    vertex->one = 1.0f;
+    vertex->p = position;
+    vertex->u = u;
+    vertex->v = v;
+}
+
+// Draws the blur trails as four triangle strips through the recorded board outlines (newest first).
+void cTrickBoostFX::func_002EB198()
+{
+    if (mNumActiveBlurBuffers < 2) {
+        return;
+    }
+    D_004A5B80->PushDrawState();
+    D_004A5B80->SetDrawState(sDrawState::s_defaultDrawState);
+    D_004A5B80->SetTexture(D_004A5B80->getEffectTexMap(62), 0);
+    D_004A5B80->CurrentDrawState()->textureClampMode(3);
+    D_004A5B80->CurrentDrawState()->depthTestMode(0);
+    D_004A5B80->CurrentDrawState()->alphaTestMode(0);
+    D_004A5B80->CurrentDrawState()->alphaTestRef(0x14);
+    D_004A5B80->CurrentDrawState()->alphaSortMode(2);
+    D_004A5B80->CurrentDrawState()->alphaSortRef(0);
+    D_004A5B80->CurrentDrawState()->setDrawLayer(7);
+    D_004A5B80->CurrentDrawState()->blendMode(7);
+    D_004A5B80->CurrentDrawState()->depthMaskMode(1);
+
+    tBxVertex vertices[4][7];
+    int counts[4];
+    for (int i = 3; i >= 0; i--) {
+        counts[i] = 0;
+    }
+    tARGB colour(1.0f, 1.0f, 1.0f, 1.0f);
+    addVertex(&vertices[1][counts[1]++], colour, 0.5f, 0.0f, mConnectVertRight);
+    addVertex(&vertices[3][counts[3]++], colour, 0.5f, 0.0f, mConnectVertLeft);
+    for (int i = 0; i < mNumActiveBlurBuffers; i++) {
+        int slot = (mCurrentBlurBuffer + i) % 3;
+        colour.set(0.5f, 0.5f, 0.5f, 0.5f);
+        float v = 1.0f - static_cast<float>(i) / static_cast<float>(mNumActiveBlurBuffers - 1);
+        addVertex(&vertices[0][counts[0]++], colour, 0.0f, v, mPositionBuffer[slot][0]);
+        addVertex(&vertices[0][counts[0]++], colour, 1.0f, v, mPositionBuffer[slot][1]);
+        addVertex(&vertices[1][counts[1]++], colour, 1.0f, v, mPositionBuffer[slot][1]);
+        addVertex(&vertices[1][counts[1]++], colour, 0.0f, v, mPositionBuffer[slot][2]);
+        addVertex(&vertices[2][counts[2]++], colour, 0.0f, v, mPositionBuffer[slot][2]);
+        addVertex(&vertices[2][counts[2]++], colour, 1.0f, v, mPositionBuffer[slot][3]);
+        addVertex(&vertices[3][counts[3]++], colour, 1.0f, v, mPositionBuffer[slot][3]);
+        addVertex(&vertices[3][counts[3]++], colour, 0.0f, v, mPositionBuffer[slot][0]);
+    }
+    // tBxVertex has the layout of tUnknownMenuVertex.
+    for (int i = 0; i < 4; i++) {
+        D_004A5B80->UnknownVirtual71(counts[i], reinterpret_cast<const tUnknownMenuVertex*>(vertices[i]), 0);
+    }
+    D_004A5B80->PopDrawState();
+}
+#endif
 
