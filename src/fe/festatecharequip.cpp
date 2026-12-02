@@ -18,6 +18,10 @@
 #include "be/be.h"
 #include "be/beintoption.h"
 #include "be/beintbolt.h"
+#include "be/beintplayer.h"
+#include "be/beintecon.h"
+#include "fe/fecustom.h"
+#include "fe/fe.h"
 #include "be/belibrary.h"
 #include "render/graphicsman.h"
 #include "ui/uiicon.h"
@@ -94,7 +98,104 @@ int cFEStateCharEquip::func_00198DA0(const void* first, const void* second)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", cFEStateCharEquip_cFEStateCharEquip);
+INCLUDE_ASM("fe/festatecharequip", __17cFEStateCharEquipP9cUIEnginecbT3);
+#ifdef SKIP_ASM
+cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip, bool canSwitch) : cFEState(engine)
+{
+    mCharPos.x = -105.0f;
+    mCharPos.y = -100.0f;
+    mCharPos.z = -80.0f;
+    mBoardPos.x = 265.75f;
+    mBoardPos.y = -1073.5f;
+    mBoardPos.z = -232.0f;
+    mBoardPos.w = 1.0f;
+    mCharPos.w = 1.0f;
+    setHashName(0xE);
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    mCategory = players->getPlayerCharID(mUserNum);
+    if (equip)
+        mMode = 1;
+    else
+        mMode = 0;
+    mNumItems = 0;
+    Unknown960[0] = 0;
+    mLoaded = 0;
+    mpTitleText = 0;
+    mpHelpText = 0;
+    mpBuyText = 0;
+    mpButtonIcon = 0;
+    mpHeadingText = 0;
+    mpMenu = 0;
+    Unknown060 = 0;
+    mpPriceText = 0;
+    mpItemCostText = 0;
+    Unknown06C = 0;
+    mpScrollThumb = 0;
+    Unknown078 = 0;
+    Unknown07C = 0;
+    mBoardRotation = 0;
+    mOldPreviewTexture = -1;
+    mCameraState = 1;
+    Unknown95C = -1;
+    mFileSlot = -1;
+    mIconTexture = -1;
+    mPreviewSlot = -1;
+    mPreviewTexture = -1;
+    MEM_fill(mFolderStack, D_004A11D0, 0x50);
+    mCurrentStackPos = 0;
+    for (int i = 0; i < 6; i++) {
+        mpRowText[i] = 0;
+        mpRowIcon[i] = 0;
+        mRowWidth[i] = 0xFFFE7961;
+    }
+    Unknown080 = 0;
+    mpIcon = 0;
+    mpPreviewIcon = 0;
+    mpAffordElement = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("dollargreen"));
+    mpTooDearElement = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("dollarred"));
+    UnknownA98 = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("checkbox"));
+    UnknownA9C = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("empty box"));
+    mpFolderElement = 0;
+    SSXApp->m_pAptFE->mRiders.func_001A0508(mUserNum, mCategory, 1);
+    mPrice = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy))
+                 ->getMoney(mUserNum, static_cast<eBECharacters>(mCategory));
+    cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    bolts->func_0014AEA8(mUserNum, mCategory);
+    mScrollValue = bolts->func_0014B478(mUserNum, mCategory);
+    mCanSwitchMode = canSwitch;
+    if (equip || canSwitch) {
+        int store;
+        switch (players->getLastHub(cBELibrary::getRiderIndex(mUserNum))) {
+        case 0x11:
+            store = 1;
+            break;
+        case 0x12:
+            store = 1;
+            break;
+        case 0x13:
+            store = 2;
+            break;
+        case 0x14:
+            store = 2;
+            break;
+        case 0x15:
+            store = 3;
+            break;
+        default:
+            store = 1;
+            break;
+        }
+        Unknown0CC = store;
+    } else {
+        Unknown0CC = -1;
+    }
+    func_0019B180(D_004A11D0);
+    const char* iconFile = bolts->func_0014B700(mCategory);
+    mFileSlot = SSXApp->m_pAptFE->mBoltFiles.func_0019DA10(mCategory, iconFile, 9, 1, 0);
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharequip", _$_17cFEStateCharEquip);
 #ifdef SKIP_ASM
