@@ -139,6 +139,7 @@ public:
 class cGFPostEventState : public cGameState {
 public:
     cGFPostEventState() { mNextState = 8; }
+    void update();
     void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
@@ -240,6 +241,7 @@ public:
 class cGFSessionTeleportState : public cGameState {
 public:
     cGFSessionTeleportState() { mNextState = 10; }
+    void update();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };

@@ -14,6 +14,10 @@ public:
     virtual bool onGainTransition(bool gained);
     virtual bool onInputBegin(cUIInput* input);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    void onGainFocus(cUIState* state);
+    void onDestroyScreen();
+    void onUpdate();
+    void onInputAlways(cUIInput* input);
 
     /* 0x48 */ cUITemplate_MAP mMap;
 };
