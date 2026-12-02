@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,812 | 58.33% |
+| Matching | 8,814 | 58.34% |
 | Partial | 304 | 2.01% |
-| Not started | 5,991 | 39.66% |
+| Not started | 5,989 | 39.64% |
 | **Total** | **15,107** | |
 
-Code matched: 1,494,616 of 3,330,616 bytes (44.88%).
+Code matched: 1,494,728 of 3,330,616 bytes (44.88%).
 
 ## Per-file summary
 
@@ -204,6 +204,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
+| `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 11 | 0 | 1 | 12 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
@@ -219,7 +220,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 2 | 12 |
 | `fe/fereal` | 9 | 1 | 1 | 11 |
-| `fe/ovstatemission` | 10 | 0 | 1 | 11 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
@@ -1037,6 +1037,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DEB50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB88` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DF028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF378` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF3B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF418` | 1 | 0 | 0 | 1 |
@@ -9922,7 +9923,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DF028`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEPopupScreenPos::getData(int)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_001DF378`
 
@@ -27015,12 +27020,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemission`
 
-10 matching, 0 partial, 1 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_BIGCHALLENGE_START::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cOVState_BIGCHALLENGE_FAIL::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
+| `cOVState_BIGCHALLENGE_START::getChallengeData` | Matching | 99.89% | 72 |
 | `cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.81% | 280 |
 | `cOVState_BIGCHALLENGE_START::onGainTransition(bool)` | Matching | 99.50% | 200 |
 | `cOVState_BIGCHALLENGE_FAIL::onWidgetCreate(cUIThing *)` | Matching | 99.06% | 128 |

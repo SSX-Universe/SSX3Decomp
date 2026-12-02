@@ -16,6 +16,7 @@ public:
     }
     virtual ~cFEPopupScreenPos();
     virtual bool onLoseTransition();
+    virtual void* getData(int index);
 
     /* 0x48 */ int mX; // PSP names
     /* 0x4C */ int mY;

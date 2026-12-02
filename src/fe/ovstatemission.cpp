@@ -59,6 +59,18 @@ void cOVState_BIGCHALLENGE_START::onWidgetCreate(cUIThing* thing)
 #endif
 
 INCLUDE_ASM("fe/ovstatemission", getChallengeData__27cOVState_BIGCHALLENGE_START);
+#ifdef SKIP_ASM
+// The queued big challenge if the front end queued one, else the mission running now.
+void cOVState_BIGCHALLENGE_START::getChallengeData()
+{
+    tMissionMenuQueueEntry* queued = cWScriptMan::TheWScriptMan->MissionMenuQueue.func_0030C820();
+    if (queued) {
+        mMissionId = queued->MissionId;
+    } else {
+        mMissionId = cWScriptMan::TheWScriptMan->LocalMissionId;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetMenu__27cOVState_BIGCHALLENGE_STARTP7cUIMenuUiUi);
 #ifdef SKIP_ASM
