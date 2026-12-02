@@ -6,6 +6,19 @@
 class cQuadTree;
 struct tWPData;
 
+// Which painted layer and region id a query is about. Size 0x4 (names from the PSP build).
+struct tWorldPainterRegionType {
+    tWorldPainterRegionType() {}
+    tWorldPainterRegionType(unsigned int layer, unsigned int id)
+    {
+        m_layer = layer;
+        m_id = id;
+    }
+
+    unsigned int m_layer : 8;
+    unsigned int m_id : 24;
+};
+
 // One painted region (names from the PSP build). Size 0x8.
 struct tWPRegion {
     /* 0x0 */ int m_iRegionType;
