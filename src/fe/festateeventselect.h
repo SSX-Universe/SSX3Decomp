@@ -12,6 +12,7 @@ public:
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual bool onGainTransition(bool gained);
+    virtual bool onInputBegin(cUIInput* input);
 
     /* 0x48 */ cUITemplate_MAP mMap;
 };
