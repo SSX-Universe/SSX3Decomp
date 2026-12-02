@@ -30,9 +30,9 @@ public:
     cPunchFX();
     ~cPunchFX();
     void update();
-    // Unnamed: what cRiderHandler::resetRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
+    // What cRiderHandler::resetRiderFX and renderRiderFX call.
     void reset(); // PSP name
-    void func_002F1510(); // render
+    void render(); // PSP name; placed by the PSP method order (ctor, dtor, reset, update, render)
     /* 0x10 */ t4Vector Unknown10[4];           // sprite positions
     /* 0x50 */ tUnknownPunchColor Unknown50[4]; // sprite colours
     /* 0x90 */ float Unknown90[4];              // sprite sizes
