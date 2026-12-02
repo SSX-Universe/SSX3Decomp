@@ -8,6 +8,13 @@
 class cTrackPath;
 class cAIPath;
 
+// Where a position meets a path (PSP names and layout). Size 0x20.
+struct tPathIntersectInfo {
+    /* 0x00 */ t4Vector Pos;
+    /* 0x10 */ float Param;
+    /* 0x14 */ int NodeID;
+};
+
 enum tPathStartType {
     kPATH_START_Null = 0,
     kPATH_START_Default = 1,

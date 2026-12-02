@@ -9090,6 +9090,7 @@ func_00374440__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori = 0x00374440; //
 __10cBezierMan = 0x00374C90; //type:func
 _$_10cBezierMan = 0x00374CA8; //type:func
 __13cPlayerShadow = 0x003758F8; //type:func
+_$_13cPlayerShadow = 0x00375918; //type:func
 func_00375A00__Fv = 0x00375A00; //type:func
 construct__12cGraphicsMan = 0x00375A08; //type:func
 SetDisplayMode__15cPS2GraphicsManiiiiii = 0x00376468; //type:func

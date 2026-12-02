@@ -34,6 +34,9 @@ class cScriptPlayerEntity;
 class cFocusBox;
 class cWorldIntersectType;
 class cAttachedEmitterFX;
+class cBoltOnFXInterface;
+class cPlayerShadow;
+struct tPathIntersectInfo;
 union tControlCmd;
 
 enum eUberState {
@@ -596,7 +599,7 @@ public:
     /* 0x884 */ bool RenderRider;   // PSP 0x1428
     /* 0x888 */ int SafeRenderTick; // PSP 0x142C
     /* 0x88C */ cAttachedEmitterFX* Unknown88C; // updated by updateSplitMiscFX, rendered by func_00122638
-    /* 0x890 */ void* Unknown890; // passed to func_002ECF78 in updateSplitMiscFX
+    /* 0x890 */ cBoltOnFXInterface* Unknown890; // its vtable pointer is at 0xC4; passed to func_002ECF78 in updateSplitMiscFX
     /* 0x894 */ tRiderLoadList* MdlTexLoader; // PSP 0x1430
     /* 0x898 */ int mRiderLOD; // PSP 0x1434 (const int)
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
@@ -617,12 +620,13 @@ public:
     /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580
     /* 0xAA0 */ cRiderSphereTree* SphereTree; // PSP 0x15C0
     /* 0xAA4 */ int UnknownAA4; // cleared at the start of updateSplit1 (PS2 only)
-    /* 0xAA8 */ char UnknownAA8[0x4];
+    /* 0xAA8 */ cPlayerShadow* mBoarderShadow; // PSP 0x15C4
     /* 0xAAC */ float PatchU; // the ground patch's u and v at the hit (from tIntersectInfo u and v)
     /* 0xAB0 */ float PatchV;
     /* 0xAB4 */ char UnknownAB4[0x4];
     /* 0xAB8 */ cAIPath* AIPath; // PSP name from getAIPath
-    /* 0xABC */ char UnknownABC[0x8];
+    /* 0xABC */ tPathIntersectInfo* AIPathIntersect;    // PSP 0x15D8
+    /* 0xAC0 */ tPathIntersectInfo* TrackPathIntersect; // PSP 0x15DC
     /* 0xAC4 */ bool mPlayingNIS; // PSP 0x15F0
     /* 0xAC8 */ bool mHasTriggeredSpeechEvents; // PSP 0x15F1
     /* 0xACC */ bool mFirstNISAnimPending; // PSP name

@@ -10,7 +10,7 @@ struct t4Matrix;
 // one called are declared.
 class cBeing {
 public:
-    virtual ~cBeing();
+    virtual ~cBeing() {} // inline: ~cRider only restores the vtable (no out-of-line copy in retail)
     virtual const t4Vector& getVelocity();
     virtual bool isIntersecting(tInstanceRecord* instance) const; // PSP signature
     virtual void applyBoost(const t4Vector& boost);
