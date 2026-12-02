@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,511 | 56.34% |
-| Partial | 278 | 1.84% |
-| Not started | 6,318 | 41.82% |
+| Matching | 8,515 | 56.36% |
+| Partial | 277 | 1.83% |
+| Not started | 6,315 | 41.80% |
 | **Total** | **15,107** | |
 
-Code matched: 1,378,960 of 3,330,616 bytes (41.40%).
+Code matched: 1,379,208 of 3,330,616 bytes (41.41%).
 
 ## Per-file summary
 
@@ -44,7 +44,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/musicsys` | 79 | 0 | 6 | 85 |
 | `main/visualeffectsmenu` | 76 | 0 | 4 | 80 |
 | `fe/festatenetmainmenu` | 70 | 5 | 13 | 88 |
-| `render/ps2graphicsman` | 67 | 8 | 55 | 130 |
+| `render/ps2graphicsman` | 68 | 7 | 55 | 130 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `fe/festatenetchallenge` | 69 | 5 | 5 | 79 |
 | `sound/ssxAudio` | 69 | 5 | 9 | 83 |
@@ -867,6 +867,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00179730` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186728` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00186978` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187C10` | 1 | 0 | 0 | 1 |
@@ -1006,6 +1007,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002212C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002217C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00221FA0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00222030` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00222098` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00229F80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233AF0` | 1 | 0 | 0 | 1 |
@@ -1063,6 +1065,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00267468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00270EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00280640` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002808D8` | 1 | 0 | 0 | 1 |
@@ -7712,7 +7715,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00186978`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateEventSelect::onInputBegin(cUIInput *)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00186998`
 
@@ -11280,7 +11287,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00222030`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_SAVEREPLAY::~cOVState_SAVEREPLAY(void)` | Matching | 99.00% | 40 |
 
 ### `_Unknown/func_00222058`
 
@@ -12900,7 +12911,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00270EF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cReplay::initLoad` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00270F18`
 
@@ -28898,7 +28913,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-67 matching, 8 partial, 55 not started (130 total)
+68 matching, 7 partial, 55 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28909,6 +28924,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SetViewportWindow(float, float, float, float, bool)` | Matching | 100.00% | 288 |
 | `cPS2GraphicsMan::GetViewportFOV` | Matching | 100.00% | 24 |
 | `cPS2GraphicsMan::GetViewportPerspective(float &, float &, float &)` | Matching | 100.00% | 48 |
+| `cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat)` | Matching | 100.00% | 144 |
 | `cPS2GraphicsMan::SetTVDisplayFormat(tTVDisplayFormat const &)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::SetScreenBrightness(float)` | Matching | 100.00% | 80 |
 | `cPS2GraphicsMan::InitTextures(int)` | Matching | 100.00% | 72 |
@@ -28964,7 +28980,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SetNewTextureData(int, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, bool)` | Matching | 91.67% | 48 |
 | `cPS2GraphicsMan::func_0037C808` | Matching | 90.00% | 40 |
 | `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
-| `cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat)` | Partial | 88.75% | 144 |
 | `cPS2GraphicsMan::SetTextureMemType(int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_0037CBC8(int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_0037D090(int, int, int, int, int)` | Matching | 87.50% | 32 |
