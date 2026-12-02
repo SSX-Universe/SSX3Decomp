@@ -8,6 +8,7 @@
 #include "common.h"
 #include "bx/bxutil.h"
 #include "eamath.h"
+#include "path/pathsys.h"
 #include "camera/cameraalgorithms.h"
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
@@ -104,15 +105,6 @@ static inline float angleInRadians(const t4Vector& a, const t4Vector& b)
     }
     float c = (a * b) / len;
     return 1.5707964f - EA::Math::fASin(-1.0f <= c ? EA::Math::fMin(c, 1.0f) : -1.0f);
-}
-
-#endif
-
-#ifdef SKIP_ASM
-// kph2cps in the PSP build.
-static inline float kph2cps(float kph)
-{
-    return kph * (100.0f / 3.6f);
 }
 
 #endif

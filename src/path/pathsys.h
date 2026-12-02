@@ -50,6 +50,9 @@ public:
 // Centimetres per second to km/h (a PSP header inline).
 inline float cps2kph(float cps) { return cps * 0.036f; }
 
+// km/h to centimetres per second (a PSP header inline).
+inline float kph2cps(float kph) { return kph * (100.0f / 3.6f); }
+
 // A path's speed limit code in km/h: 1-6 give 20-120, anything else 0 (PSP inline; it takes a tSpeedLimit,
 // whose PS2 values aren't confirmed).
 inline int SpeedLimitConvert(int limit)
