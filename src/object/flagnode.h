@@ -27,6 +27,10 @@ public:
     virtual ~cGridMesh();
     virtual bool IsOk();
     virtual void Update(t3Vector* verts);
+    virtual void unknownSlot4(); // slots 4 and 5: two more Update overloads in the PSP build
+    virtual void unknownSlot5();
+    // slot 6: an Update overload (PSP name); cFlexBridgeNode::setupGrid passes its quad corners, colours and UVs.
+    virtual void Update(t3Vector* verts, struct tARGB* colours, t2Vector* uvs);
 };
 
 // What a script asks for to make a flag (PSP layout).

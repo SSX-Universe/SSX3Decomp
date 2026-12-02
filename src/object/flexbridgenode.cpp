@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/flexbridgenode.h"
+#include "object/flagnode.h"
 #include "intersect/intersectinfo.h"
 #include "intersect/bxnash.h"
 #include "bx/replayframe.h"
@@ -7,6 +8,7 @@
 #include "util/objectinterface.h"
 #include "argb.h"
 #include "eamath.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("object/flexbridgenode", __15cFlexBridgeNodeiP15tInstanceRecordP19tMakeFlexBridgeData);
 #ifdef SKIP_ASM
@@ -60,6 +62,67 @@ cFlexBridgeNode::~cFlexBridgeNode()
 #endif
 
 INCLUDE_ASM("object/flexbridgenode", setupGrid__15cFlexBridgeNode);
+#ifdef SKIP_ASM
+// Builds a two-row grid across the instance's first quad: each row runs from one corner to the next, with
+// the UVs and colours spread the same way, then pads the bounds and lists two triangles per grid cell.
+void cFlexBridgeNode::setupGrid()
+{
+    cGraphicsMan* graphicsMan = cGraphicsMan::TheGraphicsMan;
+    int width = Mesh.Width;
+    int numFaces = (width - 1) * 2;
+    int numVerts = width * 2;
+    GridMesh = graphicsMan->CreateGridMesh(width, 2, 0x20000000);
+    Verts = new ("BridgeVerts", 0x20000000, 0) t4Vector[numVerts];
+    FaceNorms = new ("BridgeNorms", 0x20000000, 0) t4Vector[numVerts];
+    Faces = new ("BridgeFaces", 0x20000000, 0) unsigned char[numFaces * 3];
+    t3Vector verts[4];
+    t2Vector uvs[4];
+    tARGB colours[4];
+    t2Vector* gridUVs = new ("TempBridgeUVs", 0x100, 0) t2Vector[numVerts];
+    tARGB* gridColours = new ("TempBridgeRGBs", 0x100, 0) tARGB[numVerts];
+    graphicsMan->GetMeshQuad(Instance, 0, verts, uvs, colours);
+    for (int i = 0; i < width; i++) {
+        float f = static_cast<float>(i);
+        float step = 1.0f / static_cast<float>(width - 1);
+        Verts[i] = t4Vector(verts[0] + (verts[1] - verts[0]) * f * step, 1.0f);
+        Verts[width + i] = t4Vector(verts[2] + (verts[3] - verts[2]) * f * step, 1.0f);
+        gridUVs[i] = uvs[0] + (uvs[1] - uvs[0]) * f * step;
+        gridUVs[width + i] = uvs[2] + (uvs[3] - uvs[2]) * f * step;
+        gridColours[i].A = 1.0f;
+        gridColours[i].R = colours[0].R + (colours[1].R - colours[0].R) * f * step;
+        gridColours[i].G = colours[0].G + (colours[1].G - colours[0].G) * f * step;
+        gridColours[i].B = colours[0].B + (colours[1].B - colours[0].B) * f * step;
+        gridColours[width + i].A = 1.0f;
+        gridColours[width + i].R = colours[2].R + (colours[3].R - colours[2].R) * f * step;
+        gridColours[width + i].G = colours[2].G + (colours[3].G - colours[2].G) * f * step;
+        gridColours[width + i].B = colours[2].B + (colours[3].B - colours[2].B) * f * step;
+    }
+    GridMesh->Update(verts, gridColours, gridUVs);
+    delete[] gridUVs;
+    delete[] gridColours;
+    tInstanceRecord* instance = Instance;
+    BoundBox.MinPoint = t4Vector(instance->m_fvMin, 1.0f);
+    BoundBox.MaxPoint = t4Vector(instance->m_fvMax, 1.0f);
+    tBoundBox oldBox = BoundBox;
+    t4Vector pad(100.0f, 100.0f, 100.0f, 0.0f);
+    BoundBox.MinPoint -= pad;
+    BoundBox.MaxPoint += pad;
+    nash::Node* node = reinterpret_cast<nash::Node*>(Instance); // starts with the node's links
+    cObjectInterface::getNash()->movenode(nash::instance, node, BoundBox, oldBox);
+    int vert = 0;
+    int index = 0;
+    for (int face = 0; face < numFaces - 1; face += 2) {
+        Faces[index + 0] = vert;
+        Faces[index + 1] = vert + width;
+        Faces[index + 2] = vert + 1;
+        Faces[index + 3] = vert + width;
+        Faces[index + 4] = vert + width + 1;
+        Faces[index + 5] = vert + 1;
+        index += 6;
+        vert++;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flexbridgenode", initSpringNodes__15cFlexBridgeNode);
 #ifdef SKIP_ASM
