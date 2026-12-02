@@ -253,7 +253,7 @@ tLastEventRiderStats* cBEScoreInterface::func_00155270(int rider)
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_00155288);
+INCLUDE_ASM("be/beintscore", func_00155288__17cBEScoreInterfaceii);
 
 INCLUDE_ASM("be/beintscore", getCurrentHighlightLevel__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
