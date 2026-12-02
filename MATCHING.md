@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,622 | 57.07% |
+| Matching | 8,624 | 57.09% |
 | Partial | 292 | 1.93% |
-| Not started | 6,193 | 40.99% |
+| Not started | 6,191 | 40.98% |
 | **Total** | **15,107** | |
 
-Code matched: 1,462,248 of 3,330,616 bytes (43.90%).
+Code matched: 1,464,344 of 3,330,616 bytes (43.97%).
 
 ## Per-file summary
 
@@ -42,8 +42,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 0 | 82 |
 | `sound/musicsys` | 80 | 1 | 4 | 85 |
+| `sound/ssxAudio` | 72 | 6 | 5 | 83 |
 | `main/visualeffectsmenu` | 76 | 0 | 4 | 80 |
-| `sound/ssxAudio` | 70 | 6 | 7 | 83 |
 | `fe/festatenetmainmenu` | 70 | 5 | 13 | 88 |
 | `render/ps2graphicsman` | 68 | 7 | 55 | 130 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
@@ -30489,7 +30489,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-70 matching, 6 partial, 7 not started (83 total)
+72 matching, 6 partial, 5 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30527,6 +30527,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_00289448` | Matching | 99.90% | 40 |
 | `cSSXAudio::InGameInit` | Partial | 99.86% | 664 |
 | `cSSXAudio::SetCurrVolume(eVolumeControl, float)` | Matching | 99.78% | 544 |
+| `cSSXAudio::SetPreset(int)` | Matching | 99.57% | 1080 |
+| `cSSXAudio::MixVolume(int)` | Matching | 99.57% | 1016 |
 | `cSSXAudio::UpdateDuck` | Matching | 99.37% | 696 |
 | `cSSXAudio::FrontEndLoad` | Matching | 99.26% | 544 |
 | `cSSXAudio::DuckVolume(unsigned int, float, float)` | Matching | 99.22% | 568 |
