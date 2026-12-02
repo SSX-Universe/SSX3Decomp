@@ -4,10 +4,11 @@
 #include "common.h"
 #include "ai/rider.h"
 
-// One segment of an air streamer (PSP name). 0x20 bytes; its members aren't laid out yet.
+// One segment of an air streamer (PSP name): the streamer's two edge points. 0x20 bytes.
 struct tAirStreamerSeg {
     tAirStreamerSeg() {}
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ t4Vector l;
+    /* 0x10 */ t4Vector r;
 };
 
 // The streamers behind a rider in the air (PSP name; a member pair in the PSP's cRiderHandler, a base on the
@@ -24,7 +25,11 @@ public:
     void func_002EF6D0(); // update
     void func_002EF950(); // render
     /* 0x04 */ tAirStreamerSeg* StreamBuf;
-    /* 0x08 */ char Unknown08[0x18];
+    /* 0x08 */ int StreamBufHead; // PSP members, at the PSP offset + 4 (the PS2 has the cRider pointer at 0x0)
+    /* 0x0C */ int StreamBufLen;
+    /* 0x10 */ float mVOffset; // texture scroll
+    /* 0x14 */ int mMaxStreamerSegments;
+    /* 0x18 */ char Unknown18[0x8];
 };
 
 #endif /* VISUALFX_AIRSTREAMER_H */

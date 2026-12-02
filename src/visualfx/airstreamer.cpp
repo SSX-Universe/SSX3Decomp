@@ -22,6 +22,15 @@ cAirStreamerFX::~cAirStreamerFX()
 #endif
 
 INCLUDE_ASM("visualfx/airstreamer", func_002EF6A0__14cAirStreamerFX);
+#ifdef SKIP_ASM
+void cAirStreamerFX::func_002EF6A0()
+{
+    mMaxStreamerSegments = ViewIndex >= 0 ? 25 : 18;
+    StreamBufHead = 0;
+    StreamBufLen = 0;
+    mVOffset = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("visualfx/airstreamer", func_002EF6D0__14cAirStreamerFX);
 
