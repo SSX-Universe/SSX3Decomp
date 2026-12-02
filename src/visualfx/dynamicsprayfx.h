@@ -9,7 +9,13 @@
 // One spray emitter's profile: a tParticleData and 0x10 more bytes (stride 0xE8 in the ctor and func_002DF448).
 struct tUnknownSprayProfile {
     /* 0x00 */ tParticleData Data;
-    /* 0xD8 */ char Unknown[0x10];
+    /* 0xD8 */ float Unknown[4]; // [0..2] scale the rider velocity / ground normal in the emitter updates
+};
+
+struct tUnknownSprayD0 {
+    /* 0x00 */ char Unknown00[0x58];
+    /* 0x58 */ int Unknown58;
+    /* 0x5C */ float Unknown5C;
 };
 
 // The snow spray particle profiles (July 17 name, from dynamicsprayfx.cpp and _vt$15cDynamicSprayFX$6cRider;
@@ -18,6 +24,7 @@ struct tUnknownSprayProfile {
 // at 0x0 (its in-charge ctor __15cDynamicSprayFXi builds the cRider at 0x130). 0x130 bytes without cRider.
 class cDynamicSprayFX : virtual public cRider {
 public:
+    virtual ~cDynamicSprayFX();
     // Unnamed: what cRiderHandler::resetRiderFX, updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
     void func_002DF3B0(); // reset
     void func_002DF920(); // update
@@ -33,9 +40,12 @@ public:
     // Unnamed: nudges pos by two random offsets along 0x50 and 0x40 (see docs/unnamed_symbols.md).
     void func_002DE398(t4Vector& pos);
     void func_002E2550();
-    /* 0x04 */ int Unknown04;
+    void func_002E2260(); // updates emitter 9 from the hip skeleton position
+    void func_002E0EE8();
+    void func_002E1F70(); // updates emitter 8
+    /* 0x04 */ float Unknown04;
     /* 0x08 */ char Unknown08[8];
-    /* 0x10 */ int Unknown10;
+    /* 0x10 */ float Unknown10;
     /* 0x14 */ char Unknown14[4];
     /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C;
@@ -43,22 +53,35 @@ public:
     /* 0x24 */ float Unknown24; // a random value in [0.4, 0.5) after func_002E10B8
     /* 0x28 */ cDynamicColourEmitter* Emitters; // ten emitters
     /* 0x2C */ tUnknownSprayProfile* Profiles; // ten, one per emitter
-    /* 0x30 */ char Unknown30[0x10];
+    /* 0x30 */ t4Vector Unknown30;
     /* 0x40 */ t4Vector Unknown40;
     /* 0x50 */ t4Vector Unknown50;
     /* 0x60 */ int Unknown60;
     /* 0x64 */ char Unknown64[0x10];
     /* 0x74 */ int Unknown74;
     /* 0x78 */ int Unknown78;
-    /* 0x7C */ char Unknown7C[4];
+    /* 0x7C */ int* Unknown7C; // skeleton indices
     /* 0x80 */ int Unknown80;
     /* 0x84 */ char Unknown84[0xC];
     /* 0x90 */ t4Vector Unknown90;
-    /* 0xA0 */ char UnknownA0[0x40];
-    /* 0xE0 */ int UnknownE0;
-    /* 0xE4 */ char UnknownE4[0x3C];
+    /* 0xA0 */ t4Vector UnknownA0;
+    /* 0xB0 */ int UnknownB0;
+    /* 0xB4 */ char UnknownB4[4];
+    /* 0xB8 */ float UnknownB8;
+    /* 0xBC */ float UnknownBC;
+    /* 0xC0 */ char UnknownC0[0x10];
+    /* 0xD0 */ tUnknownSprayD0* UnknownD0;
+    /* 0xD4 */ int UnknownD4;
+    /* 0xD8 */ char UnknownD8[8];
+    /* 0xE0 */ float UnknownE0;
+    /* 0xE4 */ char UnknownE4[0xC];
+    /* 0xF0 */ t4Vector UnknownF0; // the last landing position (func_002E23E0)
+    /* 0x100 */ t4Vector Unknown100; // the last landing normal
+    /* 0x110 */ int Unknown110;
+    /* 0x114 */ int Unknown114;
+    /* 0x118 */ char Unknown118[8];
     /* 0x120 */ float Unknown120;
-    /* 0x124 */ int Unknown124; // 1 when the rider's view index is not negative
+    /* 0x124 */ bool Unknown124; // 1 when the rider's view index is not negative
     /* 0x128 */ int Unknown128;
     /* 0x12C */ float Unknown12C;
 };

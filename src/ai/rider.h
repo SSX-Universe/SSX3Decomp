@@ -538,7 +538,8 @@ public:
     /* 0x888 */ int SafeRenderTick; // PSP 0x142C
     /* 0x88C */ cAttachedEmitterFX* Unknown88C; // updated by updateSplitMiscFX, rendered by func_00122638
     /* 0x890 */ void* Unknown890; // passed to func_002ECF78 in updateSplitMiscFX
-    /* 0x894 */ char Unknown894[0x8];
+    /* 0x894 */ char Unknown894[0x4]; // PSP MdlTexLoader (tRiderLoadList*, 0x1430)
+    /* 0x898 */ int mRiderLOD; // PSP 0x1434 (const int)
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
     /* 0x8A0 */ int BoardRootSkelIndex; // PSP 0x143C
     /* 0x8A4 */ int BoardChildSkelIndex; // PSP 0x1440
