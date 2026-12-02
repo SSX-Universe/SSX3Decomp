@@ -1,6 +1,8 @@
 #include "common.h"
 #include "animation/animmodel.h"
 #include "animation/mdfarchive.h"
+#include "ai/rideranim.h"
+#include "render/graphicsman.h"
 #include "bx/replayframe.h"
 #include "bx/memman.h"
 #include "realmem.h"
@@ -31,6 +33,43 @@ cAnimModel::cAnimModel()
 #endif
 
 INCLUDE_ASM("animation/animmodel", _$_10cAnimModel);
+#ifdef SKIP_ASM
+cAnimModel::~cAnimModel()
+{
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    delete[] InvDefaultMatrices;
+    if (ModelRefs != 0) {
+        for (int lod = 0; lod < 4; lod++) {
+            delete[] static_cast<char*>(Unknown040[lod].Unknown04);
+            for (int part = 0; part < NumModelParts; part++) {
+                for (int variant = 0; variant < MaxModelVariants; variant++) {
+                    delete[] ModelRefs[part].ModelLOD[lod].Variants[variant].BlendTable.Table;
+                    graphics->PurgeCharModel(ModelRefs[part].ModelLOD[lod].Variants[variant].Header);
+                    delete[] ModelRefs[part].ModelLOD[lod].Variants[variant].Header;
+                }
+                delete[] ModelRefs[part].ModelLOD[lod].Variants;
+            }
+        }
+    }
+    if (TextureRefs != 0) {
+        for (int i = 0; i < NumTextureRefs; i++) {
+            if (TextureRefs[i].TextureID >= 0) {
+                graphics->RemoveTexture(TextureRefs[i].TextureID);
+            }
+        }
+    }
+    delete[] SkelMatrices;
+    delete[] SkelMatricesScaled;
+    delete[] SkelPoses;
+    delete[] ModelRefs;
+    delete[] PartModelOffset;
+    delete[] MorphChannels;
+    delete[] TextureRefs;
+    delete[] BoneOffset;
+    delete[] static_cast<char*>(BoneQuaternion);
+    delete[] BoneChannelOffset;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", init__10cAnimModelii);
 #ifdef SKIP_ASM
@@ -225,6 +264,30 @@ void cAnimModel::transform(int bone, const tPose* pose)
 #endif
 
 INCLUDE_ASM("animation/animmodel", transform__10cAnimModelPC5tPose);
+#ifdef SKIP_ASM
+// Builds every part's bone poses from its parent's: a part's root bones take the next of the given poses.
+void cAnimModel::transform(const tPose* poses)
+{
+    for (int part = 0; part < NumModelParts; part++) {
+        tMdfBone* bones = ModelRefs[part].Bones;
+        for (int i = 0; i < ModelRefs[part].NumBones; i++) {
+            int bone = i + ModelRefs[part].PartBoneOffset;
+            tMdfBone* boneInfo = &bones[i];
+            const tPose* parent;
+            short parentId = boneInfo->mParentId;
+            if (parentId < 0) {
+                parent = poses++;
+            } else {
+                parent = &SkelPoses[parentId];
+            }
+            tPose local;
+            local.P = getBoneOffset(bone);
+            local.Q = static_cast<t4Vector*>(BoneQuaternion)[bone];
+            SkelPoses[bone] = *parent * local;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", buildSkelMatrices__10cAnimModel);
 #ifdef SKIP_ASM

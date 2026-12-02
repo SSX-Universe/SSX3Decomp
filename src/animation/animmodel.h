@@ -56,13 +56,29 @@ inline void tPose::rotate(const t4Vector& axis, float angle)
 struct tMdfModelHeader;
 struct tMdfBone;
 
-// One variant of a level of detail (PSP names; only the first two members are declared). Size 0x10.
+struct tMdfBlendedMatrixComponent;
+
+// PSP names and layout. Size 0xC.
+struct tMdfBlendedMatrix {
+    /* 0x0 */ int m_iNumMatrices;
+    /* 0x4 */ tMdfBlendedMatrixComponent* m_matrixList;
+    /* 0x8 */ int m_iMatrixId;
+};
+
+// PSP names and layout. Size 0x8.
+struct tBlendedMatrixTable {
+    /* 0x0 */ int NumEntries;
+    /* 0x4 */ tMdfBlendedMatrix* Table;
+};
+
+// One variant of a level of detail (PSP names). Size 0x10.
 struct tModelPartVariant {
     /* 0x0 */ tMdfModelHeader* Header;
     /* 0x4 */ char* Data;
-    /* 0x8 */ char Unknown8[0x8];
+    /* 0x8 */ tBlendedMatrixTable BlendTable;
 };
 class cBxReplayFrame;
+struct tTextureRef; // ai/rideranim.h
 
 // A point attached to one of a part's bones (no source name). Size 0x10.
 struct tUnknownHotSpot {
@@ -78,9 +94,17 @@ struct tModelPartData {
 };
 
 // One bone of a model part (PSP debug layout; only the name is declared). Size 0x50.
-struct tMdfBone {
+struct tMdfBone { // PSP names. Size 0x50.
     /* 0x00 */ char mName[16];
-    /* 0x10 */ char Unknown10[0x40];
+    /* 0x10 */ short mParentPartId;
+    /* 0x12 */ short mParentId;
+    /* 0x14 */ unsigned short mChanMask;
+    /* 0x16 */ short mFlipSourceChanID;
+    /* 0x18 */ unsigned char mFlipQuat[4];
+    /* 0x1C */ char mPadTo16ByteAlign[4];
+    /* 0x20 */ float mOffset[4];
+    /* 0x30 */ float mQuaternion[4];
+    /* 0x40 */ float mFlipOffsetScale[4];
 };
 
 // One part of a model, with four levels of detail. Size 0x58; PSP names.
@@ -170,7 +194,7 @@ public:
     /* 0x060 */ int NumTextureFiles; // PSP 0x6C0
     /* 0x064 */ const void* TextureFiles[50];
     /* 0x12C */ int NumTextureRefs; // PSP names
-    /* 0x130 */ void* TextureRefs; // tTextureRef* on the PSP
+    /* 0x130 */ tTextureRef* TextureRefs;
     /* 0x134 */ char Unknown134[0xC];
     /* 0x140 */ t4Vector ScaleVect;
     /* 0x150 */ unsigned long AllEnabledPartsMask; // 64-bit
