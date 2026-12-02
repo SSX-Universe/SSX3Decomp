@@ -78,6 +78,8 @@ struct tActiveAvalancheNode {
     tUnknownAvalancheFrameData getFrameData(float currTime);
     // Moves the node to currTime; false when it's no longer playing.
     bool update(float currTime);
+    // Draws the node history as lines (PSP name).
+    void renderLines();
 
     /* 0x000 */ int m_lastKeyFrame;
     /* 0x010 */ t4Vector m_lastKeyFramePosition;

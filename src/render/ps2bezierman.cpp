@@ -163,7 +163,7 @@ void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n)
             verts[i].R = 0x80;
             verts[i].A = 0x80;
         }
-        graphics->UnknownVirtual73(n, verts, 0);
+        graphics->RenderLineStrip(n, verts, 0);
     }
     for (int column = 0; column < n; column++) {
         for (int i = 0; i < n; i++) {
@@ -178,7 +178,7 @@ void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n)
             verts[i].R = 0x80;
             verts[i].A = 0x80;
         }
-        graphics->UnknownVirtual73(n, verts, 0);
+        graphics->RenderLineStrip(n, verts, 0);
     }
 }
 #endif
