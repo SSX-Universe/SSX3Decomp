@@ -48,6 +48,15 @@ inline void tUnknownCrowd3DSection::remove(tResourceID id)
 }
 
 INCLUDE_ASM("object/crowdman3d", __11cCrowdMan3d);
+#ifdef SKIP_ASM
+cCrowdMan3d::cCrowdMan3d()
+{
+    TheCrowdMan3d = this;
+    for (int i = 0; i < 5; i++) {
+        Sections[i].func_003442E0();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/crowdman3d", _$_11cCrowdMan3d);
 #ifdef SKIP_ASM

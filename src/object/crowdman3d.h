@@ -9,8 +9,19 @@
 class cReplayFramePtr;
 class cMeshAnimFrame;
 
+// A resource ID that starts out invalid (the section's first member to be constructed).
+struct tInvalidResourceID : tResourceID {
+    tInvalidResourceID() { m_ID = 0xFFFFFFFF; }
+    tInvalidResourceID& operator=(const tResourceID& id)
+    {
+        m_ID = id.m_ID;
+        return *this;
+    }
+};
+
 // One crowd instance of a block (no source name). Size 0x8.
 struct tUnknownCrowd3DInstance {
+    tUnknownCrowd3DInstance() { Id.m_ID = 0xFFFFFFFF; }
     /* 0x0 */ tResourceID Id;
     /* 0x4 */ int TextureFrame; // the random flip texture it is drawn with
 };
@@ -18,7 +29,7 @@ struct tUnknownCrowd3DInstance {
 // The part of a block that a replay frame keeps (no source name). Size 0x10C.
 struct tUnknownCrowd3DSectionState {
     /* 0x000 */ int NumInstances;
-    /* 0x004 */ tResourceID InstanceId; // the instance whose model and materials the block uses
+    /* 0x004 */ tInvalidResourceID InstanceId; // the instance whose model and materials the block uses
     /* 0x008 */ unsigned int ModelIndex; // the model resource's index; 0xFFFFFFFF when the block is free
     /* 0x00C */ tUnknownCrowd3DInstance Instances[32];
 };
@@ -28,6 +39,7 @@ struct tUnknownCrowd3DSectionState {
 // docs/unnamed_symbols.md).
 class tUnknownCrowd3DSection : public tUnknownCrowd3DSectionState {
 public:
+    tUnknownCrowd3DSection() { func_003442E0(); }
     ~tUnknownCrowd3DSection() { func_00344348(); }
 
     void func_003442E0();                       // empties the block
