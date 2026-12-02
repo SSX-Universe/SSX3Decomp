@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,791 | 58.19% |
-| Partial | 302 | 2.00% |
-| Not started | 6,014 | 39.81% |
+| Matching | 8,794 | 58.21% |
+| Partial | 303 | 2.01% |
+| Not started | 6,010 | 39.78% |
 | **Total** | **15,107** | |
 
-Code matched: 1,490,520 of 3,330,616 bytes (44.75%).
+Code matched: 1,490,936 of 3,330,616 bytes (44.76%).
 
 ## Per-file summary
 
@@ -1206,14 +1206,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00284878` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00284880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002849C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00290F58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00291430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296E18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297498` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002980B0` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_002992D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029AB08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B7E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B960` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0029DBB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E560` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E570` | 1 | 0 | 0 | 1 |
@@ -13960,7 +13964,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00290F58`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::SetCurTrickPower(cRider *, float)` | Matching | 100.00% | 120 |
 
 ### `_Unknown/func_00290FD0`
 
@@ -14168,7 +14176,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002980B0`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::ResetAttachedSounds` | Partial | 84.18% | 136 |
 
 ### `_Unknown/func_002989A8`
 
@@ -14184,7 +14196,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002992D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::TurboOff(cRider *)` | Matching | 97.22% | 144 |
 
 ### `_Unknown/func_00299368`
 
@@ -14288,7 +14304,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0029DBB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::BigChallengeFailed(bool)` | Matching | 97.37% | 152 |
 
 ### `_Unknown/func_0029E438`
 

@@ -97,6 +97,20 @@ struct tAudioMix {
 // The mix preset file's name, "data/config/mix.inf" (unnamed).
 extern const char* D_004A3560;
 
+class tInstanceRecord;
+
+// A sound attached to a world instance (PSP layout; bool is a word here). Size 0x30.
+struct tAttachSoundStruct {
+    /* 0x00 */ bool used;
+    /* 0x04 */ tInstanceRecord* inst;
+    /* 0x08 */ int mesh;
+    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x10 */ float pos[4]; // t4Vector in the PSP build
+    /* 0x20 */ int patch;
+    /* 0x24 */ int handle;
+    /* 0x28 */ char Unknown28[0x8];
+};
+
 class cSSXAudio {
 public:
     // Retail's constructor has virtual bases (a cSoundSys at 0x7768), which are not modelled yet: inCharge is
@@ -378,7 +392,7 @@ public:
     /* 0x59E0 */ int Unknown59E0; // a sound bank handle
     /* 0x59E4 */ int Unknown59E4; // while above 0, ResetAudioVariables stops that sound
     /* 0x59E8 */ bool mNeedLift[6]; // PSP 0x1D0
-    /* 0x5A00 */ char Unknown5A00[0x5A0];
+    /* 0x5A00 */ tAttachSoundStruct AttachedSounds[30]; // PSP 0x1E0
     /* 0x5FA0 */ cWorldPainterQuery* mpAmbienceQuery[2]; // PSP name; per view
     /* 0x5FA8 */ char Unknown5FA8[0x8];
     /* 0x5FB0 */ bool mSFXPaused;
@@ -386,15 +400,16 @@ public:
     /* 0x5FB8 */ char Unknown5FB8[0x8];
     /* 0x5FC0 */ signed char Unknown5FC0; // InGameInit sets 50
     /* 0x5FC4 */ int Unknown5FC4;
-    /* 0x5FC8 */ char Unknown5FC8[0xC];
+    /* 0x5FC8 */ char Unknown5FC8[0x8];
+    /* 0x5FD0 */ int Unknown5FD0; // cleared with Unknown5FD4 when a big challenge fails
     /* 0x5FD4 */ int Unknown5FD4; // while either of these is set, func_0028D630 ignores music codes
     /* 0x5FD8 */ int Unknown5FD8;
     /* 0x5FDC */ int mUberSpinHandle; // PSP 0x7B8
     /* 0x5FE0 */ char Unknown5FE0[0x8];
     /* 0x5FE8 */ short mBoostBarFlash[2]; // per view: set to 0x1000 by BoostBar for a local human rider
     /* 0x5FEC */ char Unknown5FEC[0x88];
-    /* 0x6074 */ float Unknown6074; // the fade time it stops with
-    /* 0x6078 */ int Unknown6078;
+    /* 0x6074 */ float mCurTrickPower[2]; // per view (SetCurTrickPower); ResetAudioVariables also stops a sound
+                                          // with view 0's as the fade time
     /* 0x607C */ char Unknown607C[0x4];
     /* 0x6080 */ float mLastWipeoutRecoverPercent[2]; // PSP 0x860
     /* 0x6088 */ int Unknown6088; // set while func_0028F5B8 has paused the sound effects
@@ -487,6 +502,7 @@ public:
     int func_00289448(); // the monitor callback func_00289400 posts
     void StopTone(float fadeTime); // _Unknown/StopTone
     void ResetAttachedSounds();
+    void TurboOff(class cRider* rider); // PSP name
     void func_0028D988(cRider* rider, tWPInGameData* data); // sound/ssxmusic
     // Unnamed speech tests and state (sound/ssxSpeech); see docs/unnamed_symbols.md.
     int func_0029F0A0();

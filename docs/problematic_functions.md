@@ -1530,3 +1530,4 @@ Tried: dividing by 130 (62%, a real div.s), the reciprocal literal (81.9%).
 Same logic (skip key -1, walk the sorted chain, unlink the matching key, stop once past it). Retail re-reads `*link`
 when stepping (`v0 = *link; link = &v0->mHashLink`) and branches into the compare first. Tried:
 `link = &(*link)->mHashLink` (73%), a `for` loop with the early exit first (53%); the `while` kept is closest.
+| _Unknown/func_002980B0 | `ResetAttachedSounds__9cSSXAudio` | 84.21% | equivalent | Same loop over AttachedSounds[30] (stop the handle and clear `used` when it is 1). Our build reverses the loop into a down-counter with a pointer at 0x5A00; retail steps a byte offset from `this` up to 0x5A0 and loads with the 0x5A00 displacement. Tried int, unsigned and `<= 29` loop bounds. |

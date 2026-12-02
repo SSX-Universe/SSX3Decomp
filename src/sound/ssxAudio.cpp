@@ -679,10 +679,10 @@ void cSSXAudio::ResetAudioVariables()
         WipeoutSlideEnd(cAudioInterface::getAI()->getRider(i));
         WipeoutTumbleEnd(cAudioInterface::getAI()->getRider(i));
     }
-    Unknown6074 = 0.0f;
-    Unknown6078 = 0;
+    mCurTrickPower[0] = 0.0f;
+    mCurTrickPower[1] = 0.0f;
     if (Unknown59E4 > 0) {
-        (*Unknown118)->BANKMONITOR_StopHandle(Unknown59E0, Unknown6074, MONITOR_BANK);
+        (*Unknown118)->BANKMONITOR_StopHandle(Unknown59E0, mCurTrickPower[0], MONITOR_BANK);
         Unknown59E4 = 0;
     }
 }
