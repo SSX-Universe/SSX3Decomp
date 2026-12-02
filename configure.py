@@ -133,6 +133,17 @@ def static_init_units() -> Set[str]:
 STATIC_INIT_UNITS = static_init_units()
 
 
+# Units compiled with other flags than the game's (obj/current only: the linked build uses their asm).
+# shape/cmn is EA's C shape library, built without $gp-relative small data: retail addresses its globals and
+# strings absolutely (lui/addiu), where the game's -G8 default would use $gp.
+UNIT_CFLAGS = {"src/shape/cmn/": " -G0"}
+
+
+def unit_cflags(src_paths) -> str:
+    return "".join(flags for prefix, flags in UNIT_CFLAGS.items()
+                   if any(str(s).replace("\\", "/").startswith(prefix) for s in src_paths))
+
+
 def cpp_current_rule(src_paths) -> str:
     """The rule for a C++ unit's -DSKIP_ASM object: cpp_ee_as_sti for a unit with a static_inits.txt entry
     (its object's static initialiser names get rewritten), plain cpp_ee_as for everything else."""
@@ -419,7 +430,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
             if dual_objects:
                 t = build(entry.object_path, entry.src_paths, "cpp", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
-                      out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                      out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
                     link_copy(entry, t)
             else:

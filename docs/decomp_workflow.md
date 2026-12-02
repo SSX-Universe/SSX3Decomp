@@ -236,6 +236,9 @@ example, when you replace a stub header they included).
   the build compiler is SN V1.36 patched to fire its `vec_mark` peephole (scripts/patch_vecmark.py), as
   EA's compiler did. Retail then keeps only the loop's `li N; li -1` setup. decomp.me's compiler isn't
   patched, so its scratches still show the loop; trust `check_func.py`. See docs/notes/compiler_versions.md.
+- **shape/cmn is built with -G0.** EA's C shape library addresses its globals and strings absolutely (lui/addiu),
+  not through $gp. configure.py's `UNIT_CFLAGS` adds `-G0` to those units' obj/current objects. Write plain
+  globals and strings there, without section attributes. The linked build uses their asm, so it doesn't change.
 - **Static initialisers get random names.** GCC 2.95 names a unit's initialiser
   `__static_initialization_and_destruction_0` and its stubs `_GLOBAL_$I$`/`$D$<file><random>`, so objdiff
   can't pair them with retail's `func_` placeholders. To decompile one, add a line `<unit> <initialiser>

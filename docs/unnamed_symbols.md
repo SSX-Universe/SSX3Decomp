@@ -682,3 +682,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 ## render/ps2graphicsman garbage list (2026-12-02, w6)
 - func_003865D8(node, head) pushes a node onto a list (next at +8) and func_003865E8(list) deletes every node through its virtual destructor. The node (tUnknownGarbageNode: int at 0, vptr at 4, mNext at 8; the base chain only reproduces the vptr at 4) is the PS2 cGarbageMan, the base of cGridMesh (cPS2GridMesh Unknown008 starts with mNext); the PSP cGarbageMan::Trash/Purge are the likely names but the PS2 versions take the list explicitly, so they keep placeholders.
+
+## shape/cmn/unpackf name strings (2026-12-02, w3)
+- `kUnpackedName` (D_004956E0, "unShp") and `kDxtName` (D_004956E8, "undxt"): file statics of shape/cmn/unpackf.cpp, the allocation names SHAPE_unpack passes to SHAPE_memalloc. Descriptive placeholders; no PSP or prototype name found.

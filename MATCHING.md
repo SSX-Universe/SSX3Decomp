@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,515 | 56.36% |
-| Partial | 277 | 1.83% |
-| Not started | 6,315 | 41.80% |
+| Matching | 8,518 | 56.38% |
+| Partial | 278 | 1.84% |
+| Not started | 6,311 | 41.78% |
 | **Total** | **15,107** | |
 
-Code matched: 1,379,208 of 3,330,616 bytes (41.41%).
+Code matched: 1,380,664 of 3,330,616 bytes (41.45%).
 
 ## Per-file summary
 
@@ -325,6 +325,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
+| `shape/cmn/unpackf` | 3 | 1 | 1 | 5 |
 | `ui/uiscrollbar` | 4 | 0 | 1 | 5 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
@@ -29903,7 +29904,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/unpackf`
 
-0 matching, 0 partial, 5 not started (5 total)
+3 matching, 1 partial, 1 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SHAPE_unpack` | Matching | 99.90% | 832 |
+| `undxtpack(const void*, void*, int, int, int)` | Matching | 99.12% | 456 |
+| `hasAlpha(const void*, int, int)` | Matching | 97.62% | 168 |
+| `decodeAlpha(unsigned int*, int, const unsigned char*, int)` | Partial | 83.12% | 744 |
 
 ### `sound/asyncsys`
 
