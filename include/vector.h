@@ -422,7 +422,7 @@ inline t4Vector& operator*=(t4Vector& a, float scale)
 inline t4Vector& operator/=(t4Vector& a, float divisor)
 {
     int bits;
-    asm volatile("mfc1 %1, %3\n"
+    asm("mfc1 %1, %3\n"
                  "qmtc2.ni %1, $vf3\n"
                  "vdiv Q, $vf0w, $vf3x\n"
                  "lqc2 $vf4, %2\n"
