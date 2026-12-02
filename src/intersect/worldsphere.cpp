@@ -145,9 +145,49 @@ float func_003300F8(const t4Vector& a, const t4Vector& b)
 }
 #endif
 
-INCLUDE_ASM("intersect/worldsphere", func_00330128);
+INCLUDE_ASM("intersect/worldsphere", func_00330128__FRC8t4VectorN20);
+#ifdef SKIP_ASM
+t4Vector func_00330128(const t4Vector& a, const t4Vector& b, const t4Vector& p)
+{
+    t4Vector toPoint = p - a;
+    t4Vector edge = b - a;
+    t4Vector dir = !edge;
+    float t = dir * toPoint;
+    float length = ~edge;
+    if (t <= 0.0f) {
+        return a;
+    }
+    if (length <= t) {
+        return b;
+    }
+    t4Vector point = a + dir * t;
+    return point;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphere", edgeSphereCollision__C12cWorldSphereRC8t4VectorN21);
+#ifdef SKIP_ASM
+bool cWorldSphere::edgeSphereCollision(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2) const
+{
+    t4Vector closest;
+    t4Vector tri[3] = { p0, p1, p2 };
+    for (int i = 0; i < 3; i++) {
+        closest = func_00330128(tri[i], tri[(i + 1) % 3], cen);
+        t4Vector offset = cen - closest;
+        if (~offset < rad) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphere", isIntersectingPlane__C12cWorldSphereRC8t4VectorT1Rf);
-
+#ifdef SKIP_ASM
+bool cWorldSphere::isIntersectingPlane(const t4Vector& normal, const t4Vector& point, float& dist) const
+{
+    float offset = func_003300F8(normal, point);
+    dist = normal * cen + offset;
+    return fabsf(dist) < rad;
+}
+#endif

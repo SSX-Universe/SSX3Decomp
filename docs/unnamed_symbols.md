@@ -603,6 +603,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - ui/uipair: `D_004A5A58` is a cUISoundInterface object that cUIPair::onInput uses when the engine has no sound interface.
 - intersect/worldsphere: `func_003300F8(a, b)` returns minus the four-component dot product of its vectors (the plane offset
   of a normal and a point); only cWorldSphere::isIntersectingPlane (0x330360) calls it.
+- intersect/worldsphere: `func_00330128(a, b, p)` (0x330128) returns the point of the segment a-b closest to p; only cWorldSphere::edgeSphereCollision calls it.
 - `func_003512C0__12cInstanceManG11tResourceID` (0x003512C0, _Unknown): cInstanceMan lookup by tResourceID, tried by cReplayFramePtr::readReplayInstance before the world resource (placeholder).
 - fe/festatecharsetup: `D_00440F78` is const char*[10], the face picture name of each character ("mobyface", "kaoriface", ...), used by the cheat character select constructor. `D_004A13B0` is the small-data string "%.1f" that cFEStateCharSelect::updateWidget formats the stats with.
 - cFECustom::Unknown0C is set to 9 by the character select before it pushes the profile load (mProfileLaunchScreen in the PSP build, by its place).
