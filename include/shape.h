@@ -58,6 +58,11 @@ void* SHAPE_unpack(void* shape);
 SHAPE* SHAPE_locatez(void* file, const char* name);
 // Copies the 4-character name of image index into name (PSP name, shape/cmn/shpsubs).
 char* SHAPE_name(const void* file, int index, char* name);
+// Bounds-checked pointer to image index of a shape file (its Offset entry); 0 past ImageCount (shape/cmn/shpsubs, unnamed).
+void* func_003B3CD8(void* file, unsigned int index);
+// Walks a shape chain (SHAPE next offsets) to the first shape of type 0x69 and returns its data (just past the header),
+// or 0 when the chain ends or the flag 0x10 of that shape is clear (shape/cmn/shpsubs, unnamed).
+void* func_003B3D40(const SHAPE* shape);
 // Finds a shape in a shape file by its name.
 SHAPE* SHAPE_locate(void* file, const char* name);
 // Maps a pixel format (bits per pixel: 4, 8, 0xF, 0x10, 0x20 and a few others) to a type number, and a shape to
