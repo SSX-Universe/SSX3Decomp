@@ -62,16 +62,21 @@ struct tIntersectInfo;
 class cRailModifier : public cRailLink, public cRailModifierState {
 public:
     cRailModifier(const tAddRailData& data, tInstanceRecord* instance);
+    cRailModifier(cBxReplayFrame* data);
+    virtual ~cRailModifier();
     // PSP name and signature (the same arguments as cFlexRailNode::splineIntersect).
     void splineIntersect(const t4Vector& pos, const t4Vector& min, const t4Vector& max, unsigned int flags, bool& hit,
                          float& dist, tIntersectInfo* info);
     void update();
     void updateBoundBox();
+    void buildXform();
+    void getInvMat(t4Matrix& mat);
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x40 */ tInstanceRecord* Instance;
     /* 0x44 */ nash::Node* Node; // the rail's node in the collision octree
-    /* 0x48 */ char Unknown48[0x48];
+    /* 0x48 */ char Unknown48[0x8];
+    /* 0x50 */ t4Matrix XForm; // the inverse of the instance's (or mesh's) world transform
 };
 
 #endif /* OBJECT_RAILMODIFIER_H */
