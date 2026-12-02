@@ -197,9 +197,10 @@ void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* segment, cons
             x1 = x2;
             x2 = x1 * kTopSplit + x3 * kBottomSplit;
             lastp = splineEval(segment->m_fmBasisMat, x2);
+            float probe = ~(lastp - pos);
             dist0 = dist1;
             dist1 = dist2;
-            dist2 = ~(lastp - pos);
+            dist2 = probe;
             lastt = x2;
             lastd = dist2;
         } else {
@@ -207,9 +208,10 @@ void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* segment, cons
             x2 = x1;
             x1 = x2 * kTopSplit + x0 * kBottomSplit;
             lastp = splineEval(segment->m_fmBasisMat, x1);
+            float probe = ~(lastp - pos);
             dist3 = dist2;
             dist2 = dist1;
-            dist1 = ~(lastp - pos);
+            dist1 = probe;
             lastt = x1;
             lastd = dist1;
         }
