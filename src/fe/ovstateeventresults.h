@@ -28,6 +28,7 @@ class cOVState_FINAL_STANDINGS : public cOVState {
 public:
     cOVState_FINAL_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
     virtual ~cOVState_FINAL_STANDINGS();
+    virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* thing);

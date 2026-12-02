@@ -15,6 +15,8 @@
 #include "ui/uistatestack.h"
 #include "ui/uithing.h"
 #include "ui/uimenu.h"
+#include "ui/uitext.h"
+#include "bx/appman.h"
 #include "ui/uiinput.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
@@ -135,6 +137,43 @@ void func_001E7920() {}
 #endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onUpdate__24cOVState_FINAL_STANDINGS);
+#ifdef SKIP_ASM
+// Online: hides the help text once chat arrives, and every 30 frames hides the chat box while disconnected.
+// When the overlay timeout expires it moves on to the next overlay.
+void cOVState_FINAL_STANDINGS::onUpdate()
+{
+    cOVState::onUpdate();
+    if (cGameComm::instance) {
+        if (cGameComm::instance->mConnected) {
+            if (func_0020A4E0()) {
+                cUIThing* help = mpScreen->getObjectByHashName(GetHashValue32("helptext"));
+                if (help) {
+                    help->setVisible(false);
+                }
+                cUIThing* helps = mpScreen->getObjectByHashName(GetHashValue32("helptexts"));
+                if (helps) {
+                    helps->setVisible(false);
+                }
+            }
+        }
+        if (TheAppMan->TimerTick % 30 == 0 && !cGameComm::instance->mConnected) {
+            cUIThing* group = mpScreen->getObjectByHashName(GetHashValue32("ChatGroup"));
+            if (group) {
+                group->setVisible(false);
+            }
+            cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("chatText")));
+            if (text) {
+                text->setUnicodeStringByID(GetHashValue32("kT_POPUP235Chat"));
+            }
+        }
+        if (cGameComm::instance->isOverlayTimeout()) {
+            cGameComm::instance->mOverlayTimeout = -1;
+            cOVStateManager::mMiscData = 8;
+            cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateeventresults", onInputBegin__24cOVState_FINAL_STANDINGSP8cUIInput);
 #ifdef SKIP_ASM
