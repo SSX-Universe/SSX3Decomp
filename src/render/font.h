@@ -47,12 +47,15 @@ public:
     void text(float x, float y, const unsigned short* str);
     void vtextf(float x, float y, const char* format, char* args);
     void textf(float x, float y, const char* format, ...);
+    void textf(float x, float y, float scaleX, float scaleY, const char* format, ...);
     void centertext(float x, float y, const char* str);
     // Copies src into dest, shortened to fit width at scale (unnamed; see docs/unnamed_symbols.md).
     void func_00392680(const unsigned short* src, unsigned short* dest, int max, float scale, float width) const;
     void vcentertextf(float x, float y, const char* format, char* args);
+    void centertextf(float x, float y, const char* format, ...);
     void righttext(float x, float y, const char* str);
     void vrighttextf(float x, float y, const char* format, char* args);
+    void righttextf(float x, float y, const char* format, ...);
     // Width of str drawn at the given scale; fills rect with its bounds if rect isn't null.
     float textExtent(float scaleX, float scaleY, const char* str, tRect* rect, bool shadow) const;
     float textExtent(float scaleX, float scaleY, const unsigned short* str, tRect* rect, bool shadow) const;
@@ -95,6 +98,7 @@ public:
         } while (low < high);
         return MissingGlyph;
     }
+    void setColor(const tARGB& colour) { Color = colour; }
     void setScale(float x, float y)
     {
         Scale.x = BaseScale.x * x;

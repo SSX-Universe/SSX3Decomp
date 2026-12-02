@@ -1442,3 +1442,16 @@ and merges the Q store / updateOrientationImplicit / doChangeFakie tail of the f
 - `buildXform__13cRailModifier` (95.83%): same instructions; the pointer temporaries of the parent-chain loop (matrix temps at
   sp+0x30/0x70/0xD0) are allocated to different registers (t4/a6 instead of a6/a5). Tried: local `xform` pointer, the scaled
   offset declared before/after the copy (the order in the file fixes the stack layout).
+## fe/debugfe: `update__16cDebugMenuScreen` (98.9%)
+Same instructions and control flow, same frame; only register choices differ in two cases. Playlist (case 11): retail
+keeps `this + 0x8000` in s0 across the bxAudio() calls (and the first call's count in s1); ours recomputes the base
+into a1 after each call. Network (case 12): retail holds the interface in a2 and builds `&networkOpt` after the first
+store; ours uses a1 and hoists the address. Tried: a `count` local (helped: 96.6% to 96.7%), the up/down skips as
+`(x +/- n + 15) % 15` (retail's folded 26/27/29), `bool` locals for the mNetConnState tests (retail tests them with
+`xori`), numAI read before getMaxAIRiders, and a peeled `for` for the event retry (all needed for 98.9%).
+
+## fe/debugfe: `draw__16cDebugMenuScreen` (99.6%)
+Matches except one call target: retail calls the cFont textf copy at 0x1DC990 (`func_001DC990`), one of five identical
+copies of the varargs inlines (docs/proto_linkonce_matches.txt), while textf__5cFontffPCce already names the 0x21D160
+copy. Waits on a naming or match_rules decision for duplicate linkonce copies. The colours are `200 * (1 / 255.0f)`
+and `100 * (1 / 255.0f)` (the PSP's 200 / 255 is one ulp lower).

@@ -44,7 +44,7 @@ public:
     bool isRivalChallengePlayed(int rider, eBEPeakID peak, bool isTime) const;
     void setRivalChallengePlayed(int rider, eBEPeakID peak, bool isTime, bool played);
     void setLastHub(int rider, eBELocationID hub);
-    int isFirstTimeWC(int rider) const;
+    bool isFirstTimeWC(int rider) const;
     int isFirstTimeOnTrack(int rider, eBELocationID location) const;
     void setFirstTimeOnTrack(bool firstTime, int rider, eBELocationID location) const;
     void setIsFirstTimeWC(int rider, bool value);

@@ -405,7 +405,7 @@ public:
     // Whether a location on the peak has been visited (0x1523E8; see docs/unnamed_symbols.md).
     bool func_001523E8(eBEPeakID peak);
 
-    /* 0x000 */ int bFirstTimeWorldCircuit; // PSP 0x19 (cBECharProfileDB), a bool there
+    /* 0x000 */ bool bFirstTimeWorldCircuit; // PSP 0x19 (cBECharProfileDB)
     /* 0x004 */ tBEProfileCollectBits mCollectibles[23][1]; // by location; there is one kind
     /* 0x118 */ tBEMissionFlags mMissions[88];
     /* 0x278 */ unsigned int bPeak1RivalPtsChallengePlayed : 1;

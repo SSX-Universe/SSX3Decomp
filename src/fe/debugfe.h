@@ -28,6 +28,7 @@ struct tLocationInfo {
 class cTrackFileMan {
 public:
     void scanLocations();
+    void scanTrackIndex(const char* indexFile);
     // Marks the sections found in the big file; false if it couldn't be read.
     bool checkLocation(int count, cWorld::tWorldSectionScan* sections, const char* bigFile);
     bool checkLocation(const char* file, const char* bigFile);
@@ -56,8 +57,11 @@ public:
     cBackgroundMan();
     ~cBackgroundMan();
     bool loadImages();
-    // Makes that image the active one, or none (-1) if it is out of range; returns true (unnamed).
-    bool func_0017AC98(int image);
+    void renderImage();
+    int getActiveImage() { return miActiveImage; } // PSP inline
+    // Makes that image the active one, or none (-1) if it is out of range; returns true.
+    bool setActiveImage(int image);
+    int getNumImages() { return miNumImage; } // PSP inline
 
     /* 0x00 */ int* mpiImageTID;
     /* 0x04 */ int miNumImage;
@@ -94,8 +98,13 @@ public:
 class cDebugMenuScreen : public cDebugScreen {
 public:
     cDebugMenuScreen();
+    virtual void update();
     int getMaxAIRiders(eBEGamePath path, eBEGameMode mode, eBEGameEvent event);
     void setGamePath(int path);
+    // Unnamed: in a network game, connects to the other test machine (its address depends on this machine's own),
+    // waits for the channel, then starts the game session and VoIP. It doesn't use this.
+    void func_0017D0A8();
+    virtual void draw();
 
     // PSP names. The PS2 has no CurrentBoard, CurrentBoardTexture, CurrentMissionIdx or CurrentMovie.
     /* 0x0004 */ cTrackFileMan TrackFileMan;
@@ -282,6 +291,7 @@ public:
     cDebugLobbyScreen();
     virtual ~cDebugLobbyScreen();
     virtual void update();
+    virtual void draw();
     void func_0017DB18(); // unnamed; the last step of update
     void func_0017D6F0(online::Event* event); // unnamed; the page's response to a lobby event
     // Unnamed: run for lobby event 0xEF. Sets up a two-player network race and opens the channel to the
@@ -400,10 +410,6 @@ public:
     /* 0x20 */ int BoxTID;
     /* 0x24 */ cHeartBeat HeartBeat;
 };
-
-// Unnamed: in a network game, connects to the other test machine (its address depends on this machine's own),
-// waits for the channel, then starts the game session and VoIP. The debug menu's update calls it.
-void func_0017D0A8();
 
 // The debug lobby page while it exists (unnamed; the constructor sets it and the destructor clears it).
 extern cDebugLobbyScreen* D_004A4E90;

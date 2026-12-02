@@ -185,6 +185,8 @@ public:
     // Members found by their callers passing the instance or their own this (argument types provisional, from
     // the registers read).
     void func_0025BC48(int unknown0);
+    // Unnamed: the text for a lobby error code (two codes have their own text, the rest print the code).
+    cBXString func_00260E50(int error);
     void func_0025A650();
     void func_0025E420(int unknown0, int unknown1, int unknown2);
     void func_0025FA48(int unknown0);
@@ -295,14 +297,14 @@ public:
     /* 0x70 */ cBXString Unknown70[4]; // their names
     /* 0x80 */ const char* Unknown80; // the current room's name
     /* 0x84 */ char* Unknown84;
-    /* 0x88 */ char Unknown88[0x4];
+    /* 0x88 */ const char* Unknown88; // the challenge race's game name (the debug lobby shows it)
     /* 0x8C */ cBXString Unknown8C; // the challenger's text (cFEStateChallengeReceivedPopup)
     /* 0x90 */ char Unknown90[0x8];
     /* 0x98 */ cBXString Unknown98; // the player being challenged; also the buddy presence text
     /* 0x9C */ char Unknown9C[0xC];
     /* 0xA8 */ unsigned int UnknownA8; // the challenge's two IP addresses (the host connects to 0xAC)
     /* 0xAC */ unsigned int UnknownAC;
-    /* 0xB0 */ char UnknownB0[0x4];
+    /* 0xB0 */ int UnknownB0; // the challenge race's seed (the debug lobby shows it)
     /* 0xB4 */ bool UnknownB4; // this machine hosts the challenge race
     /* 0xB8 */ tUnknownPlayerStats UnknownB8; // this player's record
     /* 0xCC */ tUnknownPlayerStats UnknownCC; // the challenged player's record (func_001AFA60)

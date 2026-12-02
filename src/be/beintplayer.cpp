@@ -82,7 +82,7 @@ void cBENewPlayerInterface::defaultCtrl()
 
 INCLUDE_ASM("be/beintplayer", isFirstTimeWC__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::isFirstTimeWC(int rider) const
+bool cBENewPlayerInterface::isFirstTimeWC(int rider) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
