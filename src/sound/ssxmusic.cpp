@@ -16,6 +16,7 @@
 #include "main/ssxapp.h"
 #include "main/gamemodeman.h"
 #include "bx/hashname.h"
+#include "visualfx/renderstateman.h"
 
 // Unnamed small data (gp+0x530 and gp+0x534).
 extern int D_004A3620;
@@ -246,6 +247,113 @@ bool cSSXAudio::func_0028D960()
 #endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028D988__9cSSXAudioP6cRiderP13tWPInGameData);
+#ifdef SKIP_ASM
+// Reacts to a world painter music trigger (the data of the 0x625C queries). A trigger of the same type and value
+// as the last one (0x6264, 0x6268) does not restart its music or speech.
+void cSSXAudio::func_0028D988(cRider* rider, tWPInGameData* data)
+{
+    if (!data) {
+        return;
+    }
+    int update = 1;
+    switch (data->Type()) {
+    case -1:
+        if (Unknown6264 == 1 || Unknown6264 == 2) {
+            update = cAudioInterface::bxAudio()->func_0028D7D8(rider);
+        }
+        Unknown6270 = 1;
+        break;
+    case 0: {
+        if (rider != GetFocusRider(-1)) {
+            return;
+        }
+        int value = data->Value();
+        if (value == 0) {
+            cMusicSys* music = GetMusicSys();
+            if (!Unknown0530) {
+                func_0028CF98(0, 0, -1, 0);
+            } else {
+                music->unknownSlot4(value);
+            }
+        } else if (value == 11) {
+            if (!func_002A42C8()) {
+                if (Unknown6270 && func_0028DEF0(11)) {
+                    GetMusicSys()->unknownSlot4(11);
+                    (*Unknown118)->MONITOR_Create(0x7D0, MUSIC_CALLBACK(func_0028E088), 0, 0, mUseDJSpeech ? 1 : 0, 0,
+                                                  0);
+                    if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                        if (!Unknown5790) {
+                            (*Unknown118)->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 0, 0, 0, 0);
+                        } else {
+                            (*Unknown118)->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 1, 0, 0, 0);
+                        }
+                    }
+                    Unknown6270 = 0;
+                }
+            } else if (Unknown6270 && func_0028DEF0(11)) {
+                if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                    func_0028DF18(0);
+                }
+                Unknown6270 = 0;
+            }
+        } else if (value == 13) {
+            if (func_0028DEF0(13)) {
+                if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                    if (!func_002A42C8()) {
+                        Unknown5750 = 1;
+                    }
+                }
+                GetMusicSys()->unknownSlot4(13);
+            }
+        } else if (value == 14 || value == 15) {
+            if (func_0028DEF0(value)) {
+                if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                    if (!func_002A42C8()) {
+                        Unknown575C = value;
+                        Unknown5758 = 1;
+                        Unknown5740 = 1;
+                    }
+                }
+            }
+        } else if (value == 16 || value == 17) {
+            if (func_0028DEF0(value)) {
+                if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                    if (!func_002A42C8()) {
+                        Unknown575C = value;
+                        Unknown5758 = 1;
+                        Unknown5740 = 1;
+                    }
+                }
+            }
+        } else if (value == 18) {
+            if (func_002A4040() && !func_002A42C8() && Unknown6270 && func_0028DEF0(18)) {
+                if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                    func_0028DF18(0);
+                }
+                Unknown6270 = 0;
+            }
+        } else if (value == 42) {
+            if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                GetMusicSys()->unknownSlot3(42);
+            }
+        } else {
+            GetMusicSys()->unknownSlot4(value);
+        }
+        break;
+    }
+    case 1:
+        func_0028D630(data->Value(), rider);
+        break;
+    case 2:
+        func_0028D740(data->Value(), rider);
+        break;
+    }
+    if (update) {
+        Unknown6264 = data->Type();
+        Unknown6268 = data->Value();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxmusic", func_0028DEF0__9cSSXAudioi);
 #ifdef SKIP_ASM
