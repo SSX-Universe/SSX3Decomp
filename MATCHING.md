@@ -11,12 +11,12 @@ Snapshot as of 2026-12-02.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,510 | 56.33% |
+| Matching | 8,511 | 56.34% |
 | Partial | 278 | 1.84% |
-| Not started | 6,319 | 41.83% |
+| Not started | 6,318 | 41.82% |
 | **Total** | **15,107** | |
 
-Code matched: 1,378,920 of 3,330,616 bytes (41.40%).
+Code matched: 1,378,960 of 3,330,616 bytes (41.40%).
 
 ## Per-file summary
 
@@ -948,6 +948,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DF5C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF630` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF6A0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DF6E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF8E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF988` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFAA0` | 1 | 0 | 0 | 1 |
@@ -9515,7 +9516,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DF6E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetSSXWorld::~cFEStateNetSSXWorld(void)` | Matching | 99.00% | 40 |
 
 ### `_Unknown/func_001DF710`
 
