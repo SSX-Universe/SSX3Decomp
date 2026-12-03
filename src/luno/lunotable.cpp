@@ -3,6 +3,7 @@
 #include "luno/lunotable.h"
 #include "luno/lunofunc.h"
 #include "replay/frameptr.h"
+#include "cfm_sav.h"
 
 INCLUDE_ASM("luno/lunotable", writeToReplayFrame__CQ24luno9cLunoFuncP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
@@ -310,7 +311,15 @@ void luno::cLunoVar::readFromReplayFrame(cBxReplayFrame* frame, const char* scri
 }
 #endif
 
+#ifdef SKIP_ASM
+const luno::cLunoVar D_004C9098;
+#endif
+
 INCLUDE_ASM("luno/lunotable", func_00225DE8);
+#ifdef SKIP_ASM
+// The static initialiser and destroyer, which GCC builds from cfm_sav.h's colours and D_004C9098. Its
+// symbol and its two stubs (func_002267F0, func_00226810) get these names through config/static_inits.txt.
+#endif
 
 INCLUDE_ASM("luno/lunotable", init__Q24luno9cLunoFuncPCci);
 #ifdef SKIP_ASM
@@ -377,5 +386,11 @@ luno::cLunoTableEntry::~cLunoTableEntry()
 #endif
 
 INCLUDE_ASM("luno/lunotable", func_002267F0);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
 
 INCLUDE_ASM("luno/lunotable", func_00226810);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$D$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
