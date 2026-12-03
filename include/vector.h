@@ -233,9 +233,17 @@ struct tQuaternion : public tquat {
     }
 };
 
-// The inverse rotation (PSP tquat::invert): x, y and z negated. The PSP returns a tQuaternion; returning a tquat
-// built from one matches better here (alignRiderAxis, cHandplantMotion::init, cWipeoutControl::updateLaunch).
-inline tquat tquat::invert() const { return tQuaternion(w, -x, -y, -z); }
+// The inverse rotation (PSP tquat::invert): x, y and z negated. The PSP returns a tQuaternion; a tquat filled w
+// first matches better here (cWipeoutControl::updateLaunch, cHandplantMotion::init).
+inline tquat tquat::invert() const
+{
+    tquat result;
+    result.w = w;
+    result.x = -x;
+    result.y = -y;
+    result.z = -z;
+    return result;
+}
 
 // The quaternion product, in VU0 macro code.
 inline tquat tquat::operator*(const t4Vector& q) const
@@ -1087,10 +1095,9 @@ struct tPose {
     // The inverse pose (PSP tPose::invert): the inverse rotation, and the position turned back by it and negated.
     tPose invert() const
     {
-        tQuaternion q = static_cast<const tquat&>(Q).invert();
         tPose result;
-        result.P = -q.xform(P - t4Vector::Origin) + t4Vector::Origin;
-        result.Q = q;
+        result.Q = static_cast<const tquat&>(Q).invert();
+        result.P = -static_cast<const tquat&>(result.Q).xform(P - t4Vector::Origin) + t4Vector::Origin;
         return result;
     }
     // PSP tPose::operator==: the rotation, then the position.
