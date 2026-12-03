@@ -12,8 +12,8 @@ Snapshot as of 2026-12-03.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,878 | 58.77% |
-| Partial | 307 | 2.03% |
-| Not started | 5,922 | 39.20% |
+| Partial | 308 | 2.04% |
+| Not started | 5,921 | 39.19% |
 | **Total** | **15,107** | |
 
 Code matched: 1,509,224 of 3,330,616 bytes (45.31%).
@@ -816,6 +816,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00140720` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140728` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140730` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00140738` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00140918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140C68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140C70` | 1 | 0 | 0 | 1 |
@@ -5955,7 +5956,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00140738`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRiderState::cRiderState(void)` | Partial | 77.89% | 304 |
 
 ### `_Unknown/func_00140868`
 

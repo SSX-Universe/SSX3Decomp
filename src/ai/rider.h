@@ -125,6 +125,12 @@ struct tOpponentInfo {
 
 // A value that moves toward a target (PSP layout). Size 0xC.
 struct cSlider {
+    cSlider() // PSP has it out of line
+    {
+        Terminus = 0.0f;
+        Value = 0.0f;
+        Rate = 0.0f;
+    }
     // Slides towards terminus at rate (PSP cSlider::RateSlide(float, float); inline on the PS2).
     void RateSlide(float terminus, float rate)
     {
