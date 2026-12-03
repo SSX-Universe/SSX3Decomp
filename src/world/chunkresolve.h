@@ -104,8 +104,12 @@ struct tLightRecord {
     /* 0x20 */ t3Vector m_fvColor;
     /* 0x2C */ t3Vector m_fvDirection;
     /* 0x38 */ t3Vector m_fvWorldPos;
-    /* 0x44 */ char Unknown44[0x20];
+    /* 0x44 */ t3Vector m_fvMin;
+    /* 0x50 */ t3Vector m_fvMax;
+    /* 0x5C */ float Unknown5C; // unnamed in the PSP build; at or above it a spot light is at full strength
+    /* 0x60 */ float Unknown60; // unnamed in the PSP build; below it a spot light gives nothing
     /* 0x64 */ char m_cDecayRate;
+    /* 0x65 */ char m_cDropOff;
 };
 
 // Turns the offsets in a loaded world chunk into pointers. Only the members used by decompiled code are

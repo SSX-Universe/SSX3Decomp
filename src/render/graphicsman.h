@@ -152,6 +152,27 @@ enum eGMFilterMode {
 
 struct tMdfModelHeader;
 
+// x to the integer power n (PSP name; out of line there).
+inline float ipowf(float x, int n)
+{
+    if (x == 0.0f) {
+        return 0.0f;
+    }
+    if (n < 0) {
+        x = 1.0f / x;
+        n = -n;
+    }
+    float result = 1.0f;
+    while (n != 0) {
+        if (n & 1) {
+            result *= x;
+        }
+        n >>= 1;
+        x *= x;
+    }
+    return result;
+}
+
 class cGraphicsMan {
 public:
     // Makes the matrix's weights those of a near-equal matrix in the history, or adds it.
@@ -406,6 +427,51 @@ public:
     virtual void UnknownVirtual119();
     virtual void PlatformPurgeTextures(); // slot 120 (PSP name, the last two cGraphicsMan virtuals)
     virtual void PlatformUploadTextures(); // slot 121 (PSP name): what UploadTextures calls
+
+    // Light falloff helpers (PSP names; inlined into cWorldLightMan::GetIntensity on the PS2).
+    static float getIntensityInv(float invDistance, int decayRate)
+    {
+        invDistance *= 100.0f;
+        if (invDistance < 1.0f) {
+            switch (decayRate) {
+            case 1:
+                return invDistance;
+            case 2:
+                return invDistance * invDistance;
+            case 3:
+                return invDistance * invDistance * invDistance;
+            }
+        }
+        return 1.0f;
+    }
+    static float calcLightPowf(float x, int n)
+    {
+        switch (n) {
+        case 0:
+            return 1.0f;
+        case 1:
+            return x;
+        case 2:
+            return x * x;
+        case 3:
+            return x * x * x;
+        case 4:
+            return x * x * x * x;
+        }
+        return ipowf(x, n);
+    }
+    static float adjustDistanceIntensity(float maxDistance, float distance)
+    {
+        const float fadeEnd = 5000.0f;
+        const float fadeStart = fadeEnd * 0.75f;
+        if (maxDistance < fadeEnd) {
+            return 1.0f;
+        }
+        if (distance <= fadeStart) {
+            return 1.0f;
+        }
+        return 1.0f - (distance - fadeStart) * (1.0f / (fadeEnd - fadeStart));
+    }
 
     // Creates the platform graphics manager.
     static cGraphicsMan* construct();

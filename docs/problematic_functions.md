@@ -1579,3 +1579,15 @@ chained assignment in both directions.
 - **Tried:** the inverse in a named local (76.07%), getFrameRoot used straight in the product (89.24%), the second
   inverse in a local (98.19%), hip declared first (99.01%). `getBoneQuaternion` returning a const reference
   (99.05%) beats a copy (98.52%), and the if form of the clip choice gives retail's movn (the ?: gives movz).
+
+## visualfx/worldlightman: GetIntensity__14cWorldLightManRC8t4VectorRC12tLightRecord (99.48%)
+
+- **Best:** 99.48% (`scripts/check_func.py visualfx/worldlightman GetIntensity__14cWorldLightManRC8t4VectorRC12tLightRecord`).
+- **Differs:** one register. On the point-light path retail keeps distanceScale in $f6, ours in $f5 (three
+  instructions). The spot path matches. The trailing nop is padding.
+- **Shape:** the PSP build calls cGraphicsMan::adjustDistanceIntensity, getIntensityInv and calcLightPowf (plus
+  ipowf); the PS2 inlines all four (render/graphicsman.h). Retail multiplies by 1/(fadeEnd - fadeStart) and uses
+  the >= spelling of the cosine tests.
+- **Tried:** the PSP single-expression intensity (99.31%), split multiplies (99.44%), a separate decay local
+  (99.31%), function-scope temporaries (97.64%), point case before spot (53.15%), early-return point case (99.48%),
+  single-exit calcLightPowf (95.55%) and ipowf (93.74%).

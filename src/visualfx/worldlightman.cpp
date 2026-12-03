@@ -3,6 +3,7 @@
 #include "visualfx/renderstateman.h"
 #include "visualfx/worldlightman.h"
 #include "render/irradiance.h"
+#include "render/graphicsman.h"
 #include "eamath.h"
 #include "world/chunkresolve.h"
 #include "main/ssxapp.h"
@@ -208,6 +209,45 @@ void cWorldLightMan::IntersectLights(const t4Vector& position, cOverlapList* ove
 #endif
 
 INCLUDE_ASM("visualfx/worldlightman", GetIntensity__14cWorldLightManRC8t4VectorRC12tLightRecord);
+#ifdef SKIP_ASM
+float cWorldLightMan::GetIntensity(const t4Vector& position, const tLightRecord& light)
+{
+    float distance;
+    float invDistance;
+    float cosAngle;
+    switch (light.m_eLightType) {
+    case eNEWLight_Directional:
+        return light.m_fRGBIntensity;
+    case eNEWLight_Spot:
+        if (CalcLightDist(&position, &light, &distance, &invDistance, &cosAngle)) {
+            if (cosAngle >= light.Unknown60) {
+                float distanceScale = cGraphicsMan::adjustDistanceIntensity(light.m_fMaxDistance, distance);
+                float intensity = cGraphicsMan::getIntensityInv(invDistance, light.m_cDecayRate) * light.m_fIntensity *
+                                  distanceScale;
+                if (cosAngle >= light.Unknown5C) {
+                    intensity *= cGraphicsMan::calcLightPowf(cosAngle, light.m_cDropOff);
+                } else {
+                    intensity *= cGraphicsMan::calcLightPowf(light.Unknown5C, light.m_cDropOff);
+                    intensity *= (cosAngle - light.Unknown60) / (light.Unknown5C - light.Unknown60);
+                }
+                return light.m_fRGBIntensity * intensity;
+            }
+        }
+        return 0.0f;
+    case eNEWLight_Point:
+        if (CalcLightDist(&position, &light, &distance, &invDistance, 0)) {
+            float distanceScale = cGraphicsMan::adjustDistanceIntensity(light.m_fMaxDistance, distance);
+            float intensity = cGraphicsMan::getIntensityInv(invDistance, light.m_cDecayRate);
+            intensity = intensity * light.m_fIntensity * distanceScale;
+            return light.m_fRGBIntensity * intensity;
+        }
+        return 0.0f;
+    case eNEWLight_Ambient:
+        return 0.0f;
+    }
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("visualfx/worldlightman", CalcLightDist__14cWorldLightManPC8t4VectorPC12tLightRecordPfN23);
 #ifdef SKIP_ASM
