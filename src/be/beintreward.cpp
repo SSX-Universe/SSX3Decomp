@@ -1429,7 +1429,7 @@ void cBERewardInterface::awardUserCash(int profile, int character, unsigned int 
         for (int i = 0; i < 3; i++) {
             owned[i] = isTrophyOwned(profile, character, i, kTROPHY_EARNINGS);
         }
-        econ->func_00150A90(profile, character, cash);
+        econ->addMoney(profile, character, cash);
         D_004A1260 = calculateNextEarningsLevel(profile, character);
         for (int peak = 0; peak < 3; peak++) {
             if (!owned[peak] && isTrophyOwned(profile, character, peak, kTROPHY_EARNINGS)) {
@@ -1437,7 +1437,7 @@ void cBERewardInterface::awardUserCash(int profile, int character, unsigned int 
             }
         }
     } else {
-        econ->func_00150A90(profile, character, cash);
+        econ->addMoney(profile, character, cash);
     }
 }
 #endif

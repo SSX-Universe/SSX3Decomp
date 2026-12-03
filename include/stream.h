@@ -16,7 +16,7 @@ void STREAM_cancelrequest(int handle, int request);
 unsigned char* STREAM_get(int handle);
 void STREAM_release(int handle, void* chunk);
 // Unnamed; nonzero when the queued file has been read to its end (see docs/unnamed_symbols.md).
-int func_003E1530(int handle);
+int STREAM_isendofstream(int handle);
 
 #ifdef __cplusplus
 }

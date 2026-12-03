@@ -4,6 +4,6 @@
 // EA realcore synchronous tasks (C library).
 extern "C" void SYNCTASK_run(int unknown);
 // Unnamed library function (the PSP build calls sceKernelCheckCallback in its place).
-extern "C" void func_003E5398(int unknown);
+extern "C" void THREAD_yield(int unknown);
 
 #endif /* SYNCTASK_H */

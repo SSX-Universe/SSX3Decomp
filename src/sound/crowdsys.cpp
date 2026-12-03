@@ -280,7 +280,7 @@ void cCrowdSys::func_002A6D78(const char* configName, const char* level, int num
     clearData();
     for (int i = 0; i < numInstances; i++)
         mInstances[i].mBank = bank;
-    tUnknownConfigFile file(configName, 0x100);
+    FileParser file(configName, 0x100);
     file.rewind();
     if (file.func_002A7BF8("GLOBAL"))
         func_002A7040(file);
@@ -306,9 +306,9 @@ void cSSXAudio::func_002A6F38()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A7040__9cCrowdSysR18tUnknownConfigFile);
+INCLUDE_ASM("sound/crowdsys", func_002A7040__9cCrowdSysR10FileParser);
 #ifdef SKIP_ASM
-void cCrowdSys::func_002A7040(tUnknownConfigFile& file)
+void cCrowdSys::func_002A7040(FileParser& file)
 {
     char value[0x200];
     while (!file.func_002A7F90()) {
@@ -317,19 +317,19 @@ void cCrowdSys::func_002A7040(tUnknownConfigFile& file)
             char name[0x200];
             sprintf(name, "TRICK%d", i + 1);
             if (strcasecmp(key, name) == 0) {
-                file.func_002A7FF8(key, value);
+                file.AssignString(key, value);
                 CrowdData[i].mTrick.func_002A4C28(value, 0);
                 break;
             }
             sprintf(name, "FALL%d", i + 1);
             if (strcasecmp(key, name) == 0) {
-                file.func_002A7FF8(key, value);
+                file.AssignString(key, value);
                 CrowdData[i].mFall.func_002A4C28(value, 0);
                 break;
             }
             sprintf(name, "ANTICIPATE%d", i + 1);
             if (strcasecmp(key, name) == 0) {
-                file.func_002A7FF8(key, value);
+                file.AssignString(key, value);
                 CrowdData[i].mAnticipate.func_002A4C28(value, 0);
                 break;
             }

@@ -35,19 +35,19 @@ class cSndPlayOpts;
 
 // The reader of CROWD.INF (no source name). Its methods are one-function _Unknown units. The size is only
 // an upper bound from cCrowdSys::func_002A6D78's frame.
-class tUnknownConfigFile {
+class FileParser {
 public:
-    tUnknownConfigFile(const char* name, int unknown);
-    ~tUnknownConfigFile();
+    FileParser(const char* name, int unknown);
+    ~FileParser();
     bool func_002A7BF8(const char* section);        // finds a section
     char* func_002A7DA0();                          // the next key
     char* func_002A7B08();                          // the next section's name, or 0
     bool func_002A7C68(const char* name);           // finds a section by name
     void func_002A7A20();                           // resets the cursor (unnamed)
     bool func_002A7F90();                           // at the end of the section
-    bool func_002A7FF8(const char* key, char* out); // copies a key's string value; false if the key isn't there
+    bool AssignString(const char* key, char* out); // copies a key's string value; false if the key isn't there
     void func_002A8070(const char* key, float* out); // a key's number value
-    void func_002A80D8(const char* key, int* out);  // a key's integer value
+    void AssignInt(const char* key, int* out);  // a key's integer value
     void rewind() { mCursor = mStart; }
 
     /* 0x000 */ int Unknown000;
@@ -126,7 +126,7 @@ public:
     void func_002A6D18(); // updates every instance
     // Creates the instances and reads the "GLOBAL" and level sections of the config file.
     void func_002A6D78(const char* configName, const char* level, int numInstances, int bank);
-    void func_002A7040(tUnknownConfigFile& file); // reads the current section
+    void func_002A7040(FileParser& file); // reads the current section
     void func_002A7468();                         // opens a level of play options
     int func_002A7678(int unknown);               // plays on the options' viewport's instance and closes them
     // Frees the loaded files and clears the intensity levels' numbers.

@@ -274,7 +274,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
         mLastVolume = Vol;
         SNDSYS_entercritical();
         if (requested == -1) {
-            func_003B9920(mHandle);
+            SNDseqstop(mHandle);
         } else {
             SNDseqvol(mHandle, Vol);
         }
@@ -347,7 +347,7 @@ void cBankMonitorInstance::RestartSound(cBankMonitor* monitor)
         monitor->OPTS_VolControl(mVolControl);
         monitor->OPTS_Vol(0);
         SNDSYS_entercritical();
-        mHandle = func_003B9A00(monitor->OPTS_Current(), mRestartBank, mRestartPatch, -1);
+        mHandle = SNDMIDI_play(monitor->OPTS_Current(), mRestartBank, mRestartPatch, -1);
         SNDSYS_leavecritical();
         monitor->OPTS_Close();
         break;
@@ -591,7 +591,7 @@ cBankMonitorInstance* cBankMonitor::BANKMONITOR_Create(int handle, int vol, eMon
             SNDstop(handle);
             break;
         case MONITOR_MIDI:
-            func_003B9920(handle);
+            SNDseqstop(handle);
             break;
         }
     }

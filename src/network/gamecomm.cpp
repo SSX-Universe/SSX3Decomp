@@ -413,7 +413,7 @@ int cGameComm::readPacket(int type, void* pData, int size)
     if (mError) {
         return 0;
     }
-    func_00257CD8();
+    updateReadQueue();
     tGameCommQueue& queue = mReadQueue[type];
     if (!queue.empty()) {
         tGameCommPacket* packet = queue.mQueue[queue.mTail++ % 32];
@@ -435,10 +435,10 @@ int cGameComm::readPacket(int type, void* pData, int size)
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_00257CD8__9cGameComm);
+INCLUDE_ASM("network/gamecomm", updateReadQueue__9cGameComm);
 #ifdef SKIP_ASM
 // Moves the packets the comm system has received into their queues, until one doesn't fit.
-void cGameComm::func_00257CD8()
+void cGameComm::updateReadQueue()
 {
     while (!mError) {
         if (!mPacketCache) {

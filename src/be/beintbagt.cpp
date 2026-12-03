@@ -135,17 +135,17 @@ tAIAnimID cBEBAGTInterface::getGrabAnim(int aiIndex, int grab) const
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_001500F8__C16cBEBAGTInterfaceii);
+INCLUDE_ASM("be/beintbagt", getGrabCycleAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
-int cBEBAGTInterface::func_001500F8(int aiIndex, int grab) const
+int cBEBAGTInterface::getGrabCycleAnim(int aiIndex, int grab) const
 {
     return D_0045AEB8[grab].Unknown02;
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_00150118__C16cBEBAGTInterfaceii);
+INCLUDE_ASM("be/beintbagt", getGrabName__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
-int cBEBAGTInterface::func_00150118(int aiIndex, int grab) const
+int cBEBAGTInterface::getGrabName(int aiIndex, int grab) const
 {
     return D_0045AEB8[grab].Unknown04;
 }
@@ -167,9 +167,9 @@ int cBEBAGTInterface::func_00150158(int aiIndex, int grab) const
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_00150178__C16cBEBAGTInterfaceii);
+INCLUDE_ASM("be/beintbagt", getTweakName__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
-int cBEBAGTInterface::func_00150178(int aiIndex, int grab) const
+int cBEBAGTInterface::getTweakName(int aiIndex, int grab) const
 {
     return D_0045AEB8[grab].Unknown0A;
 }

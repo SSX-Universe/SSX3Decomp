@@ -139,7 +139,7 @@ void cMoviePlayer::syncPlay()
         }
         D_004A5B80->DrawFrame();
         SYNCTASK_run(0);
-        func_003E5398(0);
+        THREAD_yield(0);
         if (m_pPlayer->IsTimeForDecode()) {
             m_pVd->CompleteDraw();
             mpCurrFrame = m_pPlayer->GetFrame(m_pPlayer->GetGoalFrame());

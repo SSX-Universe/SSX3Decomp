@@ -24082,11 +24082,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBAGTInterface::func_0014FFB8(int, int, int) const` | Matching | 97.22% | 144 |
 | `cBEBAGTInterface::func_00150048(int, int, int) const` | Matching | 97.22% | 144 |
 | `cBEBAGTInterface::getGrabAnim(int, int) const` | Matching | 87.50% | 32 |
-| `cBEBAGTInterface::func_001500F8(int, int) const` | Matching | 87.50% | 32 |
-| `cBEBAGTInterface::func_00150118(int, int) const` | Matching | 87.50% | 32 |
+| `cBEBAGTInterface::getGrabCycleAnim(int, int) const` | Matching | 87.50% | 32 |
+| `cBEBAGTInterface::getGrabName(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getTweakAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::func_00150158(int, int) const` | Matching | 87.50% | 32 |
-| `cBEBAGTInterface::func_00150178(int, int) const` | Matching | 87.50% | 32 |
+| `cBEBAGTInterface::getTweakName(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::func_0014FF90(int, int, int *) const` | Partial | 79.00% | 40 |
 
 ### `be/beintbolt`
@@ -24155,7 +24155,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEEconInterface::getMoney(int) const` | Matching | 100.00% | 96 |
 | `cBEEconInterface::getTotalMoneyEarned(int, eBECharacters) const` | Matching | 100.00% | 56 |
 | `cBEEconInterface::getTotalMoneyEarned(int) const` | Matching | 100.00% | 96 |
-| `cBEEconInterface::func_00150A90(int, int, int)` | Matching | 100.00% | 80 |
+| `cBEEconInterface::addMoney(int, int, int)` | Matching | 100.00% | 80 |
 | `cBEEconInterface::func_00150AE0(int, int)` | Matching | 100.00% | 104 |
 | `cBEEconInterface::reduceMoney(int, eBECharacters, unsigned int)` | Matching | 100.00% | 64 |
 | `cBEEconInterface::getPeakPass(int, eBECharacters, eBEPeakID, bool)` | Matching | 100.00% | 152 |
@@ -28642,7 +28642,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::updateCmdQueue` | Matching | 99.03% | 456 |
 | `cGameComm::readPacket(int, void *, int)` | Matching | 98.44% | 256 |
 | `cGameComm::writePacket(int, void const *, int)` | Matching | 98.42% | 256 |
-| `cGameComm::func_00257CD8` | Matching | 98.26% | 232 |
+| `cGameComm::updateReadQueue` | Matching | 98.26% | 232 |
 | `cGameComm::sendPauseCmd(bool)` | Matching | 98.21% | 224 |
 | `cGameComm::setCommError` | Matching | 98.15% | 216 |
 | `cGameComm::gameExit` | Matching | 98.12% | 232 |
@@ -31037,7 +31037,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCrowdSys::func_002A7468` | Matching | 100.00% | 528 |
 | `tUnknownCrowdInstance::func_002A68B0(cBankMonitorInstance *, float)` | Matching | 99.98% | 240 |
 | `tUnknownCrowdInstance::func_002A6848` | Matching | 99.96% | 104 |
-| `cCrowdSys::func_002A7040(tUnknownConfigFile &)` | Matching | 99.19% | 640 |
+| `cCrowdSys::func_002A7040(FileParser &)` | Matching | 99.19% | 640 |
 | `cCrowdSys::func_002A6D78(char const *, char const *, int, int)` | Matching | 99.02% | 448 |
 | `tUnknownCrowdInstance::func_002A64A0(int)` | Matching | 98.99% | 424 |
 | `tUnknownCrowdInstance::func_002A6648(int)` | Matching | 98.99% | 424 |

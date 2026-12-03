@@ -330,7 +330,7 @@ public:
     void func_0029D290();
     void func_0029AB40();
     void UpdateLandedUber();
-    void func_0029CCA8();
+    void UpdateTimedEvent();
     void UpdateTone();
     void func_0029D370(); // PS2 only: UpdateTone calls it once the tone ends (see docs/unnamed_symbols.md)
     void InitSoundLevels(eGameAudioStates state);

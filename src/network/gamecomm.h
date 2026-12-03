@@ -112,7 +112,7 @@ public:
     // Unnamed (see docs/unnamed_symbols.md).
     bool func_00258160(void* pData, int size);
     void func_002583A8(unsigned int address, int seconds);
-    void func_00257CD8(); // see docs/unnamed_symbols.md
+    void updateReadQueue(); // see docs/unnamed_symbols.md
     void asyncWrite(void* pData, int size);
     void asyncWriteUpdate();
     // Sends a packet, or queues it; false when it could not be taken. (No player IDs on the PS2.)

@@ -401,7 +401,7 @@ void cGame::load()
         setPreloadState(10);
         do {
             updateState();
-            func_003E5398(0);
+            THREAD_yield(0);
         } while (!isPreloadedStateReady());
         if (cGameComm::instance) {
             cGameComm::instance->syncWait();
@@ -450,7 +450,7 @@ void cGame::loadTrack()
     while (!SectionMan->isLoaded(location)) {
         SectionMan->update();
         World->update();
-        func_003E5398(0);
+        THREAD_yield(0);
     }
     World->m_pWorldCache->m_StreamMan.limitBandWidth(true);
     gCamTriggerMan.loadTriggersIfNotStreaming("|" + worldName + ".cam");

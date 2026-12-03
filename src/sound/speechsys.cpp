@@ -223,7 +223,7 @@ INCLUDE_ASM("sound/speechsys", func_002B0088__15cSpeechInstanceiii);
 #ifdef SKIP_ASM
 void cSpeechInstance::func_002B0088(int index, int unknown1, int unknown2)
 {
-    tUnknownConfigFile file(D_004A37B0, 0x100);
+    FileParser file(D_004A37B0, 0x100);
     if (file.func_002A7C68(reinterpret_cast<const char*>(unknown1))) {
         file.func_002A7A20();
         char value[0x100];
@@ -233,11 +233,11 @@ void cSpeechInstance::func_002B0088(int index, int unknown1, int unknown2)
         while (!file.func_002A7F90()) {
             char* key = file.func_002A7DA0();
             if (strcasecmp("BIGFILE", key) == 0) {
-                file.func_002A7FF8("BIGFILE", bigFile);
+                file.AssignString("BIGFILE", bigFile);
                 D_004A37B4->mStreamSys->func_002AAB98(mStream, bigFile);
             }
             if (strcasecmp("BASEPATH", key) == 0) {
-                file.func_002A7FF8("BASEPATH", mBasePath);
+                file.AssignString("BASEPATH", mBasePath);
                 sprintf(value, "%sheaders.big", mBasePath);
                 if (!func_002AFD40(1, value, index, unknown1))
                     break;
@@ -249,7 +249,7 @@ void cSpeechInstance::func_002B0088(int index, int unknown1, int unknown2)
             }
             if (strcasecmp("BANK", key) == 0) {
                 // Retail reads the value into one buffer and formats the other.
-                file.func_002A7FF8("BANK", value);
+                file.AssignString("BANK", value);
                 sprintf(bankPath, "%s%s", mBasePath, bankName);
                 func_002B0348(bankPath, reinterpret_cast<int>(bankName), 0);
             }

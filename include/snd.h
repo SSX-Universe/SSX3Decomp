@@ -113,7 +113,7 @@ void SNDpitchmult(int handle, int pitch);
 void SNDstop(int handle); // stops a bank sound
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
 int func_003B6820(int bank, int patch, SNDPLAYOPTS* opts);
-int func_003B9A00(SNDPLAYOPTS* opts, int bank, int patch, int unknown);
+int SNDMIDI_play(SNDPLAYOPTS* opts, int bank, int patch, int unknown);
 void SNDmastervol(char volume); // sets the master volume (0 to 127)
 
 // MIDI sequences
@@ -124,7 +124,7 @@ void SNDseqvol(int handle, int volume);
 void SNDseqautovol(int handle, int fadeTime, int volume);
 void SNDMIDI_azimuth(int handle, int azimuth);
 void SNDMIDI_pitchmult(int handle, int pitch);
-void func_003B9920(int handle); // stops a MIDI sequence
+void SNDseqstop(int handle); // stops a MIDI sequence
 
 // Streams
 int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status);

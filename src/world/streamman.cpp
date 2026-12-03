@@ -171,7 +171,7 @@ void cStreamMan::update()
         }
         chunk = STREAM_get(m_streamHandle);
     }
-    if (func_003E1530(m_streamHandle)) {
+    if (STREAM_isendofstream(m_streamHandle)) {
         mp_WorldCache->signalPageLoadComplete(m_ActiveHull);
         m_bActive = false;
         m_ActiveHull = -1;

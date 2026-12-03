@@ -74,10 +74,10 @@ void cBEEconInterface::func_00150A58(int profile, int character, int money)
 }
 #endif
 
-INCLUDE_ASM("be/beintecon", func_00150A90__16cBEEconInterfaceiii);
+INCLUDE_ASM("be/beintecon", addMoney__16cBEEconInterfaceiii);
 #ifdef SKIP_ASM
 // Adds to the money and to the total earned, and returns the new money (players 0 and 1 only).
-int cBEEconInterface::func_00150A90(int profile, int character, int amount)
+int cBEEconInterface::addMoney(int profile, int character, int amount)
 {
     if (profile >= 2) {
         return 0;
@@ -94,7 +94,7 @@ int cBEEconInterface::func_00150AE0(int rider, int amount)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    return func_00150A90(profile, character, amount);
+    return addMoney(profile, character, amount);
 }
 #endif
 

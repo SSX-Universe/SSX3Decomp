@@ -36,7 +36,7 @@ INCLUDE_ASM("animation/mdfarchive", func_00314A40);
 
 INCLUDE_ASM("animation/mdfarchive", func_00314A60);
 
-INCLUDE_ASM("animation/mdfarchive", func_00314AA0);
+INCLUDE_ASM("animation/mdfarchive", linkArchive__11cMdfArchivePC11tMdfArchive);
 
 INCLUDE_ASM("animation/mdfarchive", getNumModelParts__C11cMdfArchive);
 #ifdef SKIP_ASM
