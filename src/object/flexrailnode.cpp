@@ -595,6 +595,31 @@ INCLUDE_RODATA("object/flexrailnode", D_0048E820);
 INCLUDE_RODATA("object/flexrailnode", D_0048E830);
 
 INCLUDE_ASM("object/flexrailnode", applyForce__15cSpringRailNodeRC14tIntersectInfoRC8t4Vector);
+#ifdef SKIP_ASM
+// Turns the force, capped at 200, into a torque about each node up to the hit segment, scaled by the node's
+// segment length against the lever arm from the first node.
+void cSpringRailNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+{
+    t4Vector capped;
+    float length = ~force;
+    if (length > 200.0f) {
+        capped = (200.0f / length) * force;
+    } else {
+        capped = force;
+    }
+    if (info.Seg >= 0) {
+        t4Vector arm = info.Ipos - Nodes[0].P;
+        t4Vector torque = capped % arm;
+        float armLength = ~arm;
+        for (int i = 0; i < info.Seg; i++) {
+            t4Vector lever = arm;
+            lever *= ~Nodes[i].V / ~lever; // the PSP's makeLength; the result is unused
+            Nodes[i].T += torque * (~Nodes[i].V / armLength) * TorqueScale;
+        }
+        Nodes[info.Seg].T += torque * (~(info.Ipos - Nodes[info.Seg].P) / armLength) * TorqueScale;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flexrailnode", updateIntersectInfo__15cSpringRailNodeR14tIntersectInfo);
 #ifdef SKIP_ASM
@@ -610,6 +635,37 @@ void cSpringRailNode::updateIntersectInfo(tIntersectInfo& info)
 #endif
 
 INCLUDE_ASM("object/flexrailnode", updateNodes__15cSpringRailNode);
+#ifdef SKIP_ASM
+// Integrates each segment's angular spring (offset O, angular velocity W, torque T), then rebuilds the node
+// positions by turning each segment by the rotation summed along the rail.
+void cSpringRailNode::updateNodes()
+{
+    float dt = cObjectInterface::getUpdateTime();
+    t4Vector accel[8];
+    for (int i = 0; i < NumNodes - 1; i++) {
+        accel[i] = -ASpring * Nodes[i].O;
+        accel[i] += -ADamp * Nodes[i].W;
+    }
+    for (int i = 0; i < NumNodes - 1; i++) {
+        accel[i] += Nodes[i].T;
+    }
+    t4Vector rotation;
+    for (int i = 0; i < NumNodes - 1; i++) {
+        rotation = dt * accel[i];
+        Nodes[i].O += dt * Nodes[i].W;
+        Nodes[i].W += rotation;
+    }
+    rotation = t4Vector::Zero;
+    for (int i = 0; i < NumNodes - 1; i++) {
+        rotation += Nodes[i].O;
+        float length = ~Nodes[i].V;
+        Nodes[i + 1].P = Nodes[i].P + length * !(Nodes[i].V + Nodes[i].V % rotation);
+    }
+    for (int i = 0; i < NumNodes; i++) {
+        Nodes[i].T = t4Vector::Zero;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flexrailnode", writeToReplayFrame__15cSpringRailNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
