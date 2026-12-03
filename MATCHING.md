@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,873 | 58.73% |
+| Matching | 8,874 | 58.74% |
 | Partial | 307 | 2.03% |
-| Not started | 5,927 | 39.23% |
+| Not started | 5,926 | 39.23% |
 | **Total** | **15,107** | |
 
-Code matched: 1,509,016 of 3,330,616 bytes (45.31%).
+Code matched: 1,509,088 of 3,330,616 bytes (45.31%).
 
 ## Per-file summary
 
@@ -998,6 +998,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DD8A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD8F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD918` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDC48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDD28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDD38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDD48` | 1 | 0 | 0 | 1 |
@@ -9318,7 +9319,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DDC48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIStateBuyPopup::cUIStateBuyPopup(void)` | Matching | 94.44% | 72 |
 
 ### `_Unknown/func_001DDCB8`
 

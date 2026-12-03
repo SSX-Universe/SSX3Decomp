@@ -228,6 +228,7 @@ public:
 class cUIStateBuyPopup : public cFEState {
 public:
     virtual ~cUIStateBuyPopup();
+    cUIStateBuyPopup(); // out-of-line copy next to the destructor's
     cUIStateBuyPopup(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
