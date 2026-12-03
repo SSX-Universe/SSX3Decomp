@@ -15,6 +15,7 @@
 #include "main/loadscreens.h"
 #include "bx/memman.h"
 #include "main/ssxapp.h"
+#include "be/beintnetwork.h"
 #include "fe/fadescreen.h"
 #include "render/graphicsman.h"
 #include "render/depthfog.h"
@@ -119,6 +120,34 @@ void cLoadIndicator::update()
 #endif
 
 INCLUDE_ASM("main/loadscreens", render__14cLoadIndicator);
+#ifdef SKIP_ASM
+// Draws the load icon at the bottom right, its width pulsing with the phase, faded by alpha.
+void cLoadIndicator::render()
+{
+    const float iconSize = 18.0f;
+    cGraphicsMan::TheGraphicsMan->PushDrawState();
+    cGraphicsMan::TheGraphicsMan->PushViewport();
+    cGraphicsMan::TheGraphicsMan->PushView();
+    cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0x14);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(31);
+    cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
+    cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
+                                                    cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);
+    cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, true, false);
+    t2Vector size((EA::Math::fCos(phase * (2.0f * EA::Math::kPi)) + 1.0f) * (iconSize * 0.5f), iconSize);
+    t4Vector position(590.0f + iconSize * 0.5f, 445.0f, 0.0f, 1.0f);
+    cGraphicsMan::TheGraphicsMan->SetTexture(SSXApp->LoadIconTextureID, 0);
+    t2Vector uv0(0.0f, 0.0f);
+    t2Vector uv1(1.0f, 1.0f);
+    colour.A = alpha;
+    cGraphicsMan::TheGraphicsMan->DrawSprite(position, size, uv0, uv1, colour);
+    cGraphicsMan::TheGraphicsMan->PopView();
+    cGraphicsMan::TheGraphicsMan->PopViewport();
+    cGraphicsMan::TheGraphicsMan->PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", __15cPreStartScreen);
 #ifdef SKIP_ASM
@@ -636,4 +665,44 @@ void cFELoadScreen::load()
 #endif
 
 INCLUDE_ASM("main/loadscreens", func_00233640__13cFELoadScreeni);
+#ifdef SKIP_ASM
+extern const char* D_004A2B38;
+
+void cFELoadScreen::func_00233640(int kind)
+{
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    char path[0x70];
+    cBigFile bigFile("data/ui/charpic.big", 0x100);
+
+    if (kind == 1) {
+        const char* format = "|%s%s.ssh";
+        cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+        if (network->getIsNetworkGame()) {
+            if (network->getIsHost()) {
+                sprintf(path, format, D_00442928[players->getRiderCharID(0)], D_004A2B38);
+            } else {
+                sprintf(path, format, D_00442928[players->getRiderCharID(1)], D_004A2B38);
+            }
+        } else {
+            sprintf(path, format, D_00442928[players->getRiderCharID(players->getHumanRider(false))], D_004A2B38);
+        }
+        char* file = FILE_loadpackz(path, 0x3000100);
+        mTexID[0] = cGraphicsMan::TheGraphicsMan->AddTexture(static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)),
+                                                             "CharaPics", static_cast<eGMTexLockType>(0), true, -1);
+        delete[] file;
+    } else if (kind == 2) {
+        if (race->getGamePath() == 2) {
+            for (int i = 0; i < 2; i++) {
+                sprintf(path, "|%s%s.ssh", D_00442928[players->getPlayerCharID(i)], D_004A2B3C);
+                char* file = FILE_loadpackz(path, 0x3000100);
+                mTexID[i] = cGraphicsMan::TheGraphicsMan->AddTexture(
+                    static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "CharaPics", static_cast<eGMTexLockType>(0),
+                    true, -1);
+                delete[] file;
+            }
+        }
+    }
+}
+#endif
 
