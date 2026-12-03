@@ -4,6 +4,7 @@
 #include "bx/memman.h"
 #include "ui/uiengine.h"
 #include "visualfx/fxloader.h"
+#include "render/graphicsman.h"
 
 INCLUDE_ASM("fe/fe", __3cFE);
 #ifdef SKIP_ASM
@@ -16,6 +17,14 @@ cFE::cFE()
 #endif
 
 INCLUDE_ASM("fe/fe", _$_3cFE);
+#ifdef SKIP_ASM
+cFE::~cFE()
+{
+    delete mpUIEngine;
+    func_0036A020(cGraphicsMan::TheGraphicsMan);
+    delete mFXLoader;
+}
+#endif
 
 INCLUDE_RODATA("fe/fe", D_004601F0);
 
