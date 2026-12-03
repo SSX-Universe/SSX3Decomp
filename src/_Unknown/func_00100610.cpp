@@ -7,6 +7,6 @@ t4Vector cComputer::calculateTargetPos()
 {
     t4Vector dir = PathPos - Orientation.P;
     dir = dir * 0.1f;
-    return Unknown4B0 + dir;
+    return AimTargetPos + dir;
 }
 #endif
