@@ -12,7 +12,7 @@ void cSSXAudio::StopTone(float fadeTime)
         return;
     }
     if (mToneHandle >= 0) {
-        (*Unknown118)->BANKMONITOR_StopHandle(mToneHandle, fadeTime, MONITOR_BANK);
+        GetStreamSys()->BANKMONITOR_StopHandle(mToneHandle, fadeTime, MONITOR_BANK);
         mToneHandle = -1;
     }
     mTonePlaying = 0;

@@ -1889,7 +1889,7 @@ INCLUDE_ASM("fe/festaterewards", func_001D25E8__19cFEStateVideoPlayer);
 // Starts the movie.
 void cFEStateVideoPlayer::func_001D25E8()
 {
-    reinterpret_cast<cMusicSys*>(&cAudioInterface::bxAudio()->Unknown118)->func_002B3A70();
+    cAudioInterface::bxAudio()->GetMusicSys()->func_002B3A70();
     mOptions.bSoundOn = true;
     mpMoviePlayer->init(mOptions);
     mpMoviePlayer->asyncPlay();
@@ -1902,7 +1902,7 @@ INCLUDE_ASM("fe/festaterewards", func_001D2638__19cFEStateVideoPlayer);
 #ifdef SKIP_ASM
 void cFEStateVideoPlayer::func_001D2638()
 {
-    func_002B3A98(&cAudioInterface::bxAudio()->Unknown118);
+    func_002B3A98(cAudioInterface::bxAudio()->GetMusicSys());
     mStopPending = false;
     getEngine()->getStateStack()->pop(1);
 }

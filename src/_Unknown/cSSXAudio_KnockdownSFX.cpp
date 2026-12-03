@@ -11,7 +11,7 @@ extern int (cController::*D_004A3678[])(cController&, cMonitorInstance*);
 void cSSXAudio::KnockdownSFX(cRider* rider)
 {
     if (rider->isLocalHuman()) {
-        (*Unknown118)->MONITOR_Create(250, D_004A3678[0], GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0,
+        GetStreamSys()->MONITOR_Create(250, D_004A3678[0], GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0,
                                       0x72, 0x7F, 0);
     }
 }

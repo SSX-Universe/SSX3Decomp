@@ -33,7 +33,7 @@ void cSSXAudio::UpdateTimedEvent()
     }
     if (left != mLastTimeLeft && left < 11) {
         if (left == 10 || left == 8 || left == 6 || left < 5) {
-            (*Unknown118)->MONITOR_Create(
+            GetStreamSys()->MONITOR_Create(
                 0x1C2,
                 reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cBankSys::Play2DCallback),
                 GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0, 0x4E, 0x7F, 0);

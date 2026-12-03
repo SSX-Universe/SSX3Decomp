@@ -31,3 +31,30 @@ class has virtual bases (`cVirt(int, int)` with a virtual base gives `__5cVirtii
 constructor is `__9cSSXAudioiii14eSOUNDDEF_MODE`: in-charge, then (int, int, eSOUNDDEF_MODE). The PSP name has one
 `i` fewer. SSXAUDIO_Init passes a1 = 1; until the bases are declared, the in-charge int is written out as an
 explicit parameter. The older `ii14e` name in the text above is the same function.
+
+## Modelled (2026-12-03, opus-2)
+
+Every constructor follows the same pattern, so the whole hierarchy is now declared:
+
+| Class | Constructor | Direct bases | Non-virtual size |
+|---|---|---|---|
+| cSoundSys | `__9cSoundSys14eSOUNDDEF_MODE` | - | 0x8 |
+| cBankManager | `__12cBankManagerii14eSOUNDDEF_MODE` | cAsyncSys, cBankMonitor, virtual cSoundSys (pointer at +0x1D8) | 0xAD0 |
+| cStreamSys | `__10cStreamSysiii14eSOUNDDEF_MODE` | virtual cBankManager (pointer at +0x0) | 0xC |
+| cBankSys | `__8cBankSysii14eSOUNDDEF_MODE` | virtual cBankManager (pointer at +0x0) | 0xC |
+| cController | `__11cControllerii14eSOUNDDEF_MODE` | cBankSys (vtable pointer 0xC, execFlag 0x10, as on the PSP) | 0x14 |
+| cCrowdSys | `func_002A69A0` | cController | 0x118 |
+| cMusicSys | `func_002B28C0` | virtual cStreamSys (pointer at +0x0) | 0x5448 (vtable pointer 0x5440) |
+| tUnknownSpeechSys (July 17: cSpeechSys) | `func_002B07F8` | virtual cStreamSys (pointer at +0x0) | 0x1C0 (vtable pointer 0x1BC) |
+| tUnknownSSXAudioBase | `func_002AB200` | cCrowdSys 0x0, cMusicSys 0x118, tUnknownSpeechSys 0x5560 | 0x5728 |
+| cSSXAudio | `__9cSSXAudioiii14eSOUNDDEF_MODE` | tUnknownSSXAudioBase | 0x6C90 |
+
+So the "first direct base" above is tUnknownSSXAudioBase, the "subobject at about +0x5560" is the speech system, and
+the pointer at 0x118 is cMusicSys's. The July 17 vtable sections (`_vt$9cSSXAudio`, `$9cMusicSys`, `$10cSpeechSys`,
+`$12cBankManager`, `$12cBankMonitor`, `$9cSoundSys`) agree; cStreamSys and cBankSys add no vtables of their own.
+GCC 2.95 reaches cBankManager from cSSXAudio as `lw v,0x118(this); lw p,0(v)` (through cMusicSys's cStreamSys), the
+access retail uses everywhere, and the speech system's two pure slots are cSSXAudio overrides (its constructor
+stores the speech vtable at 0x571C).
+
+cSSXAudio is 16-byte aligned (the t4Vector array at 0x6000, PSP mAvalancheHitPositions), so its size is 0x7780,
+the allocation SSXAUDIO_Init makes (0x7774 rounded up).

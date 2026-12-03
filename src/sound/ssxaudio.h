@@ -5,6 +5,10 @@
 #include "sound/soundsys.h"
 #include "sound/sndplayopts.h"
 #include "sound/asyncsys.h"
+#include "vector.h"
+#include "sound/crowdsys.h"
+#include "sound/musicsys.h"
+#include "sound/speechsys.h"
 
 struct t4Vector;
 
@@ -14,8 +18,6 @@ class tWPInGameData;
 class cWorldPainterQuery;
 struct tResourceID;
 class cBankMonitorInstance;
-class cMusicSys;
-class tUnknownSpeechSys;
 
 // A chunk of user data met in a stream. Only its type is known.
 struct SNDUSERDATACBINFO {
@@ -120,11 +122,23 @@ struct tAttachSoundStruct {
     /* 0x28 */ char Unknown28[0x8];
 };
 
-class cSSXAudio {
+// cSSXAudio's base at 0x0 (constructor func_002AB200; no PSP or July 17 name): the crowd, music and speech
+// systems, which share the virtual cSoundSys, cBankManager and cStreamSys. See docs/notes/ssxaudio_layout.md.
+class tUnknownSSXAudioBase : public cCrowdSys, public cMusicSys, public tUnknownSpeechSys {
 public:
-    // Retail's constructor has virtual bases (a cSoundSys at 0x7768), which are not modelled yet: inCharge is
-    // GCC's hidden argument, written out so that SSXAUDIO_Init can pass it.
-    cSSXAudio(int inCharge, int maxBanks, int unknown, eSOUNDDEF_MODE mode);
+    tUnknownSSXAudioBase(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
+
+    /* 0x5720 */ int Unknown5720; // cleared by the constructor
+};
+
+// The game's audio system. tUnknownSSXAudioBase at 0x0; the virtual bases follow cSSXAudio's own members:
+// cSoundSys at 0x6C90, cBankManager at 0x6C98, cStreamSys at 0x7768.
+class cSSXAudio : public tUnknownSSXAudioBase {
+public:
+    cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
+    // tUnknownSpeechSys's two pure slots, which cSSXAudio fills (its constructor sets the speech vtable at 0x571C).
+    virtual void unknownSlot1();
+    virtual void unknownSlot4();
 
     // Instance sounds, for the script functions (unnamed; see docs/unnamed_symbols.md).
     void func_002974A0(struct tInstanceRecord* inst, int soundId);
@@ -240,9 +254,9 @@ public:
     void func_002A3DE0(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
     void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
     void func_0028F140(int state); // changes the music state (value at 0x6290); see docs/unnamed_symbols.md
-    // The cMusicSys embedded at 0x118 (its first word is the virtual base pointer Unknown118 names, and its
-    // vtable pointer is at 0x5558).
-    cMusicSys* GetMusicSys() { return reinterpret_cast<cMusicSys*>(&Unknown118); }
+    // The music (0x118) and speech (0x5560) bases, as pointers for calls that take them (no source names).
+    cMusicSys* GetMusicSys() { return this; }
+    tUnknownSpeechSys* GetSpeechSys() { return this; }
     // Music helpers (sound/ssxmusic, unnamed).
     int func_0028D898();
     bool func_0028D960();
@@ -362,20 +376,8 @@ public:
     int CameraInRange(const t4Vector& position, float range);
     bool InCameraView(const t4Vector& position, float range);
 
-    // The bank manager, and the bank and patch to play for each level of its play options (func_0029F660).
-    /* 0x0000 */ class cBankManager* Unknown0000;
-    /* 0x0004 */ int* Unknown0004;
-    /* 0x0008 */ int* Unknown0008;
-    /* 0x000C */ char Unknown000C[0x10C];
-    // Points at an object (unidentified) whose first member is the bank manager.
-    /* 0x0118 */ class cBankManager** Unknown118; // retail loads [0x118][0] to get the bank manager; may be a virtual-base pointer rather than a member
-    /* 0x011C */ char Unknown011C[0x3EC];
-    /* 0x0508 */ int Unknown0508; // the song picked in the request line menu
-    /* 0x050C */ char Unknown050C[0x24];
-    /* 0x0530 */ int Unknown0530;
-    /* 0x0534 */ char Unknown0534[0x502C];
-    // The speech system (tUnknownSpeechSys, sound/speechsys). Its methods use only its first 0x158 bytes.
-    /* 0x5560 */ char Unknown5560[0x1D4];
+    // tUnknownSSXAudioBase up to 0x5728.
+    /* 0x5728 */ char Unknown5728[0xC];
     /* 0x5734 */ int Unknown5734; // the next patch of the in-turn grunts (func_0029F660)
     /* 0x5738 */ char Unknown5738[0x4];
     /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (func_002A2E50)
@@ -451,7 +453,9 @@ public:
     /* 0x5FDC */ int mUberSpinHandle; // PSP 0x7B8
     /* 0x5FE0 */ char Unknown5FE0[0x8];
     /* 0x5FE8 */ short mBoostBarFlash[2]; // per view: set to 0x1000 by BoostBar for a local human rider
-    /* 0x5FEC */ char Unknown5FEC[0x88];
+    /* 0x5FEC */ char Unknown5FEC[0x14];
+    /* 0x6000 */ t4Vector mAvalancheHitPositions[3]; // PSP name (PSP 0x7E0); makes cSSXAudio 16-byte aligned (size 0x7780)
+    /* 0x6030 */ char Unknown6030[0x44];
     /* 0x6074 */ float mCurTrickPower[2]; // per view (SetCurTrickPower); ResetAudioVariables also stops a sound
                                           // with view 0's as the fade time
     /* 0x607C */ int mLastTimeLeft; // the seconds left UpdateTimedEvent saw last (descriptive name)
@@ -525,7 +529,7 @@ public:
     /* 0x6C70 */ int mBankAttached[2]; // the two attachable banks (slots 8 and 9)
     /* 0x6C78 */ int mAttachedSection[2]; // the section each one came from, or -1
     /* 0x6C80 */ cWorldPainterQuery* mpMixQuery[2]; // PSP name; per view
-    /* 0x6C88 */ char Unknown6C88[0xAF8];
+    /* 0x6C88 */ char Unknown6C88[0x8];
     void SetCurTrickPower(class cRider* rider, float power); // see docs/unnamed_symbols.md
     void func_0029B430(class cRider* rider, int numUbers, int totalUbers); // see docs/unnamed_symbols.md
     void func_0029A7D8(class cRider* rider, int points); // see docs/unnamed_symbols.md
@@ -614,7 +618,6 @@ public:
     void func_002997B8(class cRider* rider);
     // Speech events (sound/ssxSpeech, unnamed: neither the PSP build nor July 17 names them). Each queues a request
     // in the speech system and, if it is taken, sends the event to the speech library.
-    tUnknownSpeechSys* GetSpeechSys() { return reinterpret_cast<tUnknownSpeechSys*>(Unknown5560); }
     int func_0029F198(); // the speaker bit for the announcer option
     int func_0029F378(cRider* rider);
     cRider* GetFocusRider(int unknown); // PSP name

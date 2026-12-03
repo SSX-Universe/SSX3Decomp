@@ -5,6 +5,7 @@
 #include "math.h"
 #include "snd.h"
 #include "sound/bankmonitor.h" // SNDREQUESTSTATUS
+#include "sound/streamsys.h"
 
 class cBankManager;
 class cController;
@@ -107,8 +108,12 @@ tUnknownMusicStream* func_002B1B98(const char* path, const char* name, cSongConf
 
 // The music system: cSSXAudio's base at 0x118 (see docs/notes/musicsys.md). Only the members used by decompiled
 // code are declared. Not in the PSP debug build.
-class cMusicSys {
+class cMusicSys : virtual public cStreamSys {
 public:
+    cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode); // func_002B28C0
+    // The cStreamSys base, for calls on it and its cBankManager (no source name; it keeps the cBankManager load at
+    // the call, as retail does). cSSXAudio reaches it as [this+0x118].
+    cStreamSys* GetStreamSys() { return this; }
     char* MUSIC_SongName(); // the name of the current song
     void MUSIC_SetDelay();
     void MUSIC_StoreDefaultActiveMap(); // saves PlayedSongMask into Unknown400
@@ -172,7 +177,7 @@ public:
     virtual void unknownSlot3(int value);
     virtual int unknownSlot4(int value);
 
-    /* 0x000 */ cBankManager** Unknown000; // the virtual base pointer (cBankManager)
+    // virtual base pointer (cStreamSys) at 0x000
     /* 0x004 */ cSongConfiguration* Songs[64];
     /* 0x104 */ char Unknown104[0x20];
     /* 0x124 */ char SongNames[64][11];

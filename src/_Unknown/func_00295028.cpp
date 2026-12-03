@@ -17,7 +17,7 @@ int cSSXAudio::PlayHistoryExists(int instance, int mesh)
             continue;
         }
         int handle = mPlayHistory.Peek(i + 1);
-        if (handle == 0 || (*Unknown118)->BANKMONITOR_GetHandle(handle, MONITOR_BANK)) {
+        if (handle == 0 || GetStreamSys()->BANKMONITOR_GetHandle(handle, MONITOR_BANK)) {
             return 1;
         }
     }

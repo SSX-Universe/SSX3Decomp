@@ -8,8 +8,8 @@ INCLUDE_ASM("_Unknown/cSSXAudio_StopRiderSound", StopRiderSound__9cSSXAudioP6cRi
 #ifdef SKIP_ASM
 void cSSXAudio::StopRiderSound(cRider* rider)
 {
-    (*Unknown118)->UnknownSlot4(rider);
-    (*Unknown118)->MONITOR_DestroyAll(
+    GetStreamSys()->UnknownSlot4(rider);
+    GetStreamSys()->MONITOR_DestroyAll(
         reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck));
 }
 #endif

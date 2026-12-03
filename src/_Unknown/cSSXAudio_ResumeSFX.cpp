@@ -9,9 +9,9 @@ void cSSXAudio::ResumeSFX()
 {
     if (mSFXPaused) {
         mSFXPaused = false;
-        (*Unknown118)->BANKMONITOR_Resume();
-        (*Unknown118)->cMonitor::mPaused = 0;
-        (*Unknown118)->BANKMONITOR_CameraChange();
+        GetStreamSys()->BANKMONITOR_Resume();
+        GetStreamSys()->cMonitor::mPaused = 0;
+        GetStreamSys()->BANKMONITOR_CameraChange();
         gWorldTriggerManager->TouchAllUsed();
     }
 }

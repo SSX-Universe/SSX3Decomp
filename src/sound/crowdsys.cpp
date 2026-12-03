@@ -153,17 +153,17 @@ int tUnknownCrowdInstance::func_002A5D08(cSndPlayOpts& opts, int sound)
         slot->mSound->mPosition = *slot->mPosition;
         int bank = mBank;
         cCrowdSys* crowd = D_004A36F8;
-        crowd->mBankManager->OPTS_Open();
-        crowd->Unknown04[crowd->mBankManager->mInst] = bank;
-        crowd->Unknown08[crowd->mBankManager->mInst] = sound;
-        D_004A36F8->mBankManager->OPTS_Position(&slot->mSound->mPosition);
-        D_004A36F8->mBankManager->OPTS_Vol(slot->Unknown4);
-        D_004A36F8->mBankManager->OPTS_VolControl(mVolControl);
-        D_004A36F8->mBankManager->OPTS_ExternalVol(true);
-        D_004A36F8->mBankManager->OPTS_Viewport(Unknown000);
-        D_004A36F8->mBankManager->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
-        D_004A36F8->mBankManager->OPTS_Ptr(this);
-        D_004A36F8->mBankManager->OPTS_CloseOnEnd(false);
+        crowd->OPTS_Open();
+        crowd->mBank[crowd->mInst] = bank;
+        crowd->mPatch[crowd->mInst] = sound;
+        D_004A36F8->OPTS_Position(&slot->mSound->mPosition);
+        D_004A36F8->OPTS_Vol(slot->Unknown4);
+        D_004A36F8->OPTS_VolControl(mVolControl);
+        D_004A36F8->OPTS_ExternalVol(true);
+        D_004A36F8->OPTS_Viewport(Unknown000);
+        D_004A36F8->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
+        D_004A36F8->OPTS_Ptr(this);
+        D_004A36F8->OPTS_CloseOnEnd(false);
         slot->mSound->mHandle = reinterpret_cast<cSSXAudio*>(D_004A36F8)->func_002906B8();
     }
     return index;
@@ -181,7 +181,7 @@ void tUnknownCrowdInstance::func_002A62F0(int slot, float fadeTime)
         mSlots[slot].mSound = 0;
         if (--sound->mRefCount == 0) {
             if (sound->mHandle >= 0)
-                D_004A36F8->mBankManager->BANKMONITOR_StopHandle(sound->mHandle, fadeTime, MONITOR_BANK);
+                D_004A36F8->BANKMONITOR_StopHandle(sound->mHandle, fadeTime, MONITOR_BANK);
             sound->mHandle = -1;
             sound->Unknown00 = -1;
             Unknown18C = 0;
@@ -192,7 +192,7 @@ void tUnknownCrowdInstance::func_002A62F0(int slot, float fadeTime)
                 Unknown188 = 0.25f;
             if (mHandle >= 0) {
                 if (fadeTime == 0.0f)
-                    D_004A36F8->mBankManager->BANKMONITOR_StopHandle(mHandle, fadeTime, MONITOR_MIDI);
+                    D_004A36F8->BANKMONITOR_StopHandle(mHandle, fadeTime, MONITOR_MIDI);
                 mHandle = -1;
                 if (mState == 2)
                     mState = 1;
@@ -227,11 +227,11 @@ void tUnknownCrowdInstance::func_002A64A0(int intensity)
         char* name = data->mTrick.func_002A4CA0();
         if (name) {
             D_004A36F8->func_002A8450(mBank, name);
-            D_004A36F8->mBankManager->OPTS_Position(&mPosition);
-            D_004A36F8->mBankManager->OPTS_Vol(mVolume);
-            D_004A36F8->mBankManager->OPTS_VolControl(mVolControl);
-            D_004A36F8->mBankManager->OPTS_ExternalVol(true);
-            D_004A36F8->mBankManager->OPTS_Viewport(Unknown000);
+            D_004A36F8->OPTS_Position(&mPosition);
+            D_004A36F8->OPTS_Vol(mVolume);
+            D_004A36F8->OPTS_VolControl(mVolControl);
+            D_004A36F8->OPTS_ExternalVol(true);
+            D_004A36F8->OPTS_Viewport(Unknown000);
             mHandle = D_004A36F8->func_002A86B8();
             Unknown18C = intensity + 1;
         }
@@ -251,11 +251,11 @@ void tUnknownCrowdInstance::func_002A6648(int intensity)
         char* name = data->mFall.func_002A4CA0();
         if (name) {
             D_004A36F8->func_002A8450(mBank, name);
-            D_004A36F8->mBankManager->OPTS_Position(&mPosition);
-            D_004A36F8->mBankManager->OPTS_Vol(mVolume);
-            D_004A36F8->mBankManager->OPTS_VolControl(mVolControl);
-            D_004A36F8->mBankManager->OPTS_ExternalVol(true);
-            D_004A36F8->mBankManager->OPTS_Viewport(Unknown000);
+            D_004A36F8->OPTS_Position(&mPosition);
+            D_004A36F8->OPTS_Vol(mVolume);
+            D_004A36F8->OPTS_VolControl(mVolControl);
+            D_004A36F8->OPTS_ExternalVol(true);
+            D_004A36F8->OPTS_Viewport(Unknown000);
             mHandle = D_004A36F8->func_002A86B8();
             Unknown18C = ~intensity;
         }
@@ -290,7 +290,7 @@ void tUnknownCrowdInstance::func_002A6848()
         Unknown188 = 0.25f;
     mState = 0;
     if (mHandle >= 0) {
-        D_004A36F8->mBankManager->BANKMONITOR_StopHandle(mHandle, 0.0f, MONITOR_MIDI);
+        D_004A36F8->BANKMONITOR_StopHandle(mHandle, 0.0f, MONITOR_MIDI);
         mHandle = -1;
     }
 }
@@ -490,7 +490,7 @@ INCLUDE_ASM("sound/crowdsys", func_002A7468__9cCrowdSys);
 #ifdef SKIP_ASM
 void cCrowdSys::func_002A7468()
 {
-    mBankManager->OPTS_Open();
+    OPTS_Open();
 }
 #endif
 
@@ -500,10 +500,10 @@ int cCrowdSys::func_002A7678(int unknown)
 {
     if (!mInstances)
         return -1;
-    int slot = mInstances[mBankManager->OPTS_GetViewport()].func_002A5D08(*mBankManager, unknown);
+    int slot = mInstances[OPTS_GetViewport()].func_002A5D08(*this, unknown);
     if (slot >= 0)
-        slot = (slot << 8) | mBankManager->OPTS_GetViewport();
-    mBankManager->OPTS_Close();
+        slot = (slot << 8) | OPTS_GetViewport();
+    OPTS_Close();
     return slot;
 }
 #endif
@@ -516,7 +516,7 @@ void func_002A7718(cSSXAudio* audio)
     cCrowdSys* crowd = reinterpret_cast<cCrowdSys*>(audio);
     for (int i = 0; i < crowd->mNumInstances; i++)
         crowd->mInstances[i].func_002A6430(0.0f);
-    crowd->mBankManager->UnknownSlot3(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
+    crowd->UnknownSlot3(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
 }
 #endif
 

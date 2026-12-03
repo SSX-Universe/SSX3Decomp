@@ -2,19 +2,15 @@
 #define SOUND_CONTROLLER_H
 
 #include "common.h"
+#include "sound/banksys.h"
 
-class cBankManager;
-
-// Starts and tracks sounds. Only the members used by decompiled code are declared.
-class cController {
+// Starts and tracks sounds. PSP name and layout: cBankSys at 0x0 (and with it the pointer to the virtual
+// cBankManager), the vtable pointer at 0xC, execFlag at 0x10. Only the members used by decompiled code are declared.
+class cController : public cBankSys {
 public:
-    char Unknown000[0x118];
-    // Retail loads [0x118][0] to get the bank manager (as cSSXAudio does); it may be a virtual-base pointer
-    // rather than a member.
-    /* 0x118 */ cBankManager** Unknown118;
-    // The class is polymorphic (monitor callbacks through member pointers test for virtual functions); its
-    // slots aren't identified.
-    virtual void unknownSlot2();
+    cController(int maxBanks, eSOUNDDEF_MODE mode);
+
+    /* 0x10 */ int execFlag; // PSP name
 };
 
 #endif /* SOUND_CONTROLLER_H */

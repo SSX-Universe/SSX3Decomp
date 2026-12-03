@@ -11,7 +11,7 @@ void cSSXAudio::PlayHistoryAdd(int instance, int handle, int time, int unknown, 
 {
     if (mPlayHistory.Full()) {
         mPlayHistory.Pop();
-        (*Unknown118)->BANKMONITOR_StopHandle(mPlayHistory.Pop(), 0.0f, MONITOR_BANK);
+        GetStreamSys()->BANKMONITOR_StopHandle(mPlayHistory.Pop(), 0.0f, MONITOR_BANK);
         mPlayHistory.Pop();
         mPlayHistory.Pop();
         mPlayHistory.Pop();

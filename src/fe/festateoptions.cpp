@@ -750,7 +750,7 @@ void cFEStateOptionsSound::setSoundMode(unsigned int mode)
         audioMode = 1;
         break;
     }
-    if ((*cAudioInterface::bxAudio()->Unknown118)->SetMode(static_cast<eSOUNDDEF_MODE>(audioMode))
+    if (cAudioInterface::bxAudio()->GetStreamSys()->SetMode(static_cast<eSOUNDDEF_MODE>(audioMode))
         == keSOUNDMANAGER_SETMODE_RESTART) {
         float music = cAudioInterface::bxAudio()->func_00287670();
         float sfx = cAudioInterface::bxAudio()->GetSFXVolume();

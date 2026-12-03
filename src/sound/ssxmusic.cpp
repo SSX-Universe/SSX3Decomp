@@ -156,7 +156,7 @@ void cSSXAudio::func_0028CF98(int unknown1, int unknown2, int unknown3, int unkn
         return;
     }
     GetMusicSys()->unknownSlot2(0, 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
-    Unknown62A4 = Unknown0508;
+    Unknown62A4 = CurrentSong;
     Unknown5778 = GetMusicSys()->func_002B4908();
     GetMusicSys()->func_002B3CC0(1);
     if (unknown4 && location.locationID >= kLOCATION_HUB_A) {
@@ -174,8 +174,8 @@ void cSSXAudio::func_0028D488()
 {
     int previous = Unknown62A4;
     int numSongs = GetMusicSys()->NumSongs;
-    GetMusicSys()->CurrentSong = ((*Unknown118)->SndRand() & 0x7FFF) * numSongs / 0x7FFFu;
-    for (int steps = ((*Unknown118)->SndRand() & 0x7FFF) * 10 / 0x7FFFu + 1; steps != 0; steps--) {
+    GetMusicSys()->CurrentSong = (GetStreamSys()->SndRand() & 0x7FFF) * numSongs / 0x7FFFu;
+    for (int steps = (GetStreamSys()->SndRand() & 0x7FFF) * 10 / 0x7FFFu + 1; steps != 0; steps--) {
         GetMusicSys()->func_002B42B8(1, func_0028D8A0());
     }
     if (previous == GetMusicSys()->CurrentSong) {
@@ -343,7 +343,7 @@ void cSSXAudio::func_0028D988(cRider* rider, tWPInGameData* data)
         int value = data->Value();
         if (value == 0) {
             cMusicSys* music = GetMusicSys();
-            if (!Unknown0530) {
+            if (!Unknown418) {
                 func_0028CF98(0, 0, -1, 0);
             } else {
                 music->unknownSlot4(value);
@@ -352,13 +352,13 @@ void cSSXAudio::func_0028D988(cRider* rider, tWPInGameData* data)
             if (!func_002A42C8()) {
                 if (Unknown6270 && func_0028DEF0(11)) {
                     GetMusicSys()->unknownSlot4(11);
-                    (*Unknown118)->MONITOR_Create(0x7D0, MUSIC_CALLBACK(func_0028E088), 0, 0, mUseDJSpeech ? 1 : 0, 0,
+                    GetStreamSys()->MONITOR_Create(0x7D0, MUSIC_CALLBACK(func_0028E088), 0, 0, mUseDJSpeech ? 1 : 0, 0,
                                                   0);
                     if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
                         if (!Unknown5790) {
-                            (*Unknown118)->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 0, 0, 0, 0);
+                            GetStreamSys()->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 0, 0, 0, 0);
                         } else {
-                            (*Unknown118)->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 1, 0, 0, 0);
+                            GetStreamSys()->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 1, 0, 0, 0);
                         }
                     }
                     Unknown6270 = 0;
@@ -459,10 +459,10 @@ int cSSXAudio::func_0028DF18(int unknown)
         GetMusicSys()->unknownSlot4(0x12);
         result = 1;
         func_0028D488();
-        (*Unknown118)->MONITOR_Create(0x7D0, MUSIC_CALLBACK(func_0028E088), 0, 1, 1, 0, 0);
-        (*Unknown118)->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 3, GetMusicSys()->func_002B4908(), 0, 0);
+        GetStreamSys()->MONITOR_Create(0x7D0, MUSIC_CALLBACK(func_0028E088), 0, 1, 1, 0, 0);
+        GetStreamSys()->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 3, GetMusicSys()->func_002B4908(), 0, 0);
     } else if (unknown == 0) {
-        (*Unknown118)->MONITOR_Create(0x64, MUSIC_CALLBACK(func_0028E068), 0, 0, 0, 0, 0);
+        GetStreamSys()->MONITOR_Create(0x64, MUSIC_CALLBACK(func_0028E068), 0, 0, 0, 0, 0);
     }
     return result;
 }
@@ -680,10 +680,10 @@ void cSSXAudio::func_0028E8C0(int code, int unknown)
                 int mode = race->getGameMode();
                 if (mode != kGAMEMODE_FREERIDE && mode != kGAMEMODE_TIMECHALLENGE) {
                     if (!Unknown6258) {
-                        (*Unknown118)->MONITOR_Create(0, MUSIC_CALLBACK(func_0028E548), 0, 4,
+                        GetStreamSys()->MONITOR_Create(0, MUSIC_CALLBACK(func_0028E548), 0, 4,
                                                       GetMusicSys()->func_002B4908(), 0, 0);
                     } else {
-                        (*Unknown118)->MONITOR_Create(0, MUSIC_CALLBACK(func_0028E548), 0, 5,
+                        GetStreamSys()->MONITOR_Create(0, MUSIC_CALLBACK(func_0028E548), 0, 5,
                                                       GetMusicSys()->func_002B4908(), 0, 0);
                     }
                     GetMusicSys()->unknownSlot4(0);
@@ -700,14 +700,14 @@ void cSSXAudio::func_0028E8C0(int code, int unknown)
                 }
                 if (track == peak) {
                     if (func_0028DEF0(11)) {
-                        (*Unknown118)->MONITOR_Create(0xBB8, MUSIC_CALLBACK(func_0028E088), 0, 0, 1, 0, 0);
-                        (*Unknown118)->MONITOR_Create(0x9C4, MUSIC_CALLBACK(func_0028E548), 0, 0, 0, 0, 0);
+                        GetStreamSys()->MONITOR_Create(0xBB8, MUSIC_CALLBACK(func_0028E088), 0, 0, 1, 0, 0);
+                        GetStreamSys()->MONITOR_Create(0x9C4, MUSIC_CALLBACK(func_0028E548), 0, 0, 0, 0, 0);
                     }
                 } else {
                     func_0028DF08();
                     func_0028D488();
-                    (*Unknown118)->MONITOR_Create(0x7D0, MUSIC_CALLBACK(func_0028E088), 0, 1, 1, 0, 0);
-                    (*Unknown118)->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 7, 0, 0, 0);
+                    GetStreamSys()->MONITOR_Create(0x7D0, MUSIC_CALLBACK(func_0028E088), 0, 1, 1, 0, 0);
+                    GetStreamSys()->MONITOR_Create(0x5DC, MUSIC_CALLBACK(func_0028E548), 0, 7, 0, 0, 0);
                 }
             }
         } else if (func_002A3F90() && !Unknown6258) {
@@ -728,9 +728,9 @@ void cSSXAudio::func_0028E8C0(int code, int unknown)
         func_0028DF08();
         Unknown578C = 0;
         func_002A4550();
-        (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E088));
-        (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E548));
-        (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E068));
+        GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E088));
+        GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E548));
+        GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E068));
         StopTone(5.029984f); // retail 0x40A0F5A1; no natural expression found
         WipeoutSlideEnd(cAudioInterface::getAI()->Riders[0]);
         WipeoutTumbleEnd(cAudioInterface::getAI()->Riders[0]);
@@ -740,12 +740,12 @@ void cSSXAudio::func_0028E8C0(int code, int unknown)
             if (!func_002A4040() && (func_002A4078() || func_002A40E8()) && SSXApp->GameModeMan->iHeatNum >= 2) {
                 func_0028D488();
                 restart = 0;
-                (*Unknown118)->MONITOR_Create(10, MUSIC_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
+                GetStreamSys()->MONITOR_Create(10, MUSIC_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
             }
             if (Unknown6284 == 23 || !func_002A4030(Unknown6284) || Unknown579C[Unknown6284] != 1) {
                 if (restart && Unknown6284 != 23) {
                     func_0028D488();
-                    (*Unknown118)->MONITOR_Create(10, MUSIC_CALLBACK(func_0028E088), 0, 2, 1, 0, 0);
+                    GetStreamSys()->MONITOR_Create(10, MUSIC_CALLBACK(func_0028E088), 0, 2, 1, 0, 0);
                 }
                 if (func_002A4718() && !func_002A4A38()) {
                     func_002A26F0(0, 1);
@@ -776,7 +776,7 @@ void cSSXAudio::func_0028E8C0(int code, int unknown)
         if (func_0028D960()) {
             func_0028D488();
             GetMusicSys()->func_002B3D48(1.0f);
-            (*Unknown118)->MONITOR_Create(0xBB8, MUSIC_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
+            GetStreamSys()->MONITOR_Create(0xBB8, MUSIC_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
         }
     } else {
         GetMusicSys()->unknownSlot4(code);
@@ -793,7 +793,7 @@ void cSSXAudio::func_0028EF90()
     func_0028DF08();
     Unknown578C = 0;
     func_0028D488();
-    (*Unknown118)->MONITOR_Create(10, MUSIC_CALLBACK(func_0028E088), 0, 2, 1, 0, 0);
+    GetStreamSys()->MONITOR_Create(10, MUSIC_CALLBACK(func_0028E088), 0, 2, 1, 0, 0);
 }
 #endif
 
@@ -900,7 +900,7 @@ void cSSXAudio::func_0028F200()
             if (GetMusicSys()->func_002B49E0() == 0xC9) {
                 GetMusicSys()->CurrentSong = Unknown62AC;
             }
-            (*Unknown118)->MONITOR_Create(10, MUSIC_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
+            GetStreamSys()->MONITOR_Create(10, MUSIC_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
         }
         Unknown6294 = 1;
     } else {
@@ -1039,7 +1039,7 @@ INCLUDE_ASM("sound/ssxmusic", func_0028F700__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::func_0028F700()
 {
-    (*Unknown118)->BANK_SyncLoad(0xD, D_004A3624, 0);
+    GetStreamSys()->BANK_SyncLoad(0xD, D_004A3624, 0);
 }
 #endif
 
@@ -1048,7 +1048,7 @@ INCLUDE_ASM("sound/ssxmusic", func_0028F730__9cSSXAudio);
 void cSSXAudio::func_0028F730()
 {
     func_0028FA98(0.0f);
-    (*Unknown118)->BANK_UnLoad(0);
+    GetStreamSys()->BANK_UnLoad(0);
 }
 #endif
 
@@ -1058,11 +1058,11 @@ INCLUDE_ASM("sound/ssxmusic", func_0028F768__9cSSXAudio);
 void cSSXAudio::func_0028F768()
 {
     int bank = 13;
-    Unknown0000->OPTS_Open();
-    Unknown0004[Unknown0000->mInst] = bank;
-    Unknown0008[Unknown0000->mInst] = 0;
-    (*Unknown118)->OPTS_Vol(127);
-    (*Unknown118)->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Music, 0));
+    static_cast<cBankSys*>(this)->OPTS_Open();
+    cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = bank;
+    cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = 0;
+    GetStreamSys()->OPTS_Vol(127);
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Music, 0));
     Unknown62A8 = func_002906B8();
 }
 #endif
@@ -1073,7 +1073,7 @@ INCLUDE_ASM("sound/ssxmusic", func_0028FA98__9cSSXAudiof);
 void cSSXAudio::func_0028FA98(float fadeTime)
 {
     if (Unknown62A8 >= 0) {
-        (*Unknown118)->BANKMONITOR_StopHandle(Unknown62A8, fadeTime, MONITOR_BANK);
+        GetStreamSys()->BANKMONITOR_StopHandle(Unknown62A8, fadeTime, MONITOR_BANK);
         Unknown62A8 = -1;
     }
 }
@@ -1085,9 +1085,9 @@ INCLUDE_ASM("sound/ssxmusic", func_0028FAE0__9cSSXAudio);
 void cSSXAudio::func_0028FAE0()
 {
     if (func_0028D960()) {
-        (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E088));
-        (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E548));
-        (*Unknown118)->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E068));
+        GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E088));
+        GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E548));
+        GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(func_0028E068));
         int state = GetMusicSys()->func_002B49E0();
         if (static_cast<unsigned int>(state - 1) < 3 || state == 0x191 || !GetMusicSys()->Unknown418) {
             func_0028DEF0(0x12);
@@ -1095,7 +1095,7 @@ void cSSXAudio::func_0028FAE0()
             GetMusicSys()->func_002B3AC0();
             func_0028D488();
             func_0028CF98(0, 0, -1, 0);
-            (*Unknown118)->MONITOR_Create(0xBB8, MUSIC_CALLBACK(func_0028E548), 0, 4, GetMusicSys()->func_002B4908(), 0, 0);
+            GetStreamSys()->MONITOR_Create(0xBB8, MUSIC_CALLBACK(func_0028E548), 0, 4, GetMusicSys()->func_002B4908(), 0, 0);
         }
     }
 }

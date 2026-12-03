@@ -62,6 +62,10 @@ public:
     cStreamSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
     ~cStreamSys();
 
+    // The bank manager through this cStreamSys's virtual base pointer (no source name). Classes that reach
+    // cBankManager along several paths load it this way too: [cStreamSys][0].
+    cBankManager* GetBankManager() { return this; }
+
     // virtual base pointer (cBankManager) at 0x0
     /* 0x4 */ int mNumStreams;
     /* 0x8 */ cStreamInstance** mStreamInstance;
