@@ -282,7 +282,52 @@ void cOVStateHUD1P::func_0021EA00(const tARGB& colour, t2Vector& pos, float widt
 
 INCLUDE_ASM("fe/ovstatehud", func_0021ED48);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021F338);
+// The icon colours by count (1 to 5); runtime-initialised tARGB globals in .bss, not yet named.
+extern const tARGB D_004C8568;
+extern const tARGB D_004C8588;
+extern const tARGB D_004C85A8;
+extern const tARGB D_004C85C8;
+extern const tARGB D_004C85E8;
+
+INCLUDE_ASM("fe/ovstatehud", func_0021F338__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefiiPC8t2VectorT4f);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos,
+                                  const t2Vector* scaleMul, float alpha)
+{
+    if (count > 0) {
+        tARGB colours[5] = {D_004C8568, D_004C8588, D_004C85A8, D_004C85C8, D_004C85E8};
+        t2Vector hudPos;
+        t2Vector at;
+        t2Vector texSize;
+        t2Vector scale;
+        t2Vector size;
+        defs[16].getPos(hudPos);
+        defs[16].getSize(texSize, Unknown4A0);
+        defs[16].getScale(scale);
+        if (scaleMul != 0) {
+            scale.x *= scaleMul->x;
+            scale.y *= scaleMul->y;
+        }
+        if (pos == 0) {
+            size.x = texSize.x * count + (count - 1) * 2.0f;
+            size.y = texSize.y;
+            calcElemPos(at, hudPos, size, scale, defs[16].pivotX, defs[16].pivotY, flags);
+        } else {
+            at = *pos;
+            at.x -= (texSize.x * count + (count - 1) * 2.0f) * scale.x * 0.5f;
+            at.y -= texSize.y * scale.y * 0.5f;
+        }
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[16].layer);
+        float step = (texSize.x + 2.0f) * scale.x;
+        tARGB colour = colours[count - 1];
+        colour.A *= alpha;
+        for (int i = 0; i < count; i++) {
+            renderBitmap(Unknown4A0, at, texSize, scale, colour);
+            at.x += step;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", renderFinishMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoib);
 
