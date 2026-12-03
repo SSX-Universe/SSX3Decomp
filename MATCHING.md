@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,894 | 58.87% |
+| Matching | 8,895 | 58.88% |
 | Partial | 309 | 2.05% |
-| Not started | 5,904 | 39.08% |
+| Not started | 5,903 | 39.07% |
 | **Total** | **15,107** | |
 
-Code matched: 1,512,568 of 3,330,616 bytes (45.41%).
+Code matched: 1,512,848 of 3,330,616 bytes (45.42%).
 
 ## Per-file summary
 
@@ -172,6 +172,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
+| `ui/uitextscroll` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
@@ -184,7 +185,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uidef` | 14 | 0 | 2 | 16 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `ui/uitext` | 14 | 0 | 2 | 16 |
-| `ui/uitextscroll` | 14 | 0 | 2 | 16 |
 | `visualfx/dynamicsprayfx` | 14 | 0 | 6 | 20 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
@@ -32025,7 +32025,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uitextscroll`
 
-14 matching, 0 partial, 2 not started (16 total)
+15 matching, 0 partial, 1 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32039,6 +32039,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITextScroll::addUnicodeString(unsigned short const *)` | Matching | 99.71% | 136 |
 | `cUITextScroll::addAsciiString(char const *)` | Matching | 99.14% | 512 |
 | `cUITextScroll::addUnicodeStringWrap(unsigned short const *)` | Matching | 99.10% | 488 |
+| `cUITextScroll::setUIData(tUIBaseObject *)` | Matching | 98.56% | 280 |
 | `cUITextScroll::deleteLineByIndex(int)` | Matching | 98.15% | 216 |
 | `cUITextScroll::allocLine` | Matching | 97.50% | 160 |
 | `cUITextScroll::getFont` | Matching | 93.75% | 64 |

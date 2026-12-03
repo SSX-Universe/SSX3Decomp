@@ -5,10 +5,21 @@
 #include "argb.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
+#include "ui/uitext.h"
 
 class cFont;
 
 // A scrolling block of text lines. Only the methods used by decompiled code are declared.
+// A text scroll's data in a screen file (PSP name and layout). Size 0x2C.
+struct tUITextScroll : public tUIBaseObject {
+    /* 0x20 */ unsigned char mFontID;
+    /* 0x21 */ unsigned char mTextFlags; // bit 0: shadow
+    /* 0x22 */ unsigned char mNumItems;
+    /* 0x23 */ unsigned char mPad1_tUITextScroll;
+    /* 0x24 */ unsigned int mStringID;
+    /* 0x28 */ tUIARGB mSColour;
+};
+
 class cUITextScroll : public cUIThing {
 public:
     void addUnicodeStringByID(unsigned int stringID);
@@ -16,6 +27,7 @@ public:
     void setAsciiString(const char* text);
     void deleteLineByIndex(int index);
     virtual void updateLocale();
+    virtual void setUIData(tUIBaseObject* data);
     void setFontIndex(unsigned char font);
     bool isUnicode() const;
     void setShadowColour(tARGB* colour);

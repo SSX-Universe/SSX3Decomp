@@ -12,6 +12,27 @@
 INCLUDE_ASM("ui/uitextscroll", __13cUITextScrollP9cUIScreenP8cUIThing);
 
 INCLUDE_ASM("ui/uitextscroll", setUIData__13cUITextScrollP13tUIBaseObject);
+#ifdef SKIP_ASM
+void cUITextScroll::setUIData(tUIBaseObject* data)
+{
+    cUIThing::setUIData(data);
+    tUITextScroll* scrollData = static_cast<tUITextScroll*>(data);
+    mAttrTextScroll.mFont = scrollData->mFontID;
+    setShadow(scrollData->mTextFlags & 1);
+    if (scrollData->mStringID) {
+        clearBuffer();
+        addUnicodeStringByID(scrollData->mStringID);
+    }
+    if (hasShadow()) {
+        tARGB colour;
+        colour.A = scrollData->mSColour.a * (1.0f / 255.0f);
+        colour.R = scrollData->mSColour.r * (1.0f / 255.0f);
+        colour.G = scrollData->mSColour.g * (1.0f / 255.0f);
+        colour.B = scrollData->mSColour.b * (1.0f / 255.0f);
+        mShadowColour = colour;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", getFont__13cUITextScroll);
 #ifdef SKIP_ASM
