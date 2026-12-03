@@ -149,7 +149,7 @@ void cMeshAnimNode::render()
     if (0.0f <= FadeTime && Life <= FadeTime) {
         alpha = Life;
     }
-    cGraphicsMan::TheGraphicsMan->RenderModel(
+    D_004A5B80->RenderModel(
         Instance, reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock), t4Matrix::Identity, alpha,
         mats, 0, 0x420);
 }
