@@ -934,9 +934,7 @@ their vectors with the "o" (offsettable memory) constraint, so a global's addres
 - `update__17cAudioOverlapListRC8t4Vector` (98.39%): one `lq` of the difference vector is scheduled before the 10.0f constant load instead of after it.
 - Not attempted: `CalcAudioVolumeBox` (246 instructions, oriented-box cross products) and `TriggerGridAudioNode` (546).
 
-## sound/ssxmusic: three partials and one operator match
-- `func_0028D488__9cSSXAudio` (93.79%): the second random roll keeps its quotient in one register where retail adds 1 into a second one before the loop test. Loop and temporary variants were tried.
-- `func_0028E088__9cSSXAudioP16cMonitorInstance` (92.67%): the constant 1 lands in v1 where retail uses a0, and one load is placed differently.
+## sound/ssxmusic: one partial and one operator match
 - `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
 
