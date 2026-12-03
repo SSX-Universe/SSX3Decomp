@@ -335,17 +335,17 @@ void cCrowdSys::func_002A7040(FileParser& file)
             }
             sprintf(name, "ATTACK%d", i + 1);
             if (strcasecmp(key, name) == 0) {
-                file.func_002A8070(key, &CrowdData[i].mAttack);
+                file.AssignFloat(key, &CrowdData[i].mAttack);
                 break;
             }
             sprintf(name, "DECAY%d", i + 1);
             if (strcasecmp(key, name) == 0) {
-                file.func_002A8070(key, &CrowdData[i].mDecay);
+                file.AssignFloat(key, &CrowdData[i].mDecay);
                 break;
             }
             sprintf(name, "MAXBEND%d", i + 1);
             if (strcasecmp(key, name) == 0) {
-                file.func_002A8070(key, &CrowdData[i].mMaxBend);
+                file.AssignFloat(key, &CrowdData[i].mMaxBend);
                 break;
             }
         }

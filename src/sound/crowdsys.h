@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
+#include "sound/fileparser.h"
 
 // Crowd intensity levels. No enumerator names are known.
 enum eCrowdIntensity {};
@@ -33,28 +34,6 @@ struct tUnknownCrowdData {
 class cBankMonitorInstance;
 class cSndPlayOpts;
 
-// The reader of CROWD.INF (no source name). Its methods are one-function _Unknown units. The size is only
-// an upper bound from cCrowdSys::func_002A6D78's frame.
-class FileParser {
-public:
-    FileParser(const char* name, int unknown);
-    ~FileParser();
-    bool func_002A7BF8(const char* section);        // finds a section
-    char* func_002A7DA0();                          // the next key
-    char* func_002A7B08();                          // the next section's name, or 0
-    bool func_002A7C68(const char* name);           // finds a section by name
-    void func_002A7A20();                           // resets the cursor (unnamed)
-    bool func_002A7F90();                           // at the end of the section
-    bool AssignString(const char* key, char* out); // copies a key's string value; false if the key isn't there
-    void func_002A8070(const char* key, float* out); // a key's number value
-    void AssignInt(const char* key, int* out);  // a key's integer value
-    void rewind() { mCursor = mStart; }
-
-    /* 0x000 */ int Unknown000;
-    /* 0x004 */ char* mStart;
-    /* 0x008 */ char* mCursor;
-    /* 0x00C */ char Unknown00C[0x804];
-};
 
 // One of an instance's three entries at 0xE0 (no source name). Size 0x30.
 struct tUnknownCrowdEntry {

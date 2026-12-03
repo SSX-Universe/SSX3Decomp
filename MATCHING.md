@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,850 | 58.58% |
-| Partial | 307 | 2.03% |
-| Not started | 5,950 | 39.39% |
+| Matching | 8,854 | 58.61% |
+| Partial | 306 | 2.03% |
+| Not started | 5,947 | 39.37% |
 | **Total** | **15,107** | |
 
-Code matched: 1,504,896 of 3,330,616 bytes (45.18%).
+Code matched: 1,506,160 of 3,330,616 bytes (45.22%).
 
 ## Per-file summary
 
@@ -42,7 +42,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `sound/musicsys` | 80 | 1 | 4 | 85 |
-| `sound/ssxAudio` | 73 | 6 | 4 | 83 |
+| `sound/ssxAudio` | 74 | 5 | 4 | 83 |
 | `main/visualeffectsmenu` | 76 | 0 | 4 | 80 |
 | `fe/festatenetmainmenu` | 70 | 5 | 13 | 88 |
 | `render/ps2graphicsman` | 68 | 7 | 55 | 130 |
@@ -344,6 +344,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `render/tube` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
+| `sound/fileparser` | 3 | 0 | 16 | 19 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/airstreamer` | 3 | 0 | 2 | 5 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
@@ -30970,7 +30971,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/fileparser`
 
-0 matching, 0 partial, 19 not started (19 total)
+3 matching, 0 partial, 16 not started (19 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FileParser::AssignString(char const *, char *)` | Matching | 99.67% | 120 |
+| `FileParser::AssignFloat(char const *, float *)` | Matching | 95.77% | 104 |
+| `FileParser::AssignInt(char const *, int *)` | Matching | 95.77% | 104 |
 
 ### `sound/icepick/worldsound`
 
@@ -31280,7 +31287,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-73 matching, 6 partial, 4 not started (83 total)
+74 matching, 5 partial, 4 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31321,6 +31328,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::InGameLoad` | Matching | 99.68% | 1344 |
 | `cSSXAudio::SetPreset(int)` | Matching | 99.57% | 1080 |
 | `cSSXAudio::MixVolume(int)` | Matching | 99.57% | 1016 |
+| `cSSXAudio::LoadMixes` | Matching | 99.56% | 936 |
 | `cSSXAudio::UpdateDuck` | Matching | 99.37% | 696 |
 | `cSSXAudio::FrontEndLoad` | Matching | 99.26% | 544 |
 | `cSSXAudio::DuckVolume(unsigned int, float, float)` | Matching | 99.22% | 568 |
@@ -31339,7 +31347,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::PartialRestart` | Matching | 97.60% | 168 |
 | `cSSXAudio::SetArcadeSFX(bool)` | Matching | 97.50% | 160 |
 | `cSSXAudio::GetClosestCamera(cRider const *)` | Matching | 97.50% | 160 |
-| `cSSXAudio::LoadMixes` | Partial | 96.68% | 936 |
 | `cSSXAudio::func_00287410(int)` | Matching | 96.67% | 120 |
 | `cSSXAudio::func_00287558(bool)` | Matching | 96.67% | 120 |
 | `cSSXAudio::func_00286CA8(tResourceID, char *)` | Matching | 96.43% | 112 |
