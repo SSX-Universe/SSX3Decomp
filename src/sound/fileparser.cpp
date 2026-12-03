@@ -58,6 +58,17 @@ bool FileParser::SkipComment()
 #endif
 
 INCLUDE_ASM("sound/fileparser", func_002A7A20__10FileParser);
+#ifdef SKIP_ASM
+bool FileParser::func_002A7A20()
+{
+    SkipSpace();
+    while (*mCursor == '[') {
+        FindNextSection();
+        SkipSpace();
+    }
+    return IsEOF();
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", FindEOL__10FileParser);
 #ifdef SKIP_ASM
@@ -76,6 +87,27 @@ int FileParser::FindEOL()
 #endif
 
 INCLUDE_ASM("sound/fileparser", FindNextSection__10FileParser);
+#ifdef SKIP_ASM
+// Moves past the next "[name]" and returns the name (in mKey), or 0.
+char* FileParser::FindNextSection()
+{
+    while (*mCursor) {
+        SkipComment();
+        if (GetChar() == '[') {
+            int i = 0;
+            while (*mCursor != ']') {
+                mKey[i++] = GetChar();
+            }
+            if (!ExpectToken("]")) {
+                mKey[i] = 0;
+                return mKey;
+            }
+            break;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", FindSection__10FileParserPCc);
 #ifdef SKIP_ASM
@@ -94,6 +126,20 @@ bool FileParser::FindSection(const char* name)
 INCLUDE_ASM("sound/fileparser", func_002A7C68__10FileParserPCc);
 
 INCLUDE_ASM("sound/fileparser", GetString__10FileParser);
+#ifdef SKIP_ASM
+char* FileParser::GetString()
+{
+    int i = 0;
+    SkipSpace();
+    ExpectToken("\"");
+    while (*mCursor != '"') {
+        mKey[i++] = GetChar();
+    }
+    ExpectToken("\"");
+    mKey[i] = 0;
+    return mKey;
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", GetName__10FileParser);
 #ifdef SKIP_ASM

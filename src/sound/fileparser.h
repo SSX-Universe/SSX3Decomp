@@ -13,7 +13,7 @@ public:
     char* GetName();                          // the next key
     char* FindNextSection();                          // the next section's name, or 0
     bool func_002A7C68(const char* name);           // finds a section by name
-    void func_002A7A20();                           // resets the cursor (unnamed)
+    bool func_002A7A20();                           // skips empty sections; IsEOF after them (unnamed)
     bool IsEOF();                           // at the end of the section
     // Each reads the current key's value after an "=" when the key is the one asked for (PSP names; the
     // float pair is PS2 only, named after the others).
@@ -21,7 +21,7 @@ public:
     bool AssignFloat(const char* key, float* out);
     bool AssignInt(const char* key, int* out);
     int ExpectToken(const char* token);  // nonzero when the token isn't next (PSP name)
-    char* GetString();                   // PSP name; 0 if there is none
+    char* GetString();                   // PSP name: a quoted string, into mKey
     int GetInt();                        // PSP name
     float GetFloat();
     char GetChar();                       // PSP name

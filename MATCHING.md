@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,863 | 58.67% |
+| Matching | 8,866 | 58.69% |
 | Partial | 307 | 2.03% |
-| Not started | 5,937 | 39.30% |
+| Not started | 5,934 | 39.28% |
 | **Total** | **15,107** | |
 
-Code matched: 1,507,224 of 3,330,616 bytes (45.25%).
+Code matched: 1,507,752 of 3,330,616 bytes (45.27%).
 
 ## Per-file summary
 
@@ -166,6 +166,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
+| `sound/fileparser` | 15 | 1 | 3 | 19 |
 | `ai/control/wipeoutcontrol` | 15 | 0 | 3 | 18 |
 | `ai/riderhandler` | 15 | 0 | 3 | 18 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
@@ -189,7 +190,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 12 | 1 | 2 | 15 |
-| `sound/fileparser` | 12 | 1 | 6 | 19 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
@@ -30971,7 +30971,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/fileparser`
 
-12 matching, 1 partial, 6 not started (19 total)
+15 matching, 1 partial, 3 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30980,8 +30980,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FileParser::ExpectToken(char const *)` | Matching | 100.00% | 160 |
 | `FileParser::IsEOF` | Matching | 100.00% | 104 |
 | `FileParser::AssignString(char const *, char *)` | Matching | 99.67% | 120 |
+| `FileParser::GetString` | Matching | 99.66% | 176 |
+| `FileParser::FindNextSection` | Matching | 98.17% | 240 |
 | `FileParser::SkipSpace` | Matching | 98.08% | 208 |
 | `FileParser::GetName` | Matching | 97.92% | 192 |
+| `FileParser::func_002A7A20` | Matching | 96.43% | 112 |
 | `FileParser::AssignFloat(char const *, float *)` | Matching | 95.77% | 104 |
 | `FileParser::AssignInt(char const *, int *)` | Matching | 95.77% | 104 |
 | `FileParser::GetFloat` | Matching | 93.89% | 72 |
