@@ -9,8 +9,43 @@
 #include "animation/animmodel.h"
 
 INCLUDE_ASM("camera/race/allspinchasealgo", getRiderPosition__20cSPOKEChaseAlgorithm);
+#ifdef SKIP_ASM
+// The rider's position, pulled 80% of the way to the camera target's.
+t4Vector cSPOKEChaseAlgorithm::getRiderPosition()
+{
+    return Target->getRider()->getPosition() * (1.0f - 0.8f) + Target->getPosition() * 0.8f;
+}
+#endif
 
 INCLUDE_ASM("camera/race/allspinchasealgo", getDesiredPosition__20cSPOKEChaseAlgorithmRC8t4Vector);
+#ifdef SKIP_ASM
+// 250 behind the eased look direction (the rider's velocity, or the handplant's tangent) and 30 up.
+t4Vector cSPOKEChaseAlgorithm::getDesiredPosition(const t4Vector& velocity)
+{
+    t4Vector dir;
+    if (Target->getRider()->getMotionState() == MS_Handplant) {
+        dir = Target->getHandplantSplineTangent();
+    } else {
+        dir = velocity;
+    }
+    float length = ~dir;
+    if (length < 0.01f) {
+        dir = Target->getFront();
+    } else {
+        dir /= length;
+    }
+    t4Vector look = LastLookDir * 0.96f + dir * (1.0f - 0.96f);
+    length = ~look;
+    if (length < 0.02f) {
+        look = dir;
+    } else {
+        look /= length;
+    }
+    LastLookDir = look;
+    t4Vector position = getRiderPosition() + t4Vector::ZAxis * 30.0f - look * 250.0f;
+    return position;
+}
+#endif
 
 INCLUDE_ASM("camera/race/allspinchasealgo", update__20cSPOKEChaseAlgorithm);
 #ifdef SKIP_ASM
