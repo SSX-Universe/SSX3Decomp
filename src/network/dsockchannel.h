@@ -14,6 +14,8 @@ public:
     virtual ~cDSockChannel();
     virtual void disconnect();
     virtual bool isConnected() const;
+    virtual int readPacket(void* data, int size);
+    virtual int writePacket(const void* data, int size);
     void listen(char* host, unsigned short port);
     void connect(char* host, unsigned short port);
 
