@@ -770,3 +770,6 @@ No PSP counterparts (the PSP build inlines cFERider's helpers) and no July 17 na
 - `func_0019F780__8cFERider`: shows the career record's equipped bolt-on parts on the model, then flags the bolt-on FX.
 - `func_0019F878__8cFERiderPCc`: the texture ID of the texture ref with a name, or -1.
 - `func_0019F908`, `func_0019FD58` (fe/ferider): cFERider methods (this is the rider: mCharID, mProfileIndex, mDoneLoadingTextures). They carried cGraphicsMan::GetTextureID and cPS2GraphicsMan::ResolveCharModel, names from the PSP platform layer that never fit; func_0019FD58 calls func_0019F908 for each equipped career slot. Parameter types not worked out yet, so the names stay unmangled.
+
+## Transition UVs (2026-12-04, manager)
+- `D_004A0858`, `D_004A085C`, `D_004A0860` (small data, floats): FigureOutTransitionUVs sets them from the TV display format: mfTVYOffset, mfTVYScale + mfTVYOffset, and their difference. The PSP has them as file statics with no map names.

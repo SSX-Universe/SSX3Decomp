@@ -37,6 +37,7 @@ public:
     cScriptObjEvent();
     // Inline: the engine destructor expands it (linkonce in the July 17 build).
     virtual ~cScriptObjEvent() {}
+    virtual void OnStartObjectUse(int playerId);
     void Update();
     bool IsMatchingEntity(cScriptPlayerEntity* entity, int type);
 
