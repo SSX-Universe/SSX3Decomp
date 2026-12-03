@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,879 | 58.77% |
+| Matching | 8,881 | 58.79% |
 | Partial | 308 | 2.04% |
-| Not started | 5,920 | 39.19% |
+| Not started | 5,918 | 39.17% |
 | **Total** | **15,107** | |
 
-Code matched: 1,509,384 of 3,330,616 bytes (45.32%).
+Code matched: 1,509,832 of 3,330,616 bytes (45.33%).
 
 ## Per-file summary
 
@@ -1336,6 +1336,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D3AB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3CA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3CB0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002EBBA8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002EBE20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7AB0` | 1 | 0 | 0 | 1 |
@@ -16313,7 +16315,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002EBBA8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWipe_TObj::cWipe_TObj(tARGB, eTransitionHorizontal, eTransitionVertical)` | Matching | 97.11% | 152 |
 
 ### `_Unknown/func_002EBC40`
 
@@ -16325,7 +16331,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002EBE20`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCircle_TObj::cCircle_TObj(tARGB)` | Matching | 98.49% | 296 |
 
 ### `_Unknown/func_002EBF48`
 
