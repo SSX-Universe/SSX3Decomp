@@ -1359,7 +1359,7 @@ void cSSXAudio::func_002A26F0(int arg1, int arg2)
             if (Unknown5794) {
                 Unknown5794 = 0;
             }
-            int second = arg2 ? 2 : 1;
+            int second = !arg2 ? 1 : 2;
             D_004A482C(func_003D8008(1, 0, 0x20E5), 3, speaker, first, second);
         }
     }
