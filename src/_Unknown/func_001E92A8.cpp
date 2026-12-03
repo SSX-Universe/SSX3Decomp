@@ -25,10 +25,9 @@ void splitTextPictLine(tTextPictLine* line)
         if (*p == '@') {
             *p = 0;
             p++;
-            tTextPictElemSpec& run = elems[count];
-            if (*run.text) {
-                run.width = font->textExtent(run.text, &rect, true);
-                width += run.width;
+            if (*elems[count].text) {
+                elems[count].width = font->textExtent(elems[count].text, &rect, true);
+                width += elems[count].width;
             }
             count++;
             char name[32];
@@ -52,10 +51,10 @@ void splitTextPictLine(tTextPictLine* line)
             elems[count].pict = pict;
             elems[count].width = pict->width;
             width += elems[count].width;
+            count++;
             if (maxHeight < pict->height) {
                 maxHeight = pict->height;
             }
-            count++;
             elems[count].text = p;
             elems[count].width = 0.0f;
             if (*p) {
@@ -65,10 +64,9 @@ void splitTextPictLine(tTextPictLine* line)
             p++;
         }
     }
-    tTextPictElemSpec& last = elems[count];
-    if (*last.text) {
-        last.width = font->textExtent(last.text, &rect, false);
-        width += last.width;
+    if (*elems[count].text) {
+        elems[count].width = font->textExtent(elems[count].text, &rect, false);
+        width += elems[count].width;
         count++;
     }
     line->numElems = count;
