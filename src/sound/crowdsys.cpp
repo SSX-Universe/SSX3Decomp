@@ -73,7 +73,7 @@ tUnknownCrowdInstance::tUnknownCrowdInstance()
     Unknown18C = 0;
     mIntensity = 3;
     for (int i = 0; i < 15; i++) {
-        mSlots[i].mActive = 0;
+        mSlots[i].mPosition = 0;
         mSlots[i].Unknown4 = 0;
         mSlots[i].mSound = 0;
     }
@@ -81,8 +81,8 @@ tUnknownCrowdInstance::tUnknownCrowdInstance()
         tUnknownCrowdEntry& entry = mEntries[j];
         entry.mIndex = j;
         entry.Unknown00 = -1;
-        entry.Unknown04 = -1;
-        entry.Unknown08 = 0;
+        entry.mHandle = -1;
+        entry.mRefCount = 0;
     }
 }
 #endif
@@ -102,27 +102,88 @@ INCLUDE_ASM("sound/crowdsys", func_002A5CD8__21tUnknownCrowdInstanceii);
 #ifdef SKIP_ASM
 void tUnknownCrowdInstance::func_002A5CD8(int slot, int value)
 {
-    if (slot >= 0 && mSlots[slot].mActive)
+    if (slot >= 0 && mSlots[slot].mPosition)
         mSlots[slot].Unknown4 = value;
 }
 #endif
 
 INCLUDE_ASM("sound/crowdsys", func_002A5D08__21tUnknownCrowdInstanceR12cSndPlayOptsi);
+#ifdef SKIP_ASM
+// Takes a free slot for a sound positioned by the caller's current play options. The slot shares the instance's
+// entry for that sound if one is playing; otherwise the sound is started on a free entry with the crowd
+// system's own play options. Returns the slot, or -1.
+int tUnknownCrowdInstance::func_002A5D08(cSndPlayOpts& opts, int sound)
+{
+    int index = -1;
+    if (mNumActive >= 15 || !opts.OPTS_GetPos()) {
+        return -1;
+    }
+    tUnknownCrowdSlot* slot = 0;
+    for (int i = 0; i < 15; i++) {
+        if (!slot && !mSlots[i].mPosition) {
+            slot = &mSlots[i];
+            index = i;
+        }
+    }
+    mNumActive++;
+    slot->mPosition = opts.OPTS_GetPos();
+    slot->Unknown4 = opts.OPTS_GetVol();
+    for (int j = 0; j < 3; j++) {
+        if (mEntries[j].Unknown00 == sound) {
+            mEntries[j].mRefCount++;
+            slot->mSound = &mEntries[j];
+            break;
+        }
+    }
+    if (mNumActive == 1) {
+        Unknown000 = opts.OPTS_GetViewport();
+        mVolControl = opts.OPTS_GetVolControl();
+        mPosition = *slot->mPosition;
+    }
+    if (!slot->mSound) {
+        for (int k = 0; k < 3; k++) {
+            if (mEntries[k].mRefCount == 0) {
+                slot->mSound = &mEntries[k];
+                mEntries[k].Unknown00 = sound;
+                mEntries[k].mRefCount++;
+                Unknown170++;
+                break;
+            }
+        }
+        slot->mSound->mPosition = *slot->mPosition;
+        int bank = mBank;
+        cCrowdSys* crowd = D_004A36F8;
+        crowd->mBankManager->OPTS_Open();
+        crowd->Unknown04[crowd->mBankManager->mInst] = bank;
+        crowd->Unknown08[crowd->mBankManager->mInst] = sound;
+        D_004A36F8->mBankManager->OPTS_Position(&slot->mSound->mPosition);
+        D_004A36F8->mBankManager->OPTS_Vol(slot->Unknown4);
+        D_004A36F8->mBankManager->OPTS_VolControl(mVolControl);
+        D_004A36F8->mBankManager->OPTS_ExternalVol(true);
+        D_004A36F8->mBankManager->OPTS_Viewport(Unknown000);
+        D_004A36F8->mBankManager->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
+        D_004A36F8->mBankManager->OPTS_Ptr(this);
+        D_004A36F8->mBankManager->OPTS_CloseOnEnd(false);
+        slot->mSound->mHandle = reinterpret_cast<cSSXAudio*>(D_004A36F8)->func_002906B8();
+    }
+    return index;
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", func_002A62F0__21tUnknownCrowdInstanceif);
 #ifdef SKIP_ASM
 void tUnknownCrowdInstance::func_002A62F0(int slot, float fadeTime)
 {
-    if (slot >= 0 && mSlots[slot].mActive) {
-        tUnknownCrowdSound* sound = mSlots[slot].mSound;
+    if (slot >= 0 && mSlots[slot].mPosition) {
+        tUnknownCrowdEntry* sound = mSlots[slot].mSound;
         mNumActive--;
-        mSlots[slot].mActive = 0;
+        mSlots[slot].mPosition = 0;
         mSlots[slot].mSound = 0;
         if (--sound->mRefCount == 0) {
             if (sound->mHandle >= 0)
                 D_004A36F8->mBankManager->BANKMONITOR_StopHandle(sound->mHandle, fadeTime, MONITOR_BANK);
             sound->mHandle = -1;
-            sound->Unknown0 = -1;
+            sound->Unknown00 = -1;
             Unknown18C = 0;
             Unknown170--;
         }
@@ -148,7 +209,7 @@ INCLUDE_ASM("sound/crowdsys", func_002A6430__21tUnknownCrowdInstancef);
 void tUnknownCrowdInstance::func_002A6430(float fadeTime)
 {
     for (int i = 0; i < 15; i++) {
-        if (mSlots[i].mActive)
+        if (mSlots[i].mPosition)
             func_002A62F0(i, fadeTime);
     }
 }

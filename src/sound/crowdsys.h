@@ -35,29 +35,23 @@ class cBankMonitorInstance;
 class cSndPlayOpts;
 
 
-// One of an instance's three entries at 0xE0 (no source name). Size 0x30.
+// One of an instance's three sounds at 0xE0 (no source name), shared by the slots that play it. Size 0x30.
 struct tUnknownCrowdEntry {
     tUnknownCrowdEntry() {}
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ char Unknown0C[0x14];
+    /* 0x00 */ int Unknown00; // the sound id it plays (func_002A5D08's last argument), -1 when free
+    /* 0x04 */ int mHandle;   // the bank monitor handle, -1 when stopped
+    /* 0x08 */ int mRefCount; // how many slots use it
+    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x10 */ t4Vector mPosition; // the playing position, handed to the play options
     /* 0x20 */ int mIndex;
     /* 0x24 */ char Unknown24[0xC];
 };
 
-// A loaded sound shared by an instance's slots (no source name). Only what decompiled code uses is declared.
-struct tUnknownCrowdSound {
-    /* 0x0 */ int Unknown0; // set to -1 once the sound is stopped
-    /* 0x4 */ int mHandle;
-    /* 0x8 */ int mRefCount;
-};
-
 // One of an instance's fifteen sound slots (no source name). Size 0xC.
 struct tUnknownCrowdSlot {
-    /* 0x0 */ int mActive;
-    /* 0x4 */ int Unknown4;
-    /* 0x8 */ tUnknownCrowdSound* mSound;
+    /* 0x0 */ const t4Vector* mPosition; // the play options' position; non-null while the slot is in use
+    /* 0x4 */ int Unknown4;              // the play options' volume
+    /* 0x8 */ tUnknownCrowdEntry* mSound;
 };
 
 // One crowd ("CrowdInstances" is the retail allocation tag of the array). Size 0x190; only what decompiled
@@ -69,7 +63,7 @@ struct tUnknownCrowdInstance {
     void func_002A68B0(cBankMonitorInstance* monitor, float delta);
     void func_002A4E88();
     // Starts a sound with the current play options; returns its slot, or -1.
-    int func_002A5D08(cSndPlayOpts& opts, int unknown);
+    int func_002A5D08(cSndPlayOpts& opts, int sound);
     void func_002A5CD8(int slot, int value); // sets an active slot's Unknown4
     void func_002A62F0(int slot, float fadeTime); // stops one slot
     void func_002A6430(float fadeTime);           // stops every active slot
@@ -131,7 +125,9 @@ public:
     int func_002A86B8();                      // plays it with the current options (_Unknown/func_002A86B8)
 
     /* 0x00 */ cBankManager* mBankManager;
-    /* 0x04 */ char Unknown04[0x10];
+    /* 0x04 */ int* Unknown04; // per play-options level: the bank of the sound being started
+    /* 0x08 */ int* Unknown08; // per play-options level: its sound id
+    /* 0x0C */ char Unknown0C[0x8];
     /* 0x14 */ int mNumInstances;
     /* 0x18 */ tUnknownCrowdInstance* mInstances;
     /* 0x1C */ tUnknownCrowdData CrowdData[3];
