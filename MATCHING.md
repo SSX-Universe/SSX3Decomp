@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,107 | 60.28% |
+| Matching | 9,108 | 60.29% |
 | Partial | 331 | 2.19% |
-| Not started | 5,669 | 37.53% |
+| Not started | 5,668 | 37.52% |
 | **Total** | **15,107** | |
 
-Code matched: 1,609,228 of 3,330,616 bytes (48.32%).
+Code matched: 1,609,380 of 3,330,616 bytes (48.32%).
 
 ## Per-file summary
 
@@ -466,6 +466,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cBERaceState_getState` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERules_reset` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXLoadIndicator_DeInit` | 1 | 0 | 0 | 1 |
+| `_Unknown/cBXLoadIndicator_Init` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXLoadIndicator_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXString_cBXString` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBankMonitorInstance_Update` | 1 | 0 | 0 | 1 |
@@ -2708,7 +2709,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cBXLoadIndicator_Init`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBXLoadIndicator::Init` | Matching | 99.42% | 152 |
 
 ### `_Unknown/cBXLoadIndicator_ctor`
 
