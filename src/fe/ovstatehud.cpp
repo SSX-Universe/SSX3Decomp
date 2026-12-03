@@ -4,6 +4,7 @@
 #endif
 #include "ui/uiicon.h"
 #include <stdarg.h>
+#include <stdio.h>
 #include "bx/hashname.h"
 #include "fe/ovstatehud.h"
 #include "fe/ovstatehiscorelist.h"
@@ -11,6 +12,13 @@
 #include "render/graphicsman.h"
 #include "util/menu.h"
 #include "ui/uiengine.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "ai/ai.h"
+#include "ai/rider.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
+#include "main/gamemodeman.h"
 
 INCLUDE_ASM("fe/ovstatehud", __13cOVStateHUD1P);
 #ifdef SKIP_ASM
@@ -528,4 +536,63 @@ void cOVStateHUD1P::func_0021F338(const tHUDDef* defs, int count, int flags, con
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", renderFinishMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoib);
+#ifdef SKIP_ASM
+// The finish text colour (a runtime-initialised tARGB global in .bss, not yet named).
+extern const tARGB D_004C8808;
+
+// The "fini" banner with the rider's final time (hh:mm:ss in the timed modes) or score centred under it, or the
+// "timeup" banner alone.
+void cOVStateHUD1P::renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info, int flags, bool timeUp)
+{
+    t2Vector scale;
+    t2Vector at;
+    t2Vector hudPos;
+    t2Vector size;
+    t2Vector elemScale;
+    tARGB colour;
+    char text[64];
+    tARGB textColour;
+    int element = 66;
+    cRider* rider = SSXApp->Game->AI->Riders[info->Unknown00];
+    cTextureElement* texture = Unknown4B4;
+    if (timeUp) {
+        texture = Unknown49C;
+        element = 27;
+    }
+    const tHUDDef* def = &defs[element];
+    scale.x = 1.0f;
+    scale.y = 1.0f;
+    def->getPos(hudPos);
+    def->getSize(size, texture);
+    def->getScale(elemScale);
+    size.x *= elemScale.x;
+    size.y *= elemScale.y;
+    calcElemPos(at, hudPos, size, scale, def->pivotX, def->pivotY, flags);
+    def->getColour(colour);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(def->layer);
+    renderBitmap(texture, at, size, scale, colour);
+    if (!timeUp) {
+        cBE::getBE()->getInterface(static_cast<eBE_Interface>(0));
+        int mode = cBENewRaceInterface::newRace.cGameMode;
+        int index = rider->getAIIndex();
+        int value = cGameModeMan::uiFinalScores[index];
+        if (mode == 0 || mode == 5) {
+            int seconds = static_cast<int>(value * (1.0f / 60.0f));
+            int rest = seconds % 3600;
+            sprintf(text, "%02d:%02d:%02d", seconds / 3600, rest / 60, rest % 60);
+        } else {
+            sprintf(text, "%d", value + info->Unknown7C);
+        }
+        at.x += size.x * 0.5f;
+        at.y += size.y;
+        elemScale.x *= 1.9075785f;
+        elemScale.y *= 1.9075785f;
+        mpHUDFont->setScale(elemScale);
+        textColour = D_004C8808;
+        mpHUDFont->Color = textColour;
+        mpHUDFont->centertext(at.x, at.y, text);
+        mpHUDFont->setScale(scale);
+    }
+}
+#endif
 

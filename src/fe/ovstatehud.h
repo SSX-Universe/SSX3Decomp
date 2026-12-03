@@ -10,6 +10,7 @@
 
 struct tRect;
 class cTextureElement;
+class cFont;
 
 // A member of the HUD's per-rider data that has a constructor and destructor (retail 0x20EAA0 and 0x20EB08).
 // Size 0x3C, vtable pointer at 0x38. The constructor lays it out for the 640x480 screen; the instance count
@@ -32,9 +33,12 @@ class cOVStateHUD1P : public cUIState {
 public:
     // One rider on the HUD (PSP name; the PS2 layout differs from the PSP one). Size 0x8C.
     struct tHUDRiderInfo {
-        /* 0x00 */ char Unknown00[0x8];
+        /* 0x00 */ int Unknown00; // the rider's index in cAI::Riders
+        /* 0x04 */ char Unknown04[0x4];
         /* 0x08 */ tUnknownHUDRiderPart Unknown08;
-        /* 0x44 */ char Unknown44[0x48];
+        /* 0x44 */ char Unknown44[0x38];
+        /* 0x7C */ int Unknown7C; // added to the final score in renderFinishMessage
+        /* 0x80 */ char Unknown80[0xC];
     };
 
     // One element's placement on the HUD (PSP name and layout, size 0x24).
@@ -90,6 +94,7 @@ public:
     // from the bottom by fill (1.0 draws it all); rect, if given, receives the drawn area.
     void func_0021D1A0(float fill, float sx, float sy, const tHUDDef* defs, char element, int set,
                        const tBarConfig* bar, const tARGB& colour, int flags, tRect* rect);
+    void renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info, int flags, bool timeUp);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
     void func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul,
                        float alpha);
@@ -98,7 +103,9 @@ public:
     /* 0x160 */ char Unknown160[0x274];
     /* 0x3D4 */ int Unknown3D4; // cleared by the constructor
     /* 0x3D8 */ int Unknown3D8;
-    /* 0x3DC */ char Unknown3DC[0x98];
+    /* 0x3DC */ char Unknown3DC[0x50];
+    /* 0x42C */ cFont* mpHUDFont; // PSP name (PSP offset 0x3DC)
+    /* 0x430 */ char Unknown430[0x44];
     /* 0x474 */ int Unknown474; // set to -1 by the ctor; the glow code stores it as the draw state texture id (the PSP has mRenderFlags at 0x374, a different member)
     /* 0x478 */ float Unknown478;
     /* 0x47C */ float Unknown47C;
@@ -106,9 +113,12 @@ public:
     /* 0x484 */ float Unknown484;
     /* 0x488 */ float Unknown488;
     /* 0x48C */ float Unknown48C;
-    /* 0x490 */ char Unknown490[0x10];
+    /* 0x490 */ char Unknown490[0xC];
+    /* 0x49C */ cTextureElement* Unknown49C; // the "timeup" banner
     /* 0x4A0 */ cTextureElement* Unknown4A0;
-    /* 0x4A4 */ char Unknown4A4[0x58];
+    /* 0x4A4 */ char Unknown4A4[0x10];
+    /* 0x4B4 */ cTextureElement* Unknown4B4; // the "fini" banner
+    /* 0x4B8 */ char Unknown4B8[0x44];
     // The boost gauge textures: five sets (onCreateScreen looks them up as "<set> Top", "<set> Mid Stacker" and
     // "<set> Bottom"), each top, middle and bottom.
     /* 0x4FC */ cTextureElement* Unknown4FC[5][3];
