@@ -1472,9 +1472,18 @@ void cUITemplate_MAP::setupPeakInfo()
             for (int i = 0; i < raceCount; i++) {
                 tMapLocation location = kPeakRaceLocations[peak][i];
                 bool counted = false;
-                if (location.gameEvent != 4 && location.gameEvent != 6 && location.gameEvent != 7 &&
-                    location.gameEvent != 8) {
-                    counted = true;
+                bool skip = location.gameEvent == 4;
+                if (!skip) {
+                    skip = location.gameEvent == 6;
+                    if (!skip) {
+                        skip = location.gameEvent == 7;
+                        if (!skip) {
+                            skip = location.gameEvent == 8;
+                            if (!skip) {
+                                counted = true;
+                            }
+                        }
+                    }
                 }
                 if (counted) {
                     int medal = rewards->getTrackMedal(0, character, location.gameEvent, location.location);
@@ -1486,9 +1495,18 @@ void cUITemplate_MAP::setupPeakInfo()
             for (int i = 0; i < 5; i++) {
                 tMapLocation location = kPeakFreestyleLocations[peak][i];
                 bool counted = false;
-                if (location.gameEvent != 5 && location.gameEvent != 9 && location.gameEvent != 10 &&
-                    location.gameEvent != 11) {
-                    counted = true;
+                bool skip = location.gameEvent == 5;
+                if (!skip) {
+                    skip = location.gameEvent == 9;
+                    if (!skip) {
+                        skip = location.gameEvent == 10;
+                        if (!skip) {
+                            skip = location.gameEvent == 11;
+                            if (!skip) {
+                                counted = true;
+                            }
+                        }
+                    }
                 }
                 if (counted) {
                     int medal = rewards->getTrackMedal(0, character, location.gameEvent, location.location);
@@ -1573,8 +1591,6 @@ void cUITemplate_MAP::setupPeakInfo()
         } else {
             mpState->hideObjSafe("SP_GameStat3check");
         }
-        float missionsDoneF = missionsDone;
-        float missionsTotalF = missionsTotal;
 
         int collected = 0;
         int collectTotal = 0;
@@ -1590,6 +1606,8 @@ void cUITemplate_MAP::setupPeakInfo()
         } else {
             mpState->hideObjSafe("SP_GameStat4check");
         }
+        float missionsDoneF = missionsDone;
+        float missionsTotalF = missionsTotal;
         float collectedF = collected;
         float collectTotalF = collectTotal;
 
