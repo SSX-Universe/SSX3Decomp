@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,885 | 58.81% |
+| Matching | 8,886 | 58.82% |
 | Partial | 308 | 2.04% |
-| Not started | 5,914 | 39.15% |
+| Not started | 5,913 | 39.14% |
 | **Total** | **15,107** | |
 
-Code matched: 1,510,848 of 3,330,616 bytes (45.36%).
+Code matched: 1,511,288 of 3,330,616 bytes (45.38%).
 
 ## Per-file summary
 
@@ -177,6 +177,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
+| `main/gamemode` | 14 | 0 | 2 | 16 |
 | `main/ssxapp` | 14 | 0 | 3 | 17 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
@@ -188,7 +189,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
-| `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 12 | 1 | 2 | 15 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
@@ -27944,7 +27944,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamemode`
 
-13 matching, 0 partial, 3 not started (16 total)
+14 matching, 0 partial, 2 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27957,6 +27957,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameModeMan::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 720 |
 | `cGameModeMan::sortScores(int)` | Matching | 100.00% | 136 |
 | `cGameModeMan::sortTimes(int)` | Matching | 100.00% | 136 |
+| `cGameModeMan::raceFinish(int, tRiderStats const *)` | Matching | 99.99% | 440 |
 | `cGameModeMan::purgeGM` | Matching | 99.93% | 120 |
 | `cGameModeMan::initGameMode(int)` | Matching | 99.77% | 344 |
 | `GMsrand(unsigned int)` | Matching | 90.00% | 40 |

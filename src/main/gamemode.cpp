@@ -6,6 +6,12 @@
 #include "be/beintnewrace.h"
 #include "be/be.h"
 #include "bx/bxutil.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "replay/replay.h"
+#include "be/beintscore.h"
+#include "be/beintreward.h"
+#include "be/belibrary.h"
 
 INCLUDE_ASM("main/gamemode", GMsrand__FUi);
 #ifdef SKIP_ASM
@@ -140,6 +146,41 @@ void cGameModeMan::restorePreviousHeat()
 #endif
 
 INCLUDE_ASM("main/gamemode", raceFinish__12cGameModeManiPC11tRiderStats);
+#ifdef SKIP_ASM
+extern int D_00536730[10];
+
+// Passes the finish to the mode's handler; outside replays (and only at locations up to 16), records the rider's
+// stats and score, gives the conquest award when the player first conquers the mountain, and ranks the rider
+// once the results are locked.
+void cGameModeMan::raceFinish(int aiIndex, const tRiderStats* stats)
+{
+    aHandler[iCurrModeHandler]->raceFinish(aiIndex);
+    if (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID
+        >= 17) {
+        return;
+    }
+    tReplayState state = SSXApp->getGame()->getReplay()->State;
+    bool playingBack = state != kGameRecording && state < kPreRace;
+    if (playingBack) {
+        return;
+    }
+    cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    unsigned int finalScore = uiFinalScores[aiIndex];
+    score->processEventRiderStats(aiIndex, stats, finalScore);
+    if (aiIndex == 0) {
+        int profile = cBELibrary::getProfileIndex(0);
+        int character = cBELibrary::getCharacterID(0);
+        cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        // Retail passes the profile index where isAwardReceived expects the character.
+        if (reward->isMountainConquered(profile, character) && !reward->isAwardReceived(profile, profile, 0)) {
+            reward->awardUser(profile, character, 0);
+        }
+    }
+    if (bAreResultsLocked) {
+        score->processRiderRanking(aiIndex, D_00536730[aiIndex], finalScore);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamemode", riderCheckpointHit__12cGameModeManii);
 #ifdef SKIP_ASM
