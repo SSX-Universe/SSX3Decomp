@@ -39,7 +39,7 @@ public:
     virtual void ResumeObjScript();
     // Slots 8 and 9; both are the pure-virtual stub in the retail vtable (0x00482060). The PSP calls
     // GetViewIndex virtually where retail calls slot 9.
-    virtual void unknownSlot8();
+    virtual bool unknownSlot8(); // cGFSectionLoadState::update waits while cTransitionMan's returns true
     virtual int GetViewIndex();
     void Update(float dt);
     // The times are in 60ths of a second.

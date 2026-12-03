@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,845 | 58.55% |
+| Matching | 8,846 | 58.56% |
 | Partial | 306 | 2.03% |
-| Not started | 5,956 | 39.43% |
+| Not started | 5,955 | 39.42% |
 | **Total** | **15,107** | |
 
-Code matched: 1,502,840 of 3,330,616 bytes (45.12%).
+Code matched: 1,503,240 of 3,330,616 bytes (45.13%).
 
 ## Per-file summary
 
@@ -1159,6 +1159,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002367C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236868` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002368A0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236960` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236AF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236AF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236B18` | 1 | 0 | 0 | 1 |
@@ -12379,7 +12380,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236960`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFSectionLoadState::update` | Matching | 98.93% | 400 |
 
 ### `_Unknown/func_00236AF0`
 
