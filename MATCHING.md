@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,092 | 60.18% |
+| Matching | 9,094 | 60.20% |
 | Partial | 331 | 2.19% |
-| Not started | 5,684 | 37.62% |
+| Not started | 5,682 | 37.61% |
 | **Total** | **15,107** | |
 
-Code matched: 1,607,804 of 3,330,616 bytes (48.27%).
+Code matched: 1,608,148 of 3,330,616 bytes (48.28%).
 
 ## Per-file summary
 
@@ -1244,6 +1244,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00267F58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267FE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00268240` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00268308` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002684C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
@@ -13445,7 +13447,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00268308`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::AcctLockedEvent::clone(void) const` | Matching | 96.67% | 144 |
 
 ### `_Unknown/func_00268398`
 
@@ -13461,7 +13467,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002684C0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::FindPlayerEvent::clone(void) const` | Matching | 99.60% | 200 |
 
 ### `_Unknown/func_00268588`
 

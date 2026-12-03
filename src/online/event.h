@@ -63,6 +63,37 @@ public:
     /* 0xC */ int Unknown0C;
 };
 
+// A login refused because the account is locked: an ErrorEvent whose code is 'lock', with two strings. Size 0x14.
+class AcctLockedEvent : public ErrorEvent {
+public:
+    AcctLockedEvent(const char* text1, const char* text2) : ErrorEvent('lock'), Unknown0C(text1), Unknown10(text2) {}
+    virtual ~AcctLockedEvent();
+    virtual Event* clone() const;
+
+    /* 0x0C */ cBXString Unknown0C;
+    /* 0x10 */ cBXString Unknown10;
+};
+
+// A player search result (type 0xE3). Size 0x2C; member names and the 0x18 block's contents aren't known.
+struct tUnknownFindPlayerData {
+    int Unknown00[5];
+};
+class FindPlayerEvent : public Event {
+public:
+    FindPlayerEvent(const char* text1, const char* text2, int value1, int value2, const tUnknownFindPlayerData& data)
+        : Event(0xE3), Unknown08(text1), Unknown0C(text2), Unknown10(value1), Unknown14(value2), Unknown18(data)
+    {
+    }
+    virtual ~FindPlayerEvent();
+    virtual Event* clone() const;
+
+    /* 0x08 */ cBXString Unknown08;
+    /* 0x0C */ cBXString Unknown0C;
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ tUnknownFindPlayerData Unknown18;
+};
+
 // A news event (type 0xE2). Size 0xC.
 class NewsEvent : public Event {
 public:
