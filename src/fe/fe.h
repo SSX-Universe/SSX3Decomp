@@ -11,9 +11,11 @@
 class cUIEngine;
 class cFXLoader;
 
-// The front end's two riders, at cFE + 0xB0 (no source name; the PSP has cFERiderManager there).
-struct tUnknownFERiderList {
-    tUnknownFERiderList();
+// The front end's riders, at cFE + 0xB0 (PSP name and member: cFE::mRiderManager; July 17 has cFE::getRiderManager and
+// fe/feridermanager.cpp). The PSP's holds four (mHumans[4]); the PS2's two. Its methods are inlined in the PSP build.
+class cFERiderManager {
+public:
+    cFERiderManager();
     cFERider* func_001A0548(int index);
     // Unnamed (see docs/unnamed_symbols.md): cRealFE's purge and update call these.
     void func_001A04C8();
@@ -41,7 +43,7 @@ public:
 
     /* 0x0000C */ cUIEngine* mpUIEngine; // mpUI in the PSP build
     /* 0x00010 */ tUnknownFECamera mCamera;
-    /* 0x000B0 */ tUnknownFERiderList mRiders;
+    /* 0x000B0 */ cFERiderManager mRiders;
     /* 0x01A70 */ tUnknownBoltFileManager mBoltFiles;
     /* 0xB5AA0 */ cFXLoader* mFXLoader;
 };

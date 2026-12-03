@@ -978,7 +978,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001955B8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001955E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195600` | 0 | 1 | 0 | 1 |
-| `_Unknown/func_001A03C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A1CB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A30F8` | 1 | 0 | 0 | 1 |
@@ -1708,6 +1707,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fe` | 1 | 0 | 1 | 2 |
+| `fe/feridermanager` | 1 | 0 | 10 | 11 |
 | `fe/fesound` | 1 | 0 | 0 | 1 |
 | `fe/festatecredits` | 1 | 0 | 1 | 2 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
@@ -8475,54 +8475,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00195F70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A03C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `tUnknownFERiderList::tUnknownFERiderList(void)` | Matching | 95.83% | 96 |
-
-### `_Unknown/func_001A0420`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A0498`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A04C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A0508`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A0538`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A0548`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A0558`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A0570`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A0598`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A0608`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -25996,6 +25948,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERider::setPose(tPose const &)` | Matching | 91.67% | 48 |
 | `cFERider::setBoardPose(tPose const &)` | Matching | 91.67% | 48 |
 | `cFERider::func_0019F6F0(int)` | Matching | 90.00% | 40 |
+
+### `fe/feridermanager`
+
+1 matching, 0 partial, 10 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERiderManager::cFERiderManager(void)` | Matching | 95.83% | 96 |
 
 ### `fe/fesound`
 

@@ -722,17 +722,7 @@ segments:
       - [0x99af0, cpp, fe/festatecharequip]
       - [0x9d880, cpp, fe/feboltfilemanager]
       - [0x9f3d0, cpp, fe/ferider]
-      - [0xa13c0, cpp, _Unknown/func_001A03C0]  # needs to be sorted
-      - [0xa1420, cpp, _Unknown/func_001A0420]  # needs to be sorted
-      - [0xa1498, cpp, _Unknown/func_001A0498]  # needs to be sorted
-      - [0xa14c8, cpp, _Unknown/func_001A04C8]  # needs to be sorted
-      - [0xa1508, cpp, _Unknown/func_001A0508]  # needs to be sorted
-      - [0xa1538, cpp, _Unknown/func_001A0538]  # needs to be sorted
-      - [0xa1548, cpp, _Unknown/func_001A0548]  # needs to be sorted
-      - [0xa1558, cpp, _Unknown/func_001A0558]  # needs to be sorted
-      - [0xa1570, cpp, _Unknown/func_001A0570]  # needs to be sorted
-      - [0xa1598, cpp, _Unknown/func_001A0598]  # needs to be sorted
-      - [0xa1608, cpp, _Unknown/func_001A0608]  # needs to be sorted
+      - [0xa13c0, cpp, fe/feridermanager]
       - [0xa1648, cpp, _Unknown/cFEFlowState_setNumStates]  # needs to be sorted
       - [0xa16b0, cpp, _Unknown/func_001A06B0]  # needs to be sorted
       - [0xa16f0, cpp, _Unknown/cFEFlowState_getValue]  # needs to be sorted
