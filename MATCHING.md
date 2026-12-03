@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,191 | 60.84% |
+| Matching | 9,204 | 60.93% |
 | Partial | 339 | 2.24% |
-| Not started | 5,577 | 36.92% |
+| Not started | 5,564 | 36.83% |
 | **Total** | **15,107** | |
 
-Code matched: 1,625,396 of 3,330,616 bytes (48.80%).
+Code matched: 1,628,172 of 3,330,616 bytes (48.89%).
 
 ## Per-file summary
 
@@ -109,10 +109,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/crowdsys` | 29 | 2 | 3 | 34 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
+| `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
-| `fe/ovstatehud` | 26 | 2 | 1 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
@@ -134,8 +134,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
 | `camera/camera` | 19 | 2 | 2 | 23 |
 | `movie/ps2/ps2videodriver` | 21 | 0 | 4 | 25 |
+| `network/commsystem` | 21 | 0 | 0 | 21 |
 | `render/font` | 20 | 1 | 0 | 21 |
-| `network/commsystem` | 20 | 0 | 1 | 21 |
 | `object/crowdman3d` | 18 | 2 | 2 | 22 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistate` | 20 | 0 | 0 | 20 |
@@ -172,6 +172,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
+| `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/cameracontroller` | 15 | 0 | 1 | 16 |
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
@@ -180,7 +181,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
 | `ui/uidef` | 15 | 0 | 1 | 16 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
-| `ui/uitextscroll` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
@@ -228,6 +228,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `bx/cubicspline` | 9 | 1 | 0 | 10 |
 | `camera/trigger/cameratriggervolumes` | 8 | 2 | 0 | 10 |
+| `fe/feridermanager` | 10 | 0 | 1 | 11 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
@@ -356,6 +357,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
+| `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `util/localefile` | 3 | 0 | 1 | 4 |
 | `visualfx/airstreamer` | 3 | 0 | 2 | 5 |
@@ -373,7 +375,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
-| `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/surfprop` | 2 | 0 | 0 | 2 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
 | `visualfx/transitions` | 2 | 0 | 0 | 2 |
@@ -1790,7 +1791,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fe` | 1 | 0 | 1 | 2 |
-| `fe/feridermanager` | 1 | 0 | 10 | 11 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
@@ -26357,11 +26357,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/feridermanager`
 
-1 matching, 0 partial, 10 not started (11 total)
+10 matching, 0 partial, 1 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFERiderManager::~cFERiderManager(void)` | Matching | 100.00% | 120 |
+| `cFERiderManager::purge` | Matching | 100.00% | 64 |
+| `cFERiderManager::getHuman(int) const` | Matching | 100.00% | 16 |
+| `cFERiderManager::getHuman(int)` | Matching | 100.00% | 16 |
+| `cFERiderManager::setHumanVisible(int, bool)` | Matching | 100.00% | 40 |
+| `cFERiderManager::update` | Matching | 100.00% | 64 |
 | `cFERiderManager::cFERiderManager(void)` | Matching | 95.83% | 96 |
+| `cFERiderManager::init` | Matching | 91.67% | 48 |
+| `cFERiderManager::setHumanCharacter(int, int, bool)` | Matching | 91.67% | 48 |
+| `cFERiderManager::isHumanVisible(int)` | Matching | 83.33% | 24 |
 
 ### `fe/fesound`
 
@@ -27529,7 +27538,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatehud`
 
-26 matching, 2 partial, 1 not started (29 total)
+27 matching, 2 partial, 0 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27544,6 +27553,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::calcElemPosX(float, float, float, int, int, bool)` | Matching | 100.00% | 88 |
 | `cOVStateHUD1P::func_0021F338(cOVStateHUD1P::tHUDDef const *, int, int, t2Vector const *, t2Vector const *, float)` | Matching | 99.99% | 808 |
 | `cOVStateHUD1P::func_0021D1A0(float, float, float, cOVStateHUD1P::tHUDDef const *, char, int, cOVStateHUD1P::tBarConfig const *, tARGB const &, int, tRect *)` | Matching | 99.97% | 2048 |
+| `cOVStateHUD1P::renderWipeoutMeter(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tBarConfig const *, float, int, bool, t2Vector &, float)` | Matching | 99.78% | 2064 |
 | `cOVStateHUD1P::renderRank(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int)` | Matching | 99.59% | 1440 |
 | `cOVStateHUD1P::func_0021EA00(tARGB const &, t2Vector &, float, float, float, float, float, float)` | Matching | 99.51% | 840 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine *, tOVStateEnum)` | Matching | 99.23% | 104 |
@@ -29077,7 +29087,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/commsystem`
 
-20 matching, 0 partial, 1 not started (21 total)
+21 matching, 0 partial, 0 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29086,6 +29096,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCommSystem::netConnConnect(int)` | Matching | 100.00% | 80 |
 | `cCommSystem::netConnFailed(int)` | Matching | 100.00% | 80 |
 | `cCommSystem::netConnLocalAddr(unsigned int *)` | Matching | 100.00% | 80 |
+| `cCommSystem::func_00255F20(char const *)` | Matching | 99.92% | 48 |
 | `cCommSystem::destroy` | Matching | 99.80% | 40 |
 | `cCommSystem::cCommSystem(void)` | Matching | 99.65% | 240 |
 | `cCommSystem::construct` | Matching | 99.21% | 56 |
@@ -32616,7 +32627,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uitextscroll`
 
-15 matching, 0 partial, 1 not started (16 total)
+16 matching, 0 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32628,6 +32639,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITextScroll::addUnicodeStringByID(unsigned int)` | Matching | 100.00% | 120 |
 | `cUITextScroll::render2D(float, float)` | Matching | 99.99% | 824 |
 | `cUITextScroll::addUnicodeString(unsigned short const *)` | Matching | 99.71% | 136 |
+| `cUITextScroll::cUITextScroll(cUIScreen *, cUIThing *)` | Matching | 99.64% | 112 |
 | `cUITextScroll::addAsciiString(char const *)` | Matching | 99.14% | 512 |
 | `cUITextScroll::addUnicodeStringWrap(unsigned short const *)` | Matching | 99.10% | 488 |
 | `cUITextScroll::setUIData(tUIBaseObject *)` | Matching | 98.56% | 280 |
@@ -32679,11 +32691,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/bxmemcard`
 
-2 matching, 0 partial, 1 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2MemCard::Init` | Matching | 99.95% | 328 |
+| `cPS2MemCard::~cPS2MemCard(void)` | Matching | 95.89% | 112 |
 | `cPS2MemCard::cPS2MemCard(void)` | Matching | 92.86% | 56 |
 
 ### `util/bxps2memcard`
