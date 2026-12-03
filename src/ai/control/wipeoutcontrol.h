@@ -36,6 +36,7 @@ public:
 // virtually; its pointer to the shared cRider comes after its own state (0x80). Size 0x90 on the PS2 (without cRider).
 class cWipeoutControl : public cWipeoutControlState, virtual public cRider {
 public:
+    cWipeoutControl();
     void update(const tWipeoutCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);

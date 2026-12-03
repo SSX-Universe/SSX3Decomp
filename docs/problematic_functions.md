@@ -1502,3 +1502,15 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
   the extra stores retail has.
 - **Tried:** calcVelFromAnim as an inline member (92.88%, but without those stores), the clip time in a local.
   Likely fix: a PS2 `tquat::invert() const` inline in include/vector.h returning a tQuaternion by value.
+## ai/riderhandler: `__13cRiderHandleri` (84.98%)
+
+- **Best:** 84.98% (`scripts/check_func.py ai/riderhandler __13cRiderHandleri`).
+- **Matches:** frame (0x1270), every base ctor call, the cRailslideMotion inline body, and the hand-written tail
+  (RiderHandler = this, MotionState = MS_Num, ControlState = CS_Num).
+  - cGroundMotion, cHandplantMotion and cWipeoutControl have explicit out-of-line ctors (retail calls them; renamed
+    from func_0013C650/func_00141480/func_00142388).
+  - cRailslideMotion has an inline PSP ctor (SplineID = Invalid, RailOffCenter = 0, RailNorm = ZAxis).
+- **Differs:** register/stack-slot allocation and scheduling of the compiler-generated virtual-base vtable fixups (the
+  stack vtable copies), which adds two short-loop nops on our side. Also, retail stores -1 to SplineID (0xD4) twice: the
+  PSP tResourceID() sets m_ID = -1 while ours is empty. Making it -1 here gives only 85.44%, so it is left alone (that
+  header is project-wide).

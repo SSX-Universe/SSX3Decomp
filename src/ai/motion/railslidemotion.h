@@ -26,6 +26,13 @@ struct cRailslideMotionState {
 // The rider motion used while sliding on a rail. Only the members used by decompiled code are declared.
 class cRailslideMotion : public cRailslideMotionState, virtual public cRider {
 public:
+    // PSP ctor body (0x0040D7A0); retail inlines it into the cRiderHandler ctor.
+    cRailslideMotion()
+    {
+        SplineID = tResourceID::Invalid();
+        RailOffCenter = 0.0f;
+        RailNorm = t4Vector::ZAxis;
+    }
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();

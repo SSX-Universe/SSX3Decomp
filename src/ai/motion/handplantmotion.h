@@ -32,6 +32,7 @@ struct cHandplantMotionState {
 // The rider motion used during a handplant.
 class cHandplantMotion : public cHandplantMotionState, virtual public cRider {
 public:
+    cHandplantMotion();
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
