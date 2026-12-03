@@ -24,7 +24,8 @@ public:
     static void construct();
     static void destroy();
     static const char* getSignature();
-    // Stores func_003F3BC8(name, ...) in a global (0x4A2EBC) and returns true; the debug menu passes "mc0:" (unnamed).
+    // Lists the network settings saved on a device into D_00536790 (mNumNetConn of them) and returns true; the
+    // debug menu passes "mc0:" (unnamed).
     bool func_00255F20(const char* name);
     int getNetConnError() const { return mNetConnError; }
     void netConnConnect(int netConn);
@@ -63,6 +64,7 @@ public:
 
 
 // The listed settings are 0x100-byte records at 0x00536790; these point at their two strings.
+extern NetConfigRecT D_00536790[10];
 extern char D_00536794[10][0x100]; // names
 extern char D_005367D2[10][0x100]; // titles, in UTF-8
 extern int D_004A2EBC; // how many it listed

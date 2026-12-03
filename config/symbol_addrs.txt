@@ -10425,6 +10425,7 @@ _SocketLookupFree = 0x003F3940; //type:func
 _SocketLookup = 0x003F39C8; //type:func
 ProtoNameAsync = 0x003F3A98; //type:func
 ProtoNameSync = 0x003F3AB8; //type:func
+NetConnQuery = 0x003F3BC8; //type:func
 NetConnConnect = 0x003F3C50; //type:func
 NetConnStatus = 0x003F3CC0; //type:func
 NetConnDisconnect = 0x003F40B8; //type:func
