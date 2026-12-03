@@ -16,8 +16,11 @@ int NetConnDisconnect();
 int NetConnIdle();
 // Lists the network settings saved on a device ("mc0:"), up to size records; returns how many (Burnout 3 name).
 int NetConnQuery(const char* device, NetConfigRecT* list, int size);
-// Called by cCommSystem's constructor with "www.ea.com" (the PSP calls NetConnStartup there).
-int func_003F3B18(const char* params);
+// Names from the Burnout 3 symbols (libdirtysock.a netconn.o): same function order as ours.
+// cCommSystem's constructor calls it with "www.ea.com".
+int NetConnStartup(const char* params);
+// The MAC address as a string; DNASMan copies it into the DNAS parameters.
+char* NetConnMAC(void);
 }
 
 #endif /* NETCONN_H */

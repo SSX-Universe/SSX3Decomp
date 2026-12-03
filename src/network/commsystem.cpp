@@ -47,7 +47,7 @@ cCommSystem::cCommSystem()
     mBroadBand = false;
     mInterfaceType = 1;
     mNetConnState = 1;
-    func_003F3B18("www.ea.com");
+    NetConnStartup("www.ea.com");
 }
 #endif
 

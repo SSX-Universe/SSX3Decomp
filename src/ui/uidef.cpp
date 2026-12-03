@@ -111,7 +111,14 @@ cListNode* cList::getByIndex(int index)
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", func_003978E8);
+INCLUDE_ASM("ui/uidef", func_003978E8__5cList);
+#ifdef SKIP_ASM
+// Always returns 0. Nothing in retail calls it or points to it.
+cListNode* cList::func_003978E8()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", addToFront__5cListP9cListNode);
 #ifdef SKIP_ASM
