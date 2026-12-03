@@ -125,7 +125,14 @@ void cManualCameraController::setCurrentAlgorithmType(eCamAlgoType type)
 }
 #endif
 
-INCLUDE_ASM("camera/cameracontroller", func_0015CFD0);
+INCLUDE_ASM("camera/cameracontroller", getCurrentAlgorithmType__23cManualCameraController);
+#ifdef SKIP_ASM
+// The type of the algorithm at the head of the list.
+eCamAlgoType cManualCameraController::getCurrentAlgorithmType()
+{
+    return AlgorithmList->begin()->getAlgorithm()->getType();
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", update__23cManualCameraController);
 #ifdef SKIP_ASM

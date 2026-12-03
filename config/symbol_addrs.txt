@@ -1374,6 +1374,7 @@ snap__23cManualCameraControlleri = 0x0015CE98; //type:func
 snapCurrent__23cManualCameraController = 0x0015CEE8; //type:func
 addAlgorithm__23cManualCameraControllerP16cCameraAlgorithmb = 0x0015CF28; //type:func
 setCurrentAlgorithmType__23cManualCameraController12eCamAlgoType = 0x0015CF80; //type:func
+getCurrentAlgorithmType__23cManualCameraController = 0x0015CFD0; //type:func
 update__23cManualCameraController = 0x0015CFE8; //type:func
 shouldDoExtraGroundTest__22cChaseCameraController = 0x0015D020; //type:func
 createChaseAlgorithmCut__22cChaseCameraController12eCamAlgoTypeP9cCTAction = 0x0015D050; //type:func

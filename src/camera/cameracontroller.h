@@ -65,6 +65,7 @@ public:
     cEditorCameraAlgorithm* getEditorAlgo() { return EditorAlgo; }
     void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
     void setCurrentAlgorithmType(eCamAlgoType type);
+    eCamAlgoType getCurrentAlgorithmType();
     virtual void update();
     virtual void snap(int viewIndex);
     virtual void snapCurrent();
