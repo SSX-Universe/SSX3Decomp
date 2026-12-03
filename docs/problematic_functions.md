@@ -1166,7 +1166,11 @@ Same behaviour and frame. Only the registers differ in the no-hit branch: retail
 right after loading the rider pointer, before the GroundNormal/GroundVelocity stores, so the copies there use
 a1/a2/v1 where ours use v0/v1. A single `bool hit` returned at the end is worse (96.92%).
 
-## ai/motion/groundmotion: step__13cGroundMotion (92.36%)
+## ai/motion/groundmotion: step__13cGroundMotion (96.49%)
+
+96.49% (94.87% before) with the g++ `<?` / `>?` operators for nine of the ten EA::Math::fMin/fMax calls (item 200;
+the `frontDot - 0.1f` one stays fMax: 96.01% with `>?`). About 186 rows still differ: float registers, the
+speed-factor and knee blocks, and where the -1/1 constants of a clamp load. Notes from the 92.36% version:
 
 Same behaviour, frame (0x210), size and float constants (all 46 .lit4 loads in retail order). What is left is
 scheduling and register allocation: the turn and relative-speed floats swap f23/f24, which shifts registers

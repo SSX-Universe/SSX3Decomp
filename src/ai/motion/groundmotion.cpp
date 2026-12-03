@@ -327,7 +327,7 @@ void cGroundMotion::step()
     float cosine;
     EA::Math::fSinCos(deg2rad(surfData->MaxLeanAngle * (steerMin + (edging * steerRange + steerRange))) * lean, sine,
                       cosine);
-    float leanForce = EA::Math::fMin(snowForce, surfData->Gravity * 2.0f) / cosine;
+    float leanForce = (snowForce <? surfData->Gravity * 2.0f) / cosine; // g++ <? / >? in place of fMin/fMax in this function: closer to retail
     t4Vector leanDir = GroundNormal * cosine + DigDir * sine;
     t4Vector gravity(0.0f, 0.0f, -surfData->Gravity, 0.0f);
     t4Vector accel = GroundNormal * (snowForce - leanForce) + leanDir * leanForce + SlipDir * (slipForce + boostForce) +
@@ -402,7 +402,7 @@ void cGroundMotion::step()
             angle = -angle;
         }
         t4Vector side = GroundNormal % t4Vector::ZAxis;
-        float rate = EA::Math::fMin(surfData->TurnHeadAdjustRate * (relSpeed * 1e-06f) * relSpeed * dt, 1.0f);
+        float rate = (surfData->TurnHeadAdjustRate * (relSpeed * 1e-06f) * relSpeed * dt <? 1.0f);
         float sideLen = ~side;
         t4Vector downhill;
         if (sideLen > 0.001f) {
@@ -413,11 +413,9 @@ void cGroundMotion::step()
         }
         float across = EA::Math::fAbs(relVel * downhill) / relSpeed;
         // kph2cps(20) in the PSP build.
-        float headMult = EA::Math::fMin(surfData->BackTurnHeadMult +
-                                            EA::Math::fMax(EA::Math::fMin(relSpeed / (20.0f * 27.777779f), 1.0f) *
-                                                               (0.5f - across) * (surfData->SlopeFactorHeadMult * 2.0f),
-                                                           0.0f),
-                                        1.0f);
+        float headMult = (surfData->BackTurnHeadMult +
+                                            ((relSpeed / (20.0f * 27.777779f) <? 1.0f) *
+                                                               (0.5f - across) * (surfData->SlopeFactorHeadMult * 2.0f) >? 0.0f) <? 1.0f);
         if (angle <= 0.0f ? headMult <= -lean * 0.9f : headMult <= lean * 0.9f) {
             if (angle <= 0.0f) {
                 rate = rate * 0.9f * -lean;
@@ -470,9 +468,9 @@ void cGroundMotion::step()
         } else {
             float spinTurn = -dt * bracket(-maxSpin, delta * (maxSpin / deg2rad(45.0f)), maxSpin);
             if (spinTurn < 0.0f && turn < 0.0f) {
-                turn = EA::Math::fMin(turn, spinTurn);
+                turn = (turn <? spinTurn);
             } else if (spinTurn > 0.0f && turn > 0.0f) {
-                turn = EA::Math::fMax(turn, spinTurn);
+                turn = (turn >? spinTurn);
             } else {
                 turn += spinTurn;
             }
@@ -533,7 +531,7 @@ void cGroundMotion::step()
             if (sine > 0.001f) {
                 axis /= sine;
                 rotateOrientation(axis,
-                                  -EA::Math::fASin(EA::Math::fMin(sine, 1.0f)) * (1.0f / 60.0f) * surfData->TurnAdjustRate);
+                                  -EA::Math::fASin((sine <? 1.0f)) * (1.0f / 60.0f) * surfData->TurnAdjustRate);
             }
         }
         tAIAnimCategoryID category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
