@@ -52,6 +52,28 @@ t4Vector cAIPath::getResetPos(float& dist) const
 }
 #endif
 
-INCLUDE_ASM("path/aipath", func_0026A000);
+INCLUDE_ASM("path/aipath", func_0026A000__C7cAIPathf);
+#ifdef SKIP_ASM
+// False when a PE_DisableReset event covers dist, so a rider can't be reset there.
+bool cAIPath::func_0026A000(float dist) const
+{
+    for (int i = 0; i < NumEvents; i++) {
+        tPathEventNode* event = &Events[i];
+        if (dist < event->ParamStart || event->ParamEnd < dist) {
+            continue;
+        }
+        if (event->Type == PE_DisableReset) {
+            return false;
+        }
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("path/aipath", func_0026A068);
+INCLUDE_ASM("path/aipath", populateDataWithDefaults__10cTrackPath);
+#ifdef SKIP_ASM
+void cTrackPath::populateDataWithDefaults()
+{
+    BaseDistanceLeft = 0.0f;
+}
+#endif

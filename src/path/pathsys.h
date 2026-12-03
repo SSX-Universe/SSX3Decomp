@@ -41,6 +41,7 @@ public:
     virtual void populateDataWithDefaults();
     virtual void populateData(char* data, int type, int size);
     t4Vector getResetPos(float& dist) const; // PSP name
+    bool func_0026A000(float dist) const; // no PSP counterpart
     int getPathAttributes() const;
     int getIsResetPath() const;
     /* 0x38 */ int PathAttributes;
@@ -96,6 +97,7 @@ public:
     // Distances on the track path run back from the finish (BaseDistanceLeft); these overrides turn them around.
     virtual int getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents);
     virtual bool isForkInPath(float start, float end);
+    virtual void populateDataWithDefaults();
     virtual void populateData(char* data, int type, int size);
     float getBaseDistanceLeft() const;
     float getFinishLineParam(); // PSP name; -1 when the path has no finish line
