@@ -61,6 +61,12 @@ public:
         /* 0x23 */ char Unknown23;
     };
 
+    // A vertical gauge's piece sizes (PSP name and layout).
+    struct tBarConfig {
+        /* 0x0 */ float partScale;
+        /* 0x4 */ int numMidSegments;
+    };
+
     cOVStateHUD1P();
     cOVStateHUD1P(cUIEngine* engine, int unknown);
     virtual ~cOVStateHUD1P();
@@ -80,6 +86,10 @@ public:
                      int alignY, int flags);
     void renderBitmap(cTextureElement* texture, const t2Vector& pos, const t2Vector& size, const t2Vector& scale,
                       const tARGB& colour);
+    // Unnamed: draws boost gauge set `set` as a bottom piece, numMidSegments middle pieces and a top piece, filled
+    // from the bottom by fill (1.0 draws it all); rect, if given, receives the drawn area.
+    void func_0021D1A0(float fill, float sx, float sy, const tHUDDef* defs, char element, int set,
+                       const tBarConfig* bar, const tARGB& colour, int flags, tRect* rect);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
     void func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul,
                        float alpha);
@@ -98,7 +108,11 @@ public:
     /* 0x48C */ float Unknown48C;
     /* 0x490 */ char Unknown490[0x10];
     /* 0x4A0 */ cTextureElement* Unknown4A0;
-    /* 0x4A4 */ char Unknown4A4[0x7F4]; // size 0xC98 (cGame::load allocates it)
+    /* 0x4A4 */ char Unknown4A4[0x58];
+    // The boost gauge textures: five sets (onCreateScreen looks them up as "<set> Top", "<set> Mid Stacker" and
+    // "<set> Bottom"), each top, middle and bottom.
+    /* 0x4FC */ cTextureElement* Unknown4FC[5][3];
+    /* 0x538 */ char Unknown538[0x760]; // size 0xC98 (cGame::load allocates it)
 };
 
 #endif /* FE_OVSTATEHUD_H */

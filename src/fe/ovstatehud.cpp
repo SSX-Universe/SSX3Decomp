@@ -10,6 +10,7 @@
 #include "render/font.h"
 #include "render/graphicsman.h"
 #include "util/menu.h"
+#include "ui/uiengine.h"
 
 INCLUDE_ASM("fe/ovstatehud", __13cOVStateHUD1P);
 #ifdef SKIP_ASM
@@ -145,7 +146,204 @@ void cFont::textf(float x, float y, const char* format, ...)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021D1A0);
+// Sets a vertex position's z and w (an inline call: retail walks a second pointer to the positions).
+static inline void setZW(t4Vector& v, float z, float w)
+{
+    v.z = z;
+    v.w = w;
+}
+
+// Places a quad's four vertices (top left, top right, bottom left, bottom right).
+static inline void setQuadPos(tUnknownMenuVertex* vertices, float x0, float y0, float x1, float y1)
+{
+    vertices[0].Position.x = x0;
+    vertices[0].Position.y = y0;
+    vertices[1].Position.x = x1;
+    vertices[1].Position.y = y0;
+    vertices[2].Position.x = x0;
+    vertices[2].Position.y = y1;
+    vertices[3].Position.x = x1;
+    vertices[3].Position.y = y1;
+}
+
+INCLUDE_ASM("fe/ovstatehud", func_0021D1A0__13cOVStateHUD1PfffPCQ213cOVStateHUD1P7tHUDDefciPCQ213cOVStateHUD1P10tBarConfigRC5tARGBiP5tRect);
+#ifdef SKIP_ASM
+void cOVStateHUD1P::func_0021D1A0(float fill, float sx, float sy, const tHUDDef* defs, char element, int set,
+                                  const tBarConfig* bar, const tARGB& colour, int flags, tRect* rect)
+{
+    t2Vector hudPos;
+    t2Vector at;
+    t2Vector size;
+    t2Vector scale;
+    t2Vector one;
+    cTextureElement** textures = Unknown4FC[set];
+    const tHUDDef* def = &defs[element];
+    def->getPos(hudPos);
+    def->getSize(size, 0);
+    def->getScale(scale);
+    scale.x *= sx;
+    scale.y *= sy;
+    size.x *= scale.x;
+    size.y *= scale.y;
+    scale.y *= bar->partScale;
+    one.x = 1.0f;
+    one.y = 1.0f;
+    calcElemPos(at, hudPos, size, one, def->pivotX, def->pivotY, flags);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(def->layer);
+    tUnknownMenuVertex vertices[4];
+    for (int i = 0; i < 4; i++) {
+        vertices[i].A = static_cast<int>(colour.A * 128.0f);
+        vertices[i].R = static_cast<int>(colour.R * 128.0f);
+        vertices[i].G = static_cast<int>(colour.G * 128.0f);
+        vertices[i].B = static_cast<int>(colour.B * 128.0f);
+        vertices[i].Uv.z = 1.0f;
+        setZW(vertices[i].Position, 0.0f, 1.0f);
+    }
+    if (fill == 1.0f) {
+        if (rect != 0) {
+            rect->X = at.x;
+            rect->Y = at.y;
+            rect->W = size.x;
+            rect->H = size.y;
+        }
+        at.y += size.y;
+        {
+            cTextureElement* texture = textures[2];
+            cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
+            float height = scale.y * 23.0f;
+    vertices[0].Uv.x = texture->mLeft;
+    vertices[0].Uv.y = texture->mTop;
+    vertices[1].Uv.x = texture->mRight;
+    vertices[1].Uv.y = texture->mTop;
+    vertices[2].Uv.x = texture->mLeft;
+    vertices[2].Uv.y = texture->mBottom;
+    vertices[3].Uv.x = texture->mRight;
+    vertices[3].Uv.y = texture->mBottom;
+            setQuadPos(vertices, at.x, at.y - height, at.x + size.x, at.y);
+            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+            at.y -= height;
+        }
+        {
+            cTextureElement* texture = textures[1];
+            cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
+            float height = scale.y * 23.0f;
+    vertices[0].Uv.x = texture->mLeft;
+    vertices[0].Uv.y = texture->mTop;
+    vertices[1].Uv.x = texture->mRight;
+    vertices[1].Uv.y = texture->mTop;
+    vertices[2].Uv.x = texture->mLeft;
+    vertices[2].Uv.y = texture->mBottom;
+    vertices[3].Uv.x = texture->mRight;
+    vertices[3].Uv.y = texture->mBottom;
+            for (int i = 0; i < bar->numMidSegments; i++) {
+                setQuadPos(vertices, at.x, at.y - height, at.x + size.x, at.y);
+                cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+                at.y -= height;
+            }
+        }
+        {
+            cTextureElement* texture = textures[0];
+            cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
+    vertices[0].Uv.x = texture->mLeft;
+    vertices[0].Uv.y = texture->mTop;
+    vertices[1].Uv.x = texture->mRight;
+    vertices[1].Uv.y = texture->mTop;
+    vertices[2].Uv.x = texture->mLeft;
+    vertices[2].Uv.y = texture->mBottom;
+    vertices[3].Uv.x = texture->mRight;
+    vertices[3].Uv.y = texture->mBottom;
+            setQuadPos(vertices, at.x, at.y - scale.y * 31.0f, at.x + size.x, at.y);
+            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+        }
+    } else {
+        float bottom = at.y + size.y;
+        float top = at.y + size.y * (1.0f - fill);
+        if (rect != 0) {
+            rect->X = at.x;
+            rect->H = bottom - top;
+            rect->W = size.x;
+            rect->Y = top;
+        }
+        {
+            cTextureElement* texture = textures[2];
+            float height = scale.y * 23.0f;
+            float y = bottom - height;
+            float v = texture->mTop;
+            bool clipped = y <= top;
+            if (clipped) {
+                v = v + (texture->mBottom - v) * (top - y) / height;
+                y = top;
+            }
+            cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
+    vertices[0].Uv.x = texture->mLeft;
+    vertices[0].Uv.y = v;
+    vertices[1].Uv.x = texture->mRight;
+    vertices[1].Uv.y = v;
+    vertices[2].Uv.x = texture->mLeft;
+    vertices[2].Uv.y = texture->mBottom;
+    vertices[3].Uv.x = texture->mRight;
+    vertices[3].Uv.y = texture->mBottom;
+            setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
+            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+            bottom = y;
+            if (clipped) {
+                return;
+            }
+        }
+        {
+            cTextureElement* texture = textures[1];
+            float height = scale.y * 23.0f;
+            cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
+    vertices[0].Uv.x = texture->mLeft;
+    vertices[0].Uv.y = texture->mTop;
+    vertices[1].Uv.x = texture->mRight;
+    vertices[1].Uv.y = texture->mTop;
+    vertices[2].Uv.x = texture->mLeft;
+    vertices[2].Uv.y = texture->mBottom;
+    vertices[3].Uv.x = texture->mRight;
+    vertices[3].Uv.y = texture->mBottom;
+            for (int i = 0; i < bar->numMidSegments; i++) {
+                float y = bottom - height;
+                bool last = y <= top;
+                if (last) {
+                    float v = texture->mTop + (texture->mBottom - texture->mTop) * (top - y) / height;
+                    vertices[0].Uv.y = v;
+                    vertices[1].Uv.y = v;
+                    y = top;
+                }
+                setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
+                cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+                bottom = y;
+                if (last) {
+                    return;
+                }
+            }
+        }
+        {
+            cTextureElement* texture = textures[0];
+            float height = scale.y * 31.0f;
+            float y = bottom - height;
+            float v = texture->mTop;
+            bool clipped = y <= top;
+            if (clipped) {
+                v = v + (texture->mBottom - v) * (top - y) / height;
+                y = top;
+            }
+            cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
+    vertices[0].Uv.x = texture->mLeft;
+    vertices[0].Uv.y = v;
+    vertices[1].Uv.x = texture->mRight;
+    vertices[1].Uv.y = v;
+    vertices[2].Uv.x = texture->mLeft;
+    vertices[2].Uv.y = texture->mBottom;
+    vertices[3].Uv.x = texture->mRight;
+    vertices[3].Uv.y = texture->mBottom;
+            setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
+            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", renderWipeoutMeter__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPCQ213cOVStateHUD1P10tBarConfigfibR8t2Vectorf);
 
