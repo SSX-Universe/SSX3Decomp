@@ -341,7 +341,8 @@ void cFlagSet::render()
                 texMatrix.Unknown00[3][0] = mScrollU;
                 texMatrix.Unknown00[3][1] = mScrollV;
                 if (mGridMesh != 0) {
-                    mGridMesh->Render(&instance->m_fmTransform, instance->m_MaterialBlock, &texMatrix);
+                    mGridMesh->Render(&instance->m_fmTransform, (const tMaterialBlockRecord*)instance->m_MaterialBlock,
+                                      &texMatrix);
                 } else {
                     gfx->RenderModel(instance, 0, 0, 0);
                 }

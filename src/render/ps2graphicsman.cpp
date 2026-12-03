@@ -1260,9 +1260,15 @@ void cPS2GridMesh::func_00385BA0(short* uvs, int index, const t2Vector& uv)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00385BE0);
+INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixPC20tMaterialBlockRecordP8t4Matrix);
+#ifdef SKIP_ASM
+void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix)
+{
+    Render(instanceMatrix, materials->m_Materials[0].m_pMaterial->m_sTexture, textureMatrix);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00385C10);
+INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixiP8t4Matrix);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00385EB0);
 
