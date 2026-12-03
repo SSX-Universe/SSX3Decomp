@@ -178,6 +178,9 @@ public:
     // Adds a DMA packet that binds the texture to context 1 or 2 (TEX0, TEX1 and the MIPTBP registers), unless it
     // is already bound there.
     void func_00368970(int id, int context, unsigned long*& packet);
+    // Makes sure the textures of both GS contexts are in GS memory, queueing their uploads in the scratchpad
+    // ring, then adds their register settings to the chain (unnamed).
+    void func_00368660(int id, int otherId, int level, unsigned long*& chain, char*& upload);
     void func_00369098(int id);
     void func_00369130(int id, int mmin, int mmag, int l, int k); // sets the texture's TEX1 filtering
 
