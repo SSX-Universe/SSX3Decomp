@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "animation/animdatabase.h"
+#include "animation/dcmpmain.h"
 #include "filesys.h"
 #include <string.h>
 
@@ -116,4 +117,63 @@ cAdfDataSource::~cAdfDataSource()
 #endif
 
 INCLUDE_ASM("animation/animdatabase", getFramePartData__C14cAdfDataSourcePfPC16tAnimSourceFrameiii);
+#ifdef SKIP_ASM
+// Finds the chunk that holds the frame and decompresses it, through the part's channel cache: a cached chunk's
+// slot is moved to the back of the LRU ring, an uncached one takes the least recently used slot.
+void cAdfDataSource::getFramePartData(float* out, const tAnimSourceFrame* frame, int part, int unknown, int maxChannels) const
+{
+    const tAdfAnimHeader* anim = &Anims[frame->AnimID.AnimID];
+    float time = frame->Time * 30.0f;
+    float lastFrame = anim->mNumAnimFrames - 1;
+    int chunkIndex;
+    int framesPerChunk;
+    if (lastFrame <= time) {
+        time = lastFrame;
+        framesPerChunk = anim->mNumFramesPerChunk;
+        chunkIndex = anim->mNumChunksPerPart - 1;
+    } else {
+        chunkIndex = (int)time / (anim->mNumFramesPerChunk - 1);
+        framesPerChunk = anim->mNumFramesPerChunk;
+    }
+    tAdfAnimChunk* chunk = Chunks + anim->mAnimChunkIndex + part * anim->mNumChunksPerPart + chunkIndex;
+    time -= (float)(chunkIndex * (framesPerChunk - 1));
+    int numChannels = ChannelData[chunk->mChannelIndex];
+    if (numChannels < maxChannels) {
+        maxChannels = numChannels;
+    }
+    int bucket = chunk->mPartID;
+    tCmpChanCache* slot;
+    if (chunk->mCacheSlot != 0xFF) {
+        slot = &gChanCache[bucket][chunk->mCacheSlot];
+        if (slot == gChanCacheLRU[bucket]) {
+            gChanCacheLRU[bucket] = slot->next;
+        } else if (gChanCacheLRU[bucket]->prev != slot) {
+            slot->prev->next = slot->next;
+            slot->next->prev = slot->prev;
+            slot->prev = gChanCacheLRU[bucket]->prev;
+            slot->next = gChanCacheLRU[bucket];
+            gChanCacheLRU[bucket]->prev->next = slot;
+            gChanCacheLRU[bucket]->prev = slot;
+        }
+        dcmpGetFrame(&slot->cmpAccess, time, unknown, maxChannels, out);
+        return;
+    }
+    slot = gChanCacheLRU[bucket];
+    int index;
+    if (slot != 0 && slot->animChunk != 0) {
+        index = slot->animChunk->mCacheSlot;
+        slot->animChunk->mCacheSlot = 0xFF;
+    } else {
+        if (slot == 0) {
+            slot = gGenCacheBucket(bucket, numChannels);
+        }
+        index = slot - gChanCache[bucket];
+    }
+    chunk->mCacheSlot = index;
+    slot->animChunk = chunk;
+    gChanCacheLRU[bucket] = slot->next;
+    dcmpInitFrameAccessor(&slot->cmpAccess, ChannelData + chunk->mChannelIndex, chunk->mNumChunkFrames);
+    dcmpGetFrame(&slot->cmpAccess, time, unknown, maxChannels, out);
+}
+#endif
 
