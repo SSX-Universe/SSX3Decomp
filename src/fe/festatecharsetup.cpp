@@ -52,7 +52,7 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     switch (event) {
     case 5: {
-        cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+        cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
         rider->mSelected = true;
         rider->mCustomized = false;
         char userNum = mUserNum;
@@ -126,7 +126,7 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
     default:
         return;
     }
-    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(false);
+    SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
     mbDraw3D = false;
 }
 #endif
@@ -178,7 +178,7 @@ void cFEStateCharSelect::updateWidget(char userNum, char charID)
     cUIProgress* bar = static_cast<cUIProgress*>(mpScreen->getObjectByHashName(GetHashValue32(overallBar)));
     bar->mNumValues = 55;
     bar->setValue(total / 7);
-    SSXApp->m_pAptFE->mRiders.func_001A0508(userNum, charID, 0);
+    SSXApp->m_pAptFE->mRiders.setHumanCharacter(userNum, charID, 0);
 }
 #endif
 
@@ -186,7 +186,7 @@ INCLUDE_ASM("fe/festatecharsetup", updateCharacter3DPos__18cFEStateCharSelect);
 #ifdef SKIP_ASM
 void cFEStateCharSelect::updateCharacter3DPos()
 {
-    cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+    cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
     if (rider->isLoaded() && mbDraw3D) {
         const t4Vector& xAxis = t4Vector::XAxis;
         const t4Vector& yAxis = t4Vector::YAxis;
@@ -410,8 +410,8 @@ void cFEStateCharSetup::onCreateScreen()
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     int charID = players->getPlayerCharID(mUserNum);
     players->discard();
-    SSXApp->m_pAptFE->mRiders.func_001A0570(mUserNum, 0);
-    SSXApp->m_pAptFE->mRiders.func_001A0508(mUserNum, charID, 0);
+    SSXApp->m_pAptFE->mRiders.setHumanVisible(mUserNum, 0);
+    SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, charID, 0);
     cAudioInterface::bxAudio()->func_0028F140(1);
 
     cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("title"));
@@ -546,7 +546,7 @@ INCLUDE_ASM("fe/festatecharsetup", updateCharacter3DPos__17cFEStateCharSetup);
 #ifdef SKIP_ASM
 void cFEStateCharSetup::updateCharacter3DPos()
 {
-    cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+    cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
     if (rider->isLoaded() && Unknown04C) {
         const t4Vector& xAxis = t4Vector::XAxis;
         const t4Vector& yAxis = t4Vector::YAxis;
@@ -581,7 +581,7 @@ INCLUDE_ASM("fe/festatecharsetup", show3DCharacter__17cFEStateCharSetupi);
 void cFEStateCharSetup::show3DCharacter(int state)
 {
     if (SSXApp->m_pAptFE) {
-        cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+        cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
         if (!state) {
             rider->setVisible(false);
         }
@@ -616,8 +616,8 @@ void cFEStateRiderDetail::onCreateScreen()
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     int charID = players->getPlayerCharID(mUserNum);
     players->discard();
-    SSXApp->m_pAptFE->mRiders.func_001A0570(mUserNum, 0);
-    SSXApp->m_pAptFE->mRiders.func_001A0508(mUserNum, charID, 0);
+    SSXApp->m_pAptFE->mRiders.setHumanVisible(mUserNum, 0);
+    SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, charID, 0);
     cAudioInterface::bxAudio()->func_0028F140(1);
     Unknown050 = true;
     if (static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
@@ -1230,8 +1230,8 @@ void cFEStateUberTrick::onCreateScreen()
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     char charID = players->getPlayerCharID(mUserNum);
     players->discard();
-    SSXApp->m_pAptFE->mRiders.func_001A0508(mUserNum, charID, 0);
-    SSXApp->m_pAptFE->mRiders.func_001A0570(mUserNum, 0);
+    SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, charID, 0);
+    SSXApp->m_pAptFE->mRiders.setHumanVisible(mUserNum, 0);
     cRealFE* apt = SSXApp->m_pAptFE;
     t4Vector eye(0.0f, 660.0f, 80.0f, 1.0f);
     t4Vector target(0.0f, 0.0f, 80.0f, 1.0f);
@@ -1251,7 +1251,7 @@ INCLUDE_ASM("fe/festatecharsetup", onDestroyScreen__17cFEStateUberTrick);
 void cFEStateUberTrick::onDestroyScreen()
 {
     if (SSXApp->m_pAptFE) {
-        SSXApp->m_pAptFE->mRiders.func_001A0570(mUserNum, 0);
+        SSXApp->m_pAptFE->mRiders.setHumanVisible(mUserNum, 0);
     }
     cUIState::onDestroyScreen();
 }
@@ -1288,7 +1288,7 @@ INCLUDE_ASM("fe/festatecharsetup", onUpdate__17cFEStateUberTrick);
 void cFEStateUberTrick::onUpdate()
 {
     if (!Unknown048) {
-        cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+        cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
         if (rider->isLoaded()) {
             rider->mAnimateBoard = true;
             cRiderAnim* anim = rider->mpRiderAnim;
@@ -1309,7 +1309,7 @@ void cFEStateUberTrick::onUpdate()
             rotation.rotate(zAxis, deg2rad(62.0f));
             pose.Q = rotation;
             rider->setPose(pose);
-            SSXApp->m_pAptFE->mRiders.func_001A0570(mUserNum, 1);
+            SSXApp->m_pAptFE->mRiders.setHumanVisible(mUserNum, 1);
         }
     }
     cUIState::onUpdate();
@@ -1500,13 +1500,13 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             int count = 0;
             tUnknownUberVar* vars = bagt->func_0014FF90(mUserNum, grab, &count);
             if (Unknown048) {
-                SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mpRiderAnim->play(
+                SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mpRiderAnim->play(
                     static_cast<tAIAnimID>(vars[trick].Anim), false, -1.0f);
             }
         }
         break;
     case 1: {
-        SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mUberIrradiance = true;
+        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mUberIrradiance = true;
         if (widget->mpParent == mpMainMenu) {
             if (mpTrickMenu && widget->getMiscData() != -1) {
                 trickVisible(true);
@@ -1559,7 +1559,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case 2:
-        SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mUberIrradiance = false;
+        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mUberIrradiance = false;
         break;
     }
 }

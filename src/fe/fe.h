@@ -16,14 +16,16 @@ class cFXLoader;
 class cFERiderManager {
 public:
     cFERiderManager();
-    cFERider* func_001A0548(int index);
-    // Unnamed (see docs/unnamed_symbols.md): cRealFE's purge and update call these.
-    void func_001A04C8();
-    void func_001A0498(); // cRealFE::load calls it
-    void func_001A0608();
-    // Unnamed (see docs/unnamed_symbols.md): both forward to one of the two riders.
-    void func_001A0508(int index, int charID, int arg);
-    void func_001A0570(int index, int visible);
+    ~cFERiderManager();
+    // PSP names (DWARF method list, in retail address order).
+    const cFERider* getHuman(int index) const;
+    cFERider* getHuman(int index);
+    bool isHumanVisible(int index);
+    void purge();
+    void init();
+    void update();
+    void setHumanCharacter(int index, int charID, bool loadAll);
+    void setHumanVisible(int index, bool visible);
 
     /* 0x0000 */ cFERider mRiders[2];
 };
