@@ -13,6 +13,7 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
 
     // PSP names and layout. Size 0x58 (the allocation).
     /* 0x48 */ bool mGoToNextState;
