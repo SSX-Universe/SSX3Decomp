@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-03.
+Snapshot as of 2026-12-04.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,083 | 60.12% |
+| Matching | 9,085 | 60.14% |
 | Partial | 331 | 2.19% |
-| Not started | 5,693 | 37.68% |
+| Not started | 5,691 | 37.67% |
 | **Total** | **15,107** | |
 
-Code matched: 1,606,380 of 3,330,616 bytes (48.23%).
+Code matched: 1,606,772 of 3,330,616 bytes (48.24%).
 
 ## Per-file summary
 
@@ -118,11 +118,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `online/lobbyman` | 23 | 4 | 185 | 212 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
+| `fe/ferider` | 24 | 2 | 1 | 27 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `replay/replaysaveload` | 25 | 0 | 4 | 29 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
-| `fe/ferider` | 22 | 2 | 3 | 27 |
 | `intersect/tree` | 23 | 1 | 0 | 24 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
@@ -25994,7 +25994,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ferider`
 
-22 matching, 2 partial, 3 not started (27 total)
+24 matching, 2 partial, 1 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26015,7 +26015,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERider::loadModels` | Matching | 98.88% | 368 |
 | `cFERider::render` | Matching | 98.70% | 688 |
 | `cFERider::cancelAllFiles` | Matching | 98.50% | 280 |
+| `cFERider::func_0019F780` | Matching | 98.39% | 248 |
 | `cFERider::purge` | Matching | 98.00% | 200 |
+| `cFERider::func_0019F878(char const *)` | Matching | 97.22% | 144 |
 | `cFERider::func_0019F2D0` | Partial | 96.93% | 280 |
 | `cFERider::func_0019F418(t4Vector const &)` | Matching | 96.43% | 112 |
 | `cFERider::func_0019F578(t4Vector const &)` | Matching | 96.43% | 112 |

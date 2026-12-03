@@ -1,4 +1,7 @@
 #include "common.h"
+#include "be/belibrary.h"
+#include "be/bedbbolt.h"
+#include <string.h>
 #include "animation/animmodel.h"
 #include "ai/rideranim.h"
 #include "fe/fereal.h"
@@ -549,6 +552,39 @@ float cFERider::func_0019F760()
 }
 #endif
 
-INCLUDE_ASM("fe/ferider", func_0019F780);
+// Shows the equipped bolt-on parts of the rider's career record on the model (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F780__8cFERider);
+#ifdef SKIP_ASM
+void cFERider::func_0019F780()
+{
+    cBEBoltInterface* equipment = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    cBEProfileLib* career = equipment->func_0014AD28(mProfileIndex, mCharID);
+    tBEProfileSlot* item = career->Unknown290;
+    int count = career->Unknown28C;
+    mpAnimModel->func_0030EB60();
+    for (int i = 0; i < count; i++, item++) {
+        if (item->isEquipped()) {
+            tUnknownCharBolt* bolt = db->getBolt(mCharID, item->Unknown0);
+            if (bolt->Unknown10 >= 0) {
+                mpAnimModel->setModelPartVariant(bolt->Unknown10, bolt->Unknown01);
+            }
+        }
+    }
+    mpBoltOnFX->Unknown00 = 1; // cBoltOnFXInterface::BoltOnsHaveBeenUpdated, inlined
+}
+#endif
 
-INCLUDE_ASM("fe/ferider", func_0019F878);
+// The texture ID of the texture ref with this name, or -1 (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F878__8cFERiderPCc);
+#ifdef SKIP_ASM
+int cFERider::func_0019F878(const char* name)
+{
+    for (int i = 0; i < mNumTextureRefs; i++) {
+        if (strcmp(name, mTextureRefs[i].Name) == 0) {
+            return mTextureRefs[i].TextureID;
+        }
+    }
+    return -1;
+}
+#endif

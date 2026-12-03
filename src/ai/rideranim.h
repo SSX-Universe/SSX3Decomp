@@ -68,6 +68,8 @@ public:
     void func_0019F718(int bone, const t4Vector& rotation);
     int func_0019F740(); // a tAIAnimID (declared below this class)
     float func_0019F760();
+    void func_0019F780();
+    int func_0019F878(const char* name);
     void setPose(const tPose& pose);      // PSP name
     void setBoardPose(const tPose& pose); // PSP name
     void func_001A0358(); // clears mCustomized (else mSelected), telling cSSXAudio

@@ -767,3 +767,5 @@ No PSP counterparts (the PSP build inlines cFERider's helpers) and no July 17 na
 - `func_0019F488__8cFERiderRC8t4Vectorf` / `func_0019F5E8__8cFERiderRC8t4Vectorf`: rotate mPose / mBoardPose about an axis, then re-pose.
 - `func_0019F6A8__8cFERideri` / `func_0019F6F0__8cFERideri`: the skeleton pose position / rotation of a mapped bone (mBoneMap); `func_0019F6C8`/`func_0019F718` (…iRC8t4Vector) set them.
 - `func_0019F740__8cFERider` / `func_0019F760__8cFERider`: the body sequencer's current animation / frame percent.
+- `func_0019F780__8cFERider`: shows the career record's equipped bolt-on parts on the model, then flags the bolt-on FX.
+- `func_0019F878__8cFERiderPCc`: the texture ID of the texture ref with a name, or -1.
