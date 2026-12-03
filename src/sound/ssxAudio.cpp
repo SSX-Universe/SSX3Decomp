@@ -103,6 +103,14 @@ void SSXAUDIO_Init(int mode)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_DeInit__Fv);
+#ifdef SKIP_ASM
+// Deletes the audio system (a virtual delete through cBankManager's cAsyncSys vtable at +0x1D4).
+void SSXAUDIO_DeInit()
+{
+    delete gSSXAudio;
+    gSSXAudio = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", __9cSSXAudioiii14eSOUNDDEF_MODE);
 
