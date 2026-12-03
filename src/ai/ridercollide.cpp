@@ -1,4 +1,5 @@
 #include "common.h"
+#include "path/pathsys.h"
 #include "ai/rider.h"
 #include "intersect/riderspheretree.h"
 #include "object/instancenode.h"
@@ -366,7 +367,7 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
         return;
     }
     float absImpulse = EA::Math::fAbs(impulse);
-    float clamped = bracket(-555.5555419921875f, impulse, 555.5555419921875f);
+    float clamped = bracket(-kph2cps(20.0f), impulse, kph2cps(20.0f));
     t4Vector push = direction * clamped;
     if (isGroundNormalValid()) {
         t4Vector slide = push - GroundNormal * (push * GroundNormal);
