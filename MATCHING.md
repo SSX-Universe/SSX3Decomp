@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,923 | 59.07% |
-| Partial | 306 | 2.03% |
-| Not started | 5,878 | 38.91% |
+| Matching | 8,936 | 59.15% |
+| Partial | 308 | 2.04% |
+| Not started | 5,863 | 38.81% |
 | **Total** | **15,107** | |
 
-Code matched: 1,526,456 of 3,330,616 bytes (45.83%).
+Code matched: 1,532,956 of 3,330,616 bytes (46.03%).
 
 ## Per-file summary
 
@@ -71,6 +71,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `render/bxps2tex` | 42 | 4 | 3 | 49 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
+| `camera/trigger/triggeralgorithms` | 45 | 0 | 9 | 54 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `fe/festatecharsetup` | 39 | 5 | 0 | 44 |
@@ -80,7 +81,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/gamecomm` | 39 | 4 | 2 | 45 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
-| `camera/trigger/triggeralgorithms` | 40 | 0 | 14 | 54 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
@@ -120,9 +120,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `replay/replaysaveload` | 25 | 0 | 4 | 29 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
+| `fe/ovstatehud` | 23 | 1 | 5 | 29 |
 | `luno/lunotable` | 23 | 1 | 3 | 27 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
-| `fe/ovstatehud` | 22 | 1 | 6 | 29 |
 | `intersect/tree` | 22 | 1 | 1 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
@@ -188,6 +188,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitext` | 14 | 0 | 2 | 16 |
 | `visualfx/dynamicsprayfx` | 14 | 0 | 6 | 20 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
+| `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
@@ -218,7 +219,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
-| `animation/mdfarchive` | 10 | 0 | 3 | 13 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 2 | 12 |
@@ -345,6 +345,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/playerlights` | 3 | 0 | 2 | 5 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `render/tube` | 3 | 0 | 0 | 3 |
+| `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
+| `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/airstreamer` | 3 | 0 | 2 | 5 |
@@ -23896,16 +23898,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/mdfarchive`
 
-10 matching, 0 partial, 3 not started (13 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMdfArchive::attachConstArchive(void const *)` | Matching | 100.00% | 32 |
 | `cMdfArchive::linkArchive(tMdfArchive const *)` | Matching | 100.00% | 32 |
 | `cMdfArchive::getModelPartPtr(char const *) const` | Matching | 100.00% | 144 |
 | `cMdfArchive::getModelPart(char const *) const` | Matching | 100.00% | 152 |
 | `cMdfArchive::getModelPartByIndex(int) const` | Matching | 100.00% | 176 |
 | `cMdfArchive::findModelPart(char const *) const` | Matching | 97.22% | 144 |
+| `cMdfArchive::~cMdfArchive(void)` | Matching | 94.44% | 72 |
 | `cMdfArchive::purge` | Matching | 94.44% | 72 |
+| `cMdfArchive::loadArchive(char const *, int)` | Matching | 93.75% | 64 |
 | `cMdfArchive::attachArchive(void *)` | Matching | 90.00% | 40 |
 | `cMdfArchive::getNumModelParts(void) const` | Matching | 87.50% | 32 |
 | `cMdfArchive::getModelPartPtrByIndex(int) const` | Matching | 83.33% | 24 |
@@ -25021,9 +25026,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cManualChaseAlgorithm::update` | Matching | 99.10% | 544 |
 | `cCameraJitterer::updatePositionalJitter(float)` | Matching | 98.47% | 264 |
 | `cCameraJitterer::updateRollJitter(float)` | Matching | 98.37% | 248 |
+| `cSplineCamAlgorithm::update` | Partial | 97.28% | 576 |
 | `cRelativeChaseAlgorithm::snap(int)` | Matching | 97.22% | 144 |
 | `cSplineCamAlgorithm::snap(int)` | Matching | 96.67% | 120 |
-| `cSplineCamAlgorithm::update` | Partial | 93.87% | 576 |
 | `cManualCameraAlgorithm::cManualCameraAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cEditorCameraAlgorithm::cEditorCameraAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cManualChaseAlgorithm::cManualChaseAlgorithm(void)` | Matching | 93.75% | 64 |
@@ -25254,9 +25259,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::updateCamTargetLate(cChaseSetup const &, float, float, float, float, float)` | Partial | 97.90% | 232 |
 | `cLookAtChaseAlgorithm::updateAlgorithm(bool)` | Matching | 96.67% | 120 |
 | `cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 96.67% | 120 |
+| `cLookAtChaseAlgorithm::updateDropWithSpeed(cChaseSetup const &, float, float, float, float, float)` | Partial | 96.20% | 320 |
 | `cLookAtChaseAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
 | `func_001673B8(void*, ...)` | Matching | 93.75% | 64 |
-| `cLookAtChaseAlgorithm::updateDropWithSpeed(cChaseSetup const &, float, float, float, float, float)` | Partial | 91.20% | 320 |
 | `cLookAtChaseAlgorithm::updateDebugCam` | Matching | 87.50% | 32 |
 | `cSimpleCamera::update` | Matching | 87.50% | 32 |
 | `cSimpleCamera::setPose(tPose const &)` | Matching | 83.33% | 24 |
@@ -25429,7 +25434,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/triggeralgorithms`
 
-40 matching, 0 partial, 14 not started (54 total)
+45 matching, 0 partial, 9 not started (54 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25452,7 +25457,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCTBoundObjPoint::limitPoint(t4Vector &)` | Matching | 100.00% | 56 |
 | `cCTActionBoundedCam::purge` | Matching | 100.00% | 40 |
 | `cCTActionSpline::purge` | Matching | 100.00% | 40 |
+| `cBoundedAlgorithm::update` | Matching | 99.95% | 688 |
 | `cTriggerAlgorithm::snap(int)` | Matching | 99.94% | 912 |
+| `cTriggerAlgorithm::update` | Matching | 99.71% | 1888 |
+| `cTriggerAlgorithm::getPose` | Matching | 99.53% | 848 |
+| `cBoundedAlgorithm::snap(int)` | Matching | 99.43% | 752 |
 | `cBoundedAlgorithm::~cBoundedAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cCTBoundObjLine::cCTBoundObjLine(void)` | Matching | 98.28% | 232 |
 | `cTriggerAlgorithm::cTriggerAlgorithm(void)` | Matching | 97.43% | 176 |
@@ -25473,6 +25482,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCTVolume::cCTVolume(void)` | Matching | 0.00% | 128 |
 | `cCTVolumeEllipse::cCTVolumeEllipse(void)` | Matching | 0.00% | 136 |
 | `cCTVolumeBox::cCTVolumeBox(void)` | Matching | 0.00% | 136 |
+| `void nash::Cell::descend<CameraCollisionCallback>(CameraCollisionCallback const &) const` | Matching | 0.00% | 408 |
 
 ### `dirtysock/cryptmd5`
 
@@ -27092,7 +27102,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatehud`
 
-22 matching, 1 partial, 6 not started (29 total)
+23 matching, 1 partial, 5 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27105,6 +27115,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHiScoreList::~cOVStateHiScoreList(void)` | Matching | 100.00% | 40 |
 | `cFont::textf(float, float, char const *, ...)` | Matching | 100.00% | 64 |
 | `cOVStateHUD1P::calcElemPosX(float, float, float, int, int, bool)` | Matching | 100.00% | 88 |
+| `cOVStateHUD1P::func_0021F338(cOVStateHUD1P::tHUDDef const *, int, int, t2Vector const *, t2Vector const *, float)` | Matching | 99.99% | 808 |
 | `cOVStateHUD1P::func_0021EA00(tARGB const &, t2Vector &, float, float, float, float, float, float)` | Matching | 99.51% | 840 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine *, tOVStateEnum)` | Matching | 99.23% | 104 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(void)` | Matching | 99.17% | 96 |
@@ -30874,7 +30885,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpclone`
 
-0 matching, 0 partial, 3 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SHAPE_clonesize` | Matching | 100.00% | 200 |
+| `SHAPE_cloneat` | Matching | 99.88% | 336 |
+| `SHAPE_clone` | Matching | 96.67% | 120 |
 
 ### `shape/cmn/shpdepth`
 
@@ -30920,7 +30937,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpsize`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 2 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SHAPE_size` | Matching | 100.00% | 284 |
+| `SHAPE_size(int, int, int, unsigned int, bool)` | Partial | 98.99% | 352 |
+| `func_003B3CCC` | Partial | 46.67% | 12 |
 
 ### `shape/cmn/shpsubs`
 
