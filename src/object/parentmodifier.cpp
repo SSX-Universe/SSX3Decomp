@@ -1,6 +1,7 @@
 #include "common.h"
 #include "intersect/worldinttypes.h"
 #include "object/parentmodifier.h"
+#include "object/avasplinemodifier.h"
 #include "replay/frameptr.h"
 #include "object/magnetmodifier.h"
 #include "object/instancenode.h"
@@ -200,6 +201,14 @@ void cMagnetModifier::writeToReplayFrame(cBxReplayFrame* frame)
 #endif
 
 INCLUDE_ASM("object/parentmodifier", __18cAvaSplineModifierP15tInstanceRecord);
+#ifdef SKIP_ASM
+cAvaSplineModifier::cAvaSplineModifier(tInstanceRecord* instance)
+{
+    Instance = instance;
+    Radius = 0.0f;
+    Transform = instance->m_fmTransform;
+}
+#endif
 
 INCLUDE_ASM("object/parentmodifier", func_00357798);
 

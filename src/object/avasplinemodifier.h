@@ -12,7 +12,8 @@ public:
     virtual void setBoundBox(const tBoundBox& box);
 
     /* 0x10 */ tBoundBox BoundBox;
-    /* 0x30 */ char Unknown30[0x10];
+    /* 0x30 */ float Radius; // PSP name (getRadius/setRadius)
+    /* 0x34 */ char Unknown34[0xC];
     /* 0x40 */ t4Matrix Transform;
     /* 0x80 */ tInstanceRecord* Instance;
 };

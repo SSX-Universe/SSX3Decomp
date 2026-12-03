@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,901 | 58.92% |
+| Matching | 8,905 | 58.95% |
 | Partial | 310 | 2.05% |
-| Not started | 5,896 | 39.03% |
+| Not started | 5,892 | 39.00% |
 | **Total** | **15,107** | |
 
-Code matched: 1,513,328 of 3,330,616 bytes (45.44%).
+Code matched: 1,513,616 of 3,330,616 bytes (45.45%).
 
 ## Per-file summary
 
@@ -181,6 +181,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemode` | 14 | 0 | 2 | 16 |
 | `main/ssxapp` | 14 | 0 | 3 | 17 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
+| `object/parentmodifier` | 13 | 1 | 1 | 15 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uidef` | 14 | 0 | 2 | 16 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
@@ -189,7 +190,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
-| `object/parentmodifier` | 12 | 1 | 2 | 15 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
@@ -233,6 +233,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
+| `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
@@ -248,7 +249,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `fe/ovstaterewardslist` | 8 | 0 | 1 | 9 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
-| `intersect/riderspheretree` | 8 | 0 | 1 | 9 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
 | `scripter/datamanager` | 8 | 0 | 2 | 10 |
@@ -341,6 +341,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
+| `render/bxshadow` | 3 | 0 | 2 | 5 |
 | `render/playerlights` | 3 | 0 | 2 | 5 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `render/tube` | 3 | 0 | 0 | 3 |
@@ -1695,7 +1696,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
-| `render/bxshadow` | 1 | 0 | 4 | 5 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
@@ -27736,7 +27736,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/riderspheretree`
 
-8 matching, 0 partial, 1 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27744,6 +27744,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderSphereTree::operator=(cRiderSphereTree const &)` | Matching | 100.00% | 104 |
 | `cRiderSphereTree::Update` | Matching | 100.00% | 96 |
 | `cRiderSphereTree::Init(tPose const *, int, int const *, float const *, int, float)` | Matching | 95.83% | 96 |
+| `cRiderSphereTree::Update(int, t4Vector const *, float const *, t4Vector const &, float)` | Matching | 95.00% | 80 |
 | `cRiderSphereTree::ApplyOffset(t4Vector const &)` | Matching | 95.00% | 80 |
 | `cRiderSphereTree::cRiderSphereTree(cRiderSphereTree const &)` | Matching | 92.86% | 56 |
 | `cRiderSphereTree::cRiderSphereTree(void)` | Matching | 90.00% | 40 |
@@ -29192,7 +29193,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/parentmodifier`
 
-12 matching, 1 partial, 2 not started (15 total)
+13 matching, 1 partial, 1 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29201,6 +29202,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMagnetModifier::update` | Matching | 100.00% | 304 |
 | `cMagnetModifier::updateRootTransform` | Matching | 100.00% | 16 |
 | `cMagnetModifier::cMagnetModifier(tInstanceRecord *, t4Matrix const &, float, float)` | Matching | 99.97% | 120 |
+| `cAvaSplineModifier::cAvaSplineModifier(tInstanceRecord *)` | Matching | 99.44% | 72 |
 | `cParentModifier::updateRootTransform` | Matching | 98.48% | 264 |
 | `cMagnetModifier::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Partial | 97.43% | 296 |
 | `cMagnetModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 96.88% | 128 |
@@ -29713,10 +29715,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxshadow`
 
-1 matching, 0 partial, 4 not started (5 total)
+3 matching, 0 partial, 2 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPlayerShadow::AddShadow` | Matching | 99.96% | 104 |
+| `cPlayerShadow::InitBones(int, int, int, int, int, int)` | Matching | 87.50% | 32 |
 | `cPlayerShadow::cPlayerShadow(void)` | Matching | 87.50% | 32 |
 
 ### `render/dmautil`

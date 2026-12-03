@@ -75,6 +75,19 @@ const cRiderSphereTree& cRiderSphereTree::operator=(const cRiderSphereTree& othe
 #endif
 
 INCLUDE_ASM("intersect/riderspheretree", Update__16cRiderSphereTreeiPC8t4VectorPCfRC8t4Vectorf);
+#ifdef SKIP_ASM
+void cRiderSphereTree::Update(int numSpheres, const t4Vector* centres, const float* radii, const t4Vector& center,
+                              float radius)
+{
+    listLen = numSpheres;
+    for (int i = 0; i < listLen; i++) {
+        sphList[i].cen = centres[i];
+        sphList[i].rad = radii[i];
+    }
+    boundCen = center;
+    boundRad = radius;
+}
+#endif
 
 INCLUDE_ASM("intersect/riderspheretree", Update__16cRiderSphereTree);
 #ifdef SKIP_ASM

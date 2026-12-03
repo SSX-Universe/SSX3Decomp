@@ -31,6 +31,7 @@ public:
     ~cPlayerShadow(); // frees the lock texture (0x375918; the PSP ~cRider calls it here)
     void CalculateShadowProjection(const t3Vector& pos, const t3Vector& up, const t3Vector& lightDir,
                                    const t4Matrix* skelMatrices, const t4Vector* unknown);
+    void InitBones(int bone0, int bone1, int bone2, int bone3, int bone4, int bone5);
     void AddShadow();
     int GetShadowLockTID() const { return mLockTexture; } // PSP name
     // PSP names. The PSP returns const references; cRider::RenderShadow copies each result, so the PS2 ones
