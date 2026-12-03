@@ -13,6 +13,8 @@
 #include "render/graphicsman.h"
 #include "render/irradiance.h"
 #include "render/ps2graphicsman.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 #include "visualfx/attachedemitterfx.h"
 #include "visualfx/boltonfxinterface.h"
 
@@ -602,3 +604,14 @@ INCLUDE_ASM("fe/ferider", func_0019FF00__8cFERiderP13cBEProfileLibibi);
 INCLUDE_ASM("fe/ferider", func_001A0100);
 
 INCLUDE_ASM("fe/ferider", func_001A0358__8cFERider);
+#ifdef SKIP_ASM
+void cFERider::func_001A0358() {
+    if (mCustomized) {
+        cAudioInterface::bxAudio()->func_002A1778(mCharID);
+        mCustomized = false;
+    } else if (mSelected) {
+        cAudioInterface::bxAudio()->func_002A16B0(mCharID);
+        mSelected = false;
+    }
+}
+#endif
