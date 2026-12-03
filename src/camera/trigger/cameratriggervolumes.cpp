@@ -79,6 +79,21 @@ tBoundBox cCTVolumeEllipse::boundBox() return box
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", containsPoint__16cCTVolumeEllipseRC8t4Vector);
+#ifdef SKIP_ASM
+// Takes the point into the unit sphere the ellipse is scaled, turned and moved from, and tests its length.
+bool cCTVolumeEllipse::containsPoint(const t4Vector& point)
+{
+    t4Matrix m;
+    m.setIdentity();
+    m = m.scale(t4Vector(1.0f / Scale.x, 1.0f / Scale.y, 1.0f / Scale.z, 1.0f));
+    m.rotate(t4Vector::ZAxis, -Heading);
+    m.rotate(t4Vector::YAxis, -Roll);
+    m.rotate(t4Vector::XAxis, -Pitch);
+    m.translate(t4Vector(t3Vector(-Pos.x, -Pos.y, -Pos.z), 1.0f));
+    t4Vector local = m * point;
+    return local.x * local.x + local.y * local.y + local.z * local.z <= 1.0f;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", boundBox__12cCTVolumeBox);
 #ifdef SKIP_ASM
@@ -104,6 +119,33 @@ tBoundBox cCTVolumeBox::boundBox() return box
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", containsPoint__12cCTVolumeBoxRC8t4Vector);
+#ifdef SKIP_ASM
+// 98.76% (same behaviour): see docs/problematic_functions.md.
+// Takes the point into the box's frame (undoing the pitch, heading and position) and tests it against the six
+// faces at +-Scale.
+bool cCTVolumeBox::containsPoint(const t4Vector& point)
+{
+    t4Matrix m;
+    m.setIdentity();
+    m.rotate(t4Vector::XAxis, -Pitch);
+    m.rotate(t4Vector::ZAxis, -Heading);
+    m.translate(t4Vector(t3Vector(-Pos.x, -Pos.y, -Pos.z), 1.0f));
+    t4Vector local = m * point;
+    local.w = 1.0f;
+    t4Vector low = local - t4Vector(t3Vector(-Scale.x, -Scale.y, -Scale.z), 1.0f);
+    t4Vector high = local - t4Vector(Scale, 1.0f);
+    static t4Vector axes[3] = { t4Vector::XAxis, t4Vector::YAxis, t4Vector::ZAxis };
+    for (int i = 0; i < 3; i++) {
+        if (axes[i] * -1.0f * low > 0.0f) {
+            return false;
+        }
+        if (axes[i] * high > 0.0f) {
+            return false;
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camvolume__FPPcRP9cCTVolume);
 #ifdef SKIP_ASM
