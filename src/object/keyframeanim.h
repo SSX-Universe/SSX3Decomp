@@ -12,6 +12,11 @@ struct tAnimRecord;
 // methods are inline on the PS2; only nextSegment is out of line.
 class cAnimSegment : public tSegmentRecord {
 public:
+    // The segment's cubic at time.
+    float getValue(const float time) const
+    {
+        return ((m_fvInv[0] * time + m_fvInv[1]) * time + m_fvInv[2]) * time + m_fvInv[3];
+    }
     bool checkTime(const float time) const { return m_fStart <= time && time < m_fEnd; }
     bool checkEndTime(const float time) const { return time < m_fEnd; }
     // The segment's cubic's derivative at time.

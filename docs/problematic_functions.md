@@ -1550,3 +1550,9 @@ methods, and every caller here is a cFERider method, so it is a cFERider placeho
 Same instructions and frame; only the registers of the value pointer and the segment-index pointer are swapped
 (retail: values in s0, segment indices in s1). Tried the three declaration orders of val/seg/channel (97.60%,
 96.20%), an index loop with vals[i] (90.70%), and loading *channel inside the mask test (90.70%).
+
+## _Unknown/func_00351538: `update__10cAnimFramef` (94.45%)
+
+cAnimFrame::update, getDeriv's sibling (Horner getValue instead of getDeriv; inactive channels keep their value).
+Same instructions and frame; the saved registers of this, the loop counter and the three pointers are assigned
+differently. Tried the declaration orders of seg/val/channel (92.16-94.45%).
