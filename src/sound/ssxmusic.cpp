@@ -478,11 +478,14 @@ bool cSSXAudio::func_0028E068()
 
 INCLUDE_ASM("sound/ssxmusic", func_0028E088__9cSSXAudioP16cMonitorInstance);
 #ifdef SKIP_ASM
+// Monitor callback: posts a music request (0x6274, with the monitor first data word at 0x6278) when there is no
+// music stream or it has stopped (-1), or when the monitor second data word is 1.
 int cSSXAudio::func_0028E088(cMonitorInstance* instance)
 {
     tUnknownMusicStream* stream = GetMusicSys()->Unknown408;
-    if (stream && stream->func_002B2550() == -1) {
+    if (!stream || stream->func_002B2550() == -1) {
         Unknown6274 = 1;
+        Unknown6278 = instance->mData1;
         return 1;
     }
     switch (instance->mData2) {
