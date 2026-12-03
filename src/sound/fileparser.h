@@ -20,7 +20,7 @@ public:
     bool AssignString(const char* key, char* out);
     bool AssignFloat(const char* key, float* out);
     bool AssignInt(const char* key, int* out);
-    bool ExpectToken(const char* token); // nonzero when the token isn't next (PSP name)
+    int ExpectToken(const char* token);  // nonzero when the token isn't next (PSP name)
     char* GetString();                   // PSP name; 0 if there is none
     int GetInt();                        // PSP name
     float GetFloat();

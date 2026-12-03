@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,861 | 58.65% |
+| Matching | 8,863 | 58.67% |
 | Partial | 307 | 2.03% |
-| Not started | 5,939 | 39.31% |
+| Not started | 5,937 | 39.30% |
 | **Total** | **15,107** | |
 
-Code matched: 1,506,856 of 3,330,616 bytes (45.24%).
+Code matched: 1,507,224 of 3,330,616 bytes (45.25%).
 
 ## Per-file summary
 
@@ -189,6 +189,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 12 | 1 | 2 | 15 |
+| `sound/fileparser` | 12 | 1 | 6 | 19 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
@@ -211,7 +212,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/floatingnode` | 11 | 0 | 1 | 12 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `render/ps2bezierman` | 10 | 1 | 8 | 19 |
-| `sound/fileparser` | 10 | 1 | 8 | 19 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
@@ -30971,21 +30971,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/fileparser`
 
-10 matching, 1 partial, 8 not started (19 total)
+12 matching, 1 partial, 6 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FileParser::FindEOL` | Matching | 100.00% | 120 |
 | `FileParser::FindSection(char const *)` | Matching | 100.00% | 112 |
+| `FileParser::ExpectToken(char const *)` | Matching | 100.00% | 160 |
 | `FileParser::IsEOF` | Matching | 100.00% | 104 |
 | `FileParser::AssignString(char const *, char *)` | Matching | 99.67% | 120 |
+| `FileParser::SkipSpace` | Matching | 98.08% | 208 |
 | `FileParser::GetName` | Matching | 97.92% | 192 |
 | `FileParser::AssignFloat(char const *, float *)` | Matching | 95.77% | 104 |
 | `FileParser::AssignInt(char const *, int *)` | Matching | 95.77% | 104 |
 | `FileParser::GetFloat` | Matching | 93.89% | 72 |
 | `FileParser::GetInt` | Matching | 93.89% | 72 |
 | `FileParser::GetChar` | Matching | 83.33% | 24 |
-| `FileParser::SkipComment` | Partial | 69.73% | 88 |
+| `FileParser::SkipComment` | Partial | 78.36% | 88 |
 
 ### `sound/icepick/worldsound`
 

@@ -16,11 +16,32 @@ char FileParser::GetChar()
 #endif
 
 INCLUDE_ASM("sound/fileparser", SkipSpace__10FileParser);
+#ifdef SKIP_ASM
+// Skips spaces, line ends and comments; true at the end of the file or at a "[" (a section).
+bool FileParser::SkipSpace()
+{
+    while (*mCursor) {
+        if (SkipComment() == true) {
+            return true;
+        }
+        char c = *mCursor;
+        if (c != ' ' && c != '\t' && c != '\n' && c != '\r') {
+            bool section = false;
+            if (c == '[') {
+                section = true;
+            }
+            return section;
+        }
+        GetChar();
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", SkipComment__10FileParser);
 #ifdef SKIP_ASM
 // Skips a "#" or ";" comment to the end of its line; true at the end of the file.
-// 69.7%: same behaviour; retail branches to make the bool where ours uses sltu (docs/problematic_functions.md).
+// 78.4%: same behaviour; retail tests FindEOL's result for nonzero where ours compares it with 1 (docs/problematic_functions.md).
 bool FileParser::SkipComment()
 {
     char c = *mCursor;
@@ -28,7 +49,9 @@ bool FileParser::SkipComment()
         return true;
     }
     if (c == '#' || c == ';') {
-        return FindEOL();
+        if (FindEOL() == 1) {
+            return true;
+        }
     }
     return false;
 }
@@ -112,6 +135,20 @@ int FileParser::GetInt()
 #endif
 
 INCLUDE_ASM("sound/fileparser", ExpectToken__10FileParserPCc);
+#ifdef SKIP_ASM
+int FileParser::ExpectToken(const char* token)
+{
+    int i = 0;
+    SkipSpace();
+    while (*mCursor && token[i]) {
+        if (GetChar() != token[i]) {
+            return 1;
+        }
+        i++;
+    }
+    return token[i];
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", IsEOF__10FileParser);
 #ifdef SKIP_ASM
