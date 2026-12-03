@@ -1152,9 +1152,6 @@ float cComputer::scorePath(cAIPath* path)
     }
     float velocity = ~Velocity;
     float totalWeight = 22.0f;
-    if (totalWeight <= 0.0f) {
-        totalWeight = 1.0f;
-    }
     float aheadTime = calculateAheadDist(true) / velocity;
     t4Vector ahead = Orientation.P + aheadTime * Velocity;
     t4Vector point;
