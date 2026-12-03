@@ -5,6 +5,7 @@
 #include "vector.h"
 
 struct t4Matrix;
+class cRiderSphereTree;
 
 // One level of a sphere tree (PSP layout). Size 0xC.
 struct tLevel {
@@ -95,6 +96,8 @@ public:
     bxSphereTree& operator=(const bxSphereTree& other);
     // Reads the tree from data; returns the number of bytes read (0 if data is null).
     int Load(unsigned char* data, int treeID);
+    // True when the rider's bounding sphere and one of its collision spheres touch the tree (PSP name).
+    bool IsRiderTreeCollision(const cRiderSphereTree* rider, t4Vector& hitPos, t4Vector& hitNorm);
     bool Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
                               t4Vector& hitPos, t4Vector& hitNorm);
 

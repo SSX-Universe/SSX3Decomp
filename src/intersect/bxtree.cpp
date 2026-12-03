@@ -1,6 +1,8 @@
 #include "common.h"
 #include "realmem.h"
+#include "eamath.h"
 #include "intersect/tree.h"
+#include "intersect/riderspheretree.h"
 
 INCLUDE_ASM("intersect/bxtree", __as__12bxSphereTreeRC12bxSphereTree);
 #ifdef SKIP_ASM
@@ -63,6 +65,39 @@ int bxSphereTree::Load(unsigned char* data, int treeID)
 #endif
 
 INCLUDE_ASM("intersect/bxtree", IsRiderTreeCollision__12bxSphereTreePC16cRiderSphereTreeR8t4VectorT2);
+#ifdef SKIP_ASM
+bool bxSphereTree::IsRiderTreeCollision(const cRiderSphereTree* rider, t4Vector& hitPos, t4Vector& hitNorm)
+{
+    decompressTree();
+    if (!isSphereCollision(rider->boundCen, rider->boundRad, transCenter, 0, 0, hitPos, hitNorm)) {
+        return false;
+    }
+    if (rider->listLen == 0) {
+        return true;
+    }
+    for (int i = 0; i < rider->listLen; i++) {
+        if (isSphereCollision(rider->sphList[i].cen, rider->sphList[i].rad, transCenter, 0, 0, hitPos, hitNorm)) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("intersect/bxtree", Is2SidedTriCollision__12bxSphereTreeRC8t4VectorN31R8t4VectorT5);
+#ifdef SKIP_ASM
+// IsTriCollision against the side of the triangle the tree's centre is on.
+bool bxSphereTree::Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c,
+                                        const t4Vector& normal, t4Vector& hitPos, t4Vector& hitNorm)
+{
+    float dist = normal * (transCenter - a);
+    if (EA::Math::fAbs(dist) > GetRadius()) {
+        return false;
+    }
+    if (dist < 0.0f) {
+        return IsTriCollision(a, b, c, normal * -1.0f, hitPos, hitNorm);
+    }
+    return IsTriCollision(a, b, c, normal, hitPos, hitNorm);
+}
+#endif
 
