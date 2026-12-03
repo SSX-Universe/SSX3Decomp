@@ -20,10 +20,11 @@ public:
     // PSP names.
     cAirStreamerFX();
     ~cAirStreamerFX();
-    // Unnamed: what cRiderHandler::resetRiderFX, updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
-    void func_002EF6A0(); // reset
-    void func_002EF6D0(); // update
-    void func_002EF950(); // render
+    // PSP names. The PSP's reset(cRider*), update(cRider*, eBoardTrailType) and render(cRider*) take the rider and
+    // trail type; on the PS2 cRider is a virtual base, and every caller passes only this.
+    void reset();
+    void update();
+    void render();
     /* 0x04 */ tAirStreamerSeg* StreamBuf;
     /* 0x08 */ int StreamBufHead; // PSP members, at the PSP offset + 4 (the PS2 has the cRider pointer at 0x0)
     /* 0x0C */ int StreamBufLen;

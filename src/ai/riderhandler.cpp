@@ -336,7 +336,7 @@ void cRiderHandler::resetRiderFX()
     cBoardTrailFX::reset();
     cSpeedBoostFX::reset();
     cTrickBoostFX::func_002EADC0();
-    cAirStreamerFX::func_002EF6A0();
+    cAirStreamerFX::reset();
     cAngerFX::func_002D4BE0();
     cPlayerIndicatorFX::func_002E3930();
     cDynamicSprayFX::func_002DF3B0();
@@ -366,7 +366,7 @@ void cRiderHandler::updateRiderFX(bool unknown)
     cBoardTrailFX::func_002E8938();
     cSpeedBoostFX::func_002E66B8();
     cTrickBoostFX::func_002EADD0();
-    cAirStreamerFX::func_002EF6D0();
+    cAirStreamerFX::update();
     cAngerFX::func_002D4C08();
     cPlayerIndicatorFX::func_002E39D8();
     cDynamicSprayFX::func_002DF920();
@@ -387,7 +387,7 @@ void cRiderHandler::renderRiderFX()
     cBoardTrailFX::func_002EA480();
     cSpeedBoostFX::func_002E7A10();
     cTrickBoostFX::func_002EB198();
-    cAirStreamerFX::func_002EF950();
+    cAirStreamerFX::render();
     cAngerFX::func_002D5048();
     cPlayerIndicatorFX::func_002E3AF8();
     cDynamicSprayFX::func_002E24D0();
@@ -497,7 +497,7 @@ void cRiderHandler::readFromReplayFrame(cReplayFramePtr* frame)
     cBoardTrailFX::reset();
     cSpeedBoostFX::reset();
     cTrickBoostFX::func_002EADC0();
-    cAirStreamerFX::func_002EF6A0();
+    cAirStreamerFX::reset();
     cAngerFX::func_002D4BE0();
     cPlayerIndicatorFX::func_002E3930();
     cPunchFX::reset();
