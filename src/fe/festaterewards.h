@@ -198,6 +198,12 @@ struct tIconInfo {
 class cFEStateRewardGalleryBase : public cFEState {
 public:
     cFEStateRewardGalleryBase(cUIEngine* engine, char userNum, bool inStore, int rewardType);
+    // PSP name. Inline: every gallery destructor has it inlined, with purgeRewards called directly.
+    virtual ~cFEStateRewardGalleryBase()
+    {
+        purgeRewards();
+        purgeIcons();
+    }
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onGainFocus(cUIState* state);

@@ -1,6 +1,8 @@
 #include "common.h"
+#include "fe/festaterewards.h"
 
-INCLUDE_ASM("_Unknown/func_001DFAC0", func_001DFAC0__Fv);
+INCLUDE_ASM("_Unknown/func_001DFAC0", allocRewards__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
-void func_001DFAC0() {}
+// Empty in the base; each gallery overrides it.
+void cFEStateRewardGalleryBase::allocRewards() {}
 #endif
