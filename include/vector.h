@@ -198,6 +198,16 @@ struct tquat : public t4Vector {
     {
         return t4Vector(1.0f - 2.0f * (y * y + z * z), 2.0f * (x * y + w * z), 2.0f * (x * z - w * y), 0.0f);
     }
+    // The rotated y axis (PSP tquat::getYAxis).
+    t4Vector getYAxis() const
+    {
+        return t4Vector(2.0f * (y * x - w * z), 1.0f - 2.0f * (z * z + x * x), 2.0f * (y * z + w * x), 0.0f);
+    }
+    // The rotated z axis (PSP tquat::getZAxis).
+    t4Vector getZAxis() const
+    {
+        return t4Vector(2.0f * (x * z + w * y), 2.0f * (z * y - w * x), 1.0f - 2.0f * (x * x + y * y), 0.0f);
+    }
 };
 
 // A quaternion with its own constructors (PSP name; derives from tquat there too).
@@ -582,6 +592,28 @@ struct tBoundBox {
             && MaxPoint.y >= other.MinPoint.y && MinPoint.z <= other.MaxPoint.z && MaxPoint.z >= other.MinPoint.z;
     }
     // Grows the box by amount on every side.
+    // Grows the box to take in the point (PSP tBoundBox::add(const t4vect&)).
+    void add(const t4Vector& point)
+    {
+        if (point.x < MinPoint.x) {
+            MinPoint.x = point.x;
+        }
+        if (point.y < MinPoint.y) {
+            MinPoint.y = point.y;
+        }
+        if (point.z < MinPoint.z) {
+            MinPoint.z = point.z;
+        }
+        if (point.x > MaxPoint.x) {
+            MaxPoint.x = point.x;
+        }
+        if (point.y > MaxPoint.y) {
+            MaxPoint.y = point.y;
+        }
+        if (point.z > MaxPoint.z) {
+            MaxPoint.z = point.z;
+        }
+    }
     void expand(float amount)
     {
         t4Vector delta;
