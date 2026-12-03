@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,043 | 59.86% |
-| Partial | 326 | 2.16% |
-| Not started | 5,738 | 37.98% |
+| Matching | 9,051 | 59.91% |
+| Partial | 329 | 2.18% |
+| Not started | 5,727 | 37.91% |
 | **Total** | **15,107** | |
 
-Code matched: 1,596,180 of 3,330,616 bytes (47.92%).
+Code matched: 1,598,452 of 3,330,616 bytes (47.99%).
 
 ## Per-file summary
 
@@ -108,12 +108,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `sound/crowdsys` | 29 | 2 | 3 | 34 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
+| `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
-| `object/flexrailnode` | 27 | 1 | 2 | 30 |
+| `fe/ovstatehud` | 26 | 2 | 1 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
-| `fe/ovstatehud` | 25 | 2 | 2 | 29 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `online/lobbyman` | 23 | 4 | 185 | 212 |
@@ -122,8 +122,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `replay/replaysaveload` | 25 | 0 | 4 | 29 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
+| `intersect/tree` | 23 | 1 | 0 | 24 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
-| `intersect/tree` | 22 | 1 | 1 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
@@ -188,6 +188,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
+| `ai/ridercollide` | 9 | 4 | 3 | 16 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
@@ -195,7 +196,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
-| `ai/ridercollide` | 9 | 3 | 4 | 16 |
 | `be/beintnetwork` | 11 | 1 | 2 | 14 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/felocale` | 12 | 0 | 0 | 12 |
@@ -245,6 +245,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/focusbox` | 8 | 0 | 1 | 9 |
 | `ai/motion/handplantmotion` | 7 | 1 | 0 | 8 |
+| `ai/motion/railslidemotion` | 7 | 1 | 1 | 9 |
 | `ai/player` | 8 | 0 | 2 | 10 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `be/bestate` | 8 | 0 | 1 | 9 |
@@ -285,7 +286,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
 | `ai/aigroup` | 6 | 0 | 1 | 7 |
 | `ai/control/handplantcontrol` | 5 | 1 | 1 | 7 |
-| `ai/motion/railslidemotion` | 6 | 0 | 3 | 9 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
@@ -815,6 +815,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/free_00320500` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00100610` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00112588` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001125B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116930` | 1 | 0 | 0 | 1 |
@@ -1069,6 +1070,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DF578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF5C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF630` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DF678` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF6A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF6E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF8E0` | 1 | 0 | 0 | 1 |
@@ -1081,6 +1083,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E0028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E01B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E02A0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E02D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E03F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0470` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E04F8` | 1 | 0 | 0 | 1 |
@@ -1108,6 +1111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E0C90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0E88` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E0E98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0EC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0EF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0F58` | 1 | 0 | 0 | 1 |
@@ -5836,7 +5840,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001125B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::isPipeJump` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00112A50`
 
@@ -10148,7 +10156,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DF678`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetQuickPlayPopup::~cFEStateNetQuickPlayPopup(void)` | Matching | 99.00% | 40 |
 
 ### `_Unknown/func_001DF6A0`
 
@@ -10592,7 +10604,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E02D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEPopupSelectMultiplayerMode::~cFEPopupSelectMultiplayerMode(void)` | Matching | 99.00% | 40 |
 
 ### `_Unknown/func_001E03F8`
 
@@ -10944,7 +10960,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E0E98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateStats::~cFEStateStats(void)` | Matching | 99.00% | 40 |
 
 ### `_Unknown/func_001E0EC0`
 
@@ -23452,13 +23472,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/railslidemotion`
 
-6 matching, 0 partial, 3 not started (9 total)
+7 matching, 1 partial, 1 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRailslideMotion::getRailUpNorm(t4Vector const &)` | Matching | 99.99% | 552 |
 | `cRailslideMotion::gainFocus(eMotionState)` | Matching | 99.97% | 160 |
 | `cRailslideMotion::setCrookedAngle(t4Vector const &)` | Matching | 99.94% | 360 |
+| `cRailslideMotion::resolve` | Matching | 98.85% | 408 |
+| `cRailslideMotion::checkTerrainCollisions` | Partial | 98.51% | 1120 |
 | `cRailslideMotion::loseFocus(eMotionState)` | Matching | 93.69% | 64 |
 | `cRailslideMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cRailslideMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -23661,7 +23683,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercollide`
 
-9 matching, 3 partial, 4 not started (16 total)
+9 matching, 4 partial, 3 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23673,6 +23695,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::doBump(tCollideInfo const &, bool)` | Matching | 99.47% | 816 |
 | `cRider::isRailLandSuccess(tIntersectInfo &)` | Matching | 99.15% | 480 |
 | `cRider::isRailBoardIntersect(t4Vector const &, t4Vector const &)` | Partial | 98.18% | 912 |
+| `cRider::checkRailBodyCollisions` | Partial | 97.42% | 1536 |
 | `cRider::checkHandplantCollisions(bool)` | Partial | 97.34% | 784 |
 | `cRider::moveFromCollision(t4Vector const &)` | Matching | 96.67% | 120 |
 | `cRider::isIntersecting(tInstanceRecord *) const` | Matching | 95.45% | 88 |
@@ -27182,7 +27205,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatehud`
 
-25 matching, 2 partial, 2 not started (29 total)
+26 matching, 2 partial, 1 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27197,15 +27220,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::calcElemPosX(float, float, float, int, int, bool)` | Matching | 100.00% | 88 |
 | `cOVStateHUD1P::func_0021F338(cOVStateHUD1P::tHUDDef const *, int, int, t2Vector const *, t2Vector const *, float)` | Matching | 99.99% | 808 |
 | `cOVStateHUD1P::func_0021D1A0(float, float, float, cOVStateHUD1P::tHUDDef const *, char, int, cOVStateHUD1P::tBarConfig const *, tARGB const &, int, tRect *)` | Matching | 99.97% | 2048 |
-| `cOVStateHUD1P::renderRank(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int)` | Matching | 99.62% | 1440 |
+| `cOVStateHUD1P::renderRank(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int)` | Matching | 99.59% | 1440 |
 | `cOVStateHUD1P::func_0021EA00(tARGB const &, t2Vector &, float, float, float, float, float, float)` | Matching | 99.51% | 840 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine *, tOVStateEnum)` | Matching | 99.23% | 104 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(void)` | Matching | 99.17% | 96 |
 | `cOVStateHUD1P::cOVStateHUD1P(void)` | Matching | 97.50% | 160 |
 | `cOVStateHUD1P::~cOVStateHUD1P(void)` | Matching | 97.06% | 136 |
-| `cOVStateHUD1P::func_0021E7E0(tARGB const &, t2Vector &, t2Vector &, float, float, float, float, float)` | Partial | 95.79% | 544 |
 | `cOVStateHUD1P::renderFinishMessage(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int, bool)` | Partial | 95.50% | 848 |
 | `cOVStateHUD1P::calcElemPosY(float, float, float, int)` | Matching | 92.86% | 56 |
+| `cOVStateHUD1P::renderUberChar(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int, int, t2Vector &, t2Vector const &, int, int)` | Partial | 90.93% | 1520 |
 | `cUIIcon::tAttrIcon::tAttrIcon(void)` | Matching | 83.33% | 24 |
 | `cOVState_HEAT_STANDINGS::cOVState_HEAT_STANDINGS(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
 | `cOVState_FINAL_STANDINGS::cOVState_FINAL_STANDINGS(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
@@ -27213,6 +27236,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownOVState473E00::cUnknownOVState473E00(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 128 |
 | `cUnknownOVState473D28::cUnknownOVState473D28(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 128 |
 | `cUnknownOVState473C50::cUnknownOVState473C50(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
+| `cOVStateHUD1P::func_0021E7E0(tARGB const &, t2Vector &, t2Vector &, float, float, float, float, float)` | Matching | 0.00% | 544 |
 
 ### `fe/ovstatelodge`
 
@@ -27861,7 +27885,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/tree`
 
-22 matching, 1 partial, 1 not started (24 total)
+23 matching, 1 partial, 0 not started (24 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27876,6 +27900,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SphereTree::IsTreeCollision(SphereTree &, t4Vector &, t4Vector &)` | Matching | 100.00% | 160 |
 | `SphereTree::isTreeCollision(SphereTree const &, t4Vector const &, int, int, t4Vector &, t4Vector &) const` | Matching | 100.00% | 440 |
 | `SphereTree::checkTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, int, int, t4Vector &, t4Vector &)` | Matching | 100.00% | 1488 |
+| `SphereTree::AllocBuf(tSphTreeInfo *)` | Matching | 99.75% | 472 |
 | `SphereTree::purgeCache` | Matching | 99.68% | 264 |
 | `SphereTree::isSphereCollision(t4Vector const &, float, t4Vector const &, int, int, t4Vector &, t4Vector &) const` | Matching | 99.37% | 632 |
 | `SphereTree::checkPlaneCollision(t4Vector const &, t4Vector const &, int, int, t4Vector &, t4Vector &)` | Matching | 99.30% | 568 |
@@ -29060,7 +29085,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flexrailnode`
 
-27 matching, 1 partial, 2 not started (30 total)
+28 matching, 2 partial, 0 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29074,12 +29099,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpringRailNode::cSpringRailNode(tInstanceRecord *, tMakeSpringRailData const *)` | Matching | 100.00% | 616 |
 | `cSpringRailNode::cSpringRailNode(int, cBxReplayFrame *)` | Matching | 100.00% | 264 |
 | `cSpringRailNode::updateMats` | Matching | 100.00% | 1208 |
+| `cSpringRailNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 720 |
 | `cFlexRailNode::splineIntersect(t4Vector const &, t4Vector const &, t4Vector const &, unsigned int, bool &, float &, tIntersectInfo *)` | Matching | 99.99% | 2224 |
 | `cFlexRailNode::render` | Matching | 99.89% | 456 |
 | `cFlexRailNode::cFlexRailNode(tObjNodeType, tInstanceRecord *, tMakeFlexRailData const *)` | Matching | 99.79% | 280 |
 | `cFlexRailNode::cFlexRailNode(int, cBxReplayFrame *)` | Matching | 99.74% | 232 |
 | `cFloatRailNode::updateMats` | Matching | 99.68% | 1264 |
 | `cFloatRailNode::cFloatRailNode(tInstanceRecord *, tMakeFloatRailData const *)` | Matching | 99.23% | 520 |
+| `cSpringRailNode::updateNodes` | Partial | 99.17% | 840 |
 | `cFlexRailNode::remSpaceHash` | Matching | 98.81% | 336 |
 | `cFloatRailNode::updateBoundBox` | Matching | 98.53% | 272 |
 | `cSpringRailNode::updateBoundBox` | Matching | 98.53% | 272 |
