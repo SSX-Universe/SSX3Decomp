@@ -3,6 +3,7 @@
 #include "bx/memman.h"
 #include "refpack.h"
 #include "realmem.h"
+#include "filesys.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -15,6 +16,12 @@ cMdfArchive::cMdfArchive()
 #endif
 
 INCLUDE_ASM("animation/mdfarchive", _$_11cMdfArchive);
+#ifdef SKIP_ASM
+cMdfArchive::~cMdfArchive()
+{
+    purge();
+}
+#endif
 
 INCLUDE_ASM("animation/mdfarchive", purge__11cMdfArchive);
 #ifdef SKIP_ASM
@@ -39,9 +46,25 @@ void cMdfArchive::attachArchive(void* archive)
 }
 #endif
 
-INCLUDE_ASM("animation/mdfarchive", func_00314A40);
+INCLUDE_ASM("animation/mdfarchive", attachConstArchive__11cMdfArchivePCv);
+#ifdef SKIP_ASM
+// Links an archive the caller keeps owning: purge() will not free it.
+void cMdfArchive::attachConstArchive(const void* archive)
+{
+    Archive = 0;
+    linkArchive(static_cast<const tMdfArchive*>(archive));
+}
+#endif
 
-INCLUDE_ASM("animation/mdfarchive", func_00314A60);
+INCLUDE_ASM("animation/mdfarchive", loadArchive__11cMdfArchivePCci);
+#ifdef SKIP_ASM
+void cMdfArchive::loadArchive(const char* name, int memFlags)
+{
+    char* archive = FILE_loadpack(name, memFlags);
+    Archive = archive;
+    linkArchive(reinterpret_cast<const tMdfArchive*>(archive));
+}
+#endif
 
 INCLUDE_ASM("animation/mdfarchive", linkArchive__11cMdfArchivePC11tMdfArchive);
 #ifdef SKIP_ASM
