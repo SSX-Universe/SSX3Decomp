@@ -3,6 +3,8 @@
 #include "bx/memman.h"
 #include "realtimer.h"
 #include "asyncfile.h"
+#include "snd.h"
+#include "realmem.h"
 
 INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
 #ifdef SKIP_ASM
@@ -124,12 +126,182 @@ void cAsyncSys::ASYNCSYS_DeInit()
 #endif
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_StartLoad__9cAsyncSys);
+#ifdef SKIP_ASM
+// Starts the oldest queued load if the loader is idle. Memory types 0 and 2 load into the loader's own buffer;
+// type 1 asks the user for a buffer and falls back to a plain load if it gives none.
+void cAsyncSys::ASYNCSYS_StartLoad()
+{
+    if (mBusy) {
+        return;
+    }
+    if (mUserHandle.Empty()) {
+        return;
+    }
+    mBusy = 1;
+    // Read directly: the queue is known not to be empty here (retail has no empty check on this read).
+    cCircBuffer* userHandles = &mUserHandle;
+    ASYNCSYS_OnBeginAsyncLoad(userHandles->Array[userHandles->Tail]);
+    switch (mMemType.Peek()) {
+    case 0:
+        mHandle = ASYNCFILE_loadat(mFilename[mFilenameIndex.Peek()], mpBuffer, mBufferSize);
+        break;
+    case 2:
+        mHandle = ASYNCFILE_loadat(mFilename[mFilenameIndex.Peek()], mpBuffer, mBufferSize);
+        break;
+    case 1: {
+        char* pFilename = mFilename[mFilenameIndex.Peek()];
+        void* pBuffer = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), -1, mMainMemFlags.Peek());
+        int size = ASYNCSYS_OnAsyncMainMemSize(mUserHandle.Peek());
+        if (pBuffer) {
+            mHandle = ASYNCFILE_loadat(pFilename, pBuffer, size);
+        } else {
+            mHandle = ASYNCFILE_load(pFilename, mMainMemFlags.Peek());
+        }
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_QueueLoad__9cAsyncSysiPcii);
+#ifdef SKIP_ASM
+// Queues a file load for userHandle and starts it if the loader is idle.
+void cAsyncSys::ASYNCSYS_QueueLoad(int userHandle, char* pFilename, int allocLocation, int memflags)
+{
+    mUserHandle.Push(userHandle);
+    mMemType.Push(allocLocation);
+    mMainMemFlags.Push(memflags);
+    strcpy(mFilename[mFileIndex], pFilename);
+    mFilenameIndex.Push(mFileIndex++);
+    if (mFileIndex >= 6) {
+        mFileIndex = 0;
+    }
+    ASYNCSYS_StartLoad();
+}
+#endif
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Cancel__9cAsyncSysi);
+#ifdef SKIP_ASM
+// Cancels every request of userHandle: the running one through DoCancel, the waiting ones by cycling the queues
+// once and dropping their entries.
+void cAsyncSys::ASYNCSYS_Cancel(int userHandle)
+{
+    if (mBusy && mUserHandle.Peek() == userHandle) {
+        DoCancel(false);
+        return;
+    }
+    int count = mUserHandle.Used();
+    for (int i = 0; i < count; i++) {
+        int handle = mUserHandle.Pop();
+        if (handle == userHandle) {
+            mFilenameIndex.Pop();
+            mMemType.Pop();
+            mMainMemFlags.Pop();
+        } else {
+            mUserHandle.Push(handle);
+            int filenameIndex = mFilenameIndex.Pop();
+            mFilenameIndex.Push(filenameIndex);
+            int memType = mMemType.Pop();
+            mMemType.Push(memType);
+            int memFlags = mMainMemFlags.Pop();
+            mMainMemFlags.Push(memFlags);
+        }
+    }
+    if (!mBusy) {
+        ASYNCSYS_StartLoad();
+    }
+}
+#endif
 
 INCLUDE_RODATA("sound/asyncsys", D_00482988);
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Update__9cAsyncSys);
+#ifdef SKIP_ASM
+// Polls the running load. When it has finished, the file is handed to the sound library as a bank and to the
+// user, the request leaves the queues and the next load starts. A failed status cancels the request.
+// ASYNCFILE_getstatus: 0 still loading, 1 done, anything else failed.
+void cAsyncSys::ASYNCSYS_Update()
+{
+    if (!mBusy) {
+        return;
+    }
+    switch (mMemType.Peek()) {
+    case 0:
+    case 2:
+        {
+            int status = ASYNCFILE_getstatus(mHandle);
+            if (status == 0) {
+                return;
+            }
+            if (status <= 0) {
+                DoCancel(false);
+                return;
+            }
+            if (status != 1) {
+                DoCancel(false);
+                return;
+            }
+            void* pBuffer = 0;
+            int size = 0;
+            ASYNCFILE_release(mHandle, &pBuffer, &size);
+            if (size > 0) {
+                if (SNDbankadd(&mHandle, pBuffer) != 7) {
+                    SNDbankremove(mHandle);
+                    void* pMainMem = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), size, mMainMemFlags.Peek());
+                    MEM_copy(pMainMem, pBuffer, size);
+                    SNDbankadd(&mHandle, pMainMem);
+                    ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
+                                            mFilename[mFilenameIndex.Peek()], pMainMem, size);
+                } else {
+                    // Only part of the bank has to stay in main memory: copy that part.
+                    int keepSize = func_003B6528(mHandle);
+                    void* pMainMem = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), keepSize, mMainMemFlags.Peek());
+                    SNDbankheadercopy(pMainMem, mHandle);
+                    ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
+                                            mFilename[mFilenameIndex.Peek()], pMainMem, keepSize);
+                }
+            } else {
+                ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), -1, keAsyncSysEndState_Error,
+                                        mFilename[mFilenameIndex.Peek()], 0, 0);
+            }
+        }
+        break;
+    case 1:
+        {
+            int status = ASYNCFILE_getstatus(mHandle);
+            if (status == 0) {
+                return;
+            }
+            if (status <= 0) {
+                DoCancel(false);
+                return;
+            }
+            if (status != 1) {
+                DoCancel(false);
+                return;
+            }
+            void* pBuffer = 0;
+            int size = 0;
+            ASYNCFILE_release(mHandle, &pBuffer, &size);
+            if (size > 0) {
+                SNDbankadd(&mHandle, pBuffer);
+                ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
+                                        mFilename[mFilenameIndex.Peek()], pBuffer, size);
+            } else {
+                ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), -1, keAsyncSysEndState_Error,
+                                        mFilename[mFilenameIndex.Peek()], pBuffer, 0);
+            }
+        }
+        break;
+    default:
+        return;
+    }
+    mBusy = 0;
+    mUserHandle.Pop();
+    mFilenameIndex.Pop();
+    mMemType.Pop();
+    mMainMemFlags.Pop();
+    ASYNCSYS_StartLoad();
+}
+#endif
 
