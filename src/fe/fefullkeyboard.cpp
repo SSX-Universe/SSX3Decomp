@@ -973,7 +973,10 @@ void cKeyboardPopup::updateViewable(bool flag)
             setScale(text);
             text->getFont()->textExtent(mszViewableString, &rect, false);
         }
-        while (rect.W < mvSizeEnter.x - mvSizeCursor.x && miViewableEndIndex < miMaxCharacters) {
+        while (rect.W < mvSizeEnter.x - mvSizeCursor.x) {
+            if (miViewableEndIndex >= miMaxCharacters) {
+                break;
+            }
             miViewableEndIndex++;
             length = miViewableEndIndex - miViewableStartIndex;
             strncpy(mszViewableString, &mszEditString[miViewableStartIndex], length);
