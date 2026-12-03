@@ -1,6 +1,8 @@
 #include "common.h"
 #include "network/dsockchannel.h"
 #include "netgameutil.h"
+#include "dirtysock.h"
+#include "realmem.h"
 #include <stdio.h>
 
 INCLUDE_ASM("network/dsockchannel", __13cDSockChannel);
@@ -23,9 +25,49 @@ cDSockChannel::~cDSockChannel()
 }
 #endif
 
-INCLUDE_ASM("network/dsockchannel", func_00256730);
+INCLUDE_ASM("network/dsockchannel", readPacket__13cDSockChannelPvi);
+#ifdef SKIP_ASM
+// Takes the next data packet (kind 5) that fits; any other kind marks a packet error.
+int cDSockChannel::readPacket(void* data, int size)
+{
+    unsigned char packet[0x104];
+    if (mState == 2) {
+        while (func_003E6B10(mGameLink, packet, 1) > 0) {
+            if (packet[2] == 5) {
+                if (packet[3] != 0 && packet[3] <= size) {
+                    MEM_copy(data, &packet[4], packet[3]);
+                    return packet[3];
+                }
+            } else {
+                mPacketError = true;
+                break;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("network/dsockchannel", func_002567E0);
+INCLUDE_ASM("network/dsockchannel", writePacket__13cDSockChannelPCvi);
+#ifdef SKIP_ASM
+int cDSockChannel::writePacket(const void* data, int size)
+{
+    unsigned char packet[0x104];
+    if (mState != 2) {
+        return 0;
+    }
+    if (mError || size <= 0) {
+        return 0;
+    }
+    packet[2] = 5;
+    packet[3] = size;
+    MEM_copy(&packet[4], data, size);
+    if (func_003E6C80(mGameLink, packet, 1) > 0) {
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("network/dsockchannel", listen__13cDSockChannelPcUs);
 #ifdef SKIP_ASM
