@@ -15,6 +15,13 @@ cLocaleFile::~cLocaleFile()
 #endif
 
 INCLUDE_ASM("util/localefile", func_002C6DC0__11cLocaleFileUi);
+#ifdef SKIP_ASM
+// Converts a hash entry ID through the library's table (func_003DBB68 on the string table data).
+unsigned int cLocaleFile::func_002C6DC0(unsigned int id)
+{
+    return func_003DBB68(mpStringTableData, id);
+}
+#endif
 
 INCLUDE_ASM("util/localefile", func_002C6DE0);
 
