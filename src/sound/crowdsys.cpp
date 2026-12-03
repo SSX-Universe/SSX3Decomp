@@ -78,11 +78,10 @@ tUnknownCrowdInstance::tUnknownCrowdInstance()
         mSlots[i].mSound = 0;
     }
     for (int j = 0; j < 3; j++) {
-        tUnknownCrowdEntry& entry = mEntries[j];
-        entry.mIndex = j;
-        entry.Unknown00 = -1;
-        entry.mHandle = -1;
-        entry.mRefCount = 0;
+        mEntries[j].mIndex = j;
+        mEntries[j].Unknown00 = -1;
+        mEntries[j].mHandle = -1;
+        mEntries[j].mRefCount = 0;
     }
 }
 #endif
