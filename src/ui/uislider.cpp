@@ -13,6 +13,13 @@
 #include "ui/uistate.h"
 
 INCLUDE_ASM("ui/uislider", _$_9cUISlider);
+#ifdef SKIP_ASM
+cUISlider::~cUISlider()
+{
+    delete mpObjBackground;
+    delete mpObjKnob;
+}
+#endif
 
 INCLUDE_ASM("ui/uislider", setUIData__9cUISliderP13tUIBaseObject);
 #ifdef SKIP_ASM
