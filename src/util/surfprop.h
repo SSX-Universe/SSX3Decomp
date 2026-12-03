@@ -70,4 +70,25 @@ struct tSurfData {
     /* 0x90 */ t2Vector SlipFriction[4]; // PSP name
 };
 
+// Each surface's slip friction curve (four t2Vector points; PSP tunable names, one namespace per surface).
+namespace Snow_Packed { extern t2Vector* PackedSlipFriction; }
+namespace Snow_Loose { extern t2Vector* LooseSlipFriction; }
+namespace Snow_Powder { extern t2Vector* PowderSlipFriction; }
+namespace Snow_DeepPowder { extern t2Vector* DeepPowderSlipFriction; }
+namespace Ice_Surface { extern t2Vector* IceSlipFriction; }
+namespace Water_Surface { extern t2Vector* WaterSlipFriction; }
+namespace Slush_Surface { extern t2Vector* SlushSlipFriction; }
+namespace Rock_Surface { extern t2Vector* RidableRockSlipFriction; }
+namespace Rock_WipeOut { extern t2Vector* WipeoutRockSlipFriction; }
+namespace Gravel_Surface { extern t2Vector* GravelSlipFriction; }
+namespace Wood_Surface { extern t2Vector* WoodSlipFriction; }
+namespace Metal_Surface { extern t2Vector* MetalSlipFriction; }
+namespace Glass_Surface { extern t2Vector* IceSlipFriction; }
+namespace Sand_Surface { extern t2Vector* SandSlipFriction; }
+namespace Impassable { extern t2Vector* ImpassableSlipFriction; }
+namespace BlackIce { extern t2Vector* BlackIceSlipFriction; }
+namespace Grass { extern t2Vector* GrassSlipFriction; }
+namespace Pavement { extern t2Vector* PavementSlipFriction; }
+namespace Concrete { extern t2Vector* ConcreteSlipFriction; }
+
 #endif /* UTIL_SURFPROP_H */
