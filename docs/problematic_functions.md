@@ -959,6 +959,12 @@ unsigned char (all four declarations say int).
 Event 9 on the CPU-riders list box: retail stores the entry into D_004A4E8C and then loads newRace's vtable for
 submit(); ours loads the vtable first (v0/v1 swapped). Tried an int local for the count, submit through a
 cBEInterface cast and through a second local.
+## fe/festatenetchallenge: `func_001AEC60__22cFEStateChallengePopupb` (87.36%)
+
+Each "option allowed and ranked" flag passed to setStatic: retail loads the vtable slot first and builds the flag
+with branches into a3 (0, then 1 when both are non-zero); ours computes it with `sltu` and no a3. Tried `&&` with
+ranked as int and as bool (getIsRankedGame), `? true : false`, `ranked != 0`, and an explicit `bool open` local
+with an if (68%).
 
 ## fe/festatenetchallenge: `func_001B35B0__16cFEStateChatRoomP8cUIStateUi` (98.77%)
 
