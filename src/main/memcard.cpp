@@ -622,7 +622,9 @@ void cMCOverlayManager::func_0023E8A0(bool proceed)
         }
         else
         {
-            if (mState != kMCOverlay_NoCardsError)
+            // As a bool local: retail tests it with xori/beqz rather than li/beq.
+            bool already = mState == kMCOverlay_NoCardsError;
+            if (!already)
             {
                 SetState(kMCOverlay_NoCardsError);
             }
