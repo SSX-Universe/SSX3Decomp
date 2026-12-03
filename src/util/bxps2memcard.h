@@ -168,7 +168,7 @@ public:
     /* 0x0024 */ int SaveDataSize;
     /* 0x0028 */ int Unknown0028;
     /* 0x002C */ char* TransferData;
-    /* 0x0030 */ int Unknown0030;
+    /* 0x0030 */ void* Unknown0030; // a buffer the destructor frees (MEM_free)
     /* 0x0034 */ int Unknown0034;
     /* 0x0038 */ int Unknown0038;
     /* 0x003C */ int Unknown003C;

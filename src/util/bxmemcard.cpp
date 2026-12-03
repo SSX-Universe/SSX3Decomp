@@ -11,6 +11,15 @@ cPS2MemCard::cPS2MemCard()
 #endif
 
 INCLUDE_ASM("util/bxmemcard", _$_11cPS2MemCard);
+#ifdef SKIP_ASM
+cPS2MemCard::~cPS2MemCard()
+{
+    CleanUp();
+    if (Unknown0030) {
+        MEM_free(Unknown0030);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxmemcard", Init__11cPS2MemCard);
 #ifdef SKIP_ASM
