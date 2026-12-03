@@ -535,4 +535,46 @@ void SphereTree::purgeCache()
 #endif
 
 INCLUDE_ASM("intersect/tree", AllocBuf__10SphereTreeP12tSphTreeInfo);
+#ifdef SKIP_ASM
+// Returns the tree's unpacked bits from the cache (the small one, or the big one for deep trees), unpacking it
+// into the next buffer round-robin when its last buffer has been reused.
+unsigned char* SphereTree::AllocBuf(tSphTreeInfo* info)
+{
+    int treeID = info->treeID;
+    int* last = &info->lastBufID;
+    if (info->depth < bigBufDepth) {
+        if (bufID[*last] == treeID) {
+            return buffers[*last];
+        }
+        for (int i = 0; i < bufNum; i++) {
+            if (bufID[i] == treeID) {
+                *last = i;
+                return buffers[i];
+            }
+        }
+        sphTreeUnRLE(buffers[bufPtr], info->cmpTree);
+        bufID[bufPtr] = treeID;
+        *last = bufPtr;
+        bufPtr++;
+        bufPtr %= bufNum;
+        return buffers[*last];
+    } else {
+        if (bigBufID[*last] == treeID) {
+            return bigBuffers[*last];
+        }
+        for (int i = 0; i < bigBufNum; i++) {
+            if (bigBufID[i] == treeID) {
+                *last = i;
+                return bigBuffers[i];
+            }
+        }
+        sphTreeUnRLE(bigBuffers[bigBufPtr], info->cmpTree);
+        bigBufID[bigBufPtr] = treeID;
+        *last = bigBufPtr;
+        bigBufPtr++;
+        bigBufPtr %= bigBufNum;
+        return bigBuffers[*last];
+    }
+}
+#endif
 

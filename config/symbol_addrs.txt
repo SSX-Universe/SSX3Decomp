@@ -8266,6 +8266,7 @@ ApplyOffset__16cRiderSphereTreeRC8t4Vector = 0x00329B40; //type:func
 GetMaskBoundBox__C16cRiderSphereTreeR8t4VectorT1 = 0x00329DC8; //type:func
 IsRiderCollision__16cRiderSphereTreeRC16cRiderSphereTreeR8t4VectorT2 = 0x00329F98; //type:func
 func_0032B460__Fv = 0x0032B460; //type:func
+sphTreeUnRLE__FPUcT0 = 0x0032B620; //type:func
 gIsPointInsideTri__FRC8t4VectorN30f = 0x0032B6A8; //type:func
 IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfR8t2VectorP8tIntHint = 0x0032B6E0; //type:func
 IsMeshInt__19cWorldIntersectTypeP14tPolyModelMeshbP14tIntersectInfoi = 0x0032C0F8; //type:func
