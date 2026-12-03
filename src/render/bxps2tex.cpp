@@ -4,6 +4,7 @@
 #include "realmem.h"
 #include "eekernel.h"
 #include "eamath.h"
+#include "render/ps2scratchpad.h"
 
 // A texture memory DMA packet (0x22 quadwords).
 extern char D_0044B200[];
@@ -1153,7 +1154,92 @@ void cPS2TexMan::func_003684F0(int id, unsigned long*& chain, unsigned long*& pa
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00368660);
+INCLUDE_ASM("render/bxps2tex", func_00368660__10cPS2TexManiiiRPUlRPc);
+#ifdef SKIP_ASM
+// For each of the two textures (GS contexts 1 and 2) not in GS memory, takes a block (protecting the other
+// texture) and queues the pixel upload, and likewise for a palette not in GS memory. When nothing was uploaded
+// a no-op DMA tag goes into the chain instead. Then adds each texture's register settings.
+void cPS2TexMan::func_00368660(int id, int otherId, int level, unsigned long*& chain, char*& upload)
+{
+    unsigned long* cur = chain;
+    tPS2TexInfo* infos[2];
+    if (id < 0 && otherId < 0) {
+        return;
+    }
+    infos[0] = id >= 0 ? TexSlots[id].Info : 0;
+    infos[1] = otherId >= 0 ? TexSlots[otherId].Info : 0;
+    int sent = 0;
+    unsigned long* packet = 0;
+    for (int k = 0; k < 2; k++) {
+        int slot = otherId;
+        if (k == 0) {
+            slot = id;
+        }
+        if (slot < 0) {
+            continue;
+        }
+        int other = id;
+        if (k == 0) {
+            other = otherId;
+        }
+        tPS2TexInfo* info = TexSlots[slot].Info;
+        tUnknownTexMemMan* mem;
+        int shift;
+        if (info->Unknown0C == 9) {
+            mem = &mTexMem2;
+            shift = 2;
+        } else {
+            mem = &mTexMem;
+            shift = 0;
+        }
+        if (info->Unknown28[0] < 0) {
+            Unknown1F4C[k] = -1;
+            int block = mem->func_00366CE0(info->Unknown14, slot, other, level, true);
+            tUnknownTexBlock* node = &mem->mBlocks[block];
+            int flags = node->mFlags;
+            info->mBlock[0] = block;
+            info->Unknown28[0] = (flags >> 8) << shift;
+            if (packet == 0) {
+                packet = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(upload, -1, 0));
+            }
+            func_00368170(slot, cur, packet);
+            sent = 1;
+        }
+        if (info->mClut != 0 && info->Unknown28[1] < 0) {
+            Unknown1F54 = -1;
+            int block = mTexMem.func_00366CE0(static_cast<unsigned int>(info->Unknown0C - 11) < 2 ? 0x100 : 0x400,
+                                              slot, other, level, false);
+            int* nodeFlags = &mTexMem.mBlocks[block].mFlags;
+            int flags = *nodeFlags | 4;
+            *nodeFlags = flags;
+            info->mBlock[1] = block;
+            info->Unknown28[1] = flags >> 8;
+            if (packet == 0) {
+                packet = reinterpret_cast<unsigned long*>(D_004A4474->func_0038F460(upload, -1, 0));
+            }
+            func_003684F0(slot, cur, packet);
+            sent = 1;
+        }
+    }
+    if (packet != 0) {
+        upload = D_004A4474->func_0038F668(reinterpret_cast<char*>(packet), 4);
+    }
+    if (!sent) {
+        cur[0] = 0x10000001;
+        cur[1] = 0;
+        cur[2] = 0;
+        cur[3] = 0x8800ul << 45;
+        cur += 4;
+    }
+    if (id >= 0) {
+        func_00368970(id, 0, cur);
+    }
+    if (otherId >= 0) {
+        func_00368970(otherId, 1, cur);
+    }
+    chain = cur;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_00368970__10cPS2TexManiiRPUl);
 #ifdef SKIP_ASM
@@ -1268,4 +1354,13 @@ void cPS2TexMan::func_00369130(int id, int mmin, int mmag, int l, int k)
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_003691B0__10cPS2TexManii);
+#ifdef SKIP_ASM
+// Sets the texture function (GS TEX0 TFX) of a texture.
+void cPS2TexMan::func_003691B0(int id, int tfx)
+{
+    if (id != -1) {
+        TexSlots[id].Info->mTex0.TFX = tfx;
+    }
+}
+#endif
 
