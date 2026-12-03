@@ -24,6 +24,7 @@ class cUberGrindControlState {
 public:
     void loseFocus(eControlState next) {} // empty on the PS2: no out-of-line copy
     void setCurrentGrind(int grind) { CurrentGrind = grind; }
+    int getCurrentGrind() const { return CurrentGrind; }
 
     /* 0x00 */ int GrindState; // eGrindState in the PSP build
     /* 0x04 */ int CurrentGrind;

@@ -1525,3 +1525,15 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
   stack vtable copies), which adds two short-loop nops on our side. Also, retail stores -1 to SplineID (0xD4) twice: the
   PSP tResourceID() sets m_ID = -1 while ours is empty. Making it -1 here gives only 85.44%, so it is left alone (that
   header is project-wide).
+
+## ai/motion/railslidemotion: checkTerrainCollisions__16cRailslideMotion (98.51%)
+
+- **Best:** 98.51% (`scripts/check_func.py ai/motion/railslidemotion checkTerrainCollisions__16cRailslideMotion`).
+- **Differs:** same size, logic, calls and constants; only the stack slots of the stuck-rider block differ. When the
+  front is not straight into the terrain, retail builds the slid direction with its temporaries at 0x3D0-0x400
+  (Inorm*into at 0x3E0, front - that at 0x3D0, the normalised direction at 0x3F0); ours puts the named locals at
+  0x3D0/0x3E0, and retail keeps the rider pointer in a register across both branches where we reload it.
+- **Tried:** a single expression (97.80%), named along/normal/dir locals (98.12%), a local only in the first branch
+  (98.28%), a ternary for the stuck velocity (95.47%). The PSP keeps getFront() in a const reference and copies
+  Inorm*into into a named vector (kept here).
+
