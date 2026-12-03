@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,905 | 58.95% |
-| Partial | 310 | 2.05% |
-| Not started | 5,892 | 39.00% |
+| Matching | 8,917 | 59.03% |
+| Partial | 311 | 2.06% |
+| Not started | 5,879 | 38.92% |
 | **Total** | **15,107** | |
 
-Code matched: 1,513,616 of 3,330,616 bytes (45.45%).
+Code matched: 1,522,592 of 3,330,616 bytes (45.72%).
 
 ## Per-file summary
 
@@ -38,13 +38,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 84 | 9 | 12 | 105 |
 | `main/gamerender` | 93 | 0 | 3 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
+| `fe/festatenetmainmenu` | 81 | 7 | 0 | 88 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `sound/musicsys` | 80 | 1 | 4 | 85 |
 | `sound/ssxAudio` | 74 | 5 | 4 | 83 |
 | `main/visualeffectsmenu` | 76 | 0 | 4 | 80 |
-| `fe/festatenetmainmenu` | 70 | 5 | 13 | 88 |
 | `render/ps2graphicsman` | 68 | 7 | 55 | 130 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `fe/festatenetchallenge` | 70 | 4 | 5 | 79 |
@@ -137,7 +137,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 20 | 0 | 1 | 21 |
 | `object/crowdman3d` | 17 | 3 | 2 | 22 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
-| `visualfx/splashfx` | 13 | 7 | 0 | 20 |
+| `visualfx/splashfx` | 14 | 6 | 0 | 20 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
@@ -26512,7 +26512,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-70 matching, 5 partial, 13 not started (88 total)
+81 matching, 7 partial, 0 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26523,6 +26523,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPopupInfo::~cPopupInfo(void)` | Matching | 100.00% | 48 |
 | `cFEStateStats::func_001C4B78(int)` | Matching | 99.88% | 32 |
 | `cFEStateNetQuickMessages::func_001C2468(int)` | Matching | 99.84% | 272 |
+| `cFEStateNetQuickPlayPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.78% | 632 |
 | `cFEStateStats::func_001C49C8` | Matching | 99.72% | 432 |
 | `cFEStateOnlineAgreement::onUpdate` | Matching | 99.71% | 136 |
 | `cFEStateOnlineMainMenu::func_001C0138(cUIState *, unsigned int)` | Matching | 99.68% | 224 |
@@ -26533,27 +26534,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetNews::onCreateScreen` | Matching | 99.61% | 112 |
 | `cFEStateNetQuickMessages::func_001C2C50(cUIState *, unsigned int)` | Matching | 99.60% | 200 |
 | `cFEStateStats::func_001C4F58(char *, int)` | Matching | 99.56% | 192 |
+| `cFEStateStats::func_001C3310` | Partial | 99.55% | 608 |
 | `cFEStateOnlineAgreement::~cFEStateOnlineAgreement(void)` | Matching | 99.55% | 88 |
 | `cFEStateNetNews::onWidgetCreate(cUIThing *)` | Matching | 99.55% | 88 |
 | `cFEStateOnlineAgreement::onCreateScreen` | Matching | 99.47% | 152 |
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(cUIEngine *)` | Matching | 99.44% | 72 |
 | `cFEStateOnlineAgreement::onWidgetCreate(cUIThing *)` | Matching | 99.44% | 72 |
+| `cFEStateStats::func_001C3EE8(int)` | Matching | 99.41% | 1616 |
 | `cFEStateNetSSXWorld::cFEStateNetSSXWorld(cUIEngine *)` | Matching | 99.38% | 64 |
 | `cFEStateNetQuickMessages::cFEStateNetQuickMessages(cUIEngine *)` | Matching | 99.38% | 64 |
 | `cFEStateNetNews::cFEStateNetNews(cUIEngine *)` | Matching | 99.38% | 64 |
+| `cFEStateOnlineAgreement::onGainTransition(bool)` | Matching | 99.33% | 448 |
+| `cFEStateStats::onWidgetCreate(cUIThing *)` | Matching | 99.16% | 952 |
+| `cFEStateNetQuickPlayPopup::func_001C17F8(bool)` | Matching | 99.14% | 464 |
 | `cFEStateStats::func_001C47A8` | Matching | 99.04% | 544 |
 | `cFEStateOnlineAgreement::func_001DE868(cUIState *)` | Matching | 98.95% | 152 |
+| `cFEStateNetSSXWorld::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.92% | 592 |
 | `cFEStateNetNews::func_001DE868(cUIState *)` | Matching | 98.91% | 184 |
 | `cFEStateNetQuickMessages::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.90% | 728 |
 | `cFEStateNetQuickPlayPopup::func_001DE868(cUIState *)` | Matching | 98.89% | 216 |
 | `cFEStateNetSSXWorld::func_001DE868(cUIState *)` | Matching | 98.89% | 216 |
 | `cFEStateNetQuickMessages::func_001DE868(cUIState *)` | Matching | 98.89% | 216 |
 | `cFEStateStats::func_001DE868(cUIState *)` | Matching | 98.87% | 248 |
+| `cFEStateOnlineMainMenu::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.87% | 712 |
+| `cFEStateOnlineAgreement::func_001C0540` | Matching | 98.81% | 1256 |
+| `cFEStateNetQuickPlayPopup::onWidgetCreate(cUIThing *)` | Matching | 98.75% | 864 |
 | `cFEStateStats::func_001C4538(bool)` | Matching | 98.72% | 624 |
 | `cFEStateStats::func_001C4D28` | Matching | 98.56% | 280 |
 | `cFEStateStats::func_001C4E40` | Matching | 98.56% | 280 |
+| `cFEStateNetQuickPlayPopup::func_001A8E40(int, void *)` | Matching | 98.54% | 384 |
 | `cFEStateStats::onInputAlways(cUIInput *)` | Matching | 98.44% | 256 |
 | `cFEStateNetNews::onGainTransition(bool)` | Matching | 98.19% | 376 |
+| `cFEStateOnlineAgreement::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.18% | 352 |
 | `cFEStateNetQuickMessages::func_001C2A18` | Partial | 98.16% | 304 |
 | `cFEStateNetQuickMessages::onWidgetCreate(cUIThing *)` | Matching | 97.97% | 296 |
 | `cFEStateNetQuickPlayPopup::func_001C1B88(cUIState *, unsigned int)` | Matching | 97.80% | 200 |
@@ -26581,6 +26593,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetNews::cFEStateNetNews(void)` | Matching | 93.12% | 64 |
 | `cFEStateNetQuickMessages::func_001C2578(cUIText *, char const *)` | Partial | 93.11% | 456 |
 | `cPopupInfo::cPopupInfo(void)` | Matching | 92.86% | 56 |
+| `cFEStateStats::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 90.34% | 1792 |
 | `cFEStateOnlineMainMenu::func_001C0218(cUIState *, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateOnlineAgreement::func_001A8E40(int, void *)` | Matching | 87.50% | 32 |
 | `cFEStateNetSSXWorld::onUpdate` | Matching | 87.50% | 32 |
@@ -32930,7 +32943,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/splashfx`
 
-13 matching, 7 partial, 0 not started (20 total)
+14 matching, 6 partial, 0 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32942,7 +32955,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplashManager::AddCrystal(t2Vector const &, int)` | Matching | 99.91% | 360 |
 | `cSplashManager::ReportImpactLocal(float, t4Vector const &)` | Matching | 99.90% | 208 |
 | `cSplashManager::AddSplashes` | Matching | 99.89% | 440 |
-| `tCrystal::init(t2Vector, int)` | Partial | 99.85% | 704 |
+| `tCrystal::init(t2Vector, int)` | Matching | 99.87% | 704 |
 | `tDrop::update(float)` | Partial | 99.46% | 1056 |
 | `tCrystal::update(float)` | Partial | 99.45% | 1000 |
 | `tDrop::init(t2Vector, t2Vector const &)` | Matching | 99.25% | 632 |
