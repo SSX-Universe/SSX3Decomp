@@ -4,6 +4,7 @@
 #include "common.h"
 #include "vector.h"
 #include "util/menu.h"
+#include "argb.h"
 
 struct tHaloRecord;
 
@@ -19,26 +20,42 @@ struct tViewInfo {
     /* 0x58 */ float mZFar;
 };
 
-// A view's sun halo (PSP name; visualfx/sunfx). Size 0x210 on the PS2.
-class cSunHalo {
-public:
-    void Render(tViewInfo& viewInfo, int view);
-    void Process(tViewInfo& viewInfo, int view);
-
-    /* 0x000 */ char Unknown000[0x210];
-};
-
 // One queued halo. Size 0x30 on the PS2 (the PSP cHalo is 0x38, with two more words at the end).
 struct cLightHalo {
+    cLightHalo(); // out of line and empty
     void Render(int view);                // PSP name
     void Process(tViewInfo& viewInfo);    // PSP name
 
-    /* 0x00 */ char Unknown00[0x20]; // mZRect, mZSRect
+    /* 0x00 */ tRect mZRect;  // PSP names: the 16x16 box around the halo
+    /* 0x10 */ tRect mZSRect; // the same box kept inside the viewport, where the Z buffer is sampled
     /* 0x20 */ tHaloRecord* mpHalo;
     /* 0x24 */ float mZDist;
     /* 0x28 */ float mAngle;
     /* 0x2C */ unsigned short mbOnScreen;
     /* 0x2E */ unsigned short mbRequestZSample;
+};
+
+// One flare of the sun halo (PSP name and members). Size 0x1C on the PS2: the PSP's is 0x20.
+struct tSunLens {
+    /* 0x00 */ int mType;      // which flare texture
+    /* 0x04 */ float mPosition; // along the line from the sun through the screen centre
+    /* 0x08 */ float mScale;
+    /* 0x0C */ tARGB mColor;
+};
+
+// A view's sun halo (PSP name and members; visualfx/sunfx). Size 0x210 on the PS2.
+class cSunHalo : public cLightHalo {
+public:
+    cSunHalo();
+    void InitLens();
+    void RenderLens(tViewInfo& viewInfo);
+    void Render(tViewInfo& viewInfo, int view);
+    void Process(tViewInfo& viewInfo, int view);
+
+    /* 0x030 */ tSunLens mSunLens[16];
+    /* 0x1F0 */ t4Vector mScreenPosition;
+    /* 0x200 */ int mNumLens;
+    /* 0x204 */ float mfOcclude;
 };
 
 // Draws the lens halos. Only the members used by decompiled code are declared.

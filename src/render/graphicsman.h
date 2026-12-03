@@ -360,8 +360,10 @@ public:
     // calls this one, which takes no offset vector).
     virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,
                                  float taperStart, float taperStep);
-    virtual void UnknownVirtual91();
-    virtual void UnknownVirtual92();
+    // slots 91 and 92 (PSP names and order, after RenderBoardWakeWithOffset): nonzero when a point is outside the
+    // view, and a point's screen position (cSunHalo::Process).
+    virtual int GetOutCode(const t4Vector& pos);
+    virtual t4Vector GetScreenCoord(const t4Vector& pos);
     // slot 93 (PSP name): how a box under a transform is clipped; 1 means it is entirely outside the view.
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform);
     virtual void UnknownVirtual94();
