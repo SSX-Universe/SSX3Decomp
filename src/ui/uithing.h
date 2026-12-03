@@ -153,6 +153,17 @@ public:
     // The PSP build has mHashName at 0x3C.
     // Size 4.
     struct tAttrThing {
+        // The default attributes: visible, active and enabled, pivot 9 (PSP statement order).
+        tAttrThing()
+        {
+            mOrientation = 1;
+            mWrap = 0;
+            mCached = mFocused = mStatic = mLayer = 0;
+            mEnabled = 1;
+            mActive = mVisible = 1;
+            mPivot = 9;
+        }
+
         unsigned int mOrientation : 1;
         unsigned int mActive : 1;
         unsigned int mCached : 1;
