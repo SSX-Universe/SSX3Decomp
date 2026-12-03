@@ -28,6 +28,9 @@ public:
     tDataInstanceInfo* AttachDataFromBigfile(void* data, tDataInstanceInfo* instance);
     tDataInstanceInfo* GetEmptyInstance();
     void* DetachData(void* data);
+    // PSP names; handle is what AttachData returned.
+    const void* GetData(void* handle);
+    void GetDataUserData(void* handle, void*& userData1, void*& userData2);
     void AddToEmptyInstanceList(tDataInstanceInfo* instance);
 
     /* 0x0 */ int mMaxDataInstances;

@@ -83,9 +83,25 @@ void cDataManager::DetachAll()
 }
 #endif
 
-INCLUDE_ASM("scripter/datamanager", func_00275B78);
+INCLUDE_ASM("scripter/datamanager", GetData__12cDataManagerPv);
+#ifdef SKIP_ASM
+// The data of the instance AttachData returned (PSP name).
+const void* cDataManager::GetData(void* handle)
+{
+    return static_cast<tDataInstanceInfo*>(handle)->pData;
+}
+#endif
 
-INCLUDE_ASM("scripter/datamanager", func_00275B80);
+INCLUDE_ASM("scripter/datamanager", GetDataUserData__12cDataManagerPvRPvT2);
+#ifdef SKIP_ASM
+// The user data OnAttachData gave the instance (PSP name).
+void cDataManager::GetDataUserData(void* handle, void*& userData1, void*& userData2)
+{
+    tDataInstanceInfo* instance = static_cast<tDataInstanceInfo*>(handle);
+    userData1 = instance->pUserData1;
+    userData2 = instance->pUserData2;
+}
+#endif
 
 INCLUDE_ASM("scripter/datamanager", AttachDataFromBigfile__12cDataManagerPvP17tDataInstanceInfo);
 #ifdef SKIP_ASM
