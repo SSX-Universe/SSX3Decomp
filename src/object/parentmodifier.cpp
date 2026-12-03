@@ -211,4 +211,13 @@ cAvaSplineModifier::cAvaSplineModifier(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("object/parentmodifier", __18cAvaSplineModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cAvaSplineModifier::cAvaSplineModifier(cBxReplayFrame* frame)
+{
+    Instance = frame->readReplayInstance();
+    // The saved state: BoundBox, Radius and Unknown34 (the PSP's cAvaSplineModifierState).
+    frame->read(reinterpret_cast<char*>(&BoundBox), 0x30);
+    cObjectInterface::getAvaSplineTransform(Instance, Transform);
+}
+#endif
 
