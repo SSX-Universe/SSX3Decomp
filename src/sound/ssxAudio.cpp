@@ -1322,16 +1322,15 @@ INCLUDE_ASM("sound/ssxAudio", GetClosestCamera__9cSSXAudioP8t4Vector);
 // The view whose camera is nearer to position.
 int cSSXAudio::GetClosestCamera(t4Vector* position)
 {
-    if (GetNumViews() < 2) {
-        return 0;
+    if (GetNumViews() >= 2) {
+        t4Vector toFirst = GetCameraPos(0) - *position;
+        t4Vector toSecond = GetCameraPos(1) - *position;
+        if (toFirst * toFirst < toSecond * toSecond) {
+            return 0;
+        }
+        return 1;
     }
-    t4Vector toFirst = GetCameraPos(0) - *position;
-    t4Vector toSecond = GetCameraPos(1) - *position;
-    int closest = 0;
-    if (!(toFirst * toFirst < toSecond * toSecond)) {
-        closest = 1;
-    }
-    return closest;
+    return 0;
 }
 #endif
 
