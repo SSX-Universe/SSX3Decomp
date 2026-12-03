@@ -16,6 +16,7 @@ public:
     int size();
     cListNode* first();
     cListNode* func_00397858(); // the last node (no PSP name; see docs/unnamed_symbols.md)
+    cListNode* func_003978E8(); // always 0; no callers (no PSP name; see docs/unnamed_symbols.md)
     void* traverseFlat(cListOperator* op);
     void* traverseRecurse(cListOperator* op);
     void clear();

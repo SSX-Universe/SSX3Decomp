@@ -3,6 +3,7 @@
 #include "asyncfile.h"
 #include "bx/memman.h"
 #include "dnas.h"
+#include "netconn.h"
 #include "realmem.h"
 #include "ustr.h"
 #include <string.h>
@@ -67,7 +68,7 @@ void tUnknownDNASAuth::func_002562D0()
     Param.Unknown68 = 0;
     Param.Key = D_004A2ED8;
     Param.Unknown60 = sizeof(D_004A2ED8);
-    strcpy(Param.Unknown74, func_003F3F78());
+    strcpy(Param.Unknown74, NetConnMAC());
     strcpy(Param.Unknown84, "SLUS_20772");
     Param.Unknown94 = 0;
     Param.Unknown98 = Unknown20;
