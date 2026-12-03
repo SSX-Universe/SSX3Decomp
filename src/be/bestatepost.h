@@ -13,6 +13,12 @@ public:
     virtual cBEInterface* getInterface(eBE_Interface kind);
     virtual void onExit();
     virtual void onEnter();
+    // Deletes the state object (PSP name; emitted by #pragma implementation).
+    virtual void purgeState()
+    {
+        delete instance;
+        instance = 0;
+    }
 
     static cBEPostRaceState* instance;
 };

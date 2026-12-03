@@ -4,10 +4,13 @@
 #endif
 #include "be/bestaterace.h"
 
-INCLUDE_ASM("be/bestaterace", func_0015C870);
+INCLUDE_ASM("be/bestaterace", purgeState__12cBERaceState);
+#ifdef SKIP_ASM
+// Emitted by #pragma implementation (inline in be/bestaterace.h).
+#endif
 
 INCLUDE_ASM("be/bestaterace", __12cBERaceState);
 #ifdef SKIP_ASM
-// Emitted by #pragma implementation (inline in be/bestaterace.h).
+// The out-of-line copy of the inline in be/bestaterace.h (#pragma implementation).
 #endif
 

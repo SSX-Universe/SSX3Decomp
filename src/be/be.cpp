@@ -45,9 +45,9 @@ INCLUDE_ASM("be/be", purgeBE__3cBE);
 void cBE::purgeBE()
 {
     delete library;
-    aBEState[0]->func_0015C8B0();
-    aBEState[1]->func_0015C8B0();
-    aBEState[2]->func_0015C8B0();
+    aBEState[0]->purgeState();
+    aBEState[1]->purgeState();
+    aBEState[2]->purgeState();
     delete instance;
     instance = 0;
     BEInitialized = false;
