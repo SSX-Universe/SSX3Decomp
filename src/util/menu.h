@@ -406,7 +406,7 @@ public:
 
 // A page of menu items. Size 0x130; the vtable pointer is at 0x12C.
 // Virtual order confirmed by the PS2 calls: render at vtable+0x28, onGainFocus +0x30,
-// onLoseFocus +0x38, drawBox(rect, colour) +0x40.
+// onLoseFocus +0x38, drawBox(rect, colour) +0x40, drawBox(rect, focused) +0x48.
 class cMenu {
 public:
     cMenu();
@@ -418,6 +418,7 @@ public:
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
     virtual void drawBox(const tRect& rect, const tARGB& colour);
+    virtual void drawBox(const tRect& rect, bool focused);
 
     void preRender();
     void postRender();
@@ -428,7 +429,6 @@ public:
     int getFocus();
     cMenuItem* getItem(int index);
     cMenuItem* getFocusItem();
-    void drawBox(const tRect& rect, bool focused);
     void checkFocus();
     void renderUpArrow(const tRect& rect);
     void renderDownArrow(const tRect& rect);
