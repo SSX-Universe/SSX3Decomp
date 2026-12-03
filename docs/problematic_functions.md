@@ -1502,3 +1502,15 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
   the extra stores retail has.
 - **Tried:** calcVelFromAnim as an inline member (92.88%, but without those stores), the clip time in a local.
   Likely fix: a PS2 `tquat::invert() const` inline in include/vector.h returning a tQuaternion by value.
+
+## ai/motion/railslidemotion: checkTerrainCollisions__16cRailslideMotion (98.51%)
+
+- **Best:** 98.51% (`scripts/check_func.py ai/motion/railslidemotion checkTerrainCollisions__16cRailslideMotion`).
+- **Differs:** same size, logic, calls and constants; only the stack slots of the stuck-rider block differ. When the
+  front is not straight into the terrain, retail builds the slid direction with its temporaries at 0x3D0-0x400
+  (Inorm*into at 0x3E0, front - that at 0x3D0, the normalised direction at 0x3F0); ours puts the named locals at
+  0x3D0/0x3E0, and retail keeps the rider pointer in a register across both branches where we reload it.
+- **Tried:** a single expression (97.80%), named along/normal/dir locals (98.12%), a local only in the first branch
+  (98.28%), a ternary for the stuck velocity (95.47%). The PSP keeps getFront() in a const reference and copies
+  Inorm*into into a named vector (kept here).
+

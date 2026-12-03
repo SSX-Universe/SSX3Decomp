@@ -34,6 +34,7 @@ public:
     void Update(int numSpheres, const t4Vector* centres, const float* radii, const t4Vector& center, float radius);
     // Moves the bounding sphere and every collision sphere by an offset.
     void ApplyOffset(const t4Vector& offset);
+    void SetSphereMask(unsigned int mask) { sphMask = mask; }
     void ClearSphereMask() { sphMask = 0xFFFFFFFF; }
     // True when the two trees touch; fills the contact vector and position (PSP signature).
     bool IsRiderCollision(const cRiderSphereTree& other, t4Vector& direction, t4Vector& position);
