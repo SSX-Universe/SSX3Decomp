@@ -71,3 +71,27 @@ bool cUISlider::onInput(const cUIInput* input)
 #endif
 
 INCLUDE_ASM("ui/uislider", render2D__9cUISliderff);
+#ifdef SKIP_ASM
+// Draws the background, then the knob moved along it to the current value.
+void cUISlider::render2D(float x, float y)
+{
+    if (!mpObjBackground || !mpObjKnob) {
+        return;
+    }
+    float px = x + mPosition.x;
+    float py = y + mPosition.y;
+    mpObjBackground->render2D(px, py);
+    t3Vector start;
+    mpObjBackground->getPosition(start);
+    t3Vector backSize;
+    mpObjBackground->getSize(backSize);
+    t3Vector knobSize;
+    mpObjKnob->getSize(knobSize);
+    float width = backSize.x - knobSize.x;
+    t3Vector knobPos;
+    mpObjKnob->getPosition(knobPos);
+    knobPos.x = start.x + width / (mNumValues - 1.0f) * mValue;
+    mpObjKnob->setPosition(knobPos);
+    mpObjKnob->render2D(px, py);
+}
+#endif

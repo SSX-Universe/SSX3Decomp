@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,115 | 60.34% |
+| Matching | 9,116 | 60.34% |
 | Partial | 331 | 2.19% |
-| Not started | 5,661 | 37.47% |
+| Not started | 5,660 | 37.47% |
 | **Total** | **15,107** | |
 
-Code matched: 1,610,996 of 3,330,616 bytes (48.37%).
+Code matched: 1,611,340 of 3,330,616 bytes (48.38%).
 
 ## Per-file summary
 
@@ -337,6 +337,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `shape/cmn/unpackf` | 3 | 1 | 1 | 5 |
 | `ui/uiscrollbar` | 4 | 0 | 1 | 5 |
+| `ui/uislider` | 4 | 0 | 0 | 4 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
 | `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
@@ -355,7 +356,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
-| `ui/uislider` | 3 | 0 | 1 | 4 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `util/localefile` | 3 | 0 | 1 | 4 |
 | `visualfx/airstreamer` | 3 | 0 | 2 | 5 |
@@ -32223,11 +32223,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uislider`
 
-3 matching, 0 partial, 1 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUISlider::onInput(cUIInput const *)` | Matching | 99.99% | 328 |
+| `cUISlider::render2D(float, float)` | Matching | 98.84% | 344 |
 | `cUISlider::~cUISlider(void)` | Matching | 97.06% | 136 |
 | `cUISlider::setUIData(tUIBaseObject *)` | Matching | 92.86% | 56 |
 

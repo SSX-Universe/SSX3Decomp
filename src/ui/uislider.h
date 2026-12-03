@@ -12,6 +12,7 @@ public:
     virtual char getType();
     virtual void setUIData(tUIBaseObject* data);
     virtual bool onInput(const cUIInput* input);
+    virtual void render2D(float x, float y);
 
     int getValue() const { return mValue; } // PSP name
     void setValue(int value) { mValue = value; } // PSP name
