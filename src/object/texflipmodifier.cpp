@@ -27,7 +27,7 @@ cTexFlipModifier::cTexFlipModifier(const tAddTexFlipData& data, tInstanceRecord*
 }
 #endif
 
-INCLUDE_ASM("object/texflipmodifier", func_0035F1A8);
+INCLUDE_ASM("object/texflipmodifier", __16cTexFlipModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/texflipmodifier", setupTexFlip__16cTexFlipModifier);
 #ifdef SKIP_ASM

@@ -3,6 +3,15 @@
 #include "object/modifierblock.h"
 #include "object/movenode.h"
 #include "bx/replayframe.h"
+#include "bx/memman.h"
+#include "object/splinemodifier.h"
+#include "object/parentmodifier.h"
+#include "object/rollermodifier.h"
+#include "object/magnetmodifier.h"
+#include "object/avasplinemodifier.h"
+#include "object/physicsmodifier.h"
+#include "object/effectmodifier.h"
+#include "object/railmodifier.h"
 
 INCLUDE_ASM("object/modifierblock", __14tModifierBlock);
 #ifdef SKIP_ASM
@@ -446,4 +455,57 @@ void tModifierBlock::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/modifierblock", readFromReplayFrame__14tModifierBlockP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void tModifierBlock::readFromReplayFrame(cBxReplayFrame* data)
+{
+    tUnknownModifierBlockReplay state;
+    RootTransform = 0;
+    UVScroll = 0;
+    TexFlip = 0;
+    Physics = 0;
+    data->read(reinterpret_cast<char*>(&state), sizeof(state));
+    if (state.Flags & 1) {
+        if (state.TransformType == 1) {
+            RootTransform = new ("SplineModifier", 0x20000000, 0) cSplineModifier(data);
+        } else if (state.TransformType == 2) {
+            RootTransform = new ("SplineModifier", 0x20000000, 0) cMultiSplineModifier(data);
+        } else if (state.TransformType == 4) {
+            RootTransform = new ("ParentModifier", 0x20000000, 0) cParentModifier(data);
+        } else if (state.TransformType == 3) {
+            RootTransform = new ("PositionModifier", 0x20000000, 0) cPositionModifier(data);
+        } else if (state.TransformType == 5) {
+            RootTransform = new ("RollerModifier", 0x20000000, 0) cRollerModifier(data);
+        } else if (state.TransformType == 6) {
+            RootTransform = new ("MagnetModifier", 0x20000000, 0) cMagnetModifier(data);
+        } else if (state.TransformType == 7) {
+            RootTransform = new ("AvaSplineModifier", 0x20000000, 0) cAvaSplineModifier(data);
+        }
+    }
+    if (state.Flags & 2) {
+        UVScroll = new ("UVScrollModifier", 0x20000000, 0) cUVScrollModifier(data);
+    }
+    if (state.Flags & 4) {
+        TexFlip = new ("TexFlipModifier", 0x20000000, 0) cTexFlipModifier(data);
+    }
+    if ((state.Flags & 8) && state.PhysicsType == 1) {
+        Physics = new ("BoostModifier", 0x20000000, 0) cBoostModifier(data);
+    }
+    for (int i = 0; i < state.NumEffects; i++) {
+        cEffectLink* effect;
+        if (state.EffectTypes[i] == 1) {
+            effect = new ("ParticleModifier", 0x20000000, 0) cParticleModifier(data);
+        } else if (state.EffectTypes[i] == 2) {
+            effect = new ("DynamicParticleModifier", 0x20000000, 0) cDynamicParticleModifier(data);
+        } else if (state.EffectTypes[i] == 3) {
+            effect = new ("HaloModifier", 0x20000000, 0) cHaloModifier(data);
+        } else {
+            effect = 0;
+        }
+        Effect.append(effect);
+    }
+    for (int i = 0; i < state.NumRails; i++) {
+        Rail.append(new ("RailModifier", 0x20000000, 0) cRailModifier(data));
+    }
+}
+#endif
 
