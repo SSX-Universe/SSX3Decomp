@@ -50,7 +50,13 @@ bool cUIState::onScreenEvent(cUIScreen *, unsigned int)
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", func_003A5AE0);
+INCLUDE_ASM("ui/uistate", setParentState__8cUIStateP8cUIState);
+#ifdef SKIP_ASM
+void cUIState::setParentState(cUIState* parentState)
+{
+    mpParentState = parentState;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", getParentState__8cUIState);
 #ifdef SKIP_ASM
