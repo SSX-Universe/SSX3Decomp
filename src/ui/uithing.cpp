@@ -10,16 +10,6 @@ INCLUDE_ASM("ui/uithing", __8cUIThingP9cUIScreenP8cUIThing);
 cUIThing::cUIThing(cUIScreen* screen, cUIThing* parent)
     : mpAnim(0), mAnimPlaybackStatus(0)
 {
-    mAttr.mOrientation = 1;
-    mAttr.mWrap = false;
-    mAttr.mLayer = 0;
-    mAttr.mStatic = false;
-    mAttr.mFocused = false;
-    mAttr.mCached = false;
-    mAttr.mEnabled = true;
-    mAttr.mVisible = true;
-    mAttr.mActive = true;
-    mAttr.mPivot = 9;
     mMiscData = 0;
     mColour.A = 1.0f;
     mColour.R = 1.0f;
