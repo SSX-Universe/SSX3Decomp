@@ -4,6 +4,7 @@
 #include "common.h"
 #include "sound/soundsys.h"
 #include "sound/sndplayopts.h"
+#include "sound/asyncsys.h"
 
 struct t4Vector;
 
@@ -420,7 +421,10 @@ public:
     /* 0x5838 */ char Unknown5838[0x40]; // the attached audio bank's name (AttachAudioBank); emptied by InGameLoad
     /* 0x5878 */ int Unknown5878;
     /* 0x587C */ char Unknown587C[0x80]; // the WORLD banks' base path (InGameLoad, AttachAudioBank)
-    /* 0x58FC */ char Unknown58FC[0x90];
+    /* 0x58FC */ char Unknown58FC[0x80];
+    // Recently played one-shot sounds, five entries each: the instance, the handle, when it may play again,
+    // one more value and the mesh (PSP name).
+    /* 0x597C */ cCircBuffer mPlayHistory;
     /* 0x598C */ int Unknown598C; // the surface Surface() uses in motion state 4
     /* 0x5990 */ float mCarveAmount[6]; // descriptive name: each rider's smoothed edging + braking (by AI index)
     /* 0x59A8 */ char Unknown59A8[0x10];

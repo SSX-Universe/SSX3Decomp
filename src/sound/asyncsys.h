@@ -20,6 +20,31 @@ public:
     // Drops every entry.
     void Clear() { Tail = Head; }
 
+    // PSP inlines.
+    bool Empty() const { return Head == Tail; }
+    bool Full() const { return (Head + 1) % ArraySize == Tail; }
+    int Used() const { return (Head - Tail + ArraySize) % ArraySize; }
+    void Push(int value)
+    {
+        if (!Full()) {
+            Array[Head] = value;
+            if (++Head >= ArraySize) {
+                Head = 0;
+            }
+        }
+    }
+    // The entry index places after the oldest, or -1.
+    int Peek(int index) const
+    {
+        if (Empty()) {
+            return -1;
+        }
+        if (index >= Used()) {
+            return -1;
+        }
+        return Array[(Tail + index) % ArraySize];
+    }
+
     // PSP inline: removes and returns the oldest entry, or -1 when empty.
     int Pop()
     {
