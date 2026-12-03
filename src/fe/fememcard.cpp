@@ -21,6 +21,8 @@
 #include "be/beintoption.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "sound/musicsys.h"
+#include "sound/bankmanager.h"
 #include "realmem.h"
 #include "util/bxustr.h"
 #include "fe/felocale.h"
@@ -384,6 +386,47 @@ bool cFEMemCard::readDone()
 #endif
 
 INCLUDE_ASM("fe/fememcard", setSoundMode__10cFEMemCardUi);
+#ifdef SKIP_ASM
+// Same speaker-mode switch as cFEStateOptionsSound::setSoundMode.
+void cFEMemCard::setSoundMode(unsigned int mode)
+{
+    int audioMode;
+    switch (mode) {
+    case 1:
+        audioMode = 2;
+        break;
+    case 2:
+        audioMode = 0;
+        break;
+    case 3:
+        audioMode = 3;
+        break;
+    case 0:
+    default:
+        audioMode = 1;
+        break;
+    }
+    if (cAudioInterface::bxAudio()->GetStreamSys()->SetMode(static_cast<eSOUNDDEF_MODE>(audioMode))
+        == keSOUNDMANAGER_SETMODE_RESTART) {
+        float music = cAudioInterface::bxAudio()->func_00287670();
+        float sfx = cAudioInterface::bxAudio()->GetSFXVolume();
+        float character = cAudioInterface::bxAudio()->func_002876D0();
+        bool useDJSpeech = cAudioInterface::bxAudio()->mUseDJSpeech;
+        bool arcade = cAudioInterface::bxAudio()->mArcadeSFX;
+        int unknown = cAudioInterface::bxAudio()->GetMusicSys()->Unknown41C;
+        cAudioInterface::bxAudio()->FrontEndPurge();
+        SSXAUDIO_DeInit();
+        SSXAUDIO_Init(audioMode);
+        cAudioInterface::bxAudio()->func_00287410(static_cast<int>(music));
+        cAudioInterface::bxAudio()->SetSFXVolume(static_cast<int>(sfx));
+        cAudioInterface::bxAudio()->func_00287520(static_cast<int>(character));
+        cAudioInterface::bxAudio()->func_00287558(useDJSpeech);
+        cAudioInterface::bxAudio()->SetArcadeSFX(arcade);
+        cAudioInterface::bxAudio()->FrontEndLoad();
+        cAudioInterface::bxAudio()->GetMusicSys()->unknownSlot4(unknown);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackSaveSuccess__10cFEMemCard);
 #ifdef SKIP_ASM
