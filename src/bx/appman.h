@@ -13,7 +13,7 @@ class cAppModule;
 class cExecutionMan {
 public:
     cExecutionMan();
-    virtual ~cExecutionMan();
+    virtual ~cExecutionMan() {}
     virtual void init();
     virtual void purge();
     // Slots 4-14 of the retail vtable (0x0048DC30). PSP names; the PS2 build has fewer slots than the PSP
