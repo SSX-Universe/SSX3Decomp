@@ -113,7 +113,7 @@ public:
     static cMemCard* CreateInstance();
     static void DeleteInstance(cMemCard* pMemCard);
 
-    virtual ~cMemCard();
+    virtual ~cMemCard() {}
     virtual void Init();
     virtual void Update();
     virtual int GetDevice();
