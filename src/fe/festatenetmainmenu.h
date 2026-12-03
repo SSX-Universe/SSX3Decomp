@@ -69,16 +69,16 @@ public:
 
     void func_001C1B88(cUIState* popup, unsigned int event); // handles popup 0x82F (unnamed)
     void func_001C13E0(bool visible); // shows or hides the options text and its button icon (unnamed)
-    void func_001C17F8(int unknown); // unnamed
+    void func_001C17F8(bool isStatic); // sets the static flag of the 15 widgets (unnamed)
 
-    /* 0x6D0 */ char Unknown6D0[0x14];
+    /* 0x6D0 */ void* Unknown6D0[5]; // the entry data picked in each of the five list boxes, handed to the lobby manager
     /* 0x6E4 */ cUIThing* Unknown6E4; // hidden when popup 0x82F closes
     /* 0x6E8 */ int Unknown6E8; // counts down; reset to 30
     /* 0x6EC */ bool Unknown6EC; // while set, onUpdate counts Unknown6E8 down
-    /* 0x6F0 */ char Unknown6F0[0x4];
+    /* 0x6F0 */ int Unknown6F0;
     /* 0x6F4 */ cUIText* Unknown6F4; // the button text (kT_BTNOK)
-    /* 0x6F8 */ int Unknown6F8[10];
-    /* 0x720 */ int Unknown720[5];
+    /* 0x6F8 */ cUIThing* Unknown6F8[10]; // [0-4] the static texts, [5-9] the list boxes (ranked, race, big air, superpipe, slopestyle)
+    /* 0x720 */ cUIThing* Unknown720[5]; // the pairs
 };
 
 // "cFEStateNetSSXWorld", 0x6D0 bytes (no members of its own). Retail vtable 0x0046AA18.
@@ -149,7 +149,7 @@ public:
     virtual void updateSkip();
 
     void func_001C3310(); // unnamed; onWidgetMenu calls it on event 4
-    void func_001C3EE8(int unknown); // unnamed; onGainTransition calls it the first time
+    void func_001C3EE8(int mode); // switches the results screen to a mode: 0 overall, 1 race, 2 freestyle (unnamed)
     void func_001C4B78(int unknown); // unnamed
     void func_001C3D68(int index, int count); // places the slider along its box for entry index of count (unnamed)
     void func_001C4538(bool visible); // shows or hides the event and course widgets (unnamed)

@@ -1534,3 +1534,16 @@ when stepping (`v0 = *link; link = &v0->mHashLink`) and branches into the compar
 | be/beintnetwork | `func_0014EB08__19cBENetworkInterface` | 97.39% | equivalent | Swaps FastRecovery, StartFullBoost, StartingPoints and HeadStartSecs between Bragging[0] and [1] through a saved copy. Only the order of the last four stores (and their registers) differs; tried 14 statement orders. |
 | ui/uitextscroll | `__13cUITextScrollP9cUIScreenP8cUIThing` | 67% (not in source) | - | Body is clear: tAttrTextScroll's constructor clears mMode, mShadow, mUnicode and mStaticColour, mList (a cList, PSP name) is built, the pointers, ids and offsets are zeroed and setInputMap(0) is called. Retail clears the four bits with one byte op (`lbu`/`andi 0xC6`/`sb`) while setUIData accesses the same bitfield word-wide; an inline constructor with unsigned int bitfields gives four word-wide masks (67%), so it is left as asm. |
 | object/floatingnode | `updateNode__13cFloatingNode` | 98.43% | equivalent | Same arithmetic, clamps (bracket) and stores; OX and OY load into swapped registers, which reorders their two stores, and the three resets come out in another order. Tried all six reset orders with both OX/OY update orders, and computing the Y tilt first (97.7%). |
+## fe/festatenetmainmenu: func_001C3310__13cFEStateStats (99.55%)
+Logic and frame match (0x110). Only the order of two argument-address spills differs: retail stores &value (sp+0x60)
+to 0x6C(sp) first and &rank (sp+0x64) to 0x68(sp) second; ours stores them the other way round. Tried: explicit
+pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a struct holding both (frame grows to 0x120).
+## fe/festatenetmainmenu: onWidgetEvent__13cFEStateStatsP8cUIThingUi (90.34%)
+
+- **Best:** 90.34% (`scripts/check_func.py fe/festatenetmainmenu onWidgetEvent__13cFEStateStatsP8cUIThingUi`).
+- **Differs:** logic matches. Retail keeps `this` in s3 and the widget in s2 (we swap s3/s4 with the loop counter). In
+  case 1 the "event_hl" branch jumps into the "course_hl" branch's GetHashValue32/getObjectByHashName/setVisible tail
+  (a0 loaded in the delay slot), while in case 2 the two highlight hides stay separate; ours inlines the event_hl pair
+  and merges case 2 differently (24 bytes short in total).
+- **Tried:** a shared `const char* highlight` (88.7%, loads it through v0 and puts the shared tail after the loop),
+  testing CourseList first with the loop in the if (71%), chained getObjectByHashName()->setVisible (82%).
