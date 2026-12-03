@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,166 | 60.67% |
-| Partial | 335 | 2.22% |
-| Not started | 5,606 | 37.11% |
+| Matching | 9,169 | 60.69% |
+| Partial | 336 | 2.22% |
+| Not started | 5,602 | 37.08% |
 | **Total** | **15,107** | |
 
-Code matched: 1,616,460 of 3,330,616 bytes (48.53%).
+Code matched: 1,617,788 of 3,330,616 bytes (48.57%).
 
 ## Per-file summary
 
@@ -216,6 +216,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `render/ps2bezierman` | 10 | 1 | 8 | 19 |
+| `replay/replaycache` | 11 | 0 | 0 | 11 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
@@ -229,7 +230,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
-| `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
 | `visualfx/worldlightman` | 9 | 1 | 2 | 12 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
@@ -258,6 +258,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstaterewardslist` | 8 | 0 | 1 | 9 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
+| `object/meshanimnode` | 7 | 1 | 1 | 9 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
 | `object/texflipmodifier` | 8 | 0 | 0 | 8 |
 | `render/beziercache` | 8 | 0 | 2 | 10 |
@@ -278,7 +279,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/nash` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
-| `object/meshanimnode` | 7 | 0 | 2 | 9 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
@@ -316,6 +316,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/creates` | 4 | 1 | 1 | 6 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
+| `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
 | `visualfx/boardtrailfx` | 4 | 1 | 2 | 7 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
@@ -337,7 +338,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `shape/cmn/unpackf` | 3 | 1 | 1 | 5 |
-| `ui/uiscrollbar` | 4 | 0 | 1 | 5 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
@@ -1106,6 +1106,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E0020` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E01B0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E0210` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E02A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E02D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E03F8` | 1 | 0 | 0 | 1 |
@@ -10611,7 +10612,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E0210`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateTrophyRoom::~cFEStateTrophyRoom(void)` | Matching | 95.00% | 88 |
 
 ### `_Unknown/func_001E0268`
 
@@ -29506,7 +29511,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/meshanimnode`
 
-7 matching, 0 partial, 2 not started (9 total)
+7 matching, 1 partial, 1 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29516,6 +29521,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMeshAnimNode::update` | Matching | 99.22% | 520 |
 | `cMeshAnimNode::loseFocus` | Matching | 97.22% | 144 |
 | `cMeshAnimNode::expire(bool)` | Matching | 96.67% | 120 |
+| `cMeshAnimNode::render` | Partial | 96.33% | 584 |
 | `cMeshAnimNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 
 ### `object/modifierblock`
@@ -30689,13 +30695,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replaycache`
 
-10 matching, 0 partial, 1 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cReplayCache::cReplayCache(void)` | Matching | 100.00% | 72 |
 | `cReplayCache::purge` | Matching | 100.00% | 56 |
 | `cReplayCache::reset` | Matching | 100.00% | 16 |
+| `cReplayCache::func_0026D390(unsigned int)` | Matching | 100.00% | 144 |
 | `cReplayCache::getControlCmd(tControlCmd &)` | Matching | 100.00% | 184 |
 | `cReplayCache::updateControlCmd(tControlCmd &)` | Matching | 99.98% | 176 |
 | `cReplayCache::addControlCmd(tControlCmd const &)` | Matching | 98.21% | 224 |
@@ -32470,10 +32477,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiscrollbar`
 
-4 matching, 0 partial, 1 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUIScrollBar::setValues(int, int, int)` | Matching | 100.00% | 1096 |
 | `cUIScrollBar::setScrollVisibile(bool)` | Matching | 100.00% | 192 |
 | `cUIScrollBar::render2D(float, float)` | Matching | 97.83% | 184 |
 | `cUIScrollBar::~cUIScrollBar(void)` | Matching | 97.06% | 136 |
