@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,874 | 58.74% |
+| Matching | 8,876 | 58.75% |
 | Partial | 307 | 2.03% |
-| Not started | 5,926 | 39.23% |
+| Not started | 5,924 | 39.21% |
 | **Total** | **15,107** | |
 
-Code matched: 1,509,088 of 3,330,616 bytes (45.31%).
+Code matched: 1,509,160 of 3,330,616 bytes (45.31%).
 
 ## Per-file summary
 
@@ -1605,6 +1605,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A6378` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6398` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A63B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A65A0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6618` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003ABE40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B11E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B5470` | 1 | 0 | 0 | 1 |
@@ -22355,7 +22357,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A65A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIListBox::tAttrListBox::tAttrListBox(void)` | Matching | 0.00% | 24 |
 
 ### `_Unknown/func_003A65B8`
 
@@ -22375,7 +22381,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6618`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIVector::tAttrVector::tAttrVector(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_003A6648`
 

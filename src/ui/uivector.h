@@ -1,6 +1,9 @@
 #ifndef UI_UIVECTOR_H
 #define UI_UIVECTOR_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "argb.h"
 #include "vector.h"
