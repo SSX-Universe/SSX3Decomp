@@ -27,7 +27,7 @@ public:
     char GetChar();                       // PSP name
     bool SkipSpace();                     // PSP name
     bool SkipComment();                   // PSP name
-    void FindEOL();                       // PSP name
+    int FindEOL();                        // PSP name: nonzero at the end of the file
     void rewind() { mCursor = mStart; }
 
     /* 0x000 */ int mSize; // the file's length (descriptive name)

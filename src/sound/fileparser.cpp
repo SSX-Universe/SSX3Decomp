@@ -18,20 +18,74 @@ char FileParser::GetChar()
 INCLUDE_ASM("sound/fileparser", SkipSpace__10FileParser);
 
 INCLUDE_ASM("sound/fileparser", SkipComment__10FileParser);
+#ifdef SKIP_ASM
+// Skips a "#" or ";" comment to the end of its line; true at the end of the file.
+// 69.7%: same behaviour; retail branches to make the bool where ours uses sltu (docs/problematic_functions.md).
+bool FileParser::SkipComment()
+{
+    char c = *mCursor;
+    if (c == 0) {
+        return true;
+    }
+    if (c == '#' || c == ';') {
+        return FindEOL();
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", func_002A7A20__10FileParser);
 
 INCLUDE_ASM("sound/fileparser", FindEOL__10FileParser);
+#ifdef SKIP_ASM
+// Moves to the end of the line; true if the file ended first.
+int FileParser::FindEOL()
+{
+    while (*mCursor) {
+        char c = *mCursor;
+        if (c == '\r' || c == '\n') {
+            return 0;
+        }
+        GetChar();
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", FindNextSection__10FileParser);
 
 INCLUDE_ASM("sound/fileparser", FindSection__10FileParserPCc);
+#ifdef SKIP_ASM
+bool FileParser::FindSection(const char* name)
+{
+    char* section;
+    while (*mCursor && (section = FindNextSection()) != 0) {
+        if (strcasecmp(section, name) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", func_002A7C68__10FileParserPCc);
 
 INCLUDE_ASM("sound/fileparser", GetString__10FileParser);
 
 INCLUDE_ASM("sound/fileparser", GetName__10FileParser);
+#ifdef SKIP_ASM
+// Reads the next word (up to a space, tab or line end) into mKey.
+char* FileParser::GetName()
+{
+    int i = 0;
+    SkipSpace();
+    while (*mCursor && *mCursor != ' ' && *mCursor != '\t' && *mCursor != '\n' && *mCursor != '\r') {
+        mKey[i++] = GetChar();
+    }
+    mKey[i] = 0;
+    return mKey;
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", GetFloat__10FileParser);
 #ifdef SKIP_ASM
