@@ -121,6 +121,8 @@ public:
     void StopAllTriggers();
     void TouchAllUsed();
     void ResetStates();
+    // Plays a collision sound for an instance; returns its handle, or a negative value (PSP name).
+    int HandleCollision(int instance, int sound, const class cRider* rider, int vol);
     void UnloadTriggerInfo();
     void StopTrigger(int audioTrigger);
     // Whether a trigger swaps a sound bank.

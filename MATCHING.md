@@ -12,8 +12,8 @@ Snapshot as of 2026-12-03.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,848 | 58.57% |
-| Partial | 306 | 2.03% |
-| Not started | 5,953 | 39.41% |
+| Partial | 307 | 2.03% |
+| Not started | 5,952 | 39.40% |
 | **Total** | **15,107** | |
 
 Code matched: 1,503,608 of 3,330,616 bytes (45.15%).
@@ -1256,6 +1256,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00293BB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293DC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293FC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00296088` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00296308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296E18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297430` | 1 | 0 | 0 | 1 |
@@ -14362,7 +14363,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00296088`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::CollisionSound(cRider const *, tInstanceRecord *, int)` | Partial | 98.88% | 360 |
 
 ### `_Unknown/func_002961F0`
 
