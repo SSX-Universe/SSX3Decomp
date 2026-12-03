@@ -252,6 +252,12 @@ cIrradiance& cIrradianceDataBase::Get(int id)
 #endif
 
 INCLUDE_ASM("render/irradiance", func_0038AC20__19cIrradianceDataBasePCc);
+#ifdef SKIP_ASM
+cIrradiance& cIrradianceDataBase::func_0038AC20(const char* name)
+{
+    return Get(GetIDByName(name));
+}
+#endif
 
 INCLUDE_ASM("render/irradiance", GetIDByName__19cIrradianceDataBasePCc);
 #ifdef SKIP_ASM
