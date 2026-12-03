@@ -735,9 +735,7 @@ segments:
       - [0xa2cd0, cpp, _Unknown/cFECustom_getPlayerCtrlMask]  # needs to be sorted
       - [0xa2ce8, cpp, apt/aptfe]
       - [0xa2d50, cpp, fe/fereal]
-      - [0xa3e58, cpp, _Unknown/func_001A2E58]  # needs to be sorted
       - [0xa3f38, cpp, fe/fesound]
-      - [0xa3f70, cpp, _Unknown/func_001A2F70]  # needs to be sorted
       - [0xa4050, cpp, _Unknown/func_001A3050]  # needs to be sorted
       - [0xa4090, cpp, _Unknown/cFEStateSelectMultiplayerMode_onCreateScreen]  # needs to be sorted
       - [0xa40f8, cpp, _Unknown/func_001A30F8]  # needs to be sorted

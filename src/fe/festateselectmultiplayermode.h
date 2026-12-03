@@ -7,6 +7,7 @@
 // A front-end screen (PSP class name and base). Only what decompiled code uses is declared.
 class cFEStateSelectMultiplayerMode : public cFEState {
 public:
+    cFEStateSelectMultiplayerMode(cUIEngine* engine);
     virtual ~cFEStateSelectMultiplayerMode();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);

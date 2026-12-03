@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,086 | 60.14% |
+| Matching | 9,089 | 60.16% |
 | Partial | 331 | 2.19% |
-| Not started | 5,690 | 37.66% |
+| Not started | 5,687 | 37.64% |
 | **Total** | **15,107** | |
 
-Code matched: 1,606,876 of 3,330,616 bytes (48.25%).
+Code matched: 1,607,388 of 3,330,616 bytes (48.26%).
 
 ## Per-file summary
 
@@ -209,6 +209,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
+| `fe/fereal` | 10 | 1 | 1 | 12 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 11 | 0 | 1 | 12 |
@@ -225,7 +226,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `bx/cubicspline` | 9 | 1 | 0 | 10 |
 | `camera/trigger/cameratriggervolumes` | 8 | 2 | 0 | 10 |
-| `fe/fereal` | 9 | 1 | 1 | 11 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
@@ -366,6 +366,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestaterace` | 2 | 0 | 0 | 2 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
+| `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
@@ -981,6 +982,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A07C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A1CB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001A3050` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A30F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3160` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3218` | 1 | 0 | 0 | 1 |
@@ -1709,7 +1711,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fe` | 1 | 0 | 1 | 2 |
 | `fe/feridermanager` | 1 | 0 | 10 | 11 |
-| `fe/fesound` | 1 | 0 | 0 | 1 |
 | `fe/festatecredits` | 1 | 0 | 1 | 2 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
@@ -8507,17 +8508,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFECustom::setPlayerCtrlMask(char, unsigned char)` | Matching | 83.33% | 24 |
 
-### `_Unknown/func_001A2E58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A2F70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_001A3050`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateSelectMultiplayerMode::cFEStateSelectMultiplayerMode(cUIEngine *)` | Matching | 93.12% | 64 |
 
 ### `_Unknown/func_001A30F8`
 
@@ -25906,7 +25903,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fereal`
 
-9 matching, 1 partial, 1 not started (11 total)
+10 matching, 1 partial, 1 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25917,6 +25914,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRealFE::loadStartState` | Matching | 98.73% | 480 |
 | `cRealFE::gainFocus` | Matching | 98.30% | 256 |
 | `cRealFE::load` | Partial | 98.27% | 616 |
+| `tUnknownFEUISound::playSound(int)` | Matching | 98.04% | 224 |
 | `cRealFE::func_001A2B00` | Matching | 97.42% | 192 |
 | `cRealFE::purge` | Matching | 96.60% | 120 |
 | `cRealFE::~cRealFE(void)` | Matching | 96.43% | 112 |
@@ -25964,11 +25962,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fesound`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVSound::cOVSound(void)` | Matching | 100.00% | 56 |
+| `cOVSound::playSound(int)` | Matching | 98.04% | 224 |
 
 ### `fe/festatebigradio`
 
