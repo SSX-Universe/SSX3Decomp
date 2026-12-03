@@ -40,6 +40,11 @@ public:
     void func_002E0EE8();
     void func_002E1F70(); // updates emitter 8
     void func_002E1120(); // updates emitter 4
+    void func_002E1598(); // updates emitters 5 and 6 (landing impacts)
+    void func_002E1A80(); // updates emitter 7 (cloudy spray)
+    void func_002DF4D0(); // looks up the skeleton indices
+    void func_002DFE88(); // updates emitter 3
+    void func_002E02B8(); // updates emitters 2 and 1 (chunky spray)
     /* 0x04 */ float Unknown04;
     /* 0x08 */ float Unknown08;
     /* 0x0C */ int Unknown0C;
@@ -56,7 +61,7 @@ public:
     /* 0x50 */ t4Vector Unknown50;
     /* 0x60 */ int Unknown60;
     /* 0x64 */ char Unknown64[0x10];
-    /* 0x74 */ int Unknown74;
+    /* 0x74 */ float Unknown74; // last frame's speed
     /* 0x78 */ int Unknown78;
     /* 0x7C */ int* Unknown7C; // skeleton indices
     /* 0x80 */ int Unknown80;
@@ -64,11 +69,11 @@ public:
     /* 0x90 */ t4Vector Unknown90;
     /* 0xA0 */ t4Vector UnknownA0;
     /* 0xB0 */ int UnknownB0;
-    /* 0xB4 */ char UnknownB4[4];
+    /* 0xB4 */ float UnknownB4; // its sign picks the side emitter 7 sprays to
     /* 0xB8 */ float UnknownB8;
     /* 0xBC */ float UnknownBC;
-    /* 0xC0 */ char UnknownC0[0x10];
-    /* 0xD0 */ tSurfData* UnknownD0; // the surface under the rider
+    /* 0xC0 */ t4Vector UnknownC0;
+    /* 0xD0 */ const tSurfData* UnknownD0; // the surface under the rider
     /* 0xD4 */ int UnknownD4;
     /* 0xD8 */ char UnknownD8[8];
     /* 0xE0 */ float UnknownE0;
