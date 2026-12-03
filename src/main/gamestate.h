@@ -73,6 +73,7 @@ public:
     cGFEventStartState();
     virtual ~cGFEventStartState();
     void ReadyEvent(); // PSP name
+    virtual void gainFocus(int startupFlag);
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 
