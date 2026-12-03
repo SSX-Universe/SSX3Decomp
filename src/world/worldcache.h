@@ -343,6 +343,7 @@ public:
     void update();
     void updatePages();
     void flushInActivePages();
+    void limitBandWidth(bool limit) { m_StreamMan.limitBandWidth(limit); } // PSP name, inline on the PS2
     cWorldCache();
     ~cWorldCache();
     void purge();
@@ -454,6 +455,16 @@ inline tSplineRecord* cWorld::getSplineResource(tResourceID id)
 inline tMaterialRecord* cWorld::getMaterialResource(tResourceID id)
 {
     return m_pWorldCache->getMaterial(id);
+}
+
+inline void cWorld::limitBandWidth(bool limit)
+{
+    m_pWorldCache->limitBandWidth(limit);
+}
+
+inline void cWorld::flushInActivePages()
+{
+    m_pWorldCache->flushInActivePages();
 }
 
 #endif /* WORLD_WORLDCACHE_H */

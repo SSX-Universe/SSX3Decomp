@@ -82,7 +82,7 @@ INCLUDE_ASM("movie/movieplayer", purge__12cMoviePlayer);
 void cMoviePlayer::purge()
 {
     if (m_pPlayer != 0 && m_pVd != 0) {
-        D_004A5B80->UnknownVirtual19();
+        D_004A5B80->FlushRenderer();
     }
     if (mbNewFrame && mpCurrFrame != 0) {
         m_pPlayer->GetDecoder()->ReleaseFrame(mpCurrFrame);

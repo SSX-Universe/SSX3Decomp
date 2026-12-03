@@ -266,8 +266,8 @@ void cGame::load()
     TheAppMan->LoadTimer.setnextpercent(43.5f);
     SSXApp->FELocale->func_00195DE0();
     cGraphicsMan::TheGraphicsMan->InitTextures(0);
-    Unknown9C = 0;
-    UnknownA0 = 0;
+    IsStreamPaused = 0;
+    m_bFlushStreamer = 0;
     ScriptEngine->Load();
     BXNash = new ("Nash", 0, 0) cBXNash;
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -479,7 +479,7 @@ void cGame::purge()
         network->submit();
     }
     gCamTriggerMan.cleanupOnExit();
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual19(); // FlushRenderer in the PSP's purge
+    cGraphicsMan::TheGraphicsMan->FlushRenderer();
     SSXApp->FEAsyncManager->FlushFEAsyncTextures();
     ScriptEngine->ForceEndScriptsAll();
     delete UI;
@@ -755,21 +755,21 @@ inline bool cGame::updateStreamLoading()
             updateState();
             SectionMan->update();
         }
-        if (!Unknown9C && !ViewMan->isStreamReady()) {
-            UnknownA0 = 1;
+        if (!IsStreamPaused && !ViewMan->isStreamReady()) {
+            m_bFlushStreamer = 1;
         }
-        Unknown9C = 1;
-        if (UnknownA0) {
-            cGraphicsMan::TheGraphicsMan->UnknownVirtual19(); // FlushRenderer in the PSP
+        IsStreamPaused = 1;
+        if (m_bFlushStreamer) {
+            cGraphicsMan::TheGraphicsMan->FlushRenderer(); // FlushRenderer in the PSP
             ViewMan->updateStreamFocus();
             World->m_pWorldCache->flushInActivePages();
-            UnknownA0 = 0;
+            m_bFlushStreamer = 0;
         }
         return false;
     }
     World->m_pWorldCache->m_StreamMan.m_bLimitBandWidth = true;
-    Unknown9C = 0;
-    UnknownA0 = 0;
+    IsStreamPaused = 0;
+    m_bFlushStreamer = 0;
     World->update();
     SectionMan->update();
     return true;

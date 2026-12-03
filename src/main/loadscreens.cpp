@@ -435,7 +435,7 @@ INCLUDE_ASM("main/loadscreens", purge__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::purge()
 {
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual19();
+    cGraphicsMan::TheGraphicsMan->FlushRenderer();
     delete mEngine;
     mEngine = 0;
     func_0036A020(cGraphicsMan::TheGraphicsMan);
@@ -569,7 +569,7 @@ INCLUDE_ASM("main/loadscreens", purge__15cGameLoadScreen);
 #ifdef SKIP_ASM
 void cGameLoadScreen::purge()
 {
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual19();
+    cGraphicsMan::TheGraphicsMan->FlushRenderer();
     delete mEngine;
     for (int i = 0; i < 2; i++) {
         if (mTexID[i])

@@ -310,8 +310,8 @@ public:
     /* 0x90 */ cWorldLightMan* WorldLightMan; // PSP 0x94
     /* 0x94 */ cBXLoadIndicator* LoadIndicator; // PSP 0x98
     /* 0x98 */ cStreamPause* StreamPause; // PSP 0x9C
-    /* 0x9C */ int Unknown9C;
-    /* 0xA0 */ int UnknownA0;
+    /* 0x9C */ bool IsStreamPaused;  // PSP name (0xA8 there)
+    /* 0xA0 */ bool m_bFlushStreamer; // PSP name (0xA9 there)
     /* 0xA4 */ cMenuSys* MenuSys; // PSP 0xAC
     /* 0xA8 */ cBigFile* mpTrackBigFile; // PSP 0xB0
     /* 0xAC */ int mUpdateTick; // PSP 0xB4

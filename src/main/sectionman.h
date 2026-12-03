@@ -121,5 +121,6 @@ public:
     /* 0x1CC */ bool mModeReset;            // PSP 0x309
     /* 0x1D0 */ bool m_bStreamReady;        // PSP 0x30A
     void setStreamReady(bool ready) { m_bStreamReady = ready; }
+    bool isStreamReady() { return m_bStreamReady; } // PSP name
 };
 #endif /* MAIN_SECTIONMAN_H */

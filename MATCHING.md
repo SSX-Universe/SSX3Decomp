@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,113 | 60.32% |
+| Matching | 9,114 | 60.33% |
 | Partial | 331 | 2.19% |
-| Not started | 5,663 | 37.49% |
+| Not started | 5,662 | 37.48% |
 | **Total** | **15,107** | |
 
-Code matched: 1,610,292 of 3,330,616 bytes (48.35%).
+Code matched: 1,610,556 of 3,330,616 bytes (48.36%).
 
 ## Per-file summary
 
@@ -1234,6 +1234,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00244230` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244238` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244A38` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00244A40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245118` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245690` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002458B0` | 1 | 0 | 0 | 1 |
@@ -12898,7 +12899,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00244A40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGame::updateStreamLoading` | Matching | 99.98% | 264 |
 
 ### `_Unknown/func_00244B48`
 

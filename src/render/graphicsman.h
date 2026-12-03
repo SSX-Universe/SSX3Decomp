@@ -249,7 +249,7 @@ public:
     virtual void UnknownVirtual16();
     virtual bool IsRenderReady(); // slot 17
     virtual bool UnknownVirtual18(); // slot 18: the video driver waits until it returns true
-    virtual void UnknownVirtual19();
+    virtual void FlushRenderer(); // slot 19 (PSP name, from cGame::updateStreamLoading)
     virtual void DrawFrame(); // slot 20 (PSP name)
     virtual void PushViewport(); // slot 21 (PSP name)
     virtual void PopViewport();

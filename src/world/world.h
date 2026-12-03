@@ -56,6 +56,9 @@ public:
     tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);
     tSphTreeList* getSphereTreeInfo(const tInstanceRecord* instance);
     void update();
+    // PSP names; inline on the PS2 (defined in world/worldcache.h, which completes cWorldCache).
+    inline void limitBandWidth(bool limit);
+    inline void flushInActivePages();
     bool isValid(tInstanceRecord* instance); // inline in world/worldcache.h
     bool isValid(tPatchRecord* patch); // inline in world/worldcache.h
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;

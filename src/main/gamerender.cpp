@@ -539,12 +539,12 @@ INCLUDE_ASM("main/gamerender", func_00244888__5cGame);
 bool cGame::func_00244888()
 {
     ViewMan->updateStreamFocus();
-    if (Unknown9C) {
+    if (IsStreamPaused) {
         return false;
     }
     if (!ViewMan->isStreamReady()) {
-        Unknown9C = 1;
-        UnknownA0 = 1;
+        IsStreamPaused = 1;
+        m_bFlushStreamer = 1;
         return false;
     }
     return true;

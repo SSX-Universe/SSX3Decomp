@@ -139,7 +139,7 @@ INCLUDE_ASM("fe/fereal", purge__7cRealFE);
 #ifdef SKIP_ASM
 void cRealFE::purge()
 {
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual19();
+    cGraphicsMan::TheGraphicsMan->FlushRenderer();
     purgeCharAnimations();
     mRiders.func_001A04C8();
     mBoltFiles.func_0019CF40();
