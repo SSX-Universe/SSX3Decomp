@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,172 | 60.71% |
+| Matching | 9,176 | 60.74% |
 | Partial | 336 | 2.22% |
-| Not started | 5,599 | 37.06% |
+| Not started | 5,595 | 37.04% |
 | **Total** | **15,107** | |
 
-Code matched: 1,618,196 of 3,330,616 bytes (48.59%).
+Code matched: 1,618,996 of 3,330,616 bytes (48.61%).
 
 ## Per-file summary
 
@@ -141,6 +141,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
 | `visualfx/splashfx` | 14 | 6 | 0 | 20 |
+| `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
 | `render/irradiance` | 18 | 1 | 4 | 23 |
@@ -153,7 +154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
 | `camera/race/allspinchasealgo` | 17 | 1 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
-| `camera/race/racecontroller` | 18 | 0 | 1 | 19 |
+| `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
@@ -167,7 +168,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
-| `camera/trigger/cameratriggerlist` | 16 | 0 | 2 | 18 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
@@ -1808,6 +1808,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shplongname` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
+| `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
@@ -25673,7 +25674,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/racecontroller`
 
-18 matching, 0 partial, 1 not started (19 total)
+19 matching, 0 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25684,6 +25685,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cChaseCameraController::switchCamera_Chapter` | Matching | 100.00% | 104 |
 | `cChaseCameraController::switchCamera_SoftReset` | Matching | 100.00% | 56 |
 | `cChaseCameraController::switchCamera_EndPostRace` | Matching | 100.00% | 32 |
+| `cChaseCameraController::update` | Matching | 99.98% | 672 |
 | `cChaseCameraController::switchCamera_HardReset(int)` | Matching | 99.95% | 88 |
 | `cChaseCameraController::processInput` | Matching | 98.47% | 264 |
 | `cChaseCameraController::switchCamera_Slow` | Matching | 96.32% | 112 |
@@ -25737,12 +25739,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerlist`
 
-16 matching, 0 partial, 2 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCameraTriggerList::init` | Matching | 100.00% | 32 |
 | `cCameraTriggerList::insert(tCameraTrigger *, int)` | Matching | 100.00% | 80 |
+| `cCameraTriggerList::headerSize` | Matching | 100.00% | 8 |
 | `cCameraTriggerList::initHeader` | Matching | 100.00% | 24 |
 | `readVolume(char**, cCTVolume*&, int)` | Matching | 100.00% | 40 |
 | `readBoundObj(char**, cCTBoundObj*&, int)` | Matching | 100.00% | 40 |
@@ -25752,6 +25755,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `readTrigger(char**, tCameraTrigger*&, int)` | Matching | 97.50% | 160 |
 | `readAction(char**, cCTAction*&, int)` | Matching | 97.22% | 144 |
 | `cCameraTriggerList::readHeader(char **, int)` | Matching | 95.45% | 88 |
+| `cCameraTriggerList::findTrigger(unsigned int)` | Matching | 94.44% | 72 |
 | `cCameraTriggerList::purge` | Matching | 93.75% | 64 |
 | `cCameraTriggerList::~cCameraTriggerList(void)` | Matching | 90.00% | 40 |
 | `cCameraTriggerList::readCookie(char **)` | Matching | 90.00% | 40 |
@@ -32051,7 +32055,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::PlayPauseSound` | Matching | 100.00% | 48 |
 
 ### `sound/ssxSpeech`
 
