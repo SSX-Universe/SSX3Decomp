@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,887 | 58.83% |
+| Matching | 8,888 | 58.83% |
 | Partial | 308 | 2.04% |
-| Not started | 5,912 | 39.13% |
+| Not started | 5,911 | 39.13% |
 | **Total** | **15,107** | |
 
-Code matched: 1,511,576 of 3,330,616 bytes (45.38%).
+Code matched: 1,511,912 of 3,330,616 bytes (45.39%).
 
 ## Per-file summary
 
@@ -1692,6 +1692,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memblock` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
+| `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/bxshadow` | 1 | 0 | 4 | 5 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
@@ -29602,7 +29603,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/2drender`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `c2DRender::drawRect(t2Vector const &, t2Vector const &, tARGB const &, float)` | Matching | 98.80% | 336 |
 
 ### `render/beziercache`
 
