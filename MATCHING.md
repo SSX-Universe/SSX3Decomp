@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,023 | 59.73% |
+| Matching | 9,028 | 59.76% |
 | Partial | 320 | 2.12% |
-| Not started | 5,764 | 38.15% |
+| Not started | 5,759 | 38.12% |
 | **Total** | **15,107** | |
 
-Code matched: 1,586,796 of 3,330,616 bytes (47.64%).
+Code matched: 1,591,252 of 3,330,616 bytes (47.78%).
 
 ## Per-file summary
 
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `fe/festaterewards` | 114 | 5 | 0 | 119 |
-| `main/memcard` | 115 | 2 | 3 | 120 |
+| `main/memcard` | 116 | 1 | 3 | 120 |
 | `camera/race/racealgorithms` | 107 | 4 | 2 | 113 |
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
 | `sound/ssxSpeech` | 99 | 3 | 0 | 102 |
@@ -156,6 +156,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
 | `world/world` | 18 | 0 | 1 | 19 |
 | `ai/control/spincontrol` | 17 | 0 | 2 | 19 |
+| `ai/control/wipeoutcontrol` | 16 | 1 | 1 | 18 |
 | `ai/riderhandler` | 17 | 0 | 1 | 18 |
 | `be/beintoption` | 17 | 0 | 0 | 17 |
 | `main/gamemodehandler` | 15 | 2 | 1 | 18 |
@@ -169,15 +170,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
-| `ai/control/wipeoutcontrol` | 15 | 0 | 3 | 18 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
+| `camera/cameracontroller` | 15 | 0 | 1 | 16 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
 | `ui/uidef` | 15 | 0 | 1 | 16 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `ui/uitextscroll` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
-| `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
@@ -254,6 +254,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
+| `render/beziercache` | 8 | 0 | 2 | 10 |
 | `scripter/datamanager` | 8 | 0 | 2 | 10 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
@@ -277,7 +278,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
 | `object/meshanimnode` | 6 | 1 | 2 | 9 |
 | `object/texflipmodifier` | 7 | 0 | 1 | 8 |
-| `render/beziercache` | 7 | 0 | 3 | 10 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
@@ -1045,6 +1045,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE1F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE528` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE550` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DE5C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE728` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE788` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE860` | 1 | 0 | 0 | 1 |
@@ -9841,7 +9842,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DE5C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateBackground::~cFEStateBackground(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_001DE5F0`
 
@@ -23332,12 +23337,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/wipeoutcontrol`
 
-15 matching, 0 partial, 3 not started (18 total)
+16 matching, 1 partial, 1 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWipeoutControl::updateRecover` | Matching | 100.00% | 400 |
 | `cWipeoutControl::loseFocus(eControlState)` | Matching | 100.00% | 120 |
+| `cWipeoutControl::updateGround` | Matching | 99.97% | 904 |
 | `cWipeoutControl::playWipeoutAirAnim` | Matching | 99.83% | 232 |
 | `cWipeoutControl::playWipeoutGroundAnim` | Matching | 99.83% | 232 |
 | `cWipeoutControl::playWipeoutAirRecoverAnim` | Matching | 99.80% | 200 |
@@ -23351,6 +23357,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutControl::playWipeoutGroundImpactAnim` | Matching | 97.71% | 192 |
 | `cWipeoutControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cWipeoutControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cWipeoutControl::updateLaunch` | Partial | 90.79% | 1088 |
 
 ### `ai/dangerman`
 
@@ -25080,7 +25087,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameracontroller`
 
-14 matching, 0 partial, 2 not started (16 total)
+15 matching, 0 partial, 1 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25098,6 +25105,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cChaseCameraController::shouldDoExtraGroundTest` | Matching | 91.67% | 48 |
 | `cChaseCameraController::createChaseAlgorithmCut(eCamAlgoType, cCTAction *)` | Matching | 90.00% | 40 |
 | `cCameraController::clearAlgorithms` | Matching | 87.50% | 32 |
+| `cManualCameraController::getCurrentAlgorithmType` | Matching | 83.33% | 24 |
 
 ### `camera/race/allspinchasealgo`
 
@@ -28314,7 +28322,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-115 matching, 2 partial, 3 not started (120 total)
+116 matching, 1 partial, 3 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28380,6 +28388,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::getFileName(tMCFileType, unsigned short *, int)` | Matching | 99.06% | 128 |
 | `cMCOverlayManager::UpdateLoadProgress` | Matching | 99.04% | 416 |
 | `cMCOverlayManager::GetDeviceDisplayString(int, unsigned short *, int)` | Matching | 98.93% | 536 |
+| `cMCOverlayManager::managerDeviceSelectUpdate` | Matching | 98.78% | 328 |
 | `cMCOverlayManager::OnHighlightPrevDevice` | Matching | 98.72% | 312 |
 | `cMCOverlayManager::UpdateSaveProgress` | Matching | 98.61% | 288 |
 | `cMCOverlayManager::UpdateInitDeleteProgress` | Matching | 98.61% | 288 |
@@ -28412,7 +28421,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::WriteData(char *, int)` | Matching | 94.39% | 72 |
 | `cMCOverlayManager::getManager` | Matching | 94.28% | 72 |
 | `cMCOverlayManager::ReadData(char *, int)` | Matching | 93.75% | 64 |
-| `cMCOverlayManager::managerDeviceSelectUpdate` | Partial | 92.93% | 328 |
 | `cMCOverlayManager::checkDevice(int)` | Matching | 92.86% | 56 |
 | `cMCOverlayManager::UpdateLoadFileNotFound` | Matching | 92.86% | 56 |
 | `cMCOverlayManager::SetAction(tMCOverlayManagerAction)` | Matching | 92.79% | 56 |
@@ -29735,7 +29743,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/beziercache`
 
-7 matching, 0 partial, 3 not started (10 total)
+8 matching, 0 partial, 2 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29744,6 +29752,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownBezierCache::func_00373C28(t3Vector const &, float const (*)[4][4], t3Vector const &, t3Vector &)` | Matching | 100.00% | 640 |
 | `tUnknownBezierCache::func_00374298(tPatchRecord const *, t2Vector *, int)` | Matching | 100.00% | 424 |
 | `tUnknownBezierCache::func_00374440(tPatchRecord const *, t2Vector *, int)` | Matching | 100.00% | 216 |
+| `tUnknownBezierCache::func_00372B78(int, int, int, int, int, int)` | Matching | 99.73% | 3160 |
 | `tUnknownBezierCache::func_00373EA8(t4Vector const &, float const (*)[4][4], t4Vector const &, t3Vector &)` | Matching | 99.45% | 728 |
 | `tUnknownBezierCache::tUnknownBezierCache(void)` | Matching | 94.44% | 72 |
 
