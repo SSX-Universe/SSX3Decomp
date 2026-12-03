@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,917 | 59.03% |
-| Partial | 311 | 2.06% |
-| Not started | 5,879 | 38.92% |
+| Matching | 8,923 | 59.07% |
+| Partial | 306 | 2.03% |
+| Not started | 5,878 | 38.91% |
 | **Total** | **15,107** | |
 
-Code matched: 1,522,592 of 3,330,616 bytes (45.72%).
+Code matched: 1,526,456 of 3,330,616 bytes (45.83%).
 
 ## Per-file summary
 
@@ -32,7 +32,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 114 | 5 | 0 | 119 |
 | `main/memcard` | 114 | 3 | 3 | 120 |
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
-| `camera/race/racealgorithms` | 101 | 6 | 6 | 113 |
+| `camera/race/racealgorithms` | 103 | 4 | 6 | 113 |
 | `sound/ssxSpeech` | 99 | 3 | 0 | 102 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
 | `ai/rider` | 84 | 9 | 12 | 105 |
@@ -65,7 +65,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
 | `fe/fefullkeyboard` | 46 | 3 | 0 | 49 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
-| `ai/computer` | 47 | 1 | 1 | 49 |
+| `ai/computer` | 48 | 0 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
@@ -74,10 +74,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `fe/festatecharsetup` | 39 | 5 | 0 | 44 |
+| `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `main/loadscreens` | 42 | 1 | 2 | 45 |
 | `network/gamecomm` | 39 | 4 | 2 | 45 |
-| `online/sharedloginman` | 42 | 1 | 2 | 45 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `camera/trigger/triggeralgorithms` | 40 | 0 | 14 | 54 |
@@ -135,7 +135,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/gameanimmap` | 20 | 0 | 2 | 22 |
 | `camera/camera` | 18 | 2 | 3 | 23 |
 | `network/commsystem` | 20 | 0 | 1 | 21 |
-| `object/crowdman3d` | 17 | 3 | 2 | 22 |
+| `object/crowdman3d` | 18 | 2 | 2 | 22 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `visualfx/splashfx` | 14 | 6 | 0 | 20 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
@@ -272,7 +272,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
 | `object/meshanimnode` | 6 | 1 | 2 | 9 |
-| `object/texflipmodifier` | 6 | 1 | 1 | 8 |
+| `object/texflipmodifier` | 7 | 0 | 1 | 8 |
 | `render/beziercache` | 7 | 0 | 3 | 10 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
@@ -23084,7 +23084,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-47 matching, 1 partial, 1 not started (49 total)
+48 matching, 0 partial, 1 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23117,6 +23117,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::getRival` | Matching | 99.94% | 64 |
 | `cComputer::setIndividualRiderDifficulty(int, eBEDifficultyLevel)` | Matching | 99.70% | 608 |
 | `cComputer::cComputer(int, bool)` | Matching | 99.65% | 520 |
+| `cComputer::scorePath(cAIPath *)` | Matching | 99.62% | 1120 |
 | `cComputer::getSpinCmd(tSpinCmd &)` | Matching | 99.51% | 832 |
 | `cComputer::getPrewindCmd(tPrewindCmd &)` | Matching | 99.48% | 776 |
 | `cComputer::chooseRandomUberGrab(float)` | Matching | 99.23% | 520 |
@@ -23125,7 +23126,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::getControlCmd(tControlCmd &)` | Matching | 98.68% | 304 |
 | `cComputer::func_0010C9A8` | Matching | 98.53% | 272 |
 | `cComputer::setupPrewindState(bool, bool, bool, bool)` | Matching | 98.44% | 256 |
-| `cComputer::scorePath(cAIPath *)` | Partial | 98.07% | 1120 |
 | `cComputer::updateRiderPathDifficulty(int, int)` | Matching | 97.62% | 168 |
 | `cComputer::shouldRiderTweak` | Matching | 97.37% | 152 |
 | `cComputer::shouldRiderGrab` | Matching | 97.37% | 152 |
@@ -25173,7 +25173,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/racealgorithms`
 
-101 matching, 6 partial, 6 not started (113 total)
+103 matching, 4 partial, 6 not started (113 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25227,6 +25227,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::setupCameraShake(float, float, float)` | Matching | 99.99% | 648 |
 | `cLookAtChaseAlgorithm::updateCameraShake(bool, bool, float, float, float)` | Matching | 99.99% | 2288 |
 | `cLookAtChaseAlgorithm::setupChaseData(cChaseSetup &, float, float, float, float, float, float, float, float)` | Matching | 99.99% | 1072 |
+| `cLookAtChaseAlgorithm::updateFollowDistance(cChaseSetup const &, float, float, float, float, float, float, float)` | Matching | 99.99% | 328 |
 | `cLookAtChaseAlgorithm::verify` | Matching | 99.99% | 328 |
 | `cLookAtChaseAlgorithm::updateSlowSpeedCam(cChaseSetup const &, float, float, float)` | Matching | 99.98% | 760 |
 | `cLookAtChaseAlgorithm::setupHandplantBlend(cChaseSetup &)` | Matching | 99.97% | 136 |
@@ -25242,16 +25243,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001635F0()` | Matching | 99.50% | 8 |
 | `func_00164870()` | Matching | 99.50% | 8 |
 | `cLookAtChaseAlgorithm::snap(int)` | Matching | 99.43% | 712 |
+| `cLookAtChaseAlgorithm::updatePitchBlending(float, float, float, float)` | Matching | 99.37% | 656 |
 | `cLookAtChaseAlgorithm::updateViewCam(cChaseSetup const &, float, float, float, float)` | Matching | 99.18% | 488 |
 | `cLookAtChaseAlgorithm::updateRailCam(cChaseSetup const &, float, float)` | Matching | 99.12% | 456 |
-| `cLookAtChaseAlgorithm::updatePitchBlending(float, float, float, float)` | Partial | 99.10% | 656 |
 | `cLookAtChaseAlgorithm::updateRotation(float)` | Matching | 98.91% | 368 |
 | `cLookAtChaseAlgorithm::updateHandplant(cChaseSetup const &, float, float, float, float, float, float, float, float)` | Matching | 98.90% | 368 |
 | `cLookAtChaseAlgorithm::setupHalfPipeCam(cChaseSetup &)` | Matching | 98.84% | 352 |
 | `cLookAtChaseAlgorithm::cLookAtChaseAlgorithm(void)` | Matching | 98.46% | 320 |
 | `cLookAtChaseAlgorithm::setupInitialCamDir(float, float)` | Matching | 98.33% | 240 |
 | `cLookAtChaseAlgorithm::updateCamTargetLate(cChaseSetup const &, float, float, float, float, float)` | Partial | 97.90% | 232 |
-| `cLookAtChaseAlgorithm::updateFollowDistance(cChaseSetup const &, float, float, float, float, float, float, float)` | Partial | 97.55% | 328 |
 | `cLookAtChaseAlgorithm::updateAlgorithm(bool)` | Matching | 96.67% | 120 |
 | `cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 96.67% | 120 |
 | `cLookAtChaseAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
@@ -28825,7 +28825,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/crowdman3d`
 
-17 matching, 3 partial, 2 not started (22 total)
+18 matching, 2 partial, 2 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28839,7 +28839,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownCrowd3DSection::func_00344FF8(cReplayFramePtr *)` | Matching | 100.00% | 80 |
 | `cCrowdMan3d::cCrowdMan3d(void)` | Matching | 99.98% | 192 |
 | `tUnknownCrowd3DSection::func_00344368(tResourceID)` | Matching | 99.94% | 64 |
-| `tUnknownCrowd3DSection::func_003443A8` | Partial | 99.37% | 904 |
+| `tUnknownCrowd3DSection::func_003443A8` | Matching | 99.47% | 904 |
 | `cCrowdMan3d::func_00343F38(tResourceID)` | Matching | 99.00% | 400 |
 | `tUnknownCrowd3DSection::func_00344730(int)` | Matching | 98.08% | 208 |
 | `tUnknownCrowd3DSection::func_003449F0` | Matching | 97.73% | 176 |
@@ -29400,16 +29400,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/texflipmodifier`
 
-6 matching, 1 partial, 1 not started (8 total)
+7 matching, 0 partial, 1 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cTexFlipModifier::setupTexFlip` | Matching | 100.00% | 352 |
 | `cTexFlipModifier::setTexIndex(int)` | Matching | 100.00% | 48 |
 | `cTexFlipModifier::setupMaterialRecords` | Matching | 100.00% | 104 |
 | `cTexFlipModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 96 |
 | `cTexFlipModifier::update` | Matching | 99.99% | 392 |
 | `cTexFlipModifier::cTexFlipModifier(tAddTexFlipData const &, tInstanceRecord *)` | Matching | 99.98% | 240 |
-| `cTexFlipModifier::setupTexFlip` | Partial | 99.75% | 352 |
 | `cTexFlipModifier::signal(int, float)` | Matching | 98.33% | 240 |
 
 ### `object/uvscrollmodifier`
@@ -29478,7 +29478,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/sharedloginman`
 
-42 matching, 1 partial, 2 not started (45 total)
+43 matching, 1 partial, 1 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29501,6 +29501,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00266728(void*, int, int)` | Matching | 99.29% | 56 |
 | `func_00265A68(tUnknownLoginState*)` | Matching | 99.16% | 584 |
 | `func_00266550(char*)` | Matching | 98.90% | 40 |
+| `func_00266358(int *, int *)` | Matching | 98.88% | 504 |
 | `tUnknownLoginState::func_00265950` | Matching | 95.79% | 112 |
 | `func_00265F18(const char*)` | Matching | 95.00% | 80 |
 | `func_00265F68(const char*)` | Matching | 95.00% | 80 |
