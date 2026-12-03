@@ -1145,11 +1145,70 @@ cPS2GridMesh::~cPS2GridMesh()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003852E8);
+INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3Vector);
+#ifdef SKIP_ASM
+// Packs each strip's two rows of vertices, interleaved, into the buffer not in use.
+void cPS2GridMesh::Update(t3Vector* verts)
+{
+    int buffer = Unknown1A0 == 0;
+    for (int strip = 0; strip < m_iNumStrip; strip++) {
+        tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
+        int row = strip * m_iWidth;
+        int nextRow = row + m_iWidth;
+        int k = 0;
+        for (int i = 0; i < m_iWidth; i++) {
+            func_00385A38(dest->Verts, k, verts[row + i]);
+            func_00385A38(dest->Verts, k + 1, verts[nextRow + i]);
+            k += 2;
+        }
+    }
+    m_bUpdate = 1;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00385410);
+INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t2Vector);
+#ifdef SKIP_ASM
+// As Update(t3Vector*), for the UVs.
+void cPS2GridMesh::Update(t2Vector* uvs)
+{
+    int buffer = Unknown1A0 == 0;
+    for (int strip = 0; strip < m_iNumStrip; strip++) {
+        tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
+        int row = strip * m_iWidth;
+        int nextRow = row + m_iWidth;
+        int k = 0;
+        for (int i = 0; i < m_iWidth; i++) {
+            func_00385BA0(dest->Uvs, k, uvs[row + i]);
+            func_00385BA0(dest->Uvs, k + 1, uvs[nextRow + i]);
+            k += 2;
+        }
+    }
+    m_bUpdate = 1;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00385530);
+INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorP5tARGB);
+#ifdef SKIP_ASM
+// As Update(t3Vector*), packing each vertex's colour too.
+void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours)
+{
+    int buffer = Unknown1A0 == 0;
+    for (int strip = 0; strip < m_iNumStrip; strip++) {
+        tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
+        int row = strip * m_iWidth;
+        int nextRow = row + m_iWidth;
+        int k = 0;
+        for (int i = 0; i < m_iWidth; i++) {
+            func_00385AA0(dest->Colours, k, colours[row + i]);
+            func_00385A38(dest->Verts, k, verts[row + i]);
+            func_00385AA0(dest->Colours, k + 1, colours[nextRow + i]);
+            func_00385A38(dest->Verts, k + 1, verts[nextRow + i]);
+            k += 2;
+        }
+    }
+    m_bUpdate = 1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_003856B8);
 
@@ -1166,7 +1225,31 @@ void cPS2GridMesh::func_00385A38(short* verts, int index, const t3Vector& pos)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00385AA0);
+INCLUDE_ASM("render/ps2graphicsman", func_00385AA0__12cPS2GridMeshPsiRC5tARGB);
+#ifdef SKIP_ASM
+// Each channel is clamped to 0..1 and scaled to 5 bits (31 at most); alpha only keeps whether it is non-zero.
+void cPS2GridMesh::func_00385AA0(short* colours, int index, const tARGB& colour)
+{
+    unsigned char r = (int)(bracket(0.0f, colour.R, 1.0f) * 32.0f);
+    unsigned char g = (int)(bracket(0.0f, colour.G, 1.0f) * 32.0f);
+    unsigned char b = (int)(bracket(0.0f, colour.B, 1.0f) * 32.0f);
+    unsigned char a = (int)(bracket(0.0f, colour.A, 1.0f) * 32.0f);
+    if (r >= 32) {
+        r = 31;
+    }
+    if (g >= 32) {
+        g = 31;
+    }
+    if (b >= 32) {
+        b = 31;
+    }
+    unsigned int bit = a; // the alpha bit: set for any non-zero alpha
+    if (bit) {
+        bit = 1;
+    }
+    colours[index] = bit << 15 | b << 10 | g << 5 | r;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00385BA0__12cPS2GridMeshPsiRC8t2Vector);
 #ifdef SKIP_ASM
