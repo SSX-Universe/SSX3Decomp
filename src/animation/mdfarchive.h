@@ -41,6 +41,9 @@ public:
     cMdfArchive();
     ~cMdfArchive();
     void attachArchive(void* archive);
+    // Not in the PSP map (names from the PSP class method list; PS2 bodies and order: after attachArchive).
+    void attachConstArchive(const void* archive);
+    void loadArchive(const char* name, int memFlags);
     void purge();
     void linkArchive(const tMdfArchive* archive);
     int getNumModelParts() const;
