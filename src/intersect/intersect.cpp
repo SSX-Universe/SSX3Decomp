@@ -421,4 +421,32 @@ int cBXNash::staticObjectIntersect(cWorldIntersectType& test, tIntersectInfo* in
 #endif
 
 INCLUDE_ASM("intersect/intersect", staticObjectIntersect__7cBXNashR19cWorldIntersectTypeR14tIntersectInfob);
+#ifdef SKIP_ASM
+// The static-object hit nearest the test's ideal parameter (ties go to orderIntersectInfo); -1 when nothing is hit.
+float cBXNash::staticObjectIntersect(cWorldIntersectType& test, tIntersectInfo& info, bool includeridable)
+{
+    tIntersectInfo hits[128];
+    int count = staticObjectIntersect(test, hits, 128, includeridable);
+    if (count == 0) {
+        return -1.0f;
+    }
+
+    int best = 0;
+    float ideal = test.GetIdealParam();
+    float bestDist = EA::Math::fAbs(hits[0].Iparam - ideal);
+    for (int i = 1; i < count; i++) {
+        float dist = EA::Math::fAbs(hits[i].Iparam - ideal);
+        if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+        } else if (dist == bestDist) {
+            if (orderIntersectInfo(hits[i], hits[best])) {
+                best = i;
+            }
+        }
+    }
+    info = hits[best];
+    return info.Iparam;
+}
+#endif
 
