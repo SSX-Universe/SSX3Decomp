@@ -330,7 +330,6 @@ void cMCOverlayManager::update()
 
 INCLUDE_ASM("main/memcard", managerDeviceSelectUpdate__17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 92.93%: retail tests each state with xori/beqz, ours with li/beq; see docs/problematic_functions.md.
 void cMCOverlayManager::managerDeviceSelectUpdate()
 {
     mpMemCard->Update();
@@ -349,11 +348,25 @@ void cMCOverlayManager::managerDeviceSelectUpdate()
     if (!mpMemCard->IsBusy())
     {
         SetAction(kMCOVAction_LoadSave);
-        bool notInitialising = GetState() != kMCOverlay_InitCardsCheck &&
-                               GetState() != kMCOverlay_InitCardsCheckDone &&
-                               GetState() != kMCOverlay_InitFileCheck &&
-                               GetState() != kMCOverlay_InitFileCheckDone &&
-                               GetState() != kMCOverlay_InitFileCheckDevice;
+        // Built up as values: retail tests each state with xori/beqz rather than li/beq.
+        bool notInitialising = false;
+        bool initialising = GetState() == kMCOverlay_InitCardsCheck;
+        if (!initialising)
+        {
+            initialising = GetState() == kMCOverlay_InitCardsCheckDone;
+            if (!initialising)
+            {
+                initialising = GetState() == kMCOverlay_InitFileCheck;
+                if (!initialising)
+                {
+                    initialising = GetState() == kMCOverlay_InitFileCheckDone;
+                    if (!initialising)
+                    {
+                        notInitialising = GetState() != kMCOverlay_InitFileCheckDevice;
+                    }
+                }
+            }
+        }
         if (notInitialising)
         {
             SetState(kMCOverlay_CheckCards);

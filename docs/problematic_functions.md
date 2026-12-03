@@ -69,7 +69,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | intersect/overlaplist | `getpatchesandinstances__12cOverlapListRC9tBoundBox` | 99.99% | equivalent | Same code; only the stack slots of four spilled octant addresses are rotated (retail 0x28-0x34, ours starts at 0x34) |
 | intersect/overlaplist | `staticObjectIntersect__12cOverlapListR19cWorldIntersectTypeP14tIntersectInfoib` | 96.01% | equivalent | Registers of flags, info and max are rotated (retail s7/s6/s5). Tried: a ternary, flags before count, unsigned flags, flags set inside the loop or in the call |
 | intersect/overlaplist | `terrainIntersect__12cOverlapListR19cWorldIntersectTypeP14tIntersectInfoiP8tIntHint` | 99.42% | equivalent | Only the registers of info and &t4Vector::Zero are swapped (s7/s8). Tried: a walking output pointer, a per-hit reference and a per-hit pointer |
-| main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
 | main/memcard | `func_0023E8A0__17cMCOverlayManagerb` | 95.90% | equivalent | The no-card state test: retail uses `xori`/`beqz`, ours `li`/`beq` (same pattern as managerDeviceSelectUpdate) |
 | main/memcard | `OnHighlightNextDevice__17cMCOverlayManager` | 97.44% | equivalent | The `mMaxDevices == -1` early return: retail branches to the shared epilogue, ours restores s0 in the delay slot. Tried for(;;)/while(true), operand order of the final compare |
 | main/memcard | `OnHighlightPrevDevice__17cMCOverlayManager` | 93.59% | equivalent | Loop entry: retail jumps into the loop with `s2 = 1` set in the branch delay slot; ours sets s2 before. Same attempts as OnHighlightNextDevice |
@@ -245,15 +244,6 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 The g++ maximum operator (`a >? b`, which compiles to `max.s`) fixed this for cFloatMenuItem::input and
 cRGBTitleMenuItem::preRender: `EA::Math::fMax`'s inline asm numbers the operands the other way round.
 cAngleMenuItem::input uses `>?` too but still numbers the FPU registers of its step/clamp block differently.
-
-## main/memcard: managerDeviceSelectUpdate__17cMCOverlayManager (92.93%)
-
-Behaves the same. The only difference is how the five "initialising" states (0x31-0x34, 0x36) are tested:
-retail does `xori v0, state, N; beqz v0` per value, ours `li v0, N; beq state, v0`.
-- **Tried (6):** `==`/`||` and `!=`/`&&` chains, in a local bool and directly in the `if`; reading mState
-  directly (GCC folds the four consecutive values into one range check: 72-89%); an `int` copy of the state.
-  Going through the inline `GetState()` (a real PSP method) stops the range fold: 92.93%.
-- **Ideas:** a different inline predicate around the chain; the states compared through another enum type.
 
 ## wscript/wscriptman: init__12cCollectPool (77%)
 
