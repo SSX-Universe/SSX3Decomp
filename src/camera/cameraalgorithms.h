@@ -644,6 +644,7 @@ public:
     enum eCamDirection { keCamDirection_Unknown = 0 };
     cDirectionChaseAlgorithm(eCamDirection direction);
     virtual void snap(int viewIndex);
+    virtual void update();
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
     virtual ~cDirectionChaseAlgorithm();
     virtual float getRestDrop();
