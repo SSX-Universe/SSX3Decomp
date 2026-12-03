@@ -3823,6 +3823,7 @@ calcElemPosX__13cOVStateHUD1Pfffiib = 0x0021E750; //type:func
 calcElemPosY__13cOVStateHUD1Pfffi = 0x0021E7A8; //type:func
 func_0021E7E0__13cOVStateHUD1PRC5tARGBR8t2VectorT2fffff = 0x0021E7E0; //type:func
 func_0021EA00__13cOVStateHUD1PRC5tARGBR8t2Vectorffffff = 0x0021EA00; //type:func
+renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii = 0x0021ED48; //type:func
 func_0021F338__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefiiPC8t2VectorT4f = 0x0021F338; //type:func
 renderFinishMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoib = 0x0021F660; //type:func
 _$_13cFEStateLodge = 0x00220D70; //type:func

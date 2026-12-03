@@ -1434,13 +1434,6 @@ result code (3 when unknown). Same switch tables and values as retail, but retai
 returns or movn/movz conditional moves. Tried: nested switches everywhere, `if` chains, `!=` forms for the -2 test, and
 `break` vs `return 3` for the default states 1/3/10.
 
-## fe/ovstatehud: `func_0021E7E0__13cOVStateHUD1PRC5tARGBR8t2VectorT2fffff` (95.79%)
-Same instructions and constants. The only differences are scheduling: retail loads `TheGraphicsMan` and its
-draw state after the size updates, ours hoists the `TheGraphicsMan` load above the grow multiplies (retail
-also multiplies size.y by (sy - 1) first). Tried: dh before dw (95.60%), a local `id` for the texture id,
-`SetTexture(Unknown474, 0)`, a `sDrawState*` local, `tARGB*` local versus `tARGB&` (the pointer local fixed the
-stack frame and the saved-register copy of &col).
-
 ## fe: `onWidgetMenu__21cFEStateBonusMaterialP7cUIMenuUiUi` and `onWidgetMenu__19cFEPopupOptionResetP7cUIMenuUiUi` (63%)
 Both return 0x100 for menu events 8-9 (OptionReset: 7-9) and 0x101 otherwise. Retail branches out on
 `event >= 10`, then picks 0x100/0x101 with `sltiu`+`movn` on `event < 8`. Tried: one `&&` range test (GCC folds
@@ -1475,6 +1468,7 @@ when stepping (`v0 = *link; link = &v0->mHashLink`) and branches into the compar
 | ui/uitextscroll | `__13cUITextScrollP9cUIScreenP8cUIThing` | 67% (not in source) | - | Body is clear: tAttrTextScroll's constructor clears mMode, mShadow, mUnicode and mStaticColour, mList (a cList, PSP name) is built, the pointers, ids and offsets are zeroed and setInputMap(0) is called. Retail clears the four bits with one byte op (`lbu`/`andi 0xC6`/`sb`) while setUIData accesses the same bitfield word-wide; an inline constructor with unsigned int bitfields gives four word-wide masks (67%), so it is left as asm. |
 | object/floatingnode | `updateNode__13cFloatingNode` | 98.43% | equivalent | Same arithmetic, clamps (bracket) and stores; OX and OY load into swapped registers, which reorders their two stores, and the three resets come out in another order. Tried all six reset orders with both OX/OY update orders, and computing the Y tilt first (97.7%). |
 | fe/ovstatehud | `renderFinishMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoib` | 95.50% | equivalent | Same instructions and constants. Retail multiplies size by elemScale into fv0/fv1 and loads the two pivot bytes (`lb a6`/`lb a5`) after the size stores, next to the calcElemPos jal; ours swaps fv0/fv1 and schedules the `lb`s between the multiplies. Tried y-before-x (93.8%) and an inline `scaleSize(t2Vector&, const t2Vector&)` helper (no change). |
+| fe/ovstatehud | `renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii` | 90.93% | equivalent | Same size and frame. Register allocation differs: retail keeps `mode` in s8 and spills &colour, ours spills mode; in the inlined glow, retail copies the glow colour before the position and size copies. Tried: defs[element] in place of a def pointer (84.9%), a separate `under = layer - 1` (86.9%) and `bkgdElement = element + 1` (90.9%). |
 | util/menu | `render__21cUnknownGraphMenuItemRC5tRect` | 97.05% | equivalent | Same instructions, size and frame layout apart from one register: GCC keeps `%hi(D_004D53D0)` (the curve colour) in s7 from early in the function, which costs an extra saved register (frame 0x1F0 vs 0x1E0) and shifts a few registers in the curve block. Tried: setGraphColour for the box colour too (91.5%). Block-scoped uv/position (sharing retail's sp+0x110 slot) and the const tARGB& helper (colour reloaded after the draw-layer store) got it from 81% to 97%. |
 ## fe/festatenetmainmenu: func_001C3310__13cFEStateStats (99.55%)
 Logic and frame match (0x110). Only the order of two argument-address spills differs: retail stores &value (sp+0x60)
