@@ -20,7 +20,7 @@ struct tPatchRecord {
     /* 0x0 */ char Unknown0[0x8];
     /* 0x8 */ short m_sSurfaceType;
     /* 0xA */ short m_sSurfaceFlags;
-    /* 0xC */ char UnknownC[0x4];
+    /* 0xC */ int m_iFlags; // PSP name; bits 3i..3i+2 give the kind of texture layer i (1 base, 5 light map)
     /* 0x10 */ t2Vector m_fMapScale[2]; // the PSP's float m_fMapScale[4]: a start and a size
     /* 0x20 */ t2Vector m_fUV0[4]; // the PSP's float m_fUV0[2][4]: the four corners
     /* 0x40 */ char Unknown40[0x110];
@@ -28,7 +28,8 @@ struct tPatchRecord {
     /* 0x154 */ tStreamMap m_SMap;
     /* 0x158 */ t3Vector m_fvMin;
     /* 0x164 */ t3Vector m_fvMax;
-    /* 0x170 */ char Unknown170[0x36];
+    /* 0x170 */ char Unknown170[0x30];
+    /* 0x1A0 */ short m_sTextures[3]; // PSP name
     // One value per patch list of cPS2BezierMan, copied into the list entry by AddPatch.
     /* 0x1A6 */ unsigned short Unknown1A6;
     /* 0x1A8 */ unsigned short Unknown1A8;

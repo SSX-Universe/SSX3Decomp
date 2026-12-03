@@ -52,6 +52,12 @@ inline tARGB operator*(const tARGB& colour, float scale)
     return tARGB(colour.A * scale, colour.R * scale, colour.G * scale, colour.B * scale);
 }
 
+// Channel-wise product (the PSP build's operator*(const tARGB&, const tARGB&)).
+inline tARGB operator*(const tARGB& a, const tARGB& b)
+{
+    return tARGB(a.A * b.A, a.R * b.R, a.G * b.G, a.B * b.B);
+}
+
 inline tARGB operator+(const tARGB& a, const tARGB& b)
 {
     return tARGB(a.A + b.A, a.R + b.R, a.G + b.G, a.B + b.B);

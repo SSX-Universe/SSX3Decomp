@@ -156,7 +156,6 @@ class cGraphicsMan {
 public:
     // Makes the matrix's weights those of a near-equal matrix in the history, or adds it.
     void AddBlendedMatrix(tMdfBlendedMatrix& matrix);
-    tARGB GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter);
     void UploadTextures();
     bool IsRenderIdle();
     void SetNumViews(int numViews);
@@ -300,7 +299,7 @@ public:
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour); // slot 55 (PSP name and order)
     virtual unsigned int GetTextureWidth(int textureId);  // slot 56 (PSP name)
     virtual unsigned int GetTextureHeight(int textureId); // slot 57 (PSP name)
-    virtual void UnknownVirtual58();
+    virtual tARGB GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter); // slot 58 (vtable 0x00493950)
     virtual void CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width,
                                          unsigned int height); // slot 59 (PSP name)
     virtual void RemoveScreenGrabTexture(tScreenGrabHandle& handle); // slot 60 (PSP name)
