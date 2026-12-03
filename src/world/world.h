@@ -16,6 +16,7 @@ class Nash;
 #include "wscript/wscriptman.h"
 #include "vector.h"
 #include "world/worldview.h"
+#include "world/streamman.h"
 
 struct tModelRecord;
 struct tParticleModelRecord;
@@ -42,6 +43,7 @@ public:
     ~cWorld();
     void init();
     void load(const char* name, nash::Nash* nash);
+    bool isValidResouce(eBxStreamDataType type, tResourceID id); // PSP spelling; inline in world/worldcache.h
     tModelRecord* getModelResource(tResourceID id); // inline in world/worldcache.h
     tPatchRecord* getPatchResource(tResourceID id); // inline in world/worldcache.h
     tMaterialRecord* getMaterialResource(tResourceID id); // inline in world/worldcache.h

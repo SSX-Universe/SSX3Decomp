@@ -1564,3 +1564,12 @@ Same logic (min/max start at +-1e10 with w = 1; the bounding sphere when sphMask
 vector at sp+0; ours uses 0x50 bytes and other slots, and stores the first vector's x/z in the other order. Tried
 separate radius/lo/hi locals (93.34%), one reused temporary with inline radius temporaries (95.97%), and the
 chained assignment in both directions.
+## object/meshanimnode: render__13cMeshAnimNode (96.33%)
+
+- **Best:** 96.33% (`scripts/check_func.py object/meshanimnode render__13cMeshAnimNode`).
+- **Differs:** same instructions in the same order, only the register numbering of the texture check: retail keeps
+  `this` in t4, the material count in a7 and the counter in a6, ours `this` in a4, the count in t4 and the counter in
+  a7, which also swaps the two 0xFF/-0x100 constant registers of the inlined cWorld::isValidResouce.
+- **Tried:** the count in the loop condition (94.49%), a local for the model or its material block (96.33% / 94.49%),
+  an instance local (94.76%), the matrix array declared first (91%), the texture index or the world in a local, the
+  resource ID fields in the other order (92.56%).

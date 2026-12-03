@@ -15,6 +15,7 @@ enum eBxStreamDataType {
     kBxStreamData_Instance = 3,
     kBxStreamData_ParticleModel = 4,
     kBxStreamData_Spline = 8,
+    kBxStreamData_Image = 9,
     kBxStreamData_Num = 28,
 };
 

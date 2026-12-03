@@ -163,6 +163,14 @@ public:
     {
         m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc = ADD32toTAG24(reinterpret_cast<int>(data));
     }
+    // True when the resource is loaded (PSP name and spelling).
+    bool isValidResouce(eBxStreamDataType type, unsigned int index)
+    {
+        if (m_pCacheTable[type].m_uiNumTag < index) {
+            return false;
+        }
+        return m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc != 0;
+    }
     void* get(eBxStreamDataType type, unsigned int index)
     {
         int tag = m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc;
@@ -242,6 +250,19 @@ public:
 
 class cWorldCache {
 public:
+    // True when the resource is loaded; section 0xFF is the shared table (PSP name and spelling).
+    bool isValidResouce(eBxStreamDataType type, tResourceID id)
+    {
+        unsigned int section = id.m_Section;
+        unsigned int index = id.m_Index;
+        if (section == 0xFF) {
+            return m_pSharedCacheTable->isValidResouce(type, index);
+        }
+        if (section < mp_DataHeader->m_uiNumSections && m_pSectionCacheTable[section] != 0) {
+            return m_pSectionCacheTable[section]->isValidResouce(type, index);
+        }
+        return false;
+    }
     tModelRecord* getModel(tResourceID id) const
     {
         cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
@@ -385,6 +406,11 @@ inline bool cWorld::isValid(tPatchRecord* patch)
         return cache->m_HullPages[patch->m_SMap.m_iHullID].m_State == cWorldCache::kHullPage_Active;
     }
     return false;
+}
+
+inline bool cWorld::isValidResouce(eBxStreamDataType type, tResourceID id)
+{
+    return m_pWorldCache->isValidResouce(type, id);
 }
 
 inline tModelRecord* cWorld::getModelResource(tResourceID id)
