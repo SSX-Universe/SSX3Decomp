@@ -35,10 +35,37 @@ struct tAdfAnimChunk {
     /* 0x6 */ unsigned short mNumChunkFrames;
 };
 
-// One compressed channel (PSP layout; the parameters are not declared). Size 0x14.
+// How a compressed channel stores its values (PSP names; the PS2 data uses types 0-9).
+enum eChanType {
+    eCT_Zero = 0,
+    eCT_Constant = 1,
+    eCT_Linear = 2,
+    eCT_Quadratic = 3,
+    eCT_Cubic = 4,
+    eCT_TwoLine = 5,
+    eCT_QuantizeByte = 6,
+    eCT_QuantizeByte2 = 7,
+    eCT_QuantizeShort = 8,
+    eCT_Raw = 9,
+    eCT_Num = 10
+};
+
+// One compressed channel (PSP layout). Size 0x14.
 struct tCmpChannel {
-    /* 0x00 */ int channelType;
-    /* 0x04 */ char Unknown04[0x10];
+    /* 0x00 */ eChanType channelType;
+    /* 0x04 */ union {
+        struct {
+            float coef0;
+            float coef1;
+            float coef2;
+            float coef3;
+        } Polynomial;
+        struct {
+            float offset;
+            float scale;
+            int dataIndex; // the channel's index among the channels of its quantized type
+        } Quantized;
+    } uParam;
 };
 
 // Reads the frames of one compressed chunk (PSP layout). Size 0x18.
