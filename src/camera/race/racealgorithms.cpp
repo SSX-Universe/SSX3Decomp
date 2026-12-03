@@ -322,7 +322,7 @@ void cLookAtChaseAlgorithm::updateFollowDistance(const cChaseSetup& setup, float
         ExtraBoostDist = boostKick * EA::Math::fSqrt(setup.Boost);
     }
     LastBoostWarp = setup.Boost;
-    ExtraBoostDist = EA::Math::fMax(ExtraBoostDist - kickDecay, 0.0f);
+    ExtraBoostDist = (ExtraBoostDist - kickDecay) >? 0.0f; // g++ max operator; fMax does not match here
     dist += ExtraBoostDist;
     const float& smoothness = dist < LastDist ? smoothnessCloser : smoothnessAway;
     LastDist = smoothness * LastDist + (1.0f - smoothness) * dist;
