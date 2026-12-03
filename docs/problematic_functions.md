@@ -699,11 +699,13 @@ Same calls and stores; retail stores Unknown00 in both branches (a beql delay sl
 first. Not retried. (`BuddyMan::func_00261460` now has C++ at 86.67%: see its table row. Its xori/beqz test is
 solved with the value-bool form that matched managerDeviceSelectUpdate.)
 
-## sound/speechsys: `func_002B1458__17tUnknownSpeechSysiiiifib` (59.66%)
+## sound/speechsys: `func_002B1458__17tUnknownSpeechSysiiiifib` (97.90%)
 
-Same reads, writes and returns (find a matching or free entry among the ten; refresh or fill it). Retail walks the
-entries with a pointer to entry 0's mTimer (this+0x1C) and writes the new entry through both this+0x18+i*32 and
-this+i*32; ours uses one pointer. Tried: indexing mEntries[i] throughout (43.46%), testing inactive first (26.12%).
+Same code apart from register allocation (find a matching or free entry among the ten; refresh or fill it). Written
+with a mEntries[i] loop, the !refresh test before the timer reset, and an `entries = mEntries` local used only for the
+new entry's mActive store (that gives retail's two base pointers, this+0x18+i*32 and this+i*32). Retail keeps the
+base in v1, the index in a2, 180 in t6 and the walking pointer in a1; ours t6/a1/a2/v1. Tried: declaration orders,
+a pointer loop (89.84%), entries[] throughout (63.96%), do-while, nested channel/id tests, inactive first (58.30%).
 The parameter order is a guess from the entry's field order.
 - bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
 
