@@ -9,6 +9,7 @@
 class cBankSys : virtual public cBankManager {
 public:
     cBankSys(int maxBanks, eSOUNDDEF_MODE mode);
+    ~cBankSys();
     // Returns the handle of the sound it starts (func_002906B8). See docs/unnamed_symbols.md.
     virtual int func_002BA6B0(int unknown1, int unknown2);
     void SFX_Bank(int bank);

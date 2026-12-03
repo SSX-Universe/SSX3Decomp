@@ -76,6 +76,10 @@ struct tUnknownSoundSysOptions {
 extern "C" {
 #endif
 
+// Called by cController's constructor (func_003B97D8) and destructor (func_003B9880); names unknown.
+void func_003B97D8();
+void func_003B9880();
+
 // Memory (the heap the library loads sound banks into; names unknown)
 void func_003B4DD8(tUnknownSoundSysOptions* options);
 void func_003B4FC0(tUnknownSoundSysOptions* options);
