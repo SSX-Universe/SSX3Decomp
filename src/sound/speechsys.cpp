@@ -582,21 +582,22 @@ void tUnknownSpeechSys::func_002B1428()
 
 INCLUDE_ASM("sound/speechsys", func_002B1458__17tUnknownSpeechSysiiiifib);
 #ifdef SKIP_ASM
-// 59.66%: same logic; retail walks the entries with a pointer into mTimer and keeps the base in another
-// register (docs/problematic_functions.md).
+// Adds a speech entry for channel/id in the first free slot (0 if there is none); an entry already there is
+// refreshed (its timer reset) when refresh is set. 97.90%: register allocation only (retail: base v1, index a2,
+// 180 in t6, walking pointer a1); see docs/problematic_functions.md.
 int tUnknownSpeechSys::func_002B1458(int channel, int id, int unknown3, int unknown4, float unknown5, int unknown6,
                                      bool refresh)
 {
+    tUnknownSpeechEntry* entries = mEntries;
     int freeIndex = -1;
     for (int i = 0; i < 10; i++) {
-        tUnknownSpeechEntry& entry = mEntries[i];
-        if (entry.mActive) {
-            if (entry.mChannel == channel && entry.Unknown0C == id) {
-                if (refresh) {
-                    entry.mTimer = 180;
-                    return 1;
+        if (mEntries[i].mActive) {
+            if (mEntries[i].mChannel == channel && mEntries[i].Unknown0C == id) {
+                if (!refresh) {
+                    return 0;
                 }
-                return 0;
+                mEntries[i].mTimer = 180;
+                return 1;
             }
         } else if (freeIndex == -1) {
             freeIndex = i;
@@ -605,15 +606,14 @@ int tUnknownSpeechSys::func_002B1458(int channel, int id, int unknown3, int unkn
     if (freeIndex == -1) {
         return 0;
     }
-    tUnknownSpeechEntry& entry = mEntries[freeIndex];
-    entry.mActive = 1;
-    entry.mTimer = 180;
-    entry.mChannel = channel;
-    entry.Unknown0C = id;
-    entry.mRider = reinterpret_cast<cRider*>(unknown3);
-    entry.Unknown14 = unknown4;
-    entry.Unknown18 = unknown5;
-    entry.mCallback = reinterpret_cast<void (*)(int)>(unknown6);
+    entries[freeIndex].mActive = 1;
+    mEntries[freeIndex].mTimer = 180;
+    mEntries[freeIndex].mChannel = channel;
+    mEntries[freeIndex].Unknown0C = id;
+    mEntries[freeIndex].mRider = reinterpret_cast<cRider*>(unknown3);
+    mEntries[freeIndex].Unknown14 = unknown4;
+    mEntries[freeIndex].Unknown18 = unknown5;
+    mEntries[freeIndex].mCallback = reinterpret_cast<void (*)(int)>(unknown6);
     return 1;
 }
 #endif
