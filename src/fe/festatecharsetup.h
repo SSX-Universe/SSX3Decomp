@@ -1,5 +1,8 @@
 #ifndef FE_FESTATECHARSETUP_H
 #define FE_FESTATECHARSETUP_H
+// ~cFEStateCharSetup is inline (cFEStateRiderDetail::~cFEStateRiderDetail expands it); its out-of-line copy is
+// in _Unknown/func_001DD8A0 (#pragma implementation).
+#pragma interface
 
 #include "common.h"
 #include "fe/festate.h"
@@ -43,7 +46,7 @@ public:
 class cFEStateCharSetup : public cFEState {
 public:
     cFEStateCharSetup(cUIEngine* engine, char userNum);
-    virtual ~cFEStateCharSetup();
+    virtual ~cFEStateCharSetup() {}
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onDestroyScreen();
@@ -62,6 +65,7 @@ public:
 class cFEStateRiderDetail : public cFEStateCharSetup {
 public:
     cFEStateRiderDetail(cUIEngine* engine, char userNum);
+    virtual ~cFEStateRiderDetail();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
