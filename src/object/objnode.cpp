@@ -216,7 +216,15 @@ void cBucketMan::remove(cObjNode* node)
 }
 #endif
 
-INCLUDE_ASM("object/objnode", func_00354E78);
+INCLUDE_ASM("object/objnode", unlink__10cBucketManP8cObjNode);
+#ifdef SKIP_ASM
+void cBucketMan::unlink(cObjNode* node)
+{
+    remove(node);
+    node->Next = 0;
+    node->Prev = 0;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", first__10cBucketMani);
 #ifdef SKIP_ASM

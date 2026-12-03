@@ -119,6 +119,7 @@ public:
     void init(int numBuckets);
     void setsortflag(int bucket); // PSP name
     void remove(cObjNode* node);
+    void unlink(cObjNode* node); // PSP name: remove, then clear the links
     void purge();
 
     /* 0x0 */ int NumBuckets;
