@@ -1336,13 +1336,6 @@ return;`. The cases are in retail's block order (5, 6, 1, 2, 7, 8).
 - **Tried:** the second condition inline (90.4%), as a static inline bool helper (97.6%, kept), the helper with
   `!(mode == 5 || mode == 6)` (no change).
 
-## fe/fefullkeyboard: updateViewable__14cKeyboardPopupb (97.73%)
-The only code difference is the scroll loop's end test, in both copies of the rotated loop condition. Retail loads
-miViewableEndIndex into v0, copies it to a0, then does `slt v0, v0, v1`; ours loads it into v1 and needs no copy
-(which also leaves ee-as adding a short-loop nop). Tried: a local for the end index (several forms), reversed and
-negated comparisons, ++ / += forms and one combined while condition. All give the same code or worse.
-
-
 ## fe/fepopup: `adjustLayer__12cScreenPopupi` (76.72%)
 
 Same behaviour, 12 bytes longer. Each block adds `layer` to the 5-bit `mAttr.mLayer`. Retail loads the clear mask
