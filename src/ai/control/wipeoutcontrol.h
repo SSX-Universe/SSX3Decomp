@@ -53,6 +53,8 @@ public:
     float chooseTumbleAnimRate();
     void playWipeoutGroundImpactAnim();
     bool canRecover() const { return RiderState != kRS_Recover; }
+    // The board came off (PSP name; out of line there). Retail reads the flag at 0x150 as a word.
+    bool isYardsale() const { return *reinterpret_cast<const int*>(&UseBoardOrientation) == 1; }
     // The wipeout hit something at this velocity (PSP name).
     void impact(const t4Vector& velocity)
     {

@@ -14,6 +14,8 @@
 #include "ai/ridermetrix.h"
 #include "wscript/wscriptman.h"
 #include "ai/computer.h"
+#include "path/pathsys.h"
+#include "camera/camera.h"
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", gainFocus__15cWipeoutControl13eControlState);
 #ifdef SKIP_ASM
@@ -92,8 +94,132 @@ void cWipeoutControl::update(const tWipeoutCmd& cmd)
 #endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateLaunch__15cWipeoutControl);
+#ifdef SKIP_ASM
+// Throws the rider (and, when the board comes off, the board) with the velocity the hit clip had at its last frame,
+// then starts the air or ground part of the wipeout.
+void cWipeoutControl::updateLaunch()
+{
+    tPose* riderPose = &AnimModel->getSkelPose()[HipSkelIndex];
+    tPose* boardPose = &AnimModel->getSkelPose()[BoardChildSkelIndex];
+    float percent = RiderAnim->getCurrentAnimFramePercent(kSEQR_Body);
+    if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
+        cAnimSequence* seq = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
+        float invDt = seq->TimeScale / ((percent - PrevFramePercent) * seq->getTotalTime(0));
+        // PSP cWipeoutControl::calcVelFromAnim, written out here for the rider and the board. FrameRateFactor is
+        // read directly (PSP cRiderAnimBase::getFrameRateFactor) and the conjugate is PSP tquat::invert.
+        t4Vector vel = (riderPose->P - RiderPrevPose.P) * RiderAnim->FrameRateFactor * invDt;
+        t4Vector diff = riderPose->Q - RiderPrevPose.Q;
+        tQuaternion inverse(riderPose->Q.w, riderPose->Q.x, riderPose->Q.y, riderPose->Q.z);
+        inverse.x = -inverse.x;
+        inverse.y = -inverse.y;
+        inverse.z = -inverse.z;
+        tquat spin = static_cast<const tquat&>(diff) * tquat(inverse);
+        t4Vector angVel = t4Vector(spin.x, spin.y, spin.z, 0.0f) * (invDt * 2.0f);
+        RiderHandler->throwRider(Velocity, angVel);
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WHitLoseBoard) {
+            vel = (boardPose->P - BoardPrevPose.P) * RiderAnim->FrameRateFactor * invDt;
+            diff = boardPose->Q - BoardPrevPose.Q;
+            inverse = tQuaternion(boardPose->Q.w, boardPose->Q.x, boardPose->Q.y, boardPose->Q.z);
+            inverse.x = -inverse.x;
+            inverse.y = -inverse.y;
+            inverse.z = -inverse.z;
+            spin = static_cast<const tquat&>(diff) * tquat(inverse);
+            angVel = t4Vector(spin.x, spin.y, spin.z, 0.0f) * (invDt * 2.0f);
+            RiderHandler->func_00136D40(vel, angVel, *boardPose);
+        }
+        if (RiderHandler->getWipeoutMotionState() == 1) {
+            RiderState = kRS_Air;
+            playWipeoutHitTransitionAnim();
+        } else {
+            RiderState = kRS_Ground;
+            playWipeoutHitTransitionAnim();
+            if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlide
+                || RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlideNoBoard) {
+                cAudioInterface::bxAudio()->WipeoutSlideStart(this);
+            } else {
+                cAudioInterface::bxAudio()->WipeoutTumbleStart(this);
+            }
+        }
+    } else if (percent < 0.95f) {
+        PrevFramePercent = percent;
+        RiderPrevPose = *riderPose;
+        BoardPrevPose = *boardPose;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateGround__15cWipeoutControl);
+#ifdef SKIP_ASM
+// The tumble or slide along the ground: shakes the camera with the speed, and once the clip ends (or the rider
+// slows down) either gets up, resets the rider or gets stuck. Leaving the ground starts the air part again.
+void cWipeoutControl::updateGround()
+{
+    float speed = ~Velocity;
+    if (ViewIndex >= 0) {
+        // PSP rampStep(0, 100, cps2kph(speed)); retail divides without subtracting the zero.
+        float kph = cps2kph(speed);
+        float shake = 0.0f;
+        float hi = 100.0f;
+        if (0.0f <= kph) {
+            if (kph <= hi) {
+                shake = kph / hi;
+            } else {
+                shake = 1.0f;
+            }
+        }
+        if (isLocal()) {
+            SSXApp->getGame()->getViewMan()->getView(ViewIndex)->shakeCamera(eCST_Wipeout, shake, 0.0f);
+        }
+    }
+    float rate = chooseTumbleAnimRate();
+    vibrationRumble(rate * 0.5f);
+    if (IsNewImpact) {
+        IsNewImpact = false;
+        vibrationBump(~LatestImpact);
+    } else if (isYardsale() && speed < kph2cps(1.0f)) {
+        playWipeoutStuckAnim();
+        RiderState = kRS_Stuck;
+        cAudioInterface::bxAudio()->WipeoutSlideEnd(this);
+        cAudioInterface::bxAudio()->WipeoutTumbleEnd(this);
+    } else if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)
+               || RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlide
+               || RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlideNoBoard) {
+        float minSpeed = kph2cps(25.0f);
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(0x1C)) { // PSP 0x1F
+            minSpeed = kph2cps(60.0f);
+        }
+        bool done = RecoverPercent >= 1.0f || isPastFinishLine();
+        if ((!isYardsale() && speed < minSpeed) || done) {
+            if (SurfaceType == eST_Rock_WipeOut || isYardsale()) {
+                if (done) {
+                    checkForReset(false, eAR_UberWipeout);
+                    flagEventWipeoutRecover(true);
+                } else if (speed < kph2cps(10.0f)) {
+                    playWipeoutStuckAnim();
+                    RiderState = kRS_Stuck;
+                }
+            } else {
+                flagEventWipeoutRecover(done);
+                if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(0x1C)) {
+                    // PSP: PlayGrunt(this, 1, true)
+                    cAudioInterface::bxAudio()->func_0029F660(this, 1, 0);
+                }
+                playWipeoutGroundRecoverAnim();
+                RiderState = kRS_Recover;
+            }
+            cAudioInterface::bxAudio()->WipeoutSlideEnd(this);
+            cAudioInterface::bxAudio()->WipeoutTumbleEnd(this);
+        } else if (RiderHandler->getWipeoutMotionState() == 1) {
+            playWipeoutAirAnim();
+            RiderState = kRS_Air;
+            cAudioInterface::bxAudio()->WipeoutSlideEnd(this);
+            cAudioInterface::bxAudio()->WipeoutTumbleEnd(this);
+        } else if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
+            playWipeoutGroundAnim();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateAir__15cWipeoutControl);
 #ifdef SKIP_ASM

@@ -1482,3 +1482,15 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
   and merges case 2 differently (24 bytes short in total).
 - **Tried:** a shared `const char* highlight` (88.7%, loads it through v0 and puts the shared tail after the loop),
   testing CourseList first with the loop in the if (71%), chained getObjectByHashName()->setVisible (82%).
+
+## ai/control/wipeoutcontrol: updateLaunch__15cWipeoutControl (90.79%)
+
+- **Best:** 90.79% (`scripts/check_func.py ai/control/wipeoutcontrol updateLaunch__15cWipeoutControl`).
+- **Differs:** same logic, calls and stores. As in cHandplantMotion::init, retail builds the conjugate of the pose
+  quaternion (PSP `tquat::invert`) in a temporary (copy w, x, y, z, then store the negated x, y, z) and copies
+  it to the multiply operand; our named tQuaternion local takes its own slot, so the frame is 0x10 bigger and
+  the later slots shift. The velocity math is written out twice (the PSP calls cWipeoutControl::calcVelFromAnim
+  for the board): the rider copy initialises vel/diff/spin/angVel and the board copy assigns them, which gives
+  the extra stores retail has.
+- **Tried:** calcVelFromAnim as an inline member (92.88%, but without those stores), the clip time in a local.
+  Likely fix: a PS2 `tquat::invert() const` inline in include/vector.h returning a tQuaternion by value.
