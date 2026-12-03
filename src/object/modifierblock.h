@@ -118,6 +118,7 @@ public:
 class cTexFlipModifier : public cTexFlipModifierState {
 public:
     cTexFlipModifier(const tAddTexFlipData& data, tInstanceRecord* instance);
+    cTexFlipModifier(class cBxReplayFrame* frame);
     void update();
     void signal(int signal, float value);
     void setupTexFlip();

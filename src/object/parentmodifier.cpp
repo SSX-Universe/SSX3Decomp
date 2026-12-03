@@ -210,5 +210,5 @@ cAvaSplineModifier::cAvaSplineModifier(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("object/parentmodifier", func_00357798);
+INCLUDE_ASM("object/parentmodifier", __18cAvaSplineModifierP14cBxReplayFrame);
 

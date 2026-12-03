@@ -41,6 +41,7 @@ public:
 class cRollerModifier : public cTransformModifier, public cRollerNodeState, public cRigidBody {
 public:
     cRollerModifier(const tAddRollerData& data, const tIntersectInfo* intersect, const tCollideInfo* collide);
+    cRollerModifier(class cBxReplayFrame* frame);
     ~cRollerModifier();
     void collide(const tCollideInfo* info, const tIntersectInfo* intersect);
     void Collision(const tCollideInfo* info, const tIntersectInfo* intersect);

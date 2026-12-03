@@ -9,6 +9,7 @@
 class cAvaSplineModifier : public cTransformModifier {
 public:
     cAvaSplineModifier(tInstanceRecord* instance);
+    cAvaSplineModifier(class cBxReplayFrame* frame);
     virtual void setBoundBox(const tBoundBox& box);
 
     /* 0x10 */ tBoundBox BoundBox;
