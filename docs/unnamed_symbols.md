@@ -773,3 +773,4 @@ No PSP counterparts (the PSP build inlines cFERider's helpers) and no July 17 na
 
 ## Transition UVs (2026-12-04, manager)
 - `D_004A0858`, `D_004A085C`, `D_004A0860` (small data, floats): FigureOutTransitionUVs sets them from the TV display format: mfTVYOffset, mfTVYScale + mfTVYOffset, and their difference. The PSP has them as file statics with no map names.
+- `D_004A087C` (small data, int): cScriptObjEvent::OnEndObjectUse clears it when the event frame has an environment state list, where the PSP calls cRenderStateMan::setIndoor(false). Not cRenderStateMan::m_indoor (0x4A3B60); nothing else on the PS2 references it.
