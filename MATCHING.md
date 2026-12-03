@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,110 | 60.30% |
+| Matching | 9,112 | 60.32% |
 | Partial | 331 | 2.19% |
-| Not started | 5,666 | 37.51% |
+| Not started | 5,664 | 37.49% |
 | **Total** | **15,107** | |
 
-Code matched: 1,609,676 of 3,330,616 bytes (48.33%).
+Code matched: 1,609,996 of 3,330,616 bytes (48.34%).
 
 ## Per-file summary
 
@@ -1158,6 +1158,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00222098` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002221C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00229F80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0022A368` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0022A408` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022C708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022C790` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233AF0` | 1 | 0 | 0 | 1 |
@@ -11991,11 +11993,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0022A368`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FrustumIntersector::AddAllInstancesCrossing(CellClipT *, int)` | Matching | 97.50% | 160 |
 
 ### `_Unknown/func_0022A408`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FrustumIntersector::AddAllPatchesCrossing(CellClipT *, int)` | Matching | 97.50% | 160 |
 
 ### `_Unknown/func_0022A4A8`
 

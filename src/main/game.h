@@ -10,11 +10,33 @@
 
 struct tHaloRecord;
 struct tParticleInstanceRecord;
+struct tInstanceRecord;
+struct tPatchRecord;
+namespace nash {
+class Cell;
+}
+
+// A cell the frustum touches and which of its clip planes it crosses (PSP name and layout). Size 0x8.
+struct CellClipT {
+    /* 0x0 */ const nash::Cell* pCell;
+    /* 0x4 */ unsigned int uVisMask;
+};
 
 // What the camera frustum contains (PSP name and members; the PS2 layout is 0x40 shorter before the halo lists).
 // Only the fog volume and light halo lists are declared; the cells, instances and patches come before them.
 class FrustumIntersector {
 public:
+    // PSP names.
+    void crossinginstance(tInstanceRecord* instance, unsigned int visMask);
+    void crossingpatch(tPatchRecord* patch, unsigned int visMask);
+    void crossingfogvolume(tParticleInstanceRecord* volume, unsigned int visMask);
+    void AddAllInstancesCrossing(CellClipT* cells, int count);
+    void AddAllPatchesCrossing(CellClipT* cells, int count);
+    void AddAllTypedCrossing(CellClipT* cells, int count);
+    void AddAllInstancesInside(CellClipT* cells, int count);
+    void AddAllPatchesInside(CellClipT* cells, int count);
+    void AddAllTypedInside(CellClipT* cells, int count);
+
     // PSP names; inline on the PS2.
     tParticleInstanceRecord* const* getfogvolumesinside(int& count) const
     {
@@ -37,7 +59,10 @@ public:
         return lighthaloscrossing;
     }
 
-    /* 0x0000 */ char Unknown0000[0x78B4];
+    /* 0x0000 */ char Unknown0000[0x50A4];
+    /* 0x50A4 */ tInstanceRecord* lastinstance;
+    /* 0x50A8 */ char Unknown50A8[0x2808];
+    /* 0x78B0 */ tPatchRecord* lastpatch;
     /* 0x78B4 */ int numfogvolumesinside;
     /* 0x78B8 */ tParticleInstanceRecord* fogvolumesinside[128];
     /* 0x7AB8 */ tParticleInstanceRecord* lastfogvolume;
