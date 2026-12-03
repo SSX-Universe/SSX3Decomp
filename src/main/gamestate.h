@@ -230,6 +230,7 @@ public:
         PlayTransport = false;
     }
     virtual void gainFocus(int startupFlag);
+    virtual void update();
     virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
