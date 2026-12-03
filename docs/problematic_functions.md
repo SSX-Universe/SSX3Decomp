@@ -949,6 +949,13 @@ Only the last call differs: retail emits `lbu a1` from D_004A4E8C, the call, the
 reverse. Tried an int, unsigned char and reference local, the box in a local, a cast, the `if` inverted and (as a
 test only) a volatile read.
 
+## fe/festatenetchallenge: `func_001AEC60__22cFEStateChallengePopupb` (87.36%)
+
+Each "option allowed and ranked" flag passed to setStatic: retail loads the vtable slot first and builds the flag
+with branches into a3 (0, then 1 when both are non-zero); ours computes it with `sltu` and no a3. Tried `&&` with
+ranked as int and as bool (getIsRankedGame), `? true : false`, `ranked != 0`, and an explicit `bool open` local
+with an if (68%).
+
 ## fe/festatenetchallenge: `func_001B35B0__16cFEStateChatRoomP8cUIStateUi` (98.77%)
 
 Retail stores the message data before its element type. Tried the orders of setPopupType, setReceivePrevCommand,

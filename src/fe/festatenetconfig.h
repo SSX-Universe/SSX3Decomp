@@ -46,7 +46,7 @@ public:
     // Slot 33, new in this class.
     virtual void func_001AF3E0(cUIState* state, unsigned int event);
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001AEC60(int arg);
+    void func_001AEC60(bool locked);
     void func_001AF688();
     void func_001AE680(); // writes the chosen settings to the back end
     void func_001AF098(bool ranked);
@@ -54,7 +54,7 @@ public:
     void func_001AF728(class cBENewRaceInterface* newRace, cUIScreen* screen); // fills the settings
     void func_001AF568(); // shows that the challenge was sent
 
-    /* 0x6D0 */ int Unknown6D0;
+    /* 0x6D0 */ bool Unknown6D0; // set while the challenge is sent (a 4-byte PS2 bool)
     /* 0x6D4 */ int Unknown6D4;
     /* 0x6D8 */ const tUnknownEventOptions* Unknown6D8; // a per-event table at 0x00441268
     /* 0x6DC */ cUIListBox* Unknown6DC; // ranked or not

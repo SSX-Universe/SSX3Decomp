@@ -272,7 +272,64 @@ void cFEStateChallengePopup::updateSkip()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AEC60__22cFEStateChallengePopupi);
+INCLUDE_ASM("fe/festatenetchallenge", func_001AEC60__22cFEStateChallengePopupb);
+#ifdef SKIP_ASM
+// 87.36%: retail builds each option flag with branches (see docs/problematic_functions.md).
+// Locks or unlocks the settings: each pair and its list box follow `locked`; when unlocked, an option the event
+// allows stays open only in a ranked game.
+void cFEStateChallengePopup::func_001AEC60(bool locked)
+{
+    if (mpScreen) {
+        bool ranked =
+            static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network))->getIsRankedGame();
+        cUIThing* pair = mpScreen->getObjectByHashName(GetHashValue32("PairRankedGame"));
+        if (pair) {
+            pair->setStatic(locked);
+        }
+        pair = mpScreen->getObjectByHashName(GetHashValue32("PairNumCPURiders"));
+        if (pair) {
+            Unknown6E0->setStatic(locked);
+            pair->setStatic(locked);
+            if (!locked) {
+                pair->setStatic(Unknown6D8->Unknown00 && ranked);
+                Unknown6E0->setStatic(Unknown6D8->Unknown00 && ranked);
+            }
+        }
+        pair = mpScreen->getObjectByHashName(GetHashValue32("PairPowerUps"));
+        if (pair) {
+            pair->setStatic(locked);
+            Unknown6E4->setStatic(locked);
+            if (!locked) {
+                Unknown6E4->setStatic(Unknown6D8->Unknown04 && ranked);
+                pair->setStatic(Unknown6D8->Unknown04 && ranked);
+            }
+        }
+        pair = mpScreen->getObjectByHashName(GetHashValue32("PairMultipliers"));
+        if (pair) {
+            pair->setStatic(locked);
+            Unknown6E8->setStatic(locked);
+            if (!locked) {
+                Unknown6E8->setStatic(Unknown6D8->Unknown0C && ranked);
+                pair->setStatic(Unknown6D8->Unknown0C && ranked);
+            }
+        }
+        pair = mpScreen->getObjectByHashName(GetHashValue32("PairPointIcons"));
+        if (pair) {
+            pair->setStatic(locked);
+            Unknown6EC->setStatic(locked);
+            if (!locked) {
+                Unknown6EC->setStatic(Unknown6D8->Unknown08 && ranked);
+                pair->setStatic(Unknown6D8->Unknown08 && ranked);
+            }
+        }
+        cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("Textselectevent"));
+        if (text) {
+            text->setStatic(locked);
+            Unknown6DC->setStatic(locked);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetchallenge", func_001AF098__22cFEStateChallengePopupb);
 #ifdef SKIP_ASM
@@ -411,7 +468,7 @@ INCLUDE_ASM("fe/festatenetchallenge", func_001AF568__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
 void cFEStateChallengePopup::func_001AF568()
 {
-    Unknown6D0 = 1;
+    Unknown6D0 = true;
     cUIText* title = static_cast<cUIText*>(
         mpScreen->getObjectByHashName(GetHashValue32("staticTextSetchallenge")));
     if (title) {
@@ -431,7 +488,7 @@ INCLUDE_ASM("fe/festatenetchallenge", func_001AF688__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
 void cFEStateChallengePopup::func_001AF688()
 {
-    Unknown6D0 = 0;
+    Unknown6D0 = false;
     cUIText* title = static_cast<cUIText*>(
         mpScreen->getObjectByHashName(GetHashValue32("staticTextSetchallenge")));
     if (title) {
