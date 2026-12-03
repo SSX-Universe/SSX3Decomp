@@ -41,7 +41,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473D28` | 96.57% | equivalent | Register allocation only (same size): retail has human in s0 and medal in s1 (ours swapped), keeps the new_record widget in s2, and the setUnicodeString call args are scheduled in the other order |
 | animation/animmodel | `_$_10cAnimModel` | 99.97% | equivalent | Two stack spill slots swapped: retail keeps the in-charge flag at sp+0x4 and the LOD counter at sp+0x8, ours the reverse. Tried: lod declared first, a do-while LOD loop, a tModelPartData& local |
 | animation/animmodel | `transform__10cAnimModeliPC5tPose` | 59.82% | equivalent | scale() returns a copy; retail writes the scaled rows in place |
-| path/aipath | `getResetPos__C7cAIPathRf` | 78.02% | equivalent | dist copy register and the loop's shared decrement |
 | camera/camera | `updateCamMat__13cSimpleCamera` | 98.81% | equivalent | The three position loads/negations come out x, y, z where retail does z, x, y; the matrix code matches. Tried: member stores in z, x, y order, a position local |
 | camera/camera | `func_0015E050__16tUnknownFECameraRC8t4VectorT1` | 95.01% | equivalent | updateCamMat inlined: retail keeps &Pose.Q (this+0x30) in a1 and CamMat (this+0x40) in a2, we have them swapped; same position-order difference as updateCamMat. Tried: a const tquat& local for Q, swapping the two w stores |
 | camera/race/allspinchasealgo | `update__26cPOST_RACE_1ChaseAlgorithm` | 99.67% | equivalent | Float registers inside the inlined tquat::setAxisAngle: retail stores the quaternion z, w, y, x, we store z, x, y, w. Tried: the turn/rotation temporaries (as racealgorithms), a single tquat local, a tquat copy-initialised from turn |
@@ -1373,11 +1372,6 @@ allocated (retail keeps the buffer pointer in a1 for the first copy; ours uses a
 readFromData ours keeps `data` in a saved register from the start, 16 bytes shorter). Tried: a second pointer
 variable for the first copy, `unsigned char*`, advancing the pointer inside the next call, inline and template
 pack helpers, a packer struct, and the memcpy return value.
-
-## path/aipath: `getResetPos__C7cAIPathRf` (78.02%)
-Same reads, compares, calls and stores. Retail keeps a copy of dist in its own register for the loop compares
-and shares one counter decrement at the loop's end; ours re-uses the first load and decrements in each branch.
-Tried: a switch (60%), a pointer loop counting down (76%), the final store as `!=` / `==` / a ?: expression.
 
 ## animation/animmodel: `transform__10cAnimModeliPC5tPose` (59.82%)
 pose->matrix(SkelMatrices[bone]) matches. Retail then scales SkelMatrices[bone] by ScaleVect row by row straight

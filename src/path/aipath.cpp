@@ -25,24 +25,22 @@ void cAIPath::populateData(char* data, int type, int size)
 
 INCLUDE_ASM("path/aipath", getResetPos__C7cAIPathRf);
 #ifdef SKIP_ASM
-// 78.02%: same logic; the reload of dist and the per-branch loop decrement differ (see docs/problematic_functions.md).
 // Where a rider who falls at dist is put back: past any jump that covers dist, or to the reset zone around it.
 t4Vector cAIPath::getResetPos(float& dist) const
 {
-    float pos = dist;
-    float pastJump = pos + 50.0f;
+    float pastJump = dist + 50.0f;
     float reset = pastJump;
-    tPathEventNode* event = Events;
-    for (int i = 0; i < NumEvents; i++, event++) {
-        if (pos < event->ParamStart || event->ParamEnd < pos) {
+    for (int i = 0; i < NumEvents; i++) {
+        tPathEventNode* event = &Events[i];
+        if (dist < event->ParamStart || event->ParamEnd < dist) {
             continue;
         }
         if (event->Type == PE_Jump) {
-            pastJump = EA::Math::fMax(event->ParamEnd, pastJump);
+            pastJump = event->ParamEnd >? pastJump; // g++ max/min operators; fMax/fMin don't match
         } else if (event->Type == PE_ResetZoneStart) {
-            reset = EA::Math::fMin(event->ParamStart, reset);
+            reset = event->ParamStart <? reset;
         } else if (event->Type == PE_ResetZoneEnd) {
-            reset = EA::Math::fMax(event->ParamEnd, reset);
+            reset = event->ParamEnd >? reset;
         }
     }
     if (reset != dist) {
