@@ -1490,20 +1490,20 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
 - **Tried:** a shared `const char* highlight` (88.7%, loads it through v0 and puts the shared tail after the loop),
   testing CourseList first with the loop in the if (71%), chained getObjectByHashName()->setVisible (82%).
 
-## ai/motion/handplantmotion: init__16cHandplantMotionfRC14tIntersectInfo (97.75%)
+## ai/motion/handplantmotion: init__16cHandplantMotionfRC14tIntersectInfo (97.97%)
 
-- **Best:** 97.75% (`scripts/check_func.py ai/motion/handplantmotion init__16cHandplantMotionfRC14tIntersectInfo`).
-- **Now:** uses the inline `tquat::invert` and `tquat::getAngleAxis` (include/vector.h, eamath.h): 97.65% to 97.75%. An invert returning tQuaternion (97.2%) or building a copy and then negating it (97.1%) is worse.
+- **Best:** 97.97% (`scripts/check_func.py ai/motion/handplantmotion init__16cHandplantMotionfRC14tIntersectInfo`).
+- **Now:** uses the inline `tquat::invert` and `tquat::getAngleAxis` (include/vector.h, eamath.h): 97.65% to 97.75%, then 97.97% with invert filling a tquat w first. An invert returning tQuaternion (97.2%) or building a copy and then negating it (97.1%) is worse.
 - **Differs:** logic and instructions match apart from the conjugate of `Orientation.Q` (PSP `tquat::invert`).
   Retail builds it in a temporary (copies w, x, y, z, then stores the negated x, y, z again) and copies that to
   the multiply operand, as an inline returning a tQuaternion would; our named local gets its own stack slot, so
   the frame is 0x10 bigger (0xF0) and the later slots shift. The HeadSkelIndex load also swaps registers.
 - **Tried:** the local in a block scope, a copy through `tQuaternion(const tquat&)`, an indexed and a pointer
   form for the skeleton pose. A PS2 `tquat::invert` inline would need a declaration in include/vector.h.
-## ai/control/wipeoutcontrol: updateLaunch__15cWipeoutControl (94.60%)
+## ai/control/wipeoutcontrol: updateLaunch__15cWipeoutControl (96.35%)
 
-- **Best:** 94.60% (`scripts/check_func.py ai/control/wipeoutcontrol updateLaunch__15cWipeoutControl`).
-- **Now:** uses the inline `tquat::invert` (include/vector.h): 90.79% to 94.60%. Returning tQuaternion gives 94.7% but costs alignRiderAxis and cHandplantMotion::init.
+- **Best:** 96.35% (`scripts/check_func.py ai/control/wipeoutcontrol updateLaunch__15cWipeoutControl`).
+- **Now:** uses the inline `tquat::invert` (include/vector.h): 90.79% to 94.60%, then 96.35% with invert filling a tquat w first (x, y, z, w order: 94.9%). Returning tQuaternion gives 94.7% but costs alignRiderAxis and cHandplantMotion::init.
 - **Differs:** same logic, calls and stores. As in cHandplantMotion::init, retail builds the conjugate of the pose
   quaternion (PSP `tquat::invert`) in a temporary (copy w, x, y, z, then store the negated x, y, z) and copies
   it to the multiply operand; our named tQuaternion local takes its own slot, so the frame is 0x10 bigger and
