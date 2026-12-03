@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,886 | 58.82% |
+| Matching | 8,887 | 58.83% |
 | Partial | 308 | 2.04% |
-| Not started | 5,913 | 39.14% |
+| Not started | 5,912 | 39.13% |
 | **Total** | **15,107** | |
 
-Code matched: 1,511,288 of 3,330,616 bytes (45.38%).
+Code matched: 1,511,576 of 3,330,616 bytes (45.38%).
 
 ## Per-file summary
 
@@ -827,6 +827,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001446E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001530E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB10` | 1 | 0 | 0 | 1 |
@@ -6698,7 +6699,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001530E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBERaceState::getInterface(eBE_Interface)` | Matching | 98.47% | 288 |
 
 ### `_Unknown/func_001559A8`
 
