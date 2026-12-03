@@ -237,7 +237,6 @@ int cOVStateManager::getResultsOverlay(int unknown, int unknown2)
 
 INCLUDE_ASM("fe/ovstates", gotoOverlay__15cOVStateManager8eGFState);
 #ifdef SKIP_ASM
-// 95.05%: see docs/problematic_functions.md (fe/ovstates: gotoOverlay).
 // Picks the overlay that follows a game-flow state: the pre-event overlays before an event, and the results,
 // top times or rewards after one (the PS2's choices differ from the PSP build's). With none, the manager exits.
 void cOVStateManager::gotoOverlay(eGFState state)
@@ -295,24 +294,23 @@ void cOVStateManager::gotoOverlay(eGFState state)
                 overlay = getResultsOverlay(gameEvent, heat);
             }
         }
-        bool autoReplay = true;
-        if (gameEvent == 6) {
-            autoReplay = false;
-        }
-        if (gameEvent == 7) {
-            autoReplay = false;
-        }
-        if (gameEvent == 8) {
-            autoReplay = false;
-        }
-        if (gameEvent == 9) {
-            autoReplay = false;
-        }
-        if (gameEvent == 10) {
-            autoReplay = false;
-        }
-        if (gameEvent == 11) {
-            autoReplay = false;
+        // Built up as values: retail tests each event with xori/beqz rather than a range check.
+        bool autoReplay = false;
+        bool peakEvent = gameEvent == 6;
+        if (!peakEvent) {
+            peakEvent = gameEvent == 7;
+            if (!peakEvent) {
+                peakEvent = gameEvent == 8;
+                if (!peakEvent) {
+                    peakEvent = gameEvent == 9;
+                    if (!peakEvent) {
+                        peakEvent = gameEvent == 10;
+                        if (!peakEvent) {
+                            autoReplay = gameEvent != 11;
+                        }
+                    }
+                }
+            }
         }
         if (autoReplay) {
             SSXApp->getGame()->getReplay()->startAutoReplay();
