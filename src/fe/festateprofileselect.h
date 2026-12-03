@@ -9,6 +9,7 @@ class cFEStateProfileSelect : public cFEState {
 public:
     virtual ~cFEStateProfileSelect();
     virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 };
 
 #endif /* FE_FESTATEPROFILESELECT_H */

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,841 | 58.52% |
-| Partial | 305 | 2.02% |
-| Not started | 5,961 | 39.46% |
+| Matching | 8,842 | 58.53% |
+| Partial | 306 | 2.03% |
+| Not started | 5,959 | 39.45% |
 | **Total** | **15,107** | |
 
-Code matched: 1,501,136 of 3,330,616 bytes (45.07%).
+Code matched: 1,501,488 of 3,330,616 bytes (45.08%).
 
 ## Per-file summary
 
@@ -942,6 +942,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187CB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0018EB40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001946A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00194A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00194DD0` | 1 | 0 | 0 | 1 |
@@ -1150,6 +1151,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002361C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002361E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236208` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00236250` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00236728` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002367C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236868` | 1 | 0 | 0 | 1 |
@@ -8278,7 +8280,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0018EB40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateProfileSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 352 |
 
 ### `_Unknown/func_00190858`
 
@@ -12314,7 +12320,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00236250`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFUserSelectState::gainFocus(int)` | Partial | 93.51% | 456 |
 
 ### `_Unknown/func_00236418`
 

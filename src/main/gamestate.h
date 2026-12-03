@@ -238,6 +238,7 @@ public:
 class cGFUserSelectState : public cGameState {
 public:
     cGFUserSelectState();
+    virtual void gainFocus(int startupFlag);
     void setNextLocation(int location) { mNextLocation = location; } // PSP name
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
