@@ -1,6 +1,11 @@
 #ifndef ONLINE_EVENT_H
 #define ONLINE_EVENT_H
 
+// The events' destructors are inline (the ones with string members are implicit: their retail copies don't store
+// their own vtable first); retail emits each class's copy in its own unit (#pragma implementation in the _Unknown
+// destructor stubs), next to its clone.
+#pragma interface
+
 #include "common.h"
 #include "bx/bxstring.h"
 
@@ -11,7 +16,7 @@ namespace online {
 class Event {
 public:
     Event(int type) : Type(type) {}
-    virtual ~Event();
+    virtual ~Event() {}
     virtual Event* clone() const;
 
     /* 0x0 */ int Type; // copied by clone()
@@ -29,7 +34,7 @@ public:
 class ErrorEvent : public Event {
 public:
     ErrorEvent(int error) : Event(0x102), Error(error) {}
-    virtual ~ErrorEvent();
+    virtual ~ErrorEvent() {}
     virtual Event* clone() const;
 
     /* 0x8 */ int Error;
@@ -39,7 +44,7 @@ public:
 class BuddyErrorEvent : public ErrorEvent {
 public:
     BuddyErrorEvent(int error) : ErrorEvent(error) {}
-    virtual ~BuddyErrorEvent();
+    virtual ~BuddyErrorEvent() {}
     virtual Event* clone() const;
 };
 
@@ -47,7 +52,7 @@ public:
 class NetErrorEvent : public Event {
 public:
     NetErrorEvent(int error) : Event(0x116), Error(error) {}
-    virtual ~NetErrorEvent();
+    virtual ~NetErrorEvent() {}
     virtual Event* clone() const;
 
     /* 0x8 */ int Error;
@@ -57,7 +62,7 @@ public:
 class AcctTooYoungEvent : public ErrorEvent {
 public:
     AcctTooYoungEvent(int value) : ErrorEvent('tooy'), Unknown0C(value) {}
-    virtual ~AcctTooYoungEvent();
+    virtual ~AcctTooYoungEvent() {}
     virtual Event* clone() const;
 
     /* 0xC */ int Unknown0C;
@@ -67,7 +72,6 @@ public:
 class AcctLockedEvent : public ErrorEvent {
 public:
     AcctLockedEvent(const char* text1, const char* text2) : ErrorEvent('lock'), Unknown0C(text1), Unknown10(text2) {}
-    virtual ~AcctLockedEvent();
     virtual Event* clone() const;
 
     /* 0x0C */ cBXString Unknown0C;
@@ -84,7 +88,6 @@ public:
         : Event(0xE3), Unknown08(text1), Unknown0C(text2), Unknown10(value1), Unknown14(value2), Unknown18(data)
     {
     }
-    virtual ~FindPlayerEvent();
     virtual Event* clone() const;
 
     /* 0x08 */ cBXString Unknown08;
@@ -98,7 +101,6 @@ public:
 class NewsEvent : public Event {
 public:
     NewsEvent(const char* text) : Event(0xE2), Text(text) {}
-    virtual ~NewsEvent();
     virtual Event* clone() const;
 
     /* 0x8 */ cBXString Text;
@@ -108,7 +110,6 @@ public:
 class PingEvent : public Event {
 public:
     PingEvent(const char* text, int value) : Event(0xE5), Text(text), Unknown0C(value) {}
-    virtual ~PingEvent();
     virtual Event* clone() const;
 
     /* 0x8 */ cBXString Text;

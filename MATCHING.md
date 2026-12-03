@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,094 | 60.20% |
+| Matching | 9,103 | 60.26% |
 | Partial | 331 | 2.19% |
-| Not started | 5,682 | 37.61% |
+| Not started | 5,673 | 37.55% |
 | **Total** | **15,107** | |
 
-Code matched: 1,608,148 of 3,330,616 bytes (48.28%).
+Code matched: 1,608,756 of 3,330,616 bytes (48.30%).
 
 ## Per-file summary
 
@@ -431,6 +431,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/Reset` | 1 | 0 | 0 | 1 |
 | `_Unknown/RpcAlloc` | 1 | 0 | 0 | 1 |
 | `_Unknown/USTR_sprintf` | 1 | 0 | 0 | 1 |
+| `_Unknown/___Q26online15AcctLockedEvent` | 1 | 0 | 0 | 1 |
 | `_Unknown/addnode` | 1 | 0 | 0 | 1 |
 | `_Unknown/alloc` | 1 | 0 | 0 | 1 |
 | `_Unknown/alloc_003202F8` | 1 | 0 | 0 | 1 |
@@ -1240,12 +1241,20 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267E18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267E98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267EC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267F28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267F58` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00267FB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267FE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00268158` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00268210` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00268240` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00268308` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00268460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002684C0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00268588` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
@@ -2367,7 +2376,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/___Q26online15AcctLockedEvent`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::AcctLockedEvent::~AcctLockedEvent(void)` | Matching | 0.00% | 96 |
 
 ### `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLogin`
 
@@ -13383,11 +13396,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00267E18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::Event::~Event(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_00267E98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::ErrorEvent::~ErrorEvent(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_00267EC8`
 
@@ -13399,7 +13420,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00267F28`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::BuddyErrorEvent::~BuddyErrorEvent(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_00267F58`
 
@@ -13411,7 +13436,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00267FB8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::NetErrorEvent::~NetErrorEvent(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_00267FE8`
 
@@ -13431,11 +13460,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00268158`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::NewsEvent::~NewsEvent(void)` | Matching | 0.00% | 88 |
 
 ### `_Unknown/func_00268210`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::AcctTooYoungEvent::~AcctTooYoungEvent(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_00268240`
 
@@ -13463,7 +13500,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00268460`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::FindPlayerEvent::~FindPlayerEvent(void)` | Matching | 0.00% | 96 |
 
 ### `_Unknown/func_002684C0`
 
@@ -13475,7 +13516,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00268588`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `online::PingEvent::~PingEvent(void)` | Matching | 0.00% | 88 |
 
 ### `_Unknown/func_00268658`
 
