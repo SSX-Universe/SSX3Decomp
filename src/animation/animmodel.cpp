@@ -248,7 +248,7 @@ void cAnimModel::addAnimMinPart(int partID)
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", func_0030ECD8);
+INCLUDE_ASM("animation/animmodel", getFrameRoot__10cAnimModelRC15tAnimBlendFramei);
 
 INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 
