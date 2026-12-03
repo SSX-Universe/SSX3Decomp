@@ -54,6 +54,7 @@ public:
     cUIState(cUIEngine* engine);
     cUIState(cUIEngine* engine, cUIState* parentState);
     cUIEngine* getEngine() { return mpEngine; }
+    void setParentState(cUIState* parentState); // PSP name
     cUIState* getParentState();
     unsigned int getHashName() const { return mHashName; }
     void setHashName(unsigned int hashName) { mHashName = hashName; }

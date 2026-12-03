@@ -9883,6 +9883,7 @@ onLoseTransition__8cUIState = 0x003A5AC0; //type:func
 onLoseFocus__8cUIStateP8cUIState = 0x003A5AC8; //type:func
 onPreRender2D__8cUIState = 0x003A5AD0; //type:func
 onScreenEvent__8cUIStateP9cUIScreenUi = 0x003A5AD8; //type:func
+setParentState__8cUIStateP8cUIState = 0x003A5AE0; //type:func
 getParentState__8cUIState = 0x003A5AE8; //type:func
 setUserNum__8cUIStatec = 0x003A5AF8; //type:func
 getUserNum__C8cUIState = 0x003A5B00; //type:func
