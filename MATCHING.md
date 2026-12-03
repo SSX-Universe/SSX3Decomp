@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,051 | 59.91% |
-| Partial | 329 | 2.18% |
-| Not started | 5,727 | 37.91% |
+| Matching | 9,067 | 60.02% |
+| Partial | 328 | 2.17% |
+| Not started | 5,712 | 37.81% |
 | **Total** | **15,107** | |
 
-Code matched: 1,598,452 of 3,330,616 bytes (47.99%).
+Code matched: 1,604,356 of 3,330,616 bytes (48.17%).
 
 ## Per-file summary
 
@@ -43,9 +43,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `sound/musicsys` | 80 | 1 | 4 | 85 |
+| `sound/ssxAudio` | 76 | 4 | 3 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `render/ps2graphicsman` | 69 | 10 | 51 | 130 |
-| `sound/ssxAudio` | 75 | 4 | 4 | 83 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
@@ -173,6 +173,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/cameracontroller` | 15 | 0 | 1 | 16 |
+| `main/ssxapp` | 15 | 0 | 2 | 17 |
+| `object/parentmodifier` | 14 | 1 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
 | `ui/uidef` | 15 | 0 | 1 | 16 |
@@ -182,9 +184,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
-| `main/ssxapp` | 14 | 0 | 3 | 17 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
-| `object/parentmodifier` | 13 | 1 | 1 | 15 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
@@ -234,6 +234,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/worldlightman` | 9 | 1 | 2 | 12 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
+| `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
@@ -256,6 +257,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
+| `object/texflipmodifier` | 8 | 0 | 0 | 8 |
 | `render/beziercache` | 8 | 0 | 2 | 10 |
 | `scripter/datamanager` | 8 | 0 | 2 | 10 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
@@ -266,7 +268,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/ps2chunkresolve` | 7 | 1 | 0 | 8 |
 | `world/wscriptcache` | 8 | 0 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
-| `ai/control/railslidecontrol` | 7 | 0 | 2 | 9 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `be/beintaggression` | 7 | 0 | 0 | 7 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
@@ -277,8 +278,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/nash` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
-| `object/meshanimnode` | 6 | 1 | 2 | 9 |
-| `object/texflipmodifier` | 7 | 0 | 1 | 8 |
+| `object/meshanimnode` | 7 | 0 | 2 | 9 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
@@ -301,6 +301,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
+| `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
@@ -341,7 +342,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
-| `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/aipath` | 3 | 0 | 2 | 5 |
@@ -361,6 +361,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/airstreamer` | 3 | 0 | 2 | 5 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
+| `be/bestatepost` | 2 | 0 | 0 | 2 |
+| `be/bestatepre` | 2 | 0 | 0 | 2 |
+| `be/bestaterace` | 2 | 0 | 0 | 2 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
@@ -815,6 +818,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/free_00320500` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00100610` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00112588` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001125A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001125B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
@@ -1013,6 +1017,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DD840` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD868` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD8A0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DD8C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD8F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDC48` | 1 | 0 | 0 | 1 |
@@ -1339,6 +1344,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D18B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D1928` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D1CF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37D8` | 1 | 0 | 0 | 1 |
@@ -1500,6 +1506,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003614C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003614F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361528` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361530` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361580` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361588` | 1 | 0 | 0 | 1 |
@@ -1699,9 +1706,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
-| `be/bestatepost` | 1 | 0 | 1 | 2 |
-| `be/bestatepre` | 1 | 0 | 1 | 2 |
-| `be/bestaterace` | 1 | 0 | 1 | 2 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fe` | 1 | 0 | 1 | 2 |
 | `fe/fesound` | 1 | 0 | 0 | 1 |
@@ -5836,7 +5840,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001125A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::setAimTarget(bool)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_001125B8`
 
@@ -9224,11 +9232,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateCharSetup::~cFEStateCharSetup(void)` | Matching | 100.00% | 40 |
+| `cFEStateCharSetup::~cFEStateCharSetup(void)` | Matching | 0.00% | 40 |
 
 ### `_Unknown/func_001DD8C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRiderDetail::~cFEStateRiderDetail(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_001DD8F0`
 
@@ -15816,7 +15828,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D1CF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cObjectInterface::getAvaSplineTransform(tInstanceRecord *, t4Matrix &)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_002D1D10`
 
@@ -18872,7 +18888,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361530`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCounterNode::~cCounterNode(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_00361558`
 
@@ -23298,22 +23318,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/prewindcontrol`
 
-3 matching, 0 partial, 2 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPrewindControl::loseFocus(eControlState)` | Matching | 100.00% | 8 |
+| `cPrewindControl::setupPrewind(tAIAnimID const *)` | Matching | 99.94% | 744 |
 | `cPrewindControl::getFlipSpinInputAng(bool &) const` | Matching | 99.93% | 280 |
 | `cPrewindControl::gainFocus(eControlState)` | Matching | 99.92% | 48 |
+| `cPrewindControl::update(tPrewindCmd const &)` | Matching | 99.60% | 1144 |
 
 ### `ai/control/railslidecontrol`
 
-7 matching, 0 partial, 2 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRailslideControl::checkAirMotion(tRailslideCmd const &)` | Matching | 99.98% | 208 |
+| `cRailslideControl::chooseRailSpin(bool)` | Matching | 99.98% | 1472 |
 | `cRailslideControl::gainFocus(eControlState)` | Matching | 99.90% | 40 |
+| `cRailslideControl::update(tRailslideCmd const &)` | Matching | 99.47% | 792 |
 | `cRailslideControl::checkForUberGrind(int)` | Matching | 97.62% | 168 |
 | `cRailslideControl::playGainFocusAnim(bool)` | Matching | 97.62% | 168 |
 | `cRailslideControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -24738,26 +24762,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bestatepost`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBEPostRaceState::purgeState` | Matching | 0.00% | 40 |
 | `cBEPostRaceState::cBEPostRaceState(void)` | Matching | 0.00% | 24 |
 
 ### `be/bestatepre`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBEPreRaceState::purgeState` | Matching | 0.00% | 40 |
 | `cBEPreRaceState::cBEPreRaceState(void)` | Matching | 0.00% | 24 |
 
 ### `be/bestaterace`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBERaceState::purgeState` | Matching | 0.00% | 40 |
 | `cBERaceState::cBERaceState(void)` | Matching | 0.00% | 24 |
 
 ### `bx/appman`
@@ -28539,7 +28566,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/ssxapp`
 
-14 matching, 0 partial, 3 not started (17 total)
+15 matching, 0 partial, 2 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28550,6 +28577,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXApp::preUpdate` | Matching | 99.85% | 192 |
 | `cSSXApp::init(int, char **)` | Matching | 99.49% | 608 |
 | `cSSXApp::parseCommandLine(int, char **)` | Matching | 98.98% | 632 |
+| `initOnline()` | Matching | 98.51% | 672 |
 | `cSSXApp::startFELoad` | Matching | 96.95% | 152 |
 | `cSSXApp::startGameLoad` | Matching | 95.42% | 96 |
 | `cSSXApp::loadexecpurge` | Matching | 94.95% | 80 |
@@ -29197,14 +29225,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/meshanimnode`
 
-6 matching, 1 partial, 2 not started (9 total)
+7 matching, 0 partial, 2 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMeshAnimNode::cMeshAnimNode(int, cBxReplayFrame *)` | Matching | 100.00% | 160 |
 | `cMeshAnimNode::~cMeshAnimNode(void)` | Matching | 100.00% | 40 |
 | `cMeshAnimNode::init` | Matching | 99.43% | 720 |
-| `cMeshAnimNode::update` | Partial | 99.17% | 520 |
+| `cMeshAnimNode::update` | Matching | 99.22% | 520 |
 | `cMeshAnimNode::loseFocus` | Matching | 97.22% | 144 |
 | `cMeshAnimNode::expire(bool)` | Matching | 96.67% | 120 |
 | `cMeshAnimNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
@@ -29349,7 +29377,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/parentmodifier`
 
-13 matching, 1 partial, 1 not started (15 total)
+14 matching, 1 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29358,6 +29386,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMagnetModifier::update` | Matching | 100.00% | 304 |
 | `cMagnetModifier::updateRootTransform` | Matching | 100.00% | 16 |
 | `cMagnetModifier::cMagnetModifier(tInstanceRecord *, t4Matrix const &, float, float)` | Matching | 99.97% | 120 |
+| `cAvaSplineModifier::cAvaSplineModifier(cBxReplayFrame *)` | Matching | 99.71% | 136 |
 | `cAvaSplineModifier::cAvaSplineModifier(tInstanceRecord *)` | Matching | 99.44% | 72 |
 | `cParentModifier::updateRootTransform` | Matching | 98.48% | 264 |
 | `cMagnetModifier::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Partial | 97.43% | 296 |
@@ -29543,7 +29572,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/texflipmodifier`
 
-7 matching, 0 partial, 1 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29554,6 +29583,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTexFlipModifier::update` | Matching | 99.99% | 392 |
 | `cTexFlipModifier::cTexFlipModifier(tAddTexFlipData const &, tInstanceRecord *)` | Matching | 99.98% | 240 |
 | `cTexFlipModifier::signal(int, float)` | Matching | 98.33% | 240 |
+| `cTexFlipModifier::cTexFlipModifier(cBxReplayFrame *)` | Matching | 96.43% | 112 |
 
 ### `object/uvscrollmodifier`
 
@@ -31642,7 +31672,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-75 matching, 4 partial, 4 not started (83 total)
+76 matching, 4 partial, 3 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31679,6 +31709,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::Volume2Float(int)` | Matching | 99.93% | 56 |
 | `cSSXAudio::HandleUserChunk(SNDUSERDATACBINFO *)` | Matching | 99.92% | 48 |
 | `cSSXAudio::func_00289448` | Matching | 99.90% | 40 |
+| `SSXAUDIO_DeInit()` | Matching | 99.88% | 64 |
 | `cSSXAudio::SetCurrVolume(eVolumeControl, float)` | Matching | 99.78% | 544 |
 | `cSSXAudio::InGameLoad` | Matching | 99.68% | 1344 |
 | `cSSXAudio::SetPreset(int)` | Matching | 99.57% | 1080 |
