@@ -10,6 +10,7 @@ class cFEStateRiderBio : public cFEState {
 public:
     virtual ~cFEStateRiderBio();
     virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     // Unnamed; see docs/unnamed_symbols.md.
     void func_00190A08();
     void func_00190CD8();

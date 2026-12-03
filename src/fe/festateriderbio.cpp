@@ -10,6 +10,7 @@
 #include "be/beintplayer.h"
 #include <stdio.h>
 #include "ui/uitext.h"
+#include "fe/fereal.h"
 
 INCLUDE_ASM("fe/festateriderbio", onCreateScreen__16cFEStateRiderBio);
 #ifdef SKIP_ASM
@@ -38,6 +39,63 @@ void cFEStateRiderBio::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/festateriderbio", func_00190A08__16cFEStateRiderBio);
+#ifdef SKIP_ASM
+// Shows the objects of the chosen page (mScreen: 0 DNA, 1 favourites, 2 questions and answers, 3 biography),
+// hides the others' and fills the page.
+void cFEStateRiderBio::func_00190A08()
+{
+    switch (mScreen) {
+    case 0:
+        showObjSafe("DNALabels");
+        showObjSafe("DNAText");
+        hideObjSafe("FavesLabels");
+        hideObjSafe("FavesText");
+        hideObjSafe("QNALabels");
+        hideObjSafe("QNAText");
+        hideObjSafe("BIOAutoScrollText");
+        showObjSafe("vertical dash");
+        showObjSafe("horizontal dash");
+        fillDNAInfo();
+        break;
+    case 1:
+        hideObjSafe("DNALabels");
+        hideObjSafe("DNAText");
+        showObjSafe("FavesLabels");
+        showObjSafe("FavesText");
+        hideObjSafe("QNALabels");
+        hideObjSafe("QNAText");
+        hideObjSafe("BIOAutoScrollText");
+        showObjSafe("vertical dash");
+        showObjSafe("horizontal dash");
+        fillFavesInfo();
+        break;
+    case 2:
+        hideObjSafe("DNALabels");
+        hideObjSafe("DNAText");
+        hideObjSafe("FavesLabels");
+        hideObjSafe("FavesText");
+        showObjSafe("QNALabels");
+        showObjSafe("QNAText");
+        hideObjSafe("BIOAutoScrollText");
+        hideObjSafe("vertical dash");
+        hideObjSafe("horizontal dash");
+        fillQnAInfo();
+        break;
+    case 3:
+        hideObjSafe("DNALabels");
+        hideObjSafe("DNAText");
+        hideObjSafe("FavesLabels");
+        hideObjSafe("FavesText");
+        hideObjSafe("QNALabels");
+        hideObjSafe("QNAText");
+        showObjSafe("BIOAutoScrollText");
+        hideObjSafe("vertical dash");
+        hideObjSafe("horizontal dash");
+        func_00191228();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateriderbio", func_00190CD8__16cFEStateRiderBio);
 #ifdef SKIP_ASM
@@ -708,4 +766,26 @@ INCLUDE_RODATA("fe/festateriderbio", D_0045F730);
 INCLUDE_RODATA("fe/festateriderbio", D_0045F7D0);
 
 INCLUDE_ASM("fe/festateriderbio", onWidgetEvent__16cFEStateRiderBioP8cUIThingUi);
+#ifdef SKIP_ASM
+// On event 6, goes back to whichever state the front end says precedes the item; when the page list box changes,
+// shows the chosen page.
+void cFEStateRiderBio::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget) {
+        switch (event) {
+        case 6: {
+            cUIState* prev = getEngine()->mpCustomInterface->getPrevState(this, widget->getMiscData());
+            if (prev != 0) {
+                getEngine()->mStateStack.push(prev);
+            }
+            break;
+        }
+        case 9:
+            mScreen = static_cast<cUIListBox*>(widget)->mCurrentEntry;
+            func_00190A08();
+            break;
+        }
+    }
+}
+#endif
 
