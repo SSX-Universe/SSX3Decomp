@@ -22,15 +22,16 @@ struct tUnknownConnMan {
 
     char Unknown0[0xC];
 };
-// The game connection manager, embedded in cRealFE. Its constructor clears 0x0 and sets a vtable
-// (D_004810B0) at 0x14. Size 0x18; only what decompiled code uses is declared.
+// The game connection manager, embedded in cRealFE. Size 0x18; only what decompiled code uses is declared.
+// Its vtable (D_004810B0) holds only the destructor, so its vptr follows the data, at 0x14.
 class cGameConnMan {
 public:
     cGameConnMan();
-    ~cGameConnMan();
+    virtual ~cGameConnMan();
     void func_00263CF0(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it
 
-    char Unknown0[0x18];
+    /* 0x0 */ int Unknown0;
+    char Unknown4[0x10];
 };
 class cMoviePlayer;
 
