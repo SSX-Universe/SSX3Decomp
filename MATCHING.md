@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,229 | 61.09% |
-| Partial | 333 | 2.20% |
-| Not started | 5,545 | 36.70% |
+| Matching | 9,233 | 61.12% |
+| Partial | 334 | 2.21% |
+| Not started | 5,540 | 36.67% |
 | **Total** | **15,107** | |
 
-Code matched: 1,635,260 of 3,330,616 bytes (49.10%).
+Code matched: 1,636,812 of 3,330,616 bytes (49.14%).
 
 ## Per-file summary
 
@@ -43,9 +43,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `sound/musicsys` | 80 | 1 | 4 | 85 |
+| `render/ps2graphicsman` | 70 | 10 | 50 | 130 |
 | `sound/ssxAudio` | 77 | 3 | 3 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
-| `render/ps2graphicsman` | 69 | 10 | 51 | 130 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
@@ -172,6 +172,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
+| `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/cameracontroller` | 15 | 0 | 1 | 16 |
@@ -179,7 +180,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/parentmodifier` | 14 | 1 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 14 | 1 | 2 | 17 |
-| `ui/uidef` | 15 | 0 | 1 | 16 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
@@ -273,6 +273,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/wscriptcache` | 8 | 0 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
+| `ai/control/handplantcontrol` | 5 | 2 | 0 | 7 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `be/beintaggression` | 7 | 0 | 0 | 7 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
@@ -287,7 +288,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/boardwakefx` | 5 | 2 | 1 | 8 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
-| `ai/control/handplantcontrol` | 5 | 1 | 1 | 7 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
@@ -1793,6 +1793,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
+| `animation/dcmpmain` | 1 | 0 | 0 | 1 |
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fe` | 1 | 0 | 1 | 2 |
@@ -1814,6 +1815,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shplongname` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
+| `sound/controller` | 1 | 0 | 1 | 2 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
@@ -23586,11 +23588,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/handplantcontrol`
 
-5 matching, 1 partial, 1 not started (7 total)
+5 matching, 2 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cHandplantControl::init(float, tIntersectInfo const &, bool)` | Matching | 99.97% | 128 |
+| `cHandplantControl::update(tHandplantCmd const &)` | Partial | 98.65% | 1384 |
 | `cHandplantControl::gainFocus(eControlState)` | Matching | 98.41% | 256 |
 | `cHandplantControl::playHandplantAnim(eHandplantMode, cHandplantControlState::eHandplantType)` | Partial | 98.08% | 256 |
 | `cHandplantControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -24263,7 +24266,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/dcmpmain`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `dcmpInitFrameAccessor(tCmpFrameAccessor*, const unsigned char*, int)` | Matching | 99.96% | 1120 |
 
 ### `animation/gameanimmap`
 
@@ -30481,7 +30488,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-69 matching, 10 partial, 51 not started (130 total)
+70 matching, 10 partial, 50 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30508,6 +30515,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_0037E098(t4Vector const *, t4Vector const &, t4Vector const *, unsigned long *&)` | Matching | 100.00% | 136 |
 | `cPS2GraphicsMan::func_0037E120(t4Matrix const &, t4Vector const *, int, t4Matrix const *, t4Vector const *, int, unsigned long *&)` | Matching | 100.00% | 280 |
 | `cPS2GraphicsMan::func_00382688` | Matching | 100.00% | 88 |
+| `cPS2GridMesh::Render(t4Matrix const *, tMaterialBlockRecord const *, t4Matrix *)` | Matching | 100.00% | 48 |
 | `func_003865D8(tUnknownGarbageNode*, tUnknownGarbageNode**)` | Matching | 100.00% | 16 |
 | `cPS2GraphicsMan::func_00386640(int)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
@@ -31661,7 +31669,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/controller`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cController::~cController(void)` | Matching | 98.39% | 376 |
 
 ### `sound/crowdsys`
 
@@ -32377,7 +32389,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uidef`
 
-15 matching, 0 partial, 1 not started (16 total)
+16 matching, 0 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32385,6 +32397,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cListNode::traverseFlat(cListOperator *)` | Matching | 100.00% | 48 |
 | `cListNode::traverseRecurse(cListOperator *)` | Matching | 100.00% | 48 |
 | `cList::getByIndex(int)` | Matching | 100.00% | 120 |
+| `cList::func_003978E8` | Matching | 100.00% | 8 |
 | `cList::clear` | Matching | 100.00% | 24 |
 | `cList::traverseFlat(cListOperator *)` | Matching | 100.00% | 112 |
 | `cList::traverseRecurse(cListOperator *)` | Matching | 100.00% | 112 |
