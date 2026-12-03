@@ -1057,6 +1057,13 @@ function-scope variables all give the same allocation.
 Same behaviour. Retail computes the clamped large-motor strength in v1, then jumps to a `daddu v0, v1` before the
 shared store (3 more instructions); ours stores the clamp's register straight away. Tried: if/else, ternary and
 `<?` clamps, one and two levels of inline helpers (20 shapes), a reference to the member, and switch.
+## cPS2PadDevice::sampleButtons (input/ps2pad, `sampleButtons__13cPS2PadDevicePfi`) - 86.68%
+
+Same behaviour. Retail is 14 instructions longer: each state-machine case keeps its own `b; sw v0, 0x48(s0)`
+for the `Unknown48 = N` store, while ours cross-jumps them into one shared store. The five motor stores after the
+port opens come out in a different order (retail 0x3C, 0x50, 0x30, 0x34, 0x38), and the four unrolled stick blocks
+allocate registers differently. Tried: seven orders of the motor stores, the button tests as `!(x & m) ? 1 : 0`
+(this fixed the bnezl form), and the sticks written out per axis instead of a loop.
 ## visualfx/splashfx: `update__5tDropf` (99.46%) and `update__8tCrystalf` (99.45%)
 One instruction each: in the length-zero path of the second `t2Vector::operator!` (the velocity clamp), retail
 reloads y through the vector's address; ours still has it in a register. Tried: other else-branch forms (index
