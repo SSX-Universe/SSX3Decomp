@@ -37,6 +37,7 @@ int func_0031A490(int cause, void* arg, void* addr);
 // handler, and a thread that runs a module's load(). Size 0x142C0.
 class cPS2ExecutionMan : public cExecutionMan {
 public:
+    virtual ~cPS2ExecutionMan();
     virtual void init();
     virtual void purge();
     // Sleeps the main thread until wakeup().
