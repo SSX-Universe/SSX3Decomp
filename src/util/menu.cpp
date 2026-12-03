@@ -2138,6 +2138,82 @@ tRect cTextMenuItem::preRender()
 #endif
 
 INCLUDE_ASM("util/menu", render__13cTextMenuItemRC5tRect);
+#ifdef SKIP_ASM
+// The item box, the caption, the text right-aligned (with a "_" cursor at the end, as preRender), and while
+// focused a small quad under the character at the cursor, in the text colour.
+void cTextMenuItem::render(const tRect& rect)
+{
+    char text[32];
+    bool focused = this == Menu->getFocusItem();
+    strcpy(text, Text);
+    int length = strlen(Text);
+    if (focused && CursorPos == length && CursorPos < 15) {
+        strcat(text, "_");
+    }
+    Menu->drawBox(rect, focused ? D_004D5380 : D_004D5390);
+    const tRGB& rgb = this == Menu->getFocusItem() ? D_004D53A0 : D_004D53B0;
+    tARGB colour;
+    colour.A = 1.0f;
+    colour.R = rgb.R;
+    colour.G = rgb.G;
+    colour.B = rgb.B;
+    Menu->getMenuSys()->getFont()->Color = colour;
+    Menu->getMenuSys()->getFont()->setShadowOffset(t2Vector(2.0f, 2.0f));
+    if (Caption != 0) {
+        Menu->getMenuSys()->getFont()->text(rect.X + 16.0f, rect.Y + 6.0f - 1.0f, Caption);
+    }
+    float width = Menu->getMenuSys()->getFont()->textExtent(text, 0, false);
+    Menu->getMenuSys()->getFont()->text(rect.X + (rect.W - width) - 16.0f, rect.Y + 6.0f - 1.0f, text);
+    if (focused) {
+        float left = Menu->getMenuSys()->getFont()->textExtent(text + CursorPos, 0, false);
+        char* next = text + 1;
+        float right = Menu->getMenuSys()->getFont()->textExtent(next + CursorPos, 0, false);
+        float x1 = rect.X + (rect.W - left) - 16.0f;
+        float bottom = rect.Y + rect.H - 6.0f;
+        float x2 = rect.X + (rect.W - right) - 16.0f;
+        float y1 = bottom - 4.0f;
+        float y2 = bottom - 1.0f;
+        tUnknownMenuVertex vertices[4];
+        float zero = 0.0f;
+        float one = 1.0f;
+        t4Vector position;
+        position.x = x1;
+        position.y = y1;
+        position.z = zero;
+        position.w = one;
+        vertices[0].Uv.y = zero;
+        vertices[0].Uv.x = zero;
+        vertices[0].Uv.z = one;
+        vertices[0].R = static_cast<int>(colour.R * 127.0f);
+        vertices[0].G = static_cast<int>(colour.G * 127.0f);
+        vertices[0].B = static_cast<int>(colour.B * 127.0f);
+        vertices[0].A = 0x7F;
+        vertices[0].Position = position;
+        position.x = x1;
+        position.y = y2;
+        position.z = zero;
+        position.w = one;
+        vertices[1] = vertices[0];
+        vertices[1].Position = position;
+        position.x = x2;
+        position.y = y1;
+        position.z = zero;
+        position.w = one;
+        vertices[2] = vertices[0];
+        vertices[2].Position = position;
+        position.x = x2;
+        position.y = y2;
+        position.z = zero;
+        position.w = one;
+        vertices[3] = vertices[0];
+        vertices[3].Position = position;
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+        cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
+        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+    }
+    Menu->getMenuSys()->getFont()->clearShadowOffset();
+}
+#endif
 
 INCLUDE_ASM("util/menu", __14cColorMenuItemP5tARGBQ214cColorMenuItem9tCMIColor);
 #ifdef SKIP_ASM
