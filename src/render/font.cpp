@@ -115,7 +115,7 @@ void cFont::purge()
     delete[] Glyphs;
     Glyphs = 0;
     NumGlyphs = 0;
-    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* graphics = D_004A5B80;
     if (TextureID >= 0) {
         graphics->RemoveTexture(TextureID);
     }
@@ -128,7 +128,7 @@ INCLUDE_ASM("render/font", downloadTexture__5cFontPC5SHAPE);
 // Uploads the font's 4-bit image with a white palette whose alpha ramps from clear to solid.
 void cFont::downloadTexture(const SHAPE* shape)
 {
-    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* graphics = D_004A5B80;
     int height = 1;
     do {
         height <<= 1;

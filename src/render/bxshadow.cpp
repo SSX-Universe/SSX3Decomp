@@ -229,8 +229,8 @@ INCLUDE_ASM("render/bxshadow", _$_13cPlayerShadow);
 cPlayerShadow::~cPlayerShadow()
 {
     if (mLockTexture >= 0) {
-        static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->mpTexMan->func_00367B60(mLockTexture);
-        cGraphicsMan::TheGraphicsMan->RemoveTexture(mLockTexture);
+        static_cast<cPS2GraphicsMan*>(D_004A5B80)->mpTexMan->func_00367B60(mLockTexture);
+        D_004A5B80->RemoveTexture(mLockTexture);
         mLockTexture = -1;
     }
 }

@@ -32,7 +32,7 @@ void c2DRender::drawRect(const t2Vector& min, const t2Vector& max, const tARGB& 
     vertices[2].Uv.y = u1;
     vertices[3].Uv.x = u1;
     vertices[3].Uv.y = u1;
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+    D_004A5B80->UnknownVirtual71(4, vertices, 0);
 }
 #endif
 

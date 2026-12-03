@@ -73,7 +73,7 @@ void cCutSceneTransitionMan::ForceToRegularMode()
 {
     if (mCurrentState != kRegularMode) {
         mCurrentState = kRegularMode;
-        cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(mRegularTVFormat);
+        D_004A5B80->SetTVDisplayFormat(mRegularTVFormat);
     }
 }
 #endif
@@ -86,7 +86,7 @@ void cCutSceneTransitionMan::ForceToCutSceneMode()
         FindTVParameters();
     }
     mCurrentState = kCutSceneMode;
-    cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(mCutSceneTVFormat);
+    D_004A5B80->SetTVDisplayFormat(mCutSceneTVFormat);
 }
 #endif
 

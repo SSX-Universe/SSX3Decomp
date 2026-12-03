@@ -36,7 +36,7 @@ INCLUDE_ASM("animation/animmodel", _$_10cAnimModel);
 #ifdef SKIP_ASM
 cAnimModel::~cAnimModel()
 {
-    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* graphics = D_004A5B80;
     delete[] InvDefaultMatrices;
     if (ModelRefs != 0) {
         for (int lod = 0; lod < 4; lod++) {

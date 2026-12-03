@@ -24,7 +24,7 @@ cFlexBridgeNode::cFlexBridgeNode(const int id, tInstanceRecord* instance, tMakeF
     t3Vector verts[4];
     t2Vector uvs[4];
     tARGB colours[4];
-    cGraphicsMan::TheGraphicsMan->GetMeshQuad(Instance, 0, verts, uvs, colours);
+    D_004A5B80->GetMeshQuad(Instance, 0, verts, uvs, colours);
     t3Vector edge = verts[1] - verts[0];
     Mesh.setupSpring(data, ~edge);
     setupGrid();
@@ -53,7 +53,7 @@ cFlexBridgeNode::~cFlexBridgeNode()
     delete[] Faces;
     delete[] FaceNorms;
     delete[] Verts;
-    cGraphicsMan::TheGraphicsMan->DeleteGridMesh(GridMesh);
+    D_004A5B80->DeleteGridMesh(GridMesh);
     tBoundBox oldBox = BoundBox;
     tInstanceRecord* instance = Instance;
     BoundBox.MinPoint = t4Vector(instance->m_fvMin, 1.0f);
@@ -69,7 +69,7 @@ INCLUDE_ASM("object/flexbridgenode", setupGrid__15cFlexBridgeNode);
 // the UVs and colours spread the same way, then pads the bounds and lists two triangles per grid cell.
 void cFlexBridgeNode::setupGrid()
 {
-    cGraphicsMan* graphicsMan = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* graphicsMan = D_004A5B80;
     int width = Mesh.Width;
     int numFaces = (width - 1) * 2;
     int numVerts = width * 2;

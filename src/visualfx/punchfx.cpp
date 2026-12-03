@@ -87,25 +87,25 @@ void cPunchFX::render()
     if (!mActive) {
         return;
     }
-    D_004A5B80->PushDrawState();
-    D_004A5B80->SetDrawState(sDrawState::s_defaultDrawState);
-    D_004A5B80->SetTexture(D_004A5B80->getEffectTexMap(24), 0);
-    D_004A5B80->CurrentDrawState()->textureClampMode(3);
-    D_004A5B80->CurrentDrawState()->depthTestMode(0);
-    D_004A5B80->CurrentDrawState()->alphaTestMode(0);
-    D_004A5B80->CurrentDrawState()->alphaTestRef(0x14);
-    D_004A5B80->CurrentDrawState()->alphaSortMode(2);
-    D_004A5B80->CurrentDrawState()->alphaSortRef(0);
-    D_004A5B80->CurrentDrawState()->setDrawLayer(7);
-    D_004A5B80->CurrentDrawState()->blendMode(7);
-    D_004A5B80->CurrentDrawState()->depthMaskMode(1);
+    cGraphicsMan::TheGraphicsMan->PushDrawState();
+    cGraphicsMan::TheGraphicsMan->SetDrawState(sDrawState::s_defaultDrawState);
+    cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(24), 0);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->textureClampMode(3);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthTestMode(0);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestMode(0);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestRef(0x14);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortMode(2);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortRef(0);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(7);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(1);
     for (int i = 0; i < 4; i++) {
         t2Vector size(Unknown90[i], Unknown90[i]);
         t2Vector uv0(0.0f, 0.0f);
         t2Vector uv1(1.0f, 1.0f);
-        cGraphicsMan* gm = D_004A5B80;
+        cGraphicsMan* gm = cGraphicsMan::TheGraphicsMan;
         gm->DrawSprite(Unknown10[i], size, uv0, uv1, reinterpret_cast<const tARGB&>(Unknown50[i]));
     }
-    D_004A5B80->PopDrawState();
+    cGraphicsMan::TheGraphicsMan->PopDrawState();
 }
 #endif

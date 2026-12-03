@@ -71,7 +71,7 @@ void cSpline::draw(const tARGB& colour)
 {
     cSplineSegment* segment = getStartSegment();
     int numSegments = getNumSegments();
-    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* graphics = D_004A5B80;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(1);
     for (int i = 0; i < numSegments; i++) {

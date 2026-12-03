@@ -171,7 +171,7 @@ INCLUDE_ASM("visualfx/lensfx", _$_10cLensFxMan);
 #ifdef SKIP_ASM
 cLensFxMan::~cLensFxMan()
 {
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual117(0, 0);
+    D_004A5B80->UnknownVirtual117(0, 0);
     D_004A3B18 = 0;
 }
 #endif
@@ -200,7 +200,7 @@ INCLUDE_ASM("visualfx/lensfx", ProcessLens__10cLensFxMani);
 // Takes the viewport's camera, then projects the view's halos with it.
 void cLensFxMan::ProcessLens(int view)
 {
-    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* graphics = D_004A5B80;
     mViewInfo.mViewRect = graphics->GetViewportWindow();
     mViewInfo.mViewMat = graphics->UnknownVirtual35();
     graphics->UnknownVirtual30(&mViewInfo.mFOV, &mViewInfo.mZNear, &mViewInfo.mZFar);

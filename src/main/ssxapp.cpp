@@ -343,19 +343,19 @@ void cSSXApp::activateBEOptions()
     cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     switch (options->getOptions().iUseWidescreen) {
     case 0:
-        cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(GM_FULLSCREEN);
+        D_004A5B80->SetTVDisplayFormat(GM_FULLSCREEN);
         break;
     case 1:
-        cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(GM_WIDESCREEN);
+        D_004A5B80->SetTVDisplayFormat(GM_WIDESCREEN);
         break;
     case 2:
-        cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(GM_ANIMORPHIC);
+        D_004A5B80->SetTVDisplayFormat(GM_ANIMORPHIC);
         break;
     default:
-        cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(GM_FULLSCREEN);
+        D_004A5B80->SetTVDisplayFormat(GM_FULLSCREEN);
         break;
     }
-    cGraphicsMan::TheGraphicsMan->SetScreenOffset(options->getOptions().iHzDelta, options->getOptions().iVtDelta);
+    D_004A5B80->SetScreenOffset(options->getOptions().iHzDelta, options->getOptions().iVtDelta);
 }
 #endif
 
