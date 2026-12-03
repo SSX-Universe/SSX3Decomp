@@ -65,19 +65,18 @@ bool FileParser::SkipSpace()
 INCLUDE_ASM("sound/fileparser", SkipComment__10FileParser);
 #ifdef SKIP_ASM
 // Skips a "#" or ";" comment to the end of its line; true at the end of the file.
-// 78.4%: same behaviour; retail tests FindEOL's result for nonzero where ours compares it with 1 (docs/problematic_functions.md).
 bool FileParser::SkipComment()
 {
     char c = *mCursor;
-    if (c == 0) {
-        return true;
-    }
-    if (c == '#' || c == ';') {
-        if (FindEOL() == 1) {
-            return true;
+    if (c != 0) {
+        if (c == '#' || c == ';') {
+            if (FindEOL()) {
+                return true;
+            }
         }
+        return false;
     }
-    return false;
+    return true;
 }
 #endif
 
