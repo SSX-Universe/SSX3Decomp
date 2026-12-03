@@ -33,7 +33,6 @@ INCLUDE_ASM("object/texflipmodifier", setupTexFlip__16cTexFlipModifier);
 #ifdef SKIP_ASM
 // Finds how many textures the instance's flipping materials have, and gives each of them its own copy of the
 // material record.
-// 99.75% (same behaviour): see docs/problematic_functions.md.
 void cTexFlipModifier::setupTexFlip()
 {
     NumTexFlipMaterials = 0;
@@ -58,9 +57,9 @@ void cTexFlipModifier::setupTexFlip()
             MaterialBlock.Materials[i] = &MaterialBlock.MaterialRecords[i];
             MaterialBlock.Materials[i]->Unknown0C = material->Unknown0C;
             tMaterialRecord* first = MaterialBlock.MaterialRecords;
-            for (int k = 0; k < 3; k++) {
+            for (int k = 1; k < 4; k++) {  // counting from 1 keeps retail's upward walk
                 // Retail clears the first record's, whichever material this is.
-                first->Unknown02[k] = -1;
+                first->Unknown02[k - 1] = -1;
             }
             MaterialBlock.MaterialRecords[i].m_sTexture =
                 material->m_TextureFlip.m_pTextureFlip->GetTextureTable()[TexIndex];
