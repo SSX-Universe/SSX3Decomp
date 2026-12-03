@@ -643,7 +643,7 @@ inline void* cWorldMemoryMan::allocate(unsigned int section, unsigned int size, 
     return m_pSectionAllocator[section]->allocate(size, flags);
 }
 
-// 97.81%: only the inlined testIncrement's address add and registers differ (see docs/problematic_functions.md).
+// 99.58%: only the tail's testDecrement address add differs (see docs/problematic_functions.md).
 // Adds a page's reference to a resource. If it was already loaded, the page just records it and 0 comes back.
 // Otherwise memory for it is allocated (0 if no size is given) and returned, or 0xFFFFFFFF if that fails.
 char* cWorldCache::addBxStreamDataTest(unsigned int page, eBxStreamDataType type, tResourceID id, unsigned int size)

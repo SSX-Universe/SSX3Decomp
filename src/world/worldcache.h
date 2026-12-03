@@ -172,12 +172,11 @@ public:
     // Adds a reference; true if the resource already had one (it is loaded), false for the first. PSP name.
     bool testIncrement(eBxStreamDataType type, unsigned int index)
     {
-        tWorldCacheDataTag* tag = &m_pCacheTable[type].m_pDataTag[index];
-        if (tag->m_bfuiRefCnt != 0) {
-            tag->m_bfuiRefCnt++;
+        if (m_pCacheTable[type].m_pDataTag[index].m_bfuiRefCnt != 0) {
+            m_pCacheTable[type].m_pDataTag[index].m_bfuiRefCnt++;
             return true;
         }
-        tag->m_bfuiRefCnt++;
+        m_pCacheTable[type].m_pDataTag[index].m_bfuiRefCnt++;
         return false;
     }
 
