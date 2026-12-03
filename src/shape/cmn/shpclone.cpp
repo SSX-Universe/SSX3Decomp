@@ -86,10 +86,6 @@ void SHAPE_cloneat(void* dest, const SHAPE* shape)
 
 INCLUDE_ASM("shape/cmn/shpclone", SHAPE_clone);
 #ifdef SKIP_ASM
-// Points at MEM_allocalign (see shape/cmn/creates; an incomplete array keeps it out of the gp-relative small data
-// like retail).
-extern void* (*D_0044C454[])(const char* name, int size, int align, int offset, int flags);
-
 // Allocates a copy of a shape and its attached blocks, named after the shape's long name.
 SHAPE* SHAPE_clone(const SHAPE* shape)
 {
