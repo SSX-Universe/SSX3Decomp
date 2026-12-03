@@ -105,6 +105,7 @@ struct AudioTable {
     /* 0x14 */ float y[5];
 };
 float TABLE_Scale(AudioTable* table, float value); // PSP name
+float TABLE_Scale(int table, float value);         // PSP name: one of the numbered curves
 
 // A sound attached to a world instance (PSP layout; bool is a word here). Size 0x30.
 struct tAttachSoundStruct {
@@ -224,8 +225,8 @@ public:
     void KnockdownSFX(cRider* rider);
     // A bump reaction in sound/ssxSpeech (no PSP counterpart; see docs/unnamed_symbols.md).
     void func_002A0A30(cRider* attacker, cRider* victim, int arg3, int knockdown);
-    int func_00295028(int unknown1, int unknown2);
-    void func_00295628(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);
+    int PlayHistoryExists(int unknown1, int unknown2);
+    void PlayHistoryAdd(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);
     void ResumeSFX();
     void PauseAudio();
     void ResumeAudio();

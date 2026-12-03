@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,847 | 58.56% |
+| Matching | 8,848 | 58.57% |
 | Partial | 306 | 2.03% |
-| Not started | 5,954 | 39.41% |
+| Not started | 5,953 | 39.41% |
 | **Total** | **15,107** | |
 
-Code matched: 1,503,560 of 3,330,616 bytes (45.14%).
+Code matched: 1,503,608 of 3,330,616 bytes (45.15%).
 
 ## Per-file summary
 
@@ -1233,6 +1233,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00284880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002849C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00290B58` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_00290C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00290F58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002913D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00291430` | 1 | 0 | 0 | 1 |
@@ -14113,7 +14114,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00290C10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TABLE_Scale(int, float)` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_00290C40`
 

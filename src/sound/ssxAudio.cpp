@@ -643,8 +643,8 @@ void cSSXAudio::RestartEvent()
 {
     ResetAudioVariables();
     if (!func_002A4040()) {
-        if (!func_00295028(0, 0)) {
-            func_00295628(0, 0, -1, 0, 0);
+        if (!PlayHistoryExists(0, 0)) {
+            PlayHistoryAdd(0, 0, -1, 0, 0);
         }
     }
 }
@@ -657,8 +657,8 @@ void cSSXAudio::PartialRestart()
     ResetAudioVariables();
     if (func_002A4168() || func_002A41D8()) {
         if (!func_002A4040() && Unknown5824 >= SSXApp->getGameManager()->iNextHeat) {
-            if (!func_00295028(0, 0)) {
-                func_00295628(0, 0, -1, 0, 0);
+            if (!PlayHistoryExists(0, 0)) {
+                PlayHistoryAdd(0, 0, -1, 0, 0);
             }
         }
     }
@@ -704,7 +704,7 @@ void cSSXAudio::func_002872A8()
             func_0028D488();
             func_0028CF98(0, 0, -1, 0);
         }
-        if (!func_00295028(0, 0)) {
+        if (!PlayHistoryExists(0, 0)) {
             int event = race->getGameEvent();
             if (event == kGAMEEVENT_TIMETRIAL || event == kGAMEEVENT_RIVALTIME) {
                 if (race->getGamePath() != kGAMEPATH_MULTIPLAYER) {

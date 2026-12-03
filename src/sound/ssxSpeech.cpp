@@ -257,7 +257,7 @@ void cSSXAudio::func_0029F660(cRider* rider, int kind, int force)
         if (finished) {
             return;
         }
-        if (func_00295028(3, 0)) {
+        if (PlayHistoryExists(3, 0)) {
             return;
         }
         func_002A1028(rider->getIdentity());
@@ -305,7 +305,7 @@ void cSSXAudio::func_0029F660(cRider* rider, int kind, int force)
             (*Unknown118)->mTwoPlayerSide[(*Unknown118)->mInst] = rider->ViewIndex;
         }
         int slot = func_002906B8();
-        func_00295628(3, slot, (*Unknown118)->mCounter + 50, 0, 0);
+        PlayHistoryAdd(3, slot, (*Unknown118)->mCounter + 50, 0, 0);
     }
 }
 #endif
@@ -1611,7 +1611,7 @@ void cSSXAudio::func_002A31C0()
         if (!func_002A4040()) {
             cBE::getBE()->getInterface(kInt_Newrace);
             if (cBENewRaceInterface::newRace.cGamePath == 0) {
-                if (SSXApp->GameModeMan->iHeatNum < 2 && !func_00295028(0, 0)) {
+                if (SSXApp->GameModeMan->iHeatNum < 2 && !PlayHistoryExists(0, 0)) {
                     if (GetSpeechSys()->func_002B1458(0, 0x20C0, 0, 11, 0.0f, 0, false)) {
                         int speaker = func_0029F198();
                         D_004A482C(func_003D8008(1, 0, 0x20C0), 2, speaker, 1);

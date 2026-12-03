@@ -213,7 +213,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - `0x00190A08` `cFEStateRiderBio::func_00190A08()` and `0x00190CD8` `cFEStateRiderBio::func_00190CD8()` (fe/festateriderbio): called at the end of `onCreateScreen` to fill the screen.
 - `0x004A1A70` `D_004A1A70` (int, gp-0x1680): the sound options screen shows its in-game group and item 7 when it is 1, and the front-end group otherwise (cFEStateOptionsSound::onCreateScreen).
-- func_002A4040, func_00295028(int, int), func_00295628(int, int, int, int, int) (cSSXAudio members, sound unit): called in that order by cSSXAudio::RestartEvent after ResetAudioVariables; each of the first two returning nonzero skips the rest.
+- func_002A4040 (cSSXAudio member, sound unit): called by cSSXAudio::RestartEvent after ResetAudioVariables, before PlayHistoryExists and PlayHistoryAdd (both named from the PSP build on 2026-12-03); returning nonzero skips the rest.
 - `0x00266DF8` `func_00266DF8(void*)` and `0x004A33F4` `D_004A33F4` (gp+0x304): cGameComm::displayError passes the global to the function when it is set (the PSP calls stopSyncInput at that point).
 - `0x00266D58` `func_00266D58(void*, unsigned int)` and `0x00266E30` `func_00266E30(void*)`: called on `D_004A33F4` by fe/debugfe func_0017D0A8 once its network channel is up, the first with the local address (VoIP setup, by their place after online/voipman). Declared in online/voipman.h.
 - `0x00266E88` `func_00266E88(void*)`: called on `D_004A33F4` by cRealFE::loadStartState (after an online race) just before func_00266DF8; stops the VoIP session if the object has one (func_003F6B50, then clears +0x4). Declared in online/voipman.h.
@@ -717,3 +717,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `D_00441128` (bonus material, 2026-12-03): the table of the three bonus movie paths (`data\movies\nfsxsell.mpc`, `nflxsell.mpc`, `st3xsell.mpc`) that cFEStateBonusMaterial::onWidgetEvent indexes with the button's misc data.
 - `func_001A34A8__17cFEStateMPCircuit` (0x001A34A8): an empty member called after the circuit list changes (onGainFocus and onWidgetEvent); no PSP counterpart (the PSP build has no cFEStateMPCircuit).
 - `func_0029D370__9cSSXAudio` (0x0029D370, 2026-12-03): PS2-only cSSXAudio member that UpdateTone calls after StopTone once the tone's sound is over (the PSP UpdateTone has no such call); reads 0x6C74.
+- `D_00445898` (sound, 2026-12-03): the array of AudioTable curves that TABLE_Scale(int, float) indexes (cSSXAudio::CollisionSound uses curve 0).
