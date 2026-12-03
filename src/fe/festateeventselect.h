@@ -18,6 +18,7 @@ public:
     void onDestroyScreen();
     void onUpdate();
     void onInputAlways(cUIInput* input);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 
     /* 0x48 */ cUITemplate_MAP mMap;
 };
