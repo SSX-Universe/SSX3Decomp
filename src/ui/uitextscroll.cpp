@@ -10,6 +10,19 @@
 #include <string.h>
 
 INCLUDE_ASM("ui/uitextscroll", __13cUITextScrollP9cUIScreenP8cUIThing);
+#ifdef SKIP_ASM
+cUITextScroll::cUITextScroll(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
+{
+    mpScrollBar = 0;
+    mpLineOffset = 0;
+    mStringID = 0;
+    mSelectedIndex = 0;
+    mLinesOffset = 0;
+    mLineSize = 0;
+    mPixelOffset = 0;
+    setInputMap(0);
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", setUIData__13cUITextScrollP13tUIBaseObject);
 #ifdef SKIP_ASM

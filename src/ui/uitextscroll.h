@@ -41,13 +41,21 @@ public:
     void setUnicodeStringWrap(const unsigned short* text);
     void addUnicodeStringWrap(const unsigned short* text);
 
-    // PSP names; a word on the PS2.
+    // PSP names. One byte; the next member starts at 0x78.
     struct tAttrTextScroll {
-        unsigned int mMode : 1; // set for the chat window
-        unsigned int mFont : 2;
-        unsigned int mShadow : 1;
-        unsigned int mUnicode : 1;
-        unsigned int mStaticColour : 1;
+        tAttrTextScroll()
+        {
+            mMode = 0;
+            mShadow = 0;
+            mUnicode = 0;
+            mStaticColour = 0;
+        }
+
+        unsigned char mMode : 1; // set for the chat window
+        unsigned char mFont : 2;
+        unsigned char mShadow : 1;
+        unsigned char mUnicode : 1;
+        unsigned char mStaticColour : 1;
     };
 
     // PSP inlines.
