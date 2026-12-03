@@ -13,6 +13,7 @@ class tCollideInfo;
 class tIntersectInfo;
 struct tInstanceRecord;
 struct t4Vector;
+struct t4Matrix;
 struct tInstanceRecord;
 struct tMakeDeadData;
 
@@ -24,6 +25,8 @@ class cObjectInterface {
 public:
     static cBXNash* getNash();
     static cWorld* getWorld();
+    // The avalanche spline's transform for the instance (PSP name; it asks cAvalanche).
+    static void getAvaSplineTransform(tInstanceRecord* instance, t4Matrix& matrix);
     static void makeDead(tInstanceRecord* instance, const tMakeDeadData* data);
     static int getAITick();
     static int getPeakNumber();
