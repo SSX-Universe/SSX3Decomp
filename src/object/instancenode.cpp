@@ -2,6 +2,7 @@
 #include "eamath.h"
 #include "bx/memman.h"
 #include "object/instancenode.h"
+#include "wscript/wscriptargs.h"
 #include "realmem.h"
 #include "util/objectinterface.h"
 #include "replay/frameptr.h"
@@ -145,6 +146,58 @@ void cInstanceNode::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/instancenode", buildMeshMat__13cInstanceNodePC15tInstanceRecordiR8t4Matrix);
+#ifdef SKIP_ASM
+// The world matrix of one mesh of an instance (or of the instance itself for mesh -1): an active node's own
+// animation matrix when it has one, otherwise the mesh's matrix and its parents' under the root transform, with
+// the translations scaled by the instance's scale.
+void cInstanceNode::buildMeshMat(const tInstanceRecord* instance, int mesh, t4Matrix& transform)
+{
+    const t4Matrix* root = &instance->m_fmTransform;
+    tModelRecord* model = instance->m_pModel;
+    if (instance->m_pActiveNode) {
+        if (mesh != -1 && instance->m_pActiveNode->hasAnimMats()) {
+            transform = *instance->m_pActiveNode->getAnimMat(mesh);
+            return;
+        }
+        root = instance->m_pActiveNode->getRootTransform();
+    }
+    tMeshHeirarchyRecord* meshes = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    if (mesh >= 0) {
+        float s = instance->m_fScale;
+        t4Vector scale;
+        scale.x = s;
+        scale.y = s;
+        scale.z = s;
+        scale.w = 1.0f;
+        transform = *meshes[mesh].m_MeshMatrix.m_pMatrix;
+        t4Vector scaledOffset;
+        t4Vector offset = transform.getOffset();
+        scaledOffset.x = offset.x * scale.x;
+        scaledOffset.y = offset.y * scale.y;
+        scaledOffset.z = offset.z * scale.z;
+        scaledOffset.w = offset.w * scale.w;
+        transform.setOffset(scaledOffset);
+        for (mesh = meshes[mesh].m_iParentID; mesh != -1; mesh = meshes[mesh].m_iParentID) {
+            const t4Matrix& local = *meshes[mesh].m_MeshMatrix.m_pMatrix;
+            t4Matrix scaled;
+            scaled.setXAxis(local.getXAxis());
+            scaled.setYAxis(local.getYAxis());
+            scaled.setZAxis(local.getZAxis());
+            t4Vector localOffset = local.getOffset();
+            t4Vector scaledLocal;
+            scaledLocal.x = localOffset.x * scale.x;
+            scaledLocal.y = localOffset.y * scale.y;
+            scaledLocal.z = localOffset.z * scale.z;
+            scaledLocal.w = localOffset.w * scale.w;
+            scaled.setOffset(scaledLocal);
+            transform = transform * scaled;
+        }
+        transform = transform * *root;
+    } else {
+        transform = *root;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", makeAnimMats__13cInstanceNodePC8t4MatrixP8t4Matrix);
 #ifdef SKIP_ASM
@@ -236,6 +289,48 @@ cDeadNode::cDeadNode(tInstanceRecord* instance) : cInstanceNode(8, ATYPE_DEAD, i
 #endif
 
 INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP15tInstanceRecordP17tMakeDeadFadeDataP13cInstanceNode);
+#ifdef SKIP_ASM
+// Takes over a dying instance: keeps the old node's mesh matrices (or builds them from the instance's model) so
+// the instance can fade and sink from where it was, then deletes the old node.
+cDeadFadeNode::cDeadFadeNode(const int id, tInstanceRecord* instance, tMakeDeadFadeData* data, cInstanceNode* oldNode)
+    : cInstanceNode(id, static_cast<tObjNodeType>(0x16), instance)
+{
+    Data = *reinterpret_cast<tMakeDeadData*>(data); // the first 0xC bytes of the fade data
+    FadeRate = cObjectInterface::getUpdateTime() / data->FadeTime;
+    DistRate = data->ZVel * cObjectInterface::getUpdateTime();
+    Fade = 1.0f;
+    Dist = 0.0f;
+    tModelRecord* model = Instance->m_pModel;
+    AnimMats = new ("DeadFadeAnimMats", 0x20000000, 0) t4Matrix[model->m_iNumMeshes];
+    if (oldNode && oldNode->hasAnimMats()) {
+        MEM_copy(AnimMats, oldNode->getAnimMats(), model->m_iNumMeshes * sizeof(t4Matrix));
+    } else {
+        const t4Matrix* root = &Instance->m_fmTransform;
+        if (oldNode) {
+            root = oldNode->getRootTransform();
+        }
+        float s = Instance->m_fScale;
+        tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+        t4Vector scale;
+        scale.x = s;
+        scale.y = s;
+        scale.z = s;
+        scale.w = 1.0f;
+        for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+            if (mesh->m_iParentID != -1) {
+                AnimMats[i] = animscalemult(AnimMats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
+            } else {
+                AnimMats[i] = animscalemult(*root, *mesh->m_MeshMatrix.m_pMatrix, scale);
+            }
+        }
+    }
+    if (oldNode) {
+        delete oldNode;
+    }
+    Instance->m_iFlags &= ~0x60u;
+    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
