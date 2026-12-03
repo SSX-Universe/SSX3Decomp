@@ -2963,6 +2963,134 @@ tRect cUnknownGraphMenuItem::preRender()
 #endif
 
 INCLUDE_ASM("util/menu", render__21cUnknownGraphMenuItemRC5tRect);
+#ifdef SKIP_ASM
+// Graph colours: the plot box, the curve and the edit marker (unnamed; see docs/unnamed_symbols.md).
+extern const tARGB D_004D53C0;
+extern const tARGB D_004D53D0;
+extern const tARGB D_004D53E0;
+
+// Sets the first n vertices' colour (file-local helper; retail reloads the colour after the draw layer store).
+static inline void setGraphColour(tUnknownMenuVertex* vertices, int n, const tARGB& colour)
+{
+    for (int i = 0; i < n; i++) {
+        vertices[i].A = static_cast<int>(colour.A * 128.0f);
+        vertices[i].R = static_cast<int>(colour.R * 128.0f);
+        vertices[i].G = static_cast<int>(colour.G * 128.0f);
+        vertices[i].B = static_cast<int>(colour.B * 128.0f);
+    }
+}
+
+// The box and caption, the edited point's "x,y" one line lower while editing, and a 100-wide plot at the right:
+// a filled box, the y = 0 line when the range spans it, the curve through the points and, while editing, a
+// 5x5 marker on the current point. Each layer is drawn one draw layer higher; the layer is restored at the end.
+void cUnknownGraphMenuItem::render(const tRect& rect)
+{
+    bool focused = this == Menu->getFocusItem();
+    Menu->drawBox(rect, focused);
+    float lineHeight = Menu->getMenuSys()->getFont()->getMaxCharHeight();
+    const tRGB& rgb = this == Menu->getFocusItem() ? D_004D53A0 : D_004D53B0;
+    tARGB colour;
+    colour.A = 1.0f;
+    colour.R = rgb.R;
+    colour.G = rgb.G;
+    colour.B = rgb.B;
+    Menu->getMenuSys()->getFont()->Color = colour;
+    Menu->getMenuSys()->getFont()->setShadowOffset(t2Vector(2.0f, 2.0f));
+    Menu->getMenuSys()->getFont()->text(rect.X + 16.0f, rect.Y + 6.0f - 1.0f, Caption);
+    if (Editing && focused) {
+        cBXString text = prettyFloat(Points[CurrentPoint].x) + "," + prettyFloat(Points[CurrentPoint].y);
+        Menu->getMenuSys()->getFont()->text(rect.X + 32.0f, rect.Y + 12.0f - 1.0f + lineHeight, text);
+    }
+    float height;
+    if (focused && Editing) {
+        height = rect.H - 24.0f;
+    } else {
+        height = rect.H - 12.0f;
+    }
+    tRect graph;
+    graph.W = 100.0f;
+    graph.H = height;
+    graph.Y = rect.Y + (rect.H - height) * 0.5f;
+    graph.X = rect.X + rect.W - 16.0f - graph.W;
+    int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->getDrawLayer();
+    tUnknownMenuVertex vertices[4];
+    int i;
+    for (i = 0; i < 4; i++) {
+        vertices[i].A = static_cast<int>(D_004D53C0.A * 128.0f);
+        vertices[i].R = static_cast<int>(D_004D53C0.R * 128.0f);
+        vertices[i].G = static_cast<int>(D_004D53C0.G * 128.0f);
+        vertices[i].B = static_cast<int>(D_004D53C0.B * 128.0f);
+        vertices[i].Uv.z = 1.0f;
+    }
+    cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
+    {
+        tRect uv;
+        uv.X = 0.0f;
+        uv.Y = 0.0f;
+        uv.W = 1.0f;
+        uv.H = 1.0f;
+        func_002CB350(vertices, graph, uv);
+    }
+    float scaleX = graph.W / (Max.x - Min.x);
+    float scaleY = graph.H / (Min.y - Max.y);
+    float offsetX = graph.X - Min.x * scaleX;
+    float offsetY = graph.Y - Max.y * scaleY;
+    if ((Min.y >= 0.0f) != (Max.y > 0.0f)) {
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 1) <? 31);
+        setGraphColour(vertices, 2, D_004D5380);
+        t4Vector position;
+        position.x = graph.X;
+        position.y = offsetY;
+        position.z = 0.0f;
+        position.w = 1.0f;
+        vertices[0].Position = position;
+        position.x = graph.X + graph.W;
+        position.y = offsetY;
+        position.z = 0.0f;
+        position.w = 1.0f;
+        vertices[1].Position = position;
+        cGraphicsMan::TheGraphicsMan->RenderLineStrip(2, vertices, 0);
+    }
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 2) <? 31);
+    setGraphColour(vertices, 2, D_004D53D0);
+    for (i = 1; i < NumPoints; i++) {
+        float x0 = Points[i - 1].x * scaleX + offsetX;
+        float y0 = Points[i - 1].y * scaleY + offsetY;
+        float x1 = Points[i].x * scaleX + offsetX;
+        float y1 = Points[i].y * scaleY + offsetY;
+        t4Vector position;
+        position.x = x0;
+        position.y = y0;
+        position.z = 0.0f;
+        position.w = 1.0f;
+        vertices[0].Position = position;
+        position.x = x1;
+        position.y = y1;
+        position.z = 0.0f;
+        position.w = 1.0f;
+        vertices[1].Position = position;
+        cGraphicsMan::TheGraphicsMan->RenderLineStrip(2, vertices, 0);
+    }
+    if (Editing) {
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 3) <? 31);
+        setGraphColour(vertices, 4, D_004D53E0);
+        tRect marker;
+        float x = Points[CurrentPoint].x * scaleX + offsetX;
+        float y = Points[CurrentPoint].y * scaleY + offsetY;
+        marker.X = x - 2.0f;
+        marker.Y = y - 2.0f;
+        marker.W = 5.0f;
+        marker.H = 5.0f;
+        tRect markerUv;
+        markerUv.X = 0.0f;
+        markerUv.Y = 0.0f;
+        markerUv.W = 1.0f;
+        markerUv.H = 1.0f;
+        func_002CB350(vertices, marker, markerUv);
+    }
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(layer);
+}
+#endif
 
 INCLUDE_ASM("util/menu", __19cUnknownMessageMenu);
 #ifdef SKIP_ASM
