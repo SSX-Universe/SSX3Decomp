@@ -20,10 +20,12 @@ public:
     // Unnamed: what cRiderHandler::updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
     void func_002E66B8(); // update
     void func_002E7A10(); // render
-    // 0x20 bytes (PSP name); its members aren't laid out yet.
+    void UpdateSpeedBoostTrail(); // PSP name (the PSP passes the rider and the trail type)
+    // One streamer segment (PSP name and members).
     struct tSpeedBoostStreamerSeg {
         tSpeedBoostStreamerSeg() {}
-        /* 0x00 */ char Unknown00[0x20];
+        /* 0x00 */ t4Vector l;
+        /* 0x10 */ t4Vector r;
     };
 
     cSpeedBoostFX();
@@ -45,7 +47,7 @@ public:
     /* 0x39C */ int mStreamBufHead;
     /* 0x3A0 */ int mStreamBufLen;
     /* 0x3A4 */ int mMaxStreamerSegments;
-    /* 0x3A8 */ bool mWasInAir;
+    /* 0x3A8 */ int mWasInAir; // a bool in the PSP build; lw/sw here
     /* 0x3AC */ tSpeedBoostStreamerSeg* mStreamBuf;
 };
 

@@ -126,6 +126,10 @@ public:
     virtual void PopViewport();
     virtual void SetViewportWindow(float x, float y, float w, float h, bool flag);
     virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
+    // Unnamed: the cSpeedBoostFX render fills numVertices strip vertices in the returned buffer, then calls
+    // func_0037A430 to send them (the PSP allocates a deferred vertex buffer and calls AddFormattedTriStrip).
+    struct tUnknownMenuVertex* func_0037A260(int numVertices);
+    void func_0037A430();
     void func_0037D968();
     // Slots 53-55 (PSP names and order).
     virtual bool LockFrameToTexture(int textureId, bool flag);
