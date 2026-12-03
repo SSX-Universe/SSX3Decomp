@@ -724,3 +724,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `D_004A125C` (signed char, `$gp`-0x1E94): which character of the row that record is.
 - `D_00534A88` (cBEPlayerDB[6]): the players cBENetworkInterface::backupCharProfile saves; restoreCharProfile puts back players 1-5.
 - `func_0014EBB8__19cBENetworkInterfacePCc` / `func_0014EBD8__19cBENetworkInterfacePCc` (PS2 only): copy a string into networkOpt's 16-byte fields at 0x498 and 0x488; LobbyMan's func_00259098 calls both with lobby strings.
+
+## Shape depth table (2026-12-03, manager)
+- `D_0044C3D0` (unsigned char[128]): bit depth per shape pixel type (0, 4, 8, 15, 24, 32, 16, ...); SHAPE_depth(int) and SHAPE_depth(const SHAPE*) index it with the low 7 bits of the type.

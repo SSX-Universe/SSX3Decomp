@@ -1,6 +1,9 @@
 #ifndef REPLAY_FRAMEPTR_H
 #define REPLAY_FRAMEPTR_H
 
+// Inline methods have out-of-line copies in replay/replaysaveload (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "bx/replayframe.h"
 #include "object/objnode.h"

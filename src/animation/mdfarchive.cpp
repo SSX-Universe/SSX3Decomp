@@ -31,12 +31,27 @@ void cMdfArchive::purge()
 #endif
 
 INCLUDE_ASM("animation/mdfarchive", attachArchive__11cMdfArchivePv);
+#ifdef SKIP_ASM
+void cMdfArchive::attachArchive(void* archive)
+{
+    Archive = archive;
+    linkArchive(static_cast<tMdfArchive*>(archive));
+}
+#endif
 
 INCLUDE_ASM("animation/mdfarchive", func_00314A40);
 
 INCLUDE_ASM("animation/mdfarchive", func_00314A60);
 
 INCLUDE_ASM("animation/mdfarchive", linkArchive__11cMdfArchivePC11tMdfArchive);
+#ifdef SKIP_ASM
+void cMdfArchive::linkArchive(const tMdfArchive* archive)
+{
+    ArchiveHeader = archive;
+    ModelHeaders = reinterpret_cast<const tMdfModelHeader*>(reinterpret_cast<const char*>(archive) + archive->mHeaderOffset);
+    Data = reinterpret_cast<const char*>(archive) + archive->mBodyOffset;
+}
+#endif
 
 INCLUDE_ASM("animation/mdfarchive", getNumModelParts__C11cMdfArchive);
 #ifdef SKIP_ASM

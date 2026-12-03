@@ -91,6 +91,10 @@ int func_003B3E40(const SHAPE* shape, int x, int y, int level);
 
 #ifdef __cplusplus
 }
+
+// The shape-type helpers have C++ (mangled) names in retail.
+int SHAPE_depth(int type);
+int SHAPE_isclut(int type);
 #endif
 
 #endif /* SHAPE_H */

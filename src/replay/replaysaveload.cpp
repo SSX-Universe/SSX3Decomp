@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "frameptr.h"
+#endif
 #include "bx/memman.h"
 #include "realmem.h"
 #include "replay/replay.h"
@@ -375,6 +378,9 @@ INCLUDE_ASM("replay/replaysaveload", func_002718E8);
 INCLUDE_ASM("replay/replaysaveload", func_002721D0);
 
 INCLUDE_ASM("replay/replaysaveload", clearBlock__15cReplayFramePtr);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in replay/frameptr.h (#pragma implementation).
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", func_00272210__15cReplayFramePtr);
 #ifdef SKIP_ASM

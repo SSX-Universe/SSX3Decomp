@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,896 | 58.89% |
+| Matching | 8,901 | 58.92% |
 | Partial | 310 | 2.05% |
-| Not started | 5,901 | 39.06% |
+| Not started | 5,896 | 39.03% |
 | **Total** | **15,107** | |
 
-Code matched: 1,513,160 of 3,330,616 bytes (45.43%).
+Code matched: 1,513,328 of 3,330,616 bytes (45.44%).
 
 ## Per-file summary
 
@@ -118,10 +118,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
+| `replay/replaysaveload` | 25 | 0 | 4 | 29 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
 | `luno/lunotable` | 23 | 1 | 3 | 27 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
-| `replay/replaysaveload` | 24 | 0 | 5 | 29 |
 | `fe/ovstatehud` | 22 | 1 | 6 | 29 |
 | `intersect/tree` | 22 | 1 | 1 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
@@ -218,6 +218,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
+| `animation/mdfarchive` | 10 | 0 | 3 | 13 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 2 | 12 |
@@ -239,7 +240,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/focusbox` | 8 | 0 | 1 | 9 |
 | `ai/player` | 8 | 0 | 2 | 10 |
-| `animation/mdfarchive` | 8 | 0 | 5 | 13 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `be/bestate` | 8 | 0 | 1 | 9 |
 | `bx/cubicspline` | 7 | 1 | 2 | 10 |
@@ -1700,6 +1700,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
 | `shape/cmn/locatshp` | 1 | 0 | 1 | 2 |
+| `shape/cmn/shpdepth` | 1 | 0 | 1 | 2 |
+| `shape/cmn/shpisclut` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
@@ -23894,15 +23896,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/mdfarchive`
 
-8 matching, 0 partial, 5 not started (13 total)
+10 matching, 0 partial, 3 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMdfArchive::linkArchive(tMdfArchive const *)` | Matching | 100.00% | 32 |
 | `cMdfArchive::getModelPartPtr(char const *) const` | Matching | 100.00% | 144 |
 | `cMdfArchive::getModelPart(char const *) const` | Matching | 100.00% | 152 |
 | `cMdfArchive::getModelPartByIndex(int) const` | Matching | 100.00% | 176 |
 | `cMdfArchive::findModelPart(char const *) const` | Matching | 97.22% | 144 |
 | `cMdfArchive::purge` | Matching | 94.44% | 72 |
+| `cMdfArchive::attachArchive(void *)` | Matching | 90.00% | 40 |
 | `cMdfArchive::getNumModelParts(void) const` | Matching | 87.50% | 32 |
 | `cMdfArchive::getModelPartPtrByIndex(int) const` | Matching | 83.33% | 24 |
 | `cMdfArchive::cMdfArchive(void)` | Matching | 75.00% | 16 |
@@ -30210,7 +30214,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replaysaveload`
 
-24 matching, 0 partial, 5 not started (29 total)
+25 matching, 0 partial, 4 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30238,6 +30242,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplayHighlight::reset` | Matching | 92.86% | 56 |
 | `cReplayFramePtr::getReadPos(tFramePos &)` | Matching | 75.00% | 16 |
 | `cReplayFramePtr::setReadPos(tFramePos const &)` | Matching | 75.00% | 16 |
+| `cReplayFramePtr::clearBlock` | Matching | 0.00% | 16 |
 
 ### `sce/crt0`
 
@@ -30855,7 +30860,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpdepth`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SHAPE_depth(int)` | Matching | 100.00% | 24 |
 
 ### `shape/cmn/shpdestroy`
 
@@ -30877,7 +30886,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpisclut`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SHAPE_isclut(int)` | Matching | 99.29% | 56 |
 
 ### `shape/cmn/shplongname`
 
