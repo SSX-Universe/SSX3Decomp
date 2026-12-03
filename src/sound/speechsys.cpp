@@ -230,8 +230,8 @@ void cSpeechInstance::func_002B0088(int index, int unknown1, int unknown2)
         char bigFile[0x40];
         char bankPath[0x80];
         char bankName[0x60];
-        while (!file.func_002A7F90()) {
-            char* key = file.func_002A7DA0();
+        while (!file.IsEOF()) {
+            char* key = file.GetName();
             if (strcasecmp("BIGFILE", key) == 0) {
                 file.AssignString("BIGFILE", bigFile);
                 D_004A37B4->mStreamSys->func_002AAB98(mStream, bigFile);

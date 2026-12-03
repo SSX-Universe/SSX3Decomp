@@ -9,12 +9,12 @@ class FileParser {
 public:
     FileParser(const char* name, int unknown);
     ~FileParser();
-    bool func_002A7BF8(const char* section);        // finds a section
-    char* func_002A7DA0();                          // the next key
-    char* func_002A7B08();                          // the next section's name, or 0
+    bool FindSection(const char* section);        // finds a section
+    char* GetName();                          // the next key
+    char* FindNextSection();                          // the next section's name, or 0
     bool func_002A7C68(const char* name);           // finds a section by name
     void func_002A7A20();                           // resets the cursor (unnamed)
-    bool func_002A7F90();                           // at the end of the section
+    bool IsEOF();                           // at the end of the section
     // Each reads the current key's value after an "=" when the key is the one asked for (PSP names; the
     // float pair is PS2 only, named after the others).
     bool AssignString(const char* key, char* out);
@@ -24,9 +24,13 @@ public:
     char* GetString();                   // PSP name; 0 if there is none
     int GetInt();                        // PSP name
     float GetFloat();
+    char GetChar();                       // PSP name
+    bool SkipSpace();                     // PSP name
+    bool SkipComment();                   // PSP name
+    void FindEOL();                       // PSP name
     void rewind() { mCursor = mStart; }
 
-    /* 0x000 */ int Unknown000;
+    /* 0x000 */ int mSize; // the file's length (descriptive name)
     /* 0x004 */ char* mStart;
     /* 0x008 */ char* mCursor;
     /* 0x00C */ char mKey[0x804]; // the current key (descriptive name)

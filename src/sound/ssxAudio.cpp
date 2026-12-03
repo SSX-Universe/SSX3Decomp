@@ -286,18 +286,18 @@ void cSSXAudio::FrontEndLoad()
     FileParser file(D_004A3554, 0x100);
     char basePath[0x80];
     file.rewind();
-    if (file.func_002A7BF8(D_004A3570)) {
-        while (!file.func_002A7F90()) {
-            file.func_002A7DA0();
+    if (file.FindSection(D_004A3570)) {
+        while (!file.IsEOF()) {
+            file.GetName();
             file.AssignString(D_004828C0, basePath);
         }
     }
     file.rewind();
-    if (file.func_002A7BF8(D_004A3578)) {
+    if (file.FindSection(D_004A3578)) {
         char path[0x80];
         strcpy(path, basePath);
-        while (!file.func_002A7F90()) {
-            const char* key = file.func_002A7DA0();
+        while (!file.IsEOF()) {
+            const char* key = file.GetName();
             file.AssignString(D_004828C0, path);
             const char* mainKey = D_004A3580;
             if (!strcasecmp(key, mainKey)) {
@@ -356,9 +356,9 @@ void cSSXAudio::InGameLoad()
     char basePath[0x80];
     FileParser file(D_004A3554, 0x100);
     file.rewind();
-    if (file.func_002A7BF8(D_004A3570)) {
-        while (!file.func_002A7F90()) {
-            if (!strcasecmp(file.func_002A7DA0(), D_004828C0)) {
+    if (file.FindSection(D_004A3570)) {
+        while (!file.IsEOF()) {
+            if (!strcasecmp(file.GetName(), D_004828C0)) {
                 file.AssignString(D_004828C0, basePath);
             }
         }
@@ -368,14 +368,14 @@ void cSSXAudio::InGameLoad()
     char bankFile[0x70];
     file.rewind();
     const char* section;
-    while ((section = file.func_002A7B08()) != 0) {
+    while ((section = file.FindNextSection()) != 0) {
         if (strcmp(section, world)) {
             continue;
         }
         strcpy(path, basePath);
         strcpy(Unknown587C, path);
-        while (!file.func_002A7F90()) {
-            const char* key = file.func_002A7DA0();
+        while (!file.IsEOF()) {
+            const char* key = file.GetName();
             file.AssignString(D_004828C0, path);
             if (!strcasecmp(key, D_004A3580)) {
                 file.AssignString(D_004A3580, name);
@@ -1137,9 +1137,9 @@ void cSSXAudio::LoadMixes()
         mAudioMixes[i].arcadeSpeechLevel = 100;
         mAudioMixes[i].time = 0.0f;
     }
-    while (mNumAudioMixes < 25 && file.func_002A7B08()) {
-        while (!file.func_002A7F90()) {
-            char* name = file.func_002A7DA0();
+    while (mNumAudioMixes < 25 && file.FindNextSection()) {
+        while (!file.IsEOF()) {
+            char* name = file.GetName();
             if (strcasecmp(name, "MUSIC") == 0) {
                 file.AssignInt("MUSIC", &value);
                 mAudioMixes[mNumAudioMixes].musicLevel = value;
@@ -1614,7 +1614,7 @@ void cSSXAudio::func_00289470()
     if (BXFILE_exists(D_004A355C)) {
         FileParser file(D_004A355C, 0x100);
         char* name;
-        for (Unknown6234 = 0; Unknown6234 < 20 && (name = file.func_002A7B08()); Unknown6234++) {
+        for (Unknown6234 = 0; Unknown6234 < 20 && (name = file.FindNextSection()); Unknown6234++) {
             strcpy(Unknown60A4[Unknown6234], name);
         }
     } else {
@@ -1631,8 +1631,8 @@ void cSSXAudio::func_00289520(const char* name)
     FileParser file(D_004A355C, 0x100);
     if (file.func_002A7C68(name)) {
         file.func_002A7A20();
-        while (!file.func_002A7F90()) {
-            const char* key = file.func_002A7DA0();
+        while (!file.IsEOF()) {
+            const char* key = file.GetName();
             if (!strcasecmp(D_004A3608, key)) {
                 char song[0x40];
                 file.AssignString(D_004A3608, song);

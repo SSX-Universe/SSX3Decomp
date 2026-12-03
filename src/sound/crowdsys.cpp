@@ -282,10 +282,10 @@ void cCrowdSys::func_002A6D78(const char* configName, const char* level, int num
         mInstances[i].mBank = bank;
     FileParser file(configName, 0x100);
     file.rewind();
-    if (file.func_002A7BF8("GLOBAL"))
+    if (file.FindSection("GLOBAL"))
         func_002A7040(file);
     file.rewind();
-    if (file.func_002A7BF8(level))
+    if (file.FindSection(level))
         func_002A7040(file);
 }
 #endif
@@ -311,8 +311,8 @@ INCLUDE_ASM("sound/crowdsys", func_002A7040__9cCrowdSysR10FileParser);
 void cCrowdSys::func_002A7040(FileParser& file)
 {
     char value[0x200];
-    while (!file.func_002A7F90()) {
-        char* key = file.func_002A7DA0();
+    while (!file.IsEOF()) {
+        char* key = file.GetName();
         for (int i = 0; i < 3; i++) {
             char name[0x200];
             sprintf(name, "TRICK%d", i + 1);
