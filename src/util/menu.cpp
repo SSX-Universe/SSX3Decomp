@@ -2289,6 +2289,126 @@ tRect cColorMenuItem::preRender()
 #endif
 
 INCLUDE_ASM("util/menu", render__14cColorMenuItemRC5tRect);
+#ifdef SKIP_ASM
+// The channel name, its value (as a fraction and as 0-255) and a bar shading the channel from 0 to 1 with the
+// other channels kept, plus a triangle marking the current value above the bar.
+void cColorMenuItem::render(const tRect& rect)
+{
+    Menu->drawBox(rect, this == Menu->getFocusItem());
+    float barX = rect.X + rect.W - 16.0f - 80.0f;
+    float valueX = barX - 16.0f;
+    const tRGB& rgb = this == Menu->getFocusItem() ? D_004D53A0 : D_004D53B0;
+    tARGB colour;
+    colour.A = 1.0f;
+    colour.R = rgb.R;
+    colour.G = rgb.G;
+    colour.B = rgb.B;
+    Menu->getMenuSys()->getFont()->Color = colour;
+    Menu->getMenuSys()->getFont()->setShadowOffset(t2Vector(2.0f, 2.0f));
+    Menu->getMenuSys()->getFont()->text(rect.X + 16.0f, rect.Y + 6.0f - 1.0f, ColorNames[Adjust]);
+    char text[16];
+    sprintf(text, "%.3f  %03d", (*Color)[Adjust], static_cast<int>((*Color)[Adjust] * 255.99f));
+    cFont* font = Menu->getMenuSys()->getFont();
+    float width = font->textExtent(text, 0, false);
+    font->text(valueX - width, rect.Y + 6.0f - 1.0f, text);
+
+    tARGB from = *Color;
+    tARGB to = *Color;
+    from[Adjust] = 0.0f;
+    to[Adjust] = 1.0f;
+    tRect bar;
+    bar.X = barX;
+    bar.Y = rect.Y + rect.H - 6.0f - 10.0f;
+    bar.W = 80.0f;
+    bar.H = 10.0f;
+    tUnknownMenuVertex vertices[4];
+    float zero = 0.0f;
+    float one = 1.0f;
+    t4Vector position;
+    vertices[0].R = static_cast<int>(from.R * 128.0f);
+    vertices[0].G = static_cast<int>(from.G * 128.0f);
+    vertices[0].B = static_cast<int>(from.B * 128.0f);
+    vertices[0].A = 0x80;
+    vertices[0].Uv.y = zero;
+    vertices[0].Uv.x = zero;
+    vertices[0].Uv.z = one;
+    position.x = bar.X;
+    position.y = bar.Y;
+    position.z = zero;
+    position.w = one;
+    vertices[0].Position = position;
+    vertices[1].R = static_cast<int>(from.R * 128.0f);
+    vertices[1].G = static_cast<int>(from.G * 128.0f);
+    vertices[1].B = static_cast<int>(from.B * 128.0f);
+    vertices[1].A = 0x80;
+    vertices[1].Uv.y = zero;
+    vertices[1].Uv.x = zero;
+    vertices[1].Uv.z = one;
+    position.x = bar.X;
+    position.y = bar.Y + bar.H;
+    position.z = zero;
+    position.w = one;
+    vertices[1].Position = position;
+    vertices[2].R = static_cast<int>(to.R * 128.0f);
+    vertices[2].G = static_cast<int>(to.G * 128.0f);
+    vertices[2].B = static_cast<int>(to.B * 128.0f);
+    vertices[2].A = 0x80;
+    vertices[2].Uv.y = zero;
+    vertices[2].Uv.x = zero;
+    vertices[2].Uv.z = one;
+    position.x = bar.X + bar.W;
+    position.y = bar.Y;
+    position.z = zero;
+    position.w = one;
+    vertices[2].Position = position;
+    vertices[3].R = static_cast<int>(to.R * 128.0f);
+    vertices[3].G = static_cast<int>(to.G * 128.0f);
+    vertices[3].B = static_cast<int>(to.B * 128.0f);
+    vertices[3].A = 0x80;
+    vertices[3].Uv.y = zero;
+    vertices[3].Uv.x = zero;
+    vertices[3].Uv.z = one;
+    position.x = bar.X + bar.W;
+    position.y = bar.Y + bar.H;
+    position.z = zero;
+    position.w = one;
+    vertices[3].Position = position;
+    if (Color->A != 1.0f) {
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    } else {
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+    }
+    cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+
+    float marker = bar.X + bar.W * (*Color)[Adjust];
+    vertices[0].R = static_cast<int>(colour.R * 128.0f);
+    vertices[0].G = static_cast<int>(colour.G * 128.0f);
+    vertices[0].B = static_cast<int>(colour.B * 128.0f);
+    position.x = marker - 5.0f;
+    position.y = bar.Y - 7.0f;
+    position.z = 0.0f;
+    position.w = 1.0f;
+    vertices[0].Position = position;
+    vertices[1].R = static_cast<int>(colour.R * 128.0f);
+    vertices[1].G = static_cast<int>(colour.G * 128.0f);
+    vertices[1].B = static_cast<int>(colour.B * 128.0f);
+    position.x = marker;
+    position.y = bar.Y - 2.0f;
+    position.z = 0.0f;
+    position.w = 1.0f;
+    vertices[1].Position = position;
+    vertices[2].R = static_cast<int>(colour.R * 128.0f);
+    vertices[2].G = static_cast<int>(colour.G * 128.0f);
+    vertices[2].B = static_cast<int>(colour.B * 128.0f);
+    position.x = marker + 5.0f;
+    position.y = bar.Y - 7.0f;
+    position.z = 0.0f;
+    position.w = 1.0f;
+    vertices[2].Position = position;
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(3, vertices, 0);
+}
+#endif
 
 INCLUDE_ASM("util/menu", onCommand__19cExpandMenuItemMenuP9cMenuItemi);
 #ifdef SKIP_ASM
