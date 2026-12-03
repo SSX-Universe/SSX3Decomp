@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,233 | 61.12% |
-| Partial | 334 | 2.21% |
-| Not started | 5,540 | 36.67% |
+| Matching | 9,242 | 61.18% |
+| Partial | 335 | 2.22% |
+| Not started | 5,530 | 36.61% |
 | **Total** | **15,107** | |
 
-Code matched: 1,636,812 of 3,330,616 bytes (49.14%).
+Code matched: 1,638,676 of 3,330,616 bytes (49.20%).
 
 ## Per-file summary
 
@@ -109,8 +109,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/crowdsys` | 30 | 1 | 3 | 34 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
+| `object/objnode` | 30 | 0 | 0 | 30 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
-| `object/objnode` | 29 | 0 | 1 | 30 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
@@ -149,7 +149,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
 | `ai/control/boardpresscontrol` | 18 | 0 | 1 | 19 |
-| `ai/control/wipeoutcontrol` | 16 | 2 | 0 | 18 |
+| `ai/control/wipeoutcontrol` | 17 | 1 | 0 | 18 |
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
@@ -223,6 +223,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `visualfx/lensfx` | 6 | 5 | 1 | 12 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
+| `visualfx/worldlightman` | 9 | 2 | 1 | 12 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `animation/animdatabase` | 10 | 0 | 0 | 10 |
@@ -235,7 +236,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
-| `visualfx/worldlightman` | 9 | 1 | 2 | 12 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
@@ -260,6 +260,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `fe/ovstaterewardslist` | 8 | 0 | 1 | 9 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
+| `input/ps2pad` | 6 | 2 | 0 | 8 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `object/meshanimnode` | 7 | 1 | 1 | 9 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
@@ -278,7 +279,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintaggression` | 7 | 0 | 0 | 7 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
-| `input/ps2pad` | 6 | 1 | 1 | 8 |
 | `intersect/nash` | 7 | 0 | 0 | 7 |
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
@@ -368,6 +368,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestaterace` | 2 | 0 | 0 | 2 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
+| `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatecredits` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
@@ -1107,6 +1108,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DFAC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFAC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFB28` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DFBF8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DFCC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DFD98` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DFE68` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DFF38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0020` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E01B0` | 1 | 0 | 0 | 1 |
@@ -1497,6 +1503,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00320540` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320548` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320960` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00320AD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320B08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320C48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
@@ -1796,7 +1803,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/dcmpmain` | 1 | 0 | 0 | 1 |
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
-| `fe/fe` | 1 | 0 | 1 | 2 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
@@ -2913,7 +2919,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cExecutionMan::~cExecutionMan(void)` | Matching | 100.00% | 48 |
+| `cExecutionMan::~cExecutionMan(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/cExecutionMan_postpause`
 
@@ -10429,7 +10435,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DFBF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRewardGalleryTradingCards::~cFEStateRewardGalleryTradingCards(void)` | Matching | 95.42% | 96 |
 
 ### `_Unknown/func_001DFC58`
 
@@ -10453,7 +10463,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DFCC8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRewardGalleryConceptArts::~cFEStateRewardGalleryConceptArts(void)` | Matching | 95.42% | 96 |
 
 ### `_Unknown/func_001DFD28`
 
@@ -10477,7 +10491,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DFD98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRewardGalleryVideos::~cFEStateRewardGalleryVideos(void)` | Matching | 95.42% | 96 |
 
 ### `_Unknown/func_001DFDF8`
 
@@ -10501,7 +10519,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DFE68`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRewardGalleryToys::~cFEStateRewardGalleryToys(void)` | Matching | 95.42% | 96 |
 
 ### `_Unknown/func_001DFEC8`
 
@@ -10525,7 +10547,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DFF38`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRewardGalleryCheatChars::~cFEStateRewardGalleryCheatChars(void)` | Matching | 95.42% | 96 |
 
 ### `_Unknown/func_001DFF98`
 
@@ -17969,7 +17995,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00320AD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2ExecutionMan::~cPS2ExecutionMan(void)` | Matching | 100.00% | 48 |
 
 ### `_Unknown/func_00320B08`
 
@@ -23688,12 +23718,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/wipeoutcontrol`
 
-16 matching, 2 partial, 0 not started (18 total)
+17 matching, 1 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWipeoutControl::updateRecover` | Matching | 100.00% | 400 |
 | `cWipeoutControl::loseFocus(eControlState)` | Matching | 100.00% | 120 |
+| `cWipeoutControl::playWipeoutStuckAnim` | Matching | 100.00% | 1112 |
 | `cWipeoutControl::updateGround` | Matching | 99.97% | 904 |
 | `cWipeoutControl::playWipeoutAirAnim` | Matching | 99.83% | 232 |
 | `cWipeoutControl::playWipeoutGroundAnim` | Matching | 99.83% | 232 |
@@ -23701,13 +23732,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutControl::playWipeoutGroundRecoverAnim` | Matching | 99.80% | 200 |
 | `cWipeoutControl::updateAir` | Matching | 99.53% | 864 |
 | `cWipeoutControl::playWipeoutHitTransitionAnim` | Matching | 99.20% | 552 |
-| `cWipeoutControl::playWipeoutStuckAnim` | Partial | 99.05% | 1112 |
 | `cWipeoutControl::update(tWipeoutCmd const &)` | Matching | 98.95% | 440 |
 | `cWipeoutControl::chooseTumbleAnimRate` | Matching | 98.88% | 360 |
 | `cWipeoutControl::gainFocus(eControlState)` | Matching | 98.68% | 312 |
 | `cWipeoutControl::updateStuck` | Matching | 97.73% | 176 |
 | `cWipeoutControl::playWipeoutGroundImpactAnim` | Matching | 97.71% | 192 |
-| `cWipeoutControl::updateLaunch` | Partial | 94.60% | 1088 |
+| `cWipeoutControl::updateLaunch` | Partial | 96.35% | 1088 |
 | `cWipeoutControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cWipeoutControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
@@ -23785,7 +23815,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cHandplantMotion::resolve` | Matching | 100.00% | 32 |
 | `cHandplantMotion::calcExitVel` | Matching | 99.98% | 1064 |
 | `cHandplantMotion::step` | Matching | 99.53% | 896 |
-| `cHandplantMotion::init(float, tIntersectInfo const &)` | Partial | 97.75% | 1496 |
+| `cHandplantMotion::init(float, tIntersectInfo const &)` | Partial | 97.97% | 1496 |
 | `cHandplantMotion::gainFocus(eMotionState)` | Matching | 95.45% | 88 |
 | `cHandplantMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cHandplantMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -26029,11 +26059,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fe`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFE::cFE(void)` | Matching | 98.11% | 216 |
+| `cFE::~cFE(void)` | Matching | 97.70% | 176 |
 
 ### `fe/feasyncfile`
 
@@ -28025,7 +28056,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/ps2pad`
 
-6 matching, 1 partial, 1 not started (8 total)
+6 matching, 2 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28035,6 +28066,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2PadDevice::cPS2PadDevice(int, int)` | Matching | 99.58% | 96 |
 | `cPS2PadDevice::~cPS2PadDevice(void)` | Matching | 99.17% | 96 |
 | `cPS2PadDevice::setActuator(int, float)` | Partial | 89.69% | 144 |
+| `cPS2PadDevice::sampleButtons(float *, int)` | Partial | 86.68% | 2184 |
 | `cPadDevice::~cPadDevice(void)` | Matching | 0.00% | 48 |
 
 ### `inseq/inseq`
@@ -29698,7 +29730,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/objnode`
 
-29 matching, 0 partial, 1 not started (30 total)
+30 matching, 0 partial, 0 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29725,6 +29757,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSortObjNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 | `cTypeObjNode::~cTypeObjNode(void)` | Matching | 94.44% | 72 |
 | `cTypeObjNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
+| `cBucketMan::unlink(cObjNode *)` | Matching | 91.67% | 48 |
 | `cBucketMan::first(int)` | Matching | 90.00% | 40 |
 | `cBucketMan::last(int)` | Matching | 90.00% | 40 |
 | `cBucketMan::next(cObjNode *, int)` | Matching | 90.00% | 40 |
@@ -33671,13 +33704,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/worldlightman`
 
-9 matching, 1 partial, 2 not started (12 total)
+9 matching, 2 partial, 1 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldLightMan::~cWorldLightMan(void)` | Matching | 100.00% | 104 |
 | `cWorldLightMan::CalcLightDist(t4Vector const *, tLightRecord const *, float *, float *, float *)` | Matching | 100.00% | 208 |
 | `cWorldLightMan::cWorldLightMan(cBXNash *)` | Matching | 99.95% | 176 |
+| `cWorldLightMan::GetIntensity(t4Vector const &, tLightRecord const &)` | Partial | 99.48% | 1080 |
 | `cWorldLightMan::IntersectLights(t4Vector const &, cOverlapList *, tLightRecord **, int)` | Matching | 99.12% | 456 |
 | `cWorldLightMan::initLightCache` | Matching | 98.43% | 280 |
 | `cWorldLightMan::evictHashTableEntry(int)` | Matching | 97.50% | 160 |
