@@ -11,12 +11,14 @@ class cUITextScroll;
 class cFEStateCredits : public cFEState {
 public:
     virtual void onCreateScreen();
+    virtual void onGainFocus(cUIState* state);
 
     /* 0x48 */ cUIThing* mpWidget;
     /* 0x4C */ float mYpos;
     /* 0x50 */ float mDeltaY;
     /* 0x54 */ int mMaxLines;
     /* 0x58 */ cUIIcon* mpDolbyIcon;
+    /* 0x5C */ cUITextScroll* mpTextScroll;
 };
 
 // The scrolling credits text state (the retail name; the screen is set up by cFEStateCredits). Only what
