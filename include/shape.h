@@ -61,6 +61,8 @@ int SHAPE_size(const SHAPE* shape);
 int SHAPE_clonesize(const SHAPE* shape);
 void SHAPE_cloneat(void* dest, const SHAPE* shape);
 SHAPE* SHAPE_clone(const SHAPE* shape);
+// The shape's long name: the text of its first name block (type 0x70), or 0 when it has none (shape/cmn/shplongname).
+char* SHAPE_longname(const SHAPE* shape);
 // Pointer to pixel (x, y) of a mip level (shpgetoffset.cpp, also declared by another pending change).
 void* func_003B4010(const SHAPE* shape, int x, int y, int level);
 // Finds a shape in a loaded shape file by its name; 0 when it isn't there (PSP name, shape/cmn/locatshp).
