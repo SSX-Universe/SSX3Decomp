@@ -14,6 +14,7 @@
 #include "object/instancenode.h"
 
 struct tInstanceRecord;
+struct tMaterialBlockRecord;
 
 // The debug switches for flags. Only what decompiled code uses is declared.
 class cFlags {
@@ -35,7 +36,9 @@ public:
     virtual void Update(t2Vector* uvs);
     virtual void Update(t3Vector* verts, tARGB* colours);
     virtual void Update(t3Vector* verts, tARGB* colours, t2Vector* uvs);
-    virtual void Render(const t4Matrix* instanceMatrix, int materialBlock, t4Matrix* textureMatrix);
+    // Slot 6 draws with the first material of a block; slot 7 with a texture (both PSP Render, unknown signatures).
+    virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix);
+    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix);
 };
 
 // What a script asks for to make a flag (PSP layout).
