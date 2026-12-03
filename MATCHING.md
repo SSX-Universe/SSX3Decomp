@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,846 | 58.56% |
+| Matching | 8,847 | 58.56% |
 | Partial | 306 | 2.03% |
-| Not started | 5,955 | 39.42% |
+| Not started | 5,954 | 39.41% |
 | **Total** | **15,107** | |
 
-Code matched: 1,503,240 of 3,330,616 bytes (45.13%).
+Code matched: 1,503,560 of 3,330,616 bytes (45.14%).
 
 ## Per-file summary
 
@@ -514,6 +514,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cGFTrackStartState_isPreloadComplete` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGFTrackStartState_loseFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGFTrackStartState_preloadCancel` | 1 | 0 | 0 | 1 |
+| `_Unknown/cGFTrackStartState_preloadInit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGFTrackStartState_update` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMFreestyleHandler_getHeatScore` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMFreestyleHandler_riderCheckpointHit` | 1 | 0 | 0 | 1 |
@@ -3188,7 +3189,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cGFTrackStartState_preloadInit`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFTrackStartState::preloadInit` | Matching | 99.89% | 320 |
 
 ### `_Unknown/cGFTrackStartState_preloadUpdate`
 

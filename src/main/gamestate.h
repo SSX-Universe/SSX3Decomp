@@ -187,6 +187,7 @@ public:
 
     virtual void update();
     virtual void preloadCancel();
+    virtual void preloadInit();
 
     /* 0x10 */ int mPreLoadState; // 5 when preloading is done
     /* 0x14 */ bool mPlayFirstTimeBCVideo;
