@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_003A6548", func_003A6548);
+INCLUDE_ASM("_Unknown/func_003A6548", __Q28cUIThing10tAttrThing);

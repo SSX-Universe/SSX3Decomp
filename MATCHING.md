@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,876 | 58.75% |
+| Matching | 8,878 | 58.77% |
 | Partial | 307 | 2.03% |
-| Not started | 5,924 | 39.21% |
+| Not started | 5,922 | 39.20% |
 | **Total** | **15,107** | |
 
-Code matched: 1,509,160 of 3,330,616 bytes (45.31%).
+Code matched: 1,509,224 of 3,330,616 bytes (45.31%).
 
 ## Per-file summary
 
@@ -559,6 +559,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cInstanceNode_updateNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cKeyboardPopup_onLoseTransition` | 1 | 0 | 0 | 1 |
 | `_Unknown/cLightMan_ctor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cListNode_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cListNode_destroyListNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cListOpOnInput_onListNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cListOpSetFocus_onListNode` | 1 | 0 | 0 | 1 |
@@ -602,6 +603,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cOVState_allowPauseMenu` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_apply` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_compare` | 1 | 0 | 0 | 1 |
+| `_Unknown/cObjNode_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_equal` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_getSectionId` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_getSortIndex` | 1 | 0 | 0 | 1 |
@@ -3577,7 +3579,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cListNode_ctor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cListNode::cListNode(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/cListNode_destroyListNode`
 
@@ -3961,7 +3967,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cObjNode_ctor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cObjNode::cObjNode(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/cObjNode_equal`
 
