@@ -177,6 +177,13 @@ struct tUnknownRoomPlayer {
     /* 0x14 */ char Unknown14[0xC];
 };
 
+// An entry of the current list of the lobby manager, as the results screen reads it (no source name).
+struct tUnknownListEntry {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Rank;
+    /* 0x08 */ char Name[1]; // the player name, stored in place
+};
+
 // Unnamed: hands a lobby event to the state on top of the UI state stack.
 void func_00259230(online::Event* event);
 
@@ -199,8 +206,12 @@ public:
     void func_0025E348(int unknown);
     void func_0025E0C8(int unknown); // unnamed; the news screen calls it with 1
     void func_0025EE20(int unknown, int unknown2);
+    void func_0025EED8(); // unnamed; unlocks the account after a quick match is aborted (posts an AcctLockedEvent)
     void func_0025F288(int player, tUnknownRoomPlayer* info); // unnamed; the shown player at index
-    void func_0025F388(int unknown, int unknown2);
+    int func_0025F338(); // unnamed; the number of entries in the current list (0 with no connection)
+    // Unnamed: the entry at index of the current list, or null. Stores its first field in *value and its
+    // field at 4 in *rank.
+    tUnknownListEntry* func_0025F388(int index, int* value, int* rank);
     int func_0025F430(); // unnamed; nonzero once the lobby is in a room
     void func_0025FD50(int unknown, int unknown2, int unknown3, int unknown4, int unknown5);
     LobbyMan();

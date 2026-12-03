@@ -356,7 +356,7 @@ INCLUDE_ASM("online/lobbyman", onchallengeresponse__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025EE20__8LobbyManii);
 
-INCLUDE_ASM("online/lobbyman", func_0025EED8);
+INCLUDE_ASM("online/lobbyman", func_0025EED8__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", onresultsreportresponse__8LobbyManP12LobbyApiMsgT);
 
@@ -374,9 +374,9 @@ INCLUDE_ASM("online/lobbyman", func_0025F248__8LobbyMani);
 
 INCLUDE_ASM("online/lobbyman", func_0025F288__8LobbyManiP18tUnknownRoomPlayer);
 
-INCLUDE_ASM("online/lobbyman", func_0025F338);
+INCLUDE_ASM("online/lobbyman", func_0025F338__8LobbyMan);
 
-INCLUDE_ASM("online/lobbyman", func_0025F388__8LobbyManii);
+INCLUDE_ASM("online/lobbyman", func_0025F388__8LobbyManiPiT2);
 
 INCLUDE_ASM("online/lobbyman", func_0025F430__8LobbyMan);
 
