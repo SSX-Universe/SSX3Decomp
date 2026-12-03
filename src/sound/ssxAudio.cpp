@@ -96,9 +96,9 @@ INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_Init__Fi);
 void SSXAUDIO_Init(int mode)
 {
     if (!gSSXAudio) {
-        gSSXAudio = new ("SSXAudioSystem", 0x80000400, 0) cSSXAudio(1, 0x1C, 3, static_cast<eSOUNDDEF_MODE>(mode));
+        gSSXAudio = new ("SSXAudioSystem", 0x80000400, 0) cSSXAudio(0x1C, 3, static_cast<eSOUNDDEF_MODE>(mode));
     }
-    (*gSSXAudio->Unknown118)->MONITOR_BeginMonitoring();
+    gSSXAudio->GetStreamSys()->MONITOR_BeginMonitoring();
 }
 #endif
 
@@ -112,7 +112,7 @@ INCLUDE_ASM("sound/ssxAudio", SetMode__9cSSXAudio14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 eSOUNDMANAGER_SETMODE cSSXAudio::SetMode(eSOUNDDEF_MODE mode)
 {
-    eSOUNDMANAGER_SETMODE result = (*Unknown118)->cSoundSys::SetMode(mode);
+    eSOUNDMANAGER_SETMODE result = GetStreamSys()->cSoundSys::SetMode(mode);
     if (result == keSOUNDMANAGER_SETMODE_SUCCESS) {
         mAudioMode = mode;
     }
@@ -178,14 +178,12 @@ void cSSXAudio::Update(float elapsed, bool unused)
         cAudioInterface::bxAudio()->func_00291438(0.0f);
     }
     func_002AB958(elapsed);
-    // The cStreamSys casts are stand-ins too: Unknown118 is the virtual-base pointer to cStreamSys
-    // (docs/notes/ssxaudio_layout.md), which isn't declared as a base yet.
     if (mDuckStream != 3) {
         if (!mDuckedStreamHasStarted) {
-            if (reinterpret_cast<cStreamSys*>(Unknown118)->func_002AB028(mDuckStream)) {
+            if (GetStreamSys()->func_002AB028(mDuckStream)) {
                 mDuckedStreamHasStarted = true;
             }
-        } else if (!reinterpret_cast<cStreamSys*>(Unknown118)->func_002AB028(mDuckStream)) {
+        } else if (!GetStreamSys()->func_002AB028(mDuckStream)) {
             DuckToStream(3, 0.5f, 1.0f);
         }
     }
@@ -264,7 +262,7 @@ INCLUDE_ASM("sound/ssxAudio", BANKMONITOR_DestroyAll__9cSSXAudio);
 void cSSXAudio::BANKMONITOR_DestroyAll()
 {
     func_002A7718(this);
-    (*Unknown118)->BANKMONITOR_DestroyAll();
+    GetStreamSys()->BANKMONITOR_DestroyAll();
 }
 #endif
 
@@ -272,7 +270,7 @@ INCLUDE_ASM("sound/ssxAudio", BANKMONITOR_DestroyAll__9cSSXAudioPM11cControllerF
 #ifdef SKIP_ASM
 void cSSXAudio::BANKMONITOR_DestroyAll(tSndPlayCallback callback)
 {
-    (*Unknown118)->BANKMONITOR_DestroyAll(callback);
+    GetStreamSys()->BANKMONITOR_DestroyAll(callback);
 }
 #endif
 
@@ -305,7 +303,7 @@ void cSSXAudio::FrontEndLoad()
                 file.AssignString(D_004A3580, name);
                 char bankFile[0x40];
                 sprintf(bankFile, D_004A3588, D_004A3590, path, name);
-                (*Unknown118)->BANK_SyncLoad(0, bankFile, 0);
+                GetStreamSys()->BANK_SyncLoad(0, bankFile, 0);
             }
         }
     }
@@ -336,9 +334,9 @@ void cSSXAudio::FrontEndPurge()
         GetMusicSys()->func_002B3D48(1.0f);
     }
     SetAudioUpdateState(static_cast<eUpdateState>(0));
-    (*Unknown118)->func_002ADDA0();
-    (*Unknown118)->UnknownSlot2();
-    (*Unknown118)->BANK_UnLoad(0);
+    GetStreamSys()->func_002ADDA0();
+    GetStreamSys()->UnknownSlot2();
+    GetStreamSys()->BANK_UnLoad(0);
 }
 #endif
 
@@ -350,7 +348,7 @@ void cSSXAudio::InGameLoad()
     char world[0x40];
     strcpy(world, "WORLD");
     InitSoundLevels(static_cast<eGameAudioStates>(1));
-    (*Unknown118)->ASYNCSYS_Init(0, 0);
+    GetStreamSys()->ASYNCSYS_Init(0, 0);
     strcpy(Unknown5838, "");
     Unknown5878 = 0;
     char basePath[0x80];
@@ -380,44 +378,44 @@ void cSSXAudio::InGameLoad()
             if (!strcasecmp(key, D_004A3580)) {
                 file.AssignString(D_004A3580, name);
                 sprintf(bankFile, D_004A3588, D_004A3590, path, name);
-                (*Unknown118)->BANK_SyncLoad(0, bankFile, 0);
+                GetStreamSys()->BANK_SyncLoad(0, bankFile, 0);
             } else if (!strcasecmp(key, "BOARD")) {
                 file.AssignString("BOARD", name);
                 sprintf(bankFile, D_004A3588, D_004A3590, path, name);
-                (*Unknown118)->BANK_SyncLoad(1, bankFile, 0);
+                GetStreamSys()->BANK_SyncLoad(1, bankFile, 0);
             } else if (!strcasecmp(key, "SPUBOARD")) {
                 file.AssignString("SPUBOARD", name);
                 sprintf(bankFile, D_004A3588, D_004A3590, path, name);
-                (*Unknown118)->BANK_SyncLoad(16, bankFile, 0);
+                GetStreamSys()->BANK_SyncLoad(16, bankFile, 0);
             } else if (!strcasecmp(key, "CROWD")) {
                 file.AssignString("CROWD", name);
                 sprintf(bankFile, D_004A3588, D_004A3590, path, name);
-                (*Unknown118)->BANK_SyncLoad(5, bankFile, 0);
+                GetStreamSys()->BANK_SyncLoad(5, bankFile, 0);
             } else if (!strcasecmp(key, "AUX")) {
                 file.AssignString("AUX", name);
                 sprintf(bankFile, D_004A3588, D_004A3590, path, name);
-                (*Unknown118)->BANK_SyncLoad(6, bankFile, 0);
+                GetStreamSys()->BANK_SyncLoad(6, bankFile, 0);
             } else if (!strcasecmp(key, "TRICKY")) {
                 file.AssignString("TRICKY", name);
                 sprintf(bankFile, D_004A3588, D_004A3590, path, name);
-                (*Unknown118)->BANK_SyncLoad(7, bankFile, 0);
+                GetStreamSys()->BANK_SyncLoad(7, bankFile, 0);
             } else if (!strcasecmp(key, "MOUNTAIN")) {
                 file.AssignString("MOUNTAIN", name);
                 sprintf(bankFile, D_004A3588, D_004A3590, path, name);
-                (*Unknown118)->BANK_SyncLoad(2, bankFile, 0);
+                GetStreamSys()->BANK_SyncLoad(2, bankFile, 0);
             } else if (!strcasecmp(key, "TRANSPORT")) {
                 file.AssignString("TRANSPORT", name);
                 sprintf(bankFile, D_004A3588, D_004A3590, path, name);
-                (*Unknown118)->BANK_SyncLoad(4, bankFile, 0);
+                GetStreamSys()->BANK_SyncLoad(4, bankFile, 0);
             } else if (!strcasecmp(key, "LAND")) {
                 file.AssignString("LAND", name);
                 sprintf(bankFile, D_004A3588, D_004A3590, path, name);
-                (*Unknown118)->BANK_SyncLoad(10, bankFile, 0);
+                GetStreamSys()->BANK_SyncLoad(10, bankFile, 0);
             }
         }
     }
-    (*Unknown118)->BANK_AllocMem(3, 0x19000, 0, 0);
-    (*Unknown118)->BANK_AllocMem(12, 0x6A400, 0, 0);
+    GetStreamSys()->BANK_AllocMem(3, 0x19000, 0, 0);
+    GetStreamSys()->BANK_AllocMem(12, 0x6A400, 0, 0);
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     // One crowd instance per view: two in multiplayer. (cCrowdSys is one of cSSXAudio's bases, not modelled yet:
     // the cast stands in for the base call until they are.)
@@ -442,7 +440,7 @@ void cSSXAudio::InGameInit()
     int radioMode = reward->getRadioMode(0, identity);
     func_0028BF78(radioMode);
     func_0028C2D0(playList);
-    if (!Unknown0530 || GetMusicSys()->func_002B49E0() != 401) {
+    if (!Unknown418 || GetMusicSys()->func_002B49E0() != 401) {
         func_0028D488();
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         if (race->getGamePath() == 0) {
@@ -507,9 +505,9 @@ void cSSXAudio::InGameDeInit()
     mpMixQuery[1] = 0;
     ResetAttachedSounds();
     MixVolume(0);
-    (*Unknown118)->func_002ADDA0();
-    (*Unknown118)->UnknownSlot2();
-    func_002B11B0(Unknown5560, 0);
+    GetStreamSys()->func_002ADDA0();
+    GetStreamSys()->UnknownSlot2();
+    func_002B11B0(GetSpeechSys(), 0);
 }
 #endif
 
@@ -519,15 +517,15 @@ INCLUDE_ASM("sound/ssxAudio", InGamePurge__9cSSXAudio);
 void cSSXAudio::InGamePurge()
 {
     func_002A6F38();
-    (*Unknown118)->ASYNCSYS_CancelAll();
+    GetStreamSys()->ASYNCSYS_CancelAll();
     for (int i = 0; i < 17; i++) {
         if (i != 13) {
-            (*Unknown118)->BANK_UnLoad(i);
+            GetStreamSys()->BANK_UnLoad(i);
         }
     }
-    (*Unknown118)->BANK_DeallocMem(3);
-    (*Unknown118)->BANK_DeallocMem(12);
-    (*Unknown118)->ASYNCSYS_DeInit();
+    GetStreamSys()->BANK_DeallocMem(3);
+    GetStreamSys()->BANK_DeallocMem(12);
+    GetStreamSys()->ASYNCSYS_DeInit();
     func_0029F5E0();
 }
 #endif
@@ -539,7 +537,7 @@ void cSSXAudio::func_00286CA8(tResourceID rid, char* data)
 {
     int bank = rid.m_Index;
     if (data) {
-        (*Unknown118)->BANK_Attach(bank + 8, data, 0x20000);
+        GetStreamSys()->BANK_Attach(bank + 8, data, 0x20000);
         mBankAttached[bank] = 1;
         mAttachedSection[bank] = rid.m_Section;
     }
@@ -555,15 +553,15 @@ void cSSXAudio::UnAttachAudioBank(tResourceID rid, char* data)
     if (mAttachedSection[bank] == rid.m_Section) {
         switch (bank) {
         case 0:
-            (*Unknown118)->stopBankSounds(8, 0.0f);
+            GetStreamSys()->stopBankSounds(8, 0.0f);
             break;
         default:
             StopTone(0.0f);
-            (*Unknown118)->stopBankSounds(9, 0.0f);
+            GetStreamSys()->stopBankSounds(9, 0.0f);
             break;
         }
         if (mBankAttached[bank]) {
-            (*Unknown118)->BANK_UnAttach(bank + 8);
+            GetStreamSys()->BANK_UnAttach(bank + 8);
             mBankAttached[bank] = 0;
             mAttachedSection[bank] = -1;
         }
@@ -682,7 +680,7 @@ void cSSXAudio::ResetAudioVariables()
     mCurTrickPower[0] = 0.0f;
     mCurTrickPower[1] = 0.0f;
     if (Unknown59E4 > 0) {
-        (*Unknown118)->BANKMONITOR_StopHandle(Unknown59E0, mCurTrickPower[0], MONITOR_BANK);
+        GetStreamSys()->BANKMONITOR_StopHandle(Unknown59E0, mCurTrickPower[0], MONITOR_BANK);
         Unknown59E4 = 0;
     }
 }
@@ -698,7 +696,7 @@ void cSSXAudio::func_002872A8()
     int mode = race->getGameMode();
     if (mode == kGAMEMODE_FREERIDE || mode == kGAMEMODE_TIMECHALLENGE) {
         cMusicSys* music = GetMusicSys();
-        if (Unknown0530) {
+        if (Unknown418) {
             music->unknownSlot4(0);
         } else {
             func_0028D488();
@@ -1594,7 +1592,7 @@ INCLUDE_ASM("sound/ssxAudio", func_00289400__9cSSXAudio);
 #ifdef SKIP_ASM
 int cSSXAudio::func_00289400()
 {
-    return (*Unknown118)->MONITOR_Create(0xFA, MUSIC_CALLBACK(func_00289448), 0, 0, 0, 0, 0);
+    return GetStreamSys()->MONITOR_Create(0xFA, MUSIC_CALLBACK(func_00289448), 0, 0, 0, 0, 0);
 }
 #endif
 
@@ -1853,11 +1851,11 @@ INCLUDE_ASM("sound/ssxAudio", ResumeAudio__9cSSXAudio);
 void cSSXAudio::ResumeAudio()
 {
     if (mAudioPaused) {
-        func_002B3A98(&Unknown118);
+        func_002B3A98(GetMusicSys());
         ResumeSFX();
         mAudioPaused = false;
         if (Unknown5828) {
-            func_002B11B0(Unknown5560, 0);
+            func_002B11B0(GetSpeechSys(), 0);
             func_002A4550();
             Unknown5828 = 0;
         }

@@ -10,7 +10,7 @@ void cSSXAudio::ResetAttachedSounds()
 {
     for (int i = 0; i <= 29; i++) {
         if (AttachedSounds[i].used == true) {
-            (*Unknown118)->BANKMONITOR_StopHandle(AttachedSounds[i].handle, 0.0f, MONITOR_BANK);
+            GetStreamSys()->BANKMONITOR_StopHandle(AttachedSounds[i].handle, 0.0f, MONITOR_BANK);
             AttachedSounds[i].used = false;
         }
     }

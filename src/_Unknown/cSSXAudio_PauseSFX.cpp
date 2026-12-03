@@ -8,8 +8,8 @@ void cSSXAudio::PauseSFX()
 {
     if (!mSFXPaused) {
         mSFXPaused = true;
-        (*Unknown118)->cMonitor::mPaused = 1;
-        (*Unknown118)->BANKMONITOR_Pause();
+        GetStreamSys()->cMonitor::mPaused = 1;
+        GetStreamSys()->BANKMONITOR_Pause();
     }
 }
 #endif

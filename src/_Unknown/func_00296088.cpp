@@ -43,6 +43,6 @@ void cSSXAudio::CollisionSound(const cRider* rider, tInstanceRecord* inst, int m
     if (handle < 0) {
         return;
     }
-    PlayHistoryAdd(reinterpret_cast<int>(inst), handle, (*Unknown118)->mCounter + 1000, 0, mesh);
+    PlayHistoryAdd(reinterpret_cast<int>(inst), handle, GetStreamSys()->mCounter + 1000, 0, mesh);
 }
 #endif

@@ -86,7 +86,7 @@ void cWorldTriggerInstance::Stop()
             reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())->func_002A72D8(m_iAudioHandle, 0.25f);
         }
     } else if (m_iAudioHandle != -9999) {
-        (*cAudioInterface::bxAudio()->Unknown118)->BANKMONITOR_StopHandle(m_iAudioHandle, 0.25f, MONITOR_BANK);
+        cAudioInterface::bxAudio()->GetStreamSys()->BANKMONITOR_StopHandle(m_iAudioHandle, 0.25f, MONITOR_BANK);
     }
     m_iAudioHandle = -1;
     strcpy(m_iSwapString, "");
@@ -356,7 +356,7 @@ bool cWorldTriggerManager::TriggerToPatch(int trigger, int& patch, int& instance
         instance = static_cast<tUnknownBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Instance;
     } else if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Random) {
         patch = static_cast<tUnknownRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
-        int random = (*cAudioInterface::bxAudio()->Unknown118)->SndRand() & 0x7FFF;
+        int random = cAudioInterface::bxAudio()->GetStreamSys()->SndRand() & 0x7FFF;
         tUnknownRandomTriggerType* type =
             static_cast<tUnknownRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct);
         int roll = random * type->WeightRange / 0x7FFFu;

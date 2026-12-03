@@ -95,8 +95,9 @@ struct tUnknownSpeechEntry {
 int func_002B03B8(const char* name);
 
 // The speech system, at cSSXAudio + 0x5560 (no source name). Only what decompiled code uses is declared.
-class tUnknownSpeechSys {
+class tUnknownSpeechSys : virtual public cStreamSys {
 public:
+    tUnknownSpeechSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode); // func_002B07F8
     void func_002B0CE0(); // starts the speech library
     void func_002B0DA0(); // deletes the channels and shuts the speech library down
     void func_002B0E60(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4);
@@ -124,7 +125,7 @@ public:
     // entry's fields).
     int func_002B1458(int channel, int id, int unknown3, int unknown4, float unknown5, int unknown6, bool refresh);
 
-    /* 0x000 */ cStreamSys* mStreamSys;
+    // virtual base pointer (cStreamSys) at 0x000
     /* 0x004 */ cSpeechInstance** mChannels;
     /* 0x008 */ void* mBankMem;
     /* 0x00C */ void (*mCallback)(int);

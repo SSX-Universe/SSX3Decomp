@@ -1933,7 +1933,7 @@ void cRider::OnEndObjectUse(int playerId)
 
     for (int i = 0; i < 4; i++) {
         if (mSoundHandles[i] >= 0) {
-            (*cAudioInterface::bxAudio()->Unknown118)->BANKMONITOR_StopHandle(mSoundHandles[i], 0.0f, MONITOR_BANK);
+            cAudioInterface::bxAudio()->GetStreamSys()->BANKMONITOR_StopHandle(mSoundHandles[i], 0.0f, MONITOR_BANK);
         }
         mSoundHandles[i] = -1;
     }

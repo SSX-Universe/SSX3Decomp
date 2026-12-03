@@ -10,7 +10,7 @@ INCLUDE_ASM("_Unknown/cSSXAudio_WipeoutTumbleEnd", WipeoutTumbleEnd__9cSSXAudioP
 void cSSXAudio::WipeoutTumbleEnd(cRider* rider)
 {
     if (rider->mWipeoutTumbleHandle >= 0) {
-        (*cAudioInterface::bxAudio()->Unknown118)->BANKMONITOR_StopHandle(rider->mWipeoutTumbleHandle, 0.75f, MONITOR_BANK);
+        cAudioInterface::bxAudio()->GetStreamSys()->BANKMONITOR_StopHandle(rider->mWipeoutTumbleHandle, 0.75f, MONITOR_BANK);
         rider->mWipeoutTumbleHandle = -1;
     }
 }

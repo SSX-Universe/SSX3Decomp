@@ -742,3 +742,14 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `D_0044C3D0` (unsigned char[128]): bit depth per shape pixel type (0, 4, 8, 15, 24, 32, 16, ...); SHAPE_depth(int) and SHAPE_depth(const SHAPE*) index it with the low 7 bits of the type.
 - fe/festatenetmainmenu (w7, 2026-12-02): `cFEStateStats::func_001C3310` refills the ten visible rows of the results table (personaItem/resultsItem/pointsItem 00-09) from the lobby manager list; `func_001C3EE8(mode)` switches the results screen to overall (0), race (1) or freestyle (2). `LobbyMan::func_0025F338` returns the entry count of the current list and `func_0025F388(index, value, rank)` returns an entry (tUnknownListEntry, rank at 4, the name stored in place at 8); the old unmangled `func_0025F338` is now `func_0025F338__8LobbyMan`. `LobbyMan::func_0025EED8` (was unmangled) posts the AcctLockedEvent after a quick match is aborted. `cFEStateOnlineAgreement::func_001C0540` fills the 178 agreement string IDs (kT_TOS000 to kT_TOS165 plus the lettered clauses).
 - ui/uidef (w3, 2026-12-03): `cList::func_00397858` (was unmangled) returns the last node, or 0 if the list is empty: the mirror of first(). No PSP or prototype name; its callers (func_003A5120, func_003A6400) pass a cUIGroup mList.
+
+## sound: cSSXAudio's virtual bases (2026-12-03, opus-2)
+- `tUnknownSSXAudioBase` (sound/ssxaudio.h) is cSSXAudio's base at 0x0, built by `func_002AB200` (_Unknown, not renamed:
+  the in-charge mangling would be `__20tUnknownSSXAudioBaseiii14eSOUNDDEF_MODE`). It derives from cCrowdSys (0x0),
+  cMusicSys (0x118) and tUnknownSpeechSys (0x5560) and adds one int at 0x5720. Neither the PSP build (whose
+  cSSXAudio has only a cController base) nor the July 17 prototype (whose vtables are all `_vt$9cSSXAudio$...`) names
+  it. The constructors of the other bases are still `func_` names too: cCrowdSys `func_002A69A0`, cMusicSys
+  `func_002B28C0`, tUnknownSpeechSys `func_002B07F8`.
+- `cStreamSys::GetBankManager()` (no source name) returns the cBankManager through cStreamSys's virtual base
+  pointer; it stands in for retail's `[0x118][0]` loads (`(*Unknown118)->` before) without the null check a
+  pointer conversion adds. `cSSXAudio::GetMusicSys()` and `GetSpeechSys()` do the same for the 0x118 and 0x5560 bases.

@@ -24,7 +24,6 @@
 #include "be/beintplayer.h"
 #include <stdio.h>
 
-INCLUDE_ASM("sound/ssxSpeech", func_0029F0A0__9cSSXAudio);
 // How close a camera must be for the rider speech events (small data; unnamed).
 extern float D_004A36D8;
 
@@ -32,6 +31,7 @@ extern float D_004A36D8;
 #define SPEECH_CALLBACK(method) \
     reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::method)
 
+INCLUDE_ASM("sound/ssxSpeech", func_0029F0A0__9cSSXAudio);
 #ifdef SKIP_ASM
 int cSSXAudio::func_0029F0A0()
 {
@@ -218,9 +218,9 @@ void cSSXAudio::func_0029F3F8(int unused)
         sprintf(fileName, "%s%s", "data/audio/", "GRNT_none.bnk");
         break;
     }
-    (*Unknown118)->BANK_SyncLoad(0xE, fileName, 0);
+    GetStreamSys()->BANK_SyncLoad(0xE, fileName, 0);
     sprintf(fileName, "%s%s", "data/audio/", "GRNT_AI.bnk");
-    (*Unknown118)->BANK_SyncLoad(0xF, fileName, 0);
+    GetStreamSys()->BANK_SyncLoad(0xF, fileName, 0);
 }
 #endif
 
@@ -228,8 +228,8 @@ INCLUDE_ASM("sound/ssxSpeech", func_0029F5E0__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::func_0029F5E0()
 {
-    (*Unknown118)->BANK_UnLoad(0xE);
-    (*Unknown118)->BANK_UnLoad(0xF);
+    GetStreamSys()->BANK_UnLoad(0xE);
+    GetStreamSys()->BANK_UnLoad(0xF);
 }
 #endif
 
@@ -265,9 +265,9 @@ void cSSXAudio::func_0029F660(cRider* rider, int kind, int force)
         int patch;
         if (bank == 0xE) {
             if (kind == 1) {
-                patch = ((*Unknown118)->SndRand() & 0x7FFF) * 3 / 0x7FFFu;
+                patch = (GetStreamSys()->SndRand() & 0x7FFF) * 3 / 0x7FFFu;
             } else if (kind == 0) {
-                patch = ((*Unknown118)->SndRand() & 0x7FFF) * 3 / 0x7FFFu + 3;
+                patch = (GetStreamSys()->SndRand() & 0x7FFF) * 3 / 0x7FFFu + 3;
             } else {
                 patch = Unknown5734;
                 Unknown5734 = patch + 1;
@@ -288,24 +288,24 @@ void cSSXAudio::func_0029F660(cRider* rider, int kind, int force)
             }
         }
         int volume = func_00290C40(rider);
-        Unknown0000->OPTS_Open();
-        Unknown0004[Unknown0000->mInst] = bank;
-        Unknown0008[Unknown0000->mInst] = patch;
-        (*Unknown118)->OPTS_Vol(volume);
-        (*Unknown118)->OPTS_Viewport(GetClosestCamera(rider));
-        (*Unknown118)->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Character, rider->getIdentity()));
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = bank;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_Vol(volume);
+        GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Character, rider->getIdentity()));
         if (rider->isLocalHuman()) {
-            (*Unknown118)->OPTS_Radius(29.997713f, -1.0f);
+            GetStreamSys()->OPTS_Radius(29.997713f, -1.0f);
         } else {
-            (*Unknown118)->OPTS_Radius(100.0f, -1.0f);
+            GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
         }
-        (*Unknown118)->OPTS_Position(&rider->getPosition());
+        GetStreamSys()->OPTS_Position(&rider->getPosition());
         if (twoPlayer) {
-            (*Unknown118)->mTwoPlayerPan[(*Unknown118)->mInst] = true;
-            (*Unknown118)->mTwoPlayerSide[(*Unknown118)->mInst] = rider->ViewIndex;
+            GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
+            GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
         }
         int slot = func_002906B8();
-        PlayHistoryAdd(3, slot, (*Unknown118)->mCounter + 50, 0, 0);
+        PlayHistoryAdd(3, slot, GetStreamSys()->mCounter + 50, 0, 0);
     }
 }
 #endif
@@ -671,9 +671,9 @@ int cSSXAudio::func_002A1028(int value)
 {
     tUnknownSpeechSys* speech = GetSpeechSys();
     int stream = speech->func_002B1220(0);
-    int handle = reinterpret_cast<cStreamSys*>(Unknown118)->func_002AB150(stream);
+    int handle = GetStreamSys()->func_002AB150(stream);
     if (handle >= 0) {
-        cBankMonitorInstance* instance = (*Unknown118)->BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
+        cBankMonitorInstance* instance = GetStreamSys()->BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
         if (!instance) {
             return 0;
         }
@@ -692,11 +692,11 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A10C0__9cSSXAudioi);
 int cSSXAudio::func_002A10C0(int value)
 {
     int stream = GetSpeechSys()->func_002B1220(0);
-    int handle = reinterpret_cast<cStreamSys*>(Unknown118)->func_002AB150(stream);
+    int handle = GetStreamSys()->func_002AB150(stream);
     if (handle < 0) {
         return 0;
     }
-    cBankMonitorInstance* instance = (*Unknown118)->BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
+    cBankMonitorInstance* instance = GetStreamSys()->BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
     if (!instance) {
         return 0;
     }
@@ -882,9 +882,9 @@ int cSSXAudio::func_002A19D8(int event)
 {
     if (event == 0) {
         func_002A31C0();
-        if (!Unknown0530) {
+        if (!Unknown418) {
             func_0028D488();
-            (*Unknown118)->MONITOR_Create(10, SPEECH_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
+            GetStreamSys()->MONITOR_Create(10, SPEECH_CALLBACK(func_0028E088), 0, 3, 1, 0, 0);
         }
         return 1;
     } else if (event == 1) {
@@ -1551,7 +1551,7 @@ void cSSXAudio::func_002A2E50(int shortList)
                     Unknown573C |= 8;
                 }
             }
-            int pick = ((*Unknown118)->SndRand() & 0x7FFF) * left / 0x7FFFu + 1;
+            int pick = (GetStreamSys()->SndRand() & 0x7FFF) * left / 0x7FFFu + 1;
             int found = 0;
             while (found < pick) {
                 found += ((Unknown573C >> choice) ^ 1) & 1;
@@ -1674,7 +1674,7 @@ bool cSSXAudio::func_002A34D0(cRider* rider, bool flag, int viewPort)
         return true;
     }
     if (func_002A4248() && rider) {
-        (*Unknown118)->MONITOR_Create(1000, SPEECH_CALLBACK(func_002A1388), 0, rider->getAIIndex(), 0, 0, 0);
+        GetStreamSys()->MONITOR_Create(1000, SPEECH_CALLBACK(func_002A1388), 0, rider->getAIIndex(), 0, 0, 0);
         return true;
     }
     if (func_002A42C8()) {
@@ -1740,7 +1740,7 @@ void cSSXAudio::func_002A3708(cRider* rider)
 {
     if (func_0029F128() && !ReplayMode() && !rider->getCheatIdentity()) {
         if (func_002A4248()) {
-            (*Unknown118)->MONITOR_Create(1000, SPEECH_CALLBACK(func_002A1388), 0, rider->getAIIndex(), 0, 0, 0);
+            GetStreamSys()->MONITOR_Create(1000, SPEECH_CALLBACK(func_002A1388), 0, rider->getAIIndex(), 0, 0, 0);
         } else {
             if (GetSpeechSys()->func_002B1458(0, 0x20C5, 0, 0xB, 0.0f, 0, false)) {
                 int speaker = func_0029F198();
@@ -1766,9 +1766,7 @@ static inline int resultBit(int result)
     }
     return result == 2 ? 4 : 0;
 }
-#endif
 
-#ifdef SKIP_ASM
 void cSSXAudio::func_002A3860()
 {
     if (func_0029F128() && !ReplayMode()) {
@@ -2322,7 +2320,7 @@ int cSSXAudio::func_002A4770()
                 }
             }
             int choice = -1;
-            int pick = ((*Unknown118)->SndRand() & 0x7FFF) * count / 0x7FFFu + 1;
+            int pick = (GetStreamSys()->SndRand() & 0x7FFF) * count / 0x7FFFu + 1;
             while (pick > 0) {
                 choice++;
                 if (queued[choice]) {
@@ -2353,7 +2351,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A49E8__9cSSXAudio);
 void cSSXAudio::func_002A49E8()
 {
     Unknown5818 = 1;
-    (*Unknown118)->MONITOR_Create(30000, SPEECH_CALLBACK(func_002A4A68), 0, 0, 0, 0, 0);
+    GetStreamSys()->MONITOR_Create(30000, SPEECH_CALLBACK(func_002A4A68), 0, 0, 0, 0, 0);
 }
 #endif
 
@@ -2385,9 +2383,9 @@ void cSSXAudio::func_002A4A78()
     if (Unknown578C == 0 && cBENewRaceInterface::newRace.cGamePath == 0) {
         if (func_002A3F90()) {
             func_0028DEF0(0xD);
-            (*Unknown118)->MONITOR_Create(2, SPEECH_CALLBACK(func_0028E548), 0, 2, 0, 0, 0);
+            GetStreamSys()->MONITOR_Create(2, SPEECH_CALLBACK(func_0028E548), 0, 2, 0, 0, 0);
         } else {
-            (*Unknown118)->MONITOR_Create(2, SPEECH_CALLBACK(func_0028E548), 0, 4, GetMusicSys()->func_002B4908(), 0,
+            GetStreamSys()->MONITOR_Create(2, SPEECH_CALLBACK(func_0028E548), 0, 4, GetMusicSys()->func_002B4908(), 0,
                                           0);
         }
     }

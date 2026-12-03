@@ -21,9 +21,9 @@ void cScriptObjEvent::Update()
             continue;
         }
         if (sound.endSound) {
-            (*audio->Unknown118)->BANKMONITOR_StopHandle(sound.soundHandle, 0.0f, MONITOR_BANK);
+            audio->GetStreamSys()->BANKMONITOR_StopHandle(sound.soundHandle, 0.0f, MONITOR_BANK);
             sound.Reset();
-        } else if (!(*audio->Unknown118)->BANKMONITOR_GetHandle(sound.soundHandle, MONITOR_BANK)) {
+        } else if (!audio->GetStreamSys()->BANKMONITOR_GetHandle(sound.soundHandle, MONITOR_BANK)) {
             sound.Reset();
         }
     }

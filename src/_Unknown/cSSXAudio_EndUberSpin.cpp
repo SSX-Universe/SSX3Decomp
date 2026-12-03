@@ -10,7 +10,7 @@ void cSSXAudio::EndUberSpin(cRider* rider)
 {
     if (rider == 0 || rider->isLocalHuman()) {
         if (mUberSpinHandle != -1) {
-            (*Unknown118)->BANKMONITOR_StopHandle(mUberSpinHandle, 0.0f, MONITOR_BANK);
+            GetStreamSys()->BANKMONITOR_StopHandle(mUberSpinHandle, 0.0f, MONITOR_BANK);
             mUberSpinHandle = -1;
         }
     }

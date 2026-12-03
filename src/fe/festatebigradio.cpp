@@ -671,11 +671,11 @@ int cFEStateRequestLine::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
                 if (!isSongOwned(song)) {
                     return 0x10;
                 }
-                cAudioInterface::bxAudio()->Unknown0508 = song;
+                cAudioInterface::bxAudio()->CurrentSong = song;
                 cAudioInterface::bxAudio()->func_0028CF98(0, 0, -1, 1);
                 updateCurrentlyPlaying();
             } else {
-                func_002B4978(&cAudioInterface::bxAudio()->Unknown118, song);
+                func_002B4978(cAudioInterface::bxAudio()->GetMusicSys(), song);
             }
         }
         break;

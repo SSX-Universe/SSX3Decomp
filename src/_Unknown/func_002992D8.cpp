@@ -22,7 +22,7 @@ void cSSXAudio::TurboOff(cRider* rider)
         return;
     }
     if (Unknown59E4 == 0) {
-        (*Unknown118)->BANKMONITOR_StopHandle(Unknown59E0, 0.0f, MONITOR_BANK);
+        GetStreamSys()->BANKMONITOR_StopHandle(Unknown59E0, 0.0f, MONITOR_BANK);
     }
     Unknown59E4 = 0;
 }
