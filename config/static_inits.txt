@@ -11,3 +11,4 @@ _Unknown/func_002FA640 func_002FA640 - -
 movie/movieplayer func_00253B58 func_00254330 -
 movie/ps2/ps2videodriver func_00254E60 func_002557C0 -
 _Unknown/func_00267468 func_00267468 - -
+worldpainter/worldpainterlayer func_002BAFB0 func_002BB0E0 -

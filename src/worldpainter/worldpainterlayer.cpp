@@ -8,6 +8,7 @@
 #include "bx/bxstring.h"
 #include "realmem.h"
 #include "refpack.h"
+#include "worldpainter/worldpainterquery.h"
 
 INCLUDE_ASM("worldpainter/worldpainterlayer", resolve__18cWorldPainterLayer);
 #ifdef SKIP_ASM
@@ -37,5 +38,12 @@ int cWorldPainterLayer::getQuadTreeContents(float x, float y) const
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterlayer", func_002BAFB0);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from worldpainterquery.h's statics. Its symbol and its $I stub
+// (func_002BB0E0) get these names through config/static_inits.txt.
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterlayer", func_002BB0E0);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
