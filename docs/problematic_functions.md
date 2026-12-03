@@ -313,15 +313,6 @@ at the end. Tried: a switch on cases 2-5 (compare tree), `event >= 2 && event <=
 forms as ternaries, early returns, if/else, and with or without a `result` local (best: a local initialised
 to 0 and assigned the ternary).
 
-## fe/ovstates: gotoOverlay__15cOVStateManager8eGFState (95.05%)
-
-Same behaviour; only the post-event "start the auto replay unless the event is 6-11" test differs. Retail
-evaluates it as a short-circuit chain into a0 (`xori`/`beqz` per value, `sltu a0, zero, v0` last); ours either
-folds it into a range test or builds it branchless with `movz`. Tried: `!=` and `==` chains (with `!`, a `skip`
-bool, an int flag, a ternary, nested ifs), a switch with cases 6-11, six separate ifs on a bool (closest),
-comparing `newRace.cGameEvent` or `race->getGameEvent()` each time (gives the chain but keeps the interface
-pointer in an extra saved register), and a char or enum local.
-
 ## object/movenode: __11cObjectNodeiP15tInstanceRecordib (94.30%)
 Retail tests `(m_iFlags & 3) == 3` and then reloads `Instance` for the store; ours keeps it in a register, so
 we are one instruction short. The PSP build tests the two bits separately, as the C++ does now. Tried: nested
