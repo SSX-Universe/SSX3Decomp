@@ -12,6 +12,11 @@
 #include "ui/uistatestack.h"
 #include "main/game.h"
 #include "main/memcard.h"
+#include "fe/fefullkeyboard.h"
+#include "fe/felocale.h"
+#include "util/bxustr.h"
+#include "string.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("fe/ovstateprofile", __16cOVState_PROFILEP9cUIEngineUc12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -198,6 +203,110 @@ int cOVState_PROFILE::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
 #endif
 
 INCLUDE_ASM("fe/ovstateprofile", onWidgetEvent__16cOVState_PROFILEP8cUIThingUi);
+#ifdef SKIP_ASM
+// 5 picks a slot: on an empty one, asks for the player's name on the keyboard (up to eight characters, no space
+// or punctuation). 13 is the keyboard's result: names the player ("Player n" if left empty) and saves the
+// profile. 6 cancels. 7 deletes the picked file.
+void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 13: {
+        const char* name = mpKeyboard->mszEditString;
+        strcpy(SSXApp->getMCManager()->mNewFileName, name);
+        cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        if (strlen(name)) {
+            players->setPlayerName(mPlayerIdx, name);
+        } else {
+            char defaultName[100];
+            char format[100];
+            strcpy(format, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_MEMPlayerName")));
+            sprintf(defaultName, format, mPlayerIdx + 1);
+            players->setPlayerName(mPlayerIdx, defaultName);
+        }
+        players->submit();
+        SSXApp->getMCManager()->writeSetFileType(kMCFileType_Profile, mPlayerIdx);
+        mIsProcessing = true;
+        mIsSavePressed = true;
+        mState = 3;
+        break;
+    }
+    case 5: {
+        if (widget == 0 || mIsProcessing) {
+            break;
+        }
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        if (mScreenStatus != 3) {
+            break;
+        }
+        manager->mFileCursor = mSlot = widget->getMiscData();
+        if (mState != 1) {
+            break;
+        }
+        if (!mpKeyboard) {
+            mpKeyboard = new ("Keyboard", 0x100, 0) cKeyboardPopup(mpEngine, this, false, mCtrlBits);
+            mpKeyboard->miCurrentKey = 0x37;
+            mpKeyboard->setMaxCharacters(8);
+            mpKeyboard->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+            mpKeyboard->mbDisableForFirst = true;
+            mpKeyboard->setDisableShiftNumbers(true);
+            mpKeyboard->setIncludeKey(eKeyboard_TILDA, false, eKeyStateType_Both);
+            mpKeyboard->setIncludeKey(eKeyboard_OPEN, false, eKeyStateType_Both);
+            mpKeyboard->setIncludeKey(eKeyboard_CLOSE, false, eKeyStateType_Both);
+            mpKeyboard->setIncludeKey(eKeyboard_SEMI, false, eKeyStateType_Both);
+            mpKeyboard->setIncludeKey(eKeyboard_EQUALS, false, eKeyStateType_Both);
+            mpKeyboard->setIncludeKey(eKeyboard_MINUS, false, eKeyStateType_Both);
+            mpKeyboard->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+            mpKeyboard->setIncludeKey(eKeyboard_COMA, false, eKeyStateType_Both);
+            mpKeyboard->setIncludeKey(eKeyboard_PERIOD, false, eKeyStateType_Both);
+            mpKeyboard->setIncludeKey(eKeyboard_FORWARDSLASH, false, eKeyStateType_Both);
+            mpKeyboard->setMinCharacters(1);
+        }
+        mpKeyboard->setStatic(SSXApp->FELocale->getStringByHash(GetHashValue32("kT_KEYUserName")));
+        mpKeyboard->mbClearOnFirst = true;
+        mpKeyboard->setInputText(static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                                     ->getPlayerName(mPlayerIdx));
+        mpScreen->getEngine()->getStateStack()->pushPopup(mpKeyboard);
+        mProcessingKeyboard = true;
+        mPopupType = 0;
+        break;
+    }
+    case 6: {
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        if (mIsProcessing == true || mState == 6) {
+            break;
+        }
+        mIsCancelPressed = true;
+        if (mState == 0 || mState == 2 || mState == 1) {
+            manager->SetState(static_cast<tMCOverlayManagerState>(0));
+        }
+        mState = 6;
+        break;
+    }
+    case 7: {
+        if (mIsProcessing == true || mState == 6) {
+            break;
+        }
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        if (!manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            break;
+        }
+        manager->mFileCursor = mSlot = widget->getMiscData();
+        if (mState != 1) {
+            break;
+        }
+        if (manager->mpMemCard->HasFileName(mSlot)) {
+            mIsProcessing = true;
+            mState = 4;
+            manager->SetAction(static_cast<tMCOverlayManagerAction>(0));
+            manager->SetState(static_cast<tMCOverlayManagerState>(0x18));
+        }
+        break;
+    }
+    case 14:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", initGeneral__16cOVState_PROFILE);
 #ifdef SKIP_ASM
