@@ -136,6 +136,7 @@ public:
 class cGMRivalTimeHandler : public cGameModeHandler {
 public:
     virtual ~cGMRivalTimeHandler();
+    virtual void init();
 };
 
 class cGameModeMan;
