@@ -306,7 +306,37 @@ void tUnknownFECamera::func_0015E050(const t4Vector& eye, const t4Vector& target
 }
 #endif
 
-INCLUDE_ASM("camera/camera", func_0015E2A8);
+INCLUDE_ASM("camera/camera", func_0015E2A8__Fv);
+#ifdef SKIP_ASM
+void func_0015E2A8()
+{
+    kCamShakeValues[eCST_Avalanche][0] = 0.05f;
+    kCamShakeValues[eCST_Avalanche][1] = 0.01f;
+    kCamShakeValues[eCST_Avalanche][2] = 0.4f;
+    kCamShakeValues[eCST_Avalanche][3] = 20000.0f;
+    D_004C5430[eCST_Avalanche] = false;
+    kCamShakeValues[eCST_MinBoost][0] = 0.02f;
+    kCamShakeValues[eCST_MinBoost][1] = 0.01366f;
+    kCamShakeValues[eCST_MinBoost][2] = 0.07f;
+    kCamShakeValues[eCST_MinBoost][3] = -1.0f;
+    D_004C5430[eCST_MinBoost] = true;
+    kCamShakeValues[eCST_MedBoost][0] = 0.02f;
+    kCamShakeValues[eCST_MedBoost][1] = 0.01366f;
+    kCamShakeValues[eCST_MedBoost][2] = 0.08f;
+    kCamShakeValues[eCST_MedBoost][3] = -1.0f;
+    D_004C5430[eCST_MedBoost] = true;
+    kCamShakeValues[eCST_MaxBoost][0] = 0.02f;
+    kCamShakeValues[eCST_MaxBoost][1] = 0.01366f;
+    kCamShakeValues[eCST_MaxBoost][2] = 0.09f;
+    kCamShakeValues[eCST_MaxBoost][3] = -1.0f;
+    D_004C5430[eCST_MaxBoost] = true;
+    kCamShakeValues[eCST_Wipeout][0] = 0.1f;
+    kCamShakeValues[eCST_Wipeout][1] = 0.03f;
+    kCamShakeValues[eCST_Wipeout][2] = 1.4f;
+    kCamShakeValues[eCST_Wipeout][3] = -1.0f;
+    D_004C5430[eCST_Wipeout] = true;
+}
+#endif
 
 INCLUDE_ASM("camera/camera", shakeCamera__7cCamera13eCamShakeTypeff);
 #ifdef SKIP_ASM

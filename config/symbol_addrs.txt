@@ -1394,6 +1394,7 @@ update__7cCamera = 0x0015DF98; //type:func
 setCurrentController__7cCamera18eCamControllerType = 0x0015DFD8; //type:func
 snapResultAlgorithm__7cCamera = 0x0015E030; //type:func
 func_0015E050__16tUnknownFECameraRC8t4VectorT1 = 0x0015E050; //type:func
+func_0015E2A8__Fv = 0x0015E2A8; //type:func
 shakeCamera__7cCamera13eCamShakeTypeff = 0x0015E360; //type:func
 applyCameraShake__7cCamera = 0x0015E460; //type:func
 updateCamMat__7cCamera = 0x0015E668; //type:func
