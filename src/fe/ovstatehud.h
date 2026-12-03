@@ -7,6 +7,7 @@
 
 #include "vector.h"
 #include "argb.h"
+#include "fe/textpictline.h"
 
 struct tRect;
 class cTextureElement;
@@ -107,6 +108,12 @@ public:
                         const t2Vector& bkgdScale, int kind, int layer);
     // The rider's place (PSP name): the digit and its ordinal suffix, with "/ <number of riders>" under the suffix.
     void renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int flags);
+    // The wipeout recovery meter (PSP name): the square button icon, the capped bar and its fill, and with help the
+    // RECOVER line. idx is the panel (its rider's controller mapping picks the icon) and the reflect flags.
+    void renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* bar, float fill, int idx, bool help, t2Vector& scale,
+                            float alpha);
+    // Draws an untextured quad of size times scale at pos in colour (PSP name and signature).
+    void renderQuad(const t2Vector& pos, const t2Vector& size, const t2Vector& scale, const tARGB& colour);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
     void func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul,
                        float alpha);
@@ -130,18 +137,17 @@ public:
     /* 0x488 */ float Unknown488;
     /* 0x48C */ float Unknown48C;
     /* 0x490 */ char Unknown490[0x4];
-    // 0x494-0x4C4 is the PSP's mpGenTexElem[13] (PSP 0x444); only the entries used so far are declared.
-    /* 0x494 */ cTextureElement* Unknown494; // the "ubercharbkgd" letter background (mpGenTexElem[0])
-    /* 0x498 */ char Unknown498[0x4];
-    /* 0x49C */ cTextureElement* Unknown49C; // the "timeup" banner
-    /* 0x4A0 */ cTextureElement* Unknown4A0;
-    /* 0x4A4 */ char Unknown4A4[0x10];
-    /* 0x4B4 */ cTextureElement* Unknown4B4; // the "fini" banner
-    /* 0x4B8 */ char Unknown4B8[0x44];
+    // PSP name (PSP 0x444, 13 entries there; the PS2 has 26). Used so far: [0] the "ubercharbkgd" letter background,
+    // [2] the "timeup" banner, [3], [8] the "fini" banner, [16] the wipeout bar cap, [17] the wipeout bar middle and
+    // [18] / [19] the square button icon for controller mapping 0 / otherwise.
+    /* 0x494 */ cTextureElement* mpGenTexElem[26];
     // The boost gauge textures: five sets (onCreateScreen looks them up as "<set> Top", "<set> Mid Stacker" and
     // "<set> Bottom"), each top, middle and bottom.
     /* 0x4FC */ cTextureElement* Unknown4FC[5][3];
-    /* 0x538 */ char Unknown538[0x760]; // size 0xC98 (cGame::load allocates it)
+    /* 0x538 */ char Unknown538[0x174];
+    /* 0x6AC */ tTextPictLine mTextRecoverHelp;    // PSP name: "RECOVER = @square" (controller mapping 0)
+    /* 0x7F8 */ tTextPictLine mTextRecoverHelpAlt; // PSP name: the same line for the other mapping
+    /* 0x944 */ char Unknown944[0x354]; // size 0xC98 (cGame::load allocates it)
 };
 
 #endif /* FE_OVSTATEHUD_H */

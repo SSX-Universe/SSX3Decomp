@@ -41,5 +41,10 @@ struct tTextPictLine {
 void splitTextPictLine(tTextPictLine* line);
 void makeTextPictLine(tTextPictLine* line, const char* text, cFont* font, const t2Vector& fontScale);
 void makeTextPictLine(tTextPictLine* line, const unsigned short* text, cFont* font, const t2Vector& fontScale);
+// Draws the line at pos with the given scale and colour; alignX and alignY are the tHUDDef pivots (PSP name and
+// signature).
+struct tARGB;
+void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, const tARGB& colour, int alignX,
+                      int alignY);
 
 #endif /* FE_TEXTPICTLINE_H */
