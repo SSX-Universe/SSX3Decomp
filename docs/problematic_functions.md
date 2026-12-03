@@ -481,12 +481,6 @@ disappears), and the prologue's first two instructions swap. Tried: the tag as p
 expression, a result variable, void* data, ternary calls, declaring data in the if, a copy of data, and
 id.m_Index inline.
 
-## ai/motion/handplantmotion: loseFocus__16cHandplantMotion12eMotionState (98.33%)
-
-Same behaviour: calcExitVel(), then Velocity = ExitVel through the cRider pointer. Retail loads ExitVel into v1
-and the cRider pointer into v0; ours swaps them. Tried: direct assignment, a local cRider*, a t4Vector local,
-a const reference, and the PSP's inline cRider::setVelocity (kept, as the PSP writes it).
-
 ## intersect/tree: TransformAbs__10SphereTreeRC8t4Matrixf
 
 - **Best:** 95.95% (`scripts/check_func.py intersect/tree TransformAbs__10SphereTreeRC8t4Matrixf`).
@@ -1489,3 +1483,13 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
   and merges case 2 differently (24 bytes short in total).
 - **Tried:** a shared `const char* highlight` (88.7%, loads it through v0 and puts the shared tail after the loop),
   testing CourseList first with the loop in the if (71%), chained getObjectByHashName()->setVisible (82%).
+
+## ai/motion/handplantmotion: init__16cHandplantMotionfRC14tIntersectInfo (97.65%)
+
+- **Best:** 97.65% (`scripts/check_func.py ai/motion/handplantmotion init__16cHandplantMotionfRC14tIntersectInfo`).
+- **Differs:** logic and instructions match apart from the conjugate of `Orientation.Q` (PSP `tquat::invert`).
+  Retail builds it in a temporary (copies w, x, y, z, then stores the negated x, y, z again) and copies that to
+  the multiply operand, as an inline returning a tQuaternion would; our named local gets its own stack slot, so
+  the frame is 0x10 bigger (0xF0) and the later slots shift. The HeadSkelIndex load also swaps registers.
+- **Tried:** the local in a block scope, a copy through `tQuaternion(const tquat&)`, an indexed and a pointer
+  form for the skeleton pose. A PS2 `tquat::invert` inline would need a declaration in include/vector.h.
