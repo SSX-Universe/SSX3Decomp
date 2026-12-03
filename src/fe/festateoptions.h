@@ -99,6 +99,7 @@ public:
 // declared.
 class cFEStateOptionsDeviceSelect : public cFEMemCard {
 public:
+    virtual ~cFEStateOptionsDeviceSelect();
     cFEStateOptionsDeviceSelect(cUIEngine* engine, int type, bool isSaveScreen, bool online);
 
     virtual void onCreateScreen();

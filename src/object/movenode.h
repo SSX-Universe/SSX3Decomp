@@ -270,6 +270,7 @@ public:
 // A solid object instance (PSP name). Only the constructor decompiled code uses is declared.
 class cObjectNode : public cMoveNode {
 public:
+    virtual ~cObjectNode();
     cObjectNode(const int id, tInstanceRecord* instance, int solid, bool forceVisible);
     cObjectNode(const int id, cBxReplayFrame* data);
     virtual void writeToReplayFrame(cBxReplayFrame* data);

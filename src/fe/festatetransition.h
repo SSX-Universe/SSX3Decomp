@@ -6,6 +6,7 @@
 // Only the parts used by decompiled code are declared.
 class cFEStateTransition : public cUIState {
 public:
+    virtual ~cFEStateTransition();
     // Inline in retail (cFECustom's constructor expands it). Size 0x50.
     cFEStateTransition(cUIEngine* engine) : cUIState(engine)
     {

@@ -10,6 +10,7 @@ class cUIIcon;
 // The online help popup. Only what decompiled code uses is declared.
 class cFEStateNetHelpPopup : public cUIState {
 public:
+    virtual ~cFEStateNetHelpPopup();
     cFEStateNetHelpPopup(cUIEngine* engine, cUIState* parentState); // allocation tag "cFEStateNetHelpPopup", 0x140 bytes
     virtual void onCreateScreen();
     virtual bool onLoseTransition();

@@ -11,6 +11,7 @@
 // Screen "40race_pre".
 class cOVState_HEAT_PREEVENT : public cOVTemplate_Simple {
 public:
+    virtual ~cOVState_HEAT_PREEVENT();
     cOVState_HEAT_PREEVENT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Simple(engine, id) {}
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
@@ -21,6 +22,7 @@ public:
 // Screen "41freestyle_pre".
 class cUnknownOVState472778 : public cOVTemplate_Simple {
 public:
+    virtual ~cUnknownOVState472778();
     cUnknownOVState472778(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Simple(engine, id) {}
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
@@ -29,6 +31,7 @@ public:
 // Screen "50multifs_pre".
 class cUnknownOVState4726A0 : public cOVTemplate_Simple {
 public:
+    virtual ~cUnknownOVState4726A0();
     cUnknownOVState4726A0(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Simple(engine, id) {}
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);

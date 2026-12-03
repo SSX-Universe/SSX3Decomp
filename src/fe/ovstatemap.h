@@ -136,6 +136,7 @@ public:
 // Retail vtable 0x004733F8.
 class cOVState_TRANSPORT : public cOVState {
 public:
+    virtual ~cOVState_TRANSPORT();
     cOVState_TRANSPORT(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { mMap.init(); }
     virtual void onCreateScreen();
     virtual void onDestroyScreen();

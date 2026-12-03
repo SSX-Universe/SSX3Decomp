@@ -14,6 +14,7 @@ class cUIEngine;
 // loseFocus (slot 4) and update (slot 6) wrap cFadeScreen's.
 class cUnknownFadeScreen47D818 : public cFadeScreen {
 public:
+    virtual ~cUnknownFadeScreen47D818();
     int loseFocus(); // cFadeScreen::loseFocus once the load is complete
     void update();
 };

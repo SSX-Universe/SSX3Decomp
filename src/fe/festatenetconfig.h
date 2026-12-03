@@ -95,6 +95,7 @@ public:
 // The online character select screen (retail vtable 0x00468C10, size 0x6E4).
 class cFEStateOnlineCharacterSelect : public cFEStateNet {
 public:
+    virtual ~cFEStateOnlineCharacterSelect();
     cFEStateOnlineCharacterSelect(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gain);

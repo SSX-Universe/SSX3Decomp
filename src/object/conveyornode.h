@@ -18,6 +18,7 @@ struct cConveyorNodeState {
 // A conveyor belt instance (PSP names). Only the overrides in the PSP build are declared, in its order.
 class cConveyorNode : public cInstanceNode, public cConveyorNodeState {
 public:
+    virtual ~cConveyorNode();
     cConveyorNode(const int id, tInstanceRecord* instance, tMakeConveyorData* data);
     cConveyorNode(const int id, cBxReplayFrame* data);
 

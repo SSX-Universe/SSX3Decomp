@@ -73,6 +73,7 @@ class cBeing;
 // A boost pad. Size 0x50.
 class cBoostModifier : public cPhysicsModifier, public cBoostModifierState {
 public:
+    virtual ~cBoostModifier();
     cBoostModifier(const tAddBoostData& data, tInstanceRecord* instance);
     cBoostModifier(class cBxReplayFrame* frame);
     virtual void update();

@@ -12,6 +12,7 @@
 // and vtable are emitted in fe/festatenetcreate.
 class cFEStateOnlineMainMenu : public cFEStateNet {
 public:
+    virtual ~cFEStateOnlineMainMenu();
     cFEStateOnlineMainMenu(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onUpdate();

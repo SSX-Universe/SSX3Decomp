@@ -8,6 +8,7 @@
 // The pause menus. Each one fills in its option list and menu type, then runs the template's setup.
 class cOVState_PAUSE_COMPETE : public cOVTemplate_PauseMenu {
 public:
+    virtual ~cOVState_PAUSE_COMPETE();
     cOVState_PAUSE_COMPETE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
@@ -21,18 +22,21 @@ public:
 
 class cOVState_PAUSE_FREERIDE : public cOVTemplate_PauseMenu {
 public:
+    virtual ~cOVState_PAUSE_FREERIDE();
     cOVState_PAUSE_FREERIDE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
 
 class cOVState_PAUSE_SPOKE : public cOVTemplate_PauseMenu {
 public:
+    virtual ~cOVState_PAUSE_SPOKE();
     cOVState_PAUSE_SPOKE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };
 
 class cOVState_PAUSE_ONLINE : public cOVTemplate_PauseMenu {
 public:
+    virtual ~cOVState_PAUSE_ONLINE();
     cOVState_PAUSE_ONLINE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
     void onCreateScreen();
 };

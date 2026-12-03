@@ -8,6 +8,7 @@
 // placeholder.
 class cFEPopupVideoCalibration : public cUIState {
 public:
+    virtual ~cFEPopupVideoCalibration();
     cFEPopupVideoCalibration(cUIEngine* engine, cUIState* parentState) : cUIState(engine, parentState)
     {
         setHashName(0x1B);

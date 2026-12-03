@@ -200,6 +200,7 @@ public:
 // The node of an instance that has died (type ATYPE_DEAD). Size 0x1C.
 class cDeadNode : public cInstanceNode {
 public:
+    virtual ~cDeadNode();
     cDeadNode(tInstanceRecord* instance);
 };
 

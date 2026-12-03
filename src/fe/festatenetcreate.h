@@ -86,6 +86,7 @@ public:
 // "cFEStateCreateStep2", 0x6E0 bytes.
 class cFEStateCreateStep2 : public cFEStateNet {
 public:
+    virtual ~cFEStateCreateStep2();
     cFEStateCreateStep2(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onUpdate();
@@ -128,6 +129,7 @@ public:
 // "cFEStateCreateDuplicate", 0x6E0 bytes.
 class cFEStateCreateDuplicate : public cFEStateNet {
 public:
+    virtual ~cFEStateCreateDuplicate();
     cFEStateCreateDuplicate(cUIEngine* engine, tUnknownNetAccount* account);
     virtual void onCreateScreen();
     virtual void onUpdate();
