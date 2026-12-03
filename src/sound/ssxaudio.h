@@ -409,7 +409,8 @@ public:
     /* 0x5810 */ int Unknown5810;
     /* 0x5814 */ int Unknown5814;
     /* 0x5818 */ int Unknown5818;
-    /* 0x581C */ char Unknown581C[0x8];
+    /* 0x581C */ int mLastUberState; // descriptive names: what UpdateLandedUber saw last frame
+    /* 0x5820 */ int mLastUberView;
     /* 0x5824 */ int Unknown5824; // compared with the game mode manager's next heat
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event

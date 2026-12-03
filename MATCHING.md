@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,839 | 58.51% |
+| Matching | 8,840 | 58.52% |
 | Partial | 305 | 2.02% |
-| Not started | 5,963 | 39.47% |
+| Not started | 5,962 | 39.47% |
 | **Total** | **15,107** | |
 
-Code matched: 1,500,904 of 3,330,616 bytes (45.06%).
+Code matched: 1,501,072 of 3,330,616 bytes (45.07%).
 
 ## Per-file summary
 
@@ -1255,6 +1255,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00298D88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002992D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029AB08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0029B738` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B7E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B960` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029D610` | 1 | 0 | 0 | 1 |
@@ -14452,7 +14453,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0029B738`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::UpdateLandedUber` | Matching | 100.00% | 168 |
 
 ### `_Unknown/func_0029B7E0`
 
