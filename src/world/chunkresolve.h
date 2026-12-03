@@ -76,12 +76,11 @@ struct tTexFlipMaterialBlockRecord {
 struct tHaloRecord {
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ unsigned int m_iFlags; // bits 4-6 pick the radius
-    /* 0x10 */ char Unknown10[0xC];
+    /* 0x10 */ t3Vector m_fvColor; // PSP name
     /* 0x1C */ t3Vector m_fvWorldPos;
     /* 0x28 */ t3Vector m_fvMin;
     /* 0x34 */ t3Vector m_fvMax;
-    /* 0x40 */ float m_fOcclude;
-    /* 0x44 */ int Unknown44;
+    /* 0x40 */ float m_fOcclude[2]; // per view on the PS2 (one float in the PSP build)
 };
 
 enum eNEWLightType {

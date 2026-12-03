@@ -315,8 +315,8 @@ bool cChunkResolve::resolveHalo(tHaloRecord* halo)
     halo->m_fvMax.x = halo->m_fvWorldPos.x + radius;
     halo->m_fvMax.y = halo->m_fvWorldPos.y + radius;
     halo->m_fvMax.z = halo->m_fvWorldPos.z + radius;
-    halo->m_fOcclude = 0.0f;
-    halo->Unknown44 = 0;
+    halo->m_fOcclude[0] = 0.0f;
+    halo->m_fOcclude[1] = 0.0f;
     return true;
 }
 #endif
