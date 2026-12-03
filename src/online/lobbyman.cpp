@@ -1,6 +1,7 @@
 #include "common.h"
 #include "online/lobbyman.h"
 #include "dirtysock/tags.h"
+#include "fe/fereal.h"
 
 // Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
 extern int D_004A2F18[];
@@ -600,6 +601,12 @@ INCLUDE_ASM("online/lobbyman", func_002636F0__FPii);
 INCLUDE_ASM("online/lobbyman", func_00263828__15tUnknownConnMan);
 
 INCLUDE_ASM("online/lobbyman", __12cGameConnMan);
+#ifdef SKIP_ASM
+cGameConnMan::cGameConnMan()
+{
+    Unknown0 = 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", _$_12cGameConnMan);
 
