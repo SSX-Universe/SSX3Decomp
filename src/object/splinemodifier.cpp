@@ -10,8 +10,45 @@
 #include "eamath.h"
 #include "render/graphicsman.h"
 #include "intersect/intersectinfo.h"
+#include "bx/bxutil.h"
 
 INCLUDE_ASM("object/splinemodifier", __15cSplineModifierRC14tAddSplineData);
+#ifdef SKIP_ASM
+cSplineModifier::cSplineModifier(const tAddSplineData& data)
+{
+    Spline.SplineId.m_ID = 0xFFFFFFFF;
+    Spline.Seg = 0;
+    Spline.SegNum = 0;
+    Spline.Length = 0.0f;
+    State.Radius = 0.0f;
+    State.SequenceType = data.Sequence;
+    State.OrientType = data.Orient;
+    State.HeadTweak = deg2rad(data.Heading);
+    State.Force = data.Force * 100.0f;
+    State.ForceTime = data.ForceTime;
+    Spline.init(data.SplineId);
+    setSpeed(data.Speed);
+    if (data.Speed >= 0.0f) {
+        State.OffsetDistance = 0.0f;
+    } else {
+        State.OffsetDistance = Spline.getLength();
+    }
+    State.Start = data.Start != 0;
+    State.Complete = false;
+    if (data.StartDistance != 0.0f) {
+        State.OffsetDistance = data.StartDistance;
+    }
+    State.OffsetDistance += AIfrand(-1.0f, 1.0f) * data.RandomDistance;
+    if (State.OffsetDistance < 0.0f || State.OffsetDistance > Spline.getLength()) {
+        State.OffsetDistance = 0.0f;
+    }
+    Dir = t4Vector::Zero;
+    DDir = t4Vector::Zero;
+    State.RootTransformDirty = true;
+    X2 = 0.0f;
+    Y2 = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", __15cSplineModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
