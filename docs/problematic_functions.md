@@ -947,6 +947,19 @@ Only the last call differs: retail emits `lbu a1` from D_004A4E8C, the call, the
 reverse. Tried an int, unsigned char and reference local, the box in a local, a cast, the `if` inverted and (as a
 test only) a volatile read.
 
+## fe/festatenetchallenge: `onWidgetCreate__22cFEStateChallengePopupP8cUIThing` (97.83%)
+
+The same last-call pattern as func_001AF098 above: before `setCurrentEntryByIndex(D_004A4E8C)` in the
+ListBoxCPURiders branch retail loads the count (`lbu a1`) before the list argument and puts `daddu a0` in the delay
+slot; ours the reverse. Tried the call through `this->Unknown6E0`, an assignment expression, int and unsigned char
+locals, a cast, the store after the call and the widget cast in place of the local. Possibly D_004A4E8C is really an
+unsigned char (all four declarations say int).
+
+## fe/festatenetchallenge: `func_001B35B0__16cFEStateChatRoomP8cUIStateUi` (98.77%)
+
+Retail stores the message data before its element type. Tried the orders of setPopupType, setReceivePrevCommand,
+setPopupMessage and the miMiscData store.
+
 ## fe/festatenetchallenge: `func_001B3D20__16cFEStateChatRoomib` (87.79%)
 
 In the loop that clears the six entries retail builds sprintf's arguments in another order and ends with `bnezl`; the

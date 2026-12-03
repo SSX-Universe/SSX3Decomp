@@ -232,6 +232,87 @@ int cFEStateChallengePopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsi
 #endif
 
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetCreate__22cFEStateChallengePopupP8cUIThing);
+#ifdef SKIP_ASM
+// 97.83%: before the last setCurrentEntryByIndex retail loads the count ahead of the list argument (see
+// docs/problematic_functions.md).
+void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("TextTitle")) {
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextPlayerName")) {
+        static_cast<cUIText*>(widget)->setAsciiString(D_004A3028->Unknown98);
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextSelectPeakEvent")) {
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("Textselectevent")) {
+        widget->setMiscData(7);
+        static_cast<cUIText*>(widget)->setUseStaticColour(true);
+    } else if (widget->getHashName() == GetHashValue32("PeakLabel")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_OVRCMNPeakColon"));
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("CourseLabel")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCourseColon"));
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("EventLabel")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_OVRCMNEventColon"));
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextRankedGame")) {
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextSubmit")) {
+        cUIText* text = static_cast<cUIText*>(widget);
+        text->setUnicodeStringByID(GetHashValue32("kT_CMNSubmit"));
+        text->setMiscData(9);
+        text->setUseStaticColour(true);
+        text->setVisible(true);
+        text->setUseStaticColour(true);
+    } else if (widget->getHashName() == GetHashValue32("TextCancel")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_BTNCancel"));
+        widget->setMiscData(10);
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("ListBoxRankedGame")) {
+        cUIListBox* list = static_cast<cUIListBox*>(widget);
+        list->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(1));
+        list->addEntryByStringID(GetHashValue32("kT_CMNNo"), reinterpret_cast<void*>(0));
+        list->setVisible(true);
+        list->setUseStaticColour(true);
+        Unknown6DC = list;
+    } else if (widget->getHashName() == GetHashValue32("ListBoxCPURiders")) {
+        cUIListBox* list = static_cast<cUIListBox*>(widget);
+        list->addEntryByStringID(GetHashValue32("kT_CMNHUDNone"), reinterpret_cast<void*>(0));
+        list->addEntryByAsciiString("1", reinterpret_cast<void*>(1));
+        list->addEntryByAsciiString("2", reinterpret_cast<void*>(2));
+        list->addEntryByAsciiString("3", reinterpret_cast<void*>(3));
+        list->addEntryByAsciiString("4", reinterpret_cast<void*>(4));
+        list->setVisible(true);
+        list->setUseStaticColour(true);
+        Unknown6E0 = list;
+        list->setCurrentEntryByIndex(D_004A4E8C);
+    } else if (widget->getHashName() == GetHashValue32("ListBoxPowerUps")) {
+        cUIListBox* list = static_cast<cUIListBox*>(widget);
+        list->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(0));
+        list->addEntryByStringID(GetHashValue32("kT_CMNNo"), reinterpret_cast<void*>(1));
+        list->setVisible(true);
+        list->setUseStaticColour(true);
+        Unknown6E4 = list;
+    } else if (widget->getHashName() == GetHashValue32("ListBoxMultipliers")) {
+        cUIListBox* list = static_cast<cUIListBox*>(widget);
+        list->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(0));
+        list->addEntryByStringID(GetHashValue32("kT_CMNNo"), reinterpret_cast<void*>(1));
+        list->setVisible(true);
+        list->setUseStaticColour(true);
+        Unknown6E8 = list;
+    } else if (widget->getHashName() == GetHashValue32("ListBoxPointicons")) {
+        cUIListBox* list = static_cast<cUIListBox*>(widget);
+        list->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(0));
+        list->addEntryByStringID(GetHashValue32("kT_CMNNo"), reinterpret_cast<void*>(1));
+        list->setVisible(true);
+        list->setUseStaticColour(true);
+        Unknown6EC = list;
+    } else if (widget->getHashName() == GetHashValue32("MenuChallenge")) {
+        widget->setWrap(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetchallenge", func_001AE680__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
