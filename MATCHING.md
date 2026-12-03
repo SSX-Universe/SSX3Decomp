@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,936 | 59.15% |
-| Partial | 308 | 2.04% |
-| Not started | 5,863 | 38.81% |
+| Matching | 8,954 | 59.27% |
+| Partial | 314 | 2.08% |
+| Not started | 5,839 | 38.65% |
 | **Total** | **15,107** | |
 
-Code matched: 1,532,956 of 3,330,616 bytes (46.03%).
+Code matched: 1,545,188 of 3,330,616 bytes (46.39%).
 
 ## Per-file summary
 
@@ -111,6 +111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/objnode` | 29 | 0 | 1 | 30 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `object/splinemodifier` | 28 | 0 | 1 | 29 |
+| `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `object/flexrailnode` | 26 | 1 | 3 | 30 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
@@ -121,7 +122,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaysaveload` | 25 | 0 | 4 | 29 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
 | `fe/ovstatehud` | 23 | 1 | 5 | 29 |
-| `luno/lunotable` | 23 | 1 | 3 | 27 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `intersect/tree` | 22 | 1 | 1 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
@@ -137,6 +137,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 20 | 0 | 1 | 21 |
 | `object/crowdman3d` | 18 | 2 | 2 | 22 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
+| `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
 | `visualfx/splashfx` | 14 | 6 | 0 | 20 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
@@ -186,7 +187,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uidef` | 14 | 0 | 2 | 16 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `ui/uitext` | 14 | 0 | 2 | 16 |
-| `visualfx/dynamicsprayfx` | 14 | 0 | 6 | 20 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
@@ -238,6 +238,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
+| `sound/asyncsys` | 7 | 2 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/focusbox` | 8 | 0 | 1 | 9 |
 | `ai/player` | 8 | 0 | 2 | 10 |
@@ -290,6 +291,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
 | `fe/festateriderbio` | 6 | 0 | 2 | 8 |
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
+| `object/conveyornode` | 5 | 1 | 0 | 6 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
@@ -309,13 +311,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `shape/cmn/creates` | 4 | 1 | 1 | 6 |
-| `sound/asyncsys` | 5 | 0 | 4 | 9 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
 | `visualfx/boardtrailfx` | 4 | 1 | 2 | 7 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
 | `visualfx/punchfx` | 4 | 1 | 0 | 5 |
+| `visualfx/sunfx` | 4 | 1 | 0 | 5 |
 | `visualfx/trickboostfx` | 4 | 1 | 0 | 5 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
@@ -336,7 +338,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
-| `object/conveyornode` | 3 | 0 | 3 | 6 |
 | `path/aipath` | 2 | 1 | 2 | 5 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
@@ -360,6 +361,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/bxtree` | 1 | 1 | 2 | 4 |
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
+| `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `ui/uislider` | 2 | 0 | 2 | 4 |
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
@@ -1342,6 +1344,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D3AB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3CA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3CB0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002E2860` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EBBA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EBE20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
@@ -1702,8 +1705,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
 | `shape/cmn/locatshp` | 1 | 0 | 1 | 2 |
-| `shape/cmn/shpdepth` | 1 | 0 | 1 | 2 |
 | `shape/cmn/shpisclut` | 1 | 0 | 0 | 1 |
+| `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
@@ -16310,7 +16313,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002E2860`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLightHalo::cLightHalo(void)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002E3578`
 
@@ -27869,7 +27876,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `luno/lunotable`
 
-23 matching, 1 partial, 3 not started (27 total)
+26 matching, 1 partial, 0 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27878,15 +27885,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `luno::cLunoVar::castInt(void) const` | Matching | 100.00% | 8 |
 | `luno::cLunoVar::castFloat(void) const` | Matching | 100.00% | 8 |
 | `luno::cLunoVar::castIndex(void) const` | Matching | 100.00% | 8 |
+| `func_002267F0` | Matching | 100.00% | 32 |
+| `func_00226810` | Matching | 100.00% | 32 |
 | `luno::cLunoTable::readFromReplayFrame(cBxReplayFrame *, char const *)` | Matching | 99.92% | 488 |
 | `luno::cLunoTable::emptyTable` | Matching | 99.84% | 256 |
 | `luno::cLunoTable::constructTable(int)` | Matching | 99.64% | 224 |
 | `luno::cLunoTable::writeToReplayFrame(cBxReplayFrame *, char const *) const` | Matching | 99.12% | 456 |
 | `luno::cLunoTable::func_002250E0(unsigned int) const` | Matching | 98.89% | 360 |
 | `luno::cLunoVar::readFromReplayFrame(cBxReplayFrame *, char const *)` | Matching | 98.78% | 328 |
-| `luno::cLunoVar::operator+(luno::cLunoVar const &) const` | Matching | 98.75% | 320 |
+| `luno::cLunoVar::operator+(luno::cLunoVar const &) const` | Matching | 98.62% | 320 |
 | `luno::cLunoTable::get(luno::cLunoVar const &) const` | Matching | 98.33% | 240 |
 | `luno::cLunoVar::writeToReplayFrame(cBxReplayFrame *, char const *) const` | Matching | 97.83% | 184 |
+| `func_00225DE8` | Matching | 97.55% | 2072 |
 | `luno::cLunoTableData::~cLunoTableData(void)` | Matching | 97.50% | 160 |
 | `luno::cLunoFunc::readFromReplayFrame(cBxReplayFrame *, char const *)` | Matching | 97.06% | 136 |
 | `luno::cLunoTableEntry::~cLunoTableEntry(void)` | Matching | 97.06% | 136 |
@@ -28814,13 +28824,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/conveyornode`
 
-3 matching, 0 partial, 3 not started (6 total)
+5 matching, 1 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cConveyorNode::cConveyorNode(int, tInstanceRecord *, tMakeConveyorData *)` | Matching | 100.00% | 192 |
+| `cConveyorNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 952 |
+| `cConveyorNode::update` | Matching | 100.00% | 160 |
 | `cConveyorNode::cConveyorNode(int, cBxReplayFrame *)` | Matching | 95.83% | 96 |
 | `cConveyorNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
+| `cConveyorNode::render` | Partial | 89.03% | 400 |
 
 ### `object/counternode`
 
@@ -30895,11 +30908,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpdepth`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SHAPE_depth(int)` | Matching | 100.00% | 24 |
+| `SHAPE_depth` | Matching | 87.50% | 32 |
 
 ### `shape/cmn/shpdestroy`
 
@@ -30957,7 +30971,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shptype`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SHAPE_type` | Matching | 100.00% | 152 |
 
 ### `shape/cmn/unpackf`
 
@@ -30972,14 +30990,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/asyncsys`
 
-5 matching, 0 partial, 4 not started (9 total)
+7 matching, 2 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAsyncSys::DoCancel(bool)` | Matching | 100.00% | 616 |
 | `cAsyncSys::ASYNCSYS_DeInit` | Matching | 100.00% | 104 |
+| `cAsyncSys::ASYNCSYS_QueueLoad(int, char *, int, int)` | Matching | 100.00% | 464 |
 | `cAsyncSys::~cAsyncSys(void)` | Matching | 99.97% | 160 |
 | `cAsyncSys::cAsyncSys(void)` | Matching | 99.82% | 240 |
+| `cAsyncSys::ASYNCSYS_StartLoad` | Matching | 99.43% | 704 |
+| `cAsyncSys::ASYNCSYS_Cancel(int)` | Partial | 95.84% | 976 |
+| `cAsyncSys::ASYNCSYS_Update` | Partial | 95.73% | 1528 |
 | `cAsyncSys::ASYNCSYS_Init(unsigned int, int)` | Matching | 93.89% | 72 |
 
 ### `sound/audiointerface`
@@ -32773,7 +32795,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/dynamicsprayfx`
 
-14 matching, 0 partial, 6 not started (20 total)
+18 matching, 2 partial, 0 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32783,13 +32805,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicSprayFX::func_002E26B8` | Matching | 100.00% | 304 |
 | `cDynamicSprayFX::func_002E0EE8` | Matching | 99.97% | 464 |
 | `cDynamicSprayFX::func_002E1F70` | Matching | 99.96% | 752 |
+| `cDynamicSprayFX::func_002E1A80` | Matching | 99.96% | 1264 |
 | `cDynamicSprayFX::func_002E1120` | Matching | 99.95% | 1144 |
+| `cDynamicSprayFX::func_002E1598` | Matching | 99.95% | 1256 |
 | `cDynamicSprayFX::func_002DE398(t4Vector &)` | Matching | 99.91% | 272 |
 | `cDynamicSprayFX::cDynamicSprayFX(int)` | Matching | 99.89% | 3360 |
 | `cDynamicSprayFX::func_002E10B8` | Matching | 99.81% | 104 |
+| `cDynamicSprayFX::func_002DF920` | Matching | 99.70% | 1384 |
 | `cDynamicSprayFX::~cDynamicSprayFX(void)` | Matching | 99.63% | 488 |
+| `cDynamicSprayFX::func_002DFE88` | Partial | 99.49% | 1072 |
 | `cDynamicSprayFX::func_002E2260` | Matching | 98.93% | 384 |
+| `cDynamicSprayFX::func_002DF4D0` | Matching | 98.84% | 1104 |
 | `cDynamicSprayFX::func_002E23E0(t4Vector const &, t4Vector const &, int, float, int)` | Matching | 98.33% | 240 |
+| `cDynamicSprayFX::func_002E02B8` | Partial | 97.73% | 3120 |
 | `cDynamicSprayFX::func_002E24D0` | Matching | 96.88% | 128 |
 
 ### `visualfx/fog`
@@ -32994,7 +33022,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/sunfx`
 
-0 matching, 0 partial, 5 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSunHalo::cSunHalo(void)` | Matching | 100.00% | 96 |
+| `cSunHalo::Render(tViewInfo &, int)` | Matching | 100.00% | 944 |
+| `cSunHalo::RenderLens(tViewInfo &)` | Matching | 99.98% | 888 |
+| `cSunHalo::Process(tViewInfo &, int)` | Partial | 99.48% | 912 |
+| `cSunHalo::InitLens` | Matching | 99.35% | 688 |
 
 ### `visualfx/transitionman`
 
