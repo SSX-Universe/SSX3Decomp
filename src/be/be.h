@@ -89,7 +89,8 @@ public:
 
     static cBELibrary* library;
     static cBE* instance;
-    // A bool in the PSP build; an int here (4-byte symbol, and IsBEInitialized converts it with sltu).
+    // A bool in the PSP build (psp_class). An int here: EE GCC's bool is already 4 bytes, so the size proves nothing;
+    // the evidence is IsBEInitialized's normalising sltu, which returning a stored bool wouldn't need.
     static int BEInitialized;
 
     static cBEState* aBEState[3];
