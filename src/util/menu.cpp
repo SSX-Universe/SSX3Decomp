@@ -3049,7 +3049,7 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
         position.z = 0.0f;
         position.w = 1.0f;
         vertices[1].Position = position;
-        cGraphicsMan::TheGraphicsMan->RenderLineStrip(2, vertices, 0);
+        D_004A5B80->RenderLineStrip(2, vertices, 0);
     }
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 2) <? 31);
     setGraphColour(vertices, 2, D_004D53D0);
@@ -3069,7 +3069,7 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
         position.z = 0.0f;
         position.w = 1.0f;
         vertices[1].Position = position;
-        cGraphicsMan::TheGraphicsMan->RenderLineStrip(2, vertices, 0);
+        D_004A5B80->RenderLineStrip(2, vertices, 0);
     }
     if (Editing) {
         cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 3) <? 31);
