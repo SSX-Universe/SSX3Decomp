@@ -755,3 +755,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `cStreamSys::GetBankManager()` (no source name) returns the cBankManager through cStreamSys's virtual base
   pointer; it stands in for retail's `[0x118][0]` loads (`(*Unknown118)->` before) without the null check a
   pointer conversion adds. `cSSXAudio::GetMusicSys()` and `GetSpeechSys()` do the same for the 0x118 and 0x5560 bases.
+- input/inputmap (w3, 2026-12-03): `0x00320D08` `func_00320D08__9cInputMap()` frees MapOffset and OpCodeBuf (a deinit; not the destructor, no PSP counterpart). `0x00321010` `func_00321010__9cInputMap(cInputPad*, int, eButtonModifiers, float x8)` is getValue with a default button modifier and Config[1-8] set first; called by func_00320C18.
