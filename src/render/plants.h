@@ -6,6 +6,7 @@
 // The swaying plants. Only the settings used by decompiled code are declared (PSP names).
 class cPlants {
 public:
+    static int& Enable() { return m_Enable; }
     static int m_Enable;
     static float m_SwayAmplitude;
     static float m_SwayOffset;
