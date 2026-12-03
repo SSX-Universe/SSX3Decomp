@@ -311,6 +311,10 @@ we are one instruction short. The PSP build tests the two bits separately, as th
 ifs, a switch, a local record pointer, two separate flag stores, bitfields, and inline predicates returning
 bool or int.
 
+## fe/ovstateprofile: displayOn__16cOVState_PROFILE (98.60%)
+
+Same instructions and branch layout as retail. Only the order of two loop-invariant setups differs: retail sets `&mTitle` (s6) in the delay slot after `GetHashValue32("Memory card text")` and the slot counter (s3 = 0) in the delay slot after `getObjectByHashName`; ours does it the other way round. Tried: the slot as `i - 1` (92%), as a separate counter declared in or before the `for`, as the loop variable with `slot + 1` (97.5%), a do/while, a local `title` pointer, `&mTitle[0]`, and moving `firstEmpty` and the buffers. The best is `for (int i = 1, slot = 0; i < 7; i++, slot++)`.
+
 ## fe/fefullkeyboard: onGainTransition__14cKeyboardPopupb (96.05%)
 
 Same code and same size; only the registers differ. Retail keeps `this` in s0 and the constant 1 (mbTransistionDone,
