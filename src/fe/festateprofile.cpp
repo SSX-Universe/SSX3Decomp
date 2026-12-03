@@ -174,6 +174,101 @@ void cFEStateProfileLoad::displayStatus()
 #endif
 
 INCLUDE_ASM("fe/festateprofile", displayOn__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+// Lists the six file slots of the selected card. Outside the load screen the first empty slot stays
+// selectable; files in use show their date and time; the arrows show when there is another card to switch to.
+void cFEStateProfileLoad::displayOn()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    if (displayFileOK()) {
+        if (!manager->mpMemCard->IsAvailable()) {
+            callbackDisplayNoCards();
+            displayOff();
+            return;
+        }
+        if (mScreenStatus != 3) {
+            triggerDisplayState(3);
+        }
+    }
+    if (!displayFileOK()) {
+        return;
+    }
+    unsigned short string[800];
+    manager->GetDeviceDisplayString(manager->mSelectedDevice, string, 800);
+    bool firstEmpty = false;
+    static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Memory card text")))->setUnicodeStringWrap(string);
+    mLastSelectedDevice = manager->mSelectedDevice;
+    setMenuHighlight();
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1percentage")));
+    text->setVisible(false);
+    char name[64];
+    for (int i = 1, slot = 0; i < 7; i++, slot++) {
+        sprintf(name, "player%d", i);
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        text->mStaticColour = D_004C66C8;
+        if (!manager->mpMemCard->HasFileName(slot) && !manager->mpMemCard->IsFileSlotDisabled(slot) &&
+            manager->mpMemCard->IsFormatted()) {
+            manager->mpMemCard->GetTitleString(slot, mTitle);
+            text->setUnicodeString(mTitle);
+            if (mScreenAction != 2 && !firstEmpty) {
+                firstEmpty = true;
+                text->setStatic(false);
+                text->setUseStaticColour(false);
+            } else {
+                text->setUseStaticColour(true);
+                text->setStatic(true);
+            }
+            sprintf(name, "date%d", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            text->setVisible(false);
+            sprintf(name, "time%d", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            text->setVisible(false);
+        } else if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            manager->mpMemCard->GetTitleString(slot, mTitle);
+            text->setUnicodeString(mTitle);
+            if (manager->mpMemCard->IsFileSlotDisabled(slot)) {
+                text->setStatic(true);
+                text->setUseStaticColour(true);
+            } else {
+                text->setStatic(false);
+                text->setUseStaticColour(false);
+            }
+            sprintf(name, "date%d", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            manager->mpMemCard->GetFileDate(slot, string);
+            text->setUnicodeString(string);
+            text->setVisible(true);
+            sprintf(name, "time%d", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            manager->mpMemCard->GetFileTime(slot, string);
+            text->setUnicodeString(string);
+            text->setVisible(true);
+        } else {
+            manager->mpMemCard->GetTitleString(slot, mTitle);
+            text->setUnicodeString(mTitle);
+            text->setUseStaticColour(true);
+            text->setStatic(true);
+            sprintf(name, "date%d", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            text->setVisible(false);
+            sprintf(name, "time%d", i);
+            text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            text->setVisible(false);
+        }
+    }
+    if (checkNextAvailableDevice(manager, manager->mSelectedDevice, true) == -1) {
+        mpScreen->getObjectByHashName(GetHashValue32("arrw_left"))->setVisible(false);
+    } else {
+        mpScreen->getObjectByHashName(GetHashValue32("arrw_left"))->setVisible(true);
+    }
+    if (checkNextAvailableDevice(manager, manager->mSelectedDevice, false) == -1) {
+        mpScreen->getObjectByHashName(GetHashValue32("arrw_right"))->setVisible(false);
+    } else {
+        mpScreen->getObjectByHashName(GetHashValue32("arrw_right"))->setVisible(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", displayOff__19cFEStateProfileLoad);
 #ifdef SKIP_ASM

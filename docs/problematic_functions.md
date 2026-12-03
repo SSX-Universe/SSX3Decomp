@@ -311,6 +311,10 @@ we are one instruction short. The PSP build tests the two bits separately, as th
 ifs, a switch, a local record pointer, two separate flag stores, bitfields, and inline predicates returning
 bool or int.
 
+## fe/festateprofile: displayOn__19cFEStateProfileLoad (99.36%)
+
+The same leftover as `cOVState_PROFILE::displayOn` (fe/ovstateprofile, 98.60%), whose loop has the same shape: retail sets `&mTitle` (s6) before the slot counter (s4 = 0) in the delay slot of the first `getObjectByHashName`, and ours sets them the other way round. Everything else matches. Tried: the counter order in the `for`, and moving `firstEmpty`, `name` and the string buffer. A fix for one should fix both.
+
 ## fe/fefullkeyboard: onGainTransition__14cKeyboardPopupb (96.05%)
 
 Same code and same size; only the registers differ. Retail keeps `this` in s0 and the constant 1 (mbTransistionDone,
