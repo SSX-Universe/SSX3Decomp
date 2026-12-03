@@ -75,6 +75,7 @@ public:
     void OPTS_Callback(tSndPlayCallback callback);
     void OPTS_ExternalVol(bool external);
     void OPTS_MapToMaxVol(int vol);
+    void OPTS_CloseOnEnd(bool close);
     // Sets mRadius, and mVanish to vanish, or to radius when vanish is negative (unnamed; _Unknown/OPTS_Radius).
     void OPTS_Radius(float radius, float vanish);
 
@@ -355,6 +356,11 @@ inline void cSndPlayOpts::OPTS_ExternalVol(bool external)
 inline void cSndPlayOpts::OPTS_MapToMaxVol(int vol)
 {
     mMapToMaxVol[mInst] = vol;
+}
+
+inline void cSndPlayOpts::OPTS_CloseOnEnd(bool close)
+{
+    mCloseOnEnd[mInst] = close;
 }
 
 #endif /* SOUND_SNDPLAYOPTS_H */
