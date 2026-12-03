@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,976 | 59.42% |
-| Partial | 310 | 2.05% |
-| Not started | 5,821 | 38.53% |
+| Matching | 8,986 | 59.48% |
+| Partial | 314 | 2.08% |
+| Not started | 5,807 | 38.44% |
 | **Total** | **15,107** | |
 
-Code matched: 1,560,740 of 3,330,616 bytes (46.86%).
+Code matched: 1,565,532 of 3,330,616 bytes (47.00%).
 
 ## Per-file summary
 
@@ -45,9 +45,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/musicsys` | 80 | 1 | 4 | 85 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `sound/ssxAudio` | 74 | 5 | 4 | 83 |
+| `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
 | `render/ps2graphicsman` | 68 | 7 | 55 | 130 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
-| `fe/festatenetchallenge` | 70 | 4 | 5 | 79 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
 | `fe/fememcard` | 66 | 0 | 1 | 67 |
 | `fe/festatenetconfig` | 63 | 3 | 0 | 66 |
@@ -117,22 +117,22 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldview` | 26 | 1 | 0 | 27 |
 | `online/lobbyman` | 23 | 3 | 186 | 212 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
+| `fe/ovstatehud` | 24 | 1 | 4 | 29 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `replay/replaysaveload` | 25 | 0 | 4 | 29 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
-| `fe/ovstatehud` | 23 | 1 | 5 | 29 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `intersect/tree` | 22 | 1 | 1 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
+| `animation/gameanimmap` | 21 | 1 | 0 | 22 |
 | `be/beintscore` | 22 | 0 | 1 | 23 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
 | `movie/ps2/ps2videodriver` | 21 | 0 | 4 | 25 |
 | `render/font` | 20 | 1 | 0 | 21 |
-| `animation/gameanimmap` | 20 | 0 | 2 | 22 |
 | `camera/camera` | 18 | 2 | 3 | 23 |
 | `network/commsystem` | 20 | 0 | 1 | 21 |
 | `object/crowdman3d` | 18 | 2 | 2 | 22 |
@@ -146,6 +146,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/boardpresscontrol` | 18 | 0 | 1 | 19 |
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
+| `camera/race/allspinchasealgo` | 17 | 1 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/race/racecontroller` | 18 | 0 | 1 | 19 |
 | `render/irradiance` | 17 | 1 | 5 | 23 |
@@ -163,7 +164,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
-| `camera/race/allspinchasealgo` | 15 | 1 | 2 | 18 |
 | `camera/trigger/cameratriggerlist` | 16 | 0 | 2 | 18 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
@@ -334,6 +334,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
 | `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
+| `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
@@ -343,6 +344,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/bxshadow` | 3 | 0 | 2 | 5 |
+| `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/playerlights` | 3 | 0 | 2 | 5 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `render/tube` | 3 | 0 | 0 | 3 |
@@ -368,7 +370,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
-| `worldpainter/worldpainterlayer` | 2 | 0 | 2 | 4 |
 | `_Unknown/AddToTail` | 1 | 0 | 0 | 1 |
 | `_Unknown/BXFILE_size` | 1 | 0 | 0 | 1 |
 | `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_35onconnect` | 1 | 0 | 0 | 1 |
@@ -23884,7 +23885,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/gameanimmap`
 
-20 matching, 0 partial, 2 not started (22 total)
+21 matching, 1 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23899,6 +23900,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderAnimBase::setFrameRateFactor(float)` | Matching | 100.00% | 8 |
 | `cRiderAnimBase::setGraftingMask(unsigned long)` | Matching | 100.00% | 8 |
 | `tUnknownAnimFlags::func_003159E8(int) const` | Matching | 100.00% | 24 |
+| `func_00315A00` | Matching | 100.00% | 32 |
+| `func_003150F8` | Partial | 97.83% | 1984 |
 | `cGameAnimMap::initMap` | Matching | 97.68% | 176 |
 | `cGameAnimMap::remSource(cAdfDataSource *)` | Matching | 97.03% | 136 |
 | `cGameAnimMap::lookupGAD(unsigned int)` | Matching | 96.15% | 104 |
@@ -25073,7 +25076,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/allspinchasealgo`
 
-15 matching, 1 partial, 2 not started (18 total)
+17 matching, 1 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25082,12 +25085,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSUPERPIPEChaseAlgorithm::getIdealPosition` | Matching | 99.99% | 360 |
 | `cSPOKEChaseAlgorithm::snap(int)` | Matching | 99.99% | 320 |
 | `cSUPERPIPEChaseAlgorithm::snap(int)` | Matching | 99.98% | 176 |
+| `cSPOKEChaseAlgorithm::getDesiredPosition(t4Vector const &)` | Matching | 99.97% | 584 |
 | `cSPOKEChaseAlgorithm::update` | Matching | 99.90% | 472 |
 | `cPOST_RACE_1ChaseAlgorithm::cPOST_RACE_1ChaseAlgorithm(cRiderCameraTarget *)` | Matching | 99.89% | 392 |
 | `cPOST_RACE_1ChaseAlgorithm::update` | Partial | 99.67% | 736 |
 | `cSUPERPIPEChaseAlgorithm::~cSUPERPIPEChaseAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cPOST_RACE_1ChaseAlgorithm::~cPOST_RACE_1ChaseAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cSUPERPIPEChaseAlgorithm::update` | Matching | 98.73% | 344 |
+| `cSPOKEChaseAlgorithm::getRiderPosition` | Matching | 97.96% | 200 |
 | `cSUPERPIPEChaseAlgorithm::getIdealTargetPos` | Matching | 97.06% | 136 |
 | `cSUPERPIPEChaseAlgorithm::cSUPERPIPEChaseAlgorithm(t4Vector const &, t4Vector const &)` | Matching | 95.77% | 104 |
 | `cSUPERPIPEChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
@@ -26240,7 +26245,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetchallenge`
 
-70 matching, 4 partial, 5 not started (79 total)
+71 matching, 7 partial, 1 not started (79 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26272,12 +26277,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChallengeReceivedPopup::func_001B0C08` | Matching | 99.26% | 296 |
 | `cFEStateChallengePopup::func_001AF688` | Matching | 99.25% | 160 |
 | `cFEStateChallengeReceivedPopup::onCreateScreen` | Matching | 99.16% | 592 |
+| `cFEStateChallengePopup::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 99.09% | 1104 |
 | `cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.03% | 600 |
 | `cFEStateChatRoom::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.99% | 568 |
 | `cFEStateOnlineCharacterSelect::func_001DE868(cUIState *)` | Matching | 98.91% | 184 |
 | `cFEStateChatRoom::func_001B35B0(cUIState *, unsigned int)` | Matching | 98.88% | 432 |
 | `cFEStateChatRoom::func_001DE868(cUIState *)` | Matching | 98.86% | 280 |
 | `func_001AFA60(cUIScreen*, void*)` | Matching | 98.80% | 808 |
+| `cFEStateChallengeReceivedPopup::onWidgetCreate(cUIThing *)` | Matching | 98.78% | 1000 |
 | `cFEStateOnlineCharacterSelect::func_001B1808` | Matching | 98.70% | 512 |
 | `cFEStateChatRoom::onCreateScreen` | Matching | 98.64% | 560 |
 | `cFEStateChallengePopup::func_001AE680` | Matching | 98.60% | 288 |
@@ -26290,6 +26297,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChallengePopup::func_001AF568` | Matching | 98.03% | 288 |
 | `cFEStateChatRoom::cFEStateChatRoom(cUIEngine *)` | Matching | 97.90% | 192 |
 | `cFEStateChallengePopup::func_001AF208(cUIThing *, bool)` | Matching | 97.88% | 472 |
+| `cFEStateChallengePopup::onWidgetCreate(cUIThing *)` | Partial | 97.83% | 1368 |
 | `cFEStateChallengeReceivedPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.60% | 168 |
 | `cFEStateChallengeReceivedPopup::func_001B0D30` | Matching | 97.50% | 224 |
 | `cFEStateOnlineCharacterSelect::func_001B1760(int)` | Matching | 97.38% | 168 |
@@ -26318,6 +26326,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChallengePopup::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateChallengeReceivedPopup::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateOnlineCharacterSelect::onUpdate` | Matching | 87.50% | 32 |
+| `cFEStateChallengePopup::func_001AEC60(bool)` | Partial | 87.36% | 1080 |
 
 ### `fe/festatenetconfig`
 
@@ -27117,7 +27126,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatehud`
 
-23 matching, 1 partial, 5 not started (29 total)
+24 matching, 1 partial, 4 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27131,6 +27140,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFont::textf(float, float, char const *, ...)` | Matching | 100.00% | 64 |
 | `cOVStateHUD1P::calcElemPosX(float, float, float, int, int, bool)` | Matching | 100.00% | 88 |
 | `cOVStateHUD1P::func_0021F338(cOVStateHUD1P::tHUDDef const *, int, int, t2Vector const *, t2Vector const *, float)` | Matching | 99.99% | 808 |
+| `cOVStateHUD1P::func_0021D1A0(float, float, float, cOVStateHUD1P::tHUDDef const *, char, int, cOVStateHUD1P::tBarConfig const *, tARGB const &, int, tRect *)` | Matching | 99.97% | 2048 |
 | `cOVStateHUD1P::func_0021EA00(tARGB const &, t2Vector &, float, float, float, float, float, float)` | Matching | 99.51% | 840 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine *, tOVStateEnum)` | Matching | 99.23% | 104 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(void)` | Matching | 99.17% | 96 |
@@ -29775,7 +29785,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/dmautil`
 
-0 matching, 0 partial, 3 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00371F98(void*, int)` | Matching | 98.44% | 256 |
+| `func_00371EA0(void*, int)` | Matching | 98.39% | 248 |
+| `func_00372098(int)` | Matching | 95.45% | 88 |
 
 ### `render/font`
 
@@ -33334,11 +33350,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/worldpainterlayer`
 
-2 matching, 0 partial, 2 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldPainterLayer::getQuadTreeContents(float, float) const` | Matching | 100.00% | 32 |
+| `func_002BB0E0` | Matching | 100.00% | 32 |
+| `func_002BAFB0` | Matching | 99.54% | 304 |
 | `cWorldPainterLayer::resolve` | Matching | 97.06% | 136 |
 
 ### `worldpainter/worldpainterman`
