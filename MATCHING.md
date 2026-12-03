@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,882 | 58.79% |
+| Matching | 8,883 | 58.80% |
 | Partial | 308 | 2.04% |
-| Not started | 5,917 | 39.17% |
+| Not started | 5,916 | 39.16% |
 | **Total** | **15,107** | |
 
-Code matched: 1,509,904 of 3,330,616 bytes (45.33%).
+Code matched: 1,510,232 of 3,330,616 bytes (45.34%).
 
 ## Per-file summary
 
@@ -1410,6 +1410,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00327BB0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003421A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003422E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351948` | 1 | 0 | 0 | 1 |
@@ -17940,7 +17941,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003421A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimTeeterNode::cAnimTeeterNode(int, tInstanceRecord *, tMakeAnimTeeterData const *)` | Matching | 98.72% | 328 |
 
 ### `_Unknown/func_003422E8`
 
