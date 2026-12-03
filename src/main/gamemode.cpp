@@ -1,5 +1,6 @@
 #include "common.h"
 #include <stdlib.h>
+#include <string.h>
 #include "main/gamemode.h"
 #include "main/gamemodeman.h"
 #include "replay/frameptr.h"
@@ -12,6 +13,7 @@
 #include "be/beintscore.h"
 #include "be/beintreward.h"
 #include "be/belibrary.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("main/gamemode", GMsrand__FUi);
 #ifdef SKIP_ASM
@@ -30,6 +32,80 @@ unsigned int GMrand()
 #endif
 
 INCLUDE_ASM("main/gamemode", getGM__12cGameModeMan);
+#ifdef SKIP_ASM
+// Makes the manager and its mode handlers the first time. Some handlers are made by repeated checks, as in the
+// PSP build (which repeats the freestyle one four times); a repeat only allocates if the one before failed.
+cGameModeMan* cGameModeMan::getGM()
+{
+    if (!instance) {
+        instance = new ("GameModeMan", 0, 0) cGameModeMan;
+        memset(aHandler, 0, sizeof(aHandler));
+        if (!aHandler[0]) {
+            aHandler[0] = new ("GM Handler", 0, 0) cGMFreestyleHandler;
+        }
+        if (!aHandler[0]) {
+            aHandler[0] = new ("GM Handler", 0, 0) cGMFreestyleHandler;
+        }
+        if (!aHandler[0]) {
+            aHandler[0] = new ("GM Handler", 0, 0) cGMFreestyleHandler;
+        }
+        if (!aHandler[1]) {
+            aHandler[1] = new ("GM Handler", 0, 0) cGMRaceHandler;
+        }
+        if (!aHandler[2]) {
+            aHandler[2] = new ("GM Handler", 0, 0) cGMFreerideHandler;
+        }
+        if (!aHandler[5]) {
+            aHandler[5] = new ("GM Handler", 0, 0) cGMRivalTimeHandler;
+        }
+        if (!aHandler[4]) {
+            aHandler[4] = new ("GM Handler", 0, 0) cGMTimeHandler;
+        }
+        if (!aHandler[4]) {
+            aHandler[4] = new ("GM Handler", 0, 0) cGMTimeHandler;
+        }
+        if (!aHandler[4]) {
+            aHandler[4] = new ("GM Handler", 0, 0) cGMTimeHandler;
+        }
+        if (!aHandler[6]) {
+            aHandler[6] = new ("GM Handler", 0, 0) cGMRivalPointHandler;
+        }
+        if (!aHandler[7]) {
+            aHandler[7] = new ("GM Handler", 0, 0) cGMPointHandler;
+        }
+        if (!aHandler[7]) {
+            aHandler[7] = new ("GM Handler", 0, 0) cGMPointHandler;
+        }
+        if (!aHandler[7]) {
+            aHandler[7] = new ("GM Handler", 0, 0) cGMPointHandler;
+        }
+        if (!aHandler[8]) {
+            aHandler[8] = new ("GM Handler", 0, 0) cGMMPRaceHandler;
+        }
+        if (!aHandler[9]) {
+            aHandler[9] = new ("GM Handler", 0, 0) cGMMPSlopeHandler;
+        }
+        if (!aHandler[9]) {
+            aHandler[9] = new ("GM Handler", 0, 0) cGMMPSlopeHandler;
+        }
+        if (!aHandler[9]) {
+            aHandler[9] = new ("GM Handler", 0, 0) cGMMPSlopeHandler;
+        }
+        if (!aHandler[5]) {
+            aHandler[5] = new ("GM Handler", 0, 0) cGMRivalTimeHandler;
+        }
+        if (!aHandler[6]) {
+            aHandler[6] = new ("GM Handler", 0, 0) cGMRivalPointHandler;
+        }
+        D_004A2C70 = instance;
+        instance->iCurrentGameEvent = -1;
+        instance->iHeatNum = 0;
+        instance->iCurrModeHandler = 0;
+        instance->bIsEventDone = false;
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("main/gamemode", purgeGM__12cGameModeMan);
 #ifdef SKIP_ASM
