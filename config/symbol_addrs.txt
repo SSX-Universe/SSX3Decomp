@@ -4143,6 +4143,7 @@ GMrand__Fv = 0x00237CD8; //type:func
 getGM__12cGameModeMan = 0x00237CF8; //type:func
 purgeGM__12cGameModeMan = 0x002380E8; //type:func
 initGameMode__12cGameModeMani = 0x00238160; //type:func
+func_002382B8__12cGameModeMani = 0x002382B8; //type:func
 restartHeat__12cGameModeMan = 0x002382D8; //type:func
 restorePreviousHeat__12cGameModeMan = 0x00238348; //type:func
 raceFinish__12cGameModeManiPC11tRiderStats = 0x00238358; //type:func
