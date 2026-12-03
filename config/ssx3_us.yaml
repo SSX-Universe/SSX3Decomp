@@ -722,7 +722,6 @@ segments:
       - [0x99af0, cpp, fe/festatecharequip]
       - [0x9d880, cpp, fe/feboltfilemanager]
       - [0x9f3d0, cpp, fe/ferider]
-      - [0xa02d0, cpp, editor/editor]
       - [0xa03e8, cpp, _Unknown/func_0019F3E8]  # needs to be sorted
       - [0xa0418, cpp, _Unknown/func_0019F418]  # needs to be sorted
       - [0xa0488, cpp, _Unknown/func_0019F488]  # needs to be sorted

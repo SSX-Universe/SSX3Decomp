@@ -57,6 +57,7 @@ public:
     void func_0019ED80();
     void render();
     void func_0019F138();
+    bool func_0019F2D0();
     void setPose(const tPose& pose);      // PSP name
     void setBoardPose(const tPose& pose); // PSP name
     void func_001A0358(); // clears mCustomized (else mSelected), telling cSSXAudio

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "animation/animmodel.h"
 #include "ai/rideranim.h"
 #include "fe/fereal.h"
 #include "be/be.h"
@@ -412,3 +413,26 @@ void cFERider::render()
 
 INCLUDE_ASM("fe/ferider", func_0019F138__8cFERider);
 
+// Unnamed (no PSP counterpart: the PSP inlines it): poses the model and sets mRiderIsPosed. With mAnimateBoard both
+// pose slots take mPose; otherwise the second takes mBoardPose and the board bones (mBoneMap[12], [13]) are reset.
+// setPose and setBoardPose call it. 96.93%: only the result register differs (see docs/problematic_functions.md).
+INCLUDE_ASM("fe/ferider", func_0019F2D0__8cFERider);
+#ifdef SKIP_ASM
+bool cFERider::func_0019F2D0()
+{
+    if (mAnimateBoard) {
+        tPose poses[2] = {mPose, mPose};
+        mpAnimModel->transform(poses);
+        mpAnimModel->buildSkelMatrices();
+    } else {
+        tPose poses[2] = {mPose, mBoardPose};
+        mpAnimModel->BoneOffset[mBoneMap[12]] = t4Vector::Origin;
+        static_cast<tquat*>(mpAnimModel->BoneQuaternion)[mBoneMap[12]] = tquat::Identity;
+        mpAnimModel->BoneOffset[mBoneMap[13]] = t4Vector::Origin;
+        static_cast<tquat*>(mpAnimModel->BoneQuaternion)[mBoneMap[13]] = tquat::Identity;
+        mpAnimModel->transform(poses);
+        mpAnimModel->buildSkelMatrices();
+    }
+    return mRiderIsPosed = true;
+}
+#endif

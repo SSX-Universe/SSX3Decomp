@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,071 | 60.05% |
-| Partial | 330 | 2.18% |
-| Not started | 5,706 | 37.77% |
+| Matching | 9,073 | 60.06% |
+| Partial | 331 | 2.19% |
+| Not started | 5,703 | 37.75% |
 | **Total** | **15,107** | |
 
-Code matched: 1,605,460 of 3,330,616 bytes (48.20%).
+Code matched: 1,605,556 of 3,330,616 bytes (48.21%).
 
 ## Per-file summary
 
@@ -199,6 +199,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnetwork` | 11 | 1 | 2 | 14 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/felocale` | 12 | 0 | 0 | 12 |
+| `fe/ferider` | 10 | 2 | 1 | 13 |
 | `intersect/worldsphere` | 10 | 2 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
@@ -208,7 +209,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
-| `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 11 | 0 | 1 | 12 |
@@ -978,6 +978,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001955B8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001955E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195600` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_0019F3E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F548` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A03C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A1CB8` | 1 | 0 | 0 | 1 |
@@ -8488,7 +8490,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0019F3E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::setPose(tPose const &)` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_0019F418`
 
@@ -8500,7 +8506,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0019F548`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::setBoardPose(tPose const &)` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_0019F578`
 
@@ -25659,10 +25669,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFieldSkip` | Matching | 95.42% | 96 |
 | `TagFieldDivider` | Matching | 74.50% | 16 |
 
-### `editor/editor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `fe/debugfe`
 
 52 matching, 1 partial, 0 not started (53 total)
@@ -26054,7 +26060,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ferider`
 
-10 matching, 1 partial, 1 not started (12 total)
+10 matching, 2 partial, 1 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26069,6 +26075,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERider::render` | Matching | 98.70% | 688 |
 | `cFERider::cancelAllFiles` | Matching | 98.50% | 280 |
 | `cFERider::purge` | Matching | 98.00% | 200 |
+| `cFERider::func_0019F2D0` | Partial | 96.93% | 280 |
 
 ### `fe/fesound`
 

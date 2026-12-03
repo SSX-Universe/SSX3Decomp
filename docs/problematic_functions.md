@@ -1534,3 +1534,13 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
   (98.28%), a ternary for the stuck velocity (95.47%). The PSP keeps getFront() in a const reference and copies
   Inorm*into into a named vector (kept here).
 
+
+## fe/ferider: `func_0019F2D0__8cFERider` (96.93%)
+
+Same instructions and frame. Retail sets the result 1 in v0 in each branch and stores that register to mRiderIsPosed
+(`sw v0, 0x14`), returning it; ours builds the constant in v1 for the store and again in v0 for the return. Tried
+`return mRiderIsPosed = true`, a shared `bool posed` local stored and returned, `return mRiderIsPosed` after the store,
+an int return type, and a per-branch result local (79%: GCC then cross-jumps the two branches). The pose arrays must be
+aggregate-initialised (`tPose poses[2] = {...}`); a default-constructed array adds tPose's empty constructor loop.
+This was named cEditor::updateRiderAtCursor (and split as editor/editor); the PSP function of that name calls rider
+methods, and every caller here is a cFERider method, so it is a cFERider placeholder in fe/ferider.
