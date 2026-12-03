@@ -808,15 +808,6 @@ handlers func_003825F8/func_00382688 drive the same state words); the real decla
 Same behaviour and the same shape as cSplineModifier::updateIntersectInfo (above), per node of the copy that was hit.
 The only difference: the two stores that copy the rotated spin vector (to sp+0x20 and sp+0x10) are in the other order.
 Tried: the rotated vector in its own local (98.22%), a copy into a spin local (99.87%), offset declared early (99.14%).
-## camera/race/racealgorithms: `updatePitchBlending__21cLookAtChaseAlgorithmffff` (99.1%)
-
-99.1% since vector.h's operator- became non-volatile with a "memory" clobber (95.44% before). The notes below are from the 95.44% version.
-
-Same instructions and stack layout; only the float register allocation differs. Retail keeps the chosen max angle in fs2,
-the shared 1.0f in fs1 and the old Pitch in fs3. Ours uses fs1, fs3 and fs2, which also moves the `a0`/`a1` setup for the
-first calcLookVectorFromPitchAndHeading call.
-Tried: int or bool `up`, ternaries (92%), the declaration and assignment order, the old Pitch declared first, the limit
-computed early (90%), the blend terms reversed, the clamp as its own inline (94.4%), and the angle inline vs. written out.
 ## ai/rider: `updateFinishTest__6cRider` (98.98%)
 
 All instructions match. The only difference is the libfunc name for the float to unsigned conversion in

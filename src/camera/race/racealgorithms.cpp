@@ -104,7 +104,8 @@ static inline float angleInRadians(const t4Vector& a, const t4Vector& b)
         return 0.0f;
     }
     float c = (a * b) / len;
-    return 1.5707964f - EA::Math::fASin(-1.0f <= c ? EA::Math::fMin(c, 1.0f) : -1.0f);
+    // c <? 1.0f rather than EA::Math::fMin: retail allocates the shared 1.0f like a plain min (updatePitchBlending).
+    return 1.5707964f - EA::Math::fASin(-1.0f <= c ? c <? 1.0f : -1.0f);
 }
 
 #endif
@@ -1125,7 +1126,6 @@ void cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool snap)
 
 INCLUDE_ASM("camera/race/racealgorithms", updatePitchBlending__21cLookAtChaseAlgorithmffff);
 #ifdef SKIP_ASM
-// 95.44%: float register allocation only (see docs/problematic_functions.md).
 // Eases Pitch toward its last value, using the up or the down smoothness. When the camera turns further than the
 // allowed angle from where it looked at its target, the blend is weakened so it can catch up. The camera target is
 // then moved to the point on the new look line nearest the rider.
