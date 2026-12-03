@@ -1,12 +1,244 @@
 #include "common.h"
+#include "eamath.h"
+#include "visualfx/lensfx.h"
+#include "visualfx/renderstateman.h"
+#include "render/graphicsman.h"
+
+// The flare colours (bss, unnamed; set up by the static initialiser func_002F6B88).
+extern tARGB D_004FAB80;
+extern tARGB D_004FABA0;
+extern tARGB D_004FABC0;
+extern tARGB D_004FABE0;
+extern tARGB D_004FAC00;
+extern tARGB D_004FAC20;
+extern tARGB D_004FAC40;
+extern tARGB D_004FAC60;
+extern tARGB D_004FAC80;
 
 INCLUDE_ASM("visualfx/sunfx", __8cSunHalo);
+#ifdef SKIP_ASM
+cSunHalo::cSunHalo()
+{
+    mfOcclude = 0.0f;
+    mbRequestZSample = 0;
+    mbOnScreen = 0;
+    InitLens();
+}
+#endif
 
-INCLUDE_ASM("visualfx/sunfx", func_002F43E0);
+INCLUDE_ASM("visualfx/sunfx", InitLens__8cSunHalo);
+#ifdef SKIP_ASM
+// Sets up the nine flares.
+void cSunHalo::InitLens()
+{
+    mNumLens = 0;
 
-INCLUDE_ASM("visualfx/sunfx", func_002F4690);
+    mSunLens[0].mType = 1;
+    mSunLens[0].mPosition = 1.3f;
+    mSunLens[0].mScale = 0.04f;
+    mSunLens[0].mColor = D_004FAB80;
+    mNumLens++;
+
+    mSunLens[1].mType = 3;
+    mSunLens[1].mPosition = 0.5954133f;
+    mSunLens[1].mScale = 0.03453768f;
+    mSunLens[1].mColor = D_004FABA0;
+    mNumLens++;
+
+    mSunLens[2].mType = 0;
+    mSunLens[2].mPosition = 0.5f;
+    mSunLens[2].mScale = 0.2f;
+    mSunLens[2].mColor = D_004FABC0;
+    mNumLens++;
+
+    mSunLens[3].mType = 2;
+    mSunLens[3].mPosition = 0.2f;
+    mSunLens[3].mScale = 0.02507705f;
+    mSunLens[3].mColor = D_004FABE0;
+    mNumLens++;
+
+    mSunLens[4].mType = 0;
+    mSunLens[4].mPosition = 0.0f;
+    mSunLens[4].mScale = 0.04f;
+    mSunLens[4].mColor = D_004FAC00;
+    mNumLens++;
+
+    mSunLens[5].mType = 0;
+    mSunLens[5].mPosition = -0.5141516f;
+    mSunLens[5].mScale = 0.06998096f;
+    mSunLens[5].mColor = D_004FAC20;
+    mNumLens++;
+
+    mSunLens[6].mType = 1;
+    mSunLens[6].mPosition = -0.40145567f;
+    mSunLens[6].mScale = 0.03011895f;
+    mSunLens[6].mColor = D_004FAC40;
+    mNumLens++;
+
+    mSunLens[7].mType = 3;
+    mSunLens[7].mPosition = -0.61608493f;
+    mSunLens[7].mScale = 0.04f;
+    mSunLens[7].mColor = D_004FAC60;
+    mNumLens++;
+
+    mSunLens[8].mType = 1;
+    mSunLens[8].mPosition = -1.0f;
+    mSunLens[8].mScale = 0.02068922f;
+    mSunLens[8].mColor = D_004FAC80;
+    mNumLens++;
+}
+#endif
+
+INCLUDE_ASM("visualfx/sunfx", RenderLens__8cSunHaloR9tViewInfo);
+#ifdef SKIP_ASM
+// Draws the flares along the line from the screen centre through the sun, each from one quarter of the flare
+// texture, faded by the occlusion and the lens intensity.
+void cSunHalo::RenderLens(tViewInfo& viewInfo)
+{
+    t2Vector center(cGraphicsMan::TheGraphicsMan->GetScreenWidth() * 0.5f,
+                    cGraphicsMan::TheGraphicsMan->GetScreenHeight() * 0.5f);
+    t2Vector screen(mScreenPosition);
+    t2Vector dir = screen - center;
+    cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(45), 0);
+    for (int i = 0; i < mNumLens; i++) {
+        t2Vector pos = center + dir * mSunLens[i].mPosition;
+        tARGB colour(mSunLens[i].mColor);
+        colour.A *= mfOcclude * cRenderStateMan::LensIntensity(eRSCamera0);
+        t2Vector uv0;
+        t2Vector uv1;
+        switch (mSunLens[i].mType) {
+        case 0:
+            uv0 = t2Vector(0.0f, 0.0f);
+            uv1 = t2Vector(0.5f, 0.5f);
+            break;
+        case 1:
+            uv0 = t2Vector(0.5f, 0.0f);
+            uv1 = t2Vector(1.0f, 0.5f);
+            break;
+        case 2:
+            uv0 = t2Vector(0.0f, 0.5f);
+            uv1 = t2Vector(0.5f, 1.0f);
+            break;
+        case 3:
+            uv0 = t2Vector(0.5f, 0.5f);
+            uv1 = t2Vector(1.0f, 1.0f);
+            break;
+        default:
+            uv0 = t2Vector(0.0f, 0.0f);
+            uv1 = t2Vector(0.5f, 1.0f);
+            break;
+        }
+        t2Vector size(mSunLens[i].mScale * 300.0f, mSunLens[i].mScale * 300.0f);
+        cGraphicsMan::TheGraphicsMan->DrawSprite(t4Vector(pos, 0.0f, 1.0f), size, uv0, uv1, colour);
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/sunfx", Render__8cSunHaloR9tViewInfoi);
+#ifdef SKIP_ASM
+// Draws the sun sprite in the view's sun colour, faded by the occlusion, in screen space, then its flares.
+void cSunHalo::Render(tViewInfo& viewInfo, int view)
+{
+    if (!mbOnScreen) {
+        return;
+    }
+    eRenderStateQueryId id = view == 0 ? eRSCamera0 : eRSCamera1;
+    tARGB colour;
+    colour = tARGB(1.0f, cRenderStateMan::SunColorR(id), cRenderStateMan::SunColorG(id),
+                   cRenderStateMan::SunColorB(id));
+    colour.A *= mfOcclude * cRenderStateMan::SunIntensity(id);
+    float radius = cRenderStateMan::SunRadius(id);
+    int type = cRenderStateMan::SunType(id);
+    if (radius == 1.0f) {
+        radius = 320.0f;
+    }
+    if (colour.A <= 0.0f) {
+        return;
+    }
+    cGraphicsMan* graphics = D_004A5B80;
+    graphics->PushDrawState();
+    graphics->SetDefaultDrawState();
+    graphics->PushViewport();
+    graphics->SetViewportOrthographic(viewInfo.mViewRect.X, viewInfo.mViewRect.Y, viewInfo.mViewRect.W,
+                                      viewInfo.mViewRect.H, 0.0f, 1.0f, true, false);
+    graphics->PushView();
+    graphics->SetView(t4Matrix::Identity);
+    graphics->SetDepthMask(1);
+    graphics->SetPixelTest(2, 0, 0x14);
+    graphics->SetAlphaSort(0, 0);
+    graphics->SetBlendMode(7);
+    graphics->SetDrawLayer(8);
+    graphics->SetTexture(graphics->getEffectTexMap(type + 51), 0);
+    t4Vector position(mScreenPosition.x, mScreenPosition.y, 0.0f, 1.0f);
+    graphics->DrawSprite(position, t2Vector(radius, radius), t2Vector(0.0f, 0.0f), t2Vector(1.0f, 1.0f), colour);
+    RenderLens(viewInfo);
+    graphics->PopDrawState();
+    graphics->PopView();
+    graphics->PopViewport();
+}
+#endif
 
 INCLUDE_ASM("visualfx/sunfx", Process__8cSunHaloR9tViewInfoi);
-
+#ifdef SKIP_ASM
+// Places the sun far along the view's sun direction from the camera and projects it: off screen, the halo is
+// hidden; on screen, it asks for a Z buffer sample around the sun's screen position.
+void cSunHalo::Process(tViewInfo& viewInfo, int view)
+{
+    cGraphicsMan* graphics = D_004A5B80;
+    if (cRenderStateMan::SunType(eRSCamera0) == -1) {
+        mbOnScreen = 0;
+        mbRequestZSample = 0;
+        return;
+    }
+    float distance = viewInfo.mZFar - 500.0f;
+    eRenderStateQueryId id = view == 0 ? eRSCamera0 : eRSCamera1;
+    float yaw = deg2rad(cRenderStateMan::SunYawOffset(id));
+    float pitch = deg2rad(cRenderStateMan::SunPitchOffset(id));
+    float sinYaw;
+    float cosYaw;
+    float sinPitch;
+    float cosPitch;
+    if (yaw == 0.0f && pitch == 0.0f) {
+        EA::Math::fSinCos(deg2rad(107.0f), sinYaw, cosYaw);
+        EA::Math::fSinCos(deg2rad(16.0f), sinPitch, cosPitch);
+    } else {
+        EA::Math::fSinCos(yaw, sinYaw, cosYaw);
+        EA::Math::fSinCos(pitch, sinPitch, cosPitch);
+    }
+    t4Vector camPos = -viewInfo.mViewMat.getOffset();
+    // The camera position: the PSP's t4vect::operator*(const t4mat&), each component the dot product with one
+    // matrix row (on the FPU; vector.h has no helper for it yet).
+    const t4Matrix& m = viewInfo.mViewMat;
+    t4Vector result = camPos;
+    result.x = camPos.x * m.Unknown00[0][0] + camPos.y * m.Unknown00[0][1] + camPos.z * m.Unknown00[0][2]
+        + camPos.w * m.Unknown00[0][3];
+    result.y = camPos.x * m.Unknown00[1][0] + camPos.y * m.Unknown00[1][1] + camPos.z * m.Unknown00[1][2]
+        + camPos.w * m.Unknown00[1][3];
+    result.z = camPos.x * m.Unknown00[2][0] + camPos.y * m.Unknown00[2][1] + camPos.z * m.Unknown00[2][2]
+        + camPos.w * m.Unknown00[2][3];
+    result.w = camPos.x * m.Unknown00[3][0] + camPos.y * m.Unknown00[3][1] + camPos.z * m.Unknown00[3][2]
+        + camPos.w * m.Unknown00[3][3];
+    camPos = result;
+    camPos.w = 1.0f;
+    t4Vector sunPos(cosYaw * cosPitch, sinYaw * cosPitch, sinPitch, 0.0f);
+    sunPos *= distance;
+    sunPos += camPos;
+    if (graphics->GetOutCode(sunPos)) {
+        mbOnScreen = 0;
+        mbRequestZSample = 0;
+        mfOcclude = 0.0f;
+        return;
+    }
+    mbOnScreen = 1;
+    mbRequestZSample = 1;
+    mScreenPosition = graphics->GetScreenCoord(sunPos);
+    mZRect.X = mScreenPosition.x - 8.0f;
+    mZRect.Y = mScreenPosition.y - 8.0f;
+    mZRect.W = 16.0f;
+    mZRect.H = 16.0f;
+    mZSRect = mZRect;
+    mZSRect.X = bracket(0.0f, mZSRect.X, viewInfo.mViewRect.X + viewInfo.mViewRect.W - 16.0f);
+    mZSRect.Y = bracket(0.0f, mZSRect.Y, viewInfo.mViewRect.X + viewInfo.mViewRect.H - 16.0f); // retail adds X here
+    mZDist = mScreenPosition.z;
+}
+#endif
