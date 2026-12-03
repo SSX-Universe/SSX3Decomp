@@ -8,7 +8,30 @@
 #include "fe/fadescreen.h"
 #include "main/gamestate.h"
 
-class FrustumIntersector;
+struct tHaloRecord;
+
+// What the camera frustum contains (PSP name and members; the PS2 layout is 0x40 shorter before the halo lists).
+// Only the light halo lists are declared; the cells, instances, patches and fog volumes come before them.
+class FrustumIntersector {
+public:
+    // PSP names; inline on the PS2.
+    tHaloRecord* const* gethalorecordsinside(int& count) const
+    {
+        count = numlighthalosinside;
+        return lighthalosinside;
+    }
+    tHaloRecord* const* gethalorecordscrossing(int& count) const
+    {
+        count = numlighthaloscrossing;
+        return lighthaloscrossing;
+    }
+
+    /* 0x0000 */ char Unknown0000[0x7BC0];
+    /* 0x7BC0 */ int numlighthalosinside;
+    /* 0x7BC4 */ tHaloRecord* lighthalosinside[256];
+    /* 0x7FC4 */ int numlighthaloscrossing;
+    /* 0x7FC8 */ tHaloRecord* lighthaloscrossing[128];
+};
 
 class cFlagManager;
 class cFont;
