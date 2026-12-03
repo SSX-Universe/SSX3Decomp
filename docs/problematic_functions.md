@@ -69,7 +69,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | intersect/overlaplist | `getpatchesandinstances__12cOverlapListRC9tBoundBox` | 99.99% | equivalent | Same code; only the stack slots of four spilled octant addresses are rotated (retail 0x28-0x34, ours starts at 0x34) |
 | intersect/overlaplist | `staticObjectIntersect__12cOverlapListR19cWorldIntersectTypeP14tIntersectInfoib` | 96.01% | equivalent | Registers of flags, info and max are rotated (retail s7/s6/s5). Tried: a ternary, flags before count, unsigned flags, flags set inside the loop or in the call |
 | intersect/overlaplist | `terrainIntersect__12cOverlapListR19cWorldIntersectTypeP14tIntersectInfoiP8tIntHint` | 99.42% | equivalent | Only the registers of info and &t4Vector::Zero are swapped (s7/s8). Tried: a walking output pointer, a per-hit reference and a per-hit pointer |
-| main/memcard | `func_0023E8A0__17cMCOverlayManagerb` | 95.90% | equivalent | The no-card state test: retail uses `xori`/`beqz`, ours `li`/`beq` (same pattern as managerDeviceSelectUpdate) |
 | main/memcard | `OnHighlightNextDevice__17cMCOverlayManager` | 97.44% | equivalent | The `mMaxDevices == -1` early return: retail branches to the shared epilogue, ours restores s0 in the delay slot. Tried for(;;)/while(true), operand order of the final compare |
 | main/memcard | `OnHighlightPrevDevice__17cMCOverlayManager` | 93.59% | equivalent | Loop entry: retail jumps into the loop with `s2 = 1` set in the branch delay slot; ours sets s2 before. Same attempts as OnHighlightNextDevice |
 | fe/festatebigradio | `updateButtonsText__19cFEStateRequestLinei` | 97.53% | equivalent | Only the owned-song branch: retail copies the 64-bit playlist into a0 for the later selected test and uses v1 for the mask, ours keeps one register (one instruction fewer). Tried (7): nested ifs, the selected or only test in a local first, a playlist local, the add case first |
@@ -132,6 +131,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | sound/asyncsys | `ASYNCSYS_Cancel__9cAsyncSysi` | 95.84% | equivalent | Register choice only in the pop/push pairs that rotate a kept request: retail loads Head into v1 and keeps copies of Head and Tail in a0/a1 across the pop, ours loads Head into v0 (7 fewer moves). Tried: Push(Pop()) nesting, a local per queue, one reused local, the written-out pop, the inverted handle test, a counting-down loop (the counting-up loop fixed the Used() part) |
 | sound/asyncsys | `ASYNCSYS_Update__9cAsyncSys` | 95.73% | equivalent | Block placement: retail puts the memory-type-1 DoCancel after the shared queue-pop tail and the type-0/2 one before the type-1 block, and sets the null buffer argument earlier on the error path. Tried: a status switch (88%), status < 0 / <= 0 tests, a combined test, an if/else around the success path |
 | sound/crowdsys | `func_002A5D08__21tUnknownCrowdInstanceR12cSndPlayOptsi` | 98.69% | equivalent | Only the first entry search (the shared-sound loop): retail keeps the j < 3 counter plus three induction registers, ours strength-reduces it to an end-pointer compare like the second loop. Tried: j outside the loop, a while loop, j <= 2, a 1-based loop (97.41%), an entry pointer local (94.16%), storing the slot first (94.53%), j = 3 instead of break |
+| online/lobbyman | `func_00261460__8BuddyMan` | 86.67% | equivalent | Only the final set: retail does `addiu v1, zero, 1; movz v1, zero, v0` for the UnknownE0 test, ours `sltu v1, zero, v0` (one instruction shorter). The value-bool form gives retail's xori/beqz UnknownD8 test. Tried (12): `result = E0 != 0`, `if (E0) result = true`, a ternary, if/else, set-then-clear, an int result, a bool local for E0, early returns, `C8 && !d8 && E0` returns (with and without the bool local), and `result = !d8 && E0` |
 
 <!--
 Template for the details section of an entry:
@@ -705,8 +705,8 @@ gap after the clear__10cPopupInfo call. Tried: swapping the if/else (25.61%).
 ## online/lobbyman: `func_0025B800__8LobbyMan` (94.22%)
 
 Same calls and stores; retail stores Unknown00 in both branches (a beql delay slot) and then 0x8 and 0xC, ours 0xC
-first. Not retried. (`BuddyMan::func_00261460` was left without C++: retail tests UnknownD8 with xori/beqz, ours
-with li/beq, the same pattern as managerDeviceSelectUpdate; three tries, 35%.)
+first. Not retried. (`BuddyMan::func_00261460` now has C++ at 86.67%: see its table row. Its xori/beqz test is
+solved with the value-bool form that matched managerDeviceSelectUpdate.)
 
 ## sound/speechsys: `func_002B1458__17tUnknownSpeechSysiiiifib` (59.66%)
 
@@ -1316,12 +1316,6 @@ pose->matrix(SkelMatrices[bone]) matches. Retail then scales SkelMatrices[bone] 
 into SkelMatricesScaled[bone]; t4Matrix::scale returns a temporary, so ours adds the copy (lqc2/sqc2 x4) and a
 bigger frame. Needs an in-place form of the scale (the PSP name isn't known) or return-value elision into the
 array element.
-
-## main/memcard: `func_0023E8A0__17cMCOverlayManagerb` (95.90%)
-Same calls, tests and states as retail. Retail tests the no-card state as `xori v0, state, 4; beqz v0` right after the
-IsWrongDevice test (the same pattern as managerDeviceSelectUpdate above); ours loads 4 into a register and uses beq.
-Tried: `!=` with a nested SetState, `==` with an early return, `mState ^ 4`, and int/unsigned casts of the compare
-(all 95.90%).
 
 ## fe/ovstateeventresults: cUnknownOVState473E00/473D28 `onWidgetMenu` (88.12%) and `handleEvent` (91.67%)
 onWidgetMenu: same instructions, v0/v1 swapped around the `movz`. Tried `?:` (76%), a result local (88%), early
