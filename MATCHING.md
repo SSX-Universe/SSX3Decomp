@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,089 | 60.16% |
+| Matching | 9,090 | 60.17% |
 | Partial | 331 | 2.19% |
-| Not started | 5,687 | 37.64% |
+| Not started | 5,686 | 37.64% |
 | **Total** | **15,107** | |
 
-Code matched: 1,607,388 of 3,330,616 bytes (48.26%).
+Code matched: 1,607,604 of 3,330,616 bytes (48.27%).
 
 ## Per-file summary
 
@@ -991,6 +991,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001A33A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001A34B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D5038` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D5078` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D50E0` | 1 | 0 | 0 | 1 |
@@ -8586,7 +8587,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001A34B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_001A34B8()` | Matching | 98.15% | 216 |
 
 ### `_Unknown/func_001D5038`
 
