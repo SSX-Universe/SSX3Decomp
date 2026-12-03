@@ -30,6 +30,19 @@ void func_00155AA8() {}
 #endif
 
 INCLUDE_ASM("be/beintaggression", func_00155AB0__22cBEAggressionInterfaceii);
+#ifdef SKIP_ASM
+// The aggression state of victim's character toward attacker's: always 2 for the race rival.
+int cBEAggressionInterface::func_00155AB0(int attacker, int victim)
+{
+    int profile = cBELibrary::getProfileIndex(victim);
+    int attackerCharacter = cBELibrary::getCharacterID(attacker);
+    int victimCharacter = cBELibrary::getCharacterID(victim);
+    if (cBENewRaceInterface::getThis()->getRival() == attackerCharacter) {
+        return 2;
+    }
+    return cBELibrary::profileLib[profile][victimCharacter].mAggression[attackerCharacter].aggState;
+}
+#endif
 
 INCLUDE_ASM("be/beintaggression", getAggression__22cBEAggressionInterfaceii);
 #ifdef SKIP_ASM
@@ -121,4 +134,62 @@ void cBEAggressionInterface::applyAggression(int attacker, int victim, eBEAggBeh
 #endif
 
 INCLUDE_ASM("be/beintaggression", regressAggression__22cBEAggressionInterface);
+#ifdef SKIP_ASM
+// Cools every rider's aggression toward each character by three points and recomputes the level, which the
+// state limits.
+void cBEAggressionInterface::regressAggression()
+{
+    for (int rider = 0; rider < cBELibrary::raceDB.iNumberRiders; rider++) {
+        int profile = cBELibrary::getProfileIndex(rider);
+        for (int other = 0; other < 10; other++) {
+            int character = cBELibrary::getCharacterID(rider);
+            int tick = cBELibrary::profileLib[profile][character].mAggression[other].tick - 3;
+            int state = cBELibrary::profileLib[profile][character].mAggression[other].aggState;
+            if (tick < 0) {
+                tick = 0;
+            }
+            int level = tick / 5;
+            if (cBELibrary::raceDB.cGamePath == 0) {
+                func_001E2A08(other, tick);
+            }
+            switch (state) {
+            case 0:
+                if (level >= 3) {
+                    level = 2;
+                    tick = 10;
+                }
+                break;
+            case 1:
+                if (level >= 4) {
+                    level = 2;
+                    tick = 10;
+                    state = 3;
+                }
+                break;
+            case 2:
+                if (level <= 0) {
+                    level = 1;
+                } else if (level >= 4) {
+                    level = 3;
+                    tick = 15;
+                }
+                break;
+            case 3:
+                if (level == 0) {
+                    state = 1;
+                    level = 3;
+                    tick = 15;
+                } else if (level >= 5) {
+                    level = 4;
+                    tick = 20;
+                }
+                break;
+            }
+            cBELibrary::profileLib[profile][character].mAggression[other].aggState = state;
+            cBELibrary::profileLib[profile][character].mAggression[other].tick = tick;
+            cBELibrary::profileLib[profile][character].mAggression[other].aggLevel = level;
+        }
+    }
+}
+#endif
 
