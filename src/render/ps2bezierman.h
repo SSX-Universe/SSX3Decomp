@@ -68,6 +68,7 @@ public:
 
     /* 0x0008 */ char Unknown008[0x8];
     /* 0x0010 */ tUnknownBezierCache mCache;
+    /* 0x0330 */ char Unknown330[0xC];
     /* 0x033C */ float mNearLODcm;
     /* 0x0340 */ float mFarLODcm;
     /* 0x0344 */ bool mWireModeEnabled;

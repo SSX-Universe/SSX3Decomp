@@ -16,6 +16,133 @@ tUnknownBezierCache::tUnknownBezierCache()
 #endif
 
 INCLUDE_ASM("render/beziercache", func_00372B78__19tUnknownBezierCacheiiiiii);
+#ifdef SKIP_ASM
+// Allocates the tables for numN entries and blocksN normal blocks per level (4x4, 6x6 and 8x8 grids), frees every
+// entry and block, and fills the curve parameter rows.
+void tUnknownBezierCache::func_00372B78(int num0, int num1, int num2, int blocks0, int blocks1, int blocks2)
+{
+    float u;
+    Unknown000[0] = num0;
+    Unknown000[1] = num1;
+    Unknown000[2] = num2;
+    Unknown00C[0] = new ("4x4CacheRecord", 0, 0) char[num0 * sizeof(tUnknownBezierCacheEntry)];
+    Unknown00C[1] = new ("6x6CacheRecord", 0, 0) char[num1 * sizeof(tUnknownBezierCacheEntry)];
+    Unknown00C[2] = new ("8x8CacheRecord", 0, 0) char[num2 * sizeof(tUnknownBezierCacheEntry)];
+    Unknown018[0] = reinterpret_cast<tUnknownBezierCacheEntry*>(Unknown00C[0]);
+    Unknown018[1] = reinterpret_cast<tUnknownBezierCacheEntry*>(Unknown00C[1]);
+    Unknown018[2] = reinterpret_cast<tUnknownBezierCacheEntry*>(Unknown00C[2]);
+    MEM_fill(Unknown00C[0], 0, num0 * sizeof(tUnknownBezierCacheEntry));
+    MEM_fill(Unknown00C[1], 0, num1 * sizeof(tUnknownBezierCacheEntry));
+    MEM_fill(Unknown00C[2], 0, num2 * sizeof(tUnknownBezierCacheEntry));
+
+    Unknown024[0] = new ("4x4FreeList", 0, 0) int[num0];
+    Unknown024[1] = new ("6x6FreeList", 0, 0) int[num1];
+    Unknown024[2] = new ("8x8FreeList", 0, 0) int[num2];
+    Unknown030[0] = Unknown024[0];
+    Unknown030[1] = Unknown024[1];
+    Unknown030[2] = Unknown024[2];
+    Unknown03C[0] = 0;
+    Unknown03C[1] = 0;
+    Unknown03C[2] = 0;
+    for (int i = 0; i < num0; i++) {
+        Unknown030[0][Unknown03C[0]++] = i;
+    }
+    for (int i = 0; i < num1; i++) {
+        Unknown030[1][Unknown03C[1]++] = i;
+    }
+    for (int i = 0; i < num2; i++) {
+        Unknown030[2][Unknown03C[2]++] = i;
+    }
+
+    Unknown048[0] = (new ("4x4PosCache", 0, 0) tUnknownBezierGrid<t3Vector, 4>[num0])->V[0];
+    Unknown048[1] = (new ("6x6PosCache", 0, 0) tUnknownBezierGrid<t3Vector, 6>[num1])->V[0];
+    Unknown048[2] = (new ("8x8PosCache", 0, 0) tUnknownBezierGrid<t3Vector, 8>[num2])->V[0];
+    Unknown054[0] = (new ("4x4UVCache", 0, 0) tUnknownBezierGrid<t2Vector, 4>[num0])->V[0];
+    Unknown054[1] = (new ("6x6UVCache", 0, 0) tUnknownBezierGrid<t2Vector, 6>[num1])->V[0];
+    Unknown054[2] = (new ("8x8UVCache", 0, 0) tUnknownBezierGrid<t2Vector, 8>[num2])->V[0];
+    Unknown060[0] = (new ("4x4LMUVCache", 0, 0) tUnknownBezierGrid<t2Vector, 4>[num0])->V[0];
+    Unknown060[1] = (new ("6x6LMUVCache", 0, 0) tUnknownBezierGrid<t2Vector, 6>[num1])->V[0];
+    Unknown060[2] = (new ("8x8LMUVCache", 0, 0) tUnknownBezierGrid<t2Vector, 8>[num2])->V[0];
+
+    for (int i = 0; i < 4; i++) {
+        u = i * (1.0f / 3.0f);
+        Unknown070[i] = t4Vector(u * u * u, u * u, u, 1.0f);
+    }
+    for (int i = 0; i < 6; i++) {
+        u = i * (1.0f / 5.0f);
+        Unknown0B0[i] = t4Vector(u * u * u, u * u, u, 1.0f);
+    }
+    for (int i = 0; i < 8; i++) {
+        u = i * (1.0f / 7.0f);
+        Unknown110[i] = t4Vector(u * u * u, u * u, u, 1.0f);
+    }
+    Unknown190[0] = Unknown070;
+    Unknown190[1] = Unknown0B0;
+    Unknown190[2] = Unknown110;
+    Unknown19C[0] = 4;
+    Unknown19C[1] = 6;
+    Unknown19C[2] = 8;
+    Unknown1A8[0] = blocks0;
+    Unknown1A8[1] = blocks1;
+    Unknown1A8[2] = blocks2;
+
+    for (int level = 0; level < 3; level++) {
+        for (int i = 0; i < Unknown000[level]; i++) {
+            Unknown018[level][i].Unknown8 = -1;
+        }
+    }
+
+    if (blocks0 > 0) {
+        Unknown1B4[0] = (new ("4x4NrmCache", 0, 0) tUnknownBezierGrid<t3Vector, 4>[blocks0])->V[0];
+    }
+    if (blocks1 > 0) {
+        Unknown1B4[1] = (new ("6x6NrmCache", 0, 0) tUnknownBezierGrid<t3Vector, 6>[blocks1])->V[0];
+    }
+    if (blocks2 > 0) {
+        Unknown1B4[2] = (new ("8x8NrmCache", 0, 0) tUnknownBezierGrid<t3Vector, 8>[blocks2])->V[0];
+    }
+    if (blocks0 > 0) {
+        Unknown1C0[0] = new ("4x4FreeNrmList", 0, 0) int[blocks0];
+    }
+    if (blocks1 > 0) {
+        Unknown1C0[1] = new ("6x6FreeNrmList", 0, 0) int[blocks1];
+    }
+    if (blocks2 > 0) {
+        Unknown1C0[2] = new ("8x8FreeNrmList", 0, 0) int[blocks2];
+    }
+    Unknown1CC[0] = Unknown1C0[0];
+    Unknown1CC[1] = Unknown1C0[1];
+    Unknown1CC[2] = Unknown1C0[2];
+    Unknown1D8[0] = 0;
+    Unknown1D8[1] = 0;
+    Unknown1D8[2] = 0;
+    for (int i = 0; i < blocks0; i++) {
+        Unknown1CC[0][Unknown1D8[0]++] = i;
+    }
+    for (int i = 0; i < blocks1; i++) {
+        Unknown1CC[1][Unknown1D8[1]++] = i;
+    }
+    for (int i = 0; i < blocks2; i++) {
+        Unknown1CC[2][Unknown1D8[2]++] = i;
+    }
+
+    for (int i = 0; i < 4; i++) {
+        u = i * (1.0f / 3.0f);
+        Unknown1F0[i] = t4Vector(u * (3.0f * u), 2.0f * u, 1.0f, 0.0f);
+    }
+    for (int i = 0; i < 6; i++) {
+        u = i * (1.0f / 5.0f);
+        Unknown230[i] = t4Vector(u * (3.0f * u), 2.0f * u, 1.0f, 0.0f);
+    }
+    for (int i = 0; i < 8; i++) {
+        u = i * (1.0f / 7.0f);
+        Unknown290[i] = t4Vector(u * (3.0f * u), 2.0f * u, 1.0f, 0.0f);
+    }
+    Unknown310[0] = Unknown1F0;
+    Unknown310[1] = Unknown230;
+    Unknown310[2] = Unknown290;
+}
+#endif
 
 INCLUDE_ASM("render/beziercache", func_003737D0__19tUnknownBezierCache);
 #ifdef SKIP_ASM

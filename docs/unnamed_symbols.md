@@ -653,7 +653,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `func_0038D638__13cPS2BezierMan` (0x0038D638): only calls ClearPatches (virtually); Init calls it.
 - `func_0038CA08__13cPS2BezierManP12tPatchRecord` (0x0038CA08): returns cPS2GraphicsMan::func_0037DF88 for the patch's bounding box; called by 0x0038CA70 and 0x0038CE20.
-- `func_00372B78__19tUnknownBezierCacheiiiiii` (0x00372B78, render/beziercache, asm): the cache set-up Init calls with 900, 220, 140 entries and the 0x92, 0x5D sizes; argument meanings unknown.
+- `func_00372B78__19tUnknownBezierCacheiiiiii` (0x00372B78, render/beziercache): the cache set-up Init calls with 900, 220 and 140 entries and 0, 0x92 and 0x5D normal blocks for the 4x4, 6x6 and 8x8 levels. It allocates the named buffers ("4x4CacheRecord", "4x4FreeList", "4x4PosCache", "4x4UVCache", "4x4LMUVCache", "4x4NrmCache", "4x4FreeNrmList" and the 6x6/8x8 ones), frees every entry and block, and fills the (u^3, u^2, u, 1) and (3u^2, 2u, 1, 0) rows. The grids are `tUnknownBezierGrid<T, n>` (no source name).
 - `func_0038C590__FPC8t3VectorPC8t2Vectori` (0x0038C590): draws an n x n grid of points as line strips along rows then columns (graphics vtable slot 73, UnknownVirtual73, taking the menu vertex layout).
 - `func_0038D668__FPf` (0x0038D668): replaces *value with the next VU0 R-register random number seeded by its bits.
 - `gBezierUvGrid6x6` (6x6) and `gBezierUvGrid8x8` (8x8) (render/ps2bezierman): grids of texture coordinates (index / 5 and index / 7 in steps of 0.2 and 1/7) that Init fills; the first index of each is the x step.
