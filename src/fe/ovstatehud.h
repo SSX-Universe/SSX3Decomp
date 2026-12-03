@@ -77,7 +77,10 @@ public:
                        float v1);
 
     /* 0x048 */ tHUDRiderInfo mRiderInfo[2]; // PSP name (0x50 on the PSP)
-    /* 0x160 */ char Unknown160[0x314];
+    /* 0x160 */ char Unknown160[0x274];
+    /* 0x3D4 */ int Unknown3D4; // cleared by the constructor
+    /* 0x3D8 */ int Unknown3D8;
+    /* 0x3DC */ char Unknown3DC[0x98];
     /* 0x474 */ int Unknown474; // set to -1 by the ctor; the glow code stores it as the draw state texture id (the PSP has mRenderFlags at 0x374, a different member)
     /* 0x478 */ float Unknown478;
     /* 0x47C */ float Unknown47C;
