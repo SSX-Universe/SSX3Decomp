@@ -58,6 +58,8 @@ void* SHAPE_unpack(void* shape);
 extern void* (*SHAPE_memalloc)(const char* name, int size, int flags);
 // Size of a shape in bytes, and of its attached blocks (shape/cmn/shpsize and shpclone, not decompiled yet).
 int SHAPE_size(const SHAPE* shape);
+// Never called: an out-of-line copy of INLINESHAPE_count (shape/cmn/shpsize, unnamed).
+int func_003B3CCC(const void* file);
 int SHAPE_clonesize(const SHAPE* shape);
 void SHAPE_cloneat(void* dest, const SHAPE* shape);
 SHAPE* SHAPE_clone(const SHAPE* shape);
@@ -97,6 +99,8 @@ int func_003B3E40(const SHAPE* shape, int x, int y, int level);
 // The shape-type helpers have C++ (mangled) names in retail.
 int SHAPE_depth(int type);
 int SHAPE_isclut(int type);
+// The size of an image of a shape type with its header (shape/cmn/shpsize).
+int SHAPE_size(int type, int width, int height, unsigned int levels, bool swizzled);
 #endif
 
 #endif /* SHAPE_H */
