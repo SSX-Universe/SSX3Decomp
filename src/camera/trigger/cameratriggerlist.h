@@ -233,9 +233,11 @@ public:
     int loadFromFile(const char* fileName);
     int loadFromBuffer(char* buffer);
     bool insert(tCameraTrigger* trigger, int index);
+    tCameraTrigger* findTrigger(unsigned int id);
     void readCookie(char** buffer);
     int readHeader(char** buffer, int version);
     void initHeader();
+    int headerSize();
 
     /* 0x00 */ tCameraTrigger** Triggers;
     /* 0x04 */ int NumTriggers;

@@ -67,7 +67,19 @@ void cCameraTriggerList::purge()
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerlist", func_0016C0D8);
+INCLUDE_ASM("camera/trigger/cameratriggerlist", findTrigger__18cCameraTriggerListUi);
+#ifdef SKIP_ASM
+// The trigger with this ID, or 0 (PSP name).
+tCameraTrigger* cCameraTriggerList::findTrigger(unsigned int id)
+{
+    for (int i = 0; i < NumTriggers; i++) {
+        if (Triggers[i]->TriggerID == id) {
+            return Triggers[i];
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", insert__18cCameraTriggerListP14tCameraTriggeri);
 #ifdef SKIP_ASM
@@ -143,7 +155,14 @@ int cCameraTriggerList::loadFromBuffer(char* buffer)
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerlist", func_0016C388);
+INCLUDE_ASM("camera/trigger/cameratriggerlist", headerSize__18cCameraTriggerList);
+#ifdef SKIP_ASM
+// The size of the file header: the cookie, time, trigger count and next ID (PSP name).
+int cCameraTriggerList::headerSize()
+{
+    return 0x10;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", initHeader__18cCameraTriggerList);
 #ifdef SKIP_ASM
