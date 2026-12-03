@@ -5087,6 +5087,7 @@ reset__12cReplayCache = 0x0026D168; //type:func
 updateControlCmd__12cReplayCacheR11tControlCmd = 0x0026D178; //type:func
 addCmdFrame__12cReplayCacheRC11tControlCmd = 0x0026D228; //type:func
 addControlCmd__12cReplayCacheRC11tControlCmd = 0x0026D2B0; //type:func
+func_0026D390__12cReplayCacheUi = 0x0026D390; //type:func
 getControlCmd__12cReplayCacheR11tControlCmd = 0x0026D420; //type:func
 moveTo__12cReplayCacheUi = 0x0026D4D8; //type:func
 load__12cReplayCachePPc = 0x0026D558; //type:func

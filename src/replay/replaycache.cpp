@@ -115,7 +115,24 @@ bool cReplayCache::addControlCmd(const tControlCmd& cmd)
 }
 #endif
 
-INCLUDE_ASM("replay/replaycache", func_0026D390);
+INCLUDE_ASM("replay/replaycache", func_0026D390__12cReplayCacheUi);
+#ifdef SKIP_ASM
+void cReplayCache::func_0026D390(unsigned int frame)
+{
+    tControlCmd* cmd = CmdFrame;
+    unsigned int total = 0;
+    int index;
+    for (index = 0; index < RecordCursor; index++) {
+        total += cmd->VoidCmd.Count;
+        cmd++;
+        if (frame < total) {
+            break;
+        }
+    }
+    CmdFrame[index].VoidCmd.Count = total - frame + 1;
+    RecordCursor = index + 1;
+}
+#endif
 
 INCLUDE_ASM("replay/replaycache", getControlCmd__12cReplayCacheR11tControlCmd);
 #ifdef SKIP_ASM
