@@ -5,6 +5,9 @@
 #include "object/spline3d.h"
 #include "eamath.h"
 #include "ai/rideranim.h"
+#include "ai/ridermetrix.h"
+#include "ai/airpredictor.h"
+#include "animation/animsequencer.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
@@ -55,6 +58,115 @@ void cHandplantControl::init(float enterSec, const tIntersectInfo& info, bool is
 #endif
 
 INCLUDE_ASM("ai/control/handplantcontrol", update__17cHandplantControlRC13tHandplantCmd);
+#ifdef SKIP_ASM
+// 98.7% (same behaviour): see docs/problematic_functions.md.
+// Enter: once the entry animation ends, balance (holding the handplant) or reflect. Balance: the stick tilts the
+// rider; letting go (or tipping over) picks an exit. Exit: back to the air or the ground when the animation ends.
+void cHandplantControl::update(const tHandplantCmd& cmd)
+{
+    if (checkForReset(cmd.Reset, eAR_None)) {
+        return;
+    }
+    if (HandplantMode == kHM_Enter) {
+        if (!RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
+            return;
+        }
+        if (cmd.Handplant && !IsMissedHandplant) {
+            HandplantMode = kHM_Balance;
+            flagEventBoostPowerUp(RiderMetrix->evHandplantStart(static_cast<eTrickNameHandplant>(1)), 1);
+        } else {
+            HandplantMode = kHM_TransitionReflect;
+            flagEventBoostPowerUp(RiderMetrix->evHandplantStart(static_cast<eTrickNameHandplant>(2)), 1);
+        }
+        playHandplantAnim(static_cast<eHandplantMode>(HandplantMode), HandplantType);
+        EnterSec = 0.0f;
+        return;
+    }
+    if (HandplantMode == kHM_Balance) {
+        float dt = TimeWarp * (1.0f / 60.0f);
+        EnterSec += dt;
+        if (cmd.Handplant && fabsf(HandplantTilt.Value) < 1.0f) {
+            float balance = cmd.getHandplantBalance();
+            if (IsRidingFakie) {
+                balance = -balance;
+            }
+            if (HandplantType == kHT_TS) {
+                balance = -balance;
+            }
+            HandplantBalance.RateSlide(balance, dt * 5.0f);
+            float tilt = CurBalance = rateslide(CurBalance, balance, dt * 3.0f);
+            if (tilt < 0.0f) {
+                tilt = -1.0f;
+            } else if (0.0f < tilt) {
+                tilt = 1.0f;
+            } else {
+                if (0.5013384223f < EnterSec || HandplantTilt.Value != 0.0f) {
+                    tilt = 1.0f;
+                    if (HandplantTilt.Value < 0.0f) {
+                        tilt = -1.0f;
+                    }
+                }
+            }
+            // The tilt rate blends from slow to fast as the tilt grows, and both speed up over the first five seconds.
+            float t = (EnterSec * 0.1999913156f) <? 1.0f;
+            float fast = t * 5.5f + (1.0f - t) * 1.5f;
+            float slow = t * 4.0f + (1.0f - t);
+            float a = fabsf(HandplantTilt.Value);
+            HandplantTilt.RateSlide(tilt, (slow * (1.0f - a) + fast * a) * dt);
+            return;
+        }
+        if (IsRailSpline && fabsf(HandplantTilt.Value) < 0.25f) {
+            HandplantMode = kHM_ExitBalanceCenter;
+        } else if (HandplantTilt.Value < -0.05f) {
+            HandplantMode = kHM_ExitBalanceThrough;
+        } else {
+            HandplantMode = kHM_ExitBalanceReflect;
+        }
+        doLeanPoseAdjust(Orientation);
+        updateOrientationImplicit();
+        Lean.Set(0.0f);
+        TiltBwd.Set(0.0f);
+        HandplantTilt.Set(0.0f);
+        playHandplantAnim(static_cast<eHandplantMode>(HandplantMode), HandplantType);
+        return;
+    }
+    if (getMotionState() == MS_Handplant) {
+        flagEventBoostPowerUp(RiderMetrix->evHandplantEnd(), 1);
+        setMotionState(MS_Air);
+    }
+    if (RiderAnim->getCurrentAnimSequence(kSEQR_Body)->EventFlags.isSet(1)) {
+        if (checkRailBoardCollisions()) {
+            return;
+        }
+        if (getMotionState() == MS_Ground) {
+            RiderAnim->play(static_cast<tAIAnimID>(0x3D), false, -1.0f);
+            setControlState(CS_Cruise);
+            return;
+        }
+    } else if (getMotionState() == MS_Air) {
+        int state = AirPredictor->SimState;
+        bool predicting = state == 1 || state == 3;
+        if (predicting) {
+            float airTime = AirPredictor->TotalAirTime - AirPredictor->CurAirTime;
+            if (0.0f < airTime) {
+                cAnimSequence* sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
+                float scale = (sequence->getTotalTime(0) - sequence->getTime(0)) / airTime;
+                sequence->setTimeScale(bracket(0.5f, scale, 2.0f));
+            }
+        }
+    }
+    if (!RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
+        return;
+    }
+    if (getMotionState() == MS_Air) {
+        RiderAnim->play(kAID_AirCycle, false, -1.0f);
+        setControlState(CS_NaturalAir);
+    } else {
+        RiderAnim->play(static_cast<tAIAnimID>(0x3D), false, -1.0f);
+        setControlState(CS_Cruise);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/handplantcontrol", loseFocus__17cHandplantControl13eControlState);
 #ifdef SKIP_ASM
