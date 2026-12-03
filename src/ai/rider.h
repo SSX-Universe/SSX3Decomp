@@ -577,7 +577,7 @@ public:
     void doBump(const tCollideInfo& collide, bool unknown);
     void doObjectCollision(tInstanceRecord* instance, const tCollideInfo& collide, const tIntersectInfo& info,
                            float unknown);
-    void checkRailBodyCollisions();
+    bool checkRailBodyCollisions();
     bool checkHandplantCollisions(bool unknown);
     bool isRailLandSuccess(tIntersectInfo& info);
     void flagEventLand(bool isPipe, eRailslideMode railMode, ePressMode pressMode, const tIntersectInfo& info,
