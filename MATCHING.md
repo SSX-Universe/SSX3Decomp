@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,118 | 60.36% |
+| Matching | 9,122 | 60.38% |
 | Partial | 333 | 2.20% |
-| Not started | 5,656 | 37.44% |
+| Not started | 5,652 | 37.41% |
 | **Total** | **15,107** | |
 
-Code matched: 1,611,860 of 3,330,616 bytes (48.40%).
+Code matched: 1,612,212 of 3,330,616 bytes (48.41%).
 
 ## Per-file summary
 
@@ -1471,10 +1471,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003421A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003422E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00351330` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00351480` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351538` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00351660` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00351800` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351948` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00351A10` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00351A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351A80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00359228` | 1 | 0 | 0 | 1 |
@@ -18144,7 +18148,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00351330`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimFrame::cAnimFrame(tAnimRecord const *, float)` | Matching | 96.15% | 104 |
 
 ### `_Unknown/func_00351410`
 
@@ -18156,7 +18164,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00351480`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMeshAnimFrame::cMeshAnimFrame(tAnimRecord const *, float)` | Matching | 100.00% | 136 |
 
 ### `_Unknown/func_00351538`
 
@@ -18192,11 +18204,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00351A10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCamAnimFrame::cCamAnimFrame(tAnimRecord const *, float)` | Matching | 94.50% | 80 |
 
 ### `_Unknown/func_00351A60`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCamAnimFrame::update(float)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00351A80`
 

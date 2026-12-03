@@ -38,6 +38,7 @@ public:
 class cAnimFrame {
 public:
     cAnimFrame() { init(); }
+    cAnimFrame(const tAnimRecord* record, float time);
     virtual ~cAnimFrame() {}
     virtual void update(float time); // slot 2 (0x351538 in cAnimFrame's vtable)
     void init();
@@ -68,6 +69,7 @@ public:
 class cMeshAnimFrame : public cAnimFrame {
 public:
     cMeshAnimFrame() { init(); }
+    cMeshAnimFrame(const tAnimRecord* record, float time);
     void init();
     virtual ~cMeshAnimFrame();
     virtual void update(float time); // PSP name: cAnimFrame::update, then the frame matrix from the angles
@@ -80,7 +82,9 @@ public:
 class cCamAnimFrame : public cAnimFrame {
 public:
     cCamAnimFrame();
+    cCamAnimFrame(const tAnimRecord* record, float time);
     virtual ~cCamAnimFrame();
+    virtual void update(float time);
     void getAngles(t3Vector& angles) const; // channels 3-5
     void getPosition(t4Vector& position) const; // channels 0-2
     void getFocalLength(float& focalLength) const; // channel 11
