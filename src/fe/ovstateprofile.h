@@ -24,7 +24,8 @@ public:
 
     /* 0x22C */ bool mIsOn;
     /* 0x230 */ bool mIsHidden;
-    /* 0x234 */ char Unknown234[0x44]; // the PSP has mTitle[32] here
+    /* 0x234 */ unsigned short mTitle[32]; // PSP name: the title of the file slot being listed
+    /* 0x274 */ char Unknown274[0x4];
     /* 0x278 */ tOVStateEnum mParentOV;
 };
 

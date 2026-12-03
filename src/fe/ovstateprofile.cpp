@@ -12,6 +12,7 @@
 #include "ui/uistatestack.h"
 #include "main/game.h"
 #include "main/memcard.h"
+#include "ui/uithing.h"
 
 INCLUDE_ASM("fe/ovstateprofile", __16cOVState_PROFILEP9cUIEngineUc12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -100,6 +101,76 @@ void cOVState_PROFILE::displayOff()
 #endif
 
 INCLUDE_ASM("fe/ovstateprofile", displayOn__16cOVState_PROFILE);
+#ifdef SKIP_ASM
+// Lists the six file slots of the selected card: the first empty slot stays selectable, slots in use or
+// disabled are greyed out. The arrows show when there is another card to switch to.
+void cOVState_PROFILE::displayOn()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    if (displayFileOK()) {
+        if (!manager->mpMemCard->IsAvailable()) {
+            callbackDisplayNoCards();
+            displayOff();
+            return;
+        }
+        if (mScreenStatus != 3) {
+            triggerDisplayState(3);
+        }
+    }
+    if (!displayFileOK()) {
+        return;
+    }
+    unsigned short text[800];
+    manager->GetDeviceDisplayString(manager->mSelectedDevice, text, 800);
+    bool firstEmpty = false;
+    static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Memory card text")))->setUnicodeStringWrap(text);
+    mLastSelectedDevice = manager->mSelectedDevice;
+    setMenuHighlight();
+    cUIText* status = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("1percentage")));
+    status->mStaticColour = D_004C66C8;
+    manager->mpMemCard->GetStatus(text);
+    status->setUnicodeString(text);
+    status->setVisible(false);
+    char name[64];
+    for (int i = 1, slot = 0; i < 7; i++, slot++) {
+        sprintf(name, "player%d", i);
+        cUIText* player = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        manager->mpMemCard->GetTitleString(slot, mTitle);
+        player->setUnicodeString(mTitle);
+        if (!manager->mpMemCard->HasFileName(slot) && !manager->mpMemCard->IsFileSlotDisabled(slot) &&
+            manager->mpMemCard->IsFormatted()) {
+            if (!firstEmpty) {
+                firstEmpty = true;
+                player->setStatic(false);
+            } else {
+                player->setUseStaticColour(true);
+                player->setStatic(true);
+            }
+        } else if (manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
+            if (manager->mpMemCard->IsFileSlotDisabled(slot)) {
+                player->setStatic(true);
+                player->setUseStaticColour(true);
+            } else {
+                player->setStatic(false);
+                player->setUseStaticColour(false);
+            }
+        } else {
+            player->setUseStaticColour(true);
+            player->setStatic(true);
+        }
+    }
+    if (checkNextAvailableDevice(manager, manager->mSelectedDevice, true) == -1) {
+        mpScreen->getObjectByHashName(GetHashValue32("arrowleft"))->setVisible(false);
+    } else {
+        mpScreen->getObjectByHashName(GetHashValue32("arrowleft"))->setVisible(true);
+    }
+    if (checkNextAvailableDevice(manager, manager->mSelectedDevice, false) == -1) {
+        mpScreen->getObjectByHashName(GetHashValue32("arrowright"))->setVisible(false);
+    } else {
+        mpScreen->getObjectByHashName(GetHashValue32("arrowright"))->setVisible(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", hideActionButtons__16cOVState_PROFILEb);
 #ifdef SKIP_ASM
