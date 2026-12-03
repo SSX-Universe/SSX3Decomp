@@ -5874,6 +5874,7 @@ RailCarveProgram__9cSSXAudioP6cRiderRiT2 = 0x00293FC8; //type:func
 Lift__9cSSXAudioP6cRider = 0x00294170; //type:func
 LiftWithAirTime__9cSSXAudioP6cRider = 0x00294678; //type:func
 func_002947B0__9cSSXAudio = 0x002947B0; //type:func
+SetNeedLift__9cSSXAudioib = 0x00294880; //type:func
 ResetLift__9cSSXAudio = 0x002948A0; //type:func
 Land__9cSSXAudioP6cRiderf = 0x002948D0; //type:func
 PlayPauseSound__9cSSXAudio = 0x00294F48; //type:func

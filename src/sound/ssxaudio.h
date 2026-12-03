@@ -197,6 +197,8 @@ public:
     void PartialRestart();
     void ResetAudioVariables();
     void ResetLift();
+    void LiftWithAirTime(class cRider* rider);   // PSP name
+    void SetNeedLift(int index, bool needLift); // PSP name
     void WipeoutSlideEnd(cRider* rider);
     void WipeoutTumbleEnd(cRider* rider);
     // Unnamed; see docs/unnamed_symbols.md.

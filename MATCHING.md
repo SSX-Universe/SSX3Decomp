@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,870 | 58.71% |
+| Matching | 8,872 | 58.73% |
 | Partial | 307 | 2.03% |
-| Not started | 5,930 | 39.25% |
+| Not started | 5,928 | 39.24% |
 | **Total** | **15,107** | |
 
-Code matched: 1,508,504 of 3,330,616 bytes (45.29%).
+Code matched: 1,508,848 of 3,330,616 bytes (45.30%).
 
 ## Per-file summary
 
@@ -1257,6 +1257,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00293BB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293DC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00293FC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00294678` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00294880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00295028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00295628` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296088` | 0 | 1 | 0 | 1 |
@@ -14327,7 +14329,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00294678`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::LiftWithAirTime(cRider *)` | Matching | 98.72% | 312 |
 
 ### `_Unknown/func_002947B0`
 
@@ -14339,7 +14345,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00294880`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::SetNeedLift(int, bool)` | Matching | 87.50% | 32 |
 
 ### `_Unknown/func_00294F78`
 
