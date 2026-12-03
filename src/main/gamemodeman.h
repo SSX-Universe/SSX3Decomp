@@ -137,6 +137,7 @@ class cGMRivalTimeHandler : public cGameModeHandler {
 public:
     virtual ~cGMRivalTimeHandler();
     virtual void init();
+    virtual void raceFinish(int aiIndex);
 };
 
 class cGameModeMan;

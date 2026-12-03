@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,127 | 60.42% |
+| Matching | 9,128 | 60.42% |
 | Partial | 334 | 2.21% |
-| Not started | 5,646 | 37.37% |
+| Not started | 5,645 | 37.37% |
 | **Total** | **15,107** | |
 
-Code matched: 1,613,644 of 3,330,616 bytes (48.45%).
+Code matched: 1,614,364 of 3,330,616 bytes (48.47%).
 
 ## Per-file summary
 
@@ -541,6 +541,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cGMRivalPointHandler_init` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMRivalPointHandler_raceFinish` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMRivalTimeHandler_init` | 1 | 0 | 0 | 1 |
+| `_Unknown/cGMRivalTimeHandler_raceFinish` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMTimeHandler_init` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMTimeHandler_raceFinish` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMTimeHandler_riderCheckpointHit` | 1 | 0 | 0 | 1 |
@@ -3386,7 +3387,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cGMRivalTimeHandler_raceFinish`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGMRivalTimeHandler::raceFinish(int)` | Matching | 99.35% | 720 |
 
 ### `_Unknown/cGMTimeHandler_init`
 
