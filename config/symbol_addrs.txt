@@ -7115,6 +7115,7 @@ getFlagManager__16cObjectInterface = 0x002D1CB0; //type:func
 makeDead__16cObjectInterfaceP15tInstanceRecordPC13tMakeDeadData = 0x002D1CC0; //type:func
 getInstanceMan__16cObjectInterface = 0x002D1CE0; //type:func
 getAvaSplineTransform__16cObjectInterfaceP15tInstanceRecordR8t4Matrix = 0x002D1CF0; //type:func
+isSphereOccluded__16cObjectInterfaceRC8t4Vector = 0x002D2058; //type:func
 construct__12cSSXStatsMan = 0x002D2100; //type:func
 nextCamera__12cSSXStatsMan = 0x002D2138; //type:func
 prevCamera__12cSSXStatsMan = 0x002D2140; //type:func

@@ -305,12 +305,6 @@ at the end. Tried: a switch on cases 2-5 (compare tree), `event >= 2 && event <=
 forms as ternaries, early returns, if/else, and with or without a `result` local (best: a local initialised
 to 0 and assigned the ternary).
 
-## object/movenode: __11cObjectNodeiP15tInstanceRecordib (94.30%)
-Retail tests `(m_iFlags & 3) == 3` and then reloads `Instance` for the store; ours keeps it in a register, so
-we are one instruction short. The PSP build tests the two bits separately, as the C++ does now. Tried: nested
-ifs, a switch, a local record pointer, two separate flag stores, bitfields, and inline predicates returning
-bool or int.
-
 ## fe/ovstateprofile: displayOn__16cOVState_PROFILE (98.60%)
 
 Same instructions and branch layout as retail. Only the order of two loop-invariant setups differs: retail sets `&mTitle` (s6) in the delay slot after `GetHashValue32("Memory card text")` and the slot counter (s3 = 0) in the delay slot after `getObjectByHashName`; ours does it the other way round. Tried: the slot as `i - 1` (92%), as a separate counter declared in or before the `for`, as the loop variable with `slot + 1` (97.5%), a do/while, a local `title` pointer, `&mTitle[0]`, and moving `firstEmpty` and the buffers. The best is `for (int i = 1, slot = 0; i < 7; i++, slot++)`.

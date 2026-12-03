@@ -78,7 +78,7 @@ struct tInstanceRecord {
     /* 0x8 */ int m_iFlags;
     /* 0xC */ cInstanceNode* m_pActiveNode;
     /* 0x10 */ t4Matrix m_fmTransform;
-    /* 0x50 */ char Unknown50[0x10]; // m_fvBSphere in the PSP build
+    /* 0x50 */ t4Vector m_fvBSphere; // the bounding sphere (PSP name)
     /* 0x60 */ t3Vector m_fvMin;
     /* 0x6C */ t3Vector m_fvMax;
     /* 0x78 */ tResourceID m_RID;

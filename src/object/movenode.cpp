@@ -515,6 +515,68 @@ void cMoveNode::update()
 #endif
 
 INCLUDE_ASM("object/movenode", render__9cMoveNode);
+#ifdef SKIP_ASM
+// Runs the modifiers, then draws the model unless it is hidden, off screen or occluded (PSP statement order; the
+// PSP build's collision-volume display is left out of the PS2 build).
+void cMoveNode::render()
+{
+    if (!cWorld::getTheWorld()->isValid(Instance)) {
+        return;
+    }
+    int flags = 0;
+    cGraphicsMan* graphics = D_004A5B80;
+    if (ModifierBlock) {
+        ModifierBlock->render();
+        if (ModifierBlock->getTransformModifier() && ModifierBlock->getTransformModifier()->getTransformType() == 7) {
+            flags |= 0x2000;
+        }
+    }
+    if (!(Instance->m_iFlags & 4)) {
+        return;
+    }
+    if (TransferHack) {
+        return;
+    }
+    bool hasBox = hasBoundBox();
+    int clip;
+    if (hasBox) {
+        const tBoundBox* box = getBoundBox();
+        clip = graphics->ClipBoundBox(box->MinPoint, box->MaxPoint, graphics->GetNetMatrix());
+    } else {
+        clip = graphics->ClipBoundBox(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f),
+                                      graphics->GetNetMatrix());
+    }
+    if (clip == 1) {
+        return;
+    }
+    flags |= 0x400;
+    if (clip) {
+        flags |= 0x20;
+    }
+    if (!hasBox && cObjectInterface::isSphereOccluded(Instance->m_fvBSphere)) {
+        return;
+    }
+    const t4Matrix* textureMat = 0;
+    const t4Matrix* animMats;
+    const t4Matrix* root;
+    if (hasAnimMats()) {
+        animMats = getAnimMats();
+        root = &t4Matrix::Identity;
+    } else {
+        animMats = 0;
+        root = getRootTransform();
+    }
+    t4Matrix mat;
+    if (hasTextureMat()) {
+        textureMat = getTextureMat(mat);
+        flags |= 2;
+    }
+    const tMaterialBlockRecord* materials = hasMaterialBlock()
+        ? getMaterialBlock()
+        : reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock);
+    graphics->RenderModel(Instance, materials, *root, Fade, animMats, textureMat, flags);
+}
+#endif
 
 INCLUDE_ASM("object/movenode", renderModel__9cMoveNodePC8t4Matrixi);
 #ifdef SKIP_ASM
@@ -764,7 +826,8 @@ INCLUDE_ASM("object/movenode", __11cObjectNodeiP15tInstanceRecordib);
 cObjectNode::cObjectNode(const int id, tInstanceRecord* instance, int solid, bool forceVisible)
     : cMoveNode(id, static_cast<tObjNodeType>(0x11), instance)
 {
-    if (!forceVisible && (Instance->m_iFlags & 2) && (Instance->m_iFlags & 1)) {
+    // forceVisible, or both low flags set, makes the instance visible (flag 4 instead of 2).
+    if (forceVisible || (Instance->m_iFlags & 3) == 3) {
         Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
     }
     if (solid) {

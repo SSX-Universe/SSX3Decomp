@@ -249,6 +249,7 @@ public:
     virtual const t4Matrix* getInstAnimMats(tInstanceRecord* instance);
     virtual void signal(int signal, float value);
     virtual void update();
+    virtual void render();
     virtual bool hasBoundBox();
     virtual const tBoundBox* getBoundBox() const;
     virtual void updateAnimState();
