@@ -243,6 +243,13 @@ void cCommSystem::freeCommMsgElem(tCommMsgElem* elem)
 #endif
 
 INCLUDE_ASM("network/commsystem", func_00255F20__11cCommSystemPCc);
+#ifdef SKIP_ASM
+bool cCommSystem::func_00255F20(const char* name)
+{
+    mNumNetConn = NetConnQuery(name, D_00536790, 10);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", netConnConnect__11cCommSystemi);
 #ifdef SKIP_ASM
