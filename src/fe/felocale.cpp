@@ -175,4 +175,18 @@ void cFELocale::func_00195DE0()
 #endif
 
 INCLUDE_ASM("fe/felocale", func_00195E58__9cFELocale);
+#ifdef SKIP_ASM
+// Frees string files 12-15 (the ones func_00195DE0 loads) unless the display option bit keeps them.
+void cFELocale::func_00195E58()
+{
+    char flags = mAttrLocale.mFlags;
+    if (flags & 1) {
+        return;
+    }
+    deleteFile(12);
+    deleteFile(13);
+    deleteFile(14);
+    deleteFile(15);
+}
+#endif
 
