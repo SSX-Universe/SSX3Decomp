@@ -14,7 +14,7 @@ struct tStreamDataHeader {
     /* 0x0C */ unsigned int m_uiNumBSPNodes;
     /* 0x10 */ unsigned int m_uiNumBSPHulls;
     /* 0x14 */ tBxSection* m_pSection; // descriptive name
-    /* 0x18 */ char Unknown18[0x38];
+    /* 0x18 */ short m_iTable[28]; // the number of resources of each eBxStreamDataType (kBxStreamData_Num)
 };
 
 // Size 0x8.

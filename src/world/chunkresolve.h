@@ -365,6 +365,7 @@ class cPS2ChunkResolve : public cChunkResolve {
 public:
     cPS2ChunkResolve() {}
     ~cPS2ChunkResolve();
+    virtual void init(nash::Nash* nash);
     virtual bool resolveModel(tModelRecord* model);
     bool func_003ABF20(tModelRecord* model); // relocates the model's offset at +0x24
     void purge();
@@ -377,7 +378,8 @@ public:
     tUnknownDmaTag* func_003AC438(tInstanceRecord* instance, tModelRecord* model, tUnknownDmaTag* chain);
     tUnknownDmaTag* func_003AC508(tInstanceRecord* instance, tModelRecord* model, tUnknownDmaTag* chain);
 
-    /* 0xC */ char UnknownC[0x8];
+    /* 0xC */ nash::Nash* UnknownC; // set by init
+    /* 0x10 */ int Unknown10; // set by init: the world's resource count of stream data type 9
 };
 
 #endif /* WORLD_CHUNKRESOLVE_H */

@@ -307,7 +307,7 @@ bool cWorldCache::init(const char* name, nash::Nash* nash)
     // The section array and the shared table's counts follow the header in the file.
     mp_DataHeader->m_pSection = reinterpret_cast<tBxSection*>(reinterpret_cast<char*>(mp_DataHeader) + 0x50);
     m_pSharedCacheTable = new ("SharedTable", 0, 0)
-        cWorldCacheTable(reinterpret_cast<short*>(mp_DataHeader->Unknown18));
+        cWorldCacheTable(mp_DataHeader->m_iTable);
     m_pSectionCacheTable = new ("SectionTables", 0, 0) cWorldCacheTable*[mp_DataHeader->m_uiNumSections];
     for (unsigned int i = 0; i < mp_DataHeader->m_uiNumSections; i++) {
         m_pSectionCacheTable[i] = 0;

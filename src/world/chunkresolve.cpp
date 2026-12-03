@@ -399,7 +399,18 @@ cPS2ChunkResolve::~cPS2ChunkResolve()
 }
 #endif
 
-INCLUDE_ASM("world/chunkresolve", func_003AAE40);
+INCLUDE_ASM("world/chunkresolve", init__16cPS2ChunkResolvePQ24nash4Nash);
+#ifdef SKIP_ASM
+// Vtable slot 2 (cChunkResolve::init). Takes the world and keeps the nash and the world's count of stream data
+// type 9 resources.
+void cPS2ChunkResolve::init(nash::Nash* nash)
+{
+    cWorld* world = cWorld::m_pTheWorld;
+    UnknownC = nash;
+    mp_World = world;
+    Unknown10 = world->m_pWorldCache->mp_DataHeader->m_iTable[9];
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", purge__16cPS2ChunkResolve);
 #ifdef SKIP_ASM
