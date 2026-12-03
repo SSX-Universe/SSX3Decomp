@@ -1544,3 +1544,9 @@ an int return type, and a per-branch result local (79%: GCC then cross-jumps the
 aggregate-initialised (`tPose poses[2] = {...}`); a default-constructed array adds tPose's empty constructor loop.
 This was named cEditor::updateRiderAtCursor (and split as editor/editor); the PSP function of that name calls rider
 methods, and every caller here is a cFERider method, so it is a cFERider placeholder in fe/ferider.
+
+## _Unknown/func_00351660: `getDeriv__10cAnimFramefR8t4VectorT2` (97.60%)
+
+Same instructions and frame; only the registers of the value pointer and the segment-index pointer are swapped
+(retail: values in s0, segment indices in s1). Tried the three declaration orders of val/seg/channel (97.60%,
+96.20%), an index loop with vals[i] (90.70%), and loading *channel inside the mask test (90.70%).

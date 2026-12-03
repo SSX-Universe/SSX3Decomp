@@ -19,7 +19,7 @@ union tSegmentID {
 
 // One segment of a channel (PSP names). Size 0x18.
 struct tSegmentRecord {
-    /* 0x00 */ t4Vector m_fvInv;
+    /* 0x00 */ float m_fvInv[4]; // a t4Vector on the PSP; plain floats here (the PS2 t4Vector is 16-byte aligned)
     /* 0x10 */ float m_fStart;
     /* 0x14 */ float m_fEnd;
 };

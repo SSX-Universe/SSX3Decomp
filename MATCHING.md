@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,116 | 60.34% |
-| Partial | 331 | 2.19% |
-| Not started | 5,660 | 37.47% |
+| Matching | 9,117 | 60.35% |
+| Partial | 332 | 2.20% |
+| Not started | 5,658 | 37.45% |
 | **Total** | **15,107** | |
 
-Code matched: 1,611,340 of 3,330,616 bytes (48.38%).
+Code matched: 1,611,532 of 3,330,616 bytes (48.39%).
 
 ## Per-file summary
 
@@ -1471,7 +1471,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003421A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003422E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00351660` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00351948` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00351A80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00359228` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00359270` | 1 | 0 | 0 | 1 |
@@ -18160,7 +18162,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00351660`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimFrame::getDeriv(float, t4Vector &, t4Vector &)` | Partial | 97.60% | 416 |
 
 ### `_Unknown/func_00351800`
 
@@ -18184,7 +18190,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00351A80`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimChannel::nextSegment(int &, float)` | Matching | 100.00% | 192 |
 
 ### `_Unknown/func_003545D8`
 

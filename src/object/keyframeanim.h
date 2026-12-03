@@ -4,8 +4,29 @@
 
 #include "common.h"
 #include "vector.h"
+#include "world/chunkresolve.h"
 
 struct tAnimRecord;
+
+// The PSP build's classes over the chunk's channel and segment records (no data of their own). Their small
+// methods are inline on the PS2; only nextSegment is out of line.
+class cAnimSegment : public tSegmentRecord {
+public:
+    bool checkTime(const float time) const { return m_fStart <= time && time < m_fEnd; }
+    bool checkEndTime(const float time) const { return time < m_fEnd; }
+    // The segment's cubic's derivative at time.
+    float getDeriv(const float time) const
+    {
+        return m_fvInv[0] * (time * 3.0f) * time + (m_fvInv[1] + m_fvInv[1]) * time + m_fvInv[2];
+    }
+};
+
+class cAnimChannel : public tChannelRecord {
+public:
+    cAnimSegment* getSegment(int index) { return static_cast<cAnimSegment*>(&m_Segments.m_pSegment[index]); }
+    // Steps seg to the segment holding time (the next one, else a search from the start); returns it.
+    cAnimSegment* nextSegment(int& seg, const float time);
+};
 
 // The current values of one keyframed animation (names from the PSP build). Size 0x88; the retail vtable is
 // at 0x00490AF0.
@@ -32,7 +53,7 @@ public:
     }
     float getStartTime() const;
 
-    /* 0x00 */ char Unknown00[0x40]; // cAnimFrameState base
+    /* 0x00 */ int Seg[16]; // cAnimFrameState base (PSP): each active channel's current segment
     /* 0x40 */ const tAnimRecord* AnimRecord;
     /* 0x44 */ float Vals[16];
     // vtable pointer at 0x84
