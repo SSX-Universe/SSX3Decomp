@@ -9,12 +9,23 @@
 #include "main/gamestate.h"
 
 struct tHaloRecord;
+struct tParticleInstanceRecord;
 
 // What the camera frustum contains (PSP name and members; the PS2 layout is 0x40 shorter before the halo lists).
-// Only the light halo lists are declared; the cells, instances, patches and fog volumes come before them.
+// Only the fog volume and light halo lists are declared; the cells, instances and patches come before them.
 class FrustumIntersector {
 public:
     // PSP names; inline on the PS2.
+    tParticleInstanceRecord* const* getfogvolumesinside(int& count) const
+    {
+        count = numfogvolumesinside;
+        return fogvolumesinside;
+    }
+    tParticleInstanceRecord* const* getfogvolumescrossing(int& count) const
+    {
+        count = numfogvolumescrossing;
+        return fogvolumescrossing;
+    }
     tHaloRecord* const* gethalorecordsinside(int& count) const
     {
         count = numlighthalosinside;
@@ -26,7 +37,12 @@ public:
         return lighthaloscrossing;
     }
 
-    /* 0x0000 */ char Unknown0000[0x7BC0];
+    /* 0x0000 */ char Unknown0000[0x78B4];
+    /* 0x78B4 */ int numfogvolumesinside;
+    /* 0x78B8 */ tParticleInstanceRecord* fogvolumesinside[128];
+    /* 0x7AB8 */ tParticleInstanceRecord* lastfogvolume;
+    /* 0x7ABC */ int numfogvolumescrossing;
+    /* 0x7AC0 */ tParticleInstanceRecord* fogvolumescrossing[64];
     /* 0x7BC0 */ int numlighthalosinside;
     /* 0x7BC4 */ tHaloRecord* lighthalosinside[256];
     /* 0x7FC4 */ int numlighthaloscrossing;
@@ -150,6 +166,7 @@ class cGame : public cFadeScreen {
 public:
     void renderVideo(); // PSP name
     void updateAI(); // PSP name
+    void renderFogVolumes(const FrustumIntersector& frustum); // PSP name
     void renderLightHalos(const FrustumIntersector& frustum, int view); // PSP name
     bool updateStreamLoading(); // PSP name
     bool updateUI(); // PSP name

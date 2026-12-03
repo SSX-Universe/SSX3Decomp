@@ -2,6 +2,9 @@
 #define VISUALFX_FOGPARTICLEMAN_H
 
 #include "common.h"
+#include "visualfx/lensfx.h"
+
+struct tParticleInstanceRecord;
 
 // The fog particle manager's platform-independent base (PSP name; July 17 has _$_15cFogParticleMan). Its vtable
 // pointer follows miNumSphere at 0x4.
@@ -9,6 +12,9 @@ class cFogParticleMan {
 public:
     cFogParticleMan();
     virtual ~cFogParticleMan();
+    // Slot 2 (PSP name, from cPSPFogParticleMan's override).
+    virtual void addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes);
+    void render(); // PSP name
 
     /* 0x0 */ int miNumSphere;
 };
