@@ -10940,6 +10940,7 @@ kLongGrabBonusDB = 0x00459E20; // size:0x20
 kLongPressBonusDB = 0x00459E40; // size:0xC8
 kLongPlantBonusDB = 0x00459F08; // size:0x60
 kLongRailBonusDB = 0x00459F68; // size:0x60
+kUberGrindAnim = 0x0045A038; // size:0x90
 _vt$16cBEPostRaceState = 0x0045ABB8;
 _vt$12cBERaceState = 0x0045ABE8;
 _vt$15cBEPreRaceState = 0x0045AC18;

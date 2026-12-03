@@ -41,6 +41,7 @@ public:
     t4Vector getRailUpNorm(const t4Vector& railNorm);
     // Sets CrookedSlideAngle, the angle between the rider's front and the rail, held within 45 degrees.
     void setCrookedAngle(const t4Vector& railNorm);
+    float getOffCenter() const { return RailOffCenter; }
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
