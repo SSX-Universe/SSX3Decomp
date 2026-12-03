@@ -95,6 +95,7 @@ public:
     int ASYNCSYS_GetCurrOperationUserHandle();
     void DoCancel(bool bAll);
     void ASYNCSYS_StartLoad();
+    void ASYNCSYS_Update();
 
     /* 0x000 */ int mHandle;
     /* 0x004 */ int mBusy;
