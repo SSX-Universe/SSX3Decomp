@@ -15,6 +15,14 @@
 #include "worldpainter/worldpainterman.h"
 
 INCLUDE_ASM("ai/riderhandler", __13cRiderHandleri);
+#ifdef SKIP_ASM
+cRiderHandler::cRiderHandler()
+{
+    RiderHandler = this;
+    MotionState = MS_Num;
+    ControlState = CS_Num;
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", _setMotionState__13cRiderHandler12eMotionState);
 #ifdef SKIP_ASM

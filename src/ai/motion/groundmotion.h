@@ -21,6 +21,7 @@ public:
 // The rider motion used on the ground. Derives from cRider virtually; its pointer to the shared cRider is at 0x18.
 class cGroundMotion : public cGroundMotionState, virtual public cRider {
 public:
+    cGroundMotion();
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
