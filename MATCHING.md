@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,189 | 60.83% |
+| Matching | 9,191 | 60.84% |
 | Partial | 339 | 2.24% |
-| Not started | 5,579 | 36.93% |
+| Not started | 5,577 | 36.92% |
 | **Total** | **15,107** | |
 
-Code matched: 1,625,364 of 3,330,616 bytes (48.80%).
+Code matched: 1,625,396 of 3,330,616 bytes (48.80%).
 
 ## Per-file summary
 
@@ -231,6 +231,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
+| `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
 | `visualfx/worldlightman` | 9 | 1 | 2 | 12 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
@@ -262,7 +263,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/railmannode` | 7 | 1 | 0 | 8 |
 | `object/texflipmodifier` | 8 | 0 | 0 | 8 |
 | `render/beziercache` | 8 | 0 | 2 | 10 |
-| `scripter/datamanager` | 8 | 0 | 2 | 10 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
@@ -30966,18 +30966,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/datamanager`
 
-8 matching, 0 partial, 2 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDataManager::DetachData(void *)` | Matching | 100.00% | 232 |
 | `cDataManager::DetachAll` | Matching | 100.00% | 112 |
+| `cDataManager::GetData(void *)` | Matching | 100.00% | 8 |
 | `cDataManager::AttachDataFromBigfile(void *, tDataInstanceInfo *)` | Matching | 100.00% | 312 |
 | `cDataManager::GetEmptyInstance` | Matching | 100.00% | 24 |
 | `cDataManager::cDataManager(int, int)` | Matching | 99.74% | 152 |
 | `cDataManager::AttachData(char const *, void *, int)` | Matching | 98.44% | 256 |
 | `cDataManager::~cDataManager(void)` | Matching | 95.83% | 96 |
 | `cDataManager::AddToEmptyInstanceList(tDataInstanceInfo *)` | Matching | 90.00% | 40 |
+| `cDataManager::GetDataUserData(void *, void *&, void *&)` | Matching | 83.33% | 24 |
 
 ### `scripter/scanimmgr`
 
