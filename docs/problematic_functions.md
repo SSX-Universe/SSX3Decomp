@@ -724,6 +724,10 @@ The parameter order is a guess from the entry's field order.
   trailing nop is alignment). Tried: other TextPlayer loop forms (find-then-store, return, while, pointer), `int`
   hash name, reading mHashName directly, and using the widget in place of Unknown6D0 in the menu block.
 
+## luno/lunovm: cLunoVM::run, both overloads (partials)
+
+- `run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRQ24luno8cLunoVar` (98.84%) and `run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRCQ24luno8cLunoVarRQ24luno8cLunoVar` (98.82%): same instructions; in the inlined `cLunoVar::remove()` for `Registers[1]`, retail stores `Type` through the element pointer (`sw zero, 0x8(s1)`) where ours uses the array base (`sw zero, 0x14(s0)`), the same address. Tried: a reference to `Registers[1]`, `*(Registers + 1)`, a local copy of `Registers` (81%), and `remove()` with its two stores swapped (98.79%) or through `this->` (no change).
+
 ## render/ps2graphicsman: `func_003826E0__15cPS2GraphicsMan` (MATCH, only with `volatile`)
 
 Retail reads the entry at 0x5A90 again for each test. It matches through a `volatile int*` (the interrupt

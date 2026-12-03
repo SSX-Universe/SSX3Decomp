@@ -14,6 +14,8 @@ class cLunoVM {
 public:
     cLunoVM();
     void run(const cLunoFunc& func, const cLunoTable& table, cLunoVar& result);
+    void run(const cLunoFunc& func, const cLunoTable& table, const cLunoVar& arg, cLunoVar& result);
+    void execute(const cLunoFunc& func, cLunoVar& result);
 
     /* 0x0 */ cLunoVar* Registers;
 };
