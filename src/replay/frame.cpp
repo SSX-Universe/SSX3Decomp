@@ -22,6 +22,23 @@
 #include "object/particlenode.h"
 #include "worldpainter/worldpainterman.h"
 #include "object/crowdman3d.h"
+#include "object/debouncenode.h"
+#include "object/animobject.h"
+#include "object/animdelta.h"
+#include "object/animcombo.h"
+#include "object/animteeter.h"
+#include "object/flexbridgenode.h"
+#include "object/counternode.h"
+#include "object/boostnode.h"
+#include "object/fencenode.h"
+#include "object/flagnode.h"
+#include "object/meshanimnode.h"
+#include "object/railmannode.h"
+#include "object/floatingnode.h"
+#include "object/conveyornode.h"
+#include "object/movenode.h"
+#include "object/floatrailnode.h"
+#include "object/springrailnode.h"
 
 // Crowd managers (see docs/unnamed_symbols.md) and their replay save and restore.
 
@@ -280,6 +297,80 @@ INCLUDE_RODATA("replay/frame", D_004816A0);
 INCLUDE_RODATA("replay/frame", D_004816B0);
 
 INCLUDE_ASM("replay/frame", restoreObject__7cReplayiP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Makes the node the frame's next object record describes; the node's constructor reads the record.
+void cReplay::restoreObject(int bucket, cReplayFramePtr* data)
+{
+    switch (data->peekObjNodeType()) {
+    case ATYPE_DEBOUNCE:
+        new ("Debounce", 0x20000000, 0) cDebounceNode(bucket, data);
+        break;
+    case ATYPE_ANIMOBJECT:
+        new ("AnimObject", 0x20000000, 0) cAnimObjectNode(bucket, data);
+        break;
+    case ATYPE_ANIMDELTA:
+        new ("AnimDelta", 0x20000000, 0) cAnimDeltaNode(bucket, data);
+        break;
+    case ATYPE_ANIMCOMBO:
+        new ("AnimCombo", 0x20000000, 0) cAnimComboNode(bucket, data);
+        break;
+    case ATYPE_ANIMTEETER:
+        new ("AnimTeeter", 0x20000000, 0) cAnimTeeterNode(bucket, data);
+        break;
+    case ATYPE_FLEXBRIDGE:
+        new ("FlexBridge", 0x20000000, 0) cFlexBridgeNode(bucket, data);
+        break;
+    case ATYPE_COUNTER:
+        new ("Counter", 0x20000000, 0) cCounterNode(bucket, data);
+        break;
+    case ATYPE_BOOST:
+        new ("Boost", 0x20000000, 0) cBoostNode(bucket, data);
+        break;
+    case ATYPE_FENCE:
+        new ("Fence", 0x20000000, 0) cFenceNode(bucket, data);
+        break;
+    case ATYPE_FLAG:
+        new ("Flag", 0x20000000, 0) cFlagNode(bucket, data);
+        break;
+    case ATYPE_MESHANIM:
+        new ("MeshAnim", 0x20000000, 0) cMeshAnimNode(bucket, data);
+        break;
+    case ATYPE_PARTICLE:
+        new ("Particle", 0x20000000, 0) cParticleNode(bucket, data);
+        break;
+    case ATYPE_RAILMAN:
+        new ("RailMan", 0x20000000, 0) cRailManNode(bucket, data);
+        break;
+    case ATYPE_RESTORE:
+        new ("Restore", 0x20000000, 0) cRestoreNode(bucket, data);
+        break;
+    case ATYPE_FLOATING:
+        new ("Floating", 0x20000000, 0) cFloatingNode(bucket, data);
+        break;
+    case ATYPE_CONVEYOR:
+        new ("Conveyor", 0x20000000, 0) cConveyorNode(bucket, data);
+        break;
+    case ATYPE_HIDE:
+        new ("Hide", 0x20000000, 0) cHideNode(bucket, data);
+        break;
+    case ATYPE_OBJECT:
+        new ("Object", 0x20000000, 0) cObjectNode(bucket, data);
+        break;
+    case ATYPE_FLOATRAIL:
+        new ("FloatRail", 0x20000000, 0) cFloatRailNode(bucket, data);
+        break;
+    case ATYPE_SPRINGRAIL:
+        new ("SpringRail", 0x20000000, 0) cSpringRailNode(bucket, data);
+        break;
+    case ATYPE_DEADFADE: {
+        // Made and destroyed straight away (the destructor's work is what the replay wants).
+        cDeadFadeNode* node = new ("DeadFade", 0x20000000, 0) cDeadFadeNode(bucket, data);
+        delete node;
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/frame", restoreDeadBucket__7cReplayP15cReplayFramePtr);
 #ifdef SKIP_ASM

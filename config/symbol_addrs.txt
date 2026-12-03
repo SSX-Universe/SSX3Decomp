@@ -8591,6 +8591,7 @@ update__12cFlagManager = 0x0034C668; //type:func
 render__12cFlagManager = 0x0034C7F8; //type:func
 writeToReplayFrame__12cFlagManagerP14cBxReplayFrame = 0x0034C848; //type:func
 readFromReplayFrame__12cFlagManagerP14cBxReplayFrame = 0x0034C898; //type:func
+__10cFenceNodeiP14cBxReplayFrame = 0x0034CBE8; //type:func
 __9cAnimNodei12tObjNodeTypeP15tInstanceRecordb = 0x0034D9B0; //type:func
 __9cAnimNodeiP14cBxReplayFrame = 0x0034DAC8; //type:func
 _$_9cAnimNode = 0x0034DBA8; //type:func
