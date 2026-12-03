@@ -8738,6 +8738,7 @@ purge__10cBucketMan = 0x00354B38; //type:func
 add__10cBucketManP8cObjNodei = 0x00354C08; //type:func
 mergeBucket__10cBucketMani = 0x00354C98; //type:func
 remove__10cBucketManP8cObjNode = 0x00354E48; //type:func
+unlink__10cBucketManP8cObjNode = 0x00354E78; //type:func
 first__10cBucketMani = 0x00354EA8; //type:func
 last__10cBucketMani = 0x00354ED0; //type:func
 next__10cBucketManP8cObjNodei = 0x00354EF8; //type:func
