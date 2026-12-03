@@ -14,17 +14,18 @@ struct tUnknownBezierCacheEntry {
     /* 0x8 */ int Unknown8; // -1 when unused
 };
 
-// A 16-byte element with an empty constructor (no source name): retail keeps the set-up of its array
-// constructor loops in the cache's constructor. What it holds isn't known.
-struct tUnknownBezierCacheElement {
-    tUnknownBezierCacheElement() {}
+// One square grid of n x n vectors, as the cache allocates them per entry or block (no source name). The empty
+// constructor matters: retail runs the nested constructor loops for each grid.
+template <class T, int n>
+struct tUnknownBezierGrid {
+    tUnknownBezierGrid() {}
 
-    char Unknown0[0x10];
+    T V[n][n];
 };
 
-// The cache that cPS2BezierMan holds at 0x10 (render/beziercache; no source name). Size 0x32C as far as the
-// holder's layout shows. Its arrays have one element per detail level; the levels' grids are 4, 6 and 8
-// vertices square.
+// The cache that cPS2BezierMan holds at 0x10 (render/beziercache; no source name). Size 0x320, 16-byte aligned
+// (func_00372B78 stores its parameter tables with sq). Its arrays have one element per detail level; the levels'
+// grids are 4, 6 and 8 vertices square. func_00372B78 allocates everything and fills the tables.
 struct tUnknownBezierCache {
     tUnknownBezierCache();
     // Unnamed (see docs/unnamed_symbols.md).
@@ -37,30 +38,30 @@ struct tUnknownBezierCache {
     void func_00374440(const tPatchRecord* patch, t2Vector* out, int level);
 
     /* 0x000 */ int Unknown000[3];                     // entries per level
-    /* 0x00C */ char* Unknown00C[3];                   // zeroed and freed buffers, 12 bytes per entry
-    /* 0x018 */ tUnknownBezierCacheEntry* Unknown018[3];
-    /* 0x024 */ char* Unknown024[3];
-    /* 0x030 */ int* Unknown030[3];                    // free entry indices
+    /* 0x00C */ char* Unknown00C[3];                   // the entry buffers ("4x4CacheRecord" etc.), 12 bytes per entry
+    /* 0x018 */ tUnknownBezierCacheEntry* Unknown018[3]; // the same buffers as entries
+    /* 0x024 */ int* Unknown024[3];                    // "4x4FreeList" etc.
+    /* 0x030 */ int* Unknown030[3];                    // the same: free entry indices
     /* 0x03C */ int Unknown03C[3];                     // number of free entry indices
-    /* 0x048 */ char* Unknown048[3];
-    /* 0x054 */ char* Unknown054[3];
-    /* 0x060 */ char* Unknown060[3];
-    // The constructor shows six empty array-constructor loops (4, 6 and 8 elements, twice). The offsets of
-    // those six arrays are inferred, not shown by any code.
-    /* 0x06C */ tUnknownBezierCacheElement Unknown06C[4];
-    /* 0x0AC */ tUnknownBezierCacheElement Unknown0AC[6];
-    /* 0x10C */ tUnknownBezierCacheElement Unknown10C[8];
-    /* 0x18C */ char Unknown18C[0x10];
-    /* 0x19C */ int Unknown19C[3];                     // grid vertices along one side
+    /* 0x048 */ t3Vector* Unknown048[3];               // "4x4PosCache" etc.: a 4x4/6x6/8x8 grid per entry
+    /* 0x054 */ t2Vector* Unknown054[3];               // "4x4UVCache" etc.: a grid per entry
+    /* 0x060 */ t2Vector* Unknown060[3];               // "4x4LMUVCache" etc.: a grid per entry
+    // Per level, one (u^3, u^2, u, 1) row for each grid step u = i / (n - 1).
+    /* 0x070 */ t4Vector Unknown070[4];
+    /* 0x0B0 */ t4Vector Unknown0B0[6];
+    /* 0x110 */ t4Vector Unknown110[8];
+    /* 0x190 */ t4Vector* Unknown190[3];               // Unknown070, Unknown0B0 and Unknown110
+    /* 0x19C */ int Unknown19C[3];                     // grid vertices along one side: 4, 6 and 8
     /* 0x1A8 */ int Unknown1A8[3];                     // blocks per level
-    /* 0x1B4 */ char* Unknown1B4[3];
-    /* 0x1C0 */ char* Unknown1C0[3];
-    /* 0x1CC */ int* Unknown1CC[3];                    // free block indices
+    /* 0x1B4 */ t3Vector* Unknown1B4[3];               // "4x4NrmCache" etc.: a grid per block
+    /* 0x1C0 */ int* Unknown1C0[3];                    // "4x4FreeNrmList" etc.
+    /* 0x1CC */ int* Unknown1CC[3];                    // the same: free block indices
     /* 0x1D8 */ int Unknown1D8[3];                     // number of free block indices
-    /* 0x1E4 */ tUnknownBezierCacheElement Unknown1E4[4];
-    /* 0x224 */ tUnknownBezierCacheElement Unknown224[6];
-    /* 0x284 */ tUnknownBezierCacheElement Unknown284[8];
-    /* 0x304 */ char Unknown304[0x28];
+    // Per level, the derivative rows (3u^2, 2u, 1, 0).
+    /* 0x1F0 */ t4Vector Unknown1F0[4];
+    /* 0x230 */ t4Vector Unknown230[6];
+    /* 0x290 */ t4Vector Unknown290[8];
+    /* 0x310 */ t4Vector* Unknown310[3];               // Unknown1F0, Unknown230 and Unknown290
 };
 
 #endif /* RENDER_BEZIERCACHE_H */
