@@ -28,6 +28,14 @@ cTexFlipModifier::cTexFlipModifier(const tAddTexFlipData& data, tInstanceRecord*
 #endif
 
 INCLUDE_ASM("object/texflipmodifier", __16cTexFlipModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cTexFlipModifier::cTexFlipModifier(cBxReplayFrame* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cTexFlipModifierState*>(this)), sizeof(cTexFlipModifierState));
+    Instance = frame->readReplayInstance();
+    setupTexFlip();
+}
+#endif
 
 INCLUDE_ASM("object/texflipmodifier", setupTexFlip__16cTexFlipModifier);
 #ifdef SKIP_ASM
