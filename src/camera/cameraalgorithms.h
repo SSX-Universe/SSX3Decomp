@@ -327,7 +327,7 @@ public:
 class cBasicCameraAlgorithm : public cCameraAlgorithm {
 public:
     cBasicCameraAlgorithm();
-    virtual ~cBasicCameraAlgorithm();
+    virtual ~cBasicCameraAlgorithm() {} // inline: the cManual/cEditor destructors expand it
     virtual tPose getPose();
     virtual void snap(int viewIndex);
     virtual void snapCurrent();

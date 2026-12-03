@@ -4,6 +4,9 @@
 #pragma implementation "cameracontroller.h"
 #pragma implementation "camera.h"
 #pragma implementation "cameratarget.h"
+// Retail also has copies of cameraalgorithms.h inlines here (the destructors at 0x167DE8-0x167F70),
+// as well as in camera/trigger/triggeralgorithms.
+#pragma implementation "cameraalgorithms.h"
 #endif
 #include "common.h"
 #include "bx/bxutil.h"
@@ -1353,7 +1356,7 @@ INCLUDE_ASM("camera/race/racealgorithms", reset__10cPIDFilterf);
 // Out-of-line copy of the camera/pidfilter.h inline (#pragma implementation).
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00167DE8);
+INCLUDE_ASM("camera/race/racealgorithms", _$_16cCameraAlgorithm);
 
 INCLUDE_ASM("camera/race/racealgorithms", snap__21cBasicCameraAlgorithmi);
 #ifdef SKIP_ASM
@@ -1430,9 +1433,6 @@ bool cCameraAlgorithm::shouldSnapOnUpdate()
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", _$_21cBasicCameraAlgorithm);
-#ifdef SKIP_ASM
-cBasicCameraAlgorithm::~cBasicCameraAlgorithm() {}
-#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setPosition__21cBasicCameraAlgorithmRC8t4Vector);
 #ifdef SKIP_ASM
