@@ -1,5 +1,12 @@
 #include "common.h"
 #include "ai/riderhandler.h"
+#include "replay/frameptr.h"
+#include "intersect/worldinttypes.h"
+#include "world/worldcache.h"
+#include "ai/airpredictor.h"
+#include "ai/ridermetrix.h"
+#include "ai/focusbox.h"
+#include "world/world.h"
 #include "replay/replaycache.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
@@ -390,6 +397,115 @@ void cRiderHandler::func_00111AA0(const t4Vector& pos, const t4Vector& normal, i
 #endif
 
 INCLUDE_ASM("ai/riderhandler", writeToReplayFrame__13cRiderHandlerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cRiderHandler::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cRiderState*>(this)), sizeof(cRiderState));
+    RiderAnim->writeToReplayFrame(frame);
+    AnimModel->writeToReplayFrame(frame);
+    AirPredictor->writeToReplayFrame(frame);
+    RiderMetrix->writeToReplayFrame(frame);
+    tResourceID lineRID;
+    lineRID.m_ID = 0xFFFFFFFF;
+    if (LineHint->mPatch) {
+        lineRID = LineHint->mPatch->m_RID;
+    }
+    frame->write(reinterpret_cast<const char*>(&lineRID), sizeof(lineRID));
+    frame->write(reinterpret_cast<const char*>(LineHint), sizeof(tIntHint));
+    tResourceID wallRID;
+    wallRID.m_ID = 0xFFFFFFFF;
+    if (WallHint->mPatch) {
+        wallRID = WallHint->mPatch->m_RID;
+    }
+    frame->write(reinterpret_cast<const char*>(&wallRID), sizeof(wallRID));
+    frame->write(reinterpret_cast<const char*>(WallHint), sizeof(tIntHint));
+    frame->write(reinterpret_cast<const char*>(&MotionState), sizeof(MotionState));
+    frame->write(reinterpret_cast<const char*>(&ControlState), sizeof(ControlState));
+    cGroundMotion::writeToReplayFrame(frame);
+    cAirMotion::writeToReplayFrame(frame);
+    cWipeoutMotion::writeToReplayFrame(frame);
+    cRailslideMotion::writeToReplayFrame(frame);
+    cHandplantMotion::writeToReplayFrame(frame);
+    cBoardPressControl::writeToReplayFrame(frame);
+    cNaturalAirControl::writeToReplayFrame(frame);
+    cSpinControl::writeToReplayFrame(frame);
+    cGateControl::writeToReplayFrame(frame);
+    cRailslideControl::writeToReplayFrame(frame);
+    cWipeoutControl::writeToReplayFrame(frame);
+    cResetControl::writeToReplayFrame(frame);
+    cFinishLineControl::writeToReplayFrame(frame);
+    cHandplantControl::writeToReplayFrame(frame);
+    cUberGrindControl::writeToReplayFrame(frame);
+    cCheatFX::writeToReplayFrame(frame);
+    frame->write(reinterpret_cast<const char*>(AIPathIntersect), 0x20);
+    frame->write(reinterpret_cast<const char*>(TrackPathIntersect), 0x20);
+    int paths[2];
+    paths[0] = D_004D33A0.getTrackPathIndex(TrackPath);
+    paths[1] = D_004D33A0.getAIPathIndex(AIPath);
+    frame->write(reinterpret_cast<const char*>(paths), sizeof(paths));
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", readFromReplayFrame__13cRiderHandlerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cRiderHandler::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cRiderState*>(this)), sizeof(cRiderState));
+    RiderAnim->readFromReplayFrame(frame);
+    AnimModel->readFromReplayFrame(frame);
+    AirPredictor->readFromReplayFrame(frame);
+    RiderMetrix->readFromReplayFrame(frame);
+    tResourceID lineRID = tResourceID::Invalid();
+    frame->read(reinterpret_cast<char*>(&lineRID), sizeof(lineRID));
+    frame->read(reinterpret_cast<char*>(LineHint), sizeof(tIntHint));
+    if (lineRID != tResourceID::Invalid()) {
+        LineHint->mPatch = cWorld::getTheWorld()->getPatchResource(lineRID);
+    }
+    tResourceID wallRID = tResourceID::Invalid();
+    frame->read(reinterpret_cast<char*>(&wallRID), sizeof(wallRID));
+    frame->read(reinterpret_cast<char*>(WallHint), sizeof(tIntHint));
+    if (wallRID != tResourceID::Invalid()) {
+        WallHint->mPatch = cWorld::getTheWorld()->getPatchResource(wallRID);
+    }
+    frame->read(reinterpret_cast<char*>(&MotionState), sizeof(MotionState));
+    frame->read(reinterpret_cast<char*>(&ControlState), sizeof(ControlState));
+    cGroundMotion::readFromReplayFrame(frame);
+    cAirMotion::readFromReplayFrame(frame);
+    cWipeoutMotion::readFromReplayFrame(frame);
+    cRailslideMotion::readFromReplayFrame(frame);
+    cHandplantMotion::readFromReplayFrame(frame);
+    cBoardPressControl::readFromReplayFrame(frame);
+    cNaturalAirControl::readFromReplayFrame(frame);
+    cSpinControl::readFromReplayFrame(frame);
+    cGateControl::readFromReplayFrame(frame);
+    cRailslideControl::readFromReplayFrame(frame);
+    cWipeoutControl::readFromReplayFrame(frame);
+    cResetControl::readFromReplayFrame(frame);
+    cFinishLineControl::readFromReplayFrame(frame);
+    cHandplantControl::readFromReplayFrame(frame);
+    cUberGrindControl::readFromReplayFrame(frame);
+    cBoardWakeFX::reset();
+    cBoardSparkFX::reset();
+    cBoardTrailFX::reset();
+    cSpeedBoostFX::reset();
+    cTrickBoostFX::func_002EADC0();
+    cAirStreamerFX::func_002EF6A0();
+    cAngerFX::func_002D4BE0();
+    cPlayerIndicatorFX::func_002E3930();
+    cPunchFX::reset();
+    cCheatFX::readFromReplayFrame(frame);
+    frame->read(reinterpret_cast<char*>(AIPathIntersect), 0x20);
+    frame->read(reinterpret_cast<char*>(TrackPathIntersect), 0x20);
+    int paths[2];
+    frame->read(reinterpret_cast<char*>(paths), sizeof(paths));
+    TrackPath = D_004D33A0.getTrackPath(paths[0]);
+    AIPath = D_004D33A0.getAIPath(paths[1]);
+    if (FocusBox) {
+        FocusBox->Position = Orientation.P;
+    }
+    RiderAnim->setupAnimation(false);
+    AnimModel->buildSkelMatrices();
+    updateCollideInfo();
+}
+#endif
 
