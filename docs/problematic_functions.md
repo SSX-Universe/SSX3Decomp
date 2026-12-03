@@ -1409,7 +1409,11 @@ Returns 0x100 for event 9 on the trick menu and for events 8-9 elsewhere, 0x101 
 branches to shared returns where ours selects with movn. Tried: if/else returns (48.5%), switches (48.4%), early
 returns with a nested range test (73.31%).
 
-## camera/cameraalgorithms: `update__19cSplineCamAlgorithm` (93.87%)
+## camera/cameraalgorithms: `update__19cSplineCamAlgorithm` (97.28%)
+97.28% with the g++ `<?` operator for both time clamps (93.87% with EA::Math::fMin). Left: the first block's float
+registers (retail LastEvaluatedTime fv1, TotalTime ft0, the 1/60 constant ft1), HeightOffset loaded into fs0 before the
+getPosition call, and the stack slots below. Also tried with `<?`: a separate time statement, a TotalTime local, a
+HeightOffset local (95.53%), the ZAxis product as a local (87.35%). Notes from the fMin version:
 Same instructions, but retail's vector temporaries sit at other stack slots (the point at 0x30 and the focus temporaries 0x10 apart from
 ours) and its first float loads are ordered LastEvaluatedTime, TotalTime, then Speed after the Position copy. Tried: a `delta` local and a
 `result` local (retail seems to have both, but the frame then grows by 0x10: 93.7%), moving the Position copy before the Speed load, a
