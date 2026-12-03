@@ -29,6 +29,7 @@ int MEM_initadr(char* mem, int size);
 void MEM_clear(void* dest, int count);
 // The 16-bit CRC of size bytes, starting from crc.
 int MEM_crc16(const void* data, int size, int crc);
+void SORT_shell(int count, int* keys, int* order); // sorts order[] by keys[] (PSP BXSORT_shell)
 // Allocates a named block of main memory.
 void* MEM_alloc(const char* name, int size, int flags);
 // Allocates a named block whose address plus offset is a multiple of align.

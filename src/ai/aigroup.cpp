@@ -133,6 +133,62 @@ void cAI::UpdateAggression()
 #endif
 
 INCLUDE_ASM("ai/aigroup", UpdateRankingPlacement__3cAI);
+#ifdef SKIP_ASM
+// Sorts the riders by the race's ranking type and gives each its new place, telling the audio when a place changes.
+void cAI::UpdateRankingPlacement()
+{
+    int order[6];
+    int keys[6];
+    int i;
+
+    if (RaceRankType == AI_RR_None) {
+        return;
+    }
+    if (!isAILoadedAndReady()) {
+        return;
+    }
+    for (i = 0; i < getNumRiders(); i++) {
+        order[i] = i;
+        cRider* rider = Riders[i];
+        switch (RaceRankType) {
+        case AI_RR_DistToFinish:
+            if (rider->Actor) {
+                keys[i] = 0xFFFF;
+            } else {
+                // Both branches are the same; retail still evaluates isFinishedRace (the PSP build calls it too).
+                if (rider->isFinishedRace()) {
+                    keys[i] = -(int)(rider->getDistanceLeft() + (float)(rider->RaceRanking * 20));
+                } else {
+                    keys[i] = -(int)(rider->getDistanceLeft() + (float)(rider->RaceRanking * 20));
+                }
+            }
+            break;
+        case AI_RR_TotalPoints:
+            if (rider->Actor) {
+                keys[i] = -0xFFFF;
+            } else {
+                keys[i] = rider->getMetrix()->getTotals().TotalPoints;
+            }
+            break;
+        }
+    }
+    SORT_shell(getNumRiders(), keys, order);
+    for (int j = 0; j < NumberOfRidersAllocated; j++) {
+        if (Riders[order[j]]->RaceRanking != j) {
+            cRider* behind = 0;
+            cRider* ahead = 0;
+            if (j > 0) {
+                ahead = Riders[order[j - 1]];
+            }
+            if (j < NumberOfRidersAllocated - 1) {
+                behind = Riders[order[j + 1]];
+            }
+            cAudioInterface::bxAudio()->ChangePosition(Riders[order[j]], behind, ahead, Riders[order[j]]->RaceRanking, j);
+        }
+        Riders[order[j]]->RaceRanking = j;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/aigroup", ridersOnPath__3cAIP7cAIPath);
 #ifdef SKIP_ASM
