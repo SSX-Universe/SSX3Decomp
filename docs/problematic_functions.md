@@ -719,6 +719,9 @@ The parameter order is a guess from the entry's field order.
 ## luno/lunovm: cLunoVM::run, both overloads (partials)
 
 - `run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRQ24luno8cLunoVar` (98.84%) and `run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRCQ24luno8cLunoVarRQ24luno8cLunoVar` (98.82%): same instructions; in the inlined `cLunoVar::remove()` for `Registers[1]`, retail stores `Type` through the element pointer (`sw zero, 0x8(s1)`) where ours uses the array base (`sw zero, 0x14(s0)`), the same address. Tried: a reference to `Registers[1]`, `*(Registers + 1)`, a local copy of `Registers` (81%), and `remove()` with its two stores swapped (98.79%) or through `this->` (no change).
+## render/beziercache: `func_00374180` and `func_00374518` (hand-written VU0 asm, left as asm)
+
+- Tasks 967 (`func_00374180`, 70 instructions) and 970 (`func_00374518`, 162 instructions): hand-written VU0 asm loops that keep their vector registers (vf1-vf23 are used) live across the loop, so they stay as INCLUDE_ASM (manager decision, 2026-12-03). No C++ attempted; the tasks were handed back as stuck so the queue stops offering them.
 
 ## render/ps2graphicsman: `func_003826E0__15cPS2GraphicsMan` (MATCH, only with `volatile`)
 
