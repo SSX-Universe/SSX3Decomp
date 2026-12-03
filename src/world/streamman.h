@@ -7,6 +7,16 @@
 
 class cWorldCache;
 
+// The header in front of each chunk of streamed data (PSP name; the PSP map leaves its first word's bitfields
+// unnamed): the data type in the low byte, the data size above it, then the resource.
+struct tStreamChunk {
+    tStreamChunk() : m_RID(0xFFFFFFFF) {}
+
+    /* 0x0 */ unsigned int Unknown00 : 8; // eBxStreamDataType
+    /* 0x0 */ unsigned int Unknown01 : 24; // the size of the data after the header
+    /* 0x4 */ tResourceID m_RID;
+};
+
 // The kinds of streamed data (PSP names); only the ones used by decompiled code are declared.
 enum eBxStreamDataType {
     kBxStreamData_Material = 0,

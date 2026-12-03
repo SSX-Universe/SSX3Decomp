@@ -4,6 +4,7 @@
 #include "world/streamman.h"
 #include "world/worldcache.h"
 #include "bx/memman.h"
+#include "realmem.h"
 #include <stdio.h>
 
 INCLUDE_ASM("world/streamman", __10cStreamMan);
@@ -189,6 +190,118 @@ int cStreamMan::decompressChunk(char* dst, int dstSize, const char* src)
 #endif
 
 INCLUDE_ASM("world/streamman", processChunk__10cStreamManRiRPc);
+#ifdef SKIP_ASM
+// Feeds size bytes of decompressed stream data at data through the chunk parser: each chunk header asks the world
+// cache for memory, then the chunk's data is copied into it and submitted once complete. A header split across
+// calls is carried over. False when the cache is out of memory; the next call retries the same chunk.
+bool cStreamMan::processChunk(int& size, char*& data)
+{
+    while (size >= 8 || (size > 0 && m_uiBxChunkSizeLeft != 0) || m_bAllocFailed) {
+        if (m_bAllocFailed) {
+        m_pBxChunkMemHandle = mp_WorldCache->addBxStreamDataTest(m_ActiveHull,
+                                                                 static_cast<eBxStreamDataType>(m_BxChunkDataType),
+                                                                 m_BxChunkResourceID, m_uiBxChunkSizeLeft);
+        if (m_pBxChunkMemHandle == reinterpret_cast<char*>(-1)) {
+            return false;
+        }
+            m_bAllocFailed = false;
+        if (m_pBxChunkMemHandle != 0) {
+            m_pBxChunkMemPtr = m_pBxChunkMemHandle;
+            m_bBxChunkWriteEnable = true;
+        } else {
+            m_bBxChunkWriteEnable = false;
+            if (m_uiBxChunkSizeLeft == 0) {
+                m_bBxNullChunk = true;
+            }
+        }
+        } else if (m_uiBxChunkSizeLeft == 0) {
+            if (m_iCarrySize != 0) {
+                tStreamChunk chunk;
+                char* dst = reinterpret_cast<char*>(&chunk);
+                int i;
+                for (i = 0; i < m_iCarrySize; i++) {
+                    dst[i] = m_sCarryData[i];
+                }
+                for (i = m_iCarrySize; i < 8; i++) {
+                    dst[i] = *data++;
+                    size--;
+                }
+                m_BxChunkDataType = chunk.Unknown00;
+                m_BxChunkResourceID = chunk.m_RID;
+                m_uiBxChunkSizeLeft = chunk.Unknown01;
+                m_iCarrySize = 0;
+            } else {
+                tStreamChunk chunk;
+                char* dst = reinterpret_cast<char*>(&chunk);
+                for (int i = 7; i >= 0; i--) {
+                    *dst++ = *data++;
+                    size--;
+                }
+                m_BxChunkDataType = chunk.Unknown00;
+                m_BxChunkResourceID = chunk.m_RID;
+                m_uiBxChunkSizeLeft = chunk.Unknown01;
+            }
+        m_pBxChunkMemHandle = mp_WorldCache->addBxStreamDataTest(m_ActiveHull,
+                                                                 static_cast<eBxStreamDataType>(m_BxChunkDataType),
+                                                                 m_BxChunkResourceID, m_uiBxChunkSizeLeft);
+        if (m_pBxChunkMemHandle == reinterpret_cast<char*>(-1)) {
+            return false;
+        }
+        if (m_pBxChunkMemHandle != 0) {
+            m_pBxChunkMemPtr = m_pBxChunkMemHandle;
+            m_bBxChunkWriteEnable = true;
+        } else {
+            m_bBxChunkWriteEnable = false;
+            if (m_uiBxChunkSizeLeft == 0) {
+                m_bBxNullChunk = true;
+            }
+        }
+        }
+
+        if (size != 0) {
+            int count = size;
+            if (static_cast<int>(m_uiBxChunkSizeLeft) < count) {
+                count = m_uiBxChunkSizeLeft;
+            }
+            m_uiBxChunkSizeLeft -= count;
+            if (m_bBxChunkWriteEnable) {
+                MEM_copy(m_pBxChunkMemPtr, data, count);
+                m_pBxChunkMemPtr += count;
+                if (m_uiBxChunkSizeLeft == 0) {
+                    mp_WorldCache->addBxStreamDataSubmit(m_ActiveHull,
+                                                         static_cast<eBxStreamDataType>(m_BxChunkDataType),
+                                                         m_BxChunkResourceID, m_pBxChunkMemHandle);
+                    m_pBxChunkMemHandle = 0;
+                    m_uiNumHullChunk--;
+                }
+            } else if (m_uiBxChunkSizeLeft == 0) {
+                m_uiNumHullChunk--;
+                if (m_bBxNullChunk) {
+                    mp_WorldCache->addBxStreamDataSubmit(m_ActiveHull,
+                                                         static_cast<eBxStreamDataType>(m_BxChunkDataType),
+                                                         m_BxChunkResourceID, NULLCHUNK());
+                    m_bBxNullChunk = false;
+                }
+            }
+            data += count;
+            size -= count;
+        }
+
+        if (m_uiNumHullChunk == 0) {
+            size = 0;
+            break;
+        }
+    }
+
+    if (size != 0) {
+        m_iCarrySize = size;
+        for (int i = 0; i < size; i++) {
+            m_sCarryData[i] = *data++;
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_RODATA("world/streamman", D_00494D90);
 
