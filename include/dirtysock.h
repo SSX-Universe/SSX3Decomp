@@ -8,6 +8,8 @@
 extern "C" {
 #endif
 
+void func_003F6A40(); // binds IOP RPC service 0x237; initOnline calls it once VOIPF.IRX is loaded
+void func_003F6AB0(); // clears the flag func_003F6A40 sets; initOnline calls it when VOIPF.IRX fails
 void func_003F6AF0(); // network/gamecomm's func_00266DF8 calls it
 void func_003F7EE0(const void* config);
 void func_003F7F18();

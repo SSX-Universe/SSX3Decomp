@@ -95,5 +95,7 @@ public:
 extern cSSXApp* SSXApp;
 // Whether the online features are on (PSP name).
 extern bool EnableOnline;
+// Loads the IOP modules for the network adaptor, modem, USB keyboard and DirtySock, and sets EnableOnline.
+void initOnline();
 
 #endif /* MAIN_SSXAPP_H */

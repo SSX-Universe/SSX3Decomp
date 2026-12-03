@@ -28,9 +28,14 @@
 #include "shape.h"
 #include "_Unknown/cPreStartScreen.h"
 #include <string.h>
+#include <stdio.h>
+#include "bx/ps2main.h"
+#include "thread.h"
+#include "libmrpc.h"
+#include "dirtysock.h"
+#include "online/usbkeyboard.h"
 
-// The USB keyboard unit's object (created and destroyed in online/usbkeyboard; its class isn't named yet).
-extern void* D_004A33F0;
+// Polls the USB keyboard (unnamed; D_004A33F0 is declared in online/usbkeyboard.h).
 void func_002668E8(void* object);
 
 // Set when the command line turns the HUD off.
@@ -354,7 +359,51 @@ void cSSXApp::activateBEOptions()
 }
 #endif
 
-INCLUDE_ASM("main/ssxapp", initOnline);
+INCLUDE_ASM("main/ssxapp", initOnline__Fv);
+#ifdef SKIP_ASM
+// Online is on when the network adaptor (SMAP) or the USB modem (SPDUART) driver loads; PPPoE needs SMAP.
+void initOnline()
+{
+    char args[256];
+    D_004A3E94->func_00319718("USBD.IRX", 0, 0x2B, "hub=1\0dev=11\0ed=32\0gtd=64\0itd=64\0ioreq=128");
+    int smap = 0;
+    D_004A3E94->func_00319718("USBKB.IRX", 0, 0x10, "keybd=2\0debug=0");
+    D_004A3E94->func_00319718("DEV9.IRX", 0, 0, 0);
+    D_004A3E94->func_00319930();
+    D_004A3E94->func_00319718("INET.IRX", 1, 0x12, "mem=96KB\0debug=00");
+    int length = sprintf(args, "icon=%sCNF\\SYS_NET.ICO%s%ciconsys=%sCNF\\ICON.SYS%s", "cdrom0:\\", ";1", 0,
+                         "cdrom0:\\", ";1");
+    D_004A3E94->func_00319718("NETCNF.IRX", 1, length + 1, args);
+    D_004A3E94->func_00319718("INETCTL.IRX", 1, 0x14, "-no_auto\0-no_decode");
+    EnableOnline = false;
+    if (D_004A3E94->func_00319718("SMAP.IRX", 0, 0, 0) >= 0) {
+        EnableOnline = true;
+        smap = 1;
+    }
+    D_004A3E94->func_00319718("PPP.IRX", 1, 0, 0);
+    length = sprintf(args, "dial=%sCNF\\DIAL_SPD.CNF%s%c-nogci", "cdrom0:\\", ";1", 0);
+    if (D_004A3E94->func_00319718("SPDUART.IRX", 0, length + 1, args) >= 0) {
+        EnableOnline = true;
+    }
+    if (EnableOnline && smap) {
+        D_004A3E94->func_00319718("PPPOE.IRX", 1, 0, 0);
+    }
+    THREAD_yieldticks(10);
+    if (EnableOnline) {
+        D_004A3E94->func_003197D0();
+        D_004A3E94->func_00319718("LIBNET.IRX", 1, 0, 0);
+        sceSifMInitRpc(0);
+        D_004A3E94->func_00319718("DRTYSCKF.IRX", 1, 0, 0);
+        D_004A3E94->func_00319718("LGAUD.IRX", 0, 0x12, "rpc=0\0maxstream=0");
+        if (D_004A3E94->func_00319718("VOIPF.IRX", 0, 0, 0) >= 0) {
+            func_003F6A40();
+        } else {
+            func_003F6AB0();
+        }
+    }
+    func_00266788();
+}
+#endif
 
 INCLUDE_RODATA("main/ssxapp", D_00479918);
 
