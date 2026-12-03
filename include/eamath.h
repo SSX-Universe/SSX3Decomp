@@ -215,10 +215,17 @@ inline float rateslide(float cur, float target, float rate)
 }
 
 // Clamps x to [lo, hi] (a global helper in the PSP build). The upper clamp is the g++ minimum operator, which
-// compiles to min.s. One conditional expression, not two returns: the callers keep the result apart from its use.
+// compiles to min.s. Written as an if with one result local (not a conditional expression): retail loads hi
+// before the lo test, e.g. cRailslideMotion::setCrookedAngle.
 inline float bracket(float lo, float x, float hi)
 {
-    return lo <= x ? (x <? hi) : lo;
+    float result;
+    if (lo <= x) {
+        result = x <? hi;
+    } else {
+        result = lo;
+    }
+    return result;
 }
 
 // 0 below lo, 1 above hi, and the fraction of the way from lo to hi in between (a global helper in the PSP build).

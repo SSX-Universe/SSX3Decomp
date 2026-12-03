@@ -46,18 +46,12 @@ void cRailslideMotion::gainFocus(eMotionState prev)
 
 INCLUDE_ASM("ai/motion/railslidemotion", setCrookedAngle__16cRailslideMotionRC8t4Vector);
 #ifdef SKIP_ASM
-// 98.11%, see docs/problematic_functions.md: retail keeps the angle in $f12.
 void cRailslideMotion::setCrookedAngle(const t4Vector& railNorm)
 {
     t4Vector upNorm = getRailUpNorm(railNorm);
     t4Vector sideNorm = upNorm % railNorm;
     CrookedSlideAngle = EA::Math::fATan2(getFront() * sideNorm, getFront() * railNorm);
-    float limit = deg2rad(45.0f);
-    float clamped = -limit;
-    if (clamped <= CrookedSlideAngle) {
-        clamped = CrookedSlideAngle <? limit;
-    }
-    CrookedSlideAngle = clamped;
+    CrookedSlideAngle = bracket(-deg2rad(45.0f), CrookedSlideAngle, deg2rad(45.0f));
 }
 #endif
 
