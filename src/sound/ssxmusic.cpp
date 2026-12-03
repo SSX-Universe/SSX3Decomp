@@ -175,7 +175,8 @@ void cSSXAudio::func_0028D488()
     int previous = Unknown62A4;
     int numSongs = GetMusicSys()->NumSongs;
     GetMusicSys()->CurrentSong = (GetStreamSys()->SndRand() & 0x7FFF) * numSongs / 0x7FFFu;
-    for (int steps = (GetStreamSys()->SndRand() & 0x7FFF) * 10 / 0x7FFFu + 1; steps != 0; steps--) {
+    int steps = (GetStreamSys()->SndRand() & 0x7FFF) * 10 / 0x7FFFu + 1;
+    for (int i = 0; i < steps; i++) {
         GetMusicSys()->func_002B42B8(1, func_0028D8A0());
     }
     if (previous == GetMusicSys()->CurrentSong) {
