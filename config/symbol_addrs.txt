@@ -10096,6 +10096,7 @@ func_003D16C8__Fv = 0x003D16C8; //type:func
 func_003D16E8__Fv = 0x003D16E8; //type:func
 func_003D3010__Fv = 0x003D3010; //type:func
 func_003DB9D8__FPCci = 0x003DB9D8; //type:func
+func_003DBB68__FPCcUi = 0x003DBB68; //type:func
 USTR_length = 0x003DBCA0; //type:func
 USTR_copy = 0x003DBE20; //type:func
 USTR_ncopy = 0x003DBE40; //type:func
