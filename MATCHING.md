@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,204 | 60.93% |
+| Matching | 9,208 | 60.95% |
 | Partial | 339 | 2.24% |
-| Not started | 5,564 | 36.83% |
+| Not started | 5,560 | 36.80% |
 | **Total** | **15,107** | |
 
-Code matched: 1,628,172 of 3,330,616 bytes (48.89%).
+Code matched: 1,628,996 of 3,330,616 bytes (48.91%).
 
 ## Per-file summary
 
@@ -272,6 +272,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/ps2chunkresolve` | 7 | 1 | 0 | 8 |
 | `world/wscriptcache` | 8 | 0 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
+| `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `be/beintaggression` | 7 | 0 | 0 | 7 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
@@ -286,7 +287,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/boardwakefx` | 5 | 2 | 1 | 8 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
-| `ai/aigroup` | 6 | 0 | 1 | 7 |
 | `ai/control/handplantcontrol` | 5 | 1 | 1 | 7 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
@@ -775,6 +775,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cUIText_setUnicode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_setUseDisabledColour` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_setUseStaticColour` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_getColour` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_getDrawLayer` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_getPivot` | 1 | 0 | 0 | 1 |
@@ -1162,6 +1163,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001F36C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F36D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0020E9A0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0020EB08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00212208` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002122E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002124C8` | 1 | 0 | 0 | 1 |
@@ -1727,6 +1729,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A6378` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6398` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A63B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A6548` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A65A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6618` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003ABE40` | 1 | 0 | 0 | 1 |
@@ -5478,7 +5481,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_ctor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::cUIThing(void)` | Matching | 0.00% | 64 |
 
 ### `_Unknown/cUIThing_getColour`
 
@@ -11530,7 +11537,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0020EB08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownHUDRiderPart::~tUnknownHUDRiderPart(void)` | Matching | 99.28% | 72 |
 
 ### `_Unknown/func_0020EB50`
 
@@ -22766,7 +22777,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A6548`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::tAttrThing::tAttrThing(void)` | Matching | 0.00% | 88 |
 
 ### `_Unknown/func_003A65A0`
 
@@ -23374,11 +23389,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/aigroup`
 
-6 matching, 0 partial, 1 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAI::UpdateAggression` | Matching | 100.00% | 288 |
+| `cAI::UpdateRankingPlacement` | Matching | 100.00% | 600 |
 | `cAI::ridersOnPath(cAIPath *)` | Matching | 100.00% | 64 |
 | `cAI::UpdateGroupAI` | Matching | 99.96% | 792 |
 | `cAI::RefreshGroupAI` | Matching | 99.05% | 424 |
