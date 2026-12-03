@@ -20,6 +20,19 @@ tModifierBlock::tModifierBlock()
 #endif
 
 INCLUDE_ASM("object/modifierblock", _$_14tModifierBlock);
+#ifdef SKIP_ASM
+tModifierBlock::~tModifierBlock()
+{
+    remTransformModifier();
+    remUVScrollModifier();
+    remTexFlipModifier();
+    remPhysicsModifier();
+    remEffectModifier();
+    tResourceID id;
+    id.m_ID = 0xFFFFFFFF;
+    remRailModifier(id);
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", getBoundBox__C14tModifierBlock);
 #ifdef SKIP_ASM

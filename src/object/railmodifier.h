@@ -1,6 +1,10 @@
 #ifndef OBJECT_RAILMODIFIER_H
 #define OBJECT_RAILMODIFIER_H
 
+// The out-of-line copies of this header's inlines (and its vtables) are emitted by
+// src/_Unknown/func_00360D40.cpp (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "wscript/wscriptman.h"
 #include "vector.h"
@@ -38,7 +42,7 @@ struct tAddRailData {
 class cRailLink {
 public:
     cRailLink() {}
-    virtual ~cRailLink();
+    virtual ~cRailLink() { unlink(); }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void update();
     void add(cRailLink* link);
