@@ -192,6 +192,213 @@ void cGameComm::setState(tGameComm state)
 #endif
 
 INCLUDE_ASM("network/gamecomm", update__9cGameComm);
+#ifdef SKIP_ASM
+// "SSXPingServer" (defined in online/lobbyman).
+extern const char D_00481380[];
+
+// Once a frame: collects the server ping replies, runs the queues and error checks, then steps the session
+// set-up state machine. The two machines walk the states in mirrored order (mNumPlayers set: the first table).
+void cGameComm::update()
+{
+    if (mPingTimer > 0) {
+        char data[0x100];
+        ProtoPingResponseT response;
+        int length;
+
+        mPingTimer--;
+        for (;;) {
+            length = sizeof(data);
+            if (!ProtoPingResponse(mPing, data, &length, &response)) {
+                break;
+            }
+            if (strncmp(data, D_00481380, 0xD) == 0) {
+                for (int i = 0; i < mNumPings; i++) {
+                    if (mPingIDs[i] == response.Unknown08) {
+                        mPingTimer = 0;
+                        Unknown13C = 1;
+                        break;
+                    }
+                }
+                if (mPingTimer <= 0) {
+                    break;
+                }
+            }
+        }
+        if (mPingTimer > 0 && mNumPings < 4) {
+            if (Unknown0BC > 0) {
+                Unknown0BC--;
+            } else {
+                mPingIDs[mNumPings++] = ProtoPingRequestServer(mPing, mPingAddress, D_00481380, 0xE);
+                Unknown0BC = 4;
+            }
+        }
+    }
+    Unknown0B0 -= 0.15f;
+    if (Unknown0B0 < 0.0f) {
+        Unknown0B0 = 0.0f;
+    }
+    if (mUnPauseTimer > 0) {
+        mUnPauseTimer--;
+    }
+    updateMessageDisplay();
+    updateTimeout();
+    if (checkErrors()) {
+        return;
+    }
+    updateReadQueue();
+    updateWriteQueue();
+    asyncReadUpdate();
+    asyncWriteUpdate();
+    updateCmdQueue();
+    if (checkErrors()) {
+        return;
+    }
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+    if (mNumPlayers) {
+        switch (mState) {
+        case kGameComm_Init:
+            setState(kGameComm_SendSettings);
+            break;
+        case kGameComm_SendSettings:
+            asyncWrite(mAIRandSeed, 0x2C);
+            setState(kGameComm_SendSettingsWait);
+            break;
+        case kGameComm_SendSettingsWait:
+            if (asyncWriteComplete()) {
+                setState(kGameComm_RecvSettings);
+            }
+            break;
+        case kGameComm_RecvSettings:
+            asyncRead(&mSync[1], sizeof(mSync[1]));
+            setState(kGameComm_RecvSettingsWait);
+            break;
+        case kGameComm_RecvSettingsWait:
+            if (asyncReadComplete()) {
+                setState(kGameComm_SendBE);
+            }
+            break;
+        case kGameComm_SendBE:
+            network->getSyncData(0, mBEBuffer);
+            asyncWrite(mBEBuffer, mSyncDataSize);
+            setState(kGameComm_SendBEWait);
+            break;
+        case kGameComm_SendBEWait:
+            if (asyncWriteComplete()) {
+                setState(kGameComm_RecvBE);
+            }
+            break;
+        case kGameComm_RecvBE:
+            asyncRead(mBEBuffer, mSyncDataSize);
+            setState(kGameComm_RecvBEWait);
+            break;
+        case kGameComm_RecvBEWait:
+            if (asyncReadComplete()) {
+                network->setSyncData(1, mBEBuffer);
+                setState(kGameComm_SendLatency);
+            }
+            break;
+        case kGameComm_SendLatency:
+            mNetLatency[0] = cCommSystem::mCommSystem->getLatency(mChannel);
+            asyncWrite(&mNetLatency[0], 4);
+            setState(kGameComm_SendLatencyWait);
+            break;
+        case kGameComm_SendLatencyWait:
+            if (asyncWriteComplete()) {
+                setState(kGameComm_RecvLatency);
+            }
+            break;
+        case kGameComm_RecvLatency:
+            asyncRead(&mNetLatency[1], 4);
+            setState(kGameComm_RecvLatencyWait);
+            break;
+        case kGameComm_RecvLatencyWait:
+            if (asyncReadComplete()) {
+                setState(kGameComm_InitGameActive);
+            }
+            break;
+        case kGameComm_InitGameActive:
+            setState(kGameComm_GameActive);
+            break;
+        case kGameComm_GameActive:
+            checkActive();
+            break;
+        case kGameComm_GameOver:
+            break;
+        }
+    } else {
+        switch (mState) {
+        case kGameComm_Init:
+            setState(kGameComm_RecvSettings);
+            break;
+        case kGameComm_RecvSettings:
+            asyncRead(mAIRandSeed, 0x2C);
+            setState(kGameComm_RecvSettingsWait);
+            break;
+        case kGameComm_RecvSettingsWait:
+            if (asyncReadComplete()) {
+                setState(kGameComm_SendSettings);
+            }
+            break;
+        case kGameComm_SendSettings:
+            asyncWrite(&mSync[1], sizeof(mSync[1]));
+            setState(kGameComm_SendSettingsWait);
+            break;
+        case kGameComm_SendSettingsWait:
+            if (asyncWriteComplete()) {
+                setState(kGameComm_RecvBE);
+            }
+            break;
+        case kGameComm_RecvBE:
+            asyncRead(mBEBuffer, mSyncDataSize);
+            setState(kGameComm_RecvBEWait);
+            break;
+        case kGameComm_RecvBEWait:
+            if (asyncReadComplete()) {
+                network->setSyncData(0, mBEBuffer);
+                setState(kGameComm_SendBE);
+            }
+            break;
+        case kGameComm_SendBE:
+            network->getSyncData(1, mBEBuffer);
+            asyncWrite(mBEBuffer, mSyncDataSize);
+            setState(kGameComm_SendBEWait);
+            break;
+        case kGameComm_SendBEWait:
+            if (asyncWriteComplete()) {
+                setState(kGameComm_RecvLatency);
+            }
+            break;
+        case kGameComm_RecvLatency:
+            asyncRead(&mNetLatency[0], 4);
+            setState(kGameComm_RecvLatencyWait);
+            break;
+        case kGameComm_RecvLatencyWait:
+            if (asyncReadComplete()) {
+                setState(kGameComm_SendLatency);
+            }
+            break;
+        case kGameComm_SendLatency:
+            mNetLatency[1] = cCommSystem::mCommSystem->getLatency(mChannel);
+            asyncWrite(&mNetLatency[1], 4);
+            setState(kGameComm_SendLatencyWait);
+            break;
+        case kGameComm_SendLatencyWait:
+            if (asyncWriteComplete()) {
+                setState(kGameComm_InitGameActive);
+            }
+            break;
+        case kGameComm_InitGameActive:
+            setState(kGameComm_GameActive);
+            break;
+        case kGameComm_GameActive:
+            checkActive();
+            break;
+        case kGameComm_GameOver:
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", localDisconnected__9cGameCommb);
 #ifdef SKIP_ASM
@@ -695,9 +902,6 @@ float cGameComm::getLatency()
 
 INCLUDE_ASM("network/gamecomm", func_002583A8__9cGameCommUii);
 #ifdef SKIP_ASM
-// "SSXPingServer" (defined in online/lobbyman).
-extern const char D_00481380[];
-
 // Pings the server unless a ping is still being waited for.
 void cGameComm::func_002583A8(unsigned int address, int seconds)
 {
