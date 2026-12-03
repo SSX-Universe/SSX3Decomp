@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,881 | 58.79% |
+| Matching | 8,882 | 58.79% |
 | Partial | 308 | 2.04% |
-| Not started | 5,918 | 39.17% |
+| Not started | 5,917 | 39.17% |
 | **Total** | **15,107** | |
 
-Code matched: 1,509,832 of 3,330,616 bytes (45.33%).
+Code matched: 1,509,904 of 3,330,616 bytes (45.33%).
 
 ## Per-file summary
 
@@ -1414,6 +1414,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00359228` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00359270` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003592D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003593D0` | 1 | 0 | 0 | 1 |
@@ -18103,7 +18104,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00359228`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimDeltaNode::cAnimDeltaNode(int, tInstanceRecord *, tMakeAnimDeltaData const *)` | Matching | 100.00% | 72 |
 
 ### `_Unknown/func_00359270`
 
