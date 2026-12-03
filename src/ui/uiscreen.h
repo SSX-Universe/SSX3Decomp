@@ -157,6 +157,9 @@ public:
     // Two names of up to 24 characters ("hlu1"/"hld1" style).
     /* 0x8C */ char mszUpHighlight[0x19];
     /* 0xA5 */ char mszDownHighlight[0x19];
+    /* 0xC0 */ int mValue; // PSP names
+    /* 0xC4 */ int mNumValues;
+    /* 0xC8 */ int mPage;
     // Inline in retail; a name that doesn't fit leaves an empty string (no source names).
     void setUpHighlight(const char* name)
     {

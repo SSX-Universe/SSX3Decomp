@@ -7,6 +7,7 @@
 #include "ui/uianimation.h"
 #include "refpack.h"
 #include "realmem.h"
+#include "bx/hashname.h"
 
 INCLUDE_ASM("ui/uiscrollbar", _$_12cUIScrollBar);
 #ifdef SKIP_ASM
@@ -43,6 +44,110 @@ void cUIScrollBar::render2D(float x, float y)
 #endif
 
 INCLUDE_ASM("ui/uiscrollbar", setValues__12cUIScrollBariii);
+#ifdef SKIP_ASM
+// Plays the up or down highlight when the value moves, then sizes and places the knob over the background and
+// shows or hides the parts (mUnknown88 says what to hide when everything fits).
+void cUIScrollBar::setValues(int offset, int numVisible, int num)
+{
+    if (strlen(mszUpHighlight) != 0 && offset < mValue) {
+        cUIScreen* screen = getScreen();
+        if (screen != 0) {
+            int frame = screen->getFrameByLabel(GetHashValue32(mszUpHighlight));
+            if (frame != 0xFFFF) {
+                screen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+        }
+    }
+    if (strlen(mszDownHighlight) != 0 && mValue < offset) {
+        cUIScreen* screen = getScreen();
+        if (screen != 0) {
+            int frame = screen->getFrameByLabel(GetHashValue32(mszDownHighlight));
+            if (frame != 0xFFFF) {
+                screen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+        }
+    }
+    mNumValues = num;
+    mValue = offset;
+    mPage = numVisible;
+    if (mpObjBackground == 0 || mpObjKnob == 0) {
+        return;
+    }
+    t3Vector backPos;
+    t3Vector knobPos;
+    t3Vector backSize;
+    t3Vector knobSize;
+    mpObjBackground->getPosition(backPos);
+    mpObjKnob->getPosition(knobPos);
+    mpObjBackground->getSize(backSize);
+    mpObjKnob->getSize(knobSize);
+    setScrollVisibile(true);
+    if (mNumValues != 0) {
+        if (mAttr.mOrientation) {
+            float height = backSize.y;
+            knobPos.x = backPos.x;
+            knobPos.y = backPos.y + height * (static_cast<float>(mValue) / static_cast<float>(mNumValues));
+            knobSize.x = backSize.x;
+            knobSize.y = height * (static_cast<float>(mPage) / static_cast<float>(mNumValues));
+            if (knobSize.y > height) {
+                knobSize.y = height;
+            }
+        }
+        if (mpUpArrow != 0) {
+            if (mValue == 0) {
+                mpUpArrow->setVisible(false);
+            } else {
+                mpUpArrow->setVisible(true);
+            }
+        }
+        if (mpDownArrow != 0) {
+            if (mValue + mPage >= mNumValues) {
+                mpDownArrow->setVisible(false);
+            } else {
+                mpDownArrow->setVisible(true);
+            }
+        }
+    } else {
+        knobPos.y = backPos.y;
+        knobPos.x = backPos.x;
+        knobSize.x = backSize.x;
+        knobSize.y = backSize.y;
+    }
+    if (knobSize.y == backSize.y) {
+        switch (mUnknown88) {
+        case 0:
+            setScrollVisibile(false);
+            break;
+        case 1:
+            if (mpUpArrow != 0) {
+                mpUpArrow->setVisible(false);
+            }
+            if (mpDownArrow != 0) {
+                mpDownArrow->setVisible(false);
+            }
+            mpObjKnob->setVisible(false);
+            break;
+        case 2:
+            if (mpUpArrow != 0) {
+                mpUpArrow->setVisible(true);
+            }
+            if (mpDownArrow != 0) {
+                mpDownArrow->setVisible(true);
+            }
+            mpObjKnob->setVisible(false);
+            break;
+        }
+    } else {
+        if (mpHideOnEmpty != 0) {
+            mpHideOnEmpty->setVisible(true);
+        }
+        mpObjKnob->setVisible(true);
+        mpObjBackground->setVisible(true);
+    }
+    mpObjKnob->setPosition(knobPos);
+    mpObjKnob->setSize(knobSize);
+}
+#endif
 
 INCLUDE_ASM("ui/uiscrollbar", setScrollVisibile__12cUIScrollBarb);
 #ifdef SKIP_ASM
