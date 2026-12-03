@@ -470,6 +470,7 @@ public:
     void OnInSeqPlayStopping(cScriptPlayerMain* pPlayer);
     void OnInSeqStop(cScriptPlayerMain* pPlayer);
     int PlayNISList(eNISList list, bool arg0, bool arg1);
+    bool IsNISActive() { return mPlayingNISList != keNISList_Num; } // PSP name; inline on the PS2
     bool IsActiveNISSkippable();
     bool IsInTransportSequence();
     bool EndTransportSequence();

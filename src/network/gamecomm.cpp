@@ -19,6 +19,9 @@
 #include "main/gamemode.h"
 #include <string.h>
 #include "thread.h"
+#include "scripter/ssxscriptengine.h"
+#include "fe/felocale.h"
+#include "util/bxustr.h"
 #include "realmem.h"
 
 INCLUDE_ASM("network/gamecomm", construct__9cGameCommii);
@@ -989,6 +992,71 @@ void cGameComm::sendChat(const char* text)
 #endif
 
 INCLUDE_ASM("network/gamecomm", updateMessageDisplay__9cGameComm);
+#ifdef SKIP_ASM
+// Shows or hides the HUD's network message: "other player paused" while the other machine is in its pause
+// menu, "waiting for player" while this one waits. Unknown098 is the message shown (0 none, 1 paused, 2 waiting).
+void cGameComm::updateMessageDisplay()
+{
+    unsigned short text[0x80];
+
+    if (mWaitingMessage) {
+        mWaitingTimer = 0;
+    }
+    cUIEngine* ui = SSXApp->getGame()->getUI();
+    if (ui == 0) {
+        return;
+    }
+    cUIState* hud = ui->getStateStack()->findState(GetHashValue32("hud"));
+    if (hud == 0) {
+        return;
+    }
+    if (mPauseMenu[1]) {
+        strcpy(text, SSXApp->getFELocale()->getString("kT_POPUPCMNOtherPauseMenu"));
+    } else {
+        strcpy(text, SSXApp->getFELocale()->getString("kT_OVRCMNWaitPlayer"));
+    }
+    switch (Unknown098) {
+    case 0:
+        if (mPauseMenu[0]) {
+            return;
+        }
+        if (mPauseMenu[1]) {
+            tAIState state = SSXApp->getGame()->getAI()->getAIState();
+            if (state == AIS_Countdown || state == AIS_Race || ScriptEngine->IsNISActive()) {
+                hud->handleEvent(0xE, text);
+                Unknown098 = 1;
+            }
+            return;
+        }
+        if (mWaitingMessage) {
+            hud->handleEvent(0xE, text);
+            Unknown098 = 2;
+        }
+        return;
+    case 2:
+        if (!mPauseMenu[0]) {
+            if (mPauseMenu[1]) {
+                hud->handleEvent(0xE, text);
+                Unknown098 = 1;
+                return;
+            }
+            if (mWaitingMessage && mUnPauseTimer <= 0) {
+                return;
+            }
+        }
+        break;
+    case 1:
+        if (SSXApp->getGame()->getCurrentState() != kGFSM_PreEvent || ScriptEngine->IsNISActive()) {
+            if (mPauseMenu[1] && !mPauseMenu[0]) {
+                return;
+            }
+        }
+        break;
+    }
+    hud->handleEvent(0xF, 0);
+    Unknown098 = 0;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", func_00258F20__9cGameCommiUi);
 #ifdef SKIP_ASM
