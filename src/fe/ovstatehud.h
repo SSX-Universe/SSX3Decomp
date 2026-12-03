@@ -75,6 +75,14 @@ public:
     // Unnamed: draws one column of the glow (rows of 36 and a stretched middle) at pos.
     void func_0021EA00(const tARGB& colour, t2Vector& pos, float width, float height, float u0, float v0, float u1,
                        float v1);
+    // Both have PSP names (calcElemPos calls calcElemPosX and calcElemPosY; renderBitmap has the PSP signature).
+    void calcElemPos(t2Vector& out, const t2Vector& pos, const t2Vector& size, const t2Vector& scale, int alignX,
+                     int alignY, int flags);
+    void renderBitmap(cTextureElement* texture, const t2Vector& pos, const t2Vector& size, const t2Vector& scale,
+                      const tARGB& colour);
+    // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
+    void func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul,
+                       float alpha);
 
     /* 0x048 */ tHUDRiderInfo mRiderInfo[2]; // PSP name (0x50 on the PSP)
     /* 0x160 */ char Unknown160[0x274];
@@ -88,7 +96,9 @@ public:
     /* 0x484 */ float Unknown484;
     /* 0x488 */ float Unknown488;
     /* 0x48C */ float Unknown48C;
-    /* 0x490 */ char Unknown490[0x808]; // size 0xC98 (cGame::load allocates it)
+    /* 0x490 */ char Unknown490[0x10];
+    /* 0x4A0 */ cTextureElement* Unknown4A0;
+    /* 0x4A4 */ char Unknown4A4[0x7F4]; // size 0xC98 (cGame::load allocates it)
 };
 
 #endif /* FE_OVSTATEHUD_H */
