@@ -9,7 +9,8 @@
 class cBankSys : virtual public cBankManager {
 public:
     cBankSys(int maxBanks, eSOUNDDEF_MODE mode);
-    virtual void func_002BA6B0(int unknown1, int unknown2); // see docs/unnamed_symbols.md
+    // Returns the handle of the sound it starts (func_002906B8). See docs/unnamed_symbols.md.
+    virtual int func_002BA6B0(int unknown1, int unknown2);
     void SFX_Bank(int bank);
     void SFX_Patch(int patch);
     int Play2DCallback(class cMonitorInstance* instance); // PSP name: plays a delayed 2D sound
