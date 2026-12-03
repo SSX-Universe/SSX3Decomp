@@ -70,6 +70,7 @@ public:
     cMeshAnimFrame() { init(); }
     void init();
     virtual ~cMeshAnimFrame();
+    virtual void update(float time); // PSP name: cAnimFrame::update, then the frame matrix from the angles
     void transform(const t4Matrix& matrix); // PSP name
 
     /* 0x90 */ t4Matrix FrameMatrix;
