@@ -91,7 +91,7 @@ void cRealFE::load()
     TheAppMan->LoadTimer.setnextpercent(75.0f);
     func_001A2B00();
     mBoltFiles.func_0019CE68();
-    mRiders.func_001A0498();
+    mRiders.init();
     cRealFE* apt = SSXApp->m_pAptFE;
     tPose pose;
     pose.P = t4Vector(0.0f, 0.0f, -195.0f, 0.0f);
@@ -141,7 +141,7 @@ void cRealFE::purge()
 {
     cGraphicsMan::TheGraphicsMan->FlushRenderer();
     purgeCharAnimations();
-    mRiders.func_001A04C8();
+    mRiders.purge();
     mBoltFiles.func_0019CF40();
     cIrradianceDataBase::TheDataBase.Purge();
     SSXApp->m_pAptFE = 0;
@@ -237,7 +237,7 @@ void cRealFE::update()
         cSimpleCamera& camera = mCamera;
         camera.update();
         mBoltFiles.func_0019D250();
-        mRiders.func_001A0608();
+        mRiders.update();
         if (SSXApp->FEAsyncManager != 0) {
             SSXApp->FEAsyncManager->Update();
         }

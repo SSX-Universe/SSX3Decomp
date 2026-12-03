@@ -158,7 +158,7 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     UnknownA98 = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("checkbox"));
     UnknownA9C = getEngine()->mTextureBank.getElementByHashname(GetHashValue32("empty box"));
     mpFolderElement = 0;
-    SSXApp->m_pAptFE->mRiders.func_001A0508(mUserNum, mCategory, 1);
+    SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, mCategory, 1);
     mPrice = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy))
                  ->getMoney(mUserNum, static_cast<eBECharacters>(mCategory));
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
@@ -225,7 +225,7 @@ void cFEStateCharEquip::onCreateScreen()
     cUIScreen* screen = engine->addScreenByHashName(this, GetHashValue32("12equ_char"), 0);
     if (screen)
         screen->playFrame(0, static_cast<cUIThread::tType>(0));
-    cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+    cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
     rider->mDrawLayer = 0x11;
     rider->mAnimateBoard = 0;
     bool loaded = false;
@@ -251,7 +251,7 @@ INCLUDE_ASM("fe/festatecharequip", onDestroyScreen__17cFEStateCharEquip);
 void cFEStateCharEquip::onDestroyScreen()
 {
     if (SSXApp->m_pAptFE)
-        SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mDrawLayer = -1;
+        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mDrawLayer = -1;
     cUIState::onDestroyScreen();
 }
 #endif
@@ -276,7 +276,7 @@ INCLUDE_ASM("fe/festatecharequip", onLoseFocus__17cFEStateCharEquipP8cUIState);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::onLoseFocus(cUIState* next)
 {
-    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(false);
+    SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
 }
 #endif
 
@@ -419,7 +419,7 @@ void cFEStateCharEquip::onUpdate()
     cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
     cUIThing* loadingText = screen->getObjectByHashName(GetHashValue32("loading text"));
     if (loadingText) {
-        cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+        cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
         bool show = false;
         bool equipping = mMode == 1;
         if (equipping) {
@@ -519,7 +519,7 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
             func_0019B180(mFolderStack[mCurrentStackPos - 1]);
             func_0019B618(1, 1);
         } else {
-            cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+            cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
             rider->mSelected = false;
             rider->mCustomized = true;
             cUIState* previous = getEngine()->getCustomInterface()->getPrevState(this, 0);
@@ -676,7 +676,7 @@ void cFEStateCharEquip::func_0019A238()
         mpPreviewIcon->setVisible(false);
     if (Unknown080)
         Unknown080->setVisible(true);
-    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(true);
+    SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(true);
     mCameraState = 1;
 }
 #endif
@@ -691,7 +691,7 @@ void cFEStateCharEquip::func_0019A308()
         Unknown080->setVisible(false);
     if (Unknown06C)
         Unknown06C->setVisible(false);
-    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(false);
+    SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
     if (Unknown060)
         Unknown060->setVisible(true);
 }
@@ -804,7 +804,7 @@ INCLUDE_ASM("fe/festatecharequip", func_0019A758__17cFEStateCharEquip);
 void cFEStateCharEquip::func_0019A758()
 {
     if (SSXApp->m_pAptFE)
-        SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->func_0019FA78(0);
+        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->func_0019FA78(0);
 }
 #endif
 
@@ -941,7 +941,7 @@ INCLUDE_ASM("fe/festatecharequip", func_0019ACA0__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::func_0019ACA0()
 {
-    cFERider* rider = SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum);
+    cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
     cBEProfileLib* career = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
                                 ->func_0014AD28(mUserNum, mCategory);
     rider->func_0019FBE0(career, 0, 1);

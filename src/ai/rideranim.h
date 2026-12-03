@@ -40,6 +40,7 @@ class cFERider {
 public:
     cFERider();
     ~cFERider();
+    void setProfileIndex(int index) { mProfileIndex = index; } // PSP name
     unsigned int getAnimFilter() const { return mAnimFilter; }
     bool isLoaded() const
     {

@@ -31,7 +31,7 @@ void cFEStateCharSelect::onCreateScreen()
     t4Vector target(0.0f, 0.0f, 0.0f, 1.0f);
     apt->mCamera.func_0015E050(eye, target);
     apt->mCamera.View = deg2rad(25.0f);
-    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(false);
+    SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
     mbDraw3D = true;
     mPan = -1.0f;
     mZoom = 0.0f;
@@ -45,7 +45,7 @@ void cFEStateCharSelect::onDestroyScreen()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (SSXApp->m_pAptFE && race->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
-        SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->setVisible(false);
+        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
     }
     cUIState::onDestroyScreen();
 }
@@ -81,8 +81,8 @@ void cFEStateCharSelect::onGainFocus(cUIState* state)
             break;
         }
     }
-    SSXApp->m_pAptFE->mRiders.func_001A0508(mUserNum, D_00440F68[0], 0);
-    SSXApp->m_pAptFE->mRiders.func_001A0548(mUserNum)->mAnimateBoard = false;
+    SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, D_00440F68[0], 0);
+    SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mAnimateBoard = false;
     updateCharacter3DPos();
     cUIState::onGainFocus(state);
 }
