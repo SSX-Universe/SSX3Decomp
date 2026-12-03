@@ -9,6 +9,8 @@
 #include "camera/camera.h"
 #include "scripter/ssxscriptengine.h"
 #include "ai/ai.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("scripter/scriptobjcammgr", __23cScriptObjCameraManager);
 #ifdef SKIP_ASM
@@ -228,6 +230,94 @@ void cScriptObjCameraManager::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int 
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", OnInSeqUpdate__23cScriptObjCameraManagerP19cScriptPlayerEntityiffi);
+#ifdef SKIP_ASM
+// With music sync, watches the music for the start of a beat (the time left in the beat goes up) and makes a cut
+// waiting for the beat. Then runs the transition into the frame's camera: a camera blend shares the weight between
+// the two tracks over the overlap, the effect transitions run the transition object and swap the cameras when it
+// is done, a cross fade just waits for the transition object.
+void cScriptObjCameraManager::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime,
+                                            int frame)
+{
+    tSSXFrameCameraManager camFrame;
+    GetSSXCameraManagerFrame(pEntity, &camFrame);
+    if (GetSSXCameraManagerHeader(pEntity)->musicSync) {
+        mBeatOccurred = false;
+        cSSXAudio* audio = cAudioInterface::bxAudio();
+        if (audio->Unknown418) {
+            float timeLeft = audio->GetMusicSys()->func_002B4920();
+            if (mLastBeatTimeLeft < timeLeft) {
+                mBeatOccurred = true;
+                if (mCutOnBeat) {
+                    DoCameraTransition(&camFrame, time);
+                    mCutOnBeat = false;
+                }
+            }
+            mLastBeatTimeLeft = timeLeft;
+        } else {
+            mBeatOccurred = true;
+        }
+    }
+
+    if (camFrame.numActiveCamera == 0 || !mInTransition) {
+        return;
+    }
+    tActiveCamera* active = camFrame.pActiveCameraList;
+    switch (active->pCustom->transitionIn) {
+    case keScriptTransition_CameraBlend: {
+        if (static_cast<float>(active->data.overlapInFrames + active->data.scriptStartFrame) < time) {
+            mInTransition = false;
+        }
+        cScriptObjCamera* camera = GetCameraObjectByTrack(active->data.track);
+        cScriptObjCamera* other = GetCameraObjectByTrack(1 - active->data.track);
+        if (other == 0) {
+            mInTransition = false;
+            break;
+        }
+        float weight = 1.0f;
+        if (static_cast<float>(active->data.overlapInFrames + active->data.scriptStartFrame) < time) {
+            mInTransition = false;
+        } else {
+            weight = (time - active->data.scriptStartFrame) / static_cast<float>(active->data.overlapInFrames);
+        }
+        camera->SetCameraWeight(weight);
+        other->SetCameraWeight(1.0f - weight);
+        break;
+    }
+    case keScriptTransition_Fade:
+    case keScriptTransition_WipeLeft:
+    case keScriptTransition_WipeRight:
+    case keScriptTransition_WipeUp:
+    case keScriptTransition_WipeDown:
+    case keScriptTransition_WipeCircle: {
+        cScriptObjCamera* camera = GetCameraObjectByTrack(active->data.track);
+        cScriptObjCamera* other = GetCameraObjectByTrack(1 - active->data.track);
+        mpTransitionObject->Update(deltaTime);
+        if (!mpTransitionObject->IsInUse()) {
+            mInTransition = false;
+        }
+        if (mInTransition && other != 0 &&
+            time < static_cast<float>(active->data.overlapInFrames + active->data.scriptStartFrame)) {
+            other->SetCameraWeight(1.0f);
+            camera->SetCameraWeight(0.0f);
+        } else {
+            if (other != 0) {
+                other->SetCameraWeight(0.0f);
+            }
+            camera->SetCameraWeight(1.0f);
+        }
+        break;
+    }
+    case keScriptTransition_CrossFade:
+        mpTransitionObject->Update(deltaTime);
+        if (!mpTransitionObject->IsInUse()) {
+            mInTransition = false;
+        }
+        break;
+    case keScriptTransition_Cut:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", IsMatchingEntity__23cScriptObjCameraManagerP19cScriptPlayerEntityi);
 #ifdef SKIP_ASM
