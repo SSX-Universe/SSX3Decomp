@@ -72,6 +72,7 @@ public:
     void ProcessLens(int view);
     void DrawLens(int view);
     static cLensFxMan* construct(); // the platform's lens effect manager
+    static float getHaloRadius(unsigned int type);
 
     void Reset(int view);
     void AddHalo(tHaloRecord* halo, int view);

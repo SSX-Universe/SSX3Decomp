@@ -1014,6 +1014,24 @@ smaller than retail (0x1080 against 0x1090), so the VU0 temporaries sit 0x10 low
 loop on (the streamer count is kept in a0 by retail, v1 by ours). In the streamer loop retail computes each vertex
 position into a temporary first and stores it after the colours; the trail loop keeps D_004A5B80 in s1 rather than s0.
 Next tries: a small vertex-filling inline taking the position by value; declaring the hip offset and colour inside the block.
+## visualfx/lensfx: `__10cLensFxMan` (89.6%)
+
+The halo and sun-halo constructor loops, the callback registration and the flags match. The difference is the loop
+that clears the halo counts: retail runs it once over a leading dimension of 1 with two separate pointers (this+0x60
+and this+0x64, both stepping 8, spilled to the stack before the constructor loops); ours folds them into one base.
+Tried: `mNumHalo[i * 2]`/`[i * 2 + 1]`, an `int (*)[2]` view with nested and unrolled stores, a two-int struct view,
+and Reset calls.
+## visualfx/lensfx: `Process__10cLightHaloR9tViewInfo` (99.22%)
+
+Same instructions apart from registers in the last statement: retail reads the second projection's z into fv0 and
+the screen x into ft1, ours the other way round, which swaps the operands of the angle's first subtraction. Tried a
+local for the angle, `2.0f * (...)`, the constant first, a local for screen.x.
+## visualfx/lensfx: `Render__10cLightHaloi` (95.7%)
+
+Everything after the colour matches. The colour is the halo's colour normalised by the inline `t3Vector::operator!`
+from eamath.h. Retail computes all three products before storing them (z first) and keeps the loaded components in
+registers; our inline stores x before computing y and reloads. It looks like an operator! that returns
+`t3Vector(x * inv, y * inv, z * inv)`. Retry when eamath.h is free (opus-1 holds it), checking the other callers.
 ## ai/motion/groundmotion: checkWallCollisions__13cGroundMotion (99.09%)
 
 Same behaviour and frame. The only difference is one instruction slot: after `Velocity - info.Ivel` retail
