@@ -12,8 +12,8 @@ Snapshot as of 2026-12-03.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,894 | 58.87% |
-| Partial | 308 | 2.04% |
-| Not started | 5,905 | 39.09% |
+| Partial | 309 | 2.05% |
+| Not started | 5,904 | 39.08% |
 | **Total** | **15,107** | |
 
 Code matched: 1,512,568 of 3,330,616 bytes (45.41%).
@@ -195,6 +195,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
 | `ai/ridercollide` | 8 | 4 | 4 | 16 |
+| `be/beintnetwork` | 11 | 1 | 2 | 14 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 10 | 2 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
@@ -203,7 +204,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
-| `be/beintnetwork` | 11 | 0 | 3 | 14 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
@@ -24237,7 +24237,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnetwork`
 
-11 matching, 0 partial, 3 not started (14 total)
+11 matching, 1 partial, 2 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24249,6 +24249,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENetworkInterface::restoreCharProfile(int)` | Matching | 98.72% | 312 |
 | `cBENetworkInterface::submit` | Matching | 98.00% | 200 |
 | `cBENetworkInterface::discard` | Matching | 98.00% | 200 |
+| `cBENetworkInterface::func_0014EB08` | Partial | 97.39% | 176 |
 | `cBENetworkInterface::postInitBE` | Matching | 96.67% | 120 |
 | `cBENetworkInterface::getThis` | Matching | 94.35% | 80 |
 | `cBENetworkInterface::copyProfile(int, int)` | Matching | 92.86% | 56 |
