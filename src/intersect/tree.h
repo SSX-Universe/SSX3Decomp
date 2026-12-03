@@ -7,6 +7,9 @@
 struct t4Matrix;
 class cRiderSphereTree;
 
+// Unpacks a run-length encoded tree into dest; returns the unpacked size (PSP name).
+int sphTreeUnRLE(unsigned char* dest, unsigned char* src);
+
 // One level of a sphere tree (PSP layout). Size 0xC.
 struct tLevel {
     /* 0x0 */ float radius;
