@@ -106,9 +106,10 @@ void cBELibrary::newProfile(char profile)
 
 INCLUDE_ASM("be/belibrary", loadData__10cBELibrary);
 
-INCLUDE_ASM("be/belibrary", func_0014A078__Fv);
+INCLUDE_ASM("be/belibrary", debugReloadData__10cBELibrary);
 #ifdef SKIP_ASM
-void func_0014A078() {}
+// The PSP name; the PS2 retail build compiles the reload out.
+void cBELibrary::debugReloadData() {}
 #endif
 
 INCLUDE_ASM("be/belibrary", getCharacterID__10cBELibraryi);

@@ -30,7 +30,13 @@ cBE* cBE::getBE()
 }
 #endif
 
-INCLUDE_ASM("be/be", func_0014DD48);
+INCLUDE_ASM("be/be", IsBEInitialized__3cBE);
+#ifdef SKIP_ASM
+bool cBE::IsBEInitialized()
+{
+    return BEInitialized;
+}
+#endif
 
 INCLUDE_ASM("be/be", getInterface__3cBE13eBE_Interface);
 #ifdef SKIP_ASM
@@ -78,7 +84,13 @@ void cBE::setState(int state)
 }
 #endif
 
-INCLUDE_ASM("be/be", func_0014DEE8);
+INCLUDE_ASM("be/be", reloadData__3cBE);
+#ifdef SKIP_ASM
+void cBE::reloadData()
+{
+    library->debugReloadData();
+}
+#endif
 
 INCLUDE_ASM("be/be", writeToReplayFrame__3cBEP15cReplayFramePtr);
 #ifdef SKIP_ASM
