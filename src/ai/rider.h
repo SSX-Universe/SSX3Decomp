@@ -659,7 +659,7 @@ public:
     /* 0xAA4 */ int UnknownAA4; // PS2 only: cleared at the start of updateSplit1; RenderShadow draws only while 0, then sets it
     /* 0xAA8 */ cPlayerShadow* mBoarderShadow; // PSP 0x15C4
     /* 0xAAC */ t2Vector PatchUV; // PSP 0x15C8: the ground patch's u and v at the hit (from tIntersectInfo u and v)
-    /* 0xAB4 */ char UnknownAB4[0x4];
+    /* 0xAB4 */ cTrackPath* TrackPath; // PSP 0x15D0
     /* 0xAB8 */ cAIPath* AIPath; // PSP name from getAIPath
     /* 0xABC */ tPathIntersectInfo* AIPathIntersect;    // PSP 0x15D8
     /* 0xAC0 */ tPathIntersectInfo* TrackPathIntersect; // PSP 0x15DC

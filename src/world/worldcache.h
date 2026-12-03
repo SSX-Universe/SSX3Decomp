@@ -266,6 +266,14 @@ public:
         }
         return static_cast<tMaterialRecord*>(table->get(kBxStreamData_Material, id.m_Index));
     }
+    tPatchRecord* getPatch(tResourceID id) const
+    {
+        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        if (table == 0) {
+            return 0;
+        }
+        return static_cast<tPatchRecord*>(table->get(kBxStreamData_Patch, id.m_Index));
+    }
     tInstanceRecord* getInstance(tResourceID id) const
     {
         cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
@@ -381,6 +389,11 @@ inline bool cWorld::isValid(tPatchRecord* patch)
 inline tModelRecord* cWorld::getModelResource(tResourceID id)
 {
     return m_pWorldCache->getModel(id);
+}
+
+inline tPatchRecord* cWorld::getPatchResource(tResourceID id)
+{
+    return m_pWorldCache->getPatch(id);
 }
 
 inline tInstanceRecord* cWorld::getInstanceResource(tResourceID id)

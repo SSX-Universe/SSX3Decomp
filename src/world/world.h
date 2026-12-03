@@ -43,6 +43,7 @@ public:
     void init();
     void load(const char* name, nash::Nash* nash);
     tModelRecord* getModelResource(tResourceID id); // inline in world/worldcache.h
+    tPatchRecord* getPatchResource(tResourceID id); // inline in world/worldcache.h
     tMaterialRecord* getMaterialResource(tResourceID id); // inline in world/worldcache.h
     tSplineRecord* getSplineResource(tResourceID id); // inline in world/worldcache.h
     tInstanceRecord* getInstanceResource(tResourceID id); // inline in world/worldcache.h
