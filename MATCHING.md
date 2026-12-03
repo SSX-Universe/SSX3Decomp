@@ -118,7 +118,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `online/lobbyman` | 23 | 4 | 185 | 212 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
-| `fe/ferider` | 24 | 2 | 1 | 27 |
+| `fe/ferider` | 24 | 2 | 8 | 34 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `replay/replaysaveload` | 25 | 0 | 4 | 29 |
@@ -3394,10 +3394,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cGraphicsMan::AddBlendedMatrix(tMdfBlendedMatrix &)` | Matching | 98.92% | 408 |
 
-### `_Unknown/cGraphicsMan_GetTextureID`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cGraphicsMan_UploadTextures`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4133,10 +4129,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2GraphicsMan::PageFlip(bool)` | Matching | 87.50% | 32 |
-
-### `_Unknown/cPS2GraphicsMan_ResolveCharModel`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cPS2GraphicsMan_WaitVSync`
 
@@ -8483,26 +8475,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00195F70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0019FA78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0019FBE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0019FF00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A0100`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001A0358`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -25994,7 +25966,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ferider`
 
-24 matching, 2 partial, 1 not started (27 total)
+24 matching, 2 partial, 8 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

@@ -1,3 +1,0 @@
-#include "common.h"
-
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_ResolveCharModel", ResolveCharModel__15cPS2GraphicsManP15tMdfModelHeaderPcPiRiP17tMdfBlendedMatrixPf);

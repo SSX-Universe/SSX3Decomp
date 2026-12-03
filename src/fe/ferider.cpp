@@ -588,3 +588,17 @@ int cFERider::func_0019F878(const char* name)
     return -1;
 }
 #endif
+
+INCLUDE_ASM("fe/ferider", func_0019F908);
+
+INCLUDE_ASM("fe/ferider", func_0019FA78__8cFERideri);
+
+INCLUDE_ASM("fe/ferider", func_0019FBE0__8cFERiderP13cBEProfileLibii);
+
+INCLUDE_ASM("fe/ferider", func_0019FD58);
+
+INCLUDE_ASM("fe/ferider", func_0019FF00__8cFERiderP13cBEProfileLibibi);
+
+INCLUDE_ASM("fe/ferider", func_001A0100);
+
+INCLUDE_ASM("fe/ferider", func_001A0358__8cFERider);
