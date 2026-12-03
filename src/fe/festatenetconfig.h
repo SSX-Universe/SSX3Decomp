@@ -42,6 +42,8 @@ public:
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void updateSkip();
     // Slot 33, new in this class.
     virtual void func_001AF3E0(cUIState* state, unsigned int event);
