@@ -5,7 +5,6 @@
 #include "ui/uiscreen.h"
 
 INCLUDE_ASM("_Unknown/cFEStateBackground_onCreateScreen", onCreateScreen__18cFEStateBackground);
-
 #ifdef SKIP_ASM
 void cFEStateBackground::onCreateScreen()
 {

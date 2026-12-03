@@ -6,7 +6,6 @@
 #endif
 
 INCLUDE_ASM("render/beziercache", __19tUnknownBezierCache);
-
 #ifdef SKIP_ASM
 tUnknownBezierCache::tUnknownBezierCache()
 {
@@ -19,7 +18,6 @@ tUnknownBezierCache::tUnknownBezierCache()
 INCLUDE_ASM("render/beziercache", func_00372B78__19tUnknownBezierCacheiiiiii);
 
 INCLUDE_ASM("render/beziercache", func_003737D0__19tUnknownBezierCache);
-
 #ifdef SKIP_ASM
 // Frees the buffers.
 void tUnknownBezierCache::func_003737D0()
@@ -112,7 +110,6 @@ void tUnknownBezierCache::func_003737D0()
 #endif
 
 INCLUDE_ASM("render/beziercache", func_003739D0__19tUnknownBezierCache);
-
 #ifdef SKIP_ASM
 // Empties every level's tables and refills the free lists.
 void tUnknownBezierCache::func_003739D0()
@@ -161,7 +158,6 @@ void tUnknownBezierCache::func_003739D0()
 #endif
 
 INCLUDE_ASM("render/beziercache", func_00373C28__19tUnknownBezierCacheRC8t3VectorPA3_A3_CfT1R8t3Vector);
-
 #ifdef SKIP_ASM
 // A bicubic patch point from (u^3, u^2, u) and (v^3, v^2, v); the constant terms are 1.
 void tUnknownBezierCache::func_00373C28(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out)
@@ -182,7 +178,6 @@ void tUnknownBezierCache::func_00373C28(const t3Vector& u, const float (*m)[4][4
 #endif
 
 INCLUDE_ASM("render/beziercache", func_00373EA8__19tUnknownBezierCacheRC8t4VectorPA3_A3_CfT1R8t3Vector);
-
 #ifdef SKIP_ASM
 // A bicubic patch point from two four-term parameter vectors.
 void tUnknownBezierCache::func_00373EA8(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out)
@@ -205,7 +200,6 @@ void tUnknownBezierCache::func_00373EA8(const t4Vector& u, const float (*m)[4][4
 INCLUDE_ASM("render/beziercache", func_00374180);
 
 INCLUDE_ASM("render/beziercache", func_00374298__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori);
-
 #ifdef SKIP_ASM
 // Writes the level's grid of texture coordinates, interpolated between the patch's four corners.
 void tUnknownBezierCache::func_00374298(const tPatchRecord* patch, t2Vector* out, int level)
@@ -232,7 +226,6 @@ void tUnknownBezierCache::func_00374298(const tPatchRecord* patch, t2Vector* out
 #endif
 
 INCLUDE_ASM("render/beziercache", func_00374440__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori);
-
 #ifdef SKIP_ASM
 // Writes the level's grid of light map coordinates over the patch's rectangle.
 void tUnknownBezierCache::func_00374440(const tPatchRecord* patch, t2Vector* out, int level)

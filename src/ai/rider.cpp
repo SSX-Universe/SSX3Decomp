@@ -841,7 +841,6 @@ void cRider::updateTimeWarp(float target)
 #endif
 
 INCLUDE_ASM("ai/rider", updateBoost__6cRider);
-
 #ifdef SKIP_ASM
 // Moves cur towards zero by at most rate. The PSP calls rateslide(cur, 0.0f, rate) here, but retail has no
 // 0 + rate: it compares rate with cur and negates it, so the PS2 used a form without the target.

@@ -2,7 +2,6 @@
 #include "util/bxps2memcard.h"
 
 INCLUDE_ASM("_Unknown/func_002D39B8", GetLastError__11cPS2MemCard);
-
 #ifdef SKIP_ASM
 int cPS2MemCard::GetLastError()
 {

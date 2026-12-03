@@ -4,7 +4,6 @@
 #include "eamath.h"
 
 INCLUDE_ASM("_Unknown/func_00293DC0", SoftCarveProgram__9cSSXAudioP6cRiderRiT2);
-
 #ifdef SKIP_ASM
 // As HardCarveProgram, but the low-speed cut applies to the carve amount before it is eased.
 void cSSXAudio::SoftCarveProgram(cRider* rider, int& vol, int& pitch)

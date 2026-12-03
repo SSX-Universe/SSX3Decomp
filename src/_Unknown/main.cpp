@@ -3,7 +3,6 @@
 #include "bx/ps2main.h"
 
 INCLUDE_ASM("_Unknown/main", main);
-
 #ifdef SKIP_ASM
 int main(int argc, char** argv)
 {

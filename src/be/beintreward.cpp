@@ -1057,7 +1057,6 @@ int cBERewardInterface::calculateEarningMedal(int peak, unsigned int earned) con
 #endif
 
 INCLUDE_ASM("be/beintreward", calculateNextEarningsLevel__C18cBERewardInterfaceii);
-
 #ifdef SKIP_ASM
 int cBERewardInterface::calculateNextEarningsLevel(int profile, int character) const
 {

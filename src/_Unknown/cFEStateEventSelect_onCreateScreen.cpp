@@ -5,7 +5,6 @@
 #include "ui/uiscreen.h"
 
 INCLUDE_ASM("_Unknown/cFEStateEventSelect_onCreateScreen", onCreateScreen__19cFEStateEventSelect);
-
 #ifdef SKIP_ASM
 void cFEStateEventSelect::onCreateScreen()
 {

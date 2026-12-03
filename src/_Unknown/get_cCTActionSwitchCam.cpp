@@ -2,7 +2,6 @@
 #include "camera/trigger/cameratriggerlist.h"
 
 INCLUDE_ASM("_Unknown/get_cCTActionSwitchCam", get_cCTActionSwitchCam__FPPcR18cCTActionSwitchCam);
-
 #ifdef SKIP_ASM
 int get_cCTActionSwitchCam(char** buffer, cCTActionSwitchCam& action)
 {

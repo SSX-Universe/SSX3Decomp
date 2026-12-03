@@ -3,7 +3,6 @@
 #include "ui/uiengine.h"
 
 INCLUDE_ASM("_Unknown/func_002124C8", updateDone__17cOVState_AUTOSAVE);
-
 #ifdef SKIP_ASM
 void cOVState_AUTOSAVE::updateDone()
 {

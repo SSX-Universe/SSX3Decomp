@@ -3,7 +3,6 @@
 #include "render/ps2bezierman.h"
 
 INCLUDE_ASM("_Unknown/cBezierMan_construct", construct__10cBezierMan);
-
 #ifdef SKIP_ASM
 cBezierMan* cBezierMan::construct()
 {

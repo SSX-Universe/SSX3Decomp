@@ -8,7 +8,6 @@
 #include "main/ssxapp.h"
 
 INCLUDE_ASM("_Unknown/cGMTimeHandler_riderCheckpointHit", riderCheckpointHit__14cGMTimeHandlerii);
-
 #ifdef SKIP_ASM
 // Locations 17-21 have split points. The two-step test is what retail needs (a single range test folds).
 static inline bool isFrom17(int location) { return location >= 17; }

@@ -7,7 +7,6 @@
 #include "ui/uistatestack.h"
 
 INCLUDE_ASM("_Unknown/func_001D9E68", onUpdate__20cFEStateNetHelpPopup);
-
 #ifdef SKIP_ASM
 // Closes the popup once no pad holds up any more.
 void cFEStateNetHelpPopup::onUpdate()

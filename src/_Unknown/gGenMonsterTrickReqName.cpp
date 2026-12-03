@@ -5,7 +5,6 @@
 extern tUnknownMonsterTrickReq D_0043D608[24];
 
 INCLUDE_ASM("_Unknown/gGenMonsterTrickReqName", gGenMonsterTrickReqName__FPcii);
-
 #ifdef SKIP_ASM
 void gGenMonsterTrickReqName(char* name, int id, int size)
 {

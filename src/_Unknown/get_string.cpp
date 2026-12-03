@@ -7,7 +7,6 @@
 extern char D_004D49B8[1000];
 
 INCLUDE_ASM("_Unknown/get_string", get_string__FPPcRPc);
-
 #ifdef SKIP_ASM
 int get_string(char** stream, char*& value)
 {

@@ -2,7 +2,6 @@
 #include "object/animdelta.h"
 
 INCLUDE_ASM("_Unknown/func_003593D0", signal__14cAnimDeltaNodeif);
-
 #ifdef SKIP_ASM
 // Signal 0x8C advances the delta by a number of frames (30 a second).
 void cAnimDeltaNode::signal(int signal, float value)

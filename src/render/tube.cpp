@@ -2,7 +2,6 @@
 #include "common.h"
 
 INCLUDE_ASM("render/tube", __11cSimpleTubei);
-
 #ifdef SKIP_ASM
 cSimpleTube::cSimpleTube(int numSegments)
     : m_numSegments(numSegments), m_positions(0) {
@@ -23,7 +22,6 @@ cSimpleTube::cSimpleTube(int numSegments)
 #endif
 
 INCLUDE_ASM("render/tube", updateColours__11cSimpleTube);
-
 #ifdef SKIP_ASM
 void cSimpleTube::updateColours() {
     if (m_lastR != m_R || m_lastG != m_G || m_lastB != m_B) {
@@ -40,7 +38,6 @@ void cSimpleTube::updateColours() {
 #endif
 
 INCLUDE_ASM("render/tube", _$_11cSimpleTube);
-
 #ifdef SKIP_ASM
 cSimpleTube::~cSimpleTube() {
     delete[] m_positions;

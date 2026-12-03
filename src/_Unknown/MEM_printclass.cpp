@@ -3,7 +3,6 @@
 #include "realmem.h"
 
 INCLUDE_ASM("_Unknown/MEM_printclass", MEM_printclass);
-
 #ifdef SKIP_ASM
 void MEM_printclass(MEMCLASS* mem)
 {

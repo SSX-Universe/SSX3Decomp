@@ -809,7 +809,6 @@ cFEStateCareerStats::cFEStateCareerStats(cUIEngine* engine)
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__19cFEStateCareerStats);
-
 #ifdef SKIP_ASM
 void cFEStateCareerStats::onCreateScreen()
 {

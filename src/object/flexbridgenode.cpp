@@ -145,7 +145,6 @@ void cFlexBridgeNode::initSpringNodes()
 #endif
 
 INCLUDE_ASM("object/flexbridgenode", applyForce__15cFlexBridgeNodeRC14tIntersectInfoRC8t4Vector);
-
 #ifdef SKIP_ASM
 // Pushes the spring node under the hit face (one node per two faces): the force, in the bridge's own space,
 // moves it, and the force along the face normal twists it by the hit's distance across the bridge.

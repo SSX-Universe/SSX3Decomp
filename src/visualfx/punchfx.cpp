@@ -9,7 +9,6 @@
 #endif
 
 INCLUDE_ASM("visualfx/punchfx", __8cPunchFXi);
-
 #ifdef SKIP_ASM
 cPunchFX::cPunchFX()
 {
@@ -18,7 +17,6 @@ cPunchFX::cPunchFX()
 #endif
 
 INCLUDE_ASM("visualfx/punchfx", _$_8cPunchFX);
-
 #ifdef SKIP_ASM
 cPunchFX::~cPunchFX()
 {
@@ -26,7 +24,6 @@ cPunchFX::~cPunchFX()
 #endif
 
 INCLUDE_ASM("visualfx/punchfx", reset__8cPunchFX);
-
 #ifdef SKIP_ASM
 void cPunchFX::reset()
 {
@@ -35,7 +32,6 @@ void cPunchFX::reset()
 #endif
 
 INCLUDE_ASM("visualfx/punchfx", update__8cPunchFX);
-
 #ifdef SKIP_ASM
 // While a punch lands, puts four jittered sprites by the punching hand.
 void cPunchFX::update()
@@ -84,7 +80,6 @@ void cPunchFX::update()
 #endif
 
 INCLUDE_ASM("visualfx/punchfx", render__8cPunchFX);
-
 #ifdef SKIP_ASM
 // Draws the four impact sprites while a punch is active..
 void cPunchFX::render()

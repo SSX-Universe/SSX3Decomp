@@ -16,7 +16,6 @@
 
 
 INCLUDE_ASM("_Unknown/cGFGateState_update", update__12cGFGateState);
-
 #ifdef SKIP_ASM
 void cGFGateState::update()
 {

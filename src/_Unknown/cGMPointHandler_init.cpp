@@ -8,7 +8,6 @@
 #include "main/gamemodeman.h"
 
 INCLUDE_ASM("_Unknown/cGMPointHandler_init", init__15cGMPointHandler);
-
 #ifdef SKIP_ASM
 void cGMPointHandler::init()
 {
