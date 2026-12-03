@@ -7,20 +7,39 @@
 // The PS2 grid mesh (cPSPGridMesh in the PSP build). Only what decompiled code uses is declared.
 class cPS2GraphicsMan;
 
+// One strip of a grid mesh's packed vertex data (unnamed). Size 0x10.
+struct tUnknownGridStrip {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ short* Verts;   // 16-bit fixed point (func_00385A38)
+    /* 0x8 */ short* Uvs;     // 4.12 fixed point (func_00385BA0)
+    /* 0xC */ short* Colours; // RGBA 5551 (func_00385AA0)
+};
+
 class cPS2GridMesh : public cGridMesh {
 public:
     cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags); // cPSPGridMesh's has the PSP name
     virtual ~cPS2GridMesh();
+    virtual void Update(t3Vector* verts);
+    virtual void Update(t2Vector* uvs);
+    virtual void Update(t3Vector* verts, tARGB* colours);
     void SetScale(float scale);
     // Unnamed; see docs/unnamed_symbols.md.
     void func_00385A38(short* verts, int index, const t3Vector& pos); // packs a vertex to 16-bit fixed point
+    void func_00385AA0(short* colours, int index, const tARGB& colour); // packs a colour to 16-bit (RGBA 5551)
     void func_00385BA0(short* uvs, int index, const t2Vector& uv);    // packs a UV to 4.12 fixed point
 
-    /* 0x008 */ char Unknown008[0x18C];
+    /* 0x008 */ char Unknown008[0x188];
+    /* 0x190 */ unsigned short m_iWidth;  // PSP name (an int there)
+    /* 0x192 */ unsigned short m_iHeight; // PSP name (an int there)
     /* 0x194 */ float Scale;
     /* 0x198 */ float PackScale; // 32767 / Scale: the factor to 16-bit fixed point
     /* 0x19C */ char* Unknown19C; // freed by the destructor
-    /* 0x1A0 */ char Unknown1A0[0x2C]; // the object is 0x1CC bytes (CreateGridMesh)
+    /* 0x1A0 */ int Unknown1A0;  // the strip buffer last handed to the GS (-1 at first); the other one is updated
+    /* 0x1A4 */ int m_bUpdate;   // PSP name: set once a buffer has new data
+    /* 0x1A8 */ char Unknown1A8[0xC];
+    /* 0x1B4 */ tUnknownGridStrip* Unknown1B4[2]; // the two strip buffers
+    /* 0x1BC */ int m_iNumStrip; // PSP name: height - 1
+    /* 0x1C0 */ char Unknown1C0[0xC]; // the object is 0x1CC bytes (CreateGridMesh)
 };
 
 #endif /* RENDER_PS2GRIDMESH_H */

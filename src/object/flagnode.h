@@ -31,9 +31,9 @@ public:
     virtual ~cGridMesh();
     virtual bool IsOk();
     virtual void Update(t3Vector* verts);
-    // Two more of the PSP Update overloads sit in slots 3 and 4; their PS2 signatures are not known.
-    virtual void unknownSlot3();
-    virtual void unknownSlot4();
+    // Slots 3 and 4 are two more of the PSP Update overloads (PS2 signatures from cPS2GridMesh's).
+    virtual void Update(t2Vector* uvs);
+    virtual void Update(t3Vector* verts, tARGB* colours);
     virtual void Update(t3Vector* verts, tARGB* colours, t2Vector* uvs);
     virtual void Render(const t4Matrix* instanceMatrix, int materialBlock, t4Matrix* textureMatrix);
 };
