@@ -42,7 +42,7 @@ void cResetControl::update(const tResetCmd& cmd)
     FadePercent = rateslide(lastPercent, 1.0f, TimeWarp * (1.5f * (1.0f / 60.0f)));
     if (lastPercent <= 0.5f && FadePercent > 0.5f) {
         switchToResetPath();
-        const t4Vector& heading = AIPath->getPathHeading(Unknown4C4);
+        const t4Vector& heading = AIPath->getPathHeading(PathParam);
         float speed = 200.0f;
         if (cBE::getBE()->getInterface(kInt_Newrace) && cBENewRaceInterface::newRace.cGameEvent == 2) {
             speed = 1000.0f;

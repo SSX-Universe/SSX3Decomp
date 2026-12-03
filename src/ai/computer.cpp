@@ -190,7 +190,7 @@ void cComputer::getPrewindCmd(tPrewindCmd& cmd)
 {
     cAIPath* path = getAIPath();
     tPathEventNode events[12];
-    int count = path->getEventsInRange(Unknown4C0, Unknown4C4 + 50.0f, events, 12);
+    int count = path->getEventsInRange(PrevPathParam, PathParam + 50.0f, events, 12);
     int jump = -1;
     if (~Velocity < mDesiredSpeed - 5.0f * 27.77778f /* 5 km/h in cm/s */) {
         cmd.BoostHeld = 1;
@@ -476,12 +476,12 @@ bool cComputer::checkForJumpEvent(float& speed, bool& inRange, bool& flag3, bool
 {
     tPathEventNode events[12];
     cAIPath* path = AIPath;
-    int numEvents = path->getEventsInRange(Unknown4C0, Unknown4C4 + 300.0f, events, 12);
+    int numEvents = path->getEventsInRange(PrevPathParam, PathParam + 300.0f, events, 12);
 
     for (int i = 0; i < numEvents; i++) {
         if (events[i].Type == PE_Jump) {
             decodePathJump(events[i].Arg, speed, flag3, flag2, flag1, flag0);
-            inRange = events[i].ParamStart <= Unknown4C4;
+            inRange = events[i].ParamStart <= PathParam;
             mStartJumpPos = path->getPathPos(events[i].ParamStart, 0);
             mEndJumpPos = path->getPathPos(events[i].ParamEnd, 0);
             return true;
@@ -503,11 +503,11 @@ static inline void decodePathSpeed(int arg, float& speed)
 bool cComputer::checkForSpeedZone(float& speed, bool& inZone)
 {
     tPathEventNode events[12];
-    int count = getAIPath()->getEventsInRange(Unknown4C0, Unknown4C4 + 600.0f, events, 12);
+    int count = getAIPath()->getEventsInRange(PrevPathParam, PathParam + 600.0f, events, 12);
     for (int i = 0; i < count; i++) {
         if (events[i].Type == PE_SpeedZone) {
             decodePathSpeed(events[i].Arg, speed);
-            inZone = events[i].ParamStart <= Unknown4C4;
+            inZone = events[i].ParamStart <= PathParam;
             return true;
         }
     }
@@ -521,7 +521,7 @@ INCLUDE_ASM("ai/computer", checkForBoardPress__9cComputerRb);
 bool cComputer::checkForBoardPress(bool& press)
 {
     tPathEventNode events[12];
-    int count = getAIPath()->getEventsInRange(Unknown4C0, Unknown4C4 + 50.0f, events, 12);
+    int count = getAIPath()->getEventsInRange(PrevPathParam, PathParam + 50.0f, events, 12);
     press = false;
     for (int i = 0; i < count; i++) {
         if (events[i].Type == PE_BoardPress) {
@@ -539,7 +539,7 @@ INCLUDE_ASM("ai/computer", func_0010BC98__9cComputer);
 bool cComputer::func_0010BC98()
 {
     tPathEventNode events[12];
-    int count = getAIPath()->getEventsInRange(Unknown4C0, Unknown4C4, events, 12);
+    int count = getAIPath()->getEventsInRange(PrevPathParam, PathParam, events, 12);
     for (int i = 0; i < count; i++) {
         if (events[i].Type == PE_Railslide) {
             return true;

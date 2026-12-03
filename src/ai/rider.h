@@ -332,12 +332,12 @@ public:
     /* 0x490 */ t4Vector PathPos; // PSP 0x10A0; where cResetControl puts the rider back
     /* 0x4A0 */ t4Vector IntersectPos; // PSP 0x10B0
     /* 0x4B0 */ t4Vector AimTargetPos; // PSP 0x10C0; cComputer::calculateTargetPos returns it plus a tenth of (PathPos - Orientation.P)
-    /* 0x4C0 */ float Unknown4C0; // distance along the AI path
-    /* 0x4C4 */ float Unknown4C4; // the computer looks for path events up to 50 past this
+    /* 0x4C0 */ float PrevPathParam; // PSP 0x10D0; distance along the AI path
+    /* 0x4C4 */ float PathParam; // PSP 0x10D4; the computer looks for path events up to 50 past this
     /* 0x4C8 */ float PathDistXY; // PSP 0x10D8
     /* 0x4CC */ float PathHeading; // PSP 0x10DC
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
-    /* 0x4D4 */ char Unknown4D4[0x4];
+    /* 0x4D4 */ float MinDistanceLeft; // PSP 0x10E4
     /* 0x4D8 */ float TotalPathDistance;
     /* 0x4DC */ char Unknown4DC[0xC0];
     /* 0x59C */ int Unknown59C; // 0x59C-0x5A8 are cleared by initAlways

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,114 | 60.33% |
+| Matching | 9,115 | 60.34% |
 | Partial | 331 | 2.19% |
-| Not started | 5,662 | 37.48% |
+| Not started | 5,661 | 37.47% |
 | **Total** | **15,107** | |
 
-Code matched: 1,610,556 of 3,330,616 bytes (48.36%).
+Code matched: 1,610,996 of 3,330,616 bytes (48.37%).
 
 ## Per-file summary
 
@@ -683,6 +683,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cRider_getSide` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getTotalPathDistance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getUp` | 1 | 0 | 0 | 1 |
+| `_Unknown/cRider_initPath` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_isComputer` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_setupCrouchBrake` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_setupLean` | 1 | 0 | 0 | 1 |
@@ -4571,7 +4572,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cRider_initPath`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::initPath(bool)` | Matching | 99.09% | 440 |
 
 ### `_Unknown/cRider_isComputer`
 

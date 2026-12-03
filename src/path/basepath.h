@@ -46,6 +46,8 @@ class cPath {
 public:
     // PSP name and signature.
     float intersectPath(const t4Vector& pos, t4Vector& point, float& dist, bool unknown) const;
+    float intersectPath(const t4Vector& pos, t4Vector& point, float& dist, struct tPathIntersectInfo& info,
+                        bool unknown) const;
     // One segment of the path: its direction and length. Size 0x10.
     struct tPathNode {
         /* 0x00 */ t3Vector Dir;
