@@ -156,6 +156,10 @@ public:
         return t4Vector(BoneOffset[bone].x * ScaleVect.x, BoneOffset[bone].y * ScaleVect.y,
                         BoneOffset[bone].z * ScaleVect.z, BoneOffset[bone].w * ScaleVect.w);
     }
+    // A bone's rest rotation (PSP name; out of line there).
+    const t4Vector& getBoneQuaternion(int bone) const { return reinterpret_cast<const t4Vector*>(BoneQuaternion)[bone]; }
+    // The root pose of one part in a blend frame (PSP name).
+    tPose getFrameRoot(const tAnimBlendFrame& frame, int part);
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
     unsigned long getGraftMask(int partID, const char* names);

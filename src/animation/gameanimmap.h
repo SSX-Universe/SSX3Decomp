@@ -10,6 +10,9 @@ class cAdfDataSource;
 
 // The invalid animation, which unmapped slots hold (unnamed; see docs/unnamed_symbols.md).
 extern tAnimID D_004A5950;
+// The animation ID that playWipeoutStuckAnim and flagEventWipeout pass to getAIAnimFrame (unnamed; small data,
+// see docs/unnamed_symbols.md).
+extern tAnimID D_004A4C08;
 // The name hashes func_00314D60 compares, set while initMap sorts (see docs/unnamed_symbols.md).
 extern unsigned int* D_004A3E78;
 // The slot names, in slot order.

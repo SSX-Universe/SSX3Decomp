@@ -1583,3 +1583,13 @@ chained assignment in both directions.
   an instance local (94.76%), the matrix array declared first (91%), the texture index or the world in a local, the
   resource ID fields in the other order (92.56%).
 | ai/rider | `alignRiderAxis__6cRiderRC8t4VectorT1ff` | 97.56% | equivalent | Same calls and maths (prerotateto onto the axis, prerotate by -fATan2 of the inverse-rotated velocity, delta = target * Q.invert(), getAngleAxis, fMin(maxAngle, angle * blend) / 60, Q = turn * Q). Two diffs left: blend and maxAngle sit in swapped saved registers, and retail builds the final turn w-first in a temporary and copies it. A w-first tquat::setAxisAngle (animation/animmodel.h) would likely fix the second; that is a wide-header experiment, left for later. |
+
+## ai/control/wipeoutcontrol: playWipeoutStuckAnim__15cWipeoutControl (99.05%)
+
+- **Best:** 99.05% (`scripts/check_func.py ai/control/wipeoutcontrol playWipeoutStuckAnim__15cWipeoutControl`).
+- **Differs:** same instructions and order apart from one store. Our frame is 0x10 bigger (0x1B0), and the first
+  `root.invert()` keeps one more copy of the inverse quaternion. This is the named tQuaternion local inside
+  `tPose::invert` (include/vector.h) taking its own slot, as in updateLaunch and cHandplantMotion::init.
+- **Tried:** the inverse in a named local (76.07%), getFrameRoot used straight in the product (89.24%), the second
+  inverse in a local (98.19%), hip declared first (99.01%). `getBoneQuaternion` returning a const reference
+  (99.05%) beats a copy (98.52%), and the if form of the clip choice gives retail's movn (the ?: gives movz).

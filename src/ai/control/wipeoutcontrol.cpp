@@ -1,6 +1,7 @@
 #include "common.h"
 #include "replay/frameptr.h"
 #include "ai/control/wipeoutcontrol.h"
+#include "animation/gameanimmap.h"
 #include "eamath.h"
 #include "animation/animsequencer.h"
 #include "ai/riderhandler.h"
@@ -655,6 +656,28 @@ void cWipeoutControl::playWipeoutGroundRecoverAnim()
 #endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutStuckAnim__15cWipeoutControl);
+#ifdef SKIP_ASM
+// 99.05%, see docs/problematic_functions.md.
+// Starts the stuck clip from where the rider lies now: moves the rider by the clip's hip pose relative to its root,
+// and turns the animation the other way by the same amount so the body stays where it is.
+void cWipeoutControl::playWipeoutStuckAnim()
+{
+    tAIAnimID anim = static_cast<tAIAnimID>(0x199);
+    if (!isYardsale()) {
+        anim = static_cast<tAIAnimID>(0x19A);
+    }
+    tAnimBlendFrame frame = RiderAnim->getAIAnimFrame(anim, 0.0f, D_004A4C08);
+    tPose root = AnimModel->getFrameRoot(frame, 0);
+    tPose hip;
+    hip.P = AnimModel->getBoneOffset(HipSkelIndex);
+    hip.Q = AnimModel->getBoneQuaternion(HipSkelIndex);
+    tPose offset = hip * root.invert();
+    Orientation = Orientation * offset;
+    updateOrientationImplicit();
+    RiderAnim->changeOrientationOffset(offset.invert());
+    RiderAnim->play(anim, false, -1.0f);
+}
+#endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutGroundImpactAnim__15cWipeoutControl);
 #ifdef SKIP_ASM
