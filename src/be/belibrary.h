@@ -558,6 +558,7 @@ class cBELibrary {
 public:
     cBELibrary();
     static void loadData();
+    void debugReloadData(); // PSP name
     static void readFromData(void* data);
     static void writeToData(void* data);
     static tBEHighScore highScores[26][5];

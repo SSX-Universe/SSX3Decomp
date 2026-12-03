@@ -75,19 +75,22 @@ extern bool D_004A19B8;
 class cBE {
 public:
     static cBE* getBE();
+    static bool IsBEInitialized(); // PSP name
     cBEInterface* getInterface(eBE_Interface kind);
     unsigned int getDataSize();
     void writeToData(void* data);
     void readFromData(void* data);
     void newProfile(char profile);
     static void setState(int state);
+    void reloadData(); // PSP name
     void purgeBE();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 
     static cBELibrary* library;
     static cBE* instance;
-    static bool BEInitialized;
+    // A bool in the PSP build; an int here (4-byte symbol, and IsBEInitialized converts it with sltu).
+    static int BEInitialized;
 
     static cBEState* aBEState[3];
     static int currentState;
