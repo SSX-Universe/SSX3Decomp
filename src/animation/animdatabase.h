@@ -84,6 +84,8 @@ public:
     // Loads a packed .adf file and reads it.
     cAdfDataSource(const char* fileName);
     void populateFromData(void* data);
+    // Decompresses up to maxChannels channels of one part of an animation frame into out (PSP name).
+    void getFramePartData(float* out, const tAnimSourceFrame* frame, int part, int unknown, int maxChannels) const;
     // The animation's length in seconds (30 frames a second).
     float getLength(int anim) const { return (Anims[anim].mNumAnimFrames - 1) * (1.0f / 30.0f); }
 
