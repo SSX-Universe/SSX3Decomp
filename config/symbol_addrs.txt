@@ -8600,6 +8600,7 @@ preUpdate__14tModifierBlock = 0x00352C70; //type:func
 postUpdate__14tModifierBlock = 0x00352D20; //type:func
 render__14tModifierBlock = 0x00352DD0; //type:func
 isRootTransformDirty__C14tModifierBlock = 0x00352E50; //type:func
+updateRootTransform__14tModifierBlock = 0x00352E98; //type:func
 isComplete__14tModifierBlock = 0x00352ED0; //type:func
 clearComplete__14tModifierBlock = 0x00352F08; //type:func
 signal__14tModifierBlockif = 0x00352F40; //type:func
