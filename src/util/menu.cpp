@@ -2462,6 +2462,51 @@ tRect cRGBTitleMenuItem::preRender()
 #endif
 
 INCLUDE_ASM("util/menu", render__17cRGBTitleMenuItemRC5tRect);
+#ifdef SKIP_ASM
+// The caption, then a 20x17 swatch of the colour at the right edge (opaque colours drawn without blending).
+void cRGBTitleMenuItem::render(const tRect& rect)
+{
+    textRender(rect, Caption, 0, 0);
+    tUnknownMenuVertex vertices[4];
+    tRect box;
+    box.set(rect.X + rect.W - 16.0f - 20.0f, rect.Y + 6.0f + 2.0f, 20.0f, 17.0f);
+    vertices[0].R = static_cast<int>(Color->R * 128.0f);
+    vertices[0].G = static_cast<int>(Color->G * 128.0f);
+    vertices[0].B = static_cast<int>(Color->B * 128.0f);
+    vertices[0].A = static_cast<int>(Color->A * 128.0f);
+    vertices[0].Uv.x = vertices[0].Uv.y = 0.0f;
+    vertices[0].Uv.z = 1.0f;
+    vertices[0].Position = t4Vector(box.X, box.Y, 0.0f, 1.0f);
+    vertices[1].R = static_cast<int>(Color->R * 128.0f);
+    vertices[1].G = static_cast<int>(Color->G * 128.0f);
+    vertices[1].B = static_cast<int>(Color->B * 128.0f);
+    vertices[1].A = static_cast<int>(Color->A * 128.0f);
+    vertices[1].Uv.x = vertices[1].Uv.y = 0.0f;
+    vertices[1].Uv.z = 1.0f;
+    vertices[1].Position = t4Vector(box.X, box.Y + box.H, 0.0f, 1.0f);
+    vertices[2].R = static_cast<int>(Color->R * 128.0f);
+    vertices[2].G = static_cast<int>(Color->G * 128.0f);
+    vertices[2].B = static_cast<int>(Color->B * 128.0f);
+    vertices[2].A = static_cast<int>(Color->A * 128.0f);
+    vertices[2].Uv.x = vertices[2].Uv.y = 0.0f;
+    vertices[2].Uv.z = 1.0f;
+    vertices[2].Position = t4Vector(box.X + box.W, box.Y, 0.0f, 1.0f);
+    vertices[3].R = static_cast<int>(Color->R * 128.0f);
+    vertices[3].G = static_cast<int>(Color->G * 128.0f);
+    vertices[3].B = static_cast<int>(Color->B * 128.0f);
+    vertices[3].A = static_cast<int>(Color->A * 128.0f);
+    vertices[3].Uv.x = vertices[3].Uv.y = 0.0f;
+    vertices[3].Uv.z = 1.0f;
+    vertices[3].Position = t4Vector(box.X + box.W, box.Y + box.H, 0.0f, 1.0f);
+    if (Color->A != 1.0f) {
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    } else {
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+    }
+    cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+}
+#endif
 
 INCLUDE_ASM("util/menu", __13cARGBMenuItemiPCcP5tARGB);
 #ifdef SKIP_ASM
