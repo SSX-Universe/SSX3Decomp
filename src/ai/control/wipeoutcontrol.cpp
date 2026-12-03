@@ -109,21 +109,13 @@ void cWipeoutControl::updateLaunch()
         // read directly (PSP cRiderAnimBase::getFrameRateFactor) and the conjugate is PSP tquat::invert.
         t4Vector vel = (riderPose->P - RiderPrevPose.P) * RiderAnim->FrameRateFactor * invDt;
         t4Vector diff = riderPose->Q - RiderPrevPose.Q;
-        tQuaternion inverse(riderPose->Q.w, riderPose->Q.x, riderPose->Q.y, riderPose->Q.z);
-        inverse.x = -inverse.x;
-        inverse.y = -inverse.y;
-        inverse.z = -inverse.z;
-        tquat spin = static_cast<const tquat&>(diff) * tquat(inverse);
+        tquat spin = static_cast<const tquat&>(diff) * static_cast<const tquat&>(riderPose->Q).invert();
         t4Vector angVel = t4Vector(spin.x, spin.y, spin.z, 0.0f) * (invDt * 2.0f);
         RiderHandler->throwRider(Velocity, angVel);
         if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WHitLoseBoard) {
             vel = (boardPose->P - BoardPrevPose.P) * RiderAnim->FrameRateFactor * invDt;
             diff = boardPose->Q - BoardPrevPose.Q;
-            inverse = tQuaternion(boardPose->Q.w, boardPose->Q.x, boardPose->Q.y, boardPose->Q.z);
-            inverse.x = -inverse.x;
-            inverse.y = -inverse.y;
-            inverse.z = -inverse.z;
-            spin = static_cast<const tquat&>(diff) * tquat(inverse);
+            spin = static_cast<const tquat&>(diff) * static_cast<const tquat&>(boardPose->Q).invert();
             angVel = t4Vector(spin.x, spin.y, spin.z, 0.0f) * (invDt * 2.0f);
             RiderHandler->func_00136D40(vel, angVel, *boardPose);
         }

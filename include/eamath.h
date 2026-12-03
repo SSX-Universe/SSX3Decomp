@@ -21,6 +21,8 @@ void fSinCos(float angle, float& sine, float& cosine);
 
 inline float fExp(float x) { return expf(x); }
 inline float fLog(float x) { return logf(x); }
+// The arc cosine, as pi/2 less the arc sine (EA::Math::fACos in the PSP build is a real function; the PS2 inlines it).
+inline float fACos(float x) { return kPi / 2.0f - fASin(x); }
 inline float fAbs(float x)
 {
     float r;
@@ -136,6 +138,27 @@ inline int INLINE_intlog2(unsigned int x)
                  : "=r"(r)
                  : "r"(static_cast<unsigned long>(x)));
     return r;
+}
+
+// The rotation as an angle about a unit axis (tquat::getAngleAxis in the PSP build). Below 1e-5 radians the axis is
+// the x axis. Retail clamps w with min.s/max.s, so the g++ operators.
+inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
+{
+    if (w > 0.0f) {
+        angle = 2.0f * EA::Math::fACos(w <? 1.0f);
+        if (angle >= 1e-5f) {
+            axis = t4Vector(x, y, z, 0.0f) / EA::Math::fSin(angle * 0.5f);
+        } else {
+            axis = t4Vector::XAxis;
+        }
+    } else {
+        angle = 2.0f * EA::Math::fACos(-(w >? -1.0f));
+        if (angle >= 1e-5f) {
+            axis = t4Vector(x, y, z, 0.0f) / EA::Math::fSin(angle * -0.5f);
+        } else {
+            axis = t4Vector::XAxis;
+        }
+    }
 }
 
 // t2vect::operator~ in the PSP build: the vector's length.
