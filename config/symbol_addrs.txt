@@ -9942,6 +9942,7 @@ unresolveLight__13cChunkResolveP12tLightRecord = 0x003AACA8; //type:func
 calcMaxLightDistance__13cChunkResolvefP12tLightRecord = 0x003AACE0; //type:func
 construct__13cChunkResolve = 0x003AAD98; //type:func
 _$_16cPS2ChunkResolve = 0x003AADE8; //type:func
+init__16cPS2ChunkResolvePQ24nash4Nash = 0x003AAE40; //type:func
 purge__16cPS2ChunkResolve = 0x003AAE60; //type:func
 resolve__16cPS2ChunkResolve17eBxStreamDataTypeG11tResourceIDPc = 0x003AAE68; //type:func
 unresolve__16cPS2ChunkResolve17eBxStreamDataTypeG11tResourceIDPc = 0x003AB498; //type:func
