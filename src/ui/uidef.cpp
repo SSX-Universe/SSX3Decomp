@@ -74,7 +74,19 @@ cListNode* cList::first()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", func_00397858);
+INCLUDE_ASM("ui/uidef", func_00397858__5cList);
+#ifdef SKIP_ASM
+// The last node, or 0 if the list is empty (the mirror of first()).
+cListNode* cList::func_00397858()
+{
+    cListNode* node = mEnd.mpPrev;
+    if (node->prev() == node)
+    {
+        return 0;
+    }
+    return node;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", getByIndex__5cListi);
 #ifdef SKIP_ASM
