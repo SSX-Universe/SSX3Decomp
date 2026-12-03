@@ -19,6 +19,7 @@
 #include <math.h>
 #include "camera/cameraalgorithms.h"
 #include "camera/trigger/cameratriggeractions.h"
+#include "camera/trigger/cameratriggerman.h"
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", __17cTriggerAlgorithm);
 #ifdef SKIP_ASM
@@ -84,8 +85,68 @@ void cTriggerAlgorithm::snapCurrent()
 #endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", update__17cTriggerAlgorithm);
+#ifdef SKIP_ASM
+void cTriggerAlgorithm::update()
+{
+    t4Vector focus = Target->getPosition();
+    t4Vector velocity = Target->getVelocity();
+    t4Vector front = Target->getFront();
+    focus += t4Vector::ZAxis * HeightOffset;
+    focus += front * LeadDistance;
+    CamTargetPos = focus;
+
+    t4Vector toFocus = focus - Position;
+    float heading = EA::Math::fATan2(toFocus.y, toFocus.x);
+    float wantHeading = EA::Math::fATan2(front.y, front.x);
+    float newHeading = heading + minradian(minradian(wantHeading) - heading) * HeadingAdjustRate * (1.0f / 60.0f);
+
+    float length = ~toFocus;
+    float distError = IdealDist - length;
+    float dist;
+    if (EA::Math::fAbs(distError) > 5000.0f) {
+        dist = length + distError;
+    } else {
+        // Retail's factor is one ulp below 0.0072f; no simple expression gives it.
+        float rate = ~velocity * 0.0071999994f + 8.0f;
+        if (rate >= 20.0f) {
+            dist = length + distError * rate * (1.0f / 60.0f);
+        } else {
+            dist = length + distError * (1.0f / 3.0f);
+        }
+    }
+
+    float pitch = EA::Math::fATan2(-toFocus.z, ~t2Vector(toFocus));
+    float wantPitch = EA::Math::fATan2(front.z, ~t2Vector(front));
+    float newPitch = pitch + (minradian(wantPitch * -PitchMultiplier + deg2rad(PitchOffset)) - pitch) * PitchAdjustRate *
+                                 (1.0f / 60.0f);
+
+    float sinH, cosH, sinP, cosP;
+    EA::Math::fSinCos(newHeading, sinH, cosH);
+    EA::Math::fSinCos(newPitch, sinP, cosP);
+    t4Vector look;
+    look.x = cosP * cosH;
+    look.y = cosP * sinH;
+    look.z = -sinP;
+    look.w = 0.0f;
+    Position = focus - look * dist;
+
+    t4Vector toTarget = focus - Position;
+    Heading += minradian(EA::Math::fATan2(toTarget.y, toTarget.x) - Heading) * HeadingLookRate * (1.0f / 60.0f);
+    Pitch += (EA::Math::fATan2(toTarget.z, ~t2Vector(toTarget)) - Pitch) * PitchLookRate * (1.0f / 60.0f);
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", getPose__17cTriggerAlgorithm);
+#ifdef SKIP_ASM
+tPose cTriggerAlgorithm::getPose()
+{
+    t4Matrix matrix = t4Matrix::Identity;
+    matrix.translate(Position);
+    matrix.rotate(t4Vector::YAxis, -Pitch);
+    matrix.rotate(t4Vector::ZAxis, Heading);
+    return tPose(matrix);
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", __17cBoundedAlgorithm);
 #ifdef SKIP_ASM
@@ -105,8 +166,47 @@ cBoundedAlgorithm::~cBoundedAlgorithm()
 #endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", update__17cBoundedAlgorithm);
+#ifdef SKIP_ASM
+void cBoundedAlgorithm::update()
+{
+    IdealDist = BoundAction->IdealDist;
+    HeightOffset = BoundAction->HeightOffset;
+    PitchOffset = BoundAction->PitchOffset;
+    View = BoundAction->FieldOfView;
+    LeadDistance = BoundAction->LeadDistance;
+    t4Vector target = BoundAction->TargetType == 1
+                          ? t4Vector(BoundAction->TargetPoint, 1.0f)
+                          : Target->getPosition() + LeadDistance * Target->getFront() + t4Vector::ZAxis * HeightOffset;
+    CamTargetPos = target;
+    BoundAction->BoundObj->limitPoint(Position);
+    t4Vector dir = target - Position;
+    Heading = EA::Math::fATan2(dir.y, dir.x);
+    Pitch = EA::Math::fATan2(dir.z, ~t2Vector(dir));
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", snap__17cBoundedAlgorithmi);
+#ifdef SKIP_ASM
+void cBoundedAlgorithm::snap(int viewIndex)
+{
+    if (Target->getRider()->getAIIndex() == viewIndex) {
+        t4Vector target = BoundAction->TargetType == 1
+                              ? t4Vector(BoundAction->TargetPoint, 1.0f)
+                              : Target->getPosition() + LeadDistance * Target->getFront() +
+                                    t4Vector::ZAxis * HeightOffset;
+        IdealDist = BoundAction->IdealDist;
+        HeightOffset = BoundAction->HeightOffset;
+        PitchOffset = BoundAction->PitchOffset;
+        View = BoundAction->FieldOfView;
+        LeadDistance = BoundAction->LeadDistance;
+        cTriggerAlgorithm::snap(viewIndex);
+        BoundAction->BoundObj->limitPoint(Position);
+        t4Vector dir = target - Position;
+        Heading = EA::Math::fATan2(dir.y, dir.x);
+        Pitch = EA::Math::fATan2(dir.z, ~t2Vector(dir));
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", snapCurrent__17cBoundedAlgorithm);
 #ifdef SKIP_ASM
@@ -336,6 +436,9 @@ void cCTActionSpline::purge()
 #endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", descend__H1Z23CameraCollisionCallback_CQ24nash4CellRCX01_v);
+#ifdef SKIP_ASM
+template void nash::Cell::descend(const CameraCollisionCallback& callback) const;
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176A28);
 

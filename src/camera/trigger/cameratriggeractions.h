@@ -18,8 +18,8 @@ class cCTBoundObj : public cCTObject {
 public:
     cCTBoundObj() {}
 
-    // Slot 6; unknown (0x16F068 in the box's vtable).
-    virtual void unknownSlot6();
+    // Slot 6 (PSP name): pulls point onto or inside the bound (0x16F068 in the box's vtable).
+    virtual void limitPoint(t4Vector& point);
 
     /* 0x28 */ eCTBoundObjType Type;
 };
@@ -27,13 +27,13 @@ public:
 class cCTBoundObjEllipse : public cCTBoundObj {
 public:
     cCTBoundObjEllipse();
-    virtual void unknownSlot6();
+    virtual void limitPoint(t4Vector& point);
 };
 
 class cCTBoundObjBox : public cCTBoundObj {
 public:
     cCTBoundObjBox();
-    virtual void unknownSlot6();
+    virtual void limitPoint(t4Vector& point);
 };
 
 // A line segment bound (PSP layout).
@@ -42,15 +42,15 @@ public:
     cCTBoundObjLine();
     t3Vector& point1();
     t3Vector& point2();
-    virtual void unknownSlot6();
+    virtual void limitPoint(t4Vector& point);
 
     /* 0x2C */ t3Vector Point[2];
 };
 
 class cCTBoundObjPoint : public cCTBoundObj {
 public:
-    // In slot 6 of the retail vtable 0x0045C1E8, so cCTBoundObj::unknownSlot6 is limitPoint.
-    void limitPoint(t4Vector& point);
+    // In slot 6 of the retail vtable 0x0045C1E8.
+    virtual void limitPoint(t4Vector& point);
 };
 int get_cCTBoundObjEllipse(char** buffer, cCTBoundObjEllipse& boundObj);
 
