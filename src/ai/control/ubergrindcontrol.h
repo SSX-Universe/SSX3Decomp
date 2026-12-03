@@ -7,7 +7,17 @@
 
 class cReplayFramePtr;
 
-struct tUberGrindCmd;
+// An uber grind command from the controller (PSP names).
+struct tUberGrindCmd {
+    float getRailBalance() const { return RailBalance * (1.0f / 31.0f); }
+
+    /* 0x0 */ unsigned int Count : 12;
+    /* 0x0 */ unsigned int Reset : 1;
+    /* 0x0 */ unsigned int BoostPressed : 1;
+    /* 0x0 */ unsigned int BoostHeld : 1;
+    /* 0x0 */ int UberGrindID : 8;
+    /* 0x0 */ int RailBalance : 6;
+};
 
 // The uber grind control's saved state (PSP names). Size 0x8.
 class cUberGrindControlState {
