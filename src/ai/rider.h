@@ -330,8 +330,8 @@ public:
     /* 0x484 */ int Unknown484; // frames in a row with over 15 s of air left; the computer resets at 31
     /* 0x488 */ char Unknown488[0x8];
     /* 0x490 */ t4Vector PathPos; // PSP 0x10A0; where cResetControl puts the rider back
-    /* 0x4A0 */ char Unknown4A0[0x10];
-    /* 0x4B0 */ t4Vector Unknown4B0; // cComputer::calculateTargetPos returns it plus a tenth of (PathPos - Orientation.P)
+    /* 0x4A0 */ t4Vector IntersectPos; // PSP 0x10B0
+    /* 0x4B0 */ t4Vector AimTargetPos; // PSP 0x10C0; cComputer::calculateTargetPos returns it plus a tenth of (PathPos - Orientation.P)
     /* 0x4C0 */ float Unknown4C0; // distance along the AI path
     /* 0x4C4 */ float Unknown4C4; // the computer looks for path events up to 50 past this
     /* 0x4C8 */ float PathDistXY; // PSP 0x10D8
@@ -403,6 +403,7 @@ public:
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }
     bool isLocal() const { return Local; }
     bool isLocalHuman() const { return Human && Local; } // PSP inline
+    void setAimTarget(bool unknown); // PSP name: AimTargetPos = IntersectPos
     // PSP inlines.
     bool DoForceBoardVisualFXForNIS() { return mPlayingNIS && !mHiddenNIS && mNISShowBoardVisualFX; }
     bool IsOnGroundInNIS() { return mOnGroundNIS; }
