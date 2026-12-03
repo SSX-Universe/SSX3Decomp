@@ -21,6 +21,7 @@ public:
     virtual ~cMeshAnimNode();
     virtual void expire(const bool runScript);
     virtual void loseFocus();
+    virtual void render();
     void init();
     void update();
 

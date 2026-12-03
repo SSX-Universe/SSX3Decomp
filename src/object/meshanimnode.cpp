@@ -6,6 +6,10 @@
 #include "bx/appman.h"
 #include "bx/replayframe.h"
 #include "bx/bxutil.h"
+#include "render/graphicsman.h"
+#include "world/chunkresolve.h"
+#include "world/worldcache.h"
+#include "world/world.h"
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode);
 
@@ -116,6 +120,40 @@ void cMeshAnimNode::loseFocus()
 #endif
 
 INCLUDE_ASM("object/meshanimnode", render__13cMeshAnimNode);
+#ifdef SKIP_ASM
+// 96.33%, see docs/problematic_functions.md.
+// Draws each mesh at its own place and rotation once all of the model's textures are loaded; it fades out over the
+// last FadeTime of its life.
+void cMeshAnimNode::render()
+{
+    if (Life <= 0.0f) {
+        return;
+    }
+    int numMaterials =
+        reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_pModel->m_MaterialBlock)->m_iNumMaterials;
+    for (int i = 0; i < numMaterials; i++) {
+        const tMaterialBlockRecord* block = reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock);
+        tResourceID id;
+        id.m_Section = 0xFF;
+        id.m_Index = block->m_Materials[i].m_pMaterial->m_sTexture;
+        if (!cWorld::getTheWorld()->isValidResouce(kBxStreamData_Image, id)) {
+            return;
+        }
+    }
+    t4Matrix mats[24];
+    for (int j = 0; j < Instance->m_pModel->m_iNumMeshes; j++) {
+        Qrot[j].matrix(mats[j]);
+        mats[j].setOffset(Pos[j]);
+    }
+    float alpha = 1.0f;
+    if (0.0f <= FadeTime && Life <= FadeTime) {
+        alpha = Life;
+    }
+    cGraphicsMan::TheGraphicsMan->RenderModel(
+        Instance, reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock), t4Matrix::Identity, alpha,
+        mats, 0, 0x420);
+}
+#endif
 
 INCLUDE_ASM("object/meshanimnode", writeToReplayFrame__13cMeshAnimNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
