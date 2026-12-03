@@ -1055,12 +1055,6 @@ handler and the main thread share them, so this is probably what the original di
 `init` fill a delay slot that retail leaves empty (91.67% and 97.99%), and the load thread `func_0031AC60`
 uses `beqzl` (88.97%).
 
-## sound/crowdsys: `__21tUnknownCrowdInstance` (98.77%)
-
-The crowd instance constructor. Same size; in the loop over the three entries at 0xE0 retail keeps `this` as the
-loop pointer (offsets 0xE0..0x100), ours keeps `this + 0xE0`. Tried: indexed stores (four induction pointers),
-a do-while, a reset() member on the entry, a helper on the instance and a reference to the entry (the version kept).
-
 ## inseq/inseq: `DoUpdateFrame__17cScriptPlayerMain` (99.90%)
 
 Only the two registers of the restart loop are swapped (retail keeps the index in $s4 and the "still playing"
