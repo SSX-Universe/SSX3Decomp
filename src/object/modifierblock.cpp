@@ -140,7 +140,15 @@ bool tModifierBlock::isRootTransformDirty() const
 }
 #endif
 
-INCLUDE_ASM("object/modifierblock", func_00352E98);
+INCLUDE_ASM("object/modifierblock", updateRootTransform__14tModifierBlock);
+#ifdef SKIP_ASM
+void tModifierBlock::updateRootTransform()
+{
+    if (RootTransform) {
+        RootTransform->updateRootTransform();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", isComplete__14tModifierBlock);
 #ifdef SKIP_ASM
