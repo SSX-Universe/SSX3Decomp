@@ -6,6 +6,19 @@
 // Boot-time system setup (PSP name).
 void systemInit();
 
+// Loads IOP modules from the disc (placeholder name; the PS2 build only).
+struct tUnknownIopLoader {
+    // Loads name with args (argLength bytes, NUL-separated); retries on failure when retry is set.
+    // Returns the module's result, negative on failure.
+    int func_00319718(const char* name, int retry, int argLength, const char* args);
+    // Loads one more module (its name is at 0x0048D9E8).
+    void func_003197D0();
+    // Starts a module looked up by name, behind a semaphore (doesn't use this).
+    void func_00319930();
+};
+// The loader systemInit and initOnline use (unnamed gp data).
+extern tUnknownIopLoader* D_004A3E94;
+
 // Save area for the VU0 registers (placeholder name). Size 0x210.
 struct tUnknownVu0State {
     // Saves the VU0 registers.
