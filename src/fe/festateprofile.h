@@ -14,6 +14,7 @@ public:
     virtual void onDestroyScreen();
     virtual void onRender2D();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 
     void updateDone();
     void displayStatus();
