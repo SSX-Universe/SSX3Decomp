@@ -498,4 +498,35 @@ int cBENewRaceInterface::getRival() const
 INCLUDE_ASM("be/beintnewrace", func_00145818);
 
 INCLUDE_ASM("be/beintnewrace", func_00145870__19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+// Maps the value to one of 0-3 in blocks of three (0-4 -> 0, 5-7 -> 1, 8-10 -> 3, 11-13 -> 2), else 12.
+int cBENewRaceInterface::func_00145870(int gameEvent)
+{
+    switch (gameEvent) {
+    case 14:
+    case 15:
+    case 16:
+        return 12;
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        return 0;
+    case 5:
+    case 6:
+    case 7:
+        return 1;
+    case 8:
+    case 9:
+    case 10:
+        return 3;
+    case 11:
+    case 12:
+    case 13:
+        return 2;
+    }
+    return 12;
+}
+#endif
 
