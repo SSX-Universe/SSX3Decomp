@@ -25,6 +25,7 @@ public:
     static cAI* getAI();
     static cBE* getBE();
     static int getNumGameView();
+    static bool isInFE();
     static bool isInGame();
 };
 

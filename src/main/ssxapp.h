@@ -49,6 +49,7 @@ public:
     cConsoleConfig* getConsoleConfig() { return ConsoleConfig; }
     cGame* getGame() { return Game; }
     bool InGame() { return Game != 0; }
+    bool InFE() { return m_pAptFE != 0 || DebugFE != 0; }
     cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
     cGameModeMan* getGameManager() { return GameModeMan; }
     cMCOverlayManager* getMCManager();

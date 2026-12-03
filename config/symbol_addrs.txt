@@ -5818,6 +5818,7 @@ ASYNCSYS_QueueLoad__9cAsyncSysiPcii = 0x0028A558; //type:func
 ASYNCSYS_Cancel__9cAsyncSysi = 0x0028A728; //type:func
 ASYNCSYS_Update__9cAsyncSys = 0x0028AAF8; //type:func
 bxAudio__15cAudioInterface = 0x0028B180; //type:func
+isInFE__15cAudioInterface = 0x0028B188; //type:func
 isInGame__15cAudioInterface = 0x0028B1B0; //type:func
 getApp__15cAudioInterface = 0x0028B1C0; //type:func
 getGame__15cAudioInterface = 0x0028B1C8; //type:func
