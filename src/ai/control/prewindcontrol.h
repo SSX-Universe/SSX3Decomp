@@ -21,6 +21,10 @@ struct tPrewindCmd {
     void setPrewindSpin(float value) { PrewindSpin = static_cast<int>(value * 31.0f); }
     void setPrewindFlip(float value) { PrewindFlip = static_cast<int>(value * 31.0f); }
     void setPrewindTurn(float value) { PrewindTurn = static_cast<int>(value * 31.0f); }
+    float getPrewindSpin() const { return PrewindSpin * (1.0f / 31.0f); }
+    float getPrewindFlip() const { return PrewindFlip * (1.0f / 31.0f); }
+    float getPrewindTurn() const { return PrewindTurn * (1.0f / 31.0f); }
+    float getRailBalance() const { return RailBalance * (1.0f / 31.0f); }
 };
 
 // One of cRiderHandler's control states (PSP name). Like every motion and control class it derives from cRider

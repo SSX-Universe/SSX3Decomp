@@ -1,11 +1,15 @@
 #include "common.h"
 #include "eamath.h"
 #include "ai/control/prewindcontrol.h"
+#include "sound/ssxaudio.h"
+
+// D_0043D788: the prewind animation table setupPrewind picks from.
+extern const tAIAnimID D_0043D788[];
+// D_0043D840: the table for the jump off the prewind (the PSP build plays it from playFromTable too).
+extern const tAIAnimID D_0043D840[];
 
 INCLUDE_ASM("ai/control/prewindcontrol", gainFocus__15cPrewindControl13eControlState);
 #ifdef SKIP_ASM
-// D_0043D788: the prewind animation table setupPrewind picks from.
-extern const tAIAnimID D_0043D788[];
 
 void cPrewindControl::gainFocus(eControlState prev)
 {
@@ -24,8 +28,130 @@ void cPrewindControl::loseFocus(eControlState next)
 #endif
 
 INCLUDE_ASM("ai/control/prewindcontrol", update__15cPrewindControlRC11tPrewindCmd);
+#ifdef SKIP_ASM
+// Winds up for a spin while jump is held, following the stick, and launches into the air when it is let go.
+void cPrewindControl::update(const tPrewindCmd& cmd)
+{
+    if (checkForFinishLine()) {
+        return;
+    }
+    if (checkForReset(cmd.Reset, eAR_None)) {
+        return;
+    }
+    if (checkRailBoardCollisions()) {
+        return;
+    }
+    if (!cmd.JumpHeld) {
+        snapAxisIncrement(PrewindFlip.Value, PrewindSpin.Value, deg2rad(45.0f), 0.2f);
+        if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
+            RiderAnim->setHeadingOffset(0.0f);
+        }
+        setupPrewind(D_0043D840);
+        RailslideMode = kRSM_None;
+        verifyRailslideModeDEBUG();
+        if (getMotionState() != MS_Air) {
+            applyJumpPop(Crouch.Value);
+            setMotionState(MS_Air);
+            gSSXAudio->Lift(this);
+        }
+        setupLean(0.0f);
+        setupCrouchBrake(0.0f, 0.0f);
+        setControlState(CS_Spin);
+        return;
+    }
+    setupBoostWarp(cmd.BoostHeld, false);
+    setupCrouchBrake(1.0f, 0.0f);
+    float turn = bracket(-0.5f, cmd.getPrewindTurn(), 0.5f);
+    float balance = bracket(-0.5f, cmd.getRailBalance(), 0.5f);
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(0xA)) {
+        if (RailslideMode == kRSM_None) {
+            setupLean(turn);
+        } else {
+            setupRailBalance(balance);
+        }
+        PrewindSpin.RateSlide(0.0f, 0.0833337903f);
+        PrewindFlip.RateSlide(0.0f, 0.0833337903f);
+        return;
+    }
+    if (RiderAnim->getCurrentAnimID(kSEQR_Body) == static_cast<tAIAnimID>(0x15)) {
+        setupLean(0.0f);
+        PrewindSpin.RateSlide(0.0f, 0.0833337903f);
+        PrewindFlip.RateSlide(0.0f, 0.0833337903f);
+        return;
+    }
+    if (RailslideMode == kRSM_None && SpinAngVel == 0.0f && isChangeFakieGround()) {
+        RiderAnim->play(static_cast<tAIAnimID>(0x15), false, -1.0f);
+        return;
+    }
+    float rate = RailslideMode == kRSM_None ? 5.00002718f : 5.00009012f;
+    float spin = cmd.getPrewindSpin();
+    float flip = cmd.getPrewindFlip();
+    if (spin < -0.2f) {
+        spin = -1.0f;
+    } else if (0.2f < spin) {
+        spin = 1.0f;
+    } else {
+        spin = 0.0f;
+    }
+    if (flip < -0.2f) {
+        flip = -1.0f;
+    } else if (0.2f < flip) {
+        flip = 1.0f;
+    } else {
+        flip = 0.0f;
+    }
+    PrewindSpin.RateSlide(spin, rate * EA::Math::fAbs(spin - PrewindSpin.Value) * (1.0f / 60.0f));
+    PrewindFlip.RateSlide(flip, rate * EA::Math::fAbs(flip - PrewindFlip.Value) * (1.0f / 60.0f));
+    if (RailslideMode == kRSM_None) {
+        setupLean(turn);
+    } else {
+        setupRailBalance(balance);
+    }
+    setupPrewind(D_0043D788);
+}
+#endif
 
 INCLUDE_ASM("ai/control/prewindcontrol", setupPrewind__15cPrewindControlPC9tAIAnimID);
+#ifdef SKIP_ASM
+// Plays the prewind clip for the stick direction (PSP playFromTable): the table has a row of five clips, one per
+// rail slide mode, for the centred stick and for each of eight directions.
+void cPrewindControl::setupPrewind(const tAIAnimID* animTable)
+{
+    float spin = PrewindSpin.Value;
+    float flip = PrewindFlip.Value;
+    float mag = EA::Math::fAbs(flip) < EA::Math::fAbs(spin) ? EA::Math::fAbs(spin) : EA::Math::fAbs(flip);
+    float angle;
+    if (IsRidingFakie) {
+        angle = EA::Math::fATan2(-flip, -spin);
+    } else {
+        angle = EA::Math::fATan2(-flip, spin);
+    }
+    tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    tAIAnimID anim;
+    if (mag == 0.0f) {
+        anim = animTable[RailslideMode];
+    } else if (deg2rad(157.5f) < EA::Math::fAbs(angle)) {
+        anim = animTable[5 + RailslideMode];
+    } else if (deg2rad(112.5f) < angle) {
+        anim = animTable[10 + RailslideMode];
+    } else if (deg2rad(67.5f) < angle) {
+        anim = animTable[15 + RailslideMode];
+    } else if (deg2rad(22.5f) < angle) {
+        anim = animTable[20 + RailslideMode];
+    } else if (angle < deg2rad(-112.5f)) {
+        anim = animTable[25 + RailslideMode];
+    } else if (angle < deg2rad(-67.5f)) {
+        anim = animTable[30 + RailslideMode];
+    } else if (angle < deg2rad(-22.5f)) {
+        anim = animTable[35 + RailslideMode];
+    } else {
+        anim = animTable[40 + RailslideMode];
+    }
+    if (anim != current) {
+        RiderAnim->play(anim, false, -1.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/prewindcontrol", getFlipSpinInputAng__C15cPrewindControlRb);
 #ifdef SKIP_ASM
