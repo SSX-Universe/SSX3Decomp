@@ -481,7 +481,8 @@ float cOVStateHUD1P::calcElemPosY(float y, float height, float scale, int align)
 
 INCLUDE_ASM("fe/ovstatehud", func_0021E7E0__13cOVStateHUD1PRC5tARGBR8t2VectorT2fffff);
 #ifdef SKIP_ASM
-void cOVStateHUD1P::func_0021E7E0(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
+// inline: renderUberChar, later in the file, has an inlined copy; renderRank, earlier, calls it.
+inline void cOVStateHUD1P::func_0021E7E0(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
                                   float alphaMin, float alphaMax)
 {
     tARGB col = colour;
@@ -574,7 +575,71 @@ void cOVStateHUD1P::func_0021EA00(const tARGB& colour, t2Vector& pos, float widt
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021ED48);
+INCLUDE_ASM("fe/ovstatehud", renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii);
+#ifdef SKIP_ASM
+// "UBERSUPER" (unnamed .sdata pointer; see docs/unnamed_symbols.md).
+extern const char* D_004A21C8;
+
+// The letter's element is 30 + 2 * idx (with mode set, the mirrored order below) and its background the next one.
+void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int mode, int idx, t2Vector& scale,
+                                   const t2Vector& bkgdScale, int kind, int layer)
+{
+    t2Vector one(1.0f, 1.0f);
+    int order[9] = {36, 34, 32, 30, 46, 44, 42, 40, 38};
+    char text[2] = "*";
+    t2Vector pos;
+    t2Vector size;
+    t2Vector at;
+    tARGB colour;
+    t2Vector glowPos;
+    t2Vector glowSize;
+    signed char element;
+    if (mode == 0) {
+        element = idx * 2 + 30;
+    } else {
+        element = order[idx];
+    }
+    colour.A = 0.4f;
+    colour.R = 1.0f;
+    colour.G = 1.0f;
+    colour.B = 1.0f;
+    if (kind == 2) {
+        defs[element].getColour(colour);
+    }
+    text[0] = D_004A21C8[idx];
+    defs[element].getPos(pos);
+    defs[element].getSize(size, 0);
+    calcElemPos(at, pos, size, scale, defs[element].pivotX, defs[element].pivotY, mode);
+    scale.x = scale.x * (1.0f / 18.0f) * size.x;
+    scale.y = scale.y * (1.0f / 18.0f) * size.y;
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[element].layer + layer);
+    mpHUDFont->Color = colour;
+    mpHUDFont->setScale(scale);
+    mpHUDFont->text(at.x, at.y, text);
+    mpHUDFont->setScale(one);
+    if (kind != 0) {
+        int bkgdElement = element + 1;
+        const tHUDDef* bkgd = &defs[bkgdElement];
+        bkgd->getPos(pos);
+        bkgd->getSize(size, 0);
+        size.x *= bkgdScale.x;
+        size.y *= bkgdScale.y;
+        calcElemPos(at, pos, size, one, defs[element].pivotX, defs[element].pivotY, mode);
+        bkgd->getColour(colour);
+        mpHUDFont->Color = colour;
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(bkgd->layer + layer);
+        renderBitmap(Unknown494, at, size, one, colour);
+        if (kind == 2 && info->uberGlowFrame >= 0.0f) {
+            int under = layer - 1;
+            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(bkgd->layer + under);
+            glowPos = at;
+            glowSize = size;
+            func_0021E7E0(info->uberGlowColour, glowPos, glowSize, info->uberGlowFrame, 3.4f, 3.4f, 0.26035488f,
+                          0.49998537f);
+        }
+    }
+}
+#endif
 
 // The icon colours by count (1 to 5); runtime-initialised tARGB globals in .bss, not yet named.
 extern const tARGB D_004C8568;

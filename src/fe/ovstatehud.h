@@ -39,7 +39,10 @@ public:
         /* 0x44 */ char Unknown44[0x4];
         /* 0x48 */ float rankAnimFrame; // PSP name: renderRank animates the place while it is >= 0
         /* 0x4C */ float rankGlowFrame; // PSP name: renderRank draws the glow while it is >= 0
-        /* 0x50 */ char Unknown50[0x2C];
+        /* 0x50 */ char Unknown50[0x4];
+        /* 0x54 */ tARGB uberGlowColour; // PSP name
+        /* 0x64 */ float uberGlowFrame;  // PSP name: renderUberChar draws the glow while it is >= 0
+        /* 0x68 */ char Unknown68[0x14];
         /* 0x7C */ int Unknown7C; // added to the final score in renderFinishMessage
         /* 0x80 */ char Unknown80[0xC];
     };
@@ -98,6 +101,10 @@ public:
     void func_0021D1A0(float fill, float sx, float sy, const tHUDDef* defs, char element, int set,
                        const tBarConfig* bar, const tARGB& colour, int flags, tRect* rect);
     void renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info, int flags, bool timeUp);
+    // One letter of "UBERSUPER" (PSP name): letter idx in the HUD font, with kind 1 or 2 also its background, and
+    // with kind 2 the element colours and the glow. scale is the letter's scale (overwritten with the font scale).
+    void renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int mode, int idx, t2Vector& scale,
+                        const t2Vector& bkgdScale, int kind, int layer);
     // The rider's place (PSP name): the digit and its ordinal suffix, with "/ <number of riders>" under the suffix.
     void renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int flags);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
@@ -122,7 +129,10 @@ public:
     /* 0x484 */ float Unknown484;
     /* 0x488 */ float Unknown488;
     /* 0x48C */ float Unknown48C;
-    /* 0x490 */ char Unknown490[0xC];
+    /* 0x490 */ char Unknown490[0x4];
+    // 0x494-0x4C4 is the PSP's mpGenTexElem[13] (PSP 0x444); only the entries used so far are declared.
+    /* 0x494 */ cTextureElement* Unknown494; // the "ubercharbkgd" letter background (mpGenTexElem[0])
+    /* 0x498 */ char Unknown498[0x4];
     /* 0x49C */ cTextureElement* Unknown49C; // the "timeup" banner
     /* 0x4A0 */ cTextureElement* Unknown4A0;
     /* 0x4A4 */ char Unknown4A4[0x10];
