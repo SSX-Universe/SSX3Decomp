@@ -58,6 +58,9 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 54 | `func_002F6B48__Fie` | 0x002F6B48 | visualfx/cheatfx (no caller found) | Variadic function that returns its first argument, like #43; probably a compiled-out debug print. Last function in the cCheatFX range. No PSP name. |
 | 55 | `func_001762B8__Fv` | 0x001762B8 | camera/trigger/triggeralgorithms (no caller found) | Returns pi/4. Looks like a camera-base default. |
 | - | `func_00311860__15cAIAnimEventMap9tAIAnimID` | 0x00311860 | animation/rideranimbase | An AI animation's name; retail always returns "--error--" (called by cRiderAnimBase::getAIAnimName). |
+| 56 | `func_00371EA0__FPvi` | 0x00371EA0 | render/dmautil | Starts a VIF1 (DMA channel 1) chain transfer from data (scratchpad addresses above 0x70000000 get the SPR bit): flags 1 sets TTE, 2 waits for the end, 4 waits for the channel first. |
+| 57 | `func_00371F98__FPvi` | 0x00371F98 | render/dmautil (caller func_00383808__15cPS2GraphicsManiiiiiiii) | The same for the GIF (DMA channel 2), after setting GIF_MODE to 4. |
+| 58 | `func_00372098__Fi` | 0x00372098 | render/dmautil | Sets (after touching D_PCR, then writing 1 to it) or clears the DMA controller enable bit in D_CTRL. |
 
 ## Data
 
