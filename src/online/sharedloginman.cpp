@@ -490,7 +490,83 @@ void func_00266348()
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266358);
+INCLUDE_ASM("online/sharedloginman", func_00266358__FPiT0);
+#ifdef SKIP_ASM
+// Polls the request in D_004A33D4: status 1 while the card is busy, 2 when done. Writes the
+// request's result to value (a size in bytes, a flag or the last libmc result) and returns
+// func_00266578's code when the card reported an error, else 0.
+int func_00266358(int* status, int* value)
+{
+    *value = 0;
+    switch (D_004A33D4) {
+    case 3:
+    case 15:
+    case 16:
+        *status = 2;
+        return 0;
+    case 10:
+        *status = 2;
+        *value = 0x800;
+        return 0;
+    }
+    if (D_004A33D8->IsBusy()) {
+        *status = 1;
+        return 0;
+    }
+    *status = 2;
+    if (D_004A33D8->func_002C51D0(D_004A33D8->Device)) {
+        return func_00266578(D_004A33D8->func_002C51D0(D_004A33D8->Device));
+    }
+    switch (D_004A33D4) {
+    case 1:
+        if (D_004A33E4 > 0) {
+            *status = 1;
+            D_004A33E4--;
+            D_004A33D8->func_002C67E8(D_004A33DC);
+            return 0;
+        }
+        D_004A33E0 = 1;
+        break;
+    case 2:
+        if (D_004A33D8->Unknown0054 <= 0) {
+            *value = 0;
+            break;
+        }
+        for (int i = 0; i < D_004A33D8->Unknown0054; i++) {
+            D_004A33D8->func_002C68C8(i, D_00537190);
+            if (func_003FA360(D_00537190)) {
+                *value = 1;
+                return 0;
+            }
+        }
+        *value = 0;
+        break;
+    case 5:
+        *value = D_004A3940;
+        break;
+    case 6:
+        *value = D_004A3940;
+        break;
+    case 14:
+        *value = D_004A3940;
+        break;
+    case 9:
+        *value = D_004A33D8->GetFreeSpace() << 10;
+        break;
+    case 0:
+    case 3:
+    case 4:
+    case 7:
+    case 8:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        break;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_00266550__FPc);
 #ifdef SKIP_ASM

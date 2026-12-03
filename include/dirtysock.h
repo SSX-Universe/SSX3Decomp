@@ -17,6 +17,7 @@ int func_003F8048(void* work);
 int func_003F80C0();
 int func_003F80E0(int* status); // polls the request; writes its status
 int func_003FA1D0(const void* source, char* dest);
+int func_003FA360(const char* name);
 
 #ifdef __cplusplus
 }
