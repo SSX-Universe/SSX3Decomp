@@ -120,7 +120,13 @@ void cGameModeMan::initGameMode(int gameEvent)
 }
 #endif
 
-INCLUDE_ASM("main/gamemode", func_002382B8);
+INCLUDE_ASM("main/gamemode", func_002382B8__12cGameModeMani);
+#ifdef SKIP_ASM
+void cGameModeMan::func_002382B8(int rider)
+{
+    D_00536730[rider] = -1;
+}
+#endif
 
 INCLUDE_ASM("main/gamemode", restartHeat__12cGameModeMan);
 #ifdef SKIP_ASM

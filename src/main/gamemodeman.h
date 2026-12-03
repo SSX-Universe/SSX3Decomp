@@ -165,6 +165,8 @@ public:
     int getCurrentHeat() const { return iHeatNum; } // PSP name
     // Deletes the mode handlers and the manager.
     void purgeGM();
+    // Clears the rider's D_00536730 entry to -1 (unnamed; perhaps the PSP riderDNF, which has no PS2 match yet).
+    void func_002382B8(int rider);
     void restartHeat();
     // Switches to the mode handler for a game event.
     void initGameMode(int gameEvent);
