@@ -78,6 +78,7 @@ public:
 class cOVState_PAUSE_QUICKPLAY : public cOVTemplate_PauseMenu {
 public:
     cOVState_PAUSE_QUICKPLAY(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_PauseMenu(engine, id) {}
+    virtual ~cOVState_PAUSE_QUICKPLAY();
     void onCreateScreen();
 };
 
