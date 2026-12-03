@@ -445,6 +445,21 @@ INCLUDE_ASM("online/lobbyman", func_002613C8__8BuddyMan);
 INCLUDE_ASM("online/lobbyman", func_00261408__8BuddyMan);
 
 INCLUDE_ASM("online/lobbyman", func_00261460__8BuddyMan);
+#ifdef SKIP_ASM
+// 86.67%: only the last test differs; see docs/problematic_functions.md. Built up as a value: retail tests
+// UnknownD8 with xori/beqz rather than li/beq.
+bool BuddyMan::func_00261460()
+{
+    bool result = false;
+    if (UnknownC8 != 0) {
+        bool d8Set = UnknownD8 == 1;
+        if (!d8Set) {
+            result = UnknownE0 != 0;
+        }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00261490__8BuddyMan);
 
