@@ -1073,6 +1073,22 @@ Same instructions and order apart from the two copies of the line count. Retail 
 propagates the copy and uses one register for both, so the `addu` for the index and the `mtc1` read a5 instead of a6.
 Tried: either variable first, one local or two, a second read of the member, computing the overflow before or after the
 index, and `over = n + 2; over -= max` (matches retail's `(n + 2) - max` scheduling but not the registers).
+## visualfx/speedboostfx: `func_002E66B8__13cSpeedBoostFX` (update, 99.5%)
+
+Same size and instructions apart from registers in the streamer section. Retail keeps the address of the side vector
+(`daddu a3, sp, zero`, in the delay slot of the toggle test) for the two dot products, where ours addresses it from sp,
+and the three skeleton-matrix loads put the base and index in the other order (`addu a0, a0, v1`). Tried: the side as
+a copy or a reference, `Transform.getXAxis()` or the row cast, `getAnimModel()`, pointer and reversed-index forms of
+the matrix lookups. The texture chain matches when each branch stores mCurrentTexture itself (PSP shape); the streamer
+count matches with the int rateslide (local in speedboostfx.cpp until eamath.h is free).
+## visualfx/speedboostfx: `func_002E7A10__13cSpeedBoostFX` (render, 83.3%)
+
+Logic is complete. The two 42-pass loops after the draw state are the (empty) constructor loops of the two local
+`tUnknownMenuVertex[42]` streamer arrays, declared there in a block the trail locals don't share. The frame is still 0x10
+smaller than retail (0x1080 against 0x1090), so the VU0 temporaries sit 0x10 lower, and registers differ from the second
+loop on (the streamer count is kept in a0 by retail, v1 by ours). In the streamer loop retail computes each vertex
+position into a temporary first and stores it after the colours; the trail loop keeps D_004A5B80 in s1 rather than s0.
+Next tries: a small vertex-filling inline taking the position by value; declaring the hip offset and colour inside the block.
 ## ai/motion/groundmotion: checkWallCollisions__13cGroundMotion (99.09%)
 
 Same behaviour and frame. The only difference is one instruction slot: after `Velocity - info.Ivel` retail

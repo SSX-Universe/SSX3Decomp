@@ -316,9 +316,9 @@ INCLUDE_ASM("render/ps2graphicsman", func_00379860);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00379BD0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037A260);
+INCLUDE_ASM("render/ps2graphicsman", func_0037A260__15cPS2GraphicsMani);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037A430);
+INCLUDE_ASM("render/ps2graphicsman", func_0037A430__15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", CreateGridMesh__15cPS2GraphicsManiii);
 #ifdef SKIP_ASM
