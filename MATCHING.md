@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,997 | 59.56% |
-| Partial | 316 | 2.09% |
-| Not started | 5,794 | 38.35% |
+| Matching | 9,003 | 59.59% |
+| Partial | 319 | 2.11% |
+| Not started | 5,785 | 38.29% |
 | **Total** | **15,107** | |
 
-Code matched: 1,577,140 of 3,330,616 bytes (47.35%).
+Code matched: 1,579,180 of 3,330,616 bytes (47.41%).
 
 ## Per-file summary
 
@@ -44,9 +44,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `sound/musicsys` | 80 | 1 | 4 | 85 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
+| `render/ps2graphicsman` | 69 | 10 | 51 | 130 |
 | `sound/ssxAudio` | 74 | 5 | 4 | 83 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
-| `render/ps2graphicsman` | 68 | 7 | 55 | 130 |
 | `ai/ridermetrix` | 74 | 0 | 0 | 74 |
 | `visualfx/renderstateman` | 73 | 0 | 2 | 75 |
 | `fe/fememcard` | 66 | 0 | 1 | 67 |
@@ -68,8 +68,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 48 | 0 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
+| `render/bxps2tex` | 44 | 4 | 1 | 49 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
-| `render/bxps2tex` | 42 | 4 | 3 | 49 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `camera/trigger/triggeralgorithms` | 45 | 0 | 9 | 54 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -131,9 +131,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
+| `camera/camera` | 19 | 2 | 2 | 23 |
 | `movie/ps2/ps2videodriver` | 21 | 0 | 4 | 25 |
 | `render/font` | 20 | 1 | 0 | 21 |
-| `camera/camera` | 18 | 2 | 3 | 23 |
 | `network/commsystem` | 20 | 0 | 1 | 21 |
 | `object/crowdman3d` | 18 | 2 | 2 | 22 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
@@ -265,6 +265,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/control/railslidecontrol` | 7 | 0 | 2 | 9 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
+| `be/beintaggression` | 7 | 0 | 0 | 7 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
@@ -300,7 +301,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
 | `ai/motion/handplantmotion` | 4 | 1 | 3 | 8 |
-| `be/beintaggression` | 5 | 0 | 2 | 7 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `camera/race/directionchasealgo` | 5 | 0 | 1 | 6 |
@@ -24086,14 +24086,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintaggression`
 
-5 matching, 0 partial, 2 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00155AA0()` | Matching | 100.00% | 8 |
 | `func_00155AA8()` | Matching | 100.00% | 8 |
+| `cBEAggressionInterface::func_00155AB0(int, int)` | Matching | 100.00% | 160 |
 | `cBEAggressionInterface::getAggression(int, int)` | Matching | 100.00% | 160 |
 | `cBEAggressionInterface::applyAggression(int, int, eBEAggBehaviors)` | Matching | 99.35% | 616 |
+| `cBEAggressionInterface::regressAggression` | Matching | 98.87% | 584 |
 | `cBEAggressionInterface::getThis` | Matching | 94.35% | 80 |
 
 ### `be/beintbagt`
@@ -24976,7 +24978,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-18 matching, 2 partial, 3 not started (23 total)
+19 matching, 2 partial, 2 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24994,6 +24996,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSimpleCamera::updateCamMat` | Partial | 98.81% | 408 |
 | `cCamera::cCamera(int)` | Matching | 98.57% | 280 |
 | `cSimpleCamera::getPitch` | Matching | 97.62% | 168 |
+| `func_0015E2A8()` | Matching | 97.54% | 184 |
 | `cSimpleCamera::init(float, float, float, int)` | Matching | 96.88% | 128 |
 | `cSimpleCamera::cSimpleCamera(void)` | Matching | 96.15% | 104 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
@@ -29733,7 +29736,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxps2tex`
 
-42 matching, 4 partial, 3 not started (49 total)
+44 matching, 4 partial, 1 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29751,6 +29754,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003673D0()` | Matching | 100.00% | 8 |
 | `cPS2TexMan::func_00367BC0(int)` | Matching | 100.00% | 272 |
 | `cPS2TexMan::func_00368138(unsigned long *&)` | Matching | 100.00% | 56 |
+| `cPS2TexMan::func_003691B0(int, int)` | Matching | 100.00% | 72 |
+| `cPS2TexMan::func_00368660(int, int, int, unsigned long *&, char *&)` | Matching | 99.98% | 784 |
 | `cPS2TexMan::func_00366E90(tPS2TexInfo *)` | Matching | 99.88% | 336 |
 | `cPS2TexMan::AddLockedFrameTexture(int, int, eGMTexelFormat)` | Matching | 99.50% | 80 |
 | `tUnknownTexMemMan::func_003660A8(int)` | Matching | 99.00% | 400 |
@@ -30002,7 +30007,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-68 matching, 7 partial, 55 not started (130 total)
+69 matching, 10 partial, 51 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30034,8 +30039,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
 | `cPS2GraphicsMan::func_00389118` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
+| `cPS2GridMesh::Update(t3Vector *)` | Partial | 99.73% | 296 |
+| `cPS2GridMesh::Update(t2Vector *)` | Partial | 99.72% | 288 |
 | `cGridMesh::~cGridMesh(void)` | Matching | 99.17% | 48 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
+| `cPS2GridMesh::Update(t3Vector *, tARGB *)` | Partial | 98.57% | 392 |
+| `cPS2GridMesh::func_00385AA0(short *, int, tARGB const &)` | Matching | 98.44% | 256 |
 | `cPS2GraphicsMan::func_0037C638` | Matching | 98.28% | 232 |
 | `cPS2GraphicsMan::func_0037BC40(int, int, int, int, int)` | Matching | 98.06% | 248 |
 | `cPS2GraphicsMan::func_0037C570(tRGB const &)` | Matching | 98.00% | 200 |
