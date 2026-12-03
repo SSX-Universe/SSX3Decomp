@@ -60,7 +60,7 @@ public:
     /* 0x0 */ int nextState;
     /* 0x4 */ // vtable pointer
     virtual cBEInterface* getInterface(eBE_Interface kind);
-    virtual void func_0015C8B0();
+    virtual void purgeState(); // slot 2 (PSP name and order)
     virtual void onExit();
     virtual void onEnter();
 

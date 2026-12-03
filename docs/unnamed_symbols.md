@@ -755,3 +755,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `cStreamSys::GetBankManager()` (no source name) returns the cBankManager through cStreamSys's virtual base
   pointer; it stands in for retail's `[0x118][0]` loads (`(*Unknown118)->` before) without the null check a
   pointer conversion adds. `cSSXAudio::GetMusicSys()` and `GetSpeechSys()` do the same for the 0x118 and 0x5560 bases.
+- render/bxshadow (w3, 2026-12-03): `D_004A431C` (float, 3.402823466e+38 = FLT_MAX) and `D_004A4320` (float, -FLT_MAX) are the starting minimum and maximum of cPlayerShadow::CalculateShadowProjection's bone bounds. They sit in .sdata between cSplashToggles::m_CrystalMaxRotationChange and cDepthFog::m_Enable, but retail addresses them with lui/lo (not gp), so bxshadow.cpp declares them as incomplete arrays.
