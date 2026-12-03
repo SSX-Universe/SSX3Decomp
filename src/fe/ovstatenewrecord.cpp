@@ -121,7 +121,7 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
 
     cUIText* topTime = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topTime")));
     topTime->setAsciiString(func_0020A1A8(score->func_00155130(0)));
-    cAudioInterface::bxAudio()->func_00294F78(14);
+    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
     cAudioInterface::bxAudio()->func_002A31C0();
 }
 #endif
@@ -194,7 +194,7 @@ void cUnknownOVState472778::onGainFocus(cUIState* previous)
         triggerTextFade("p1dashes", "@TextPulseWhiteOrange");
     }
 
-    cAudioInterface::bxAudio()->func_00294F78(14);
+    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
     cAudioInterface::bxAudio()->func_002A31C0();
 }
 #endif
@@ -363,7 +363,7 @@ void cUnknownOVState4726A0::onGainFocus(cUIState* previous)
     if (cGameComm::instance) {
         cGameComm::instance->mOverlayTimeout = 1200;
     }
-    cAudioInterface::bxAudio()->func_00294F78(14);
+    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
 }
 #endif
 
@@ -430,7 +430,7 @@ void cUnknownOVState4725C8::onCreateScreen()
     }
 
     cOVState::onCreateScreen();
-    cAudioInterface::bxAudio()->func_00294F78(14);
+    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
 }
 #endif
 

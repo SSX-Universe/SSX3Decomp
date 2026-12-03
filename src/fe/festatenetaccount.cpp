@@ -268,7 +268,7 @@ int cFEStateNet::handleEvent(int event, void* data)
                 func_001A8E40(next->Type, const_cast<online::Event*>(next));
                 switch (next->Type) {
                 case 0xEC:
-                    cAudioInterface::bxAudio()->func_00294F78(7);
+                    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_FEChallenge);
                 case 0xED:
                 case 0xEF:
                 case 0xF1:
@@ -277,7 +277,7 @@ int cFEStateNet::handleEvent(int event, void* data)
                     func_001AAB68();
                     break;
                 case 0x109:
-                    cAudioInterface::bxAudio()->func_00294F78(8);
+                    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_FEMail);
                     func_001AAB68();
                     break;
                 }

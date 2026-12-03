@@ -218,7 +218,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_004A3EE0` to `D_004A3EEC` (small data): the four polynomial coefficients of EA::Math::fATan (0.1677023, 0.0676585, 0.052005, 0.0549847).
 
 - `0x00244400` `cInput::func_00244400(cInputPad*)` and `0x00244408` `cInput::func_00244408(cInputMap*)` (main/gamerender): store `Pad` and `Map`; called by the two-argument `cInput` constructor in `cInputSync::createlocalinput`.
-- `func_00294F78__9cSSXAudioi` (0x00294F78): cSSXAudio method taking an int; cOVStateHiScoreList::onCreateScreen calls it with 0xE.
 
 - `0x00190A08` `cFEStateRiderBio::func_00190A08()` and `0x00190CD8` `cFEStateRiderBio::func_00190CD8()` (fe/festateriderbio): called at the end of `onCreateScreen` to fill the screen.
 - `0x004A1A70` `D_004A1A70` (int, gp-0x1680): the sound options screen shows its in-game group and item 7 when it is 1, and the front-end group otherwise (cFEStateOptionsSound::onCreateScreen).

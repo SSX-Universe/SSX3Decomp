@@ -49,6 +49,27 @@ struct tVolumeControlInfo {
 };
 
 // Which set of volume scales InitSoundLevels applies (PSP name; its values are not known).
+// The front-end (FE) and in-game (IG) menu sounds (PSP names; PS2 MenuSound takes the same 16 values).
+enum eMenuSoundType {
+    keMenuSoundType_FEForward = 0,
+    keMenuSoundType_FEBack = 1,
+    keMenuSoundType_FELeftRight = 2,
+    keMenuSoundType_FEUpDown = 3,
+    keMenuSoundType_FEError = 4,
+    keMenuSoundType_FEScrollText = 5,
+    keMenuSoundType_FESelectText = 6,
+    keMenuSoundType_FEChallenge = 7,
+    keMenuSoundType_FEMail = 8,
+    keMenuSoundType_IGForward = 9,
+    keMenuSoundType_IGBack = 10,
+    keMenuSoundType_IGLeftRight = 11,
+    keMenuSoundType_IGUpDown = 12,
+    keMenuSoundType_IGError = 13,
+    keMenuSoundType_IGOverlayPopup = 14,
+    keMenuSoundType_SnowSwoosh = 15,
+    keMenuSoundType_Num = 16
+};
+
 enum eGameAudioStates { keGameAudioState_Unknown = 0 };
 
 // The audio update mode (PSP name; its values are not known yet).
@@ -290,7 +311,10 @@ public:
     bool func_002A34D0(cRider* rider, bool flag, int viewPort);
     void func_0028FAE0(); // called when a session point on the map is confirmed
     void func_0028F768(); // starts the load screen's looping sound
-    void func_00294F78(int unknown); // see docs/unnamed_symbols.md
+    void MenuSound(eMenuSoundType type); // PSP name
+    void TurboOn(cRider* rider, bool on); // PSP name
+    void TurboDeny(cRider* rider); // PSP name
+    void ChangePosition(cRider* rider1, cRider* rider2, cRider* rider3, int unknown1, int unknown2); // PSP name
     // A level from 0 to 100 as a fraction. A negative value gives the current (or target) level of the control.
     float MixIntToFloat(int control, int value);
     // Sets the target level of a control; with step set, the level moves there over time seconds.

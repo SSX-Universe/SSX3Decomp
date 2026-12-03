@@ -15,7 +15,7 @@ void cSSXAudio::BigChallengeFailed(bool cancelled)
         return;
     }
     if (!cancelled) {
-        func_00294F78(14);
+        MenuSound(keMenuSoundType_IGOverlayPopup);
     }
     WipeoutSlideEnd(cAudioInterface::getAI()->getRider(0));
     WipeoutTumbleEnd(cAudioInterface::getAI()->getRider(0));
