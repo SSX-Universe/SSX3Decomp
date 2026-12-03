@@ -56,7 +56,20 @@ extern "C" {
 void* SHAPE_unpack(void* shape);
 // Shape allocator hook (PSP global SHAPE_memalloc): name, size, flags. Set by func_003B4458.
 extern void* (*SHAPE_memalloc)(const char* name, int size, int flags);
-// Size of a shape in bytes, and of its attached blocks (shape/cmn/shpsize and shpclone, not decompiled yet).
+// The other two allocator hooks, set with it (unnamed; see docs/unnamed_symbols.md): an aligned allocator
+// (MEM_allocalign by default: name, size, align, offset, flags) and the free function. Declared as incomplete
+// arrays, as retail keeps them out of the gp-relative small data.
+extern void* (*D_0044C454[])(const char* name, int size, int align, int offset, int flags);
+extern void (*D_0044C458[])(void* block);
+// Sets the three allocator hooks (shape/cmn/shpmemalloc, unnamed).
+void func_003B4458(void* (*alloc)(const char* name, int size, int flags),
+                   void* (*allocAlign)(const char* name, int size, int align, int offset, int flags),
+                   void (*free)(void* block));
+// Frees a shape made by the shape library (clears its type byte first).
+void SHAPE_destroy(SHAPE* shape);
+// The palette shape type for a palette pixel format (15 or 16 bits: 0x20, 32 bits: 0x21), 0 for others.
+int SHAPE_cluttype(int bpc);
+// Size of a shape block in bytes (shape/cmn/shpsize), and of a copy of a shape with its attached blocks (shpclone).
 int SHAPE_size(const SHAPE* shape);
 // Never called: an out-of-line copy of INLINESHAPE_count (shape/cmn/shpsize, unnamed).
 int func_003B3CCC(const void* file);

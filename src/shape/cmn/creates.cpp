@@ -100,7 +100,6 @@ INCLUDE_ASM("shape/cmn/creates", SHAPE_create__Fiiiiiiii);
 #ifdef SKIP_ASM
 // Points at MEM_allocalign (an entry in a table of memory function pointers in the retail data; an incomplete array
 // keeps it out of the gp-relative small data like retail).
-extern void* (*D_0044C454[])(const char* name, int size, int align, int offset, int flags);
 void SHAPE_createat(void* at, int width, int height, int bpc, int clutBpc, int levels, int extraSize1, int extraSize2);
 
 // Allocates a shape file image of the size SHAPE_createsize gives and builds it with SHAPE_createat. The
