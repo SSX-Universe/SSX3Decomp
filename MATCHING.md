@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,188 | 60.82% |
+| Matching | 9,189 | 60.83% |
 | Partial | 339 | 2.24% |
-| Not started | 5,580 | 36.94% |
+| Not started | 5,579 | 36.93% |
 | **Total** | **15,107** | |
 
-Code matched: 1,624,436 of 3,330,616 bytes (48.77%).
+Code matched: 1,625,364 of 3,330,616 bytes (48.80%).
 
 ## Per-file summary
 
@@ -367,6 +367,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
+| `fe/festatecredits` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
@@ -1790,7 +1791,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fe` | 1 | 0 | 1 | 2 |
 | `fe/feridermanager` | 1 | 0 | 10 | 11 |
-| `fe/festatecredits` | 1 | 0 | 1 | 2 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
@@ -26534,11 +26534,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecredits`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateCredits::onCreateScreen` | Matching | 100.00% | 264 |
+| `cFEStateCredits::onGainFocus(cUIState *)` | Matching | 99.57% | 928 |
 
 ### `fe/festatedebug`
 
