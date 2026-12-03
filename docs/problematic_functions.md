@@ -954,6 +954,11 @@ ListBoxCPURiders branch retail loads the count (`lbu a1`) before the list argume
 slot; ours the reverse. Tried the call through `this->Unknown6E0`, an assignment expression, int and unsigned char
 locals, a cast, the store after the call and the widget cast in place of the local. Possibly D_004A4E8C is really an
 unsigned char (all four declarations say int).
+## fe/festatenetchallenge: `onWidgetEvent__22cFEStateChallengePopupP8cUIThingUi` (99.09%)
+
+Event 9 on the CPU-riders list box: retail stores the entry into D_004A4E8C and then loads newRace's vtable for
+submit(); ours loads the vtable first (v0/v1 swapped). Tried an int local for the count, submit through a
+cBEInterface cast and through a second local.
 
 ## fe/festatenetchallenge: `func_001B35B0__16cFEStateChatRoomP8cUIStateUi` (98.77%)
 

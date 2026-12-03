@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fe/festateeventselect.h"
 #include "fe/festatenetconfig.h"
 #include "online/lobbyman.h"
 #include "online/sharedloginman.h"
@@ -335,6 +336,102 @@ void cFEStateChallengePopup::func_001AE680()
 #endif
 
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetEvent__22cFEStateChallengePopupP8cUIThingUi);
+#ifdef SKIP_ASM
+// 99.09%: in the ListBoxCPURiders case retail stores D_004A4E8C before loading submit's vtable slot (see
+// docs/problematic_functions.md).
+void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget) {
+        switch (event) {
+        case 5:
+            switch (widget->getMiscData()) {
+            case 7: {
+                func_001AE680();
+                cUITemplate_MAP::mPeak = 1;
+                cUITemplate_MAP::mMapStyle = kMAPSTYLE_FE_SELECTPEAKEVENT;
+                cUITemplate_MAP::mMapFEStart = kMAPFESTARTPOINT_PEAK;
+                cFEStateEventSelect* state = new ("cFEStateEventSelect", 0x100, 0) cFEStateEventSelect(mpEngine, 1);
+                state->setMode(1);
+                mpEngine->getStateStack()->pushSpecial(state, false, false);
+                break;
+            }
+            case 9:
+                if (!Unknown6D0) {
+                    func_001AE680();
+                    func_001AF568();
+                    cBENetworkInterface* network =
+                        static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+                    cBENetworkInterface::networkOpt.bIsRankedGame = Unknown6DC->getCurrentEntryData() != 0;
+                    network->submit();
+                    if (Unknown6DC->getCurrentEntryData()) {
+                        cBERules::mRules.MyRules.UnknownBit6 = 1;
+                        cBERules::mRules.MyRules.UnknownBit7 = 1;
+                        cBERules::mRules.MyRules.UnknownBit8 = 1;
+                        cBENewRaceInterface* newRace =
+                            static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+                        newRace->setNumberAI(0);
+                        newRace->submit();
+                    } else {
+                        cBERules::mRules.MyRules.UnknownBit6 = reinterpret_cast<int>(Unknown6E8->getCurrentEntryData());
+                        cBERules::mRules.MyRules.UnknownBit8 = reinterpret_cast<int>(Unknown6E4->getCurrentEntryData());
+                        cBERules::mRules.MyRules.UnknownBit7 = reinterpret_cast<int>(Unknown6EC->getCurrentEntryData());
+                        cBENewRaceInterface* newRace =
+                            static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+                        newRace->setNumberAI(reinterpret_cast<int>(Unknown6E0->getCurrentEntryData()));
+                        newRace->submit();
+                    }
+                    D_004A3028->func_0025F4C0(D_004A3028->Unknown98, mCurrentCtrl);
+                }
+                break;
+            case 10:
+                if (Unknown6D0) {
+                    D_004A3028->func_0025F628(0, 1);
+                }
+                mpEngine->getStateStack()->popToFloor();
+                break;
+            }
+            break;
+        case 6:
+            D_004A3028->func_0025F628(0, Unknown6D0);
+            mpEngine->getStateStack()->popToFloor();
+            break;
+        case 9:
+            if (widget == Unknown6DC) {
+                cBENetworkInterface* network =
+                    static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+                cBENetworkInterface::networkOpt.bIsRankedGame = Unknown6DC->getCurrentEntryData() != 0;
+                network->submit();
+                func_001AF098(Unknown6DC->getCurrentEntryData() != 0);
+                func_001AEC60(Unknown6D0);
+            } else if (widget == Unknown6E8) {
+                cBERules::mRules.MyRules.UnknownBit6 = reinterpret_cast<int>(Unknown6E8->getCurrentEntryData());
+            } else if (widget == Unknown6E4) {
+                cBERules::mRules.MyRules.UnknownBit8 = reinterpret_cast<int>(Unknown6E4->getCurrentEntryData());
+            } else if (widget == Unknown6EC) {
+                cBERules::mRules.MyRules.UnknownBit7 = reinterpret_cast<int>(Unknown6EC->getCurrentEntryData());
+            } else if (widget == Unknown6E0) {
+                cBENewRaceInterface* newRace =
+                    static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+                newRace->setNumberAI(reinterpret_cast<int>(Unknown6E0->getCurrentEntryData()));
+                D_004A4E8C = reinterpret_cast<int>(Unknown6E0->getCurrentEntryData());
+                newRace->submit();
+            }
+            break;
+        case 1:
+            func_001AF208(widget, true);
+            break;
+        case 2:
+            func_001AF208(widget, false);
+            break;
+        case 7:
+            break;
+        default:
+            cFEStateNet::onWidgetEvent(widget, event);
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetchallenge", updateSkip__22cFEStateChallengePopup);
 #ifdef SKIP_ASM
