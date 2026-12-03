@@ -41,6 +41,12 @@ cAnimComboNode::cAnimComboNode(const int id, cBxReplayFrame* data) : cAnimObject
 #endif
 
 INCLUDE_ASM("object/animcombo", _$_14cAnimComboNode);
+#ifdef SKIP_ASM
+cAnimComboNode::~cAnimComboNode()
+{
+    delete[] ComboXform;
+}
+#endif
 
 INCLUDE_ASM("object/animcombo", updateNode__14cAnimComboNode);
 #ifdef SKIP_ASM
