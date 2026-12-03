@@ -8,6 +8,15 @@
 #include <string.h>
 #include "ai/rideranim.h"
 #include "animation/animdatabase.h"
+#include "worldpainter/worldpainterlayer.h"
+
+#ifdef SKIP_ASM
+// The unit's own file static: a region type with every bit set (layer 0xFF, id 0xFFFFFF), the same as
+// online/lobbyman's. No source name; a descriptive placeholder (docs/unnamed_symbols.md).
+static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
+#endif
+
+#include "cfm_sav.h"
 
 INCLUDE_ASM("animation/gameanimmap", initMap__12cGameAnimMap);
 #ifdef SKIP_ASM
@@ -115,6 +124,10 @@ char* func_003150B8(char* buffer, ...)
 #endif
 
 INCLUDE_ASM("animation/gameanimmap", func_003150F8);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from the region type above and cfm_sav.h's colours. Its symbol
+// and its $I stub (func_00315A00) get these names through config/static_inits.txt.
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", getFrameRateFactor__C14cRiderAnimBase);
 #ifdef SKIP_ASM
@@ -208,3 +221,6 @@ bool tUnknownAnimFlags::func_003159E8(int bit) const
 #endif
 
 INCLUDE_ASM("animation/gameanimmap", func_00315A00);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
