@@ -139,6 +139,13 @@ struct cSlider {
     }
     // Moves Value one step toward Terminus (PSP cSlider::Update; inline on the PS2).
     void Update() { Value = rateslide(Value, Terminus, Rate); }
+    // Puts the slider at value and stops it (PSP cSlider::Set(float); inline on the PS2).
+    void Set(float value)
+    {
+        Terminus = value;
+        Value = value;
+        Rate = 0.0f;
+    }
 
     /* 0x0 */ float Value;
     /* 0x4 */ float Rate;

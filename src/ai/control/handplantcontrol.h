@@ -9,7 +9,16 @@ class cReplayFramePtr;
 
 struct tIntersectInfo;
 
-struct tHandplantCmd;
+// The handplant control's input for one frame (PSP layout). Size 0x4.
+struct tHandplantCmd {
+    // The balance input, -1 to 1 (PSP name; the PSP build divides by 31).
+    float getHandplantBalance() const { return HandplantBalance * (1.0f / 31.0f); }
+
+    unsigned int Count : 12;
+    unsigned int Reset : 1;
+    unsigned int Handplant : 1;
+    int HandplantBalance : 6;
+};
 
 // The handplant control's saved state (PSP names, 4-byte bool). Size 0x14.
 class cHandplantControlState {
