@@ -48,6 +48,7 @@ public:
     static bool runOnLoseFocusScript(tInstanceRecord* instance);
     static void runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
     static const t4Vector& getCameraPosition(int view);
+    static bool isSphereOccluded(const t4Vector& sphere);
 };
 
 #endif /* UTIL_OBJECTINTERFACE_H */
