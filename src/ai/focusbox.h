@@ -24,6 +24,19 @@ struct FocusRecord {
     /* 0x10 */ t4Vector Position;
 };
 
+namespace nash {
+class Cell;
+}
+
+// Gathers the focus instances in a cell and (optionally) the cells below it (PSP name and layout). Size 0x804.
+class FocusQuery {
+public:
+    void addcell(const nash::Cell* cell, bool recurse);
+
+    /* 0x000 */ int numinstances;
+    /* 0x004 */ tInstanceRecord* instances[512];
+};
+
 // The instances the AI keeps in focus. Only the members used by decompiled code are declared (PS2 offsets).
 class cFocusMan {
 public:

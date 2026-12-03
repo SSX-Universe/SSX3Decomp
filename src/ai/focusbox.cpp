@@ -1,8 +1,48 @@
 #include "common.h"
 #include "ai/focusbox.h"
 #include "replay/frameptr.h"
+#include "intersect/nash.h"
+#include "wscript/wscriptman.h"
 
 INCLUDE_ASM("ai/focusbox", addcell__10FocusQueryPCQ24nash4Cellb);
+#ifdef SKIP_ASM
+void FocusQuery::addcell(const nash::Cell* cell, bool recurse)
+{
+    for (nash::Node* node = cell->nodesinside[0].head; node; node = node->next) {
+        tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(node);
+        if (cWScriptMan::TheWScriptMan->isFocusInstance(instance)) {
+            instances[numinstances++] = instance;
+        }
+    }
+    if (!recurse) {
+        return;
+    }
+    if (cell->children[0][0][0]) {
+        addcell(cell->children[0][0][0], true);
+    }
+    if (cell->children[0][0][1]) {
+        addcell(cell->children[0][0][1], true);
+    }
+    if (cell->children[0][1][0]) {
+        addcell(cell->children[0][1][0], true);
+    }
+    if (cell->children[0][1][1]) {
+        addcell(cell->children[0][1][1], true);
+    }
+    if (cell->children[1][0][0]) {
+        addcell(cell->children[1][0][0], true);
+    }
+    if (cell->children[1][0][1]) {
+        addcell(cell->children[1][0][1], true);
+    }
+    if (cell->children[1][1][0]) {
+        addcell(cell->children[1][1][0], true);
+    }
+    if (cell->children[1][1][1]) {
+        addcell(cell->children[1][1][1], true);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/focusbox", update__9cFocusMan);
 

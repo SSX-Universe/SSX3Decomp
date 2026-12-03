@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,895 | 58.88% |
+| Matching | 8,896 | 58.89% |
 | Partial | 310 | 2.05% |
-| Not started | 5,902 | 39.07% |
+| Not started | 5,901 | 39.06% |
 | **Total** | **15,107** | |
 
-Code matched: 1,512,848 of 3,330,616 bytes (45.42%).
+Code matched: 1,513,160 of 3,330,616 bytes (45.43%).
 
 ## Per-file summary
 
@@ -237,6 +237,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
+| `ai/focusbox` | 8 | 0 | 1 | 9 |
 | `ai/player` | 8 | 0 | 2 | 10 |
 | `animation/mdfarchive` | 8 | 0 | 5 | 13 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
@@ -262,7 +263,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/control/railslidecontrol` | 7 | 0 | 2 | 9 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
-| `ai/focusbox` | 7 | 0 | 2 | 9 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
@@ -23337,13 +23337,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/focusbox`
 
-7 matching, 0 partial, 2 not started (9 total)
+8 matching, 0 partial, 1 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFocusMan::purgesection(unsigned int)` | Matching | 100.00% | 80 |
 | `cFocusMan::addbox(cFocusBox *)` | Matching | 100.00% | 72 |
 | `cFocusMan::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 248 |
+| `FocusQuery::addcell(nash::Cell const *, bool)` | Matching | 98.69% | 312 |
 | `cFocusMan::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.65% | 296 |
 | `cFocusMan::removebox(cFocusBox *)` | Matching | 97.06% | 136 |
 | `cFocusMan::reset` | Matching | 95.45% | 88 |
