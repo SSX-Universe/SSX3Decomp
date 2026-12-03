@@ -1,6 +1,8 @@
 #include "common.h"
 #include "render/bxshadow.h"
 #include "render/graphicsman.h"
+#include "render/ps2graphicsman.h"
+#include "render/bxps2tex.h"
 
 INCLUDE_ASM("render/bxshadow", InitBones__13cPlayerShadowiiiiii);
 #ifdef SKIP_ASM
@@ -37,4 +39,14 @@ cPlayerShadow::cPlayerShadow()
 #endif
 
 INCLUDE_ASM("render/bxshadow", _$_13cPlayerShadow);
+#ifdef SKIP_ASM
+cPlayerShadow::~cPlayerShadow()
+{
+    if (mLockTexture >= 0) {
+        static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->mpTexMan->func_00367B60(mLockTexture);
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(mLockTexture);
+        mLockTexture = -1;
+    }
+}
+#endif
 
