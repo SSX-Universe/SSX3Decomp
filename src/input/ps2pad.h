@@ -19,10 +19,10 @@ public:
     /* 0x0C */ char Unknown0C[0x24];
     // The two motors' strengths: the small one is on or off, the large one 0 or 50 to 255.
     /* 0x30 */ int SmallMotor;
-    /* 0x34 */ int SentSmallMotor; // the values last sent to the pad (-1 after opening)
+    /* 0x34 */ int Unknown34; // the values last sent to the pad (-1 after opening)
     /* 0x38 */ int LargeMotor;
-    /* 0x3C */ int SentLargeMotor;
-    /* 0x40 */ unsigned char ActData[8]; // the motor bytes sent to the pad
+    /* 0x3C */ int Unknown3C;
+    /* 0x40 */ unsigned char Unknown40[8]; // the motor bytes sent to the pad
     // sampleButtons' setup state machine: 0 port closed, 1 find the pad's mode, 2 set analog mode, 3 wait for it,
     // 4-6 enter pressure mode, 7-9 set up the motors, 10 ready.
     /* 0x48 */ int Unknown48;
@@ -32,7 +32,7 @@ public:
     /* 0x58 */ int Unknown58; // a DualShock 2 (analog sticks)
     /* 0x5C */ int Unknown5C; // motors set up
     /* 0x60 */ char Unknown60[0x20];
-    /* 0x80 */ char DmaBuffer[0x100]; // libpad's buffer for the port
+    /* 0x80 */ char Unknown80[0x100]; // libpad's buffer for the port
 };
 
 #endif /* INPUT_PS2PAD_H */

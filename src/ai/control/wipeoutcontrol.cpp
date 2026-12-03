@@ -657,7 +657,6 @@ void cWipeoutControl::playWipeoutGroundRecoverAnim()
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutStuckAnim__15cWipeoutControl);
 #ifdef SKIP_ASM
-// 99.05%, see docs/problematic_functions.md.
 // Starts the stuck clip from where the rider lies now: moves the rider by the clip's hip pose relative to its root,
 // and turns the animation the other way by the same amount so the body stays where it is.
 void cWipeoutControl::playWipeoutStuckAnim()

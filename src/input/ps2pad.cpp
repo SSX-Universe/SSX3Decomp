@@ -68,13 +68,13 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
     int read = 0;
     int count;
     if (Unknown48 == 0) {
-        int result = func_003FF708(Port, Slot, DmaBuffer);
+        int result = func_003FF708(Port, Slot, Unknown80);
         if (result == 1) {
             Unknown48 = result;
-            SentLargeMotor = -1;
+            Unknown3C = -1;
             Unknown50 = 0;
             SmallMotor = 0;
-            SentSmallMotor = -1;
+            Unknown34 = -1;
             LargeMotor = 0;
         }
     }
@@ -257,12 +257,12 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
             buttons[23] = 0.0f;
         }
     }
-    if (Unknown48 == 10 && (SmallMotor != SentSmallMotor || LargeMotor != SentLargeMotor)) {
-        ActData[0] = SmallMotor;
-        ActData[1] = LargeMotor;
-        SentSmallMotor = SmallMotor;
-        SentLargeMotor = LargeMotor;
-        func_00400190(Port, Slot, ActData);
+    if (Unknown48 == 10 && (SmallMotor != Unknown34 || LargeMotor != Unknown3C)) {
+        Unknown40[0] = SmallMotor;
+        Unknown40[1] = LargeMotor;
+        Unknown34 = SmallMotor;
+        Unknown3C = LargeMotor;
+        func_00400190(Port, Slot, Unknown40);
     }
     return count;
 }
