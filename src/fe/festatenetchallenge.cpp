@@ -836,6 +836,80 @@ void cFEStateChallengeReceivedPopup::onUpdate()
 #endif
 
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetCreate__30cFEStateChallengeReceivedPopupP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateChallengeReceivedPopup::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("TextTitle")) {
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextAccept")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_BTNAccept"));
+        widget->setMiscData(11);
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextDecline")) {
+        widget->setMiscData(12);
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextPlayerName")) {
+        static_cast<cUIText*>(widget)->setAsciiString(D_004A3028->Unknown98);
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextSelectPeakEvent")) {
+        widget->setMiscData(7);
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("PeakLabel")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_OVRCMNPeakColon"));
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("CourseLabel")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCourseColon"));
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("EventLabel")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_OVRCMNEventColon"));
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextRankedGame")) {
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextRankedGameResult")) {
+        static_cast<cUIText*>(widget)->setAsciiString("True");
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextCPURidersResult")) {
+        cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        if (newRace->getAIRiders_Num() == 0) {
+            static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_CMNHUDNone"));
+        } else {
+            char text[0x10];
+            sprintf(text, "%d", newRace->getAIRiders_Num());
+            static_cast<cUIText*>(widget)->setAsciiString(text);
+        }
+    } else if (widget->getHashName() == GetHashValue32("TextPowerUpsResult")) {
+        if (cBERules::getUnknownBit8()) {
+            static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_CMNNo"));
+        } else {
+            static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_CMNYes"));
+        }
+        static_cast<cUIText*>(widget)->setAsciiString("True");
+    } else if (widget->getHashName() == GetHashValue32("TextMultipliersResult")) {
+        if (cBERules::getUnknownBit6()) {
+            static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_CMNNo"));
+        } else {
+            static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_CMNYes"));
+        }
+    } else if (widget->getHashName() == GetHashValue32("TextPointiconsResult")) {
+        if (cBERules::getUnknownBit7()) {
+            static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_CMNNo"));
+        } else {
+            static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_CMNYes"));
+        }
+        // Retail tests TextRankedGameResult and TextCPURidersResult again below; those branches can never run.
+    } else if (widget->getHashName() == GetHashValue32("TextEventResult")) {
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextCourseResult")) {
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextRankedGameResult")) {
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("TextCPURidersResult")) {
+        widget->setVisible(true);
+    } else if (widget->getHashName() == GetHashValue32("MenuChallenge")) {
+        widget->setWrap(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetEvent__30cFEStateChallengeReceivedPopupP8cUIThingUi);
 #ifdef SKIP_ASM
