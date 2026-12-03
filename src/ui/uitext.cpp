@@ -6,6 +6,7 @@
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 #include "render/font.h"
+#include "util/menu.h"
 
 INCLUDE_ASM("ui/uitext", __7cUITextP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
@@ -292,4 +293,23 @@ INCLUDE_RODATA("ui/uitext", D_00494088);
 INCLUDE_RODATA("ui/uitext", D_00494098);
 
 INCLUDE_ASM("ui/uitext", func_003A1030__7cUITextR8t3Vector);
+#ifdef SKIP_ASM
+// 97.90% (same behaviour): retail inlines cUIThing::isCached here; see docs/problematic_functions.md.
+// The text's width and height at its scale (zero with no string or font); refreshes the string first if needed.
+void cUIText::func_003A1030(t3Vector& size)
+{
+    if (mpString == 0 || !mAttr.mCached) {
+        updateLocale();
+    }
+    cFont* font = getFont();
+    if (mpString && font) {
+        tRect rect;
+        font->textExtent(mScale.x, mScale.y, mpString, &rect, false);
+        size.x = rect.W;
+        size.y = rect.H;
+    } else {
+        size = t3Vector::Zero;
+    }
+}
+#endif
 
