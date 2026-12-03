@@ -1,4 +1,5 @@
 #include "common.h"
+#include <string.h>
 #include "bx/memman.h"
 #include "be/beintnetwork.h"
 #include "be/belibrary.h"
@@ -81,9 +82,21 @@ void cBENetworkInterface::postInitBE()
 
 INCLUDE_ASM("be/beintnetwork", func_0014EB08__19cBENetworkInterface);
 
-INCLUDE_ASM("be/beintnetwork", func_0014EBB8);
+INCLUDE_ASM("be/beintnetwork", func_0014EBB8__19cBENetworkInterfacePCc);
+#ifdef SKIP_ASM
+void cBENetworkInterface::func_0014EBB8(const char* str)
+{
+    strcpy(networkOpt.Unknown498, str);
+}
+#endif
 
-INCLUDE_ASM("be/beintnetwork", func_0014EBD8);
+INCLUDE_ASM("be/beintnetwork", func_0014EBD8__19cBENetworkInterfacePCc);
+#ifdef SKIP_ASM
+void cBENetworkInterface::func_0014EBD8(const char* str)
+{
+    strcpy(networkOpt.Unknown488, str);
+}
+#endif
 
 INCLUDE_ASM("be/beintnetwork", backupCharProfile__19cBENetworkInterfacei);
 #ifdef SKIP_ASM

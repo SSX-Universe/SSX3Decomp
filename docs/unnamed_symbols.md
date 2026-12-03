@@ -723,3 +723,4 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `D_004C4090` (0xF88 bytes): the character record cBEProfileLib::backupCharProfile saves and restoreCharProfile puts back (the PSP's static cBEProfileLib::BackupCharProfile).
 - `D_004A125C` (signed char, `$gp`-0x1E94): which character of the row that record is.
 - `D_00534A88` (cBEPlayerDB[6]): the players cBENetworkInterface::backupCharProfile saves; restoreCharProfile puts back players 1-5.
+- `func_0014EBB8__19cBENetworkInterfacePCc` / `func_0014EBD8__19cBENetworkInterfacePCc` (PS2 only): copy a string into networkOpt's 16-byte fields at 0x498 and 0x488; LobbyMan's func_00259098 calls both with lobby strings.

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,892 | 58.86% |
+| Matching | 8,894 | 58.87% |
 | Partial | 308 | 2.04% |
-| Not started | 5,907 | 39.10% |
+| Not started | 5,905 | 39.09% |
 | **Total** | **15,107** | |
 
-Code matched: 1,512,504 of 3,330,616 bytes (45.41%).
+Code matched: 1,512,568 of 3,330,616 bytes (45.41%).
 
 ## Per-file summary
 
@@ -203,6 +203,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
+| `be/beintnetwork` | 11 | 0 | 3 | 14 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
 | `fe/ferider` | 10 | 1 | 1 | 12 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
@@ -230,7 +231,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
-| `be/beintnetwork` | 9 | 0 | 5 | 14 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
@@ -24237,11 +24237,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnetwork`
 
-9 matching, 0 partial, 5 not started (14 total)
+11 matching, 0 partial, 3 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBENetworkInterface::getSyncDataSize(void) const` | Matching | 100.00% | 8 |
+| `cBENetworkInterface::func_0014EBB8(char const *)` | Matching | 100.00% | 32 |
+| `cBENetworkInterface::func_0014EBD8(char const *)` | Matching | 100.00% | 32 |
 | `cBENetworkInterface::backupCharProfile(int)` | Matching | 100.00% | 168 |
 | `cBENetworkInterface::preInitBE` | Matching | 99.34% | 152 |
 | `cBENetworkInterface::restoreCharProfile(int)` | Matching | 98.72% | 312 |

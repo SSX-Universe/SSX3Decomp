@@ -58,6 +58,9 @@ public:
     // Unnamed; see docs/unnamed_symbols.md.
     void func_0014EB08();
     void backupCharProfile(int player); // PSP name
+    // PS2 only (unnamed; see docs/unnamed_symbols.md): copy a string into networkOpt's 0x498 and 0x488 fields.
+    void func_0014EBB8(const char* str);
+    void func_0014EBD8(const char* str);
     // PSP name and order (after backupCharProfile); like the PSP it starts with cBEProfileLib's restoreCharProfile.
     void restoreCharProfile(int player);
 };
