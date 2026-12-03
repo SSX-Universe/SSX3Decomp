@@ -380,7 +380,7 @@ void cLookAtChaseAlgorithm::updateDropWithSpeed(const cChaseSetup& setup, float 
     }
     LastCrouchFactor = crouchDrop;
     float drop = speedDrop * (overSpeed * 0.0001f) * EA::Math::fSqrt(overSpeed) - baseRise
-        + EA::Math::fMax(crouchDrop, boostDrop * EA::Math::fSqrt(setup.Boost));
+        + (crouchDrop >? boostDrop * EA::Math::fSqrt(setup.Boost)); // g++ max operator: 96.2%, fMax 91.2%
     LastDrop = smoothness * LastDrop + (1.0f - smoothness) * drop;
     const t4Vector& zAxis = t4Vector::ZAxis;
     Position -= LastDrop * zAxis;

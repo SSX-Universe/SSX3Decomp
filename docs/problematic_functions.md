@@ -46,6 +46,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | camera/race/allspinchasealgo | `update__26cPOST_RACE_1ChaseAlgorithm` | 99.67% | equivalent | Float registers inside the inlined tquat::setAxisAngle: retail stores the quaternion z, w, y, x, we store z, x, y, w. Tried: the turn/rotation temporaries (as racealgorithms), a single tquat local, a tquat copy-initialised from turn |
 | camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
 | camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 91.20% | equivalent | Float register choice, scheduling around the airborne branch and of the last store |
+| camera/race/racealgorithms | `updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupfffffff` | 97.5% | equivalent | Store order around the VU0 block (92.67% before operator- became non-volatile) |
+| camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 96.20% | equivalent | Float register choice, scheduling around the airborne branch and of the last store |
 | camera/race/racealgorithms | `updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf` | 99.64% | equivalent | Store order of two assigned vector results (HalfPipeFullOut and HalfPipeRotator against their return temporaries); which product register the shared angleInRadians inline uses for (a.a)(b.b) (retail keeps the inbound look's; the (b.b)(a.a) form fixes it but breaks calcPitchHeading); two float registers in the inlined tquat::setAxisAngle. Tried assignment expressions, scoped and named quaternion temporaries, locals in the helper and both argument orders |
 | intersect/worldsphere | `IsTriInt__C12cWorldSphereRC8t4VectorN31R8t4VectorT5Rf` | 98.09% | equivalent | The registers holding this and p0 are swapped (s1/s2); Is2SidedTriInt, with the same body, matches. Tried: early returns, a result bool, offset and contact locals, a p0 reference, scalar-first multiply |
 | intersect/worldsphere | `isIntersectingPlane__C12cWorldSphereRC8t4VectorT1Rf` | 88.06% | equivalent | Retail stores dist after the abs.s and sets v0=1 early (bc1fl); we store dist first and branch with bc1t. Tried: dist then fabsf(dist), locals for the sum and the abs, a hit bool, if/return true/false |
@@ -981,6 +983,13 @@ retail's min.s into the branch delay slot; EA::Math::fMin doesn't; also tried th
 forms, up to 98.07%). updateFollowDistance matches with `<?`/`>?` for both the distance clamp and the ExtraBoostDist decay (fMax
 there left the stores misordered). updateDropWithSpeed (91.20%): float
 registers and instruction order.
+forms, up to 98.07%). updateFollowDistance (92.67%): `<?`/`>?` for the distance clamp gets the code; left are the
+LastBoostWarp store against the max.s, the LastDist store against the div.s, and where `this` moves to a0 (tried a
+named position local, a chained assignment, a length local, a kick local). updateDropWithSpeed (96.20% with `>?` for the
+crouch/boost max; 91.20% with fMax): two differences left. (1) The speed-factor block uses ft1/ft2 for fastSpeed
+and the shared 0.0f where ours uses ft0/ft1 (tried fastSpeed first, factor = 0.0f up front, a zero local). (2) Retail
+keeps the `Position -= ...` sqc2 out of the delay slot of the verify() call, as operator+= does with its noreorder
+wrap; operator-= in vector.h has none (a vector.h change, not tried).
 
 The camera helpers' "t4Vector::ZAxis address" difference is solved: the VU0 vector operators in include/vector.h take
 their vectors with the "o" (offsettable memory) constraint, so a global's address is formed in a register as in retail.
