@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,215 | 61.00% |
-| Partial | 340 | 2.25% |
-| Not started | 5,552 | 36.75% |
+| Matching | 9,225 | 61.06% |
+| Partial | 333 | 2.20% |
+| Not started | 5,549 | 36.73% |
 | **Total** | **15,107** | |
 
-Code matched: 1,632,420 of 3,330,616 bytes (49.01%).
+Code matched: 1,633,940 of 3,330,616 bytes (49.06%).
 
 ## Per-file summary
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 116 | 1 | 3 | 120 |
 | `camera/race/racealgorithms` | 107 | 4 | 2 | 113 |
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
-| `sound/ssxSpeech` | 99 | 3 | 0 | 102 |
+| `sound/ssxSpeech` | 100 | 2 | 0 | 102 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
 | `ai/rider` | 86 | 10 | 9 | 105 |
 | `main/gamerender` | 93 | 0 | 3 | 96 |
@@ -43,7 +43,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `sound/musicsys` | 80 | 1 | 4 | 85 |
-| `sound/ssxAudio` | 76 | 4 | 3 | 83 |
+| `sound/ssxAudio` | 77 | 3 | 3 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `render/ps2graphicsman` | 69 | 10 | 51 | 130 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
@@ -86,7 +86,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/speechsys` | 37 | 3 | 3 | 43 |
-| `sound/ssxmusic` | 37 | 3 | 0 | 40 |
+| `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `visualfx/avalanche` | 37 | 3 | 0 | 40 |
 | `be/beintnewrace` | 38 | 1 | 1 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
@@ -106,7 +106,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 33 | 0 | 1 | 34 |
 | `fe/ovstateeventresults` | 25 | 7 | 2 | 34 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
-| `sound/crowdsys` | 29 | 2 | 3 | 34 |
+| `sound/crowdsys` | 30 | 1 | 3 | 34 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
@@ -114,10 +114,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
+| `online/lobbyman` | 24 | 4 | 184 | 212 |
 | `fe/ferider` | 25 | 2 | 7 | 34 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
-| `online/lobbyman` | 23 | 4 | 185 | 212 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
@@ -146,7 +146,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
 | `render/irradiance` | 18 | 1 | 4 | 23 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
-| `sound/fileparser` | 18 | 1 | 0 | 19 |
+| `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
 | `ai/control/boardpresscontrol` | 18 | 0 | 1 | 19 |
 | `ai/control/wipeoutcontrol` | 16 | 2 | 0 | 18 |
@@ -178,7 +178,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
 | `object/parentmodifier` | 14 | 1 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
-| `sound/icepick/worldsound` | 13 | 2 | 2 | 17 |
+| `sound/icepick/worldsound` | 14 | 1 | 2 | 17 |
 | `ui/uidef` | 15 | 0 | 1 | 16 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
@@ -246,6 +246,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `sound/asyncsys` | 7 | 2 | 0 | 9 |
+| `sound/audiointerface` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/focusbox` | 8 | 0 | 1 | 9 |
 | `ai/motion/handplantmotion` | 7 | 1 | 0 | 8 |
@@ -267,7 +268,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
-| `sound/audiointerface` | 8 | 0 | 1 | 9 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `world/ps2chunkresolve` | 7 | 1 | 0 | 8 |
 | `world/wscriptcache` | 8 | 0 | 0 | 8 |
@@ -1106,6 +1106,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DFAA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFAC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DFAC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DFB28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0020` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E01B0` | 1 | 0 | 0 | 1 |
@@ -10366,7 +10367,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DFAC0()` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::allocRewards` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DFAC8`
 
@@ -10374,7 +10375,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DFAC8()` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::purgeRewards` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DFAD0`
 
@@ -10398,7 +10399,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DFB28`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateRewardGalleryPosters::~cFEStateRewardGalleryPosters(void)` | Matching | 95.42% | 96 |
 
 ### `_Unknown/func_001DFB88`
 
@@ -29963,7 +29968,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-23 matching, 4 partial, 185 not started (212 total)
+24 matching, 4 partial, 184 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29979,6 +29984,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::onaccountedited(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onlostaccountrequestsent(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onlostpasswordrequestsent(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
+| `cGameConnMan::cGameConnMan(void)` | Matching | 98.33% | 24 |
 | `LobbyMan::func_0025D1B8(char const *)` | Matching | 98.06% | 288 |
 | `LobbyMan::onpersonaselected(LobbyApiMsgT *)` | Matching | 97.89% | 304 |
 | `LobbyMan::onuserlistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
@@ -31543,10 +31549,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/audiointerface`
 
-8 matching, 0 partial, 1 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAudioInterface::isInFE` | Matching | 99.90% | 40 |
 | `cAudioInterface::isInGame` | Matching | 99.75% | 16 |
 | `cAudioInterface::getAI` | Matching | 99.75% | 16 |
 | `cAudioInterface::bxAudio` | Matching | 99.50% | 8 |
@@ -31656,12 +31663,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/crowdsys`
 
-29 matching, 2 partial, 3 not started (34 total)
+30 matching, 1 partial, 3 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tUnknownCrowdFileList::func_002A4C28(char const *, int)` | Matching | 100.00% | 120 |
 | `tUnknownCrowdFileList::func_002A4CF8` | Matching | 100.00% | 112 |
+| `tUnknownCrowdInstance::tUnknownCrowdInstance(void)` | Matching | 100.00% | 208 |
 | `tUnknownCrowdInstance::~tUnknownCrowdInstance(void)` | Matching | 100.00% | 80 |
 | `tUnknownCrowdInstance::func_002A67F0` | Matching | 100.00% | 24 |
 | `cCrowdSys::func_002A6D18` | Matching | 100.00% | 96 |
@@ -31676,7 +31684,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCrowdSys::func_002A6D78(char const *, char const *, int, int)` | Matching | 99.02% | 448 |
 | `tUnknownCrowdInstance::func_002A64A0(int)` | Matching | 98.99% | 424 |
 | `tUnknownCrowdInstance::func_002A6648(int)` | Matching | 98.99% | 424 |
-| `tUnknownCrowdInstance::tUnknownCrowdInstance(void)` | Partial | 98.77% | 208 |
 | `tUnknownCrowdInstance::func_002A62F0(int, float)` | Matching | 98.72% | 320 |
 | `tUnknownCrowdInstance::func_002A5D08(cSndPlayOpts &, int)` | Partial | 98.69% | 1512 |
 | `cSSXAudio::func_002A6F38` | Matching | 98.48% | 264 |
@@ -31694,11 +31701,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/fileparser`
 
-18 matching, 1 partial, 0 not started (19 total)
+19 matching, 0 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FileParser::~FileParser(void)` | Matching | 100.00% | 80 |
+| `FileParser::SkipComment` | Matching | 100.00% | 88 |
 | `FileParser::FindEOL` | Matching | 100.00% | 120 |
 | `FileParser::FindSection(char const *)` | Matching | 100.00% | 112 |
 | `FileParser::func_002A7C68(char const *)` | Matching | 100.00% | 136 |
@@ -31716,17 +31724,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FileParser::GetFloat` | Matching | 93.89% | 72 |
 | `FileParser::GetInt` | Matching | 93.89% | 72 |
 | `FileParser::GetChar` | Matching | 83.33% | 24 |
-| `FileParser::SkipComment` | Partial | 78.36% | 88 |
 
 ### `sound/icepick/worldsound`
 
-13 matching, 2 partial, 2 not started (17 total)
+14 matching, 1 partial, 2 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldSound::PurgeWorldAudioFile(char *, tResourceID)` | Matching | 100.00% | 32 |
 | `cAudioOverlapList::update(t4Vector const &)` | Matching | 100.00% | 496 |
 | `cWorldSound::GetAudioVolumeTriggers(tInstanceRecord *, int &, int &, int &, int &)` | Matching | 100.00% | 296 |
+| `cWorldSound::ResolveAudioFile(char *, tResourceID)` | Matching | 99.98% | 208 |
 | `cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio *, t3Vector &, t3Vector &)` | Matching | 99.30% | 584 |
 | `cWorldSound::RemoveInstanceFromGrid(tInstanceAudio *)` | Matching | 99.11% | 448 |
 | `cWorldSound::CalculateVolume(float, float)` | Matching | 98.41% | 256 |
@@ -31734,7 +31742,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldSound::RemoveInstanceFromOverlapList(tInstanceAudio *)` | Matching | 97.06% | 136 |
 | `cWorldSound::DesolveAudioFile(char *)` | Matching | 96.43% | 112 |
 | `cWorldSound::CreateAudioGrid(char *, tInstanceAudio *, int)` | Matching | 96.15% | 104 |
-| `cWorldSound::ResolveAudioFile(char *, tResourceID)` | Partial | 94.79% | 208 |
 | `cWorldSound::cWorldSound(bool)` | Matching | 93.75% | 64 |
 | `cWorldSound::~cWorldSound(void)` | Matching | 90.00% | 40 |
 | `cWorldSound::InitWorldAudioFile(char *, tResourceID)` | Matching | 90.00% | 40 |
@@ -32004,6 +32011,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::func_002AFD40(int, char *, int, int)` | Partial | 98.33% | 840 |
 | `tUnknownSpeechSys::func_002B1348(cMonitorInstance *)` | Partial | 98.32% | 224 |
 | `func_002AF960(const char*, int, void*)` | Matching | 98.23% | 248 |
+| `tUnknownSpeechSys::func_002B1458(int, int, int, int, float, int, bool)` | Partial | 97.90% | 200 |
 | `tUnknownSpeechSys::func_002B0CE0` | Matching | 97.50% | 192 |
 | `tUnknownSpeechSys::func_002B0E60(int, int, int, int, int, int)` | Matching | 97.50% | 176 |
 | `tUnknownSpeechSys::func_002B0F48(int)` | Matching | 97.50% | 160 |
@@ -32022,11 +32030,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::func_002B07C0` | Matching | 89.90% | 40 |
 | `cSpeechBank::cSpeechBank(void)` | Matching | 87.50% | 32 |
 | `tUnknownSpeechSys::func_002B1248(cMonitorInstance *)` | Matching | 87.50% | 32 |
-| `tUnknownSpeechSys::func_002B1458(int, int, int, int, float, int, bool)` | Partial | 59.66% | 200 |
 
 ### `sound/ssxAudio`
 
-76 matching, 4 partial, 3 not started (83 total)
+77 matching, 3 partial, 3 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32042,6 +32049,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002876D0` | Matching | 100.00% | 48 |
 | `cSSXAudio::GetCurrSetVolume(eVolumeControl)` | Matching | 100.00% | 16 |
 | `cSSXAudio::GetCurrSetVolumePtr(eVolumeControl)` | Matching | 100.00% | 16 |
+| `cSSXAudio::GetClosestCamera(t4Vector *)` | Matching | 100.00% | 224 |
 | `cSSXAudio::GetCameraPos(int)` | Matching | 100.00% | 32 |
 | `cSSXAudio::ReplayMode` | Matching | 100.00% | 96 |
 | `cSSXAudio::InCameraView(t4Vector const &, float)` | Matching | 100.00% | 224 |
@@ -32093,7 +32101,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SSXAUDIO_Init(int)` | Matching | 96.23% | 120 |
 | `cSSXAudio::BEAudioModeToAudioMode(unsigned char)` | Matching | 95.45% | 88 |
 | `cSSXAudio::PauseAudio` | Matching | 94.44% | 72 |
-| `cSSXAudio::GetClosestCamera(t4Vector *)` | Partial | 94.02% | 224 |
 | `cSSXAudio::MixIntToFloat(int, int)` | Matching | 93.69% | 64 |
 | `cSSXAudio::BANKMONITOR_DestroyAll` | Matching | 92.86% | 56 |
 | `cSSXAudio::func_00287520(int)` | Matching | 92.86% | 56 |
@@ -32121,7 +32128,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSpeech`
 
-99 matching, 3 partial, 0 not started (102 total)
+100 matching, 2 partial, 0 not started (102 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32146,6 +32153,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A4290` | Matching | 100.00% | 56 |
 | `cSSXAudio::func_002A4590(int)` | Matching | 100.00% | 48 |
 | `cSSXAudio::func_002A3860` | Matching | 99.99% | 384 |
+| `cSSXAudio::func_002A26F0(int, int)` | Matching | 99.98% | 232 |
 | `cSSXAudio::func_002A3B18(cRider *, int)` | Matching | 99.98% | 232 |
 | `cSSXAudio::func_002A3C00(cRider *, int)` | Matching | 99.98% | 232 |
 | `cSSXAudio::func_002A23D0(int)` | Matching | 99.98% | 224 |
@@ -32179,7 +32187,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A1560(cRider *)` | Matching | 98.79% | 336 |
 | `cSSXAudio::func_002A1138(cRider *, cRider *)` | Matching | 98.76% | 328 |
 | `cSSXAudio::func_002A3708(cRider *)` | Matching | 98.71% | 344 |
-| `cSSXAudio::func_002A26F0(int, int)` | Partial | 98.69% | 232 |
 | `cSSXAudio::func_002A1280(cRider *, cRider *)` | Matching | 98.45% | 264 |
 | `cSSXAudio::func_002A3CE8(cRider *, int)` | Matching | 98.37% | 248 |
 | `cSSXAudio::func_002A31C0` | Matching | 98.30% | 240 |
@@ -32230,7 +32237,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxmusic`
 
-37 matching, 3 partial, 0 not started (40 total)
+39 matching, 1 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32255,6 +32262,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_0028E8C0(int, int)` | Matching | 99.40% | 1744 |
 | `cSSXAudio::func_0028E100` | Matching | 99.38% | 1040 |
 | `cSSXAudio::func_0028CDF8` | Matching | 98.84% | 416 |
+| `cSSXAudio::func_0028D488` | Matching | 98.57% | 280 |
 | `cSSXAudio::func_0028D630(int, cRider *)` | Matching | 98.53% | 272 |
 | `cSSXAudio::func_0028F000` | Matching | 98.48% | 264 |
 | `cSSXAudio::func_0028D7D8(cRider *)` | Matching | 97.92% | 192 |
@@ -32262,14 +32270,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_0028F5B8` | Matching | 97.92% | 192 |
 | `cSSXAudio::func_0028F3C8(int)` | Matching | 97.68% | 176 |
 | `cSSXAudio::func_0028F328(int)` | Matching | 97.45% | 160 |
+| `cSSXAudio::func_0028E088(cMonitorInstance *)` | Matching | 96.67% | 120 |
 | `cSSXAudio::func_0028F2C0` | Matching | 96.15% | 104 |
 | `cSSXAudio::func_0028EF90` | Matching | 95.89% | 112 |
 | `cSSXAudio::func_0028F558(int)` | Matching | 95.83% | 96 |
 | `cSSXAudio::func_0028FA98(float)` | Matching | 94.44% | 72 |
-| `cSSXAudio::func_0028D488` | Partial | 93.79% | 280 |
 | `cSSXAudio::func_0028E510(cMonitorInstance *)` | Matching | 92.86% | 56 |
 | `cSSXAudio::func_0028F520` | Matching | 92.86% | 56 |
-| `cSSXAudio::func_0028E088(cMonitorInstance *)` | Partial | 92.67% | 120 |
 | `cSSXAudio::func_0028F700` | Matching | 91.58% | 48 |
 | `cSSXAudio::func_0028DEF0(int)` | Matching | 83.33% | 24 |
 | `cSSXAudio::func_0028F108(cRider *)` | Partial | 76.79% | 56 |
