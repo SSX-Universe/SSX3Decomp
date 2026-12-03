@@ -7,6 +7,8 @@
 #include "object/instancenode.h"
 #include "worldpainter/worldpainterman.h"
 #include "bx/bxstring.h"
+#include "filesys.h"
+#include <string.h>
 #include "render/graphicsman.h"
 #include "intersect/tree.h"
 #include "bx/memman.h"
@@ -84,6 +86,35 @@ void cWorld::update()
 #endif
 
 INCLUDE_ASM("world/world", isValidMap__6cWorldPCciPQ26cWorld17tWorldSectionScan);
+#ifdef SKIP_ASM
+// Loads the map's stream data and marks which of the sections exist; true when it is valid and has any of them.
+bool cWorld::isValidMap(const char* file, int count, tWorldSectionScan* sections)
+{
+    tStreamDataHeader* header =
+        reinterpret_cast<tStreamDataHeader*>(FILE_loadz("|" + cBXString(file) + ".sdb", 0x3000000));
+    bool valid = header && *reinterpret_cast<unsigned short*>(header->m_cCookie) == 0x3800;
+    if (valid) {
+        header->m_pSection = reinterpret_cast<tBxSection*>(reinterpret_cast<char*>(header) + 0x50);
+        valid = false;
+        for (int i = 0; i < count; i++) {
+            sections[i].bFound = false;
+            cBXString name(sections[i].sectionName);
+            name.makeUpper();
+            for (unsigned int j = 0; j < header->m_uiNumSections; j++) {
+                if (strcmp(header->m_pSection[j].m_sSectionName, name) == 0) {
+                    valid = true;
+                    sections[i].bFound = true;
+                    break;
+                }
+            }
+        }
+    }
+    if (header) {
+        delete[] reinterpret_cast<char*>(header);
+    }
+    return valid;
+}
+#endif
 
 INCLUDE_ASM("world/world", load__6cWorldPCcPQ24nash4Nash);
 #ifdef SKIP_ASM
