@@ -16,6 +16,8 @@
 #include "render/powerupfxtoggles.h"
 #include "visualfx/splashfx.h"
 #include "visualfx/avalanche.h"
+#include "cfm_sav.h"
+#include "worldpainter/worldpainterquery.h"
 
 INCLUDE_ASM("main/visualeffectsmenu", __18cRenderTogglesMenu);
 #ifdef SKIP_ASM
@@ -887,24 +889,25 @@ cPathArrowMenu::cPathArrowMenu()
 
 INCLUDE_ASM("main/visualeffectsmenu", cVisualEffectsMainMenu_cVisualEffectsMainMenu);
 #ifdef SKIP_ASM
-// The sub-menu objects have no known names.
-extern cRenderTogglesMenu D_004C98E0;
-extern cVisualEffectsTestMenu D_004CA328;
-extern cLightGlowMenu D_004CA7C0;
-extern cPlantsMenu D_004CAEF8;
-extern cDepthFogMenu D_004CB2C8;
-extern cHeightFogMenu D_004CBBE8;
-extern cDetailSystemMenu D_004CBDE8;
-extern cScreenTintMenu D_004CC150;
-extern cShadowMenu D_004CCAB0;
-extern cSnowSurfaceMenu D_004CCDE0;
-extern cBoardTrailMenu D_004CD0A8;
-extern cFlagsMenu D_004CD678;
-extern cPowerUpFXTogglesMenu D_004CD840;
-extern cSnowfallTogglesMenu D_004CDC88;
-extern cSplashTogglesMenu D_004CECA8;
-extern cTubeMenu D_004D11F0;
-extern cPathArrowMenu D_004D1480;
+// The sub-menu objects have no known names. They are defined here so that the static initialiser
+// (func_0024E8D8) builds them, after cfm_sav.h's colours.
+cRenderTogglesMenu D_004C98E0;
+cVisualEffectsTestMenu D_004CA328;
+cLightGlowMenu D_004CA7C0;
+cPlantsMenu D_004CAEF8;
+cDepthFogMenu D_004CB2C8;
+cHeightFogMenu D_004CBBE8;
+cDetailSystemMenu D_004CBDE8;
+cScreenTintMenu D_004CC150;
+cShadowMenu D_004CCAB0;
+cSnowSurfaceMenu D_004CCDE0;
+cBoardTrailMenu D_004CD0A8;
+cFlagsMenu D_004CD678;
+cPowerUpFXTogglesMenu D_004CD840;
+cSnowfallTogglesMenu D_004CDC88;
+cSplashTogglesMenu D_004CECA8;
+cTubeMenu D_004D11F0;
+cPathArrowMenu D_004D1480;
 
 cVisualEffectsMainMenu::cVisualEffectsMainMenu()
     : TitleItem("Visual Effects Main Menu"),
@@ -1023,6 +1026,10 @@ INCLUDE_ASM("main/visualeffectsmenu", _$_14cPathArrowMenu);
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", func_0024E8D8);
+#ifdef SKIP_ASM
+// The static initialiser and destroyer, which GCC builds from cfm_sav.h's colours and the sub-menus above.
+// Its symbol and its two stubs (func_002501A8, func_002501C8) get these names through config/static_inits.txt.
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_22cVisualEffectsMainMenu);
 #ifdef SKIP_ASM
@@ -1358,5 +1365,11 @@ void cPathArrowMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", func_002501A8);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", func_002501C8);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$D$ stub for the static initialiser (named through config/static_inits.txt).
+#endif

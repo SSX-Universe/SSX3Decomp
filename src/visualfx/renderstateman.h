@@ -5,6 +5,7 @@
 #include "render/graphicsman.h"
 #include "render/irradiance.h"
 #include "argb.h"
+#include "render/plants.h"
 
 class cReplayFramePtr;
 struct tPatchRecord;
@@ -144,12 +145,6 @@ struct tRenderState {
     void blendToColour(const tARGB& colour, const tARGB& lightMapColour, float t);
 };
 
-// The swaying plants. Only what decompiled code uses is declared.
-class cPlants {
-public:
-    static int& Enable() { return m_Enable; }
-    static int m_Enable;
-};
 
 // Blends the world painter's values into the render state of each view. Only the members used by decompiled
 // code are declared.
