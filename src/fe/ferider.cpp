@@ -436,3 +436,119 @@ bool cFERider::func_0019F2D0()
     return mRiderIsPosed = true;
 }
 #endif
+
+INCLUDE_ASM("fe/ferider", setPose__8cFERiderRC5tPose);
+#ifdef SKIP_ASM
+void cFERider::setPose(const tPose& pose)
+{
+    mPose = pose;
+    func_0019F2D0();
+}
+#endif
+
+// Moves the rider pose by offset, turned by its rotation (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F418__8cFERiderRC8t4Vector);
+#ifdef SKIP_ASM
+void cFERider::func_0019F418(const t4Vector& offset)
+{
+    mPose.translate(offset);
+    func_0019F2D0();
+}
+#endif
+
+// Turns the rider pose about axis by angle (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F488__8cFERiderRC8t4Vectorf);
+#ifdef SKIP_ASM
+void cFERider::func_0019F488(const t4Vector& axis, float angle)
+{
+    mPose.rotate(axis, angle);
+    func_0019F2D0();
+}
+#endif
+
+INCLUDE_ASM("fe/ferider", setBoardPose__8cFERiderRC5tPose);
+#ifdef SKIP_ASM
+void cFERider::setBoardPose(const tPose& pose)
+{
+    mBoardPose = pose;
+    func_0019F2D0();
+}
+#endif
+
+// Moves the board pose by offset, turned by its rotation (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F578__8cFERiderRC8t4Vector);
+#ifdef SKIP_ASM
+void cFERider::func_0019F578(const t4Vector& offset)
+{
+    mBoardPose.translate(offset);
+    func_0019F2D0();
+}
+#endif
+
+// Turns the board pose about axis by angle (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F5E8__8cFERiderRC8t4Vectorf);
+#ifdef SKIP_ASM
+void cFERider::func_0019F5E8(const t4Vector& axis, float angle)
+{
+    mBoardPose.rotate(axis, angle);
+    func_0019F2D0();
+}
+#endif
+
+// The skeleton pose position of a mapped bone (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F6A8__8cFERideri);
+#ifdef SKIP_ASM
+t4Vector* cFERider::func_0019F6A8(int bone)
+{
+    return &mpAnimModel->SkelPoses[mBoneMap[bone]].P;
+}
+#endif
+
+// Sets the skeleton pose position of a mapped bone (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F6C8__8cFERideriRC8t4Vector);
+#ifdef SKIP_ASM
+void cFERider::func_0019F6C8(int bone, const t4Vector& position)
+{
+    mpAnimModel->SkelPoses[mBoneMap[bone]].P = position;
+}
+#endif
+
+// The skeleton pose rotation of a mapped bone (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F6F0__8cFERideri);
+#ifdef SKIP_ASM
+t4Vector* cFERider::func_0019F6F0(int bone)
+{
+    return &mpAnimModel->SkelPoses[mBoneMap[bone]].Q;
+}
+#endif
+
+// Sets the skeleton pose rotation of a mapped bone (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F718__8cFERideriRC8t4Vector);
+#ifdef SKIP_ASM
+void cFERider::func_0019F718(int bone, const t4Vector& rotation)
+{
+    mpAnimModel->SkelPoses[mBoneMap[bone]].Q = rotation;
+}
+#endif
+
+// The body sequencer's current animation (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F740__8cFERider);
+#ifdef SKIP_ASM
+int cFERider::func_0019F740()
+{
+    return mpRiderAnim->getCurrentAnimID(kSEQR_Body);
+}
+#endif
+
+// How far through its animation the body sequencer is (unnamed; no PSP counterpart).
+INCLUDE_ASM("fe/ferider", func_0019F760__8cFERider);
+#ifdef SKIP_ASM
+float cFERider::func_0019F760()
+{
+    return mpRiderAnim->getCurrentAnimFramePercent(kSEQR_Body);
+}
+#endif
+
+INCLUDE_ASM("fe/ferider", func_0019F780);
+
+INCLUDE_ASM("fe/ferider", func_0019F878);

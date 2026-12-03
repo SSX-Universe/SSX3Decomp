@@ -122,6 +122,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/particlenode` | 25 | 0 | 0 | 25 |
 | `replay/replaysaveload` | 25 | 0 | 4 | 29 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
+| `fe/ferider` | 22 | 2 | 3 | 27 |
 | `intersect/tree` | 23 | 1 | 0 | 24 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
@@ -199,7 +200,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnetwork` | 11 | 1 | 2 | 14 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/felocale` | 12 | 0 | 0 | 12 |
-| `fe/ferider` | 10 | 2 | 1 | 13 |
 | `intersect/worldsphere` | 10 | 2 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
@@ -978,18 +978,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001955B8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001955E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195600` | 0 | 1 | 0 | 1 |
-| `_Unknown/func_0019F3E8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F418` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F488` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F548` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F578` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F5E8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F6A8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F6C8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F6F0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F718` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F740` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019F760` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A03C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A1CB8` | 1 | 0 | 0 | 1 |
@@ -8495,110 +8483,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00195F70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0019F3E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::setPose(tPose const &)` | Matching | 91.67% | 48 |
-
-### `_Unknown/func_0019F418`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::func_0019F418(t4Vector const &)` | Matching | 96.43% | 112 |
-
-### `_Unknown/func_0019F488`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::func_0019F488(t4Vector const &, float)` | Matching | 100.00% | 192 |
-
-### `_Unknown/func_0019F548`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::setBoardPose(tPose const &)` | Matching | 91.67% | 48 |
-
-### `_Unknown/func_0019F578`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::func_0019F578(t4Vector const &)` | Matching | 96.43% | 112 |
-
-### `_Unknown/func_0019F5E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::func_0019F5E8(t4Vector const &, float)` | Matching | 100.00% | 192 |
-
-### `_Unknown/func_0019F6A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::func_0019F6A8(int)` | Matching | 100.00% | 32 |
-
-### `_Unknown/func_0019F6C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::func_0019F6C8(int, t4Vector const &)` | Matching | 100.00% | 40 |
-
-### `_Unknown/func_0019F6F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::func_0019F6F0(int)` | Matching | 90.00% | 40 |
-
-### `_Unknown/func_0019F718`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::func_0019F718(int, t4Vector const &)` | Matching | 100.00% | 40 |
-
-### `_Unknown/func_0019F740`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::func_0019F740` | Matching | 100.00% | 32 |
-
-### `_Unknown/func_0019F760`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFERider::func_0019F760` | Matching | 100.00% | 32 |
-
-### `_Unknown/func_0019F780`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0019F878`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -26110,12 +25994,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ferider`
 
-10 matching, 2 partial, 1 not started (13 total)
+22 matching, 2 partial, 3 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFERider::setVisible(bool)` | Matching | 100.00% | 80 |
 | `cFERider::init(int, int, bool)` | Matching | 100.00% | 576 |
+| `cFERider::func_0019F488(t4Vector const &, float)` | Matching | 100.00% | 192 |
+| `cFERider::func_0019F5E8(t4Vector const &, float)` | Matching | 100.00% | 192 |
+| `cFERider::func_0019F6A8(int)` | Matching | 100.00% | 32 |
+| `cFERider::func_0019F6C8(int, t4Vector const &)` | Matching | 100.00% | 40 |
+| `cFERider::func_0019F718(int, t4Vector const &)` | Matching | 100.00% | 40 |
+| `cFERider::func_0019F740` | Matching | 100.00% | 32 |
+| `cFERider::func_0019F760` | Matching | 100.00% | 32 |
 | `cFERider::setCharID(int, bool)` | Matching | 99.98% | 248 |
 | `cFERider::~cFERider(void)` | Matching | 99.97% | 160 |
 | `cFERider::func_0019ED80` | Matching | 99.97% | 264 |
@@ -26126,6 +26017,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERider::cancelAllFiles` | Matching | 98.50% | 280 |
 | `cFERider::purge` | Matching | 98.00% | 200 |
 | `cFERider::func_0019F2D0` | Partial | 96.93% | 280 |
+| `cFERider::func_0019F418(t4Vector const &)` | Matching | 96.43% | 112 |
+| `cFERider::func_0019F578(t4Vector const &)` | Matching | 96.43% | 112 |
+| `cFERider::setPose(tPose const &)` | Matching | 91.67% | 48 |
+| `cFERider::setBoardPose(tPose const &)` | Matching | 91.67% | 48 |
+| `cFERider::func_0019F6F0(int)` | Matching | 90.00% | 40 |
 
 ### `fe/fesound`
 
