@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,866 | 58.69% |
+| Matching | 8,869 | 58.71% |
 | Partial | 307 | 2.03% |
-| Not started | 5,934 | 39.28% |
+| Not started | 5,931 | 39.26% |
 | **Total** | **15,107** | |
 
-Code matched: 1,507,752 of 3,330,616 bytes (45.27%).
+Code matched: 1,508,120 of 3,330,616 bytes (45.28%).
 
 ## Per-file summary
 
@@ -141,6 +141,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
+| `sound/fileparser` | 18 | 1 | 0 | 19 |
 | `ai/control/boardpresscontrol` | 18 | 0 | 1 | 19 |
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
@@ -166,7 +167,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
-| `sound/fileparser` | 15 | 1 | 3 | 19 |
 | `ai/control/wipeoutcontrol` | 15 | 0 | 3 | 18 |
 | `ai/riderhandler` | 15 | 0 | 3 | 18 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
@@ -30971,12 +30971,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/fileparser`
 
-15 matching, 1 partial, 3 not started (19 total)
+18 matching, 1 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `FileParser::~FileParser(void)` | Matching | 100.00% | 80 |
 | `FileParser::FindEOL` | Matching | 100.00% | 120 |
 | `FileParser::FindSection(char const *)` | Matching | 100.00% | 112 |
+| `FileParser::func_002A7C68(char const *)` | Matching | 100.00% | 136 |
 | `FileParser::ExpectToken(char const *)` | Matching | 100.00% | 160 |
 | `FileParser::IsEOF` | Matching | 100.00% | 104 |
 | `FileParser::AssignString(char const *, char *)` | Matching | 99.67% | 120 |
@@ -30984,6 +30986,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FileParser::FindNextSection` | Matching | 98.17% | 240 |
 | `FileParser::SkipSpace` | Matching | 98.08% | 208 |
 | `FileParser::GetName` | Matching | 97.92% | 192 |
+| `FileParser::FileParser(char const *, int)` | Matching | 97.37% | 152 |
 | `FileParser::func_002A7A20` | Matching | 96.43% | 112 |
 | `FileParser::AssignFloat(char const *, float *)` | Matching | 95.77% | 104 |
 | `FileParser::AssignInt(char const *, int *)` | Matching | 95.77% | 104 |

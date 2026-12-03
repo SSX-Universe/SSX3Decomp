@@ -1,11 +1,35 @@
 #include "common.h"
 #include "sound/fileparser.h"
+#include "filesys.h"
+#include "bx/memman.h"
 #include <string.h>
 #include <stdio.h>
 
 INCLUDE_ASM("sound/fileparser", __10FileParserPCci);
+#ifdef SKIP_ASM
+FileParser::FileParser(const char* name, int memFlags)
+{
+    mStart = 0;
+    mCursor = 0;
+    mSize = BXFILE_size(name);
+    if (mSize) {
+        mStart = new (name, memFlags, 0) char[mSize + 1];
+        FILE_loadat(name, mStart, mSize + 1);
+        mCursor = mStart;
+        mStart[mSize] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", _$_10FileParser);
+#ifdef SKIP_ASM
+FileParser::~FileParser()
+{
+    if (mStart) {
+        delete[] mStart;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", GetChar__10FileParser);
 #ifdef SKIP_ASM
@@ -124,6 +148,18 @@ bool FileParser::FindSection(const char* name)
 #endif
 
 INCLUDE_ASM("sound/fileparser", func_002A7C68__10FileParserPCc);
+#ifdef SKIP_ASM
+bool FileParser::func_002A7C68(const char* name)
+{
+    char* section;
+    while (*mCursor && (section = FindNextSection()) != 0) {
+        if (strstr(name, section) == name || strstr(section, name) == section) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/fileparser", GetString__10FileParser);
 #ifdef SKIP_ASM

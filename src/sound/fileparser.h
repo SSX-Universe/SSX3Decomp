@@ -7,12 +7,12 @@
 // upper bound from cCrowdSys::func_002A6D78's frame.
 class FileParser {
 public:
-    FileParser(const char* name, int unknown);
+    FileParser(const char* name, int memFlags); // loads the whole file
     ~FileParser();
     bool FindSection(const char* section);        // finds a section
     char* GetName();                          // the next key
     char* FindNextSection();                          // the next section's name, or 0
-    bool func_002A7C68(const char* name);           // finds a section by name
+    bool func_002A7C68(const char* name);           // finds a section whose name starts, or is the start of, name (PS2 only)
     bool func_002A7A20();                           // skips empty sections; IsEOF after them (unnamed)
     bool IsEOF();                           // at the end of the section
     // Each reads the current key's value after an "=" when the key is the one asked for (PSP names; the
@@ -30,7 +30,7 @@ public:
     int FindEOL();                        // PSP name: nonzero at the end of the file
     void rewind() { mCursor = mStart; }
 
-    /* 0x000 */ int mSize; // the file's length (descriptive name)
+    /* 0x000 */ int mSize; // the file's length (descriptive names)
     /* 0x004 */ char* mStart;
     /* 0x008 */ char* mCursor;
     /* 0x00C */ char mKey[0x804]; // the current key (descriptive name)

@@ -10141,6 +10141,7 @@ FILE_load = 0x003E18C8; //type:func
 FILE_loadz = 0x003E1908; //type:func
 FILE_loadsize = 0x003E1A10; //type:func
 FILE_loadsizez = 0x003E1A70; //type:func
+FILE_loadat = 0x003E1B68; //type:func
 FILE_loadatz = 0x003E1BB8; //type:func
 FILE_loadpackz = 0x003E2190; //type:func
 FILE_loadpack = 0x003E22F0; //type:func

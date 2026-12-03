@@ -1073,7 +1073,7 @@ void cMusicSys::func_002B4A20(const char* name, int sync)
     if (!sync) {
         FileHandle = ASYNCFILE_loadat(name, reinterpret_cast<void*>(Unknown5434), 0x6400);
     } else {
-        func_003E1B68(name, reinterpret_cast<void*>(Unknown5434), 0x6400);
+        FILE_loadat(name, reinterpret_cast<void*>(Unknown5434), 0x6400);
     }
 }
 #endif
