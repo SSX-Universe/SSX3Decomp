@@ -74,6 +74,7 @@ public:
     virtual ~cMeshAnimFrame();
     virtual void update(float time); // PSP name: cAnimFrame::update, then the frame matrix from the angles
     void transform(const t4Matrix& matrix); // PSP name
+    const t4Matrix& getFrameMatrix() const { return FrameMatrix; } // PSP name (July 17 linkonce)
 
     /* 0x90 */ t4Matrix FrameMatrix;
 };
@@ -85,6 +86,8 @@ public:
     cCamAnimFrame(const tAnimRecord* record, float time);
     virtual ~cCamAnimFrame();
     virtual void update(float time);
+    // July 17 linkonce name; the PS2 copy ignores the time.
+    void setAnimRecord(tAnimRecord* record, float time) { AnimRecord = record; }
     void getAngles(t3Vector& angles) const; // channels 3-5
     void getPosition(t4Vector& position) const; // channels 0-2
     void getFocalLength(float& focalLength) const; // channel 11
