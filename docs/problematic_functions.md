@@ -732,6 +732,10 @@ The parameter order is a guess from the entry's field order.
   trailing nop is alignment). Tried: other TextPlayer loop forms (find-then-store, return, while, pointer), `int`
   hash name, reading mHashName directly, and using the widget in place of Unknown6D0 in the menu block.
 
+## render/beziercache: `func_00374180` and `func_00374518` (hand-written VU0 asm, left as asm)
+
+- Tasks 967 (`func_00374180`, 70 instructions) and 970 (`func_00374518`, 162 instructions): hand-written VU0 asm loops that keep their vector registers (vf1-vf23 are used) live across the loop, so they stay as INCLUDE_ASM (manager decision, 2026-12-03). No C++ attempted; the tasks were handed back as stuck so the queue stops offering them.
+
 ## render/ps2graphicsman: `func_003826E0__15cPS2GraphicsMan` (MATCH, only with `volatile`)
 
 Retail reads the entry at 0x5A90 again for each test. It matches through a `volatile int*` (the interrupt
