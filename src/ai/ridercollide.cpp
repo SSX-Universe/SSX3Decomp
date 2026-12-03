@@ -23,6 +23,7 @@
 #include "be/be.h"
 #include "ai/rideranim.h"
 #include "ai/ai.h"
+#include "bx/appman.h"
 
 INCLUDE_ASM("ai/ridercollide", objectIntersect__6cRiderR19cWorldIntersectTypeR14tIntersectInfo);
 #ifdef SKIP_ASM
@@ -221,6 +222,80 @@ void cRider::updateCollideInfo()
 INCLUDE_ASM("ai/ridercollide", checkRailBoardCollisions__6cRider);
 
 INCLUDE_ASM("ai/ridercollide", checkRailBodyCollisions__6cRider);
+#ifdef SKIP_ASM
+// Off a rail, a rail within reach of the hips pushes the body away from it, unless the board could land on it.
+bool cRider::checkRailBodyCollisions()
+{
+    if (getMotionState() == MS_Railslide) {
+        return false;
+    }
+    tPose& pose = AnimModel->getSkelPose()[HipSkelIndex];
+    t4Vector axis = static_cast<tquat&>(pose.Q).getYAxis();
+    tIntersectInfo info;
+    if (!OverlapList->splineIntersect(pose.P, &info, 1, 300.0f)) {
+        return false;
+    }
+    float speed = ~Velocity;
+    if (speed > 0.001f) {
+        if ((info.Ipos - pose.P) * Velocity < speed * -0.2f) {
+            return false;
+        }
+    }
+    t4Vector delta = info.Ipos - pose.P;
+    float along = bracket(-50.0f, axis * delta, 50.0f);
+    if (~(pose.P + along * axis - info.Ipos) > 50.0f) {
+        return false;
+    }
+    tIntersectInfo landInfo;
+    if (isRailLandSuccess(landInfo)) {
+        return false;
+    }
+
+    float vel = Velocity * info.Inorm;
+    if (vel < 0.0f) {
+        vel = -vel;
+        info.Inorm *= -1.0f;
+    }
+    if (info.Inst && info.Inst->m_pActiveNode) {
+        info.Inst->m_pActiveNode->updateIntersectInfo(info);
+    }
+    tCollideInfo collide;
+    collide.Pos = info.Ipos;
+    collide.Direct = !Velocity;
+    collide.Vel = vel;
+
+    t4Vector push = pose.P - info.Ipos;
+    push -= info.Inorm * (push * info.Inorm);
+    if (isGroundNormalValid()) {
+        push -= GroundNormal * (push * GroundNormal);
+    }
+    float length = ~push;
+    if (length < 0.001f) {
+        push = info.Inorm;
+    } else {
+        push /= length;
+    }
+    collide.Reflect = push;
+    float depth = delta * push;
+    if (depth < 50.0f) {
+        moveFromCollision(push * (50.0f - depth));
+    }
+
+    t4Vector oldVelocity = Velocity;
+    Velocity += push * ((push * (info.Ivel - Velocity) >? 0.0f) + kph2cps(2.0f));
+    t4Vector force = (oldVelocity - Velocity) * static_cast<float>(cAppMan::getAppMan()->getTimerHz());
+    if (info.Inst && info.Inst->m_pActiveNode) {
+        info.Inst->m_pActiveNode->applyForce(info, force);
+    }
+    if (getMotionState() == MS_Ground) {
+        info.Inorm = push;
+        turnFromCollision(info);
+        updateOrientationImplicit();
+    }
+    reactToCollision(collide, static_cast<eSurfaceType>(info.Stype));
+    return true;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercollide", checkHandplantCollisions__6cRiderb);
 #ifdef SKIP_ASM
