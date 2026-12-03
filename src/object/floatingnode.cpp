@@ -3,6 +3,7 @@
 #include "object/floatingnode.h"
 #include "intersect/intersectinfo.h"
 #include "eamath.h"
+#include "bx/appman.h"
 #include "world/chunkresolve.h"
 #include "intersect/bxnash.h"
 #include "util/objectinterface.h"
@@ -199,6 +200,31 @@ void cFloatingNode::updateIntersectInfo(tIntersectInfo& info)
 #endif
 
 INCLUDE_ASM("object/floatingnode", updateNode__13cFloatingNode);
+#ifdef SKIP_ASM
+// 98.4%: same arithmetic; two loads swap registers (docs/problematic_functions.md).
+// One timer step of the float: the height bobs on a spring towards its rest height and the two tilts spring back
+// to level, each pushed by the force and torque gathered since the last step; the tilts stay within 80 degrees.
+bool cFloatingNode::updateNode()
+{
+    float dt = 1.0f / (float)TheAppMan->getTimerHz();
+    float zAccel = -ZSpring * (Z - Zo) + ForceScale * Force + -ZDamp * Vel;
+    float xAccel = -ASpring * OX + TorqueScale * TX + -ADamp * WX;
+    float yAccel = -ASpring * OY + TorqueScale * TY + -ADamp * WY;
+    Z += Vel * dt;
+    Vel += zAccel * dt;
+    OY += WY * dt;
+    OX += WX * dt;
+    WX += xAccel * dt;
+    WY += yAccel * dt;
+    OX = bracket(-1.3962635f, OX, 1.3962635f); // 80 degrees
+    OY = bracket(-1.3962635f, OY, 1.3962635f);
+    setRootTransformDirty();
+    TX = 0.0f;
+    TY = 0.0f;
+    Force = 0.0f;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("object/floatingnode", writeToReplayFrame__13cFloatingNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM

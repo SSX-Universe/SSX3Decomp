@@ -12,8 +12,8 @@ Snapshot as of 2026-12-03.
 | | Count | % of total |
 |---|---|---|
 | Matching | 8,895 | 58.88% |
-| Partial | 309 | 2.05% |
-| Not started | 5,903 | 39.07% |
+| Partial | 310 | 2.05% |
+| Not started | 5,902 | 39.07% |
 | **Total** | **15,107** | |
 
 Code matched: 1,512,848 of 3,330,616 bytes (45.42%).
@@ -199,6 +199,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 10 | 2 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
+| `object/floatingnode` | 11 | 1 | 0 | 12 |
 | `object/railmodifier` | 8 | 4 | 0 | 12 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
@@ -210,7 +211,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `intersect/intersect` | 11 | 0 | 1 | 12 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
-| `object/floatingnode` | 11 | 0 | 1 | 12 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `render/ps2bezierman` | 10 | 1 | 8 | 19 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
@@ -28963,7 +28963,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/floatingnode`
 
-11 matching, 0 partial, 1 not started (12 total)
+11 matching, 1 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28975,6 +28975,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFloatingNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 99.04% | 416 |
 | `cFloatingNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 99.00% | 400 |
 | `cFloatingNode::updateOverlapSystem` | Matching | 98.48% | 264 |
+| `cFloatingNode::updateNode` | Partial | 98.43% | 344 |
 | `cFloatingNode::cFloatingNode(int, cBxReplayFrame *)` | Matching | 98.04% | 224 |
 | `cFloatingNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 96.67% | 120 |
 | `cFloatingNode::initInfo` | Matching | 94.50% | 80 |

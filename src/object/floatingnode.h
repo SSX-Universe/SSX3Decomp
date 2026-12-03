@@ -41,6 +41,7 @@ public:
 // An object that floats on water. cFloatingNodeState is at 0x2C (PSP 0x28). Size 0x7C.
 class cFloatingNode : public cMoveNode, public cFloatingNodeState {
 public:
+    virtual bool updateNode();
     cFloatingNode(const int id, tInstanceRecord* instance, tMakeFloatingData* data);
     cFloatingNode(const int id, cBxReplayFrame* data);
     virtual ~cFloatingNode();
