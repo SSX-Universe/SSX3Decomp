@@ -12,6 +12,7 @@ public:
     cFECustom(cUIEngine* engine);
     unsigned char getPlayerCtrlMask(char userNum) const;
     void setPlayerCtrlMask(char userNum, unsigned char mask); // PSP name
+    virtual bool onScreenEvent(cUIScreen* screen, unsigned int event);
 
     /* 0x8 */ unsigned char mCtrlMask[2];
     /* 0xC */ int Unknown0C; // set to 0x27 before the lodge loads a profile

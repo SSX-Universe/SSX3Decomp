@@ -2263,6 +2263,7 @@ purge__12cFEFlowState = 0x001A06B0; //type:func
 getValue__12cFEFlowStatec = 0x001A06F0; //type:func
 setValue__12cFEFlowStatecc = 0x001A0708; //type:func
 __9cFECustomP9cUIEngine = 0x001A0720; //type:func
+onScreenEvent__9cFECustomP9cUIScreenUi = 0x001A07C8; //type:func
 cFECustom_getNextState = 0x001A0830; //type:func
 setPlayerCtrlMask__9cFECustomcUc = 0x001A1CB8; //type:func
 getPlayerCtrlMask__C9cFECustomc = 0x001A1CD0; //type:func

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,085 | 60.14% |
+| Matching | 9,086 | 60.14% |
 | Partial | 331 | 2.19% |
-| Not started | 5,691 | 37.67% |
+| Not started | 5,690 | 37.66% |
 | **Total** | **15,107** | |
 
-Code matched: 1,606,772 of 3,330,616 bytes (48.24%).
+Code matched: 1,606,876 of 3,330,616 bytes (48.25%).
 
 ## Per-file summary
 
@@ -979,6 +979,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001955E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195600` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001A07C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A1CB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A30F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3160` | 1 | 0 | 0 | 1 |
@@ -8488,7 +8489,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001A07C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFECustom::onScreenEvent(cUIScreen *, unsigned int)` | Matching | 99.62% | 104 |
 
 ### `_Unknown/func_001A16C0`
 
