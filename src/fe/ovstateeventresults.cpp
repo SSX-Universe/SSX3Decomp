@@ -60,7 +60,7 @@ void cOVState_HEAT_STANDINGS::onGainFocus(cUIState* previous)
     triggerTextFade(name, "@TextPulseWhiteOrange");
     sprintf(name, "run_%d.%d", heat, medal);
     triggerTextFade(name, "@TextPulseWhiteOrange");
-    cAudioInterface::bxAudio()->func_00294F78(14);
+    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
 }
 #endif
 
@@ -191,7 +191,7 @@ void cOVState_FINAL_STANDINGS::onGainFocus(cUIState* previous)
         chat->setInputMap(1);
         chat->setVisible(false);
     }
-    cAudioInterface::bxAudio()->func_00294F78(14);
+    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
 }
 #endif
 
@@ -361,7 +361,7 @@ void cUnknownOVState473E00::onCreateScreen()
         hideObjSafe("screendata");
         hideObjSafe("3D Ov");
     } else {
-        cAudioInterface::bxAudio()->func_00294F78(14);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
     }
 }
 #endif
@@ -538,7 +538,7 @@ void cUnknownOVState473D28::onCreateScreen()
         hideObjSafe("screendata");
         hideObjSafe("3D Ov");
     }
-    cAudioInterface::bxAudio()->func_00294F78(14);
+    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
 }
 #endif
 
@@ -754,7 +754,7 @@ INCLUDE_ASM("fe/ovstateeventresults", onGainFocus__21cUnknownOVState473ED8P8cUIS
 void cUnknownOVState473ED8::onGainFocus(cUIState* previous)
 {
     cUIState::onGainFocus(previous);
-    cAudioInterface::bxAudio()->func_00294F78(0xE);
+    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
 }
 #endif
 
@@ -776,7 +776,7 @@ void cUnknownOVState473C50::onCreateScreen()
 
     func_001E8FC0(this);
     cOVState::onCreateScreen();
-    cAudioInterface::bxAudio()->func_00294F78(14);
+    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
 }
 #endif
 

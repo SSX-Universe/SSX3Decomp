@@ -11,29 +11,29 @@ cOVSound::cOVSound()
 }
 #endif
 
-// Plays a menu sound through cSSXAudio (func_00294F78 is the PSP cSSXAudio::MenuSound).
+// Plays a menu sound through cSSXAudio (cSSXAudio::MenuSound).
 INCLUDE_ASM("fe/fesound", playSound__8cOVSoundi);
 #ifdef SKIP_ASM
 void cOVSound::playSound(int sound)
 {
     switch (sound) {
     case 1:
-        cAudioInterface::bxAudio()->func_00294F78(0xB);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGLeftRight);
         break;
     case 2:
-        cAudioInterface::bxAudio()->func_00294F78(0xC);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGUpDown);
         break;
     case 3:
-        cAudioInterface::bxAudio()->func_00294F78(0xA);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGBack);
         break;
     case 4:
-        cAudioInterface::bxAudio()->func_00294F78(0xD);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGError);
         break;
     case 5:
-        cAudioInterface::bxAudio()->func_00294F78(9);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGForward);
         break;
     case 6:
-        cAudioInterface::bxAudio()->func_00294F78(9);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGForward);
         break;
     }
 }

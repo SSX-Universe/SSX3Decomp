@@ -1006,7 +1006,7 @@ void cSSXAudio::func_0028F5B8()
             PauseSFX();
             Unknown6088 = 1;
         }
-        func_00294F78(9);
+        MenuSound(keMenuSoundType_IGForward);
         if (Unknown608C != 2) {
             cMusicSys* music = GetMusicSys();
             music->func_002B3D48(1.0f);

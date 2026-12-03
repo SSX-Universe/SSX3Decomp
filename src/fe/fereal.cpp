@@ -337,29 +337,29 @@ tUnknownFEUISound::tUnknownFEUISound()
 }
 #endif
 
-// Plays a menu sound through cSSXAudio (func_00294F78 is the PSP cSSXAudio::MenuSound).
+// Plays a menu sound through cSSXAudio (cSSXAudio::MenuSound).
 INCLUDE_ASM("fe/fereal", playSound__17tUnknownFEUISoundi);
 #ifdef SKIP_ASM
 void tUnknownFEUISound::playSound(int sound)
 {
     switch (sound) {
     case 1:
-        cAudioInterface::bxAudio()->func_00294F78(2);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_FELeftRight);
         break;
     case 2:
-        cAudioInterface::bxAudio()->func_00294F78(3);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_FEUpDown);
         break;
     case 3:
-        cAudioInterface::bxAudio()->func_00294F78(1);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_FEBack);
         break;
     case 4:
-        cAudioInterface::bxAudio()->func_00294F78(4);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_FEError);
         break;
     case 5:
-        cAudioInterface::bxAudio()->func_00294F78(0);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_FEForward);
         break;
     case 6:
-        cAudioInterface::bxAudio()->func_00294F78(0);
+        cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_FEForward);
         break;
     }
 }

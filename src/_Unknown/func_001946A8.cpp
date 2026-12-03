@@ -15,7 +15,7 @@ int cFEStateTransition::handleEvent(int event, void* data)
         if (mpSnow) {
             mpSnow->mRootGroup.mAttr.mVisible = 1;
             mpSnow->playFrame(0, cUIThread::kTHREAD_PRIMARY);
-            cAudioInterface::bxAudio()->func_00294F78(15);
+            cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_SnowSwoosh);
         }
     } else if (event == 1) {
         if (mpWhite) {

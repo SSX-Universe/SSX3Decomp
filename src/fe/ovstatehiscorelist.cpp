@@ -53,7 +53,7 @@ void cOVStateHiScoreList::onCreateScreen()
         hideObjSafe("helptxt01");
         hideObjSafe("helptxt02");
     }
-    cAudioInterface::bxAudio()->func_00294F78(0xE);
+    cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
 }
 #endif
 
