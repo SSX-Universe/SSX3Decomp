@@ -6,6 +6,12 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "world/world.h"
+#include "world/worldcache.h"
+#include "main/sectionman.h"
+#include "ai/ai.h"
+#include "ai/airpredictor.h"
+#include "ai/rider.h"
+#include "render/graphicsman.h"
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterquery.h"
 
@@ -84,8 +90,139 @@ void tRenderState::blendToColour(const tARGB& colour, const tARGB& lightMapColou
 #endif
 
 INCLUDE_ASM("visualfx/renderstateman", update__15cRenderStateMan19eRenderStateQueryIdfff);
+#ifdef SKIP_ASM
+// cRenderStateMan statics that only update uses (PSP names m_doColourReset and m_sectionId; the float's name
+// isn't known): see docs/unnamed_symbols.md.
+extern bool D_004A3B58; // m_doColourReset: snap the colour on the next ground patch
+extern unsigned int D_004A3B6C; // m_sectionId
+extern float D_004A3B70; // the share of the new irradiance blended in each update
+// D_004FAB20, D_004FAB40: the colours an airborne rider starts from (set up by func_002F6B88).
+extern tARGB D_004FAB20;
+extern tARGB D_004FAB40;
+
+// Queries the world painter for this view at (x, y, z), then for a player view follows the ground (or landing)
+// patch's colour and blends the lighting towards the tunnel or the patch-lit irradiance.
+void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
+{
+    for (int i = 0; i < 9; i++) {
+        // The queries are cWorldPainterQuery objects (see cWorldPainterMan::getQuery).
+        static_cast<cWorldPainterQuery*>(m_state[id].m_query[i])->queryPosition(x, y, z);
+    }
+    if (static_cast<unsigned int>(id) >= eRSCamera0) {
+        return;
+    }
+    if (m_inNIS && id == eRSPlayer0) {
+        cSectionMan* sections = SSXApp->getGame()->getSectionMan();
+        unsigned int section = sections->getWorldSectionIDFromBELocationID(sections->mBELocationID);
+        if (SSXApp->getGame()->getWorld()->m_pWorldCache->m_WorldView.isSectionIDActive(section) &&
+            section != D_004A3B6C) {
+            cWorldPainterMan::m_iCurrSection = section;
+            D_004A3B6C = section;
+        }
+    }
+    cRider* rider = SSXApp->getGame()->getAI()->getRider(id);
+    m_state[id].m_inTunnel = rider->InTunnel ? m_state[id].m_inTunnel * 0.9f + 0.1f : m_state[id].m_inTunnel * 0.9f;
+    tPatchRecord* patch;
+    if (rider->PatchRID != tResourceID::Invalid()) {
+        patch = cWorld::getTheWorld()->getPatchResource(rider->PatchRID);
+        if (id == eRSPlayer0) {
+            cWorldPainterMan::m_iCurrSection = rider->PatchRID.m_Section;
+            D_004A3B6C = rider->PatchRID.m_Section;
+        }
+    } else {
+        patch = 0;
+    }
+    const t2Vector& uv = rider->PatchUV;
+    tARGB colour;
+    tARGB lightMapColour;
+    if (rider->getMotionState() == MS_Air) {
+        colour = D_004FAB20;
+        lightMapColour = D_004FAB40;
+        float blend = 0.02f;
+        cAirPredictor* air = rider->AirPredictor;
+        if (air->isSimDone()) {
+            float total = air->TotalAirTime;
+            float left = air->getAirTimeLeft();
+            if (air->GuessLandPatchRID != tResourceID::Invalid()) {
+                float fadeTime = bracket(2.0f, total * 0.5f, total);
+                if (fadeTime < left) {
+                    float flight = total - fadeTime;
+                    blend = bracket(0.0f, (flight - (left - fadeTime)) / flight, 0.1f);
+                } else {
+                    tPatchRecord* land = cWorld::getTheWorld()->getPatchResource(air->GuessLandPatchRID);
+                    calculatePatchColour(land, air->GuessLandPatchUV.x, air->GuessLandPatchUV.y, colour, lightMapColour);
+                    if (0.0f < fadeTime) {
+                        blend = bracket(0.0f, (fadeTime - left) / fadeTime, 0.1f);
+                    } else {
+                        blend = 1.0f;
+                    }
+                }
+            }
+        }
+        m_state[id].blendToColour(colour, lightMapColour, blend);
+        D_004A3B58 = true;
+    } else if (patch == 0 || !cWorld::getTheWorld()->isValid(patch)) {
+        D_004A3B58 = true;
+        m_state[id].blendToColour(tARGB(0.0f, 1.0f, 1.0f, 1.0f), D_004FAB40, false);
+    } else if (rider->getMotionState() == MS_Railslide) {
+        D_004A3B58 = true;
+    } else {
+        calculatePatchColour(patch, uv.x, uv.y, colour, lightMapColour);
+        m_state[id].blendToColour(colour, lightMapColour, D_004A3B58);
+        D_004A3B58 = false;
+    }
+
+    if (m_state[id].m_inTunnel > 0.1f) {
+        m_state[id].m_irradiance = static_cast<const cIrradiance&>(TunnelIrradiance(id)) * D_004A3B70 +
+                             m_state[id].m_irradiance * (1.0f - D_004A3B70);
+    } else {
+        cIrradiance light = LightIrradiance(id);
+        cIrradiance shadow = ShadowIrradiance(id);
+        float lit = calculateIrradianceBlend(m_state[id].m_lightMapColour) * AmbientLightIntensityOffset(id);
+        cIrradiance target = light * lit + shadow * (1.0f - lit);
+        m_state[id].m_irradiance = target * D_004A3B70 + m_state[id].m_irradiance * (1.0f - D_004A3B70);
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", calculatePatchColour__15cRenderStateManP12tPatchRecordffR5tARGBT4);
+#ifdef SKIP_ASM
+// D_004FAB00: a colour the static initialiser sets up (func_002F6B88).
+extern tARGB D_004FAB00;
+
+// Samples a patch's base texture and light map at (u, v) and gives the lit colour and the light map's share of it.
+void cRenderStateMan::calculatePatchColour(tPatchRecord* patch, float u, float v, tARGB& colour, tARGB& lightMapColour)
+{
+    tARGB lightMap(0.0f, 0.0f, 0.0f, 0.0f);
+    tARGB base(0.0f, 0.0f, 0.0f, 0.0f);
+    if (patch == 0 || !cWorld::getTheWorld()->isValid(patch)) {
+        return;
+    }
+    for (int i = 0; i < 3; i++) {
+        if (((patch->m_iFlags >> (i * 3)) & 7) == 5) {
+            float mapU = patch->m_fMapScale[0].x + patch->m_fMapScale[1].x * bracket(0.0f, u, 1.0f);
+            float mapV = patch->m_fMapScale[0].y + patch->m_fMapScale[1].y * bracket(0.0f, v, 1.0f);
+            lightMap = cGraphicsMan::TheGraphicsMan->GetTexel(patch->m_sTextures[i], mapU, mapV, GM_FILTER_LINEAR);
+        }
+        if (((patch->m_iFlags >> (i * 3)) & 7) == 1) {
+            const t2Vector* uv = patch->m_fUV0;
+            float x0 = uv[0].x + (uv[2].x - uv[0].x) * u;
+            float x1 = uv[1].x + (uv[3].x - uv[1].x) * u;
+            float y0 = uv[0].y + (uv[1].y - uv[0].y) * v;
+            float y1 = uv[2].y + (uv[3].y - uv[2].y) * v;
+            float x = x0 + (x1 - x0) * v + 1000.0f;
+            float y = y0 + (y1 - y0) * u + 1000.0f;
+            base = cGraphicsMan::TheGraphicsMan->GetTexel(patch->m_sTextures[i], x - static_cast<int>(x),
+                                                          y - static_cast<int>(y), GM_FILTER_LINEAR);
+        }
+    }
+    float scale = lightMap.A * 2.0f;
+    colour = (base - lightMap) * D_004FAB00 * scale;
+    lightMapColour = tARGB(colour.A / base.A, colour.R / base.R, colour.G / base.G, colour.B / base.B);
+    colour.A = 0.5f;
+    lightMapColour.A = 0.5f;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", calculateIrradianceBlend__15cRenderStateManRC5tARGB);
 #ifdef SKIP_ASM
