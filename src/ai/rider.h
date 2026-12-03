@@ -413,6 +413,7 @@ public:
     void doFinishEvent();
     bool isUberRailAllowed() { return (UbersAllowed & 2) != 0; }
     bool isSafeToDelete();
+    bool isPipeJump(); // PSP name; always false in this build
     void parsePartsFromBuf(void* buf);
     // Unnamed (no PSP counterpart): fills bolts with the rider's bolt-on records (all of a cheat character's,
     // else the equipped ones) and returns how many.
