@@ -294,11 +294,10 @@ INCLUDE_RODATA("ui/uitext", D_00494098);
 
 INCLUDE_ASM("ui/uitext", func_003A1030__7cUITextR8t3Vector);
 #ifdef SKIP_ASM
-// 97.90% (same behaviour): retail inlines cUIThing::isCached here; see docs/problematic_functions.md.
 // The text's width and height at its scale (zero with no string or font); refreshes the string first if needed.
 void cUIText::func_003A1030(t3Vector& size)
 {
-    if (mpString == 0 || !mAttr.mCached) {
+    if (mpString == 0 || !isCached()) {
         updateLocale();
     }
     cFont* font = getFont();

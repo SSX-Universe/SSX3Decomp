@@ -119,7 +119,8 @@ public:
     bool isHorizontal() const; // orientation 0
     bool isVisible() const { return mAttr.mVisible; }
     bool isStatic() const { return mAttr.mStatic; }
-    bool isCached() const;
+    // Inline: cUIText::func_003A1030 expands it, and retail keeps an out-of-line copy with the other inlines.
+    bool isCached() const { return mAttr.mCached; }
     bool isWrap() const { return mAttr.mWrap; }
     bool isEnabled() const;
     cUIScreen* getScreen() { return mpScreen; }
