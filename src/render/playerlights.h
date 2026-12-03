@@ -9,7 +9,9 @@
 class cPlayerLights {
 public:
     void Clear();
+    void AddAmbient(const tRGB& colour);
     void AddDirectional(const t4Vector& direction, const tRGB& colour);
+    void PlayerIsAdditive(bool additive);
     void BoardIsAdditive(bool additive);
 
     /* 0x00 */ tRGB mExtraAmbientLight;
