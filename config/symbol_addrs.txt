@@ -2305,6 +2305,7 @@ func_001A34B8__Fv = 0x001A34B8; //type:func
 __15cFEAsyncManager = 0x001A3590; //type:func
 _$_15cFEAsyncManager = 0x001A35E8; //type:func
 Init__15cFEAsyncManager = 0x001A3648; //type:func
+UnloadAll__15cFEAsyncManager = 0x001A3698; //type:func
 Load3PeakPic__15cFEAsyncManagerib = 0x001A36E8; //type:func
 Load1PeakPic__15cFEAsyncManageriib = 0x001A3768; //type:func
 LoadLocationPic__15cFEAsyncManager13eBELocationIDib = 0x001A37F8; //type:func

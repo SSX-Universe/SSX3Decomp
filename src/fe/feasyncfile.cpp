@@ -47,7 +47,15 @@ void cFEAsyncManager::Init()
 }
 #endif
 
-INCLUDE_ASM("fe/feasyncfile", func_001A3698);
+INCLUDE_ASM("fe/feasyncfile", UnloadAll__15cFEAsyncManager);
+#ifdef SKIP_ASM
+void cFEAsyncManager::UnloadAll()
+{
+    for (int i = 0; i < 5; i++) {
+        UnloadFEAsyncFile(i);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", Load3PeakPic__15cFEAsyncManagerib);
 #ifdef SKIP_ASM
