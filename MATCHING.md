@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,163 | 60.65% |
+| Matching | 9,164 | 60.66% |
 | Partial | 335 | 2.22% |
-| Not started | 5,609 | 37.13% |
+| Not started | 5,608 | 37.12% |
 | **Total** | **15,107** | |
 
-Code matched: 1,616,348 of 3,330,616 bytes (48.53%).
+Code matched: 1,616,396 of 3,330,616 bytes (48.53%).
 
 ## Per-file summary
 
@@ -249,6 +249,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/handplantmotion` | 7 | 1 | 0 | 8 |
 | `ai/motion/railslidemotion` | 7 | 1 | 1 | 9 |
 | `ai/player` | 8 | 0 | 2 | 10 |
+| `be/beintcharacter` | 8 | 0 | 0 | 8 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `be/bestate` | 8 | 0 | 1 | 9 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
@@ -271,7 +272,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `be/beintaggression` | 7 | 0 | 0 | 7 |
-| `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
 | `input/ps2pad` | 6 | 1 | 1 | 8 |
@@ -24512,7 +24512,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintcharacter`
 
-7 matching, 0 partial, 1 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24521,6 +24521,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBECharacterInterface::getScale(int) const` | Matching | 99.79% | 344 |
 | `cBECharacterInterface::getShortName(int)` | Matching | 99.29% | 112 |
 | `cBECharacterInterface::func_0014EEC8(int, int)` | Matching | 99.29% | 56 |
+| `cBECharacterInterface::func_0014EF00(int)` | Matching | 99.17% | 48 |
 | `cBECharacterInterface::getThis` | Matching | 94.35% | 80 |
 | `cBECharacterInterface::getWeight(int)` | Matching | 93.75% | 64 |
 
