@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,126 | 60.41% |
+| Matching | 9,127 | 60.42% |
 | Partial | 334 | 2.21% |
-| Not started | 5,647 | 37.38% |
+| Not started | 5,646 | 37.37% |
 | **Total** | **15,107** | |
 
-Code matched: 1,613,092 of 3,330,616 bytes (48.43%).
+Code matched: 1,613,644 of 3,330,616 bytes (48.45%).
 
 ## Per-file summary
 
@@ -1191,6 +1191,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00234EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00235990` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00235A18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00235AA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00235F20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00235F48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00235FD0` | 1 | 0 | 0 | 1 |
@@ -12345,7 +12346,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00235AA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFNextHeatState::gainFocus(int)` | Matching | 99.92% | 552 |
 
 ### `_Unknown/func_00235CC8`
 
