@@ -957,6 +957,7 @@ getThis__21cBECharacterInterface = 0x0014EDD8; //type:func
 getName__21cBECharacterInterfacei = 0x0014EE28; //type:func
 getShortName__21cBECharacterInterfacei = 0x0014EE58; //type:func
 func_0014EEC8__21cBECharacterInterfaceii = 0x0014EEC8; //type:func
+func_0014EF00__21cBECharacterInterfacei = 0x0014EF00; //type:func
 getWeight__21cBECharacterInterfacei = 0x0014EF30; //type:func
 getIsGoofyFoot__C21cBECharacterInterfacei = 0x0014EF70; //type:func
 getScale__C21cBECharacterInterfacei = 0x0014EFA8; //type:func

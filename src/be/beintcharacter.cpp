@@ -56,7 +56,13 @@ const char* cBECharacterInterface::func_0014EEC8(int character, int field)
 }
 #endif
 
-INCLUDE_ASM("be/beintcharacter", func_0014EF00);
+INCLUDE_ASM("be/beintcharacter", func_0014EF00__21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+const char* cBECharacterInterface::func_0014EF00(int rider)
+{
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].cNickName;
+}
+#endif
 
 INCLUDE_ASM("be/beintcharacter", getWeight__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
