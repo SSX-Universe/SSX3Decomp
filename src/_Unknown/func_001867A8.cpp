@@ -29,7 +29,7 @@ void cFEStateEventSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else {
             cUIState* state = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
             if (state) {
-                cUIState* transition = static_cast<cFECustom*>(getEngine()->getCustomInterface())->Unknown10;
+                cUIState* transition = static_cast<cFECustom*>(getEngine()->getCustomInterface())->mpTransition;
                 if (transition) {
                     transition->handleEvent(1, 0);
                 }
@@ -54,7 +54,7 @@ void cFEStateEventSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else {
             cUIState* state = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
             if (state) {
-                cUIState* transition = static_cast<cFECustom*>(getEngine()->getCustomInterface())->Unknown10;
+                cUIState* transition = static_cast<cFECustom*>(getEngine()->getCustomInterface())->mpTransition;
                 if (transition) {
                     transition->handleEvent(1, 0);
                 }

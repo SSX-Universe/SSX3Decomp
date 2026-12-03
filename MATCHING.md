@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,872 | 58.73% |
+| Matching | 8,873 | 58.73% |
 | Partial | 307 | 2.03% |
-| Not started | 5,928 | 39.24% |
+| Not started | 5,927 | 39.23% |
 | **Total** | **15,107** | |
 
-Code matched: 1,508,848 of 3,330,616 bytes (45.30%).
+Code matched: 1,509,016 of 3,330,616 bytes (45.31%).
 
 ## Per-file summary
 
@@ -469,6 +469,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cExecutionMan_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_prepause` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFECustom_cFECustom` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFECustom_getPlayerCtrlMask` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEFlowState_getValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEFlowState_setNumStates` | 1 | 0 | 0 | 1 |
@@ -2797,7 +2798,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cFECustom_cFECustom`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFECustom::cFECustom(cUIEngine *)` | Matching | 96.90% | 168 |
 
 ### `_Unknown/cFECustom_getNextState`
 

@@ -15,9 +15,8 @@ public:
 
     /* 0x8 */ unsigned char mCtrlMask[2];
     /* 0xC */ int Unknown0C; // set to 0x27 before the lodge loads a profile
-    // Allocation size is 0x14. Told handleEvent(1) before cFEStateEventSelect pushes an event's state, so likely
-    // the cFEStateTransition (event 1 plays its white transition).
-    /* 0x10 */ cUIState* Unknown10;
+    // Allocation size is 0x14. The cFEStateTransition the constructor creates (descriptive name).
+    /* 0x10 */ cUIState* mpTransition;
 };
 
 #endif /* FE_FECUSTOM_H */

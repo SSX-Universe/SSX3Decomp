@@ -157,6 +157,7 @@ public:
 // declarations.
 class cUICustomInterface {
 public:
+    cUICustomInterface(cUIEngine* engine) : mpEngine(engine) {}
     virtual ~cUICustomInterface();
     virtual void onUpdate();
     virtual bool onScreenEvent(cUIScreen* screen, unsigned int event);
