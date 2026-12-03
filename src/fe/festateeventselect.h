@@ -8,6 +8,8 @@
 // The front end's event selection screen, built on the world map template (PSP names).
 class cFEStateEventSelect : public cFEState {
 public:
+    // The flag is unused on the PS2; char per manager decision 2026-12-03 (FE state ctors' first flag is a char).
+    cFEStateEventSelect(cUIEngine* engine, char flag);
     virtual ~cFEStateEventSelect();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);

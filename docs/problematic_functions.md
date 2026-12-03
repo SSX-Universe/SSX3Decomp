@@ -940,6 +940,12 @@ Only the last call differs: retail emits `lbu a1` from D_004A4E8C, the call, the
 reverse. Tried an int, unsigned char and reference local, the box in a local, a cast, the `if` inverted and (as a
 test only) a volatile read.
 
+## fe/festatenetchallenge: `onWidgetEvent__22cFEStateChallengePopupP8cUIThingUi` (99.09%)
+
+Event 9 on the CPU-riders list box: retail stores the entry into D_004A4E8C and then loads newRace's vtable for
+submit(); ours loads the vtable first (v0/v1 swapped). Tried an int local for the count, submit through a
+cBEInterface cast and through a second local.
+
 ## fe/festatenetchallenge: `func_001B35B0__16cFEStateChatRoomP8cUIStateUi` (98.77%)
 
 Retail stores the message data before its element type. Tried the orders of setPopupType, setReceivePrevCommand,

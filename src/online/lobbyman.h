@@ -231,6 +231,7 @@ public:
     void func_0025DAC0(const char* unknown, const char* name, const char* password); // unnamed; creates a room
     void func_0025D428(int persona); // unnamed
     void func_0025F628(int unknown0, int unknown1); // unnamed
+    void func_0025F4C0(const char* player, int controller); // unnamed; sends the challenge
     void func_0025FB58(const char* player, int unknown); // unnamed
     void func_0025FC28(const char* player); // unnamed
     void func_0025D770(int player); // unnamed
