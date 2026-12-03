@@ -593,7 +593,7 @@ void cMultiSplineModifier::render()
         updateRootTransform();
     }
     cInstanceNode* node = Instance->m_pActiveNode;
-    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* graphics = D_004A5B80;
     for (int i = 1; i < NumModels; i++) {
         int clip = graphics->ClipBoundBox(Nodes[i].BoundBox.MinPoint, Nodes[i].BoundBox.MaxPoint,
                                           graphics->GetNetMatrix());

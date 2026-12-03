@@ -526,7 +526,7 @@ void cMoveNode::renderModel(const t4Matrix* animMats, int flags)
         return;
     }
     const t4Matrix* textureMat = 0;
-    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* graphics = D_004A5B80;
     t4Matrix mat;
     if (hasTextureMat()) {
         textureMat = getTextureMat(mat);

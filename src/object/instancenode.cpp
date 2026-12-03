@@ -382,7 +382,7 @@ void cDeadFadeNode::render()
     if (!cWorld::getTheWorld()->isValid(Instance)) {
         return;
     }
-    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* graphics = D_004A5B80;
     {
         t4Vector box[2];
         box[0].x = Instance->m_fvMin.x;

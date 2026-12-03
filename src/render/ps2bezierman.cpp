@@ -148,7 +148,7 @@ INCLUDE_ASM("render/ps2bezierman", func_0038C590__FPC8t3VectorPC8t2Vectori);
 // texture coordinates from uvs and a flat grey colour.
 void func_0038C590(const t3Vector* points, const t2Vector* uvs, int n)
 {
-    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan* graphics = D_004A5B80;
     tUnknownMenuVertex verts[64];
     for (int row = 0; row < n; row++) {
         for (int i = 0; i < n; i++) {
@@ -189,7 +189,7 @@ INCLUDE_ASM("render/ps2bezierman", func_0038CA08__13cPS2BezierManP12tPatchRecord
 #ifdef SKIP_ASM
 unsigned int cPS2BezierMan::func_0038CA08(tPatchRecord* patch)
 {
-    return static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)
+    return static_cast<cPS2GraphicsMan*>(D_004A5B80)
         ->func_0037DF88(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
 }
 #endif

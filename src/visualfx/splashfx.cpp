@@ -384,7 +384,7 @@ void cSplashManager::render()
         if (cRenderStateMan::isIndoor()) {
             reset();
         } else {
-            cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+            cGraphicsMan* graphics = D_004A5B80;
             int i;
             graphics->PushViewport();
             tRect window = graphics->GetViewportWindow();
