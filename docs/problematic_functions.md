@@ -749,7 +749,13 @@ Retail's inlined `cCTSpline` constructor stores `_vt$9cCTObject` twice (one addr
 derived from `cCTObject` (the PSP layout) GCC loads its own `_vt$9cCTSpline` for the second store, 8 bytes longer, and
 the register numbers shift. Behaviour matches.
 
-## cWorldCache::addBxStreamDataTest (world/worldcache, `addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi`) - 97.81%
+## cWorldCache::addBxStreamDataTest (world/worldcache, `addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi`) - 99.58%
+
+99.58% since testIncrement indexes `m_pCacheTable[type].m_pDataTag[index]` at each use instead of through a tag
+pointer (retail's `index*4 + base` add and s0 copy). Left: one add in the inlined testDecrement at the end
+(retail `addu a0, s0, v1`, ours `addu a0, v1, s0`). The same direct form in testDecrement is worse (96.5%, and
+removeBxStreamData drops to 78.8%); `+ index`, `index +`, a tags local and a reference there change nothing.
+Notes from the 97.81% version:
 
 Same behaviour. Only the inlined cWorldCacheTable::testIncrement differs: retail adds the tag offset to the table
 base as `index*4 + base` (addu a0, a0, v1) and keeps the scaled index in s0 from the start, and its flag register is
