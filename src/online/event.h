@@ -27,8 +27,8 @@ public:
 // of their destructor/clone pairs, which July 17 emits in reverse, and by the clone's size and type):
 //   ErrorEvent (0xC, type 0x102), BuddyErrorEvent (0xC, 0x102), NetErrorEvent (0xC, 0x116),
 //   AcctTooYoungEvent (0x10, 0x102), AcctLockedEvent (0x14, 0x102, two strings), FindPlayerEvent (0x2C, 0xE3).
-// Retail adds two classes July 17 lacks: 0x2680A8 (0x10, type 0xDE, two strings) and 0x2683F0 (0x10, 0x102, one
-// string). Their layouts and hierarchy aren't declared yet.
+// Retail adds two classes July 17 lacks: ChatEvent (0x10, type 0xDE, two strings) and tUnknownDownEvent (0x10,
+// 0x102 'down', one string), declared below.
 
 // A lobby request that failed (type 0x102), with the lobby's error code. Size 0xC.
 class ErrorEvent : public Event {
@@ -95,6 +95,26 @@ public:
     /* 0x10 */ int Unknown10;
     /* 0x14 */ int Unknown14;
     /* 0x18 */ tUnknownFindPlayerData Unknown18;
+};
+
+// A chat message event (type 0xDE) with two strings, which its constructor takes by value. Named from its clone's
+// allocation tag "ChatEvent" (the other events use "NetEvent"); July 17 and the PSP lack it. Size 0x10.
+class ChatEvent : public Event {
+public:
+    ChatEvent(cBXString text1, cBXString text2) : Event(0xDE), Unknown08(text1), Unknown0C(text2) {}
+    virtual Event* clone() const;
+
+    /* 0x08 */ cBXString Unknown08;
+    /* 0x0C */ cBXString Unknown0C;
+};
+
+// An ErrorEvent whose code is 'down', with a string (retail only; placeholder name). Size 0x10.
+class tUnknownDownEvent : public ErrorEvent {
+public:
+    tUnknownDownEvent(const char* text) : ErrorEvent('down'), Unknown0C(text) {}
+    virtual Event* clone() const;
+
+    /* 0x0C */ cBXString Unknown0C;
 };
 
 // A news event (type 0xE2). Size 0xC.
