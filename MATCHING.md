@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,067 | 60.02% |
-| Partial | 328 | 2.17% |
-| Not started | 5,712 | 37.81% |
+| Matching | 9,071 | 60.05% |
+| Partial | 330 | 2.18% |
+| Not started | 5,706 | 37.77% |
 | **Total** | **15,107** | |
 
-Code matched: 1,604,356 of 3,330,616 bytes (48.17%).
+Code matched: 1,605,460 of 3,330,616 bytes (48.20%).
 
 ## Per-file summary
 
@@ -90,10 +90,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/avalanche` | 37 | 3 | 0 | 40 |
 | `be/beintnewrace` | 38 | 1 | 1 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
+| `object/instancenode` | 35 | 3 | 0 | 38 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
 | `fe/ovstates` | 36 | 1 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
-| `object/instancenode` | 35 | 1 | 2 | 38 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
@@ -110,10 +110,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 29 | 0 | 1 | 30 |
+| `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `fe/ovstatehud` | 26 | 2 | 1 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
-| `object/splinemodifier` | 28 | 0 | 1 | 29 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `online/lobbyman` | 23 | 4 | 185 | 212 |
@@ -144,6 +144,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/irradiance` | 18 | 1 | 4 | 23 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/fileparser` | 18 | 1 | 0 | 19 |
+| `world/world` | 19 | 0 | 0 | 19 |
 | `ai/control/boardpresscontrol` | 18 | 0 | 1 | 19 |
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
@@ -155,7 +156,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
-| `world/world` | 18 | 0 | 1 | 19 |
 | `ai/control/spincontrol` | 17 | 0 | 2 | 19 |
 | `ai/control/wipeoutcontrol` | 16 | 1 | 1 | 18 |
 | `be/beintoption` | 17 | 0 | 0 | 17 |
@@ -237,6 +237,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
+| `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
@@ -273,7 +274,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
-| `input/inputmap` | 7 | 0 | 2 | 9 |
 | `input/ps2pad` | 6 | 1 | 1 | 8 |
 | `intersect/nash` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
@@ -27587,14 +27587,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputmap`
 
-7 matching, 0 partial, 2 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cInputMap::init(int)` | Matching | 100.00% | 104 |
+| `cInputMap::func_00320D08` | Matching | 100.00% | 72 |
 | `cInputMap::loadMapFile(char const *, int)` | Matching | 100.00% | 104 |
 | `cInputMap::compileMap(int, char const *)` | Matching | 100.00% | 248 |
 | `cInputMap::getValue(cInputPad *, int)` | Matching | 100.00% | 104 |
+| `cInputMap::func_00321010(cInputPad *, int, eButtonModifiers, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 248 |
 | `cInputMap::getState(cInputPad *, int)` | Matching | 100.00% | 128 |
 | `cInputMap::purgeMapFile` | Matching | 97.37% | 152 |
 | `cInputMap::func_00320D50(char const *)` | Matching | 95.83% | 96 |
@@ -29169,7 +29171,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/instancenode`
 
-35 matching, 1 partial, 2 not started (38 total)
+35 matching, 3 partial, 0 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29184,6 +29186,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInstanceMan::freeInstance(tInstanceRecord *)` | Matching | 100.00% | 16 |
 | `cInstanceMan::func_003512C0(tResourceID)` | Matching | 100.00% | 112 |
 | `cInstanceNode::makeAnimMats(t4Matrix const *, t4Matrix *)` | Matching | 99.46% | 744 |
+| `cDeadFadeNode::cDeadFadeNode(int, tInstanceRecord *, tMakeDeadFadeData *, cInstanceNode *)` | Partial | 99.38% | 1096 |
+| `cInstanceNode::buildMeshMat(tInstanceRecord const *, int, t4Matrix &)` | Partial | 99.15% | 944 |
 | `cInstanceMan::cInstanceMan(int, int)` | Matching | 98.17% | 240 |
 | `cInstanceNode::expire(bool)` | Matching | 97.22% | 144 |
 | `cInstanceMan::allocInstance(tResourceID)` | Matching | 97.22% | 144 |
@@ -29525,7 +29529,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/splinemodifier`
 
-28 matching, 0 partial, 1 not started (29 total)
+29 matching, 0 partial, 0 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29540,6 +29544,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMultiSplineModifier::getAnimMats(tInstanceRecord *)` | Matching | 100.00% | 144 |
 | `cMultiSplineModifier::postUpdate` | Matching | 100.00% | 48 |
 | `cMultiSplineModifier::updateIntersectInfo(tIntersectInfo &)` | Matching | 99.99% | 536 |
+| `cSplineModifier::cSplineModifier(tAddSplineData const &)` | Matching | 99.99% | 376 |
 | `cSplineModifier::setSpeed(float)` | Matching | 99.75% | 16 |
 | `cMultiSplineModifier::setSpeed(float)` | Matching | 99.75% | 16 |
 | `cMultiSplineModifier::updateNodes` | Matching | 99.72% | 1504 |
@@ -33362,7 +33367,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/world`
 
-18 matching, 0 partial, 1 not started (19 total)
+19 matching, 0 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33371,6 +33376,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorld::getPolyModelInfo(tInstanceRecord const *)` | Matching | 100.00% | 16 |
 | `cWorld::getSphereTreeInfo(tInstanceRecord const *)` | Matching | 100.00% | 16 |
 | `cWorld::getWScriptScript(tResourceID const &)` | Matching | 100.00% | 56 |
+| `cWorld::isValidMap(char const *, int, cWorld::tWorldSectionScan *)` | Matching | 98.82% | 408 |
 | `cWorld::cWorld(void)` | Matching | 97.80% | 184 |
 | `cWorld::~cWorld(void)` | Matching | 97.45% | 160 |
 | `cWorld::load(char const *, nash::Nash *)` | Matching | 97.37% | 152 |
