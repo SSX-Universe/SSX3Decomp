@@ -12,6 +12,7 @@ public:
     virtual void func_002BA6B0(int unknown1, int unknown2); // see docs/unnamed_symbols.md
     void SFX_Bank(int bank);
     void SFX_Patch(int patch);
+    int Play2DCallback(class cMonitorInstance* instance); // PSP name: plays a delayed 2D sound
 
     // virtual base pointer (cBankManager) at 0x0
     /* 0x4 */ int* mBank;

@@ -5836,6 +5836,7 @@ func_0028FAE0__9cSSXAudio = 0x0028FAE0; //type:func
 func_0028FC38__9cSSXAudio = 0x0028FC38; //type:func
 func_0028FC58__9cSSXAudio = 0x0028FC58; //type:func
 __8cBankSysii14eSOUNDDEF_MODE = 0x0028FD00; //type:func
+Play2DCallback__8cBankSysP16cMonitorInstance = 0x00290018; //type:func
 func_002906B8__9cSSXAudio = 0x002906B8; //type:func
 TABLE_Scale__FP10AudioTablef = 0x00290B58; //type:func
 TABLE_Scale__Fif = 0x00290C10; //type:func

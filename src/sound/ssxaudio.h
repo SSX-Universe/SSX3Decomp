@@ -452,7 +452,7 @@ public:
     /* 0x5FEC */ char Unknown5FEC[0x88];
     /* 0x6074 */ float mCurTrickPower[2]; // per view (SetCurTrickPower); ResetAudioVariables also stops a sound
                                           // with view 0's as the fade time
-    /* 0x607C */ char Unknown607C[0x4];
+    /* 0x607C */ int mLastTimeLeft; // the seconds left UpdateTimedEvent saw last (descriptive name)
     /* 0x6080 */ float mLastWipeoutRecoverPercent[2]; // PSP 0x860
     /* 0x6088 */ int Unknown6088; // set while func_0028F5B8 has paused the sound effects
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
