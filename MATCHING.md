@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,073 | 60.06% |
+| Matching | 9,083 | 60.12% |
 | Partial | 331 | 2.19% |
-| Not started | 5,703 | 37.75% |
+| Not started | 5,693 | 37.68% |
 | **Total** | **15,107** | |
 
-Code matched: 1,605,556 of 3,330,616 bytes (48.21%).
+Code matched: 1,606,380 of 3,330,616 bytes (48.23%).
 
 ## Per-file summary
 
@@ -979,7 +979,17 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001955E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195600` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_0019F3E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F418` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F488` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0019F548` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F578` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F5E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F6A8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F6C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F6F0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F718` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F740` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0019F760` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A03C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A1CB8` | 1 | 0 | 0 | 1 |
@@ -8498,11 +8508,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0019F418`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::func_0019F418(t4Vector const &)` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_0019F488`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::func_0019F488(t4Vector const &, float)` | Matching | 100.00% | 192 |
 
 ### `_Unknown/func_0019F548`
 
@@ -8514,35 +8532,67 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0019F578`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::func_0019F578(t4Vector const &)` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_0019F5E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::func_0019F5E8(t4Vector const &, float)` | Matching | 100.00% | 192 |
 
 ### `_Unknown/func_0019F6A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::func_0019F6A8(int)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_0019F6C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::func_0019F6C8(int, t4Vector const &)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0019F6F0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::func_0019F6F0(int)` | Matching | 90.00% | 40 |
 
 ### `_Unknown/func_0019F718`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::func_0019F718(int, t4Vector const &)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0019F740`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::func_0019F740` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_0019F760`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFERider::func_0019F760` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_0019F780`
 

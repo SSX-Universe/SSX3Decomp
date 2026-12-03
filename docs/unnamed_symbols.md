@@ -759,3 +759,11 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
   pointer conversion adds. `cSSXAudio::GetMusicSys()` and `GetSpeechSys()` do the same for the 0x118 and 0x5560 bases.
 - render/bxshadow (w3, 2026-12-03): `D_004A431C` (float, 3.402823466e+38 = FLT_MAX) and `D_004A4320` (float, -FLT_MAX) are the starting minimum and maximum of cPlayerShadow::CalculateShadowProjection's bone bounds. They sit in .sdata between cSplashToggles::m_CrystalMaxRotationChange and cDepthFog::m_Enable, but retail addresses them with lui/lo (not gp), so bxshadow.cpp declares them as incomplete arrays.
 - input/inputmap (w3, 2026-12-03): `0x00320D08` `func_00320D08__9cInputMap()` frees MapOffset and OpCodeBuf (a deinit; not the destructor, no PSP counterpart). `0x00321010` `func_00321010__9cInputMap(cInputPad*, int, eButtonModifiers, float x8)` is getValue with a default button modifier and Config[1-8] set first; called by func_00320C18.
+
+## cFERider pose helpers (2026-12-03, manager)
+No PSP counterparts (the PSP build inlines cFERider's helpers) and no July 17 names.
+- `func_0019F2D0__8cFERider`: poses the model from mPose (and mBoardPose) and sets mRiderIsPosed; was misnamed cEditor::updateRiderAtCursor.
+- `func_0019F418__8cFERiderRC8t4Vector` / `func_0019F578__8cFERiderRC8t4Vector`: translate mPose / mBoardPose by an offset turned by its rotation, then re-pose.
+- `func_0019F488__8cFERiderRC8t4Vectorf` / `func_0019F5E8__8cFERiderRC8t4Vectorf`: rotate mPose / mBoardPose about an axis, then re-pose.
+- `func_0019F6A8__8cFERideri` / `func_0019F6F0__8cFERideri`: the skeleton pose position / rotation of a mapped bone (mBoneMap); `func_0019F6C8`/`func_0019F718` (…iRC8t4Vector) set them.
+- `func_0019F740__8cFERider` / `func_0019F760__8cFERider`: the body sequencer's current animation / frame percent.

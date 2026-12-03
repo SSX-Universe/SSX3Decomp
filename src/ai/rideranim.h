@@ -58,6 +58,16 @@ public:
     void render();
     void func_0019F138();
     bool func_0019F2D0();
+    void func_0019F418(const t4Vector& offset);
+    void func_0019F488(const t4Vector& axis, float angle);
+    void func_0019F578(const t4Vector& offset);
+    void func_0019F5E8(const t4Vector& axis, float angle);
+    t4Vector* func_0019F6A8(int bone);
+    void func_0019F6C8(int bone, const t4Vector& position);
+    t4Vector* func_0019F6F0(int bone);
+    void func_0019F718(int bone, const t4Vector& rotation);
+    int func_0019F740(); // a tAIAnimID (declared below this class)
+    float func_0019F760();
     void setPose(const tPose& pose);      // PSP name
     void setBoardPose(const tPose& pose); // PSP name
     void func_001A0358(); // clears mCustomized (else mSelected), telling cSSXAudio
