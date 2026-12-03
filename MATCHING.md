@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,169 | 60.69% |
+| Matching | 9,172 | 60.71% |
 | Partial | 336 | 2.22% |
-| Not started | 5,602 | 37.08% |
+| Not started | 5,599 | 37.06% |
 | **Total** | **15,107** | |
 
-Code matched: 1,617,788 of 3,330,616 bytes (48.57%).
+Code matched: 1,618,196 of 3,330,616 bytes (48.59%).
 
 ## Per-file summary
 
@@ -138,6 +138,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 20 | 0 | 1 | 21 |
 | `object/crowdman3d` | 18 | 2 | 2 | 22 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
+| `ui/uistate` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
 | `visualfx/splashfx` | 14 | 6 | 0 | 20 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
@@ -153,7 +154,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/allspinchasealgo` | 17 | 1 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/race/racecontroller` | 18 | 0 | 1 | 19 |
-| `ui/uistate` | 18 | 0 | 2 | 20 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
@@ -200,6 +200,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnetwork` | 11 | 1 | 2 | 14 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/felocale` | 12 | 0 | 0 | 12 |
+| `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 10 | 2 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
@@ -212,7 +213,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fereal` | 10 | 1 | 1 | 12 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
-| `intersect/intersect` | 11 | 0 | 1 | 12 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `render/ps2bezierman` | 10 | 1 | 8 | 19 |
@@ -28132,7 +28132,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/intersect`
 
-11 matching, 0 partial, 1 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28140,6 +28140,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TerrainCallback::intersectinstance(tInstanceRecord *) const` | Matching | 100.00% | 488 |
 | `cBXNash::terrainIntersect(cWorldIntersectType &, tIntersectInfo &, tIntHint *)` | Matching | 100.00% | 392 |
 | `StaticObjectCallback::intersectinstance(tInstanceRecord *) const` | Matching | 100.00% | 496 |
+| `cBXNash::staticObjectIntersect(cWorldIntersectType &, tIntersectInfo &, bool)` | Matching | 100.00% | 392 |
 | `cBXNash::terrainIntersect(cWorldIntersectType &, tIntersectInfo *, int, tIntHint *)` | Matching | 99.86% | 2776 |
 | `cBXNash::staticObjectIntersect(cWorldIntersectType &, tIntersectInfo *, int, bool)` | Matching | 99.84% | 2448 |
 | `intersect::instanceIntersect(cWorldIntersectType &, tInstanceRecord *, tIntersectInfo *, int, int)` | Matching | 99.82% | 2208 |
@@ -32508,7 +32509,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistate`
 
-18 matching, 0 partial, 2 not started (20 total)
+20 matching, 0 partial, 0 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32519,7 +32520,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIState::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 | `cUIState::onPreRender2D` | Matching | 100.00% | 8 |
 | `cUIState::onScreenEvent(cUIScreen *, unsigned int)` | Matching | 100.00% | 8 |
+| `cUIState::setParentState(cUIState *)` | Matching | 100.00% | 8 |
 | `cUIState::getParentState` | Matching | 100.00% | 8 |
+| `cUIState::getScreen` | Matching | 100.00% | 8 |
 | `cUIState::setUserNum(char)` | Matching | 100.00% | 8 |
 | `cUIState::getUserNum(void) const` | Matching | 100.00% | 8 |
 | `cUIState::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 8 |
