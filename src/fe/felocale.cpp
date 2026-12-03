@@ -128,6 +128,61 @@ void cFELocale::loadCommon()
 INCLUDE_RODATA("fe/felocale", D_004603F0);
 
 INCLUDE_ASM("fe/felocale", func_00195BE0__9cFELocale);
+#ifdef SKIP_ASM
+// Sets Unknown58 to 1 and loads the current language's front end string files (4-7, 8-11 and 16-19). The second
+// switch does not reset the file, so an unknown language adds the same file twice (as retail does).
+void cFELocale::func_00195BE0()
+{
+    Unknown58 = 1;
+    char file = -1;
+    switch (mLanguage) {
+    case 0:
+        file = 4;
+        break;
+    case 1:
+        file = 5;
+        break;
+    case 2:
+        file = 6;
+        break;
+    case 3:
+        file = 7;
+        break;
+    }
+    addFile(file);
+    switch (mLanguage) {
+    case 0:
+        file = 8;
+        break;
+    case 1:
+        file = 9;
+        break;
+    case 2:
+        file = 10;
+        break;
+    case 3:
+        file = 11;
+        break;
+    }
+    addFile(file);
+    file = -1;
+    switch (mLanguage) {
+    case 0:
+        file = 16;
+        break;
+    case 1:
+        file = 17;
+        break;
+    case 2:
+        file = 18;
+        break;
+    case 3:
+        file = 19;
+        break;
+    }
+    addFile(file);
+}
+#endif
 
 INCLUDE_ASM("fe/felocale", unloadFE__9cFELocale);
 #ifdef SKIP_ASM
