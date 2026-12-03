@@ -95,6 +95,7 @@ public:
 class cOVTemplate_Dialog : public cOVState {
 public:
     cOVTemplate_Dialog(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    virtual ~cOVTemplate_Dialog();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
