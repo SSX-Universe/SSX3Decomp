@@ -49,14 +49,14 @@ cRailManNode::~cRailManNode()
 
 INCLUDE_ASM("object/railmannode", unloadSection__12cRailManNodeUi);
 #ifdef SKIP_ASM
-// 95.84% (same behaviour): see docs/problematic_functions.md.
+// 99.28% (same behaviour): see docs/problematic_functions.md.
 // Calls enableRail on every tracked rail of the section.
 void cRailManNode::unloadSection(unsigned int sectionId)
 {
     if (ActiveNode) {
         for (int i = 0; i < 128; i++) {
             if (ActiveNode->RailInfo[i].RailRID.m_ID != 0xFFFFFFFF) {
-                if (ActiveNode->RailInfo[i].RailRID.m_Section == sectionId) {
+                if ((ActiveNode->RailInfo + i)->RailRID.m_Section == sectionId) {
                     ActiveNode->enableRail(i);
                 }
             }
