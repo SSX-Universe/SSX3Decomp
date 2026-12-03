@@ -6,6 +6,7 @@
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "ui/uitext.h"
+#include "ui/uimenu.h"
 
 class cFont;
 
@@ -22,6 +23,7 @@ struct tUITextScroll : public tUIBaseObject {
 
 class cUITextScroll : public cUIThing {
 public:
+    cUITextScroll(cUIScreen* screen, cUIThing* parent);
     void addUnicodeStringByID(unsigned int stringID);
     void addAsciiString(const char* text);
     void setAsciiString(const char* text);
@@ -61,7 +63,7 @@ public:
     /* 0x74 */ tAttrTextScroll mAttrTextScroll;
     /* 0x78 */ tARGB mShadowColour;
     /* 0x88 */ char mInputMap[4]; // the keys that scroll up and down come first
-    /* 0x8C */ char Unknown8C[0x1C];
+    /* 0x8C */ cList mList; // PSP name
     /* 0xA8 */ tARGB mSelectedColour; // the chat window's selected line
     /* 0xB8 */ cUIScrollBar* mpScrollBar;
     /* 0xBC */ unsigned short** mpLineOffset; // 0xD4 in the PSP build
