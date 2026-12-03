@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,176 | 60.74% |
-| Partial | 336 | 2.22% |
-| Not started | 5,595 | 37.04% |
+| Matching | 9,177 | 60.75% |
+| Partial | 337 | 2.23% |
+| Not started | 5,593 | 37.02% |
 | **Total** | **15,107** | |
 
-Code matched: 1,618,996 of 3,330,616 bytes (48.61%).
+Code matched: 1,619,668 of 3,330,616 bytes (48.63%).
 
 ## Per-file summary
 
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
 | `sound/ssxSpeech` | 99 | 3 | 0 | 102 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
-| `ai/rider` | 86 | 9 | 10 | 105 |
+| `ai/rider` | 86 | 10 | 9 | 105 |
 | `main/gamerender` | 93 | 0 | 3 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetmainmenu` | 81 | 7 | 0 | 88 |
@@ -300,6 +300,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
+| `shape/cmn/creates` | 5 | 1 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
@@ -313,7 +314,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxshadow` | 4 | 1 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
-| `shape/cmn/creates` | 4 | 1 | 1 | 6 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
@@ -23672,9 +23672,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutControl::gainFocus(eControlState)` | Matching | 98.68% | 312 |
 | `cWipeoutControl::updateStuck` | Matching | 97.73% | 176 |
 | `cWipeoutControl::playWipeoutGroundImpactAnim` | Matching | 97.71% | 192 |
+| `cWipeoutControl::updateLaunch` | Partial | 94.60% | 1088 |
 | `cWipeoutControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cWipeoutControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
-| `cWipeoutControl::updateLaunch` | Partial | 90.79% | 1088 |
 
 ### `ai/dangerman`
 
@@ -23750,7 +23750,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cHandplantMotion::resolve` | Matching | 100.00% | 32 |
 | `cHandplantMotion::calcExitVel` | Matching | 99.98% | 1064 |
 | `cHandplantMotion::step` | Matching | 99.53% | 896 |
-| `cHandplantMotion::init(float, tIntersectInfo const &)` | Partial | 97.65% | 1496 |
+| `cHandplantMotion::init(float, tIntersectInfo const &)` | Partial | 97.75% | 1496 |
 | `cHandplantMotion::gainFocus(eMotionState)` | Matching | 95.45% | 88 |
 | `cHandplantMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cHandplantMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -23819,7 +23819,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-86 matching, 9 partial, 10 not started (105 total)
+86 matching, 10 partial, 9 not started (105 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23880,6 +23880,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::putAtStartpoint(int, tPathStartType)` | Matching | 97.83% | 184 |
 | `cRider::updateSplit10` | Matching | 97.80% | 184 |
 | `cRider::updateSplit8` | Matching | 97.62% | 168 |
+| `cRider::alignRiderAxis(t4Vector const &, t4Vector const &, float, float)` | Partial | 97.56% | 1168 |
 | `cRider::updateLegIK` | Matching | 97.38% | 160 |
 | `cRider::estimateFinishScore` | Matching | 97.37% | 152 |
 | `cRider::initAlways` | Partial | 97.15% | 688 |
@@ -31344,11 +31345,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/creates`
 
-4 matching, 1 partial, 1 not started (6 total)
+5 matching, 1 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SHAPE_create(int, int, int, int, int, int, int, int)` | Matching | 99.84% | 256 |
+| `SHAPE_createat(void*, int, int, int, int, int, int, int)` | Matching | 99.40% | 672 |
 | `SHAPE_imagesize(int, int, int, int)` | Matching | 98.68% | 304 |
 | `SHAPE_createsize(int, int, int, int, int, int, int)` | Partial | 94.37% | 272 |
 | `SHAPE_bpctobpp(int)` | Matching | 91.67% | 48 |
