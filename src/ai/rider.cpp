@@ -1312,6 +1312,29 @@ void cRider::updateSplit12()
 #endif
 
 INCLUDE_ASM("ai/rider", alignRiderAxis__6cRiderRC8t4VectorT1ff);
+#ifdef SKIP_ASM
+// Turns the rider towards the orientation whose up axis is axis (and, given a velocity, whose front follows it),
+// by at most maxAngle per second, blend times the remaining angle.
+void cRider::alignRiderAxis(const t4Vector& axis, const t4Vector& velocity, float blend, float maxAngle)
+{
+    tquat target = static_cast<const tquat&>(Orientation.Q);
+    target.prerotateto(static_cast<const tquat&>(Orientation.Q).getZAxis(), axis);
+    if (velocity != t4Vector::Zero) {
+        t4Vector local = target.invxform(velocity);
+        target.prerotate(axis, -EA::Math::fATan2(local.x, local.y));
+    }
+
+    tquat delta = target * static_cast<const tquat&>(Orientation.Q).invert();
+    float angle;
+    t4Vector turnAxis;
+    delta.getAngleAxis(angle, turnAxis);
+    angle = EA::Math::fMin(maxAngle, angle * blend) * (1.0f / 60.0f);
+    tquat turn;
+    turn.setAxisAngle(turnAxis, angle);
+    static_cast<tquat&>(Orientation.Q) = turn * Orientation.Q;
+    updateOrientationImplicit();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_00121F30__6cRider);
 #ifdef SKIP_ASM

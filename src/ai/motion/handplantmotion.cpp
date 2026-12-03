@@ -71,30 +71,9 @@ void cHandplantMotion::init(float enterSec, const tIntersectInfo& info)
         target = rotation * target;
     }
 
-    // The turn from the current orientation (PSP: tquat::invert, then tquat::getAngleAxis, both inlined here;
-    // the PS2 acos is pi/2 - asin).
-    tQuaternion inverse(Orientation.Q.w, Orientation.Q.x, Orientation.Q.y, Orientation.Q.z);
-    inverse.x = -inverse.x;
-    inverse.y = -inverse.y;
-    inverse.z = -inverse.z;
-    rotation = target * tquat(inverse);
-    if (rotation.w > 0.0f) {
-        SnapRotationRate = (EA::Math::kPi / 2.0f - EA::Math::fASin(rotation.w <? 1.0f)) * 2.0f;
-        if (SnapRotationRate >= 0.00001f) {
-            SnapRotationAxis =
-                t4Vector(rotation.x, rotation.y, rotation.z, 0.0f) / EA::Math::fSin(SnapRotationRate * 0.5f);
-        } else {
-            SnapRotationAxis = t4Vector::XAxis;
-        }
-    } else {
-        SnapRotationRate = (EA::Math::kPi / 2.0f - EA::Math::fASin(-(rotation.w >? -1.0f))) * 2.0f;
-        if (SnapRotationRate >= 0.00001f) {
-            SnapRotationAxis =
-                t4Vector(rotation.x, rotation.y, rotation.z, 0.0f) / EA::Math::fSin(SnapRotationRate * -0.5f);
-        } else {
-            SnapRotationAxis = t4Vector::XAxis;
-        }
-    }
+    // The turn from the current orientation (PSP tquat::invert, then tquat::getAngleAxis).
+    rotation = target * static_cast<const tquat&>(Orientation.Q).invert();
+    rotation.getAngleAxis(SnapRotationRate, SnapRotationAxis);
     SnapRotationRate /= EnterSec;
 }
 #endif

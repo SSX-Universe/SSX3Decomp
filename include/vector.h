@@ -168,6 +168,7 @@ inline t2Vector::t2Vector(const t4Vector& v)
 
 // A quaternion (PSP name). setAxisAngle is defined in animation/animmodel.h.
 struct t4Matrix;
+struct tQuaternion;
 
 struct tquat : public t4Vector {
     static const struct tQuaternion Identity; // (0, 0, 0, 1); PSP name and type
@@ -187,6 +188,9 @@ struct tquat : public t4Vector {
     inline void rotate(const t4Vector& axis, float angle); // PSP name; defined in animation/animmodel.h
     tquat operator*(const t4Vector& q) const;
     t4Vector xform(const t4Vector& v) const;
+    inline t4Vector invxform(const t4Vector& v) const; // PSP name; the inverse rotation (VU0, below)
+    inline tquat invert() const; // PSP name; the inverse rotation (defined after tQuaternion)
+    inline void getAngleAxis(float& angle, t4Vector& axis) const; // PSP name; defined after operator/
     void rotateto(const t4Vector& from, const t4Vector& to);    // PSP names; defined in bx/math3d.cpp
     void prerotateto(const t4Vector& from, const t4Vector& to);
     tquat slerp(float t, const tquat& other) const;
@@ -206,7 +210,7 @@ struct tquat : public t4Vector {
     // The rotated z axis (PSP tquat::getZAxis).
     t4Vector getZAxis() const
     {
-        return t4Vector(2.0f * (x * z + w * y), 2.0f * (z * y - w * x), 1.0f - 2.0f * (x * x + y * y), 0.0f);
+        return t4Vector(2.0f * (z * x + w * y), 2.0f * (z * y - w * x), 1.0f - 2.0f * (x * x + y * y), 0.0f);
     }
 };
 
@@ -222,6 +226,10 @@ struct tQuaternion : public tquat {
         z = z_;
     }
 };
+
+// The inverse rotation (PSP tquat::invert): x, y and z negated. The PSP returns a tQuaternion; returning a tquat
+// built from one matches better here (alignRiderAxis, cHandplantMotion::init, cWipeoutControl::updateLaunch).
+inline tquat tquat::invert() const { return tQuaternion(w, -x, -y, -z); }
 
 // The quaternion product, in VU0 macro code.
 inline tquat tquat::operator*(const t4Vector& q) const
@@ -276,6 +284,30 @@ inline t4Vector tquat::xform(const t4Vector& v) const
                  : "=m"(result)
                  : "m"(*this), "m"(v)
                  : "memory");
+    return result;
+}
+
+// Rotates a vector by the inverse of the quaternion, in VU0 macro code (tquat::invxform in the PSP build): xform with
+// the two w terms subtracted.
+inline t4Vector tquat::invxform(const t4Vector& v) const
+{
+    t4Vector result;
+    asm("lqc2 $vf4, %1\n"
+        "lqc2 $vf5, %2\n"
+        "vsub.w $vf8, $vf8, $vf8\n"
+        "vopmula.xyz ACC, $vf4, $vf5\n"
+        "vopmsub.xyz $vf6, $vf5, $vf4\n"
+        "vopmula.xyz ACC, $vf4, $vf6\n"
+        "vopmsub.xyz $vf7, $vf6, $vf4\n"
+        "vmulaw.xyz ACC, $vf5, $vf0w\n"
+        "vmsubaw.xyz ACC, $vf6, $vf4w\n"
+        "vmsubaw.xyz ACC, $vf6, $vf4w\n"
+        "vmaddaw.xyz ACC, $vf7, $vf0w\n"
+        "vmaddw.xyz $vf8, $vf7, $vf0w\n"
+        "sqc2 $vf8, %0"
+        : "=m"(result)
+        : "m"(*this), "m"(v)
+        : "memory");
     return result;
 }
 
@@ -1046,6 +1078,15 @@ struct tPose {
     // Moves P by v turned by Q (PSP tPose::translate).
     void translate(const t4Vector& v) { P += static_cast<const tquat&>(Q).xform(v); }
     inline void rotate(const t4Vector& axis, float angle); // defined in animation/animmodel.h
+    // The inverse pose (PSP tPose::invert): the inverse rotation, and the position turned back by it and negated.
+    tPose invert() const
+    {
+        tQuaternion q = static_cast<const tquat&>(Q).invert();
+        tPose result;
+        result.P = -q.xform(P - t4Vector::Origin) + t4Vector::Origin;
+        result.Q = q;
+        return result;
+    }
     // PSP tPose::operator==: the rotation, then the position.
     bool operator==(const tPose& other) const { return Q == other.Q && P == other.P; }
 
