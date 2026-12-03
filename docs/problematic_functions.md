@@ -569,15 +569,6 @@ Tried (about 37 variants): `tResourceID::Invalid()`, `m_ID` with a literal, an u
 locals (the trick from #1952 does not help here), each combined with a direct store, a store through
 `m_pDummyCollideRecord`, local record pointers and an int reference for `CollideModel`. The best variant reaches
 87.22% with a local record pointer, which reads worse.
-## cRailslideMotion::setCrookedAngle (ai/motion/railslidemotion, 0x0013ADC0) - 98.11%
-
-`setCrookedAngle__16cRailslideMotionRC8t4Vector`. Same behaviour. Retail builds the result of the inlined
-`EA::Math::fATan2` in $f12 and clamps it from there; our build uses $f0 and copies it once.
-
-Tried: the shared `bracket` helper (95.94%, an extra branch), a ternary, a local for the angle, a chained
-assignment, the assignment inside the bracket call, a local for the first dot product. The best form writes
-the clamp out by hand.
-
 ## cMultiSplineModifier::setupOverlapSystem (object/splinemodifier, 0x0035A5F8) - 97.96%
 
 `setupOverlapSystem__20cMultiSplineModifier`. Same behaviour and size; the only difference is that retail's
