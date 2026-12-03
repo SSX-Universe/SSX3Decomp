@@ -597,6 +597,17 @@ INCLUDE_RODATA("object/flexrailnode", D_0048E830);
 INCLUDE_ASM("object/flexrailnode", applyForce__15cSpringRailNodeRC14tIntersectInfoRC8t4Vector);
 
 INCLUDE_ASM("object/flexrailnode", updateIntersectInfo__15cSpringRailNodeR14tIntersectInfo);
+#ifdef SKIP_ASM
+// Adds the angular velocity of each node up to the hit segment, at the hit point, to the hit velocity.
+void cSpringRailNode::updateIntersectInfo(tIntersectInfo& info)
+{
+    if (info.Seg >= 0) {
+        for (int i = 0; i <= info.Seg; i++) {
+            info.Ivel += (info.Ipos - Nodes[i].P) % Nodes[i].W;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flexrailnode", updateNodes__15cSpringRailNode);
 
