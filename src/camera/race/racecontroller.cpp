@@ -2,6 +2,22 @@
 #include "camera/cameracontroller.h"
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
+#include "eamath.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
+#include "replay/replay.h"
+#include "camera/cameraalgolist.h"
+
+// 3x^2 - 2x^3, capped at 1 (PSP name; inlined here, and its assertFloat range check is compiled out).
+inline float smoothStep_0_to_1(const float x)
+{
+    float sq = x * x;
+    float result = 3.0f * sq - 2.0f * sq * x;
+    if (1.0f < result) {
+        result = 1.0f;
+    }
+    return result;
+}
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_HardReset__22cChaseCameraControlleri);
 #ifdef SKIP_ASM
@@ -86,6 +102,61 @@ void cChaseCameraController::processInput()
 #endif
 
 INCLUDE_ASM("camera/race/racecontroller", update__22cChaseCameraController);
+#ifdef SKIP_ASM
+// Blends the newest algorithm in at its blend rate and the older ones out at the same rate, dropping those that
+// have faded out (and any replay chase camera). In a replay, a webcam shot hands back to the player's choice after
+// ten seconds.
+void cChaseCameraController::update()
+{
+    if (!cPauseState::isPaused(1)) {
+        processInput();
+        cCameraAlgoListNode* node = getAlgorithmList()->begin();
+        node->Algorithm->updateAlgorithm(false);
+        float rate = node->BlendRate;
+        node->Weight = rateslide(node->Weight, 1.0f, rate);
+        node->SmoothWeight = smoothStep_0_to_1(node->Weight);
+        node = node->getNext();
+        while (node != 0) {
+            // rateslide towards 0 (the zero target folded in).
+            float weight = node->Weight;
+            float result;
+            if (rate < weight) {
+                result = weight - rate;
+            } else if (weight < -rate) {
+                result = weight + rate;
+            } else {
+                result = 0.0f;
+            }
+            node->Weight = result;
+            node->SmoothWeight = smoothStep_0_to_1(node->Weight);
+            if (node->Algorithm->getType() == CAMERA_ALGORITHM_CHASE_REPLAY) {
+                node->Weight = 0.0f;
+            }
+            if (node->Weight <= 0.0f || node->SmoothWeight <= 0.0f) {
+                node = getAlgorithmList()->remove(node);
+            } else {
+                node->Algorithm->updateAlgorithm(true);
+                node = node->getNext();
+            }
+        }
+    }
+
+    cReplay* replay = SSXApp->getGame()->getReplay();
+    if (replay->isStartOfPlayback()) {
+        TimeSinceLastSuggestedVolumeTrigger = 0.0f;
+    }
+    if (replay->isPlayback() && CamSwitchRecord.LatestReplayType == CAMERA_ALGORITHM_WEBCAM &&
+        LatestAlgoType != CamSwitchRecord.PlayerChoiceType) {
+        TimeSinceLastSuggestedVolumeTrigger += 1.0f / 60.0f;
+        if (10.0f < TimeSinceLastSuggestedVolumeTrigger) {
+            TimeSinceLastSuggestedVolumeTrigger = 0.0f;
+            switchCamera_Volume(CamSwitchRecord.PlayerChoiceType, 0, 1.0f);
+        }
+    } else {
+        TimeSinceLastSuggestedVolumeTrigger = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", addAlgorithm__22cChaseCameraControllerP16cCameraAlgorithmf);
 #ifdef SKIP_ASM

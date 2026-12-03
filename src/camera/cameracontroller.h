@@ -95,6 +95,7 @@ class cChaseCameraController : public cCameraController {
 public:
     cChaseCameraController(int viewIndex, cCamera* camera);
     virtual ~cChaseCameraController();
+    virtual void update();
     static eCamAlgoType getPreferredChaseAlgorithm() { return CAMERA_ALGORITHM_CHASE_DEFAULT_3; }
     // The player's own choice of algorithm for each view (small data).
     static eCamAlgoType persistentPlayerChoiceType[2];
