@@ -271,9 +271,10 @@ void tUnknownCrowd3DSection::func_003443A8()
         if (material->m_TextureFlip.m_pTextureFlip) {
             MaterialBlock.Materials[i] = &MaterialBlock.MaterialRecords[i];
             MaterialBlock.Materials[i]->Unknown0C = material->Unknown0C;
-            for (int k = 0; k < 3; k++) {
+            tMaterialRecord* first = MaterialBlock.MaterialRecords;
+            for (int k = 1; k < 4; k++) {  // counting from 1 keeps retail's upward walk
                 // Retail clears the first record's, whichever material this is (as in setupTexFlip).
-                MaterialBlock.MaterialRecords[0].Unknown02[k] = -1;
+                first->Unknown02[k - 1] = -1;
             }
             MaterialBlock.MaterialRecords[i].m_sTexture =
                 material->m_TextureFlip.m_pTextureFlip->GetTextureTable()[0];
