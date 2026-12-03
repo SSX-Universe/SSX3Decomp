@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,164 | 60.66% |
+| Matching | 9,166 | 60.67% |
 | Partial | 335 | 2.22% |
-| Not started | 5,608 | 37.12% |
+| Not started | 5,606 | 37.11% |
 | **Total** | **15,107** | |
 
-Code matched: 1,616,396 of 3,330,616 bytes (48.53%).
+Code matched: 1,616,460 of 3,330,616 bytes (48.53%).
 
 ## Per-file summary
 
@@ -311,6 +311,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spring` | 5 | 0 | 1 | 6 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `render/bxshadow` | 4 | 1 | 0 | 5 |
+| `render/playerlights` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `shape/cmn/creates` | 4 | 1 | 1 | 6 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
@@ -350,7 +351,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
-| `render/playerlights` | 3 | 0 | 2 | 5 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `render/tube` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
@@ -30379,13 +30379,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/playerlights`
 
-3 matching, 0 partial, 2 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPlayerLights::PlayerIsAdditive(bool)` | Matching | 100.00% | 8 |
 | `cPlayerLights::BoardIsAdditive(bool)` | Matching | 100.00% | 8 |
 | `cPlayerLights::AddDirectional(t4Vector const &, tRGB const &)` | Matching | 95.00% | 80 |
 | `cPlayerLights::Clear` | Matching | 93.75% | 64 |
+| `cPlayerLights::AddAmbient(tRGB const &)` | Matching | 92.86% | 56 |
 
 ### `render/ps2bezierman`
 
