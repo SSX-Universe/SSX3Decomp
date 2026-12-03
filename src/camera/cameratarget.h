@@ -22,7 +22,7 @@ public:
     virtual void unknownSlot7(); // getLean
     virtual void unknownSlot8(); // getNormal
     virtual t4Vector getLastGroundNormal();
-    virtual void unknownSlot10(); // getHandplantSplineTangent
+    virtual const t4Vector& getHandplantSplineTangent(); // slot 10 (PSP name)
     virtual void unknownSlot11(); // getHandplantTarget
     virtual float getTotalAirTime(); // slot 12 (PSP name)
     virtual void unknownSlot13(); // getRemainingAirTime
