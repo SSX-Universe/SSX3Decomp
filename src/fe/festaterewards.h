@@ -107,6 +107,7 @@ public:
 class cFEStateTrophyRoom : public cFEState {
 public:
     cFEStateTrophyRoom(cUIEngine* engine, char userNum, int peakNum, int trophyType);
+    virtual ~cFEStateTrophyRoom();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onGainFocus(cUIState* state);
