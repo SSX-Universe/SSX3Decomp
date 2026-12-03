@@ -743,13 +743,6 @@ Retail's inlined `cCTSpline` constructor stores `_vt$9cCTObject` twice (one addr
 derived from `cCTObject` (the PSP layout) GCC loads its own `_vt$9cCTSpline` for the second store, 8 bytes longer, and
 the register numbers shift. Behaviour matches.
 
-## visualfx/splashfx: `init__8tCrystalG8t2Vectori` (98.34%)
-
-Written like the matching tDrop::init (same FXRand/bracket shape) with the crystal toggles. The only difference:
-retail copies bracket()'s result into the register that held CrystalMinSize before the shrink loop; ours keeps it
-in the bracket temporary, which swaps two FPU registers and two lui registers. Tried: the two shrink multiplies in
-either order, a separate height local, assigning sizeY in a second statement, a t2Vector size local (89%), and
-counting the loop down (for/while on index).
 ## cWorldCache::addBxStreamDataTest (world/worldcache, `addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi`) - 97.81%
 
 Same behaviour. Only the inlined cWorldCacheTable::testIncrement differs: retail adds the tag offset to the table

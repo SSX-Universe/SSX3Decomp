@@ -113,7 +113,6 @@ tCrystal::tCrystal()
 
 INCLUDE_ASM("visualfx/splashfx", init__8tCrystalG8t2Vectori);
 #ifdef SKIP_ASM
-// 98.34%, see docs/problematic_functions.md: one register copy after bracket() differs.
 // Starts an ice crystal at the position with a random size (smaller for each crystal already in its group), life,
 // tint and spin.
 void tCrystal::init(t2Vector position, int index)
@@ -138,10 +137,10 @@ void tCrystal::init(t2Vector position, int index)
     mRotation = FXRand(360.0f);
     mRotationChangeOverLifetime =
         FXRand(-cSplashToggles::CrystalMaxRotationChange(), cSplashToggles::CrystalMaxRotationChange());
-    mNumSpawned = 0;
     mSmallMovementTimeLeft = 0.0f;
     mSmallMovementX = 0.0f;
     mSmallMovementY = 0.0f;
+    mNumSpawned = 0;
 }
 #endif
 
