@@ -82,6 +82,7 @@ public:
     void showObjSafe(char* name);
     void hideObjSafe(char* name);
     void addScreen(cUIScreen* screen);
+    cUIScreen* getScreen(); // PSP name
     virtual ~cUIState();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();

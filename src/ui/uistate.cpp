@@ -66,7 +66,13 @@ cUIState* cUIState::getParentState()
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", func_003A5AF0);
+INCLUDE_ASM("ui/uistate", getScreen__8cUIState);
+#ifdef SKIP_ASM
+cUIScreen* cUIState::getScreen()
+{
+    return mpScreen;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", setUserNum__8cUIStatec);
 #ifdef SKIP_ASM
