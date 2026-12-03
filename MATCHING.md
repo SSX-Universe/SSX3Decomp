@@ -1674,7 +1674,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memblock` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
-| `render/bxshadow` | 1 | 0 | 3 | 4 |
+| `render/bxshadow` | 1 | 0 | 4 | 5 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
@@ -14651,82 +14651,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002A77F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7890`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A78E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A78F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A79C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7A20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7A90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7B08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7BF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7C68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7CF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7DA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7E60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7EA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7EF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7F90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A7FF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A8070`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002A80D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002A8450`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -16396,14 +16320,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002F0CD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F4380`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002F43E0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -19566,10 +19482,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBezierMan::~cBezierMan(void)` | Matching | 92.79% | 56 |
-
-### `_Unknown/func_00374CE0`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00375990`
 
@@ -29687,7 +29599,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxshadow`
 
-1 matching, 0 partial, 3 not started (4 total)
+1 matching, 0 partial, 4 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31055,6 +30967,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownCrowdFileList::tUnknownCrowdFileList(void)` | Matching | 92.86% | 56 |
 | `tUnknownCrowdInstance::func_002A5CD8(int, int)` | Matching | 91.67% | 48 |
 | `cCrowdSys::func_002A72C0(int, int *, int *)` | Matching | 83.33% | 24 |
+
+### `sound/fileparser`
+
+0 matching, 0 partial, 19 not started (19 total)
 
 ### `sound/icepick/worldsound`
 
@@ -32891,7 +32807,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/sunfx`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `visualfx/transitionman`
 

@@ -1,4 +1,40 @@
-# File placement plan (scripts/propose_splits.py): 0 of 3960 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 22 of 3960 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
+
+gap between sound/crowdsys and sound/controller:
+    0x002A77A8 func_002A77A8                                                -  
+    0x002A77C8 func_002A77C8__FP9cSSXAudioi                                 -  
+    0x002A77F8 __10FileParserPCci                                           sound/fileparser  class
+    0x002A7890 _$_10FileParser                                              sound/fileparser  class
+    0x002A78E0 func_002A78E0                                                sound/fileparser  callers
+    0x002A78F8 func_002A78F8                                                sound/fileparser  callers
+    0x002A79C8 func_002A79C8                                                sound/fileparser  callers
+    0x002A7A20 func_002A7A20__10FileParser                                  sound/fileparser  class
+    0x002A7A90 func_002A7A90                                                sound/fileparser  callers
+    0x002A7B08 func_002A7B08__10FileParser                                  sound/fileparser  class
+    0x002A7BF8 func_002A7BF8__10FileParserPCc                               sound/fileparser  class
+    0x002A7C68 func_002A7C68__10FileParserPCc                               sound/fileparser  class
+    0x002A7CF0 func_002A7CF0                                                sound/fileparser  callers
+    0x002A7DA0 func_002A7DA0__10FileParser                                  sound/fileparser  class
+    0x002A7E60 func_002A7E60                                                sound/fileparser  callers
+    0x002A7EA8 func_002A7EA8                                                sound/fileparser  callers
+    0x002A7EF0 func_002A7EF0                                                sound/fileparser  callers
+    0x002A7F90 func_002A7F90__10FileParser                                  sound/fileparser  class
+    0x002A7FF8 AssignString__10FileParserPCcPc                              sound/fileparser  class
+    0x002A8070 func_002A8070__10FileParserPCcPf                             sound/fileparser  class
+    0x002A80D8 AssignInt__10FileParserPCcPi                                 sound/fileparser  class
+
+gap between visualfx/splashfx and visualfx/sunfx:
+    0x002F4380 __8cSunHalo                                                  visualfx/sunfx  class
+    0x002F43E0 func_002F43E0                                                visualfx/sunfx  callers
+
+gap between render/beziercache and render/bxshadow:
+    0x003747A0 func_003747A0                                                -  
+    0x00374A88 func_00374A88                                                -  
+    0x00374AE0 func_00374AE0                                                -  
+    0x00374B38 func_00374B38                                                -  
+    0x00374C90 __10cBezierMan                                               -  
+    0x00374CA8 _$_10cBezierMan                                              -  
+    0x00374CE0 InitBones__13cPlayerShadowiiiiii                             render/bxshadow  class
 

@@ -1,6 +1,8 @@
 #include "common.h"
 #include "render/bxshadow.h"
 
+INCLUDE_ASM("render/bxshadow", InitBones__13cPlayerShadowiiiiii);
+
 INCLUDE_ASM("render/bxshadow", CalculateShadowProjection__13cPlayerShadowRC8t3VectorN21PC8t4MatrixPC8t4Vector);
 
 INCLUDE_ASM("render/bxshadow", AddShadow__13cPlayerShadow);

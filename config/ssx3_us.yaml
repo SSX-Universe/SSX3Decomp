@@ -2310,25 +2310,7 @@ segments:
       - [0x1a5ba8, cpp, sound/crowdsys]
       - [0x1a87a8, cpp, _Unknown/func_002A77A8]  # needs to be sorted
       - [0x1a87c8, cpp, _Unknown/func_002A77C8]  # needs to be sorted
-      - [0x1a87f8, cpp, _Unknown/func_002A77F8]  # needs to be sorted
-      - [0x1a8890, cpp, _Unknown/func_002A7890]  # needs to be sorted
-      - [0x1a88e0, cpp, _Unknown/func_002A78E0]  # needs to be sorted
-      - [0x1a88f8, cpp, _Unknown/func_002A78F8]  # needs to be sorted
-      - [0x1a89c8, cpp, _Unknown/func_002A79C8]  # needs to be sorted
-      - [0x1a8a20, cpp, _Unknown/func_002A7A20]  # needs to be sorted
-      - [0x1a8a90, cpp, _Unknown/func_002A7A90]  # needs to be sorted
-      - [0x1a8b08, cpp, _Unknown/func_002A7B08]  # needs to be sorted
-      - [0x1a8bf8, cpp, _Unknown/func_002A7BF8]  # needs to be sorted
-      - [0x1a8c68, cpp, _Unknown/func_002A7C68]  # needs to be sorted
-      - [0x1a8cf0, cpp, _Unknown/func_002A7CF0]  # needs to be sorted
-      - [0x1a8da0, cpp, _Unknown/func_002A7DA0]  # needs to be sorted
-      - [0x1a8e60, cpp, _Unknown/func_002A7E60]  # needs to be sorted
-      - [0x1a8ea8, cpp, _Unknown/func_002A7EA8]  # needs to be sorted
-      - [0x1a8ef0, cpp, _Unknown/func_002A7EF0]  # needs to be sorted
-      - [0x1a8f90, cpp, _Unknown/func_002A7F90]  # needs to be sorted
-      - [0x1a8ff8, cpp, _Unknown/func_002A7FF8]  # needs to be sorted
-      - [0x1a9070, cpp, _Unknown/func_002A8070]  # needs to be sorted
-      - [0x1a90d8, cpp, _Unknown/func_002A80D8]  # needs to be sorted
+      - [0x1a87f8, cpp, sound/fileparser]
       - [0x1a9140, cpp, sound/controller]
       - [0x1a9450, cpp, _Unknown/func_002A8450]  # needs to be sorted
       - [0x1a96b8, cpp, _Unknown/func_002A86B8]  # needs to be sorted
@@ -2779,9 +2761,7 @@ segments:
       - [0x1f1e88, cpp, visualfx/punchfx]
       - [0x1f2768, cpp, visualfx/attachedemitterfx]
       - [0x1f3588, cpp, visualfx/splashfx]
-      - [0x1f5380, cpp, _Unknown/func_002F4380]  # needs to be sorted
-      - [0x1f53e0, cpp, _Unknown/func_002F43E0]  # needs to be sorted
-      - [0x1f5690, cpp, visualfx/sunfx]
+      - [0x1f5380, cpp, visualfx/sunfx]
       - [0x1f6148, cpp, _Unknown/func_002F5148]  # needs to be sorted
       - [0x1f6180, cpp, visualfx/worldlightman]
       - [0x1f7238, cpp, visualfx/cheatfx]
@@ -3640,8 +3620,7 @@ segments:
       - [0x275b38, cpp, _Unknown/func_00374B38]  # needs to be sorted
       - [0x275c90, cpp, _Unknown/func_00374C90]  # needs to be sorted
       - [0x275ca8, cpp, _Unknown/func_00374CA8]  # needs to be sorted
-      - [0x275ce0, cpp, _Unknown/func_00374CE0]  # needs to be sorted
-      - [0x275d00, cpp, render/bxshadow]
+      - [0x275ce0, cpp, render/bxshadow]
       - [0x276990, cpp, _Unknown/func_00375990]  # needs to be sorted
       - [0x2769e8, cpp, _Unknown/func_003759E8]  # needs to be sorted
       - [0x276a00, cpp, _Unknown/func_00375A00]  # needs to be sorted
