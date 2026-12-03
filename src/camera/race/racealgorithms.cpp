@@ -1357,6 +1357,9 @@ INCLUDE_ASM("camera/race/racealgorithms", reset__10cPIDFilterf);
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", _$_16cCameraAlgorithm);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in camera/cameraalgorithms.h (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", snap__21cBasicCameraAlgorithmi);
 #ifdef SKIP_ASM
@@ -1433,6 +1436,9 @@ bool cCameraAlgorithm::shouldSnapOnUpdate()
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", _$_21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in camera/cameraalgorithms.h (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setPosition__21cBasicCameraAlgorithmRC8t4Vector);
 #ifdef SKIP_ASM
@@ -1483,10 +1489,19 @@ float cBasicCameraAlgorithm::getHeading()
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", _$_22cManualCameraAlgorithm);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in camera/cameraalgorithms.h (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", _$_22cEditorCameraAlgorithm);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in camera/cameraalgorithms.h (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", _$_15cChaseAlgorithm);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in camera/cameraalgorithms.h (#pragma implementation).
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", getTargetPos__15cChaseAlgorithm);
 #ifdef SKIP_ASM
