@@ -98,6 +98,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 25 | `D_004875D8` | 0x004875D8 | `cCrowdRender2D_constructCrowdAnim2D__FPv` | String "cCrowdAnim2D": memory allocation tag. |
 | 26 | `D_00445DD0` | 0x00445DD0 | `cCrowdAnim2D_cCrowdAnim2D__FPvT0` | Starts with 0xFFFFFFFF words: an initial table or "unset" markers. |
 | 27 | `D_0048DAF8` | 0x0048DAF8 | `md5_finish` | MD5 padding block (0x80 then zeros): `pad`, static in `md5_finish`. Already matched as a local static; it only needs the data split. |
+| 59 | `D_00477F30` | 0x00477F30 | `renderRank__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoi` (fe/ovstatehud) | `cOVStateHUD1P::tHUDDef[9]` in `.data`: the place elements (digits 1-6, ordinal suffix, slash, rider count). |
 - `D_0045A2F8` (be/belibrary rodata): two {event, score table slot} pairs for each location 0-16, read by `cBELibrary::getScoreType`.
 
 ## `$gp`-relative globals and constants

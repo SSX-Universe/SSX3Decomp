@@ -355,7 +355,95 @@ void cOVStateHUD1P::func_0021D1A0(float fill, float sx, float sy, const tHUDDef*
 
 INCLUDE_ASM("fe/ovstatehud", renderWipeoutMeter__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPCQ213cOVStateHUD1P10tBarConfigfibR8t2Vectorf);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021E1B0);
+INCLUDE_ASM("fe/ovstatehud", renderRank__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoi);
+#ifdef SKIP_ASM
+// The place elements: [0]-[5] the digits, [6] the suffix, [7] the slash and [8] the rider count (unnamed table in
+// .data; see docs/unnamed_symbols.md).
+extern const cOVStateHUD1P::tHUDDef D_00477F30[9];
+
+// Element 24 places the digit-and-suffix box. While rankAnimFrame >= 0 first place pulses in size and the other
+// places fade in; while rankGlowFrame >= 0 the glow is drawn round the digit and the suffix one layer lower.
+void cOVStateHUD1P::renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int flags)
+{
+    t2Vector scale;
+    tARGB colour;
+    t2Vector elemScale;
+    t2Vector pos;
+    t2Vector suffixSize;
+    t2Vector digitSize;
+    t2Vector boxSize;
+    t2Vector at;
+    tARGB totalColour;
+    t2Vector totalSize;
+    t2Vector suffixAt;
+    t2Vector glowPos;
+    t2Vector glowSize;
+    t2Vector glowSize2;
+    scale.x = 1.0f;
+    scale.y = 1.0f;
+    float grow = 1.0f;
+    cRider* rider = SSXApp->Game->AI->Riders[info->Unknown00];
+    D_00477F30[rider->RaceRanking].getColour(colour);
+    float frame = info->rankAnimFrame;
+    if (frame >= 0.0f) {
+        if (rider->RaceRanking == 0) {
+            grow = D_00504FB8[static_cast<int>(frame * 12.566371f * (256.0f / EA::Math::kPi)) & 0x1FF] * 0.19963631f *
+                       (1.0f - frame * frame) +
+                   grow;
+        } else {
+            colour.A *= frame * 0.5f + 0.5f;
+        }
+    }
+    defs[24].getScale(elemScale);
+    defs[24].getPos(pos);
+    D_00477F30[6].getSize(suffixSize, 0);
+    suffixSize.x *= elemScale.x;
+    suffixSize.y *= elemScale.y;
+    D_00477F30[rider->RaceRanking].getSize(digitSize, mpNumWhite[rider->RaceRanking]);
+    digitSize.x *= elemScale.x;
+    digitSize.y *= elemScale.y;
+    boxSize.x = digitSize.x + suffixSize.x;
+    boxSize.y = digitSize.y;
+    calcElemPos(at, pos, boxSize, scale, defs[24].pivotX, defs[24].pivotY, flags);
+    at.x += digitSize.x;
+    at.y += suffixSize.y;
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[24].layer);
+    D_00477F30[7].getColour(totalColour);
+    D_00477F30[7].getSize(totalSize, 0);
+    totalSize.x *= elemScale.x;
+    totalSize.y *= elemScale.y;
+    renderBitmap(mpNumSlash, at, totalSize, scale, totalColour);
+    at.x += totalSize.x;
+    D_00477F30[8].getColour(totalColour);
+    D_00477F30[8].getSize(totalSize, 0);
+    cBE::getBE()->getInterface(static_cast<eBE_Interface>(0));
+    renderBitmap(mpNumWhite[cBENewRaceInterface::newRace.iNumberRiders - 1], at, totalSize, elemScale, totalColour);
+    if (grow != 1.0f) {
+        digitSize.x *= grow;
+        digitSize.y *= grow;
+        suffixSize.x *= grow;
+        suffixSize.y *= grow;
+        boxSize.x *= grow;
+        boxSize.y *= grow;
+    }
+    calcElemPos(at, pos, boxSize, scale, defs[24].pivotX, defs[24].pivotY, flags);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[24].layer);
+    renderBitmap(mpNumWhite[rider->RaceRanking], at, digitSize, scale, colour);
+    signed char ordinal = rider->RaceRanking < 4 ? rider->RaceRanking : 3;
+    suffixAt = at;
+    suffixAt.x += digitSize.x;
+    renderBitmap(mpNumOrdinal[ordinal], suffixAt, suffixSize, scale, colour);
+    if (info->rankGlowFrame >= 0.0f) {
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[24].layer - 1);
+        glowPos = at;
+        glowSize = digitSize;
+        func_0021E7E0(colour, glowPos, glowSize, info->rankGlowFrame, 1.8101751f, 1.8101751f, 0.5f, 1.0f);
+        glowPos = suffixAt;
+        glowSize2 = suffixSize;
+        func_0021E7E0(colour, glowPos, glowSize2, info->rankGlowFrame, 1.8101751f, 1.8101751f, 0.5f, 1.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", calcElemPosX__13cOVStateHUD1Pfffiib);
 #ifdef SKIP_ASM
