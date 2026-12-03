@@ -36,7 +36,10 @@ public:
         /* 0x00 */ int Unknown00; // the rider's index in cAI::Riders
         /* 0x04 */ char Unknown04[0x4];
         /* 0x08 */ tUnknownHUDRiderPart Unknown08;
-        /* 0x44 */ char Unknown44[0x38];
+        /* 0x44 */ char Unknown44[0x4];
+        /* 0x48 */ float rankAnimFrame; // PSP name: renderRank animates the place while it is >= 0
+        /* 0x4C */ float rankGlowFrame; // PSP name: renderRank draws the glow while it is >= 0
+        /* 0x50 */ char Unknown50[0x2C];
         /* 0x7C */ int Unknown7C; // added to the final score in renderFinishMessage
         /* 0x80 */ char Unknown80[0xC];
     };
@@ -95,6 +98,8 @@ public:
     void func_0021D1A0(float fill, float sx, float sy, const tHUDDef* defs, char element, int set,
                        const tBarConfig* bar, const tARGB& colour, int flags, tRect* rect);
     void renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info, int flags, bool timeUp);
+    // The rider's place (PSP name): the digit and its ordinal suffix, with "/ <number of riders>" under the suffix.
+    void renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int flags);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
     void func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul,
                        float alpha);
@@ -105,7 +110,11 @@ public:
     /* 0x3D8 */ int Unknown3D8;
     /* 0x3DC */ char Unknown3DC[0x50];
     /* 0x42C */ cFont* mpHUDFont; // PSP name (PSP offset 0x3DC)
-    /* 0x430 */ char Unknown430[0x44];
+    /* 0x430 */ char Unknown430[0x14];
+    /* 0x444 */ cTextureElement* mpNumWhite[6];   // PSP name: the place digits "nm1w".."nm6w"
+    /* 0x45C */ cTextureElement* mpNumOrdinal[4]; // PSP name: "st", "nd", "rd", "th"
+    /* 0x46C */ cTextureElement* mpNumSlash;      // PSP name
+    /* 0x470 */ char Unknown470[0x4];
     /* 0x474 */ int Unknown474; // set to -1 by the ctor; the glow code stores it as the draw state texture id (the PSP has mRenderFlags at 0x374, a different member)
     /* 0x478 */ float Unknown478;
     /* 0x47C */ float Unknown47C;

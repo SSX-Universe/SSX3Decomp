@@ -101,6 +101,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 56 | `D_004D53C0` | 0x004D53C0 | `render__21cUnknownGraphMenuItemRC5tRect` (util/menu) | `tARGB` in `.bss`: the graph menu item's plot box colour. |
 | 57 | `D_004D53D0` | 0x004D53D0 | `render__21cUnknownGraphMenuItemRC5tRect` (util/menu) | `tARGB` in `.bss`: the graph menu item's curve colour. |
 | 58 | `D_004D53E0` | 0x004D53E0 | `render__21cUnknownGraphMenuItemRC5tRect` (util/menu) | `tARGB` in `.bss`: the graph menu item's edit marker colour. |
+| 59 | `D_00477F30` | 0x00477F30 | `renderRank__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoi` (fe/ovstatehud) | `cOVStateHUD1P::tHUDDef[9]` in `.data`: the place elements (digits 1-6, ordinal suffix, slash, rider count). |
 - `D_0045A2F8` (be/belibrary rodata): two {event, score table slot} pairs for each location 0-16, read by `cBELibrary::getScoreType`.
 
 ## `$gp`-relative globals and constants
