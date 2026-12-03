@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,884 | 58.81% |
+| Matching | 8,885 | 58.81% |
 | Partial | 308 | 2.04% |
-| Not started | 5,915 | 39.15% |
+| Not started | 5,914 | 39.15% |
 | **Total** | **15,107** | |
 
-Code matched: 1,510,416 of 3,330,616 bytes (45.35%).
+Code matched: 1,510,848 of 3,330,616 bytes (45.36%).
 
 ## Per-file summary
 
@@ -303,6 +303,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `camera/race/directionchasealgo` | 5 | 0 | 1 | 6 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
+| `object/counternode` | 5 | 0 | 0 | 5 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spring` | 5 | 0 | 1 | 6 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
@@ -322,7 +323,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `object/boostnode` | 3 | 1 | 0 | 4 |
-| `object/counternode` | 4 | 0 | 1 | 5 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
@@ -28772,10 +28772,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/counternode`
 
-4 matching, 0 partial, 1 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cCounterNode::signal(int, float)` | Matching | 100.00% | 432 |
 | `cCounterNode::cCounterNode(int, cBxReplayFrame *)` | Matching | 95.83% | 96 |
 | `cCounterNode::cCounterNode(int, tInstanceRecord *, tMakeCounterData *)` | Matching | 95.45% | 88 |
 | `cCounterNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |

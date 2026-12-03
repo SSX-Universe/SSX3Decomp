@@ -22,6 +22,7 @@ public:
     virtual ~cCounterNode();
     virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void signal(int signal, float value);
 };
 
 #endif /* OBJECT_COUNTERNODE_H */
