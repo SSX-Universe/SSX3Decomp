@@ -110,6 +110,78 @@ void decodeAlpha(unsigned int* dst, int stride, const unsigned char* src, int fo
 }
 #endif
 INCLUDE_ASM("shape/cmn/unpackf", decodeRGB__FPUiiPCUc);
+#ifdef SKIP_ASM
+// Turns a 565 colour into the 1555 layout of the shape library (red and blue swapped, top bit set); 0 stays 0.
+static inline void convertColour(unsigned long* colour)
+{
+    unsigned short c = *reinterpret_cast<unsigned short*>(colour);
+    if (c) {
+        c = (short)(((c >> 1) & 0x3E0) | 0x8000) | ((c & 0x1F) << 10) | (c >> 11);
+    }
+    *colour = c;
+}
+
+// Writes the 4x4 pixels of a DXT colour block (two 565 endpoints, then 2-bit indices) as 64-bit pixels.
+void decodeRGB(unsigned int* dst, int stride, const unsigned char* src)
+{
+    unsigned long pal[4];
+    unsigned long bits = *reinterpret_cast<const unsigned long*>(src);
+    unsigned long c0 = ((bits & 0x1F) << 3) | ((bits & 0x7E0) << 5) | ((bits & 0xF800) << 8);
+    unsigned long c1 = ((bits >> 13) & 0xF8) | ((bits >> 11) & 0xFC00) | ((bits & 0xF8000000UL) >> 8);
+    pal[1] = c1 | 0x40204;
+    pal[0] = c0 | 0x40204;
+    if (c0 >= c1) {
+        int r0 = c0 & 0xFF0000;
+        int g0 = c0 & 0xFF00;
+        int b0 = c0 & 0xFF;
+        int r1 = c1 & 0xFF0000;
+        int g1 = c1 & 0xFF00;
+        int b1 = c1 & 0xFF;
+        pal[2] = (((r0 * 5 + r1 * 3) >> 3) & 0xFF0000) | (((g0 * 5 + g1 * 3) >> 3) & 0xFF00) | (((b0 * 5 + b1 * 3) >> 3) & 0xFF);
+        pal[3] = (((r0 * 3 + r1 * 5) >> 3) & 0xFF0000) | (((g0 * 3 + g1 * 5) >> 3) & 0xFF00) | (((b0 * 3 + b1 * 5) >> 3) & 0xFF) | 0xFF000000UL;
+    } else {
+        int r0 = c0 & 0xFF0000;
+        int g0 = c0 & 0xFF00;
+        int b0 = c0 & 0xFF;
+        int r1 = c1 & 0xFF0000;
+        int g1 = c1 & 0xFF00;
+        int b1 = c1 & 0xFF;
+        pal[2] = (static_cast<unsigned long>((r0 + r1) | (g0 + g1) | (b0 + b1)) >> 1) | 0xFF000000UL;
+        pal[3] = 0;
+    }
+    pal[0] |= 0xFF000000UL;
+    pal[1] |= 0xFF000000UL;
+    pal[2] |= 0xFF000000UL;
+    convertColour(&pal[0]);
+    convertColour(&pal[1]);
+    convertColour(&pal[2]);
+    convertColour(&pal[3]);
+    unsigned int index;
+    index = src[4];
+    reinterpret_cast<unsigned long*>(dst)[0] = pal[index & 3];
+    reinterpret_cast<unsigned long*>(dst)[1] = pal[(index >> 2) & 3];
+    reinterpret_cast<unsigned long*>(dst)[2] = pal[(index >> 4) & 3];
+    reinterpret_cast<unsigned long*>(dst)[3] = pal[index >> 6];
+    dst = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(dst) + stride);
+    index = src[5];
+    reinterpret_cast<unsigned long*>(dst)[0] = pal[index & 3];
+    reinterpret_cast<unsigned long*>(dst)[1] = pal[(index >> 2) & 3];
+    reinterpret_cast<unsigned long*>(dst)[2] = pal[(index >> 4) & 3];
+    reinterpret_cast<unsigned long*>(dst)[3] = pal[index >> 6];
+    dst = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(dst) + stride);
+    index = src[6];
+    reinterpret_cast<unsigned long*>(dst)[0] = pal[index & 3];
+    reinterpret_cast<unsigned long*>(dst)[1] = pal[(index >> 2) & 3];
+    reinterpret_cast<unsigned long*>(dst)[2] = pal[(index >> 4) & 3];
+    reinterpret_cast<unsigned long*>(dst)[3] = pal[index >> 6];
+    dst = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(dst) + stride);
+    index = src[7];
+    reinterpret_cast<unsigned long*>(dst)[0] = pal[index & 3];
+    reinterpret_cast<unsigned long*>(dst)[1] = pal[(index >> 2) & 3];
+    reinterpret_cast<unsigned long*>(dst)[2] = pal[(index >> 4) & 3];
+    reinterpret_cast<unsigned long*>(dst)[3] = pal[index >> 6];
+}
+#endif
 INCLUDE_ASM("shape/cmn/unpackf", hasAlpha__FPCvii);
 #ifdef SKIP_ASM
 // Whether any 16-byte block of the DXT3 (alpha at 0, 8 bytes per block pair) or DXT5 data has a non-opaque alpha.
