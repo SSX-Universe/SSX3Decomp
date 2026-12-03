@@ -312,7 +312,7 @@ public:
     /* 0x3F8 */ float DigForce; // PSP 0x1008
     /* 0x3FC */ bool InTunnel; // PSP 0x100C
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
-    /* 0x420 */ char Unknown420[0x10];
+    /* 0x420 */ t4Vector BoundSphere; // PSP 0x1030: centre, radius in w
     /* 0x430 */ tResourceID PatchRID; // the ground patch under the rider (PSP 0x1040)
     /* 0x434 */ int SectionID; // eBESectionID of that patch (PSP 0x1044)
     /* 0x438 */ eSurfaceType SurfaceType; // PSP 0x1048
@@ -361,6 +361,14 @@ public:
         /* 0x04 */ int CalfSkelIndex;
         /* 0x08 */ int FootSkelIndex;
         /* 0x10 */ tPose BoardRelativePose;
+    };
+
+    // PS2 only (no PSP counterpart): one body part's "relative 2nd" look animation (head, torso or legs).
+    // loadRider sets both references from the bone poses. Size 0x30.
+    struct tUnknownRelAnimRef {
+        /* 0x00 */ int IsActive;
+        /* 0x10 */ t4Vector RefQ;      // used when riding forwards
+        /* 0x20 */ t4Vector FakieRefQ; // used when IsRidingFakie
     };
 
     cRider();
@@ -641,7 +649,9 @@ public:
     /* 0x8D8 */ char Unknown8D8[0x8];
     /* 0x8E0 */ tLegInfo RightLeg; // PSP 0x1490
     /* 0x910 */ tLegInfo LeftLeg;  // PSP 0x14C0
-    /* 0x940 */ char Unknown940[0x90];
+    /* 0x940 */ tUnknownRelAnimRef HeadRelAnim;  // kSEQR_HeadRel2nd, about HeadSkelIndex
+    /* 0x970 */ tUnknownRelAnimRef TorsoRelAnim; // kSEQR_TorsoRel2nd, about MidSpineSkelIndex
+    /* 0x9A0 */ tUnknownRelAnimRef LegsRelAnim;  // kSEQR_LegsRel2nd, about HipSkelIndex
     /* 0x9D0 */ t4Vector ResolveOffset; // PSP 0x14F0
     /* 0x9E0 */ tIntersectInfo CollideIntersectInfo; // PSP 0x1500
     /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580

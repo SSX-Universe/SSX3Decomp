@@ -582,6 +582,34 @@ void cRider::updateOrientationImplicit()
 #endif
 
 INCLUDE_ASM("ai/rider", updateBoundBox__6cRiderP8t4Vector);
+#ifdef SKIP_ASM
+// Rebuilds BoundBox around the eight corners of a 300 x 200 x 300 box about the position (the rider's own by
+// default), aligned to the rider's axes, and centres BoundSphere there.
+void cRider::updateBoundBox(t4Vector* pos)
+{
+    t4Vector up = getUp();
+    t4Vector side = Transform.getXAxis(); // the inline getSide (cRider::getSide has an out-of-line copy)
+    t4Vector front = getFront();
+    float length = 150.0f;
+    float width = 100.0f;
+    if (!pos) {
+        pos = &Orientation.P;
+    }
+
+    BoundBox.MinPoint = BoundBox.MaxPoint = *pos;
+    BoundBox.add(*pos + front * length + side * width + up * 250.0f);
+    BoundBox.add(*pos + front * length + side * width - up * 50.0f);
+    BoundBox.add(*pos + front * length - side * width + up * 250.0f);
+    BoundBox.add(*pos + front * length - side * width - up * 50.0f);
+    BoundBox.add(*pos - front * length + side * width + up * 250.0f);
+    BoundBox.add(*pos - front * length + side * width - up * 50.0f);
+    BoundBox.add(*pos - front * length - side * width + up * 250.0f);
+    BoundBox.add(*pos - front * length - side * width - up * 50.0f);
+
+    BoundSphere = *pos;
+    BoundSphere.w = 250.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateAnimation__6cRiderf);
 #ifdef SKIP_ASM
@@ -875,6 +903,129 @@ void cRider::updateBoost()
 #endif
 
 INCLUDE_ASM("ai/rider", func_00120378__6cRider);
+#ifdef SKIP_ASM
+// PS2 only: sets the speed of the head, torso and legs "relative 2nd" animations from the rider's speed over
+// the ground, then (every sixth AI tick, staggered by AIIndex) picks each part's look animation from where the
+// velocity points in that bone's frame.
+void cRider::func_00120378()
+{
+    t4Vector velocity = Velocity - GroundVelocity;
+    float speed = ~velocity;
+    float sideLimit = kph2cps(15.0f);
+    float upLimit = kph2cps(32.0f);
+    float timeScale = bracket(0.5f, speed / kph2cps(60.0f), 2.0f);
+
+    if (RiderAnim->getCurrentAnimSequence(kSEQR_HeadRel2nd)) {
+        RiderAnim->getCurrentAnimSequence(kSEQR_HeadRel2nd)->TimeScale = timeScale;
+    }
+    if (RiderAnim->getCurrentAnimSequence(kSEQR_TorsoRel2nd)) {
+        RiderAnim->getCurrentAnimSequence(kSEQR_TorsoRel2nd)->TimeScale = timeScale;
+    }
+    if (RiderAnim->getCurrentAnimSequence(kSEQR_LegsRel2nd)) {
+        RiderAnim->getCurrentAnimSequence(kSEQR_LegsRel2nd)->TimeScale = timeScale;
+    }
+
+    if (AITick() % 6 != AIIndex) {
+        return;
+    }
+
+    bool stopped = speed <= kph2cps(5.0f);
+    if (getControlState() == CS_Handplant) {
+        stopped = false;
+        velocity += t4Vector(0.0f, 0.0f, 1000.0f, 0.0f);
+    }
+
+    if (HeadRelAnim.IsActive) {
+        tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_HeadRel2nd);
+        tAIAnimID anim;
+        if (stopped) {
+            anim = static_cast<tAIAnimID>(0x19B);
+        } else {
+            tquat frame;
+            if (IsRidingFakie) {
+                frame = static_cast<const tquat&>(AnimModel->getSkelPose()[HeadSkelIndex].Q) * HeadRelAnim.FakieRefQ;
+            } else {
+                frame = static_cast<const tquat&>(AnimModel->getSkelPose()[HeadSkelIndex].Q) * HeadRelAnim.RefQ;
+            }
+            float side = velocity * frame.getXAxis();
+            float up = velocity * frame.getZAxis();
+            if (EA::Math::fAbs(up) > upLimit && EA::Math::fAbs(up) > EA::Math::fAbs(side)) {
+                anim = static_cast<tAIAnimID>(up > 0.0f ? 0x19C : 0x19D);
+            } else if (EA::Math::fAbs(side) > sideLimit) {
+                anim = static_cast<tAIAnimID>(side < 0.0f ? 0x19F : 0x19E);
+            } else {
+                anim = static_cast<tAIAnimID>(0x1A0);
+                if (velocity * frame.getYAxis() < 0.0f) {
+                    anim = static_cast<tAIAnimID>(0x1A1);
+                }
+            }
+        }
+        if (anim != current) {
+            RiderAnim->play(anim, false, -1.0f);
+        }
+    }
+
+    if (TorsoRelAnim.IsActive) {
+        tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_TorsoRel2nd);
+        tAIAnimID anim;
+        if (stopped) {
+            anim = static_cast<tAIAnimID>(0x1A2);
+        } else {
+            tquat frame;
+            if (IsRidingFakie) {
+                frame = static_cast<const tquat&>(AnimModel->getSkelPose()[MidSpineSkelIndex].Q) * TorsoRelAnim.FakieRefQ;
+            } else {
+                frame = static_cast<const tquat&>(AnimModel->getSkelPose()[MidSpineSkelIndex].Q) * TorsoRelAnim.RefQ;
+            }
+            float side = velocity * frame.getXAxis();
+            float up = velocity * frame.getZAxis();
+            if (EA::Math::fAbs(up) > upLimit && EA::Math::fAbs(up) > EA::Math::fAbs(side)) {
+                anim = static_cast<tAIAnimID>(up > 0.0f ? 0x1A3 : 0x1A4);
+            } else if (EA::Math::fAbs(side) > sideLimit) {
+                anim = static_cast<tAIAnimID>(side < 0.0f ? 0x1A6 : 0x1A5);
+            } else {
+                anim = static_cast<tAIAnimID>(0x1A7);
+                if (velocity * frame.getYAxis() < 0.0f) {
+                    anim = static_cast<tAIAnimID>(0x1A8);
+                }
+            }
+        }
+        if (anim != current) {
+            RiderAnim->play(anim, false, -1.0f);
+        }
+    }
+
+    if (LegsRelAnim.IsActive) {
+        tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_LegsRel2nd);
+        tAIAnimID anim;
+        if (stopped) {
+            anim = static_cast<tAIAnimID>(0x1A9);
+        } else {
+            tquat frame;
+            if (IsRidingFakie) {
+                frame = static_cast<const tquat&>(AnimModel->getSkelPose()[HipSkelIndex].Q) * LegsRelAnim.FakieRefQ;
+            } else {
+                frame = static_cast<const tquat&>(AnimModel->getSkelPose()[HipSkelIndex].Q) * LegsRelAnim.RefQ;
+            }
+            float side = velocity * frame.getXAxis();
+            float up = velocity * frame.getZAxis();
+            if (EA::Math::fAbs(up) > upLimit && EA::Math::fAbs(up) > EA::Math::fAbs(side)) {
+                anim = static_cast<tAIAnimID>(up > 0.0f ? 0x1AA : 0x1AB);
+            } else if (EA::Math::fAbs(side) > sideLimit) {
+                anim = static_cast<tAIAnimID>(side < 0.0f ? 0x1AD : 0x1AC);
+            } else {
+                anim = static_cast<tAIAnimID>(0x1AE);
+                if (velocity * frame.getYAxis() < 0.0f) {
+                    anim = static_cast<tAIAnimID>(0x1AF);
+                }
+            }
+        }
+        if (anim != current) {
+            RiderAnim->play(anim, false, -1.0f);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", initBoost__6cRider);
 #ifdef SKIP_ASM
