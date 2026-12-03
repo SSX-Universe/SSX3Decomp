@@ -8637,6 +8637,7 @@ init__10cAnimFrame = 0x003513D0; //type:func
 getStartTime__C10cAnimFrame = 0x00351508; //type:func
 getDeriv__10cAnimFramefR8t4VectorT2 = 0x00351660; //type:func
 transform__14cMeshAnimFrameRC8t4Matrix = 0x00351948; //type:func
+nextSegment__12cAnimChannelRif = 0x00351A80; //type:func
 __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode = 0x00351B40; //type:func
 __13cMeshAnimNodeiP14cBxReplayFrame = 0x00352168; //type:func
 _$_13cMeshAnimNode = 0x00352208; //type:func
