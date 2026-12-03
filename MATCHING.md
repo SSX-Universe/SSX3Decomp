@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,242 | 61.18% |
-| Partial | 335 | 2.22% |
-| Not started | 5,530 | 36.61% |
+| Matching | 9,244 | 61.19% |
+| Partial | 336 | 2.22% |
+| Not started | 5,527 | 36.59% |
 | **Total** | **15,107** | |
 
-Code matched: 1,638,676 of 3,330,616 bytes (49.20%).
+Code matched: 1,640,196 of 3,330,616 bytes (49.25%).
 
 ## Per-file summary
 
@@ -73,12 +73,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `camera/trigger/triggeralgorithms` | 45 | 0 | 9 | 54 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
+| `main/loadscreens` | 44 | 1 | 0 | 45 |
 | `network/gamecomm` | 40 | 5 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `fe/festatecharsetup` | 39 | 5 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
-| `main/loadscreens` | 42 | 1 | 2 | 45 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
@@ -316,6 +316,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxshadow` | 4 | 1 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
+| `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
@@ -339,7 +340,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
-| `shape/cmn/unpackf` | 3 | 1 | 1 | 5 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
@@ -28726,7 +28726,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-42 matching, 1 partial, 2 not started (45 total)
+44 matching, 1 partial, 0 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28757,8 +28757,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPreStartScreen::update` | Matching | 99.62% | 320 |
 | `cGameLoadScreen::loadTexture` | Matching | 99.53% | 536 |
 | `cPreGameLoadScreen::update` | Matching | 99.52% | 216 |
+| `cLoadIndicator::render` | Matching | 99.46% | 872 |
 | `cFadeScreen::drawFade` | Matching | 99.21% | 544 |
 | `cFELoadScreen::load` | Matching | 99.20% | 520 |
+| `cFELoadScreen::func_00233640(int)` | Matching | 99.04% | 648 |
 | `cGameLoadScreen::load` | Partial | 98.51% | 552 |
 | `cStartScreen::load` | Matching | 98.12% | 368 |
 | `cStartScreen::render` | Matching | 96.57% | 120 |
@@ -31565,13 +31567,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/unpackf`
 
-3 matching, 1 partial, 1 not started (5 total)
+3 matching, 2 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SHAPE_unpack` | Matching | 99.90% | 832 |
 | `undxtpack(const void*, void*, int, int, int)` | Matching | 99.12% | 456 |
 | `hasAlpha(const void*, int, int)` | Matching | 97.62% | 168 |
+| `decodeRGB(unsigned int*, int, const unsigned char*)` | Partial | 89.13% | 1168 |
 | `decodeAlpha(unsigned int*, int, const unsigned char*, int)` | Partial | 83.12% | 744 |
 
 ### `sound/asyncsys`
