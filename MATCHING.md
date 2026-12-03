@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,225 | 61.06% |
+| Matching | 9,229 | 61.09% |
 | Partial | 333 | 2.20% |
-| Not started | 5,549 | 36.73% |
+| Not started | 5,545 | 36.70% |
 | **Total** | **15,107** | |
 
-Code matched: 1,633,940 of 3,330,616 bytes (49.06%).
+Code matched: 1,635,260 of 3,330,616 bytes (49.10%).
 
 ## Per-file summary
 
@@ -24,8 +24,8 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
+| `worldpainter/worldpainterquery` | 175 | 0 | 0 | 175 |
 | `util/menu` | 168 | 5 | 0 | 173 |
-| `worldpainter/worldpainterquery` | 173 | 0 | 2 | 175 |
 | `scripter/ssxscriptengine` | 169 | 3 | 0 | 172 |
 | `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
@@ -101,9 +101,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
+| `replay/frame` | 34 | 0 | 0 | 34 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
-| `replay/frame` | 33 | 0 | 1 | 34 |
 | `fe/ovstateeventresults` | 25 | 7 | 2 | 34 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `sound/crowdsys` | 30 | 1 | 3 | 34 |
@@ -184,6 +184,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
+| `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
@@ -192,7 +193,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercollide` | 9 | 4 | 3 | 16 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
-| `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
@@ -26030,7 +26030,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/feasyncfile`
 
-13 matching, 0 partial, 1 not started (14 total)
+14 matching, 0 partial, 0 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26045,6 +26045,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEAsyncManager::Load3PeakPic(int, bool)` | Matching | 96.22% | 128 |
 | `cFEAsyncManager::GetFreeAsyncFile` | Matching | 95.83% | 96 |
 | `cFEAsyncManager::cFEAsyncManager(void)` | Matching | 95.00% | 88 |
+| `cFEAsyncManager::UnloadAll` | Matching | 95.00% | 80 |
 | `cFEAsyncManager::GetFileStatus(int)` | Matching | 83.33% | 24 |
 | `cFEAsyncManager::SetFileStatus(int, int)` | Matching | 83.33% | 24 |
 
@@ -30609,7 +30610,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/frame`
 
-33 matching, 0 partial, 1 not started (34 total)
+34 matching, 0 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30629,9 +30630,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::restoreBucket(int, cReplayFramePtr *)` | Matching | 99.97% | 152 |
 | `cReplay::saveFrame(cReplayFramePtr *)` | Matching | 99.90% | 368 |
 | `cReplay::restoreFrame(cReplayFramePtr *)` | Matching | 99.89% | 464 |
+| `cReplay::restoreObject(int, cReplayFramePtr *)` | Matching | 99.36% | 1128 |
 | `cReplayHighlight::begin(cReplayFrame *, tRiderStats const *)` | Matching | 98.57% | 280 |
+| `cReplay::restoreDeadBucket(cReplayFramePtr *)` | Matching | 98.47% | 264 |
 | `cReplay::saveBucket(cReplayFramePtr *, int)` | Matching | 98.42% | 256 |
-| `cReplay::restoreDeadBucket(cReplayFramePtr *)` | Matching | 98.32% | 264 |
 | `cReplay::applyBucket(int)` | Matching | 96.84% | 128 |
 | `cReplay::restoreReplayFrame(cReplayFrame *)` | Matching | 94.44% | 72 |
 | `cReplayFrame::cReplayFrame(void)` | Matching | 93.75% | 64 |
@@ -33908,7 +33910,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/worldpainterquery`
 
-173 matching, 0 partial, 2 not started (175 total)
+175 matching, 0 partial, 0 not started (175 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34068,6 +34070,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tWPInGameData_Surface::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 96.15% | 104 |
 | `tWPInGameData_Fog::tWPInGameData_Fog(void)` | Matching | 95.54% | 104 |
 | `cWorldPainterMan::getQuery(tWorldPainterRegionType const &)` | Matching | 93.89% | 72 |
+| `func_002C0B30(const char*, ...)` | Matching | 93.75% | 64 |
 | `cWorldPainterQuery::reset` | Matching | 93.62% | 64 |
 | `tWPInGameData_Danger::isEqual(tWPData const *)` | Matching | 92.86% | 56 |
 | `tWPInGameData_Sun::setDefaults` | Matching | 92.86% | 56 |
@@ -34085,6 +34088,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tWPInGameData_MusicTrigger::setDefaults` | Matching | 83.33% | 24 |
 | `tWPInGameData_Surface::setDefaults` | Matching | 83.33% | 24 |
 | `tWPInGameData_SkyBox::setDefaults` | Matching | 75.00% | 16 |
+| `tWorldPainterQuery::~tWorldPainterQuery(void)` | Matching | 0.00% | 48 |
 
 ### `wscript/wscriptfunc`
 
