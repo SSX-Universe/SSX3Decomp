@@ -1,6 +1,9 @@
 #ifndef VISUALFX_TRANSITIONMAN_H
 #define VISUALFX_TRANSITIONMAN_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "object/objnode.h"
 #include "scripter/scriptobjtransition.h"
@@ -17,7 +20,8 @@ enum eTransitionInitiator {
 class cTransitionObj {
 public:
     cTransitionObj();
-    virtual ~cTransitionObj();
+    // Inline: the transition dtors expand it, and retail keeps an out-of-line copy (_Unknown/func_002F8000).
+    virtual ~cTransitionObj() {}
     virtual void Draw(float alpha) = 0; // PSP name
     static void InitializeBuffers();
     // Transitions are built in a fixed set of buffers.

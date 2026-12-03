@@ -7,6 +7,11 @@
 #include "visualfx/transitions.h"
 
 INCLUDE_ASM("visualfx/transitions", _$_10cFade_TObj);
+#ifdef SKIP_ASM
+cFade_TObj::~cFade_TObj()
+{
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitions", __10cFade_TObjG5tARGB);
 #ifdef SKIP_ASM
