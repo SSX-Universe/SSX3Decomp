@@ -1287,6 +1287,11 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 - **Ruling (2026-12-01):** leave them as INCLUDE_ASM with no SKIP_ASM block; don't redefine the inline in the .cpp
   (other units would stop inlining it). They count as done when the tooling can map a duplicate name (local
   symbols) or the build drops the duplicate.
+- **First copies (2026-12-03, w3):** camera/race/racealgorithms also has `#pragma implementation
+  "cameraalgorithms.h"`. Retail emits the header's inlines in both units (the first copies at 0x167DE8-0x167F70,
+  the second ones here), so the four destructors there now MATCH: _$_16cCameraAlgorithm (was func_00167DE8),
+  _$_22cManualCameraAlgorithm, _$_22cEditorCameraAlgorithm and _$_15cChaseAlgorithm. ~cBasicCameraAlgorithm is
+  an inline {} (retail expands it in the cManual and cEditor destructors).
 
 ## be/beintbolt: `func_0014B560__16cBEBoltInterfaceiiii` (98.8%)
 Retail keeps the bolt that getBolt returns in s0, ours in v0. Tried: reusing the loop's pointer, a new local,

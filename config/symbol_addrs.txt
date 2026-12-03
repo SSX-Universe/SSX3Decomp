@@ -1508,6 +1508,7 @@ getDefaultProportionFactor__10cPIDFilter = 0x00167D88; //type:func
 getDefaultErrorHistoryFactor__10cPIDFilter = 0x00167D98; //type:func
 getDefaultDerrivativeFactor__10cPIDFilter = 0x00167DA8; //type:func
 reset__10cPIDFilterf = 0x00167DB8; //type:func
+_$_16cCameraAlgorithm = 0x00167DE8; //type:func
 snap__21cBasicCameraAlgorithmi = 0x00167E18; //type:func
 snapCurrent__21cBasicCameraAlgorithm = 0x00167E20; //type:func
 update__21cBasicCameraAlgorithm = 0x00167E28; //type:func
