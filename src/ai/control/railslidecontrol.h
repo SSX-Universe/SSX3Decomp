@@ -10,7 +10,9 @@ class cReplayFramePtr;
 // Not mapped yet; sized so that cRailslideControl is 0x10 bytes on the PS2.
 // A rail slide command from the controller (PSP names).
 struct tRailslideCmd {
+    float getRailBalance() const { return RailBalance * (1.0f / 31.0f); }
     float getRailSpin() const { return RailSpin * (1.0f / 31.0f); }
+    float getBoardPress() const { return BoardPress * (1.0f / 31.0f); }
 
     /* 0x0 */ unsigned int Count : 12;
     /* 0x0 */ unsigned int Reset : 1;
