@@ -30,6 +30,7 @@ public:
     void SetupCameraObject(int trackIndex, int subType);
     void ResetScriptManagementVars();
     virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int flags);
+    virtual void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame);
     void DoCameraTransition(tSSXFrameCameraManager* pFrame, float time);
     cScriptObjCamera* GetCameraObjectByTrack(int trackIndex);
 
