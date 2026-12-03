@@ -460,19 +460,10 @@ bool cStartScreen::render()
 extern int D_004A19D8;
 extern int D_004A19DC;
 
-#ifdef SKIP_ASM
-// A world circuit event rather than a free ride or time challenge from the lodge (no source name).
-static inline bool isWorldCircuitEvent(cBENewRaceInterface* race)
-{
-    return race->getGamePath() == kGAMEPATH_WORLDCIRCUIT &&
-           !(race->getGameMode() == kGAMEMODE_FREERIDE || race->getGameMode() == kGAMEMODE_TIMECHALLENGE);
-}
-#endif
-
 INCLUDE_ASM("main/loadscreens", load__15cGameLoadScreen);
 #ifdef SKIP_ASM
-// 97.6%: same code; retail passes a 0 in a1 to loadTexture (which never reads it, so its real signature may
-// take an argument) and tests the game mode with xori (see docs/problematic_functions.md).
+// 98.51%: same code; retail passes a 0 in a1 to loadTexture (which never reads it, so its real signature may
+// take an argument; see docs/problematic_functions.md).
 // Builds the loading screen's UI engine (the "gl" screens) and picks the state for the coming game: leaving
 // the lodge (also forced once by D_004A19D8), a world circuit event, or the plain loading screen.
 void cGameLoadScreen::load()
@@ -489,14 +480,25 @@ void cGameLoadScreen::load()
                        (race->getGameMode() == kGAMEMODE_FREERIDE || race->getGameMode() == kGAMEMODE_TIMECHALLENGE))) {
         state = new ("cGameLoadStateOutLodge", 0, 0) cGameLoadStateOutLodge(mEngine);
         D_004A19D8 = 0;
-    } else if (isWorldCircuitEvent(race)) {
-        state = new ("cGameLoadStateConquer", 0, 0) cGameLoadStateConquer(mEngine);
-        D_004A19DC = 0;
     } else {
-        cGameLoadState* loadState = new ("cGameLoadState", 0, 0) cGameLoadState(mEngine);
-        state = loadState;
-        loadState->mpParentModule = this;
-        loadTexture();
+        // A world circuit event rather than a free ride or time challenge from the lodge, built up as a value:
+        // retail tests the modes with xori/beqz.
+        bool worldCircuit = false;
+        if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
+            bool fromLodge = race->getGameMode() == kGAMEMODE_FREERIDE;
+            if (!fromLodge) {
+                worldCircuit = race->getGameMode() != kGAMEMODE_TIMECHALLENGE;
+            }
+        }
+        if (worldCircuit) {
+            state = new ("cGameLoadStateConquer", 0, 0) cGameLoadStateConquer(mEngine);
+            D_004A19DC = 0;
+        } else {
+            cGameLoadState* loadState = new ("cGameLoadState", 0, 0) cGameLoadState(mEngine);
+            state = loadState;
+            loadState->mpParentModule = this;
+            loadTexture();
+        }
     }
     mEngine->getStateStack()->push(state);
 }
