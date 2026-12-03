@@ -4,13 +4,10 @@
 #include "wscript/wscriptman.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "visualfx/renderstateman.h"
 
 INCLUDE_ASM("_Unknown/func_002807B0", OnEndObjectUse__15cScriptObjEventi);
 #ifdef SKIP_ASM
-// Cleared when the event frame has an environment state list, where the PSP calls cRenderStateMan::setIndoor(false);
-// on the PS2 it is a flag of its own (small data, see docs/unnamed_symbols.md).
-extern int D_004A087C;
-
 void cScriptObjEvent::OnEndObjectUse(int playerId)
 {
     cScriptObject::OnEndObjectUse(playerId);
@@ -30,7 +27,7 @@ void cScriptObjEvent::OnEndObjectUse(int playerId)
     tSSXFrameGameEvent frame;
     GetSSXGameEventFrame(GetPlayer(), &frame);
     if (frame.pEnviroStateList) {
-        D_004A087C = 0;
+        cRenderStateMan::setIndoor(false);
     }
     mNumAbortWorldScripts = 0;
     mHasTriggeredSpeechEvents = false;

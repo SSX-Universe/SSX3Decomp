@@ -230,6 +230,7 @@ public:
     static bool m_inNIS;
     static bool m_indoor;
     static bool isIndoor() { return m_indoor; }
+    static void setIndoor(bool indoor) { m_indoor = indoor; } // PSP name
     static bool m_hasCustomIrradiance;
     // A name that replaces the world painter's irradiance names while m_hasCustomIrradiance is set.
     static tWPNameField m_customIrradiance;

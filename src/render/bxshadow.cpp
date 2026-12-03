@@ -209,7 +209,7 @@ INCLUDE_ASM("render/bxshadow", AddShadow__13cPlayerShadow);
 #ifdef SKIP_ASM
 void cPlayerShadow::AddShadow()
 {
-    cGraphicsMan::TheGraphicsMan->AddProjectiveTexture(t4Vector(mProjPos, 1.0f), mCProjMat, mUVProjMat, 1.0f,
+    D_004A5B80->AddProjectiveTexture(t4Vector(mProjPos, 1.0f), mCProjMat, mUVProjMat, 1.0f,
                                                        mLockTexture);
 }
 #endif
