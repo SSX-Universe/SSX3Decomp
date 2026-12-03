@@ -55,7 +55,6 @@ void cMeshAnimNode::init()
 
 INCLUDE_ASM("object/meshanimnode", update__13cMeshAnimNode);
 #ifdef SKIP_ASM
-// 95.63%: only two stack slots and the loop counter scheduling differ (see docs/problematic_functions.md).
 // Counts the life down (expiring at zero), then spins each mesh about its axis and lets it fall.
 void cMeshAnimNode::update()
 {
@@ -72,9 +71,8 @@ void cMeshAnimNode::update()
             float sinHalf;
             float cosHalf;
             EA::Math::fSinCos(Angle[i] * 0.5f, sinHalf, cosHalf);
-            tQuaternion turn(cosHalf, sinHalf * Axis[i].x, sinHalf * Axis[i].y, sinHalf * Axis[i].z);
             tquat& rotation = Qrot[i];
-            rotation = rotation * turn;
+            rotation = rotation * tQuaternion(cosHalf, sinHalf * Axis[i].x, sinHalf * Axis[i].y, sinHalf * Axis[i].z);
             rotation.normalize();
         }
         for (int i = 0; i < model->m_iNumMeshes; i++) {
