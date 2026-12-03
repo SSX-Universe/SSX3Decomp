@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,177 | 60.75% |
-| Partial | 337 | 2.23% |
-| Not started | 5,593 | 37.02% |
+| Matching | 9,180 | 60.77% |
+| Partial | 338 | 2.24% |
+| Not started | 5,589 | 37.00% |
 | **Total** | **15,107** | |
 
-Code matched: 1,619,668 of 3,330,616 bytes (48.63%).
+Code matched: 1,620,836 of 3,330,616 bytes (48.66%).
 
 ## Per-file summary
 
@@ -200,6 +200,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnetwork` | 11 | 1 | 2 | 14 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `fe/felocale` | 12 | 0 | 0 | 12 |
+| `fe/ovstateprofile` | 11 | 1 | 1 | 13 |
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 10 | 2 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
@@ -212,7 +213,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
 | `fe/fereal` | 10 | 1 | 1 | 12 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
-| `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `render/ps2bezierman` | 10 | 1 | 8 | 19 |
@@ -222,6 +222,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `visualfx/lensfx` | 6 | 5 | 1 | 12 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
+| `world/streamman` | 11 | 0 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -232,7 +233,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
 | `visualfx/worldlightman` | 9 | 1 | 2 | 12 |
-| `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
@@ -277,6 +277,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
 | `input/ps2pad` | 6 | 1 | 1 | 8 |
 | `intersect/nash` | 7 | 0 | 0 | 7 |
+| `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
@@ -306,7 +307,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
-| `network/dsockchannel` | 5 | 0 | 2 | 7 |
 | `object/counternode` | 5 | 0 | 0 | 5 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spring` | 5 | 0 | 1 | 6 |
@@ -27755,7 +27755,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateprofile`
 
-11 matching, 0 partial, 2 not started (13 total)
+11 matching, 1 partial, 1 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27764,6 +27764,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_PROFILE::displayOff` | Matching | 99.84% | 272 |
 | `cOVState_PROFILE::hideMainButton(bool, bool)` | Matching | 99.50% | 160 |
 | `cOVState_PROFILE::hideActionButtons(bool)` | Matching | 99.38% | 288 |
+| `cOVState_PROFILE::displayOn` | Partial | 98.60% | 1232 |
 | `cOVState_PROFILE::initGeneral` | Matching | 97.39% | 184 |
 | `cOVState_PROFILE::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 97.19% | 144 |
 | `cOVState_PROFILE::hideDeleteButton(bool)` | Matching | 96.84% | 152 |
@@ -29092,14 +29093,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/dsockchannel`
 
-5 matching, 0 partial, 2 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDSockChannel::~cDSockChannel(void)` | Matching | 100.00% | 72 |
+| `cDSockChannel::readPacket(void *, int)` | Matching | 100.00% | 176 |
 | `cDSockChannel::disconnect` | Matching | 100.00% | 104 |
 | `cDSockChannel::listen(char *, unsigned short)` | Matching | 99.74% | 152 |
 | `cDSockChannel::connect(char *, unsigned short)` | Matching | 97.25% | 160 |
+| `cDSockChannel::writePacket(void const *, int)` | Matching | 96.88% | 128 |
 | `cDSockChannel::cDSockChannel(void)` | Matching | 94.95% | 80 |
 
 ### `network/gamecomm`
@@ -33651,7 +33654,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/streamman`
 
-10 matching, 0 partial, 1 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33661,6 +33664,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStreamMan::purge` | Matching | 100.00% | 80 |
 | `cStreamMan::addStreamRequest(unsigned int, unsigned int, unsigned int)` | Matching | 100.00% | 136 |
 | `cStreamMan::setBandWidthLimit(int)` | Matching | 99.94% | 64 |
+| `cStreamMan::processChunk(int &, char *&)` | Matching | 99.53% | 864 |
 | `cStreamMan::update` | Matching | 98.95% | 384 |
 | `cStreamMan::cancelStreamRequest(unsigned int)` | Matching | 94.44% | 72 |
 | `cStreamMan::init(char const *, cWorldCache *)` | Matching | 92.50% | 64 |
