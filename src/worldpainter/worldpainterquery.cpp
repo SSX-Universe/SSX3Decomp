@@ -1737,7 +1737,14 @@ void tWPInGameData::func_002C0AF0(float& value, const float& target, float blend
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0B30);
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0B30__FPCce);
+#ifdef SKIP_ASM
+// A compiled-out debug print: it only spills its arguments and returns the format (as func_002718A8 does).
+const char* func_002C0B30(const char* format, ...)
+{
+    return format;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0B70);
 #ifdef SKIP_ASM
@@ -1750,7 +1757,10 @@ INCLUDE_ASM("worldpainter/worldpainterquery", func_002C1458__Fv);
 void func_002C1458() {}
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002C1460);
+INCLUDE_ASM("worldpainter/worldpainterquery", _$_18tWorldPainterQuery);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in visualfx/renderstateman.h (July 17: .gnu.linkonce.t._$_18tWorldPainterQuery).
+#endif
 
 INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483DE8);
 
