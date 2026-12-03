@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,844 | 58.54% |
+| Matching | 8,845 | 58.55% |
 | Partial | 306 | 2.03% |
-| Not started | 5,957 | 39.43% |
+| Not started | 5,956 | 39.43% |
 | **Total** | **15,107** | |
 
-Code matched: 1,502,392 of 3,330,616 bytes (45.11%).
+Code matched: 1,502,840 of 3,330,616 bytes (45.12%).
 
 ## Per-file summary
 
@@ -1134,6 +1134,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00234120` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00234188` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002341D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00234750` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00234910` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00234990` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00234A30` | 1 | 0 | 0 | 1 |
@@ -12166,7 +12167,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00234750`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFEventStartState::loseFocus` | Matching | 99.88% | 448 |
 
 ### `_Unknown/func_00234910`
 
