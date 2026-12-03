@@ -1,5 +1,6 @@
 #include "common.h"
 #include "bx/memman.h"
+#include "render/graphicsman.h"
 #include "ui/uivector.h"
 
 INCLUDE_ASM("ui/uivector", __9cUIVectorP9cUIScreenP8cUIThing);
@@ -214,6 +215,45 @@ void cUIVector::setChannelDataKCP(unsigned int numChannels, short* data)
 #endif
 
 INCLUDE_ASM("ui/uivector", render2D__9cUIVectorff);
+#ifdef SKIP_ASM
+// Scales the vertices into the render copy, then draws them at the element's position: a filled shape as its
+// indexed triangles, an outline as a line strip.
+void cUIVector::render2D(float x, float y)
+{
+    if (mpVertexPosition == 0) {
+        return;
+    }
+    for (unsigned int i = 0; i < mAttrVector.mNumVertices; i++) {
+        mpVertexPositionRender[i] = mpVertexPosition[i];
+        mpVertexPositionRender[i].x *= mScale.x;
+        mpVertexPositionRender[i].y *= mScale.y;
+    }
+    // cUIThing::getDrawLayer (only declared): retail loads mAttr's second byte.
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer((reinterpret_cast<const unsigned char*>(&mAttr)[1] & 0x1F) + 9);
+    cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
+    if (mAttrVector.mFill) {
+        t3Vector offset(mPosition.x + x, mPosition.y + y, 0.0f);
+        cGraphicsMan::TheGraphicsMan->RenderIndexedTriList(mAttrVector.mNumTriangles, mAttrVector.mNumVertices,
+                                                           mpTriangles, mpVertexPositionRender, 0, mpVertexColour,
+                                                           offset);
+    } else if (mpVertices != 0) {
+        for (unsigned int i = 0; i < mAttrVector.mNumVertices; i++) {
+            mpVertices[i].p = t4Vector(mpVertexPositionRender[i], 1.0f);
+            mpVertices[i].p.x += mPosition.x + x;
+            mpVertices[i].p.y += mPosition.y + y;
+            mpVertices[i].one = 1.0f;
+            mpVertices[i].u = 0.0f;
+            mpVertices[i].v = 0.0f;
+            mpVertices[i].a = static_cast<unsigned int>(mpVertexColour[i].A * 0.5f);
+            mpVertices[i].r = static_cast<unsigned int>(mpVertexColour[i].R * 0.5f);
+            mpVertices[i].g = static_cast<unsigned int>(mpVertexColour[i].G * 0.5f);
+            mpVertices[i].b = static_cast<unsigned int>(mpVertexColour[i].B * 0.5f);
+        }
+        cGraphicsMan::TheGraphicsMan->RenderLineStrip(mAttrVector.mNumVertices,
+                                                      reinterpret_cast<const tUnknownMenuVertex*>(mpVertices), 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uivector", update__9cUIVectorUs);
 #ifdef SKIP_ASM

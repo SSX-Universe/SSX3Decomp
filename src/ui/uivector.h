@@ -53,6 +53,7 @@ public:
     cUIVector(cUIScreen* screen, cUIThing* parent);
     ~cUIVector();
     void update(unsigned short ev);
+    virtual void render2D(float x, float y);
     virtual void setUIData(tUIBaseObject* data);
     virtual void setColour(const tARGB& colour);
     virtual void setChannelData(unsigned short channel, float value);
