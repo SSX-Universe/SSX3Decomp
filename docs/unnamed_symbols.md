@@ -718,3 +718,8 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `func_001A34A8__17cFEStateMPCircuit` (0x001A34A8): an empty member called after the circuit list changes (onGainFocus and onWidgetEvent); no PSP counterpart (the PSP build has no cFEStateMPCircuit).
 - `func_0029D370__9cSSXAudio` (0x0029D370, 2026-12-03): PS2-only cSSXAudio member that UpdateTone calls after StopTone once the tone's sound is over (the PSP UpdateTone has no such call); reads 0x6C74.
 - `D_00445898` (sound, 2026-12-03): the array of AudioTable curves that TABLE_Scale(int, float) indexes (cSSXAudio::CollisionSound uses curve 0).
+
+## Network profile backup (2026-12-03, manager)
+- `D_004C4090` (0xF88 bytes): the character record cBEProfileLib::backupCharProfile saves and restoreCharProfile puts back (the PSP's static cBEProfileLib::BackupCharProfile).
+- `D_004A125C` (signed char, `$gp`-0x1E94): which character of the row that record is.
+- `D_00534A88` (cBEPlayerDB[6]): the players cBENetworkInterface::backupCharProfile saves; restoreCharProfile puts back players 1-5.

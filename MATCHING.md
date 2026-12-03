@@ -11,12 +11,12 @@ Snapshot as of 2026-12-03.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,888 | 58.83% |
+| Matching | 8,892 | 58.86% |
 | Partial | 308 | 2.04% |
-| Not started | 5,911 | 39.13% |
+| Not started | 5,907 | 39.10% |
 | **Total** | **15,107** | |
 
-Code matched: 1,511,912 of 3,330,616 bytes (45.39%).
+Code matched: 1,512,504 of 3,330,616 bytes (45.41%).
 
 ## Per-file summary
 
@@ -230,6 +230,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `animation/animdatabase` | 9 | 0 | 1 | 10 |
+| `be/beintnetwork` | 9 | 0 | 5 | 14 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
@@ -263,7 +264,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 2 | 9 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
-| `be/beintnetwork` | 7 | 0 | 7 | 14 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
 | `input/inputmap` | 7 | 0 | 2 | 9 |
@@ -828,6 +828,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001446E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001530E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00156950` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00156988` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB10` | 1 | 0 | 0 | 1 |
@@ -6720,11 +6722,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00156950`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEProfileLib::backupCharProfile(int)` | Matching | 99.93% | 56 |
 
 ### `_Unknown/func_00156988`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEProfileLib::restoreCharProfile` | Matching | 92.79% | 56 |
 
 ### `_Unknown/func_0015AEC0`
 
@@ -24227,12 +24237,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnetwork`
 
-7 matching, 0 partial, 7 not started (14 total)
+9 matching, 0 partial, 5 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBENetworkInterface::getSyncDataSize(void) const` | Matching | 100.00% | 8 |
+| `cBENetworkInterface::backupCharProfile(int)` | Matching | 100.00% | 168 |
 | `cBENetworkInterface::preInitBE` | Matching | 99.34% | 152 |
+| `cBENetworkInterface::restoreCharProfile(int)` | Matching | 98.72% | 312 |
 | `cBENetworkInterface::submit` | Matching | 98.00% | 200 |
 | `cBENetworkInterface::discard` | Matching | 98.00% | 200 |
 | `cBENetworkInterface::postInitBE` | Matching | 96.67% | 120 |

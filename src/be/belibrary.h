@@ -396,6 +396,10 @@ class cBEProfileLib {
 public:
     // On the PS2 this copies all ten characters of a profile row, starting at this record.
     void copy(const cBEProfileLib* source);
+    // Save one character's record of this profile row, and put it back (PSP names; the PS2 passes the
+    // character to the backup).
+    void backupCharProfile(int character);
+    void restoreCharProfile();
     // Unnamed (see docs/unnamed_symbols.md): calls func_00151600 on all ten characters of a profile row.
     void func_001567B8(int unknown);
     // Unnamed (be/bedbprofile; see docs/unnamed_symbols.md): called per character by func_001567B8.

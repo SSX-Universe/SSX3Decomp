@@ -85,7 +85,35 @@ INCLUDE_ASM("be/beintnetwork", func_0014EBB8);
 
 INCLUDE_ASM("be/beintnetwork", func_0014EBD8);
 
-INCLUDE_ASM("be/beintnetwork", func_0014EBF8);
+INCLUDE_ASM("be/beintnetwork", backupCharProfile__19cBENetworkInterfacei);
+#ifdef SKIP_ASM
+extern cBEPlayerDB D_00534A88[6]; // the players saved by backupCharProfile (see docs/unnamed_symbols.md)
+
+// Saves the player's current character record and every player's settings.
+void cBENetworkInterface::backupCharProfile(int player)
+{
+    cBELibrary::profileLib[player][0].backupCharProfile(cBELibrary::playerDB[player].cCharacterID);
+    for (int i = 0; i < 6; i++) {
+        D_00534A88[i] = cBELibrary::playerDB[i];
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintnetwork", restoreCharProfile__19cBENetworkInterfacei);
+#ifdef SKIP_ASM
+// Puts the saved character record and players back (a client also copies player 1 to player 0 first), and
+// drops the edits in the player and BAGT interfaces.
+void cBENetworkInterface::restoreCharProfile(int player)
+{
+    cBELibrary::profileLib[player][0].restoreCharProfile();
+    if (!networkOpt.bIsHost) {
+        cBELibrary::playerDB[0] = cBELibrary::playerDB[1];
+    }
+    for (int i = 1; i < 6; i++) {
+        cBELibrary::playerDB[i] = D_00534A88[i];
+    }
+    cBE::getBE()->getInterface(kInt_Newplayer)->discard();
+    cBE::getBE()->getInterface(kInt_BAGT)->discard();
+}
+#endif
 
