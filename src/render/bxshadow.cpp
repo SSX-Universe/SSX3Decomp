@@ -23,28 +23,8 @@ INCLUDE_ASM("render/bxshadow", CalculateShadowProjection__13cPlayerShadowRC8t3Ve
 extern float D_004A431C[]; // FLT_MAX: the starting minimum of the bone bounds
 extern float D_004A4320[]; // -FLT_MAX: the starting maximum
 
-// t3vect operators of the PSP build that vector.h doesn't declare.
-static inline float dot(const t3Vector& a, const t3Vector& b)
-{
-    return a.x * b.x + a.y * b.y + a.z * b.z;
-}
-
-static inline t3Vector cross(const t3Vector& a, const t3Vector& b)
-{
-    return t3Vector(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
-}
-
-static inline t3Vector negate(const t3Vector& a)
-{
-    return t3Vector(-a.x, -a.y, -a.z);
-}
-
-static inline bool equal(const t3Vector& a, const t3Vector& b)
-{
-    return a.x == b.x && a.y == b.y && a.z == b.z;
-}
-
-// The matrix times a column vector, in plain floats.
+// The matrix times a column vector, in plain floats. The PSP's t4mat::operator*(const t4vect&) is the VU0 row
+// form in vector.h, so these two stay local (no PSP counterpart found).
 static inline t4Vector transform(const t4Matrix& m, const t4Vector& v)
 {
     t4Vector result;
@@ -76,12 +56,12 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     // The PSP build moves the plane along the normal by a local distance that is always 0 (pos - norm * 0).
     float distance = 0.0f;
     mProjPos = pos - t3Vector(distance, distance, distance);
-    mProjD = dot(negate(mProjNorm), mProjPos);
-    if (equal(mObjUp, mProjNorm) || equal(mObjUp, negate(mProjNorm))) {
+    mProjD = -mProjNorm * mProjPos;
+    if (mObjUp == mProjNorm || mObjUp == -mProjNorm) {
         mObjUp.x += 0.01f;
     }
-    mProjRight = !cross(mObjUp, mProjNorm);
-    mProjUp = !cross(mProjNorm, mProjRight);
+    mProjRight = !(mObjUp % mProjNorm);
+    mProjUp = !(mProjNorm % mProjRight);
 
     mProjMat.Unknown00[0][0] = mProjRight.x;
     mProjMat.Unknown00[0][1] = mProjRight.y;
