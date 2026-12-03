@@ -1556,3 +1556,11 @@ Same instructions and frame; only the registers of the value pointer and the seg
 cAnimFrame::update, getDeriv's sibling (Horner getValue instead of getDeriv; inactive channels keep their value).
 Same instructions and frame; the saved registers of this, the loop counter and the three pointers are assigned
 differently. Tried the declaration orders of seg/val/channel (92.16-94.45%).
+
+## _Unknown/func_00329DC8: `GetMaskBoundBox__C16cRiderSphereTreeR8t4VectorT1` (95.97%)
+
+Same logic (min/max start at +-1e10 with w = 1; the bounding sphere when sphMask is 0, else each masked sphere's
++-radius). Retail keeps one 0x40 frame with the radius vector rebuilt at sp+0x10 for each use and the running
+vector at sp+0; ours uses 0x50 bytes and other slots, and stores the first vector's x/z in the other order. Tried
+separate radius/lo/hi locals (93.34%), one reused temporary with inline radius temporaries (95.97%), and the
+chained assignment in both directions.

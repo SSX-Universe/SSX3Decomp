@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,124 | 60.40% |
-| Partial | 333 | 2.20% |
-| Not started | 5,650 | 37.40% |
+| Partial | 334 | 2.21% |
+| Not started | 5,649 | 37.39% |
 | **Total** | **15,107** | |
 
 Code matched: 1,612,228 of 3,330,616 bytes (48.41%).
@@ -1465,6 +1465,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00327AC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00327B30` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00327BB0` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_00329DC8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F650` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
@@ -17882,7 +17883,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00329DC8`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRiderSphereTree::GetMaskBoundBox(t4Vector &, t4Vector &) const` | Partial | 95.97% | 464 |
 
 ### `_Unknown/func_00329F98`
 
