@@ -80,9 +80,11 @@ void cLensFxMan::ProcessLens(int view)
     mViewInfo.mViewRect = graphics->GetViewportWindow();
     mViewInfo.mViewMat = graphics->UnknownVirtual35();
     graphics->UnknownVirtual30(&mViewInfo.mFOV, &mViewInfo.mZNear, &mViewInfo.mZFar);
-    (mSunHalo[0] + view)->Process(mViewInfo, view);
+    cSunHalo* sun = mSunHalo[0];
+    sun[view].Process(mViewInfo, view);
+    cLightHalo (*lights)[256] = mLightHalo[0];
     for (int i = 0; i < mNumHalo[view]; i++) {
-        mLightHalo[0][view][i].Process(mViewInfo);
+        lights[view][i].Process(mViewInfo);
     }
 }
 #endif
@@ -92,7 +94,8 @@ INCLUDE_ASM("visualfx/lensfx", DrawLens__10cLensFxMani);
 void cLensFxMan::DrawLens(int view)
 {
     if (D_004A3B18) {
-        (mSunHalo[0] + view)->Render(mViewInfo, view);
+        cSunHalo* sun = mSunHalo[0];
+        sun[view].Render(mViewInfo, view);
     }
     beginDrawFrame();
     for (int i = 0; i < mNumHalo[view]; i++) {
