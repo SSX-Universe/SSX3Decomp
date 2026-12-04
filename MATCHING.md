@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,425 | 62.39% |
+| Matching | 9,431 | 62.43% |
 | Partial | 357 | 2.36% |
-| Not started | 5,325 | 35.25% |
+| Not started | 5,319 | 35.21% |
 | **Total** | **15,107** | |
 
-Code matched: 1,694,044 of 3,333,300 bytes (50.82%).
+Code matched: 1,694,380 of 3,333,300 bytes (50.83%).
 
 ## Per-file summary
 
@@ -340,6 +340,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostnode` | 3 | 1 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
+| `realcore/file/cmn/hlafile` | 4 | 0 | 16 | 20 |
+| `realcore/file/cmn/stream` | 4 | 0 | 14 | 18 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
@@ -354,7 +356,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
-| `realcore/file/cmn/hlafile` | 3 | 0 | 17 | 20 |
 | `realcore/std/cmn/ustrcore` | 3 | 0 | 5 | 8 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
@@ -376,6 +377,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecredits` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
+| `realcore/file/cmn/hlsfile` | 2 | 0 | 7 | 9 |
 | `realcore/file/cmn/syncfile` | 2 | 0 | 8 | 10 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
@@ -1924,7 +1926,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `realcore/codec/cmn/unpack` | 1 | 0 | 2 | 3 |
 | `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
-| `realcore/file/cmn/stream` | 1 | 0 | 17 | 18 |
 | `realcore/file/ps2/filesys` | 1 | 0 | 31 | 32 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/mutex2` | 1 | 0 | 3 | 4 |
@@ -26712,10 +26713,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003E1810`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_003E1C00`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -35034,17 +35031,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/hlafile`
 
-3 matching, 0 partial, 17 not started (20 total)
+4 matching, 0 partial, 16 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `newrequestid(REQUESTSTRUCTtag*)` | Matching | 97.92% | 48 |
 | `queuefetch(REQUESTQUEUE*)` | Matching | 95.77% | 104 |
 | `locaterequest(int)` | Matching | 94.00% | 80 |
+| `loadfileclosecallback(int, int, void*)` | Matching | 92.86% | 56 |
 
 ### `realcore/file/cmn/hlsfile`
 
-0 matching, 0 partial, 8 not started (8 total)
+2 matching, 0 partial, 7 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FILE_load` | Matching | 100.00% | 64 |
+| `FILE_loadz` | Matching | 93.75% | 64 |
 
 ### `realcore/file/cmn/loadpack`
 
@@ -35060,11 +35063,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-1 matching, 0 partial, 17 not started (18 total)
+4 matching, 0 partial, 14 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `STREAM_overhead` | Matching | 100.00% | 40 |
+| `func_003E0C58` | Matching | 100.00% | 48 |
+| `func_003E14C8` | Matching | 100.00% | 48 |
+| `func_003E14F8` | Matching | 100.00% | 56 |
 
 ### `realcore/file/cmn/syncfile`
 

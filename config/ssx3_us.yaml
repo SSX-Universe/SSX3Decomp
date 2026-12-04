@@ -5110,8 +5110,7 @@ segments:
       - [0x2e2728, c, _UnknownLib/func_003E1728]  # needs to be sorted
       - [0x2e2798, c, _UnknownLib/func_003E1798]  # needs to be sorted
       - [0x2e27d8, c, _UnknownLib/func_003E17D8]  # needs to be sorted
-      - [0x2e2810, c, _UnknownLib/func_003E1810]  # needs to be sorted
-      - [0x2e28c8, cpp, realcore/file/cmn/hlsfile]
+      - [0x2e2810, cpp, realcore/file/cmn/hlsfile]
       - [0x2e2c00, c, _UnknownLib/func_003E1C00]  # needs to be sorted
       - [0x2e2c98, c, _UnknownLib/func_003E1C98]  # needs to be sorted
       - [0x2e2d00, c, _UnknownLib/func_003E1D00]  # needs to be sorted

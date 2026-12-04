@@ -34,6 +34,11 @@ functions are declared outside the extern "C" block. DirtySock is real C and sta
 
 ## Caveats
 
+Prefer July 17 over the PSP build. July 17 links almost the same library versions as retail (SND V8.03.02;
+retail has V8.03.03), while the PSP build has SND 9.06 and realcore 1.06. July 17's libraries have no asserts
+or symbols, but its `.gnu.linkonce.t` sections name the C++ codec classes' inline functions
+(PS2_SONY_CODEC_INTERNAL, RCMP::DECODER, RCMP::CODEC).
+
 The PS2 libraries are older than the PSP ones (SND 9.06 on the PSP). Function order inside an object often
 differs and some functions were added or removed. Naming by position alone gave wrong names (netgamelink's
 order differs), so check each name against the asm: its callees, the arguments the game passes, tags such as

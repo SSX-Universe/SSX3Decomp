@@ -57,9 +57,11 @@ def main():
         for i, l in enumerate(lines):
             m = seg.match(l)
             if m and int(m.group(2), 16) + DELTA == end:
-                if m.group(3) != kind or ((m.group(4) or "").split() or [""])[0] != unit:
+                if ((m.group(4) or "").split() or [""])[0] != unit:
                     sys.exit(f"--prepend: the segment at 0x{end:08X} is {m.group(3)} {m.group(4)}, not {unit}")
                 nxt_line = i
+                kind = m.group(3)  # joining an existing file keeps its language
+                target = os.path.join(ROOT, "src", unit + "." + kind)
                 break
         if nxt_line is None:
             sys.exit(f"--prepend: no segment starts at 0x{end:08X}")
@@ -69,8 +71,10 @@ def main():
             m = seg.match(l)
             if m:
                 prev = (m.group(3), (m.group(4) or "").split()[0] if m.group(4) else "")
-        if prev != (kind, unit):
+        if prev is None or prev[1] != unit:
             sys.exit(f"--append: the segment before 0x{start:08X} is {prev}, not {unit}")
+        kind = prev[0]  # joining an existing file keeps its language
+        target = os.path.join(ROOT, "src", unit + "." + kind)
     elif not prepend and os.path.exists(target) and open(target).read().strip() not in ("", PLACEHOLDER):
         sys.exit(f"{target} already has content")
     includes, bodies = [], []

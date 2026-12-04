@@ -39,6 +39,11 @@ int FILESYS_completeop(int op);
 // Sets the function called when an operation finishes: callback(op, result, userdata).
 int FILESYS_callbackop(int op, void (*callback)(int, int, void*));
 
+// A function FILESYS_atomic runs on the file system's thread: atom(priority, data).
+typedef int (*FILESYS_ATOM)(int priority, void* data);
+// Runs atom with the file system locked and returns its result.
+int FILESYS_atomic(FILESYS_ATOM atom, int flags, int priority, void* data);
+
 // Fills in *info for a file without going through the async queue. Returns 1 when the file was found.
 int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info);
 

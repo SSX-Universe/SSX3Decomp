@@ -1,5 +1,6 @@
 #include "common.h"
 #include "mutex.h"
+#include "filesys.h"
 
 // An asynchronous load request. Size 0x30. (stream.cpp has a different struct of the same name.)
 struct REQUESTSTRUCTtag {
@@ -84,6 +85,16 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", releaserequest);
 INCLUDE_ASM("realcore/file/cmn/hlafile", finishrequest__FP16REQUESTSTRUCTtag);
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileclosecallback__FiiPv);
+#ifdef SKIP_ASM
+void finishrequest(REQUESTSTRUCTtag* req);
+
+void loadfileclosecallback(int op, int result, void* data)
+{
+    REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
+    FILESYS_completeop(req->fop);
+    finishrequest(req);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", func_003DF0F0);
 
