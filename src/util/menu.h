@@ -569,6 +569,17 @@ public:
     /* 0x670 */ bool Normalize;
 };
 
+// The error message box (PSP name and layout, size 0x17C; the PSP has the instance gErrorMenu). Its destructor
+// is implicit (July 17 has it in .gnu.linkonce.t._$_10cErrorMenu).
+class cErrorMenu : public cMenu {
+public:
+    cErrorMenu();
+
+    /* 0x130 */ cNullMenuItem Error;
+    /* 0x14C */ cSpaceMenuItem Space;
+    /* 0x164 */ cPopMenuItem Ok;
+};
+
 // A graph of draggable points, edited with the stick. Nothing in the game creates one, and its real
 // name isn't known. Size 0x44.
 class cUnknownGraphMenuItem : public cMenuItem {
