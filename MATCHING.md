@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,361 | 61.96% |
+| Matching | 9,363 | 61.98% |
 | Partial | 345 | 2.28% |
-| Not started | 5,401 | 35.75% |
+| Not started | 5,399 | 35.74% |
 | **Total** | **15,107** | |
 
-Code matched: 1,682,084 of 3,330,616 bytes (50.50%).
+Code matched: 1,683,164 of 3,330,616 bytes (50.54%).
 
 ## Per-file summary
 
@@ -1197,6 +1197,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001F10F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F1190` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F1338` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001F14B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F3188` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001F36C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F36D8` | 1 | 0 | 0 | 1 |
@@ -1571,6 +1572,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00327BB0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00328360` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00329DC8` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_00329F98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B620` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F650` | 1 | 0 | 0 | 1 |
@@ -11689,7 +11691,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001F14B0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVStateHUD1P::renderExplodeText(char const *, float, cFont *, float, float)` | Matching | 99.24% | 528 |
 
 ### `_Unknown/func_001F16C0`
 
@@ -18421,7 +18427,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00329F98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRiderSphereTree::IsRiderCollision(cRiderSphereTree const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 552 |
 
 ### `_Unknown/func_0032A1C0`
 
