@@ -98,6 +98,7 @@ int func_002B03B8(const char* name);
 class tUnknownSpeechSys : virtual public cStreamSys {
 public:
     tUnknownSpeechSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode); // func_002B07F8
+    ~tUnknownSpeechSys();
     void func_002B0CE0(); // starts the speech library
     void func_002B0DA0(); // deletes the channels and shuts the speech library down
     void func_002B0E60(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4);

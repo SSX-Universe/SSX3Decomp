@@ -6343,6 +6343,7 @@ func_002B04D8__15cSpeechInstancei = 0x002B04D8; //type:func
 func_002B07C0__15cSpeechInstance = 0x002B07C0; //type:func
 func_002B07E8__15cSpeechInstancei = 0x002B07E8; //type:func
 func_002B07F0__15cSpeechInstancei = 0x002B07F0; //type:func
+_$_17tUnknownSpeechSys = 0x002B0AE8; //type:func
 func_002B0C78__17tUnknownSpeechSys = 0x002B0C78; //type:func
 func_002B0CE0__17tUnknownSpeechSys = 0x002B0CE0; //type:func
 func_002B0DA0__17tUnknownSpeechSys = 0x002B0DA0; //type:func
