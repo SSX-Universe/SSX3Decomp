@@ -250,7 +250,8 @@ public:
     int getEffectTexMap(int effect) const { return m_EffectTexMap[effect]; }
     void setEffectTexMap(int effect, int textureId) { m_EffectTexMap[effect] = textureId; }
 
-    // Retail vtable 0x00493260. Only the slots decompiled code calls are named; the others hold their place.
+    // Retail vtable 0x00493950 (0x00493260 is cPS2GraphicsMan's). Only the slots decompiled code calls are named; the others hold their place.
+    cGraphicsMan(); // PSP name
     virtual ~cGraphicsMan();
     virtual void UnknownVirtual02();
     virtual void UnknownVirtual03();
