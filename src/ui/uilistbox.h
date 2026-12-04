@@ -24,6 +24,7 @@ struct tUIListBox : public tUIBaseObject {
 class cUIListBox : public cUIThing {
 public:
     cUIListBox(cUIScreen* screen, cUIThing* parent);
+    virtual ~cUIListBox();
     virtual void setUIData(tUIBaseObject* data);
     virtual bool onInput(const cUIInput* input);
     virtual void updateLocale();
