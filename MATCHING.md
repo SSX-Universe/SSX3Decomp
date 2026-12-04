@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,328 | 61.75% |
+| Matching | 9,335 | 61.79% |
 | Partial | 345 | 2.28% |
-| Not started | 5,434 | 35.97% |
+| Not started | 5,427 | 35.92% |
 | **Total** | **15,107** | |
 
-Code matched: 1,666,460 of 3,330,616 bytes (50.03%).
+Code matched: 1,667,980 of 3,330,616 bytes (50.08%).
 
 ## Per-file summary
 
@@ -34,7 +34,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racealgorithms` | 107 | 4 | 2 | 113 |
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
 | `sound/ssxSpeech` | 100 | 2 | 0 | 102 |
-| `be/beintreward` | 99 | 1 | 1 | 101 |
+| `be/beintreward` | 100 | 1 | 0 | 101 |
 | `ai/rider` | 86 | 10 | 9 | 105 |
 | `main/gamerender` | 96 | 0 | 0 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
@@ -1041,6 +1041,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DCC40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCC58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCCA8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DCFC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD580` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD840` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD868` | 1 | 0 | 0 | 1 |
@@ -1116,6 +1117,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DF6A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF6E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF750` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DF7C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF878` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF8E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF960` | 1 | 0 | 0 | 1 |
@@ -1359,6 +1361,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00284878` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00284880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002849C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0028FEA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00290B58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00290C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00290F58` | 1 | 0 | 0 | 1 |
@@ -1486,6 +1489,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002F7B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7B78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7BA0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002F7BE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7BF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7C20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7C28` | 1 | 0 | 0 | 1 |
@@ -1558,6 +1562,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0032F708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340B18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00340C20` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003411B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003421A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003422E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
@@ -9194,7 +9200,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DCFC8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::~DeletePersonaMenu(void)` | Matching | 0.00% | 152 |
 
 ### `_Unknown/func_001DD060`
 
@@ -10354,7 +10364,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DF7C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateLobbyMenu::~cFEStateLobbyMenu(void)` | Matching | 95.42% | 96 |
 
 ### `_Unknown/func_001DF828`
 
@@ -14586,7 +14600,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0028FEA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBankSys::~cBankSys(void)` | Matching | 98.39% | 376 |
 
 ### `_Unknown/func_00290018`
 
@@ -17038,7 +17056,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002F7BE0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cReplay::isRecording(void) const` | Matching | 0.00% | 16 |
 
 ### `_Unknown/func_002F7BF0`
 
@@ -18474,7 +18496,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00340C20`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `void nash::Cell::descend<OverlapPatchesAndInstancesCallback>(OverlapPatchesAndInstancesCallback const &) const` | Matching | 0.00% | 416 |
 
 ### `_Unknown/func_00340DC0`
 
@@ -18482,7 +18508,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003411B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `void nash::Cell::descend<SplineCallback>(SplineCallback const &) const` | Matching | 0.00% | 432 |
 
 ### `_Unknown/func_00341368`
 
@@ -25097,7 +25127,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-99 matching, 1 partial, 1 not started (101 total)
+100 matching, 1 partial, 0 not started (101 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25119,6 +25149,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getTotalNumConceptArts(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getTotalNumToys(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getTotalNumVideos(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getTotalNumSongs(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getTotalNumCheatChars(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::countOwnedRewards(int, char const *) const` | Matching | 100.00% | 96 |
 | `cBERewardInterface::getNumOwnedCheatChars(int, int) const` | Matching | 100.00% | 64 |
