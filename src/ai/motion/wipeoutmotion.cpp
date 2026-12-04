@@ -18,6 +18,8 @@
 #include "intersect/bxnash.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "_Unknown/cSurfPropCache.h"
+#include "ai/rideranim.h"
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", __14cWipeoutMotioni);
 #ifdef SKIP_ASM
@@ -120,6 +122,31 @@ void cWipeoutMotion::loseFocus(eMotionState next)
 #endif
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136F30__14cWipeoutMotion);
+#ifdef SKIP_ASM
+// Moves the loose board: its velocity with gravity and a little drag (capped at kph2cps(120)), and its rotation by
+// its spin, which slowly dies away.
+void cWipeoutMotion::func_00136F30()
+{
+    if (!UseBoardOrientation) {
+        return;
+    }
+    float timeStep = TimeWarp * (1.0f / 60.0f);
+    BoardOrientation.P += BoardVelocity * timeStep;
+    BoardVelocity += t4Vector(BoardVelocity.x * -0.2f, BoardVelocity.y * -0.2f, -1800.0f, 0.0f) * timeStep;
+    float speed = ~BoardVelocity;
+    if (speed > 3333.3335f) { // kph2cps(120)
+        BoardVelocity *= 3333.3335f / speed;
+    }
+    BoardAngVelocity *= 1.0f - timeStep * 0.5f;
+    t4Vector step = reinterpret_cast<const tquat&>(BoardOrientation.Q).deriv(BoardAngVelocity) * timeStep;
+    t4Vector& q = BoardOrientation.Q; // tquat::operator+= in the PSP build
+    q.x += step.x;
+    q.y += step.y;
+    q.z += step.z;
+    q.w += step.w;
+    reinterpret_cast<tquat&>(BoardOrientation.Q).normalize();
+}
+#endif
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", func_00137138__14cWipeoutMotion);
 #ifdef SKIP_ASM
@@ -156,7 +183,7 @@ void cWipeoutMotion::func_00137138()
         if (info.Inst) {
             cInstanceNode* node = info.Inst->m_pActiveNode;
             if (node) {
-                node->applyForce(info, bounce * (static_cast<float>(cAppMan::getAppMan()->getTimerHz()) * -0.05f));
+                node->applyForce(info, bounce * (static_cast<float>(SSXApp->getTimerHz()) * -0.05f));
             }
         }
         BoardAngVelocity *= 0.85f;
@@ -174,7 +201,7 @@ void cWipeoutMotion::func_00137138()
         if (info.Inst) {
             cInstanceNode* node = info.Inst->m_pActiveNode;
             if (node) {
-                node->applyForce(info, BoardVelocity * (static_cast<float>(cAppMan::getAppMan()->getTimerHz()) * 0.05f));
+                node->applyForce(info, BoardVelocity * (static_cast<float>(SSXApp->getTimerHz()) * 0.05f));
             }
         }
         BoardVelocity = t4Vector::Zero;
@@ -257,7 +284,7 @@ void cWipeoutMotion::resolveAirMotion()
             if (ground.Inst) {
                 cInstanceNode* node = ground.Inst->m_pActiveNode;
                 if (node) {
-                    node->applyForce(ground, -push * static_cast<float>(cAppMan::getAppMan()->getTimerHz()));
+                    node->applyForce(ground, -push * static_cast<float>(SSXApp->getTimerHz()));
                 }
             }
             float below = (Orientation.P - ground.Ipos) * ground.Inorm;
@@ -284,6 +311,105 @@ void cWipeoutMotion::resolveAirMotion()
 #endif
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", stepGroundMotion__14cWipeoutMotion);
+#ifdef SKIP_ASM
+// Whether a patch with these flags resets the rider (PSP tIntersectInfo::isPatchResetSurface).
+static inline int isPatchResetSurface(short flags)
+{
+    return flags & 2;
+}
+
+// Slides the fallen rider along the ground: spins the body towards the speed, slows the sideways slide by the
+// surface's slip friction (much more when nearly stopped in a slide), applies gravity, then follows the ground or,
+// on losing it, goes airborne. A reset surface resets the rider.
+void cWipeoutMotion::stepGroundMotion()
+{
+    float timeStep = TimeWarp * (1.0f / 60.0f);
+    float angSpeed = ~RiderAngVelocity;
+    float spin = angSpeed + (~Velocity * 0.0125f - angSpeed) * 5.0f * timeStep;
+    if (angSpeed > 0.001f) {
+        RiderAngVelocity *= spin / angSpeed;
+    }
+
+    const tSurfData* surf = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
+    t4Vector relVel = Velocity - GroundVelocity;
+    t4Vector normalPart = GroundNormal * (relVel * GroundNormal);
+    t4Vector slide = relVel - normalPart;
+    float slideSpeed = ~slide;
+    float friction = cfmGraphEval(surf->SlipFriction, slideSpeed * 0.036f) * 3.0f + 1.5f; // cps2kph
+    if (slideSpeed < 1111.1111f) { // kph2cps(40)
+        if (UseBoardOrientation || RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlide ||
+            RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WSlideNoBoard) {
+            float t = 1.0f - slideSpeed * (1.0f / 1111.1111f); // 1 / kph2cps(40)
+            t = t * t;
+            t = t * t;
+            friction = t * 40.0f + (1.0f - t) * friction;
+        }
+    }
+    friction *= bracket(0.0f, GroundNormal.z + 0.3f, 1.0f);
+    if (friction > 1.0f / timeStep) {
+        friction = 1.0f / timeStep;
+    }
+
+    t4Vector gravity = t4Vector::ZAxis * -1800.0f;
+    t4Vector drag = slide * -friction;
+    t4Vector force = gravity + drag;
+    Orientation.P += Velocity * timeStep;
+    Velocity += force * timeStep;
+    float speed = ~Velocity;
+    if (speed > 3333.3335f) { // kph2cps(120)
+        Velocity *= 3333.3335f / speed;
+    }
+    t4Vector heading = !(getFront() + Velocity * (1.0f / 277.77777f)); // 1 / kph2cps(10)
+    alignRiderAxis(GroundNormal, heading, TimeWarp * 2.0f, TimeWarp * deg2rad(380.0f));
+
+    tIntersectInfo info;
+    if (intersectGround(info, GroundNormal) >= 0.0f) {
+        GroundVelocity = info.Ivel;
+        GroundNormal = info.Inorm;
+        SurfaceType = static_cast<eSurfaceType>(info.Stype);
+        SurfacePos = info.Ipos;
+        SnowOffset = (Orientation.P - info.Ipos) * GroundNormal;
+        float depth = AnimModel->ScaleVect.x * surf->PowderDepth3G;
+        float dist = (Orientation.P - info.Ipos) * info.Inorm;
+        if (dist < -depth) {
+            // Too deep: take out the speed into the ground and lift the rider to the powder depth.
+            float groundSpeed = ~info.Ivel;
+            float into = Velocity * info.Inorm;
+            if (into < 0.0f) {
+                Velocity -= info.Inorm * into;
+            }
+            Orientation.P -= info.Inorm * (dist + depth);
+            RiderHandler->func_00111AA0(info.Ipos, info.Inorm, info.Stype, groundSpeed);
+        } else if (dist < 0.0f) {
+            // In the powder: push back out in proportion to the depth.
+            float speed = ~Velocity;
+            Velocity += GroundNormal * (timeStep * (dist * -2700.0f / depth - Velocity * GroundNormal));
+            RiderHandler->func_00111AA0(info.Ipos, info.Inorm, info.Stype, speed);
+        } else if (dist > 10.0f) {
+            float into = Velocity * GroundNormal;
+            if (into < 0.0f) {
+                Velocity -= GroundNormal * into;
+            }
+            AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 3333.3335f); // kph2cps(120)
+            ForceNaturalAir = true;
+        }
+        if (info.Inst) {
+            cInstanceNode* node = info.Inst->m_pActiveNode;
+            if (node) {
+                node->applyForce(info, (relVel - Velocity + GroundVelocity) / timeStep);
+            }
+        }
+        if (SSXApp->getGame()->getSurfPropCache()->getSurfData(static_cast<eSurfaceType>(info.Stype))->IsResetSurface ||
+            (info.Patch && isPatchResetSurface(info.Patch->m_sSurfaceFlags))) {
+            checkForReset(false, eAR_ResetSurface);
+        }
+    } else {
+        AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 3333.3335f); // kph2cps(120)
+        ForceNaturalAir = true;
+    }
+    updateOrientationImplicit();
+}
+#endif
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", resolveGroundMotion__14cWipeoutMotion);
 #ifdef SKIP_ASM
