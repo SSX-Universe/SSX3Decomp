@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F7840", func_003F7840);
+INCLUDE_ASM("_UnknownLib/func_003F7840", _SLoginStepTagFileReadAccountNameProcessCompleteCB);

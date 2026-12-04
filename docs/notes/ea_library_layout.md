@@ -53,3 +53,21 @@ NetGameLinkSend's `'gmlk'`/`'send'`.
 configure.py names objdiff objects by basename (obj/target/<stem>.o), so two units can't share a basename.
 realcore's `system/cmn/exit.cpp` (REAL_restore, REAL_exit) collides with `sce/libkernl/exit` and stays as
 `_UnknownLib` units until configure.py takes full paths.
+
+## SharedFileIO and SharedLogin (Burnout 3 symbols)
+
+Burnout 3's PS2 build has full symbols for EA's `libSharedFileIO.a` and `libSharedLogin.a` (C, unmangled, uses
+`$gp`, so no `-G0`). SSX 3 links an older build of both: the functions are in the same order, and each is the
+same size or slightly smaller.
+
+| PS2 range | B3 object | Unit |
+|---|---|---|
+| 0x3F6C50-0x3F8258 | libSharedLogin.a `/21` (`_SLoginStaticDataStartup` .. `SLoginFileSizeExpectedGet`) | not split yet |
+| 0x3F8258 | libSharedLogin.a `/0` (`LLSLoginSystemDataSetup`, 0x2F8 in both) | not split yet |
+| 0x3F8550-0x3FA708 | libSharedFileIO.a `/0` (`SFIOGetFirstDevice` .. `SFIOGetReservedSize`) | `sharedfileio/sharedfileio` |
+| 0x3FA708-0x3FB300+ | libSharedFileIO.a `/20` (`llSFIO*`) | `sharedfileio/llsharedfileio` |
+
+The B3 archive keeps long member names in its `//` table, so only offsets survive. Offset `/20` means the
+first name is 18 characters long, which fits `SharedFileIO.c.obj`. The `llSFIO` object's file name is a
+guess. `llSFIOGetReservedSize` and `llSFIOValidateSystemData` sit in the asm segment at 0x3FB300 and still need
+to be carved. B3's `libTagFile.a` does not line up with 0x3F5D88-0x3F6C40.

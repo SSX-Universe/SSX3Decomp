@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-04.
+Snapshot as of 2026-12-05.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -1856,7 +1856,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003D3010` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003E5288` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003F5908` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003FB2F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003FD908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410408` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410C10` | 1 | 0 | 0 | 1 |
@@ -1935,6 +1934,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shplongname` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
+| `sharedfileio/llsharedfileio` | 1 | 0 | 8 | 9 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
@@ -23431,14 +23431,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `ProtoAriesUpdate` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_003FB2F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003FB2F8()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_003FD908`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -27676,230 +27668,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003F8258`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8550`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8588`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F85C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F86B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F86F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8710`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8720`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8768`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F87B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F87F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8800`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8838`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8880`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8908`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8968`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F89C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8A08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8A58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8AC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8B28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8B78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8BB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8BE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8C30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8C38`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8EF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F8FF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F9130`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F9208`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F9218`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F9530`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F95E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F9698`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F9818`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F99B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F9B38`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F9C48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F9DC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003F9F00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA040`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA1D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA240`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA360`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA380`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA4F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA6A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA6C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA6E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA708`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA7A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA818`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FA8F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FAE50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FB278`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FB280`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FB2C8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -36452,6 +36220,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `hasAlpha(const void*, int, int)` | Matching | 97.62% | 168 |
 | `decodeRGB(unsigned int*, int, const unsigned char*)` | Partial | 89.13% | 1168 |
 | `decodeAlpha(unsigned int*, int, const unsigned char*, int)` | Partial | 83.12% | 744 |
+
+### `sharedfileio/llsharedfileio`
+
+1 matching, 0 partial, 8 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `llSFIOEnableSharing` | Matching | 100.00% | 8 |
+
+### `sharedfileio/sharedfileio`
+
+0 matching, 0 partial, 48 not started (48 total)
 
 ### `snd/cmn/s3dlow`
 

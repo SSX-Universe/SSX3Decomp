@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F71B8", func_003F71B8);
+INCLUDE_ASM("_UnknownLib/func_003F71B8", _SLoginActionTagFileProcessFailCB);

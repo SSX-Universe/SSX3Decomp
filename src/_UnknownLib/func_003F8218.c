@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F8218", func_003F8218);
+INCLUDE_ASM("_UnknownLib/func_003F8218", SLoginActionPreviousGet);

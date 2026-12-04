@@ -54,7 +54,7 @@ void tUnknownLoginState::func_00265950()
     D_004A33DC = 0;
     D_004A33E4 = 0;
     D_004A5B48.Unknown4 = 0;
-    func_003F7EE0(&D_004A5B48);
+    SLoginInit(&D_004A5B48);
     MEM_fill(D_00537190, 0, 0x40);
     D_004A33D8 = static_cast<cPS2MemCard*>(cMemCard::CreateInstance());
 }
@@ -65,7 +65,7 @@ INCLUDE_ASM("online/sharedloginman", func_002659C0__18tUnknownLoginState);
 void tUnknownLoginState::func_002659C0()
 {
     State = 0;
-    func_003F7F18();
+    SLoginShutdown();
     cMemCard::DeleteInstance(D_004A33D8);
 }
 #endif
@@ -134,7 +134,7 @@ void func_00265A68(tUnknownLoginState* login)
     case 7:
     case 11:
     case 15:
-        login->Unknown4 = func_003F80E0(&status);
+        login->Unknown4 = SLoginProcess(&status);
         if (login->Unknown4 == 0) {
             if (status == 2) {
                 login->State += 1;
@@ -213,7 +213,7 @@ void tUnknownLoginState::func_00265D98()
     Unknown4 = 0;
     D_004A33E0 = 0;
     MEM_fill(D_00536760, 0, 0x24);
-    int result = func_003F8000(D_00536760); // unused; keeping it in a local gives retail's registers
+    int result = SLoginLoadStart(D_00536760); // unused; keeping it in a local gives retail's registers
     State = 3;
 }
 #endif
@@ -264,7 +264,7 @@ int tUnknownLoginState::func_00265E40()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
-    int result = func_003F8048(D_00536760);
+    int result = SLoginSaveStart(D_00536760);
     State = 7;
     return result;
 }
@@ -276,7 +276,7 @@ int tUnknownLoginState::func_00265E80()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
-    int result = func_003F7F48(D_00442A60, D_00536760);
+    int result = SLoginCreateStart(D_00442A60, D_00536760);
     State = 0xB;
     return result;
 }
@@ -288,7 +288,7 @@ int tUnknownLoginState::func_00265EC8()
 {
     Unknown4 = 0;
     D_004A33E0 = 0;
-    int result = func_003F80C0();
+    int result = SLoginDeleteStart();
     State = 0xF;
     return result;
 }
@@ -327,7 +327,7 @@ INCLUDE_ASM("online/sharedloginman", func_00265FB8__FPCcPCv);
 void func_00265FB8(const char* dir, const void* source)
 {
     char converted[0x10];
-    func_003FA1D0(source, converted);
+    SFIOGetDeviceInformation(source, converted);
     MEM_fill(D_00537190, 0, 0x40);
     D_004A33D8->func_002C6810(dir);
     D_004A33D4 = 2;
@@ -339,7 +339,7 @@ INCLUDE_ASM("online/sharedloginman", func_00266010__FPCv);
 int func_00266010(const void* source)
 {
     char text[16];
-    int result = func_003FA1D0(source, text);
+    int result = SFIOGetDeviceInformation(source, text);
     D_004A33D4 = 9;
     return result;
 }
@@ -350,7 +350,7 @@ INCLUDE_ASM("online/sharedloginman", func_00266038__FPCv);
 int func_00266038(const void* source)
 {
     char text[16];
-    int result = func_003FA1D0(source, text);
+    int result = SFIOGetDeviceInformation(source, text);
     D_004A33D4 = 0xA;
     return result;
 }
@@ -361,7 +361,7 @@ INCLUDE_ASM("online/sharedloginman", func_00266060__FPCv);
 void func_00266060(const void* source)
 {
     unsigned char converted[0x10];
-    func_003FA1D0(source, reinterpret_cast<char*>(converted));
+    SFIOGetDeviceInformation(source, reinterpret_cast<char*>(converted));
     D_004A33E4 = 9;
     int device = converted[0];
     D_004A33DC = device;
@@ -375,7 +375,7 @@ INCLUDE_ASM("online/sharedloginman", func_002660A0__FPCv);
 int func_002660A0(const void* source)
 {
     char text[16];
-    int result = func_003FA1D0(source, text);
+    int result = SFIOGetDeviceInformation(source, text);
     D_004A33D4 = 3;
     return result;
 }
@@ -387,7 +387,7 @@ void func_002660C8(const char* first, const char* second, const void* source, in
 {
     char converted[0x10];
     char name[0x50];
-    func_003FA1D0(source, converted);
+    SFIOGetDeviceInformation(source, converted);
     sprintf(name, D_004A33E8, first, second);
     D_004A33D8->func_002C6968(name, size);
     D_004A33D4 = 4;
@@ -409,7 +409,7 @@ void func_00266170(const char* first, int size, const void* source)
 {
     char converted[0x10];
     char name[0x50];
-    func_003FA1D0(source, converted);
+    SFIOGetDeviceInformation(source, converted);
     strcpy(name, first);
     D_004A33D8->func_002C6C50(name, size);
     D_004A33D4 = 0xB;
@@ -422,7 +422,7 @@ void func_002661D8(const char* first, const char* second, const void* source)
 {
     char converted[0x10];
     char name[0x50];
-    func_003FA1D0(source, converted);
+    SFIOGetDeviceInformation(source, converted);
     sprintf(name, D_004A33E8, first, second);
     D_004A33D8->func_002C6CE0(name);
     D_004A33D4 = 0xC;
@@ -435,7 +435,7 @@ void func_00266240(const char* first, const void* source)
 {
     char converted[0x10];
     char name[0x50];
-    func_003FA1D0(source, converted);
+    SFIOGetDeviceInformation(source, converted);
     strcpy(name, first);
     D_004A33D8->func_002C6CE0(name);
     D_004A33D4 = 0xD;
@@ -534,7 +534,7 @@ int func_00266358(int* status, int* value)
         }
         for (int i = 0; i < D_004A33D8->Unknown0054; i++) {
             D_004A33D8->func_002C68C8(i, D_00537190);
-            if (func_003FA360(D_00537190)) {
+            if (SFIOValidateFilename(D_00537190)) {
                 *value = 1;
                 return 0;
             }

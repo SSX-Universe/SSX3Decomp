@@ -19,7 +19,7 @@ extern char D_00537190[]; // 0x40 bytes
 extern int D_004A33E0; // cleared when a request starts
 extern char D_00442A60[];
 extern char D_00442A18[];
-// What the constructor passes to func_003F7EE0; no source name.
+// What the constructor passes to SLoginInit; no source name.
 struct tUnknownLoginConfig {
     /* 0x0 */ const char* Unknown0;
     /* 0x4 */ int Unknown4;
