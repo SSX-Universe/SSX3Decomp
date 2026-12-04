@@ -1612,3 +1612,13 @@ chained assignment in both directions.
   change), a BalanceSec local (91.10%), if-forms of the two min clamps (91.23-92.38%), `0.5f < stick` (no change),
   and computing the pivot before the stick local (no change). Computing ~Velocity before copying Pos into the
   tCollideInfo is retail's order (86.10% -> 90.71%).
+
+## fe/feridermanager: render__15cFERiderManager (95.68%)
+
+- **Best:** 95.68% (`scripts/check_func.py fe/feridermanager render__15cFERiderManager`).
+- **Differs:** same instructions and order; only the registers of the three graphics manager stores differ. Retail
+  keeps 46 in v1, 47 in a2 and m_EffectTexMap[46] in a1; ours puts 46 in a1 and the texture in v1. The argument
+  registers suggest an inlined setter taking the values as parameters. The PSP calls the out-of-line
+  cGraphicsMan::setSpecularTextureId and setRimTextureId, which are out of line on the PS2 too.
+- **Tried:** every order of the three stores (95.43% to 95.68%, the middle one 91.32%), the texture in a local, the
+  constants in locals, no graphics manager local, getEffectTexMap, and a pointer loop over the riders (68.54%).

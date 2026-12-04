@@ -2266,6 +2266,7 @@ getHuman__C15cFERiderManageri = 0x001A0538; //type:func
 getHuman__15cFERiderManageri = 0x001A0548; //type:func
 isHumanVisible__15cFERiderManageri = 0x001A0558; //type:func
 setHumanVisible__15cFERiderManagerib = 0x001A0570; //type:func
+render__15cFERiderManager = 0x001A0598; //type:func
 update__15cFERiderManager = 0x001A0608; //type:func
 func_001A0648__12cFEFlowStatec = 0x001A0648; //type:func
 purge__12cFEFlowState = 0x001A06B0; //type:func
