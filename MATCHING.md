@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,272 | 61.38% |
-| Partial | 337 | 2.23% |
-| Not started | 5,498 | 36.39% |
+| Matching | 9,275 | 61.40% |
+| Partial | 336 | 2.22% |
+| Not started | 5,496 | 36.38% |
 | **Total** | **15,107** | |
 
-Code matched: 1,646,188 of 3,330,616 bytes (49.43%).
+Code matched: 1,647,052 of 3,330,616 bytes (49.45%).
 
 ## Per-file summary
 
@@ -105,8 +105,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `fe/ovstateeventresults` | 25 | 7 | 2 | 34 |
+| `sound/crowdsys` | 31 | 1 | 2 | 34 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
-| `sound/crowdsys` | 30 | 1 | 3 | 34 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
@@ -304,6 +304,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
+| `visualfx/boardtrailfx` | 6 | 0 | 1 | 7 |
 | `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
@@ -322,7 +323,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
 | `visualfx/airstreamer` | 5 | 0 | 0 | 5 |
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
-| `visualfx/boardtrailfx` | 4 | 1 | 2 | 7 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
 | `visualfx/punchfx` | 4 | 1 | 0 | 5 |
 | `visualfx/speedboostfx` | 3 | 2 | 1 | 6 |
@@ -31825,7 +31825,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/crowdsys`
 
-30 matching, 1 partial, 3 not started (34 total)
+31 matching, 1 partial, 2 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31842,6 +31842,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCrowdSys::func_002A7468` | Matching | 100.00% | 528 |
 | `tUnknownCrowdInstance::func_002A68B0(cBankMonitorInstance *, float)` | Matching | 99.98% | 240 |
 | `tUnknownCrowdInstance::func_002A6848` | Matching | 99.96% | 104 |
+| `cCrowdSys::cCrowdSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.53% | 432 |
 | `cCrowdSys::func_002A7040(FileParser &)` | Matching | 99.19% | 640 |
 | `cCrowdSys::func_002A6D78(char const *, char const *, int, int)` | Matching | 99.02% | 448 |
 | `tUnknownCrowdInstance::func_002A64A0(int)` | Matching | 98.99% | 424 |
@@ -33441,15 +33442,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/boardtrailfx`
 
-4 matching, 1 partial, 2 not started (7 total)
+6 matching, 0 partial, 1 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBoardTrailFX::shouldSample(float)` | Matching | 99.98% | 248 |
 | `cBoardTrailFX::reset` | Matching | 99.94% | 400 |
 | `cBoardTrailFX::~cBoardTrailFX(void)` | Matching | 99.51% | 368 |
 | `cBoardTrailFX::cBoardTrailFX(int)` | Matching | 98.81% | 520 |
 | `cBoardTrailFX::shouldPlow` | Matching | 98.64% | 336 |
-| `cBoardTrailFX::shouldSample(float)` | Partial | 92.56% | 248 |
+| `cBoardTrailFX::render` | Matching | 97.74% | 184 |
 
 ### `visualfx/boardwakefx`
 
