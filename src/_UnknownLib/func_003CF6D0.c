@@ -1,3 +1,17 @@
 #include "common.h"
 
 INCLUDE_ASM("_UnknownLib/func_003CF6D0", func_003CF6D0);
+#ifdef SKIP_ASM
+typedef struct Func003CF6D0Obj {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ void* unk1C;
+} Func003CF6D0Obj;
+
+extern void func_003B5E98(void* handle);
+
+void func_003CF6D0(Func003CF6D0Obj* obj) {
+    if (obj->unk1C != 0) {
+        func_003B5E98(obj->unk1C);
+    }
+}
+#endif

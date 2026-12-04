@@ -12,6 +12,8 @@ void SyncDCache(void* start, void* end);
 void FlushCache(int operation);
 void InvalidDCache(void* start, void* end);
 int iSignalSema(int semaId);
+int iWakeupThread(int threadId);
+void ExitDeleteThread(void);
 struct SemaParam {
     int currentCount;
     int maxCount;
