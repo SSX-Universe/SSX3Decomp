@@ -1174,6 +1174,7 @@ getTotalNumTradingCards__C18cBERewardInterface = 0x001572D0; //type:func
 getTotalNumConceptArts__C18cBERewardInterface = 0x001572F0; //type:func
 getTotalNumToys__C18cBERewardInterface = 0x00157310; //type:func
 getTotalNumVideos__C18cBERewardInterface = 0x00157330; //type:func
+getTotalNumSongs__C18cBERewardInterface = 0x00157350; //type:func
 getTotalNumCheatChars__C18cBERewardInterface = 0x00157370; //type:func
 countOwnedRewards__C18cBERewardInterfaceiPCc = 0x00157390; //type:func
 markRewardOwned__C18cBERewardInterfaceiPc = 0x001573F0; //type:func
