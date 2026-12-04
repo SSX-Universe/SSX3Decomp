@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,687 | 64.12% |
-| Partial | 402 | 2.66% |
-| Not started | 5,018 | 33.22% |
+| Matching | 9,714 | 64.30% |
+| Partial | 410 | 2.71% |
+| Not started | 4,983 | 32.98% |
 | **Total** | **15,107** | |
 
-Code matched: 1,710,892 of 3,333,484 bytes (51.32%).
+Code matched: 1,714,772 of 3,333,484 bytes (51.44%).
 
 ## Per-file summary
 
@@ -42,8 +42,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
+| `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
 | `sound/musicsys` | 81 | 1 | 3 | 85 |
-| `render/ps2graphicsman` | 70 | 11 | 49 | 130 |
 | `sound/ssxAudio` | 77 | 3 | 3 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
@@ -70,6 +70,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `render/bxps2tex` | 44 | 4 | 1 | 49 |
+| `sharedfileio/sharedfileio` | 17 | 31 | 0 | 48 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -80,7 +81,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
-| `sharedfileio/sharedfileio` | 17 | 25 | 6 | 48 |
 | `sound/speechsys` | 38 | 3 | 2 | 43 |
 | `tagfile/tagfile` | 32 | 9 | 0 | 41 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
@@ -135,6 +135,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
 | `be/beintbagt` | 20 | 2 | 0 | 22 |
 | `camera/camera` | 19 | 3 | 1 | 23 |
+| `camera/race/allspinchasealgo` | 22 | 0 | 0 | 22 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
@@ -148,6 +149,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/boardpresscontrol` | 18 | 1 | 0 | 19 |
 | `ai/riderevent` | 19 | 0 | 0 | 19 |
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
+| `dirtysock/displist` | 19 | 0 | 0 | 19 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
@@ -158,7 +160,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
 | `bx/appman` | 18 | 0 | 0 | 18 |
-| `camera/race/allspinchasealgo` | 18 | 0 | 4 | 22 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
@@ -218,13 +219,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/lensfx` | 8 | 4 | 1 | 13 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
-| `dirtysock/displist` | 11 | 0 | 8 | 19 |
 | `fe/fereal` | 10 | 1 | 1 | 12 |
 | `fe/feridermanager` | 10 | 1 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
+| `sharedfileio/llsharedfileio` | 8 | 3 | 0 | 11 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
@@ -251,9 +252,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
+| `realcore/system/cmn/printstr` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
-| `sharedfileio/llsharedfileio` | 8 | 1 | 2 | 11 |
 | `sound/asyncsys` | 8 | 1 | 0 | 9 |
 | `sound/audiointerface` | 9 | 0 | 0 | 9 |
 | `ai/dangerman` | 8 | 0 | 0 | 8 |
@@ -392,6 +393,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecredits` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
+| `realcore/file/ps2/filesys` | 2 | 0 | 30 | 32 |
 | `realcore/system/cmn/mutex2` | 2 | 0 | 2 | 4 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
@@ -1065,6 +1067,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DAE20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB2B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB718` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DB778` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DC9D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCA40` | 1 | 0 | 0 | 1 |
@@ -1077,6 +1080,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DCFC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD0C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD2F0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DD440` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD580` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD840` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD868` | 1 | 0 | 0 | 1 |
@@ -1360,6 +1364,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00256BD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002672C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267E18` | 1 | 0 | 0 | 1 |
@@ -1909,6 +1914,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B1258` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B1270` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2360` | 1 | 0 | 0 | 1 |
@@ -2048,7 +2054,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/fencenode` | 1 | 0 | 8 | 9 |
 | `realcore/codec/cmn/unpack` | 1 | 0 | 2 | 3 |
 | `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
-| `realcore/file/ps2/filesys` | 1 | 0 | 31 | 32 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/systask` | 1 | 0 | 3 | 4 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
@@ -9146,7 +9151,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DB778`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `vector<cBXString *, BXAllocator<cBXString *> >::_M_insert_aux(cBXString **, cBXString *const &)` | Matching | 0.00% | 416 |
 
 ### `_Unknown/func_001DB918`
 
@@ -9358,7 +9367,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DD440`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebugLobbyScreen::OnDeclineChallenge>::~ChallengeResponseMenu(void)` | Matching | 0.00% | 128 |
 
 ### `_Unknown/func_001DD508`
 
@@ -13922,7 +13935,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002672C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `vector<cChallenger const *, BXAllocator<cChallenger *> >::_M_insert_aux(cChallenger const **, cChallenger const *const &)` | Matching | 0.00% | 416 |
 
 ### `_Unknown/func_00267468`
 
@@ -23862,7 +23879,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/___Q24RCMP11RCMP_SYSTEM`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::RCMP_SYSTEM::~RCMP_SYSTEM(void)` | Matching | 100.00% | 48 |
 
 ### `_UnknownLib/___Q24RCMP5CODEC`
 
@@ -30004,7 +30025,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/allspinchasealgo`
 
-18 matching, 0 partial, 4 not started (22 total)
+22 matching, 0 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30017,14 +30038,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPOST_RACE_1ChaseAlgorithm::update` | Matching | 99.92% | 736 |
 | `cSPOKEChaseAlgorithm::update` | Matching | 99.90% | 472 |
 | `cPOST_RACE_1ChaseAlgorithm::cPOST_RACE_1ChaseAlgorithm(cRiderCameraTarget *)` | Matching | 99.89% | 392 |
+| `cSPOKEChaseAlgorithm::~cSPOKEChaseAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cSUPERPIPEChaseAlgorithm::~cSUPERPIPEChaseAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cPOST_RACE_1ChaseAlgorithm::~cPOST_RACE_1ChaseAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cSUPERPIPEChaseAlgorithm::update` | Matching | 98.73% | 344 |
 | `cSPOKEChaseAlgorithm::getRiderPosition` | Matching | 97.96% | 200 |
 | `cSUPERPIPEChaseAlgorithm::getIdealTargetPos` | Matching | 97.06% | 136 |
 | `cSUPERPIPEChaseAlgorithm::cSUPERPIPEChaseAlgorithm(t4Vector const &, t4Vector const &)` | Matching | 95.77% | 104 |
+| `cSPOKEChaseAlgorithm::cSPOKEChaseAlgorithm(void)` | Matching | 93.12% | 64 |
+| `cSPOKEChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
 | `cSUPERPIPEChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
 | `cPOST_RACE_1ChaseAlgorithm::getRestDrop` | Matching | 75.00% | 16 |
+| `cSPOKEChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
 | `cSUPERPIPEChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
 
 ### `camera/race/directionchasealgo`
@@ -30526,16 +30551,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/displist`
 
-11 matching, 0 partial, 8 not started (19 total)
+19 matching, 0 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `DispListDestroy` | Matching | 100.00% | 88 |
+| `DispListClear` | Matching | 100.00% | 104 |
+| `DispListAdd` | Matching | 100.00% | 192 |
 | `DispListCount` | Matching | 100.00% | 8 |
 | `DispListShown` | Matching | 100.00% | 8 |
 | `DispListSort` | Matching | 100.00% | 32 |
 | `DispListFilt` | Matching | 100.00% | 32 |
 | `DispListDataSet` | Matching | 100.00% | 8 |
 | `DispListDataGet` | Matching | 100.00% | 8 |
+| `DispListExpand` | Matching | 98.98% | 392 |
+| `DispListOrder` | Matching | 98.78% | 328 |
+| `DispListDel` | Matching | 98.08% | 208 |
+| `DispListSet` | Matching | 97.06% | 136 |
+| `DispListCreate` | Matching | 96.67% | 120 |
 | `DispListIndex` | Matching | 93.75% | 64 |
 | `DispListCompare` | Matching | 92.86% | 56 |
 | `DispListChange` | Matching | 87.50% | 32 |
@@ -34957,11 +34990,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-1 matching, 0 partial, 31 not started (32 total)
+2 matching, 0 partial, 30 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003DE4C8()` | Matching | 100.00% | 8 |
+| `iFILE_delbigclosecallback` | Matching | 91.67% | 48 |
 
 ### `realcore/std/cmn/strconv`
 
@@ -35016,7 +35050,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/printstr`
 
-0 matching, 0 partial, 9 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PRINT_init` | Matching | 100.00% | 256 |
+| `func_003E5C60` | Matching | 100.00% | 24 |
+| `PRINT_vstring` | Matching | 100.00% | 184 |
+| `PRINT_string(const char*, ...)` | Matching | 100.00% | 80 |
+| `func_003E5E38` | Matching | 100.00% | 80 |
+| `PRINT_setdevicestate` | Matching | 96.43% | 112 |
+| `func_003E5E88` | Matching | 96.43% | 112 |
+| `PRINT_setchannelstate` | Matching | 95.00% | 80 |
+| `PRINT_string` | Matching | 94.44% | 72 |
 
 ### `realcore/system/cmn/realexit`
 
@@ -35362,7 +35408,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-70 matching, 11 partial, 49 not started (130 total)
+71 matching, 11 partial, 48 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35384,6 +35430,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::AddProjectiveTexture(t4Vector const &, t4Matrix const &, t4Matrix const &, float, int)` | Matching | 100.00% | 168 |
 | `cPS2GraphicsMan::GetTextureWidth(int)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::GetTextureHeight(int)` | Matching | 100.00% | 48 |
+| `cPS2GraphicsMan::ClipBoundBox(t4Vector const &, t4Vector const &, t4Matrix const &)` | Matching | 100.00% | 88 |
 | `cPS2GraphicsMan::func_0037DEE0(t4Vector const &)` | Matching | 100.00% | 96 |
 | `func_0037E040(const t4Matrix&, unsigned long*&)` | Matching | 100.00% | 88 |
 | `func_0037E098(t4Vector const *, t4Vector const &, t4Vector const *, unsigned long *&)` | Matching | 100.00% | 136 |
@@ -36423,7 +36470,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/llsharedfileio`
 
-8 matching, 1 partial, 2 not started (11 total)
+8 matching, 3 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36435,11 +36482,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `llSFIOMakeSearchName` | Matching | 96.67% | 120 |
 | `llSFIOGetSignatureMethod` | Matching | 91.67% | 48 |
 | `llSFIOValidateSystemData` | Matching | 75.00% | 16 |
+| `llSFIOProcessDelete` | Partial | 69.06% | 1064 |
+| `llSFIOProcessCreate` | Partial | 62.34% | 1368 |
 | `llSFIOCalculateSaveSize` | Partial | 43.94% | 72 |
 
 ### `sharedfileio/sharedfileio`
 
-17 matching, 25 partial, 6 not started (48 total)
+17 matching, 31 partial, 0 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36467,13 +36516,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOCalculateSaveSize` | Matching | 87.50% | 32 |
 | `SFIOGetSignatureMethod` | Matching | 87.50% | 32 |
 | `SFIOGetReservedSize` | Matching | 87.50% | 32 |
+| `_SFIOValidateDelete` | Partial | 87.08% | 104 |
+| `_SFIOValidateOpen` | Partial | 85.54% | 104 |
 | `_SFIOValidateGetFreeSpace` | Partial | 84.93% | 56 |
+| `_SFIOValidateFlush` | Partial | 84.33% | 96 |
 | `_SFIOValidateClose` | Partial | 84.33% | 96 |
 | `SFIORecoverFlushStart` | Partial | 83.89% | 72 |
 | `SFIORecoverCloseStart` | Partial | 83.89% | 72 |
 | `_SFIOProcessRecover` | Partial | 83.69% | 216 |
 | `SFIOCreateStart` | Partial | 83.50% | 416 |
+| `_SFIOValidateCreate` | Partial | 81.20% | 80 |
+| `_SFIOValidateDestroy` | Partial | 81.20% | 80 |
 | `_SFIOValidateFind` | Partial | 79.11% | 72 |
+| `_SFIOValidateSetAttr` | Partial | 79.11% | 72 |
 | `SFIOSeekStart` | Partial | 79.04% | 376 |
 | `SFIOGetNumDevices` | Partial | 77.86% | 56 |
 | `_SFIOValidateUnMount` | Partial | 76.50% | 64 |
