@@ -16,7 +16,7 @@ Snapshot as of 2026-12-04.
 | Not started | 5,392 | 35.69% |
 | **Total** | **15,107** | |
 
-Code matched: 1,684,540 of 3,330,616 bytes (50.58%).
+Code matched: 1,684,540 of 3,330,684 bytes (50.58%).
 
 ## Per-file summary
 
@@ -1911,10 +1911,6 @@ Only files with at least one Matching or Partial function are listed here; files
 ## Full per-file breakdown
 
 Every unit, including ones with no progress yet. Matching and Partial functions are listed individually with their match percentage; Not Started functions are only counted (there's nothing to report per-function until an implementation is attempted).
-
-### `2ADA70`
-
-0 matching, 0 partial, 23 not started (23 total)
 
 ### `2AEDC0`
 
@@ -5876,6 +5872,62 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cVisualEffectsMan::construct` | Matching | 92.14% | 56 |
 
+### `_Unknown/cWScriptCacheEntry_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_getGlobalScripts`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_getMissionScripts`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_getNumGlobalScripts`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_getNumMissionScripts`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_getNumProcessScripts`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_getProcessScripts`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_getWScriptHeaderId`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_getWScriptScript`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_load`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_load_003ACC50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_resolve`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_unload`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptCacheEntry_update`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cWScriptMission_isMission`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -5899,6 +5951,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWScriptProcess::isMission(void) const` | Matching | 0.00% | 8 |
+
+### `_Unknown/cWorldInterface_getHaloRadius`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/checkActiveNode`
 
@@ -23263,6 +23319,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2ChunkResolve::resolveModel(tModelRecord *)` | Matching | 98.21% | 224 |
+
+### `_Unknown/func_003AD188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003AD198`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003AD1A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003AD250`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003AD290`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003ADC18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003ADC48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003ADDA0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003B11E8`
 

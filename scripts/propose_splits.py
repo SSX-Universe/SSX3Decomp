@@ -28,7 +28,7 @@ OUT = os.path.join(ROOT, "docs", "split_proposals.txt")
 DELTA = 0xFF000            # VRAM = file offset + DELTA in the main segment
 GP = 0x004A30F0
 GAME_START = 0x1218        # file offsets: after sce/crt0 ...
-GAME_END = 0x2ADA70        # ... up to the end of world/wscriptcache (libraries follow)
+GAME_END = 0x2AEDC0        # ... up to the end of world/wscriptcache (the RCMP movie library follows)
 
 
 # ---------------------------------------------------------------- names

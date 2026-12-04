@@ -4333,7 +4333,30 @@ segments:
       - [0x2ace40, cpp, _Unknown/func_003ABE40]  # needs to be sorted
       - [0x2acf20, cpp, world/ps2chunkresolve]
       - [0x2ad7c8, cpp, world/wscriptcache]
-      - [0x2ada70, asm]
+      - [0x2ada70, cpp, _Unknown/cWScriptCacheEntry_dtor]  # needs to be sorted
+      - [0x2adad0, cpp, _Unknown/cWScriptCacheEntry_update]  # needs to be sorted
+      - [0x2adbb8, cpp, _Unknown/cWScriptCacheEntry_load]  # needs to be sorted
+      - [0x2adc50, cpp, _Unknown/cWScriptCacheEntry_load_003ACC50]  # needs to be sorted
+      - [0x2adc90, cpp, _Unknown/cWScriptCacheEntry_unload]  # needs to be sorted
+      - [0x2adcd8, cpp, _Unknown/cWScriptCacheEntry_resolve]  # needs to be sorted
+      - [0x2ae120, cpp, _Unknown/cWScriptCacheEntry_getWScriptHeaderId]  # needs to be sorted
+      - [0x2ae188, cpp, _Unknown/func_003AD188]  # needs to be sorted
+      - [0x2ae198, cpp, _Unknown/func_003AD198]  # needs to be sorted
+      - [0x2ae1a8, cpp, _Unknown/func_003AD1A8]  # needs to be sorted
+      - [0x2ae230, cpp, _Unknown/cWorldInterface_getHaloRadius]  # needs to be sorted
+      - [0x2ae250, cpp, _Unknown/func_003AD250]  # needs to be sorted
+      - [0x2ae290, cpp, _Unknown/func_003AD290]  # needs to be sorted
+      - [0x2aec18, cpp, _Unknown/func_003ADC18]  # needs to be sorted
+      - [0x2aec48, cpp, _Unknown/func_003ADC48]  # needs to be sorted
+      - [0x2aec50, cpp, _Unknown/cWScriptCacheEntry_getWScriptScript]  # needs to be sorted
+      - [0x2aec80, cpp, _Unknown/cWScriptCacheEntry_getNumGlobalScripts]  # needs to be sorted
+      - [0x2aecb0, cpp, _Unknown/cWScriptCacheEntry_getGlobalScripts]  # needs to be sorted
+      - [0x2aece0, cpp, _Unknown/cWScriptCacheEntry_getNumProcessScripts]  # needs to be sorted
+      - [0x2aed10, cpp, _Unknown/cWScriptCacheEntry_getProcessScripts]  # needs to be sorted
+      - [0x2aed40, cpp, _Unknown/cWScriptCacheEntry_getNumMissionScripts]  # needs to be sorted
+      - [0x2aed70, cpp, _Unknown/cWScriptCacheEntry_getMissionScripts]  # needs to be sorted
+      - [0x2aeda0, cpp, _Unknown/func_003ADDA0]  # needs to be sorted
+      - [0x2aedc0, asm]  # RCMP movie library (EA)
       - [0x2b21e8, cpp, _Unknown/func_003B11E8]  # needs to be sorted
       - [0x2b21f0, asm]
       - [0x2b3528, cpp, shape/cmn/creates]
