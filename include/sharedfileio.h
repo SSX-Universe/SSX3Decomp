@@ -112,6 +112,8 @@ int SFIOCloseStart(const SFIOFileT* file);
 // devices lists the usable devices (0-7, or 9 for all of them), ended by -1.
 int SFIOInit(const int* devices, const SFIOGameCallbacksT* callbacks, void* context);
 int SFIOShutdown(void);
+void SFIOStringToShiftJIS(const char* string, unsigned short* sjis);
+void SFIOShiftJISToString(const unsigned short* sjis, char* string);
 int SFIOProcess(int* state, unsigned int* size);
 int SFIOGetStorageMediaInfo(SFIOFileT* info);
 int SFIOReadStart(const SFIOFileT* file, void* data, unsigned int size);

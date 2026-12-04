@@ -12,8 +12,8 @@ Snapshot as of 2026-12-05.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,585 | 63.45% |
-| Partial | 398 | 2.63% |
-| Not started | 5,124 | 33.92% |
+| Partial | 400 | 2.65% |
+| Not started | 5,122 | 33.90% |
 | **Total** | **15,107** | |
 
 Code matched: 1,706,788 of 3,333,484 bytes (51.20%).
@@ -80,6 +80,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
+| `sharedfileio/sharedfileio` | 17 | 25 | 6 | 48 |
 | `sound/speechsys` | 38 | 3 | 2 | 43 |
 | `tagfile/tagfile` | 32 | 9 | 0 | 41 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
@@ -87,7 +88,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnewrace` | 39 | 1 | 0 | 40 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
-| `sharedfileio/sharedfileio` | 17 | 23 | 8 | 48 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `visualfx/avalanche` | 37 | 3 | 0 | 40 |
@@ -36224,7 +36224,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/sharedfileio`
 
-17 matching, 23 partial, 8 not started (48 total)
+17 matching, 25 partial, 6 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36242,9 +36242,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOGetDeviceInformation` | Matching | 96.43% | 112 |
 | `SFIODeleteStart` | Partial | 95.29% | 384 |
 | `SFIOOpenStart` | Partial | 95.29% | 384 |
+| `SFIOShiftJISToString` | Partial | 94.75% | 440 |
 | `SFIOInit` | Partial | 93.19% | 792 |
 | `SFIOGetLastDevice` | Matching | 92.86% | 56 |
 | `SFIORecoverUnMountStart` | Partial | 91.61% | 72 |
+| `SFIOStringToShiftJIS` | Partial | 91.47% | 368 |
 | `_SFIOValidateSeekReadWrite` | Partial | 88.94% | 136 |
 | `SFIOValidateFilename` | Matching | 87.50% | 32 |
 | `SFIOCalculateSaveSize` | Matching | 87.50% | 32 |

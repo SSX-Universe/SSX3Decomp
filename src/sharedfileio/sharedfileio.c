@@ -998,8 +998,95 @@ int SFIOValidateFilename(const char* name)
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOStringToShiftJIS);
+#ifdef SKIP_ASM
+// 91.5%: register allocation differs, see docs/problematic_functions.md
+// Converts ASCII to full-width ShiftJIS (stored byte-swapped); ShiftJIS lead bytes 0x81-0x98 pass through.
+void SFIOStringToShiftJIS(const char* string, unsigned short* sjis)
+{
+    // the second byte of the 0x81xx full-width form of each ASCII punctuation character
+    unsigned char punctuation[33] = {
+        0x40, 0x49, 0x68, 0x94, 0x90, 0x93, 0x95, 0x66, 0x69, 0x6A, 0x96, 0x7B, 0x43, 0x7C, 0x44, 0x5E, // ' ' to '/'
+        0x46, 0x47, 0x71, 0x81, 0x72, 0x48, 0x97,                                                       // ':' to '@'
+        0x6D, 0x8F, 0x6E, 0x4F, 0x51, 0x65,                                                             // '[' to '`'
+        0x6F, 0x62, 0x70, 0x50,                                                                         // '{' to '~'
+    };
+    unsigned char i = 0;
+    unsigned short c;
+
+    for (c = *string++; c != 0; c = *string++) {
+        if ((unsigned short)(c - 0x81) < 0x18) {
+            c = (c << 8) + *string++;
+        } else if (c >= 0x7B) {
+            c = punctuation[c - 0x5E] | 0x8100;
+        } else if (c >= 0x61) {
+            c += 0x8220; // 'a' -> 0x8281
+        } else if (c >= 0x5B) {
+            c = punctuation[c - 0x44] | 0x8100;
+        } else if (c >= 0x41) {
+            c += 0x821F; // 'A' -> 0x8260
+        } else if (c >= 0x3A) {
+            c = punctuation[c - 0x2A] | 0x8100;
+        } else if (c >= 0x30) {
+            c += 0x821F; // '0' -> 0x824F
+        } else {
+            c = punctuation[c - 0x20] | 0x8100;
+        }
+        sjis[i] = (c >> 8) | ((c & 0xFF) << 8);
+        i++;
+    }
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOShiftJISToString);
+#ifdef SKIP_ASM
+// 94.8%: register allocation differs, see docs/problematic_functions.md
+// The reverse of SFIOStringToShiftJIS (but '{' to '~' come back as k + 0x7B, as in retail); stops at the first character it can't convert.
+void SFIOShiftJISToString(const unsigned short* sjis, char* string)
+{
+    unsigned char punctuation[33] = {
+        0x40, 0x49, 0x68, 0x94, 0x90, 0x93, 0x95, 0x66, 0x69, 0x6A, 0x96, 0x7B, 0x43, 0x7C, 0x44, 0x5E, // ' ' to '/'
+        0x46, 0x47, 0x71, 0x81, 0x72, 0x48, 0x97,                                                       // ':' to '@'
+        0x6D, 0x8F, 0x6E, 0x4F, 0x51, 0x65,                                                             // '[' to '`'
+        0x6F, 0x62, 0x70, 0x50,                                                                         // '{' to '~'
+    };
+    unsigned char n = 0;
+    unsigned short c;
+    unsigned short k;
+    signed char i;
+
+    for (c = *sjis++; c != 0; c = *sjis++) {
+        c = (c >> 8) | (((c & 0xFF) << 8) & 0xFF00);
+        if ((c & 0x8100) == 0x8100) {
+            for (i = 0; i <= 32; i++) {
+                if (punctuation[i] == (c & 0xFF)) {
+                    k = i;
+                    if (k >= 0x1D) {
+                        string[n++] = k + 0x7B;
+                    } else if (k >= 0x17) {
+                        string[n++] = k + 0x5B;
+                    } else if (k >= 0x10) {
+                        string[n++] = k + 0x3A;
+                    } else {
+                        string[n++] = k + 0x20;
+                    }
+                    break;
+                }
+            }
+        } else if ((c & 0x8200) == 0x8200) {
+            if ((unsigned short)(c - 0x8281) < 26) {
+                string[n++] = c - 0x20;
+            } else if ((unsigned short)(c - 0x8260) < 26) {
+                string[n++] = c - 0x1F;
+            } else if ((unsigned short)(c - 0x824F) < 10) {
+                string[n++] = c - 0x1F;
+            }
+        } else {
+            break;
+        }
+    }
+    string[n] = 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOCalculateSaveSize);
 #ifdef SKIP_ASM
