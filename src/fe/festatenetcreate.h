@@ -189,6 +189,7 @@ public:
 class cFEStateLobbyMenu : public cFEStateNet {
 public:
     cFEStateLobbyMenu(cUIEngine* engine);
+    virtual ~cFEStateLobbyMenu();
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual bool onGainTransition(bool first);
