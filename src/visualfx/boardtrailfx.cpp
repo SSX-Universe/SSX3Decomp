@@ -5,6 +5,8 @@
 #include "ai/riderhandler.h"
 #include "ai/rideranim.h"
 #include "animation/animsequencer.h"
+#include "render/graphicsman.h"
+#include "render/rendertoggles.h"
 
 INCLUDE_ASM("visualfx/boardtrailfx", __13cBoardTrailFXi);
 #ifdef SKIP_ASM
@@ -91,13 +93,14 @@ bool cBoardTrailFX::shouldSample(float cosTurn)
     if (DoForceBoardVisualFXForNIS()) {
         minDist = 30.0f;
     }
-    if (State == 1) {
-        DelaySampling = 2;
-    } else if (!(dist >= minDist || cosTurn < 0.999f)) {
-        return false;
+    if (State == 1 || dist >= minDist || cosTurn < 0.999f) {
+        if (State == 1) {
+            DelaySampling = 2;
+        }
+        LastCen = SurfacePos;
+        return true;
     }
-    LastCen = SurfacePos;
-    return true;
+    return false;
 }
 #endif
 
@@ -144,5 +147,22 @@ bool cBoardTrailFX::shouldPlow()
 
 INCLUDE_ASM("visualfx/boardtrailfx", func_002E8938__13cBoardTrailFX);
 
-INCLUDE_ASM("visualfx/boardtrailfx", func_002EA480__13cBoardTrailFX);
+INCLUDE_ASM("visualfx/boardtrailfx", render__13cBoardTrailFX);
+#ifdef SKIP_ASM
+// Only pushes and pops a draw state on the PS2; the PSP draws the trail here.
+void cBoardTrailFX::render()
+{
+    if (cRenderToggles::m_DisableBoardTrail) {
+        return;
+    }
+    if (cRenderToggles::m_DisableAIBoardTrail && isComputer()) {
+        return;
+    }
+    if (BufLen < 2) {
+        return;
+    }
+    cGraphicsMan::TheGraphicsMan->PushDrawState();
+    cGraphicsMan::TheGraphicsMan->PopDrawState();
+}
+#endif
 
