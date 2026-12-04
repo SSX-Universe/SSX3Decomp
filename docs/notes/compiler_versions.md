@@ -153,10 +153,22 @@ compiler? Every decomp.me EE GCC (2.9-990721 through 3.2-040921, 15 builds) plus
 
 Conclusion: no evidence of a separately compiled EA math library; the game's compiler fits.
 
-## A library built with another compiler (0x3D6498-0x3DBxxx)
+## A library built with SN 1.14 (0x3D6498-0x3DBxxx)
 
 41 functions from 0x3D6498 to 0x3DB9A0 (all still `_UnknownLib/func_*`) save `$ra` with `sq`/`lq` instead of `sd`/`ld`.
-That is how Sony's ee-gcc 2.96 saves registers, not our SN 2.95.3, so this block is probably a precompiled
-library (Sony or middleware) and won't match with the game's compiler. They call only each other, keep their
-state at `$gp` 0x1730-0x174C, and check a magic number 0x01789A34 before setting callbacks. Leave them as asm
-until the library is identified; the small ones that don't save `$ra` (leaf functions) do match.
+They call only each other, keep their state at `$gp` 0x1730-0x174C, and check a magic number 0x01789A34 before
+setting callbacks: probably a precompiled middleware or Sony library linked into the game.
+
+**Tested 2026-12-05:** two test functions were compiled with every EE compiler we have, with `-O2` and each
+driver's own assembler (`ee-gcc -c`):
+
+| Compiler | Saves `$ra` with | `func_003D6748` / `func_003D66C0` / `func_003D8170` | `func_003C93F8` (game-side control) |
+|---|---|---|---|
+| **ee-gcc 2.95.3 SN BUILD 1.14** (`~/ee-compilers/ee-gcc2.95.3-114`) | `sq`/`lq` | **byte-identical** | differs (`sq` instead of `sd`) |
+| ee-gcc 2.95.3 SN BUILD 1.36 (ours) | `sd`/`ld` | differs (`sd`) | **byte-identical** |
+| ee-gcc 2.96-ee-001003-1 (Sony) | `sd`/`ld` | differs | not tried |
+| ee-gcc 3.2-ee-030926 / 3.2-ee-040921 (Sony) | `sd`/`ld` | differs | not tried |
+
+So this block was built with SN ee-gcc 2.95.3 build 1.14, the rest of the game and EA's libraries with 1.36.
+Decompiling it needs a per-unit compiler in configure.py (build 1.14 for these units). Until that exists,
+leave the block as asm; its leaf functions (no `$ra` save) match with either compiler.
