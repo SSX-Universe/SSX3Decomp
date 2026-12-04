@@ -6,6 +6,7 @@
 #include "object/transformmodifier.h"
 #include "animation/animmodel.h"
 #include "bx/replayframe.h"
+#include "intersect/tree.h"
 
 class tInstanceRecord;
 struct tCollideInfo;
@@ -57,9 +58,12 @@ public:
     const t4Matrix* getRootTransform(tInstanceRecord*);
     int getTransformType() const;
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+    // Moves the body and its sphere tree by offset (PSP name).
+    void translateMe(const t4Vector& offset);
 
     /* 0x0D0 */ tInstanceRecord* m_pInstance;
-    /* 0x0D4 */ char Unknown0D4[0x14C]; // SphTree (0xE0)
+    /* 0x0D4 */ char Unknown0D4[0xC];
+    /* 0x0E0 */ bxSphereTree SphTree; // PSP name
     /* 0x220 */ tBoundBox boundbox;
     /* 0x240 */ t4Matrix Transform;
     /* 0x280 */ char Unknown280[0x50];
