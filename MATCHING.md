@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,343 | 61.85% |
-| Partial | 347 | 2.30% |
+| Matching | 9,344 | 61.85% |
+| Partial | 346 | 2.29% |
 | Not started | 5,417 | 35.86% |
 | **Total** | **15,107** | |
 
-Code matched: 1,670,588 of 3,330,616 bytes (50.16%).
+Code matched: 1,671,324 of 3,330,616 bytes (50.18%).
 
 ## Per-file summary
 
@@ -154,7 +154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
-| `camera/race/allspinchasealgo` | 17 | 1 | 0 | 18 |
+| `camera/race/allspinchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
@@ -24238,11 +24238,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateBoundBox(t4Vector *)` | Matching | 99.84% | 2576 |
 | `cRider::updateSplit4` | Matching | 99.68% | 1256 |
 | `cRider::RenderShadow` | Partial | 99.55% | 912 |
+| `cRider::doLegIK(cRider::tLegInfo &, tPose const &, float)` | Partial | 99.52% | 1592 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
-| `cRider::doLegIK(cRider::tLegInfo &, tPose const &, float)` | Partial | 99.43% | 1592 |
+| `cRider::updateSkeleton` | Partial | 99.39% | 2112 |
 | `cRider::cRider(void)` | Matching | 99.39% | 736 |
 | `cRider::func_0011BE88(tUnknownCharBolt **, int)` | Matching | 99.33% | 600 |
-| `cRider::updateSkeleton` | Partial | 99.30% | 2112 |
 | `cRider::GetNISEndPosition` | Matching | 99.29% | 648 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
 | `cRider::updateFinishTest` | Matching | 99.03% | 424 |
@@ -24256,10 +24256,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::parsePartsFromBuf(void *)` | Matching | 98.39% | 248 |
 | `cRider::updateTerminalVelocity` | Partial | 98.22% | 640 |
 | `cRider::putAtDropOffBC` | Matching | 97.98% | 200 |
+| `cRider::alignRiderAxis(t4Vector const &, t4Vector const &, float, float)` | Partial | 97.85% | 1168 |
 | `cRider::putAtStartpoint(int, tPathStartType)` | Matching | 97.83% | 184 |
 | `cRider::updateSplit10` | Matching | 97.80% | 184 |
 | `cRider::updateSplit8` | Matching | 97.62% | 168 |
-| `cRider::alignRiderAxis(t4Vector const &, t4Vector const &, float, float)` | Partial | 97.56% | 1168 |
 | `cRider::updateLegIK` | Matching | 97.38% | 160 |
 | `cRider::estimateFinishScore` | Matching | 97.37% | 152 |
 | `cRider::initAlways` | Partial | 97.15% | 688 |
@@ -25832,7 +25832,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/allspinchasealgo`
 
-17 matching, 1 partial, 0 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25842,9 +25842,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSPOKEChaseAlgorithm::snap(int)` | Matching | 99.99% | 320 |
 | `cSUPERPIPEChaseAlgorithm::snap(int)` | Matching | 99.98% | 176 |
 | `cSPOKEChaseAlgorithm::getDesiredPosition(t4Vector const &)` | Matching | 99.97% | 584 |
+| `cPOST_RACE_1ChaseAlgorithm::update` | Matching | 99.92% | 736 |
 | `cSPOKEChaseAlgorithm::update` | Matching | 99.90% | 472 |
 | `cPOST_RACE_1ChaseAlgorithm::cPOST_RACE_1ChaseAlgorithm(cRiderCameraTarget *)` | Matching | 99.89% | 392 |
-| `cPOST_RACE_1ChaseAlgorithm::update` | Partial | 99.67% | 736 |
 | `cSUPERPIPEChaseAlgorithm::~cSUPERPIPEChaseAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cPOST_RACE_1ChaseAlgorithm::~cPOST_RACE_1ChaseAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cSUPERPIPEChaseAlgorithm::update` | Matching | 98.73% | 344 |
@@ -26013,7 +26013,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::calcPitchHeading(bool)` | Matching | 99.97% | 632 |
 | `cLookAtChaseAlgorithm::updateFOVWithSpeed(cChaseSetup const &, float, float, float, float)` | Matching | 99.92% | 160 |
 | `cLookAtChaseAlgorithm::updateAirCam(cChaseSetup const &, float, float, float, float)` | Matching | 99.74% | 3016 |
-| `cLookAtChaseAlgorithm::updateHalfPipeCam(cChaseSetup const &, float)` | Partial | 99.65% | 3272 |
+| `cLookAtChaseAlgorithm::updateHalfPipeCam(cChaseSetup const &, float)` | Partial | 99.67% | 3272 |
 | `cLookAtChaseAlgorithm::calcPose` | Partial | 99.59% | 1040 |
 | `cLookAtChaseAlgorithm::calcLookVectorFromPitchAndHeading(t4Vector *)` | Matching | 99.57% | 936 |
 | `cChaseAlgorithm::cChaseAlgorithm(void)` | Matching | 99.54% | 96 |
@@ -32508,6 +32508,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::BEAudioModeToAudioMode(unsigned char)` | Matching | 95.45% | 88 |
 | `cSSXAudio::PauseAudio` | Matching | 94.44% | 72 |
 | `cSSXAudio::MixIntToFloat(int, int)` | Matching | 93.69% | 64 |
+| `cSSXAudio::ApplyRMSData` | Partial | 92.89% | 424 |
 | `cSSXAudio::BANKMONITOR_DestroyAll` | Matching | 92.86% | 56 |
 | `cSSXAudio::func_00287520(int)` | Matching | 92.86% | 56 |
 | `cSSXAudio::GetCurrAppliedVolume(eVolumeControl, int)` | Matching | 92.86% | 56 |
@@ -32517,7 +32518,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::IncCurrVolume(eVolumeControl)` | Matching | 91.58% | 48 |
 | `cSSXAudio::DecCurrVolume(eVolumeControl)` | Matching | 91.58% | 48 |
 | `cSSXAudio::CancelRMSData` | Matching | 90.00% | 40 |
-| `cSSXAudio::ApplyRMSData` | Partial | 88.84% | 424 |
 | `cSSXAudio::RiderDeleted(cRider *)` | Matching | 87.50% | 32 |
 | `cSSXAudio::SetAudioUpdateState(eUpdateState)` | Matching | 83.33% | 24 |
 | `cSSXAudio::UnAttachAudioBank(tResourceID, char *)` | Partial | 82.32% | 264 |
