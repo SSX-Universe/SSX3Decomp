@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,420 | 62.36% |
+| Matching | 9,425 | 62.39% |
 | Partial | 357 | 2.36% |
-| Not started | 5,330 | 35.28% |
+| Not started | 5,325 | 35.25% |
 | **Total** | **15,107** | |
 
-Code matched: 1,693,844 of 3,333,300 bytes (50.82%).
+Code matched: 1,694,044 of 3,333,300 bytes (50.82%).
 
 ## Per-file summary
 
@@ -1911,6 +1911,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/dcmpmain` | 1 | 0 | 0 | 1 |
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
+| `dirtysock/dirtylibps2` | 1 | 0 | 1 | 2 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
@@ -1921,6 +1922,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memclass` | 0 | 1 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
+| `realcore/codec/cmn/unpack` | 1 | 0 | 2 | 3 |
 | `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
 | `realcore/file/cmn/stream` | 1 | 0 | 17 | 18 |
 | `realcore/file/ps2/filesys` | 1 | 0 | 31 | 32 |
@@ -1936,6 +1938,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shplongname` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sover` | 1 | 0 | 0 | 1 |
+| `snd/cmn/spktplay` | 1 | 0 | 8 | 9 |
+| `snd/cmn/sstovrhd` | 1 | 0 | 1 | 2 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
@@ -30690,7 +30695,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/dirtylibps2`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `NetTick` | Matching | 87.50% | 32 |
 
 ### `dirtysock/displist`
 
@@ -35017,7 +35026,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/codec/cmn/unpack`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `unpack` | Matching | 87.50% | 32 |
 
 ### `realcore/file/cmn/hlafile`
 
@@ -36555,7 +36568,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sover`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDover` | Matching | 100.00% | 32 |
 
 ### `snd/cmn/spitch`
 
@@ -36563,7 +36580,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/spktplay`
 
-0 matching, 0 partial, 9 not started (9 total)
+1 matching, 0 partial, 8 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPKTPLAY_overhead` | Matching | 100.00% | 48 |
 
 ### `snd/cmn/splysdef`
 
@@ -36607,7 +36628,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sstovrhd`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_overheadtap` | Matching | 92.86% | 56 |
 
 ### `snd/cmn/sstpmult`
 

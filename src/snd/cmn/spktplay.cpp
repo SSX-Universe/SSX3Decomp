@@ -1,6 +1,13 @@
 #include "common.h"
+#include "snd.h"
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_overhead);
+#ifdef SKIP_ASM
+int SNDPKTPLAY_overhead(int channels)
+{
+    return SNDPKTPLAYI_overhead(channels) + SNDPLATFORM_packetoverhead();
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_create);
 

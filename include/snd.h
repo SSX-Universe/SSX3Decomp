@@ -109,7 +109,10 @@ int func_003B6528(int bankHandle);
 int SNDbankheadercopy(void* dest, int bankHandle);
 int SNDbankremove(int handle);
 void SNDplaysetdef(SNDPLAYOPTS* opts);
+int func_003BA6E8(int handle); // negative once the sound has finished (SNDover)
 int SNDover(int handle);
+int SNDPKTPLAY_overhead(int channels);
+int SNDSTRM_overheadtap(int taps, int channels);
 void SND3dpos(int handle, int azimuth, int elevation);
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDvol(int handle, int volume);
@@ -188,6 +191,10 @@ void func_003E2CE0(void* header, const char* name, int index, int* offset, int* 
 #ifdef __cplusplus
 }
 #endif
+
+int SNDPKTPLAYI_overhead(int channels);
+int SNDPLATFORM_packetoverhead();
+int SNDPLATFORM_packetplaycreate(int handle, void* mem);
 
 // The library's internal (...I_) functions are C++-mangled on the PS2, so they're declared outside extern "C".
 void SNDSYSI_init(void* heap, int size, int flags); // sets the sound system up on a heap of size bytes

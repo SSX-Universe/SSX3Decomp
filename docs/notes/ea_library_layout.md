@@ -27,9 +27,10 @@ function whose name occurs in exactly one PSP object). Unnamed functions before 
 last one, stay as one-function `_UnknownLib` units until something places them. Join them to the file with
 `scripts/merge_unknown.py --append` or `--prepend` once their names are known.
 
-A run of C units becomes a `.c` file. If a run holds any C++-mangled function (the SND `...I_` internals and
-the file-static helpers are mangled on the PS2), it becomes a `.cpp` file. Its C functions are then declared
-`extern "C"` in the library's include header (include/snd.h, include/dirtysock.h) once they're decompiled.
+realcore and snd were compiled as C++ (realcore's files are .cpp on the PSP; snd's internals such as
+`SNDPKTPLAYI_overhead__Fi` are mangled even where the file is .c), so all their units are `.cpp`. Their public API
+has C linkage, declared `extern "C"` in the include headers (include/snd.h, include/ustr.h, ...); internal
+functions are declared outside the extern "C" block. DirtySock is real C and stays `.c`.
 
 ## Caveats
 

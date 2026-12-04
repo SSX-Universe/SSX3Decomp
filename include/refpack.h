@@ -10,6 +10,7 @@ extern "C" {
 
 // The unpacked size of packed data, or 0 if it is not packed.
 int unpacksizez(const void* src);
+int unpackz(const void* src, void* dst);
 int unpack(const void* src, void* dst);
 // Stores the unpacked size of packed data in size; returns 0 if it is not packed.
 int sizerefpack(const void* src, int* size);
