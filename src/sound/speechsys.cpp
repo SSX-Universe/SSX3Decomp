@@ -350,7 +350,14 @@ void cSpeechInstance::func_002B07F0(int value)
 
 INCLUDE_ASM("sound/speechsys", func_002B07F8);
 
-INCLUDE_ASM("sound/speechsys", func_002B0AE8);
+INCLUDE_ASM("sound/speechsys", _$_17tUnknownSpeechSys);
+#ifdef SKIP_ASM
+tUnknownSpeechSys::~tUnknownSpeechSys()
+{
+    delete[] mChannels;
+    D_004A37B4 = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B0C78__17tUnknownSpeechSys);
 #ifdef SKIP_ASM
