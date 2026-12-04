@@ -239,6 +239,49 @@ bool func_0038A618(const t3Vector& pos, t4Vector& dir, const tLightRecord* light
 #endif
 
 INCLUDE_ASM("render/irradiance", func_0038A6A8__11cIrradianceRC8t4VectorPC12tLightRecord);
+#ifdef SKIP_ASM
+// Adds a spot or point light as seen from position: its falloff (cWorldLightMan::GetIntensity's, without the RGB
+// intensity) clamped to [0, 5] scales the light's colour, added from the light's direction.
+void cIrradiance::func_0038A6A8(const t4Vector& position, const tLightRecord* light)
+{
+    t4Vector dir;
+    float cosAngle;
+    float invDistance;
+    float distance;
+    switch (light->m_eLightType) {
+    case eNEWLight_Directional:
+        break;
+    case eNEWLight_Spot:
+        if (func_0038A530(reinterpret_cast<const t3Vector&>(position), dir, light, &distance, &invDistance, &cosAngle)) {
+            if (cosAngle >= light->Unknown60) {
+                float distanceScale = cGraphicsMan::adjustDistanceIntensity(light->m_fMaxDistance, distance);
+                float intensity = cGraphicsMan::getIntensityInv(invDistance, light->m_cDecayRate) *
+                                  light->m_fIntensity * distanceScale;
+                if (cosAngle >= light->Unknown5C) {
+                    intensity *= cGraphicsMan::calcLightPowf(cosAngle, light->m_cDropOff);
+                } else {
+                    intensity *= cGraphicsMan::calcLightPowf(light->Unknown5C, light->m_cDropOff);
+                    intensity *= (cosAngle - light->Unknown60) / (light->Unknown5C - light->Unknown60);
+                }
+                intensity = bracket(0.0f, intensity, 5.0f);
+                func_00389520(dir, light->m_fvColor * intensity);
+            }
+        }
+        break;
+    case eNEWLight_Point:
+        if (func_0038A618(reinterpret_cast<const t3Vector&>(position), dir, light, &distance, &invDistance)) {
+            float distanceScale = cGraphicsMan::adjustDistanceIntensity(light->m_fMaxDistance, distance);
+            float intensity = cGraphicsMan::getIntensityInv(invDistance, light->m_cDecayRate);
+            intensity = intensity * light->m_fIntensity * distanceScale;
+            intensity = bracket(0.0f, intensity, 5.0f);
+            func_00389520(dir, light->m_fvColor * intensity);
+        }
+        break;
+    case eNEWLight_Ambient:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/irradiance", Get__19cIrradianceDataBasei);
 #ifdef SKIP_ASM
