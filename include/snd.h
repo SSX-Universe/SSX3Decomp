@@ -85,7 +85,6 @@ void func_003B4DD8(tUnknownSoundSysOptions* options);
 void func_003B4FC0(tUnknownSoundSysOptions* options);
 void func_003BC930();
 void func_003B5478();
-void func_003B5158(void* heap, int size, int unknown);
 void SNDSYS_restore();
 void func_003B5B20(int low, int high); // limits where loads may go; (-1, top) is everything below top
 int func_003B5B68(int* base);          // returns the memory's size and stores its base address
@@ -189,5 +188,8 @@ void func_003E2CE0(void* header, const char* name, int index, int* offset, int* 
 #ifdef __cplusplus
 }
 #endif
+
+// The library's internal (...I_) functions are C++-mangled on the PS2, so they're declared outside extern "C".
+void SNDSYSI_init(void* heap, int size, int flags); // sets the sound system up on a heap of size bytes
 
 #endif /* SND_H */

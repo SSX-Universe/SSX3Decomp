@@ -1842,7 +1842,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003D16C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003D16E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003D3010` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003DE4C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003E5288` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003F5908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003FB2F8` | 1 | 0 | 0 | 1 |
@@ -1906,6 +1905,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memclass` | 0 | 1 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
+| `realcore/file/ps2/filesys` | 1 | 0 | 31 | 32 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
@@ -23395,14 +23395,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_003D3010()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_003DE4C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DE4C8()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_003E5288`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -23827,50 +23819,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `usprintf(unsigned short*, const char*, ...)` | Matching | 100.00% | 168 |
 
-### `_UnknownLib/ASYNCFILE_cancel`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/ASYNCFILE_getstatus`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/ASYNCFILE_init`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/ASYNCFILE_load`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/ASYNCFILE_loadat`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/ASYNCFILE_release`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/ASYNCFILE_restore`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/BIG_debuginfo`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/BIG_locateentryz`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/BIG_sizeofheader`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/BIG_typeofheader`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/DispListAdd`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -23943,143 +23891,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/FILESYS_addbig`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_addbigsync`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_atomic`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_bypassqueuefileinfo`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_callbackop`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_cancelop`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_close`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_closesync`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_completeop`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_delbig`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_delbigsync`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_exists`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_existssync`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_init`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_initadr`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_open`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_opensync`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_opstatus`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_overhead`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_priorityop`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_read`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_readsync`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_restore`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_waitop`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILESYS_writesync`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILE_load`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILE_loadat`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILE_loadatz`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILE_loadpack`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/FILE_loadpackat`
 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/FILE_loadpackatz`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILE_loadpackz`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILE_loadsize`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILE_loadsizez`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/FILE_loadz`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -24091,107 +23907,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/MEM_clear`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/MEM_fill`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/MEM_move`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/MUTEX_create`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/MUTEX_destroy`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/MUTEX_lock`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/MUTEX_unlock`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetCompare`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetConnConnect`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetConnDisconnect`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/NetConnElapsed`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/NetConnIdle`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetConnIdleAdd`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetConnIdleDel`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetConnMAC`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetConnQuery`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetConnShutdown`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/NetConnSleep`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetConnStartup`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetConnStatus`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetGameLinkDestroy`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetGameUtilConnect`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetGameUtilCreate`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetGameUtilDestroy`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/NetTick`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/PRINT_init`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -24200,26 +23920,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/PRINT_movedevice`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/PRINT_setchannelstate`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/PRINT_setdevicestate`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/PRINT_string`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/PRINT_string_003E5D78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/PRINT_vstring`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -24295,10 +23995,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/REAL_abortmessage`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/REAL_exit`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -24311,43 +24007,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/RealFile_decbufferusage`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SND3dpos`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDI_midigetseqindex`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDMIDI_azimuth`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDMIDI_pitchmult`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDMIDI_play`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/SNDPKTPLAYI_overhead`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDPKTPLAY_create`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDPKTPLAY_overhead`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDPKTPLAY_stop`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -24359,219 +24019,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/SNDSTRM_overhead`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDSTRM_overheadtap`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDSTRM_pitchmult`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDSTRM_purge`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDSTRM_requeststatus`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDSTRM_setazimuth`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDSYS_add100hzclient`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDSYS_entercritical`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDSYS_leavecritical`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDSYS_remove100hzclient`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDSYS_restore`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDautovol`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDbankadd`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDbankheadercopy`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDbankremove`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDmastervol`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDover`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDpitchmult`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDplaysetdef`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDseqautovol`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDseqpause`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDseqresume`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDseqstatus`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDseqstop`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDseqvol`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDstop`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SNDvol`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/STREAM_cancelrequest`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/STREAM_create`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/STREAM_destroy`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/STREAM_get`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/STREAM_isendofstream`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/STREAM_kill`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/STREAM_overhead`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/STREAM_queuefile`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/STREAM_release`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SYNCTASK_add`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SYNCTASK_del`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/SYNCTASK_init`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SYNCTASK_run`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/SYSTEM_abortmessage`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/THREAD_iscurrent`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/THREAD_yield`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/THREAD_yieldticks`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/TIMER_waitticks`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/USTR_compare`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/USTR_copy`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/USTR_copycstr`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/USTR_length`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/USTR_ncompare`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/USTR_ncopy`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/USTR_strcpyA`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/USTR_strcpyW`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/USTR_vsprintf`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -25028,50 +24476,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003B8D30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B8DE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B8EE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B8F78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B9140`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B91E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B93C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B94B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B96B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B97D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B9880`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B98C0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -25776,30 +25180,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003C6580`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003C6760`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003C6AB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003C6C28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003C6C98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003C6CC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003C6CE0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -27299,14 +26679,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003DBCD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DBD18`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_003DBED0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -27327,50 +26699,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003DC9F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DCF10`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DCF40`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DD720`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DD7E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DD878`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DDA10`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DDC00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DDE50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DDE78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DDF80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_003DE910`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -27384,70 +26712,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003DEA48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DECF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DF028`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DF0B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DF0F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DF2C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DF3C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DF808`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003DF8E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E0948`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E0AD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E0B28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E0BF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E0C58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E0D80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E14C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E14F8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -27484,14 +26748,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003E1810`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E1948`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E1AD0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -27536,10 +26792,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003E2490`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2740`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -27739,10 +26991,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003E5008`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_003E5018`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -27795,18 +27043,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003E5C60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E5E38`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E5E88`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_003E5F48`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -27835,31 +27071,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003E6878`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E6958`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E6A70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E6B10`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E6C80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_003E6D78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E6ED8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -28843,35 +28055,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/iFILESYS_CommandCompleteCallback`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/iFILESYS_ExecCommand`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/iFILE_addbigreadcallback`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/inbetween`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/loadfilesizecallback`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/locaterequest`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/locaterequest_003DFDD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/newrequestid`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -28887,23 +28075,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/queueadd`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/queuefetch`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/queuerequest`
 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/readcallback`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/releaserequest`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -28919,27 +28095,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/sizerefpack`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/startnextrequest`
 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/syncblockio`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/unpack`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/unpacksizez`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/unpackz`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -31560,6 +30720,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 4 not started (4 total)
 
+### `dirtysock/dirtylibps2`
+
+0 matching, 0 partial, 2 not started (2 total)
+
 ### `dirtysock/lobbycheat`
 
 0 matching, 0 partial, 4 not started (4 total)
@@ -31571,6 +30735,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `dirtysock/lobbyutf8`
 
 0 matching, 0 partial, 11 not started (11 total)
+
+### `dirtysock/netconn`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `dirtysock/netconnps2`
+
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `dirtysock/protoname-e`
 
@@ -34779,6 +33951,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SSX_VD_PS2_SINGLE_BUFFERD::operator new [](unsigned int, void *)` | Matching | 0.00% | 8 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::operator delete [](void *, void *)` | Matching | 0.00% | 8 |
 
+### `netgame/netgamelink`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `netgame/netgameutil`
+
+0 matching, 0 partial, 4 not started (4 total)
+
 ### `network/commchannel`
 
 4 matching, 0 partial, 0 not started (4 total)
@@ -35844,6 +35024,94 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTrackPath::getFinishLineParam` | Matching | 100.00% | 72 |
 | `cTrackPath::isForkInPath(float, float)` | Matching | 96.88% | 128 |
 | `cTrackPath::getEventsInRange(float, float, tPathEventNode *, int)` | Matching | 90.00% | 40 |
+
+### `realcore/codec/cmn/refsize`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `realcore/codec/cmn/unpack`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `realcore/file/cmn/hlafile`
+
+0 matching, 0 partial, 20 not started (20 total)
+
+### `realcore/file/cmn/hlsfile`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `realcore/file/cmn/loadpack`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `realcore/file/cmn/locatbig`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `realcore/file/cmn/stream`
+
+0 matching, 0 partial, 18 not started (18 total)
+
+### `realcore/file/cmn/syncfile`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `realcore/file/ps2/filesys`
+
+1 matching, 0 partial, 31 not started (32 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DE4C8()` | Matching | 100.00% | 8 |
+
+### `realcore/std/cmn/strconv`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `realcore/std/cmn/ustrcore`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `realcore/std/cmn/ustrspf`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `realcore/system/cmn/abortmsg`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `realcore/system/cmn/memclear`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `realcore/system/cmn/memfill`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `realcore/system/cmn/memmove`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `realcore/system/cmn/mutex2`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `realcore/system/cmn/printstr`
+
+0 matching, 0 partial, 9 not started (9 total)
+
+### `realcore/system/cmn/systask`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `realcore/system/cmn/timer`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `realcore/system/ps2/threads`
+
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `render/2drender`
 
@@ -37221,6 +36489,122 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `hasAlpha(const void*, int, int)` | Matching | 97.62% | 168 |
 | `decodeRGB(unsigned int*, int, const unsigned char*)` | Partial | 89.13% | 1168 |
 | `decodeAlpha(unsigned int*, int, const unsigned char*, int)` | Partial | 83.12% | 744 |
+
+### `snd/cmn/s3dlow`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sautovol`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbadd`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbhdrcpy`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbremove`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sclnt100`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/smasterv`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/smidaz`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/smidi`
+
+0 matching, 0 partial, 13 not started (13 total)
+
+### `snd/cmn/smidplay`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/smidptch`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sover`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/spitch`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/spktplay`
+
+0 matching, 0 partial, 9 not started (9 total)
+
+### `snd/cmn/splysdef`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sseqavol`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sseqpaus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sseqres`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sseqstat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sseqvol`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sserver`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/sst`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sst3dpos`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstop`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstovrhd`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/sstpmult`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstrstat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/ssysinit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/svol`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `sound/asyncsys`
 

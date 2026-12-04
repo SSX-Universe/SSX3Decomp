@@ -32,7 +32,7 @@ int cDSockChannel::readPacket(void* data, int size)
 {
     unsigned char packet[0x104];
     if (mState == 2) {
-        while (func_003E6B10(mGameLink, packet, 1) > 0) {
+        while (NetGameLinkRecv(mGameLink, packet, 1) > 0) {
             if (packet[2] == 5) {
                 if (packet[3] != 0 && packet[3] <= size) {
                     MEM_copy(data, &packet[4], packet[3]);
@@ -62,7 +62,7 @@ int cDSockChannel::writePacket(const void* data, int size)
     packet[2] = 5;
     packet[3] = size;
     MEM_copy(&packet[4], data, size);
-    if (func_003E6C80(mGameLink, packet, 1) > 0) {
+    if (NetGameLinkSend(mGameLink, packet, 1) > 0) {
         return 1;
     }
     return 0;

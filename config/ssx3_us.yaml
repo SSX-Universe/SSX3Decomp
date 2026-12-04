@@ -4400,16 +4400,14 @@ segments:
       - [0x2b5458, cpp, shape/cmn/shpmemalloc]
       - [0x2b5478, cpp, shape/cmn/shpclone]
       - [0x2b5708, cpp, shape/cmn/shpisclut]
-      - [0x2b5740, c, _UnknownLib/unpackz]  # needs to be sorted
-      - [0x2b57f8, c, _UnknownLib/unpack]  # needs to be sorted
-      - [0x2b5818, c, _UnknownLib/unpacksizez]  # needs to be sorted
+      - [0x2b5740, c, realcore/codec/cmn/unpack]
       - [0x2b59b0, c, _UnknownLib/func_003B49B0]  # needs to be sorted
       - [0x2b59d0, cpp, _UnknownLib/REF_decode]  # needs to be sorted
-      - [0x2b5d00, c, _UnknownLib/sizerefpack]  # needs to be sorted
+      - [0x2b5d00, c, realcore/codec/cmn/refsize]
       - [0x2b5dd8, c, _UnknownLib/func_003B4DD8]  # needs to be sorted
       - [0x2b5fc0, c, _UnknownLib/func_003B4FC0]  # needs to be sorted
-      - [0x2b6158, c, _UnknownLib/func_003B5158]  # needs to be sorted
-      - [0x2b6320, c, _UnknownLib/SNDSYS_restore]  # needs to be sorted
+      - [0x2b6158, cpp, _UnknownLib/func_003B5158]  # needs to be sorted
+      - [0x2b6320, c, snd/cmn/ssysinit]
       - [0x2b6440, c, _UnknownLib/func_003B5440]  # needs to be sorted
       - [0x2b6450, c, _UnknownLib/func_003B5450]  # needs to be sorted
       - [0x2b6470, cpp, _Unknown/func_003B5470]  # needs to be sorted
@@ -4419,10 +4417,8 @@ segments:
       - [0x2b65f0, c, _UnknownLib/func_003B55F0]  # needs to be sorted
       - [0x2b6860, c, _UnknownLib/func_003B5860]  # needs to be sorted
       - [0x2b6880, c, _UnknownLib/func_003B5880]  # needs to be sorted
-      - [0x2b68a0, c, _UnknownLib/SNDSYS_entercritical]  # needs to be sorted
-      - [0x2b68d8, c, _UnknownLib/SNDSYS_leavecritical]  # needs to be sorted
-      - [0x2b6910, c, _UnknownLib/SNDSYS_add100hzclient]  # needs to be sorted
-      - [0x2b6948, c, _UnknownLib/SNDSYS_remove100hzclient]  # needs to be sorted
+      - [0x2b68a0, c, snd/cmn/sserver]
+      - [0x2b6910, c, snd/cmn/sclnt100]
       - [0x2b6a28, c, _UnknownLib/func_003B5A28]  # needs to be sorted
       - [0x2b6a60, c, _UnknownLib/func_003B5A60]  # needs to be sorted
       - [0x2b6b20, c, _UnknownLib/func_003B5B20]  # needs to be sorted
@@ -4434,11 +4430,11 @@ segments:
       - [0x2b6e98, c, _UnknownLib/func_003B5E98]  # needs to be sorted
       - [0x2b6f60, c, _UnknownLib/func_003B5F60]  # needs to be sorted
       - [0x2b6f98, c, _UnknownLib/func_003B5F98]  # needs to be sorted
-      - [0x2b7098, c, _UnknownLib/SNDbankadd]  # needs to be sorted
-      - [0x2b7300, c, _UnknownLib/SNDbankremove]  # needs to be sorted
+      - [0x2b7098, c, snd/cmn/sbadd]
+      - [0x2b7300, c, snd/cmn/sbremove]
       - [0x2b74d8, c, _UnknownLib/func_003B64D8]  # needs to be sorted
       - [0x2b7528, c, _UnknownLib/func_003B6528]  # needs to be sorted
-      - [0x2b7548, c, _UnknownLib/SNDbankheadercopy]  # needs to be sorted
+      - [0x2b7548, c, snd/cmn/sbhdrcpy]
       - [0x2b75d0, c, _UnknownLib/func_003B65D0]  # needs to be sorted
       - [0x2b7670, c, _UnknownLib/func_003B6670]  # needs to be sorted
       - [0x2b7788, c, _UnknownLib/func_003B6788]  # needs to be sorted
@@ -4461,12 +4457,11 @@ segments:
       - [0x2b8818, c, _UnknownLib/func_003B7818]  # needs to be sorted
       - [0x2b8838, c, _UnknownLib/func_003B7838]  # needs to be sorted
       - [0x2b88d8, c, _UnknownLib/func_003B78D8]  # needs to be sorted
-      - [0x2b88f8, c, _UnknownLib/SNDSTRM_purge]  # needs to be sorted
+      - [0x2b88f8, c, snd/cmn/sst]
       - [0x2b8a70, c, _UnknownLib/func_003B7A70]  # needs to be sorted
-      - [0x2b8ac8, c, _UnknownLib/SNDSTRM_overheadtap]  # needs to be sorted
-      - [0x2b8b00, c, _UnknownLib/SNDSTRM_overhead]  # needs to be sorted
+      - [0x2b8ac8, c, snd/cmn/sstovrhd]
       - [0x2b8b48, c, _UnknownLib/func_003B7B48]  # needs to be sorted
-      - [0x2b8c40, c, _UnknownLib/SNDSTRM_requeststatus]  # needs to be sorted
+      - [0x2b8c40, c, snd/cmn/sstrstat]
       - [0x2b8d80, c, _UnknownLib/func_003B7D80]  # needs to be sorted
       - [0x2b8de8, c, _UnknownLib/func_003B7DE8]  # needs to be sorted
       - [0x2b8e10, c, _UnknownLib/func_003B7E10]  # needs to be sorted
@@ -4474,56 +4469,44 @@ segments:
       - [0x2b8e70, c, _UnknownLib/func_003B7E70]  # needs to be sorted
       - [0x2b8eb0, c, _UnknownLib/func_003B7EB0]  # needs to be sorted
       - [0x2b8f18, c, _UnknownLib/func_003B7F18]  # needs to be sorted
-      - [0x2b8f60, c, _UnknownLib/SNDSTRM_setazimuth]  # needs to be sorted
-      - [0x2b8fb8, c, _UnknownLib/SNDSTRM_pitchmult]  # needs to be sorted
+      - [0x2b8f60, c, snd/cmn/sst3dpos]
+      - [0x2b8fb8, c, snd/cmn/sstpmult]
       - [0x2b9010, c, _UnknownLib/func_003B8010]  # needs to be sorted
       - [0x2b9050, c, _UnknownLib/func_003B8050]  # needs to be sorted
       - [0x2b90a0, c, _UnknownLib/func_003B80A0]  # needs to be sorted
       - [0x2b90e0, c, _UnknownLib/func_003B80E0]  # needs to be sorted
       - [0x2b9120, c, _UnknownLib/func_003B8120]  # needs to be sorted
-      - [0x2b9160, c, _UnknownLib/SNDmastervol]  # needs to be sorted
+      - [0x2b9160, c, snd/cmn/smasterv]
       - [0x2b9218, c, _UnknownLib/func_003B8218]  # needs to be sorted
       - [0x2b9290, c, _UnknownLib/func_003B8290]  # needs to be sorted
       - [0x2b92b8, c, _UnknownLib/func_003B82B8]  # needs to be sorted
       - [0x2b93a0, c, _UnknownLib/func_003B83A0]  # needs to be sorted
       - [0x2b94e0, c, _UnknownLib/func_003B84E0]  # needs to be sorted
-      - [0x2b9530, c, _UnknownLib/SNDautovol]  # needs to be sorted
-      - [0x2b95f0, c, _UnknownLib/SNDvol]  # needs to be sorted
+      - [0x2b9530, c, snd/cmn/sautovol]
+      - [0x2b95f0, c, snd/cmn/svol]
       - [0x2b96c0, c, _UnknownLib/func_003B86C0]  # needs to be sorted
       - [0x2b9700, c, _UnknownLib/func_003B8700]  # needs to be sorted
-      - [0x2b9790, c, _UnknownLib/SNDpitchmult]  # needs to be sorted
+      - [0x2b9790, c, snd/cmn/spitch]
       - [0x2b9838, c, _UnknownLib/func_003B8838]  # needs to be sorted
       - [0x2b98c8, c, _UnknownLib/func_003B88C8]  # needs to be sorted
       - [0x2b9978, c, _UnknownLib/func_003B8978]  # needs to be sorted
-      - [0x2b99e0, c, _UnknownLib/SNDstop]  # needs to be sorted
+      - [0x2b99e0, c, snd/cmn/sstop]
       - [0x2b9a38, c, _UnknownLib/func_003B8A38]  # needs to be sorted
-      - [0x2b9ab8, c, _UnknownLib/SNDover]  # needs to be sorted
+      - [0x2b9ab8, c, snd/cmn/sover]
       - [0x2b9ad8, c, _UnknownLib/func_003B8AD8]  # needs to be sorted
-      - [0x2b9c00, c, _UnknownLib/SND3dpos]  # needs to be sorted
+      - [0x2b9c00, c, snd/cmn/s3dlow]
       - [0x2b9cc8, c, _UnknownLib/func_003B8CC8]  # needs to be sorted
       - [0x2b9d30, c, _UnknownLib/func_003B8D30]  # needs to be sorted
-      - [0x2b9d98, c, _UnknownLib/SNDI_midigetseqindex]  # needs to be sorted
-      - [0x2b9de8, c, _UnknownLib/func_003B8DE8]  # needs to be sorted
-      - [0x2b9ee8, c, _UnknownLib/func_003B8EE8]  # needs to be sorted
-      - [0x2b9f78, c, _UnknownLib/func_003B8F78]  # needs to be sorted
-      - [0x2ba140, c, _UnknownLib/func_003B9140]  # needs to be sorted
-      - [0x2ba1e0, c, _UnknownLib/func_003B91E0]  # needs to be sorted
-      - [0x2ba3c8, c, _UnknownLib/func_003B93C8]  # needs to be sorted
-      - [0x2ba4b0, c, _UnknownLib/func_003B94B0]  # needs to be sorted
-      - [0x2ba6b8, c, _UnknownLib/func_003B96B8]  # needs to be sorted
-      - [0x2ba7d8, c, _UnknownLib/func_003B97D8]  # needs to be sorted
-      - [0x2ba880, c, _UnknownLib/func_003B9880]  # needs to be sorted
-      - [0x2ba8c0, c, _UnknownLib/func_003B98C0]  # needs to be sorted
-      - [0x2ba920, c, _UnknownLib/SNDseqstop]  # needs to be sorted
-      - [0x2baa00, c, _UnknownLib/SNDMIDI_play]  # needs to be sorted
-      - [0x2bab68, c, _UnknownLib/SNDMIDI_pitchmult]  # needs to be sorted
-      - [0x2bac20, c, _UnknownLib/SNDMIDI_azimuth]  # needs to be sorted
-      - [0x2bad00, c, _UnknownLib/SNDseqpause]  # needs to be sorted
-      - [0x2badc8, c, _UnknownLib/SNDseqresume]  # needs to be sorted
-      - [0x2bae48, c, _UnknownLib/SNDseqvol]  # needs to be sorted
-      - [0x2baf38, c, _UnknownLib/SNDseqautovol]  # needs to be sorted
-      - [0x2bafc8, c, _UnknownLib/SNDseqstatus]  # needs to be sorted
-      - [0x2bb020, c, _UnknownLib/SNDplaysetdef]  # needs to be sorted
+      - [0x2b9d98, c, snd/cmn/smidi]
+      - [0x2baa00, c, snd/cmn/smidplay]
+      - [0x2bab68, c, snd/cmn/smidptch]
+      - [0x2bac20, c, snd/cmn/smidaz]
+      - [0x2bad00, c, snd/cmn/sseqpaus]
+      - [0x2badc8, c, snd/cmn/sseqres]
+      - [0x2bae48, c, snd/cmn/sseqvol]
+      - [0x2baf38, c, snd/cmn/sseqavol]
+      - [0x2bafc8, c, snd/cmn/sseqstat]
+      - [0x2bb020, c, snd/cmn/splysdef]
       - [0x2bb078, c, _UnknownLib/func_003BA078]  # needs to be sorted
       - [0x2bb0b0, c, _UnknownLib/func_003BA0B0]  # needs to be sorted
       - [0x2bb550, c, _UnknownLib/func_003BA550]  # needs to be sorted
@@ -4703,15 +4686,7 @@ segments:
       - [0x2c7540, c, _UnknownLib/func_003C6540]  # needs to be sorted
       - [0x2c7580, c, _UnknownLib/func_003C6580]  # needs to be sorted
       - [0x2c75e0, cpp, _UnknownLib/SNDPKTPLAYI_overhead]  # needs to be sorted
-      - [0x2c75f0, c, _UnknownLib/SNDPKTPLAY_overhead]  # needs to be sorted
-      - [0x2c7620, c, _UnknownLib/SNDPKTPLAY_create]  # needs to be sorted
-      - [0x2c7760, c, _UnknownLib/func_003C6760]  # needs to be sorted
-      - [0x2c7ab8, c, _UnknownLib/func_003C6AB8]  # needs to be sorted
-      - [0x2c7c28, c, _UnknownLib/func_003C6C28]  # needs to be sorted
-      - [0x2c7c98, c, _UnknownLib/func_003C6C98]  # needs to be sorted
-      - [0x2c7cc0, c, _UnknownLib/func_003C6CC0]  # needs to be sorted
-      - [0x2c7ce0, c, _UnknownLib/func_003C6CE0]  # needs to be sorted
-      - [0x2c7ce8, c, _UnknownLib/SNDPKTPLAY_stop]  # needs to be sorted
+      - [0x2c75f0, c, snd/cmn/spktplay]
       - [0x2c7da0, c, _UnknownLib/func_003C6DA0]  # needs to be sorted
       - [0x2c7de0, c, _UnknownLib/func_003C6DE0]  # needs to be sorted
       - [0x2c8010, c, _UnknownLib/func_003C7010]  # needs to be sorted
@@ -5092,56 +5067,16 @@ segments:
       - [0x2dcae8, c, _UnknownLib/func_003DBAE8]  # needs to be sorted
       - [0x2dcb68, cpp, _UnknownLib/func_003DBB68]  # needs to be sorted
       - [0x2dcc98, c, _UnknownLib/func_003DBC98]  # needs to be sorted
-      - [0x2dcca0, c, _UnknownLib/USTR_length]  # needs to be sorted
-      - [0x2dccd8, c, _UnknownLib/func_003DBCD8]  # needs to be sorted
-      - [0x2dcd18, c, _UnknownLib/func_003DBD18]  # needs to be sorted
-      - [0x2dcdb0, c, _UnknownLib/USTR_compare]  # needs to be sorted
-      - [0x2dcdd0, c, _UnknownLib/USTR_ncompare]  # needs to be sorted
-      - [0x2dce20, c, _UnknownLib/USTR_copy]  # needs to be sorted
-      - [0x2dce40, c, _UnknownLib/USTR_ncopy]  # needs to be sorted
-      - [0x2dce90, c, _UnknownLib/USTR_copycstr]  # needs to be sorted
+      - [0x2dcca0, c, realcore/std/cmn/ustrcore]
       - [0x2dced0, c, _UnknownLib/func_003DBED0]  # needs to be sorted
       - [0x2dcef0, c, _UnknownLib/func_003DBEF0]  # needs to be sorted
       - [0x2dcfd8, c, _UnknownLib/func_003DBFD8]  # needs to be sorted
       - [0x2dd038, c, _UnknownLib/func_003DC038]  # needs to be sorted
       - [0x2dd068, c, _UnknownLib/func_003DC068]  # needs to be sorted
       - [0x2dd148, cpp, _UnknownLib/output_number]  # needs to be sorted
-      - [0x2dd450, c, _UnknownLib/USTR_vsprintf]  # needs to be sorted
-      - [0x2dd9f8, c, _UnknownLib/func_003DC9F8]  # needs to be sorted
-      - [0x2dda40, c, _UnknownLib/USTR_strcpyA]  # needs to be sorted
-      - [0x2ddb20, c, _UnknownLib/USTR_strcpyW]  # needs to be sorted
-      - [0x2ddbd8, c, _UnknownLib/FILESYS_init]  # needs to be sorted
-      - [0x2ddc88, c, _UnknownLib/FILESYS_initadr]  # needs to be sorted
-      - [0x2ddd98, c, _UnknownLib/FILESYS_overhead]  # needs to be sorted
-      - [0x2ddde0, c, _UnknownLib/FILESYS_restore]  # needs to be sorted
-      - [0x2dde90, c, _UnknownLib/FILESYS_opstatus]  # needs to be sorted
-      - [0x2ddf10, c, _UnknownLib/func_003DCF10]  # needs to be sorted
-      - [0x2ddf40, c, _UnknownLib/func_003DCF40]  # needs to be sorted
-      - [0x2ddf70, c, _UnknownLib/FILESYS_callbackop]  # needs to be sorted
-      - [0x2ddfc0, c, _UnknownLib/FILESYS_priorityop]  # needs to be sorted
-      - [0x2de148, c, _UnknownLib/FILESYS_cancelop]  # needs to be sorted
-      - [0x2de1d8, c, _UnknownLib/FILESYS_waitop]  # needs to be sorted
-      - [0x2de310, c, _UnknownLib/FILESYS_completeop]  # needs to be sorted
-      - [0x2de438, c, _UnknownLib/FILESYS_exists]  # needs to be sorted
-      - [0x2de4e8, c, _UnknownLib/FILESYS_open]  # needs to be sorted
-      - [0x2de5a0, c, _UnknownLib/FILESYS_close]  # needs to be sorted
-      - [0x2de648, c, _UnknownLib/FILESYS_read]  # needs to be sorted
-      - [0x2de720, c, _UnknownLib/func_003DD720]  # needs to be sorted
-      - [0x2de7e0, c, _UnknownLib/func_003DD7E0]  # needs to be sorted
-      - [0x2de878, c, _UnknownLib/func_003DD878]  # needs to be sorted
-      - [0x2de8e8, c, _UnknownLib/iFILE_addbigreadcallback]  # needs to be sorted
-      - [0x2dea10, c, _UnknownLib/func_003DDA10]  # needs to be sorted
-      - [0x2deac0, c, _UnknownLib/FILESYS_addbig]  # needs to be sorted
-      - [0x2dec00, c, _UnknownLib/func_003DDC00]  # needs to be sorted
-      - [0x2dec30, c, _UnknownLib/FILESYS_delbig]  # needs to be sorted
-      - [0x2dedf0, c, _UnknownLib/FILESYS_atomic]  # needs to be sorted
-      - [0x2dee50, c, _UnknownLib/func_003DDE50]  # needs to be sorted
-      - [0x2dee78, c, _UnknownLib/func_003DDE78]  # needs to be sorted
-      - [0x2def80, c, _UnknownLib/func_003DDF80]  # needs to be sorted
-      - [0x2defa8, c, _UnknownLib/iFILESYS_ExecCommand]  # needs to be sorted
-      - [0x2df420, c, _UnknownLib/iFILESYS_CommandCompleteCallback]  # needs to be sorted
-      - [0x2df4c8, cpp, _Unknown/func_003DE4C8]  # needs to be sorted
-      - [0x2df4d0, c, _UnknownLib/FILESYS_bypassqueuefileinfo]  # needs to be sorted
+      - [0x2dd450, c, realcore/std/cmn/ustrspf]
+      - [0x2dda40, c, realcore/std/cmn/strconv]
+      - [0x2ddbd8, cpp, realcore/file/ps2/filesys]
       - [0x2df668, cpp, _Unknown/iFILE_perror]  # needs to be sorted
       - [0x2df670, cpp, _UnknownLib/reserveop]  # needs to be sorted
       - [0x2df7b0, cpp, _UnknownLib/freeop]  # needs to be sorted
@@ -5150,36 +5085,10 @@ segments:
       - [0x2df910, c, _UnknownLib/func_003DE910]  # needs to be sorted
       - [0x2df928, c, _UnknownLib/func_003DE928]  # needs to be sorted
       - [0x2df9b8, c, _UnknownLib/func_003DE9B8]  # needs to be sorted
-      - [0x2dfa48, c, _UnknownLib/func_003DEA48]  # needs to be sorted
+      - [0x2dfa48, cpp, _UnknownLib/func_003DEA48]  # needs to be sorted
       - [0x2dfb50, cpp, _UnknownLib/syncblockio]  # needs to be sorted
-      - [0x2dfbf0, c, _UnknownLib/FILESYS_opensync]  # needs to be sorted
-      - [0x2dfc60, c, _UnknownLib/FILESYS_readsync]  # needs to be sorted
-      - [0x2dfc80, c, _UnknownLib/FILESYS_writesync]  # needs to be sorted
-      - [0x2dfca0, c, _UnknownLib/FILESYS_closesync]  # needs to be sorted
-      - [0x2dfcf8, c, _UnknownLib/func_003DECF8]  # needs to be sorted
-      - [0x2dfd50, c, _UnknownLib/FILESYS_addbigsync]  # needs to be sorted
-      - [0x2dfdc0, c, _UnknownLib/FILESYS_delbigsync]  # needs to be sorted
-      - [0x2dfe18, c, _UnknownLib/FILESYS_existssync]  # needs to be sorted
-      - [0x2dfe70, c, _UnknownLib/queueadd]  # needs to be sorted
-      - [0x2dfed8, cpp, _UnknownLib/queuefetch]  # needs to be sorted
-      - [0x2dff40, cpp, _UnknownLib/newrequestid]  # needs to be sorted
-      - [0x2dff70, cpp, _UnknownLib/locaterequest]  # needs to be sorted
-      - [0x2dffc0, c, _UnknownLib/releaserequest]  # needs to be sorted
-      - [0x2e0028, c, _UnknownLib/func_003DF028]  # needs to be sorted
-      - [0x2e00b8, c, _UnknownLib/func_003DF0B8]  # needs to be sorted
-      - [0x2e00f0, c, _UnknownLib/func_003DF0F0]  # needs to be sorted
-      - [0x2e01e0, cpp, _UnknownLib/loadfilesizecallback]  # needs to be sorted
-      - [0x2e02c0, c, _UnknownLib/func_003DF2C0]  # needs to be sorted
-      - [0x2e03c0, c, _UnknownLib/func_003DF3C0]  # needs to be sorted
-      - [0x2e0488, c, _UnknownLib/ASYNCFILE_init]  # needs to be sorted
-      - [0x2e0570, c, _UnknownLib/ASYNCFILE_restore]  # needs to be sorted
-      - [0x2e0690, c, _UnknownLib/ASYNCFILE_load]  # needs to be sorted
-      - [0x2e0748, c, _UnknownLib/ASYNCFILE_loadat]  # needs to be sorted
-      - [0x2e0808, c, _UnknownLib/func_003DF808]  # needs to be sorted
-      - [0x2e08e8, c, _UnknownLib/func_003DF8E8]  # needs to be sorted
-      - [0x2e0980, c, _UnknownLib/ASYNCFILE_getstatus]  # needs to be sorted
-      - [0x2e09d8, c, _UnknownLib/ASYNCFILE_release]  # needs to be sorted
-      - [0x2e0af0, c, _UnknownLib/ASYNCFILE_cancel]  # needs to be sorted
+      - [0x2dfbf0, c, realcore/file/cmn/syncfile]
+      - [0x2dfe70, cpp, realcore/file/cmn/hlafile]
       - [0x2e0bd0, cpp, _UnknownLib/validatehandle]  # needs to be sorted
       - [0x2e0c08, cpp, _UnknownLib/inbetween]  # needs to be sorted
       - [0x2e0c48, cpp, _UnknownLib/decbufferusage]  # needs to be sorted
@@ -5194,24 +5103,7 @@ segments:
       - [0x2e1170, cpp, _UnknownLib/readcallback]  # needs to be sorted
       - [0x2e1270, cpp, _UnknownLib/startnextrequest]  # needs to be sorted
       - [0x2e13d0, cpp, _UnknownLib/restartstream]  # needs to be sorted
-      - [0x2e16b0, c, _UnknownLib/STREAM_overhead]  # needs to be sorted
-      - [0x2e16d8, c, _UnknownLib/STREAM_create]  # needs to be sorted
-      - [0x2e1948, c, _UnknownLib/func_003E0948]  # needs to be sorted
-      - [0x2e1a28, c, _UnknownLib/STREAM_destroy]  # needs to be sorted
-      - [0x2e1ad8, c, _UnknownLib/func_003E0AD8]  # needs to be sorted
-      - [0x2e1b28, c, _UnknownLib/func_003E0B28]  # needs to be sorted
-      - [0x2e1b98, cpp, _UnknownLib/RealFile_decbufferusage]  # needs to be sorted
-      - [0x2e1bf8, c, _UnknownLib/func_003E0BF8]  # needs to be sorted
-      - [0x2e1c58, c, _UnknownLib/func_003E0C58]  # needs to be sorted
-      - [0x2e1c88, c, _UnknownLib/STREAM_queuefile]  # needs to be sorted
-      - [0x2e1d80, c, _UnknownLib/func_003E0D80]  # needs to be sorted
-      - [0x2e1e90, c, _UnknownLib/STREAM_cancelrequest]  # needs to be sorted
-      - [0x2e2110, c, _UnknownLib/STREAM_kill]  # needs to be sorted
-      - [0x2e22e0, c, _UnknownLib/STREAM_get]  # needs to be sorted
-      - [0x2e23e8, c, _UnknownLib/STREAM_release]  # needs to be sorted
-      - [0x2e24c8, c, _UnknownLib/func_003E14C8]  # needs to be sorted
-      - [0x2e24f8, c, _UnknownLib/func_003E14F8]  # needs to be sorted
-      - [0x2e2530, c, _UnknownLib/STREAM_isendofstream]  # needs to be sorted
+      - [0x2e16b0, cpp, realcore/file/cmn/stream]
       - [0x2e2580, c, _UnknownLib/func_003E1580]  # needs to be sorted
       - [0x2e25b8, c, _UnknownLib/func_003E15B8]  # needs to be sorted
       - [0x2e25e8, c, _UnknownLib/func_003E15E8]  # needs to be sorted
@@ -5221,14 +5113,7 @@ segments:
       - [0x2e2798, c, _UnknownLib/func_003E1798]  # needs to be sorted
       - [0x2e27d8, c, _UnknownLib/func_003E17D8]  # needs to be sorted
       - [0x2e2810, c, _UnknownLib/func_003E1810]  # needs to be sorted
-      - [0x2e28c8, c, _UnknownLib/FILE_load]  # needs to be sorted
-      - [0x2e2908, c, _UnknownLib/FILE_loadz]  # needs to be sorted
-      - [0x2e2948, c, _UnknownLib/func_003E1948]  # needs to be sorted
-      - [0x2e2a10, c, _UnknownLib/FILE_loadsize]  # needs to be sorted
-      - [0x2e2a70, c, _UnknownLib/FILE_loadsizez]  # needs to be sorted
-      - [0x2e2ad0, c, _UnknownLib/func_003E1AD0]  # needs to be sorted
-      - [0x2e2b68, c, _UnknownLib/FILE_loadat]  # needs to be sorted
-      - [0x2e2bb8, c, _UnknownLib/FILE_loadatz]  # needs to be sorted
+      - [0x2e28c8, cpp, realcore/file/cmn/hlsfile]
       - [0x2e2c00, c, _UnknownLib/func_003E1C00]  # needs to be sorted
       - [0x2e2c98, c, _UnknownLib/func_003E1C98]  # needs to be sorted
       - [0x2e2d00, c, _UnknownLib/func_003E1D00]  # needs to be sorted
@@ -5239,16 +5124,11 @@ segments:
       - [0x2e3030, c, _UnknownLib/func_003E2030]  # needs to be sorted
       - [0x2e3130, c, _UnknownLib/func_003E2130]  # needs to be sorted
       - [0x2e3168, c, _UnknownLib/func_003E2168]  # needs to be sorted
-      - [0x2e3190, c, _UnknownLib/FILE_loadpackz]  # needs to be sorted
-      - [0x2e32f0, c, _UnknownLib/FILE_loadpack]  # needs to be sorted
+      - [0x2e3190, c, realcore/file/cmn/loadpack]
       - [0x2e3310, c, _UnknownLib/FILE_loadpackatz]  # needs to be sorted
       - [0x2e3470, c, _UnknownLib/FILE_loadpackat]  # needs to be sorted
       - [0x2e3490, c, _UnknownLib/func_003E2490]  # needs to be sorted
-      - [0x2e3500, c, _UnknownLib/BIG_typeofheader]  # needs to be sorted
-      - [0x2e3580, c, _UnknownLib/BIG_sizeofheader]  # needs to be sorted
-      - [0x2e3610, c, _UnknownLib/BIG_debuginfo]  # needs to be sorted
-      - [0x2e3740, c, _UnknownLib/func_003E2740]  # needs to be sorted
-      - [0x2e3768, c, _UnknownLib/BIG_locateentryz]  # needs to be sorted
+      - [0x2e3500, c, realcore/file/cmn/locatbig]
       - [0x2e3ce0, c, _UnknownLib/func_003E2CE0]  # needs to be sorted
       - [0x2e3d00, c, _UnknownLib/func_003E2D00]  # needs to be sorted
       - [0x2e3d30, c, _UnknownLib/func_003E2D30]  # needs to be sorted
@@ -5300,8 +5180,7 @@ segments:
       - [0x2e5f08, c, _UnknownLib/func_003E4F08]  # needs to be sorted
       - [0x2e5f40, c, _UnknownLib/func_003E4F40]  # needs to be sorted
       - [0x2e5f80, c, _UnknownLib/func_003E4F80]  # needs to be sorted
-      - [0x2e5fb0, c, _UnknownLib/TIMER_waitticks]  # needs to be sorted
-      - [0x2e6008, c, _UnknownLib/func_003E5008]  # needs to be sorted
+      - [0x2e5fb0, c, realcore/system/cmn/timer]
       - [0x2e6018, c, _UnknownLib/func_003E5018]  # needs to be sorted
       - [0x2e6068, c, _UnknownLib/func_003E5068]  # needs to be sorted
       - [0x2e6098, c, _UnknownLib/func_003E5098]  # needs to be sorted
@@ -5310,59 +5189,35 @@ segments:
       - [0x2e6268, c, _UnknownLib/func_003E5268]  # needs to be sorted
       - [0x2e6288, cpp, _Unknown/func_003E5288]  # needs to be sorted
       - [0x2e6290, c, _UnknownLib/func_003E5290]  # needs to be sorted
-      - [0x2e62b0, c, _UnknownLib/THREAD_yieldticks]  # needs to be sorted
-      - [0x2e6398, c, _UnknownLib/THREAD_yield]  # needs to be sorted
-      - [0x2e6440, c, _UnknownLib/THREAD_iscurrent]  # needs to be sorted
+      - [0x2e62b0, c, realcore/system/ps2/threads]
       - [0x2e6498, c, _UnknownLib/func_003E5498]  # needs to be sorted
       - [0x2e6508, c, _UnknownLib/func_003E5508]  # needs to be sorted
       - [0x2e6580, c, _UnknownLib/func_003E5580]  # needs to be sorted
       - [0x2e65e0, c, _UnknownLib/func_003E55E0]  # needs to be sorted
       - [0x2e6678, c, _UnknownLib/func_003E5678]  # needs to be sorted
-      - [0x2e6698, c, _UnknownLib/MUTEX_create]  # needs to be sorted
-      - [0x2e66e0, c, _UnknownLib/MUTEX_destroy]  # needs to be sorted
-      - [0x2e6700, c, _UnknownLib/MUTEX_lock]  # needs to be sorted
-      - [0x2e6760, c, _UnknownLib/MUTEX_unlock]  # needs to be sorted
+      - [0x2e6698, c, realcore/system/cmn/mutex2]
       - [0x2e67d0, c, _UnknownLib/SYNCTASK_init]  # needs to be sorted
-      - [0x2e67f8, c, _UnknownLib/SYNCTASK_add]  # needs to be sorted
-      - [0x2e68c8, c, _UnknownLib/SYNCTASK_del]  # needs to be sorted
-      - [0x2e6928, c, _UnknownLib/SYNCTASK_run]  # needs to be sorted
+      - [0x2e67f8, c, realcore/system/cmn/systask]
       - [0x2e6a10, c, _UnknownLib/func_003E5A10]  # needs to be sorted
       - [0x2e6a78, cpp, _UnknownLib/PRINT_movedevice]  # needs to be sorted
       - [0x2e6aa8, cpp, _UnknownLib/PRINT_movechannel]  # needs to be sorted
-      - [0x2e6b60, c, _UnknownLib/PRINT_init]  # needs to be sorted
-      - [0x2e6c60, c, _UnknownLib/func_003E5C60]  # needs to be sorted
-      - [0x2e6c78, c, _UnknownLib/PRINT_vstring]  # needs to be sorted
-      - [0x2e6d30, c, _UnknownLib/PRINT_string]  # needs to be sorted
-      - [0x2e6d78, cpp, _UnknownLib/PRINT_string_003E5D78]  # needs to be sorted
-      - [0x2e6dc8, c, _UnknownLib/PRINT_setdevicestate]  # needs to be sorted
-      - [0x2e6e38, c, _UnknownLib/func_003E5E38]  # needs to be sorted
-      - [0x2e6e88, c, _UnknownLib/func_003E5E88]  # needs to be sorted
-      - [0x2e6ef8, c, _UnknownLib/PRINT_setchannelstate]  # needs to be sorted
+      - [0x2e6b60, cpp, realcore/system/cmn/printstr]
       - [0x2e6f48, c, _UnknownLib/func_003E5F48]  # needs to be sorted
       - [0x2e6f98, c, _UnknownLib/func_003E5F98]  # needs to be sorted
       - [0x2e6ff0, c, _UnknownLib/func_003E5FF0]  # needs to be sorted
-      - [0x2e7070, c, _UnknownLib/REAL_abortmessage]  # needs to be sorted
-      - [0x2e70e8, c, _UnknownLib/SYSTEM_abortmessage]  # needs to be sorted
-      - [0x2e7188, c, _UnknownLib/MEM_move]  # needs to be sorted
+      - [0x2e7070, c, realcore/system/cmn/abortmsg]
+      - [0x2e7188, c, realcore/system/cmn/memmove]
       - [0x2e71f8, c, _UnknownLib/func_003E61F8]  # needs to be sorted
-      - [0x2e7220, c, _UnknownLib/MEM_clear]  # needs to be sorted
+      - [0x2e7220, c, realcore/system/cmn/memclear]
       - [0x2e7240, asm, dirtysock/lobbycheat]
       - [0x2e7428, c, _UnknownLib/func_003E6428]  # needs to be sorted
-      - [0x2e7448, c, _UnknownLib/MEM_fill]  # needs to be sorted
+      - [0x2e7448, c, realcore/system/cmn/memfill]
       - [0x2e7574, asm]  # MEM_copy + func_003E665C: the second branches into the first
       - [0x2e7690, c, _UnknownLib/func_003E6690]  # needs to be sorted
       - [0x2e76f0, c, _UnknownLib/func_003E66F0]  # needs to be sorted
-      - [0x2e77f8, c, _UnknownLib/NetGameLinkDestroy]  # needs to be sorted
-      - [0x2e7878, c, _UnknownLib/func_003E6878]  # needs to be sorted
-      - [0x2e7958, c, _UnknownLib/func_003E6958]  # needs to be sorted
-      - [0x2e7a70, c, _UnknownLib/func_003E6A70]  # needs to be sorted
-      - [0x2e7b10, c, _UnknownLib/func_003E6B10]  # needs to be sorted
-      - [0x2e7c80, c, _UnknownLib/func_003E6C80]  # needs to be sorted
+      - [0x2e77f8, c, netgame/netgamelink]
       - [0x2e7d78, c, _UnknownLib/func_003E6D78]  # needs to be sorted
-      - [0x2e7e08, c, _UnknownLib/NetGameUtilCreate]  # needs to be sorted
-      - [0x2e7e70, c, _UnknownLib/NetGameUtilDestroy]  # needs to be sorted
-      - [0x2e7ed8, c, _UnknownLib/func_003E6ED8]  # needs to be sorted
-      - [0x2e7f40, c, _UnknownLib/NetGameUtilConnect]  # needs to be sorted
+      - [0x2e7e08, c, netgame/netgameutil]
       - [0x2e7fc8, c, _UnknownLib/func_003E6FC8]  # needs to be sorted
       - [0x2e8038, c, _UnknownLib/func_003E7038]  # needs to be sorted
       - [0x2e80b8, c, _UnknownLib/func_003E70B8]  # needs to be sorted
@@ -5472,20 +5327,11 @@ segments:
       - [0x2f3220, asm, dirtysock/cryptmd5]
       - [0x2f43b0, asm, dirtysock/cryptssc2]
       - [0x2f4860, asm, dirtysock/protoname-e]
-      - [0x2f4b18, c, _UnknownLib/NetConnStartup]  # needs to be sorted
-      - [0x2f4bc8, c, _UnknownLib/NetConnQuery]  # needs to be sorted
-      - [0x2f4c50, c, _UnknownLib/NetConnConnect]  # needs to be sorted
-      - [0x2f4cc0, c, _UnknownLib/NetConnStatus]  # needs to be sorted
-      - [0x2f4f78, c, _UnknownLib/NetConnMAC]  # needs to be sorted
-      - [0x2f50b8, c, _UnknownLib/NetConnDisconnect]  # needs to be sorted
-      - [0x2f5118, c, _UnknownLib/NetConnShutdown]  # needs to be sorted
+      - [0x2f4b18, c, dirtysock/netconnps2]
       - [0x2f5198, c, _UnknownLib/NetConnElapsed]  # needs to be sorted
       - [0x2f51b8, c, _UnknownLib/NetConnSleep]  # needs to be sorted
-      - [0x2f5210, c, _UnknownLib/NetConnIdleAdd]  # needs to be sorted
-      - [0x2f5250, c, _UnknownLib/NetConnIdleDel]  # needs to be sorted
-      - [0x2f52a0, c, _UnknownLib/NetConnIdle]  # needs to be sorted
-      - [0x2f5330, c, _UnknownLib/NetTick]  # needs to be sorted
-      - [0x2f5350, c, _UnknownLib/NetCompare]  # needs to be sorted
+      - [0x2f5210, c, dirtysock/netconn]
+      - [0x2f5330, c, dirtysock/dirtylibps2]
       - [0x2f53d0, c, _UnknownLib/func_003F43D0]  # needs to be sorted
       - [0x2f5410, asm, dirtysock/rpc-e]
       - [0x2f6478, c, _UnknownLib/ProtoAriesCreate]  # needs to be sorted

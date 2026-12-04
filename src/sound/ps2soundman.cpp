@@ -31,7 +31,7 @@ void cPS2SoundManager::Init(eSOUNDDEF_MODE mode)
     mSoundHeap = new ("mSoundHeap", 0, 0) char[0x32000];
     func_003B5478();
     SetMode(mode);
-    func_003B5158(mSoundHeap, 0x32000, 0x80303);
+    SNDSYSI_init(mSoundHeap, 0x32000, 0x80303);
     mUnusedHead = 31;
     mFreedHead = -1;
     for (int i = 31; i >= 0; i--) {
