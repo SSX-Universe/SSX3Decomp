@@ -33,6 +33,28 @@
         arg->getData(buffer + index * 4, (types)[index]);           \
     }
 
+// AddRollerFunc's arguments (PSP layout). Size 0x14.
+struct tAddRollerData {
+    tAddRollerData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tAddRollerData(const WScriptNullType& null)
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+        Mass = 1.0f;
+        Elast = 0.7f;
+        Friction = 0.5f;
+        Null = null;
+    }
+
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ float Mass;
+    /* 0x08 */ float Elast;
+    /* 0x0C */ float Friction;
+    /* 0x10 */ WScriptNullType Null;
+};
+
 // CameraShakeFunc's arguments (PSP layout). Size 0x14.
 struct tCameraShakeData {
     tCameraShakeData()
