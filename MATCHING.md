@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,431 | 62.43% |
-| Partial | 357 | 2.36% |
-| Not started | 5,319 | 35.21% |
+| Matching | 9,434 | 62.45% |
+| Partial | 358 | 2.37% |
+| Not started | 5,315 | 35.18% |
 | **Total** | **15,107** | |
 
-Code matched: 1,694,380 of 3,333,300 bytes (50.83%).
+Code matched: 1,695,156 of 3,333,300 bytes (50.86%).
 
 ## Per-file summary
 
@@ -315,6 +315,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `path/aipath` | 5 | 0 | 0 | 5 |
+| `realcore/std/cmn/ustrcore` | 3 | 2 | 3 | 8 |
 | `render/bxshadow` | 4 | 1 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
@@ -356,7 +357,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
-| `realcore/std/cmn/ustrcore` | 3 | 0 | 5 | 8 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -379,6 +379,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animdelta` | 2 | 0 | 0 | 2 |
 | `realcore/file/cmn/hlsfile` | 2 | 0 | 7 | 9 |
 | `realcore/file/cmn/syncfile` | 2 | 0 | 8 | 10 |
+| `realcore/system/cmn/mutex2` | 2 | 0 | 2 | 4 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
@@ -1914,6 +1915,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `dirtysock/dirtylibps2` | 1 | 0 | 1 | 2 |
+| `dirtysock/netconn` | 1 | 0 | 2 | 3 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
@@ -1921,14 +1923,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldrider` | 1 | 0 | 0 | 1 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
 | `mem/memblock` | 1 | 0 | 0 | 1 |
-| `mem/memclass` | 0 | 1 | 0 | 1 |
+| `mem/memclass` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `realcore/codec/cmn/unpack` | 1 | 0 | 2 | 3 |
 | `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
 | `realcore/file/ps2/filesys` | 1 | 0 | 31 | 32 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
-| `realcore/system/cmn/mutex2` | 1 | 0 | 3 | 4 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
@@ -30730,7 +30731,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/netconn`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `NetConnIdleAdd` | Matching | 99.38% | 64 |
 
 ### `dirtysock/netconnps2`
 
@@ -33865,11 +33870,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `mem/memclass`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MEMCLASS_create` | Partial | 99.19% | 640 |
+| `MEMCLASS_create` | Matching | 99.25% | 640 |
 
 ### `mem/memfree`
 
@@ -35095,13 +35100,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/std/cmn/ustrcore`
 
-3 matching, 0 partial, 5 not started (8 total)
+3 matching, 2 partial, 3 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `USTR_compare` | Matching | 100.00% | 32 |
 | `USTR_copy` | Matching | 100.00% | 32 |
 | `USTR_length` | Matching | 92.86% | 56 |
+| `USTR_copycstr` | Partial | 81.25% | 64 |
+| `func_003DBCD8` | Partial | 55.94% | 64 |
 
 ### `realcore/std/cmn/ustrspf`
 
@@ -35129,10 +35136,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/mutex2`
 
-1 matching, 0 partial, 3 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `MUTEX_create` | Matching | 94.44% | 72 |
 | `MUTEX_destroy` | Matching | 87.50% | 32 |
 
 ### `realcore/system/cmn/printstr`

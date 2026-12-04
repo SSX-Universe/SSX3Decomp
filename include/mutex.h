@@ -12,7 +12,7 @@ struct MUTEX {
 extern "C" {
 #endif
 
-void MUTEX_create(MUTEX* mutex);
+int MUTEX_create(MUTEX* mutex); // returns 0
 void MUTEX_destroy(MUTEX* mutex);
 void MUTEX_lock(MUTEX* mutex);
 void MUTEX_unlock(MUTEX* mutex);

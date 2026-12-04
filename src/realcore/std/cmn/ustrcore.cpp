@@ -15,6 +15,19 @@ int USTR_length(const unsigned short* str)
 #endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", func_003DBCD8);
+#ifdef SKIP_ASM
+// 55.9%: same behaviour; retail reloads *str for the compare (docs/problematic_functions.md).
+int func_003DBCD8(const unsigned short* str, unsigned short ch)
+{
+    int index;
+    for (index = 0; str[0] != 0; index++) {
+        if (*str++ == ch) {
+            return index;
+        }
+    }
+    return 0xFFFF;
+}
+#endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", func_003DBD18);
 
@@ -39,3 +52,18 @@ void USTR_copy(unsigned short* dest, const unsigned short* src)
 INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_ncopy);
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_copycstr);
+#ifdef SKIP_ASM
+// 81.2%: same behaviour; only where i = 0 is scheduled differs (docs/problematic_functions.md).
+void USTR_copycstr(unsigned short* dest, const char* src)
+{
+    unsigned short* d = dest;
+    int i = 0;
+    while (*src != 0) {
+        *d = (unsigned char)*src;
+        i++;
+        src++;
+        d++;
+    }
+    dest[i] = 0;
+}
+#endif
