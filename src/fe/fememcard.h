@@ -18,11 +18,6 @@ protected:
     cFEMemCard() {} // for the derived classes whose constructors aren't declared yet
 
 public:
-    // Virtual in retail (the cFEStateRewards slots), empty here; only declared for their bodies. Retail returns
-    // nothing from getTextureElement.
-    void getTextureElement(int index);
-    void allocRewards();
-    void purgeRewards();
 
 protected:
 
@@ -45,10 +40,10 @@ public:
     // the comment gives the retail function where it has a name.
     virtual bool allowPauseMenu();
     virtual void displayStatus(); // slot 26
-    virtual void unknownSlot27();
-    virtual void unknownSlot28();
-    virtual void unknownSlot29();
-    virtual void unknownSlot30();
+    virtual void updateChecking(); // slot 27
+    virtual void updateSaving();
+    virtual void updateLoading();
+    virtual void updateDeleting(); // slot 30
     virtual void updateStart();
     virtual void updateSkip();
     virtual void updateDone(); // slot 33
@@ -62,9 +57,9 @@ public:
     virtual void cancel();
     virtual bool displayFileOK();
     virtual void setMenuHighlight();
-    virtual void unknownSlot44();
+    virtual void confirmLoad(); // shows the kT_POPUP200CreateEdit question
     virtual void startLoad();
-    virtual void unknownSlot46(); // exitDelete
+    virtual void exitDelete();
     virtual void displayStatusPopup();
 
     virtual void onUpdate();
@@ -97,7 +92,6 @@ public:
     static void callbackConfirmInvalidCard();
     static void callbackConfirmNoCards();
     static void callbackConfirmOverwrite(); // asks whether to overwrite the highlighted file
-    static void func_001D69E0(); // shows the kT_POPUP200CreateEdit question
     static void callbackConfirmFormatFail();
     static void callbackConfirmFormatDone();
     static void callbackFileChecked();
@@ -115,7 +109,6 @@ public:
     void exitSave();
     int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
     void SetLoadPressed(bool pressed);
-    static void exitDelete();
     static void callbackConfirmDelete();
 
     static cFEMemCard* mInstance; // gp-0x10C8

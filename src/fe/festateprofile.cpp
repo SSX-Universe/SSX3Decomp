@@ -432,7 +432,7 @@ void cFEStateProfileLoad::onWidgetEvent(cUIThing* widget, unsigned int event)
         case 2:
             if (mMainButtonActive) {
                 manager->readSetFileType(kMCFileType_Profile);
-                unknownSlot44();
+                confirmLoad();
             }
             break;
         }

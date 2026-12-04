@@ -1553,13 +1553,13 @@ void cFEStateOptionsDeviceSelect::onWidgetEvent(cUIThing* widget, unsigned int e
                 } else if (mType == 1) {
                     if (manager->mpMemCard->HasFileName(mSlot)) {
                         manager->readSetFileType(static_cast<tMCFileType>(0));
-                        unknownSlot44();
+                        confirmLoad();
                         break;
                     }
                 } else {
                     if (manager->mpMemCard->HasFileName(mSlot)) {
                         manager->readSetFileType(static_cast<tMCFileType>(2));
-                        unknownSlot44();
+                        confirmLoad();
                         break;
                     }
                 }

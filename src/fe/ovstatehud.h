@@ -8,6 +8,7 @@
 #include "vector.h"
 #include "argb.h"
 #include "fe/textpictline.h"
+#include "ui/uiengine.h"
 
 struct tRect;
 class cTextureElement;
@@ -87,10 +88,10 @@ public:
     float calcElemPosX(float x, float width, float scale, int align, int flags, bool unused);
     float calcElemPosY(float y, float height, float scale, int align);
     // Unnamed (see docs/unnamed_symbols.md): draws the glow texture as a pulsing nine-slice halo around a box.
-    void func_0021E7E0(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
+    void renderGlow(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
                        float alphaMin, float alphaMax);
     // Unnamed: draws one column of the glow (rows of 36 and a stretched middle) at pos.
-    void func_0021EA00(const tARGB& colour, t2Vector& pos, float width, float height, float u0, float v0, float u1,
+    void renderGlowStrip(const tARGB& colour, t2Vector& pos, float width, float height, float u0, float v0, float u1,
                        float v1);
     // Both have PSP names (calcElemPos calls calcElemPosX and calcElemPosY; renderBitmap has the PSP signature).
     void calcElemPos(t2Vector& out, const t2Vector& pos, const t2Vector& size, const t2Vector& scale, int alignX,
@@ -129,14 +130,7 @@ public:
     /* 0x45C */ cTextureElement* mpNumOrdinal[4]; // PSP name: "st", "nd", "rd", "th"
     /* 0x46C */ cTextureElement* mpNumSlash;      // PSP name
     /* 0x470 */ char Unknown470[0x4];
-    /* 0x474 */ int Unknown474; // set to -1 by the ctor; the glow code stores it as the draw state texture id (the PSP has mRenderFlags at 0x374, a different member)
-    /* 0x478 */ float Unknown478;
-    /* 0x47C */ float Unknown47C;
-    /* 0x480 */ float Unknown480; // glow texture UVs: 0x480 top, 0x484 left, 0x488 right, 0x48C bottom
-    /* 0x484 */ float Unknown484;
-    /* 0x488 */ float Unknown488;
-    /* 0x48C */ float Unknown48C;
-    /* 0x490 */ char Unknown490[0x4];
+    /* 0x474 */ cTextureElement mGlow; // PSP name (PSP 0x424); the glow quad texture and UVs
     // PSP name (PSP 0x444, 13 entries there; the PS2 has 26). Used so far: [0] the "ubercharbkgd" letter background,
     // [2] the "timeup" banner, [3], [8] the "fini" banner, [16] the wipeout bar cap, [17] the wipeout bar middle and
     // [18] / [19] the square button icon for controller mapping 0 / otherwise.

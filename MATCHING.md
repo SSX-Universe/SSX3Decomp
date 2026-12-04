@@ -26411,10 +26411,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEMemCard::writeDone` | Matching | 100.00% | 8 |
 | `cFEMemCard::updateStart` | Matching | 100.00% | 64 |
-| `cFEMemCard::getTextureElement(int)` | Matching | 100.00% | 8 |
-| `cFEMemCard::allocRewards` | Matching | 100.00% | 8 |
-| `func_001D93C8()` | Matching | 100.00% | 8 |
-| `cFEMemCard::purgeRewards` | Matching | 100.00% | 8 |
+| `cFEMemCard::updateChecking` | Matching | 100.00% | 8 |
+| `cFEMemCard::updateSaving` | Matching | 100.00% | 8 |
+| `cFEMemCard::updateDeleting` | Matching | 100.00% | 8 |
+| `cFEMemCard::updateLoading` | Matching | 100.00% | 8 |
 | `cFEMemCard::onLoseTransition` | Matching | 100.00% | 16 |
 | `cFEMemCard::triggerArrowPulse(char const *, char const *)` | Matching | 100.00% | 136 |
 | `cFEMemCard::checkNextAvailableDevice(cMCOverlayManager *, int, bool)` | Matching | 100.00% | 56 |
@@ -26459,7 +26459,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEPopupConfirm::setButtonText(unsigned short *, unsigned int)` | Matching | 98.15% | 216 |
 | `cFEMemCard::callbackFileExists` | Matching | 98.11% | 264 |
 | `cFEMemCard::callbackDisplayNoCards` | Matching | 98.10% | 280 |
-| `cFEMemCard::func_001D69E0` | Matching | 97.95% | 240 |
+| `cFEMemCard::confirmLoad` | Matching | 97.95% | 240 |
 | `cFEPopupConfirm::cFEPopupConfirm(cUIEngine *, cUIState *, unsigned short *, bool, bool, int, bool, bool)` | Matching | 97.59% | 184 |
 | `cFEMemCard::setMenuHighlight` | Matching | 97.50% | 176 |
 | `cFEMemCard::displayStatusPopup` | Matching | 96.63% | 120 |
@@ -27819,7 +27819,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::func_0021D1A0(float, float, float, cOVStateHUD1P::tHUDDef const *, char, int, cOVStateHUD1P::tBarConfig const *, tARGB const &, int, tRect *)` | Matching | 99.97% | 2048 |
 | `cOVStateHUD1P::renderWipeoutMeter(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tBarConfig const *, float, int, bool, t2Vector &, float)` | Matching | 99.78% | 2064 |
 | `cOVStateHUD1P::renderRank(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int)` | Matching | 99.59% | 1440 |
-| `cOVStateHUD1P::func_0021EA00(tARGB const &, t2Vector &, float, float, float, float, float, float)` | Matching | 99.51% | 840 |
+| `cOVStateHUD1P::renderGlowStrip(tARGB const &, t2Vector &, float, float, float, float, float, float)` | Matching | 99.51% | 840 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine *, tOVStateEnum)` | Matching | 99.23% | 104 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(void)` | Matching | 99.17% | 96 |
 | `cOVStateHUD1P::cOVStateHUD1P(void)` | Matching | 97.50% | 160 |
@@ -27834,7 +27834,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownOVState473E00::cUnknownOVState473E00(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 128 |
 | `cUnknownOVState473D28::cUnknownOVState473D28(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 128 |
 | `cUnknownOVState473C50::cUnknownOVState473C50(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
-| `cOVStateHUD1P::func_0021E7E0(tARGB const &, t2Vector &, t2Vector &, float, float, float, float, float)` | Matching | 0.00% | 544 |
+| `cOVStateHUD1P::renderGlow(tARGB const &, t2Vector &, t2Vector &, float, float, float, float, float)` | Matching | 0.00% | 544 |
 
 ### `fe/ovstatelodge`
 

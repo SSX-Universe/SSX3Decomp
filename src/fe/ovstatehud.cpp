@@ -25,13 +25,6 @@ INCLUDE_ASM("fe/ovstatehud", __13cOVStateHUD1P);
 #ifdef SKIP_ASM
 cOVStateHUD1P::cOVStateHUD1P() : cUIState(0)
 {
-    Unknown478 = 1.0f;
-    Unknown47C = 1.0f;
-    Unknown480 = 0.0f;
-    Unknown484 = 0.0f;
-    Unknown488 = 1.0f;
-    Unknown48C = 1.0f;
-    Unknown474 = -1;
 }
 #endif
 
@@ -585,10 +578,10 @@ void cOVStateHUD1P::renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int fla
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[24].layer - 1);
         glowPos = at;
         glowSize = digitSize;
-        func_0021E7E0(colour, glowPos, glowSize, info->rankGlowFrame, 1.8101751f, 1.8101751f, 0.5f, 1.0f);
+        renderGlow(colour, glowPos, glowSize, info->rankGlowFrame, 1.8101751f, 1.8101751f, 0.5f, 1.0f);
         glowPos = suffixAt;
         glowSize2 = suffixSize;
-        func_0021E7E0(colour, glowPos, glowSize2, info->rankGlowFrame, 1.8101751f, 1.8101751f, 0.5f, 1.0f);
+        renderGlow(colour, glowPos, glowSize2, info->rankGlowFrame, 1.8101751f, 1.8101751f, 0.5f, 1.0f);
     }
 }
 #endif
@@ -627,10 +620,10 @@ float cOVStateHUD1P::calcElemPosY(float y, float height, float scale, int align)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021E7E0__13cOVStateHUD1PRC5tARGBR8t2VectorT2fffff);
+INCLUDE_ASM("fe/ovstatehud", renderGlow__13cOVStateHUD1PRC5tARGBR8t2VectorT2fffff);
 #ifdef SKIP_ASM
 // inline: renderUberChar, later in the file, has an inlined copy; renderRank, earlier, calls it.
-inline void cOVStateHUD1P::func_0021E7E0(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
+inline void cOVStateHUD1P::renderGlow(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
                                   float alphaMin, float alphaMax)
 {
     tARGB col = colour;
@@ -643,25 +636,25 @@ inline void cOVStateHUD1P::func_0021E7E0(const tARGB& colour, t2Vector& pos, t2V
     pos.y -= dh * 0.5f;
     size.x += dw;
     size.y += dh;
-    int id = Unknown474;
+    int id = mGlow.mSourceShape;
     sDrawState* ds = cGraphicsMan::TheGraphicsMan->m_currentDrawState;
     ds->m_textureState.m_texid[0] = id;
     if (size.x > 72.0f) {
-        float mid = (Unknown484 + Unknown488) * 0.5f;
-        func_0021EA00(*c, pos, 36.0f, size.y, Unknown484, Unknown480, mid, Unknown48C);
+        float mid = (mGlow.mLeft + mGlow.mRight) * 0.5f;
+        renderGlowStrip(*c, pos, 36.0f, size.y, mGlow.mLeft, mGlow.mTop, mid, mGlow.mBottom);
         pos.x += 36.0f;
-        func_0021EA00(*c, pos, size.x - 72.0f, size.y, mid, Unknown480, mid, Unknown48C);
+        renderGlowStrip(*c, pos, size.x - 72.0f, size.y, mid, mGlow.mTop, mid, mGlow.mBottom);
         pos.x += size.x - 72.0f;
-        func_0021EA00(*c, pos, 36.0f, size.y, mid, Unknown480, Unknown488, Unknown48C);
+        renderGlowStrip(*c, pos, 36.0f, size.y, mid, mGlow.mTop, mGlow.mRight, mGlow.mBottom);
     } else {
-        func_0021EA00(*c, pos, size.x, size.y, Unknown484, Unknown480, Unknown488, Unknown48C);
+        renderGlowStrip(*c, pos, size.x, size.y, mGlow.mLeft, mGlow.mTop, mGlow.mRight, mGlow.mBottom);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", func_0021EA00__13cOVStateHUD1PRC5tARGBR8t2Vectorffffff);
+INCLUDE_ASM("fe/ovstatehud", renderGlowStrip__13cOVStateHUD1PRC5tARGBR8t2Vectorffffff);
 #ifdef SKIP_ASM
-void cOVStateHUD1P::func_0021EA00(const tARGB& colour, t2Vector& pos, float width, float height, float u0, float v0,
+void cOVStateHUD1P::renderGlowStrip(const tARGB& colour, t2Vector& pos, float width, float height, float u0, float v0,
                                   float u1, float v1)
 {
     if (height > 72.0f) {
@@ -782,7 +775,7 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
             cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(bkgd->layer + under);
             glowPos = at;
             glowSize = size;
-            func_0021E7E0(info->uberGlowColour, glowPos, glowSize, info->uberGlowFrame, 3.4f, 3.4f, 0.26035488f,
+            renderGlow(info->uberGlowColour, glowPos, glowSize, info->uberGlowFrame, 3.4f, 3.4f, 0.26035488f,
                           0.49998537f);
         }
     }

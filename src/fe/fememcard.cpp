@@ -484,9 +484,9 @@ void cFEMemCard::callbackConfirmOverwrite()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D69E0__10cFEMemCard);
+INCLUDE_ASM("fe/fememcard", confirmLoad__10cFEMemCard);
 #ifdef SKIP_ASM
-void cFEMemCard::func_001D69E0()
+void cFEMemCard::confirmLoad()
 {
     unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
     strcpy(message, SSXApp->getFELocale()->getString("kT_POPUP200CreateEdit"));
@@ -1300,19 +1300,19 @@ void cFEMemCard::onUpdate()
         updateStart();
         break;
     case 1:
-        unknownSlot27();
+        updateChecking();
         break;
     case 2:
         updateSkip();
         break;
     case 3:
-        unknownSlot28();
+        updateSaving();
         break;
     case 4:
-        unknownSlot30();
+        updateDeleting();
         break;
     case 5:
-        unknownSlot29();
+        updateLoading();
         break;
     case 6: {
         cMCOverlayManager* doneManager = SSXApp->getMCManager();
@@ -1414,9 +1414,9 @@ void cFEMemCard::updateStart()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", getTextureElement__10cFEMemCardi);
+INCLUDE_ASM("fe/fememcard", updateChecking__10cFEMemCard);
 #ifdef SKIP_ASM
-void cFEMemCard::getTextureElement(int index)
+void cFEMemCard::updateChecking()
 {
 }
 #endif
@@ -1429,21 +1429,23 @@ void cFEMemCard::updateSkip()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", allocRewards__10cFEMemCard);
+INCLUDE_ASM("fe/fememcard", updateSaving__10cFEMemCard);
 #ifdef SKIP_ASM
-void cFEMemCard::allocRewards()
+void cFEMemCard::updateSaving()
 {
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D93C8__Fv);
+INCLUDE_ASM("fe/fememcard", updateDeleting__10cFEMemCard);
 #ifdef SKIP_ASM
-void func_001D93C8() {}
+void cFEMemCard::updateDeleting()
+{
+}
 #endif
 
-INCLUDE_ASM("fe/fememcard", purgeRewards__10cFEMemCard);
+INCLUDE_ASM("fe/fememcard", updateLoading__10cFEMemCard);
 #ifdef SKIP_ASM
-void cFEMemCard::purgeRewards()
+void cFEMemCard::updateLoading()
 {
 }
 #endif
