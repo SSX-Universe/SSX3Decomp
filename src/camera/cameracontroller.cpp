@@ -5,6 +5,13 @@
 #include "camera/cameracontroller.h"
 #include "camera/cameraalgolist.h"
 #include "camera/cameraalgorithms.h"
+#include "camera/race/fromfrontchasealgo.h"
+#include "camera/trigger/cameratriggerlist.h"
+#include "camera/trigger/cameratriggeractions.h"
+#include "camera/trigger/cameratriggervolumes.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "replay/replay.h"
 
 INCLUDE_ASM("camera/cameracontroller", __17cCameraControllerP7cCamera);
 #ifdef SKIP_ASM
@@ -161,4 +168,190 @@ void cChaseCameraController::createChaseAlgorithmCut(eCamAlgoType type, cCTActio
 #endif
 
 INCLUDE_ASM("camera/cameracontroller", createChaseAlgorithmBlend__22cChaseCameraController12eCamAlgoTypeP9cCTActionf);
+#ifdef SKIP_ASM
+// Makes the chase algorithm for a camera type, adds it with the blend time (no blend in a replay) and snaps it.
+// The cases are in the retail block order.
+void cChaseCameraController::createChaseAlgorithmBlend(eCamAlgoType type, cCTAction* action, float blendTime)
+{
+    cChaseAlgorithm* algorithm = 0;
+    if (CamSwitchRecord.IsInReplay) {
+        blendTime = 1.0f;
+    }
+    switch (type) {
+    case CAMERA_ALGORITHM_TRIGGER_BOUNDED: {
+        if (!SSXApp->getGame()->getReplay()->isPlayback()) {
+            cCTBoundObj* bound = static_cast<cCTActionBoundedCam*>(action)->BoundObj;
+            if (bound->Type == eCTBoundObjLine) {
+                cCTBoundObjLine* line = static_cast<cCTBoundObjLine*>(bound);
+                algorithm = new ("SUPERPIPE Chase Camera Algorithm", 0x20000000, 0)
+                    cSUPERPIPEChaseAlgorithm(line->worldPoint1(), line->worldPoint2());
+                break;
+            }
+        }
+        cBoundedAlgorithm* bounded = new ("Bounded Camera Algorithm", 0x20000000, 0) cBoundedAlgorithm;
+        algorithm = bounded;
+        bounded->setBoundAction(static_cast<cCTActionBoundedCam*>(action));
+        break;
+    }
+    case CAMERA_ALGORITHM_TRIGGER_SPLINE: {
+        cCTActionSpline* splineAction = static_cast<cCTActionSpline*>(action);
+        cCTSpline* spline = splineAction->Spline;
+        algorithm = new ("Spline Camera Algorithm", 0x20000000, 0)
+            cSplineCamAlgorithm(spline->worldPoint(0), spline->worldPoint(1), spline->worldPoint(2),
+                                spline->worldPoint(3), splineAction->Time, splineAction->LeadDistance,
+                                splineAction->HeightOffset, splineAction->FieldOfView);
+        break;
+    }
+    case CAMERA_ALGORITHM_CHASE_IDLE:
+        algorithm = new ("Idle Chase Camera Algorithm", 0x20000000, 0) cIdleChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_MID_RIGHT:
+        algorithm = new ("Mid Right Chase Camera Algorithm", 0x20000000, 0) cMidRightChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_MID_LEFT:
+        algorithm = new ("Mid Left Chase Camera Algorithm", 0x20000000, 0) cMidLeftChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_MANUAL:
+        algorithm = new ("Manual Chase Camera Algorithm", 0x20000000, 0) cManualChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_LAZY:
+        algorithm = new ("Lazy Chase Camera Algorithm", 0x20000000, 0) cLazyChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_DIRECTION_N:
+        algorithm = new ("Direction N Chase Camera Algorithm", 0x20000000, 0)
+            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)0);
+        break;
+    case CAMERA_ALGORITHM_CHASE_DIRECTION_NW:
+        algorithm = new ("Direction NW Chase Camera Algorithm", 0x20000000, 0)
+            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)1);
+        break;
+    case CAMERA_ALGORITHM_CHASE_DIRECTION_W:
+        algorithm = new ("Direction W Chase Camera Algorithm", 0x20000000, 0)
+            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)2);
+        break;
+    case CAMERA_ALGORITHM_CHASE_DIRECTION_SW:
+        algorithm = new ("Direction SW Chase Camera Algorithm", 0x20000000, 0)
+            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)3);
+        break;
+    case CAMERA_ALGORITHM_CHASE_DIRECTION_S:
+        algorithm = new ("Direction S Chase Camera Algorithm", 0x20000000, 0)
+            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)4);
+        break;
+    case CAMERA_ALGORITHM_CHASE_DIRECTION_SE:
+        algorithm = new ("Direction SE Chase Camera Algorithm", 0x20000000, 0)
+            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)5);
+        break;
+    case CAMERA_ALGORITHM_CHASE_DIRECTION_E:
+        algorithm = new ("Direction E Chase Camera Algorithm", 0x20000000, 0)
+            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)6);
+        break;
+    case CAMERA_ALGORITHM_CHASE_DIRECTION_NE:
+        algorithm = new ("Direction NE Chase Camera Algorithm", 0x20000000, 0)
+            cDirectionChaseAlgorithm((cDirectionChaseAlgorithm::eCamDirection)7);
+        break;
+    case CAMERA_ALGORITHM_CHASE_LOOKBACK:
+        algorithm = new ("Look Back Chase Camera Algorithm", 0x20000000, 0) cLookBackChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_MATRIX:
+        algorithm = new ("Matrix Chase Camera Algorithm", 0x20000000, 0) cMatrixChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_RELATIVE_FRONT:
+    case CAMERA_ALGORITHM_CHASE_RELATIVE_FRONT_LEFT:
+    case CAMERA_ALGORITHM_CHASE_RELATIVE_LEFT:
+    case CAMERA_ALGORITHM_CHASE_RELATIVE_REAR_LEFT:
+    case CAMERA_ALGORITHM_CHASE_RELATIVE_REAR:
+    case CAMERA_ALGORITHM_CHASE_RELATIVE_REAR_RIGHT:
+    case CAMERA_ALGORITHM_CHASE_RELATIVE_RIGHT:
+    case CAMERA_ALGORITHM_CHASE_RELATIVE_FRONT_RIGHT:
+    {
+        float angle = (float)(type - CAMERA_ALGORITHM_CHASE_RELATIVE_FRONT) * (EA::Math::kPi / 4.0f);
+        algorithm = new ("Relative Chase Camera Algorithm", 0x20000000, 0) cRelativeChaseAlgorithm(angle);
+        algorithm->AlgorithmType = type;
+        break;
+    }
+    case CAMERA_ALGORITHM_CHASE_NEAR:
+    case CAMERA_ALGORITHM_CHASE_DEFAULT_2:
+        algorithm = new ("DEFAULT_2 Chase Camera Algorithm", 0x20000000, 0) cDEFAULT_2ChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_FAR:
+    case CAMERA_ALGORITHM_CHASE_DEFAULT_4:
+        algorithm = new ("DEFAULT_4 Chase Camera Algorithm", 0x20000000, 0) cDEFAULT_4ChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_MID:
+    case CAMERA_ALGORITHM_CHASE_FIRST_PERSON:
+    case CAMERA_ALGORITHM_CHASE_HALFPIPE:
+    case CAMERA_ALGORITHM_CHASE_TIGHT:
+    case CAMERA_ALGORITHM_CHASE_SLOPE_STYLE:
+    case CAMERA_ALGORITHM_CHASE_TRICKY:
+    case CAMERA_ALGORITHM_CHASE_MID_FOV:
+    case CAMERA_ALGORITHM_CHASE_STUBBORN:
+    case CAMERA_ALGORITHM_CHASE_VERY_FAR:
+    case CAMERA_ALGORITHM_CHASE_BOOT_LEFT:
+    case CAMERA_ALGORITHM_CHASE_BOOT_RIGHT:
+    case CAMERA_ALGORITHM_CHASE_PAUL_STUBBORN:
+    case CAMERA_ALGORITHM_CHASE_LARRY_STUBBORN:
+    case CAMERA_ALGORITHM_CHASE_DYNAMIC_LARRY_STUBBORN:
+    case CAMERA_ALGORITHM_CHASE_DYNAMIC_PAUL_STUBBORN:
+    case CAMERA_ALGORITHM_CHASE_DYNAMIC_STUBBORN:
+    case CAMERA_ALGORITHM_CHASE_HIGH_STUBBORN:
+    case CAMERA_ALGORITHM_CHASE_ARA1:
+    case CAMERA_ALGORITHM_CHASE_ASS1:
+    case CAMERA_ALGORITHM_CHASE_ABA1:
+    case CAMERA_ALGORITHM_CHASE_ABC1:
+    case CAMERA_ALGORITHM_CHASE_BRA2:
+    case CAMERA_ALGORITHM_CHASE_BHP1:
+    case CAMERA_ALGORITHM_CHASE_CRA3:
+    case CAMERA_ALGORITHM_CHASE_CHP2:
+    case CAMERA_ALGORITHM_CHASE_CBA2:
+    case CAMERA_ALGORITHM_CHASE_DRA4:
+    case CAMERA_ALGORITHM_CHASE_DBC2:
+    case CAMERA_ALGORITHM_CHASE_DSS2:
+    case CAMERA_ALGORITHM_CHASE_ERA5:
+    case CAMERA_ALGORITHM_CHASE_ESS3:
+    case CAMERA_ALGORITHM_CHASE_EBA3:
+    case CAMERA_ALGORITHM_CHASE_EHP3:
+    case CAMERA_ALGORITHM_CHASE_EBC3:
+    case CAMERA_ALGORITHM_CHASE_DEFAULT_1:
+    case CAMERA_ALGORITHM_CHASE_DEFAULT_3:
+    case CAMERA_ALGORITHM_CHASE_DEFAULT_5:
+    case CAMERA_ALGORITHM_CHASE_SAFE_LOW:
+    case CAMERA_ALGORITHM_CHASE_SAFE_HIGH:
+    case CAMERA_ALGORITHM_CHASE_REPLAY:
+        algorithm = new ("DEFAULT_3 Chase Camera Algorithm", 0x20000000, 0) cDEFAULT_3ChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_SPOKE:
+        algorithm = new ("SPOKE Chase Camera Algorithm", 0x20000000, 0) cSPOKEChaseAlgorithm;
+        break;
+    case CAMERA_ALGORITHM_CHASE_SUPERPIPE:
+        algorithm = 0;
+        break;
+    case CAMERA_ALGORITHM_CHASE_POST_RACE_1:
+        algorithm = new ("POST_RACE_1 Chase Camera Algorithm", 0x20000000, 0) cPOST_RACE_1ChaseAlgorithm(Target);
+        break;
+    case CAMERA_ALGORITHM_REPLAY_FRONT_RIGHT:
+        algorithm = new ("Relative Chase Camera Algorithm", 0x20000000, 0)
+            cRelativeChaseAlgorithm(-EA::Math::kPi / 8.0f);
+        algorithm->AlgorithmType = type;
+        break;
+    case CAMERA_ALGORITHM_REPLAY_FRONT_LEFT:
+        algorithm = new ("Relative Chase Camera Algorithm", 0x20000000, 0)
+            cRelativeChaseAlgorithm(EA::Math::kPi / 8.0f);
+        algorithm->AlgorithmType = type;
+        break;
+    case CAMERA_ALGORITHM_REPLAY_REAR_RIGHT:
+        algorithm = new ("Relative Chase Camera Algorithm", 0x20000000, 0)
+            cRelativeChaseAlgorithm(-3.0f * EA::Math::kPi / 4.0f);
+        algorithm->AlgorithmType = type;
+        break;
+    case CAMERA_ALGORITHM_REPLAY_REAR_LEFT:
+        algorithm = new ("Relative Chase Camera Algorithm", 0x20000000, 0)
+            cRelativeChaseAlgorithm(3.0f * EA::Math::kPi / 4.0f);
+        algorithm->AlgorithmType = type;
+        break;
+    }
+    algorithm->setTarget(Target);
+    addAlgorithm(algorithm, blendTime);
+    algorithm->snapCurrent();
+}
+#endif
 
