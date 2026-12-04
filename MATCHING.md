@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,400 | 62.22% |
+| Matching | 9,411 | 62.30% |
 | Partial | 357 | 2.36% |
-| Not started | 5,350 | 35.41% |
+| Not started | 5,339 | 35.34% |
 | **Total** | **15,107** | |
 
-Code matched: 1,693,220 of 3,333,300 bytes (50.80%).
+Code matched: 1,693,524 of 3,333,300 bytes (50.81%).
 
 ## Per-file summary
 
@@ -213,6 +213,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
+| `dirtysock/displist` | 11 | 0 | 8 | 19 |
 | `fe/fereal` | 10 | 1 | 1 | 12 |
 | `fe/feridermanager` | 10 | 1 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
@@ -23832,78 +23833,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `usprintf(unsigned short*, const char*, ...)` | Matching | 100.00% | 168 |
 
-### `_UnknownLib/DispListAdd`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListChange`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListClear`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListCompare`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListCount`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListCreate`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListDataGet`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListDataSet`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListDestroy`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListDirty`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListExpand`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListFilt`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListGet`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListIndex`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListOrder`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListSet`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListShown`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/DispListSort`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/FILE_loadpackat`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -27289,10 +27218,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003EDF50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003EE480`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -30784,6 +30709,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `dirtysock/dirtylibps2`
 
 0 matching, 0 partial, 2 not started (2 total)
+
+### `dirtysock/displist`
+
+11 matching, 0 partial, 8 not started (19 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `DispListCount` | Matching | 100.00% | 8 |
+| `DispListShown` | Matching | 100.00% | 8 |
+| `DispListSort` | Matching | 100.00% | 32 |
+| `DispListFilt` | Matching | 100.00% | 32 |
+| `DispListDataSet` | Matching | 100.00% | 8 |
+| `DispListDataGet` | Matching | 100.00% | 8 |
+| `DispListIndex` | Matching | 93.75% | 64 |
+| `DispListCompare` | Matching | 92.86% | 56 |
+| `DispListChange` | Matching | 87.50% | 32 |
+| `DispListDirty` | Matching | 87.50% | 32 |
+| `DispListGet` | Matching | 83.33% | 24 |
 
 ### `dirtysock/lobbycheat`
 
