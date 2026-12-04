@@ -6149,6 +6149,7 @@ func_002A67F0__21tUnknownCrowdInstance = 0x002A67F0; //type:func
 func_002A6808__21tUnknownCrowdInstance = 0x002A6808; //type:func
 func_002A6848__21tUnknownCrowdInstance = 0x002A6848; //type:func
 func_002A68B0__21tUnknownCrowdInstanceP20cBankMonitorInstancef = 0x002A68B0; //type:func
+__9cCrowdSysiii14eSOUNDDEF_MODE = 0x002A69A0; //type:func
 func_002A6D18__9cCrowdSys = 0x002A6D18; //type:func
 func_002A6D78__9cCrowdSysPCcT1ii = 0x002A6D78; //type:func
 func_002A6F38__9cSSXAudio = 0x002A6F38; //type:func
