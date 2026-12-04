@@ -1571,6 +1571,7 @@ chained assignment in both directions.
   an instance local (94.76%), the matrix array declared first (91%), the texture index or the world in a local, the
   resource ID fields in the other order (92.56%).
 | ai/rider | `alignRiderAxis__6cRiderRC8t4VectorT1ff` | 97.56% | equivalent | Same calls and maths (prerotateto onto the axis, prerotate by -fATan2 of the inverse-rotated velocity, delta = target * Q.invert(), getAngleAxis, fMin(maxAngle, angle * blend) / 60, Q = turn * Q). Two diffs left: blend and maxAngle sit in swapped saved registers, and retail builds the final turn w-first in a temporary and copies it. A w-first tquat::setAxisAngle (animation/animmodel.h) would likely fix the second; that is a wide-header experiment, left for later. |
+| ai/control/boardpresscontrol | `checkForWipeout__18cBoardPressControlRC14tBoardPressCmd` | 94.66% | equivalent | Retail loads the 1/31 literal again for getBoardPivot (a second .lit4 entry); ours reuses the register from getBoardPress, which shifts float and argument register allocation through the middle of the function (the rider pointer is a3, not a1). Tried: `>?`/if/`0.0f >?` floors, a rider local, explicit BoardPress/BoardPivot maths instead of the inlines, a BalanceSec local, if-forms of the min clamps, and statement orders (see below) |
 
 ## visualfx/worldlightman: GetIntensity__14cWorldLightManRC8t4VectorRC12tLightRecord (99.48%)
 
@@ -1592,3 +1593,18 @@ chained assignment in both directions.
   an inlined reference-returning accessor our t4Vector lacks.
 - **Tried:** direct member access, ->, casts, references and pointer locals (all fold the offset). Adding the
   accessors to t4Vector is a wide-header experiment, left for later.
+
+## ai/control/boardpresscontrol: checkForWipeout__18cBoardPressControlRC14tBoardPressCmd (94.66%)
+
+- **Best:** 94.66% (`scripts/check_func.py ai/control/boardpresscontrol checkForWipeout__18cBoardPressControlRC14tBoardPressCmd`);
+  same behaviour.
+- **Differs:** retail has two .lit4 entries for 1/31 (gp-0x7628 for getBoardPress, gp-0x7624 for getBoardPivot)
+  and loads the second inside the BalanceSec > 1 branch. Ours loads 1/31 once and keeps it in a register for the
+  pivot, so the float and argument registers are allocated differently from there on: the rider pointer ends up in
+  a3 instead of a1, and the second graph pointer in a0 instead of v1. Retail also floors the press with max.s.
+- **Tried:** `press >? 0.0f` (max.s, but BalanceSec is then loaded earlier: 90.71%), `0.0f >? press` (90.71%),
+  `if (press < 0.0f) press = 0.0f` (best, 94.66%), a `cRider* rider = this` local (86.53-88.13%), a ternary for the
+  kPM_Tail negation (88.26%), explicit `cmd.BoardPress/BoardPivot * (1.0f / 31.0f)` instead of the inlines (no
+  change), a BalanceSec local (91.10%), if-forms of the two min clamps (91.23-92.38%), `0.5f < stick` (no change),
+  and computing the pivot before the stick local (no change). Computing ~Velocity before copying Pos into the
+  tCollideInfo is retail's order (86.10% -> 90.71%).

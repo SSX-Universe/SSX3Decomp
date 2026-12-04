@@ -4,7 +4,12 @@
 #include "ai/ridermetrix.h"
 #include "ai/riderhandler.h"
 #include "sound/ssxaudio.h"
+#include "sound/audiointerface.h"
 #include "eamath.h"
+
+// The two balance-rate graphs checkForWipeout blends (unnamed; small data in ai/ai, see docs/unnamed_symbols.md).
+extern const t2Vector* D_004A1114;
+extern const t2Vector* D_004A111C;
 
 INCLUDE_ASM("ai/control/boardpresscontrol", gainFocus__18cBoardPressControl13eControlState);
 #ifdef SKIP_ASM
@@ -437,6 +442,72 @@ bool cBoardPressControl::checkForPivot(const tBoardPressCmd& cmd)
 #endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForWipeout__18cBoardPressControlRC14tBoardPressCmd);
+#ifdef SKIP_ASM
+// Steers the press balance toward the stick (all the way once the press has been held a second) and wipes the
+// rider out after a second fully off balance.
+bool cBoardPressControl::checkForWipeout(const tBoardPressCmd& cmd)
+{
+    float dt = TimeWarp * (1.0f / 60.0f);
+    BalanceSec += dt;
+    if (BoardPressBal.Value == 1.0f) {
+        OffBalanceSec += dt;
+    } else {
+        OffBalanceSec = 0.0f;
+    }
+    float press = cmd.getBoardPress();
+    if (PressMode == kPM_Tail) {
+        press = -press;
+    }
+    if (press < 0.0f) {
+        press = 0.0f;
+    }
+    if (BalanceSec <= 1.0f) {
+        press = press <? BalanceSec * 0.5f + 0.5f;
+    } else {
+        float pivot = EA::Math::fAbs(cmd.getBoardPivot());
+        float stick = press;
+        if (press <= pivot) {
+            stick = pivot;
+        }
+        press = 0.0f;
+        if (stick > 0.5f) {
+            press = 1.0f;
+        }
+    }
+    float rate;
+    if ((press <= 0.5f && BoardPressBal.Value > 0.5f) || (press >= 0.5f && BoardPressBal.Value < 0.5f)) {
+        rate = 1.0f;
+    } else {
+        float low = cfmGraphEval(D_004A1114, BoardPressBal.Value);
+        float high = cfmGraphEval(D_004A111C, BoardPressBal.Value);
+        float t = BalanceSec * 0.2000089586f <? 1.0f;
+        rate = low * (1.0f - t) + high * t;
+        if (BoardPressBal.Value > 0.8f) {
+            cAudioInterface::bxAudio()->func_002A1560(this);
+        }
+    }
+    BoardPressBal.RateSlide(press, rate * dt);
+    if (OffBalanceSec > 1.0f) {
+        float speed = ~Velocity;
+        tCollideInfo info;
+        info.Pos = Orientation.P;
+        info.Reflect = -t4Vector::ZAxis;
+        info.Vel = speed;
+        if (speed > 0.001f) {
+            info.Direct = Velocity / speed;
+        } else {
+            info.Direct = t4Vector::ZAxis;
+        }
+        if (PressMode == kPM_Tail) {
+            flagEventWipeout(static_cast<tAIAnimID>(0x167), false, SurfaceType, info);
+        } else {
+            flagEventWipeout(static_cast<tAIAnimID>(0x166), false, SurfaceType, info);
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForExit__18cBoardPressControlRC14tBoardPressCmd);
 #ifdef SKIP_ASM
