@@ -109,10 +109,10 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
         cUIText* rider = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (i < numRiders) {
             if (race->getGamePath() == 2 && (i == human0 || i == human1)) { // an eBEGamePath value
-                sprintf(buf, "%s (%s)", character->func_0014EEC8(chr, alt), player->func_00146F88(i));
+                sprintf(buf, "%s (%s)", character->getShortNameByCharacter(chr, alt), player->func_00146F88(i));
                 rider->setAsciiString(buf);
             } else {
-                rider->setAsciiString(character->func_0014EEC8(chr, alt));
+                rider->setAsciiString(character->getShortNameByCharacter(chr, alt));
             }
         } else {
             rider->setVisible(false);

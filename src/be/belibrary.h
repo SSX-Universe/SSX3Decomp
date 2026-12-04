@@ -590,7 +590,7 @@ public:
     // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.
     static signed char locationCollectibles[][1];
     // The five-entry high score table of an event at a location, or 0 (see docs/unnamed_symbols.md).
-    static tBEHighScore* func_0014AB20(int location, int gameEvent);
+    static tBEHighScore* getHighScoreTable(int location, int gameEvent);
 };
 
 #endif /* BE_BELIBRARY_H */

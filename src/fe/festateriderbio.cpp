@@ -242,7 +242,7 @@ void cFEStateRiderBio::func_00191228()
         cBECharacterInterface* character =
             static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
         char stringName[64];
-        sprintf(stringName, "kT_FULLBIO1%s", character->func_0014EEC8(mCharID, 0));
+        sprintf(stringName, "kT_FULLBIO1%s", character->getShortNameByCharacter(mCharID, 0));
         bio->clearBuffer();
         bio->addUnicodeStringByID(GetHashValue32(stringName));
     }

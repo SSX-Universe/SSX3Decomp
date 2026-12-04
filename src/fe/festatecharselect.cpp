@@ -169,7 +169,7 @@ void cFEStateCharSelect::onWidgetCreate(cUIThing* widget)
             if (hashName == GetHashValue32(name)) {
                 cBECharacterInterface* character =
                     static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
-                static_cast<cUIText*>(widget)->setAsciiString(character->func_0014EEC8(D_00440F68[i], 0));
+                static_cast<cUIText*>(widget)->setAsciiString(character->getShortNameByCharacter(D_00440F68[i], 0));
                 widget->setMiscData(i);
                 widget->setVisible(false);
                 break;

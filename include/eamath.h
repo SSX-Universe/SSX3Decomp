@@ -242,6 +242,20 @@ inline float rateslide(float cur, float target, float rate)
     return result;
 }
 
+// The int overload (rateslide(int, int, int) in the PSP build).
+inline int rateslide(int cur, int target, int rate)
+{
+    int result;
+    if (target + rate < cur) {
+        result = cur - rate;
+    } else if (cur < target - rate) {
+        result = cur + rate;
+    } else {
+        result = target;
+    }
+    return result;
+}
+
 // Clamps x to [lo, hi] (a global helper in the PSP build). The upper clamp is the g++ minimum operator, which
 // compiles to min.s. Written as an if with one result local (not a conditional expression): retail loads hi
 // before the lo test, e.g. cRailslideMotion::setCrookedAngle.

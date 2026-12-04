@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,342 | 61.84% |
-| Partial | 346 | 2.29% |
-| Not started | 5,419 | 35.87% |
+| Matching | 9,343 | 61.85% |
+| Partial | 347 | 2.30% |
+| Not started | 5,417 | 35.86% |
 | **Total** | **15,107** | |
 
-Code matched: 1,670,292 of 3,330,616 bytes (50.15%).
+Code matched: 1,670,588 of 3,330,616 bytes (50.16%).
 
 ## Per-file summary
 
@@ -299,6 +299,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/conveyornode` | 5 | 1 | 0 | 6 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
+| `object/spring` | 5 | 1 | 0 | 6 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
@@ -311,7 +312,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `object/counternode` | 5 | 0 | 0 | 5 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
-| `object/spring` | 5 | 0 | 1 | 6 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `path/aipath` | 5 | 0 | 0 | 5 |
 | `render/bxshadow` | 4 | 1 | 0 | 5 |
@@ -996,6 +996,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0018EB40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001946A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00194A60` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00194BF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00194DD0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001952E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195328` | 1 | 0 | 0 | 1 |
@@ -8642,7 +8643,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00194BF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMainMenu::onPreRender2D` | Matching | 98.32% | 296 |
 
 ### `_Unknown/func_00194DD0`
 
@@ -24803,7 +24808,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEUserAwards::coutBits(int, unsigned char const *) const` | Matching | 100.00% | 104 |
 | `cBEUserAwards::setAward(int, int, int)` | Matching | 100.00% | 200 |
 | `cBEUserAwards::getNumAwards(int, int) const` | Matching | 100.00% | 24 |
-| `cBEUserAwards::func_0015A768(int) const` | Matching | 100.00% | 16 |
+| `cBEUserAwards::getAwardBits(int) const` | Matching | 100.00% | 16 |
 | `cBERewardDB::cBERewardDB(void)` | Matching | 100.00% | 88 |
 | `cBERewardDB::initRewards(char *)` | Matching | 99.67% | 1344 |
 | `cBERewardDB::init(bool)` | Matching | 99.67% | 168 |
@@ -24909,8 +24914,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBECharacterInterface::getIsGoofyFoot(int) const` | Matching | 100.00% | 56 |
 | `cBECharacterInterface::getScale(int) const` | Matching | 99.79% | 344 |
 | `cBECharacterInterface::getShortName(int)` | Matching | 99.29% | 112 |
-| `cBECharacterInterface::func_0014EEC8(int, int)` | Matching | 99.29% | 56 |
-| `cBECharacterInterface::func_0014EF00(int)` | Matching | 99.17% | 48 |
+| `cBECharacterInterface::getShortNameByCharacter(int, int)` | Matching | 99.29% | 56 |
+| `cBECharacterInterface::getNickName(int)` | Matching | 99.17% | 48 |
 | `cBECharacterInterface::getThis` | Matching | 94.35% | 80 |
 | `cBECharacterInterface::getWeight(int)` | Matching | 93.75% | 64 |
 
@@ -24933,7 +24938,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEEconInterface::buyAttribute(int, eBECharacters, int)` | Matching | 99.89% | 560 |
 | `cBEEconInterface::sellAttribute(int, eBECharacters, int)` | Matching | 99.07% | 472 |
 | `cBEEconInterface::getThis` | Matching | 94.35% | 80 |
-| `cBEEconInterface::func_00150A58(int, int, int)` | Matching | 92.86% | 56 |
+| `cBEEconInterface::setMoney(int, int, int)` | Matching | 92.86% | 56 |
 | `cBEEconInterface::getCollectableCash(eBEPeakID) const` | Matching | 92.86% | 56 |
 | `cBEEconInterface::getMissionCash(int) const` | Matching | 92.86% | 56 |
 
@@ -25069,7 +25074,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cBEOptionInterface::getDefaultQuickKeyMessageHashValue(int)` | Matching | 100.00% | 48 |
 | `cBERules::getAIStartDelaySecs` | Matching | 100.00% | 40 |
-| `cBERules::func_0014F810(int)` | Matching | 100.00% | 96 |
+| `cBERules::hasModifiedRules(int)` | Matching | 100.00% | 96 |
 | `cBERules::getMaxDelaySecs` | Matching | 100.00% | 40 |
 | `cBEOptionInterface::defaultSound` | Matching | 99.97% | 160 |
 | `cBEOptionInterface::resetQuickKey(int)` | Matching | 99.96% | 112 |
@@ -25289,7 +25294,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEScoreInterface::processRiderRanking(int, int, unsigned int)` | Matching | 100.00% | 512 |
 | `cBEScoreInterface::func_001550E8(int, int, int)` | Matching | 100.00% | 72 |
 | `cBEScoreInterface::func_00155130(int)` | Matching | 100.00% | 96 |
-| `cBEScoreInterface::func_00155288(int, int)` | Matching | 100.00% | 40 |
+| `cBEScoreInterface::getPlayerBestStats(int, int)` | Matching | 100.00% | 40 |
 | `cBEScoreInterface::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::isEligibleForHighScore(int)` | Matching | 100.00% | 104 |
@@ -25305,8 +25310,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEScoreInterface::getThis` | Matching | 95.29% | 96 |
 | `cBEScoreInterface::getCurrentHighlightLevel(int)` | Matching | 94.44% | 72 |
 | `cBEScoreInterface::cBEScoreInterface(void)` | Matching | 92.86% | 56 |
-| `cBEScoreInterface::func_001552F8(int, int)` | Matching | 91.67% | 48 |
-| `cBEScoreInterface::func_00155270(int)` | Matching | 83.33% | 24 |
+| `cBEScoreInterface::isBetterMedal(int, int)` | Matching | 91.67% | 48 |
+| `cBEScoreInterface::getPlayerLastCompletedEventStats(int)` | Matching | 83.33% | 24 |
 
 ### `be/beintstat`
 
@@ -25379,7 +25384,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBELibrary::~cBELibrary(void)` | Matching | 97.75% | 224 |
 | `cBELibrary::getScoreType(eBELocationID, eBEGameEvent)` | Matching | 96.67% | 120 |
 | `cBELibrary::getProfileIndex(int)` | Matching | 95.00% | 80 |
-| `cBELibrary::func_0014AB20(int, int)` | Matching | 94.44% | 72 |
+| `cBELibrary::getHighScoreTable(int, int)` | Matching | 94.44% | 72 |
 | `cBELibrary::writeToData(void *)` | Partial | 93.24% | 1112 |
 | `cBELibrary::readFromData(void *)` | Partial | 89.98% | 1344 |
 
@@ -30291,13 +30296,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/spring`
 
-5 matching, 0 partial, 1 not started (6 total)
+5 matching, 1 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSpring::~cSpring(void)` | Matching | 100.00% | 80 |
 | `cSpring::setupNodes` | Matching | 100.00% | 192 |
 | `cSpring::setupSpring(tSpringData *, float)` | Matching | 99.97% | 120 |
+| `cSpring::update` | Partial | 98.91% | 1560 |
 | `cSpring::cSpring(cBxReplayFrame *)` | Matching | 96.88% | 128 |
 | `cSpring::cSpring(void)` | Matching | 75.00% | 16 |
 
@@ -32393,43 +32399,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::func_002AFD10(int)` | Matching | 100.00% | 48 |
 | `cSpeechInstance::func_002B07E8(int)` | Matching | 100.00% | 8 |
 | `cSpeechInstance::func_002B07F0(int)` | Matching | 100.00% | 8 |
-| `tUnknownSpeechSys::func_002B0C78` | Matching | 100.00% | 104 |
-| `tUnknownSpeechSys::func_002B1058(int, int, void (*)(int), int, float)` | Matching | 100.00% | 208 |
-| `tUnknownSpeechSys::func_002B1220(int)` | Matching | 100.00% | 40 |
-| `tUnknownSpeechSys::func_002B1520(int, int)` | Matching | 100.00% | 384 |
-| `tUnknownSpeechSys::func_002B16A0(int, int)` | Matching | 100.00% | 128 |
-| `tUnknownSpeechSys::func_002B1720` | Matching | 100.00% | 56 |
-| `tUnknownSpeechSys::func_002B1758(int)` | Matching | 100.00% | 40 |
+| `cSpeechSys::func_002B0C78` | Matching | 100.00% | 104 |
+| `cSpeechSys::func_002B1058(int, int, void (*)(int), int, float)` | Matching | 100.00% | 208 |
+| `cSpeechSys::func_002B1220(int)` | Matching | 100.00% | 40 |
+| `cSpeechSys::func_002B1520(int, int)` | Matching | 100.00% | 384 |
+| `cSpeechSys::func_002B16A0(int, int)` | Matching | 100.00% | 128 |
+| `cSpeechSys::func_002B1720` | Matching | 100.00% | 56 |
+| `cSpeechSys::func_002B1758(int)` | Matching | 100.00% | 40 |
 | `cSpeechInstance::cSpeechInstance(int, int, int, int, int, int)` | Matching | 99.98% | 208 |
 | `cSpeechInstance::func_002AFC88(int)` | Matching | 99.97% | 136 |
 | `cSpeechInstance::~cSpeechInstance(void)` | Matching | 99.96% | 336 |
 | `cSpeechInstance::func_002B0290` | Matching | 99.92% | 144 |
-| `tUnknownSpeechSys::func_002B1268(cMonitorInstance *)` | Matching | 99.70% | 224 |
-| `tUnknownSpeechSys::~tUnknownSpeechSys(void)` | Matching | 99.49% | 400 |
+| `cSpeechSys::func_002B1268(cMonitorInstance *)` | Matching | 99.70% | 224 |
+| `cSpeechSys::~cSpeechSys(void)` | Matching | 99.49% | 400 |
 | `cSpeechInstance::func_002B0088(int, int, int)` | Matching | 99.45% | 520 |
 | `func_002B03B8(const char*)` | Matching | 98.61% | 288 |
 | `cSpeechInstance::func_002AFD40(int, char *, int, int)` | Partial | 98.33% | 840 |
-| `tUnknownSpeechSys::func_002B1348(cMonitorInstance *)` | Partial | 98.32% | 224 |
+| `cSpeechSys::func_002B1348(cMonitorInstance *)` | Partial | 98.32% | 224 |
 | `func_002AF960(const char*, int, void*)` | Matching | 98.23% | 248 |
-| `tUnknownSpeechSys::func_002B1458(int, int, int, int, float, int, bool)` | Partial | 97.90% | 200 |
-| `tUnknownSpeechSys::func_002B0CE0` | Matching | 97.50% | 192 |
-| `tUnknownSpeechSys::func_002B0E60(int, int, int, int, int, int)` | Matching | 97.50% | 176 |
-| `tUnknownSpeechSys::func_002B0F48(int)` | Matching | 97.50% | 160 |
-| `tUnknownSpeechSys::func_002B0DA0` | Matching | 97.06% | 136 |
-| `tUnknownSpeechSys::func_002B1128(int)` | Matching | 97.00% | 136 |
+| `cSpeechSys::func_002B1458(int, int, int, int, float, int, bool)` | Partial | 97.90% | 200 |
+| `cSpeechSys::func_002B0CE0` | Matching | 97.50% | 192 |
+| `cSpeechSys::func_002B0E60(int, int, int, int, int, int)` | Matching | 97.50% | 176 |
+| `cSpeechSys::func_002B0F48(int)` | Matching | 97.50% | 160 |
+| `cSpeechSys::func_002B0DA0` | Matching | 97.06% | 136 |
+| `cSpeechSys::func_002B1128(int)` | Matching | 97.00% | 136 |
 | `cSpeechInstance::func_002B0348(char const *, int, void *)` | Matching | 96.36% | 112 |
 | `cSpeechBank::~cSpeechBank(void)` | Matching | 95.83% | 96 |
-| `tUnknownSpeechSys::func_002B0E28(int)` | Matching | 92.86% | 56 |
-| `tUnknownSpeechSys::func_002B0F10(int, int)` | Matching | 92.86% | 56 |
-| `tUnknownSpeechSys::func_002B0FE8(int, int)` | Matching | 92.86% | 56 |
-| `tUnknownSpeechSys::func_002B1020(int, int)` | Matching | 92.86% | 56 |
+| `cSpeechSys::func_002B0E28(int)` | Matching | 92.86% | 56 |
+| `cSpeechSys::func_002B0F10(int, int)` | Matching | 92.86% | 56 |
+| `cSpeechSys::func_002B0FE8(int, int)` | Matching | 92.86% | 56 |
+| `cSpeechSys::func_002B1020(int, int)` | Matching | 92.86% | 56 |
 | `func_002B11B0(void*, int)` | Matching | 92.86% | 56 |
-| `tUnknownSpeechSys::func_002B11E8(int)` | Matching | 92.86% | 56 |
-| `tUnknownSpeechSys::func_002B1428` | Matching | 91.67% | 48 |
+| `cSpeechSys::func_002B11E8(int)` | Matching | 92.86% | 56 |
+| `cSpeechSys::func_002B1428` | Matching | 91.67% | 48 |
 | `cSpeechInstance::func_002B0320` | Matching | 89.90% | 40 |
 | `cSpeechInstance::func_002B07C0` | Matching | 89.90% | 40 |
 | `cSpeechBank::cSpeechBank(void)` | Matching | 87.50% | 32 |
-| `tUnknownSpeechSys::func_002B1248(cMonitorInstance *)` | Matching | 87.50% | 32 |
+| `cSpeechSys::func_002B1248(cMonitorInstance *)` | Matching | 87.50% | 32 |
 
 ### `sound/ssxAudio`
 

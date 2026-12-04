@@ -36,7 +36,7 @@ public:
     int getTotalNumAwards() const;
     int getNumAwards(int group, int kind) const;
     void setAward(int award, int kind, int value); // notes one thing an award gave
-    unsigned char* func_0015A768(int index) const; // the bit set of an award kind
+    unsigned char* getAwardBits(int index) const; // the bit set of an award kind
 };
 
 // Popups for new awards, in files not identified yet (see docs/unnamed_symbols.md).

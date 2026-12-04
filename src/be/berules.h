@@ -60,7 +60,7 @@ public:
     static int getAIStartDelaySecs();
     static int getMaxDelaySecs();
     // Unnamed (see docs/unnamed_symbols.md): whether any rule, or any of the player's bragging rights, is set.
-    static bool func_0014F810(int player);
+    static bool hasModifiedRules(int player);
     static void reset();
     // Unnamed (see docs/unnamed_symbols.md): swaps the two players' bragging rights.
     static void func_0014F898();

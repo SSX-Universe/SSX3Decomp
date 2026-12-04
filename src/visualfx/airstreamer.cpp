@@ -65,17 +65,7 @@ void cAirStreamerFX::update()
             StreamBuf[StreamBufHead] = StreamBuf[prev];
         }
     } else {
-        // rateslide(StreamBufLen, 0, 2) in the PSP build (an int overload; eamath.h only has the float one).
-        int cur = StreamBufLen;
-        int target = 0;
-        int rate = 2;
-        int len;
-        if (target + rate < cur) {
-            len = cur - rate;
-        } else {
-            len = cur >= -2 ? 0 : cur + 2;
-        }
-        StreamBufLen = len;
+        StreamBufLen = rateslide(StreamBufLen, 0, 2);
     }
     mVOffset -= ~Velocity * (1.0f / 6000.0f);
     if (mVOffset < 0.0f) {

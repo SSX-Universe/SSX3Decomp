@@ -584,7 +584,7 @@ INCLUDE_ASM("sound/ssxmusic", func_0028E548__9cSSXAudioP16cMonitorInstance);
 int cSSXAudio::func_0028E548(cMonitorInstance* instance)
 {
     if (instance->mData1 == 0) {
-        tUnknownSpeechSys* speech = GetSpeechSys();
+        cSpeechSys* speech = GetSpeechSys();
         func_002B11B0(speech, 0);
         func_002A26F0(1, 0);
         speech->func_002B1758(0);
@@ -642,7 +642,7 @@ int cSSXAudio::func_0028E548(cMonitorInstance* instance)
             Unknown5778 = instance->mData2;
         }
     } else if (instance->mData1 == 7) {
-        tUnknownSpeechSys* speech = GetSpeechSys();
+        cSpeechSys* speech = GetSpeechSys();
         func_002B11B0(speech, 0);
         func_002A26F0(1, 0);
         speech->func_002B1758(0);

@@ -334,7 +334,7 @@ void cSSXAudio::func_0029FCC8(cRider* rider)
         if (done) {
             return;
         }
-        tUnknownSpeechSys* speech = GetSpeechSys();
+        cSpeechSys* speech = GetSpeechSys();
         if (speech->func_002B0E28(0)) {
             int speaker = func_0029F330(rider);
             if (CameraInRange(rider->getPosition(), D_004A36D8) >= 0) {
@@ -505,7 +505,7 @@ void cSSXAudio::func_002A0560(cRider* rider, cRider* other)
         if (riderAway && otherAway && rider != focus && other != focus) {
             return;
         }
-        tUnknownSpeechSys* speech = GetSpeechSys();
+        cSpeechSys* speech = GetSpeechSys();
         if (speech->func_002B0E28(0)) {
             int view = CameraInRange(rider->getPosition(), D_004A36D8);
             if (view < 0) {
@@ -588,7 +588,7 @@ void cSSXAudio::func_002A0A30(cRider* attacker, cRider* victim, int arg3, int kn
             return;
         }
         func_0029F660(victim, 0, 1);
-        tUnknownSpeechSys* speech = GetSpeechSys();
+        cSpeechSys* speech = GetSpeechSys();
         if (speech->func_002B0E28(0)) {
             bool otherSeen = CameraInRange(victim->getPosition(), D_004A36D8) >= 0;
             bool riderSeen = CameraInRange(attacker->getPosition(), D_004A36D8) >= 0;
@@ -669,7 +669,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A1028__9cSSXAudioi);
 #ifdef SKIP_ASM
 int cSSXAudio::func_002A1028(int value)
 {
-    tUnknownSpeechSys* speech = GetSpeechSys();
+    cSpeechSys* speech = GetSpeechSys();
     int stream = speech->func_002B1220(0);
     int handle = GetStreamSys()->func_002AB150(stream);
     if (handle >= 0) {
@@ -821,7 +821,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A16B0__9cSSXAudioi);
 void cSSXAudio::func_002A16B0(int identity)
 {
     if (func_0029F0A0()) {
-        tUnknownSpeechSys* speech = GetSpeechSys();
+        cSpeechSys* speech = GetSpeechSys();
         if (speech->func_002B0E28(0)) {
             cBE::getBE()->getInterface(kInt_Newrace);
             if (cBENewRaceInterface::newRace.cGamePath != 0) {
@@ -840,7 +840,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A1778__9cSSXAudioi);
 void cSSXAudio::func_002A1778(int identity)
 {
     if (func_0029F0A0()) {
-        tUnknownSpeechSys* speech = GetSpeechSys();
+        cSpeechSys* speech = GetSpeechSys();
         if (speech->func_002B0E28(0)) {
             if (speech->func_002B1458(0, 0x20BD, 0, identity, 0.0f, 0, true)) {
                 int rider = func_0029F2B0(identity, 0);

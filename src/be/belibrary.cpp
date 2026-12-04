@@ -212,9 +212,9 @@ void cBELibrary::readFromData(void* data)
 }
 #endif
 
-INCLUDE_ASM("be/belibrary", func_0014AB20__10cBELibraryii);
+INCLUDE_ASM("be/belibrary", getHighScoreTable__10cBELibraryii);
 #ifdef SKIP_ASM
-tBEHighScore* cBELibrary::func_0014AB20(int location, int gameEvent)
+tBEHighScore* cBELibrary::getHighScoreTable(int location, int gameEvent)
 {
     int type = getScoreType(static_cast<eBELocationID>(location), static_cast<eBEGameEvent>(gameEvent));
     return type != 26 ? highScores[type] : 0;

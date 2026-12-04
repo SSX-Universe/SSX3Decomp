@@ -30,7 +30,7 @@ public:
     bool sellAttribute(int profile, eBECharacters character, int attribute);
     int getCashReward(int medal, int location, int gameEvent);
     // Sets, adds to and adds to the current rider's money (players 0 and 1 only).
-    void func_00150A58(int profile, int character, int money);
+    void setMoney(int profile, int character, int money);
     int addMoney(int profile, int character, int amount);
     int func_00150AE0(int rider, int amount);
     virtual void submit();

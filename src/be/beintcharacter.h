@@ -28,9 +28,9 @@ public:
     const char* getShortName(int rider);
     const char* getName(int rider);
     // One of the character's name strings; field 0 is the one string IDs are built from.
-    const char* func_0014EEC8(int character, int field);
+    const char* getShortNameByCharacter(int character, int field);
     // The rider's nickname (cNickName); PS2-only, the PSP build has no counterpart.
-    const char* func_0014EF00(int rider);
+    const char* getNickName(int rider);
 };
 
 #endif /* BE_BEINTCHARACTER_H */

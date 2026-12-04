@@ -45,8 +45,8 @@ Every constructor follows the same pattern, so the whole hierarchy is now declar
 | cController | `__11cControllerii14eSOUNDDEF_MODE` | cBankSys (vtable pointer 0xC, execFlag 0x10, as on the PSP) | 0x14 |
 | cCrowdSys | `func_002A69A0` | cController | 0x118 |
 | cMusicSys | `func_002B28C0` | virtual cStreamSys (pointer at +0x0) | 0x5448 (vtable pointer 0x5440) |
-| tUnknownSpeechSys (July 17: cSpeechSys) | `func_002B07F8` | virtual cStreamSys (pointer at +0x0) | 0x1C0 (vtable pointer 0x1BC) |
-| tUnknownSSXAudioBase | `func_002AB200` | cCrowdSys 0x0, cMusicSys 0x118, tUnknownSpeechSys 0x5560 | 0x5728 |
+| cSpeechSys (July 17 name) | `func_002B07F8` | virtual cStreamSys (pointer at +0x0) | 0x1C0 (vtable pointer 0x1BC) |
+| tUnknownSSXAudioBase | `func_002AB200` | cCrowdSys 0x0, cMusicSys 0x118, cSpeechSys 0x5560 | 0x5728 |
 | cSSXAudio | `__9cSSXAudioiii14eSOUNDDEF_MODE` | tUnknownSSXAudioBase | 0x6C90 |
 
 So the "first direct base" above is tUnknownSSXAudioBase, the "subobject at about +0x5560" is the speech system, and

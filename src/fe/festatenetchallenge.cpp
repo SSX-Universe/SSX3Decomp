@@ -1340,7 +1340,7 @@ void cFEStateOnlineCharacterSelect::onWidgetCreate(cUIThing* widget)
         for (int i = 0; i < 10; i++) {
             cBECharacterInterface* characters =
                 static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
-            list->addEntryByAsciiString(characters->func_0014EEC8(D_00440F68[i], 0),
+            list->addEntryByAsciiString(characters->getShortNameByCharacter(D_00440F68[i], 0),
                                         reinterpret_cast<void*>(D_00440F68[i]));
         }
         list->mAttr.mOrientation = 0;
@@ -1492,7 +1492,7 @@ void cFEStateOnlineCharacterSelect::func_001B1760(int index)
     if (mpScreen) {
         cBECharacterInterface* characters =
             static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
-        const char* name = characters->func_0014EEC8(index, 0);
+        const char* name = characters->getShortNameByCharacter(index, 0);
         cUIText* text = static_cast<cUIText*>(
             mpScreen->getObjectByHashName(GetHashValue32("TextOpponentSelect")));
         text->setVisible(true);

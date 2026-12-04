@@ -8,20 +8,6 @@
 #include "eamath.h"
 #include "util/menu.h"
 
-// The int overload of eamath.h rateslide (a global helper in the PSP build); local until eamath.h is free.
-static inline int rateslide(int cur, int target, int rate)
-{
-    int result;
-    if (target + rate < cur) {
-        result = cur - rate;
-    } else if (cur < target - rate) {
-        result = cur + rate;
-    } else {
-        result = target;
-    }
-    return result;
-}
-
 INCLUDE_ASM("visualfx/speedboostfx", __13cSpeedBoostFXi);
 #ifdef SKIP_ASM
 cSpeedBoostFX::cSpeedBoostFX()

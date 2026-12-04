@@ -123,9 +123,9 @@ int cBEUserAwards::getNumAwards(int group, int kind) const
 }
 #endif
 
-INCLUDE_ASM("be/bedbreward", func_0015A768__C13cBEUserAwardsi);
+INCLUDE_ASM("be/bedbreward", getAwardBits__C13cBEUserAwardsi);
 #ifdef SKIP_ASM
-unsigned char* cBEUserAwards::func_0015A768(int index) const
+unsigned char* cBEUserAwards::getAwardBits(int index) const
 {
     return mpAwardBits[index];
 }

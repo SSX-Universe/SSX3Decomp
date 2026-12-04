@@ -246,7 +246,7 @@ cFEStateCheatCharSelect::cFEStateCheatCharSelect(cUIEngine* engine, cUIState* pa
         }
     }
     mpCharNames[0] = const_cast<char*>(
-        static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character))->func_0014EEC8(character, 0));
+        static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character))->getShortNameByCharacter(character, 0));
     for (int i = 0; i < 6; i++) {
         mpCharWidget[i] = 0;
     }
@@ -530,7 +530,7 @@ void cFEStateCharSetup::updateWidget()
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->getPlayerCharID(mUserNum);
     cBECharacterInterface* characters =
         static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
-    name->setAsciiString(characters->func_0014EEC8(charID, 0));
+    name->setAsciiString(characters->getShortNameByCharacter(charID, 0));
     cRealFE* apt = SSXApp->m_pAptFE;
     t4Vector eye(0.0f, 200.0f, 0.0f, 1.0f);
     t4Vector target(0.0f, 0.0f, 0.0f, 1.0f);

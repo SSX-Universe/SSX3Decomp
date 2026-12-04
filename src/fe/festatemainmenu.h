@@ -14,6 +14,7 @@ public:
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
+    virtual void onPreRender2D();
 
     // PSP names and layout. Size 0x58 (the allocation).
     /* 0x48 */ bool mGoToNextState;

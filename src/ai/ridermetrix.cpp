@@ -604,25 +604,6 @@ INCLUDE_ASM("ai/ridermetrix", updateStaticHUD__12cRiderMetrix);
 #ifdef SKIP_ASM
 int AITick(); // the AI tick count
 
-// The PSP's rateslide(int, int, int): moves cur towards target by at most step (inline on the PS2).
-static inline int rateslide(int cur, int target, int step)
-{
-    int result;
-    if (target + step < cur)
-    {
-        result = cur - step;
-    }
-    else if (cur < target - step)
-    {
-        result = cur + step;
-    }
-    else
-    {
-        result = target;
-    }
-    return result;
-}
-
 // Refreshes the effects that stay on screen: the trick in progress, the spin dial and zones, the boost and uber
 // meters, the combo, the points and the cash.
 void cRiderMetrix::updateStaticHUD()

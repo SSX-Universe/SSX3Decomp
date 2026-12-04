@@ -697,7 +697,7 @@ Same calls and stores; retail stores Unknown00 in both branches (a beql delay sl
 first. Not retried. (`BuddyMan::func_00261460` now has C++ at 86.67%: see its table row. Its xori/beqz test is
 solved with the value-bool form that matched managerDeviceSelectUpdate.)
 
-## sound/speechsys: `func_002B1458__17tUnknownSpeechSysiiiifib` (97.90%)
+## sound/speechsys: `func_002B1458__10cSpeechSysiiiifib` (97.90%)
 
 Same code apart from register allocation (find a matching or free entry among the ten; refresh or fill it). Written
 with a mEntries[i] loop, the !refresh test before the timer reset, and an `entries = mEntries` local used only for the
@@ -853,7 +853,7 @@ Left over from the ps2graphicsman groups (#3149-#3179); none has C++ yet. What e
   `func_003865D8` / 956 `func_003865E8` (push an object onto a list, next at +8 and vptr at +4; delete every object on a
   list through its virtual destructor; like the PSP cGarbageMan Trash/Purge, but the PS2 versions take the list
   explicitly, so the names aren't certain).
-## sound/speechsys: `func_002B1348__17tUnknownSpeechSysP16cMonitorInstance` (98.32%)
+## sound/speechsys: `func_002B1348__10cSpeechSysP16cMonitorInstance` (98.32%)
 
 Same instructions; retail keeps `this` in s0 and the channel in s1, ours the other way round (and the same sibling,
 `func_002B1268`, matches). Tried: a local for mStreamSys, declaring then assigning the channel, a void* copy of

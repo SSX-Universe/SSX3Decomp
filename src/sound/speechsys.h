@@ -94,11 +94,15 @@ struct tUnknownSpeechEntry {
 // Looks at a bank name's suffix: 1 "_eng", 2 "_frn", 3 "_grm", 4 "_spn", else 0.
 int func_002B03B8(const char* name);
 
-// The speech system, at cSSXAudio + 0x5560 (no source name). Only what decompiled code uses is declared.
-class tUnknownSpeechSys : virtual public cStreamSys {
+// The speech system, at cSSXAudio + 0x5560. The name is the July 17 prototype's (_vt$10cSpeechSys and
+// _vt$9cSSXAudio$10cSpeechSys); the PSP build has no such class. The base list agrees with July 17: like cStreamSys,
+// cMusicSys and cCrowdSys there, it has sub-vtables only for cSoundSys and cBankManager (cStreamSys has no vtable
+// pointer, and the cBankMonitor one is shared, as in retail's D_00483B48). Only what decompiled code uses is
+// declared.
+class cSpeechSys : virtual public cStreamSys {
 public:
-    tUnknownSpeechSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode); // func_002B07F8
-    ~tUnknownSpeechSys();
+    cSpeechSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode); // func_002B07F8
+    ~cSpeechSys();
     void func_002B0CE0(); // starts the speech library
     void func_002B0DA0(); // deletes the channels and shuts the speech library down
     void func_002B0E60(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4);
@@ -134,8 +138,9 @@ public:
     /* 0x014 */ char Unknown014[0x4];
     /* 0x018 */ tUnknownSpeechEntry mEntries[10];
     /* 0x158 */ char Unknown158[0x64];
-    // vtable pointer at 0x1BC. Slot order from the retail vtable 0x483870; the July 17 build calls this
-    // class cSpeechSys.
+    // vtable pointer at 0x1BC. Slot order from the retail vtable 0x483870. July 17 also emits two of the class's
+    // inline virtuals out of line, UpdateSpeechVolume(int, int, int) and GetSpeechVolumeIdentifier(int, char*)
+    // (8-byte stubs); which slots they are is not settled.
     virtual void unknownSlot1() = 0;
     virtual int func_002BACF0();
     virtual float* func_002BACF8(int channel, int unknown1, int unknown2);
@@ -143,6 +148,6 @@ public:
 };
 
 // The speech system (cSSXAudio + 0x5560): the global the speech code reaches it through ($gp + 0x6C4; unnamed).
-extern tUnknownSpeechSys* D_004A37B4;
+extern cSpeechSys* D_004A37B4;
 
 #endif /* SOUND_SPEECHSYS_H */

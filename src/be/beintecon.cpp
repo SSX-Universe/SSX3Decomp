@@ -64,9 +64,9 @@ unsigned int cBEEconInterface::getTotalMoneyEarned(int rider) const
 }
 #endif
 
-INCLUDE_ASM("be/beintecon", func_00150A58__16cBEEconInterfaceiii);
+INCLUDE_ASM("be/beintecon", setMoney__16cBEEconInterfaceiii);
 #ifdef SKIP_ASM
-void cBEEconInterface::func_00150A58(int profile, int character, int money)
+void cBEEconInterface::setMoney(int profile, int character, int money)
 {
     if (profile < 2) {
         cBELibrary::profileLib[profile][character].mMoney = money;

@@ -360,7 +360,7 @@ void cFEStateLodgeRiderDetail::onWidgetCreate(cUIThing* widget)
         signed char character = players->getRiderCharID(players->getHumanRider(false));
         cBECharacterInterface* characters =
             static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
-        static_cast<cUIText*>(widget)->setAsciiString(characters->func_0014EEC8(character, 0));
+        static_cast<cUIText*>(widget)->setAsciiString(characters->getShortNameByCharacter(character, 0));
     }
 }
 #endif
@@ -1342,7 +1342,7 @@ void cFEStateCareerStats::setupRidersBest()
     char text[112];
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
-    tUnknownCareerBests best = *score->func_00155288(0, cBELibrary::getCharacterID(0));
+    tUnknownCareerBests best = *score->getPlayerBestStats(0, cBELibrary::getCharacterID(0));
     int value;
     int location;
 

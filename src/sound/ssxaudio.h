@@ -144,7 +144,7 @@ struct tAttachSoundStruct {
 
 // cSSXAudio's base at 0x0 (constructor func_002AB200; no PSP or July 17 name): the crowd, music and speech
 // systems, which share the virtual cSoundSys, cBankManager and cStreamSys. See docs/notes/ssxaudio_layout.md.
-class tUnknownSSXAudioBase : public cCrowdSys, public cMusicSys, public tUnknownSpeechSys {
+class tUnknownSSXAudioBase : public cCrowdSys, public cMusicSys, public cSpeechSys {
 public:
     tUnknownSSXAudioBase(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
 
@@ -156,7 +156,7 @@ public:
 class cSSXAudio : public tUnknownSSXAudioBase {
 public:
     cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
-    // tUnknownSpeechSys's two pure slots, which cSSXAudio fills (its constructor sets the speech vtable at 0x571C).
+    // cSpeechSys's two pure slots, which cSSXAudio fills (its constructor sets the speech vtable at 0x571C).
     virtual void unknownSlot1();
     virtual void unknownSlot4();
 
@@ -276,7 +276,7 @@ public:
     void func_0028F140(int state); // changes the music state (value at 0x6290); see docs/unnamed_symbols.md
     // The music (0x118) and speech (0x5560) bases, as pointers for calls that take them (no source names).
     cMusicSys* GetMusicSys() { return this; }
-    tUnknownSpeechSys* GetSpeechSys() { return this; }
+    cSpeechSys* GetSpeechSys() { return this; }
     // Music helpers (sound/ssxmusic, unnamed).
     int func_0028D898();
     bool func_0028D960();
@@ -405,7 +405,7 @@ public:
     /* 0x5734 */ int Unknown5734; // the next patch of the in-turn grunts (func_0029F660)
     /* 0x5738 */ char Unknown5738[0x4];
     /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (func_002A2E50)
-    // The speech state, which func_002A4550 clears. Only cSSXAudio's own code uses it, not tUnknownSpeechSys's.
+    // The speech state, which func_002A4550 clears. Only cSSXAudio's own code uses it, not cSpeechSys's.
     /* 0x5740 */ int Unknown5740;
     /* 0x5744 */ int Unknown5744;
     /* 0x5748 */ int Unknown5748; // an AI index

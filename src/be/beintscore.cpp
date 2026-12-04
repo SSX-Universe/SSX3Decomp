@@ -102,7 +102,7 @@ void cBEScoreInterface::processEventRiderStats(int iRider, const tRiderStats* ri
             uiScore = static_cast<int>(uiScore * (1.0f / 60.0f));
         }
         if (isEligibleForHighScore(profile)) {
-            tBEHighScore* table = cBELibrary::func_0014AB20(location, gameEvent);
+            tBEHighScore* table = cBELibrary::getHighScoreTable(location, gameEvent);
             if (table) {
                 for (int i = 0; i < 5; i++) {
                     if (bTimed ? table[i].uiHighScore < uiScore : uiScore < table[i].uiHighScore) {
@@ -201,7 +201,7 @@ INCLUDE_ASM("be/beintscore", func_001550E8__17cBEScoreInterfaceiii);
 #ifdef SKIP_ASM
 int cBEScoreInterface::func_001550E8(int index, int location, int gameEvent)
 {
-    tBEHighScore* table = cBELibrary::func_0014AB20(location, gameEvent);
+    tBEHighScore* table = cBELibrary::getHighScoreTable(location, gameEvent);
     if (table != 0) {
         return table[index].uiHighScore;
     }
@@ -214,7 +214,7 @@ INCLUDE_ASM("be/beintscore", func_00155130__17cBEScoreInterfacei);
 int cBEScoreInterface::func_00155130(int index)
 {
     cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
-    tBEHighScore* table = cBELibrary::func_0014AB20(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
+    tBEHighScore* table = cBELibrary::getHighScoreTable(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
     if (table != 0) {
         return table[index].uiHighScore;
     }
@@ -227,7 +227,7 @@ INCLUDE_ASM("be/beintscore", func_00155190__17cBEScoreInterfacei);
 const char* cBEScoreInterface::func_00155190(int index)
 {
     cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
-    tBEHighScore* table = cBELibrary::func_0014AB20(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
+    tBEHighScore* table = cBELibrary::getHighScoreTable(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
     return table != 0 ? D_00530990[table[index].cCharacter].Name : D_004A1244;
 }
 #endif
@@ -237,7 +237,7 @@ INCLUDE_ASM("be/beintscore", func_00155208__17cBEScoreInterfacei);
 const char* cBEScoreInterface::func_00155208(int index)
 {
     cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
-    tBEHighScore* table = cBELibrary::func_0014AB20(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
+    tBEHighScore* table = cBELibrary::getHighScoreTable(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
     if (table != 0) {
         return table[index].strUserName;
     }
@@ -245,17 +245,17 @@ const char* cBEScoreInterface::func_00155208(int index)
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_00155270__17cBEScoreInterfacei);
+INCLUDE_ASM("be/beintscore", getPlayerLastCompletedEventStats__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
-tLastEventRiderStats* cBEScoreInterface::func_00155270(int rider)
+tLastEventRiderStats* cBEScoreInterface::getPlayerLastCompletedEventStats(int rider)
 {
     return &LastEventStats[rider];
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_00155288__17cBEScoreInterfaceii);
+INCLUDE_ASM("be/beintscore", getPlayerBestStats__17cBEScoreInterfaceii);
 #ifdef SKIP_ASM
-tUnknownCareerBests* cBEScoreInterface::func_00155288(int profile, int character)
+tUnknownCareerBests* cBEScoreInterface::getPlayerBestStats(int profile, int character)
 {
     // Retail adds the row and column offsets together before the base; indexing profileLib adds the row first.
     int offset = profile * sizeof(cBELibrary::profileLib[0]) + character * sizeof(cBEProfileLib);
@@ -274,10 +274,10 @@ int cBEScoreInterface::getCurrentHighlightLevel(int highlight)
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_001552F8__17cBEScoreInterfaceii);
+INCLUDE_ASM("be/beintscore", isBetterMedal__17cBEScoreInterfaceii);
 #ifdef SKIP_ASM
 // Whether second beats first (is lower). With no second it never does; with no first it always does.
-int cBEScoreInterface::func_001552F8(int first, int second)
+int cBEScoreInterface::isBetterMedal(int first, int second)
 {
     if (second == -1) {
         return 0;
@@ -464,12 +464,12 @@ INCLUDE_ASM("be/beintscore", isEligibleForHighScore__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
 bool cBEScoreInterface::isEligibleForHighScore(int rider)
 {
-    if (rider >= 2 || cBERules::func_0014F810(0)) {
+    if (rider >= 2 || cBERules::hasModifiedRules(0)) {
         return false;
     }
     cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
     if (cBENewRaceInterface::newRace.iNumberHumans >= 2) {
-        return !cBERules::func_0014F810(0);
+        return !cBERules::hasModifiedRules(0);
     }
     return true;
 }
