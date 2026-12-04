@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,272 | 61.38% |
-| Partial | 336 | 2.22% |
-| Not started | 5,499 | 36.40% |
+| Partial | 337 | 2.23% |
+| Not started | 5,498 | 36.39% |
 | **Total** | **15,107** | |
 
 Code matched: 1,646,188 of 3,330,616 bytes (49.43%).
@@ -342,6 +342,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
+| `util/localefile` | 3 | 1 | 0 | 4 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
 | `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
@@ -360,7 +361,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
 | `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
-| `util/localefile` | 3 | 0 | 1 | 4 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `be/bestatepost` | 2 | 0 | 0 | 2 |
@@ -33058,13 +33058,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/localefile`
 
-3 matching, 0 partial, 1 not started (4 total)
+3 matching, 1 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cLocaleFile::~cLocaleFile(void)` | Matching | 100.00% | 80 |
 | `cLocaleFile::InitLocale(char const *, char)` | Matching | 98.04% | 224 |
-| `cLocaleFile::func_002C6DC0(unsigned int)` | Matching | 87.50% | 32 |
+| `cLocaleFile::getStringByIndex(unsigned int)` | Matching | 87.50% | 32 |
+| `cLocaleFile::getStringByHash(unsigned int)` | Partial | 83.48% | 184 |
 
 ### `util/menu`
 
