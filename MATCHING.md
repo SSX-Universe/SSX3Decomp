@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,363 | 61.98% |
+| Matching | 9,365 | 61.99% |
 | Partial | 347 | 2.30% |
-| Not started | 5,397 | 35.73% |
+| Not started | 5,395 | 35.71% |
 | **Total** | **15,107** | |
 
-Code matched: 1,683,164 of 3,330,616 bytes (50.54%).
+Code matched: 1,683,276 of 3,330,616 bytes (50.54%).
 
 ## Per-file summary
 
@@ -978,6 +978,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001863E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186478` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001864B0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00186610` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186728` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186748` | 1 | 0 | 0 | 1 |
@@ -1489,6 +1490,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D3EA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3F78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002DBF98` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002DC168` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E2860` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EB8F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EBBA8` | 1 | 0 | 0 | 1 |
@@ -8427,7 +8429,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00186610`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateEventSelect::cFEStateEventSelect(cUIEngine *, char)` | Matching | 93.89% | 72 |
 
 ### `_Unknown/func_00186708`
 
@@ -16879,7 +16885,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002DC168`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFogParticleMan::_FogSortFuc(void const *, void const *)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_002DC190`
 
