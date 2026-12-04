@@ -1,4 +1,83 @@
 #include "common.h"
+#include <stdio.h>
+#include <string.h>
+#include "realmem.h"
 
 INCLUDE_ASM("mem/memclass", MEMCLASS_create);
+#ifdef SKIP_ASM
+// Links a block into its class's free list, which is kept in address order, searching from the nearer end
+// (PSP name; inlined here).
+static inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
+{
+    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
+    FREEBLOCK* next = &mem->freehead;
+    FREEBLOCK* prev = next;
+    int size = reinterpret_cast<char*>(block->next) - reinterpret_cast<char*>(block);
+    if (&mem->freehead < free) {
+        do {
+            prev = prev->prevfree;
+        } while (free < prev);
+        next = prev->nextfree;
+    } else {
+        do {
+            next = next->nextfree;
+        } while (next < free);
+        prev = next->prevfree;
+    }
+    free->size = size;
+    free->nextfree = next;
+    free->prevfree = prev;
+    prev->nextfree = free;
+    next->prevfree = free;
+    free->signature = 0x4246;
+    free->type |= 0x4000;
+}
+
+// Lays out a heap over the memory: a low block holding the class, one free block and a high end block.
+// Returns the free block's size.
+int MEMCLASS_create(int classID, const char* name, MEMCLASS* mem, int size, int minBlock, int alignment,
+                    int headerSize, int arg8, int arg9, int lock)
+{
+    char buf[256];
+    int flags = classID;
+    if (arg8) {
+        flags |= 0x2000;
+    }
+    if (arg9) {
+        flags |= 0x1000;
+    }
+    MEMBLOCK* bottom = reinterpret_cast<MEMBLOCK*>(mem);
+    MEMCLASS* cls = reinterpret_cast<MEMCLASS*>(bottom + 1);
+    MEMBLOCK* block = reinterpret_cast<MEMBLOCK*>(((reinterpret_cast<int>(reinterpret_cast<char*>(bottom) + (headerSize + 0x60)) + 0x30 + (alignment - 1)) & -alignment) - 0x10);
+    MEMBLOCK* top = reinterpret_cast<MEMBLOCK*>(reinterpret_cast<char*>(bottom) + size - (headerSize + 0x30));
+    sprintf(buf, "%s LOW", name);
+    MEM_initblock(bottom, buf, sizeof(MEMCLASS), headerSize, flags | 0x8000, 0, block);
+    MEM_initblock(block, 0, reinterpret_cast<char*>(top) - reinterpret_cast<char*>(block) - sizeof(MEMBLOCK),
+                  headerSize, flags, bottom, top);
+    sprintf(buf, "%s HIGH", name);
+    MEM_initblock(top, buf, 0, headerSize, flags | 0x8100, block, 0);
+    D_004D2438[classID & 0x3F] = cls;
+    MEM_fill(cls, 0, sizeof(MEMCLASS));
+    strcpy(cls->name, name);
+    cls->bottomblock = bottom;
+    cls->topblock = top;
+    cls->bottomblock->signature = 0x4253;
+    cls->topblock->signature = 0x4253;
+    cls->freehead.signature = 0x4253;
+    cls->freehead.nextfree = &cls->freehead;
+    cls->freehead.prevfree = &cls->freehead;
+    cls->freehead.size = 0x7FFFFFFF;
+    cls->defaultalign = minBlock;
+    cls->align = alignment;
+    cls->infosize = headerSize;
+    cls->flags = flags;
+    cls->hasmutex = 0;
+    FREE_add(cls, block);
+    if (lock) {
+        MUTEX_create(&cls->mutex);
+        cls->hasmutex = 1;
+    }
+    return block->size;
+}
+#endif
 
