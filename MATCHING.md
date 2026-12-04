@@ -12,8 +12,8 @@ Snapshot as of 2026-12-05.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,583 | 63.43% |
-| Partial | 396 | 2.62% |
-| Not started | 5,128 | 33.94% |
+| Partial | 397 | 2.63% |
+| Not started | 5,127 | 33.94% |
 | **Total** | **15,107** | |
 
 Code matched: 1,706,444 of 3,333,484 bytes (51.19%).
@@ -90,9 +90,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `visualfx/avalanche` | 37 | 3 | 0 | 40 |
+| `sharedfileio/sharedfileio` | 17 | 22 | 9 | 48 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
-| `sharedfileio/sharedfileio` | 17 | 21 | 10 | 48 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
 | `fe/ovstates` | 36 | 1 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
@@ -36222,7 +36222,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/sharedfileio`
 
-17 matching, 21 partial, 10 not started (48 total)
+17 matching, 22 partial, 9 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36263,6 +36263,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_SFIOValidateGetFreeEntry` | Partial | 73.14% | 56 |
 | `_SFIOProcessClose` | Partial | 62.30% | 320 |
 | `_SFIOProcessSeekReadWrite` | Partial | 61.61% | 248 |
+| `_SFIOProcessOpen` | Partial | 61.43% | 704 |
 | `SFIOGetNextDevice` | Partial | 0.00% | 248 |
 
 ### `sharedlogin/llsharedlogin`

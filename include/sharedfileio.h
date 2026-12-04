@@ -50,7 +50,8 @@ typedef struct SFIOCallbacksT {
 typedef struct SFIOFileT {
     int handle;       // 0x00
     int device;       // 0x04
-    char unk08[0x40];
+    char dir[0x20];   // 0x08: built by llSFIOMakeNames
+    char path[0x20];  // 0x28
     char name[0x18];  // 0x48
 } SFIOFileT; // 0x60
 
@@ -100,6 +101,8 @@ void llSFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int*
 void llSFIOGetSignatureMethod(const void** method);
 int llSFIOGetReservedSize(void);
 void llSFIOEnableSharing(int enable);
+void llSFIOMakeSearchName(char* search, const SFIOSaveInfoT* info, const char* name);
+void llSFIOMakeNames(char* dir, char* path, const SFIOSaveInfoT* info, const char* name);
 int llSFIOValidateSystemData(const SFIOSaveInfoT* data);
 
 #ifdef __cplusplus

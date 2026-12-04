@@ -277,6 +277,109 @@ int _SFIOProcessNoAction(int error)
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOProcessOpen);
+#ifdef SKIP_ASM
+// 61.4%: same steps, different layout, see docs/problematic_functions.md
+int _SFIOProcessOpen(int error, int* state, unsigned int* size)
+{
+    char search[0x80];
+    int current;
+    int device;
+    int handle;
+
+    if (state == 0 || size == 0) {
+        return 18;
+    }
+    current = _SFIOState->state;
+    if (current != 3 && current != 6) {
+        return 18;
+    }
+    *state = 1;
+    switch (_SFIOState->action) {
+    case 1: // mount
+        if (error == 0) {
+            llSFIOMakeSearchName(search, &_SFIOCallbacks->systemData, _SFIOState->file.name);
+            _SFIOState->action = 2;
+            _SFIOCallbacks->find(search, _SFIOState->file.device);
+            return 0;
+        }
+        if (error != 3) {
+            *state = 2;
+            return error;
+        }
+        if (_SFIOState->state != 3) {
+            *state = 2;
+            return error;
+        }
+        // no card: try the next device
+        device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
+        _SFIOState->file.device = device;
+        if (device == -1) {
+            *state = 2;
+            return error;
+        }
+    mount:
+        _SFIOState->action = 1;
+        _SFIOCallbacks->mount(device);
+        return 0;
+    case 2: // find
+        if (error != 0) {
+            break;
+        }
+        if (*size == 1) {
+            llSFIOMakeNames(_SFIOState->file.dir, _SFIOState->file.path, &_SFIOCallbacks->systemData,
+                            _SFIOState->file.name);
+            _SFIOState->action = 22;
+            _SFIOCallbacks->open(_SFIOState->file.dir, _SFIOState->file.path, _SFIOState->file.device, 3);
+            return 0;
+        }
+        if (*size != 0) {
+            *state = 2;
+            return 10;
+        }
+        // not found: unmount and report it
+        SFIOSetLastError(4);
+        _SFIOState->action = 26;
+        _SFIOCallbacks->unMount(_SFIOState->file.device);
+        return 0;
+    case 22: // open
+        if (error != 0) {
+            break;
+        }
+        handle = *size;
+        _SFIOState->file.handle = handle;
+        *state = 2;
+        if (handle < 0) {
+            return 10;
+        }
+        return 0;
+    case 26: // unmount
+        if (error != 0) {
+            *state = 2;
+            return error;
+        }
+        if (_SFIOState->state == 4 || _SFIOState->state == 6) {
+            *state = 2;
+            return SFIOGetLastError();
+        }
+        if (SFIOGetLastError() == 0) {
+            *state = 2;
+            return 0;
+        }
+        device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
+        _SFIOState->file.device = device;
+        if (device != -1) {
+            goto mount;
+        }
+        *state = 2;
+        return SFIOGetLastError();
+    default:
+        *state = 2;
+        return 18;
+    }
+    SFIOSetLastError(error);
+    return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOProcessSeekReadWrite);
 #ifdef SKIP_ASM
