@@ -1680,7 +1680,7 @@ INCLUDE_ASM("sound/ssxAudio", ApplyRMSData__9cSSXAudio);
 void cSSXAudio::ApplyRMSData()
 {
     if (mValidRMSData) {
-        if (mRMSFrameTick / 2 * 2 == mRMSFrameTick) {
+        if (mRMSFrameTick == mRMSFrameTick / 2 * 2) {
             int frame = mRMSFrameTick * mRMSDataFrameRate;
             mRMSStepFrame = 0;
             mRMSCurValue = mRMSFinalValue;
