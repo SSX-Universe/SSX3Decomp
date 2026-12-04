@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,348 | 61.88% |
+| Matching | 9,350 | 61.89% |
 | Partial | 346 | 2.29% |
-| Not started | 5,413 | 35.83% |
+| Not started | 5,411 | 35.82% |
 | **Total** | **15,107** | |
 
-Code matched: 1,673,324 of 3,330,616 bytes (50.24%).
+Code matched: 1,675,484 of 3,330,616 bytes (50.31%).
 
 ## Per-file summary
 
@@ -142,6 +142,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
 | `visualfx/splashfx` | 14 | 6 | 0 | 20 |
 | `ai/control/boardpresscontrol` | 18 | 1 | 0 | 19 |
+| `ai/riderevent` | 19 | 0 | 0 | 19 |
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
@@ -151,7 +152,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/world` | 19 | 0 | 0 | 19 |
 | `ai/control/wipeoutcontrol` | 17 | 1 | 0 | 18 |
 | `ai/motion/wipeoutmotion` | 16 | 2 | 0 | 18 |
-| `ai/riderevent` | 18 | 0 | 1 | 19 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
 | `camera/race/allspinchasealgo` | 18 | 0 | 0 | 18 |
@@ -1572,6 +1572,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340B18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340C20` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00340DC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003411B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003421A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003422E8` | 1 | 0 | 0 | 1 |
@@ -18545,7 +18546,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00340DC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `void nash::Cell::descend<OverlapEverythingCallback>(OverlapEverythingCallback const &) const` | Matching | 0.00% | 480 |
 
 ### `_Unknown/func_003411B8`
 
@@ -24396,7 +24401,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/riderevent`
 
-18 matching, 0 partial, 1 not started (19 total)
+19 matching, 0 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24407,6 +24412,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::flagEventAddPoints(int)` | Matching | 100.00% | 88 |
 | `cRider::flagEventWorld(int, float)` | Matching | 100.00% | 192 |
 | `cRider::flagEventWipeoutRecover(bool)` | Matching | 100.00% | 56 |
+| `cRider::flagEventWipeout(tAIAnimID, bool, eSurfaceType, tCollideInfo const &)` | Matching | 99.99% | 1680 |
 | `cRider::flagEventLand(bool, eRailslideMode, ePressMode, tIntersectInfo const &, float)` | Matching | 99.99% | 544 |
 | `cRider::flagEventPathEvent(tPathEventNode const *, bool, bool)` | Matching | 99.98% | 408 |
 | `cRider::flagEventBoostPowerUp(float, int)` | Matching | 99.00% | 400 |
