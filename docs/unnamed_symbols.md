@@ -466,7 +466,7 @@ No PSP or July 17 name for these; they are declared for their callers and not de
 - `func_0036A020(cGraphicsMan*)` follows cGraphicsMan::UploadTextures and sits where the PSP cGame::purge calls cGraphicsMan::PurgeTextures; `func_0036A290()` sits where it calls cGarbageMan::Purge.
 - cGraphicsMan `UnknownVirtual19` / `UnknownVirtual113` are called where the PSP purge calls FlushRenderer / PurgeCharModels; cRider `func_00140C80` (slot 19) is the PSP cGame::updateVibration call.
 - sound/ps2soundman: cPS2SoundManager's methods are named from its vtable (0x004835F8) against cSoundManager's PSP virtual order; slot 8 is its destructor. func_002A92B8 takes a block off the unused list and func_002A92F8 gives back the lowest block. mSoundHeap is the allocation tag. snd.h gained func_003B4DD8, func_003B4FC0, func_003BC930, func_003B5478, func_003B5158, func_003B5320, func_003B5B20 and func_003B5B68.
-- fe/ferider: 0x0019E380 / 0x0019E3A8 are tUnknownBoltFileManager accessors (a slot's Unknown110 / Unknown114). The cFERider methods setVisible, setCharID, init, purge, cancelAllFiles and loadModels are PSP names (psp_class.py method list) placed by what each body does. cBoltOnFXInterface is named from the retail allocation tag (constructor 0x002ECA68).
+- fe/ferider: 0x0019E380 / 0x0019E3A8 are tUnknownBoltFileManager accessors (a slot's Unknown110 / Unknown114). The cFERider methods setVisible, setCharID, init, purge and cancelAllFiles are PSP names (psp_class.py method list) placed by what each body does. 0x0019E7F0 (was named loadModels) is queueLoadExtraTextures: see the 2026-12-04 cFERider entry. cBoltOnFXInterface is named from the retail allocation tag (constructor 0x002ECA68).
 
 ## fe/ovstatehud (2026-11-30)
 
@@ -547,7 +547,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `D_004A55B8` (t2Vector, .sbss, zero): the screen point that cSplashManager drops and crystals are pushed away from (tDrop::update, tCrystal::update).
 ## fe/ferider: compile and render (2026-11-30)
 
-- `cFERider::func_0019ED80()` runs once the models and textures are loaded: hands the texture references to the graphics manager, compiles the model, creates the front-end `cRiderAnim` (animation 0x1B2), poses both parts at the identity and fills the bone map. Probably the PSP `compileModel`.
+- `cFERider::func_0019ED80()` runs once the models and textures are loaded: hands the texture references to the graphics manager, compiles the model, creates the front-end `cRiderAnim` (animation 0x1B2), poses both parts at the identity and fills the bone map. Now `compileModel__8cFERider` (2026-12-04 cFERider entry).
 - `cFERider::render()` is the PSP name, placed by what it does. `cGraphicsMan` slot 69 is named `SetIrradiance` (PSP method name) from the same use.
 - `cPS2GraphicsMan::func_00369890(int, int)` stores its two arguments at 0x278 and 0x27C and clears the count at 0xE80; `func_00369690(int, const tTextureRef*)` copies that many texture references to 0x280 and stores the count.
 - `cIrradianceDataBase::func_0038AC20(const char*)` returns `Get(GetIDByName(name))`.
@@ -566,7 +566,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `func_0014F810__8cBERulesi` (be/beintoption): true if any of the player's bragging-rights fields or any of the game's own rule fields is set; used by cBEScoreInterface::isEligibleForHighScore.
 - network/gamecomm: `func_00258160__9cGameCommPvi` reads the next type-1 packet and says whether one came; `func_002583A8__9cGameCommUii` pings the server ("SSXPingServer") unless a ping is still being waited for; the second argument is a time in seconds.
 - be/beintbolt: `cBEBoltInterface::func_0014B378(charID, list)` copies the character's bolts with Unknown01 clear. `cBEBoltInterface::func_0014AC50(rider)` / `func_0014AC30(rider)` (static) give a rider's profile index and character; `func_0014B920` / `func_0014BBA0` are the per-rider forms of func_0014B7A8 / func_0014B988.
-- fe/festatecharsetup: `cFEStateUberTrick::func_00184520()` shows the selected uber trick's cost and the rider's money (cost_num, have_num). `cFERider::func_001A0358()` (_Unknown) clears mCustomized, or else mSelected, telling cSSXAudio.
+- fe/festatecharsetup: `cFEStateUberTrick::func_00184520()` shows the selected uber trick's cost and the rider's money (cost_num, have_num). `cFERider::func_001A0358()` (_Unknown) clears mCustomized, or else mSelected, telling cSSXAudio; now `speak__8cFERider` (2026-12-04 cFERider entry).
 - be/beintreward cBERewardInterface `func_00156C70(profile, character, category)` and `func_00156EE0(profile, character)`: a random bolt-on the career doesn't have (bolt flags 0x100/0x200/0x400 for category 0-2, or flag 0x800); -1 when none. PS2 only (no PSP method). `D_004A1260` is the next earnings target awardUserCash watches.
 - Award popups called by cBERewardInterface::awardUser and calculateUserTrackMedalRewards (_Unknown stubs): `func_001E1C10(peak)`, `func_001E1DD0(peak, gameEvent, n)`, `func_001E2370(peak)`, `func_001E2428(n)`, `func_001E2518()`, `func_001E2578()`, `func_001E38B8(profile)`.
 - dirtysock lobbyapi (asm/2E86A8.s, not split): `func_003E8B10(ref, tag, request, callback, userData)` queues a lobby request with a reply callback and returns its id; LobbyMan::func_0025B608 calls it. SSX 3's lobbyapi.o does not line up with Burnout 3's by size, so its real name is still unknown.
@@ -738,16 +738,48 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - render/bxshadow (w3, 2026-12-03): `D_004A431C` (float, 3.402823466e+38 = FLT_MAX) and `D_004A4320` (float, -FLT_MAX) are the starting minimum and maximum of cPlayerShadow::CalculateShadowProjection's bone bounds. They sit in .sdata between cSplashToggles::m_CrystalMaxRotationChange and cDepthFog::m_Enable, but retail addresses them with lui/lo (not gp), so bxshadow.cpp declares them as incomplete arrays.
 - input/inputmap (w3, 2026-12-03): `0x00320D08` `func_00320D08__9cInputMap()` frees MapOffset and OpCodeBuf (a deinit; not the destructor, no PSP counterpart). `0x00321010` `func_00321010__9cInputMap(cInputPad*, int, eButtonModifiers, float x8)` is getValue with a default button modifier and Config[1-8] set first; called by func_00320C18.
 
-## cFERider pose helpers (2026-12-03, manager)
-No PSP counterparts (the PSP build inlines cFERider's helpers) and no July 17 names.
-- `func_0019F2D0__8cFERider`: poses the model from mPose (and mBoardPose) and sets mRiderIsPosed; was misnamed cEditor::updateRiderAtCursor.
-- `func_0019F418__8cFERiderRC8t4Vector` / `func_0019F578__8cFERiderRC8t4Vector`: translate mPose / mBoardPose by an offset turned by its rotation, then re-pose.
-- `func_0019F488__8cFERiderRC8t4Vectorf` / `func_0019F5E8__8cFERiderRC8t4Vectorf`: rotate mPose / mBoardPose about an axis, then re-pose.
-- `func_0019F6A8__8cFERideri` / `func_0019F6F0__8cFERideri`: the skeleton pose position / rotation of a mapped bone (mBoneMap); `func_0019F6C8`/`func_0019F718` (…iRC8t4Vector) set them.
-- `func_0019F740__8cFERider` / `func_0019F760__8cFERider`: the body sequencer's current animation / frame percent.
-- `func_0019F780__8cFERider`: shows the career record's equipped bolt-on parts on the model, then flags the bolt-on FX.
-- `func_0019F878__8cFERiderPCc`: the texture ID of the texture ref with a name, or -1.
-- `func_0019F908`, `func_0019FD58` (fe/ferider): cFERider methods (this is the rider: mCharID, mProfileIndex, mDoneLoadingTextures). They carried cGraphicsMan::GetTextureID and cPS2GraphicsMan::ResolveCharModel, names from the PSP platform layer that never fit; func_0019FD58 calls func_0019F908 for each equipped career slot. Parameter types not worked out yet, so the names stay unmangled.
+## cFERider method names (2026-12-04, w4; replaces the 2026-12-03 pose-helper entry)
+The PSP map has no cFERider bodies, but the DWARF of all_in_one_fe.cpp lists the methods the PSP defines out of
+line, in source order: cFERider, ~cFERider, setProfileIndex, isLoaded, isVisible, setVisible, getCharID, setCharID,
+setSelected, setAnimateBoard, setDrawLayer, updateModelPose, setPose, translate, rotate, setBoardPose,
+translateBoard, rotateBoard, getBonePosition, setBonePosition, getBoneQuaternion, setBoneQuaternion, initBoneMap,
+queueLoadExtraTextures, cancelAllFiles, init, purge, compileModel, render, update, updateAnimModelParts, getAnimID,
+getAnimPercent, speak (with parameter types). The PS2 address order is setVisible, setCharID, initBoneMap,
+0x19E7F0, init, purge, cancelAllFiles, 0x19ED80, render, 0x19F138, 0x19F2D0, setPose, ...; the gaps place:
+- `queueLoadExtraTextures__8cFERider` (0x19E7F0, was loadModels): between initBoneMap and init/cancelAllFiles in
+  both; requests the kind-6 bolt-on files when loadAll, as init calls it.
+- `compileModel__8cFERider` (was func_0019ED80): between purge and render in both; compiles the model.
+- `update__8cFERider` (was func_0019F138): right after render in both; the per-frame step (re-init after setCharID,
+  then one load stage a frame, then animate and pose while visible). cFERiderManager::update calls it.
+- `updateModelPose__8cFERider` (was func_0019F2D0, returning bool): defined just before setPose in both. With the
+  PSP's void return it now matches (it was 96.93% as bool).
+- `translate`/`rotate`/`translateBoard`/`rotateBoard` (`...RC8t4Vector`, `...RC8t4Vectorf`, were func_0019F418,
+  F488, F578, F5E8) and `getBonePosition__C8cFERider7tBoneID`, `setBonePosition__8cFERider7tBoneIDRC8t4Vector`,
+  `getBoneQuaternion__C8cFERider7tBoneID`, `setBoneQuaternion__8cFERider7tBoneIDRC11tQuaternion` (were F6A8, F6C8,
+  F6F0, F718): the same run in both, with the PSP signatures. tBoneID is the PSP enum (14 bones; BoardRoot 12 and
+  BoardChild 13 are the two updateModelPose resets), now in ai/rideranim.h and sizing mBoneMap.
+- `getAnimID__8cFERider` / `getAnimPercent__8cFERider` (were F740/F760) and `updateAnimModelParts__8cFERider`
+  (was F780: shows the equipped bolt-on parts on the model). The PS2 has updateAnimModelParts after the two getters.
+- `speak__8cFERider` (was func_001A0358): the last method in both; has cSSXAudio say the customise/select line.
+The class declaration (psp_class --methods) also lists getTextureID, addTextureFile, loadTextures, loadModels and
+initBoltMap, which the PSP never defines out of line (inlined). The PS2 has them after getTextureID in the order
+getTextureID, addTextureFile, loadTextures, loadModels, as declared:
+- `getTextureID__8cFERiderPCc` (was func_0019F878): the texture ID of the texture ref with a name, or -1.
+- `addTextureFile__8cFERiderPvb` (was func_0019F908): adds each image of a shape file as a "charshp" texture.
+- `loadTextures__8cFERiderP13cBEProfileLibii` (was func_0019FBE0) and
+  `loadModels__8cFERiderP13cBEProfileLibP14tBEProfileSlotbi` (was func_0019FF00 ...ibi): request the texture /
+  model files of the equipped items; init calls loadModels, queueLoadExtraTextures (if loadAll), loadTextures,
+  update. Parameter types are from the asm (the PSP declaration has none). The second argument of loadModels walks
+  a tBEProfileSlot array (init passes 0).
+Still placeholders, with no PSP method that fits (July 17: no cFERider sections):
+- `func_0019FA78__8cFERiderP13cBEProfileLib` (was ...i): releases the loaded texture file of every bolt-on not of
+  kind 6, and sets mDoneLoadingTextures only when none of kind 6 is still loaded; a null career means the rider's
+  own. initBoltMap is the only unplaced loading name left, and this builds no map.
+- `func_0019FD58__8cFERider` / `func_001A0100__8cFERider` (were unmangled): once every equipped item's texture /
+  model file has loaded, add the textures (through addTextureFile) / the model parts, release the files, and return
+  true. The declared bool isDoneLoadingTextures/isDoneLoadingModels match in return type and in the flag test at
+  the top, but the PSP has them as plain flag getters (no out-of-line body), and these do the loading work; left
+  for review.
 
 ## Transition UVs (2026-12-04, manager)
 - `D_004A3B3C`, `D_004A3B40`, `D_004A3B44` (small data, floats; $gp+0xA4C/0xA50/0xA54): FigureOutTransitionUVs sets them from the TV display format: mfTVYOffset, mfTVYScale + mfTVYOffset, and their difference. The PSP has them as file statics with no map names.

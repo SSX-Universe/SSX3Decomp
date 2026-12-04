@@ -568,7 +568,7 @@ void cFEStateCharSetup::updateCharacter3DPos()
                 anim->play(static_cast<tAIAnimID>(0x1B3), false, -1.0f);
             }
             rider->mAnimateBoard = false;
-            rider->func_001A0358();
+            rider->speak();
             Unknown048 = 0;
         }
         rider->setVisible(true);

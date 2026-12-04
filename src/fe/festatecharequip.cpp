@@ -944,7 +944,7 @@ void cFEStateCharEquip::func_0019ACA0()
     cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
     cBEProfileLib* career = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
                                 ->func_0014AD28(mUserNum, mCategory);
-    rider->func_0019FBE0(career, 0, 1);
+    rider->loadTextures(career, 0, 1);
 }
 #endif
 
