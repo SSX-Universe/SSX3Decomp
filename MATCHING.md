@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,683 | 64.10% |
+| Matching | 9,684 | 64.10% |
 | Partial | 402 | 2.66% |
-| Not started | 5,022 | 33.24% |
+| Not started | 5,021 | 33.24% |
 | **Total** | **15,107** | |
 
-Code matched: 1,709,796 of 3,333,484 bytes (51.29%).
+Code matched: 1,710,780 of 3,333,484 bytes (51.32%).
 
 ## Per-file summary
 
@@ -176,13 +176,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
+| `sound/icepick/worldsound` | 15 | 1 | 1 | 17 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
 | `object/parentmodifier` | 14 | 1 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
-| `sound/icepick/worldsound` | 14 | 1 | 2 | 17 |
 | `sound/monitor` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
@@ -36856,7 +36856,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldsound`
 
-14 matching, 1 partial, 2 not started (17 total)
+15 matching, 1 partial, 1 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36864,6 +36864,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAudioOverlapList::update(t4Vector const &)` | Matching | 100.00% | 496 |
 | `cWorldSound::GetAudioVolumeTriggers(tInstanceRecord *, int &, int &, int &, int &)` | Matching | 100.00% | 296 |
 | `cWorldSound::ResolveAudioFile(char *, tResourceID)` | Matching | 99.98% | 208 |
+| `cWorldSound::CalcAudioVolumeBox(tUnknownAudioVolume *, t3Vector &, t3Vector &)` | Matching | 99.59% | 984 |
 | `cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio *, t3Vector &, t3Vector &)` | Matching | 99.30% | 584 |
 | `cWorldSound::RemoveInstanceFromGrid(tInstanceAudio *)` | Matching | 99.11% | 448 |
 | `cWorldSound::CalculateVolume(float, float)` | Matching | 98.41% | 256 |
