@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,279 | 61.42% |
+| Matching | 9,280 | 61.43% |
 | Partial | 337 | 2.23% |
-| Not started | 5,491 | 36.35% |
+| Not started | 5,490 | 36.34% |
 | **Total** | **15,107** | |
 
-Code matched: 1,647,284 of 3,330,616 bytes (49.46%).
+Code matched: 1,647,332 of 3,330,616 bytes (49.46%).
 
 ## Per-file summary
 
@@ -1281,6 +1281,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002438E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243AE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243B50` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00243B80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243C00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244230` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244238` | 1 | 0 | 0 | 1 |
@@ -13111,7 +13112,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUnknownFadeScreen47D818::~cUnknownFadeScreen47D818(void)` | Matching | 100.00% | 48 |
+| `cUnknownFadeScreen47D818::~cUnknownFadeScreen47D818(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_00243B18`
 
@@ -13127,7 +13128,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00243B80`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameLoadScreen::~cGameLoadScreen(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_00243BB0`
 
