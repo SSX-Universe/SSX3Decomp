@@ -1,6 +1,8 @@
 #ifndef FE_FESTATENETBASE_H
 #define FE_FESTATENETBASE_H
 
+#pragma interface
+
 #include "common.h"
 #include "fe/festate.h" // for the headers that include this one
 #include "ui/uistate.h"
