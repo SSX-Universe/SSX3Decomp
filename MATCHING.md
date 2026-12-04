@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,293 | 61.51% |
+| Matching | 9,294 | 61.52% |
 | Partial | 339 | 2.24% |
-| Not started | 5,475 | 36.24% |
+| Not started | 5,474 | 36.23% |
 | **Total** | **15,107** | |
 
-Code matched: 1,648,708 of 3,330,616 bytes (49.50%).
+Code matched: 1,648,740 of 3,330,616 bytes (49.50%).
 
 ## Per-file summary
 
@@ -349,6 +349,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
+| `bx/blockman` | 2 | 1 | 0 | 3 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
@@ -366,7 +367,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestatepost` | 2 | 0 | 0 | 2 |
 | `be/bestatepre` | 2 | 0 | 0 | 2 |
 | `be/bestaterace` | 2 | 0 | 0 | 2 |
-| `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
@@ -25313,12 +25313,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/blockman`
 
-1 matching, 1 partial, 1 not started (3 total)
+2 matching, 1 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBlockMan::func_00316A48(int, tUnknownBlockPoolDesc const *, int)` | Partial | 96.42% | 408 |
-| `cBlockMan::func_00316A20(int)` | Matching | 90.00% | 40 |
+| `cBlockMan::isBlock(void *)` | Matching | 100.00% | 32 |
+| `cBlockMan::init(int, tUnknownBlockPoolDesc const *, int)` | Partial | 96.42% | 408 |
+| `cBlockMan::allignSize(int)` | Matching | 90.00% | 40 |
 
 ### `bx/bx`
 

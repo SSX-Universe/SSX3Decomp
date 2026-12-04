@@ -41,7 +41,7 @@ public:
     virtual void populateDataWithDefaults();
     virtual void populateData(char* data, int type, int size);
     t4Vector getResetPos(float& dist) const; // PSP name
-    bool func_0026A000(float dist) const; // no PSP counterpart
+    bool isResetPermitted(float dist) const; // PSP name (psp_class order: right after getResetPos)
     int getPathAttributes() const;
     int getIsResetPath() const;
     /* 0x38 */ int PathAttributes;

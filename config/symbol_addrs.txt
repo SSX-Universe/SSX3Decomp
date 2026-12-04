@@ -5029,7 +5029,7 @@ invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_3
 populateDataWithDefaults__7cAIPath = 0x00269EC0; //type:func
 populateData__7cAIPathPcii = 0x00269ED8; //type:func
 getResetPos__C7cAIPathRf = 0x00269F18; //type:func
-func_0026A000__C7cAIPathf = 0x0026A000; //type:func
+isResetPermitted__C7cAIPathf = 0x0026A000; //type:func
 populateDataWithDefaults__10cTrackPath = 0x0026A068; //type:func
 populateData__10cTrackPathPcii = 0x0026A070; //type:func
 getEventsInRange__10cTrackPathffP14tPathEventNodei = 0x0026A090; //type:func
