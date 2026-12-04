@@ -15,9 +15,11 @@ public:
 class cGenericStreamPause : public cStreamPause {
 public:
     cGenericStreamPause() {}
-    virtual ~cGenericStreamPause() {}
-    virtual bool StreamFocusRender(bool render) { return render; }
-    virtual bool Flush() { return true; }
+    // Retail emits these and the vtable (0x0047D0E8) with main/gamerender (the end of the original game.cpp
+    // unit), so they're defined there.
+    virtual ~cGenericStreamPause();
+    virtual bool StreamFocusRender(bool render);
+    virtual bool Flush();
 };
 
 #endif /* MAIN_STREAMPAUSE_H */

@@ -1,6 +1,7 @@
 #ifdef SKIP_ASM
 #pragma implementation "game.h"
 #pragma implementation "memcard.h"
+#pragma implementation "gamemodeman.h"
 #endif
 #include "common.h"
 #include "network/gamecomm.h"
@@ -14,12 +15,8 @@
 #include "input/input.h"
 #include "visualfx/visualeffectsman.h"
 #include "main/gameobjnodes.h"
+#include "main/streampause.h"
 
-// An unnamed class (vtable 0x0047D0E8; see docs/unnamed_symbols.md): its slots 2 and 3.
-struct tUnknownVtable47D0E8 {
-    int func_002443F0(int value);
-    int func_002443F8();
-};
 
 INCLUDE_ASM("main/gamerender", set__11cPauseState11tPauseState);
 #ifdef SKIP_ASM
@@ -212,21 +209,27 @@ INCLUDE_ASM("main/gamerender", getCurrentRenderViewNum__5cGame);
 // Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
 #endif
 
-INCLUDE_ASM("main/gamerender", func_002443C0);
-
-INCLUDE_ASM("main/gamerender", func_002443F0__20tUnknownVtable47D0E8i);
+INCLUDE_ASM("main/gamerender", _$_19cGenericStreamPause);
 #ifdef SKIP_ASM
-int tUnknownVtable47D0E8::func_002443F0(int value)
+// cStreamPause::construct makes the only one (vtable 0x0047D0E8; the base's is 0x0047DB28).
+cGenericStreamPause::~cGenericStreamPause()
 {
-    return value;
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", func_002443F8__20tUnknownVtable47D0E8);
+INCLUDE_ASM("main/gamerender", StreamFocusRender__19cGenericStreamPauseb);
 #ifdef SKIP_ASM
-int tUnknownVtable47D0E8::func_002443F8()
+bool cGenericStreamPause::StreamFocusRender(bool render)
 {
-    return 1;
+    return render;
+}
+#endif
+
+INCLUDE_ASM("main/gamerender", Flush__19cGenericStreamPause);
+#ifdef SKIP_ASM
+bool cGenericStreamPause::Flush()
+{
+    return true;
 }
 #endif
 
@@ -270,9 +273,15 @@ void cVisualEffectsObjNode::render()
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", func_002444D8);
+INCLUDE_ASM("main/gamerender", __16cGameModeHandler);
+#ifdef SKIP_ASM
+// Inline in main/gamemodeman.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_002444F0);
+INCLUDE_ASM("main/gamerender", _$_16cGameModeHandler);
+#ifdef SKIP_ASM
+// Inline in main/gamemodeman.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00244520__FP12cGameModeMan);
 #ifdef SKIP_ASM
