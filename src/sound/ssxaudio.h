@@ -88,7 +88,6 @@ void SSXAUDIO_DeInit();
 // Brings the sound system up in a speaker mode (eSOUNDDEF_MODE).
 void SSXAUDIO_Init(int mode);
 // Called before every sound is destroyed (unnamed).
-void func_002A7718(class cSSXAudio* audio); // sound/crowdsys (unnamed)
 // The crowd intensity of one view (sound/crowdsys, unnamed); the 2D crowd manager uses it as its level.
 int func_002A77C8(class cSSXAudio* audio, int view);
 // A bit for a rider identity, or 0 (sound/ssxSpeech); see docs/unnamed_symbols.md.
@@ -314,6 +313,7 @@ public:
     void MenuSound(eMenuSoundType type); // PSP name
     void TurboOn(cRider* rider, bool on); // PSP name
     void TurboDeny(cRider* rider); // PSP name
+    void Wipeout(cRider* rider, float unknown); // PSP name
     void ChangePosition(cRider* rider1, cRider* rider2, cRider* rider3, int unknown1, int unknown2); // PSP name
     // A level from 0 to 100 as a fraction. A negative value gives the current (or target) level of the control.
     float MixIntToFloat(int control, int value);
@@ -637,7 +637,6 @@ public:
     int func_0028E548(class cMonitorInstance* instance); // sound/ssxmusic
     int func_002A10C0(int arg);
     // Unnamed (sound/crowdsys, sound/ssxSpeech); see docs/unnamed_symbols.md.
-    void func_002A6F38();
     void func_0029F5E0();
     void func_002997B8(class cRider* rider);
     // Speech events (sound/ssxSpeech, unnamed: neither the PSP build nor July 17 names them). Each queues a request
