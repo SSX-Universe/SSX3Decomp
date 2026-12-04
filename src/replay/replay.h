@@ -1,5 +1,6 @@
 #ifndef REPLAY_REPLAY_H
 #define REPLAY_REPLAY_H
+#pragma interface
 
 #include "common.h"
 #include "replay/frame.h"
