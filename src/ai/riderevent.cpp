@@ -25,6 +25,8 @@
 #include "be/beintreward.h"
 #include "be/beintbagt.h"
 #include "ai/rideranim.h"
+#include "animation/animmodel.h"
+#include "animation/gameanimmap.h"
 #include "ai/airpredictor.h"
 #include "main/gamemodeman.h"
 #include "replay/replay.h"
@@ -261,6 +263,53 @@ void cRider::flagEventLand(bool isPipe, eRailslideMode railMode, ePressMode pres
 #endif
 
 INCLUDE_ASM("ai/riderevent", flagEventWipeout__6cRider9tAIAnimIDb12eSurfaceTypeRC12tCollideInfo);
+#ifdef SKIP_ASM
+// Rumbles, scores and sounds the wipeout and sprays snow where the rider hit. A rider in a front-side or back-side
+// rail stance is turned back a quarter turn first; then the leans are cleared and the wipeout animation plays,
+// with its root moved so the hips stay where they are.
+void cRider::flagEventWipeout(tAIAnimID anim, bool death, eSurfaceType surface, const tCollideInfo& collide)
+{
+    vibrationBump(collide.Vel * 5.0f);
+    float boost = RiderMetrix->evWipeout(death);
+    flagEventBoostPowerUp(boost, 1);
+    cAudioInterface::bxAudio()->WipeoutHit(this);
+    cAudioInterface::bxAudio()->func_0029F660(this, 0, 0);
+    cAudioInterface::bxAudio()->Wipeout(this, boost);
+    RiderHandler->func_00111AA0(collide.Pos, collide.Reflect, surface, collide.Vel);
+    setControlState(CS_Void);
+    if (RailslideMode == kRSM_FS) {
+        float turn = EA::Math::kPi * 0.5f;
+        rotateOrientation(getUp(), turn);
+        RiderAnim->changeHeadingOffset(turn);
+        RiderAnim->setHeadingOffset(0.0f);
+    } else if (RailslideMode == kRSM_BS) {
+        float turn = EA::Math::kPi * -0.5f;
+        rotateOrientation(getUp(), turn);
+        RiderAnim->changeHeadingOffset(turn);
+        RiderAnim->setHeadingOffset(0.0f);
+    }
+    RailslideMode = kRSM_None;
+    verifyRailslideModeDEBUG();
+    doLeanPoseAdjust(Orientation);
+    updateOrientationImplicit();
+    Lean.Set(0.0f);
+    TiltBwd.Set(0.0f);
+    HandplantTilt.Set(0.0f);
+    PressMode = kPM_None;
+    tAnimBlendFrame frame = RiderAnim->getAIAnimFrame(anim, 0.0f, D_004A4C08);
+    tPose root = AnimModel->getFrameRoot(frame, 0);
+    tPose hip;
+    hip.P = AnimModel->getBoneOffset(HipSkelIndex);
+    hip.Q = AnimModel->getBoneQuaternion(HipSkelIndex);
+    tPose offset = hip * root.invert();
+    Orientation = Orientation * offset;
+    updateOrientationImplicit();
+    RiderAnim->changeOrientationOffset(offset.invert());
+    RiderAnim->play(anim, false, -1.0f);
+    setControlState(CS_Wipeout);
+    setMotionState(MS_Wipeout);
+}
+#endif
 
 INCLUDE_ASM("ai/riderevent", flagEventWorld__6cRiderif);
 #ifdef SKIP_ASM

@@ -313,7 +313,7 @@ public:
     void MenuSound(eMenuSoundType type); // PSP name
     void TurboOn(cRider* rider, bool on); // PSP name
     void TurboDeny(cRider* rider); // PSP name
-    void Wipeout(cRider* rider, float unknown); // PSP name
+    void Wipeout(cRider* rider, float boost); // PSP name
     void ChangePosition(cRider* rider1, cRider* rider2, cRider* rider3, int unknown1, int unknown2); // PSP name
     // A level from 0 to 100 as a fraction. A negative value gives the current (or target) level of the control.
     float MixIntToFloat(int control, int value);

@@ -592,7 +592,7 @@ public:
     bool isRailLandSuccess(tIntersectInfo& info);
     void flagEventLand(bool isPipe, eRailslideMode railMode, ePressMode pressMode, const tIntersectInfo& info,
                        float speed);
-    void flagEventWipeout(tAIAnimID anim, bool unknown, eSurfaceType surface, const tCollideInfo& collide);
+    void flagEventWipeout(tAIAnimID anim, bool death, eSurfaceType surface, const tCollideInfo& collide);
     void flagEventAddPoints(int points); // PSP name
     void flagEventWorld(int event, float unknown); // PSP name
     bool isRailBoardIntersect(const t4Vector& start, const t4Vector& end); // PSP name
