@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,308 | 61.61% |
-| Partial | 340 | 2.25% |
-| Not started | 5,459 | 36.14% |
+| Matching | 9,311 | 61.63% |
+| Partial | 341 | 2.26% |
+| Not started | 5,455 | 36.11% |
 | **Total** | **15,107** | |
 
-Code matched: 1,661,852 of 3,330,616 bytes (49.90%).
+Code matched: 1,662,076 of 3,330,616 bytes (49.90%).
 
 ## Per-file summary
 
@@ -79,12 +79,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharsetup` | 39 | 5 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
+| `path/pathsys` | 41 | 1 | 0 | 42 |
 | `sound/speechsys` | 38 | 3 | 2 | 43 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `be/beintnewrace` | 39 | 1 | 0 | 40 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
-| `path/pathsys` | 40 | 0 | 2 | 42 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
@@ -482,6 +482,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cBoardWakeFX_GetChunkySprayVelocity` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBraggingRightsMenu_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cCamAnimFrame_ctor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cCamAnimFrame_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cCamAnimFrame_getAngles` | 1 | 0 | 0 | 1 |
 | `_Unknown/cCamAnimFrame_getPosition` | 1 | 0 | 0 | 1 |
 | `_Unknown/cCrowdSys_CROWD_GetData` | 1 | 0 | 0 | 1 |
@@ -1755,6 +1756,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4E80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A5068` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A54B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5508` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5728` | 1 | 0 | 0 | 1 |
@@ -2902,7 +2904,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cCamAnimFrame_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCamAnimFrame::~cCamAnimFrame(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/cCamAnimFrame_getAngles`
 
@@ -22334,7 +22340,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A5068`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIGroup::~cUIGroup(void)` | Matching | 0.00% | 144 |
 
 ### `_Unknown/func_003A50F8`
 
@@ -30343,7 +30353,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-40 matching, 0 partial, 2 not started (42 total)
+41 matching, 1 partial, 0 not started (42 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30368,6 +30378,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAIPath::getPathAttributes(void) const` | Matching | 100.00% | 8 |
 | `cAIPath::getIsResetPath(void) const` | Matching | 100.00% | 8 |
 | `cTrackPath::getBaseDistanceLeft(void) const` | Matching | 100.00% | 8 |
+| `func_0026C438` | Matching | 100.00% | 32 |
 | `cPathSys::getNearAIPaths(t4Vector const &, cAIPath **, int, bool) const` | Matching | 99.09% | 448 |
 | `cPathSys::getNearTrackPaths(t4Vector const &, cTrackPath **, int) const` | Matching | 99.00% | 408 |
 | `cPathSys::getNearestSessionPoint(t3Vector &) const` | Matching | 98.81% | 344 |
@@ -30375,6 +30386,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPathSys::loadTrackPaths(char *)` | Matching | 98.44% | 256 |
 | `cPathSys::loadAIPaths(char *)` | Matching | 98.06% | 248 |
 | `cPathSys::loadCheckpoints(char *)` | Matching | 97.62% | 168 |
+| `func_0026BAE8` | Partial | 97.49% | 2280 |
 | `cPath::isPathInBox(t3Vector const &, t3Vector const &) const` | Matching | 96.43% | 112 |
 | `cPathSys::getStartpoint(tPathStartType, int) const` | Matching | 96.15% | 104 |
 | `cPathSys::getTrackPathIndex(cTrackPath const *) const` | Matching | 94.44% | 72 |
