@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,515 | 62.98% |
-| Partial | 372 | 2.46% |
-| Not started | 5,220 | 34.55% |
+| Matching | 9,518 | 63.00% |
+| Partial | 374 | 2.48% |
+| Not started | 5,215 | 34.52% |
 | **Total** | **15,107** | |
 
-Code matched: 1,699,196 of 3,333,484 bytes (50.97%).
+Code matched: 1,699,500 of 3,333,484 bytes (50.98%).
 
 ## Per-file summary
 
@@ -161,6 +161,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
+| `tagfile/tagfile` | 15 | 3 | 23 | 41 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
@@ -197,7 +198,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
-| `tagfile/tagfile` | 12 | 1 | 28 | 41 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
@@ -37150,18 +37150,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `tagfile/tagfile`
 
-12 matching, 1 partial, 28 not started (41 total)
+15 matching, 3 partial, 23 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `_TagFileExtractTag` | Matching | 100.00% | 80 |
 | `_TagFileParseInit` | Matching | 99.93% | 56 |
 | `TagFileCreateStart` | Matching | 99.92% | 48 |
 | `TagFileDeleteStart` | Matching | 99.92% | 48 |
+| `TagFileGetTagSize` | Matching | 97.37% | 152 |
 | `TagFileFree` | Matching | 97.37% | 152 |
+| `_TagFileLocateTag` | Partial | 95.18% | 88 |
 | `_TagFileGetReservedArea` | Matching | 94.44% | 72 |
 | `TagFileSetSystemData` | Matching | 94.44% | 72 |
+| `_TagFileOpenStart` | Matching | 94.39% | 72 |
 | `TagFileCalculateDataSize` | Matching | 93.75% | 64 |
 | `_TagFileCalculatePaddedBufferSize` | Partial | 93.33% | 120 |
+| `TagFileCloseStart` | Partial | 90.29% | 96 |
 | `TagFileOpenStart` | Matching | 87.50% | 32 |
 | `_TagFileConvertSFIOError` | Matching | 83.33% | 24 |
 | `_TagFileConvertCryptError` | Matching | 83.33% | 24 |

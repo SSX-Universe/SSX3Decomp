@@ -8,8 +8,14 @@
 extern "C" {
 #endif
 
+// A TagFile handle (the caller's; SharedLogin keeps one in its dynamic data).
+typedef struct TagFileT {
+    char unk00[0x60];
+    unsigned int fileID; // 0x60
+} TagFileT;
+
 int TagFileShutdown(void);
-int TagFileCloseStart(void* file);
+int TagFileCloseStart(TagFileT* file);
 int TagFileCreateStart(const char* name, int size, int device);
 int TagFileDeleteStart(const char* name, int unk, int device);
 int TagFileGetStorageMediaInfo(void* file);

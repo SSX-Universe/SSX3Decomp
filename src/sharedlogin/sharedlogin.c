@@ -187,7 +187,7 @@ int _SLoginStepTagFileCloseStartCB(void)
 {
     _SLoginDynamicData->stepComplete = 0;
     _SLoginDynamicData->unk100 = 0;
-    return SLoginConvertTagFileError(TagFileCloseStart(_SLoginDynamicData->tagFile));
+    return SLoginConvertTagFileError(TagFileCloseStart((TagFileT*)_SLoginDynamicData->tagFile));
 }
 #endif
 

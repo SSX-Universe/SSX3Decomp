@@ -4,16 +4,43 @@
 #include "sharedlogin.h"
 #include <string.h>
 
+// One four-byte field of a tag, stored unaligned in the file.
+typedef struct TagFileQuadT {
+    char bytes[4];
+} TagFileQuadT;
+
+// A tag as stored in the file: id, size and a third field, 12 bytes, unaligned.
+typedef struct TagFileTagT {
+    TagFileQuadT id;
+    TagFileQuadT size;
+    TagFileQuadT unk08;
+} TagFileTagT;
+
+// An entry of the in-memory tag map.
+typedef struct TagFileMapEntryT {
+    int id;
+    int unk04;
+    unsigned int size; // 0x08
+    int unk0C;
+} TagFileMapEntryT;
+
 typedef struct TagFileDataT {
-    char unk00[0x74];
+    char unk00[0x60];
+    unsigned int fileID;    // 0x60
+    char unk64[0x10];
     int unk74;
     int unk78;
+    char unk7C[0x18];
+    int numTags;            // 0x94
+    int unk98;
+    TagFileMapEntryT* tags; // 0x9C
 } TagFileDataT;
 
 extern TagFileDataT* _TagFileData; // NULL until TagFileInit
 
 int _TagFileConvertSFIOError(int error);
 int _TagFileOpenStart(const char* name, int unk, int device, int mode);
+void _TagFileCalculateFileID(unsigned int* fileID);
 void _TagFileGetAlignementConstraints(int mode, int* alignment, int* unk);
 unsigned int _TagFileCalculatePaddedBufferSize(unsigned int size, int mode);
 
@@ -96,8 +123,41 @@ INCLUDE_ASM("tagfile/tagfile", _TagFileCreateTag);
 INCLUDE_ASM("tagfile/tagfile", _TagFileDestroyTag);
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileExtractTag);
+#ifdef SKIP_ASM
+void _TagFileExtractTag(const TagFileTagT* tag, TagFileQuadT* id, TagFileQuadT* size, TagFileQuadT* unk08)
+{
+    if (id != 0) {
+        *id = tag->id;
+    }
+    if (size != 0) {
+        *size = tag->size;
+    }
+    if (unk08 != 0) {
+        *unk08 = tag->unk08;
+    }
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileLocateTag);
+#ifdef SKIP_ASM
+// 95.2%: entry and end swap registers, see docs/problematic_functions.md
+TagFileMapEntryT* _TagFileLocateTag(int id, int index)
+{
+    TagFileMapEntryT* entry;
+    TagFileMapEntryT* end;
+    int found = 0;
+
+    for (entry = _TagFileData->tags, end = entry + _TagFileData->numTags; entry < end; entry++) {
+        if (id == entry->id) {
+            if (index == found) {
+                return entry;
+            }
+            found++;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileUpdateTag);
 
@@ -112,6 +172,18 @@ INCLUDE_ASM("tagfile/tagfile", _TagFileEncrypt);
 INCLUDE_ASM("tagfile/tagfile", _TagFileDecrypt);
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileOpenStart);
+#ifdef SKIP_ASM
+int _TagFileOpenStart(const char* name, int unk, int device, int mode)
+{
+    int error = SFIOOpenStart(name, unk, device);
+
+    _TagFileData->unk78 = 4;
+    _TagFileData->unk98 = 0;
+    _TagFileData->numTags = 0;
+    _TagFileData->unk74 = mode;
+    return _TagFileConvertSFIOError(error);
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileParseInit);
 #ifdef SKIP_ASM
@@ -175,6 +247,19 @@ int TagFileOpenStart(const char* name, int unk, int device)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileCloseStart);
+#ifdef SKIP_ASM
+// 90.3%: retail reloads _TagFileData after the fileID store, see docs/problematic_functions.md
+int TagFileCloseStart(TagFileT* file)
+{
+    _TagFileCalculateFileID(&file->fileID);
+    _TagFileData->fileID = file->fileID;
+    _TagFileData->unk74 = 3;
+    _TagFileData->numTags = 0;
+    _TagFileData->unk98 = 0;
+    _TagFileData->unk78 = 3;
+    return _TagFileConvertSFIOError(SFIOCloseStart(file));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileWriteStart);
 
@@ -183,6 +268,31 @@ INCLUDE_ASM("tagfile/tagfile", TagFileReadStart);
 INCLUDE_ASM("tagfile/tagfile", TagFileGetNumber);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileGetTagSize);
+#ifdef SKIP_ASM
+int TagFileGetTagSize(TagFileT* file, int id, int index, unsigned int* size)
+{
+    int result = 0;
+    TagFileMapEntryT* entry;
+
+    if (!TagFileIsInitialized()) {
+        return 2;
+    }
+    if (file == 0) {
+        return 4;
+    }
+    if (size == 0) {
+        return 4;
+    }
+    *size = 0;
+    entry = _TagFileLocateTag(id, index);
+    if (entry != 0) {
+        *size = entry->size;
+    } else {
+        result = 7;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileGetStorageMediaInfo);
 
