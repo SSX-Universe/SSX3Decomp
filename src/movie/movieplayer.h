@@ -8,6 +8,17 @@
 namespace RCMP {
 struct DECODER;
 
+// The movie library's memory interface (PSP DWARF names; size 0x10). The destructor is its only virtual (the PS2
+// and July 17 vtables have one slot), so the vtable pointer follows the members.
+struct RCMP_SYSTEM {
+    virtual ~RCMP_SYSTEM();
+
+    /* 0x0 */ void* AllocMemFunc; // function pointers whose types aren't known
+    /* 0x4 */ void* FreeMemFunc;
+    /* 0x8 */ int m_DefaultMemDir;
+    /* 0xC */ // vtable pointer
+};
+
 // A decoded frame (PSP DWARF names; size 0xC).
 struct FRAME {
     /* 0x0 */ int m_FrameType; // FRAME_TYPE_ENUM, not defined yet
