@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,399 | 62.22% |
-| Partial | 356 | 2.36% |
-| Not started | 5,352 | 35.43% |
+| Matching | 9,400 | 62.22% |
+| Partial | 357 | 2.36% |
+| Not started | 5,350 | 35.41% |
 | **Total** | **15,107** | |
 
-Code matched: 1,693,092 of 3,333,300 bytes (50.79%).
+Code matched: 1,693,220 of 3,333,300 bytes (50.80%).
 
 ## Per-file summary
 
@@ -1898,9 +1898,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/closecallback` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/filterchunk` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/freerequest` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/getfreerequest` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/inbetween` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/locaterequest_003DFDD0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/opencallback` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/queuerequest` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/validatehandle` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `animation/dcmpmain` | 1 | 0 | 0 | 1 |
@@ -28088,7 +28090,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/getfreerequest`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `getfreerequest(STREAMHEADERtag*)` | Matching | 99.22% | 128 |
 
 ### `_UnknownLib/inbetween`
 
@@ -28124,7 +28130,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/queuerequest`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `queuerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Partial | 96.57% | 120 |
 
 ### `_UnknownLib/readcallback`
 
