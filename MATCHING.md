@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,301 | 61.57% |
+| Matching | 9,307 | 61.61% |
 | Partial | 340 | 2.25% |
-| Not started | 5,466 | 36.18% |
+| Not started | 5,460 | 36.14% |
 | **Total** | **15,107** | |
 
-Code matched: 1,656,964 of 3,330,616 bytes (49.75%).
+Code matched: 1,661,044 of 3,330,616 bytes (49.87%).
 
 ## Per-file summary
 
@@ -106,6 +106,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `fe/ovstateeventresults` | 25 | 7 | 2 | 34 |
 | `sound/crowdsys` | 31 | 1 | 2 | 34 |
+| `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
@@ -113,7 +114,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `replay/replaysaveload` | 29 | 0 | 0 | 29 |
-| `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `online/lobbyman` | 24 | 4 | 184 | 212 |
 | `fe/ferider` | 25 | 2 | 7 | 34 |
@@ -379,6 +379,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/surfprop` | 2 | 0 | 0 | 2 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
 | `visualfx/transitions` | 2 | 0 | 0 | 2 |
+| `visualfx/visualeffectsman` | 2 | 0 | 0 | 2 |
 | `_Unknown/AddToTail` | 1 | 0 | 0 | 1 |
 | `_Unknown/BXFILE_size` | 1 | 0 | 0 | 1 |
 | `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_35onconnect` | 1 | 0 | 0 | 1 |
@@ -1298,6 +1299,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00245E30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245EC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00245F00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00256BD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
@@ -13376,7 +13378,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00245F00`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamPause::~cStreamPause(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_00245F30`
 
@@ -25432,13 +25438,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/dlmall`
 
-28 matching, 0 partial, 3 not started (31 total)
+31 matching, 0 partial, 0 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `largebin_index(unsigned int)` | Matching | 100.00% | 136 |
+| `cDynamicMemMan::sYSMALLOc(unsigned int, malloc_state *)` | Matching | 100.00% | 1024 |
 | `cDynamicMemMan::dlfree(void *)` | Matching | 100.00% | 392 |
 | `cDynamicMemMan::malloc_consolidate(malloc_state *)` | Matching | 100.00% | 304 |
+| `cDynamicMemMan::dlrealloc(void *, unsigned int)` | Matching | 100.00% | 688 |
 | `cDynamicMemMan::dlmemalignhdr(unsigned int, unsigned int, unsigned int)` | Matching | 100.00% | 560 |
 | `cDynamicMemMan::dlindependent_calloc(unsigned int, unsigned int, void **)` | Matching | 100.00% | 40 |
 | `cDynamicMemMan::dlindependent_comalloc(unsigned int, unsigned int *, void **)` | Matching | 100.00% | 32 |
@@ -25449,6 +25457,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicMemMan::dlmallopt(int, int)` | Matching | 100.00% | 240 |
 | `cDynamicMemMan::cDynamicMemMan(void)` | Matching | 100.00% | 24 |
 | `cDynamicMemMan::dlmorecore(long)` | Matching | 100.00% | 96 |
+| `cDynamicMemMan::dlmalloc(unsigned int)` | Matching | 99.70% | 1352 |
 | `cDynamicMemMan::iCOMALLOc(unsigned int, unsigned int *, int, void **)` | Matching | 99.32% | 592 |
 | `cDynamicMemMan::dlmemalign(unsigned int, unsigned int)` | Matching | 99.26% | 544 |
 | `cDynamicMemMan::dlmallinfo` | Matching | 99.23% | 520 |
@@ -33896,7 +33905,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/visualeffectsman`
 
-0 matching, 0 partial, 2 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cVisualEffectsMan::cVisualEffectsMan(void)` | Matching | 99.94% | 264 |
+| `cVisualEffectsMan::commonUpdate(eRenderStateQueryId)` | Matching | 99.85% | 704 |
 
 ### `visualfx/worldlightman`
 
