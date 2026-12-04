@@ -283,7 +283,7 @@ bool cRider::checkRailBodyCollisions()
 
     t4Vector oldVelocity = Velocity;
     Velocity += push * ((push * (info.Ivel - Velocity) >? 0.0f) + kph2cps(2.0f));
-    t4Vector force = (oldVelocity - Velocity) * static_cast<float>(cAppMan::getAppMan()->getTimerHz());
+    t4Vector force = (oldVelocity - Velocity) * static_cast<float>(SSXApp->getTimerHz());
     if (info.Inst && info.Inst->m_pActiveNode) {
         info.Inst->m_pActiveNode->applyForce(info, force);
     }
