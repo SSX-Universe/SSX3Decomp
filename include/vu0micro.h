@@ -1,6 +1,8 @@
 #ifndef VU0MICRO_H
 #define VU0MICRO_H
 
+#include "vector.h"
+
 // VU0 microprogram calls (docs/style_guide.md, "VU0 microprogram calls").
 //
 // Retail calls VU0 micro subroutines with a fixed sequence GCC can't generate: the arguments go into fixed
@@ -13,7 +15,7 @@
 // mangled, so these declarations produce the same %hi/%lo relocations as retail. They keep their placeholder
 // names until a build names them (docs/unnamed_symbols.md).
 
-extern unsigned char D_570[]; // micro subroutine used by cPS2GraphicsMan::func_0037DE88 (ClipBoundBox)
+extern unsigned char D_570[]; // micro subroutine used by cPS2GraphicsMan::ClipBoundBox (vu0Micro570)
 extern unsigned char D_6E0[]; // micro subroutine used by gIsPointInsideTri
 
 // Helpers go below, one per micro subroutine, named after the address until it has a real name, e.g.
@@ -21,5 +23,43 @@ extern unsigned char D_6E0[]; // micro subroutine used by gIsPointInsideTri
 // Each one is a single asm volatile block: the lqc2 loads, ctc2 to vi27, vnop, vnop, vcallmsr, cfc2.
 // Calls through an immediate (vcallms 0xEF0, as in FrustumIntersector) follow the same rule, with the
 // address written in the helper and its name taken from it (vu0MicroEF0).
+
+// Micro subroutine 0x570: clips the box min..max through the matrix rows (cPS2GraphicsMan::ClipBoundBox).
+// In: vf15 = min, vf16 = max, vf10-vf13 = the matrix rows. Out: vi1 and vi2 (ClipBoundBox returns 1 when vi2
+// is set, else 2 when vi1 is set, else 0).
+inline void vu0Micro570(const t4Vector& min, const t4Vector& max, const t4Matrix& m, int& vi1, int& vi2)
+{
+    unsigned int entry = reinterpret_cast<unsigned int>(D_570) >> 3;
+    int out1;
+    int out2;
+    asm volatile("lqc2 $vf15, %2
+"
+                 "lqc2 $vf16, %3
+"
+                 "lqc2 $vf10, %4
+"
+                 "lqc2 $vf11, %5
+"
+                 "lqc2 $vf12, %6
+"
+                 "lqc2 $vf13, %7
+"
+                 "ctc2.ni %8, $vi27
+"
+                 "vnop
+"
+                 "vnop
+"
+                 "vcallmsr $vi27
+"
+                 "cfc2.i %0, $vi1
+"
+                 "cfc2.ni %1, $vi2"
+                 : "=r"(out1), "=r"(out2)
+                 : "m"(min), "m"(max), "m"(m.Unknown00[0][0]), "m"(m.Unknown00[1][0]), "m"(m.Unknown00[2][0]),
+                   "m"(m.Unknown00[3][0]), "r"(entry));
+    vi1 = out1;
+    vi2 = out2;
+}
 
 #endif /* VU0MICRO_H */

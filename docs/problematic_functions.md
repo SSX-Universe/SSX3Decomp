@@ -188,6 +188,12 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   rows and temporaries as "=&r" 128-bit operands so GCC picks each call site's registers, volatile with a "memory"
   clobber), added with the plain t4Matrix::setXAxis/setYAxis/setZAxis for cFlexRailNode::updateMat
   (cFloatRailNode and cSpringRailNode updateMats).
+- vu0micro.h: vu0Micro570 (micro subroutine 0x570; opus-1, task 907), added for cPS2GraphicsMan::ClipBoundBox
+  (vtable slot 93, PSP name). One asm volatile block: lqc2 min/max into vf15/vf16 and the matrix rows into
+  vf10-vf13 (float-lvalue "m" operands, so the rows load straight off the matrix pointer), ctc2.ni of
+  D_570 >> 3 (computed in C++, unsigned: retail uses srl) into vi27, vnop, vnop, vcallmsr, then cfc2.i vi1 and
+  cfc2.ni vi2 into locals that are then copied to the reference outputs (writing the references directly
+  spills them to the stack).
 - vector.h: `t4Matrix::translate(const t4Vector&)` (PSP t4mat::translate; "m" operands on the four rows and v,
   volatile: without it GCC moves the 1.0 load above the call before it) and eamath.h t4Matrix::rotate (PSP name),
   added for cScriptManualAlgorithm::getPose.

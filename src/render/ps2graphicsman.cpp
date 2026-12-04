@@ -5,6 +5,7 @@
 #include "render/irradiance.h"
 #include "world/chunkresolve.h"
 #include "eamath.h"
+#include "vu0micro.h"
 #include "realmem.h"
 #include "bx/memman.h"
 #include "eekernel.h"
@@ -799,7 +800,21 @@ INCLUDE_ASM("render/ps2graphicsman", func_0037DBE8);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037DD20);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037DE88);
+INCLUDE_ASM("render/ps2graphicsman", ClipBoundBox__15cPS2GraphicsManRC8t4VectorT1RC8t4Matrix);
+#ifdef SKIP_ASM
+// Clips the box through transform on VU0 (micro subroutine 0x570): 1 when the micro code sets vi2, else 2
+// when it sets vi1, else 0.
+int cPS2GraphicsMan::ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform)
+{
+    int vi1;
+    int vi2;
+    vu0Micro570(min, max, transform, vi1, vi2);
+    if (vi2 == 0) {
+        return vi1 != 0 ? 2 : 0;
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037DEE0__15cPS2GraphicsManRC8t4Vector);
 #ifdef SKIP_ASM
