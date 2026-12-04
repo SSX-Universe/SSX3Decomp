@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,344 | 61.85% |
-| Partial | 346 | 2.29% |
-| Not started | 5,417 | 35.86% |
+| Matching | 9,347 | 61.87% |
+| Partial | 345 | 2.28% |
+| Not started | 5,415 | 35.84% |
 | **Total** | **15,107** | |
 
-Code matched: 1,671,324 of 3,330,616 bytes (50.18%).
+Code matched: 1,673,292 of 3,330,616 bytes (50.24%).
 
 ## Per-file summary
 
@@ -247,7 +247,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
-| `sound/asyncsys` | 7 | 2 | 0 | 9 |
+| `sound/asyncsys` | 8 | 1 | 0 | 9 |
 | `sound/audiointerface` | 9 | 0 | 0 | 9 |
 | `ai/dangerman` | 8 | 0 | 0 | 8 |
 | `ai/focusbox` | 8 | 0 | 1 | 9 |
@@ -1341,6 +1341,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00268460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002684C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00268588` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0026A428` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
@@ -1482,6 +1483,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D3DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3EA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3F78` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002DBF98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E2860` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EB8F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EBBA8` | 1 | 0 | 0 | 1 |
@@ -14139,7 +14141,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0026A428`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPath::intersectPath(t4Vector const &, t4Vector &, float &, bool) const` | Matching | 99.99% | 528 |
 
 ### `_Unknown/func_0026A638`
 
@@ -16835,7 +16841,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002DBF98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFogParticleMan::render` | Matching | 99.09% | 464 |
 
 ### `_Unknown/func_002DC168`
 
@@ -31929,7 +31939,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/asyncsys`
 
-7 matching, 2 partial, 0 not started (9 total)
+8 matching, 1 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31938,8 +31948,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAsyncSys::ASYNCSYS_QueueLoad(int, char *, int, int)` | Matching | 100.00% | 464 |
 | `cAsyncSys::~cAsyncSys(void)` | Matching | 99.97% | 160 |
 | `cAsyncSys::cAsyncSys(void)` | Matching | 99.82% | 240 |
+| `cAsyncSys::ASYNCSYS_Cancel(int)` | Matching | 99.59% | 976 |
 | `cAsyncSys::ASYNCSYS_StartLoad` | Matching | 99.43% | 704 |
-| `cAsyncSys::ASYNCSYS_Cancel(int)` | Partial | 95.84% | 976 |
 | `cAsyncSys::ASYNCSYS_Update` | Partial | 95.73% | 1528 |
 | `cAsyncSys::ASYNCSYS_Init(unsigned int, int)` | Matching | 93.89% | 72 |
 
