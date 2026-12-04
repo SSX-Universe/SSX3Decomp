@@ -95,6 +95,10 @@ int SFIOGetNumDevices(unsigned short devices);
 int SFIOGetNextDevice(unsigned short devices, int direction);
 void SFIOSetLastError(int error);
 int SFIOGetLastError(void);
+// The recovery steps after a failed operation: flush, close or unmount, then report the saved error.
+int SFIORecoverFlushStart(const SFIOFileT* file, int* started);
+int SFIORecoverCloseStart(const SFIOFileT* file, int* started);
+int SFIORecoverUnMountStart(int device, int* started);
 int SFIOIsInitialized(void);
 // device = port * 4 + slot (0-7); info gets {port, slot}.
 int SFIOGetDeviceInformation(const void* device, char* info);
