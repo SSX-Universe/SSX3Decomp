@@ -193,6 +193,7 @@ struct tquat : public t4Vector {
     void setAxisAngle(const t4Vector& axis, float angle);
     inline void rotate(const t4Vector& axis, float angle); // PSP name; defined in animation/animmodel.h
     tquat operator*(const t4Vector& q) const;
+    inline tquat deriv(const t4Vector& angVel) const; // PSP name; the rate of change under angVel (VU0, below)
     t4Vector xform(const t4Vector& v) const;
     inline t4Vector invxform(const t4Vector& v) const; // PSP name; the inverse rotation (VU0, below)
     inline tquat invert() const; // PSP name; the inverse rotation (defined after tQuaternion)
@@ -274,6 +275,33 @@ inline tquat tquat::operator*(const t4Vector& q) const
                  "sqc2 $vf8, %0"
                  : "=m"(result)
                  : "m"(*this), "m"(q)
+        : "memory");
+    return result;
+}
+
+// The rate of change of the rotation under the angular velocity angVel (tquat::deriv in the PSP build), in VU0 macro
+// code: 0.5 * angVel * q, with angVel taken as a pure quaternion. vf1.x holds the 0.5, passed as its bits
+// (0x3F000000) so that it is built in an integer register, as retail does.
+inline tquat tquat::deriv(const t4Vector& angVel) const
+{
+    tquat result;
+    asm("qmtc2.ni %3, $vf1\n"
+        "lqc2 $vf4, %1\n"
+        "lqc2 $vf5, %2\n"
+        "vsuba.w ACC, $vf0, $vf0\n"
+        "vmsubx.w $vf2, $vf0, $vf1x\n"
+        "vmul.xyz $vf7, $vf4, $vf5\n"
+        "vmulw.xyz $vf3, $vf5, $vf4w\n"
+        "vopmula.xyz ACC, $vf5, $vf4\n"
+        "vopmsub.xyz $vf6, $vf4, $vf5\n"
+        "vmulax.w ACC, $vf2, $vf7x\n"
+        "vmadday.w ACC, $vf2, $vf7y\n"
+        "vmaddz.w $vf8, $vf2, $vf7z\n"
+        "vmulax.xyz ACC, $vf3, $vf1x\n"
+        "vmaddx.xyz $vf8, $vf6, $vf1x\n"
+        "sqc2 $vf8, %0"
+        : "=m"(result)
+        : "m"(*this), "m"(angVel), "r"(0x3F000000)
         : "memory");
     return result;
 }
