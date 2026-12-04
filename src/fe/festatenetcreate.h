@@ -41,6 +41,7 @@ public:
 class cFEStateCreateStep1 : public cFEStateNet {
 public:
     cFEStateCreateStep1(cUIEngine* engine, void* unknown);
+    virtual ~cFEStateCreateStep1() {}
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual bool onGainTransition(bool first);
@@ -87,7 +88,7 @@ public:
 // "cFEStateCreateStep2", 0x6E0 bytes.
 class cFEStateCreateStep2 : public cFEStateNet {
 public:
-    virtual ~cFEStateCreateStep2();
+    virtual ~cFEStateCreateStep2() {}
     cFEStateCreateStep2(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onUpdate();
@@ -130,7 +131,7 @@ public:
 // "cFEStateCreateDuplicate", 0x6E0 bytes.
 class cFEStateCreateDuplicate : public cFEStateNet {
 public:
-    virtual ~cFEStateCreateDuplicate();
+    virtual ~cFEStateCreateDuplicate() {}
     cFEStateCreateDuplicate(cUIEngine* engine, tUnknownNetAccount* account);
     virtual void onCreateScreen();
     virtual void onUpdate();
@@ -189,6 +190,7 @@ public:
 class cFEStateLobbyMenu : public cFEStateNet {
 public:
     cFEStateLobbyMenu(cUIEngine* engine);
+    virtual ~cFEStateLobbyMenu();
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual bool onGainTransition(bool first);
