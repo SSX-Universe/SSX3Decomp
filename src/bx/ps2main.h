@@ -38,7 +38,7 @@ int func_0031A490(int cause, void* arg, void* addr);
 class cPS2ExecutionMan : public cExecutionMan {
 public:
     virtual ~cPS2ExecutionMan();
-    virtual void init();
+    virtual void init(int hz);
     virtual void purge();
     // Sleeps the main thread until wakeup().
     virtual void wait();

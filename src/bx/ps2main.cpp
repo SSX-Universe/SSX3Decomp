@@ -4,13 +4,13 @@
 #include "_Unknown/cAppModule.h"
 #include "bx/ps2main.h"
 
-INCLUDE_ASM("bx/ps2main", init__16cPS2ExecutionMan);
+INCLUDE_ASM("bx/ps2main", init__16cPS2ExecutionMani);
 #ifdef SKIP_ASM
 extern int _gp;
 // The load thread's id.
 extern int D_004A3ECC;
 
-void cPS2ExecutionMan::init()
+void cPS2ExecutionMan::init(int)
 {
     Quit = 0;
     Vu0State.func_0031A308();

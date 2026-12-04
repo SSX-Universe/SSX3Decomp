@@ -14,7 +14,7 @@ class cExecutionMan {
 public:
     cExecutionMan();
     virtual ~cExecutionMan() {}
-    virtual void init();
+    virtual void init(int hz); // PSP: cAppMan::run passes its TimerHz
     virtual void purge();
     // Slots 4-14 of the retail vtable (0x0048DC30). PSP names; the PS2 build has fewer slots than the PSP
     // build. cPS2ExecutionMan's overrides confirm them.
@@ -75,6 +75,7 @@ public:
     int run(cExecutionMan* execMan, int argc, char** argv);
     void setNextModule(cAppModule* module);
     void checkHalt();
+    void mainLoop();
     void wakeup();
     unsigned int getCurrentThreadId();
     void wait();

@@ -118,10 +118,10 @@ void cRealFE::load()
 INCLUDE_ASM("fe/fereal", loseFocus__7cRealFE);
 #ifdef SKIP_ASM
 // Once the fade is done, drops the movie player and the front end's flow state.
-int cRealFE::loseFocus()
+bool cRealFE::loseFocus()
 {
     if (!cFadeScreen::loseFocus()) {
-        return 0;
+        return false;
     }
     if (mpMoviePlayer) {
         delete mpMoviePlayer;
@@ -131,7 +131,7 @@ int cRealFE::loseFocus()
     D_004A19CC = 0;
     mWaitRenderNum = 0;
     gFlowState.purge();
-    return 1;
+    return true;
 }
 #endif
 

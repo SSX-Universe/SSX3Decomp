@@ -9,7 +9,7 @@ class cFadeScreen : public cAppModule {
 public:
     cFadeScreen();
     ~cFadeScreen() {}
-    int loseFocus();
+    bool loseFocus();
     void update();
     int drawFade(); // nonzero while the fade hides the screen
 

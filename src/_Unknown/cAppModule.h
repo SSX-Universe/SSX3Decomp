@@ -7,9 +7,14 @@
 class cAppModule {
 public:
     virtual ~cAppModule() {}
-    virtual void load();
-    void gainFocus();
-    void purge();
+    // PSP names and types. Retail's vtable has __pure_virtual in the load, loseFocus, update and render slots;
+    // cAppMan::mainLoop calls them through these slots.
+    virtual void load() = 0;
+    virtual void purge();
+    virtual bool loseFocus() = 0;
+    virtual void gainFocus();
+    virtual void update() = 0;
+    virtual bool render() = 0;
 };
 
 #endif /* CAPPMODULE_H */
