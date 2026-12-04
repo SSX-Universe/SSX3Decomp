@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,316 | 61.67% |
+| Matching | 9,318 | 61.68% |
 | Partial | 344 | 2.28% |
-| Not started | 5,447 | 36.06% |
+| Not started | 5,445 | 36.04% |
 | **Total** | **15,107** | |
 
-Code matched: 1,663,612 of 3,330,616 bytes (49.95%).
+Code matched: 1,663,756 of 3,330,616 bytes (49.95%).
 
 ## Per-file summary
 
@@ -125,10 +125,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
 | `intersect/tree` | 23 | 1 | 0 | 24 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
+| `be/beintscore` | 23 | 0 | 0 | 23 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
-| `be/beintscore` | 22 | 0 | 1 | 23 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `be/beintbagt` | 20 | 1 | 1 | 22 |
@@ -1018,6 +1018,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001D9E68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9F30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA478` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DA4A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA510` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA528` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA530` | 1 | 0 | 0 | 1 |
@@ -8877,7 +8878,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DA4A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetHelpPopup::clear` | Matching | 96.15% | 104 |
 
 ### `_Unknown/func_001DA510`
 
@@ -25173,7 +25178,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintscore`
 
-22 matching, 0 partial, 1 not started (23 total)
+23 matching, 0 partial, 0 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25182,6 +25187,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEScoreInterface::processRiderRanking(int, int, unsigned int)` | Matching | 100.00% | 512 |
 | `cBEScoreInterface::func_001550E8(int, int, int)` | Matching | 100.00% | 72 |
 | `cBEScoreInterface::func_00155130(int)` | Matching | 100.00% | 96 |
+| `cBEScoreInterface::func_00155288(int, int)` | Matching | 100.00% | 40 |
 | `cBEScoreInterface::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::isEligibleForHighScore(int)` | Matching | 100.00% | 104 |
