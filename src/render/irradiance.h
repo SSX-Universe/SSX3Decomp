@@ -13,7 +13,7 @@ public:
     void Clear(); // PSP name: zeroes every row
     // Unnamed; see docs/unnamed_symbols.md.
     void func_00389290(const float* values); // fills the rows from a table, 3 floats apart
-    // Adds a light of colour from (x, y, z), weighted by scale, to every row (not decompiled yet).
+    // Adds a light of colour from (x, y, z), weighted by scale, to every row (spherical harmonics).
     void func_00389308(float scale, float x, float y, float z, const t3Vector& colour);
     void func_00389520(const t4Vector& dir, const t3Vector& colour); // func_00389308 at full strength
     void func_00389558(const t3Vector& colour); // adds to the first row
