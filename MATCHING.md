@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,294 | 61.52% |
+| Matching | 9,299 | 61.55% |
 | Partial | 339 | 2.24% |
-| Not started | 5,474 | 36.23% |
+| Not started | 5,469 | 36.20% |
 | **Total** | **15,107** | |
 
-Code matched: 1,648,740 of 3,330,616 bytes (49.50%).
+Code matched: 1,655,532 of 3,330,616 bytes (49.71%).
 
 ## Per-file summary
 
@@ -63,6 +63,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 52 | 1 | 0 | 53 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
+| `camera/trigger/triggeralgorithms` | 49 | 0 | 5 | 54 |
 | `fe/fefullkeyboard` | 47 | 2 | 0 | 49 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `ai/computer` | 48 | 0 | 1 | 49 |
@@ -71,7 +72,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxps2tex` | 44 | 4 | 1 | 49 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
-| `camera/trigger/triggeralgorithms` | 45 | 0 | 9 | 54 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `main/loadscreens` | 44 | 1 | 0 | 45 |
 | `network/gamecomm` | 40 | 5 | 0 | 45 |
@@ -1298,6 +1298,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00245E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245EC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00256BD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
@@ -13598,7 +13599,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00256BD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `NetFree` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_002668E8`
 
@@ -26049,7 +26054,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/triggeralgorithms`
 
-45 matching, 0 partial, 9 not started (54 total)
+49 matching, 0 partial, 5 not started (54 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26072,6 +26077,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCTBoundObjPoint::limitPoint(t4Vector &)` | Matching | 100.00% | 56 |
 | `cCTActionBoundedCam::purge` | Matching | 100.00% | 40 |
 | `cCTActionSpline::purge` | Matching | 100.00% | 40 |
+| `func_00176A28` | Matching | 100.00% | 32 |
+| `func_00176A48` | Matching | 100.00% | 32 |
 | `cBoundedAlgorithm::update` | Matching | 99.95% | 688 |
 | `cTriggerAlgorithm::snap(int)` | Matching | 99.94% | 912 |
 | `cTriggerAlgorithm::update` | Matching | 99.71% | 1888 |
@@ -26079,6 +26086,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoundedAlgorithm::snap(int)` | Matching | 99.43% | 752 |
 | `cBoundedAlgorithm::~cBoundedAlgorithm(void)` | Matching | 99.00% | 40 |
 | `cCTBoundObjLine::cCTBoundObjLine(void)` | Matching | 98.28% | 232 |
+| `func_00175A20` | Matching | 97.75% | 2128 |
 | `cTriggerAlgorithm::cTriggerAlgorithm(void)` | Matching | 97.43% | 176 |
 | `cCTBoundObjEllipse::cCTBoundObjEllipse(void)` | Matching | 97.06% | 136 |
 | `cTriggerAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
@@ -26086,6 +26094,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoundedAlgorithm::cBoundedAlgorithm(void)` | Matching | 93.89% | 72 |
 | `func_00174808(int, ...)` | Matching | 93.75% | 64 |
 | `func_001762B8()` | Matching | 74.75% | 16 |
+| `nash::privy::QueryHelper<CameraCollisionCallback, CameraCollisionCallback, tBoundBox>::helpX(CameraCollisionCallback const &, CameraCollisionCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 4568 |
 | `cScriptAlgorithm::~cScriptAlgorithm(void)` | Matching | 0.00% | 48 |
 | `cBoundedAlgorithm::setBoundAction(cCTActionBoundedCam *)` | Matching | 0.00% | 8 |
 | `cBoundedAlgorithm::getBoundAction` | Matching | 0.00% | 8 |
