@@ -31517,10 +31517,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetConfig::func_001B4C40(cUIState *, unsigned int)` | Matching | 97.34% | 152 |
 | `cFEStateNetConfig::onCreateScreen` | Matching | 97.08% | 152 |
 | `cFEStateAuthDNASError::cFEStateAuthDNASError(cUIEngine *, cUIState *, unsigned short const *, unsigned short const *, unsigned short const *)` | Matching | 96.43% | 112 |
+| `cFEStateNetConfig::func_001B4CD8` | Partial | 96.25% | 712 |
 | `cFEStateNetAccountMem::func_001B7BC0` | Matching | 96.12% | 104 |
 | `cFEStateNetConfig::func_001B5CF8(cUIState *, unsigned int)` | Matching | 95.83% | 96 |
 | `cFEStateAuthDNASError::onCreateScreen` | Matching | 95.77% | 104 |
-| `cFEStateNetConfig::func_001B4CD8` | Partial | 95.12% | 712 |
 | `cFEStateNetAccountMem::~cFEStateNetAccountMem(void)` | Matching | 95.00% | 88 |
 | `cFEStateNetConfig::func_001B4888(int, int, int)` | Partial | 93.19% | 888 |
 | `cFEStateNetConfig::onDestroyScreen` | Matching | 91.67% | 48 |
@@ -35211,14 +35211,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFont::cFont(char const *, int)` | Matching | 100.00% | 216 |
-| `cFont::func_00392430(char const *, char *, int, float, float) const` | Matching | 100.00% | 592 |
+| `cFont::textSmartLimit(float, char const *, float, char *, int) const` | Matching | 100.00% | 592 |
 | `cFont::centertext(float, float, char const *)` | Matching | 100.00% | 120 |
 | `cFont::centertext(float, float, unsigned short const *)` | Matching | 100.00% | 120 |
 | `cFont::text(float, float, char const *)` | Matching | 99.99% | 384 |
 | `cFont::text(float, float, unsigned short const *)` | Matching | 99.99% | 384 |
 | `cFont::vcentertextf(float, float, char const *, char *)` | Matching | 99.96% | 104 |
 | `cFont::vrighttextf(float, float, char const *, char *)` | Matching | 99.96% | 104 |
-| `cFont::func_00392680(unsigned short const *, unsigned short *, int, float, float) const` | Matching | 99.38% | 648 |
+| `cFont::textSmartLimit(float, unsigned short const *, float, unsigned short *, int) const` | Matching | 99.38% | 648 |
 | `cFont::textExtent(float, float, char const *, tRect *, bool) const` | Matching | 99.31% | 576 |
 | `cFont::textExtent(float, float, unsigned short const *, tRect *, bool) const` | Matching | 99.31% | 576 |
 | `cFont::linkFont(char const *, int)` | Matching | 99.28% | 608 |

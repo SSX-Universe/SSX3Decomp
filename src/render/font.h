@@ -50,10 +50,12 @@ public:
     void textf(float x, float y, float scaleX, float scaleY, const char* format, ...);
     void centertext(float x, float y, const char* str);
     void centertext(float x, float y, const unsigned short* str);
-    // Copies src into dest, shortened to fit width at scale (unnamed; see docs/unnamed_symbols.md).
-    // Char version of func_00392680: returns where the rest of str starts, or 0 (unnamed; see docs/unnamed_symbols.md).
-    const char* func_00392430(const char* str, char* dest, int max, float scale, float width) const;
-    const unsigned short* func_00392680(const unsigned short* src, unsigned short* dest, int max, float scale, float width) const;
+    // Copy the part of str that fits in width at scale into dest (max characters, breaking after a whole word) and
+    // return where the rest starts, or 0 when it all fits. Parameter order from the PSP map:
+    // textSmartLimit(float, const char*, float, char*, int) const.
+    const char* textSmartLimit(float scale, const char* str, float width, char* dest, int max) const;
+    const unsigned short* textSmartLimit(float scale, const unsigned short* str, float width, unsigned short* dest,
+                                         int max) const;
     void vcentertextf(float x, float y, const char* format, char* args);
     void centertextf(float x, float y, const char* format, ...);
     void righttext(float x, float y, const char* str);

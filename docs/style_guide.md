@@ -141,6 +141,10 @@ tMIR cBoolMenuItem::input()
   header as `extern unsigned char D_xxx[];` and kept as placeholders until a build names them. Name the
   helper `vu0Micro<addr>` until then. Each new helper needs the full dependent rebuild and a note in the
   "Inline asm in the shared math headers" entry of docs/problematic_functions.md.
+  Exception (manager ruling, 2026-12-05): a helper may put the final `cfc2` result read in a second
+  `asm volatile` when no single block gives retail's register allocation for all its callers (vu0MicroEF0).
+  The two statements stay in order and `cfc2.i` waits for the micro, so the behaviour is the same; note it in
+  the same problematic_functions entry.
 - Use C++ casts in new code: `static_cast` between related classes (`static_cast<cUIThread*>(node->next())`),
   `reinterpret_cast` for pointer/integer reinterpretation. Avoid C-style casts.
 - Keep the statement order needed for a match, but otherwise write the most natural form. Split long

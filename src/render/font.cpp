@@ -318,11 +318,11 @@ float cFont::textExtent(float scaleX, float scaleY, const unsigned short* str, t
 }
 #endif
 
-INCLUDE_ASM("render/font", func_00392430__C5cFontPCcPciff);
+INCLUDE_ASM("render/font", textSmartLimit__C5cFontfPCcfPci);
 #ifdef SKIP_ASM
 // Copies the part of str that fits in width at scale into dest (max characters, breaking after a whole word) and
-// returns where the rest starts, or 0 when it all fits (see docs/unnamed_symbols.md).
-const char* cFont::func_00392430(const char* str, char* dest, int max, float scale, float width) const
+// returns where the rest starts, or 0 when it all fits.
+const char* cFont::textSmartLimit(float scale, const char* str, float width, char* dest, int max) const
 {
     width -= EA::Math::fAbs(ShadowOffset.x);
     if (width < 0.0f)
@@ -377,10 +377,11 @@ const char* cFont::func_00392430(const char* str, char* dest, int max, float sca
 }
 #endif
 
-INCLUDE_ASM("render/font", func_00392680__C5cFontPCUsPUsiff);
+INCLUDE_ASM("render/font", textSmartLimit__C5cFontfPCUsfPUsi);
 #ifdef SKIP_ASM
-// The unsigned short version of func_00392430.
-const unsigned short* cFont::func_00392680(const unsigned short* str, unsigned short* dest, int max, float scale, float width) const
+// The unsigned short version of textSmartLimit.
+const unsigned short* cFont::textSmartLimit(float scale, const unsigned short* str, float width, unsigned short* dest,
+                                            int max) const
 {
     width -= EA::Math::fAbs(ShadowOffset.x);
     if (width < 0.0f)

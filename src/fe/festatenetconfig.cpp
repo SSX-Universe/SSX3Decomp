@@ -522,7 +522,7 @@ void cFEStateNetConfig::func_001B4CD8()
             }
             Utf8DecodeToUCS2(title, 0x40, source);
             UIAsciiToUnicode(entry, number);
-            Unknown6E8->getFont()->func_00392680(title, entry + length, 0x40 - length, scale.x, width);
+            Unknown6E8->getFont()->textSmartLimit(scale.x, title, width, entry + length, 0x40 - length);
             Unknown6E8->addEntryByUnicodeString(entry, reinterpret_cast<void*>(i + 0x14));
             char* name = D_00536794[i];
             if (strcmp(D_004A1B7C, name) == 0) {
