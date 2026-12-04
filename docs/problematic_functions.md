@@ -1006,12 +1006,6 @@ and Reset calls.
 Same instructions apart from registers in the last statement: retail reads the second projection's z into fv0 and
 the screen x into ft1, ours the other way round, which swaps the operands of the angle's first subtraction. Tried a
 local for the angle, `2.0f * (...)`, the constant first, a local for screen.x.
-## visualfx/lensfx: `Render__10cLightHaloi` (95.7%)
-
-Everything after the colour matches. The colour is the halo's colour normalised by the inline `t3Vector::operator!`
-from eamath.h. Retail computes all three products before storing them (z first) and keeps the loaded components in
-registers; our inline stores x before computing y and reloads. It looks like an operator! that returns
-`t3Vector(x * inv, y * inv, z * inv)`. Retry when eamath.h is free (opus-1 holds it), checking the other callers.
 ## ai/motion/groundmotion: checkWallCollisions__13cGroundMotion (99.09%)
 
 Same behaviour and frame. The only difference is one instruction slot: after `Velocity - info.Ivel` retail

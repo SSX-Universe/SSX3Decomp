@@ -183,14 +183,19 @@ inline float t3Vector::operator~() const
     return EA::Math::fSqrt(x * x + y * y + z * z);
 }
 
+// The unit vector, or the vector itself when its length is 0. Retail keeps the components in registers for the
+// length and the scaling (hence the locals) but reloads them for the zero case.
 inline t3Vector t3Vector::operator!() const return result
 {
-    float length = ~*this;
+    float vx = x;
+    float vy = y;
+    float vz = z;
+    float length = EA::Math::fSqrt(vx * vx + vy * vy + vz * vz);
     if (length != 0.0f) {
         float inv = 1.0f / length;
-        result.x = x * inv;
-        result.y = y * inv;
-        result.z = z * inv;
+        result.x = vx * inv;
+        result.y = vy * inv;
+        result.z = vz * inv;
     } else {
         result.x = x;
         result.y = y;
