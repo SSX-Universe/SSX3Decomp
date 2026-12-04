@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,353 | 61.91% |
+| Matching | 9,354 | 61.92% |
 | Partial | 345 | 2.28% |
-| Not started | 5,409 | 35.80% |
+| Not started | 5,408 | 35.80% |
 | **Total** | **15,107** | |
 
-Code matched: 1,678,716 of 3,330,616 bytes (50.40%).
+Code matched: 1,678,884 of 3,330,616 bytes (50.41%).
 
 ## Per-file summary
 
@@ -1105,6 +1105,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE9F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEA20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEA80` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_001DEAA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB80` | 1 | 0 | 0 | 1 |
@@ -10200,7 +10201,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DEAA8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEPopupOptionReset::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.14% | 168 |
 
 ### `_Unknown/func_001DEB50`
 
