@@ -1129,6 +1129,35 @@ void cLineBuilder::func_003850A8(const tUnknownLineVertex& vertex, const t4Vecto
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", __12cPS2GridMeshiiP15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+// One block holds both packed vertex buffers and both strip arrays; mbOK says whether it was allocated.
+cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags)
+{
+    m_iStripLen = width * 2;
+    m_pGfxMan = gfxMan;
+    Scale = 20000.0f;
+    PackScale = 32767.0f / 20000.0f;
+    m_iWidth = width;
+    m_iHeight = height;
+    m_iNumStrip = height - 1;
+    int size = func_00385EB0(m_iNumStrip, m_iStripLen);
+    char* mem = new ("GridMeshMem", flags, 0) char[size * 2 + m_iNumStrip * sizeof(tUnknownGridStrip) * 2];
+    m_pMem = mem;
+    if (mem == 0) {
+        mbOK = 0;
+        return;
+    }
+    Unknown1AC[1] = mem + size;
+    Unknown1B4[0] = reinterpret_cast<tUnknownGridStrip*>(Unknown1AC[1] + size);
+    mbOK = 1;
+    Unknown1B4[1] = Unknown1B4[0] + m_iNumStrip;
+    Unknown1AC[0] = mem;
+    func_00386128(m_iNumStrip, m_iStripLen, Unknown1B4[0], mem);
+    func_00386128(m_iNumStrip, m_iStripLen, Unknown1B4[1], Unknown1AC[1]);
+    m_bUpdate = 0;
+    Unknown1A0 = -1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", _$_9cGridMesh);
 #ifdef SKIP_ASM
@@ -1141,7 +1170,7 @@ INCLUDE_ASM("render/ps2graphicsman", _$_12cPS2GridMesh);
 #ifdef SKIP_ASM
 cPS2GridMesh::~cPS2GridMesh()
 {
-    delete[] Unknown19C;
+    delete[] m_pMem;
 }
 #endif
 
@@ -1270,9 +1299,9 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, const tMaterialBlockRe
 
 INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixiP8t4Matrix);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00385EB0);
+INCLUDE_ASM("render/ps2graphicsman", func_00385EB0__12cPS2GridMeshii);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386128);
+INCLUDE_ASM("render/ps2graphicsman", func_00386128__12cPS2GridMeshiiP17tUnknownGridStripPc);
 
 INCLUDE_ASM("render/ps2graphicsman", func_003865D8__FP19tUnknownGarbageNodePP19tUnknownGarbageNode);
 #ifdef SKIP_ASM
