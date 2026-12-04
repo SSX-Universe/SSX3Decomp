@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,352 | 61.91% |
+| Matching | 9,353 | 61.91% |
 | Partial | 345 | 2.28% |
-| Not started | 5,410 | 35.81% |
+| Not started | 5,409 | 35.80% |
 | **Total** | **15,107** | |
 
-Code matched: 1,678,140 of 3,330,616 bytes (50.39%).
+Code matched: 1,678,716 of 3,330,616 bytes (50.40%).
 
 ## Per-file summary
 
@@ -1026,6 +1026,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001D9E20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9E68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9F30` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DA238` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA478` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA4A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA510` | 1 | 0 | 0 | 1 |
@@ -8923,7 +8924,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DA238`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetHelpPopup::onGainTransition(bool)` | Matching | 99.31% | 576 |
 
 ### `_Unknown/func_001DA478`
 
