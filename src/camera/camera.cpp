@@ -17,6 +17,9 @@
 #include "camera/trigger/cameratriggerman.h"
 #include "visualfx/renderstateman.h"
 
+// camera/race/racealgorithms: the static axis-swap matrix a view matrix starts from.
+extern t4Matrix D_004C53A0;
+
 INCLUDE_ASM("camera/camera", __13cSimpleCamera);
 #ifdef SKIP_ASM
 cSimpleCamera::cSimpleCamera()
@@ -107,13 +110,11 @@ INCLUDE_ASM("camera/camera", updateCamMat__13cSimpleCamera);
 // The view matrix: the rotation of Pose.Q, then the position moved to the camera's origin.
 void cSimpleCamera::updateCamMat()
 {
-    CamMat = t4Matrix::Identity;
+    CamMat = D_004C53A0;
     t4Matrix rotation;
     static_cast<const tquat&>(Pose.Q).matrix(rotation);
     CamMat *= rotation;
-    t3Vector position(Pose.P.x, Pose.P.y, Pose.P.z);
-    t3Vector negated(-position.x, -position.y, -position.z);
-    CamMat.translate(t4Vector(negated, 1.0f));
+    CamMat.translate(t4Vector(-t3Vector(Pose.P), 1.0f));
 }
 #endif
 
@@ -293,13 +294,11 @@ void tUnknownFECamera::func_0015E050(const t4Vector& eye, const t4Vector& target
     Pose = algorithm.getPose();
     // updateCamMat() inlined by retail.
     const tquat& orientation = static_cast<const tquat&>(Pose.Q);
-    CamMat = t4Matrix::Identity;
+    CamMat = D_004C53A0;
     t4Matrix rotation;
     orientation.matrix(rotation);
     CamMat *= rotation;
-    t3Vector position(Pose.P.x, Pose.P.y, Pose.P.z);
-    t3Vector negated(-position.x, -position.y, -position.z);
-    CamMat.translate(t4Vector(negated, 1.0f));
+    CamMat.translate(t4Vector(-t3Vector(Pose.P), 1.0f));
     Direction.x = CamMat.Unknown00[0][2];
     Direction.y = CamMat.Unknown00[1][2];
     Direction.z = CamMat.Unknown00[2][2];
@@ -477,7 +476,7 @@ void cCamera::updateCamMat()
 
     // cSimpleCamera::updateCamMat, inlined.
     const tquat& orientation = static_cast<const tquat&>(Pose.Q);
-    CamMat = t4Matrix::Identity;
+    CamMat = D_004C53A0;
     t4Matrix rotation;
     orientation.matrix(rotation);
     CamMat *= rotation;
