@@ -819,6 +819,13 @@ func_0038A530 sibling loads them the other way, as ours does. Tried a t3Vector d
 and four statement orders for the rest.
 
 
+## render/irradiance: `func_0038A6A8__11cIrradianceRC8t4VectorPC12tLightRecord` (99.14%)
+
+Same instructions and constants. In the spot branch the cosine and the running intensity sit in each other's float
+registers. The point branch matches. Tried: five orders of the locals, the intensity split into two statements
+(99.10%), the drop-off test inverted (89%), the products folded into one expression (95.8%), the spot falloff as an
+inline helper (92.9%), and the clamp result in a new local or passed directly (97.6-98.2%).
+
 ## fe/festatenetaccount: `func_001A89B0__11cFEStateNetP8cUIState` (94.42%)
 
 Same instructions; retail copies the state argument into a2 in the second instruction, ours after the saves. Tried: a result local, nested ifs, a local hash name and returning 0 or clearing the argument.
