@@ -256,6 +256,9 @@ inline float bracket(float lo, float x, float hi)
     return result;
 }
 
+// The int overload (bracket(int, int, int) in the PSP build): a conditional expression with the g++ minimum.
+inline int bracket(int lo, int x, int hi) { return lo <= x ? (x <? hi) : lo; }
+
 // 0 below lo, 1 above hi, and the fraction of the way from lo to hi in between (a global helper in the PSP build).
 inline float rampStep(const float lo, const float hi, const float x)
 {
