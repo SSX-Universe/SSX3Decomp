@@ -71,7 +71,7 @@ public:
 class cGFEventStartState : public cGameState {
 public:
     cGFEventStartState();
-    virtual ~cGFEventStartState();
+    virtual ~cGFEventStartState() {}
     void ReadyEvent(); // PSP name
     virtual void gainFocus(int startupFlag);
     virtual void loseFocus();
@@ -100,7 +100,7 @@ public:
 class cGFGateState : public cGameState {
 public:
     cGFGateState() { mNextState = 4; }
-    virtual ~cGFGateState();
+    virtual ~cGFGateState() {}
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
     virtual void update();
@@ -114,7 +114,7 @@ public:
 class cGFRidingState : public cGameState {
 public:
     cGFRidingState() { mNextState = 5; }
-    virtual ~cGFRidingState();
+    virtual ~cGFRidingState() {}
     virtual void gainFocus(int startupFlag);
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
@@ -124,7 +124,7 @@ public:
 class cGFFinishlineState : public cGameState {
 public:
     cGFFinishlineState();
-    virtual ~cGFFinishlineState();
+    virtual ~cGFFinishlineState() {}
     virtual void gainFocus(int startupFlag);
     virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
@@ -138,7 +138,7 @@ public:
 class cGFEndState : public cGameState {
 public:
     cGFEndState() { mNextState = 8; }
-    virtual ~cGFEndState();
+    virtual ~cGFEndState() {}
     virtual void gainFocus(int startupFlag);
     virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
@@ -160,7 +160,7 @@ public:
 class cGFEndWaitState : public cGameState {
 public:
     cGFEndWaitState() { mNextState = 11; }
-    virtual ~cGFEndWaitState();
+    virtual ~cGFEndWaitState() {}
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
 };
@@ -169,7 +169,7 @@ public:
 class cGFTransportWaitState : public cGameState {
 public:
     cGFTransportWaitState() { mNextState = 10; }
-    virtual ~cGFTransportWaitState();
+    virtual ~cGFTransportWaitState() {}
     virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
@@ -179,7 +179,7 @@ public:
 class cGFTrackStartState : public cGameState {
 public:
     cGFTrackStartState();
-    virtual ~cGFTrackStartState();
+    virtual ~cGFTrackStartState() {}
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
     virtual void loseFocus();
