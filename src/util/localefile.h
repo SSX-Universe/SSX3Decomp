@@ -11,7 +11,7 @@ struct tHashEntry {
 
 // Unnamed routines of the string table library (see docs/unnamed_symbols.md).
 int func_003DB9D8(const char* data, int arg);
-unsigned int func_003DBB68(const char* data, unsigned int id);
+unsigned short* func_003DBB68(const char* data, unsigned int id); // the string for a string table ID
 
 // One loaded string table. Only the members used by decompiled code are declared.
 class cLocaleFile {
@@ -20,13 +20,16 @@ public:
     ~cLocaleFile();
     // Loads the string table file; the language is a PS2-only second argument.
     void InitLocale(const char* path, char language);
-    unsigned int func_002C6DC0(unsigned int id);
+    // PSP names and return types (DWARF method list). The parameter types are inferred: the PSP's
+    // cFELocale::getStringByIndex/getStringByHash take unsigned int.
+    unsigned short* getStringByIndex(unsigned int index);
+    unsigned short* getStringByHash(unsigned int hash);
 
     /* 0x00 */ char mLanguage;
     /* 0x04 */ char* mpStringTableData;
     /* 0x08 */ unsigned int mNumEntries;
     /* 0x0C */ char* mpHashTableHeader;
-    /* 0x10 */ tHashEntry* mpHashTableData;
+    /* 0x10 */ tHashEntry* mpHashTableData; // after InitLocale, each mID holds its string's address
 };
 
 #endif /* UTIL_LOCALEFILE_H */

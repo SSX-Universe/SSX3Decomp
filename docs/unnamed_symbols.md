@@ -188,8 +188,8 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cAnimModel::func_0030EA80(int partID, int lod)` (0x0030EA80, was mislabelled delbigsync__14Bigfile_Loaderii):
   disables a part's level of detail (all four when lod < 0); the part leaves AllEnabledPartsMask once none is
   enabled. Called by cRider::loadRider and OnStartObjectUse.
-- `func_003DB9D8` (library, used by util/localefile): `(table, 2)`, gives the string table entry count; `func_002C6DC0__11cLocaleFileUi` converts a hash entry ID through func_003DBB68 on the table data.
-- `func_003DBB68` (library, used by util/localefile): `(table, id)`, converts a string table ID; `cLocaleFile::func_002C6DC0` passes it mpStringTableData.
+- `func_003DB9D8` (library, used by util/localefile): `(table, 2)`, gives the string table entry count; `cLocaleFile::getStringByIndex` gets a string through func_003DBB68 on the table data.
+- `func_003DBB68` (library, used by util/localefile): `(table, index)`, returns the string for a string table index; `cLocaleFile::getStringByIndex` passes it mpStringTableData.
 
 - `D_004A3610`: the cAsyncSys instance, stored by the cAsyncSys constructor (the PSP stores it the same way; no PSP name).
 - `0x00319BD8` `func_00319BD8(void*, unsigned int)` (bx/memman): resizes a block (new, copy, free; allocation tag "resizeBlock"). DevvyDont calls it cMemMan::internalResizeBlock; the PSP build has no such function.
