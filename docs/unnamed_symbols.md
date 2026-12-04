@@ -802,3 +802,8 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 - `persistentTypeInitializer` (racealgorithms): the static cPersistentTypeInitializer object; the PSP has the type and its constructor but no variable name.
 - bx/appman (w2, 2026-12-04): `0x00319D18` `func_00319D18__Fii(int, int)` is a PS2-only stub (returns 0) that cAppMan::mainLoop calls with (1, 1) after deleting the outgoing module. The signature is inferred from that call. No PSP counterpart (the PSP mainLoop makes no such call), and no July 17 name.
 - SND globals (2026-12-04): `0x0050A8E8` `D_0050A8E8` is the sound system's SNDGLOBALSTATE (PSP type; include/snd.h has the PS2 offsets used so far); the PSP map lists no instance name. `0x0044C46C` `D_0044C46C` and `0x0044C470` `D_0044C470` are the lock/unlock hooks SNDSYS_entercritical/leavecritical call, the PSP's Snd::gMutexLockFn/gMutexUnlockFn; SND 8.03 probably predates the Snd namespace, so the plain names need a PS2 source before they're used.
+- DirtySock 0x3EFC68-0x3F17D8 (2026-12-05): 33 unnamed `_UnknownLib` functions between DispList and NetConn, called
+  mostly from online/lobbyman (`func_003F00D8` 12 calls, `func_003F0610` 8, `func_003EFED0` 7), so most likely
+  the rest of the lobby API or a lobby helper object. Neither Burnout 3 nor the PSP links a lobby API, and size
+  runs against all of Burnout 3 found only coincidences. Name them from LobbyMan's call sites (arguments, the
+  tags they build).

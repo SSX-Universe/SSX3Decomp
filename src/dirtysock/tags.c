@@ -367,3 +367,4 @@ INCLUDE_RODATA("dirtysock/tags", D_004969E0);
 
 INCLUDE_RODATA("dirtysock/tags", D_00496A40);
 
+INCLUDE_ASM("dirtysock/tags", TagFieldCmpString);

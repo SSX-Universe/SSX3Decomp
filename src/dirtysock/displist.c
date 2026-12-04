@@ -33,7 +33,7 @@ void* DispListGet(DispListT* list, DispListEntryT* entry)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/displist", func_003EE480);
+INCLUDE_ASM("dirtysock/displist", DispListDel);
 
 INCLUDE_ASM("dirtysock/displist", DispListCount);
 #ifdef SKIP_ASM

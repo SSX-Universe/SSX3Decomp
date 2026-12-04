@@ -5245,7 +5245,6 @@ segments:
       - [0x2ea590, c, _UnknownLib/func_003E9590]  # needs to be sorted
       - [0x2ea5c8, c, _UnknownLib/func_003E95C8]  # needs to be sorted
       - [0x2ebe68, c, dirtysock/tags]
-      - [0x2eef50, c, _UnknownLib/func_003EDF50]  # needs to be sorted
       - [0x2ef028, c, dirtysock/displist]
       - [0x2ef778, asm, dirtysock/lobbyhasher]
       - [0x2f0088, c, _UnknownLib/func_003EF088]  # needs to be sorted
