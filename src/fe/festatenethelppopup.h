@@ -13,6 +13,7 @@ public:
     virtual ~cFEStateNetHelpPopup();
     cFEStateNetHelpPopup(cUIEngine* engine, cUIState* parentState); // allocation tag "cFEStateNetHelpPopup", 0x140 bytes
     virtual void onCreateScreen();
+    virtual bool onGainTransition(bool firstTime);
     virtual bool onLoseTransition();
     virtual bool onInputBegin(cUIInput* input);
     virtual void onUpdate();
@@ -27,6 +28,8 @@ public:
     void func_001DA530(int index, unsigned int stringID); // a line of the description
     // Empties the screen name, description, bottom text and options (PSP name; the body clears those members).
     void clear();
+    // Joins the description lines into one string for mpDescription (PSP name).
+    void createAndSetDescriptionString();
 
     /* 0x048 */ int miNumOptions;
     /* 0x04C */ int miReleasedCount;
