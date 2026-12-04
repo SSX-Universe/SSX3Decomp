@@ -216,6 +216,7 @@ void cUIVector::setChannelDataKCP(unsigned int numChannels, short* data)
 
 INCLUDE_ASM("ui/uivector", render2D__9cUIVectorff);
 #ifdef SKIP_ASM
+// 98.99%: see docs/problematic_functions.md (ui/uivector render2D)
 // Scales the vertices into the render copy, then draws them at the element's position: a filled shape as its
 // indexed triangles, an outline as a line strip.
 void cUIVector::render2D(float x, float y)

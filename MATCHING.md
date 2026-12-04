@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,251 | 61.24% |
-| Partial | 336 | 2.22% |
-| Not started | 5,520 | 36.54% |
+| Partial | 337 | 2.23% |
+| Not started | 5,519 | 36.53% |
 | **Total** | **15,107** | |
 
 Code matched: 1,643,884 of 3,330,616 bytes (49.36%).
@@ -235,6 +235,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
+| `ui/uivector` | 9 | 1 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
@@ -247,7 +248,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `sound/asyncsys` | 7 | 2 | 0 | 9 |
 | `sound/audiointerface` | 9 | 0 | 0 | 9 |
-| `ui/uivector` | 9 | 0 | 1 | 10 |
 | `ai/focusbox` | 8 | 0 | 1 | 9 |
 | `ai/motion/handplantmotion` | 7 | 1 | 0 | 8 |
 | `ai/motion/railslidemotion` | 7 | 1 | 1 | 9 |
@@ -32450,7 +32450,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cListNode::traverseFlat(cListOperator *)` | Matching | 100.00% | 48 |
 | `cListNode::traverseRecurse(cListOperator *)` | Matching | 100.00% | 48 |
 | `cList::getByIndex(int)` | Matching | 100.00% | 120 |
-| `cList::func_003978E8` | Matching | 100.00% | 8 |
+| `cList::getByID(int)` | Matching | 100.00% | 8 |
 | `cList::clear` | Matching | 100.00% | 24 |
 | `cList::traverseFlat(cListOperator *)` | Matching | 100.00% | 112 |
 | `cList::traverseRecurse(cListOperator *)` | Matching | 100.00% | 112 |
@@ -32461,7 +32461,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cList::addToFront(cListNode *)` | Matching | 87.50% | 32 |
 | `cList::addToEnd(cListNode *)` | Matching | 87.50% | 32 |
 | `cList::first` | Matching | 83.33% | 24 |
-| `cList::func_00397858` | Matching | 83.33% | 24 |
+| `cList::last` | Matching | 83.33% | 24 |
 
 ### `ui/uiengine`
 
@@ -32776,7 +32776,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uivector`
 
-9 matching, 0 partial, 1 not started (10 total)
+9 matching, 1 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32786,6 +32786,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIVector::getSize(t3Vector &)` | Matching | 100.00% | 200 |
 | `cUIVector::setSize(t3Vector const &)` | Matching | 100.00% | 208 |
 | `cUIVector::setChannelDataKCP(unsigned int, short *)` | Matching | 99.79% | 496 |
+| `cUIVector::render2D(float, float)` | Partial | 98.99% | 816 |
 | `cUIVector::setChannelData(unsigned short, float)` | Matching | 98.59% | 312 |
 | `cUIVector::~cUIVector(void)` | Matching | 97.62% | 168 |
 | `cUIVector::update(unsigned short)` | Matching | 94.44% | 72 |

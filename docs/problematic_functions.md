@@ -1588,3 +1588,12 @@ chained assignment in both directions.
 - **Tried:** the PSP single-expression intensity (99.31%), split multiplies (99.44%), a separate decay local
   (99.31%), function-scope temporaries (97.64%), point case before spot (53.15%), early-return point case (99.48%),
   single-exit calcLightPowf (95.55%) and ipowf (93.74%).
+
+## ui/uivector: render2D__9cUIVectorff (98.99%)
+
+- **Best:** 98.99% (`scripts/check_func.py ui/uivector render2D__9cUIVectorff`), 8 bytes short; same behaviour.
+- **Differs:** only in the line-strip loop. Retail computes &mpVertices[i].p with a separate addiu 0x20 before each
+  of the .x/.y +=; ours folds the 0x20 into the lwc1/swc1 offset. The PSP calls t4vect::x()/y() there, so it is
+  an inlined reference-returning accessor our t4Vector lacks.
+- **Tried:** direct member access, ->, casts, references and pointer locals (all fold the offset). Adding the
+  accessors to t4Vector is a wide-header experiment, left for later.

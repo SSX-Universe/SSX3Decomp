@@ -15,8 +15,8 @@ public:
 
     int size();
     cListNode* first();
-    cListNode* func_00397858(); // the last node (no PSP name; see docs/unnamed_symbols.md)
-    cListNode* func_003978E8(); // always 0; no callers (no PSP name; see docs/unnamed_symbols.md)
+    cListNode* last(); // the last node, or 0 when empty (PSP name, by method order)
+    cListNode* getByID(int id); // always 0, no callers. PSP name by method order; the PSP emits no body, so the int parameter is inferred from getByIndex
     void* traverseFlat(cListOperator* op);
     void* traverseRecurse(cListOperator* op);
     void clear();

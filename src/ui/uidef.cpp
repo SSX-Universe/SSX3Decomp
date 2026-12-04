@@ -74,10 +74,10 @@ cListNode* cList::first()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", func_00397858__5cList);
+INCLUDE_ASM("ui/uidef", last__5cList);
 #ifdef SKIP_ASM
 // The last node, or 0 if the list is empty (the mirror of first()).
-cListNode* cList::func_00397858()
+cListNode* cList::last()
 {
     cListNode* node = mEnd.mpPrev;
     if (node->prev() == node)
@@ -111,10 +111,10 @@ cListNode* cList::getByIndex(int index)
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", func_003978E8__5cList);
+INCLUDE_ASM("ui/uidef", getByID__5cListi);
 #ifdef SKIP_ASM
 // Always returns 0. Nothing in retail calls it or points to it.
-cListNode* cList::func_003978E8()
+cListNode* cList::getByID(int id)
 {
     return 0;
 }
