@@ -254,6 +254,15 @@ tLastEventRiderStats* cBEScoreInterface::func_00155270(int rider)
 #endif
 
 INCLUDE_ASM("be/beintscore", func_00155288__17cBEScoreInterfaceii);
+#ifdef SKIP_ASM
+tUnknownCareerBests* cBEScoreInterface::func_00155288(int profile, int character)
+{
+    // Retail adds the row and column offsets together before the base; indexing profileLib adds the row first.
+    int offset = profile * sizeof(cBELibrary::profileLib[0]) + character * sizeof(cBEProfileLib);
+    cBEProfileLib* career = reinterpret_cast<cBEProfileLib*>(reinterpret_cast<char*>(cBELibrary::profileLib) + offset);
+    return &career->mCareerBests;
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", getCurrentHighlightLevel__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
