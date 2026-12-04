@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,248 | 61.22% |
+| Matching | 9,249 | 61.22% |
 | Partial | 336 | 2.22% |
-| Not started | 5,523 | 36.56% |
+| Not started | 5,522 | 36.55% |
 | **Total** | **15,107** | |
 
-Code matched: 1,642,868 of 3,330,616 bytes (49.33%).
+Code matched: 1,643,412 of 3,330,616 bytes (49.34%).
 
 ## Per-file summary
 
@@ -55,7 +55,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/messagecenter` | 57 | 5 | 0 | 62 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
-| `ai/ai` | 56 | 1 | 3 | 60 |
+| `ai/ai` | 57 | 1 | 2 | 60 |
 | `fe/festatenetmessenger` | 54 | 3 | 1 | 58 |
 | `fe/ovstatemap` | 54 | 3 | 2 | 59 |
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
@@ -23373,7 +23373,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-56 matching, 1 partial, 3 not started (60 total)
+57 matching, 1 partial, 2 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23408,6 +23408,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::initComputerRiders` | Matching | 99.92% | 472 |
 | `cAI::purgeAnims` | Matching | 99.91% | 128 |
 | `cAI::initComputerActors` | Matching | 99.90% | 392 |
+| `cAI::initMissionRiders` | Matching | 99.62% | 544 |
 | `cAI::applyPlayerRulesCustom(cPlayer *, int)` | Matching | 99.21% | 512 |
 | `cAI::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.94% | 376 |
 | `cAI::writeToReplayFrame(cReplayFramePtr *)` | Matching | 98.84% | 344 |
