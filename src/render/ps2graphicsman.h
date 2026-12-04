@@ -235,7 +235,7 @@ public:
     // The object is 0x75E0 bytes.
     // cGraphicsMan is 0x10DC bytes, its vtable pointer at 0x10D8.
     /* 0x10DC */ int CurrentViewport;
-    /* 0x10E0 */ char Unknown10E0[0x300];
+    /* 0x10E0 */ t4Matrix Unknown10E0[12]; // the view stack (CurrentView points into it); the constructor builds 12
     /* 0x13E0 */ int Unknown13E0; // the view stack depth (0x810 in the July 17 prototype's PushView/PopView)
     /* 0x13E4 */ t4Matrix* CurrentView; // PSP name; GetView in the July 17 prototype returns it
     /* 0x13E8 */ char Unknown13E8[0x4];
