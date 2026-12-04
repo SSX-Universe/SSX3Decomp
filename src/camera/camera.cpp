@@ -15,6 +15,7 @@
 #include "camera/cameratarget.h"
 #include "ai/ai.h"
 #include "camera/trigger/cameratriggerman.h"
+#include "visualfx/renderstateman.h"
 
 INCLUDE_ASM("camera/camera", __13cSimpleCamera);
 #ifdef SKIP_ASM
@@ -411,6 +412,105 @@ void cCamera::applyCameraShake()
 #endif
 
 INCLUDE_ASM("camera/camera", updateCamMat__7cCamera);
+#ifdef SKIP_ASM
+// The pose comes from the controller's only algorithm (or a replay chase camera); otherwise the result algorithm
+// blends every algorithm's position and target by smoothed weight. A chase camera then avoids the ground and
+// shakes. The lens blends by weight too, and the far plane is limited by the draw distance.
+void cCamera::updateCamMat()
+{
+    float totalWeight = 0.0f;
+    {
+        t4Vector identity;
+        identity.x = 0.0f;
+        identity.w = 1.0f;
+        identity.y = 0.0f;
+        identity.z = 0.0f;
+        Pose.Q = identity;
+    }
+    Pose.P = t4Vector::Origin;
+
+    cCameraAlgoListNode* head = Controller->getAlgorithmList()->begin();
+    cCameraAlgorithm* algorithm = head->Algorithm;
+    bool single = Controller->getAlgorithmList()->length() == 1;
+    if (single || algorithm->getType() == CAMERA_ALGORITHM_CHASE_REPLAY) {
+        Pose = algorithm->getPose();
+        if (Controller == ChaseController) {
+            ResultAlgorithm.Position = Pose.P;
+            ResultAlgorithm.CamTargetPos = algorithm->getTargetPos();
+        }
+    } else {
+        ResultAlgorithm.CamTargetPos = t4Vector::Zero;
+        ResultAlgorithm.Position = t4Vector::Zero;
+        tPose pose;
+        for (cCameraAlgoListNode* node = Controller->getAlgorithmList()->begin(); node; node = node->getNext()) {
+            float weight = node->SmoothWeight;
+            if (weight > 0.0001f) {
+                totalWeight += weight;
+                weight /= totalWeight;
+                pose = node->Algorithm->getPose();
+                {
+                    t4Vector position = pose.P;
+                    t4Vector current = ResultAlgorithm.Position;
+                    ResultAlgorithm.Position = weight * position + (1.0f - weight) * current;
+                }
+                {
+                    t4Vector target = node->Algorithm->getTargetPos();
+                    t4Vector current = ResultAlgorithm.CamTargetPos;
+                    ResultAlgorithm.CamTargetPos = weight * target + (1.0f - weight) * current;
+                }
+            }
+        }
+        ResultAlgorithm.CamTargetPos.w = 1.0f;
+        ResultAlgorithm.Position.w = 1.0f;
+        ResultAlgorithm.calcPitchHeading(true);
+        ResultAlgorithm.calcPose();
+        Pose = ResultAlgorithm.getPose();
+    }
+
+    if (Controller == ChaseController) {
+        avoidGround();
+        applyCameraShake();
+        ResultAlgorithm.calcPitchHeading(false);
+        ResultAlgorithm.calcPose();
+        Pose = ResultAlgorithm.getPose();
+    }
+
+    // cSimpleCamera::updateCamMat, inlined.
+    const tquat& orientation = static_cast<const tquat&>(Pose.Q);
+    CamMat = t4Matrix::Identity;
+    t4Matrix rotation;
+    orientation.matrix(rotation);
+    CamMat *= rotation;
+    t3Vector position(Pose.P.x, Pose.P.y, Pose.P.z);
+    t3Vector negated(-position.x, -position.y, -position.z);
+    CamMat.translate(t4Vector(negated, 1.0f));
+    Direction = t4Vector(CamMat.Unknown00[0][2], CamMat.Unknown00[1][2], CamMat.Unknown00[2][2], 0.0f);
+
+    View = 0.0f;
+    Near = 0.0f;
+    Far = 0.0f;
+    totalWeight = 0.0f;
+    for (cCameraAlgoListNode* node = Controller->getAlgorithmList()->begin(); node; node = node->getNext()) {
+        float weight = node->Weight;
+        if (weight != 0.0f) {
+            totalWeight += weight;
+            weight /= totalWeight;
+            float keep = 1.0f - weight;
+            View = weight * node->Algorithm->View + keep * View;
+            Near = weight * node->Algorithm->Near + keep * Near;
+            Far = weight * node->Algorithm->Far + keep * Far;
+        }
+    }
+
+    // The view camera ids (eRSCamera0, eRSCamera1) follow the six player ids.
+    cRenderStateMan::update(static_cast<eRenderStateQueryId>(ViewIndex + eRSCamera0), Pose.P.x, Pose.P.y, -99999.0f);
+    Far = bracket(MinNear, Far, cRenderStateMan::DrawDistance(static_cast<eRenderStateQueryId>(ViewIndex + eRSCamera0)));
+    cRenderStateMan::setFarPlane(Far);
+    View = bracket(0.0f, View, MaxView);
+    Near = bracket(MinNear, Near, MaxFar);
+    Far = bracket(MinNear, Far, MaxFar);
+}
+#endif
 
 INCLUDE_ASM("camera/camera", updateStreamFocus__7cCamera);
 #ifdef SKIP_ASM
