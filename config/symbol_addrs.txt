@@ -686,6 +686,7 @@ func_00144068__Fv = 0x00144068; //type:func
 incrementEventTimerTick__3cAI = 0x00144120; //type:func
 getRaceTimeElapsed__3cAI = 0x00144138; //type:func
 DeleteTrackedDangerElemRecord__10cDangerManPQ210cDangerMan15tDangerElemInfo = 0x001441A0; //type:func
+CalcAppliedDangerLevel__10cDangerMani = 0x001441B8; //type:func
 __cl__C13FocusCallbackRCQ24nash4CellRCQ24nash7CellKey = 0x00144368; //type:func
 _$_10cRiderAnim = 0x00144610; //type:func
 __10cRiderAnim = 0x00144630; //type:func
