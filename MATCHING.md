@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,288 | 61.48% |
-| Partial | 338 | 2.24% |
-| Not started | 5,481 | 36.28% |
+| Matching | 9,293 | 61.51% |
+| Partial | 339 | 2.24% |
+| Not started | 5,475 | 36.24% |
 | **Total** | **15,107** | |
 
-Code matched: 1,647,772 of 3,330,616 bytes (49.47%).
+Code matched: 1,648,708 of 3,330,616 bytes (49.50%).
 
 ## Per-file summary
 
@@ -82,13 +82,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/speechsys` | 38 | 3 | 2 | 43 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
+| `be/beintnewrace` | 39 | 1 | 0 | 40 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `visualfx/avalanche` | 37 | 3 | 0 | 40 |
-| `be/beintnewrace` | 38 | 1 | 1 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
@@ -150,6 +150,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
 | `ai/control/wipeoutcontrol` | 17 | 1 | 0 | 18 |
+| `ai/motion/wipeoutmotion` | 16 | 2 | 0 | 18 |
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
@@ -166,7 +167,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcammgr` | 17 | 0 | 0 | 17 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
 | `ui/uilistbox` | 16 | 1 | 1 | 18 |
-| `ai/motion/wipeoutmotion` | 15 | 1 | 2 | 18 |
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/appman` | 16 | 0 | 2 | 18 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
@@ -435,6 +435,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/RpcAlloc` | 1 | 0 | 0 | 1 |
 | `_Unknown/USTR_sprintf` | 1 | 0 | 0 | 1 |
 | `_Unknown/___Q26online15AcctLockedEvent` | 1 | 0 | 0 | 1 |
+| `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/addnode` | 1 | 0 | 0 | 1 |
 | `_Unknown/alloc` | 1 | 0 | 0 | 1 |
 | `_Unknown/alloc_003202F8` | 1 | 0 | 0 | 1 |
@@ -1667,6 +1668,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361D88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361F90` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003695D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00374C90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00374CA8` | 1 | 0 | 0 | 1 |
@@ -1758,6 +1760,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A6000` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6168` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6220` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A62A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6330` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6338` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A6368` | 1 | 0 | 0 | 1 |
@@ -2495,7 +2498,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::~AccountDetailsMenu(void)` | Matching | 0.00% | 128 |
 
 ### `_Unknown/___t8ChatMenu1ZQ217cDebugLobbyScreen9OnMessage`
 
@@ -19883,7 +19890,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003695D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGraphicsMan::~cGraphicsMan(void)` | Matching | 92.07% | 56 |
 
 ### `_Unknown/func_00369610`
 
@@ -22835,7 +22846,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A62A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUITextScroll::~cUITextScroll(void)` | Matching | 99.44% | 144 |
 
 ### `_Unknown/func_003A6330`
 
@@ -23981,7 +23996,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/wipeoutmotion`
 
-15 matching, 1 partial, 2 not started (18 total)
+16 matching, 2 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23993,7 +24008,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutMotion::stepAirMotion` | Matching | 99.94% | 272 |
 | `cWipeoutMotion::~cWipeoutMotion(void)` | Matching | 99.89% | 368 |
 | `cWipeoutMotion::resolveAirMotion` | Matching | 99.65% | 1208 |
+| `cWipeoutMotion::func_00136F30` | Matching | 99.21% | 520 |
 | `cWipeoutMotion::updateBoardSphereTree` | Matching | 99.14% | 512 |
+| `cWipeoutMotion::stepGroundMotion` | Partial | 99.08% | 2344 |
 | `cWipeoutMotion::intersectGround(tIntersectInfo &, t4Vector const &)` | Matching | 98.93% | 376 |
 | `cWipeoutMotion::func_00137138` | Partial | 98.85% | 1048 |
 | `cWipeoutMotion::cWipeoutMotion(int)` | Matching | 98.69% | 336 |
@@ -24841,7 +24858,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnewrace`
 
-38 matching, 1 partial, 1 not started (40 total)
+39 matching, 1 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24868,6 +24885,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::setDebugLocationFile(char const *)` | Matching | 97.25% | 160 |
 | `cBENewRaceInterface::setNumberHumans(int)` | Matching | 95.00% | 80 |
 | `cBENewRaceInterface::setNumberAI(unsigned int)` | Matching | 95.00% | 88 |
+| `cBENewRaceInterface::func_00145818(int)` | Matching | 95.00% | 88 |
 | `cBENewRaceInterface::func_00145870(int)` | Matching | 95.00% | 88 |
 | `cBENewRaceInterface::getThis` | Matching | 94.35% | 80 |
 | `cBENewRaceInterface::getLocationIDFromScript(int) const` | Matching | 92.86% | 56 |
