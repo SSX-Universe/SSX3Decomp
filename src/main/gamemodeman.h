@@ -1,5 +1,7 @@
 #ifndef MAIN_GAMEMODEMAN_H
 #define MAIN_GAMEMODEMAN_H
+// The inlines are emitted by main/gamerender's #pragma implementation (retail 0x2444D8, 0x2444F0).
+#pragma interface
 
 #include "common.h"
 
@@ -9,6 +11,7 @@ class cReplayFramePtr;
 // at 0x0 on the PS2.
 class cGameModeHandler {
 public:
+    cGameModeHandler() {}
     virtual ~cGameModeHandler() {}
     virtual void init();
     virtual void purge();

@@ -172,8 +172,8 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - main/gamerender: `cGame::func_00244328()` / `func_00244330()` return cGame +0x38 / +0x3C;
   `cGame::func_00244888()` updates the view manager's stream focus and, the first time the stream isn't ready, sets
-  +0x9C and +0xA0. `func_00244520(cGameModeMan*)` sets D_004A2C70. `tUnknownVtable47D0E8` is the class of the vtable
-  at 0x0047D0E8 (slot 2 returns its argument, slot 3 returns 1; slot 1 is func_002443C0).
+  +0x9C and +0xA0. `func_00244520(cGameModeMan*)` sets D_004A2C70. The vtable at 0x0047D0E8 (was
+  tUnknownVtable47D0E8) is cGenericStreamPause's: cStreamPause::construct installs it (w7, 2026-12-04).
 - `func_001CE6F0(int a, int b)` (fe/festaterewards): counts the entries of `D_0045AAD8[a][b]` (5 two-byte
   entries) before the first negative one.
 - `0x002668E8` `func_002668E8(void*)` and `D_004A33F0`: the object of the online/usbkeyboard unit (destroyed by func_002667C0); `cSSXApp::preUpdate` calls func_002668E8 on it each frame. Class not named yet.
