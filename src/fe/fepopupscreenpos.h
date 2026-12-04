@@ -15,6 +15,7 @@ public:
         mAccept = 0;
     }
     virtual ~cFEPopupScreenPos();
+    virtual void onCreateScreen();
     virtual bool onLoseTransition();
     virtual void* getData(int index);
 
