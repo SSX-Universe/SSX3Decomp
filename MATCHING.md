@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,549 | 63.21% |
-| Partial | 378 | 2.50% |
-| Not started | 5,180 | 34.29% |
+| Matching | 9,565 | 63.32% |
+| Partial | 380 | 2.52% |
+| Not started | 5,162 | 34.17% |
 | **Total** | **15,107** | |
 
-Code matched: 1,700,268 of 3,333,484 bytes (51.01%).
+Code matched: 1,703,540 of 3,333,484 bytes (51.10%).
 
 ## Per-file summary
 
@@ -81,6 +81,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
 | `sound/speechsys` | 38 | 3 | 2 | 43 |
+| `tagfile/tagfile` | 32 | 9 | 0 | 41 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `be/beintnewrace` | 39 | 1 | 0 | 40 |
@@ -128,7 +129,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `be/beintscore` | 23 | 0 | 0 | 23 |
 | `movie/ps2/ps2videodriver` | 23 | 0 | 2 | 25 |
-| `tagfile/tagfile` | 16 | 7 | 18 | 41 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
@@ -37244,29 +37244,47 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `tagfile/tagfile`
 
-16 matching, 7 partial, 18 not started (41 total)
+32 matching, 9 partial, 0 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `_TagFileDestroyTag` | Matching | 100.00% | 48 |
 | `_TagFileExtractTag` | Matching | 100.00% | 80 |
+| `TagFileGetStorageMediaInfo` | Matching | 99.98% | 176 |
+| `_TagFileCalculateChecksum` | Matching | 99.97% | 144 |
+| `TagFileReadStart` | Matching | 99.96% | 328 |
+| `TagFileWriteStart` | Matching | 99.95% | 448 |
 | `_TagFileParseInit` | Matching | 99.93% | 56 |
+| `_TagFileEncrypt` | Matching | 99.92% | 152 |
+| `_TagFileDecrypt` | Matching | 99.92% | 152 |
 | `TagFileCreateStart` | Matching | 99.92% | 48 |
 | `TagFileDeleteStart` | Matching | 99.92% | 48 |
+| `TagFileInit` | Matching | 99.91% | 376 |
+| `_TagFileReadData` | Matching | 99.88% | 96 |
+| `TagFileShutdown` | Matching | 99.87% | 304 |
+| `TagFileAlloc` | Matching | 98.33% | 240 |
+| `_TagFileValidateData` | Matching | 98.31% | 248 |
+| `TagFileReopenStart` | Matching | 98.13% | 216 |
+| `TagFileProcess` | Partial | 97.71% | 904 |
+| `_TagFileWriteData` | Matching | 97.61% | 176 |
 | `TagFileGetTagSize` | Matching | 97.37% | 152 |
 | `TagFileFree` | Matching | 97.37% | 152 |
+| `_TagFileSkipData` | Partial | 96.83% | 144 |
 | `TagFileGetNumber` | Partial | 96.76% | 168 |
+| `_TagFileCalculateFileID` | Matching | 95.79% | 96 |
 | `_TagFileLocateTag` | Partial | 95.18% | 88 |
 | `_TagFileUpdateTag` | Partial | 95.18% | 88 |
 | `_TagFileParseTag` | Matching | 94.90% | 80 |
 | `_TagFileGetReservedArea` | Matching | 94.44% | 72 |
+| `_TagFileCreateTag` | Matching | 94.44% | 72 |
 | `TagFileSetSystemData` | Matching | 94.44% | 72 |
 | `_TagFileOpenStart` | Matching | 94.39% | 72 |
-| `_TagFileCalculateFileID` | Partial | 93.92% | 96 |
 | `TagFileCalculateDataSize` | Matching | 93.75% | 64 |
 | `_TagFileCalculatePaddedBufferSize` | Partial | 93.33% | 120 |
 | `_TagFileAddTagToMap` | Partial | 91.34% | 128 |
 | `TagFileCloseStart` | Partial | 90.29% | 96 |
 | `TagFileOpenStart` | Matching | 87.50% | 32 |
+| `_TagFileGetAlignementConstraints` | Partial | 85.31% | 64 |
 | `_TagFileConvertSFIOError` | Matching | 83.33% | 24 |
 | `_TagFileConvertCryptError` | Matching | 83.33% | 24 |
 | `_TagFileConvertChecksumError` | Matching | 83.33% | 24 |

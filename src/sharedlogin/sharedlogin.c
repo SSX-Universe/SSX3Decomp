@@ -205,7 +205,7 @@ INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepTagFileCreateProcessCompleteCB
 #ifdef SKIP_ASM
 int _SLoginStepTagFileCreateProcessCompleteCB(void)
 {
-    return SLoginConvertTagFileError(TagFileGetStorageMediaInfo(_SLoginDynamicData->tagFile));
+    return SLoginConvertTagFileError(TagFileGetStorageMediaInfo((TagFileT*)_SLoginDynamicData->tagFile));
 }
 #endif
 

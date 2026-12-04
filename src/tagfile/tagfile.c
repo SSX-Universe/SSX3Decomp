@@ -24,24 +24,57 @@ typedef struct TagFileMapEntryT {
     int unk0C;
 } TagFileMapEntryT;
 
+// A checksum type's function table (ChecksumCRC32QueryType returns one).
+typedef struct ChecksumTypeT {
+    int (*init)();
+    int (*shutdown)();
+    int (*isInitialized)();
+    int (*start)(void);                              // 0x0C
+    int (*calculate)(const void* data, unsigned int size); // 0x10
+    int (*stop)(void* result);                       // 0x14
+    int (*getSize)();
+} ChecksumTypeT;
+
+// A cipher type's function table (CryptXORQueryType returns one).
+typedef struct CryptTypeT {
+    int (*init)();
+    int (*shutdown)();
+    int (*isInitialized)();
+    int (*start)(const void* key, unsigned int keySize); // 0x0C
+    int (*encrypt)(void* data, unsigned int size);      // 0x10
+    int (*decrypt)(void* data, unsigned int size);      // 0x14
+    int (*stop)(void);                                  // 0x18
+} CryptTypeT;
+
 typedef struct TagFileDataT {
     char unk00[0x60];
     unsigned int fileID;    // 0x60
-    char unk64[0x10];
+    const void* cryptKey;   // 0x64
+    unsigned int cryptKeySize; // 0x68
+    const CryptTypeT* crypt;       // 0x6C: NULL when the file isn't encrypted
+    const ChecksumTypeT* checksum; // 0x70
     int unk74;
     int unk78;
     int unk7C;
     void* buffer;           // 0x80
-    char unk84[0xC];
+    unsigned int tagSize;   // 0x84: the current tag, as _TagFileWriteData writes it
+    int tagUnk08;           // 0x88
+    int tagID;              // 0x8C
     int maxTags;            // 0x90
     int numTags;            // 0x94
     unsigned int dataEnd;   // 0x98: end of the last tag
     TagFileMapEntryT* tags; // 0x9C
-} TagFileDataT;
+    void* context;          // 0xA0: TibExtMem context
+    unsigned int tagOffset; // 0xA4: where TagFileReadStart found the tag
+    unsigned char unkA8;
+    char padA9[3];
+} TagFileDataT; // 0xAC
 
 extern TagFileDataT* _TagFileData; // NULL until TagFileInit
 
 int _TagFileConvertSFIOError(int error);
+int _TagFileConvertCryptError(int error);
+int _TagFileConvertChecksumError(int error);
 int _TagFileOpenStart(const char* name, int unk, int device, int mode);
 void _TagFileCalculateFileID(TagFileQuadT* fileID);
 
@@ -51,9 +84,15 @@ typedef struct TagFileChecksumT {
     TagFileQuadT* value; // 0x04
 } TagFileChecksumT;
 
-void _TagFileCalculateChecksum(const void* data, unsigned int size, TagFileChecksumT** checksum);
+int _TagFileCalculateChecksum(const void* data, unsigned int size, TagFileChecksumT** checksum);
 void _TagFileGetAlignementConstraints(int mode, int* alignment, int* unk);
 unsigned int _TagFileCalculatePaddedBufferSize(unsigned int size, int mode);
+int _TagFileDecrypt(void* data, unsigned int size);
+int _TagFileEncrypt(void* data, unsigned int size);
+void _TagFileCreateTag(TagFileTagT* tag, int id, unsigned int size, const int* unk08);
+char* _TagFileGetReservedArea(char* data, unsigned char check);
+void _TagFileExtractTag(const TagFileTagT* tag, TagFileQuadT* id, TagFileQuadT* size, TagFileQuadT* unk08);
+unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* value);
 
 extern const char D_00497550[12]; // the empty tag _TagFileDestroyTag writes and _TagFileGetReservedArea checks
 
@@ -97,6 +136,43 @@ int _TagFileConvertChecksumError(int error)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileGetAlignementConstraints);
+#ifdef SKIP_ASM
+// 85.3%: retail keeps a jump table whose cases repeat the defaults, see docs/problematic_functions.md
+void _TagFileGetAlignementConstraints(int mode, int* alignment, int* unk)
+{
+    int align;
+    int block;
+
+    switch (mode) {
+    case 0:
+        align = 4;
+        block = 1;
+        break;
+    case 1:
+        align = 4;
+        block = 1;
+        break;
+    case 2:
+        align = 4;
+        block = 1;
+        break;
+    case 3:
+        align = 4;
+        block = 1;
+        break;
+    case 4:
+        align = 4;
+        block = 1;
+        break;
+    default:
+        align = 4;
+        block = 1;
+        break;
+    }
+    *alignment = align;
+    *unk = block;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCalculatePaddedBufferSize);
 #ifdef SKIP_ASM
@@ -130,8 +206,22 @@ char* _TagFileGetReservedArea(char* data, unsigned char check)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCreateTag);
+#ifdef SKIP_ASM
+void _TagFileCreateTag(TagFileTagT* tag, int id, unsigned int size, const int* unk08)
+{
+    tag->id = *(TagFileQuadT*)&id;
+    tag->size = *(TagFileQuadT*)&size;
+    tag->unk08 = *(const TagFileQuadT*)unk08;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileDestroyTag);
+#ifdef SKIP_ASM
+void _TagFileDestroyTag(TagFileTagT* tag)
+{
+    *tag = *(const TagFileTagT*)D_00497550;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileExtractTag);
 #ifdef SKIP_ASM
@@ -222,6 +312,30 @@ unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* value)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCalculateChecksum);
+#ifdef SKIP_ASM
+int _TagFileCalculateChecksum(const void* data, unsigned int size, TagFileChecksumT** checksum)
+{
+    const ChecksumTypeT* type = _TagFileData->checksum;
+    int error;
+
+    error = type->start();
+    if (error != 0) {
+        goto failed;
+    }
+    error = type->calculate(data, size);
+    if (error != 0) {
+        goto failed;
+    }
+    error = type->stop(checksum);
+    if (error != 0) {
+        goto failed;
+    }
+    return 0;
+
+failed:
+    return _TagFileConvertChecksumError(error);
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCalculateFileID);
 #ifdef SKIP_ASM
@@ -241,8 +355,58 @@ void _TagFileCalculateFileID(TagFileQuadT* fileID)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileEncrypt);
+#ifdef SKIP_ASM
+int _TagFileEncrypt(void* data, unsigned int size)
+{
+    int error;
+
+    if (_TagFileData->crypt != 0) {
+        error = _TagFileData->crypt->start(_TagFileData->cryptKey, _TagFileData->cryptKeySize);
+        if (error != 0) {
+            goto failed;
+        }
+        error = _TagFileData->crypt->encrypt(data, size);
+        if (error != 0) {
+            goto failed;
+        }
+        error = _TagFileData->crypt->stop();
+        if (error != 0) {
+            goto failed;
+        }
+    }
+    return 0;
+
+failed:
+    return _TagFileConvertCryptError(error);
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileDecrypt);
+#ifdef SKIP_ASM
+int _TagFileDecrypt(void* data, unsigned int size)
+{
+    int error;
+
+    if (_TagFileData->crypt != 0) {
+        error = _TagFileData->crypt->start(_TagFileData->cryptKey, _TagFileData->cryptKeySize);
+        if (error != 0) {
+            goto failed;
+        }
+        error = _TagFileData->crypt->decrypt(data, size);
+        if (error != 0) {
+            goto failed;
+        }
+        error = _TagFileData->crypt->stop();
+        if (error != 0) {
+            goto failed;
+        }
+    }
+    return 0;
+
+failed:
+    return _TagFileConvertCryptError(error);
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileOpenStart);
 #ifdef SKIP_ASM
@@ -281,12 +445,108 @@ int _TagFileParseTag(void)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileSkipData);
+#ifdef SKIP_ASM
+// 96.8%: the beq operands are swapped, see docs/problematic_functions.md
+int _TagFileSkipData(void)
+{
+    int id;
+    unsigned int size = 0;
+    int error;
+
+    _TagFileData->unk78 = 11;
+    error = _TagFileDecrypt(_TagFileData->buffer, 12);
+    if (error != 0) {
+        return error;
+    }
+    _TagFileExtractTag((const TagFileTagT*)_TagFileData->buffer, (TagFileQuadT*)&id, (TagFileQuadT*)&size,
+                       (TagFileQuadT*)&_TagFileData->tagUnk08);
+    if (_TagFileAddTagToMap(id, size, &_TagFileData->tagUnk08) == _TagFileData->dataEnd) {
+        return 5;
+    }
+    return _TagFileConvertSFIOError(SFIOSeekStart(_TagFileData, _TagFileData->dataEnd, 0));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileWriteData);
+#ifdef SKIP_ASM
+int _TagFileWriteData(void)
+{
+    char* area;
+    int error;
+
+    _TagFileData->unk78 = 6;
+    area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 1);
+    if (area == 0) {
+        return 4;
+    }
+    _TagFileCreateTag((TagFileTagT*)area, _TagFileData->tagID, _TagFileData->tagSize, &_TagFileData->tagUnk08);
+    error = _TagFileEncrypt(area, 12);
+    if (error != 0) {
+        return error;
+    }
+    error = _TagFileEncrypt((void*)_TagFileData->unk7C, _TagFileData->tagSize);
+    if (error != 0) {
+        return error;
+    }
+    return _TagFileConvertSFIOError(
+        SFIOWriteStart(_TagFileData, area, _TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 2)));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileReadData);
+#ifdef SKIP_ASM
+int _TagFileReadData(void)
+{
+    char* area;
+
+    _TagFileData->unk78 = 10;
+    area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
+    return _TagFileConvertSFIOError(
+        SFIOReadStart(_TagFileData, area, _TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 1)));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileValidateData);
+#ifdef SKIP_ASM
+int _TagFileValidateData(void)
+{
+    int id;
+    TagFileChecksumT* checksum = 0;
+    unsigned int size = 0;
+    char* area;
+    int error;
+
+    _TagFileData->unk78 = 10;
+    area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
+    error = _TagFileDecrypt(area, 12);
+    if (error != 0) {
+        return error;
+    }
+    _TagFileExtractTag((const TagFileTagT*)area, (TagFileQuadT*)&id, (TagFileQuadT*)&size,
+                       (TagFileQuadT*)&_TagFileData->tagUnk08);
+    if (id != _TagFileData->tagID) {
+        return 11;
+    }
+    if (size != _TagFileData->tagSize) {
+        return 110;
+    }
+    error = _TagFileDecrypt((void*)_TagFileData->unk7C, _TagFileData->tagSize);
+    if (error != 0) {
+        return error;
+    }
+    error = _TagFileCalculateChecksum((void*)_TagFileData->unk7C, _TagFileData->tagSize, &checksum);
+    if (error != 0) {
+        return error;
+    }
+    if (checksum->unk00 != 4) {
+        return 11;
+    }
+    if (memcmp(checksum->value, &_TagFileData->tagUnk08, 4) != 0) {
+        return 10;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileIsInitialized);
 #ifdef SKIP_ASM
@@ -297,8 +557,99 @@ int TagFileIsInitialized(void)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileInit);
+#ifdef SKIP_ASM
+int TagFileInit(const TagFileInitT* init)
+{
+    int error;
+
+    if (TagFileIsInitialized()) {
+        return 1;
+    }
+    error = SFIOInit(init->sfioUnk04, init->sfioUnk08, init->context);
+    if (error != 0) {
+        return _TagFileConvertSFIOError(error);
+    }
+    _TagFileData = (TagFileDataT*)TibExtMemAlloc(init->context, sizeof(TagFileDataT), 4);
+    if (_TagFileData == 0) {
+        goto noMemory;
+    }
+    SFIOGetSignatureMethod((const void**)&_TagFileData->checksum);
+    error = _TagFileData->checksum->init(init->context);
+    if (error != 0) {
+        return _TagFileConvertChecksumError(error);
+    }
+    _TagFileData->crypt = (const CryptTypeT*)init->crypt;
+    if (_TagFileData->crypt != 0) {
+        error = _TagFileData->crypt->init(init->context);
+        if (error != 0) {
+            return _TagFileConvertCryptError(error);
+        }
+        _TagFileData->cryptKeySize = init->cryptKeySize;
+        _TagFileData->cryptKey = TibExtMemAlloc(init->context, _TagFileData->cryptKeySize, 4);
+        if (_TagFileData->cryptKey == 0) {
+            goto noMemory;
+        }
+        memcpy((void*)_TagFileData->cryptKey, init->cryptKey, _TagFileData->cryptKeySize);
+    }
+    _TagFileData->maxTags = init->maxTags;
+    _TagFileData->numTags = 0;
+    _TagFileData->dataEnd = 0;
+    _TagFileData->tags = (TagFileMapEntryT*)TibExtMemAlloc(init->context, init->maxTags * 16, 4);
+    if (_TagFileData->tags == 0) {
+    noMemory:
+        return 6;
+    }
+    error = TagFileAlloc((char**)&_TagFileData->buffer, _TagFileData->context, 0, 1);
+    if (error != 0) {
+        return error;
+    }
+    _TagFileData->buffer = (char*)_TagFileData->buffer - 12;
+    _TagFileData->context = init->context;
+    _TagFileData->unkA8 = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileShutdown);
+#ifdef SKIP_ASM
+int TagFileShutdown(void)
+{
+    int error;
+
+    if (!TagFileIsInitialized()) {
+        return 2;
+    }
+    _TagFileDestroyTag((TagFileTagT*)_TagFileData->buffer);
+    _TagFileData->buffer = (char*)_TagFileData->buffer + 12;
+    error = TagFileFree((char*)_TagFileData->buffer, _TagFileData->context, 0, 1);
+    if (error != 0) {
+        return error;
+    }
+    TibExtMemFree(_TagFileData->context, (char*)_TagFileData->tags, _TagFileData->maxTags * 16, 4);
+    _TagFileData->tags = 0;
+    if (_TagFileData->crypt != 0) {
+        error = _TagFileData->crypt->shutdown();
+        if (error != 0) {
+            return _TagFileConvertCryptError(error);
+        }
+        TibExtMemFree(_TagFileData->context, (char*)_TagFileData->cryptKey, _TagFileData->cryptKeySize, 4);
+        _TagFileData->cryptKey = 0;
+    }
+    _TagFileData->crypt = 0;
+    error = _TagFileData->checksum->shutdown();
+    if (error != 0) {
+        return _TagFileConvertChecksumError(error);
+    }
+    _TagFileData->checksum = 0;
+    error = SFIOShutdown();
+    if (error != 0) {
+        return _TagFileConvertSFIOError(error);
+    }
+    TibExtMemFree(_TagFileData->context, (char*)_TagFileData, sizeof(TagFileDataT), 4);
+    _TagFileData = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileCreateStart);
 #ifdef SKIP_ASM
@@ -321,6 +672,13 @@ int TagFileDeleteStart(const char* name, int unk, int device)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileReopenStart);
+#ifdef SKIP_ASM
+int TagFileReopenStart(const TagFileT* file)
+{
+    *(TagFileT*)_TagFileData = *file;
+    return _TagFileOpenStart(file->name, file->unk04, -1, 5);
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileOpenStart);
 #ifdef SKIP_ASM
@@ -346,8 +704,63 @@ int TagFileCloseStart(TagFileT* file)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileWriteStart);
+#ifdef SKIP_ASM
+int TagFileWriteStart(TagFileT* file, int id, int index, void* data, unsigned int size)
+{
+    TagFileChecksumT* checksum = 0;
+    TagFileMapEntryT* tag;
+    unsigned int offset;
+    int error;
+
+    _TagFileData->unk74 = 6;
+    _TagFileData->unk78 = 5;
+    *(TagFileT*)_TagFileData = *file;
+    _TagFileData->tagSize = size;
+    _TagFileData->unk7C = (int)data;
+    _TagFileData->tagID = id;
+    tag = _TagFileLocateTag(id, index);
+    error = _TagFileCalculateChecksum((void*)_TagFileData->unk7C, _TagFileData->tagSize, &checksum);
+    if (error != 0) {
+        return error;
+    }
+    *(TagFileQuadT*)&_TagFileData->tagUnk08 = *checksum->value;
+    if (tag == 0) {
+        offset = _TagFileData->dataEnd;
+        _TagFileAddTagToMap(id, _TagFileData->tagSize, &_TagFileData->tagUnk08);
+    } else {
+        offset = tag->offset;
+        _TagFileUpdateTag(id, index, &_TagFileData->tagUnk08);
+    }
+    _TagFileCalculateFileID((TagFileQuadT*)&file->fileID);
+    return _TagFileConvertSFIOError(SFIOSeekStart(file, offset, 0));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileReadStart);
+#ifdef SKIP_ASM
+int TagFileReadStart(const TagFileT* file, int id, int index, void* data, unsigned int size)
+{
+    TagFileMapEntryT* tag;
+    unsigned int offset;
+
+    _TagFileData->unk74 = 8;
+    _TagFileData->unk78 = 5;
+    *(TagFileT*)_TagFileData = *file;
+    _TagFileData->unk7C = (int)data;
+    _TagFileData->tagID = id;
+    _TagFileData->tagSize = size;
+    tag = _TagFileLocateTag(id, index);
+    if (tag == 0) {
+        return 7;
+    }
+    if (size != tag->size) {
+        return 110;
+    }
+    offset = tag->offset;
+    _TagFileData->tagOffset = offset;
+    return _TagFileConvertSFIOError(SFIOSeekStart((void*)file, offset, 0));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileGetNumber);
 #ifdef SKIP_ASM
@@ -404,8 +817,162 @@ int TagFileGetTagSize(TagFileT* file, int id, int index, unsigned int* size)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileGetStorageMediaInfo);
+#ifdef SKIP_ASM
+int TagFileGetStorageMediaInfo(TagFileT* file)
+{
+    if (file == 0) {
+        return 4;
+    }
+    *file = *(TagFileT*)_TagFileData;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileProcess);
+#ifdef SKIP_ASM
+// 97.7%: retail reloads *state after the first test, see docs/problematic_functions.md
+int TagFileProcess(int* state, unsigned int* size)
+{
+    unsigned int fileID;
+    char* area;
+    int step;
+    int error;
+
+    if (!TagFileIsInitialized()) {
+        return 2;
+    }
+    if (state == 0) {
+        return 4;
+    }
+    if (size == 0) {
+        return 4;
+    }
+    error = SFIOProcess(state, size);
+    if (*state == 0 && _TagFileData->unk74 != 0) {
+        return 8;
+    }
+    if (*state != 2) {
+        goto convert;
+    }
+    if (error != 0 && _TagFileData->unk74 != 4 && _TagFileData->unk74 != 5) {
+        goto convert;
+    }
+    if (_TagFileData->unk74 == 1 && error == 0) {
+        _TagFileData->unkA8 = 1;
+    }
+    if (_TagFileData->unk74 != 1 && _TagFileData->unk74 != 4) {
+        _TagFileData->unkA8 = 0;
+    }
+
+    if (_TagFileData->unk74 == 6) {
+        if (_TagFileData->unk78 == 5) {
+            *state = 1;
+            return _TagFileWriteData();
+        }
+        if (_TagFileData->unk78 == 6) {
+            _TagFileDestroyTag((TagFileTagT*)_TagFileGetReservedArea((char*)_TagFileData->unk7C, 0));
+            if (_TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 2) != *size) {
+                return 110;
+            }
+            *size = _TagFileData->tagSize;
+            {
+                int cryptError = _TagFileDecrypt((void*)_TagFileData->unk7C, _TagFileData->tagSize);
+                if (cryptError != 0) {
+                    return _TagFileConvertCryptError(cryptError);
+                }
+            }
+            if (error == 0) {
+                _TagFileCalculateFileID((TagFileQuadT*)&_TagFileData->fileID);
+            }
+        }
+    }
+
+    if (_TagFileData->unk74 == 8) {
+        if (_TagFileData->unk78 == 5) {
+            *state = 1;
+            return _TagFileReadData();
+        }
+        if (_TagFileData->unk78 == 10) {
+            area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
+            if (_TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 1) != *size) {
+                error = 110;
+            } else {
+                *size = _TagFileData->tagSize;
+                error = _TagFileValidateData();
+            }
+            _TagFileDestroyTag((TagFileTagT*)area);
+            return error;
+        }
+    }
+
+    if ((unsigned int)(_TagFileData->unk74 - 4) < 2) {
+        step = _TagFileData->unk78;
+        if (step == 4) {
+            if (error != 0) {
+                _TagFileData->unkA8 = 0;
+                goto convert;
+            }
+            SFIOGetStorageMediaInfo(_TagFileData);
+            *state = 1;
+            return _TagFileParseInit();
+        }
+        if (step == 9) {
+            if (error != 0) {
+                _TagFileData->unkA8 = 0;
+                goto convert;
+            }
+            if (_TagFileData->unkA8 != 0) {
+                _TagFileData->unkA8 = 0;
+                *state = 2;
+                return 0;
+            }
+            _TagFileData->unkA8 = 0;
+            *state = 1;
+            return _TagFileParseTag();
+        }
+        if (step == 7) {
+            switch (error) {
+            case 0:
+                if (_TagFileData->numTags != _TagFileData->maxTags) {
+                    goto skip;
+                }
+            case 10:
+                break;
+            default:
+                _TagFileData->unkA8 = 0;
+                goto convert;
+            }
+            *state = 2;
+            _TagFileDestroyTag((TagFileTagT*)_TagFileData->buffer);
+            _TagFileCalculateFileID((TagFileQuadT*)&fileID);
+            if (_TagFileData->unk74 == 5) {
+                if (memcmp(&fileID, &_TagFileData->fileID, 4) != 0) {
+                    return 9;
+                }
+                return 0;
+            }
+            _TagFileData->fileID = fileID;
+            return 0;
+
+        skip:
+            *state = 1;
+            return _TagFileSkipData();
+        }
+        if (error != 0) {
+            goto convert;
+        }
+        *state = 1;
+        return _TagFileParseTag();
+    }
+    if (*state == 2) {
+        _TagFileData->unk74 = 0;
+        _TagFileData->unk78 = 0;
+    }
+
+convert:
+    return _TagFileConvertSFIOError(error);
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileSetSystemData);
 #ifdef SKIP_ASM
@@ -419,6 +986,27 @@ int TagFileSetSystemData(const void* data)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileAlloc);
+#ifdef SKIP_ASM
+int TagFileAlloc(char** memory, void* context, unsigned int size, int mode)
+{
+    int alignment = 4;
+    int block = 1;
+    unsigned int padded;
+
+    _TagFileGetAlignementConstraints(mode, &alignment, &block);
+    padded = _TagFileCalculatePaddedBufferSize(size, mode);
+    if (memory == 0) {
+        return 4;
+    }
+    if ((*memory = (char*)TibExtMemAlloc(context, padded, alignment)) != 0) {
+        memset(*memory, 0, padded);
+        *(TagFileTagT*)*memory = *(const TagFileTagT*)D_00497550;
+        *memory += 12;
+        return 0;
+    }
+    return 6;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileFree);
 #ifdef SKIP_ASM
