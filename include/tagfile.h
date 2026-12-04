@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 int TagFileShutdown(void);
+int TagFileCloseStart(void* file);
 
 #ifdef __cplusplus
 }

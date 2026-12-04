@@ -1,6 +1,8 @@
 #include "common.h"
 #include "sharedfileio.h"
 #include "tagfile.h"
+#include "sharedlogin.h"
+#include <string.h>
 
 typedef struct TagFileDataT {
     char unk00[0x74];
@@ -12,6 +14,10 @@ extern TagFileDataT* _TagFileData; // NULL until TagFileInit
 
 int _TagFileConvertSFIOError(int error);
 int _TagFileOpenStart(const char* dir, const char* name, int device, int mode);
+void _TagFileGetAlignementConstraints(int mode, int* alignment, int* unk);
+unsigned int _TagFileCalculatePaddedBufferSize(unsigned int size, int mode);
+
+extern const char D_00497550[12]; // the empty tag _TagFileDestroyTag writes and _TagFileGetReservedArea checks
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileConvertSFIOError);
 #ifdef SKIP_ASM
@@ -55,8 +61,35 @@ int _TagFileConvertChecksumError(int error)
 INCLUDE_ASM("tagfile/tagfile", _TagFileGetAlignementConstraints);
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCalculatePaddedBufferSize);
+#ifdef SKIP_ASM
+// 93.3%: the + 12 lands after the add, see docs/problematic_functions.md
+unsigned int _TagFileCalculatePaddedBufferSize(unsigned int size, int mode)
+{
+    int alignment = 4;
+    unsigned int block = 1;
+    unsigned int total;
+
+    _TagFileGetAlignementConstraints(mode, &alignment, (int*)&block);
+    total = size + 12;
+    if (total < block) {
+        return block;
+    }
+    return size + (block - total % block) % block + 12;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileGetReservedArea);
+#ifdef SKIP_ASM
+char* _TagFileGetReservedArea(char* data, unsigned char check)
+{
+    char* area = data - 12;
+
+    if (check && memcmp(area, D_00497550, 12) != 0) {
+        area = 0;
+    }
+    return area;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCreateTag);
 
@@ -81,6 +114,13 @@ INCLUDE_ASM("tagfile/tagfile", _TagFileDecrypt);
 INCLUDE_ASM("tagfile/tagfile", _TagFileOpenStart);
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileParseInit);
+#ifdef SKIP_ASM
+int _TagFileParseInit(void)
+{
+    _TagFileData->unk78 = 9;
+    return _TagFileConvertSFIOError(SFIOSeekStart(_TagFileData, 0, 0));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileParseTag);
 
@@ -115,6 +155,14 @@ int TagFileCreateStart(const char* dir, unsigned int size, int device)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileDeleteStart);
+#ifdef SKIP_ASM
+int TagFileDeleteStart(const char* dir, const char* name, int device)
+{
+    _TagFileData->unk74 = 2;
+    _TagFileData->unk78 = 2;
+    return _TagFileConvertSFIOError(SFIODeleteStart(dir, name, device));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileReopenStart);
 
@@ -141,9 +189,44 @@ INCLUDE_ASM("tagfile/tagfile", TagFileGetStorageMediaInfo);
 INCLUDE_ASM("tagfile/tagfile", TagFileProcess);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileSetSystemData);
+#ifdef SKIP_ASM
+int TagFileSetSystemData(const void* data)
+{
+    if (!TagFileIsInitialized()) {
+        return 2;
+    }
+    return _TagFileConvertSFIOError(SFIOSetSystemData(data));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileAlloc);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileFree);
+#ifdef SKIP_ASM
+int TagFileFree(char* memory, void* context, unsigned int size, int mode)
+{
+    int alignment = 4;
+    int unk = 1;
+    unsigned int padded;
+
+    _TagFileGetAlignementConstraints(mode, &alignment, &unk);
+    padded = _TagFileCalculatePaddedBufferSize(size, mode);
+    if (memory == 0) {
+        return 4;
+    }
+    TibExtMemFree(context, memory - 12, padded, alignment);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileCalculateDataSize);
+#ifdef SKIP_ASM
+int TagFileCalculateDataSize(unsigned int size, unsigned int* dataSize)
+{
+    if (dataSize == 0) {
+        return 4;
+    }
+    *dataSize = _TagFileCalculatePaddedBufferSize(size, 2);
+    return 0;
+}
+#endif

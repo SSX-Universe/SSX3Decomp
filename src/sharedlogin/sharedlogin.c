@@ -3,11 +3,17 @@
 #include "tagfile.h"
 
 typedef struct SLoginDynamicDataT {
-    char unk000[0x104];
+    char unk000[0x44];
+    char tagFile[0xB8]; // 0x44: the open TagFile
+    int unkFC;
+    int unk100;
     int statePrevious;  // 0x104
     int unk108;
     int actionPrevious; // 0x10C
-} SLoginDynamicDataT;
+    char unk110[0x30];
+    void* context;      // 0x140: passed to TibExtMemAlloc/TibExtMemFree
+    char unk144[8];
+} SLoginDynamicDataT; // 0x14C
 
 extern char _SLoginStaticStarted;              // 0x004A4BC0 ($gp)
 extern SLoginDynamicDataT* _SLoginDynamicData; // 0x004A4BC4 ($gp)
@@ -20,6 +26,8 @@ int _SLoginTagFileStartup(void);
 int _SLoginTagFileShutdown(void);
 int _SLoginStateStart(int state);
 int SLoginConvertTagFileError(int error);
+int _SLoginStepTagFileCreateProcessCompleteCB(void);
+int _SLoginActionCurrentShutdown(void);
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStaticDataStartup);
 #ifdef SKIP_ASM
@@ -42,6 +50,14 @@ int _SLoginStaticDataShutdown(void)
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginDynamicDataStartup);
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginDynamicDataShutdown);
+#ifdef SKIP_ASM
+int _SLoginDynamicDataShutdown(void)
+{
+    TibExtMemFree(_SLoginDynamicData->context, (char*)_SLoginDynamicData, sizeof(SLoginDynamicDataT), 4);
+    _SLoginDynamicData = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginTagFileStartup);
 
@@ -62,6 +78,12 @@ INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginActionTagFileProcessCB);
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginActionTagFileProcessFailCB);
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginActionTagFileCloseDeleteProcessFailCB);
+#ifdef SKIP_ASM
+int _SLoginActionTagFileCloseDeleteProcessFailCB(void)
+{
+    return _SLoginActionCurrentShutdown();
+}
+#endif
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginActionTagFileProcessCompleteCB);
 
@@ -86,6 +108,14 @@ INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepTagFileReadAccountNameStartCB)
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepTagFileReadAccountPasswordStartCB);
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepTagFileCloseStartCB);
+#ifdef SKIP_ASM
+int _SLoginStepTagFileCloseStartCB(void)
+{
+    _SLoginDynamicData->unkFC = 0;
+    _SLoginDynamicData->unk100 = 0;
+    return SLoginConvertTagFileError(TagFileCloseStart(_SLoginDynamicData->tagFile));
+}
+#endif
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepTagFileProcessCB);
 
@@ -100,6 +130,12 @@ int _SLoginStepTagFileAbortCB(void)
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepTagFileCreateProcessCompleteCB);
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepTagFileOpenProcessCompleteCB);
+#ifdef SKIP_ASM
+int _SLoginStepTagFileOpenProcessCompleteCB(void)
+{
+    return _SLoginStepTagFileCreateProcessCompleteCB();
+}
+#endif
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepTagFileReadAccountNameProcessCompleteCB);
 

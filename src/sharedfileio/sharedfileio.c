@@ -307,17 +307,17 @@ INCLUDE_ASM("sharedfileio/sharedfileio", SFIOShiftJISToString);
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOCalculateSaveSize);
 #ifdef SKIP_ASM
-int SFIOCalculateSaveSize(void)
+void SFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int* blocks)
 {
-    return llSFIOCalculateSaveSize();
+    llSFIOCalculateSaveSize(info, size, blocks);
 }
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetSignatureMethod);
 #ifdef SKIP_ASM
-int SFIOGetSignatureMethod(void)
+void SFIOGetSignatureMethod(const void** method)
 {
-    return llSFIOGetSignatureMethod();
+    llSFIOGetSignatureMethod(method);
 }
 #endif
 

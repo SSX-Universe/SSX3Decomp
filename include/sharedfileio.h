@@ -38,6 +38,14 @@ typedef struct SFIOStateT {
     int handle;    // 0x0C: the open file
 } SFIOStateT;
 
+// What SFIOCalculateSaveSize sizes: the icon and the data, each rounded up to 1 KB.
+typedef struct SFIOSaveInfoT {
+    int unk000;
+    unsigned int dataSize; // 0x004
+    char unk008[0x3C4];
+    unsigned int iconSize; // 0x3CC
+} SFIOSaveInfoT;
+
 extern SFIOStateT* _SFIOState;         // 0x004A4BD8 ($gp)
 extern SFIOCallbacksT* _SFIOCallbacks; // 0x004A4BDC ($gp); non-NULL once initialised
 
@@ -49,14 +57,17 @@ int SFIOGetLastError(void);
 int SFIOIsInitialized(void);
 int SFIOGetDeviceInformation(const void* device, char* info);
 int SFIOValidateFilename(const char* name);
-int SFIOCalculateSaveSize(void);
-int SFIOGetSignatureMethod(void);
+void SFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int* blocks);
+void SFIOGetSignatureMethod(const void** method);
 int SFIOGetReservedSize(void);
 int SFIOCreateStart(const char* dir, unsigned int size, int device);
+int SFIODeleteStart(const char* dir, const char* name, int device);
+int SFIOSetSystemData(const void* data);
+int SFIOSeekStart(void* file, int offset, int whence);
 
 int llSFIOValidateFilename(const char* name);
-int llSFIOCalculateSaveSize(void);
-int llSFIOGetSignatureMethod(void);
+void llSFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int* blocks);
+void llSFIOGetSignatureMethod(const void** method);
 int llSFIOGetReservedSize(void);
 
 #ifdef __cplusplus

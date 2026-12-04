@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,485 | 62.79% |
-| Partial | 370 | 2.45% |
-| Not started | 5,252 | 34.77% |
+| Matching | 9,499 | 62.88% |
+| Partial | 372 | 2.46% |
+| Not started | 5,236 | 34.66% |
 | **Total** | **15,107** | |
 
-Code matched: 1,697,572 of 3,333,484 bytes (50.92%).
+Code matched: 1,698,276 of 3,333,484 bytes (50.95%).
 
 ## Per-file summary
 
@@ -190,12 +190,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `realcore/file/cmn/stream` | 12 | 2 | 18 | 32 |
+| `sharedlogin/sharedlogin` | 14 | 0 | 38 | 52 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/ridercollide` | 9 | 4 | 3 | 16 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
+| `tagfile/tagfile` | 12 | 1 | 28 | 41 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
@@ -239,7 +241,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
-| `sharedlogin/sharedlogin` | 10 | 0 | 42 | 52 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
@@ -310,7 +311,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
-| `tagfile/tagfile` | 6 | 0 | 35 | 41 |
+| `sharedfileio/llsharedfileio` | 5 | 1 | 5 | 11 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/boardtrailfx` | 6 | 0 | 1 | 7 |
 | `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
@@ -1939,7 +1940,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shplongname` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
-| `sharedfileio/llsharedfileio` | 1 | 0 | 10 | 11 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
@@ -36097,11 +36097,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/llsharedfileio`
 
-1 matching, 0 partial, 10 not started (11 total)
+5 matching, 1 partial, 5 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `llSFIOValidateFilename` | Matching | 100.00% | 8 |
 | `llSFIOEnableSharing` | Matching | 100.00% | 8 |
+| `llSFIOGetReservedSize` | Matching | 100.00% | 8 |
+| `llSFIOGetSignatureMethod` | Matching | 91.67% | 48 |
+| `llSFIOValidateSystemData` | Matching | 75.00% | 16 |
+| `llSFIOCalculateSaveSize` | Partial | 43.94% | 72 |
 
 ### `sharedfileio/sharedfileio`
 
@@ -36138,16 +36143,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedlogin/sharedlogin`
 
-10 matching, 0 partial, 42 not started (52 total)
+14 matching, 0 partial, 38 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `_SLoginStepTagFileAbortCB` | Matching | 100.00% | 8 |
 | `_SLoginStrnzcpy` | Matching | 100.00% | 80 |
+| `_SLoginStepTagFileCloseStartCB` | Matching | 99.92% | 48 |
+| `_SLoginDynamicDataShutdown` | Matching | 99.83% | 48 |
 | `_SLoginStaticDataStartup` | Matching | 99.75% | 16 |
 | `SLoginInit` | Matching | 92.86% | 56 |
 | `SLoginShutdown` | Matching | 91.67% | 48 |
 | `_SLoginTagFileShutdown` | Matching | 90.00% | 40 |
+| `_SLoginActionTagFileCloseDeleteProcessFailCB` | Matching | 87.50% | 32 |
+| `_SLoginStepTagFileOpenProcessCompleteCB` | Matching | 87.50% | 32 |
 | `SLoginDeleteStart` | Matching | 87.50% | 32 |
 | `SLoginStatePreviousGet` | Matching | 83.17% | 24 |
 | `SLoginActionPreviousGet` | Matching | 83.17% | 24 |
@@ -37129,11 +37138,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `tagfile/tagfile`
 
-6 matching, 0 partial, 35 not started (41 total)
+12 matching, 1 partial, 28 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `_TagFileParseInit` | Matching | 99.93% | 56 |
 | `TagFileCreateStart` | Matching | 99.92% | 48 |
+| `TagFileDeleteStart` | Matching | 99.92% | 48 |
+| `TagFileFree` | Matching | 97.37% | 152 |
+| `_TagFileGetReservedArea` | Matching | 94.44% | 72 |
+| `TagFileSetSystemData` | Matching | 94.44% | 72 |
+| `TagFileCalculateDataSize` | Matching | 93.75% | 64 |
+| `_TagFileCalculatePaddedBufferSize` | Partial | 93.33% | 120 |
 | `TagFileOpenStart` | Matching | 87.50% | 32 |
 | `_TagFileConvertSFIOError` | Matching | 83.33% | 24 |
 | `_TagFileConvertCryptError` | Matching | 83.33% | 24 |
