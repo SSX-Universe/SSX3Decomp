@@ -491,6 +491,7 @@ public:
     bool isInVertZone();
     void renderShadow();
     void RenderShadow();
+    bool renderClip();   // PSP name
     bool renderLights();
     void renderBody();
     void SetRiderLights();

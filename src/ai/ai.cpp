@@ -174,6 +174,115 @@ void cAI::updateAnimation()
 #endif
 
 INCLUDE_ASM("ai/ai", render__3cAI);
+#ifdef SKIP_ASM
+// Draws the riders and their effects: the mission rider (or the first player while a playback runs) or the
+// players, computers and actors.
+void cAI::render()
+{
+    cRider* riders[8];
+    cRiderHandler* handlers[8];
+    int visible[8];
+    cBoardTrailFX* trails[8];
+    cRider* unused[8]; // never used: it only gives retail's 0x100 frame (0x20 more than the four arrays need)
+    int i;
+
+    int count;
+    for (count = 0; count < NumberOfRidersAllocated; count++) {
+        if (!Riders[count]->RenderRider && Riders[count]->SafeRenderTick == -1) {
+            Riders[count]->SafeRenderTick = cGraphicsMan::TheGraphicsMan->getCurrentFrameCount() + 4;
+        }
+    }
+
+    count = 0;
+    if (NumberOfMissionRidersLoaded > 0 && NumberOfPlayersAllocated > 0) {
+        cPlaybackMan* playback = SSXApp->getGame()->getPlaybackMan();
+        if (playback != 0 && playback->isIdle()) {
+            riders[count++] = Players[0];
+        } else {
+            riders[count++] = MissionRiders[0];
+        }
+    } else {
+        for (i = 0; i < NumberOfPlayersAllocated; i++) {
+            riders[count++] = Players[i];
+        }
+        if (ComputerRidersActive) {
+            for (i = 0; i < NumberOfComputersAllocated; i++) {
+                riders[count++] = Computers[i];
+            }
+        }
+        if (ComputerActorsActive) {
+            for (i = 0; i < NumberOfActorsAllocated; i++) {
+                riders[count++] = Actors[i];
+            }
+        }
+    }
+
+    for (i = 0; i < count; i++) {
+        visible[i] = riders[i]->renderClip();
+        handlers[i] = riders[i]->RiderHandler;
+    }
+    for (i = 0; i < count; i++) {
+        if (visible[i]) {
+            riders[i]->renderLights();
+        }
+    }
+    for (i = 0; i < count; i++) {
+        if (visible[i]) {
+            riders[i]->renderBody();
+        }
+    }
+    for (i = 0; i < count; i++) {
+        if (visible[i]) {
+            riders[i]->renderShadow();
+        }
+    }
+    for (i = 0; i < count; i++) {
+        trails[i] = handlers[i];
+    }
+    func_002EA538(trails, count);
+    for (i = 0; i < count; i++) {
+        handlers[i]->cPlayerIndicatorFX::func_002E3AF8();
+    }
+    for (i = 0; i < count; i++) {
+        handlers[i]->cCheatFX::render();
+    }
+    for (i = 0; i < count; i++) {
+        handlers[i]->cBoardWakeFX::render();
+    }
+    for (i = 0; i < count; i++) {
+        handlers[i]->cAirStreamerFX::render();
+    }
+    for (i = 0; i < count; i++) {
+        handlers[i]->cSpeedBoostFX::func_002E7A10();
+    }
+    for (i = 0; i < count; i++) {
+        handlers[i]->cTrickBoostFX::func_002EB198();
+    }
+    for (i = 0; i < count; i++) {
+        if (visible[i]) {
+            handlers[i]->cBoardSparkFX::render();
+        }
+    }
+    for (i = 0; i < count; i++) {
+        if (visible[i]) {
+            handlers[i]->cAngerFX::func_002D5048();
+        }
+    }
+    for (i = 0; i < count; i++) {
+        if (visible[i]) {
+            handlers[i]->cDynamicSprayFX::func_002E24D0();
+        }
+    }
+    for (i = 0; i < count; i++) {
+        if (visible[i]) {
+            handlers[i]->cPunchFX::render();
+        }
+    }
+    for (i = 0; i < count; i++) {
+        riders[i]->func_00122638();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", loadRiders__3cAI);
 #ifdef SKIP_ASM

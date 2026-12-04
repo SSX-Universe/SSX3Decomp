@@ -59,6 +59,7 @@ public:
     bool isLoaded(unsigned int id);
     bool load(unsigned int id);
     cInput* getInput(int index) { return Input; } // PSP name (it asserts index is 0)
+    bool isIdle() { return State == 0; } // PSP name
     bool setupPreview(unsigned int id); // true when there is a recording for this mission ID
     void startPerform();
     int findFileById(unsigned int id);
