@@ -115,6 +115,8 @@ public:
                             float alpha);
     // Draws an untextured quad of size times scale at pos in colour (PSP name and signature).
     void renderQuad(const t2Vector& pos, const t2Vector& size, const t2Vector& scale, const tARGB& colour);
+    // Draws text whose characters fly apart from its middle as t grows (PSP name and signature).
+    void renderExplodeText(const char* text, float t, cFont* font, float x, float y);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
     void func_0021F338(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul,
                        float alpha);
