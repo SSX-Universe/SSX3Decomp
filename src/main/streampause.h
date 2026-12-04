@@ -1,6 +1,10 @@
 #ifndef MAIN_STREAMPAUSE_H
 #define MAIN_STREAMPAUSE_H
 
+// ~cStreamPause's out-of-line copy (retail 0x00245F00, vtable 0x0047DB28) is emitted by the #pragma
+// implementation in src/_Unknown/func_00245F00.cpp.
+#pragma interface
+
 // Pauses gameplay while streaming catches up. The game only ever creates the generic one.
 class cStreamPause {
 public:

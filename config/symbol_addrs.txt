@@ -4520,6 +4520,7 @@ func_00245DB8__Fv = 0x00245DB8; //type:func
 cmpScores__12cGameModeManPCvT1 = 0x00245E30; //type:func
 cmpTimes__12cGameModeManPCvT1 = 0x00245E78; //type:func
 cmpRanks__12cGameModeManPCvT1 = 0x00245EC0; //type:func
+_$_12cStreamPause = 0x00245F00; //type:func
 func_00246278__14cGameLoadStateP8cUIThing = 0x00246278; //type:func
 func_002464E8__14cGameLoadStateP8cUIThing = 0x002464E8; //type:func
 InitwidgetMultiP__12cFELoadStatei = 0x002472C0; //type:func
