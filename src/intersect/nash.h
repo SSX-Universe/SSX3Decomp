@@ -148,7 +148,7 @@ namespace privy {
 
 // Walks the cells a test selects, calling the callbacks on their nodes (PS2 names from the retail symbols).
 // The query templates make one of these on the stack per octant. The first callback gets the cells crossing the
-// test's edge, the second whole subtrees inside it. The out-of-line copies are in nash.cpp.
+// test.s edge, the second whole subtrees inside it. The out-of-line bodies are in intersect/nashquery.h.
 template <class A, class B, class C> class QueryHelper {
 public:
     void help(const A& crossingcallback, const B& insidecallback, const C& test, const Cell* cell,

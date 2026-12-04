@@ -20,6 +20,18 @@
 #include "camera/cameraalgorithms.h"
 #include "camera/trigger/cameratriggeractions.h"
 #include "camera/trigger/cameratriggerman.h"
+#include "intersect/nashquery.h"
+#include "worldpainter/worldpainterlayer.h"
+
+#include "cfm_sav.h"
+
+#ifdef SKIP_ASM
+// The unit's own file static: a region type with every bit set (layer 0xFF, id 0xFFFFFF), the same as
+// animation/gameanimmap's. No source name; a descriptive placeholder (docs/unnamed_symbols.md).
+static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
+
+cCameraTriggerMan gCamTriggerMan;
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", __17cTriggerAlgorithm);
 #ifdef SKIP_ASM
@@ -225,8 +237,18 @@ int func_00174808(int value, ...)
 #endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", helpX__Q34nash5privyt11QueryHelper3Z23CameraCollisionCallbackZ23CameraCollisionCallbackZ9tBoundBoxRC23CameraCollisionCallbackT1RC9tBoundBoxPCQ24nash4CellRCQ24nash7CellKey);
+#ifdef SKIP_ASM
+template void nash::privy::QueryHelper<CameraCollisionCallback, CameraCollisionCallback, tBoundBox>::helpX(
+    const CameraCollisionCallback& crossingcallback, const CameraCollisionCallback& insidecallback,
+    const tBoundBox& box, const nash::Cell* cell, const nash::CellKey& key);
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00175A20);
+#ifdef SKIP_ASM
+// The static initialiser and destroyer, which GCC builds from the region type above, cfm_sav.h's colours and
+// gCamTriggerMan. Its symbol and its two stubs (func_00176A28, func_00176A48) get these names through
+// config/static_inits.txt.
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176270);
 
@@ -437,9 +459,16 @@ void cCTActionSpline::purge()
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", descend__H1Z23CameraCollisionCallback_CQ24nash4CellRCX01_v);
 #ifdef SKIP_ASM
-template void nash::Cell::descend(const CameraCollisionCallback& callback) const;
+// The out-of-line copy of nash.h's Cell::descend, emitted for the calls helpX leaves after inlining one level of
+// it. An explicit instantiation here would stop that inlining (helpX then calls descend for each child).
 #endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176A28);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", func_00176A48);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$D$ stub for the static initialiser (named through config/static_inits.txt).
+#endif

@@ -15,3 +15,4 @@ luno/lunotable func_00225DE8 func_002267F0 func_00226810
 main/visualeffectsmenu func_0024E8D8 func_002501A8 func_002501C8
 worldpainter/worldpainterlayer func_002BAFB0 func_002BB0E0 -
 animation/gameanimmap func_003150F8 func_00315A00 -
+camera/trigger/triggeralgorithms func_00175A20 func_00176A28 func_00176A48
