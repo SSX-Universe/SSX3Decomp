@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,280 | 61.43% |
-| Partial | 337 | 2.23% |
-| Not started | 5,490 | 36.34% |
+| Partial | 338 | 2.24% |
+| Not started | 5,489 | 36.33% |
 | **Total** | **15,107** | |
 
 Code matched: 1,647,332 of 3,330,616 bytes (49.46%).
@@ -141,6 +141,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
 | `visualfx/splashfx` | 14 | 6 | 0 | 20 |
+| `ai/control/boardpresscontrol` | 18 | 1 | 0 | 19 |
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
@@ -148,7 +149,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
-| `ai/control/boardpresscontrol` | 18 | 0 | 1 | 19 |
 | `ai/control/wipeoutcontrol` | 17 | 1 | 0 | 18 |
 | `ai/riderevent` | 18 | 0 | 1 | 19 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
@@ -23665,7 +23665,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/boardpresscontrol`
 
-18 matching, 0 partial, 1 not started (19 total)
+18 matching, 1 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23683,6 +23683,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoardPressControl::handleBalanceState(tBoardPressCmd const &)` | Matching | 98.32% | 240 |
 | `cBoardPressControl::autoCompletePivot` | Matching | 96.78% | 128 |
 | `cBoardPressControl::forceExit` | Matching | 95.83% | 96 |
+| `cBoardPressControl::checkForWipeout(tBoardPressCmd const &)` | Partial | 94.66% | 1072 |
 | `cBoardPressControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cBoardPressControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cBoardPressControl::loseFocus(eControlState)` | Matching | 91.50% | 48 |
