@@ -161,7 +161,7 @@ public:
     virtual ~cFELoadScreen();
     virtual void load();
     // Loads the screen's pictures for kind 1 (hint) or 2 (plain) (unnamed; see docs/unnamed_symbols.md).
-    void func_00233640(int kind);
+    void loadTexture(int kind); // PSP name (loadTexture(void) there; the PS2 takes the kind)
 
     /* 0x0C */ cUIEngine* mEngine;
     /* 0x10 */ int mTexID[2];

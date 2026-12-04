@@ -28760,7 +28760,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLoadIndicator::render` | Matching | 99.46% | 872 |
 | `cFadeScreen::drawFade` | Matching | 99.21% | 544 |
 | `cFELoadScreen::load` | Matching | 99.20% | 520 |
-| `cFELoadScreen::func_00233640(int)` | Matching | 99.04% | 648 |
+| `cFELoadScreen::loadTexture(int)` | Matching | 99.04% | 648 |
 | `cGameLoadScreen::load` | Partial | 98.51% | 552 |
 | `cStartScreen::load` | Matching | 98.12% | 368 |
 | `cStartScreen::render` | Matching | 96.57% | 120 |

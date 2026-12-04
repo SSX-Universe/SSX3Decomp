@@ -652,23 +652,23 @@ void cFELoadScreen::load()
         cFELoadHintState* hint = new ("cFELoadHintState", 0, 0) cFELoadHintState(mEngine);
         state = hint;
         hint->mpParentModule = this;
-        func_00233640(1);
+        loadTexture(1);
     } else {
         cFELoadState* plain = new ("cFELoadState", 0, 0) cFELoadState(mEngine);
         state = plain;
         plain->mpParentModule = this;
-        func_00233640(2);
+        loadTexture(2);
     }
     mEngine->getStateStack()->push(state);
     SplashTexID = -1;
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00233640__13cFELoadScreeni);
+INCLUDE_ASM("main/loadscreens", loadTexture__13cFELoadScreeni);
 #ifdef SKIP_ASM
 extern const char* D_004A2B38;
 
-void cFELoadScreen::func_00233640(int kind)
+void cFELoadScreen::loadTexture(int kind)
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
