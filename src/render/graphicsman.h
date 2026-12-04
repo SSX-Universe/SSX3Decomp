@@ -514,8 +514,9 @@ public:
     // The blended matrices seen so far (PSP names), so that near-equal ones share their weights.
     /* 0xF48 */ tMdfBlendedMatrix* m_blendedMatrixHistory;
     /* 0xF4C */ int m_blendedMatrixHistorySize;
-    /* 0xF50 */ int m_EffectTexMap[81]; // 82 in the PSP build
-    /* 0x1094 */ char Unknown1094[0x1C];
+    /* 0xF50 */ int m_EffectTexMap[86]; // _EffectTexMap[86] in the PSP build
+    /* 0x10A8 */ int mSpecTexID;          // PSP names; the PSP has them right after _EffectTexMap too
+    /* 0x10AC */ int mPatchSpecTexID;
     /* 0x10B0 */ int Unknown10B0[10]; // cFXLoader copies m_EffectTexMap[71..80] here
     // vtable pointer at 0x10D8
 };

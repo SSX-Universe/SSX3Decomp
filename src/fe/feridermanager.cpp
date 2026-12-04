@@ -1,5 +1,6 @@
 #include "common.h"
 #include "fe/fe.h"
+#include "render/graphicsman.h"
 
 INCLUDE_ASM("fe/feridermanager", __15cFERiderManager);
 #ifdef SKIP_ASM
@@ -74,7 +75,23 @@ void cFERiderManager::setHumanVisible(int index, bool visible)
 }
 #endif
 
-INCLUDE_ASM("fe/feridermanager", func_001A0598);
+INCLUDE_ASM("fe/feridermanager", render__15cFERiderManager);
+#ifdef SKIP_ASM
+// 95.68%, see docs/problematic_functions.md.
+// Sets the front end's specular and rim textures, then draws each visible rider.
+void cFERiderManager::render()
+{
+    cGraphicsMan* gm = cGraphicsMan::TheGraphicsMan;
+    gm->m_SpecularTextureId[eRSCamera0] = 46;
+    gm->m_RimTextureId[eRSCamera0] = 47;
+    gm->mSpecTexID = gm->m_EffectTexMap[46];
+    for (int i = 0; i < 2; i++) {
+        if (mRiders[i].mVisible) {
+            mRiders[i].render();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/feridermanager", update__15cFERiderManager);
 #ifdef SKIP_ASM

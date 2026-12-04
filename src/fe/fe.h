@@ -26,6 +26,7 @@ public:
     void update();
     void setHumanCharacter(int index, int charID, bool loadAll);
     void setHumanVisible(int index, bool visible);
+    void render();
 
     /* 0x0000 */ cFERider mRiders[2];
 };
