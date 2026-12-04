@@ -8,6 +8,14 @@
 extern "C" {
 #endif
 
+// What SFIOCalculateSaveSize sizes: the icon and the data, each rounded up to 1 KB.
+typedef struct SFIOSaveInfoT {
+    int unk000;
+    unsigned int dataSize; // 0x004
+    char unk008[0x3C4];
+    unsigned int iconSize; // 0x3CC
+} SFIOSaveInfoT;
+
 // The game's callbacks, installed by SFIOInit. Offsets match Burnout 3's CB3SFIOCallbacks members.
 typedef struct SFIOCallbacksT {
     int unk00;
@@ -29,22 +37,30 @@ typedef struct SFIOCallbacksT {
     int (*process)(int* action, int* result);                                  // 0x40
     char* (*getFile)(char* name);                                               // 0x44
     int (*getTerritory)(void);                                                  // 0x48
-} SFIOCallbacksT;
+    int unk4C;
+    SFIOSaveInfoT systemData; // 0x050: SFIOSetSystemData's copy
+    unsigned int saveSize;    // 0x420
+    int saveBlocks;           // 0x424
+    void* context;            // 0x428: TibExtMem context
+} SFIOCallbacksT; // 0x42C
+
+// An open file as SharedFileIO tracks it (the start of TagFileT).
+typedef struct SFIOFileT {
+    int handle;       // 0x00
+    int unk04;
+    char unk08[0x40];
+    char name[0x18];  // 0x48
+} SFIOFileT; // 0x60
 
 typedef struct SFIOStateT {
     int state;     // 0x00: 11..13 while a recover step runs
     int action;    // 0x04: the operation in progress (1 mount, 2 find, 3 free space, 4 free entry, ...)
     int lastError; // 0x08
-    int handle;    // 0x0C: the open file
-} SFIOStateT;
+    SFIOFileT file; // 0x0C: the file the operation is on
+    int unk6C;
+    int unk70;
+} SFIOStateT; // 0x74
 
-// What SFIOCalculateSaveSize sizes: the icon and the data, each rounded up to 1 KB.
-typedef struct SFIOSaveInfoT {
-    int unk000;
-    unsigned int dataSize; // 0x004
-    char unk008[0x3C4];
-    unsigned int iconSize; // 0x3CC
-} SFIOSaveInfoT;
 
 extern SFIOStateT* _SFIOState;         // 0x004A4BD8 ($gp)
 extern SFIOCallbacksT* _SFIOCallbacks; // 0x004A4BDC ($gp); non-NULL once initialised
@@ -55,6 +71,7 @@ int SFIOGetNumDevices(unsigned short devices);
 void SFIOSetLastError(int error);
 int SFIOGetLastError(void);
 int SFIOIsInitialized(void);
+// device = port * 4 + slot (0-7); info gets {port, slot}.
 int SFIOGetDeviceInformation(const void* device, char* info);
 int SFIOValidateFilename(const char* name);
 void SFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int* blocks);
@@ -62,21 +79,23 @@ void SFIOGetSignatureMethod(const void** method);
 int SFIOGetReservedSize(void);
 int SFIOCreateStart(const char* name, int size, int device);
 int SFIODeleteStart(const char* name, int unk, int device);
-int SFIOSetSystemData(const void* data);
-int SFIOSeekStart(void* file, int offset, int whence);
+int SFIOSetSystemData(const SFIOSaveInfoT* data);
+int SFIOSeekStart(const SFIOFileT* file, int offset, int whence);
 int SFIOOpenStart(const char* name, int unk, int device);
-int SFIOCloseStart(void* file);
+int SFIOCloseStart(const SFIOFileT* file);
 int SFIOInit(int unk0, int unk1, void* context);
 int SFIOShutdown(void);
 int SFIOProcess(int* state, unsigned int* size);
-int SFIOGetStorageMediaInfo(void* info);
-int SFIOReadStart(void* file, void* data, unsigned int size);
-int SFIOWriteStart(void* file, const void* data, unsigned int size);
+int SFIOGetStorageMediaInfo(SFIOFileT* info);
+int SFIOReadStart(const SFIOFileT* file, void* data, unsigned int size);
+int SFIOWriteStart(const SFIOFileT* file, const void* data, unsigned int size);
 
+void llSFIOGetDeviceInformation(unsigned int device, char* info);
 int llSFIOValidateFilename(const char* name);
 void llSFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int* blocks);
 void llSFIOGetSignatureMethod(const void** method);
 int llSFIOGetReservedSize(void);
+int llSFIOValidateSystemData(const SFIOSaveInfoT* data);
 
 #ifdef __cplusplus
 }

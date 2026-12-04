@@ -4,6 +4,45 @@
 const void* ChecksumCRC32QueryType(void);
 
 INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOGetDeviceInformation);
+#ifdef SKIP_ASM
+void llSFIOGetDeviceInformation(unsigned int device, char* info)
+{
+    switch (device) {
+    case 0:
+        info[0] = 0;
+        info[1] = 0;
+        break;
+    case 1:
+        info[0] = 0;
+        info[1] = 1;
+        break;
+    case 2:
+        info[0] = 0;
+        info[1] = 2;
+        break;
+    case 3:
+        info[0] = 0;
+        info[1] = 3;
+        break;
+    case 4:
+        info[1] = 0;
+        info[0] = 1;
+        break;
+    case 5:
+        info[0] = 1;
+        info[1] = 1;
+        break;
+    case 6:
+        info[0] = 1;
+        info[1] = 2;
+        break;
+    case 7:
+        info[0] = 1;
+        info[1] = 3;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOMakeSearchName);
 
@@ -63,7 +102,7 @@ int llSFIOGetReservedSize(void)
 
 INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOValidateSystemData);
 #ifdef SKIP_ASM
-int llSFIOValidateSystemData(const void* data)
+int llSFIOValidateSystemData(const SFIOSaveInfoT* data)
 {
     int result = 0xC;
 

@@ -427,7 +427,7 @@ INCLUDE_ASM("tagfile/tagfile", _TagFileParseInit);
 int _TagFileParseInit(void)
 {
     _TagFileData->unk78 = 9;
-    return _TagFileConvertSFIOError(SFIOSeekStart(_TagFileData, 0, 0));
+    return _TagFileConvertSFIOError(SFIOSeekStart((const SFIOFileT*)_TagFileData, 0, 0));
 }
 #endif
 
@@ -440,7 +440,7 @@ int _TagFileParseTag(void)
 
     data->unk78 = 7;
     size = _TagFileCalculatePaddedBufferSize(0, 1);
-    return _TagFileConvertSFIOError(SFIOReadStart(_TagFileData, data->buffer, size));
+    return _TagFileConvertSFIOError(SFIOReadStart((const SFIOFileT*)_TagFileData, data->buffer, size));
 }
 #endif
 
@@ -463,7 +463,7 @@ int _TagFileSkipData(void)
     if (_TagFileAddTagToMap(id, size, &_TagFileData->tagUnk08) == _TagFileData->dataEnd) {
         return 5;
     }
-    return _TagFileConvertSFIOError(SFIOSeekStart(_TagFileData, _TagFileData->dataEnd, 0));
+    return _TagFileConvertSFIOError(SFIOSeekStart((const SFIOFileT*)_TagFileData, _TagFileData->dataEnd, 0));
 }
 #endif
 
@@ -489,7 +489,7 @@ int _TagFileWriteData(void)
         return error;
     }
     return _TagFileConvertSFIOError(
-        SFIOWriteStart(_TagFileData, area, _TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 2)));
+        SFIOWriteStart((const SFIOFileT*)_TagFileData, area, _TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 2)));
 }
 #endif
 
@@ -502,7 +502,7 @@ int _TagFileReadData(void)
     _TagFileData->unk78 = 10;
     area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
     return _TagFileConvertSFIOError(
-        SFIOReadStart(_TagFileData, area, _TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 1)));
+        SFIOReadStart((const SFIOFileT*)_TagFileData, area, _TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 1)));
 }
 #endif
 
@@ -699,7 +699,7 @@ int TagFileCloseStart(TagFileT* file)
     _TagFileData->numTags = 0;
     _TagFileData->dataEnd = 0;
     _TagFileData->unk78 = 3;
-    return _TagFileConvertSFIOError(SFIOCloseStart(file));
+    return _TagFileConvertSFIOError(SFIOCloseStart((const SFIOFileT*)file));
 }
 #endif
 
@@ -732,7 +732,7 @@ int TagFileWriteStart(TagFileT* file, int id, int index, void* data, unsigned in
         _TagFileUpdateTag(id, index, &_TagFileData->tagUnk08);
     }
     _TagFileCalculateFileID((TagFileQuadT*)&file->fileID);
-    return _TagFileConvertSFIOError(SFIOSeekStart(file, offset, 0));
+    return _TagFileConvertSFIOError(SFIOSeekStart((const SFIOFileT*)file, offset, 0));
 }
 #endif
 
@@ -758,7 +758,7 @@ int TagFileReadStart(const TagFileT* file, int id, int index, void* data, unsign
     }
     offset = tag->offset;
     _TagFileData->tagOffset = offset;
-    return _TagFileConvertSFIOError(SFIOSeekStart((void*)file, offset, 0));
+    return _TagFileConvertSFIOError(SFIOSeekStart((const SFIOFileT*)file, offset, 0));
 }
 #endif
 
@@ -912,7 +912,7 @@ int TagFileProcess(int* state, unsigned int* size)
                 _TagFileData->unkA8 = 0;
                 goto convert;
             }
-            SFIOGetStorageMediaInfo(_TagFileData);
+            SFIOGetStorageMediaInfo((SFIOFileT*)_TagFileData);
             *state = 1;
             return _TagFileParseInit();
         }

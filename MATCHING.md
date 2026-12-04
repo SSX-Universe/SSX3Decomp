@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,576 | 63.39% |
-| Partial | 386 | 2.56% |
-| Not started | 5,145 | 34.06% |
+| Matching | 9,582 | 63.43% |
+| Partial | 389 | 2.57% |
+| Not started | 5,136 | 34.00% |
 | **Total** | **15,107** | |
 
-Code matched: 1,704,860 of 3,333,484 bytes (51.14%).
+Code matched: 1,706,044 of 3,333,484 bytes (51.18%).
 
 ## Per-file summary
 
@@ -113,6 +113,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
+| `sharedfileio/sharedfileio` | 16 | 14 | 18 | 48 |
 | `sharedlogin/sharedlogin` | 30 | 0 | 22 | 52 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
@@ -134,7 +135,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
 | `be/beintbagt` | 20 | 2 | 0 | 22 |
 | `camera/camera` | 19 | 3 | 1 | 23 |
-| `sharedfileio/sharedfileio` | 11 | 11 | 26 | 48 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
@@ -294,6 +294,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/std/cmn/ustrcore` | 4 | 3 | 1 | 8 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
+| `sharedfileio/llsharedfileio` | 6 | 1 | 4 | 11 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/boardwakefx` | 5 | 2 | 1 | 8 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
@@ -313,7 +314,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
-| `sharedfileio/llsharedfileio` | 5 | 1 | 5 | 11 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/boardtrailfx` | 6 | 0 | 1 | 7 |
 | `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
@@ -36208,27 +36208,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/llsharedfileio`
 
-5 matching, 1 partial, 5 not started (11 total)
+6 matching, 1 partial, 4 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `llSFIOValidateFilename` | Matching | 100.00% | 8 |
 | `llSFIOEnableSharing` | Matching | 100.00% | 8 |
 | `llSFIOGetReservedSize` | Matching | 100.00% | 8 |
+| `llSFIOGetDeviceInformation` | Matching | 97.11% | 152 |
 | `llSFIOGetSignatureMethod` | Matching | 91.67% | 48 |
 | `llSFIOValidateSystemData` | Matching | 75.00% | 16 |
 | `llSFIOCalculateSaveSize` | Partial | 43.94% | 72 |
 
 ### `sharedfileio/sharedfileio`
 
-11 matching, 11 partial, 26 not started (48 total)
+16 matching, 14 partial, 18 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SFIOGetFirstDevice` | Matching | 100.00% | 56 |
 | `_SFIOValidateNoAction` | Matching | 100.00% | 8 |
 | `_SFIOProcessNoAction` | Matching | 100.00% | 8 |
+| `SFIOGetStorageMediaInfo` | Matching | 99.98% | 176 |
+| `SFIOShutdown` | Matching | 99.89% | 184 |
 | `SFIOSetLastError` | Matching | 99.88% | 32 |
+| `SFIOSetSystemData` | Matching | 98.58% | 288 |
+| `SFIOReadStart` | Partial | 98.50% | 320 |
+| `SFIOWriteStart` | Partial | 98.50% | 320 |
+| `SFIOCloseStart` | Matching | 98.47% | 272 |
+| `SFIOGetDeviceInformation` | Matching | 96.43% | 112 |
 | `SFIOGetLastDevice` | Matching | 92.86% | 56 |
 | `SFIORecoverUnMountStart` | Partial | 91.61% | 72 |
 | `_SFIOValidateSeekReadWrite` | Partial | 88.94% | 136 |
@@ -36241,6 +36249,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIORecoverFlushStart` | Partial | 83.89% | 72 |
 | `SFIORecoverCloseStart` | Partial | 83.89% | 72 |
 | `_SFIOValidateFind` | Partial | 79.11% | 72 |
+| `SFIOSeekStart` | Partial | 79.04% | 376 |
 | `SFIOGetNumDevices` | Partial | 77.86% | 56 |
 | `_SFIOValidateUnMount` | Partial | 76.50% | 64 |
 | `SFIOGetLastError` | Matching | 74.75% | 16 |

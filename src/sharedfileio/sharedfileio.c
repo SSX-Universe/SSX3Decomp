@@ -79,7 +79,7 @@ int SFIORecoverFlushStart(int device, int* started)
     _SFIOState->state = 11;
     _SFIOState->action = 0x18;
     flush = _SFIOCallbacks->flush;
-    flush(_SFIOState->handle);
+    flush(_SFIOState->file.handle);
     return 0;
 }
 #endif
@@ -95,7 +95,7 @@ int SFIORecoverCloseStart(int device, int* started)
     _SFIOState->state = 12;
     _SFIOState->action = 0x19;
     close = _SFIOCallbacks->close;
-    close(_SFIOState->handle);
+    close(_SFIOState->file.handle);
     return 0;
 }
 #endif
@@ -270,8 +270,50 @@ int SFIOIsInitialized(void)
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOInit);
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOShutdown);
+#ifdef SKIP_ASM
+int SFIOShutdown(void)
+{
+    if (!SFIOIsInitialized() || _SFIOCallbacks == 0 || _SFIOState == 0) {
+        return 2;
+    }
+    _SFIOCallbacks->find = 0;
+    _SFIOCallbacks->freeSpace = 0;
+    _SFIOCallbacks->freeEntry = 0;
+    _SFIOCallbacks->mount = 0;
+    _SFIOCallbacks->unMount = 0;
+    _SFIOCallbacks->open = 0;
+    _SFIOCallbacks->close = 0;
+    _SFIOCallbacks->create = 0;
+    _SFIOCallbacks->remove = 0;
+    _SFIOCallbacks->destroy = 0;
+    _SFIOCallbacks->read = 0;
+    _SFIOCallbacks->write = 0;
+    _SFIOCallbacks->seek = 0;
+    _SFIOCallbacks->flush = 0;
+    _SFIOCallbacks->setAttr = 0;
+    _SFIOCallbacks->process = 0;
+    _SFIOCallbacks->getFile = 0;
+    _SFIOState->state = 0;
+    _SFIOState->action = 0;
+    TibExtMemFree(_SFIOCallbacks->context, (char*)_SFIOState, sizeof(SFIOStateT), 4);
+    _SFIOState = 0;
+    TibExtMemFree(_SFIOCallbacks->context, (char*)_SFIOCallbacks, sizeof(SFIOCallbacksT), 4);
+    _SFIOCallbacks = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetStorageMediaInfo);
+#ifdef SKIP_ASM
+int SFIOGetStorageMediaInfo(SFIOFileT* info)
+{
+    if (info == 0) {
+        return 12;
+    }
+    *info = _SFIOState->file;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIODeleteStart);
 
@@ -280,18 +322,139 @@ INCLUDE_ASM("sharedfileio/sharedfileio", SFIOCreateStart);
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOOpenStart);
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOCloseStart);
+#ifdef SKIP_ASM
+int SFIOCloseStart(const SFIOFileT* file)
+{
+    if (!SFIOIsInitialized()) {
+        return 2;
+    }
+    if (file == 0) {
+        return 12;
+    }
+    if (_SFIOState->state != 0) {
+        return 13;
+    }
+    _SFIOState->file = *file;
+    _SFIOState->state = 7;
+    _SFIOState->action = 24;
+    _SFIOCallbacks->flush(file->handle);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOSeekStart);
+#ifdef SKIP_ASM
+// 79.0%: the two seek branches are laid out the other way round, see docs/problematic_functions.md
+int SFIOSeekStart(const SFIOFileT* file, int offset, int whence)
+{
+    if (!SFIOIsInitialized()) {
+        return 2;
+    }
+    if (file == 0) {
+        return 12;
+    }
+    if (_SFIOState->state != 0) {
+        return 13;
+    }
+    _SFIOState->state = 8;
+    _SFIOState->action = 27;
+    SFIOSetLastError(0);
+    _SFIOState->file = *file;
+    if (whence != 0) {
+        _SFIOState->unk70 = offset;
+        _SFIOCallbacks->seek(_SFIOState->file.handle, offset, whence);
+    } else {
+        // seek from the start: skip the reserved header
+        _SFIOState->unk70 = offset + SFIOGetReservedSize();
+        _SFIOCallbacks->seek(_SFIOState->file.handle, offset + SFIOGetReservedSize(), 0);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOReadStart);
+#ifdef SKIP_ASM
+// 98.5%: one register differs, see docs/problematic_functions.md
+int SFIOReadStart(const SFIOFileT* file, void* data, unsigned int size)
+{
+    if (!SFIOIsInitialized()) {
+        return 2;
+    }
+    if (file == 0) {
+        return 12;
+    }
+    if (_SFIOState->state != 0) {
+        return 13;
+    }
+    _SFIOState->state = 10;
+    _SFIOState->action = 29;
+    SFIOSetLastError(0);
+    _SFIOState->file = *file;
+    _SFIOState->unk70 = size;
+    _SFIOCallbacks->read(file->handle, data, size);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOWriteStart);
+#ifdef SKIP_ASM
+// 98.5%: one register differs, see docs/problematic_functions.md
+int SFIOWriteStart(const SFIOFileT* file, const void* data, unsigned int size)
+{
+    if (!SFIOIsInitialized()) {
+        return 2;
+    }
+    if (file == 0) {
+        return 12;
+    }
+    if (_SFIOState->state != 0) {
+        return 13;
+    }
+    _SFIOState->state = 9;
+    _SFIOState->action = 28;
+    SFIOSetLastError(0);
+    _SFIOState->file = *file;
+    _SFIOState->unk70 = size;
+    _SFIOCallbacks->write(file->handle, data, size);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOProcess);
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetDeviceInformation);
+#ifdef SKIP_ASM
+int SFIOGetDeviceInformation(const void* device, char* info)
+{
+    if (info == 0) {
+        return 12;
+    }
+    if (!SFIOIsInitialized()) {
+        return 2;
+    }
+    if ((unsigned int)device >= 8) {
+        return 9;
+    }
+    llSFIOGetDeviceInformation((unsigned int)device, info);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOSetSystemData);
+#ifdef SKIP_ASM
+int SFIOSetSystemData(const SFIOSaveInfoT* data)
+{
+    if (data == 0) {
+        return 12;
+    }
+    if (!SFIOIsInitialized()) {
+        return 2;
+    }
+    _SFIOCallbacks->systemData = *data;
+    SFIOCalculateSaveSize(data, &_SFIOCallbacks->saveSize, &_SFIOCallbacks->saveBlocks);
+    return llSFIOValidateSystemData(data);
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOValidateFilename);
 #ifdef SKIP_ASM
