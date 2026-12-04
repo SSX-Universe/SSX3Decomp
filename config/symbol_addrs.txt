@@ -8332,6 +8332,7 @@ __as__16cRiderSphereTreeRC16cRiderSphereTree = 0x00329A28; //type:func
 Update__16cRiderSphereTreeiPC8t4VectorPCfRC8t4Vectorf = 0x00329A90; //type:func
 Update__16cRiderSphereTree = 0x00329AE0; //type:func
 ApplyOffset__16cRiderSphereTreeRC8t4Vector = 0x00329B40; //type:func
+ApplyTransform__16cRiderSphereTreeRC8t4Matrixf = 0x00329B90; //type:func
 GetMaskBoundBox__C16cRiderSphereTreeR8t4VectorT1 = 0x00329DC8; //type:func
 IsRiderCollision__16cRiderSphereTreeRC16cRiderSphereTreeR8t4VectorT2 = 0x00329F98; //type:func
 func_0032B460__Fv = 0x0032B460; //type:func
