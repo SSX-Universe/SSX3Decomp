@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,354 | 61.92% |
+| Matching | 9,361 | 61.96% |
 | Partial | 345 | 2.28% |
-| Not started | 5,408 | 35.80% |
+| Not started | 5,401 | 35.75% |
 | **Total** | **15,107** | |
 
-Code matched: 1,678,884 of 3,330,616 bytes (50.41%).
+Code matched: 1,682,084 of 3,330,616 bytes (50.50%).
 
 ## Per-file summary
 
@@ -154,6 +154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/wipeoutmotion` | 16 | 2 | 0 | 18 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
+| `bx/appman` | 18 | 0 | 0 | 18 |
 | `camera/race/allspinchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
@@ -168,7 +169,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
 | `ui/uilistbox` | 16 | 1 | 1 | 18 |
 | `be/beintecon` | 16 | 0 | 0 | 16 |
-| `bx/appman` | 16 | 0 | 2 | 18 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
@@ -226,6 +226,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `visualfx/worldlightman` | 9 | 2 | 1 | 12 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
+| `worldpainter/quadtree` | 9 | 2 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `animation/animdatabase` | 10 | 0 | 0 | 10 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -237,7 +238,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
-| `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
@@ -1195,6 +1195,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E1548` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E92A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F10F8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001F1190` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F1338` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F3188` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001F36C0` | 1 | 0 | 0 | 1 |
@@ -1529,6 +1530,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002FBEC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002FC0D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002FD250` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00306CB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00314D60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00316CC8` | 1 | 0 | 0 | 1 |
@@ -1541,6 +1543,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00317FC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D10` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00319D18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031A260` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003200E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003200E8` | 1 | 0 | 0 | 1 |
@@ -1580,6 +1583,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003421A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003422E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0034CBE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351330` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351480` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351538` | 0 | 1 | 0 | 1 |
@@ -11669,7 +11673,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001F1190`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVStateHUD1P::renderBitmap(cTextureElement *, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 99.04% | 424 |
 
 ### `_Unknown/func_001F1338`
 
@@ -17613,7 +17621,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00306CB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MultiParticleInstFunc(int, luno::cLunoCArg*)` | Matching | 98.76% | 440 |
 
 ### `_Unknown/func_00306E68`
 
@@ -18029,7 +18041,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00319D18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00319D18(int, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0031A258`
 
@@ -18653,7 +18669,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0034CBE8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFenceNode::cFenceNode(int, cBxReplayFrame *)` | Matching | 97.11% | 152 |
 
 ### `_Unknown/func_0034CC80`
 
@@ -25474,16 +25494,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/appman`
 
-16 matching, 0 partial, 2 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAppMan::setNextModule(cAppModule *)` | Matching | 100.00% | 8 |
+| `cAppMan::mainLoop` | Matching | 100.00% | 1032 |
 | `cAppMan::checkHalt` | Matching | 100.00% | 32 |
 | `cAppMan::loadexecpurge` | Matching | 100.00% | 88 |
 | `cExecutionMan::func_00317478(void (*)(void *), void *)` | Matching | 100.00% | 48 |
 | `cExecutionMan::checkHalt(bool)` | Matching | 100.00% | 88 |
 | `cLoadTimer::endload` | Matching | 100.00% | 24 |
+| `cAppMan::run(cExecutionMan *, int, char **)` | Matching | 99.99% | 408 |
 | `cLoadTimer::update` | Matching | 99.96% | 96 |
 | `cLoadTimer::setnextpercent(float)` | Matching | 99.90% | 80 |
 | `cExecutionMan::timerFunction` | Matching | 99.88% | 32 |
@@ -25746,7 +25768,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2ExecutionMan::setTimerHz(int)` | Matching | 100.00% | 8 |
 | `cPS2ExecutionMan::getTimerHz` | Matching | 100.00% | 8 |
 | `cPS2ExecutionMan::load(cAppModule *)` | Matching | 100.00% | 40 |
-| `cPS2ExecutionMan::init` | Matching | 99.24% | 584 |
+| `cPS2ExecutionMan::init(int)` | Matching | 99.24% | 584 |
 | `cPS2ExecutionMan::purge` | Matching | 97.83% | 184 |
 | `cPS2ExecutionMan::func_0031AC60(void *)` | Matching | 96.67% | 120 |
 | `cPS2ExecutionMan::_timerFunction(void *)` | Matching | 95.45% | 88 |
@@ -34310,12 +34332,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/quadtree`
 
-8 matching, 2 partial, 1 not started (11 total)
+9 matching, 2 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cQuadTree::resolve` | Matching | 100.00% | 16 |
 | `cQuadTree::getLeaf(float, float) const` | Matching | 100.00% | 208 |
+| `cQuadTree::exportTree(char **, int *, void *, float (*)(float, void *), unsigned int (*)(unsigned int, void *), unsigned short (*)(unsigned short, void *)) const` | Matching | 100.00% | 736 |
 | `cQuadTree::func_002C1A00(tQuadTreeNode *, unsigned short, unsigned short, int, unsigned int, void *)` | Matching | 99.45% | 728 |
 | `cQuadTree::func_002C1950(float, float, float, unsigned int, void *)` | Matching | 97.73% | 176 |
 | `cQuadTree::cQuadTree(unsigned int, void *, float, float, float)` | Matching | 97.37% | 152 |
