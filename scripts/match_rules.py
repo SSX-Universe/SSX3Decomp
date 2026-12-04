@@ -31,6 +31,9 @@ A function matches when objdiff reports 100%, or when the only differences are:
     including unit has its own copy at its own address, so each static is paired with the one retail address
     it meets as %hi/%lo(D_XXXXXXXX) in the same function, and that function's raw rows for the static
     (lui, 0xNNNN(reg), op rd, rs, 0xNNNN) must equal that address. Only these file statics; user approved.
+    The same pairing covers a plain-named file-scope static (`static tRGB kPEEventColors[3]`, unmangled) that
+    has no address in symbol_addrs.txt: its raw rows must equal the one D_ address it is paired with in the
+    same function (same instruction, same registers). User approved, 2026-12-04.
   - a call to an identical linkonce copy: retail calls X (`jal func_001DC990`), the C++ calls Y
     (`jal textf__5cFontffPCce`), and docs/proto_linkonce_matches.txt lists X's and Y's addresses among the
     places of one group of byte-identical inline copies. A name can only have one address, so the other copies
@@ -187,6 +190,16 @@ def _same_address(a, b):
 FILE_STATIC = re.compile(r"^_\d+[A-Za-z_]\w*\$")   # a file static's mangled name, e.g. _7cfm_sav$Render_...
 
 
+def _pairable_static(name):
+    """A C++ data name whose retail address comes from the function's own %hi/%lo(D_XXXXXXXX) pairing: a mangled
+    file static (_N<file>$name), or a plain-named one (a file-scope `static` such as pathsys's kPEEventColors,
+    which GCC leaves unmangled) that has no address in config/symbol_addrs.txt."""
+    if FILE_STATIC.match(name):
+        return True
+    return re.fullmatch(r"[A-Za-z_]\w*", name) is not None and not DATA_SYM.fullmatch(name) \
+        and _symbol_address(name) is None
+
+
 def _static_pairs(lr, rr):
     """{file static: retail address} from the rows where retail names the address as a splat placeholder
     (%hi/%lo(D_XXXXXXXX)) and the C++ names a file static in the same instruction. Only statics paired with
@@ -196,7 +209,7 @@ def _static_pairs(lr, rr):
     seen = {}
     for (a, _), (b, _) in zip(lr, rr):
         ma, mb = SYM_OPERAND.search(a), SYM_OPERAND.search(b)
-        if not ma or not mb or ma.group(1) != mb.group(1) or not FILE_STATIC.match(mb.group(2)):
+        if not ma or not mb or ma.group(1) != mb.group(1) or not _pairable_static(mb.group(2)):
             continue
         if a[:ma.start()].strip() != b[:mb.start()].strip() or a[ma.end():].strip() != b[mb.end():].strip():
             continue

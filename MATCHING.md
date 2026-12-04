@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,350 | 61.89% |
-| Partial | 346 | 2.29% |
+| Matching | 9,351 | 61.90% |
+| Partial | 345 | 2.28% |
 | Not started | 5,411 | 35.82% |
 | **Total** | **15,107** | |
 
-Code matched: 1,675,484 of 3,330,616 bytes (50.31%).
+Code matched: 1,677,764 of 3,330,616 bytes (50.37%).
 
 ## Per-file summary
 
@@ -79,7 +79,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharsetup` | 39 | 5 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
-| `path/pathsys` | 41 | 1 | 0 | 42 |
+| `path/pathsys` | 42 | 0 | 0 | 42 |
 | `sound/speechsys` | 38 | 3 | 2 | 43 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
@@ -30514,7 +30514,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-41 matching, 1 partial, 0 not started (42 total)
+42 matching, 0 partial, 0 not started (42 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30547,7 +30547,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPathSys::loadTrackPaths(char *)` | Matching | 98.44% | 256 |
 | `cPathSys::loadAIPaths(char *)` | Matching | 98.06% | 248 |
 | `cPathSys::loadCheckpoints(char *)` | Matching | 97.62% | 168 |
-| `func_0026BAE8` | Partial | 97.49% | 2280 |
+| `func_0026BAE8` | Matching | 97.49% | 2280 |
 | `cPath::isPathInBox(t3Vector const &, t3Vector const &) const` | Matching | 96.43% | 112 |
 | `cPathSys::getStartpoint(tPathStartType, int) const` | Matching | 96.15% | 104 |
 | `cPathSys::getTrackPathIndex(cTrackPath const *) const` | Matching | 94.44% | 72 |
