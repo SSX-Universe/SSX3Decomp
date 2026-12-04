@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,376 | 62.06% |
-| Partial | 347 | 2.30% |
-| Not started | 5,384 | 35.64% |
+| Matching | 9,380 | 62.09% |
+| Partial | 353 | 2.34% |
+| Not started | 5,374 | 35.57% |
 | **Total** | **15,107** | |
 
-Code matched: 1,687,820 of 3,330,684 bytes (50.67%).
+Code matched: 1,689,244 of 3,330,684 bytes (50.72%).
 
 ## Per-file summary
 
@@ -99,6 +99,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
 | `main/gamestate` | 35 | 0 | 0 | 35 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
+| `fe/ferider` | 29 | 5 | 0 | 34 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
 | `replay/frame` | 34 | 0 | 0 | 34 |
@@ -116,7 +117,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaysaveload` | 29 | 0 | 0 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `online/lobbyman` | 24 | 4 | 184 | 212 |
-| `fe/ferider` | 25 | 2 | 7 | 34 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
@@ -135,8 +135,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
+| `object/crowdman3d` | 18 | 3 | 1 | 22 |
 | `render/font` | 20 | 1 | 0 | 21 |
-| `object/crowdman3d` | 18 | 2 | 2 | 22 |
 | `render/irradiance` | 18 | 2 | 3 | 23 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistate` | 20 | 0 | 0 | 20 |
@@ -208,6 +208,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `object/railmodifier` | 8 | 4 | 0 | 12 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
+| `render/ps2bezierman` | 10 | 2 | 7 | 19 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
@@ -217,7 +218,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
-| `render/ps2bezierman` | 10 | 1 | 8 | 19 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
@@ -1429,6 +1429,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E570` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002A9988` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002ADDE0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B8818` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B9E70` | 1 | 0 | 0 | 1 |
@@ -15389,7 +15390,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002ADDE0`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMonitor::MONITOR_DestroyAll(int (cController::*)(cController &, cMonitorInstance *))` | Partial | 96.19% | 168 |
 
 ### `_Unknown/func_002ADFB0`
 
@@ -26927,37 +26932,44 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ferider`
 
-25 matching, 2 partial, 7 not started (34 total)
+29 matching, 5 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFERider::setVisible(bool)` | Matching | 100.00% | 80 |
 | `cFERider::init(int, int, bool)` | Matching | 100.00% | 576 |
-| `cFERider::func_0019F488(t4Vector const &, float)` | Matching | 100.00% | 192 |
-| `cFERider::func_0019F5E8(t4Vector const &, float)` | Matching | 100.00% | 192 |
-| `cFERider::func_0019F6A8(int)` | Matching | 100.00% | 32 |
-| `cFERider::func_0019F6C8(int, t4Vector const &)` | Matching | 100.00% | 40 |
-| `cFERider::func_0019F718(int, t4Vector const &)` | Matching | 100.00% | 40 |
-| `cFERider::func_0019F740` | Matching | 100.00% | 32 |
-| `cFERider::func_0019F760` | Matching | 100.00% | 32 |
-| `cFERider::func_001A0358` | Matching | 100.00% | 104 |
+| `cFERider::rotate(t4Vector const &, float)` | Matching | 100.00% | 192 |
+| `cFERider::rotateBoard(t4Vector const &, float)` | Matching | 100.00% | 192 |
+| `cFERider::getBonePosition(tBoneID) const` | Matching | 100.00% | 32 |
+| `cFERider::setBonePosition(tBoneID, t4Vector const &)` | Matching | 100.00% | 40 |
+| `cFERider::setBoneQuaternion(tBoneID, tQuaternion const &)` | Matching | 100.00% | 40 |
+| `cFERider::getAnimID` | Matching | 100.00% | 32 |
+| `cFERider::getAnimPercent` | Matching | 100.00% | 32 |
+| `cFERider::speak` | Matching | 100.00% | 104 |
+| `cFERider::update` | Matching | 99.99% | 408 |
 | `cFERider::setCharID(int, bool)` | Matching | 99.98% | 248 |
 | `cFERider::~cFERider(void)` | Matching | 99.97% | 160 |
-| `cFERider::func_0019ED80` | Matching | 99.97% | 264 |
+| `cFERider::compileModel` | Matching | 99.97% | 264 |
+| `cFERider::loadTextures(cBEProfileLib *, int, int)` | Matching | 99.97% | 376 |
+| `cFERider::func_0019FA78(cBEProfileLib *)` | Matching | 99.97% | 360 |
 | `cFERider::initBoneMap` | Matching | 99.78% | 368 |
 | `cFERider::cFERider(void)` | Partial | 99.56% | 200 |
-| `cFERider::loadModels` | Matching | 98.88% | 368 |
+| `cFERider::queueLoadExtraTextures` | Matching | 98.88% | 368 |
 | `cFERider::render` | Matching | 98.70% | 688 |
+| `cFERider::updateModelPose` | Matching | 98.57% | 280 |
 | `cFERider::cancelAllFiles` | Matching | 98.50% | 280 |
-| `cFERider::func_0019F780` | Matching | 98.39% | 248 |
+| `cFERider::updateAnimModelParts` | Matching | 98.39% | 248 |
 | `cFERider::purge` | Matching | 98.00% | 200 |
-| `cFERider::func_0019F878(char const *)` | Matching | 97.22% | 144 |
-| `cFERider::func_0019F2D0` | Partial | 96.93% | 280 |
-| `cFERider::func_0019F418(t4Vector const &)` | Matching | 96.43% | 112 |
-| `cFERider::func_0019F578(t4Vector const &)` | Matching | 96.43% | 112 |
+| `cFERider::getTextureID(char const *)` | Matching | 97.22% | 144 |
+| `cFERider::translate(t4Vector const &)` | Matching | 96.43% | 112 |
+| `cFERider::translateBoard(t4Vector const &)` | Matching | 96.43% | 112 |
+| `cFERider::loadModels(cBEProfileLib *, tBEProfileSlot *, bool, int)` | Partial | 95.81% | 512 |
+| `cFERider::func_001A0100` | Partial | 95.80% | 600 |
+| `cFERider::addTextureFile(void *, bool)` | Partial | 94.97% | 368 |
+| `cFERider::func_0019FD58` | Partial | 93.05% | 424 |
 | `cFERider::setPose(tPose const &)` | Matching | 91.67% | 48 |
 | `cFERider::setBoardPose(tPose const &)` | Matching | 91.67% | 48 |
-| `cFERider::func_0019F6F0(int)` | Matching | 90.00% | 40 |
+| `cFERider::getBoneQuaternion(tBoneID) const` | Matching | 90.00% | 40 |
 
 ### `fe/feridermanager`
 
@@ -29930,7 +29942,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/crowdman3d`
 
-18 matching, 2 partial, 2 not started (22 total)
+18 matching, 3 partial, 1 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29950,6 +29962,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownCrowd3DSection::func_003449F0` | Matching | 97.73% | 176 |
 | `cCrowdMan3d::~cCrowdMan3d(void)` | Matching | 97.34% | 152 |
 | `tUnknownCrowd3DSection::func_003442E0` | Matching | 96.15% | 104 |
+| `tUnknownCrowd3DSection::func_00344E18` | Partial | 93.43% | 424 |
 | `tUnknownCrowd3DSection::func_00344FC0(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `tUnknownCrowd3DSection::func_00344348` | Matching | 87.50% | 32 |
 | `tUnknownCrowd3DSection::func_00344898(unsigned int)` | Partial | 85.22% | 344 |
@@ -31062,7 +31075,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2bezierman`
 
-10 matching, 1 partial, 8 not started (19 total)
+10 matching, 2 partial, 7 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31074,6 +31087,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool)` | Matching | 99.93% | 56 |
 | `cPS2BezierMan::Init` | Partial | 99.67% | 456 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 99.06% | 424 |
+| `cPS2BezierMan::func_0038D448(int, tUnknownVifCacheEntry *, tUnknownPatchEntry const *, int, unsigned long *&)` | Partial | 93.71% | 496 |
 | `func_0038D668(float*)` | Matching | 90.00% | 40 |
 | `cPS2BezierMan::Reset` | Matching | 87.50% | 32 |
 | `cPS2BezierMan::ClearPatches` | Matching | 83.33% | 24 |
