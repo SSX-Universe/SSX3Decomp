@@ -11,6 +11,8 @@
 #include "eamath.h"
 
 extern float D_004A3508; // the music volume scale (see sound/ssxAudio)
+extern const char D_004A3588[]; // "%s%s%s" (see sound/ssxAudio)
+extern const char D_004A3590[]; // "data/"
 
 // The monitor callbacks are cController members called on cSSXAudio, where cMusicSys sits at 0x118; the retail
 // member-pointer constants have that delta, so they are converted through cSSXAudio's base.
@@ -65,6 +67,35 @@ tUnknownMusicStream* func_002B1B98(const char* path, const char* name, cSongConf
 #endif
 
 INCLUDE_ASM("sound/musicsys", __19tUnknownMusicStreamPCcT1P18cSongConfigurationP8cMonitorScPfii);
+#ifdef SKIP_ASM
+// monitor is the music system bank manager (cMusicSys::func_002B3838 passes GetBankManager()): its current play
+// options are scaled by the song volume and copied for the streams. Unknown60 is "data/audio/music.big" (or
+// music2.big) followed by path.
+tUnknownMusicStream::tUnknownMusicStream(const char* path, const char* name, cSongConfiguration* song,
+                                         cMonitor* monitor, signed char volume, float* volControl, int bank, int load)
+    : Unknown1C(-1), Unknown24(0), Unknown28(0), Unknown2C(0), Unknown30(-1), Unknown34(bank), Unknown38(0),
+      Unknown3C(volControl), Unknown40(volume), Unknown48(0), Unknown4C(0), Unknown50(0), Unknown54(1), Unknown58(-1),
+      Unknown5C(0)
+{
+    Unknown44 = monitor->OPTS_Current()->lowpasscutoff;
+    Unknown24 = new ("PathfinderStream", 0, 0) char[0x37000];
+    Unknown28 = new ("PathfinderOverlay", 0, 0) char[func_003D3058(1, 0)];
+    monitor->OPTS_ScaleVol(song->Unknown88 * 0.01f);
+    if (song->UnknownA4 == 1) {
+        sprintf(Unknown60, D_004A3588, D_004A3590, "audio/music.big", path);
+    } else {
+        sprintf(Unknown60, D_004A3588, D_004A3590, "audio/music2.big", path);
+    }
+    Song = song;
+    Unknown04 = *monitor->OPTS_Current();
+    char buf[0x100];
+    sprintf(buf, "%s%s", Unknown60, song->Unknown00);
+    gMusicSys->func_002B4A20(buf, load);
+    if (load) {
+        func_002B21E0(1);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", _$_19tUnknownMusicStream);
 #ifdef SKIP_ASM
@@ -172,12 +203,12 @@ void tUnknownMusicStream::func_002B21E0(int value)
             char path[0x100];
             func_003D2350(gMusicSys->func_002B4AE8());
             sprintf(path, "%s%s", Unknown60, Song->Unknown20);
-            *reinterpret_cast<int*>(&Unknown04[0x18]) =
-                func_003D25F0(0x11000001, path, 500, Unknown04, 2, 0x96, Unknown24, 0x37000);
+            Unknown1C =
+                func_003D25F0(0x11000001, path, 500, &Unknown04, 2, 0x96, Unknown24, 0x37000);
             if (static_cast<int>(Song->Unknown40) > 0) {
                 sprintf(path, "%s%s", Unknown60, Song->Unknown44[0]);
-                *reinterpret_cast<int*>(&Unknown04[0x1C]) =
-                    func_003D25F0(0x11000002, path, 10, Unknown04, 1, 0, Unknown28, 0x6A400);
+                Unknown20 =
+                    func_003D25F0(0x11000002, path, 10, &Unknown04, 1, 0, Unknown28, 0x6A400);
             }
             if (Unknown30 != -1) {
                 func_002B20C8(Unknown30, 1);
