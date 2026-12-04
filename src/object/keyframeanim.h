@@ -84,7 +84,7 @@ class cCamAnimFrame : public cAnimFrame {
 public:
     cCamAnimFrame();
     cCamAnimFrame(const tAnimRecord* record, float time);
-    virtual ~cCamAnimFrame();
+    virtual ~cCamAnimFrame() {}
     virtual void update(float time);
     // July 17 linkonce name; the PS2 copy ignores the time.
     void setAnimRecord(tAnimRecord* record, float time) { AnimRecord = record; }
