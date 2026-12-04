@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,319 | 61.69% |
-| Partial | 344 | 2.28% |
-| Not started | 5,444 | 36.04% |
+| Partial | 345 | 2.28% |
+| Not started | 5,443 | 36.03% |
 | **Total** | **15,107** | |
 
 Code matched: 1,663,860 of 3,330,616 bytes (49.96%).
@@ -129,9 +129,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
+| `be/beintbagt` | 20 | 2 | 0 | 22 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
-| `be/beintbagt` | 20 | 1 | 1 | 22 |
 | `camera/camera` | 19 | 2 | 2 | 23 |
 | `movie/ps2/ps2videodriver` | 21 | 0 | 4 | 25 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
@@ -24735,7 +24735,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintbagt`
 
-20 matching, 1 partial, 1 not started (22 total)
+20 matching, 2 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24759,6 +24759,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBAGTInterface::getTweakAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::func_00150158(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getTweakName(int, int) const` | Matching | 87.50% | 32 |
+| `func_00150558(int, tUnknownBAGTData*)` | Partial | 86.94% | 896 |
 | `cBEBAGTInterface::func_0014FF90(int, int, int *) const` | Partial | 79.00% | 40 |
 
 ### `be/beintbolt`
