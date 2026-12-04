@@ -32,6 +32,7 @@ struct cRigidBodyState {
 // Only the members used by decompiled code are declared. Size 0xA0.
 class cRigidBody : public cRigidBodyState {
 public:
+    cRigidBody(); // out of line and empty on the PS2
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
     void updateImplicit(); // PSP name
@@ -67,13 +68,18 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     // Moves the body and its sphere tree by offset (PSP name).
     void translateMe(const t4Vector& offset);
+    tPose getBodyPose() const; // PSP name
+    void updateMOI();          // PSP name
 
     /* 0x0D0 */ tInstanceRecord* m_pInstance;
     /* 0x0D4 */ char Unknown0D4[0xC];
     /* 0x0E0 */ bxSphereTree SphTree; // PSP name
     /* 0x220 */ tBoundBox boundbox;
     /* 0x240 */ t4Matrix Transform;
-    /* 0x280 */ char Unknown280[0x50];
+    /* 0x280 */ float InvBodyMOI[9]; // PSP: a t3Matrix (not declared yet)
+    /* 0x2A4 */ char Unknown2A4[0xC];
+    /* 0x2B0 */ t4Vector COMOffset;  // PSP name
+    /* 0x2C0 */ char Unknown2C0[0x10]; // PSP: tIntHint RollerHint
 };
 
 #endif /* OBJECT_ROLLERMODIFIER_H */
