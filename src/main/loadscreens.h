@@ -1,6 +1,9 @@
 #ifndef MAIN_LOADSCREENS_H
 #define MAIN_LOADSCREENS_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 #include "ui/uistate.h"
 #include "_Unknown/cAppModule.h"
@@ -14,7 +17,7 @@ class cUIEngine;
 // loseFocus (slot 4) and update (slot 6) wrap cFadeScreen's.
 class cUnknownFadeScreen47D818 : public cFadeScreen {
 public:
-    virtual ~cUnknownFadeScreen47D818();
+    virtual ~cUnknownFadeScreen47D818() {}
     int loseFocus(); // cFadeScreen::loseFocus once the load is complete
     void update();
 };
