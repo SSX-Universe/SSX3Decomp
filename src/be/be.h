@@ -65,6 +65,7 @@ public:
     virtual void onEnter();
 
     static void setBE(cBE* be) { pBE = be; }
+    void gotoNextState(); // PSP name: leaves the current state for nextState
     static cBE* pBE;
 };
 

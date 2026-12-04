@@ -19,7 +19,15 @@
 // Creates the interface at slot 9 (see docs/unnamed_symbols.md).
 cBEInterface* func_0014ABE0();
 
-INCLUDE_ASM("be/bestate", func_001562B8);
+INCLUDE_ASM("be/bestate", gotoNextState__8cBEState);
+#ifdef SKIP_ASM
+void cBEState::gotoNextState()
+{
+    cBE::aBEState[cBE::currentState]->onExit();
+    cBE::currentState = nextState;
+    cBE::aBEState[cBE::currentState]->onEnter();
+}
+#endif
 
 INCLUDE_ASM("be/bestate", getState__16cBEPostRaceState9eBE_State);
 #ifdef SKIP_ASM
