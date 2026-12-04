@@ -1,5 +1,6 @@
 #ifndef FE_FESTATENETCREATE_H
 #define FE_FESTATENETCREATE_H
+#pragma interface
 
 #include "common.h"
 #include "fe/festatenetbase.h"
@@ -164,6 +165,7 @@ extern const char* D_004A1A68;
 class cFEStateNetCreateRoomPopup : public cFEStateNet {
 public:
     cFEStateNetCreateRoomPopup(cUIEngine* engine, cUIState* parentState);
+    virtual ~cFEStateNetCreateRoomPopup() {}
     virtual void onCreateScreen();
     virtual bool onLoseTransition();
     virtual void onUpdate();
