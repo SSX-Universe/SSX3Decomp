@@ -20,8 +20,9 @@ struct tUnknownBlockPoolDesc {
 // The fixed-size block allocator (PSP class name). Size 0x14.
 class cBlockMan {
 public:
-    int func_00316A20(int size);
-    void func_00316A48(int numPools, const tUnknownBlockPoolDesc* descs, int alignment);
+    int allignSize(int size); // PSP name (and spelling)
+    void init(int numPools, const tUnknownBlockPoolDesc* descs, int alignment); // PSP name
+    bool isBlock(void* block); // PSP name: whether block lies inside the pools' memory
 
     /* 0x00 */ char* Memory;
     /* 0x04 */ int TotalSize;
