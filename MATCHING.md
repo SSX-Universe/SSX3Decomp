@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,714 | 64.30% |
+| Matching | 9,719 | 64.33% |
 | Partial | 410 | 2.71% |
-| Not started | 4,983 | 32.98% |
+| Not started | 4,978 | 32.95% |
 | **Total** | **15,107** | |
 
-Code matched: 1,714,772 of 3,333,484 bytes (51.44%).
+Code matched: 1,715,284 of 3,333,484 bytes (51.46%).
 
 ## Per-file summary
 
@@ -65,6 +65,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
 | `camera/trigger/triggeralgorithms` | 49 | 0 | 5 | 54 |
 | `fe/fefullkeyboard` | 47 | 2 | 0 | 49 |
+| `main/loadscreens` | 48 | 1 | 0 | 49 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `ai/computer` | 48 | 0 | 1 | 49 |
 | `be/beintstat` | 47 | 1 | 0 | 48 |
@@ -74,7 +75,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
-| `main/loadscreens` | 44 | 1 | 4 | 49 |
 | `network/gamecomm` | 40 | 5 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `fe/festatecharsetup` | 39 | 5 | 0 | 44 |
@@ -1020,6 +1020,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00186B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186BF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00187180` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187CB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0018EB40` | 1 | 0 | 0 | 1 |
@@ -8651,7 +8652,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00187180`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMemCard::callbackFileChecked` | Matching | 89.90% | 40 |
 
 ### `_Unknown/func_001871A8`
 
@@ -33389,7 +33394,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-44 matching, 1 partial, 4 not started (49 total)
+48 matching, 1 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33405,7 +33410,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStartScreen::update` | Matching | 100.00% | 56 |
 | `cGameLoadScreen::loseFocus` | Matching | 100.00% | 32 |
 | `cGameLoadScreen::update` | Matching | 100.00% | 48 |
+| `cFELoadScreen::update` | Matching | 100.00% | 48 |
 | `cGameLoadScreen::purge` | Matching | 99.93% | 168 |
+| `cFELoadScreen::purge` | Matching | 99.92% | 200 |
 | `cStartScreen::purge` | Matching | 99.91% | 88 |
 | `cFadeScreen::loseFocus` | Matching | 99.90% | 40 |
 | `cPreStartScreen::render` | Matching | 99.88% | 136 |
@@ -33428,7 +33435,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStartScreen::load` | Matching | 98.12% | 368 |
 | `cStartScreen::render` | Matching | 96.57% | 120 |
 | `cGameLoadScreen::render` | Matching | 96.57% | 120 |
+| `cFELoadScreen::render` | Matching | 96.57% | 120 |
 | `cGameLoadScreen::gainFocus` | Matching | 96.00% | 104 |
+| `cFELoadScreen::gainFocus` | Matching | 96.00% | 104 |
 | `cFadeScreen::update` | Matching | 94.33% | 72 |
 | `cUnknownFadeScreen47D818::loseFocus` | Matching | 93.69% | 64 |
 | `cLoadIndicator::update` | Matching | 93.69% | 64 |
