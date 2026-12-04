@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,244 | 61.19% |
+| Matching | 9,248 | 61.22% |
 | Partial | 336 | 2.22% |
-| Not started | 5,527 | 36.59% |
+| Not started | 5,523 | 36.56% |
 | **Total** | **15,107** | |
 
-Code matched: 1,640,196 of 3,330,616 bytes (49.25%).
+Code matched: 1,642,868 of 3,330,616 bytes (49.33%).
 
 ## Per-file summary
 
@@ -320,6 +320,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
+| `visualfx/airstreamer` | 5 | 0 | 0 | 5 |
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
 | `visualfx/boardtrailfx` | 4 | 1 | 2 | 7 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
@@ -360,7 +361,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `util/localefile` | 3 | 0 | 1 | 4 |
-| `visualfx/airstreamer` | 3 | 0 | 2 | 5 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `be/bestatepost` | 2 | 0 | 0 | 2 |
@@ -1435,6 +1435,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D3AB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3CA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3CB0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3F78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E2860` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EB8F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EBBA8` | 1 | 0 | 0 | 1 |
@@ -1807,6 +1808,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/aifwddiff` | 1 | 0 | 0 | 1 |
+| `intersect/worldrider` | 1 | 0 | 0 | 1 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
 | `mem/memblock` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
@@ -16555,7 +16557,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3F78`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cErrorMenu::~cErrorMenu(void)` | Matching | 0.00% | 96 |
 
 ### `_Unknown/func_002D3FD8`
 
@@ -28342,7 +28348,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldrider`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRiderSphereTree::ApplyTransform(t4Matrix const &, float)` | Matching | 100.00% | 336 |
 
 ### `intersect/worldsphere`
 
@@ -33208,13 +33218,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/airstreamer`
 
-3 matching, 0 partial, 2 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAirStreamerFX::render` | Matching | 99.72% | 1600 |
 | `cAirStreamerFX::~cAirStreamerFX(void)` | Matching | 99.51% | 368 |
 | `cAirStreamerFX::cAirStreamerFX(int)` | Matching | 99.43% | 384 |
-| `cAirStreamerFX::func_002EF6A0` | Matching | 91.67% | 48 |
+| `cAirStreamerFX::update` | Matching | 99.36% | 640 |
+| `cAirStreamerFX::reset` | Matching | 91.67% | 48 |
 
 ### `visualfx/aivisualeffectsman`
 
