@@ -71,6 +71,16 @@ public:
     // Takes a node off the free list, adding 1024 nodes when it is empty, and returns its index.
     unsigned short func_002C17D0();
     const tQuadTreeLeafNode* getLeaf(float x, float y) const;
+    // Writes a self-contained copy of the tree for a file: a new buffer holding the header and the used nodes in
+    // depth-first order (children renumbered), every field passed through the converters (byte swaps, context
+    // passed on). *size gets the buffer's size. PSP name; the PSP build declares it without its body.
+    void exportTree(char** data, int* size, void* context, float (*convertFloat)(float, void*),
+                    unsigned int (*convert32)(unsigned int, void*),
+                    unsigned short (*convert16)(unsigned short, void*)) const;
+    // Copies node and its subtree to out from index count on, recording each node's new index in remap (PSP
+    // name).
+    void exportNode(tQuadTreeNode* out, int& count, int* remap, const tQuadTreeNode* node) const;
+    unsigned short getNodeId(const tQuadTreeNode* node) const { return node - m_nodes; } // PSP name
     int convertX(float x) const { return static_cast<int>((x - m_offsetX) * m_scale); }
     int convertY(float y) const { return static_cast<int>((y - m_offsetY) * m_scale); }
 

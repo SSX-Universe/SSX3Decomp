@@ -187,7 +187,48 @@ const tQuadTreeLeafNode* cQuadTree::getLeaf(float x, float y) const
 }
 #endif
 
-INCLUDE_ASM("worldpainter/quadtree", cQuadTree_exportTree);
+INCLUDE_ASM("worldpainter/quadtree", exportTree__C9cQuadTreePPcPiPvPFfPv_fPFUiPv_UiPFUsPv_Us);
+#ifdef SKIP_ASM
+void cQuadTree::exportTree(char** data, int* size, void* context, float (*convertFloat)(float, void*),
+                           unsigned int (*convert32)(unsigned int, void*),
+                           unsigned short (*convert16)(unsigned short, void*)) const
+{
+    int i;
+    *size = m_numUsedNodes * sizeof(tQuadTreeNode) + sizeof(cQuadTree);
+    int* remap = new ("QuadTreeRemapTable", 0, 0) int[m_numNodes];
+    for (i = 0; i < m_numNodes; i++) {
+        remap[i] = -1;
+    }
+    *data = new ("QuadTreeOutputBuffer", 0, 0) char[*size];
+    memset(*data, 0xDEADBEEF, *size);
+    cQuadTree* tree = reinterpret_cast<cQuadTree*>(*data);
+    *tree = *this;
+    tQuadTreeNode* nodes = reinterpret_cast<tQuadTreeNode*>(tree + 1);
+    int count = 0;
+    exportNode(nodes, count, remap, &m_nodes[m_root]);
+    for (i = 0; i < count; i++, nodes++) {
+        if (nodes->isSubNode()) {
+            nodes->func_002C16B8(remap[nodes->getSubNode(0)], remap[nodes->getSubNode(1)],
+                                 remap[nodes->getSubNode(2)], remap[nodes->getSubNode(3)]);
+            nodes->m_subNode.m_children[0] = convert16(nodes->m_subNode.m_children[0], context);
+            nodes->m_subNode.m_children[1] = convert16(nodes->m_subNode.m_children[1], context);
+            nodes->m_subNode.m_children[2] = convert16(nodes->m_subNode.m_children[2], context);
+            nodes->m_subNode.m_children[3] = convert16(nodes->m_subNode.m_children[3], context);
+        } else {
+            nodes->m_leaf.m_data = reinterpret_cast<void*>(convert32(reinterpret_cast<unsigned int>(nodes->m_leaf.m_data), context));
+            nodes->m_leaf.m_key = convert32(nodes->m_leaf.m_key, context);
+        }
+    }
+    tree->m_numNodes = 0;
+    tree->m_freeNodes = 0;
+    tree->m_defaultNode.m_key = convert32(m_defaultNode.m_key, context);
+    tree->m_defaultNode.m_data = reinterpret_cast<void*>(convert32(reinterpret_cast<unsigned int>(m_defaultNode.m_data), context));
+    tree->m_scale = convertFloat(tree->m_scale, context);
+    tree->m_offsetX = convertFloat(tree->m_offsetX, context);
+    tree->m_offsetY = convertFloat(tree->m_offsetY, context);
+    tree->m_numUsedNodes = convert32(tree->m_numUsedNodes, context);
+}
+#endif
 
 INCLUDE_RODATA("worldpainter/quadtree", D_00485F98);
 
