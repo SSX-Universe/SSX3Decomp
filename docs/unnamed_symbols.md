@@ -807,3 +807,7 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
   the rest of the lobby API or a lobby helper object. Neither Burnout 3 nor the PSP links a lobby API, and size
   runs against all of Burnout 3 found only coincidences. Name them from LobbyMan's call sites (arguments, the
   tags they build).
+- EA library stubs (2026-12-05): 28 one-function `_UnknownLib` C units in the SND/realcore range now have C
+  (trivial returns and wrappers, e.g. `func_003B1270` = `func_003B1300(1)`, `func_003C42D8` passes a fifth
+  argument of 10 to `func_003C4788`). Their callees' signatures are declared locally as `int f();` until the
+  real names and types are known; name them from the PSP SND/realcore map or July 17 when their files are placed.
