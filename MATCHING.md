@@ -30293,7 +30293,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAIPath::populateData(char *, int, int)` | Matching | 100.00% | 64 |
 | `cTrackPath::populateDataWithDefaults` | Matching | 100.00% | 8 |
 | `cAIPath::getResetPos(float &) const` | Matching | 98.28% | 232 |
-| `cAIPath::func_0026A000(float) const` | Matching | 96.15% | 104 |
+| `cAIPath::isResetPermitted(float) const` | Matching | 96.15% | 104 |
 | `cAIPath::populateDataWithDefaults` | Matching | 83.33% | 24 |
 
 ### `path/basepath`
