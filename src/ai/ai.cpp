@@ -11,6 +11,7 @@
 #include "ai/player.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "be/beintstat.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "main/sectionman.h"
@@ -22,6 +23,7 @@
 #include "bx/memman.h"
 #include "network/gamecomm.h"
 #include "replay/replay.h"
+#include "replay/playbackman.h"
 #include "filesys.h"
 #include "ai/riderhandler.h"
 #include "visualfx/renderstateman.h"
@@ -305,6 +307,33 @@ void cAI::InitPlayers()
 #endif
 
 INCLUDE_ASM("ai/ai", initMissionRiders__3cAI);
+#ifdef SKIP_ASM
+// Makes the mission's rider (once), driven by the playback manager's input.
+void cAI::initMissionRiders()
+{
+    if (NumberOfMissionRidersLoaded > 0) {
+        return;
+    }
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    int riderIndex = NumberOfRidersAllocated;
+    cPlaybackMan* playback = SSXApp->getGame()->getPlaybackMan();
+    cMissionRider* rider = new ("MissionRider", 0x80000000, 0) cMissionRider;
+    rider->setInput(playback->getInput(0), 0);
+    rider->getAnimModel()->setScale(0.5f, 0.5f);
+    static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))->setStatLevel(riderIndex, 5);
+    Riders[riderIndex] = rider;
+    Riders[riderIndex]->setAIIndex(riderIndex);
+    Riders[riderIndex]->setViewIndex(0);
+    rider->addFocusBox();
+    rider->addRiderMetrix();
+    Riders[riderIndex]->initOnce(false);
+    race->assignPlayer(riderIndex, riderIndex);
+    riderIndex++;
+    MissionRiders[NumberOfMissionRidersLoaded] = rider;
+    NumberOfRidersAllocated = riderIndex;
+    NumberOfMissionRidersLoaded++;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", initComputerRiders__3cAI);
 #ifdef SKIP_ASM
