@@ -136,9 +136,9 @@ STATIC_INIT_UNITS = static_init_units()
 # Units compiled with other flags than the game's (obj/current only: the linked build uses their asm).
 # shape/cmn is EA's C shape library, built without $gp-relative small data: retail addresses its globals and
 # strings absolutely (lui/addiu), where the game's -G8 default would use $gp.
-# EA's libraries address their globals absolutely (lui/addiu), never through $gp: no library asm has a gp access.
-UNIT_CFLAGS = {"src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/_UnknownLib/": " -G0",
-               "src/netgame/": " -G0", "src/dirtysock/": " -G0"}
+# EA's realcore, snd, shape and netgame libraries address their globals absolutely (lui/addiu), never through
+# $gp. DirtySock and the 0x003D6000-0x003DBFFF library do use $gp, so _UnknownLib and dirtysock/ keep the default.
+UNIT_CFLAGS = {"src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/netgame/": " -G0"}
 
 
 def unit_cflags(src_paths) -> str:

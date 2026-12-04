@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,434 | 62.45% |
+| Matching | 9,435 | 62.45% |
 | Partial | 358 | 2.37% |
-| Not started | 5,315 | 35.18% |
+| Not started | 5,314 | 35.18% |
 | **Total** | **15,107** | |
 
-Code matched: 1,695,156 of 3,333,300 bytes (50.86%).
+Code matched: 1,695,236 of 3,333,300 bytes (50.86%).
 
 ## Per-file summary
 
@@ -194,6 +194,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
+| `realcore/file/cmn/stream` | 11 | 2 | 19 | 32 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
@@ -342,7 +343,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `realcore/file/cmn/hlafile` | 4 | 0 | 16 | 20 |
-| `realcore/file/cmn/stream` | 4 | 0 | 14 | 18 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
@@ -372,6 +372,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestatepre` | 2 | 0 | 0 | 2 |
 | `be/bestaterace` | 2 | 0 | 0 | 2 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
+| `dirtysock/netconn` | 2 | 0 | 1 | 3 |
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatecredits` | 2 | 0 | 0 | 2 |
@@ -1901,21 +1902,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/closecallback` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/filterchunk` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/freerequest` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/getfreerequest` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/inbetween` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/locaterequest_003DFDD0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/opencallback` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/queuerequest` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/validatehandle` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `animation/dcmpmain` | 1 | 0 | 0 | 1 |
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `dirtysock/dirtylibps2` | 1 | 0 | 1 | 2 |
-| `dirtysock/netconn` | 1 | 0 | 2 | 3 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
@@ -24002,26 +23993,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/closecallback`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `closecallback(int, int, void*)` | Matching | 95.45% | 88 |
-
-### `_UnknownLib/decbufferusage`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/filterchunk`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `filterchunk(STREAMHEADERtag*, STREAMCHUNKHDR*)` | Partial | 87.44% | 72 |
-
 ### `_UnknownLib/freehandle`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -24029,14 +24000,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_UnknownLib/freeop`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/freerequest`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 112 |
 
 ### `_UnknownLib/func_003B11F0`
 
@@ -28002,55 +27965,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/getfreerequest`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `getfreerequest(STREAMHEADERtag*)` | Matching | 99.22% | 128 |
-
-### `_UnknownLib/inbetween`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `inbetween(char *, char *, char *)` | Matching | 100.00% | 64 |
-
-### `_UnknownLib/locaterequest_003DFDD0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `locaterequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 72 |
-
-### `_UnknownLib/opencallback`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `opencallback(int, int, void*)` | Matching | 93.75% | 64 |
-
 ### `_UnknownLib/output_number`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/parsechunks`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/queuerequest`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `queuerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Partial | 96.57% | 120 |
-
-### `_UnknownLib/readcallback`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -28061,22 +27976,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_UnknownLib/reserveop`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/restartstream`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/startnextrequest`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/validatehandle`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `validatehandle(int, STREAMHEADERtag**, TAPSTRUCTtag**)` | Matching | 100.00% | 56 |
 
 ### `ai/ai`
 
@@ -30731,11 +30630,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/netconn`
 
-1 matching, 0 partial, 2 not started (3 total)
+2 matching, 0 partial, 1 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `NetConnIdleAdd` | Matching | 99.38% | 64 |
+| `NetConnIdleDel` | Matching | 94.50% | 80 |
 
 ### `dirtysock/netconnps2`
 
@@ -35068,14 +34968,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-4 matching, 0 partial, 14 not started (18 total)
+11 matching, 2 partial, 19 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `validatehandle(int, STREAMHEADERtag**, TAPSTRUCTtag**)` | Matching | 100.00% | 56 |
+| `inbetween(char *, char *, char *)` | Matching | 100.00% | 64 |
+| `locaterequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 72 |
+| `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 112 |
 | `STREAM_overhead` | Matching | 100.00% | 40 |
 | `func_003E0C58` | Matching | 100.00% | 48 |
 | `func_003E14C8` | Matching | 100.00% | 48 |
 | `func_003E14F8` | Matching | 100.00% | 56 |
+| `getfreerequest(STREAMHEADERtag*)` | Matching | 99.22% | 128 |
+| `queuerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Partial | 96.57% | 120 |
+| `closecallback(int, int, void*)` | Matching | 95.45% | 88 |
+| `opencallback(int, int, void*)` | Matching | 93.75% | 64 |
+| `filterchunk(STREAMHEADERtag*, STREAMCHUNKHDR*)` | Partial | 87.44% | 72 |
 
 ### `realcore/file/cmn/syncfile`
 

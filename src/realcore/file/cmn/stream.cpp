@@ -1,8 +1,189 @@
 #include "common.h"
+#include "filesys.h"
 #include "stream.h"
 #include "realfile.h"
 
 int validatehandle(int handle, STREAMHEADERtag** stream, TAPSTRUCTtag** tap);
+
+INCLUDE_ASM("realcore/file/cmn/stream", validatehandle__FiPP15STREAMHEADERtagPP12TAPSTRUCTtag);
+#ifdef SKIP_ASM
+// A stream handle is its tap's address; returns nonzero when the handle is bad.
+int validatehandle(int handle, STREAMHEADERtag** stream, TAPSTRUCTtag** tap)
+{
+    TAPSTRUCTtag* t = (TAPSTRUCTtag*)handle;
+    STREAMHEADERtag* s;
+    if (t == 0) {
+        return 1;
+    }
+    s = t->stream;
+    if (s->id != 0x4D525453) {
+        return 1;
+    }
+    *tap = t;
+    *stream = s;
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", inbetween__FPcN20);
+#ifdef SKIP_ASM
+// Whether ptr lies in [start, end) of a circular buffer; end may have wrapped below start.
+int inbetween(char* start, char* end, char* ptr)
+{
+    if (start <= end) {
+        return ptr >= start && ptr < end;
+    }
+    return ptr >= start || ptr < end;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", decbufferusage__FP15STREAMHEADERtagi);
+
+INCLUDE_ASM("realcore/file/cmn/stream", getfreerequest__FP15STREAMHEADERtag);
+#ifdef SKIP_ASM
+static int requestidcounter; // PSP name
+
+// Takes a request off the stream's free list and gives it a new id (the index byte is kept).
+REQUESTSTRUCTtag* getfreerequest(STREAMHEADERtag* stream)
+{
+    REQUESTSTRUCTtag* req;
+    MUTEX_lock(&stream->mutex);
+    req = 0;
+    if (stream->freereq != 0) {
+        req = stream->freereq;
+        stream->freereq = req->nextreq;
+        requestidcounter += 0x100;
+        if (requestidcounter == 0) {
+            requestidcounter = 0x100;
+        }
+        req->id = (req->id & 0xFF) | requestidcounter;
+    }
+    MUTEX_unlock(&stream->mutex);
+    return req;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", queuerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag);
+#ifdef SKIP_ASM
+// 96.57%: same behaviour, the three list-head stores come out in a different order (docs/problematic_functions.md).
+// Appends a request to the stream's request list.
+void queuerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req)
+{
+    req->nextreq = 0;
+    req->active = 1;
+    MUTEX_lock(&stream->mutex);
+    if (stream->lastreq == 0) {
+        req->prevreq = 0;
+        stream->lastreq = req;
+        stream->firstreq = req;
+        stream->curreq = req;
+    } else {
+        req->prevreq = stream->lastreq;
+        stream->lastreq->nextreq = req;
+        stream->lastreq = req;
+    }
+    MUTEX_unlock(&stream->mutex);
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", locaterequest__FP15STREAMHEADERtagi);
+#ifdef SKIP_ASM
+REQUESTSTRUCTtag* locaterequest(STREAMHEADERtag* stream, int id)
+{
+    int index = id & 0xFF;
+    REQUESTSTRUCTtag* req;
+    if (index >= stream->requests) {
+        return 0;
+    }
+    req = &stream->request[index];
+    if (id != req->id) {
+        return 0;
+    }
+    if (req->active == 0) {
+        req = 0;
+    }
+    return req;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", freerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag);
+#ifdef SKIP_ASM
+// Unlinks a request from the stream's request list and puts it on the free list.
+void freerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req)
+{
+    if (req == stream->firstreq) {
+        stream->firstreq = req->nextreq;
+    } else {
+        req->prevreq->nextreq = req->nextreq;
+    }
+    if (req == stream->lastreq) {
+        stream->lastreq = req->prevreq;
+    } else {
+        req->nextreq->prevreq = req->prevreq;
+    }
+    if (req == stream->curreq) {
+        stream->curreq = req->nextreq ? req->nextreq : req->prevreq;
+    }
+    req->active = 0;
+    req->nextreq = stream->freereq;
+    stream->freereq = req;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", filterchunk__FP15STREAMHEADERtagP14STREAMCHUNKHDR);
+#ifdef SKIP_ASM
+// 87.44%: same behaviour; retail schedules the chunk->type load after the blez (docs/problematic_functions.md).
+// The tap a chunk goes to: the first filter whose mask and value match its type, or -2 for none.
+// The tap a chunk goes to: the first filter whose mask and value match its type, or -2 for none.
+int filterchunk(STREAMHEADERtag* stream, STREAMCHUNKHDR* chunk)
+{
+    int type = chunk->type;
+    FILTERSTRUCTtag* filter;
+    int i;
+    for (i = 0, filter = stream->filter; i < stream->filters; i++, filter++) {
+        if ((type & filter->mask) == filter->value) {
+            return filter->tapnum;
+        }
+    }
+    return -2;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", parsechunks__FP15STREAMHEADERtag);
+
+INCLUDE_ASM("realcore/file/cmn/stream", opencallback__FiiPv);
+#ifdef SKIP_ASM
+void opencallback(int op, int result, void* data)
+{
+    STREAMHEADERtag* stream = (STREAMHEADERtag*)data;
+    stream->fhandle = FILESYS_completeop(stream->fop);
+    if (stream->fhandle != 0) {
+        restartstream(stream, stream->priorityhigh);
+    }
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", closecallback__FiiPv);
+#ifdef SKIP_ASM
+void opencallback(int op, int result, void* data);
+
+// The stream's file was closed: reopen it, and restart the stream once the open finishes.
+void closecallback(int op, int result, void* data)
+{
+    STREAMHEADERtag* stream = (STREAMHEADERtag*)data;
+    FILESYS_completeop(stream->fop);
+    stream->fop = FILESYS_open(stream->fname, 1, stream->priorityhigh, stream);
+    if (stream->fop != 0) {
+        FILESYS_callbackop(stream->fop, opencallback);
+    }
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/stream", readcallback__FiiPv);
+
+INCLUDE_ASM("realcore/file/cmn/stream", startnextrequest__FP15STREAMHEADERtagi);
+
+INCLUDE_ASM("realcore/file/cmn/stream", restartstream__FP15STREAMHEADERtagi);
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_overhead);
 #ifdef SKIP_ASM

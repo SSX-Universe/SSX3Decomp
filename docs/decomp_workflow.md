@@ -236,8 +236,10 @@ example, when you replace a stub header they included).
   the build compiler is SN V1.36 patched to fire its `vec_mark` peephole (scripts/patch_vecmark.py), as
   EA's compiler did. Retail then keeps only the loop's `li N; li -1` setup. decomp.me's compiler isn't
   patched, so its scratches still show the loop; trust `check_func.py`. See docs/notes/compiler_versions.md.
-- **The EA libraries are built with -G0** (shape/cmn, realcore/, snd/, netgame/, dirtysock/, _UnknownLib/). They
-  address their globals and strings absolutely (lui/addiu), never through $gp. configure.py's `UNIT_CFLAGS` adds
+- **Most EA libraries are built with -G0** (shape/cmn, realcore/, snd/, netgame/). They address their globals
+  and strings absolutely (lui/addiu), never through $gp. DirtySock (dirtysock/) and the library at
+  0x003D6000-0x003DBFFF do use $gp and keep the default; `_UnknownLib` units get no -G0, so place a unit in its
+  library's folder before decompiling code that reads its globals. configure.py's `UNIT_CFLAGS` adds
   `-G0` to those units' obj/current objects. Write plain
   globals and strings there, without section attributes. The linked build uses their asm, so it doesn't change.
 - **Static initialisers get random names.** GCC 2.95 names a unit's initialiser
