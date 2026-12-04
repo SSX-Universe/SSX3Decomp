@@ -733,6 +733,7 @@ func_00145630__19cBENewRaceInterfaceii = 0x00145630; //type:func
 getPeakSplitTimePoints__C19cBENewRaceInterface12eBEGameEventii = 0x00145668; //type:func
 getPlatinumGoal__C19cBENewRaceInterface13eBELocationID12eBEEventGoal = 0x001456A0; //type:func
 getRival__C19cBENewRaceInterface = 0x00145750; //type:func
+func_00145818__19cBENewRaceInterfacei = 0x00145818; //type:func
 func_00145870__19cBENewRaceInterfacei = 0x00145870; //type:func
 __21cBENewPlayerInterface = 0x00145930; //type:func
 getThis__21cBENewPlayerInterface = 0x00145970; //type:func
