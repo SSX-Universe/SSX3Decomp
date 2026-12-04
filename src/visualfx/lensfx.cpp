@@ -26,6 +26,14 @@ inline float cLensFxMan::getHaloRadius(unsigned int type)
     return radius;
 }
 
+INCLUDE_ASM("visualfx/lensfx", __10cLightHalo);
+#ifdef SKIP_ASM
+// visualfx/lensfx: called for each of cLensFxMan's queued halos and as cSunHalo's base constructor.
+cLightHalo::cLightHalo()
+{
+}
+#endif
+
 INCLUDE_ASM("visualfx/lensfx", Render__10cLightHaloi);
 #ifdef SKIP_ASM
 // Draws the halo as a rotated sprite in its normalised colour. A halo with a Z sample fades by the view's occlusion

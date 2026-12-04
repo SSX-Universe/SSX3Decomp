@@ -706,3 +706,11 @@ void cFELoadScreen::loadTexture(int kind)
 }
 #endif
 
+INCLUDE_ASM("main/loadscreens", gainFocus__13cFELoadScreen);
+
+INCLUDE_ASM("main/loadscreens", purge__13cFELoadScreen);
+
+INCLUDE_ASM("main/loadscreens", render__13cFELoadScreen);
+
+INCLUDE_ASM("main/loadscreens", update__13cFELoadScreen);
+

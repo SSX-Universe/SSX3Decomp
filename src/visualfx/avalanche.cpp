@@ -1345,3 +1345,5 @@ INCLUDE_RODATA("visualfx/avalanche", D_00487568);
 
 INCLUDE_RODATA("visualfx/avalanche", D_00487578);
 
+INCLUDE_ASM("visualfx/avalanche", getAvalancheDataByPosition__10cAvalancheG8t3Vector);
+

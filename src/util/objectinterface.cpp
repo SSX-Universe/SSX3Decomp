@@ -1,4 +1,5 @@
 #include "common.h"
+#include "visualfx/avalanche.h"
 #include "util/objectinterface.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
@@ -206,4 +207,16 @@ cInstanceMan* cObjectInterface::getInstanceMan()
     return SSXApp->getGame()->getInstanceMan();
 }
 #endif
+
+INCLUDE_ASM("util/objectinterface", getAvaSplineTransform__16cObjectInterfaceP15tInstanceRecordR8t4Matrix);
+#ifdef SKIP_ASM
+void cObjectInterface::getAvaSplineTransform(tInstanceRecord* instance, t4Matrix& matrix)
+{
+    cAvalanche::getTransform(instance, matrix);
+}
+#endif
+
+INCLUDE_ASM("util/objectinterface", func_002D1D10);
+
+INCLUDE_ASM("util/objectinterface", isSphereOccluded__16cObjectInterfaceRC8t4Vector);
 

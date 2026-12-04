@@ -83,3 +83,17 @@ cWScriptCacheEntry::cWScriptCacheEntry()
 }
 #endif
 
+INCLUDE_ASM("world/wscriptcache", _$_18cWScriptCacheEntry);
+
+INCLUDE_ASM("world/wscriptcache", update__18cWScriptCacheEntry);
+
+INCLUDE_ASM("world/wscriptcache", load__18cWScriptCacheEntryRC9cBXString);
+
+INCLUDE_ASM("world/wscriptcache", load__18cWScriptCacheEntryUiP14tWScriptHeader);
+
+INCLUDE_ASM("world/wscriptcache", unload__18cWScriptCacheEntry);
+
+INCLUDE_ASM("world/wscriptcache", resolve__18cWScriptCacheEntryP6cWorldUi);
+
+INCLUDE_ASM("world/wscriptcache", getWScriptHeaderId__C18cWScriptCacheEntryPC15tInstanceRecordi);
+

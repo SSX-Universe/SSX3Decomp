@@ -2,6 +2,10 @@
 #include "eeasm.h"
 #include "render/ps2scratchpad.h"
 
+INCLUDE_ASM("render/ps2scratchpad", func_0038F460__22tUnknownScratchpadRingPcii);
+
+INCLUDE_ASM("render/ps2scratchpad", func_0038F4F8);
+
 INCLUDE_ASM("render/ps2scratchpad", func_0038F560__22tUnknownScratchpadRingi);
 #ifdef SKIP_ASM
 char* tUnknownScratchpadRing::func_0038F560(int flags)

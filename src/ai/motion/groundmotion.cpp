@@ -27,6 +27,17 @@ extern const t2Vector* kSteerTuneMinAttribEffect;
 extern const t2Vector* kSteerTuneMaxAttribEffect;
 extern const t2Vector* kLowSpeedRotation;
 
+INCLUDE_ASM("ai/motion/groundmotion", __13cGroundMotioni);
+#ifdef SKIP_ASM
+// The virtual cRider base, the vtable stores and their this-adjustment copies are compiler-made.
+cGroundMotion::cGroundMotion()
+{
+    AITickOnLoseFocus = 0;
+    AITickOnGainFocus = 0;
+    ChatterMag = 0.0f;
+}
+#endif
+
 INCLUDE_ASM("ai/motion/groundmotion", gainFocus__13cGroundMotion12eMotionState);
 #ifdef SKIP_ASM
 // A quick re-landing (at most 40 ticks after leaving the ground) costs speed, easing to no loss at 70 ticks.

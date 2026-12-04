@@ -73,7 +73,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
-| `main/loadscreens` | 44 | 1 | 0 | 45 |
+| `main/loadscreens` | 44 | 1 | 4 | 49 |
 | `network/gamecomm` | 40 | 5 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `fe/festatecharsetup` | 39 | 5 | 0 | 44 |
@@ -90,7 +90,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
-| `visualfx/avalanche` | 37 | 3 | 0 | 40 |
+| `visualfx/avalanche` | 37 | 3 | 1 | 41 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
@@ -128,9 +128,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
 | `intersect/tree` | 23 | 1 | 0 | 24 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
+| `util/objectinterface` | 24 | 0 | 2 | 26 |
 | `be/beintscore` | 23 | 0 | 0 | 23 |
 | `movie/ps2/ps2videodriver` | 23 | 0 | 2 | 25 |
-| `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
 | `be/beintbagt` | 20 | 2 | 0 | 22 |
@@ -158,7 +158,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
 | `be/bedbprofile` | 15 | 3 | 1 | 19 |
 | `bx/appman` | 18 | 0 | 0 | 18 |
-| `camera/race/allspinchasealgo` | 18 | 0 | 0 | 18 |
+| `camera/race/allspinchasealgo` | 18 | 0 | 4 | 22 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
@@ -194,6 +194,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/stream` | 12 | 2 | 18 | 32 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
+| `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
 | `ai/ridercollide` | 9 | 4 | 3 | 16 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
@@ -201,7 +202,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
-| `ai/motion/groundmotion` | 11 | 1 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
 | `be/beintnetwork` | 11 | 1 | 2 | 14 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
@@ -215,6 +215,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2bezierman` | 10 | 2 | 7 | 19 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
+| `visualfx/lensfx` | 8 | 4 | 1 | 13 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
 | `dirtysock/displist` | 11 | 0 | 8 | 19 |
@@ -227,11 +228,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
-| `visualfx/lensfx` | 7 | 4 | 1 | 12 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `visualfx/worldlightman` | 9 | 2 | 1 | 12 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
-| `worldpainter/quadtree` | 9 | 2 | 0 | 11 |
+| `worldpainter/quadtree` | 9 | 2 | 1 | 12 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `animation/animdatabase` | 10 | 0 | 0 | 10 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -281,7 +281,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `world/ps2chunkresolve` | 7 | 1 | 0 | 8 |
-| `world/wscriptcache` | 8 | 0 | 0 | 8 |
+| `world/wscriptcache` | 8 | 0 | 7 | 15 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 5 | 2 | 0 | 7 |
@@ -292,6 +292,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
+| `object/keyframeanim` | 7 | 0 | 0 | 7 |
 | `realcore/std/cmn/ustrcore` | 4 | 3 | 1 | 8 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
@@ -307,7 +308,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
 | `object/conveyornode` | 5 | 1 | 0 | 6 |
-| `object/keyframeanim` | 6 | 0 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/spring` | 5 | 1 | 0 | 6 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
@@ -353,7 +353,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `realcore/file/cmn/hlafile` | 4 | 0 | 16 | 20 |
 | `realcore/file/cmn/hlsfile` | 4 | 0 | 5 | 9 |
-| `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
+| `render/ps2scratchpad` | 4 | 0 | 2 | 6 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
 | `util/localefile` | 3 | 1 | 0 | 4 |
@@ -379,6 +379,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/spktplay` | 3 | 0 | 6 | 9 |
 | `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
+| `visualfx/fog` | 3 | 0 | 0 | 3 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `be/bestatepost` | 2 | 0 | 0 | 2 |
@@ -869,7 +870,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116930` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0013C650` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001406C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140708` | 1 | 0 | 0 | 1 |
@@ -1490,7 +1490,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D18B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D1928` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D1CF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37D8` | 1 | 0 | 0 | 1 |
@@ -1525,9 +1524,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D3DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3EA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3F78` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002DBF98` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002DC168` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002E2860` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EB8F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EBBA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EBE20` | 1 | 0 | 0 | 1 |
@@ -1623,7 +1619,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003421A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003422E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0034CBE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351330` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351480` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00351538` | 0 | 1 | 0 | 1 |
@@ -1698,7 +1693,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361150` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361170` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361198` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003612F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361370` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003613F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361488` | 1 | 0 | 0 | 1 |
@@ -2048,6 +2042,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memclass` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
+| `object/fencenode` | 1 | 0 | 8 | 9 |
 | `realcore/codec/cmn/unpack` | 1 | 0 | 2 | 3 |
 | `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
 | `realcore/file/ps2/filesys` | 1 | 0 | 31 | 32 |
@@ -2068,7 +2063,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
-| `visualfx/fog` | 1 | 0 | 0 | 1 |
 | `wscript/wscripttask` | 1 | 0 | 0 | 1 |
 
 ## Full per-file breakdown
@@ -5951,10 +5945,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cVisualEffectsMan::construct` | Matching | 92.14% | 56 |
 
-### `_Unknown/cWScriptCacheEntry_dtor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cWScriptCacheEntry_getGlobalScripts`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -5979,31 +5969,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/cWScriptCacheEntry_getWScriptHeaderId`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cWScriptCacheEntry_getWScriptScript`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cWScriptCacheEntry_load`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cWScriptCacheEntry_load_003ACC50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cWScriptCacheEntry_resolve`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cWScriptCacheEntry_unload`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cWScriptCacheEntry_update`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -6030,10 +5996,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWScriptProcess::isMission(void) const` | Matching | 0.00% | 8 |
-
-### `_Unknown/cWorldInterface_getHaloRadius`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/checkActiveNode`
 
@@ -6262,14 +6224,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_00128680`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0013C650`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGroundMotion::cGroundMotion(int)` | Matching | 99.48% | 344 |
 
 ### `_Unknown/func_0013F8B8`
 
@@ -8223,10 +8177,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00170D20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00177610`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -8248,22 +8198,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00177E28()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00177E30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00177E50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00177E90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00177EB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00177EC8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -12679,22 +12613,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002338C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00233930`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002339F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00233A70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00233AD0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -16223,10 +16141,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002C2088`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002C2178`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -16466,22 +16380,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `perlinNoise(float, int)` | Matching | 100.00% | 144 |
-
-### `_Unknown/func_002D1CF0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cObjectInterface::getAvaSplineTransform(tInstanceRecord *, t4Matrix &)` | Matching | 87.50% | 32 |
-
-### `_Unknown/func_002D1D10`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002D2058`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002D20F8`
 
@@ -17059,26 +16957,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002DA1C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002DBF98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFogParticleMan::render` | Matching | 99.09% | 464 |
-
-### `_Unknown/func_002DC168`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFogParticleMan::_FogSortFuc(void const *, void const *)` | Matching | 100.00% | 40 |
-
 ### `_Unknown/func_002DC190`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -17090,14 +16968,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `_Unknown/func_002E27E8`
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002E2860`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLightHalo::cLightHalo(void)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002E3578`
 
@@ -18863,46 +18733,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0034C8E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0034CAB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0034CB80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0034CBE8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFenceNode::cFenceNode(int, cBxReplayFrame *)` | Matching | 97.11% | 152 |
-
-### `_Unknown/func_0034CC80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0034CDE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0034CE48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0034CF98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0034D1E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_0034D650`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -19670,14 +19500,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimObjectNode::isComplete` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_003612F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMeshAnimFrame::getFrameMatrix(void) const` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00361370`
 
@@ -20704,14 +20526,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0038F300`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0038F460`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0038F4F8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -28438,7 +28252,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/groundmotion`
 
-11 matching, 1 partial, 0 not started (12 total)
+12 matching, 1 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28450,6 +28264,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGroundMotion::loseFocus(eMotionState)` | Matching | 99.93% | 120 |
 | `cGroundMotion::gainFocus(eMotionState)` | Matching | 99.92% | 208 |
 | `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 99.50% | 936 |
+| `cGroundMotion::cGroundMotion(int)` | Matching | 99.48% | 344 |
 | `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 99.46% | 824 |
 | `cGroundMotion::step` | Partial | 96.49% | 6496 |
 | `cGroundMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -30174,7 +29989,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/allspinchasealgo`
 
-18 matching, 0 partial, 0 not started (18 total)
+18 matching, 0 partial, 4 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30477,6 +30292,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptAlgorithm::cScriptAlgorithm(void)` | Matching | 97.17% | 144 |
 | `cScriptManualAlgorithm::snapCurrent` | Matching | 91.67% | 48 |
 | `cScriptCameraController::addAlgorithm(cCameraAlgorithm *, bool)` | Matching | 90.00% | 40 |
+
+### `camera/trigger/cameratriggeractions`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `camera/trigger/cameratriggerlist`
 
@@ -33522,7 +33341,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-44 matching, 1 partial, 0 not started (45 total)
+44 matching, 1 partial, 4 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34262,6 +34081,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cEffectModifier::cEffectModifier(tInstanceRecord *)` | Matching | 91.50% | 48 |
 | `cDynamicParticleModifier::fadeEffect` | Matching | 75.00% | 16 |
 
+### `object/fencenode`
+
+1 matching, 0 partial, 8 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFenceNode::cFenceNode(int, cBxReplayFrame *)` | Matching | 97.11% | 152 |
+
 ### `object/flagnode`
 
 26 matching, 1 partial, 0 not started (27 total)
@@ -34416,7 +34243,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/keyframeanim`
 
-6 matching, 0 partial, 0 not started (6 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34426,6 +34253,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimFrame::~cAnimFrame(void)` | Matching | 0.00% | 48 |
 | `cAnimFrame::getAngles(t4Vector &) const` | Matching | 0.00% | 64 |
 | `cMeshAnimFrame::cMeshAnimFrame(void)` | Matching | 0.00% | 72 |
+| `cMeshAnimFrame::getFrameMatrix(void) const` | Matching | 0.00% | 8 |
 
 ### `object/meshanimnode`
 
@@ -35617,7 +35445,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2scratchpad`
 
-4 matching, 0 partial, 0 not started (4 total)
+4 matching, 0 partial, 2 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38438,7 +38266,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/objectinterface`
 
-23 matching, 0 partial, 0 not started (23 total)
+24 matching, 0 partial, 2 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38459,6 +38287,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cObjectInterface::runFrameUpdateScript(tInstanceRecord *)` | Matching | 89.90% | 40 |
 | `cObjectInterface::getBeing(int)` | Matching | 89.90% | 40 |
 | `cObjectInterface::makeDead(tInstanceRecord *, tMakeDeadData const *)` | Matching | 87.50% | 32 |
+| `cObjectInterface::getAvaSplineTransform(tInstanceRecord *, t4Matrix &)` | Matching | 87.50% | 32 |
 | `cObjectInterface::getNumBeings` | Matching | 83.17% | 24 |
 | `cObjectInterface::getNumCameras` | Matching | 83.17% | 24 |
 | `cObjectInterface::getCurrentCameraNum` | Matching | 83.17% | 24 |
@@ -38572,7 +38401,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/avalanche`
 
-37 matching, 3 partial, 0 not started (40 total)
+37 matching, 3 partial, 1 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38745,10 +38574,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/fog`
 
-1 matching, 0 partial, 0 not started (1 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFogParticleMan::_FogSortFuc(void const *, void const *)` | Matching | 100.00% | 40 |
+| `cFogParticleMan::render` | Matching | 99.09% | 464 |
 | `cFogParticleMan::cFogParticleMan(void)` | Matching | 98.33% | 24 |
 
 ### `visualfx/fxloader`
@@ -38762,10 +38593,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/lensfx`
 
-7 matching, 4 partial, 1 not started (12 total)
+8 matching, 4 partial, 1 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cLightHalo::cLightHalo(void)` | Matching | 100.00% | 8 |
 | `cLensFxMan::Reset(int)` | Matching | 100.00% | 16 |
 | `cLensFxMan::AddHalo(tHaloRecord *, int)` | Matching | 100.00% | 80 |
 | `cLensFxMan::AddLightHalos(tHaloRecord const **, int, GMClipCodes, int)` | Matching | 100.00% | 104 |
@@ -39172,6 +39004,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldCache::setPageLock(unsigned int, bool)` | Matching | 83.33% | 24 |
 | `cWorldCache::isPageLocked(unsigned int)` | Matching | 83.33% | 24 |
 
+### `world/worldinterface`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `world/worldview`
 
 26 matching, 1 partial, 0 not started (27 total)
@@ -39208,7 +39044,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/wscriptcache`
 
-8 matching, 0 partial, 0 not started (8 total)
+8 matching, 0 partial, 7 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -39223,7 +39059,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/quadtree`
 
-9 matching, 2 partial, 0 not started (11 total)
+9 matching, 2 partial, 1 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

@@ -1,1 +1,29 @@
-//Known file in project
+#include "common.h"
+#include "object/fencenode.h"
+#include "replay/frameptr.h"
+
+INCLUDE_ASM("object/fencenode", func_0034C8E8);
+
+INCLUDE_ASM("object/fencenode", func_0034CAB8);
+
+INCLUDE_ASM("object/fencenode", func_0034CB80);
+
+INCLUDE_ASM("object/fencenode", __10cFenceNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cFenceNode::cFenceNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cFenceNodeState*>(this)), sizeof(cFenceNodeState));
+    setupFence();
+}
+#endif
+
+INCLUDE_ASM("object/fencenode", func_0034CC80);
+
+INCLUDE_ASM("object/fencenode", func_0034CDE8);
+
+INCLUDE_ASM("object/fencenode", func_0034CE48);
+
+INCLUDE_ASM("object/fencenode", func_0034CF98);
+
+INCLUDE_ASM("object/fencenode", setupFence__10cFenceNode);
+

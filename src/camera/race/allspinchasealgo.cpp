@@ -8,6 +8,14 @@
 #include "main/game.h"
 #include "animation/animmodel.h"
 
+INCLUDE_ASM("camera/race/allspinchasealgo", __20cSPOKEChaseAlgorithm);
+
+INCLUDE_ASM("camera/race/allspinchasealgo", func_00177E90);
+
+INCLUDE_ASM("camera/race/allspinchasealgo", func_00177EB8);
+
+INCLUDE_ASM("camera/race/allspinchasealgo", func_00177EC8);
+
 INCLUDE_ASM("camera/race/allspinchasealgo", getRiderPosition__20cSPOKEChaseAlgorithm);
 #ifdef SKIP_ASM
 // The rider's position, pulled 80% of the way to the camera target's.

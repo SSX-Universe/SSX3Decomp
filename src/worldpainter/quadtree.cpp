@@ -236,3 +236,5 @@ INCLUDE_RODATA("worldpainter/quadtree", D_00485FB0);
 
 INCLUDE_RODATA("worldpainter/quadtree", D_00485FC8);
 
+INCLUDE_ASM("worldpainter/quadtree", exportNode__C9cQuadTreeP13tQuadTreeNodeRiPiPC13tQuadTreeNode);
+

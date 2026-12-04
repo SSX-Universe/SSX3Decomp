@@ -40,3 +40,8 @@ void cMeshAnimFrame::init()
 }
 #endif
 
+INCLUDE_ASM("object/keyframeanim", getFrameMatrix__C14cMeshAnimFrame);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in object/keyframeanim.h (#pragma implementation).
+#endif
+
