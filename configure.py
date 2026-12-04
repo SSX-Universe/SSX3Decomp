@@ -100,6 +100,7 @@ WINE = "wine"
 if sys.platform == "linux" or sys.platform == "linux2":
     COMPILE_C_RULE = f"{WINE} {COMPILE_C_RULE}"
     COMPILE_CXX_RULE = f"{WINE} {COMPILE_CXX_RULE}"
+    COMPILE_C114_RULE = f"{WINE} {COMPILE_C114_RULE}"
 
 def clean():
     if BUILD_DIR:                              # a PAL version keeps everything under build/<version>/
