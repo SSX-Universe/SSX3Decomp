@@ -38,6 +38,8 @@ public:
     void AddAllTypedInside(CellClipT* cells, int count);
 
     // PSP names; inline on the PS2.
+    // Adds a light halo to the inside list (the PSP asserts there is room for it).
+    void crossinglighthalo(tHaloRecord* halo) { lighthalosinside[numlighthalosinside++] = halo; }
     tParticleInstanceRecord* const* getfogvolumesinside(int& count) const
     {
         count = numfogvolumesinside;
