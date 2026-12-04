@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,301 | 61.57% |
-| Partial | 339 | 2.24% |
-| Not started | 5,467 | 36.19% |
+| Partial | 340 | 2.25% |
+| Not started | 5,466 | 36.18% |
 | **Total** | **15,107** | |
 
 Code matched: 1,656,964 of 3,330,616 bytes (49.75%).
@@ -213,6 +213,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
 | `fe/fereal` | 10 | 1 | 1 | 12 |
+| `fe/feridermanager` | 10 | 1 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
@@ -230,7 +231,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `bx/cubicspline` | 9 | 1 | 0 | 10 |
 | `camera/trigger/cameratriggervolumes` | 8 | 2 | 0 | 10 |
-| `fe/feridermanager` | 10 | 0 | 1 | 11 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
@@ -26596,7 +26596,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/feridermanager`
 
-10 matching, 0 partial, 1 not started (11 total)
+10 matching, 1 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26607,6 +26607,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERiderManager::setHumanVisible(int, bool)` | Matching | 100.00% | 40 |
 | `cFERiderManager::update` | Matching | 100.00% | 64 |
 | `cFERiderManager::cFERiderManager(void)` | Matching | 95.83% | 96 |
+| `cFERiderManager::render` | Partial | 95.68% | 112 |
 | `cFERiderManager::init` | Matching | 91.67% | 48 |
 | `cFERiderManager::setHumanCharacter(int, int, bool)` | Matching | 91.67% | 48 |
 | `cFERiderManager::isHumanVisible(int)` | Matching | 83.33% | 24 |
