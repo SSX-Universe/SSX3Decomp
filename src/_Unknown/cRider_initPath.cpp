@@ -7,7 +7,7 @@ INCLUDE_ASM("_Unknown/cRider_initPath", initPath__6cRiderb);
 // Puts the rider on its default startpoint (when place is set) and finds where it is on the track and AI paths.
 void cRider::initPath(bool place)
 {
-    tPathStartpoint* start = D_004D33A0.getStartpoint(kPATH_START_Default, AIIndex);
+    tPathStartpoint* start = gPaths.getStartpoint(kPATH_START_Default, AIIndex);
     if (place) {
         t4Vector dir(start->Dir, 0.0f);
         t4Vector pos(start->Pos, 1.0f);

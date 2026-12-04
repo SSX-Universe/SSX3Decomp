@@ -446,8 +446,8 @@ void cRiderHandler::writeToReplayFrame(cReplayFramePtr* frame)
     frame->write(reinterpret_cast<const char*>(AIPathIntersect), 0x20);
     frame->write(reinterpret_cast<const char*>(TrackPathIntersect), 0x20);
     int paths[2];
-    paths[0] = D_004D33A0.getTrackPathIndex(TrackPath);
-    paths[1] = D_004D33A0.getAIPathIndex(AIPath);
+    paths[0] = gPaths.getTrackPathIndex(TrackPath);
+    paths[1] = gPaths.getAIPathIndex(AIPath);
     frame->write(reinterpret_cast<const char*>(paths), sizeof(paths));
 }
 #endif
@@ -504,8 +504,8 @@ void cRiderHandler::readFromReplayFrame(cReplayFramePtr* frame)
     frame->read(reinterpret_cast<char*>(TrackPathIntersect), 0x20);
     int paths[2];
     frame->read(reinterpret_cast<char*>(paths), sizeof(paths));
-    TrackPath = D_004D33A0.getTrackPath(paths[0]);
-    AIPath = D_004D33A0.getAIPath(paths[1]);
+    TrackPath = gPaths.getTrackPath(paths[0]);
+    AIPath = gPaths.getAIPath(paths[1]);
     if (FocusBox) {
         FocusBox->Position = Orientation.P;
     }

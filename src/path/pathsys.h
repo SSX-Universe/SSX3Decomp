@@ -153,7 +153,7 @@ public:
 };
 
 // The game's path system (unnamed global).
-extern cPathSys D_004D33A0;
+extern cPathSys gPaths;
 
 struct t3Vector;
 

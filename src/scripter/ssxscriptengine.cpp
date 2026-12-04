@@ -2884,7 +2884,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromStartPointInfo__16cSS
 void cSSXScriptEngine::FillOrientationFromStartPointInfo(cRider* rider, t4Vector& pos, float& roll, float& pitch,
                                                          float& yaw)
 {
-    tPathStartpoint* start = D_004D33A0.getStartpoint(kPATH_START_Default, rider->getAIIndex());
+    tPathStartpoint* start = gPaths.getStartpoint(kPATH_START_Default, rider->getAIIndex());
     pos = t4Vector(start->Pos.x, start->Pos.y, start->Pos.z, 1.0f);
     yaw = EA::Math::fATan2(start->Dir.y, start->Dir.x);
     float height = start->Dir.z;

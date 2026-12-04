@@ -502,7 +502,7 @@ INCLUDE_ASM("ai/rider", putAtDropOffBC__6cRider);
 // moving. The speed is about 108 km/h in cm/s; no natural expression gives retail's bits.
 void cRider::putAtDropOffBC()
 {
-    tPathStartpoint* start = D_004D33A0.getStartpoint(kPATH_START_Session, AIIndex);
+    tPathStartpoint* start = gPaths.getStartpoint(kPATH_START_Session, AIIndex);
     t4Vector direction;
     direction.x = start->Dir.x;
     direction.y = start->Dir.y;
@@ -523,7 +523,7 @@ INCLUDE_ASM("ai/rider", putAtStartpoint__6cRideri14tPathStartType);
 // Puts the rider on a path start point, facing along it, and resets its state.
 void cRider::putAtStartpoint(int index, tPathStartType type)
 {
-    tPathStartpoint* start = D_004D33A0.getStartpoint(type, index);
+    tPathStartpoint* start = gPaths.getStartpoint(type, index);
     t4Vector position(start->Pos.x, start->Pos.y, start->Pos.z, 1.0f);
     t4Vector direction(start->Dir.x, start->Dir.y, start->Dir.z, 1.0f);
     RiderMetrix->evReset(true);
@@ -1511,7 +1511,7 @@ INCLUDE_ASM("ai/rider", getEventStartPos__6cRider);
 // a local plus "return" doesn't reproduce (it builds on the stack and copies with lq/sq).
 t4Vector cRider::getEventStartPos() return pos
 {
-    tPathStartpoint* start = D_004D33A0.getStartpoint(kPATH_START_Default, AIIndex);
+    tPathStartpoint* start = gPaths.getStartpoint(kPATH_START_Default, AIIndex);
     pos.x = start->Pos.x;
     pos.y = start->Pos.y;
     pos.z = start->Pos.z;
@@ -2023,32 +2023,32 @@ t4Vector cRider::GetNISEndPosition()
     case 0:
         break;
     case 1:
-        start = D_004D33A0.getStartpoint(kPATH_START_Default, AIIndex);
+        start = gPaths.getStartpoint(kPATH_START_Default, AIIndex);
         position = t4Vector(start->Pos, 1.0f);
         break;
     case 2:
-        start = D_004D33A0.getStartpoint(kPATH_START_Session, 0);
+        start = gPaths.getStartpoint(kPATH_START_Session, 0);
         position = t4Vector(start->Pos, 1.0f);
         break;
     case 3: {
         switch (SSXApp->Game->getSectionMan()->mBELocationID) {
         case kLOCATION_HUB_A ... kLOCATION_HUB_E:
-            start = D_004D33A0.getStartpoint(kPATH_START_Session, 0);
+            start = gPaths.getStartpoint(kPATH_START_Session, 0);
             position = t4Vector(start->Pos, 1.0f);
             break;
         case kLOCATION_ABC1 ... kLOCATION_EBC3:
-            start = D_004D33A0.getStartpoint(kPATH_START_Session, AIIndex);
+            start = gPaths.getStartpoint(kPATH_START_Session, AIIndex);
             position = t4Vector(start->Pos, 1.0f);
             break;
         default:
-            start = D_004D33A0.getStartpoint(kPATH_START_Session, 1);
+            start = gPaths.getStartpoint(kPATH_START_Session, 1);
             position = t4Vector(start->Pos, 1.0f);
             break;
         }
         break;
     }
     case 4:
-        start = D_004D33A0.getStartpoint(kPATH_START_Session, AIIndex);
+        start = gPaths.getStartpoint(kPATH_START_Session, AIIndex);
         lift = 2999.9426f;
         position = t4Vector(start->Pos, 1.0f);
         break;

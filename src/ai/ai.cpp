@@ -562,8 +562,8 @@ INCLUDE_ASM("ai/ai", swaploadPathFile__3cAIPCc);
 // Replaces the loaded paths and restarts every rider on them.
 void cAI::swaploadPathFile(const char* filename)
 {
-    D_004D33A0.purgePaths();
-    D_004D33A0.loadPaths(filename);
+    gPaths.purgePaths();
+    gPaths.loadPaths(filename);
     for (int i = 0; i < NumberOfRidersAllocated; i++) {
         Riders[i]->initPath(false);
     }
@@ -593,8 +593,8 @@ bool cAI::swaploadInjectedPathFile(unsigned int worldSectionID, unsigned int fil
         return false;
     }
     if (section < kLOCATION_DEBUG) {
-        D_004D33A0.purgePaths();
-        D_004D33A0.loadInjectedPaths(data);
+        gPaths.purgePaths();
+        gPaths.loadInjectedPaths(data);
         if (SSXApp->getGame()->getAI()) {
             for (int i = 0; i < NumberOfRidersAllocated; i++) {
                 Riders[i]->initPath(false);
@@ -612,7 +612,7 @@ INCLUDE_ASM("ai/ai", removeInjectedFile__3cAIUi);
 void cAI::removeInjectedFile(unsigned int worldSectionID)
 {
     if (SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(worldSectionID) < kLOCATION_DEBUG) {
-        D_004D33A0.removeInjectedPathFile();
+        gPaths.removeInjectedPathFile();
     }
 }
 #endif
@@ -621,7 +621,7 @@ INCLUDE_ASM("ai/ai", isPathFileLoaded__3cAI);
 #ifdef SKIP_ASM
 bool cAI::isPathFileLoaded()
 {
-    return D_004D33A0.isPathfileLoaded();
+    return gPaths.isPathfileLoaded();
 }
 #endif
 
@@ -646,9 +646,9 @@ INCLUDE_ASM("ai/ai", teleportRiderToEnd__3cAIi);
 // that has one.
 void cAI::teleportRiderToEnd(int index)
 {
-    int numPaths = D_004D33A0.NumTrackPaths;
+    int numPaths = gPaths.NumTrackPaths;
     for (int i = 0; i < numPaths; i++) {
-        cTrackPath* path = D_004D33A0.getTrackPath(i);
+        cTrackPath* path = gPaths.getTrackPath(i);
         float finish = path->getFinishLineParam();
         if (finish != -1.0f) {
             float start = finish - 1000.0f;
@@ -681,9 +681,9 @@ INCLUDE_ASM("ai/ai", teleportRiderToEndInPosition__3cAIi);
 // Lines the riders up before the finish line, 1000 units apart, the first one furthest back.
 void cAI::teleportRiderToEndInPosition(int position)
 {
-    int numPaths = D_004D33A0.NumTrackPaths;
+    int numPaths = gPaths.NumTrackPaths;
     for (int i = 0; i < numPaths; i++) {
-        cTrackPath* path = D_004D33A0.getTrackPath(i);
+        cTrackPath* path = gPaths.getTrackPath(i);
         float finish = path->getFinishLineParam();
         if (finish != -1.0f) {
             for (int j = 0; j < NumberOfRidersAllocated; j++) {

@@ -11930,6 +11930,7 @@ GMrandom = 0x004C9548;
 _7cfm_sav$FE_HUD_Mission_kMissionStatusCompleteColour = 0x004D1B28; // size:0x10 main/aivisualeffectsmenu's copy (cfm_sav.h file static)
 _7cfm_sav$FE_HUD_Trick_kLandRepeatTrickPointColourPeak = 0x004D1C08; // size:0x10 main/aivisualeffectsmenu's copy (cfm_sav.h file static)
 _7cfm_sav$FE_HUD_Trick_kTrickMultAnimColour = 0x004D1C68; // size:0x10 main/aivisualeffectsmenu's copy (cfm_sav.h file static)
+gPaths = 0x004D33A0;
 _10cAvalanche$m_activeNodes = 0x004EE770; // size:0xBC00
 _15cRenderStateMan$m_state = 0x004FA370; // size:0x780
 gChanCache = 0x004FE7A0; // size:0xC0

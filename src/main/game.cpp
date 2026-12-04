@@ -490,7 +490,7 @@ void cGame::purge()
     delete SkyBox;
     delete FogMan;
     delete LensFxMan;
-    D_004D33A0.purgePaths();
+    gPaths.purgePaths();
     BXNash->purgeTheAIFwdDiffCache();
     delete MenuSys;
     TheBucketMan.mergeBucket(1);

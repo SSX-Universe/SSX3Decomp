@@ -2102,7 +2102,7 @@ bool cOVState_MAP::onGainTransition(bool gained)
         if (SSXApp->getGame() != 0) {
             t4Vector position = SSXApp->getGame()->getAI()->getRider(0)->getPosition();
             t3Vector point(position.x, position.y, position.z);
-            int nearest = D_004D33A0.getNearestSessionPoint(point);
+            int nearest = gPaths.getNearestSessionPoint(point);
             if (nearest == 0) {
                 nearest = 1;
             }
@@ -2475,8 +2475,8 @@ void cOVState_MAP::setupLocalSessionList()
     t3Vector mapPos;
     mpMap->getPosition(mapPos);
     for (int i = 0; i < mSessionPointsOnPic; i++) {
-        if (D_004D33A0.isStartpoint(kPATH_START_Session, i + 1)) {
-            t3Vector pos = D_004D33A0.getStartpoint(kPATH_START_Session, i + 1)->Pos;
+        if (gPaths.isStartpoint(kPATH_START_Session, i + 1)) {
+            t3Vector pos = gPaths.getStartpoint(kPATH_START_Session, i + 1)->Pos;
             tBEPictureDB picture = mission->getPictureDBRecord(race->getLocation()->locationID);
             float u = (pos.x - picture.world_topleft_x) / (picture.world_bottomright_x - picture.world_topleft_x);
             if (u < 0.0f) {
