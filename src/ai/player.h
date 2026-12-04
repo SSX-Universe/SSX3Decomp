@@ -25,6 +25,11 @@ public:
     // Unnamed (see docs/unnamed_symbols.md): which Trick1-15 or UberGrind1-4 input is on, counted from 0, or -1.
     int func_001276F0();
     int func_00127848();
+    void setInput(cInput* input, cPadDevice* pad) // PSP name
+    {
+        Input = input;
+        Pad = pad;
+    }
 
     /* 0xDF0 */ cInput* Input; // PSP 0x1870
     /* 0xDF4 */ cPadDevice* Pad; // PSP 0x1874
@@ -36,6 +41,8 @@ public:
 
 // A rider run by a mission (PSP name); no members of its own are declared.
 class cMissionRider : public cPlayer {
+public:
+    cMissionRider() {}
 };
 
 #endif /* AI_PLAYER_H */
