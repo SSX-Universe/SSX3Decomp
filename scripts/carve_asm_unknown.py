@@ -41,6 +41,7 @@ LIB_SEGMENTS = {
     0x2F0088, 0x2F0C68,  # DirtySock platform/time, tag users
     0x2F4B18,  # NetConn (DirtySock)
     0x2F6478, 0x2F6910,  # ProtoAries (DirtySock)
+    0x2FC300,  # llSFIO tail, Checksum, CryptXOR, TagFile (Burnout 3 symbols)
     0x32E320, 0x32F0B8, 0x32F0C8, 0x32F310, 0x32F320,  # RCMP / PS2_SONY_CODEC_INTERNAL (C++)
 }
 
@@ -103,7 +104,7 @@ def main():
         for k in range(1, len(funcs)):
             text = funcs[k][2]
             used_l = set(re.findall(r"\.L[0-9A-F]+", text))
-            defined = set(re.findall(r"^(\.L[0-9A-F]+):", text, re.M))
+            defined = set(re.findall(r"^\s*(?:jlabel\s+)?(\.L[0-9A-F]+):?\s*$", text, re.M))
             joined[k] = bool(used_l - defined)
         for k, (addr, sym, _) in enumerate(funcs):
             if joined[k]:

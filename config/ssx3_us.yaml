@@ -5341,62 +5341,28 @@ segments:
       - [0x2f7ba0, c, _UnknownLib/func_003F6BA0]  # needs to be sorted
       - [0x2f7c10, c, _UnknownLib/func_003F6C10]  # needs to be sorted
       - [0x2f7c40, c, _UnknownLib/func_003F6C40]  # needs to be sorted
-      - [0x2f7c50, c, _UnknownLib/func_003F6C50]  # needs to be sorted
-      - [0x2f7c60, c, _UnknownLib/func_003F6C60]  # needs to be sorted
-      - [0x2f7c70, c, _UnknownLib/func_003F6C70]  # needs to be sorted
-      - [0x2f7d98, c, _UnknownLib/func_003F6D98]  # needs to be sorted
-      - [0x2f7dc8, c, _UnknownLib/func_003F6DC8]  # needs to be sorted
-      - [0x2f7e70, c, _UnknownLib/func_003F6E70]  # needs to be sorted
-      - [0x2f7e98, c, _UnknownLib/func_003F6E98]  # needs to be sorted
-      - [0x2f7ee0, c, _UnknownLib/func_003F6EE0]  # needs to be sorted
-      - [0x2f7f68, c, _UnknownLib/func_003F6F68]  # needs to be sorted
-      - [0x2f81b8, c, _UnknownLib/func_003F71B8]  # needs to be sorted
-      - [0x2f81f8, c, _UnknownLib/func_003F71F8]  # needs to be sorted
-      - [0x2f8218, c, _UnknownLib/func_003F7218]  # needs to be sorted
-      - [0x2f82c8, c, _UnknownLib/func_003F72C8]  # needs to be sorted
-      - [0x2f82f8, c, _UnknownLib/func_003F72F8]  # needs to be sorted
-      - [0x2f8328, c, _UnknownLib/func_003F7328]  # needs to be sorted
-      - [0x2f83a8, c, _UnknownLib/func_003F73A8]  # needs to be sorted
-      - [0x2f83f0, c, _UnknownLib/func_003F73F0]  # needs to be sorted
-      - [0x2f8438, c, _UnknownLib/func_003F7438]  # needs to be sorted
-      - [0x2f8478, c, _UnknownLib/func_003F7478]  # needs to be sorted
-      - [0x2f8528, c, _UnknownLib/func_003F7528]  # needs to be sorted
-      - [0x2f85d8, c, _UnknownLib/func_003F75D8]  # needs to be sorted
-      - [0x2f8658, c, _UnknownLib/func_003F7658]  # needs to be sorted
-      - [0x2f86d8, c, _UnknownLib/func_003F76D8]  # needs to be sorted
-      - [0x2f8708, c, _UnknownLib/func_003F7708]  # needs to be sorted
-      - [0x2f87f0, c, _UnknownLib/func_003F77F0]  # needs to be sorted
-      - [0x2f87f8, c, _UnknownLib/func_003F77F8]  # needs to be sorted
-      - [0x2f8820, c, _UnknownLib/func_003F7820]  # needs to be sorted
-      - [0x2f8840, c, _UnknownLib/func_003F7840]  # needs to be sorted
-      - [0x2f8890, c, _UnknownLib/func_003F7890]  # needs to be sorted
-      - [0x2f88e0, c, _UnknownLib/func_003F78E0]  # needs to be sorted
-      - [0x2f8900, c, _UnknownLib/func_003F7900]  # needs to be sorted
-      - [0x2f8920, c, _UnknownLib/func_003F7920]  # needs to be sorted
-      - [0x2f8958, c, _UnknownLib/func_003F7958]  # needs to be sorted
-      - [0x2f8990, c, _UnknownLib/func_003F7990]  # needs to be sorted
-      - [0x2f8a30, c, _UnknownLib/func_003F7A30]  # needs to be sorted
-      - [0x2f8a60, c, _UnknownLib/func_003F7A60]  # needs to be sorted
-      - [0x2f8bd0, c, _UnknownLib/func_003F7BD0]  # needs to be sorted
-      - [0x2f8c00, c, _UnknownLib/func_003F7C00]  # needs to be sorted
-      - [0x2f8d98, c, _UnknownLib/func_003F7D98]  # needs to be sorted
-      - [0x2f8de0, c, _UnknownLib/func_003F7DE0]  # needs to be sorted
-      - [0x2f8e90, c, _UnknownLib/func_003F7E90]  # needs to be sorted
-      - [0x2f8ee0, c, _UnknownLib/func_003F7EE0]  # needs to be sorted
-      - [0x2f8f18, c, _UnknownLib/func_003F7F18]  # needs to be sorted
-      - [0x2f8f48, c, _UnknownLib/func_003F7F48]  # needs to be sorted
-      - [0x2f9000, c, _UnknownLib/func_003F8000]  # needs to be sorted
-      - [0x2f9048, c, _UnknownLib/func_003F8048]  # needs to be sorted
-      - [0x2f90c0, c, _UnknownLib/func_003F80C0]  # needs to be sorted
-      - [0x2f90e0, c, _UnknownLib/func_003F80E0]  # needs to be sorted
-      - [0x2f9178, c, _UnknownLib/func_003F8178]  # needs to be sorted
-      - [0x2f9200, c, _UnknownLib/func_003F8200]  # needs to be sorted
-      - [0x2f9218, c, _UnknownLib/func_003F8218]  # needs to be sorted
-      - [0x2f9230, c, _UnknownLib/func_003F8230]  # needs to be sorted
-      - [0x2f9258, c, _UnknownLib/func_003F8258]  # needs to be sorted
+      - [0x2f7c50, c, sharedlogin/sharedlogin]
+      - [0x2f9258, c, sharedlogin/llsharedlogin]
       - [0x2f9550, c, sharedfileio/sharedfileio]
       - [0x2fb708, c, sharedfileio/llsharedfileio]
-      - [0x2fc300, asm]
+      - [0x2fc318, c, checksum/checksumcrc32]
+      - [0x2fc5f8, c, crypt/cryptxor]
+      - [0x2fc810, c, tagfile/tagfile]
+      - [0x2fdfd8, c, _UnknownLib/func_003FCFD8]  # needs to be sorted
+      - [0x2fe0d8, c, _UnknownLib/func_003FD0D8]  # needs to be sorted
+      - [0x2fe100, c, _UnknownLib/func_003FD100]  # needs to be sorted
+      - [0x2fe128, c, _UnknownLib/func_003FD128]  # needs to be sorted
+      - [0x2fe150, c, _UnknownLib/func_003FD150]  # needs to be sorted
+      - [0x2fe1d8, c, _UnknownLib/func_003FD1D8]  # needs to be sorted
+      - [0x2fe1f0, c, _UnknownLib/func_003FD1F0]  # needs to be sorted
+      - [0x2fe210, c, _UnknownLib/func_003FD210]  # needs to be sorted
+      - [0x2fe2b8, c, _UnknownLib/func_003FD2B8]  # needs to be sorted
+      - [0x2fe2f8, c, _UnknownLib/func_003FD2F8]  # needs to be sorted
+      - [0x2fe558, c, _UnknownLib/func_003FD558]  # needs to be sorted
+      - [0x2fe660, c, _UnknownLib/func_003FD660]  # needs to be sorted
+      - [0x2fe6e0, c, _UnknownLib/func_003FD6E0]  # needs to be sorted
+      - [0x2fe758, c, _UnknownLib/func_003FD758]  # needs to be sorted
+      - [0x2fe810, c, _UnknownLib/func_003FD810]  # needs to be sorted
       - [0x2fe908, cpp, _Unknown/func_003FD908]  # needs to be sorted
       - [0x2fe910, asm, sce/libgraph/graph001]
       - [0x2feab0, asm, sce/libgraph/graph002]

@@ -3,6 +3,8 @@
 
 #include "common.h"
 #include "dirtysock.h"
+#include "sharedfileio.h"
+#include "sharedlogin.h"
 
 // Library routines (still asm); no confirmed names.
 struct tUnknownLoginState;

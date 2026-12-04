@@ -62,12 +62,21 @@ same size or slightly smaller.
 
 | PS2 range | B3 object | Unit |
 |---|---|---|
-| 0x3F6C50-0x3F8258 | libSharedLogin.a `/21` (`_SLoginStaticDataStartup` .. `SLoginFileSizeExpectedGet`) | not split yet |
-| 0x3F8258 | libSharedLogin.a `/0` (`LLSLoginSystemDataSetup`, 0x2F8 in both) | not split yet |
+| 0x3F6C50-0x3F8258 | libSharedLogin.a `/21` (`_SLoginStaticDataStartup` .. `SLoginFileSizeExpectedGet`) | `sharedlogin/sharedlogin` |
+| 0x3F8258 | libSharedLogin.a `/0` (`LLSLoginSystemDataSetup`, 0x2F8 in both) | `sharedlogin/llsharedlogin` |
 | 0x3F8550-0x3FA708 | libSharedFileIO.a `/0` (`SFIOGetFirstDevice` .. `SFIOGetReservedSize`) | `sharedfileio/sharedfileio` |
-| 0x3FA708-0x3FB300+ | libSharedFileIO.a `/20` (`llSFIO*`) | `sharedfileio/llsharedfileio` |
+| 0x3FA708-0x3FB318 | libSharedFileIO.a `/20` (`llSFIO*`) | `sharedfileio/llsharedfileio` |
+| 0x3FB318-0x3FB5F8 | libChecksum.a `/0` (`_ChecksumCRC32_*`) | `checksum/checksumcrc32` |
+| 0x3FB5F8-0x3FB810 | libCrypt.a `CryptXOR.c.obj` | `crypt/cryptxor` |
+| 0x3FB810-0x3FCFD8 | libTagFile.a `TagFile.c.obj` | `tagfile/tagfile` |
 
-The B3 archive keeps long member names in its `//` table, so only offsets survive. Offset `/20` means the
-first name is 18 characters long, which fits `SharedFileIO.c.obj`. The `llSFIO` object's file name is a
-guess. `llSFIOGetReservedSize` and `llSFIOValidateSystemData` sit in the asm segment at 0x3FB300 and still need
-to be carved. B3's `libTagFile.a` does not line up with 0x3F5D88-0x3F6C40.
+The B3 archives keep long member names in their `//` table, so only offsets survive. An offset is the length
+of the names before it plus two (`/` and a newline). SharedFileIO's `/20` means its first object's name has 18
+characters, which fits `SharedFileIO.c.obj`. SharedLogin's `/21` means 19 characters, which fits
+`llSharedLogin.c.obj`. The other file names (`llsharedfileio`, `checksumcrc32`) are guesses in the same style.
+0x3FCFD8-0x3FD908 (about 15 functions) after TagFile matches nothing in B3.
+
+The globals have no B3 symbols; their names are ours: `_SFIOState` and `_SFIOCallbacks` (0x4A4BD8/0x4A4BDC),
+`_SLoginStaticStarted` and `_SLoginDynamicData` (0x4A4BC0/0x4A4BC4). The callback struct's offsets (include/
+sharedfileio.h) follow B3's `CB3SFIOCallbacks` members in reverse address order, starting at +4: the
+Recover functions call +0x14 (UnMount), +0x1C (Close) and +0x38 (Flush).

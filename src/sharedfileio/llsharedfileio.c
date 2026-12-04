@@ -20,3 +20,7 @@ INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOEnableSharing);
 #ifdef SKIP_ASM
 void llSFIOEnableSharing(void) {}
 #endif
+
+INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOGetReservedSize);
+
+INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOValidateSystemData);
