@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,582 | 63.43% |
-| Partial | 389 | 2.57% |
-| Not started | 5,136 | 34.00% |
+| Matching | 9,583 | 63.43% |
+| Partial | 393 | 2.60% |
+| Not started | 5,131 | 33.96% |
 | **Total** | **15,107** | |
 
-Code matched: 1,706,044 of 3,333,484 bytes (51.18%).
+Code matched: 1,706,444 of 3,333,484 bytes (51.19%).
 
 ## Per-file summary
 
@@ -99,6 +99,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
 | `main/gamestate` | 35 | 0 | 0 | 35 |
+| `sharedfileio/sharedfileio` | 17 | 18 | 13 | 48 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/ferider` | 29 | 5 | 0 | 34 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
@@ -113,7 +114,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
-| `sharedfileio/sharedfileio` | 16 | 14 | 18 | 48 |
 | `sharedlogin/sharedlogin` | 30 | 0 | 22 | 52 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
@@ -36222,7 +36222,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/sharedfileio`
 
-16 matching, 14 partial, 18 not started (48 total)
+17 matching, 18 partial, 13 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36232,11 +36232,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOGetStorageMediaInfo` | Matching | 99.98% | 176 |
 | `SFIOShutdown` | Matching | 99.89% | 184 |
 | `SFIOSetLastError` | Matching | 99.88% | 32 |
+| `SFIOProcess` | Matching | 98.90% | 400 |
 | `SFIOSetSystemData` | Matching | 98.58% | 288 |
 | `SFIOReadStart` | Partial | 98.50% | 320 |
 | `SFIOWriteStart` | Partial | 98.50% | 320 |
 | `SFIOCloseStart` | Matching | 98.47% | 272 |
 | `SFIOGetDeviceInformation` | Matching | 96.43% | 112 |
+| `SFIODeleteStart` | Partial | 95.29% | 384 |
+| `SFIOOpenStart` | Partial | 95.29% | 384 |
 | `SFIOGetLastDevice` | Matching | 92.86% | 56 |
 | `SFIORecoverUnMountStart` | Partial | 91.61% | 72 |
 | `_SFIOValidateSeekReadWrite` | Partial | 88.94% | 136 |
@@ -36248,6 +36251,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_SFIOValidateClose` | Partial | 84.33% | 96 |
 | `SFIORecoverFlushStart` | Partial | 83.89% | 72 |
 | `SFIORecoverCloseStart` | Partial | 83.89% | 72 |
+| `SFIOCreateStart` | Partial | 83.50% | 416 |
 | `_SFIOValidateFind` | Partial | 79.11% | 72 |
 | `SFIOSeekStart` | Partial | 79.04% | 376 |
 | `SFIOGetNumDevices` | Partial | 77.86% | 56 |
@@ -36256,6 +36260,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOIsInitialized` | Matching | 74.75% | 16 |
 | `_SFIOValidateMount` | Partial | 73.14% | 56 |
 | `_SFIOValidateGetFreeEntry` | Partial | 73.14% | 56 |
+| `SFIOGetNextDevice` | Partial | 0.00% | 248 |
 
 ### `sharedlogin/llsharedlogin`
 

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "sharedfileio.h"
+#include <string.h>
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetFirstDevice);
 #ifdef SKIP_ASM
@@ -32,6 +33,30 @@ int SFIOGetLastDevice(unsigned short devices)
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetNextDevice);
+#ifdef SKIP_ASM
+// Not matching: the search loops compile differently, see docs/problematic_functions.md
+// direction 0 finds the next device after the current one, 1 the one before; -1 when there is none.
+int SFIOGetNextDevice(unsigned short devices, int direction)
+{
+    short device = *(short*)&_SFIOState->file.device;
+
+    if (direction == 0) {
+        device++;
+        while (device < 8 && !((devices >> device) & 1)) {
+            device++;
+        }
+        return device < 8 ? device : -1;
+    }
+    if (direction == 1) {
+        device--;
+        while (device >= 0 && !((devices >> device) & 1)) {
+            device--;
+        }
+        return device > -1 ? device : -1;
+    }
+    return 18;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetNumDevices);
 #ifdef SKIP_ASM
@@ -316,10 +341,169 @@ int SFIOGetStorageMediaInfo(SFIOFileT* info)
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIODeleteStart);
+#ifdef SKIP_ASM
+// 95.3%: register allocation and store placement differ, see docs/problematic_functions.md
+int SFIODeleteStart(const char* name, int device, int selection)
+{
+    int found;
+    int state;
+
+    if (!SFIOIsInitialized()) {
+        return 2;
+    }
+    if (name == 0) {
+        return 12;
+    }
+    if ((unsigned int)(device + 1) >= 9) {
+        return 9;
+    }
+    if (device != -1 && !(_SFIOCallbacks->devices & (unsigned short)(1 << device))) {
+        return 11;
+    }
+    if (_SFIOState->state != 0) {
+        return 13;
+    }
+    memset(&_SFIOState->file, 0, sizeof(SFIOFileT));
+    if (device == -1) {
+        if (SFIOGetNumDevices(_SFIOCallbacks->devices) == 1) {
+            found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+            state = 5;
+        } else {
+            if (selection == 0) {
+                found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+            } else if (selection == 1) {
+                found = SFIOGetLastDevice(_SFIOCallbacks->devices);
+            } else {
+                return 12;
+            }
+            state = 2;
+        }
+        _SFIOState->file.device = found;
+        _SFIOState->state = state;
+    } else {
+        _SFIOState->file.device = device;
+        _SFIOState->state = 5;
+    }
+    SFIOSetLastError(0);
+    strcpy(_SFIOState->file.name, name);
+    _SFIOState->unk6C = selection;
+    llSFIOEnableSharing(1);
+    _SFIOCallbacks->mount(_SFIOState->file.device);
+    _SFIOState->action = 1;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOCreateStart);
+#ifdef SKIP_ASM
+// 83.5%: register allocation and store placement differ, see docs/problematic_functions.md
+int SFIOCreateStart(const char* name, int device, int selection)
+{
+    int found;
+    int state;
+
+    if (!SFIOIsInitialized()) {
+        return 2;
+    }
+    if (name == 0) {
+        return 12;
+    }
+    if (strlen(name) >= sizeof(_SFIOState->file.name)) {
+        return 12;
+    }
+    if ((unsigned int)(device + 1) >= 9) {
+        return 9;
+    }
+    if (device != -1 && !(_SFIOCallbacks->devices & (unsigned short)(1 << device))) {
+        return 11;
+    }
+    if (_SFIOState->state != 0) {
+        return 13;
+    }
+    memset(&_SFIOState->file, 0, sizeof(SFIOFileT));
+    if (device == -1) {
+        if (SFIOGetNumDevices(_SFIOCallbacks->devices) == 1) {
+            found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+            state = 4;
+        } else {
+            if (selection == 0) {
+                found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+            } else if (selection == 1) {
+                found = SFIOGetLastDevice(_SFIOCallbacks->devices);
+            } else {
+                return 12;
+            }
+            state = 1;
+        }
+        _SFIOState->file.device = found;
+        _SFIOState->state = state;
+    } else {
+        _SFIOState->file.device = device;
+        _SFIOState->state = 4;
+    }
+    SFIOSetLastError(0);
+    strcpy(_SFIOState->file.name, name);
+    _SFIOState->unk6C = selection;
+    llSFIOEnableSharing(1);
+    _SFIOCallbacks->mount(_SFIOState->file.device);
+    _SFIOState->action = 1;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOOpenStart);
+#ifdef SKIP_ASM
+// 95.3%: register allocation and store placement differ, see docs/problematic_functions.md
+int SFIOOpenStart(const char* name, int device, int selection)
+{
+    int found;
+    int state;
+
+    if (!SFIOIsInitialized()) {
+        return 2;
+    }
+    if (name == 0) {
+        return 12;
+    }
+    if ((unsigned int)(device + 1) >= 9) {
+        return 9;
+    }
+    if (device != -1 && !(_SFIOCallbacks->devices & (unsigned short)(1 << device))) {
+        return 11;
+    }
+    if (_SFIOState->state != 0) {
+        return 13;
+    }
+    memset(&_SFIOState->file, 0, sizeof(SFIOFileT));
+    if (device == -1) {
+        if (SFIOGetNumDevices(_SFIOCallbacks->devices) == 1) {
+            found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+            state = 6;
+        } else {
+            if (selection == 0) {
+                found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+            } else if (selection == 1) {
+                found = SFIOGetLastDevice(_SFIOCallbacks->devices);
+            } else {
+                return 12;
+            }
+            state = 3;
+        }
+        _SFIOState->file.device = found;
+        _SFIOState->state = state;
+    } else {
+        _SFIOState->file.device = device;
+        _SFIOState->state = 6;
+    }
+    SFIOSetLastError(0);
+    strcpy(_SFIOState->file.name, name);
+    _SFIOState->unk6C = selection;
+    llSFIOEnableSharing(1);
+    _SFIOCallbacks->mount(_SFIOState->file.device);
+    _SFIOState->action = 1;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOCloseStart);
 #ifdef SKIP_ASM
@@ -421,6 +605,54 @@ int SFIOWriteStart(const SFIOFileT* file, const void* data, unsigned int size)
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOProcess);
+#ifdef SKIP_ASM
+int SFIOProcess(int* state, unsigned int* size)
+{
+    int error;
+    int done;
+    int current;
+
+    if (!SFIOIsInitialized()) {
+        return 2;
+    }
+    if (_SFIOCallbacks->process == 0) {
+        return 13;
+    }
+    if (state == 0) {
+        return 12;
+    }
+    if (size == 0) {
+        return 12;
+    }
+    error = _SFIOCallbacks->process(state, (int*)size);
+    if (*state == 0 && _SFIOState->state != 0) {
+        return 15;
+    }
+    done = *state;
+    if (done != 2) {
+        return error;
+    }
+    error = _SFIOCallbacks->validateFuncs[_SFIOState->action](error, 2, *size);
+    if (error == 10) {
+        _SFIOState->state = 0;
+        _SFIOState->action = 0;
+        return error;
+    }
+    if (error == 16) {
+        return error;
+    }
+    error = _SFIOCallbacks->processFuncs[_SFIOState->state](error, state, size);
+    if (*state == done) {
+        current = _SFIOState->state;
+        if (current == 5 || current == 2 || current == 7 || current == 11 || current == 12 || current == 13) {
+            llSFIOEnableSharing(0);
+        }
+        _SFIOState->state = 0;
+        _SFIOState->action = 0;
+    }
+    return error;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetDeviceInformation);
 #ifdef SKIP_ASM

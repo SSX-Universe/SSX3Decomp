@@ -89,7 +89,7 @@ void llSFIOGetSignatureMethod(const void** method)
 
 INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOEnableSharing);
 #ifdef SKIP_ASM
-void llSFIOEnableSharing(void) {}
+void llSFIOEnableSharing(int enable) {}
 #endif
 
 INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOGetReservedSize);
