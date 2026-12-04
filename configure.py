@@ -66,6 +66,29 @@ COMMON_CFLAGS = f"-O2 {VERSION_DEFINE}"
 COMMON_CXXFLAGS = "-fno-exceptions -fforce-addr"
 
 COMPILE_C_RULE = f"{CC_DIR}/bin/ee-gcc2953.exe -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} $in"
+
+# One library was built with an older SN compiler, ee-gcc 2.95.3 build 1.14: its non-leaf functions save $ra with
+# sq/lq (docs/notes/compiler_versions.md). C units starting inside OLD_CC_RANGES compile their objdiff object
+# (obj/current) with it. The linked build only assembles INCLUDE_ASM, so it doesn't care. Fetched from decomp.me
+# on first configure, like scripts/setup.sh does.
+CC114_DIR = f"{TOOLS_DIR}/cc/eegcc-2.95.3-V1.14"
+CC114_URL = "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.95.3-114.tar.gz"
+OLD_CC_RANGES = [(0x003D6498, 0x003DB9D8)]
+if not os.path.isdir(CC114_DIR):
+    import tarfile, tempfile, urllib.request
+    print(f"Downloading SN ee-gcc 2.95.3 build 1.14 to {CC114_DIR}...")
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = os.path.join(tmp, "ee-gcc2.95.3-114.tar.gz")
+        urllib.request.urlretrieve(CC114_URL, archive)
+        os.makedirs(CC114_DIR)
+        with tarfile.open(archive) as tar:
+            tar.extractall(CC114_DIR)
+COMPILE_C114_RULE = f"{CC114_DIR}/bin/ee-gcc.exe -c {COMMON_INCLUDES} -B{CC114_DIR}/lib/gcc-lib/ee/2.95.3/ {COMMON_CFLAGS} $in"
+
+
+def uses_old_cc(seg) -> bool:
+    start = getattr(seg, "vram_start", None)
+    return start is not None and any(lo <= start < hi for lo, hi in OLD_CC_RANGES)
 COMPILE_CXX_RULE = f"{CC_DIR}/bin/ee-gcc2953.exe -xc++ -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} {COMMON_CXXFLAGS} $in"
 
 CATEGORY_MAP = {
@@ -360,6 +383,12 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         command=f"{COMPILE_C_RULE} $cflags -o $out && {cross}strip $out -N dummy-symbol-name",
     )
 
+    ninja.rule(
+        "cc_ee_as_114",
+        description="cc (SN 1.14) $in",
+        command=f"{COMPILE_C114_RULE} $cflags -o $out && {cross}strip $out -N dummy-symbol-name",
+    )
+
     # INCLUDE_ASM code is assembled with binutils: EE GCC's own assembler wrongly pads loops in it
     # whose first instructions carry a relocation (its R5900 short-loop workaround).
     ninja.rule(
@@ -442,7 +471,8 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if dual_objects:
                 t = build(entry.object_path, entry.src_paths, "cc", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cc_ee_as", out_dir=f"{BUILD_DIR}obj/current",
+                build(entry.object_path, entry.src_paths, "cc_ee_as_114" if uses_old_cc(seg) else "cc_ee_as",
+                      out_dir=f"{BUILD_DIR}obj/current",
                       extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
                     link_copy(entry, t)

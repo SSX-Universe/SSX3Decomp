@@ -170,5 +170,10 @@ driver's own assembler (`ee-gcc -c`):
 | ee-gcc 3.2-ee-030926 / 3.2-ee-040921 (Sony) | `sd`/`ld` | differs | not tried |
 
 So this block was built with SN ee-gcc 2.95.3 build 1.14, the rest of the game and EA's libraries with 1.36.
-Decompiling it needs a per-unit compiler in configure.py (build 1.14 for these units). Until that exists,
-leave the block as asm; its leaf functions (no `$ra` save) match with either compiler.
+
+**Set up (2026-12-05):** the block's 109 units live in `src/_UnknownLib/sn114lib/`. configure.py builds the objdiff
+object of every C unit that starts inside `OLD_CC_RANGES` (0x3D6498-0x3DB9D8) with build 1.14
+(`tools/cc/eegcc-2.95.3-V1.14`, fetched from decomp.me on first configure; rule `cc_ee_as_114`), so these
+functions decompile like any other C unit. Units that move into named files keep the compiler, because the rule
+goes by address. Whether the block is one source file or several isn't known yet; merge the units once file
+boundaries are found (static helpers, data layout, a July 17 or other match).

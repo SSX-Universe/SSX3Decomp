@@ -30,3 +30,9 @@ tar -xzf /tmp/eegcc_2.95.3_sn_v1.36.tar.gz -C $TOP/tools/cc/eegcc-2.95.3-V1.36
 
 echo "Removing temporary files..."
 rm "/tmp/eegcc_2.95.3_sn_v1.36.tar.gz"
+
+# SN build 1.14, for the one library built with it (configure.py also fetches it if missing)
+download "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.95.3-114.tar.gz"
+mkdir $TOP/tools/cc/eegcc-2.95.3-V1.14
+tar -xzf /tmp/ee-gcc2.95.3-114.tar.gz -C $TOP/tools/cc/eegcc-2.95.3-V1.14
+rm "/tmp/ee-gcc2.95.3-114.tar.gz"

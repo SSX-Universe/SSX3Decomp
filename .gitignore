@@ -25,6 +25,7 @@ config/undefined_syms_auto.txt
 /disc_*
 tools/cc/eegcc-2.95.3-V1.36
 tools/cc/eegcc-2.95.3-V1.36-vecmark
+tools/cc/eegcc-2.95.3-V1.14
 tools/objdiff
 
 /venv
