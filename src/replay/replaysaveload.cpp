@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "frameptr.h"
+#pragma implementation "frame.h"
 #endif
 #include "bx/memman.h"
 #include "realmem.h"
@@ -375,7 +376,10 @@ INCLUDE_ASM("replay/replaysaveload", func_002718E8);
 // config/static_inits.txt (scripts/rename_static_init.py).
 #endif
 
-INCLUDE_ASM("replay/replaysaveload", func_002721D0);
+INCLUDE_ASM("replay/replaysaveload", _$_15cReplayFramePtr);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in replay/frameptr.h (#pragma implementation).
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", clearBlock__15cReplayFramePtr);
 #ifdef SKIP_ASM
@@ -422,11 +426,20 @@ int cReplayFramePtr::func_00272240()
 }
 #endif
 
-INCLUDE_ASM("replay/replaysaveload", func_00272248);
+INCLUDE_ASM("replay/replaysaveload", func_00272248__7tNumObji);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in replay/frameptr.h (#pragma implementation).
+#endif
 
-INCLUDE_ASM("replay/replaysaveload", func_00272250);
+INCLUDE_ASM("replay/replaysaveload", func_00272250__7tNumObji);
+#ifdef SKIP_ASM
+// The out-of-line copy of the inline in replay/frameptr.h (#pragma implementation).
+#endif
 
-INCLUDE_ASM("replay/replaysaveload", func_00272258);
+INCLUDE_ASM("replay/replaysaveload", _$_12cReplayFrame);
+#ifdef SKIP_ASM
+// Inline in replay/frame.h, emitted with cReplayFrame's vtable (retail 0x0048185C, in this file's data).
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", reset__16cReplayHighlight);
 #ifdef SKIP_ASM

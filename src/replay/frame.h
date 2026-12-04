@@ -1,6 +1,10 @@
 #ifndef REPLAY_FRAME_H
 #define REPLAY_FRAME_H
 
+// Inline methods have out-of-line copies in replay/replaysaveload (#pragma implementation), with
+// cReplayFrame's vtable (retail ~cReplayFrame at 0x00272258).
+#pragma interface
+
 #include "common.h"
 #include "replay/frameptr.h"
 

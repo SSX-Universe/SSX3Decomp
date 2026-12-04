@@ -28,6 +28,9 @@ struct tNumObj {
         Count = 0;
         Flags = 0;
     }
+    // PS2-only inline setters (out-of-line copies in replay/replaysaveload; no PSP or July 17 names).
+    void func_00272248(int count) { Count = count; }
+    void func_00272250(int flags) { Flags = flags; }
 
     /* 0x0 */ int Count;
     /* 0x4 */ int Flags;
