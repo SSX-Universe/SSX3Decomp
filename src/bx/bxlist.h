@@ -9,9 +9,7 @@
 // the SGI STL's shape, with only the operations decompiled code uses: an unused word (the empty allocator) in front
 // of the sentinel node. _List_base::clear is out of line in retail.
 
-// The node allocation tag, "StlBlock". Retail has a copy of the string per unit; a literal in a shared-header
-// inline would add one to every object that includes it, so it is only declared (retail D_XXXXXXXX).
-extern const char gStlBlockTag[];
+// The node allocation tag is gStlBlockTag (bx/bxvector.h).
 
 template <class T>
 struct _List_node {

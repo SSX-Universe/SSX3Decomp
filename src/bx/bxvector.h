@@ -3,11 +3,16 @@
 
 #include "common.h"
 #include <string.h>
+#include "bx/memman.h"
 
 // The game's STL vector with BXAllocator. The names are the July 17 prototype's (its symbols have
 // vector<..., BXAllocator<...>>::_M_insert_aux). Only the operations decompiled code uses are written out, in the
 // SGI STL's shape: an unused word (the empty allocator) in front of the start, finish and end-of-storage
 // pointers. _M_insert_aux is out of line in retail (one _Unknown unit each).
+
+// The allocation tag, "StlBlock". Retail has a copy of the string per unit; a literal in a shared-header
+// inline would add one to every object that includes it, so it is only declared (retail D_XXXXXXXX).
+extern const char gStlBlockTag[];
 
 template <class T>
 class BXAllocator {
@@ -80,6 +85,14 @@ public:
     void clear() { erase(begin(), end()); }
     void _M_insert_aux(T* position, const T& value);
 
+    static T* _M_allocate(unsigned int count)
+    {
+        if (count == 1) {
+            return static_cast<T*>(operator new(sizeof(T), gStlBlockTag, 0x20000000, 0));
+        }
+        return static_cast<T*>(operator new[](count * sizeof(T), gStlBlockTag, 0x20000000, 0));
+    }
+
 private:
     static void construct(T* place, const T& value) { new (place) T(value); }
     // Element types are pointers, so this is a memmove.
@@ -88,6 +101,39 @@ private:
         memmove(result, first, (last - first) * sizeof(T));
         return result + (last - first);
     }
+    static T* copy_backward(T* first, T* last, T* result)
+    {
+        unsigned int n = last - first;
+        memmove(result - n, first, n * sizeof(T));
+        return result - n;
+    }
 };
+
+// SGI STL vector::_M_insert_aux: shift up in place when there is room, otherwise grow to twice the size (1 when
+// empty) and copy across.
+template <class T, class Alloc>
+void vector<T, Alloc>::_M_insert_aux(T* position, const T& value)
+{
+    if (this->_M_finish != this->_M_end_of_storage) {
+        construct(this->_M_finish, *(this->_M_finish - 1));
+        ++this->_M_finish;
+        T copyValue = value;
+        copy_backward(position, this->_M_finish - 2, this->_M_finish - 1);
+        *position = copyValue;
+    } else {
+        const unsigned int oldSize = size();
+        const unsigned int len = oldSize != 0 ? 2 * oldSize : 1;
+        T* newStart = _M_allocate(len);
+        T* newFinish = newStart;
+        newFinish = copy(this->_M_start, position, newStart);
+        construct(newFinish, value);
+        ++newFinish;
+        newFinish = copy(position, this->_M_finish, newFinish);
+        this->_M_deallocate(this->_M_start, this->_M_end_of_storage - this->_M_start);
+        this->_M_start = newStart;
+        this->_M_finish = newFinish;
+        this->_M_end_of_storage = newStart + len;
+    }
+}
 
 #endif /* BX_BXVECTOR_H */
