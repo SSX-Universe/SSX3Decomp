@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,280 | 61.43% |
+| Matching | 9,288 | 61.48% |
 | Partial | 338 | 2.24% |
-| Not started | 5,489 | 36.33% |
+| Not started | 5,481 | 36.28% |
 | **Total** | **15,107** | |
 
-Code matched: 1,647,332 of 3,330,616 bytes (49.46%).
+Code matched: 1,647,772 of 3,330,616 bytes (49.47%).
 
 ## Per-file summary
 
@@ -112,6 +112,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/objnode` | 30 | 0 | 0 | 30 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
+| `replay/replaysaveload` | 29 | 0 | 0 | 29 |
 | `bx/dlmall` | 28 | 0 | 3 | 31 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `online/lobbyman` | 24 | 4 | 184 | 212 |
@@ -121,7 +122,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldview` | 26 | 1 | 0 | 27 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
-| `replay/replaysaveload` | 25 | 0 | 4 | 29 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
 | `intersect/tree` | 23 | 1 | 0 | 24 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
@@ -240,6 +240,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/quadtree` | 8 | 2 | 1 | 11 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
+| `be/bestate` | 9 | 0 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
@@ -255,7 +256,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/player` | 8 | 0 | 2 | 10 |
 | `be/beintcharacter` | 8 | 0 | 0 | 8 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
-| `be/bestate` | 8 | 0 | 1 | 9 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festateriderbio` | 8 | 0 | 0 | 8 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
@@ -1138,6 +1138,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E0858` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0948` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E09A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0A00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0A50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0AB8` | 1 | 0 | 0 | 1 |
@@ -1470,6 +1471,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002F7B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7B78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7BA0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002F7BF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7C20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7C28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7E70` | 1 | 0 | 0 | 1 |
@@ -1560,6 +1562,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0035CFE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035DA00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035DA38` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0035ED90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360720` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360730` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360788` | 1 | 0 | 0 | 1 |
@@ -10896,7 +10899,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E09A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateChallengePopup::~cFEStateChallengePopup(void)` | Matching | 95.42% | 96 |
 
 ### `_Unknown/func_001E0A00`
 
@@ -16956,7 +16963,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002F7BF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cVisualEffect::~cVisualEffect(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_002F7C20`
 
@@ -18708,7 +18719,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0035ED90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRollerModifier::translateMe(t4Vector const &)` | Matching | 100.00% | 56 |
 
 ### `_Unknown/func_0035FDD0`
 
@@ -25202,7 +25217,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bestate`
 
-8 matching, 0 partial, 1 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25212,6 +25227,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEPreRaceState::getState(eBE_State)` | Matching | 99.41% | 88 |
 | `cBEPostRaceState::getInterface(eBE_Interface)` | Matching | 98.47% | 288 |
 | `cBEPreRaceState::getInterface(eBE_Interface)` | Matching | 98.47% | 288 |
+| `cBEState::gotoNextState` | Matching | 96.81% | 128 |
 | `cBEPreRaceState::onExit` | Matching | 95.69% | 104 |
 | `cBEPostRaceState::onExit` | Matching | 95.38% | 96 |
 
@@ -30954,7 +30970,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replaysaveload`
 
-25 matching, 0 partial, 4 not started (29 total)
+29 matching, 0 partial, 0 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30982,7 +30998,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplayHighlight::reset` | Matching | 92.86% | 56 |
 | `cReplayFramePtr::getReadPos(tFramePos &)` | Matching | 75.00% | 16 |
 | `cReplayFramePtr::setReadPos(tFramePos const &)` | Matching | 75.00% | 16 |
+| `cReplayFramePtr::~cReplayFramePtr(void)` | Matching | 0.00% | 48 |
 | `cReplayFramePtr::clearBlock` | Matching | 0.00% | 16 |
+| `tNumObj::func_00272248(int)` | Matching | 0.00% | 8 |
+| `tNumObj::func_00272250(int)` | Matching | 0.00% | 8 |
+| `cReplayFrame::~cReplayFrame(void)` | Matching | 0.00% | 48 |
 
 ### `sce/crt0`
 
