@@ -82,7 +82,9 @@ struct tUnknownMusicStream {
     int func_002B48B8(); // Song->Unknown98
 
     /* 0x00 */ cSongConfiguration* Song;
-    /* 0x04 */ char Unknown04[0x20];
+    /* 0x04 */ SNDPLAYOPTS Unknown04; // the bank manager's play options when constructed, passed to both streams
+    /* 0x1C */ int Unknown1C;         // the MUSDATA stream
+    /* 0x20 */ int Unknown20;         // the LOOPDATA stream
     /* 0x24 */ char* Unknown24;
     /* 0x28 */ char* Unknown28;
     /* 0x2C */ int Unknown2C;

@@ -159,6 +159,7 @@ void func_003D16F0(int a, short value);
 int func_003D2A68(int id);
 void func_003D2DF8(int id, int a, int handle);
 int func_003D3030(int id);
+int func_003D3058(int count, int unknown); // a buffer size: func_002AE478() + 0x110 + count * 16, 16-aligned, plus 16
 void func_003D5508(int id, int value);
 void func_003D6CA0(int bank); // ~cSpeechBank calls it with its bank handle (probably unloads it)
 int func_003D7EC8(int value);
