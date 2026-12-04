@@ -25773,15 +25773,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSimpleCamera::getHeading` | Matching | 99.94% | 256 |
 | `cCamera::updateStreamFocus` | Matching | 99.92% | 304 |
 | `cCamera::init(float, float, float, int)` | Matching | 99.82% | 312 |
-| `cSimpleCamera::updateCamMat` | Partial | 98.81% | 408 |
+| `cSimpleCamera::updateCamMat` | Partial | 98.96% | 408 |
 | `cCamera::cCamera(int)` | Matching | 98.57% | 280 |
 | `cSimpleCamera::getPitch` | Matching | 97.62% | 168 |
 | `func_0015E2A8()` | Matching | 97.54% | 184 |
 | `cSimpleCamera::init(float, float, float, int)` | Matching | 96.88% | 128 |
 | `cSimpleCamera::cSimpleCamera(void)` | Matching | 96.15% | 104 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
-| `cCamera::updateCamMat` | Partial | 95.13% | 1584 |
-| `tUnknownFECamera::func_0015E050(t4Vector const &, t4Vector const &)` | Partial | 95.01% | 600 |
+| `cCamera::updateCamMat` | Partial | 95.15% | 1584 |
+| `tUnknownFECamera::func_0015E050(t4Vector const &, t4Vector const &)` | Partial | 95.13% | 600 |
 | `cCamera::snapResultAlgorithm` | Matching | 87.50% | 32 |
 | `cCamera::invalidateSafePosition` | Matching | 87.38% | 32 |
 
