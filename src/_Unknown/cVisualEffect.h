@@ -1,6 +1,9 @@
 #ifndef CVISUALEFFECT_H
 #define CVISUALEFFECT_H
 
+// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 
 class cVisualEffect {
