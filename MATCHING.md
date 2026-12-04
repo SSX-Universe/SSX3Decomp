@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,249 | 61.22% |
+| Matching | 9,251 | 61.24% |
 | Partial | 336 | 2.22% |
-| Not started | 5,522 | 36.55% |
+| Not started | 5,520 | 36.54% |
 | **Total** | **15,107** | |
 
-Code matched: 1,643,412 of 3,330,616 bytes (49.34%).
+Code matched: 1,643,884 of 3,330,616 bytes (49.36%).
 
 ## Per-file summary
 
@@ -79,13 +79,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharsetup` | 39 | 5 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
+| `sound/speechsys` | 38 | 3 | 2 | 43 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `path/pathsys` | 40 | 0 | 2 | 42 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
-| `sound/speechsys` | 37 | 3 | 3 | 43 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `visualfx/avalanche` | 37 | 3 | 0 | 40 |
 | `be/beintnewrace` | 38 | 1 | 1 | 40 |
@@ -1725,6 +1725,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4E80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A54B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5508` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5728` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5738` | 1 | 0 | 0 | 1 |
@@ -22285,7 +22286,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A54B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIPair::~cUIPair(void)` | Matching | 99.44% | 72 |
 
 ### `_Unknown/func_003A5500`
 
@@ -32047,7 +32052,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/speechsys`
 
-37 matching, 3 partial, 3 not started (43 total)
+38 matching, 3 partial, 2 not started (43 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32067,6 +32072,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::~cSpeechInstance(void)` | Matching | 99.96% | 336 |
 | `cSpeechInstance::func_002B0290` | Matching | 99.92% | 144 |
 | `tUnknownSpeechSys::func_002B1268(cMonitorInstance *)` | Matching | 99.70% | 224 |
+| `tUnknownSpeechSys::~tUnknownSpeechSys(void)` | Matching | 99.49% | 400 |
 | `cSpeechInstance::func_002B0088(int, int, int)` | Matching | 99.45% | 520 |
 | `func_002B03B8(const char*)` | Matching | 98.61% | 288 |
 | `cSpeechInstance::func_002AFD40(int, char *, int, int)` | Partial | 98.33% | 840 |
