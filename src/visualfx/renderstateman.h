@@ -234,6 +234,9 @@ public:
     static bool isIndoor() { return m_indoor; }
     static void setIndoor(bool indoor) { m_indoor = indoor; } // PSP name
     static bool m_hasCustomIrradiance;
+    // The far plane of the last camera update (PSP name; set by cCamera::updateCamMat).
+    static float m_farPlane;
+    static void setFarPlane(float farPlane) { m_farPlane = farPlane; } // PSP name
     // A name that replaces the world painter's irradiance names while m_hasCustomIrradiance is set.
     static tWPNameField m_customIrradiance;
 };

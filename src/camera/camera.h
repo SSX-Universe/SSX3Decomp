@@ -108,6 +108,7 @@ public:
     void updateStreamFocus();
     void shakeCamera(eCamShakeType type, float intensity, float time);
     void applyCameraShake();
+    void avoidGround();
     bool isStreamReady() { return bStreamIsReady; }
     cChaseCameraController* getChaseController() { return ChaseController; }
 

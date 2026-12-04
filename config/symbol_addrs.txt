@@ -11536,6 +11536,7 @@ _15cRenderStateMan$m_initialized = 0x004A3B54; // size:0x4
 _15cRenderStateMan$m_inNIS = 0x004A3B5C; // size:0x4
 _15cRenderStateMan$m_indoor = 0x004A3B60; // size:0x4
 _15cRenderStateMan$m_hasCustomIrradiance = 0x004A3B64; // size:0x4
+_15cRenderStateMan$m_farPlane = 0x004A3B68; // size:0x4
 gVisualEffectsMan = 0x004A3B78; // size:0x4
 gAIVisualEffectsMan = 0x004A3B80; // size:0x4
 D_004A3BB0 = 0x004A3BB0;
