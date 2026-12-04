@@ -21,6 +21,7 @@ public:
         /* 0x1 */ unsigned char m_ucFlags2;
     };
 
+    virtual ~cUIPair();
     virtual void* traverseFlat(cListOperator* op);
     virtual void* traverseRecurse(cListOperator* op);
     virtual void setActive(bool active);
