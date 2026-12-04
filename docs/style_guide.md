@@ -133,6 +133,14 @@ tMIR cBoolMenuItem::input()
 - The one other exception: EE instructions that GCC can never generate (`sync`, and `ei`/`di` if they come up)
   go through the macros in `include/eeasm.h` (`EE_SYNC()`), never loose inline asm in a .cpp. Add a macro
   there only for an instruction like that; anything GCC could produce itself must be written as C++.
+- **VU0 microprogram calls** (manager ruling, 2026-12-04) go through inline helpers in `include/vu0micro.h`,
+  the third header allowed inline asm. A helper wraps one micro subroutine: the `lqc2` loads into the
+  retail vf registers, `ctc2` of the entry address >> 3 into vi27, `vnop`, `vnop`, `vcallmsr $vi27`, and the
+  `cfc2` result reads, as one `asm volatile` block. Everything around it (result tests, branches, stores)
+  stays C++ in the game file. Entry symbols are VU0 micro addresses (`D_570`, `D_6E0`), declared in that
+  header as `extern unsigned char D_xxx[];` and kept as placeholders until a build names them. Name the
+  helper `vu0Micro<addr>` until then. Each new helper needs the full dependent rebuild and a note in the
+  "Inline asm in the shared math headers" entry of docs/problematic_functions.md.
 - Use C++ casts in new code: `static_cast` between related classes (`static_cast<cUIThread*>(node->next())`),
   `reinterpret_cast` for pointer/integer reinterpretation. Avoid C-style casts.
 - Keep the statement order needed for a match, but otherwise write the most natural form. Split long
