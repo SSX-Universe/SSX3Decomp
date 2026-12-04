@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,335 | 61.79% |
+| Matching | 9,342 | 61.84% |
 | Partial | 346 | 2.29% |
-| Not started | 5,426 | 35.92% |
+| Not started | 5,419 | 35.87% |
 | **Total** | **15,107** | |
 
-Code matched: 1,667,980 of 3,330,616 bytes (50.08%).
+Code matched: 1,670,292 of 3,330,616 bytes (50.15%).
 
 ## Per-file summary
 
@@ -376,6 +376,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
+| `sound/controller` | 2 | 0 | 0 | 2 |
 | `util/surfprop` | 2 | 0 | 0 | 2 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
 | `visualfx/transitions` | 2 | 0 | 0 | 2 |
@@ -837,6 +838,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/free_003204E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_00320500` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00100610` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001009E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00112588` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001125A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001125B8` | 1 | 0 | 0 | 1 |
@@ -1042,6 +1044,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DCC58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCCA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCFC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DD0C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD580` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD840` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD868` | 1 | 0 | 0 | 1 |
@@ -1167,6 +1170,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E0C88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0C98` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E0CF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0DA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0E18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0E88` | 1 | 0 | 0 | 1 |
@@ -1187,6 +1191,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E1450` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1548` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E92A8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001F10F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F3188` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001F36C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F36D8` | 1 | 0 | 0 | 1 |
@@ -1517,6 +1522,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002FBCB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002FBEC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002FC0D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002FD250` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0030D468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00314D60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00316CC8` | 1 | 0 | 0 | 1 |
@@ -1584,6 +1590,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00359410` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035CFE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035D288` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0035D340` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035DA00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035DA38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035ED90` | 1 | 0 | 0 | 1 |
@@ -1878,7 +1885,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shplongname` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
-| `sound/controller` | 1 | 0 | 1 | 2 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
@@ -6024,7 +6030,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001009E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cComputer::jumpSetupCruise(tCruiseCmd &)` | Matching | 99.98% | 432 |
 
 ### `_Unknown/func_00100B90`
 
@@ -9212,7 +9222,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DD0C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::~PersonaMenu(void)` | Matching | 0.00% | 400 |
 
 ### `_Unknown/func_001DD2F0`
 
@@ -11128,7 +11142,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E0CF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateCreateStep1::~cFEStateCreateStep1(void)` | Matching | 0.00% | 104 |
 
 ### `_Unknown/func_001E0D60`
 
@@ -11144,7 +11162,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateCreateStep2::~cFEStateCreateStep2(void)` | Matching | 99.00% | 40 |
+| `cFEStateCreateStep2::~cFEStateCreateStep2(void)` | Matching | 0.00% | 40 |
 
 ### `_Unknown/func_001E0DD0`
 
@@ -11160,7 +11178,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateCreateDuplicate::~cFEStateCreateDuplicate(void)` | Matching | 99.00% | 40 |
+| `cFEStateCreateDuplicate::~cFEStateCreateDuplicate(void)` | Matching | 0.00% | 40 |
 
 ### `_Unknown/func_001E0E40`
 
@@ -11624,7 +11642,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001F10F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVStateHUD1P::calcElemPos(t2Vector &, t2Vector const &, t2Vector const &, t2Vector const &, int, int, int)` | Matching | 97.37% | 152 |
 
 ### `_Unknown/func_001F1190`
 
@@ -17552,7 +17574,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002FD250`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `AddRollerFunc(int, luno::cLunoCArg*)` | Matching | 99.69% | 464 |
 
 ### `_Unknown/func_00306CB0`
 
@@ -18800,7 +18826,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0035D340`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRigidBody::stepMotion(float, t4Vector const &, t4Vector const &)` | Matching | 98.86% | 352 |
 
 ### `_Unknown/func_0035D4A0`
 
@@ -27913,7 +27943,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownOVState473C50::~cUnknownOVState473C50(void)` | Matching | 100.00% | 40 |
 | `cOVStateHiScoreList::~cOVStateHiScoreList(void)` | Matching | 100.00% | 40 |
 | `cFont::textf(float, float, char const *, ...)` | Matching | 100.00% | 64 |
-| `cOVStateHUD1P::calcElemPosX(float, float, float, int, int, bool)` | Matching | 100.00% | 88 |
+| `cOVStateHUD1P::calcElemPosX(float, float, float, int, int)` | Matching | 100.00% | 88 |
 | `cOVStateHUD1P::func_0021F338(cOVStateHUD1P::tHUDDef const *, int, int, t2Vector const *, t2Vector const *, float)` | Matching | 99.99% | 808 |
 | `cOVStateHUD1P::func_0021D1A0(float, float, float, cOVStateHUD1P::tHUDDef const *, char, int, cOVStateHUD1P::tBarConfig const *, tARGB const &, int, tRect *)` | Matching | 99.97% | 2048 |
 | `cOVStateHUD1P::renderWipeoutMeter(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tBarConfig const *, float, int, bool, t2Vector &, float)` | Matching | 99.78% | 2064 |
@@ -32019,10 +32049,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/controller`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cController::cController(int, int, eSOUNDDEF_MODE)` | Matching | 99.50% | 408 |
 | `cController::~cController(void)` | Matching | 98.39% | 376 |
 
 ### `sound/crowdsys`
