@@ -586,9 +586,9 @@ void cOVStateHUD1P::renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int fla
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", calcElemPosX__13cOVStateHUD1Pfffiib);
+INCLUDE_ASM("fe/ovstatehud", calcElemPosX__13cOVStateHUD1Pfffii);
 #ifdef SKIP_ASM
-float cOVStateHUD1P::calcElemPosX(float x, float width, float scale, int align, int flags, bool unused)
+float cOVStateHUD1P::calcElemPosX(float x, float width, float scale, int align, int flags)
 {
     int side = align;
     if (flags & 1) {

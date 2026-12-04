@@ -82,10 +82,10 @@ public:
     cOVStateHUD1P();
     cOVStateHUD1P(cUIEngine* engine, int unknown);
     virtual ~cOVStateHUD1P();
-    // The left edge of an element of the given width (July 17 name; retail takes int where July 17 has char,
-    // as no sign extension is made). align is 0 for centred and positive
+    // The left edge of an element of the given width (July 17 name; retail takes int where July 17 has char, as no
+    // sign extension is made, and has no trailing bool: neither caller sets a3). align is 0 for centred and positive
     // for right aligned; flags bit 0 mirrors the position, and bit 1 then keeps the alignment.
-    float calcElemPosX(float x, float width, float scale, int align, int flags, bool unused);
+    float calcElemPosX(float x, float width, float scale, int align, int flags);
     float calcElemPosY(float y, float height, float scale, int align);
     // Unnamed (see docs/unnamed_symbols.md): draws the glow texture as a pulsing nine-slice halo around a box.
     void renderGlow(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
