@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,365 | 61.99% |
+| Matching | 9,368 | 62.01% |
 | Partial | 347 | 2.30% |
-| Not started | 5,395 | 35.71% |
+| Not started | 5,392 | 35.69% |
 | **Total** | **15,107** | |
 
-Code matched: 1,683,276 of 3,330,616 bytes (50.54%).
+Code matched: 1,684,540 of 3,330,616 bytes (50.58%).
 
 ## Per-file summary
 
@@ -126,6 +126,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/tree` | 23 | 1 | 0 | 24 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `be/beintscore` | 23 | 0 | 0 | 23 |
+| `movie/ps2/ps2videodriver` | 23 | 0 | 2 | 25 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
@@ -133,7 +134,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/camera` | 19 | 3 | 1 | 23 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
-| `movie/ps2/ps2videodriver` | 21 | 0 | 4 | 25 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `render/font` | 20 | 1 | 0 | 21 |
 | `object/crowdman3d` | 18 | 2 | 2 | 22 |
@@ -1348,6 +1348,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002684C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00268588` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0026A428` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0026A638` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
@@ -14185,7 +14186,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0026A638`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPath::intersectPath(t4Vector const &, t4Vector &, float &, tPathIntersectInfo &, bool) const` | Matching | 99.36% | 640 |
 
 ### `_Unknown/func_0026A920`
 
@@ -29538,7 +29543,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `movie/ps2/ps2videodriver`
 
-21 matching, 0 partial, 4 not started (25 total)
+23 matching, 0 partial, 2 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29546,13 +29551,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SSX_VD_PS2_SINGLE_BUFFERD::func_002543F0(float, float, float)` | Matching | 100.00% | 16 |
 | `RCMP::VIDEO_DRIVER::CompleteDraw` | Matching | 100.00% | 8 |
 | `func_002557C0` | Matching | 100.00% | 32 |
-| `RCMP::VIDEO_DRIVER::~VIDEO_DRIVER(void)` | Matching | 99.17% | 48 |
+| `SSX_VD_PS2_SINGLE_BUFFERD::func_00254C48(RCMP::FRAME *)` | Matching | 99.99% | 344 |
+| `SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD(void)` | Matching | 98.13% | 280 |
 | `func_00254E60` | Matching | 97.73% | 2008 |
 | `RCMP::SSX_VD_create(RCMP::DECODER *, RCMP::FRAME *, cGraphicsMan *, eGMDrawLayer)` | Matching | 96.76% | 136 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::CompleteDraw` | Matching | 95.83% | 96 |
 | `func_00254E20(const char*, ...)` | Matching | 93.75% | 64 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::func_00254DA0` | Matching | 87.50% | 32 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::func_00254400(float, float)` | Matching | 75.00% | 16 |
+| `RCMP::VIDEO_DRIVER::~VIDEO_DRIVER(void)` | Matching | 0.00% | 48 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::operator new(unsigned int)` | Matching | 0.00% | 64 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::operator new [](unsigned int)` | Matching | 0.00% | 64 |
 | `SSX_VD_PS2_SINGLE_BUFFERD::operator new(unsigned int, char const *, int, int, int)` | Matching | 0.00% | 48 |
