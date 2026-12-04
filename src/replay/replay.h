@@ -189,6 +189,9 @@ public:
     void cancelMarkHighlight(int playerId);
     void purge();
     void setReplayPadNum(int padNum);
+    // PSP name. Declared before isRecording so its call to isRecording isn't inlined (retail calls the
+    // out-of-line copy).
+    bool isRecordingOrGamePlayback() const { return State == kGamePlayback || isRecording(); }
     bool isRecording() const { return State == kGameRecording; }
     bool isPlaybackInput() const
     {

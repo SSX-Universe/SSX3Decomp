@@ -177,6 +177,8 @@ public:
     static float FogColourB(eRenderStateQueryId id);
     static float FogColourG(eRenderStateQueryId id);
     static float FogColourR(eRenderStateQueryId id);
+    // PSP name; inlined in the PS2 build.
+    static tARGB fogColour(eRenderStateQueryId id) { return tARGB(1.0f, FogColourR(id), FogColourG(id), FogColourB(id)); }
     static float FogDensity(eRenderStateQueryId id);
     static float FogFar(eRenderStateQueryId id);
     static float FogNear(eRenderStateQueryId id);
