@@ -7,12 +7,6 @@
 // Set while the lens effect manager exists (small data, unnamed).
 extern int D_004A3B18;
 
-// Clamps x to [lo, hi] (the PSP's bracket(int, int, int)).
-static inline int bracket(int lo, int x, int hi)
-{
-    return lo <= x ? (x <? hi) : lo;
-}
-
 // The world radius of a halo of the given type (bits 4-6 of its flags). Out of line in the PSP build, where it
 // takes an int; the PS2 switch compares unsigned.
 inline float cLensFxMan::getHaloRadius(unsigned int type)
