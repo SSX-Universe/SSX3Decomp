@@ -152,3 +152,11 @@ compiler? Every decomp.me EE GCC (2.9-990721 through 3.2-040921, 15 builds) plus
   rules it out anyway (`.gnu.linkonce` sections, GCC 2.x mangling).
 
 Conclusion: no evidence of a separately compiled EA math library; the game's compiler fits.
+
+## A library built with another compiler (0x3D6498-0x3DBxxx)
+
+41 functions from 0x3D6498 to 0x3DB9A0 (all still `_UnknownLib/func_*`) save `$ra` with `sq`/`lq` instead of `sd`/`ld`.
+That is how Sony's ee-gcc 2.96 saves registers, not our SN 2.95.3, so this block is probably a precompiled
+library (Sony or middleware) and won't match with the game's compiler. They call only each other, keep their
+state at `$gp` 0x1730-0x174C, and check a magic number 0x01789A34 before setting callbacks. Leave them as asm
+until the library is identified; the small ones that don't save `$ra` (leaf functions) do match.
