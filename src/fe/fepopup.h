@@ -199,7 +199,7 @@ public:
     void initBuyReward(int kind, const char* name, int cost, int cash); // PSP name
     void initBuySongByCredit(const char* name, int credits);
     void initBuySong(const char* name, int cost, int cash);
-    void func_001CAB10(const char* name, int cost, int cash); // buying an equipment item
+    void initBuyBolt(const char* name, int cost, int cash); // buying an equipment item. PSP name by elimination: the PSP declares clear, initBuySongByCredit, initBuySong, initBuyReward, initBuyBolt as the out-of-line methods, in the same order as the PS2 addresses; the rest (ctor, getCost, set*) are header inlines
     // Element type 2 is a literal string, 3 a string ID.
     void setItemType(unsigned int stringID)
     {

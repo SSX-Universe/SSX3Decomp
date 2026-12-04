@@ -585,7 +585,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 
 - `tUnknownFEUISound` (fe/fereal.h, vtable `_vt$17tUnknownFEUISound` at 0x469348): the front end's cUISoundInterface subclass; cRealFE::load puts one in the UI engine. Its playSound override is still `func_001A2E58`.
 - cRealFE::update's globals: `D_004A19D0` is the play flag of the movie being played; `D_00441248` / `D_0044124C` are the files for flags 1 and 2, `D_00441250` / `D_00441254` the two files for flag 4, with sound tracks `D_004A19E0` / `D_004A19E4`. `D_004A29EC` non-zero makes it service the connection managers.
-- cRealFE's callees with no name: `tUnknownConnMan::func_00263828` and `cGameConnMan::func_00263CF0` (per-frame updates), `cFELocale::func_00195E58` (gainFocus), `cSSXAudio::func_00289DE0` (picks the last movie).
+- cRealFE's callees with no name: `tUnknownConnMan::func_00263828` and `cGameConnMan::func_00263CF0` (per-frame updates), `cSSXAudio::func_00289DE0` (picks the last movie).
 - `tUnknownFECamera` derives from cSimpleCamera (its first member, the field of view, is cSimpleCamera::View).
 ## camera/cameraalgorithms (2026-12-01, w7)
 

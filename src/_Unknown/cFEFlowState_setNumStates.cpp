@@ -3,9 +3,9 @@
 #include "fe/feflowstate.h"
 #include <string.h>
 
-INCLUDE_ASM("_Unknown/cFEFlowState_setNumStates", func_001A0648__12cFEFlowStatec);
+INCLUDE_ASM("_Unknown/cFEFlowState_setNumStates", setNumStates__12cFEFlowStatec);
 #ifdef SKIP_ASM
-void cFEFlowState::func_001A0648(char numStates)
+void cFEFlowState::setNumStates(char numStates)
 {
     purge();
     mNumStates = numStates;

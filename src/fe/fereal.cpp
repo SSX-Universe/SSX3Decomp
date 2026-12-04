@@ -64,12 +64,12 @@ void cRealFE::gainFocus()
     mWaitRenderNum = 0;
     cBE::setState(0);
     cGraphicsMan::TheGraphicsMan->UploadTextures();
-    SSXApp->FELocale->func_00195E58();
+    SSXApp->FELocale->unloadOV();
     cDepthFog::Enable() = 0;
     cScreenTint::Enable() = 0;
     cLightGlow::Enable() = 0;
     cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
-    gFlowState.func_001A0648(0x56);
+    gFlowState.setNumStates(0x56);
     loadStartState();
 }
 #endif
@@ -83,7 +83,7 @@ void cRealFE::load()
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)));
     bolts->func_0014BD78();
     bolts->func_0014AF10();
-    SSXApp->FELocale->func_00195BE0();
+    SSXApp->FELocale->loadFE();
     TheAppMan->LoadTimer.setnextpercent(50.0f);
     cGraphicsMan::TheGraphicsMan->InitTextures(0);
     const char path[11] = "data/ui/fe";

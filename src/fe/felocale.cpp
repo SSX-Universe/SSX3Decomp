@@ -95,9 +95,9 @@ void cFELocale::setLanguage(char language)
     }
     addFile(file);
     if (Unknown58 == 1) {
-        func_00195BE0();
+        loadFE();
     } else {
-        func_00195DE0();
+        loadOV();
     }
 }
 #endif
@@ -127,11 +127,11 @@ void cFELocale::loadCommon()
 
 INCLUDE_RODATA("fe/felocale", D_004603F0);
 
-INCLUDE_ASM("fe/felocale", func_00195BE0__9cFELocale);
+INCLUDE_ASM("fe/felocale", loadFE__9cFELocale);
 #ifdef SKIP_ASM
 // Sets Unknown58 to 1 and loads the current language's front end string files (4-7, 8-11 and 16-19). The second
 // switch does not reset the file, so an unknown language adds the same file twice (as retail does).
-void cFELocale::func_00195BE0()
+void cFELocale::loadFE()
 {
     Unknown58 = 1;
     char file = -1;
@@ -204,10 +204,10 @@ void cFELocale::unloadFE()
 }
 #endif
 
-INCLUDE_ASM("fe/felocale", func_00195DE0__9cFELocale);
+INCLUDE_ASM("fe/felocale", loadOV__9cFELocale);
 #ifdef SKIP_ASM
 // Sets Unknown58 to 2 and loads the current language's string table from files 12-15.
-void cFELocale::func_00195DE0()
+void cFELocale::loadOV()
 {
     Unknown58 = 2;
     char file = -1;
@@ -229,10 +229,10 @@ void cFELocale::func_00195DE0()
 }
 #endif
 
-INCLUDE_ASM("fe/felocale", func_00195E58__9cFELocale);
+INCLUDE_ASM("fe/felocale", unloadOV__9cFELocale);
 #ifdef SKIP_ASM
-// Frees string files 12-15 (the ones func_00195DE0 loads) unless the display option bit keeps them.
-void cFELocale::func_00195E58()
+// Frees string files 12-15 (the ones loadOV loads) unless the display option bit keeps them.
+void cFELocale::unloadOV()
 {
     char flags = mAttrLocale.mFlags;
     if (flags & 1) {

@@ -3063,7 +3063,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEFlowState::func_001A0648(char)` | Matching | 95.77% | 104 |
+| `cFEFlowState::setNumStates(char)` | Matching | 95.77% | 104 |
 
 ### `_Unknown/cFEFlowState_setValue`
 
@@ -26550,14 +26550,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFELocale::~cFELocale(void)` | Matching | 100.00% | 88 |
 | `func_00195A98()` | Matching | 100.00% | 8 |
 | `cFELocale::setLanguage(char)` | Matching | 100.00% | 208 |
-| `cFELocale::func_00195BE0` | Matching | 100.00% | 368 |
+| `cFELocale::loadFE` | Matching | 100.00% | 368 |
 | `cFELocale::addFile(char)` | Matching | 97.62% | 168 |
 | `cFELocale::unloadFE` | Matching | 97.22% | 144 |
-| `cFELocale::func_00195DE0` | Matching | 96.67% | 120 |
+| `cFELocale::loadOV` | Matching | 96.67% | 120 |
 | `cFELocale::cFELocale(void)` | Matching | 96.43% | 112 |
 | `cFELocale::loadCommon` | Matching | 96.43% | 112 |
 | `cFELocale::deleteAllFiles` | Matching | 95.83% | 96 |
-| `cFELocale::func_00195E58` | Matching | 95.83% | 96 |
+| `cFELocale::unloadOV` | Matching | 95.83% | 96 |
 | `cFELocale::deleteFile(char)` | Matching | 94.44% | 72 |
 
 ### `fe/fememcard`
@@ -26695,7 +26695,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::setTextString(cUIText *, tPopupElement const *)` | Matching | 97.11% | 152 |
 | `cScreenPopup::redrawPopup` | Matching | 96.88% | 128 |
 | `cBuyPopupInfo::initBuySong(char const *, int, int)` | Matching | 96.84% | 152 |
-| `cBuyPopupInfo::func_001CAB10(char const *, int, int)` | Matching | 96.84% | 152 |
+| `cBuyPopupInfo::initBuyBolt(char const *, int, int)` | Matching | 96.84% | 152 |
 | `cBuyPopupInfo::initBuySongByCredit(char const *, int)` | Matching | 96.25% | 128 |
 | `cScreenPopup::adjustButtonPosition` | Matching | 96.15% | 104 |
 | `cScreenPopup::onCreateScreen` | Matching | 96.07% | 112 |

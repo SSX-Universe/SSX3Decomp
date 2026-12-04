@@ -264,7 +264,7 @@ void cGame::load()
     cSplashManager** splashes = SplashManager;
     TheAppMan->LoadTimer.startload(13.2f);
     TheAppMan->LoadTimer.setnextpercent(43.5f);
-    SSXApp->FELocale->func_00195DE0();
+    SSXApp->FELocale->loadOV();
     cGraphicsMan::TheGraphicsMan->InitTextures(0);
     IsStreamPaused = 0;
     m_bFlushStreamer = 0;

@@ -2198,9 +2198,9 @@ void cBuyPopupInfo::initBuyReward(int kind, const char* name, int cost, int cash
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", func_001CAB10__13cBuyPopupInfoPCcii);
+INCLUDE_ASM("fe/fepopup", initBuyBolt__13cBuyPopupInfoPCcii);
 #ifdef SKIP_ASM
-void cBuyPopupInfo::func_001CAB10(const char* name, int cost, int cash)
+void cBuyPopupInfo::initBuyBolt(const char* name, int cost, int cash)
 {
     setItemType(GetHashValue32("kT_CMNItemColon"));
     setItemName(name);

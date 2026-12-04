@@ -14,9 +14,9 @@ public:
     virtual ~cFELocale();
     virtual void setLanguage(char language);
     // Not in the PSP build; setLanguage calls one or the other, by Unknown58.
-    void func_00195BE0();
-    void func_00195DE0();
-    void func_00195E58(); // unnamed; cRealFE::gainFocus calls it
+    void loadFE();
+    void loadOV();
+    void unloadOV(); // unnamed; cRealFE::gainFocus calls it
     void deleteFile(char file);
     void deleteAllFiles();
     void addFile(char file);

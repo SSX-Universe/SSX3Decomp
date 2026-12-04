@@ -1383,7 +1383,7 @@ void cFEStateCharEquip::func_0019C7E8(tUnknownEquipItem* item)
     int cost = item->mCost;
     if (cost > 0)
         cost *= 10;
-    popup->mInfo.func_001CAB10(name, cost, mPrice);
+    popup->mInfo.initBuyBolt(name, cost, mPrice);
     mpEngine->getStateStack()->pushPopup(popup);
 }
 #endif
