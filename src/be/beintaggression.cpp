@@ -29,10 +29,10 @@ INCLUDE_ASM("be/beintaggression", func_00155AA8__Fv);
 void func_00155AA8() {}
 #endif
 
-INCLUDE_ASM("be/beintaggression", func_00155AB0__22cBEAggressionInterfaceii);
+INCLUDE_ASM("be/beintaggression", getState__22cBEAggressionInterfaceii);
 #ifdef SKIP_ASM
 // The aggression state of victim's character toward attacker's: always 2 for the race rival.
-int cBEAggressionInterface::func_00155AB0(int attacker, int victim)
+int cBEAggressionInterface::getState(int attacker, int victim)
 {
     int profile = cBELibrary::getProfileIndex(victim);
     int attackerCharacter = cBELibrary::getCharacterID(attacker);

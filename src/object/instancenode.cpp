@@ -557,10 +557,10 @@ INCLUDE_RODATA("object/instancenode", D_0048E8A8);
 
 INCLUDE_RODATA("object/instancenode", D_0048E8C0);
 
-INCLUDE_ASM("object/instancenode", func_003512C0__12cInstanceManG11tResourceID);
+INCLUDE_ASM("object/instancenode", getInstanceRecord__12cInstanceManG11tResourceID);
 #ifdef SKIP_ASM
 // Takes the record at the ID's index when the ID belongs to this manager's section; no free-list check.
-tInstanceRecord* cInstanceMan::func_003512C0(tResourceID id)
+tInstanceRecord* cInstanceMan::getInstanceRecord(tResourceID id)
 {
     if (id.m_Section == InstanceSectionId) {
         tInstanceList* node = reinterpret_cast<tInstanceList*>(&Instances[id.m_Index]);

@@ -126,7 +126,7 @@ tInstanceRecord* cReplayFramePtr::readReplayInstance()
     id.m_ID = invalid;
     read(reinterpret_cast<char*>(&id), sizeof(id));
     if (id != tResourceID::Invalid()) {
-        instance = SSXApp->Game->InstanceMan->func_003512C0(id);
+        instance = SSXApp->Game->InstanceMan->getInstanceRecord(id);
         if (!instance) {
             instance = cWorld::m_pTheWorld->getInstanceResource(id);
         }

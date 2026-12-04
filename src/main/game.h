@@ -246,7 +246,7 @@ public:
     // Unnamed: updates the stream focus, and flags the stream as paused when it isn't ready.
     bool func_00244888();
     // Unnamed (not in the PSP build): pauses for a replay and starts it.
-    void func_00230558();
+    void startReplay();
     // Unnamed (not in the PSP build): drops a pending preload and cancels the one in progress.
     void func_00231280();
     cGameState* getCurrentStateInstance() { return mCurrentState; }

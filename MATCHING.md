@@ -1914,7 +1914,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `2ADA70`
 
-0 matching, 0 partial, 107 not started (107 total)
+0 matching, 0 partial, 23 not started (23 total)
+
+### `2AEDC0`
+
+0 matching, 0 partial, 84 not started (84 total)
 
 ### `2B21F0`
 
@@ -24903,7 +24907,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00155AA0()` | Matching | 100.00% | 8 |
 | `func_00155AA8()` | Matching | 100.00% | 8 |
-| `cBEAggressionInterface::func_00155AB0(int, int)` | Matching | 100.00% | 160 |
+| `cBEAggressionInterface::getState(int, int)` | Matching | 100.00% | 160 |
 | `cBEAggressionInterface::getAggression(int, int)` | Matching | 100.00% | 160 |
 | `cBEAggressionInterface::applyAggression(int, int, eBEAggBehaviors)` | Matching | 99.35% | 616 |
 | `cBEAggressionInterface::regressAggression` | Matching | 98.87% | 584 |
@@ -28912,7 +28916,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::partialRestart` | Matching | 99.82% | 296 |
 | `cGame::gainFocus` | Matching | 99.72% | 160 |
 | `cGame::update` | Matching | 99.58% | 2008 |
-| `cGame::func_00230558` | Matching | 99.54% | 112 |
+| `cGame::startReplay` | Matching | 99.54% | 112 |
 | `cGame::exit(bool)` | Matching | 99.52% | 208 |
 | `cGame::loadTrack` | Matching | 99.51% | 1000 |
 | `cGame::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.45% | 880 |
@@ -28950,7 +28954,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameModeMan::initGameMode(int)` | Matching | 99.77% | 344 |
 | `cGameModeMan::getGM` | Matching | 99.50% | 1008 |
 | `GMsrand(unsigned int)` | Matching | 90.00% | 40 |
-| `cGameModeMan::func_002382B8(int)` | Matching | 87.50% | 32 |
+| `cGameModeMan::riderDNF(int)` | Matching | 87.50% | 32 |
 | `cGameModeMan::restorePreviousHeat` | Matching | 75.00% | 16 |
 
 ### `main/gamemodehandler`
@@ -28961,7 +28965,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cGMRaceHandler::func_0023A4F0` | Matching | 100.00% | 376 |
 | `cGMRaceHandler::riderGateHit(int, int)` | Matching | 100.00% | 8 |
-| `cGMMPRaceHandler::func_0023B0A8` | Matching | 99.98% | 200 |
+| `cGMMPRaceHandler::generateAIRiders` | Matching | 99.98% | 200 |
 | `cGMRaceHandler::func_0023A668` | Matching | 99.97% | 248 |
 | `cGMFreerideHandler::init` | Matching | 99.95% | 248 |
 | `cGMMPSlopeHandler::init` | Matching | 99.92% | 320 |
@@ -29994,7 +29998,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDeadFadeNode::update` | Matching | 100.00% | 88 |
 | `cInstanceMan::~cInstanceMan(void)` | Matching | 100.00% | 80 |
 | `cInstanceMan::freeInstance(tInstanceRecord *)` | Matching | 100.00% | 16 |
-| `cInstanceMan::func_003512C0(tResourceID)` | Matching | 100.00% | 112 |
+| `cInstanceMan::getInstanceRecord(tResourceID)` | Matching | 100.00% | 112 |
 | `cInstanceNode::makeAnimMats(t4Matrix const *, t4Matrix *)` | Matching | 99.46% | 744 |
 | `cDeadFadeNode::cDeadFadeNode(int, tInstanceRecord *, tMakeDeadFadeData *, cInstanceNode *)` | Partial | 99.38% | 1096 |
 | `cInstanceNode::buildMeshMat(tInstanceRecord const *, int, t4Matrix &)` | Partial | 99.15% | 944 |
@@ -33487,7 +33491,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cColorMenuItem::render(tRect const &)` | Matching | 99.96% | 1472 |
 | `cTextMenuItem::render(tRect const &)` | Matching | 99.95% | 1040 |
 | `cMenu::preRender` | Matching | 99.95% | 376 |
-| `cMenu::func_002CBE20(int (*)(cMenuItem *, cMenuItem *))` | Matching | 99.89% | 72 |
+| `cMenu::sortItems(int (*)(cMenuItem *, cMenuItem *))` | Matching | 99.89% | 72 |
 | `cColorMenuItem::preRender` | Matching | 99.76% | 736 |
 | `cAngleMenuItem::render(tRect const &)` | Matching | 99.63% | 120 |
 | `cVectorMenuItem::cVectorMenuItem(int, t3Vector *, float, float, char const *)` | Matching | 99.62% | 320 |

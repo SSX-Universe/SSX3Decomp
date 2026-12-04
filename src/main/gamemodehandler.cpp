@@ -356,7 +356,7 @@ void cGMMPRaceHandler::init()
     D_004A2C70->iCheatCharacters[0] = players->getPlayerCheatCharID(0);
     D_004A2C70->iCheatCharacters[1] = players->getPlayerCheatCharID(1);
     if (D_004A2C70->Unknown84 == 1) {
-        func_0023B0A8();
+        generateAIRiders();
     }
     D_004A2C70->Unknown84 = 0;
 }
@@ -414,9 +414,9 @@ void cGMMPRaceHandler::readFromReplayFrame(cReplayFramePtr* frame)
 }
 #endif
 
-INCLUDE_ASM("main/gamemodehandler", func_0023B0A8__16cGMMPRaceHandler);
+INCLUDE_ASM("main/gamemodehandler", generateAIRiders__16cGMMPRaceHandler);
 #ifdef SKIP_ASM
-void cGMMPRaceHandler::func_0023B0A8()
+void cGMMPRaceHandler::generateAIRiders()
 {
     int order[10];
     int i;

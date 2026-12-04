@@ -865,7 +865,7 @@ int cSSXAudio::func_002A1820(cRider* rider, cRider* other)
     int reverse = cBEAggressionInterface::getThis()->getAggression(other->getAIIndex(), rider->getAIIndex());
     int result = 2;
     if (aggression < 2 && reverse < 2) {
-        int hit = cBEAggressionInterface::getThis()->func_00155AB0(rider->getAIIndex(), other->getAIIndex());
+        int hit = cBEAggressionInterface::getThis()->getState(rider->getAIIndex(), other->getAIIndex());
         if (hit == 0) {
             result = 0;
         } else if (hit == 1) {

@@ -681,10 +681,10 @@ void cGame::exit(bool restart)
 }
 #endif
 
-INCLUDE_ASM("main/game", func_00230558__5cGame);
+INCLUDE_ASM("main/game", startReplay__5cGame);
 #ifdef SKIP_ASM
 // Unnamed (not in the PSP build): pauses the game for a replay and starts playing it.
-void cGame::func_00230558()
+void cGame::startReplay()
 {
     cPauseState::push(kPauseState_Replay);
     getReplay()->startReplay(0, false, false);

@@ -432,7 +432,7 @@ public:
     void checkFocus();
     void renderUpArrow(const tRect& rect);
     void renderDownArrow(const tRect& rect);
-    void func_002CBE20(int (*compare)(cMenuItem*, cMenuItem*)); // sorts the items (probably sortItems)
+    void sortItems(int (*compare)(cMenuItem*, cMenuItem*)); // sorts the items (probably sortItems)
     void nextFocus();
     void prevFocus();
 

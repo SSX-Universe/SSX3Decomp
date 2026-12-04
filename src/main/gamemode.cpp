@@ -196,9 +196,9 @@ void cGameModeMan::initGameMode(int gameEvent)
 }
 #endif
 
-INCLUDE_ASM("main/gamemode", func_002382B8__12cGameModeMani);
+INCLUDE_ASM("main/gamemode", riderDNF__12cGameModeMani);
 #ifdef SKIP_ASM
-void cGameModeMan::func_002382B8(int rider)
+void cGameModeMan::riderDNF(int rider)
 {
     D_00536730[rider] = -1;
 }

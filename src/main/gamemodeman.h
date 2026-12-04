@@ -84,7 +84,7 @@ public:
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     // Fills the computer riders' character slots with a shuffle of the characters the players don't use.
-    void func_0023B0A8();
+    void generateAIRiders();
 };
 
 // The multiplayer slopestyle rules (PSP name; identified by its overrides and size, 8).
@@ -171,7 +171,7 @@ public:
     // Deletes the mode handlers and the manager.
     void purgeGM();
     // Clears the rider's D_00536730 entry to -1 (unnamed; perhaps the PSP riderDNF, which has no PS2 match yet).
-    void func_002382B8(int rider);
+    void riderDNF(int rider);
     void restartHeat();
     // Switches to the mode handler for a game event.
     void initGameMode(int gameEvent);

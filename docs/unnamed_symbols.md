@@ -13,8 +13,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 
 | # | Symbol | Address | Seen in | Note |
 |---|---|---|---|---|
-| 2 | `func_002CBE20__5cMenuPFP9cMenuItemP9cMenuItem_i` | 0x002CBE20 | util/menu | Probably `cMenu::sortItems`: stores the comparison in #28 (`D_004A54BC`), runs `qsort` over `Items` with #4, then `checkFocus()`. The comparison signature is inferred. Also unnamed here: `func_002CB350__FP18tUnknownMenuVertexRC5tRectT1` (draws a textured quad), the struct `tUnknownMenuVertex`, `cUnknownMessageMenu` (constructors at 0x002D1740 and 0x002D17F0), `cUnknownGraphMenuItem` (a graph editor that nothing creates; constructor at 0x002D0808, vtable `D_00486808`) and `cGraphicsMan::UnknownVirtual71` (slot 71, draws a vertex strip). |
-| 4 | `func_002D4008` | 0x002D4008 | `func_002CBE20` (util/menu) | `qsort` comparator for `cMenu::sortItems`; it probably calls the function stored in #28. Sits at the end of util/menu, so it may be a file-static function. |
+| 4 | `func_002D4008` | 0x002D4008 | `sortItems` (util/menu) | `qsort` comparator for `cMenu::sortItems`; it probably calls the function stored in #28. Sits at the end of util/menu, so it may be a file-static function. |
 | 6 | `func_00266BA8__FPviPiT2` | 0x00266BA8 | `input__8cMenuSys` (util/menu) | Reads a key from the USB keyboard object (`D_004A33F0`): `bool (void*, int port (0), int* vkey, int* asciiKey)`; the codes are Windows virtual keys. Signature inferred from the call. |
 | 38 | `func_0028E888` | 0x0028E888 | `ClearNISPlayListState__16cSSXScriptEngine` (sound/ssxmusic) | An audio method called on `cAudioInterface::bxAudio()` when a NIS play list is cleared: if the word at +0x6254 is set, calls `func_0028E8C0(this, 0x13, 1)` and clears it. Probably stops a music cue or restores music after a NIS; the PSP's ClearNISPlayListState has no audio call. |
 | 39 | `func_00320D50` | 0x00320D50 | input/inputmap | Loads a map file by name (FILE_loadsize), passes the data to cInputMap::loadMapFile(const char*, int) at 0x00320DB0, then frees it. PS2-only: the PSP build has no counterpart, so the naming commit's loadMapFile name belonged to 0x00320DB0. |
@@ -100,7 +99,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 | # | Offset | Address | Seen in | Note |
 |---|---|---|---|---|
-| 28 | `+0x23CC($gp)` | 0x004A54BC | `func_002CBE20` (util/menu) | Static used during `cMenu::sortItems`: holds the sort argument (a compare function?) for the comparator #4, cleared afterwards. |
+| 28 | `+0x23CC($gp)` | 0x004A54BC | `sortItems` (util/menu) | Static used during `cMenu::sortItems`: holds the sort argument (a compare function?) for the comparator #4, cleared afterwards. |
 | 29 | `+0x300($gp)` | 0x004A33F0 | `input__8cMenuSys` (util/menu) | Global read by `cMenuSys::input`. |
 | 31 | `+0x2A90($gp)` | 0x004A5B80 | `cCrowdRender2D_init`, `cCrowdRender2D_purge` | cGraphicsMan pointer set by its constructor (0x369378), cleared at 0x3695F4; also used by cFlagSet::PurgeMesh. The PSP code uses cGraphicsMan::getGraphicsMan() there. |
 | 32 | `-0x3FF4($gp)` | 0x0049F0FC | `render__8cMenuSys` (util/menu) | Float constant 0.85 (font scale in `cMenuSys::render`). |
@@ -276,7 +275,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - be/beintbagt: `getUberCycleAnim` and `getUberName` take their names from the PSP order after `getUberAnim`; each reads the same field of the variant as the PSP body (+2, +4). `chooseUberVar` matches the PSP body (-1 with no variants); the PS2 one drops a bool argument. The other new cBEBAGTInterface `func_` members have no PSP or July 17 counterpart (checked both).
 - be/beintbagt: `D_0045AEB8`, the grab table cBEBAGTInterface::getGrabAnim reads (0x14-byte entries, an unsigned short animation first); the PSP has two (one per stance), seven entries each.
 - main/gamemode: `D_00536708` and `D_00536730` (int[10]), the two orders cGameModeMan::sortScores/sortTimes fill with 0..9 and qsort (the first by cmpScores/cmpTimes, the second by cmpRanks, which compares `D_00536708[*a]`). The PSP calls its arrays iRanking and iCharRank (62 ints each); which is which isn't settled.
-- main/gamemode: `func_002382B8(int index)`, a cGameModeMan member (between initGameMode and restartHeat) that sets `D_00536730[index] = -1`.
 - be/beintreward: `D_004C3E98`, the cBERewardDB that cBERewardInterface::getDB returns.
 - be/beintreward: `D_0045B018` and `D_0045AFE8` (int[][4]), the per-location medal targets that cBERewardInterface::getChallengesMedalTarget and getCollectibleMedalTarget read (row = location, column = eBEMedalID).
 - sound/bankmonitor: `D_00483B48` is the vtable cBankMonitor's constructor stores, so probably `_vt$12cBankMonitor`. The cBankManager and cStreamSys constructors store it too, where their C++ (counted as matching) stores the derived classes' secondary vtables (`_vt$12cBankManager$12cBankMonitor`, `_vt$10cStreamSys$12cBankMonitor`); naming it would turn both into 98% partials. Settle the constructors first.
@@ -441,7 +439,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_002A1820`: 0 to 2 from how much two riders dislike each other.
 - `func_002A1BD8`, `func_002A1E68`: speech event bits for a location and for a rider's placing.
 - `func_002A3170`: restarts the speech state and records the current song's value.
-- `func_00155AB0` (cBEAggressionInterface), `func_002B1758` (cSpeechSys): declared for these callers; not decompiled here.
+- `func_002B1758` (cSpeechSys): declared for its callers; not decompiled here.
 - camera/race/racealgorithms: `func_001635C8` (returns 0.0f), `func_001635D8`/`func_001635E0`/`func_00164868` (return 0) and `func_001635E8`/`func_001635F0`/`func_00164870` (return the splines at `D_004A4DD8`/`DDC`/`DE0` that updateAirCam and updateHalfPipeCam last evaluated) look like debug getters with no callers. `func_001673B8(void*, ...)` is a variadic stub that returns its first argument.
 
 ## fe/festateoptions (options screens, 2026-11-30)
@@ -482,7 +480,6 @@ method names from the vtable slots. Neither the PSP build nor July 17 names thes
 - `cGMRaceHandler::func_0023A4F0()` builds the computer riders' heat rosters: the player's character, two of the
   characters 10-16 and the rest of 0-9 other than the rival, shuffled.
 - `cGMRaceHandler::func_0023A668()` copies the current heat's roster into the game mode manager's character slots.
-- `cGMMPRaceHandler::func_0023B0A8()` gives the computer riders a shuffle of the characters the players don't use.
 - `func_0023C770(int*, int)` shuffles an int array with GMrand.
 - `D_005366A8`: per-rider "did not finish" flags set by the multiplayer finishes.
 - `cGMRaceHandler::addQualifiers` is a descriptive name for an inline (retail has it only inlined into init).
