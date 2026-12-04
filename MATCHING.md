@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,313 | 61.65% |
+| Matching | 9,316 | 61.67% |
 | Partial | 344 | 2.28% |
-| Not started | 5,450 | 36.08% |
+| Not started | 5,447 | 36.06% |
 | **Total** | **15,107** | |
 
-Code matched: 1,663,308 of 3,330,616 bytes (49.94%).
+Code matched: 1,663,612 of 3,330,616 bytes (49.95%).
 
 ## Per-file summary
 
@@ -753,6 +753,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cUIAnimation_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIGroup_traverseFlat` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIGroup_traverseRecurse` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIListBox_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIListBox_getType` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIListBox_setShadow` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIListBox_setUseStaticColour` | 1 | 0 | 0 | 1 |
@@ -1567,6 +1568,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003593D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00359410` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035CFE0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0035D288` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035DA00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035DA38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035ED90` | 1 | 0 | 0 | 1 |
@@ -1754,6 +1756,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A4940` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A49D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4AA8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003A4CD0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
@@ -5314,7 +5317,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIListBox_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIListBox::~cUIListBox(void)` | Matching | 100.00% | 72 |
 
 ### `_Unknown/cUIListBox_getType`
 
@@ -18710,7 +18717,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0035D288`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRigidBody::updateImplicit` | Matching | 100.00% | 184 |
 
 ### `_Unknown/func_0035D340`
 
@@ -22230,7 +22241,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003A4CD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cListOpOnInput::~cListOpOnInput(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_003A4D40`
 
