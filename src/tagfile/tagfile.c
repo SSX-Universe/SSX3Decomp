@@ -13,7 +13,7 @@ typedef struct TagFileDataT {
 extern TagFileDataT* _TagFileData; // NULL until TagFileInit
 
 int _TagFileConvertSFIOError(int error);
-int _TagFileOpenStart(const char* dir, const char* name, int device, int mode);
+int _TagFileOpenStart(const char* name, int unk, int device, int mode);
 void _TagFileGetAlignementConstraints(int mode, int* alignment, int* unk);
 unsigned int _TagFileCalculatePaddedBufferSize(unsigned int size, int mode);
 
@@ -146,21 +146,21 @@ INCLUDE_ASM("tagfile/tagfile", TagFileShutdown);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileCreateStart);
 #ifdef SKIP_ASM
-int TagFileCreateStart(const char* dir, unsigned int size, int device)
+int TagFileCreateStart(const char* name, int size, int device)
 {
     _TagFileData->unk74 = 1;
     _TagFileData->unk78 = 1;
-    return _TagFileConvertSFIOError(SFIOCreateStart(dir, size, device));
+    return _TagFileConvertSFIOError(SFIOCreateStart(name, size, device));
 }
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileDeleteStart);
 #ifdef SKIP_ASM
-int TagFileDeleteStart(const char* dir, const char* name, int device)
+int TagFileDeleteStart(const char* name, int unk, int device)
 {
     _TagFileData->unk74 = 2;
     _TagFileData->unk78 = 2;
-    return _TagFileConvertSFIOError(SFIODeleteStart(dir, name, device));
+    return _TagFileConvertSFIOError(SFIODeleteStart(name, unk, device));
 }
 #endif
 
@@ -168,9 +168,9 @@ INCLUDE_ASM("tagfile/tagfile", TagFileReopenStart);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileOpenStart);
 #ifdef SKIP_ASM
-int TagFileOpenStart(const char* dir, const char* name, int device)
+int TagFileOpenStart(const char* name, int unk, int device)
 {
-    return _TagFileOpenStart(dir, name, device, 4);
+    return _TagFileOpenStart(name, unk, device, 4);
 }
 #endif
 

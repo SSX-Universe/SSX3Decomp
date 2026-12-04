@@ -14,17 +14,17 @@
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated 2026-12-05</text>
   <text x="24" y="84" class="label">Total matching</text>
-  <text x="616" y="84" class="pct" text-anchor="end">50.95%</text>
+  <text x="616" y="84" class="pct" text-anchor="end">50.97%</text>
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="94" width="301.6" height="18" rx="4" class="done"/>
-  <rect x="325.6" y="94" width="47.2" height="18" class="partial"/>
-  <text x="24" y="130" class="detail">1,698,276 of 3,333,484 bytes of code matched</text>
+  <rect x="24" y="94" width="301.8" height="18" rx="4" class="done"/>
+  <rect x="325.8" y="94" width="47.2" height="18" class="partial"/>
+  <text x="24" y="130" class="detail">1,699,196 of 3,333,484 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
-  <text x="616" y="158" class="pct" text-anchor="end">62.88%</text>
+  <text x="616" y="158" class="pct" text-anchor="end">62.98%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="168" width="372.2" height="18" rx="4" class="done"/>
-  <rect x="396.2" y="168" width="14.6" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">9,499 of 15,107 functions matched · 372 partial</text>
+  <rect x="24" y="168" width="372.9" height="18" rx="4" class="done"/>
+  <rect x="396.9" y="168" width="14.6" height="18" class="partial"/>
+  <text x="24" y="204" class="detail">9,515 of 15,107 functions matched · 372 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">14.64%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>
@@ -38,9 +38,9 @@
   <rect x="387.6" y="316" width="0.0" height="18" class="partial"/>
   <text x="24" y="352" class="detail">9,279 of 15,107 functions have real names (not func_ placeholders)</text>
   <text x="24" y="380" class="label">Variable names</text>
-  <text x="616" y="380" class="pct" text-anchor="end">14.37%</text>
+  <text x="616" y="380" class="pct" text-anchor="end">14.38%</text>
   <rect x="24" y="390" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="390" width="85.1" height="18" rx="4" class="done"/>
   <rect x="109.1" y="390" width="0.0" height="18" class="partial"/>
-  <text x="24" y="426" class="detail">904 of 6,292 variables have real names (globals the code uses, named in symbol_addrs.txt)</text>
+  <text x="24" y="426" class="detail">905 of 6,292 variables have real names (globals the code uses, named in symbol_addrs.txt)</text>
 </svg>

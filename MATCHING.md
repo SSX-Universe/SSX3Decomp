@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,499 | 62.88% |
+| Matching | 9,515 | 62.98% |
 | Partial | 372 | 2.46% |
-| Not started | 5,236 | 34.66% |
+| Not started | 5,220 | 34.55% |
 | **Total** | **15,107** | |
 
-Code matched: 1,698,276 of 3,333,484 bytes (50.95%).
+Code matched: 1,699,196 of 3,333,484 bytes (50.97%).
 
 ## Per-file summary
 
@@ -112,6 +112,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
+| `sharedlogin/sharedlogin` | 30 | 0 | 22 | 52 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `replay/replaysaveload` | 29 | 0 | 0 | 29 |
@@ -190,7 +191,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `realcore/file/cmn/stream` | 12 | 2 | 18 | 32 |
-| `sharedlogin/sharedlogin` | 14 | 0 | 38 | 52 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/ridercollide` | 9 | 4 | 3 | 16 |
@@ -36143,20 +36143,36 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedlogin/sharedlogin`
 
-14 matching, 0 partial, 38 not started (52 total)
+30 matching, 0 partial, 22 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `_SLoginStepTagFileAbortCB` | Matching | 100.00% | 8 |
 | `_SLoginStrnzcpy` | Matching | 100.00% | 80 |
+| `_SLoginStepTagFileReadAccountNameProcessCompleteCB` | Matching | 99.95% | 80 |
+| `_SLoginStateStart` | Matching | 99.94% | 72 |
 | `_SLoginStepTagFileCloseStartCB` | Matching | 99.92% | 48 |
+| `_SLoginActionCurrentShutdown` | Matching | 99.92% | 48 |
+| `_SLoginStepTagFileCreateProcessCompleteCB` | Matching | 99.90% | 40 |
+| `_SLoginStepCurrentShutdown` | Matching | 99.89% | 72 |
 | `_SLoginDynamicDataShutdown` | Matching | 99.83% | 48 |
 | `_SLoginStaticDataStartup` | Matching | 99.75% | 16 |
+| `_SLoginStepTagFileCreateStartCB` | Matching | 94.39% | 72 |
+| `_SLoginStepTagFileOpenStartCB` | Matching | 94.39% | 72 |
+| `SLoginLoadStart` | Matching | 94.39% | 72 |
+| `_SLoginStepTagFileDeleteStartCB` | Matching | 93.69% | 64 |
 | `SLoginInit` | Matching | 92.86% | 56 |
+| `_SLoginStepTagFileReadWriteAccountNameProcessFailCB` | Matching | 92.79% | 56 |
+| `_SLoginStepTagFileReadWriteAccountPasswordProcessFailCB` | Matching | 92.79% | 56 |
+| `_SLoginActionTagFileCloseDeleteProcessCompleteCB` | Matching | 91.67% | 48 |
 | `SLoginShutdown` | Matching | 91.67% | 48 |
+| `_SLoginStateCurrentShutdown` | Matching | 91.58% | 48 |
+| `_SLoginActionTagFileCloseErrorOccurredProcessCompleteCB` | Matching | 91.50% | 48 |
 | `_SLoginTagFileShutdown` | Matching | 90.00% | 40 |
+| `SLoginFileSizeExpectedGet` | Matching | 90.00% | 40 |
 | `_SLoginActionTagFileCloseDeleteProcessFailCB` | Matching | 87.50% | 32 |
 | `_SLoginStepTagFileOpenProcessCompleteCB` | Matching | 87.50% | 32 |
+| `_SLoginStepTagFileWriteAccountNameProcessCompleteCB` | Matching | 87.50% | 32 |
 | `SLoginDeleteStart` | Matching | 87.50% | 32 |
 | `SLoginStatePreviousGet` | Matching | 83.17% | 24 |
 | `SLoginActionPreviousGet` | Matching | 83.17% | 24 |

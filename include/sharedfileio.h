@@ -60,8 +60,8 @@ int SFIOValidateFilename(const char* name);
 void SFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int* blocks);
 void SFIOGetSignatureMethod(const void** method);
 int SFIOGetReservedSize(void);
-int SFIOCreateStart(const char* dir, unsigned int size, int device);
-int SFIODeleteStart(const char* dir, const char* name, int device);
+int SFIOCreateStart(const char* name, int size, int device);
+int SFIODeleteStart(const char* name, int unk, int device);
 int SFIOSetSystemData(const void* data);
 int SFIOSeekStart(void* file, int offset, int whence);
 
