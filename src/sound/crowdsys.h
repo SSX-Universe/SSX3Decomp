@@ -97,6 +97,9 @@ struct tUnknownCrowdInstance {
 class cCrowdSys : public cController {
 public:
     cCrowdSys(int maxBanks, int unknown, eSOUNDDEF_MODE mode);
+    ~cCrowdSys();
+    void func_002A6F38(); // frees the instances and the loaded files (unnamed)
+    void func_002A7718(); // stops every instance, then the crowd swell callbacks (unnamed)
     tUnknownCrowdData* CROWD_GetData(eCrowdIntensity intensity);
     void func_002A6D18(); // updates every instance
     // Creates the instances and reads the "GLOBAL" and level sections of the config file.

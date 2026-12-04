@@ -269,7 +269,7 @@ INCLUDE_ASM("sound/ssxAudio", BANKMONITOR_DestroyAll__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::BANKMONITOR_DestroyAll()
 {
-    func_002A7718(this);
+    func_002A7718();
     GetStreamSys()->BANKMONITOR_DestroyAll();
 }
 #endif

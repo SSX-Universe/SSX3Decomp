@@ -328,7 +328,14 @@ cCrowdSys::cCrowdSys(int maxBanks, int unknown, eSOUNDDEF_MODE mode)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A6B50);
+INCLUDE_ASM("sound/crowdsys", _$_9cCrowdSys);
+#ifdef SKIP_ASM
+cCrowdSys::~cCrowdSys()
+{
+    func_002A6F38();
+    D_004A36F8 = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", func_002A6D18__9cCrowdSys);
 #ifdef SKIP_ASM
@@ -358,19 +365,17 @@ void cCrowdSys::func_002A6D78(const char* configName, const char* level, int num
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A6F38__9cSSXAudio);
+INCLUDE_ASM("sound/crowdsys", func_002A6F38__9cCrowdSys);
 #ifdef SKIP_ASM
-// cSSXAudio holds the crowd system's members at the same offsets (probably its base class).
-void cSSXAudio::func_002A6F38()
+void cCrowdSys::func_002A6F38()
 {
-    func_002A7718(this);
-    cCrowdSys* crowd = reinterpret_cast<cCrowdSys*>(this);
-    if (crowd->mInstances) {
-        delete[] crowd->mInstances;
-        crowd->mInstances = 0;
-        crowd->mNumInstances = 0;
+    func_002A7718();
+    if (mInstances) {
+        delete[] mInstances;
+        mInstances = 0;
+        mNumInstances = 0;
     }
-    crowd->clearData();
+    clearData();
 }
 #endif
 
@@ -515,15 +520,14 @@ int cCrowdSys::func_002A7678(int unknown)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002A7718__FP9cSSXAudio);
+INCLUDE_ASM("sound/crowdsys", func_002A7718__9cCrowdSys);
 #ifdef SKIP_ASM
 // Stops every instance, then the bank monitor's crowd swell callbacks.
-void func_002A7718(cSSXAudio* audio)
+void cCrowdSys::func_002A7718()
 {
-    cCrowdSys* crowd = reinterpret_cast<cCrowdSys*>(audio);
-    for (int i = 0; i < crowd->mNumInstances; i++)
-        crowd->mInstances[i].func_002A6430(0.0f);
-    crowd->UnknownSlot3(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
+    for (int i = 0; i < mNumInstances; i++)
+        mInstances[i].func_002A6430(0.0f);
+    UnknownSlot3(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
 }
 #endif
 
