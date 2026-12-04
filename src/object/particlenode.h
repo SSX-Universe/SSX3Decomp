@@ -65,6 +65,26 @@ struct tParticleData {
     /* 0xD4 */ float FlipTextureRate;
 };
 
+// MultiParticleInstFunc's arguments (PSP layout and names). Size 0x10.
+struct tMultiParticleInstData {
+    tMultiParticleInstData()
+    {
+        InstId.m_ID = 0xFFFFFFFF;
+    }
+    tMultiParticleInstData(const WScriptNullType& null)
+    {
+        Id = 0;
+        InstId.m_ID = 0xFFFFFFFF;
+        Cmd = 0;
+        Null = null;
+    }
+
+    /* 0x0 */ int Id;
+    /* 0x4 */ tResourceID InstId;
+    /* 0x8 */ int Cmd; // 0 adds the instance, anything else removes it
+    /* 0xC */ WScriptNullType Null;
+};
+
 // MultiParticleFunc's arguments (PSP layout, which repeats tParticleData's fields). Size 0xE4.
 struct tMultiParticleData : public tParticleData {
     tMultiParticleData() {}
