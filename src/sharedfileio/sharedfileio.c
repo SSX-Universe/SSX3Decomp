@@ -198,6 +198,18 @@ int _SFIOValidateSeekReadWrite(int error)
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateFlush);
+#ifdef SKIP_ASM
+int _SFIOValidateFlush(int error)
+{
+    if (_SFIOState->action != 0x18 && _SFIOState->action != 8 && _SFIOState->action != 0xC && _SFIOState->action != 0x10) {
+        return 0x12;
+    }
+    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0x11) {
+        return error;
+    }
+    return 0x10;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateClose);
 #ifdef SKIP_ASM
@@ -230,12 +242,60 @@ int _SFIOValidateUnMount(int error)
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateCreate);
+#ifdef SKIP_ASM
+int _SFIOValidateCreate(int error)
+{
+    if (_SFIOState->action != 5) {
+        return 0x12;
+    }
+    if (error == 0 || error == 3 || error == 9 || error == 0xe || error == 8 || error == 0x11) {
+        return error;
+    }
+    return 0x10;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateOpen);
+#ifdef SKIP_ASM
+int _SFIOValidateOpen(int error)
+{
+    if (_SFIOState->action != 0x16 && _SFIOState->action != 6 && _SFIOState->action != 0xE && _SFIOState->action != 0xA) {
+        return 0x12;
+    }
+    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0xd || error == 0x11) {
+        return error;
+    }
+    return 0x10;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateDelete);
+#ifdef SKIP_ASM
+int _SFIOValidateDelete(int error)
+{
+    if (_SFIOState->action != 0x13 && _SFIOState->action != 0x14 && _SFIOState->action != 0x15) {
+        return 0x12;
+    }
+    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0xd || error == 6 || error == 5 || error == 0x11) {
+        return error;
+    }
+    return 0x10;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateDestroy);
+#ifdef SKIP_ASM
+int _SFIOValidateDestroy(int error)
+{
+    if (_SFIOState->action != 0x12) {
+        return 0x12;
+    }
+    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0xd || error == 0x11) {
+        return error;
+    }
+    return 0x10;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateGetFreeSpace);
 #ifdef SKIP_ASM
@@ -270,6 +330,18 @@ int _SFIOValidateGetFreeEntry(int error)
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateSetAttr);
+#ifdef SKIP_ASM
+int _SFIOValidateSetAttr(int error)
+{
+    if (_SFIOState->action != 0x17) {
+        return 0x12;
+    }
+    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0x11) {
+        return error;
+    }
+    return 0x10;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOProcessNoAction);
 #ifdef SKIP_ASM
