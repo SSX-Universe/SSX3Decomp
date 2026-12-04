@@ -898,6 +898,15 @@ Retail loads mAttr into `a0`, shifts the layer into `v0` and builds the new word
 it to `a0` and builds the word in `v0`. Tried: ternary and if/else on the layer, int, unsigned and char locals,
 setDrawLayer, compound assignment per branch, a reference to mAttr and two locals. setColour only matches the order
 when the colour is set inside the argument (comma expression or a helper returning a reference).
+## be/beintbagt: `func_00150558__FiP16tUnknownBAGTData` (86.94%)
+
+Fills the first 15 slots of a career's tUnknownBAGTData with a character's default uber variants (a 9-case
+switch plus default, which matches, shared tails included), then sets each slot's two variant masks. In the
+slot loop retail indexes each field from the slot address (`i*6 + data`, then +2/+4) and keeps the masks in
+registers; this build hoists `data+2`/`data+4` out of the loop. Tried: unsigned short/int/unsigned int mask
+locals, for and do-while loops, the count in a local, a slot reference or pointer (85.99%), and four forms
+of the final mask (`~((1 << UberVar[1]) | 3)` is best). Best: a `slots` pointer local.
+
 ## be/beintbagt: `func_0014FF90__C16cBEBAGTInterfaceiiPi` (79.00%)
 
 Stores the grab's uber variant count and returns its table. Retail loads both fields before the store and forms the
