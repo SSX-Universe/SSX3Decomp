@@ -76,6 +76,8 @@ void MEM_printclassf(MEMCLASS* mem, const char* format, void (*print)(const char
 void MEM_printclass(MEMCLASS* mem);
 // Allocates a block for an RPC buffer.
 void* RpcAlloc(int size);
+// Frees a block from RpcAlloc (the PSP build calls MEM_free).
+void NetFree(void* ptr);
 // The class MEM_print prints (0x004A2E78).
 extern MEMCLASS* D_004A2E78;
 void MEM_print(void);
