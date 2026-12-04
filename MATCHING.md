@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,387 | 62.14% |
-| Partial | 354 | 2.34% |
-| Not started | 5,366 | 35.52% |
+| Partial | 355 | 2.35% |
+| Not started | 5,365 | 35.51% |
 | **Total** | **15,107** | |
 
 Code matched: 1,692,372 of 3,330,684 bytes (50.81%).
@@ -137,7 +137,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `object/crowdman3d` | 18 | 3 | 1 | 22 |
 | `render/font` | 20 | 1 | 0 | 21 |
-| `render/irradiance` | 18 | 2 | 3 | 23 |
+| `render/irradiance` | 18 | 3 | 2 | 23 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistate` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
@@ -24429,12 +24429,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPlayer::func_00127848` | Matching | 100.00% | 120 |
+| `cPlayer::getUberGrindHeld` | Matching | 100.00% | 120 |
 | `cPlayer::vibrationBump(float)` | Matching | 100.00% | 16 |
 | `cPlayer::vibrationRumble(float)` | Matching | 100.00% | 8 |
 | `cPlayer::vibrationUpdate` | Matching | 99.98% | 176 |
 | `cPlayer::cPlayer(int)` | Matching | 99.62% | 584 |
-| `cPlayer::func_001276F0` | Matching | 98.84% | 344 |
+| `cPlayer::getGrabHeld` | Matching | 98.84% | 344 |
 | `func_00125B18(float*, cPadDevice*, bool)` | Matching | 98.76% | 344 |
 | `cPlayer::vibrationReset` | Matching | 75.00% | 16 |
 
@@ -24756,7 +24756,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::setInitialPointsTotal(int)` | Matching | 87.50% | 32 |
 | `cRiderMetrix::evRailSpin(float, int)` | Matching | 87.50% | 32 |
 | `cRiderMetrix::evDangerLevelChange(int)` | Matching | 75.00% | 16 |
-| `cRiderMetrix::func_0011A0D0` | Matching | 75.00% | 16 |
+| `cRiderMetrix::evDangerFail` | Matching | 75.00% | 16 |
 
 ### `animation/animdatabase`
 
@@ -31013,7 +31013,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/irradiance`
 
-18 matching, 2 partial, 3 not started (23 total)
+18 matching, 3 partial, 2 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31037,6 +31037,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIrradiance::func_00389558(t3Vector const &)` | Matching | 92.86% | 56 |
 | `cIrradiance::Clear` | Matching | 91.67% | 48 |
 | `cIrradianceDataBase::Get(int)` | Matching | 90.00% | 40 |
+| `cIrradiance::func_00389308(float, float, float, float, t3Vector const &)` | Partial | 54.19% | 536 |
 
 ### `render/lightman`
 

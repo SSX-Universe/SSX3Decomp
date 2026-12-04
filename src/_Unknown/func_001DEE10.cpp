@@ -17,7 +17,7 @@ void cFEPopupScreenPos::onCreateScreen()
         mHashName = GetHashValue32("24screen_position");
     }
     cBEOptionInterface* options =
-        static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(4)));
+        static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     mX = options->getOptions().iHzDelta;
     mY = options->getOptions().iVtDelta;
 }

@@ -23,8 +23,8 @@ public:
     virtual void vibrationUpdate(); // passes the rumble to the pad
     virtual float scorePath(cAIPath* path); // cRider slot 20 (PSP name)
     // Unnamed (see docs/unnamed_symbols.md): which Trick1-15 or UberGrind1-4 input is on, counted from 0, or -1.
-    int func_001276F0();
-    int func_00127848();
+    int getGrabHeld();
+    int getUberGrindHeld();
     void setInput(cInput* input, cPadDevice* pad) // PSP name
     {
         Input = input;

@@ -52,9 +52,9 @@ INCLUDE_RODATA("ai/player", D_00458360);
 
 INCLUDE_RODATA("ai/player", D_004583A8);
 
-INCLUDE_ASM("ai/player", func_001276F0__7cPlayer);
+INCLUDE_ASM("ai/player", getGrabHeld__7cPlayer);
 #ifdef SKIP_ASM
-int cPlayer::func_001276F0()
+int cPlayer::getGrabHeld()
 {
     if (Input->getState(kIS_Trick1)) {
         return 0;
@@ -105,9 +105,9 @@ int cPlayer::func_001276F0()
 }
 #endif
 
-INCLUDE_ASM("ai/player", func_00127848__7cPlayer);
+INCLUDE_ASM("ai/player", getUberGrindHeld__7cPlayer);
 #ifdef SKIP_ASM
-int cPlayer::func_00127848()
+int cPlayer::getUberGrindHeld()
 {
     if (Input->getState(kIS_UberGrind1)) {
         return 0;

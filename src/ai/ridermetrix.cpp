@@ -1642,10 +1642,10 @@ float cRiderMetrix::evDangerLevelChange(int level)
 }
 #endif
 
-INCLUDE_ASM("ai/ridermetrix", func_0011A0D0__12cRiderMetrix);
+INCLUDE_ASM("ai/ridermetrix", evDangerFail__12cRiderMetrix);
 #ifdef SKIP_ASM
 // PS2 only: no PSP counterpart sits between evDangerLevelChange and evMissionStart. Worth nothing.
-float cRiderMetrix::func_0011A0D0()
+float cRiderMetrix::evDangerFail()
 {
     return 0.0f;
 }
