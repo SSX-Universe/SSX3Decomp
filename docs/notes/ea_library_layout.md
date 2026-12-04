@@ -97,10 +97,16 @@ coincidences.
 
 ## DirtyDnas and DirtyElf (0x3FCFD8-0x3FD908)
 
-The DNAS authentication code is loaded as an ELF overlay. `dirtysock/dirtyelf` (0x3FD1D8-0x3FD908) is DirtySock's
+The DNAS authentication code is loaded as an ELF overlay. `dirtysock/dirtyelf` (0x3FD1D8-0x3FD810) is DirtySock's
 ELF loader: `_DirtyElfValidateHeader` checks the `\x7FELF` magic, the section helpers index the 0x28-byte section
-headers, and `DirtyElfParse`/`DirtyElfRelocate`/`DirtyElfGetSymbolAddrByName` follow Burnout 3's libdirtyelf in
-order and size. `DirtyElfGetSymbolAddrByIndex` is the weakest of these names (order plus its caller only).
-`dirtysock/dirtydnas` (0x3FCFD8-0x3FD1D8) starts with `DirtyDnasInit(data, size)`, which parses and relocates the
-overlay; online/dnasman calls it right after loading the file. The four functions after it call through the
-overlay's export table and don't line up with Burnout 3's newer DirtyDnas, so they keep placeholders.
+headers, `_DirtyElfRelocateSection` applies R_MIPS_32/26/HI16/LO16 relocations, and `DirtyElfParse`/
+`DirtyElfRelocate`/`DirtyElfGetSymbolAddrByName` follow Burnout 3's libdirtyelf in order and size. The types are in
+include/dirtyelf.h.
+
+`dirtysock/dirtydnas` (0x3FCFD8-0x3FD1D8) has Burnout 3's libdirtydnas API. `DirtyDnasInit(data, size)` parses the
+overlay, relocates it and looks up its `DirtyDnasRelInit`, `DirtyDnasRelUpdt` and `DirtyDnasRelExit` entry points
+(kept in `_DirtyDnasRelInit`/`Updt`/`Exit`). `DirtyDnasStart`, `DirtyDnasUpdate` and `DirtyDnasStop` call them, and
+`DirtyDnasExecute` runs the three in a loop with a callback. During relocation, symbol addresses that fall inside the
+overlay's `_reloctable` symbol are replaced from `_dnasimports` (0x3FD810, 0xF8 bytes of game addresses in .text right
+after dirtyelf; Burnout 3 puts its `_dnasimports` at the start of dirtydnas.o). Splat disassembles the table as a
+handwritten function, so it still sits at the end of the dirtyelf split.

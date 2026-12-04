@@ -2,20 +2,22 @@
 #define DNAS_H
 
 // DirtySock's DNAS (Dynamic Network Authentication System) layer, src/dirtysock/dirtydnas.c. DirtyDnasInit loads
-// the DNAS overlay with DirtyElf (named from Burnout 3); the other calls go through the overlay's export table
-// and Burnout 3's newer DirtyDnas doesn't line up with them, so they keep placeholder names.
+// the DNAS overlay with DirtyElf and looks up its DirtyDnasRelInit/Updt/Exit entry points; Start, Update, Stop and
+// Execute call through them (names from Burnout 3's libdirtydnas, which has the same API).
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 struct tUnknownDNASParam;
-void func_003FD0D8(struct tUnknownDNASParam* param);
+void DirtyDnasStart(struct tUnknownDNASParam* param);
 // Takes the loaded authentication data; negative on error.
 int DirtyDnasInit(void* data, int size);
 // 0 once the authentication has finished.
-int func_003FD100(int handle);
+int DirtyDnasUpdate(int handle);
 // Fills in the result (0x38C bytes); 0 on success.
-int func_003FD128(void* result);
+int DirtyDnasStop(void* result);
+// Start, then Update with !callback(context) until it stops returning 1, then Stop.
+int DirtyDnasExecute(struct tUnknownDNASParam* param, void* result, int (*callback)(void* context), void* context);
 
 #ifdef __cplusplus
 }

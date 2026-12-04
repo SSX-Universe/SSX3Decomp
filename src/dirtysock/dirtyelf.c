@@ -1,4 +1,8 @@
 #include "common.h"
+#include "dirtyelf.h"
+#include <string.h>
+
+void _DirtyElfRelocateSection(DirtyElfT* elf, const char* name, const char* relName, const DirtyElfImportsT* imports);
 
 INCLUDE_ASM("dirtysock/dirtyelf", _DirtyElfValidateHeader);
 #ifdef SKIP_ASM
@@ -10,24 +14,204 @@ int _DirtyElfValidateHeader(const unsigned int* header)
 
 INCLUDE_ASM("dirtysock/dirtyelf", _DirtyElfGetSectionByNum);
 #ifdef SKIP_ASM
-char* _DirtyElfGetSectionByNum(char** elf, int index)
+DirtyElfSectionT* _DirtyElfGetSectionByNum(DirtyElfT* elf, int index)
 {
-    return *elf + *(int*)(*elf + 0x20) + index * 0x28;
+    return (DirtyElfSectionT*)(elf->image + ((DirtyElfHeaderT*)elf->image)->shoff + index * sizeof(DirtyElfSectionT));
 }
 #endif
 
 INCLUDE_ASM("dirtysock/dirtyelf", _DirtyElfGetSectionByName);
+#ifdef SKIP_ASM
+DirtyElfSectionT* _DirtyElfGetSectionByName(DirtyElfT* elf, const char* name)
+{
+    char* image = elf->image;
+    DirtyElfHeaderT* header = (DirtyElfHeaderT*)image;
+    DirtyElfSectionT* section = (DirtyElfSectionT*)(image + header->shoff);
+    unsigned int names = section[header->shstrndx].offset;
+    unsigned int i;
+
+    for (i = 0; i < header->shnum; i++, section++) {
+        if (strcmp(image + (names + section->name), name) == 0) {
+            return section;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/dirtyelf", _DirtyElfGetSectionOffset);
+#ifdef SKIP_ASM
+unsigned int _DirtyElfGetSectionOffset(DirtyElfT* elf, unsigned int index)
+{
+    unsigned int offset;
+
+    if (index < 0xFF00) { // SHN_LORESERVE
+        offset = _DirtyElfGetSectionByNum(elf, index)->offset;
+    } else {
+        offset = index == 0xFFF1 ? 0xFFF00000 : 0; // SHN_ABS
+    }
+    return offset;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/dirtyelf", _DirtyElfRelocateSection);
+#ifdef SKIP_ASM
+// A relocation (Elf32_Rel).
+typedef struct DirtyElfRelT {
+    unsigned int offset;
+    unsigned int info; // symbol index << 8 | type
+} DirtyElfRelT;
+
+// A R_MIPS_HI16 waiting for its R_MIPS_LO16.
+typedef struct DirtyElfHi16T {
+    unsigned int index; // word index in the section
+    unsigned int insn;
+} DirtyElfHi16T;
+
+// 90.5%: register allocation differs, see docs/problematic_functions.md
+void _DirtyElfRelocateSection(DirtyElfT* elf, const char* name, const char* relName, const DirtyElfImportsT* imports)
+{
+    char symbolName[256];
+    DirtyElfHi16T hi16[32];
+    unsigned int numRels;
+    DirtyElfSectionT* section;
+    DirtyElfSectionT* relSection;
+    DirtyElfRelT* rel;
+    unsigned int* data;
+    unsigned int numHi16;
+    unsigned int i;
+    unsigned int j;
+    unsigned int index;
+    unsigned int type;
+    unsigned int insn;
+    int address;
+    unsigned int carry;
+
+    section = _DirtyElfGetSectionByName(elf, name);
+    relSection = _DirtyElfGetSectionByName(elf, relName);
+    if (section == 0 || relSection == 0) {
+        return;
+    }
+    numHi16 = 0;
+    rel = (DirtyElfRelT*)(elf->image + relSection->offset);
+    numRels = relSection->size / sizeof(DirtyElfRelT);
+    data = (unsigned int*)(elf->image + section->offset);
+    for (i = 0; i < numRels; i++, rel++) {
+        index = rel->offset / 4;
+        type = rel->info & 0xFF;
+        insn = data[index];
+        address = (int)DirtyElfGetSymbolAddrByIndex(elf, rel->info >> 8, symbolName);
+        if ((char*)address >= imports->base && (char*)address < imports->base + imports->size) {
+            address = *(int*)(imports->table + ((char*)address - imports->base));
+        }
+        switch (type) {
+        case 2: // R_MIPS_32
+            data[index] = insn + address;
+            break;
+        case 4: // R_MIPS_26
+            data[index] = insn + ((unsigned int)address >> 2);
+            break;
+        case 5: // R_MIPS_HI16
+            if (numHi16 < 31) {
+                hi16[numHi16].index = index;
+                hi16[numHi16].insn = insn;
+                numHi16++;
+            }
+            break;
+        case 6: // R_MIPS_LO16
+            address += ((unsigned short)hi16[0].insn << 16) + (short)insn;
+            data[index] = (insn & 0xFFFF0000) | (address & 0xFFFF);
+            carry = (address >> 15) & 1;
+            for (j = 0; j < numHi16; j++) {
+                data[hi16[j].index] = (hi16[j].insn & 0xFFFF0000) | (((unsigned int)address >> 16) + carry);
+            }
+            numHi16 = 0;
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("dirtysock/dirtyelf", DirtyElfParse);
+#ifdef SKIP_ASM
+int DirtyElfParse(DirtyElfT* elf, char* image, int size)
+{
+    DirtyElfSectionT* text;
+    DirtyElfSectionT* symtab;
+    DirtyElfSectionT* strtab;
+    int result = 0;
+
+    // ET_REL, EM_MIPS
+    if (_DirtyElfValidateHeader((const unsigned int*)image) && *(unsigned int*)&((DirtyElfHeaderT*)image)->type == 0x80001) {
+        elf->size = size;
+        elf->image = image;
+        result = 1;
+        text = _DirtyElfGetSectionByName(elf, ".text");
+        symtab = _DirtyElfGetSectionByName(elf, ".symtab");
+        strtab = _DirtyElfGetSectionByName(elf, ".strtab");
+        if (text != 0) {
+            elf->text = image + text->offset;
+            elf->textSize = text->size;
+        }
+        if (strtab != 0) {
+            elf->strings = image + strtab->offset;
+        }
+        if (symtab != 0) {
+            elf->numSymbols = symtab->size / sizeof(DirtyElfSymbolT);
+            elf->symbols = (DirtyElfSymbolT*)(image + symtab->offset);
+        }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/dirtyelf", DirtyElfRelocate);
+#ifdef SKIP_ASM
+void DirtyElfRelocate(DirtyElfT* elf, const DirtyElfImportsT* imports)
+{
+    _DirtyElfRelocateSection(elf, ".text", ".rel.text", imports);
+    _DirtyElfRelocateSection(elf, ".data", ".rel.data", imports);
+    _DirtyElfRelocateSection(elf, ".rodata", ".rel.rodata", imports);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/dirtyelf", DirtyElfGetSymbolAddrByIndex);
+#ifdef SKIP_ASM
+// 91.8%: retail copies index to s0 on entry, see docs/problematic_functions.md
+char* DirtyElfGetSymbolAddrByIndex(DirtyElfT* elf, int index, char* name)
+{
+    char* address = 0;
+    DirtyElfSymbolT* symbol;
+
+    if (elf->symbols != 0 && elf->strings != 0) {
+        symbol = &elf->symbols[index];
+        strcpy(name, elf->strings + symbol->name);
+        address = elf->image + _DirtyElfGetSectionOffset(elf, symbol->shndx) + symbol->value;
+    }
+    return address;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/dirtyelf", DirtyElfGetSymbolAddrByName);
+#ifdef SKIP_ASM
+char* DirtyElfGetSymbolAddrByName(DirtyElfT* elf, const char* name)
+{
+    char* address = 0;
+    DirtyElfSymbolT* symbol;
+    unsigned int i;
 
-INCLUDE_ASM("dirtysock/dirtyelf", func_003FD810);
+    if (elf->symbols != 0 && elf->strings != 0) {
+        symbol = elf->symbols;
+        for (i = 0; i < elf->numSymbols; i++) {
+            if (strcmp(elf->strings + symbol->name, name) == 0) {
+                address = elf->image + _DirtyElfGetSectionOffset(elf, symbol->shndx) + symbol->value;
+                break;
+            }
+            symbol++;
+        }
+    }
+    return address;
+}
+#endif
+
+INCLUDE_ASM("dirtysock/dirtyelf", _dnasimports);

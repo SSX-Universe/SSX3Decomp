@@ -12,7 +12,7 @@ struct tUnknownDNASKey {
 };
 extern const tUnknownDNASKey D_004A2ED8;
 
-// The parameters func_003FD0D8 starts the authentication with. Size 0xA0.
+// The parameters DirtyDnasStart starts the authentication with. Size 0xA0.
 struct tUnknownDNASParam {
     /* 0x00 */ char Unknown00[0x48];
     /* 0x48 */ unsigned char* Unknown48; // CONFIG.DAT
@@ -66,7 +66,7 @@ struct tUnknownDNASAuth {
     /* 0x008 */ int Unknown08; // its size
     /* 0x00C */ unsigned char* Unknown0C; // CONFIG.DAT
     /* 0x010 */ int Unknown10; // its size
-    /* 0x014 */ int Unknown14; // passed to func_003FD100
+    /* 0x014 */ int Unknown14; // passed to DirtyDnasUpdate
     /* 0x018 */ int Unknown18; // the asyncfile request
     /* 0x01C */ int Unknown1C; // set when authentication succeeded
     /* 0x020 */ int Unknown20;

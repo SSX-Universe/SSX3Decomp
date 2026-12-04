@@ -137,8 +137,10 @@ STATIC_INIT_UNITS = static_init_units()
 # shape/cmn is EA's C shape library, built without $gp-relative small data: retail addresses its globals and
 # strings absolutely (lui/addiu), where the game's -G8 default would use $gp.
 # EA's realcore, snd, shape and netgame libraries address their globals absolutely (lui/addiu), never through
-# $gp. DirtySock and the 0x003D6000-0x003DBFFF library do use $gp, so _UnknownLib and dirtysock/ keep the default.
-UNIT_CFLAGS = {"src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/netgame/": " -G0"}
+# $gp. DirtySock and the 0x003D6000-0x003DBFFF library do use $gp, so _UnknownLib and dirtysock/ keep the default,
+# except DirtyDnas and DirtyElf, which address their globals and strings absolutely too.
+UNIT_CFLAGS = {"src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/netgame/": " -G0",
+               "src/dirtysock/dirtydnas.c": " -G0", "src/dirtysock/dirtyelf.c": " -G0"}
 
 
 def unit_cflags(src_paths) -> str:
@@ -440,7 +442,8 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if dual_objects:
                 t = build(entry.object_path, entry.src_paths, "cc", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cc_ee_as", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                build(entry.object_path, entry.src_paths, "cc_ee_as", out_dir=f"{BUILD_DIR}obj/current",
+                      extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
                     link_copy(entry, t)
             else:

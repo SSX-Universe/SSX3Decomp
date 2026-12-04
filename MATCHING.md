@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,565 | 63.32% |
-| Partial | 380 | 2.52% |
-| Not started | 5,162 | 34.17% |
+| Matching | 9,576 | 63.39% |
+| Partial | 386 | 2.56% |
+| Not started | 5,145 | 34.06% |
 | **Total** | **15,107** | |
 
-Code matched: 1,703,540 of 3,333,484 bytes (51.10%).
+Code matched: 1,704,860 of 3,333,484 bytes (51.14%).
 
 ## Per-file summary
 
@@ -246,6 +246,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
+| `dirtysock/dirtyelf` | 7 | 2 | 1 | 10 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
@@ -262,6 +263,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintcharacter` | 8 | 0 | 0 | 8 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `checksum/checksumcrc32` | 8 | 0 | 2 | 10 |
+| `crypt/cryptxor` | 6 | 2 | 0 | 8 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festateriderbio` | 8 | 0 | 0 | 8 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
@@ -318,6 +320,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/resetcontrol` | 5 | 0 | 0 | 5 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
+| `dirtysock/dirtydnas` | 3 | 2 | 0 | 5 |
 | `object/counternode` | 5 | 0 | 0 | 5 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
@@ -360,7 +363,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `bx/blockman` | 2 | 1 | 0 | 3 |
-| `crypt/cryptxor` | 3 | 0 | 5 | 8 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
@@ -381,7 +383,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestatepre` | 2 | 0 | 0 | 2 |
 | `be/bestaterace` | 2 | 0 | 0 | 2 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
-| `dirtysock/dirtyelf` | 2 | 0 | 8 | 10 |
 | `dirtysock/netconn` | 2 | 0 | 1 | 3 |
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
@@ -30295,12 +30296,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `crypt/cryptxor`
 
-3 matching, 0 partial, 5 not started (8 total)
+6 matching, 2 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `_CryptXOR_IsInitialized` | Matching | 99.75% | 16 |
+| `_CryptXOR_Start` | Matching | 94.75% | 80 |
+| `_CryptXOR_Stop` | Matching | 93.38% | 64 |
 | `_CryptXOR_Init` | Matching | 89.80% | 40 |
+| `_CryptXOR_Shutdown` | Matching | 87.00% | 32 |
+| `_CryptXOR_Encrypt` | Partial | 78.69% | 144 |
+| `_CryptXOR_Decrypt` | Partial | 78.69% | 144 |
 | `CryptXORQueryType` | Matching | 75.00% | 16 |
 
 ### `dirtysock/cryptmd5`
@@ -30313,15 +30319,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/dirtydnas`
 
-0 matching, 0 partial, 5 not started (5 total)
+3 matching, 2 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `DirtyDnasInit` | Matching | 99.38% | 256 |
+| `DirtyDnasExecute` | Partial | 98.47% | 136 |
+| `DirtyDnasUpdate` | Matching | 90.00% | 40 |
+| `DirtyDnasStop` | Matching | 90.00% | 40 |
+| `DirtyDnasStart` | Partial | 88.00% | 40 |
 
 ### `dirtysock/dirtyelf`
 
-2 matching, 0 partial, 8 not started (10 total)
+7 matching, 2 partial, 1 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `_DirtyElfValidateHeader` | Matching | 100.00% | 24 |
+| `_DirtyElfGetSectionByName` | Matching | 100.00% | 168 |
+| `_DirtyElfGetSectionOffset` | Matching | 100.00% | 64 |
+| `DirtyElfParse` | Matching | 98.03% | 264 |
+| `DirtyElfGetSymbolAddrByName` | Matching | 97.83% | 184 |
+| `DirtyElfRelocate` | Matching | 95.00% | 128 |
+| `DirtyElfGetSymbolAddrByIndex` | Partial | 91.77% | 120 |
+| `_DirtyElfRelocateSection` | Partial | 90.53% | 608 |
 | `_DirtyElfGetSectionByNum` | Matching | 87.50% | 32 |
 
 ### `dirtysock/dirtylibps2`

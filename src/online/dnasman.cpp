@@ -74,7 +74,7 @@ void tUnknownDNASAuth::func_002562D0()
     Param.Unknown98 = Unknown20;
     Param.Unknown9C = 1;
     Unknown00 = 4;
-    func_003FD0D8(&Param);
+    DirtyDnasStart(&Param);
 }
 #endif
 
@@ -164,9 +164,9 @@ INCLUDE_ASM("online/dnasman", func_002565E0__16tUnknownDNASAuth);
 #ifdef SKIP_ASM
 void tUnknownDNASAuth::func_002565E0()
 {
-    if (func_003FD100(Unknown14) == 0) {
+    if (DirtyDnasUpdate(Unknown14) == 0) {
         MEM_fill(&Unknown0C4, 0, sizeof(Unknown0C4));
-        int result = func_003FD128(&Unknown0C4);
+        int result = DirtyDnasStop(&Unknown0C4);
         Unknown450[0] = 0;
         Unknown650[0] = 0;
         Unknown850[0] = 0;
