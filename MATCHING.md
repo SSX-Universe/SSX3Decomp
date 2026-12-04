@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,299 | 61.55% |
+| Matching | 9,301 | 61.57% |
 | Partial | 339 | 2.24% |
-| Not started | 5,469 | 36.20% |
+| Not started | 5,467 | 36.19% |
 | **Total** | **15,107** | |
 
-Code matched: 1,655,532 of 3,330,616 bytes (49.71%).
+Code matched: 1,656,964 of 3,330,616 bytes (49.75%).
 
 ## Per-file summary
 
@@ -54,8 +54,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
 | `fe/messagecenter` | 57 | 5 | 0 | 62 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
+| `ai/ai` | 58 | 1 | 1 | 60 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
-| `ai/ai` | 57 | 1 | 2 | 60 |
 | `fe/festatenetmessenger` | 54 | 3 | 1 | 58 |
 | `fe/ovstatemap` | 54 | 3 | 2 | 59 |
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
@@ -435,6 +435,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/RpcAlloc` | 1 | 0 | 0 | 1 |
 | `_Unknown/USTR_sprintf` | 1 | 0 | 0 | 1 |
 | `_Unknown/___Q26online15AcctLockedEvent` | 1 | 0 | 0 | 1 |
+| `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLogin` | 1 | 0 | 0 | 1 |
 | `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/addnode` | 1 | 0 | 0 | 1 |
 | `_Unknown/alloc` | 1 | 0 | 0 | 1 |
@@ -2495,7 +2496,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLogin`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `AccountDetailsMenu<cDebugLobbyScreen::OnLogin>::~AccountDetailsMenu(void)` | Matching | 0.00% | 128 |
 
 ### `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate`
 
@@ -23519,7 +23524,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-57 matching, 1 partial, 2 not started (60 total)
+58 matching, 1 partial, 1 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23554,6 +23559,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::initComputerRiders` | Matching | 99.92% | 472 |
 | `cAI::purgeAnims` | Matching | 99.91% | 128 |
 | `cAI::initComputerActors` | Matching | 99.90% | 392 |
+| `cAI::render` | Matching | 99.69% | 1304 |
 | `cAI::initMissionRiders` | Matching | 99.62% | 544 |
 | `cAI::applyPlayerRulesCustom(cPlayer *, int)` | Matching | 99.21% | 512 |
 | `cAI::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.94% | 376 |
