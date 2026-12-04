@@ -35,6 +35,9 @@ public:
     static void callbackSysRecheckFile();
     static void func_00186C98();
     static void func_00186D60();
+    // Unnamed: steps the file reads through mStage (it calls readSetFileType); callbackFileChecked runs it on
+    // mInstance.
+    void func_00187A38();
 
     // PSP statics, in PSP order. mStage is the screen's step (callbackAcknowledgeCardStatusChange checks it is at
     // least 4); mProfileFile is the chosen profile file; mInstance is set by the constructor and cleared by the
