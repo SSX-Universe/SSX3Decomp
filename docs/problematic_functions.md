@@ -1591,3 +1591,9 @@ chained assignment in both directions.
   an inlined reference-returning accessor our t4Vector lacks.
 - **Tried:** direct member access, ->, casts, references and pointer locals (all fold the offset). Adding the
   accessors to t4Vector is a wide-header experiment, left for later.
+
+## mem/memclass: MEMCLASS_create (99.19%)
+
+- **Best:** 99.19% (`scripts/check_func.py mem/memclass MEMCLASS_create`); same behaviour.
+- **Differs:** one register. Retail loads the constant 1 into v0 where ours uses v1 (and the knock-on move).
+- **Tried:** hasmutex as int and as the PSP's bool (no change).

@@ -5,6 +5,7 @@
 
 INCLUDE_ASM("mem/memclass", MEMCLASS_create);
 #ifdef SKIP_ASM
+// 99.19%: see docs/problematic_functions.md (mem/memclass MEMCLASS_create)
 // Links a block into its class's free list, which is kept in address order, searching from the nearer end
 // (PSP name; inlined here).
 static inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
