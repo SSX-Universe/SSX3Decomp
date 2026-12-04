@@ -3,6 +3,18 @@
 
 // Memory helpers from EA's RealCore library (C code, so unmangled names).
 struct MEMCLASS;
+struct MEMBLOCK;
+
+// A free block: a block header followed by the free list links (PSP layout). Size 0x18.
+struct FREEBLOCK {
+    /* 0x00 */ unsigned short signature; // 0x4246 ("FB")
+    /* 0x02 */ unsigned short type;
+    /* 0x04 */ int size;
+    /* 0x08 */ MEMBLOCK* next;
+    /* 0x0C */ MEMBLOCK* prev;
+    /* 0x10 */ FREEBLOCK* nextfree;
+    /* 0x14 */ FREEBLOCK* prevfree;
+};
 
 // The header in front of every block a memory class hands out (PSP layout). Size 0x10.
 struct MEMBLOCK {
@@ -12,6 +24,26 @@ struct MEMBLOCK {
     /* 0x8 */ MEMBLOCK* next;
     /* 0xC */ MEMBLOCK* prev;
 };
+
+#include "mutex.h"
+
+// A memory class (a heap), kept just after its low block header (PSP names). Size 0x50.
+struct MEMCLASS {
+    /* 0x00 */ char name[8];
+    /* 0x08 */ MEMBLOCK* bottomblock;
+    /* 0x0C */ MEMBLOCK* topblock;
+    /* 0x10 */ FREEBLOCK freehead; // the free list's head, in address order
+    /* 0x28 */ int defaultalign;
+    /* 0x2C */ int align;
+    /* 0x30 */ int infosize;
+    /* 0x34 */ int flags;
+    /* 0x38 */ int hasmutex; // a bool in the PSP build; the PS2 stores a word
+    /* 0x3C */ MUTEX mutex;
+    /* 0x4C */ void* freeadr;
+};
+
+// The memory classes by class ID (unnamed; see docs/unnamed_symbols.md).
+extern MEMCLASS* D_004D2438[64];
 
 // The C++ worker behind MEM_allocalign, which passes true for the last argument (meaning unknown).
 void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknown);
