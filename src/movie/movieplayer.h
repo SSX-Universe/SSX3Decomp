@@ -3,17 +3,24 @@
 
 #include "common.h"
 #include "render/graphicsman.h"
+#include "shape.h"
 
 namespace RCMP {
-struct FRAME;
 struct DECODER;
+
+// A decoded frame (PSP DWARF names; size 0xC).
+struct FRAME {
+    /* 0x0 */ int m_FrameType; // FRAME_TYPE_ENUM, not defined yet
+    /* 0x4 */ SHAPE* m_Shp;    // the frame's image
+    /* 0x8 */ char Unknown8[0x4];
+};
 
 // The movie library's video driver (the July 17 prototype's name and vtable: slots 2-5 are pure, slot 6 is
 // CompleteDraw). The func_ names are those of the PS2 driver's overrides.
 struct VIDEO_DRIVER {
     /* 0x0 */ DECODER* mDecoder;
     /* 0x4 */ // vtable pointer
-    virtual ~VIDEO_DRIVER();
+    virtual ~VIDEO_DRIVER() {} // inline: SSX_VD_PS2_SINGLE_BUFFERD destructor inlines it
     virtual void func_002543F0(float x, float y, float z) = 0;
     virtual void func_00254400(float x, float y) = 0;
     virtual void func_00254C48(FRAME* frame) = 0; // cMoviePlayer::asyncRender passes the new frame
