@@ -8,6 +8,8 @@
 // The texture columns the board trails are drawn with (PSP names).
 class cBoardTrail {
 public:
+    static int& Texture() { return m_Texture; } // PSP name
+    static int m_Texture;
     static float& BaseU() { return m_BaseU; }
     static float& InnerU() { return m_InnerU; }
     static float& OuterU() { return m_OuterU; }

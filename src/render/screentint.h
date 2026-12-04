@@ -20,6 +20,8 @@ public:
     static float LightningBlueColour();
     static void Fill(float value);
     static int& Enable() { return m_Enable; }
+    static float& LightningChance() { return m_LightningChance; } // PSP name
+    static int& LightningEnable() { return m_LightningEnable; }   // PSP name
 
     static int m_Enable;
 

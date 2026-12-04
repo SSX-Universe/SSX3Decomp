@@ -7,6 +7,8 @@
 class cLightGlow {
 public:
     static int& Enable() { return m_Enable; }
+    static int& Texture() { return m_Texture; } // PSP name
+    static int m_Texture;
     static int m_Enable;
     static int m_OverrideWP;
     static int m_PS2CaptureSize;
