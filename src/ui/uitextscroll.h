@@ -24,6 +24,7 @@ struct tUITextScroll : public tUIBaseObject {
 class cUITextScroll : public cUIThing {
 public:
     cUITextScroll(cUIScreen* screen, cUIThing* parent);
+    virtual ~cUITextScroll();
     void addUnicodeStringByID(unsigned int stringID);
     void addAsciiString(const char* text);
     void setAsciiString(const char* text);
