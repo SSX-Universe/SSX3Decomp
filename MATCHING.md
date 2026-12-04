@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,318 | 61.68% |
+| Matching | 9,319 | 61.69% |
 | Partial | 344 | 2.28% |
-| Not started | 5,445 | 36.04% |
+| Not started | 5,444 | 36.04% |
 | **Total** | **15,107** | |
 
-Code matched: 1,663,756 of 3,330,616 bytes (49.95%).
+Code matched: 1,663,860 of 3,330,616 bytes (49.96%).
 
 ## Per-file summary
 
@@ -1110,6 +1110,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DF6A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF6E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF750` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DF878` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF8E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF960` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF988` | 1 | 0 | 0 | 1 |
@@ -10330,7 +10331,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DF878`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetCreateRoomPopup::~cFEStateNetCreateRoomPopup(void)` | Matching | 0.00% | 104 |
 
 ### `_Unknown/func_001DF8E0`
 
