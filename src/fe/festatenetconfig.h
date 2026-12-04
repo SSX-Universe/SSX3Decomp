@@ -70,6 +70,7 @@ public:
 class cFEStateChallengeReceivedPopup : public cFEStateNet {
 public:
     cFEStateChallengeReceivedPopup(cUIEngine* engine, cUIState* parentState, const char* name);
+    virtual ~cFEStateChallengeReceivedPopup();
     virtual void onCreateScreen();
     virtual int func_001A8E40(int event, void* data);
     virtual bool onGainTransition(bool gain);
