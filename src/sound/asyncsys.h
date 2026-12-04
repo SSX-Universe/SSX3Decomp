@@ -48,7 +48,7 @@ public:
     // PSP inline: removes and returns the oldest entry, or -1 when empty.
     int Pop()
     {
-        if (Head == Tail) {
+        if (Empty()) {
             return -1;
         }
         int value = Array[Tail];
