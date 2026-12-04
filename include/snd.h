@@ -47,30 +47,7 @@ struct tUnknownStreamInfo {
     /* 0x28 */ char Unknown28[0x8];
 };
 
-// The sound system's set-up values, filled with the defaults by func_003B4DD8 and applied by func_003B4FC0
-// (no known names; only the fields decompiled code sets are declared). Size 0xE0.
-struct tUnknownSoundSysOptions {
-    /* 0x00 */ char Unknown00[0x28];
-    /* 0x28 */ short Unknown28;
-    /* 0x2A */ unsigned short Unknown2A;
-    /* 0x2C */ unsigned short Unknown2C;
-    /* 0x2E */ char Unknown2E;
-    /* 0x2F */ char Unknown2F;
-    /* 0x30 */ char Unknown30;
-    /* 0x31 */ char Unknown31[0xE];
-    /* 0x3F */ char Unknown3F;
-    /* 0x40 */ char Unknown40;
-    /* 0x41 */ char Unknown41;
-    /* 0x42 */ char Unknown42[0x5];
-    /* 0x47 */ char Unknown47;
-    /* 0x48 */ char Unknown48;
-    /* 0x49 */ char Unknown49;
-    /* 0x4A */ char Unknown4A[0x2];
-    /* 0x4C */ char Unknown4C;
-    /* 0x4D */ char Unknown4D;
-    /* 0x4E */ short Unknown4E[6];
-    /* 0x5A */ char Unknown5A[0x86];
-};
+#include "sndsysopts.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -81,8 +58,6 @@ void func_003B97D8();
 void func_003B9880();
 
 // Memory (the heap the library loads sound banks into; names unknown)
-void func_003B4DD8(tUnknownSoundSysOptions* options);
-void func_003B4FC0(tUnknownSoundSysOptions* options);
 void func_003BC930();
 void func_003B5478();
 void SNDSYS_restore();

@@ -1,3 +1,15 @@
 #include "common.h"
+#include "sndsysopts.h"
 
 INCLUDE_ASM("_UnknownLib/func_003C5BB8", func_003C5BB8);
+#ifdef SKIP_ASM
+// Sets SNDSYSOPTS.routespufxtoiopcpu.
+int func_003C5BB8(int value) {
+    struct SNDSYSOPTS options;
+
+    SNDSYS_getopts(&options);
+    options.routespufxtoiopcpu = value;
+    SNDSYS_setopts(&options);
+    return 0;
+}
+#endif
