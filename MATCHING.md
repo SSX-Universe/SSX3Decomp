@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,251 | 61.24% |
-| Partial | 337 | 2.23% |
-| Not started | 5,519 | 36.53% |
+| Matching | 9,272 | 61.38% |
+| Partial | 336 | 2.22% |
+| Not started | 5,499 | 36.40% |
 | **Total** | **15,107** | |
 
-Code matched: 1,643,884 of 3,330,616 bytes (49.36%).
+Code matched: 1,646,188 of 3,330,616 bytes (49.43%).
 
 ## Per-file summary
 
@@ -221,7 +221,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
-| `visualfx/lensfx` | 6 | 5 | 1 | 12 |
+| `visualfx/lensfx` | 7 | 4 | 1 | 12 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `visualfx/worldlightman` | 9 | 2 | 1 | 12 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
@@ -248,6 +248,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `sound/asyncsys` | 7 | 2 | 0 | 9 |
 | `sound/audiointerface` | 9 | 0 | 0 | 9 |
+| `ai/dangerman` | 8 | 0 | 0 | 8 |
 | `ai/focusbox` | 8 | 0 | 1 | 9 |
 | `ai/motion/handplantmotion` | 7 | 1 | 0 | 8 |
 | `ai/motion/railslidemotion` | 7 | 1 | 1 | 9 |
@@ -275,7 +276,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 5 | 2 | 0 | 7 |
-| `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `be/beintaggression` | 7 | 0 | 0 | 7 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
@@ -445,6 +445,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cAIFwdDiffCache_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAI_getRaceTimeElapsed` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAI_incrementEventTimerTick` | 1 | 0 | 0 | 1 |
+| `_Unknown/cARGBMenuItem_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAnimFrame_getStartTime` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAnimFrame_init` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAnimFrame_setAnimRecord` | 1 | 0 | 0 | 1 |
@@ -487,6 +488,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cExecutionMan_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_prepause` | 1 | 0 | 0 | 1 |
+| `_Unknown/cExpandMenuItem_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFECustom_cFECustom` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFECustom_getPlayerCtrlMask` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEFlowState_getValue` | 1 | 0 | 0 | 1 |
@@ -808,6 +810,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cUIThing_setVisible` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_updateLocale` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIVector_getType` | 1 | 0 | 0 | 1 |
+| `_Unknown/cVectorMenuItem_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffect_deferredRender` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffectsMan_construct` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptMission_isMission` | 1 | 0 | 0 | 1 |
@@ -1135,6 +1138,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E0918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0A00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E0A50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0AB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0B00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E0BA0` | 1 | 0 | 0 | 1 |
@@ -1432,9 +1436,24 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D39B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3A28` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3A68` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3A98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3AB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3AE0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3B10` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3B38` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3B80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3BB0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3BE0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3C30` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3C60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3CA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3CB0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3CE0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3D20` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3D70` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3DF8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002D3EA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3F78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002E2860` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EB8F0` | 1 | 0 | 0 | 1 |
@@ -2586,7 +2605,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cARGBMenuItem_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cARGBMenuItem::~cARGBMenuItem(void)` | Matching | 0.00% | 128 |
 
 ### `_Unknown/cAnimFrame_getStartTime`
 
@@ -2942,7 +2965,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cExpandMenuItem_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cExpandMenuItem::~cExpandMenuItem(void)` | Matching | 0.00% | 72 |
 
 ### `_Unknown/cFECustom_cFECustom`
 
@@ -5750,7 +5777,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cVectorMenuItem_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cVectorMenuItem::~cVectorMenuItem(void)` | Matching | 0.00% | 120 |
 
 ### `_Unknown/cVisualEffect_deferredRender`
 
@@ -10874,7 +10905,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E0A50`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateChallengeReceivedPopup::~cFEStateChallengeReceivedPopup(void)` | Matching | 99.62% | 104 |
 
 ### `_Unknown/func_001E0AB8`
 
@@ -16330,7 +16365,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3A68`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBoolMenuItem::~cBoolMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3A88`
 
@@ -16342,7 +16381,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3A98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cEnumMenuItem::~cEnumMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3AB8`
 
@@ -16366,7 +16409,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3AE0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSubMenuItem::~cSubMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3B00`
 
@@ -16378,7 +16425,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3B10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPopMenuItem::~cPopMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3B30`
 
@@ -16386,7 +16437,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3B38`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCommandMenuItem::~cCommandMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3B58`
 
@@ -16410,7 +16465,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3B80`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCallbackMenuItem::~cCallbackMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3BA0`
 
@@ -16422,7 +16481,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3BB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cNullMenuItem::~cNullMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3BD0`
 
@@ -16434,7 +16497,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3BE0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSpaceMenuItem::~cSpaceMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3C00`
 
@@ -16450,7 +16517,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3C30`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cIntMenuItem::~cIntMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3C50`
 
@@ -16462,7 +16533,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3C60`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFloatMenuItem::~cFloatMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3C80`
 
@@ -16494,7 +16569,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3CE0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAngleMenuItem::~cAngleMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3D00`
 
@@ -16510,7 +16589,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3D20`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTextMenuItem::~cTextMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3D40`
 
@@ -16518,7 +16601,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3D70`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cColorMenuItem::~cColorMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3D90`
 
@@ -16526,7 +16613,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3DF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRGBTitleMenuItem::~cRGBTitleMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3E18`
 
@@ -16538,7 +16629,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002D3EA8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cVectorTitleMenuItem::~cVectorTitleMenuItem(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_002D3EC8`
 
@@ -23755,12 +23850,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/dangerman`
 
-7 matching, 0 partial, 1 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDangerMan::RemoveDangerVolume(tResourceID &)` | Matching | 100.00% | 160 |
 | `cDangerMan::AddDangerElem(tResourceID const &, float, float)` | Matching | 99.99% | 352 |
+| `cDangerMan::Update` | Matching | 99.43% | 736 |
 | `cDangerMan::Reset` | Matching | 97.50% | 160 |
 | `cDangerMan::cDangerMan(cAI *)` | Matching | 97.37% | 152 |
 | `cDangerMan::RemoveDangerElem(tResourceID const &)` | Matching | 96.67% | 120 |
@@ -33475,17 +33571,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/lensfx`
 
-6 matching, 5 partial, 1 not started (12 total)
+7 matching, 4 partial, 1 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cLensFxMan::Reset(int)` | Matching | 100.00% | 16 |
 | `cLensFxMan::AddHalo(tHaloRecord *, int)` | Matching | 100.00% | 80 |
 | `cLensFxMan::AddLightHalos(tHaloRecord const **, int, GMClipCodes, int)` | Matching | 100.00% | 104 |
+| `cLightHalo::Render(int)` | Matching | 99.99% | 664 |
 | `cLightHalo::Process(tViewInfo &)` | Partial | 99.22% | 792 |
 | `cLensFxMan::DrawLens(int)` | Partial | 97.61% | 256 |
 | `cLensFxMan::~cLensFxMan(void)` | Matching | 96.00% | 112 |
-| `cLightHalo::Render(int)` | Partial | 95.74% | 664 |
 | `cLensFxMan::render(int)` | Matching | 93.75% | 64 |
 | `cLensFxMan::cLensFxMan(void)` | Partial | 89.59% | 384 |
 | `cLensFxMan::ProcessLens(int)` | Partial | 89.10% | 320 |
