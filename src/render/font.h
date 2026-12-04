@@ -102,6 +102,8 @@ public:
         } while (low < high);
         return MissingGlyph;
     }
+    // The scale set on top of the font's own (PSP name; out of line in the PSP build).
+    t2Vector getScale() const { return t2Vector(Scale.x / BaseScale.x, Scale.y / BaseScale.y); }
     void setColor(const tARGB& colour) { Color = colour; }
     void setScale(float x, float y)
     {
