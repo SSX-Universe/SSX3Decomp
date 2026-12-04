@@ -148,10 +148,10 @@ def scan_candidates():
     insn = re.compile(r"\s*/\* [0-9A-F]+ ([0-9A-F]+) [0-9A-F]{8} \*/")
     for dirpath, _, files in os.walk(os.path.join(ROOT, "src")):
         for fn in files:
-            if not fn.endswith(".cpp"):
+            if not fn.endswith((".cpp", ".c")):
                 continue
             path = os.path.join(dirpath, fn)
-            unit = os.path.relpath(path, os.path.join(ROOT, "src"))[:-4].replace(os.sep, "/")
+            unit = os.path.splitext(os.path.relpath(path, os.path.join(ROOT, "src")))[0].replace(os.sep, "/")
             text = open(path, encoding="utf-8", errors="replace").read()
             for m in re.finditer(r'INCLUDE_ASM\("([^"]+)",\s*([^)\s]+)\);[ \t]*\n?(#ifdef SKIP_ASM)?', text):
                 folder, name, done = m.groups()

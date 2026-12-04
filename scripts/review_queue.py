@@ -131,7 +131,7 @@ def lint(sub):
     if not any("#ifdef SKIP_ASM" in l for l in added):
         warnings.append("no new #ifdef SKIP_ASM block")
     for f in files:
-        if f.endswith(".cpp"):
+        if f.endswith((".cpp", ".c")):
             new = misplaced_blocks(sh(f"git show {sub['commit_sha']}:{f}", check=False))
             old = misplaced_blocks(sh(f"git show {base}:{f}", check=False))
             for what in new[len(old):] if len(new) > len(old) else []:
@@ -266,7 +266,7 @@ def resolve_symbols(ours_text, theirs_text, base_text=""):
 
 
 def rename_include_asm(renames):
-    for path in (ROOT_PATH / "src").rglob("*.cpp"):
+    for path in [*(ROOT_PATH / "src").rglob("*.cpp"), *(ROOT_PATH / "src").rglob("*.c")]:
         text = path.read_text(encoding="utf-8", errors="surrogateescape")
         new = re.sub(r'(INCLUDE_ASM\("[^"]+",\s*)([^)\s]+)(\s*\))',
                      lambda m: m.group(1) + renames.get(m.group(2), m.group(2)) + m.group(3), text)

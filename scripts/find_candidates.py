@@ -15,7 +15,7 @@ filt = sys.argv[2] if len(sys.argv) > 2 else ""
 rows = []
 for dirpath, _, files in os.walk("src"):
     for fn in files:
-        if not fn.endswith(".cpp"):
+        if not fn.endswith((".cpp", ".c")):
             continue
         path = os.path.join(dirpath, fn)
         if filt and filt not in path:

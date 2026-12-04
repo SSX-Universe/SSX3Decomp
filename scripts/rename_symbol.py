@@ -112,7 +112,7 @@ def main():
     changed = 0
     for dirpath, _, files in os.walk(os.path.join(ROOT, "src")):
         for fn in files:
-            if not fn.endswith(".cpp"):
+            if not fn.endswith((".cpp", ".c")):
                 continue
             path = os.path.join(dirpath, fn)
             src = open(path, encoding="utf-8", errors="surrogateescape").read()
