@@ -413,15 +413,13 @@ void cRiderHandler::writeToReplayFrame(cReplayFramePtr* frame)
     AnimModel->writeToReplayFrame(frame);
     AirPredictor->writeToReplayFrame(frame);
     RiderMetrix->writeToReplayFrame(frame);
-    tResourceID lineRID;
-    lineRID.m_ID = 0xFFFFFFFF;
+    tResourceID lineRID = tResourceID::Invalid();
     if (LineHint->mPatch) {
         lineRID = LineHint->mPatch->m_RID;
     }
     frame->write(reinterpret_cast<const char*>(&lineRID), sizeof(lineRID));
     frame->write(reinterpret_cast<const char*>(LineHint), sizeof(tIntHint));
-    tResourceID wallRID;
-    wallRID.m_ID = 0xFFFFFFFF;
+    tResourceID wallRID = tResourceID::Invalid();
     if (WallHint->mPatch) {
         wallRID = WallHint->mPatch->m_RID;
     }

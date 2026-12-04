@@ -29,8 +29,7 @@ struct tResourceID : _tResourceID {
     tResourceID(const _tResourceID& id) { m_ID = id.m_ID; }
     static tResourceID Invalid()
     {
-        tResourceID id;
-        id.m_ID = 0xFFFFFFFF;
+        tResourceID id(0xFFFFFFFF);
         return id;
     }
     bool operator==(const tResourceID& other) const { return m_ID == other.m_ID; }
@@ -131,12 +130,34 @@ struct tWScriptEventList {
     /* 0x4 */ tWScriptEvent Events[32];
 };
 
-// The world-script manager. The PS2 base class (cWScriptManState) is 0x84 bytes smaller than the PSP
-// build's, and the PS2 has no LastMedalWon (PSP 0x328), so there is one word less between World and IdleList. Only the members used by decompiled code
-// are declared.
+// The world-script manager's mission state (PSP name and members). Size 0x28C on the PS2, 0x84 bytes smaller
+// than the PSP build's.
+class cWScriptManState {
+public:
+    /* 0x000 */ int Being;
+    /* 0x004 */ bool MissionPointsEnable;
+    /* 0x008 */ int MissionPoints;
+    /* 0x00C */ int MissionPointsGoal;
+    /* 0x010 */ bool MissionCountEnable;
+    /* 0x014 */ int MissionCount;
+    /* 0x018 */ int MissionCountMax;
+    /* 0x01C */ bool MissionTicksEnable;
+    /* 0x020 */ int MissionTicks;
+    /* 0x024 */ int MissionTicksDir;
+    /* 0x028 */ bool MissionHeightEnable;
+    /* 0x02C */ tResourceID MissionHeightInstId;
+    /* 0x030 */ int MissionHeightBeing;
+    /* 0x034 */ bool MissionTrickEnable;
+    /* 0x038 */ tTrickNameDef MissionTrick;
+    /* 0x040 */ tWScriptEventList Events;
+    /* 0x1C4 */ tMissionMenuQueue MissionMenuQueue;
+};
+
+// The world-script manager. The PS2 has no LastMedalWon (PSP 0x328), so there is one word less between World
+// and IdleList. Only the members used by decompiled code are declared.
 struct tInstanceRecord;
 
-class cWScriptMan {
+class cWScriptMan : public cWScriptManState {
 public:
     cWScriptMan();
     virtual ~cWScriptMan();
@@ -228,23 +249,6 @@ public:
     const char* getScriptCode(tResourceID scriptId) const;
     void purgeSection(unsigned int sectionId);
 
-    /* 0x000 */ int Being;
-    /* 0x004 */ bool MissionPointsEnable;
-    /* 0x008 */ int MissionPoints;
-    /* 0x00C */ int MissionPointsGoal;
-    /* 0x010 */ bool MissionCountEnable;
-    /* 0x014 */ int MissionCount;
-    /* 0x018 */ int MissionCountMax;
-    /* 0x01C */ bool MissionTicksEnable;
-    /* 0x020 */ int MissionTicks;
-    /* 0x024 */ int MissionTicksDir;
-    /* 0x028 */ bool MissionHeightEnable;
-    /* 0x02C */ tResourceID MissionHeightInstId;
-    /* 0x030 */ int MissionHeightBeing;
-    /* 0x034 */ bool MissionTrickEnable;
-    /* 0x038 */ tTrickNameDef MissionTrick;
-    /* 0x040 */ tWScriptEventList Events;
-    /* 0x1C4 */ tMissionMenuQueue MissionMenuQueue;
     /* 0x28C */ cWorld* World;
     /* 0x290 */ tInstanceRecord* Inst;
     /* 0x294 */ const tCollideInfo* CollideInfo;
