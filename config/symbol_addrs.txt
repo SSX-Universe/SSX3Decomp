@@ -6217,6 +6217,7 @@ RestoreSoundMemLoadLimits__16cPS2SoundManager = 0x002A9288; //type:func
 func_002A92B8__16cPS2SoundManager = 0x002A92B8; //type:func
 func_002A92F8__16cPS2SoundManagerP18tUnknownSoundBlock = 0x002A92F8; //type:func
 __12cSndPlayOptsi14eSOUNDDEF_MODE = 0x002A9350; //type:func
+_$_12cSndPlayOpts = 0x002A97C0; //type:func
 OPTS_Radius__12cSndPlayOptsff = 0x002A9988; //type:func
 __15cStreamInstanceP12cSndPlayOptsii = 0x002A99D8; //type:func
 __15cStreamInstanceP12cSndPlayOptsPciii = 0x002A9C00; //type:func

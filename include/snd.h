@@ -95,6 +95,7 @@ void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
 void func_003BC6B8(int handle, int bend); // sets a playing sound's pitch bend
 void SNDSYS_add100hzclient(void (*callback)());
+void SNDSYS_remove100hzclient(void (*callback)());
 
 // Speech events
 // Packs an event header into one word.

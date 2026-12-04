@@ -97,6 +97,13 @@ cMonitor::cMonitor(eSOUNDDEF_MODE mode)
 #endif
 
 INCLUDE_ASM("sound/monitor", _$_8cMonitor);
+#ifdef SKIP_ASM
+cMonitor::~cMonitor()
+{
+    SNDSYS_remove100hzclient(MONITOR_Callback);
+    gMonitor = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/monitor", MONITOR_BeginMonitoring__8cMonitor);
 #ifdef SKIP_ASM
