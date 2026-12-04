@@ -66,6 +66,7 @@ int SFIOSetSystemData(const void* data);
 int SFIOSeekStart(void* file, int offset, int whence);
 int SFIOOpenStart(const char* name, int unk, int device);
 int SFIOCloseStart(void* file);
+int SFIOReadStart(void* file, void* data, unsigned int size);
 
 int llSFIOValidateFilename(const char* name);
 void llSFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int* blocks);

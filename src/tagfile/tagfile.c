@@ -19,7 +19,7 @@ typedef struct TagFileTagT {
 // An entry of the in-memory tag map.
 typedef struct TagFileMapEntryT {
     int id;
-    int unk04;
+    unsigned int offset; // 0x04: where the tag starts in the data
     unsigned int size; // 0x08
     int unk0C;
 } TagFileMapEntryT;
@@ -30,9 +30,12 @@ typedef struct TagFileDataT {
     char unk64[0x10];
     int unk74;
     int unk78;
-    char unk7C[0x18];
+    int unk7C;
+    void* buffer;           // 0x80
+    char unk84[0xC];
+    int maxTags;            // 0x90
     int numTags;            // 0x94
-    int unk98;
+    unsigned int dataEnd;   // 0x98: end of the last tag
     TagFileMapEntryT* tags; // 0x9C
 } TagFileDataT;
 
@@ -40,7 +43,15 @@ extern TagFileDataT* _TagFileData; // NULL until TagFileInit
 
 int _TagFileConvertSFIOError(int error);
 int _TagFileOpenStart(const char* name, int unk, int device, int mode);
-void _TagFileCalculateFileID(unsigned int* fileID);
+void _TagFileCalculateFileID(TagFileQuadT* fileID);
+
+// What _TagFileCalculateChecksum hands back.
+typedef struct TagFileChecksumT {
+    int unk00;
+    TagFileQuadT* value; // 0x04
+} TagFileChecksumT;
+
+void _TagFileCalculateChecksum(const void* data, unsigned int size, TagFileChecksumT** checksum);
 void _TagFileGetAlignementConstraints(int mode, int* alignment, int* unk);
 unsigned int _TagFileCalculatePaddedBufferSize(unsigned int size, int mode);
 
@@ -160,12 +171,74 @@ TagFileMapEntryT* _TagFileLocateTag(int id, int index)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileUpdateTag);
+#ifdef SKIP_ASM
+// 95.2%: entry and end swap registers (as in _TagFileLocateTag), see docs/problematic_functions.md
+void _TagFileUpdateTag(int id, int index, const int* value)
+{
+    TagFileMapEntryT* entry;
+    TagFileMapEntryT* end;
+    int found = 0;
+
+    for (entry = _TagFileData->tags, end = entry + _TagFileData->numTags; entry < end; entry++) {
+        if (id == entry->id) {
+            if (index == found) {
+                entry->unk0C = *value;
+            }
+            found++;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileAddTagToMap);
+#ifdef SKIP_ASM
+// 91.3%: retail reloads _TagFileData after the value store, see docs/problematic_functions.md
+unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* value)
+{
+    TagFileMapEntryT* entry;
+    unsigned int length;
+
+    if (_TagFileData->numTags == _TagFileData->maxTags) {
+        return _TagFileData->dataEnd;
+    }
+    entry = _TagFileData->tags + _TagFileData->numTags;
+    if (_TagFileData->numTags == 0) {
+        _TagFileData->tags->offset = 0;
+    }
+    entry->id = id;
+    entry->size = size;
+    length = size + 12;
+    if (length == 0) {
+        length = 1;
+    }
+    entry->unk0C = *value;
+    _TagFileData->numTags++;
+    _TagFileData->dataEnd = entry->offset + length;
+    if (_TagFileData->numTags != _TagFileData->maxTags) {
+        entry[1].offset = _TagFileData->dataEnd;
+    }
+    return entry->offset;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCalculateChecksum);
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCalculateFileID);
+#ifdef SKIP_ASM
+// 93.9%: v0/v1 swap in the final copy, see docs/problematic_functions.md
+void _TagFileCalculateFileID(TagFileQuadT* fileID)
+{
+    TagFileChecksumT* checksum;
+    unsigned int size = _TagFileData->numTags * sizeof(TagFileMapEntryT);
+
+    if (size == 0) {
+        *(int*)fileID = 0;
+        return;
+    }
+    _TagFileCalculateChecksum(_TagFileData->tags, size, &checksum);
+    *fileID = *checksum->value;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileEncrypt);
 
@@ -178,7 +251,7 @@ int _TagFileOpenStart(const char* name, int unk, int device, int mode)
     int error = SFIOOpenStart(name, unk, device);
 
     _TagFileData->unk78 = 4;
-    _TagFileData->unk98 = 0;
+    _TagFileData->dataEnd = 0;
     _TagFileData->numTags = 0;
     _TagFileData->unk74 = mode;
     return _TagFileConvertSFIOError(error);
@@ -195,6 +268,17 @@ int _TagFileParseInit(void)
 #endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileParseTag);
+#ifdef SKIP_ASM
+int _TagFileParseTag(void)
+{
+    TagFileDataT* data = _TagFileData;
+    unsigned int size;
+
+    data->unk78 = 7;
+    size = _TagFileCalculatePaddedBufferSize(0, 1);
+    return _TagFileConvertSFIOError(SFIOReadStart(_TagFileData, data->buffer, size));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileSkipData);
 
@@ -251,11 +335,11 @@ INCLUDE_ASM("tagfile/tagfile", TagFileCloseStart);
 // 90.3%: retail reloads _TagFileData after the fileID store, see docs/problematic_functions.md
 int TagFileCloseStart(TagFileT* file)
 {
-    _TagFileCalculateFileID(&file->fileID);
+    _TagFileCalculateFileID((TagFileQuadT*)&file->fileID);
     _TagFileData->fileID = file->fileID;
     _TagFileData->unk74 = 3;
     _TagFileData->numTags = 0;
-    _TagFileData->unk98 = 0;
+    _TagFileData->dataEnd = 0;
     _TagFileData->unk78 = 3;
     return _TagFileConvertSFIOError(SFIOCloseStart(file));
 }
@@ -266,6 +350,31 @@ INCLUDE_ASM("tagfile/tagfile", TagFileWriteStart);
 INCLUDE_ASM("tagfile/tagfile", TagFileReadStart);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileGetNumber);
+#ifdef SKIP_ASM
+// 96.8%: v0/v1 swap in the loop setup, see docs/problematic_functions.md
+int TagFileGetNumber(TagFileT* file, int id, int* count)
+{
+    TagFileMapEntryT* entry;
+    TagFileMapEntryT* end;
+
+    if (!TagFileIsInitialized()) {
+        return 2;
+    }
+    if (file == 0) {
+        return 4;
+    }
+    if (count == 0) {
+        return 4;
+    }
+    *count = 0;
+    for (entry = _TagFileData->tags, end = entry + _TagFileData->numTags; entry < end; entry++) {
+        if (id == entry->id) {
+            (*count)++;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileGetTagSize);
 #ifdef SKIP_ASM

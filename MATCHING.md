@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,518 | 63.00% |
-| Partial | 374 | 2.48% |
-| Not started | 5,215 | 34.52% |
+| Matching | 9,519 | 63.01% |
+| Partial | 378 | 2.50% |
+| Not started | 5,210 | 34.49% |
 | **Total** | **15,107** | |
 
-Code matched: 1,699,500 of 3,333,484 bytes (50.98%).
+Code matched: 1,699,580 of 3,333,484 bytes (50.99%).
 
 ## Per-file summary
 
@@ -128,6 +128,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `be/beintscore` | 23 | 0 | 0 | 23 |
 | `movie/ps2/ps2videodriver` | 23 | 0 | 2 | 25 |
+| `tagfile/tagfile` | 16 | 7 | 18 | 41 |
 | `util/objectinterface` | 23 | 0 | 0 | 23 |
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
@@ -161,7 +162,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
-| `tagfile/tagfile` | 15 | 3 | 23 | 41 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
@@ -37150,7 +37150,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `tagfile/tagfile`
 
-15 matching, 3 partial, 23 not started (41 total)
+16 matching, 7 partial, 18 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37160,12 +37160,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFileDeleteStart` | Matching | 99.92% | 48 |
 | `TagFileGetTagSize` | Matching | 97.37% | 152 |
 | `TagFileFree` | Matching | 97.37% | 152 |
+| `TagFileGetNumber` | Partial | 96.76% | 168 |
 | `_TagFileLocateTag` | Partial | 95.18% | 88 |
+| `_TagFileUpdateTag` | Partial | 95.18% | 88 |
+| `_TagFileParseTag` | Matching | 94.90% | 80 |
 | `_TagFileGetReservedArea` | Matching | 94.44% | 72 |
 | `TagFileSetSystemData` | Matching | 94.44% | 72 |
 | `_TagFileOpenStart` | Matching | 94.39% | 72 |
+| `_TagFileCalculateFileID` | Partial | 93.92% | 96 |
 | `TagFileCalculateDataSize` | Matching | 93.75% | 64 |
 | `_TagFileCalculatePaddedBufferSize` | Partial | 93.33% | 120 |
+| `_TagFileAddTagToMap` | Partial | 91.34% | 128 |
 | `TagFileCloseStart` | Partial | 90.29% | 96 |
 | `TagFileOpenStart` | Matching | 87.50% | 32 |
 | `_TagFileConvertSFIOError` | Matching | 83.33% | 24 |
