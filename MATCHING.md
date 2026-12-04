@@ -12,8 +12,8 @@ Snapshot as of 2026-12-05.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,583 | 63.43% |
-| Partial | 393 | 2.60% |
-| Not started | 5,131 | 33.96% |
+| Partial | 396 | 2.62% |
+| Not started | 5,128 | 33.94% |
 | **Total** | **15,107** | |
 
 Code matched: 1,706,444 of 3,333,484 bytes (51.19%).
@@ -92,6 +92,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/avalanche` | 37 | 3 | 0 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
+| `sharedfileio/sharedfileio` | 17 | 21 | 10 | 48 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
 | `fe/ovstates` | 36 | 1 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
@@ -99,7 +100,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
 | `main/gamestate` | 35 | 0 | 0 | 35 |
-| `sharedfileio/sharedfileio` | 17 | 18 | 13 | 48 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/ferider` | 29 | 5 | 0 | 34 |
 | `fe/festatebigradio` | 31 | 3 | 0 | 34 |
@@ -36222,7 +36222,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/sharedfileio`
 
-17 matching, 18 partial, 13 not started (48 total)
+17 matching, 21 partial, 10 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36251,6 +36251,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_SFIOValidateClose` | Partial | 84.33% | 96 |
 | `SFIORecoverFlushStart` | Partial | 83.89% | 72 |
 | `SFIORecoverCloseStart` | Partial | 83.89% | 72 |
+| `_SFIOProcessRecover` | Partial | 83.69% | 216 |
 | `SFIOCreateStart` | Partial | 83.50% | 416 |
 | `_SFIOValidateFind` | Partial | 79.11% | 72 |
 | `SFIOSeekStart` | Partial | 79.04% | 376 |
@@ -36260,6 +36261,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOIsInitialized` | Matching | 74.75% | 16 |
 | `_SFIOValidateMount` | Partial | 73.14% | 56 |
 | `_SFIOValidateGetFreeEntry` | Partial | 73.14% | 56 |
+| `_SFIOProcessClose` | Partial | 62.30% | 320 |
+| `_SFIOProcessSeekReadWrite` | Partial | 61.61% | 248 |
 | `SFIOGetNextDevice` | Partial | 0.00% | 248 |
 
 ### `sharedlogin/llsharedlogin`
