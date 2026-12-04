@@ -10,6 +10,7 @@
 #include "ai/ai.h"
 #include "render/irradiance.h"
 #include "world/worldcache.h"
+#include <stdio.h>
 #include <string.h>
 
 INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
@@ -394,6 +395,175 @@ INCLUDE_RODATA("main/sectionman", D_0047B470);
 INCLUDE_RODATA("main/sectionman", D_0047B480);
 
 INCLUDE_ASM("main/sectionman", update__11cSectionMan);
+#ifdef SKIP_ASM
+extern const char D_0047B470[]; // "data/worlds/_"
+extern const char D_0047B480[]; // "data/worlds/"
+extern const char D_004A2A18[]; // the section file name format
+extern float D_0044C208[];      // the load priority for each tSectionMap::Priority
+
+// Steps the queued section events through their states (numbers as in loadSection), starts the queued loads
+// when nothing is unloading, then picks the streaming rate and advances the mode preload.
+void cSectionMan::update()
+{
+    if (m_bSkySwapPending) {
+        skySwap();
+    }
+    tSectionManEvent* event = getNextActiveEvent(0);
+    tSectionManEvent* previous = 0;
+    if (event == 0 && mModeState == kSectionM_Idle) {
+        return;
+    }
+    bool unloading = false;
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    bool busy = false;
+    bool activating = false;
+    bool queued = false;
+    while (event) {
+        int id = event->SectionID;
+        bool remove = false;
+        unsigned int worldSection = mSectionMap[id].iWorldSectionID;
+        switch (mSectionMap[id].State) {
+        case 7:
+            if (mpGame->getWorld()->m_pWorldCache->m_WorldView.isSectionUnLoaded(worldSection)) {
+                mSectionMap[id].State = 0;
+            } else {
+                unloading = true;
+            }
+            break;
+        case 5:
+            if (mpGame->getWorld()->m_pWorldCache->m_WorldView.unloadSection(worldSection)) {
+                mSectionMap[id].State = 7;
+                mpGame->sectionUnloading(worldSection);
+            }
+            unloading = true;
+            break;
+        case 6:
+            if (mpGame->getWorld()->m_pWorldCache->m_WorldView.isSectionLoaded(worldSection)) {
+                mSectionMap[id].State = 1;
+                mpGame->sectionLoaded(worldSection);
+            } else {
+                busy = true;
+            }
+            break;
+        case 8:
+            if (mpGame->getWorld()->m_pWorldCache->m_WorldView.isSectionLoaded(worldSection)) {
+                mSectionMap[id].State = 2;
+                mpGame->sectionLoaded(worldSection);
+                mpGame->getWorld()->m_pWorldCache->m_WorldView.activateSection(worldSection);
+            } else {
+                busy = true;
+                activating = true;
+            }
+            break;
+        case 3:
+            queued = true;
+            break;
+        case 4:
+            queued = true;
+            activating = true;
+            break;
+        case 1:
+            if (race->getSectionType(id) == 4) {
+                skyLoadComplete(static_cast<eBESectionID>(id));
+            }
+            remove = true;
+            break;
+        case 2:
+            if (race->getSectionType(id) == 4) {
+                skyLoadComplete(static_cast<eBESectionID>(id));
+            }
+            if (m_bSkySwapPending) {
+                skySwap();
+            }
+            remove = true;
+            break;
+        case 0:
+            remove = true;
+            break;
+        }
+        if (remove) {
+            removeActiveEvent(previous, event);
+            event = previous;
+        }
+        previous = event;
+        event = getNextActiveEvent(previous);
+    }
+    if (!unloading && queued) {
+        event = getNextActiveEvent(0);
+        const char* path = mpGame->getWorld()->getNumSections() > 1 ? D_0047B470 : D_0047B480;
+        while (event) {
+            int id = event->SectionID;
+            unsigned int worldSection = mSectionMap[id].iWorldSectionID;
+            char name[256];
+            sprintf(name, D_004A2A18, path, race->getSectionFile(id));
+            int* state = &mSectionMap[id].State;
+            if (*state == 3) {
+                if (mpGame->getWorld()->m_pWorldCache->m_WorldView.loadSection(
+                        worldSection, D_0044C208[mSectionMap[id].Priority])) {
+                    *state = 6;
+                    busy = true;
+                }
+            } else if (*state == 4) {
+                if (mpGame->getWorld()->m_pWorldCache->m_WorldView.loadSection(
+                        worldSection, D_0044C208[mSectionMap[id].Priority])) {
+                    *state = 8;
+                    busy = true;
+                    activating = true;
+                }
+            }
+            event = getNextActiveEvent(event);
+        }
+    }
+    if (busy) {
+        mStreamRate = 2;
+    } else if (!mbLocationIsActivated) {
+        mStreamRate = 3;
+    } else {
+        cWorldView& view = mpGame->getWorld()->m_pWorldCache->m_WorldView;
+        if (!view.m_StreamFocus[0].m_bActive) {
+            mStreamRate = 0;
+        } else if (view.m_StreamFocus[1].m_bActive) {
+            mStreamRate = 1;
+        } else {
+            mStreamRate = 0;
+        }
+    }
+    bool waiting = false;
+    switch (mModeState) {
+    case kSectionM_Idle:
+        break;
+    case kSectionM_PreLoadQueue:
+        preLoadMode();
+        mModeState = kSectionM_PreLoading;
+        break;
+    case kSectionM_PreLoading:
+        break;
+    case kSectionM_PreLoadQueueWait:
+        preLoadMode();
+        waiting = true;
+        mModeState = kSectionM_PreLoadingWait;
+        break;
+    case kSectionM_PreLoadingWait:
+        if (activating) {
+            waiting = true;
+        } else if (isPreLoadModeDone()) {
+            changeMode();
+            mModeState = kSectionM_Idle;
+            mMode = kSMMode_None;
+        } else {
+            waiting = true;
+        }
+        break;
+    }
+    if (activating || waiting) {
+        m_bStreamReady = false;
+        mStreamRate = 4;
+    } else {
+        m_bStreamReady = true;
+    }
+    mpGame->getWorld()->m_pWorldCache->m_StreamMan.setBandWidthLimit(mStreamBandWidthRates[mStreamRate]);
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", skyLoadComplete__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM

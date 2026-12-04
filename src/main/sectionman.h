@@ -79,6 +79,7 @@ public:
     static tLocationMap mLocationMap[23];
     static tLocationModeMap mLocationModeMap[];
     static tSectionMap mSectionMap[];
+    static int mStreamBandWidthRates[]; // bytes per second for each mStreamRate
 
     int getWorldSectionIDFromBELocationID(eBELocationID location);
     int getBESectionIDFromWorldSectionID(int worldSectionID);
