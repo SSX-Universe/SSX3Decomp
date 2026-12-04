@@ -9406,6 +9406,7 @@ ShadowClearLockTexture__15cPS2GraphicsManiRC5tARGB = 0x0037D800; //type:func
 GetTextureWidth__15cPS2GraphicsMani = 0x0037D908; //type:func
 GetTextureHeight__15cPS2GraphicsMani = 0x0037D938; //type:func
 func_0037D968__15cPS2GraphicsMan = 0x0037D968; //type:func
+ClipBoundBox__15cPS2GraphicsManRC8t4VectorT1RC8t4Matrix = 0x0037DE88; //type:func
 func_0037DEE0__15cPS2GraphicsManRC8t4Vector = 0x0037DEE0; //type:func
 func_0037DF40__15cPS2GraphicsManRC8t4Vector = 0x0037DF40; //type:func
 func_0037DF88__15cPS2GraphicsManRC8t4VectorT1 = 0x0037DF88; //type:func
