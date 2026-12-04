@@ -44,6 +44,45 @@ void cIrradiance::func_00389290(const float* values)
 #endif
 
 INCLUDE_ASM("render/irradiance", func_00389308__11cIrradianceffffRC8t3Vector);
+#ifdef SKIP_ASM
+// Adds a light of colour from direction (x, y, z), weighted by scale. Each colour channel is projected onto the
+// nine spherical-harmonic basis functions (the Y00..Y22 constants), then convolved with the cosine lobe into the
+// ten rows (row 2 takes the negated x^2 - y^2 term).
+void cIrradiance::func_00389308(float scale, float x, float y, float z, const t3Vector& colour)
+{
+    float x2y2 = x * x - y * y;
+    float z2 = 3.0f * z * z - 1.0f;
+    for (int i = 0; i < 3; i++) {
+        float c = (&colour.x)[i] * scale;
+        float sh[9];
+        sh[0] = c * 0.282095f;
+        sh[3] = c * 0.488603f * x;
+        sh[1] = c * 0.488603f * y;
+        sh[2] = c * 0.488603f * z;
+        sh[4] = c * 1.092548f * x * y;
+        sh[5] = c * 1.092548f * y * z;
+        sh[6] = c * 0.315392f * z2;
+        sh[7] = c * 1.092548f * x * z;
+        sh[4] *= 0.858086f;
+        sh[5] *= 0.858086f;
+        sh[7] *= 0.858086f;
+        sh[3] *= 1.023328f;
+        sh[1] *= 1.023328f;
+        sh[2] *= 1.023328f;
+        sh[8] = c * 0.546274f * x2y2;
+        Data[0][i] += sh[0] * 0.886227f - sh[6] * 0.247708f;
+        Data[1][i] += sh[8] * 0.429043f;
+        Data[2][i] -= sh[8] * 0.429043f;
+        Data[3][i] += sh[6] * 0.743125f;
+        Data[4][i] += sh[4];
+        Data[5][i] += sh[7];
+        Data[6][i] += sh[5];
+        Data[7][i] += sh[3];
+        Data[8][i] += sh[1];
+        Data[9][i] += sh[2];
+    }
+}
+#endif
 
 INCLUDE_ASM("render/irradiance", func_00389520__11cIrradianceRC8t4VectorRC8t3Vector);
 #ifdef SKIP_ASM
