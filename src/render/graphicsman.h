@@ -340,7 +340,12 @@ public:
     virtual void UnknownVirtual70();
     // slot 71: draws a list of the menu system's vertices as a strip (name unknown).
     virtual void UnknownVirtual71(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);
-    virtual void UnknownVirtual72();
+    // slot 72 (PSP name and signature): the PSP cUIVector::render2D calls cGraphicsMan::RenderIndexedTriList(int, int,
+    // const unsigned char*, const t3Vector*, const t2Vector*, const tARGB*, const t3Vector&) where the PS2 one calls
+    // this slot with the same seven arguments.
+    virtual void RenderIndexedTriList(int numTriangles, int numVertices, const unsigned char* triangles,
+                                      const t3Vector* positions, const t2Vector* uvs, const tARGB* colours,
+                                      const t3Vector& offset);
     // slot 73: PSP name (the PSP tActiveAvalanche::render calls cPSPGraphicsMan::RenderLineStrip(int, const tBxVertex*,
     // bool) where the PS2 calls this slot; the PSP method order RenderTriStrip, RenderEyeTriStrip, RenderLineStrip x2,
     // RenderSplineFast fits slots 71-75). The PSP takes a const tBxVertex* and a bool; tUnknownMenuVertex has the
