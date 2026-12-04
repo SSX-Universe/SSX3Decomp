@@ -9,12 +9,40 @@
 #include "animation/animmodel.h"
 
 INCLUDE_ASM("camera/race/allspinchasealgo", __20cSPOKEChaseAlgorithm);
+#ifdef SKIP_ASM
+cSPOKEChaseAlgorithm::cSPOKEChaseAlgorithm()
+{
+    AlgorithmType = CAMERA_ALGORITHM_CHASE_SPOKE;
+}
+#endif
 
-INCLUDE_ASM("camera/race/allspinchasealgo", func_00177E90);
+INCLUDE_ASM("camera/race/allspinchasealgo", _$_20cSPOKEChaseAlgorithm);
+#ifdef SKIP_ASM
+cSPOKEChaseAlgorithm::~cSPOKEChaseAlgorithm()
+{
+}
+#endif
 
-INCLUDE_ASM("camera/race/allspinchasealgo", func_00177EB8);
+// The same constants as cSUPERPIPEChaseAlgorithm's (vtable slots and gp literals line up).
+INCLUDE_ASM("camera/race/allspinchasealgo", getRestDrop__20cSPOKEChaseAlgorithm);
+#ifdef SKIP_ASM
+float cSPOKEChaseAlgorithm::getRestDrop()
+{
+    return 61.68796f;
+}
+#endif
 
-INCLUDE_ASM("camera/race/allspinchasealgo", func_00177EC8);
+INCLUDE_ASM("camera/race/allspinchasealgo", getRaceCamFinalPhaseData__20cSPOKEChaseAlgorithmP22cRaceCamFinalPhaseData);
+#ifdef SKIP_ASM
+void cSPOKEChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+{
+    data->PitchBlendingMaxAngleDown = 6.6548877f;
+    data->PitchBlendingMaxAngleUp = 16.140757f;
+    data->PitchBlendingSmoothnessDown = 0.84256876f;
+    data->PitchBlendingSmoothnessUp = 0.9264263f;
+    data->DoPitchBlending = true;
+}
+#endif
 
 INCLUDE_ASM("camera/race/allspinchasealgo", getRiderPosition__20cSPOKEChaseAlgorithm);
 #ifdef SKIP_ASM
