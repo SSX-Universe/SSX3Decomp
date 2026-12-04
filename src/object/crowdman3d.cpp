@@ -6,6 +6,8 @@
 #include "world/worldcache.h"
 #include "util/objectinterface.h"
 #include "bx/appman.h"
+#include "render/graphicsman.h"
+#include "object/instancenode.h"
 #include "bx/bxutil.h"
 #include "bx/memman.h"
 #include "realmem.h"
@@ -341,6 +343,27 @@ void tUnknownCrowd3DSection::func_003449F0()
 INCLUDE_ASM("object/crowdman3d", func_00344AA0__22tUnknownCrowd3DSection);
 
 INCLUDE_ASM("object/crowdman3d", func_00344E18__22tUnknownCrowd3DSection);
+#ifdef SKIP_ASM
+void tUnknownCrowd3DSection::func_00344E18()
+{
+    cGraphicsMan* graphics = D_004A5B80;
+    for (int i = 0; i < 32; i++) {
+        tUnknownCrowd3DInstance* crowd = &Instances[i];
+        if (~crowd->Id.m_ID != 0) {
+            tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(crowd->Id);
+            if (cWorld::getTheWorld()->isValid(instance)) {
+                if (NumTextures >= 2) {
+                    func_00344730(Instances[i].TextureFrame);
+                    graphics->RenderModel(instance, reinterpret_cast<tMaterialBlockRecord*>(&MaterialBlock),
+                                          instance->m_fmTransform, 1.0f, AnimMats, 0, 0);
+                } else {
+                    graphics->RenderModel(instance, AnimMats, 0, 0);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/crowdman3d", func_00344FC0__22tUnknownCrowd3DSectionP15cReplayFramePtr);
 #ifdef SKIP_ASM
