@@ -76,6 +76,7 @@ public:
     // The reward kinds are listed at getNumOwnedRewards.
     int getTotalNumRewards(int kind) const;
     int getTotalNumVideos() const;
+    int getTotalNumSongs() const;
     int getTotalNumCheatChars() const;
     bool isRewardOwned(int index, const char* pOwnedBits) const;
     bool isRewardOwned(int profile, int character, int kind, int index) const;

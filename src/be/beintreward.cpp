@@ -12,6 +12,8 @@
 #include "be/beintecon.h"
 #include "fe/festatecharequip.h"
 #include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
+#include "sound/musicsys.h"
 
 #ifdef SKIP_ASM
 // The reward table (see docs/unnamed_symbols.md).
@@ -363,7 +365,13 @@ int cBERewardInterface::getTotalNumVideos() const
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00157350);
+INCLUDE_ASM("be/beintreward", getTotalNumSongs__C18cBERewardInterface);
+#ifdef SKIP_ASM
+int cBERewardInterface::getTotalNumSongs() const
+{
+    return cAudioInterface::bxAudio()->GetMusicSys()->NumSongs;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getTotalNumCheatChars__C18cBERewardInterface);
 #ifdef SKIP_ASM
