@@ -42,6 +42,8 @@ public:
     cCTBoundObjLine();
     t3Vector& point1();
     t3Vector& point2();
+    t4Vector worldPoint1(); // PSP names
+    t4Vector worldPoint2();
     virtual void limitPoint(t4Vector& point);
 
     /* 0x2C */ t3Vector Point[2];
