@@ -1637,3 +1637,14 @@ chained assignment in both directions.
   cGraphicsMan::setSpecularTextureId and setRimTextureId, which are out of line on the PS2 too.
 - **Tried:** every order of the three stores (95.43% to 95.68%, the middle one 91.32%), the texture in a local, the
   constants in locals, no graphics manager local, getEffectTexMap, and a pointer loop over the riders (68.54%).
+
+## object/spring: update__7cSpring (98.91%)
+
+- **Best:** 98.91% (`scripts/check_func.py object/spring update__7cSpring`).
+- **Differs:** same instructions and stack layout; in the integration loop (the third) retail schedules `i++` and the
+  `&forces[i]` pointer step early (after the first temporary store and after the `forces[i-1] + forces[i+1]` sum),
+  ours puts both after the second vdiv, which also shifts a v0/v1/a0 choice there.
+- **Tried:** the velocity step as one expression (94.13%), a `dv` named for the full expression (96.14%), a named
+  numerator plus a second `dv` (96.18%), `dv` declared before its assignment (98.35%), `dv = dv + ...` (98.38%), and
+  `V += dv = dv / d` (same as best). Scalar-first `LSpring * (...)`/`(dt*LSpring) * (...)` forms and one counter per
+  loop are needed for the other loops to match.
