@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,380 | 62.09% |
+| Matching | 9,385 | 62.12% |
 | Partial | 353 | 2.34% |
-| Not started | 5,374 | 35.57% |
+| Not started | 5,369 | 35.54% |
 | **Total** | **15,107** | |
 
-Code matched: 1,689,244 of 3,330,684 bytes (50.72%).
+Code matched: 1,690,268 of 3,330,684 bytes (50.75%).
 
 ## Per-file summary
 
@@ -439,6 +439,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/___Q26online15AcctLockedEvent` | 1 | 0 | 0 | 1 |
 | `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLogin` | 1 | 0 | 0 | 1 |
 | `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate` | 1 | 0 | 0 | 1 |
+| `_Unknown/___t8ChatMenu1ZQ217cDebugLobbyScreen9OnMessage` | 1 | 0 | 0 | 1 |
 | `_Unknown/addnode` | 1 | 0 | 0 | 1 |
 | `_Unknown/alloc` | 1 | 0 | 0 | 1 |
 | `_Unknown/alloc_003202F8` | 1 | 0 | 0 | 1 |
@@ -989,6 +990,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00186978` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186998` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001869D8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00186A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186B18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186BF0` | 1 | 0 | 0 | 1 |
@@ -1028,6 +1030,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001D9E20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9E68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9F30` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DA110` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA238` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA478` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DA4A8` | 1 | 0 | 0 | 1 |
@@ -1102,6 +1105,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE870` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE910` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DE918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE940` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE9C8` | 1 | 0 | 0 | 1 |
@@ -1239,6 +1243,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00229F80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022A368` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022A408` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0022A4A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022C708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022C790` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233AF0` | 1 | 0 | 0 | 1 |
@@ -2566,7 +2571,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/___t8ChatMenu1ZQ217cDebugLobbyScreen9OnMessage`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `ChatMenu<cDebugLobbyScreen::OnMessage>::~ChatMenu(void)` | Matching | 0.00% | 168 |
 
 ### `_Unknown/___t9AbortMenu1ZQ217cDebugLobbyScreen16OnAbortChallenge`
 
@@ -8582,7 +8591,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00186A08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMemCard::cFEStateMemCard(cUIEngine *)` | Matching | 98.32% | 272 |
 
 ### `_Unknown/func_00186B18`
 
@@ -8622,7 +8635,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00186F40()` | Matching | 94.90% | 80 |
+| `cFEStateMemCard::callbackAcknowledgeCardStatusChange` | Matching | 94.90% | 80 |
 
 ### `_Unknown/func_00186F90`
 
@@ -9006,7 +9019,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DA110`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetHelpPopup::createAndSetDescriptionString` | Matching | 98.50% | 296 |
 
 ### `_Unknown/func_001DA238`
 
@@ -10226,7 +10243,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DE918`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUnknownFEStateNet46B6F8::~cUnknownFEStateNet46B6F8(void)` | Matching | 0.00% | 40 |
 
 ### `_Unknown/func_001DE940`
 
@@ -12522,7 +12543,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0022A4A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FrustumIntersector::AddAllTypedCrossing(CellClipT *, int)` | Matching | 100.00% | 248 |
 
 ### `_Unknown/func_0022A5A0`
 
