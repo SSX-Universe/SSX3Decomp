@@ -261,3 +261,19 @@ int func_003E14F8(int handle)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_isendofstream);
+#ifdef SKIP_ASM
+int STREAM_isendofstream(int handle)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    int result;
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return 0;
+    }
+    result = 0;
+    if (stream->state == 0) {
+        result = tap->gettable == 0;
+    }
+    return result;
+}
+#endif

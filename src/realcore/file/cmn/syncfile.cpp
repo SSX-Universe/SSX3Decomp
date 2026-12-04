@@ -27,6 +27,18 @@ int FILESYS_writesync(int handle, int offset, const void* data, int size, int pr
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", FILESYS_closesync);
+#ifdef SKIP_ASM
+int FILESYS_closesync(int handle, int priority)
+{
+    int result = 0;
+    int op = FILESYS_close(handle, priority, 0);
+    if (op != 0) {
+        FILESYS_waitop(op);
+        result = FILESYS_completeop(op) != 0;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", FILESYS_sizesync);
 

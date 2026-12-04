@@ -40,6 +40,20 @@ int USTR_compare(const unsigned short* a, const unsigned short* b)
 #endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_ncompare);
+#ifdef SKIP_ASM
+int USTR_ncompare(const unsigned short* a, const unsigned short* b, int count)
+{
+    int i;
+    int diff = 0;
+    for (i = 0; i < count && diff == 0; i++, b++, a++) {
+        diff = *a - *b;
+        if (*a == 0) {
+            break;
+        }
+    }
+    return diff;
+}
+#endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_copy);
 #ifdef SKIP_ASM
@@ -50,6 +64,18 @@ void USTR_copy(unsigned short* dest, const unsigned short* src)
 #endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_ncopy);
+#ifdef SKIP_ASM
+// 51.6%: same behaviour; retail loads *src twice per character (docs/problematic_functions.md).
+void USTR_ncopy(unsigned short* dest, const unsigned short* src, int count)
+{
+    int i;
+    unsigned short* d = dest;
+    for (i = 0; i < count && *src != 0; i++) {
+        *d++ = *src++;
+    }
+    dest[i] = 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_copycstr);
 #ifdef SKIP_ASM

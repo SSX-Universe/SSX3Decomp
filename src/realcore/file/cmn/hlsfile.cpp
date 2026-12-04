@@ -12,6 +12,7 @@ struct FILEREQUEST {
 
 extern int sync_priority;
 int loadfileatom(int priority, void* data);
+int loadfileatatom(int priority, void* data);
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfileatom__FiPv);
 
@@ -48,5 +49,29 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadsizez);
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfileatatom__FiPv);
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadat);
+#ifdef SKIP_ASM
+int FILE_loadat(const char* name, void* address, int maxsize)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.location = address;
+    req.parm = maxsize;
+    req.abortflag = 1;
+    req.flags = 0;
+    return FILESYS_atomic(loadfileatatom, 0, sync_priority, &req);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadatz);
+#ifdef SKIP_ASM
+int FILE_loadatz(const char* name, void* address, int maxsize)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.location = address;
+    req.parm = maxsize;
+    req.abortflag = 0;
+    req.flags = 0;
+    return FILESYS_atomic(loadfileatatom, 0, sync_priority, &req);
+}
+#endif

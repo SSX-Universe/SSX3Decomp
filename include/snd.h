@@ -119,6 +119,7 @@ int SNDPKTPLAY_overhead(int channels);
 int func_003C6C98(int chan);
 int func_003C6CC0(int chan);
 int SNDSTRM_overheadtap(int taps, int channels);
+int SNDSTRM_overhead(int taps, int channels);
 void SND3dpos(int handle, int azimuth, int elevation);
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDvol(int handle, int volume);

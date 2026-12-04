@@ -34,6 +34,9 @@ int FILESYS_open(const char* name, int mode, int priority, void* userdata);
 // Queue a read or write of size bytes at offset; return the operation's handle. userdata goes to its callback.
 int FILESYS_read(int handle, int offset, void* data, int size, int priority, void* userdata);
 int FILESYS_write(int handle, int offset, void* data, int size, int priority, void* userdata);
+int FILESYS_close(int handle, int priority, void* userdata);
+// Waits for an operation to finish.
+int FILESYS_waitop(int op);
 // Finishes an operation and returns its result (for an open, the file handle).
 int FILESYS_completeop(int op);
 // Sets the function called when an operation finishes: callback(op, result, userdata).

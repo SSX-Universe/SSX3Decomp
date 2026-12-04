@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,441 | 62.49% |
-| Partial | 358 | 2.37% |
-| Not started | 5,308 | 35.14% |
+| Matching | 9,447 | 62.53% |
+| Partial | 359 | 2.38% |
+| Not started | 5,301 | 35.09% |
 | **Total** | **15,107** | |
 
-Code matched: 1,695,700 of 3,333,300 bytes (50.87%).
+Code matched: 1,696,172 of 3,333,300 bytes (50.89%).
 
 ## Per-file summary
 
@@ -188,13 +188,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
+| `realcore/file/cmn/stream` | 12 | 2 | 18 | 32 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/ridercollide` | 9 | 4 | 3 | 16 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
-| `realcore/file/cmn/stream` | 11 | 2 | 19 | 32 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
@@ -285,6 +285,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
+| `realcore/std/cmn/ustrcore` | 4 | 3 | 1 | 8 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
@@ -316,7 +317,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `path/aipath` | 5 | 0 | 0 | 5 |
-| `realcore/std/cmn/ustrcore` | 3 | 2 | 3 | 8 |
 | `render/bxshadow` | 4 | 1 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
@@ -343,6 +343,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `realcore/file/cmn/hlafile` | 4 | 0 | 16 | 20 |
+| `realcore/file/cmn/hlsfile` | 4 | 0 | 5 | 9 |
 | `render/ps2scratchpad` | 4 | 0 | 0 | 4 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
@@ -357,6 +358,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
+| `realcore/file/cmn/syncfile` | 3 | 0 | 7 | 10 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -379,13 +381,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecredits` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
-| `realcore/file/cmn/hlsfile` | 2 | 0 | 7 | 9 |
-| `realcore/file/cmn/syncfile` | 2 | 0 | 8 | 10 |
 | `realcore/system/cmn/mutex2` | 2 | 0 | 2 | 4 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sserver` | 2 | 0 | 0 | 2 |
+| `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `sound/controller` | 2 | 0 | 0 | 2 |
 | `util/surfprop` | 2 | 0 | 0 | 2 |
@@ -1935,7 +1936,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
-| `snd/cmn/sstovrhd` | 1 | 0 | 1 | 2 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
@@ -34949,11 +34949,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/hlsfile`
 
-2 matching, 0 partial, 7 not started (9 total)
+4 matching, 0 partial, 5 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILE_load` | Matching | 100.00% | 64 |
+| `FILE_loadatz` | Matching | 100.00% | 72 |
+| `FILE_loadat` | Matching | 95.00% | 80 |
 | `FILE_loadz` | Matching | 93.75% | 64 |
 
 ### `realcore/file/cmn/loadpack`
@@ -34970,7 +34972,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-11 matching, 2 partial, 19 not started (32 total)
+12 matching, 2 partial, 18 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34985,17 +34987,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `getfreerequest(STREAMHEADERtag*)` | Matching | 99.22% | 128 |
 | `queuerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Partial | 96.57% | 120 |
 | `closecallback(int, int, void*)` | Matching | 95.45% | 88 |
+| `STREAM_isendofstream` | Matching | 95.00% | 80 |
 | `opencallback(int, int, void*)` | Matching | 93.75% | 64 |
 | `filterchunk(STREAMHEADERtag*, STREAMCHUNKHDR*)` | Partial | 87.44% | 72 |
 
 ### `realcore/file/cmn/syncfile`
 
-2 matching, 0 partial, 8 not started (10 total)
+3 matching, 0 partial, 7 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_readsync` | Matching | 100.00% | 32 |
 | `FILESYS_writesync` | Matching | 100.00% | 32 |
+| `FILESYS_closesync` | Matching | 95.45% | 88 |
 
 ### `realcore/file/ps2/filesys`
 
@@ -35011,15 +35015,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/std/cmn/ustrcore`
 
-3 matching, 2 partial, 3 not started (8 total)
+4 matching, 3 partial, 1 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `USTR_compare` | Matching | 100.00% | 32 |
 | `USTR_copy` | Matching | 100.00% | 32 |
+| `USTR_ncompare` | Matching | 95.00% | 80 |
 | `USTR_length` | Matching | 92.86% | 56 |
 | `USTR_copycstr` | Partial | 81.25% | 64 |
 | `func_003DBCD8` | Partial | 55.94% | 64 |
+| `USTR_ncopy` | Partial | 51.65% | 80 |
 
 ### `realcore/std/cmn/ustrspf`
 
@@ -36565,10 +36571,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sstovrhd`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `SNDSTRM_overhead` | Matching | 94.44% | 72 |
 | `SNDSTRM_overheadtap` | Matching | 92.86% | 56 |
 
 ### `snd/cmn/sstpmult`
