@@ -4994,6 +4994,7 @@ func_00266E30__FPv = 0x00266E30; //type:func
 func_00266E88__FPv = 0x00266E88; //type:func
 func_00266F58__FPvii = 0x00266F58; //type:func
 func_00266F90__FPvPiT1 = 0x00266F90; //type:func
+_M_insert_aux__t6vector2ZPC11cChallengerZt11BXAllocator1ZP11cChallengerPPC11cChallengerRCPC11cChallenger = 0x002672C8; //type:func
 func_00267DC8__Fv = 0x00267DC8; //type:func
 isConnected__C13cDSockChannel = 0x00267E00; //type:func
 _$_Q26online5Event = 0x00267E18; //type:func
