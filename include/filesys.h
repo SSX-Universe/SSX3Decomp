@@ -42,6 +42,14 @@ int FILESYS_completeop(int op);
 // Sets the function called when an operation finishes: callback(op, result, userdata).
 int FILESYS_callbackop(int op, void (*callback)(int, int, void*));
 
+// A queued file system operation (PSP name; layout unknown).
+struct FILEOPERATION_def;
+// Runs a queued operation (PSP name and signature).
+void iFILESYS_ExecCommand(struct FILEOPERATION_def* command);
+// The callback FILESYS_delbig sets on its close: finishes the close, then runs the queued operation passed as
+// userdata (PSP name and signature).
+void iFILE_delbigclosecallback(int op, int result, void* userdata);
+
 // A function FILESYS_atomic runs on the file system's thread: atom(priority, data).
 typedef int (*FILESYS_ATOM)(int priority, void* data);
 // Runs atom with the file system locked and returns its result.

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "filesys.h"
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 
@@ -45,6 +46,13 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigopencallback);
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_addbig);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_delbigclosecallback);
+#ifdef SKIP_ASM
+void iFILE_delbigclosecallback(int op, int result, void* userdata)
+{
+    FILESYS_completeop(op);
+    iFILESYS_ExecCommand((struct FILEOPERATION_def*)userdata);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_delbig);
 
