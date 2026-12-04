@@ -35,6 +35,9 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
     void updateImplicit(); // PSP name
+    // Moves the body on by dt: position and rotation by the velocities, momentum and angular momentum by the force
+    // and torque (PSP name).
+    void stepMotion(float dt, const t4Vector& force, const t4Vector& torque);
 
     /* 0x50 */ float InvMOI[3][3]; // PSP: a t3Matrix (not declared yet)
     /* 0x74 */ char Unknown74[0xC];
