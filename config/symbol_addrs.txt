@@ -8940,6 +8940,7 @@ getInvMat__13cRailModifierR8t4Matrix = 0x0035C5A0; //type:func
 splineIntersect__13cRailModifierRC8t4VectorN21UiRbRfP14tIntersectInfo = 0x0035C698; //type:func
 func_0035CFE0__Fv = 0x0035CFE0; //type:func
 updateImplicit__10cRigidBody = 0x0035D288; //type:func
+stepMotion__10cRigidBodyfRC8t4VectorT2 = 0x0035D340; //type:func
 writeToReplayFrame__10cRigidBodyP14cBxReplayFrame = 0x0035DA00; //type:func
 readFromReplayFrame__10cRigidBodyP14cBxReplayFrame = 0x0035DA38; //type:func
 __15cRollerModifierRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo = 0x0035DA70; //type:func
