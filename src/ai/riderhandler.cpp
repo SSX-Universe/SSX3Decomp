@@ -384,7 +384,7 @@ void cRiderHandler::renderRiderFX()
     }
     cBoardWakeFX::render();
     cBoardSparkFX::render();
-    cBoardTrailFX::func_002EA480();
+    cBoardTrailFX::render();
     cSpeedBoostFX::func_002E7A10();
     cTrickBoostFX::func_002EB198();
     cAirStreamerFX::render();

@@ -57,9 +57,10 @@ class cBoardTrailFX : virtual public cRider {
 public:
     cBoardTrailFX();
     ~cBoardTrailFX();
-    // Unnamed: what cRiderHandler::updateRiderFX, renderRiderFX call (see docs/unnamed_symbols.md).
+    // Unnamed: what cRiderHandler::updateRiderFX calls (on the PSP update(cRider*, eBoardTrailType); the PS2 one
+    // takes no arguments).
     void func_002E8938(); // update
-    void func_002EA480(); // render
+    void render(); // PSP name; renderRiderFX calls it
     void reset();
     // PSP names; the PSP passes the rider to both, which the PS2 reaches through its virtual base. shouldSample
     // takes the cosine of the turn since the last sample.
