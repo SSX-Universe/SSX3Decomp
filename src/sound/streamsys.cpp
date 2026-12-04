@@ -288,7 +288,7 @@ int cStreamInstance::func_002AA320(int priority, const char* name, int offset)
 {
     if (mFileHeader) {
         int entryOffset;
-        func_003E2CE0(mFileHeader, name, 0, &entryOffset, 0);
+        BIG_locateentry(mFileHeader, name, 0, &entryOffset, 0);
         return func_003B78D8(mHandle, priority, mFileName, offset + entryOffset);
     }
     return func_003B78D8(mHandle, priority, name, offset);
@@ -305,7 +305,7 @@ int cStreamInstance::func_002AA398(int priority, int index, int offset)
         request = 0;
     } else {
         int entryOffset;
-        func_003E2CE0(mFileHeader, 0, index, &entryOffset, 0);
+        BIG_locateentry(mFileHeader, 0, index, &entryOffset, 0);
         request = func_003B78D8(mHandle, priority, mFileName, offset + entryOffset);
     }
     return request;

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,637 | 63.79% |
-| Partial | 401 | 2.65% |
-| Not started | 5,069 | 33.55% |
+| Matching | 9,642 | 63.82% |
+| Partial | 402 | 2.66% |
+| Not started | 5,063 | 33.51% |
 | **Total** | **15,107** | |
 
-Code matched: 1,707,820 of 3,333,484 bytes (51.23%).
+Code matched: 1,708,044 of 3,333,484 bytes (51.24%).
 
 ## Per-file summary
 
@@ -311,6 +311,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/spring` | 5 | 1 | 0 | 6 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
+| `realcore/file/cmn/locatbig` | 5 | 1 | 10 | 16 |
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
@@ -26977,50 +26978,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003E2CE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2D00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2D30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2D60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2DA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2DF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2E20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2E50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2EE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2F70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003E2FC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_003E3020`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -34908,7 +34865,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/locatbig`
 
-0 matching, 0 partial, 5 not started (5 total)
+5 matching, 1 partial, 10 not started (16 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `BIG_locateoffset` | Matching | 100.00% | 48 |
+| `func_003E2D30` | Matching | 100.00% | 48 |
+| `BIG_locate` | Matching | 100.00% | 48 |
+| `func_003E2E20` | Matching | 100.00% | 48 |
+| `BIG_count` | Partial | 94.08% | 144 |
+| `BIG_locateentry` | Matching | 87.50% | 32 |
 
 ### `realcore/file/cmn/stream`
 

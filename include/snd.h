@@ -176,8 +176,6 @@ int func_003D7EC8(int value);
 int func_003D8040(int value);
 int func_003D69F0(void* data); // returns a speech bank handle
 void func_003D66C0(void* data, int index);
-void* func_003E2DF0(void* data, const char* name); // an entry of a speech header archive, by name
-int func_003E2EE0(void* data);                     // the archive's entry count
 // What func_003D6768 returns; only the member used by decompiled code is declared.
 struct tUnknownSpeechLib {
     /* 0x00 */ char Unknown00[0x8];
@@ -193,7 +191,6 @@ void func_003D6C60(int count, void* buffer);
 // Sound files
 void* func_003E1EC8(const char* path, int arg); // loads a sound file's header
 // Looks an entry up by name, or by number when name is null, and gives its offset in the file.
-void func_003E2CE0(void* header, const char* name, int index, int* offset, int* size);
 
 #ifdef __cplusplus
 }

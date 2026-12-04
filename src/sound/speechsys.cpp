@@ -174,7 +174,7 @@ int cSpeechInstance::func_002AFD40(int unknown1, char* path, int index, int unkn
                     break;
                 }
             }
-            mSlots[mNumSlots].mData = func_003E2DF0(mSlotData[mNumSlots][slot], file);
+            mSlots[mNumSlots].mData = BIG_locate(mSlotData[mNumSlots][slot], file);
             mSlots[mNumSlots].mLoaded = 0;
             if (!mSlots[mNumSlots].mData) {
                 MEM_free(mSlotData[mNumSlots][slot]);
@@ -186,7 +186,7 @@ int cSpeechInstance::func_002AFD40(int unknown1, char* path, int index, int unkn
             directory[1] = 0;
             directory[0] = '|';
         }
-        int count = func_003E2EE0(mSlotData[mNumSlots][slot]);
+        int count = BIG_count(mSlotData[mNumSlots][slot]);
         for (int i = 0; i < count; i++) {
             char bank[0x60];
             int offset;

@@ -93,6 +93,18 @@ int BIG_sizeofheader(const void* data);
 // Finds the archive member with this name (or, with a null name, this index) in a BIG header. Stores its
 // offset and size and returns its name, or null.
 char* BIG_locateentryz(const void* data, const char* name, int index, int* offset, int* size);
+// BIG_locateentryz.
+char* BIG_locateentry(const void* data, const char* name, int index, int* offset, int* size);
+// The offset of the named member in a BIG archive, or 0.
+int BIG_locateoffset(const void* data, const char* name);
+// The address of the named member in a BIG archive, or null.
+void* BIG_locate(const void* data, const char* name);
+int func_003E2D30(const void* data, const char* name);   // BIG_locateoffset through BIG_locateentryz
+void* func_003E2E20(const void* data, const char* name); // BIG_locate through func_003E2D30
+// The number of members in a BIG archive header (0 when data is not one).
+int BIG_count(const void* data);
+// The BIG header type of data (1 for the 16-bit-count format, 2 or 3 for 32-bit counts), or 0.
+int BIG_typeofheader(const void* data);
 
 #ifdef __cplusplus
 }
