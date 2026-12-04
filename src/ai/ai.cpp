@@ -536,9 +536,9 @@ bool cAI::func_0012A1F0(int aiIndex)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012A240__3cAI);
+INCLUDE_ASM("ai/ai", hasRaceStarted__3cAI);
 #ifdef SKIP_ASM
-bool cAI::func_0012A240()
+bool cAI::hasRaceStarted()
 {
     return CurrentAIState == AIS_Race;
 }
@@ -557,10 +557,10 @@ bool cAI::isRaceFinished()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012A2B0__3cAIPCc);
+INCLUDE_ASM("ai/ai", swaploadPathFile__3cAIPCc);
 #ifdef SKIP_ASM
 // Replaces the loaded paths and restarts every rider on them.
-void cAI::func_0012A2B0(const char* filename)
+void cAI::swaploadPathFile(const char* filename)
 {
     D_004D33A0.purgePaths();
     D_004D33A0.loadPaths(filename);
@@ -617,17 +617,17 @@ void cAI::removeInjectedFile(unsigned int worldSectionID)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012A4D0__3cAI);
+INCLUDE_ASM("ai/ai", isPathFileLoaded__3cAI);
 #ifdef SKIP_ASM
-bool cAI::func_0012A4D0()
+bool cAI::isPathFileLoaded()
 {
     return D_004D33A0.isPathfileLoaded();
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012A4F0__3cAI);
+INCLUDE_ASM("ai/ai", reloadPathFile__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_0012A4F0()
+void cAI::reloadPathFile()
 {
     for (int i = 0; i < NumberOfRidersAllocated; i++) {
         Riders[i]->initPath(false);
@@ -714,9 +714,9 @@ void cAI::teleportRiderToEndInPosition(int position)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012A998__3cAI);
+INCLUDE_ASM("ai/ai", prepareToPurgeExpiredRiders__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_0012A998()
+void cAI::prepareToPurgeExpiredRiders()
 {
     for (int i = 0; i < NumberOfComputersAllocated; i++) {
         if (Computers[i]->getRenderFlag()) {
@@ -729,9 +729,9 @@ void cAI::func_0012A998()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012AA78__3cAI);
+INCLUDE_ASM("ai/ai", isReadyToPurgeExpiredRiders__3cAI);
 #ifdef SKIP_ASM
-bool cAI::func_0012AA78()
+bool cAI::isReadyToPurgeExpiredRiders()
 {
     bool safe = true;
     for (int i = 0; i < NumberOfComputersAllocated; i++) {
@@ -803,10 +803,10 @@ bool cAI::isReadyToPurgeComputerActors()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012AD70__3cAI);
+INCLUDE_ASM("ai/ai", prepareToPurgeMissionRiders__3cAI);
 #ifdef SKIP_ASM
 // Hides the mission riders.
-void cAI::func_0012AD70()
+void cAI::prepareToPurgeMissionRiders()
 {
     for (int i = 0; i < NumberOfMissionRidersLoaded; i++) {
         if (MissionRiders[i]->getRenderFlag()) {
@@ -816,9 +816,9 @@ void cAI::func_0012AD70()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012ADC0__3cAI);
+INCLUDE_ASM("ai/ai", isReadyToPurgeMissionRiders__3cAI);
 #ifdef SKIP_ASM
-bool cAI::func_0012ADC0()
+bool cAI::isReadyToPurgeMissionRiders()
 {
     bool safe = true;
     for (int i = 0; i < NumberOfMissionRidersLoaded; i++) {
@@ -898,9 +898,9 @@ void cAI::cleanupAfterRace()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012B060__3cAI);
+INCLUDE_ASM("ai/ai", cleanupAfterFreeride__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_0012B060()
+void cAI::cleanupAfterFreeride()
 {
     purgeMissionRiders();
     RefreshGroupAI();

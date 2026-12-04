@@ -23621,22 +23621,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::reinitMissionRiders` | Matching | 100.00% | 48 |
 | `cAI::updateAnimation` | Matching | 100.00% | 128 |
 | `cAI::isAILoadedAndReady` | Matching | 100.00% | 112 |
-| `cAI::func_0012A240` | Matching | 100.00% | 16 |
-| `cAI::func_0012A4D0` | Matching | 100.00% | 32 |
-| `cAI::func_0012A4F0` | Matching | 100.00% | 104 |
+| `cAI::hasRaceStarted` | Matching | 100.00% | 16 |
+| `cAI::isPathFileLoaded` | Matching | 100.00% | 32 |
+| `cAI::reloadPathFile` | Matching | 100.00% | 104 |
 | `func_0012A558()` | Matching | 100.00% | 8 |
 | `cAI::teleportRiderToEnd(int)` | Matching | 100.00% | 520 |
 | `cAI::teleportRiderToEndInPosition(int)` | Matching | 100.00% | 560 |
-| `cAI::func_0012AA78` | Matching | 100.00% | 168 |
-| `cAI::func_0012AD70` | Matching | 100.00% | 80 |
+| `cAI::isReadyToPurgeExpiredRiders` | Matching | 100.00% | 168 |
+| `cAI::prepareToPurgeMissionRiders` | Matching | 100.00% | 80 |
 | `cAI::purgeComputerRiders` | Matching | 100.00% | 152 |
 | `cAI::purgeComputerActors` | Matching | 100.00% | 152 |
 | `cAI::purgeMissionRiders` | Matching | 100.00% | 152 |
 | `cAI::cleanupAfterRace` | Matching | 100.00% | 48 |
-| `cAI::func_0012B060` | Matching | 100.00% | 48 |
+| `cAI::cleanupAfterFreeride` | Matching | 100.00% | 48 |
 | `cAI::syncCheckSum` | Matching | 100.00% | 120 |
 | `cAI::applyComputerRulesCustom(cComputer *)` | Matching | 100.00% | 240 |
-| `cAI::func_0012A998` | Matching | 99.98% | 224 |
+| `cAI::prepareToPurgeExpiredRiders` | Matching | 99.98% | 224 |
 | `cAI::prepareToPurgeComputerRiders` | Matching | 99.98% | 176 |
 | `cAI::prepareToPurgeComputerActors` | Matching | 99.98% | 176 |
 | `cAI::swaploadInjectedPathFile(unsigned int, unsigned int, char *)` | Matching | 99.98% | 336 |
@@ -23654,12 +23654,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::shutdown` | Matching | 98.33% | 240 |
 | `cAI::loadAnims` | Matching | 97.42% | 192 |
 | `cAI::cAI(void)` | Matching | 97.29% | 280 |
-| `cAI::func_0012A2B0(char const *)` | Matching | 97.22% | 144 |
+| `cAI::swaploadPathFile(char const *)` | Matching | 97.22% | 144 |
 | `cAI::resetRidersStatTotals` | Matching | 96.88% | 128 |
 | `cAI::setRaceRankType(tRaceRankType)` | Matching | 96.67% | 120 |
 | `cAI::isReadyToPurgeComputerRiders` | Matching | 96.67% | 120 |
 | `cAI::isReadyToPurgeComputerActors` | Matching | 96.67% | 120 |
-| `cAI::func_0012ADC0` | Matching | 96.67% | 120 |
+| `cAI::isReadyToPurgeMissionRiders` | Matching | 96.67% | 120 |
 | `cAI::loadRiders` | Matching | 96.43% | 112 |
 | `cAI::updateOverlapList` | Matching | 96.15% | 104 |
 | `cAI::restart(tAIState)` | Matching | 95.83% | 96 |

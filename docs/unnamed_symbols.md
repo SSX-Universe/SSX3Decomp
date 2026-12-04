@@ -46,15 +46,6 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - fe/festatecareerstats: `func_001F6F30__19cFEStateCareerStats` and `func_001F5A38__19cFEStateCareerStats`, the two members cFEStateCareerStats::onCreateScreen calls after clearing the statistics.
 - ai/rider PS2-only methods with no PSP counterpart (placeholders by position): `0x0011A0D0` `cRiderMetrix::func_0011A0D0()` returns 0.0f (between evDangerLevelChange and evMissionStart); `0x00120EB8` `cRider::func_00120EB8(bool)` forwards to cRiderHandler::updateRiderFX (between updateSplitMiscFX and updateSplitPaused); `0x00122638` `cRider::func_00122638()` renders Unknown88C's cAttachedEmitterFX (called from cAI::render); `0x0011B678` `func_0011B678(const char*, const char*)` is a strcasecmp wrapper used by the part loaders func_0011BD60/func_0011BE88.
 | 44 | `func_0012A1F0__3cAIi` | 0x0012A1F0 | ai/ai | Whether the rider's `cGameModeMan::iCharacters` entry is among the first six values of D_00536708. |
-| 45 | `func_0012A240__3cAI` | 0x0012A240 | ai/ai | Whether the AI state is AIS_Race. |
-| 46 | `func_0012A2B0__3cAIPCc` | 0x0012A2B0 | ai/ai | Purges the paths, loads the named path file and calls initPath on every rider. |
-| 47 | `func_0012A4D0__3cAI` | 0x0012A4D0 | ai/ai | Whether a path file is loaded. |
-| 48 | `func_0012A4F0__3cAI` | 0x0012A4F0 | ai/ai | Calls initPath on every rider. |
-| 49 | `func_0012A998__3cAI` | 0x0012A998 | ai/ai | Hides each drawn computer rider that func_0012A1F0 picks. |
-| 50 | `func_0012AA78__3cAI` | 0x0012AA78 | ai/ai | Whether the computer riders that func_0012A1F0 picks are safe to delete. |
-| 51 | `func_0012AD70__3cAI` | 0x0012AD70 | ai/ai | Hides the mission riders. |
-| 52 | `func_0012ADC0__3cAI` | 0x0012ADC0 | ai/ai | Whether the mission riders are safe to delete. |
-| 53 | `func_0012B060__3cAI` | 0x0012B060 | ai/ai | Purges the mission riders, refreshes the AI groups and clears IsAIReadyToRace. |
 | 54 | `func_002F6B48__Fie` | 0x002F6B48 | visualfx/cheatfx (no caller found) | Variadic function that returns its first argument, like #43; probably a compiled-out debug print. Last function in the cCheatFX range. No PSP name. |
 | 55 | `func_001762B8__Fv` | 0x001762B8 | camera/trigger/triggeralgorithms (no caller found) | Returns pi/4. Looks like a camera-base default. |
 | - | `func_00311860__15cAIAnimEventMap9tAIAnimID` | 0x00311860 | animation/rideranimbase | An AI animation's name; retail always returns "--error--" (called by cRiderAnimBase::getAIAnimName). |
