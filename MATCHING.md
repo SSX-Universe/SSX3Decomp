@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,275 | 61.40% |
-| Partial | 336 | 2.22% |
-| Not started | 5,496 | 36.38% |
+| Matching | 9,279 | 61.42% |
+| Partial | 337 | 2.23% |
+| Not started | 5,491 | 36.35% |
 | **Total** | **15,107** | |
 
-Code matched: 1,647,052 of 3,330,616 bytes (49.45%).
+Code matched: 1,647,284 of 3,330,616 bytes (49.46%).
 
 ## Per-file summary
 
@@ -36,7 +36,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxSpeech` | 100 | 2 | 0 | 102 |
 | `be/beintreward` | 99 | 1 | 1 | 101 |
 | `ai/rider` | 86 | 10 | 9 | 105 |
-| `main/gamerender` | 93 | 0 | 3 | 96 |
+| `main/gamerender` | 96 | 0 | 0 | 96 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetmainmenu` | 81 | 7 | 0 | 88 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
@@ -1008,6 +1008,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001D5078` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D50E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D5240` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001D9D48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9E20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9E68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001D9F30` | 1 | 0 | 0 | 1 |
@@ -1831,6 +1832,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldrider` | 1 | 0 | 0 | 1 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
 | `mem/memblock` | 1 | 0 | 0 | 1 |
+| `mem/memclass` | 0 | 1 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
@@ -8793,7 +8795,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001D9D48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateNetHelpPopup::cFEStateNetHelpPopup(cUIEngine *, cUIState *)` | Matching | 96.07% | 112 |
 
 ### `_Unknown/func_001D9E20`
 
@@ -28678,14 +28684,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-93 matching, 0 partial, 3 not started (96 total)
+96 matching, 0 partial, 0 not started (96 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGame::getMultiParticleMan(void) const` | Matching | 100.00% | 8 |
 | `cGame::getCurrentRenderView` | Matching | 100.00% | 24 |
-| `tUnknownVtable47D0E8::func_002443F0(int)` | Matching | 100.00% | 8 |
-| `tUnknownVtable47D0E8::func_002443F8` | Matching | 100.00% | 8 |
+| `cGenericStreamPause::StreamFocusRender(bool)` | Matching | 100.00% | 8 |
+| `cGenericStreamPause::Flush` | Matching | 100.00% | 8 |
 | `cInput::func_00244400(cInputPad *)` | Matching | 100.00% | 8 |
 | `cInput::func_00244408(cInputMap *)` | Matching | 100.00% | 8 |
 | `cGameModeHandler::init` | Matching | 100.00% | 8 |
@@ -28703,6 +28709,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::Callbackpdate(int)` | Matching | 100.00% | 8 |
 | `cGameComm::stopSyncInput` | Matching | 100.00% | 8 |
 | `func_00244520(cGameModeMan*)` | Matching | 99.50% | 8 |
+| `cGenericStreamPause::~cGenericStreamPause(void)` | Matching | 99.17% | 48 |
 | `cGMFreestyleHandler::~cGMFreestyleHandler(void)` | Matching | 99.17% | 48 |
 | `cGMRaceHandler::~cGMRaceHandler(void)` | Matching | 99.17% | 48 |
 | `cGMMPRaceHandler::~cGMMPRaceHandler(void)` | Matching | 99.17% | 48 |
@@ -28759,6 +28766,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::getGameView(unsigned int)` | Matching | 0.00% | 24 |
 | `cGame::getNumGameView` | Matching | 0.00% | 16 |
 | `cGame::getCurrentRenderViewNum` | Matching | 0.00% | 16 |
+| `cGameModeHandler::cGameModeHandler(void)` | Matching | 0.00% | 24 |
+| `cGameModeHandler::~cGameModeHandler(void)` | Matching | 0.00% | 48 |
 | `cMCOverlayManager::getMemCard(void) const` | Matching | 0.00% | 8 |
 | `cMCOverlayManager::GetState` | Matching | 0.00% | 8 |
 | `cMCOverlayManager::isInSaveOperation` | Matching | 0.00% | 8 |
@@ -29186,7 +29195,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `mem/memclass`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEMCLASS_create` | Partial | 99.19% | 640 |
 
 ### `mem/memfree`
 
