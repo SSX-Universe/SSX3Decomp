@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,312 | 61.64% |
-| Partial | 342 | 2.26% |
-| Not started | 5,453 | 36.10% |
+| Matching | 9,313 | 61.65% |
+| Partial | 344 | 2.28% |
+| Not started | 5,450 | 36.08% |
 | **Total** | **15,107** | |
 
-Code matched: 1,662,212 of 3,330,616 bytes (49.91%).
+Code matched: 1,663,308 of 3,330,616 bytes (49.94%).
 
 ## Per-file summary
 
@@ -29,8 +29,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 169 | 3 | 0 | 172 |
 | `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
+| `main/memcard` | 117 | 3 | 0 | 120 |
 | `fe/festaterewards` | 114 | 5 | 0 | 119 |
-| `main/memcard` | 116 | 1 | 3 | 120 |
 | `camera/race/racealgorithms` | 107 | 4 | 2 | 113 |
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
 | `sound/ssxSpeech` | 100 | 2 | 0 | 102 |
@@ -28985,7 +28985,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-116 matching, 1 partial, 3 not started (120 total)
+117 matching, 3 partial, 0 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29045,6 +29045,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::readSetFileType(tMCFileType)` | Matching | 99.87% | 312 |
 | `cMCOverlayManager::purge` | Matching | 99.86% | 56 |
 | `cMCOverlayManager::GetTitleString(int, unsigned short *)` | Matching | 99.73% | 312 |
+| `cMCOverlayManager::UpdateSave` | Matching | 99.63% | 1096 |
 | `cMCOverlayManager::UpdateReadingCard` | Matching | 99.54% | 872 |
 | `cMCOverlayManager::GatherDeviceInfo(int)` | Matching | 99.11% | 448 |
 | `cMCOverlayManager::getDeviceState` | Matching | 99.09% | 440 |
@@ -29084,6 +29085,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::WriteData(char *, int)` | Matching | 94.39% | 72 |
 | `cMCOverlayManager::getManager` | Matching | 94.28% | 72 |
 | `cMCOverlayManager::ReadData(char *, int)` | Matching | 93.75% | 64 |
+| `cMCOverlayManager::SetState(tMCOverlayManagerState)` | Partial | 93.17% | 1592 |
 | `cMCOverlayManager::checkDevice(int)` | Matching | 92.86% | 56 |
 | `cMCOverlayManager::UpdateLoadFileNotFound` | Matching | 92.86% | 56 |
 | `cMCOverlayManager::SetAction(tMCOverlayManagerAction)` | Matching | 92.79% | 56 |
@@ -29099,6 +29101,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateInitDeleteFailed` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::UpdateInitDeleteDone` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::cleanUp` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::ManagerLoadSaveUpdate` | Partial | 91.28% | 2704 |
 | `cMCOverlayManager::hasCardStatusCriticalError` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::writeSetSize(int)` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::UpdateCardUnusable` | Matching | 87.50% | 32 |
