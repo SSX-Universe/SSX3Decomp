@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,311 | 61.63% |
+| Matching | 9,312 | 61.64% |
 | Partial | 342 | 2.26% |
-| Not started | 5,454 | 36.10% |
+| Not started | 5,453 | 36.10% |
 | **Total** | **15,107** | |
 
-Code matched: 1,662,076 of 3,330,616 bytes (49.90%).
+Code matched: 1,662,212 of 3,330,616 bytes (49.91%).
 
 ## Per-file summary
 
@@ -1544,6 +1544,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00328360` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00329DC8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0032B620` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F650` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
@@ -18305,7 +18306,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0032B620`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `sphTreeUnRLE(unsigned char *, unsigned char *)` | Matching | 100.00% | 136 |
 
 ### `_Unknown/func_0032B6A8`
 
