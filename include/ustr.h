@@ -10,6 +10,9 @@ extern "C" {
 #endif
 
 int USTR_length(const unsigned short* str);
+// PSP names; compare is ncompare with no length limit (0x7FFFFFFF).
+int USTR_compare(const unsigned short* a, const unsigned short* b);
+int USTR_ncompare(const unsigned short* a, const unsigned short* b, int count);
 void USTR_copy(unsigned short* dest, const unsigned short* src);
 // Copies a wide string into a byte string.
 void USTR_strcpyW(char* dest, const unsigned short* src);

@@ -105,7 +105,7 @@ enum tMCOverlayManagerAction {
 };
 
 // The memory card device interface. Virtual order is the PSP build's declaration order; PS2 code confirms
-// slots 5, 9, 11, 29, 44, 52, 53, 65, 67, 69, 73 and 74.
+// slots 5, 9, 11, 26, 27, 29, 44, 52, 53, 65, 67, 69, 73 and 74.
 // The PSP build has no implementation class, so parameter lists are unknown: the second and third
 // overloads only have placeholder parameters (WriteFile confirms the second one's).
 class cMemCard {
@@ -138,8 +138,8 @@ public:
     virtual int SpaceRequired();
     virtual int GetBlockSize();
     virtual int GetFreeDirEntries();
-    virtual bool IsDeviceChanged();
-    virtual void ClearDeviceChanges();
+    virtual bool IsDeviceChanged(int device);    // the device parameter is from PS2 code
+    virtual void ClearDeviceChanges(int device); // the device parameter is from PS2 code
     virtual void SetAllDevicesChanged();
     virtual void StartFileSlotRead(int slot, char* data, int size);
     virtual void ReadData(char* data, int size);
@@ -233,6 +233,7 @@ public:
     int getDeviceState(); // sDeviceState in the PSP build
     void TriggerPollNoCardError();
     void UpdateLoad();
+    void UpdateSave();
     void UpdateCheckCards();
     void UpdateReadingCard();
     void OnHighlightNextDevice();
@@ -427,7 +428,7 @@ public:
     /* 0x128 */ bool mShowCardChangeNotify;
     /* 0x12C */ bool mRetryToInit;
     /* 0x130 */ tMCOverlayManagerState mState;
-    /* 0x134 */ char Unknown134[0x80];
+    /* 0x134 */ unsigned short mFileName[64]; // PSP name (32 there; the PS2 size follows from mMatch at 0x1B4)
     /* 0x1B4 */ unsigned short mMatch[32]; // the file name pattern a load looks for
     /* 0x1F4 */ char Unknown1F4[0x40];
     /* 0x234 */ unsigned short mActiveTitleString[32]; // PSP 0x188

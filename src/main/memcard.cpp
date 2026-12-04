@@ -1,5 +1,6 @@
 #include "common.h"
 #include "main/memcard.h"
+#include "ustr.h"
 #include "bx/hashname.h"
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
@@ -273,6 +274,244 @@ INCLUDE_RODATA("main/memcard", D_0047C178);
 INCLUDE_RODATA("main/memcard", D_0047C188);
 
 INCLUDE_ASM("main/memcard", SetState__17cMCOverlayManager22tMCOverlayManagerState);
+#ifdef SKIP_ASM
+void cMCOverlayManager::SetState(tMCOverlayManagerState state)
+{
+    switch (state)
+    {
+    case kMCOverlay_Done:
+        mSaveInProgress = false;
+        SetAction(kMCOVAction_DeviceSelect);
+        mFormatPressedBuffered = false;
+        mSaveProfileID = -1;
+        mSave = false;
+        mDelete = false;
+        break;
+    case kMCOverlay_InitCardsCheck:
+        mCardChanged = false;
+        checkDevice(mSelectedDevice);
+        mCheckCard = true;
+        break;
+    case kMCOverlay_InitCardsCheckDone:
+        mCurrCheckDevice = mSelectedDevice;
+        GatherDeviceInfo();
+        if (!mpMemCard->IsAvailable())
+        {
+            mDevices[mCurrCheckDevice].bPluggedIn = false;
+        }
+        callbackCardsChecked();
+        return; // the state is not changed
+    case kMCOverlay_InitFileCheck:
+        mCardChanged = false;
+        if (mpMemCard->IsBusy())
+        {
+            SetState(kMCOverlay_InitFileCheckWait);
+            return;
+        }
+        mpMemCard->GetDir(mMatch);
+        break;
+    case kMCOverlay_InitFileCheckDone:
+        callbackFileChecked();
+        return; // the state is not changed
+    case kMCOverlay_CheckCardsWait:
+        mDisplayWaitTicks = 90;
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        break;
+    case kMCOverlay_CheckCards:
+        if (!mpMemCard->IsBusy() && !mCheckCard)
+        {
+            mpMemCard->CheckDevice(mSelectedDevice);
+            mCheckCard = true;
+        }
+        break;
+    case kMCOverlay_DeleteConfirm:
+        mDelete = true;
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        callbackConfirmDelete();
+        break;
+    case kMCOverlay_ReadingCard:
+        mCardChanged = false;
+        mpMemCard->GetDir(mMatch);
+        break;
+    case kMCOverlay_FormatProgress:
+        mSaveInProgress = true;
+        mpMemCard->Format();
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        mDisplayWaitTicks = 120;
+        break;
+    case kMCOverlay_PreSaveFile:
+        mSaveInProgress = true;
+        setTitleString(mFileCursor);
+        mProgress = 0.0f;
+        mSavedSize = 0;
+        mDisplayWaitTicks = 0;
+        break;
+    case kMCOverlay_LoadDone:
+        mDisplayWaitTicks = 0;
+        break;
+    case kMCOverlay_PreSaveFileDelete:
+        mDelete = true;
+        mSaveInProgress = true;
+        mpMemCard->DeleteFileSlot(mFileCursor);
+        break;
+    case kMCOverlay_CreateFile:
+    {
+        unsigned short name[256];
+        unsigned short prefix[256];
+        unsigned short format[256];
+        if (mFileType == kMCFileType_Replay)
+        {
+            getFileName(kMCFileType_Replay, name, 0x100);
+            strcpy(format, "%s-%s%04d");
+            func_00241AA0(prefix, 0x100);
+            sprintf(mFileName, format, prefix, name, mFileCursor + 1);
+        }
+        else if (mFileType == kMCFileType_Settings)
+        {
+            strcpy(format, "%s-%s%04d");
+            func_00241AA0(name, 0x200);
+            getFileName(kMCFileType_Settings, prefix, 0x200);
+            sprintf(mFileName, format, name, prefix, 1);
+        }
+        else
+        {
+            getFileName(kMCFileType_Profile, name, 0x100);
+            strcpy(format, "%s-%s%04d");
+            func_00241AA0(prefix, 0x100);
+            sprintf(mFileName, format, prefix, name, mFileCursor + 1);
+        }
+        mpMemCard->SetFileSlotInfo("data/icon", 0);
+        mSaveInProgress = true;
+        mWriteInProgress = true;
+        mpMemCard->CreateFileSlot(&mFileName[0]);
+        break;
+    }
+    case kMCOverlay_SaveProgress:
+        mDisplayWaitTicks = 60;
+        callbackWriteStart();
+        break;
+    case kMCOverlay_LoadStart:
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
+        mProgress = 0.0f;
+        mLoadedSize = 77;
+        callbackLoadStart();
+        break;
+    case kMCOverlay_LoadProgress:
+        mDisplayWaitTicks = 60;
+        callbackReadStart();
+        break;
+    case kMCOverlay_DeleteProgress:
+        mDelete = true;
+        mSaveInProgress = true;
+        mDisplayWaitTicks = 60;
+        mpMemCard->DeleteFileSlot(mFileCursor);
+        break;
+    case kMCOverlay_DeleteDone:
+        mDelete = false;
+        mSaveInProgress = false;
+        break;
+    case kMCOverlay_DeleteFailed:
+        mDelete = false;
+        callbackDeleteFailed();
+        mSaveInProgress = false;
+        break;
+    case kMCOverlay_SaveDone:
+        mSaveInProgress = false;
+        mSaved = true;
+        mSaveProfileID = -1;
+        break;
+    case kMCOverlay_FormatConfirm:
+        callbackConfirmFormat();
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        break;
+    case kMCOverlay_FormatFailed:
+        callbackConfirmFormatFail();
+        mSaveInProgress = false;
+        break;
+    case kMCOverlay_OverwriteConfirm:
+        callbackConfirmOverwrite();
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        break;
+    case kMCOverlay_SaveFailed:
+        callbackConfirmSaveFailed();
+        mSaveInProgress = false;
+        break;
+    case kMCOverlay_SaveTooBig:
+        callbackConfirmSaveTooBig();
+        break;
+    case kMCOverlay_NoFreeBlocks:
+        callbackConfirmNoFreeBlocks();
+        break;
+    case kMCOverlay_NoCardsError:
+        callbackConfirmNoCards();
+        break;
+    case kMCOverlay_LoadFailed:
+        callbackConfirmLoadFailed();
+        mDisplayWaitTicks = 0;
+        break;
+    case kMCOverlay_LoadCorrupt:
+        callbackFileCorrupt();
+        break;
+    case kMCOverlay_SaveCorrupt:
+        callbackSaveFileCorrupt();
+        break;
+    case kMCOverlay_InitFormatConfirm:
+        callbackConfirmFormat();
+        mSaveInProgress = false;
+        break;
+    case kMCOverlay_InitFormatProgress:
+        mSaveInProgress = true;
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        mDisplayWaitTicks = 120;
+        mpMemCard->Format();
+        break;
+    case kMCOverlay_InitFormatFailed:
+        callbackConfirmFormatFail();
+        mSaveInProgress = false;
+        break;
+    case kMCOverlay_InitFormatDone:
+        callbackConfirmFormatDone();
+        mSaveInProgress = false;
+        break;
+    case kMCOverlay_InitDeleteConfirm:
+        callbackConfirmDelete();
+        mSaveInProgress = false;
+        break;
+    case kMCOverlay_InitDeleteProgress:
+        mSaveInProgress = true;
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        mDisplayWaitTicks = 60;
+        mCurrDeleteFile = 0;
+        break;
+    case kMCOverlay_CardInvalid:
+    case kMCOverlay_CardDamaged:
+        callbackConfirmInvalidCard();
+        break;
+    case kMCOverlay_FileExists:
+        callbackFileExists();
+        mSaveInProgress = false;
+        break;
+    case kMCOverlay_CardChanged:
+        callbackCardChanged();
+        mSaveInProgress = false;
+        break;
+    case kMCOverlay_InitDeleteFailed:
+    case kMCOverlay_InitDeleteDone:
+        mSaveInProgress = false;
+        break;
+    }
+    mState = state;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", SetAction__17cMCOverlayManager23tMCOverlayManagerAction);
 #ifdef SKIP_ASM
@@ -399,6 +638,325 @@ bool cMCOverlayManager::func_0023D7A8()
 #endif
 
 INCLUDE_ASM("main/memcard", ManagerLoadSaveUpdate__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::ManagerLoadSaveUpdate()
+{
+    if (mState == kMCOverlay_Done)
+    {
+        return;
+    }
+
+    mSaveOk = false;
+    mLoadOk = false;
+    mDeleteOk = false;
+    mCancelOk = false;
+    mpMemCard->Update();
+
+    if (mpMemCard->IsBusy()
+        || (mState != kMCOverlay_SaveFailed && mState != kMCOverlay_LoadFailed && mState != kMCOverlay_LoadCorrupt
+            && mState != kMCOverlay_DeleteFailed && mState != kMCOverlay_FormatFailed))
+    {
+        if (mState == kMCOverlay_Save || mState == kMCOverlay_Load)
+        {
+            mCancelOk = true;
+            mSaveOk = mpMemCard->IsAvailable() && !mpMemCard->IsFileSlotBroken(mFileCursor)
+                && !mpMemCard->IsFileSlotDisabled(mFileCursor);
+            mLoadOk = mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()
+                && !mpMemCard->IsWrongDevice() && mpMemCard->HasFileName(mFileCursor)
+                && !mpMemCard->IsFileSlotBroken(mFileCursor) && !mpMemCard->IsFileSlotDisabled(mFileCursor);
+            if (mState == kMCOverlay_Load)
+            {
+                mDeleteOk = false;
+            }
+            else
+            {
+                mDeleteOk = mpMemCard->HasFileName(mFileCursor);
+            }
+        }
+        if (mpMemCard->CardChanged())
+        {
+            mCardChanged = true;
+            mpMemCard->ClearCardChanged();
+        }
+    }
+
+    // Keep the info of the last device checked up to date.
+    if (!mpMemCard->IsBusy() && mState != kMCOverlay_SaveFailed && mState != kMCOverlay_LoadFailed
+        && mState != kMCOverlay_LoadCorrupt && mState != kMCOverlay_DeleteFailed && mState != kMCOverlay_FormatFailed
+        && mState != kMCOverlay_InitCardsCheck && mState != kMCOverlay_InitCardsCheckDone
+        && mState != kMCOverlay_InitFileCheck && mState != kMCOverlay_InitFileCheckDone
+        && mState != kMCOverlay_InitFileCheckWait && mState != kMCOverlay_InitFileCheckDevice && mLastCheckDevice >= 0)
+    {
+        if (!mDevices[mLastCheckDevice].bPluggedIn)
+        {
+            if (mpMemCard->IsAvailable(mLastCheckDevice))
+            {
+                if (mLastCheckDevice == mSelectedDevice)
+                {
+                    SetState(kMCOverlay_InitCardsCheck);
+                }
+                else
+                {
+                    GatherDeviceInfo(mLastCheckDevice);
+                }
+            }
+            else
+            {
+                MEM_fill(&mDevices[mLastCheckDevice], 0, sizeof(sdevice));
+                if (mSelectedDevice == mLastCheckDevice && !callbackIsDeviceSelected() && !callbackIsSavePressed()
+                    && !callbackIsLoadPressed() && !callbackIsDeletePressed() && !callbackIsFormatPressed()
+                    && !isInSaveOperation() && !isInDeleteOperation() && !isInLoadOperation())
+                {
+                    OnHighlightNextDevice();
+                }
+            }
+        }
+        else if (!mpMemCard->IsAvailable(mLastCheckDevice))
+        {
+            MEM_fill(&mDevices[mLastCheckDevice], 0, sizeof(sdevice));
+        }
+        else
+        {
+            GatherDeviceInfo(mLastCheckDevice);
+        }
+    }
+
+    if (!mpMemCard->IsBusy())
+    {
+        if (mCheckCard)
+        {
+            mCheckCard = false;
+            mCheckDeviceTicks = 5;
+        }
+        if (mState == kMCOverlay_Save || mState == kMCOverlay_Load)
+        {
+            if (callbackIsNextDevicePressed())
+            {
+                int device = mSelectedDevice;
+                OnHighlightNextDevice();
+                if (device != mSelectedDevice)
+                {
+                    InitiateFileCheck();
+                }
+            }
+            else if (callbackIsPrevDevicePressed())
+            {
+                int device = mSelectedDevice;
+                OnHighlightPrevDevice();
+                if (device != mSelectedDevice)
+                {
+                    InitiateFileCheck();
+                }
+            }
+        }
+    }
+
+    // Poll the other devices for changes every few ticks.
+    bool poll = false;
+    if (mState == kMCOverlay_Save || mState == kMCOverlay_SaveCorrupt || mState == kMCOverlay_SaveFailed
+        || mState == kMCOverlay_Load || mState == kMCOverlay_NoCardsError || mState == kMCOverlay_NoFreeBlocks
+        || mState == kMCOverlay_DeleteConfirm || mState == kMCOverlay_OverwriteConfirm
+        || mState == kMCOverlay_FormatConfirm)
+    {
+        mCheckDeviceTicks--;
+        if (!mCheckCard && mCheckDeviceTicks <= 0)
+        {
+            poll = !mpMemCard->IsBusy();
+        }
+    }
+    if (poll)
+    {
+        bool recheck = false;
+        int i;
+        for (i = 0; i < getMaxDevicesSupported(); i++)
+        {
+            if (mpMemCard->IsDeviceChanged(i))
+            {
+                if (i > mLastCheckDevice || mLastCheckDevice == getMaxDevicesSupported() - 1)
+                {
+                    mCurrCheckDevice = i;
+                    mLastCheckDevice = i;
+                    recheck = i != mSelectedDevice;
+                    mpMemCard->CheckDevice(i);
+                    mCheckCard = true;
+                    mpMemCard->ClearDeviceChanges(mCurrCheckDevice);
+                    break;
+                }
+            }
+        }
+        if (recheck)
+        {
+            checkDevice(mSelectedDevice);
+        }
+    }
+
+    switch (mState)
+    {
+    case kMCOverlay_InitCardsCheck:
+        UpdateInitCardsCheck();
+        break;
+    case kMCOverlay_InitCardsCheckDone:
+        UpdateInitCardsCheckDone();
+        break;
+    case kMCOverlay_InitFileCheckWait:
+        UpdateInitFileCheckWait();
+        break;
+    case kMCOverlay_InitFileCheckDevice:
+        UpdateInitFileCheckDevice();
+        break;
+    case kMCOverlay_InitFileCheck:
+        UpdateInitFileCheck();
+        break;
+    case kMCOverlay_InitFileCheckDone:
+        UpdateInitFileCheckDone();
+        break;
+    case kMCOverlay_CheckCardsWait:
+        UpdateCheckCardsWait();
+        break;
+    case kMCOverlay_CheckCards:
+        UpdateCheckCards();
+        break;
+    case kMCOverlay_NoCardsError:
+        UpdateNoCardsError();
+        break;
+    case kMCOverlay_CardInvalid:
+        UpdateCardInvalid();
+        break;
+    case kMCOverlay_ReadingCard:
+        UpdateReadingCard();
+        break;
+    case kMCOverlay_FormatConfirm:
+        UpdateFormatConfirm();
+        break;
+    case kMCOverlay_FormatProgress:
+        UpdateFormatProgress();
+        break;
+    case kMCOverlay_FormatFailed:
+        UpdateFormatFailed();
+        break;
+    case kMCOverlay_SaveCorrupt:
+        UpdateSaveCorrupt();
+        break;
+    case kMCOverlay_SaveDone:
+        UpdateSaveDone();
+        break;
+    case kMCOverlay_SaveFailed:
+        UpdateSaveFailed();
+        break;
+    case kMCOverlay_SaveTooBig:
+        UpdateSaveTooBig();
+        break;
+    case kMCOverlay_NoFreeBlocks:
+        UpdateNoFreeBlocks();
+        break;
+    case kMCOverlay_PreSaveFile:
+        UpdatePreSaveFile();
+        break;
+    case kMCOverlay_PreSaveFileDelete:
+        UpdatePreSaveFileDelete();
+        break;
+    case kMCOverlay_CreateFile:
+        UpdateCreateFile();
+        break;
+    case kMCOverlay_SaveFile:
+        UpdateSaveFile();
+        break;
+    case kMCOverlay_SaveProgress:
+        UpdateSaveProgress();
+        break;
+    case kMCOverlay_Save:
+        UpdateSave();
+        break;
+    case kMCOverlay_SaveClosing:
+        UpdateSaveClosing();
+        break;
+    case kMCOverlay_LoadDoneWait:
+        UpdateLoadDoneWait();
+        break;
+    case kMCOverlay_LoadDone:
+        UpdateLoadDone();
+        break;
+    case kMCOverlay_LoadFailed:
+        UpdateLoadFailed();
+        break;
+    case kMCOverlay_LoadCorrupt:
+        UpdateLoadCorrupt();
+        break;
+    case kMCOverlay_LoadConfirm:
+        UpdateLoadConfirm();
+        break;
+    case kMCOverlay_LoadStart:
+        UpdateLoadStart();
+        break;
+    case kMCOverlay_LoadProgress:
+        UpdateLoadProgress();
+        break;
+    case kMCOverlay_Load:
+        UpdateLoad();
+        break;
+    case kMCOverlay_LoadClosing:
+        UpdateLoadClosing();
+        break;
+    case kMCOverlay_LoadFileNotFound:
+        UpdateLoadFileNotFound();
+        break;
+    case kMCOverlay_DeleteConfirm:
+        UpdateDeleteConfirm();
+        break;
+    case kMCOverlay_DeleteProgress:
+        UpdateDeleteProgress();
+        break;
+    case kMCOverlay_DeleteDoneWait:
+        UpdateDeleteDoneWait();
+        break;
+    case kMCOverlay_DeleteDone:
+        UpdateDeleteDone();
+        break;
+    case kMCOverlay_DeleteFailed:
+        UpdateDeleteFailed();
+        break;
+    case kMCOverlay_OverwriteConfirm:
+        UpdateOverwriteConfirm();
+        break;
+    case kMCOverlay_InitFormatConfirm:
+        UpdateInitFormatConfirm();
+        break;
+    case kMCOverlay_InitFormatProgress:
+        UpdateInitFormatProgress();
+        break;
+    case kMCOverlay_InitFormatFailed:
+        UpdateInitFormatFailed();
+        break;
+    case kMCOverlay_InitFormatDone:
+        UpdateInitFormatDone();
+        break;
+    case kMCOverlay_InitDeleteConfirm:
+        UpdateInitDeleteConfirm();
+        break;
+    case kMCOverlay_InitDeleteProgress:
+        UpdateInitDeleteProgress();
+        break;
+    case kMCOverlay_InitDeleteFailed:
+        UpdateInitDeleteFailed();
+        break;
+    case kMCOverlay_InitDeleteDone:
+        UpdateInitDeleteDone();
+        break;
+    case kMCOverlay_CardUnusable:
+        UpdateCardUnusable();
+        break;
+    case kMCOverlay_CardDamaged:
+        UpdateCardDamaged();
+        break;
+    case kMCOverlay_FileExists:
+        UpdateFileExists();
+        break;
+    case kMCOverlay_CardChanged:
+        UpdateCardChanged();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateInitCardsCheck__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -1076,6 +1634,132 @@ void cMCOverlayManager::UpdateSaveProgress()
 #endif
 
 INCLUDE_ASM("main/memcard", UpdateSave__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdateSave()
+{
+    if (mCheckCard)
+    {
+        return;
+    }
+
+    if (mShowCardChangeNotify && mCardChanged)
+    {
+        SetState(kMCOverlay_CardChanged);
+        return;
+    }
+
+    bool changed = updateDeviceStateMonitor();
+    if (!callbackIsSavePressed() && changed)
+    {
+        if (mCurrDeviceStateLast & 8)
+        {
+            TriggerPollNoCardError();
+            return;
+        }
+        if (mCurrDeviceStateLast & 0x10)
+        {
+            SetState(kMCOverlay_InitFormatConfirm);
+            return;
+        }
+        if (mCurrDeviceStateLast & 2)
+        {
+            SetState(kMCOverlay_CardDamaged);
+            return;
+        }
+        if (mCurrDeviceStateLast & 1)
+        {
+            SetState(kMCOverlay_CardInvalid);
+            return;
+        }
+        if (mCurrDeviceStateLast & 4)
+        {
+            SetState(kMCOverlay_NoFreeBlocks);
+            return;
+        }
+    }
+
+    if (mCardChanged)
+    {
+        mCardChanged = false;
+        RecheckCard();
+        return;
+    }
+
+    if (callbackIsCancelPressed())
+    {
+        SetState(kMCOverlay_Done);
+        return;
+    }
+
+    if (callbackIsSavePressed())
+    {
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        if (mSaveOk)
+        {
+            if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()
+                && !mpMemCard->IsWrongDevice())
+            {
+                if (!mpMemCard->HasFileName(mFileCursor))
+                {
+                    if (mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace() || !mpMemCard->GetFreeDirEntries())
+                    {
+                        SetState(kMCOverlay_SaveTooBig);
+                        return;
+                    }
+                }
+
+                // The new name may not match another file's title.
+                int i;
+                for (i = 0; i < 6; i++)
+                {
+                    if (mpMemCard->HasFileName(i))
+                    {
+                        unsigned short title[256];
+                        mpMemCard->GetTitleString(i, title);
+                        if (USTR_compare(mNewFileName, title) == 0 && i != mFileCursor)
+                        {
+                            SetState(kMCOverlay_FileExists);
+                            return;
+                        }
+                    }
+                }
+
+                if (mpMemCard->HasFileName(mFileCursor))
+                {
+                    mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
+                    SetState(kMCOverlay_OverwriteConfirm);
+                    return;
+                }
+                SetState(kMCOverlay_PreSaveFile);
+            }
+            else
+            {
+                SetState(kMCOverlay_FormatConfirm);
+                return;
+            }
+        }
+        else if (mpMemCard->IsFileSlotBroken(mFileCursor))
+        {
+            SetState(kMCOverlay_SaveCorrupt);
+        }
+        else if (mpMemCard->IsFileSlotDisabled(mFileCursor))
+        {
+            SetState(kMCOverlay_NoFreeBlocks);
+        }
+        else if (!mpMemCard->IsAvailable())
+        {
+            SetState(kMCOverlay_SaveFailed);
+        }
+    }
+
+    if (callbackIsDeletePressed() && mDeleteOk)
+    {
+        mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
+        SetState(kMCOverlay_DeleteConfirm);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", setSelectedDevice__17cMCOverlayManager);
 #ifdef SKIP_ASM
