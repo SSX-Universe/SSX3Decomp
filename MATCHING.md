@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,311 | 61.63% |
-| Partial | 341 | 2.26% |
-| Not started | 5,455 | 36.11% |
+| Partial | 342 | 2.26% |
+| Not started | 5,454 | 36.10% |
 | **Total** | **15,107** | |
 
 Code matched: 1,662,076 of 3,330,616 bytes (49.90%).
@@ -1739,6 +1739,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00394D38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394D40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00394D48` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00395288` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00395508` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00395FA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396190` | 1 | 0 | 0 | 1 |
@@ -21068,7 +21069,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00395288`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2GraphicsMan::cPS2GraphicsMan(void)` | Partial | 91.19% | 144 |
 
 ### `_Unknown/func_00395318`
 
