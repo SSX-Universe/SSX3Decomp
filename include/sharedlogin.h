@@ -16,6 +16,11 @@ int SLoginSaveStart(void* work);
 int SLoginDeleteStart(void);
 int SLoginProcess(int* status); // polls the request; writes its status
 
+// Memory callbacks the game supplies (online/sharedloginman); TagFile, Checksum and the other EA save
+// libraries call them directly.
+void* TibExtMemAlloc(void* context, int size, int alignment);
+void TibExtMemFree(void* context, char* memory, int size, int alignment);
+
 #ifdef __cplusplus
 }
 #endif

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,468 | 62.67% |
+| Matching | 9,485 | 62.79% |
 | Partial | 370 | 2.45% |
-| Not started | 5,269 | 34.88% |
+| Not started | 5,252 | 34.77% |
 | **Total** | **15,107** | |
 
-Code matched: 1,696,836 of 3,333,484 bytes (50.90%).
+Code matched: 1,697,572 of 3,333,484 bytes (50.92%).
 
 ## Per-file summary
 
@@ -260,6 +260,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/player` | 8 | 0 | 2 | 10 |
 | `be/beintcharacter` | 8 | 0 | 0 | 8 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
+| `checksum/checksumcrc32` | 8 | 0 | 2 | 10 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festateriderbio` | 8 | 0 | 0 | 8 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
@@ -309,6 +310,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
+| `tagfile/tagfile` | 6 | 0 | 35 | 41 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/boardtrailfx` | 6 | 0 | 1 | 7 |
 | `ai/control/prewindcontrol` | 5 | 0 | 0 | 5 |
@@ -357,6 +359,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `bx/blockman` | 2 | 1 | 0 | 3 |
+| `crypt/cryptxor` | 3 | 0 | 5 | 8 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
@@ -30200,11 +30203,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `checksum/checksumcrc32`
 
-0 matching, 0 partial, 10 not started (10 total)
+8 matching, 0 partial, 2 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `_ChecksumCRC32_CreateLookupTable` | Matching | 100.00% | 72 |
+| `_ChecksumCRC32_Init` | Matching | 100.00% | 144 |
+| `_ChecksumCRC32_IsInitialized` | Matching | 100.00% | 16 |
+| `_ChecksumCRC32_Shutdown` | Matching | 95.00% | 80 |
+| `_ChecksumCRC32_Calculate` | Matching | 93.75% | 64 |
+| `_ChecksumCRC32_GetSize` | Matching | 92.86% | 56 |
+| `_ChecksumCRC32_Start` | Matching | 91.67% | 48 |
+| `ChecksumCRC32QueryType` | Matching | 75.00% | 16 |
 
 ### `crypt/cryptxor`
 
-0 matching, 0 partial, 8 not started (8 total)
+3 matching, 0 partial, 5 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `_CryptXOR_IsInitialized` | Matching | 99.75% | 16 |
+| `_CryptXOR_Init` | Matching | 89.80% | 40 |
+| `CryptXORQueryType` | Matching | 75.00% | 16 |
 
 ### `dirtysock/cryptmd5`
 
@@ -34402,7 +34422,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownLoginState::func_002662C0(char *, int)` | Matching | 99.80% | 40 |
 | `func_00266320()` | Matching | 99.80% | 40 |
 | `func_00266060(const void*)` | Matching | 99.75% | 64 |
-| `func_00266728(void*, int, int)` | Matching | 99.29% | 56 |
+| `TibExtMemAlloc` | Matching | 99.29% | 56 |
 | `func_00265A68(tUnknownLoginState*)` | Matching | 99.16% | 584 |
 | `func_00266550(char*)` | Matching | 98.90% | 40 |
 | `func_00266358(int *, int *)` | Matching | 98.88% | 504 |
@@ -34417,7 +34437,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00265A38(tUnknownLoginState*)` | Matching | 91.58% | 48 |
 | `func_00265D08(tUnknownLoginState*)` | Matching | 91.58% | 48 |
 | `func_00265D38(tUnknownLoginState*)` | Matching | 91.58% | 48 |
-| `func_00266760(void*, char*)` | Matching | 90.00% | 40 |
+| `TibExtMemFree` | Matching | 90.00% | 40 |
 | `tUnknownLoginState::func_002659C0` | Matching | 89.90% | 40 |
 | `func_00266010(const void*)` | Matching | 89.90% | 40 |
 | `func_00266038(const void*)` | Matching | 89.90% | 40 |
@@ -37109,7 +37129,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `tagfile/tagfile`
 
-0 matching, 0 partial, 41 not started (41 total)
+6 matching, 0 partial, 35 not started (41 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TagFileCreateStart` | Matching | 99.92% | 48 |
+| `TagFileOpenStart` | Matching | 87.50% | 32 |
+| `_TagFileConvertSFIOError` | Matching | 83.33% | 24 |
+| `_TagFileConvertCryptError` | Matching | 83.33% | 24 |
+| `_TagFileConvertChecksumError` | Matching | 83.33% | 24 |
+| `TagFileIsInitialized` | Matching | 74.75% | 16 |
 
 ### `ui/uianimation`
 

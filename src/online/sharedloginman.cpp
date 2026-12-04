@@ -693,20 +693,20 @@ int func_00266578(int error)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266728__FPvii);
+INCLUDE_ASM("online/sharedloginman", TibExtMemAlloc);
 #ifdef SKIP_ASM
 // The library's allocator callback: 0x400 spare bytes; 0x20 asks for another kind of memory.
-void* func_00266728(void* context, int size, int alignment)
+void* TibExtMemAlloc(void* context, int size, int alignment)
 {
     int flags = alignment == 0x20 ? 0x23000000 : 0x20000000;
     return new ("TibExtMemAlloc", flags, 0) char[size + 0x400];
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266760__FPvPc);
+INCLUDE_ASM("online/sharedloginman", TibExtMemFree);
 #ifdef SKIP_ASM
 // The matching free callback.
-void func_00266760(void* context, char* memory)
+void TibExtMemFree(void* context, char* memory, int size, int alignment)
 {
     if (memory) {
         delete[] memory;

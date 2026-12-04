@@ -52,6 +52,7 @@ int SFIOValidateFilename(const char* name);
 int SFIOCalculateSaveSize(void);
 int SFIOGetSignatureMethod(void);
 int SFIOGetReservedSize(void);
+int SFIOCreateStart(const char* dir, unsigned int size, int device);
 
 int llSFIOValidateFilename(const char* name);
 int llSFIOCalculateSaveSize(void);

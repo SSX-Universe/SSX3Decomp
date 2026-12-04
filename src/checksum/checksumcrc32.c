@@ -1,21 +1,126 @@
 #include "common.h"
+#include "sharedlogin.h"
+
+// The CRC32 checksum's state (one per program).
+typedef struct ChecksumCRC32DataT {
+    unsigned int* table; // 0x00: 256-entry lookup table, NULL until _ChecksumCRC32_Init
+    int size;            // 0x04: checksum size in bytes (4)
+    int unk08;
+    unsigned int crc;    // 0x0C: running value
+    void* context;       // 0x10: passed to TibExtMemAlloc/TibExtMemFree
+} ChecksumCRC32DataT;
+
+extern ChecksumCRC32DataT _ChecksumCRC32_Data;
+extern const char D_00497508[]; // the checksum type's description (ChecksumCRC32QueryType)
+
+unsigned int _ChecksumCRC32_Calculate(unsigned int value);
+void _ChecksumCRC32_CreateLookupTable(unsigned int* table);
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_Calculate);
+#ifdef SKIP_ASM
+unsigned int _ChecksumCRC32_Calculate(unsigned int value)
+{
+    unsigned char bit;
+
+    for (bit = 8; bit != 0; bit--) {
+        if (value & 1) {
+            value = (value >> 1) ^ 0xEDB88320;
+        } else {
+            value >>= 1;
+        }
+    }
+    return value;
+}
+#endif
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_CreateLookupTable);
+#ifdef SKIP_ASM
+void _ChecksumCRC32_CreateLookupTable(unsigned int* table)
+{
+    unsigned int i;
+
+    for (i = 0; i < 0x100; i++) {
+        *table++ = _ChecksumCRC32_Calculate(i);
+    }
+}
+#endif
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_Init);
+#ifdef SKIP_ASM
+int _ChecksumCRC32_Init(void* context)
+{
+    if (_ChecksumCRC32_Data.table != 0) {
+        return 5;
+    }
+    _ChecksumCRC32_Data.table = TibExtMemAlloc(context, 0x400, 4);
+    if (_ChecksumCRC32_Data.table == 0) {
+        return 1;
+    }
+    _ChecksumCRC32_Data.context = context;
+    _ChecksumCRC32_CreateLookupTable(_ChecksumCRC32_Data.table);
+    _ChecksumCRC32_Data.size = 4;
+    _ChecksumCRC32_Data.crc = 0xFFFFFFFF;
+    _ChecksumCRC32_Data.unk08 = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_Shutdown);
+#ifdef SKIP_ASM
+int _ChecksumCRC32_Shutdown(void)
+{
+    if (_ChecksumCRC32_Data.table == 0) {
+        return 6;
+    }
+    TibExtMemFree(_ChecksumCRC32_Data.context, (char*)_ChecksumCRC32_Data.table, 0x400, 4);
+    _ChecksumCRC32_Data.table = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_IsInitialized);
+#ifdef SKIP_ASM
+int _ChecksumCRC32_IsInitialized(void)
+{
+    return _ChecksumCRC32_Data.table != 0;
+}
+#endif
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_Start);
+#ifdef SKIP_ASM
+int _ChecksumCRC32_Start(void)
+{
+    if (_ChecksumCRC32_Data.table == 0) {
+        return 6;
+    }
+    _ChecksumCRC32_Data.crc = 0xFFFFFFFF;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_CalculateBuffer);
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_Stop);
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_GetSize);
+#ifdef SKIP_ASM
+int _ChecksumCRC32_GetSize(int* size)
+{
+    if (_ChecksumCRC32_Data.table == 0) {
+        return 6;
+    }
+    if (size == 0) {
+        return 2;
+    }
+    *size = 4;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("checksum/checksumcrc32", ChecksumCRC32QueryType);
+#ifdef SKIP_ASM
+const void* ChecksumCRC32QueryType(void)
+{
+    return &D_00497508;
+}
+#endif

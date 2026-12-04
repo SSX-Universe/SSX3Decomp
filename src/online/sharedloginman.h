@@ -74,7 +74,5 @@ int func_002660A0(const void* source);
 void func_00266348();
 int func_00266358(int* status, int* value);
 int func_00266578(int error);
-void* func_00266728(void* context, int size, int alignment);
-void func_00266760(void* context, char* memory);
 
 #endif /* ONLINE_SHAREDLOGINMAN_H */

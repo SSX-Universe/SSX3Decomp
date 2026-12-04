@@ -1,10 +1,56 @@
 #include "common.h"
+#include "sharedfileio.h"
+#include "tagfile.h"
+
+typedef struct TagFileDataT {
+    char unk00[0x74];
+    int unk74;
+    int unk78;
+} TagFileDataT;
+
+extern TagFileDataT* _TagFileData; // NULL until TagFileInit
+
+int _TagFileConvertSFIOError(int error);
+int _TagFileOpenStart(const char* dir, const char* name, int device, int mode);
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileConvertSFIOError);
+#ifdef SKIP_ASM
+int _TagFileConvertSFIOError(int error)
+{
+    switch (error) {
+    case 0:
+        return 0;
+    default:
+        return error + 100;
+    }
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileConvertCryptError);
+#ifdef SKIP_ASM
+int _TagFileConvertCryptError(int error)
+{
+    switch (error) {
+    case 0:
+        return 0;
+    default:
+        return error + 200;
+    }
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileConvertChecksumError);
+#ifdef SKIP_ASM
+int _TagFileConvertChecksumError(int error)
+{
+    switch (error) {
+    case 0:
+        return 0;
+    default:
+        return error + 300;
+    }
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileGetAlignementConstraints);
 
@@ -47,18 +93,38 @@ INCLUDE_ASM("tagfile/tagfile", _TagFileReadData);
 INCLUDE_ASM("tagfile/tagfile", _TagFileValidateData);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileIsInitialized);
+#ifdef SKIP_ASM
+int TagFileIsInitialized(void)
+{
+    return _TagFileData != 0;
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileInit);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileShutdown);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileCreateStart);
+#ifdef SKIP_ASM
+int TagFileCreateStart(const char* dir, unsigned int size, int device)
+{
+    _TagFileData->unk74 = 1;
+    _TagFileData->unk78 = 1;
+    return _TagFileConvertSFIOError(SFIOCreateStart(dir, size, device));
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileDeleteStart);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileReopenStart);
 
 INCLUDE_ASM("tagfile/tagfile", TagFileOpenStart);
+#ifdef SKIP_ASM
+int TagFileOpenStart(const char* dir, const char* name, int device)
+{
+    return _TagFileOpenStart(dir, name, device, 4);
+}
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", TagFileCloseStart);
 

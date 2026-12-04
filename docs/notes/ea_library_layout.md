@@ -80,3 +80,9 @@ The globals have no B3 symbols; their names are ours: `_SFIOState` and `_SFIOCal
 `_SLoginStaticStarted` and `_SLoginDynamicData` (0x4A4BC0/0x4A4BC4). The callback struct's offsets (include/
 sharedfileio.h) follow B3's `CB3SFIOCallbacks` members in reverse address order, starting at +4: the
 Recover functions call +0x14 (UnMount), +0x1C (Close) and +0x38 (Flush).
+
+The save libraries allocate through two C functions the game supplies, `TibExtMemAlloc(context, size, alignment)`
+and `TibExtMemFree(context, memory, size, alignment)` (online/sharedloginman; Burnout 3 has the same pair in
+B3SharedLoginExtPS2.cpp, and SSX 3 passes the name "TibExtMemAlloc" as its allocation tag). They have C linkage
+because the libraries call them by their plain names, so include/sharedlogin.h declares them inside its
+extern "C" block and the C++ definitions take that linkage.
