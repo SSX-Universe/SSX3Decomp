@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,363 | 61.98% |
-| Partial | 345 | 2.28% |
-| Not started | 5,399 | 35.74% |
+| Partial | 347 | 2.30% |
+| Not started | 5,397 | 35.73% |
 | **Total** | **15,107** | |
 
 Code matched: 1,683,164 of 3,330,616 bytes (50.54%).
@@ -43,7 +43,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `sound/musicsys` | 81 | 1 | 3 | 85 |
-| `render/ps2graphicsman` | 70 | 10 | 50 | 130 |
+| `render/ps2graphicsman` | 70 | 11 | 49 | 130 |
 | `sound/ssxAudio` | 77 | 3 | 3 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
@@ -137,6 +137,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `render/font` | 20 | 1 | 0 | 21 |
 | `object/crowdman3d` | 18 | 2 | 2 | 22 |
+| `render/irradiance` | 18 | 2 | 3 | 23 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistate` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
@@ -146,7 +147,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
-| `render/irradiance` | 18 | 1 | 4 | 23 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
@@ -30819,7 +30819,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/irradiance`
 
-18 matching, 1 partial, 4 not started (23 total)
+18 matching, 2 partial, 3 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30832,7 +30832,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIrradianceDataBase::Purge` | Matching | 100.00% | 96 |
 | `cIrradiance::func_00389C38(t4Vector const *)` | Matching | 99.97% | 128 |
 | `func_0038A618(t3Vector const &, t4Vector &, tLightRecord const *, float *, float *)` | Partial | 99.39% | 144 |
-| `cIrradianceDataBase::Load` | Matching | 98.21% | 224 |
+| `cIrradiance::func_0038A6A8(t4Vector const &, tLightRecord const *)` | Partial | 99.14% | 1360 |
+| `cIrradianceDataBase::Load` | Matching | 97.68% | 224 |
 | `cIrradianceDataBase::GetIDByName(char const *)` | Matching | 96.88% | 128 |
 | `cIrradiance::func_00389290(float const *)` | Matching | 96.67% | 120 |
 | `cIrradiance::func_003896C0(t4Vector const &, float)` | Matching | 96.43% | 112 |
@@ -30934,7 +30935,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-70 matching, 10 partial, 50 not started (130 total)
+70 matching, 11 partial, 49 not started (130 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31015,6 +31016,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
 | `cLineBuilder::func_00384FD0(tUnknownLineVertex const &, t4Vector const &)` | Partial | 81.65% | 216 |
+| `cPS2GridMesh::cPS2GridMesh(int, int, cPS2GraphicsMan *, int)` | Partial | 80.18% | 296 |
 | `cPS2GraphicsMan::SetDisplayMode(int)` | Partial | 79.00% | 160 |
 | `cPS2GraphicsMan::func_00382730` | Matching | 75.00% | 16 |
 | `cPS2GraphicsMan::func_003866E0(int, int)` | Matching | 75.00% | 16 |
