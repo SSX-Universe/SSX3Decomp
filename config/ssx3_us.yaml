@@ -4400,10 +4400,10 @@ segments:
       - [0x2b5458, cpp, shape/cmn/shpmemalloc]
       - [0x2b5478, cpp, shape/cmn/shpclone]
       - [0x2b5708, cpp, shape/cmn/shpisclut]
-      - [0x2b5740, c, realcore/codec/cmn/unpack]
+      - [0x2b5740, cpp, realcore/codec/cmn/unpack]
       - [0x2b59b0, c, _UnknownLib/func_003B49B0]  # needs to be sorted
       - [0x2b59d0, cpp, _UnknownLib/REF_decode]  # needs to be sorted
-      - [0x2b5d00, c, realcore/codec/cmn/refsize]
+      - [0x2b5d00, cpp, realcore/codec/cmn/refsize]
       - [0x2b5dd8, c, _UnknownLib/func_003B4DD8]  # needs to be sorted
       - [0x2b5fc0, c, _UnknownLib/func_003B4FC0]  # needs to be sorted
       - [0x2b6158, cpp, _UnknownLib/func_003B5158]  # needs to be sorted
@@ -5067,15 +5067,15 @@ segments:
       - [0x2dcae8, c, _UnknownLib/func_003DBAE8]  # needs to be sorted
       - [0x2dcb68, cpp, _UnknownLib/func_003DBB68]  # needs to be sorted
       - [0x2dcc98, c, _UnknownLib/func_003DBC98]  # needs to be sorted
-      - [0x2dcca0, c, realcore/std/cmn/ustrcore]
+      - [0x2dcca0, cpp, realcore/std/cmn/ustrcore]
       - [0x2dced0, c, _UnknownLib/func_003DBED0]  # needs to be sorted
       - [0x2dcef0, c, _UnknownLib/func_003DBEF0]  # needs to be sorted
       - [0x2dcfd8, c, _UnknownLib/func_003DBFD8]  # needs to be sorted
       - [0x2dd038, c, _UnknownLib/func_003DC038]  # needs to be sorted
       - [0x2dd068, c, _UnknownLib/func_003DC068]  # needs to be sorted
       - [0x2dd148, cpp, _UnknownLib/output_number]  # needs to be sorted
-      - [0x2dd450, c, realcore/std/cmn/ustrspf]
-      - [0x2dda40, c, realcore/std/cmn/strconv]
+      - [0x2dd450, cpp, realcore/std/cmn/ustrspf]
+      - [0x2dda40, cpp, realcore/std/cmn/strconv]
       - [0x2ddbd8, cpp, realcore/file/ps2/filesys]
       - [0x2df668, cpp, _Unknown/iFILE_perror]  # needs to be sorted
       - [0x2df670, cpp, _UnknownLib/reserveop]  # needs to be sorted
@@ -5085,9 +5085,7 @@ segments:
       - [0x2df910, c, _UnknownLib/func_003DE910]  # needs to be sorted
       - [0x2df928, c, _UnknownLib/func_003DE928]  # needs to be sorted
       - [0x2df9b8, c, _UnknownLib/func_003DE9B8]  # needs to be sorted
-      - [0x2dfa48, cpp, _UnknownLib/func_003DEA48]  # needs to be sorted
-      - [0x2dfb50, cpp, _UnknownLib/syncblockio]  # needs to be sorted
-      - [0x2dfbf0, c, realcore/file/cmn/syncfile]
+      - [0x2dfa48, cpp, realcore/file/cmn/syncfile]
       - [0x2dfe70, cpp, realcore/file/cmn/hlafile]
       - [0x2e0bd0, cpp, _UnknownLib/validatehandle]  # needs to be sorted
       - [0x2e0c08, cpp, _UnknownLib/inbetween]  # needs to be sorted
@@ -5124,11 +5122,11 @@ segments:
       - [0x2e3030, c, _UnknownLib/func_003E2030]  # needs to be sorted
       - [0x2e3130, c, _UnknownLib/func_003E2130]  # needs to be sorted
       - [0x2e3168, c, _UnknownLib/func_003E2168]  # needs to be sorted
-      - [0x2e3190, c, realcore/file/cmn/loadpack]
+      - [0x2e3190, cpp, realcore/file/cmn/loadpack]
       - [0x2e3310, c, _UnknownLib/FILE_loadpackatz]  # needs to be sorted
       - [0x2e3470, c, _UnknownLib/FILE_loadpackat]  # needs to be sorted
       - [0x2e3490, c, _UnknownLib/func_003E2490]  # needs to be sorted
-      - [0x2e3500, c, realcore/file/cmn/locatbig]
+      - [0x2e3500, cpp, realcore/file/cmn/locatbig]
       - [0x2e3ce0, c, _UnknownLib/func_003E2CE0]  # needs to be sorted
       - [0x2e3d00, c, _UnknownLib/func_003E2D00]  # needs to be sorted
       - [0x2e3d30, c, _UnknownLib/func_003E2D30]  # needs to be sorted
@@ -5180,7 +5178,7 @@ segments:
       - [0x2e5f08, c, _UnknownLib/func_003E4F08]  # needs to be sorted
       - [0x2e5f40, c, _UnknownLib/func_003E4F40]  # needs to be sorted
       - [0x2e5f80, c, _UnknownLib/func_003E4F80]  # needs to be sorted
-      - [0x2e5fb0, c, realcore/system/cmn/timer]
+      - [0x2e5fb0, cpp, realcore/system/cmn/timer]
       - [0x2e6018, c, _UnknownLib/func_003E5018]  # needs to be sorted
       - [0x2e6068, c, _UnknownLib/func_003E5068]  # needs to be sorted
       - [0x2e6098, c, _UnknownLib/func_003E5098]  # needs to be sorted
@@ -5189,15 +5187,15 @@ segments:
       - [0x2e6268, c, _UnknownLib/func_003E5268]  # needs to be sorted
       - [0x2e6288, cpp, _Unknown/func_003E5288]  # needs to be sorted
       - [0x2e6290, c, _UnknownLib/func_003E5290]  # needs to be sorted
-      - [0x2e62b0, c, realcore/system/ps2/threads]
+      - [0x2e62b0, cpp, realcore/system/ps2/threads]
       - [0x2e6498, c, _UnknownLib/func_003E5498]  # needs to be sorted
       - [0x2e6508, c, _UnknownLib/func_003E5508]  # needs to be sorted
       - [0x2e6580, c, _UnknownLib/func_003E5580]  # needs to be sorted
       - [0x2e65e0, c, _UnknownLib/func_003E55E0]  # needs to be sorted
       - [0x2e6678, c, _UnknownLib/func_003E5678]  # needs to be sorted
-      - [0x2e6698, c, realcore/system/cmn/mutex2]
+      - [0x2e6698, cpp, realcore/system/cmn/mutex2]
       - [0x2e67d0, c, _UnknownLib/SYNCTASK_init]  # needs to be sorted
-      - [0x2e67f8, c, realcore/system/cmn/systask]
+      - [0x2e67f8, cpp, realcore/system/cmn/systask]
       - [0x2e6a10, c, _UnknownLib/func_003E5A10]  # needs to be sorted
       - [0x2e6a78, cpp, _UnknownLib/PRINT_movedevice]  # needs to be sorted
       - [0x2e6aa8, cpp, _UnknownLib/PRINT_movechannel]  # needs to be sorted
@@ -5205,13 +5203,13 @@ segments:
       - [0x2e6f48, c, _UnknownLib/func_003E5F48]  # needs to be sorted
       - [0x2e6f98, c, _UnknownLib/func_003E5F98]  # needs to be sorted
       - [0x2e6ff0, c, _UnknownLib/func_003E5FF0]  # needs to be sorted
-      - [0x2e7070, c, realcore/system/cmn/abortmsg]
-      - [0x2e7188, c, realcore/system/cmn/memmove]
+      - [0x2e7070, cpp, realcore/system/cmn/abortmsg]
+      - [0x2e7188, cpp, realcore/system/cmn/memmove]
       - [0x2e71f8, c, _UnknownLib/func_003E61F8]  # needs to be sorted
-      - [0x2e7220, c, realcore/system/cmn/memclear]
+      - [0x2e7220, cpp, realcore/system/cmn/memclear]
       - [0x2e7240, asm, dirtysock/lobbycheat]
       - [0x2e7428, c, _UnknownLib/func_003E6428]  # needs to be sorted
-      - [0x2e7448, c, realcore/system/cmn/memfill]
+      - [0x2e7448, cpp, realcore/system/cmn/memfill]
       - [0x2e7574, asm]  # MEM_copy + func_003E665C: the second branches into the first
       - [0x2e7690, c, _UnknownLib/func_003E6690]  # needs to be sorted
       - [0x2e76f0, c, _UnknownLib/func_003E66F0]  # needs to be sorted

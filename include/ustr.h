@@ -14,6 +14,7 @@ int USTR_length(const unsigned short* str);
 int USTR_compare(const unsigned short* a, const unsigned short* b);
 int USTR_ncompare(const unsigned short* a, const unsigned short* b, int count);
 void USTR_copy(unsigned short* dest, const unsigned short* src);
+void USTR_ncopy(unsigned short* dest, const unsigned short* src, int count);
 // Copies a wide string into a byte string.
 void USTR_strcpyW(char* dest, const unsigned short* src);
 int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list args);

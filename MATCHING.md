@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,411 | 62.30% |
+| Matching | 9,420 | 62.36% |
 | Partial | 357 | 2.36% |
-| Not started | 5,339 | 35.34% |
+| Not started | 5,330 | 35.28% |
 | **Total** | **15,107** | |
 
-Code matched: 1,693,524 of 3,333,300 bytes (50.81%).
+Code matched: 1,693,844 of 3,333,300 bytes (50.82%).
 
 ## Per-file summary
 
@@ -355,6 +355,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `realcore/file/cmn/hlafile` | 3 | 0 | 17 | 20 |
+| `realcore/std/cmn/ustrcore` | 3 | 0 | 5 | 8 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -375,6 +376,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecredits` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
+| `realcore/file/cmn/syncfile` | 2 | 0 | 8 | 10 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
@@ -1919,7 +1921,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memclass` | 0 | 1 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
+| `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
+| `realcore/file/cmn/stream` | 1 | 0 | 17 | 18 |
 | `realcore/file/ps2/filesys` | 1 | 0 | 31 | 32 |
+| `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
+| `realcore/system/cmn/mutex2` | 1 | 0 | 3 | 4 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
@@ -26669,10 +26675,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003DEA48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_003E1580`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -28062,10 +28064,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/startnextrequest`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/syncblockio`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -35037,7 +35035,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/loadpack`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FILE_loadpack` | Matching | 87.50% | 32 |
 
 ### `realcore/file/cmn/locatbig`
 
@@ -35045,11 +35047,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-0 matching, 0 partial, 18 not started (18 total)
+1 matching, 0 partial, 17 not started (18 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `STREAM_overhead` | Matching | 100.00% | 40 |
 
 ### `realcore/file/cmn/syncfile`
 
-0 matching, 0 partial, 8 not started (8 total)
+2 matching, 0 partial, 8 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FILESYS_readsync` | Matching | 100.00% | 32 |
+| `FILESYS_writesync` | Matching | 100.00% | 32 |
 
 ### `realcore/file/ps2/filesys`
 
@@ -35065,7 +35076,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/std/cmn/ustrcore`
 
-0 matching, 0 partial, 8 not started (8 total)
+3 matching, 0 partial, 5 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `USTR_compare` | Matching | 100.00% | 32 |
+| `USTR_copy` | Matching | 100.00% | 32 |
+| `USTR_length` | Matching | 92.86% | 56 |
 
 ### `realcore/std/cmn/ustrspf`
 
@@ -35077,7 +35094,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/memclear`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_clear` | Matching | 100.00% | 32 |
 
 ### `realcore/system/cmn/memfill`
 
@@ -35089,7 +35110,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/mutex2`
 
-0 matching, 0 partial, 4 not started (4 total)
+1 matching, 0 partial, 3 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MUTEX_destroy` | Matching | 87.50% | 32 |
 
 ### `realcore/system/cmn/printstr`
 
