@@ -50,10 +50,63 @@ void SSX_VD_PS2_SINGLE_BUFFERD::func_00254400(float x, float y)
 INCLUDE_ASM("movie/ps2/ps2videodriver", __25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP7DECODERPQ24RCMP5FRAMEP12cGraphicsMan12eGMDrawLayer);
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", _$_25SSX_VD_PS2_SINGLE_BUFFERD);
+#ifdef SKIP_ASM
+// Removes the tiles' textures and frees them (straight through the movie library's memory callbacks), then
+// the table, then hands the current frame back.
+SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD()
+{
+    for (int i = 0; i < mNumTextures; i++) {
+        tUnknownVDTexture* texture = mTextures[i];
+        if (texture) {
+            D_004A5B80->RemoveTexture(texture->mTextureId);
+            texture->mTextureId = -1;
+            D_00509430.Free(texture);
+        }
+    }
+    if (mTextures) {
+        delete[] mTextures;
+    }
+    mTextures = 0;
+    if (mFrame) {
+        mDecoder->ReleaseFrame(mFrame);
+        mFrame = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_002548D0__25SSX_VD_PS2_SINGLE_BUFFERD);
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254C48__25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP5FRAME);
+#ifdef SKIP_ASM
+// Takes the new frame and copies its pixels into the tiles' textures, a row of tiles at a time, then draws it.
+void SSX_VD_PS2_SINGLE_BUFFERD::func_00254C48(RCMP::FRAME* frame)
+{
+    if (frame) {
+        mFrame = frame;
+    }
+    SHAPE* image = frame->m_Shp;
+    Unknown10 = image;
+    // INLINESHAPE_data written out: its if-without-else form does not reload Unknown10 below (93.9%).
+    const char* data;
+    if (image->Unknown0C & 0x1000) { // referenced: the pixels are at the offset stored after the header
+        data = (const char*)image + *(const int*)(image + 1);
+    } else {
+        data = (const char*)(image + 1);
+    }
+    int stride = Unknown10->height; // the tiles run down the image, 16 pixels wide
+    int index = 0;
+    for (int row = 0; row < Unknown1C; row++) {
+        int x = 0;
+        for (int col = 0; col < Unknown20; col++) {
+            tUnknownVDTexture* texture = mTextures[index++];
+            D_004A5B80->SetNewTextureData(texture->mTextureId, data + ((x << 6) + stride * (row << 6)),
+                                          texture->Unknown4, texture->Unknown8, 0, 0, 0, 0, false);
+            x += Unknown24[col];
+        }
+    }
+    func_002548D0();
+}
+#endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254DA0__25SSX_VD_PS2_SINGLE_BUFFERD);
 #ifdef SKIP_ASM
@@ -93,7 +146,8 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254E60);
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", _$_Q24RCMP12VIDEO_DRIVER);
 #ifdef SKIP_ASM
-RCMP::VIDEO_DRIVER::~VIDEO_DRIVER() {}
+// The out-of-line copy of the inline destructor in movieplayer.h, emitted with the vtable (CompleteDraw is
+// the key function).
 #endif
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", CompleteDraw__Q24RCMP12VIDEO_DRIVER);

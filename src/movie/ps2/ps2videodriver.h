@@ -5,6 +5,14 @@
 #include "common.h"
 #include "movie/movieplayer.h"
 
+// One texture tile of the movie frame (the constructor allocates the pointer table under the tag
+// "VD::VD_TEXTURE_POINTER"; the record itself is unnamed). Size 0xC.
+struct tUnknownVDTexture {
+    /* 0x0 */ int mTextureId; // from cGraphicsMan::AddTexture; -1 once removed
+    /* 0x4 */ int Unknown4;   // 16, the texture's width
+    /* 0x8 */ int Unknown8;   // the tile's width (an Unknown24 entry), the texture's height
+};
+
 // The PS2 video driver (the July 17 prototype's class name; its operator new and delete are listed there
 // too). Only what decompiled code uses is declared.
 class SSX_VD_PS2_SINGLE_BUFFERD : public RCMP::VIDEO_DRIVER {
@@ -41,7 +49,13 @@ public:
 
     /* 0x08 */ cGraphicsMan* mGraphicsMan;
     /* 0x0C */ RCMP::FRAME* mFrame; // released by CompleteDraw
-    /* 0x10 */ char Unknown10[0x30];
+    /* 0x10 */ SHAPE* Unknown10; // the current frame's image
+    /* 0x14 */ tUnknownVDTexture** mTextures;
+    /* 0x18 */ int mNumTextures;
+    /* 0x1C */ int Unknown1C; // rows of tiles
+    /* 0x20 */ int Unknown20; // tiles per row
+    /* 0x24 */ int Unknown24[6]; // the tile widths, powers of two
+    /* 0x3C */ int Unknown3C; // the draw layer
     /* 0x40 */ float Unknown40;
     /* 0x44 */ float Unknown44;
     /* 0x48 */ float Unknown48;
