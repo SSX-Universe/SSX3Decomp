@@ -1952,6 +1952,7 @@ callbackCardsChecked__15cFEStateMemCard = 0x001871A8; //type:func
 callbackSysRecheckFile__15cFEStateMemCard = 0x00187230; //type:func
 callbackConfirmNoFreeBlocks__15cFEStateMemCard = 0x00187360; //type:func
 onPopupEvent__15cFEStateMemCardP8cUIStateUi = 0x00187580; //type:func
+func_00187A38__15cFEStateMemCard = 0x00187A38; //type:func
 onInputBegin__15cFEStateMemCardP8cUIInput = 0x00187C10; //type:func
 onCreateScreen__13cFEStateLegal = 0x00187C50; //type:func
 onUpdate__13cFEStateLegal = 0x00187CB8; //type:func
