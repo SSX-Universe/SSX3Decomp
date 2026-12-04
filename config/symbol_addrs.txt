@@ -12258,6 +12258,7 @@ _SLoginDynamicData = 0x004A4BC4;
 _SLoginFileName = 0x004A4BC8;
 _SFIOState = 0x004A4BD8;
 _SFIOCallbacks = 0x004A4BDC;
+_llSFIOWildcard = 0x004A4BE0; // size:0x4
 _CryptXOR_KeyFirst = 0x004A4BE4;
 _CryptXOR_KeyLast = 0x004A4BE8;
 _CryptXOR_KeyCurrent = 0x004A4BEC;

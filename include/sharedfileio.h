@@ -123,7 +123,7 @@ void llSFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int*
 void llSFIOGetSignatureMethod(const void** method);
 int llSFIOGetReservedSize(void);
 void llSFIOEnableSharing(int enable);
-void llSFIOMakeSearchName(char* search, const SFIOSaveInfoT* info, const char* name);
+char* llSFIOMakeSearchName(char* search, const SFIOSaveInfoT* info, const char* name);
 void llSFIOMakeNames(char* dir, char* path, const SFIOSaveInfoT* info, const char* name);
 int llSFIOValidateSystemData(const SFIOSaveInfoT* data);
 

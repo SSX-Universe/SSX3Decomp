@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,583 | 63.43% |
+| Matching | 9,585 | 63.45% |
 | Partial | 398 | 2.63% |
-| Not started | 5,126 | 33.93% |
+| Not started | 5,124 | 33.92% |
 | **Total** | **15,107** | |
 
-Code matched: 1,706,444 of 3,333,484 bytes (51.19%).
+Code matched: 1,706,788 of 3,333,484 bytes (51.20%).
 
 ## Per-file summary
 
@@ -253,6 +253,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
+| `sharedfileio/llsharedfileio` | 8 | 1 | 2 | 11 |
 | `sound/asyncsys` | 8 | 1 | 0 | 9 |
 | `sound/audiointerface` | 9 | 0 | 0 | 9 |
 | `ai/dangerman` | 8 | 0 | 0 | 8 |
@@ -294,7 +295,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/std/cmn/ustrcore` | 4 | 3 | 1 | 8 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
-| `sharedfileio/llsharedfileio` | 6 | 1 | 4 | 11 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/boardwakefx` | 5 | 2 | 1 | 8 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
@@ -36208,14 +36208,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/llsharedfileio`
 
-6 matching, 1 partial, 4 not started (11 total)
+8 matching, 1 partial, 2 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `llSFIOValidateFilename` | Matching | 100.00% | 8 |
 | `llSFIOEnableSharing` | Matching | 100.00% | 8 |
 | `llSFIOGetReservedSize` | Matching | 100.00% | 8 |
+| `llSFIOMakeNames` | Matching | 99.73% | 224 |
 | `llSFIOGetDeviceInformation` | Matching | 97.11% | 152 |
+| `llSFIOMakeSearchName` | Matching | 96.67% | 120 |
 | `llSFIOGetSignatureMethod` | Matching | 91.67% | 48 |
 | `llSFIOValidateSystemData` | Matching | 75.00% | 16 |
 | `llSFIOCalculateSaveSize` | Partial | 43.94% | 72 |
@@ -36262,9 +36264,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOIsInitialized` | Matching | 74.75% | 16 |
 | `_SFIOValidateMount` | Partial | 73.14% | 56 |
 | `_SFIOValidateGetFreeEntry` | Partial | 73.14% | 56 |
+| `_SFIOProcessOpen` | Partial | 66.53% | 704 |
 | `_SFIOProcessClose` | Partial | 62.30% | 320 |
 | `_SFIOProcessSeekReadWrite` | Partial | 61.61% | 248 |
-| `_SFIOProcessOpen` | Partial | 61.43% | 704 |
 | `SFIOGetNextDevice` | Partial | 0.00% | 248 |
 
 ### `sharedlogin/llsharedlogin`

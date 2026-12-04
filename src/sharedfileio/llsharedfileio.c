@@ -1,5 +1,8 @@
 #include "common.h"
 #include "sharedfileio.h"
+#include <string.h>
+
+extern char _llSFIOWildcard[]; // "*": the search name prefix (addressed absolutely)
 
 const void* ChecksumCRC32QueryType(void);
 
@@ -45,8 +48,37 @@ void llSFIOGetDeviceInformation(unsigned int device, char* info)
 #endif
 
 INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOMakeSearchName);
+#ifdef SKIP_ASM
+// Returns the end of the name it wrote.
+char* llSFIOMakeSearchName(char* search, const SFIOSaveInfoT* info, const char* name)
+{
+    char* p = search + 1;
+
+    memset(search, 0, 0x20);
+    search[0] = _llSFIOWildcard[0];
+    memcpy(p, name, strlen(name));
+    return p + strlen(name);
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOMakeNames);
+#ifdef SKIP_ASM
+void llSFIOMakeNames(char* dir, char* path, const SFIOSaveInfoT* info, const char* name)
+{
+    char* p;
+
+    memset(dir, 0, 0x20);
+    memcpy(dir, "PSCD10088", 9);
+    p = dir + 9;
+    memcpy(p, name, strlen(name));
+    p += strlen(name);
+    memset(path, 0, 0x20);
+    memcpy(path, "PSCD10088", 9);
+    p = path + 9;
+    memcpy(p, name, strlen(name));
+    p += strlen(name);
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOProcessCreate);
 
