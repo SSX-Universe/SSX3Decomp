@@ -1653,3 +1653,13 @@ chained assignment in both directions.
   numerator plus a second `dv` (96.18%), `dv` declared before its assignment (98.35%), `dv = dv + ...` (98.38%), and
   `V += dv = dv / d` (same as best). Scalar-first `LSpring * (...)`/`(dt*LSpring) * (...)` forms and one counter per
   loop are needed for the other loops to match.
+
+## _Unknown/func_001441B8: CalcAppliedDangerLevel__10cDangerMani (98.30%)
+
+- **Best:** 98.30% (`scripts/check_func.py _Unknown/func_001441B8 CalcAppliedDangerLevel__10cDangerMani`).
+- **Differs:** same control flow and calls; in the danger element distance test retail loads the element position
+  before the rider position and radius and subtracts element minus rider, which ours only reproduces in load order by
+  writing rider minus element (4 bytes short). The gp `.lit4` lines are the usual unlinked literals.
+- **Tried:** element minus rider with the radius squared first, last or inline (98.19%), rider minus element (98.30%,
+  kept), negated rider minus element (95.52%), squares named per axis (96.14%), a pointer to the element position
+  (98.19%), a `t3Vector` difference (79.31%), and re-fetching the position in the loop (75.32%).

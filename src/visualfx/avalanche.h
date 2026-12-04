@@ -188,6 +188,15 @@ struct tAvalanche {
     /* 0x110 */ tAvalancheGroundCollision m_groundCollisions[64];
 };
 
+// Where the active avalanches are relative to a point (PSP name and layout). Size 0x20.
+struct tAvalanchePositionalData {
+    /* 0x00 */ t4Vector m_averagePosition;
+    /* 0x10 */ float m_averageScale;
+    /* 0x14 */ float m_distance;
+    /* 0x18 */ int m_numNodes;
+    /* 0x1C */ bool m_isRockAvalanche;
+};
+
 // The avalanche effect. Size 0x4, vtable pointer at 0x0 (retail vtable 0x488648; slot 4, deferredRender, is
 // cVisualEffect's). Only what decompiled code uses is declared.
 class cAvalanche : public cVisualEffect {
@@ -198,6 +207,7 @@ public:
     virtual void render();
     virtual void init();
     static void writeToReplayFrame(cReplayFramePtr* frame);
+    static tAvalanchePositionalData getAvalancheDataByPosition(t3Vector pos); // PSP name
     static void readFromReplayFrame(cReplayFramePtr* frame);
     static tActiveAvalancheNode m_activeNodes[64];
     static tAvalanche* m_avalancheList;
