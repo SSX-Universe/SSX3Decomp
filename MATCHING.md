@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,385 | 62.12% |
+| Matching | 9,386 | 62.13% |
 | Partial | 353 | 2.34% |
-| Not started | 5,369 | 35.54% |
+| Not started | 5,368 | 35.53% |
 | **Total** | **15,107** | |
 
-Code matched: 1,690,268 of 3,330,684 bytes (50.75%).
+Code matched: 1,691,836 of 3,330,684 bytes (50.80%).
 
 ## Per-file summary
 
@@ -170,12 +170,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uilistbox` | 16 | 1 | 1 | 18 |
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
+| `camera/cameracontroller` | 16 | 0 | 0 | 16 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
-| `camera/cameracontroller` | 15 | 0 | 1 | 16 |
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
 | `object/parentmodifier` | 14 | 1 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
@@ -26045,13 +26045,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameracontroller`
 
-15 matching, 0 partial, 1 not started (16 total)
+16 matching, 0 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cManualCameraController::setCurrentAlgorithmType(eCamAlgoType)` | Matching | 100.00% | 80 |
 | `cCameraController::cCameraController(cCamera *)` | Matching | 99.64% | 112 |
 | `cManualCameraController::cManualCameraController(cCamera *)` | Matching | 99.44% | 144 |
+| `cChaseCameraController::createChaseAlgorithmBlend(eCamAlgoType, cCTAction *, float)` | Matching | 98.98% | 1568 |
 | `cManualCameraController::~cManualCameraController(void)` | Matching | 97.06% | 136 |
 | `cCameraController::snap(int)` | Matching | 96.88% | 128 |
 | `cCameraController::snapCurrent` | Matching | 96.43% | 112 |
