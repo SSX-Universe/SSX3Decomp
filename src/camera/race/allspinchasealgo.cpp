@@ -228,11 +228,7 @@ void cPOST_RACE_1ChaseAlgorithm::update()
     float angle = (1.0f - EA::Math::fCos(phase)) * 0.74827886f + -0.74827886f;
     angle = minradian(angle);
     tquat rotation;
-    {
-        tquat turn;
-        turn.setAxisAngle(t4Vector::ZAxis, angle);
-        rotation = turn;
-    }
+    rotation.setrotation(t4Vector::ZAxis, angle);
     t4Vector look = rotation.xform(StartDir);
     CamTargetPos = Target->getPosition() + t4Vector::ZAxis * -3.0f;
     bool multiplayer = SSXApp->Game->AI->getNumRiders() >= 2;

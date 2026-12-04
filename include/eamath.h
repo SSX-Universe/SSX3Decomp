@@ -379,6 +379,14 @@ inline void t4Matrix::makeAnimDerivMat(const t3Vector& rot)
     Unknown00[3][3] = 1.0f;
 }
 
+// The rotation by angle about axis (PSP tquat::setrotation): *this = tQuaternion(cos, sin * axis).
+inline void tquat::setrotation(const t4Vector& axis, float angle)
+{
+    float s, c;
+    EA::Math::fSinCos(angle * 0.5f, s, c);
+    *this = tQuaternion(c, s * axis.x, s * axis.y, s * axis.z);
+}
+
 inline void t4Matrix::setRotation(const t4Vector& axis, float angle)
 {
     float s, c;

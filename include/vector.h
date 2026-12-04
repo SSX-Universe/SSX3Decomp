@@ -192,6 +192,7 @@ struct tquat : public t4Vector {
         w = w_;
     }
     void setAxisAngle(const t4Vector& axis, float angle);
+    inline void setrotation(const t4Vector& axis, float angle); // PSP name; defined in eamath.h
     inline void rotate(const t4Vector& axis, float angle); // PSP name; defined in animation/animmodel.h
     tquat operator*(const t4Vector& q) const;
     inline tquat deriv(const t4Vector& angVel) const; // PSP name; the rate of change under angVel (VU0, below)

@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,386 | 62.13% |
-| Partial | 353 | 2.34% |
-| Not started | 5,368 | 35.53% |
+| Partial | 354 | 2.34% |
+| Not started | 5,367 | 35.53% |
 | **Total** | **15,107** | |
 
 Code matched: 1,691,836 of 3,330,684 bytes (50.80%).
@@ -866,6 +866,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00141480` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00142388` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001441B8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001446E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001530E0` | 1 | 0 | 0 | 1 |
@@ -6967,7 +6968,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001441B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cDangerMan::CalcAppliedDangerLevel(int)` | Partial | 98.30% | 432 |
 
 ### `_Unknown/func_00144610`
 
