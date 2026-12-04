@@ -197,18 +197,15 @@ public:
     bool updateUI(); // PSP name
     void preUpdateOnline(); // PSP name
     void loadTrack(); // PSP name
-    void gainFocus();
-    bool loseFocus();
     cGame();
     virtual ~cGame();
-    // Slots 2-7 of the retail vtable (0x0047D110) are load, purge, loseFocus, gainFocus, update and render;
-    // loseFocus, gainFocus and render are called directly where decompiled, so they stay placeholders here.
-    virtual void load(); // slot 2
-    virtual void purge(); // slot 3
-    virtual void unknownSlot4();
-    virtual void unknownSlot5();
-    virtual void update(); // slot 6
-    virtual void unknownSlot7();
+    // cAppModule's slots, in the retail vtable's order (0x0047D110).
+    virtual void load();
+    virtual void purge();
+    virtual bool loseFocus();
+    virtual void gainFocus();
+    virtual void update();
+    virtual bool render();
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     cCamera* getCurrentRenderView();

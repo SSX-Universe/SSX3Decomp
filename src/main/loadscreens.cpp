@@ -37,11 +37,11 @@
 
 INCLUDE_ASM("main/loadscreens", loseFocus__24cUnknownFadeScreen47D818);
 #ifdef SKIP_ASM
-int cUnknownFadeScreen47D818::loseFocus()
+bool cUnknownFadeScreen47D818::loseFocus()
 {
     if (TheAppMan->LoadTimer.loadpercent == 100.0f)
         return cFadeScreen::loseFocus();
-    return 0;
+    return false;
 }
 #endif
 
@@ -65,7 +65,7 @@ cFadeScreen::cFadeScreen()
 INCLUDE_ASM("main/loadscreens", loseFocus__11cFadeScreen);
 #ifdef SKIP_ASM
 // Starts the fade out; focus can be given up once the fade timer is full.
-int cFadeScreen::loseFocus()
+bool cFadeScreen::loseFocus()
 {
     IsEnding = true;
     return FadeTimer >= 0.2f;
@@ -444,7 +444,7 @@ void cStartScreen::gainFocus()
 
 INCLUDE_ASM("main/loadscreens", loseFocus__12cStartScreen);
 #ifdef SKIP_ASM
-int cStartScreen::loseFocus()
+bool cStartScreen::loseFocus()
 {
     return cFadeScreen::loseFocus();
 }
@@ -454,7 +454,7 @@ INCLUDE_ASM("main/loadscreens", update__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::update()
 {
-    static_cast<cUnknownFadeScreen47D818*>(static_cast<cFadeScreen*>(this))->update();
+    static_cast<cUnknownFadeScreen47D818*>(static_cast<cFadeScreen*>(this))->cUnknownFadeScreen47D818::update();
     mEngine->update();
     DisplayTicks++;
 }

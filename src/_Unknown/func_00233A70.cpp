@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00233A70", func_00233A70);
+INCLUDE_ASM("_Unknown/func_00233A70", update__13cFELoadScreen);

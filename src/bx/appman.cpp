@@ -1,6 +1,11 @@
 #include "common.h"
 #include "bx/appman.h"
 #include "eamath.h"
+#include "_Unknown/cAppModule.h"
+#include "synctask.h"
+
+int func_00319D18(int, int);
+void func_00319D10();
 
 INCLUDE_ASM("bx/appman", __7cAppMan);
 #ifdef SKIP_ASM
@@ -30,6 +35,35 @@ cAppMan::~cAppMan()
 #endif
 
 INCLUDE_ASM("bx/appman", run__7cAppManP13cExecutionManiPPc);
+#ifdef SKIP_ASM
+// Starts the execution manager at 60 Hz, initialises the application, loads the first module (pumping the sync
+// tasks until it is loaded), runs it, then shuts everything down.
+int cAppMan::run(cExecutionMan* execMan, int argc, char** argv)
+{
+    TimerHz = 60;
+    TimerPeriod = 1.0f / 60.0f;
+    ExecutionMan = execMan;
+    execMan->init(TimerHz);
+    init(argc, argv);
+    ExecutionMan->load(LoadingModule);
+    while (!ExecutionMan->isLoadDone()) {
+        ExecutionMan->prepause();
+        SYNCTASK_run(0);
+        ExecutionMan->postpause();
+        ExecutionMan->wait();
+        checkHalt();
+    }
+    ActiveModule = LoadingModule;
+    LoadingModule = 0;
+    ActiveModule->gainFocus();
+    LoadState = 0;
+    mainLoop();
+    purge();
+    ExecutionMan->purge();
+    delete ExecutionMan;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", setNextModule__7cAppManP10cAppModule);
 #ifdef SKIP_ASM
@@ -40,6 +74,90 @@ void cAppMan::setNextModule(cAppModule* module)
 #endif
 
 INCLUDE_ASM("bx/appman", mainLoop__7cAppMan);
+#ifdef SKIP_ASM
+// Runs the active module until it asks to quit: pumps the sync tasks, steps the module-load state machine,
+// runs up to MaxUpdateSteps updates per frame (one per timer tick that is due), then renders, keeping a
+// damped frame rate, or sleeps until the next tick.
+void cAppMan::mainLoop()
+{
+    int updates = 0;
+    flush();
+    while (true) {
+        ExecutionMan->prepause();
+        SYNCTASK_run(0);
+        ExecutionMan->postpause();
+        switch (LoadState) {
+        case 1:
+            if (ExecutionMan->isLoadDone()) {
+                LoadState = 2;
+                LoadTimer.endload();
+            } else {
+                LoadTimer.update();
+            }
+            break;
+        case 2:
+            if (ActiveModule->loseFocus()) {
+                checkHalt();
+                ActiveModule->purge();
+                checkHalt();
+                delete ActiveModule;
+                func_00319D18(1, 1);
+                func_00319D10();
+                updates = 0;
+                ActiveModule = LoadingModule;
+                LoadingModule = 0;
+                ActiveModule->gainFocus();
+                checkHalt();
+                flush();
+                FrameRate = 0.0f;
+                LoadState = 0;
+            }
+            break;
+        case 3:
+            if (ActiveModule->loseFocus()) {
+                checkHalt();
+                ActiveModule->purge();
+                checkHalt();
+                delete ActiveModule;
+                ActiveModule = 0;
+                return;
+            }
+            break;
+        case 0:
+            if (LoadingModule) {
+                LoadTimer.startload(10.0f);
+                ExecutionMan->load(LoadingModule);
+                LoadState = 1;
+            }
+            break;
+        }
+        while (preUpdate()) {
+            updates++;
+            checkHalt();
+            if (updates > MaxUpdateSteps) {
+                updates += flush();
+                break;
+            }
+            Tick++;
+            ActiveModule->update();
+            checkHalt();
+        }
+        if ((mLock30Fps == 1 && updates >= 2 && ActiveModule->render())
+            || (!mLock30Fps && updates != 0 && ActiveModule->render())) {
+            checkHalt();
+            if (FrameRate > 0.0f) {
+                FrameRate = (1.0f - FrameRateDamp) * GameRate * TimerHz / updates + FrameRateDamp * FrameRate;
+            } else {
+                FrameRate = GameRate * TimerHz / updates;
+            }
+            updates = 0;
+        } else {
+            ExecutionMan->wait();
+            checkHalt();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_00317308__7cAppManPFPv_vPv);
 #ifdef SKIP_ASM

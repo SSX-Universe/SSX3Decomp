@@ -18,7 +18,7 @@ class cUIEngine;
 class cUnknownFadeScreen47D818 : public cFadeScreen {
 public:
     virtual ~cUnknownFadeScreen47D818() {}
-    int loseFocus(); // cFadeScreen::loseFocus once the load is complete
+    bool loseFocus(); // cFadeScreen::loseFocus once the load is complete
     void update();
 };
 
@@ -138,7 +138,7 @@ public:
     virtual ~cStartScreen();
     virtual void load();
     void purge();
-    int loseFocus();
+    bool loseFocus();
     void gainFocus();
     void update();
     bool render();
@@ -163,6 +163,11 @@ public:
     }
     virtual ~cFELoadScreen();
     virtual void load();
+    // PSP names; the retail vtable (0x0047D740) has them in cAppModule's purge, gainFocus, update and render slots.
+    void purge();
+    void gainFocus();
+    void update();
+    bool render();
     // Loads the screen's pictures for kind 1 (hint) or 2 (plain) (unnamed; see docs/unnamed_symbols.md).
     void loadTexture(int kind); // PSP name (loadTexture(void) there; the PS2 takes the kind)
 

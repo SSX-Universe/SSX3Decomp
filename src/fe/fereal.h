@@ -53,10 +53,10 @@ public:
     virtual ~cRealFE();
     virtual void load();
     virtual void purge();
-    virtual int loseFocus();
+    virtual bool loseFocus();
     virtual void gainFocus();
     virtual void update();
-    virtual int render();
+    virtual bool render();
     virtual void loadStartState();
     static void playAttractMovie() { D_004A19CC |= 4; }
     // Loads the front end's character animations into the animation database and the game's map.

@@ -2037,7 +2037,8 @@ INCLUDE_ASM("fe/debugfe", loseFocus__8cDebugFE);
 #ifdef SKIP_ASM
 bool cDebugFE::loseFocus()
 {
-    return cFadeScreen::loseFocus();
+    // PSP: tests the result rather than passing it on (the sltu).
+    return cFadeScreen::loseFocus() != 0;
 }
 #endif
 
