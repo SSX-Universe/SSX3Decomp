@@ -31,6 +31,10 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/festatecharsetup | `onWidgetMenu__17cFEStateUberTrickP7cUIMenuUiUi` | 73.31% | equivalent | Branch layout of the event tests |
 | fe/ovstatereplay | `onWidgetEvent__19cOVState_SAVEREPLAYP8cUIThingUi` | 96.02% | equivalent | Registers for the 1/6 constants, order of the last stores |
 | fe/ovstatereplay | `onWidgetEvent__20cOVState_SAVEOPTIONSP8cUIThingUi` | 93.09% | equivalent | As SAVEREPLAY's |
+| fe/ferider | `addTextureFile__8cFERiderPvb` | 94.97% | equivalent | Retail walks a pointer at the image table's Offset field (file+0x14); ours points at the entry (file+0x10, load at +4), which shifts the prologue order. Tried: INLINESHAPE_pointer with an index (86.54%), an explicit tShapeFile local with an index (86.54%), declaring the name buffer first (83.43%). The name buffer is `char name[8] = "\0"`: retail copies two bytes of a .sdata literal and clears six |
+| fe/ferider | `func_0019FD58__8cFERider` | 93.05% | equivalent | Instruction scheduling only: retail fills the MEM_fill size in the jal delay slot and sets the second loop's pointer and constants in another order. Tried: declaring files before count, an (i, item) comma loop, incrementing item at the end of the body, reusing the first loop's pointer (91.99%) |
+| fe/ferider | `func_001A0100__8cFERider` | 95.80% | equivalent | Retail reloads the spilled career pointer for the first loop's slot pointer, and getBolt's index*0x38 + base comes out with the operands the other way round |
+| fe/ferider | `loadModels__8cFERiderP13cBEProfileLibP14tBEProfileSlotbi` | 95.81% | equivalent | Retail sets the first loop's slot pointer after the file manager address; ours before, which moves s0's save in the prologue. Tried: the four orders of the count, db and files declarations (90.07% to 92.48%) |
 | fe/ovstatenewrecord | `onCreateScreen__22cOVState_HEAT_PREEVENT` | 95.85% | equivalent | Register allocation only (same size apart from one hoisted instruction): retail keeps this in s5, the heat in s4 and the character interface in fp, spills the loop limit and spills the score interface; ours swaps this/heat, keeps the loop limit in s7 and spills the character interface. Tried statement order, argument temporaries, array-pointer locals and a format-string local |
 | fe/ovstateeventresults | `onWidgetMenu__21cUnknownOVState473E00P7cUIMenuUiUi` | 88.12% | equivalent | v0/v1 swapped around the movz |
 | fe/ovstateeventresults | `handleEvent__21cUnknownOVState473E00iPv` | 91.67% | equivalent | Return paths: one instruction longer |
@@ -1548,16 +1552,6 @@ pointer locals for both or for one (hoists the addiu out of the loop, 89-96%), a
   (98.28%), a ternary for the stuck velocity (95.47%). The PSP keeps getFront() in a const reference and copies
   Inorm*into into a named vector (kept here).
 
-
-## fe/ferider: `func_0019F2D0__8cFERider` (96.93%)
-
-Same instructions and frame. Retail sets the result 1 in v0 in each branch and stores that register to mRiderIsPosed
-(`sw v0, 0x14`), returning it; ours builds the constant in v1 for the store and again in v0 for the return. Tried
-`return mRiderIsPosed = true`, a shared `bool posed` local stored and returned, `return mRiderIsPosed` after the store,
-an int return type, and a per-branch result local (79%: GCC then cross-jumps the two branches). The pose arrays must be
-aggregate-initialised (`tPose poses[2] = {...}`); a default-constructed array adds tPose's empty constructor loop.
-This was named cEditor::updateRiderAtCursor (and split as editor/editor); the PSP function of that name calls rider
-methods, and every caller here is a cFERider method, so it is a cFERider placeholder in fe/ferider.
 
 ## _Unknown/func_00351660: `getDeriv__10cAnimFramefR8t4VectorT2` (97.60%)
 

@@ -98,7 +98,7 @@ INCLUDE_ASM("fe/feridermanager", update__15cFERiderManager);
 void cFERiderManager::update()
 {
     for (int i = 0; i < 2; i++) {
-        mRiders[i].func_0019F138();
+        mRiders[i].update();
     }
 }
 #endif

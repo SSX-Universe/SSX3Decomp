@@ -4,6 +4,7 @@
 #include <string.h>
 #include "animation/animmodel.h"
 #include "ai/rideranim.h"
+#include "ai/rider.h"
 #include "fe/fereal.h"
 #include "be/be.h"
 #include "be/beintbolt.h"
@@ -17,6 +18,9 @@
 #include "sound/ssxaudio.h"
 #include "visualfx/attachedemitterfx.h"
 #include "visualfx/boltonfxinterface.h"
+#include "animation/mdfarchive.h"
+#include "realmem.h"
+#include "shape.h"
 
 INCLUDE_ASM("fe/ferider", __8cFERider);
 #ifdef SKIP_ASM
@@ -124,15 +128,16 @@ void cFERider::initBoneMap()
     mBoneMap[9] = mpAnimModel->getBoneSkelIndex(0, "thighright");
     mBoneMap[10] = mpAnimModel->getBoneSkelIndex(0, "shinright");
     mBoneMap[11] = mpAnimModel->getBoneSkelIndex(0, "footright");
-    mBoneMap[12] = mpAnimModel->getBoneSkelIndex(1, "board_rootg");
-    mBoneMap[13] = mpAnimModel->getBoneSkelIndex(1, "board_childg");
+    mBoneMap[kBone_BoardRoot] = mpAnimModel->getBoneSkelIndex(1, "board_rootg");
+    mBoneMap[kBone_BoardChild] = mpAnimModel->getBoneSkelIndex(1, "board_childg");
 }
 #endif
 
-INCLUDE_ASM("fe/ferider", loadModels__8cFERider);
+INCLUDE_ASM("fe/ferider", queueLoadExtraTextures__8cFERider);
 #ifdef SKIP_ASM
-// Requests the model file of each bolt-on of kind 6 that the character has and hasn't loaded.
-void cFERider::loadModels()
+// Requests the model file of each bolt-on of kind 6 that the character has and hasn't loaded. PSP name: the PSP
+// all_in_one_fe defines queueLoadExtraTextures between initBoneMap and cancelAllFiles, where this sits.
+void cFERider::queueLoadExtraTextures()
 {
     tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
     cBEBoltInterface* equipment =
@@ -219,12 +224,12 @@ bool cFERider::init(int profileIndex, int charID, bool loadAll)
     mpAnimModel->init(100, 0xF);
     mpAttachedEmitterFX->func_002F19F0(mpAnimModel);
     cBEProfileLib* career = equipment->func_0014AD28(profileIndex, charID);
-    func_0019FF00(career, 0, mLoadAll, 1);
+    loadModels(career, 0, mLoadAll, 1);
     if (mLoadAll) {
-        loadModels();
+        queueLoadExtraTextures();
     }
-    func_0019FBE0(career, 0, 1);
-    func_0019F138();
+    loadTextures(career, 0, 1);
+    update();
     switch (mCharID) {
     case 0:
         mAnimFilter = 0x1;
@@ -311,7 +316,7 @@ void cFERider::cancelAllFiles()
 }
 #endif
 
-INCLUDE_ASM("fe/ferider", func_0019ED80__8cFERider);
+INCLUDE_ASM("fe/ferider", compileModel__8cFERider);
 #ifdef SKIP_ASM
 // Retail inlines the constructor here; its out-of-line copy is in _Unknown/cRiderAnim_ctor. The inline is
 // defined in this file, not in ai/rideranim.h, so that the copy keeps its own definition.
@@ -321,8 +326,9 @@ inline cRiderAnim::cRiderAnim()
     FERider = 0;
 }
 
-// Compiles the loaded model, gives the rider an animation and poses it.
-void cFERider::func_0019ED80()
+// Compiles the loaded model, gives the rider an animation and poses it (PSP name, by its place between purge and
+// render).
+void cFERider::compileModel()
 {
     mCompiledModel = true;
     static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->func_00369890(0, 0);
@@ -416,14 +422,53 @@ void cFERider::render()
 }
 #endif
 
-INCLUDE_ASM("fe/ferider", func_0019F138__8cFERider);
-
-// Unnamed (no PSP counterpart: the PSP inlines it): poses the model and sets mRiderIsPosed. With mAnimateBoard both
-// pose slots take mPose; otherwise the second takes mBoardPose and the board bones (mBoneMap[12], [13]) are reset.
-// setPose and setBoardPose call it. 96.93%: only the result register differs (see docs/problematic_functions.md).
-INCLUDE_ASM("fe/ferider", func_0019F2D0__8cFERider);
+INCLUDE_ASM("fe/ferider", update__8cFERider);
 #ifdef SKIP_ASM
-bool cFERider::func_0019F2D0()
+// Per-frame step (PSP name, by its place after render). After setCharID, waits for the frames in flight and re-inits;
+// otherwise finishes loading one stage a frame (models, then textures and the compile, then the bolt-on parts)
+// and, while visible, animates and poses the rider and updates its effects.
+void cFERider::update()
+{
+    if (mSafeRenderCount >= 0) {
+        if (mSafeRenderCount < cGraphicsMan::TheGraphicsMan->getCurrentFrameCount()) {
+            mSafeRenderCount = -1;
+            init(mProfileIndex, mNewCharID, mNewLoadAll);
+        }
+    } else {
+        if (static_cast<unsigned int>(mCharID) >= 10) {
+            return;
+        }
+        if (!mDoneLoadingModels && func_001A0100()) {
+            mDoneLoadingModels = true;
+        } else if (mDoneLoadingModels && !mDoneLoadingTextures && func_0019FD58()) {
+            mDoneLoadingTextures = true;
+            if (!mCompiledModel) {
+                compileModel();
+            }
+        } else if (mDoneLoadingModels && mDoneLoadingTextures && mCompiledModel && !mDoneUpdatingModelParts) {
+            updateAnimModelParts();
+            mDoneUpdatingModelParts = true;
+            mVisible = mSetVisible || mVisible;
+            mSetVisible = false;
+        }
+    }
+    if (mVisible) {
+        if (mpRiderAnim) {
+            mpRiderAnim->updateAnimation(1.0f, false);
+            mpRiderAnim->expireAnimation();
+        }
+        updateModelPose();
+        func_002F1A08(mpAttachedEmitterFX);
+        func_002ECF78(mpBoltOnFX);
+    }
+}
+#endif
+
+// Poses the model and sets mRiderIsPosed (PSP name; the PSP defines it just before setPose). With mAnimateBoard both
+// pose slots take mPose; otherwise the second takes mBoardPose and the two board bones are reset.
+INCLUDE_ASM("fe/ferider", updateModelPose__8cFERider);
+#ifdef SKIP_ASM
+void cFERider::updateModelPose()
 {
     if (mAnimateBoard) {
         tPose poses[2] = {mPose, mPose};
@@ -431,14 +476,14 @@ bool cFERider::func_0019F2D0()
         mpAnimModel->buildSkelMatrices();
     } else {
         tPose poses[2] = {mPose, mBoardPose};
-        mpAnimModel->BoneOffset[mBoneMap[12]] = t4Vector::Origin;
-        static_cast<tquat*>(mpAnimModel->BoneQuaternion)[mBoneMap[12]] = tquat::Identity;
-        mpAnimModel->BoneOffset[mBoneMap[13]] = t4Vector::Origin;
-        static_cast<tquat*>(mpAnimModel->BoneQuaternion)[mBoneMap[13]] = tquat::Identity;
+        mpAnimModel->BoneOffset[mBoneMap[kBone_BoardRoot]] = t4Vector::Origin;
+        static_cast<tquat*>(mpAnimModel->BoneQuaternion)[mBoneMap[kBone_BoardRoot]] = tquat::Identity;
+        mpAnimModel->BoneOffset[mBoneMap[kBone_BoardChild]] = t4Vector::Origin;
+        static_cast<tquat*>(mpAnimModel->BoneQuaternion)[mBoneMap[kBone_BoardChild]] = tquat::Identity;
         mpAnimModel->transform(poses);
         mpAnimModel->buildSkelMatrices();
     }
-    return mRiderIsPosed = true;
+    mRiderIsPosed = true;
 }
 #endif
 
@@ -447,27 +492,27 @@ INCLUDE_ASM("fe/ferider", setPose__8cFERiderRC5tPose);
 void cFERider::setPose(const tPose& pose)
 {
     mPose = pose;
-    func_0019F2D0();
+    updateModelPose();
 }
 #endif
 
-// Moves the rider pose by offset, turned by its rotation (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F418__8cFERiderRC8t4Vector);
+// Moves the rider pose by offset, turned by its rotation (PSP name).
+INCLUDE_ASM("fe/ferider", translate__8cFERiderRC8t4Vector);
 #ifdef SKIP_ASM
-void cFERider::func_0019F418(const t4Vector& offset)
+void cFERider::translate(const t4Vector& offset)
 {
     mPose.translate(offset);
-    func_0019F2D0();
+    updateModelPose();
 }
 #endif
 
-// Turns the rider pose about axis by angle (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F488__8cFERiderRC8t4Vectorf);
+// Turns the rider pose about axis by angle (PSP name).
+INCLUDE_ASM("fe/ferider", rotate__8cFERiderRC8t4Vectorf);
 #ifdef SKIP_ASM
-void cFERider::func_0019F488(const t4Vector& axis, float angle)
+void cFERider::rotate(const t4Vector& axis, float angle)
 {
     mPose.rotate(axis, angle);
-    func_0019F2D0();
+    updateModelPose();
 }
 #endif
 
@@ -476,88 +521,88 @@ INCLUDE_ASM("fe/ferider", setBoardPose__8cFERiderRC5tPose);
 void cFERider::setBoardPose(const tPose& pose)
 {
     mBoardPose = pose;
-    func_0019F2D0();
+    updateModelPose();
 }
 #endif
 
-// Moves the board pose by offset, turned by its rotation (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F578__8cFERiderRC8t4Vector);
+// Moves the board pose by offset, turned by its rotation (PSP name).
+INCLUDE_ASM("fe/ferider", translateBoard__8cFERiderRC8t4Vector);
 #ifdef SKIP_ASM
-void cFERider::func_0019F578(const t4Vector& offset)
+void cFERider::translateBoard(const t4Vector& offset)
 {
     mBoardPose.translate(offset);
-    func_0019F2D0();
+    updateModelPose();
 }
 #endif
 
-// Turns the board pose about axis by angle (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F5E8__8cFERiderRC8t4Vectorf);
+// Turns the board pose about axis by angle (PSP name).
+INCLUDE_ASM("fe/ferider", rotateBoard__8cFERiderRC8t4Vectorf);
 #ifdef SKIP_ASM
-void cFERider::func_0019F5E8(const t4Vector& axis, float angle)
+void cFERider::rotateBoard(const t4Vector& axis, float angle)
 {
     mBoardPose.rotate(axis, angle);
-    func_0019F2D0();
+    updateModelPose();
 }
 #endif
 
-// The skeleton pose position of a mapped bone (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F6A8__8cFERideri);
+// The skeleton pose position of a mapped bone (PSP name and signature).
+INCLUDE_ASM("fe/ferider", getBonePosition__C8cFERider7tBoneID);
 #ifdef SKIP_ASM
-t4Vector* cFERider::func_0019F6A8(int bone)
+const t4Vector& cFERider::getBonePosition(tBoneID bone) const
 {
-    return &mpAnimModel->SkelPoses[mBoneMap[bone]].P;
+    return mpAnimModel->SkelPoses[mBoneMap[bone]].P;
 }
 #endif
 
-// Sets the skeleton pose position of a mapped bone (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F6C8__8cFERideriRC8t4Vector);
+// Sets the skeleton pose position of a mapped bone (PSP name and signature).
+INCLUDE_ASM("fe/ferider", setBonePosition__8cFERider7tBoneIDRC8t4Vector);
 #ifdef SKIP_ASM
-void cFERider::func_0019F6C8(int bone, const t4Vector& position)
+void cFERider::setBonePosition(tBoneID bone, const t4Vector& position)
 {
     mpAnimModel->SkelPoses[mBoneMap[bone]].P = position;
 }
 #endif
 
-// The skeleton pose rotation of a mapped bone (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F6F0__8cFERideri);
+// The skeleton pose rotation of a mapped bone (PSP name and signature).
+INCLUDE_ASM("fe/ferider", getBoneQuaternion__C8cFERider7tBoneID);
 #ifdef SKIP_ASM
-t4Vector* cFERider::func_0019F6F0(int bone)
+const tQuaternion& cFERider::getBoneQuaternion(tBoneID bone) const
 {
-    return &mpAnimModel->SkelPoses[mBoneMap[bone]].Q;
+    return static_cast<const tQuaternion&>(mpAnimModel->SkelPoses[mBoneMap[bone]].Q);
 }
 #endif
 
-// Sets the skeleton pose rotation of a mapped bone (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F718__8cFERideriRC8t4Vector);
+// Sets the skeleton pose rotation of a mapped bone (PSP name and signature).
+INCLUDE_ASM("fe/ferider", setBoneQuaternion__8cFERider7tBoneIDRC11tQuaternion);
 #ifdef SKIP_ASM
-void cFERider::func_0019F718(int bone, const t4Vector& rotation)
+void cFERider::setBoneQuaternion(tBoneID bone, const tQuaternion& rotation)
 {
     mpAnimModel->SkelPoses[mBoneMap[bone]].Q = rotation;
 }
 #endif
 
-// The body sequencer's current animation (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F740__8cFERider);
+// The body sequencer's current animation (PSP name).
+INCLUDE_ASM("fe/ferider", getAnimID__8cFERider);
 #ifdef SKIP_ASM
-int cFERider::func_0019F740()
+int cFERider::getAnimID()
 {
     return mpRiderAnim->getCurrentAnimID(kSEQR_Body);
 }
 #endif
 
-// How far through its animation the body sequencer is (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F760__8cFERider);
+// How far through its animation the body sequencer is (PSP name).
+INCLUDE_ASM("fe/ferider", getAnimPercent__8cFERider);
 #ifdef SKIP_ASM
-float cFERider::func_0019F760()
+float cFERider::getAnimPercent()
 {
     return mpRiderAnim->getCurrentAnimFramePercent(kSEQR_Body);
 }
 #endif
 
-// Shows the equipped bolt-on parts of the rider's career record on the model (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F780__8cFERider);
+// Shows the equipped bolt-on parts of the rider's career record on the model (PSP name, by behaviour).
+INCLUDE_ASM("fe/ferider", updateAnimModelParts__8cFERider);
 #ifdef SKIP_ASM
-void cFERider::func_0019F780()
+void cFERider::updateAnimModelParts()
 {
     cBEBoltInterface* equipment = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
@@ -577,10 +622,10 @@ void cFERider::func_0019F780()
 }
 #endif
 
-// The texture ID of the texture ref with this name, or -1 (unnamed; no PSP counterpart).
-INCLUDE_ASM("fe/ferider", func_0019F878__8cFERiderPCc);
+// The texture ID of the texture ref with this name, or -1 (PSP name from the class; the PSP inlines it).
+INCLUDE_ASM("fe/ferider", getTextureID__8cFERiderPCc);
 #ifdef SKIP_ASM
-int cFERider::func_0019F878(const char* name)
+int cFERider::getTextureID(const char* name)
 {
     for (int i = 0; i < mNumTextureRefs; i++) {
         if (strcmp(name, mTextureRefs[i].Name) == 0) {
@@ -591,21 +636,243 @@ int cFERider::func_0019F878(const char* name)
 }
 #endif
 
-INCLUDE_ASM("fe/ferider", func_0019F908);
-
-INCLUDE_ASM("fe/ferider", func_0019FA78__8cFERideri);
-
-INCLUDE_ASM("fe/ferider", func_0019FBE0__8cFERiderP13cBEProfileLibii);
-
-INCLUDE_ASM("fe/ferider", func_0019FD58);
-
-INCLUDE_ASM("fe/ferider", func_0019FF00__8cFERiderP13cBEProfileLibibi);
-
-INCLUDE_ASM("fe/ferider", func_001A0100);
-
-INCLUDE_ASM("fe/ferider", func_001A0358__8cFERider);
+INCLUDE_ASM("fe/ferider", addTextureFile__8cFERiderPvb);
 #ifdef SKIP_ASM
-void cFERider::func_001A0358() {
+// Adds each image of a shape file as a texture under its shape name (PSP name from the class; the PSP inlines
+// it). A name the
+// rider already holds keeps its texture, which takes the new image data when replace is set.
+void cFERider::addTextureFile(void* file, bool replace)
+{
+    int count = INLINESHAPE_count(file);
+    tShapeImage* image = static_cast<tShapeFile*>(file)->ShapeImages;
+    for (int i = 0; i < count; i++, image++) {
+        SHAPE* shape = reinterpret_cast<SHAPE*>(static_cast<char*>(file) + image->Offset);
+        char name[8] = "\0";
+        SHAPE_name(file, i, name);
+        int texture = getTextureID(name);
+        if (texture >= 0) {
+            if (replace) {
+                cGraphicsMan::TheGraphicsMan->SetNewTextureData(texture, shape, true);
+            }
+        } else {
+            strcpy(mTextureRefs[mNumTextureRefs].Name, name);
+            mTextureRefs[mNumTextureRefs].TextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
+                shape, "charshp", static_cast<eGMTexLockType>(0), true, -1);
+            mNumTextureRefs++;
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ferider", func_0019FA78__8cFERiderP13cBEProfileLib);
+#ifdef SKIP_ASM
+// Releases the loaded texture file of every bolt-on that isn't of kind 6; mDoneLoadingTextures is set only when
+// none of kind 6 is still loaded (unnamed: no PSP method fits). A null career means the rider's own.
+void cFERider::func_0019FA78(cBEProfileLib* career)
+{
+    cBEBoltInterface* equipment =
+        static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    if (mProfileIndex >= 0 && mCharID >= 0) {
+        if (!career) {
+            career = equipment->func_0014AD28(mProfileIndex, mCharID);
+        }
+        bool done = true;
+        int count = db->func_0014D988(mCharID);
+        tUnknownCharBolt* bolt = db->func_0014D998(mCharID);
+        for (int i = 0; i < count; i++, bolt++) {
+            int index = career->Unknown288[bolt->BoltID];
+            tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
+            int file = D_004A1968->func_0019CCE8(mProfileIndex, item->Unknown0);
+            if (file >= 0) {
+                if (bolt->Unknown02[1] != 6) {
+                    files->func_0019DC20(mCharID, file);
+                    D_004A1968->func_0019CD38(mProfileIndex, item->Unknown0, -1);
+                } else {
+                    done = false;
+                }
+            }
+        }
+        mDoneLoadingTextures = done;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ferider", loadTextures__8cFERiderP13cBEProfileLibii);
+#ifdef SKIP_ASM
+// Requests the texture file of each equipped bolt-on not yet loaded, after releasing the others through
+// func_0019FA78 (PSP name from the class; the PSP inlines it into init). unknown1 is unused.
+void cFERider::loadTextures(cBEProfileLib* career, int unknown1, int unknown2)
+{
+    cBEBoltInterface* equipment =
+        static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    func_0019FA78(career);
+    mDoneLoadingTextures = false;
+    mDoneUpdatingModelParts = false;
+    int count = db->func_0014D988(mCharID);
+    tUnknownCharBolt* bolt = db->func_0014D998(mCharID);
+    for (int i = 0; i < count; i++, bolt++) {
+        int index = career->Unknown288[bolt->BoltID];
+        tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
+        if (D_004A1968->func_0019CCE8(mProfileIndex, item->Unknown0) < 0 && item->isEquipped()) {
+            char path[256];
+            if (equipment->func_0014B988(mProfileIndex, mCharID, bolt, path)) {
+                int file = files->func_0019DA10(mCharID, path, 11, unknown2, 1);
+                D_004A1968->func_0019CD38(mProfileIndex, item->Unknown0, file);
+            }
+        }
+    }
+    files->func_0019E070(mCharID);
+}
+#endif
+
+INCLUDE_ASM("fe/ferider", func_0019FD58__8cFERider);
+#ifdef SKIP_ASM
+// Once every equipped item's texture file has loaded, adds their textures (each file once) and releases the
+// files (unnamed: no PSP method fits). True when all were in.
+bool cFERider::func_0019FD58()
+{
+    if (mDoneLoadingTextures) {
+        return true;
+    }
+    bool done = true;
+    cBEBoltInterface* equipment =
+        static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cBEProfileLib* career = equipment->func_0014AD28(mProfileIndex, mCharID);
+    int count = career->Unknown28C;
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    tBEProfileSlot* item = career->Unknown290;
+    for (int i = 0; i < count; i++, item++) {
+        int file = D_004A1968->func_0019CCE8(mProfileIndex, item->Unknown0);
+        if (file >= 0 && !files->func_0019E238(mCharID, file)) {
+            done = false;
+        }
+    }
+    if (done) {
+        int added[256];
+        MEM_fill(added, 0, sizeof(added));
+        tBEProfileSlot* slot = career->Unknown290;
+        for (int i = 0; i < count; i++, slot++) {
+            int file = D_004A1968->func_0019CCE8(mProfileIndex, slot->Unknown0);
+            if (file >= 0) {
+                if (files->func_0019E2B0(mCharID, file) && !added[file]) {
+                    addTextureFile(files->func_0019E2B0(mCharID, file), slot->isEquipped());
+                }
+                added[file] = 1;
+                files->func_0019DC20(mCharID, file);
+                D_004A1968->func_0019CD38(mProfileIndex, slot->Unknown0, -1);
+            }
+        }
+    }
+    return done;
+}
+#endif
+
+INCLUDE_ASM("fe/ferider", loadModels__8cFERiderP13cBEProfileLibP14tBEProfileSlotbi);
+#ifdef SKIP_ASM
+// Releases the model files of unequipped items (unless loadAll), then requests the model file of each item
+// that needs one and has none: every item with loadAll, otherwise those equipped now and not in the matching
+// entry of previous (when given). A new request clears mDoneLoadingModels and mCompiledModel (PSP name from the
+// class; the PSP inlines it into init).
+void cFERider::loadModels(cBEProfileLib* career, tBEProfileSlot* previous, bool loadAll, int unknown)
+{
+    int count = career->Unknown28C;
+    cUnknownBoltDB* db = cBEBoltInterface::func_0014BDB8();
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    tBEProfileSlot* item = career->Unknown290;
+    for (int i = 0; i < count; i++, item++) {
+        if (!loadAll && !item->isEquipped()) {
+            if (D_004A1968->func_0019CBE0(mProfileIndex, item->Unknown0) >= 0) {
+                files->func_0019DC20(mCharID, D_004A1968->func_0019CBE0(mProfileIndex, item->Unknown0));
+                D_004A1968->func_0019CC30(mProfileIndex, item->Unknown0, -1);
+            }
+        }
+    }
+    item = career->Unknown290;
+    for (int i = 0; i < count; i++, item++) {
+        if (D_004A1968->func_0019CBE0(mProfileIndex, item->Unknown0) < 0) {
+            if (loadAll || (item->isEquipped() && (!previous || !previous->isEquipped()))) {
+                tUnknownCharBolt* bolt = db->getBolt(mCharID, item->Unknown0);
+                if (bolt->Unknown28) {
+                    int file = files->func_0019DA10(mCharID, bolt->Unknown28, 8, unknown, 1);
+                    D_004A1968->func_0019CC30(mProfileIndex, item->Unknown0, file);
+                    mDoneLoadingModels = false;
+                    mCompiledModel = false;
+                } else {
+                    D_004A1968->func_0019CC30(mProfileIndex, item->Unknown0, -1);
+                }
+            }
+            if (previous) {
+                previous++;
+            }
+        }
+    }
+    files->func_0019DF20(mCharID);
+}
+#endif
+
+INCLUDE_ASM("fe/ferider", func_001A0100__8cFERider);
+#ifdef SKIP_ASM
+// Once every equipped item's model file has loaded, adds the model part each item names from its file and
+// releases the files (unnamed: no PSP method fits). True when all were in.
+bool cFERider::func_001A0100()
+{
+    if (mDoneLoadingModels) {
+        return true;
+    }
+    bool done = true;
+    cBEBoltInterface* equipment =
+        static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
+    cBEProfileLib* career = equipment->func_0014AD28(mProfileIndex, mCharID);
+    int count = career->Unknown28C;
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    tBEProfileSlot* item = career->Unknown290;
+    for (int i = 0; i < count; i++, item++) {
+        int file = D_004A1968->func_0019CBE0(mProfileIndex, item->Unknown0);
+        if (file >= 0 && !files->func_0019E238(mCharID, file)) {
+            done = false;
+        }
+    }
+    if (done) {
+        for (int i = 0; i < count; i++) {
+            tBEProfileSlot* slot = &career->Unknown290[i];
+            int file = D_004A1968->func_0019CBE0(mProfileIndex, slot->Unknown0);
+            if (file >= 0) {
+                cMdfArchive archive;
+                void* data = files->func_0019E2B0(mCharID, file);
+                if (data) {
+                    archive.attachConstArchive(data);
+                }
+                for (int j = i; j < count; j++, slot++) {
+                    if (D_004A1968->func_0019CBE0(mProfileIndex, slot->Unknown0) == file) {
+                        if (data) {
+                            tUnknownCharBolt* bolt = cBEBoltInterface::func_0014BDB8()->getBolt(mCharID, slot->Unknown0);
+                            if (bolt->Unknown18[0]) {
+                                tMdfModelHeader* part = archive.getModelPart(bolt->Unknown18[0]);
+                                if (part) {
+                                    mpAnimModel->addModelPartLOD(0, part, bolt->Unknown01);
+                                }
+                            }
+                        }
+                        files->func_0019DC20(mCharID, file);
+                        D_004A1968->func_0019CC30(mProfileIndex, slot->Unknown0, -1);
+                    }
+                }
+            }
+        }
+    }
+    return done;
+}
+#endif
+
+// Has the character say its customise or select line once, clearing the flag (PSP name: the PSP's last cFERider
+// method, last here too).
+INCLUDE_ASM("fe/ferider", speak__8cFERider);
+#ifdef SKIP_ASM
+void cFERider::speak() {
     if (mCustomized) {
         cAudioInterface::bxAudio()->func_002A1778(mCharID);
         mCustomized = false;

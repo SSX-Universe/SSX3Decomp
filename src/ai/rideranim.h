@@ -30,6 +30,25 @@ struct tTextureRef {
     /* 0x4 */ char Name[8];
 };
 
+// The bones a front-end rider maps (PSP name and values); the index into cFERider::mBoneMap.
+enum tBoneID {
+    kBone_Head = 0,
+    kBone_Hip = 1,
+    kBone_LHand = 2,
+    kBone_LForearm = 3,
+    kBone_LThigh = 4,
+    kBone_LShin = 5,
+    kBone_LFoot = 6,
+    kBone_RHand = 7,
+    kBone_RForearm = 8,
+    kBone_RThigh = 9,
+    kBone_RShin = 10,
+    kBone_RFoot = 11,
+    kBone_BoardRoot = 12,
+    kBone_BoardChild = 13,
+    kBone_Num = 14,
+};
+
 class cAttachedEmitterFX;
 class cBoltOnFXInterface;
 class cBEProfileLib;
@@ -53,30 +72,33 @@ public:
     bool init(int profileIndex, int charID, bool loadAll);
     void purge();
     void cancelAllFiles();
-    void loadModels();
-    // Unnamed (fe/ferider and the _Unknown units).
-    void func_0019ED80();
+    void queueLoadExtraTextures();
+    // PSP names (all_in_one_fe DWARF; see docs/unnamed_symbols.md); the func_ ones have no PSP method that fits.
+    void compileModel();
     void render();
-    void func_0019F138();
-    bool func_0019F2D0();
-    void func_0019F418(const t4Vector& offset);
-    void func_0019F488(const t4Vector& axis, float angle);
-    void func_0019F578(const t4Vector& offset);
-    void func_0019F5E8(const t4Vector& axis, float angle);
-    t4Vector* func_0019F6A8(int bone);
-    void func_0019F6C8(int bone, const t4Vector& position);
-    t4Vector* func_0019F6F0(int bone);
-    void func_0019F718(int bone, const t4Vector& rotation);
-    int func_0019F740(); // a tAIAnimID (declared below this class)
-    float func_0019F760();
-    void func_0019F780();
-    int func_0019F878(const char* name);
+    void update();
+    void updateModelPose();
+    void translate(const t4Vector& offset);
+    void rotate(const t4Vector& axis, float angle);
+    void translateBoard(const t4Vector& offset);
+    void rotateBoard(const t4Vector& axis, float angle);
+    const t4Vector& getBonePosition(tBoneID bone) const;
+    void setBonePosition(tBoneID bone, const t4Vector& position);
+    const tQuaternion& getBoneQuaternion(tBoneID bone) const;
+    void setBoneQuaternion(tBoneID bone, const tQuaternion& rotation);
+    int getAnimID(); // a tAIAnimID (declared below this class)
+    float getAnimPercent();
+    void updateAnimModelParts();
+    bool func_0019FD58();  // loads the textures of the equipped items; true once all are in
+    bool func_001A0100();  // adds the model parts of the equipped items; true once all are in
+    int getTextureID(const char* name);
+    void addTextureFile(void* file, bool replace); // adds a shape file's images as textures
     void setPose(const tPose& pose);      // PSP name
     void setBoardPose(const tPose& pose); // PSP name
-    void func_001A0358(); // clears mCustomized (else mSelected), telling cSSXAudio
-    void func_0019FA78(int unknown);
-    void func_0019FBE0(cBEProfileLib* profile, int unknown1, int unknown2);
-    void func_0019FF00(cBEProfileLib* career, int unknown1, bool loadAll, int unknown2);
+    void speak(); // clears mCustomized (else mSelected), telling cSSXAudio
+    void func_0019FA78(cBEProfileLib* career); // null: the rider's own career
+    void loadTextures(cBEProfileLib* profile, int unknown1, int unknown2);
+    void loadModels(cBEProfileLib* career, struct tBEProfileSlot* previous, bool loadAll, int unknown);
 
     /* 0x000 */ int mCharID; // below 0: nothing loaded
     /* 0x004 */ int mProfileIndex;
@@ -96,7 +118,7 @@ public:
     /* 0xC70 */ cAttachedEmitterFX* mpAttachedEmitterFX; // no PSP member
     /* 0xC74 */ cBoltOnFXInterface* mpBoltOnFX;          // no PSP member
     /* 0xC78 */ int mBoltPoints;
-    /* 0xC7C */ int mBoneMap[14];
+    /* 0xC7C */ int mBoneMap[kBone_Num];
     /* 0xCB4 */ bool mCompiledModel;
     /* 0xCB8 */ bool mDoneLoadingTextures;
     /* 0xCBC */ bool mDoneLoadingModels;
