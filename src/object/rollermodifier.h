@@ -34,8 +34,12 @@ class cRigidBody : public cRigidBodyState {
 public:
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
+    void updateImplicit(); // PSP name
 
-    /* 0x50 */ char Unknown50[0x50]; // InvMOI, V and W
+    /* 0x50 */ float InvMOI[3][3]; // PSP: a t3Matrix (not declared yet)
+    /* 0x74 */ char Unknown74[0xC];
+    /* 0x80 */ t4Vector V;
+    /* 0x90 */ t4Vector W;
 };
 
 // Derives from cTransformModifier (0x0), cRollerNodeState (0x4) and cRigidBody (0x30). Size 0x2D0.
