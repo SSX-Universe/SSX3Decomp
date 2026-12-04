@@ -79,6 +79,22 @@ struct t3Vector {
     t3Vector operator-(const t3Vector& v) const { return t3Vector(x - v.x, y - v.y, z - v.z); }
     t3Vector operator*(float scale) const { return t3Vector(x * scale, y * scale, z * scale); } // t3vect::operator*(float)
     t3Vector operator-() const { return t3Vector(-x, -y, -z); } // t3vect::operator-()
+    // t3vect::operator+=(const t3vect&) in the PSP build (0x257498).
+    t3Vector& operator+=(const t3Vector& v)
+    {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    // t3vect::operator-=(const t3vect&) in the PSP build (0x2574E4).
+    t3Vector& operator-=(const t3Vector& v)
+    {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
     // The dot product (t3vect::operator*(const t3vect&) in the PSP build).
     float operator*(const t3Vector& v) const { return x * v.x + y * v.y + z * v.z; }
     // The cross product (t3vect::operator% in the PSP build).

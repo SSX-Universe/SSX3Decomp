@@ -1,5 +1,6 @@
 #include "common.h"
 #include "sound/icepick/worldsound.h"
+#include "eamath.h"
 #include "object/instancenode.h"
 #include "intersect/bxnash.h"
 #include "main/game.h"
@@ -165,6 +166,62 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
 #endif
 
 INCLUDE_ASM("sound/icepick/worldsound", CalcAudioVolumeBox__11cWorldSoundP19tUnknownAudioVolumeR8t3VectorT2);
+#ifdef SKIP_ASM
+// The volume's bounding box: a cube around the sphere, cone and ambient volumes, and for an ellipse the box spanned by
+// its radii along its direction and two axes at right angles to it.
+void cWorldSound::CalcAudioVolumeBox(tUnknownAudioVolume* volume, t3Vector& min, t3Vector& max)
+{
+    switch (volume->Type) {
+    case kAUDIO_VOLUME_SPHERE: {
+        tAudioVolumeSphere* sphere = static_cast<tAudioVolumeSphere*>(volume);
+        min.x = sphere->m_f3pos[0] - sphere->m_fRadius;
+        min.y = sphere->m_f3pos[1] - sphere->m_fRadius;
+        min.z = sphere->m_f3pos[2] - sphere->m_fRadius;
+        max.x = sphere->m_f3pos[0] + sphere->m_fRadius;
+        max.y = sphere->m_f3pos[1] + sphere->m_fRadius;
+        max.z = sphere->m_f3pos[2] + sphere->m_fRadius;
+        break;
+    }
+    case kAUDIO_VOLUME_ELLIPSE: {
+        tAudioVolumeEllipse* ellipse = static_cast<tAudioVolumeEllipse*>(volume);
+        t3Vector dir;
+        t3Vector side;
+        t3Vector up;
+        t3Vector zaxis;
+        dir = t3Vector(ellipse->m_f3dir[0], ellipse->m_f3dir[1], ellipse->m_f3dir[2]);
+        zaxis = t3Vector(0.0f, 0.0f, 1.0f);
+        side = zaxis % dir;
+        side = side * (1.0f / ~side);
+        up = dir % side;
+        min = t3Vector(ellipse->m_f3pos[0], ellipse->m_f3pos[1], ellipse->m_f3pos[2]);
+        max = t3Vector(ellipse->m_f3pos[0], ellipse->m_f3pos[1], ellipse->m_f3pos[2]);
+        min -= dir * ellipse->m_f3radius[0] + side * ellipse->m_f3radius[1] + up * ellipse->m_f3radius[2];
+        max += dir * ellipse->m_f3radius[0] + side * ellipse->m_f3radius[1] + up * ellipse->m_f3radius[2];
+        break;
+    }
+    case kAUDIO_VOLUME_CONE: {
+        tAudioVolumeSphere* sphere = static_cast<tAudioVolumeSphere*>(volume);
+        min.x = sphere->m_f3pos[0] - sphere->m_fRadius;
+        min.y = sphere->m_f3pos[1] - sphere->m_fRadius;
+        min.z = sphere->m_f3pos[2] - sphere->m_fRadius;
+        max.x = sphere->m_f3pos[0] + sphere->m_fRadius;
+        max.y = sphere->m_f3pos[1] + sphere->m_fRadius;
+        max.z = sphere->m_f3pos[2] + sphere->m_fRadius;
+        break;
+    }
+    case kAUDIO_VOLUME_AMBIENT: {
+        tAudioVolumeSphere* sphere = static_cast<tAudioVolumeSphere*>(volume);
+        min.x = sphere->m_f3pos[0] - sphere->m_fRadius;
+        min.y = sphere->m_f3pos[1] - sphere->m_fRadius;
+        min.z = sphere->m_f3pos[2] - sphere->m_fRadius;
+        max.x = sphere->m_f3pos[0] + sphere->m_fRadius;
+        max.y = sphere->m_f3pos[1] + sphere->m_fRadius;
+        max.z = sphere->m_f3pos[2] + sphere->m_fRadius;
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldsound", AddInstanceToGrid__11cWorldSoundP14tInstanceAudio);
 #ifdef SKIP_ASM

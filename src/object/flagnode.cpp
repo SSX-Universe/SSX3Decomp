@@ -355,14 +355,6 @@ void cFlagSet::render()
 
 INCLUDE_ASM("object/flagnode", updateGrid__8cFlagSetP8t3Vector);
 #ifdef SKIP_ASM
-static inline t3Vector& operator+=(t3Vector& a, const t3Vector& b)
-{
-    a.x += b.x;
-    a.y += b.y;
-    a.z += b.z;
-    return a;
-}
-
 // Animates the flag grid into verts: sine waves along the columns, then ripples per vertex.
 void cFlagSet::updateGrid(t3Vector* verts)
 {

@@ -15,6 +15,29 @@ struct tUnknownAudioVolume {
     /* 0x4 */ int Unknown04; // the trigger number GetAudioVolumeTriggers returns
 };
 
+// The volume types (PSP eAudioVolumeType).
+enum eAudioVolumeType {
+    kAUDIO_VOLUME_SPHERE = 0,
+    kAUDIO_VOLUME_ELLIPSE = 1,
+    kAUDIO_VOLUME_CONE = 2,
+    kAUDIO_VOLUME_AMBIENT = 3,
+};
+
+// The sphere volume (PSP name and layout; the cone and ambient volumes start the same way).
+struct tAudioVolumeSphere : public tUnknownAudioVolume {
+    /* 0x08 */ float m_f3pos[3];
+    /* 0x14 */ float m_fRadius;
+    /* 0x18 */ float m_fDecayRate;
+};
+
+// The ellipse volume (PSP name and layout): radii along m_f3dir and two axes at right angles to it.
+struct tAudioVolumeEllipse : public tUnknownAudioVolume {
+    /* 0x08 */ float m_f3pos[3];
+    /* 0x14 */ float m_f3radius[3];
+    /* 0x20 */ float m_f3dir[3];
+    /* 0x2C */ float m_fDecayRate;
+};
+
 // The data tInstanceAudio points to: a header, NumUnknown00 words, then NumVolumes volume records. No PSP name.
 struct tUnknownAudioVolumeData {
     /* 0x0 */ int NumUnknown00;
