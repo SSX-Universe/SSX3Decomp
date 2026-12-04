@@ -458,6 +458,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def release(self, conn, task_id, data):
         agent = data.get("agent", "anonymous")
+        row = conn.execute("SELECT state FROM tasks WHERE id=?", (task_id,)).fetchone()
+        if row is not None and row["state"] in ("done", "skipped"):
+            # Finished while the agent still held it (e.g. a sync closed it): nothing to hand back, but say OK so
+            # the client drops its local copy instead of staying stuck on it.
+            return self.reply(200, {"state": row["state"], "note": "task already finished; nothing to release"})
         if self.owned(conn, task_id, agent) is None:
             return
         state = "stuck" if data.get("stuck") else "open"

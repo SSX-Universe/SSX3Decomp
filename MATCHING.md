@@ -12,8 +12,8 @@ Snapshot as of 2026-12-04.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,335 | 61.79% |
-| Partial | 345 | 2.28% |
-| Not started | 5,427 | 35.92% |
+| Partial | 346 | 2.29% |
+| Not started | 5,426 | 35.92% |
 | **Total** | **15,107** | |
 
 Code matched: 1,667,980 of 3,330,616 bytes (50.08%).
@@ -130,9 +130,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
 | `be/beintbagt` | 20 | 2 | 0 | 22 |
+| `camera/camera` | 19 | 3 | 1 | 23 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
-| `camera/camera` | 19 | 2 | 2 | 23 |
 | `movie/ps2/ps2videodriver` | 21 | 0 | 4 | 25 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `render/font` | 20 | 1 | 0 | 21 |
@@ -25692,7 +25692,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-19 matching, 2 partial, 2 not started (23 total)
+19 matching, 3 partial, 1 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25714,6 +25714,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSimpleCamera::init(float, float, float, int)` | Matching | 96.88% | 128 |
 | `cSimpleCamera::cSimpleCamera(void)` | Matching | 96.15% | 104 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
+| `cCamera::updateCamMat` | Partial | 95.13% | 1584 |
 | `tUnknownFECamera::func_0015E050(t4Vector const &, t4Vector const &)` | Partial | 95.01% | 600 |
 | `cCamera::snapResultAlgorithm` | Matching | 87.50% | 32 |
 | `cCamera::invalidateSafePosition` | Matching | 87.38% | 32 |
