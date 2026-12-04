@@ -2,27 +2,27 @@
 #include "bx/blockman.h"
 #include "bx/memman.h"
 
-INCLUDE_ASM("bx/blockman", func_00316A20__9cBlockMani);
+INCLUDE_ASM("bx/blockman", allignSize__9cBlockMani);
 #ifdef SKIP_ASM
 // Rounds size up to a multiple of the alignment.
-int cBlockMan::func_00316A20(int size)
+int cBlockMan::allignSize(int size)
 {
     return Alignment * ((size + Alignment - 1) / Alignment);
 }
 #endif
 
-INCLUDE_ASM("bx/blockman", func_00316A48__9cBlockManiPC21tUnknownBlockPoolDesci);
+INCLUDE_ASM("bx/blockman", init__9cBlockManiPC21tUnknownBlockPoolDesci);
 #ifdef SKIP_ASM
 // Allocates one buffer holding the pool table and every pool's blocks, and links each pool's blocks into a
 // free list.
 // 96.42% (same behaviour): see docs/problematic_functions.md.
-void cBlockMan::func_00316A48(int numPools, const tUnknownBlockPoolDesc* descs, int alignment)
+void cBlockMan::init(int numPools, const tUnknownBlockPoolDesc* descs, int alignment)
 {
     Alignment = alignment;
-    int tableSize = func_00316A20(numPools * sizeof(tUnknownBlockPool));
+    int tableSize = allignSize(numPools * sizeof(tUnknownBlockPool));
     TotalSize = tableSize;
     for (int i = 0; i < numPools; i++) {
-        TotalSize += descs[i].NumBlocks * func_00316A20(descs[i].BlockSize);
+        TotalSize += descs[i].NumBlocks * allignSize(descs[i].BlockSize);
     }
     char* memory = new ("BlockManMem", 0, 0) char[TotalSize];
     Memory = memory;
@@ -30,7 +30,7 @@ void cBlockMan::func_00316A48(int numPools, const tUnknownBlockPoolDesc* descs, 
     NumPools = numPools;
     char* blocks = memory + tableSize;
     for (int pool = 0; pool < numPools; pool++) {
-        int blockSize = func_00316A20(descs[pool].BlockSize);
+        int blockSize = allignSize(descs[pool].BlockSize);
         int poolSize = descs[pool].NumBlocks * blockSize;
         Pools[pool].BlockSize = blockSize;
         Pools[pool].Blocks = blocks;
@@ -45,7 +45,14 @@ void cBlockMan::func_00316A48(int numPools, const tUnknownBlockPoolDesc* descs, 
 }
 #endif
 
-INCLUDE_ASM("bx/blockman", func_00316BE0);
+INCLUDE_ASM("bx/blockman", isBlock__9cBlockManPv);
+#ifdef SKIP_ASM
+bool cBlockMan::isBlock(void* block)
+{
+    int offset = static_cast<char*>(block) - Memory;
+    return offset > 0 && offset < TotalSize;
+}
+#endif
 
 INCLUDE_RODATA("bx/blockman", D_0048D840);
 

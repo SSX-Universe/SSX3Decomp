@@ -519,8 +519,8 @@ Tried (about 37 variants): `tResourceID::Invalid()`, `m_ID` with a literal, an u
 locals (the trick from #1952 does not help here), each combined with a direct store, a store through
 `m_pDummyCollideRecord`, local record pointers and an int reference for `CollideModel`. The best variant reaches
 87.22% with a local record pointer, which reads worse.
-## cBlockMan::func_00316A48 (bx/blockman, 0x00316A48), 96.42%
-`func_00316A48__9cBlockManiPC21tUnknownBlockPoolDesci`: only the free-list loop differs. Retail keeps the block
+## cBlockMan::init (bx/blockman, 0x00316A48), 96.42%
+`init__9cBlockManiPC21tUnknownBlockPoolDesci`: only the free-list loop differs. Retail keeps the block
 size in $t0 and copies it to $a1 as the loop's stride; ours uses $a1 directly, so it is one instruction shorter
 and the following registers shift. Tried: index, pointer-stepping and inline-helper loop forms, a separate
 stride local, a cached loop bound, and the order of the statements before the loop.
