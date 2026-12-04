@@ -97,7 +97,21 @@ def main():
         indent = m.group(1)
         if funcs[0][0] - ps.DELTA != start:   # leading non-function bytes stay asm
             out.append(line)
-        for addr, sym, _ in funcs:
+        # A function that branches to a label defined in the function before it can't be its own unit:
+        # the pair stays one asm segment.
+        joined = [False] * len(funcs)
+        for k in range(1, len(funcs)):
+            text = funcs[k][2]
+            used_l = set(re.findall(r"\.L[0-9A-F]+", text))
+            defined = set(re.findall(r"^(\.L[0-9A-F]+):", text, re.M))
+            joined[k] = bool(used_l - defined)
+        for k, (addr, sym, _) in enumerate(funcs):
+            if joined[k]:
+                continue
+            if k + 1 < len(funcs) and joined[k + 1]:
+                out.append(f"{indent}- [0x{addr - ps.DELTA:x}, asm]  # {sym} + {funcs[k + 1][1]}: the second "
+                           "branches into the first")
+                continue
             if len(sym) > 200:   # too long for its asm/nonmatchings file name: stays asm
                 out.append(f"{indent}- [0x{addr - ps.DELTA:x}, asm]")
                 continue
