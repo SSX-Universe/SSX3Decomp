@@ -153,6 +153,20 @@ struct TerrainCallback {
     /* 0x14 */ cAIFwdDiffCache* fwddiffcache;
 };
 
+// The nash query callback for spline tests: finds the nearest rail or spline segment hit (PSP names and layout).
+// Size 0x18.
+struct SplineCallback {
+    // Tests every rail, flex rail and spline segment node in the cell (defined in _Unknown/func_003411B8).
+    void operator()(const nash::Cell& cell) const;
+
+    /* 0x00 */ const t4Vector& intersectpos;
+    /* 0x04 */ tIntersectInfo* intersectinfo;
+    /* 0x08 */ unsigned int splinefiltermask;
+    /* 0x0C */ bool& hit;
+    /* 0x10 */ float& intersectdist;
+    /* 0x14 */ const tBoundBox& box;
+};
+
 // The nash query callback for static object tests: collects instance hits (PSP names and layout). Size 0x14.
 struct StaticObjectCallback {
     StaticObjectCallback(cWorldIntersectType& test, tIntersectInfo* info, int max, int& num, bool ridable)
