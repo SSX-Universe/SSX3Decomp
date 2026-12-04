@@ -86,3 +86,11 @@ and `TibExtMemFree(context, memory, size, alignment)` (online/sharedloginman; Bu
 B3SharedLoginExtPS2.cpp, and SSX 3 passes the name "TibExtMemAlloc" as its allocation tag). They have C linkage
 because the libraries call them by their plain names, so include/sharedlogin.h declares them inside its
 extern "C" block and the C++ definitions take that linkage.
+
+## Sony SDK names from Burnout 3
+
+Burnout 3's symbols also cover the Sony libraries. 144 unnamed functions in the SDK asm segments (0x3FD900 onward)
+took their names where at least 8 functions in a row have the same sizes (within 4 bytes) in both games, and
+every already-named function in the run agrees: libcdvd, LIBMPEG (mpeg.o, mpc.o, csc.o), Libkernl (filestub.o,
+sifrpc.o, intr.o), libg and libm. Shorter runs (4-5, e.g. liblgcodec, deci2) were left alone as likely
+coincidences.
