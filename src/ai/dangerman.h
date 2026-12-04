@@ -50,6 +50,8 @@ public:
     void DeleteTrackedDangerElemRecord(tDangerElemInfo* elem);
     void RemoveDangerVolume(tResourceID& rID);
     void AddDangerElem(const tResourceID& rID, float radius, float endDelaySecs);
+    void Update();
+    int CalcAppliedDangerLevel(int riderIndex); // retail 0x1441B8, outside ai/dangerman
     void AddAvalancheElem() { mNumActiveAvalanche++; }
     void RemoveAvalancheElem()
     {

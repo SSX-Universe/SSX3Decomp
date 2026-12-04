@@ -3,6 +3,8 @@
 #include "object/instancenode.h"
 #include "world/world.h"
 #include "world/worldcache.h"
+#include "ai/ai.h"
+#include "ai/rider.h"
 
 INCLUDE_ASM("ai/dangerman", __10cDangerManP3cAI);
 #ifdef SKIP_ASM
@@ -14,6 +16,75 @@ cDangerMan::cDangerMan(cAI* ai)
 #endif
 
 INCLUDE_ASM("ai/dangerman", Update__10cDangerMan);
+#ifdef SKIP_ASM
+// Checks one rider against the active danger zones, ages the riders' danger levels, then follows the
+// tracked danger elements: a dying one counts down, a live one tracks its instance until that goes away.
+void cDangerMan::Update()
+{
+    if (mpActiveList) {
+        int riderIndex = mRiderIndexDangerZoneCheck;
+        if (riderIndex >= mpAI->NumberOfRidersAllocated) {
+            riderIndex = 0;
+        }
+        int level = 0;
+        cRider* rider = mpAI->Riders[riderIndex];
+        tRiderDangerTrack& track = mRiderDangerTrack[riderIndex];
+        for (tDangerZoneTrack* zone = mpActiveList; zone; zone = zone->pNext) {
+            if (rider->isIntersecting(cWorld::getTheWorld()->getInstanceResource(zone->rID))) {
+                if (level < zone->level) {
+                    level = zone->level;
+                }
+            }
+        }
+        if (level) {
+            track.baseLevel = level;
+            track.expiryTicksLeft = 60;
+        }
+        track.appliedLevel = CalcAppliedDangerLevel(riderIndex);
+    }
+
+    for (int i = 0; i < 6; i++) {
+        tRiderDangerTrack& track = mRiderDangerTrack[i];
+        if (track.baseLevel) {
+            if (--track.expiryTicksLeft == 0) {
+                track.baseLevel = 0;
+                track.appliedLevel = 0;
+            }
+        }
+    }
+
+    if (mTrackedDangerElemNum) {
+        int remaining = mTrackedDangerElemNum;
+        for (int i = 0; i < 64 && remaining; i++) {
+            tDangerElemInfo* elem = &mTrackedDangerElems[i];
+            if (elem->state == keDangerElemState_Dead) {
+                continue;
+            }
+            remaining--;
+            if (elem->state == keDangerElemState_Dying) {
+                elem->endDelaySecsLeft -= 1.0f / 60.0f;
+                if (elem->endDelaySecsLeft <= 0.0f) {
+                    DeleteTrackedDangerElemRecord(elem);
+                    continue;
+                }
+            }
+            cInstanceNode* node = cWorld::getTheWorld()->getInstanceResource(elem->rID)->m_pActiveNode;
+            if (node == 0 || node->isComplete()) {
+                elem->state = keDangerElemState_Dying;
+            } else {
+                t4Vector offset = node->getRootTransform()->getOffset();
+                elem->pos.x = offset.x;
+                elem->pos.y = offset.y;
+                elem->pos.z = offset.z;
+            }
+        }
+    }
+
+    // Empty in both builds (the PSP calls cAI::getNumRiders each pass).
+    for (int i = 0; i < mpAI->NumberOfRidersAllocated; i++) {
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/dangerman", Reset__10cDangerMan);
 #ifdef SKIP_ASM
