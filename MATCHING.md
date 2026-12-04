@@ -184,7 +184,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
-| `dirtysock/tags` | 14 | 0 | 26 | 40 |
+| `dirtysock/tags` | 14 | 0 | 30 | 44 |
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
@@ -23981,14 +23981,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/_SecsToTime`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/_TimeToSecs`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/___Q24RCMP11RCMP_SYSTEM`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -27206,14 +27198,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003E95C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003EAE68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003EB190`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -30762,7 +30746,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/tags`
 
-14 matching, 0 partial, 26 not started (40 total)
+14 matching, 0 partial, 30 not started (44 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

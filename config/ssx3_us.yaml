@@ -5261,11 +5261,7 @@ segments:
       - [0x2ea4f0, c, _UnknownLib/func_003E94F0]  # needs to be sorted
       - [0x2ea590, c, _UnknownLib/func_003E9590]  # needs to be sorted
       - [0x2ea5c8, c, _UnknownLib/func_003E95C8]  # needs to be sorted
-      - [0x2ebe68, c, _UnknownLib/func_003EAE68]  # needs to be sorted
-      - [0x2ebeb8, c, _UnknownLib/_SecsToTime]  # needs to be sorted
-      - [0x2ec090, c, _UnknownLib/_TimeToSecs]  # needs to be sorted
-      - [0x2ec190, c, _UnknownLib/func_003EB190]  # needs to be sorted
-      - [0x2ec198, c, dirtysock/tags]
+      - [0x2ebe68, c, dirtysock/tags]
       - [0x2eef50, c, _UnknownLib/func_003EDF50]  # needs to be sorted
       - [0x2ef028, c, dirtysock/displist]
       - [0x2ef778, asm, dirtysock/lobbyhasher]

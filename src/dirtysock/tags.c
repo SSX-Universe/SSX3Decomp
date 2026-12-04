@@ -2,6 +2,14 @@
 #include "dirtysock/tags.h"
 #include <string.h>
 
+INCLUDE_ASM("dirtysock/tags", _ParseNumber);
+
+INCLUDE_ASM("dirtysock/tags", _SecsToTime);
+
+INCLUDE_ASM("dirtysock/tags", _TimeToSecs);
+
+INCLUDE_ASM("dirtysock/tags", func_003EB190);
+
 //100%
 //https://decomp.me/scratch/fZ4tu
 INCLUDE_ASM("dirtysock/tags", _TagFieldNametag);

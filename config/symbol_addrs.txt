@@ -10408,6 +10408,7 @@ ProtoPingDestroy = 0x003E73E0; //type:func
 ProtoPingRequestServer = 0x003E7450; //type:func
 ProtoPingResponseCB = 0x003E74E8; //type:func
 ProtoPingResponse = 0x003E7500; //type:func
+_ParseNumber = 0x003EAE68; //type:func
 _SecsToTime = 0x003EAEB8; //type:func
 _TimeToSecs = 0x003EB090; //type:func
 _TagFieldNametag = 0x003eb198;
