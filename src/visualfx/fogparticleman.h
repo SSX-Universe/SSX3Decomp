@@ -6,6 +6,12 @@
 
 struct tParticleInstanceRecord;
 
+// One fog sphere to draw, sorted by depth (PSP names). Size 0x8.
+struct tFogSortKey {
+    /* 0x0 */ int mIdx;
+    /* 0x4 */ int miZ;
+};
+
 // The fog particle manager's platform-independent base (PSP name; July 17 has _$_15cFogParticleMan). Its vtable
 // pointer follows miNumSphere at 0x4.
 class cFogParticleMan {
@@ -14,7 +20,12 @@ public:
     virtual ~cFogParticleMan();
     // Slot 2 (PSP name, from cPSPFogParticleMan's override).
     virtual void addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes);
+    virtual void platformrender(); // slot 3 (PSP name)
     void render(); // PSP name
+    // Orders two sort keys by depth, farthest first (PSP name; qsort's compare function).
+    static int _FogSortFuc(const void* a, const void* b);
+
+    static tFogSortKey mSortKey[128]; // PSP name
 
     /* 0x0 */ int miNumSphere;
 };

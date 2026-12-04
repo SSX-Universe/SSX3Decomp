@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002DC168", func_002DC168);
+INCLUDE_ASM("_Unknown/func_002DC168", _FogSortFuc__15cFogParticleManPCvT1);
