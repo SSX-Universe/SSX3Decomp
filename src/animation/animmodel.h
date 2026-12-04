@@ -17,10 +17,10 @@ inline void tquat::setAxisAngle(const t4Vector& axis, float angle)
     float s;
     float c;
     EA::Math::fSinCos(angle * 0.5f, s, c);
+    w = c;
     x = s * axis.x;
     y = s * axis.y;
     z = s * axis.z;
-    w = c;
 }
 
 // Turns the quaternion by angle about axis (PSP tquat::rotate, which asserts axis.w == 0 first).
