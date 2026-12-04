@@ -26,10 +26,11 @@ struct malloc_state {
     /* 0x354 */ int n_mmaps_max;
     /* 0x358 */ int max_n_mmaps;
     /* 0x35C */ unsigned int pagesize;
-    /* 0x360 */ unsigned int morecore_properties; // bit 0: MORECORE isn't contiguous
+    /* 0x360 */ unsigned int morecore_properties; // bit 0: MORECORE is contiguous (MORECORE_CONTIGUOUS_BIT)
     /* 0x364 */ int mmapped_mem;
     /* 0x368 */ int sbrked_mem;
-    /* 0x36C */ char Unknown36C[0x8];
+    /* 0x36C */ int max_sbrked_mem;
+    /* 0x370 */ int max_mmapped_mem; // unused (no mmap); named by its place in dlmalloc 2.7's malloc_state
     /* 0x374 */ int max_total_mem;
 };
 
@@ -70,6 +71,8 @@ public:
     bool isBlock(void* ptr); // whether the pointer lies inside the heap
     void dlfree(void* ptr);
     // Gives memory above the top chunk's first pad bytes back to the heap; returns 1 if any was released.
+    // Gets more memory from dlmorecore for a request of nb bytes that the heap can't satisfy.
+    void* sYSMALLOc(unsigned int nb, malloc_state* av);
     int sYSTRIm(unsigned int pad, malloc_state* av);
     void malloc_consolidate(malloc_state* av);
     // Moves the top of the used heap, like sbrk.
