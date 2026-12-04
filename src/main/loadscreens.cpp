@@ -707,10 +707,55 @@ void cFELoadScreen::loadTexture(int kind)
 #endif
 
 INCLUDE_ASM("main/loadscreens", gainFocus__13cFELoadScreen);
+#ifdef SKIP_ASM
+void cFELoadScreen::gainFocus()
+{
+    cGraphicsMan::TheGraphicsMan->UploadTextures();
+    SSXApp->startFELoad();
+    // Stored through a reference, as in cGameLoadScreen::gainFocus.
+    int& fogEnable = cDepthFog::m_Enable;
+    fogEnable = false;
+    cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+    cAudioInterface::bxAudio()->func_0028F768();
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", purge__13cFELoadScreen);
+#ifdef SKIP_ASM
+void cFELoadScreen::purge()
+{
+    cGraphicsMan::TheGraphicsMan->FlushRenderer();
+    if (SplashTexID >= 0)
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(SplashTexID);
+    delete mEngine;
+    for (int i = 0; i < 2; i++) {
+        if (mTexID[i])
+            cGraphicsMan::TheGraphicsMan->RemoveTexture(mTexID[i]);
+    }
+    func_0036A020(cGraphicsMan::TheGraphicsMan);
+    cAudioInterface::bxAudio()->func_0028FA98(1.0f);
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", render__13cFELoadScreen);
+#ifdef SKIP_ASM
+bool cFELoadScreen::render()
+{
+    if (!cGraphicsMan::TheGraphicsMan->IsRenderReady())
+        return false;
+    if (!drawFade())
+        mEngine->render2D();
+    cGraphicsMan::TheGraphicsMan->DrawFrame();
+    return true;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", update__13cFELoadScreen);
+#ifdef SKIP_ASM
+void cFELoadScreen::update()
+{
+    mEngine->update();
+    static_cast<cUnknownFadeScreen47D818*>(static_cast<cFadeScreen*>(this))->cUnknownFadeScreen47D818::update();
+}
+#endif
 
