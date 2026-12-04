@@ -10367,6 +10367,7 @@ BIG_debuginfo = 0x003E2610; //type:func
 BIG_locateentryz = 0x003E2768; //type:func
 REAL_restore = 0x003E49B8; //type:func
 REAL_exit = 0x003E4A10; //type:func
+REAL_addexit = 0x003E4A30; //type:func
 TIMER_waitticks = 0x003E4FB0; //type:func
 TIMER_getfrequency = 0x003E5008; //type:func
 func_003E5288__Fv = 0x003E5288; //type:func

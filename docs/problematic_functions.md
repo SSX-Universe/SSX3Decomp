@@ -1707,3 +1707,4 @@ chained assignment in both directions.
 | dirtysock/dirtyelf | `_DirtyElfRelocateSection` | 90.5% | equivalent | Same R_MIPS_32/26/HI16/LO16 handling, import remap and HI16 queue (31 entries). Register allocation and the placement of the loop increments differ. One try |
 | dirtysock/dirtydnas | `DirtyDnasStart` | 88.0% | equivalent | Same call. Retail loads `%hi(_DirtyDnasRelInit)` into v0 and the pointer into v1; ours swaps them |
 | dirtysock/dirtydnas | `DirtyDnasExecute` | 98.5% | equivalent | Same loop and calls. Same v0/v1 swap as `DirtyDnasStart`, and s1/s2 are swapped for the callback and the constant 1 |
+| realcore/system/cmn/realexit | `REAL_addexit` | 45.1% | equivalent | Same two searches of the 64-entry exit table. Retail peels the first slot of the free-slot search and indexes `D_00450C78[i]` on each pass; ours walks a pointer. Tried a peeled first slot (54.6%) and a while loop (44.1%) |

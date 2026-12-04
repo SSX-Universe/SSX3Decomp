@@ -5150,9 +5150,7 @@ segments:
       - [0x2e5648, c, _UnknownLib/func_003E4648]  # needs to be sorted
       - [0x2e58d8, c, _UnknownLib/func_003E48D8]  # needs to be sorted
       - [0x2e5968, c, _UnknownLib/func_003E4968]  # needs to be sorted
-      - [0x2e59b8, c, _UnknownLib/REAL_restore]  # needs to be sorted
-      - [0x2e5a10, c, _UnknownLib/REAL_exit]  # needs to be sorted
-      - [0x2e5a30, c, _UnknownLib/func_003E4A30]  # needs to be sorted
+      - [0x2e59b8, cpp, realcore/system/cmn/realexit]
       - [0x2e5aa0, c, _UnknownLib/func_003E4AA0]  # needs to be sorted
       - [0x2e5af0, c, _UnknownLib/func_003E4AF0]  # needs to be sorted
       - [0x2e5d68, c, _UnknownLib/func_003E4D68]  # needs to be sorted
@@ -5179,8 +5177,7 @@ segments:
       - [0x2e65e0, c, _UnknownLib/func_003E55E0]  # needs to be sorted
       - [0x2e6678, c, _UnknownLib/func_003E5678]  # needs to be sorted
       - [0x2e6698, cpp, realcore/system/cmn/mutex2]
-      - [0x2e67d0, c, _UnknownLib/SYNCTASK_init]  # needs to be sorted
-      - [0x2e67f8, cpp, realcore/system/cmn/systask]
+      - [0x2e67d0, cpp, realcore/system/cmn/systask]
       - [0x2e6a10, c, _UnknownLib/func_003E5A10]  # needs to be sorted
       - [0x2e6a78, cpp, _UnknownLib/PRINT_movedevice]  # needs to be sorted
       - [0x2e6aa8, cpp, _UnknownLib/PRINT_movechannel]  # needs to be sorted
@@ -5288,22 +5285,11 @@ segments:
       - [0x2f43b0, asm, dirtysock/cryptssc2]
       - [0x2f4860, asm, dirtysock/protoname-e]
       - [0x2f4b18, c, dirtysock/netconnps2]
-      - [0x2f5198, c, _UnknownLib/NetConnElapsed]  # needs to be sorted
-      - [0x2f51b8, c, _UnknownLib/NetConnSleep]  # needs to be sorted
       - [0x2f5210, c, dirtysock/netconn]
       - [0x2f5330, c, dirtysock/dirtylibps2]
       - [0x2f53d0, c, _UnknownLib/func_003F43D0]  # needs to be sorted
       - [0x2f5410, asm, dirtysock/rpc-e]
-      - [0x2f6478, c, _UnknownLib/ProtoAriesCreate]  # needs to be sorted
-      - [0x2f65b8, c, _UnknownLib/ProtoAriesDestroy]  # needs to be sorted
-      - [0x2f6638, c, _UnknownLib/ProtoAriesListen]  # needs to be sorted
-      - [0x2f6738, c, _UnknownLib/ProtoAriesUnlisten]  # needs to be sorted
-      - [0x2f67c8, c, _UnknownLib/ProtoAriesStatus]  # needs to be sorted
-      - [0x2f6908, cpp, _Unknown/func_003F5908]  # needs to be sorted
-      - [0x2f6910, c, _UnknownLib/ProtoAriesSend]  # needs to be sorted
-      - [0x2f6a50, c, _UnknownLib/ProtoAriesRecvCB]  # needs to be sorted
-      - [0x2f6a70, c, _UnknownLib/ProtoAriesPeek]  # needs to be sorted
-      - [0x2f6c38, c, _UnknownLib/ProtoAriesRecv]  # needs to be sorted
+      - [0x2f6478, c, dirtysock/protoaries-e]
       - [0x2f6d88, c, _UnknownLib/func_003F5D88]  # needs to be sorted
       - [0x2f6da8, c, _UnknownLib/func_003F5DA8]  # needs to be sorted
       - [0x2f6e90, c, _UnknownLib/func_003F5E90]  # needs to be sorted

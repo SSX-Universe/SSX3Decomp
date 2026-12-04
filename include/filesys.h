@@ -58,6 +58,7 @@ int BXFILE_size(const char* name);
 
 // Loads a packed file into the caller's buffer of the given size.
 char* FILE_loadpackat(const char* name, void* buffer, int size);
+char* FILE_loadpackatz(const char* name, void* buffer, int size);
 
 // Opens a file and stores its handle in *handle (the game passes 1 and 100 as the middle arguments).
 // Returns non-zero on success.
