@@ -14,3 +14,22 @@ void SNDSYS_add100hzclient(SNDSERVERCLIENT client)
 #endif
 
 INCLUDE_ASM("snd/cmn/sclnt100", SNDSYS_remove100hzclient);
+#ifdef SKIP_ASM
+void SNDSYS_remove100hzclient(SNDSERVERCLIENT client)
+{
+    int i;
+    if (D_0050A8E8.installed) {
+        SNDSYS_entercritical();
+        for (i = 0; i < D_0050A8E8.numserverclients100hz; i++) {
+            if (D_0050A8E8.serverclient100hz[i] == client) {
+                D_0050A8E8.numserverclients100hz--;
+                for (; i < D_0050A8E8.numserverclients100hz; i++) {
+                    D_0050A8E8.serverclient100hz[i] = D_0050A8E8.serverclient100hz[i + 1];
+                }
+                break;
+            }
+        }
+        SNDSYS_leavecritical();
+    }
+}
+#endif

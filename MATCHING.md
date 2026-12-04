@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,438 | 62.47% |
+| Matching | 9,441 | 62.49% |
 | Partial | 358 | 2.37% |
-| Not started | 5,311 | 35.16% |
+| Not started | 5,308 | 35.14% |
 | **Total** | **15,107** | |
 
-Code matched: 1,695,404 of 3,333,300 bytes (50.86%).
+Code matched: 1,695,700 of 3,333,300 bytes (50.87%).
 
 ## Per-file summary
 
@@ -364,6 +364,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
+| `snd/cmn/spktplay` | 3 | 0 | 6 | 9 |
 | `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/ps2lensfx` | 3 | 0 | 1 | 4 |
@@ -383,6 +384,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/mutex2` | 2 | 0 | 2 | 4 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
+| `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sserver` | 2 | 0 | 0 | 2 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `sound/controller` | 2 | 0 | 0 | 2 |
@@ -1932,9 +1934,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shplongname` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
-| `snd/cmn/sclnt100` | 1 | 0 | 1 | 2 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
-| `snd/cmn/spktplay` | 1 | 0 | 8 | 9 |
 | `snd/cmn/sstovrhd` | 1 | 0 | 1 | 2 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
@@ -36469,11 +36469,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sclnt100`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDSYS_add100hzclient` | Matching | 100.00% | 56 |
+| `SNDSYS_remove100hzclient` | Matching | 98.21% | 224 |
 
 ### `snd/cmn/smasterv`
 
@@ -36509,11 +36510,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/spktplay`
 
-1 matching, 0 partial, 8 not started (9 total)
+3 matching, 0 partial, 6 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDPKTPLAY_overhead` | Matching | 100.00% | 48 |
+| `func_003C6CC0` | Matching | 100.00% | 32 |
+| `func_003C6C98` | Matching | 90.00% | 40 |
 
 ### `snd/cmn/splysdef`
 

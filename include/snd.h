@@ -114,6 +114,10 @@ void SNDplaysetdef(SNDPLAYOPTS* opts);
 int func_003BA6E8(int handle); // negative once the sound has finished (SNDover)
 int SNDover(int handle);
 int SNDPKTPLAY_overhead(int channels);
+// Unnamed packet-player queries (the PS2's SND 8 has more of them than the PSP's): a channel's total plus
+// outstanding frames, and its outstanding frames.
+int func_003C6C98(int chan);
+int func_003C6CC0(int chan);
 int SNDSTRM_overheadtap(int taps, int channels);
 void SND3dpos(int handle, int azimuth, int elevation);
 void SNDautovol(int handle, int fadeTime, int volume);
