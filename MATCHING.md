@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,307 | 61.61% |
+| Matching | 9,308 | 61.61% |
 | Partial | 340 | 2.25% |
-| Not started | 5,460 | 36.14% |
+| Not started | 5,459 | 36.14% |
 | **Total** | **15,107** | |
 
-Code matched: 1,661,044 of 3,330,616 bytes (49.87%).
+Code matched: 1,661,852 of 3,330,616 bytes (49.90%).
 
 ## Per-file summary
 
@@ -42,7 +42,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
-| `sound/musicsys` | 80 | 1 | 4 | 85 |
+| `sound/musicsys` | 81 | 1 | 3 | 85 |
 | `render/ps2graphicsman` | 70 | 10 | 50 | 130 |
 | `sound/ssxAudio` | 77 | 3 | 3 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
@@ -32061,7 +32061,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/musicsys`
 
-80 matching, 1 partial, 4 not started (85 total)
+81 matching, 1 partial, 3 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32100,6 +32100,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownMusicStream::~tUnknownMusicStream(void)` | Matching | 99.97% | 160 |
 | `tUnknownMusicStream::func_002B24C0` | Matching | 99.94% | 64 |
 | `cMusicSys::func_002B43D8` | Matching | 99.74% | 152 |
+| `tUnknownMusicStream::tUnknownMusicStream(char const *, char const *, cSongConfiguration *, cMonitor *, signed char, float *, int, int)` | Matching | 99.45% | 808 |
 | `tUnknownMusicStream::func_002B21E0(int)` | Matching | 99.12% | 520 |
 | `cMusicSys::func_002B44D8` | Matching | 98.85% | 104 |
 | `cMusicSys::func_002B41E8(int, int)` | Matching | 98.08% | 208 |
