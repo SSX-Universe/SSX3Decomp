@@ -12,6 +12,23 @@
 #include "main/game.h"
 #include "main/sectionman.h"
 
+#include "argb.h"
+#include "worldpainter/worldpainterlayer.h"
+#include "cfm_sav.h"
+
+#ifdef SKIP_ASM
+// The path editor's colours (PSP names; the PSP's kPEEventColors has 21 entries, the PS2's 3).
+static tRGB kColorAIFocus = tRGB(1.0f, 0.0f, 0.5f);
+static tRGB kColorAINoFocus = tRGB(0.5f, 0.0f, 0.0f);
+static tRGB kColorTrackFocus = tRGB(0.0f, 0.5f, 1.0f);
+static tRGB kColorTrackNoFocus = tRGB(0.0f, 0.0f, 0.5f);
+static tRGB kPEEventColors[3] = { tRGB(1.0f, 1.0f, 1.0f), tRGB(0.5f, 0.5f, 0.5f), tRGB(0.8f, 0.3f, 0.8f) };
+
+// The unit's own file static: a region type with every bit set (layer 0xFF, id 0xFFFFFF), the same as
+// animation/gameanimmap's. No source name; a descriptive placeholder (docs/unnamed_symbols.md).
+static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
+#endif
+
 INCLUDE_ASM("path/pathsys", getProximity__C5cPathRC8t4Vector);
 #ifdef SKIP_ASM
 float cPath::getProximity(const t4Vector& position) const
@@ -590,6 +607,10 @@ void* func_0026BAA8(void* first, ...)
 #endif
 
 INCLUDE_ASM("path/pathsys", func_0026BAE8);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from cfm_sav.h's colours, the path editor's colours and the region
+// type above. Its symbol and its $I stub (func_0026C438) get these names through config/static_inits.txt.
+#endif
 
 INCLUDE_ASM("path/pathsys", getStart__C5cPath);
 #ifdef SKIP_ASM
@@ -653,3 +674,6 @@ float cTrackPath::getBaseDistanceLeft() const
 #endif
 
 INCLUDE_ASM("path/pathsys", func_0026C438);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif

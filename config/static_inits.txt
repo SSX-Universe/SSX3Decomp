@@ -16,3 +16,4 @@ main/visualeffectsmenu func_0024E8D8 func_002501A8 func_002501C8
 worldpainter/worldpainterlayer func_002BAFB0 func_002BB0E0 -
 animation/gameanimmap func_003150F8 func_00315A00 -
 camera/trigger/triggeralgorithms func_00175A20 func_00176A28 func_00176A48
+path/pathsys func_0026BAE8 func_0026C438 -
