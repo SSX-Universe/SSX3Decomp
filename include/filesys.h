@@ -29,6 +29,13 @@ void* FILE_loadz(const char* name, int memFlags);
 char* FILE_loadpack(const char* name, int memFlags);
 char* FILE_loadpackz(const char* name, int memFlags);
 
+// Queues an open; returns the operation's handle (0 on failure). userdata goes to the operation's callback.
+int FILESYS_open(const char* name, int mode, int priority, void* userdata);
+// Finishes an operation and returns its result (for an open, the file handle).
+int FILESYS_completeop(int op);
+// Sets the function called when an operation finishes: callback(op, result, userdata).
+int FILESYS_callbackop(int op, void (*callback)(int, int, void*));
+
 // Fills in *info for a file without going through the async queue. Returns 1 when the file was found.
 int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info);
 

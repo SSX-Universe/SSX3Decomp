@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,387 | 62.14% |
-| Partial | 355 | 2.35% |
-| Not started | 5,365 | 35.51% |
+| Matching | 9,399 | 62.22% |
+| Partial | 356 | 2.36% |
+| Not started | 5,352 | 35.43% |
 | **Total** | **15,107** | |
 
-Code matched: 1,692,372 of 3,333,300 bytes (50.77%).
+Code matched: 1,693,092 of 3,333,300 bytes (50.79%).
 
 ## Per-file summary
 
@@ -353,6 +353,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
+| `realcore/file/cmn/hlafile` | 3 | 0 | 17 | 20 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -1891,6 +1892,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/t2Vector_ctor_0021CB70` | 1 | 0 | 0 | 1 |
 | `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/closecallback` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/filterchunk` | 0 | 1 | 0 | 1 |
+| `_UnknownLib/freerequest` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/inbetween` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/locaterequest_003DFDD0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/opencallback` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/validatehandle` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `animation/dcmpmain` | 1 | 0 | 0 | 1 |
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
@@ -24009,15 +24020,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/SNDPKTPLAYI_overhead`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPKTPLAYI_overhead(int)` | Matching | 75.00% | 16 |
 
 ### `_UnknownLib/SNDPLATFORM_packetoverhead`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPLATFORM_packetoverhead()` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/SNDPLATFORM_packetplaycreate`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPLATFORM_packetplaycreate(int, void*)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/SYNCTASK_init`
 
@@ -24045,7 +24068,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/closecallback`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `closecallback(int, int, void*)` | Matching | 95.45% | 88 |
 
 ### `_UnknownLib/decbufferusage`
 
@@ -24053,7 +24080,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/filterchunk`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `filterchunk(STREAMHEADERtag*, STREAMCHUNKHDR*)` | Partial | 87.44% | 72 |
 
 ### `_UnknownLib/freehandle`
 
@@ -24065,7 +24096,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/freerequest`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 112 |
 
 ### `_UnknownLib/func_003B11F0`
 
@@ -28057,15 +28092,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/inbetween`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `inbetween(char *, char *, char *)` | Matching | 100.00% | 64 |
 
 ### `_UnknownLib/locaterequest_003DFDD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `locaterequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 72 |
 
 ### `_UnknownLib/opencallback`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `opencallback(int, int, void*)` | Matching | 93.75% | 64 |
 
 ### `_UnknownLib/output_number`
 
@@ -28105,7 +28152,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/validatehandle`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `validatehandle(int, STREAMHEADERtag**, TAPSTRUCTtag**)` | Matching | 100.00% | 56 |
 
 ### `ai/ai`
 
@@ -35035,7 +35086,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/hlafile`
 
-0 matching, 0 partial, 20 not started (20 total)
+3 matching, 0 partial, 17 not started (20 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `newrequestid(REQUESTSTRUCTtag*)` | Matching | 97.92% | 48 |
+| `queuefetch(REQUESTQUEUE*)` | Matching | 95.77% | 104 |
+| `locaterequest(int)` | Matching | 94.00% | 80 |
 
 ### `realcore/file/cmn/hlsfile`
 

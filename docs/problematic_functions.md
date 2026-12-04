@@ -1660,3 +1660,4 @@ chained assignment in both directions.
 - **Tried:** element minus rider with the radius squared first, last or inline (98.19%), rider minus element (98.30%,
   kept), negated rider minus element (95.52%), squares named per axis (96.14%), a pointer to the element position
   (98.19%), a `t3Vector` difference (79.31%), and re-fetching the position in the loop (75.32%).
+| _UnknownLib/filterchunk | `filterchunk__FP15STREAMHEADERtagP14STREAMCHUNKHDR` | 87.44% | equivalent | Same loads, compare and returns. Retail loads stream->filters into v1 and puts the chunk->type load in the blez delay slot; ours loads chunk->type before the blez. Tried: indexing stream->filter[i] (84.28%), a do/while with an explicit filters > 0 guard (81.39%), a filter pointer set inside the loop (84.28%) |
