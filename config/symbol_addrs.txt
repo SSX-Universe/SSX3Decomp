@@ -1134,6 +1134,7 @@ func_00155AB0__22cBEAggressionInterfaceii = 0x00155AB0; //type:func
 getAggression__22cBEAggressionInterfaceii = 0x00155B50; //type:func
 applyAggression__22cBEAggressionInterfaceii15eBEAggBehaviors = 0x00155BF0; //type:func
 regressAggression__22cBEAggressionInterface = 0x00155E58; //type:func
+gotoNextState__8cBEState = 0x001562B8; //type:func
 getState__16cBEPostRaceState9eBE_State = 0x00156338; //type:func
 getInterface__16cBEPostRaceState13eBE_Interface = 0x00156390; //type:func
 onExit__16cBEPostRaceState = 0x001564B0; //type:func
