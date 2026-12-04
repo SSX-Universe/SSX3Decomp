@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,547 | 63.20% |
+| Matching | 9,549 | 63.21% |
 | Partial | 378 | 2.50% |
-| Not started | 5,182 | 34.30% |
+| Not started | 5,180 | 34.29% |
 | **Total** | **15,107** | |
 
-Code matched: 1,700,212 of 3,333,484 bytes (51.00%).
+Code matched: 1,700,268 of 3,333,484 bytes (51.01%).
 
 ## Per-file summary
 
@@ -381,6 +381,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestatepre` | 2 | 0 | 0 | 2 |
 | `be/bestaterace` | 2 | 0 | 0 | 2 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
+| `dirtysock/dirtyelf` | 2 | 0 | 8 | 10 |
 | `dirtysock/netconn` | 2 | 0 | 1 | 3 |
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
@@ -27596,66 +27597,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003FCFD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD0D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD100`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD128`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD150`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD1D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD1F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD210`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD2B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD2F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD558`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD660`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD6E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD758`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003FD810`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_0042D320`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -30369,6 +30310,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `dirtysock/cryptssc2`
 
 0 matching, 0 partial, 4 not started (4 total)
+
+### `dirtysock/dirtydnas`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `dirtysock/dirtyelf`
+
+2 matching, 0 partial, 8 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `_DirtyElfValidateHeader` | Matching | 100.00% | 24 |
+| `_DirtyElfGetSectionByNum` | Matching | 87.50% | 32 |
 
 ### `dirtysock/dirtylibps2`
 

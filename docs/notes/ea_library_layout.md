@@ -94,3 +94,13 @@ took their names where at least 8 functions in a row have the same sizes (within
 every already-named function in the run agrees: libcdvd, LIBMPEG (mpeg.o, mpc.o, csc.o), Libkernl (filestub.o,
 sifrpc.o, intr.o), libg and libm. Shorter runs (4-5, e.g. liblgcodec, deci2) were left alone as likely
 coincidences.
+
+## DirtyDnas and DirtyElf (0x3FCFD8-0x3FD908)
+
+The DNAS authentication code is loaded as an ELF overlay. `dirtysock/dirtyelf` (0x3FD1D8-0x3FD908) is DirtySock's
+ELF loader: `_DirtyElfValidateHeader` checks the `\x7FELF` magic, the section helpers index the 0x28-byte section
+headers, and `DirtyElfParse`/`DirtyElfRelocate`/`DirtyElfGetSymbolAddrByName` follow Burnout 3's libdirtyelf in
+order and size. `DirtyElfGetSymbolAddrByIndex` is the weakest of these names (order plus its caller only).
+`dirtysock/dirtydnas` (0x3FCFD8-0x3FD1D8) starts with `DirtyDnasInit(data, size)`, which parses and relocates the
+overlay; online/dnasman calls it right after loading the file. The four functions after it call through the
+overlay's export table and don't line up with Burnout 3's newer DirtyDnas, so they keep placeholders.

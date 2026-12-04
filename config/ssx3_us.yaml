@@ -5347,21 +5347,8 @@ segments:
       - [0x2fc318, c, checksum/checksumcrc32]
       - [0x2fc5f8, c, crypt/cryptxor]
       - [0x2fc810, c, tagfile/tagfile]
-      - [0x2fdfd8, c, _UnknownLib/func_003FCFD8]  # needs to be sorted
-      - [0x2fe0d8, c, _UnknownLib/func_003FD0D8]  # needs to be sorted
-      - [0x2fe100, c, _UnknownLib/func_003FD100]  # needs to be sorted
-      - [0x2fe128, c, _UnknownLib/func_003FD128]  # needs to be sorted
-      - [0x2fe150, c, _UnknownLib/func_003FD150]  # needs to be sorted
-      - [0x2fe1d8, c, _UnknownLib/func_003FD1D8]  # needs to be sorted
-      - [0x2fe1f0, c, _UnknownLib/func_003FD1F0]  # needs to be sorted
-      - [0x2fe210, c, _UnknownLib/func_003FD210]  # needs to be sorted
-      - [0x2fe2b8, c, _UnknownLib/func_003FD2B8]  # needs to be sorted
-      - [0x2fe2f8, c, _UnknownLib/func_003FD2F8]  # needs to be sorted
-      - [0x2fe558, c, _UnknownLib/func_003FD558]  # needs to be sorted
-      - [0x2fe660, c, _UnknownLib/func_003FD660]  # needs to be sorted
-      - [0x2fe6e0, c, _UnknownLib/func_003FD6E0]  # needs to be sorted
-      - [0x2fe758, c, _UnknownLib/func_003FD758]  # needs to be sorted
-      - [0x2fe810, c, _UnknownLib/func_003FD810]  # needs to be sorted
+      - [0x2fdfd8, c, dirtysock/dirtydnas]
+      - [0x2fe1d8, c, dirtysock/dirtyelf]
       - [0x2fe908, cpp, _Unknown/func_003FD908]  # needs to be sorted
       - [0x2fe910, asm, sce/libgraph/graph001]
       - [0x2feab0, asm, sce/libgraph/graph002]

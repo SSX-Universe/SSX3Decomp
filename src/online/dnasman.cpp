@@ -125,7 +125,7 @@ void tUnknownDNASAuth::func_00256460()
         Unknown08 = 0;
         ASYNCFILE_release(Unknown18, 0, &Unknown08);
         if (Unknown04 && Unknown08 > 0) {
-            if (func_003FCFD8(Unknown04, Unknown08) >= 0) {
+            if (DirtyDnasInit(Unknown04, Unknown08) >= 0) {
                 Unknown0C = new ("AuthData", 0x4000100, 0) unsigned char[0x10000];
                 Unknown18 = ASYNCFILE_loadat("CONFIG.DAT", Unknown0C, 0x10000);
                 Unknown00 = 2;

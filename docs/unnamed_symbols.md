@@ -811,3 +811,6 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
   (trivial returns and wrappers, e.g. `func_003B1270` = `func_003B1300(1)`, `func_003C42D8` passes a fifth
   argument of 10 to `func_003C4788`). Their callees' signatures are declared locally as `int f();` until the
   real names and types are known; name them from the PSP SND/realcore map or July 17 when their files are placed.
+- DirtyDnas exports (2026-12-05): `func_003FD0D8`, `func_003FD100`, `func_003FD128` and `func_003FD150` in
+  dirtysock/dirtydnas call through the DNAS overlay's export table (set up by `DirtyDnasInit`). Name them from
+  what online/dnasman passes to them; Burnout 3's DirtyDnas is a newer version with a different order.
