@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,386 | 62.13% |
+| Matching | 9,387 | 62.14% |
 | Partial | 354 | 2.34% |
-| Not started | 5,367 | 35.53% |
+| Not started | 5,366 | 35.52% |
 | **Total** | **15,107** | |
 
-Code matched: 1,691,836 of 3,330,684 bytes (50.80%).
+Code matched: 1,692,372 of 3,330,684 bytes (50.81%).
 
 ## Per-file summary
 
@@ -1120,6 +1120,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DEB80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEDE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DEE10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF028` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF378` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF3B8` | 1 | 0 | 0 | 1 |
@@ -10372,7 +10373,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DEE10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEPopupScreenPos::onCreateScreen` | Matching | 99.18% | 536 |
 
 ### `_Unknown/func_001DF028`
 
