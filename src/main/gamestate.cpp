@@ -54,7 +54,7 @@ void cGameState::onWidgetEvent(cUIThing *, unsigned int) {}
 
 INCLUDE_ASM("main/gamestate", _$_11cGFEndState);
 #ifdef SKIP_ASM
-cGFEndState::~cGFEndState() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("main/gamestate", __11cGFEndState);
@@ -64,17 +64,17 @@ INCLUDE_ASM("main/gamestate", __11cGFEndState);
 
 INCLUDE_ASM("main/gamestate", _$_15cGFEndWaitState);
 #ifdef SKIP_ASM
-cGFEndWaitState::~cGFEndWaitState() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("main/gamestate", _$_18cGFFinishlineState);
 #ifdef SKIP_ASM
-cGFFinishlineState::~cGFFinishlineState() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("main/gamestate", _$_21cGFTransportWaitState);
 #ifdef SKIP_ASM
-cGFTransportWaitState::~cGFTransportWaitState() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("main/gamestate", __21cGFTransportWaitState);
@@ -84,14 +84,12 @@ INCLUDE_ASM("main/gamestate", __21cGFTransportWaitState);
 
 INCLUDE_ASM("main/gamestate", _$_18cGFEventStartState);
 #ifdef SKIP_ASM
-cGFEventStartState::~cGFEventStartState() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("main/gamestate", _$_12cGFGateState);
 #ifdef SKIP_ASM
-cGFGateState::~cGFGateState()
-{
-}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("main/gamestate", __12cGFGateState);
@@ -101,7 +99,7 @@ INCLUDE_ASM("main/gamestate", __12cGFGateState);
 
 INCLUDE_ASM("main/gamestate", _$_14cGFRidingState);
 #ifdef SKIP_ASM
-cGFRidingState::~cGFRidingState() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("main/gamestate", __14cGFRidingState);
@@ -111,7 +109,7 @@ INCLUDE_ASM("main/gamestate", __14cGFRidingState);
 
 INCLUDE_ASM("main/gamestate", _$_18cGFTrackStartState);
 #ifdef SKIP_ASM
-cGFTrackStartState::~cGFTrackStartState() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("main/gamestate", _$_16cGFNextHeatState);

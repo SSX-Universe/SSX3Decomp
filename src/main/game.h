@@ -198,7 +198,7 @@ public:
     void preUpdateOnline(); // PSP name
     void loadTrack(); // PSP name
     cGame();
-    virtual ~cGame();
+    virtual ~cGame() {}
     // cAppModule's slots, in the retail vtable's order (0x0047D110).
     virtual void load();
     virtual void purge();
