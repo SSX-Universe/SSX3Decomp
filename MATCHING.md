@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,351 | 61.90% |
+| Matching | 9,352 | 61.91% |
 | Partial | 345 | 2.28% |
-| Not started | 5,411 | 35.82% |
+| Not started | 5,410 | 35.81% |
 | **Total** | **15,107** | |
 
-Code matched: 1,677,764 of 3,330,616 bytes (50.37%).
+Code matched: 1,678,140 of 3,330,616 bytes (50.39%).
 
 ## Per-file summary
 
@@ -1193,6 +1193,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E1548` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E92A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F10F8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001F1338` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F3188` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001F36C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F36D8` | 1 | 0 | 0 | 1 |
@@ -11662,7 +11663,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001F1338`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVStateHUD1P::renderQuad(t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 98.91% | 376 |
 
 ### `_Unknown/func_001F14B0`
 
