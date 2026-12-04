@@ -25,6 +25,8 @@ public:
     void func_001DA510(int index, unsigned int stringID, int object); // an option line and its button picture
     void func_001DA528(int numOptions);
     void func_001DA530(int index, unsigned int stringID); // a line of the description
+    // Empties the screen name, description, bottom text and options (PSP name; the body clears those members).
+    void clear();
 
     /* 0x048 */ int miNumOptions;
     /* 0x04C */ int miReleasedCount;
@@ -39,7 +41,10 @@ public:
     /* 0x0B0 */ cUIText* mpBottom;
     /* 0x0B4 */ cUIText* mpOptions[7];
     /* 0x0D0 */ cUIIcon* mpObject[9];
-    /* 0x0F4 */ char Unknown0F4[0x4C]; // size 0x140 (the allocation)
+    // PSP name and count; the element type is inferred. The PSP element is t3Vector (class 0x148), but the PS2
+    // allocation is 0x140, so the seven elements (built with an empty constructor) are at most 10 bytes each.
+    /* 0x0F4 */ t2Vector mtObjectInitialPos[7];
+    /* 0x12C */ char Unknown12C[0x14]; // not used by any decompiled code yet; size 0x140
 };
 
 #endif /* FE_FESTATENETHELPPOPUP_H */

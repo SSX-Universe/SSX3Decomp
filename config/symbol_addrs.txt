@@ -3163,6 +3163,7 @@ onInputBegin__20cFEStateNetHelpPopupP8cUIInput = 0x001D9F30; //type:func
 onWidgetCreate__20cFEStateNetHelpPopupP8cUIThing = 0x001D9F38; //type:func
 onGainTransition__20cFEStateNetHelpPopupb = 0x001DA238; //type:func
 onWidgetEvent__20cFEStateNetHelpPopupP8cUIThingUi = 0x001DA478; //type:func
+clear__20cFEStateNetHelpPopup = 0x001DA4A8; //type:func
 func_001DA510__20cFEStateNetHelpPopupiUii = 0x001DA510; //type:func
 func_001DA528__20cFEStateNetHelpPopupi = 0x001DA528; //type:func
 func_001DA530__20cFEStateNetHelpPopupiUi = 0x001DA530; //type:func
