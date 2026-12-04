@@ -25,6 +25,39 @@
 #include "camera/camera.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "cfm_sav.h"
+#include "worldpainter/worldpainterquery.h"
+#include "camera/camera.h"
+#include "camera/cameracontroller.h"
+
+#ifdef SKIP_ASM
+// The world-to-camera axis swap that camera/camera's updateCamMat functions start from (unnamed; see
+// docs/unnamed_symbols.md).
+t4Matrix D_004C53A0(0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+
+// Sets up camera.cpp's shake table before main (PSP name and type).
+struct cCamShakeValuesTableStaticInitializer {
+    cCamShakeValuesTableStaticInitializer() { func_0015E2A8(); }
+};
+static cCamShakeValuesTableStaticInitializer camShakeValuesTableStaticInitializer;
+
+// The unit's own file static: a region type with every bit set (layer 0xFF, id 0xFFFFFF), the same as
+// animation/gameanimmap's. No source name; a descriptive placeholder (docs/unnamed_symbols.md).
+static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
+
+eCamAlgoType cChaseCameraController::persistentPlayerChoiceType[2];
+
+// Sets both views' remembered chase camera to the default (PSP type; the variable's name isn't in the debug
+// info, see docs/unnamed_symbols.md).
+struct cPersistentTypeInitializer {
+    cPersistentTypeInitializer()
+    {
+        cChaseCameraController::persistentPlayerChoiceType[0] = CAMERA_ALGORITHM_CHASE_DEFAULT_3;
+        cChaseCameraController::persistentPlayerChoiceType[1] = CAMERA_ALGORITHM_CHASE_DEFAULT_3;
+    }
+};
+static cPersistentTypeInitializer persistentTypeInitializer;
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", __15cChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -1335,6 +1368,11 @@ void* func_001673B8(void* result, ...)
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", func_001673F8);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from the statics at the top of this file, cfm_sav.h's colours and
+// worldpainterquery.h's region types. Its symbol and its $I stub (func_00168298) get these names through
+// config/static_inits.txt.
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", getDefaultProportionFactor__10cPIDFilter);
 #ifdef SKIP_ASM
@@ -1791,3 +1829,6 @@ void cLookAtChaseAlgorithm::verify()
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", func_00168298);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
+#endif

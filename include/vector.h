@@ -713,6 +713,28 @@ struct tBoundBox {
 // that four t4Vectors would need.
 struct __attribute__((aligned(16))) t4Matrix {
     t4Matrix() {} // empty, like t4Vector's: arrays of matrices run a constructor loop
+    // PSP name (t4Matrix::t4Matrix(float x16)): the arguments fill the matrix a column at a time, the order of the
+    // PSP constructor's stores.
+    t4Matrix(float m00, float m10, float m20, float m30, float m01, float m11, float m21, float m31, float m02,
+             float m12, float m22, float m32, float m03, float m13, float m23, float m33)
+    {
+        Unknown00[0][0] = m00;
+        Unknown00[1][0] = m10;
+        Unknown00[2][0] = m20;
+        Unknown00[3][0] = m30;
+        Unknown00[0][1] = m01;
+        Unknown00[1][1] = m11;
+        Unknown00[2][1] = m21;
+        Unknown00[3][1] = m31;
+        Unknown00[0][2] = m02;
+        Unknown00[1][2] = m12;
+        Unknown00[2][2] = m22;
+        Unknown00[3][2] = m32;
+        Unknown00[0][3] = m03;
+        Unknown00[1][3] = m13;
+        Unknown00[2][3] = m23;
+        Unknown00[3][3] = m33;
+    }
     // VU0 copy, like operator=: retail copies a returned matrix with lqc2/sqc2, not lq/sq.
     t4Matrix(const t4Matrix& other)
     {
