@@ -7344,6 +7344,7 @@ shouldSample__13cBoardTrailFXf = 0x002E86F0; //type:func
 shouldPlow__13cBoardTrailFX = 0x002E87E8; //type:func
 func_002E8938__13cBoardTrailFX = 0x002E8938; //type:func
 render__13cBoardTrailFX = 0x002EA480; //type:func
+func_002EA538__FPP13cBoardTrailFXi = 0x002EA538; //type:func
 __22cCutSceneTransitionMani = 0x002EA670; //type:func
 StartCutScene__22cCutSceneTransitionManf = 0x002EA6B8; //type:func
 EndCutScene__22cCutSceneTransitionManf = 0x002EA780; //type:func

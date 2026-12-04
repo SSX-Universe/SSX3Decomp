@@ -85,4 +85,7 @@ public:
     /* 0xE0 */ int DelaySampling;
 };
 
+// Draws the board trails of count riders in one pass (PS2 only; see docs/unnamed_symbols.md).
+void func_002EA538(cBoardTrailFX** trails, int count);
+
 #endif /* VISUALFX_BOARDTRAILFX_H */
