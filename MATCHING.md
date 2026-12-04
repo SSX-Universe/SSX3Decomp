@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,435 | 62.45% |
+| Matching | 9,438 | 62.47% |
 | Partial | 358 | 2.37% |
-| Not started | 5,314 | 35.18% |
+| Not started | 5,311 | 35.16% |
 | **Total** | **15,107** | |
 
-Code matched: 1,695,236 of 3,333,300 bytes (50.86%).
+Code matched: 1,695,404 of 3,333,300 bytes (50.86%).
 
 ## Per-file summary
 
@@ -383,6 +383,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/mutex2` | 2 | 0 | 2 | 4 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
+| `snd/cmn/sserver` | 2 | 0 | 0 | 2 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `sound/controller` | 2 | 0 | 0 | 2 |
 | `util/surfprop` | 2 | 0 | 0 | 2 |
@@ -1931,6 +1932,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shplongname` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sclnt100` | 1 | 0 | 1 | 2 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spktplay` | 1 | 0 | 8 | 9 |
 | `snd/cmn/sstovrhd` | 1 | 0 | 1 | 2 |
@@ -36467,7 +36469,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sclnt100`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSYS_add100hzclient` | Matching | 100.00% | 56 |
 
 ### `snd/cmn/smasterv`
 
@@ -36535,7 +36541,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sserver`
 
-0 matching, 0 partial, 2 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSYS_entercritical` | Matching | 100.00% | 56 |
+| `SNDSYS_leavecritical` | Matching | 100.00% | 56 |
 
 ### `snd/cmn/sst`
 

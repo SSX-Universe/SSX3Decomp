@@ -32,6 +32,10 @@ realcore and snd were compiled as C++ (realcore's files are .cpp on the PSP; snd
 has C linkage, declared `extern "C"` in the include headers (include/snd.h, include/ustr.h, ...); internal
 functions are declared outside the extern "C" block. DirtySock is real C and stays `.c`.
 
+A function-pointer parameter declared inside extern "C" has C-linkage type, so a C++ definition spelling the
+same pointer type again becomes a mangled overload (check_func says MISSING). Give such types a typedef in the
+header (e.g. snd.h's SNDSERVERCLIENT) and use it in the definition.
+
 ## Caveats
 
 Prefer July 17 over the PSP build. July 17 links almost the same library versions as retail (SND V8.03.02;

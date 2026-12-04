@@ -93,8 +93,10 @@ int func_003B5B68(int* base);          // returns the memory's size and stores i
 void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
 void func_003BC6B8(int handle, int bend); // sets a playing sound's pitch bend
-void SNDSYS_add100hzclient(void (*callback)());
-void SNDSYS_remove100hzclient(void (*callback)());
+// A server client; declared here so the C-linkage type is shared by the declarations and definitions.
+typedef void (*SNDSERVERCLIENT)();
+void SNDSYS_add100hzclient(SNDSERVERCLIENT callback);
+void SNDSYS_remove100hzclient(SNDSERVERCLIENT callback);
 
 // Speech events
 // Packs an event header into one word.
@@ -195,6 +197,22 @@ void func_003E2CE0(void* header, const char* name, int index, int* offset, int* 
 int SNDPKTPLAYI_overhead(int channels);
 int SNDPLATFORM_packetoverhead();
 int SNDPLATFORM_packetplaycreate(int handle, void* mem);
+
+// The sound system's global state (PSP type and field names; the PS2's older layout from the asm, only the
+// fields decompiled code uses). The instance is D_0050A8E8 until its name is known.
+struct SNDGLOBALSTATE {
+    /* 0x000 */ char Unknown000[0x174];
+    /* 0x174 */ signed char installed;
+    /* 0x175 */ char Unknown175;
+    /* 0x176 */ volatile signed char incritical;
+    /* 0x177 */ signed char numserverclients100hz;
+    /* 0x178 */ char Unknown178[0xC];
+    /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
+};
+extern SNDGLOBALSTATE D_0050A8E8;
+// The lock and unlock hooks SNDSYS_entercritical/leavecritical call (PSP: Snd::gMutexLockFn, gMutexUnlockFn).
+extern void (*D_0044C46C)();
+extern void (*D_0044C470)();
 
 // The library's internal (...I_) functions are C++-mangled on the PS2, so they're declared outside extern "C".
 void SNDSYSI_init(void* heap, int size, int flags); // sets the sound system up on a heap of size bytes
