@@ -34,6 +34,7 @@ extern tUnknownEventOptions D_00441268; // the first per-event table
 class cFEStateChallengePopup : public cFEStateNet {
 public:
     cFEStateChallengePopup(cUIEngine* engine, cUIState* parentState);
+    virtual ~cFEStateChallengePopup();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual int func_001A8E40(int event, void* data);
