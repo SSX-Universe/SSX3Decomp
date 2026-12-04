@@ -11,12 +11,12 @@ Snapshot as of 2026-12-04.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,319 | 61.69% |
+| Matching | 9,328 | 61.75% |
 | Partial | 345 | 2.28% |
-| Not started | 5,443 | 36.03% |
+| Not started | 5,434 | 35.97% |
 | **Total** | **15,107** | |
 
-Code matched: 1,663,860 of 3,330,616 bytes (49.96%).
+Code matched: 1,666,460 of 3,330,616 bytes (50.03%).
 
 ## Per-file summary
 
@@ -104,8 +104,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 34 | 0 | 0 | 34 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
+| `sound/crowdsys` | 32 | 1 | 1 | 34 |
 | `fe/ovstateeventresults` | 25 | 7 | 2 | 34 |
-| `sound/crowdsys` | 31 | 1 | 2 | 34 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
@@ -180,6 +180,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/parentmodifier` | 14 | 1 | 0 | 15 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/icepick/worldsound` | 14 | 1 | 2 | 17 |
+| `sound/monitor` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
@@ -187,7 +188,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
-| `sound/monitor` | 14 | 0 | 1 | 15 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/ridercollide` | 9 | 4 | 3 | 16 |
@@ -827,6 +827,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/clone_002681B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/clone_002685E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/descend` | 1 | 0 | 0 | 1 |
+| `_Unknown/descend_00340FA0` | 1 | 0 | 0 | 1 |
+| `_Unknown/descend_003410C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/free` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_00320498` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_003204A8` | 1 | 0 | 0 | 1 |
@@ -841,6 +843,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116930` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0013C650` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001406C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140708` | 1 | 0 | 0 | 1 |
@@ -856,6 +859,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00140C78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140C80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140CE0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00141480` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00142388` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001446E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
@@ -980,6 +985,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00186978` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186998` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001869D8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00186B18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186BF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
@@ -1551,6 +1557,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0032F650` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00340B18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003421A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003422E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
@@ -5911,11 +5918,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/descend_00340FA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `void nash::Cell::descend<TerrainCallback>(TerrainCallback const &) const` | Matching | 0.00% | 288 |
 
 ### `_Unknown/descend_003410C0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `void nash::Cell::descend<StaticObjectCallback>(StaticObjectCallback const &) const` | Matching | 0.00% | 248 |
 
 ### `_Unknown/findkey`
 
@@ -6079,7 +6094,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0013C650`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGroundMotion::cGroundMotion(int)` | Matching | 99.48% | 344 |
 
 ### `_Unknown/func_0013F8B8`
 
@@ -6627,7 +6646,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00141480`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cHandplantMotion::cHandplantMotion(int)` | Matching | 99.45% | 328 |
 
 ### `_Unknown/func_001415C8`
 
@@ -6671,7 +6694,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00142388`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWipeoutControl::cWipeoutControl(int)` | Matching | 99.45% | 328 |
 
 ### `_Unknown/func_001424D0`
 
@@ -8451,7 +8478,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00186B18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMemCard::~cFEStateMemCard(void)` | Matching | 90.75% | 48 |
 
 ### `_Unknown/func_00186B48`
 
@@ -18435,7 +18466,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00340B18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `void nash::Cell::descend<OverlapTypedCallback>(OverlapTypedCallback const &) const` | Matching | 0.00% | 264 |
 
 ### `_Unknown/func_00340C20`
 
@@ -31960,7 +31995,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/crowdsys`
 
-31 matching, 1 partial, 2 not started (34 total)
+32 matching, 1 partial, 1 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31984,9 +32019,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownCrowdInstance::func_002A6648(int)` | Matching | 98.99% | 424 |
 | `tUnknownCrowdInstance::func_002A62F0(int, float)` | Matching | 98.72% | 320 |
 | `tUnknownCrowdInstance::func_002A5D08(cSndPlayOpts &, int)` | Partial | 98.69% | 1512 |
-| `cSSXAudio::func_002A6F38` | Matching | 98.48% | 264 |
+| `cCrowdSys::~cCrowdSys(void)` | Matching | 98.68% | 456 |
+| `cCrowdSys::func_002A6F38` | Matching | 98.48% | 264 |
 | `cCrowdSys::func_002A7678(int)` | Matching | 97.50% | 160 |
-| `func_002A7718(cSSXAudio*)` | Matching | 96.81% | 144 |
+| `cCrowdSys::func_002A7718` | Matching | 96.81% | 144 |
 | `tUnknownCrowdInstance::func_002A6430(float)` | Matching | 96.43% | 112 |
 | `cCrowdSys::func_002A72D8(int, float)` | Matching | 96.15% | 104 |
 | `cCrowdSys::func_002A7340(int, int)` | Matching | 96.15% | 104 |
@@ -32092,7 +32128,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/monitor`
 
-14 matching, 0 partial, 1 not started (15 total)
+15 matching, 0 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32102,7 +32138,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMonitorInstance::Disable` | Matching | 100.00% | 8 |
 | `cMonitor::MONITOR_BeginMonitoring` | Matching | 100.00% | 32 |
 | `cMonitor::MONITOR_Update` | Matching | 100.00% | 32 |
-| `cMonitor::cMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.75% | 256 |
+| `cMonitor::~cMonitor(void)` | Matching | 99.65% | 296 |
+| `cMonitor::cMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.59% | 256 |
 | `cMonitor::MONITOR_Create(int, int (cController::*)(cController &, cMonitorInstance *), void *, int, int, int, int)` | Matching | 98.15% | 216 |
 | `cMonitor::func_002ADC30(int)` | Matching | 96.43% | 112 |
 | `MONITOR_Callback()` | Matching | 91.58% | 48 |
