@@ -565,7 +565,7 @@ int TagFileInit(const TagFileInitT* init)
     if (TagFileIsInitialized()) {
         return 1;
     }
-    error = SFIOInit(init->sfioUnk04, init->sfioUnk08, init->context);
+    error = SFIOInit(init->devices, init->callbacks, init->context);
     if (error != 0) {
         return _TagFileConvertSFIOError(error);
     }

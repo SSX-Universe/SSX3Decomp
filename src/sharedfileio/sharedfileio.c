@@ -2,6 +2,9 @@
 #include "sharedfileio.h"
 #include <string.h>
 
+extern int (*_SFIOProcessFuncs[])(int error, int* state, unsigned int* size);   // by SFIOStateT state
+extern int (*_SFIOValidateFuncs[])(int error, int state, unsigned int size);   // by SFIOStateT action
+
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetFirstDevice);
 #ifdef SKIP_ASM
 int SFIOGetFirstDevice(unsigned short devices)
@@ -503,6 +506,94 @@ int SFIOIsInitialized(void)
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOInit);
+#ifdef SKIP_ASM
+// 93.2%: saved registers assigned differently, see docs/problematic_functions.md
+int SFIOInit(const int* devices, const SFIOGameCallbacksT* callbacks, void* context)
+{
+    unsigned char count = 0;
+    signed char i;
+    int device;
+
+    if (SFIOIsInitialized()) {
+        return 1;
+    }
+    if (devices == 0 || devices[0] == -1 || callbacks == 0
+        || callbacks->find == 0
+        || callbacks->freeSpace == 0
+        || callbacks->freeEntry == 0
+        || callbacks->mount == 0
+        || callbacks->unMount == 0
+        || callbacks->open == 0
+        || callbacks->close == 0
+        || callbacks->create == 0
+        || callbacks->remove == 0
+        || callbacks->destroy == 0
+        || callbacks->read == 0
+        || callbacks->write == 0
+        || callbacks->seek == 0
+        || callbacks->flush == 0
+        || callbacks->setAttr == 0
+        || callbacks->process == 0 || callbacks->getFile == 0) {
+        return 12;
+    }
+    if (_SFIOCallbacks != 0) {
+        return 1;
+    }
+    if (_SFIOState != 0) {
+        return 1;
+    }
+    _SFIOCallbacks = (SFIOCallbacksT*)TibExtMemAlloc(context, sizeof(SFIOCallbacksT), 4);
+    if (_SFIOCallbacks == 0) {
+        return 7;
+    }
+    _SFIOState = (SFIOStateT*)TibExtMemAlloc(context, sizeof(SFIOStateT), 4);
+    if (_SFIOState == 0) {
+        return 7;
+    }
+    _SFIOCallbacks->context = context;
+    _SFIOCallbacks->devices = 0;
+    while (*devices != -1) {
+        device = *devices;
+        if ((unsigned int)device >= 8 && device != 9) {
+            return 9;
+        }
+        if (count == 8) {
+            return 12;
+        }
+        if (device == 9) {
+            for (i = 0; i < 8; i++) {
+                _SFIOCallbacks->devices |= 1 << i;
+            }
+        } else {
+            _SFIOCallbacks->devices |= 1 << device;
+        }
+        devices++;
+        count++;
+    }
+    _SFIOCallbacks->find = callbacks->find;
+    _SFIOCallbacks->freeSpace = callbacks->freeSpace;
+    _SFIOCallbacks->freeEntry = callbacks->freeEntry;
+    _SFIOCallbacks->mount = callbacks->mount;
+    _SFIOCallbacks->unMount = callbacks->unMount;
+    _SFIOCallbacks->open = callbacks->open;
+    _SFIOCallbacks->close = callbacks->close;
+    _SFIOCallbacks->create = callbacks->create;
+    _SFIOCallbacks->remove = callbacks->remove;
+    _SFIOCallbacks->destroy = callbacks->destroy;
+    _SFIOCallbacks->read = callbacks->read;
+    _SFIOCallbacks->write = callbacks->write;
+    _SFIOCallbacks->seek = callbacks->seek;
+    _SFIOCallbacks->flush = callbacks->flush;
+    _SFIOCallbacks->setAttr = callbacks->setAttr;
+    _SFIOCallbacks->process = callbacks->process;
+    _SFIOCallbacks->getFile = callbacks->getFile;
+    _SFIOCallbacks->processFuncs = _SFIOProcessFuncs;
+    _SFIOCallbacks->validateFuncs = _SFIOValidateFuncs;
+    _SFIOState->state = 0;
+    _SFIOState->action = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOShutdown);
 #ifdef SKIP_ASM

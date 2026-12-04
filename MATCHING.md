@@ -12,8 +12,8 @@ Snapshot as of 2026-12-05.
 | | Count | % of total |
 |---|---|---|
 | Matching | 9,583 | 63.43% |
-| Partial | 397 | 2.63% |
-| Not started | 5,127 | 33.94% |
+| Partial | 398 | 2.63% |
+| Not started | 5,126 | 33.93% |
 | **Total** | **15,107** | |
 
 Code matched: 1,706,444 of 3,333,484 bytes (51.19%).
@@ -87,10 +87,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnewrace` | 39 | 1 | 0 | 40 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
+| `sharedfileio/sharedfileio` | 17 | 23 | 8 | 48 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `visualfx/avalanche` | 37 | 3 | 0 | 40 |
-| `sharedfileio/sharedfileio` | 17 | 22 | 9 | 48 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
 | `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
@@ -36222,7 +36222,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/sharedfileio`
 
-17 matching, 22 partial, 9 not started (48 total)
+17 matching, 23 partial, 8 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36240,6 +36240,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOGetDeviceInformation` | Matching | 96.43% | 112 |
 | `SFIODeleteStart` | Partial | 95.29% | 384 |
 | `SFIOOpenStart` | Partial | 95.29% | 384 |
+| `SFIOInit` | Partial | 93.19% | 792 |
 | `SFIOGetLastDevice` | Matching | 92.86% | 56 |
 | `SFIORecoverUnMountStart` | Partial | 91.61% | 72 |
 | `_SFIOValidateSeekReadWrite` | Partial | 88.94% | 136 |

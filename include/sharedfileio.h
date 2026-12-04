@@ -65,6 +65,27 @@ typedef struct SFIOStateT {
 } SFIOStateT; // 0x74
 
 
+// The game's callbacks as SFIOInit takes them (it copies them into SFIOCallbacksT from find on).
+typedef struct SFIOGameCallbacksT {
+    int (*find)(const char* name, int device);
+    int (*freeSpace)(int device);
+    int (*freeEntry)(int device);
+    int (*mount)(int device);
+    int (*unMount)(int device);
+    int (*open)(const char* dir, const char* name, int device, unsigned int mode);
+    int (*close)(int handle);
+    int (*create)(const char* dir, unsigned int size, int device);
+    int (*remove)(const char* dir, const char* name, int device);
+    int (*destroy)(const char* dir, int device);
+    int (*read)(int handle, void* data, unsigned int size);
+    int (*write)(int handle, const void* data, unsigned int size);
+    int (*seek)(int handle, int offset, int whence);
+    int (*flush)(int handle);
+    int (*setAttr)(int handle, unsigned int attr);
+    int (*process)(int* action, int* result);
+    char* (*getFile)(char* name);
+} SFIOGameCallbacksT;
+
 extern SFIOStateT* _SFIOState;         // 0x004A4BD8 ($gp)
 extern SFIOCallbacksT* _SFIOCallbacks; // 0x004A4BDC ($gp); non-NULL once initialised
 
@@ -88,7 +109,8 @@ int SFIOSetSystemData(const SFIOSaveInfoT* data);
 int SFIOSeekStart(const SFIOFileT* file, int offset, int whence);
 int SFIOOpenStart(const char* name, int device, int selection);
 int SFIOCloseStart(const SFIOFileT* file);
-int SFIOInit(int unk0, int unk1, void* context);
+// devices lists the usable devices (0-7, or 9 for all of them), ended by -1.
+int SFIOInit(const int* devices, const SFIOGameCallbacksT* callbacks, void* context);
 int SFIOShutdown(void);
 int SFIOProcess(int* state, unsigned int* size);
 int SFIOGetStorageMediaInfo(SFIOFileT* info);

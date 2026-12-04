@@ -21,8 +21,8 @@ typedef struct TagFileT {
 // What TagFileInit takes.
 typedef struct TagFileInitT {
     int maxTags;               // 0x00
-    int sfioUnk04;             // 0x04: passed to SFIOInit
-    int sfioUnk08;             // 0x08: passed to SFIOInit
+    const int* devices;                        // 0x04: passed to SFIOInit
+    const struct SFIOGameCallbacksT* callbacks; // 0x08: passed to SFIOInit
     const void* cryptKey;      // 0x0C
     unsigned int cryptKeySize; // 0x10
     const void* crypt;         // 0x14: a cipher type (CryptXORQueryType), or NULL
