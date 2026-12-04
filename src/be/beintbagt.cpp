@@ -284,5 +284,173 @@ int cBEBAGTInterface::getGrabPointsPerSec(eTrickNameGrab grab) const
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_00150558);
+INCLUDE_ASM("be/beintbagt", func_00150558__FiP16tUnknownBAGTData);
+#ifdef SKIP_ASM
+// 86.94%: the switch matches; the slot loop differs (docs/problematic_functions.md).
+// Sets up a character's default uber variant choices for the first 15 grab slots, then marks every variant
+// of each slot available except the first two and the chosen second uber's.
+void func_00150558(int character, tUnknownBAGTData* data)
+{
+    MEM_fill(data, 0, sizeof(tUnknownBAGTData::tSlot) * 15);
+    switch (character) {
+    case 0:
+        data->Slots[0].UberVar[0] = 1;
+        data->Slots[0].UberVar[1] = 3;
+        data->Slots[1].UberVar[0] = 0;
+        data->Slots[1].UberVar[1] = 2;
+        data->Slots[2].UberVar[0] = 0;
+        data->Slots[2].UberVar[1] = 2;
+        data->Slots[3].UberVar[0] = 1;
+        data->Slots[3].UberVar[1] = 2;
+        data->Slots[4].UberVar[0] = 0;
+        data->Slots[4].UberVar[1] = 7;
+        data->Slots[9].UberVar[0] = 1;
+        data->Slots[9].UberVar[1] = 3;
+        break;
+    case 1:
+        data->Slots[0].UberVar[0] = 0;
+        data->Slots[0].UberVar[1] = 2;
+        data->Slots[1].UberVar[0] = 0;
+        data->Slots[1].UberVar[1] = 2;
+        data->Slots[2].UberVar[0] = 1;
+        data->Slots[2].UberVar[1] = 3;
+        data->Slots[3].UberVar[0] = 0;
+        data->Slots[3].UberVar[1] = 3;
+        data->Slots[4].UberVar[0] = 1;
+        data->Slots[4].UberVar[1] = 2;
+        data->Slots[9].UberVar[0] = 0;
+        data->Slots[9].UberVar[1] = 9;
+        break;
+    case 2:
+        data->Slots[0].UberVar[0] = 1;
+        data->Slots[0].UberVar[1] = 3;
+        data->Slots[1].UberVar[0] = 1;
+        data->Slots[1].UberVar[1] = 3;
+        data->Slots[2].UberVar[0] = 0;
+        data->Slots[2].UberVar[1] = 2;
+        data->Slots[3].UberVar[0] = 0;
+        data->Slots[3].UberVar[1] = 2;
+        data->Slots[4].UberVar[0] = 0;
+        data->Slots[4].UberVar[1] = 8;
+        data->Slots[9].UberVar[0] = 1;
+        data->Slots[9].UberVar[1] = 3;
+        break;
+    case 3:
+        data->Slots[0].UberVar[0] = 1;
+        data->Slots[0].UberVar[1] = 2;
+        data->Slots[1].UberVar[0] = 0;
+        data->Slots[1].UberVar[1] = 3;
+        data->Slots[2].UberVar[0] = 0;
+        data->Slots[2].UberVar[1] = 3;
+        data->Slots[3].UberVar[0] = 1;
+        data->Slots[3].UberVar[1] = 2;
+        data->Slots[4].UberVar[0] = 0;
+        data->Slots[4].UberVar[1] = 2;
+        data->Slots[9].UberVar[0] = 1;
+        data->Slots[9].UberVar[1] = 6;
+        break;
+    case 4:
+        data->Slots[0].UberVar[0] = 1;
+        data->Slots[0].UberVar[1] = 3;
+        data->Slots[1].UberVar[0] = 1;
+        data->Slots[1].UberVar[1] = 2;
+        data->Slots[2].UberVar[0] = 0;
+        data->Slots[2].UberVar[1] = 2;
+        data->Slots[3].UberVar[0] = 1;
+        data->Slots[3].UberVar[1] = 2;
+        data->Slots[4].UberVar[0] = 1;
+        data->Slots[4].UberVar[1] = 10;
+        data->Slots[9].UberVar[0] = 1;
+        data->Slots[9].UberVar[1] = 3;
+        break;
+    case 5:
+        data->Slots[0].UberVar[0] = 0;
+        data->Slots[0].UberVar[1] = 2;
+        data->Slots[1].UberVar[0] = 0;
+        data->Slots[1].UberVar[1] = 3;
+        data->Slots[2].UberVar[0] = 0;
+        data->Slots[2].UberVar[1] = 2;
+        data->Slots[3].UberVar[0] = 0;
+        data->Slots[3].UberVar[1] = 2;
+        data->Slots[4].UberVar[0] = 0;
+        data->Slots[4].UberVar[1] = 3;
+        data->Slots[9].UberVar[0] = 1;
+        data->Slots[9].UberVar[1] = 7;
+        break;
+    case 6:
+        data->Slots[0].UberVar[0] = 0;
+        data->Slots[0].UberVar[1] = 2;
+        data->Slots[1].UberVar[0] = 0;
+        data->Slots[1].UberVar[1] = 2;
+        data->Slots[2].UberVar[0] = 1;
+        data->Slots[2].UberVar[1] = 3;
+        data->Slots[3].UberVar[0] = 0;
+        data->Slots[3].UberVar[1] = 3;
+        data->Slots[4].UberVar[0] = 1;
+        data->Slots[4].UberVar[1] = 2;
+        data->Slots[9].UberVar[0] = 0;
+        data->Slots[9].UberVar[1] = 8;
+        break;
+    case 7:
+        data->Slots[0].UberVar[0] = 1;
+        data->Slots[0].UberVar[1] = 3;
+        data->Slots[1].UberVar[0] = 1;
+        data->Slots[1].UberVar[1] = 2;
+        data->Slots[2].UberVar[0] = 0;
+        data->Slots[2].UberVar[1] = 2;
+        data->Slots[3].UberVar[0] = 1;
+        data->Slots[3].UberVar[1] = 3;
+        data->Slots[4].UberVar[0] = 0;
+        data->Slots[4].UberVar[1] = 9;
+        data->Slots[9].UberVar[0] = 0;
+        data->Slots[9].UberVar[1] = 2;
+        break;
+    case 8:
+        data->Slots[0].UberVar[0] = 1;
+        data->Slots[0].UberVar[1] = 3;
+        data->Slots[1].UberVar[0] = 1;
+        data->Slots[1].UberVar[1] = 2;
+        data->Slots[2].UberVar[0] = 0;
+        data->Slots[2].UberVar[1] = 3;
+        data->Slots[3].UberVar[0] = 1;
+        data->Slots[3].UberVar[1] = 2;
+        data->Slots[4].UberVar[0] = 0;
+        data->Slots[4].UberVar[1] = 3;
+        data->Slots[9].UberVar[0] = 0;
+        data->Slots[9].UberVar[1] = 10;
+        break;
+    default:
+        data->Slots[0].UberVar[0] = 0;
+        data->Slots[0].UberVar[1] = 2;
+        data->Slots[1].UberVar[0] = 1;
+        data->Slots[1].UberVar[1] = 3;
+        data->Slots[2].UberVar[0] = 0;
+        data->Slots[2].UberVar[1] = 3;
+        data->Slots[3].UberVar[0] = 1;
+        data->Slots[3].UberVar[1] = 3;
+        data->Slots[4].UberVar[0] = 1;
+        data->Slots[4].UberVar[1] = 6;
+        data->Slots[9].UberVar[0] = 1;
+        data->Slots[9].UberVar[1] = 2;
+        break;
+    }
+    tUnknownBAGTData::tSlot* slots = data->Slots;
+    for (int i = 0; i < 15; i++) {
+        slots[i].Unknown4 = 0;
+        slots[i].Unknown2 = 0;
+        if (D_0045AEB8[i].NumUberVars != 0) {
+            int u2 = slots[i].Unknown2;
+            int u4 = slots[i].Unknown4;
+            for (int j = 0; j < D_0045AEB8[i].NumUberVars; j++) {
+                u2 |= 1 << j;
+                u4 |= 1 << j;
+            }
+            slots[i].Unknown2 = u2;
+            slots[i].Unknown4 = u4;
+        }
+        slots[i].Unknown2 &= ~((1 << slots[i].UberVar[1]) | 3);
+        slots[i].Unknown4 &= ~3;
+    }
+}
+#endif
 

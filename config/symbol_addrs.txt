@@ -1004,6 +1004,7 @@ getUberCycleAnim__C16cBEBAGTInterfaceiib = 0x001502C8; //type:func
 getUberName__C16cBEBAGTInterfaceiib = 0x001503F8; //type:func
 getGrabPoints__C16cBEBAGTInterface14eTrickNameGrab = 0x00150528; //type:func
 getGrabPointsPerSec__C16cBEBAGTInterface14eTrickNameGrab = 0x00150540; //type:func
+func_00150558__FiP16tUnknownBAGTData = 0x00150558; //type:func
 getThis__16cBEEconInterface = 0x001508D8; //type:func
 getMoney__C16cBEEconInterfacei13eBECharacters = 0x00150928; //type:func
 getMoney__C16cBEEconInterfacei = 0x00150960; //type:func
