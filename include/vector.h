@@ -143,6 +143,7 @@ struct __attribute__((aligned(16))) t4Vector {
         w = w_;
     }
 
+    inline void makeLength(float length); // PSP name: scales to the given length; defined after operator~
     // Zeroes all four components with one 128-bit store (t4vect::clear in the PSP build).
     void clear()
     {
@@ -548,6 +549,10 @@ inline float operator~(const t4Vector& a)
                  : "m"(a));
     return result;
 }
+
+// Scales the vector to the given length (t4vect::makeLength in the PSP build; its assert that the length is above 0
+// is compiled out here).
+inline void t4Vector::makeLength(float length) { *this *= length / ~*this; }
 
 // Scales the quaternion to unit length in place (tquat::normalize in the PSP build; same VU0 code as operator!).
 inline void tquat::normalize()

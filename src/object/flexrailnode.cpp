@@ -613,7 +613,7 @@ void cSpringRailNode::applyForce(const tIntersectInfo& info, const t4Vector& for
         float armLength = ~arm;
         for (int i = 0; i < info.Seg; i++) {
             t4Vector lever = arm;
-            lever *= ~Nodes[i].V / ~lever; // the PSP's makeLength; the result is unused
+            lever.makeLength(~Nodes[i].V); // the result is unused
             Nodes[i].T += torque * (~Nodes[i].V / armLength) * TorqueScale;
         }
         Nodes[info.Seg].T += torque * (~(info.Ipos - Nodes[info.Seg].P) / armLength) * TorqueScale;
