@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,984 | 66.09% |
+| Matching | 9,986 | 66.10% |
 | Partial | 442 | 2.93% |
-| Not started | 4,681 | 30.99% |
+| Not started | 4,679 | 30.97% |
 | **Total** | **15,107** | |
 
-Code matched: 1,767,216 of 3,333,484 bytes (53.01%).
+Code matched: 1,767,848 of 3,333,484 bytes (53.03%).
 
 ## Per-file summary
 
@@ -1983,6 +1983,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003BA6E8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC570` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC910` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C2440` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C36A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C42D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C42F8` | 1 | 0 | 0 | 1 |
@@ -2205,6 +2206,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `object/fencenode` | 1 | 0 | 8 | 9 |
+| `realcore/codec/cmn/refsize` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memfill` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memmove` | 1 | 0 | 0 | 1 |
@@ -25014,7 +25016,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C2440`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPLATFORM_stop(int)` | Matching | 99.04% | 416 |
 
 ### `_UnknownLib/func_003C25E0`
 
@@ -35689,7 +35695,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/codec/cmn/refsize`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `sizerefpack` | Matching | 100.00% | 216 |
 
 ### `realcore/codec/cmn/unpack`
 
