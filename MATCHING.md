@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,753 | 64.56% |
-| Partial | 412 | 2.73% |
-| Not started | 4,942 | 32.71% |
+| Matching | 9,756 | 64.58% |
+| Partial | 415 | 2.75% |
+| Not started | 4,936 | 32.67% |
 | **Total** | **15,107** | |
 
-Code matched: 1,717,772 of 3,333,484 bytes (51.53%).
+Code matched: 1,717,940 of 3,333,484 bytes (51.54%).
 
 ## Per-file summary
 
@@ -348,6 +348,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/bxtree` | 3 | 1 | 0 | 4 |
 | `luno/lunovm` | 2 | 2 | 2 | 6 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
+| `netgame/netgameutil` | 1 | 3 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `object/boostnode` | 3 | 1 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
@@ -1021,6 +1022,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00186B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186BF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00187148` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187180` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187CB8` | 1 | 0 | 0 | 1 |
@@ -1914,6 +1916,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackat` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/GetCodecIData` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movedevice` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
@@ -8688,7 +8691,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00187148`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMemCard::callbackFileNotFound` | Matching | 99.86% | 56 |
 
 ### `_Unknown/func_00187180`
 
@@ -23844,7 +23851,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/GetCodecIData`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::GetCodecIData` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/HasCodec`
 
@@ -34010,7 +34021,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `netgame/netgameutil`
 
-0 matching, 0 partial, 4 not started (4 total)
+1 matching, 3 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `NetGameUtilDestroy` | Partial | 99.62% | 104 |
+| `func_003E6ED8` | Partial | 99.62% | 104 |
+| `NetGameUtilCreate` | Matching | 96.15% | 104 |
+| `NetGameUtilConnect` | Partial | 94.12% | 136 |
 
 ### `network/commchannel`
 
