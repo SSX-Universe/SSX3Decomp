@@ -171,7 +171,20 @@ cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00285210);
+INCLUDE_ASM("sound/ssxAudio", _$_9cSSXAudio);
+#ifdef SKIP_ASM
+// Unhooks the stream user-data callback, shuts down speech and frees the big file the constructor opened. The PSP
+// destructor also stops EATrax; mPlayHistory's destructor is inlined here.
+cSSXAudio::~cSSXAudio()
+{
+    func_0028F730();
+    SNDSYS_removeuserdataclient(HandleUserChunk);
+    GetSpeechSys()->func_002B0DA0();
+    if (Unknown5728) {
+        FILESYS_delbigsync(Unknown5728, 100);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", SetMode__9cSSXAudio14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM

@@ -149,6 +149,7 @@ struct tAttachSoundStruct {
 class cSSXAudio : public cController {
 public:
     cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
+    ~cSSXAudio();
     // cSpeechSys's two pure slots, which cSSXAudio fills (its constructor sets the speech vtable at 0x571C).
     virtual void unknownSlot1();
     virtual void unknownSlot4();
