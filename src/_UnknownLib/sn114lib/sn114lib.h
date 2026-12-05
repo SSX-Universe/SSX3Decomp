@@ -36,7 +36,8 @@ typedef struct {
     unsigned char b9;        /* 0x9 */
     char padA[6];
     unsigned short count;    /* 0x10 */
-    char pad12[2];
+    unsigned char b12;       /* 0x12: bytes of per-bank flags after the index */
+    char pad13;
     unsigned short field14;  /* 0x14 */
     char pad16[2];
     unsigned short index[1]; /* 0x18: count entries, word offsets of the records */
