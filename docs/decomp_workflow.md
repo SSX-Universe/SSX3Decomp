@@ -236,6 +236,10 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
   - **`a0 = 0` on a failure path that passes `error`:** the call is written again inside the `error == 0`
     arm, where GCC knows the value (`if (error == 0) { if (ok) {...; break;} fail(error); return r(); }
     fail(error); return r();`).
+  - **Retail reloads a global pointer after a store where ours keeps it in a register (or the reverse):**
+    GCC 2.95 assumes a store to a struct member through a pointer cannot change a plain global, so
+    `entry->field = x;` leaves `_Data` cached. A store that is not a member access (`memcpy(&entry->field,
+    src, 4)`, a cast pointer, `p[3] = x` on an `int*`) forces the reload.
 
   Don't give up on readability to force a match. If a function only matches with unnatural code, leave it at
   its best readable version and note the percentage above it (`// 97.5%: register swap in the loop`).
