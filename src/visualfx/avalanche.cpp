@@ -1346,4 +1346,47 @@ INCLUDE_RODATA("visualfx/avalanche", D_00487568);
 INCLUDE_RODATA("visualfx/avalanche", D_00487578);
 
 INCLUDE_ASM("visualfx/avalanche", getAvalancheDataByPosition__10cAvalancheG8t3Vector);
+#ifdef SKIP_ASM
+// Averages the playing nodes within range of pos. The range is compared with the distance itself, though
+// 225000000 is 15000 squared.
+tAvalanchePositionalData cAvalanche::getAvalancheDataByPosition(t3Vector pos)
+{
+    tAvalanchePositionalData data;
+    int i;
+
+    data.m_averagePosition = t4Vector::Zero;
+    data.m_distance = 999999.0f;
+    data.m_numNodes = 0;
+    data.m_averageScale = 0.0f;
+    data.m_isRockAvalanche = 0;
+    for (i = 0; i < 16; i++) {
+        tActiveAvalanche* avalanche = &m_activeAvalanches[i];
+        if (avalanche->isActive()) {
+            tActiveAvalancheNode* node = avalanche->m_activeNodeList;
+            while (node) {
+                if (node->isActive()) {
+                    float dist = ~(t4Vector(pos, 1.0f) - node->m_position);
+                    if (dist < 225000000.0f) {
+                        data.m_averagePosition += node->m_position;
+                        data.m_averageScale += node->m_objectScale;
+                        data.m_distance = data.m_distance <? dist;
+                        // Set once a node in range has base type 2. Written with the |1 first and before the count
+                        // to match: retail's movn and its load order (|| or |= give 84%).
+                        int rock = data.m_isRockAvalanche | 1;
+                        if (node->m_node->getBaseType() != 2) {
+                            rock = data.m_isRockAvalanche;
+                        }
+                        data.m_isRockAvalanche = rock != 0;
+                        data.m_numNodes++;
+                    }
+                }
+                node = node->m_next;
+            }
+        }
+    }
+    data.m_averagePosition /= (float)data.m_numNodes;
+    data.m_averageScale /= (float)data.m_numNodes;
+    return data;
+}
+#endif
 
