@@ -151,10 +151,10 @@ public:
     cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
     ~cSSXAudio();
     // cSpeechSys's two pure slots, which cSSXAudio fills (its constructor sets the speech vtable at 0x571C).
-    virtual int unknownSlot1(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, int pan, float radius, int side);
+    virtual int unknownSlot1(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side);
     // The body of that slot (in _vt$9cSSXAudio$10cSpeechSys): starts the stream and its monitor instance with
     // the given position, radius and two-player pan; returns the stream handle (negative when it fails).
-    int func_002854F8(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, int pan, float radius, int side);
+    int func_002854F8(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side);
     virtual void unknownSlot4();
 
     // Instance sounds, for the script functions (unnamed; see docs/unnamed_symbols.md).

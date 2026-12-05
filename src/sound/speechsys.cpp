@@ -12,6 +12,9 @@
 #include <stdio.h>
 #include <string.h>
 
+extern const char D_004A3590[]; // "data/"
+extern const char D_004832F8[]; // "%s%s%s.dat"
+
 INCLUDE_ASM("sound/speechsys", __11cSpeechBank);
 #ifdef SKIP_ASM
 cSpeechBank::cSpeechBank()
@@ -323,6 +326,64 @@ int func_002B03B8(const char* name)
 #endif
 
 INCLUDE_ASM("sound/speechsys", func_002B04D8__15cSpeechInstancei);
+#ifdef SKIP_ASM
+// Equivalent, 99.12%: same code and size; retail holds the speech pointer in t0 and loads request->mOffset
+// earlier for the three unknownSlot1 calls, registers and load order only.
+int cSpeechInstance::func_002B04D8(int unknown)
+{
+    int bank = -1;
+    const tUnknownSpeechRequest* request = reinterpret_cast<const tUnknownSpeechRequest*>(unknown);
+    if (mBanks[request->mBank]->func_002AFA58(request->mBank)) {
+        bank = request->mBank;
+    } else {
+        for (int i = 0; i < mNumBanks; i++) {
+            if (mBanks[i]->func_002AFA58(request->mBank)) {
+                bank = i;
+            }
+        }
+    }
+    if (bank >= 0 && D_004A37B4->func_002B1520(mIndex, request->mId)) {
+        char path[0x100];
+        int lang = func_002B03B8(mBanks[bank]->mName);
+        sprintf(path, D_004832F8, D_004A3590, D_004A37B4->Unknown158 + lang * 0x14, mBanks[bank]->mName);
+        int identifier = D_004A37B4->GetSpeechVolumeIdentifier(mIndex, mBanks[bank]->mBaseName);
+        int delay = static_cast<int>(D_004A37B4->func_002AAE78(mStream));
+        if (D_004A37B4->func_002AAE08(mStream)) {
+            int handle;
+            if (D_004A37B4->func_002AB028(mStream)) {
+                handle = D_004A37B4->unknownSlot1(mStream, path, request->mOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
+                                                  -1, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8,
+                                                  Unknown8FC);
+                if (handle >= 0) {
+                    D_004A37B4->MONITOR_Create(
+                        delay,
+                        reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::func_002B1268),
+                        this, handle, identifier, 0, 0);
+                }
+                return handle;
+            } else {
+                handle = D_004A37B4->unknownSlot1(mStream, path, request->mOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
+                                                  -1, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8,
+                                                  Unknown8FC);
+                if (handle >= 0) {
+                    D_004A37B4->MONITOR_Create(
+                        200,
+                        reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::func_002B1348),
+                        this, handle, identifier, 0, 0);
+                }
+            }
+            return handle;
+        }
+        float* volume = D_004A37B4->UpdateSpeechVolume(mIndex, identifier, Unknown8D0);
+        if (volume) {
+            D_004A37B4->func_002AB0D0(mStream, volume);
+        }
+        return D_004A37B4->unknownSlot1(mStream, path, request->mOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
+                                        Unknown8C8, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8, Unknown8FC);
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B07C0__15cSpeechInstance);
 #ifdef SKIP_ASM
@@ -550,7 +611,7 @@ int cSpeechSys::func_002B1268(cMonitorInstance* instance)
         return 1;
     }
     if (instance->mData2 != -1) {
-        float* volume = func_002BACF8(channel->mIndex, instance->mData2, channel->Unknown8D0);
+        float* volume = UpdateSpeechVolume(channel->mIndex, instance->mData2, channel->Unknown8D0);
         if (volume)
             func_002AB0D0(channel->mStream, volume);
     }
