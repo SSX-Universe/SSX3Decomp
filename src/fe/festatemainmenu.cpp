@@ -1,0 +1,144 @@
+#include "common.h"
+#include "fe/festatemainmenu.h"
+#include "fe/ovstatepause.h"
+#include "bx/hashname.h"
+#include "main/ssxapp.h"
+#include "ui/uiscreen.h"
+#include "ui/uitext.h"
+#include "ui/uiengine.h"
+#include "ui/uiinput.h"
+#include "ui/uimenu.h"
+#include "ui/uithing.h"
+
+INCLUDE_ASM("fe/festatemainmenu", __16cFEStateMainMenuP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateMainMenu::cFEStateMainMenu(cUIEngine* engine) : cFEState(engine)
+{
+    mHashName = 2;
+    mGoToNextState = false;
+    mpSelectMultiModeWidget = 0;
+}
+#endif
+
+INCLUDE_ASM("fe/festatemainmenu", cFEStateMainMenu_onCreateScreen);
+
+INCLUDE_ASM("fe/festatemainmenu", onPreRender2D__16cFEStateMainMenu);
+#ifdef SKIP_ASM
+// Greys out multiplayer with fewer than two pads (and lights it fully in mode 5), and online when it's unavailable.
+void cFEStateMainMenu::onPreRender2D()
+{
+    cUIText* multi = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("3multi play")));
+    if (multi) {
+        if (mNumOfCtrl < 2) {
+            DisableTextWidget(multi);
+        } else if (getMode() == 5) {
+            multi->setUseStaticColour(false);
+            multi->setStatic(false);
+            tARGB colour = multi->mColour;
+            colour.A = 1.0f;
+            multi->setColour(colour);
+        }
+    }
+    if (!EnableOnline) {
+        cUIThing* online = mpScreen->getObjectByHashName(GetHashValue32("5online"));
+        if (online) {
+            DisableTextWidget(online);
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatemainmenu", onWidgetCreate__16cFEStateMainMenuP8cUIThing);
+#ifdef SKIP_ASM
+// Tags each of the five main menu options with the value it selects.
+void cFEStateMainMenu::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("1conquer")) {
+        widget->setMiscData(0xB);
+    } else if (widget->getHashName() == GetHashValue32("2quick play")) {
+        widget->setMiscData(9);
+    } else if (widget->getHashName() == GetHashValue32("3multi play")) {
+        widget->setMiscData(0x16);
+    } else if (widget->getHashName() == GetHashValue32("4bonus material")) {
+        widget->setMiscData(5);
+    } else if (widget->getHashName() == GetHashValue32("5online")) {
+        widget->setMiscData(0x31);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatemainmenu", onUpdate__16cFEStateMainMenu);
+#ifdef SKIP_ASM
+// Counts the pads plugged in; with fewer than two, the menu moves off item 2.
+void cFEStateMainMenu::onUpdate()
+{
+    cUIState::onUpdate();
+    cUIInput* input = getEngine()->mpInput;
+    mNumOfCtrl = 0;
+    for (int i = 0; i < 2; i++) {
+        input->setPadNum(i);
+        if (input->isActive()) {
+            mNumOfCtrl++;
+        }
+    }
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
+    if (menu && menu->mScrollItemCurrent == 2 && mNumOfCtrl < 2) {
+        menu->setSelectedByIndex(1);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatemainmenu", cFEStateMainMenu_onWidgetEvent);
+
+INCLUDE_ASM("fe/festatemainmenu", onWidgetMenu__16cFEStateMainMenuP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Message 6 is swallowed once the menu is moving on to the next state.
+int cFEStateMainMenu::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
+{
+    switch (message) {
+    case 6:
+        return !mGoToNextState ? 1 : 0x101;
+    case 9:
+        return 0x100;
+    }
+    return 0x101;
+}
+#endif
+
+INCLUDE_ASM("fe/festatemainmenu", onPopupEvent__16cFEStateMainMenuP8cUIStateUi);
+#ifdef SKIP_ASM
+// Event 0x16 is the multiplayer popup closing: if it was accepted, carry on into multiplayer; either way show
+// the menu's highlight, help and button widgets again.
+void cFEStateMainMenu::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (event) {
+    case 0x15:
+        break;
+    case 0x16:
+        if (popup->getData(0)) {
+            int ctrl = mSaveCurrentCtrl;
+            mGoToNextState = true;
+            mCurrentCtrl = ctrl;
+            mpSelectMultiModeWidget->playKeyframerEvent(2);
+            onWidgetEvent(mpSelectMultiModeWidget, 5);
+        }
+        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("hl"));
+        if (thing) {
+            thing->setVisible(true);
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("3 help multi"));
+        if (thing) {
+            thing->setVisible(true);
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("btext5"));
+        if (thing) {
+            thing->setVisible(true);
+        }
+        thing = mpScreen->getObjectByHashName(GetHashValue32("ps2sq"));
+        if (thing) {
+            thing->setVisible(true);
+        }
+        break;
+    }
+}
+#endif

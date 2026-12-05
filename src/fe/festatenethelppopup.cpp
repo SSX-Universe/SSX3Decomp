@@ -1,0 +1,260 @@
+#include "common.h"
+#include "fe/festatenethelppopup.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "bx/hashname.h"
+#include "main/ssxapp.h"
+#include "input/input.h"
+#include "input/inputpad.h"
+#include "ui/uistatestack.h"
+#include "ui/uitext.h"
+#include "ui/uiicon.h"
+#include <stdio.h>
+#include "fe/felocale.h"
+#include "bx/memman.h"
+#include "ustr.h"
+#include "util/bxustr.h"
+
+INCLUDE_ASM("fe/festatenethelppopup", __20cFEStateNetHelpPopupP9cUIEngineP8cUIState);
+#ifdef SKIP_ASM
+cFEStateNetHelpPopup::cFEStateNetHelpPopup(cUIEngine* engine, cUIState* parentState)
+    : cUIState(engine, parentState)
+{
+    mHashName = 0x4C;
+    miReleasedCount = 0;
+    mbReferEventsToParent = 0;
+    clear();
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", onCreateScreen__20cFEStateNetHelpPopup);
+#ifdef SKIP_ASM
+void cFEStateNetHelpPopup::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("help_popup"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", handleEvent__20cFEStateNetHelpPopupiPv);
+#ifdef SKIP_ASM
+// Passes events on to the parent state when mbReferEventsToParent is set.
+int cFEStateNetHelpPopup::handleEvent(int event, void* data)
+{
+    if (mbReferEventsToParent) {
+        if (mpParentState) {
+            return mpParentState->handleEvent(event, data);
+        }
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", onUpdate__20cFEStateNetHelpPopup);
+#ifdef SKIP_ASM
+// Closes the popup once no pad holds up any more.
+void cFEStateNetHelpPopup::onUpdate()
+{
+    bool held = false;
+    for (int i = 0; i < 2; i++) {
+        cInput* input = SSXApp->getInput(i);
+        if (input->isActive() && input->getValue(kIS_UIUpHeld) != 0.0f) {
+            held = true;
+        }
+    }
+    if (!held) {
+        getEngine()->getStateStack()->pop(1);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", onInputBegin__20cFEStateNetHelpPopupP8cUIInput);
+#ifdef SKIP_ASM
+bool cFEStateNetHelpPopup::onInputBegin(cUIInput* input)
+{
+    return true;
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", onWidgetCreate__20cFEStateNetHelpPopupP8cUIThing);
+#ifdef SKIP_ASM
+// Takes the popup's texts, button icons and option lines.
+void cFEStateNetHelpPopup::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hash = widget->getHashName();
+    if (hash == GetHashValue32("OnlineAccSetup")) {
+        mpScreenName = static_cast<cUIText*>(widget);
+        widget->setWrap(true);
+    } else if (hash == GetHashValue32("TopText")) {
+        mpDescription = static_cast<cUIText*>(widget);
+        widget->setWrap(true);
+    } else if (hash == GetHashValue32("BottomNote")) {
+        mpBottom = static_cast<cUIText*>(widget);
+        widget->setWrap(true);
+    } else if (widget->getHashName() == GetHashValue32("xselect")) {
+        mpObject[0] = static_cast<cUIIcon*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("ps2triangle")) {
+        mpObject[1] = static_cast<cUIIcon*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("ps2circle")) {
+        mpObject[2] = static_cast<cUIIcon*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("updownarrows")) {
+        mpObject[3] = static_cast<cUIIcon*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("leftrightarrows")) {
+        mpObject[4] = static_cast<cUIIcon*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("ps2l1")) {
+        mpObject[6] = static_cast<cUIIcon*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("ps2r1")) {
+        mpObject[5] = static_cast<cUIIcon*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("actrl")) {
+        mpObject[8] = static_cast<cUIIcon*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("ps2sel")) {
+        mpObject[7] = static_cast<cUIIcon*>(widget);
+    } else {
+        char name[16];
+        for (int i = 0; i < 7; i++) {
+            sprintf(name, "TextOption%d", i);
+            if (hash == GetHashValue32(name)) {
+                mpOptions[i] = static_cast<cUIText*>(widget);
+                break;
+            }
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", createAndSetDescriptionString__20cFEStateNetHelpPopup);
+#ifdef SKIP_ASM
+// Joins the (up to three) description strings into one buffer for the description text.
+void cFEStateNetHelpPopup::createAndSetDescriptionString()
+{
+    unsigned short* strings[3];
+    int numStrings = 0;
+    int length = 0;
+    unsigned short* description = 0;
+    int i = 0;
+    do {
+        unsigned int hash = muiDescription[i];
+        if (hash == 0) {
+            break;
+        }
+        numStrings++;
+        strings[i] = SSXApp->FELocale->getStringByHash(hash);
+        length += USTR_length(strings[i]) + 1;
+        i++;
+    } while (i < 3);
+    if (length > 0) {
+        description = new ("cFEStateNetHelpPopup", 0x100, 0) unsigned short[length];
+        description[0] = 0;
+        for (int i = 0; i < numStrings; i++) {
+            func_002C2688(description, strings[i]);
+        }
+    }
+    mpDescription->setUnicodeStringWrap(description);
+    if (description) {
+        delete[] description;
+    }
+}
+#endif
+
+extern const char D_004A1408[];
+
+INCLUDE_ASM("fe/festatenethelppopup", onGainTransition__20cFEStateNetHelpPopupb);
+#ifdef SKIP_ASM
+// On the first gain, fills in the screen name, description and bottom text, then shows one option line per
+// option with its button picture beside it.
+bool cFEStateNetHelpPopup::onGainTransition(bool firstTime)
+{
+    if (firstTime) {
+        if (muiScreenName != 0) {
+            mpScreenName->setUnicodeStringByID(muiScreenName);
+        } else {
+            mpScreenName->setAsciiString(D_004A1408);
+        }
+        if (muiDescription[0] != 0) {
+            createAndSetDescriptionString();
+        } else {
+            mpDescription->setAsciiString(D_004A1408);
+        }
+        if (muiBottomText != 0) {
+            mpBottom->setUnicodeStringByID(muiBottomText);
+        } else {
+            mpBottom->setAsciiString(D_004A1408);
+        }
+        for (int i = 0; i < 9; i++) {
+            mpObject[i]->setVisible(false);
+        }
+        for (int i = 0; i < 7; i++) {
+            if (i < miNumOptions) {
+                mpOptions[i]->setVisible(true);
+                mpObject[meObject[i]]->setVisible(true);
+                t3Vector pos;
+                mpObject[meObject[i]]->getPosition(pos);
+                pos.y += i * 22.0f;
+                mpObject[meObject[i]]->setPosition(pos);
+                if (muiOptions[i] != 0) {
+                    mpOptions[i]->setUnicodeStringByID(muiOptions[i]);
+                } else {
+                    mpOptions[i]->setAsciiString(D_004A1408);
+                }
+            } else {
+                mpOptions[i]->setVisible(false);
+            }
+        }
+    }
+    return true;
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", onWidgetEvent__20cFEStateNetHelpPopupP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEStateNetHelpPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (event == 6) {
+        getEngine()->getStateStack()->pop(1);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", clear__20cFEStateNetHelpPopup);
+#ifdef SKIP_ASM
+void cFEStateNetHelpPopup::clear()
+{
+    miNumOptions = 0;
+    muiScreenName = 0;
+    for (int i = 2; i >= 0; i--) {
+        muiDescription[i] = 0;
+    }
+    muiBottomText = 0;
+    for (int i = 0; i < 7; i++) {
+        muiOptions[i] = 0;
+        meObject[i] = -1;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", func_001DA510__20cFEStateNetHelpPopupiUii);
+#ifdef SKIP_ASM
+void cFEStateNetHelpPopup::func_001DA510(int index, unsigned int stringID, int object)
+{
+    muiOptions[index] = stringID;
+    meObject[index] = object;
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", func_001DA528__20cFEStateNetHelpPopupi);
+#ifdef SKIP_ASM
+void cFEStateNetHelpPopup::func_001DA528(int numOptions)
+{
+    miNumOptions = numOptions;
+}
+#endif
+
+INCLUDE_ASM("fe/festatenethelppopup", func_001DA530__20cFEStateNetHelpPopupiUi);
+#ifdef SKIP_ASM
+void cFEStateNetHelpPopup::func_001DA530(int index, unsigned int stringID)
+{
+    muiDescription[index] = stringID;
+}
+#endif

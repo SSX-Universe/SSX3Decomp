@@ -1,0 +1,96 @@
+#include "common.h"
+#include "fe/festatebonusmaterial.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "bx/hashname.h"
+#include "ui/uithing.h"
+#include "fe/festaterewards.h"
+#include "bx/memman.h"
+#include "ui/uistatestack.h"
+
+INCLUDE_ASM("fe/festatebonusmaterial", __21cFEStateBonusMaterialP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateBonusMaterial::cFEStateBonusMaterial(cUIEngine* engine) : cFEState(engine)
+{
+    mHashName = 5;
+}
+#endif
+
+INCLUDE_ASM("fe/festatebonusmaterial", onCreateScreen__21cFEStateBonusMaterial);
+#ifdef SKIP_ASM
+void cFEStateBonusMaterial::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("146Bonusmat"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatebonusmaterial", onWidgetCreate__21cFEStateBonusMaterialP8cUIThing);
+#ifdef SKIP_ASM
+// Buttons "1" to "3" carry 0 to 2 as their misc data.
+void cFEStateBonusMaterial::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("1")) {
+        widget->setMiscData(0);
+    }
+    if (widget->getHashName() == GetHashValue32("2")) {
+        widget->setMiscData(1);
+    }
+    if (widget->getHashName() == GetHashValue32("3")) {
+        widget->setMiscData(2);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatebonusmaterial", onWidgetMenu__21cFEStateBonusMaterialP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateBonusMaterial::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+{
+    switch (event) {
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
+
+INCLUDE_ASM("fe/festatebonusmaterial", onGainFocus__21cFEStateBonusMaterialP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateBonusMaterial::onGainFocus(cUIState* state)
+{
+    cUIState::onGainFocus(state);
+}
+#endif
+
+INCLUDE_ASM("fe/festatebonusmaterial", onWidgetEvent__21cFEStateBonusMaterialP8cUIThingUi);
+#ifdef SKIP_ASM
+extern const char* D_00441128[]; // the three bonus movies (data\\movies\\*.mpc; see docs/unnamed_symbols.md)
+
+// 95.0%: same behaviour; retail tests event < 6 between the two cases (docs/problematic_functions.md).
+// Accepting plays the picked bonus movie in a video player popup.
+void cFEStateBonusMaterial::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        cFEStateVideoPlayer* player =
+            new ("cFEStateVideoPlayer", 0, 0) cFEStateVideoPlayer(getEngine(), this, mUserNum);
+        player->setVideoSourceFiles(D_00441128[widget->getMiscData()], 0);
+        getEngine()->getStateStack()->pushPopup(player);
+        break;
+    }
+    case 6: {
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    }
+}
+#endif

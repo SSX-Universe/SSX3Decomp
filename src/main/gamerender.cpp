@@ -9,6 +9,15 @@
 #include "visualfx/fogparticleman.h"
 #include "visualfx/lensfx.h"
 
+INCLUDE_ASM("main/gamerender", func_00229F30);
+
+INCLUDE_ASM("main/gamerender", func_00229F80__Fv);
+#ifdef SKIP_ASM
+void func_00229F80() {}
+#endif
+
+INCLUDE_ASM("main/gamerender", func_00229F88);
+
 INCLUDE_ASM("main/gamerender", crossinginstance__18FrustumIntersectorP15tInstanceRecordUi);
 
 INCLUDE_ASM("main/gamerender", crossingpatch__18FrustumIntersectorP12tPatchRecordUi);

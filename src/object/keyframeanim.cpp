@@ -4,6 +4,17 @@
 #include "realmem.h"
 #include "eamath.h"
 
+INCLUDE_ASM("object/keyframeanim", __10cAnimFramePC11tAnimRecordf);
+#ifdef SKIP_ASM
+// Starts on record at time.
+cAnimFrame::cAnimFrame(const tAnimRecord* record, float time)
+{
+    init();
+    setAnimRecord(record);
+    update(time);
+}
+#endif
+
 INCLUDE_ASM("object/keyframeanim", setAnimRecord__10cAnimFramePC11tAnimRecord);
 #ifdef SKIP_ASM
 void cAnimFrame::setAnimRecord(const tAnimRecord* record)

@@ -1962,6 +1962,7 @@ func_001877B0__15cFEStateMemCard = 0x001877B0; //type:func
 func_00187920__15cFEStateMemCard = 0x00187920; //type:func
 func_00187A38__15cFEStateMemCard = 0x00187A38; //type:func
 onInputBegin__15cFEStateMemCardP8cUIInput = 0x00187C10; //type:func
+__13cFEStateLegalP9cUIEngineP8cUIState = 0x00187C18; //type:func
 onCreateScreen__13cFEStateLegal = 0x00187C50; //type:func
 onUpdate__13cFEStateLegal = 0x00187CB8; //type:func
 func_00187D38__FPCc = 0x00187D38; //type:func

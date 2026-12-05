@@ -1,4 +1,6 @@
 #include "common.h"
+#include "ui/uiinput.h"
+#include "ui/uistatestack.h"
 #include <stdio.h>
 #include "fe/festatecredits.h"
 #include "ui/uiscreen.h"
@@ -7,6 +9,26 @@
 #include "ui/uimenu.h"
 #include "ui/uitextscroll.h"
 #include "bx/hashname.h"
+
+INCLUDE_ASM("fe/festatecredits", __17cFEOptionsCreditsP9cUIEngine);
+#ifdef SKIP_ASM
+cFEOptionsCredits::cFEOptionsCredits(cUIEngine* engine) : cFEState(engine)
+{
+    mScrollPos = -100;
+    mScrollSpeed = 1;
+    setHashName(0x24);
+    Unknown58 = 0;
+    Unknown5C = 0;
+    Unknown48 = 0;
+}
+#endif
+
+INCLUDE_ASM("fe/festatecredits", _$_17cFEOptionsCredits);
+#ifdef SKIP_ASM
+cFEOptionsCredits::~cFEOptionsCredits()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/festatecredits", onCreateScreen__15cFEStateCredits);
 #ifdef SKIP_ASM
@@ -116,3 +138,63 @@ INCLUDE_RODATA("fe/festatecredits", D_0045DC30);
 
 INCLUDE_RODATA("fe/festatecredits", D_0045DC40);
 
+INCLUDE_ASM("fe/festatecredits", onRender2D__17cFEOptionsCredits);
+
+INCLUDE_ASM("fe/festatecredits", onUpdate__17cFEOptionsCredits);
+#ifdef SKIP_ASM
+void cFEOptionsCredits::onUpdate()
+{
+    mScrollPos += mScrollSpeed;
+    cUIState::onUpdate();
+}
+#endif
+
+INCLUDE_ASM("fe/festatecredits", onInputBegin__17cFEOptionsCreditsP8cUIInput);
+#ifdef SKIP_ASM
+bool cFEOptionsCredits::onInputBegin(cUIInput* input)
+{
+    if (input->isUp()) {
+        if (mScrollSpeed >= -7) {
+            mScrollSpeed--;
+        }
+        return true;
+    }
+    if (input->isDown()) {
+        if (mScrollSpeed < 8) {
+            mScrollSpeed++;
+        }
+        return true;
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("fe/festatecredits", onWidgetMenu__17cFEOptionsCreditsP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEOptionsCredits::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index)
+{
+    switch (message) {
+    case 6:
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return 0x101;
+}
+#endif
+
+INCLUDE_ASM("fe/festatecredits", onWidgetEvent__17cFEOptionsCreditsP8cUIThingUi);
+#ifdef SKIP_ASM
+void cFEOptionsCredits::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    if (event == 6) {
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, 0x24);
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+    }
+}
+#endif

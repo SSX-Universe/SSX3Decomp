@@ -147,3 +147,6 @@ void cAIFwdDiffCache::AddToHash(tAIFwdDiff* diff)
 #endif
 
 INCLUDE_ASM("intersect/aifwddiff", TesselatePatch__15cAIFwdDiffCacheRC12tPatchRecordP10tAIFwdDiff);
+
+INCLUDE_ASM("intersect/aifwddiff", func_00327C68);
+

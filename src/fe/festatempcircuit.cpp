@@ -1,0 +1,128 @@
+#include "common.h"
+#include "fe/festatempcircuit.h"
+#include "bx/hashname.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "ui/uithing.h"
+#include "ui/uilistbox.h"
+#include "ui/uistatestack.h"
+#include "be/be.h"
+#include "be/beintplayer.h"
+
+INCLUDE_ASM("fe/festatempcircuit", __17cFEStateMPCircuitP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateMPCircuit::cFEStateMPCircuit(cUIEngine* engine) : cFEState(engine)
+{
+    mHashName = 0x17;
+}
+#endif
+
+INCLUDE_ASM("fe/festatempcircuit", onCreateScreen__17cFEStateMPCircuit);
+#ifdef SKIP_ASM
+void cFEStateMPCircuit::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("108cct_select"), 0);
+    if (mpScreen != 0) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cUIThing* list = mpScreen->getObjectByHashName(GetHashValue32("ListBox"));
+    if (list != 0) {
+        list->setOrientation(cUIThing::kOrientation_Horizontal);
+        list->setWrap(true);
+        func_001A34A0(list);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatempcircuit", func_001A3300__Fv);
+#ifdef SKIP_ASM
+void func_001A3300() {}
+#endif
+
+INCLUDE_ASM("fe/festatempcircuit", onGainFocus__17cFEStateMPCircuitP8cUIState);
+#ifdef SKIP_ASM
+// Plays the frame named after the circuit the list box shows.
+void cFEStateMPCircuit::onGainFocus(cUIState* state)
+{
+    cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("ListBox")));
+    if (list) {
+        unsigned int frame = mpScreen->getFrameByLabel(GetHashValue32(list->getCurrentAsciiText()));
+        if (frame != 0xFFFF) {
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+    }
+    func_001A34A8();
+    cUIState::onGainFocus(state);
+}
+#endif
+
+INCLUDE_ASM("fe/festatempcircuit", onWidgetEvent__17cFEStateMPCircuitP8cUIThingUi);
+#ifdef SKIP_ASM
+// Event 9 comes from the circuit list box: play the frame named after the picked circuit.
+void cFEStateMPCircuit::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
+        if (next != 0) {
+            getEngine()->getStateStack()->push(next);
+        }
+        break;
+    }
+    case 6: {
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    case 9: {
+        unsigned int frame = mpScreen->getFrameByLabel(
+            GetHashValue32(static_cast<cUIListBox*>(widget)->getCurrentAsciiText()));
+        if (frame != 0xFFFF) {
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+        func_001A34A8();
+        break;
+    }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatempcircuit", func_001A34A0__17cFEStateMPCircuitP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateMPCircuit::func_001A34A0(cUIThing*) {}
+#endif
+
+INCLUDE_ASM("fe/festatempcircuit", func_001A34A8__17cFEStateMPCircuit);
+#ifdef SKIP_ASM
+void cFEStateMPCircuit::func_001A34A8()
+{
+}
+#endif
+
+INCLUDE_ASM("fe/festatempcircuit", func_001A34B0);
+
+// The most locked peaks (of peaks 1 and 2) either human rider has (unnamed; no callers in code, no PSP counterpart).
+INCLUDE_ASM("fe/festatempcircuit", func_001A34B8__Fv);
+#ifdef SKIP_ASM
+unsigned char func_001A34B8()
+{
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    unsigned char most = 0;
+    for (char player = 0; player < 2; player++) {
+        int rider = players->getHumanRider(player != 0);
+        unsigned char locked = 0;
+        for (char peak = 1; peak < 3; peak++) {
+            locked += players->isPeakLocked(rider, static_cast<eBEPeakID>(peak));
+        }
+        if (most < locked) {
+            most = locked;
+        }
+    }
+    return most;
+}
+#endif

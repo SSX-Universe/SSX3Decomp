@@ -1,0 +1,40 @@
+# Split review, 2026-12-06
+
+## Front-end state files
+
+Ten runs of `_Unknown` functions between front-end files are each one class's own code (constructor first,
+then its virtual functions), not inline copies: they sit among the fe/ files' real code, and each class's
+inline copies are in the usual block near 0x1DE000. None of these classes is in the PSP build and no prototype
+has an assert naming their files, so each file is named after its class, as every other fe/festate file is
+(the headers already had these names).
+
+| Unit | Range | Contents |
+|---|---|---|
+| fe/festatecredits | 0x185A18 (prepended), 0x185F40-0x186518 (appended) | cFEOptionsCredits' constructor and destructor before cFEStateCredits, its other functions after |
+| fe/festateeventselect | 0x186610-0x186A08 | cFEStateEventSelect (11) |
+| fe/festatememcard | 0x186A08-0x187C18 | cFEStateMemCard (21) and the two unnamed helpers among them |
+| fe/festatelegal | 0x187C18-0x187D38 | cFEStateLegal: the constructor (was func_00187C18; it stores `_vt$13cFEStateLegal`), onCreateScreen, onUpdate |
+| fe/festatemainmenu | 0x194A60-0x195498 | cFEStateMainMenu (8) |
+| fe/festatebonusmaterial | 0x195498-0x1956F8 | cFEStateBonusMaterial (6) |
+| fe/festateselectmultiplayermode | 0x1A3050-0x1A3218 | cFEStateSelectMultiplayerMode (4) |
+| fe/festatempcircuit | 0x1A3218-0x1A3590 | cFEStateMPCircuit (6), the empty function among them and the two after them (the last checks whether a peak is locked) |
+| fe/festaterelogin | 0x1D5038-0x1D5330 | cFEStateRelogin (5) and func_001D5280, which calls cFEStateNet::onPopupEvent |
+| fe/festatenethelppopup | 0x1D9D48-0x1DA540 | cFEStateNetHelpPopup (13) |
+
+## From propose_splits.py
+
+Seven functions that lie directly against a unit and are called only from it (or carry its class):
+main/gamerender (0x229F30, 0x229F80, 0x229F88), scripter/scriptobjevent (0x281000), intersect/aifwddiff
+(0x327C68), object/keyframeanim (cAnimFrame's constructor, 0x351330) and ui/uiicon (0x398A60).
+
+## Left as they are
+
+- The two functions before cFEStateNetHelpPopup (0x1D9CA8, 0x1D9D18; they redraw a cScreenPopup) and the three
+  after it (0x1DA540-0x1DA5E8; a varargs helper and two string-range compares, probably template copies of the
+  debug lobby menus that follow).
+- cSSXAudio functions between sound/bankmanager and sound/ssxmusic (0x28BF78-0x28C8C8) and between sound/ssxSFX
+  and sound/ssxSpeech (0x29ED18-0x29F088): both neighbours are cSSXAudio files, so the class doesn't say which.
+- cRider (0x1408C0), cOVStateHUD1P (0x1E9A30), cBXLoadIndicator (0x1F30C0), cOVState_TOPTIMES (0x1F7958),
+  cOVState_AUTOSAVE (0x212138), cPS2MemCard (0x2D37D8), cPS2BezierMan (0x394BC0), cPS2GraphicsMan (0x395288),
+  cWScriptCacheEntry (0x3ADC50) and the library groups: see split_review_2026-12-05.md. The PSP evidence for
+  them hasn't changed.

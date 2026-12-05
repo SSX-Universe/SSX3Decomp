@@ -590,52 +590,11 @@ segments:
       - [0x82090, cpp, _Unknown/func_00181090]  # needs to be sorted
       - [0x82148, cpp, fe/festatecharselect]
       - [0x827e8, cpp, fe/festatecharsetup]
-      - [0x86a18, cpp, _Unknown/func_00185A18]  # needs to be sorted
-      - [0x86a70, cpp, _Unknown/func_00185A70]  # needs to be sorted
-      - [0x86a98, cpp, fe/festatecredits]
-      - [0x86f40, cpp, _Unknown/func_00185F40]  # needs to be sorted
-      - [0x873b8, cpp, _Unknown/func_001863B8]  # needs to be sorted
-      - [0x873e8, cpp, _Unknown/func_001863E8]  # needs to be sorted
-      - [0x87478, cpp, _Unknown/func_00186478]  # needs to be sorted
-      - [0x874b0, cpp, _Unknown/func_001864B0]  # needs to be sorted
+      - [0x86a18, cpp, fe/festatecredits]
       - [0x87518, cpp, fe/festatedebug]
-      - [0x87610, cpp, _Unknown/func_00186610]  # needs to be sorted
-      - [0x87658, cpp, _Unknown/cFEStateEventSelect_onCreateScreen]  # needs to be sorted
-      - [0x87708, cpp, _Unknown/func_00186708]  # needs to be sorted
-      - [0x87728, cpp, _Unknown/func_00186728]  # needs to be sorted
-      - [0x87748, cpp, _Unknown/func_00186748]  # needs to be sorted
-      - [0x87778, cpp, _Unknown/func_00186778]  # needs to be sorted
-      - [0x877a8, cpp, _Unknown/func_001867A8]  # needs to be sorted
-      - [0x87950, cpp, _Unknown/func_00186950]  # needs to be sorted
-      - [0x87978, cpp, _Unknown/func_00186978]  # needs to be sorted
-      - [0x87998, cpp, _Unknown/func_00186998]  # needs to be sorted
-      - [0x879d8, cpp, _Unknown/func_001869D8]  # needs to be sorted
-      - [0x87a08, cpp, _Unknown/func_00186A08]  # needs to be sorted
-      - [0x87b18, cpp, _Unknown/func_00186B18]  # needs to be sorted
-      - [0x87b48, cpp, _Unknown/func_00186B48]  # needs to be sorted
-      - [0x87b50, cpp, _Unknown/cFEStateMemCard_onCreateScreen]  # needs to be sorted
-      - [0x87bf0, cpp, _Unknown/func_00186BF0]  # needs to be sorted
-      - [0x87c98, cpp, _Unknown/func_00186C98]  # needs to be sorted
-      - [0x87d60, cpp, _Unknown/func_00186D60]  # needs to be sorted
-      - [0x87f40, cpp, _Unknown/func_00186F40]  # needs to be sorted
-      - [0x87f90, cpp, _Unknown/func_00186F90]  # needs to be sorted
-      - [0x88148, cpp, _Unknown/func_00187148]  # needs to be sorted
-      - [0x88180, cpp, _Unknown/func_00187180]  # needs to be sorted
-      - [0x881a8, cpp, _Unknown/func_001871A8]  # needs to be sorted
-      - [0x88230, cpp, _Unknown/func_00187230]  # needs to be sorted
-      - [0x88270, cpp, _Unknown/func_00187270]  # needs to be sorted
-      - [0x88318, cpp, _Unknown/func_00187318]  # needs to be sorted
-      - [0x88360, cpp, _Unknown/func_00187360]  # needs to be sorted
-      - [0x884e8, cpp, _Unknown/func_001874E8]  # needs to be sorted
-      - [0x88580, cpp, _Unknown/func_00187580]  # needs to be sorted
-      - [0x886a8, cpp, _Unknown/func_001876A8]  # needs to be sorted
-      - [0x887b0, cpp, _Unknown/func_001877B0]  # needs to be sorted
-      - [0x88920, cpp, _Unknown/func_00187920]  # needs to be sorted
-      - [0x88a38, cpp, _Unknown/func_00187A38]  # needs to be sorted
-      - [0x88c10, cpp, _Unknown/func_00187C10]  # needs to be sorted
-      - [0x88c18, cpp, _Unknown/func_00187C18]  # needs to be sorted
-      - [0x88c50, cpp, _Unknown/cFEStateLegal_onCreateScreen]  # needs to be sorted
-      - [0x88cb8, cpp, _Unknown/func_00187CB8]  # needs to be sorted
+      - [0x87610, cpp, fe/festateeventselect]
+      - [0x87a08, cpp, fe/festatememcard]
+      - [0x88c18, cpp, fe/festatelegal]
       - [0x88d38, cpp, fe/festateoptions]
       - [0x8fa98, cpp, _Unknown/func_0018EA98]  # needs to be sorted
       - [0x8fad8, cpp, _Unknown/cFEStateProfileSelect_onCreateScreen]  # needs to be sorted
@@ -645,20 +604,8 @@ segments:
       - [0x918c0, cpp, fe/festateriderbio]
       - [0x92360, cpp, fe/festateruleselect]
       - [0x95498, cpp, fe/festatetitle]
-      - [0x95a60, cpp, _Unknown/func_00194A60]  # needs to be sorted
-      - [0x95aa8, cpp, _Unknown/cFEStateMainMenu_onCreateScreen]  # needs to be sorted
-      - [0x95bf0, cpp, _Unknown/func_00194BF0]  # needs to be sorted
-      - [0x95d18, cpp, _Unknown/cFEStateMainMenu_onWidgetCreate]  # needs to be sorted
-      - [0x95dd0, cpp, _Unknown/func_00194DD0]  # needs to be sorted
-      - [0x95ea8, cpp, _Unknown/cFEStateMainMenu_onWidgetEvent]  # needs to be sorted
-      - [0x962e8, cpp, _Unknown/func_001952E8]  # needs to be sorted
-      - [0x96328, cpp, _Unknown/func_00195328]  # needs to be sorted
-      - [0x96498, cpp, _Unknown/func_00195498]  # needs to be sorted
-      - [0x964d8, cpp, _Unknown/cFEStateBonusMaterial_onCreateScreen]  # needs to be sorted
-      - [0x96540, cpp, _Unknown/func_00195540]  # needs to be sorted
-      - [0x965b8, cpp, _Unknown/func_001955B8]  # needs to be sorted
-      - [0x965e0, cpp, _Unknown/func_001955E0]  # needs to be sorted
-      - [0x96600, cpp, _Unknown/func_00195600]  # needs to be sorted
+      - [0x95a60, cpp, fe/festatemainmenu]
+      - [0x96498, cpp, fe/festatebonusmaterial]
       - [0x966f8, cpp, fe/fe]
       - [0x96880, cpp, fe/felocale]
       - [0x96eb8, cpp, _Unknown/func_00195EB8]  # needs to be sorted
@@ -681,19 +628,8 @@ segments:
       - [0xa2ce8, cpp, apt/aptfe]
       - [0xa2d50, cpp, fe/fereal]
       - [0xa3f38, cpp, fe/fesound]
-      - [0xa4050, cpp, _Unknown/func_001A3050]  # needs to be sorted
-      - [0xa4090, cpp, _Unknown/cFEStateSelectMultiplayerMode_onCreateScreen]  # needs to be sorted
-      - [0xa40f8, cpp, _Unknown/func_001A30F8]  # needs to be sorted
-      - [0xa4160, cpp, _Unknown/func_001A3160]  # needs to be sorted
-      - [0xa4218, cpp, _Unknown/func_001A3218]  # needs to be sorted
-      - [0xa4258, cpp, _Unknown/cFEStateMPCircuit_onCreateScreen]  # needs to be sorted
-      - [0xa4300, cpp, _Unknown/func_001A3300]  # needs to be sorted
-      - [0xa4308, cpp, _Unknown/func_001A3308]  # needs to be sorted
-      - [0xa43a0, cpp, _Unknown/func_001A33A0]  # needs to be sorted
-      - [0xa44a0, cpp, _Unknown/func_001A34A0]  # needs to be sorted
-      - [0xa44a8, cpp, _Unknown/func_001A34A8]  # needs to be sorted
-      - [0xa44b0, cpp, _Unknown/func_001A34B0]  # needs to be sorted
-      - [0xa44b8, cpp, _Unknown/func_001A34B8]  # needs to be sorted
+      - [0xa4050, cpp, fe/festateselectmultiplayermode]
+      - [0xa4218, cpp, fe/festatempcircuit]
       - [0xa4590, cpp, fe/feasyncfile]
       - [0xa4dc8, cpp, fe/festatenetmessenger]
       - [0xa9500, cpp, fe/festatenetaccount]
@@ -704,28 +640,11 @@ segments:
       - [0xc6780, cpp, fe/fepopup]
       - [0xcc030, cpp, fe/fefullkeyboard]
       - [0xcf6f0, cpp, fe/festaterewards]
-      - [0xd6038, cpp, _Unknown/func_001D5038]  # needs to be sorted
-      - [0xd6078, cpp, _Unknown/func_001D5078]  # needs to be sorted
-      - [0xd60e0, cpp, _Unknown/func_001D50E0]  # needs to be sorted
-      - [0xd6138, cpp, _Unknown/func_001D5138]  # needs to be sorted
-      - [0xd6240, cpp, _Unknown/func_001D5240]  # needs to be sorted
-      - [0xd6280, cpp, _Unknown/func_001D5280]  # needs to be sorted
+      - [0xd6038, cpp, fe/festaterelogin]
       - [0xd6330, cpp, fe/fememcard]
       - [0xdaca8, cpp, _Unknown/func_001D9CA8]  # needs to be sorted
       - [0xdad18, cpp, _Unknown/func_001D9D18]  # needs to be sorted
-      - [0xdad48, cpp, _Unknown/func_001D9D48]  # needs to be sorted
-      - [0xdadb8, cpp, _Unknown/cFEStateNetHelpPopup_onCreateScreen]  # needs to be sorted
-      - [0xdae20, cpp, _Unknown/func_001D9E20]  # needs to be sorted
-      - [0xdae68, cpp, _Unknown/func_001D9E68]  # needs to be sorted
-      - [0xdaf30, cpp, _Unknown/func_001D9F30]  # needs to be sorted
-      - [0xdaf38, cpp, _Unknown/cFEStateNetHelpPopup_onWidgetCreate]  # needs to be sorted
-      - [0xdb110, cpp, _Unknown/func_001DA110]  # needs to be sorted
-      - [0xdb238, cpp, _Unknown/func_001DA238]  # needs to be sorted
-      - [0xdb478, cpp, _Unknown/func_001DA478]  # needs to be sorted
-      - [0xdb4a8, cpp, _Unknown/func_001DA4A8]  # needs to be sorted
-      - [0xdb510, cpp, _Unknown/func_001DA510]  # needs to be sorted
-      - [0xdb528, cpp, _Unknown/func_001DA528]  # needs to be sorted
-      - [0xdb530, cpp, _Unknown/func_001DA530]  # needs to be sorted
+      - [0xdad48, cpp, fe/festatenethelppopup]
       - [0xdb540, cpp, _Unknown/func_001DA540]  # needs to be sorted
       - [0xdb580, cpp, _Unknown/func_001DA580]  # needs to be sorted
       - [0xdb5e8, cpp, _Unknown/func_001DA5E8]  # needs to be sorted
@@ -1501,10 +1420,7 @@ segments:
       - [0x125c00, cpp, luno/lunotable]
       - [0x127830, cpp, main/ssxapp]
       - [0x12a180, cpp, main/crowdman2d]
-      - [0x12af30, cpp, _Unknown/func_00229F30]  # needs to be sorted
-      - [0x12af80, cpp, _Unknown/func_00229F80]  # needs to be sorted
-      - [0x12af88, cpp, _Unknown/func_00229F88]  # needs to be sorted
-      - [0x12afc8, cpp, main/gamerender]
+      - [0x12af30, cpp, main/gamerender]
       - [0x12dce8, cpp, main/sectionman]
       - [0x12f3b8, cpp, main/game]
       - [0x132b50, cpp, _Unknown/func_00231B50]  # needs to be sorted
@@ -1965,7 +1881,6 @@ segments:
       - [0x17e5e8, cpp, scripter/scriptobjcam]
       - [0x180968, cpp, scripter/scriptobjrider]
       - [0x1815b8, cpp, scripter/scriptobjevent]
-      - [0x182000, cpp, _Unknown/func_00281000]  # needs to be sorted
       - [0x182018, cpp, scripter/scriptobjcammgr]
       - [0x182e80, cpp, scripter/bxscriptengine]
       - [0x183cd0, cpp, scripter/scriptobjtransition]
@@ -2887,7 +2802,6 @@ segments:
       - [0x228800, cpp, _Unknown/func_00327800]  # needs to be sorted
       - [0x228808, cpp, _Unknown/func_00327808]  # needs to be sorted
       - [0x228810, cpp, intersect/aifwddiff]
-      - [0x228c68, cpp, _Unknown/func_00327C68]  # needs to be sorted
       - [0x228cc8, cpp, intersect/bxtree]
       - [0x229170, cpp, _Unknown/func_00328170]  # needs to be sorted
       - [0x2291d0, cpp, _Unknown/func_003281D0]  # needs to be sorted
@@ -2980,8 +2894,7 @@ segments:
       - [0x24e9b0, cpp, object/animnode]
       - [0x24fc58, cpp, object/floatingnode]
       - [0x250b00, cpp, object/instancenode]
-      - [0x252330, cpp, _Unknown/func_00351330]  # needs to be sorted
-      - [0x252398, cpp, object/keyframeanim]
+      - [0x252330, cpp, object/keyframeanim]
       - [0x252b40, cpp, object/meshanimnode]
       - [0x253aa8, cpp, object/modifierblock]
       - [0x254ac0, cpp, object/skybox]
@@ -3804,8 +3717,7 @@ segments:
       - [0x299618, cpp, _Unknown/func_00398618]  # needs to be sorted
       - [0x299638, cpp, ui/uigroup]
       - [0x299998, cpp, _Unknown/func_00398998]  # needs to be sorted
-      - [0x299a60, cpp, _Unknown/func_00398A60]  # needs to be sorted
-      - [0x299a78, cpp, ui/uiicon]
+      - [0x299a60, cpp, ui/uiicon]
       - [0x29a768, cpp, ui/uilistbox]
       - [0x29b928, cpp, ui/uimenu]
       - [0x29cab0, cpp, ui/uipair]

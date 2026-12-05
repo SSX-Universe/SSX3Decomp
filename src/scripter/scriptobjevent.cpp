@@ -112,3 +112,6 @@ bool cScriptObjEvent::IsMatchingEntity(cScriptPlayerEntity* entity, int type)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjevent", OnInSeqKeyEvent__15cScriptObjEventP19cScriptPlayerEntityifi);
+
+INCLUDE_ASM("scripter/scriptobjevent", func_00281000);
+

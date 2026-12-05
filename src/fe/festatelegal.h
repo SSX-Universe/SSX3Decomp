@@ -7,6 +7,7 @@
 // The legal screen (PSP names). Only the members used by decompiled code are declared.
 class cFEStateLegal : public cFEState {
 public:
+    cFEStateLegal(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateLegal();
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gained);
