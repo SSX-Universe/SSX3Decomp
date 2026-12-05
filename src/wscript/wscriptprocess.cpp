@@ -365,7 +365,7 @@ void cWScriptProcess::writeToReplayFrame(cReplayFramePtr* frame)
 {
     const cWScriptProcessState* state = this;
     frame->write(reinterpret_cast<const char*>(state), sizeof(cWScriptProcessState));
-    const tWScriptHeader* scriptBase = cWorld::getTheWorld()->getWScriptCache()->getScriptBase(SectionId);
+    const tScriptFileHeader* scriptBase = cWorld::getTheWorld()->getWScriptCache()->getScriptBase(SectionId);
     int hasLocal = Local != 0;
     frame->write(reinterpret_cast<const char*>(&hasLocal), sizeof(hasLocal));
     if (hasLocal) {
@@ -383,7 +383,7 @@ void cWScriptProcess::readFromReplayFrame(cReplayFramePtr* frame)
 {
     cWScriptProcessState* state = this;
     frame->read(reinterpret_cast<char*>(state), sizeof(cWScriptProcessState));
-    const tWScriptHeader* scriptBase = cWorld::getTheWorld()->getWScriptCache()->getScriptBase(SectionId);
+    const tScriptFileHeader* scriptBase = cWorld::getTheWorld()->getWScriptCache()->getScriptBase(SectionId);
     delete Local;
     Local = 0;
     int hasLocal;

@@ -56,9 +56,9 @@ void cWScriptCache::load(unsigned int section, const cBXString& name)
 }
 #endif
 
-INCLUDE_ASM("world/wscriptcache", load__13cWScriptCacheUiP14tWScriptHeader);
+INCLUDE_ASM("world/wscriptcache", load__13cWScriptCacheUiP17tScriptFileHeader);
 #ifdef SKIP_ASM
-void cWScriptCache::load(unsigned int section, tWScriptHeader* header)
+void cWScriptCache::load(unsigned int section, tScriptFileHeader* header)
 {
     mpCache[section].load(section, header);
 }
@@ -66,7 +66,7 @@ void cWScriptCache::load(unsigned int section, tWScriptHeader* header)
 
 INCLUDE_ASM("world/wscriptcache", getScriptBase__C13cWScriptCacheUi);
 #ifdef SKIP_ASM
-const tWScriptHeader* cWScriptCache::getScriptBase(unsigned int section) const
+const tScriptFileHeader* cWScriptCache::getScriptBase(unsigned int section) const
 {
     return mpCache[section].getScriptHeader();
 }
@@ -89,7 +89,7 @@ INCLUDE_ASM("world/wscriptcache", update__18cWScriptCacheEntry);
 
 INCLUDE_ASM("world/wscriptcache", load__18cWScriptCacheEntryRC9cBXString);
 
-INCLUDE_ASM("world/wscriptcache", load__18cWScriptCacheEntryUiP14tWScriptHeader);
+INCLUDE_ASM("world/wscriptcache", load__18cWScriptCacheEntryUiP17tScriptFileHeader);
 
 INCLUDE_ASM("world/wscriptcache", unload__18cWScriptCacheEntry);
 

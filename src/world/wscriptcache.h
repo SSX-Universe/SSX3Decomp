@@ -9,9 +9,9 @@
 class cWorld;
 struct tWScriptMissionData;
 struct tWScriptGlobalData; // a global script's entry in the world data; not declared yet
-// A world script file's header (tScriptFileHeader on the PSP, size 0x5C). The PSP names the counts; the members
+// A world script file's header (PSP name and size 0x5C). The PSP names the counts; the members
 // after each count are unnamed there. Only the members used by decompiled code are declared.
-struct tWScriptHeader {
+struct tScriptFileHeader {
     /* 0x00 */ char Cookie[4];
     /* 0x04 */ char Coldfusion[4];
     /* 0x08 */ char ScriptCookie[4];
@@ -37,7 +37,7 @@ public:
     // Starts loading a script file by name.
     void load(const cBXString& name);
     // Takes script data that is already in memory (streamed with its section) and resolves it.
-    void load(unsigned int section, tWScriptHeader* header);
+    void load(unsigned int section, tScriptFileHeader* header);
     const char* getWScriptScript(unsigned int index) const;
     int getNumProcessScripts() const;
     int getNumGlobalScripts() const;
@@ -48,12 +48,12 @@ public:
     const tWScriptMissionData* getMissionScripts() const;
     void unload();
     bool hasScriptData() const { return mState > 1 && mpScriptHeader != 0; }
-    const tWScriptHeader* getScriptHeader() const { return mpScriptHeader; }
+    const tScriptFileHeader* getScriptHeader() const { return mpScriptHeader; }
 
     /* 0x0 */ short mState;
     /* 0x2 */ short mStreamed;
     /* 0x4 */ int mAsyncHandle;
-    /* 0x8 */ tWScriptHeader* mpScriptHeader;
+    /* 0x8 */ tScriptFileHeader* mpScriptHeader;
 };
 
 // The world scripts of the loaded sections. Size 0x10.
@@ -64,10 +64,10 @@ public:
     void init(int numSections);
     void update();
     void load(unsigned int section, const cBXString& name);
-    void load(unsigned int section, tWScriptHeader* header);
+    void load(unsigned int section, tScriptFileHeader* header);
     void unload(unsigned int section) { mpCache[section].unload(); }
     bool hasScriptData(unsigned int section) const { return mpCache[section].hasScriptData(); }
-    const tWScriptHeader* getScriptBase(unsigned int section) const;
+    const tScriptFileHeader* getScriptBase(unsigned int section) const;
     bool isResolved(unsigned int section) const { return mpCache[section].mState == 3; }
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const
     {
