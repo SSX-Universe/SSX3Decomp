@@ -6,6 +6,7 @@
 #include "sound/sndplayopts.h"
 #include "sound/asyncsys.h"
 #include "vector.h"
+#include "wscript/wscriptman.h"
 #include "sound/crowdsys.h"
 #include "sound/musicsys.h"
 #include "sound/speechsys.h"
@@ -136,19 +137,26 @@ struct tAttachSoundStruct {
     /* 0x04 */ tInstanceRecord* inst;
     /* 0x08 */ int mesh;
     /* 0x0C */ char Unknown0C[0x4];
-    /* 0x10 */ float pos[4]; // t4Vector in the PSP build
+    /* 0x10 */ t4Vector pos;
     /* 0x20 */ int patch;
     /* 0x24 */ int handle;
     /* 0x28 */ char Unknown28[0x8];
 };
 
-// cSSXAudio's base at 0x0 (constructor func_002AB200; no PSP or July 17 name): the crowd, music and speech
+// cSSXAudio's base at 0x0 (constructor _Unknown/func_002AB200; no PSP or July 17 name): the crowd, music and speech
 // systems, which share the virtual cSoundSys, cBankManager and cStreamSys. See docs/notes/ssxaudio_layout.md.
 class tUnknownSSXAudioBase : public cCrowdSys, public cMusicSys, public cSpeechSys {
 public:
     tUnknownSSXAudioBase(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
 
     /* 0x5720 */ int Unknown5720; // cleared by the constructor
+
+    // The overrides of cBankMonitor's slots 1 and 5 in cSSXAudio's cBankMonitor vtable (0x483648). Retail (PSP)
+    // names them cController::MONITOR_Update (0x2AB8E8) and cController::BANKMONITOR_Update (0x2AB7A0): the PSP's
+    // cController is this class, not sound/controller.h's (the manager is fixing the split). Declared here because
+    // an override in that cController changes its and cCrowdSys's constructors; nothing defines these yet.
+    void MONITOR_Update();
+    void BANKMONITOR_Update(float dt);
 };
 
 // The game's audio system. tUnknownSSXAudioBase at 0x0; the virtual bases follow cSSXAudio's own members:
@@ -299,6 +307,7 @@ public:
     void func_0028FA98(float fadeTime);
     float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts); // PSP name
     void LoadMixes(); // PSP name
+    void InitAttachedSounds(); // PSP name
     void SetAudioUpdateState(eUpdateState state);
     void CountdownStart();
     void CountdownBeep(int count);
@@ -401,7 +410,9 @@ public:
     bool InCameraView(const t4Vector& position, float range);
 
     // tUnknownSSXAudioBase up to 0x5728.
-    /* 0x5728 */ char Unknown5728[0xC];
+    /* 0x5728 */ int Unknown5728;
+    /* 0x572C */ int Unknown572C;
+    /* 0x5730 */ float Unknown5730;
     /* 0x5734 */ int Unknown5734; // the next patch of the in-turn grunts (func_0029F660)
     /* 0x5738 */ char Unknown5738[0x4];
     /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (func_002A2E50)
@@ -415,7 +426,7 @@ public:
     /* 0x5758 */ int Unknown5758;
     /* 0x575C */ int Unknown575C;
     /* 0x5760 */ int Unknown5760;
-    /* 0x5764 */ char Unknown5764[0x4];
+    /* 0x5764 */ int Unknown5764;
     /* 0x5768 */ int Unknown5768;
     /* 0x576C */ int Unknown576C;
     /* 0x5770 */ int Unknown5770;
@@ -467,7 +478,7 @@ public:
     /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
     /* 0x5FB8 */ char Unknown5FB8[0x8];
-    /* 0x5FC0 */ signed char Unknown5FC0; // InGameInit sets 50
+    /* 0x5FC0 */ tResourceID mLastPatchRID; // PSP name (PSP 0x7A0); InGameInit sets its section to 50
     /* 0x5FC4 */ int mTonePlaying; // descriptive names: the tone UpdateTone and StopTone look after
     /* 0x5FC8 */ int mToneHandle;  // its bank handle, or -1
     /* 0x5FCC */ char Unknown5FCC[0x4];
@@ -475,11 +486,17 @@ public:
     /* 0x5FD4 */ int Unknown5FD4; // while either of these is set, func_0028D630 ignores music codes
     /* 0x5FD8 */ int Unknown5FD8;
     /* 0x5FDC */ int mUberSpinHandle; // PSP 0x7B8
-    /* 0x5FE0 */ char Unknown5FE0[0x8];
+    /* 0x5FE0 */ int Unknown5FE0;
+    /* 0x5FE4 */ int Unknown5FE4;
     /* 0x5FE8 */ short mBoostBarFlash[2]; // per view: set to 0x1000 by BoostBar for a local human rider
-    /* 0x5FEC */ char Unknown5FEC[0x14];
+    /* 0x5FEC */ int Unknown5FEC;
+    /* 0x5FF0 */ int Unknown5FF0;
+    /* 0x5FF4 */ char Unknown5FF4[0xC];
     /* 0x6000 */ t4Vector mAvalancheHitPositions[3]; // PSP name (PSP 0x7E0); makes cSSXAudio 16-byte aligned (size 0x7780)
-    /* 0x6030 */ char Unknown6030[0x44];
+    /* 0x6030 */ int Unknown6030[3];
+    /* 0x603C */ int Unknown603C;
+    /* 0x6040 */ int Unknown6040;
+    /* 0x6044 */ char Unknown6044[0x30];
     /* 0x6074 */ float mCurTrickPower[2]; // per view (SetCurTrickPower); ResetAudioVariables also stops a sound
                                           // with view 0's as the fade time
     /* 0x607C */ int mLastTimeLeft; // the seconds left UpdateTimedEvent saw last (descriptive name)
@@ -487,13 +504,16 @@ public:
     /* 0x6088 */ int Unknown6088; // set while func_0028F5B8 has paused the sound effects
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
     /* 0x6090 */ int Unknown6090;
-    /* 0x6094 */ char Unknown6094[0x10];
+    /* 0x6094 */ char Unknown6094[0x4];
+    /* 0x6098 */ unsigned long Unknown6098;
+    /* 0x60A0 */ char Unknown60A0[0x4];
     /* 0x60A4 */ char Unknown60A4[20][20]; // the names func_00289470 reads from its file
     /* 0x6234 */ int Unknown6234;          // how many were read
     /* 0x6238 */ int Unknown6238;          // the index of the one func_00289520 was given, or 20
     /* 0x623C */ int Unknown623C;
     /* 0x6240 */ int Unknown6240;
-    /* 0x6244 */ char Unknown6244[0x10];
+    /* 0x6244 */ char Unknown6244[0xC];
+    /* 0x6250 */ int Unknown6250;
     /* 0x6254 */ int Unknown6254; // while set, func_0028E888 sends music code 19
     /* 0x6258 */ int Unknown6258;
     /* 0x625C */ cWorldPainterQuery* Unknown625C[2]; // per view; its data goes to func_0028D988
@@ -553,7 +573,8 @@ public:
     /* 0x6C70 */ int mBankAttached[2]; // the two attachable banks (slots 8 and 9)
     /* 0x6C78 */ int mAttachedSection[2]; // the section each one came from, or -1
     /* 0x6C80 */ cWorldPainterQuery* mpMixQuery[2]; // PSP name; per view
-    /* 0x6C88 */ char Unknown6C88[0x8];
+    /* 0x6C88 */ int Unknown6C88;
+    /* 0x6C8C */ char Unknown6C8C[0x4];
     void SetCurTrickPower(class cRider* rider, float power); // see docs/unnamed_symbols.md
     void func_0029B430(class cRider* rider, int numUbers, int totalUbers); // see docs/unnamed_symbols.md
     void func_0029A7D8(class cRider* rider, int points); // see docs/unnamed_symbols.md

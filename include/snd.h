@@ -80,6 +80,9 @@ void func_003BC6B8(int handle, int bend); // sets a playing sound's pitch bend
 typedef void (*SNDSERVERCLIENT)();
 void SNDSYS_add100hzclient(SNDSERVERCLIENT callback);
 void SNDSYS_remove100hzclient(SNDSERVERCLIENT callback);
+// Adds a callback for user data chunks in streams (PSP name).
+struct SNDUSERDATACBINFO;
+void SNDSYS_adduserdataclient(void (*callback)(struct SNDUSERDATACBINFO* info));
 
 // Speech events
 // Packs an event header into one word.

@@ -8,6 +8,8 @@
 #include "bx/memman.h"
 
 // A circular FIFO of ints (PSP names).
+extern const char D_00482820[]; // "CircFIFOBuff"
+
 class cCircBuffer {
 public:
     /* 0x0 */ int ArraySize;
@@ -15,6 +17,8 @@ public:
     /* 0x8 */ int Head;
     /* 0xC */ int Tail;
 
+    // The array's name is the shared "CircFIFOBuff" string (no literal in a header inline).
+    cCircBuffer(int size) : ArraySize(size), Head(0), Tail(0) { Array = new (D_00482820, 0, 0) int[size]; }
     ~cCircBuffer() { delete[] Array; }
 
     // Drops every entry.
