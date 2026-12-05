@@ -368,6 +368,20 @@ int FILESYS_delbig(int handle, int priority, void* userdata)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_atomic);
+#ifdef SKIP_ASM
+// Runs atom(priority, data) with the file system's priority limit (Unknown08) raised to priority, then restores
+// the limit and starts any operation that can now run.
+int FILESYS_atomic(FILESYS_ATOM atom, int flags, int priority, void* data)
+{
+    int oldLimit = D_00519AB0.Unknown08;
+    int result;
+    D_00519AB0.Unknown08 = priority;
+    result = atom(priority, data);
+    D_00519AB0.Unknown08 = oldLimit;
+    iFILESYS_ExecCommand(0);
+    return result;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDE50);
 
