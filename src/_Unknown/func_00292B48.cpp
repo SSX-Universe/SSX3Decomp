@@ -12,17 +12,17 @@ INCLUDE_ASM("_Unknown/func_00292B48", StopAllRiderSounds__9cSSXAudio);
 void cSSXAudio::StopAllRiderSounds()
 {
     EndWind();
-    GetStreamSys()->UnknownSlot3(BANK_CALLBACK(HandleChatter));
-    GetStreamSys()->UnknownSlot3(BANK_CALLBACK(HandleGlide));
-    GetStreamSys()->UnknownSlot3(BANK_CALLBACK(HandleAIGlide));
-    GetStreamSys()->UnknownSlot3(BANK_CALLBACK(HandleCarve));
+    GetStreamSys()->BANKMONITOR_DestroyAll(BANK_CALLBACK(HandleChatter));
+    GetStreamSys()->BANKMONITOR_DestroyAll(BANK_CALLBACK(HandleGlide));
+    GetStreamSys()->BANKMONITOR_DestroyAll(BANK_CALLBACK(HandleAIGlide));
+    GetStreamSys()->BANKMONITOR_DestroyAll(BANK_CALLBACK(HandleCarve));
     GetStreamSys()->MONITOR_DestroyAll(
         reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck));
     if (Unknown59E4 > 0) {
         GetStreamSys()->BANKMONITOR_StopHandle(Unknown59E0, 0.0f, MONITOR_BANK);
         Unknown59E4 = 0;
     }
-    GetStreamSys()->UnknownSlot3(BANK_CALLBACK(HandleWipeoutSlide));
-    GetStreamSys()->UnknownSlot3(BANK_CALLBACK(HandleWipeoutTumble));
+    GetStreamSys()->BANKMONITOR_DestroyAll(BANK_CALLBACK(HandleWipeoutSlide));
+    GetStreamSys()->BANKMONITOR_DestroyAll(BANK_CALLBACK(HandleWipeoutTumble));
 }
 #endif

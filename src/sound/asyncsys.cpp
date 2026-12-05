@@ -63,25 +63,8 @@ void cAsyncSys::DoCancel(bool bAll)
 INCLUDE_ASM("sound/asyncsys", __9cAsyncSys);
 #ifdef SKIP_ASM
 cAsyncSys::cAsyncSys()
+    : mBusy(0), mFileIndex(0), mUserHandle(6), mFilenameIndex(6), mMemType(6), mMainMemFlags(6)
 {
-    mBusy = 0;
-    mFileIndex = 0;
-    mUserHandle.ArraySize = 6;
-    mUserHandle.Head = 0;
-    mUserHandle.Tail = 0;
-    mUserHandle.Array = new ("CircFIFOBuff", 0, 0) int[6];
-    mFilenameIndex.ArraySize = 6;
-    mFilenameIndex.Head = 0;
-    mFilenameIndex.Tail = 0;
-    mFilenameIndex.Array = new ("CircFIFOBuff", 0, 0) int[6];
-    mMemType.ArraySize = 6;
-    mMemType.Head = 0;
-    mMemType.Tail = 0;
-    mMemType.Array = new ("CircFIFOBuff", 0, 0) int[6];
-    mMainMemFlags.ArraySize = 6;
-    mMainMemFlags.Head = 0;
-    mMainMemFlags.Tail = 0;
-    mMainMemFlags.Array = new ("CircFIFOBuff", 0, 0) int[6];
     mpBuffer = 0;
     mBufferSize = 0;
     D_004A3610 = this;

@@ -46,7 +46,7 @@ Every constructor follows the same pattern, so the whole hierarchy is now declar
 | cCrowdSys | `func_002A69A0` | cController | 0x118 |
 | cMusicSys | `func_002B28C0` | virtual cStreamSys (pointer at +0x0) | 0x5448 (vtable pointer 0x5440) |
 | cSpeechSys (July 17 name) | `func_002B07F8` | virtual cStreamSys (pointer at +0x0) | 0x1C0 (vtable pointer 0x1BC) |
-| tUnknownSSXAudioBase | `func_002AB200` | cCrowdSys 0x0, cMusicSys 0x118, cSpeechSys 0x5560 | 0x5728 |
+| tUnknownSSXAudioBase | `__20tUnknownSSXAudioBaseiii14eSOUNDDEF_MODE` | cCrowdSys 0x0, cMusicSys 0x118, cSpeechSys 0x5560 | 0x5728 |
 | cSSXAudio | `__9cSSXAudioiii14eSOUNDDEF_MODE` | tUnknownSSXAudioBase | 0x6C90 |
 
 So the "first direct base" above is tUnknownSSXAudioBase, the "subobject at about +0x5560" is the speech system, and
@@ -58,3 +58,27 @@ stores the speech vtable at 0x571C).
 
 cSSXAudio is 16-byte aligned (the t4Vector array at 0x6000, PSP mAvalancheHitPositions), so its size is 0x7780,
 the allocation SSXAUDIO_Init makes (0x7774 rounded up).
+
+## The constructor (2026-12-05, opus-2, task 1937)
+
+cSSXAudio's constructor matches with the hierarchy above and a plain member initializer list. GCC writes the
+not-in-charge vtable copies by itself; how many delta fixups it emits depends on which vtable slots the most derived
+class's non-virtual part overrides, so the cBankMonitor slots had to be real virtuals:
+
+- cBankMonitor's vtable (0x483B48): slot 1 cMonitor::MONITOR_Update, then BANKMONITOR_DestroyAll(),
+  BANKMONITOR_DestroyAll(callback), BANKMONITOR_DestroyAllWithPtr(void*), and the pure BANKMONITOR_Update(float) and
+  Calc3DPos (they were UnknownSlot2-5).
+- cSSXAudio's copy (0x483648) overrides slot 1 with `MONITOR_Update__11cController` (0x2AB8E8) and slot 5 with
+  `BANKMONITOR_Update__11cControllerf` (0x2AB7A0), and the DestroyAll pair and Calc3DPos with cSSXAudio's own. Both
+  cController methods read the music system's pointer at 0x118, and declaring them in sound/controller.h's cController
+  changes its and cCrowdSys's constructors, so the overrides are declared in tUnknownSSXAudioBase. The PSP's
+  cController(int, int, eSOUNDDEF_MODE) has tUnknownSSXAudioBase's constructor signature, and July 17 has
+  `_vt$11cController$12cBankMonitor` but no cBankMonitor vtable for cCrowdSys or cBankSys: tUnknownSSXAudioBase is
+  the real cController (the manager is fixing the class names).
+- The six vtables are named in symbol_addrs.txt (`_vt$9cSSXAudio`, `$9cMusicSys`, `$10cSpeechSys`, `$9cSoundSys`,
+  `$12cBankManager`, `$12cBankMonitor`), as in July 17.
+
+Members (PSP offset + 0x5820 around 0x5FC0): mLastPatchRID is a tResourceID (PSP 0x7A0; the constructor stores
+0xFFFFFFFF, InGameInit sets its section byte), mPlayHistory runs cCircBuffer(200) (the PSP constructor; asyncsys.h now
+has it), tAttachSoundStruct::pos is a t4Vector (its empty constructor gives the 30-entry loop), and the PSP calls
+InitAttachedSounds (0x297F70) and SNDSYS_adduserdataclient (0x3B5A28) are renamed.

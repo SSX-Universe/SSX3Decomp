@@ -127,13 +127,13 @@ public:
     cBankMonitor(eSOUNDDEF_MODE mode);
     ~cBankMonitor();
 
-    // Vtable slots 2-5 (0x483B48) aren't identified yet. Slot 6 positions an instance's sound in opts and
-    // returns the squared distance to it (cSSXAudio overrides it).
-    virtual void UnknownSlot2();
-    // Destroys the instances that call callback (from its one caller, cCrowdSys's func_002A7718).
-    virtual void UnknownSlot3(tSndPlayCallback callback);
-    virtual void UnknownSlot4(void* ptr); // cSSXAudio::StopRiderSound passes the rider
-    virtual void UnknownSlot5();
+    // Vtable slots 2-6 (0x483B48; slot 1 is cMonitor::MONITOR_Update). Slots 5 and 6 are pure in retail:
+    // cSSXAudio's base at 0x0 (PSP cController) overrides BANKMONITOR_Update, cSSXAudio the DestroyAll pair and Calc3DPos. Calc3DPos positions an
+    // instance's sound in opts and returns the squared distance to it.
+    virtual void BANKMONITOR_DestroyAll();
+    virtual void BANKMONITOR_DestroyAll(tSndPlayCallback callback); // destroys the instances that call callback
+    virtual void BANKMONITOR_DestroyAllWithPtr(void* ptr);           // cSSXAudio::StopRiderSound passes the rider
+    virtual void BANKMONITOR_Update(float dt) = 0;
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts);
 
     void BANKMONITOR_Pause();
@@ -143,9 +143,6 @@ public:
     int FindFreeInstance(int which);
     void BANKMONITOR_FadeOut(int handle, float fadeTime, eMonitorType type);
     void BANKMONITOR_Destroy(int index);
-    void BANKMONITOR_DestroyAll();
-    void BANKMONITOR_DestroyAll(tSndPlayCallback callback);
-    void BANKMONITOR_DestroyAllWithPtr(void* ptr);
     void BANKMONITOR_StopBank(int bank, float fadeTime);
     int BANKMONITOR_Active();
     int BANKMONITOR_Used();

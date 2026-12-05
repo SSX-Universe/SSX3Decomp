@@ -527,7 +527,7 @@ void cCrowdSys::func_002A7718()
 {
     for (int i = 0; i < mNumInstances; i++)
         mInstances[i].func_002A6430(0.0f);
-    UnknownSlot3(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
+    BANKMONITOR_DestroyAll(reinterpret_cast<tSndPlayCallback>(&tUnknownCrowdInstance::func_002A68B0));
 }
 #endif
 

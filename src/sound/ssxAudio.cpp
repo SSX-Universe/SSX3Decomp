@@ -113,6 +113,63 @@ void SSXAUDIO_DeInit()
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", __9cSSXAudioiii14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+// "CHAR", the character speech stream's name (small data, unnamed).
+extern const char D_004A3568[];
+
+cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
+    : cSoundSys(mode), cBankManager(maxBanks, mode), cStreamSys(maxBanks, numStreams, mode),
+      tUnknownSSXAudioBase(maxBanks, numStreams, mode), Unknown5728(0), Unknown572C(-1), Unknown5730(1.0f),
+      Unknown5734(0), Unknown5740(0), Unknown5744(0), Unknown574C(0), Unknown5750(0), Unknown5754(0), Unknown5758(0),
+      Unknown5764(-1), Unknown5768(0), Unknown576C(0), Unknown5770(0), Unknown5774(0), Unknown577C(0), Unknown5780(1),
+      Unknown5784(0), Unknown5788(0), Unknown578C(0), Unknown5790(1), Unknown5794(1), Unknown5798(-1), Unknown5818(0),
+      mLastUberState(-1), mLastUberView(0), Unknown5828(0), mPlayHistory(200), mLastPatchRID(0xFFFFFFFF),
+      mToneHandle(-1), Unknown5FD4(0), Unknown5FD8(0), mUberSpinHandle(-1), Unknown603C(-1), Unknown6040(0),
+      Unknown608C(0), Unknown6090(0), Unknown6098(0), Unknown6254(0), Unknown627C(1), Unknown6284(23),
+      Unknown6294(0), Unknown6298(0), Unknown62A4(-1), Unknown62A8(-1), mArcadeSFX(0),
+      mUseDJSpeech(0), mDucking(0), mDuckCurValue(1.0f), mDuckStream(3), mDuckScale(1.0f), mStreamIsDucked(0),
+      mLastMix(-1), mUpdateState((eUpdateState)0), mRMSDataFrameRate(60), mValidRMSData(0), mRMSStepFrame(1),
+      Unknown6C88(1)
+{
+    mAudioMode = mode;
+    Unknown6250 = 0;
+    for (int i = 0; i < keVolumeControl_Num; i++) {
+        mDuckLevel[i] = 1.0f;
+        mMixLevel[i] = 1.0f;
+    }
+    SetCurrVolume(keVolumeControl_Master, 10.0f / 11.0f);
+    mPreset = 0;
+    SetPreset(0);
+    func_00289470();
+    func_00289520(Unknown60A4[0]);
+    LoadMixes();
+    InitAttachedSounds();
+    SNDSYS_adduserdataclient(HandleUserChunk);
+    mSFXPaused = 0;
+    mAudioPaused = 0;
+    for (int j = 0; j < 2; j++) {
+        mBankAttached[j] = 0;
+        mAttachedSection[j] = -1;
+    }
+    Unknown5FE0 = 0;
+    Unknown5FE4 = 0;
+    Unknown5FEC = 0;
+    Unknown5FF0 = 0;
+    int none = -1;
+    for (int k = 2; k >= 0; k--) {
+        Unknown6030[k] = none;
+    }
+    ResetLift();
+    for (int l = 22; l >= 0; l--) {
+        Unknown579C[l] = 0;
+    }
+    func_002A4590(1);
+    func_0029ED90(0);
+    func_002B0CE0();
+    func_002B0E60(0, 0, (int)D_004A3568, (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
+    func_0028F700();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_00285210);
 
@@ -270,7 +327,7 @@ INCLUDE_ASM("sound/ssxAudio", BANKMONITOR_DestroyAll__9cSSXAudio);
 void cSSXAudio::BANKMONITOR_DestroyAll()
 {
     func_002A7718();
-    GetStreamSys()->BANKMONITOR_DestroyAll();
+    GetStreamSys()->cBankMonitor::BANKMONITOR_DestroyAll();
 }
 #endif
 
@@ -278,7 +335,7 @@ INCLUDE_ASM("sound/ssxAudio", BANKMONITOR_DestroyAll__9cSSXAudioPM11cControllerF
 #ifdef SKIP_ASM
 void cSSXAudio::BANKMONITOR_DestroyAll(tSndPlayCallback callback)
 {
-    GetStreamSys()->BANKMONITOR_DestroyAll(callback);
+    GetStreamSys()->cBankMonitor::BANKMONITOR_DestroyAll(callback);
 }
 #endif
 
@@ -343,7 +400,7 @@ void cSSXAudio::FrontEndPurge()
     }
     SetAudioUpdateState(static_cast<eUpdateState>(0));
     GetStreamSys()->func_002ADDA0();
-    GetStreamSys()->UnknownSlot2();
+    GetStreamSys()->BANKMONITOR_DestroyAll();
     GetStreamSys()->BANK_UnLoad(0);
 }
 #endif
@@ -471,7 +528,7 @@ void cSSXAudio::InGameInit()
     Unknown6264 = -1;
     Unknown6268 = -1;
     Unknown6270 = 1;
-    Unknown5FC0 = 50;
+    mLastPatchRID.m_Section = 50;
     DuckToStream(3, 0.5f, 1.0f);
     Unknown6288 = 0;
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -514,7 +571,7 @@ void cSSXAudio::InGameDeInit()
     ResetAttachedSounds();
     MixVolume(0);
     GetStreamSys()->func_002ADDA0();
-    GetStreamSys()->UnknownSlot2();
+    GetStreamSys()->BANKMONITOR_DestroyAll();
     func_002B11B0(GetSpeechSys(), 0);
 }
 #endif
