@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,012 | 66.27% |
+| Matching | 10,015 | 66.29% |
 | Partial | 445 | 2.95% |
-| Not started | 4,650 | 30.78% |
+| Not started | 4,647 | 30.76% |
 | **Total** | **15,107** | |
 
-Code matched: 1,775,176 of 3,333,484 bytes (53.25%).
+Code matched: 1,775,744 of 3,333,484 bytes (53.27%).
 
 ## Per-file summary
 
@@ -140,10 +140,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `object/crowdman3d` | 18 | 3 | 1 | 22 |
+| `realcore/file/cmn/stream` | 19 | 2 | 11 | 32 |
 | `render/font` | 21 | 0 | 0 | 21 |
 | `render/irradiance` | 18 | 3 | 2 | 23 |
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
-| `realcore/file/cmn/stream` | 18 | 2 | 12 | 32 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistate` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
@@ -155,6 +155,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 19 | 0 | 26 | 45 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
+| `realcore/file/ps2/filesys` | 18 | 1 | 13 | 32 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
@@ -172,7 +173,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/spincontrol` | 17 | 0 | 2 | 19 |
 | `be/beintoption` | 17 | 0 | 0 | 17 |
 | `main/gamemodehandler` | 15 | 2 | 1 | 18 |
-| `realcore/file/ps2/filesys` | 16 | 1 | 15 | 32 |
 | `scripter/scriptobjcammgr` | 17 | 0 | 0 | 17 |
 | `sound/icepick/worldsound` | 16 | 1 | 0 | 17 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
@@ -35866,7 +35866,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-18 matching, 2 partial, 12 not started (32 total)
+19 matching, 2 partial, 11 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35881,6 +35881,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003E0C58` | Matching | 100.00% | 48 |
 | `STREAM_queuefile` | Matching | 100.00% | 248 |
 | `STREAM_get` | Matching | 100.00% | 264 |
+| `STREAM_release` | Matching | 100.00% | 224 |
 | `func_003E14C8` | Matching | 100.00% | 48 |
 | `func_003E14F8` | Matching | 100.00% | 56 |
 | `getfreerequest(STREAMHEADERtag*)` | Matching | 99.22% | 128 |
@@ -35910,13 +35911,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-16 matching, 1 partial, 15 not started (32 total)
+18 matching, 1 partial, 13 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_overhead` | Matching | 100.00% | 72 |
 | `FILESYS_waitop` | Matching | 100.00% | 312 |
 | `FILESYS_open` | Matching | 100.00% | 184 |
+| `FILESYS_write` | Matching | 100.00% | 192 |
+| `FILESYS_size` | Matching | 100.00% | 152 |
 | `FILESYS_atomic` | Matching | 100.00% | 96 |
 | `func_003DE4C8()` | Matching | 100.00% | 8 |
 | `FILESYS_bypassqueuefileinfo` | Matching | 100.00% | 408 |
