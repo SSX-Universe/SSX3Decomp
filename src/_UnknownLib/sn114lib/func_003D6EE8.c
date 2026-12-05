@@ -2,17 +2,7 @@
 
 INCLUDE_ASM("_UnknownLib/sn114lib/func_003D6EE8", func_003D6EE8);
 #ifdef SKIP_ASM
-/* Local until sn114lib.h (#4070) lands. */
-typedef struct {
-    unsigned short id;    /* 0x0 */
-    unsigned short subId; /* 0x2 */
-    unsigned char flags;  /* 0x4: low nibble = extra word count, 0x80 = has bitmap */
-    unsigned char width;  /* 0x5 */
-    unsigned char count;  /* 0x6 */
-} UnkSlot_004A4824;
-
-/* Variable-length data after the slot header. */
-#define SLOT_DATA(s) ((unsigned char*)(s) + (((s)->width * (((s)->flags & 0xF) + 2) + 15) & 0x3FFC) + ((s)->flags & 0xF) * 4)
+#include "_UnknownLib/sn114lib/sn114lib.h"
 
 void func_003D6EE8(UnkSlot_004A4824* slot, int value) {
     unsigned int count = slot->count;

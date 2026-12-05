@@ -7,13 +7,6 @@ INCLUDE_ASM("_UnknownLib/sn114lib/func_003D6840", func_003D6840);
 extern int D_0044FFA8[];
 extern int D_004506A0[];
 
-typedef struct {
-    unsigned short id;
-    int value;
-} UnkEntry_00450660;
-
-extern UnkEntry_00450660 D_00450660[];
-
 int func_003D6840(int a, int b, int c) {
     int i;
     long j;

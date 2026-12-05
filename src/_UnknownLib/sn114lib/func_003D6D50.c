@@ -2,15 +2,7 @@
 
 INCLUDE_ASM("_UnknownLib/sn114lib/func_003D6D50", func_003D6D50);
 #ifdef SKIP_ASM
-typedef struct {
-    unsigned short id;    /* 0x0 */
-    unsigned short subId; /* 0x2 */
-    char pad4[6];
-    unsigned short limit; /* 0xA */
-} UnkSlot_004A4824;
-
-extern UnkSlot_004A4824** D_004A4824; /* gp+0x1734: slot table */
-extern int D_004A4828;                /* gp+0x1738: slot count */
+#include "_UnknownLib/sn114lib/sn114lib.h"
 
 int func_003D6D50(unsigned short id) {
     short i;
