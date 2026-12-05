@@ -71,6 +71,8 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (next) {
             getEngine()->getStateStack()->push(next);
         }
+        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
+        mbDraw3D = false;
         break;
     }
     case 6: {
@@ -79,6 +81,8 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
             return;
         }
         getEngine()->getStateStack()->push(previous);
+        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
+        mbDraw3D = false;
         break;
     }
     case 1: {
@@ -86,8 +90,8 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         updateWidget(mUserNum, D_00440F68[widget->getMiscData()]);
         char userNum = mUserNum;
         char charID = D_00440F68[widget->getMiscData()];
-        int cheatCharID = mCheatCharID;
         char ctrl = mCurrentCtrl;
+        int cheatCharID = mCheatCharID;
         cBENewPlayerInterface* players =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         players->setPlayerCtrlID(userNum, ctrl);
@@ -107,6 +111,8 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
         options->setMode(1);
         getEngine()->getStateStack()->pushSpecial(options, false, false);
+        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
+        mbDraw3D = false;
         break;
     }
     case 8: {
@@ -121,13 +127,11 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (custom) {
             custom->Unknown0C = 9;
         }
+        SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
+        mbDraw3D = false;
         break;
     }
-    default:
-        return;
     }
-    SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
-    mbDraw3D = false;
 }
 #endif
 

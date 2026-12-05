@@ -192,6 +192,21 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
   - **Different vtable offset:** the virtual declaration order is wrong.
   - **`daddu` vs `addu`, `bnel`/`beql` branch likelies, `$gp` loads:** these come from the compiler. Don't
     hand-tune them; change the C++ until GCC produces them.
+  - **Ours is shorter because GCC merged two identical tails (cross-jumping) that retail keeps apart:**
+    - Tails that end in a call (`...; jal f; b end` twice): GCC puts an invisible nop after a call that is
+      directly followed by a label, and never merges through it. `if (x) f(x);` followed by more statements
+      has that label. So the code that looks shared "after the switch" in retail is really written at the end
+      of each case (after the `if`), and GCC merged only that part. Move it into the cases.
+    - Tails whose calls look the same but take different argument types (`long` against `int`) are not
+      merged either; the asm is identical when the argument is loaded from memory.
+  - **Blocks in another order after a `switch`:** the block right after the compare tree is the first case
+    in the source. Write the cases in retail's block order.
+  - **One `jr ra` in retail where ours has several (or the reverse), in a function without a stack frame:**
+    one `return result;` at the end, with `result` set in every branch, gives one; a `return` in each branch
+    gives one each.
+  - **Retail copies a loaded pointer into a second and third register** (`daddu t1, a0, zero`): the source
+    reads the member again at each use (`mpTable[i]` every time) instead of keeping it in a local.
+  - **`sltiu` in a switch's compare tree:** the switch expression is unsigned.
 
   Don't give up on readability to force a match. If a function only matches with unnatural code, leave it at
   its best readable version and note the percentage above it (`// 97.5%: register swap in the loop`).

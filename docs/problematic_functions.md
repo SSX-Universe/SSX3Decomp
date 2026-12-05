@@ -1202,12 +1202,6 @@ Retail puts the shared playSound tail between the isPrevious branch and the isSe
 last branch. Tried: the tail once at the end, in both branches, in either one; the declaration order of the two
 locals; the engine's sound interface read once or twice, with an if or a conditional expression.
 
-## fe/festatecharsetup: `onWidgetEvent__18cFEStateCharSelectP8cUIThingUi` (97.11%)
-Same code; ours is 0x10 shorter because GCC cross-jumps case 5's `push(next)` into case 6's identical `push(previous)`
-tail, while retail keeps both. Tried: case 6 as `if (!previous) return;` and as `if (previous) { push; break; }
-return;`. The cases are in retail's block order (5, 6, 1, 2, 7, 8).
-
-
 ## fe/festatenetcreate: func_001B7E40__21cFEStateNetAccountMemi (94%)
 
 - **Differs:** which saved register holds `this`, the result and the second option, and the order retail loads

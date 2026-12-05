@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,101 | 66.87% |
-| Partial | 377 | 2.50% |
+| Matching | 10,102 | 66.87% |
+| Partial | 376 | 2.49% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,794,704 of 3,333,236 bytes (53.84%).
+Code matched: 1,795,704 of 3,333,236 bytes (53.87%).
 
 ## Per-file summary
 
@@ -78,7 +78,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `network/gamecomm` | 40 | 5 | 0 | 45 |
-| `fe/festatecharsetup` | 39 | 5 | 0 | 44 |
+| `fe/festatecharsetup` | 40 | 4 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
@@ -30940,7 +30940,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharsetup`
 
-39 matching, 5 partial, 0 not started (44 total)
+40 matching, 4 partial, 0 not started (44 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30953,6 +30953,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharSetup::show3DCharacter(int)` | Matching | 99.96% | 104 |
 | `cFEStateCharSetup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.87% | 312 |
 | `cFEStateRiderDetail::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.86% | 280 |
+| `cFEStateCharSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.86% | 1000 |
 | `cFEStateRiderDetail::onCreateScreen` | Matching | 99.84% | 296 |
 | `cFEStateCharSetup::updateWidget` | Matching | 99.82% | 264 |
 | `cFEStateUberTrick::func_00184520` | Matching | 99.76% | 328 |
@@ -30976,7 +30977,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateUberTrick::costVisible(bool)` | Matching | 98.00% | 280 |
 | `cFEStateCharSetup::updateCharacter3DPos` | Partial | 97.86% | 784 |
 | `cFEStateUberTrick::func_00184780(bool)` | Matching | 97.14% | 168 |
-| `cFEStateCharSelect::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 97.11% | 1000 |
 | `cFEStateUberTrick::onGainFocus(cUIState *)` | Matching | 96.88% | 128 |
 | `cFEStateRiderDetail::cFEStateRiderDetail(cUIEngine *, char)` | Matching | 96.07% | 112 |
 | `cFEStateCheatCharSelect::onCreateScreen` | Matching | 95.77% | 104 |
