@@ -435,7 +435,25 @@ void tUnknownMusicStream::func_002B2850(cMusicSys* sys)
 
 INCLUDE_ASM("sound/musicsys", func_002B28C0);
 
-INCLUDE_ASM("sound/musicsys", func_002B3398);
+INCLUDE_ASM("sound/musicsys", _$_9cMusicSys);
+#ifdef SKIP_ASM
+// Deletes the song configurations, the buffer and the stream.
+cMusicSys::~cMusicSys()
+{
+    for (int i = 0; i < Unknown3E4; i++) {
+        if (Songs[i]) {
+            delete Songs[i];
+        }
+    }
+    if (Unknown5434) {
+        delete[] reinterpret_cast<char*>(Unknown5434);
+    }
+    if (Unknown408) {
+        delete Unknown408;
+    }
+    gMusicSys = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B35A0__9cMusicSys);
 
