@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,933 | 65.75% |
+| Matching | 9,936 | 65.77% |
 | Partial | 437 | 2.89% |
-| Not started | 4,737 | 31.36% |
+| Not started | 4,734 | 31.34% |
 | **Total** | **15,107** | |
 
-Code matched: 1,754,836 of 3,333,484 bytes (52.64%).
+Code matched: 1,755,676 of 3,333,484 bytes (52.67%).
 
 ## Per-file summary
 
@@ -333,6 +333,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `path/aipath` | 5 | 0 | 0 | 5 |
+| `realcore/file/ps2/filesys` | 5 | 0 | 27 | 32 |
 | `render/bxshadow` | 4 | 1 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
@@ -359,7 +360,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostnode` | 3 | 1 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
-| `realcore/file/ps2/filesys` | 4 | 0 | 28 | 32 |
 | `realcore/system/cmn/mutex2` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 2 | 6 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
@@ -2065,6 +2065,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_0042E3A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E3D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E418` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6498` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6618` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D66C0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D66F0` | 1 | 0 | 0 | 1 |
@@ -2187,6 +2188,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
+| `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidi` | 1 | 0 | 12 | 13 |
 | `snd/cmn/smidptch` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
@@ -27640,7 +27642,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D6498`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6498` | Matching | 100.00% | 384 |
 
 ### `_UnknownLib/sn114lib/func_003D6618`
 
@@ -35661,12 +35667,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-4 matching, 0 partial, 28 not started (32 total)
+5 matching, 0 partial, 27 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_overhead` | Matching | 100.00% | 72 |
 | `func_003DE4C8()` | Matching | 100.00% | 8 |
+| `FILESYS_initadr` | Matching | 98.53% | 272 |
 | `FILESYS_completeop` | Matching | 98.51% | 296 |
 | `iFILE_delbigclosecallback` | Matching | 91.67% | 48 |
 
@@ -37337,7 +37344,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smasterv`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDmastervol` | Matching | 97.83% | 184 |
 
 ### `snd/cmn/smidaz`
 
