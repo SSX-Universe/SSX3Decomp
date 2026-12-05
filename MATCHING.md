@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,126 | 67.03% |
-| Partial | 360 | 2.38% |
+| Matching | 10,127 | 67.04% |
+| Partial | 359 | 2.38% |
 | Not started | 4,620 | 30.58% |
 | **Total** | **15,106** | |
 
-Code matched: 1,806,120 of 3,333,236 bytes (54.19%).
+Code matched: 1,806,544 of 3,333,236 bytes (54.20%).
 
 ## Per-file summary
 
@@ -41,7 +41,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
 | `wscript/wscriptfunc` | 80 | 6 | 0 | 86 |
 | `sound/musicsys` | 84 | 1 | 0 | 85 |
-| `sound/ssxAudio` | 80 | 3 | 0 | 83 |
+| `sound/ssxAudio` | 81 | 2 | 0 | 83 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
@@ -37239,7 +37239,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-80 matching, 3 partial, 0 not started (83 total)
+81 matching, 2 partial, 0 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37291,6 +37291,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::DuckVolume(unsigned int, float, float)` | Matching | 99.22% | 568 |
 | `cSSXAudio::OnFinishEvent(cRider *)` | Matching | 99.20% | 512 |
 | `cSSXAudio::func_00289400` | Matching | 99.17% | 72 |
+| `cSSXAudio::ApplyRMSData` | Matching | 99.05% | 424 |
 | `cSSXAudio::Update(float, bool)` | Matching | 99.03% | 416 |
 | `cSSXAudio::InitSoundLevels(eGameAudioStates)` | Matching | 98.99% | 584 |
 | `cSSXAudio::InGameDeInit` | Matching | 98.96% | 384 |
@@ -37311,7 +37312,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::BEAudioModeToAudioMode(unsigned char)` | Matching | 95.45% | 88 |
 | `cSSXAudio::PauseAudio` | Matching | 94.44% | 72 |
 | `cSSXAudio::MixIntToFloat(int, int)` | Matching | 93.69% | 64 |
-| `cSSXAudio::ApplyRMSData` | Partial | 92.89% | 424 |
 | `cSSXAudio::BANKMONITOR_DestroyAll` | Matching | 92.86% | 56 |
 | `cSSXAudio::func_00287520(int)` | Matching | 92.86% | 56 |
 | `cSSXAudio::GetCurrAppliedVolume(eVolumeControl, int)` | Matching | 92.86% | 56 |

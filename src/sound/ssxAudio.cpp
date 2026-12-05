@@ -1801,18 +1801,30 @@ void cSSXAudio::ApplyRMSData()
                     int high;
                     float middleDuck;
                     float highDuck;
-                    if (func_0029F088(0) == 2) {
+                    // Cases 3 and the default are the same code: retail still has the dead `li v0, 3` of the
+                    // case 3 compare, which only goes away when the two arms are merged late.
+                    switch (func_0029F088(0)) {
+                    case 2:
                         low = 0;
                         middle = 0;
                         high = 30;
                         middleDuck = 1.0f;
                         highDuck = 0.0f;
-                    } else {
+                        break;
+                    case 3:
                         low = 30;
                         middle = 40;
                         high = 50;
                         middleDuck = 1.0f;
                         highDuck = 1.0f;
+                        break;
+                    default:
+                        low = 30;
+                        middle = 40;
+                        high = 50;
+                        middleDuck = 1.0f;
+                        highDuck = 1.0f;
+                        break;
                     }
                     if (level < low) {
                         mRMSFinalValue = 1.0f;
@@ -1837,10 +1849,11 @@ void cSSXAudio::ApplyRMSData()
     if (mRMSStepFrame <= 0) {
         if (mRMSStepFrame == 0) {
             DuckByRMS(mRMSFinalValue);
+            mRMSStepFrame++;
         } else {
             DuckByRMS(mRMSCurValue += mRMSStepValue);
+            mRMSStepFrame++;
         }
-        mRMSStepFrame++;
     }
 }
 #endif

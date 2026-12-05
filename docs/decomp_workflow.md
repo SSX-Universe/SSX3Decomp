@@ -298,6 +298,12 @@ example, when you replace a stub header they included).
   `li v0, -8` in the slot). The SND stream's two handles (`tUnknownSndStream` +0x0 and +0x4) are volatile for this
   reason, and so are the cPS2ExecutionMan thread flags. Check that the functions that already match still do
   after marking a member volatile.
+- **A dead constant load after a compare means a duplicated switch arm.** `li v0, 2; bne v1, v0, L` with a dead
+  `li v0, 3` in the delay slot is what is left of a `case 3:` whose body is the same code as `default:`: the
+  two arms are only merged by the last jump pass, which deletes the compare's branch but not its constant. Write
+  both arms out in full (`case 2: ... case 3: <B> default: <B>`); a `case 3:` that falls into `default:` loses
+  the load. Likewise, when retail joins two calls into one `jal` after an if/else, the statements after the
+  call are written in both arms (`f(a); n++;` / `f(b); n++;`), not once after the join.
 - **Static initialisers get random names.** GCC 2.95 names a unit's initialiser
   `__static_initialization_and_destruction_0` and its stubs `_GLOBAL_$I$`/`$D$<file><random>`, so objdiff
   can't pair them with retail's `func_` placeholders. To decompile one, add a line `<unit> <initialiser>
