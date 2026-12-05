@@ -2,33 +2,7 @@
 
 INCLUDE_ASM("_UnknownLib/sn114lib/func_003D72A0", func_003D72A0);
 #ifdef SKIP_ASM
-/* Local: func_003D80B0 declares D_0044FFF8 as unsigned int[][8], so the voice struct can't go in sn114lib.h yet. */
-typedef struct {
-    char pad0[2];
-    unsigned short timeout; /* 0x2: 0 = never times out */
-    unsigned short level;   /* 0x4 */
-} UnkSound;
-
-typedef struct {
-    unsigned int age;     /* 0x0 */
-    unsigned short sub;   /* 0x4 */
-    unsigned char active; /* 0x6 */
-    unsigned char slot;   /* 0x7 */
-    short busy;           /* 0x8 */
-    short next;           /* 0xA */
-    UnkSound* sound;      /* 0xC */
-    int data[20];         /* 0x10 */
-} UnkVoice;
-
-typedef struct {
-    int counts[8];        /* 0x00 */
-    int a[8];             /* 0x20 */
-    int b[8];             /* 0x40 */
-    int stolen;           /* 0x60 */
-    UnkVoice voices[16];  /* 0x64 */
-} UnkVoiceState;
-
-extern UnkVoiceState D_0044FFF8;
+#include "_UnknownLib/sn114lib/sn114lib.h"
 
 unsigned int func_003DB9A0(void);
 void func_003D7C38(unsigned int index);

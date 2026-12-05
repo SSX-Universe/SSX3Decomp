@@ -84,6 +84,67 @@ static __inline__ unsigned short* UnkBank_findRecord(UnkBank* b, unsigned int id
     return 0;
 }
 
+/* A sound record (func_003D7110's result) as the voice code reads it. */
+typedef struct {
+    char pad0[2];
+    unsigned short timeout; /* 0x2: 0 = never times out */
+    unsigned short level;   /* 0x4 */
+    char pad6[3];
+    signed char priority;   /* 0x9: 100 = top */
+    unsigned char flags;    /* 0xA: 0x1 = bank-level lock, 0x4 = don't steal, 0x20 = linked */
+} UnkSound;
+
+typedef struct {
+    unsigned int age;     /* 0x0 */
+    unsigned short sub;   /* 0x4 */
+    unsigned char active; /* 0x6 */
+    unsigned char slot;   /* 0x7: index into UnkVoiceState.counts/a/b */
+    short busy;           /* 0x8 */
+    short next;           /* 0xA: next voice in the chain, -1 = end */
+    UnkSound* sound;      /* 0xC */
+    int data[20];         /* 0x10 */
+} UnkVoice;
+
+/* The voice state D_0044FFF8. */
+typedef struct {
+    int counts[8];        /* 0x00 */
+    int a[8];             /* 0x20 */
+    int b[8];             /* 0x40 */
+    int stolen;           /* 0x60 */
+    UnkVoice voices[16];  /* 0x64 */
+} UnkVoiceState;
+
+extern UnkVoiceState D_0044FFF8;
+
+/* The state block at D_00450700. */
+typedef struct {
+    short a;    /* 0x0 */
+    short b;    /* 0x2 */
+    short c;    /* 0x4 */
+    short d;    /* 0x6 */
+} UnkStateEntry;
+
+typedef struct {
+    int w0;          /* 0x00 */
+    void* w4;        /* 0x04 */
+    char b8;         /* 0x08 */
+    char b9;         /* 0x09 */
+    char padA;
+    char bB;         /* 0x0B */
+    int data[20];    /* 0x0C */
+} UnkStateRecord;
+
+typedef struct {
+    int key;                   /* 0x000 */
+    int value;                 /* 0x004 */
+    int w8;                    /* 0x008 */
+    UnkStateEntry entries[48]; /* 0x00C */
+    UnkStateRecord records[8]; /* 0x18C */
+} UnkState;
+
+/* D_00450700 stays an int array: accessing it through this cast reloads the base on each use, as retail does. */
+#define STATE (*(UnkState*)D_00450700)
+
 extern int D_004A4820;                 /* gp+0x1730: SN114LIB_INIT_MAGIC once initialised */
 extern UnkSlot_004A4824** D_004A4824;  /* gp+0x1734: slot table */
 extern int D_004A4828;                 /* gp+0x1738: slot count */
