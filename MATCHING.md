@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,023 | 66.35% |
-| Partial | 446 | 2.95% |
+| Matching | 10,024 | 66.35% |
+| Partial | 445 | 2.95% |
 | Not started | 4,638 | 30.70% |
 | **Total** | **15,107** | |
 
-Code matched: 1,778,088 of 3,333,484 bytes (53.34%).
+Code matched: 1,778,136 of 3,333,484 bytes (53.34%).
 
 ## Per-file summary
 
@@ -59,7 +59,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetmessenger` | 54 | 3 | 1 | 58 |
 | `fe/ovstatemap` | 54 | 3 | 2 | 59 |
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
-| `replay/replay` | 53 | 2 | 0 | 55 |
+| `replay/replay` | 54 | 1 | 0 | 55 |
 | `fe/debugfe` | 52 | 1 | 0 | 53 |
 | `sharedlogin/sharedlogin` | 51 | 1 | 0 | 52 |
 | `be/beintmission` | 51 | 0 | 1 | 52 |
@@ -36631,7 +36631,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-53 matching, 2 partial, 0 not started (55 total)
+54 matching, 1 partial, 0 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36668,13 +36668,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::update` | Matching | 99.94% | 784 |
 | `cReplay::setupGameCamerasOnExitInstantReplay` | Matching | 99.93% | 56 |
 | `cReplay::processInput` | Matching | 99.92% | 544 |
+| `cReplay::cancelMarkInstantReplay` | Matching | 99.92% | 48 |
 | `cReplay::addCache` | Matching | 99.62% | 104 |
 | `cReplay::reset` | Partial | 99.12% | 512 |
 | `cReplay::stepFrame(bool)` | Matching | 98.77% | 328 |
 | `cReplay::~cReplay(void)` | Matching | 98.39% | 248 |
 | `cReplay::startReplay(cReplayFrame *, bool, bool)` | Matching | 98.21% | 224 |
 | `cReplay::stopReplay` | Matching | 98.08% | 208 |
-| `cReplay::cancelMarkInstantReplay` | Partial | 97.83% | 48 |
 | `findPlayerId(int)` | Matching | 97.68% | 176 |
 | `cReplay::init` | Matching | 97.62% | 168 |
 | `cReplay::freeOneReplayFrame` | Matching | 97.37% | 152 |
