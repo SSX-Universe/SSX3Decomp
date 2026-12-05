@@ -410,6 +410,7 @@ public:
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }
     bool isLocal() const { return Local; }
     bool isLocalHuman() const { return Human && Local; } // PSP inline
+    float getAudioSpeed_0_to_1() { return AudioSpeed; } // PSP inline
     void setAimTarget(bool unknown); // PSP name: AimTargetPos = IntersectPos
     // PSP inlines.
     bool DoForceBoardVisualFXForNIS() { return mPlayingNIS && !mHiddenNIS && mNISShowBoardVisualFX; }

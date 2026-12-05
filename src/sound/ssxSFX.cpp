@@ -669,6 +669,52 @@ void cSSXAudio::RailCarveProgram(cRider* rider, int& vol, int& pitch)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", Lift__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A rider left the ground. For the rider being listened to, the takeoff sound for the surface replaces the
+// last one; its volume follows the rider's speed.
+// 98.57%: retail keeps the clamp's second test as a branch where this build uses a conditional move (see
+// docs/problematic_functions.md).
+void cSSXAudio::Lift(cRider* rider)
+{
+    int view = -1;
+    if (ReplayMode()) {
+        view = 0;
+    } else if (rider->isLocalHuman()) {
+        view = rider->ViewIndex;
+    }
+    if (GetFocusRider(view) == rider) {
+        int vol = SNDOPTS_MAX(SNDOPTS_MIN((int)(rider->getAudioSpeed_0_to_1() * 127.0f), 127), 64);
+        SNDSYS_entercritical();
+        bool over = SNDover(mCharLiftHandle) != 0;
+        SNDSYS_leavecritical();
+        if (!over) {
+            GetStreamSys()->BANKMONITOR_StopHandle(mCharLiftHandle, 0.0f, MONITOR_BANK);
+        }
+        bool twoPlayer = false;
+        if (rider->isLocalHuman()) {
+            cBE::getBE()->getInterface(kInt_Newrace);
+            if (cBENewRaceInterface::newRace.cGamePath == 2) {
+                twoPlayer = ReplayMode() == 0;
+            }
+        }
+        int patch = Surface(rider) * 8 + 2;
+        int bank = 10;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = bank;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_Vol(vol);
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
+        GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+        GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+        if (twoPlayer) {
+            GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
+            GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
+        }
+        mCharLiftHandle = func_002906B8();
+    }
+    LiftWithAirTime(rider);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", LiftWithAirTime__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
@@ -980,6 +1026,37 @@ void cSSXAudio::Punch(cRider* puncher, cRider* victim)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", RiderCollision__9cSSXAudioP6cRiderT1);
+#ifdef SKIP_ASM
+// Two riders hit each other near a camera, one of them a local human: played at the first rider, as loud as
+// their speeds add up to, unless one played in the last moments.
+void cSSXAudio::RiderCollision(cRider* rider, cRider* other)
+{
+    float range = 100.0f;
+    if (CameraInRange(rider->getPosition(), range) < 0) {
+        return;
+    }
+    if (!InCameraView(rider->getPosition(), range)) {
+        return;
+    }
+    if (rider->isLocalHuman() || other->isLocalHuman()) {
+        if (!PlayHistoryExists(7, 0)) {
+            int patch = 54;
+            int speed = (int)~(rider->getVelocity() + other->getVelocity());
+            int vol = (int)TABLE_Scale(1, speed);
+            static_cast<cBankSys*>(this)->OPTS_Open();
+            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            GetStreamSys()->OPTS_Vol(vol);
+            GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+            GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
+            GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+            GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+            int slot = func_002906B8();
+            PlayHistoryAdd(7, slot, GetStreamSys()->mCounter + 50, 0, 0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", WallCollision__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
@@ -1187,6 +1264,51 @@ void cSSXAudio::UberRailDeny(cRider* rider)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", ChangePosition__9cSSXAudioP6cRiderN21ii);
+#ifdef SKIP_ASM
+// A local human (or the rider being watched) changed race position: plays the position sound when the rider
+// took the lead, and the pass speech for whoever was passed.
+void cSSXAudio::ChangePosition(cRider* rider1, cRider* rider2, cRider* rider3, int unknown1, int unknown2)
+{
+    cBE::getBE()->getInterface(kInt_Newrace);
+    if (cBENewRaceInterface::newRace.cGameMode != 0) {
+        if (!func_002A4290()) {
+            return;
+        }
+    }
+    if (cAudioInterface::getGame()->mCurrentStateID != 4) {
+        return;
+    }
+    if (!rider1->isLocalHuman()) {
+        if (GetFocusRider(-1) != rider1) {
+            return;
+        }
+    }
+    // Retail reads the player count before it asks for the AI again.
+    int riders = cAudioInterface::getAI()->getNumPlayers();
+    riders += cAudioInterface::getAI()->NumberOfComputersAllocated;
+    if (riders < 2) {
+        return;
+    }
+    if (unknown2 == 0 && !PlayHistoryExists(1, 0) && !ReplayMode()) {
+        int patch = 109;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+        int slot = func_002906B8();
+        PlayHistoryAdd(1, slot, GetStreamSys()->mCounter + 200, 0, 0);
+    }
+    if (unknown2 < unknown1) {
+        if (rider2) {
+            func_002A0560(rider1, rider2);
+        }
+    } else {
+        if (rider3) {
+            func_002A0560(rider3, rider1);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", PlayerResetEvent__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
@@ -1351,6 +1473,40 @@ void cSSXAudio::CountdownStart() {}
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", CountdownBeep__9cSSXAudioi);
+#ifdef SKIP_ASM
+// One beep of the start countdown. At 3 the menu music starts fading out; at 1 the race music is picked and
+// started.
+void cSSXAudio::CountdownBeep(int count)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    int patch = 78;
+    static_cast<cBankSys*>(this)->OPTS_Open();
+    cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+    cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+    func_002906B8();
+    if (count == 3) {
+        int state = GetMusicSys()->func_002B49E0();
+        if (state == 0xC9 || state == 1 || state == 2 || state == 3) {
+            if (Unknown627C) {
+                GetMusicSys()->func_002B3D48(2.0f);
+            }
+        }
+    }
+    if (count == 1) {
+        int state = GetMusicSys()->func_002B49E0();
+        if (!GetMusicSys()->Unknown418 || state == 0xC9 || state == 1 || state == 2 || state == 3) {
+            if (Unknown627C) {
+                func_0028D488();
+                func_0028CF98(0, 0, -1, 0);
+                GetMusicSys()->func_002B3A70();
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", func_0029C7B0__9cSSXAudio);
 
@@ -1414,6 +1570,42 @@ void cSSXAudio::ResumeSFX()
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", PlayIconSound__9cSSXAudio9eIconTypeP6cRiderf);
+#ifdef SKIP_ASM
+// A pickup icon was collected (by a local human, when a rider is given). A trick multiplier also queues the
+// speech for its size.
+void cSSXAudio::PlayIconSound(eIconType type, cRider* rider, float multiplier)
+{
+    if (rider && !rider->isLocalHuman()) {
+        return;
+    }
+    int patch = 116;
+    if (type == keIcon_SpeedBoost) {
+        patch = 112;
+    } else if (type == keIcon_TrickBoost) {
+        patch = 113;
+    } else if (type == keIcon_TrickMultiplier) {
+        patch = 117;
+    } else if (type == keIcon_Points) {
+        patch = 118;
+    }
+    static_cast<cBankSys*>(this)->OPTS_Open();
+    cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+    cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+    func_002906B8();
+    if (type == keIcon_TrickMultiplier) {
+        if (multiplier == 2.0f) {
+            func_002A3EB8(rider, 1);
+        } else if (multiplier == 3.0f) {
+            func_002A3EB8(rider, 2);
+        } else if (multiplier == 5.0f) {
+            func_002A3EB8(rider, 4);
+        } else if (multiplier == 10.0f) {
+            func_002A3EB8(rider, 8);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", func_0029D290__9cSSXAudio);
 
@@ -1523,5 +1715,49 @@ void cSSXAudio::ResetWipeoutRecoverHit(cRider* rider)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", PlayWipeoutRecoverHit__9cSSXAudioP6cRiderf);
+#ifdef SKIP_ASM
+// A local human's wipeout recovery bar went up: the pitch rises with how full the bar is.
+void cSSXAudio::PlayWipeoutRecoverHit(cRider* rider, float percent)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    if (rider->isLocalHuman()) {
+        int view = rider->getViewIndex();
+        unsigned short pitch = (int)((percent <? mLastWipeoutRecoverPercent[view]) * 5.0f) * 80 + 0x1000;
+        int patch = 95;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_Vol(127);
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+        GetStreamSys()->OPTS_PitchMult(pitch);
+        func_002906B8();
+        mLastWipeoutRecoverPercent[view] = percent;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", PlayWipeoutRecoverFull__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A local human's wipeout recovery bar filled up: played once per recovery.
+void cSSXAudio::PlayWipeoutRecoverFull(cRider* rider)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    if (rider->isLocalHuman()) {
+        int view = rider->getViewIndex();
+        if (mLastWipeoutRecoverPercent[view] != 1.0f) {
+            int patch = 96;
+            static_cast<cBankSys*>(this)->OPTS_Open();
+            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            GetStreamSys()->OPTS_Vol(127);
+            GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+            func_002906B8();
+            mLastWipeoutRecoverPercent[view] = 1.0f;
+        }
+    }
+}
+#endif

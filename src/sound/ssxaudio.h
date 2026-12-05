@@ -162,7 +162,7 @@ public:
     void func_00297950(struct tInstanceRecord* inst, int soundId, int mesh);
     void func_00297EB8(struct tInstanceRecord* inst, int soundId, int mesh);
     // Unnamed (see docs/unnamed_symbols.md); the world map calls them as it opens and closes.
-    void PlayIconSound(eIconType type, cRider* rider, float volume);
+    void PlayIconSound(eIconType type, cRider* rider, float multiplier);
     void Lift(cRider* rider);
     void WallCollision(cRider* rider); // PSP name
     void CollisionSound(const cRider* rider, tInstanceRecord* inst, int mesh); // PSP name
@@ -471,7 +471,8 @@ public:
     /* 0x5FA8 */ char Unknown5FA8[0x8];
     /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
-    /* 0x5FB8 */ char Unknown5FB8[0x8];
+    /* 0x5FB8 */ char Unknown5FB8[0x4];
+    /* 0x5FBC */ int mCharLiftHandle; // the last takeoff sound (PSP name, PSP 0x798)
     /* 0x5FC0 */ tResourceID mLastPatchRID; // PSP name (PSP 0x7A0); InGameInit sets its section to 50
     /* 0x5FC4 */ int mTonePlaying; // descriptive names: the tone UpdateTone and StopTone look after
     /* 0x5FC8 */ int mToneHandle;  // its bank handle, or -1

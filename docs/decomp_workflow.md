@@ -331,6 +331,14 @@ example, when you replace a stub header they included).
   CSE keeps the 8-byte value in a saved register. A local of the pointer-to-member type goes to the stack.
 - **`bc1t; li v0, 1; li v0, 0; bnel v0`** (a compare turned into a bool and tested again) is an inline bool
   accessor (`rider->isPastFinishLine()`), not the bare comparison.
+- **A call in a min/max macro argument keeps the tests as branches.** `SNDOPTS_MAX(SNDOPTS_MIN(x, 127), 64)`
+  on a plain `int` folds to min/max and becomes two conditional moves. With an inline accessor call in the
+  argument (`(int)(rider->getAudioSpeed_0_to_1() * 127.0f)`) the compiler can't fold it, and the nested
+  `slti; beqz; slti; bnez` tests stay, as in `cSSXAudio::Lift`.
+- **Two calls to the same getter with a load after the first** (`jal getAI; jal getAI; lw s0, 0x7C(v0)` in the
+  second call's delay slot) is a value read into a local before the second call
+  (`int n = getAI()->getNumPlayers(); n += getAI()->NumberOfComputersAllocated;`); one expression keeps the
+  first pointer instead.
 - **The order of the stores after a `new` says what the constructor does.** The scheduler is free to reorder
   the stores to the new object and the store of its pointer, and the order it picks depends on where each was
   written. `cBERewardInterface::getThis` has `bIsActive = false`, the vtable pointer, then `instance`: the
