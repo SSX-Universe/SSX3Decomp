@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,968 | 65.98% |
+| Matching | 9,971 | 66.00% |
 | Partial | 439 | 2.91% |
-| Not started | 4,700 | 31.11% |
+| Not started | 4,697 | 31.09% |
 | **Total** | **15,107** | |
 
-Code matched: 1,762,952 of 3,333,484 bytes (52.89%).
+Code matched: 1,763,528 of 3,333,484 bytes (52.90%).
 
 ## Per-file summary
 
@@ -361,6 +361,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `realcore/system/cmn/mutex2` | 4 | 0 | 0 | 4 |
+| `realcore/system/cmn/systask` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 2 | 6 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
@@ -378,7 +379,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `realcore/codec/cmn/unpack` | 2 | 1 | 0 | 3 |
 | `realcore/system/cmn/realexit` | 2 | 1 | 0 | 3 |
-| `realcore/system/cmn/systask` | 3 | 0 | 1 | 4 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -1086,6 +1086,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DAAC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DABD0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DAE20` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DAF08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB148` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB2B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB718` | 1 | 0 | 0 | 1 |
@@ -1371,6 +1372,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002438E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243AE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00243B18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243B80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243C00` | 1 | 0 | 0 | 1 |
@@ -9306,7 +9308,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DAF08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::RoomMenu(cDebugLobbyScreen::OnSelectUser const &, cDebugLobbyScreen::OnChat const &)` | Matching | 0.00% | 288 |
 
 ### `_Unknown/func_001DB028`
 
@@ -13594,7 +13600,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00243B18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLoadScreen::cLoadScreen(void)` | Matching | 0.00% | 56 |
 
 ### `_Unknown/func_00243B50`
 
@@ -35855,13 +35865,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `PRINT_init` | Matching | 100.00% | 256 |
 | `func_003E5C60` | Matching | 100.00% | 24 |
+| `PRINT_vstring` | Matching | 100.00% | 184 |
 | `PRINT_string(const char*, ...)` | Matching | 100.00% | 80 |
-| `PRINT_vstring` | Matching | 99.78% | 184 |
-| `PRINT_init` | Matching | 99.69% | 256 |
-| `func_003E5E38` | Matching | 99.50% | 80 |
-| `PRINT_setdevicestate` | Matching | 96.07% | 112 |
-| `func_003E5E88` | Matching | 96.07% | 112 |
+| `func_003E5E38` | Matching | 100.00% | 80 |
+| `PRINT_setdevicestate` | Matching | 96.43% | 112 |
+| `func_003E5E88` | Matching | 96.43% | 112 |
 | `PRINT_setchannelstate` | Matching | 95.00% | 80 |
 | `PRINT_string` | Matching | 94.44% | 72 |
 
@@ -35877,12 +35887,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/systask`
 
-3 matching, 0 partial, 1 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SYNCTASK_init` | Matching | 100.00% | 40 |
 | `SYNCTASK_del` | Matching | 100.00% | 96 |
+| `SYNCTASK_run` | Matching | 100.00% | 232 |
 | `SYNCTASK_add` | Matching | 98.08% | 208 |
 
 ### `realcore/system/cmn/timer`
