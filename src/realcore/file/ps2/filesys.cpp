@@ -2,6 +2,7 @@
 #include "filesys.h"
 #include "mutex.h"
 #include "realmem.h"
+#include "string.h"
 
 // The per-name size FILESYS_overhead adds 12 bytes to (unnamed global; 0x00450C5C).
 extern int D_00450C5C;
@@ -214,3 +215,75 @@ void func_003DE4C8() {}
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_bypassqueuefileinfo);
+#ifdef SKIP_ASM
+// A big file added with FILESYS_addbig (layout partly known).
+struct tUnknownBigFile {
+    /* 0x00 */ void* Unknown00; // the big file's header
+    /* 0x04 */ char pad04[0x8];
+    /* 0x0C */ char* Unknown0C; // its name is at 0x10
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ tUnknownBigFile* Unknown14; // the next big file
+};
+
+// The added big files (unnamed; 0x34 into the file system's state).
+extern tUnknownBigFile* D_00519AE4;
+
+// Finds a file without queueing an operation and stores its size in info. The name is either a plain file, which
+// is looked for on the device (when flags has bit 0) and then in the added big files, or "big|member" (or
+// "|member" for any big file). Returns 1 if it was found.
+int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info)
+{
+    char bigName[0x100];
+    char memberName[0x100];
+    int fd;
+    int offset;
+    int size;
+    int found = 0;
+    int type;
+    tUnknownBigFile* big;
+    info->Size = 0;
+    memberName[0] = 0;
+    if (strchr(fileName, '|') != 0) {
+        if (fileName[0] == '|') {
+            type = 2;
+        } else {
+            int length = strchr(fileName, '|') - fileName;
+            type = 4;
+            strncpy(bigName, fileName, length);
+            bigName[length] = 0;
+        }
+        strcpy(memberName, strchr(fileName, '|') + 1);
+    } else {
+        type = 1;
+        if (flags & 1) {
+            type |= 2;
+            strcpy(memberName, fileName);
+        }
+    }
+    if (type & 1) {
+        if (func_003E3208(fileName, flags, &fd) != 0) {
+            found = 1;
+            info->Size = func_003E34E8(fd);
+            func_003E32F8(fd);
+        }
+    }
+    if (found) {
+        return found;
+    }
+    if (type & 6) {
+        big = D_00519AE4;
+        while (big != 0 && !found) {
+            if ((type & 4) && strcmp(big->Unknown0C + 0x10, bigName) != 0) {
+                big = big->Unknown14;
+                continue;
+            }
+            if (BIG_locateentryz(big->Unknown00, memberName, 0, &offset, &size) != 0) {
+                found = 1;
+                info->Size = size;
+            }
+            big = big->Unknown14;
+        }
+    }
+    return found;
+}
+#endif

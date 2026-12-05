@@ -187,6 +187,11 @@ int func_003E2490(const char* s1, const char* s2);
 void func_003E3020(int handles, int names);
 // Sets up the file name table in buffer for count names (FILESYS_initadr).
 int func_003E4040(int count, char* buffer);
+// FILEDEV_open, FILEDEV_getsize and FILEDEV_close in the PSP build (FILESYS_bypassqueuefileinfo). The open stores
+// the device file in *fd and returns nonzero on success.
+int func_003E3208(const char* name, int flags, int* fd);
+int func_003E34E8(int fd);
+void func_003E32F8(int fd);
 
 #ifdef __cplusplus
 }
