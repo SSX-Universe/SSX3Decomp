@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,001 | 66.20% |
+| Matching | 10,003 | 66.21% |
 | Partial | 441 | 2.92% |
-| Not started | 4,665 | 30.88% |
+| Not started | 4,663 | 30.87% |
 | **Total** | **15,107** | |
 
-Code matched: 1,771,056 of 3,333,484 bytes (53.13%).
+Code matched: 1,772,232 of 3,333,484 bytes (53.16%).
 
 ## Per-file summary
 
@@ -1962,6 +1962,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/PRINT_movedevice` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/REF_decode` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
@@ -2229,6 +2230,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sautovol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
+| `snd/cmn/smidplay` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidptch` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spitch` | 1 | 0 | 0 | 1 |
@@ -24175,7 +24177,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/REF_decode`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `REF_decode(void*, const void*, int*)` | Matching | 100.00% | 816 |
 
 ### `_UnknownLib/SNDPKTPLAYI_overhead`
 
@@ -37583,7 +37589,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidplay`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDMIDI_play` | Matching | 98.89% | 360 |
 
 ### `snd/cmn/smidptch`
 
