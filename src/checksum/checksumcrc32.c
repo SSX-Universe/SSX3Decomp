@@ -5,13 +5,14 @@
 typedef struct ChecksumCRC32DataT {
     unsigned int* table; // 0x00: 256-entry lookup table, NULL until _ChecksumCRC32_Init
     int size;            // 0x04: checksum size in bytes (4)
-    int unk08;
+    void* unk08;         // 0x08: points at the final value once _ChecksumCRC32_Stop has run
     unsigned int crc;    // 0x0C: running value
     void* context;       // 0x10: passed to TibExtMemAlloc/TibExtMemFree
 } ChecksumCRC32DataT;
 
 extern ChecksumCRC32DataT _ChecksumCRC32_Data;
-extern const char D_00497508[]; // the checksum type's description (ChecksumCRC32QueryType)
+extern const char D_00497508[];
+extern unsigned int D_004A5B1C; // the final checksum _ChecksumCRC32_Stop hands out (unnamed small global) // the checksum type's description (ChecksumCRC32QueryType)
 
 unsigned int _ChecksumCRC32_Calculate(unsigned int value);
 void _ChecksumCRC32_CreateLookupTable(unsigned int* table);
@@ -101,6 +102,23 @@ int _ChecksumCRC32_Start(void)
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_CalculateBuffer);
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_Stop);
+#ifdef SKIP_ASM
+// Finishes the checksum and hands out its size and value (the size word followed by a pointer to the value).
+int _ChecksumCRC32_Stop(int** result)
+{
+    if (_ChecksumCRC32_Data.table == 0) {
+        return 6;
+    }
+    if (result == 0) {
+        return 2;
+    }
+    _ChecksumCRC32_Data.unk08 = &D_004A5B1C;
+    _ChecksumCRC32_Data.size = 4;
+    D_004A5B1C = ~_ChecksumCRC32_Data.crc;
+    *result = &_ChecksumCRC32_Data.size;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_GetSize);
 #ifdef SKIP_ASM
