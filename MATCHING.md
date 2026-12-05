@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,931 | 65.74% |
+| Matching | 9,932 | 65.74% |
 | Partial | 436 | 2.89% |
-| Not started | 4,740 | 31.38% |
+| Not started | 4,739 | 31.37% |
 | **Total** | **15,107** | |
 
-Code matched: 1,754,396 of 3,333,484 bytes (52.63%).
+Code matched: 1,754,692 of 3,333,484 bytes (52.64%).
 
 ## Per-file summary
 
@@ -359,6 +359,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostnode` | 3 | 1 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
+| `realcore/file/ps2/filesys` | 4 | 0 | 28 | 32 |
 | `realcore/system/cmn/mutex2` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 2 | 6 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
@@ -376,7 +377,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `realcore/codec/cmn/unpack` | 1 | 2 | 0 | 3 |
-| `realcore/file/ps2/filesys` | 3 | 0 | 29 | 32 |
 | `realcore/system/cmn/realexit` | 2 | 1 | 0 | 3 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
@@ -3118,7 +3118,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBankSys::cBankSys(int, int, eSOUNDDEF_MODE)` | Matching | 98.36% | 416 |
+| `cBankSys::cBankSys(int, int, eSOUNDDEF_MODE)` | Matching | 98.64% | 416 |
 
 ### `_Unknown/cBezierMan_construct`
 
@@ -14962,7 +14962,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBankSys::~cBankSys(void)` | Matching | 98.39% | 376 |
+| `cBankSys::~cBankSys(void)` | Matching | 98.71% | 376 |
 
 ### `_Unknown/func_00290018`
 
@@ -35659,12 +35659,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-3 matching, 0 partial, 29 not started (32 total)
+4 matching, 0 partial, 28 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_overhead` | Matching | 100.00% | 72 |
 | `func_003DE4C8()` | Matching | 100.00% | 8 |
+| `FILESYS_completeop` | Matching | 98.51% | 296 |
 | `iFILE_delbigclosecallback` | Matching | 91.67% | 48 |
 
 ### `realcore/std/cmn/strconv`
@@ -37609,14 +37610,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCrowdSys::func_002A7468` | Matching | 100.00% | 528 |
 | `tUnknownCrowdInstance::func_002A68B0(cBankMonitorInstance *, float)` | Matching | 99.98% | 240 |
 | `tUnknownCrowdInstance::func_002A6848` | Matching | 99.96% | 104 |
-| `cCrowdSys::cCrowdSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.53% | 432 |
+| `cCrowdSys::cCrowdSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.90% | 432 |
 | `cCrowdSys::func_002A7040(FileParser &)` | Matching | 99.19% | 640 |
+| `cCrowdSys::~cCrowdSys(void)` | Matching | 99.03% | 456 |
 | `cCrowdSys::func_002A6D78(char const *, char const *, int, int)` | Matching | 99.02% | 448 |
 | `tUnknownCrowdInstance::func_002A64A0(int)` | Matching | 98.99% | 424 |
 | `tUnknownCrowdInstance::func_002A6648(int)` | Matching | 98.99% | 424 |
 | `tUnknownCrowdInstance::func_002A62F0(int, float)` | Matching | 98.72% | 320 |
 | `tUnknownCrowdInstance::func_002A5D08(cSndPlayOpts &, int)` | Partial | 98.69% | 1512 |
-| `cCrowdSys::~cCrowdSys(void)` | Matching | 98.68% | 456 |
 | `cCrowdSys::func_002A6F38` | Matching | 98.48% | 264 |
 | `cCrowdSys::func_002A7678(int)` | Matching | 97.50% | 160 |
 | `cCrowdSys::func_002A7718` | Matching | 96.81% | 144 |
@@ -37733,8 +37734,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cMidiSys::cMidiSys(int, int, eSOUNDDEF_MODE)` | Matching | 99.50% | 408 |
-| `cMidiSys::~cMidiSys(void)` | Matching | 98.39% | 376 |
+| `cMidiSys::cMidiSys(int, int, eSOUNDDEF_MODE)` | Matching | 99.79% | 408 |
+| `cMidiSys::~cMidiSys(void)` | Matching | 98.71% | 376 |
 
 ### `sound/monitor`
 
