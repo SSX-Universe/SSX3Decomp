@@ -1,6 +1,7 @@
 #include "common.h"
 #include "realtimer.h"
 #include "synctask.h"
+#include "thread.h"
 
 INCLUDE_ASM("realcore/system/cmn/timer", TIMER_waitticks);
 #ifdef SKIP_ASM
