@@ -198,7 +198,45 @@ eSOUNDMANAGER_SETMODE cSSXAudio::SetMode(eSOUNDDEF_MODE mode)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_002854F8);
+INCLUDE_ASM("sound/ssxAudio", func_002854F8__9cSSXAudioiPCciP8t4VectoriPvifi);
+#ifdef SKIP_ASM
+int cSSXAudio::func_002854F8(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr,
+                             int pan, float radius, int side)
+{
+    int handle = GetStreamSys()->func_002AAD78(stream, priority, name, offset);
+    if (handle < 0) {
+        return handle;
+    }
+    GetStreamSys()->OPTS_Open();
+    if (radius <= 0.0f) {
+        if (pan) {
+            GetStreamSys()->OPTS_Radius(29.997713f, -1.0f);
+        } else {
+            GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
+        }
+    } else {
+        GetStreamSys()->OPTS_Radius(radius, -1.0f);
+    }
+    GetStreamSys()->OPTS_Ptr(ptr);
+    if (position) {
+        GetStreamSys()->OPTS_Position(position);
+        GetStreamSys()->OPTS_Viewport(GetClosestCamera(position));
+    }
+    if (cBE::getBE()->getInterface(kInt_Newrace) && cBENewRaceInterface::newRace.cGamePath == 2 && pan &&
+        !ReplayMode()) {
+        // The PSP build has no setters for these two (only OPTS_GetTwoPlayerPan/Side).
+        GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
+        GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = side;
+    }
+    cBankMonitorInstance* instance = GetStreamSys()->BANKMONITOR_Create(handle, 0x7F, MONITOR_STREAM);
+    if (instance) {
+        // The stream instance pointer goes into SetStream's bank int.
+        instance->SetStream(reinterpret_cast<int>(GetStreamSys()->func_002AB188(stream)), name, offset);
+    }
+    GetStreamSys()->OPTS_Close();
+    return handle;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", Calc3DPos__9cSSXAudioPC20cBankMonitorInstanceP11SNDPLAYOPTS);
 #ifdef SKIP_ASM
