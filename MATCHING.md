@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,936 | 65.77% |
+| Matching | 9,942 | 65.81% |
 | Partial | 437 | 2.89% |
-| Not started | 4,734 | 31.34% |
+| Not started | 4,728 | 31.30% |
 | **Total** | **15,107** | |
 
-Code matched: 1,755,676 of 3,333,484 bytes (52.67%).
+Code matched: 1,757,036 of 3,333,484 bytes (52.71%).
 
 ## Per-file summary
 
@@ -165,13 +165,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
+| `realcore/file/cmn/stream` | 16 | 2 | 14 | 32 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
 | `ai/control/spincontrol` | 17 | 0 | 2 | 19 |
 | `be/beintoption` | 17 | 0 | 0 | 17 |
 | `main/gamemodehandler` | 15 | 2 | 1 | 18 |
-| `realcore/file/cmn/stream` | 15 | 2 | 15 | 32 |
 | `scripter/scriptobjcammgr` | 17 | 0 | 0 | 17 |
 | `sound/icepick/worldsound` | 16 | 1 | 0 | 17 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
@@ -405,6 +405,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/std/cmn/strconv` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/systask` | 2 | 0 | 2 | 4 |
+| `realcore/system/cmn/timer` | 2 | 0 | 0 | 2 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
@@ -1411,6 +1412,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00270F20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00280640` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00280730` | 1 | 0 | 0 | 1 |
@@ -1937,6 +1939,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/FILE_loadpackat` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackatz` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/GetCodecIData` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/PRINT_movechannel` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movedevice` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
@@ -2122,6 +2125,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D8530` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8540` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8780` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D8CB0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D9A40` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D9AC8` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D9ED0` | 0 | 1 | 0 | 1 |
@@ -2150,6 +2154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003DACE8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DAFD0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB008` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DB208` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB3B8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB3E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB440` | 1 | 0 | 0 | 1 |
@@ -2175,7 +2180,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/fencenode` | 1 | 0 | 8 | 9 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memmove` | 1 | 0 | 0 | 1 |
-| `realcore/system/cmn/timer` | 1 | 0 | 1 | 2 |
 | `realcore/system/ps2/threads` | 1 | 0 | 2 | 3 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
@@ -14518,7 +14522,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00270F20`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cReplay::allocSaveSpace` | Matching | 99.09% | 88 |
 
 ### `_Unknown/func_00270F78`
 
@@ -23998,7 +24006,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/PRINT_movechannel`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PRINT_movechannel(PRINTCHANNEL, int)` | Matching | 100.00% | 184 |
 
 ### `_UnknownLib/PRINT_movedevice`
 
@@ -28114,7 +28126,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D8CB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D8CB0` | Matching | 99.06% | 424 |
 
 ### `_UnknownLib/sn114lib/func_003D8E58`
 
@@ -28378,7 +28394,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DB208`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DB208` | Matching | 99.07% | 432 |
 
 ### `_UnknownLib/sn114lib/func_003DB3B8`
 
@@ -35626,12 +35646,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-15 matching, 2 partial, 15 not started (32 total)
+16 matching, 2 partial, 14 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `validatehandle(int, STREAMHEADERtag**, TAPSTRUCTtag**)` | Matching | 100.00% | 56 |
 | `inbetween(char *, char *, char *)` | Matching | 100.00% | 64 |
+| `decbufferusage(STREAMHEADERtag*, int)` | Matching | 100.00% | 144 |
 | `locaterequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 72 |
 | `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 112 |
 | `STREAM_overhead` | Matching | 100.00% | 40 |
@@ -35781,10 +35802,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/timer`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `TIMER_waitticks` | Matching | 95.45% | 88 |
 | `TIMER_getfrequency` | Matching | 75.00% | 16 |
 
 ### `realcore/system/ps2/threads`
@@ -39893,7 +39915,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWScriptCache::update` | Matching | 100.00% | 96 |
-| `cWScriptCache::load(unsigned int, tWScriptHeader *)` | Matching | 100.00% | 40 |
+| `cWScriptCache::load(unsigned int, tScriptFileHeader *)` | Matching | 100.00% | 40 |
 | `cWScriptCache::getScriptBase(unsigned int) const` | Matching | 100.00% | 24 |
 | `cWScriptCache::~cWScriptCache(void)` | Matching | 99.97% | 144 |
 | `cWScriptCache::init(int)` | Matching | 99.83% | 240 |
