@@ -15,6 +15,7 @@ public:
     }
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool firstTime);
+    virtual bool onInputBegin(cUIInput* input);
     virtual bool onLoseTransition();
 
     /* 0x48 */ char Unknown048;
