@@ -1,5 +1,7 @@
 #include "common.h"
 #include "filesys.h"
+#include "mutex.h"
+#include "realmem.h"
 
 // The per-name size FILESYS_overhead adds 12 bytes to (unnamed global; 0x00450C5C).
 extern int D_00450C5C;
@@ -7,6 +9,58 @@ extern int D_00450C5C;
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
+#ifdef SKIP_ASM
+// The file system's state (unnamed static; 0x00519AB0). The PSP build keeps the same layout at 0x00257B48.
+struct tUnknown00519AB0 {
+    /* 0x00 */ int Unknown00;   // operation slots (FILESYS_initadr's ops)
+    /* 0x04 */ int Unknown04;   // open-file slots (FILESYS_initadr's handles)
+    /* 0x08 */ int Unknown08;   // set to 0xFF at init
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ MUTEX Unknown14; // the file system lock
+    /* 0x24 */ FILEOPERATION_def* Unknown24; // the operation being run
+    /* 0x28 */ FILEOPERATION_def* Unknown28; // Unknown00 operations, then Unknown04 handles
+    /* 0x2C */ char* Unknown2C;  // Unknown04 0x110-byte HANDLE_defs
+    /* 0x30 */ FILEOPERATION_def* Unknown30; // queued operations, by priority
+};
+extern tUnknown00519AB0 D_00519AB0;
+
+// Nonzero when the file name table is used (unnamed global).
+extern int D_00450C60;
+
+// Sets up the file system in buffer (FILESYS_overhead bytes) for the given numbers of open files, file names and
+// operations (0 picks 16, 1000 and 32). Returns 1, or 0 if it was already set up.
+int FILESYS_initadr(int handles, int names, int ops, void* buffer)
+{
+    int nameTable;
+    if (handles == 0) {
+        handles = 16;
+    }
+    if (names == 0) {
+        names = 1000;
+    }
+    if (ops == 0) {
+        ops = 32;
+    }
+    if (D_00519AB0.Unknown00 == 0) {
+        D_00519AB0.Unknown00 = ops;
+        D_00519AB0.Unknown08 = 0xFF;
+        D_00519AB0.Unknown04 = handles;
+        MUTEX_create(&D_00519AB0.Unknown14);
+        D_00519AB0.Unknown28 = (FILEOPERATION_def*)buffer;
+        MEM_fill(D_00519AB0.Unknown28, 0, FILESYS_overhead(handles, names, ops));
+        D_00519AB0.Unknown2C = (char*)(D_00519AB0.Unknown28 + D_00519AB0.Unknown00);
+        if (D_00450C60 != 0) {
+            nameTable = func_003E4040(names, D_00519AB0.Unknown2C + D_00519AB0.Unknown04 * 0x110);
+        } else {
+            nameTable = 0;
+        }
+        func_003E3020(handles, nameTable);
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_overhead);
 #ifdef SKIP_ASM

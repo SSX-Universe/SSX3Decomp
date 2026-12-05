@@ -98,6 +98,8 @@ struct FILEOPERATION_def {
 // The memory the file system needs for this many handles, file names and operations (0 means the default:
 // 16, 1000 and 32).
 int FILESYS_overhead(int handles, int names, int ops);
+// Sets up the file system in buffer (FILESYS_overhead bytes); returns 1, or 0 if it was already set up.
+int FILESYS_initadr(int handles, int names, int ops, void* buffer);
 
 // Runs a queued operation (PSP name and signature).
 void iFILESYS_ExecCommand(struct FILEOPERATION_def* command);
@@ -179,6 +181,10 @@ char* func_003E2F70(const void* data, int index, char* buffer);        // member
 char* func_003E2FC8(const void* data, int index, char* buffer);        // member index's name (BIG_locateentryz)
 // A case-blind strcmp (the PSP's BIG_stricmp sits at the same place, just before BIG_typeofheader).
 int func_003E2490(const char* s1, const char* s2);
+// FILEDEV_init in the PSP build (which also takes the name count and the name table buffer).
+void func_003E3020(int handles, int names);
+// Sets up the file name table in buffer for count names (FILESYS_initadr).
+int func_003E4040(int count, char* buffer);
 
 #ifdef __cplusplus
 }
