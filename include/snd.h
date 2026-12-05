@@ -233,6 +233,9 @@ int iSNDpatchkey(int voice, int* key); // steps key through the voice's keys; 0 
 int SNDPLATFORM_stop(int key); // keys a channel's voices off; returns 0
 void iSNDcalcpitch(int key);
 int iSNDdetunetolinear(int detune); // a detune in cents as a linear pitch (0x1000 = unchanged)
+// The fractional semitone steps iSNDdetunetolinear scales by (256 entries for 0 to +1200 cents, then 256 for
+// -1200 to 0; each is the pitch ratio minus one, in 256ths).
+extern unsigned char D_0044C480[];
 void SNDPLATFORM_setpitch(int key);
 // MIDI sequences: the slot index of a sequence handle, or -8 when the handle is invalid (PSP name and signature).
 int SNDI_midigetseqindex(int handle);
