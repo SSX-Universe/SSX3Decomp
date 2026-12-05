@@ -11,10 +11,13 @@ struct TAPSTRUCTtag;
 // A buffered read request on a stream. Size 0x124 on the PS2.
 struct REQUESTSTRUCTtag {
     /* 0x000 */ int id;       // low byte: index in the stream's request array
-    /* 0x004 */ int active;   // cleared when the request is freed
+    /* 0x004 */ int active;   // cleared when the request is freed; 3 and 4 are later states (readcallback)
     /* 0x008 */ REQUESTSTRUCTtag* prevreq;
     /* 0x00C */ REQUESTSTRUCTtag* nextreq;
-    /* 0x010 */ char pad10[0x114];
+    /* 0x010 */ int Unknown10;      // 1: read up to Unknown118 instead of until a short read (readcallback)
+    /* 0x014 */ char pad14[0x104];
+    /* 0x118 */ int Unknown118;     // the offset the request's reads stop at when Unknown10 is 1
+    /* 0x11C */ char pad11C[0x8];
 };
 
 // Routes chunks whose (type & mask) == value to a tap. Size 0xC.
