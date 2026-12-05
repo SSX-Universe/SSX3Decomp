@@ -44,6 +44,7 @@ extern int D_004A1A70;
 class cFEStateBraggingRights : public cFEStateNet {
 public:
     cFEStateBraggingRights(cUIEngine* engine);
+    virtual ~cFEStateBraggingRights();
     virtual void onGainFocus(cUIState* state);
     virtual bool onGainTransition(bool gained);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
