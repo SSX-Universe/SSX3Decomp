@@ -8,7 +8,7 @@ INCLUDE_ASM("snd/cmn/sbhdrcpy", SNDbankheadercopy);
 int SNDbankheadercopy(void* dest, int bankHandle)
 {
     int result = 0;
-    int size = func_003B6528(bankHandle);
+    int size = SNDbankheadersize(bankHandle);
 
     if (size < 0) {
         result = size;

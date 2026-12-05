@@ -76,7 +76,7 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
     }
     switch (SNDbankadd(&mBankHandle, data)) {
     case 7: {
-        int newSize = func_003B6528(mBankHandle);
+        int newSize = SNDbankheadersize(mBankHandle);
         if (mAllocLocation == 2) {
             SNDbankheadercopy(mpMainMemData, mBankHandle);
         } else {

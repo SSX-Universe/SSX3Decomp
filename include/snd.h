@@ -123,8 +123,9 @@ extern void (*D_004A482C)(int header, int numArgs, ...);
 
 // Banks and voices
 int SNDbankadd(int* pHandle, void* pData);
-// For a bank SNDbankadd returns 7 for: the size of the part to keep, and copying that part to dest.
-int func_003B6528(int bankHandle);
+// For a bank SNDbankadd returns 7 for: the size of the part to keep (PSP name; the PSP adds a second field of
+// the bank record to it), and copying that part to dest.
+int SNDbankheadersize(int bankHandle);
 int SNDbankheadercopy(void* dest, int bankHandle);
 int SNDbankremove(int handle);
 int SNDplaysetdef(SNDPLAYOPTS* opts); // fills opts with the defaults; returns 0

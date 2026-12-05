@@ -230,7 +230,7 @@ void cAsyncSys::ASYNCSYS_Update()
                                                 mFilename[mFilenameIndex.Peek()], pMainMem, size);
                     } else {
                         // Only part of the bank has to stay in main memory: copy that part.
-                        int keepSize = func_003B6528(mHandle);
+                        int keepSize = SNDbankheadersize(mHandle);
                         void* pMainMem =
                             ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), keepSize, mMainMemFlags.Peek());
                         SNDbankheadercopy(pMainMem, mHandle);
