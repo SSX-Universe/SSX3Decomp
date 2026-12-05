@@ -405,6 +405,41 @@ unsigned char* STREAM_get(int handle)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_release);
+#ifdef SKIP_ASM
+// Hands a chunk taken with STREAM_get back to the stream: marks it free (type -2) and takes its size off the buffer
+// usage. A stream that stopped on a full buffer (state 2) starts reading again.
+void STREAM_release(int handle, void* chunk)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    STREAMCHUNKHDR* hdr = (STREAMCHUNKHDR*)chunk;
+    int state;
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return;
+    }
+    if ((char*)hdr < stream->bufferstart || stream->bufferend - 8 < (char*)hdr) {
+        return;
+    }
+    if (hdr->type == -2) {
+        return;
+    }
+    hdr->type = -2;
+    decbufferusage(stream, hdr->size);
+    MUTEX_lock(&stream->mutex);
+    state = stream->state;
+    if (state == 2) {
+        stream->state = 1;
+    }
+    MUTEX_unlock(&stream->mutex);
+    if (state == 2) {
+        if (stream->greedystate != 0) {
+            restartstream(stream, stream->priorityhigh);
+        } else {
+            restartstream(stream, stream->prioritylow);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", func_003E14C8);
 #ifdef SKIP_ASM
