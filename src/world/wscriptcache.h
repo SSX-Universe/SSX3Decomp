@@ -8,6 +8,7 @@
 
 class cWorld;
 struct tWScriptMissionData;
+struct tWScriptGlobalData; // a global script's entry in the world data; not declared yet
 // A world script file's header (tScriptFileHeader on the PSP, size 0x5C). The PSP names the counts; the members
 // after each count are unnamed there. Only the members used by decompiled code are declared.
 struct tWScriptHeader {
@@ -16,7 +17,8 @@ struct tWScriptHeader {
     /* 0x08 */ char ScriptCookie[4];
     /* 0x0C */ int WorldCheckSum;
     /* 0x10 */ int NumGlobalScriptData;
-    /* 0x14 */ char Unknown14[0x28 - 0x14];
+    /* 0x14 */ const tWScriptGlobalData* Unknown14; // the global script data (getGlobalScripts)
+    /* 0x18 */ char Unknown18[0x28 - 0x18];
     /* 0x28 */ int NumProcessScriptData; // PSP name (tScriptFileHeader)
     /* 0x2C */ char Unknown2C[0x38 - 0x2C];
     /* 0x38 */ unsigned int NumWScriptScriptHeaders;
@@ -24,7 +26,6 @@ struct tWScriptHeader {
     /* 0x40 */ char Unknown40[0x5C - 0x40];
 };
 struct tWScriptProcessData;
-struct tWScriptGlobalData; // a global script's entry in the world data; not declared yet
 
 // The world scripts of one section. Size 0xC. Only the members used by decompiled code are declared.
 class cWScriptCacheEntry {
