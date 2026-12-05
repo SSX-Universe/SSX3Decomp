@@ -107,9 +107,8 @@ void SND3dpos(int handle, int azimuth, int elevation);
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDvol(int handle, int volume);
 void SNDpitchmult(int handle, int pitch);
-// The stream for a handle, or null when it is out of range (the PSP build's SNDSTRMI_getstreamptr; see
-// docs/unnamed_symbols.md).
-struct tUnknownSndStream* func_003B6A38(int handle);
+// The stream for a handle, or null when it is out of range. The PSP build mangles it as SNDSTRMI_getstreamptr(int).
+struct tUnknownSndStream* SNDSTRMI_getstreamptr(int handle);
 void SNDstop(int handle); // stops a bank sound
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
 int func_003B6820(int bank, int patch, SNDPLAYOPTS* opts);

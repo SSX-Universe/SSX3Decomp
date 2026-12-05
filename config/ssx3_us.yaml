@@ -4407,7 +4407,7 @@ segments:
       - [0x2b78b8, c, _UnknownLib/func_003B68B8]  # needs to be sorted
       - [0x2b7948, c, _UnknownLib/func_003B6948]  # needs to be sorted
       - [0x2b79d8, c, _UnknownLib/func_003B69D8]  # needs to be sorted
-      - [0x2b7a38, c, _UnknownLib/func_003B6A38]  # needs to be sorted
+      - [0x2b7a38, c, _UnknownLib/SNDSTRMI_getstreamptr]  # needs to be sorted
       - [0x2b7a70, c, _UnknownLib/func_003B6A70]  # needs to be sorted
       - [0x2b7ad8, c, _UnknownLib/func_003B6AD8]  # needs to be sorted
       - [0x2b7b10, c, _UnknownLib/func_003B6B10]  # needs to be sorted

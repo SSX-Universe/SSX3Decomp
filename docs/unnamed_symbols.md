@@ -51,7 +51,6 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 57 | `func_00371F98__FPvi` | 0x00371F98 | render/dmautil (caller func_00383808__15cPS2GraphicsManiiiiiiii) | The same for the GIF (DMA channel 2), after setting GIF_MODE to 4. |
 | 58 | `func_00372098__Fi` | 0x00372098 | render/dmautil | Sets (after touching D_PCR, then writing 1 to it) or clears the DMA controller enable bit in D_CTRL. |
 | 59 | `func_00187A38__15cFEStateMemCard` | 0x00187A38 | _Unknown/func_00187180 (cFEStateMemCard::callbackFileChecked) | A member (this = mInstance) that steps the profile/settings file reads through mStage, calling cMCOverlayManager::readSetFileType and hasCardStatusCriticalError. Possibly one of the PSP's startProfileRead, startSettingsRead or updateFreeSpaceCheckState, but nothing proves which; the PSP map has no cFEStateMemCard methods and July 17 has only its ctor, dtor and onWidgetEvent (checked PSP + July 17). |
-| 60 | `func_003B6A38` | 0x003B6A38 | snd/cmn/sstpmult (SNDSTRM_pitchmult) | The stream for a handle, or null when the handle is negative or not below the stream count byte D_0050A92E (table D_0050A0A0). The same code as the PSP build's `SNDSTRMI_getstreamptr(int)` (0x34E9B0), which is C++-mangled there; the PS2 unit is a .c file (_UnknownLib/func_003B6A38.c), so renaming it to SNDSTRMI_getstreamptr__Fi needs the unit turned into .cpp (manager). checked PSP + July 17 (July 17 has no SNDSTRM symbols). |
 
 ## Data
 
