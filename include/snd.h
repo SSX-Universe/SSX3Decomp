@@ -220,11 +220,15 @@ struct SNDGLOBALSTATE {
     /* 0x175 */ signed char Unknown175; // the master volume SNDmastervol sets (0 to 127)
     /* 0x176 */ volatile signed char incritical;
     /* 0x177 */ signed char numserverclients100hz;
-    /* 0x178 */ char Unknown178[0x6];
+    /* 0x178 */ char Unknown178;
+    /* 0x179 */ signed char numuserdataclients; // PSP name
+    /* 0x17A */ char Unknown17A[0x4];
     /* 0x17E */ short Unknown17E; // the number of channels in chan
     /* 0x180 */ char Unknown180[0x4];
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
-    /* 0x19C */ char Unknown19C[0x54];
+    /* 0x19C */ char Unknown19C[0x2C];
+    /* 0x1C8 */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info); // PSP name; 4 entries in the PSP build
+    /* 0x1D8 */ char Unknown1D8[0x18];
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
 };
