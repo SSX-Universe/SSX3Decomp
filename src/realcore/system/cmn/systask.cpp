@@ -13,6 +13,10 @@ struct tUnknownSyncTask {
 
 // The synchronous task table, 16 slots (0x100 bytes).
 extern tUnknownSyncTask D_0051ED98[];
+// How many SYNCTASK_add calls are in progress (raised and lowered around the table search; name unknown).
+extern int D_00450E00;
+// The current task tick (name unknown).
+extern int D_00450DD0;
 
 INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_init);
 #ifdef SKIP_ASM
@@ -23,6 +27,41 @@ void SYNCTASK_init(void)
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_add);
+#ifdef SKIP_ASM
+void SYNCTASK_add(void* func, int interval, int delay)
+{
+    int skip;
+    int slot;
+    int i;
+
+    slot = -1;
+    if (interval == -1) {
+        interval = 0;
+    } else if (interval == 0) {
+        interval = 1;
+    }
+    // A nested call skips one free slot per level, so it doesn't take the slot the outer call is filling.
+    skip = D_00450E00++;
+    for (i = 0; i < 16; i++) {
+        if (D_0051ED98[i].func == func) {
+            slot = i;
+        } else if (D_0051ED98[i].func == 0 && slot == -1) {
+            if (skip != 0) {
+                skip--;
+            } else {
+                slot = i;
+            }
+        }
+    }
+    if (slot != -1) {
+        D_0051ED98[slot].func = func;
+        D_0051ED98[slot].Unknown4 = interval;
+        D_0051ED98[slot].Unknown8 = D_00450DD0 + delay;
+        D_0051ED98[slot].UnknownC = 0;
+    }
+    D_00450E00--;
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_del);
 #ifdef SKIP_ASM
