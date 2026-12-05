@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,756 | 64.58% |
+| Matching | 9,763 | 64.63% |
 | Partial | 415 | 2.75% |
-| Not started | 4,936 | 32.67% |
+| Not started | 4,929 | 32.63% |
 | **Total** | **15,107** | |
 
-Code matched: 1,717,940 of 3,333,484 bytes (51.54%).
+Code matched: 1,718,852 of 3,333,484 bytes (51.56%).
 
 ## Per-file summary
 
@@ -241,6 +241,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
+| `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
@@ -369,7 +370,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
-| `realcore/file/cmn/syncfile` | 3 | 0 | 7 | 10 |
 | `realcore/system/cmn/realexit` | 2 | 1 | 0 | 3 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
@@ -35183,13 +35183,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/syncfile`
 
-3 matching, 0 partial, 7 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `synccallback(int, int, void*)` | Matching | 100.00% | 264 |
+| `FILESYS_opensync` | Matching | 100.00% | 112 |
 | `FILESYS_readsync` | Matching | 100.00% | 32 |
 | `FILESYS_writesync` | Matching | 100.00% | 32 |
+| `FILESYS_addbigsync` | Matching | 100.00% | 112 |
+| `syncblockio(int, int, void*, int, int, int (*)(int, int, void*, int, int, void*))` | Matching | 97.50% | 160 |
 | `FILESYS_closesync` | Matching | 95.45% | 88 |
+| `FILESYS_sizesync` | Matching | 95.45% | 88 |
+| `FILESYS_delbigsync` | Matching | 95.45% | 88 |
+| `FILESYS_existssync` | Matching | 95.45% | 88 |
 
 ### `realcore/file/ps2/filesys`
 
