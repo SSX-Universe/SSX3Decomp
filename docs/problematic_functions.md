@@ -194,9 +194,6 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   D_570 >> 3 (computed in C++, unsigned: retail uses srl) into vi27, vnop, vnop, vcallmsr, then cfc2.i vi1 and
   cfc2.ni vi2 into locals that are then copied to the reference outputs (writing the references directly
   spills them to the stack).
-- vu0micro.h: vu0Micro6E0 (micro subroutine 0x6E0; opus-1, task 11192), added for gIsPointInsideTri. One asm
-  volatile block: lqc2 the corners and the point into vf10-vf13, ctc2.ni of D_6E0 >> 3 (a signed int in C++:
-  retail uses sra) into vi27, vnop, vnop, vcallmsr, cfc2.i vi2.
 - vector.h: `t4Matrix::translate(const t4Vector&)` (PSP t4mat::translate; "m" operands on the four rows and v,
   volatile: without it GCC moves the 1.0 load above the call before it) and eamath.h t4Matrix::rotate (PSP name),
   added for cScriptManualAlgorithm::getPose.
@@ -1730,3 +1727,4 @@ chained assignment in both directions.
 | netgame/netgameutil | `NetGameUtilConnect` | 94.1% | equivalent | Same 'gmut'/'conn' rpc call, arguments and result. The stores of the constant 1 and the result pointer to the stack args are scheduled differently. Tried: a variadic rpc call prototype (no change) |
 | realcore/system/cmn/realexit | `REAL_addexit` | 45.1% | equivalent | Same two searches of the 64-entry exit table. Retail peels the first slot of the free-slot search and indexes `D_00450C78[i]` on each pass; ours walks a pointer. Tried a peeled first slot (54.6%) and a while loop (44.1%) |
 | realcore/file/cmn/locatbig | `BIG_count` | 94.1% | equivalent | Same header checks and byte reads. Retail computes `header + 8` into a0 and reads from it (the PSP inline `getm`); ours reads straight off the header. An inline `getm` loop got 62.3% |
+| _UnknownLib/sn114lib/func_003D6F80 | `func_003D6F80` | 95.52% | equivalent | Same loads, divides and bit loop. Retail computes r*width twice (written as `(r + 1) * width`, which got it from 84%), then forms the bitmap pointer as `(first >> 3) + 1` added to data after the `remaining > 0` test; ours does the +1 before the test and adds in the other operand order (one addiu/addu pair). Tried: the pointer inside the if (80.41%), a byte local (89.43%), `&data[(first >> 3) + 1]`, `data + 1 + (first >> 3)` and `(first >> 3) + 1 + data` (95.41%), `data + (first >> 3) + 1` (best) |
