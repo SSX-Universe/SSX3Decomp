@@ -2,6 +2,7 @@
 #include "filesys.h"
 #include "stream.h"
 #include "realfile.h"
+#include "string.h"
 
 int validatehandle(int handle, STREAMHEADERtag** stream, TAPSTRUCTtag** tap);
 
@@ -259,6 +260,42 @@ int func_003E0C58(int handle)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_queuefile);
+#ifdef SKIP_ASM
+// Queues a file on the stream and starts the stream if it was idle; returns the request's id (0 on failure).
+int STREAM_queuefile(int handle, const char* fileName, int offset, int id)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    REQUESTSTRUCTtag* req;
+    int state;
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return 0;
+    }
+    req = getfreerequest(stream);
+    if (req == 0) {
+        return 0;
+    }
+    req->Unknown10 = 0;
+    strncpy(req->Unknown14, fileName, 0xFF);
+    req->Unknown118 = offset;
+    req->Unknown11C = id;
+    queuerequest(stream, req);
+    MUTEX_lock(&stream->mutex);
+    state = stream->state;
+    if (state == 0) {
+        stream->state = 1;
+    }
+    MUTEX_unlock(&stream->mutex);
+    if (state == 0) {
+        if (stream->greedystate != 0) {
+            startnextrequest(stream, stream->priorityhigh);
+        } else {
+            startnextrequest(stream, stream->prioritylow);
+        }
+    }
+    return req->id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", func_003E0D80);
 
