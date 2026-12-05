@@ -3,6 +3,8 @@
 #include "stream.h"
 #include "realfile.h"
 #include "string.h"
+#include "thread.h"
+#include "synctask.h"
 
 int validatehandle(int handle, STREAMHEADERtag** stream, TAPSTRUCTtag** tap);
 
@@ -258,6 +260,29 @@ INCLUDE_ASM("realcore/file/cmn/stream", STREAM_create);
 INCLUDE_ASM("realcore/file/cmn/stream", func_003E0948);
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_destroy);
+#ifdef SKIP_ASM
+// Kills the stream, waits for its read to stop (state 1), then frees it and closes its file.
+void STREAM_destroy(int handle)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+
+    if (validatehandle(handle, &stream, &tap) == 0) {
+        STREAM_kill(handle);
+        while (stream->state == 1) {
+            if (THREAD_iscurrent(0)) {
+                SYNCTASK_run(0);
+            }
+            THREAD_yield(0);
+        }
+        stream->id = 0;
+        MUTEX_destroy(&stream->mutex);
+        if (stream->fhandle != 0) {
+            FILESYS_closesync(stream->fhandle, 100);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", func_003E0AD8);
 
