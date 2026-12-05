@@ -2,23 +2,7 @@
 #include "debug.h"
 #include "stdio.h"
 
-// A print channel. Size 0x8.
-struct tUnknownPrintChannel {
-    /* 0x0 */ int Unknown00;
-    /* 0x4 */ unsigned int enabled : 1;
-    /* 0x4 */ unsigned int Unknown04_1 : 1; // PRINT_movechannel(1, ...) switches only the channels with this set
-};
-
-// An output device. Size 0xC.
-struct tUnknownPrintDevice {
-    /* 0x0 */ int Unknown00;
-    /* 0x4 */ void (*func)(PRINTCHANNEL channel, const char* text);
-    /* 0x8 */ unsigned int enabled : 1;
-};
-
-extern tUnknownPrintChannel D_00450E08[64];
 extern int D_00451008; // nonzero once PRINT_init has run
-extern tUnknownPrintDevice D_00451250[8];
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_init);
 #ifdef SKIP_ASM
@@ -31,18 +15,18 @@ void PRINT_init()
     if (D_00451008 == 0) {
         D_00451008 = 1;
         for (i = 0; i < 8; i++) {
-            D_00451250[i].enabled = 0;
+            PRINTdevicelist[i].enabled = 0;
         }
         for (i = 0; i < 64; i++) {
-            D_00450E08[i].enabled = 0;
+            PRINTchannellist[i].enabled = 0;
         }
         for (i = 4; i < 8; i++) {
-            D_00451250[i].Unknown00 = 0;
-            D_00451250[i].func = 0;
+            PRINTdevicelist[i].name = 0;
+            PRINTdevicelist[i].func = 0;
         }
         for (i = 14; i < 64; i++) {
-            D_00450E08[i].Unknown00 = 0;
-            D_00450E08[i].Unknown04_1 = 0;
+            PRINTchannellist[i].name = 0;
+            PRINTchannellist[i].real = 0;
         }
         PRINT_setchannelstate((PRINTCHANNEL)2, 1);
         PRINT_setdevicestate((PRINTDEVICE)2, 1);
@@ -72,11 +56,11 @@ void PRINT_vstring(PRINTCHANNEL channel, const char* format, va_list args)
     if (D_00451008 == 0) {
         PRINT_init();
     }
-    if (D_00450E08[channel].enabled) {
+    if (PRINTchannellist[channel].enabled) {
         vsprintf(text, format, args);
         for (i = 0; i < 8; i++) {
-            if (D_00451250[i].enabled && D_00451250[i].func != 0) {
-                D_00451250[i].func(channel, text);
+            if (PRINTdevicelist[i].enabled && PRINTdevicelist[i].func != 0) {
+                PRINTdevicelist[i].func(channel, text);
             }
         }
     }
@@ -107,7 +91,7 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicestate);
 #ifdef SKIP_ASM
 void PRINT_setdevicestate(PRINTDEVICE device, int state)
 {
-    if (D_00451250[device].func != 0) {
+    if (PRINTdevicelist[device].func != 0) {
         if (D_00451008 == 0) {
             PRINT_init();
         }
@@ -124,20 +108,20 @@ int func_003E5E38(PRINTDEVICE device)
     if (D_00451008 == 0) {
         PRINT_init();
     }
-    return D_00451250[device].enabled;
+    return PRINTdevicelist[device].enabled;
 }
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", func_003E5E88);
 #ifdef SKIP_ASM
 // Installs a device's output function.
-void func_003E5E88(PRINTDEVICE device, int unknown, void (*func)(PRINTCHANNEL channel, const char* text))
+void func_003E5E88(PRINTDEVICE device, const char* name, void (*func)(PRINTCHANNEL channel, const char* text))
 {
     if (D_00451008 == 0) {
         PRINT_init();
     }
-    D_00451250[device].Unknown00 = unknown;
-    D_00451250[device].func = func;
+    PRINTdevicelist[device].name = name;
+    PRINTdevicelist[device].func = func;
 }
 #endif
 

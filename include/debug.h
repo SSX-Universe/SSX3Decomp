@@ -6,6 +6,14 @@
 // EA's C debug output library (realcore printstr). Values are unknown.
 enum PRINTCHANNEL {};
 
+// One print channel (PSP type; the table is PRINTchannellist, 64 of them).
+struct PRINTCHANNELINFO {
+    /* 0x0 */ const char* name;
+    /* 0x4 */ unsigned int enabled : 1;
+    /* 0x4 */ unsigned int real : 1; // PRINT_movechannel(1, ...) switches only the channels with this set
+    /* 0x4 */ unsigned int pad : 30;
+};
+
 // The print devices (PSP names and values).
 enum PRINTDEVICE {
     PRINT_NULL = 0,
@@ -18,13 +26,15 @@ enum PRINTDEVICE {
 // One print device (PSP layout). Size 0xC.
 struct PRINTDEVICEINFO {
     /* 0x0 */ const char* name;
-    /* 0x4 */ void* func; // a PRINTFUNCTION, whose type isn't known yet
+    /* 0x4 */ void (*func)(PRINTCHANNEL channel, const char* text); // PSP PRINTFUNCTION; PRINT_vstring calls it
     /* 0x8 */ unsigned int enabled : 1;
     /* 0x8 */ unsigned int pad : 31;
 };
 
 // The device table, 8 entries (PSP name).
 extern PRINTDEVICEINFO PRINTdevicelist[];
+// The channel table, 64 entries (PSP name).
+extern PRINTCHANNELINFO PRINTchannellist[];
 
 // The C++ helpers in _UnknownLib that switch a channel or device on or off (PSP names).
 void PRINT_movedevice(PRINTDEVICE device, int state);
@@ -40,7 +50,7 @@ void PRINT_vstring(PRINTCHANNEL channel, const char* format, va_list args);
 void PRINT_string(int channel, const char* format, ...);
 void PRINT_setdevicestate(PRINTDEVICE device, int state);
 int func_003E5E38(PRINTDEVICE device);
-void func_003E5E88(PRINTDEVICE device, int unknown, void (*func)(PRINTCHANNEL channel, const char* text));
+void func_003E5E88(PRINTDEVICE device, const char* name, void (*func)(PRINTCHANNEL channel, const char* text));
 void PRINT_setchannelstate(PRINTCHANNEL channel, int state);
 // printf to print channel 2.
 void DEBUG_trace(const char* format, ...);
