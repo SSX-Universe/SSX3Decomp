@@ -9,6 +9,16 @@
 #include "ai/being.h"
 #include "util/objectinterface.h"
 
+INCLUDE_ASM("object/parentmodifier", updateRootTransform__17cPositionModifier);
+#ifdef SKIP_ASM
+// The transform's translation follows Offset.
+void cPositionModifier::updateRootTransform()
+{
+    Transform.setOffset(Offset);
+    RootTransformDirty = false;
+}
+#endif
+
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__17cPositionModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cPositionModifier::writeToReplayFrame(cBxReplayFrame* frame)

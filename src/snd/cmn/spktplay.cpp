@@ -26,6 +26,15 @@ struct SNDPACKETSTATE {
 };
 extern SNDPACKETSTATE D_005157B8;
 
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_overhead__Fi);
+#ifdef SKIP_ASM
+// Bytes a packet player needs for channels channels: 0x9C of header plus 0x20 per channel.
+int SNDPKTPLAYI_overhead(int channels)
+{
+    return channels * 0x20 + 0x9C;
+}
+#endif
+
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_overhead);
 #ifdef SKIP_ASM
 int SNDPKTPLAY_overhead(int channels)

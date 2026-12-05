@@ -4,6 +4,8 @@
 #include "ui/uistate.h"
 #include "ui/uiengine.h"
 
+INCLUDE_ASM("ui/uiicon", render2D__7cUIIconff);
+
 INCLUDE_ASM("ui/uiicon", setTextureByHashValue__7cUIIconi);
 #ifdef SKIP_ASM
 // Points the icon at the texture with the given name hash in the engine's texture bank.

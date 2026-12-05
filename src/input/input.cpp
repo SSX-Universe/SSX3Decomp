@@ -9,3 +9,12 @@ float cInput::getValue(eInputStates state)
 }
 #endif
 
+INCLUDE_ASM("input/input", func_00320C18);
+
+INCLUDE_ASM("input/input", getState__6cInput12eInputStates);
+#ifdef SKIP_ASM
+int cInput::getState(eInputStates state)
+{
+    return Map->getState(Pad, state);
+}
+#endif

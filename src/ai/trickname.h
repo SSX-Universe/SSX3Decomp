@@ -22,10 +22,10 @@ struct tTrickNameDef {
     unsigned int monster : 5;
 };
 
-// The trick that one monster trick requires (no source name). Size 0x10.
-struct tUnknownMonsterTrickReq {
-    /* 0x0 */ int Id;
-    /* 0x4 */ int Unknown4;
+// A named "monster" trick: the parts a trick needs to count as it, and its points. Size 0x10.
+struct tMonsterTrick {
+    /* 0x0 */ int monster;
+    /* 0x4 */ int points;
     /* 0x8 */ unsigned char orient;
     /* 0x9 */ unsigned char spin;
     /* 0xA */ unsigned char reps;

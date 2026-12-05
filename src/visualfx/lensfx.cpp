@@ -26,6 +26,23 @@ inline float cLensFxMan::getHaloRadius(unsigned int type)
     return radius;
 }
 
+INCLUDE_ASM("visualfx/lensfx", getHaloRadius__10cLensFxMani);
+#ifdef SKIP_ASM
+// The radius of a halo of the given type (bits 4-6 of its flags); the halo render code uses the same values.
+float cLensFxMan::getHaloRadius(int type)
+{
+    switch (type) {
+    case 0x10:
+        return 180.0f;
+    case 0x20:
+        return 100.0f;
+    case 0x40:
+        return 350.0f;
+    }
+    return 0.0f;
+}
+#endif
+
 INCLUDE_ASM("visualfx/lensfx", __10cLightHalo);
 #ifdef SKIP_ASM
 // visualfx/lensfx: called for each of cLensFxMan's queued halos and as cSunHalo's base constructor.

@@ -1,4 +1,9 @@
 #include "common.h"
+#include "fe/ovstatepause.h"
+#include "argb.h"
+#include "fe/festatebackground.h"
+#include "fe/festatetransition.h"
+#include "ui/uistatestack.h"
 #include "fe/festatetitle.h"
 #include "fe/fereal.h"
 #include "input/inputpad.h"
@@ -10,6 +15,80 @@
 #include "ui/uiscreen.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+
+INCLUDE_ASM("fe/festatetitle", DisableTextWidget__FP8cUIThing);
+#ifdef SKIP_ASM
+// Greys out a widget: it stops taking focus and is drawn at no more than half alpha.
+void DisableTextWidget(cUIThing* widget)
+{
+    widget->setStatic(true);
+
+    tARGB colour = widget->mColour; // the PSP calls cUIThing::getColour
+    if (colour.A > 0.5f) {
+        colour.A = 0.5f;
+        widget->setColour(colour);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatetitle", onCreateScreen__18cFEStateBackground);
+#ifdef SKIP_ASM
+void cFEStateBackground::onCreateScreen()
+{
+    cUIScreen* screen = getEngine()->addScreenByHashName(this, GetHashValue32("snowanim"), 0);
+    if (screen) {
+        screen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festatetitle", onCreateScreen__18cFEStateTransition);
+#ifdef SKIP_ASM
+void cFEStateTransition::onCreateScreen()
+{
+    mpSnow = getEngine()->addScreenByHashName(this, GetHashValue32("transition"), 0);
+    mpWhite = getEngine()->addScreenByHashName(this, GetHashValue32("whitefade"), 0);
+}
+#endif
+
+INCLUDE_ASM("fe/festatetitle", onScreenEvent__18cFEStateTransitionP9cUIScreenUi);
+#ifdef SKIP_ASM
+// The screen's "end" event hides the state and the screen, and "start" shows them.
+bool cFEStateTransition::onScreenEvent(cUIScreen* screen, unsigned int event)
+{
+    unsigned int end = GetHashValue32("end");
+    unsigned int start = GetHashValue32("start");
+    if (event == end) {
+        mAttrState.mVisible = false;
+        screen->mRootGroup.mAttr.mVisible = false;
+    } else if (event == start) {
+        mAttrState.mVisible = true;
+        screen->mRootGroup.mAttr.mVisible = true;
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("fe/festatetitle", handleEvent__18cFEStateTransitioniPv);
+#ifdef SKIP_ASM
+// Event 0 shows and plays the snow transition (with its sound), event 1 the white one.
+int cFEStateTransition::handleEvent(int event, void* data)
+{
+    if (event == 0) {
+        if (mpSnow) {
+            mpSnow->mRootGroup.mAttr.mVisible = 1;
+            mpSnow->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+            cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_SnowSwoosh);
+        }
+    } else if (event == 1) {
+        if (mpWhite) {
+            mpWhite->mRootGroup.mAttr.mVisible = 1;
+            mpWhite->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatetitle", __13cFEStateTitleP9cUIEngine);
 #ifdef SKIP_ASM

@@ -1,4 +1,6 @@
 #include "common.h"
+#include "realmem.h"
+#include "ai/trickname.h"
 #include "replay/frameptr.h"
 #include <stdio.h>
 #include "ai/ridermetrix.h"
@@ -20,6 +22,36 @@
 #include "ai/riderhandler.h"
 #include "be/beintecon.h"
 #include "ai/ai.h"
+
+INCLUDE_ASM("ai/ridermetrix", gGenTrickName__FPcPC13tTrickNameDefi);
+
+extern tMonsterTrick D_0043D608[24]; // see docs/unnamed_symbols.md
+
+INCLUDE_ASM("ai/ridermetrix", gGenMonsterTrickReqName__FPcii);
+#ifdef SKIP_ASM
+void gGenMonsterTrickReqName(char* name, int id, int size)
+{
+    for (int i = 0; i < 24; i++) {
+        if (D_0043D608[i].monster == id) {
+            tTrickNameDef trick;
+            MEM_fill(&trick, 0, sizeof(trick));
+            trick.orient = D_0043D608[i].orient;
+            trick.spin = D_0043D608[i].spin;
+            trick.reps = D_0043D608[i].reps;
+            trick.flip = D_0043D608[i].flip;
+            trick.postSpin = D_0043D608[i].postSpin;
+            trick.grab = D_0043D608[i].grab;
+            trick.lateGrab = D_0043D608[i].lateGrab;
+            if (trick.lateGrab != 0) {
+                trick.toLate = 1;
+            }
+            gGenTrickName(name, &trick, size);
+            return;
+        }
+    }
+    name[0] = 0;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", __6cHUDFX);
 #ifdef SKIP_ASM
@@ -2117,21 +2149,6 @@ bool cRiderMetrix::buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPip
 
 INCLUDE_ASM("ai/ridermetrix", checkForMonsterTrick__12cRiderMetrixR13tTrickNameDef);
 #ifdef SKIP_ASM
-// A named "monster" trick: the parts a trick needs to count as it, and its points. Size 0x10.
-struct tMonsterTrick {
-    /* 0x0 */ int monster;
-    /* 0x4 */ int points;
-    /* 0x8 */ unsigned char orient;
-    /* 0x9 */ unsigned char spin;
-    /* 0xA */ unsigned char reps;
-    /* 0xB */ unsigned char flip;
-    /* 0xC */ unsigned char postSpin;
-    /* 0xD */ unsigned char grab;
-    /* 0xE */ unsigned char lateGrab;
-};
-
-extern tMonsterTrick D_0043D608[24]; // see docs/unnamed_symbols.md
-
 // A trick that is a monster trick is renamed to it; returns its points, or 0.
 int cRiderMetrix::checkForMonsterTrick(tTrickNameDef& trick)
 {

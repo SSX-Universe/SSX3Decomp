@@ -2,6 +2,8 @@
 #include "animation/animdatabase.h"
 #include "animation/dcmpmain.h"
 
+INCLUDE_ASM("animation/dcmpmain", dcmpGetFrame__FPC17tCmpFrameAccessorfiiPf);
+
 INCLUDE_ASM("animation/dcmpmain", dcmpInitFrameAccessor__FP17tCmpFrameAccessorPCUci);
 #ifdef SKIP_ASM
 // PSP dcmpGet3Float (inlined here): a float stored as its top three bytes, little-endian.

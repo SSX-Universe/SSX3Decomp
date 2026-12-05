@@ -4,6 +4,37 @@
 
 extern int D_00451008; // nonzero once PRINT_init has run
 
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movedevice__F11PRINTDEVICEi);
+#ifdef SKIP_ASM
+void PRINT_movedevice(PRINTDEVICE device, int state)
+{
+    PRINTdevicelist[device].enabled = state;
+}
+#endif
+
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movechannel__F12PRINTCHANNELi);
+#ifdef SKIP_ASM
+// Switches a channel on or off. Channel 0 means every channel; channel 1 means every channel with real set.
+void PRINT_movechannel(PRINTCHANNEL channel, int state)
+{
+    int i;
+
+    if (channel == 0) {
+        for (i = 0; i < 64; i++) {
+            PRINTchannellist[i].enabled = state != 0;
+        }
+    } else if (channel == 1) {
+        for (i = 0; i < 64; i++) {
+            if (PRINTchannellist[i].real) {
+                PRINTchannellist[i].enabled = state != 0;
+            }
+        }
+    } else {
+        PRINTchannellist[channel].enabled = state != 0;
+    }
+}
+#endif
+
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_init);
 #ifdef SKIP_ASM
 // Sets up the tables once: every channel and device off, devices 4-7 and channels 14-63 cleared, then channel

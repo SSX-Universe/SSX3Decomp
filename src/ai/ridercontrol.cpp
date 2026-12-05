@@ -1,4 +1,7 @@
 #include "common.h"
+#include "ai/rideranim.h"
+#include "visualfx/cheatfx.h"
+#include "util/surfprop.h"
 #include "ai/rider.h"
 #include "eamath.h"
 #include "replay/replay.h"
@@ -15,6 +18,103 @@
 #include "ai/airpredictor.h"
 #include "animation/animmodel.h"
 #include "bx/bxutil.h"
+
+INCLUDE_ASM("ai/ridercontrol", setupLean__6cRiderf);
+#ifdef SKIP_ASM
+// Slides the lean towards the new value; below full speed the lean is scaled down.
+void cRider::setupLean(float lean)
+{
+    float speedScale = ~Velocity / 694.5388f;
+    if (speedScale < 1.0f) {
+        lean *= speedScale;
+    }
+    float speed = bracket(0.1f, 12.002403f * EA::Math::fAbs(lean - Lean.Value), 14.001209f);
+    float rate = speed;
+    if (SurfaceType == eST_Snow_Powder || SurfaceType == eST_Snow_DeepPowder || SurfaceType == eST_Impassable) {
+        rate *= 0.756134f;
+    }
+    Lean.RateSlide(lean, rate * (1.0f / 60.0f));
+}
+#endif
+
+INCLUDE_ASM("ai/ridercontrol", setupRailBalance__6cRiderf);
+#ifdef SKIP_ASM
+// The slide speed grows with the distance to the new balance.
+void cRider::setupRailBalance(float balance)
+{
+    float speed = bracket(0.1f, 7.0f * EA::Math::fAbs(balance - RailBalance.Value), 8.0f);
+    RailBalance.RateSlide(balance, speed * (1.0f / 60.0f));
+}
+#endif
+
+INCLUDE_ASM("ai/ridercontrol", setupCrouchBrake__6cRiderff);
+#ifdef SKIP_ASM
+// Crouching and braking exclude each other: one slider must be back at 0 before the other moves.
+void cRider::setupCrouchBrake(float crouch, float brake)
+{
+    if (crouch > 0.0f && Brake.Value != 0.0f) {
+        Brake.RateSlide(0.0f, 0.041662414f);
+        return;
+    }
+    if (brake > 0.0f && Crouch.Value != 0.0f) {
+        Crouch.RateSlide(0.0f, 0.10000183f);
+        return;
+    }
+    if (crouch > 0.0f && Brake.Value != 0.0f) {
+        crouch = 0.0f;
+    }
+    float distance = EA::Math::fAbs(crouch - Crouch.Value);
+    float rate = distance >= 0.1f ? distance * 0.10000183f : 0.010000183f;
+    Crouch.RateSlide(crouch, rate);
+
+    if (brake > 0.0f && (Crouch.Value > 0.0f || Velocity * SlipDir < 0.0f)) {
+        brake = 0.0f;
+    }
+    if ((EA::Math::fAbs(Brake.Value) <= 0.1f && Lean.Value < 0.0f) || (Brake.Value < -0.1f && Lean.Value < 0.1f)) {
+        brake = -brake;
+    }
+    Brake.RateSlide(brake, bracket(0.1f, EA::Math::fAbs(brake - Brake.Value), 1.0f) * 0.041662414f);
+}
+#endif
+
+INCLUDE_ASM("ai/ridercontrol", setupBoostWarp__6cRiderbT1);
+#ifdef SKIP_ASM
+// Starts a boost warp sized by how full the boost bar is (with the turbo sound), or turns it off. While a boost
+// mode is on and no speed boost runs, a low uber state drains the bar a little.
+void cRider::setupBoostWarp(bool unknown1, bool unknown2)
+{
+    if (unknown2) {
+        RiderHandler->setCheatInput(0);
+    }
+    if (unknown1 && BoostPowerBar > 0.0f) {
+        if (BoostWarp == 0.0f) {
+            float full = 1.0f;
+            float low = 0.25f;
+            if (BoostPowerBar > 0.6666667f) {
+                BoostWarp = full;
+            } else if (BoostPowerBar > 0.33333334f) {
+                BoostWarp = (full + low) * 0.5f;
+            } else {
+                BoostWarp = low;
+            }
+            cAudioInterface::bxAudio()->TurboOn(this, unknown2);
+        }
+        if (SpeedBoostSec == 0.0f && mBoostMode != 0 && UberState < 10) {
+            BoostPowerBar -= 0.0015067994f;
+        }
+    } else {
+        if (unknown1 && unknown2) {
+            cAudioInterface::bxAudio()->TurboDeny(this);
+        }
+        if (BoostWarp > 0.0f) {
+            cAudioInterface::bxAudio()->TurboOff(this);
+        }
+        BoostWarp = 0.0f;
+    }
+}
+#endif
+
+INCLUDE_ASM("ai/ridercontrol", applyJumpPop__6cRiderf);
 
 INCLUDE_ASM("ai/ridercontrol", isChangeFakieGround__6cRider);
 #ifdef SKIP_ASM
@@ -396,3 +496,71 @@ bool cRider::checkForReset(bool force, eAutoReset reason)
 }
 #endif
 
+INCLUDE_ASM("ai/ridercontrol", checkForBoardPress__6cRiderf);
+#ifdef SKIP_ASM
+// Starts a nose (positive) or tail board press. Not while riding a rail frontside or backside, or in the air
+// when moving against the slip direction.
+bool cRider::checkForBoardPress(float amount)
+{
+    if (amount == 0.0f) {
+        return false;
+    }
+    if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
+        return false;
+    }
+    if (getMotionState() == 0 && Velocity * SlipDir < 0.0f) {
+        return false;
+    }
+    if (amount > 0.0f) {
+        RiderAnim->play(static_cast<tAIAnimID>(0x18), false, -1.0f); // nose press
+        PressMode = kPM_Nose;
+    } else {
+        RiderAnim->play(static_cast<tAIAnimID>(0x20), false, -1.0f); // tail press
+        PressMode = kPM_Tail;
+    }
+    setControlState(CS_BoardPress);
+    return true;
+}
+#endif
+
+INCLUDE_ASM("ai/ridercontrol", checkForPrewind__6cRiderbT1);
+#ifdef SKIP_ASM
+// Switches to the prewind control. Forced calls also tell the cheat effects.
+bool cRider::checkForPrewind(bool pressed, bool force)
+{
+    if (force) {
+        RiderHandler->setCheatInput(1);
+    }
+    if ((JumpHeldSec == 0.0f && pressed) || force) {
+        if (getControlState() == CS_BoardPress) {
+            RiderHandler->cBoardPressControl::forceExit();
+        }
+        setControlState(CS_Prewind);
+        return true;
+    }
+    JumpHeldSec = 1.0f;
+    return false;
+}
+#endif
+
+INCLUDE_ASM("ai/ridercontrol", checkForFinishLine__6cRider);
+#ifdef SKIP_ASM
+// Switches to the finish line state once the rider has finished.
+bool cRider::checkForFinishLine()
+{
+    if (PostFinishSec >= 0.0f) {
+        setControlState(CS_FinishLine);
+        return true;
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("ai/ridercontrol", checkForPunch__6cRiderbT1);
+
+INCLUDE_ASM("ai/ridercontrol", verifyRailslideModeDEBUG__6cRider);
+#ifdef SKIP_ASM
+void cRider::verifyRailslideModeDEBUG()
+{
+}
+#endif

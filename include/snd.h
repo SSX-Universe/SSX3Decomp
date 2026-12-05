@@ -190,6 +190,7 @@ int SNDSTRM_overhead(int requests, int priority);
 // Creates a stream in buffer; returns its handle.
 int func_003B7818(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size);
 int func_003B7838(int handle);                                             // destroys a stream
+int func_003B76E8(int handle, int priority, const char* name, int offset, int flags); // queues a file (func_003B78D8 passes flags 0)
 int func_003B78D8(int handle, int priority, const char* name, int offset); // queues a file
 int func_003B7B48(int handle, tUnknownStreamStatus* status);
 void func_003B7D80(int request, int arg);

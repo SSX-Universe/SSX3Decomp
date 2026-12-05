@@ -173,3 +173,16 @@ INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$22cScriptTargetAlgorithm);
 
 INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$21cScriptPointAlgorithm);
 
+INCLUDE_ASM("camera/script/scriptalgorithms", snap__24cScriptRelativeAlgorithmi);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", snapCurrent__24cScriptRelativeAlgorithm);
+#ifdef SKIP_ASM
+void cScriptRelativeAlgorithm::snapCurrent()
+{
+    snap(0);
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", update__24cScriptRelativeAlgorithm);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", getPose__24cScriptRelativeAlgorithm);

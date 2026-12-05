@@ -696,3 +696,93 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info
     return found;
 }
 #endif
+
+INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_perror__FP17FILEOPERATION_def);
+#ifdef SKIP_ASM
+// Reports a failed operation; empty in retail.
+void iFILE_perror(FILEOPERATION_def*)
+{
+}
+#endif
+
+// The next operation's use count, 1 to 0xFFFFF (the PSP build's static opcount in reserveop). An unknown-size
+// array so this -G8 unit addresses it with lui/%lo, as the retail code does.
+extern int D_00450C0C[];
+
+INCLUDE_ASM("realcore/file/ps2/filesys", reserveop__Fv);
+#ifdef SKIP_ASM
+// Takes a free operation slot and gives it a new handle (PSP name and signature).
+FILEOPERATION_def* reserveop()
+{
+    int i;
+
+    MUTEX_lock(&D_00519AB0.Unknown14);
+    for (i = 0; i < D_00519AB0.Unknown00; i++) {
+        if ((FILEOPTYPE)D_00519AB0.Unknown28[i].op.sep.type == FOPTYPE_unused) {
+            D_00519AB0.Unknown28[i].op.sep.type = FOPTYPE_used;
+            D_00519AB0.Unknown28[i].op.sep.index = i;
+            D_00519AB0.Unknown28[i].op.sep.count = D_00450C0C[0]++;
+            if (D_00450C0C[0] > 0xFFFFF) {
+                D_00450C0C[0] = 1;
+            }
+            break;
+        }
+    }
+    MUTEX_unlock(&D_00519AB0.Unknown14);
+    if (i == D_00519AB0.Unknown00) {
+        // The PSP build reports this with REAL_abortmessage first.
+        for (;;) {
+        }
+    }
+    return &D_00519AB0.Unknown28[i];
+}
+#endif
+
+// The file system's mutex (D_00519AC4), declared without a size so it is reached by its address, not $gp.
+extern MUTEX D_00519AC4[];
+
+INCLUDE_ASM("realcore/file/ps2/filesys", freeop__FP17FILEOPERATION_def);
+#ifdef SKIP_ASM
+// Clears the operation so it can be reserved again (reserveop).
+void freeop(FILEOPERATION_def* op)
+{
+    MUTEX_lock(D_00519AC4);
+    MEM_fill(op, 0, sizeof(FILEOPERATION_def));
+    MUTEX_unlock(D_00519AC4);
+}
+#endif
+
+INCLUDE_ASM("realcore/file/ps2/filesys", reservehandle__Fv);
+#ifdef SKIP_ASM
+// Takes a free open-file slot (PSP name and signature).
+HANDLE_def* reservehandle()
+{
+    int i;
+
+    MUTEX_lock(&D_00519AB0.Unknown14);
+    for (i = 0; i < D_00519AB0.Unknown04; i++) {
+        if (((HANDLE_def*)D_00519AB0.Unknown2C)[i].info.fh == 0) {
+            ((HANDLE_def*)D_00519AB0.Unknown2C)[i].info.fh = 1;
+            break;
+        }
+    }
+    MUTEX_unlock(&D_00519AB0.Unknown14);
+    if (i == D_00519AB0.Unknown04) {
+        // The PSP build reports this with REAL_abortmessage first.
+        for (;;) {
+        }
+    }
+    return &((HANDLE_def*)D_00519AB0.Unknown2C)[i];
+}
+#endif
+
+INCLUDE_ASM("realcore/file/ps2/filesys", freehandle__FP10HANDLE_def);
+#ifdef SKIP_ASM
+// Returns a handle to the pool by clearing it.
+void freehandle(HANDLE_def* handle)
+{
+    MUTEX_lock(D_00519AC4);
+    MEM_fill(handle, 0, sizeof(HANDLE_def));
+    MUTEX_unlock(D_00519AC4);
+}
+#endif

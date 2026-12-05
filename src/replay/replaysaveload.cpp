@@ -17,6 +17,78 @@
 #include "cfm_sav.h"
 #include "worldpainter/worldpainterquery.h"
 
+INCLUDE_ASM("replay/replaysaveload", initSave__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::initSave()
+{
+    allocSaveSpace();
+    WriteState = 0;
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteSize = 0;
+    WriteData = 0;
+    WriteIndex = 0;
+    WriteIndexMax = 0;
+    WriteFrame = 0;
+    WriteBlockData = 0;
+    WriteBlockDataSize = 0;
+    WriteCmdFrame = 0;
+    WriteCacheSave = 0;
+    WriteSaveSize = 0;
+    WriteRemaining = 0;
+    WriteCheckSum.Size = 0;
+    WriteCheckSum.CheckSum = 0xDEADBEEF;
+}
+#endif
+
+INCLUDE_ASM("replay/replaysaveload", purgeSave__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::purgeSave()
+{
+    purgeSaveSpace();
+}
+#endif
+
+INCLUDE_ASM("replay/replaysaveload", initLoad__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::initLoad()
+{
+    reset();
+}
+#endif
+
+INCLUDE_ASM("replay/replaysaveload", purgeLoad__7cReplay);
+#ifdef SKIP_ASM
+// Empty on the PS2 (PSP name, by the cReplay method order initLoad, purgeLoad, load; cGame::load calls it on
+// its replay).
+void cReplay::purgeLoad() {}
+#endif
+
+INCLUDE_ASM("replay/replaysaveload", allocSaveSpace__7cReplay);
+#ifdef SKIP_ASM
+// The buffers a replay save writes through: one memory card block (a scalar new of tReplayMemCardBlock on the PSP,
+// 16KB, a type not declared here yet) and the temporary write buffer.
+void cReplay::allocSaveSpace()
+{
+    WriteBlock = static_cast<char*>(operator new(0x4000, "WriteBlock", 0x20000000, 0));
+    WriteTmp = new ("WriteTmp", 0x20000000, 0) char[0xC800];
+}
+#endif
+
+INCLUDE_ASM("replay/replaysaveload", purgeSaveSpace__7cReplay);
+#ifdef SKIP_ASM
+// Frees the memory card write buffers.
+void cReplay::purgeSaveSpace()
+{
+    delete WriteBlock;
+    if (WriteTmp) {
+        delete[] WriteTmp;
+    }
+    WriteBlock = 0;
+    WriteTmp = 0;
+}
+#endif
+
 INCLUDE_ASM("replay/replaysaveload", writeBuffered__7cReplay);
 #ifdef SKIP_ASM
 // Copies as much of the queued data into the 16KB write buffer as still fits.

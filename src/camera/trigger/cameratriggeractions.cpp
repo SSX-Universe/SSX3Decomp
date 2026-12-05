@@ -1,4 +1,162 @@
 #include "common.h"
+#include "camera/trigger/cameratriggerlist.h"
+#include "bx/memman.h"
+#include "camera/trigger/cameratriggeractions.h"
+#include "util/comm/commendian.h"
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", worldPoint1__15cCTBoundObjLine);
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", worldPoint2__15cCTBoundObjLine);
 
 INCLUDE_ASM("camera/trigger/cameratriggeractions", worldPoint__9cCTSplinei);
 
+INCLUDE_ASM("camera/trigger/cameratriggeractions", get_camaction__FPPcRP9cCTAction);
+#ifdef SKIP_ASM
+// Reads an action's type, makes the action of that type, and reads it. Returns the bytes read.
+int get_camaction(char** buffer, cCTAction*& action)
+{
+    unsigned int type;
+    int size = get_uint(buffer, type);
+    switch (static_cast<eCTActionType>(type)) {
+    case eCTActionSwitchCam: {
+        cCTActionSwitchCam* switchCam = new ("Camera Switch Action", 0, 0) cCTActionSwitchCam;
+        size += get_cCTActionSwitchCam(buffer, *switchCam);
+        action = switchCam;
+        break;
+    }
+    case eCTActionBoundedCam: {
+        cCTActionBoundedCam* boundedCam = new ("Camera Bound Action", 0, 0) cCTActionBoundedCam;
+        size += get_cCTActionBoundedCam(buffer, *boundedCam);
+        action = boundedCam;
+        break;
+    }
+    case eCTActionSpline: {
+        cCTActionSpline* spline = new ("Camera Spline Action", 0, 0) cCTActionSpline;
+        size += get_cCTActionSpline(buffer, *spline);
+        action = spline;
+        break;
+    }
+    case eCTActionNone: {
+        cCTActionNone* none = new ("Camera Action None", 0, 0) cCTActionNone;
+        size += get_cCTActionNone(buffer, *none);
+        action = none;
+        break;
+    }
+    }
+    return size;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", get_cCTActionBoundedCam__FPPcR19cCTActionBoundedCam);
+#ifdef SKIP_ASM
+// Reads a bounded-camera action and returns the number of bytes read.
+int get_cCTActionBoundedCam(char** buffer, cCTActionBoundedCam& action)
+{
+    action.Type = eCTActionBoundedCam;
+    int size = 0;
+    size += get_float(buffer, action.BlendTime);
+    size += get_float(buffer, action.IdealDist);
+    size += get_float(buffer, action.FieldOfView);
+    size += get_float(buffer, action.HeightOffset);
+    size += get_float(buffer, action.PitchOffset);
+    size += get_float(buffer, action.LeadDistance);
+    size += get_uint(buffer, reinterpret_cast<unsigned int&>(action.TargetType));
+    size += get_t3Vector(buffer, action.TargetPoint);
+    return size;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", get_cCTActionSwitchCam__FPPcR18cCTActionSwitchCam);
+#ifdef SKIP_ASM
+int get_cCTActionSwitchCam(char** buffer, cCTActionSwitchCam& action)
+{
+    int size = 0;
+    action.Type = eCTActionSwitchCam;
+    size += get_float(buffer, action.BlendTime);
+    size += get_uint(buffer, reinterpret_cast<unsigned int&>(action.SwitchType));
+    return size;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", get_cCTActionSpline__FPPcR15cCTActionSpline);
+#ifdef SKIP_ASM
+int get_cCTActionSpline(char** buffer, cCTActionSpline& action)
+{
+    int result = 0;
+    action.Type = eCTActionSpline;
+    result += get_float(buffer, action.BlendTime);
+    result += get_float(buffer, action.FieldOfView);
+    result += get_float(buffer, action.LeadDistance);
+    result += get_float(buffer, action.Time);
+    result += get_float(buffer, action.HeightOffset);
+    return result;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", get_cCTActionNone__FPPcR13cCTActionNone);
+#ifdef SKIP_ASM
+int get_cCTActionNone(char** buffer, cCTActionNone& action)
+{
+    action.Type = eCTActionNone;
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", get_camboundobj__FPPcRP11cCTBoundObj);
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", get_cCTBoundObjEllipse__FPPcR18cCTBoundObjEllipse);
+#ifdef SKIP_ASM
+// Reads the bounding object and returns the number of bytes read.
+int get_cCTBoundObjEllipse(char** buffer, cCTBoundObjEllipse& boundObj)
+{
+    boundObj.Type = eCTBoundObjEllipse;
+    int size = 0;
+    size += get_t3Vector(buffer, boundObj.pos());
+    size += get_t3Vector(buffer, boundObj.scale());
+    size += get_float(buffer, boundObj.heading());
+    size += get_float(buffer, boundObj.pitch());
+    size += get_float(buffer, boundObj.roll());
+    return size;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", get_cCTBoundObjBox__FPPcR14cCTBoundObjBox);
+#ifdef SKIP_ASM
+int get_cCTBoundObjBox(char** buffer, cCTBoundObjBox& bound)
+{
+    bound.Type = eCTBoundObjBox;
+    int size = get_t3Vector(buffer, bound.pos());
+    size += get_t3Vector(buffer, bound.scale());
+    size += get_float(buffer, bound.heading());
+    size += get_float(buffer, bound.pitch());
+    size += get_float(buffer, bound.roll());
+    return size;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", get_cCTBoundObjLine__FPPcR15cCTBoundObjLine);
+#ifdef SKIP_ASM
+// Reads the bounding object and returns the number of bytes read.
+int get_cCTBoundObjLine(char** buffer, cCTBoundObjLine& boundObj)
+{
+    boundObj.Type = eCTBoundObjLine;
+    int size = 0;
+    size += get_t3Vector(buffer, boundObj.pos());
+    size += get_t3Vector(buffer, boundObj.scale());
+    size += get_float(buffer, boundObj.heading());
+    size += get_float(buffer, boundObj.pitch());
+    size += get_float(buffer, boundObj.roll());
+    size += get_t3Vector(buffer, boundObj.Point[0]);
+    size += get_t3Vector(buffer, boundObj.Point[1]);
+    return size;
+}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggeractions", get_cCTBoundObjPoint__FPPcR16cCTBoundObjPoint);
+#ifdef SKIP_ASM
+int get_cCTBoundObjPoint(char** buffer, cCTBoundObjPoint& boundObj)
+{
+    boundObj.Type = eCTBoundObjPoint;
+    return get_t3Vector(buffer, boundObj.pos());
+}
+#endif
