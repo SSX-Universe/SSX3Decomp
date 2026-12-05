@@ -18,7 +18,7 @@ struct REQUESTSTRUCTtag {
     /* 0x014 */ char Unknown14[0x104]; // the queued file's name (STREAM_queuefile copies up to 0xFF chars)
     /* 0x118 */ int Unknown118;     // STREAM_queuefile's offset; the offset reads stop at when Unknown10 is 1
     /* 0x11C */ int Unknown11C;     // STREAM_queuefile's id argument
-    /* 0x120 */ char pad120[0x4];
+    /* 0x120 */ char* Unknown120;   // the stream's datatail when the request starts (startnextrequest)
 };
 
 // Routes chunks whose (type & mask) == value to a tap. Size 0xC.
