@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,893 | 65.49% |
-| Partial | 430 | 2.85% |
-| Not started | 4,784 | 31.67% |
+| Matching | 9,894 | 65.49% |
+| Partial | 434 | 2.87% |
+| Not started | 4,779 | 31.63% |
 | **Total** | **15,107** | |
 
-Code matched: 1,744,068 of 3,333,484 bytes (52.32%).
+Code matched: 1,744,420 of 3,333,484 bytes (52.33%).
 
 ## Per-file summary
 
@@ -375,6 +375,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
+| `realcore/codec/cmn/unpack` | 1 | 2 | 0 | 3 |
 | `realcore/file/ps2/filesys` | 3 | 0 | 29 | 32 |
 | `realcore/system/cmn/realexit` | 2 | 1 | 0 | 3 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
@@ -2104,6 +2105,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D8530` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8540` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8780` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D9ED0` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA3A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA3C0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA3C8` | 1 | 0 | 0 | 1 |
@@ -2126,6 +2128,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003DAB58` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DAC20` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DACA8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DACE8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DAFD0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB008` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB3B8` | 1 | 0 | 0 | 1 |
@@ -2133,6 +2136,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003DB440` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB4D0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB790` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DB838` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB978` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB9A0` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
@@ -2150,7 +2154,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `object/fencenode` | 1 | 0 | 8 | 9 |
-| `realcore/codec/cmn/unpack` | 1 | 0 | 2 | 3 |
 | `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/timer` | 1 | 0 | 1 | 2 |
@@ -28066,7 +28069,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D9ED0`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D9ED0` | Partial | 95.09% | 224 |
 
 ### `_UnknownLib/sn114lib/func_003D9FB0`
 
@@ -28250,7 +28257,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DACE8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DACE8` | Matching | 99.99% | 352 |
 
 ### `_UnknownLib/sn114lib/func_003DAE48`
 
@@ -28326,7 +28337,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DB838`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DB838` | Partial | 94.28% | 320 |
 
 ### `_UnknownLib/sn114lib/func_003DB978`
 
@@ -35436,11 +35451,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/codec/cmn/unpack`
 
-1 matching, 0 partial, 2 not started (3 total)
+1 matching, 2 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `unpacksizez` | Partial | 95.10% | 408 |
 | `unpack` | Matching | 87.50% | 32 |
+| `unpackz` | Partial | 82.37% | 184 |
 
 ### `realcore/file/cmn/hlafile`
 
