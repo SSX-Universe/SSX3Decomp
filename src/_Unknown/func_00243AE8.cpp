@@ -4,7 +4,7 @@
 #endif
 #include "main/loadscreens.h"
 
-INCLUDE_ASM("_Unknown/func_00243AE8", _$_24cUnknownFadeScreen47D818);
+INCLUDE_ASM("_Unknown/func_00243AE8", _$_11cLoadScreen);
 #ifdef SKIP_ASM
-// The out-of-line copy of the inline destructor of cUnknownFadeScreen47D818 in main/loadscreens.h (#pragma implementation).
+// The out-of-line copy of the inline destructor of cLoadScreen in main/loadscreens.h (#pragma implementation).
 #endif

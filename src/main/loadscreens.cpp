@@ -35,9 +35,9 @@
 
 // Unnamed (its own _Unknown unit).
 
-INCLUDE_ASM("main/loadscreens", loseFocus__24cUnknownFadeScreen47D818);
+INCLUDE_ASM("main/loadscreens", loseFocus__11cLoadScreen);
 #ifdef SKIP_ASM
-bool cUnknownFadeScreen47D818::loseFocus()
+bool cLoadScreen::loseFocus()
 {
     if (TheAppMan->LoadTimer.loadpercent == 100.0f)
         return cFadeScreen::loseFocus();
@@ -45,9 +45,9 @@ bool cUnknownFadeScreen47D818::loseFocus()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", update__24cUnknownFadeScreen47D818);
+INCLUDE_ASM("main/loadscreens", update__11cLoadScreen);
 #ifdef SKIP_ASM
-void cUnknownFadeScreen47D818::update()
+void cLoadScreen::update()
 {
     cFadeScreen::update();
 }
@@ -454,7 +454,7 @@ INCLUDE_ASM("main/loadscreens", update__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::update()
 {
-    static_cast<cUnknownFadeScreen47D818*>(static_cast<cFadeScreen*>(this))->cUnknownFadeScreen47D818::update();
+    static_cast<cLoadScreen*>(static_cast<cFadeScreen*>(this))->cLoadScreen::update();
     mEngine->update();
     DisplayTicks++;
 }
@@ -590,7 +590,7 @@ INCLUDE_ASM("main/loadscreens", loseFocus__15cGameLoadScreen);
 #ifdef SKIP_ASM
 bool cGameLoadScreen::loseFocus()
 {
-    return cUnknownFadeScreen47D818::loseFocus() != 0;
+    return cLoadScreen::loseFocus() != 0;
 }
 #endif
 
@@ -627,7 +627,7 @@ INCLUDE_ASM("main/loadscreens", update__15cGameLoadScreen);
 void cGameLoadScreen::update()
 {
     mEngine->update();
-    cUnknownFadeScreen47D818::update();
+    cLoadScreen::update();
 }
 #endif
 
@@ -755,7 +755,7 @@ INCLUDE_ASM("main/loadscreens", update__13cFELoadScreen);
 void cFELoadScreen::update()
 {
     mEngine->update();
-    static_cast<cUnknownFadeScreen47D818*>(static_cast<cFadeScreen*>(this))->cUnknownFadeScreen47D818::update();
+    static_cast<cLoadScreen*>(static_cast<cFadeScreen*>(this))->cLoadScreen::update();
 }
 #endif
 

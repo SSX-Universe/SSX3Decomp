@@ -12,12 +12,13 @@
 
 class cUIEngine;
 
-// A fading screen that stays up while the application loads: the class whose vtable is at 0x0047D818, which
-// cGameLoadScreen and the other load screens' vtables build on. No name in the PSP or July 17 builds. Its
-// loseFocus (slot 4) and update (slot 6) wrap cFadeScreen's.
-class cUnknownFadeScreen47D818 : public cFadeScreen {
+// The base of the load screens (PSP cLoadScreen, size 0x10; retail vtable _vt$11cLoadScreen). cFELoadScreen's
+// vtable keeps its loseFocus, and its out-of-line constructor (0x00243B18) zeroes the word at 0xC, the PSP's
+// cUIEngine* mpUI (declared in the derived classes here as mEngine). Its loseFocus (slot 4) and update
+// (slot 6) wrap cFadeScreen's.
+class cLoadScreen : public cFadeScreen {
 public:
-    virtual ~cUnknownFadeScreen47D818() {}
+    virtual ~cLoadScreen() {}
     bool loseFocus(); // cFadeScreen::loseFocus once the load is complete
     void update();
 };
@@ -69,7 +70,7 @@ public:
 
 // The loading screen shown while the game loads (retail vtable 0x0047D788). Only the members used by
 // decompiled code are declared. Size 0x18.
-class cGameLoadScreen : public cUnknownFadeScreen47D818 {
+class cGameLoadScreen : public cLoadScreen {
 public:
     cGameLoadScreen()
     {
@@ -132,7 +133,7 @@ public:
     cFEStateProgressive(cUIEngine* engine) : cUIState(engine) {}
 };
 
-class cStartScreen : public cFadeScreen {
+class cStartScreen : public cLoadScreen {
 public:
     cStartScreen(eStartScreenType type);
     virtual ~cStartScreen();
@@ -151,9 +152,9 @@ public:
 
 class cFELoadScreen;
 
-// The front end's loading screen (retail vtable 0x0047D740). PSP names (the PSP puts the engine in a cLoadScreen
+// The front end's loading screen (retail vtable 0x0047D740). PSP names (the PSP puts the engine in the cLoadScreen
 // base); size 0x1C.
-class cFELoadScreen : public cFadeScreen {
+class cFELoadScreen : public cLoadScreen {
 public:
     cFELoadScreen()
     {
