@@ -128,7 +128,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | render/bxshadow | `CalculateShadowProjection__13cPlayerShadowRC8t3VectorN21PC8t4MatrixPC8t4Vector` | 97.26% | equivalent | Two things left. (1) mProjPos = pos - t3Vector(0, 0, 0) (PSP: pos - norm * distance, distance a local 0): retail has no sub.s there but keeps both temporaries, ours subtracts; a named zero local drops the subs but costs a 16-byte frame slot (95.39%), mul by a literal 0 keeps the muls. (2) Stack slots of the translation and loop vectors (retail reuses the rotate temporary's slot for the loop's p) and the FLT_MAX loads come earlier. Tried: column 3 cleared before the rotate (88.58%), a named projPos (95.61%), bounds declared at the top or per axis (89-92%), block or helper scopes for the translation (95.95-96.67%) |
 | online/lobbyman | `func_00261460__8BuddyMan` | 86.67% | equivalent | Only the final set: retail does `addiu v1, zero, 1; movz v1, zero, v0` for the UnknownE0 test, ours `sltu v1, zero, v0` (one instruction shorter). The value-bool form gives retail's xori/beqz UnknownD8 test. Tried (12): `result = E0 != 0`, `if (E0) result = true`, a ternary, if/else, set-then-clear, an int result, a bool local for E0, early returns, `C8 && !d8 && E0` returns (with and without the bool local), and `result = !d8 && E0` |
 | ai/control/handplantcontrol | `update__17cHandplantControlRC13tHandplantCmd` | 98.7% | equivalent | Only the balance-mode tilt rate differs: retail loads 5.5 before 4.0 and keeps the fast term (t*5.5 + s*1.5) in $f1 and the slow term (t*4 + s) in $f0, with abs.s before the Terminus store; ours swaps the two registers. The PSP order (t = min(EnterSec / X, 1); slow; fast; t reused for fAbs(tilt); fast*t + slow*(1-t)) gives 97.7-98.3%. Tried: both declaration orders, constant-first products, a named rate, a separate tilt local, the blend in both operand orders, dt first or last (97.1-98.7%) |
-| util/localefile | `getStringByHash__11cLocaleFileUi` | 83.5% | partial | Binary search of the hash table. Retail schedules low=0 before the header test, tests the first midpoint before the loop, keeps three copies of the table pointer, and returns 0 straight from every miss. Ours (an inline search returning an index or -1) adds a -1 test and orders low=0 differently. Tried: one function with while (80%) or do-while (76%), the helper returning the string (77%), the high check in the caller (77%/72%), a nested index helper (64%), != -1 (81%) |
 
 <!--
 Template for the details section of an entry:
@@ -1140,15 +1139,20 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 - **Differs:** only block layout: retail ends the base-class call with a branch over a separate `return 0` that the
   null-scroll path takes; ours shares one exit. The text loop and calls are identical.
 - **Tried:** if/return base (93.9%), a result variable (93.9%), an early return for a null scroll (90.1%).
-## fe/festatenetcreate: func_001B8890__21cFEStateNetAccountMemi, func_001B9558__19cFEStateCreateStep1, func_001BA110__19cFEStateCreateStep1
+## fe/festatenetcreate: func_001B9558__19cFEStateCreateStep1, func_001BA110__19cFEStateCreateStep1
 
-- **Best:** 95.0%, 59.6% and 67.1%.
-- **Differs:** func_001B8890 (popup code to step: 0xD->0xF, 0x15->0x17, 7->9, else 0x1C) only in how case 0x19 joins
-  the shared 0x1C return. The other two are `&&` chains of bool tests (four account strings non-empty; three
-  member checks); retail keeps a 0/1 result per step built with `movn` and branches on it, ours branches directly.
-  func_001AC408 (cFEUseExistingAccount, 90%) has the same shape. The callees return bool and match, so their types
-  were not changed.
-- **Tried:** case orders and `break` for 0x19; plain `&&` and stepwise `ok = ...; if (ok) ok = ...` for the chains.
+- **Best:** 59.6% and 67.1%.
+- **Differs:** both are `&&` chains of bool tests (four account strings non-empty; three member checks); retail
+  keeps a 0/1 result per step built with `movn` and branches on it, ours branches directly. func_001AC408
+  (cFEUseExistingAccount, 90%) has the same shape. The callees return bool and match, so their types were not changed.
+- **Tried:** plain `&&` and stepwise `ok = ...; if (ok) ok = ...` for the chains; `bool ok = a && b; return ok && c;`
+  (and `ok = ok && c`), an int `ok`, `?:` forms, `if (a && b) ok = true;` with separate result bools, a local inline
+  helper for the first pair, and a `do { } while (0)` around the stages. All of them end with `sltu` for each stage.
+- **Why:** jump.c turns each stage's last test into a conditional move (`x = 0; movn x, one, test`) with its own
+  register holding 1; combine then folds a single-use `1` back into `sltu`. Retail's `movn`s all read ONE register
+  loaded with 1 near the top (`li a2,1` / `li s1,1`), which is what stops that fold. A shared `bool yes = true;`
+  local used as each stage's value reproduces retail's `li s1,1` and `movn` (but not the result registers), so the
+  original has some shared true value there; what it was in the source is not known.
 ## bx/cubicspline: evaluate__15cCSICubicSplinef
 
 - **Best:** 91.1% (`dx = x - X0; dx2 = dx * dx; return dx * A * dx2 + (C * dx + D + B * dx2);`).

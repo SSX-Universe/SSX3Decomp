@@ -25,39 +25,30 @@ unsigned short* cLocaleFile::getStringByIndex(unsigned int index)
 
 INCLUDE_ASM("util/localefile", getStringByHash__11cLocaleFileUi);
 #ifdef SKIP_ASM
-// Binary search of the hash table (sorted by hash; mNumEntries is used as the last index), or -1.
-// Partial (see docs/problematic_functions.md): retail keeps more copies of the table pointer.
-static inline int findHashIndex(tHashEntry* table, int count, unsigned int hash)
-{
-    int low = 0;
-    int high = count;
-    if (table[high].mHashID < hash || hash < table[0].mHashID) {
-        return -1;
-    }
-    int mid = high >> 1;
-    while (table[mid].mHashID != hash) {
-        if (hash < table[mid].mHashID) {
-            high = mid;
-        } else {
-            low = mid;
-        }
-        int next = ((high - low) >> 1) + low;
-        if (next == mid) {
-            return -1;
-        }
-        mid = next;
-    }
-    return mid;
-}
-
-// The string for a string's hash, or 0 if the table has none.
+// The string for a string's hash, or 0 if the table has none. A binary search of the hash table, which is sorted
+// by hash; mNumEntries is used as the last index.
 unsigned short* cLocaleFile::getStringByHash(unsigned int hash)
 {
+    int low = 0;
+    int high = mNumEntries;
     if (mpHashTableHeader != 0) {
-        int index = findHashIndex(mpHashTableData, mNumEntries, hash);
-        if (index >= 0) {
-            return reinterpret_cast<unsigned short*>(mpHashTableData[index].mID);
+        if (mpHashTableData[high].mHashID < hash || hash < mpHashTableData[0].mHashID) {
+            return 0;
         }
+        int mid = high >> 1;
+        while (mpHashTableData[mid].mHashID != hash) {
+            if (hash < mpHashTableData[mid].mHashID) {
+                high = mid;
+            } else {
+                low = mid;
+            }
+            int next = ((high - low) >> 1) + low;
+            if (next == mid) {
+                return 0;
+            }
+            mid = next;
+        }
+        return reinterpret_cast<unsigned short*>(mpHashTableData[mid].mID);
     }
     return 0;
 }

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,099 | 66.85% |
-| Partial | 379 | 2.51% |
+| Matching | 10,101 | 66.87% |
+| Partial | 377 | 2.50% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,794,424 of 3,333,236 bytes (53.83%).
+Code matched: 1,794,704 of 3,333,236 bytes (53.84%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 175 | 0 | 0 | 175 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
-| `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
+| `fe/festatenetcreate` | 127 | 7 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
 | `fe/festaterewards` | 114 | 5 | 0 | 119 |
@@ -374,7 +374,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `sound/controller` | 4 | 0 | 2 | 6 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
-| `util/localefile` | 3 | 1 | 0 | 4 |
+| `util/localefile` | 4 | 0 | 0 | 4 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
 | `visualfx/boardsparkfx` | 4 | 0 | 1 | 5 |
 | `visualfx/playerindicatorfx` | 4 | 0 | 1 | 5 |
@@ -31261,10 +31261,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetcreate`
 
-126 matching, 8 partial, 1 not started (135 total)
+127 matching, 7 partial, 1 not started (135 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateNetAccountMem::func_001B8890(int)` | Matching | 100.00% | 96 |
 | `cFEStateCreateStep1::func_001B9820` | Matching | 100.00% | 304 |
 | `cFEStateCreateStep1::func_001BA178` | Matching | 100.00% | 160 |
 | `cFEStateCreateStep1::func_001BA218` | Matching | 100.00% | 104 |
@@ -31378,7 +31379,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCreateStep1::func_001B9678` | Matching | 95.77% | 104 |
 | `cFEStateNetCreateRoomPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFEStateCreateStep2::func_001BB9B0(int, int)` | Partial | 95.23% | 104 |
-| `cFEStateNetAccountMem::func_001B8890(int)` | Partial | 95.00% | 96 |
 | `cFEStateCreateStep2::func_001BB098(cUIState *, unsigned int)` | Matching | 95.00% | 80 |
 | `cFEStateCreateDuplicate::cFEStateCreateDuplicate(cUIEngine *, tUnknownNetAccount *)` | Matching | 95.00% | 88 |
 | `cFEStateNetCreateRoomPopup::cFEStateNetCreateRoomPopup(cUIEngine *, cUIState *)` | Matching | 94.45% | 80 |
@@ -38185,14 +38185,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/localefile`
 
-3 matching, 1 partial, 0 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cLocaleFile::~cLocaleFile(void)` | Matching | 100.00% | 80 |
 | `cLocaleFile::InitLocale(char const *, char)` | Matching | 98.04% | 224 |
+| `cLocaleFile::getStringByHash(unsigned int)` | Matching | 97.83% | 184 |
 | `cLocaleFile::getStringByIndex(unsigned int)` | Matching | 87.50% | 32 |
-| `cLocaleFile::getStringByHash(unsigned int)` | Partial | 83.48% | 184 |
 
 ### `util/menu`
 

@@ -379,18 +379,17 @@ int cFEStateNetAccountMem::handleEvent(int event, void* data)
 
 INCLUDE_ASM("fe/festatenetcreate", func_001B8890__21cFEStateNetAccountMemi);
 #ifdef SKIP_ASM
-// 95.0%: same mapping; retail tests case 0x19 with bne into the shared return. See docs/problematic_functions.md.
 int cFEStateNetAccountMem::func_001B8890(int code)
 {
     switch (code) {
+    case 0x19:
+        return 0x1C;
     case 0xD:
         return 0xF;
     case 0x15:
         return 0x17;
     case 7:
         return 9;
-    case 0x19:
-        return 0x1C;
     }
     return 0x1C;
 }
