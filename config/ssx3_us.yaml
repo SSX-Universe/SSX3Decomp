@@ -5289,6 +5289,7 @@ segments:
       - [0x2fc810, c, tagfile/tagfile]
       - [0x2fdfd8, c, dirtysock/dirtydnas]
       - [0x2fe1d8, c, dirtysock/dirtyelf]
+      - [0x2fe810, textbin, dirtysock/dnasimports]  # DNAS import table (data in .text), see dirtydnas.c
       - [0x2fe908, cpp, _Unknown/func_003FD908]  # needs to be sorted
       - [0x2fe910, asm, sce/libgraph/graph001]
       - [0x2feab0, asm, sce/libgraph/graph002]

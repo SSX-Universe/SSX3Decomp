@@ -4,6 +4,15 @@
 
 Globals, tables, vtables and constants, by address. Section boundaries are from the ELF section headers.
 
+## Data inside `.text`
+
+- `_dnasimports` (`0x003FD810`-`0x003FD908`, 0xF8 bytes): the DNAS overlay's import table, not code. DirtyDnasInit
+  (dirtysock/dirtydnas) hands the overlay `_dnasimports` and its size, measured up to func_003FD908, to fill the
+  overlay's `_reloctable` slots. It is 59 EE addresses (functions and data, 0x4011E0-0x455248) followed by the
+  words `jr ra`/`nop` (0x03E00008, 0) and one more 0. Those last words look like a stub function but sit inside the measured size, so the overlay copy
+  includes them. Do not split them out as a function. Built as a textbin subsegment (dirtysock/dnasimports), like
+  `.vutext`.
+
 ## `.vutext` (`0x0042E590`-`0x0043CD70`)
 
 - **`0x00434990`** - VU1 microprogram 2 in .vutext (ELF DMA/MPG source) for lit skinned rider/model drawing. Micro entry 0x1150 scales the 40 lighting coefficient floats by 255; entry 0x0080 prepares the matrix palette (weighted matrices keep their first three columns for normals). Decodes packed normals with ITOF15, applies a 3-column normal transform, evaluates a 10-row irradiance polynomial, clamps 0..255 with FTOI0 truncation, then transforms and projects vertices. *[static]*

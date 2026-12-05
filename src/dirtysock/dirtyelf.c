@@ -213,5 +213,3 @@ char* DirtyElfGetSymbolAddrByName(DirtyElfT* elf, const char* name)
     return address;
 }
 #endif
-
-INCLUDE_ASM("dirtysock/dirtyelf", _dnasimports);
