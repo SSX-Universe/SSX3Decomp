@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,971 | 66.00% |
+| Matching | 9,973 | 66.02% |
 | Partial | 439 | 2.91% |
-| Not started | 4,697 | 31.09% |
+| Not started | 4,695 | 31.08% |
 | **Total** | **15,107** | |
 
-Code matched: 1,763,528 of 3,333,484 bytes (52.90%).
+Code matched: 1,763,960 of 3,333,484 bytes (52.92%).
 
 ## Per-file summary
 
@@ -379,6 +379,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `realcore/codec/cmn/unpack` | 2 | 1 | 0 | 3 |
 | `realcore/system/cmn/realexit` | 2 | 1 | 0 | 3 |
+| `realcore/system/ps2/threads` | 3 | 0 | 0 | 3 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -406,7 +407,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/std/cmn/strconv` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/timer` | 2 | 0 | 0 | 2 |
-| `realcore/system/ps2/threads` | 2 | 0 | 1 | 3 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
@@ -2217,6 +2217,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spitch` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqavol` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sseqpaus` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqres` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sst3dpos` | 0 | 1 | 0 | 1 |
@@ -35907,11 +35908,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/ps2/threads`
 
-2 matching, 0 partial, 1 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `THREAD_yield` | Matching | 100.00% | 168 |
+| `THREAD_yieldticks` | Matching | 98.28% | 232 |
 | `THREAD_iscurrent` | Matching | 95.45% | 88 |
 
 ### `render/2drender`
@@ -37541,7 +37543,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sseqpaus`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDseqpause` | Matching | 100.00% | 200 |
 
 ### `snd/cmn/sseqres`
 
