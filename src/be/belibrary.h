@@ -389,6 +389,14 @@ struct tUnknownCareerBests {
     /* 0x50 */ int LongestCombo;
 };
 
+// The best result on one score table slot (PSP debug layout). Size 0x8.
+struct tBETrackScore {
+    /* 0x0 */ char hasPlayed;
+    /* 0x1 */ char BestMedal;
+    /* 0x2 */ unsigned short iNumGoldOrPlat;
+    /* 0x4 */ unsigned int uiHighScore;
+};
+
 // A character's saved career in one profile. Size 0xF88 on the PS2 (the PSP's cBECharProfileDB is 0xF98, where
 // mMissions is at 0x130, mTotalMoneyEarned at 0x2E0 and mCareerHighlights at 0x458). Only the members used by
 // decompiled code are declared.
@@ -449,7 +457,7 @@ public:
     /* 0xAC4 */ int mMoney;
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
     /* 0xACC */ unsigned int mVisitLocFlags; // a bit per eBELocationID (PSP name, cBECharProfileDB)
-    /* 0xAD0 */ char UnknownAD0[0xD0]; // mScoreStats (see cBECharProfileDB)
+    /* 0xAD0 */ tBETrackScore mScoreStats[26]; // PSP name (cBECharProfileDB)
     /* 0xBA0 */ tBEPeakMedals mPeakMainEventMedals[3];
     /* 0xBB8 */ char mCareerHighlights[8];
     /* 0xBC0 */ char UnknownBC0;

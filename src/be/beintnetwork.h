@@ -4,6 +4,23 @@
 #include "common.h"
 #include "be/beintplayer.h"
 #include "be/belibrary.h"
+#include "be/berules.h"
+
+// What getSyncData packs for the other machines of a network game and setSyncData unpacks (no source name;
+// the PSP passes it as void* too). Size 0xC44.
+struct tBENetworkSyncData {
+    /* 0x000 */ cBERaceDB raceDB;
+    /* 0x04C */ cBEPlayerDB player; // the sending player's record
+    /* 0x068 */ cBEPlayerDB players[6];
+    /* 0x110 */ char cCharacterID; // the sending player's character
+    /* 0x111 */ tBEStatDB statDB;  // and that character's career data
+    /* 0x118 */ tUnknownBAGTData bagt;
+    /* 0x316 */ tBEProfileSlot slots[525];
+    /* 0xB4C */ tBETrackScore mScoreStats[26];
+    /* 0xC1C */ tBERuleOptionDB rules;
+    /* 0xC3C */ bool bIsBamLocation;
+    /* 0xC40 */ int mNextLocation;
+};
 
 // Only the members used by decompiled code are declared.
 class cBENetworkInterface : public cBEInterface {

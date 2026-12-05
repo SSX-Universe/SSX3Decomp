@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,142 | 67.14% |
+| Matching | 10,156 | 67.23% |
 | Partial | 348 | 2.30% |
-| Not started | 4,616 | 30.56% |
+| Not started | 4,602 | 30.46% |
 | **Total** | **15,106** | |
 
-Code matched: 1,809,152 of 3,333,236 bytes (54.28%).
+Code matched: 1,820,944 of 3,333,236 bytes (54.63%).
 
 ## Per-file summary
 
@@ -48,11 +48,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
 | `main/gamestate` | 75 | 1 | 7 | 83 |
 | `ai/ridermetrix` | 75 | 0 | 1 | 76 |
+| `sound/ssxSFX` | 74 | 1 | 45 | 120 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
 | `fe/fememcard` | 67 | 0 | 0 | 67 |
 | `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
-| `sound/ssxSFX` | 62 | 1 | 57 | 120 |
 | `fe/messagecenter` | 58 | 4 | 0 | 62 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
 | `ai/ai` | 58 | 1 | 1 | 60 |
@@ -191,6 +191,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
+| `be/beintnetwork` | 13 | 1 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
@@ -209,7 +210,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/lensfx` | 9 | 4 | 1 | 14 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
-| `be/beintnetwork` | 11 | 1 | 2 | 14 |
 | `be/beintsavefile` | 11 | 1 | 0 | 12 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `camera/script/scriptalgorithms` | 12 | 0 | 3 | 15 |
@@ -28913,7 +28913,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnetwork`
 
-11 matching, 1 partial, 2 not started (14 total)
+13 matching, 1 partial, 0 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28921,7 +28921,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENetworkInterface::func_0014EBB8(char const *)` | Matching | 100.00% | 32 |
 | `cBENetworkInterface::func_0014EBD8(char const *)` | Matching | 100.00% | 32 |
 | `cBENetworkInterface::backupCharProfile(int)` | Matching | 100.00% | 168 |
+| `cBENetworkInterface::setSyncData(int, void *)` | Matching | 99.50% | 1016 |
 | `cBENetworkInterface::preInitBE` | Matching | 99.34% | 152 |
+| `cBENetworkInterface::getSyncData(int, void *) const` | Matching | 99.29% | 768 |
 | `cBENetworkInterface::restoreCharProfile(int)` | Matching | 98.72% | 312 |
 | `cBENetworkInterface::submit` | Matching | 98.00% | 200 |
 | `cBENetworkInterface::discard` | Matching | 98.00% | 200 |
@@ -37333,7 +37335,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-62 matching, 1 partial, 57 not started (120 total)
+74 matching, 1 partial, 45 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37346,22 +37348,33 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::HandleWipeoutSlide(cBankMonitorInstance *, float)` | Matching | 100.00% | 8 |
 | `cSSXAudio::HandleWipeoutTumble(cBankMonitorInstance *, float)` | Matching | 100.00% | 8 |
 | `func_00297498()` | Matching | 100.00% | 8 |
+| `cSSXAudio::Punch(cRider *, cRider *)` | Matching | 100.00% | 848 |
 | `cSSXAudio::TurboUseCheck(cMonitorInstance *)` | Matching | 100.00% | 8 |
+| `cSSXAudio::PlayerResetEvent(cRider *)` | Matching | 100.00% | 784 |
 | `cSSXAudio::EndUberSpin(cRider *)` | Matching | 100.00% | 112 |
 | `cSSXAudio::UpdateLandedUber` | Matching | 100.00% | 168 |
 | `cSSXAudio::func_0029B7E0(cRider *)` | Matching | 100.00% | 56 |
 | `cSSXAudio::SwapBankStopped(char *)` | Matching | 100.00% | 8 |
+| `cSSXAudio::BindingsOn(cRider *)` | Matching | 100.00% | 912 |
+| `cSSXAudio::BindingsOff(cRider *)` | Matching | 100.00% | 912 |
+| `cSSXAudio::UndoBindings(cRider *)` | Matching | 100.00% | 912 |
 | `cSSXAudio::CountdownStart` | Matching | 100.00% | 8 |
 | `cSSXAudio::PauseSFX` | Matching | 100.00% | 72 |
 | `cSSXAudio::UpdateTone` | Matching | 100.00% | 104 |
 | `cSSXAudio::AvalancheGroundHit(t4Vector const &)` | Matching | 100.00% | 8 |
 | `func_0029E568()` | Matching | 100.00% | 8 |
 | `func_0029E570()` | Matching | 100.00% | 8 |
+| `cSSXAudio::TurboDeny(cRider *)` | Matching | 99.92% | 720 |
 | `cSSXAudio::RailCarveProgram(cRider *, int &, int &)` | Matching | 99.89% | 424 |
 | `cSSXAudio::HardCarveProgram(cRider *, int &, int &)` | Matching | 99.83% | 528 |
 | `cSSXAudio::Surface(cRider *)` | Matching | 99.76% | 168 |
 | `cSSXAudio::ChatterProgram(cRider *, int &, int &)` | Matching | 99.73% | 296 |
+| `cSSXAudio::TurboOn(cRider *, bool)` | Matching | 99.66% | 1352 |
 | `cSSXAudio::GetSurfaceProgramType(int, cRider *)` | Matching | 99.62% | 104 |
+| `cSSXAudio::LoseMaxPowerEvent(cRider *)` | Matching | 99.58% | 952 |
+| `cSSXAudio::WallCollision(cRider *)` | Matching | 99.53% | 856 |
+| `cSSXAudio::UberRailDeny(cRider *)` | Matching | 99.43% | 696 |
+| `cSSXAudio::HandPlantSound(cRider *)` | Matching | 99.41% | 680 |
 | `cSSXAudio::PlayHistoryExists(int, int)` | Matching | 99.17% | 480 |
 | `cSSXAudio::HardGlideProgram(cRider *, int &, int &)` | Matching | 99.03% | 520 |
 | `cSSXAudio::SoftGlideProgram(cRider *, int &, int &)` | Matching | 99.03% | 520 |
@@ -37371,6 +37384,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::StopAllRiderSounds` | Matching | 98.86% | 368 |
 | `cSSXAudio::HandleGlide(cBankMonitorInstance *, float)` | Matching | 98.83% | 344 |
 | `cSSXAudio::UpdateTimedEvent` | Matching | 98.82% | 384 |
+| `cSSXAudio::MaxPowerEvent(cRider *)` | Matching | 98.80% | 384 |
 | `cSSXAudio::HandleCarve(cBankMonitorInstance *, float)` | Matching | 98.80% | 336 |
 | `cSSXAudio::LiftWithAirTime(cRider *)` | Matching | 98.72% | 312 |
 | `cSSXAudio::HandleAIGlide(cBankMonitorInstance *, float)` | Matching | 98.58% | 288 |

@@ -193,9 +193,9 @@ void cSSXAudio::StopAllRiderSounds()
     GetStreamSys()->BANKMONITOR_DestroyAll(BANK_CALLBACK(HandleCarve));
     GetStreamSys()->MONITOR_DestroyAll(
         reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck));
-    if (Unknown59E4 > 0) {
-        GetStreamSys()->BANKMONITOR_StopHandle(Unknown59E0, 0.0f, MONITOR_BANK);
-        Unknown59E4 = 0;
+    if (mTurboRef > 0) {
+        GetStreamSys()->BANKMONITOR_StopHandle(mTurboHandle, 0.0f, MONITOR_BANK);
+        mTurboRef = 0;
     }
     GetStreamSys()->BANKMONITOR_DestroyAll(BANK_CALLBACK(HandleWipeoutSlide));
     GetStreamSys()->BANKMONITOR_DestroyAll(BANK_CALLBACK(HandleWipeoutTumble));
@@ -959,10 +959,49 @@ void cSSXAudio::ResetAttachedSounds()
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", Punch__9cSSXAudioP6cRiderT1);
+#ifdef SKIP_ASM
+// A punch thrown by or at a local human, played at the puncher unless one played in the last moments.
+void cSSXAudio::Punch(cRider* puncher, cRider* victim)
+{
+    if (puncher->isLocalHuman() || victim->isLocalHuman()) {
+        if (!PlayHistoryExists(5, 0)) {
+            int patch = 90;
+            static_cast<cBankSys*>(this)->OPTS_Open();
+            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+            GetStreamSys()->OPTS_Position(&puncher->Orientation.P);
+            GetStreamSys()->OPTS_Viewport(GetClosestCamera(puncher));
+            int slot = func_002906B8();
+            PlayHistoryAdd(5, slot, GetStreamSys()->mCounter + 50, 0, 0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", RiderCollision__9cSSXAudioP6cRiderT1);
 
 INCLUDE_ASM("sound/ssxSFX", WallCollision__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A local human hit a wall: played at the rider, unless one played in the last moments.
+void cSSXAudio::WallCollision(cRider* rider)
+{
+    if (rider->isLocalHuman()) {
+        if (!PlayHistoryExists(6, 0)) {
+            int patch = 54;
+            static_cast<cBankSys*>(this)->OPTS_Open();
+            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+            GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
+            GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+            GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+            int slot = func_002906B8();
+            PlayHistoryAdd(6, slot, GetStreamSys()->mCounter + 50, 0, 0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", KnockdownSFX__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
@@ -988,6 +1027,37 @@ int cSSXAudio::TurboUseCheck(cMonitorInstance* instance)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", TurboOn__9cSSXAudioP6cRiderb);
+#ifdef SKIP_ASM
+// A local human's turbo came on: starts the looping turbo sound if it isn't running, and plays the start
+// sound when asked to.
+void cSSXAudio::TurboOn(cRider* rider, bool on)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    if (rider->isLocalHuman()) {
+        GetStreamSys()->MONITOR_DestroyAll(
+            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck));
+        int loopPatch = 122;
+        if (mTurboRef == 0) {
+            static_cast<cBankSys*>(this)->OPTS_Open();
+            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = loopPatch;
+            GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+            mTurboHandle = func_002906B8();
+        }
+        if (on) {
+            int patch = 74;
+            static_cast<cBankSys*>(this)->OPTS_Open();
+            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+            func_002906B8();
+        }
+        mTurboRef++;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", TurboOff__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
@@ -1000,27 +1070,150 @@ void cSSXAudio::TurboOff(cRider* rider)
     if (!rider->isLocalHuman()) {
         return;
     }
-    if (--Unknown59E4 > 0) {
+    if (--mTurboRef > 0) {
         return;
     }
-    if (Unknown59E4 == 0) {
-        GetStreamSys()->BANKMONITOR_StopHandle(Unknown59E0, 0.0f, MONITOR_BANK);
+    if (mTurboRef == 0) {
+        GetStreamSys()->BANKMONITOR_StopHandle(mTurboHandle, 0.0f, MONITOR_BANK);
     }
-    Unknown59E4 = 0;
+    mTurboRef = 0;
 }
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", TurboDeny__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A local human asked for turbo with none left: drops the turbo monitor and plays the deny sound.
+void cSSXAudio::TurboDeny(cRider* rider)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    if (rider->isLocalHuman()) {
+        GetStreamSys()->MONITOR_DestroyAll(
+            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck));
+        int patch = 108;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+        func_002906B8();
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00299638__9cSSXAudioP6cRider);
+INCLUDE_ASM("sound/ssxSFX", MaxPowerEvent__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A local human reached an uber state: plays the sound after a delay, queues the speech for the state, and
+// restarts the turbo use check if no turbo is on.
+void cSSXAudio::MaxPowerEvent(cRider* rider)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    if (!rider->isLocalHuman()) {
+        return;
+    }
+    if (rider->isPastFinishLine()) {
+        return;
+    }
+    GetStreamSys()->MONITOR_Create(400, D_004A3678[0], GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0,
+                                  0x6B, 0x7F, 0);
+    if (rider->UberState == 10) {
+        func_002A3C00(rider, 16);
+    } else if (rider->UberState >= 5) {
+        func_002A3C00(rider, 8);
+    } else {
+        func_002A3C00(rider, 4);
+    }
+    GetStreamSys()->MONITOR_DestroyAll(
+        reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck));
+    if (mTurboRef == 0) {
+        GetStreamSys()->MONITOR_Create(
+            3000, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck),
+            rider, 0, 0, 0, 0);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSFX", func_002997B8__9cSSXAudioP6cRider);
+INCLUDE_ASM("sound/ssxSFX", LoseMaxPowerEvent__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A local human's uber state ran out: plays the sound, unless the game is paused or not in the race state.
+void cSSXAudio::LoseMaxPowerEvent(cRider* rider)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    if (rider->isLocalHuman()) {
+        bool play = true;
+        if (rider->isPastFinishLine()) {
+            play = false;
+        }
+        if (cPauseState::isPaused(1) || cAudioInterface::getGame()->getReplay()->isPauseAI()) {
+            play = false;
+        }
+        if (cAudioInterface::getGame()->mCurrentStateID != 4) {
+            play = false;
+        }
+        if (play) {
+            int patch = 105;
+            static_cast<cBankSys*>(this)->OPTS_Open();
+            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            GetStreamSys()->OPTS_Vol(127);
+            GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+            func_002906B8();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", UberRailDeny__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A local human tried an uber rail trick they can't do: plays the deny sound.
+void cSSXAudio::UberRailDeny(cRider* rider)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    if (rider->isLocalHuman()) {
+        int patch = 108;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+        func_002906B8();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", ChangePosition__9cSSXAudioP6cRiderN21ii);
 
 INCLUDE_ASM("sound/ssxSFX", PlayerResetEvent__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A rider was put back on the track: plays the reset sound for a local human and ends the rider's wipeout
+// and turbo sounds.
+void cSSXAudio::PlayerResetEvent(cRider* rider)
+{
+    if (rider->isLocalHuman()) {
+        if (!ReplayMode()) {
+            int patch = 123;
+            static_cast<cBankSys*>(this)->OPTS_Open();
+            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+            func_002906B8();
+        }
+    }
+    WipeoutSlideEnd(rider);
+    WipeoutTumbleEnd(rider);
+    if (mTurboRef > 0) {
+        TurboOff(rider);
+    }
+    if (rider == GetFocusRider(-1)) {
+        func_0028F108(rider);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", func_0029A530);
 
@@ -1098,10 +1291,59 @@ void cSSXAudio::SwapBankStopped(char* swapString) {}
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", BindingsOn__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A local human's bindings sounds (patches 80 to 82), played at the rider.
+void cSSXAudio::BindingsOn(cRider* rider)
+{
+    if (rider->isLocalHuman()) {
+        int patch = 80;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_Vol(127);
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+        GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+        GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+        func_002906B8();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", BindingsOff__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+void cSSXAudio::BindingsOff(cRider* rider)
+{
+    if (rider->isLocalHuman()) {
+        int patch = 81;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_Vol(127);
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+        GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+        GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+        func_002906B8();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", UndoBindings__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+void cSSXAudio::UndoBindings(cRider* rider)
+{
+    if (rider->isLocalHuman()) {
+        int patch = 82;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_Vol(127);
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+        GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+        GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+        func_002906B8();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", CountdownStart__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -1237,6 +1479,19 @@ void cSSXAudio::BigChallengeFailed(bool cancelled)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", HandPlantSound__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+void cSSXAudio::HandPlantSound(cRider* rider)
+{
+    if (rider->isLocalHuman()) {
+        int patch = 97;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+        func_002906B8();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", Avalanche__9cSSXAudiob);
 

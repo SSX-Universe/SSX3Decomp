@@ -4,14 +4,6 @@
 #include "common.h"
 #include "be/belibrary.h"
 
-// The best result on one score table slot (PSP debug layout). Size 0x8.
-struct tBETrackScore {
-    /* 0x0 */ char hasPlayed;
-    /* 0x1 */ char BestMedal;
-    /* 0x2 */ unsigned short iNumGoldOrPlat;
-    /* 0x4 */ unsigned int uiHighScore;
-};
-
 // Per peak: how many times its race and its score events got a first medal (no source name). Size 0x8.
 struct tUnknownPeakCounts {
     /* 0x0 */ int raceCount;

@@ -795,9 +795,9 @@ void cSSXAudio::ResetAudioVariables()
     }
     mCurTrickPower[0] = 0.0f;
     mCurTrickPower[1] = 0.0f;
-    if (Unknown59E4 > 0) {
-        GetStreamSys()->BANKMONITOR_StopHandle(Unknown59E0, mCurTrickPower[0], MONITOR_BANK);
-        Unknown59E4 = 0;
+    if (mTurboRef > 0) {
+        GetStreamSys()->BANKMONITOR_StopHandle(mTurboHandle, mCurTrickPower[0], MONITOR_BANK);
+        mTurboRef = 0;
     }
 }
 #endif

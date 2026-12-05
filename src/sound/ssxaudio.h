@@ -463,8 +463,8 @@ public:
     /* 0x59A8 */ char Unknown59A8[0x10];
     /* 0x59B8 */ float mGlidePressure[6]; // descriptive name: the smoothed pressure of each rider's glide (by AI index)
     /* 0x59D0 */ char Unknown59D0[0x10];
-    /* 0x59E0 */ int Unknown59E0; // a sound bank handle
-    /* 0x59E4 */ int Unknown59E4; // while above 0, ResetAudioVariables stops that sound
+    /* 0x59E0 */ int mTurboHandle; // the looping turbo sound (PSP name)
+    /* 0x59E4 */ int mTurboRef; // how many local humans have turbo on (PSP name)
     /* 0x59E8 */ bool mNeedLift[6]; // PSP 0x1D0
     /* 0x5A00 */ tAttachSoundStruct AttachedSounds[30]; // PSP 0x1E0
     /* 0x5FA0 */ cWorldPainterQuery* mpAmbienceQuery[2]; // PSP name; per view
@@ -574,7 +574,7 @@ public:
     void func_0029A7D8(class cRider* rider, int points); // see docs/unnamed_symbols.md
     void func_0029B0E0(class cRider* rider);
     void EndUberSpin(class cRider* rider); // PSP name (same call in the PSP's caller)
-    void func_00299638(class cRider* rider);
+    void MaxPowerEvent(class cRider* rider); // PSP name: the rider reached an uber state
     void InGameDeInit(); // PSP name
     void PlayPauseSound(); // PSP name (after PauseAudio in cGame::updateUI)
     // Unnamed (see docs/unnamed_symbols.md): ends the riders' wipeout, uber and monitor sounds; played when the
@@ -653,7 +653,7 @@ public:
     int func_002A10C0(int arg);
     // Unnamed (sound/crowdsys, sound/ssxSpeech); see docs/unnamed_symbols.md.
     void func_0029F5E0();
-    void func_002997B8(class cRider* rider);
+    void LoseMaxPowerEvent(class cRider* rider); // PSP name: the uber state ran out
     // Speech events (sound/ssxSpeech, unnamed: neither the PSP build nor July 17 names them). Each queues a request
     // in the speech system and, if it is taken, sends the event to the speech library.
     int func_0029F198(); // the speaker bit for the announcer option

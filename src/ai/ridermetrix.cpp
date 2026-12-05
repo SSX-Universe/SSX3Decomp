@@ -985,7 +985,7 @@ void cRiderMetrix::updateStaticHUD()
         if (Rider->UberStateSec > 0.0f)
         {
             HUDfx[kHFX_UberState].setAsync(kHFX_UberState, 0, 0.0f, 0);
-            cAudioInterface::bxAudio()->func_00299638(Rider);
+            cAudioInterface::bxAudio()->MaxPowerEvent(Rider);
         }
     }
     else
@@ -994,7 +994,7 @@ void cRiderMetrix::updateStaticHUD()
         if (shown == 1.0f && Rider->UberStateSec == 0.0f)
         {
             removeHUDfx(kHFX_UberState);
-            cAudioInterface::bxAudio()->func_002997B8(Rider);
+            cAudioInterface::bxAudio()->LoseMaxPowerEvent(Rider);
         }
         else
         {

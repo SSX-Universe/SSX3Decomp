@@ -313,6 +313,24 @@ example, when you replace a stub header they included).
   compiler made the pointer itself; a `*p++` in the source is incremented where it is used. A `return x;`
   whose copy sits in the delay slot of the test before it, with a bare `jr ra; nop` at the end, is an early
   `if (...) return x;`, not the last statement of the function.
+- **A constant loaded into `v1` right before its only use was declared in another basic block.** When a local
+  is set once to a constant and used once in a different basic block, local-alloc moves the load next to the
+  use (`addiu v1, zero, 0x7A; sw v1, ...`). Declared in the same block as its use and live across a call, it
+  sits in a saved register instead (`addiu s2, zero, 0x6C` at the top). `cSSXAudio::TurboOn` declares
+  `int loopPatch = 122;` before the `if` whose body uses it; the other sound events declare `int patch`
+  inside the block.
+- **Save and sync records.** Retail calls the real `memcpy` when the size is in an `int` local
+  (`int n = sizeof(x); memcpy(out, x, n); out += n;`); a constant size gives the inline block copy with the
+  runtime `or/andi 7` alignment test, and so does a struct assignment through a typed pointer
+  (`sync->raceDB = cBELibrary::raceDB;`), which is how `cBENetworkInterface::getSyncData` reads. A member read
+  through `lui %hi(sym+off)` is `memcpy(dst, &arr[i].member, sizeof(member))`. A value written to the record and
+  used again afterwards is one `int` local stored into the record, not a re-read of the record's field.
+- **`daddu a1, v0, zero` before a virtual call** after `getThis()` is one interface pointer local assigned
+  several times; `lw v1, 0xC(v0)` straight away is `X::getThis()->discard()`.
+- **A pointer-to-member constant used twice** is written out twice (`&cSSXAudio::TurboUseCheck` in both calls):
+  CSE keeps the 8-byte value in a saved register. A local of the pointer-to-member type goes to the stack.
+- **`bc1t; li v0, 1; li v0, 0; bnel v0`** (a compare turned into a bool and tested again) is an inline bool
+  accessor (`rider->isPastFinishLine()`), not the bare comparison.
 - **The order of the stores after a `new` says what the constructor does.** The scheduler is free to reorder
   the stores to the new object and the store of its pointer, and the order it picks depends on where each was
   written. `cBERewardInterface::getThis` has `bIsActive = false`, the vtable pointer, then `instance`: the

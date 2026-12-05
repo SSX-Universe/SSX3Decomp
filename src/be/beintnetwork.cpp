@@ -5,6 +5,7 @@
 #include "be/beintnetwork.h"
 #include "be/belibrary.h"
 #include "be/be.h"
+#include "be/beintnewrace.h"
 
 INCLUDE_ASM("be/beintnetwork", getThis__19cBENetworkInterface);
 #ifdef SKIP_ASM
@@ -45,8 +46,74 @@ int cBENetworkInterface::getSyncDataSize() const
 #endif
 
 INCLUDE_ASM("be/beintnetwork", getSyncData__C19cBENetworkInterfaceiPv);
+#ifdef SKIP_ASM
+// Packs what the other machines need of this player: the race, the players, the rules and the player's career.
+void cBENetworkInterface::getSyncData(int player, void* data) const
+{
+    tBENetworkSyncData* sync = static_cast<tBENetworkSyncData*>(data);
+    sync->bIsBamLocation = cBENewRaceInterface::bIsBamLocation;
+    sync->mNextLocation = cBENewRaceInterface::mNextLocation;
+    sync->raceDB = cBELibrary::raceDB;
+    for (int i = 0; i < 6; i++) {
+        sync->players[i] = cBELibrary::playerDB[i];
+    }
+    sync->player = cBELibrary::playerDB[player];
+    int character = cBELibrary::playerDB[player].cCharacterID;
+    sync->cCharacterID = character;
+    sync->rules.MyRules = cBERules::mRules.MyRules;
+    sync->rules.Bragging[0] = cBERules::mRules.Bragging[0];
+    sync->rules.Bragging[1] = cBERules::mRules.Bragging[1];
+    for (int i = 0; i < 525; i++) {
+        sync->slots[i] = cBELibrary::profileLib[player][character].Unknown290[i];
+    }
+    for (int i = 0; i < 26; i++) {
+        sync->mScoreStats[i] = cBELibrary::profileLib[player][character].mScoreStats[i];
+    }
+    sync->statDB = cBELibrary::profileLib[player][character].statDB;
+    for (int i = 0; i < 85; i++) {
+        sync->bagt.Slots[i] = cBELibrary::profileLib[player][character].UnknownBE6.Slots[i];
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintnetwork", setSyncData__19cBENetworkInterfaceiPv);
+#ifdef SKIP_ASM
+// Unpacks another machine's sync record: the host's race, players and rules, then the player's own record
+// and career.
+void cBENetworkInterface::setSyncData(int player, void* data)
+{
+    tBENetworkSyncData* sync = static_cast<tBENetworkSyncData*>(data);
+    cBENewRaceInterface::bIsBamLocation = sync->bIsBamLocation;
+    cBENewRaceInterface::mNextLocation = sync->mNextLocation;
+    cBELibrary::raceDB = sync->raceDB;
+    cBE::getBE()->getInterface(kInt_Newrace)->discard();
+    if (!networkOpt.bIsHost) {
+        for (int i = 2; i < 6; i++) {
+            cBELibrary::playerDB[i] = sync->players[i];
+        }
+    }
+    cBELibrary::playerDB[player] = sync->player;
+    cBE::getBE()->getInterface(kInt_Newplayer)->discard();
+    int character = sync->cCharacterID;
+    if (!networkOpt.bIsHost) {
+        cBERules::mRules.MyRules = sync->rules.MyRules;
+    }
+    cBERules::mRules.Bragging[player] = sync->rules.Bragging[player];
+    cBELibrary::profileLib[player][character].func_00151600(character, 1);
+    cBELibrary::profileLib[player][0].func_00156810();
+    for (int i = 0; i < 525; i++) {
+        cBELibrary::profileLib[player][character].Unknown290[i] = sync->slots[i];
+    }
+    for (int i = 0; i < 26; i++) {
+        cBELibrary::profileLib[player][character].mScoreStats[i] = sync->mScoreStats[i];
+    }
+    cBELibrary::profileLib[player][character].statDB = sync->statDB;
+    for (int i = 0; i < 85; i++) {
+        cBELibrary::profileLib[player][character].UnknownBE6.Slots[i] = sync->bagt.Slots[i];
+    }
+    cBE::getBE()->getInterface(kInt_BAGT)->discard();
+}
+#endif
 
 INCLUDE_ASM("be/beintnetwork", copyProfile__19cBENetworkInterfaceii);
 #ifdef SKIP_ASM
