@@ -258,6 +258,31 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_close);
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_read);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_write);
+#ifdef SKIP_ASM
+FILEOPERATION_def* reserveop();
+// Reports a failed operation (PSP name and signature).
+void iFILE_perror(FILEOPERATION_def* fop);
+
+// Queues a write of size bytes at offset.
+int FILESYS_write(int handle, int offset, void* data, int size, int priority, void* userdata)
+{
+    FILEOPERATION_def* fop = reserveop();
+    fop->op.sep.type = FOPTYPE_write;
+    fop->userdata = userdata;
+    if (handle == 0) {
+        // The PSP build reports this with REAL_abortmessage first.
+        fop->error = 6;
+        iFILE_perror(fop);
+    }
+    fop->handle = (HANDLE_def*)handle;
+    fop->priority = priority;
+    fop->amount = size;
+    fop->value = offset;
+    fop->data = data;
+    iFILESYS_ExecCommand(fop);
+    return fop->op.id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_size);
 
