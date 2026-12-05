@@ -190,13 +190,14 @@ public:
     }
 
     // Drops a reference; the last one returns the resource's address and (with clear) forgets it.
+    // The tags local indexed at each use is the PSP build's shape; a pointer to the tag swaps an address add.
     void* testDecrement(eBxStreamDataType type, unsigned int index, bool clear)
     {
-        tWorldCacheDataTag* tag = &m_pCacheTable[type].m_pDataTag[index];
-        if (--tag->m_bfuiRefCnt == 0) {
-            int location = tag->m_bfuiMemLoc;
+        tWorldCacheDataTag* tags = m_pCacheTable[type].m_pDataTag;
+        if (--tags[index].m_bfuiRefCnt == 0) {
+            int location = tags[index].m_bfuiMemLoc;
             if (clear) {
-                tag->m_bfuiMemLoc = 0;
+                tags[index].m_bfuiMemLoc = 0;
             }
             return TAG24toADD32(location);
         }

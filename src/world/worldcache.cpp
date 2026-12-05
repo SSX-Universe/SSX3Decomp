@@ -643,7 +643,6 @@ inline void* cWorldMemoryMan::allocate(unsigned int section, unsigned int size, 
     return m_pSectionAllocator[section]->allocate(size, flags);
 }
 
-// 99.58%: only the tail's testDecrement address add differs (see docs/problematic_functions.md).
 // Adds a page's reference to a resource. If it was already loaded, the page just records it and 0 comes back.
 // Otherwise memory for it is allocated (0 if no size is given) and returned, or 0xFFFFFFFF if that fails.
 char* cWorldCache::addBxStreamDataTest(unsigned int page, eBxStreamDataType type, tResourceID id, unsigned int size)
@@ -715,7 +714,7 @@ void cWorldCache::addBxStreamDataSubmit(unsigned int page, eBxStreamDataType typ
 
 INCLUDE_ASM("world/worldcache", removeBxStreamData__11cWorldCacheUi17eBxStreamDataTypeG11tResourceID);
 #ifdef SKIP_ASM
-// 92.48%: the resource address lands in a3 instead of a0. See docs/problematic_functions.md.
+// 92.65%: the resource address lands in a3 instead of a0. See docs/problematic_functions.md.
 // Releases one of a page's references to a resource; the last one unresolves it, and the memory it hands
 // back is freed if the resource is a shared one (section 0xFF).
 void cWorldCache::removeBxStreamData(unsigned int page, eBxStreamDataType type, tResourceID id)
