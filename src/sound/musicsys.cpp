@@ -9,10 +9,14 @@
 #include "stdio.h"
 #include "string.h"
 #include "eamath.h"
+#include "sound/fileparser.h"
 
 extern float D_004A3508; // the music volume scale (see sound/ssxAudio)
 extern const char D_004A3588[]; // "%s%s%s" (see sound/ssxAudio)
 extern const char D_004A3590[]; // "data/"
+extern const char D_004A3570[]; // "GLOBAL" (see sound/ssxAudio)
+extern char D_004A35A8[]; // "" (see sound/ssxAudio)
+extern const char* D_004A37E8; // "data/config/music.inf", the song list cMusicSys reads
 
 // The monitor callbacks are cController members; cMusicSys sits at 0x118 in cController, and the retail
 // member-pointer constants have that delta.
@@ -433,7 +437,149 @@ void tUnknownMusicStream::func_002B2850(cMusicSys* sys)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B28C0);
+INCLUDE_ASM("sound/musicsys", __9cMusicSysiii14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+// 97.94%, equivalent: register allocation only (see docs/problematic_functions.md).
+// Reads the song list from data/config/music.inf: the GLOBAL section's BASEPATH, then one cSongConfiguration per
+// other section (up to 64), with its display title, artist and album, front-end flag and categories.
+cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
+    : cSoundSys(mode), cBankManager(maxBanks, mode), cStreamSys(maxBanks, numStreams, mode)
+{
+    Unknown3E4 = 0;
+    NumPlayedSongs = 0;
+    NumSongs = 0;
+    CurrentSong = 0;
+    PlayedSongMask = 0;
+    Unknown408 = 0;
+    Unknown418 = 0;
+    FileHandle = 0;
+    Unknown543C = 0;
+    gMusicSys = this;
+    Unknown5434 = reinterpret_cast<int>(new ("MPF data file", 0, 0) char[0x6400]);
+    for (int i = 0; i < 64; i++) {
+        for (int j = 0; j < 5; j++) {
+            SongGroups[i][j] = 0;
+        }
+    }
+    for (int j = 0; j < 5; j++) {
+        GroupPlayCounts[j] = 0;
+    }
+    for (int i = 0; i < 64; i++) {
+        *DisplaySongName[i] = *D_004A35A8;
+        *DisplaySongArtist[i] = *D_004A35A8;
+        *DisplaySongAlbum[i] = *D_004A35A8;
+    }
+
+    FileParser parser(D_004A37E8, 0x100);
+    char path[0x20];
+    int addToFE;
+    int category;
+    int value;
+    float fvalue;
+    parser.rewind();
+    if (parser.FindSection(D_004A3570)) {
+        while (!parser.IsEOF()) {
+            parser.GetName();
+            parser.AssignString("BASEPATH", Unknown104);
+        }
+    }
+    parser.rewind();
+    Unknown3E4 = 0;
+    NumSongs = 0;
+    char* section;
+    while (Unknown3E4 < 64 && (section = parser.FindNextSection()) != 0) {
+        if (strcasecmp(section, D_004A3570) == 0) {
+            continue;
+        }
+        PlayedSongMask |= 1L << Unknown3E4;
+        strcpy(SongNames[Unknown3E4], section);
+        cSongConfiguration* song = new ("cSongConfiguration", 0, 0) cSongConfiguration;
+        Songs[Unknown3E4] = song;
+        while (!parser.IsEOF()) {
+            char* key = parser.GetName();
+            if (strcasecmp(key, "TITLE") == 0) {
+                parser.AssignString("TITLE", DisplaySongName[Unknown3E4]);
+            } else if (strcasecmp(key, "ARTIST") == 0) {
+                parser.AssignString("ARTIST", DisplaySongArtist[Unknown3E4]);
+            } else if (strcasecmp(key, "ALBUM") == 0) {
+                parser.AssignString("ALBUM", DisplaySongAlbum[Unknown3E4]);
+            } else if (strcasecmp(key, "ADDTOFE") == 0) {
+                parser.AssignInt("ADDTOFE", &addToFE);
+                if (addToFE == 1) {
+                    NumSongs++;
+                }
+            } else if (strcasecmp(key, "CATEGORY") == 0) {
+                parser.AssignInt("CATEGORY", &category);
+                if (category < 5) {
+                    SongGroups[Unknown3E4][category] = 1;
+                }
+            } else if (strcasecmp(key, "PATHDATA") == 0) {
+                parser.AssignString("PATHDATA", path);
+                strcpy(Songs[Unknown3E4]->Unknown00, path);
+            } else if (strcasecmp(key, "MUSDATA") == 0) {
+                parser.AssignString("MUSDATA", path);
+                strcpy(Songs[Unknown3E4]->Unknown20, path);
+            } else if (strcasecmp(key, "LOOPDATA") == 0) {
+                parser.AssignString("LOOPDATA", path);
+                strcpy(Songs[Unknown3E4]->Unknown44[Songs[Unknown3E4]->Unknown40], path);
+                Songs[Unknown3E4]->Unknown40++;
+            } else if (strcasecmp(key, "BeatsPerMeasure") == 0) {
+                parser.AssignInt("BeatsPerMeasure", &value);
+                Songs[Unknown3E4]->Unknown64 = value;
+            } else if (strcasecmp(key, "MeasuresPerBar") == 0) {
+                parser.AssignInt("MeasuresPerBar", &value);
+                Songs[Unknown3E4]->Unknown68 = value;
+            } else if (strcasecmp(key, "PhrasesPerBank") == 0) {
+                parser.AssignInt("PhrasesPerBank", &value);
+                Songs[Unknown3E4]->Unknown6C = value;
+            } else if (strcasecmp(key, "BeatsPerPhrase") == 0) {
+                parser.AssignInt("BeatsPerPhrase", &value);
+                Songs[Unknown3E4]->Unknown70 = value;
+            } else if (strcasecmp(key, "PhraseAlign") == 0) {
+                parser.AssignInt("PhraseAlign", &value);
+                Songs[Unknown3E4]->Unknown74 = value;
+            } else if (strcasecmp(key, "DelayCount") == 0) {
+                parser.AssignInt("DelayCount", &value);
+                Songs[Unknown3E4]->Unknown78 = value;
+            } else if (strcasecmp(key, "DelayFeedback") == 0) {
+                parser.AssignInt("DelayFeedback", &value);
+                Songs[Unknown3E4]->Unknown7C = value;
+            } else if (strcasecmp(key, "DelayTime") == 0) {
+                parser.AssignInt("DelayTime", &value);
+                Songs[Unknown3E4]->Unknown80 = value;
+            } else if (strcasecmp(key, "DelayLevel") == 0) {
+                parser.AssignInt("DelayLevel", &value);
+                Songs[Unknown3E4]->Unknown84 = value;
+            } else if (strcasecmp(key, "Pathlevel") == 0) {
+                parser.AssignInt("Pathlevel", &value);
+                Songs[Unknown3E4]->Unknown88 = value;
+            } else if (strcasecmp(key, "Asynclevel") == 0) {
+                parser.AssignInt("Asynclevel", &value);
+                Songs[Unknown3E4]->Unknown8C = value;
+            } else if (strcasecmp(key, "BPM") == 0) {
+                parser.AssignFloat("BPM", &fvalue);
+                Songs[Unknown3E4]->Unknown90 = fvalue;
+            } else if (strcasecmp(key, "SEDVALUE") == 0) {
+                parser.AssignInt("SEDVALUE", &value);
+                Songs[Unknown3E4]->Unknown98 = value;
+            } else if (strcasecmp(key, "LOWPASS") == 0) {
+                parser.AssignInt("LOWPASS", &value);
+                Songs[Unknown3E4]->Unknown9C = value;
+            } else if (strcasecmp(key, "DUCKTOLOOPS") == 0) {
+                parser.AssignInt("DUCKTOLOOPS", &value);
+                Songs[Unknown3E4]->Unknown94 = value;
+            } else if (strcasecmp(key, "PREVIEW") == 0) {
+                parser.AssignInt("PREVIEW", &value);
+                Songs[Unknown3E4]->UnknownA0 = value;
+            } else if (strcasecmp(key, "SONGBIG") == 0) {
+                parser.AssignInt("SONGBIG", &value);
+                Songs[Unknown3E4]->UnknownA4 = value;
+            }
+        }
+        Unknown3E4++;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", _$_9cMusicSys);
 #ifdef SKIP_ASM

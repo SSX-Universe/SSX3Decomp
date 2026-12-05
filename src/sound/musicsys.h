@@ -112,7 +112,7 @@ tUnknownMusicStream* func_002B1B98(const char* path, const char* name, cSongConf
 // code are declared. Not in the PSP debug build.
 class cMusicSys : virtual public cStreamSys {
 public:
-    cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode); // func_002B28C0
+    cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
     ~cMusicSys();
     // The cStreamSys base, for calls on it and its cBankManager (no source name; it keeps the cBankManager load at
     // the call, as retail does). cSSXAudio reaches it as [this+0x118].
@@ -205,7 +205,7 @@ public:
     /* 0x3B34 */ char DisplaySongAlbum[64][100];
     /* 0x5434 */ int Unknown5434;
     /* 0x5438 */ int FileHandle;
-    /* 0x543C */ char Unknown543C[0x4];
+    /* 0x543C */ int Unknown543C;
     // vtable pointer at 0x5440
 };
 
