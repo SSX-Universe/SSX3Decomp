@@ -69,10 +69,10 @@ cStreamInstance::~cStreamInstance()
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002A9E78__15cStreamInstancePCc);
+INCLUDE_ASM("sound/streamsys", SetBigFile__15cStreamInstancePCc);
 #ifdef SKIP_ASM
 // Opens a sound file's header, if the file exists.
-void cStreamInstance::func_002A9E78(const char* path)
+void cStreamInstance::SetBigFile(const char* path)
 {
     if (BXFILE_exists(path)) {
         strcpy(mFileName, path);
@@ -109,9 +109,9 @@ void cStreamInstance::SetPitch(int pitch)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002A9F80__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", Update__15cStreamInstance);
 #ifdef SKIP_ASM
-void cStreamInstance::func_002A9F80()
+void cStreamInstance::Update()
 {
     if (func_0028B240() * 2 < Unknown80) {
         Purge();
@@ -131,9 +131,9 @@ void cStreamInstance::func_002A9F80()
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA020__15cStreamInstanceP20tUnknownStreamStatus);
+INCLUDE_ASM("sound/streamsys", GetStatus__15cStreamInstanceP20tUnknownStreamStatus);
 #ifdef SKIP_ASM
-int cStreamInstance::func_002AA020(tUnknownStreamStatus* status)
+int cStreamInstance::GetStatus(tUnknownStreamStatus* status)
 {
     SNDSYS_entercritical();
     int result = func_003B7B48(mHandle, status);
@@ -142,16 +142,16 @@ int cStreamInstance::func_002AA020(tUnknownStreamStatus* status)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA068__15cStreamInstanceP16SNDREQUESTSTATUSP20tUnknownStreamStatus);
+INCLUDE_ASM("sound/streamsys", GetRequestStatus__15cStreamInstanceP16SNDREQUESTSTATUSP20tUnknownStreamStatus);
 #ifdef SKIP_ASM
 // The state of the request that is playing now.
-int cStreamInstance::func_002AA068(SNDREQUESTSTATUS* request, tUnknownStreamStatus* status)
+int cStreamInstance::GetRequestStatus(SNDREQUESTSTATUS* request, tUnknownStreamStatus* status)
 {
     tUnknownStreamStatus localStatus;
     if (!status) {
         status = &localStatus;
     }
-    func_002AA020(status);
+    GetStatus(status);
     SNDSYS_entercritical();
     int result = SNDSTRM_requeststatus(status->CurrentRequest, request);
     SNDSYS_leavecritical();
@@ -159,12 +159,12 @@ int cStreamInstance::func_002AA068(SNDREQUESTSTATUS* request, tUnknownStreamStat
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA0C0__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", GetTime__15cStreamInstance);
 #ifdef SKIP_ASM
-float cStreamInstance::func_002AA0C0()
+float cStreamInstance::GetTime()
 {
     SNDREQUESTSTATUS request;
-    func_002AA068(&request, 0);
+    GetRequestStatus(&request, 0);
     if (request.state == 2) {
         return request.currenttime;
     }
@@ -172,12 +172,12 @@ float cStreamInstance::func_002AA0C0()
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA108__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", GetTimeRemaining__15cStreamInstance);
 #ifdef SKIP_ASM
-float cStreamInstance::func_002AA108()
+float cStreamInstance::GetTimeRemaining()
 {
     SNDREQUESTSTATUS request;
-    func_002AA068(&request, 0);
+    GetRequestStatus(&request, 0);
     if (request.state == 2) {
         return request.timetoend;
     }
@@ -185,52 +185,52 @@ float cStreamInstance::func_002AA108()
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA150__15cStreamInstancei);
+INCLUDE_ASM("sound/streamsys", IsBufferFilled__15cStreamInstancei);
 #ifdef SKIP_ASM
-bool cStreamInstance::func_002AA150(int count)
+bool cStreamInstance::IsBufferFilled(int count)
 {
     tUnknownStreamStatus status;
-    func_002AA020(&status);
+    GetStatus(&status);
     return status.Unknown8 >= count;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA188__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", IsCurrRequestedRead__15cStreamInstance);
 #ifdef SKIP_ASM
-bool cStreamInstance::func_002AA188()
+bool cStreamInstance::IsCurrRequestedRead()
 {
     SNDREQUESTSTATUS request;
-    func_002AA068(&request, 0);
+    GetRequestStatus(&request, 0);
     return request.state == 1;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA1B8__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", Playing__15cStreamInstance);
 #ifdef SKIP_ASM
-bool cStreamInstance::func_002AA1B8()
+bool cStreamInstance::Playing()
 {
     SNDREQUESTSTATUS request;
-    func_002AA068(&request, 0);
+    GetRequestStatus(&request, 0);
     return request.state == 2;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA1E8__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", ReleaseHold__15cStreamInstance);
 #ifdef SKIP_ASM
-void cStreamInstance::func_002AA1E8()
+void cStreamInstance::ReleaseHold()
 {
     tUnknownStreamStatus status;
-    func_002AA020(&status);
+    GetStatus(&status);
     func_003B7D80(status.CurrentRequest, 0);
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA210__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", GetCurrActiveSampleHandle__15cStreamInstance);
 #ifdef SKIP_ASM
-int cStreamInstance::func_002AA210()
+int cStreamInstance::GetCurrActiveSampleHandle()
 {
     tUnknownStreamStatus status;
-    func_002AA020(&status);
+    GetStatus(&status);
     if (status.Unknown0) {
         return status.CurrentRequest;
     }
@@ -238,20 +238,20 @@ int cStreamInstance::func_002AA210()
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA240__15cStreamInstancei);
+INCLUDE_ASM("sound/streamsys", ReleaseHold__15cStreamInstancei);
 #ifdef SKIP_ASM
-void cStreamInstance::func_002AA240(int request)
+void cStreamInstance::ReleaseHold(int request)
 {
     func_003B7D80(request, 0);
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA260__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", GetRequestLength__15cStreamInstance);
 #ifdef SKIP_ASM
-float cStreamInstance::func_002AA260()
+float cStreamInstance::GetRequestLength()
 {
     SNDREQUESTSTATUS request;
-    func_002AA068(&request, 0);
+    GetRequestStatus(&request, 0);
     if (request.state == 2) {
         return request.currenttime + request.timetoend;
     }
@@ -259,10 +259,10 @@ float cStreamInstance::func_002AA260()
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA2B0__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", Pause__15cStreamInstance);
 #ifdef SKIP_ASM
 // Stops playback by setting the pitch to zero.
-void cStreamInstance::func_002AA2B0()
+void cStreamInstance::Pause()
 {
     SNDSYS_entercritical();
     SNDSTRM_pitchmult(mHandle, 0);
@@ -270,10 +270,10 @@ void cStreamInstance::func_002AA2B0()
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA2E8__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", Resume__15cStreamInstance);
 #ifdef SKIP_ASM
 // Restores the normal pitch.
-void cStreamInstance::func_002AA2E8()
+void cStreamInstance::Resume()
 {
     SNDSYS_entercritical();
     SNDSTRM_pitchmult(mHandle, 0x1000);
@@ -281,10 +281,10 @@ void cStreamInstance::func_002AA2E8()
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA320__15cStreamInstanceiPCci);
+INCLUDE_ASM("sound/streamsys", Queue__15cStreamInstanceiPCci);
 #ifdef SKIP_ASM
 // Queues a file, or the named entry of the opened sound file.
-int cStreamInstance::func_002AA320(int priority, const char* name, int offset)
+int cStreamInstance::Queue(int priority, const char* name, int offset)
 {
     if (mFileHeader) {
         int entryOffset;
@@ -295,10 +295,10 @@ int cStreamInstance::func_002AA320(int priority, const char* name, int offset)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA398__15cStreamInstanceiii);
+INCLUDE_ASM("sound/streamsys", Queue__15cStreamInstanceiii);
 #ifdef SKIP_ASM
 // Queues an entry of the opened sound file by number.
-int cStreamInstance::func_002AA398(int priority, int index, int offset)
+int cStreamInstance::Queue(int priority, int index, int offset)
 {
     int request;
     if (!mFileHeader) {
@@ -320,19 +320,19 @@ void cStreamInstance::Purge()
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA428__15cStreamInstance);
+INCLUDE_ASM("sound/streamsys", Requests__15cStreamInstance);
 #ifdef SKIP_ASM
-int cStreamInstance::func_002AA428()
+int cStreamInstance::Requests()
 {
     tUnknownStreamStatus status;
-    func_002AA020(&status);
+    GetStatus(&status);
     return status.Unknown0;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA448__15cStreamInstancei);
+INCLUDE_ASM("sound/streamsys", TimeMult__15cStreamInstancei);
 #ifdef SKIP_ASM
-int cStreamInstance::func_002AA448(int request)
+int cStreamInstance::TimeMult(int request)
 {
     SNDSYS_entercritical();
     int result = func_003B80E0(mHandle, request);
@@ -395,97 +395,97 @@ void cStreamSys::STREAM_Create(int stream, float* volumeScale, int memflags, int
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAB98__10cStreamSysiPCc);
+INCLUDE_ASM("sound/streamsys", STREAM_SetBigFile__10cStreamSysiPCc);
 #ifdef SKIP_ASM
-void cStreamSys::func_002AAB98(int stream, const char* path)
+void cStreamSys::STREAM_SetBigFile(int stream, const char* path)
 {
     if (mStreamInstance[stream]) {
-        mStreamInstance[stream]->func_002A9E78(path);
+        mStreamInstance[stream]->SetBigFile(path);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AABD0__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_Destroy__10cStreamSysi);
 #ifdef SKIP_ASM
-void cStreamSys::func_002AABD0(int stream)
+void cStreamSys::STREAM_Destroy(int stream)
 {
     delete mStreamInstance[stream];
     mStreamInstance[stream] = 0;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAC28__10cStreamSys);
+INCLUDE_ASM("sound/streamsys", STREAM_Update__10cStreamSys);
 #ifdef SKIP_ASM
-void cStreamSys::func_002AAC28()
+void cStreamSys::STREAM_Update()
 {
     for (int i = 0; i < mNumStreams; i++) {
         if (mStreamInstance[i]) {
-            mStreamInstance[i]->func_002A9F80();
+            mStreamInstance[i]->Update();
         }
     }
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAC98__10cStreamSys);
+INCLUDE_ASM("sound/streamsys", STREAM_Pause__10cStreamSys);
 #ifdef SKIP_ASM
-void cStreamSys::func_002AAC98()
+void cStreamSys::STREAM_Pause()
 {
     for (int i = 0; i < mNumStreams; i++) {
         if (mStreamInstance[i]) {
-            mStreamInstance[i]->func_002AA2B0();
+            mStreamInstance[i]->Pause();
         }
     }
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAD08__10cStreamSys);
+INCLUDE_ASM("sound/streamsys", STREAM_Resume__10cStreamSys);
 #ifdef SKIP_ASM
-void cStreamSys::func_002AAD08()
+void cStreamSys::STREAM_Resume()
 {
     for (int i = 0; i < mNumStreams; i++) {
         if (mStreamInstance[i]) {
-            mStreamInstance[i]->func_002AA2E8();
+            mStreamInstance[i]->Resume();
         }
     }
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAD78__10cStreamSysiiPCci);
+INCLUDE_ASM("sound/streamsys", STREAM_Queue__10cStreamSysiiPCci);
 #ifdef SKIP_ASM
-int cStreamSys::func_002AAD78(int stream, int priority, const char* name, int offset)
+int cStreamSys::STREAM_Queue(int stream, int priority, const char* name, int offset)
 {
     if (mStreamInstance[stream]) {
-        return mStreamInstance[stream]->func_002AA320(priority, name, offset);
+        return mStreamInstance[stream]->Queue(priority, name, offset);
     }
     return -1;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AADC0__10cStreamSysiiii);
+INCLUDE_ASM("sound/streamsys", STREAM_Queue__10cStreamSysiiii);
 #ifdef SKIP_ASM
-int cStreamSys::func_002AADC0(int stream, int priority, int index, int offset)
+int cStreamSys::STREAM_Queue(int stream, int priority, int index, int offset)
 {
     if (mStreamInstance[stream]) {
-        return mStreamInstance[stream]->func_002AA398(priority, index, offset);
+        return mStreamInstance[stream]->Queue(priority, index, offset);
     }
     return -1;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAE08__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_Requests__10cStreamSysi);
 #ifdef SKIP_ASM
-int cStreamSys::func_002AAE08(int stream)
+int cStreamSys::STREAM_Requests(int stream)
 {
     if (mStreamInstance[stream]) {
-        return mStreamInstance[stream]->func_002AA428();
+        return mStreamInstance[stream]->Requests();
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAE40__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_Purge__10cStreamSysi);
 #ifdef SKIP_ASM
-void cStreamSys::func_002AAE40(int stream)
+void cStreamSys::STREAM_Purge(int stream)
 {
     if (mStreamInstance[stream]) {
         mStreamInstance[stream]->Purge();
@@ -493,54 +493,54 @@ void cStreamSys::func_002AAE40(int stream)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAE78__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_TimeRemaining__10cStreamSysi);
 #ifdef SKIP_ASM
-float cStreamSys::func_002AAE78(int stream)
+float cStreamSys::STREAM_TimeRemaining(int stream)
 {
     if (stream < 0 || !mStreamInstance[stream]) {
         return 0.0f;
     }
-    return mStreamInstance[stream]->func_002AA108();
+    return mStreamInstance[stream]->GetTimeRemaining();
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAEC0__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_RequestLength__10cStreamSysi);
 #ifdef SKIP_ASM
-float cStreamSys::func_002AAEC0(int stream)
+float cStreamSys::STREAM_RequestLength(int stream)
 {
     if (stream < 0 || !mStreamInstance[stream]) {
         return 0.0f;
     }
-    return mStreamInstance[stream]->func_002AA260();
+    return mStreamInstance[stream]->GetRequestLength();
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAF08__10cStreamSysii);
+INCLUDE_ASM("sound/streamsys", STREAM_IsBufferFilled__10cStreamSysii);
 #ifdef SKIP_ASM
-bool cStreamSys::func_002AAF08(int stream, int count)
+bool cStreamSys::STREAM_IsBufferFilled(int stream, int count)
 {
     if (mStreamInstance[stream]) {
-        return mStreamInstance[stream]->func_002AA150(count);
+        return mStreamInstance[stream]->IsBufferFilled(count);
     }
     return false;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAF40__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_IsCurrRequestedRead__10cStreamSysi);
 #ifdef SKIP_ASM
-bool cStreamSys::func_002AAF40(int stream)
+bool cStreamSys::STREAM_IsCurrRequestedRead(int stream)
 {
     if (mStreamInstance[stream]) {
-        return mStreamInstance[stream]->func_002AA188();
+        return mStreamInstance[stream]->IsCurrRequestedRead();
     }
     return false;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAF78__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_IsRequestedDequeued__10cStreamSysi);
 #ifdef SKIP_ASM
 // True once a stream request is in state 3, or can't be queried.
-bool cStreamSys::func_002AAF78(int request)
+bool cStreamSys::STREAM_IsRequestedDequeued(int request)
 {
     SNDREQUESTSTATUS status;
     SNDSYS_entercritical();
@@ -554,10 +554,10 @@ bool cStreamSys::func_002AAF78(int request)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AAFD0__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_IsRequestedPlaying__10cStreamSysi);
 #ifdef SKIP_ASM
 // True while a stream request is in state 2.
-bool cStreamSys::func_002AAFD0(int request)
+bool cStreamSys::STREAM_IsRequestedPlaying(int request)
 {
     SNDREQUESTSTATUS status;
     SNDSYS_entercritical();
@@ -567,40 +567,40 @@ bool cStreamSys::func_002AAFD0(int request)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB028__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_Playing__10cStreamSysi);
 #ifdef SKIP_ASM
-bool cStreamSys::func_002AB028(int stream)
+bool cStreamSys::STREAM_Playing(int stream)
 {
     if (mStreamInstance[stream]) {
-        return mStreamInstance[stream]->func_002AA1B8();
+        return mStreamInstance[stream]->Playing();
     }
     return false;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB060__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_ReleaseHold__10cStreamSysi);
 #ifdef SKIP_ASM
-void cStreamSys::func_002AB060(int stream)
+void cStreamSys::STREAM_ReleaseHold(int stream)
 {
     if (mStreamInstance[stream]) {
-        mStreamInstance[stream]->func_002AA1E8();
+        mStreamInstance[stream]->ReleaseHold();
     }
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB098__10cStreamSysii);
+INCLUDE_ASM("sound/streamsys", STREAM_ReleaseHold__10cStreamSysii);
 #ifdef SKIP_ASM
-void cStreamSys::func_002AB098(int stream, int request)
+void cStreamSys::STREAM_ReleaseHold(int stream, int request)
 {
     if (mStreamInstance[stream]) {
-        mStreamInstance[stream]->func_002AA240(request);
+        mStreamInstance[stream]->ReleaseHold(request);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB0D0__10cStreamSysiPf);
+INCLUDE_ASM("sound/streamsys", STREAM_SetVolControl__10cStreamSysiPf);
 #ifdef SKIP_ASM
-void cStreamSys::func_002AB0D0(int stream, float* volumeScale)
+void cStreamSys::STREAM_SetVolControl(int stream, float* volumeScale)
 {
     if (mStreamInstance[stream]) {
         mStreamInstance[stream]->mVolumeScale = volumeScale;
@@ -608,9 +608,9 @@ void cStreamSys::func_002AB0D0(int stream, float* volumeScale)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB0F0__10cStreamSysii);
+INCLUDE_ASM("sound/streamsys", STREAM_SetBaseVolume__10cStreamSysii);
 #ifdef SKIP_ASM
-void cStreamSys::func_002AB0F0(int stream, int volume)
+void cStreamSys::STREAM_SetBaseVolume(int stream, int volume)
 {
     if (mStreamInstance[stream]) {
         mStreamInstance[stream]->SetBaseVolume(volume);
@@ -618,9 +618,9 @@ void cStreamSys::func_002AB0F0(int stream, int volume)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB128__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_GetHandle__10cStreamSysi);
 #ifdef SKIP_ASM
-int cStreamSys::func_002AB128(int stream)
+int cStreamSys::STREAM_GetHandle(int stream)
 {
     if (mStreamInstance[stream]) {
         return mStreamInstance[stream]->mHandle;
@@ -629,40 +629,40 @@ int cStreamSys::func_002AB128(int stream)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB150__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_GetCurrActiveSampleHandle__10cStreamSysi);
 #ifdef SKIP_ASM
-int cStreamSys::func_002AB150(int stream)
+int cStreamSys::STREAM_GetCurrActiveSampleHandle(int stream)
 {
     if (mStreamInstance[stream]) {
-        return mStreamInstance[stream]->func_002AA210();
+        return mStreamInstance[stream]->GetCurrActiveSampleHandle();
     }
     return -1;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB188__10cStreamSysi);
+INCLUDE_ASM("sound/streamsys", STREAM_GetInstance__10cStreamSysi);
 #ifdef SKIP_ASM
-cStreamInstance* cStreamSys::func_002AB188(int stream)
+cStreamInstance* cStreamSys::STREAM_GetInstance(int stream)
 {
     return mStreamInstance[stream];
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB1A0__10cStreamSysP16cMonitorInstance);
+INCLUDE_ASM("sound/streamsys", STREAM_ReleaseHoldCallback__10cStreamSysP16cMonitorInstance);
 #ifdef SKIP_ASM
-int cStreamSys::func_002AB1A0(cMonitorInstance* instance)
+int cStreamSys::STREAM_ReleaseHoldCallback(cMonitorInstance* instance)
 {
     func_003B7D80(instance->mData1, 0);
     return 1;
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB1C8__10cStreamSysii);
+INCLUDE_ASM("sound/streamsys", STREAM_TimeMult__10cStreamSysii);
 #ifdef SKIP_ASM
-int cStreamSys::func_002AB1C8(int stream, int request)
+int cStreamSys::STREAM_TimeMult(int stream, int request)
 {
     if (mStreamInstance[stream]) {
-        return mStreamInstance[stream]->func_002AA448(request);
+        return mStreamInstance[stream]->TimeMult(request);
     }
     return -1;
 }

@@ -127,7 +127,7 @@ public:
     void func_002B1020(int index, int value);
     int func_002B11E8(int index);
     int func_002B1220(int index); // the channel's mStream, or -1
-    int func_002B1248(cMonitorInstance* instance); // forwards a monitor callback to cStreamSys::func_002AB1A0
+    int func_002B1248(cMonitorInstance* instance); // forwards a monitor callback to cStreamSys::STREAM_ReleaseHoldCallback
     void func_002B0C78();
     void func_002B1758(int index);             // passes index on to that channel
     void func_002B1428();                      // clears the entries

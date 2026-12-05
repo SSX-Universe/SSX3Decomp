@@ -380,7 +380,7 @@ void cGFGateState::update()
             if (hud != 0) {
                 hud->handleEvent(6, 0);
             }
-            cAudioInterface::bxAudio()->func_0029C7B0();
+            cAudioInterface::bxAudio()->CountdownGateDrop();
             cAudioInterface::bxAudio()->func_0028C8C0(120);
             gotoNextState();
         }

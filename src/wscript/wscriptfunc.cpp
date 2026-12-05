@@ -69,17 +69,17 @@ static inline bool IsScriptRiderHuman() { return IsRiderHumanPlayer(cWScriptMan:
 // The instance sound calls of the audio system (PSP names).
 static inline void worldSound(tInstanceRecord* inst, int soundId)
 {
-    cAudioInterface::bxAudio()->func_002974A0(inst, soundId);
+    cAudioInterface::bxAudio()->WorldSound(inst, soundId);
 }
 
 static inline void attachSound(tInstanceRecord* inst, int soundId, int mesh)
 {
-    cAudioInterface::bxAudio()->func_00297950(inst, soundId, mesh);
+    cAudioInterface::bxAudio()->AttachSound(inst, soundId, mesh);
 }
 
 static inline void detachSound(tInstanceRecord* inst, int soundId, int mesh)
 {
-    cAudioInterface::bxAudio()->func_00297EB8(inst, soundId, mesh);
+    cAudioInterface::bxAudio()->DetachSound(inst, soundId, mesh);
 }
 
 // The section mode a script's mode number stands for.

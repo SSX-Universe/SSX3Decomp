@@ -595,27 +595,27 @@ const char* cBEMissionInterface::getPictureFileName(eBELocationID location) cons
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", func_001547A0__C19cBEMissionInterfaceUi);
+INCLUDE_ASM("be/beintmission", getAudioType__C19cBEMissionInterfaceUi);
 #ifdef SKIP_ASM
-int cBEMissionInterface::func_001547A0(unsigned int missionID) const
+int cBEMissionInterface::getAudioType(unsigned int missionID) const
 {
     for (int i = 0; i < 88; i++) {
         if (cBELibrary::missionInfo[i].uiMissionID == missionID) {
-            return cBELibrary::missionInfo[i].Unknown22;
+            return cBELibrary::missionInfo[i].iAudioType;
         }
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", func_001547D8__Fv);
+INCLUDE_ASM("be/beintmission", addStreamData__19cBEMissionInterfaceUiP16tBEMissionInfoDBi);
 #ifdef SKIP_ASM
-void func_001547D8() {}
+void cBEMissionInterface::addStreamData(unsigned int, tBEMissionInfoDB*, int) {}
 #endif
 
-INCLUDE_ASM("be/beintmission", func_001547E0__Fv);
+INCLUDE_ASM("be/beintmission", remStreamData__19cBEMissionInterfaceUi);
 #ifdef SKIP_ASM
-void func_001547E0() {}
+void cBEMissionInterface::remStreamData(unsigned int) {}
 #endif
 
 INCLUDE_ASM("be/beintmission", writeToReplayFrame__19cBEMissionInterfaceP15cReplayFramePtr);

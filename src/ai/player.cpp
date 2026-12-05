@@ -161,7 +161,7 @@ void cPlayer::vibrationUpdate()
     if (Pad) {
         bool on = false;
         cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
-        if (players->func_001474E8(getAIIndex())) {
+        if (players->getUseDualShock(getAIIndex())) {
             on = !SSXApp->getGame()->getReplay()->isPlayback();
         }
         func_00125B18(&UnknownDFC, Pad, on);

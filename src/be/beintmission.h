@@ -74,7 +74,9 @@ public:
     unsigned int func_0015BCF8() const;
     void func_0015BD00(unsigned int value);
     int getPoints(unsigned int missionID) const;
-    int func_001547A0(unsigned int missionID) const;
+    int getAudioType(unsigned int missionID) const;
+    void addStreamData(unsigned int missionID, tBEMissionInfoDB* info, int count); // empty, as in the PSP build
+    void remStreamData(unsigned int missionID);
 };
 
 #endif /* BE_BEINTMISSION_H */

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,168 | 67.31% |
+| Matching | 10,170 | 67.32% |
 | Partial | 353 | 2.34% |
-| Not started | 4,585 | 30.35% |
+| Not started | 4,583 | 30.34% |
 | **Total** | **15,106** | |
 
-Code matched: 1,830,704 of 3,333,236 bytes (54.92%).
+Code matched: 1,831,208 of 3,333,236 bytes (54.94%).
 
 ## Per-file summary
 
@@ -36,7 +36,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `ai/rider` | 89 | 8 | 9 | 106 |
-| `sound/ssxSFX` | 86 | 6 | 28 | 120 |
+| `sound/ssxSFX` | 87 | 6 | 27 | 120 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
@@ -2197,6 +2197,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sautovol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbadd` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sbremove` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidaz` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidplay` | 1 | 0 | 0 | 1 |
@@ -28877,8 +28878,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEMissionInterface::getNumberCompletedMissionsOnPeak(eBEPeakID) const` | Matching | 100.00% | 240 |
 | `cBEMissionInterface::getMissionIDOnTrack(int, eBELocationID) const` | Matching | 100.00% | 72 |
 | `cBEMissionInterface::getPictureFileName(eBELocationID) const` | Matching | 100.00% | 64 |
-| `func_001547D8()` | Matching | 100.00% | 8 |
-| `func_001547E0()` | Matching | 100.00% | 8 |
+| `cBEMissionInterface::addStreamData(unsigned int, tBEMissionInfoDB *, int)` | Matching | 100.00% | 8 |
+| `cBEMissionInterface::remStreamData(unsigned int)` | Matching | 100.00% | 8 |
 | `cBEMissionInterface::getMissionName(unsigned int)` | Matching | 99.95% | 80 |
 | `cBEMissionInterface::getMissionNameID(unsigned int)` | Matching | 99.95% | 80 |
 | `cBEMissionInterface::getMissionLongDesc(unsigned int)` | Matching | 99.95% | 80 |
@@ -28907,7 +28908,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEMissionInterface::getDiffLevel(unsigned int) const` | Matching | 92.86% | 56 |
 | `cBEMissionInterface::getNextMissionID(unsigned int) const` | Matching | 92.86% | 56 |
 | `cBEMissionInterface::getNumberSessionsOnTrack(eBELocationID) const` | Matching | 92.86% | 56 |
-| `cBEMissionInterface::func_001547A0(unsigned int) const` | Matching | 92.86% | 56 |
+| `cBEMissionInterface::getAudioType(unsigned int) const` | Matching | 92.86% | 56 |
 | `cBEMissionInterface::getNumberMissions(void) const` | Matching | 90.00% | 40 |
 | `cBEMissionInterface::getMissionID(int) const` | Matching | 90.00% | 40 |
 
@@ -29024,10 +29025,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::func_00146F40(int, char const *)` | Matching | 100.00% | 72 |
 | `cBENewPlayerInterface::setRiderCheatCharID(int, int)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::setPlayerCharID(int, int)` | Matching | 100.00% | 64 |
-| `cBENewPlayerInterface::func_00147528(int, bool)` | Matching | 100.00% | 88 |
-| `cBENewPlayerInterface::func_001475C0(int, bool)` | Matching | 100.00% | 88 |
+| `cBENewPlayerInterface::setUseDualShock(int, bool)` | Matching | 100.00% | 88 |
+| `cBENewPlayerInterface::setHelpDone(int, bool)` | Matching | 100.00% | 88 |
 | `cBENewPlayerInterface::setControllerMapping(int, int)` | Matching | 100.00% | 64 |
-| `cBENewPlayerInterface::func_001476D8(int, int)` | Matching | 100.00% | 64 |
+| `cBENewPlayerInterface::setCamera(int, int)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::func_00147758(int, int)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::getPlayerID(int)` | Matching | 100.00% | 24 |
 | `cBENewPlayerInterface::func_001477B0(int)` | Matching | 100.00% | 56 |
@@ -29057,10 +29058,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::defaultCtrl` | Matching | 95.83% | 96 |
 | `cBENewPlayerInterface::setRiderCharID(int, int)` | Matching | 95.83% | 96 |
 | `cBENewPlayerInterface::setPlayerCtrlID(int, int)` | Matching | 95.00% | 80 |
-| `cBENewPlayerInterface::func_001474E8(int)` | Matching | 93.75% | 64 |
-| `cBENewPlayerInterface::func_00147580(int)` | Matching | 93.75% | 64 |
+| `cBENewPlayerInterface::getUseDualShock(int)` | Matching | 93.75% | 64 |
+| `cBENewPlayerInterface::getHelpDone(int)` | Matching | 93.75% | 64 |
 | `cBENewPlayerInterface::getControllerMapping(int) const` | Matching | 93.75% | 64 |
-| `cBENewPlayerInterface::func_00147698(int)` | Matching | 93.75% | 64 |
+| `cBENewPlayerInterface::getCamera(int)` | Matching | 93.75% | 64 |
 | `cBENewPlayerInterface::func_00147718(int)` | Matching | 93.75% | 64 |
 | `cBENewPlayerInterface::isMissionMan(int)` | Matching | 93.75% | 64 |
 | `cBENewPlayerInterface::getThis` | Matching | 93.72% | 72 |
@@ -36555,7 +36556,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sbremove`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDbankremove` | Matching | 100.00% | 472 |
 
 ### `snd/cmn/sclnt100`
 
@@ -37335,13 +37340,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-86 matching, 6 partial, 28 not started (120 total)
+87 matching, 6 partial, 27 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `TABLE_Scale(AudioTable*, float)` | Matching | 100.00% | 184 |
 | `cSSXAudio::SetCurTrickPower(cRider *, float)` | Matching | 100.00% | 120 |
 | `cSSXAudio::HandleWind(cBankMonitorInstance *, float)` | Matching | 100.00% | 8 |
+| `cSSXAudio::GetNeedLift(int)` | Matching | 100.00% | 32 |
 | `cSSXAudio::PlayPauseSound` | Matching | 100.00% | 48 |
 | `cSSXAudio::PlayHistoryAdd(int, int, int, int, int)` | Matching | 100.00% | 808 |
 | `func_00296308()` | Matching | 100.00% | 8 |
@@ -37353,7 +37359,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::PlayerResetEvent(cRider *)` | Matching | 100.00% | 784 |
 | `cSSXAudio::EndUberSpin(cRider *)` | Matching | 100.00% | 112 |
 | `cSSXAudio::UpdateLandedUber` | Matching | 100.00% | 168 |
-| `cSSXAudio::func_0029B7E0(cRider *)` | Matching | 100.00% | 56 |
+| `cSSXAudio::LandedMonsterCombo(cRider *)` | Matching | 100.00% | 56 |
 | `cSSXAudio::SwapBankStopped(char *)` | Matching | 100.00% | 8 |
 | `cSSXAudio::BindingsOn(cRider *)` | Matching | 100.00% | 912 |
 | `cSSXAudio::BindingsOff(cRider *)` | Matching | 100.00% | 912 |
@@ -37595,23 +37601,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cStreamInstance::cStreamInstance(int)` | Matching | 100.00% | 24 |
-| `cStreamInstance::func_002A9E78(char const *)` | Matching | 100.00% | 96 |
+| `cStreamInstance::SetBigFile(char const *)` | Matching | 100.00% | 96 |
 | `cStreamInstance::SetBaseVolume(int)` | Matching | 100.00% | 8 |
-| `cStreamInstance::func_002A9F80` | Matching | 100.00% | 160 |
-| `cStreamInstance::func_002AA020(tUnknownStreamStatus *)` | Matching | 100.00% | 72 |
-| `cStreamInstance::func_002AA068(SNDREQUESTSTATUS *, tUnknownStreamStatus *)` | Matching | 100.00% | 88 |
-| `cStreamInstance::func_002AA1E8` | Matching | 100.00% | 40 |
-| `cStreamInstance::func_002AA240(int)` | Matching | 100.00% | 32 |
-| `cStreamInstance::func_002AA2B0` | Matching | 100.00% | 56 |
-| `cStreamInstance::func_002AA2E8` | Matching | 100.00% | 56 |
-| `cStreamInstance::func_002AA320(int, char const *, int)` | Matching | 100.00% | 120 |
-| `cStreamInstance::func_002AA398(int, int, int)` | Matching | 100.00% | 112 |
-| `cStreamInstance::func_002AA428` | Matching | 100.00% | 32 |
-| `cStreamInstance::func_002AA448(int)` | Matching | 100.00% | 72 |
+| `cStreamInstance::Update` | Matching | 100.00% | 160 |
+| `cStreamInstance::GetStatus(tUnknownStreamStatus *)` | Matching | 100.00% | 72 |
+| `cStreamInstance::GetRequestStatus(SNDREQUESTSTATUS *, tUnknownStreamStatus *)` | Matching | 100.00% | 88 |
+| `cStreamInstance::ReleaseHold` | Matching | 100.00% | 40 |
+| `cStreamInstance::ReleaseHold(int)` | Matching | 100.00% | 32 |
+| `cStreamInstance::Pause` | Matching | 100.00% | 56 |
+| `cStreamInstance::Resume` | Matching | 100.00% | 56 |
+| `cStreamInstance::Queue(int, char const *, int)` | Matching | 100.00% | 120 |
+| `cStreamInstance::Queue(int, int, int)` | Matching | 100.00% | 112 |
+| `cStreamInstance::Requests` | Matching | 100.00% | 32 |
+| `cStreamInstance::TimeMult(int)` | Matching | 100.00% | 72 |
 | `cStreamSys::STREAM_Create(int, float *, int, int)` | Matching | 100.00% | 648 |
-| `cStreamSys::func_002AAF78(int)` | Matching | 100.00% | 88 |
-| `cStreamSys::func_002AB0D0(int, float *)` | Matching | 100.00% | 32 |
-| `cStreamSys::func_002AB128(int)` | Matching | 100.00% | 40 |
+| `cStreamSys::STREAM_IsRequestedDequeued(int)` | Matching | 100.00% | 88 |
+| `cStreamSys::STREAM_SetVolControl(int, float *)` | Matching | 100.00% | 32 |
+| `cStreamSys::STREAM_GetHandle(int)` | Matching | 100.00% | 40 |
 | `cStreamInstance::cStreamInstance(cSndPlayOpts *, int, int)` | Matching | 99.93% | 552 |
 | `cStreamInstance::cStreamInstance(cSndPlayOpts *, char *, int, int, int)` | Matching | 99.15% | 472 |
 | `cStreamSys::cStreamSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 98.73% | 440 |
@@ -37619,38 +37625,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStreamSys::STREAM_CreateInstance(int, int, char *, int, int, int)` | Matching | 97.50% | 160 |
 | `cStreamInstance::~cStreamInstance(void)` | Matching | 97.06% | 136 |
 | `cStreamSys::STREAM_CreateInstance(int, int, int)` | Matching | 96.88% | 128 |
-| `cStreamSys::func_002AAC28` | Matching | 96.43% | 112 |
-| `cStreamSys::func_002AAC98` | Matching | 96.43% | 112 |
-| `cStreamSys::func_002AAD08` | Matching | 96.43% | 112 |
+| `cStreamSys::STREAM_Update` | Matching | 96.43% | 112 |
+| `cStreamSys::STREAM_Pause` | Matching | 96.43% | 112 |
+| `cStreamSys::STREAM_Resume` | Matching | 96.43% | 112 |
 | `cStreamInstance::Set3DPosition(int, int)` | Matching | 95.45% | 88 |
-| `cStreamSys::func_002AABD0(int)` | Matching | 95.45% | 88 |
-| `cStreamSys::func_002AAFD0(int)` | Matching | 95.45% | 88 |
-| `cStreamInstance::func_002AA260` | Matching | 95.00% | 80 |
+| `cStreamSys::STREAM_Destroy(int)` | Matching | 95.45% | 88 |
+| `cStreamSys::STREAM_IsRequestedPlaying(int)` | Matching | 95.45% | 88 |
+| `cStreamInstance::GetRequestLength` | Matching | 95.00% | 80 |
 | `cStreamInstance::SetPitch(int)` | Matching | 94.44% | 72 |
-| `cStreamInstance::func_002AA0C0` | Matching | 94.44% | 72 |
-| `cStreamInstance::func_002AA108` | Matching | 94.44% | 72 |
-| `cStreamSys::func_002AAD78(int, int, char const *, int)` | Matching | 94.44% | 72 |
-| `cStreamSys::func_002AADC0(int, int, int, int)` | Matching | 94.44% | 72 |
-| `cStreamSys::func_002AAE78(int)` | Matching | 94.44% | 72 |
-| `cStreamSys::func_002AAEC0(int)` | Matching | 94.44% | 72 |
-| `cStreamInstance::func_002AA150(int)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AAB98(int, char const *)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AAE08(int)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AAE40(int)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AAF08(int, int)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AAF40(int)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AB028(int)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AB060(int)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AB098(int, int)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AB0F0(int, int)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AB150(int)` | Matching | 92.86% | 56 |
-| `cStreamSys::func_002AB1C8(int, int)` | Matching | 92.86% | 56 |
-| `cStreamInstance::func_002AA188` | Matching | 91.67% | 48 |
-| `cStreamInstance::func_002AA1B8` | Matching | 91.67% | 48 |
-| `cStreamInstance::func_002AA210` | Matching | 91.67% | 48 |
-| `cStreamSys::func_002AB1A0(cMonitorInstance *)` | Matching | 90.00% | 40 |
+| `cStreamInstance::GetTime` | Matching | 94.44% | 72 |
+| `cStreamInstance::GetTimeRemaining` | Matching | 94.44% | 72 |
+| `cStreamSys::STREAM_Queue(int, int, char const *, int)` | Matching | 94.44% | 72 |
+| `cStreamSys::STREAM_Queue(int, int, int, int)` | Matching | 94.44% | 72 |
+| `cStreamSys::STREAM_TimeRemaining(int)` | Matching | 94.44% | 72 |
+| `cStreamSys::STREAM_RequestLength(int)` | Matching | 94.44% | 72 |
+| `cStreamInstance::IsBufferFilled(int)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_SetBigFile(int, char const *)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_Requests(int)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_Purge(int)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_IsBufferFilled(int, int)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_IsCurrRequestedRead(int)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_Playing(int)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_ReleaseHold(int)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_ReleaseHold(int, int)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_SetBaseVolume(int, int)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_GetCurrActiveSampleHandle(int)` | Matching | 92.86% | 56 |
+| `cStreamSys::STREAM_TimeMult(int, int)` | Matching | 92.86% | 56 |
+| `cStreamInstance::IsCurrRequestedRead` | Matching | 91.67% | 48 |
+| `cStreamInstance::Playing` | Matching | 91.67% | 48 |
+| `cStreamInstance::GetCurrActiveSampleHandle` | Matching | 91.67% | 48 |
+| `cStreamSys::STREAM_ReleaseHoldCallback(cMonitorInstance *)` | Matching | 90.00% | 40 |
 | `cStreamInstance::Purge` | Matching | 87.50% | 32 |
-| `cStreamSys::func_002AB188(int)` | Matching | 83.33% | 24 |
+| `cStreamSys::STREAM_GetInstance(int)` | Matching | 83.33% | 24 |
 
 ### `system/cmn/assert`
 

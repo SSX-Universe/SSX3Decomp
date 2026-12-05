@@ -353,7 +353,7 @@ void func_001E3510(unsigned int titleId, unsigned int msgId)
 {
     if (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
         D_004A20CC = 0;
-        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->func_001475C0(0, true);
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->setHelpDone(0, true);
     }
 }
 #endif
@@ -371,7 +371,7 @@ bool func_001E3570()
     if (event == 6 || event == 9) {
         return false;
     }
-    return static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->func_00147580(0) == 0;
+    return static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->getHelpDone(0) == 0;
 }
 #endif
 

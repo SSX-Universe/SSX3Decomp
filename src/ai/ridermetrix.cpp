@@ -1715,7 +1715,7 @@ void cRiderMetrix::earnName(bool isFakie, bool isPipe, int railslideMode, int pr
         {
             CurTrickPower += points * (1.0f / 10000.0f);
             addHUDfx(kHFX_EarnMonsterTrick, points, 1.5f, 0);
-            cAudioInterface::bxAudio()->func_0029B7E0(Rider);
+            cAudioInterface::bxAudio()->LandedMonsterCombo(Rider);
         }
         addTrick(&trick, addToHistory(&trick) > 0);
     }
@@ -1768,7 +1768,7 @@ float cRiderMetrix::earnNameAndPoints(bool isFakie, bool isPipe, int railslideMo
             {
                 CurTrickPower += monsterPoints * (1.0f / 10000.0f);
                 addHUDfx(kHFX_EarnMonsterTrick, monsterPoints, 1.5f, 0);
-                cAudioInterface::bxAudio()->func_0029B7E0(Rider);
+                cAudioInterface::bxAudio()->LandedMonsterCombo(Rider);
             }
             repeats = addToHistory(&trick);
             addTrick(&trick, repeats > 0);

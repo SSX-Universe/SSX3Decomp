@@ -54,7 +54,7 @@ float TABLE_Scale(int table, float value)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00290C40__9cSSXAudioP6cRider);
+INCLUDE_ASM("sound/ssxSFX", GetGruntVol__9cSSXAudioP6cRider);
 
 INCLUDE_ASM("sound/ssxSFX", func_00290CC0);
 
@@ -743,9 +743,18 @@ void cSSXAudio::LiftWithAirTime(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_002947B0__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSFX", UpdateLift__9cSSXAudio);
 
-INCLUDE_ASM("sound/ssxSFX", func_00294860);
+INCLUDE_ASM("sound/ssxSFX", GetNeedLift__9cSSXAudioi);
+#ifdef SKIP_ASM
+bool cSSXAudio::GetNeedLift(int index)
+{
+    if (index < 6) {
+        return mNeedLift[index];
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", SetNeedLift__9cSSXAudioib);
 #ifdef SKIP_ASM
@@ -850,7 +859,7 @@ int cSSXAudio::PlayHistoryExists(int instance, int mesh)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00295208__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSFX", PlayHistoryUpdate__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxSFX", PlayHistoryAdd__9cSSXAudioiiiii);
 #ifdef SKIP_ASM
@@ -996,11 +1005,11 @@ INCLUDE_ASM("sound/ssxSFX", func_00297498__Fv);
 void func_00297498() {}
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_002974A0__9cSSXAudioP15tInstanceRecordi);
+INCLUDE_ASM("sound/ssxSFX", WorldSound__9cSSXAudioP15tInstanceRecordi);
 
-INCLUDE_ASM("sound/ssxSFX", func_00297950__9cSSXAudioP15tInstanceRecordii);
+INCLUDE_ASM("sound/ssxSFX", AttachSound__9cSSXAudioP15tInstanceRecordii);
 
-INCLUDE_ASM("sound/ssxSFX", func_00297EB8__9cSSXAudioP15tInstanceRecordii);
+INCLUDE_ASM("sound/ssxSFX", DetachSound__9cSSXAudioP15tInstanceRecordii);
 
 INCLUDE_ASM("sound/ssxSFX", InitAttachedSounds__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -1509,10 +1518,10 @@ void cSSXAudio::UpdateLandedUber()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029B7E0__9cSSXAudioP6cRider);
+INCLUDE_ASM("sound/ssxSFX", LandedMonsterCombo__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
 // Passes a local human rider on to func_002A3DE0 with 8.
-void cSSXAudio::func_0029B7E0(cRider* rider)
+void cSSXAudio::LandedMonsterCombo(cRider* rider)
 {
     if (rider->isLocalHuman()) {
         func_002A3DE0(rider, 8);
@@ -1623,7 +1632,7 @@ void cSSXAudio::CountdownBeep(int count)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029C7B0__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSFX", CountdownGateDrop__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxSFX", UpdateTimedEvent__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -1846,7 +1855,7 @@ void cSSXAudio::BigChallengeBegin(unsigned int missionId)
     }
     int event = -1;
     mCurBigChallengeType =
-        static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->func_001547A0(missionId);
+        static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->getAudioType(missionId);
     switch (mCurBigChallengeType) {
     case 1:
         event = 0x21;

@@ -84,12 +84,12 @@ public:
     static void setNewPlayerActive(bool value);
     void func_00146F40(int rider, const char* name);
     void setPlayerCheatCharID(int player, int charID);
-    int func_001474E8(int rider);
-    void func_00147528(int rider, bool value);
-    int func_00147580(int rider);
-    void func_001475C0(int rider, bool value);
-    int func_00147698(int rider);
-    void func_001476D8(int rider, int value);
+    int getUseDualShock(int rider);
+    void setUseDualShock(int rider, bool value);
+    int getHelpDone(int rider);
+    void setHelpDone(int rider, bool value);
+    int getCamera(int rider);
+    void setCamera(int rider, int value);
     int func_00147718(int rider);
     void func_00147758(int rider, int value);
     int func_001477B0(int player);

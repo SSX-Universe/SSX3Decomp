@@ -239,11 +239,11 @@ public:
     /* 0x10 */ unsigned int iHumanID : 1; // a full int in the PSP build
     /* 0x10 */ unsigned int iUseDualShock : 1;
     /* 0x10 */ unsigned int iIsMissionMan : 1;
-    /* 0x10 */ unsigned int UnknownBit3 : 1;
+    /* 0x10 */ unsigned int iIsHelpDone : 1;
     /* 0x11 */ char cCharacterID;
     /* 0x12 */ char cCheatCharacterID;
     /* 0x13 */ char cControlMap;
-    /* 0x14 */ int Unknown14;
+    /* 0x14 */ int iCamera;
     /* 0x18 */ int Unknown18;
 };
 
@@ -257,10 +257,11 @@ struct tBEMissionInfoDB {
     /* 0x10 */ int iLocationID;
     /* 0x14 */ int iPoints;
     /* 0x18 */ short iDiffLevel;
-    /* 0x1A */ char Unknown1A[0x2];
+    /* 0x1A */ char bStartLocked;
+    /* 0x1B */ char bStartShowIcon;
     /* 0x1C */ unsigned int uiNextMissionID;
-    /* 0x20 */ char Unknown20[0x2];
-    /* 0x22 */ short Unknown22;
+    /* 0x20 */ short iSessionID;
+    /* 0x22 */ short iAudioType;
 };
 
 // One game path. Size 0x43 on PS2 (the PSP's has an 8-byte cModes, size 0x44).

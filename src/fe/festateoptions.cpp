@@ -1003,8 +1003,8 @@ void cFEStateOptionsController::onWidgetEvent(cUIThing* widget, unsigned int eve
     case 9: {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         if (widget->getHashName() == GetHashValue32("1lb")) {
-            players->func_00147528(0, list->getCurrentEntryData() != 0);
-            if (players->func_001474E8(0)) {
+            players->setUseDualShock(0, list->getCurrentEntryData() != 0);
+            if (players->getUseDualShock(0)) {
                 vibratePad(0, 10.0f, 10.0f);
                 mTimer[0] = 60;
                 mVibrateOn |= 1;
@@ -1012,8 +1012,8 @@ void cFEStateOptionsController::onWidgetEvent(cUIThing* widget, unsigned int eve
                 vibratePad(0, 0.0f, 0.0f);
             }
         } else if (widget->getHashName() == GetHashValue32("2lb")) {
-            players->func_00147528(1, list->getCurrentEntryData() != 0);
-            if (players->func_001474E8(1)) {
+            players->setUseDualShock(1, list->getCurrentEntryData() != 0);
+            if (players->getUseDualShock(1)) {
                 vibratePad(1, 10.0f, 10.0f);
                 mTimer[1] = 60;
                 mVibrateOn |= 2;
@@ -1081,12 +1081,12 @@ void cFEStateOptionsController::updateWidget()
     unsigned char index[4];
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("1lb")));
     if (list) {
-        list->getEntryByData(reinterpret_cast<void*>(players->func_001474E8(0)), &index[0]);
+        list->getEntryByData(reinterpret_cast<void*>(players->getUseDualShock(0)), &index[0]);
         list->setCurrentEntryByIndex(index[0]);
     }
     list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("2lb")));
     if (list) {
-        list->getEntryByData(reinterpret_cast<void*>(players->func_001474E8(1)), &index[1]);
+        list->getEntryByData(reinterpret_cast<void*>(players->getUseDualShock(1)), &index[1]);
         list->setCurrentEntryByIndex(index[1]);
     }
     list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("3lb")));

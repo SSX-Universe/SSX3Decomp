@@ -158,9 +158,9 @@ public:
     virtual void unknownSlot4();
 
     // Instance sounds, for the script functions (unnamed; see docs/unnamed_symbols.md).
-    void func_002974A0(struct tInstanceRecord* inst, int soundId);
-    void func_00297950(struct tInstanceRecord* inst, int soundId, int mesh);
-    void func_00297EB8(struct tInstanceRecord* inst, int soundId, int mesh);
+    void WorldSound(struct tInstanceRecord* inst, int soundId); // PSP names
+    void AttachSound(struct tInstanceRecord* inst, int soundId, int mesh);
+    void DetachSound(struct tInstanceRecord* inst, int soundId, int mesh);
     // Unnamed (see docs/unnamed_symbols.md); the world map calls them as it opens and closes.
     void PlayIconSound(eIconType type, cRider* rider, float multiplier);
     void Lift(cRider* rider);
@@ -176,7 +176,7 @@ public:
     void func_0029FF80(cRider* rider, int unknown);
     // Uses only this; called by most of the rider sound events (unnamed, ~52 callers).
     int func_002906B8();
-    int func_00290C40(cRider* rider); // the volume of a rider's grunts (_Unknown/func_00290C40)
+    int GetGruntVol(cRider* rider); // PSP name (by order); the volume of a rider's grunts
     // A rider finish sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::updateFinishTest calls it with 2.
     void func_002A3C00(cRider* rider, int unknown);
     void BigChallengeBegin(unsigned int missionId); // PSP name
@@ -229,6 +229,7 @@ public:
     void ResetAudioVariables();
     void ResetLift();
     void LiftWithAirTime(class cRider* rider);   // PSP name
+    bool GetNeedLift(int index); // PSP name
     void SetNeedLift(int index, bool needLift); // PSP name
     void WipeoutSlideEnd(cRider* rider);
     void WipeoutTumbleEnd(cRider* rider);
@@ -239,7 +240,7 @@ public:
     int func_002A41D8();
     bool func_002A4238(int location); // true for locations 11 to 13; see docs/unnamed_symbols.md
     void BigChallengeComplete(); // PSP name
-    void func_0029C7B0();         // see docs/unnamed_symbols.md
+    void CountdownGateDrop(); // PSP name (by order); cGFGateState::update calls it when the start gate opens
     void func_0028C8C0(int value); // sets the member at 0x6250
     void func_0028BF78(int mode); // sets the radio mode (the value at 0x608C); see docs/unnamed_symbols.md
     void func_0028C2D0(unsigned long playlist); // takes the request line playlist (one bit per song)
@@ -268,7 +269,7 @@ public:
     void func_002A4550(); // clears the speech state at 0x5740-0x5788; see docs/unnamed_symbols.md
     void PauseSFX();
     void SetBigChallengeStarting(); // PSP name
-    void func_0029B7E0(class cRider* rider); // see docs/unnamed_symbols.md
+    void LandedMonsterCombo(class cRider* rider); // PSP name (same call in the PSP's cRiderMetrix::earnName)
     void func_002A3DE0(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
     void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
     void func_0028F140(int state); // changes the music state (value at 0x6290); see docs/unnamed_symbols.md
@@ -362,8 +363,8 @@ public:
     void func_002AB958(float elapsed);
     void func_00291438(float value);
     void func_0028C8C8();
-    void func_00295208();
-    void func_002947B0();
+    void PlayHistoryUpdate(); // PSP names (by order)
+    void UpdateLift();
     void UpdateAttachedSounds();
     void func_0028E100();
     void UpdateTrackBanks(); // PSP name (by order)

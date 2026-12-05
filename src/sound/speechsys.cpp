@@ -117,7 +117,7 @@ cSpeechInstance::~cSpeechInstance()
             mSlots[i].mData = 0;
         }
     }
-    D_004A37B4->func_002AABD0(mStream);
+    D_004A37B4->STREAM_Destroy(mStream);
 }
 #endif
 
@@ -237,7 +237,7 @@ void cSpeechInstance::func_002B0088(int index, int unknown1, int unknown2)
             char* key = file.GetName();
             if (strcasecmp("BIGFILE", key) == 0) {
                 file.AssignString("BIGFILE", bigFile);
-                D_004A37B4->func_002AAB98(mStream, bigFile);
+                D_004A37B4->STREAM_SetBigFile(mStream, bigFile);
             }
             if (strcasecmp("BASEPATH", key) == 0) {
                 file.AssignString("BASEPATH", mBasePath);
@@ -265,13 +265,13 @@ INCLUDE_ASM("sound/speechsys", func_002B0290__15cSpeechInstance);
 #ifdef SKIP_ASM
 int cSpeechInstance::func_002B0290()
 {
-    int state = D_004A37B4->func_002AAE08(mStream);
+    int state = D_004A37B4->STREAM_Requests(mStream);
     if (state == 0)
         return 1;
     if (state == 1) {
-        if (D_004A37B4->func_002AB028(mStream))
+        if (D_004A37B4->STREAM_Playing(mStream))
         {
-            bool soon = static_cast<int>(D_004A37B4->func_002AAE78(mStream)) < 500;
+            bool soon = static_cast<int>(D_004A37B4->STREAM_TimeRemaining(mStream)) < 500;
             int result = 0;
             if (soon)
                 result = state;
@@ -286,7 +286,7 @@ INCLUDE_ASM("sound/speechsys", func_002B0320__15cSpeechInstance);
 #ifdef SKIP_ASM
 void cSpeechInstance::func_002B0320()
 {
-    D_004A37B4->func_002AAE40(mStream);
+    D_004A37B4->STREAM_Purge(mStream);
 }
 #endif
 
@@ -347,10 +347,10 @@ int cSpeechInstance::func_002B04D8(int unknown)
         int lang = func_002B03B8(mBanks[bank]->mName);
         sprintf(path, D_004832F8, D_004A3590, D_004A37B4->Unknown158 + lang * 0x14, mBanks[bank]->mName);
         int identifier = D_004A37B4->GetSpeechVolumeIdentifier(mIndex, mBanks[bank]->mBaseName);
-        int delay = static_cast<int>(D_004A37B4->func_002AAE78(mStream));
-        if (D_004A37B4->func_002AAE08(mStream)) {
+        int delay = static_cast<int>(D_004A37B4->STREAM_TimeRemaining(mStream));
+        if (D_004A37B4->STREAM_Requests(mStream)) {
             int handle;
-            if (D_004A37B4->func_002AB028(mStream)) {
+            if (D_004A37B4->STREAM_Playing(mStream)) {
                 handle = D_004A37B4->unknownSlot1(mStream, path, request->mOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
                                                   -1, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8,
                                                   Unknown8FC);
@@ -376,7 +376,7 @@ int cSpeechInstance::func_002B04D8(int unknown)
         }
         float* volume = D_004A37B4->UpdateSpeechVolume(mIndex, identifier, Unknown8D0);
         if (volume) {
-            D_004A37B4->func_002AB0D0(mStream, volume);
+            D_004A37B4->STREAM_SetVolControl(mStream, volume);
         }
         return D_004A37B4->unknownSlot1(mStream, path, request->mOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
                                         Unknown8C8, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8, Unknown8FC);
@@ -389,7 +389,7 @@ INCLUDE_ASM("sound/speechsys", func_002B07C0__15cSpeechInstance);
 #ifdef SKIP_ASM
 int cSpeechInstance::func_002B07C0()
 {
-    return D_004A37B4->func_002AB028(mStream);
+    return D_004A37B4->STREAM_Playing(mStream);
 }
 #endif
 
@@ -595,7 +595,7 @@ INCLUDE_ASM("sound/speechsys", func_002B1248__10cSpeechSysP16cMonitorInstance);
 #ifdef SKIP_ASM
 int cSpeechSys::func_002B1248(cMonitorInstance* instance)
 {
-    return func_002AB1A0(instance);
+    return STREAM_ReleaseHoldCallback(instance);
 }
 #endif
 
@@ -604,7 +604,7 @@ INCLUDE_ASM("sound/speechsys", func_002B1268__10cSpeechSysP16cMonitorInstance);
 int cSpeechSys::func_002B1268(cMonitorInstance* instance)
 {
     cSpeechInstance* channel = static_cast<cSpeechInstance*>(instance->mPtr);
-    if (func_002AB150(D_004A37B4->func_002B1220(channel->mIndex)) != instance->mData1) {
+    if (STREAM_GetCurrActiveSampleHandle(D_004A37B4->func_002B1220(channel->mIndex)) != instance->mData1) {
         D_004A37B4->MONITOR_Create(
             200, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::func_002B1268),
             instance->mPtr, instance->mData1, instance->mData2, 0, 0);
@@ -613,7 +613,7 @@ int cSpeechSys::func_002B1268(cMonitorInstance* instance)
     if (instance->mData2 != -1) {
         float* volume = UpdateSpeechVolume(channel->mIndex, instance->mData2, channel->Unknown8D0);
         if (volume)
-            func_002AB0D0(channel->mStream, volume);
+            STREAM_SetVolControl(channel->mStream, volume);
     }
     return func_002B1248(instance);
 }
@@ -624,15 +624,15 @@ INCLUDE_ASM("sound/speechsys", func_002B1348__10cSpeechSysP16cMonitorInstance);
 int cSpeechSys::func_002B1348(cMonitorInstance* instance)
 {
     cSpeechInstance* channel = static_cast<cSpeechInstance*>(instance->mPtr);
-    if (func_002AAE08(channel->mStream) - 1 > 0) {
-    if (func_002AB028(channel->mStream)) {
-        int delay = static_cast<int>(func_002AAE78(channel->mStream));
+    if (STREAM_Requests(channel->mStream) - 1 > 0) {
+    if (STREAM_Playing(channel->mStream)) {
+        int delay = static_cast<int>(STREAM_TimeRemaining(channel->mStream));
         D_004A37B4->MONITOR_Create(
             delay, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::func_002B1348),
             channel, instance->mData1, instance->mData2, 0, 0);
         return 1;
     }
-    if (func_002AB150(D_004A37B4->func_002B1220(channel->mIndex)) != instance->mData1)
+    if (STREAM_GetCurrActiveSampleHandle(D_004A37B4->func_002B1220(channel->mIndex)) != instance->mData1)
         return 0;
     }
     return func_002B1268(instance);

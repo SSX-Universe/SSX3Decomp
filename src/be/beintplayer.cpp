@@ -620,37 +620,37 @@ int cBENewPlayerInterface::getPlayerCheatCharID(int player) const
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_001474E8__21cBENewPlayerInterfacei);
+INCLUDE_ASM("be/beintplayer", getUseDualShock__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::func_001474E8(int rider)
+int cBENewPlayerInterface::getUseDualShock(int rider)
 {
     int player = getPlayerID(rider);
     return tempPlayers[player].iUseDualShock;
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147528__21cBENewPlayerInterfaceib);
+INCLUDE_ASM("be/beintplayer", setUseDualShock__21cBENewPlayerInterfaceib);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::func_00147528(int rider, bool value)
+void cBENewPlayerInterface::setUseDualShock(int rider, bool value)
 {
     tempPlayers[getPlayerID(rider)].iUseDualShock = value;
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147580__21cBENewPlayerInterfacei);
+INCLUDE_ASM("be/beintplayer", getHelpDone__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::func_00147580(int rider)
+int cBENewPlayerInterface::getHelpDone(int rider)
 {
     int player = getPlayerID(rider);
-    return tempPlayers[player].UnknownBit3;
+    return tempPlayers[player].iIsHelpDone;
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_001475C0__21cBENewPlayerInterfaceib);
+INCLUDE_ASM("be/beintplayer", setHelpDone__21cBENewPlayerInterfaceib);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::func_001475C0(int rider, bool value)
+void cBENewPlayerInterface::setHelpDone(int rider, bool value)
 {
-    tempPlayers[getPlayerID(rider)].UnknownBit3 = value;
+    tempPlayers[getPlayerID(rider)].iIsHelpDone = value;
 }
 #endif
 
@@ -670,19 +670,19 @@ void cBENewPlayerInterface::setControllerMapping(int rider, int controlMap)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147698__21cBENewPlayerInterfacei);
+INCLUDE_ASM("be/beintplayer", getCamera__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::func_00147698(int rider)
+int cBENewPlayerInterface::getCamera(int rider)
 {
-    return tempPlayers[getPlayerID(rider)].Unknown14;
+    return tempPlayers[getPlayerID(rider)].iCamera;
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_001476D8__21cBENewPlayerInterfaceii);
+INCLUDE_ASM("be/beintplayer", setCamera__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::func_001476D8(int rider, int value)
+void cBENewPlayerInterface::setCamera(int rider, int value)
 {
-    tempPlayers[getPlayerID(rider)].Unknown14 = value;
+    tempPlayers[getPlayerID(rider)].iCamera = value;
 }
 #endif
 

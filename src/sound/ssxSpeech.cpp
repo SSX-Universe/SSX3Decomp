@@ -287,7 +287,7 @@ void cSSXAudio::func_0029F660(cRider* rider, int kind, int force)
                 twoPlayer = ReplayMode() == 0;
             }
         }
-        int volume = func_00290C40(rider);
+        int volume = GetGruntVol(rider);
         static_cast<cBankSys*>(this)->OPTS_Open();
         cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = bank;
         cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
@@ -671,7 +671,7 @@ int cSSXAudio::func_002A1028(int value)
 {
     cSpeechSys* speech = GetSpeechSys();
     int stream = speech->func_002B1220(0);
-    int handle = GetStreamSys()->func_002AB150(stream);
+    int handle = GetStreamSys()->STREAM_GetCurrActiveSampleHandle(stream);
     if (handle < 0) {
         return 1;
     }
@@ -692,7 +692,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A10C0__9cSSXAudioi);
 int cSSXAudio::func_002A10C0(int value)
 {
     int stream = GetSpeechSys()->func_002B1220(0);
-    int handle = GetStreamSys()->func_002AB150(stream);
+    int handle = GetStreamSys()->STREAM_GetCurrActiveSampleHandle(stream);
     if (handle < 0) {
         return 0;
     }

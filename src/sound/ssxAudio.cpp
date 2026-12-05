@@ -203,7 +203,7 @@ INCLUDE_ASM("sound/ssxAudio", func_002854F8__9cSSXAudioiPCciP8t4VectoriPvfii);
 int cSSXAudio::func_002854F8(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr,
                              float radius, int pan, int side)
 {
-    int handle = GetStreamSys()->func_002AAD78(stream, priority, name, offset);
+    int handle = GetStreamSys()->STREAM_Queue(stream, priority, name, offset);
     if (handle < 0) {
         return handle;
     }
@@ -231,7 +231,7 @@ int cSSXAudio::func_002854F8(int stream, const char* name, int offset, t4Vector*
     cBankMonitorInstance* instance = GetStreamSys()->BANKMONITOR_Create(handle, 0x7F, MONITOR_STREAM);
     if (instance) {
         // The stream instance pointer goes into SetStream's bank int.
-        instance->SetStream(reinterpret_cast<int>(GetStreamSys()->func_002AB188(stream)), name, offset);
+        instance->SetStream(reinterpret_cast<int>(GetStreamSys()->STREAM_GetInstance(stream)), name, offset);
     }
     GetStreamSys()->OPTS_Close();
     return handle;
@@ -296,10 +296,10 @@ void cSSXAudio::Update(float elapsed, bool unused)
     func_002AB958(elapsed);
     if (mDuckStream != 3) {
         if (!mDuckedStreamHasStarted) {
-            if (GetStreamSys()->func_002AB028(mDuckStream)) {
+            if (GetStreamSys()->STREAM_Playing(mDuckStream)) {
                 mDuckedStreamHasStarted = true;
             }
-        } else if (!GetStreamSys()->func_002AB028(mDuckStream)) {
+        } else if (!GetStreamSys()->STREAM_Playing(mDuckStream)) {
             DuckToStream(3, 0.5f, 1.0f);
         }
     }
@@ -311,9 +311,9 @@ void cSSXAudio::Update(float elapsed, bool unused)
             if (!mAudioPaused) {
                 func_0028F000();
             }
-            func_00295208();
+            PlayHistoryUpdate();
             if (cAudioInterface::getGame()->mCurrentStateID == 4) {
-                func_002947B0();
+                UpdateLift();
             } else {
                 ResetLift();
             }
