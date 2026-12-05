@@ -100,6 +100,27 @@ int _ChecksumCRC32_Start(void)
 #endif
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_CalculateBuffer);
+#ifdef SKIP_ASM
+// Adds size bytes of data to the running checksum.
+int _ChecksumCRC32_CalculateBuffer(const void* data, unsigned int size)
+{
+    const unsigned char* bytes = (const unsigned char*)data;
+    unsigned int crc = _ChecksumCRC32_Data.crc;
+    unsigned int i;
+
+    if (_ChecksumCRC32_Data.table == 0) {
+        return 6;
+    }
+    if (data == 0) {
+        return 2;
+    }
+    for (i = 0; i < size; i++) {
+        crc = ((crc >> 8) & 0xFFFFFF) ^ _ChecksumCRC32_Data.table[(crc ^ bytes[i]) & 0xFF];
+    }
+    _ChecksumCRC32_Data.crc = crc;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("checksum/checksumcrc32", _ChecksumCRC32_Stop);
 #ifdef SKIP_ASM
