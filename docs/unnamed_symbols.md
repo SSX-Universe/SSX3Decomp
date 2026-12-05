@@ -16,7 +16,6 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 4 | `func_002D4008` | 0x002D4008 | `sortItems` (util/menu) | `qsort` comparator for `cMenu::sortItems`; it probably calls the function stored in #28. Sits at the end of util/menu, so it may be a file-static function. |
 | 6 | `func_00266BA8__FPviPiT2` | 0x00266BA8 | `input__8cMenuSys` (util/menu) | Reads a key from the USB keyboard object (`D_004A33F0`): `bool (void*, int port (0), int* vkey, int* asciiKey)`; the codes are Windows virtual keys. Signature inferred from the call. |
 | 38 | `func_0028E888` | 0x0028E888 | `ClearNISPlayListState__16cSSXScriptEngine` (sound/ssxmusic) | An audio method called on `cAudioInterface::bxAudio()` when a NIS play list is cleared: if the word at +0x6254 is set, calls `func_0028E8C0(this, 0x13, 1)` and clears it. Probably stops a music cue or restores music after a NIS; the PSP's ClearNISPlayListState has no audio call. |
-| 39 | `func_00320D50` | 0x00320D50 | input/inputmap | Loads a map file by name (FILE_loadsize), passes the data to cInputMap::loadMapFile(const char*, int) at 0x00320DB0, then frees it. PS2-only: the PSP build has no counterpart, so the naming commit's loadMapFile name belonged to 0x00320DB0. |
 | 40 | `func_002A62F0`, `func_002A6430`, `func_002A72D8` | 0x002A62F0 | sound/crowdsys | Crowd sound system methods (PS2-only: the PSP build has no crowd class). 0x002A6430 loops over the 15 crowd entries (0xC each) at this+0x20 and calls 0x002A62F0(this, index, fade) for each active one, so it's a stop-all with a fade time and 0x002A62F0 stops one crowd. They were named BANKMONITOR_StopBank/Fade/BANKMONITOR_StopHandle, which don't fit (tasks 2021, 2035). |
 | 42 | `func_001731C0__FRC8t3Vector` | 0x001731C0 | `boundBox` of both camera trigger volumes (camera/trigger/cameratriggervolumes) | The largest of a t3Vector's three components. No PSP or July 17 symbol. |
 | 43 | `func_00174808__Fie` | 0x00174808 | camera/trigger/cameratriggervolumes (no caller found) | Variadic function that returns its first argument, probably a compiled-out debug print. No PSP or July 17 symbol. |
@@ -299,7 +298,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_00369A78__FPC17tMdfBlendedMatrixT0iii` (_Unknown): compares two tMdfBlendedMatrix within three weight tolerances; cGraphicsMan::AddBlendedMatrix calls it.
 - object/crowdman3d: the class cCrowdMan3d (named from the July 17 "!TheCrowdMan3d" assert; the PSP build has no 3D crowd) and its block tUnknownCrowd3DSection have only placeholder method names (func_00343BC0 to func_00344FF8, each described in object/crowdman3d.h). `func_00344AA0` (builds the mesh matrices) and `func_00344E18` (draws the block with cGraphicsMan::RenderModel, or slot 96 when no material flips) are still asm.
 - `D_004C6310` (char[]): the static buffer `getDollarString` (fe/festatecharequip) returns.
-- input/inputmap: `0x00320D50` `func_00320D50__9cInputMapPCc` (const char* fileName): loads a whole file, passes it to cInputMap::loadMapFile and frees the buffer.
 - `0x0028E8C0` `cSSXAudio::func_0028E8C0(int code, int unknown)` (sound/ssxmusic): handles NIS and travel music codes (19 arrival, 20 travel); called by func_0028E888 with (19, 1).
 - fe: `0x00441B14` `D_00441B14` (int, not small data), cleared by cFEStateLodge::onCreateScreen before it changes the music state (the PSP clears a byte at +7 of an unnamed object there).
 - `0x004A4540` `D_004A4540` (gp+0x1450, main/ssxapp): set by cSSXApp::parseCommandLine to 1 when -nohud cleared cSSXApp+0x64, else 0.
@@ -328,7 +326,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - ui/uistatestack: `cUIStateStack::func_0039F698` closes the popups on top and returns the first state under them (popToFloor, 0x39F600, does the same but stops at a pop floor). `func_0039F200(cUIState*)` suspends an enabled state in mode 5.
 | `func_00258C00` | `cGameComm` member: while connected with no error, counts Unknown054[0] up and sends command packet (type 3) command 2. |
 | `func_00258F20__9cGameCommiUi` | `cGameComm` member: takes the AI tick and a checksum; cAI::onlineAICheck calls it once a second. |
-- replay: `0x00270E68` `cReplay::func_00270E68()`: calls func_00270F20, clears the save state at +0x638..+0x680 and sets +0x684 to 0xDEADBEEF; cFEMemCard::writeStart calls it before a replay is saved.
 - sound/ssxAudio: `func_00287410__9cSSXAudioi` sets controls 1, 8 and (outside WP ambience) 2 from a 0..11 setting; cFEMemCard::readDone passes iRadioBigVolume. `func_00287520__9cSSXAudioi` sets keVolumeControl_Character from iCharVolume. `func_00287558__9cSSXAudiob` turns control 2 on or off; readDone passes iUseDJSpeech.
 - `0x004A19B8` `D_004A19B8`: bool that cFEMemCard::callbackReadUpdate sets just before cBE::readFromData loads a replay file back end data.
 
@@ -735,7 +732,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
   pointer; it stands in for retail's `[0x118][0]` loads (`(*Unknown118)->` before) without the null check a
   pointer conversion adds. `cSSXAudio::GetMusicSys()` and `GetSpeechSys()` do the same for the 0x118 and 0x5560 bases.
 - render/bxshadow (w3, 2026-12-03): `D_004A431C` (float, 3.402823466e+38 = FLT_MAX) and `D_004A4320` (float, -FLT_MAX) are the starting minimum and maximum of cPlayerShadow::CalculateShadowProjection's bone bounds. They sit in .sdata between cSplashToggles::m_CrystalMaxRotationChange and cDepthFog::m_Enable, but retail addresses them with lui/lo (not gp), so bxshadow.cpp declares them as incomplete arrays.
-- input/inputmap (w3, 2026-12-03): `0x00320D08` `func_00320D08__9cInputMap()` frees MapOffset and OpCodeBuf (a deinit; not the destructor, no PSP counterpart). `0x00321010` `func_00321010__9cInputMap(cInputPad*, int, eButtonModifiers, float x8)` is getValue with a default button modifier and Config[1-8] set first; called by func_00320C18.
+- input/inputmap (w3, 2026-12-03): `0x00321010` `func_00321010__9cInputMap(cInputPad*, int, eButtonModifiers, float x8)` is getValue with a default button modifier and Config[1-8] set first; called by func_00320C18.
 
 ## cFERider method names (2026-12-04, w4; replaces the 2026-12-03 pose-helper entry)
 The PSP map has no cFERider bodies, but the DWARF of all_in_one_fe.cpp lists the methods the PSP defines out of

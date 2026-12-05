@@ -15,10 +15,10 @@ public:
     void init(int maxMaps);
     void loadMapFile(const char* file, int length);
     void purgeMapFile();
-    void func_00320D50(const char* fileName); // loads a map file and passes it to loadMapFile
+    void loadMapFile(const char* fileName); // loads a map file and passes it to loadMapFile
     void compileMap(int map, const char* code);
     float getValue(cInputPad* pad, int state);
-    void func_00320D08(); // frees the map table and the op code buffer
+    void purge(); // frees the map table and the op code buffer
     // getValue with a button modifier and eight config values (Config[1-8]) for the expression
     float func_00321010(cInputPad* pad, int state, eButtonModifiers modifier, float c1, float c2, float c3,
                         float c4, float c5, float c6, float c7, float c8);

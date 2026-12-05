@@ -32702,14 +32702,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cInputMap::init(int)` | Matching | 100.00% | 104 |
-| `cInputMap::func_00320D08` | Matching | 100.00% | 72 |
+| `cInputMap::purge` | Matching | 100.00% | 72 |
 | `cInputMap::loadMapFile(char const *, int)` | Matching | 100.00% | 104 |
 | `cInputMap::compileMap(int, char const *)` | Matching | 100.00% | 248 |
 | `cInputMap::getValue(cInputPad *, int)` | Matching | 100.00% | 104 |
 | `cInputMap::func_00321010(cInputPad *, int, eButtonModifiers, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 248 |
 | `cInputMap::getState(cInputPad *, int)` | Matching | 100.00% | 128 |
 | `cInputMap::purgeMapFile` | Matching | 97.37% | 152 |
-| `cInputMap::func_00320D50(char const *)` | Matching | 95.83% | 96 |
+| `cInputMap::loadMapFile(char const *)` | Matching | 95.83% | 96 |
 
 ### `input/inputpad`
 

@@ -220,7 +220,7 @@ void cFEMemCard::writeStart()
     } else if (mInstance->mType == 1) {
         cReplay* replay = SSXApp->getGame()->getReplay();
         mInstance->mIsReplayAlloc = true;
-        replay->func_00270E68();
+        replay->initSave();
         int size = cBE::getBE()->getDataSize();
         mInstance->createReadBuffer(size);
         cBE::getBE()->writeToData(mInstance->mpStartReadBuffer);

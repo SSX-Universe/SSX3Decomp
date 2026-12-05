@@ -18,9 +18,9 @@ void cInputMap::init(int maxMaps)
 }
 #endif
 
-INCLUDE_ASM("input/inputmap", func_00320D08__9cInputMap);
+INCLUDE_ASM("input/inputmap", purge__9cInputMap);
 #ifdef SKIP_ASM
-void cInputMap::func_00320D08()
+void cInputMap::purge()
 {
     if (MapOffset) {
         delete[] MapOffset;
@@ -31,9 +31,9 @@ void cInputMap::func_00320D08()
 }
 #endif
 
-INCLUDE_ASM("input/inputmap", func_00320D50__9cInputMapPCc);
+INCLUDE_ASM("input/inputmap", loadMapFile__9cInputMapPCc);
 #ifdef SKIP_ASM
-void cInputMap::func_00320D50(const char* fileName)
+void cInputMap::loadMapFile(const char* fileName)
 {
     int size;
     char* data = FILE_loadsize(fileName, &size, 0x100);
