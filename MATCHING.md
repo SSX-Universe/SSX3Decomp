@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,976 | 66.04% |
+| Matching | 9,977 | 66.04% |
 | Partial | 440 | 2.91% |
-| Not started | 4,691 | 31.05% |
+| Not started | 4,690 | 31.05% |
 | **Total** | **15,107** | |
 
-Code matched: 1,764,864 of 3,333,484 bytes (52.94%).
+Code matched: 1,765,240 of 3,333,484 bytes (52.95%).
 
 ## Per-file summary
 
@@ -728,6 +728,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cRider_checkForBoardPress` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_checkForFinishLine` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_checkForPrewind` | 1 | 0 | 0 | 1 |
+| `_Unknown/cRider_checkTrackPathEvents` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getDistanceLeft` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getFront` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getHeading` | 1 | 0 | 0 | 1 |
@@ -4929,7 +4930,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cRider_checkTrackPathEvents`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::checkTrackPathEvents(float &, float &, t4Vector &)` | Matching | 100.00% | 376 |
 
 ### `_Unknown/cRider_checkTrackPathSwitch`
 
@@ -38234,7 +38239,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::GetClosestCamera(cRider const *)` | Matching | 97.50% | 160 |
 | `cSSXAudio::func_00287410(int)` | Matching | 96.67% | 120 |
 | `cSSXAudio::func_00287558(bool)` | Matching | 96.67% | 120 |
-| `cSSXAudio::func_00286CA8(tResourceID, char *)` | Matching | 96.43% | 112 |
+| `cSSXAudio::AttachAudioBank(tResourceID, char *)` | Matching | 96.43% | 112 |
 | `SSXAUDIO_Init(int)` | Matching | 96.23% | 120 |
 | `cSSXAudio::BEAudioModeToAudioMode(unsigned char)` | Matching | 95.45% | 88 |
 | `cSSXAudio::PauseAudio` | Matching | 94.44% | 72 |
