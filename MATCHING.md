@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,102 | 66.87% |
-| Partial | 376 | 2.49% |
+| Matching | 10,106 | 66.90% |
+| Partial | 372 | 2.46% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,795,704 of 3,333,236 bytes (53.87%).
+Code matched: 1,798,128 of 3,333,236 bytes (53.95%).
 
 ## Per-file summary
 
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetcreate` | 127 | 7 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
-| `fe/festaterewards` | 114 | 5 | 0 | 119 |
+| `fe/festaterewards` | 116 | 3 | 0 | 119 |
 | `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
@@ -50,7 +50,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridermetrix` | 75 | 0 | 1 | 76 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
 | `fe/fememcard` | 67 | 0 | 0 | 67 |
-| `fe/festatenetconfig` | 63 | 3 | 0 | 66 |
+| `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
 | `sound/ssxSFX` | 62 | 1 | 57 | 120 |
 | `fe/messagecenter` | 57 | 5 | 0 | 62 |
@@ -78,7 +78,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `network/gamecomm` | 40 | 5 | 0 | 45 |
-| `fe/festatecharsetup` | 40 | 4 | 0 | 44 |
+| `fe/festatecharsetup` | 41 | 3 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
@@ -30940,7 +30940,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharsetup`
 
-40 matching, 4 partial, 0 not started (44 total)
+41 matching, 3 partial, 0 not started (44 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30982,12 +30982,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCheatCharSelect::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFEStateRiderDetail::onPreRender2D` | Matching | 95.00% | 88 |
 | `cFEStateUberTrick::onDestroyScreen` | Matching | 94.39% | 72 |
+| `cFEStateUberTrick::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 93.75% | 64 |
 | `cFEStateCharSetup::onUpdate` | Matching | 91.67% | 48 |
 | `cFEStateRiderDetail::onUpdate` | Matching | 91.67% | 48 |
 | `cFEStateUberTrick::onGainTransition(bool)` | Matching | 90.00% | 40 |
 | `cFEStateRiderDetail::onRender2D` | Matching | 87.50% | 32 |
 | `cFEStateCharSetup::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
-| `cFEStateUberTrick::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 73.31% | 64 |
 
 ### `fe/festatecredits`
 
@@ -31188,7 +31188,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetconfig`
 
-63 matching, 3 partial, 0 not started (66 total)
+64 matching, 2 partial, 0 not started (66 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31207,6 +31207,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetAccountMem::func_001B7A50` | Matching | 99.94% | 72 |
 | `cFEStateNetAccountMem::func_001B7C28` | Matching | 99.94% | 72 |
 | `cFEStateNetAccountMem::func_001B7C70` | Matching | 99.94% | 72 |
+| `cFEStateNetConfig::func_001B4470` | Matching | 99.91% | 376 |
 | `cFEStateNetConfig::func_001B5740(cUIState *, unsigned int)` | Matching | 99.87% | 240 |
 | `cFEStateNetConfig::func_001B5BD8(cUIState *, unsigned int)` | Matching | 99.86% | 288 |
 | `cFEStateNetConfig::onUpdate` | Matching | 99.81% | 512 |
@@ -31256,7 +31257,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetAccountMem::func_001B70A8` | Matching | 90.00% | 40 |
 | `cFEStateNetAccountMem::onCreateScreen` | Matching | 87.50% | 32 |
 | `cFEStateNetAccountMem::func_001B77A8` | Matching | 87.50% | 32 |
-| `cFEStateNetConfig::func_001B4470` | Partial | 86.74% | 376 |
 | `cFEStateNetConfig::func_001B4198` | Matching | 75.00% | 16 |
 
 ### `fe/festatenetcreate`
@@ -31652,7 +31652,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festaterewards`
 
-114 matching, 5 partial, 0 not started (119 total)
+116 matching, 3 partial, 0 not started (119 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31684,9 +31684,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryBase::allocIcons(tShapeFile *)` | Matching | 99.98% | 200 |
 | `cFEStatePeakRoom::updateMedalsList(int)` | Partial | 99.98% | 744 |
 | `cFEStateMountainRoom::onInputBegin(cUIInput *)` | Matching | 99.97% | 160 |
+| `cFEStateRewardGalleryBase::onInputBegin(cUIInput *)` | Matching | 99.97% | 1456 |
 | `cFEStateTrophyRoom::purgeTextures` | Matching | 99.95% | 168 |
 | `cFEStatePreviewReward::loadTexture(char const *)` | Matching | 99.94% | 72 |
 | `cFEStatePeakRoom::cFEStatePeakRoom(cUIEngine *, char, int)` | Matching | 99.85% | 272 |
+| `cFEStateRewardGalleryBase::cFEStateRewardGalleryBase(cUIEngine *, char, bool, int)` | Matching | 99.85% | 528 |
 | `cFEStateRewardGalleryBase::updateRow(int)` | Matching | 99.84% | 624 |
 | `cFEStateMountainRoom::updateTextureLoad` | Matching | 99.83% | 288 |
 | `cFEStatePreviewReward::onInputBegin(cUIInput *)` | Matching | 99.81% | 232 |
@@ -31745,7 +31747,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStatePeakRoom::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFEStateTrophyRoom::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFEStateRewardGalleryBase::isRewardOwned(int)` | Matching | 95.45% | 88 |
-| `cFEStateRewardGalleryBase::cFEStateRewardGalleryBase(cUIEngine *, char, bool, int)` | Partial | 95.24% | 528 |
 | `cFEStateRewardGalleryPosters::getIconID(int)` | Matching | 95.00% | 80 |
 | `cFEStateRewardGalleryTradingCards::getIconID(int)` | Matching | 95.00% | 80 |
 | `cFEStateRewardGalleryConceptArts::getIconID(int)` | Matching | 95.00% | 80 |
@@ -31755,7 +31756,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStatePreviewReward::onUpdate` | Matching | 93.75% | 64 |
 | `cFEStateMountainRoom::onGainFocus(cUIState *)` | Matching | 93.75% | 64 |
 | `cFEStateTrophyRoom::onUpdate` | Matching | 93.75% | 64 |
-| `cFEStateRewardGalleryBase::onInputBegin(cUIInput *)` | Partial | 93.55% | 1456 |
 | `cFEStateRewardGalleryBase::onUpdate` | Matching | 92.86% | 56 |
 | `cFEStateRewardGalleryPosters::purgeRewards` | Matching | 92.86% | 56 |
 | `cFEStateRewardGalleryTradingCards::purgeRewards` | Matching | 92.86% | 56 |

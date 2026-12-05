@@ -260,26 +260,6 @@ INCLUDE_RODATA("fe/festaterewards", D_00466D50);
 
 INCLUDE_ASM("fe/festaterewards", __25cFEStateRewardGalleryBaseP9cUIEnginecbi);
 #ifdef SKIP_ASM
-// The store (peak) the lodge rider is in when the gallery is opened from a shop (the PSP name is getStoreNum;
-// here it only works as a file-local inline that takes the hub).
-static inline int getStoreNum(eBELocationID hub)
-{
-    switch (hub) {
-    case 0x11:
-        return 1;
-    case 0x12:
-        return 1;
-    case 0x13:
-        return 2;
-    case 0x14:
-        return 2;
-    case 0x15:
-        return 3;
-    default:
-        return 1;
-    }
-}
-
 cFEStateRewardGalleryBase::cFEStateRewardGalleryBase(cUIEngine* engine, char userNum, bool inStore, int rewardType)
     : cFEState(engine)
 {
@@ -318,7 +298,27 @@ cFEStateRewardGalleryBase::cFEStateRewardGalleryBase(cUIEngine* engine, char use
     cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     mCharID = player->getPlayerCharID(mUserNum);
     if (inStore) {
-        mStoreNum = getStoreNum(player->getLastHub(cBELibrary::getRiderIndex(mUserNum)));
+        // The store (peak) of the hub the rider was last in (getStoreNum in the PSP build).
+        switch (player->getLastHub(cBELibrary::getRiderIndex(mUserNum))) {
+        case 0x11:
+            mStoreNum = 1;
+            break;
+        case 0x12:
+            mStoreNum = 1;
+            break;
+        case 0x13:
+            mStoreNum = 2;
+            break;
+        case 0x14:
+            mStoreNum = 2;
+            break;
+        case 0x15:
+            mStoreNum = 3;
+            break;
+        default:
+            mStoreNum = 1;
+            break;
+        }
     } else {
         mStoreNum = -1;
     }
@@ -436,9 +436,9 @@ bool cFEStateRewardGalleryBase::onInputBegin(cUIInput* input)
             } else {
                 sound->playSound(4);
             }
-        } else {
-            sound->playSound(4);
+            return true;
         }
+        sound->playSound(4);
         return true;
     }
     if (input->isLeft()) {
@@ -479,28 +479,29 @@ bool cFEStateRewardGalleryBase::onInputBegin(cUIInput* input)
         }
         moved = true;
     }
-    if (!moved) {
-        return false;
-    }
-    int index = row * mMaxRewardColumns + column + firstRow * mMaxRewardColumns;
-    if (index >= mNumTotalRewards) {
-        index = mNumTotalRewards - 1;
-    }
-    int local = index - firstRow * mMaxRewardColumns;
-    if (selected != local || firstRow != mFirstVisibleRow) {
-        mFirstVisibleRow = firstRow;
-        mpSelected = mpIcons[local / mMaxRewardColumns][local % mMaxRewardColumns];
-        updateList();
-        updateHelpText(index);
-        if (input->isUp() || input->isDown()) {
-            sound->playSound(2);
-        } else {
-            sound->playSound(1);
+    if (moved) {
+        int local = row * mMaxRewardColumns + column;
+        int index = local + firstRow * mMaxRewardColumns;
+        if (index >= mNumTotalRewards) {
+            index = mNumTotalRewards - 1;
         }
-    } else {
+        local = index - firstRow * mMaxRewardColumns;
+        if (selected != local || firstRow != mFirstVisibleRow) {
+            mFirstVisibleRow = firstRow;
+            mpSelected = mpIcons[local / mMaxRewardColumns][local % mMaxRewardColumns];
+            updateList();
+            updateHelpText(index);
+            if (input->isUp() || input->isDown()) {
+                sound->playSound(2);
+            } else {
+                sound->playSound(1);
+            }
+            return true;
+        }
         sound->playSound(4);
+        return true;
     }
-    return true;
+    return false;
 }
 #endif
 

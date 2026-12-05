@@ -26,7 +26,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | sound/ssxAudio | `UnAttachAudioBank__9cSSXAudioG11tResourceIDPc` | 82.32% | equivalent | Retail rebuilds -1 and 0.0f in each branch; ours keeps 0.0f in f20 across func_0029D678 (a bigger frame). Tried: inline handle and stop helpers (several shapes), a switch, reversed branches, manager and handle locals |
 | sound/ssxAudio | `UpdateMix__9cSSXAudio` | 80.05% | equivalent | Same logic; retail reaches mMixFinalValue through the mMixLevel pointer (+0x5C) and strength-reduces one pointer fewer, so the loop registers differ. Tried a volume-control reference and the reversed comparison |
 | object/boostnode | `update__10cBoostNode` | 91.04% | equivalent | Retail keeps the constant 1 in a saved register: it builds the first flag with movz from it and compares Type with it again after boostStart; ours uses sltu and reloads 1. Tried: bool and int flags, !=, if, switch, ternary, a named constant and inline type tests |
-| fe/festatecharsetup | `onWidgetMenu__17cFEStateUberTrickP7cUIMenuUiUi` | 73.31% | equivalent | Branch layout of the event tests |
 | fe/ovstatereplay | `onWidgetEvent__19cOVState_SAVEREPLAYP8cUIThingUi` | 96.02% | equivalent | Registers for the 1/6 constants, order of the last stores |
 | fe/ovstatereplay | `onWidgetEvent__20cOVState_SAVEOPTIONSP8cUIThingUi` | 93.09% | equivalent | As SAVEREPLAY's |
 | fe/ferider | `addTextureFile__8cFERiderPvb` | 94.97% | equivalent | Retail walks a pointer at the image table's Offset field (file+0x14); ours points at the entry (file+0x10, load at +4), which shifts the prologue order. Tried: INLINESHAPE_pointer with an index (86.54%), an explicit tShapeFile local with an index (86.54%), declaring the name buffer first (83.43%). The name buffer is `char name[8] = "\0"`: retail copies two bytes of a .sdata literal and clears six |
@@ -990,15 +989,8 @@ loads it first, so the copy and the qmtc2 use other registers (v1/a0 for v0/v1).
 init, a const local, a separate assignment (worse), `info.Inorm * -1.0f` and the PSP's unary minus (same).
 include/vector.h was on hold (bulletin 103/106), so a clobber on the binary operator- wasn't tried.
 
-## fe/festaterewards: five partials
+## fe/festaterewards: three partials
 
-- `__25cFEStateRewardGalleryBaseP9cUIEnginecbi` (95.24%, equivalent): retail keeps six separate return blocks
-  after the store-number jump table (1, 1, 2, 2, 3 and the default 1); ours merges the identical ones.
-  Tried: a return per case or one assigned local, and if/else, direct and ternary forms at the call.
-- `onInputBegin__25cFEStateRewardGalleryBaseP8cUIInput` (93.55%, equivalent): retail keeps three separate
-  playSound(4) return blocks on the buy path (and another for the unchanged selection); ours cross-jumps them.
-  The selection arithmetic also uses other registers. Tried: a return per branch, one shared return, reordered
-  and inverted branches, and five forms of the index clamp.
 - `__20cFEStateMountainRoomP9cUIEnginec` (97.31%, equivalent): retail leaves the first-unlocked-peak loop with
   a branch-likely whose delay slot stores mPeakNum, and sets up four of the clear loops' pointers before their
   counter. Tried: for, while, do/while, an endless loop with two breaks, `continue` and an enum counter.
@@ -1094,14 +1086,6 @@ through the turn and spin blocks, and the knee block's constants (20, 10, 1, -20
 knee block (91.44% vs 90.22% at the time) but breaks a matched function in each of fe/festateoptions,
 intersect/worldsphtree and object/movenode, so it stays volatile. Statement order follows the PSP debug build
 (the flare is read before the kick curve; kick *= the speed curve).
-## fe/festatenetconfig: func_001B4470__17cFEStateNetConfig
-
-- **Best:** 86.74% (`scripts/check_func.py fe/festatenetconfig func_001B4470__17cFEStateNetConfig`).
-- **Differs:** the two "first try" blocks (`D_004A1B80 = 1; func_001B47C0(2); Unknown708 = 2;`, the second also setting
-  `Unknown70C = -200`) are separate in retail, sharing only the final `Unknown708` store with the formatted path; GCC
-  cross-jumps them into one block.
-- **Tried:** both store orders in the second block, inverted `Unknown70C == 1` tests (fixed the rest of the layout),
-  a shared `step` local with one final store (65%).
 ## online/lobbyman: onroomlistupdate__8LobbyManP12LobbyApiMsgT
 
 - **Best:** 94.09% (`scripts/check_func.py online/lobbyman onroomlistupdate__8LobbyManP12LobbyApiMsgT`).
@@ -1304,11 +1288,6 @@ Tried a switch (91.67%), if/else storing `event` (39.6%).
 Same calls, tests and stores as retail (cFEStateOptionsDeviceSelect::onWidgetEvent's shape, one file type).
 Retail keeps 1 and 6 in s-registers across the switch and stores mState/mIsProcessing/mIsSavePressed in a
 different order. Tried: the status in a local or read directly (no change).
-
-## fe/festatecharsetup: `onWidgetMenu__17cFEStateUberTrickP7cUIMenuUiUi` (73.31%)
-Returns 0x100 for event 9 on the trick menu and for events 8-9 elsewhere, 0x101 otherwise, as retail. Retail
-branches to shared returns where ours selects with movn. Tried: if/else returns (48.5%), switches (48.4%), early
-returns with a nested range test (73.31%).
 
 ## camera/cameraalgorithms: `update__19cSplineCamAlgorithm` (97.28%)
 97.28% with the g++ `<?` operator for both time clamps (93.87% with EA::Math::fMin). Left: the first block's float

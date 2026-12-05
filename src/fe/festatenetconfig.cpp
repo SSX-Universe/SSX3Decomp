@@ -289,7 +289,6 @@ void cFEStateNetConfig::func_001B43A8()
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B4470__17cFEStateNetConfig);
 #ifdef SKIP_ASM
-// 86.74%: retail keeps the two "first try" blocks apart; GCC cross-jumps them (docs/problematic_functions.md).
 // Handles the memory card check's result: the card is missing, or present and possibly formatted.
 void cFEStateNetConfig::func_001B4470()
 {
@@ -310,25 +309,25 @@ void cFEStateNetConfig::func_001B4470()
         }
         return;
     }
-    if (D_004A1B78->IsFormatted()) {
-        Unknown708 = 4;
+    if (!D_004A1B78->IsFormatted()) {
+        if (D_004A1B80 == 0) {
+            Unknown70C = -200;
+            D_004A1B80 = 1;
+            func_001B47C0(2);
+            Unknown708 = 2;
+            return;
+        }
+        Unknown708 = 0;
+        if (Unknown70C != 1) {
+            D_004A1B80 = (D_004A1B80 + 1) % 2;
+            func_001B4FA0(Unknown70C);
+        } else {
+            func_001B4888(0x841, 0x14, 1);
+        }
+        func_001B5068(-1);
         return;
     }
-    if (D_004A1B80 == 0) {
-        D_004A1B80 = 1;
-        Unknown70C = -200;
-        func_001B47C0(2);
-        Unknown708 = 2;
-        return;
-    }
-    Unknown708 = 0;
-    if (Unknown70C != 1) {
-        D_004A1B80 = (D_004A1B80 + 1) % 2;
-        func_001B4FA0(Unknown70C);
-    } else {
-        func_001B4888(0x841, 0x14, 1);
-    }
-    func_001B5068(-1);
+    Unknown708 = 4;
 }
 #endif
 

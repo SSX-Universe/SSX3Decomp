@@ -1571,18 +1571,18 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
 
 INCLUDE_ASM("fe/festatecharsetup", onWidgetMenu__17cFEStateUberTrickP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-// 73.31%: same results; retail lays the branches out differently (see docs/problematic_functions.md).
 // The trick menu only takes event 9; elsewhere events 8 and 9 give 0x100.
 int cFEStateUberTrick::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     if (menu == mpTrickMenu) {
-        if (event != 9) {
-            return 0x101;
+        switch (event) {
+        case 9:
+            return 0x100;
         }
-        return 0x100;
-    }
-    if (event < 10) {
-        if (event >= 8) {
+    } else {
+        switch (event) {
+        case 8:
+        case 9:
             return 0x100;
         }
     }
