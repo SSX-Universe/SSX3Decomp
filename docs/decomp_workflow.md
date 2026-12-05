@@ -290,6 +290,14 @@ example, when you replace a stub header they included).
   library's folder before decompiling code that reads its globals. configure.py's `UNIT_CFLAGS` adds
   `-G0` to those units' obj/current objects. Write plain
   globals and strings there, without section attributes. The linked build uses their asm, so it doesn't change.
+- **An empty delay slot after a call, or a `beql`/`bnel` where you get `beqz`/`bnez`, can mean a `volatile`
+  member.** The delay-slot pass never moves a volatile read into a slot, and once it has passed one it takes
+  nothing after it either. So a call whose argument is a volatile read keeps a `nop` in its slot
+  (`lw a0, 4(s0); jal f; nop`), and a branch whose fall-through starts with a volatile read cannot borrow from
+  the fall-through; it takes the target's first instruction with a branch-likely instead (`beql v0, zero` with
+  `li v0, -8` in the slot). The SND stream's two handles (`tUnknownSndStream` +0x0 and +0x4) are volatile for this
+  reason, and so are the cPS2ExecutionMan thread flags. Check that the functions that already match still do
+  after marking a member volatile.
 - **Static initialisers get random names.** GCC 2.95 names a unit's initialiser
   `__static_initialization_and_destruction_0` and its stubs `_GLOBAL_$I$`/`$D$<file><random>`, so objdiff
   can't pair them with retail's `func_` placeholders. To decompile one, add a line `<unit> <initialiser>

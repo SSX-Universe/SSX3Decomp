@@ -49,17 +49,27 @@ struct tUnknownStreamInfo {
 
 // A stream (no known name; the PSP build's layout differs). Only the fields decompiled code uses.
 struct tUnknownSndStream {
-    /* 0x00 */ char Unknown00[0x4];
-    /* 0x04 */ int Unknown04; // the voice handle SNDpitchmult takes
+    // Both handles are volatile: a read of one can't go into a delay slot and nothing after it can be moved
+    // above it, which is what gives the stream setters their `beql v0, zero` / `li v0, -8` bad-handle test.
+    /* 0x00 */ volatile int Unknown00; // the realcore stream handle (func_003B8120 passes it to func_003E0B28)
+    /* 0x04 */ volatile int Unknown04; // the voice handle SNDpitchmult takes
     /* 0x08 */ char Unknown08[0xC];
     /* 0x14 */ unsigned short Unknown014; // the sample rate of the playing request (SNDSTRM_requeststatus)
     /* 0x16 */ char Unknown016[0x2];
     /* 0x18 */ unsigned short Unknown018; // the sample rate of the queued requests
-    /* 0x1A */ char Unknown01A[0xDA];
+    /* 0x1A */ char Unknown01A[0xD2];
+    /* 0xEC */ signed char Unknown0EC;   // the volume func_003B7E70 / func_003B7EB0 last set
+    /* 0xED */ char Unknown0ED[0x3];
+    /* 0xF0 */ unsigned char Unknown0F0; // the value func_003B8010 last set
+    /* 0xF1 */ unsigned char Unknown0F1; // the level func_003B8050 last set
+    /* 0xF2 */ char Unknown0F2[0x2];
     /* 0xF4 */ unsigned short Unknown0F4; // the azimuth and elevation SNDSTRM_setazimuth last set
     /* 0xF6 */ unsigned short Unknown0F6;
     /* 0xF8 */ unsigned short Unknown0F8; // the pitch multiplier SNDSTRM_pitchmult last set
-    /* 0xFA */ char Unknown0FA[0x22];
+    /* 0xFA */ unsigned short Unknown0FA; // the value func_003B80E0 last set
+    /* 0xFC */ char Unknown0FC[0x4];
+    /* 0x100 */ unsigned short Unknown100; // the value func_003B80A0 last set
+    /* 0x102 */ char Unknown102[0x1A];
     /* 0x11C */ struct tUnknownSndRequest* Unknown11C; // the stream's request list (PSP: +0x120)
 };
 
@@ -194,11 +204,22 @@ int func_003B76E8(int handle, int priority, const char* name, int offset, int fl
 int func_003B78D8(int handle, int priority, const char* name, int offset); // queues a file
 int func_003B7B48(int handle, tUnknownStreamStatus* status);
 void func_003B7D80(int request, int arg);
-void func_003B7E70(int handle, int volume);
-void func_003B7EB0(int handle, int a, int b);
+// Stream setters (names unknown): each returns 0, or -8 for a bad handle.
+int func_003B7E70(int handle, int volume);               // volume
+int func_003B7EB0(int handle, int fadeTime, int volume); // volume fade
+int func_003B7F18(int handle);                           // the stream's volume
+int func_003B8010(int handle, int value);
+int func_003B8050(int handle, int index, int value);
+int func_003B8120(int handle, int value);
+// The voice calls behind them (names unknown); each returns the voice, negative when the handle is not playing.
+int func_003B86C0(int handle); // the voice's volume
+int func_003B8700(int handle, int value);
+int func_003B8838(int handle, int value);
+int func_003B88C8(int handle, int index, int value);
+int func_003B8978(int handle, int value);
 int func_003B65D0(int handle); // 1 while a bank sound is playing
-void func_003B80A0(int handle, int value);
-int func_003B80E0(int handle, int request);
+int func_003B80A0(int handle, int value);
+int func_003B80E0(int handle, int value);
 
 // Unnamed (0x003D0000-0x003D7FFF)
 void func_003D0D70(int id);

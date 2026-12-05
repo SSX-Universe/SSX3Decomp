@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,117 | 66.97% |
-| Partial | 361 | 2.39% |
-| Not started | 4,628 | 30.64% |
+| Matching | 10,126 | 67.03% |
+| Partial | 360 | 2.38% |
+| Not started | 4,620 | 30.58% |
 | **Total** | **15,106** | |
 
-Code matched: 1,805,456 of 3,333,236 bytes (54.17%).
+Code matched: 1,806,120 of 3,333,236 bytes (54.19%).
 
 ## Per-file summary
 
@@ -1937,6 +1937,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B5880` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5A28` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5C40` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B7E70` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B7EB0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B7F18` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B8010` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B8050` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B80A0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B80E0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B8120` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA6E8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA888` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA938` | 1 | 0 | 0 | 1 |
@@ -2200,7 +2208,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sseqpaus` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqres` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
-| `snd/cmn/sst3dpos` | 0 | 1 | 0 | 1 |
+| `snd/cmn/sst3dpos` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstpmult` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstrstat` | 1 | 0 | 0 | 1 |
@@ -23482,35 +23490,67 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B7E70`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B7E70` | Matching | 100.00% | 64 |
 
 ### `_UnknownLib/func_003B7EB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B7EB0` | Matching | 100.00% | 104 |
 
 ### `_UnknownLib/func_003B7F18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B7F18` | Matching | 94.44% | 72 |
 
 ### `_UnknownLib/func_003B8010`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B8010` | Matching | 100.00% | 64 |
 
 ### `_UnknownLib/func_003B8050`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B8050` | Matching | 100.00% | 80 |
 
 ### `_UnknownLib/func_003B80A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B80A0` | Matching | 100.00% | 64 |
 
 ### `_UnknownLib/func_003B80E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B80E0` | Matching | 100.00% | 64 |
 
 ### `_UnknownLib/func_003B8120`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003B8120` | Matching | 93.75% | 64 |
 
 ### `_UnknownLib/func_003B8218`
 
@@ -30856,6 +30896,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::updateHelpText(int)` | Matching | 99.27% | 328 |
 | `cFEStateAudioOptions::onWidgetCreate(cUIThing *)` | Matching | 99.13% | 416 |
 | `cFEStateAudioOptions::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.07% | 1064 |
+| `cFEStateRequestLine::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 99.03% | 520 |
 | `cFEStateRequestLine::cFEStateRequestLine(cUIEngine *, char, bool)` | Matching | 98.97% | 544 |
 | `cFEStateRequestLine::updateHilightedSongInfo(int)` | Matching | 98.92% | 520 |
 | `cFEStateAudioOptions::cFEStateAudioOptions(cUIEngine *, char, bool)` | Matching | 98.49% | 344 |
@@ -30866,7 +30907,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::generatePlayList` | Matching | 97.73% | 176 |
 | `cFEStateRequestLine::updateButtonsText(int)` | Partial | 97.53% | 624 |
 | `cFEStateAudioOptions::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 97.06% | 136 |
-| `cFEStateRequestLine::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 95.14% | 520 |
 | `cFEStateRequestLine::updatePlayList` | Matching | 93.75% | 64 |
 | `cFEStateRequestLine::updatePlayListCheckMarks` | Partial | 88.76% | 280 |
 
@@ -36654,11 +36694,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sst3dpos`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSTRM_setazimuth` | Partial | 76.36% | 88 |
+| `SNDSTRM_setazimuth` | Matching | 95.45% | 88 |
 
 ### `snd/cmn/sstop`
 
