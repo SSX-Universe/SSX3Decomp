@@ -496,13 +496,6 @@ void tWPInGameData_MusicTrigger::debugBlend()
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__17tWPInGameData_Mix);
-#ifdef SKIP_ASM
-void tWPInGameData_Mix::debugBlend()
-{
-}
-#endif
-
 INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__22tWPInGameData_Ambience);
 #ifdef SKIP_ASM
 void tWPInGameData_Ambience::debugBlend()
@@ -510,16 +503,16 @@ void tWPInGameData_Ambience::debugBlend()
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__20tWPInGameData_Speech);
+INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__20tWPInGameData_Camera);
 #ifdef SKIP_ASM
-void tWPInGameData_Speech::debugBlend()
+void tWPInGameData_Camera::debugBlend()
 {
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__20tWPInGameData_Camera);
+INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__20tWPInGameData_Danger);
 #ifdef SKIP_ASM
-void tWPInGameData_Camera::debugBlend()
+void tWPInGameData_Danger::debugBlend()
 {
 }
 #endif
@@ -538,6 +531,20 @@ void tWPInGameData_LightGlow::debugBlend()
 }
 #endif
 
+INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__22tWPInGameData_Lighting);
+#ifdef SKIP_ASM
+void tWPInGameData_Lighting::debugBlend()
+{
+}
+#endif
+
+INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__17tWPInGameData_Mix);
+#ifdef SKIP_ASM
+void tWPInGameData_Mix::debugBlend()
+{
+}
+#endif
+
 INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__24tWPInGameData_ScreenTint);
 #ifdef SKIP_ASM
 void tWPInGameData_ScreenTint::debugBlend()
@@ -548,6 +555,13 @@ void tWPInGameData_ScreenTint::debugBlend()
 INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__20tWPInGameData_SkyBox);
 #ifdef SKIP_ASM
 void tWPInGameData_SkyBox::debugBlend()
+{
+}
+#endif
+
+INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__20tWPInGameData_Speech);
+#ifdef SKIP_ASM
+void tWPInGameData_Speech::debugBlend()
 {
 }
 #endif
@@ -566,23 +580,9 @@ void tWPInGameData_Surface::debugBlend()
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__22tWPInGameData_Lighting);
-#ifdef SKIP_ASM
-void tWPInGameData_Lighting::debugBlend()
-{
-}
-#endif
-
 INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__21tWPInGameData_Weather);
 #ifdef SKIP_ASM
 void tWPInGameData_Weather::debugBlend()
-{
-}
-#endif
-
-INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__20tWPInGameData_Danger);
-#ifdef SKIP_ASM
-void tWPInGameData_Danger::debugBlend()
 {
 }
 #endif
@@ -1766,33 +1766,33 @@ INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483DE8);
 
 INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$18cWorldPainterQuery);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483E20);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$20tWPInGameData_Danger);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484058);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$21tWPInGameData_Weather);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484290);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$22tWPInGameData_Lighting);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_004844C8);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$21tWPInGameData_Surface);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484700);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$17tWPInGameData_Sun);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484938);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$20tWPInGameData_SkyBox);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484B70);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$24tWPInGameData_ScreenTint);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484DA8);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$23tWPInGameData_LightGlow);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484FE0);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$17tWPInGameData_Fog);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485218);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$20tWPInGameData_Camera);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485450);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$20tWPInGameData_Speech);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485688);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$22tWPInGameData_Ambience);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_004858C0);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$17tWPInGameData_Mix);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485AF8);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$26tWPInGameData_MusicTrigger);
 
 INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$18tWorldPainterQuery);
 
