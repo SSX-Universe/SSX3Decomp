@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,948 | 65.85% |
+| Matching | 9,950 | 65.86% |
 | Partial | 439 | 2.91% |
-| Not started | 4,720 | 31.24% |
+| Not started | 4,718 | 31.23% |
 | **Total** | **15,107** | |
 
-Code matched: 1,758,040 of 3,333,484 bytes (52.74%).
+Code matched: 1,758,304 of 3,333,484 bytes (52.75%).
 
 ## Per-file summary
 
@@ -1037,6 +1037,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187148` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187180` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00187230` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187CB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0018EB40` | 1 | 0 | 0 | 1 |
@@ -2196,6 +2197,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shplongname` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
+| `snd/cmn/s3dlow` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidi` | 1 | 0 | 12 | 13 |
@@ -8824,7 +8826,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00187230`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMemCard::callbackSysRecheckFile` | Matching | 99.81% | 64 |
 
 ### `_Unknown/func_00187270`
 
@@ -37361,7 +37367,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/s3dlow`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SND3dpos` | Matching | 100.00% | 200 |
 
 ### `snd/cmn/sautovol`
 
@@ -37501,7 +37511,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSTRM_setazimuth` | Partial | 67.27% | 88 |
+| `SNDSTRM_setazimuth` | Partial | 76.36% | 88 |
 
 ### `snd/cmn/sstop`
 
