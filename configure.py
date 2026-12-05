@@ -173,7 +173,9 @@ STATIC_INIT_UNITS = static_init_units()
 # lbu 0x1(a0) ...), which -fforce-addr always folds into the base. -fno-force-addr comes after COMMON_CXXFLAGS.
 UNIT_CFLAGS = {"src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/netgame/": " -G0",
                "src/dirtysock/dirtydnas.c": " -G0", "src/dirtysock/dirtyelf.c": " -G0",
-               "src/realcore/file/cmn/locatbig.cpp": " -fno-force-addr"}
+               "src/realcore/file/cmn/locatbig.cpp": " -fno-force-addr",
+               # unpacksizez: same inlined getm read (lbu 0x2(a2) direct, the rest through a kept src+2 pointer)
+               "src/realcore/codec/cmn/unpack.cpp": " -fno-force-addr"}
 
 
 def unit_cflags(src_paths) -> str:
