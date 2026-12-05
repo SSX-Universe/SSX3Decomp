@@ -4,8 +4,6 @@ INCLUDE_ASM("_UnknownLib/sn114lib/func_003D80B0", func_003D80B0);
 #ifdef SKIP_ASM
 #include "_UnknownLib/sn114lib/sn114lib.h"
 
-extern unsigned int D_0044FFF8[][8];
-
 void func_003D80B0(int index) {
     unsigned int a;
     unsigned int b;
@@ -14,8 +12,8 @@ void func_003D80B0(int index) {
 
     if (D_004A484C == 0) {
         D_004A484C = 1;
-        a = D_0044FFF8[1][index];
-        b = D_0044FFF8[2][index];
+        a = D_0044FFF8.a[index];
+        b = D_0044FFF8.b[index];
         valid = 1;
         if (a >= 16) {
             valid = 0;

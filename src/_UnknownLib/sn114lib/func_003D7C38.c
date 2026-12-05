@@ -2,27 +2,7 @@
 
 INCLUDE_ASM("_UnknownLib/sn114lib/func_003D7C38", func_003D7C38);
 #ifdef SKIP_ASM
-/* Local until it can join sn114lib.h (#4083 is pending there). */
-typedef struct {
-    int f0;               /* 0x0 */
-    short f4;             /* 0x4 */
-    unsigned char active; /* 0x6 */
-    unsigned char slot;   /* 0x7: index into UnkVoiceState.counts/a/b */
-    short busy;           /* 0x8 */
-    short next;           /* 0xA: next voice in the chain, -1 = end */
-    int fC;               /* 0xC */
-    int data[20];         /* 0x10 */
-} UnkVoice;
-
-typedef struct {
-    int counts[8];        /* 0x00 */
-    int a[8];             /* 0x20 */
-    int b[8];             /* 0x40 */
-    int f60;              /* 0x60 */
-    UnkVoice voices[16];  /* 0x64 */
-} UnkVoiceState;
-
-extern UnkVoiceState D_0044FFF8;
+#include "_UnknownLib/sn114lib/sn114lib.h"
 
 void func_003D7C38(unsigned int index) {
     int slot;

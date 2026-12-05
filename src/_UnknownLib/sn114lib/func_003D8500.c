@@ -2,12 +2,12 @@
 
 INCLUDE_ASM("_UnknownLib/sn114lib/func_003D8500", func_003D8500);
 #ifdef SKIP_ASM
-extern unsigned int D_0044FFF8[][8];
+#include "_UnknownLib/sn114lib/sn114lib.h"
 
 int func_003D8500(int index) {
-    int ok = D_0044FFF8[1][index] < 16;
+    int ok = (unsigned int)D_0044FFF8.a[index] < 16;
 
-    if (D_0044FFF8[2][index] >= 16) {
+    if ((unsigned int)D_0044FFF8.b[index] >= 16) {
         ok = 0;
     }
     return ok;
