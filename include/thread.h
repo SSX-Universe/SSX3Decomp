@@ -6,9 +6,15 @@
 extern "C" {
 #endif
 
+// A thread (PSP type; the PSP keeps the kernel thread id in reserved[1]). Size 0x8.
+typedef struct THREAD {
+    int reserved[2];
+} THREAD;
+
 void THREAD_yieldticks(int ticks);
-// Nonzero when the caller runs on the given thread (ASYNCFILE_restore passes 0).
-int THREAD_iscurrent(int thread);
+// Whether the calling thread is thread: null means the main thread (ASYNCFILE_restore passes 0), (THREAD*)-1 any
+// thread.
+int THREAD_iscurrent(THREAD* thread);
 
 #ifdef __cplusplus
 }
