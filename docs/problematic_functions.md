@@ -546,14 +546,6 @@ locals (the trick from #1952 does not help here), each combined with a direct st
 size in $t0 and copies it to $a1 as the loop's stride; ours uses $a1 directly, so it is one instruction shorter
 and the following registers shift. Tried: index, pointer-stepping and inline-helper loop forms, a separate
 stride local, a cached loop bound, and the order of the statements before the loop.
-## intersect/bxtree: Load__12bxSphereTreePUci
-
-- **Best:** 98.04% (`scripts/check_func.py intersect/bxtree Load__12bxSphereTreePUci`).
-- **Differs:** register allocation only: retail keeps the levels/compressed-tree pointer in a1 and the 0xC stride
-  in a0; ours swaps them (and v0/v1 around the final additions).
-- **Tried (about 15):** levels and count locals, byte-offset and tLevel-pointer arithmetic, one running byte cursor
-  (from data+0x70, or advanced through every MEM_copy).
-
 ## cMultiSplineModifier::render (object/splinemodifier, 0x0035B418) - 97.08%
 
 - **Differs:** the same pattern as cLookAtChaseAlgorithm::snapCurrent: across the inner GetNetMatrix call retail
