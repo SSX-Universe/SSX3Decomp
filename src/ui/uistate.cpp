@@ -1,147 +1,181 @@
 #include "common.h"
 #include "ui/uistate.h"
+#include "ui/uiscreen.h"
+#include "ui/uiengine.h"
+#include "ui/uiinput.h"
+#include "bx/hashname.h"
 
-INCLUDE_ASM("ui/uistate", onCreateScreen__8cUIState);
+INCLUDE_ASM("ui/uistate", __8cUIStateP9cUIEngine);
 #ifdef SKIP_ASM
-void cUIState::onCreateScreen()
+cUIState::cUIState(cUIEngine* engine)
+    : mHashName(0), mpEngine(engine), mCurrentCtrl(-1), mCtrlBits(0xF), mpParentState(0)
 {
+    mpScreen = 0;
+    mUserNum = -1;
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", onGainTransition__8cUIStateb);
+INCLUDE_ASM("ui/uistate", __8cUIStateP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
-bool cUIState::onGainTransition(bool)
+cUIState::cUIState(cUIEngine* engine, cUIState* parentState)
+    : mHashName(0), mpEngine(engine), mCurrentCtrl(-1), mCtrlBits(0xF), mpParentState(parentState)
 {
-    return false;
+    mpScreen = 0;
+    mUserNum = -1;
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", onInputBegin__8cUIStateP8cUIInput);
+INCLUDE_ASM("ui/uistate", _$_8cUIState);
 #ifdef SKIP_ASM
-bool cUIState::onInputBegin(cUIInput *)
+cUIState::~cUIState()
 {
-    return false;
+    mScreens.destroyList();
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", onLoseTransition__8cUIState);
+INCLUDE_ASM("ui/uistate", func_0039E438);
+
+INCLUDE_ASM("ui/uistate", func_0039E470);
+
+INCLUDE_ASM("ui/uistate", onDestroyScreen__8cUIState);
 #ifdef SKIP_ASM
-bool cUIState::onLoseTransition()
+void cUIState::onDestroyScreen()
 {
-    return false;
+    mScreens.destroyList();
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", onLoseFocus__8cUIStateP8cUIState);
+INCLUDE_ASM("ui/uistate", onGainFocus__8cUIStateP8cUIState);
 #ifdef SKIP_ASM
-void cUIState::onLoseFocus(cUIState *) {}
-#endif
-
-INCLUDE_ASM("ui/uistate", onPreRender2D__8cUIState);
-#ifdef SKIP_ASM
-void cUIState::onPreRender2D() {}
-#endif
-
-INCLUDE_ASM("ui/uistate", onScreenEvent__8cUIStateP9cUIScreenUi);
-#ifdef SKIP_ASM
-bool cUIState::onScreenEvent(cUIScreen *, unsigned int)
+void cUIState::onGainFocus(cUIState*)
 {
-    return false;
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+    if (screen != 0) {
+        onMenuGainFocus(&screen->mRootGroup);
+    }
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", setParentState__8cUIStateP8cUIState);
+INCLUDE_ASM("ui/uistate", onInputAlways__8cUIStateP8cUIInput);
 #ifdef SKIP_ASM
-void cUIState::setParentState(cUIState* parentState)
+void cUIState::onInputAlways(cUIInput *) {}
+#endif
+
+INCLUDE_ASM("ui/uistate", onUpdate__8cUIState);
+#ifdef SKIP_ASM
+// Polls both pads (mCtrlBits says which ones may press a key). The first pad with input goes to
+// onInputBegin, then to the focused screens until one takes it, and finally to onInputAlways.
+void cUIState::onUpdate()
 {
-    mpParentState = parentState;
+    cUIInput* input = getEngine()->mpInput;
+    char mask = mCtrlBits;
+    for (mCurrentCtrl = 0; mCurrentCtrl < 2; mCurrentCtrl++) {
+        input->setPadNum(mCurrentCtrl);
+        if (input->isActive() && (input->getKeyReady() || (input->keyPressed() && (mask & 1)))) {
+            if (!onInputBegin(input)) {
+                cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+                if (screen) {
+                    do {
+                        if (screen->hasFocus() && screen->onInput(input)) {
+                            break;
+                        }
+                        screen = static_cast<cUIScreen*>(screen->next());
+                    } while (!screen->isSentinel());
+                }
+            }
+            onInputAlways(input);
+            break;
+        }
+        mask >>= 1;
+    }
+    mCurrentCtrl = -1;
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", getParentState__8cUIState);
+INCLUDE_ASM("ui/uistate", onMenuGainFocus__8cUIStateP8cUIGroup);
 #ifdef SKIP_ASM
-cUIState* cUIState::getParentState()
+void cUIState::onMenuGainFocus(cUIGroup* group)
 {
-    return mpParentState;
+    group->setFocus(true);
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", getScreen__8cUIState);
+INCLUDE_ASM("ui/uistate", onRender2D__8cUIState);
 #ifdef SKIP_ASM
-cUIScreen* cUIState::getScreen()
+void cUIState::onRender2D()
 {
-    return mpScreen;
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+    if (screen != 0) {
+        onPreRender2D();
+        do {
+            cUIThing* root = &screen->mRootGroup;
+            if (root->isVisible()) {
+                root->render2D(0.0f, 0.0f);
+            }
+            screen = static_cast<cUIScreen*>(screen->next());
+        } while (!screen->isSentinel());
+    }
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", setUserNum__8cUIStatec);
+INCLUDE_ASM("ui/uistate", addScreen__8cUIStateP9cUIScreen);
 #ifdef SKIP_ASM
-void cUIState::setUserNum(char userNum)
+void cUIState::addScreen(cUIScreen* screen)
 {
-    mUserNum = userNum;
+    mScreens.addToEnd(screen);
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", getUserNum__C8cUIState);
+INCLUDE_ASM("ui/uistate", func_0039E778);
+
+INCLUDE_ASM("ui/uistate", func_0039E7F0);
+
+INCLUDE_ASM("ui/uistate", updateScreens__8cUIState);
 #ifdef SKIP_ASM
-char cUIState::getUserNum() const
+void cUIState::updateScreens()
 {
-    return mUserNum;
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+    if (screen != 0) {
+        do {
+            screen->update();
+            screen = static_cast<cUIScreen*>(screen->next());
+        } while (!screen->isSentinel());
+    }
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", onPopupEvent__8cUIStateP8cUIStateUi);
+INCLUDE_ASM("ui/uistate", hideObjSafe__8cUIStatePc);
 #ifdef SKIP_ASM
-void cUIState::onPopupEvent(cUIState *, unsigned int) {}
-#endif
-
-INCLUDE_ASM("ui/uistate", onWidgetCreate__8cUIStateP8cUIThing);
-#ifdef SKIP_ASM
-void cUIState::onWidgetCreate(cUIThing *) {}
-#endif
-
-INCLUDE_ASM("ui/uistate", onWidgetEvent__8cUIStateP8cUIThingUi);
-#ifdef SKIP_ASM
-void cUIState::onWidgetEvent(cUIThing *, unsigned int) {}
-#endif
-
-INCLUDE_ASM("ui/uistate", onWidgetMenu__8cUIStateP7cUIMenuUiUi);
-#ifdef SKIP_ASM
-int cUIState::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)
+void cUIState::hideObjSafe(char* name)
 {
-    return 0x101;
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+    if (screen != 0) {
+        do {
+            cUIThing* thing = screen->getObjectByHashName(GetHashValue32(name));
+            if (thing != 0) {
+                thing->setVisible(false);
+                return;
+            }
+            screen = static_cast<cUIScreen*>(screen->next());
+        } while (!screen->isSentinel());
+    }
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", onWidgetPair__8cUIStateP7cUIPairUi);
+INCLUDE_ASM("ui/uistate", showObjSafe__8cUIStatePc);
 #ifdef SKIP_ASM
-int cUIState::onWidgetPair(cUIPair *, unsigned int)
+void cUIState::showObjSafe(char* name)
 {
-    return 0x101;
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+    if (screen != 0) {
+        do {
+            cUIThing* thing = screen->getObjectByHashName(GetHashValue32(name));
+            if (thing != 0) {
+                thing->setVisible(true);
+                return;
+            }
+            screen = static_cast<cUIScreen*>(screen->next());
+        } while (!screen->isSentinel());
+    }
 }
 #endif
-
-INCLUDE_ASM("ui/uistate", onWidgetListBox__8cUIStateP10cUIListBoxUi);
-#ifdef SKIP_ASM
-int cUIState::onWidgetListBox(cUIListBox *, unsigned int)
-{
-    return 0x101;
-}
-#endif
-
-INCLUDE_ASM("ui/uistate", getData__8cUIStatei);
-#ifdef SKIP_ASM
-void* cUIState::getData(int)
-{
-    return 0;
-}
-#endif
-
-INCLUDE_ASM("ui/uistate", handleEvent__8cUIStateiPv);
-#ifdef SKIP_ASM
-int cUIState::handleEvent(int, void *)
-{
-    return 0;
-}
-#endif
-

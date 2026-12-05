@@ -1,29 +1,19 @@
 #include "common.h"
+#include "render/bezierman.h"
 #include "render/ps2bezierman.h"
 
-INCLUDE_ASM("render/bezierman", SetPatchDist__10cBezierManf);
+INCLUDE_ASM("render/bezierman", __10cBezierMan);
 #ifdef SKIP_ASM
-void cBezierMan::SetPatchDist(float dist)
+cBezierMan::cBezierMan()
 {
-    m_currPatchDist = dist;
+    TheBezierMan = this;
 }
 #endif
 
-INCLUDE_ASM("render/bezierman", GetPatchDist__10cBezierMan);
+INCLUDE_ASM("render/bezierman", _$_10cBezierMan);
 #ifdef SKIP_ASM
-float cBezierMan::GetPatchDist()
+cBezierMan::~cBezierMan()
 {
-    return m_currPatchDist;
+    TheBezierMan = 0;
 }
 #endif
-
-INCLUDE_ASM("render/bezierman", AddPatch__10cBezierManP12tPatchRecordPCUcPCibP10tLightMats);
-#ifdef SKIP_ASM
-void cBezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag,
-                          tLightMats* lights)
-{
-    // Retail calls this same virtual again through the vtable (slot 22); cPS2BezierMan overrides it.
-    AddPatch(patch, lod, indices, flag, lights);
-}
-#endif
-

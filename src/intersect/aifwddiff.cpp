@@ -1,11 +1,149 @@
 #include "common.h"
+#include "intersect/bxnash.h"
 #include "intersect/aifwddiff.h"
+#include "bx/memman.h"
+#include "world/worldcache.h"
 
-INCLUDE_ASM("intersect/aifwddiff", __10tAIFwdDiff);
+INCLUDE_ASM("intersect/aifwddiff", __15cAIFwdDiffCache);
 #ifdef SKIP_ASM
-// Only the vector arrays are constructed.
-tAIFwdDiff::tAIFwdDiff()
+cAIFwdDiffCache::cAIFwdDiffCache()
 {
+    mCache = 0;
+    mAgeQueue = 0;
+    mPatchHash = 0;
+    mHashSize = 0;
 }
 #endif
 
+INCLUDE_ASM("intersect/aifwddiff", _$_15cAIFwdDiffCache);
+#ifdef SKIP_ASM
+cAIFwdDiffCache::~cAIFwdDiffCache()
+{
+    if (mCache != 0) {
+        delete[] mCache;
+    }
+    if (mPatchHash != 0) {
+        delete[] mPatchHash;
+    }
+}
+#endif
+
+INCLUDE_ASM("intersect/aifwddiff", Init__15cAIFwdDiffCachei);
+#ifdef SKIP_ASM
+// Allocates the cache and its hash table, and links the entries into a circular age queue.
+void cAIFwdDiffCache::Init(int size)
+{
+    mCache = new ("AIFwdDiffCache", 0, 0) tAIFwdDiff[size];
+    for (int i = 0; i < size; i++) {
+        mCache[i].mNext = &mCache[i] + 1;
+        mCache[i].mPrev = &mCache[i] - 1;
+        mCache[i].mKey = 0xFFFFFFFF;
+    }
+    mCache[0].mPrev = mCache + size - 1;
+    mCache[size - 1].mNext = mCache;
+    mAgeQueue = mCache;
+    mHashSize = 2 * size + 13;
+    mPatchHash = new ("AIFwdDiffHash", 0x80000000, 0) tAIFwdDiff*[mHashSize];
+}
+#endif
+
+INCLUDE_ASM("intersect/aifwddiff", GetFwdDiff__15cAIFwdDiffCacheRC12tPatchRecordPP10tAIFwdDiff);
+#ifdef SKIP_ASM
+// Returns the patch's cached forward differences. The hash chains are sorted by key; on a miss the
+// oldest entry is taken from the age queue, rehashed under the patch's key and tesselated again.
+void cAIFwdDiffCache::GetFwdDiff(const tPatchRecord& patch, tAIFwdDiff** diff)
+{
+    unsigned int key = patch.m_RID.m_ID;
+    unsigned int hash = key % mHashSize;
+    tAIFwdDiff* entry = mPatchHash[hash];
+
+    while (entry) {
+        if (key < entry->mKey) {
+            break;
+        }
+        if (entry->mKey == key) {
+            MoveToAgeQueueTail(entry);
+            *diff = entry;
+            return;
+        }
+        entry = entry->mHashLink;
+    }
+
+    entry = mAgeQueue;
+    RemoveFromHash(entry);
+    entry->mKey = key;
+    AddToHash(entry);
+    mAgeQueue = entry->mNext;
+    TesselatePatch(patch, entry);
+    *diff = entry;
+}
+#endif
+
+INCLUDE_ASM("intersect/aifwddiff", MoveToAgeQueueTail__15cAIFwdDiffCacheP10tAIFwdDiff);
+#ifdef SKIP_ASM
+// The age queue is circular: mAgeQueue is the oldest entry and its mPrev the newest. Moving the head just
+// advances the queue; otherwise the entry is unlinked and put back in front of the head (the tail).
+void cAIFwdDiffCache::MoveToAgeQueueTail(tAIFwdDiff* diff)
+{
+    if (mAgeQueue == diff) {
+        mAgeQueue = diff->mNext;
+        return;
+    }
+    if (mAgeQueue->mPrev == diff) {
+        return;
+    }
+    diff->mPrev->mNext = diff->mNext;
+    diff->mNext->mPrev = diff->mPrev;
+    diff->mPrev = mAgeQueue->mPrev;
+    diff->mNext = mAgeQueue;
+    mAgeQueue->mPrev->mNext = diff;
+    mAgeQueue->mPrev = diff;
+}
+#endif
+
+INCLUDE_ASM("intersect/aifwddiff", RemoveFromHash__15cAIFwdDiffCacheP10tAIFwdDiff);
+#ifdef SKIP_ASM
+// 78.91%: same logic; retail re-reads *link before stepping on. See docs/problematic_functions.md.
+// Unlinks the entry with diff's key from its sorted hash chain (unused entries have key -1).
+void cAIFwdDiffCache::RemoveFromHash(tAIFwdDiff* diff)
+{
+    unsigned int key = diff->mKey;
+    if (key == 0xFFFFFFFF) {
+        return;
+    }
+    tAIFwdDiff** link = &mPatchHash[key % mHashSize];
+    tAIFwdDiff* cur = *link;
+    if (cur == 0) {
+        return;
+    }
+    while (!(key < cur->mKey)) {
+        if (cur->mKey == key) {
+            *link = cur->mHashLink;
+            return;
+        }
+        link = &cur->mHashLink;
+        cur = *link;
+        if (cur == 0) {
+            return;
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("intersect/aifwddiff", AddToHash__15cAIFwdDiffCacheP10tAIFwdDiff);
+#ifdef SKIP_ASM
+// 89.70%: same code, but GCC rotates the loop (an extra b/lw before it). See docs/problematic_functions.md.
+// Each hash chain is kept sorted by key.
+void cAIFwdDiffCache::AddToHash(tAIFwdDiff* diff)
+{
+    tAIFwdDiff** link = &mPatchHash[diff->mKey % mHashSize];
+    tAIFwdDiff* cur;
+    while ((cur = *link) != 0 && !(diff->mKey < cur->mKey)) {
+        link = &cur->mHashLink;
+    }
+    *link = diff;
+    diff->mHashLink = cur;
+}
+#endif
+
+INCLUDE_ASM("intersect/aifwddiff", TesselatePatch__15cAIFwdDiffCacheRC12tPatchRecordP10tAIFwdDiff);

@@ -1,612 +1,214 @@
-#ifdef SKIP_ASM
-#pragma implementation "game.h"
-#pragma implementation "memcard.h"
-#pragma implementation "gamemodeman.h"
-#endif
 #include "common.h"
-#include "network/gamecomm.h"
-#include "main/gamemodeman.h"
-#include "visualfx/aivisualeffectsman.h"
-#include "object/objnode.h"
 #include "main/game.h"
-#include "util/ssxstatsman.h"
-#include "main/memcard.h"
-#include "util/bxustr.h"
-#include "input/input.h"
-#include "visualfx/visualeffectsman.h"
-#include "main/gameobjnodes.h"
-#include "main/streampause.h"
+#include "intersect/nash.h"
+#include "object/flexrailnode.h"
+#include "object/instancenode.h"
+#include "world/worldcache.h"
+#include "vu0micro.h"
+#include "world/chunkresolve.h"
+#include "visualfx/fogparticleman.h"
+#include "visualfx/lensfx.h"
 
+INCLUDE_ASM("main/gamerender", crossinginstance__18FrustumIntersectorP15tInstanceRecordUi);
 
-INCLUDE_ASM("main/gamerender", set__11cPauseState11tPauseState);
+INCLUDE_ASM("main/gamerender", crossingpatch__18FrustumIntersectorP12tPatchRecordUi);
+
+INCLUDE_ASM("main/gamerender", crossingfogvolume__18FrustumIntersectorP23tParticleInstanceRecordUi);
+
+INCLUDE_ASM("main/gamerender", AddAllInstancesCrossing__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
-// Replaces the state on top of the stack.
-void cPauseState::set(tPauseState state)
+// Tests every instance in the crossing cells, then flushes the last one (crossinginstance with no instance).
+void FrustumIntersector::AddAllInstancesCrossing(CellClipT* cells, int count)
 {
-    Flags = FlagsTable[state];
-    Stack[StackIdx] = state;
+    for (; count > 0; count--, cells++) {
+        for (nash::Node* node = cells->pCell->nodesinside[0].head; node; node = node->next) {
+            crossinginstance(reinterpret_cast<tInstanceRecord*>(node), cells->uVisMask);
+        }
+    }
+    if (lastinstance) {
+        crossinginstance(0, 0);
+    }
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", getCurrentState__5cGame);
+INCLUDE_ASM("main/gamerender", AddAllPatchesCrossing__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getPreviousState__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getCurrentStateInstance__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getNash__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getWorld__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getDebugFont__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getMenuSys__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getAI__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getUI__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getReplay__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getFXLoader__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getSurfPropCache__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getWorldSound__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getAIVisualEffectsObjNode__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getVisualEffectsObjNode__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getCutSceneTransitionman__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getFlagManager__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getSnowFall__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getPlaybackMan__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getSectionMan__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getInputSync__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getSkyBox__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244328__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244330__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getMultiParticleMan__C5cGame);
-#ifdef SKIP_ASM
-cMultiParticleMan* cGame::getMultiParticleMan() const
+// Tests every patch in the crossing cells, then flushes the last one (crossingpatch with no patch).
+void FrustumIntersector::AddAllPatchesCrossing(CellClipT* cells, int count)
 {
-    return MultiParticleMan;
+    for (; count > 0; count--, cells++) {
+        for (nash::Node* node = cells->pCell->nodesinside[1].head; node; node = node->next) {
+            crossingpatch(reinterpret_cast<tPatchRecord*>(node), cells->uVisMask);
+        }
+    }
+    if (lastpatch) {
+        crossingpatch(0, 0);
+    }
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", getInstanceMan__C5cGame);
+INCLUDE_ASM("main/gamerender", AddAllTypedCrossing__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getOcclusionMan__C5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getWorldLightMan__C5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getLoadIndicator__C5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getControllerUnplugged__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getViewMan__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getGameView__5cGameUi);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getNumGameView__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", getCurrentRenderView__5cGame);
-#ifdef SKIP_ASM
-cCamera* cGame::getCurrentRenderView()
+// Tests every fog volume and light halo in the crossing cells, then flushes the last fog volume (crossingfogvolume
+// with no volume).
+void FrustumIntersector::AddAllTypedCrossing(CellClipT* cells, int count)
 {
-    return ViewMan->getCurrentView();
+    for (; count > 0; count--, cells++) {
+        for (nash::Node* node = cells->pCell->nodesinside[2].head; node; node = node->next) {
+            cTypedSpaceNode* typed = static_cast<cTypedSpaceNode*>(node);
+            if (typed->type == kSNT_FogVol) {
+                crossingfogvolume(reinterpret_cast<tParticleInstanceRecord*>(typed), cells->uVisMask);
+            } else if (typed->type == kSNT_Halo) {
+                crossinglighthalo(reinterpret_cast<tHaloRecord*>(typed));
+            }
+        }
+    }
+    if (lastfogvolume) {
+        crossingfogvolume(0, 0);
+    }
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", getCurrentRenderViewNum__5cGame);
-#ifdef SKIP_ASM
-// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_19cGenericStreamPause);
-#ifdef SKIP_ASM
-// cStreamPause::construct makes the only one (vtable 0x0047D0E8; the base's is 0x0047DB28).
-cGenericStreamPause::~cGenericStreamPause()
+// Whether the instance can be drawn: both low flag bits set and its section and hull page loaded (PSP name).
+inline bool FrustumIntersector::instancetest(tInstanceRecord* instance)
 {
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", StreamFocusRender__19cGenericStreamPauseb);
-#ifdef SKIP_ASM
-bool cGenericStreamPause::StreamFocusRender(bool render)
-{
-    return render;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", Flush__19cGenericStreamPause);
-#ifdef SKIP_ASM
-bool cGenericStreamPause::Flush()
-{
-    return true;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244400__6cInputP9cInputPad);
-#ifdef SKIP_ASM
-void cInput::func_00244400(cInputPad* pad)
-{
-    Pad = pad;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244408__6cInputP9cInputMap);
-#ifdef SKIP_ASM
-void cInput::func_00244408(cInputMap* map)
-{
-    Map = map;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_21cVisualEffectsObjNode);
-#ifdef SKIP_ASM
-cVisualEffectsObjNode::~cVisualEffectsObjNode()
-{
-    delete VisualEffectsMan;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", update__21cVisualEffectsObjNode);
-#ifdef SKIP_ASM
-void cVisualEffectsObjNode::update()
-{
-    VisualEffectsMan->update();
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", render__21cVisualEffectsObjNode);
-#ifdef SKIP_ASM
-void cVisualEffectsObjNode::render()
-{
-    VisualEffectsMan->render();
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", __16cGameModeHandler);
-#ifdef SKIP_ASM
-// Inline in main/gamemodeman.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_16cGameModeHandler);
-#ifdef SKIP_ASM
-// Inline in main/gamemodeman.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244520__FP12cGameModeMan);
-#ifdef SKIP_ASM
-void func_00244520(cGameModeMan* manager)
-{
-    D_004A2C70 = manager;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", init__16cGameModeHandler);
-#ifdef SKIP_ASM
-void cGameModeHandler::init()
-{
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", riderCheckpointHit__16cGameModeHandlerii);
-#ifdef SKIP_ASM
-bool cGameModeHandler::riderCheckpointHit(int aiIndex, int checkpoint)
-{
-    return true;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", riderGateHit__16cGameModeHandlerii);
-#ifdef SKIP_ASM
-void cGameModeHandler::riderGateHit(int aiIndex, int gate)
-{
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", raceFinish__16cGameModeHandleri);
-#ifdef SKIP_ASM
-void cGameModeHandler::raceFinish(int aiIndex)
-{
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", getHeatScore__16cGameModeHandlerii);
-#ifdef SKIP_ASM
-int cGameModeHandler::getHeatScore(int aiIndex, int heat)
-{
-    return 0;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", writeToReplayFrame__16cGameModeHandlerP15cReplayFramePtr);
-#ifdef SKIP_ASM
-void cGameModeHandler::writeToReplayFrame(cReplayFramePtr* frame)
-{
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", readFromReplayFrame__16cGameModeHandlerP15cReplayFramePtr);
-#ifdef SKIP_ASM
-void cGameModeHandler::readFromReplayFrame(cReplayFramePtr* frame)
-{
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_19cGMFreestyleHandler);
-#ifdef SKIP_ASM
-cGMFreestyleHandler::~cGMFreestyleHandler() {}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_14cGMRaceHandler);
-#ifdef SKIP_ASM
-cGMRaceHandler::~cGMRaceHandler() {}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_16cGMMPRaceHandler);
-#ifdef SKIP_ASM
-cGMMPRaceHandler::~cGMMPRaceHandler() {}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_17cGMMPSlopeHandler);
-#ifdef SKIP_ASM
-cGMMPSlopeHandler::~cGMMPSlopeHandler() {}
-#endif
-
-INCLUDE_ASM("main/gamerender", writeToReplayFrame__17cGMMPSlopeHandlerP15cReplayFramePtr);
-#ifdef SKIP_ASM
-void cGMMPSlopeHandler::writeToReplayFrame(cReplayFramePtr* frame)
-{
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", readFromReplayFrame__17cGMMPSlopeHandlerP15cReplayFramePtr);
-#ifdef SKIP_ASM
-void cGMMPSlopeHandler::readFromReplayFrame(cReplayFramePtr* frame)
-{
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_18cGMFreerideHandler);
-#ifdef SKIP_ASM
-cGMFreerideHandler::~cGMFreerideHandler() {}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_14cGMTimeHandler);
-#ifdef SKIP_ASM
-cGMTimeHandler::~cGMTimeHandler()
-{
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_19cGMRivalTimeHandler);
-#ifdef SKIP_ASM
-cGMRivalTimeHandler::~cGMRivalTimeHandler() {}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_20cGMRivalPointHandler);
-#ifdef SKIP_ASM
-cGMRivalPointHandler::~cGMRivalPointHandler() {}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_15cGMPointHandler);
-#ifdef SKIP_ASM
-cGMPointHandler::~cGMPointHandler() {}
-#endif
-
-INCLUDE_ASM("main/gamerender", _$_15cGMDebugHandler);
-#ifdef SKIP_ASM
-cGMDebugHandler::~cGMDebugHandler() {}
-#endif
-
-INCLUDE_ASM("main/gamerender", getMemCard__C17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", GetState__17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", isInSaveOperation__17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", isInDeleteOperation__17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", isInLoadOperation__17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244790__17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_002447B0__17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_002447C0__17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", forceCardStatusAck__17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_002447D8__17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", setNewFileName__17cMCOverlayManagerPCUs);
-#ifdef SKIP_ASM
-void cMCOverlayManager::setNewFileName(const unsigned short* name)
-{
-    strcpy(mNewFileName, name);
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", setNewFileName__17cMCOverlayManagerPCc);
-#ifdef SKIP_ASM
-void cMCOverlayManager::setNewFileName(const char* name)
-{
-    strcpy(mNewFileName, name);
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", getNewFileName__17cMCOverlayManager);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", PollForFullCard__17cMCOverlayManagerb);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244840__17cMCOverlayManagerb);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244848__17cMCOverlayManagerb);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244850__17cMCOverlayManagerb);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244858__17cMCOverlayManagerb);
-#ifdef SKIP_ASM
-// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
-#endif
-
-INCLUDE_ASM("main/gamerender", CallbackMemcard__17cMCOverlayManager);
-#ifdef SKIP_ASM
-void cMCOverlayManager::CallbackMemcard()
-{
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", CallbackFalse__17cMCOverlayManager);
-#ifdef SKIP_ASM
-bool cMCOverlayManager::CallbackFalse()
-{
-    return false;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", CallbackTrue__17cMCOverlayManager);
-#ifdef SKIP_ASM
-bool cMCOverlayManager::CallbackTrue()
-{
-    return true;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", Callbackpdate__17cMCOverlayManageri);
-#ifdef SKIP_ASM
-bool cMCOverlayManager::Callbackpdate(int)
-{
-    return false;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", stopSyncInput__9cGameComm);
-#ifdef SKIP_ASM
-void cGameComm::stopSyncInput()
-{
-    m_bInGame = false;
-}
-#endif
-
-INCLUDE_ASM("main/gamerender", func_00244888__5cGame);
-#ifdef SKIP_ASM
-bool cGame::func_00244888()
-{
-    ViewMan->updateStreamFocus();
-    if (IsStreamPaused) {
+    if ((instance->m_iFlags & 3) != 3) {
         return false;
     }
-    if (!ViewMan->isStreamReady()) {
-        IsStreamPaused = 1;
-        m_bFlushStreamer = 1;
-        return false;
+    return world->isValid(instance);
+}
+
+// Adds a drawable instance to the inside list unless its bounding sphere falls outside one of the planes in
+// visMask (PSP: cOcclusionMan::isSphereOccluded; VU0 micro subroutine 0xEF0 on the PS2).
+inline void FrustumIntersector::insideinstance(tInstanceRecord* instance, unsigned int visMask)
+{
+    if (!instancetest(instance)) {
+        return;
     }
-    return true;
+    if (visMask != 0 && vu0MicroEF0(instance->m_fvBSphere, visMask) == 2) {
+        return;
+    }
+    instancesinside[numinstancesinside++] = instance;
 }
-#endif
 
-INCLUDE_ASM("main/gamerender", _$_23cAIVisualEffectsObjNode);
+INCLUDE_ASM("main/gamerender", AddAllInstancesInside__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
-cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode()
+// Adds every drawable instance in the inside cells.
+void FrustumIntersector::AddAllInstancesInside(CellClipT* cells, int count)
 {
-    delete AIVisualEffectsMan;
+    for (; count > 0; count--, cells++) {
+        for (nash::Node* node = cells->pCell->nodesinside[0].head; node; node = node->next) {
+            insideinstance(reinterpret_cast<tInstanceRecord*>(node), cells->uVisMask);
+        }
+    }
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", update__23cAIVisualEffectsObjNode);
+// Adds a loaded patch to the inside list unless its bounding sphere (PSP m_fvBSphere, at 0x140) falls outside one
+// of the planes in visMask (PSP: cOcclusionMan::isSphereOccluded; VU0 micro subroutine 0xEF0 on the PS2).
+inline void FrustumIntersector::insidepatch(tPatchRecord* patch, unsigned int visMask)
+{
+    if (!world->isValid(patch)) {
+        return;
+    }
+    if (visMask != 0 && vu0MicroEF0(*reinterpret_cast<const t4Vector*>(patch->Unknown40 + 0x100), visMask) == 2) {
+        return;
+    }
+    patchesinside[numpatchesinside++] = patch;
+}
+
+INCLUDE_ASM("main/gamerender", AddAllPatchesInside__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
-void cAIVisualEffectsObjNode::update()
+// Adds every loaded patch in the inside cells.
+void FrustumIntersector::AddAllPatchesInside(CellClipT* cells, int count)
 {
-    AIVisualEffectsMan->update();
+    for (; count > 0; count--, cells++) {
+        for (nash::Node* node = cells->pCell->nodesinside[1].head; node; node = node->next) {
+            insidepatch(reinterpret_cast<tPatchRecord*>(node), cells->uVisMask);
+        }
+    }
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", render__23cAIVisualEffectsObjNode);
+// Adds a fog volume to the inside list unless its bounding sphere (PSP m_fvBSphere, at 0x50) falls outside one of
+// the planes in visMask (PSP: cOcclusionMan::isSphereOccluded; VU0 micro subroutine 0xEF0 on the PS2).
+inline void FrustumIntersector::insidefogvolume(tParticleInstanceRecord* volume, unsigned int visMask)
+{
+    if (visMask != 0 && vu0MicroEF0(*reinterpret_cast<const t4Vector*>(volume->Unknown00 + 0x50), visMask) == 2) {
+        return;
+    }
+    fogvolumesinside[numfogvolumesinside++] = volume;
+}
+
+INCLUDE_ASM("main/gamerender", AddAllTypedInside__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
-void cAIVisualEffectsObjNode::render()
+// Adds every fog volume and light halo in the inside cells.
+void FrustumIntersector::AddAllTypedInside(CellClipT* cells, int count)
 {
-    AIVisualEffectsMan->render();
+    for (; count > 0; count--, cells++) {
+        for (nash::Node* node = cells->pCell->nodesinside[2].head; node; node = node->next) {
+            cTypedSpaceNode* typed = static_cast<cTypedSpaceNode*>(node);
+            if (typed->type == kSNT_FogVol) {
+                insidefogvolume(reinterpret_cast<tParticleInstanceRecord*>(typed), cells->uVisMask);
+            } else if (typed->type == kSNT_Halo) {
+                insidelighthalo(reinterpret_cast<tHaloRecord*>(typed));
+            }
+        }
+    }
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", _$_16cSSXStatsObjNode);
+INCLUDE_ASM("main/gamerender", func_0022A830);
+
+INCLUDE_ASM("main/gamerender", func_0022ADD8);
+
+INCLUDE_ASM("main/gamerender", render__5cGame);
+
+INCLUDE_ASM("main/gamerender", func_0022C078);
+
+INCLUDE_ASM("main/gamerender", func_0022C1B0);
+
+INCLUDE_ASM("main/gamerender", func_0022C3B8);
+
+INCLUDE_ASM("main/gamerender", func_0022C410);
+
+INCLUDE_ASM("main/gamerender", func_0022C620);
+
+INCLUDE_ASM("main/gamerender", renderFogVolumes__5cGameRC18FrustumIntersector);
 #ifdef SKIP_ASM
-cSSXStatsObjNode::~cSSXStatsObjNode()
+void cGame::renderFogVolumes(const FrustumIntersector& frustum)
 {
-    delete SSXStatsMan;
+    int count;
+    tParticleInstanceRecord* const* volumes = frustum.getfogvolumesinside(count);
+    if (count) {
+        FogMan->addFogInstance(const_cast<const tParticleInstanceRecord**>(volumes), count, kGMClipCodes_Unknown);
+    }
+    volumes = frustum.getfogvolumescrossing(count);
+    if (count) {
+        FogMan->addFogInstance(const_cast<const tParticleInstanceRecord**>(volumes), count, static_cast<GMClipCodes>(2));
+    }
+    FogMan->render();
 }
 #endif
 
-INCLUDE_RODATA("main/gamerender", D_0047D008);
-
-INCLUDE_ASM("main/gamerender", update__16cSSXStatsObjNode);
+INCLUDE_ASM("main/gamerender", renderLightHalos__5cGameRC18FrustumIntersectori);
 #ifdef SKIP_ASM
-void cSSXStatsObjNode::update()
+void cGame::renderLightHalos(const FrustumIntersector& frustum, int view)
 {
-    SSXStatsMan->update();
+    LensFxMan->mbLocked = 1;
+    LensFxMan->Reset(view);
+    int count;
+    tHaloRecord* const* halos = frustum.gethalorecordsinside(count);
+    if (count) {
+        LensFxMan->AddLightHalos(const_cast<const tHaloRecord**>(halos), count, kGMClipCodes_Unknown, view);
+    }
+    halos = frustum.gethalorecordscrossing(count);
+    if (count) {
+        LensFxMan->AddLightHalos(const_cast<const tHaloRecord**>(halos), count, static_cast<GMClipCodes>(2), view);
+    }
+    LensFxMan->render(view);
+    LensFxMan->mbLocked = 0;
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", render__16cSSXStatsObjNode);
-#ifdef SKIP_ASM
-void cSSXStatsObjNode::render()
-{
-    SSXStatsMan->render();
-}
-#endif
-
+INCLUDE_ASM("main/gamerender", renderVideo__5cGame);

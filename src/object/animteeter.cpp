@@ -1,31 +1,123 @@
 #include "common.h"
 #include "object/animteeter.h"
+#include "object/instancenode.h"
+#include "wscript/wscriptargs.h"
+#include "bx/appman.h"
+#include "object/keyframeanim.h"
+#include "bx/replayframe.h"
+#include "eamath.h"
+#include "util/objectinterface.h"
 
-INCLUDE_ASM("object/animteeter", _$_15cAnimTeeterNode);
+INCLUDE_ASM("object/animteeter", __15cAnimTeeterNodeiP15tInstanceRecordPC19tMakeAnimTeeterData);
 #ifdef SKIP_ASM
-cAnimTeeterNode::~cAnimTeeterNode()
+// Times in the data are in 30ths of a second; a negative from or to time means the animation's start or end.
+cAnimTeeterNode::cAnimTeeterNode(const int id, tInstanceRecord* instance, const tMakeAnimTeeterData* data)
+    : cAnimNode(id, ATYPE_ANIMTEETER, instance, false)
 {
-}
-#endif
-
-INCLUDE_ASM("object/animteeter", getNodeState__15cAnimTeeterNode);
-#ifdef SKIP_ASM
-void* cAnimTeeterNode::getNodeState()
-{
-    return static_cast<cAnimTeeterNodeState*>(this);
-}
-#endif
-
-INCLUDE_ASM("object/animteeter", getAnimDir__C15cAnimTeeterNode);
-#ifdef SKIP_ASM
-// Which way the animation is running: 1 or -1.
-int cAnimTeeterNode::getAnimDir() const
-{
-    int dir = -1;
-    if (AnimSpeed >= 0.0f) {
-        dir = 1;
+    tModelRecord* model = instance->m_pModel;
+    float start = 0.0f;
+    if (AnimFrames) {
+        start = AnimFrames->getStartTime();
     }
-    return dir;
+    FromTime = data->FromTime >= 0.0f ? data->FromTime * (1.0f / 30.0f) : start;
+    ToTime = data->ToTime < 0.0f ? model->m_fAnimTime : data->ToTime * (1.0f / 30.0f);
+    BounceFactor = data->BounceFactor;
+    TorqueScale = data->TorqueScale * 1.0e-6f;
+    MaxAnimSpeed = data->MaxSpeed * (1.0f / 30.0f) / (float)TheAppMan->getTimerHz();
+    AnimSign = data->AnimSign;
+    PivotTime = data->PivotTime * (1.0f / 30.0f);
+    Damp = data->Damp;
+    Spring = data->Spring;
+    setRootTransformDirty();
+    TorqueSum = 0.0f;
+    AnimSpeed = 0.0f;
+    W = 0.0f;
 }
 #endif
 
+INCLUDE_ASM("object/animteeter", __15cAnimTeeterNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cAnimTeeterNode::cAnimTeeterNode(const int id, cBxReplayFrame* data) : cAnimNode(id, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cAnimTeeterNodeState*>(this)), sizeof(cAnimTeeterNodeState));
+    setRootTransformDirty();
+}
+#endif
+
+INCLUDE_ASM("object/animteeter", updateNode__15cAnimTeeterNode);
+#ifdef SKIP_ASM
+// Integrates the spring and damper, bouncing off the ends of the animation range.
+bool cAnimTeeterNode::updateNode()
+{
+    FrameStart = CurrTime;
+    float dt = cObjectInterface::getUpdateTime();
+    float torque = TorqueScale * TorqueSum;
+    if (TorqueScale < 0.0f) {
+        torque = -torque;
+    }
+    float accel = -Spring * (CurrTime - PivotTime) + torque;
+    accel += -Damp * W;
+    AnimSpeed = W * dt;
+    if (MaxAnimSpeed < EA::Math::fAbs(AnimSpeed)) {
+        if (AnimSpeed < 0.0f) {
+            AnimSpeed = -MaxAnimSpeed;
+        } else {
+            AnimSpeed = MaxAnimSpeed;
+        }
+    }
+    CurrTime += AnimSpeed;
+    FrameEnd = CurrTime;
+    W += accel * dt;
+    if (CurrTime < FromTime) {
+        CurrTime = FromTime;
+        if (0.1f < EA::Math::fAbs(W)) {
+            W *= BounceFactor;
+        } else {
+            AnimSpeed = 0.0f;
+            W = 0.0f;
+        }
+    } else if (ToTime < CurrTime) {
+        CurrTime = ToTime;
+        if (0.1f < EA::Math::fAbs(W)) {
+            W *= BounceFactor;
+        } else {
+            AnimSpeed = 0.0f;
+            W = 0.0f;
+        }
+    }
+    TorqueSum = 0.0f;
+    CacheTime = CurrTime;
+    if (!frameUpdate()) {
+        return false;
+    }
+    setRootTransformDirty();
+    return true;
+}
+#endif
+
+INCLUDE_ASM("object/animteeter", getAnimSpeed__15cAnimTeeterNode);
+#ifdef SKIP_ASM
+// 0 when the animation is stopped at the end it is running towards.
+float cAnimTeeterNode::getAnimSpeed()
+{
+    if (CurrTime <= FromTime && AnimSpeed < 0.0f) {
+        return 0.0f;
+    }
+    if (CurrTime >= ToTime && AnimSpeed > 0.0f) {
+        return 0.0f;
+    }
+    return AnimSpeed;
+}
+#endif
+
+INCLUDE_ASM("object/animteeter", applyForce__15cAnimTeeterNodeRC14tIntersectInfoRC8t4Vector);
+
+INCLUDE_ASM("object/animteeter", writeToReplayFrame__15cAnimTeeterNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Writes the cAnimNode part, then its own teeter state.
+void cAnimTeeterNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cAnimNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(static_cast<cAnimTeeterNodeState*>(this)), sizeof(cAnimTeeterNodeState));
+}
+#endif

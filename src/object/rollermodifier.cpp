@@ -1,98 +1,145 @@
+#include "common.h"
 #include "object/rollermodifier.h"
+#include "util/objectinterface.h"
+#include "world/world.h"
+#include "world/chunkresolve.h"
 
-INCLUDE_ASM("object/rollermodifier", _$_15cRollerModifier);
+INCLUDE_ASM("object/rollermodifier", __10cRigidBody);
 #ifdef SKIP_ASM
-cRollerModifier::~cRollerModifier()
+cRigidBody::cRigidBody()
 {
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", shouldRebound__15cRollerModifier);
+INCLUDE_ASM("object/rollermodifier", func_0035CFF0);
+
+INCLUDE_ASM("object/rollermodifier", updateImplicit__10cRigidBody);
 #ifdef SKIP_ASM
-bool cRollerModifier::shouldRebound()
+// The velocities from the momenta: V = P / M and W = InvMOI * L.
+void cRigidBody::updateImplicit()
 {
-    return false;
+    V = P * InvM;
+    t4Vector w;
+    w = t4Vector(InvMOI[0][0] * L.x + InvMOI[1][0] * L.y + InvMOI[2][0] * L.z,
+                 InvMOI[0][1] * L.x + InvMOI[1][1] * L.y + InvMOI[2][1] * L.z,
+                 InvMOI[0][2] * L.x + InvMOI[1][2] * L.y + InvMOI[2][2] * L.z, L.w);
+    W = w;
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", isComplete__15cRollerModifier);
+INCLUDE_ASM("object/rollermodifier", stepMotion__10cRigidBodyfRC8t4VectorT2);
 #ifdef SKIP_ASM
-bool cRollerModifier::isComplete()
+void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& torque)
 {
-    return Life >= 17.0f;
+    Pose.P += V * dt;
+    {
+        t4Vector step = reinterpret_cast<const tquat&>(Pose.Q).deriv(W) * dt;
+        t4Vector& q = Pose.Q; // tquat::operator+= in the PSP build
+        q.x += step.x;
+        q.y += step.y;
+        q.z += step.z;
+        q.w += step.w;
+    }
+    reinterpret_cast<tquat&>(Pose.Q).normalize();
+    P += force * dt;
+    L += torque * dt;
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", collide__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo);
+INCLUDE_ASM("object/rollermodifier", func_0035D4A0);
+
+INCLUDE_ASM("object/rollermodifier", func_0035D908);
+
+INCLUDE_ASM("object/rollermodifier", writeToReplayFrame__10cRigidBodyP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRollerModifier::collide(const tCollideInfo* info, const tIntersectInfo* intersect)
+void cRigidBody::writeToReplayFrame(cBxReplayFrame* data)
 {
-    Life = 0.0f;
-    Collision(info, intersect);
+    const cRigidBodyState* state = this;
+    data->write(reinterpret_cast<const char*>(state), sizeof(cRigidBodyState));
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", runCollide__15cRollerModifieri);
+INCLUDE_ASM("object/rollermodifier", readFromReplayFrame__10cRigidBodyP14cBxReplayFrame);
 #ifdef SKIP_ASM
-bool cRollerModifier::runCollide(int)
+void cRigidBody::readFromReplayFrame(cBxReplayFrame* data)
 {
-    return false;
+    cRigidBodyState* state = this;
+    data->read(reinterpret_cast<char*>(state), sizeof(cRigidBodyState));
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", setBoundBox__15cRollerModifierRC9tBoundBox);
+INCLUDE_ASM("object/rollermodifier", __15cRollerModifierRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo);
+
+INCLUDE_ASM("object/rollermodifier", Collision__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo);
+
+INCLUDE_ASM("object/rollermodifier", __15cRollerModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRollerModifier::setBoundBox(const tBoundBox& box)
+// Rebuilds a roller from a replay frame: the rigid body, the node state and the instance, then the instance
+// mesh sphere tree and the body values taken from it (PSP build).
+cRollerModifier::cRollerModifier(cBxReplayFrame* frame)
 {
-    boundbox = box;
+    cRigidBody::readFromReplayFrame(frame);
+    cRollerNodeState* state = this;
+    frame->read(reinterpret_cast<char*>(state), sizeof(cRollerNodeState));
+    m_pInstance = frame->readReplayInstance();
+    SphTree = *cObjectInterface::getWorld()->getSphereTreeInfo(m_pInstance)->getMeshTree(0);
+    COMOffset = t4Vector(SphTree.treeInfo->centerOfMass, 0.0f);
+    __builtin_memcpy(InvBodyMOI, SphTree.treeInfo->invMomentOfInertia, sizeof(InvBodyMOI));
+    // t3mat::operator*=(0.5f) on the PSP
+    InvBodyMOI[0] *= 0.5f;
+    InvBodyMOI[1] *= 0.5f;
+    InvBodyMOI[2] *= 0.5f;
+    InvBodyMOI[3] *= 0.5f;
+    InvBodyMOI[4] *= 0.5f;
+    InvBodyMOI[5] *= 0.5f;
+    InvBodyMOI[6] *= 0.5f;
+    InvBodyMOI[7] *= 0.5f;
+    InvBodyMOI[8] *= 0.5f;
+    getBodyPose().matrix(Transform);
+    SphTree.TransformAbs(Transform, 1.0f);
+    updateMOI();
+    updateImplicit();
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", getBoundBox__C15cRollerModifier);
+INCLUDE_ASM("object/rollermodifier", writeToReplayFrame__15cRollerModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-const tBoundBox* cRollerModifier::getBoundBox() const
+void cRollerModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
-    return &boundbox;
+    cRigidBody::writeToReplayFrame(data);
+    const cRollerNodeState* state = this;
+    data->write(reinterpret_cast<const char*>(state), sizeof(cRollerNodeState));
+    data->writeReplayInstance(m_pInstance);
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", getRadius__C15cRollerModifier);
+INCLUDE_ASM("object/rollermodifier", updateMOI__15cRollerModifier);
+
+INCLUDE_ASM("object/rollermodifier", getBodyPose__C15cRollerModifier);
 #ifdef SKIP_ASM
-float cRollerModifier::getRadius() const
+// The body's pose moved back by the rotated centre-of-mass offset.
+tPose cRollerModifier::getBodyPose() const
 {
-    return Radius;
+    tPose pose = Pose;
+    pose.translate(-static_cast<const tquat&>(Pose.Q).xform(COMOffset));
+    return pose;
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", setRadius__15cRollerModifierf);
+INCLUDE_ASM("object/rollermodifier", update__15cRollerModifier);
+
+INCLUDE_ASM("object/rollermodifier", updateRootTransform__15cRollerModifier);
 #ifdef SKIP_ASM
-void cRollerModifier::setRadius(float radius)
+void cRollerModifier::updateRootTransform() {}
+#endif
+
+INCLUDE_ASM("object/rollermodifier", translateMe__15cRollerModifierRC8t4Vector);
+#ifdef SKIP_ASM
+void cRollerModifier::translateMe(const t4Vector& offset)
 {
-    Radius = radius;
+    Pose.P += offset;
+    SphTree.MoveOffset(offset);
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", getRootTransform__15cRollerModifier);
-#ifdef SKIP_ASM
-const t4Matrix* cRollerModifier::getRootTransform()
-{
-    return &Transform;
-}
-#endif
-
-INCLUDE_ASM("object/rollermodifier", getRootTransform__15cRollerModifierP15tInstanceRecord);
-#ifdef SKIP_ASM
-const t4Matrix* cRollerModifier::getRootTransform(tInstanceRecord*)
-{
-    return &Transform;
-}
-#endif
-
-INCLUDE_ASM("object/rollermodifier", getTransformType__C15cRollerModifier);
-#ifdef SKIP_ASM
-int cRollerModifier::getTransformType() const
-{
-    return 5;
-}
-#endif
-
+INCLUDE_ASM("object/rollermodifier", collide__15cRollerModifier);
