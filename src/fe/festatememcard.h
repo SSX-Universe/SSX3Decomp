@@ -13,6 +13,7 @@ public:
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual bool onInputBegin(cUIInput* input);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
 
     // PSP names; bool is 4 bytes here. Size 0x248 (cStartScreen::load allocates it).
     /* 0x22C */ int mMissingSavedFileTypeFlags;
@@ -38,6 +39,11 @@ public:
     // Unnamed: steps the file reads through mStage (it calls readSetFileType); callbackFileChecked runs it on
     // mInstance.
     void func_00187A38();
+    // Unnamed steps onPopupEvent takes: two statics that work on mInstance and mStage, and two methods.
+    static void func_00187920();
+    static void func_001877B0();
+    void func_00187318();
+    void func_00187270();
 
     // PSP statics, in PSP order. mStage is the screen's step (callbackAcknowledgeCardStatusChange checks it is at
     // least 4); mProfileFile is the chosen profile file; mInstance is set by the constructor and cleared by the
