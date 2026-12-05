@@ -140,6 +140,9 @@ int SNDbankremove(int handle);
 int SNDplaysetdef(SNDPLAYOPTS* opts); // fills opts with the defaults; returns 0
 int SNDover(int handle);
 int SNDPKTPLAY_overhead(int channels);
+// Sets a packet-player channel up in mem (PSP name; parameter names from the SNDPACKETCHAN fields they fill).
+// Returns the channel, -9 when none is free or -6 when the platform can't create one.
+int SNDPKTPLAY_create(void* preleasefunc, void* pframesfunc, void* pclientdata, void* mem, int memsize);
 int SNDPKTPLAY_stop(int chan); // stops a packet-player channel and frees its buffers; returns 0
 // Unnamed packet-player queries (the PS2's SND 8 has more of them than the PSP's): a channel's total plus
 // outstanding frames, and its outstanding frames.

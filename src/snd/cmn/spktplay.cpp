@@ -4,10 +4,16 @@
 // A packet-player channel. PSP type and field names; only the fields used so far, at the PS2 offsets.
 struct SNDPACKETCHAN {
     /* 0x00 */ volatile int shandle; // PSP name; the bank sound playing the channel
-    /* 0x04 */ char Unknown04[0x44];
+    /* 0x04 */ char Unknown04[0x3C];
+    /* 0x40 */ volatile short maxpackets; // PSP name
+    /* 0x42 */ char Unknown42[0x6];
     /* 0x48 */ volatile unsigned int totalframes;
     /* 0x4C */ volatile unsigned int outstandingframes;
-    /* 0x50 */ char Unknown50[0x12];
+    /* 0x50 */ void* pplatformmem;  // PSP name (PSP 0x54; the PS2 has no outstandingplatformframes)
+    /* 0x54 */ void* preleasefunc;  // PSP name; a function
+    /* 0x58 */ void* pframesfunc;   // PSP name; a function
+    /* 0x5C */ void* pclientdata;   // PSP name
+    /* 0x60 */ char Unknown60[0x2];
     /* 0x62 */ unsigned char Unknown62; // the number of entries in Unknown64
     /* 0x63 */ char Unknown63;
     /* 0x64 */ void* Unknown64[1];     // buffers SNDPKTPLAY_stop frees (func_003B5E98); the count is Unknown62
@@ -29,6 +35,44 @@ int SNDPKTPLAY_overhead(int channels)
 #endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_create);
+#ifdef SKIP_ASM
+// 88.03%, see docs/problematic_functions.md.
+int SNDPKTPLAY_create(void* preleasefunc, void* pframesfunc, void* pclientdata, void* mem, int memsize)
+{
+    SNDPACKETCHAN* pc;
+    void* platformmem;
+    int i;
+
+    i = 0;
+    SNDSYS_entercritical();
+    for (; i < D_0050A8E8.sso.set.maxstreams; i++) {
+        if (D_005157B8.ppc[i] == 0) {
+            goto found;
+        }
+    }
+    SNDSYS_leavecritical();
+    return -9;
+found:
+    if (SNDPLATFORM_packetplaycreate(i, mem) < 0) {
+        SNDSYS_leavecritical();
+        return -6;
+    }
+    // The platform's part of mem comes first; the channel follows it.
+    platformmem = mem;
+    mem = (char*)mem + SNDPLATFORM_packetoverhead();
+    memsize -= SNDPLATFORM_packetoverhead();
+    pc = (SNDPACKETCHAN*)mem;
+    pc->maxpackets = (unsigned int)(memsize - 0x9C) >> 5;
+    pc->pplatformmem = platformmem;
+    pc->preleasefunc = preleasefunc;
+    pc->pframesfunc = pframesfunc;
+    pc->pclientdata = pclientdata;
+    pc->shandle = -1;
+    D_005157B8.ppc[i] = pc;
+    SNDSYS_leavecritical();
+    return i;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", func_003C6760);
 
