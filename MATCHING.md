@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,050 | 66.53% |
-| Partial | 428 | 2.83% |
+| Matching | 10,060 | 66.60% |
+| Partial | 418 | 2.77% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,785,632 of 3,333,236 bytes (53.57%).
+Code matched: 1,786,696 of 3,333,236 bytes (53.60%).
 
 ## Per-file summary
 
@@ -83,7 +83,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
 | `sound/speechsys` | 38 | 4 | 1 | 43 |
-| `tagfile/tagfile` | 34 | 7 | 0 | 41 |
+| `tagfile/tagfile` | 39 | 2 | 0 | 41 |
 | `visualfx/avalanche` | 38 | 3 | 0 | 41 |
 | `world/worldcache` | 40 | 1 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
@@ -304,9 +304,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/dsockchannel` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
-| `realcore/std/cmn/ustrcore` | 4 | 3 | 1 | 8 |
+| `realcore/std/cmn/ustrcore` | 7 | 0 | 1 | 8 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
-| `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
+| `shape/cmn/shpgetoffset` | 3 | 4 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/boardwakefx` | 5 | 2 | 1 | 8 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
@@ -388,7 +388,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memalloc` | 3 | 0 | 2 | 5 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `realcore/codec/cmn/unpack` | 2 | 1 | 0 | 3 |
-| `realcore/system/cmn/realexit` | 2 | 1 | 0 | 3 |
+| `realcore/system/cmn/realexit` | 3 | 0 | 0 | 3 |
 | `realcore/system/ps2/threads` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -34838,17 +34838,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/std/cmn/ustrcore`
 
-4 matching, 3 partial, 1 not started (8 total)
+7 matching, 0 partial, 1 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `USTR_compare` | Matching | 100.00% | 32 |
 | `USTR_copy` | Matching | 100.00% | 32 |
 | `USTR_ncompare` | Matching | 95.00% | 80 |
+| `USTR_ncopy` | Matching | 95.00% | 80 |
+| `func_003DBCD8` | Matching | 93.75% | 64 |
+| `USTR_copycstr` | Matching | 93.75% | 64 |
 | `USTR_length` | Matching | 92.86% | 56 |
-| `USTR_copycstr` | Partial | 81.25% | 64 |
-| `func_003DBCD8` | Partial | 55.94% | 64 |
-| `USTR_ncopy` | Partial | 51.65% | 80 |
 
 ### `realcore/std/cmn/ustrspf`
 
@@ -34918,13 +34918,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/realexit`
 
-2 matching, 1 partial, 0 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `REAL_exit` | Matching | 100.00% | 32 |
+| `REAL_addexit` | Matching | 100.00% | 112 |
 | `REAL_restore` | Matching | 95.45% | 88 |
-| `REAL_addexit` | Partial | 45.14% | 112 |
 
 ### `realcore/system/cmn/systask`
 
@@ -36263,17 +36263,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpgetoffset`
 
-2 matching, 5 partial, 0 not started (7 total)
+3 matching, 4 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_003B42B0` | Matching | 100.00% | 136 |
 | `func_003B4448` | Matching | 100.00% | 16 |
-| `func_003B42B0` | Partial | 99.65% | 136 |
 | `func_003B4218` | Matching | 97.11% | 152 |
 | `func_003B4010` | Partial | 83.95% | 520 |
 | `func_003B3E40` | Partial | 80.94% | 464 |
+| `func_003B4338` | Partial | 76.62% | 136 |
 | `func_003B43C0` | Partial | 58.03% | 136 |
-| `func_003B4338` | Partial | 57.29% | 136 |
 
 ### `shape/cmn/shpisclut`
 
@@ -37587,15 +37587,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `tagfile/tagfile`
 
-34 matching, 7 partial, 0 not started (41 total)
+39 matching, 2 partial, 0 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `_TagFileCalculatePaddedBufferSize` | Matching | 100.00% | 120 |
 | `_TagFileDestroyTag` | Matching | 100.00% | 48 |
 | `_TagFileExtractTag` | Matching | 100.00% | 80 |
 | `TagFileGetStorageMediaInfo` | Matching | 99.98% | 176 |
 | `_TagFileCalculateChecksum` | Matching | 99.97% | 144 |
 | `TagFileReadStart` | Matching | 99.96% | 328 |
+| `_TagFileLocateTag` | Matching | 99.95% | 88 |
+| `_TagFileUpdateTag` | Matching | 99.95% | 88 |
 | `TagFileWriteStart` | Matching | 99.95% | 448 |
 | `_TagFileParseInit` | Matching | 99.93% | 56 |
 | `_TagFileEncrypt` | Matching | 99.92% | 152 |
@@ -37611,21 +37614,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFileReopenStart` | Matching | 98.13% | 216 |
 | `TagFileProcess` | Partial | 97.71% | 904 |
 | `_TagFileWriteData` | Matching | 97.61% | 176 |
+| `TagFileGetNumber` | Matching | 97.60% | 168 |
 | `TagFileGetTagSize` | Matching | 97.37% | 152 |
 | `TagFileFree` | Matching | 97.37% | 152 |
-| `_TagFileSkipData` | Partial | 96.83% | 144 |
-| `TagFileGetNumber` | Partial | 96.76% | 168 |
+| `_TagFileSkipData` | Matching | 97.11% | 144 |
 | `_TagFileCalculateFileID` | Matching | 95.79% | 96 |
 | `TagFileCloseStart` | Matching | 95.75% | 96 |
-| `_TagFileLocateTag` | Partial | 95.18% | 88 |
-| `_TagFileUpdateTag` | Partial | 95.18% | 88 |
 | `_TagFileParseTag` | Matching | 94.90% | 80 |
 | `_TagFileGetReservedArea` | Matching | 94.44% | 72 |
 | `_TagFileCreateTag` | Matching | 94.44% | 72 |
 | `TagFileSetSystemData` | Matching | 94.44% | 72 |
 | `_TagFileOpenStart` | Matching | 94.39% | 72 |
 | `TagFileCalculateDataSize` | Matching | 93.75% | 64 |
-| `_TagFileCalculatePaddedBufferSize` | Partial | 93.33% | 120 |
 | `_TagFileAddTagToMap` | Partial | 91.34% | 128 |
 | `TagFileOpenStart` | Matching | 87.50% | 32 |
 | `_TagFileConvertSFIOError` | Matching | 83.33% | 24 |

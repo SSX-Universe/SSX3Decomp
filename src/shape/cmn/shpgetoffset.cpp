@@ -140,9 +140,8 @@ INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B42B0);
 #ifdef SKIP_ASM
 int func_003B42B0(int x, int y, int width)
 {
-    int pairSwap = (y & 2) << 1;
-    int lo = ((y & 0x70) >> 1) + ((x & 7) ^ pairSwap ^ (y & 4));
-    int lx = (x & 0x18) + pairSwap;
+    int lo = ((y & 0x70) >> 1) + ((x & 7) ^ ((y & 2) << 1) ^ (y & 4));
+    int lx = (x & 0x18) + ((y & 2) << 1);
     y = ((y >> 7) << 5) + (((x & 0x60) >> 2) + ((y & 0xC) >> 1) + (y & 1));
     x = ((x >> 7) << 6) + lo;
     width = (y * width / 2 + x) << 5;
@@ -151,10 +150,11 @@ int func_003B42B0(int x, int y, int width)
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B4338);
 #ifdef SKIP_ASM
+// 76.62%: same operations, register choice differs; see docs/problematic_functions.md.
 int func_003B4338(int x, int y, int width)
 {
-    int lo = ((x & 0x70) >> 1) + ((x & 7) ^ ((y & 2) << 1) ^ (y & 4));
     int lx = ((x & 8) << 1) + ((y & 2) << 2);
+    int lo = ((x & 0x70) >> 1) + ((x & 7) ^ ((y & 2) << 1) ^ (y & 4));
     y = ((y >> 6) << 5) + (((y & 0x3C) >> 1) + (y & 1));
     x = ((x >> 7) << 6) + lo;
     width = (y * width / 2 + x) << 5;

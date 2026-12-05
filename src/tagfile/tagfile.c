@@ -172,19 +172,21 @@ void _TagFileGetAlignementConstraints(int mode, int* alignment, int* unk)
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCalculatePaddedBufferSize);
 #ifdef SKIP_ASM
-// 93.3%: the + 12 lands after the add, see docs/problematic_functions.md
 unsigned int _TagFileCalculatePaddedBufferSize(unsigned int size, int mode)
 {
     int alignment = 4;
     unsigned int block = 1;
     unsigned int total;
+    unsigned int pad;
 
     _TagFileGetAlignementConstraints(mode, &alignment, (int*)&block);
     total = size + 12;
     if (total < block) {
         return block;
     }
-    return size + (block - total % block) % block + 12;
+    pad = (block - total % block) % block;
+    pad += 12;
+    return size + pad;
 }
 #endif
 
@@ -237,14 +239,14 @@ void _TagFileExtractTag(const TagFileTagT* tag, TagFileQuadT* id, TagFileQuadT* 
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileLocateTag);
 #ifdef SKIP_ASM
-// 95.2%: entry and end swap registers, see docs/problematic_functions.md
 TagFileMapEntryT* _TagFileLocateTag(int id, int index)
 {
     TagFileMapEntryT* entry;
     TagFileMapEntryT* end;
     int found = 0;
 
-    for (entry = _TagFileData->tags, end = entry + _TagFileData->numTags; entry < end; entry++) {
+    end = &_TagFileData->tags[_TagFileData->numTags];
+    for (entry = _TagFileData->tags; entry < end; entry++) {
         if (id == entry->id) {
             if (index == found) {
                 return entry;
@@ -258,14 +260,14 @@ TagFileMapEntryT* _TagFileLocateTag(int id, int index)
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileUpdateTag);
 #ifdef SKIP_ASM
-// 95.2%: entry and end swap registers (as in _TagFileLocateTag), see docs/problematic_functions.md
 void _TagFileUpdateTag(int id, int index, const int* value)
 {
     TagFileMapEntryT* entry;
     TagFileMapEntryT* end;
     int found = 0;
 
-    for (entry = _TagFileData->tags, end = entry + _TagFileData->numTags; entry < end; entry++) {
+    end = &_TagFileData->tags[_TagFileData->numTags];
+    for (entry = _TagFileData->tags; entry < end; entry++) {
         if (id == entry->id) {
             if (index == found) {
                 entry->unk0C = *value;
@@ -335,7 +337,6 @@ failed:
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCalculateFileID);
 #ifdef SKIP_ASM
-// 93.9%: v0/v1 swap in the final copy, see docs/problematic_functions.md
 void _TagFileCalculateFileID(TagFileQuadT* fileID)
 {
     TagFileChecksumT* checksum;
@@ -346,7 +347,7 @@ void _TagFileCalculateFileID(TagFileQuadT* fileID)
         return;
     }
     _TagFileCalculateChecksum(_TagFileData->tags, size, &checksum);
-    *fileID = *checksum->value;
+    memcpy(fileID, checksum->value, sizeof(*fileID));
 }
 #endif
 
@@ -442,12 +443,12 @@ int _TagFileParseTag(void)
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileSkipData);
 #ifdef SKIP_ASM
-// 96.8%: the beq operands are swapped, see docs/problematic_functions.md
 int _TagFileSkipData(void)
 {
     int id;
     unsigned int size = 0;
     int error;
+    unsigned int offset;
 
     _TagFileData->unk78 = 11;
     error = _TagFileDecrypt(_TagFileData->buffer, 12);
@@ -456,7 +457,8 @@ int _TagFileSkipData(void)
     }
     _TagFileExtractTag((const TagFileTagT*)_TagFileData->buffer, (TagFileQuadT*)&id, (TagFileQuadT*)&size,
                        (TagFileQuadT*)&_TagFileData->tagUnk08);
-    if (_TagFileAddTagToMap(id, size, &_TagFileData->tagUnk08) == _TagFileData->dataEnd) {
+    offset = _TagFileAddTagToMap(id, size, &_TagFileData->tagUnk08);
+    if (_TagFileData->dataEnd == offset) {
         return 5;
     }
     return _TagFileConvertSFIOError(SFIOSeekStart((const SFIOFileT*)_TagFileData, _TagFileData->dataEnd, 0));
@@ -760,7 +762,6 @@ int TagFileReadStart(const TagFileT* file, int id, int index, void* data, unsign
 
 INCLUDE_ASM("tagfile/tagfile", TagFileGetNumber);
 #ifdef SKIP_ASM
-// 96.8%: v0/v1 swap in the loop setup, see docs/problematic_functions.md
 int TagFileGetNumber(TagFileT* file, int id, int* count)
 {
     TagFileMapEntryT* entry;
@@ -776,7 +777,8 @@ int TagFileGetNumber(TagFileT* file, int id, int* count)
         return 4;
     }
     *count = 0;
-    for (entry = _TagFileData->tags, end = entry + _TagFileData->numTags; entry < end; entry++) {
+    end = &_TagFileData->tags[_TagFileData->numTags];
+    for (entry = _TagFileData->tags; entry < end; entry++) {
         if (id == entry->id) {
             (*count)++;
         }

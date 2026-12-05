@@ -33,7 +33,6 @@ void REAL_exit(void)
 
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_addexit);
 #ifdef SKIP_ASM
-// 45.1%: the second loop indexes D_00450C78[i] each pass in retail, see docs/problematic_functions.md
 void REAL_addexit(void (*func)(void))
 {
     int i;
@@ -46,7 +45,7 @@ void REAL_addexit(void (*func)(void))
     for (i = 0; i < 64; i++) {
         if (D_00450C78[i] == 0) {
             D_00450C78[i] = func;
-            return;
+            break;
         }
     }
 }

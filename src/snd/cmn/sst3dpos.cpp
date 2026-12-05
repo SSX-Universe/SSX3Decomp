@@ -4,6 +4,7 @@
 INCLUDE_ASM("snd/cmn/sst3dpos", SNDSTRM_setazimuth);
 #ifdef SKIP_ASM
 // Places a stream in 3D: keeps the azimuth and elevation and passes them on to its voice.
+// 76.36%: same instructions, retail uses beql for the bad-handle test; see docs/problematic_functions.md.
 int SNDSTRM_setazimuth(int handle, int azimuth, int elevation)
 {
     tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);

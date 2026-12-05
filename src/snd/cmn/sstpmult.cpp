@@ -10,9 +10,7 @@ int SNDSTRM_pitchmult(int handle, int pitch)
     if (stream == 0) {
         return -8;
     }
-    if (pitch > 0x4000) {
-        pitch = 0x4000;
-    }
+    pitch = pitch > 0x4000 ? 0x4000 : pitch;
     stream->Unknown0F8 = pitch;
     SNDpitchmult(stream->Unknown04, pitch);
     return 0;
