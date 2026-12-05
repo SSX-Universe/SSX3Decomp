@@ -86,9 +86,10 @@ static __inline__ unsigned short* UnkBank_findRecord(UnkBank* b, unsigned int id
 extern int D_004A4820;                 /* gp+0x1730: SN114LIB_INIT_MAGIC once initialised */
 extern UnkSlot_004A4824** D_004A4824;  /* gp+0x1734: slot table */
 extern int D_004A4828;                 /* gp+0x1738: slot count */
-extern void (*D_004A482C)();           /* gp+0x173C: callback, set to func_003D76F0 */
+extern void (*D_004A482C)(int first, int count, ...); /* gp+0x173C: callback, set to func_003D76F0 */
 extern int D_004A4834;                 /* gp+0x1744 */
 extern int D_004A4838;                 /* gp+0x1748 */
+extern int D_004A484C;                 /* gp+0x175C: re-entry guard */
 
 extern int D_0044FF90[];
 extern int D_0044FF9C[];
@@ -100,10 +101,15 @@ void func_003D6D40(void);
 void func_003D6F80(UnkSlot_004A4824* slot);
 void func_003D7038(UnkSlot_004A4824* slot);
 void func_003D71D8(void);
-void func_003D76F0();
+void func_003D76F0(int first, int count, ...);
 void func_003D8278(void);
 void func_003D9A40(void);
 void func_003DA3C0(int a);
+void func_003D7C38(unsigned int index);
+int func_003D7EC8(int a);
+int func_003D9BD8(int a);
+int func_003DA3F0(int a);
+int func_003DA418(unsigned int a);
 void func_003DB790(int a);
 
 #endif
