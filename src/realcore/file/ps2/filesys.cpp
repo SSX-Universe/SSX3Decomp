@@ -256,6 +256,33 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_open);
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_close);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_read);
+#ifdef SKIP_ASM
+FILEOPERATION_def* reserveop();
+// Reports a failed operation (PSP name and signature).
+void iFILE_perror(FILEOPERATION_def* fop);
+
+// Queues a read of size bytes at offset, cut short at the end of the file.
+int FILESYS_read(int handle, int offset, void* data, int size, int priority, void* userdata)
+{
+    FILEOPERATION_def* fop = reserveop();
+    fop->op.sep.type = FOPTYPE_read;
+    fop->userdata = userdata;
+    fop->priority = priority;
+    if (handle == 0) {
+        fop->error = 6;
+        iFILE_perror(fop);
+    }
+    fop->handle = (HANDLE_def*)handle;
+    if (fop->handle->length < offset + size) {
+        size = fop->handle->length - offset;
+    }
+    fop->amount = size;
+    fop->data = data;
+    fop->value = offset;
+    iFILESYS_ExecCommand(fop);
+    return fop->op.id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_write);
 
