@@ -17,6 +17,8 @@ public:
     void CountReset(int count);
     void Enable();
     void Disable();
+    // Counts the slot down and runs its callback on controller when it reaches zero (PSP name and signature).
+    void Update(cController* controller);
 
     /* 0x00 */ int mEnabled;
     /* 0x04 */ int mCountReset;
@@ -38,6 +40,7 @@ public:
     ~cMonitor();
     virtual void MONITOR_Update(); // the vtable's one new slot (0x483BA8)
     void MONITOR_BeginMonitoring();
+    int MONITOR_Paused() { return mPaused; } // PSP name; a July 17 linkonce, so inline
     // The index of the nth free callback slot, or -1.
     int func_002ADC30(int nth);
     // Frees every slot that would call callback.
