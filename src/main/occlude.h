@@ -2,12 +2,21 @@
 #define MAIN_OCCLUDE_H
 
 #include "common.h"
+#include "vu0micro.h"
 
 // A vis curtain in the occlusion manager's list. The PSP record holds geometry in front of these.
 struct tVisCurtainRecord {
-    /* 0x00 */ char Unknown00[0xBC];
+    /* 0x00 */ char Unknown00[0x50];
+    /* 0x50 */ t4Vector Unknown50[5]; // the planes the VU0 sphere test (micro subroutine 0x828) reads
+    /* 0xA0 */ char UnknownA0[0x1C];
     /* 0xBC */ tVisCurtainRecord* m_pNext;
     /* 0xC0 */ tVisCurtainRecord* m_pPrev;
+};
+
+// A curtain in view and its distance (PSP name and layout). Size 0x8.
+struct tVisInView {
+    /* 0x0 */ tVisCurtainRecord* pVis;
+    /* 0x4 */ float fDist;
 };
 
 // Occlusion by vis curtains. Only the members used by decompiled code are declared.
@@ -19,12 +28,30 @@ public:
     void addVisCurtain(tVisCurtainRecord* pRecord);
     void removeVisCurtain(tVisCurtainRecord* pRecord);
 
+    // PSP names; inline on the PS2.
+    unsigned int getVisMask() { return m_uiVisMask; }
+    // Whether the vis curtain hides the sphere (VU0 micro subroutine 0x828).
+    bool isSphereOccluded(const t4Vector& sphere, tVisCurtainRecord* pVis)
+    {
+        return vu0Micro828(pVis->Unknown50, sphere) == 1;
+    }
+    // Whether any active curtain in visMask hides the sphere.
+    bool isSphereOccluded(const t4Vector& sphere, unsigned int visMask)
+    {
+        for (int i = 0; i < m_iNumActive; i++) {
+            if ((visMask & (1 << i)) && isSphereOccluded(sphere, m_InView[i].pVis)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /* 0x000 */ tVisCurtainRecord* m_pPlanes;
     /* 0x004 */ int m_iNumPlanes;
-    /* 0x008 */ char Unknown008[0x100]; // m_InView[32]
+    /* 0x008 */ tVisInView m_InView[32];
     /* 0x108 */ int m_iNumInView;
     /* 0x10C */ int m_iNumActive;
-    /* 0x110 */ char Unknown110[0x4]; // size 0x114 (cGame::load allocates it)
+    /* 0x110 */ unsigned int m_uiVisMask; // size 0x114 (cGame::load allocates it)
 };
 
 #endif /* MAIN_OCCLUDE_H */
