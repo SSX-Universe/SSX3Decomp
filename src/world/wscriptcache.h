@@ -20,7 +20,7 @@ struct tScriptFileHeader {
     /* 0x14 */ const tWScriptGlobalData* Unknown14; // the global script data (getGlobalScripts)
     /* 0x18 */ char Unknown18[0x20 - 0x18];
     /* 0x20 */ int NumMissionScriptData; // PSP name (tScriptFileHeader)
-    /* 0x24 */ char Unknown24[0x28 - 0x24];
+    /* 0x24 */ const tWScriptMissionData* Unknown24; // the mission script data (getMissionScripts)
     /* 0x28 */ int NumProcessScriptData; // PSP name (tScriptFileHeader)
     /* 0x2C */ const struct tWScriptProcessData* Unknown2C; // the process script data (getProcessScripts)
     /* 0x30 */ char Unknown30[0x38 - 0x30];
