@@ -177,7 +177,9 @@ UNIT_CFLAGS = {"src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " 
                # unpacksizez: same inlined getm read (lbu 0x2(a2) direct, the rest through a kept src+2 pointer)
                "src/realcore/codec/cmn/unpack.cpp": " -fno-force-addr",
                # FILEDEV_init: realcore file code split out to _UnknownLib; reaches its globals by lui/%lo like realcore
-               "src/_UnknownLib/func_003E3020.cpp": " -G0"}
+               "src/_UnknownLib/func_003E3020.cpp": " -G0",
+               # SNDSYS_getopts: snd library code split out to _UnknownLib (src/snd/ is -G0); its flags are lui/%lo
+               "src/_UnknownLib/func_003B4DD8.cpp": " -G0"}
 
 
 def unit_cflags(src_paths) -> str:

@@ -4369,7 +4369,7 @@ segments:
       - [0x2b59b0, c, _UnknownLib/func_003B49B0]  # needs to be sorted
       - [0x2b59d0, cpp, _UnknownLib/REF_decode]  # needs to be sorted
       - [0x2b5d00, cpp, realcore/codec/cmn/refsize]
-      - [0x2b5dd8, c, _UnknownLib/func_003B4DD8]  # needs to be sorted
+      - [0x2b5dd8, cpp, _UnknownLib/func_003B4DD8]  # needs to be sorted
       - [0x2b5fc0, cpp, _UnknownLib/func_003B4FC0]  # needs to be sorted
       - [0x2b6158, cpp, _UnknownLib/func_003B5158]  # needs to be sorted
       - [0x2b6320, cpp, snd/cmn/ssysinit]

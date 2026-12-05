@@ -71,7 +71,7 @@ struct SNDSYSOPTS {
 extern "C" {
 #endif
 
-// Fills options with the defaults; SNDSYSI_init stops when the result is negative.
+// Copies the current options out (setting the defaults on the first call); returns the output capabilities.
 int SNDSYS_getopts(struct SNDSYSOPTS* options);
 // Applies the options; returns 0.
 int SNDSYS_setopts(struct SNDSYSOPTS* options);
