@@ -185,6 +185,7 @@ public:
     }
     static void set(tPauseState state);
     static bool isPaused(unsigned int mask) { return (Flags & mask) != 0; }
+    static bool isActive(unsigned int mask) { return (Flags & mask) == 0; } // PSP name
     static void push(tPauseState state)
     {
         StackIdx++;
