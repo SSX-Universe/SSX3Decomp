@@ -202,7 +202,8 @@ INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Update__9cAsyncSys);
 #ifdef SKIP_ASM
 // Polls the running load. When it has finished, the file is handed to the sound library as a bank and to the
 // user, the request leaves the queues and the next load starts. A failed status cancels the request.
-// ASYNCFILE_getstatus: 0 still loading, 1 done, anything else failed.
+// ASYNCFILE_getstatus: 0 still loading, 1 done, anything else failed. Each memory type has its own status switch
+// and queue-pop tail (PSP); the compiler merges the two tails. The case -1 label is needed for retail's <= 0 test.
 void cAsyncSys::ASYNCSYS_Update()
 {
     if (!mBusy) {
@@ -211,80 +212,81 @@ void cAsyncSys::ASYNCSYS_Update()
     switch (mMemType.Peek()) {
     case 0:
     case 2:
-        {
-            int status = ASYNCFILE_getstatus(mHandle);
-            if (status == 0) {
-                return;
-            }
-            if (status <= 0) {
-                DoCancel(false);
-                return;
-            }
-            if (status != 1) {
-                DoCancel(false);
-                return;
-            }
-            void* pBuffer = 0;
-            int size = 0;
-            ASYNCFILE_release(mHandle, &pBuffer, &size);
-            if (size > 0) {
-                if (SNDbankadd(&mHandle, pBuffer) != 7) {
-                    SNDbankremove(mHandle);
-                    void* pMainMem = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), size, mMainMemFlags.Peek());
-                    MEM_copy(pMainMem, pBuffer, size);
-                    SNDbankadd(&mHandle, pMainMem);
-                    ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
-                                            mFilename[mFilenameIndex.Peek()], pMainMem, size);
+        switch (ASYNCFILE_getstatus(mHandle)) {
+        case 0:
+            break;
+        case 1:
+            {
+                void* pBuffer = 0;
+                int size = 0;
+                ASYNCFILE_release(mHandle, &pBuffer, &size);
+                if (size > 0) {
+                    if (SNDbankadd(&mHandle, pBuffer) != 7) {
+                        SNDbankremove(mHandle);
+                        void* pMainMem = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), size, mMainMemFlags.Peek());
+                        MEM_copy(pMainMem, pBuffer, size);
+                        SNDbankadd(&mHandle, pMainMem);
+                        ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
+                                                mFilename[mFilenameIndex.Peek()], pMainMem, size);
+                    } else {
+                        // Only part of the bank has to stay in main memory: copy that part.
+                        int keepSize = func_003B6528(mHandle);
+                        void* pMainMem =
+                            ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), keepSize, mMainMemFlags.Peek());
+                        SNDbankheadercopy(pMainMem, mHandle);
+                        ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
+                                                mFilename[mFilenameIndex.Peek()], pMainMem, keepSize);
+                    }
                 } else {
-                    // Only part of the bank has to stay in main memory: copy that part.
-                    int keepSize = func_003B6528(mHandle);
-                    void* pMainMem = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), keepSize, mMainMemFlags.Peek());
-                    SNDbankheadercopy(pMainMem, mHandle);
-                    ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
-                                            mFilename[mFilenameIndex.Peek()], pMainMem, keepSize);
+                    ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), -1, keAsyncSysEndState_Error,
+                                            mFilename[mFilenameIndex.Peek()], 0, 0);
                 }
-            } else {
-                ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), -1, keAsyncSysEndState_Error,
-                                        mFilename[mFilenameIndex.Peek()], 0, 0);
+                mBusy = 0;
+                mUserHandle.Pop();
+                mFilenameIndex.Pop();
+                mMemType.Pop();
+                mMainMemFlags.Pop();
+                ASYNCSYS_StartLoad();
             }
+            break;
+        case -1:
+        default:
+            DoCancel(false);
+            break;
         }
         break;
     case 1:
-        {
-            int status = ASYNCFILE_getstatus(mHandle);
-            if (status == 0) {
-                return;
+        switch (ASYNCFILE_getstatus(mHandle)) {
+        case 0:
+            break;
+        case 1:
+            {
+                void* pBuffer = 0;
+                int size = 0;
+                ASYNCFILE_release(mHandle, &pBuffer, &size);
+                if (size > 0) {
+                    SNDbankadd(&mHandle, pBuffer);
+                    ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
+                                            mFilename[mFilenameIndex.Peek()], pBuffer, size);
+                } else {
+                    ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), -1, keAsyncSysEndState_Error,
+                                            mFilename[mFilenameIndex.Peek()], pBuffer, 0);
+                }
+                mBusy = 0;
+                mUserHandle.Pop();
+                mFilenameIndex.Pop();
+                mMemType.Pop();
+                mMainMemFlags.Pop();
+                ASYNCSYS_StartLoad();
             }
-            if (status <= 0) {
-                DoCancel(false);
-                return;
-            }
-            if (status != 1) {
-                DoCancel(false);
-                return;
-            }
-            void* pBuffer = 0;
-            int size = 0;
-            ASYNCFILE_release(mHandle, &pBuffer, &size);
-            if (size > 0) {
-                SNDbankadd(&mHandle, pBuffer);
-                ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
-                                        mFilename[mFilenameIndex.Peek()], pBuffer, size);
-            } else {
-                ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), -1, keAsyncSysEndState_Error,
-                                        mFilename[mFilenameIndex.Peek()], pBuffer, 0);
-            }
+            break;
+        case -1:
+        default:
+            DoCancel(false);
+            break;
         }
         break;
-    default:
-        return;
     }
-    mBusy = 0;
-    mUserHandle.Pop();
-    mFilenameIndex.Pop();
-    mMemType.Pop();
-    mMainMemFlags.Pop();
-    ASYNCSYS_StartLoad();
 }
 #endif
 
