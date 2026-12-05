@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,025 | 66.36% |
-| Partial | 446 | 2.95% |
-| Not started | 4,635 | 30.68% |
+| Matching | 10,029 | 66.39% |
+| Partial | 447 | 2.96% |
+| Not started | 4,630 | 30.65% |
 | **Total** | **15,106** | |
 
-Code matched: 1,778,504 of 3,333,236 bytes (53.36%).
+Code matched: 1,780,472 of 3,333,236 bytes (53.42%).
 
 ## Per-file summary
 
@@ -82,10 +82,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
-| `sound/speechsys` | 38 | 3 | 2 | 43 |
+| `sound/speechsys` | 38 | 4 | 1 | 43 |
 | `tagfile/tagfile` | 34 | 7 | 0 | 41 |
 | `visualfx/avalanche` | 38 | 3 | 0 | 41 |
-| `world/worldcache` | 39 | 2 | 0 | 41 |
+| `world/worldcache` | 40 | 1 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `be/beintnewrace` | 39 | 1 | 0 | 40 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
@@ -338,6 +338,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
+| `snd/cmn/spktplay` | 4 | 1 | 4 | 9 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
@@ -364,7 +365,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/systask` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 2 | 6 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
-| `snd/cmn/spktplay` | 4 | 0 | 5 | 9 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
 | `util/localefile` | 3 | 1 | 0 | 4 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
@@ -887,6 +887,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/free_003204D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_003204E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_00320500` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00100348` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00100610` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001009E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00112588` | 1 | 0 | 0 | 1 |
@@ -1507,6 +1508,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E570` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002A9988` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB828` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AB8E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ADDE0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
@@ -1984,6 +1986,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B1270` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2360` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2380` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B4DD8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B4FC0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5158` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003B5440` | 1 | 0 | 0 | 1 |
@@ -6375,7 +6378,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00100348`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cComputer::calcTurn(t4Vector const &)` | Matching | 99.40% | 712 |
 
 ### `_Unknown/func_00100610`
 
@@ -15719,7 +15726,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002AB828`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMonitorInstance::Update(cController *)` | Matching | 100.00% | 192 |
 
 ### `_Unknown/func_002AB8E8`
 
@@ -24443,7 +24454,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B4DD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSYS_getopts` | Matching | 99.18% | 488 |
 
 ### `_UnknownLib/func_003B4FC0`
 
@@ -37719,7 +37734,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/spktplay`
 
-4 matching, 0 partial, 5 not started (9 total)
+4 matching, 1 partial, 4 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37727,6 +37742,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003C6CC0` | Matching | 100.00% | 32 |
 | `SNDPKTPLAY_stop` | Matching | 97.83% | 184 |
 | `func_003C6C98` | Matching | 90.00% | 40 |
+| `SNDPKTPLAY_create` | Partial | 88.03% | 320 |
 
 ### `snd/cmn/splysdef`
 
@@ -38309,7 +38325,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/speechsys`
 
-38 matching, 3 partial, 2 not started (43 total)
+38 matching, 4 partial, 1 not started (43 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38331,6 +38347,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechSys::func_002B1268(cMonitorInstance *)` | Matching | 99.70% | 224 |
 | `cSpeechSys::~cSpeechSys(void)` | Matching | 99.49% | 400 |
 | `cSpeechInstance::func_002B0088(int, int, int)` | Matching | 99.45% | 520 |
+| `cSpeechInstance::func_002B04D8(int)` | Partial | 99.12% | 744 |
 | `func_002B03B8(const char*)` | Matching | 98.61% | 288 |
 | `cSpeechInstance::func_002AFD40(int, char *, int, int)` | Partial | 98.33% | 840 |
 | `cSpeechSys::func_002B1348(cMonitorInstance *)` | Partial | 98.32% | 224 |
@@ -38387,7 +38404,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::ResumeAudio` | Matching | 100.00% | 96 |
 | `cSSXAudio::GetCharacterLevel(cRider *)` | Matching | 100.00% | 128 |
 | `cSSXAudio::ReactToWPMixEvent(cRider *, tWPInGameData *)` | Matching | 100.00% | 112 |
-| `cSSXAudio::func_002854F8(int, char const *, int, t4Vector *, int, void *, int, float, int)` | Matching | 100.00% | 1080 |
+| `cSSXAudio::func_002854F8(int, char const *, int, t4Vector *, int, void *, float, int, int)` | Matching | 100.00% | 1080 |
 | `cSSXAudio::func_00289520(char const *)` | Matching | 99.99% | 304 |
 | `cSSXAudio::InGameInit` | Matching | 99.98% | 664 |
 | `cSSXAudio::StartEvent` | Matching | 99.97% | 128 |
@@ -40155,7 +40172,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldcache`
 
-39 matching, 2 partial, 0 not started (41 total)
+40 matching, 1 partial, 0 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -40177,8 +40194,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldCacheTable::cWorldCacheTable(short *)` | Matching | 99.84% | 248 |
 | `cWorldBlockAllocator::init(unsigned int, unsigned int)` | Matching | 99.73% | 296 |
 | `cWorldMemoryMan::activateSectionMem(unsigned int, eWorldBlockMemType)` | Matching | 99.69% | 128 |
+| `cWorldCache::addBxStreamDataTest(unsigned int, eBxStreamDataType, tResourceID, unsigned int)` | Matching | 99.65% | 576 |
 | `cWorldCache::init(char const *, nash::Nash *)` | Matching | 99.59% | 488 |
-| `cWorldCache::addBxStreamDataTest(unsigned int, eBxStreamDataType, tResourceID, unsigned int)` | Partial | 99.58% | 576 |
 | `cWorldCache::addBxStreamDataSubmit(unsigned int, eBxStreamDataType, tResourceID, char *)` | Matching | 98.80% | 336 |
 | `cWorldCache::resetPageMap` | Matching | 98.43% | 280 |
 | `cWorldCache::purge` | Matching | 98.39% | 248 |
@@ -40194,7 +40211,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cHullPage::~cHullPage(void)` | Matching | 95.45% | 88 |
 | `cHullPage::cHullPage(tBxBSPHull const *)` | Matching | 95.00% | 88 |
 | `cSectionBlockAllocator::~cSectionBlockAllocator(void)` | Matching | 94.44% | 72 |
-| `cWorldCache::removeBxStreamData(unsigned int, eBxStreamDataType, tResourceID)` | Partial | 92.48% | 240 |
+| `cWorldCache::removeBxStreamData(unsigned int, eBxStreamDataType, tResourceID)` | Partial | 92.65% | 240 |
 | `cWorldCache::flushPage(unsigned int)` | Matching | 91.58% | 48 |
 | `cSectionBlockAllocator::cSectionBlockAllocator(cWorldBlockAllocator *, unsigned int)` | Matching | 87.50% | 32 |
 | `cWorldCache::isPageLoaded(unsigned int)` | Matching | 87.50% | 32 |
