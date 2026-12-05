@@ -2,15 +2,19 @@
 #define NETGAMEUTIL_H
 
 // DirtySock game-connection library (C).
-struct NetGameUtilRefT;
-struct NetGameLinkRefT;
+typedef struct NetGameUtilRefT NetGameUtilRefT;
+typedef struct NetGameLinkRefT NetGameLinkRefT;
 
+#ifdef __cplusplus
 extern "C" {
-NetGameUtilRefT* NetGameUtilCreate();
+#endif
+NetGameUtilRefT* NetGameUtilCreate(void);
 int NetGameUtilConnect(NetGameUtilRefT* ref, int flags, const char* address);
 void NetGameUtilDestroy(NetGameUtilRefT* ref);
 // DirtySock's game link (netgamelink); declared here until it has its own header.
 void NetGameLinkDestroy(NetGameLinkRefT* ref);
+#ifdef __cplusplus
 }
+#endif
 
 #endif /* NETGAMEUTIL_H */
