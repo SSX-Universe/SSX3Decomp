@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,950 | 65.86% |
-| Partial | 439 | 2.91% |
-| Not started | 4,718 | 31.23% |
+| Matching | 9,957 | 65.91% |
+| Partial | 437 | 2.89% |
+| Not started | 4,713 | 31.20% |
 | **Total** | **15,107** | |
 
-Code matched: 1,758,304 of 3,333,484 bytes (52.75%).
+Code matched: 1,760,032 of 3,333,484 bytes (52.80%).
 
 ## Per-file summary
 
@@ -219,6 +219,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
 | `visualfx/lensfx` | 8 | 4 | 1 | 13 |
+| `worldpainter/quadtree` | 10 | 2 | 0 | 12 |
 | `ai/ridercontrol` | 8 | 3 | 0 | 11 |
 | `camera/script/scriptalgorithms` | 11 | 0 | 0 | 11 |
 | `fe/fereal` | 10 | 1 | 1 | 12 |
@@ -234,7 +235,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `visualfx/worldlightman` | 9 | 2 | 1 | 12 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
-| `worldpainter/quadtree` | 9 | 2 | 1 | 12 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
 | `animation/animdatabase` | 10 | 0 | 0 | 10 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -376,7 +376,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
-| `realcore/codec/cmn/unpack` | 1 | 2 | 0 | 3 |
+| `realcore/codec/cmn/unpack` | 2 | 1 | 0 | 3 |
 | `realcore/system/cmn/realexit` | 2 | 1 | 0 | 3 |
 | `realcore/system/cmn/systask` | 3 | 0 | 1 | 4 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
@@ -406,6 +406,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/std/cmn/strconv` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/timer` | 2 | 0 | 0 | 2 |
+| `realcore/system/ps2/threads` | 2 | 0 | 1 | 3 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
@@ -462,6 +463,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/MEM_allocaligna` | 1 | 0 | 0 | 1 |
 | `_Unknown/MEM_print` | 1 | 0 | 0 | 1 |
 | `_Unknown/MEM_printclass` | 1 | 0 | 0 | 1 |
+| `_Unknown/MEM_printclassf` | 1 | 0 | 0 | 1 |
 | `_Unknown/MakeDeadFadeFunc` | 1 | 0 | 0 | 1 |
 | `_Unknown/MakeDeadFunc` | 1 | 0 | 0 | 1 |
 | `_Unknown/MakeDebounceFunc` | 1 | 0 | 0 | 1 |
@@ -1965,6 +1967,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B5880` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5C40` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B78D8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003BA6E8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC570` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC910` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C36A8` | 1 | 0 | 0 | 1 |
@@ -2186,7 +2189,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memfill` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memmove` | 1 | 0 | 0 | 1 |
-| `realcore/system/ps2/threads` | 1 | 0 | 2 | 3 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
@@ -2203,12 +2205,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/smidi` | 1 | 0 | 12 | 13 |
 | `snd/cmn/smidptch` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
+| `snd/cmn/spitch` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqavol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqres` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sst3dpos` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
-| `snd/cmn/sstpmult` | 0 | 1 | 0 | 1 |
+| `snd/cmn/sstpmult` | 1 | 0 | 0 | 1 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
@@ -2662,7 +2665,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/MEM_printclassf`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_printclassf` | Matching | 98.49% | 568 |
 
 ### `_Unknown/MakeDeadFadeFunc`
 
@@ -24622,7 +24629,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003BA6E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDVOICEI_get(int)` | Matching | 100.00% | 88 |
 
 ### `_UnknownLib/func_003BA740`
 
@@ -35589,11 +35600,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/codec/cmn/unpack`
 
-1 matching, 2 partial, 0 not started (3 total)
+2 matching, 1 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `unpacksizez` | Partial | 95.10% | 408 |
+| `unpacksizez` | Matching | 100.00% | 408 |
 | `unpack` | Matching | 87.50% | 32 |
 | `unpackz` | Partial | 82.37% | 184 |
 
@@ -35845,10 +35856,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/ps2/threads`
 
-1 matching, 0 partial, 2 not started (3 total)
+2 matching, 0 partial, 1 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `THREAD_yield` | Matching | 100.00% | 168 |
 | `THREAD_iscurrent` | Matching | 95.45% | 88 |
 
 ### `render/2drender`
@@ -37444,7 +37456,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/spitch`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDpitchmult` | Matching | 97.62% | 168 |
 
 ### `snd/cmn/spktplay`
 
@@ -37532,11 +37548,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sstpmult`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSTRM_pitchmult` | Partial | 86.36% | 88 |
+| `SNDSTRM_pitchmult` | Matching | 95.45% | 88 |
 
 ### `snd/cmn/sstrstat`
 
@@ -39967,13 +39983,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/quadtree`
 
-9 matching, 2 partial, 1 not started (12 total)
+10 matching, 2 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cQuadTree::resolve` | Matching | 100.00% | 16 |
 | `cQuadTree::getLeaf(float, float) const` | Matching | 100.00% | 208 |
 | `cQuadTree::exportTree(char **, int *, void *, float (*)(float, void *), unsigned int (*)(unsigned int, void *), unsigned short (*)(unsigned short, void *)) const` | Matching | 100.00% | 736 |
+| `cQuadTree::exportNode(tQuadTreeNode *, int &, int *, tQuadTreeNode const *) const` | Matching | 100.00% | 240 |
 | `cQuadTree::func_002C1A00(tQuadTreeNode *, unsigned short, unsigned short, int, unsigned int, void *)` | Matching | 99.45% | 728 |
 | `cQuadTree::func_002C1950(float, float, float, unsigned int, void *)` | Matching | 97.73% | 176 |
 | `cQuadTree::cQuadTree(unsigned int, void *, float, float, float)` | Matching | 97.37% | 152 |
