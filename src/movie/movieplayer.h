@@ -81,6 +81,7 @@ struct DECODER {
 
     void ReleaseFrame(FRAME* frame);
     CODEC_IDATA* GetCodecIData();
+    bool HasCodec(); // whether m_codec is set
 
     /* 0x00 */ CHUNK* m_FirstChunk;
     /* 0x04 */ CODEC_IDATA m_IData;
