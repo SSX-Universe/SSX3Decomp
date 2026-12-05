@@ -31,10 +31,10 @@ void NetGameUtilDestroy(NetGameUtilRefT* ref)
 }
 #endif
 
-INCLUDE_ASM("netgame/netgameutil", func_003E6ED8);
+INCLUDE_ASM("netgame/netgameutil", NetGameUtilReset);
 #ifdef SKIP_ASM
-// The 'rset' command (DirtySock's NetGameUtilReset by its tag; no symbol source names it yet).
-void func_003E6ED8(NetGameUtilRefT* ref)
+// The 'rset' command (named from the PSP map, netgameutil.o).
+void NetGameUtilReset(NetGameUtilRefT* ref)
 {
     char call[0x10];
 

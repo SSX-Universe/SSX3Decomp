@@ -11,6 +11,7 @@ extern "C" {
 NetGameUtilRefT* NetGameUtilCreate(void);
 int NetGameUtilConnect(NetGameUtilRefT* ref, int flags, const char* address);
 void NetGameUtilDestroy(NetGameUtilRefT* ref);
+void NetGameUtilReset(NetGameUtilRefT* ref);
 // DirtySock's game link (netgamelink); declared here until it has its own header.
 void NetGameLinkDestroy(NetGameLinkRefT* ref);
 #ifdef __cplusplus
