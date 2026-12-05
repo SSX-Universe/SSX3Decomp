@@ -11,8 +11,8 @@ typedef struct ChecksumCRC32DataT {
 } ChecksumCRC32DataT;
 
 extern ChecksumCRC32DataT _ChecksumCRC32_Data;
-extern const char D_00497508[];
-extern unsigned int D_004A5B1C; // the final checksum _ChecksumCRC32_Stop hands out (unnamed small global) // the checksum type's description (ChecksumCRC32QueryType)
+extern const char D_00497508[]; // the checksum type's description (ChecksumCRC32QueryType)
+extern unsigned int D_004A5B1C; // the final checksum _ChecksumCRC32_Stop hands out (unnamed small global)
 
 unsigned int _ChecksumCRC32_Calculate(unsigned int value);
 void _ChecksumCRC32_CreateLookupTable(unsigned int* table);
