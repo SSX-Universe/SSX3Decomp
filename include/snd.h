@@ -119,7 +119,7 @@ int SNDSTRM_overhead(int taps, int channels);
 void SND3dpos(int handle, int azimuth, int elevation);
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDvol(int handle, int volume);
-void SNDpitchmult(int handle, int pitch);
+int SNDpitchmult(int handle, int pitch); // returns the voice, 0 if the pitch is unchanged, or negative if it isn't playing
 int SNDstop(int handle); // stops a bank sound; returns its voice, or negative if it isn't playing
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
 int func_003B6820(int bank, int patch, SNDPLAYOPTS* opts);
@@ -199,6 +199,8 @@ int SNDPKTPLAYI_overhead(int channels);
 int SNDVOICEI_get(int handle); // the voice playing a handle, negative once the sound has finished (SNDover)
 int iSNDpatchkey(int voice, int* key); // steps key through the voice's keys; 0 when there are no more
 void SNDPLATFORM_stop(int key);
+void iSNDcalcpitch(int key);
+void SNDPLATFORM_setpitch(int key);
 // MIDI sequences: the slot index of a sequence handle, or -8 when the handle is invalid (PSP name and signature).
 int SNDI_midigetseqindex(int handle);
 int SNDPLATFORM_packetoverhead();
@@ -217,7 +219,7 @@ struct SNDGLOBALSTATE {
     /* 0x180 */ char Unknown180[0x4];
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
     /* 0x19C */ char Unknown19C[0x54];
-    /* 0x1F0 */ struct CHANPUB* chan; // PSP name
+    /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
 };
 extern SNDGLOBALSTATE D_0050A8E8;
@@ -228,7 +230,9 @@ struct CHANPUB {
     /* 0x00 */ int handle; // PSP name; negative when the channel is free
     /* 0x04 */ char Unknown04[0x65];
     /* 0x69 */ signed char Unknown69; // SNDmastervol updates the channels where this is 1
-    /* 0x6A */ char Unknown6A[0x22];
+    /* 0x6A */ char Unknown6A[0x1E];
+    /* 0x88 */ unsigned short progpitch; // PSP name (PSP offset 0x8C)
+    /* 0x8A */ unsigned short Unknown8A;
 };
 
 // One loaded bank (PSP type and field name; the PS2 entry is 0x10 bytes).
