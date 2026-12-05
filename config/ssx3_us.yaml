@@ -5077,7 +5077,7 @@ segments:
       - [0x2e3470, c, _UnknownLib/FILE_loadpackat]  # needs to be sorted
       - [0x2e3490, c, _UnknownLib/func_003E2490]  # needs to be sorted
       - [0x2e3500, cpp, realcore/file/cmn/locatbig]
-      - [0x2e4020, c, _UnknownLib/func_003E3020]  # needs to be sorted
+      - [0x2e4020, cpp, _UnknownLib/func_003E3020]  # needs to be sorted
       - [0x2e4098, c, _UnknownLib/func_003E3098]  # needs to be sorted
       - [0x2e4208, c, _UnknownLib/func_003E3208]  # needs to be sorted
       - [0x2e42f8, c, _UnknownLib/func_003E32F8]  # needs to be sorted
