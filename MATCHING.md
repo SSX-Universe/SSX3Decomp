@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,907 | 65.58% |
-| Partial | 434 | 2.87% |
-| Not started | 4,766 | 31.55% |
+| Matching | 9,911 | 65.61% |
+| Partial | 435 | 2.88% |
+| Not started | 4,761 | 31.52% |
 | **Total** | **15,107** | |
 
-Code matched: 1,749,220 of 3,333,484 bytes (52.47%).
+Code matched: 1,750,028 of 3,333,484 bytes (52.50%).
 
 ## Per-file summary
 
@@ -2062,6 +2062,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_0042E3A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E3D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E418` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6618` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D66C0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D66F0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6748` | 1 | 0 | 0 | 1 |
@@ -2089,8 +2090,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D7038` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D70B0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D7110` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D71D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D72A0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D76F0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D7A50` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D7B98` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D7C38` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D7D58` | 0 | 1 | 0 | 1 |
@@ -2114,6 +2117,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D8540` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8780` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D9A40` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D9AC8` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D9ED0` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA3A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA3C0` | 1 | 0 | 0 | 1 |
@@ -2165,6 +2169,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/fencenode` | 1 | 0 | 8 | 9 |
 | `realcore/std/cmn/strconv` | 1 | 0 | 1 | 2 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
+| `realcore/system/cmn/memmove` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/timer` | 1 | 0 | 1 | 2 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
@@ -27622,7 +27627,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D6618`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6618` | Matching | 97.62% | 168 |
 
 ### `_UnknownLib/sn114lib/func_003D66C0`
 
@@ -27846,7 +27855,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D71D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D71D8` | Matching | 99.96% | 200 |
 
 ### `_UnknownLib/sn114lib/func_003D72A0`
 
@@ -27874,7 +27887,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D7A50`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D7A50` | Matching | 98.78% | 328 |
 
 ### `_UnknownLib/sn114lib/func_003D7B98`
 
@@ -28098,7 +28115,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D9AC8`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D9AC8` | Partial | 92.31% | 272 |
 
 ### `_UnknownLib/sn114lib/func_003D9BD8`
 
@@ -35660,7 +35681,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/memmove`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_move` | Matching | 100.00% | 112 |
 
 ### `realcore/system/cmn/mutex2`
 
