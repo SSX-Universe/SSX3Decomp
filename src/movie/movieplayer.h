@@ -46,6 +46,19 @@ class cGraphicsMan;
 namespace RCMP {
 struct FRAME;
 
+struct CHUNK;
+struct CODEC;
+struct STREAMER;
+
+// How a codec reads its input (PSP DWARF names; size 0x10).
+struct CODEC_IDATA {
+    /* 0x0 */ STREAMER* m_Streamer;
+    /* 0x4 */ void* m_GetDataFunc; // function pointers whose types aren't known
+    /* 0x8 */ void* m_ReleaseDataFunc;
+    /* 0xC */ unsigned int m_MaxFramesOutstanding;
+};
+
+// PSP DWARF names and layout (size 0x1C there; only the members up to m_codec are known).
 struct DECODER {
     // Allocation through the movie library memory callbacks (D_00509430); out of line in the library.
     static void* operator new(unsigned int size);
@@ -58,6 +71,11 @@ struct DECODER {
     static void operator delete[](void* ptr);
 
     void ReleaseFrame(FRAME* frame);
+    CODEC_IDATA* GetCodecIData();
+
+    /* 0x00 */ CHUNK* m_FirstChunk;
+    /* 0x04 */ CODEC_IDATA m_IData;
+    /* 0x14 */ CODEC* m_codec;
 };
 
 class PspAvPlayer {
