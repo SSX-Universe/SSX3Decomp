@@ -1,11 +1,7 @@
 #include "common.h"
+#include "filesys.h"
 #include "mutex.h"
 #include "realmem.h"
-
-// A FILESYS file handle (the name is from the mangled symbol). Size 0x110; its members are not known yet.
-struct HANDLE_def {
-    /* 0x000 */ char Unknown000[0x110];
-};
 
 extern MUTEX D_00519AC4; // guards the FILESYS handle pool
 
