@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,139 | 67.12% |
-| Partial | 347 | 2.30% |
-| Not started | 4,620 | 30.58% |
+| Matching | 10,142 | 67.14% |
+| Partial | 348 | 2.30% |
+| Not started | 4,616 | 30.56% |
 | **Total** | **15,106** | |
 
-Code matched: 1,807,432 of 3,333,236 bytes (54.22%).
+Code matched: 1,809,152 of 3,333,236 bytes (54.28%).
 
 ## Per-file summary
 
@@ -210,6 +210,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
 | `be/beintnetwork` | 11 | 1 | 2 | 14 |
+| `be/beintsavefile` | 11 | 1 | 0 | 12 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `camera/script/scriptalgorithms` | 12 | 0 | 3 | 15 |
 | `fe/felocale` | 12 | 0 | 0 | 12 |
@@ -274,7 +275,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/railslidemotion` | 7 | 1 | 1 | 9 |
 | `ai/player` | 8 | 0 | 2 | 10 |
 | `be/beintcharacter` | 8 | 0 | 0 | 8 |
-| `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `crypt/cryptxor` | 8 | 0 | 0 | 8 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festateriderbio` | 8 | 0 | 0 | 8 |
@@ -29181,7 +29181,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintsavefile`
 
-8 matching, 0 partial, 4 not started (12 total)
+11 matching, 1 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29190,6 +29190,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBESaveInterface::releaseBuffer` | Matching | 99.80% | 40 |
 | `cBESaveInterface::purgeInterface` | Matching | 99.71% | 56 |
 | `cBESaveInterface::getThis` | Matching | 99.30% | 80 |
+| `cBESaveInterface::loadSaveProfile(char *, int)` | Matching | 99.29% | 624 |
+| `cBESaveInterface::generateSaveProfile(int)` | Matching | 99.15% | 600 |
+| `cBESaveInterface::generateSaveGame` | Matching | 99.09% | 496 |
+| `cBESaveInterface::loadSaveGame(char *)` | Partial | 96.94% | 560 |
 | `cBESaveInterface::getReplayBuffer` | Matching | 93.67% | 72 |
 | `cBESaveInterface::getGameReplayBuffer` | Matching | 91.58% | 48 |
 | `cBESaveInterface::releaseReplayBuffer` | Matching | 91.42% | 48 |

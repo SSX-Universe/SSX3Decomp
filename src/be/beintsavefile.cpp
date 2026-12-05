@@ -2,6 +2,21 @@
 #include "bx/memman.h"
 #include "be/beintsavefile.h"
 #include "be/be.h"
+#include "be/beintoption.h"
+#include "be/belibrary.h"
+#include "be/beintscore.h"
+#include "be/beintstat.h"
+#include "be/beintmission.h"
+#include "be/beintbagt.h"
+#include "main/ssxapp.h"
+#include "realmem.h"
+#include <string.h>
+
+// One player's controller settings as the save game stores them (no source name).
+struct tSavedPlayerControl {
+    unsigned int iUseDualShock : 1;
+    unsigned int cControlMap : 8;
+};
 
 INCLUDE_ASM("be/beintsavefile", getThis__16cBESaveInterface);
 #ifdef SKIP_ASM
@@ -62,6 +77,32 @@ void cBESaveInterface::releaseReplayBuffer()
 #endif
 
 INCLUDE_ASM("be/beintsavefile", generateSaveGame__16cBESaveInterface);
+#ifdef SKIP_ASM
+// Builds the save game in a new buffer: the options, the high scores, each player's controller settings and
+// a CRC of everything before it.
+char* cBESaveInterface::generateSaveGame()
+{
+    int size = getSaveGameSize();
+    releaseBuffer();
+    buffer = new ("save file buffer", 0x100, 0) char[size];
+    char* out = buffer;
+    memcpy(out, &D_00535898, sizeof(D_00535898));
+    out += sizeof(D_00535898);
+    int highScoreSize = sizeof(cBELibrary::highScores);
+    memcpy(out, cBELibrary::highScores, highScoreSize);
+    out += highScoreSize;
+    tSavedPlayerControl controls[6];
+    for (int i = 0; i < 6; i++) {
+        controls[i].iUseDualShock = cBELibrary::playerDB[i].iUseDualShock;
+        controls[i].cControlMap = cBELibrary::playerDB[i].cControlMap;
+    }
+    memcpy(out, controls, sizeof(controls));
+    out += sizeof(controls);
+    int crc = MEM_crc16(buffer, size - 4, 0xFBEA);
+    memcpy(out, &crc, sizeof(crc));
+    return buffer;
+}
+#endif
 
 INCLUDE_ASM("be/beintsavefile", getSaveGameSize__16cBESaveInterface);
 #ifdef SKIP_ASM
@@ -72,6 +113,37 @@ int cBESaveInterface::getSaveGameSize()
 #endif
 
 INCLUDE_ASM("be/beintsavefile", generateSaveProfile__16cBESaveInterfacei);
+#ifdef SKIP_ASM
+// Builds one player's save profile in a new buffer: the user name, the player's ten careers, the selected
+// character and a CRC. The interfaces then drop their edits.
+char* cBESaveInterface::generateSaveProfile(int player)
+{
+    int size = getSaveProfileSize();
+    releaseBuffer();
+    buffer = new ("save file buffer", 0x100, 0) char[size];
+    char* out = buffer;
+    cBEInterface* interface;
+    strncpy(out, cBELibrary::playerDB[player].strUserName, sizeof(cBELibrary::playerDB[player].strUserName));
+    out += sizeof(cBELibrary::playerDB[player].strUserName);
+    memcpy(out, cBELibrary::profileLib[player], sizeof(cBELibrary::profileLib[player]));
+    out += sizeof(cBELibrary::profileLib[player]);
+    memcpy(out, &cBELibrary::playerDB[player].cCharacterID, sizeof(cBELibrary::playerDB[player].cCharacterID));
+    out += sizeof(cBELibrary::playerDB[player].cCharacterID);
+    interface = cBENewPlayerInterface::getThis();
+    interface->discard();
+    interface = cBEBAGTInterface::getThis();
+    interface->discard();
+    interface = cBEMissionInterface::getThis();
+    interface->discard();
+    interface = cBEScoreInterface::getThis();
+    interface->discard();
+    interface = cBEStatInterface::getThis();
+    interface->discard();
+    int crc = MEM_crc16(buffer, size - 4, 0xFBEA);
+    memcpy(out, &crc, sizeof(crc));
+    return buffer;
+}
+#endif
 
 INCLUDE_ASM("be/beintsavefile", getSaveProfileSize__16cBESaveInterface);
 #ifdef SKIP_ASM
@@ -82,8 +154,76 @@ int cBESaveInterface::getSaveProfileSize()
 #endif
 
 INCLUDE_ASM("be/beintsavefile", loadSaveGame__16cBESaveInterfacePc);
+#ifdef SKIP_ASM
+// Checks the CRC, then loads what generateSaveGame wrote; each interface drops its edits to pick up the new data.
+// 96.94%: retail keeps the pointer past the options in s1 (see docs/problematic_functions.md).
+bool cBESaveInterface::loadSaveGame(char* data)
+{
+    int size = getSaveGameSize() - 4;
+    int crc = MEM_crc16(data, size, 0xFBEA);
+    int savedCrc = 0;
+    memcpy(&savedCrc, data + size, sizeof(savedCrc));
+    if (crc != savedCrc) {
+        return false;
+    }
+    char* in = data;
+    cBEInterface* interface;
+    memcpy(&D_00535898, in, sizeof(D_00535898));
+    in += sizeof(D_00535898);
+    interface = cBEOptionInterface::getThis();
+    interface->discard();
+    int highScoreSize = sizeof(cBELibrary::highScores);
+    memcpy(cBELibrary::highScores, in, highScoreSize);
+    in += highScoreSize;
+    interface = cBEScoreInterface::getThis();
+    interface->discard();
+    tSavedPlayerControl controls[6];
+    memcpy(controls, in, sizeof(controls));
+    for (int i = 0; i < 6; i++) {
+        cBELibrary::playerDB[i].iUseDualShock = controls[i].iUseDualShock;
+        cBELibrary::playerDB[i].cControlMap = controls[i].cControlMap;
+    }
+    interface = cBENewPlayerInterface::getThis();
+    interface->discard();
+    SSXApp->initLocale();
+    SSXApp->activateBEOptions();
+    return true;
+}
+#endif
 
 INCLUDE_ASM("be/beintsavefile", loadSaveProfile__16cBESaveInterfacePci);
+#ifdef SKIP_ASM
+// Checks the CRC, then loads what generateSaveProfile wrote into the player's slot. Each career's Unknown288
+// table pointer is kept across the copy, and func_001515B8 then runs on every career.
+bool cBESaveInterface::loadSaveProfile(char* data, int player)
+{
+    int size = getSaveProfileSize() - 4;
+    int crc = MEM_crc16(data, size, 0xFBEA);
+    int savedCrc = 0;
+    memcpy(&savedCrc, data + size, sizeof(savedCrc));
+    if (crc != savedCrc) {
+        return false;
+    }
+    short* tables[10];
+    for (int i = 0; i < 10; i++) {
+        tables[i] = cBELibrary::profileLib[player][i].Unknown288;
+    }
+    char* in = data;
+    strncpy(cBELibrary::playerDB[player].strUserName, in, sizeof(cBELibrary::playerDB[player].strUserName));
+    in += sizeof(cBELibrary::playerDB[player].strUserName);
+    memcpy(cBELibrary::profileLib[player], in, sizeof(cBELibrary::profileLib[player]));
+    in += sizeof(cBELibrary::profileLib[player]);
+    memcpy(&cBELibrary::playerDB[player].cCharacterID, in, sizeof(cBELibrary::playerDB[player].cCharacterID));
+    cBENewPlayerInterface::getThis()->discard();
+    cBEStatInterface::getThis()->discard();
+    cBEBAGTInterface::getThis()->discard();
+    for (int j = 0; j < 10; j++) {
+        cBELibrary::profileLib[player][j].Unknown288 = tables[j];
+        cBELibrary::profileLib[player][j].func_001515B8();
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("be/beintsavefile", purgeInterface__16cBESaveInterface);
 #ifdef SKIP_ASM
