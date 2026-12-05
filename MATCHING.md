@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,720 | 64.34% |
+| Matching | 9,733 | 64.43% |
 | Partial | 411 | 2.72% |
-| Not started | 4,976 | 32.94% |
+| Not started | 4,963 | 32.85% |
 | **Total** | **15,107** | |
 
-Code matched: 1,715,300 of 3,333,484 bytes (51.46%).
+Code matched: 1,715,844 of 3,333,484 bytes (51.47%).
 
 ## Per-file summary
 
@@ -1913,6 +1913,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackat` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/PRINT_movedevice` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
@@ -2026,9 +2027,21 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003F63E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003F6520` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003F6B80` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_0042E310` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_0042E320` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_0042E328` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_0042E350` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_0042E378` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_0042E3A8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_0042E3D8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_0042E418` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D66C0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6748` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6768` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6940` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6968` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6988` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D69A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6C58` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8028` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8158` | 1 | 0 | 0 | 1 |
@@ -23818,7 +23831,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/PRINT_movedevice`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PRINT_movedevice(PRINTDEVICE, int)` | Matching | 100.00% | 48 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame`
 
@@ -27346,35 +27363,67 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_0042E310`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::operator new [](unsigned int, void *)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_0042E320`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::operator new(unsigned int, void *)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_0042E328`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::operator delete [](void *)` | Matching | 89.00% | 40 |
 
 ### `_UnknownLib/func_0042E350`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::operator delete(void *)` | Matching | 89.00% | 40 |
 
 ### `_UnknownLib/func_0042E378`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::operator new [](unsigned int, char const *, int, int, int)` | Matching | 91.67% | 48 |
 
 ### `_UnknownLib/func_0042E3A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::operator new(unsigned int, char const *, int, int, int)` | Matching | 91.67% | 48 |
 
 ### `_UnknownLib/func_0042E3D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::operator new [](unsigned int)` | Matching | 93.12% | 64 |
 
 ### `_UnknownLib/func_0042E418`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::operator new(unsigned int)` | Matching | 93.12% | 64 |
 
 ### `_UnknownLib/func_0042E458`
 
@@ -27446,19 +27495,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D6940`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6940` | Matching | 99.90% | 40 |
 
 ### `_UnknownLib/sn114lib/func_003D6968`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6968` | Matching | 99.88% | 32 |
 
 ### `_UnknownLib/sn114lib/func_003D6988`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6988` | Matching | 99.88% | 32 |
 
 ### `_UnknownLib/sn114lib/func_003D69A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D69A8` | Matching | 100.00% | 72 |
 
 ### `_UnknownLib/sn114lib/func_003D69F0`
 
@@ -35069,13 +35134,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PRINT_init` | Matching | 100.00% | 256 |
 | `func_003E5C60` | Matching | 100.00% | 24 |
-| `PRINT_vstring` | Matching | 100.00% | 184 |
 | `PRINT_string(const char*, ...)` | Matching | 100.00% | 80 |
-| `func_003E5E38` | Matching | 100.00% | 80 |
-| `PRINT_setdevicestate` | Matching | 96.43% | 112 |
-| `func_003E5E88` | Matching | 96.43% | 112 |
+| `PRINT_vstring` | Matching | 99.78% | 184 |
+| `PRINT_init` | Matching | 99.69% | 256 |
+| `func_003E5E38` | Matching | 99.50% | 80 |
+| `PRINT_setdevicestate` | Matching | 96.07% | 112 |
+| `func_003E5E88` | Matching | 96.07% | 112 |
 | `PRINT_setchannelstate` | Matching | 95.00% | 80 |
 | `PRINT_string` | Matching | 94.44% | 72 |
 
