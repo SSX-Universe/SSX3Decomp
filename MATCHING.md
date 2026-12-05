@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,928 | 65.72% |
-| Partial | 437 | 2.89% |
-| Not started | 4,742 | 31.39% |
+| Matching | 9,931 | 65.74% |
+| Partial | 436 | 2.89% |
+| Not started | 4,740 | 31.38% |
 | **Total** | **15,107** | |
 
-Code matched: 1,753,660 of 3,333,484 bytes (52.61%).
+Code matched: 1,754,396 of 3,333,484 bytes (52.63%).
 
 ## Per-file summary
 
@@ -41,7 +41,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetmainmenu` | 81 | 7 | 0 | 88 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
-| `sound/musicsys` | 82 | 1 | 2 | 85 |
+| `sound/musicsys` | 83 | 0 | 2 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
 | `sound/ssxAudio` | 78 | 3 | 2 | 83 |
@@ -2175,6 +2175,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memmove` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/timer` | 1 | 0 | 1 | 2 |
+| `realcore/system/ps2/threads` | 1 | 0 | 2 | 3 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
@@ -2186,6 +2187,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
+| `snd/cmn/smidi` | 1 | 0 | 12 | 13 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqres` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
@@ -35777,7 +35779,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/ps2/threads`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `THREAD_iscurrent` | Matching | 95.45% | 88 |
 
 ### `render/2drender`
 
@@ -37336,7 +37342,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidi`
 
-0 matching, 0 partial, 13 not started (13 total)
+1 matching, 0 partial, 12 not started (13 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDI_midigetseqindex(int)` | Matching | 95.00% | 80 |
 
 ### `snd/cmn/smidplay`
 
@@ -37750,7 +37760,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/musicsys`
 
-82 matching, 1 partial, 2 not started (85 total)
+83 matching, 0 partial, 2 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37768,6 +37778,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownMusicStream::func_002B26B8` | Matching | 100.00% | 64 |
 | `tUnknownMusicStream::func_002B27C0(cBankManager *)` | Matching | 100.00% | 144 |
 | `tUnknownMusicStream::func_002B2850(cMusicSys *)` | Matching | 100.00% | 112 |
+| `cMusicSys::func_002B3838(char const *, int, int)` | Matching | 100.00% | 568 |
 | `cMusicSys::func_002B3A70` | Matching | 100.00% | 40 |
 | `func_002B3A98(void*)` | Matching | 100.00% | 40 |
 | `cMusicSys::func_002B3D10(signed char)` | Matching | 100.00% | 56 |
@@ -37836,7 +37847,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMusicSys::func_002B4A08(int)` | Matching | 83.33% | 24 |
 | `tUnknownMusicStream::func_002B4868` | Matching | 75.00% | 16 |
 | `tUnknownMusicStream::func_002B48B8` | Matching | 75.00% | 16 |
-| `cMusicSys::func_002B3838(char const *, int, int)` | Partial | 63.80% | 568 |
 
 ### `sound/ps2soundman`
 
