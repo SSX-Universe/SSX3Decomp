@@ -312,7 +312,8 @@ struct CHANPUB {
     /* 0x22 */ char Unknown22;
     /* 0x23 */ unsigned char numchan;         // PSP name; the number of voices in voices
     /* 0x24 */ unsigned short rendermode;     // PSP name
-    /* 0x26 */ char Unknown26[0xA];
+    /* 0x26 */ unsigned char patchkey;      // PSP name; nonzero for the voices of a multi-key patch (iSNDpatchkey)
+    /* 0x27 */ char Unknown27[0x9];
     /* 0x30 */ int fadePer100Hz;              // PSP name (a float there; 16.16 fixed point on the PS2)
     /* 0x34 */ int fadeTargetVol;             // PSP name (a float there); SNDautovol stores volume << 16
     /* 0x38 */ int programmedVol;             // PSP name (a float there); SNDvol stores volume << 16
