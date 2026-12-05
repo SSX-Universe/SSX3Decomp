@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,770 | 64.67% |
+| Matching | 9,773 | 64.69% |
 | Partial | 415 | 2.75% |
-| Not started | 4,922 | 32.58% |
+| Not started | 4,919 | 32.56% |
 | **Total** | **15,107** | |
 
-Code matched: 1,719,652 of 3,333,484 bytes (51.59%).
+Code matched: 1,719,836 of 3,333,484 bytes (51.59%).
 
 ## Per-file summary
 
@@ -111,10 +111,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateeventresults` | 25 | 7 | 2 | 34 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 28 | 3 | 0 | 31 |
+| `sharedlogin/sharedlogin` | 31 | 0 | 21 | 52 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
-| `sharedlogin/sharedlogin` | 30 | 0 | 22 | 52 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `replay/replaysaveload` | 29 | 0 | 0 | 29 |
@@ -1533,6 +1533,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D3DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3EA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D3F78` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002E27E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EB8F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EBBA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002EBE20` | 1 | 0 | 0 | 1 |
@@ -2118,6 +2119,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
+| `world/worldinterface` | 1 | 0 | 0 | 1 |
 | `wscript/wscripttask` | 1 | 0 | 0 | 1 |
 
 ## Full per-file breakdown
@@ -17046,7 +17048,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002E27E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLensFxMan::getHaloRadius(int)` | Matching | 96.67% | 120 |
 
 ### `_Unknown/func_002E3578`
 
@@ -36796,7 +36802,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedlogin/sharedlogin`
 
-30 matching, 0 partial, 22 not started (52 total)
+31 matching, 0 partial, 21 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36826,6 +36832,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_SLoginActionTagFileCloseDeleteProcessFailCB` | Matching | 87.50% | 32 |
 | `_SLoginStepTagFileOpenProcessCompleteCB` | Matching | 87.50% | 32 |
 | `_SLoginStepTagFileWriteAccountNameProcessCompleteCB` | Matching | 87.50% | 32 |
+| `_SLoginStepTagFileWriteAccountPasswordProcessCompleteCB` | Matching | 87.50% | 32 |
 | `SLoginDeleteStart` | Matching | 87.50% | 32 |
 | `SLoginStatePreviousGet` | Matching | 83.17% | 24 |
 | `SLoginActionPreviousGet` | Matching | 83.17% | 24 |
@@ -39326,7 +39333,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldinterface`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldInterface::getHaloRadius(int)` | Matching | 87.50% | 32 |
 
 ### `world/worldview`
 
