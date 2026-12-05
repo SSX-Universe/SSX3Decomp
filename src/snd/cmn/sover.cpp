@@ -6,6 +6,6 @@ INCLUDE_ASM("snd/cmn/sover", SNDover);
 // Whether a sound has finished playing.
 int SNDover(int handle)
 {
-    return func_003BA6E8(handle) < 0;
+    return SNDVOICEI_get(handle) < 0;
 }
 #endif
