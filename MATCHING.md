@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,963 | 65.95% |
-| Partial | 437 | 2.89% |
-| Not started | 4,707 | 31.16% |
+| Matching | 9,965 | 65.96% |
+| Partial | 438 | 2.90% |
+| Not started | 4,704 | 31.14% |
 | **Total** | **15,107** | |
 
-Code matched: 1,761,736 of 3,333,484 bytes (52.85%).
+Code matched: 1,762,552 of 3,333,484 bytes (52.87%).
 
 ## Per-file summary
 
@@ -1086,6 +1086,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DAAC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DABD0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DAE20` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DB148` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB2B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB718` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DB778` | 1 | 0 | 0 | 1 |
@@ -2091,6 +2092,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D6968` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6988` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D69A8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D69F0` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6BC0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6C58` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6C60` | 1 | 0 | 0 | 1 |
@@ -2165,6 +2167,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003DACE8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DAFD0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB008` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DB040` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB208` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB3B8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB3E0` | 1 | 0 | 0 | 1 |
@@ -9309,7 +9312,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DB148`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebugLobbyScreen::OnDeclineChallenge>::ChallengeResponseMenu(cDebugLobbyScreen::OnAcceptChallenge const &, cDebugLobbyScreen::OnDeclineChallenge const &)` | Matching | 0.00% | 360 |
 
 ### `_Unknown/func_001DB2B0`
 
@@ -27809,7 +27816,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D69F0`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D69F0` | Partial | 96.94% | 464 |
 
 ### `_UnknownLib/sn114lib/func_003D6BC0`
 
@@ -28445,7 +28456,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DB040`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DB040` | Matching | 99.04% | 456 |
 
 ### `_UnknownLib/sn114lib/func_003DB208`
 
