@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,965 | 65.96% |
-| Partial | 438 | 2.90% |
-| Not started | 4,704 | 31.14% |
+| Matching | 9,966 | 65.97% |
+| Partial | 439 | 2.91% |
+| Not started | 4,702 | 31.12% |
 | **Total** | **15,107** | |
 
-Code matched: 1,762,552 of 3,333,484 bytes (52.87%).
+Code matched: 1,762,648 of 3,333,484 bytes (52.88%).
 
 ## Per-file summary
 
@@ -154,6 +154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 19 | 0 | 26 | 45 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
+| `realcore/file/cmn/stream` | 17 | 2 | 13 | 32 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
@@ -165,7 +166,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
-| `realcore/file/cmn/stream` | 16 | 2 | 14 | 32 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
@@ -282,6 +282,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/meshanimnode` | 7 | 1 | 1 | 9 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
 | `object/texflipmodifier` | 8 | 0 | 0 | 8 |
+| `realcore/file/ps2/filesys` | 7 | 1 | 24 | 32 |
 | `render/beziercache` | 8 | 0 | 2 | 10 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
@@ -300,7 +301,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
 | `object/keyframeanim` | 7 | 0 | 0 | 7 |
-| `realcore/file/ps2/filesys` | 7 | 0 | 25 | 32 |
 | `realcore/std/cmn/ustrcore` | 4 | 3 | 1 | 8 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
@@ -35716,7 +35716,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-16 matching, 2 partial, 14 not started (32 total)
+17 matching, 2 partial, 13 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35726,6 +35726,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `locaterequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 72 |
 | `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 112 |
 | `STREAM_overhead` | Matching | 100.00% | 40 |
+| `func_003E0B98` | Matching | 100.00% | 96 |
 | `func_003E0C58` | Matching | 100.00% | 48 |
 | `STREAM_queuefile` | Matching | 100.00% | 248 |
 | `STREAM_get` | Matching | 100.00% | 264 |
@@ -35758,7 +35759,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-7 matching, 0 partial, 25 not started (32 total)
+7 matching, 1 partial, 24 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35768,6 +35769,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FILESYS_bypassqueuefileinfo` | Matching | 100.00% | 408 |
 | `FILESYS_initadr` | Matching | 98.53% | 272 |
 | `FILESYS_completeop` | Matching | 98.51% | 296 |
+| `FILESYS_delbig` | Partial | 95.54% | 448 |
 | `iFILE_delbigclosecallback` | Matching | 91.67% | 48 |
 
 ### `realcore/std/cmn/strconv`
