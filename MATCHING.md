@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,018 | 66.31% |
+| Matching | 10,019 | 66.32% |
 | Partial | 445 | 2.95% |
-| Not started | 4,644 | 30.74% |
+| Not started | 4,643 | 30.73% |
 | **Total** | **15,107** | |
 
-Code matched: 1,776,592 of 3,333,484 bytes (53.30%).
+Code matched: 1,777,104 of 3,333,484 bytes (53.31%).
 
 ## Per-file summary
 
@@ -1995,6 +1995,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003BC570` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC910` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C2440` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003C25E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C36A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C42D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C42F8` | 1 | 0 | 0 | 1 |
@@ -25089,7 +25090,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003C25E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPLATFORM_setpitch(int)` | Matching | 99.22% | 512 |
 
 ### `_UnknownLib/func_003C27E0`
 
