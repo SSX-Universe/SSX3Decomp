@@ -22,7 +22,8 @@ struct tScriptFileHeader {
     /* 0x20 */ int NumMissionScriptData; // PSP name (tScriptFileHeader)
     /* 0x24 */ char Unknown24[0x28 - 0x24];
     /* 0x28 */ int NumProcessScriptData; // PSP name (tScriptFileHeader)
-    /* 0x2C */ char Unknown2C[0x38 - 0x2C];
+    /* 0x2C */ const struct tWScriptProcessData* Unknown2C; // the process script data (getProcessScripts)
+    /* 0x30 */ char Unknown30[0x38 - 0x30];
     /* 0x38 */ unsigned int NumWScriptScriptHeaders;
     /* 0x3C */ const char** Unknown3C; // the script table getWScriptScript indexes
     /* 0x40 */ char Unknown40[0x5C - 0x40];
