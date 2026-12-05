@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void ASYNCFILE_init(int requests, int memtype);
+void ASYNCFILE_restore(void);
 int ASYNCFILE_load(const char* name, int memtype);
 int ASYNCFILE_loadat(const char* name, void* address, int maxsize);
 int ASYNCFILE_getstatus(int handle);

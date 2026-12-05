@@ -807,3 +807,15 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
   (trivial returns and wrappers, e.g. `func_003B1270` = `func_003B1300(1)`, `func_003C42D8` passes a fifth
   argument of 10 to `func_003C4788`). Their callees' signatures are declared locally as `int f();` until the
   real names and types are known; name them from the PSP SND/realcore map or July 17 when their files are placed.
+
+## realcore/file/cmn/hlafile (2026-12-05, w6)
+
+- `func_003DF3C0__FiiPv`, `func_003DF808__FiiPvi`, `func_003DF8E8__FiPFi_v`: three PS2-only ASYNCFILE helpers
+  with no PSP counterpart and no July 17 name. 0x003DF808 reads `size` bytes at an offset from a file that is
+  already open, as a request (`(handle, offset, address, size)`, returns the request id); 0x003DF3C0 is its read
+  callback (loadfilereadcallback, but finishing instead of closing); 0x003DF8E8 sets a request callback and
+  calls it at once when the request has already finished. Nothing in the game calls 0x003DF808 or 0x003DF8E8.
+- hlafile statics: `D_00450C34` (request), `D_00519BF0` (numrequests), `D_00519C00` (requestidcounter) and
+  `D_00519C08` (mutex) carry the PSP static names in comments. `gFileSysOpts` (0x00519BF8) is misnamed: it is
+  hlafile freequeue (a REQUESTQUEUE), not file system options.
+- `D_00450C10`: the file system memory hooks (alloc at +4 = `D_00450C14`, free at +8 = `D_00450C18`).
