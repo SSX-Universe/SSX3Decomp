@@ -460,34 +460,30 @@ INCLUDE_ASM("sound/musicsys", func_002B35A0__9cMusicSys);
 INCLUDE_ASM("sound/musicsys", func_002B3838__9cMusicSysPCcii);
 #ifdef SKIP_ASM
 // Starts the named song (or the current one) as a stream, with the volume the play options hold.
+// The g++ <? and >? operators give retail's min.s/max.s clamp; passing this as the monitor avoids a null check.
 void cMusicSys::func_002B3838(const char* name, int bank, int load)
 {
     func_002B3AC0();
     cBankManager* banks = GetBankManager();
-    // Partial (63.8%): retail reads the play options through the bank manager's cSndPlayOpts base in one
-    // register and allocates the arguments differently.
-    float* volControl = banks->mVolControl[banks->mInst];
-    signed char volume = banks->mBaseVol[banks->mInst];
+    signed char volume = banks->OPTS_GetVol();
+    float* volControl = banks->OPTS_GetVolControl();
     if (volControl) {
-        banks->mBaseVol[banks->mInst] = SNDOPTS_MAX(SNDOPTS_MIN(volume * *volControl, 127.0f), 0.0f);
-        banks->mCurrent[banks->mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(banks->mBaseVol[banks->mInst], 127), 0);
+        banks->OPTS_Vol(static_cast<signed char>((volume * *volControl) <? 127.0f >? 0.0f));
     }
-    cSongConfiguration* song;
     if (name) {
         int i = Unknown3E4 - 1;
         while (i >= 0 && strcmp(SongNames[i], name) != 0) {
             i--;
         }
         CurrentSong = i;
-        song = Songs[i];
+        Unknown408 = func_002B1B98(Unknown104, name, Songs[i], this, volume, volControl, bank, load);
     } else {
-        name = SongNames[CurrentSong];
-        song = Songs[CurrentSong];
+        Unknown408 = func_002B1B98(Unknown104, SongNames[CurrentSong], Songs[CurrentSong], this, volume, volControl,
+                                   bank, load);
     }
-    Unknown408 = func_002B1B98(Unknown104, name, song, GetBankManager(), volume, volControl, bank, load);
     func_002B43D8();
-    Unknown418 = 1;
     Unknown41C = -1;
+    Unknown418 = 1;
 }
 #endif
 
