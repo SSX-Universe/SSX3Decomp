@@ -72,7 +72,11 @@ public:
     void ProcessLens(int view);
     void DrawLens(int view);
     static cLensFxMan* construct(); // the platform's lens effect manager
+    // The inline in lensfx.cpp (100/80/200; its callers pass unsigned flags) is a different radius whose PSP name
+    // is not known.
     static float getHaloRadius(unsigned int type);
+    // A halo type's radius (PSP name and signature; out of line, just before lensfx).
+    static float getHaloRadius(int type);
 
     void Reset(int view);
     void AddHalo(tHaloRecord* halo, int view);

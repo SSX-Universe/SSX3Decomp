@@ -7323,6 +7323,7 @@ func_002E23E0__15cDynamicSprayFXRC8t4VectorT1ifi = 0x002E23E0; //type:func
 func_002E24D0__15cDynamicSprayFX = 0x002E24D0; //type:func
 func_002E2550__15cDynamicSprayFX = 0x002E2550; //type:func
 func_002E26B8__15cDynamicSprayFX = 0x002E26B8; //type:func
+getHaloRadius__10cLensFxMani = 0x002E27E8; //type:func
 __10cLightHalo = 0x002E2860; //type:func
 Render__10cLightHaloi = 0x002E2868; //type:func
 Process__10cLightHaloR9tViewInfo = 0x002E2B00; //type:func
