@@ -100,7 +100,7 @@ void cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing* thing, unsigned int ev
                 }
                 cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
                 cPauseState::pop();
-                cAudioInterface::bxAudio()->func_0029D6D0();
+                cAudioInterface::bxAudio()->SetBigChallengeStarting();
                 break;
             }
         case 6:
@@ -175,7 +175,7 @@ void cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing* thing, unsigned int eve
                 cWScriptMan::TheWScriptMan->restartLocalMission();
                 getEngine()->getStateStack()->pop(1);
                 cPauseState::pop();
-                cAudioInterface::bxAudio()->func_0029D6D0();
+                cAudioInterface::bxAudio()->SetBigChallengeStarting();
                 break;
             }
             if (choice == 2) {

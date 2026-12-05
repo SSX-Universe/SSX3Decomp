@@ -266,7 +266,7 @@ public:
     void ResumeAudio();
     void func_002A4550(); // clears the speech state at 0x5740-0x5788; see docs/unnamed_symbols.md
     void PauseSFX();
-    void func_0029D6D0(); // see docs/unnamed_symbols.md
+    void SetBigChallengeStarting(); // PSP name; sets the flag at 0x5FD8
     void func_0029B7E0(class cRider* rider); // see docs/unnamed_symbols.md
     void func_002A3DE0(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
     void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
@@ -363,7 +363,7 @@ public:
     void func_0028C8C8();
     void func_00295208();
     void func_002947B0();
-    void func_00297FA0();
+    void UpdateAttachedSounds();
     void func_0028E100();
     void func_0029D290();
     void func_0029AB40();

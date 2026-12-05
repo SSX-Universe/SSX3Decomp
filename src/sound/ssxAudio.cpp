@@ -317,7 +317,7 @@ void cSSXAudio::Update(float elapsed, bool unused)
             } else {
                 ResetLift();
             }
-            func_00297FA0();
+            UpdateAttachedSounds();
             func_0028E100();
             func_0029D290();
             func_0029AB40();

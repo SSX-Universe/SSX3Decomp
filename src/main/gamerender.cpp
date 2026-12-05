@@ -160,7 +160,7 @@ void FrustumIntersector::AddAllTypedInside(CellClipT* cells, int count)
 
 INCLUDE_ASM("main/gamerender", func_0022A830);
 
-INCLUDE_ASM("main/gamerender", func_0022ADD8);
+INCLUDE_ASM("main/gamerender", __18FrustumIntersectorPQ24nash4NashR13cOcclusionManRC9tBoundBoxP6cWorld);
 
 INCLUDE_ASM("main/gamerender", render__5cGame);
 

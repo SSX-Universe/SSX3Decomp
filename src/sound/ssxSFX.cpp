@@ -942,7 +942,7 @@ void cSSXAudio::InitAttachedSounds()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00297FA0__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSFX", UpdateAttachedSounds__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxSFX", ResetAttachedSounds__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -1210,7 +1210,7 @@ void cSSXAudio::StopTone(float fadeTime)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029D6D0__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSFX", SetBigChallengeStarting__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxSFX", BigChallengeBegin__9cSSXAudioUi);
 
