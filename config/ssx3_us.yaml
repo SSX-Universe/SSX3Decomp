@@ -4407,7 +4407,7 @@ segments:
       - [0x2b78b8, c, _UnknownLib/func_003B68B8]  # needs to be sorted
       - [0x2b7948, c, _UnknownLib/func_003B6948]  # needs to be sorted
       - [0x2b79d8, c, _UnknownLib/func_003B69D8]  # needs to be sorted
-      - [0x2b7a38, c, _UnknownLib/SNDSTRMI_getstreamptr]  # needs to be sorted
+      - [0x2b7a38, cpp, _UnknownLib/SNDSTRMI_getstreamptr]  # needs to be sorted
       - [0x2b7a70, c, _UnknownLib/func_003B6A70]  # needs to be sorted
       - [0x2b7ad8, c, _UnknownLib/func_003B6AD8]  # needs to be sorted
       - [0x2b7b10, c, _UnknownLib/func_003B6B10]  # needs to be sorted
@@ -4423,7 +4423,7 @@ segments:
       - [0x2b8838, c, _UnknownLib/func_003B7838]  # needs to be sorted
       - [0x2b88d8, c, _UnknownLib/func_003B78D8]  # needs to be sorted
       - [0x2b88f8, cpp, snd/cmn/sst]
-      - [0x2b8a70, c, _UnknownLib/func_003B7A70]  # needs to be sorted
+      - [0x2b8a70, cpp, _UnknownLib/SNDSTRMI_getrequestptr]  # needs to be sorted
       - [0x2b8ac8, cpp, snd/cmn/sstovrhd]
       - [0x2b8b48, c, _UnknownLib/func_003B7B48]  # needs to be sorted
       - [0x2b8c40, cpp, snd/cmn/sstrstat]

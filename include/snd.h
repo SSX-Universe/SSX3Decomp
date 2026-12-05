@@ -53,6 +53,15 @@ struct tUnknownSndStream {
     /* 0x04 */ int Unknown04; // the voice handle SNDpitchmult takes
     /* 0x08 */ char Unknown08[0xF0];
     /* 0xF8 */ unsigned short Unknown0F8; // the pitch multiplier SNDSTRM_pitchmult last set
+    /* 0xFA */ char Unknown0FA[0x22];
+    /* 0x11C */ struct tUnknownSndRequest* Unknown11C; // the stream's request list (PSP: +0x120)
+};
+
+// A queued stream request (no known name); a stream's requests form a list. Only the fields decompiled code uses.
+struct tUnknownSndRequest {
+    /* 0x0 */ tUnknownSndRequest* next;
+    /* 0x4 */ char Unknown04[0x8];
+    /* 0xC */ int handle;
 };
 
 #include "sndsysopts.h"
@@ -109,8 +118,6 @@ void SND3dpos(int handle, int azimuth, int elevation);
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDvol(int handle, int volume);
 void SNDpitchmult(int handle, int pitch);
-// The stream for a handle, or null when it is out of range. The PSP build mangles it as SNDSTRMI_getstreamptr(int).
-struct tUnknownSndStream* SNDSTRMI_getstreamptr(int handle);
 int SNDstop(int handle); // stops a bank sound; returns its voice, or negative if it isn't playing
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
 int func_003B6820(int bank, int patch, SNDPLAYOPTS* opts);
@@ -244,5 +251,8 @@ extern void (*D_0044C470)();
 
 // The library's internal (...I_) functions are C++-mangled on the PS2, so they're declared outside extern "C".
 void SNDSYSI_init(void* heap, int size, int flags); // sets the sound system up on a heap of size bytes
+tUnknownSndStream* SNDSTRMI_getstreamptr(int handle); // the stream for a handle, or null when it is out of range
+// The request with this handle (the stream is its low byte), or null.
+tUnknownSndRequest* SNDSTRMI_getrequestptr(int handle);
 
 #endif /* SND_H */
