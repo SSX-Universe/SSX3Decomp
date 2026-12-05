@@ -46,7 +46,9 @@ struct SNDSYSSET {
     /* 0x44 */ void* fastramaddr;
     /* 0x48 */ int fastramsize;
     /* 0x4C */ char* iopmodulepath;
-    /* 0x50 */ char Unknown50[0x50]; // ASIOconfig, snd2asio and virtualspkrcfg3d in the PSP build
+    /* 0x50 */ char* ASIOconfig;
+    /* 0x54 */ void* snd2asio;
+    /* 0x58 */ unsigned short virtualspkrcfg3d[6][6]; // speaker azimuths per channel count (SNDSYSI_init reads row 2)
 };
 
 // The callbacks (function pointers in the PSP build). Size 0x14.
@@ -69,7 +71,8 @@ struct SNDSYSOPTS {
 extern "C" {
 #endif
 
-void SNDSYS_getopts(struct SNDSYSOPTS* options);
+// Fills options with the defaults; SNDSYSI_init stops when the result is negative.
+int SNDSYS_getopts(struct SNDSYSOPTS* options);
 // Applies the options; returns 0.
 int SNDSYS_setopts(struct SNDSYSOPTS* options);
 
