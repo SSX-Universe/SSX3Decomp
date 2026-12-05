@@ -237,4 +237,19 @@ INCLUDE_RODATA("worldpainter/quadtree", D_00485FB0);
 INCLUDE_RODATA("worldpainter/quadtree", D_00485FC8);
 
 INCLUDE_ASM("worldpainter/quadtree", exportNode__C9cQuadTreeP13tQuadTreeNodeRiPiPC13tQuadTreeNode);
+#ifdef SKIP_ASM
+void cQuadTree::exportNode(tQuadTreeNode* out, int& count, int* remap, const tQuadTreeNode* node) const
+{
+    int i;
+
+    out[count].m_leaf.m_key = node->m_leaf.m_key;
+    out[count].m_leaf.m_data = node->m_leaf.m_data;
+    remap[getNodeId(node)] = count++;
+    if (node->isSubNode()) {
+        for (i = 0; i < 4; i++) {
+            exportNode(out, count, remap, &m_nodes[node->getSubNode(i)]);
+        }
+    }
+}
+#endif
 
