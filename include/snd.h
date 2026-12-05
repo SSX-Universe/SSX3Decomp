@@ -232,6 +232,7 @@ int SNDPKTPLAYI_overhead(int channels);
 int SNDVOICEI_get(int handle); // the voice playing a handle, negative once the sound has finished (SNDover)
 int iSNDpatchkey(int voice, int* key); // steps key through the voice's keys; 0 when there are no more
 int SNDPLATFORM_stop(int key); // keys a channel's voices off; returns 0
+void SNDPLATFORM_outputset(); // applies sso.set's output settings (SNDSYS_setopts calls it)
 void iSNDcalcpitch(int key);
 int iSNDdetunetolinear(int detune); // a detune in cents as a linear pitch (0x1000 = unchanged)
 // The fractional semitone steps iSNDdetunetolinear scales by (256 entries for 0 to +1200 cents, then 256 for
@@ -246,12 +247,8 @@ int SNDPLATFORM_packetplaycreate(int handle, void* mem);
 // The sound system's global state (PSP type and field names; the PS2's older layout from the asm, only the
 // fields decompiled code uses). The instance is D_0050A8E8 until its name is known.
 struct SNDGLOBALSTATE {
-    /* 0x000 */ char Unknown000[0x2F];
-    /* 0x02F */ unsigned char Unknown02F;
-    /* 0x030 */ unsigned char Unknown030; // the first voice SNDPLATFORM_stop's non-hardware paths index from
-    /* 0x031 */ char Unknown031[0x18];
-    /* 0x049 */ unsigned char Unknown049; // SNDPLATFORM_stop also clears the second core's voice when this is 2
-    /* 0x04A */ char Unknown04A[0x12A];
+    /* 0x000 */ SNDSYSOPTS sso;     // PSP name; the options SNDSYS_setopts applied
+    /* 0x0D4 */ SNDSYSSET prevset; // PSP name; a copy of sso.set, kept by SNDSYS_setopts
     /* 0x174 */ signed char installed;
     /* 0x175 */ signed char Unknown175; // the master volume SNDmastervol sets (0 to 127)
     /* 0x176 */ volatile signed char incritical;

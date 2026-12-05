@@ -2,52 +2,67 @@
 #define SNDSYSOPTS_H
 
 // The sound system's set-up values (SND 8). SNDSYS_getopts fills them with the defaults, SNDSYS_setopts
-// applies them. Names from the PSP's SND 9 SNDSYSOPTS (cap, set, vec): the PS2 cap block is 0x20 bytes and
-// the set block has 4 more bytes after `compatibility`, so the names are lined up by offset and checked
-// against the values ps2soundman sets (48 SPU voices, 3 or 6 render modes, a heap threshold of 90).
-// Size 0xE0.
+// applies them. PSP type and field names (SND 9: SNDSYSOPTS is cap, set and vec); the PS2 sizes are from the asm
+// (SNDSYS_getopts and SNDSYS_setopts copy exactly these blocks) and the field names are lined up by offset and
+// checked against the values ps2soundman sets (48 SPU voices, 3 or 6 render modes, a heap threshold of 90).
+
+// The settings block. 0x9C in the PSP build; the PS2 one has 4 more bytes after updateperiod. Size 0xA0.
+struct SNDSYSSET {
+    /* 0x00 */ int packetbufsize;
+    /* 0x04 */ unsigned int randomseed;
+    /* 0x08 */ unsigned short maxbanks;
+    /* 0x0A */ unsigned short outputrate;
+    /* 0x0C */ unsigned short outputrateiopcpu;
+    /* 0x0E */ unsigned char voicesmaincpu;
+    /* 0x0F */ unsigned char voicesiopcpu;
+    /* 0x10 */ unsigned char voicesspu;
+    /* 0x11 */ unsigned char voicesds2dhw;
+    /* 0x12 */ unsigned char voicesdsp;
+    /* 0x13 */ char compatibility;
+    /* 0x14 */ float updateperiod; // SNDSYS_getopts defaults it to -1
+    /* 0x18 */ int Unknown18;      // not in the PSP build; from here on each PSP offset is 4 less
+    /* 0x1C */ unsigned char stealequalpriorityvoices;
+    /* 0x1D */ unsigned char usesse;
+    /* 0x1E */ unsigned char useeax;
+    /* 0x1F */ unsigned char loadiopmodules;
+    /* 0x20 */ unsigned char resamplequality;
+    /* 0x21 */ unsigned char iopcpuresamplequality;
+    /* 0x22 */ unsigned char routemaincpufxtoiopcpu;
+    /* 0x23 */ unsigned char routespufxtoiopcpu;
+    /* 0x24 */ unsigned char emulationsubtype;
+    /* 0x25 */ unsigned char initaram;
+    /* 0x26 */ unsigned char maxstreams;
+    /* 0x27 */ unsigned char outputchannels;
+    /* 0x28 */ unsigned char outputlfe;
+    /* 0x29 */ unsigned char outputspdifmode;
+    /* 0x2A */ unsigned char dtsquality;
+    /* 0x2B */ unsigned char sndheapthreshold;
+    /* 0x2C */ unsigned char numrendermodes;
+    /* 0x2D */ unsigned char useASIOdriver;
+    /* 0x2E */ unsigned short rendermode[6];
+    /* 0x3A */ char Unknown3A[2];
+    /* 0x3C */ unsigned int arampooladdr;
+    /* 0x40 */ int arampoolsize;
+    /* 0x44 */ void* fastramaddr;
+    /* 0x48 */ int fastramsize;
+    /* 0x4C */ char* iopmodulepath;
+    /* 0x50 */ char Unknown50[0x50]; // ASIOconfig, snd2asio and virtualspkrcfg3d in the PSP build
+};
+
+// The callbacks (function pointers in the PSP build). Size 0x14.
+struct SNDSYSVEC {
+    /* 0x00 */ void* aramalloc;
+    /* 0x04 */ void* aramfree;
+    /* 0x08 */ void* abortmsg;
+    /* 0x0C */ void* profileenter;
+    /* 0x10 */ void* profileleave;
+};
+
+// Size 0xD4 (0xCC in the PSP build).
 struct SNDSYSOPTS {
-    /* 0x00 */ char cap[0x20];
-    /* 0x20 */ int packetbufsize;
-    /* 0x24 */ unsigned int randomseed;
-    /* 0x28 */ unsigned short maxbanks;
-    /* 0x2A */ unsigned short outputrate;
-    /* 0x2C */ unsigned short outputrateiopcpu;
-    /* 0x2E */ unsigned char voicesmaincpu;
-    /* 0x2F */ unsigned char voicesiopcpu;
-    /* 0x30 */ unsigned char voicesspu;
-    /* 0x31 */ unsigned char voicesds2dhw;
-    /* 0x32 */ unsigned char voicesdsp;
-    /* 0x33 */ char compatibility;
-    /* 0x34 */ char unk34[8];
-    /* 0x3C */ unsigned char stealequalpriorityvoices;
-    /* 0x3D */ unsigned char usesse;
-    /* 0x3E */ unsigned char useeax;
-    /* 0x3F */ unsigned char loadiopmodules;
-    /* 0x40 */ unsigned char resamplequality;
-    /* 0x41 */ unsigned char iopcpuresamplequality;
-    /* 0x42 */ unsigned char routemaincpufxtoiopcpu;
-    /* 0x43 */ unsigned char routespufxtoiopcpu;
-    /* 0x44 */ unsigned char emulationsubtype;
-    /* 0x45 */ unsigned char initaram;
-    /* 0x46 */ unsigned char maxstreams;
-    /* 0x47 */ unsigned char outputchannels;
-    /* 0x48 */ unsigned char outputlfe;
-    /* 0x49 */ unsigned char outputspdifmode;
-    /* 0x4A */ unsigned char dtsquality;
-    /* 0x4B */ unsigned char sndheapthreshold;
-    /* 0x4C */ unsigned char numrendermodes;
-    /* 0x4D */ unsigned char useASIOdriver;
-    /* 0x4E */ unsigned short rendermode[6];
-    /* 0x5A */ char unk5A[2];
-    /* 0x5C */ unsigned int arampooladdr;
-    /* 0x60 */ int arampoolsize;
-    /* 0x64 */ void* fastramaddr;
-    /* 0x68 */ int fastramsize;
-    /* 0x6C */ char* iopmodulepath;
-    /* 0x70 */ char unk70[0x58];
-    /* 0xC8 */ int unkC8;
-    /* 0xCC */ char unkCC[0x14];
+    /* 0x00 */ char cap[0x20];      // a SNDSYSCAP in the PSP build (0x1C there; its PS2 layout is unknown)
+    /* 0x20 */ struct SNDSYSSET set;
+    /* 0xC0 */ struct SNDSYSVEC vec;
 };
 
 #ifdef __cplusplus
@@ -55,7 +70,8 @@ extern "C" {
 #endif
 
 void SNDSYS_getopts(struct SNDSYSOPTS* options);
-void SNDSYS_setopts(struct SNDSYSOPTS* options);
+// Applies the options; returns 0.
+int SNDSYS_setopts(struct SNDSYSOPTS* options);
 
 #ifdef __cplusplus
 }

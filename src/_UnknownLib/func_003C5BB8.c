@@ -3,12 +3,12 @@
 
 INCLUDE_ASM("_UnknownLib/func_003C5BB8", func_003C5BB8);
 #ifdef SKIP_ASM
-// Sets SNDSYSOPTS.routespufxtoiopcpu.
+// Sets SNDSYSOPTS.set.routespufxtoiopcpu.
 int func_003C5BB8(int value) {
     struct SNDSYSOPTS options;
 
     SNDSYS_getopts(&options);
-    options.routespufxtoiopcpu = value;
+    options.set.routespufxtoiopcpu = value;
     SNDSYS_setopts(&options);
     return 0;
 }

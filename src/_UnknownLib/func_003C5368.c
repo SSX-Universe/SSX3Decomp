@@ -3,12 +3,12 @@
 
 INCLUDE_ASM("_UnknownLib/func_003C5368", func_003C5368);
 #ifdef SKIP_ASM
-// Sets SNDSYSOPTS.maxstreams.
+// Sets SNDSYSOPTS.set.maxstreams.
 int func_003C5368(int value) {
     struct SNDSYSOPTS options;
 
     SNDSYS_getopts(&options);
-    options.maxstreams = value;
+    options.set.maxstreams = value;
     SNDSYS_setopts(&options);
     return 0;
 }
