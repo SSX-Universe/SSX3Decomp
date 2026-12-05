@@ -2,13 +2,9 @@
 
 INCLUDE_ASM("_UnknownLib/sn114lib/func_003D80B0", func_003D80B0);
 #ifdef SKIP_ASM
-extern int D_004A484C; /* gp+0x175C: re-entry guard */
-extern unsigned int D_0044FFF8[][8];
+#include "_UnknownLib/sn114lib/sn114lib.h"
 
-void func_003D9A40(void);
-int func_003DA418(unsigned int a);
-void func_003D7C38(unsigned int a);
-int func_003D9BD8(int a);
+extern unsigned int D_0044FFF8[][8];
 
 void func_003D80B0(int index) {
     unsigned int a;

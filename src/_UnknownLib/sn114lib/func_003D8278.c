@@ -2,12 +2,7 @@
 
 INCLUDE_ASM("_UnknownLib/sn114lib/func_003D8278", func_003D8278);
 #ifdef SKIP_ASM
-typedef struct {
-    void* bank;
-    int value;
-} UnkBankEntry;
-
-extern UnkBankEntry D_0044FFB8[];
+#include "_UnknownLib/sn114lib/sn114lib.h"
 
 void func_003D8278(void) {
     int i;
