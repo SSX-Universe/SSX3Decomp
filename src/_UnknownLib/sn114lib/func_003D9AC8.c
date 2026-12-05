@@ -5,11 +5,6 @@ INCLUDE_ASM("_UnknownLib/sn114lib/func_003D9AC8", func_003D9AC8);
 #include "_UnknownLib/sn114lib/sn114lib.h"
 
 typedef struct {
-    char pad0[4];
-    unsigned char b4; /* 0x4: >> 2 = entry count */
-} UnkRecord;
-
-typedef struct {
     struct {
         unsigned short id;  /* 0x0 */
         unsigned short sub; /* 0x2 */

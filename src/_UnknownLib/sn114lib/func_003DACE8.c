@@ -12,21 +12,6 @@ typedef struct {
     unsigned char ids[4];    /* 0xC */
 } UnkSpan;
 typedef struct {
-    char pad0[4];
-    unsigned char b4;     /* 0x4: >> 2 = header byte count */
-    char pad5[3];
-    unsigned char hdr[4]; /* 0x8: word offsets of the patterns */
-} UnkRecord;
-
-typedef struct {
-    char pad0[4];
-    signed char count;    /* 0x4 */
-    char pad5[3];
-    unsigned char ids[8]; /* 0x8 */
-    unsigned char idx[8]; /* 0x10 */
-} UnkPattern;
-
-typedef struct {
     struct {
         short id;           /* 0x0 */
         char pad2[4];
