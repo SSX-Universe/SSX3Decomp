@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,733 | 64.43% |
+| Matching | 9,748 | 64.53% |
 | Partial | 411 | 2.72% |
-| Not started | 4,963 | 32.85% |
+| Not started | 4,948 | 32.75% |
 | **Total** | **15,107** | |
 
-Code matched: 1,715,844 of 3,333,484 bytes (51.47%).
+Code matched: 1,717,140 of 3,333,484 bytes (51.51%).
 
 ## Per-file summary
 
@@ -1616,6 +1616,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00329F98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B620` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0032B6A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F650` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032F708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
@@ -1918,6 +1919,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/freeop` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B1258` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B1270` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2360` | 1 | 0 | 0 | 1 |
@@ -2036,13 +2038,26 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_0042E3D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E418` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D66C0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D66F0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6748` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6768` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6778` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D67F8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6840` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6940` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6968` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6988` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D69A8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6BC0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6C58` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6C60` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6CA0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6CC0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6CF8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6D30` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6D40` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6D50` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D6DB8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8028` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8158` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8170` | 1 | 0 | 0 | 1 |
@@ -18579,7 +18594,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0032B6A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `gIsPointInsideTri(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Matching | 100.00% | 56 |
 
 ### `_Unknown/func_0032E688`
 
@@ -23923,7 +23942,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/freeop`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `freeop(FILEOPERATION_def*)` | Matching | 100.00% | 80 |
 
 ### `_UnknownLib/func_003B11F0`
 
@@ -27463,7 +27486,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D66F0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D66F0` | Matching | 100.00% | 88 |
 
 ### `_UnknownLib/sn114lib/func_003D6748`
 
@@ -27483,15 +27510,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D6778`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6778` | Matching | 96.88% | 128 |
 
 ### `_UnknownLib/sn114lib/func_003D67F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D67F8` | Matching | 99.89% | 72 |
 
 ### `_UnknownLib/sn114lib/func_003D6840`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6840` | Matching | 98.38% | 256 |
 
 ### `_UnknownLib/sn114lib/func_003D6940`
 
@@ -27531,7 +27570,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D6BC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6BC0` | Matching | 97.13% | 152 |
 
 ### `_UnknownLib/sn114lib/func_003D6C58`
 
@@ -27543,35 +27586,67 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D6C60`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6C60` | Matching | 99.69% | 64 |
 
 ### `_UnknownLib/sn114lib/func_003D6CA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6CA0` | Matching | 87.38% | 32 |
 
 ### `_UnknownLib/sn114lib/func_003D6CC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6CC0` | Matching | 92.71% | 56 |
 
 ### `_UnknownLib/sn114lib/func_003D6CF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6CF8` | Matching | 99.93% | 56 |
 
 ### `_UnknownLib/sn114lib/func_003D6D30`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6D30` | Matching | 74.50% | 16 |
 
 ### `_UnknownLib/sn114lib/func_003D6D40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6D40` | Matching | 74.50% | 16 |
 
 ### `_UnknownLib/sn114lib/func_003D6D50`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6D50` | Matching | 96.08% | 104 |
 
 ### `_UnknownLib/sn114lib/func_003D6DB8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D6DB8` | Matching | 99.93% | 120 |
 
 ### `_UnknownLib/sn114lib/func_003D6E30`
 
