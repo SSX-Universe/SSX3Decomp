@@ -5083,7 +5083,7 @@ segments:
       - [0x2e42f8, c, _UnknownLib/func_003E32F8]  # needs to be sorted
       - [0x2e4350, c, _UnknownLib/func_003E3350]  # needs to be sorted
       - [0x2e43b0, c, _UnknownLib/func_003E33B0]  # needs to be sorted
-      - [0x2e4478, c, _UnknownLib/func_003E3478]  # needs to be sorted
+      - [0x2e4478, cpp, _UnknownLib/func_003E3478]  # needs to be sorted
       - [0x2e44e8, c, _UnknownLib/func_003E34E8]  # needs to be sorted
       - [0x2e4538, c, _UnknownLib/func_003E3538]  # needs to be sorted
       - [0x2e4588, c, _UnknownLib/func_003E3588]  # needs to be sorted

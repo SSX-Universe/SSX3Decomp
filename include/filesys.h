@@ -238,7 +238,7 @@ int FILEDEV_close(int fd);
 // Queue a read or write of size bytes at offset. PSP: FILEDEV_readreq(int, void*, int, int, bool) and
 // FILEDEV_write(int, void*, int, int).
 void FILEDEV_readreq(int fd, void* data, int offset, int size);
-void FILEDEV_write(int fd, void* data, int offset, int size);
+int FILEDEV_write(int fd, void* data, int offset, int size); // returns 0
 
 // C++ linkage, as in the PSP map (BIG_debuginfo__FPCvPiPUi).
 // The size of a BIG header's debug trailer (8), or 0 when there is none; stores its version and stamp.
