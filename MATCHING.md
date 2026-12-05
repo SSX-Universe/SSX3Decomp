@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,902 | 65.55% |
+| Matching | 9,907 | 65.58% |
 | Partial | 434 | 2.87% |
-| Not started | 4,771 | 31.58% |
+| Not started | 4,766 | 31.55% |
 | **Total** | **15,107** | |
 
-Code matched: 1,748,116 of 3,333,484 bytes (52.44%).
+Code matched: 1,749,220 of 3,333,484 bytes (52.47%).
 
 ## Per-file summary
 
@@ -239,6 +239,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `bx/cubicspline` | 9 | 1 | 0 | 10 |
 | `camera/trigger/cameratriggervolumes` | 8 | 2 | 0 | 10 |
+| `checksum/checksumcrc32` | 10 | 0 | 0 | 10 |
 | `dirtysock/protoaries-e` | 4 | 6 | 0 | 10 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
@@ -250,7 +251,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
-| `checksum/checksumcrc32` | 9 | 0 | 1 | 10 |
 | `dirtysock/dirtyelf` | 7 | 2 | 1 | 10 |
 | `dirtysock/netconnps2` | 2 | 7 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
@@ -401,6 +401,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecredits` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
+| `realcore/file/cmn/loadpack` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/systask` | 2 | 0 | 2 | 4 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
@@ -1287,6 +1288,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0022A368` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022A408` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022A4A8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0022A5A0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0022A698` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022A770` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022C708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0022C790` | 1 | 0 | 0 | 1 |
@@ -1937,6 +1940,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDSTRMI_getrequestptr` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDSTRMI_getstreamptr` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/Update` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP5CODEC` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/freehandle` | 1 | 0 | 0 | 1 |
@@ -2159,7 +2163,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `object/fencenode` | 1 | 0 | 8 | 9 |
-| `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
 | `realcore/std/cmn/strconv` | 1 | 0 | 1 | 2 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/timer` | 1 | 0 | 1 | 2 |
@@ -12707,11 +12710,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0022A5A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FrustumIntersector::AddAllInstancesInside(CellClipT *, int)` | Matching | 98.39% | 248 |
 
 ### `_Unknown/func_0022A698`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FrustumIntersector::AddAllPatchesInside(CellClipT *, int)` | Matching | 98.15% | 216 |
 
 ### `_Unknown/func_0022A770`
 
@@ -24055,7 +24066,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/Update`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::AV_MS_TIMER::Update` | Matching | 94.12% | 136 |
 
 ### `_UnknownLib/___Q24RCMP11RCMP_SYSTEM`
 
@@ -30997,13 +31012,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `checksum/checksumcrc32`
 
-9 matching, 0 partial, 1 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `_ChecksumCRC32_CreateLookupTable` | Matching | 100.00% | 72 |
 | `_ChecksumCRC32_Init` | Matching | 100.00% | 144 |
 | `_ChecksumCRC32_IsInitialized` | Matching | 100.00% | 16 |
+| `_ChecksumCRC32_CalculateBuffer` | Matching | 97.37% | 152 |
 | `_ChecksumCRC32_Stop` | Matching | 95.36% | 88 |
 | `_ChecksumCRC32_Shutdown` | Matching | 95.00% | 80 |
 | `_ChecksumCRC32_Calculate` | Matching | 93.75% | 64 |
@@ -35526,10 +35542,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/loadpack`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `FILE_loadpackz` | Matching | 98.86% | 352 |
 | `FILE_loadpack` | Matching | 87.50% | 32 |
 
 ### `realcore/file/cmn/locatbig`
