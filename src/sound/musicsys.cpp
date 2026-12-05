@@ -455,7 +455,17 @@ cMusicSys::~cMusicSys()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B35A0__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", func_002B35A0__9cMusicSysPCciPfi);
+#ifdef SKIP_ASM
+// Plays a song (func_002B3838) under its own play-options level, with the given volume control.
+void cMusicSys::func_002B35A0(const char* name, int bank, float* volControl, int load)
+{
+    GetBankManager()->OPTS_Open();
+    GetBankManager()->OPTS_VolControl(volControl);
+    func_002B3838(name, bank, load);
+    GetBankManager()->OPTS_Close();
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002B3838__9cMusicSysPCcii);
 #ifdef SKIP_ASM

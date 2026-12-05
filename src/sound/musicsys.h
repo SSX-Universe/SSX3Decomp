@@ -123,7 +123,8 @@ public:
     int MUSIC_GetStreamHandle(); // -1 without a stream
 
     void func_002B3A70();
-    void func_002B35A0();
+    // The body of vtable slot 2 (unknownSlot2): starts a song under its own play-options level with the volume control.
+    void func_002B35A0(const char* name, int bank, float* volControl, int load);
     void func_002B3838(const char* name, int bank, int load);
     void func_002B3B88(int value);
     int func_002B3BC0(int value); // calls unknownSlot3 when the value changes

@@ -959,11 +959,11 @@ int cSSXAudio::func_0028F3C8(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxmusic", func_0028F478__9cSSXAudio);
+INCLUDE_ASM("sound/ssxmusic", func_0028F478__9cSSXAudioPCciPfi);
 #ifdef SKIP_ASM
-void cSSXAudio::func_0028F478()
+void cSSXAudio::func_0028F478(const char* name, int bank, float* volControl, int load)
 {
-    GetMusicSys()->func_002B35A0();
+    GetMusicSys()->func_002B35A0(name, bank, volControl, load);
     if (GetCurrAppliedVolume(keVolumeControl_Music, 0) > 0.0f) {
         if (SSXApp->getGame() && SSXApp->getGame()->getUI()) {
             cUIStateStack* stack = SSXApp->getGame()->getUI()->getStateStack();
