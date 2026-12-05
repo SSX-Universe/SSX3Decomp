@@ -110,6 +110,16 @@ int FILESYS_overhead(int handles, int names, int ops)
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_restore);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opstatus);
+#ifdef SKIP_ASM
+// An operation's status (1 when it succeeded, 0 while it is pending), or -3 if op is not a live operation.
+int FILESYS_opstatus(int op)
+{
+    if (!OPVALID(op)) {
+        return -3;
+    }
+    return D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].status;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DCF10);
 
