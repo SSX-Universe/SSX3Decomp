@@ -242,6 +242,67 @@ void readcallback(int op, int result, void* data)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", startnextrequest__FP15STREAMHEADERtagi);
+#ifdef SKIP_ASM
+// Moves to the next request unless the current one is still active (1); with none left the stream goes idle
+// (state 0). The new request becomes active (2). A request with Unknown10 set restarts the stream at offset 0. Any
+// other request starts at its offset; the stream restarts at once if its file is already open, and otherwise
+// opens it (or closes the old file first).
+void startnextrequest(STREAMHEADERtag* stream, int priority)
+{
+    REQUESTSTRUCTtag* req = 0;
+    REQUESTSTRUCTtag* cur;
+    int done;
+
+    MUTEX_lock(&stream->mutex);
+    cur = stream->curreq;
+    do {
+        if (cur != 0) {
+            done = 0;
+            if (cur->active == 1) {
+                break;
+            }
+            if (cur->nextreq != 0) {
+                stream->curreq = cur->nextreq;
+                break;
+            }
+        }
+        done = 1;
+    } while (0);
+    if (done != 0) {
+        stream->state = 0;
+    } else {
+        req = stream->curreq;
+        req->Unknown120 = stream->datatail;
+        req->active = 2;
+    }
+    MUTEX_unlock(&stream->mutex);
+    if (done != 0) {
+        return;
+    }
+    stream->dataend = stream->datatail;
+    if (req->Unknown10 == 1) {
+        stream->foffset = 0;
+    } else {
+        stream->foffset = req->Unknown118;
+        if (strcmp(req->Unknown14, stream->fname) != 0) {
+            strcpy(stream->fname, req->Unknown14);
+            if (stream->fhandle == 0) {
+                stream->fop = FILESYS_open(stream->fname, 1, priority, stream);
+                if (stream->fop != 0) {
+                    FILESYS_callbackop(stream->fop, opencallback);
+                }
+            } else {
+                stream->fop = FILESYS_close(stream->fhandle, priority, stream);
+                if (stream->fop != 0) {
+                    FILESYS_callbackop(stream->fop, closecallback);
+                }
+            }
+            return;
+        }
+    }
+    restartstream(stream, priority);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", restartstream__FP15STREAMHEADERtagi);
 
