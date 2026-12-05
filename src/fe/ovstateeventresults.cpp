@@ -414,20 +414,24 @@ int cUnknownOVState473E00::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 
 INCLUDE_ASM("fe/ovstateeventresults", handleEvent__21cUnknownOVState473E00iPv);
 #ifdef SKIP_ASM
-// 91.67%: retail returns 0 from a shared delay slot; ours is one instruction longer.
 int cUnknownOVState473E00::handleEvent(int event, void* data)
 {
+    int result;
+
     switch (event) {
     case 0:
         Unknown0A0 = 0;
+        result = 0;
         break;
     case 1:
-        Unknown0A0 = event;
+        Unknown0A0 = 1;
+        result = 0;
         break;
     default:
-        return 0;
+        result = 0;
+        break;
     }
-    return 0;
+    return result;
 }
 #endif
 
@@ -590,20 +594,24 @@ int cUnknownOVState473D28::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 
 INCLUDE_ASM("fe/ovstateeventresults", handleEvent__21cUnknownOVState473D28iPv);
 #ifdef SKIP_ASM
-// 91.67%: retail returns 0 from a shared delay slot; ours is one instruction longer.
 int cUnknownOVState473D28::handleEvent(int event, void* data)
 {
+    int result;
+
     switch (event) {
     case 0:
         Unknown0A0 = 0;
+        result = 0;
         break;
     case 1:
-        Unknown0A0 = event;
+        Unknown0A0 = 1;
+        result = 0;
         break;
     default:
-        return 0;
+        result = 0;
+        break;
     }
-    return 0;
+    return result;
 }
 #endif
 

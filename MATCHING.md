@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,096 | 66.83% |
-| Partial | 382 | 2.53% |
+| Matching | 10,098 | 66.85% |
+| Partial | 380 | 2.52% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,794,080 of 3,333,236 bytes (53.82%).
+Code matched: 1,794,176 of 3,333,236 bytes (53.83%).
 
 ## Per-file summary
 
@@ -109,7 +109,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `sound/crowdsys` | 32 | 1 | 1 | 34 |
-| `fe/ovstateeventresults` | 25 | 7 | 2 | 34 |
+| `fe/ovstateeventresults` | 27 | 5 | 2 | 34 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 28 | 3 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
@@ -31938,13 +31938,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateeventresults`
 
-25 matching, 7 partial, 2 not started (34 total)
+27 matching, 5 partial, 2 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_HEAT_STANDINGS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `func_001E7920()` | Matching | 100.00% | 8 |
 | `cOVState_FINAL_STANDINGS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
+| `cUnknownOVState473E00::handleEvent(int, void *)` | Matching | 100.00% | 48 |
+| `cUnknownOVState473D28::handleEvent(int, void *)` | Matching | 100.00% | 48 |
 | `cUnknownOVState473ED8::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
 | `cUnknownOVState473ED8::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cUnknownOVState473ED8::onGainFocus(cUIState *)` | Matching | 100.00% | 48 |
@@ -31963,8 +31965,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_FINAL_STANDINGS::onWidgetCreate(cUIThing *)` | Matching | 96.33% | 120 |
 | `cOVState_HEAT_STANDINGS::onInputBegin(cUIInput *)` | Matching | 96.30% | 120 |
 | `cUnknownOVState473ED8::onCreateScreen` | Partial | 93.92% | 1360 |
-| `cUnknownOVState473E00::handleEvent(int, void *)` | Partial | 91.67% | 48 |
-| `cUnknownOVState473D28::handleEvent(int, void *)` | Partial | 91.67% | 48 |
 | `cOVState_HEAT_STANDINGS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
 | `cOVState_FINAL_STANDINGS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
 | `cUnknownOVState473ED8::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
