@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,800 | 64.87% |
-| Partial | 418 | 2.77% |
-| Not started | 4,889 | 32.36% |
+| Matching | 9,806 | 64.91% |
+| Partial | 424 | 2.81% |
+| Not started | 4,877 | 32.28% |
 | **Total** | **15,107** | |
 
-Code matched: 1,725,028 of 3,333,484 bytes (51.75%).
+Code matched: 1,727,012 of 3,333,484 bytes (51.81%).
 
 ## Per-file summary
 
@@ -44,7 +44,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
 | `sound/musicsys` | 81 | 1 | 3 | 85 |
-| `sound/ssxAudio` | 77 | 3 | 3 | 83 |
+| `sound/ssxAudio` | 78 | 3 | 2 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
@@ -125,10 +125,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldview` | 26 | 1 | 0 | 27 |
 | `ui/uiscreen` | 26 | 0 | 1 | 27 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
+| `util/objectinterface` | 25 | 0 | 1 | 26 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
 | `intersect/tree` | 23 | 1 | 0 | 24 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
-| `util/objectinterface` | 24 | 0 | 2 | 26 |
 | `be/beintscore` | 23 | 0 | 0 | 23 |
 | `movie/ps2/ps2videodriver` | 23 | 0 | 2 | 25 |
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
@@ -249,6 +249,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
 | `dirtysock/dirtyelf` | 7 | 2 | 1 | 10 |
+| `dirtysock/netconnps2` | 2 | 7 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
@@ -397,6 +398,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animdelta` | 2 | 0 | 0 | 2 |
 | `realcore/file/ps2/filesys` | 2 | 0 | 30 | 32 |
 | `realcore/system/cmn/mutex2` | 2 | 0 | 2 | 4 |
+| `realcore/system/cmn/systask` | 2 | 0 | 2 | 4 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
@@ -1454,7 +1456,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00296E18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297498` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002980B0` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_002980B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00298D88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002992D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029AB08` | 1 | 0 | 0 | 1 |
@@ -1924,6 +1926,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/SNDSTRMI_getstreamptr` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/freehandle` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/freeop` | 1 | 0 | 0 | 1 |
@@ -2098,7 +2101,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `dirtysock/dirtylibps2` | 1 | 0 | 1 | 2 |
-| `dirtysock/netconnps2` | 1 | 0 | 8 | 9 |
 | `dirtysock/protoaries-e` | 1 | 0 | 9 | 10 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
@@ -2114,7 +2116,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/codec/cmn/unpack` | 1 | 0 | 2 | 3 |
 | `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
-| `realcore/system/cmn/systask` | 1 | 0 | 3 | 4 |
 | `realcore/system/cmn/timer` | 1 | 0 | 1 | 2 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
@@ -15226,11 +15227,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002980B0`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cSSXAudio::ResetAttachedSounds` | Partial | 84.18% | 136 |
+| `cSSXAudio::ResetAttachedSounds` | Matching | 97.06% | 136 |
 
 ### `_Unknown/func_002989A8`
 
@@ -23968,6 +23969,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDPLATFORM_packetplaycreate(int, void*)` | Matching | 100.00% | 8 |
 
+### `_UnknownLib/SNDSTRMI_getstreamptr`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRMI_getstreamptr` | Matching | 100.00% | 56 |
+
 ### `_UnknownLib/Update`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -24273,10 +24282,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003B69D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B6A38`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -30889,11 +30894,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/netconnps2`
 
-1 matching, 0 partial, 8 not started (9 total)
+2 matching, 7 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `NetConnStartup` | Partial | 99.70% | 176 |
+| `NetConnDisconnect` | Partial | 99.54% | 96 |
+| `NetConnStatus` | Partial | 98.71% | 696 |
+| `NetConnShutdown` | Partial | 96.47% | 128 |
+| `NetConnSleep` | Matching | 95.45% | 88 |
+| `NetConnQuery` | Partial | 93.91% | 136 |
 | `NetConnElapsed` | Matching | 87.50% | 32 |
+| `NetConnConnect` | Partial | 78.54% | 112 |
+| `NetConnMAC` | Partial | 78.47% | 320 |
 
 ### `dirtysock/protoaries-e`
 
@@ -35404,11 +35417,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/systask`
 
-1 matching, 0 partial, 3 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SYNCTASK_init` | Matching | 100.00% | 40 |
+| `SYNCTASK_del` | Matching | 100.00% | 96 |
 
 ### `realcore/system/cmn/timer`
 
@@ -37073,12 +37087,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAsyncSys::DoCancel(bool)` | Matching | 100.00% | 616 |
 | `cAsyncSys::ASYNCSYS_DeInit` | Matching | 100.00% | 104 |
 | `cAsyncSys::ASYNCSYS_QueueLoad(int, char *, int, int)` | Matching | 100.00% | 464 |
+| `cAsyncSys::cAsyncSys(void)` | Matching | 99.98% | 240 |
 | `cAsyncSys::~cAsyncSys(void)` | Matching | 99.97% | 160 |
-| `cAsyncSys::cAsyncSys(void)` | Matching | 99.82% | 240 |
 | `cAsyncSys::ASYNCSYS_Cancel(int)` | Matching | 99.59% | 976 |
 | `cAsyncSys::ASYNCSYS_StartLoad` | Matching | 99.43% | 704 |
 | `cAsyncSys::ASYNCSYS_Update` | Partial | 95.73% | 1528 |
-| `cAsyncSys::ASYNCSYS_Init(unsigned int, int)` | Matching | 93.89% | 72 |
+| `cAsyncSys::ASYNCSYS_Init(unsigned int, int)` | Matching | 94.44% | 72 |
 
 ### `sound/audiointerface`
 
@@ -37578,7 +37592,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-77 matching, 3 partial, 3 not started (83 total)
+78 matching, 3 partial, 2 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37618,6 +37632,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_00289448` | Matching | 99.90% | 40 |
 | `SSXAUDIO_DeInit()` | Matching | 99.88% | 64 |
 | `cSSXAudio::SetCurrVolume(eVolumeControl, float)` | Matching | 99.78% | 544 |
+| `cSSXAudio::cSSXAudio(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.72% | 1448 |
 | `cSSXAudio::InGameLoad` | Matching | 99.68% | 1344 |
 | `cSSXAudio::SetPreset(int)` | Matching | 99.57% | 1080 |
 | `cSSXAudio::MixVolume(int)` | Matching | 99.57% | 1016 |
@@ -38679,7 +38694,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/objectinterface`
 
-24 matching, 0 partial, 2 not started (26 total)
+25 matching, 0 partial, 1 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38693,6 +38708,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cObjectInterface::getFlagManager` | Matching | 99.75% | 16 |
 | `cObjectInterface::getInstanceMan` | Matching | 99.75% | 16 |
 | `cObjectInterface::getWorld` | Matching | 99.50% | 8 |
+| `cObjectInterface::isSphereOccluded(t4Vector const &)` | Matching | 97.47% | 160 |
 | `cObjectInterface::getPosition(int)` | Matching | 94.39% | 72 |
 | `cObjectInterface::getPeakNumber` | Matching | 92.86% | 56 |
 | `cObjectInterface::addToFocusBox(tInstanceRecord *)` | Matching | 91.58% | 48 |
