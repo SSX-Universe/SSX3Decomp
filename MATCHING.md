@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,946 | 65.84% |
-| Partial | 437 | 2.89% |
-| Not started | 4,724 | 31.27% |
+| Matching | 9,948 | 65.85% |
+| Partial | 439 | 2.91% |
+| Not started | 4,720 | 31.24% |
 | **Total** | **15,107** | |
 
-Code matched: 1,757,824 of 3,333,484 bytes (52.73%).
+Code matched: 1,758,040 of 3,333,484 bytes (52.74%).
 
 ## Per-file summary
 
@@ -378,6 +378,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `realcore/codec/cmn/unpack` | 1 | 2 | 0 | 3 |
 | `realcore/system/cmn/realexit` | 2 | 1 | 0 | 3 |
+| `realcore/system/cmn/systask` | 3 | 0 | 1 | 4 |
 | `render/bezierman` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -404,7 +405,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/loadpack` | 2 | 0 | 0 | 2 |
 | `realcore/std/cmn/strconv` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
-| `realcore/system/cmn/systask` | 2 | 0 | 2 | 4 |
 | `realcore/system/cmn/timer` | 2 | 0 | 0 | 2 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
@@ -1943,6 +1943,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/HasCodec` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movechannel` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movedevice` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
@@ -2126,6 +2127,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D8500` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8530` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8540` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D85C8` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8780` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8CB0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D9A40` | 1 | 0 | 0 | 1 |
@@ -2202,6 +2204,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sseqavol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqres` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sst3dpos` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstpmult` | 0 | 1 | 0 | 1 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
@@ -24057,7 +24060,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int, void *)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E120`
 
@@ -28121,7 +28128,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D85C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D85C8` | Partial | 84.66% | 440 |
 
 ### `_UnknownLib/sn114lib/func_003D8780`
 
@@ -35809,12 +35820,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/systask`
 
-2 matching, 0 partial, 2 not started (4 total)
+3 matching, 0 partial, 1 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SYNCTASK_init` | Matching | 100.00% | 40 |
 | `SYNCTASK_del` | Matching | 100.00% | 96 |
+| `SYNCTASK_add` | Matching | 98.08% | 208 |
 
 ### `realcore/system/cmn/timer`
 
@@ -37485,7 +37497,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sst3dpos`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_setazimuth` | Partial | 67.27% | 88 |
 
 ### `snd/cmn/sstop`
 
