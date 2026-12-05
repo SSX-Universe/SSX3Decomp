@@ -203,18 +203,8 @@ char* func_003E2F70(const void* data, int index, char* buffer);        // member
 char* func_003E2FC8(const void* data, int index, char* buffer);        // member index's name (BIG_locateentryz)
 // A case-blind strcmp (the PSP's BIG_stricmp sits at the same place, just before BIG_typeofheader).
 int func_003E2490(const char* s1, const char* s2);
-// FILEDEV_init in the PSP build (which also takes the name count and the name table buffer).
-void func_003E3020(int handles, int names);
 // Sets up the file name table in buffer for count names (FILESYS_initadr).
 int func_003E4040(int count, char* buffer);
-// FILEDEV_open, FILEDEV_getsize and FILEDEV_close in the PSP build (FILESYS_bypassqueuefileinfo). The open stores
-// the device file in *fd and returns nonzero on success.
-int func_003E3208(const char* name, int flags, int* fd);
-int func_003E34E8(int fd);
-int func_003E32F8(int fd); // returns 0 on success
-// FILEDEV_readreq and FILEDEV_write in the PSP build: queue a read or write of size bytes at offset.
-void func_003E3350(int fd, void* data, int offset, int size);
-void func_003E3478(int fd, void* data, int offset, int size);
 // Stored in a newly opened HANDLE_def at 0xC (the PSP stores DVDstartsector after bigoffset).
 int func_003E3538(int fd);
 // Finishes the running operation with this success flag and starts the next (PSP name and signature).
@@ -223,6 +213,23 @@ void iFILESYS_CommandCompleteCallback(int success);
 #ifdef __cplusplus
 }
 #endif
+
+// The file device layer. PSP names with C++ linkage, as in the PSP map. Some PS2 versions take fewer arguments
+// than the PSP's (their bodies and callers use only these), so each mangled name follows the PS2 arguments and
+// the comment gives the PSP signature (bulletin 318; docs/notes/psp_arity.md).
+// Sets up the device file handles (FILESYS_initadr). PSP: FILEDEV_init(int, int, char*, int).
+void FILEDEV_init(int handles, int names);
+// Opens name, stores the device file in *fd and returns nonzero on success (FILESYS_bypassqueuefileinfo).
+// PSP: FILEDEV_open(const char*, unsigned int, int*, bool).
+int FILEDEV_open(const char* name, unsigned int flags, int* fd);
+// The size of the open file fd. PSP: FILEDEV_getsize(int, char*).
+int FILEDEV_getsize(int fd);
+// Returns 0 on success. PSP: FILEDEV_close(int, bool).
+int FILEDEV_close(int fd);
+// Queue a read or write of size bytes at offset. PSP: FILEDEV_readreq(int, void*, int, int, bool) and
+// FILEDEV_write(int, void*, int, int).
+void FILEDEV_readreq(int fd, void* data, int offset, int size);
+void FILEDEV_write(int fd, void* data, int offset, int size);
 
 // C++ linkage, as in the PSP map (BIG_debuginfo__FPCvPiPUi).
 // The size of a BIG header's debug trailer (8), or 0 when there is none; stores its version and stamp.

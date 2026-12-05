@@ -82,7 +82,7 @@ int FILESYS_initadr(int handles, int names, int ops, void* buffer)
         } else {
             nameTable = 0;
         }
-        func_003E3020(handles, nameTable);
+        FILEDEV_init(handles, nameTable);
         return 1;
     }
     return 0;
@@ -424,12 +424,12 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
         }
         found = 0;
         if (type & 1) {
-            if (func_003E3208(command->handle->name, command->value, &command->handle->info.fh) != 0) {
+            if (FILEDEV_open(command->handle->name, command->value, &command->handle->info.fh) != 0) {
                 found = 1;
                 if ((int)command->op.sep.type == FOPTYPE_exist) {
-                    func_003E32F8(command->handle->info.fh);
+                    FILEDEV_close(command->handle->info.fh);
                 } else {
-                    command->handle->length = func_003E34E8(command->handle->info.fh);
+                    command->handle->length = FILEDEV_getsize(command->handle->info.fh);
                     command->handle->Unknown0C = func_003E3538(command->handle->info.fh);
                 }
             }
@@ -461,7 +461,7 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
         command->error = 1;
         if (command->handle != 0) {
             if (command->handle->bigoffset == 0) {
-                command->error = func_003E32F8(command->handle->info.fh);
+                command->error = FILEDEV_close(command->handle->info.fh);
             } else {
                 command->error = 0;
             }
@@ -473,17 +473,17 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
     case FOPTYPE_read:
         if (command->amount > 0) {
             if (command->handle->bigoffset != 0) {
-                func_003E3350(command->handle->info.pBig->handle->info.fh, command->data,
+                FILEDEV_readreq(command->handle->info.pBig->handle->info.fh, command->data,
                               command->handle->bigoffset + command->value, command->amount);
             } else {
-                func_003E3350(command->handle->info.fh, command->data, command->value, command->amount);
+                FILEDEV_readreq(command->handle->info.fh, command->data, command->value, command->amount);
             }
         } else {
             iFILESYS_CommandCompleteCallback(1);
         }
         break;
     case FOPTYPE_write:
-        func_003E3478(command->handle->info.fh, command->data, command->value, command->amount);
+        FILEDEV_write(command->handle->info.fh, command->data, command->value, command->amount);
         break;
     case FOPTYPE_size:
         command->value = command->handle->length;
@@ -543,10 +543,10 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info
         }
     }
     if (type & 1) {
-        if (func_003E3208(fileName, flags, &fd) != 0) {
+        if (FILEDEV_open(fileName, flags, &fd) != 0) {
             found = 1;
-            info->Size = func_003E34E8(fd);
-            func_003E32F8(fd);
+            info->Size = FILEDEV_getsize(fd);
+            FILEDEV_close(fd);
         }
     }
     if (found) {
