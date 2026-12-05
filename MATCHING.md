@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,798 | 64.86% |
+| Matching | 9,800 | 64.87% |
 | Partial | 418 | 2.77% |
-| Not started | 4,891 | 32.38% |
+| Not started | 4,889 | 32.36% |
 | **Total** | **15,107** | |
 
-Code matched: 1,723,804 of 3,333,484 bytes (51.71%).
+Code matched: 1,725,028 of 3,333,484 bytes (51.75%).
 
 ## Per-file summary
 
@@ -91,9 +91,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `visualfx/avalanche` | 37 | 3 | 1 | 41 |
+| `sound/icepick/worldtriggermanager` | 39 | 0 | 1 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
-| `sound/icepick/worldtriggermanager` | 38 | 0 | 2 | 40 |
 | `fe/ovstates` | 36 | 1 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
@@ -2127,6 +2127,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstpmult` | 0 | 1 | 0 | 1 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
@@ -37003,7 +37004,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sseqstat`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDseqstatus` | Matching | 100.00% | 88 |
 
 ### `snd/cmn/sseqvol`
 
@@ -37285,7 +37290,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldtriggermanager`
 
-38 matching, 0 partial, 2 not started (40 total)
+39 matching, 0 partial, 1 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37295,6 +37300,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldTriggerManager::GetFreeInstance` | Matching | 100.00% | 48 |
 | `cWorldTriggerManager::StopAllTriggers` | Matching | 100.00% | 112 |
 | `cWorldTriggerManager::StopTrigger(int)` | Matching | 100.00% | 136 |
+| `cWorldTriggerManager::HandleCollision(int, int, cRider const *, int)` | Matching | 100.00% | 1136 |
 | `cWorldTriggerManager::TriggerToPatch(int, int &, int &, bool &, int, eTriggerToPatchCheck)` | Matching | 100.00% | 384 |
 | `cWorldTriggerManager::AdvancedTriggerToPatch(int, int &, int &, bool &, int)` | Matching | 100.00% | 96 |
 | `cWorldTriggerManager::AdvancedTriggerToString(int, char *)` | Matching | 100.00% | 8 |
