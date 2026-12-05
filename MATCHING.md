@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,942 | 65.81% |
+| Matching | 9,945 | 65.83% |
 | Partial | 437 | 2.89% |
-| Not started | 4,728 | 31.30% |
+| Not started | 4,725 | 31.28% |
 | **Total** | **15,107** | |
 
-Code matched: 1,757,036 of 3,333,484 bytes (52.71%).
+Code matched: 1,757,416 of 3,333,484 bytes (52.72%).
 
 ## Per-file summary
 
@@ -1369,6 +1369,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00243B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243B80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243C00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00243C30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244230` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244238` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244A38` | 1 | 0 | 0 | 1 |
@@ -1939,6 +1940,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/FILE_loadpackat` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackatz` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/GetCodecIData` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/HasCodec` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movechannel` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movedevice` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
@@ -2179,6 +2181,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `object/fencenode` | 1 | 0 | 8 | 9 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
+| `realcore/system/cmn/memfill` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memmove` | 1 | 0 | 0 | 1 |
 | `realcore/system/ps2/threads` | 1 | 0 | 2 | 3 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
@@ -13594,7 +13597,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00243C30`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFELoadScreen::cFELoadScreen(void)` | Matching | 0.00% | 64 |
 
 ### `_Unknown/func_00243C70`
 
@@ -24002,7 +24009,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/HasCodec`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::HasCodec` | Matching | 75.00% | 16 |
 
 ### `_UnknownLib/PRINT_movechannel`
 
@@ -35744,7 +35755,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/memfill`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_fill` | Matching | 100.00% | 300 |
 
 ### `realcore/system/cmn/memmove`
 
