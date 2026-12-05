@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,973 | 66.02% |
-| Partial | 439 | 2.91% |
-| Not started | 4,695 | 31.08% |
+| Matching | 9,976 | 66.04% |
+| Partial | 440 | 2.91% |
+| Not started | 4,691 | 31.05% |
 | **Total** | **15,107** | |
 
-Code matched: 1,763,960 of 3,333,484 bytes (52.92%).
+Code matched: 1,764,864 of 3,333,484 bytes (52.94%).
 
 ## Per-file summary
 
@@ -863,6 +863,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cWScriptCacheEntry_getGlobalScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getNumMissionScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getNumProcessScripts` | 1 | 0 | 0 | 1 |
+| `_Unknown/cWScriptCacheEntry_getProcessScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getWScriptScript` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptMission_isMission` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptMission_isScopeLocal` | 1 | 0 | 0 | 1 |
@@ -2142,6 +2143,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D85C8` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8780` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8CB0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D93C0` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D9A40` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D9AC8` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D9ED0` | 0 | 1 | 0 | 1 |
@@ -2168,6 +2170,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003DAC20` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DACA8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DACE8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DAE48` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DAFD0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB008` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB040` | 1 | 0 | 0 | 1 |
@@ -2176,6 +2179,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003DB3E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB440` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB4D0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DB5C0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB790` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB838` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB978` | 1 | 0 | 0 | 1 |
@@ -6153,7 +6157,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cWScriptCacheEntry_getProcessScripts`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWScriptCacheEntry::getProcessScripts(void) const` | Matching | 91.67% | 48 |
 
 ### `_Unknown/cWScriptCacheEntry_getWScriptScript`
 
@@ -28225,7 +28233,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D93C0`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D93C0` | Partial | 98.25% | 504 |
 
 ### `_UnknownLib/sn114lib/func_003D95B8`
 
@@ -28453,7 +28465,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DAE48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DAE48` | Matching | 99.79% | 392 |
 
 ### `_UnknownLib/sn114lib/func_003DAFD0`
 
@@ -28521,7 +28537,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DB5C0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DB5C0` | Matching | 99.01% | 464 |
 
 ### `_UnknownLib/sn114lib/func_003DB790`
 
