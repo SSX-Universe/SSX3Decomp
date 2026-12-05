@@ -126,6 +126,17 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_003DCF10);
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DCF40);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_callbackop);
+#ifdef SKIP_ASM
+// Sets the function called when an operation finishes; calls it at once if the operation has already finished.
+void FILESYS_callbackop(int op, void (*callback)(int, int, void*))
+{
+    FILEOPERATION_def* fop = &D_00519AB0.Unknown28[((OP_def*)&op)->sep.index];
+    fop->callback = callback;
+    if (fop->status != 0) {
+        callback(op, fop->status, fop->userdata);
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_priorityop);
 #ifdef SKIP_ASM

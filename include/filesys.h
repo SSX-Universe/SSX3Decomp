@@ -63,7 +63,7 @@ void FILESYS_cancelop(int op);
 // Changes the priority of a queued operation (PSP name).
 void FILESYS_priorityop(int op, int priority);
 // Sets the function called when an operation finishes: callback(op, result, userdata).
-int FILESYS_callbackop(int op, void (*callback)(int, int, void*));
+void FILESYS_callbackop(int op, void (*callback)(int, int, void*));
 // An operation's status once it has finished (1 when it succeeded).
 int FILESYS_opstatus(int op);
 // Queue a size (of an open file), an existence check, or a big-file add or removal; return the op (0 on failure).
