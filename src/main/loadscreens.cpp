@@ -398,7 +398,7 @@ INCLUDE_ASM("main/loadscreens", __12cStartScreen16eStartScreenType);
 cStartScreen::cStartScreen(eStartScreenType type)
 {
     meStartScreen_type = type;
-    mEngine = 0;
+    mpUI = 0;
 }
 #endif
 
@@ -409,17 +409,17 @@ INCLUDE_ASM("main/loadscreens", load__12cStartScreen);
 void cStartScreen::load()
 {
     cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
-    mEngine = new ("UIEngine", 0x100, 0) cUIEngine;
-    mEngine->loadFile("data/ui/su");
-    mEngine->setLocaleInterface(SSXApp->FELocale);
-    mEngine->setInput(new ("GLUIInput", 0x100, 0) cFEInput);
-    mEngine->setFontInterface(SSXApp->FontInterface);
+    mpUI = new ("UIEngine", 0x100, 0) cUIEngine;
+    mpUI->loadFile("data/ui/su");
+    mpUI->setLocaleInterface(SSXApp->FELocale);
+    mpUI->setInput(new ("GLUIInput", 0x100, 0) cFEInput);
+    mpUI->setFontInterface(SSXApp->FontInterface);
     if (meStartScreen_type == eStartScreen_Legal) {
-        cUIState* state = new ("cFEStateMemCard", 0, 0) cFEStateMemCard(mEngine);
-        mEngine->getStateStack()->push(state);
+        cUIState* state = new ("cFEStateMemCard", 0, 0) cFEStateMemCard(mpUI);
+        mpUI->getStateStack()->push(state);
     } else if (meStartScreen_type == eStartScreen_Progressive) {
-        cUIState* state = new ("cFEStateProgressive", 0, 0) cFEStateProgressive(mEngine);
-        mEngine->getStateStack()->push(state);
+        cUIState* state = new ("cFEStateProgressive", 0, 0) cFEStateProgressive(mpUI);
+        mpUI->getStateStack()->push(state);
     }
 }
 #endif
@@ -455,7 +455,7 @@ INCLUDE_ASM("main/loadscreens", update__12cStartScreen);
 void cStartScreen::update()
 {
     static_cast<cLoadScreen*>(static_cast<cFadeScreen*>(this))->cLoadScreen::update();
-    mEngine->update();
+    mpUI->update();
     DisplayTicks++;
 }
 #endif
@@ -465,8 +465,8 @@ INCLUDE_ASM("main/loadscreens", purge__12cStartScreen);
 void cStartScreen::purge()
 {
     cGraphicsMan::TheGraphicsMan->FlushRenderer();
-    delete mEngine;
-    mEngine = 0;
+    delete mpUI;
+    mpUI = 0;
     func_0036A020(cGraphicsMan::TheGraphicsMan);
 }
 #endif
@@ -478,7 +478,7 @@ bool cStartScreen::render()
     if (!cGraphicsMan::TheGraphicsMan->IsRenderReady())
         return false;
     if (!drawFade())
-        mEngine->render2D();
+        mpUI->render2D();
     cGraphicsMan::TheGraphicsMan->DrawFrame();
     return true;
 }
@@ -499,15 +499,15 @@ void cGameLoadScreen::load()
 {
     cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    mEngine = new ("UIEngine", 0x100, 0) cUIEngine;
-    mEngine->loadFile("data/ui/gl");
-    mEngine->setFontInterface(SSXApp->FontInterface);
-    mEngine->setLocaleInterface(SSXApp->FELocale);
-    mEngine->setInput(new ("GLUIInput", 0x100, 0) cFEInput);
+    mpUI = new ("UIEngine", 0x100, 0) cUIEngine;
+    mpUI->loadFile("data/ui/gl");
+    mpUI->setFontInterface(SSXApp->FontInterface);
+    mpUI->setLocaleInterface(SSXApp->FELocale);
+    mpUI->setInput(new ("GLUIInput", 0x100, 0) cFEInput);
     cUIState* state;
     if (D_004A19D8 || (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT &&
                        (race->getGameMode() == kGAMEMODE_FREERIDE || race->getGameMode() == kGAMEMODE_TIMECHALLENGE))) {
-        state = new ("cGameLoadStateOutLodge", 0, 0) cGameLoadStateOutLodge(mEngine);
+        state = new ("cGameLoadStateOutLodge", 0, 0) cGameLoadStateOutLodge(mpUI);
         D_004A19D8 = 0;
     } else {
         // A world circuit event rather than a free ride or time challenge from the lodge, built up as a value:
@@ -520,16 +520,16 @@ void cGameLoadScreen::load()
             }
         }
         if (worldCircuit) {
-            state = new ("cGameLoadStateConquer", 0, 0) cGameLoadStateConquer(mEngine);
+            state = new ("cGameLoadStateConquer", 0, 0) cGameLoadStateConquer(mpUI);
             D_004A19DC = 0;
         } else {
-            cGameLoadState* loadState = new ("cGameLoadState", 0, 0) cGameLoadState(mEngine);
+            cGameLoadState* loadState = new ("cGameLoadState", 0, 0) cGameLoadState(mpUI);
             state = loadState;
             loadState->mpParentModule = this;
             loadTexture();
         }
     }
-    mEngine->getStateStack()->push(state);
+    mpUI->getStateStack()->push(state);
 }
 #endif
 
@@ -599,7 +599,7 @@ INCLUDE_ASM("main/loadscreens", purge__15cGameLoadScreen);
 void cGameLoadScreen::purge()
 {
     cGraphicsMan::TheGraphicsMan->FlushRenderer();
-    delete mEngine;
+    delete mpUI;
     for (int i = 0; i < 2; i++) {
         if (mTexID[i])
             cGraphicsMan::TheGraphicsMan->RemoveTexture(mTexID[i]);
@@ -616,7 +616,7 @@ bool cGameLoadScreen::render()
     if (!cGraphicsMan::TheGraphicsMan->IsRenderReady())
         return false;
     if (!drawFade())
-        mEngine->render2D();
+        mpUI->render2D();
     cGraphicsMan::TheGraphicsMan->DrawFrame();
     return true;
 }
@@ -626,7 +626,7 @@ INCLUDE_ASM("main/loadscreens", update__15cGameLoadScreen);
 #ifdef SKIP_ASM
 void cGameLoadScreen::update()
 {
-    mEngine->update();
+    mpUI->update();
     cLoadScreen::update();
 }
 #endif
@@ -638,28 +638,28 @@ INCLUDE_ASM("main/loadscreens", load__13cFELoadScreen);
 void cFELoadScreen::load()
 {
     cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
-    mEngine = new ("UIEngine", 0x100, 0) cUIEngine;
-    mEngine->loadFile("data/ui/fl");
-    mEngine->setFontInterface(SSXApp->FontInterface);
-    mEngine->setLocaleInterface(SSXApp->FELocale);
-    mEngine->setInput(new ("FLUIInput", 0x100, 0) cFEInput);
+    mpUI = new ("UIEngine", 0x100, 0) cUIEngine;
+    mpUI->loadFile("data/ui/fl");
+    mpUI->setFontInterface(SSXApp->FontInterface);
+    mpUI->setLocaleInterface(SSXApp->FELocale);
+    mpUI->setInput(new ("FLUIInput", 0x100, 0) cFEInput);
     cGameModeMan* modes = SSXApp->GameModeMan;
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cUIState* state;
     if (cRealFE::mStartState == 0x27) {
-        state = new ("cFELoadStateInLodge", 0, 0) cFELoadStateInLodge(mEngine);
+        state = new ("cFELoadStateInLodge", 0, 0) cFELoadStateInLodge(mpUI);
     } else if (!modes->bAreResultsLocked || race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
-        cFELoadHintState* hint = new ("cFELoadHintState", 0, 0) cFELoadHintState(mEngine);
+        cFELoadHintState* hint = new ("cFELoadHintState", 0, 0) cFELoadHintState(mpUI);
         state = hint;
         hint->mpParentModule = this;
         loadTexture(1);
     } else {
-        cFELoadState* plain = new ("cFELoadState", 0, 0) cFELoadState(mEngine);
+        cFELoadState* plain = new ("cFELoadState", 0, 0) cFELoadState(mpUI);
         state = plain;
         plain->mpParentModule = this;
         loadTexture(2);
     }
-    mEngine->getStateStack()->push(state);
+    mpUI->getStateStack()->push(state);
     SplashTexID = -1;
 }
 #endif
@@ -727,7 +727,7 @@ void cFELoadScreen::purge()
     cGraphicsMan::TheGraphicsMan->FlushRenderer();
     if (SplashTexID >= 0)
         cGraphicsMan::TheGraphicsMan->RemoveTexture(SplashTexID);
-    delete mEngine;
+    delete mpUI;
     for (int i = 0; i < 2; i++) {
         if (mTexID[i])
             cGraphicsMan::TheGraphicsMan->RemoveTexture(mTexID[i]);
@@ -744,7 +744,7 @@ bool cFELoadScreen::render()
     if (!cGraphicsMan::TheGraphicsMan->IsRenderReady())
         return false;
     if (!drawFade())
-        mEngine->render2D();
+        mpUI->render2D();
     cGraphicsMan::TheGraphicsMan->DrawFrame();
     return true;
 }
@@ -754,7 +754,7 @@ INCLUDE_ASM("main/loadscreens", update__13cFELoadScreen);
 #ifdef SKIP_ASM
 void cFELoadScreen::update()
 {
-    mEngine->update();
+    mpUI->update();
     static_cast<cLoadScreen*>(static_cast<cFadeScreen*>(this))->cLoadScreen::update();
 }
 #endif

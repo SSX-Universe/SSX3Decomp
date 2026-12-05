@@ -13,14 +13,15 @@
 class cUIEngine;
 
 // The base of the load screens (PSP cLoadScreen, size 0x10; retail vtable _vt$11cLoadScreen). cFELoadScreen's
-// vtable keeps its loseFocus, and its out-of-line constructor (0x00243B18) zeroes the word at 0xC, the PSP's
-// cUIEngine* mpUI (declared in the derived classes here as mEngine). Its loseFocus (slot 4) and update
-// (slot 6) wrap cFadeScreen's.
+// vtable keeps its loseFocus. Its loseFocus (slot 4) and update (slot 6) wrap cFadeScreen's.
 class cLoadScreen : public cFadeScreen {
 public:
+    cLoadScreen() { mpUI = 0; }
     virtual ~cLoadScreen() {}
     bool loseFocus(); // cFadeScreen::loseFocus once the load is complete
     void update();
+
+    /* 0x0C */ cUIEngine* mpUI; // PSP name
 };
 
 // The loading screen shown before a game (retail vtable _vt$18cPreGameLoadScreen). Only the members used by decompiled code
@@ -74,7 +75,6 @@ class cGameLoadScreen : public cLoadScreen {
 public:
     cGameLoadScreen()
     {
-        mEngine = 0;
         mTexID[0] = 0;
         mTexID[1] = 0;
     }
@@ -86,7 +86,6 @@ public:
     void update();
     bool render();
 
-    /* 0x0C */ cUIEngine* mEngine;
     /* 0x10 */ int mTexID[2];
 };
 
@@ -144,7 +143,6 @@ public:
     void update();
     bool render();
 
-    /* 0x0C */ cUIEngine* mEngine;
     /* 0x10 */ int SplashTexID;
     /* 0x14 */ int DisplayTicks;
     /* 0x18 */ eStartScreenType meStartScreen_type;
@@ -158,7 +156,6 @@ class cFELoadScreen : public cLoadScreen {
 public:
     cFELoadScreen()
     {
-        mEngine = 0;
         mTexID[0] = 0;
         mTexID[1] = 0;
     }
@@ -172,7 +169,6 @@ public:
     // Loads the screen's pictures for kind 1 (hint) or 2 (plain) (unnamed; see docs/unnamed_symbols.md).
     void loadTexture(int kind); // PSP name (loadTexture(void) there; the PS2 takes the kind)
 
-    /* 0x0C */ cUIEngine* mEngine;
     /* 0x10 */ int mTexID[2];
     /* 0x18 */ int SplashTexID;
 };
