@@ -22,7 +22,6 @@ bxSphereTree& bxSphereTree::operator=(const bxSphereTree& other)
 
 INCLUDE_ASM("intersect/bxtree", Load__12bxSphereTreePUci);
 #ifdef SKIP_ASM
-// 98.04%: register choice in the level/tree pointers (docs/problematic_functions.md).
 // Points the tree at its packed data: two sizes, the header fields, then the levels and the compressed tree.
 int bxSphereTree::Load(unsigned char* data, int treeID)
 {
@@ -43,12 +42,13 @@ int bxSphereTree::Load(unsigned char* data, int treeID)
     MEM_copy(&treeInfo->centerOfMass, data + 0x1C, sizeof(t3Vector));
     MEM_copy(treeInfo->momentOfInertia, data + 0x28, sizeof(treeInfo->momentOfInertia));
     MEM_copy(treeInfo->invMomentOfInertia, data + 0x4C, sizeof(treeInfo->invMomentOfInertia));
-    tLevel* levels = reinterpret_cast<tLevel*>(data + 0x70);
-    treeInfo->levels = levels;
-    int numLevels = treeInfo->depth + 1;
-    unsigned char* cmpTree = reinterpret_cast<unsigned char*>(levels + numLevels);
-    treeInfo->cmpTree = cmpTree;
-    unsigned char* end = cmpTree + bitSize + compressedSize;
+    // One cursor walks the variable part: the levels, the compressed tree, then to the end of the data.
+    unsigned char* cursor = data + 0x70;
+    treeInfo->levels = reinterpret_cast<tLevel*>(cursor);
+    cursor += (treeInfo->depth + 1) * sizeof(tLevel);
+    treeInfo->cmpTree = cursor;
+    cursor += bitSize;
+    cursor += compressedSize;
     if (treeInfo->isCompressed) {
         treeInfo->bitTree = 0;
     } else {
@@ -60,7 +60,7 @@ int bxSphereTree::Load(unsigned char* data, int treeID)
     center.z = treeInfo->rootCenter.z;
     center.w = 1.0f;
     transCenter = center;
-    return end - data;
+    return cursor - data;
 }
 #endif
 
