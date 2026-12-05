@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,019 | 66.32% |
-| Partial | 445 | 2.95% |
-| Not started | 4,643 | 30.73% |
+| Matching | 10,020 | 66.33% |
+| Partial | 446 | 2.95% |
+| Not started | 4,641 | 30.72% |
 | **Total** | **15,107** | |
 
-Code matched: 1,777,104 of 3,333,484 bytes (53.31%).
+Code matched: 1,777,280 of 3,333,484 bytes (53.32%).
 
 ## Per-file summary
 
@@ -144,6 +144,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/font` | 21 | 0 | 0 | 21 |
 | `render/irradiance` | 18 | 3 | 2 | 23 |
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
+| `realcore/file/ps2/filesys` | 19 | 1 | 12 | 32 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistate` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
@@ -155,7 +156,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 19 | 0 | 26 | 45 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
-| `realcore/file/ps2/filesys` | 18 | 1 | 13 | 32 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
@@ -2243,6 +2243,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sbadd` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
+| `snd/cmn/smidaz` | 0 | 1 | 0 | 1 |
 | `snd/cmn/smidplay` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidptch` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
@@ -35927,12 +35928,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-18 matching, 1 partial, 13 not started (32 total)
+19 matching, 1 partial, 12 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_overhead` | Matching | 100.00% | 72 |
 | `FILESYS_waitop` | Matching | 100.00% | 312 |
+| `FILESYS_exists` | Matching | 100.00% | 176 |
 | `FILESYS_open` | Matching | 100.00% | 184 |
 | `FILESYS_write` | Matching | 100.00% | 192 |
 | `FILESYS_size` | Matching | 100.00% | 152 |
@@ -37647,7 +37649,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidaz`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDMIDI_azimuth` | Partial | 93.45% | 224 |
 
 ### `snd/cmn/smidi`
 
