@@ -787,6 +787,17 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 - _Unknown/func_002EA538 (w4, 2026-12-04): `0x002EA538` `func_002EA538__FPP13cBoardTrailFXi(cBoardTrailFX** trails, int count)` draws the board trails of count riders in one pass (pushes a draw state, walks each trail's samples). PS2 only: cAI::render calls it where the PSP build calls cRiderHandler::renderBoardTrailFX per rider. A free function because it never uses a0 as this (a0 is the array). No PSP or July 17 name (psp_class --methods cBoardTrailFX: reset, update, render, initialize, shouldSample, shouldPlow, replay frame I/O).
 - be/beintbagt (spare, 2026-12-04): `0x00150558` `func_00150558__FiP16tUnknownBAGTData(int character, tUnknownBAGTData* data)` sets up a character's default uber variants for the first 15 grab slots and their variant masks. Its only caller is cBEProfileLib::func_00151600 (new profile setup). Checked PSP + July 17, none found (no PSP counterpart in cBEBAGTInterface or the map; July 17 only has the BAGT inlines and vtable).
 
+## realcore/file/cmn/locatbig (2026-12-05, w6)
+
+- `func_003E2740`, `func_003E2D60`, `func_003E2DA8`, `func_003E2E50`, `func_003E2F70`, `func_003E2FC8`: PS2-only
+  BIG helpers with no PSP counterpart and no July 17 name (checked both). 0x003E2740 returns the version from
+  BIG_debuginfo; 0x003E2D60/0x003E2DA8 return the address of member number `index`, and 0x003E2F70/0x003E2FC8
+  copy its name (each pair through BIG_locateentry and BIG_locateentryz); 0x003E2E50 runs BIG_locate over a
+  comma-separated name list. Declared in include/filesys.h.
+- `func_003E2490` (its own `_UnknownLib` C unit): a case-insensitive strcmp sitting just before BIG_typeofheader,
+  where the PSP has `BIG_stricmp(const char*, const char*)` (0x0032823C, just before its BIG_typeofheader).
+  BIG_locateentryz calls it. It probably belongs to locatbig (a split and a rename for the naming pass).
+
 ## camera/race/racealgorithms static data (2026-12-04, w2)
 
 - `D_004C53A0` (t4Matrix, camera/race/racealgorithms): built by the unit's static initialiser as t4Matrix(0,-1,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,1) (columns), so x = -y, y = z, z = x: a world-to-camera axis swap. camera/camera's cSimpleCamera::updateCamMat, cCamera::updateCamMat and tUnknownFECamera::func_0015E050 load it where a view matrix starts (all three now use it). No PSP name found: the PSP builds it at 0x4D3EA0 in __sti__all_in_one_camera_cpp, but no DWARF variable carries it.

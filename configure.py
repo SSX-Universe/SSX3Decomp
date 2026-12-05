@@ -168,8 +168,12 @@ STATIC_INIT_UNITS = static_init_units()
 # EA's realcore, snd, shape and netgame libraries address their globals absolutely (lui/addiu), never through
 # $gp. DirtySock and the 0x003D6000-0x003DBFFF library do use $gp, so _UnknownLib and dirtysock/ keep the default,
 # except DirtyDnas and DirtyElf, which address their globals and strings absolutely too.
+# realcore/file/cmn/locatbig is C++ (the PSP map mangles BIG_debuginfo and its statics) but was built without
+# -fforce-addr: retail keeps the inlined getm reader's pointer in a register (addiu a0,s0,12; lbu 0xc(s0);
+# lbu 0x1(a0) ...), which -fforce-addr always folds into the base. -fno-force-addr comes after COMMON_CXXFLAGS.
 UNIT_CFLAGS = {"src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/netgame/": " -G0",
-               "src/dirtysock/dirtydnas.c": " -G0", "src/dirtysock/dirtyelf.c": " -G0"}
+               "src/dirtysock/dirtydnas.c": " -G0", "src/dirtysock/dirtyelf.c": " -G0",
+               "src/realcore/file/cmn/locatbig.cpp": " -fno-force-addr"}
 
 
 def unit_cflags(src_paths) -> str:

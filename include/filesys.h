@@ -145,9 +145,21 @@ void* func_003E2E20(const void* data, const char* name); // BIG_locate through f
 int BIG_count(const void* data);
 // The BIG header type of data (1 for the 16-bit-count format, 2 or 3 for 32-bit counts), or 0.
 int BIG_typeofheader(const void* data);
+int func_003E2740(const void* data);                                   // the version from BIG_debuginfo
+void* func_003E2D60(const void* data, int index);                      // member index's address (BIG_locateentry)
+void* func_003E2DA8(const void* data, int index);                      // member index's address (BIG_locateentryz)
+void func_003E2E50(const void* data, char* names, void** addresses);   // BIG_locate for a comma-separated list
+char* func_003E2F70(const void* data, int index, char* buffer);        // member index's name (BIG_locateentry)
+char* func_003E2FC8(const void* data, int index, char* buffer);        // member index's name (BIG_locateentryz)
+// A case-blind strcmp (the PSP's BIG_stricmp sits at the same place, just before BIG_typeofheader).
+int func_003E2490(const char* s1, const char* s2);
 
 #ifdef __cplusplus
 }
 #endif
+
+// C++ linkage, as in the PSP map (BIG_debuginfo__FPCvPiPUi).
+// The size of a BIG header's debug trailer (8), or 0 when there is none; stores its version and stamp.
+int BIG_debuginfo(const void* data, int* version, unsigned int* stamp);
 
 #endif /* FILESYS_H */
