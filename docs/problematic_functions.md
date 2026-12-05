@@ -469,13 +469,14 @@ result's Int) is scheduled after the `sll` (retail before it). Tried: table as p
 reference, a getGlobalTable inline, the section through a local/getter/cast, the cLunoVar ctor store order
 and initialiser list, an empty inline cLunoVM ctor, and declaring the table before the result.
 
-## cWorldCache::removeBxStreamData (world/worldcache, 0x003A8E20) - 92.48%
+## cWorldCache::removeBxStreamData (world/worldcache, 0x003A8E20) - 92.65%
 
 Same logic and instructions; retail keeps the testDecrement result in a0 and copies it to a3 for the second
 unresolve call, while our compiler puts it in a3 from the start (so `this` moves to t0 and one move
 disappears), and the prologue's first two instructions swap. Tried: the tag as pointer/reference/index
 expression, a result variable, void* data, ternary calls, declaring data in the if, a copy of data, and
-id.m_Index inline.
+id.m_Index inline. (92.48% until testDecrement took the PSP shape, a tags local indexed at each use, which
+matched addBxStreamDataTest.)
 
 ## intersect/tree: TransformAbs__10SphereTreeRC8t4Matrixf
 
@@ -658,20 +659,6 @@ Tried: dropping the bitnum, cluelen and bitsunshifted initialisers (no gain).
 Retail's inlined `cCTSpline` constructor stores `_vt$9cCTObject` twice (one address load, reused). With `cCTSpline`
 derived from `cCTObject` (the PSP layout) GCC loads its own `_vt$9cCTSpline` for the second store, 8 bytes longer, and
 the register numbers shift. Behaviour matches.
-
-## cWorldCache::addBxStreamDataTest (world/worldcache, `addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi`) - 99.58%
-
-99.58% since testIncrement indexes `m_pCacheTable[type].m_pDataTag[index]` at each use instead of through a tag
-pointer (retail's `index*4 + base` add and s0 copy). Left: one add in the inlined testDecrement at the end
-(retail `addu a0, s0, v1`, ours `addu a0, v1, s0`). The same direct form in testDecrement is worse (96.5%, and
-removeBxStreamData drops to 78.8%); `+ index`, `index +`, a tags local and a reference there change nothing.
-Notes from the 97.81% version:
-
-Same behaviour. Only the inlined cWorldCacheTable::testIncrement differs: retail adds the tag offset to the table
-base as `index*4 + base` (addu a0, a0, v1) and keeps the scaled index in s0 from the start, and its flag register is
-v1 (ours a0). Tried: the "already referenced" test both ways round (!= 0 first gives retail's block order), a bool
-result local, a post-increment test, `m_pDataTag + index`.
-
 
 ## main/ssxapp: `init__7cSSXAppiPPc` (MATCH, only with `volatile`)
 
