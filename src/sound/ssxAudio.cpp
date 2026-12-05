@@ -198,10 +198,10 @@ eSOUNDMANAGER_SETMODE cSSXAudio::SetMode(eSOUNDDEF_MODE mode)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_002854F8__9cSSXAudioiPCciP8t4VectoriPvifi);
+INCLUDE_ASM("sound/ssxAudio", func_002854F8__9cSSXAudioiPCciP8t4VectoriPvfii);
 #ifdef SKIP_ASM
 int cSSXAudio::func_002854F8(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr,
-                             int pan, float radius, int side)
+                             float radius, int pan, int side)
 {
     int handle = GetStreamSys()->func_002AAD78(stream, priority, name, offset);
     if (handle < 0) {

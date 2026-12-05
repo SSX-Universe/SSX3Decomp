@@ -31,7 +31,8 @@ class cSpeechInstance {
 public:
     cSpeechInstance(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4);
     ~cSpeechInstance();
-    int func_002B04D8(int unknown); // not decompiled yet
+    // Starts a library speech request (a tUnknownSpeechRequest*) on this channel's stream: the handle, or -1.
+    int func_002B04D8(int unknown);
     void func_002AFC88(int index);
     void func_002AFD10(int value);
     void func_002B0088(int index, int unknown1, int unknown2);
@@ -91,6 +92,14 @@ struct tUnknownSpeechEntry {
     /* 0x1C */ void (*mCallback)(int);
 };
 
+// A speech request from the speech library, as cSpeechInstance::func_002B04D8 reads it (no source name).
+struct tUnknownSpeechRequest {
+    /* 0x0 */ int mBank;   // the bank handle
+    /* 0x4 */ int mOffset; // passed on as the stream offset
+    /* 0x8 */ int Unknown8;
+    /* 0xC */ unsigned short mId;
+};
+
 // Looks at a bank name's suffix: 1 "_eng", 2 "_frn", 3 "_grm", 4 "_spn", else 0.
 int func_002B03B8(const char* name);
 
@@ -138,13 +147,13 @@ public:
     /* 0x014 */ char Unknown014[0x4];
     /* 0x018 */ tUnknownSpeechEntry mEntries[10];
     /* 0x158 */ char Unknown158[0x64];
-    // vtable pointer at 0x1BC. Slot order from the retail vtable 0x483870. July 17 also emits two of the class's
-    // inline virtuals out of line, UpdateSpeechVolume(int, int, int) and GetSpeechVolumeIdentifier(int, char*)
-    // (8-byte stubs); which slots they are is not settled.
+    // vtable pointer at 0x1BC. Slot order from the retail vtable 0x483870. Slots 2 and 3 are the inline virtuals
+    // July 17 emits out of line (8-byte stubs); cSpeechInstance::func_002B04D8 calls slot 2 with (int, char*) and
+    // slot 3 with (int, int, int), which fixes which is which.
     // Plays a speech stream (cSSXAudio::func_002854F8 fills it).
-    virtual int unknownSlot1(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, int pan, float radius, int side) = 0;
-    virtual int func_002BACF0();
-    virtual float* func_002BACF8(int channel, int unknown1, int unknown2);
+    virtual int unknownSlot1(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side) = 0;
+    virtual int GetSpeechVolumeIdentifier(int channel, char* name);                 // retail stub: -1
+    virtual float* UpdateSpeechVolume(int channel, int identifier, int unknown2); // the volume control, or 0
     virtual void unknownSlot4() = 0;
 };
 
