@@ -41,6 +41,13 @@ int FILESYS_waitop(int op);
 int FILESYS_completeop(int op);
 // Sets the function called when an operation finishes: callback(op, result, userdata).
 int FILESYS_callbackop(int op, void (*callback)(int, int, void*));
+// An operation's status once it has finished (1 when it succeeded).
+int FILESYS_opstatus(int op);
+// Queue a size (of an open file), an existence check, or a big-file add or removal; return the op (0 on failure).
+int FILESYS_size(int handle, int priority, void* userdata);
+int FILESYS_exists(const char* name, int priority, void* userdata);
+int FILESYS_addbig(const char* name, int arg1, int arg2, void* userdata);
+int FILESYS_delbig(int handle, int priority, void* userdata);
 
 // A queued file system operation (PSP name; layout unknown).
 struct FILEOPERATION_def;
@@ -87,6 +94,9 @@ int FILESYS_addbigsync(const char* name, int arg1, int arg2, int* handle);
 
 // Whether a file exists (the game passes 100 as the second argument).
 int FILESYS_existssync(const char* name, int arg);
+
+// An open file's size, or 0.
+int FILESYS_sizesync(int handle, int priority);
 
 // Closes a big file's handle (the game passes 100 as the second argument). Returns 0 on success.
 int FILESYS_delbigsync(int handle, int arg);
