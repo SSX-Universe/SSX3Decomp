@@ -641,7 +641,7 @@ public:
     int func_0028E510(class cMonitorInstance* instance);
     void func_0028F000();
     int func_0028F108(class cRider* rider);
-    void func_0028F478();
+    void func_0028F478(const char* name, int bank, float* volControl, int load); // overrides cMusicSys slot 2
     int func_0028E088(class cMonitorInstance* instance); // sound/ssxmusic
     int func_0028E548(class cMonitorInstance* instance); // sound/ssxmusic
     int func_002A10C0(int arg);
