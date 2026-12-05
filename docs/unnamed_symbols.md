@@ -826,6 +826,6 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
   callback (loadfilereadcallback, but finishing instead of closing); 0x003DF8E8 sets a request callback and
   calls it at once when the request has already finished. Nothing in the game calls 0x003DF808 or 0x003DF8E8.
 - hlafile statics: `D_00450C34` (request), `D_00519BF0` (numrequests), `D_00519C00` (requestidcounter) and
-  `D_00519C08` (mutex) carry the PSP static names in comments. `gFileSysOpts` (0x00519BF8) is misnamed: it is
-  hlafile freequeue (a REQUESTQUEUE), not file system options.
-- `D_00450C10`: the file system options, a `FILESYSOPTS` (PSP type, filesys.h; malloc at +4 = `D_00450C14`, free at +8 = `D_00450C18`). The global is unnamed in the PSP map (0x503E78). `gFileSysOpts` sits on 0x519BF8, which is really hlafile's freequeue, so it may be this global's name, misplaced (a naming lead, with w3).
+  `D_00519C08` (mutex) carry the PSP static names in comments. 0x00519BF8 is named `freequeue` (a REQUESTQUEUE;
+  it used to be misnamed gFileSysOpts).
+- `D_00450C10`: the file system options, a `FILESYSOPTS` (PSP type, filesys.h; malloc at +4 = `D_00450C14`, free at +8 = `D_00450C18`). The global is unnamed in the PSP map (0x503E78). It may have been the gFileSysOpts that used to sit on 0x519BF8, but July 17 has no string for either, so it stays unnamed.

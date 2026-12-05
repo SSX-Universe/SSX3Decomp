@@ -46,7 +46,7 @@ REQUESTSTRUCTtag* locaterequest(int id);
 // hlafile's file statics, with their PSP names.
 extern REQUESTSTRUCTtag* D_00450C34; // request: the request array
 extern int D_00519BF0; // numrequests
-extern REQUESTQUEUE gFileSysOpts; // freequeue (misnamed: this is hlafile's queue of free requests)
+extern REQUESTQUEUE freequeue; // the queue of free requests (PSP map name, 8 bytes)
 extern int D_00519C00; // requestidcounter
 extern MUTEX D_00519C08; // mutex
 
@@ -121,7 +121,7 @@ void releaserequest(REQUESTSTRUCTtag* req)
     }
     req->fop = 0;
     req->id &= 0xFF;
-    queueadd(&gFileSysOpts, req);
+    queueadd(&freequeue, req);
 }
 #endif
 
@@ -277,8 +277,8 @@ void ASYNCFILE_init(int requests, int memtype)
     if (D_00450C34 == 0 && requests <= 0x100) {
         D_00519BF0 = requests;
         D_00450C34 = (REQUESTSTRUCTtag*)D_00450C14("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
-        gFileSysOpts.head = D_00450C34;
-        gFileSysOpts.tail = &D_00450C34[requests - 1];
+        freequeue.head = D_00450C34;
+        freequeue.tail = &D_00450C34[requests - 1];
         MUTEX_create(&D_00519C08);
         for (i = 0; i < requests; i++) {
             D_00450C34[i].id = i;
@@ -327,7 +327,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_load);
 #ifdef SKIP_ASM
 int ASYNCFILE_load(const char* name, int memtype)
 {
-    REQUESTSTRUCTtag* req = queuefetch(&gFileSysOpts);
+    REQUESTSTRUCTtag* req = queuefetch(&freequeue);
     if (req == 0) {
         return 0;
     }
@@ -353,7 +353,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_loadat);
 #ifdef SKIP_ASM
 int ASYNCFILE_loadat(const char* name, void* address, int maxsize)
 {
-    REQUESTSTRUCTtag* req = queuefetch(&gFileSysOpts);
+    REQUESTSTRUCTtag* req = queuefetch(&freequeue);
     if (req == 0) {
         return 0;
     }
@@ -380,7 +380,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", func_003DF808__FiiPvi);
 // Reads size bytes at offset from a file that is already open, as a request.
 int func_003DF808(int handle, int offset, void* data, int size)
 {
-    REQUESTSTRUCTtag* req = queuefetch(&gFileSysOpts);
+    REQUESTSTRUCTtag* req = queuefetch(&freequeue);
     if (req == 0) {
         return 0;
     }
