@@ -162,6 +162,22 @@ void FILESYS_priorityop(int op, int priority)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_cancelop);
+#ifdef SKIP_ASM
+// Marks a live operation cancelled (closes and big-file removals can't be cancelled).
+void FILESYS_cancelop(int op)
+{
+    if (OPVALID(op)) {
+        switch (((OP_def*)&op)->sep.type) {
+        case FOPTYPE_close:
+        case FOPTYPE_delbig:
+            break;
+        default:
+            D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].cancelled = 1;
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
 #ifdef SKIP_ASM
