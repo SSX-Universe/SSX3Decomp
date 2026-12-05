@@ -27,10 +27,7 @@ typedef struct SFIOCallbacksT {
     void (*mount)(int device);                                                   // 0x10
     void (*unMount)(int device);                                                 // 0x14
     void (*open)(const char* dir, const char* name, int device, unsigned int mode); // 0x18
-    // One of close and unMount takes a 64-bit argument: retail keeps a close() call apart from an
-    // identical-looking unMount() call (_SFIOProcessRecover), which GCC only does when the argument modes
-    // differ. Which of the two is not settled; close is the choice that needs no other change.
-    void (*close)(long handle);                                                  // 0x1C
+    void (*close)(int handle);                                                  // 0x1C
     void (*create)(const char* dir, unsigned int size, int device);             // 0x20
     void (*remove)(const char* dir, const char* name, int device);              // 0x24
     void (*destroy)(const char* dir, int device);                               // 0x28
@@ -76,7 +73,7 @@ typedef struct SFIOGameCallbacksT {
     void (*mount)(int device);
     void (*unMount)(int device);
     void (*open)(const char* dir, const char* name, int device, unsigned int mode);
-    void (*close)(long handle);
+    void (*close)(int handle);
     void (*create)(const char* dir, unsigned int size, int device);
     void (*remove)(const char* dir, const char* name, int device);
     void (*destroy)(const char* dir, int device);

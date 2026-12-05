@@ -150,7 +150,6 @@ int _SFIOValidateNoAction(int error)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateMount);
 #ifdef SKIP_ASM
-// 73.1%: scheduling only, see docs/problematic_functions.md
 int _SFIOValidateMount(int error)
 {
     if (_SFIOState->action != 1) {
@@ -165,7 +164,6 @@ int _SFIOValidateMount(int error)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateFind);
 #ifdef SKIP_ASM
-// 79.1%: scheduling only, see docs/problematic_functions.md
 int _SFIOValidateFind(int error)
 {
     if (_SFIOState->action != 2) {
@@ -180,7 +178,6 @@ int _SFIOValidateFind(int error)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateSeekReadWrite);
 #ifdef SKIP_ASM
-// 88.9%: scheduling only, see docs/problematic_functions.md
 int _SFIOValidateSeekReadWrite(int error)
 {
     if (_SFIOState->action != 0x1B && _SFIOState->action != 0x1D && _SFIOState->action != 0x1C && _SFIOState->action != 7 && _SFIOState->action != 0xB && _SFIOState->action != 0x18) {
@@ -209,7 +206,6 @@ int _SFIOValidateFlush(int error)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateClose);
 #ifdef SKIP_ASM
-// 84.3%: scheduling only, see docs/problematic_functions.md
 int _SFIOValidateClose(int error)
 {
     if (_SFIOState->action != 0x19 && _SFIOState->action != 9 && _SFIOState->action != 0xD && _SFIOState->action != 0x11) {
@@ -224,7 +220,6 @@ int _SFIOValidateClose(int error)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateUnMount);
 #ifdef SKIP_ASM
-// 76.5%: scheduling only, see docs/problematic_functions.md
 int _SFIOValidateUnMount(int error)
 {
     if (_SFIOState->action != 0x1A) {
@@ -295,7 +290,6 @@ int _SFIOValidateDestroy(int error)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateGetFreeSpace);
 #ifdef SKIP_ASM
-// 84.9%: scheduling only, see docs/problematic_functions.md
 int _SFIOValidateGetFreeSpace(int error)
 {
     if (_SFIOState->action != 3) {
@@ -310,7 +304,6 @@ int _SFIOValidateGetFreeSpace(int error)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateGetFreeEntry);
 #ifdef SKIP_ASM
-// 73.1%: scheduling only, see docs/problematic_functions.md
 int _SFIOValidateGetFreeEntry(int error)
 {
     if (_SFIOState->action != 4) {
@@ -347,15 +340,16 @@ int _SFIOProcessNoAction(int error)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOProcessOpen);
 #ifdef SKIP_ASM
-// 61.4%: same steps, different layout, see docs/problematic_functions.md
 int _SFIOProcessOpen(int error, int* state, unsigned int* size)
 {
-    char search[0x80];
+    char search[0x50];
     int current;
     int device;
-    int handle;
 
-    if (state == 0 || size == 0) {
+    if (state == 0) {
+        return 18;
+    }
+    if (size == 0) {
         return 18;
     }
     current = _SFIOState->state;
@@ -363,7 +357,7 @@ int _SFIOProcessOpen(int error, int* state, unsigned int* size)
         return 18;
     }
     *state = 1;
-    switch (_SFIOState->action) {
+    switch ((unsigned int)_SFIOState->action) {
     case 1: // mount
         if (error == 0) {
             llSFIOMakeSearchName(search, &_SFIOCallbacks->systemData, _SFIOState->file.name);
@@ -375,24 +369,22 @@ int _SFIOProcessOpen(int error, int* state, unsigned int* size)
             *state = 2;
             return error;
         }
-        if (_SFIOState->state != 3) {
-            *state = 2;
-            return error;
+        if (_SFIOState->state == 3) {
+            // no card: try the next device
+            device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
+            _SFIOState->file.device = device;
+            if (device != -1) {
+                _SFIOState->action = 1;
+                _SFIOCallbacks->mount(device);
+                return 0;
+            }
         }
-        // no card: try the next device
-        device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
-        _SFIOState->file.device = device;
-        if (device == -1) {
-            *state = 2;
-            return error;
-        }
-    mount:
-        _SFIOState->action = 1;
-        _SFIOCallbacks->mount(device);
-        return 0;
+        *state = 2;
+        return error;
     case 2: // find
         if (error != 0) {
-            break;
+            SFIOSetLastError(error);
+            return SFIORecoverUnMountStart(_SFIOState->file.device, state);
         }
         if (*size == 1) {
             llSFIOMakeNames(_SFIOState->file.dir, _SFIOState->file.path, &_SFIOCallbacks->systemData,
@@ -401,63 +393,71 @@ int _SFIOProcessOpen(int error, int* state, unsigned int* size)
             _SFIOCallbacks->open(_SFIOState->file.dir, _SFIOState->file.path, _SFIOState->file.device, 3);
             return 0;
         }
-        if (*size != 0) {
+        if (*size == 0) {
+            // not found: unmount and report it
+            SFIOSetLastError(4);
+            _SFIOState->action = 26;
+            _SFIOCallbacks->unMount(_SFIOState->file.device);
+            return 0;
+        }
+        *state = 2;
+        return 10;
+    case 22: // open
+        if (error == 0) {
+            if ((int)*size >= 0) {
+                _SFIOState->file.handle = *size;
+                *state = 2;
+                return 0;
+            }
+            _SFIOState->file.handle = *size;
             *state = 2;
             return 10;
         }
-        // not found: unmount and report it
-        SFIOSetLastError(4);
-        _SFIOState->action = 26;
-        _SFIOCallbacks->unMount(_SFIOState->file.device);
-        return 0;
-    case 22: // open
-        if (error != 0) {
-            break;
-        }
-        handle = *size;
-        _SFIOState->file.handle = handle;
-        *state = 2;
-        if (handle < 0) {
-            return 10;
-        }
-        return 0;
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
     case 26: // unmount
-        if (error != 0) {
+        if (error == 0) {
+            if (_SFIOState->state == 4 || _SFIOState->state == 6) {
+                *state = 2;
+                return SFIOGetLastError();
+            }
+            if (SFIOGetLastError() == 0) {
+                *state = 2;
+            } else {
+                // the open failed: try the next device
+                device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
+                _SFIOState->file.device = device;
+                if (device == -1) {
+                    *state = 2;
+                    return SFIOGetLastError();
+                }
+                _SFIOState->action = 1;
+                _SFIOCallbacks->mount(device);
+                return 0;
+            }
+        } else {
             *state = 2;
             return error;
         }
-        if (_SFIOState->state == 4 || _SFIOState->state == 6) {
-            *state = 2;
-            return SFIOGetLastError();
-        }
-        if (SFIOGetLastError() == 0) {
-            *state = 2;
-            return 0;
-        }
-        device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
-        _SFIOState->file.device = device;
-        if (device != -1) {
-            goto mount;
-        }
-        *state = 2;
-        return SFIOGetLastError();
+        break;
     default:
         *state = 2;
         return 18;
     }
-    SFIOSetLastError(error);
-    return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+    return 0;
 }
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOProcessSeekReadWrite);
 #ifdef SKIP_ASM
-// 61.6%: same steps, different layout, see docs/problematic_functions.md
 int _SFIOProcessSeekReadWrite(int error, int* state, unsigned int* size)
 {
     int current;
 
-    if (state == 0 || size == 0) {
+    if (state == 0) {
+        return 18;
+    }
+    if (size == 0) {
         return 18;
     }
     current = _SFIOState->state;
@@ -465,62 +465,64 @@ int _SFIOProcessSeekReadWrite(int error, int* state, unsigned int* size)
         return 18;
     }
     *state = 1;
-    switch (_SFIOState->action) {
+    switch ((unsigned int)_SFIOState->action) {
     case 27: // seek
-        if (error != 0) {
-            break;
-        }
-        *state = 2;
-        return 0;
-    case 28: // write
-    case 29: // read
-        if (error != 0) {
-            break;
-        }
-        if (_SFIOState->unk70 == *size) {
+        if (error == 0) {
             *state = 2;
             return 0;
         }
-        *state = 2;
-        return 10;
+        SFIOSetLastError(error);
+        return SFIORecoverFlushStart(&_SFIOState->file, state);
+    case 28: // write
+    case 29: // read
+        if (error == 0) {
+            if (_SFIOState->unk70 == *size) {
+                *state = 2;
+                return 0;
+            }
+            *state = 2;
+            return 10;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverFlushStart(&_SFIOState->file, state);
     default:
         *state = 2;
         return 18;
     }
-    SFIOSetLastError(error);
-    return SFIORecoverFlushStart(&_SFIOState->file, state);
 }
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOProcessClose);
 #ifdef SKIP_ASM
-// 67.0%: same steps, different layout, see docs/problematic_functions.md
 int _SFIOProcessClose(int error, int* state, unsigned int* size)
 {
-    if (state == 0 || size == 0) {
+    if (state == 0) {
+        return 18;
+    }
+    if (size == 0) {
         return 18;
     }
     if (_SFIOState->state != 7) {
         return 18;
     }
     *state = 1;
-    switch (_SFIOState->action) {
+    switch ((unsigned int)_SFIOState->action) {
     case 24: // flush
-        if (error != 0) {
-            SFIOSetLastError(error);
-            return SFIORecoverCloseStart(&_SFIOState->file, state);
+        if (error == 0) {
+            _SFIOState->action = 25;
+            _SFIOCallbacks->close(_SFIOState->file.handle);
+            break;
         }
-        _SFIOState->action = 25;
-        _SFIOCallbacks->close(_SFIOState->file.handle);
-        return 0;
+        SFIOSetLastError(error);
+        return SFIORecoverCloseStart(&_SFIOState->file, state);
     case 25: // close
-        if (error != 0) {
-            SFIOSetLastError(error);
-            return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+        if (error == 0) {
+            _SFIOState->action = 26;
+            _SFIOCallbacks->unMount(_SFIOState->file.device);
+            break;
         }
-        _SFIOState->action = 26;
-        _SFIOCallbacks->unMount(_SFIOState->file.device);
-        return 0;
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
     case 26: // unmount
         if (error == 0) {
             *state = 2;
@@ -532,12 +534,12 @@ int _SFIOProcessClose(int error, int* state, unsigned int* size)
         *state = 2;
         return 18;
     }
+    return 0;
 }
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOProcessRecover);
 #ifdef SKIP_ASM
-// 94.8%: same steps; one load is scheduled ahead of a constant, see docs/problematic_functions.md
 int _SFIOProcessRecover(int error, int* state, unsigned int* size)
 {
     if (state == 0 || size == 0 || (unsigned int)(_SFIOState->state - 11) >= 3) {
@@ -548,11 +550,11 @@ int _SFIOProcessRecover(int error, int* state, unsigned int* size)
     case 24: // flush
         _SFIOState->action = 25;
         _SFIOCallbacks->close(_SFIOState->file.handle);
-        return 0;
+        break;
     case 25: // close
         _SFIOState->action = 26;
         _SFIOCallbacks->unMount(_SFIOState->file.device);
-        return 0;
+        break;
     case 26: // unmount
         *state = 2;
         return SFIOGetLastError();
@@ -560,6 +562,7 @@ int _SFIOProcessRecover(int error, int* state, unsigned int* size)
         *state = 2;
         return 18;
     }
+    return 0;
 }
 #endif
 
@@ -877,7 +880,6 @@ int SFIOCloseStart(const SFIOFileT* file)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOSeekStart);
 #ifdef SKIP_ASM
-// 79.0%: the two seek branches are laid out the other way round, see docs/problematic_functions.md
 int SFIOSeekStart(const SFIOFileT* file, int offset, int whence)
 {
     if (!SFIOIsInitialized()) {

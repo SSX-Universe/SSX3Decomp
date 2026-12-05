@@ -197,8 +197,17 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
       directly followed by a label, and never merges through it. `if (x) f(x);` followed by more statements
       has that label. So the code that looks shared "after the switch" in retail is really written at the end
       of each case (after the `if`), and GCC merged only that part. Move it into the cases.
-    - Tails whose calls look the same but take different argument types (`long` against `int`) are not
-      merged either; the asm is identical when the argument is loaded from memory.
+    - What a tail may merge with is decided by the statement written LAST before the join. If the last case
+      of a switch (or the last arm of an if/else) ends with `x = N;`, every other `x = M; break;` shares that
+      store. Retail keeping one store per case means the last case ends with something else: swap its
+      if/else arms. In the same way a function whose last statement is `return -1;` pulls every other
+      `return -1` to the end; retail keeping the first one in place means the function ends with another
+      return.
+    - Cases that end `...; callback(); b end` with `v0 = 0` in the delay slot, next to cases that set
+      `*state = 2` and return their own value: the calling cases `break`, and a `return 0;` follows the
+      switch.
+    - One reset shared by every arm (`mode = 0;` after the if/else chain) keeps the arms' call tails apart;
+      a reset written inside each arm lets them merge.
   - **Blocks in another order after a `switch`:** the block right after the compare tree is the first case
     in the source. Write the cases in retail's block order.
   - **One `jr ra` in retail where ours has several (or the reverse), in a function without a stack frame:**
@@ -207,6 +216,14 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
   - **Retail copies a loaded pointer into a second and third register** (`daddu t1, a0, zero`): the source
     reads the member again at each use (`mpTable[i]` every time) instead of keeping it in a local.
   - **`sltiu` in a switch's compare tree:** the switch expression is unsigned.
+  - **An if/else arm sits after the other arm in retail:** it is the `else`. Invert the condition.
+  - **A store retail does early among several independent stores:** the scheduler pulls forward the store
+    in which a register dies, so that store is the LAST user of its constant in the source (`a = -1; ...;
+    b = -1;` puts `b`'s store first). The others keep source order.
+  - **Retail loads the same byte twice, or loads it once and copies the register:** a store sits between
+    the two reads. Compute, clamp and store one value before reading for the next.
+  - **Index register added to the base (`addu idx, idx, base`) with an offset past the struct:** a constant
+    is added to the index (`table[i + 3].Value`), not to the column.
 
   Don't give up on readability to force a match. If a function only matches with unnatural code, leave it at
   its best readable version and note the percentage above it (`// 97.5%: register swap in the loop`).
