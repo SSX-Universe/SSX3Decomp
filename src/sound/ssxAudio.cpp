@@ -595,10 +595,10 @@ void cSSXAudio::InGamePurge()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00286CA8__9cSSXAudioG11tResourceIDPc);
+INCLUDE_ASM("sound/ssxAudio", AttachAudioBank__9cSSXAudioG11tResourceIDPc);
 #ifdef SKIP_ASM
 // Banks 8 and 9 hold the sounds that come with a track section.
-void cSSXAudio::func_00286CA8(tResourceID rid, char* data)
+void cSSXAudio::AttachAudioBank(tResourceID rid, char* data)
 {
     int bank = rid.m_Index;
     if (data) {

@@ -378,7 +378,9 @@ public:
     void ReactToWPMixEvent(cRider* rider, tWPInGameData* data);
     eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     void MixVolume(int preset);
-    void func_00286CA8(tResourceID rid, char* data); // attaches a track section bank (unnamed)
+    // Attaches a track section's bank. PSP name; the PSP builds the path itself (through cBENewRaceInterface)
+    // and BANK_SyncLoads it, the PS2 attaches the given one.
+    void AttachAudioBank(tResourceID rid, char* data);
     void FrontEndPurge();
     int func_00289DE0(); // unnamed; picks the front end's last movie (cRealFE::update)
     void FrontEndLoad();
