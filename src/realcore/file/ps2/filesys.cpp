@@ -1,11 +1,30 @@
 #include "common.h"
 #include "filesys.h"
 
+// The per-name size FILESYS_overhead adds 12 bytes to (unnamed global; 0x00450C5C).
+extern int D_00450C5C;
+
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_overhead);
+#ifdef SKIP_ASM
+int FILESYS_overhead(int handles, int names, int ops)
+{
+    if (handles == 0) {
+        handles = 16;
+    }
+    if (names == 0) {
+        names = 1000;
+    }
+    if (ops == 0) {
+        ops = 32;
+    }
+    // 0x110 is the PS2 HANDLE_def's size; each name takes D_00450C5C + 12 bytes.
+    return ops * sizeof(FILEOPERATION_def) + handles * 0x110 + names * (D_00450C5C + 12) + 0x40;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_restore);
 
