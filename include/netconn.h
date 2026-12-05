@@ -15,7 +15,8 @@ extern "C" {
 int NetConnStatus(int kind, int data, void* buf);
 int NetConnConnect(const NetConfigRecT* config, int param);
 int NetConnDisconnect(void);
-int NetConnIdle(void);
+// Runs the idle callbacks (and, once started, the rpc layer at most every 5 ms).
+void NetConnIdle(void);
 // Lists the network settings saved on a device ("mc0:"), up to size records; returns how many (Burnout 3 name).
 int NetConnQuery(const char* device, NetConfigRecT* list, int size);
 // Names from the Burnout 3 symbols (libdirtysock.a netconn.o): same function order as ours.
