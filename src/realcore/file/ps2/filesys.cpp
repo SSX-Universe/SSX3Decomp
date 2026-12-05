@@ -252,6 +252,30 @@ int FILESYS_completeop(int op)
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_exists);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_open);
+#ifdef SKIP_ASM
+FILEOPERATION_def* reserveop();
+HANDLE_def* reservehandle();
+// Reports a failed operation (PSP name and signature).
+void iFILE_perror(FILEOPERATION_def* fop);
+
+// Queues an open of name. mode goes in the operation's value (bit 0: also look in the added big files).
+int FILESYS_open(const char* name, int mode, int priority, void* userdata)
+{
+    FILEOPERATION_def* fop = reserveop();
+    fop->op.sep.type = FOPTYPE_open;
+    fop->userdata = userdata;
+    fop->value = mode;
+    fop->priority = priority;
+    fop->handle = reservehandle();
+    if (fop->handle == 0) {
+        fop->error = 2;
+        iFILE_perror(fop);
+    }
+    strncpy(fop->handle->name, name, 0x100);
+    iFILESYS_ExecCommand(fop);
+    return fop->op.id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_close);
 
