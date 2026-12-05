@@ -1,0 +1,17 @@
+#ifndef SIFDEV_H
+#define SIFDEV_H
+
+// Sony's EE file I/O (sifdev.h, C). Only what decompiled code calls is declared.
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int sceLseek(int fd, int offset, int whence);
+int sceWrite(int fd, const void* buf, int nbyte);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* SIFDEV_H */
