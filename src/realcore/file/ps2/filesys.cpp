@@ -9,6 +9,13 @@
 // The per-name size FILESYS_overhead adds 12 bytes to (unnamed global; 0x00450C5C).
 extern int D_00450C5C;
 
+// Take a free operation and a free open-file slot (PSP names and signatures; _UnknownLib/reserveop and
+// _UnknownLib/reservehandle).
+FILEOPERATION_def* reserveop();
+HANDLE_def* reservehandle();
+// Reports a failed operation (PSP name and signature).
+void iFILE_perror(FILEOPERATION_def* fop);
+
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
@@ -250,14 +257,28 @@ int FILESYS_completeop(int op)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_exists);
+#ifdef SKIP_ASM
+// Queues a check that name exists.
+int FILESYS_exists(const char* name, int priority, void* userdata)
+{
+    FILEOPERATION_def* fop = reserveop();
+    fop->op.sep.type = FOPTYPE_exist;
+    fop->userdata = userdata;
+    fop->value = 1;
+    fop->priority = priority;
+    fop->handle = reservehandle();
+    if (fop->handle == 0) {
+        fop->error = 2;
+        iFILE_perror(fop);
+    }
+    strncpy(fop->handle->name, name, 0x100);
+    iFILESYS_ExecCommand(fop);
+    return fop->op.id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_open);
 #ifdef SKIP_ASM
-FILEOPERATION_def* reserveop();
-HANDLE_def* reservehandle();
-// Reports a failed operation (PSP name and signature).
-void iFILE_perror(FILEOPERATION_def* fop);
-
 // Queues an open of name. mode goes in the operation's value (bit 0: also look in the added big files).
 int FILESYS_open(const char* name, int mode, int priority, void* userdata)
 {
@@ -279,10 +300,6 @@ int FILESYS_open(const char* name, int mode, int priority, void* userdata)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_close);
 #ifdef SKIP_ASM
-FILEOPERATION_def* reserveop();
-// Reports a failed operation (PSP name and signature).
-void iFILE_perror(FILEOPERATION_def* fop);
-
 // Queues a close. Closing an added big file's own handle fails with error 3 (FILESYS_delbig closes it).
 int FILESYS_close(int handle, int priority, void* userdata)
 {
@@ -308,10 +325,6 @@ int FILESYS_close(int handle, int priority, void* userdata)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_read);
 #ifdef SKIP_ASM
-FILEOPERATION_def* reserveop();
-// Reports a failed operation (PSP name and signature).
-void iFILE_perror(FILEOPERATION_def* fop);
-
 // Queues a read of size bytes at offset, cut short at the end of the file.
 int FILESYS_read(int handle, int offset, void* data, int size, int priority, void* userdata)
 {
@@ -337,10 +350,6 @@ int FILESYS_read(int handle, int offset, void* data, int size, int priority, voi
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_write);
 #ifdef SKIP_ASM
-FILEOPERATION_def* reserveop();
-// Reports a failed operation (PSP name and signature).
-void iFILE_perror(FILEOPERATION_def* fop);
-
 // Queues a write of size bytes at offset.
 int FILESYS_write(int handle, int offset, void* data, int size, int priority, void* userdata)
 {
@@ -364,10 +373,6 @@ int FILESYS_write(int handle, int offset, void* data, int size, int priority, vo
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_size);
 #ifdef SKIP_ASM
-FILEOPERATION_def* reserveop();
-// Reports a failed operation (PSP name and signature).
-void iFILE_perror(FILEOPERATION_def* fop);
-
 // Finds an open file's size. Nothing is queued: the operation finishes at once with the length as its value.
 int FILESYS_size(int handle, int priority, void* userdata)
 {
@@ -406,8 +411,6 @@ void iFILE_delbigclosecallback(int op, int result, void* userdata)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_delbig);
 #ifdef SKIP_ASM
-FILEOPERATION_def* reserveop();
-
 // Removes an added big file: queues the close of its handle, and when the close finishes runs the delbig operation
 // (iFILE_delbigclosecallback). Fails (status -2, error 8) while a file inside it is open; error 7 means handle is itself a member of a big
 // file and error 5 that it is not an added big file. Returns the delbig
