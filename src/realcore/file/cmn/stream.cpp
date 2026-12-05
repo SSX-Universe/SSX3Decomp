@@ -267,6 +267,45 @@ INCLUDE_ASM("realcore/file/cmn/stream", STREAM_cancelrequest);
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_kill);
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_get);
+#ifdef SKIP_ASM
+// Takes the tap's next chunk: its size loses the tap number in the top byte, the tap's gettable count drops by it,
+// and the tap moves on to the next chunk tagged with its number (wrapping at the end-of-buffer marker, type -1).
+unsigned char* STREAM_get(int handle)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    STREAMCHUNKHDR* chunk;
+    STREAMCHUNKHDR* next;
+    int size;
+    int left;
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return 0;
+    }
+    if (tap->gettable == 0) {
+        return 0;
+    }
+    chunk = (STREAMCHUNKHDR*)tap->getptr;
+    size = chunk->size & 0xFFFFFF;
+    chunk->size = size;
+    MUTEX_lock(&stream->mutex);
+    left = tap->gettable - size;
+    tap->gettable = left;
+    MUTEX_unlock(&stream->mutex);
+    if (left > 0) {
+        next = (STREAMCHUNKHDR*)((char*)chunk + size);
+        while ((next->size & 0xFF000000) != (tap->tapnum << 24)) {
+            if (next->type == -1) {
+                next = (STREAMCHUNKHDR*)stream->bufferstart;
+            } else {
+                size = next->size & 0xFFFFFF;
+                next = (STREAMCHUNKHDR*)((char*)next + size);
+            }
+        }
+        tap->getptr = (char*)next;
+    }
+    return (unsigned char*)chunk;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", STREAM_release);
 
