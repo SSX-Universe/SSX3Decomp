@@ -43,6 +43,73 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_cancelop);
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
+#ifdef SKIP_ASM
+// An open file (PSP name). On the PS2 only length (0x4) is known; the PSP build has a data pointer before it.
+struct HANDLE_def {
+    /* 0x000 */ int Unknown0;
+    /* 0x004 */ int length;
+    /* 0x008 */ char Unknown8[0x108];
+};
+
+// The operation table (unnamed global), declared without a size so it is reached by its address, not $gp.
+extern FILEOPERATION_def* D_00519AD8[];
+
+void freehandle(HANDLE_def* handle);
+void freeop(FILEOPERATION_def* op);
+
+// Finishes an operation and returns its result: the handle for an open or addbig, the byte count for a read or
+// write (a write past the end grows the file), the value for a size or exist, else the status. A failed open or
+// addbig frees its handle.
+int FILESYS_completeop(int op)
+{
+    FILEOPERATION_def* fop = &D_00519AD8[0][((OP_def*)&op)->sep.index];
+    int result = 0;
+    switch (fop->status) {
+    case 0:
+        break;
+    case 1:
+        switch (fop->op.sep.type) {
+        case FOPTYPE_open:
+        case FOPTYPE_addbig:
+            result = (int)fop->handle;
+            break;
+        case FOPTYPE_close:
+        case FOPTYPE_null:
+        case FOPTYPE_delbig:
+            result = fop->status;
+            break;
+        case FOPTYPE_size:
+        case FOPTYPE_exist:
+            result = fop->value;
+            break;
+        case FOPTYPE_read:
+            result = fop->amount;
+            break;
+        case FOPTYPE_write: {
+            int end;
+            result = fop->amount;
+            end = result + fop->value;
+            if (fop->handle->length < end) {
+                fop->handle->length = end;
+            }
+            break;
+        }
+        }
+        break;
+    case -1:
+    case -2:
+        switch (fop->op.sep.type) {
+        case FOPTYPE_open:
+        case FOPTYPE_addbig:
+            freehandle(fop->handle);
+            break;
+        }
+        break;
+    }
+    freeop(fop);
+    return result;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_exists);
 

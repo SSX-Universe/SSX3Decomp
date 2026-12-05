@@ -53,9 +53,35 @@ int FILESYS_delbig(int handle, int priority, void* userdata);
 
 struct HANDLE_def; // an open file (PSP name; 0x110 bytes on the PS2, 0x118 in the PSP build)
 
+// What an operation does (PSP names and values).
+enum FILEOPTYPE {
+    FOPTYPE_unused = 0,
+    FOPTYPE_used = 1,
+    FOPTYPE_open = 2,
+    FOPTYPE_close = 3,
+    FOPTYPE_read = 4,
+    FOPTYPE_write = 5,
+    FOPTYPE_size = 6,
+    FOPTYPE_null = 7,
+    FOPTYPE_exist = 8,
+    FOPTYPE_addbig = 9,
+    FOPTYPE_delbig = 10,
+};
+
+// An operation's handle: its slot in the operation table in the top byte, its type, and a use count (PSP names and
+// layout).
+union OP_def {
+    struct {
+        unsigned int count : 20;
+        unsigned int type : 4; // FILEOPTYPE
+        unsigned int index : 8;
+    } sep;
+    int id;
+};
+
 // A queued file system operation (PSP name and layout). Size 0x30.
 struct FILEOPERATION_def {
-    /* 0x00 */ int op; // OP_def in the PSP build
+    /* 0x00 */ union OP_def op;
     /* 0x04 */ int cancelled;
     /* 0x08 */ volatile int status;
     /* 0x0C */ int error; // FILEERR in the PSP build
