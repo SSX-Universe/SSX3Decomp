@@ -40,6 +40,26 @@ struct CellKey {
     // cell's edge, 1 when they don't meet.
     int iscrossingbox(const tBoundBox& box) const;
 
+    // Whether the box lies inside this key's cell widened by 0.2 cells on each side (PSP name).
+    bool isboxinside(const tBoundBox& box) const
+    {
+        float size = ipow2f(level);
+        return (x - 0.2f) * size <= box.MinPoint.x && (y - 0.2f) * size <= box.MinPoint.y &&
+               (z - 0.2f) * size <= box.MinPoint.z && box.MaxPoint.x <= ((x + 1) + 0.2f) * size &&
+               box.MaxPoint.y <= ((y + 1) + 0.2f) * size && box.MaxPoint.z <= ((z + 1) + 0.2f) * size;
+    }
+
+    // The key of the cell one level up that holds this one (PSP name).
+    CellKey parent() const
+    {
+        CellKey key;
+        key.level = level + 1;
+        key.x = x >> 1;
+        key.y = y >> 1;
+        key.z = z >> 1;
+        return key;
+    }
+
     /* 0x0 */ int level;
     /* 0x4 */ int x;
     /* 0x8 */ int y;
