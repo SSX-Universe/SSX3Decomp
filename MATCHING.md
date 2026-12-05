@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,895 | 65.50% |
+| Matching | 9,900 | 65.53% |
 | Partial | 434 | 2.87% |
-| Not started | 4,778 | 31.63% |
+| Not started | 4,773 | 31.59% |
 | **Total** | **15,107** | |
 
-Code matched: 1,747,268 of 3,333,484 bytes (52.42%).
+Code matched: 1,747,924 of 3,333,484 bytes (52.44%).
 
 ## Per-file summary
 
@@ -401,6 +401,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecredits` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
+| `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/systask` | 2 | 0 | 2 | 4 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
@@ -1935,6 +1936,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/SNDSTRMI_getrequestptr` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDSTRMI_getstreamptr` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/___Q24RCMP5CODEC` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/freehandle` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/freeop` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B1258` | 1 | 0 | 0 | 1 |
@@ -2105,6 +2107,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D8530` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8540` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8780` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D9A40` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D9ED0` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA3A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA3C0` | 1 | 0 | 0 | 1 |
@@ -2155,6 +2158,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `object/fencenode` | 1 | 0 | 8 | 9 |
 | `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
+| `realcore/std/cmn/strconv` | 1 | 0 | 1 | 2 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/timer` | 1 | 0 | 1 | 2 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
@@ -24053,7 +24057,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/___Q24RCMP5CODEC`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::CODEC::~CODEC(void)` | Matching | 99.29% | 56 |
 
 ### `_UnknownLib/freehandle`
 
@@ -28057,7 +28065,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D9A40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D9A40` | Matching | 97.06% | 136 |
 
 ### `_UnknownLib/sn114lib/func_003D9AC8`
 
@@ -35574,7 +35586,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/std/cmn/strconv`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `USTR_strcpyW` | Matching | 100.00% | 184 |
 
 ### `realcore/std/cmn/ustrcore`
 
@@ -35596,7 +35612,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/abortmsg`
 
-0 matching, 0 partial, 2 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `REAL_abortmessage` | Matching | 99.67% | 120 |
+| `SYSTEM_abortmessage` | Matching | 99.38% | 160 |
 
 ### `realcore/system/cmn/memclear`
 
