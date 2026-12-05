@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,986 | 66.10% |
-| Partial | 442 | 2.93% |
-| Not started | 4,679 | 30.97% |
+| Matching | 9,998 | 66.18% |
+| Partial | 441 | 2.92% |
+| Not started | 4,668 | 30.90% |
 | **Total** | **15,107** | |
 
-Code matched: 1,767,848 of 3,333,484 bytes (53.03%).
+Code matched: 1,769,880 of 3,333,484 bytes (53.09%).
 
 ## Per-file summary
 
@@ -143,6 +143,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/font` | 21 | 0 | 0 | 21 |
 | `render/irradiance` | 18 | 3 | 2 | 23 |
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
+| `realcore/file/cmn/stream` | 18 | 2 | 12 | 32 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `ui/uistate` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
@@ -154,7 +155,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 19 | 0 | 26 | 45 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
-| `realcore/file/cmn/stream` | 17 | 2 | 13 | 32 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
@@ -195,6 +195,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
+| `realcore/file/ps2/filesys` | 13 | 1 | 18 | 32 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
@@ -246,7 +247,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
-| `realcore/file/ps2/filesys` | 8 | 2 | 22 | 32 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
@@ -364,6 +364,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/systask` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 2 | 6 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
+| `snd/cmn/spktplay` | 4 | 0 | 5 | 9 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
 | `util/localefile` | 3 | 1 | 0 | 4 |
 | `visualfx/angerfx` | 4 | 0 | 1 | 5 |
@@ -387,7 +388,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
-| `snd/cmn/spktplay` | 3 | 0 | 6 | 9 |
 | `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/fog` | 3 | 0 | 0 | 3 |
@@ -863,6 +863,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cVisualEffect_deferredRender` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffectsMan_construct` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getGlobalScripts` | 1 | 0 | 0 | 1 |
+| `_Unknown/cWScriptCacheEntry_getMissionScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getNumMissionScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getNumProcessScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getProcessScripts` | 1 | 0 | 0 | 1 |
@@ -913,6 +914,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001441B8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001446E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001446F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001530E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00156950` | 1 | 0 | 0 | 1 |
@@ -1958,6 +1960,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/HasCodec` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movechannel` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movedevice` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
@@ -1981,6 +1984,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B5C40` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B78D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA6E8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003BA938` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC570` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC910` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C2440` | 1 | 0 | 0 | 1 |
@@ -2227,6 +2231,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/smidptch` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spitch` | 1 | 0 | 0 | 1 |
+| `snd/cmn/splysdef` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqavol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqpaus` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqres` | 0 | 1 | 0 | 1 |
@@ -6144,7 +6149,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cWScriptCacheEntry_getMissionScripts`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWScriptCacheEntry::getMissionScripts(void) const` | Matching | 91.67% | 48 |
 
 ### `_Unknown/cWScriptCacheEntry_getNumGlobalScripts`
 
@@ -7216,7 +7225,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001446F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMissionRider::~cMissionRider(void)` | Matching | 0.00% | 432 |
 
 ### `_Unknown/func_001448B8`
 
@@ -24124,7 +24137,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int, void *)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E150`
 
@@ -24720,7 +24737,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003BA938`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSNDcalcpitch(int)` | Matching | 97.80% | 200 |
 
 ### `_UnknownLib/func_003BAA00`
 
@@ -35788,7 +35809,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-17 matching, 2 partial, 13 not started (32 total)
+18 matching, 2 partial, 12 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35798,6 +35819,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `locaterequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 72 |
 | `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 112 |
 | `STREAM_overhead` | Matching | 100.00% | 40 |
+| `STREAM_destroy` | Matching | 100.00% | 176 |
 | `func_003E0B98` | Matching | 100.00% | 96 |
 | `func_003E0C58` | Matching | 100.00% | 48 |
 | `STREAM_queuefile` | Matching | 100.00% | 248 |
@@ -35831,19 +35853,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-8 matching, 2 partial, 22 not started (32 total)
+13 matching, 1 partial, 18 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_overhead` | Matching | 100.00% | 72 |
 | `FILESYS_waitop` | Matching | 100.00% | 312 |
+| `FILESYS_atomic` | Matching | 100.00% | 96 |
 | `func_003DE4C8()` | Matching | 100.00% | 8 |
 | `FILESYS_bypassqueuefileinfo` | Matching | 100.00% | 408 |
+| `FILESYS_callbackop` | Matching | 99.50% | 80 |
+| `FILESYS_cancelop` | Matching | 99.44% | 144 |
+| `FILESYS_opstatus` | Matching | 99.38% | 128 |
+| `FILESYS_delbig` | Matching | 99.11% | 448 |
 | `FILESYS_priorityop` | Matching | 98.88% | 392 |
 | `FILESYS_initadr` | Matching | 98.53% | 272 |
 | `FILESYS_completeop` | Matching | 98.51% | 296 |
 | `iFILESYS_ExecCommand` | Partial | 97.61% | 1144 |
-| `FILESYS_delbig` | Partial | 95.54% | 448 |
 | `iFILE_delbigclosecallback` | Matching | 91.67% | 48 |
 
 ### `realcore/std/cmn/strconv`
@@ -37579,17 +37605,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/spktplay`
 
-3 matching, 0 partial, 6 not started (9 total)
+4 matching, 0 partial, 5 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDPKTPLAY_overhead` | Matching | 100.00% | 48 |
 | `func_003C6CC0` | Matching | 100.00% | 32 |
+| `SNDPKTPLAY_stop` | Matching | 97.83% | 184 |
 | `func_003C6C98` | Matching | 90.00% | 40 |
 
 ### `snd/cmn/splysdef`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDplaysetdef` | Matching | 95.45% | 88 |
 
 ### `snd/cmn/sseqavol`
 
