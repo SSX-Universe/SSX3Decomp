@@ -2,20 +2,25 @@
 #define SOUND_CONTROLLER_H
 
 #include "common.h"
-#include "sound/banksys.h"
+#include "sound/crowdsys.h"
+#include "sound/musicsys.h"
+#include "sound/speechsys.h"
 
-// Starts and tracks sounds. PSP name and layout: cBankSys at 0x0 (and with it the pointer to the virtual
-// cBankManager), the vtable pointer at 0xC, execFlag at 0x10. Only the members used by decompiled code are declared.
-class cController : public cBankSys {
+// The sound controller, cSSXAudio's base at 0x0 (PSP name; the PSP cSSXAudio also sits on cController at 0x0). On the
+// PS2 it combines the crowd, music and speech systems, which share the virtual cSoundSys, cBankManager and cStreamSys.
+// Its constructor (in charge of nothing virtual when cSSXAudio builds it) stores only its three virtual-base vtables
+// (_vt$11cController$12cBankMonitor 0x483760, $12cBankManager 0x4837A0, $9cSoundSys 0x4837D8; July 17 names) and
+// otherwise reuses its bases' own tables. See docs/notes/ssxaudio_layout.md.
+class cController : public cCrowdSys, public cMusicSys, public cSpeechSys {
 public:
-    cController(int maxBanks, eSOUNDDEF_MODE mode);
-    ~cController();
+    cController(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
 
-    // The PSP build has execFlag here; the PS2 constructor puts a 0x20-byte new[] buffer here instead.
-    /* 0x10 */ char* Unknown10;
+    /* 0x5720 */ int Unknown5720; // cleared by the constructor
+
+    // The overrides of cBankMonitor's slots 1 and 5 (in cSSXAudio's cBankMonitor vtable, 0x483648): MONITOR_Update
+    // (0x2AB8E8) and BANKMONITOR_Update (0x2AB7A0), PSP names.
+    void MONITOR_Update();
+    void BANKMONITOR_Update(float dt);
 };
-
-// The controller, set by its constructor and cleared by its destructor (gp-relative; see docs/unnamed_symbols.md).
-extern cController* D_004A3744;
 
 #endif /* SOUND_CONTROLLER_H */

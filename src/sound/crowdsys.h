@@ -4,7 +4,7 @@
 #include "common.h"
 #include "vector.h"
 #include "sound/fileparser.h"
-#include "sound/controller.h"
+#include "sound/midisys.h"
 
 // Crowd intensity levels. No enumerator names are known.
 enum eCrowdIntensity {};
@@ -91,10 +91,10 @@ struct tUnknownCrowdInstance {
     /* 0x18C */ int Unknown18C;
 };
 
-// The crowd sound system: a cController (constructor func_002A69A0, which builds cController at 0 and, when
+// The crowd sound system: a cMidiSys (constructor func_002A69A0, which builds cMidiSys at 0 and, when
 // in charge, the virtual cSoundSys and cBankManager after its own members). Only what decompiled code uses is
 // declared.
-class cCrowdSys : public cController {
+class cCrowdSys : public cMidiSys {
 public:
     cCrowdSys(int maxBanks, int unknown, eSOUNDDEF_MODE mode);
     ~cCrowdSys();
@@ -129,7 +129,7 @@ public:
     void func_002A8450(int bank, char* data); // in _Unknown/func_002A8450
     int func_002A86B8();                      // plays it with the current options (_Unknown/func_002A86B8)
 
-    // cController up to 0x14: cBankSys::mBank and mPatch (per play-options level: the bank and sound id of the
+    // cMidiSys up to 0x14: cBankSys::mBank and mPatch (per play-options level: the bank and sound id of the
     // sound being started) at 0x4 and 0x8.
     /* 0x14 */ int mNumInstances;
     /* 0x18 */ tUnknownCrowdInstance* mInstances;

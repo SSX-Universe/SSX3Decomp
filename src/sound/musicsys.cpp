@@ -14,11 +14,10 @@ extern float D_004A3508; // the music volume scale (see sound/ssxAudio)
 extern const char D_004A3588[]; // "%s%s%s" (see sound/ssxAudio)
 extern const char D_004A3590[]; // "data/"
 
-// The monitor callbacks are cController members called on cSSXAudio, where cMusicSys sits at 0x118; the retail
-// member-pointer constants have that delta, so they are converted through cSSXAudio's base.
+// The monitor callbacks are cController members; cMusicSys sits at 0x118 in cController, and the retail
+// member-pointer constants have that delta.
 #define MUSIC_CALLBACK(method) \
-    reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>( \
-        static_cast<int (tUnknownSSXAudioBase::*)(cController&, cMonitorInstance*)>(&cMusicSys::method))
+    static_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cMusicSys::method)
 
 INCLUDE_ASM("sound/musicsys", __18cSongConfiguration);
 #ifdef SKIP_ASM

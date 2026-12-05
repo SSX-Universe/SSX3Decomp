@@ -2268,7 +2268,7 @@ segments:
       - [0x1a87a8, cpp, _Unknown/func_002A77A8]  # needs to be sorted
       - [0x1a87c8, cpp, _Unknown/func_002A77C8]  # needs to be sorted
       - [0x1a87f8, cpp, sound/fileparser]
-      - [0x1a9140, cpp, sound/controller]
+      - [0x1a9140, cpp, sound/midisys]
       - [0x1a9450, cpp, _Unknown/func_002A8450]  # needs to be sorted
       - [0x1a96b8, cpp, _Unknown/func_002A86B8]  # needs to be sorted
       - [0x1a9b28, cpp, _Unknown/func_002A8B28]  # needs to be sorted
@@ -5578,7 +5578,7 @@ segments:
       - [0x383998, rodata]
       - [0x383e60, .rodata, sound/ssxSpeech]
       - [0x384108, .rodata, sound/crowdsys]
-      - [0x384148, .rodata, sound/controller]
+      - [0x384148, .rodata, sound/midisys]
       - [0x384158, .rodata, sound/ps2soundman]
       - [0x384178, rodata]
       - [0x384218, .rodata, sound/streamsys]

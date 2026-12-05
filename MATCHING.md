@@ -406,7 +406,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sserver` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
-| `sound/controller` | 2 | 0 | 0 | 2 |
+| `sound/midisys` | 2 | 0 | 0 | 2 |
 | `util/surfprop` | 2 | 0 | 0 | 2 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
 | `visualfx/transitions` | 2 | 0 | 0 | 2 |
@@ -37223,15 +37223,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankSys::SFX_Bank(int)` | Matching | 87.50% | 32 |
 | `cBankSys::SFX_Patch(int)` | Matching | 87.50% | 32 |
 
-### `sound/controller`
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cController::cController(int, int, eSOUNDDEF_MODE)` | Matching | 99.50% | 408 |
-| `cController::~cController(void)` | Matching | 98.39% | 376 |
-
 ### `sound/crowdsys`
 
 32 matching, 1 partial, 1 not started (34 total)
@@ -37366,6 +37357,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldTriggerInstance::CrowdTrigger(int)` | Matching | 93.69% | 64 |
 | `cWorldTriggerManager::Reset` | Matching | 91.67% | 48 |
 | `cWorldTriggerInstance::~cWorldTriggerInstance(void)` | Matching | 90.00% | 40 |
+
+### `sound/midisys`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMidiSys::cMidiSys(int, int, eSOUNDDEF_MODE)` | Matching | 99.50% | 408 |
+| `cMidiSys::~cMidiSys(void)` | Matching | 98.39% | 376 |
 
 ### `sound/monitor`
 

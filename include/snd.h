@@ -61,7 +61,7 @@ struct tUnknownSndStream {
 extern "C" {
 #endif
 
-// Called by cController's constructor (func_003B97D8) and destructor (func_003B9880); names unknown.
+// Called by cMidiSys's constructor (func_003B97D8) and destructor (func_003B9880); names unknown.
 void func_003B97D8();
 void func_003B9880();
 

@@ -119,7 +119,7 @@ extern const char D_004A3568[];
 
 cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     : cSoundSys(mode), cBankManager(maxBanks, mode), cStreamSys(maxBanks, numStreams, mode),
-      tUnknownSSXAudioBase(maxBanks, numStreams, mode), Unknown5728(0), Unknown572C(-1), Unknown5730(1.0f),
+      cController(maxBanks, numStreams, mode), Unknown5728(0), Unknown572C(-1), Unknown5730(1.0f),
       Unknown5734(0), Unknown5740(0), Unknown5744(0), Unknown574C(0), Unknown5750(0), Unknown5754(0), Unknown5758(0),
       Unknown5764(-1), Unknown5768(0), Unknown576C(0), Unknown5770(0), Unknown5774(0), Unknown577C(0), Unknown5780(1),
       Unknown5784(0), Unknown5788(0), Unknown578C(0), Unknown5790(1), Unknown5794(1), Unknown5798(-1), Unknown5818(0),

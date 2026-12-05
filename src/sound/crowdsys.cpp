@@ -322,7 +322,7 @@ INCLUDE_ASM("sound/crowdsys", __9cCrowdSysiii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 // The crowd system (the third argument is unused); it sets D_004A36F8 to itself.
 cCrowdSys::cCrowdSys(int maxBanks, int unknown, eSOUNDDEF_MODE mode)
-    : cSoundSys(mode), cBankManager(maxBanks, mode), cController(maxBanks, mode), mNumInstances(0), mInstances(0)
+    : cSoundSys(mode), cBankManager(maxBanks, mode), cMidiSys(maxBanks, mode), mNumInstances(0), mInstances(0)
 {
     D_004A36F8 = this;
 }

@@ -10,6 +10,7 @@
 #include "sound/crowdsys.h"
 #include "sound/musicsys.h"
 #include "sound/speechsys.h"
+#include "sound/controller.h"
 
 struct t4Vector;
 
@@ -143,25 +144,9 @@ struct tAttachSoundStruct {
     /* 0x28 */ char Unknown28[0x8];
 };
 
-// cSSXAudio's base at 0x0 (constructor _Unknown/func_002AB200; no PSP or July 17 name): the crowd, music and speech
-// systems, which share the virtual cSoundSys, cBankManager and cStreamSys. See docs/notes/ssxaudio_layout.md.
-class tUnknownSSXAudioBase : public cCrowdSys, public cMusicSys, public cSpeechSys {
-public:
-    tUnknownSSXAudioBase(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
-
-    /* 0x5720 */ int Unknown5720; // cleared by the constructor
-
-    // The overrides of cBankMonitor's slots 1 and 5 in cSSXAudio's cBankMonitor vtable (0x483648). Retail (PSP)
-    // names them cController::MONITOR_Update (0x2AB8E8) and cController::BANKMONITOR_Update (0x2AB7A0): the PSP's
-    // cController is this class, not sound/controller.h's (the manager is fixing the split). Declared here because
-    // an override in that cController changes its and cCrowdSys's constructors; nothing defines these yet.
-    void MONITOR_Update();
-    void BANKMONITOR_Update(float dt);
-};
-
-// The game's audio system. tUnknownSSXAudioBase at 0x0; the virtual bases follow cSSXAudio's own members:
+// The game's audio system. cController at 0x0; the virtual bases follow cSSXAudio's own members:
 // cSoundSys at 0x6C90, cBankManager at 0x6C98, cStreamSys at 0x7768.
-class cSSXAudio : public tUnknownSSXAudioBase {
+class cSSXAudio : public cController {
 public:
     cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
     // cSpeechSys's two pure slots, which cSSXAudio fills (its constructor sets the speech vtable at 0x571C).
@@ -409,7 +394,7 @@ public:
     int CameraInRange(const t4Vector& position, float range);
     bool InCameraView(const t4Vector& position, float range);
 
-    // tUnknownSSXAudioBase up to 0x5728.
+    // cController up to 0x5728.
     /* 0x5728 */ int Unknown5728;
     /* 0x572C */ int Unknown572C;
     /* 0x5730 */ float Unknown5730;

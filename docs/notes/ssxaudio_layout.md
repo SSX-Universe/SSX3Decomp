@@ -82,3 +82,17 @@ Members (PSP offset + 0x5820 around 0x5FC0): mLastPatchRID is a tResourceID (PSP
 0xFFFFFFFF, InGameInit sets its section byte), mPlayHistory runs cCircBuffer(200) (the PSP constructor; asyncsys.h now
 has it), tAttachSoundStruct::pos is a t4Vector (its empty constructor gives the 30-entry loop), and the PSP calls
 InitAttachedSounds (0x297F70) and SNDSYS_adduserdataclient (0x3B5A28) are renamed.
+
+## Class names fixed (2026-12-05, manager)
+
+The vtable stores, read against the July 17 `.gnu.linkonce.d._vt$...` section order (retail memory holds the
+tables in the reverse of the string order), name two classes differently from the table above:
+
+| Old name | Real name | Evidence |
+|---|---|---|
+| cController (0x14, `0x2A8140`) | **cMidiSys** (`__8cMidiSysii14eSOUNDDEF_MODE`, unit sound/midisys) | stores 0x4839F0/0x483A10 = `_vt$8cMidiSys$9cSoundSys`/`$12cBankManager`; reuses `_vt$8cBankSys` (0x483A48) at 0xC; allocates "MIDIBANKS"; July 17 has `d:/ssx/code/source/sound/midisys.cpp` |
+| tUnknownSSXAudioBase (`0x2AB200`) | **cController** (`__11cControlleriii14eSOUNDDEF_MODE`, sound/controller.h) | stores 0x483760/0x4837A0/0x4837D8 = `_vt$11cController$12cBankMonitor`/`$12cBankManager`/`$9cSoundSys`, then its bases' own tables (`_vt$9cCrowdSys` 0x4837F8 at 0xC, speech 0x483870 at 0x571C, music 0x4838F8 at 0x5558); PSP cController(int, int, eSOUNDDEF_MODE) and cSSXAudio sits on cController at 0x0 |
+
+So cCrowdSys derives from cMidiSys, and cController from cCrowdSys, cMusicSys and cSpeechSys. Further vtables by the
+same reading: 0x483818/0x483838 = `_vt$9cCrowdSys$9cSoundSys`/`$12cBankManager`; 0x483A48/0x483A60/0x483A80 =
+`_vt$8cBankSys`/`$9cSoundSys`/`$12cBankManager` (not yet named in symbol_addrs).
