@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,894 | 65.49% |
+| Matching | 9,895 | 65.50% |
 | Partial | 434 | 2.87% |
-| Not started | 4,779 | 31.63% |
+| Not started | 4,778 | 31.63% |
 | **Total** | **15,107** | |
 
-Code matched: 1,744,420 of 3,333,484 bytes (52.33%).
+Code matched: 1,747,268 of 3,333,484 bytes (52.42%).
 
 ## Per-file summary
 
@@ -90,9 +90,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
+| `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `visualfx/avalanche` | 37 | 3 | 1 | 41 |
-| `sound/icepick/worldtriggermanager` | 39 | 0 | 1 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
 | `fe/ovstates` | 36 | 1 | 0 | 37 |
@@ -37561,7 +37561,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldtriggermanager`
 
-39 matching, 0 partial, 1 not started (40 total)
+40 matching, 0 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37590,6 +37590,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldTriggerInstance::TriggerToPatch(int, int &, int &, bool &, int, eTriggerToPatchCheck)` | Matching | 99.88% | 32 |
 | `cWorldTriggerInstance::SwapTriggerToString(int, char *)` | Matching | 99.88% | 32 |
 | `cWorldTriggerManager::Update` | Matching | 99.83% | 240 |
+| `cWorldTriggerInstance::Update` | Matching | 99.83% | 2848 |
 | `WORLDTRIGGERMANAGER_DeInit()` | Matching | 99.80% | 40 |
 | `cWorldTriggerInstance::Reset` | Matching | 99.29% | 56 |
 | `cWorldTriggerManager::HandleTrigger(int, int, int, int, float, bool, t3Vector)` | Matching | 98.53% | 272 |
