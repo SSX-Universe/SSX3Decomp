@@ -26,6 +26,7 @@ struct FocusRecord {
 
 namespace nash {
 class Cell;
+struct CellKey;
 }
 
 // Gathers the focus instances in a cell and (optionally) the cells below it (PSP name and layout). Size 0x804.
@@ -35,6 +36,16 @@ public:
 
     /* 0x000 */ int numinstances;
     /* 0x004 */ tInstanceRecord* instances[512];
+};
+
+// Adds the cells near any of the boxes to a focus query (PSP name and layout). Size 0xC.
+struct FocusCallback {
+    FocusCallback(FocusQuery& query, const tBoundBox* boxes, int numboxes);
+    void operator()(const nash::Cell& cell, const nash::CellKey& key) const;
+
+    /* 0x0 */ FocusQuery& query;
+    /* 0x4 */ const tBoundBox* boxes;
+    /* 0x8 */ int numboxes;
 };
 
 // The instances the AI keeps in focus. Only the members used by decompiled code are declared (PS2 offsets).

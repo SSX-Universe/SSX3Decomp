@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,719 | 64.33% |
-| Partial | 410 | 2.71% |
-| Not started | 4,978 | 32.95% |
+| Matching | 9,720 | 64.34% |
+| Partial | 411 | 2.72% |
+| Not started | 4,976 | 32.94% |
 | **Total** | **15,107** | |
 
-Code matched: 1,715,284 of 3,333,484 bytes (51.46%).
+Code matched: 1,715,300 of 3,333,484 bytes (51.46%).
 
 ## Per-file summary
 
@@ -415,6 +415,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_40onrosterupdate` | 1 | 0 | 0 | 1 |
 | `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_42onReceiveMessage` | 1 | 0 | 0 | 1 |
 | `_Unknown/DisableTextWidget` | 1 | 0 | 0 | 1 |
+| `_Unknown/FocusCallback___cl` | 0 | 1 | 0 | 1 |
 | `_Unknown/GetNumEntries` | 1 | 0 | 0 | 1 |
 | `_Unknown/IncBufferIndex` | 1 | 0 | 0 | 1 |
 | `_Unknown/IsEmpty` | 1 | 0 | 0 | 1 |
@@ -2057,6 +2058,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/loadpack` | 1 | 0 | 1 | 2 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/systask` | 1 | 0 | 3 | 4 |
+| `realcore/system/cmn/timer` | 1 | 0 | 1 | 2 |
 | `render/2drender` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
@@ -2228,7 +2230,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/FocusCallback___cl`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FocusCallback::operator()(nash::Cell const &, nash::CellKey const &) const` | Partial | 96.58% | 680 |
 
 ### `_Unknown/GetNumEntries`
 
@@ -35093,7 +35099,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/timer`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TIMER_getfrequency` | Matching | 75.00% | 16 |
 
 ### `realcore/system/ps2/threads`
 

@@ -91,6 +91,8 @@ public:
 
     // Calls the callback on this cell and on the cells below it.
     template <class T> void descend(const T& callback) const;
+    // Calls the callback on each child cell with the child key (PSP name). Stops at level 11.
+    template <class T> void traverse(const T& callback, const CellKey& key) const;
     // Runs the test's query on this cell, whose key is key (PSP name).
     template <class A, class B, class C>
     void query(const A& crossingcallback, const B& insidecallback, const C& test, const CellKey& key) const;
@@ -139,6 +141,50 @@ template <class T> inline void Cell::descend(const T& callback) const
     }
     if (children[1][1][1]) {
         children[1][1][1]->descend(callback);
+    }
+}
+
+// The PSP order: the child keys step through the eight octants one coordinate at a time.
+template <class T> inline void Cell::traverse(const T& callback, const CellKey& key) const
+{
+    if (key.level == 11) {
+        return;
+    }
+    CellKey child;
+    child.level = key.level - 1;
+    child.x = key.x * 2;
+    child.y = key.y * 2;
+    child.z = key.z * 2;
+    if (children[0][0][0]) {
+        callback(*children[0][0][0], child);
+    }
+    child.x++;
+    if (children[1][0][0]) {
+        callback(*children[1][0][0], child);
+    }
+    child.y++;
+    if (children[1][1][0]) {
+        callback(*children[1][1][0], child);
+    }
+    child.x--;
+    if (children[0][1][0]) {
+        callback(*children[0][1][0], child);
+    }
+    child.z++;
+    if (children[0][1][1]) {
+        callback(*children[0][1][1], child);
+    }
+    child.x++;
+    if (children[1][1][1]) {
+        callback(*children[1][1][1], child);
+    }
+    child.y--;
+    if (children[1][0][1]) {
+        callback(*children[1][0][1], child);
+    }
+    child.x--;
+    if (children[0][0][1]) {
+        callback(*children[0][0][1], child);
     }
 }
 
