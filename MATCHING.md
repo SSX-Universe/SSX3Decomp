@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,981 | 66.07% |
-| Partial | 440 | 2.91% |
-| Not started | 4,686 | 31.02% |
+| Matching | 9,984 | 66.09% |
+| Partial | 441 | 2.92% |
+| Not started | 4,682 | 30.99% |
 | **Total** | **15,107** | |
 
-Code matched: 1,766,224 of 3,333,484 bytes (52.98%).
+Code matched: 1,767,216 of 3,333,484 bytes (53.01%).
 
 ## Per-file summary
 
@@ -84,6 +84,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/pathsys` | 42 | 0 | 0 | 42 |
 | `sound/speechsys` | 38 | 3 | 2 | 43 |
 | `tagfile/tagfile` | 34 | 7 | 0 | 41 |
+| `visualfx/avalanche` | 38 | 3 | 0 | 41 |
 | `world/worldcache` | 39 | 2 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `be/beintnewrace` | 39 | 1 | 0 | 40 |
@@ -92,7 +93,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
-| `visualfx/avalanche` | 37 | 3 | 1 | 41 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
 | `fe/ovstates` | 36 | 1 | 0 | 37 |
@@ -246,6 +246,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
+| `realcore/file/ps2/filesys` | 8 | 2 | 22 | 32 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
 | `viewer/viewer` | 10 | 0 | 0 | 10 |
@@ -282,7 +283,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/meshanimnode` | 7 | 1 | 1 | 9 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
 | `object/texflipmodifier` | 8 | 0 | 0 | 8 |
-| `realcore/file/ps2/filesys` | 7 | 1 | 24 | 32 |
 | `render/beziercache` | 8 | 0 | 2 | 10 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
@@ -1043,6 +1043,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00186F40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187148` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187180` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001871A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187230` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187CB8` | 1 | 0 | 0 | 1 |
@@ -8861,7 +8862,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001871A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMemCard::callbackCardsChecked` | Matching | 96.94% | 136 |
 
 ### `_Unknown/func_00187230`
 
@@ -35816,7 +35821,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-7 matching, 1 partial, 24 not started (32 total)
+8 matching, 2 partial, 22 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35824,8 +35829,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FILESYS_waitop` | Matching | 100.00% | 312 |
 | `func_003DE4C8()` | Matching | 100.00% | 8 |
 | `FILESYS_bypassqueuefileinfo` | Matching | 100.00% | 408 |
+| `FILESYS_priorityop` | Matching | 98.88% | 392 |
 | `FILESYS_initadr` | Matching | 98.53% | 272 |
 | `FILESYS_completeop` | Matching | 98.51% | 296 |
+| `iFILESYS_ExecCommand` | Partial | 97.61% | 1144 |
 | `FILESYS_delbig` | Partial | 95.54% | 448 |
 | `iFILE_delbigclosecallback` | Matching | 91.67% | 48 |
 
@@ -39428,7 +39435,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/avalanche`
 
-37 matching, 3 partial, 1 not started (41 total)
+38 matching, 3 partial, 0 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -39452,6 +39459,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::LoadData` | Matching | 99.67% | 376 |
 | `cAvalanche::triggerAvalanche(int)` | Matching | 99.44% | 728 |
 | `cAvalanche::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.32% | 592 |
+| `cAvalanche::getAvalancheDataByPosition(t3Vector)` | Matching | 99.12% | 464 |
 | `tAvalancheNode::fixVelocity(t4Vector &)` | Matching | 99.11% | 456 |
 | `cAvalanche::resolveDataPointers` | Matching | 98.98% | 408 |
 | `cAvalanche::render` | Matching | 98.96% | 416 |
