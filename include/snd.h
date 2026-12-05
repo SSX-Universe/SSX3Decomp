@@ -92,6 +92,13 @@ struct tUnknownSndRequest {
 extern "C" {
 #endif
 
+// Bank helpers (names unknown on the PS2; the PSP build's names and signatures differ, see SNDbankremove).
+int func_003B64D8(int bank);                   // nonzero when bank isn't a loaded bank (PSP SNDBANKI_valid)
+void* func_003C6540(void* header, int patch);  // a patch of a bank (PSP SNDBANKI_getppatch)
+int func_003BAAC0(void** cursor, void* patch); // reads the next timbre; 0 after the last (PSP SNDI_parsetimbre)
+void func_003B5F98(void* patch, int event);    // tells the user-data clients (PSP SNDBANKI_userdatacallback)
+void func_003C4D78(int type, void* mem);       // frees sound memory
+
 // The library's 64-bit helpers (names unknown): a 32x32-bit product as two words, and that divided by a 32-bit value.
 struct tUnknownSndU64 {
     unsigned int lo;
@@ -346,7 +353,9 @@ extern tUnknownSndPlatformState D_0050AD00;
 struct CHANPUB {
     /* 0x00 */ int handle; // PSP name; negative when the channel is free
     /* 0x04 */ short voices[6];            // PSP name
-    /* 0x10 */ char Unknown10[0xC];
+    /* 0x10 */ char Unknown10[0x2];
+    /* 0x12 */ short bhandle;                 // PSP name; the bank the channel's sound is from
+    /* 0x14 */ char Unknown14[0x8];
     /* 0x1C */ unsigned short azimuth;        // PSP name
     /* 0x1E */ short elevation;               // PSP name
     /* 0x20 */ unsigned short samplerate;     // PSP name
