@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,966 | 65.97% |
+| Matching | 9,968 | 65.98% |
 | Partial | 439 | 2.91% |
-| Not started | 4,702 | 31.12% |
+| Not started | 4,700 | 31.11% |
 | **Total** | **15,107** | |
 
-Code matched: 1,762,648 of 3,333,484 bytes (52.88%).
+Code matched: 1,762,952 of 3,333,484 bytes (52.89%).
 
 ## Per-file summary
 
@@ -1493,6 +1493,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E570` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002A9988` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB8E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ADDE0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B8818` | 1 | 0 | 0 | 1 |
@@ -2206,6 +2207,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
 | `snd/cmn/s3dlow` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sautovol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidi` | 1 | 0 | 12 | 13 |
@@ -15628,7 +15630,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002AB8E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cController::MONITOR_Update` | Matching | 100.00% | 112 |
 
 ### `_Unknown/func_002AB958`
 
@@ -37421,7 +37427,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sautovol`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDautovol` | Matching | 97.92% | 192 |
 
 ### `snd/cmn/sbadd`
 
