@@ -31,8 +31,8 @@ typedef struct ProtoAriesVecT {
 
 // DirtySock rpc helpers (unplaced, see docs/notes/dirtysock_names.md): the first fills a call header with the
 // module and command tags, the second makes the call.
-void func_003F4C98(void* call, int module, int command);
-void func_003F4C68(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
+int func_003F4C98(void* call, int module, int command);
+int func_003F4C68(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
                    void* arg7);
 void* RpcAlloc(int size);
 void NetFree(void* ptr);
@@ -101,25 +101,31 @@ INCLUDE_ASM("dirtysock/protoaries-e", ProtoAriesListen);
 #ifdef SKIP_ASM
 int ProtoAriesListen(ProtoAriesRefT* ref, unsigned int addr, int port)
 {
-    if (ref->sa->family == 0) {
-        ref->sa->family = 2;
-        ref->sa->port = 0;
-        ref->sa->addr = 0;
-        ref->sa->zero[0] = 0;
-        ref->sa->zero[1] = 0;
-        ((volatile unsigned char*)ref->sa)[2] = (unsigned char)(port >> 8);
-        ((volatile unsigned char*)ref->sa)[3] = (unsigned char)port;
-        ((volatile unsigned char*)ref->sa)[7] = (unsigned char)addr;
-        ((volatile unsigned char*)ref->sa)[6] = (unsigned char)(addr >> 8);
-        ((volatile unsigned char*)ref->sa)[5] = (unsigned char)(addr >> 16);
-        ((volatile unsigned char*)ref->sa)[4] = (unsigned char)(addr >> 24);
-        SyncDCache(ref->sa, (char*)ref->sa + 0x20);
-        func_003F4C98(D_00525F20, 'sess', 'conn');
-        func_003F4C68(D_00525F20, 0, ref->handle, 0, (int)ref->sa, 0x10, 0, 0, 0, 0);
-        ref->recvLen = 0;
-        return 0;
+    if (ref->sa->family != 0) {
+        return -1;
     }
-    return -1;
+    ref->sa->family = 2;
+    ref->sa->port = 0;
+    ref->sa->addr = 0;
+    ref->sa->zero[0] = 0;
+    ref->sa->zero[1] = 0;
+    ((unsigned char*)ref->sa)[2] = (unsigned char)(port >> 8);
+    ((unsigned char*)ref->sa)[3] = (unsigned char)port;
+    {
+        unsigned int val = addr;
+        ((unsigned char*)ref->sa)[7] = (unsigned char)val;
+        val >>= 8;
+        ((unsigned char*)ref->sa)[6] = (unsigned char)val;
+        val >>= 8;
+        ((unsigned char*)ref->sa)[5] = (unsigned char)val;
+        val >>= 8;
+        ((unsigned char*)ref->sa)[4] = (unsigned char)val;
+    }
+    SyncDCache(ref->sa, (char*)ref->sa + 0x20);
+    func_003F4C98(D_00525F20, 'sess', 'conn');
+    func_003F4C68(D_00525F20, 0, ref->handle, 0, (int)ref->sa, 0x10, 0, 0, 0, 0);
+    ref->recvLen = 0;
+    return 0;
 }
 #endif
 
@@ -139,25 +145,19 @@ INCLUDE_ASM("dirtysock/protoaries-e", ProtoAriesStatus);
 #ifdef SKIP_ASM
 int ProtoAriesStatus(ProtoAriesRefT* ref, int kind)
 {
-    unsigned char* sa;
-
     func_003F4C98(D_00525F40, 'sess', 'stat');
     func_003F4C68(D_00525F40, 0, ref->handle, 0, 0, 0, (int)ref->sa, 0x20, 1, 0);
     if (kind == 'port') {
-        sa = (unsigned char*)ref->sa;
-        return GET16(sa + 2);
+        return GET16((unsigned char*)ref->sa + 2);
     }
     if (kind == 'addr') {
-        sa = (unsigned char*)ref->sa;
-        return GET32(sa + 4);
+        return GET32((unsigned char*)ref->sa + 4);
     }
     if (kind == 'ladr') {
-        sa = (unsigned char*)ref->sa;
-        return GET32(sa + 0x14);
+        return GET32((unsigned char*)ref->sa + 0x14);
     }
     if (kind == 'lprt') {
-        sa = (unsigned char*)ref->sa;
-        return GET16(sa + 0x12);
+        return GET16((unsigned char*)ref->sa + 0x12);
     }
     if (kind == 'ibuf') {
         return ref->recvLen;
@@ -168,7 +168,7 @@ int ProtoAriesStatus(ProtoAriesRefT* ref, int kind)
 
 INCLUDE_ASM("dirtysock/protoaries-e", ProtoAriesUpdate);
 #ifdef SKIP_ASM
-void ProtoAriesUpdate(void)
+void ProtoAriesUpdate(ProtoAriesRefT* ref)
 {
 }
 #endif
@@ -180,11 +180,15 @@ int ProtoAriesSend(ProtoAriesRefT* ref, int kind, int tag, const char* data, int
     unsigned char head[0xC];
     ProtoAriesVecT vec[3];
 
-    ProtoAriesUpdate();
+    ProtoAriesUpdate(ref);
     if (size < 0) {
         size = strlen(data) + 1;
     }
     size += 0xC;
+    head[8] = size >> 24;
+    head[9] = size >> 16;
+    head[10] = size >> 8;
+    head[11] = size;
     head[0] = kind >> 24;
     head[1] = kind >> 16;
     head[2] = kind >> 8;
@@ -193,10 +197,6 @@ int ProtoAriesSend(ProtoAriesRefT* ref, int kind, int tag, const char* data, int
     head[5] = tag >> 16;
     head[6] = tag >> 8;
     head[7] = tag;
-    head[8] = size >> 24;
-    head[9] = size >> 16;
-    head[10] = size >> 8;
-    head[11] = size;
     vec[0].len = 0xC;
     vec[0].data = head;
     vec[1].len = size - 0xC;
@@ -244,7 +244,8 @@ int ProtoAriesPeek(ProtoAriesRefT* ref, int* kind, int* tag, char** data)
     }
     packet = (unsigned char*)ref->recvBuf + ref->recvPos;
     body = ref->recvBuf + ref->recvPos + 0xC;
-    len = GET32B(packet + 8) - 0xC;
+    len = GET32B(packet + 8);
+    len -= 0xC;
     if (len <= 0) {
         body = D_004A4BB8;
     } else {

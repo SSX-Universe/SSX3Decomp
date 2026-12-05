@@ -4,7 +4,7 @@
 #include "eekernel.h"
 
 // The DNAS overlay's entry points, looked up by DirtyDnasInit.
-extern int (*_DirtyDnasRelInit)(void* param, int flags);
+extern void (*_DirtyDnasRelInit)(void* param, int flags);
 extern int (*_DirtyDnasRelUpdt)(int idle);
 extern int (*_DirtyDnasRelExit)(void* result);
 
@@ -30,7 +30,7 @@ int DirtyDnasInit(void* data, int size)
     imports.base = table;
     imports.table = _dnasimports;
     DirtyElfRelocate(&elf, &imports);
-    _DirtyDnasRelInit = (int (*)(void*, int))DirtyElfGetSymbolAddrByName(&elf, "DirtyDnasRelInit");
+    _DirtyDnasRelInit = (void (*)(void*, int))DirtyElfGetSymbolAddrByName(&elf, "DirtyDnasRelInit");
     if (_DirtyDnasRelInit == 0) {
         return -3;
     }
@@ -50,7 +50,6 @@ int DirtyDnasInit(void* data, int size)
 
 INCLUDE_ASM("dirtysock/dirtydnas", DirtyDnasStart);
 #ifdef SKIP_ASM
-// 88.0%: v0/v1 swapped, see docs/problematic_functions.md
 void DirtyDnasStart(struct tUnknownDNASParam* param)
 {
     _DirtyDnasRelInit(param, 0x1020000);
@@ -75,7 +74,7 @@ int DirtyDnasStop(void* result)
 
 INCLUDE_ASM("dirtysock/dirtydnas", DirtyDnasExecute);
 #ifdef SKIP_ASM
-// 98.5%: v0/v1 and s1/s2 swapped, see docs/problematic_functions.md
+// 99.1%: s1/s2 swapped (callback and the constant 1), see docs/problematic_functions.md
 int DirtyDnasExecute(struct tUnknownDNASParam* param, void* result, int (*callback)(void* context), void* context)
 {
     _DirtyDnasRelInit(param, 0x1020000);

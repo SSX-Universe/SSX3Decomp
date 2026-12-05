@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-05.
+Snapshot as of 2026-12-06.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,031 | 66.40% |
-| Partial | 447 | 2.96% |
+| Matching | 10,050 | 66.53% |
+| Partial | 428 | 2.83% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,781,232 of 3,333,236 bytes (53.44%).
+Code matched: 1,785,632 of 3,333,236 bytes (53.57%).
 
 ## Per-file summary
 
@@ -26,7 +26,7 @@ Only files with at least one Matching or Partial function are listed here; files
 |---|---|---|---|---|
 | `worldpainter/worldpainterquery` | 175 | 0 | 0 | 175 |
 | `util/menu` | 168 | 5 | 0 | 173 |
-| `scripter/ssxscriptengine` | 169 | 3 | 0 | 172 |
+| `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
 | `fe/festatenetcreate` | 126 | 8 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
@@ -244,7 +244,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/cubicspline` | 9 | 1 | 0 | 10 |
 | `camera/trigger/cameratriggervolumes` | 8 | 2 | 0 | 10 |
 | `checksum/checksumcrc32` | 10 | 0 | 0 | 10 |
-| `dirtysock/protoaries-e` | 4 | 6 | 0 | 10 |
+| `dirtysock/protoaries-e` | 10 | 0 | 0 | 10 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
@@ -258,7 +258,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestate` | 9 | 0 | 0 | 9 |
 | `camera/trigger/cameratriggeractions` | 9 | 0 | 4 | 13 |
 | `dirtysock/dirtyelf` | 7 | 2 | 0 | 9 |
-| `dirtysock/netconnps2` | 2 | 7 | 0 | 9 |
+| `dirtysock/netconnps2` | 9 | 0 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
@@ -318,7 +318,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/lazychasealgo` | 6 | 0 | 0 | 6 |
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
-| `netgame/netgamelink` | 5 | 1 | 0 | 6 |
+| `netgame/netgamelink` | 6 | 0 | 0 | 6 |
 | `object/conveyornode` | 5 | 1 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/spring` | 5 | 1 | 0 | 6 |
@@ -335,7 +335,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beprofilelib` | 5 | 0 | 0 | 5 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
-| `dirtysock/dirtydnas` | 3 | 2 | 0 | 5 |
+| `dirtysock/dirtydnas` | 4 | 1 | 0 | 5 |
 | `object/animdelta` | 5 | 0 | 0 | 5 |
 | `object/animteeter` | 5 | 0 | 1 | 6 |
 | `object/counternode` | 5 | 0 | 0 | 5 |
@@ -363,7 +363,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/bxtree` | 4 | 0 | 0 | 4 |
 | `luno/lunovm` | 2 | 2 | 2 | 6 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
-| `netgame/netgameutil` | 1 | 3 | 0 | 4 |
+| `netgame/netgameutil` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `object/boostnode` | 3 | 1 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
@@ -30214,15 +30214,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/dirtydnas`
 
-3 matching, 2 partial, 0 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `DirtyDnasInit` | Matching | 99.38% | 256 |
-| `DirtyDnasExecute` | Partial | 98.47% | 136 |
+| `DirtyDnasExecute` | Partial | 99.06% | 136 |
+| `DirtyDnasStart` | Matching | 90.00% | 40 |
 | `DirtyDnasUpdate` | Matching | 90.00% | 40 |
 | `DirtyDnasStop` | Matching | 90.00% | 40 |
-| `DirtyDnasStart` | Partial | 88.00% | 40 |
 
 ### `dirtysock/dirtyelf`
 
@@ -30299,35 +30299,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/netconnps2`
 
-2 matching, 7 partial, 0 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `NetConnStartup` | Partial | 99.70% | 176 |
-| `NetConnDisconnect` | Partial | 99.54% | 96 |
-| `NetConnStatus` | Partial | 98.71% | 696 |
-| `NetConnShutdown` | Partial | 96.47% | 128 |
+| `NetConnMAC` | Matching | 100.00% | 320 |
+| `NetConnQuery` | Matching | 99.97% | 136 |
+| `NetConnConnect` | Matching | 99.96% | 112 |
+| `NetConnDisconnect` | Matching | 99.96% | 96 |
+| `NetConnStartup` | Matching | 99.93% | 176 |
+| `NetConnStatus` | Matching | 99.39% | 696 |
+| `NetConnShutdown` | Matching | 96.78% | 128 |
 | `NetConnSleep` | Matching | 95.45% | 88 |
-| `NetConnQuery` | Partial | 93.91% | 136 |
 | `NetConnElapsed` | Matching | 87.50% | 32 |
-| `NetConnConnect` | Partial | 78.54% | 112 |
-| `NetConnMAC` | Partial | 78.47% | 320 |
 
 ### `dirtysock/protoaries-e`
 
-4 matching, 6 partial, 0 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `ProtoAriesDestroy` | Matching | 100.00% | 128 |
+| `ProtoAriesListen` | Matching | 100.00% | 256 |
+| `ProtoAriesStatus` | Matching | 100.00% | 320 |
 | `ProtoAriesUpdate` | Matching | 100.00% | 8 |
-| `ProtoAriesPeek` | Partial | 99.74% | 456 |
-| `ProtoAriesRecv` | Partial | 98.57% | 336 |
-| `ProtoAriesCreate` | Partial | 98.50% | 320 |
-| `ProtoAriesStatus` | Partial | 97.81% | 320 |
+| `ProtoAriesSend` | Matching | 100.00% | 320 |
+| `ProtoAriesPeek` | Matching | 100.00% | 456 |
+| `ProtoAriesRecv` | Matching | 98.81% | 336 |
+| `ProtoAriesCreate` | Matching | 98.75% | 320 |
 | `ProtoAriesUnlisten` | Matching | 97.22% | 144 |
-| `ProtoAriesSend` | Partial | 92.62% | 320 |
-| `ProtoAriesListen` | Partial | 88.98% | 256 |
 | `ProtoAriesRecvCB` | Matching | 87.50% | 32 |
 
 ### `dirtysock/protoname-e`
@@ -33548,27 +33548,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `netgame/netgamelink`
 
-5 matching, 1 partial, 0 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `NetGameLinkDestroy` | Matching | 100.00% | 128 |
 | `NetGameLinkStatus` | Matching | 100.00% | 280 |
 | `NetGameLinkRecv` | Matching | 100.00% | 368 |
+| `NetGameLinkSend` | Matching | 100.00% | 248 |
 | `func_003E6878` | Matching | 97.95% | 224 |
 | `NetGameLinkPeek` | Matching | 97.50% | 160 |
-| `NetGameLinkSend` | Partial | 93.55% | 248 |
 
 ### `netgame/netgameutil`
 
-1 matching, 3 partial, 0 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `NetGameUtilDestroy` | Partial | 99.62% | 104 |
-| `NetGameUtilReset` | Partial | 99.62% | 104 |
+| `NetGameUtilDestroy` | Matching | 100.00% | 104 |
+| `NetGameUtilReset` | Matching | 100.00% | 104 |
+| `NetGameUtilConnect` | Matching | 100.00% | 136 |
 | `NetGameUtilCreate` | Matching | 96.15% | 104 |
-| `NetGameUtilConnect` | Partial | 94.12% | 136 |
 
 ### `network/commchannel`
 
@@ -36011,7 +36011,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-169 matching, 3 partial, 0 not started (172 total)
+170 matching, 2 partial, 0 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36056,6 +36056,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::OnInSeqUpdate(cScriptPlayerMain *, float, float)` | Matching | 100.00% | 120 |
 | `cSSXScriptEngine::OnInSeqPlayStopping(cScriptPlayerMain *)` | Matching | 100.00% | 88 |
 | `cSSXScriptEngine::OnInSeqStop(cScriptPlayerMain *)` | Matching | 100.00% | 112 |
+| `cSSXScriptEngine::GetBankNumberByDataIdentifier(int, int)` | Matching | 100.00% | 96 |
 | `cSSXScriptEngine::ProcessAsyncLoadTrackTableComplete(int)` | Matching | 100.00% | 160 |
 | `cSSXScriptEngine::AllocScriptSetupInfo` | Matching | 100.00% | 24 |
 | `cSSXScriptEngine::IsBankLoading(int)` | Matching | 100.00% | 64 |
@@ -36091,7 +36092,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::MakeTransitionObject(int, int)` | Matching | 99.91% | 456 |
 | `cSSXScriptEngine::GetTransportWorldSectionID` | Matching | 99.90% | 40 |
 | `cSSXScriptEngine::BuildCharacterBitRoleArray(int *, int, int, int)` | Matching | 99.89% | 408 |
-| `cSSXScriptEngine::GetBankNumberByDataIdentifier(int, int)` | Partial | 99.83% | 96 |
 | `tNISList::Reset(bool)` | Matching | 99.83% | 304 |
 | `cSSXScriptEngine::ProcessAsyncLoadScriptBankComplete(int)` | Matching | 99.81% | 216 |
 | `cSSXScriptEngine::Load` | Matching | 99.78% | 568 |

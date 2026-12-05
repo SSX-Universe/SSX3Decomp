@@ -4,8 +4,8 @@
 
 // DirtySock rpc helpers (unplaced, see docs/notes/dirtysock_names.md): the first fills a call header with the
 // module and command tags, the second makes the call (sync 1 waits; 5 also passes a buffer and its size).
-void func_003F4C98(void* call, int module, int command);
-void func_003F4C68(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
+int func_003F4C98(void* call, int module, int command);
+int func_003F4C68(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
                    void* arg7);
 int RpcAliveEE(void);
 void RpcStartEE(int arg);
@@ -14,7 +14,7 @@ void RpcSync(void);
 extern int D_004A4BA0; // gp+0x1AB0: set once NetConnStartup has run
 extern int D_004A4BA4; // gp+0x1AB4: the IOP side's ref
 extern char D_004512E8[]; // the MAC string NetConnMAC builds once: '$' and 12 hex digits
-extern char D_00497028[]; // hex digits
+extern const char D_00497028[]; // hex digits
 
 INCLUDE_ASM("dirtysock/netconnps2", NetConnStartup);
 #ifdef SKIP_ASM
@@ -51,11 +51,15 @@ int NetConnQuery(const char* device, NetConfigRecT* list, int size)
 
 INCLUDE_ASM("dirtysock/netconnps2", NetConnConnect);
 #ifdef SKIP_ASM
-int NetConnConnect(const NetConfigRecT* config, int param)
+// param is an option string that this version only defaults; nothing reads it afterwards.
+int NetConnConnect(const NetConfigRecT* config, const char* param)
 {
     char call[0x10];
     int result;
 
+    if (param == 0) {
+        param = "";
+    }
     func_003F4C98(call, 'netw', 'star');
     func_003F4C68(call, 1, D_004A4BA4, 0, (int)config, -1, 0, 0, 1, &result);
     return result;

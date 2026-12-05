@@ -42,8 +42,8 @@ struct NetGameLinkRefT {
 
 // DirtySock rpc helpers (unplaced, see docs/notes/dirtysock_names.md): the first fills a call header with the
 // module and command tags, the second makes the call (synchronously when sync is 1).
-void func_003F4C98(void* call, int module, int command);
-void func_003F4C68(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
+int func_003F4C98(void* call, int module, int command);
+int func_003F4C68(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
                    void* arg7);
 int RpcPeek(void* buffer, int* size);
 void NetFree(void* ptr);

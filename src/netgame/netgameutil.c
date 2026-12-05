@@ -3,8 +3,8 @@
 
 // DirtySock rpc helpers (unplaced, see docs/notes/dirtysock_names.md): the first fills a call header with the
 // module and command tags, the second makes the call with up to six arguments and stores the result.
-void func_003F4C98(void* call, int module, int command);
-void func_003F4C68(void* call, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
+int func_003F4C98(void* call, int module, int command);
+int func_003F4C68(void* call, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
                    int* result);
 
 INCLUDE_ASM("netgame/netgameutil", NetGameUtilCreate);

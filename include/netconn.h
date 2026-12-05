@@ -13,7 +13,7 @@ extern "C" {
 // Names placed by the PSP's calls in cCommSystem::update. NetConnStatus reads the item named by a
 // four-character code.
 int NetConnStatus(int kind, int data, void* buf);
-int NetConnConnect(const NetConfigRecT* config, int param);
+int NetConnConnect(const NetConfigRecT* config, const char* param);
 int NetConnDisconnect(void);
 // Runs the idle callbacks (and, once started, the rpc layer at most every 5 ms).
 void NetConnIdle(void);

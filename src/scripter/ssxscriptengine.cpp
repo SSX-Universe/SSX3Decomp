@@ -2814,12 +2814,14 @@ int cSSXScriptEngine::GetNextAvailableAsyncBankID()
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetBankNumberByDataIdentifier__16cSSXScriptEngineii);
 #ifdef SKIP_ASM
-// 99.83% (same behaviour): see docs/problematic_functions.md.
+// The first bank from startBankNum on that is in use and holds dataIdentifier, or -1.
 int cSSXScriptEngine::GetBankNumberByDataIdentifier(int dataIdentifier, int startBankNum)
 {
     for (int i = startBankNum; i < 10; i++) {
-        tSSXScriptBankInfo* bank = &mScriptDataBanks[i];
-        if (!bank->IsAvailable() && bank->dataIdentifier == dataIdentifier) {
+        // IsAvailable() written out: calling it through a bank pointer makes that pointer the loop's base,
+        // where retail walks a pointer to dataIdentifier.
+        bool available = mScriptDataBanks[i].asyncHandle == 0 && mScriptDataBanks[i].dataBankHandle == 0;
+        if (!available && mScriptDataBanks[i].dataIdentifier == dataIdentifier) {
             return i;
         }
     }

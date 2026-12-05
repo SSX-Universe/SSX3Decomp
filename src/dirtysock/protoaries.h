@@ -19,7 +19,7 @@ int ProtoAriesUnlisten(ProtoAriesRefT* ref);
 // Reads a status item named by a four-character code ('port', 'addr', 'ladr', 'lprt', 'ibuf').
 int ProtoAriesStatus(ProtoAriesRefT* ref, int kind);
 // Does nothing in this version.
-void ProtoAriesUpdate(void);
+void ProtoAriesUpdate(ProtoAriesRefT* ref);
 // Sends a packet (size -1: data is a string); returns 0.
 int ProtoAriesSend(ProtoAriesRefT* ref, int kind, int tag, const char* data, int size);
 // Returns the next packet's payload size without taking it, or -1 if there is none.
