@@ -2,10 +2,7 @@
 
 INCLUDE_ASM("_UnknownLib/sn114lib/func_003DAB58", func_003DAB58);
 #ifdef SKIP_ASM
-typedef struct {
-    char pad0[4];
-    unsigned char b4; /* 0x4: >> 2 = entry count */
-} UnkRecord;
+#include "_UnknownLib/sn114lib/sn114lib.h"
 
 typedef struct {
     struct {

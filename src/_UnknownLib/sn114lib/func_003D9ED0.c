@@ -2,17 +2,14 @@
 
 INCLUDE_ASM("_UnknownLib/sn114lib/func_003D9ED0", func_003D9ED0);
 #ifdef SKIP_ASM
+#include "_UnknownLib/sn114lib/sn114lib.h"
+
 typedef struct {
     char pad0[6];
     unsigned char b6;    /* 0x6 */
     unsigned char lo : 4; /* 0x7 */
     signed char hi : 4;
 } UnkTable;
-
-typedef struct {
-    char pad0[4];
-    unsigned char b4; /* 0x4 */
-} UnkRecord;
 
 typedef struct {
     int a;

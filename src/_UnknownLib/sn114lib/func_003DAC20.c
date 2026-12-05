@@ -2,15 +2,8 @@
 
 INCLUDE_ASM("_UnknownLib/sn114lib/func_003DAC20", func_003DAC20);
 #ifdef SKIP_ASM
-/* A record: an 8-byte head, a header of (b4 >> 2) entry bytes at 0x8 rounded to words, b6 words, then count words. */
-typedef struct {
-    char pad0[4];
-    unsigned char b4;     /* 0x4: >> 2 = header byte count */
-    unsigned char count;  /* 0x5 */
-    unsigned char b6;     /* 0x6 */
-    char pad7;
-    unsigned char hdr[4]; /* 0x8 */
-} UnkRecord;
+#include "_UnknownLib/sn114lib/sn114lib.h"
+
 typedef struct {
     char pad0[4];
     unsigned char base;  /* 0x4 */
