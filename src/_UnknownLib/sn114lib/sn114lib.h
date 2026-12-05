@@ -88,9 +88,13 @@ extern UnkSlot_004A4824** D_004A4824;  /* gp+0x1734: slot table */
 extern int D_004A4828;                 /* gp+0x1738: slot count */
 extern void (*D_004A482C)(int first, int count, ...); /* gp+0x173C: callback, set to func_003D76F0 */
 extern int D_004A4834;                 /* gp+0x1744 */
-extern int D_004A4838;                 /* gp+0x1748 */
+extern int D_004A4838;                 /* gp+0x1748: divisor for func_003DA8E0's percentage */
+extern int D_004A483C;                 /* gp+0x174C: set by func_003DA3C0 */
 extern int D_004A484C;                 /* gp+0x175C: re-entry guard */
 
+extern unsigned int (*D_0044FFB0[])(void); /* [0]: clock callback read by func_003DB9A0 */
+extern int D_004506E0[];               /* 8 per-range scales for func_003DA3C8 */
+extern int D_00450700[];               /* {key, value} checked by func_003DA3F0 */
 extern int D_0044FF90[];
 extern int D_0044FF9C[];
 extern int D_0044FFA0[];
@@ -111,5 +115,7 @@ int func_003D9BD8(int a);
 int func_003DA3F0(int a);
 int func_003DA418(unsigned int a);
 void func_003DB790(int a);
+int func_003DB5C0(int a, int b);
+unsigned int func_003DB9A0(void);
 
 #endif
