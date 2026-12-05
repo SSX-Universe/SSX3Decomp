@@ -47,6 +47,14 @@ struct tUnknownStreamInfo {
     /* 0x28 */ char Unknown28[0x8];
 };
 
+// A stream (no known name; the PSP build's layout differs). Only the fields decompiled code uses.
+struct tUnknownSndStream {
+    /* 0x00 */ char Unknown00[0x4];
+    /* 0x04 */ int Unknown04; // the voice handle SNDpitchmult takes
+    /* 0x08 */ char Unknown08[0xF0];
+    /* 0xF8 */ unsigned short Unknown0F8; // the pitch multiplier SNDSTRM_pitchmult last set
+};
+
 #include "sndsysopts.h"
 
 #ifdef __cplusplus
@@ -99,6 +107,9 @@ void SND3dpos(int handle, int azimuth, int elevation);
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDvol(int handle, int volume);
 void SNDpitchmult(int handle, int pitch);
+// The stream for a handle, or null when it is out of range (the PSP build's SNDSTRMI_getstreamptr; see
+// docs/unnamed_symbols.md).
+struct tUnknownSndStream* func_003B6A38(int handle);
 void SNDstop(int handle); // stops a bank sound
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
 int func_003B6820(int bank, int patch, SNDPLAYOPTS* opts);
@@ -117,7 +128,7 @@ void SNDseqstop(int handle); // stops a MIDI sequence
 
 // Streams
 int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status);
-void SNDSTRM_pitchmult(int handle, int pitch);
+int SNDSTRM_pitchmult(int handle, int pitch); // 0, or -8 for a bad handle
 void SNDSTRM_setazimuth(int handle, int azimuth, int elevation);
 void SNDSTRM_purge(int handle);
 int SNDSTRM_overhead(int requests, int priority);
