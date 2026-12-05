@@ -49,6 +49,7 @@ int SuspendThread(int threadId);
 int SleepThread(void);
 int WakeupThread(int threadId);
 int GetThreadId(void);
+int SetAlarm(unsigned short time, void (*handler)(int, unsigned short, void*), void* common);
 int ReferThreadStatus(int threadId, struct ThreadParam* status);
 int iReferThreadStatus(int threadId, struct ThreadParam* status);
 int RotateThreadReadyQueue(int priority);
