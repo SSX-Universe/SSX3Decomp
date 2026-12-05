@@ -119,7 +119,10 @@ int SNDSTRM_overhead(int taps, int channels);
 int SND3dpos(int handle, int azimuth, int elevation); // returns the voice, or negative once the sound has finished
 void func_003C38E0(int channel); // SND3dpos calls it for each channel it moves
 void SNDautovol(int handle, int fadeTime, int volume);
-void SNDvol(int handle, int volume);
+// Sets a playing sound's volume; returns the voice, 0 if the volume was already set, or negative once the
+// sound has finished.
+int SNDvol(int handle, int volume);
+void func_003C27E0(int voice, int unknown); // SNDvol calls it for channels with CHANPUB::Unknown62 above 0
 int SNDpitchmult(int handle, int pitch); // returns the voice, 0 if the pitch is unchanged, or negative if it isn't playing
 int SNDstop(int handle); // stops a bank sound; returns its voice, or negative if it isn't playing
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
@@ -229,12 +232,19 @@ extern SNDGLOBALSTATE D_0050A8E8;
 // declared.
 struct CHANPUB {
     /* 0x00 */ int handle; // PSP name; negative when the channel is free
-    /* 0x04 */ char Unknown04[0x18];
+    /* 0x04 */ short voices[6];            // PSP name
+    /* 0x10 */ char Unknown10[0xC];
     /* 0x1C */ unsigned short azimuth;        // PSP name
     /* 0x1E */ short elevation;               // PSP name
-    /* 0x20 */ char Unknown20[0x2C];
+    /* 0x20 */ char Unknown20[0x10];
+    /* 0x30 */ int fadePer100Hz;              // PSP name (a float there; 16.16 fixed point on the PS2)
+    /* 0x34 */ char Unknown34[0x4];
+    /* 0x38 */ int programmedVol;             // PSP name (a float there); SNDvol stores volume << 16
+    /* 0x3C */ char Unknown3C[0x10];
     /* 0x4C */ unsigned short builtinazimuth; // PSP name; SND3dpos adds the azimuth to it
-    /* 0x4E */ char Unknown4E[0x1B];
+    /* 0x4E */ char Unknown4E[0x14];
+    /* 0x62 */ short Unknown62;               // SNDvol calls func_003C27E0 on voices[0] when this is above 0
+    /* 0x64 */ char Unknown64[0x5];
     /* 0x69 */ signed char Unknown69; // SNDmastervol updates the channels where this is 1
     /* 0x6A */ char Unknown6A[0x1E];
     /* 0x88 */ unsigned short progpitch; // PSP name (PSP offset 0x8C)
