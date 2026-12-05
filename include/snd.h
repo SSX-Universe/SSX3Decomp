@@ -198,6 +198,17 @@ int func_003B80E0(int handle, int request);
 
 // Unnamed (0x003D0000-0x003D7FFF)
 void func_003D0D70(int id);
+// What SNDSYSI_init calls (the PSP SNDSYSI_init calls SNDMEMI_init, SNDI_randomseed, SNDI_mutexalloc,
+// SNDMEMI_allocd, SNDPLATFORM_init, SNDPLATFORM_restore, SNDI_mutexfree and SNDI_spkrconfig in the same places).
+void func_003B5BD0(void* heap, int size);
+void* func_003B5C60(int size); // allocates from the sound heap
+void func_003BC588(unsigned int seed);
+void func_003C3300(void);
+int func_003C1B80(void); // negative on failure
+void func_003C2268(void);
+void func_003C3358(void);
+void func_003BC0B0(void);
+extern signed char D_0044E180[]; // SNDSYSI_init sets its first byte to 0x53 (not gp-addressed)
 void func_003BA550(int voice); // SNDPLATFORM_stop calls it for each voice it stops
 void func_003C8468(int voice);
 unsigned int func_003D2350(int slot); // sets a slot up
@@ -267,7 +278,7 @@ struct SNDGLOBALSTATE {
     /* 0x179 */ signed char numuserdataclients; // PSP name
     /* 0x17A */ char Unknown17A[0x4];
     /* 0x17E */ short Unknown17E; // the number of channels in chan
-    /* 0x180 */ char Unknown180[0x4];
+    /* 0x180 */ int Unknown180; // SNDSYSI_init clears it
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
     /* 0x19C */ char Unknown19C[0x2C];
     /* 0x1C8 */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info); // PSP name; 4 entries in the PSP build
@@ -276,6 +287,10 @@ struct SNDGLOBALSTATE {
     /* 0x1E8 */ char Unknown1E8[0x8];
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
+    /* 0x1F8 */ char Unknown1F8[0xE8];
+    /* 0x2E0 */ unsigned short srcchancfg3d[6][6]; // PSP name; speaker azimuths by channel count (SNDSYSI_init)
+    /* 0x328 */ char Unknown328[0x8];
+    /* 0x330 */ int Unknown330; // SNDSYSI_init clears it
 };
 extern SNDGLOBALSTATE D_0050A8E8;
 
@@ -409,7 +424,8 @@ extern void (*D_0044C46C)();
 extern void (*D_0044C470)();
 
 // The library's internal (...I_) functions are C++-mangled on the PS2, so they're declared outside extern "C".
-void SNDSYSI_init(void* heap, int size, int flags); // sets the sound system up on a heap of size bytes
+// Sets the sound system up on a heap of size bytes; 0, or the negative error from SNDSYS_getopts or the platform.
+int SNDSYSI_init(void* heap, int size, int flags);
 tUnknownSndStream* SNDSTRMI_getstreamptr(int handle); // the stream for a handle, or null when it is out of range
 // The request with this handle (the stream is its low byte), or null.
 tUnknownSndRequest* SNDSTRMI_getrequestptr(int handle);
