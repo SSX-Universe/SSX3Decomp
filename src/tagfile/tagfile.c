@@ -137,11 +137,11 @@ int _TagFileConvertChecksumError(int error)
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileGetAlignementConstraints);
 #ifdef SKIP_ASM
-// 85.3%: retail keeps a jump table whose cases repeat the defaults, see docs/problematic_functions.md
+// Every mode gives the defaults; retail still keeps the five-case jump table.
 void _TagFileGetAlignementConstraints(int mode, int* alignment, int* unk)
 {
-    int align;
-    int block;
+    int align = 4;
+    int block = 1;
 
     switch (mode) {
     case 0:
@@ -161,10 +161,6 @@ void _TagFileGetAlignementConstraints(int mode, int* alignment, int* unk)
         block = 1;
         break;
     case 4:
-        align = 4;
-        block = 1;
-        break;
-    default:
         align = 4;
         block = 1;
         break;
@@ -690,11 +686,11 @@ int TagFileOpenStart(const char* name, int unk, int device)
 
 INCLUDE_ASM("tagfile/tagfile", TagFileCloseStart);
 #ifdef SKIP_ASM
-// 90.3%: retail reloads _TagFileData after the fileID store, see docs/problematic_functions.md
+// The fileID is copied with memcpy, which may alias _TagFileData, so retail reloads the pointer after it.
 int TagFileCloseStart(TagFileT* file)
 {
     _TagFileCalculateFileID((TagFileQuadT*)&file->fileID);
-    _TagFileData->fileID = file->fileID;
+    memcpy(&_TagFileData->fileID, &file->fileID, sizeof(file->fileID));
     _TagFileData->unk74 = 3;
     _TagFileData->numTags = 0;
     _TagFileData->dataEnd = 0;
