@@ -8,10 +8,80 @@
 typedef struct {
     unsigned short id;    /* 0x0 */
     unsigned short subId; /* 0x2 */
-    unsigned char flags;  /* 0x4: 0x80 tested by func_003D6BC0 */
-    char pad5[5];
+    unsigned char flags;  /* 0x4: low nibble = extra word count, 0x80 = has bitmap */
+    unsigned char width;  /* 0x5 */
+    unsigned char count;  /* 0x6 */
+    char pad7[3];
     unsigned short limit; /* 0xA */
 } UnkSlot_004A4824;
+
+/* Variable-length data after the slot header: an optional bitmap (flags & 0x80), then a ring buffer. */
+#define SLOT_DATA(s) ((unsigned char*)(s) + (((s)->width * (((s)->flags & 0xF) + 2) + 15) & 0x3FFC) + ((s)->flags & 0xF) * 4)
+
+typedef struct {
+    unsigned short id;
+    int value;
+} UnkEntry_00450660;
+
+/* The bank table D_0044FFB8: 8 entries. func_003D66F0 reads the first word as a plain key. */
+typedef struct {
+    unsigned short id; /* 0x0 */
+    unsigned char b2;  /* 0x2: matched against UnkBank.b9 */
+    unsigned char b3;  /* 0x3: matched against UnkBank.b8 */
+} UnkKey;
+
+typedef struct {
+    char pad0[8];
+    unsigned char b8;        /* 0x8 */
+    unsigned char b9;        /* 0x9 */
+    char padA[6];
+    unsigned short count;    /* 0x10 */
+    char pad12[2];
+    unsigned short field14;  /* 0x14 */
+    char pad16[2];
+    unsigned short index[1]; /* 0x18: count entries, word offsets of the records */
+} UnkBank;
+
+typedef struct {
+    UnkBank* bank;
+    int value;
+} UnkBankEntry;
+
+extern UnkBankEntry D_0044FFB8[];
+
+/* func_003D84A0, also inlined into the bank lookups. */
+static __inline__ int UnkBank_find(UnkKey* key, UnkBankEntry** out) {
+    UnkBankEntry* entry = D_0044FFB8;
+    int found = 0;
+    int i;
+
+    i = 0;
+    do {
+        if (entry->bank != 0 && entry->bank->b9 == key->b2 && entry->bank->b8 == key->b3) {
+            *out = entry;
+            found = 1;
+            break;
+        }
+        i++;
+        entry++;
+    } while (i < 8);
+    return found;
+}
+
+/* func_003D8460, also inlined into func_003D7110. */
+static __inline__ unsigned short* UnkBank_findRecord(UnkBank* b, unsigned int id) {
+    unsigned short* record;
+    int count = b->count;
+    int i;
+
+    for (i = 0; i < count; i++) {
+        record = (unsigned short*)((char*)b + b->index[i] * 4);
+        if (*record == id) {
+            return record;
+        }
+    }
+    return 0;
+}
 
 extern int D_004A4820;                 /* gp+0x1730: SN114LIB_INIT_MAGIC once initialised */
 extern UnkSlot_004A4824** D_004A4824;  /* gp+0x1734: slot table */
@@ -21,6 +91,9 @@ extern int D_004A4834;                 /* gp+0x1744 */
 extern int D_004A4838;                 /* gp+0x1748 */
 
 extern int D_0044FF90[];
+extern int D_0044FF9C[];
+extern int D_0044FFA0[];
+extern UnkEntry_00450660 D_00450660[];
 
 void func_003D6D30(void);
 void func_003D6D40(void);
