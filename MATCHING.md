@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,773 | 64.69% |
-| Partial | 415 | 2.75% |
-| Not started | 4,919 | 32.56% |
+| Matching | 9,778 | 64.72% |
+| Partial | 416 | 2.75% |
+| Not started | 4,913 | 32.52% |
 | **Total** | **15,107** | |
 
-Code matched: 1,719,836 of 3,333,484 bytes (51.59%).
+Code matched: 1,720,868 of 3,333,484 bytes (51.62%).
 
 ## Per-file summary
 
@@ -150,6 +150,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderevent` | 19 | 0 | 0 | 19 |
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `dirtysock/displist` | 19 | 0 | 0 | 19 |
+| `dirtysock/tags` | 19 | 0 | 26 | 45 |
 | `fe/ovstatereplay` | 17 | 2 | 0 | 19 |
 | `movie/movieplayer` | 18 | 1 | 0 | 19 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
@@ -188,7 +189,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
-| `dirtysock/tags` | 14 | 0 | 31 | 45 |
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
@@ -2115,6 +2115,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sstpmult` | 0 | 1 | 0 | 1 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
@@ -30859,10 +30860,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/tags`
 
-14 matching, 0 partial, 31 not started (45 total)
+19 matching, 0 partial, 26 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `_ParseNumber` | Matching | 100.00% | 80 |
+| `_TimeToSecs` | Matching | 100.00% | 256 |
+| `func_003EB190` | Matching | 100.00% | 8 |
 | `_TagFieldNametag` | Matching | 100.00% | 72 |
 | `TagFieldFind2` | Matching | 100.00% | 120 |
 | `TagFieldDupl` | Matching | 100.00% | 72 |
@@ -30870,6 +30874,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFieldSetToken` | Matching | 100.00% | 136 |
 | `TagFieldGetFlags` | Matching | 100.00% | 72 |
 | `TagFieldGetAddress` | Matching | 100.00% | 120 |
+| `TagFieldCmpString` | Matching | 100.00% | 216 |
+| `_SecsToTime` | Matching | 99.15% | 472 |
 | `TagFieldSetBinary` | Matching | 97.92% | 192 |
 | `TagFieldSetFlags` | Matching | 97.12% | 160 |
 | `TagFieldGetToken` | Matching | 97.06% | 136 |
@@ -36965,7 +36971,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sstpmult`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_pitchmult` | Partial | 86.36% | 88 |
 
 ### `snd/cmn/sstrstat`
 
