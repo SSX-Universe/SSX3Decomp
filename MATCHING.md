@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,029 | 66.39% |
+| Matching | 10,030 | 66.40% |
 | Partial | 447 | 2.96% |
-| Not started | 4,630 | 30.65% |
+| Not started | 4,629 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,780,472 of 3,333,236 bytes (53.42%).
+Code matched: 1,780,664 of 3,333,236 bytes (53.42%).
 
 ## Per-file summary
 
@@ -1999,6 +1999,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003BA6E8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA888` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA938` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003BAA00` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC570` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC910` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C2440` | 1 | 0 | 0 | 1 |
@@ -24826,7 +24827,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003BAA00`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSNDpatchkey(int, int*)` | Matching | 100.00% | 192 |
 
 ### `_UnknownLib/func_003BAAC0`
 
