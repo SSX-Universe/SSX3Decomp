@@ -13,6 +13,17 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
 #ifdef SKIP_ASM
+struct HANDLE_def;
+
+// A big file added with FILESYS_addbig (layout partly known).
+struct tUnknownBigFile {
+    /* 0x00 */ void* Unknown00; // the big file's header
+    /* 0x04 */ char pad04[0x8];
+    /* 0x0C */ HANDLE_def* Unknown0C; // the big file's own handle; its name is at 0x10
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ tUnknownBigFile* Unknown14; // the next big file
+};
+
 // The file system's state (unnamed static; 0x00519AB0). The PSP build keeps the same layout at 0x00257B48.
 struct tUnknown00519AB0 {
     /* 0x00 */ int Unknown00;   // operation slots (FILESYS_initadr's ops)
@@ -25,6 +36,7 @@ struct tUnknown00519AB0 {
     /* 0x28 */ FILEOPERATION_def* Unknown28; // Unknown00 operations, then Unknown04 handles
     /* 0x2C */ char* Unknown2C;  // Unknown04 0x110-byte HANDLE_defs
     /* 0x30 */ FILEOPERATION_def* Unknown30; // queued operations, by priority
+    /* 0x34 */ tUnknownBigFile* Unknown34;  // the added big files (D_00519AE4)
 };
 extern tUnknown00519AB0 D_00519AB0;
 
@@ -137,9 +149,10 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 #ifdef SKIP_ASM
 // An open file (PSP name). On the PS2 only length (0x4) is known; the PSP build has a data pointer before it.
 struct HANDLE_def {
-    /* 0x000 */ int Unknown0;
+    /* 0x000 */ tUnknownBigFile* Unknown0; // the big file this file is in
     /* 0x004 */ int length;
-    /* 0x008 */ char Unknown8[0x108];
+    /* 0x008 */ int Unknown8; // nonzero while the handle is in use
+    /* 0x00C */ char UnknownC[0x104];
 };
 
 // The operation table (unnamed global), declared without a size so it is reached by its address, not $gp.
@@ -232,6 +245,50 @@ void iFILE_delbigclosecallback(int op, int result, void* userdata)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_delbig);
+#ifdef SKIP_ASM
+FILEOPERATION_def* reserveop();
+
+// Removes an added big file: queues the close of its handle, and when the close finishes runs the delbig operation
+// (iFILE_delbigclosecallback). Fails (status -2, error 8) while a file inside it is open. Returns the delbig
+// operation.
+int FILESYS_delbig(int handle, int priority, void* userdata)
+{
+    tUnknownBigFile* big = D_00519AB0.Unknown34;
+    tUnknownBigFile* prevBig = 0;
+    FILEOPERATION_def* fop = reserveop();
+    HANDLE_def* file = (HANDLE_def*)D_00519AB0.Unknown2C;
+    int i;
+    fop->op.sep.type = FOPTYPE_delbig;
+    fop->userdata = userdata;
+    fop->priority = priority;
+    if (((HANDLE_def*)handle)->Unknown8 != 0) {
+        fop->error = 7;
+    }
+    for (i = 0; i < D_00519AB0.Unknown04; i++, file++) {
+        if (file != 0 && file->Unknown8 != 0 && file->Unknown0->Unknown0C == (HANDLE_def*)handle) {
+            fop->status = -2;
+            fop->error = 8;
+            break;
+        }
+    }
+    while (big != 0 && big->Unknown0C != (HANDLE_def*)handle) {
+        prevBig = big;
+        big = big->Unknown14;
+    }
+    if (big == 0) {
+        fop->error = 5;
+    }
+    if (prevBig != 0) {
+        prevBig->Unknown14 = big->Unknown14;
+    } else {
+        D_00519AB0.Unknown34 = D_00519AB0.Unknown34->Unknown14;
+    }
+    D_00450C10.free(big->Unknown00);
+    D_00450C10.free(big);
+    FILESYS_callbackop(FILESYS_close(handle, priority, fop), iFILE_delbigclosecallback);
+    return fop->op.id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_atomic);
 
@@ -252,15 +309,6 @@ void func_003DE4C8() {}
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_bypassqueuefileinfo);
 #ifdef SKIP_ASM
-// A big file added with FILESYS_addbig (layout partly known).
-struct tUnknownBigFile {
-    /* 0x00 */ void* Unknown00; // the big file's header
-    /* 0x04 */ char pad04[0x8];
-    /* 0x0C */ char* Unknown0C; // its name is at 0x10
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ tUnknownBigFile* Unknown14; // the next big file
-};
-
 // The added big files (unnamed; 0x34 into the file system's state).
 extern tUnknownBigFile* D_00519AE4;
 
@@ -309,7 +357,7 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info
     if (type & 6) {
         big = D_00519AE4;
         while (big != 0 && !found) {
-            if ((type & 4) && strcmp(big->Unknown0C + 0x10, bigName) != 0) {
+            if ((type & 4) && strcmp((char*)big->Unknown0C + 0x10, bigName) != 0) {
                 big = big->Unknown14;
                 continue;
             }
