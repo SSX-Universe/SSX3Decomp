@@ -44,7 +44,7 @@ Every constructor follows the same pattern, so the whole hierarchy is now declar
 | cBankSys | `__8cBankSysii14eSOUNDDEF_MODE` | virtual cBankManager (pointer at +0x0) | 0xC |
 | cController | `__11cControllerii14eSOUNDDEF_MODE` | cBankSys (vtable pointer 0xC, execFlag 0x10, as on the PSP) | 0x14 |
 | cCrowdSys | `func_002A69A0` | cController | 0x118 |
-| cMusicSys | `func_002B28C0` | virtual cStreamSys (pointer at +0x0) | 0x5448 (vtable pointer 0x5440) |
+| cMusicSys | `__9cMusicSysiii14eSOUNDDEF_MODE` (0x002B28C0) | virtual cStreamSys (pointer at +0x0) | 0x5448 (vtable pointer 0x5440) |
 | cSpeechSys (July 17 name) | `func_002B07F8` | virtual cStreamSys (pointer at +0x0) | 0x1C0 (vtable pointer 0x1BC) |
 | tUnknownSSXAudioBase | `__20tUnknownSSXAudioBaseiii14eSOUNDDEF_MODE` | cCrowdSys 0x0, cMusicSys 0x118, cSpeechSys 0x5560 | 0x5728 |
 | cSSXAudio | `__9cSSXAudioiii14eSOUNDDEF_MODE` | tUnknownSSXAudioBase | 0x6C90 |
