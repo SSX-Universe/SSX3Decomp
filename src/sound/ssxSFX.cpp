@@ -698,11 +698,7 @@ void cSSXAudio::Lift(cRider* rider)
                 twoPlayer = ReplayMode() == 0;
             }
         }
-        int patch = Surface(rider) * 8 + 2;
-        int bank = 10;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = bank;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(10, Surface(rider) * 8 + 2);
         GetStreamSys()->OPTS_Vol(vol);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);
@@ -1047,10 +1043,7 @@ void cSSXAudio::Punch(cRider* puncher, cRider* victim)
 {
     if (puncher->isLocalHuman() || victim->isLocalHuman()) {
         if (!PlayHistoryExists(5, 0)) {
-            int patch = 90;
-            static_cast<cBankSys*>(this)->OPTS_Open();
-            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            static_cast<cBankSys*>(this)->SFX_Begin(0, 90);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
             GetStreamSys()->OPTS_Position(&puncher->Orientation.P);
             GetStreamSys()->OPTS_Viewport(GetClosestCamera(puncher));
@@ -1079,9 +1072,7 @@ void cSSXAudio::RiderCollision(cRider* rider, cRider* other)
             int patch = 54;
             int speed = (int)~(rider->getVelocity() + other->getVelocity());
             int vol = (int)TABLE_Scale(1, speed);
-            static_cast<cBankSys*>(this)->OPTS_Open();
-            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            static_cast<cBankSys*>(this)->SFX_Begin(0, patch);
             GetStreamSys()->OPTS_Vol(vol);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
             GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
@@ -1101,10 +1092,7 @@ void cSSXAudio::WallCollision(cRider* rider)
 {
     if (rider->isLocalHuman()) {
         if (!PlayHistoryExists(6, 0)) {
-            int patch = 54;
-            static_cast<cBankSys*>(this)->OPTS_Open();
-            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            static_cast<cBankSys*>(this)->SFX_Begin(0, 54);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
             GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
             GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
@@ -1153,17 +1141,12 @@ void cSSXAudio::TurboOn(cRider* rider, bool on)
             reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck));
         int loopPatch = 122;
         if (mTurboRef == 0) {
-            static_cast<cBankSys*>(this)->OPTS_Open();
-            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = loopPatch;
+            static_cast<cBankSys*>(this)->SFX_Begin(0, loopPatch);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
             mTurboHandle = func_002906B8();
         }
         if (on) {
-            int patch = 74;
-            static_cast<cBankSys*>(this)->OPTS_Open();
-            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            static_cast<cBankSys*>(this)->SFX_Begin(0, 74);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
             func_002906B8();
         }
@@ -1204,10 +1187,7 @@ void cSSXAudio::TurboDeny(cRider* rider)
     if (rider->isLocalHuman()) {
         GetStreamSys()->MONITOR_DestroyAll(
             reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::TurboUseCheck));
-        int patch = 108;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 108);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
         func_002906B8();
     }
@@ -1268,10 +1248,7 @@ void cSSXAudio::LoseMaxPowerEvent(cRider* rider)
             play = false;
         }
         if (play) {
-            int patch = 105;
-            static_cast<cBankSys*>(this)->OPTS_Open();
-            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            static_cast<cBankSys*>(this)->SFX_Begin(0, 105);
             GetStreamSys()->OPTS_Vol(127);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
             func_002906B8();
@@ -1289,10 +1266,7 @@ void cSSXAudio::UberRailDeny(cRider* rider)
         return;
     }
     if (rider->isLocalHuman()) {
-        int patch = 108;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 108);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
         func_002906B8();
     }
@@ -1326,10 +1300,7 @@ void cSSXAudio::ChangePosition(cRider* rider1, cRider* rider2, cRider* rider3, i
         return;
     }
     if (unknown2 == 0 && !PlayHistoryExists(1, 0) && !ReplayMode()) {
-        int patch = 109;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 109);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
         int slot = func_002906B8();
         PlayHistoryAdd(1, slot, GetStreamSys()->mCounter + 200, 0, 0);
@@ -1354,10 +1325,7 @@ void cSSXAudio::PlayerResetEvent(cRider* rider)
 {
     if (rider->isLocalHuman()) {
         if (!ReplayMode()) {
-            int patch = 123;
-            static_cast<cBankSys*>(this)->OPTS_Open();
-            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            static_cast<cBankSys*>(this)->SFX_Begin(0, 123);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
             func_002906B8();
         }
@@ -1379,10 +1347,7 @@ INCLUDE_ASM("sound/ssxSFX", Tweak__9cSSXAudioP6cRider);
 void cSSXAudio::Tweak(cRider* rider)
 {
     if (rider->isLocalHuman()) {
-        int patch = 119;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 119);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
         func_002906B8();
     }
@@ -1406,10 +1371,7 @@ void cSSXAudio::PointsEvent(cRider* rider, int points)
             if (!over) {
                 GetStreamSys()->BANKMONITOR_StopHandle(mPointsEventHandle, 0.0f, MONITOR_BANK);
             }
-            int patch = 77;
-            static_cast<cBankSys*>(this)->OPTS_Open();
-            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            static_cast<cBankSys*>(this)->SFX_Begin(0, 77);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
             mPointsEventHandle = func_002906B8();
         }
@@ -1443,10 +1405,7 @@ void cSSXAudio::StartUberSpin(cRider* rider)
         if (mUberSpinHandle != -1) {
             GetStreamSys()->BANKMONITOR_StopHandle(mUberSpinHandle, 0.0f, MONITOR_BANK);
         }
-        int patch = 102;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 102);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
         mUberSpinHandle = func_002906B8();
     }
@@ -1470,26 +1429,19 @@ void cSSXAudio::EndUberSpin(cRider* rider)
 INCLUDE_ASM("sound/ssxSFX", LandedUberTrick__9cSSXAudioP6cRiderii);
 #ifdef SKIP_ASM
 // A local human landed uber tricks: plays the sound, and queues the speech when the total reaches four.
-// 99.36%: registers only; retail keeps totalUbers + numUbers in a2, this build in v1 (see
-// docs/problematic_functions.md).
 void cSSXAudio::LandedUberTrick(cRider* rider, int numUbers, int totalUbers)
 {
     if (ReplayMode()) {
         return;
     }
     if (rider->isLocalHuman()) {
-        int patch = 103;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 103);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
         func_002906B8();
-        if (totalUbers < 4) {
-            int total = totalUbers + numUbers;
-            if (total >= 4) {
-                if (total < 9) {
-                    func_002A3DE0(rider, 1);
-                }
+        int total = totalUbers + numUbers;
+        if (totalUbers < 4 && total >= 4) {
+            if (total < 9) {
+                func_002A3DE0(rider, 1);
             }
         }
     }
@@ -1542,10 +1494,7 @@ INCLUDE_ASM("sound/ssxSFX", BindingsOn__9cSSXAudioP6cRider);
 void cSSXAudio::BindingsOn(cRider* rider)
 {
     if (rider->isLocalHuman()) {
-        int patch = 80;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 80);
         GetStreamSys()->OPTS_Vol(127);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);
@@ -1560,10 +1509,7 @@ INCLUDE_ASM("sound/ssxSFX", BindingsOff__9cSSXAudioP6cRider);
 void cSSXAudio::BindingsOff(cRider* rider)
 {
     if (rider->isLocalHuman()) {
-        int patch = 81;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 81);
         GetStreamSys()->OPTS_Vol(127);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);
@@ -1578,10 +1524,7 @@ INCLUDE_ASM("sound/ssxSFX", UndoBindings__9cSSXAudioP6cRider);
 void cSSXAudio::UndoBindings(cRider* rider)
 {
     if (rider->isLocalHuman()) {
-        int patch = 82;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 82);
         GetStreamSys()->OPTS_Vol(127);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);
@@ -1605,10 +1548,7 @@ void cSSXAudio::CountdownBeep(int count)
     if (ReplayMode()) {
         return;
     }
-    int patch = 78;
-    static_cast<cBankSys*>(this)->OPTS_Open();
-    cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-    cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+    static_cast<cBankSys*>(this)->SFX_Begin(0, 78);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
     func_002906B8();
     if (count == 3) {
@@ -1712,9 +1652,7 @@ void cSSXAudio::PlayIconSound(eIconType type, cRider* rider, float multiplier)
     } else if (type == keIcon_Points) {
         patch = 118;
     }
-    static_cast<cBankSys*>(this)->OPTS_Open();
-    cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-    cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+    static_cast<cBankSys*>(this)->SFX_Begin(0, patch);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
     func_002906B8();
     if (type == keIcon_TrickMultiplier) {
@@ -1767,10 +1705,7 @@ INCLUDE_ASM("sound/ssxSFX", StartTone__9cSSXAudio);
 void cSSXAudio::StartTone()
 {
     if (mBankAttached[1]) {
-        int bank = 9;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = bank;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = 0;
+        static_cast<cBankSys*>(this)->SFX_Begin(9, 0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
         mToneHandle = func_002906B8();
     }
@@ -1889,10 +1824,7 @@ void cSSXAudio::BigChallengeComplete()
         mCurBigChallengeType = 0;
         mInBigChallenge = 0;
     }
-    int patch = 109;
-    static_cast<cBankSys*>(this)->OPTS_Open();
-    cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-    cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+    static_cast<cBankSys*>(this)->SFX_Begin(0, 109);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
     func_002906B8();
     func_002A3C00(cAudioInterface::getAI()->getRider(0), 1);
@@ -1924,10 +1856,7 @@ INCLUDE_ASM("sound/ssxSFX", HandPlantSound__9cSSXAudioP6cRider);
 void cSSXAudio::HandPlantSound(cRider* rider)
 {
     if (rider->isLocalHuman()) {
-        int patch = 97;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 97);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
         func_002906B8();
     }
@@ -1974,10 +1903,7 @@ void cSSXAudio::PlayWipeoutRecoverHit(cRider* rider, float percent)
     if (rider->isLocalHuman()) {
         int view = rider->getViewIndex();
         unsigned short pitch = (int)((percent <? mLastWipeoutRecoverPercent[view]) * 5.0f) * 80 + 0x1000;
-        int patch = 95;
-        static_cast<cBankSys*>(this)->OPTS_Open();
-        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 95);
         GetStreamSys()->OPTS_Vol(127);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
         GetStreamSys()->OPTS_PitchMult(pitch);
@@ -1998,10 +1924,7 @@ void cSSXAudio::PlayWipeoutRecoverFull(cRider* rider)
     if (rider->isLocalHuman()) {
         int view = rider->getViewIndex();
         if (mLastWipeoutRecoverPercent[view] != 1.0f) {
-            int patch = 96;
-            static_cast<cBankSys*>(this)->OPTS_Open();
-            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
-            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            static_cast<cBankSys*>(this)->SFX_Begin(0, 96);
             GetStreamSys()->OPTS_Vol(127);
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
             func_002906B8();

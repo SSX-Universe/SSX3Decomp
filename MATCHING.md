@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,171 | 67.33% |
-| Partial | 353 | 2.34% |
+| Matching | 10,172 | 67.34% |
+| Partial | 352 | 2.33% |
 | Not started | 4,582 | 30.33% |
 | **Total** | **15,106** | |
 
-Code matched: 1,831,264 of 3,333,236 bytes (54.94%).
+Code matched: 1,832,040 of 3,333,236 bytes (54.96%).
 
 ## Per-file summary
 
@@ -36,7 +36,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `ai/rider` | 89 | 8 | 9 | 106 |
-| `sound/ssxSFX` | 87 | 6 | 27 | 120 |
+| `sound/ssxSFX` | 88 | 5 | 27 | 120 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
@@ -36725,7 +36725,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-87 matching, 6 partial, 27 not started (120 total)
+88 matching, 5 partial, 27 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36773,11 +36773,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::CountdownBeep(int)` | Matching | 99.56% | 912 |
 | `cSSXAudio::WallCollision(cRider *)` | Matching | 99.53% | 856 |
 | `cSSXAudio::PointsEvent(cRider *, int)` | Matching | 99.51% | 816 |
+| `cSSXAudio::LandedUberTrick(cRider *, int, int)` | Matching | 99.48% | 776 |
 | `cSSXAudio::StartUberSpin(cRider *)` | Matching | 99.46% | 736 |
 | `cSSXAudio::UberRailDeny(cRider *)` | Matching | 99.43% | 696 |
 | `cSSXAudio::Tweak(cRider *)` | Matching | 99.41% | 680 |
 | `cSSXAudio::HandPlantSound(cRider *)` | Matching | 99.41% | 680 |
-| `cSSXAudio::LandedUberTrick(cRider *, int, int)` | Partial | 99.36% | 776 |
 | `cSSXAudio::PlayHistoryExists(int, int)` | Matching | 99.17% | 480 |
 | `cSSXAudio::HardGlideProgram(cRider *, int &, int &)` | Matching | 99.03% | 520 |
 | `cSSXAudio::SoftGlideProgram(cRider *, int &, int &)` | Matching | 99.03% | 520 |

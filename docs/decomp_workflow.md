@@ -342,6 +342,10 @@ example, when you replace a stub header they included).
 - **Two compares against the bounds of a range mean nested ifs.** `a >= 4 && a < 9` folds to one unsigned
   range test (`addiu -4; sltiu 5`). When retail keeps two `slti`, write `if (a >= 4) { if (a < 9) {`. A
   `switch` whose cases are a run of values compiles to the same folded test.
+- **A value computed in a branch's delay slot may have been computed before the test in the source.** When a
+  temporary sits in an argument register (`a2`, `f12`) instead of `v1`, declare it before the `if`:
+  `int total = totalUbers + numUbers; if (totalUbers < 4 && total >= 4)` matched `cSSXAudio::LandedUberTrick`
+  where the sum written inside the condition did not.
 - **The order of the stores after a `new` says what the constructor does.** The scheduler is free to reorder
   the stores to the new object and the store of its pointer, and the order it picks depends on where each was
   written. `cBERewardInterface::getThis` has `bIsActive = false`, the vtable pointer, then `instance`: the
