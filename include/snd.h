@@ -227,6 +227,7 @@ void func_003D67F8(void);
 void func_003D6840(int (*callback)(int), int unknown1, int unknown2);
 int func_003D6C58(int count); // the size of the buffer func_003D6C60 takes
 void func_003D6C60(int count, void* buffer);
+void func_003C8A88(int voice, int pitch); // SNDPLATFORM_setpitch's path for voices that are neither kind it writes directly
 
 // Sound files
 void* func_003E1EC8(const char* path, int arg); // loads a sound file's header
@@ -247,7 +248,7 @@ int iSNDdetunetolinear(int detune); // a detune in cents as a linear pitch (0x10
 // The fractional semitone steps iSNDdetunetolinear scales by (256 entries for 0 to +1200 cents, then 256 for
 // -1200 to 0; each is the pitch ratio minus one, in 256ths).
 extern unsigned char D_0044C480[];
-void SNDPLATFORM_setpitch(int key);
+int SNDPLATFORM_setpitch(int key); // sends a channel's finalpitch to its voices; returns 0
 // MIDI sequences: the slot index of a sequence handle, or -8 when the handle is invalid (PSP name and signature).
 int SNDI_midigetseqindex(int handle);
 int SNDPLATFORM_packetoverhead();
@@ -283,11 +284,13 @@ struct tUnknownSndVoiceTable {
     /* 0x000 */ char Unknown000[0x20];
     /* 0x020 */ struct {
         int Unknown0;
-        int Unknown4;
+        unsigned short Unknown4; // the voice pitch SNDPLATFORM_setpitch writes
+        short Unknown6;
     } Unknown020[48]; // per hardware voice; the second core's voices start at 24
     /* 0x1A0 */ struct {
         int Unknown0;
-        char Unknown4[0xC];
+        unsigned short Unknown4; // the voice pitch SNDPLATFORM_setpitch writes
+        char Unknown6[0xA];
     } Unknown1A0[1]; // indexed by voice - D_0050A8E8.Unknown030; the count is unknown
 };
 // Sound platform state at 0x0050AD00 (name unknown); only the member decompiled code uses is declared.
@@ -305,7 +308,8 @@ struct CHANPUB {
     /* 0x10 */ char Unknown10[0xC];
     /* 0x1C */ unsigned short azimuth;        // PSP name
     /* 0x1E */ short elevation;               // PSP name
-    /* 0x20 */ char Unknown20[0x3];
+    /* 0x20 */ unsigned short samplerate;     // PSP name
+    /* 0x22 */ char Unknown22;
     /* 0x23 */ unsigned char numchan;         // PSP name; the number of voices in voices
     /* 0x24 */ unsigned short rendermode;     // PSP name
     /* 0x26 */ char Unknown26[0xA];
