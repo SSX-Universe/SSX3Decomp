@@ -51,7 +51,9 @@ struct tUnknownStreamInfo {
 struct tUnknownSndStream {
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ int Unknown04; // the voice handle SNDpitchmult takes
-    /* 0x08 */ char Unknown08[0xF0];
+    /* 0x08 */ char Unknown08[0xEC];
+    /* 0xF4 */ unsigned short Unknown0F4; // the azimuth and elevation SNDSTRM_setazimuth last set
+    /* 0xF6 */ unsigned short Unknown0F6;
     /* 0xF8 */ unsigned short Unknown0F8; // the pitch multiplier SNDSTRM_pitchmult last set
     /* 0xFA */ char Unknown0FA[0x22];
     /* 0x11C */ struct tUnknownSndRequest* Unknown11C; // the stream's request list (PSP: +0x120)
@@ -139,7 +141,7 @@ void SNDseqstop(int handle); // stops a MIDI sequence
 // Streams
 int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status);
 int SNDSTRM_pitchmult(int handle, int pitch); // 0, or -8 for a bad handle
-void SNDSTRM_setazimuth(int handle, int azimuth, int elevation);
+int SNDSTRM_setazimuth(int handle, int azimuth, int elevation); // 0, or -8 for a bad handle
 void SNDSTRM_purge(int handle);
 int SNDSTRM_overhead(int requests, int priority);
 // Creates a stream in buffer; returns its handle.
