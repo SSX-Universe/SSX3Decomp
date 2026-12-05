@@ -375,7 +375,6 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | be/bedbprofile | `func_00151C90__13cBEProfileLibib` | 96.25% | equivalent | Only the last condition's branches (and a return-0 block that follows from them) differ: after the equip/wasEquipped tests retail keeps `bnez equip` to the return 1, ours knows equip is set there and branches unconditionally. Tried both clause orders, nested ifs, early returns, xor and ternary forms, a bool return type and local result flags |
 | be/bedbbolt | `func_0014D368__14cUnknownBoltDBP16tUnknownCharBolt` | 84.36% | equivalent | The pointer-difference prologue's register order and the loop's single exit. Tried: early returns, a single index result, an index loop and a pointer loop |
 | be/bedbbolt | `func_0014D068__14cUnknownBoltDB` | 98.60% | equivalent | One nop short: retail keeps each looked-up slot in a0 and the record count in a2; ours uses v0/a1 and a0. Tried (30): pointer and index loops, reused and separate slot locals, inline accessors and helpers |
-| be/beintnewrace | `getPlatinumGoal__C19cBENewRaceInterface13eBELocationID12eBEEventGoal` | 74.55% | equivalent | Block layout only: retail emits the shared return -1 inline after the first goal tests (later goals branch back to it) and the plain table-value return right after the location test; ours puts the shared -1 return last and pads. Tried (6): nested/early-return/else-if forms, goto-free reorderings, member-offset and cast forms for the +0xE column |
 | world/ps2chunkresolve | `func_003AC508__16cPspChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag` | 99.15% | equivalent | In the branch for a chain that ends after one pair, the block address is built in the other register (retail a0, ours v1), which also swaps the registers of the packed tag stores. Tried: int, unsigned and pointer locals, either operand order, a two-step add, reusing the address pointer |
 | network/gamecomm | `func_00258F20__9cGameCommiUi` | 95.89% | equivalent | Same instructions and order; the tail (min of the two ticks, then (x/60)%60) allocates registers differently: retail keeps the tick in a0 and the other tick in v1 and builds the 0x3C constant three times, ours reuses a1/v1 and one constant. Tried: ternary min, `<?` in both operand orders |
 | shape/cmn/creates | `SHAPE_createsize__Fiiiiiii` | 94.37% | equivalent | Same instructions; retail aligns the size twice (before and after the palette size) and schedules the palette size division one instruction differently (its sign fix-up is built with the product still in v0, ours precomputes v0+0xE into another register). Tried: separate size/palette locals, either operand order of the final add, sizeof(SHAPE) for the header |
@@ -1015,18 +1014,6 @@ Only the two registers of the restart loop are swapped (retail keeps the index i
 flag in $s1). Reordering the declarations, moving the loop into an inline helper, `do`/`while` forms and
 function-scope variables all give the same allocation.
 
-## cPS2PadDevice::setActuator (input/ps2pad, `setActuator__13cPS2PadDeviceif`) - 89.69%
-
-Same behaviour. Retail computes the clamped large-motor strength in v1, then jumps to a `daddu v0, v1` before the
-shared store (3 more instructions); ours stores the clamp's register straight away. Tried: if/else, ternary and
-`<?` clamps, one and two levels of inline helpers (20 shapes), a reference to the member, and switch.
-## cPS2PadDevice::sampleButtons (input/ps2pad, `sampleButtons__13cPS2PadDevicePfi`) - 86.68%
-
-Same behaviour. Retail is 14 instructions longer: each state-machine case keeps its own `b; sw v0, 0x48(s0)`
-for the `Unknown48 = N` store, while ours cross-jumps them into one shared store. The five motor stores after the
-port opens come out in a different order (retail 0x3C, 0x50, 0x30, 0x34, 0x38), and the four unrolled stick blocks
-allocate registers differently. Tried: seven orders of the motor stores, the button tests as `!(x & m) ? 1 : 0`
-(this fixed the bnezl form), and the sticks written out per axis instead of a loop.
 ## visualfx/splashfx: `update__5tDropf` (99.46%) and `update__8tCrystalf` (99.45%)
 One instruction each: in the length-zero path of the second `t2Vector::operator!` (the velocity clamp), retail
 reloads y through the vector's address; ours still has it in a register. Tried: other else-branch forms (index
@@ -1117,12 +1104,6 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   setAsciiString and passes the rect addresses as plain addiu; ours keeps one &rect register in s4 and uses s0.
 - **Tried:** a local copy of the buffer pointer, taking strcpy's return value (88.4%), a pointer to the "..."
   literal, rect declaration order (fixed the 0x70/0x80 slots), the last-index decrement form.
-## fe/festatenetmainmenu: func_001A8E40__15cFEStateNetNewsiPv
-
-- **Best:** 93.9% (`scripts/check_func.py fe/festatenetmainmenu func_001A8E40__15cFEStateNetNewsiPv`).
-- **Differs:** only block layout: retail ends the base-class call with a branch over a separate `return 0` that the
-  null-scroll path takes; ours shares one exit. The text loop and calls are identical.
-- **Tried:** if/return base (93.9%), a result variable (93.9%), an early return for a null scroll (90.1%).
 ## fe/festatenetcreate: func_001B9558__19cFEStateCreateStep1, func_001BA110__19cFEStateCreateStep1
 
 - **Best:** 59.6% and 67.1%.
@@ -1298,12 +1279,6 @@ Same instructions, but retail's vector temporaries sit at other stack slots (the
 ours) and its first float loads are ordered LastEvaluatedTime, TotalTime, then Speed after the Position copy. Tried: a `delta` local and a
 `result` local (retail seems to have both, but the frame then grows by 0x10: 93.7%), moving the Position copy before the Speed load, a
 local for the advanced time (that one helped: 86% to 94%).
-## ai/ridercontrol: `undoRailslideModeOrientation__6cRider` (99.29%)
-Same instructions; only the branch layout differs. Retail keeps the in-air animation pick (0x11A / 0x115 / 0x10C) as three
-`bne`/`b` arms into one private `play` block, separate from the on-ground `play(5)`. GCC cross-jumps our three air
-`play` calls and also merges the first two with the on-ground one (the `b` at 0xCC/0xDC lands on the ground block).
-Tried: a local anim id (gives `xori`/`movz`), a switch (beq/beq layout), default-then-override (movz), a local
-animator pointer, and an `!= MS_Ground` early arm.
 ## ai/ridercontrol: `doRailslideModeOrientation__6cRider` (93.98%)
 Logic is right (mode 2 flips to regular, mode 1 to fakie, others flip then turn +/-pi/2 and set the heading offset; floats
 verified). Frame is 0x110 against retail 0xD0 and we are 7 instructions longer: retail keeps the three

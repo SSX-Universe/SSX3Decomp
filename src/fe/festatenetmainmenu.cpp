@@ -2218,11 +2218,10 @@ int cFEStateNetNews::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned in
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001A8E40__15cFEStateNetNewsiPv);
 #ifdef SKIP_ASM
-// 93.9%: same logic; retail places the base-class call before the shared "return 0" and branches over it. See
-// docs/problematic_functions.md (fe/festatenetmainmenu func_001A8E40__15cFEStateNetNews).
 int cFEStateNetNews::func_001A8E40(int event, void* data)
 {
-    if (event == 0xE2) {
+    switch (event) {
+    case 0xE2: {
         cUITextScroll* scroll =
             static_cast<cUITextScroll*>(mpScreen->getObjectByHashName(GetHashValue32("TextScroll_News")));
         if (scroll) {
@@ -2240,9 +2239,12 @@ int cFEStateNetNews::func_001A8E40(int event, void* data)
             }
             scroll->addAsciiString(text);
         }
-        return 0;
+        break;
     }
-    return cFEStateNet::func_001A8E40(event, data);
+    default:
+        return cFEStateNet::func_001A8E40(event, data);
+    }
+    return 0;
 }
 #endif
 

@@ -460,18 +460,18 @@ int cBENewRaceInterface::getPlatinumGoal(eBELocationID location, eBEEventGoal go
     }
     if (location < 14) {
         if (goal == 0) {
-            return D_00440E80[static_cast<short>(location)].Value[0];
+            return D_00440E80[static_cast<short>(location)].Value;
         }
-        return D_00440E80[static_cast<short>(location)].Value[0] * 100;
-    } else {
-        if (goal == 4) {
-            return D_00440E80[static_cast<short>(location)].Value[0];
-        }
-        if (goal == 5) {
-            return D_00440E80[static_cast<short>(location)].Value[6] * 100;
-        }
-        return -1;
+        return D_00440E80[static_cast<short>(location)].Value * 100;
     }
+    if (goal == 4) {
+        return D_00440E80[static_cast<short>(location)].Value;
+    }
+    if (goal == 5) {
+        // The points goal of these locations is three entries further on.
+        return D_00440E80[static_cast<short>(location) + 3].Value * 100;
+    }
+    return -1;
 }
 #endif
 

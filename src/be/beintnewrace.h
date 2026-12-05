@@ -38,7 +38,7 @@ extern tUnknownPeakSplitPoints D_00440D18[];
 // The platinum thresholds, four bytes per location (see getPlatinumGoal).
 struct tUnknownPlatinumGoal {
     /* 0x00 */ short Unknown00;
-    /* 0x02 */ short Value[1]; // indexed past its end for the later columns
+    /* 0x02 */ short Value;
 };
 extern tUnknownPlatinumGoal D_00440E80[];
 

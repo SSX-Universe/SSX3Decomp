@@ -71,11 +71,11 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
         int result = func_003FF708(Port, Slot, Unknown80);
         if (result == 1) {
             Unknown48 = result;
-            Unknown3C = -1;
             Unknown50 = 0;
             SmallMotor = 0;
             Unknown34 = -1;
             LargeMotor = 0;
+            Unknown3C = -1;
         }
     }
     int state = func_003FFBC0(Port, Slot);
@@ -92,6 +92,11 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
             int id = func_003FFFA0(Port, Slot, 1, 0);
             if (id != 0) {
                 switch (func_003FFFA0(Port, Slot, 2, 0)) {
+                case 0:
+                    if (id == 4) {
+                        Unknown48 = 10;
+                    }
+                    break;
                 case 4:
                     Unknown48 = 2;
                     break;
@@ -99,24 +104,19 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
                     Unknown58 = 1;
                     Unknown48 = 2;
                     break;
-                case 0:
-                    if (id == 4) {
-                        Unknown48 = 10;
-                    }
-                    break;
                 }
             }
         }
         break;
     case 2:
-        if (Unknown58 && Unknown50) {
-            Unknown48 = 4;
-        } else {
+        if (!Unknown58 || !Unknown50) {
             int result = func_004000D8(Port, Slot, 1, 3);
             if (result == 1) {
                 Unknown50 = result;
                 Unknown48 = 3;
             }
+        } else {
+            Unknown48 = 4;
         }
         break;
     case 3:
@@ -142,11 +142,13 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
         if (result == 1) {
             Unknown48 = 1;
             Unknown50 = 0;
-        } else if (result != 0) {
+        } else if (result == 0) {
+            if (++Unknown4C >= 5) {
+                Unknown54 = 1;
+                Unknown48 = 7;
+            }
+        } else {
             Unknown4C = 0;
-        } else if (++Unknown4C >= 5) {
-            Unknown54 = 1;
-            Unknown48 = 7;
         }
         break;
     }
@@ -168,20 +170,22 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
         if (result == 1) {
             Unknown48 = 1;
             Unknown50 = 0;
-        } else if (result != 0) {
+        } else if (result == 0) {
+            if (++Unknown4C >= 5) {
+                Unknown5C = 1;
+                Unknown48 = 10;
+            }
+        } else {
             Unknown4C = 0;
-        } else if (++Unknown4C >= 5) {
-            Unknown5C = 1;
-            Unknown48 = 10;
         }
         break;
     }
     case 10:
-        if (func_003FFA58(Port, Slot, data) != 0 && data[0] == 0) {
-            read = 1;
-        } else {
+        if (func_003FFA58(Port, Slot, data) == 0 || data[0] != 0) {
             Unknown50 = 0;
             Unknown48 = 1;
+        } else {
+            read = 1;
         }
         break;
     }
@@ -189,7 +193,7 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
     if (read) {
         count = 24;
         // The buttons are active low.
-        buttons[0] = (~data[2] & 0x01) ? 1.0f : 0.0f; // select
+        buttons[0] = !(data[2] & 0x01) ? 1.0f : 0.0f; // select
         buttons[1] = !(data[2] & 0x08) ? 1.0f : 0.0f;    // start
         buttons[2] = !(data[2] & 0x02) ? 1.0f : 0.0f;    // L3
         buttons[3] = !(data[2] & 0x04) ? 1.0f : 0.0f;    // R3
@@ -217,34 +221,58 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
             buttons[11] = !(data[3] & 0x80) ? 1.0f : 0.0f;
             buttons[12] = !(data[3] & 0x04) ? 1.0f : 0.0f;
             buttons[13] = !(data[3] & 0x08) ? 1.0f : 0.0f;
-            buttons[14] = (~data[3] & 0x01) ? 1.0f : 0.0f;
+            buttons[14] = !(data[3] & 0x01) ? 1.0f : 0.0f;
             buttons[15] = !(data[3] & 0x02) ? 1.0f : 0.0f;
         }
         if (Unknown58) {
             // Each stick axis as two halves past a dead zone: 0-0x4F one way, 0xB0-0xFF the other.
             {
                 int low = (0x4F - data[4]) * 255 / 0x4F;
+                if (low < 0) {
+                    low = 0;
+                }
+                buttons[16] = low * (1.0f / 255.0f);
                 int high = (data[4] - 0xB0) * 255 / 0x4F;
-                buttons[16] = (low > -1 ? low : 0) * (1.0f / 255.0f);
-                buttons[17] = (high > -1 ? high : 0) * (1.0f / 255.0f);
+                if (high < 0) {
+                    high = 0;
+                }
+                buttons[17] = high * (1.0f / 255.0f);
             }
             {
                 int low = (0x4F - data[5]) * 255 / 0x4F;
+                if (low < 0) {
+                    low = 0;
+                }
+                buttons[18] = low * (1.0f / 255.0f);
                 int high = (data[5] - 0xB0) * 255 / 0x4F;
-                buttons[18] = (low > -1 ? low : 0) * (1.0f / 255.0f);
-                buttons[19] = (high > -1 ? high : 0) * (1.0f / 255.0f);
+                if (high < 0) {
+                    high = 0;
+                }
+                buttons[19] = high * (1.0f / 255.0f);
             }
             {
                 int low = (0x4F - data[6]) * 255 / 0x4F;
+                if (low < 0) {
+                    low = 0;
+                }
+                buttons[20] = low * (1.0f / 255.0f);
                 int high = (data[6] - 0xB0) * 255 / 0x4F;
-                buttons[20] = (low > -1 ? low : 0) * (1.0f / 255.0f);
-                buttons[21] = (high > -1 ? high : 0) * (1.0f / 255.0f);
+                if (high < 0) {
+                    high = 0;
+                }
+                buttons[21] = high * (1.0f / 255.0f);
             }
             {
                 int low = (0x4F - data[7]) * 255 / 0x4F;
+                if (low < 0) {
+                    low = 0;
+                }
+                buttons[22] = low * (1.0f / 255.0f);
                 int high = (data[7] - 0xB0) * 255 / 0x4F;
-                buttons[22] = (low > -1 ? low : 0) * (1.0f / 255.0f);
-                buttons[23] = (high > -1 ? high : 0) * (1.0f / 255.0f);
+                if (high < 0) {
+                    high = 0;
+                }
+                buttons[23] = high * (1.0f / 255.0f);
             }
         } else {
             buttons[16] = 0.0f;
@@ -278,27 +306,19 @@ int cPS2PadDevice::numActuators()
 
 INCLUDE_ASM("input/ps2pad", setActuator__13cPS2PadDeviceif);
 #ifdef SKIP_ASM
-// 89.69%: retail keeps one more copy of the large motor's strength (see docs/problematic_functions.md).
+// Clamps x to [lo, hi].
 inline int bracketSpeed(int lo, int x, int hi)
 {
     return x < lo ? lo : x <? hi;
 }
 
-inline int motorSpeed(float strength)
-{
-    if (strength != 0.0f) {
-        return bracketSpeed(50, static_cast<int>(strength * 205.0f + 50.0f), 255);
-    } else {
-        return 0;
-    }
-}
-
+// Actuator 1 is the small motor (on or off); the other is the large motor (off, or a speed from 50 to 255).
 void cPS2PadDevice::setActuator(int actuator, float strength)
 {
     if (actuator == 1) {
         SmallMotor = strength != 0.0f ? 1 : 0;
     } else {
-        LargeMotor = motorSpeed(strength);
+        LargeMotor = strength != 0.0f ? bracketSpeed(50, static_cast<int>(strength * 205.0f + 50.0f), 255) : 0;
     }
 }
 #endif

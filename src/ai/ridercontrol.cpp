@@ -278,10 +278,7 @@ void cRider::undoRailslideModeOrientation()
         } else {
             RiderAnim->play(static_cast<tAIAnimID>(0x10C), false, -1.0f);
         }
-        RailslideMode = kRSM_None;
-    } else if (getMotionState() != MS_Ground) {
-        RailslideMode = kRSM_None;
-    } else {
+    } else if (getMotionState() == MS_Ground) {
         if (RailslideMode == kRSM_FS) {
             float turn = EA::Math::kPi * 0.5f;
             rotateOrientation(getUp(), turn);
@@ -294,8 +291,8 @@ void cRider::undoRailslideModeOrientation()
             RiderAnim->setHeadingOffset(0.0f);
         }
         RiderAnim->play(kAID_CruiseFwd, false, -1.0f);
-        RailslideMode = kRSM_None;
     }
+    RailslideMode = kRSM_None;
     verifyRailslideModeDEBUG();
 }
 #endif

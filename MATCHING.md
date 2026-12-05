@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,106 | 66.90% |
-| Partial | 372 | 2.46% |
+| Matching | 10,111 | 66.93% |
+| Partial | 367 | 2.43% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,798,128 of 3,333,236 bytes (53.95%).
+Code matched: 1,801,536 of 3,333,236 bytes (54.05%).
 
 ## Per-file summary
 
@@ -37,7 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintreward` | 100 | 1 | 0 | 101 |
 | `ai/rider` | 89 | 8 | 9 | 106 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
-| `fe/festatenetmainmenu` | 81 | 7 | 0 | 88 |
+| `fe/festatenetmainmenu` | 82 | 6 | 0 | 88 |
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
 | `wscript/wscriptfunc` | 80 | 6 | 0 | 86 |
 | `sound/musicsys` | 84 | 1 | 0 | 85 |
@@ -87,7 +87,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/avalanche` | 38 | 3 | 0 | 41 |
 | `world/worldcache` | 40 | 1 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
-| `be/beintnewrace` | 39 | 1 | 0 | 40 |
+| `be/beintnewrace` | 40 | 0 | 0 | 40 |
 | `fe/feboltfilemanager` | 35 | 5 | 0 | 40 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
@@ -149,7 +149,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
 | `visualfx/splashfx` | 14 | 6 | 0 | 20 |
 | `ai/control/boardpresscontrol` | 18 | 1 | 0 | 19 |
-| `ai/ridercontrol` | 16 | 3 | 2 | 21 |
+| `ai/ridercontrol` | 17 | 2 | 2 | 21 |
 | `ai/riderevent` | 19 | 0 | 0 | 19 |
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
 | `dirtysock/displist` | 19 | 0 | 0 | 19 |
@@ -280,7 +280,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateriderbio` | 8 | 0 | 0 | 8 |
 | `fe/ovstaterewardslist` | 8 | 0 | 1 | 9 |
 | `input/padcache` | 8 | 0 | 0 | 8 |
-| `input/ps2pad` | 6 | 2 | 0 | 8 |
+| `input/ps2pad` | 8 | 0 | 0 | 8 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
 | `main/gamerender` | 8 | 0 | 12 | 20 |
 | `object/meshanimnode` | 7 | 1 | 1 | 9 |
@@ -28215,7 +28215,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercontrol`
 
-16 matching, 3 partial, 2 not started (21 total)
+17 matching, 2 partial, 2 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28228,7 +28228,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::isChangeFakieAir` | Matching | 99.94% | 944 |
 | `cRider::setupCrouchBrake(float, float)` | Matching | 99.92% | 424 |
 | `cRider::checkForProximityAction` | Matching | 99.54% | 984 |
-| `cRider::undoRailslideModeOrientation` | Partial | 99.29% | 632 |
+| `cRider::undoRailslideModeOrientation` | Matching | 99.35% | 632 |
 | `cRider::snapAxisIncrement(float &, float &, float, float)` | Matching | 99.17% | 504 |
 | `cRider::checkForReaction` | Matching | 99.11% | 496 |
 | `cRider::checkForReset(bool, eAutoReset)` | Matching | 97.70% | 176 |
@@ -28892,7 +28892,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnewrace`
 
-39 matching, 1 partial, 0 not started (40 total)
+40 matching, 0 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28916,6 +28916,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::getLocationName(int) const` | Matching | 98.33% | 24 |
 | `cBENewRaceInterface::submit` | Matching | 97.92% | 192 |
 | `cBENewRaceInterface::discard` | Matching | 97.92% | 192 |
+| `cBENewRaceInterface::getPlatinumGoal(eBELocationID, eBEEventGoal) const` | Matching | 97.73% | 176 |
 | `cBENewRaceInterface::setDebugLocationFile(char const *)` | Matching | 97.25% | 160 |
 | `cBENewRaceInterface::setNumberHumans(int)` | Matching | 95.00% | 80 |
 | `cBENewRaceInterface::setNumberAI(unsigned int)` | Matching | 95.00% | 88 |
@@ -28935,7 +28936,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::getLocationDifficulty(int) const` | Matching | 87.50% | 32 |
 | `cBENewRaceInterface::getSectionType(int) const` | Matching | 87.50% | 32 |
 | `cBENewRaceInterface::getLocationID(void) const` | Matching | 75.00% | 16 |
-| `cBENewRaceInterface::getPlatinumGoal(eBELocationID, eBEEventGoal) const` | Partial | 74.55% | 176 |
 
 ### `be/beintoption`
 
@@ -31402,7 +31402,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-81 matching, 7 partial, 0 not started (88 total)
+82 matching, 6 partial, 0 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31454,6 +31454,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateStats::func_001C4E40` | Matching | 98.56% | 280 |
 | `cFEStateNetQuickPlayPopup::func_001A8E40(int, void *)` | Matching | 98.54% | 384 |
 | `cFEStateStats::onInputAlways(cUIInput *)` | Matching | 98.44% | 256 |
+| `cFEStateNetNews::func_001A8E40(int, void *)` | Matching | 98.38% | 272 |
 | `cFEStateNetNews::onGainTransition(bool)` | Matching | 98.19% | 376 |
 | `cFEStateOnlineAgreement::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.18% | 352 |
 | `cFEStateNetQuickMessages::func_001C2A18` | Partial | 98.16% | 304 |
@@ -31476,7 +31477,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateStats::onGainTransition(bool)` | Matching | 95.45% | 88 |
 | `cFEStateNetQuickMessages::func_001C2418` | Matching | 95.00% | 80 |
 | `cFEStateNetQuickPlayPopup::onUpdate` | Matching | 94.44% | 72 |
-| `cFEStateNetNews::func_001A8E40(int, void *)` | Partial | 93.90% | 272 |
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(cUIEngine *, cUIState *)` | Matching | 93.89% | 72 |
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(void)` | Matching | 93.89% | 72 |
 | `cFEStateNetQuickPlayPopup::onPopupEvent(cUIState *, unsigned int)` | Matching | 93.75% | 64 |
@@ -32441,17 +32441,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/ps2pad`
 
-6 matching, 2 partial, 0 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPadDevice::clearAllVibrations` | Matching | 100.00% | 112 |
 | `cPS2PadDevice::numActuators` | Matching | 100.00% | 8 |
+| `cPS2PadDevice::sampleButtons(float *, int)` | Matching | 99.99% | 2184 |
 | `func_00326D60(cPadDevice**, int)` | Matching | 99.72% | 144 |
 | `cPS2PadDevice::cPS2PadDevice(int, int)` | Matching | 99.58% | 96 |
 | `cPS2PadDevice::~cPS2PadDevice(void)` | Matching | 99.17% | 96 |
-| `cPS2PadDevice::setActuator(int, float)` | Partial | 89.69% | 144 |
-| `cPS2PadDevice::sampleButtons(float *, int)` | Partial | 86.68% | 2184 |
+| `cPS2PadDevice::setActuator(int, float)` | Matching | 97.22% | 144 |
 | `cPadDevice::~cPadDevice(void)` | Matching | 0.00% | 48 |
 
 ### `inseq/inseq`
