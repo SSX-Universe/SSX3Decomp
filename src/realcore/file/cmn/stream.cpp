@@ -39,6 +39,27 @@ int inbetween(char* start, char* end, char* ptr)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", decbufferusage__FP15STREAMHEADERtagi);
+#ifdef SKIP_ASM
+// Takes size bytes off the stream's buffer usage. When that drops it below the greedy level, the stream turns
+// greedy again and a running read (state 1) goes back to the high priority.
+void decbufferusage(STREAMHEADERtag* stream, int size)
+{
+    int oldusage;
+    int usage;
+
+    MUTEX_lock(&stream->mutex);
+    oldusage = stream->bufferusage;
+    usage = oldusage - size;
+    stream->bufferusage = usage;
+    MUTEX_unlock(&stream->mutex);
+    if (oldusage >= stream->greedylevel && usage < stream->greedylevel) {
+        stream->greedystate = 1;
+        if (stream->state == 1) {
+            FILESYS_priorityop(stream->fop, stream->priorityhigh);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", getfreerequest__FP15STREAMHEADERtag);
 #ifdef SKIP_ASM
