@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,911 | 65.61% |
-| Partial | 435 | 2.88% |
-| Not started | 4,761 | 31.52% |
+| Matching | 9,923 | 65.68% |
+| Partial | 436 | 2.89% |
+| Not started | 4,748 | 31.43% |
 | **Total** | **15,107** | |
 
-Code matched: 1,750,028 of 3,333,484 bytes (52.50%).
+Code matched: 1,751,524 of 3,333,484 bytes (52.54%).
 
 ## Per-file summary
 
@@ -180,6 +180,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
+| `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
@@ -318,7 +319,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/spring` | 5 | 1 | 0 | 6 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
-| `realcore/file/cmn/locatbig` | 5 | 1 | 10 | 16 |
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
@@ -402,6 +402,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
 | `realcore/file/cmn/loadpack` | 2 | 0 | 0 | 2 |
+| `realcore/std/cmn/strconv` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/systask` | 2 | 0 | 2 | 4 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
@@ -1468,6 +1469,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00296E18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297498` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00297F70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002980B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00298D88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002992D8` | 1 | 0 | 0 | 1 |
@@ -2167,7 +2169,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `object/fencenode` | 1 | 0 | 8 | 9 |
-| `realcore/std/cmn/strconv` | 1 | 0 | 1 | 2 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memmove` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/timer` | 1 | 0 | 1 | 2 |
@@ -2183,6 +2184,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sseqres` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstpmult` | 0 | 1 | 0 | 1 |
@@ -15303,7 +15305,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00297F70`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::InitAttachedSounds` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_00297FA0`
 
@@ -35572,15 +35578,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/locatbig`
 
-5 matching, 1 partial, 10 not started (16 total)
+15 matching, 1 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `BIG_typeofheader` | Matching | 100.00% | 128 |
+| `BIG_sizeofheader` | Matching | 100.00% | 144 |
+| `func_003E2740` | Matching | 100.00% | 40 |
 | `BIG_locateoffset` | Matching | 100.00% | 48 |
 | `func_003E2D30` | Matching | 100.00% | 48 |
+| `func_003E2D60` | Matching | 100.00% | 72 |
+| `func_003E2DA8` | Matching | 100.00% | 72 |
 | `BIG_locate` | Matching | 100.00% | 48 |
 | `func_003E2E20` | Matching | 100.00% | 48 |
-| `BIG_count` | Partial | 94.08% | 144 |
+| `func_003E2E50` | Matching | 100.00% | 144 |
+| `BIG_locateentryz` | Partial | 99.14% | 1400 |
+| `BIG_debuginfo(const void*, int*, unsigned int*)` | Matching | 98.68% | 304 |
+| `BIG_count` | Matching | 97.22% | 144 |
+| `func_003E2F70` | Matching | 95.45% | 88 |
+| `func_003E2FC8` | Matching | 95.45% | 88 |
 | `BIG_locateentry` | Matching | 87.50% | 32 |
 
 ### `realcore/file/cmn/stream`
@@ -35634,10 +35650,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/std/cmn/strconv`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `USTR_strcpyA` | Matching | 100.00% | 224 |
 | `USTR_strcpyW` | Matching | 100.00% | 184 |
 
 ### `realcore/std/cmn/ustrcore`
@@ -37348,7 +37365,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sseqres`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDseqresume` | Partial | 96.50% | 128 |
 
 ### `snd/cmn/sseqstat`
 
