@@ -13,45 +13,6 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
 #ifdef SKIP_ASM
-struct HANDLE_def;
-
-// A big file added with FILESYS_addbig (PSP name). The PSP build has header, data, headersize, memflags, handle,
-// fop and next; the PS2 has one word fewer before handle. Size 0x18.
-struct FILEBIG_def {
-    /* 0x00 */ void* header;
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ HANDLE_def* handle; // the big file's own open file
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ FILEBIG_def* next;
-};
-
-// The file system's state (unnamed static; 0x00519AB0). The PSP build keeps the same layout at 0x00257B48.
-struct tUnknown00519AB0 {
-    /* 0x00 */ int Unknown00;   // operation slots (FILESYS_initadr's ops)
-    /* 0x04 */ int Unknown04;   // open-file slots (FILESYS_initadr's handles)
-    /* 0x08 */ int Unknown08;   // set to 0xFF at init
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ MUTEX Unknown14; // the file system lock
-    /* 0x24 */ FILEOPERATION_def* Unknown24; // the operation being run
-    /* 0x28 */ FILEOPERATION_def* Unknown28; // Unknown00 operations, then Unknown04 handles
-    /* 0x2C */ char* Unknown2C;  // Unknown04 0x110-byte HANDLE_defs
-    /* 0x30 */ FILEOPERATION_def* Unknown30; // queued operations, by priority
-    /* 0x34 */ FILEBIG_def* Unknown34;    // the added big files (D_00519AE4)
-};
-extern tUnknown00519AB0 D_00519AB0;
-
-// Whether op is a live operation's handle: its slot's handle has the same count and type (PSP name).
-static inline int OPVALID(int op)
-{
-    int valid = 0;
-    if (op != 0 && (op & 0xFFFFF) == (D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].op.id & 0xFFFFF)) {
-        valid = 1;
-    }
-    return valid;
-}
-
 // Nonzero when the file name table is used (unnamed global).
 extern int D_00450C60;
 
@@ -228,20 +189,6 @@ int FILESYS_waitop(int op)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 #ifdef SKIP_ASM
-// An open file (PSP name). A file on the device keeps its device handle in info.fh; a member of a big file keeps
-// the big file in info.pBig and its offset there in bigoffset. The PSP build also has data, DVDstartsector and
-// checkforEOF. Size 0x110.
-struct HANDLE_def {
-    /* 0x000 */ union {
-        int fh;
-        FILEBIG_def* pBig;
-    } info;
-    /* 0x004 */ int length;
-    /* 0x008 */ int bigoffset; // 0 for a file on the device
-    /* 0x00C */ int Unknown0C;  // func_003E3538's result at open
-    /* 0x010 */ char name[0x100];
-};
-
 // The operation table (unnamed global), declared without a size so it is reached by its address, not $gp.
 extern FILEOPERATION_def* D_00519AD8[];
 
