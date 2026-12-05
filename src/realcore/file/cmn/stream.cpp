@@ -180,6 +180,42 @@ void closecallback(int op, int result, void* data)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", readcallback__FiiPv);
+#ifdef SKIP_ASM
+int parsechunks(STREAMHEADERtag* stream);
+void startnextrequest(STREAMHEADERtag* stream, int priority);
+
+// A read finished: account for the bytes, parse the chunks, then either read more or move to the next request.
+void readcallback(int op, int result, void* data)
+{
+    STREAMHEADERtag* stream = (STREAMHEADERtag*)data;
+    REQUESTSTRUCTtag* req = stream->curreq;
+    int size;
+    int done;
+    int parsed;
+    if (req->Unknown10 == 1) {
+        size = stream->readsize;
+        done = stream->foffset + size >= req->Unknown118;
+    } else {
+        size = FILESYS_completeop(stream->fop);
+        done = size < stream->readsize;
+    }
+    stream->foffset += size;
+    stream->dataend += size;
+    parsed = parsechunks(stream);
+    if (req->active == 4) {
+        startnextrequest(stream, stream->priorityhigh);
+    } else if (done || parsed != 0) {
+        MUTEX_lock(&stream->mutex);
+        if (req->active != 4) {
+            req->active = 3;
+        }
+        MUTEX_unlock(&stream->mutex);
+        startnextrequest(stream, stream->priorityhigh);
+    } else {
+        restartstream(stream, stream->priorityhigh - 1);
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", startnextrequest__FP15STREAMHEADERtagi);
 
