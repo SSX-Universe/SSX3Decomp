@@ -8,13 +8,6 @@
 
 struct tInstanceRecord;
 
-// One audio volume record. The records vary in size by Type (0: 0x1C bytes, 1 and 2: 0x30, 3: 0x18).
-// No PSP name; only the leading words are known.
-struct tUnknownAudioVolume {
-    /* 0x0 */ int Type;
-    /* 0x4 */ int Unknown04; // the trigger number GetAudioVolumeTriggers returns
-};
-
 // The volume types (PSP eAudioVolumeType).
 enum eAudioVolumeType {
     kAUDIO_VOLUME_SPHERE = 0,
@@ -23,15 +16,24 @@ enum eAudioVolumeType {
     kAUDIO_VOLUME_AMBIENT = 3,
 };
 
+// One audio volume record (PSP tAudioVolume, size 4: just m_eType). The records vary in size by type
+// (sphere 0x1C, ellipse and cone 0x30, ambient 0x18).
+struct tAudioVolume {
+    /* 0x0 */ eAudioVolumeType m_eType;
+    // The PSP declares this in each derived volume (eAudioTrigger m_eTrigger at 0x4 in all four); kept here
+    // because the code reads it through the base pointer. GetAudioVolumeTriggers returns it.
+    /* 0x4 */ int m_eTrigger;
+};
+
 // The sphere volume (PSP name and layout; the cone and ambient volumes start the same way).
-struct tAudioVolumeSphere : public tUnknownAudioVolume {
+struct tAudioVolumeSphere : public tAudioVolume {
     /* 0x08 */ float m_f3pos[3];
     /* 0x14 */ float m_fRadius;
     /* 0x18 */ float m_fDecayRate;
 };
 
 // The ellipse volume (PSP name and layout): radii along m_f3dir and two axes at right angles to it.
-struct tAudioVolumeEllipse : public tUnknownAudioVolume {
+struct tAudioVolumeEllipse : public tAudioVolume {
     /* 0x08 */ float m_f3pos[3];
     /* 0x14 */ float m_f3radius[3];
     /* 0x20 */ float m_f3dir[3];
@@ -117,7 +119,7 @@ public:
     bool DesolveAudioFile(char* file);
     bool CreateAudioGrid(char* file, tInstanceAudio* instances, int numInstances);
     void CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min, t3Vector& max);
-    void CalcAudioVolumeBox(tUnknownAudioVolume* volume, t3Vector& min, t3Vector& max);
+    void CalcAudioVolumeBox(tAudioVolume* volume, t3Vector& min, t3Vector& max);
     void AddInstanceToGrid(tInstanceAudio* audio);
     void RemoveInstanceFromGrid(tInstanceAudio* audio);
     void RemoveInstanceFromOverlapList(tInstanceAudio* audio);

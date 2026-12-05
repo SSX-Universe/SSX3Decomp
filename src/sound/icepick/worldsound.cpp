@@ -117,7 +117,7 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
     char* words = data->Unknown08;
     char* cursor = words + numUnknown00 * 4;
     for (int i = 0; i < data->NumVolumes; i++) {
-        tUnknownAudioVolume* volume = reinterpret_cast<tUnknownAudioVolume*>(cursor);
+        tAudioVolume* volume = reinterpret_cast<tAudioVolume*>(cursor);
         t3Vector volumeMin;
         t3Vector volumeMax;
         CalcAudioVolumeBox(volume, volumeMin, volumeMax);
@@ -139,7 +139,7 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
         if (volumeMax.z > max.z) {
             max.z = volumeMax.z;
         }
-        switch (volume->Type) {
+        switch (volume->m_eType) {
         case 0:
             cursor += 0x1C;
             break;
@@ -165,13 +165,13 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldsound", CalcAudioVolumeBox__11cWorldSoundP19tUnknownAudioVolumeR8t3VectorT2);
+INCLUDE_ASM("sound/icepick/worldsound", CalcAudioVolumeBox__11cWorldSoundP12tAudioVolumeR8t3VectorT2);
 #ifdef SKIP_ASM
 // The volume's bounding box: a cube around the sphere, cone and ambient volumes, and for an ellipse the box spanned by
 // its radii along its direction and two axes at right angles to it.
-void cWorldSound::CalcAudioVolumeBox(tUnknownAudioVolume* volume, t3Vector& min, t3Vector& max)
+void cWorldSound::CalcAudioVolumeBox(tAudioVolume* volume, t3Vector& min, t3Vector& max)
 {
-    switch (volume->Type) {
+    switch (volume->m_eType) {
     case kAUDIO_VOLUME_SPHERE: {
         tAudioVolumeSphere* sphere = static_cast<tAudioVolumeSphere*>(volume);
         min.x = sphere->m_f3pos[0] - sphere->m_fRadius;
@@ -304,11 +304,11 @@ void cWorldSound::GetAudioVolumeTriggers(tInstanceRecord* instance, int& trigger
     int numUnknown00 = data->NumUnknown00;
     char* cursor = data->Unknown08;
     cursor += numUnknown00 * 4;
-    tUnknownAudioVolume* volumes[4];
+    tAudioVolume* volumes[4];
 
     for (int i = 0; i < numVolumes; i++) {
-        volumes[i] = reinterpret_cast<tUnknownAudioVolume*>(cursor);
-        switch (volumes[i]->Type) {
+        volumes[i] = reinterpret_cast<tAudioVolume*>(cursor);
+        switch (volumes[i]->m_eType) {
         case 0:
             cursor += 0x1C;
             break;
@@ -332,21 +332,21 @@ void cWorldSound::GetAudioVolumeTriggers(tInstanceRecord* instance, int& trigger
     for (int j = 0; j < numVolumes; j++) {
         int trigger;
         // Retail tests the first volume's type here; every case reads the same word.
-        switch (volumes[0]->Type) {
+        switch (volumes[0]->m_eType) {
         case 0:
-            trigger = volumes[j]->Unknown04;
+            trigger = volumes[j]->m_eTrigger;
             break;
         case 1:
-            trigger = volumes[j]->Unknown04;
+            trigger = volumes[j]->m_eTrigger;
             break;
         case 2:
-            trigger = volumes[j]->Unknown04;
+            trigger = volumes[j]->m_eTrigger;
             break;
         case 3:
-            trigger = volumes[j]->Unknown04;
+            trigger = volumes[j]->m_eTrigger;
             break;
         default:
-            trigger = volumes[j]->Unknown04;
+            trigger = volumes[j]->m_eTrigger;
             break;
         }
         switch (j) {

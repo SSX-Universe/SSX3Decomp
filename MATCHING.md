@@ -37123,7 +37123,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAudioOverlapList::update(t4Vector const &)` | Matching | 100.00% | 496 |
 | `cWorldSound::GetAudioVolumeTriggers(tInstanceRecord *, int &, int &, int &, int &)` | Matching | 100.00% | 296 |
 | `cWorldSound::ResolveAudioFile(char *, tResourceID)` | Matching | 99.98% | 208 |
-| `cWorldSound::CalcAudioVolumeBox(tUnknownAudioVolume *, t3Vector &, t3Vector &)` | Matching | 99.59% | 984 |
+| `cWorldSound::CalcAudioVolumeBox(tAudioVolume *, t3Vector &, t3Vector &)` | Matching | 99.59% | 984 |
 | `cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio *, t3Vector &, t3Vector &)` | Matching | 99.30% | 584 |
 | `cWorldSound::RemoveInstanceFromGrid(tInstanceAudio *)` | Matching | 99.11% | 448 |
 | `cWorldSound::CalculateVolume(float, float)` | Matching | 98.41% | 256 |
