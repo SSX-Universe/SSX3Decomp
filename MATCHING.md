@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,882 | 65.41% |
+| Matching | 9,893 | 65.49% |
 | Partial | 430 | 2.85% |
-| Not started | 4,795 | 31.74% |
+| Not started | 4,784 | 31.67% |
 | **Total** | **15,107** | |
 
-Code matched: 1,742,324 of 3,333,484 bytes (52.27%).
+Code matched: 1,744,068 of 3,333,484 bytes (52.32%).
 
 ## Per-file summary
 
@@ -185,6 +185,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
 | `object/parentmodifier` | 14 | 1 | 0 | 15 |
+| `realcore/file/cmn/stream` | 13 | 2 | 17 | 32 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/monitor` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
@@ -193,7 +194,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
-| `realcore/file/cmn/stream` | 12 | 2 | 18 | 32 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
@@ -359,6 +359,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostnode` | 3 | 1 | 0 | 4 |
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
+| `realcore/system/cmn/mutex2` | 4 | 0 | 0 | 4 |
 | `render/ps2scratchpad` | 4 | 0 | 2 | 6 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
@@ -399,7 +400,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecredits` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
-| `realcore/system/cmn/mutex2` | 2 | 0 | 2 | 4 |
 | `realcore/system/cmn/systask` | 2 | 0 | 2 | 4 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
@@ -1399,6 +1399,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00268588` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0026A428` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0026A638` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00270E68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270ED8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270EF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
@@ -1930,6 +1931,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/SNDSTRMI_getrequestptr` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDSTRMI_getstreamptr` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/freehandle` | 1 | 0 | 0 | 1 |
@@ -2106,8 +2108,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003DA3C0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA3C8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA3F0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DA418` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA4E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA578` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DA5C8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA6B0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA718` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA750` | 0 | 1 | 0 | 1 |
@@ -2115,9 +2119,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003DA848` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA8E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA910` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DA9C8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DAA10` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DAA50` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DAAB0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DAB58` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DAC20` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DACA8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DAFD0` | 1 | 0 | 0 | 1 |
@@ -2125,6 +2131,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003DB3B8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB3E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB440` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003DB4D0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB790` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB978` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB9A0` | 1 | 0 | 0 | 1 |
@@ -2157,6 +2164,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shplongname` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shpmemalloc` | 1 | 0 | 0 | 1 |
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
@@ -14434,7 +14442,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00270E68`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cReplay::initSave` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_00270ED8`
 
@@ -24008,13 +24020,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDPLATFORM_packetplaycreate(int, void*)` | Matching | 100.00% | 8 |
 
+### `_UnknownLib/SNDSTRMI_getrequestptr`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRMI_getrequestptr(int)` | Matching | 100.00% | 88 |
+
 ### `_UnknownLib/SNDSTRMI_getstreamptr`
 
 1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSTRMI_getstreamptr` | Matching | 100.00% | 56 |
+| `SNDSTRMI_getstreamptr(int)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/Update`
 
@@ -24383,10 +24403,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003B78D8` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003B7A70`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003B7B48`
 
@@ -28090,7 +28106,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DA418`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DA418` | Matching | 98.00% | 200 |
 
 ### `_UnknownLib/sn114lib/func_003DA4E0`
 
@@ -28110,7 +28130,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DA5C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DA5C8` | Matching | 100.00% | 232 |
 
 ### `_UnknownLib/sn114lib/func_003DA6B0`
 
@@ -28170,7 +28194,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DA9C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DA9C8` | Matching | 94.44% | 72 |
 
 ### `_UnknownLib/sn114lib/func_003DAA10`
 
@@ -28198,7 +28226,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DAB58`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DAB58` | Matching | 98.00% | 200 |
 
 ### `_UnknownLib/sn114lib/func_003DAC20`
 
@@ -28274,7 +28306,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003DB4D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DB4D0` | Matching | 98.33% | 240 |
 
 ### `_UnknownLib/sn114lib/func_003DB5C0`
 
@@ -35472,7 +35508,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-12 matching, 2 partial, 18 not started (32 total)
+13 matching, 2 partial, 17 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35485,6 +35521,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003E14C8` | Matching | 100.00% | 48 |
 | `func_003E14F8` | Matching | 100.00% | 56 |
 | `getfreerequest(STREAMHEADERtag*)` | Matching | 99.22% | 128 |
+| `readcallback(int, int, void*)` | Matching | 98.44% | 256 |
 | `queuerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Partial | 96.57% | 120 |
 | `closecallback(int, int, void*)` | Matching | 95.45% | 88 |
 | `STREAM_isendofstream` | Matching | 95.00% | 80 |
@@ -35562,10 +35599,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/mutex2`
 
-2 matching, 0 partial, 2 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `MUTEX_lock` | Matching | 100.00% | 96 |
+| `MUTEX_unlock` | Matching | 96.43% | 112 |
 | `MUTEX_create` | Matching | 94.44% | 72 |
 | `MUTEX_destroy` | Matching | 87.50% | 32 |
 
@@ -37144,7 +37183,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sbhdrcpy`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDbankheadercopy` | Matching | 100.00% | 136 |
 
 ### `snd/cmn/sbremove`
 
