@@ -41,6 +41,7 @@ int _SLoginStepTagFileCreateProcessCompleteCB(void);
 int _SLoginActionCurrentShutdown(void);
 int _SLoginStepCurrentShutdown(void);
 int _SLoginStepTagFileReadWriteAccountNameProcessFailCB(int unused);
+int _SLoginStepTagFileReadWriteAccountPasswordProcessFailCB(int unused);
 int _SLoginStepTagFileOpenProcessCompleteCB(void);
 int _SLoginStateCurrentStartup(int state);
 
@@ -237,6 +238,12 @@ int _SLoginStepTagFileWriteAccountNameProcessCompleteCB(void)
 #endif
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepTagFileWriteAccountPasswordProcessCompleteCB);
+#ifdef SKIP_ASM
+int _SLoginStepTagFileWriteAccountPasswordProcessCompleteCB(void)
+{
+    return _SLoginStepTagFileReadWriteAccountPasswordProcessFailCB(0);
+}
+#endif
 
 INCLUDE_ASM("sharedlogin/sharedlogin", _SLoginStepTagFileReadWriteAccountNameProcessFailCB);
 #ifdef SKIP_ASM
