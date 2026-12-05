@@ -107,7 +107,7 @@ int SNDbankadd(int* pHandle, void* pData);
 int func_003B6528(int bankHandle);
 int SNDbankheadercopy(void* dest, int bankHandle);
 int SNDbankremove(int handle);
-void SNDplaysetdef(SNDPLAYOPTS* opts);
+int SNDplaysetdef(SNDPLAYOPTS* opts); // fills opts with the defaults; returns 0
 int SNDover(int handle);
 int SNDPKTPLAY_overhead(int channels);
 // Unnamed packet-player queries (the PS2's SND 8 has more of them than the PSP's): a channel's total plus
