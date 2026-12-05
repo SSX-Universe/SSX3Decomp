@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,069 | 66.66% |
-| Partial | 409 | 2.71% |
+| Matching | 10,093 | 66.81% |
+| Partial | 385 | 2.55% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,787,856 of 3,333,236 bytes (53.64%).
+Code matched: 1,792,760 of 3,333,236 bytes (53.78%).
 
 ## Per-file summary
 
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
 | `sound/ssxSpeech` | 100 | 2 | 0 | 102 |
 | `be/beintreward` | 100 | 1 | 0 | 101 |
-| `ai/rider` | 88 | 9 | 9 | 106 |
+| `ai/rider` | 89 | 8 | 9 | 106 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetmainmenu` | 81 | 7 | 0 | 88 |
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
@@ -57,7 +57,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/movenode` | 61 | 0 | 0 | 61 |
 | `ai/ai` | 58 | 1 | 1 | 60 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
-| `fe/festatenetmessenger` | 54 | 3 | 1 | 58 |
+| `fe/festatenetmessenger` | 56 | 1 | 1 | 58 |
 | `fe/ovstatemap` | 54 | 3 | 2 | 59 |
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
 | `replay/replay` | 54 | 1 | 0 | 55 |
@@ -73,7 +73,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `render/bxps2tex` | 44 | 4 | 1 | 49 |
-| `sharedfileio/sharedfileio` | 17 | 31 | 0 | 48 |
+| `sharedfileio/sharedfileio` | 38 | 10 | 0 | 48 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -28044,7 +28044,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-88 matching, 9 partial, 9 not started (106 total)
+89 matching, 8 partial, 9 not started (106 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28067,6 +28067,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
 | `cRider::updateTestSurface` | Matching | 100.00% | 8 |
 | `cRider::syncCheckSum` | Matching | 100.00% | 64 |
+| `cRider::initAlways` | Matching | 99.99% | 688 |
 | `cRider::OnStartObjectUse(int)` | Matching | 99.99% | 1288 |
 | `cRider::func_00120378` | Matching | 99.99% | 2528 |
 | `cRider::transport(t4Matrix const &)` | Matching | 99.99% | 704 |
@@ -28109,7 +28110,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateSplit8` | Matching | 97.62% | 168 |
 | `cRider::updateLegIK` | Matching | 97.38% | 160 |
 | `cRider::estimateFinishScore` | Matching | 97.37% | 152 |
-| `cRider::initAlways` | Partial | 97.15% | 688 |
 | `cRider::updateDangerLevel` | Matching | 97.03% | 136 |
 | `cRider::quitEvent` | Matching | 96.67% | 120 |
 | `cRider::isGroundNormalValid(void) const` | Matching | 96.15% | 104 |
@@ -31245,7 +31245,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetConfig::func_001B5CF8(cUIState *, unsigned int)` | Matching | 95.83% | 96 |
 | `cFEStateAuthDNASError::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFEStateNetAccountMem::~cFEStateNetAccountMem(void)` | Matching | 95.00% | 88 |
-| `cFEStateNetConfig::func_001B4888(int, int, int)` | Partial | 93.19% | 888 |
+| `cFEStateNetConfig::func_001B4888(int, int, int)` | Partial | 93.25% | 888 |
 | `cFEStateNetConfig::onDestroyScreen` | Matching | 91.67% | 48 |
 | `cFEStateAuthDNAS::handleEvent(int, void *)` | Matching | 91.67% | 48 |
 | `cFEStateAuthDNASError::handleEvent(int, void *)` | Matching | 91.67% | 48 |
@@ -31497,7 +31497,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmessenger`
 
-54 matching, 3 partial, 1 not started (58 total)
+56 matching, 1 partial, 1 not started (58 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31516,6 +31516,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetMessenger::func_001A6E70` | Matching | 99.88% | 256 |
 | `cFEStateReadMessagePopup::~cFEStateReadMessagePopup(void)` | Matching | 99.86% | 296 |
 | `cFEStateNetMessenger::func_001A8E40(int, void *)` | Matching | 99.86% | 280 |
+| `cFEStateNetMessenger::func_001A6978` | Matching | 99.85% | 712 |
 | `cFEStateNetMessenger::func_001A4750` | Matching | 99.83% | 192 |
 | `cFEStateReadMessagePopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.80% | 344 |
 | `cFEStateNetMessenger::func_001A63C8(int, int)` | Matching | 99.80% | 592 |
@@ -31541,9 +31542,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetMessenger::func_001A52B0` | Matching | 98.74% | 416 |
 | `cFEStateNetMessenger::func_001A4B20(cUIState *, unsigned int)` | Matching | 98.72% | 312 |
 | `func_001A83D8(cUITextScroll*, int, int, int, int, int, int, int)` | Matching | 98.65% | 296 |
+| `cFEStateNetMessenger::func_001A4E28(tUnknownUserReply *)` | Matching | 98.46% | 392 |
 | `cFEStateReadMessagePopup::func_001A7DD8(cPrivateMessage const *)` | Matching | 98.44% | 256 |
-| `cFEStateNetMessenger::func_001A6978` | Partial | 98.37% | 712 |
-| `cFEStateNetMessenger::func_001A4E28(tUnknownUserReply *)` | Partial | 98.23% | 392 |
 | `cFEStateNetMessenger::~cFEStateNetMessenger(void)` | Matching | 97.80% | 200 |
 | `cFEStateNetMessenger::func_001A4670(int)` | Matching | 97.77% | 208 |
 | `cFEStateNetMessenger::func_001A5FB8(int)` | Matching | 97.61% | 184 |
@@ -36353,13 +36353,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `llSFIOMakeSearchName` | Matching | 96.67% | 120 |
 | `llSFIOGetSignatureMethod` | Matching | 91.67% | 48 |
 | `llSFIOValidateSystemData` | Matching | 75.00% | 16 |
-| `llSFIOProcessDelete` | Partial | 69.06% | 1064 |
+| `llSFIOProcessDelete` | Partial | 72.46% | 1064 |
+| `llSFIOProcessCreate` | Partial | 64.85% | 1368 |
 | `llSFIOCalculateSaveSize` | Partial | 62.50% | 72 |
-| `llSFIOProcessCreate` | Partial | 62.34% | 1368 |
 
 ### `sharedfileio/sharedfileio`
 
-17 matching, 31 partial, 0 not started (48 total)
+38 matching, 10 partial, 0 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36367,47 +36367,47 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_SFIOValidateNoAction` | Matching | 100.00% | 8 |
 | `_SFIOProcessNoAction` | Matching | 100.00% | 8 |
 | `SFIOGetStorageMediaInfo` | Matching | 99.98% | 176 |
+| `_SFIOValidateSeekReadWrite` | Matching | 99.97% | 136 |
+| `_SFIOValidateOpen` | Matching | 99.96% | 104 |
+| `_SFIOValidateFlush` | Matching | 99.96% | 96 |
+| `_SFIOValidateClose` | Matching | 99.96% | 96 |
+| `_SFIOValidateCreate` | Matching | 99.95% | 80 |
+| `_SFIOValidateDestroy` | Matching | 99.95% | 80 |
+| `_SFIOValidateFind` | Matching | 99.94% | 72 |
+| `_SFIOValidateSetAttr` | Matching | 99.94% | 72 |
+| `_SFIOValidateUnMount` | Matching | 99.94% | 64 |
+| `_SFIOValidateMount` | Matching | 99.93% | 56 |
+| `_SFIOValidateGetFreeSpace` | Matching | 99.93% | 56 |
+| `_SFIOValidateGetFreeEntry` | Matching | 99.93% | 56 |
 | `SFIOShutdown` | Matching | 99.89% | 184 |
 | `SFIOSetLastError` | Matching | 99.88% | 32 |
+| `SFIOCreateStart` | Matching | 99.86% | 416 |
 | `SFIOProcess` | Matching | 98.90% | 400 |
+| `SFIODeleteStart` | Matching | 98.80% | 384 |
+| `SFIOOpenStart` | Matching | 98.80% | 384 |
+| `SFIOReadStart` | Matching | 98.69% | 320 |
+| `SFIOWriteStart` | Matching | 98.69% | 320 |
 | `SFIOSetSystemData` | Matching | 98.58% | 288 |
-| `SFIOReadStart` | Partial | 98.50% | 320 |
-| `SFIOWriteStart` | Partial | 98.50% | 320 |
 | `SFIOCloseStart` | Matching | 98.47% | 272 |
 | `SFIOGetDeviceInformation` | Matching | 96.43% | 112 |
-| `SFIODeleteStart` | Partial | 95.29% | 384 |
-| `SFIOOpenStart` | Partial | 95.29% | 384 |
+| `_SFIOValidateDelete` | Matching | 96.12% | 104 |
 | `SFIOShiftJISToString` | Partial | 94.75% | 440 |
+| `SFIORecoverFlushStart` | Matching | 94.33% | 72 |
+| `SFIORecoverCloseStart` | Matching | 94.33% | 72 |
+| `SFIORecoverUnMountStart` | Matching | 94.33% | 72 |
 | `SFIOInit` | Partial | 93.19% | 792 |
 | `SFIOGetLastDevice` | Matching | 92.86% | 56 |
-| `SFIORecoverUnMountStart` | Partial | 91.61% | 72 |
 | `SFIOStringToShiftJIS` | Partial | 91.47% | 368 |
-| `_SFIOValidateSeekReadWrite` | Partial | 88.94% | 136 |
 | `SFIOValidateFilename` | Matching | 87.50% | 32 |
 | `SFIOCalculateSaveSize` | Matching | 87.50% | 32 |
 | `SFIOGetSignatureMethod` | Matching | 87.50% | 32 |
 | `SFIOGetReservedSize` | Matching | 87.50% | 32 |
-| `_SFIOValidateDelete` | Partial | 87.08% | 104 |
-| `_SFIOValidateOpen` | Partial | 85.54% | 104 |
-| `_SFIOValidateGetFreeSpace` | Partial | 84.93% | 56 |
-| `_SFIOValidateFlush` | Partial | 84.33% | 96 |
-| `_SFIOValidateClose` | Partial | 84.33% | 96 |
-| `SFIORecoverFlushStart` | Partial | 83.89% | 72 |
-| `SFIORecoverCloseStart` | Partial | 83.89% | 72 |
 | `_SFIOProcessRecover` | Partial | 83.69% | 216 |
-| `SFIOCreateStart` | Partial | 83.50% | 416 |
-| `_SFIOValidateCreate` | Partial | 81.20% | 80 |
-| `_SFIOValidateDestroy` | Partial | 81.20% | 80 |
-| `_SFIOValidateFind` | Partial | 79.11% | 72 |
-| `_SFIOValidateSetAttr` | Partial | 79.11% | 72 |
-| `SFIOSeekStart` | Partial | 79.04% | 376 |
+| `SFIOSeekStart` | Partial | 78.99% | 376 |
 | `SFIOGetNumDevices` | Partial | 77.86% | 56 |
-| `_SFIOValidateUnMount` | Partial | 76.50% | 64 |
 | `SFIOGetLastError` | Matching | 74.75% | 16 |
 | `SFIOIsInitialized` | Matching | 74.75% | 16 |
-| `_SFIOValidateMount` | Partial | 73.14% | 56 |
-| `_SFIOValidateGetFreeEntry` | Partial | 73.14% | 56 |
-| `_SFIOProcessOpen` | Partial | 66.53% | 704 |
+| `_SFIOProcessOpen` | Partial | 66.56% | 704 |
 | `_SFIOProcessClose` | Partial | 62.30% | 320 |
 | `_SFIOProcessSeekReadWrite` | Partial | 61.61% | 248 |
 | `SFIOGetNextDevice` | Partial | 0.00% | 248 |

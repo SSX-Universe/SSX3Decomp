@@ -425,30 +425,26 @@ void cRider::initAlways()
         setControlState(CS_NaturalAir);
         RiderMetrix->evTakeoff(false, false);
     } else if (newRace->getGameMode() == 4 || newRace->getGameMode() == 5 || newRace->getGameMode() == 6) {
-        int startIndex;
-        tPathStartType startType;
         switch (newRace->getLocation()->locationID) {
         case 17:
         case 18:
         case 19:
         case 20:
         case 21:
-            startIndex = 0;
-            startType = static_cast<tPathStartType>(2);
+            putAtStartpoint(0, static_cast<tPathStartType>(2));
+            cleanupAfterPutAt(false);
             break;
         case 14:
         case 15:
         case 16:
-            startIndex = AIIndex;
-            startType = static_cast<tPathStartType>(1);
+            putAtStartpoint(AIIndex, static_cast<tPathStartType>(1));
+            cleanupAfterPutAt(false);
             break;
         default:
-            startIndex = 1;
-            startType = static_cast<tPathStartType>(2);
+            putAtStartpoint(1, static_cast<tPathStartType>(2));
+            cleanupAfterPutAt(false);
             break;
         }
-        putAtStartpoint(startIndex, startType);
-        cleanupAfterPutAt(false);
     } else {
         setMotionState(MS_Static);
         setControlState(CS_Gate);

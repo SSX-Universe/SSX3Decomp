@@ -924,7 +924,7 @@ void cFEStateNetMessenger::func_001A6978()
         }
         int shown = 0;
         int row;
-        for (row = 0; offset < Unknown6E4.size();) {
+        for (row = 0; row < 15 && offset < Unknown6E4.size(); row++, offset++) {
             cBXString* name = Unknown6E4[offset];
             int index = BuddyMan::func_unknownInstance()->func_002624F8(name);
             if (index < 0) {
@@ -934,11 +934,6 @@ void cFEStateNetMessenger::func_001A6978()
                 func_001A71B0(row, BuddyMan::func_unknownInstance()->func_002625C8(index), index);
                 func_001A66A8(row, false);
             }
-            row++;
-            if (row >= 15) {
-                break;
-            }
-            offset++;
         }
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("playerMenu")));
         if (menu) {

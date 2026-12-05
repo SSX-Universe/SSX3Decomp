@@ -21,21 +21,21 @@ typedef struct SFIOSaveInfoT {
 typedef struct SFIOCallbacksT {
     unsigned short devices; // 0x00: bit n set when device n (port * 4 + slot) may be used
     short unk02;
-    int (*find)(const char* name, int device);                                  // 0x04
-    int (*freeSpace)(int device);                                               // 0x08
-    int (*freeEntry)(int device);                                               // 0x0C
-    int (*mount)(int device);                                                   // 0x10
-    int (*unMount)(int device);                                                 // 0x14
-    int (*open)(const char* dir, const char* name, int device, unsigned int mode); // 0x18
-    int (*close)(int handle);                                                   // 0x1C
-    int (*create)(const char* dir, unsigned int size, int device);             // 0x20
-    int (*remove)(const char* dir, const char* name, int device);              // 0x24
-    int (*destroy)(const char* dir, int device);                               // 0x28
-    int (*read)(int handle, void* data, unsigned int size);                    // 0x2C
-    int (*write)(int handle, const void* data, unsigned int size);             // 0x30
-    int (*seek)(int handle, int offset, int whence);                           // 0x34
-    int (*flush)(int handle);                                                   // 0x38
-    int (*setAttr)(int handle, unsigned int attr);                             // 0x3C
+    void (*find)(const char* name, int device);                                  // 0x04
+    void (*freeSpace)(int device);                                               // 0x08
+    void (*freeEntry)(int device);                                               // 0x0C
+    void (*mount)(int device);                                                   // 0x10
+    void (*unMount)(int device);                                                 // 0x14
+    void (*open)(const char* dir, const char* name, int device, unsigned int mode); // 0x18
+    void (*close)(int handle);                                                   // 0x1C
+    void (*create)(const char* dir, unsigned int size, int device);             // 0x20
+    void (*remove)(const char* dir, const char* name, int device);              // 0x24
+    void (*destroy)(const char* dir, int device);                               // 0x28
+    void (*read)(int handle, void* data, unsigned int size);                    // 0x2C
+    void (*write)(int handle, const void* data, unsigned int size);             // 0x30
+    void (*seek)(int handle, int offset, int whence);                           // 0x34
+    void (*flush)(int handle);                                                   // 0x38
+    void (*setAttr)(int handle, unsigned int attr);                             // 0x3C
     int (*process)(int* action, int* result);                                  // 0x40
     char* (*getFile)(char* name);                                               // 0x44
     int (**processFuncs)(int error, int* state, unsigned int* size); // 0x48: _SFIOProcessFuncs, by SFIOStateT state
@@ -67,21 +67,21 @@ typedef struct SFIOStateT {
 
 // The game's callbacks as SFIOInit takes them (it copies them into SFIOCallbacksT from find on).
 typedef struct SFIOGameCallbacksT {
-    int (*find)(const char* name, int device);
-    int (*freeSpace)(int device);
-    int (*freeEntry)(int device);
-    int (*mount)(int device);
-    int (*unMount)(int device);
-    int (*open)(const char* dir, const char* name, int device, unsigned int mode);
-    int (*close)(int handle);
-    int (*create)(const char* dir, unsigned int size, int device);
-    int (*remove)(const char* dir, const char* name, int device);
-    int (*destroy)(const char* dir, int device);
-    int (*read)(int handle, void* data, unsigned int size);
-    int (*write)(int handle, const void* data, unsigned int size);
-    int (*seek)(int handle, int offset, int whence);
-    int (*flush)(int handle);
-    int (*setAttr)(int handle, unsigned int attr);
+    void (*find)(const char* name, int device);
+    void (*freeSpace)(int device);
+    void (*freeEntry)(int device);
+    void (*mount)(int device);
+    void (*unMount)(int device);
+    void (*open)(const char* dir, const char* name, int device, unsigned int mode);
+    void (*close)(int handle);
+    void (*create)(const char* dir, unsigned int size, int device);
+    void (*remove)(const char* dir, const char* name, int device);
+    void (*destroy)(const char* dir, int device);
+    void (*read)(int handle, void* data, unsigned int size);
+    void (*write)(int handle, const void* data, unsigned int size);
+    void (*seek)(int handle, int offset, int whence);
+    void (*flush)(int handle);
+    void (*setAttr)(int handle, unsigned int attr);
     int (*process)(int* action, int* result);
     char* (*getFile)(char* name);
 } SFIOGameCallbacksT;

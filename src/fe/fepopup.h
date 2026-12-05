@@ -91,8 +91,8 @@ public:
     }
     void setPopupMessage(const unsigned short* text)
     {
-        mtMessage.eType = ePopupStringType_Unicode;
         mtMessage.Data = reinterpret_cast<int>(text);
+        mtMessage.eType = ePopupStringType_Unicode;
     }
     void setPopupMessage(unsigned int stringID)
     {

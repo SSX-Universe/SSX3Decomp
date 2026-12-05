@@ -98,48 +98,36 @@ int SFIOGetLastError(void)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIORecoverFlushStart);
 #ifdef SKIP_ASM
-// 83.9%: scheduling only, see docs/problematic_functions.md
 int SFIORecoverFlushStart(const SFIOFileT* file, int* started)
 {
-    int (*flush)(int);
-
     *started = 1;
     _SFIOState->state = 11;
     _SFIOState->action = 0x18;
-    flush = _SFIOCallbacks->flush;
-    flush(_SFIOState->file.handle);
+    _SFIOCallbacks->flush(_SFIOState->file.handle);
     return 0;
 }
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIORecoverCloseStart);
 #ifdef SKIP_ASM
-// 83.9%: scheduling only, see docs/problematic_functions.md
 int SFIORecoverCloseStart(const SFIOFileT* file, int* started)
 {
-    int (*close)(int);
-
     *started = 1;
     _SFIOState->state = 12;
     _SFIOState->action = 0x19;
-    close = _SFIOCallbacks->close;
-    close(_SFIOState->file.handle);
+    _SFIOCallbacks->close(_SFIOState->file.handle);
     return 0;
 }
 #endif
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIORecoverUnMountStart);
 #ifdef SKIP_ASM
-// 91.6%: scheduling only, see docs/problematic_functions.md
 int SFIORecoverUnMountStart(int device, int* started)
 {
-    int (*unMount)(int);
-
     *started = 1;
-    _SFIOState->action = 0x1A;
     _SFIOState->state = 13;
-    unMount = _SFIOCallbacks->unMount;
-    unMount(device);
+    _SFIOState->action = 0x1A;
+    _SFIOCallbacks->unMount(device);
     return 0;
 }
 #endif
@@ -160,10 +148,10 @@ int _SFIOValidateMount(int error)
     if (_SFIOState->action != 1) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 0x11) {
-        return error;
+    if (error != 0 && error != 3 && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -175,10 +163,10 @@ int _SFIOValidateFind(int error)
     if (_SFIOState->action != 2) {
         return 0x12;
     }
-    if (error == 0 || error == 4 || error == 3 || error == 9 || error == 0x11) {
-        return error;
+    if (error != 0 && error != 4 && error != 3 && error != 9 && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -190,10 +178,10 @@ int _SFIOValidateSeekReadWrite(int error)
     if (_SFIOState->action != 0x1B && _SFIOState->action != 0x1D && _SFIOState->action != 0x1C && _SFIOState->action != 7 && _SFIOState->action != 0xB && _SFIOState->action != 0x18) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0xE || error == 0xD || error == 0x11 || error == 0xA) {
-        return error;
+    if (error != 0 && error != 3 && error != 4 && error != 9 && error != 0xE && error != 0xD && error != 0x11 && error != 0xA) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -204,10 +192,10 @@ int _SFIOValidateFlush(int error)
     if (_SFIOState->action != 0x18 && _SFIOState->action != 8 && _SFIOState->action != 0xC && _SFIOState->action != 0x10) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0x11) {
-        return error;
+    if (error != 0 && error != 3 && error != 4 && error != 9 && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -219,10 +207,10 @@ int _SFIOValidateClose(int error)
     if (_SFIOState->action != 0x19 && _SFIOState->action != 9 && _SFIOState->action != 0xD && _SFIOState->action != 0x11) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0x11) {
-        return error;
+    if (error != 0 && error != 3 && error != 4 && error != 9 && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -234,10 +222,10 @@ int _SFIOValidateUnMount(int error)
     if (_SFIOState->action != 0x1A) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 9 || error == 0x11) {
-        return error;
+    if (error != 0 && error != 3 && error != 9 && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -248,10 +236,10 @@ int _SFIOValidateCreate(int error)
     if (_SFIOState->action != 5) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 9 || error == 0xe || error == 8 || error == 0x11) {
-        return error;
+    if (error != 0 && error != 3 && error != 9 && error != 0xe && error != 8 && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -262,10 +250,10 @@ int _SFIOValidateOpen(int error)
     if (_SFIOState->action != 0x16 && _SFIOState->action != 6 && _SFIOState->action != 0xE && _SFIOState->action != 0xA) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0xd || error == 0x11) {
-        return error;
+    if (error != 0 && error != 3 && error != 4 && error != 9 && error != 0xd && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -276,10 +264,10 @@ int _SFIOValidateDelete(int error)
     if (_SFIOState->action != 0x13 && _SFIOState->action != 0x14 && _SFIOState->action != 0x15) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0xd || error == 6 || error == 5 || error == 0x11) {
-        return error;
+    if (error != 0 && error != 3 && error != 4 && error != 9 && error != 0xd && error != 6 && error != 5 && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -290,10 +278,10 @@ int _SFIOValidateDestroy(int error)
     if (_SFIOState->action != 0x12) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0xd || error == 0x11) {
-        return error;
+    if (error != 0 && error != 3 && error != 4 && error != 9 && error != 0xd && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -302,15 +290,13 @@ INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOValidateGetFreeSpace);
 // 84.9%: scheduling only, see docs/problematic_functions.md
 int _SFIOValidateGetFreeSpace(int error)
 {
-    int result = 0x12;
-
-    if (_SFIOState->action == 3) {
-        result = 0x10;
-        if (error == 0 || error == 3 || error == 0x11) {
-            result = error;
-        }
+    if (_SFIOState->action != 3) {
+        return 0x12;
     }
-    return result;
+    if (error != 0 && error != 3 && error != 0x11) {
+        return 0x10;
+    }
+    return error;
 }
 #endif
 
@@ -322,10 +308,10 @@ int _SFIOValidateGetFreeEntry(int error)
     if (_SFIOState->action != 4) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 0x11) {
-        return error;
+    if (error != 0 && error != 3 && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -336,10 +322,10 @@ int _SFIOValidateSetAttr(int error)
     if (_SFIOState->action != 0x17) {
         return 0x12;
     }
-    if (error == 0 || error == 3 || error == 4 || error == 9 || error == 0x11) {
-        return error;
+    if (error != 0 && error != 3 && error != 4 && error != 9 && error != 0x11) {
+        return 0x10;
     }
-    return 0x10;
+    return error;
 }
 #endif
 
@@ -715,12 +701,8 @@ int SFIOGetStorageMediaInfo(SFIOFileT* info)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIODeleteStart);
 #ifdef SKIP_ASM
-// 95.3%: register allocation and store placement differ, see docs/problematic_functions.md
 int SFIODeleteStart(const char* name, int device, int selection)
 {
-    int found;
-    int state;
-
     if (!SFIOIsInitialized()) {
         return 2;
     }
@@ -739,20 +721,19 @@ int SFIODeleteStart(const char* name, int device, int selection)
     memset(&_SFIOState->file, 0, sizeof(SFIOFileT));
     if (device == -1) {
         if (SFIOGetNumDevices(_SFIOCallbacks->devices) == 1) {
-            found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
-            state = 5;
+            _SFIOState->file.device = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+            _SFIOState->state = 5;
         } else {
             if (selection == 0) {
-                found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+                _SFIOState->file.device = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+                _SFIOState->state = 2;
             } else if (selection == 1) {
-                found = SFIOGetLastDevice(_SFIOCallbacks->devices);
+                _SFIOState->file.device = SFIOGetLastDevice(_SFIOCallbacks->devices);
+                _SFIOState->state = 2;
             } else {
                 return 12;
             }
-            state = 2;
         }
-        _SFIOState->file.device = found;
-        _SFIOState->state = state;
     } else {
         _SFIOState->file.device = device;
         _SFIOState->state = 5;
@@ -769,12 +750,8 @@ int SFIODeleteStart(const char* name, int device, int selection)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOCreateStart);
 #ifdef SKIP_ASM
-// 83.5%: register allocation and store placement differ, see docs/problematic_functions.md
 int SFIOCreateStart(const char* name, int device, int selection)
 {
-    int found;
-    int state;
-
     if (!SFIOIsInitialized()) {
         return 2;
     }
@@ -796,20 +773,19 @@ int SFIOCreateStart(const char* name, int device, int selection)
     memset(&_SFIOState->file, 0, sizeof(SFIOFileT));
     if (device == -1) {
         if (SFIOGetNumDevices(_SFIOCallbacks->devices) == 1) {
-            found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
-            state = 4;
+            _SFIOState->file.device = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+            _SFIOState->state = 4;
         } else {
             if (selection == 0) {
-                found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+                _SFIOState->file.device = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+                _SFIOState->state = 1;
             } else if (selection == 1) {
-                found = SFIOGetLastDevice(_SFIOCallbacks->devices);
+                _SFIOState->file.device = SFIOGetLastDevice(_SFIOCallbacks->devices);
+                _SFIOState->state = 1;
             } else {
                 return 12;
             }
-            state = 1;
         }
-        _SFIOState->file.device = found;
-        _SFIOState->state = state;
     } else {
         _SFIOState->file.device = device;
         _SFIOState->state = 4;
@@ -826,12 +802,8 @@ int SFIOCreateStart(const char* name, int device, int selection)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOOpenStart);
 #ifdef SKIP_ASM
-// 95.3%: register allocation and store placement differ, see docs/problematic_functions.md
 int SFIOOpenStart(const char* name, int device, int selection)
 {
-    int found;
-    int state;
-
     if (!SFIOIsInitialized()) {
         return 2;
     }
@@ -850,20 +822,19 @@ int SFIOOpenStart(const char* name, int device, int selection)
     memset(&_SFIOState->file, 0, sizeof(SFIOFileT));
     if (device == -1) {
         if (SFIOGetNumDevices(_SFIOCallbacks->devices) == 1) {
-            found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
-            state = 6;
+            _SFIOState->file.device = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+            _SFIOState->state = 6;
         } else {
             if (selection == 0) {
-                found = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+                _SFIOState->file.device = SFIOGetFirstDevice(_SFIOCallbacks->devices);
+                _SFIOState->state = 3;
             } else if (selection == 1) {
-                found = SFIOGetLastDevice(_SFIOCallbacks->devices);
+                _SFIOState->file.device = SFIOGetLastDevice(_SFIOCallbacks->devices);
+                _SFIOState->state = 3;
             } else {
                 return 12;
             }
-            state = 3;
         }
-        _SFIOState->file.device = found;
-        _SFIOState->state = state;
     } else {
         _SFIOState->file.device = device;
         _SFIOState->state = 6;
@@ -931,7 +902,6 @@ int SFIOSeekStart(const SFIOFileT* file, int offset, int whence)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOReadStart);
 #ifdef SKIP_ASM
-// 98.5%: one register differs, see docs/problematic_functions.md
 int SFIOReadStart(const SFIOFileT* file, void* data, unsigned int size)
 {
     if (!SFIOIsInitialized()) {
@@ -955,7 +925,6 @@ int SFIOReadStart(const SFIOFileT* file, void* data, unsigned int size)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOWriteStart);
 #ifdef SKIP_ASM
-// 98.5%: one register differs, see docs/problematic_functions.md
 int SFIOWriteStart(const SFIOFileT* file, const void* data, unsigned int size)
 {
     if (!SFIOIsInitialized()) {
