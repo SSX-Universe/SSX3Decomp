@@ -28839,7 +28839,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::doBump(tCollideInfo const &, bool)` | Matching | 99.47% | 816 |
 | `cRider::isRailLandSuccess(tIntersectInfo &)` | Matching | 99.15% | 480 |
 | `cRider::isRailBoardIntersect(t4Vector const &, t4Vector const &)` | Partial | 98.18% | 912 |
-| `cRider::checkRailBodyCollisions` | Partial | 97.42% | 1536 |
+| `cRider::checkRailBodyCollisions` | Partial | 97.84% | 1536 |
 | `cRider::checkHandplantCollisions(bool)` | Partial | 97.34% | 784 |
 | `cRider::moveFromCollision(t4Vector const &)` | Matching | 96.67% | 120 |
 | `cRider::isIntersecting(tInstanceRecord *) const` | Matching | 95.45% | 88 |
@@ -30518,11 +30518,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::setupHalfPipeCam(cChaseSetup &)` | Matching | 98.84% | 352 |
 | `cLookAtChaseAlgorithm::cLookAtChaseAlgorithm(void)` | Matching | 98.46% | 320 |
 | `cLookAtChaseAlgorithm::setupInitialCamDir(float, float)` | Matching | 98.33% | 240 |
+| `cLookAtChaseAlgorithm::updateDropWithSpeed(cChaseSetup const &, float, float, float, float, float)` | Partial | 98.20% | 320 |
 | `func_001673F8` | Partial | 97.93% | 2448 |
 | `cLookAtChaseAlgorithm::updateCamTargetLate(cChaseSetup const &, float, float, float, float, float)` | Partial | 97.90% | 232 |
 | `cLookAtChaseAlgorithm::updateAlgorithm(bool)` | Matching | 96.67% | 120 |
 | `cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 96.67% | 120 |
-| `cLookAtChaseAlgorithm::updateDropWithSpeed(cChaseSetup const &, float, float, float, float, float)` | Partial | 96.20% | 320 |
 | `cLookAtChaseAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
 | `func_001673B8(void*, ...)` | Matching | 93.75% | 64 |
 | `cLookAtChaseAlgorithm::updateDebugCam` | Matching | 87.50% | 32 |
