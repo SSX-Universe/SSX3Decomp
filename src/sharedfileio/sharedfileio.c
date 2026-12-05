@@ -565,67 +565,64 @@ int SFIOIsInitialized(void)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOInit);
 #ifdef SKIP_ASM
-// 93.2%: saved registers assigned differently, see docs/problematic_functions.md
 int SFIOInit(const int* devices, const SFIOGameCallbacksT* callbacks, void* context)
 {
     unsigned char count = 0;
     signed char i;
-    int device;
+    const int* list;
 
     if (SFIOIsInitialized()) {
         return 1;
     }
-    if (devices == 0 || devices[0] == -1 || callbacks == 0
-        || callbacks->find == 0
-        || callbacks->freeSpace == 0
-        || callbacks->freeEntry == 0
-        || callbacks->mount == 0
-        || callbacks->unMount == 0
-        || callbacks->open == 0
-        || callbacks->close == 0
-        || callbacks->create == 0
-        || callbacks->remove == 0
-        || callbacks->destroy == 0
-        || callbacks->read == 0
-        || callbacks->write == 0
-        || callbacks->seek == 0
-        || callbacks->flush == 0
-        || callbacks->setAttr == 0
-        || callbacks->process == 0 || callbacks->getFile == 0) {
+    if (devices == 0) {
         return 12;
     }
-    if (_SFIOCallbacks != 0) {
-        return 1;
-    }
-    if (_SFIOState != 0) {
-        return 1;
-    }
-    _SFIOCallbacks = (SFIOCallbacksT*)TibExtMemAlloc(context, sizeof(SFIOCallbacksT), 4);
-    if (_SFIOCallbacks == 0) {
-        return 7;
-    }
-    _SFIOState = (SFIOStateT*)TibExtMemAlloc(context, sizeof(SFIOStateT), 4);
-    if (_SFIOState == 0) {
-        return 7;
+    if (devices[0] != -1 && callbacks != 0
+        && callbacks->find != 0
+        && callbacks->freeSpace != 0
+        && callbacks->freeEntry != 0
+        && callbacks->mount != 0
+        && callbacks->unMount != 0
+        && callbacks->open != 0
+        && callbacks->close != 0
+        && callbacks->create != 0
+        && callbacks->remove != 0
+        && callbacks->destroy != 0
+        && callbacks->read != 0
+        && callbacks->write != 0
+        && callbacks->seek != 0
+        && callbacks->flush != 0
+        && callbacks->setAttr != 0
+        && callbacks->process != 0 && callbacks->getFile != 0) {
+        if (_SFIOCallbacks != 0 || _SFIOState != 0) {
+            return 1;
+        }
+        _SFIOCallbacks = (SFIOCallbacksT*)TibExtMemAlloc(context, sizeof(SFIOCallbacksT), 4);
+        if (_SFIOCallbacks == 0
+            || (_SFIOState = (SFIOStateT*)TibExtMemAlloc(context, sizeof(SFIOStateT), 4)) == 0) {
+            return 7;
+        }
+    } else {
+        return 12;
     }
     _SFIOCallbacks->context = context;
     _SFIOCallbacks->devices = 0;
-    while (*devices != -1) {
-        device = *devices;
-        if ((unsigned int)device >= 8 && device != 9) {
+    list = devices;
+    while (*list != -1) {
+        if ((*list < 0 || *list >= 8) && *list != 9) {
             return 9;
         }
         if (count == 8) {
             return 12;
         }
-        if (device == 9) {
+        if (*list == 9) {
             for (i = 0; i < 8; i++) {
                 _SFIOCallbacks->devices |= 1 << i;
             }
         } else {
-            _SFIOCallbacks->devices |= 1 << device;
+            _SFIOCallbacks->devices |= 1 << (unsigned short)*list;
         }
-        devices++;
+        list++;
         count++;
     }
     _SFIOCallbacks->find = callbacks->find;
@@ -888,13 +885,13 @@ int SFIOSeekStart(const SFIOFileT* file, int offset, int whence)
     _SFIOState->action = 27;
     SFIOSetLastError(0);
     _SFIOState->file = *file;
-    if (whence != 0) {
-        _SFIOState->unk70 = offset;
-        _SFIOCallbacks->seek(_SFIOState->file.handle, offset, whence);
-    } else {
+    if (whence == 0) {
         // seek from the start: skip the reserved header
         _SFIOState->unk70 = offset + SFIOGetReservedSize();
         _SFIOCallbacks->seek(_SFIOState->file.handle, offset + SFIOGetReservedSize(), 0);
+    } else {
+        _SFIOState->unk70 = offset;
+        _SFIOCallbacks->seek(_SFIOState->file.handle, offset, whence);
     }
     return 0;
 }

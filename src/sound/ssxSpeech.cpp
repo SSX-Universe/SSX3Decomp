@@ -672,18 +672,18 @@ int cSSXAudio::func_002A1028(int value)
     cSpeechSys* speech = GetSpeechSys();
     int stream = speech->func_002B1220(0);
     int handle = GetStreamSys()->func_002AB150(stream);
-    if (handle >= 0) {
-        cBankMonitorInstance* instance = GetStreamSys()->BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
-        if (!instance) {
-            return 0;
-        }
-        if ((int)instance->mPtr == value) {
-            func_002B11B0(speech, 0);
-            return 1;
-        }
+    if (handle < 0) {
+        return 1;
+    }
+    cBankMonitorInstance* instance = GetStreamSys()->BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
+    if (!instance) {
         return 0;
     }
-    return 1;
+    if ((int)instance->mPtr == value) {
+        func_002B11B0(speech, 0);
+        return 1;
+    }
+    return 0;
 }
 #endif
 

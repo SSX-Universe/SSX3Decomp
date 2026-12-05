@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,093 | 66.81% |
-| Partial | 385 | 2.55% |
+| Matching | 10,096 | 66.83% |
+| Partial | 382 | 2.53% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,792,760 of 3,333,236 bytes (53.78%).
+Code matched: 1,794,080 of 3,333,236 bytes (53.82%).
 
 ## Per-file summary
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 114 | 5 | 0 | 119 |
 | `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
-| `sound/ssxSpeech` | 100 | 2 | 0 | 102 |
+| `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 100 | 1 | 0 | 101 |
 | `ai/rider` | 89 | 8 | 9 | 106 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
@@ -73,7 +73,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `render/bxps2tex` | 44 | 4 | 1 | 49 |
-| `sharedfileio/sharedfileio` | 38 | 10 | 0 | 48 |
+| `sharedfileio/sharedfileio` | 40 | 8 | 0 | 48 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -36359,7 +36359,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/sharedfileio`
 
-38 matching, 10 partial, 0 not started (48 total)
+40 matching, 8 partial, 0 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36371,6 +36371,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_SFIOValidateOpen` | Matching | 99.96% | 104 |
 | `_SFIOValidateFlush` | Matching | 99.96% | 96 |
 | `_SFIOValidateClose` | Matching | 99.96% | 96 |
+| `SFIOInit` | Matching | 99.95% | 792 |
 | `_SFIOValidateCreate` | Matching | 99.95% | 80 |
 | `_SFIOValidateDestroy` | Matching | 99.95% | 80 |
 | `_SFIOValidateFind` | Matching | 99.94% | 72 |
@@ -36383,6 +36384,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOSetLastError` | Matching | 99.88% | 32 |
 | `SFIOCreateStart` | Matching | 99.86% | 416 |
 | `SFIOProcess` | Matching | 98.90% | 400 |
+| `SFIOSeekStart` | Matching | 98.87% | 376 |
 | `SFIODeleteStart` | Matching | 98.80% | 384 |
 | `SFIOOpenStart` | Matching | 98.80% | 384 |
 | `SFIOReadStart` | Matching | 98.69% | 320 |
@@ -36395,7 +36397,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIORecoverFlushStart` | Matching | 94.33% | 72 |
 | `SFIORecoverCloseStart` | Matching | 94.33% | 72 |
 | `SFIORecoverUnMountStart` | Matching | 94.33% | 72 |
-| `SFIOInit` | Partial | 93.19% | 792 |
 | `SFIOGetLastDevice` | Matching | 92.86% | 56 |
 | `SFIOStringToShiftJIS` | Partial | 91.47% | 368 |
 | `SFIOValidateFilename` | Matching | 87.50% | 32 |
@@ -36403,7 +36404,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOGetSignatureMethod` | Matching | 87.50% | 32 |
 | `SFIOGetReservedSize` | Matching | 87.50% | 32 |
 | `_SFIOProcessRecover` | Partial | 83.69% | 216 |
-| `SFIOSeekStart` | Partial | 78.99% | 376 |
 | `SFIOGetNumDevices` | Partial | 77.86% | 56 |
 | `SFIOGetLastError` | Matching | 74.75% | 16 |
 | `SFIOIsInitialized` | Matching | 74.75% | 16 |
@@ -37359,7 +37359,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSpeech`
 
-100 matching, 2 partial, 0 not started (102 total)
+101 matching, 1 partial, 0 not started (102 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37367,6 +37367,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_0029F198` | Matching | 100.00% | 280 |
 | `func_0029F2B0(int, int)` | Matching | 100.00% | 128 |
 | `cSSXAudio::func_0029F5E0` | Matching | 100.00% | 64 |
+| `cSSXAudio::func_002A1028(int)` | Matching | 100.00% | 152 |
 | `cSSXAudio::func_002A10C0(int)` | Matching | 100.00% | 120 |
 | `cSSXAudio::func_002A1820(cRider *, cRider *)` | Matching | 100.00% | 440 |
 | `cSSXAudio::func_002A1B58(int, cRider *)` | Matching | 100.00% | 48 |
@@ -37435,7 +37436,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A2B88` | Matching | 97.60% | 168 |
 | `cSSXAudio::func_002A32B0` | Matching | 97.60% | 168 |
 | `cSSXAudio::func_002A3358` | Matching | 97.60% | 168 |
-| `cSSXAudio::func_002A1028(int)` | Partial | 97.08% | 152 |
 | `cSSXAudio::func_002A27D8` | Matching | 97.03% | 136 |
 | `cSSXAudio::func_0029F378(cRider *)` | Matching | 96.88% | 128 |
 | `cSSXAudio::func_002A1388(cMonitorInstance *)` | Matching | 96.67% | 120 |
