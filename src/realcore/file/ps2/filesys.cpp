@@ -278,6 +278,33 @@ int FILESYS_open(const char* name, int mode, int priority, void* userdata)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_close);
+#ifdef SKIP_ASM
+FILEOPERATION_def* reserveop();
+// Reports a failed operation (PSP name and signature).
+void iFILE_perror(FILEOPERATION_def* fop);
+
+// Queues a close. Closing an added big file's own handle fails with error 3 (FILESYS_delbig closes it).
+int FILESYS_close(int handle, int priority, void* userdata)
+{
+    FILEOPERATION_def* fop = reserveop();
+    FILEBIG_def* big = D_00519AB0.Unknown34;
+    fop->op.sep.type = FOPTYPE_close;
+    fop->priority = priority;
+    fop->userdata = userdata;
+    fop->handle = (HANDLE_def*)handle;
+    while (big != 0) {
+        if (big->handle == (HANDLE_def*)handle) {
+            // The PSP build reports this with REAL_abortmessage first.
+            fop->error = 3;
+            iFILE_perror(fop);
+            break;
+        }
+        big = big->next;
+    }
+    iFILESYS_ExecCommand(fop);
+    return fop->op.id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_read);
 
