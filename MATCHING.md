@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,024 | 66.35% |
-| Partial | 445 | 2.95% |
-| Not started | 4,638 | 30.70% |
-| **Total** | **15,107** | |
+| Matching | 10,025 | 66.36% |
+| Partial | 446 | 2.95% |
+| Not started | 4,635 | 30.68% |
+| **Total** | **15,106** | |
 
-Code matched: 1,778,136 of 3,333,484 bytes (53.34%).
+Code matched: 1,778,504 of 3,333,236 bytes (53.36%).
 
 ## Per-file summary
 
@@ -253,7 +253,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
-| `dirtysock/dirtyelf` | 7 | 2 | 1 | 10 |
+| `dirtysock/dirtyelf` | 7 | 2 | 0 | 9 |
 | `dirtysock/netconnps2` | 2 | 7 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
@@ -352,7 +352,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/naturalaircontrol` | 4 | 0 | 1 | 5 |
 | `ai/control/ubergrindcontrol` | 4 | 0 | 0 | 4 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
-| `intersect/bxtree` | 3 | 1 | 0 | 4 |
+| `intersect/bxtree` | 4 | 0 | 0 | 4 |
 | `luno/lunovm` | 2 | 2 | 2 | 6 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `netgame/netgameutil` | 1 | 3 | 0 | 4 |
@@ -1392,6 +1392,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00244238` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244A38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244A40` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00244E60` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00245118` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245690` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002458B0` | 1 | 0 | 0 | 1 |
@@ -1984,6 +1985,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B2360` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2380` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B4FC0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B5158` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003B5440` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5450` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5860` | 1 | 0 | 0 | 1 |
@@ -13769,7 +13771,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00244E60`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGame::updateAI` | Partial | 97.81% | 696 |
 
 ### `_Unknown/func_00245118`
 
@@ -24449,7 +24455,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B5158`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSYSI_init(void*, int, int)` | Partial | 97.37% | 456 |
 
 ### `_UnknownLib/func_003B5440`
 
@@ -31379,7 +31389,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/dirtyelf`
 
-7 matching, 2 partial, 1 not started (10 total)
+7 matching, 2 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33750,14 +33760,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/bxtree`
 
-3 matching, 1 partial, 0 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `bxSphereTree::operator=(bxSphereTree const &)` | Matching | 100.00% | 224 |
 | `bxSphereTree::IsRiderTreeCollision(cRiderSphereTree const *, t4Vector &, t4Vector &)` | Matching | 100.00% | 280 |
+| `bxSphereTree::Load(unsigned char *, int)` | Matching | 98.91% | 368 |
 | `bxSphereTree::Is2SidedTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 98.75% | 320 |
-| `bxSphereTree::Load(unsigned char *, int)` | Partial | 98.04% | 368 |
 
 ### `intersect/intersect`
 
