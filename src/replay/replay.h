@@ -91,6 +91,7 @@ public:
     // The next block of the replay to save; false when there is none left.
     bool getSaveData(tReplayMemCardBlock** block, int& size);
     void initSave(); // resets the save state before a replay is saved; see docs/unnamed_symbols.md
+    void allocSaveSpace();
     cReplayCache* addCache();
     void writeInputStart();
     void writeSetup(char* src, int size);
