@@ -288,15 +288,6 @@ Returns (640 - mvCurSize.x) / 2 - mvPosTitle.x unless mbCenterText, else 0. Reta
 computation to a shared `return 0`; the closest so far keeps the result in a local initialised to 0. A plain
 if/return was 52%.
 
-## replay/replay: cancelMarkInstantReplay__7cReplay (97.83%)
-
-If InstantReplayFrame is set and SSXApp's game has one player allocated, clears it (the PSP build also calls
-the frame's resetInstantReplay(), empty here). Only register numbers differ: retail copies this to a3 and
-keeps InstantReplayFrame in a2, ours uses a2 and v0. Tried: one combined condition, nested ifs, an early
-return, the frame in a local, the AI in a local, and the PSP shape with empty resetInstantReplay() and
-cAI::getNumPlayers() inlines (all 97.83%). DevvyDont matches it only with a FAKEMATCH (three identical
-branches on the frame's sign).
-
 ## scripter/ssxscriptengine: GetBankNumberByDataIdentifier__16cSSXScriptEngineii (99.83%)
 
 Returns the first bank from startBankNum on that is in use and holds dataIdentifier, or -1. Same behaviour and
