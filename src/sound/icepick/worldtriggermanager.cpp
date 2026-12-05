@@ -76,6 +76,119 @@ bool cWorldTriggerInstance::SameTriggerInstance(int objectRef, int volNum, int v
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+// Starts the trigger's sound once it can play (a swap trigger first attaches its bank), or keeps a playing one up
+// to date: restarted on the first frame of a synced animation, its volume otherwise.
+void cWorldTriggerInstance::Update()
+{
+    if (m_iAudioHandle == -1) {
+        if (CrowdTrigger(m_eAudioTrigger)) {
+            m_bCrowdTrigger = true;
+        } else {
+            m_bCrowdTrigger = false;
+        }
+        if (!m_bCrowdTrigger && gWorldTriggerManager->PlayingTriggerInstance(m_iObjectRef, m_iVolNum, this)) {
+            Reset();
+            return;
+        }
+        int bank;
+        int patch;
+        bool flag;
+        bool found = TriggerToPatch(m_eAudioTrigger, bank, patch, flag, m_iViewPort, eTriggerToPatchCheck_General);
+        m_iBankReference = bank;
+        m_iPatchReference = patch;
+        if (!found) {
+            Reset();
+            return;
+        }
+        if (flag) {
+            m_iAudioHandle = -9999;
+            return;
+        }
+        int attached = -1;
+        if (bank == 3) {
+            if (cAudioInterface::bxAudio()->GetFocusRider(-1)->ViewIndex != m_iViewPort) {
+                Reset();
+                return;
+            }
+            if (gWorldTriggerManager->SwapTriggerPlaying(m_eAudioTrigger) > 0) {
+                Reset();
+                return;
+            }
+            if (strcmp(m_iSwapString, "") == 0 && !SwapTriggerToString(m_eAudioTrigger, m_iSwapString)) {
+                Reset();
+                return;
+            }
+            attached = cAudioInterface::bxAudio()->func_0029B818(m_iSwapString, bank);
+        }
+        if (!gWorldTriggerManager->AfterCollisionTrigger(m_eAudioTrigger) ||
+            gWorldTriggerManager->ObjectHit(m_iObjectRef)) {
+            if (bank == 3 && attached != 1) {
+                return;
+            }
+            if (gWorldTriggerManager->SyncToAnimationTrigger(m_eAudioTrigger) &&
+                !gWorldTriggerManager->ObjectRefFirstFrame(m_iObjectRef, this)) {
+                m_iAudioHandle = -9999;
+                return;
+            }
+            if (m_bCrowdTrigger) {
+                reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())->func_002A7468();
+                cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
+                cAudioInterface::bxAudio()->GetStreamSys()->OPTS_VolControl(
+                    cAudioInterface::bxAudio()->GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+                if (m_bPositional) {
+                    cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Position(&m_vPosition);
+                    cAudioInterface::bxAudio()->GetStreamSys()->OPTS_ExternalVol(true);
+                    cAudioInterface::bxAudio()->GetStreamSys()->OPTS_CloseOnEnd(false);
+                }
+                cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Viewport(m_iViewPort);
+                m_iAudioHandle = reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())->func_002A7678(patch);
+            } else {
+                cAudioInterface::bxAudio()->SFX_Begin(bank, patch);
+                cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
+                cAudioInterface::bxAudio()->GetStreamSys()->OPTS_VolControl(
+                    cAudioInterface::bxAudio()->GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+                if (m_bPositional) {
+                    cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Position(&m_vPosition);
+                    cAudioInterface::bxAudio()->GetStreamSys()->OPTS_ExternalVol(true);
+                    cAudioInterface::bxAudio()->GetStreamSys()->OPTS_CloseOnEnd(false);
+                }
+                cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Viewport(m_iViewPort);
+                m_iAudioHandle = cAudioInterface::bxAudio()->func_002906B8();
+            }
+        } else {
+            Reset();
+        }
+    } else if (gWorldTriggerManager->SyncToAnimationTrigger(m_eAudioTrigger) &&
+               gWorldTriggerManager->ObjectRefFirstFrame(m_iObjectRef, this)) {
+        if (m_iAudioHandle != -9999) {
+            cAudioInterface::bxAudio()->GetStreamSys()->BANKMONITOR_StopHandle(m_iAudioHandle, 0.1f, MONITOR_BANK);
+        }
+        cAudioInterface::bxAudio()->SFX_Begin(m_iBankReference, m_iPatchReference);
+        cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
+        cAudioInterface::bxAudio()->GetStreamSys()->OPTS_VolControl(
+            cAudioInterface::bxAudio()->GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+        if (m_bPositional) {
+            cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Position(&m_vPosition);
+            cAudioInterface::bxAudio()->GetStreamSys()->OPTS_ExternalVol(true);
+            cAudioInterface::bxAudio()->GetStreamSys()->OPTS_CloseOnEnd(false);
+        }
+        cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Viewport(m_iViewPort);
+        m_iAudioHandle = cAudioInterface::bxAudio()->func_002906B8();
+    } else if (m_bCrowdTrigger) {
+        if (m_iAudioHandle != -9999) {
+            reinterpret_cast<cCrowdSys*>(cAudioInterface::bxAudio())
+                ->func_002A7340(m_iAudioHandle, static_cast<int>(m_fVolume * 127.0f));
+        }
+    } else if (m_iAudioHandle != -9999) {
+        cBankMonitorInstance* instance =
+            cAudioInterface::bxAudio()->GetStreamSys()->BANKMONITOR_GetHandle(m_iAudioHandle, MONITOR_BANK);
+        if (instance) {
+            instance->UpdateVol(static_cast<int>(m_fVolume * 127.0f));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Stop__21cWorldTriggerInstance);
 #ifdef SKIP_ASM
@@ -121,9 +234,9 @@ bool cWorldTriggerInstance::CrowdTrigger(int trigger)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerToString__21cWorldTriggerInstanceiPc);
 #ifdef SKIP_ASM
-void cWorldTriggerInstance::SwapTriggerToString(int type, char* text)
+bool cWorldTriggerInstance::SwapTriggerToString(int type, char* text)
 {
-    gWorldTriggerManager->SwapTriggerToString(type, text);
+    return gWorldTriggerManager->SwapTriggerToString(type, text);
 }
 #endif
 

@@ -15,6 +15,13 @@ public:
     void SFX_Bank(int bank);
     void SFX_Patch(int patch);
     int Play2DCallback(class cMonitorInstance* instance); // PSP name: plays a delayed 2D sound
+    // Opens a level of play options for a sound of the bank (PSP name; out of line there).
+    void SFX_Begin(int bank, int patch)
+    {
+        OPTS_Open();
+        mBank[mInst] = bank;
+        mPatch[mInst] = patch;
+    }
 
     // virtual base pointer (cBankManager) at 0x0
     /* 0x4 */ int* mBank;

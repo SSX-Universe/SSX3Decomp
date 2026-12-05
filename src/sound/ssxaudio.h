@@ -370,6 +370,9 @@ public:
     void InitSoundLevels(eGameAudioStates state);
     void ApplyRMSData();
     void UnAttachAudioBank(tResourceID rid, char* data); // PSP name
+    // Attaches the named swap bank; sets bank to the bank slot it uses (3) and returns 1 once it is loaded.
+    // PS2 only (formerly named AttachAudioBank, the PSP's (tResourceID, char*) one, which this is not).
+    int func_0029B818(char* name, int& bank);
     int func_0029F088(int unknown); // sound/ssxSpeech (unnamed)
     int GetCharacterLevel(cRider* rider); // eCharacterLevel in the PSP build
     void ReactToWPMixEvent(cRider* rider, tWPInGameData* data);

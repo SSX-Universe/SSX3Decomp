@@ -77,7 +77,7 @@ public:
     void Touch(bool touch) { m_bTouch = touch; }
     void Reset();
     void Stop();
-    void SwapTriggerToString(int type, char* text);
+    bool SwapTriggerToString(int type, char* text);
     bool SameTriggerInstance(int objectRef, int volNum, int viewPort);
 
     /* 0x00 */ bool m_bInUse;
