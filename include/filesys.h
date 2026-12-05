@@ -210,9 +210,18 @@ int func_003E3538(int fd);
 // Finishes the running operation with this success flag and starts the next (PSP name and signature).
 void iFILESYS_CommandCompleteCallback(int success);
 
+// The sync task FILEDEV_init starts: does a pending device read (sceLseek and sceRead). Unnamed; it is where the
+// PSP build starts FILEDEV_readexec.
+void func_003E33B0(void);
+
 #ifdef __cplusplus
 }
 #endif
+
+// The file devices that can be used (FILEDEV_init sets bit 1 for the host and bit 0 for the disc) and the one in
+// use (1 for the disc, 2 for the host). Unnamed globals (the PSP keeps the same pair).
+extern int D_00450C48;
+extern int D_00450C44;
 
 // The file device layer. PSP names with C++ linkage, as in the PSP map. Some PS2 versions take fewer arguments
 // than the PSP's (their bodies and callers use only these), so each mangled name follows the PS2 arguments and
