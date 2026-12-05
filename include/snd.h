@@ -142,7 +142,7 @@ void SNDseqvol(int handle, int volume);
 int SNDseqautovol(int handle, int fadeTime, int volume); // 0, or the negative error for a bad handle
 void SNDMIDI_azimuth(int handle, int azimuth);
 int SNDMIDI_pitchmult(int handle, int pitch); // 0, or -1 when the sequence isn't playing
-void SNDseqstop(int handle); // stops a MIDI sequence
+int SNDseqstop(int handle); // stops a MIDI sequence and its notes; 0 on success, negative if it isn't playing
 
 // Streams
 int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status);
