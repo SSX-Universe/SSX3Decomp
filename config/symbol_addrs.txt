@@ -694,6 +694,7 @@ clear__Q213cAnimSequence11tEventFlagsi = 0x00144670; //type:func
 isSet__Q213cAnimSequence11tEventFlagsi = 0x001446A0; //type:func
 isJustChanged__Q213cAnimSequence11tEventFlagsi = 0x001446B8; //type:func
 scorePath__7cPlayerP7cAIPath = 0x001446E8; //type:func
+_$_13cMissionRider = 0x001446F8; //type:func
 isRecord__C12cPlaybackMan = 0x001448A8; //type:func
 getThis__19cBENewRaceInterface = 0x001448D8; //type:func
 submit__19cBENewRaceInterface = 0x00144928; //type:func
