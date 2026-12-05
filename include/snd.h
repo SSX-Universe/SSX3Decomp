@@ -123,6 +123,15 @@ extern void (*D_004A482C)(int header, int numArgs, ...);
 
 // Banks and voices
 int SNDbankadd(int* pHandle, void* pData);
+// SNDbankadd's helpers (unnamed; the PSP's SNDbankadd differs). func_003C6500 returns the first free banklist
+// entry, or -9 (the PSP's SNDBANKI_alloc does the same). func_003C4B70 allocates size bytes of IOP memory
+// (type 0x100) or SPU memory (type 8). func_003C42D8 starts a transfer of size bytes from src to dst and returns
+// its id; func_003C42F8 returns nonzero once it is done. func_003B6788 sets up one of the bank's patches.
+int func_003C6500(void);
+char* func_003C4B70(int type, int size);
+int func_003C42D8(int type, void* src, void* dst, int size);
+int func_003C42F8(int id);
+int func_003B6788(int type, void* patch, char* mem, int* state);
 // For a bank SNDbankadd returns 7 for: the size of the part to keep (PSP name; the PSP adds a second field of
 // the bank record to it), and copying that part to dest.
 int SNDbankheadersize(int bankHandle);
@@ -261,7 +270,9 @@ struct SNDGLOBALSTATE {
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
     /* 0x19C */ char Unknown19C[0x2C];
     /* 0x1C8 */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info); // PSP name; 4 entries in the PSP build
-    /* 0x1D8 */ char Unknown1D8[0x18];
+    /* 0x1D8 */ char Unknown1D8[0xC];
+    /* 0x1E4 */ int (*bankremove)(int handle); // PSP name; SNDbankadd installs SNDbankremove here
+    /* 0x1E8 */ char Unknown1E8[0x8];
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
 };
@@ -323,8 +334,24 @@ struct CHANPUB {
 
 // One loaded bank (PSP type and field name; the PS2 entry is 0x10 bytes).
 struct BANKLIST {
-    /* 0x0 */ void* phdr; // the bank header
-    /* 0x4 */ char Unknown04[0xC];
+    /* 0x0 */ void* phdr; // the bank header (a BANKVER5)
+    /* 0x4 */ char* Unknown04; // the bank's IOP copy (SNDbankadd allocates it with func_003C4B70(0x100, ...))
+    /* 0x8 */ char* Unknown08; // the bank's SPU copy (SNDbankadd allocates it with func_003C4B70(8, ...))
+    /* 0xC */ signed char locked; // PSP name; set while SNDbankadd uploads the bank
+    /* 0xD */ char padD[3];
+};
+
+// A bank file's header (PSP type and field names). The PSP's patch is TAGGEDPATCH* patch[512]; in the file each
+// entry is an offset from the entry itself to the patch, or 0.
+struct BANKVER5 {
+    /* 0x00 */ int id;
+    /* 0x04 */ unsigned char ver;
+    /* 0x05 */ char resolved;
+    /* 0x06 */ unsigned short numpatches;
+    /* 0x08 */ int hdrsize;    // the IOP part, then the SPU part, follow the header at this offset
+    /* 0x0C */ int spusize;
+    /* 0x10 */ int iopcpusize;
+    /* 0x14 */ int patch[512];
 };
 
 // One MIDI channel of a playing sequence (PSP type and fields). Size 0x4.
