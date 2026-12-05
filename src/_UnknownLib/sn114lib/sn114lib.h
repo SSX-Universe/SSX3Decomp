@@ -98,7 +98,9 @@ typedef struct {
 
 /* A match pattern: up to 8 ids (0xFE = from the slot bitmap, 0 and 0xFF = any), indices into the record's words. */
 typedef struct {
-    char pad0[4];
+    char pad0[2];
+    unsigned char b2;     /* 0x2: func_003DB040 matches it against a triple's id */
+    char pad3;
     signed char count;    /* 0x4 */
     char pad5[3];
     unsigned char ids[8]; /* 0x8 */
