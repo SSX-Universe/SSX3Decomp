@@ -391,6 +391,7 @@ void cLookAtChaseAlgorithm::updateLateralShift(const cChaseSetup& setup, float s
 INCLUDE_ASM("camera/race/racealgorithms", updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff);
 #ifdef SKIP_ASM
 // Lowers the camera with speed, offset by crouching or boost, smoothed.
+// 98.20%: float register choice only (docs/problematic_functions.md).
 void cLookAtChaseAlgorithm::updateDropWithSpeed(const cChaseSetup& setup, float speedDrop, float baseRise,
                                                 float boostDrop, float crouchDrop, float smoothness)
 {
