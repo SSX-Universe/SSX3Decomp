@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,900 | 65.53% |
+| Matching | 9,902 | 65.55% |
 | Partial | 434 | 2.87% |
-| Not started | 4,773 | 31.59% |
+| Not started | 4,771 | 31.58% |
 | **Total** | **15,107** | |
 
-Code matched: 1,747,924 of 3,333,484 bytes (52.44%).
+Code matched: 1,748,116 of 3,333,484 bytes (52.44%).
 
 ## Per-file summary
 
@@ -855,6 +855,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cVectorMenuItem_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffect_deferredRender` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffectsMan_construct` | 1 | 0 | 0 | 1 |
+| `_Unknown/cWScriptCacheEntry_getGlobalScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getNumProcessScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getWScriptScript` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptMission_isMission` | 1 | 0 | 0 | 1 |
@@ -1164,6 +1165,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DF378` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF3B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF418` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DF4E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF578` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF5C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF608` | 1 | 0 | 0 | 1 |
@@ -6069,7 +6071,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cWScriptCacheEntry_getGlobalScripts`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWScriptCacheEntry::getGlobalScripts(void) const` | Matching | 91.67% | 48 |
 
 ### `_Unknown/cWScriptCacheEntry_getMissionScripts`
 
@@ -10561,7 +10567,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DF4E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateBraggingRights::~cFEStateBraggingRights(void)` | Matching | 99.72% | 144 |
 
 ### `_Unknown/func_001DF578`
 
