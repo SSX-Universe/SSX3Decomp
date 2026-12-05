@@ -186,9 +186,6 @@ void func_003D6C60(int count, void* buffer);
 void* func_003E1EC8(const char* path, int arg); // loads a sound file's header
 // Looks an entry up by name, or by number when name is null, and gives its offset in the file.
 
-// MIDI sequences: the slot index of a sequence handle, or a negative error. Unmangled in the PS2 build.
-int SNDI_midigetseqindex(int handle);
-
 #ifdef __cplusplus
 }
 #endif
@@ -198,6 +195,8 @@ int SNDPKTPLAYI_overhead(int channels);
 int SNDVOICEI_get(int handle); // the voice playing a handle, negative once the sound has finished (SNDover)
 int iSNDpatchkey(int voice, int* key); // steps key through the voice's keys; 0 when there are no more
 void SNDPLATFORM_stop(int key);
+// MIDI sequences: the slot index of a sequence handle, or -8 when the handle is invalid (PSP name and signature).
+int SNDI_midigetseqindex(int handle);
 int SNDPLATFORM_packetoverhead();
 int SNDPLATFORM_packetplaycreate(int handle, void* mem);
 
