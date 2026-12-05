@@ -11,12 +11,13 @@
 // here, with that exact register interface; game code calls the helper and keeps everything else in C++.
 //
 // The entry symbols are VU0 micro-memory byte addresses, not EE data: their "address" is the micro address
-// (D_570 = 0x570, D_6E0 = 0x6E0, from config/undefined_syms_auto.txt). Namespace-scope variables aren't
+// (D_570 = 0x570, D_6E0 = 0x6E0, D_828 = 0x828, from config/undefined_syms_auto.txt). Namespace-scope variables aren't
 // mangled, so these declarations produce the same %hi/%lo relocations as retail. They keep their placeholder
 // names until a build names them (docs/unnamed_symbols.md).
 
 extern unsigned char D_570[]; // micro subroutine used by cPS2GraphicsMan::ClipBoundBox (vu0Micro570)
 extern unsigned char D_6E0[]; // micro subroutine used by gIsPointInsideTri
+extern unsigned char D_828[]; // micro subroutine used by cOcclusionMan::isSphereOccluded (vu0Micro828)
 
 // Helpers go below, one per micro subroutine, named after the address until it has a real name, e.g.
 //   inline int vu0Micro6E0(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& d);
@@ -79,6 +80,30 @@ inline int vu0Micro6E0(const t4Vector& a, const t4Vector& b, const t4Vector& c, 
                  "cfc2.i %0, $vi2"
                  : "=r"(result)
                  : "m"(a), "m"(b), "m"(c), "m"(point), "r"(entry));
+    return result;
+}
+
+// Micro subroutine 0x828: tests a sphere against one vis curtain's planes (cOcclusionMan::isSphereOccluded).
+// In: vf1-vf5 = the five quadwords at planes, vf6 = the sphere. Out: vi1 (1 = occluded).
+inline int vu0Micro828(const t4Vector* planes, const t4Vector& sphere)
+{
+    int entry = reinterpret_cast<int>(D_828) >> 3;
+    int result;
+    asm volatile("lqc2 $vf1, %1\n"
+                 "lqc2 $vf2, %2\n"
+                 "lqc2 $vf3, %3\n"
+                 "lqc2 $vf4, %4\n"
+                 "lqc2 $vf5, %5\n"
+                 "lqc2 $vf6, %6\n"
+                 "ctc2.ni %7, $vi27\n"
+                 "vnop\n"
+                 "vnop\n"
+                 "vcallmsr $vi27\n"
+                 "cfc2.i %0, $vi1"
+                 : "=r"(result)
+                 : "m"(planes[0]), "m"(planes[1]), "m"(planes[2]), "m"(planes[3]), "m"(planes[4]), "m"(sphere),
+                   "r"(entry)
+                 : "memory"); // isSphereOccluded's loop rereads m_iNumActive after each call, as retail does
     return result;
 }
 

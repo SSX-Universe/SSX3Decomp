@@ -6,6 +6,7 @@
 #include "ai/being.h"
 #include "ai/ai.h"
 #include "main/game.h"
+#include "main/occlude.h"
 #include "main/ssxapp.h"
 #include "camera/camera.h"
 #include "wscript/wscriptman.h"
@@ -219,4 +220,12 @@ void cObjectInterface::getAvaSplineTransform(tInstanceRecord* instance, t4Matrix
 INCLUDE_ASM("util/objectinterface", func_002D1D10);
 
 INCLUDE_ASM("util/objectinterface", isSphereOccluded__16cObjectInterfaceRC8t4Vector);
+#ifdef SKIP_ASM
+// Whether a vis curtain in the occlusion manager's current mask hides the sphere.
+bool cObjectInterface::isSphereOccluded(const t4Vector& sphere)
+{
+    cOcclusionMan* occlusion = SSXApp->getGame()->getOcclusionMan();
+    return occlusion->isSphereOccluded(sphere, occlusion->getVisMask());
+}
+#endif
 
