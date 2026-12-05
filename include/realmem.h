@@ -70,16 +70,23 @@ int MEM_free(void* ptr);
 void MEM_fill(void* dest, unsigned int val, int count);
 void MEM_move(void* d, const void* s, int c);
 void MEM_copy(void* dest, const void* source, int count);
-// Prints a memory class's blocks, each line through print with the given line format.
-void MEM_printclassf(MEMCLASS* mem, const char* format, void (*print)(const char* format, ...));
+// Prints the blocks of the memory class with this ID (masked to 0-63), each line through print with the given
+// line format, then the total free memory.
+void MEM_printclassf(int classID, const char* format, void (*print)(const char* format, ...));
 // MEM_printclassf with the default line format, printed through DEBUG_trace.
-void MEM_printclass(MEMCLASS* mem);
+void MEM_printclass(int classID);
+// A block's name from the data after its header (always null on the PS2).
+const char* func_00252658(void* data);
+// The text a block's header carries when its type has bit 0x800, else null.
+const char* func_00252660(void* data);
+// Checks a block's header; returns the index of its status in MEM_printclassf's table ("BAD", "ok", ...).
+int func_002522B0(MEMBLOCK* block);
 // Allocates a block for an RPC buffer.
 void* RpcAlloc(int size);
 // Frees a block from RpcAlloc (the PSP build calls MEM_free).
 void NetFree(void* ptr);
-// The class MEM_print prints (0x004A2E78).
-extern MEMCLASS* D_004A2E78;
+// The memory flags (class ID) MEM_print prints and allocations use (0x004A2E78).
+extern int D_004A2E78;
 void MEM_print(void);
 }
 
