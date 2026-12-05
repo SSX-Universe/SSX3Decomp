@@ -600,15 +600,6 @@ in sibling or nested blocks, continue instead of nested if, the mask as `~0xFF00
 round. Same instructions otherwise. Tried: ternary or if/else for the texture ID, a reference to the table entry,
 other loop counter types and increment forms, a map pointer local, a second graphics manager local, and the
 global in place of the local.
-## cFont::downloadTexture (render/font, 0x00391A48) - 98.90%
-
-`downloadTexture__5cFontPC5SHAPE`. Same behaviour. The only difference: before the second MEM_fill retail
-sets a0 (palette) before a1 (zero); ours sets a1 first.
-
-Tried (about 10): the palette as char, unsigned char, unsigned int or byte-quad array, a local clear inline,
-casts on both arguments, &palette[0], a palette size local, an image size local (much worse). UVScale needs
-a t2Vector local assigned member by member (matches).
-
 ## cSectionMan::eventbegin (main/sectionman, `eventbegin__11cSectionMan15eSectionManMode`): 96.11%
 
 Same behaviour. Retail tests the game mode as `lb v0; xori v0,v0,4; bnel v0,zero`; ours loads the constant 4 and

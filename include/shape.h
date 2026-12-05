@@ -15,9 +15,13 @@ struct SHAPE {
 // The image's pixels (inline in the PSP build).
 inline const void* INLINESHAPE_data(const SHAPE* shape)
 {
-    const char* data = reinterpret_cast<const char*>(shape + 1);
+    // if/else, not a default overwritten by an if: the default's add then stays out of the code before the
+    // branch (cFont::downloadTexture's argument order depends on it).
+    const char* data;
     if (shape->Unknown0C & 0x1000) {
         data = reinterpret_cast<const char*>(shape) + *reinterpret_cast<const int*>(shape + 1);
+    } else {
+        data = reinterpret_cast<const char*>(shape + 1);
     }
     return data;
 }
