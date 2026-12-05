@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,004 | 66.22% |
-| Partial | 444 | 2.94% |
-| Not started | 4,659 | 30.84% |
+| Matching | 10,005 | 66.23% |
+| Partial | 445 | 2.95% |
+| Not started | 4,657 | 30.83% |
 | **Total** | **15,107** | |
 
-Code matched: 1,772,864 of 3,333,484 bytes (53.18%).
+Code matched: 1,772,904 of 3,333,484 bytes (53.18%).
 
 ## Per-file summary
 
@@ -879,6 +879,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/descend` | 1 | 0 | 0 | 1 |
 | `_Unknown/descend_00340FA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/descend_003410C0` | 1 | 0 | 0 | 1 |
+| `_Unknown/findkey` | 0 | 1 | 0 | 1 |
 | `_Unknown/free` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_00320498` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_003204A8` | 1 | 0 | 0 | 1 |
@@ -1962,6 +1963,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/PRINT_movechannel` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movedevice` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vd` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/REF_decode` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
@@ -6289,7 +6291,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/findkey`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `nash::Nash::findkey(nash::CellKey &, tBoundBox const &)` | Partial | 97.11% | 696 |
 
 ### `_Unknown/free`
 
@@ -24165,7 +24171,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vd`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PS2_SONY_CODEC_INTERNAL::operator delete [](void *)` | Matching | 89.00% | 40 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn`
 
