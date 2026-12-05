@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,796 | 64.84% |
-| Partial | 417 | 2.76% |
-| Not started | 4,894 | 32.40% |
+| Matching | 9,798 | 64.86% |
+| Partial | 418 | 2.77% |
+| Not started | 4,891 | 32.38% |
 | **Total** | **15,107** | |
 
-Code matched: 1,723,532 of 3,333,484 bytes (51.70%).
+Code matched: 1,723,804 of 3,333,484 bytes (51.71%).
 
 ## Per-file summary
 
@@ -2071,6 +2071,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D7038` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D70B0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D7110` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D76F0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D7B98` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D7C38` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8008` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8028` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8040` | 1 | 0 | 0 | 1 |
@@ -27758,7 +27761,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D76F0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D76F0` | Matching | 100.00% | 112 |
 
 ### `_UnknownLib/sn114lib/func_003D7760`
 
@@ -27770,11 +27777,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D7B98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D7B98` | Matching | 97.50% | 160 |
 
 ### `_UnknownLib/sn114lib/func_003D7C38`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D7C38` | Partial | 99.24% | 288 |
 
 ### `_UnknownLib/sn114lib/func_003D7D58`
 
