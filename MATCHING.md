@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,020 | 66.33% |
+| Matching | 10,023 | 66.35% |
 | Partial | 446 | 2.95% |
-| Not started | 4,641 | 30.72% |
+| Not started | 4,638 | 30.70% |
 | **Total** | **15,107** | |
 
-Code matched: 1,777,280 of 3,333,484 bytes (53.32%).
+Code matched: 1,778,088 of 3,333,484 bytes (53.34%).
 
 ## Per-file summary
 
@@ -136,11 +136,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintbagt` | 20 | 2 | 0 | 22 |
 | `camera/camera` | 19 | 3 | 1 | 23 |
 | `camera/race/allspinchasealgo` | 22 | 0 | 0 | 22 |
+| `realcore/file/cmn/stream` | 20 | 2 | 10 | 32 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `object/crowdman3d` | 18 | 3 | 1 | 22 |
-| `realcore/file/cmn/stream` | 19 | 2 | 11 | 32 |
 | `render/font` | 21 | 0 | 0 | 21 |
 | `render/irradiance` | 18 | 3 | 2 | 23 |
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
@@ -1048,6 +1048,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00187180` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001871A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187230` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00187360` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187580` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00187C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00187CB8` | 1 | 0 | 0 | 1 |
@@ -1384,6 +1385,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00243B18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243B80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00243BB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243C00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00243C30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244230` | 1 | 0 | 0 | 1 |
@@ -8923,7 +8925,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00187360`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateMemCard::callbackConfirmNoFreeBlocks` | Matching | 99.72% | 392 |
 
 ### `_Unknown/func_001874E8`
 
@@ -13691,7 +13697,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00243BB0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameLoadScreen::cGameLoadScreen(void)` | Matching | 0.00% | 64 |
 
 ### `_Unknown/func_00243BF0`
 
@@ -35883,7 +35893,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-19 matching, 2 partial, 11 not started (32 total)
+20 matching, 2 partial, 10 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35892,6 +35902,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `decbufferusage(STREAMHEADERtag*, int)` | Matching | 100.00% | 144 |
 | `locaterequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 72 |
 | `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 112 |
+| `startnextrequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 352 |
 | `STREAM_overhead` | Matching | 100.00% | 40 |
 | `STREAM_destroy` | Matching | 100.00% | 176 |
 | `func_003E0B98` | Matching | 100.00% | 96 |
