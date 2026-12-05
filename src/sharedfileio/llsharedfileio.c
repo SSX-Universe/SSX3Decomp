@@ -484,24 +484,22 @@ int llSFIOValidateFilename(const char* name)
 
 INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOCalculateSaveSize);
 #ifdef SKIP_ASM
-// 62.5%: retail shares the shift between the two rounding paths, see docs/problematic_functions.md
 void llSFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int* blocks)
 {
     unsigned int icon;
     unsigned int data;
 
     if (info->iconSize & 0x3FF) {
-        icon = (info->iconSize >> 10) + 1;
+        icon = ((info->iconSize >> 10) + 1) << 10;
     } else {
-        icon = info->iconSize >> 10;
+        icon = (info->iconSize >> 10) << 10;
     }
-    icon <<= 10;
     if (info->dataSize & 0x3FF) {
-        data = (info->dataSize >> 10) + 1;
+        data = ((info->dataSize >> 10) + 1) << 10;
     } else {
-        data = info->dataSize >> 10;
+        data = (info->dataSize >> 10) << 10;
     }
-    *size = icon + (data << 10) + 0x1400;
+    *size = icon + data + 0x1400;
     *blocks = 3;
 }
 #endif

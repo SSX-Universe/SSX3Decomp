@@ -58,57 +58,51 @@ int _CryptXOR_Start(const void* key, unsigned int keySize)
 
 INCLUDE_ASM("crypt/cryptxor", _CryptXOR_Encrypt);
 #ifdef SKIP_ASM
-// 78.7%: retail precomputes the next key pointer in a delay slot, see docs/problematic_functions.md
 int _CryptXOR_Encrypt(void* data, unsigned int size)
 {
-    unsigned char* p;
     unsigned int i;
 
     if (data == 0 || size == 0) {
         return 2;
     }
-    if (_CryptXOR_State == 5 || _CryptXOR_State == 7) {
-        p = (unsigned char*)data;
-        for (i = 0; i < size; i++) {
-            *p++ ^= *_CryptXOR_KeyCurrent;
-            if (_CryptXOR_KeyCurrent == _CryptXOR_KeyLast) {
-                _CryptXOR_KeyCurrent = _CryptXOR_KeyFirst;
-            } else {
-                _CryptXOR_KeyCurrent++;
-            }
-        }
-        _CryptXOR_State = 7;
-        return 0;
+    if (_CryptXOR_State != 5 && _CryptXOR_State != 7) {
+        return _CryptXOR_State;
     }
-    return _CryptXOR_State;
+    for (i = 0; i < size; i++) {
+        ((unsigned char*)data)[i] ^= *_CryptXOR_KeyCurrent;
+        if (_CryptXOR_KeyCurrent == _CryptXOR_KeyLast) {
+            _CryptXOR_KeyCurrent = _CryptXOR_KeyFirst;
+        } else {
+            _CryptXOR_KeyCurrent++;
+        }
+    }
+    _CryptXOR_State = 7;
+    return 0;
 }
 #endif
 
 INCLUDE_ASM("crypt/cryptxor", _CryptXOR_Decrypt);
 #ifdef SKIP_ASM
-// 78.7%: retail precomputes the next key pointer in a delay slot, see docs/problematic_functions.md
 int _CryptXOR_Decrypt(void* data, unsigned int size)
 {
-    unsigned char* p;
     unsigned int i;
 
     if (data == 0 || size == 0) {
         return 2;
     }
-    if (_CryptXOR_State == 5 || _CryptXOR_State == 8) {
-        p = (unsigned char*)data;
-        for (i = 0; i < size; i++) {
-            *p++ ^= *_CryptXOR_KeyCurrent;
-            if (_CryptXOR_KeyCurrent == _CryptXOR_KeyLast) {
-                _CryptXOR_KeyCurrent = _CryptXOR_KeyFirst;
-            } else {
-                _CryptXOR_KeyCurrent++;
-            }
-        }
-        _CryptXOR_State = 8;
-        return 0;
+    if (_CryptXOR_State != 5 && _CryptXOR_State != 8) {
+        return _CryptXOR_State;
     }
-    return _CryptXOR_State;
+    for (i = 0; i < size; i++) {
+        ((unsigned char*)data)[i] ^= *_CryptXOR_KeyCurrent;
+        if (_CryptXOR_KeyCurrent == _CryptXOR_KeyLast) {
+            _CryptXOR_KeyCurrent = _CryptXOR_KeyFirst;
+        } else {
+            _CryptXOR_KeyCurrent++;
+        }
+    }
+    _CryptXOR_State = 8;
+    return 0;
 }
 #endif
 

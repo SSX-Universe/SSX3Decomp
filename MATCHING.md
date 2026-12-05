@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,127 | 67.04% |
-| Partial | 359 | 2.38% |
+| Matching | 10,130 | 67.06% |
+| Partial | 356 | 2.36% |
 | Not started | 4,620 | 30.58% |
 | **Total** | **15,106** | |
 
-Code matched: 1,806,544 of 3,333,236 bytes (54.20%).
+Code matched: 1,806,904 of 3,333,236 bytes (54.21%).
 
 ## Per-file summary
 
@@ -230,7 +230,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
-| `sharedfileio/llsharedfileio` | 10 | 1 | 0 | 11 |
+| `sharedfileio/llsharedfileio` | 11 | 0 | 0 | 11 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/bxustr` | 11 | 0 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
@@ -275,7 +275,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/player` | 8 | 0 | 2 | 10 |
 | `be/beintcharacter` | 8 | 0 | 0 | 8 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
-| `crypt/cryptxor` | 6 | 2 | 0 | 8 |
+| `crypt/cryptxor` | 8 | 0 | 0 | 8 |
 | `fe/festatecharselect` | 8 | 0 | 0 | 8 |
 | `fe/festateriderbio` | 8 | 0 | 0 | 8 |
 | `fe/ovstaterewardslist` | 8 | 0 | 1 | 9 |
@@ -30231,17 +30231,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `crypt/cryptxor`
 
-6 matching, 2 partial, 0 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `_CryptXOR_IsInitialized` | Matching | 99.75% | 16 |
+| `_CryptXOR_Encrypt` | Matching | 97.03% | 144 |
+| `_CryptXOR_Decrypt` | Matching | 97.03% | 144 |
 | `_CryptXOR_Start` | Matching | 94.75% | 80 |
 | `_CryptXOR_Stop` | Matching | 93.38% | 64 |
 | `_CryptXOR_Init` | Matching | 89.80% | 40 |
 | `_CryptXOR_Shutdown` | Matching | 87.00% | 32 |
-| `_CryptXOR_Encrypt` | Partial | 78.69% | 144 |
-| `_CryptXOR_Decrypt` | Partial | 78.69% | 144 |
 | `CryptXORQueryType` | Matching | 75.00% | 16 |
 
 ### `dirtysock/cryptmd5`
@@ -36381,11 +36381,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/llsharedfileio`
 
-10 matching, 1 partial, 0 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `llSFIOValidateFilename` | Matching | 100.00% | 8 |
+| `llSFIOCalculateSaveSize` | Matching | 100.00% | 72 |
 | `llSFIOEnableSharing` | Matching | 100.00% | 8 |
 | `llSFIOGetReservedSize` | Matching | 100.00% | 8 |
 | `llSFIOProcessCreate` | Matching | 99.77% | 1368 |
@@ -36395,7 +36396,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `llSFIOMakeSearchName` | Matching | 96.67% | 120 |
 | `llSFIOGetSignatureMethod` | Matching | 91.67% | 48 |
 | `llSFIOValidateSystemData` | Matching | 75.00% | 16 |
-| `llSFIOCalculateSaveSize` | Partial | 62.50% | 72 |
 
 ### `sharedfileio/sharedfileio`
 

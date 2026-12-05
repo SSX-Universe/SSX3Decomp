@@ -304,6 +304,15 @@ example, when you replace a stub header they included).
   both arms out in full (`case 2: ... case 3: <B> default: <B>`); a `case 3:` that falls into `default:` loses
   the load. Likewise, when retail joins two calls into one `jal` after an if/else, the statements after the
   call are written in both arms (`f(a); n++;` / `f(b); n++;`), not once after the join.
+- **An instruction sitting right at a join label was written in both branches.** When retail has `x << 10`
+  (or a store, or a call) as the first instruction after an if/else and your build schedules it somewhere else,
+  the statement is part of both arms in the source and the last jump pass merged the two copies after
+  scheduling. `llSFIOCalculateSaveSize` is `if (n & 0x3FF) kb = ((n >> 10) + 1) << 10; else kb = (n >> 10) << 10;`,
+  not a rounded count shifted once afterwards.
+- **A pointer increment in the loop branch's delay slot means the source indexes** (`data[i] ^= key`), and the
+  compiler made the pointer itself; a `*p++` in the source is incremented where it is used. A `return x;`
+  whose copy sits in the delay slot of the test before it, with a bare `jr ra; nop` at the end, is an early
+  `if (...) return x;`, not the last statement of the function.
 - **Static initialisers get random names.** GCC 2.95 names a unit's initialiser
   `__static_initialization_and_destruction_0` and its stubs `_GLOBAL_$I$`/`$D$<file><random>`, so objdiff
   can't pair them with retail's `func_` placeholders. To decompile one, add a line `<unit> <initialiser>
