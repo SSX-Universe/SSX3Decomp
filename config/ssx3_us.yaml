@@ -4475,7 +4475,7 @@ segments:
       - [0x2bb078, c, _UnknownLib/func_003BA078]  # needs to be sorted
       - [0x2bb0b0, c, _UnknownLib/func_003BA0B0]  # needs to be sorted
       - [0x2bb550, c, _UnknownLib/func_003BA550]  # needs to be sorted
-      - [0x2bb6e8, c, _UnknownLib/func_003BA6E8]  # needs to be sorted
+      - [0x2bb6e8, cpp, _UnknownLib/func_003BA6E8]  # needs to be sorted
       - [0x2bb740, c, _UnknownLib/func_003BA740]  # needs to be sorted
       - [0x2bb7b0, c, _UnknownLib/func_003BA7B0]  # needs to be sorted
       - [0x2bb888, c, _UnknownLib/func_003BA888]  # needs to be sorted
