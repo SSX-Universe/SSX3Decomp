@@ -8,6 +8,7 @@
 #include "sound/crowdsys.h"
 #include "object/instancenode.h"
 #include "sound/icepick/worldsound.h"
+#include "ai/rider.h"
 #include "main/game.h"
 #include "filesys.h"
 #include "realmem.h"
@@ -333,6 +334,42 @@ void cWorldTriggerManager::StopTrigger(int audioTrigger)
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleCollision__20cWorldTriggerManageriiPC6cRideri);
+#ifdef SKIP_ASM
+// The bank and patch are copied before OPTS_Open (its stores could reach them through the references).
+int cWorldTriggerManager::HandleCollision(int instance, int sound, const cRider* rider, int vol)
+{
+    if (m_aTriggerInfo[sound].m_TriggerType == eTRIGGERTYPE_Swap) {
+        return -1;
+    }
+    if (instance) {
+        if (instance != mLastHitObject && HasAfterCollisionTrigger(instance)) {
+            AddHitObject(instance);
+        }
+        mLastHitObject = instance;
+    }
+    int bank;
+    int patch;
+    bool flag;
+    if (TriggerToPatch(sound, bank, patch, flag, 1, eTriggerToPatchCheck_General) && !flag) {
+        cSSXAudio* audio = cAudioInterface::bxAudio();
+        int b = bank;
+        int p = patch;
+        static_cast<cBankSys*>(audio)->OPTS_Open();
+        audio->cBankSys::mBank[static_cast<cBankSys*>(audio)->mInst] = b;
+        audio->cBankSys::mPatch[static_cast<cBankSys*>(audio)->mInst] = p;
+        cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Vol(vol);
+        cAudioInterface::bxAudio()->GetStreamSys()->OPTS_VolControl(
+            cAudioInterface::bxAudio()->GetCurrAppliedVolumePtr(keVolumeControl_Collision, 0));
+        if (rider) {
+            cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+            cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Viewport(cAudioInterface::bxAudio()->GetClosestCamera(rider));
+            cAudioInterface::bxAudio()->GetStreamSys()->OPTS_StaticPos();
+        }
+        return cAudioInterface::bxAudio()->func_002906B8();
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__20cWorldTriggerManageriRiT2Rbi20eTriggerToPatchCheck);
 #ifdef SKIP_ASM
