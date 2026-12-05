@@ -178,6 +178,9 @@ void func_003D6C60(int count, void* buffer);
 void* func_003E1EC8(const char* path, int arg); // loads a sound file's header
 // Looks an entry up by name, or by number when name is null, and gives its offset in the file.
 
+// MIDI sequences: the slot index of a sequence handle, or a negative error. Unmangled in the PS2 build.
+int SNDI_midigetseqindex(int handle);
+
 #ifdef __cplusplus
 }
 #endif
@@ -198,6 +201,38 @@ struct SNDGLOBALSTATE {
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
 };
 extern SNDGLOBALSTATE D_0050A8E8;
+
+// One MIDI channel of a playing sequence (PSP type and fields). Size 0x4.
+struct SNDMIDICHAN {
+    unsigned int azimuth10 : 10;
+    unsigned int vol : 7;
+    unsigned int bend : 7;
+    int patch : 8;
+};
+
+// A playing MIDI sequence (PSP type and field names). Size 0x70.
+struct SNDSEQINSTANCE {
+    /* 0x00 */ unsigned int servertick;
+    /* 0x04 */ unsigned int miditick;
+    /* 0x08 */ unsigned char* psongpos;
+    /* 0x0C */ unsigned char* prepeatpos;
+    /* 0x10 */ int seqhandle;
+    /* 0x14 */ int progvol;
+    /* 0x18 */ int fadepertick;
+    /* 0x1C */ int fadetargetvol;
+    /* 0x20 */ unsigned short azimuth;
+    /* 0x22 */ unsigned short pitchmult;
+    /* 0x24 */ unsigned short tempo;
+    /* 0x26 */ unsigned char numrepeats;
+    /* 0x27 */ unsigned char nextevent;
+    /* 0x28 */ signed char status;
+    /* 0x29 */ char pad[3];
+    /* 0x2C */ short bhandle;
+    /* 0x2E */ short drumbhandle;
+    /* 0x30 */ SNDMIDICHAN smc[16];
+};
+// The sequence slots SNDI_midigetseqindex indexes (the PSP keeps them inside a larger global; name unknown).
+extern SNDSEQINSTANCE D_0050A120[];
 // The lock and unlock hooks SNDSYS_entercritical/leavecritical call (PSP: Snd::gMutexLockFn, gMutexUnlockFn).
 extern void (*D_0044C46C)();
 extern void (*D_0044C470)();
