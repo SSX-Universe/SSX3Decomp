@@ -211,8 +211,16 @@ struct SNDGLOBALSTATE {
     /* 0x177 */ signed char numserverclients100hz;
     /* 0x178 */ char Unknown178[0xC];
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
+    /* 0x19C */ char Unknown19C[0x58];
+    /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
 };
 extern SNDGLOBALSTATE D_0050A8E8;
+
+// One loaded bank (PSP type and field name; the PS2 entry is 0x10 bytes).
+struct BANKLIST {
+    /* 0x0 */ void* phdr; // the bank header
+    /* 0x4 */ char Unknown04[0xC];
+};
 
 // One MIDI channel of a playing sequence (PSP type and fields). Size 0x4.
 struct SNDMIDICHAN {
