@@ -877,7 +877,6 @@ void cReplay::endMarkInstantReplay(const tRiderStats* stats, bool keep)
 
 INCLUDE_ASM("replay/replay", cancelMarkInstantReplay__7cReplay);
 #ifdef SKIP_ASM
-// 97.83% (same behaviour, register numbers differ): see docs/problematic_functions.md.
 // Drops a marked instant replay, in single player only.
 void cReplay::cancelMarkInstantReplay()
 {

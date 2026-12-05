@@ -45,7 +45,9 @@ public:
     bool isPlayerHighlight(int player) const { return (FrameType.Highlights >> player) & 1; }
     bool isChapter() const { return FrameType.Chapter != 0; }
     bool isHighlight() const { return FrameType.Highlights != 0; }
-    void resetInstantReplay() {}
+    // As in the PSP build: clears bit 8 of the byte-wide Highlights, so it does nothing. It still keeps the
+    // frame pointer live in its callers, which the retail registers show (cReplay::cancelMarkInstantReplay).
+    void resetInstantReplay() { FrameType.Highlights &= ~(1 << 8); }
     int getFrameStartTick() const { return FrameStartTick; }
     void setHighlight(int player) { FrameType.Highlights |= 1 << player; }
     void resetHighlight(int player) { FrameType.Highlights &= ~(1 << player); }
