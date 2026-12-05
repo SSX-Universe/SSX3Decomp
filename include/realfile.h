@@ -15,9 +15,10 @@ struct REQUESTSTRUCTtag {
     /* 0x008 */ REQUESTSTRUCTtag* prevreq;
     /* 0x00C */ REQUESTSTRUCTtag* nextreq;
     /* 0x010 */ int Unknown10;      // 1: read up to Unknown118 instead of until a short read (readcallback)
-    /* 0x014 */ char pad14[0x104];
-    /* 0x118 */ int Unknown118;     // the offset the request's reads stop at when Unknown10 is 1
-    /* 0x11C */ char pad11C[0x8];
+    /* 0x014 */ char Unknown14[0x104]; // the queued file's name (STREAM_queuefile copies up to 0xFF chars)
+    /* 0x118 */ int Unknown118;     // STREAM_queuefile's offset; the offset reads stop at when Unknown10 is 1
+    /* 0x11C */ int Unknown11C;     // STREAM_queuefile's id argument
+    /* 0x120 */ char pad120[0x4];
 };
 
 // Routes chunks whose (type & mask) == value to a tap. Size 0xC.
