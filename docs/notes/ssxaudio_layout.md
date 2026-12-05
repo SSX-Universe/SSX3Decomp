@@ -95,4 +95,5 @@ tables in the reverse of the string order), name two classes differently from th
 
 So cCrowdSys derives from cMidiSys, and cController from cCrowdSys, cMusicSys and cSpeechSys. Further vtables by the
 same reading: 0x483818/0x483838 = `_vt$9cCrowdSys$9cSoundSys`/`$12cBankManager`; 0x483A48/0x483A60/0x483A80 =
-`_vt$8cBankSys`/`$9cSoundSys`/`$12cBankManager` (not yet named in symbol_addrs).
+`_vt$8cBankSys`/`$9cSoundSys`/`$12cBankManager`. 0x483A48 stays unnamed in symbol_addrs: cMidiSys (sound/midisys)
+emits its own primary vtable where retail reuses `_vt$8cBankSys`, so naming it turns cMidiSys's ctor and dtor Partial.
