@@ -51,7 +51,11 @@ struct tUnknownStreamInfo {
 struct tUnknownSndStream {
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ int Unknown04; // the voice handle SNDpitchmult takes
-    /* 0x08 */ char Unknown08[0xEC];
+    /* 0x08 */ char Unknown08[0xC];
+    /* 0x14 */ unsigned short Unknown014; // the sample rate of the playing request (SNDSTRM_requeststatus)
+    /* 0x16 */ char Unknown016[0x2];
+    /* 0x18 */ unsigned short Unknown018; // the sample rate of the queued requests
+    /* 0x1A */ char Unknown01A[0xDA];
     /* 0xF4 */ unsigned short Unknown0F4; // the azimuth and elevation SNDSTRM_setazimuth last set
     /* 0xF6 */ unsigned short Unknown0F6;
     /* 0xF8 */ unsigned short Unknown0F8; // the pitch multiplier SNDSTRM_pitchmult last set
@@ -64,6 +68,12 @@ struct tUnknownSndRequest {
     /* 0x0 */ tUnknownSndRequest* next;
     /* 0x4 */ char Unknown04[0x8];
     /* 0xC */ int handle;
+    /* 0x10 */ char Unknown10[0x4];
+    /* 0x14 */ unsigned int Unknown14; // samples played
+    /* 0x18 */ unsigned int Unknown18; // samples in the request
+    /* 0x1C */ unsigned int Unknown1C; // samples buffered
+    /* 0x20 */ char Unknown20[0x4];
+    /* 0x24 */ unsigned char Unknown24; // zero until the request has started
 };
 
 #include "sndsysopts.h"
@@ -71,6 +81,14 @@ struct tUnknownSndRequest {
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+// The library's 64-bit helpers (names unknown): a 32x32-bit product as two words, and that divided by a 32-bit value.
+struct tUnknownSndU64 {
+    unsigned int lo;
+    unsigned int hi;
+};
+tUnknownSndU64 func_003C6380(unsigned int a, unsigned int b);
+unsigned int func_003C64A8(tUnknownSndU64 value, unsigned int divisor);
 
 // Called by cMidiSys's constructor (func_003B97D8) and destructor (func_003B9880); names unknown.
 void func_003B97D8();
