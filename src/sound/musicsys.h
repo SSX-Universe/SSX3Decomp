@@ -113,6 +113,7 @@ tUnknownMusicStream* func_002B1B98(const char* path, const char* name, cSongConf
 class cMusicSys : virtual public cStreamSys {
 public:
     cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode); // func_002B28C0
+    ~cMusicSys();
     // The cStreamSys base, for calls on it and its cBankManager (no source name; it keeps the cBankManager load at
     // the call, as retail does). cSSXAudio reaches it as [this+0x118].
     cStreamSys* GetStreamSys() { return this; }
