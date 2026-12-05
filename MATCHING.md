@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,957 | 65.91% |
+| Matching | 9,963 | 65.95% |
 | Partial | 437 | 2.89% |
-| Not started | 4,713 | 31.20% |
+| Not started | 4,707 | 31.16% |
 | **Total** | **15,107** | |
 
-Code matched: 1,760,032 of 3,333,484 bytes (52.80%).
+Code matched: 1,761,736 of 3,333,484 bytes (52.85%).
 
 ## Per-file summary
 
@@ -41,7 +41,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetmainmenu` | 81 | 7 | 0 | 88 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
-| `sound/musicsys` | 83 | 0 | 2 | 85 |
+| `sound/musicsys` | 84 | 0 | 1 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
 | `sound/ssxAudio` | 78 | 3 | 2 | 83 |
@@ -300,6 +300,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/boostmodifier` | 6 | 1 | 0 | 7 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
 | `object/keyframeanim` | 7 | 0 | 0 | 7 |
+| `realcore/file/ps2/filesys` | 7 | 0 | 25 | 32 |
 | `realcore/std/cmn/ustrcore` | 4 | 3 | 1 | 8 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 2 | 5 | 0 | 7 |
@@ -319,7 +320,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/spring` | 5 | 1 | 0 | 6 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
-| `realcore/file/ps2/filesys` | 6 | 0 | 26 | 32 |
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
@@ -861,6 +861,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cVisualEffect_deferredRender` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffectsMan_construct` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getGlobalScripts` | 1 | 0 | 0 | 1 |
+| `_Unknown/cWScriptCacheEntry_getNumMissionScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getNumProcessScripts` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptCacheEntry_getWScriptScript` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptMission_isMission` | 1 | 0 | 0 | 1 |
@@ -1676,6 +1677,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0035DA00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035DA38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035DF70` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0035E770` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035ED90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360720` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360730` | 1 | 0 | 0 | 1 |
@@ -1939,6 +1941,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/t2Vector_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/t2Vector_ctor_0021CB70` | 1 | 0 | 0 | 1 |
 | `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
+| `_Unknown/updateusers` | 1 | 0 | 0 | 1 |
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackat` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackatz` | 1 | 0 | 0 | 1 |
@@ -2212,6 +2215,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sst3dpos` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstpmult` | 1 | 0 | 0 | 1 |
+| `snd/cmn/svol` | 1 | 0 | 0 | 1 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
@@ -6125,7 +6129,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cWScriptCacheEntry_getNumMissionScripts`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWScriptCacheEntry::getNumMissionScripts(void) const` | Matching | 91.67% | 48 |
 
 ### `_Unknown/cWScriptCacheEntry_getNumProcessScripts`
 
@@ -19205,7 +19213,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0035E770`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRollerModifier::getBodyPose(void) const` | Matching | 98.21% | 224 |
 
 ### `_Unknown/func_0035ED90`
 
@@ -23989,7 +24001,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/updateusers`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::updateusers(LobbyMan *)` | Matching | 0.00% | 248 |
 
 ### `_Unknown/usprintf`
 
@@ -35727,11 +35743,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-6 matching, 0 partial, 26 not started (32 total)
+7 matching, 0 partial, 25 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_overhead` | Matching | 100.00% | 72 |
+| `FILESYS_waitop` | Matching | 100.00% | 312 |
 | `func_003DE4C8()` | Matching | 100.00% | 8 |
 | `FILESYS_bypassqueuefileinfo` | Matching | 100.00% | 408 |
 | `FILESYS_initadr` | Matching | 98.53% | 272 |
@@ -37564,7 +37581,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/svol`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDvol` | Matching | 100.00% | 208 |
 
 ### `sound/asyncsys`
 
@@ -37862,7 +37883,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/musicsys`
 
-83 matching, 0 partial, 2 not started (85 total)
+84 matching, 0 partial, 1 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37903,6 +37924,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownMusicStream::func_002B24C0` | Matching | 99.94% | 64 |
 | `cMusicSys::func_002B43D8` | Matching | 99.74% | 152 |
 | `tUnknownMusicStream::tUnknownMusicStream(char const *, char const *, cSongConfiguration *, cMonitor *, signed char, float *, int, int)` | Matching | 99.45% | 808 |
+| `cMusicSys::func_002B35A0(char const *, int, float *, int)` | Matching | 99.40% | 664 |
 | `cMusicSys::~cMusicSys(void)` | Matching | 99.15% | 520 |
 | `tUnknownMusicStream::func_002B21E0(int)` | Matching | 99.12% | 520 |
 | `cMusicSys::func_002B44D8` | Matching | 98.85% | 104 |
@@ -38304,7 +38326,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_0028D988(cRider *, tWPInGameData *)` | Matching | 99.87% | 1384 |
 | `cSSXAudio::func_0028F140(int)` | Matching | 99.79% | 192 |
 | `cSSXAudio::func_0028CD48` | Matching | 99.77% | 176 |
-| `cSSXAudio::func_0028F478` | Matching | 99.74% | 168 |
+| `cSSXAudio::func_0028F478(char const *, int, float *, int)` | Matching | 99.74% | 168 |
 | `cSSXAudio::func_0028F200` | Matching | 99.69% | 192 |
 | `cSSXAudio::func_0028DF18(int)` | Matching | 99.52% | 336 |
 | `cSSXAudio::func_0028F768` | Matching | 99.51% | 816 |
