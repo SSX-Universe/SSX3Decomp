@@ -4,9 +4,28 @@
 // Stand-in for EA's C file-system library (FILE_*, FILESYS_*), until its real header is reconstructed.
 
 // File information filled in by FILESYS_bypassqueuefileinfo. Only the size is known so far.
-struct tFileInfo {
+typedef struct tFileInfo {
     /* 0x00 */ int Size;
-};
+} tFileInfo;
+
+// The file system's options (PSP name and first fields; 0x1C in the PSP build). size holds the struct's own size
+// (0x24 here). Every file load allocates and frees through malloc and free (set by func_003DE910). The PSP has
+// powercallback, REAL_filedevice, DemoCdRoot and UseDisc after free; the PS2 words there are all zero and
+// unidentified. Size 0x24.
+typedef struct FILESYSOPTS {
+    /* 0x00 */ int size;
+    /* 0x04 */ char* (*malloc)(const char* name, int size, int memtype);
+    /* 0x08 */ int (*free)(void* address);
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ int Unknown18;
+    /* 0x1C */ int Unknown1C;
+    /* 0x20 */ int Unknown20;
+} FILESYSOPTS;
+
+// The file system's options (unnamed in the PSP map; its global is at 0x503E78 there).
+extern FILESYSOPTS D_00450C10;
 
 #ifdef __cplusplus
 extern "C" {
@@ -124,8 +143,9 @@ int BXFILE_exists(const char* name);
 int BXFILE_size(const char* name);
 
 // Loads a packed file into the caller's buffer of the given size.
-char* FILE_loadpackat(const char* name, void* buffer, int size);
-char* FILE_loadpackatz(const char* name, void* buffer, int size);
+// Returns the number of bytes copied (0 if the file couldn't be read).
+int FILE_loadpackat(const char* name, void* buffer, int size);
+int FILE_loadpackatz(const char* name, void* buffer, int size);
 
 // Opens a file and stores its handle in *handle (the game passes 1 and 100 as the middle arguments).
 // Returns non-zero on success.

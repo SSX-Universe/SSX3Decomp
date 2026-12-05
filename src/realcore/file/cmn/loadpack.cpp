@@ -5,14 +5,6 @@
 
 INCLUDE_ASM("realcore/file/cmn/loadpack", FILE_loadpackz);
 #ifdef SKIP_ASM
-// The file library's allocator hooks (set by func_003DE910): Unknown4 allocates, Unknown8 frees.
-struct tUnknown00450C10 {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ char* (*Unknown4)(const char* name, int size, int flags);
-    /* 0x8 */ void (*Unknown8)(void* buffer);
-};
-extern tUnknown00450C10 D_00450C10;
-
 // Loads a packed file and unpacks it into a new buffer. A file that isn't packed comes back as loaded.
 char* FILE_loadpackz(const char* name, int memFlags)
 {
@@ -29,19 +21,19 @@ char* FILE_loadpackz(const char* name, int memFlags)
     if (size == 0 || unpackedSize == 0) {
         return file;
     }
-    packed = D_00450C10.Unknown4(name, size, flags);
+    packed = D_00450C10.malloc(name, size, flags);
     if (packed == 0) {
-        D_00450C10.Unknown8(file);
+        D_00450C10.free(file);
         return 0;
     }
     MEM_copy(packed, file, size);
-    D_00450C10.Unknown8(file);
-    result = D_00450C10.Unknown4(name, unpackedSize, memFlags);
+    D_00450C10.free(file);
+    result = D_00450C10.malloc(name, unpackedSize, memFlags);
     if (result != 0 && unpackz(packed, result) == 0) {
-        D_00450C10.Unknown8(result);
+        D_00450C10.free(result);
         result = 0;
     }
-    D_00450C10.Unknown8(packed);
+    D_00450C10.free(packed);
     // Write back and invalidate the data cache (hand-written in retail).
     asm volatile(".set push\n"
                  ".set noreorder\n"

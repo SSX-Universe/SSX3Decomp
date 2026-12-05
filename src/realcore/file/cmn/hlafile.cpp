@@ -28,15 +28,7 @@ struct REQUESTQUEUE {
     /* 0x4 */ REQUESTSTRUCTtag* tail;
 };
 
-// The file system's memory hooks. D_00450C14 and D_00450C18 are its alloc and free, which most callers reach
-// directly. Size 0xC.
-struct tUnknownFileMemHooks {
-    /* 0x0 */ int Unknown00;
-    /* 0x4 */ char* (*alloc)(const char* name, int size, int memtype);
-    /* 0x8 */ int (*free)(void* address);
-};
-
-extern tUnknownFileMemHooks D_00450C10;
+// D_00450C10.malloc and D_00450C10.free (FILESYSOPTS, filesys.h), which most callers reach directly.
 extern char* (*D_00450C14)(const char* name, int size, int memtype);
 extern int (*D_00450C18)(void* address);
 
@@ -212,7 +204,7 @@ void loadfilesizecallback(int op, int result, void* data)
         int memtype = req->readsize;
         char* buffer;
         req->readsize = size;
-        buffer = D_00450C10.alloc("ASYNCFILEBUF", size, memtype);
+        buffer = D_00450C10.malloc("ASYNCFILEBUF", size, memtype);
         req->loadaddr = buffer;
         req->destaddr = buffer;
         req->fop = FILESYS_read(req->fhandle, req->foffset, buffer, req->readsize > 0x8000 ? 0x8000 : req->readsize, 99,
