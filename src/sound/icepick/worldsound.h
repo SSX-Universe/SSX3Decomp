@@ -40,6 +40,23 @@ struct tAudioVolumeEllipse : public tAudioVolume {
     /* 0x2C */ float m_fDecayRate;
 };
 
+// The cone volume (PSP name and layout): inside it when nearer than m_fRadius and within the cone around m_f3dir
+// whose cosine is m_fcoscone.
+struct tAudioVolumeCone : public tAudioVolume {
+    /* 0x08 */ float m_f3pos[3];
+    /* 0x14 */ float m_fRadius;
+    /* 0x18 */ float m_f3dir[3];
+    /* 0x24 */ float m_fDecayRate;
+    /* 0x28 */ float m_fcoscone;
+    /* 0x2C */ float m_fDropOff;
+};
+
+// The ambient volume (PSP name and layout).
+struct tAudioVolumeAmbient : public tAudioVolume {
+    /* 0x08 */ float m_f3pos[3];
+    /* 0x14 */ float m_fRadius;
+};
+
 // The data tInstanceAudio points to: a header, NumUnknown00 words, then NumVolumes volume records. No PSP name.
 struct tUnknownAudioVolumeData {
     /* 0x0 */ int NumUnknown00;
