@@ -13461,7 +13461,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUnknownFadeScreen47D818::~cUnknownFadeScreen47D818(void)` | Matching | 0.00% | 48 |
+| `cLoadScreen::~cLoadScreen(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_00243B18`
 
@@ -33745,11 +33745,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFadeScreen::cFadeScreen(void)` | Matching | 99.88% | 32 |
 | `cInitLoadScreen::load` | Matching | 99.88% | 32 |
 | `cStartScreen::gainFocus` | Matching | 99.79% | 96 |
+| `cPreGameLoadScreen::update` | Matching | 99.70% | 216 |
 | `cPreFELoadScreen::update` | Matching | 99.70% | 216 |
 | `cInitLoadScreen::update` | Matching | 99.68% | 200 |
 | `cPreStartScreen::update` | Matching | 99.62% | 320 |
 | `cGameLoadScreen::loadTexture` | Matching | 99.53% | 536 |
-| `cPreGameLoadScreen::update` | Matching | 99.52% | 216 |
 | `cLoadIndicator::render` | Matching | 99.46% | 872 |
 | `cFadeScreen::drawFade` | Matching | 99.21% | 544 |
 | `cFELoadScreen::load` | Matching | 99.20% | 520 |
@@ -33762,12 +33762,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameLoadScreen::gainFocus` | Matching | 96.00% | 104 |
 | `cFELoadScreen::gainFocus` | Matching | 96.00% | 104 |
 | `cFadeScreen::update` | Matching | 94.33% | 72 |
-| `cUnknownFadeScreen47D818::loseFocus` | Matching | 93.69% | 64 |
+| `cLoadScreen::loseFocus` | Matching | 93.69% | 64 |
 | `cLoadIndicator::update` | Matching | 93.69% | 64 |
 | `cInitLoadScreen::loseFocus` | Matching | 92.79% | 56 |
 | `cPreGameLoadScreen::loseFocus` | Matching | 92.79% | 56 |
 | `cPreFELoadScreen::loseFocus` | Matching | 92.79% | 56 |
-| `cUnknownFadeScreen47D818::update` | Matching | 87.50% | 32 |
+| `cLoadScreen::update` | Matching | 87.50% | 32 |
 | `cStartScreen::loseFocus` | Matching | 87.50% | 32 |
 | `cPreStartScreen::cPreStartScreen(void)` | Matching | 86.25% | 32 |
 
