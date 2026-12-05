@@ -499,15 +499,17 @@ inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
 
 inline t4Vector& operator-=(t4Vector& a, const t4Vector& b)
 {
-    asm("lqc2 $vf3, %1
-"
-                 "lqc2 $vf4, %2
-"
-                 "vsub.xyzw $vf5, $vf3, $vf4
-"
-                 "sqc2 $vf5, %0"
-                 : "=m"(a)
-                 : "o"(a), "o"(b));
+    // noreorder inside the block, as in operator+=: retail keeps the sqc2 out of a following delay slot
+    // (cLookAtChaseAlgorithm::updateDropWithSpeed).
+    asm(".set push\n"
+        ".set noreorder\n"
+        "lqc2 $vf3, %1\n"
+        "lqc2 $vf4, %2\n"
+        "vsub.xyzw $vf5, $vf3, $vf4\n"
+        "sqc2 $vf5, %0\n"
+        ".set pop"
+        : "=m"(a)
+        : "o"(a), "o"(b));
     return a;
 }
 
