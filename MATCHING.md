@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,007 | 66.24% |
+| Matching | 10,008 | 66.25% |
 | Partial | 445 | 2.95% |
-| Not started | 4,655 | 30.81% |
+| Not started | 4,654 | 30.81% |
 | **Total** | **15,107** | |
 
-Code matched: 1,774,160 of 3,333,484 bytes (53.22%).
+Code matched: 1,774,568 of 3,333,484 bytes (53.23%).
 
 ## Per-file summary
 
@@ -1980,6 +1980,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B1270` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2360` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B2380` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B4FC0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5440` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5450` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5860` | 1 | 0 | 0 | 1 |
@@ -24420,7 +24421,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B4FC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSYS_setopts` | Matching | 98.73% | 408 |
 
 ### `_UnknownLib/func_003B5158`
 
