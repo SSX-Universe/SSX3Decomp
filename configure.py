@@ -97,6 +97,11 @@ CATEGORY_MAP = {
 }
 
 WINE = "wine"
+# One wine prefix per checkout: a single shared wineserver is single-threaded and serialises every
+# compile across all worktrees (8x slower per object under load). Used only if ~/.wine-pool/<dir> exists.
+_WINE_POOL = os.path.expanduser(os.path.join("~/.wine-pool", os.path.basename(os.path.abspath("."))))
+if os.path.isdir(_WINE_POOL):
+    WINE = f"WINEPREFIX={_WINE_POOL} wine"
 if sys.platform == "linux" or sys.platform == "linux2":
     COMPILE_C_RULE = f"{WINE} {COMPILE_C_RULE}"
     COMPILE_CXX_RULE = f"{WINE} {COMPILE_CXX_RULE}"
