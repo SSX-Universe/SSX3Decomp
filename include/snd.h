@@ -97,7 +97,6 @@ int func_003B6528(int bankHandle);
 int SNDbankheadercopy(void* dest, int bankHandle);
 int SNDbankremove(int handle);
 void SNDplaysetdef(SNDPLAYOPTS* opts);
-int func_003BA6E8(int handle); // negative once the sound has finished (SNDover)
 int SNDover(int handle);
 int SNDPKTPLAY_overhead(int channels);
 // Unnamed packet-player queries (the PS2's SND 8 has more of them than the PSP's): a channel's total plus
@@ -112,7 +111,7 @@ void SNDvol(int handle, int volume);
 void SNDpitchmult(int handle, int pitch);
 // The stream for a handle, or null when it is out of range. The PSP build mangles it as SNDSTRMI_getstreamptr(int).
 struct tUnknownSndStream* SNDSTRMI_getstreamptr(int handle);
-void SNDstop(int handle); // stops a bank sound
+int SNDstop(int handle); // stops a bank sound; returns its voice, or negative if it isn't playing
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
 int func_003B6820(int bank, int patch, SNDPLAYOPTS* opts);
 int SNDMIDI_play(SNDPLAYOPTS* opts, int bank, int patch, int unknown);
@@ -188,6 +187,10 @@ int SNDI_midigetseqindex(int handle);
 #endif
 
 int SNDPKTPLAYI_overhead(int channels);
+// Bank sound voices (PSP names and signatures; C++-mangled on the PS2 too).
+int SNDVOICEI_get(int handle); // the voice playing a handle, negative once the sound has finished (SNDover)
+int iSNDpatchkey(int voice, int* key); // steps key through the voice's keys; 0 when there are no more
+void SNDPLATFORM_stop(int key);
 int SNDPLATFORM_packetoverhead();
 int SNDPLATFORM_packetplaycreate(int handle, void* mem);
 
