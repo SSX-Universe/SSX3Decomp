@@ -358,8 +358,23 @@ struct SNDSEQINSTANCE {
     /* 0x2E */ short drumbhandle;
     /* 0x30 */ SNDMIDICHAN smc[16];
 };
-// The sequence slots SNDI_midigetseqindex indexes (the PSP keeps them inside a larger global; name unknown).
-extern SNDSEQINSTANCE D_0050A120[];
+// A note a sequence is playing on a bank voice (PSP type and field names). Size 0x8.
+struct SNDMIDIPARTIAL {
+    /* 0x0 */ int shandle;          // the bank sound's handle, negative when free
+    /* 0x4 */ signed char seqindex; // the sequence slot playing it
+    /* 0x5 */ signed char channel;
+    /* 0x6 */ signed char key;
+    /* 0x7 */ signed char velocity;
+};
+
+// The MIDI player's state (PSP type and field names). Size 0x7C4.
+struct SNDMIDISTATE {
+    /* 0x000 */ SNDSEQINSTANCE ssi[16]; // the sequence slots SNDI_midigetseqindex indexes
+    /* 0x700 */ SNDMIDIPARTIAL smp[24];
+    /* 0x7C0 */ int lasthandle;
+};
+// The MIDI player's state (the PSP build's instance name isn't known).
+extern SNDMIDISTATE D_0050A120;
 // The lock and unlock hooks SNDSYS_entercritical/leavecritical call (PSP: Snd::gMutexLockFn, gMutexUnlockFn).
 extern void (*D_0044C46C)();
 extern void (*D_0044C470)();
