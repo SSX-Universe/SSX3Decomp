@@ -114,7 +114,8 @@ int func_003C6C98(int chan);
 int func_003C6CC0(int chan);
 int SNDSTRM_overheadtap(int taps, int channels);
 int SNDSTRM_overhead(int taps, int channels);
-void SND3dpos(int handle, int azimuth, int elevation);
+int SND3dpos(int handle, int azimuth, int elevation); // returns the voice, or negative once the sound has finished
+void func_003C38E0(int channel); // SND3dpos calls it for each channel it moves
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDvol(int handle, int volume);
 void SNDpitchmult(int handle, int pitch);
@@ -224,7 +225,12 @@ extern SNDGLOBALSTATE D_0050A8E8;
 // declared.
 struct CHANPUB {
     /* 0x00 */ int handle; // PSP name; negative when the channel is free
-    /* 0x04 */ char Unknown04[0x65];
+    /* 0x04 */ char Unknown04[0x18];
+    /* 0x1C */ unsigned short azimuth;        // PSP name
+    /* 0x1E */ short elevation;               // PSP name
+    /* 0x20 */ char Unknown20[0x2C];
+    /* 0x4C */ unsigned short builtinazimuth; // PSP name; SND3dpos adds the azimuth to it
+    /* 0x4E */ char Unknown4E[0x1B];
     /* 0x69 */ signed char Unknown69; // SNDmastervol updates the channels where this is 1
     /* 0x6A */ char Unknown6A[0x22];
 };
