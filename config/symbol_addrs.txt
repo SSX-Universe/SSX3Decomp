@@ -6309,6 +6309,7 @@ func_002AB1C8__10cStreamSysii = 0x002AB1C8; //type:func
 __11cControlleriii14eSOUNDDEF_MODE = 0x002AB200; //type:func
 Update__20cBankMonitorInstanceP11cControllerf = 0x002AB6B0; //type:func
 BANKMONITOR_Update__11cControllerf = 0x002AB7A0; //type:func
+Update__16cMonitorInstanceP11cController = 0x002AB828; //type:func
 MONITOR_Update__11cController = 0x002AB8E8; //type:func
 func_002AB958__9cSSXAudiof = 0x002AB958; //type:func
 __20cBankMonitorInstance = 0x002AB9E0; //type:func
