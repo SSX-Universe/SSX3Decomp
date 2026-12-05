@@ -14,6 +14,8 @@ int NetGameLinkRecv(struct NetGameLinkRefT* link, void* packet, int flag); // re
 int NetGameLinkSend(struct NetGameLinkRefT* link, void* packet, int flag); // sends a packet; > 0 on success
 unsigned int RpcElapsed(); // milliseconds since start (rpc-e)
 unsigned int NetTick();    // the same clock (dirtylibps2)
+// Compares len bytes (len < 0: up to the first string end); returns the first difference (dirtylibps2).
+int NetCompare(const void* a, const void* b, int len);
 void func_003F6A40(); // binds IOP RPC service 0x237; initOnline calls it once VOIPF.IRX is loaded
 void func_003F6AB0(); // clears the flag func_003F6A40 sets; initOnline calls it when VOIPF.IRX fails
 void func_003F6AF0(); // network/gamecomm's func_00266DF8 calls it
