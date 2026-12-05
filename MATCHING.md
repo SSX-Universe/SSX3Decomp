@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,932 | 65.74% |
-| Partial | 436 | 2.89% |
-| Not started | 4,739 | 31.37% |
+| Matching | 9,933 | 65.75% |
+| Partial | 437 | 2.89% |
+| Not started | 4,737 | 31.36% |
 | **Total** | **15,107** | |
 
-Code matched: 1,754,692 of 3,333,484 bytes (52.64%).
+Code matched: 1,754,836 of 3,333,484 bytes (52.64%).
 
 ## Per-file summary
 
@@ -2188,7 +2188,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidi` | 1 | 0 | 12 | 13 |
+| `snd/cmn/smidptch` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sseqavol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqres` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
@@ -37355,7 +37357,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidptch`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDMIDI_pitchmult` | Partial | 95.28% | 184 |
 
 ### `snd/cmn/sover`
 
@@ -37385,7 +37391,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sseqavol`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDseqautovol` | Matching | 100.00% | 144 |
 
 ### `snd/cmn/sseqpaus`
 
