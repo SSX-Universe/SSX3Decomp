@@ -47,6 +47,16 @@ namespace RCMP {
 struct FRAME;
 
 struct DECODER {
+    // Allocation through the movie library memory callbacks (D_00509430); out of line in the library.
+    static void* operator new(unsigned int size);
+    static void* operator new[](unsigned int size);
+    static void* operator new(unsigned int size, const char* name, int align, int offset, int flags);
+    static void* operator new[](unsigned int size, const char* name, int align, int offset, int flags);
+    static void* operator new(unsigned int size, void* ptr);
+    static void* operator new[](unsigned int size, void* ptr);
+    static void operator delete(void* ptr);
+    static void operator delete[](void* ptr);
+
     void ReleaseFrame(FRAME* frame);
 };
 
