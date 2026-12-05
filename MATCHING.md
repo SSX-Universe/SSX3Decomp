@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,005 | 66.23% |
+| Matching | 10,007 | 66.24% |
 | Partial | 445 | 2.95% |
-| Not started | 4,657 | 30.83% |
+| Not started | 4,655 | 30.81% |
 | **Total** | **15,107** | |
 
-Code matched: 1,772,904 of 3,333,484 bytes (53.18%).
+Code matched: 1,774,160 of 3,333,484 bytes (53.22%).
 
 ## Per-file summary
 
@@ -42,9 +42,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `sound/musicsys` | 84 | 1 | 0 | 85 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
+| `sound/ssxAudio` | 80 | 3 | 0 | 83 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
-| `sound/ssxAudio` | 79 | 3 | 1 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
@@ -1988,6 +1988,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B5C40` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B78D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA6E8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003BA888` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA938` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC570` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC910` | 1 | 0 | 0 | 1 |
@@ -24759,7 +24760,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003BA888`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSNDdetunetolinear(int)` | Matching | 97.73% | 176 |
 
 ### `_UnknownLib/func_003BA938`
 
@@ -38289,7 +38294,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-79 matching, 3 partial, 1 not started (83 total)
+80 matching, 3 partial, 0 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38319,6 +38324,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::ResumeAudio` | Matching | 100.00% | 96 |
 | `cSSXAudio::GetCharacterLevel(cRider *)` | Matching | 100.00% | 128 |
 | `cSSXAudio::ReactToWPMixEvent(cRider *, tWPInGameData *)` | Matching | 100.00% | 112 |
+| `cSSXAudio::func_002854F8(int, char const *, int, t4Vector *, int, void *, int, float, int)` | Matching | 100.00% | 1080 |
 | `cSSXAudio::func_00289520(char const *)` | Matching | 99.99% | 304 |
 | `cSSXAudio::InGameInit` | Matching | 99.98% | 664 |
 | `cSSXAudio::StartEvent` | Matching | 99.97% | 128 |
