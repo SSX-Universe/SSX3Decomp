@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,008 | 66.25% |
+| Matching | 10,012 | 66.27% |
 | Partial | 445 | 2.95% |
-| Not started | 4,654 | 30.81% |
+| Not started | 4,650 | 30.78% |
 | **Total** | **15,107** | |
 
-Code matched: 1,774,568 of 3,333,484 bytes (53.23%).
+Code matched: 1,775,176 of 3,333,484 bytes (53.25%).
 
 ## Per-file summary
 
@@ -172,6 +172,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/spincontrol` | 17 | 0 | 2 | 19 |
 | `be/beintoption` | 17 | 0 | 0 | 17 |
 | `main/gamemodehandler` | 15 | 2 | 1 | 18 |
+| `realcore/file/ps2/filesys` | 16 | 1 | 15 | 32 |
 | `scripter/scriptobjcammgr` | 17 | 0 | 0 | 17 |
 | `sound/icepick/worldsound` | 16 | 1 | 0 | 17 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
@@ -195,7 +196,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
-| `realcore/file/ps2/filesys` | 13 | 1 | 18 | 32 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
@@ -1962,6 +1962,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/HasCodec` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movechannel` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movedevice` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vd` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn` | 1 | 0 | 0 | 1 |
@@ -24153,7 +24154,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PS2_SONY_CODEC_INTERNAL::operator delete(void *)` | Matching | 89.00% | 40 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw`
 
@@ -35905,15 +35910,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-13 matching, 1 partial, 18 not started (32 total)
+16 matching, 1 partial, 15 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_overhead` | Matching | 100.00% | 72 |
 | `FILESYS_waitop` | Matching | 100.00% | 312 |
+| `FILESYS_open` | Matching | 100.00% | 184 |
 | `FILESYS_atomic` | Matching | 100.00% | 96 |
 | `func_003DE4C8()` | Matching | 100.00% | 8 |
 | `FILESYS_bypassqueuefileinfo` | Matching | 100.00% | 408 |
+| `FILESYS_close` | Matching | 99.76% | 168 |
 | `FILESYS_callbackop` | Matching | 99.50% | 80 |
 | `FILESYS_cancelop` | Matching | 99.44% | 144 |
 | `FILESYS_opstatus` | Matching | 99.38% | 128 |
@@ -35921,6 +35928,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FILESYS_priorityop` | Matching | 98.88% | 392 |
 | `FILESYS_initadr` | Matching | 98.53% | 272 |
 | `FILESYS_completeop` | Matching | 98.51% | 296 |
+| `FILESYS_read` | Matching | 98.15% | 216 |
 | `iFILESYS_ExecCommand` | Partial | 97.61% | 1144 |
 | `iFILE_delbigclosecallback` | Matching | 91.67% | 48 |
 
