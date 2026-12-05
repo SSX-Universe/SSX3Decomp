@@ -338,6 +338,29 @@ int FILESYS_read(int handle, int offset, void* data, int size, int priority, voi
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_write);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_size);
+#ifdef SKIP_ASM
+FILEOPERATION_def* reserveop();
+// Reports a failed operation (PSP name and signature).
+void iFILE_perror(FILEOPERATION_def* fop);
+
+// Finds an open file's size. Nothing is queued: the operation finishes at once with the length as its value.
+int FILESYS_size(int handle, int priority, void* userdata)
+{
+    FILEOPERATION_def* fop = reserveop();
+    fop->op.sep.type = FOPTYPE_size;
+    fop->userdata = userdata;
+    fop->priority = priority;
+    if (handle != 0) {
+        fop->value = ((HANDLE_def*)handle)->length;
+        fop->status = 1;
+    } else {
+        // The PSP build reports this with REAL_abortmessage first.
+        fop->error = 6;
+        iFILE_perror(fop);
+    }
+    return fop->op.id;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DD878);
 
