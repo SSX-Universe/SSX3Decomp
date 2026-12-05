@@ -124,7 +124,6 @@ void cFont::purge()
 
 INCLUDE_ASM("render/font", downloadTexture__5cFontPC5SHAPE);
 #ifdef SKIP_ASM
-// 98.90%: two argument moves swapped before the second MEM_fill (see docs/problematic_functions.md).
 // Uploads the font's 4-bit image with a white palette whose alpha ramps from clear to solid.
 void cFont::downloadTexture(const SHAPE* shape)
 {
