@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,945 | 65.83% |
+| Matching | 9,946 | 65.84% |
 | Partial | 437 | 2.89% |
-| Not started | 4,725 | 31.28% |
+| Not started | 4,724 | 31.27% |
 | **Total** | **15,107** | |
 
-Code matched: 1,757,416 of 3,333,484 bytes (52.72%).
+Code matched: 1,757,824 of 3,333,484 bytes (52.73%).
 
 ## Per-file summary
 
@@ -319,6 +319,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/spring` | 5 | 1 | 0 | 6 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
+| `realcore/file/ps2/filesys` | 6 | 0 | 26 | 32 |
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
@@ -333,7 +334,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
 | `path/aipath` | 5 | 0 | 0 | 5 |
-| `realcore/file/ps2/filesys` | 5 | 0 | 27 | 32 |
 | `render/bxshadow` | 4 | 1 | 0 | 5 |
 | `render/playerlights` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
@@ -35699,12 +35699,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-5 matching, 0 partial, 27 not started (32 total)
+6 matching, 0 partial, 26 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_overhead` | Matching | 100.00% | 72 |
 | `func_003DE4C8()` | Matching | 100.00% | 8 |
+| `FILESYS_bypassqueuefileinfo` | Matching | 100.00% | 408 |
 | `FILESYS_initadr` | Matching | 98.53% | 272 |
 | `FILESYS_completeop` | Matching | 98.51% | 296 |
 | `iFILE_delbigclosecallback` | Matching | 91.67% | 48 |
