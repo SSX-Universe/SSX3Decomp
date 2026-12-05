@@ -59,6 +59,7 @@ extern int D_0045B018[][4];
 // The reward queries and purchases. Only the members used by decompiled code are declared.
 class cBERewardInterface : public cBEInterface {
 public:
+    cBERewardInterface() : cBEInterface(kNoInit) {}
     static cBERewardDB* getDB();
     void loadRewards(); // not static: retail callers pass the object (cFEStateRewardsRoom, cFEStateRewardGalleryBase::loadRewards)
     bool isRewardsLoaded() const;

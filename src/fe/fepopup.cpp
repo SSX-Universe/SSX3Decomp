@@ -1853,10 +1853,11 @@ int cScreenPopup::getCurrentlySelected()
     if (!mpMenu) {
         return info.miDefaultOption;
     }
-    if (meType != ePopupType_EntryBox) {
-        return mpMenu->mScrollItemCurrent - 1;
+    int selected = mpMenu->mScrollItemCurrent;
+    if (meType == ePopupType_EntryBox) {
+        return selected;
     }
-    return mpMenu->mScrollItemCurrent;
+    return selected - 1;
 }
 #endif
 

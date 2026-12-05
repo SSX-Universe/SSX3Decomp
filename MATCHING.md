@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,130 | 67.06% |
-| Partial | 356 | 2.36% |
+| Matching | 10,132 | 67.07% |
+| Partial | 354 | 2.34% |
 | Not started | 4,620 | 30.58% |
 | **Total** | **15,106** | |
 
-Code matched: 1,806,904 of 3,333,236 bytes (54.21%).
+Code matched: 1,807,032 of 3,333,236 bytes (54.21%).
 
 ## Per-file summary
 
@@ -34,7 +34,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
-| `be/beintreward` | 100 | 1 | 0 | 101 |
+| `be/beintreward` | 101 | 0 | 0 | 101 |
 | `ai/rider` | 89 | 8 | 9 | 106 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetmainmenu` | 82 | 6 | 0 | 88 |
@@ -42,7 +42,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 80 | 6 | 0 | 86 |
 | `sound/musicsys` | 84 | 1 | 0 | 85 |
 | `sound/ssxAudio` | 81 | 2 | 0 | 83 |
-| `fe/fepopup` | 78 | 4 | 1 | 83 |
+| `fe/fepopup` | 79 | 3 | 1 | 83 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
@@ -29073,7 +29073,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-100 matching, 1 partial, 0 not started (101 total)
+101 matching, 0 partial, 0 not started (101 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29166,10 +29166,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getTrackHighScore(int, int, int, int) const` | Matching | 95.00% | 80 |
 | `cBERewardInterface::calculateCollectibleMedal(int, int) const` | Matching | 94.44% | 72 |
 | `cBERewardInterface::calculateBigChallengeMedal(int, int) const` | Matching | 94.44% | 72 |
+| `cBERewardInterface::getThis` | Matching | 94.35% | 80 |
 | `cBERewardInterface::markRewardOwned(int, char *) const` | Matching | 93.75% | 64 |
 | `cBERewardInterface::func_00157EA0(int, int, int) const` | Matching | 93.75% | 64 |
 | `cBERewardInterface::setBit(int, unsigned char *) const` | Matching | 93.75% | 64 |
-| `cBERewardInterface::getThis` | Partial | 93.00% | 80 |
 | `cBERewardInterface::isRewardOwned(int, char const *) const` | Matching | 92.86% | 56 |
 | `cBERewardInterface::isBitSet(int, unsigned char const *) const` | Matching | 92.86% | 56 |
 | `cBERewardInterface::isBetterMedal(eBEMedalID, eBEMedalID) const` | Matching | 91.67% | 48 |
@@ -30696,7 +30696,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-78 matching, 4 partial, 1 not started (83 total)
+79 matching, 3 partial, 1 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30718,6 +30718,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::getStringSize(cUIText *, char const *, tRect *)` | Matching | 100.00% | 192 |
 | `cScreenPopup::getStringSize(cUIText *, unsigned short const *, tRect *)` | Matching | 100.00% | 192 |
 | `cScreenPopup::restoreElements` | Matching | 100.00% | 1208 |
+| `cScreenPopup::getCurrentlySelected` | Matching | 100.00% | 48 |
 | `cUIStateBuyPopup::cUIStateBuyPopup(cUIEngine *, cUIState *, char)` | Matching | 100.00% | 136 |
 | `cScreenPopup::cScreenPopup(cUIEngine *, cUIState *)` | Matching | 99.99% | 424 |
 | `cScreenPopup::onGainTransition(bool)` | Matching | 99.97% | 416 |
@@ -30766,7 +30767,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::setPrivateDefaultOption(cUIMenu *, int, ePopupType)` | Matching | 95.45% | 88 |
 | `cScreenPopup::getStringSize(cUIText *, tRect *)` | Matching | 95.00% | 80 |
 | `cScreenPopup::onUpdate` | Matching | 95.00% | 80 |
-| `cScreenPopup::getCurrentlySelected` | Partial | 94.17% | 48 |
 | `cScreenPopup::getTextBoxWrapSize(cUIText *, char const *, t3Vector &)` | Matching | 93.75% | 64 |
 | `cScreenPopup::hideWidgetSafe(cUIThing *)` | Matching | 92.86% | 56 |
 | `cScreenPopup::showWidgetSafe(cUIThing *)` | Matching | 92.86% | 56 |

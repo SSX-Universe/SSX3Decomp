@@ -313,6 +313,11 @@ example, when you replace a stub header they included).
   compiler made the pointer itself; a `*p++` in the source is incremented where it is used. A `return x;`
   whose copy sits in the delay slot of the test before it, with a bare `jr ra; nop` at the end, is an early
   `if (...) return x;`, not the last statement of the function.
+- **The order of the stores after a `new` says what the constructor does.** The scheduler is free to reorder
+  the stores to the new object and the store of its pointer, and the order it picks depends on where each was
+  written. `cBERewardInterface::getThis` has `bIsActive = false`, the vtable pointer, then `instance`: the
+  constructor leaves bIsActive alone and getThis sets it after the `new`. With the member set in the
+  constructor the `instance` store comes first.
 - **Static initialisers get random names.** GCC 2.95 names a unit's initialiser
   `__static_initialization_and_destruction_0` and its stubs `_GLOBAL_$I$`/`$D$<file><random>`, so objdiff
   can't pair them with retail's `func_` placeholders. To decompile one, add a line `<unit> <initialiser>

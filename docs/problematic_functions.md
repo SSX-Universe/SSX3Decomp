@@ -578,13 +578,10 @@ a flag set by an if, a direct if, and isBackCountry() (PSP name) written two way
 Horner evaluation of a cubic. Same loads, multiplies and adds; retail gives each step's result a new float
 register (fv1, then fv0, ft0..ft2 for the loads), GCC here reuses fv0/fv1. Tried: the single Horner
 expression (91.67%), loading the four coefficients into locals first (91.67%), the expanded polynomial (53%).
-
-## be/beintreward: getThis__18cBERewardInterface (93.00%)
-
-Same calls and stores; retail stores the new object in `instance` after the implicit constructor's two stores
-(bIsActive, then the vtable pointer), the C++ stores it first. Tried: `instance = new ... cBERewardInterface;`,
-a local for the result (both 93%). The sibling interfaces' getThis set bIsActive after the new and match; this
-one doesn't.
+The stepwise form (`float result = coeffs[0]; result = result * t + coeffs[1];` and so on) gives retail's first
+step (product in $f1, coefficients in $f2-$f4) and second step, but the last product stays in $f0 where retail
+uses $f1. 60 combinations of the step spellings (`result *= t; result += c`, operand orders, a final
+`return result * t + coeffs[3]`) were compiled; none gives the last product its own register.
 
 ## object/animcombo: `__14cAnimComboNodeiP15tInstanceRecordPC18tMakeAnimComboData` (90.11%)
 
@@ -715,16 +712,19 @@ Matched until #3152 added cDebugLobbyScreen's cBXString members and handlers to 
 difference objdiff reports is the relocation of the second `lui a0, %hi(D_0045D4F8)` (0xF8): ours pairs it as
 `%hi([.rodata])` with `%lo([.rodata]+0xa0)`, retail as `%hi(D_0045D4F8)`. The instruction bytes and the linked ELF are
 identical. Likely fixed once the unit's rodata strings are split out as named symbols.
-## fe/fepopup: `getCurrentlySelected__12cScreenPopup` (94.17%), `getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector` (90.46%)
+## fe/fepopup: `getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector` (90.46%)
 
-- getCurrentlySelected: only the register of the selected index differs. Retail loads it into a1, the menu pointer
-  register; ours uses v0. Tried a local (unsigned char or int), a ternary and the opposite branch order.
 - getTextBoxSize(wide string): same logic as the char overload, which matches. Retail keeps the write pointer into
   the line in a saved register and loads 0xD each time; ours hoists 0xD instead. An explicit write pointer gets
   91.25% but not a match.
 ## fe/festatenetaccount: `func_001AC408__21cFEUseExistingAccount` (90.00%)
 
 Returns true when both func_001AC360 and func_001AC2B8 do. Only the last two instructions differ (retail `addiu v1,1; movz v1,zero,v0`, ours `sltu v1,zero,v0`). Tried: `return a && b`, early returns, if/else, ternaries and a local holding 1 (bulletin 51) in int and bool.
+Lead (also for `func_00261460__8BuddyMan` and the cFEStateCreateStep1 pair): the `movz` survives only when the
+register holding 1 is not set in the conditional move's own basic block, or has another use; otherwise combine
+folds the pair into `sltu`. A `bool result = true;` at the top with early `return false;`s keeps `li 1` + `movz`
+(BuddyMan: 12 instructions, as retail) but returns through v0 with separate exits; with a separate
+`bool result = false;` the 1 gets its own register and a copy. What the source had there is still unknown.
 ## render/ps2graphicsman: `LockFrameToTexture__15cPS2GraphicsManib` (95.98%), `ShadowClearLockTexture__15cPS2GraphicsManiRC5tARGB` (95.83%), `RestoreFrameLock__15cPS2GraphicsMan` (97.20%)
 
 All three end in the July 17 inline cPS2GraphicsMan::AddDMAToWorld (header). Same instructions; only the registers in it

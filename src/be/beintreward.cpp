@@ -30,11 +30,11 @@ extern const tUnknownTrophyEvent D_0045AAD8[3][4][5];
 
 INCLUDE_ASM("be/beintreward", getThis__18cBERewardInterface);
 #ifdef SKIP_ASM
-// 93.00%: retail stores instance after the constructor's two stores, this before. See docs/problematic_functions.md.
 cBERewardInterface* cBERewardInterface::getThis()
 {
     if (instance == 0) {
         instance = new ("BERewardInt", 0, 0) cBERewardInterface;
+        instance->bIsActive = false;
     }
     return instance;
 }
