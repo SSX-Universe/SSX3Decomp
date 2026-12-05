@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,098 | 66.85% |
-| Partial | 380 | 2.52% |
+| Matching | 10,099 | 66.85% |
+| Partial | 379 | 2.51% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,794,176 of 3,333,236 bytes (53.83%).
+Code matched: 1,794,424 of 3,333,236 bytes (53.83%).
 
 ## Per-file summary
 
@@ -73,7 +73,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `render/bxps2tex` | 44 | 4 | 1 | 49 |
-| `sharedfileio/sharedfileio` | 40 | 8 | 0 | 48 |
+| `sharedfileio/sharedfileio` | 41 | 7 | 0 | 48 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -36354,18 +36354,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `llSFIOGetSignatureMethod` | Matching | 91.67% | 48 |
 | `llSFIOValidateSystemData` | Matching | 75.00% | 16 |
 | `llSFIOProcessDelete` | Partial | 72.46% | 1064 |
-| `llSFIOProcessCreate` | Partial | 64.85% | 1368 |
+| `llSFIOProcessCreate` | Partial | 68.56% | 1368 |
 | `llSFIOCalculateSaveSize` | Partial | 62.50% | 72 |
 
 ### `sharedfileio/sharedfileio`
 
-40 matching, 8 partial, 0 not started (48 total)
+41 matching, 7 partial, 0 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SFIOGetFirstDevice` | Matching | 100.00% | 56 |
 | `_SFIOValidateNoAction` | Matching | 100.00% | 8 |
 | `_SFIOProcessNoAction` | Matching | 100.00% | 8 |
+| `SFIOGetNextDevice` | Matching | 99.98% | 248 |
 | `SFIOGetStorageMediaInfo` | Matching | 99.98% | 176 |
 | `_SFIOValidateSeekReadWrite` | Matching | 99.97% | 136 |
 | `_SFIOValidateOpen` | Matching | 99.96% | 104 |
@@ -36393,6 +36394,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOCloseStart` | Matching | 98.47% | 272 |
 | `SFIOGetDeviceInformation` | Matching | 96.43% | 112 |
 | `_SFIOValidateDelete` | Matching | 96.12% | 104 |
+| `_SFIOProcessRecover` | Partial | 94.76% | 216 |
 | `SFIOShiftJISToString` | Partial | 94.75% | 440 |
 | `SFIORecoverFlushStart` | Matching | 94.33% | 72 |
 | `SFIORecoverCloseStart` | Matching | 94.33% | 72 |
@@ -36403,14 +36405,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFIOCalculateSaveSize` | Matching | 87.50% | 32 |
 | `SFIOGetSignatureMethod` | Matching | 87.50% | 32 |
 | `SFIOGetReservedSize` | Matching | 87.50% | 32 |
-| `_SFIOProcessRecover` | Partial | 83.69% | 216 |
 | `SFIOGetNumDevices` | Partial | 77.86% | 56 |
 | `SFIOGetLastError` | Matching | 74.75% | 16 |
 | `SFIOIsInitialized` | Matching | 74.75% | 16 |
+| `_SFIOProcessClose` | Partial | 66.97% | 320 |
 | `_SFIOProcessOpen` | Partial | 66.56% | 704 |
-| `_SFIOProcessClose` | Partial | 62.30% | 320 |
 | `_SFIOProcessSeekReadWrite` | Partial | 61.61% | 248 |
-| `SFIOGetNextDevice` | Partial | 0.00% | 248 |
 
 ### `sharedlogin/llsharedlogin`
 

@@ -37,27 +37,35 @@ int SFIOGetLastDevice(unsigned short devices)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetNextDevice);
 #ifdef SKIP_ASM
-// Not matching: the search loops compile differently, see docs/problematic_functions.md
 // direction 0 finds the next device after the current one, 1 the one before; -1 when there is none.
 int SFIOGetNextDevice(unsigned short devices, int direction)
 {
     short device = *(short*)&_SFIOState->file.device;
+    int result;
 
     if (direction == 0) {
         device++;
         while (device < 8 && !((devices >> device) & 1)) {
             device++;
         }
-        return device < 8 ? device : -1;
-    }
-    if (direction == 1) {
+        if (device >= 8) {
+            result = -1;
+        } else {
+            result = device;
+        }
+    } else if (direction == 1) {
         device--;
         while (device >= 0 && !((devices >> device) & 1)) {
             device--;
         }
-        return device > -1 ? device : -1;
+        result = device;
+        if (result <= -1) {
+            result = -1;
+        }
+    } else {
+        return 18;
     }
-    return 18;
+    return result;
 }
 #endif
 
@@ -486,7 +494,7 @@ int _SFIOProcessSeekReadWrite(int error, int* state, unsigned int* size)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOProcessClose);
 #ifdef SKIP_ASM
-// 62.3%: same steps, different layout, see docs/problematic_functions.md
+// 67.0%: same steps, different layout, see docs/problematic_functions.md
 int _SFIOProcessClose(int error, int* state, unsigned int* size)
 {
     if (state == 0 || size == 0) {
@@ -529,14 +537,14 @@ int _SFIOProcessClose(int error, int* state, unsigned int* size)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", _SFIOProcessRecover);
 #ifdef SKIP_ASM
-// 83.7%: same steps, different layout, see docs/problematic_functions.md
+// 94.8%: same steps; one load is scheduled ahead of a constant, see docs/problematic_functions.md
 int _SFIOProcessRecover(int error, int* state, unsigned int* size)
 {
     if (state == 0 || size == 0 || (unsigned int)(_SFIOState->state - 11) >= 3) {
         return 18;
     }
     *state = 1;
-    switch (_SFIOState->action) {
+    switch ((unsigned int)_SFIOState->action) {
     case 24: // flush
         _SFIOState->action = 25;
         _SFIOCallbacks->close(_SFIOState->file.handle);
