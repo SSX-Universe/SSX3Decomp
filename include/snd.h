@@ -110,10 +110,14 @@ int SNDbankremove(int handle);
 void SNDplaysetdef(SNDPLAYOPTS* opts);
 int SNDover(int handle);
 int SNDPKTPLAY_overhead(int channels);
+int SNDPKTPLAY_stop(int chan); // stops a packet-player channel and frees its buffers; returns 0
 // Unnamed packet-player queries (the PS2's SND 8 has more of them than the PSP's): a channel's total plus
 // outstanding frames, and its outstanding frames.
 int func_003C6C98(int chan);
 int func_003C6CC0(int chan);
+int func_003C6CE0(int chan, int a, int b); // SNDPKTPLAY_stop calls it with (chan, 0, 0x7FFFFFFF)
+void func_003C7080(void);
+int func_003B5E98(void* handle); // SNDPKTPLAY_stop calls it on each of a channel's buffers
 int SNDSTRM_overheadtap(int taps, int channels);
 int SNDSTRM_overhead(int taps, int channels);
 int SND3dpos(int handle, int azimuth, int elevation); // returns the voice, or negative once the sound has finished
