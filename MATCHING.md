@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,806 | 64.91% |
-| Partial | 424 | 2.81% |
-| Not started | 4,877 | 32.28% |
+| Matching | 9,810 | 64.94% |
+| Partial | 431 | 2.85% |
+| Not started | 4,866 | 32.21% |
 | **Total** | **15,107** | |
 
-Code matched: 1,727,012 of 3,333,484 bytes (51.81%).
+Code matched: 1,727,636 of 3,333,484 bytes (51.83%).
 
 ## Per-file summary
 
@@ -238,6 +238,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `bx/cubicspline` | 9 | 1 | 0 | 10 |
 | `camera/trigger/cameratriggervolumes` | 8 | 2 | 0 | 10 |
+| `dirtysock/protoaries-e` | 4 | 6 | 0 | 10 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
@@ -2077,6 +2078,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D76F0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D7B98` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D7C38` | 0 | 1 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D7D58` | 0 | 1 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D7EC8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8008` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8028` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8040` | 1 | 0 | 0 | 1 |
@@ -2101,7 +2104,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `dirtysock/dirtylibps2` | 1 | 0 | 1 | 2 |
-| `dirtysock/protoaries-e` | 1 | 0 | 9 | 10 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
@@ -27799,11 +27801,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D7D58`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D7D58` | Partial | 86.74% | 368 |
 
 ### `_UnknownLib/sn114lib/func_003D7EC8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D7EC8` | Matching | 98.75% | 320 |
 
 ### `_UnknownLib/sn114lib/func_003D8008`
 
@@ -30910,11 +30920,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/protoaries-e`
 
-1 matching, 0 partial, 9 not started (10 total)
+4 matching, 6 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `ProtoAriesDestroy` | Matching | 100.00% | 128 |
 | `ProtoAriesUpdate` | Matching | 100.00% | 8 |
+| `ProtoAriesPeek` | Partial | 99.74% | 456 |
+| `ProtoAriesRecv` | Partial | 98.57% | 336 |
+| `ProtoAriesCreate` | Partial | 98.50% | 320 |
+| `ProtoAriesStatus` | Partial | 97.81% | 320 |
+| `ProtoAriesUnlisten` | Matching | 97.22% | 144 |
+| `ProtoAriesSend` | Partial | 92.62% | 320 |
+| `ProtoAriesListen` | Partial | 88.98% | 256 |
+| `ProtoAriesRecvCB` | Matching | 87.50% | 32 |
 
 ### `dirtysock/protoname-e`
 
