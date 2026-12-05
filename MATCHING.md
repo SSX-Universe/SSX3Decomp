@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,115 | 66.96% |
-| Partial | 363 | 2.40% |
+| Matching | 10,117 | 66.97% |
+| Partial | 361 | 2.39% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,803,024 of 3,333,236 bytes (54.09%).
+Code matched: 1,805,456 of 3,333,236 bytes (54.17%).
 
 ## Per-file summary
 
@@ -230,7 +230,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
-| `sharedfileio/llsharedfileio` | 8 | 3 | 0 | 11 |
+| `sharedfileio/llsharedfileio` | 10 | 1 | 0 | 11 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/bxustr` | 11 | 0 | 0 | 11 |
 | `util/consoleconfig` | 10 | 1 | 0 | 11 |
@@ -36341,20 +36341,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/llsharedfileio`
 
-8 matching, 3 partial, 0 not started (11 total)
+10 matching, 1 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `llSFIOValidateFilename` | Matching | 100.00% | 8 |
 | `llSFIOEnableSharing` | Matching | 100.00% | 8 |
 | `llSFIOGetReservedSize` | Matching | 100.00% | 8 |
+| `llSFIOProcessCreate` | Matching | 99.77% | 1368 |
 | `llSFIOMakeNames` | Matching | 99.73% | 224 |
+| `llSFIOProcessDelete` | Matching | 99.36% | 1064 |
 | `llSFIOGetDeviceInformation` | Matching | 97.11% | 152 |
 | `llSFIOMakeSearchName` | Matching | 96.67% | 120 |
 | `llSFIOGetSignatureMethod` | Matching | 91.67% | 48 |
 | `llSFIOValidateSystemData` | Matching | 75.00% | 16 |
-| `llSFIOProcessDelete` | Partial | 72.46% | 1064 |
-| `llSFIOProcessCreate` | Partial | 64.85% | 1368 |
 | `llSFIOCalculateSaveSize` | Partial | 62.50% | 72 |
 
 ### `sharedfileio/sharedfileio`

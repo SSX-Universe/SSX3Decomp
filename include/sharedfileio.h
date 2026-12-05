@@ -37,7 +37,7 @@ typedef struct SFIOCallbacksT {
     void (*flush)(int handle);                                                   // 0x38
     void (*setAttr)(int handle, unsigned int attr);                             // 0x3C
     int (*process)(int* action, int* result);                                  // 0x40
-    char* (*getFile)(char* name);                                               // 0x44
+    void (*getFile)(char* name);                                               // 0x44
     int (**processFuncs)(int error, int* state, unsigned int* size); // 0x48: _SFIOProcessFuncs, by SFIOStateT state
     int (**validateFuncs)(int error, int state, unsigned int size);  // 0x4C: _SFIOValidateFuncs, by SFIOStateT action
     SFIOSaveInfoT systemData; // 0x050: SFIOSetSystemData's copy
@@ -83,7 +83,7 @@ typedef struct SFIOGameCallbacksT {
     void (*flush)(int handle);
     void (*setAttr)(int handle, unsigned int attr);
     int (*process)(int* action, int* result);
-    char* (*getFile)(char* name);
+    void (*getFile)(char* name);
 } SFIOGameCallbacksT;
 
 extern SFIOStateT* _SFIOState;         // 0x004A4BD8 ($gp)

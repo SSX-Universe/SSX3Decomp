@@ -91,8 +91,12 @@ int llSFIOProcessCreate(int error, int* state, unsigned int* size)
     int retry;
     int device;
     int handle;
+    int iconHandle;
 
-    if (state == 0 || size == 0) {
+    if (state == 0) {
+        return 18;
+    }
+    if (size == 0) {
         return 18;
     }
     current = _SFIOState->state;
@@ -106,7 +110,7 @@ int llSFIOProcessCreate(int error, int* state, unsigned int* size)
             llSFIOMakeSearchName(search, &_SFIOCallbacks->systemData, _SFIOState->file.name);
             _SFIOState->action = 2;
             _SFIOCallbacks->find(search, _SFIOState->file.device);
-            return 0;
+            break;
         }
         if (error != 3) {
             *state = 2;
@@ -117,67 +121,81 @@ int llSFIOProcessCreate(int error, int* state, unsigned int* size)
             // no card: try the next device
             device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
             _SFIOState->file.device = device;
-            if (device == -1) {
-                goto noDevice;
+            if (device != -1) {
+                _SFIOState->action = retry;
+                _SFIOCallbacks->mount(device);
+                return 0;
             }
-            _SFIOState->action = retry;
-            _SFIOCallbacks->mount(device);
-            return 0;
+            *state = 2;
+            return SFIOGetLastError();
         }
         *state = 2;
         return error;
     case 2: // find
-        if (error != 0) {
-            goto unMountRecover;
+        if (error == 0) {
+            if (*size == 0) {
+                _SFIOState->action = 3;
+                _SFIOCallbacks->freeSpace(_SFIOState->file.device);
+                break;
+            }
+            if (*size != 1) {
+                *state = 2;
+                return 10;
+            }
+            // already there
+            SFIOSetLastError(8);
+            _SFIOState->action = 26;
+            _SFIOCallbacks->unMount(_SFIOState->file.device);
+            break;
         }
-        if (*size == 0) {
-            _SFIOState->action = 3;
-            _SFIOCallbacks->freeSpace(_SFIOState->file.device);
-            return 0;
-        }
-        if (*size != 1) {
-            goto badSize;
-        }
-        // already there
-        SFIOSetLastError(8);
-        goto unMount;
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
     case 3: // free space
-        if (error != 0) {
-            goto unMountRecover;
+        if (error == 0) {
+            if ((int)*size < 0) {
+                *state = 2;
+                return 10;
+            }
+            if (*size >= _SFIOCallbacks->saveSize) {
+                _SFIOState->action = 4;
+                _SFIOCallbacks->freeEntry(_SFIOState->file.device);
+                break;
+            }
+            SFIOSetLastError(14);
+            _SFIOState->action = 26;
+            _SFIOCallbacks->unMount(_SFIOState->file.device);
+            break;
         }
-        if ((int)*size < 0) {
-            goto badSize;
-        }
-        if (*size >= _SFIOCallbacks->saveSize) {
-            _SFIOState->action = 4;
-            _SFIOCallbacks->freeEntry(_SFIOState->file.device);
-            return 0;
-        }
-        SFIOSetLastError(14);
-        goto unMount;
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
     case 4: // free entries
-        if (error != 0) {
-            goto unMountRecover;
+        if (error == 0) {
+            if ((int)*size < 0) {
+                *state = 2;
+                return 10;
+            }
+            if (*size >= _SFIOCallbacks->saveBlocks) {
+                llSFIOMakeNames(_SFIOState->file.dir, _SFIOState->file.path, &_SFIOCallbacks->systemData,
+                                _SFIOState->file.name);
+                _SFIOState->action = 5;
+                _SFIOCallbacks->create(_SFIOState->file.dir, _SFIOCallbacks->saveSize, _SFIOState->file.device);
+                break;
+            }
+            SFIOSetLastError(14);
+            _SFIOState->action = 26;
+            _SFIOCallbacks->unMount(_SFIOState->file.device);
+            break;
         }
-        if ((int)*size < 0) {
-            goto badSize;
-        }
-        if (*size >= _SFIOCallbacks->saveBlocks) {
-            llSFIOMakeNames(_SFIOState->file.dir, _SFIOState->file.path, &_SFIOCallbacks->systemData,
-                            _SFIOState->file.name);
-            _SFIOState->action = 5;
-            _SFIOCallbacks->create(_SFIOState->file.dir, _SFIOCallbacks->saveSize, _SFIOState->file.device);
-            return 0;
-        }
-        SFIOSetLastError(14);
-        goto unMount;
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
     case 5: // create
-        if (error != 0) {
-            goto unMountRecover;
+        if (error == 0) {
+            _SFIOState->action = 14;
+            _SFIOCallbacks->open(_SFIOState->file.dir, _SFIOState->file.dir, _SFIOState->file.device, 0x203);
+            break;
         }
-        _SFIOState->action = 14;
-        _SFIOCallbacks->open(_SFIOState->file.dir, _SFIOState->file.dir, _SFIOState->file.device, 0x203);
-        return 0;
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
     case 14: // open the system data
         if (error == 0) {
             handle = *size;
@@ -185,126 +203,125 @@ int llSFIOProcessCreate(int error, int* state, unsigned int* size)
                 _SFIOState->action = 16;
                 _SFIOState->file.handle = handle;
                 _SFIOCallbacks->flush(handle);
+                break;
+            }
+            SFIOSetLastError(error);
+            return SFIORecoverFlushStart(&_SFIOState->file, state);
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverFlushStart(&_SFIOState->file, state);
+    case 16: // flush
+        if (error == 0) {
+            _SFIOState->action = 17;
+            _SFIOCallbacks->close(_SFIOState->file.handle);
+            break;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverCloseStart(&_SFIOState->file, state);
+    case 17: // close
+        if (error == 0) {
+            _SFIOState->action = 6;
+            _SFIOCallbacks->open(_SFIOState->file.dir, "view.ico", _SFIOState->file.device, 0x203);
+            break;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+    case 6: // open view.ico
+        if (error == 0) {
+            iconHandle = *size;
+            _SFIOState->action = 7;
+            _SFIOState->file.handle = iconHandle;
+            _SFIOCallbacks->write(iconHandle, (const void*)_SFIOCallbacks->systemData.unk000,
+                                  _SFIOCallbacks->systemData.dataSize);
+            break;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+    case 7: // write view.ico
+        if (error == 0) {
+            _SFIOState->action = 8;
+            _SFIOCallbacks->flush(_SFIOState->file.handle);
+            break;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverFlushStart(&_SFIOState->file, state);
+    case 8: // flush view.ico
+        if (error == 0) {
+            _SFIOState->action = 9;
+            _SFIOCallbacks->close(_SFIOState->file.handle);
+            break;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverCloseStart(&_SFIOState->file, state);
+    case 9: // close view.ico
+        if (error == 0) {
+            _SFIOState->action = 10;
+            _SFIOCallbacks->open(_SFIOState->file.dir, "icon.sys", _SFIOState->file.device, 0x203);
+            break;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+    case 10: // open icon.sys
+        if (error == 0) {
+            _SFIOState->file.handle = *size;
+            _SFIOState->action = 11;
+            _SFIOCallbacks->write(_SFIOState->file.handle, _SFIOCallbacks->systemData.unk008, 0x3C4);
+            break;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+    case 11: // write icon.sys
+        if (error == 0) {
+            _SFIOState->action = 12;
+            _SFIOCallbacks->flush(_SFIOState->file.handle);
+            break;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverFlushStart(&_SFIOState->file, state);
+    case 12: // flush icon.sys
+        if (error == 0) {
+            _SFIOState->action = 13;
+            _SFIOCallbacks->close(_SFIOState->file.handle);
+            break;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverCloseStart(&_SFIOState->file, state);
+    case 13: // close icon.sys
+        if (error == 0) {
+            _SFIOState->action = 26;
+            _SFIOCallbacks->unMount(_SFIOState->file.device);
+            break;
+        }
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+    case 26: // unmount
+        if (error == 0) {
+            if (_SFIOState->state == 4) {
+                *state = 2;
+                return SFIOGetLastError();
+            }
+            if (SFIOGetLastError() == 0) {
+                *state = 2;
                 return 0;
             }
-        }
-        goto flushRecover;
-    case 16: // flush
-        if (error != 0) {
-            goto closeRecover;
-        }
-        _SFIOState->action = 17;
-        _SFIOCallbacks->close(_SFIOState->file.handle);
-        return 0;
-    case 17: // close
-        if (error != 0) {
-            goto unMountRecover;
-        }
-        _SFIOState->action = 6;
-        _SFIOCallbacks->open(_SFIOState->file.dir, "view.ico", _SFIOState->file.device, 0x203);
-        return 0;
-    case 6: // open view.ico
-        if (error != 0) {
-            goto unMountRecover;
-        }
-        handle = *size;
-        _SFIOState->action = 7;
-        _SFIOState->file.handle = handle;
-        _SFIOCallbacks->write(handle, (const void*)_SFIOCallbacks->systemData.unk000,
-                              _SFIOCallbacks->systemData.dataSize);
-        return 0;
-    case 7: // write view.ico
-        if (error != 0) {
-            goto flushRecover;
-        }
-        _SFIOState->action = 8;
-        _SFIOCallbacks->flush(_SFIOState->file.handle);
-        return 0;
-    case 8: // flush view.ico
-        if (error != 0) {
-            goto closeRecover;
-        }
-        _SFIOState->action = 9;
-        _SFIOCallbacks->close(_SFIOState->file.handle);
-        return 0;
-    case 9: // close view.ico
-        if (error != 0) {
-            goto unMountRecover;
-        }
-        _SFIOState->action = 10;
-        _SFIOCallbacks->open(_SFIOState->file.dir, "icon.sys", _SFIOState->file.device, 0x203);
-        return 0;
-    case 10: // open icon.sys
-        if (error != 0) {
-            goto unMountRecover;
-        }
-        handle = *size;
-        _SFIOState->file.handle = handle;
-        _SFIOState->action = 11;
-        _SFIOCallbacks->write(handle, _SFIOCallbacks->systemData.unk008, 0x3C4);
-        return 0;
-    case 11: // write icon.sys
-        if (error != 0) {
-            goto flushRecover;
-        }
-        _SFIOState->action = 12;
-        _SFIOCallbacks->flush(_SFIOState->file.handle);
-        return 0;
-    case 12: // flush icon.sys
-        if (error != 0) {
-            goto closeRecover;
-        }
-        _SFIOState->action = 13;
-        _SFIOCallbacks->close(_SFIOState->file.handle);
-        return 0;
-    case 13: // close icon.sys
-        if (error != 0) {
-            goto unMountRecover;
-        }
-    unMount:
-        _SFIOState->action = 26;
-        _SFIOCallbacks->unMount(_SFIOState->file.device);
-        return 0;
-    case 26: // unmount
-        if (error != 0) {
-            *state = 2;
-            return error;
-        }
-        if (_SFIOState->state == 4) {
+            // something failed: try the next device
+            device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
+            _SFIOState->file.device = device;
+            if (device != -1) {
+                _SFIOState->action = 1;
+                _SFIOCallbacks->mount(device);
+                return 0;
+            }
             *state = 2;
             return SFIOGetLastError();
         }
-        if (SFIOGetLastError() == 0) {
-            *state = 2;
-            return 0;
-        }
-        device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
-        _SFIOState->file.device = device;
-        if (device == -1) {
-            goto noDevice;
-        }
-        _SFIOState->action = 1;
-        _SFIOCallbacks->mount(device);
-        return 0;
+        *state = 2;
+        return error;
     default:
         *state = 2;
         return 18;
     }
-badSize:
-    *state = 2;
-    return 10;
-noDevice:
-    *state = 2;
-    return SFIOGetLastError();
-flushRecover:
-    SFIOSetLastError(error);
-    return SFIORecoverFlushStart(&_SFIOState->file, state);
-closeRecover:
-    SFIOSetLastError(error);
-    return SFIORecoverCloseStart(&_SFIOState->file, state);
-unMountRecover:
-    SFIOSetLastError(error);
-    return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+    return 0;
 }
 #endif
 
@@ -318,7 +335,10 @@ int llSFIOProcessDelete(int error, int* state, unsigned int* size)
     int current;
     int device;
 
-    if (state == 0 || size == 0) {
+    if (state == 0) {
+        return 18;
+    }
+    if (size == 0) {
         return 18;
     }
     current = _SFIOState->state;
@@ -333,84 +353,83 @@ int llSFIOProcessDelete(int error, int* state, unsigned int* size)
             llSFIOMakeSearchName(search, &_SFIOCallbacks->systemData, _SFIOState->file.name);
             _SFIOState->action = 2;
             _SFIOCallbacks->find(search, _SFIOState->file.device);
-            return 0;
+            break;
         }
         if (error != 3) {
             *state = 2;
             return error;
         }
-        if (_SFIOState->state != 2) {
-            *state = 2;
-            return error;
-        }
-        // no card: try the next device
-        device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
-        _SFIOState->file.device = device;
-        if (device == -1) {
+        if (_SFIOState->state == 2) {
+            // no card: try the next device
+            device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
+            _SFIOState->file.device = device;
+            if (device != -1) {
+                _SFIOState->action = 1;
+                _SFIOCallbacks->mount(device);
+                return 0;
+            }
             *state = 2;
             return SFIOGetLastError();
         }
-    mount:
-        _SFIOState->action = 1;
-        _SFIOCallbacks->mount(device);
-        return 0;
+        *state = 2;
+        return error;
     case 2: // find
-        if (error != 0) {
-            SFIOSetLastError(error);
-            break;
-        }
-        if (*size == 1) {
-            _SFIOCallbacks->getFile(_SFIOState->file.dir);
-            _SFIOState->action = 19;
-            _SFIOCallbacks->remove(_SFIOState->file.dir, "icon.sys", _SFIOState->file.device);
-            return 0;
-        }
-        if (*size != 0) {
+        if (error == 0) {
+            if (*size == 1) {
+                _SFIOCallbacks->getFile(_SFIOState->file.dir);
+                _SFIOState->action = 19;
+                _SFIOCallbacks->remove(_SFIOState->file.dir, "icon.sys", _SFIOState->file.device);
+                break;
+            }
+            if (*size == 0) {
+                // not found
+                SFIOSetLastError(4);
+                return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+            }
             *state = 2;
             return 10;
         }
-        // not found
-        SFIOSetLastError(4);
-        break;
+        SFIOSetLastError(error);
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
     case 19: // remove icon.sys
         if (error == 3) {
             if (SFIOGetLastError() == 0) {
                 SFIOSetLastError(3);
             }
-            break;
+            return SFIORecoverUnMountStart(_SFIOState->file.device, state);
         }
         if (error != 4 && SFIOGetLastError() == 0) {
             SFIOSetLastError(error);
         }
         _SFIOState->action = 20;
         _SFIOCallbacks->remove(_SFIOState->file.dir, "view.ico", _SFIOState->file.device);
-        return 0;
+        break;
     case 20: // remove view.ico
         if (error == 3) {
             if (SFIOGetLastError() == 0) {
                 SFIOSetLastError(3);
             }
-            break;
+            return SFIORecoverUnMountStart(_SFIOState->file.device, state);
         }
         if (error != 4 && SFIOGetLastError() == 0) {
             SFIOSetLastError(error);
         }
         _SFIOState->action = 21;
         _SFIOCallbacks->remove(_SFIOState->file.dir, _SFIOState->file.dir, _SFIOState->file.device);
-        return 0;
+        break;
     case 21: // remove the system data file
         if (error == 3) {
             if (SFIOGetLastError() == 0) {
                 SFIOSetLastError(3);
             }
-            break;
+            return SFIORecoverUnMountStart(_SFIOState->file.device, state);
         }
         if (error != 4 && SFIOGetLastError() == 0) {
             SFIOSetLastError(error);
         }
         _SFIOState->action = 18;
         _SFIOCallbacks->destroy(_SFIOState->file.dir, _SFIOState->file.device);
-        return 0;
+        break;
     case 18: // destroy the directory
         if (error == 0) {
             if (SFIOGetLastError() == 0) {
@@ -418,37 +437,40 @@ int llSFIOProcessDelete(int error, int* state, unsigned int* size)
             }
             _SFIOState->action = 26;
             _SFIOCallbacks->unMount(_SFIOState->file.device);
-            return 0;
+            break;
         }
         if (SFIOGetLastError() == 0) {
             SFIOSetLastError(error);
         }
-        break;
+        return SFIORecoverUnMountStart(_SFIOState->file.device, state);
     case 26: // unmount
-        if (error != 0) {
-            *state = 2;
-            return error;
-        }
-        if (_SFIOState->state == 5) {
+        if (error == 0) {
+            if (_SFIOState->state == 5) {
+                *state = 2;
+                return SFIOGetLastError();
+            }
+            if (SFIOGetLastError() == 0) {
+                *state = 2;
+                return 0;
+            }
+            // something failed: try the next device
+            device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
+            _SFIOState->file.device = device;
+            if (device != -1) {
+                _SFIOState->action = 1;
+                _SFIOCallbacks->mount(device);
+                return 0;
+            }
             *state = 2;
             return SFIOGetLastError();
         }
-        if (SFIOGetLastError() == 0) {
-            *state = 2;
-            return 0;
-        }
-        device = SFIOGetNextDevice(_SFIOCallbacks->devices, _SFIOState->unk6C);
-        _SFIOState->file.device = device;
-        if (device != -1) {
-            goto mount;
-        }
         *state = 2;
-        return SFIOGetLastError();
+        return error;
     default:
         *state = 2;
         return 18;
     }
-    return SFIORecoverUnMountStart(_SFIOState->file.device, state);
+    return 0;
 }
 #endif
 

@@ -224,6 +224,18 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
     the two reads. Compute, clamp and store one value before reading for the next.
   - **Index register added to the base (`addu idx, idx, base`) with an offset past the struct:** a constant
     is added to the index (`table[i + 3].Value`), not to the column.
+  - **Two identical callback tails that retail keeps apart, with the load before the store
+    (`lw cb; li 1; sw`):** those cases end `callback(); return 0;` while the rest `break`. Written that way
+    twice, the later copy jumps back into the earlier one.
+  - **Function-pointer call where the table pointer sits in `v0` and the function in `v1`** (the other
+    calls have them the other way round): that pointer's return type is wrong. A `void` callback and one
+    that returns a value allocate differently even when the result is unused.
+  - **A value read once (`*size`) lands in a different register in each case:** every case has its own
+    variable. One variable shared by several cases is one pseudo for the whole function and gets a register
+    none of them can use locally (`a4`), and it also moves the registers of its neighbours.
+  - **`a0 = 0` on a failure path that passes `error`:** the call is written again inside the `error == 0`
+    arm, where GCC knows the value (`if (error == 0) { if (ok) {...; break;} fail(error); return r(); }
+    fail(error); return r();`).
 
   Don't give up on readability to force a match. If a function only matches with unnatural code, leave it at
   its best readable version and note the percentage above it (`// 97.5%: register swap in the loop`).
