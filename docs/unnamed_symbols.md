@@ -707,6 +707,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `D_00441128` (bonus material, 2026-12-03): the table of the three bonus movie paths (`data\movies\nfsxsell.mpc`, `nflxsell.mpc`, `st3xsell.mpc`) that cFEStateBonusMaterial::onWidgetEvent indexes with the button's misc data.
 - `func_001A34A8__17cFEStateMPCircuit` (0x001A34A8): an empty member called after the circuit list changes (onGainFocus and onWidgetEvent); no PSP counterpart (the PSP build has no cFEStateMPCircuit).
 - `func_0029D370__9cSSXAudio` (0x0029D370, 2026-12-03): PS2-only cSSXAudio member that UpdateTone calls after StopTone once the tone's sound is over (the PSP UpdateTone has no such call); reads 0x6C74.
+- `func_0029B818__9cSSXAudioPcRi` (0x0029B818, 2026-12-05, was `AttachAudioBank__9cSSXAudioG11tResourceIDPc`): PS2-only cSSXAudio member that attaches a swap trigger's named bank: sets the bank out-parameter to 3, compares the name with 0x5838 and loads it into slot 3; cWorldTriggerInstance::Update starts the swap sound once it returns 1. Not the PSP's AttachAudioBank(tResourceID, char*) (that one builds a track path from cBENewRaceInterface); `func_00286CA8(tResourceID, char*)`, next to UnAttachAudioBank, is the likelier match for that name. No July 17 string.
 - `D_00445898` (sound, 2026-12-03): the array of AudioTable curves that TABLE_Scale(int, float) indexes (cSSXAudio::CollisionSound uses curve 0).
 
 ## Network profile backup (2026-12-03, manager)

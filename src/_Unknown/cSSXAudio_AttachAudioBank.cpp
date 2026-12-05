@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/cSSXAudio_AttachAudioBank", AttachAudioBank__9cSSXAudioG11tResourceIDPc);
+INCLUDE_ASM("_Unknown/cSSXAudio_AttachAudioBank", func_0029B818__9cSSXAudioPcRi);
