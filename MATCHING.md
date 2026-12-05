@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,778 | 64.72% |
-| Partial | 416 | 2.75% |
-| Not started | 4,913 | 32.52% |
+| Matching | 9,796 | 64.84% |
+| Partial | 417 | 2.76% |
+| Not started | 4,894 | 32.40% |
 | **Total** | **15,107** | |
 
-Code matched: 1,720,868 of 3,333,484 bytes (51.62%).
+Code matched: 1,723,532 of 3,333,484 bytes (51.70%).
 
 ## Per-file summary
 
@@ -253,6 +253,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
+| `realcore/file/cmn/hlsfile` | 9 | 0 | 0 | 9 |
 | `realcore/system/cmn/printstr` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
@@ -309,6 +310,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/lazychasealgo` | 6 | 0 | 0 | 6 |
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
+| `netgame/netgamelink` | 5 | 1 | 0 | 6 |
 | `object/conveyornode` | 5 | 1 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/spring` | 5 | 1 | 0 | 6 |
@@ -355,7 +357,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/voipman` | 4 | 0 | 0 | 4 |
 | `path/trackpath` | 4 | 0 | 0 | 4 |
 | `realcore/file/cmn/hlafile` | 4 | 0 | 16 | 20 |
-| `realcore/file/cmn/hlsfile` | 4 | 0 | 5 | 9 |
 | `render/ps2scratchpad` | 4 | 0 | 2 | 6 |
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
@@ -848,6 +849,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cVectorMenuItem_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffect_deferredRender` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffectsMan_construct` | 1 | 0 | 0 | 1 |
+| `_Unknown/cWScriptCacheEntry_getWScriptScript` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptMission_isMission` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptMission_isScopeLocal` | 1 | 0 | 0 | 1 |
 | `_Unknown/cWScriptProcess_isMission` | 1 | 0 | 0 | 1 |
@@ -2078,7 +2080,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D8190` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D81F0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8278` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D82B0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D8330` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D83B8` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D8460` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D84A0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D8500` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D8530` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D8540` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DA3A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003DB978` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
@@ -6033,7 +6042,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cWScriptCacheEntry_getWScriptScript`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWScriptCacheEntry::getWScriptScript(unsigned int) const` | Matching | 91.67% | 48 |
 
 ### `_Unknown/cWScriptMission_isMission`
 
@@ -27845,27 +27858,51 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D82B0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D82B0` | Matching | 100.00% | 128 |
 
 ### `_UnknownLib/sn114lib/func_003D8330`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D8330` | Matching | 100.00% | 136 |
 
 ### `_UnknownLib/sn114lib/func_003D83B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D83B8` | Matching | 97.62% | 168 |
 
 ### `_UnknownLib/sn114lib/func_003D8460`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D8460` | Matching | 100.00% | 64 |
 
 ### `_UnknownLib/sn114lib/func_003D84A0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D84A0` | Matching | 95.83% | 96 |
 
 ### `_UnknownLib/sn114lib/func_003D8500`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D8500` | Matching | 91.67% | 48 |
 
 ### `_UnknownLib/sn114lib/func_003D8530`
 
@@ -27877,7 +27914,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D8540`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D8540` | Matching | 95.45% | 88 |
 
 ### `_UnknownLib/sn114lib/func_003D8598`
 
@@ -34064,7 +34105,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `netgame/netgamelink`
 
-0 matching, 0 partial, 6 not started (6 total)
+5 matching, 1 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `NetGameLinkDestroy` | Matching | 100.00% | 128 |
+| `NetGameLinkStatus` | Matching | 100.00% | 280 |
+| `NetGameLinkRecv` | Matching | 100.00% | 368 |
+| `func_003E6878` | Matching | 97.95% | 224 |
+| `NetGameLinkPeek` | Matching | 97.50% | 160 |
+| `NetGameLinkSend` | Partial | 93.55% | 248 |
 
 ### `netgame/netgameutil`
 
@@ -34073,7 +34123,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `NetGameUtilDestroy` | Partial | 99.62% | 104 |
-| `func_003E6ED8` | Partial | 99.62% | 104 |
+| `NetGameUtilReset` | Partial | 99.62% | 104 |
 | `NetGameUtilCreate` | Matching | 96.15% | 104 |
 | `NetGameUtilConnect` | Partial | 94.12% | 136 |
 
@@ -35177,12 +35227,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/hlsfile`
 
-4 matching, 0 partial, 5 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `loadfileatom(int, void*)` | Matching | 100.00% | 184 |
 | `FILE_load` | Matching | 100.00% | 64 |
+| `FILE_loadsize` | Matching | 100.00% | 96 |
+| `loadfileatatom(int, void*)` | Matching | 100.00% | 152 |
 | `FILE_loadatz` | Matching | 100.00% | 72 |
+| `loadfilesizeatom(int, void*)` | Matching | 98.00% | 200 |
+| `FILE_loadsizez` | Matching | 95.83% | 96 |
 | `FILE_loadat` | Matching | 95.00% | 80 |
 | `FILE_loadz` | Matching | 93.75% | 64 |
 
