@@ -8,7 +8,7 @@ int func_003C5330(int* maxbanks) {
     struct SNDSYSOPTS options;
 
     SNDSYS_getopts(&options);
-    *maxbanks = options.maxbanks;
+    *maxbanks = options.set.maxbanks;
     return 0;
 }
 #endif
