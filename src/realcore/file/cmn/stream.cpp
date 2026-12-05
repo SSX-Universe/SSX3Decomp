@@ -89,7 +89,6 @@ REQUESTSTRUCTtag* getfreerequest(STREAMHEADERtag* stream)
 
 INCLUDE_ASM("realcore/file/cmn/stream", queuerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag);
 #ifdef SKIP_ASM
-// 96.57%: same behaviour, the three list-head stores come out in a different order (docs/problematic_functions.md).
 // Appends a request to the stream's request list.
 void queuerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req)
 {
@@ -98,9 +97,9 @@ void queuerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req)
     MUTEX_lock(&stream->mutex);
     if (stream->lastreq == 0) {
         req->prevreq = 0;
-        stream->lastreq = req;
         stream->firstreq = req;
         stream->curreq = req;
+        stream->lastreq = req;
     } else {
         req->prevreq = stream->lastreq;
         stream->lastreq->nextreq = req;
@@ -156,18 +155,17 @@ void freerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req)
 
 INCLUDE_ASM("realcore/file/cmn/stream", filterchunk__FP15STREAMHEADERtagP14STREAMCHUNKHDR);
 #ifdef SKIP_ASM
-// 87.44%: same behaviour; retail schedules the chunk->type load after the blez (docs/problematic_functions.md).
-// The tap a chunk goes to: the first filter whose mask and value match its type, or -2 for none.
 // The tap a chunk goes to: the first filter whose mask and value match its type, or -2 for none.
 int filterchunk(STREAMHEADERtag* stream, STREAMCHUNKHDR* chunk)
 {
+    int i = 0;
     int type = chunk->type;
-    FILTERSTRUCTtag* filter;
-    int i;
-    for (i = 0, filter = stream->filter; i < stream->filters; i++, filter++) {
+    while (i < stream->filters) {
+        FILTERSTRUCTtag* filter = &stream->filter[i];
         if ((type & filter->mask) == filter->value) {
             return filter->tapnum;
         }
+        i++;
     }
     return -2;
 }

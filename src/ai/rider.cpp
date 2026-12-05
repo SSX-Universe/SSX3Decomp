@@ -1415,15 +1415,12 @@ void cRider::renderBody()
 
 INCLUDE_ASM("ai/rider", renderLights__6cRider);
 #ifdef SKIP_ASM
-// 74.58% (same behaviour): see docs/problematic_functions.md.
 bool cRider::renderLights()
 {
-    bool onScreen = mIsRiderOnScreen;
-    if (onScreen) {
+    if (mIsRiderOnScreen) {
         SetRiderLights();
-        onScreen = true;
     }
-    return onScreen;
+    return true;
 }
 #endif
 

@@ -366,24 +366,29 @@ bool cBECharProfileDB::func_00152460(eBELocationID location, eBEGameEvent event,
     if (score == 0)
         return false;
     tBETrackScore* entry = &mScoreStats[type];
-    if (entry->uiHighScore != 0) {
-        switch (event) {
+    if (entry->uiHighScore == 0) {
+        entry->uiHighScore = score;
+        return true;
+    }
+    switch (event) {
         case kGAMEEVENT_RACE:
         case kGAMEEVENT_TIMETRIAL:
         case kGAMEEVENT_RIVALPOINTS:
         case kGAMEEVENT_TIME_PEAK1:
         case kGAMEEVENT_TIME_PEAK2:
-            if (!(score < entry->uiHighScore))
-                return false;
-            break;
-        default:
-            if (!(entry->uiHighScore < score))
-                return false;
-            break;
+        if (score < entry->uiHighScore) {
+            entry->uiHighScore = score;
+            return true;
         }
+        break;
+    default:
+        if (entry->uiHighScore < score) {
+            entry->uiHighScore = score;
+            return true;
+        }
+        break;
     }
-    entry->uiHighScore = score;
-    return true;
+    return false;
 }
 #endif
 

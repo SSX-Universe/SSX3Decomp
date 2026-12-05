@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,060 | 66.60% |
-| Partial | 418 | 2.77% |
+| Matching | 10,069 | 66.66% |
+| Partial | 409 | 2.71% |
 | Not started | 4,628 | 30.64% |
 | **Total** | **15,106** | |
 
-Code matched: 1,786,696 of 3,333,236 bytes (53.60%).
+Code matched: 1,787,856 of 3,333,236 bytes (53.64%).
 
 ## Per-file summary
 
@@ -35,10 +35,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 107 | 3 | 1 | 111 |
 | `sound/ssxSpeech` | 100 | 2 | 0 | 102 |
 | `be/beintreward` | 100 | 1 | 0 | 101 |
-| `ai/rider` | 87 | 10 | 9 | 106 |
+| `ai/rider` | 88 | 9 | 9 | 106 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetmainmenu` | 81 | 7 | 0 | 88 |
-| `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
+| `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
 | `wscript/wscriptfunc` | 80 | 6 | 0 | 86 |
 | `sound/musicsys` | 84 | 1 | 0 | 85 |
 | `sound/ssxAudio` | 80 | 3 | 0 | 83 |
@@ -119,7 +119,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
-| `online/lobbyman` | 24 | 4 | 184 | 212 |
+| `online/lobbyman` | 25 | 3 | 184 | 212 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
@@ -137,7 +137,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintbagt` | 20 | 2 | 0 | 22 |
 | `camera/camera` | 19 | 3 | 1 | 23 |
 | `camera/race/allspinchasealgo` | 22 | 0 | 0 | 22 |
-| `realcore/file/cmn/stream` | 20 | 2 | 10 | 32 |
+| `realcore/file/cmn/stream` | 22 | 0 | 10 | 32 |
 | `ui/uistatestack` | 21 | 1 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
@@ -162,7 +162,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/wipeoutcontrol` | 17 | 1 | 0 | 18 |
 | `ai/motion/wipeoutmotion` | 16 | 2 | 0 | 18 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
-| `be/bedbprofile` | 15 | 3 | 1 | 19 |
+| `be/bedbprofile` | 16 | 2 | 1 | 19 |
 | `bx/appman` | 18 | 0 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
@@ -2190,15 +2190,15 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sbadd` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
-| `snd/cmn/smidaz` | 0 | 1 | 0 | 1 |
+| `snd/cmn/smidaz` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidplay` | 1 | 0 | 0 | 1 |
-| `snd/cmn/smidptch` | 0 | 1 | 0 | 1 |
+| `snd/cmn/smidptch` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spitch` | 1 | 0 | 0 | 1 |
 | `snd/cmn/splysdef` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqavol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqpaus` | 1 | 0 | 0 | 1 |
-| `snd/cmn/sseqres` | 0 | 1 | 0 | 1 |
+| `snd/cmn/sseqres` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sst3dpos` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
@@ -28044,7 +28044,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-87 matching, 10 partial, 9 not started (106 total)
+88 matching, 9 partial, 9 not started (106 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28126,6 +28126,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::OnEndObjectUse(int)` | Partial | 92.79% | 608 |
 | `cRider::isInVertZone` | Matching | 92.79% | 56 |
 | `cRider::getControlCmd(tControlCmd &)` | Matching | 91.67% | 48 |
+| `cRider::renderLights` | Matching | 91.67% | 48 |
 | `cRider::getHipPosition(void) const` | Matching | 90.00% | 40 |
 | `cRider::getHeadPosition(void) const` | Matching | 90.00% | 40 |
 | `cRider::flushActiveLights` | Matching | 90.00% | 40 |
@@ -28144,7 +28145,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::getMotionState(void) const` | Matching | 75.00% | 16 |
 | `cRider::getControlState(void) const` | Matching | 75.00% | 16 |
 | `cRider::getVertDangerAngleMin` | Matching | 74.75% | 16 |
-| `cRider::renderLights` | Partial | 74.58% | 48 |
 
 ### `ai/rideranim`
 
@@ -28646,7 +28646,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbprofile`
 
-15 matching, 3 partial, 1 not started (19 total)
+16 matching, 2 partial, 1 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28656,6 +28656,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEProfileLib::func_00151EF0(int, int)` | Matching | 100.00% | 504 |
 | `cBEProfileLib::func_00152340(int)` | Matching | 100.00% | 40 |
 | `cBEProfileLib::setLocationVisited(eBELocationID, bool)` | Matching | 100.00% | 48 |
+| `cBECharProfileDB::func_00152460(eBELocationID, eBEGameEvent, unsigned int)` | Matching | 100.00% | 200 |
 | `cBEProfileLib::func_00151A88(int)` | Matching | 99.96% | 328 |
 | `cBEProfileLib::func_001513B8` | Matching | 99.22% | 512 |
 | `cBEProfileLib::func_001521F0` | Matching | 98.81% | 336 |
@@ -28663,7 +28664,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBECharProfileDB::func_00152528(eBELocationID, eBEGameEvent, int)` | Partial | 97.79% | 272 |
 | `cBEProfileLib::func_00151C90(int, bool)` | Partial | 96.25% | 608 |
 | `cBECharProfileDB::getScoreStats(eBELocationID, eBEGameEvent)` | Matching | 95.00% | 80 |
-| `cBECharProfileDB::func_00152460(eBELocationID, eBEGameEvent, unsigned int)` | Partial | 94.80% | 200 |
 | `cBEProfileLib::func_001515B8` | Matching | 94.44% | 72 |
 | `cBEProfileLib::func_001523E8(eBEPeakID)` | Matching | 93.89% | 72 |
 | `cBEProfileLib::func_00152368(int, int)` | Matching | 91.67% | 48 |
@@ -31009,7 +31009,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-83 matching, 4 partial, 2 not started (89 total)
+84 matching, 3 partial, 2 not started (89 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31084,6 +31084,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001A86E8(int)` | Matching | 96.59% | 128 |
 | `cFEStateSelectPersona::onPopupEvent(cUIState *, unsigned int)` | Matching | 96.43% | 112 |
 | `cFEStateSelectPersona::func_001AD9C8(cUIState *, unsigned int)` | Matching | 96.12% | 104 |
+| `cFEStateNet::createPopup` | Matching | 96.07% | 112 |
 | `cFEStateSelectPersona::onCreateScreen` | Matching | 96.07% | 112 |
 | `cFEStateNet::func_001AB370(char const *, int)` | Matching | 95.83% | 96 |
 | `cFEStateNet::func_001A93D0(cUIState *, unsigned int)` | Matching | 95.77% | 104 |
@@ -31095,7 +31096,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateSelectPersona::cFEStateSelectPersona(cUIEngine *)` | Matching | 93.89% | 72 |
 | `cUnknownFEStateNet46B6F8::cUnknownFEStateNet46B6F8(cUIEngine *, cUIState *)` | Matching | 92.86% | 56 |
 | `cFEUseExistingAccount::func_001AC408` | Partial | 90.00% | 64 |
-| `cFEStateNet::createPopup` | Partial | 88.75% | 112 |
 | `cFEStateNet::func_001A9890(char const *)` | Matching | 87.50% | 32 |
 | `cFEUseExistingAccount::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateSelectPersona::onUpdate` | Matching | 87.50% | 32 |
@@ -34454,7 +34454,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-24 matching, 4 partial, 184 not started (212 total)
+25 matching, 3 partial, 184 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34478,7 +34478,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::onBuddyAdd(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
 | `BuddyMan::onBuddyDelete(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
 | `LobbyMan::func_0025B608(int, int, char const *, void (*)(LobbyApiRefT *, LobbyApiMsgT *, void *), float)` | Matching | 94.44% | 72 |
-| `LobbyMan::func_0025B800` | Partial | 94.22% | 72 |
+| `LobbyMan::func_0025B800` | Matching | 94.44% | 72 |
 | `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Partial | 94.09% | 176 |
 | `LobbyMan::onincomingmsg(LobbyApiMsgT *)` | Matching | 87.50% | 32 |
 | `BuddyMan::func_00261460` | Partial | 86.67% | 48 |
@@ -34751,7 +34751,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-20 matching, 2 partial, 10 not started (32 total)
+22 matching, 0 partial, 10 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -34760,6 +34760,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `decbufferusage(STREAMHEADERtag*, int)` | Matching | 100.00% | 144 |
 | `locaterequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 72 |
 | `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 112 |
+| `filterchunk(STREAMHEADERtag*, STREAMCHUNKHDR*)` | Matching | 100.00% | 72 |
 | `startnextrequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 352 |
 | `STREAM_overhead` | Matching | 100.00% | 40 |
 | `STREAM_destroy` | Matching | 100.00% | 176 |
@@ -34772,11 +34773,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003E14F8` | Matching | 100.00% | 56 |
 | `getfreerequest(STREAMHEADERtag*)` | Matching | 99.22% | 128 |
 | `readcallback(int, int, void*)` | Matching | 98.44% | 256 |
-| `queuerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Partial | 96.57% | 120 |
+| `queuerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 96.67% | 120 |
 | `closecallback(int, int, void*)` | Matching | 95.45% | 88 |
 | `STREAM_isendofstream` | Matching | 95.00% | 80 |
 | `opencallback(int, int, void*)` | Matching | 93.75% | 64 |
-| `filterchunk(STREAMHEADERtag*, STREAMCHUNKHDR*)` | Partial | 87.44% | 72 |
 
 ### `realcore/file/cmn/syncfile`
 
@@ -36530,11 +36530,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidaz`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDMIDI_azimuth` | Partial | 93.45% | 224 |
+| `SNDMIDI_azimuth` | Matching | 98.21% | 224 |
 
 ### `snd/cmn/smidi`
 
@@ -36555,11 +36555,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidptch`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDMIDI_pitchmult` | Partial | 95.28% | 184 |
+| `SNDMIDI_pitchmult` | Matching | 100.00% | 184 |
 
 ### `snd/cmn/sover`
 
@@ -36616,11 +36616,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sseqres`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDseqresume` | Partial | 96.50% | 128 |
+| `SNDseqresume` | Matching | 96.88% | 128 |
 
 ### `snd/cmn/sseqstat`
 

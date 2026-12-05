@@ -141,16 +141,15 @@ INCLUDE_ASM("online/lobbyman", func_0025B6D8__8LobbyMani);
 
 INCLUDE_ASM("online/lobbyman", func_0025B800__8LobbyMan);
 #ifdef SKIP_ASM
-// 94.22%: same stores, retail orders them 0x0, 0x8, 0xC (docs/problematic_functions.md).
 void LobbyMan::func_0025B800()
 {
     func_0025A6F8();
     if (LobbyApi != 0) {
         func_0025AA98();
     }
-    Unknown00 = 0;
     Unknown08 = 0;
     Unknown0C = 0;
+    Unknown00 = 0;
 }
 #endif
 

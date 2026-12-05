@@ -727,15 +727,15 @@ void cFEStateNet::func_001A9BC0(cScreenPopup* popup)
 
 INCLUDE_ASM("fe/festatenetaccount", createPopup__11cFEStateNet);
 #ifdef SKIP_ASM
-// 88.75%: same code; retail schedules ld ra after lq s0 (docs/problematic_functions.md).
 cScreenPopup* cFEStateNet::createPopup()
 {
     if (mPopup == 0) {
         mPopup = new ("createPopup", 0x100, 0) cScreenPopup(mpEngine, this);
+        mPopup->info.mbCenterText = false;
     } else {
         mPopup->info.clear();
+        mPopup->info.mbCenterText = false;
     }
-    mPopup->info.mbCenterText = false;
     return mPopup;
 }
 #endif
