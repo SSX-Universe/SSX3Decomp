@@ -193,6 +193,12 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   D_570 >> 3 (computed in C++, unsigned: retail uses srl) into vi27, vnop, vnop, vcallmsr, then cfc2.i vi1 and
   cfc2.ni vi2 into locals that are then copied to the reference outputs (writing the references directly
   spills them to the stack).
+- vu0micro.h: vu0MicroEF0 (micro subroutine 0xEF0 through the immediate vcallms; opus-1, task 9291), added for
+  FrustumIntersector::AddAllTypedInside (then AddAllInstancesInside and AddAllPatchesInside). lqc2 of the sphere
+  through an "r" address into vf22, ctc2.ni of visMask into vi14, vcallms 0xEF0, then cfc2.i vi1 in a second asm
+  statement: in one block the result comes out in v0 (untied), with an extra move (tied), or breaks the other
+  callers ("=&r"); retail reads it into v1. The two-statement form is the approved exception (bulletin 278a,
+  docs/style_guide.md).
 - vu0micro.h: vu0Micro828 (micro subroutine 0x828; opus-1, task 10282), added for cObjectInterface::isSphereOccluded
   through the inline cOcclusionMan::isSphereOccluded pair (PSP names). One asm volatile block: lqc2 the five
   planes at tVisCurtainRecord+0x50 into vf1-vf5 and the sphere into vf6, ctc2.ni of D_828 >> 3 (signed: retail
