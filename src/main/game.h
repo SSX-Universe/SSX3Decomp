@@ -15,6 +15,7 @@ struct tPatchRecord;
 namespace nash {
 class Cell;
 }
+class cWorld;
 
 // A cell the frustum touches and which of its clip planes it crosses (PSP name and layout). Size 0x8.
 struct CellClipT {
@@ -28,8 +29,12 @@ class FrustumIntersector {
 public:
     // PSP names.
     void crossinginstance(tInstanceRecord* instance, unsigned int visMask);
+    inline bool instancetest(tInstanceRecord* instance);                         // defined where used
+    inline void insideinstance(tInstanceRecord* instance, unsigned int visMask); // defined where used
     void crossingpatch(tPatchRecord* patch, unsigned int visMask);
+    inline void insidepatch(tPatchRecord* patch, unsigned int visMask); // defined where used
     void crossingfogvolume(tParticleInstanceRecord* volume, unsigned int visMask);
+    inline void insidefogvolume(tParticleInstanceRecord* volume, unsigned int visMask); // defined where used
     void AddAllInstancesCrossing(CellClipT* cells, int count);
     void AddAllPatchesCrossing(CellClipT* cells, int count);
     void AddAllTypedCrossing(CellClipT* cells, int count);
@@ -40,6 +45,7 @@ public:
     // PSP names; inline on the PS2.
     // Adds a light halo to the inside list (the PSP asserts there is room for it).
     void crossinglighthalo(tHaloRecord* halo) { lighthalosinside[numlighthalosinside++] = halo; }
+    void insidelighthalo(tHaloRecord* halo) { lighthalosinside[numlighthalosinside++] = halo; }
     tParticleInstanceRecord* const* getfogvolumesinside(int& count) const
     {
         count = numfogvolumesinside;
@@ -61,9 +67,21 @@ public:
         return lighthaloscrossing;
     }
 
-    /* 0x0000 */ char Unknown0000[0x50A4];
+    /* 0x0000 */ char Unknown0000[0x90]; // occlusionman, camerabox and the two frustum intersectors in the PSP build
+    /* 0x0090 */ cWorld* world;           // PSP 0xD0
+    /* 0x0094 */ int numcellsinside;
+    /* 0x0098 */ CellClipT cellsinside[512];
+    /* 0x1098 */ int numcellscrossing;
+    /* 0x109C */ CellClipT cellscrossing[512];
+    /* 0x209C */ int numinstancesinside;
+    /* 0x20A0 */ tInstanceRecord* instancesinside[2048];
+    /* 0x40A0 */ int numinstancescrossing;
+    /* 0x40A4 */ tInstanceRecord* instancescrossing[1024];
     /* 0x50A4 */ tInstanceRecord* lastinstance;
-    /* 0x50A8 */ char Unknown50A8[0x2808];
+    /* 0x50A8 */ int numpatchesinside;
+    /* 0x50AC */ tPatchRecord* patchesinside[2048];
+    /* 0x70AC */ int numpatchescrossing;
+    /* 0x70B0 */ tPatchRecord* patchescrossing[512];
     /* 0x78B0 */ tPatchRecord* lastpatch;
     /* 0x78B4 */ int numfogvolumesinside;
     /* 0x78B8 */ tParticleInstanceRecord* fogvolumesinside[128];

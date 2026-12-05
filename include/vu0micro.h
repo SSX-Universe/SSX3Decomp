@@ -107,4 +107,21 @@ inline int vu0Micro828(const t4Vector* planes, const t4Vector& sphere)
     return result;
 }
 
+// Micro subroutine 0xEF0, called through the immediate (vcallms): tests the bounding sphere against the frustum
+// planes in visMask (the PSP calls cOcclusionMan::isSphereOccluded here). In: vf22 = the sphere, vi14 = visMask.
+// Out: vi1 (2 = outside).
+// Two asm statements, not one (the approved exception in docs/style_guide.md): with the cfc2 in the same block
+// GCC puts the result in v0 (or adds a move), where retail reads it into v1.
+inline int vu0MicroEF0(const t4Vector& sphere, unsigned int visMask)
+{
+    int result;
+    asm volatile("lqc2 $vf22, 0(%0)\n"
+                 "ctc2.ni %1, $vi14\n"
+                 "vcallms 0xEF0"
+                 :
+                 : "r"(&sphere), "r"(visMask));
+    asm volatile("cfc2.i %0, $vi1" : "=r"(result));
+    return result;
+}
+
 #endif /* VU0MICRO_H */
