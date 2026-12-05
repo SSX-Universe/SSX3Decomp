@@ -3,6 +3,8 @@
 #include "mutex.h"
 #include "realmem.h"
 #include "string.h"
+#include "synctask.h"
+#include "thread.h"
 
 // The per-name size FILESYS_overhead adds 12 bytes to (unnamed global; 0x00450C5C).
 extern int D_00450C5C;
@@ -25,6 +27,16 @@ struct tUnknown00519AB0 {
     /* 0x30 */ FILEOPERATION_def* Unknown30; // queued operations, by priority
 };
 extern tUnknown00519AB0 D_00519AB0;
+
+// Whether op is a live operation's handle: its slot's handle has the same count and type (PSP name).
+static inline int OPVALID(int op)
+{
+    int valid = 0;
+    if (op != 0 && (op & 0xFFFFF) == (D_00519AB0.Unknown28[((OP_def*)&op)->sep.index].op.id & 0xFFFFF)) {
+        valid = 1;
+    }
+    return valid;
+}
 
 // Nonzero when the file name table is used (unnamed global).
 extern int D_00450C60;
@@ -96,6 +108,30 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_priorityop);
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_cancelop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
+#ifdef SKIP_ASM
+// Waits for an operation to finish, running the synchronous tasks on the main thread and yielding elsewhere.
+// Returns its status, or -3 if op is not (or stops being) a live operation.
+int FILESYS_waitop(int op)
+{
+    FILEOPERATION_def* fop = &D_00519AB0.Unknown28[((OP_def*)&op)->sep.index];
+    if (!OPVALID(op)) {
+        return -3;
+    }
+    if (fop->status == 0) {
+        do {
+            if (THREAD_iscurrent(0)) {
+                SYNCTASK_run(0);
+            } else {
+                THREAD_yield(1);
+            }
+            if (!OPVALID(op)) {
+                return -3;
+            }
+        } while (fop->status == 0);
+    }
+    return fop->status;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 #ifdef SKIP_ASM
