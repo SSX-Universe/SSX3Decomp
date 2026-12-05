@@ -17,6 +17,9 @@ unsigned char* STREAM_get(int handle);
 void STREAM_release(int handle, void* chunk);
 // Unnamed; nonzero when the queued file has been read to its end (see docs/unnamed_symbols.md).
 int STREAM_isendofstream(int handle);
+// Unnamed (not in the PSP build): sets a stream's greedystate; when it is set while the stream is reading, raises
+// its file operation to the stream's high priority.
+void func_003E0B98(int handle, int greedy);
 // Unnamed accessors (not in the PSP build's older/newer API): the handle's tap number, its tap's gettable
 // count and its stream's state; 0 for a bad handle.
 int func_003E0C58(int handle);

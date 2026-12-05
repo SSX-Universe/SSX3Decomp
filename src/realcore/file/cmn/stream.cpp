@@ -263,7 +263,21 @@ INCLUDE_ASM("realcore/file/cmn/stream", func_003E0AD8);
 
 INCLUDE_ASM("realcore/file/cmn/stream", func_003E0B28);
 
-INCLUDE_ASM("realcore/file/cmn/stream", decbufferusage__8RealFilePQ28RealFile12STREAMHEADERi);
+INCLUDE_ASM("realcore/file/cmn/stream", func_003E0B98);
+#ifdef SKIP_ASM
+void func_003E0B98(int handle, int greedy)
+{
+    STREAMHEADERtag* stream;
+    TAPSTRUCTtag* tap;
+    if (validatehandle(handle, &stream, &tap) != 0) {
+        return;
+    }
+    stream->greedystate = greedy;
+    if (greedy != 0 && stream->state == 1) {
+        FILESYS_priorityop(stream->fop, stream->priorityhigh);
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", func_003E0BF8);
 
