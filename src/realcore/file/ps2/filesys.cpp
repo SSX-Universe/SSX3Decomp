@@ -15,13 +15,15 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
 #ifdef SKIP_ASM
 struct HANDLE_def;
 
-// A big file added with FILESYS_addbig (layout partly known).
-struct tUnknownBigFile {
-    /* 0x00 */ void* Unknown00; // the big file's header
-    /* 0x04 */ char pad04[0x8];
-    /* 0x0C */ HANDLE_def* Unknown0C; // the big file's own handle; its name is at 0x10
+// A big file added with FILESYS_addbig (PSP name). The PSP build has header, data, headersize, memflags, handle,
+// fop and next; the PS2 has one word fewer before handle. Size 0x18.
+struct FILEBIG_def {
+    /* 0x00 */ void* header;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ HANDLE_def* handle; // the big file's own open file
     /* 0x10 */ int Unknown10;
-    /* 0x14 */ tUnknownBigFile* Unknown14; // the next big file
+    /* 0x14 */ FILEBIG_def* next;
 };
 
 // The file system's state (unnamed static; 0x00519AB0). The PSP build keeps the same layout at 0x00257B48.
@@ -36,7 +38,7 @@ struct tUnknown00519AB0 {
     /* 0x28 */ FILEOPERATION_def* Unknown28; // Unknown00 operations, then Unknown04 handles
     /* 0x2C */ char* Unknown2C;  // Unknown04 0x110-byte HANDLE_defs
     /* 0x30 */ FILEOPERATION_def* Unknown30; // queued operations, by priority
-    /* 0x34 */ tUnknownBigFile* Unknown34;  // the added big files (D_00519AE4)
+    /* 0x34 */ FILEBIG_def* Unknown34;    // the added big files (D_00519AE4)
 };
 extern tUnknown00519AB0 D_00519AB0;
 
@@ -189,12 +191,18 @@ int FILESYS_waitop(int op)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 #ifdef SKIP_ASM
-// An open file (PSP name). On the PS2 only length (0x4) is known; the PSP build has a data pointer before it.
+// An open file (PSP name). A file on the device keeps its device handle in info.fh; a member of a big file keeps
+// the big file in info.pBig and its offset there in bigoffset. The PSP build also has data, DVDstartsector and
+// checkforEOF. Size 0x110.
 struct HANDLE_def {
-    /* 0x000 */ tUnknownBigFile* Unknown0; // the big file this file is in
+    /* 0x000 */ union {
+        int fh;
+        FILEBIG_def* pBig;
+    } info;
     /* 0x004 */ int length;
-    /* 0x008 */ int Unknown8; // nonzero while the handle is in use
-    /* 0x00C */ char UnknownC[0x104];
+    /* 0x008 */ int bigoffset; // 0 for a file on the device
+    /* 0x00C */ int Unknown0C;  // func_003E3538's result at open
+    /* 0x010 */ char name[0x100];
 };
 
 // The operation table (unnamed global), declared without a size so it is reached by its address, not $gp.
@@ -291,41 +299,42 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_delbig);
 FILEOPERATION_def* reserveop();
 
 // Removes an added big file: queues the close of its handle, and when the close finishes runs the delbig operation
-// (iFILE_delbigclosecallback). Fails (status -2, error 8) while a file inside it is open. Returns the delbig
+// (iFILE_delbigclosecallback). Fails (status -2, error 8) while a file inside it is open; error 7 means handle is itself a member of a big
+// file and error 5 that it is not an added big file. Returns the delbig
 // operation.
 int FILESYS_delbig(int handle, int priority, void* userdata)
 {
-    tUnknownBigFile* big = D_00519AB0.Unknown34;
-    tUnknownBigFile* prevBig = 0;
+    FILEBIG_def* big = D_00519AB0.Unknown34;
+    FILEBIG_def* prevBig = 0;
     FILEOPERATION_def* fop = reserveop();
     HANDLE_def* file = (HANDLE_def*)D_00519AB0.Unknown2C;
     int i;
     fop->op.sep.type = FOPTYPE_delbig;
     fop->userdata = userdata;
     fop->priority = priority;
-    if (((HANDLE_def*)handle)->Unknown8 != 0) {
+    if (((HANDLE_def*)handle)->bigoffset != 0) {
         fop->error = 7;
     }
     for (i = 0; i < D_00519AB0.Unknown04; i++, file++) {
-        if (file != 0 && file->Unknown8 != 0 && file->Unknown0->Unknown0C == (HANDLE_def*)handle) {
+        if (file != 0 && file->bigoffset != 0 && file->info.pBig->handle == (HANDLE_def*)handle) {
             fop->status = -2;
             fop->error = 8;
             break;
         }
     }
-    while (big != 0 && big->Unknown0C != (HANDLE_def*)handle) {
+    while (big != 0 && big->handle != (HANDLE_def*)handle) {
         prevBig = big;
-        big = big->Unknown14;
+        big = big->next;
     }
     if (big == 0) {
         fop->error = 5;
     }
     if (prevBig != 0) {
-        prevBig->Unknown14 = big->Unknown14;
+        prevBig->next = big->next;
     } else {
-        D_00519AB0.Unknown34 = D_00519AB0.Unknown34->Unknown14;
+        D_00519AB0.Unknown34 = D_00519AB0.Unknown34->next;
     }
-    D_00450C10.free(big->Unknown00);
+    D_00450C10.free(big->header);
     D_00450C10.free(big);
     FILESYS_callbackop(FILESYS_close(handle, priority, fop), iFILE_delbigclosecallback);
     return fop->op.id;
@@ -341,6 +350,153 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDE78);
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDF80);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_ExecCommand);
+#ifdef SKIP_ASM
+// Queues command (if not null) by priority, then, unless an operation is running or the system is paused (Unknown10),
+// starts the first queued operation whose priority is within Unknown08. Opens and existence checks look the file
+// up on the device and in the added big files as FILESYS_bypassqueuefileinfo does; reads and writes go to the
+// device (a read of a big file's member reads the big file at its offset). Operations that finish here report
+// through iFILESYS_CommandCompleteCallback.
+void iFILESYS_ExecCommand(FILEOPERATION_def* command)
+{
+    FILEOPERATION_def* prev;
+    MUTEX_lock(&D_00519AB0.Unknown14);
+    if (command != 0) {
+        prev = 0;
+        for (command->next = D_00519AB0.Unknown30; command->next != 0 && command->priority >= command->next->priority;
+             command->next = prev->next) {
+            prev = command->next;
+        }
+        if (prev != 0) {
+            prev->next = command;
+        } else {
+            D_00519AB0.Unknown30 = command;
+        }
+        D_00519AB0.Unknown0C++;
+    }
+    if (D_00519AB0.Unknown24 != 0 || D_00519AB0.Unknown10 != 0) {
+        MUTEX_unlock(&D_00519AB0.Unknown14);
+        return;
+    }
+    command = D_00519AB0.Unknown30;
+    if (command != 0 && command->priority <= D_00519AB0.Unknown08) {
+        D_00519AB0.Unknown0C--;
+        D_00519AB0.Unknown30 = command->next;
+    } else {
+        command = 0;
+    }
+    D_00519AB0.Unknown24 = command;
+    MUTEX_unlock(&D_00519AB0.Unknown14);
+    if (command == 0) {
+        return;
+    }
+    if (command->cancelled) {
+        iFILESYS_CommandCompleteCallback(0);
+        return;
+    }
+    switch (command->op.sep.type) {
+    case FOPTYPE_open:
+    case FOPTYPE_exist: {
+        char bigName[0x100];
+        char memberName[0x100];
+        int offset;
+        int size;
+        int found;
+        int type;
+        FILEBIG_def* big;
+        memberName[0] = 0;
+        if (strchr(command->handle->name, '|') != 0) {
+            if (command->handle->name[0] == '|') {
+                type = 2;
+            } else {
+                int length = strchr(command->handle->name, '|') - command->handle->name;
+                type = 4;
+                bigName[0] = 0;
+                strncpy(bigName, command->handle->name, length);
+                bigName[length] = 0;
+            }
+            strcpy(memberName, strchr(command->handle->name, '|') + 1);
+        } else {
+            type = 1;
+            if (command->value & 1) {
+                type |= 2;
+                strcpy(memberName, command->handle->name);
+            }
+        }
+        found = 0;
+        if (type & 1) {
+            if (func_003E3208(command->handle->name, command->value, &command->handle->info.fh) != 0) {
+                found = 1;
+                if ((int)command->op.sep.type == FOPTYPE_exist) {
+                    func_003E32F8(command->handle->info.fh);
+                } else {
+                    command->handle->length = func_003E34E8(command->handle->info.fh);
+                    command->handle->Unknown0C = func_003E3538(command->handle->info.fh);
+                }
+            }
+        }
+        if (!found && (type & 6)) {
+            big = D_00519AB0.Unknown34;
+            while (big != 0 && !found) {
+                if ((type & 4) && strcmp(big->handle->name, bigName) != 0) {
+                    big = big->next;
+                    continue;
+                }
+                if (BIG_locateentryz(big->header, memberName, 0, &offset, &size) != 0) {
+                    found = 1;
+                    command->handle->info.pBig = big;
+                    command->handle->length = size;
+                    command->handle->bigoffset = offset;
+                }
+                big = big->next;
+            }
+        }
+        if ((int)command->op.sep.type == FOPTYPE_exist) {
+            freehandle(command->handle);
+            command->value = found;
+        }
+        iFILESYS_CommandCompleteCallback(found);
+        break;
+    }
+    case FOPTYPE_close:
+        command->error = 1;
+        if (command->handle != 0) {
+            if (command->handle->bigoffset == 0) {
+                command->error = func_003E32F8(command->handle->info.fh);
+            } else {
+                command->error = 0;
+            }
+            freehandle(command->handle);
+            command->handle = 0;
+        }
+        iFILESYS_CommandCompleteCallback(command->error == 0);
+        break;
+    case FOPTYPE_read:
+        if (command->amount > 0) {
+            if (command->handle->bigoffset != 0) {
+                func_003E3350(command->handle->info.pBig->handle->info.fh, command->data,
+                              command->handle->bigoffset + command->value, command->amount);
+            } else {
+                func_003E3350(command->handle->info.fh, command->data, command->value, command->amount);
+            }
+        } else {
+            iFILESYS_CommandCompleteCallback(1);
+        }
+        break;
+    case FOPTYPE_write:
+        func_003E3478(command->handle->info.fh, command->data, command->value, command->amount);
+        break;
+    case FOPTYPE_size:
+        command->value = command->handle->length;
+        iFILESYS_CommandCompleteCallback(1);
+        break;
+    case FOPTYPE_null:
+    case FOPTYPE_addbig:
+    case FOPTYPE_delbig:
+        iFILESYS_CommandCompleteCallback(command->error == 0);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_CommandCompleteCallback);
 
@@ -352,7 +508,7 @@ void func_003DE4C8() {}
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_bypassqueuefileinfo);
 #ifdef SKIP_ASM
 // The added big files (unnamed; 0x34 into the file system's state).
-extern tUnknownBigFile* D_00519AE4;
+extern FILEBIG_def* D_00519AE4;
 
 // Finds a file without queueing an operation and stores its size in info. The name is either a plain file, which
 // is looked for on the device (when flags has bit 0) and then in the added big files, or "big|member" (or
@@ -366,7 +522,7 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info
     int size;
     int found = 0;
     int type;
-    tUnknownBigFile* big;
+    FILEBIG_def* big;
     info->Size = 0;
     memberName[0] = 0;
     if (strchr(fileName, '|') != 0) {
@@ -399,15 +555,15 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info
     if (type & 6) {
         big = D_00519AE4;
         while (big != 0 && !found) {
-            if ((type & 4) && strcmp((char*)big->Unknown0C + 0x10, bigName) != 0) {
-                big = big->Unknown14;
+            if ((type & 4) && strcmp(big->handle->name, bigName) != 0) {
+                big = big->next;
                 continue;
             }
-            if (BIG_locateentryz(big->Unknown00, memberName, 0, &offset, &size) != 0) {
+            if (BIG_locateentryz(big->header, memberName, 0, &offset, &size) != 0) {
                 found = 1;
                 info->Size = size;
             }
-            big = big->Unknown14;
+            big = big->next;
         }
     }
     return found;

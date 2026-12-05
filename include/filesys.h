@@ -211,7 +211,14 @@ int func_003E4040(int count, char* buffer);
 // the device file in *fd and returns nonzero on success.
 int func_003E3208(const char* name, int flags, int* fd);
 int func_003E34E8(int fd);
-void func_003E32F8(int fd);
+int func_003E32F8(int fd); // returns 0 on success
+// FILEDEV_readreq and FILEDEV_write in the PSP build: queue a read or write of size bytes at offset.
+void func_003E3350(int fd, void* data, int offset, int size);
+void func_003E3478(int fd, void* data, int offset, int size);
+// Stored in a newly opened HANDLE_def at 0xC (the PSP stores DVDstartsector after bigoffset).
+int func_003E3538(int fd);
+// Finishes the running operation with this success flag and starts the next (PSP name and signature).
+void iFILESYS_CommandCompleteCallback(int success);
 
 #ifdef __cplusplus
 }
