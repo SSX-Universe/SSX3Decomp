@@ -12,6 +12,8 @@ typedef struct THREAD {
 } THREAD;
 
 void THREAD_yieldticks(int ticks);
+// Gives up the processor for ms milliseconds, or with 0 just lets other threads of the same priority run (PSP name).
+void THREAD_yield(int ms);
 // Whether the calling thread is thread: null means the main thread (ASYNCFILE_restore passes 0), (THREAD*)-1 any
 // thread.
 int THREAD_iscurrent(THREAD* thread);
