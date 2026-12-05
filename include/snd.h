@@ -127,7 +127,7 @@ void SNDmastervol(char volume); // sets the master volume (0 to 127)
 // MIDI sequences
 int SNDseqstatus(int handle);
 void SNDseqpause(int handle);
-void SNDseqresume(int handle);
+int SNDseqresume(int handle); // resumes a paused sequence; returns its status, or a negative error
 void SNDseqvol(int handle, int volume);
 void SNDseqautovol(int handle, int fadeTime, int volume);
 void SNDMIDI_azimuth(int handle, int azimuth);
