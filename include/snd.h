@@ -208,6 +208,7 @@ int SNDVOICEI_get(int handle); // the voice playing a handle, negative once the 
 int iSNDpatchkey(int voice, int* key); // steps key through the voice's keys; 0 when there are no more
 int SNDPLATFORM_stop(int key); // keys a channel's voices off; returns 0
 void iSNDcalcpitch(int key);
+int iSNDdetunetolinear(int detune); // a detune in cents as a linear pitch (0x1000 = unchanged)
 void SNDPLATFORM_setpitch(int key);
 // MIDI sequences: the slot index of a sequence handle, or -8 when the handle is invalid (PSP name and signature).
 int SNDI_midigetseqindex(int handle);
@@ -279,11 +280,20 @@ struct CHANPUB {
     /* 0x4C */ unsigned short builtinazimuth; // PSP name; SND3dpos adds the azimuth to it
     /* 0x4E */ char Unknown4E[0x14];
     /* 0x62 */ short Unknown62;               // SNDvol calls func_003C27E0 on voices[0] when this is above 0
-    /* 0x64 */ char Unknown64[0x5];
+    /* 0x64 */ signed char pitchbend;          // PSP name; from 0x64 on, each PSP offset is 4 more
+    /* 0x65 */ char Unknown65[0x3];
+    /* 0x68 */ unsigned char curpitchlfoentry;  // PSP name
     /* 0x69 */ signed char Unknown69; // SNDmastervol updates the channels where this is 1
-    /* 0x6A */ char Unknown6A[0x1E];
+    /* 0x6A */ char Unknown6A[0xA];
+    /* 0x74 */ signed char* pbendtable;         // PSP name (a SCALINGTABLE* there)
+    /* 0x78 */ char Unknown78[0x4];
+    /* 0x7C */ signed char* ppitchlfo;          // PSP name (a SCALINGTABLE* there)
+    /* 0x80 */ short pitchlfodepth;             // PSP name
+    /* 0x82 */ short bendrange;                 // PSP name
+    /* 0x84 */ short initialdetune;             // PSP name
+    /* 0x86 */ unsigned short detunepitch;      // PSP name; iSNDcalcpitch caches the linear detune here
     /* 0x88 */ unsigned short progpitch; // PSP name (PSP offset 0x8C)
-    /* 0x8A */ unsigned short Unknown8A;
+    /* 0x8A */ unsigned short finalpitch;       // PSP name; detunepitch * progpitch >> 12
 };
 
 // One loaded bank (PSP type and field name; the PS2 entry is 0x10 bytes).

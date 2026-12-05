@@ -10267,6 +10267,7 @@ SNDseqautovol = 0x003B9F38; //type:func
 SNDseqstatus = 0x003B9FC8; //type:func
 SNDplaysetdef = 0x003BA020; //type:func
 SNDVOICEI_get__Fi = 0x003BA6E8; //type:func
+iSNDdetunetolinear__Fi = 0x003BA888; //type:func
 iSNDcalcpitch__Fi = 0x003BA938; //type:func
 iSNDpatchkey__FiPi = 0x003BAA00; //type:func
 func_003C2438__Fv = 0x003C2438; //type:func
