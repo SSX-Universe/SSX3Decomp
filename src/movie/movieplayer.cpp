@@ -3,6 +3,7 @@
 #include "realmem.h"
 #include "render/graphicsman.h"
 #include "synctask.h"
+#include "thread.h"
 #include "cfm_sav.h"
 
 INCLUDE_ASM("movie/movieplayer", SetDefaults__17tMoviePlayOptions);

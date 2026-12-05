@@ -15,8 +15,10 @@ struct tUnknownSyncTask {
 extern tUnknownSyncTask D_0051ED98[];
 // How many SYNCTASK_add calls are in progress (raised and lowered around the table search; name unknown).
 extern int D_00450E00;
-// The current task tick (name unknown).
-extern int D_00450DD0;
+// The current task tick (name unknown). Volatile: SYNCTASK_run rereads it around each call, as the timer moves it on.
+extern volatile int D_00450DD0;
+// The tick of the last SYNCTASK_run (name unknown).
+extern int D_00450E04;
 
 INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_init);
 #ifdef SKIP_ASM
@@ -78,3 +80,25 @@ void SYNCTASK_del(void* func)
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_run);
+#ifdef SKIP_ASM
+int SYNCTASK_run(int arg)
+{
+    int result;
+    int i;
+    void* func;
+
+    result = 0;
+    D_00450E04 = D_00450DD0;
+    for (i = 0; i < 16; i++) {
+        func = D_0051ED98[i].func;
+        // A task is skipped while it is already running (UnknownC), so a task can call SYNCTASK_run.
+        if (func != 0 && D_00450DD0 >= D_0051ED98[i].Unknown8 && D_0051ED98[i].UnknownC == 0) {
+            D_0051ED98[i].UnknownC = 1;
+            result |= ((int (*)(int, int))func)(arg, D_00450DD0 - D_0051ED98[i].Unknown8);
+            D_0051ED98[i].UnknownC = 0;
+            D_0051ED98[i].Unknown8 = D_00450DD0 + D_0051ED98[i].Unknown4;
+        }
+    }
+    return result;
+}
+#endif
