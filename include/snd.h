@@ -129,7 +129,7 @@ int SNDseqstatus(int handle);
 void SNDseqpause(int handle);
 int SNDseqresume(int handle); // resumes a paused sequence; returns its status, or a negative error
 void SNDseqvol(int handle, int volume);
-void SNDseqautovol(int handle, int fadeTime, int volume);
+int SNDseqautovol(int handle, int fadeTime, int volume); // 0, or the negative error for a bad handle
 void SNDMIDI_azimuth(int handle, int azimuth);
 void SNDMIDI_pitchmult(int handle, int pitch);
 void SNDseqstop(int handle); // stops a MIDI sequence
