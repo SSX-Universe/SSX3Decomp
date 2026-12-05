@@ -47,8 +47,17 @@ namespace RCMP {
 struct FRAME;
 
 struct CHUNK;
-struct CODEC;
 struct STREAMER;
+
+// A video codec's interface (PSP DWARF names; size 0x4, the vtable pointer only). The PS2 vtable has the destructor
+// and five pure slots, in the PSP's order Init, GetFrame, GetCurrentFrameNumber, GetFrameRate and ReleaseFrame. Their
+// parameters aren't known, so only the destructor is declared.
+struct CODEC {
+    // Frees through the movie library memory callbacks (inline here; defined after tRealMemFuncs below).
+    static void operator delete(void* ptr);
+
+    virtual ~CODEC();
+};
 
 // How a codec reads its input (PSP DWARF names; size 0x10).
 struct CODEC_IDATA {
@@ -131,6 +140,11 @@ struct tRealMemFuncs {
 
 extern tRealMemFuncs D_00509430; // the movie player's memory callbacks (name unknown; size 0xC)
 extern const char D_004A2E98[];  // the empty allocation name
+
+inline void RCMP::CODEC::operator delete(void* ptr)
+{
+    D_00509430.Free(ptr);
+}
 
 inline void* RCMP::PspAvPlayer::operator new(unsigned int size)
 {
