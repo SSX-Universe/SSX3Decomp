@@ -59,7 +59,7 @@ int FILESYS_waitop(int op);
 // Finishes an operation and returns its result (for an open, the file handle).
 int FILESYS_completeop(int op);
 // Cancels a queued or running operation.
-int FILESYS_cancelop(int op);
+void FILESYS_cancelop(int op);
 // Changes the priority of a queued operation (PSP name).
 void FILESYS_priorityop(int op, int priority);
 // Sets the function called when an operation finishes: callback(op, result, userdata).
