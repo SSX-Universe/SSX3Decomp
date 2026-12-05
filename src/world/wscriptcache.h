@@ -8,7 +8,19 @@
 
 class cWorld;
 struct tWScriptMissionData;
-struct tWScriptHeader;
+// A world script file's header (tScriptFileHeader on the PSP, size 0x5C). The PSP names the counts; the members
+// after each count are unnamed there. Only the members used by decompiled code are declared.
+struct tWScriptHeader {
+    /* 0x00 */ char Cookie[4];
+    /* 0x04 */ char Coldfusion[4];
+    /* 0x08 */ char ScriptCookie[4];
+    /* 0x0C */ int WorldCheckSum;
+    /* 0x10 */ int NumGlobalScriptData;
+    /* 0x14 */ char Unknown14[0x38 - 0x14];
+    /* 0x38 */ unsigned int NumWScriptScriptHeaders;
+    /* 0x3C */ const char** Unknown3C; // the script table getWScriptScript indexes
+    /* 0x40 */ char Unknown40[0x5C - 0x40];
+};
 struct tWScriptProcessData;
 struct tWScriptGlobalData; // a global script's entry in the world data; not declared yet
 
