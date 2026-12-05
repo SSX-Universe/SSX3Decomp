@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,923 | 65.68% |
-| Partial | 436 | 2.89% |
-| Not started | 4,748 | 31.43% |
+| Matching | 9,928 | 65.72% |
+| Partial | 437 | 2.89% |
+| Not started | 4,742 | 31.39% |
 | **Total** | **15,107** | |
 
-Code matched: 1,751,524 of 3,333,484 bytes (52.54%).
+Code matched: 1,753,660 of 3,333,484 bytes (52.61%).
 
 ## Per-file summary
 
@@ -41,9 +41,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetmainmenu` | 81 | 7 | 0 | 88 |
 | `fe/festatenetaccount` | 83 | 4 | 2 | 89 |
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
+| `sound/musicsys` | 82 | 1 | 2 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
-| `sound/musicsys` | 81 | 1 | 3 | 85 |
 | `sound/ssxAudio` | 78 | 3 | 2 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
@@ -171,6 +171,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/spincontrol` | 17 | 0 | 2 | 19 |
 | `be/beintoption` | 17 | 0 | 0 | 17 |
 | `main/gamemodehandler` | 15 | 2 | 1 | 18 |
+| `realcore/file/cmn/stream` | 15 | 2 | 15 | 32 |
 | `scripter/scriptobjcammgr` | 17 | 0 | 0 | 17 |
 | `sound/icepick/worldsound` | 16 | 1 | 0 | 17 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
@@ -186,7 +187,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
 | `object/parentmodifier` | 14 | 1 | 0 | 15 |
-| `realcore/file/cmn/stream` | 13 | 2 | 17 | 32 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `sound/monitor` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
@@ -1935,6 +1935,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackat` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/FILE_loadpackatz` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/GetCodecIData` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PRINT_movedevice` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPKTPLAYI_overhead` | 1 | 0 | 0 | 1 |
@@ -2094,7 +2095,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/sn114lib/func_003D7110` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D71D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D72A0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D7418` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D76F0` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/sn114lib/func_003D7760` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D7A50` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D7B98` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D7C38` | 0 | 1 | 0 | 1 |
@@ -23969,7 +23972,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/FILE_loadpackatz`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FILE_loadpackatz` | Matching | 98.86% | 352 |
 
 ### `_UnknownLib/GetCodecIData`
 
@@ -27877,7 +27884,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D7418`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D7418` | Partial | 95.23% | 728 |
 
 ### `_UnknownLib/sn114lib/func_003D76F0`
 
@@ -27889,7 +27900,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/sn114lib/func_003D7760`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003D7760` | Matching | 99.94% | 752 |
 
 ### `_UnknownLib/sn114lib/func_003D7A50`
 
@@ -35601,7 +35616,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-13 matching, 2 partial, 17 not started (32 total)
+15 matching, 2 partial, 15 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35611,6 +35626,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 112 |
 | `STREAM_overhead` | Matching | 100.00% | 40 |
 | `func_003E0C58` | Matching | 100.00% | 48 |
+| `STREAM_queuefile` | Matching | 100.00% | 248 |
+| `STREAM_get` | Matching | 100.00% | 264 |
 | `func_003E14C8` | Matching | 100.00% | 48 |
 | `func_003E14F8` | Matching | 100.00% | 56 |
 | `getfreerequest(STREAMHEADERtag*)` | Matching | 99.22% | 128 |
@@ -37733,7 +37750,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/musicsys`
 
-81 matching, 1 partial, 3 not started (85 total)
+82 matching, 1 partial, 2 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37773,6 +37790,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownMusicStream::func_002B24C0` | Matching | 99.94% | 64 |
 | `cMusicSys::func_002B43D8` | Matching | 99.74% | 152 |
 | `tUnknownMusicStream::tUnknownMusicStream(char const *, char const *, cSongConfiguration *, cMonitor *, signed char, float *, int, int)` | Matching | 99.45% | 808 |
+| `cMusicSys::~cMusicSys(void)` | Matching | 99.15% | 520 |
 | `tUnknownMusicStream::func_002B21E0(int)` | Matching | 99.12% | 520 |
 | `cMusicSys::func_002B44D8` | Matching | 98.85% | 104 |
 | `cMusicSys::func_002B41E8(int, int)` | Matching | 98.08% | 208 |
