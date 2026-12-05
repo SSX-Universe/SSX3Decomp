@@ -1,14 +1,101 @@
 #include "common.h"
 #include "dirtysock/tags.h"
 #include <string.h>
+#include <time.h>
+
+// The leap days from year 0 through the end of year y.
+#define LEAPS_THRU_END_OF(y) ((y) / 4 - (y) / 100 + (y) / 400)
+
+extern const int D_004969E0[2][12]; // the days in each month, of a leap year and of a common year
+extern const unsigned char D_004963C0[256]; // the upper-case form of every character
 
 INCLUDE_ASM("dirtysock/tags", _ParseNumber);
+#ifdef SKIP_ASM
+// Parses the decimal digits at data into *number; returns the first character after them.
+const unsigned char* _ParseNumber(const unsigned char* data, int* number)
+{
+    for (*number = 0; *data >= '0' && *data <= '9'; data++) {
+        *number = *number * 10 + (*data & 15);
+    }
+    return data;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", _SecsToTime);
+#ifdef SKIP_ASM
+// Splits seconds since 1970 into a calendar time (the day of the week is left alone).
+struct tm* _SecsToTime(struct tm* time, unsigned long secs)
+{
+    unsigned int elapsed = secs;
+    int days = elapsed / 86400;
+    int rem = elapsed % 86400;
+    int year = 1970;
+    int yeardays;
+    const int* month;
+
+    time->tm_sec = rem % 60;
+    rem /= 60;
+    time->tm_min = rem % 60;
+    time->tm_hour = rem / 60;
+    while (days >= (yeardays = (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)) ? 366 : 365)) {
+        int guess = year + days / 366;
+        if (guess == year) {
+            guess++;
+        }
+        days -= (guess - year) * 365;
+        days += LEAPS_THRU_END_OF(year - 1);
+        days -= LEAPS_THRU_END_OF(guess - 1);
+        year = guess;
+    }
+    time->tm_year = year - 1900;
+    time->tm_yday = days;
+    time->tm_mon = 0;
+    for (month = D_004969E0[yeardays & 1]; days >= *month; month++) {
+        days -= *month;
+        time->tm_mon++;
+    }
+    time->tm_mday = days + 1;
+    time->tm_isdst = 0;
+    return time;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", _TimeToSecs);
+#ifdef SKIP_ASM
+// The seconds since 1970 of a calendar time, found by a binary search over _SecsToTime; 0 if none matches.
+unsigned long _TimeToSecs(const struct tm* time)
+{
+    struct tm guess;
+    unsigned int lo = 0;
+    unsigned int hi = 0xFFFFFFFF;
+    unsigned int mid;
+    int diff;
+
+    while (lo <= hi) {
+        mid = (lo + hi) >> 1;
+        _SecsToTime(&guess, mid);
+        if ((diff = guess.tm_year - time->tm_year) == 0 && (diff = guess.tm_mon - time->tm_mon) == 0
+            && (diff = guess.tm_mday - time->tm_mday) == 0 && (diff = guess.tm_hour - time->tm_hour) == 0
+            && (diff = guess.tm_min - time->tm_min) == 0 && (diff = guess.tm_sec - time->tm_sec) == 0) {
+            break;
+        }
+        if (diff > 0) {
+            hi = mid - 1;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return diff == 0 ? mid : 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", func_003EB190);
+#ifdef SKIP_ASM
+int func_003EB190()
+{
+    return 0;
+}
+#endif
 
 //100%
 //https://decomp.me/scratch/fZ4tu
@@ -368,3 +455,31 @@ INCLUDE_RODATA("dirtysock/tags", D_004969E0);
 INCLUDE_RODATA("dirtysock/tags", D_00496A40);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldCmpString);
+#ifdef SKIP_ASM
+// Compares a field value with a string, ignoring case. Either may be quoted with " or '; an unquoted one ends
+// at its first control character. Returns 0 when they match, -1 when data is null or empty.
+int TagFieldCmpString(const char* data, const char* string)
+{
+    unsigned int quote1;
+    unsigned int quote2;
+    unsigned int c1;
+    unsigned int c2;
+
+    if (data == 0 || *data == 0) {
+        return -1;
+    }
+    quote1 = (*data == '"' || *data == '\'') ? *(const unsigned char*)data++ : 0;
+    quote2 = (*string == '"' || *string == '\'') ? *(const unsigned char*)string++ : 0;
+    do {
+        c1 = D_004963C0[*data++];
+        if (c1 == quote1 || (c1 < ' ' && quote1 == 0)) {
+            c1 = 0;
+        }
+        c2 = D_004963C0[*string++];
+        if (c2 == quote2 || (c2 < ' ' && quote2 == 0)) {
+            c2 = 0;
+        }
+    } while (c1 == c2 && c1 != 0);
+    return c1 - c2;
+}
+#endif
