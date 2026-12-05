@@ -164,6 +164,8 @@ int func_003B80E0(int handle, int request);
 
 // Unnamed (0x003D0000-0x003D7FFF)
 void func_003D0D70(int id);
+void func_003BA550(int voice); // SNDPLATFORM_stop calls it for each voice it stops
+void func_003C8468(int voice);
 unsigned int func_003D2350(int slot); // sets a slot up
 int func_003D25F0(int id, const char* path, int latency, void* stream, int requests, int unknown, char* buffer, int size);
 void func_003D1038(int id, int on);
@@ -204,7 +206,7 @@ int SNDPKTPLAYI_overhead(int channels);
 // Bank sound voices (PSP names and signatures; C++-mangled on the PS2 too).
 int SNDVOICEI_get(int handle); // the voice playing a handle, negative once the sound has finished (SNDover)
 int iSNDpatchkey(int voice, int* key); // steps key through the voice's keys; 0 when there are no more
-void SNDPLATFORM_stop(int key);
+int SNDPLATFORM_stop(int key); // keys a channel's voices off; returns 0
 void iSNDcalcpitch(int key);
 void SNDPLATFORM_setpitch(int key);
 // MIDI sequences: the slot index of a sequence handle, or -8 when the handle is invalid (PSP name and signature).
@@ -215,7 +217,12 @@ int SNDPLATFORM_packetplaycreate(int handle, void* mem);
 // The sound system's global state (PSP type and field names; the PS2's older layout from the asm, only the
 // fields decompiled code uses). The instance is D_0050A8E8 until its name is known.
 struct SNDGLOBALSTATE {
-    /* 0x000 */ char Unknown000[0x174];
+    /* 0x000 */ char Unknown000[0x2F];
+    /* 0x02F */ unsigned char Unknown02F;
+    /* 0x030 */ unsigned char Unknown030; // the first voice SNDPLATFORM_stop's non-hardware paths index from
+    /* 0x031 */ char Unknown031[0x18];
+    /* 0x049 */ unsigned char Unknown049; // SNDPLATFORM_stop also clears the second core's voice when this is 2
+    /* 0x04A */ char Unknown04A[0x12A];
     /* 0x174 */ signed char installed;
     /* 0x175 */ signed char Unknown175; // the master volume SNDmastervol sets (0 to 127)
     /* 0x176 */ volatile signed char incritical;
@@ -234,6 +241,25 @@ struct SNDGLOBALSTATE {
 };
 extern SNDGLOBALSTATE D_0050A8E8;
 
+// What D_0050AD00's pointer at 0xCB0 points to (layout from SNDPLATFORM_stop; names unknown).
+struct tUnknownSndVoiceTable {
+    /* 0x000 */ char Unknown000[0x20];
+    /* 0x020 */ struct {
+        int Unknown0;
+        int Unknown4;
+    } Unknown020[48]; // per hardware voice; the second core's voices start at 24
+    /* 0x1A0 */ struct {
+        int Unknown0;
+        char Unknown4[0xC];
+    } Unknown1A0[1]; // indexed by voice - D_0050A8E8.Unknown030; the count is unknown
+};
+// Sound platform state at 0x0050AD00 (name unknown); only the member decompiled code uses is declared.
+struct tUnknownSndPlatformState {
+    /* 0x000 */ char Unknown000[0xCB0];
+    /* 0xCB0 */ tUnknownSndVoiceTable* Unknown0CB0;
+};
+extern tUnknownSndPlatformState D_0050AD00;
+
 // One channel (PSP type name; the PS2 entry is 0x8C bytes). Only the members used by decompiled code are
 // declared.
 struct CHANPUB {
@@ -242,7 +268,10 @@ struct CHANPUB {
     /* 0x10 */ char Unknown10[0xC];
     /* 0x1C */ unsigned short azimuth;        // PSP name
     /* 0x1E */ short elevation;               // PSP name
-    /* 0x20 */ char Unknown20[0x10];
+    /* 0x20 */ char Unknown20[0x3];
+    /* 0x23 */ unsigned char numchan;         // PSP name; the number of voices in voices
+    /* 0x24 */ unsigned short rendermode;     // PSP name
+    /* 0x26 */ char Unknown26[0xA];
     /* 0x30 */ int fadePer100Hz;              // PSP name (a float there; 16.16 fixed point on the PS2)
     /* 0x34 */ int fadeTargetVol;             // PSP name (a float there); SNDautovol stores volume << 16
     /* 0x38 */ int programmedVol;             // PSP name (a float there); SNDvol stores volume << 16
