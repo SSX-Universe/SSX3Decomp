@@ -10,6 +10,8 @@ extern "C" {
 int STREAM_overhead(int, int, int);
 int STREAM_create(int, int, int, void* buffer, int bufferSize);
 void STREAM_destroy(int handle);
+// PSP name; ends with the stream state at 0. STREAM_destroy calls it first.
+void STREAM_kill(int handle);
 int STREAM_queuefile(int handle, const char* fileName, int offset, int id);
 void STREAM_cancelrequest(int handle, int request);
 // The next chunk that has arrived, or 0; it is held until released.
