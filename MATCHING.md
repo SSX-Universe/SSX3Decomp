@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,998 | 66.18% |
+| Matching | 10,001 | 66.20% |
 | Partial | 441 | 2.92% |
-| Not started | 4,668 | 30.90% |
+| Not started | 4,665 | 30.88% |
 | **Total** | **15,107** | |
 
-Code matched: 1,769,880 of 3,333,484 bytes (53.09%).
+Code matched: 1,771,056 of 3,333,484 bytes (53.13%).
 
 ## Per-file summary
 
@@ -44,7 +44,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 79 | 6 | 0 | 85 |
 | `fe/fepopup` | 78 | 4 | 1 | 83 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
-| `sound/ssxAudio` | 78 | 3 | 2 | 83 |
+| `sound/ssxAudio` | 79 | 3 | 1 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
@@ -2093,6 +2093,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_0042E3A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E3D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E418` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/reservehandle` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/reserveop` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6498` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6618` | 1 | 0 | 0 | 1 |
@@ -2239,6 +2240,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sst3dpos` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstpmult` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sstrstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/svol` | 1 | 0 | 0 | 1 |
 | `sound/ssxSFX` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
@@ -27777,7 +27779,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/reservehandle`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `reservehandle()` | Matching | 97.71% | 192 |
 
 ### `_UnknownLib/reserveop`
 
@@ -37706,7 +37712,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sstrstat`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_requeststatus` | Matching | 100.00% | 320 |
 
 ### `snd/cmn/ssysinit`
 
@@ -38239,7 +38249,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-78 matching, 3 partial, 2 not started (83 total)
+79 matching, 3 partial, 1 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38284,6 +38294,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::SetPreset(int)` | Matching | 99.57% | 1080 |
 | `cSSXAudio::MixVolume(int)` | Matching | 99.57% | 1016 |
 | `cSSXAudio::LoadMixes` | Matching | 99.56% | 936 |
+| `cSSXAudio::~cSSXAudio(void)` | Matching | 99.40% | 664 |
 | `cSSXAudio::UpdateDuck` | Matching | 99.37% | 696 |
 | `cSSXAudio::FrontEndLoad` | Matching | 99.26% | 544 |
 | `cSSXAudio::DuckVolume(unsigned int, float, float)` | Matching | 99.22% | 568 |
