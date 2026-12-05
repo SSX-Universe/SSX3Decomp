@@ -94,6 +94,8 @@ void SNDSYS_remove100hzclient(SNDSERVERCLIENT callback);
 // Adds a callback for user data chunks in streams (PSP name).
 struct SNDUSERDATACBINFO;
 void SNDSYS_adduserdataclient(void (*callback)(struct SNDUSERDATACBINFO* info));
+// Removes a callback that SNDSYS_adduserdataclient added (PSP name).
+void SNDSYS_removeuserdataclient(void (*callback)(struct SNDUSERDATACBINFO* info));
 
 // Speech events
 // Packs an event header into one word.
