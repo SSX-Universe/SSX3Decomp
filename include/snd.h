@@ -118,7 +118,9 @@ int SNDSTRM_overheadtap(int taps, int channels);
 int SNDSTRM_overhead(int taps, int channels);
 int SND3dpos(int handle, int azimuth, int elevation); // returns the voice, or negative once the sound has finished
 void func_003C38E0(int channel); // SND3dpos calls it for each channel it moves
-void SNDautovol(int handle, int fadeTime, int volume);
+// Fades a playing sound to a volume over fadeTime server ticks (at least 1); returns the voice, or negative once
+// the sound has finished.
+int SNDautovol(int handle, int fadeTime, int volume);
 // Sets a playing sound's volume; returns the voice, 0 if the volume was already set, or negative once the
 // sound has finished.
 int SNDvol(int handle, int volume);
@@ -238,7 +240,7 @@ struct CHANPUB {
     /* 0x1E */ short elevation;               // PSP name
     /* 0x20 */ char Unknown20[0x10];
     /* 0x30 */ int fadePer100Hz;              // PSP name (a float there; 16.16 fixed point on the PS2)
-    /* 0x34 */ char Unknown34[0x4];
+    /* 0x34 */ int fadeTargetVol;             // PSP name (a float there); SNDautovol stores volume << 16
     /* 0x38 */ int programmedVol;             // PSP name (a float there); SNDvol stores volume << 16
     /* 0x3C */ char Unknown3C[0x10];
     /* 0x4C */ unsigned short builtinazimuth; // PSP name; SND3dpos adds the azimuth to it
