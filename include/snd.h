@@ -134,7 +134,7 @@ void func_003C2A50(int channel);
 
 // MIDI sequences
 int SNDseqstatus(int handle);
-void SNDseqpause(int handle);
+int SNDseqpause(int handle); // pauses a playing sequence and stops its notes; returns its status, or a negative error
 int SNDseqresume(int handle); // resumes a paused sequence; returns its status, or a negative error
 void SNDseqvol(int handle, int volume);
 int SNDseqautovol(int handle, int fadeTime, int volume); // 0, or the negative error for a bad handle
