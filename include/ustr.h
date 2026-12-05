@@ -19,6 +19,9 @@ int USTR_compare(const unsigned short* a, const unsigned short* b);
 int USTR_ncompare(const unsigned short* a, const unsigned short* b, int count);
 void USTR_copy(unsigned short* dest, const unsigned short* src);
 void USTR_ncopy(unsigned short* dest, const unsigned short* src, int count);
+// Widens a byte string. A "\x" escape with four lower-case hex digits (as USTR_strcpyW writes them) becomes
+// one wide character; the six bytes are always skipped.
+void USTR_strcpyA(unsigned short* dest, const char* src);
 // Copies a wide string into a byte string.
 void USTR_strcpyW(char* dest, const unsigned short* src);
 int USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list args);
