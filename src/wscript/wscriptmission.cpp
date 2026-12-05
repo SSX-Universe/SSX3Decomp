@@ -49,7 +49,7 @@ void cWScriptMission::processComplete()
     if (Manager->isProcessActive(this)) {
         processEnd();
         missionPass();
-        cAudioInterface::bxAudio()->func_0029D8E0();
+        cAudioInterface::bxAudio()->BigChallengeComplete();
     }
 }
 #endif

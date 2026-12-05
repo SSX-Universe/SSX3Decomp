@@ -238,7 +238,7 @@ public:
     bool func_002A41C8(int location); // true for locations 8 to 10; see docs/unnamed_symbols.md
     int func_002A41D8();
     bool func_002A4238(int location); // true for locations 11 to 13; see docs/unnamed_symbols.md
-    void func_0029D8E0();
+    void BigChallengeComplete(); // PSP name
     void func_0029C7B0();         // see docs/unnamed_symbols.md
     void func_0028C8C0(int value); // sets the member at 0x6250
     void func_0028BF78(int mode); // sets the radio mode (the value at 0x608C); see docs/unnamed_symbols.md
@@ -254,6 +254,7 @@ public:
     void PlayWipeoutRecoverFull(cRider* rider);
     void UberRailDeny(cRider* rider);
     void PlayerResetEvent(cRider* rider);
+    void Tweak(cRider* rider); // PSP name
     void RiderCollision(cRider* rider, cRider* other);
     void Punch(cRider* puncher, cRider* victim);
     void KnockdownSFX(cRider* rider);
@@ -266,7 +267,7 @@ public:
     void ResumeAudio();
     void func_002A4550(); // clears the speech state at 0x5740-0x5788; see docs/unnamed_symbols.md
     void PauseSFX();
-    void SetBigChallengeStarting(); // PSP name; sets the flag at 0x5FD8
+    void SetBigChallengeStarting(); // PSP name
     void func_0029B7E0(class cRider* rider); // see docs/unnamed_symbols.md
     void func_002A3DE0(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
     void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
@@ -365,12 +366,12 @@ public:
     void func_002947B0();
     void UpdateAttachedSounds();
     void func_0028E100();
-    void func_0029D290();
-    void func_0029AB40();
+    void UpdateTrackBanks(); // PSP name (by order)
+    void UpdateBoostBar();
     void UpdateLandedUber();
     void UpdateTimedEvent();
     void UpdateTone();
-    void func_0029D370(); // PS2 only: UpdateTone calls it once the tone ends (see docs/unnamed_symbols.md)
+    void StartTone(); // PSP name (by order)
     void InitSoundLevels(eGameAudioStates state);
     void ApplyRMSData();
     void UnAttachAudioBank(tResourceID rid, char* data); // PSP name
@@ -468,18 +469,19 @@ public:
     /* 0x59E8 */ bool mNeedLift[6]; // PSP 0x1D0
     /* 0x5A00 */ tAttachSoundStruct AttachedSounds[30]; // PSP 0x1E0
     /* 0x5FA0 */ cWorldPainterQuery* mpAmbienceQuery[2]; // PSP name; per view
-    /* 0x5FA8 */ char Unknown5FA8[0x8];
+    /* 0x5FA8 */ int mPointsLastValue;   // the last trick points, modulo 100 (PSP name, PSP 0x788)
+    /* 0x5FAC */ int mPointsEventHandle; // PSP name
     /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
     /* 0x5FB8 */ char Unknown5FB8[0x4];
     /* 0x5FBC */ int mCharLiftHandle; // the last takeoff sound (PSP name, PSP 0x798)
     /* 0x5FC0 */ tResourceID mLastPatchRID; // PSP name (PSP 0x7A0); InGameInit sets its section to 50
-    /* 0x5FC4 */ int mTonePlaying; // descriptive names: the tone UpdateTone and StopTone look after
+    /* 0x5FC4 */ int mPlayingTone; // PSP name: the tone UpdateTone and StopTone look after
     /* 0x5FC8 */ int mToneHandle;  // its bank handle, or -1
     /* 0x5FCC */ char Unknown5FCC[0x4];
-    /* 0x5FD0 */ int Unknown5FD0; // cleared with Unknown5FD4 when a big challenge fails
-    /* 0x5FD4 */ int Unknown5FD4; // while either of these is set, func_0028D630 ignores music codes
-    /* 0x5FD8 */ int Unknown5FD8;
+    /* 0x5FD0 */ int mCurBigChallengeType; // eBEAudioType of the mission (PSP name)
+    /* 0x5FD4 */ int mInBigChallenge; // PSP name; while this or the next is set, func_0028D630 ignores music codes
+    /* 0x5FD8 */ int mBigChallengeStarting; // PSP name
     /* 0x5FDC */ int mUberSpinHandle; // PSP 0x7B8
     /* 0x5FE0 */ int Unknown5FE0;
     /* 0x5FE4 */ int Unknown5FE4;
@@ -571,9 +573,9 @@ public:
     /* 0x6C88 */ int Unknown6C88;
     /* 0x6C8C */ char Unknown6C8C[0x4];
     void SetCurTrickPower(class cRider* rider, float power); // see docs/unnamed_symbols.md
-    void func_0029B430(class cRider* rider, int numUbers, int totalUbers); // see docs/unnamed_symbols.md
-    void func_0029A7D8(class cRider* rider, int points); // see docs/unnamed_symbols.md
-    void func_0029B0E0(class cRider* rider);
+    void LandedUberTrick(class cRider* rider, int numUbers, int totalUbers); // PSP name
+    void PointsEvent(class cRider* rider, int points); // PSP name
+    void StartUberSpin(class cRider* rider); // PSP name
     void EndUberSpin(class cRider* rider); // PSP name (same call in the PSP's caller)
     void MaxPowerEvent(class cRider* rider); // PSP name: the rider reached an uber state
     void InGameDeInit(); // PSP name

@@ -124,7 +124,7 @@ cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
       Unknown5764(-1), Unknown5768(0), Unknown576C(0), Unknown5770(0), Unknown5774(0), Unknown577C(0), Unknown5780(1),
       Unknown5784(0), Unknown5788(0), Unknown578C(0), Unknown5790(1), Unknown5794(1), Unknown5798(-1), Unknown5818(0),
       mLastUberState(-1), mLastUberView(0), Unknown5828(0), mPlayHistory(200), mLastPatchRID(0xFFFFFFFF),
-      mToneHandle(-1), Unknown5FD4(0), Unknown5FD8(0), mUberSpinHandle(-1), Unknown603C(-1), Unknown6040(0),
+      mToneHandle(-1), mInBigChallenge(0), mBigChallengeStarting(0), mUberSpinHandle(-1), Unknown603C(-1), Unknown6040(0),
       Unknown608C(0), Unknown6090(0), Unknown6098(0), Unknown6254(0), Unknown627C(1), Unknown6284(23),
       Unknown6294(0), Unknown6298(0), Unknown62A4(-1), Unknown62A8(-1), mArcadeSFX(0),
       mUseDJSpeech(0), mDucking(0), mDuckCurValue(1.0f), mDuckStream(3), mDuckScale(1.0f), mStreamIsDucked(0),
@@ -319,8 +319,8 @@ void cSSXAudio::Update(float elapsed, bool unused)
             }
             UpdateAttachedSounds();
             func_0028E100();
-            func_0029D290();
-            func_0029AB40();
+            UpdateTrackBanks();
+            UpdateBoostBar();
             UpdateLandedUber();
             UpdateTimedEvent();
             UpdateTone();
@@ -575,7 +575,7 @@ void cSSXAudio::InGameInit()
     mpMixQuery[1] = painter->getQuery(D_004A5270);
     Unknown626C = 0;
     Unknown6274 = 0;
-    mTonePlaying = 0;
+    mPlayingTone = 0;
     Unknown6264 = -1;
     Unknown6268 = -1;
     Unknown6270 = 1;

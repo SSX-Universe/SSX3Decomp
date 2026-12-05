@@ -339,6 +339,9 @@ example, when you replace a stub header they included).
   second call's delay slot) is a value read into a local before the second call
   (`int n = getAI()->getNumPlayers(); n += getAI()->NumberOfComputersAllocated;`); one expression keeps the
   first pointer instead.
+- **Two compares against the bounds of a range mean nested ifs.** `a >= 4 && a < 9` folds to one unsigned
+  range test (`addiu -4; sltiu 5`). When retail keeps two `slti`, write `if (a >= 4) { if (a < 9) {`. A
+  `switch` whose cases are a run of values compiles to the same folded test.
 - **The order of the stores after a `new` says what the constructor does.** The scheduler is free to reorder
   the stores to the new object and the store of its pointer, and the order it picks depends on where each was
   written. `cBERewardInterface::getThis` has `bIsActive = false`, the vtable pointer, then `instance`: the

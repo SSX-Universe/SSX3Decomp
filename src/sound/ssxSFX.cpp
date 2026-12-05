@@ -8,6 +8,7 @@
 #include "main/ssxapp.h"
 #include "main/gamemodeman.h"
 #include "be/berules.h"
+#include "be/beintmission.h"
 #include "snd.h"
 #include "sound/monitor.h"
 #include "sound/bankmonitor.h"
@@ -914,6 +915,32 @@ void cSSXAudio::CollisionSound(const cRider* rider, tInstanceRecord* inst, int m
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", Wipeout__9cSSXAudioP6cRiderf);
+#ifdef SKIP_ASM
+// The rider being listened to wiped out: the crowd reacts to how much boost was lost.
+// 95.70%: retail loads the 0.0f before the abs.s of the first test, this build after it (see
+// docs/problematic_functions.md).
+void cSSXAudio::Wipeout(cRider* rider, float boost)
+{
+    int view = -1;
+    if (ReplayMode()) {
+        view = 0;
+    } else if (rider->isLocalHuman()) {
+        view = rider->ViewIndex;
+    }
+    if (GetFocusRider(view) == rider) {
+        if (fabsf(boost) <= 0.0f) {
+            reinterpret_cast<cCrowdSys*>(this)->func_002A7438(view);
+        } else if (fabsf(boost) < 0.25f) {
+            reinterpret_cast<cCrowdSys*>(this)->func_002A73D8(0, view);
+        } else if (fabsf(boost) < 0.65f) {
+            reinterpret_cast<cCrowdSys*>(this)->func_002A73D8(1, view);
+        } else {
+            reinterpret_cast<cCrowdSys*>(this)->func_002A73D8(2, view);
+        }
+        func_0028F108(rider);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", func_00296308__Fv);
 #ifdef SKIP_ASM
@@ -1337,9 +1364,50 @@ void cSSXAudio::PlayerResetEvent(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029A530);
+INCLUDE_ASM("sound/ssxSFX", Tweak__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A local human tweaked a grab.
+void cSSXAudio::Tweak(cRider* rider)
+{
+    if (rider->isLocalHuman()) {
+        int patch = 119;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+        func_002906B8();
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029A7D8__9cSSXAudioP6cRideri);
+INCLUDE_ASM("sound/ssxSFX", PointsEvent__9cSSXAudioP6cRideri);
+#ifdef SKIP_ASM
+// A local human's trick points changed: plays the points sound each time the count passes a hundred.
+void cSSXAudio::PointsEvent(cRider* rider, int points)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    if (rider->isLocalHuman()) {
+        int value = points % 100;
+        if (value < mPointsLastValue) {
+            SNDSYS_entercritical();
+            bool over = SNDover(mPointsEventHandle) != 0;
+            SNDSYS_leavecritical();
+            if (!over) {
+                GetStreamSys()->BANKMONITOR_StopHandle(mPointsEventHandle, 0.0f, MONITOR_BANK);
+            }
+            int patch = 77;
+            static_cast<cBankSys*>(this)->OPTS_Open();
+            cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+            cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+            GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+            mPointsEventHandle = func_002906B8();
+        }
+        mPointsLastValue = value;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", BoostBar__9cSSXAudioP6cRiderff);
 #ifdef SKIP_ASM
@@ -1352,9 +1420,29 @@ void cSSXAudio::BoostBar(cRider* rider, float bar, float amount)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029AB40__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSFX", UpdateBoostBar__9cSSXAudio);
 
-INCLUDE_ASM("sound/ssxSFX", func_0029B0E0__9cSSXAudioP6cRider);
+INCLUDE_ASM("sound/ssxSFX", StartUberSpin__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// A local human started an uber spin: restarts the looping spin sound.
+void cSSXAudio::StartUberSpin(cRider* rider)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    if (rider->isLocalHuman()) {
+        if (mUberSpinHandle != -1) {
+            GetStreamSys()->BANKMONITOR_StopHandle(mUberSpinHandle, 0.0f, MONITOR_BANK);
+        }
+        int patch = 102;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+        mUberSpinHandle = func_002906B8();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", EndUberSpin__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
@@ -1370,7 +1458,34 @@ void cSSXAudio::EndUberSpin(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029B430__9cSSXAudioP6cRiderii);
+INCLUDE_ASM("sound/ssxSFX", LandedUberTrick__9cSSXAudioP6cRiderii);
+#ifdef SKIP_ASM
+// A local human landed uber tricks: plays the sound, and queues the speech when the total reaches four.
+// 99.36%: registers only; retail keeps totalUbers + numUbers in a2, this build in v1 (see
+// docs/problematic_functions.md).
+void cSSXAudio::LandedUberTrick(cRider* rider, int numUbers, int totalUbers)
+{
+    if (ReplayMode()) {
+        return;
+    }
+    if (rider->isLocalHuman()) {
+        int patch = 103;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+        func_002906B8();
+        if (totalUbers < 4) {
+            int total = totalUbers + numUbers;
+            if (total >= 4) {
+                if (total < 9) {
+                    func_002A3DE0(rider, 1);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", UpdateLandedUber__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -1607,16 +1722,59 @@ void cSSXAudio::PlayIconSound(eIconType type, cRider* rider, float multiplier)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029D290__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSFX", UpdateTrackBanks__9cSSXAudio);
+#ifdef SKIP_ASM
+// PSP name (a tweakable there). Retail 0x40A0F5A1; no natural expression found.
+static const float kTrackBankFadeTime = 5.029984f;
 
-INCLUDE_ASM("sound/ssxSFX", func_0029D370__9cSSXAudio);
+// 70.21%: retail loads the fade time again before each call, this build keeps it in fs0 (see
+// docs/problematic_functions.md).
+// When the first rider moves onto a patch of another section: starts the tone in the first 22 sections, and
+// otherwise fades out the tone and the sounds of the two attached banks.
+void cSSXAudio::UpdateTrackBanks()
+{
+    cRider* rider = cAudioInterface::getAI()->getRider(0);
+    tResourceID rid = rider->PatchRID;
+    if (rid.m_ID == 0xFFFFFFFF) {
+        return;
+    }
+    if (rid.m_Section == mLastPatchRID.m_Section) {
+        return;
+    }
+    mLastPatchRID = rid;
+    if (rider->SectionID < 22) {
+        StartTone();
+    } else {
+        StopTone(kTrackBankFadeTime);
+        GetStreamSys()->stopBankSounds(8, kTrackBankFadeTime);
+        GetStreamSys()->stopBankSounds(9, kTrackBankFadeTime);
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/ssxSFX", StartTone__9cSSXAudio);
+#ifdef SKIP_ASM
+// Starts the section's looping tone from the second attached bank, if one is attached.
+void cSSXAudio::StartTone()
+{
+    if (mBankAttached[1]) {
+        int bank = 9;
+        static_cast<cBankSys*>(this)->OPTS_Open();
+        cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = bank;
+        cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = 0;
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+        mToneHandle = func_002906B8();
+    }
+    mPlayingTone = 1;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", UpdateTone__9cSSXAudio);
 #ifdef SKIP_ASM
 // Stops the tone once its sound has finished.
 void cSSXAudio::UpdateTone()
 {
-    if (!mTonePlaying) {
+    if (!mPlayingTone) {
         return;
     }
     SNDSYS_entercritical();
@@ -1624,7 +1782,7 @@ void cSSXAudio::UpdateTone()
     SNDSYS_leavecritical();
     if (over) {
         StopTone(0.0f);
-        func_0029D370();
+        StartTone();
     }
 }
 #endif
@@ -1633,29 +1791,111 @@ INCLUDE_ASM("sound/ssxSFX", StopTone__9cSSXAudiof);
 #ifdef SKIP_ASM
 void cSSXAudio::StopTone(float fadeTime)
 {
-    if (!mTonePlaying) {
+    if (!mPlayingTone) {
         return;
     }
     if (mToneHandle >= 0) {
         GetStreamSys()->BANKMONITOR_StopHandle(mToneHandle, fadeTime, MONITOR_BANK);
         mToneHandle = -1;
     }
-    mTonePlaying = 0;
+    mPlayingTone = 0;
 }
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", SetBigChallengeStarting__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::SetBigChallengeStarting()
+{
+    mBigChallengeStarting = 1;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", BigChallengeBegin__9cSSXAudioUi);
+#ifdef SKIP_ASM
+// 98.40%: registers only; retail keeps the music system in s1 and the event in s2, this build the reverse
+// (see docs/problematic_functions.md).
+// Starts a big challenge: ends the first rider's wipeout and uber sounds, and switches the music to the
+// challenge's song (or, while the radio is in mode 1 to 3, restarts the radio).
+void cSSXAudio::BigChallengeBegin(unsigned int missionId)
+{
+    mBigChallengeStarting = 0;
+    WipeoutSlideEnd(cAudioInterface::getAI()->getRider(0));
+    WipeoutTumbleEnd(cAudioInterface::getAI()->getRider(0));
+    EndUberSpin(0);
+    if (GetMusicSys()->func_002B46E8()) {
+        if (func_0028D960()) {
+            GetMusicSys()->unknownSlot3(8);
+        }
+        GetMusicSys()->func_002B4708();
+    }
+    if (Unknown608C == 2) {
+        return;
+    }
+    int state = GetMusicSys()->func_002B49E0();
+    if (state >= 1 && state <= 3) {
+        GetStreamSys()->MONITOR_DestroyAll(
+            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::func_0028E088));
+        GetStreamSys()->MONITOR_DestroyAll(
+            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::func_0028E548));
+        GetStreamSys()->MONITOR_DestroyAll(
+            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::func_0028E068));
+        func_0028DEF0(0x12);
+        func_0028D488();
+        func_0028CF98(0, 0, -1, 0);
+        return;
+    }
+    int event = -1;
+    mCurBigChallengeType =
+        static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->func_001547A0(missionId);
+    switch (mCurBigChallengeType) {
+    case 1:
+        event = 0x21;
+        break;
+    case 2:
+        event = 0x22;
+        break;
+    case 3:
+        event = 0x26;
+        break;
+    case 0:
+    case 4:
+        event = -1;
+        break;
+    }
+    if (GetMusicSys()->func_002B4620()) {
+        GetMusicSys()->unknownSlot4(event);
+        mInBigChallenge = 1;
+    }
+    GetMusicSys()->func_002B4708();
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029D8E0__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSFX", BigChallengeComplete__9cSSXAudio);
+#ifdef SKIP_ASM
+// The mission was completed: ends its music, plays the success sound and queues the rider's speech.
+void cSSXAudio::BigChallengeComplete()
+{
+    if (mInBigChallenge) {
+        GetMusicSys()->unknownSlot4(0x27);
+        mCurBigChallengeType = 0;
+        mInBigChallenge = 0;
+    }
+    int patch = 109;
+    static_cast<cBankSys*>(this)->OPTS_Open();
+    cBankSys::mBank[static_cast<cBankSys*>(this)->mInst] = 0;
+    cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = patch;
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+    func_002906B8();
+    func_002A3C00(cAudioInterface::getAI()->getRider(0), 1);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", BigChallengeFailed__9cSSXAudiob);
 #ifdef SKIP_ASM
 // Ends a big challenge's sounds (with a cue when it wasn't cancelled).
 void cSSXAudio::BigChallengeFailed(bool cancelled)
 {
-    if (!Unknown5FD4) {
+    if (!mInBigChallenge) {
         return;
     }
     if (!cancelled) {
@@ -1665,8 +1905,8 @@ void cSSXAudio::BigChallengeFailed(bool cancelled)
     WipeoutTumbleEnd(cAudioInterface::getAI()->getRider(0));
     EndUberSpin(0);
     GetMusicSys()->unknownSlot4(0x27);
-    Unknown5FD0 = 0;
-    Unknown5FD4 = 0;
+    mCurBigChallengeType = 0;
+    mInBigChallenge = 0;
 }
 #endif
 

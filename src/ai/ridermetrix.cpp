@@ -649,7 +649,7 @@ void cRiderMetrix::updateStaticHUD()
     if (trickPoints > 0)
     {
         addHUDfx(kHFX_PotentialPoints, trickPoints, -1.0f, calcTrickLevel(trickPoints));
-        cAudioInterface::bxAudio()->func_0029A7D8(Rider, trickPoints);
+        cAudioInterface::bxAudio()->PointsEvent(Rider, trickPoints);
     }
     if (Rider->getControlState() == CS_Wipeout && Rider->RiderHandler->canRecover())
     {
@@ -965,7 +965,7 @@ void cRiderMetrix::updateStaticHUD()
         if (HUDfx[kHFX_AirUber].isFree())
         {
             HUDfx[kHFX_AirUber].setAsync(kHFX_AirUber, 0, 0.0f, 0);
-            cAudioInterface::bxAudio()->func_0029B0E0(Rider);
+            cAudioInterface::bxAudio()->StartUberSpin(Rider);
         }
         float shown = HUDfx[kHFX_AirUber].CurDecay / HUDfx[kHFX_AirUber].MaxDecay;
         float percent = rateslide(shown, (numUbers * (1.0f / 9.0f)) <? 1.0f,
@@ -1800,7 +1800,7 @@ float cRiderMetrix::earnNameAndPoints(bool isFakie, bool isPipe, int railslideMo
         Totals.NumHandplants += CurTrickNumHandplants;
         if (CurTrickNumUbers > 0)
         {
-            cAudioInterface::bxAudio()->func_0029B430(Rider, CurTrickNumUbers, Totals.NumUberTricks);
+            cAudioInterface::bxAudio()->LandedUberTrick(Rider, CurTrickNumUbers, Totals.NumUberTricks);
         }
         Totals.NumUberTricks += CurTrickNumUbers;
         Totals.NumSuperUberTricks += CurTrickNumSuperUbers;

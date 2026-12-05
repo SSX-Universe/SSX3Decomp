@@ -212,7 +212,7 @@ INCLUDE_ASM("sound/ssxmusic", func_0028D630__9cSSXAudioiP6cRider);
 // Sends a music code for the rider the music follows, taking up the focus rider when there is none.
 void cSSXAudio::func_0028D630(int code, cRider* rider)
 {
-    if (!Unknown5FD4 && !Unknown5FD8 && Unknown623C != code) {
+    if (!mInBigChallenge && !mBigChallengeStarting && Unknown623C != code) {
         bool owner = false;
         if (Unknown62A0 == -1) {
             if (rider == GetFocusRider(-1)) {
