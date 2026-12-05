@@ -194,7 +194,7 @@ struct tAvalanchePositionalData {
     /* 0x10 */ float m_averageScale;
     /* 0x14 */ float m_distance;
     /* 0x18 */ int m_numNodes;
-    /* 0x1C */ bool m_isRockAvalanche;
+    /* 0x1C */ int m_isRockAvalanche; // a bool on the PSP; the PS2 writes a word
 };
 
 // The avalanche effect. Size 0x4, vtable pointer at 0x0 (retail vtable 0x488648; slot 4, deferredRender, is
