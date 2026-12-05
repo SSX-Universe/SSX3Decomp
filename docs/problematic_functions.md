@@ -194,6 +194,9 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   D_570 >> 3 (computed in C++, unsigned: retail uses srl) into vi27, vnop, vnop, vcallmsr, then cfc2.i vi1 and
   cfc2.ni vi2 into locals that are then copied to the reference outputs (writing the references directly
   spills them to the stack).
+- vu0micro.h: vu0Micro6E0 (micro subroutine 0x6E0; opus-1, task 11192), added for gIsPointInsideTri. One asm
+  volatile block: lqc2 the corners and the point into vf10-vf13, ctc2.ni of D_6E0 >> 3 (a signed int in C++:
+  retail uses sra) into vi27, vnop, vnop, vcallmsr, cfc2.i vi2.
 - vector.h: `t4Matrix::translate(const t4Vector&)` (PSP t4mat::translate; "m" operands on the four rows and v,
   volatile: without it GCC moves the 1.0 load above the call before it) and eamath.h t4Matrix::rotate (PSP name),
   added for cScriptManualAlgorithm::getPose.

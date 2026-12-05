@@ -62,4 +62,24 @@ inline void vu0Micro570(const t4Vector& min, const t4Vector& max, const t4Matrix
     vi2 = out2;
 }
 
+// Micro subroutine 0x6E0: the point-in-triangle test behind gIsPointInsideTri. In: vf10-vf12 = the corners,
+// vf13 = the point. Out: vi2 (nonzero = inside).
+inline int vu0Micro6E0(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point)
+{
+    int entry = reinterpret_cast<int>(D_6E0) >> 3;
+    int result;
+    asm volatile("lqc2 $vf10, %1\n"
+                 "lqc2 $vf11, %2\n"
+                 "lqc2 $vf12, %3\n"
+                 "lqc2 $vf13, %4\n"
+                 "ctc2.ni %5, $vi27\n"
+                 "vnop\n"
+                 "vnop\n"
+                 "vcallmsr $vi27\n"
+                 "cfc2.i %0, $vi2"
+                 : "=r"(result)
+                 : "m"(a), "m"(b), "m"(c), "m"(point), "r"(entry));
+    return result;
+}
+
 #endif /* VU0MICRO_H */
