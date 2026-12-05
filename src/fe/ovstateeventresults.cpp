@@ -401,14 +401,12 @@ void cUnknownOVState473E00::onWidgetEvent(cUIThing* thing, unsigned int event)
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__21cUnknownOVState473E00P7cUIMenuUiUi);
 #ifdef SKIP_ASM
-// 88.12%: v0/v1 swapped (see docs/problematic_functions.md).
 int cUnknownOVState473E00::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
-    int result = 0;
-    if (event == 6) {
-        result = Unknown0A0 ? 0x101 : 0;
+    if (event == 6 && Unknown0A0) {
+        return defaultWidgetMenuResult();
     }
-    return result;
+    return 0;
 }
 #endif
 
@@ -581,14 +579,12 @@ void cUnknownOVState473D28::onWidgetEvent(cUIThing* thing, unsigned int event)
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__21cUnknownOVState473D28P7cUIMenuUiUi);
 #ifdef SKIP_ASM
-// 88.12%: v0/v1 swapped (see docs/problematic_functions.md).
 int cUnknownOVState473D28::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
-    int result = 0;
-    if (event == 6) {
-        result = Unknown0A0 ? 0x101 : 0;
+    if (event == 6 && Unknown0A0) {
+        return defaultWidgetMenuResult();
     }
-    return result;
+    return 0;
 }
 #endif
 

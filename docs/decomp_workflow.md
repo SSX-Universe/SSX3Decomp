@@ -318,6 +318,12 @@ example, when you replace a stub header they included).
   written. `cBERewardInterface::getThis` has `bIsActive = false`, the vtable pointer, then `instance`: the
   constructor leaves bIsActive alone and getThis sets it after the `new`. With the member set in the
   constructor the `instance` store comes first.
+- **A result that comes from an inlined base-class function must be written as that call, not as its value.**
+  `cUIState::onWidgetMenu` is inline in the original header and only returns 0x101
+  (`defaultWidgetMenuResult()` here). A handler written with a literal `return 0x101;` gets the result in the
+  wrong register or an extra return block; `if (event == 6 && flag) return defaultWidgetMenuResult(); return 0;`
+  matches. Seven `onWidgetMenu` handlers stuck at 63-88% matched this way. When a small function differs only
+  in which register holds its result, look for an inline that could have produced the value.
 - **Static initialisers get random names.** GCC 2.95 names a unit's initialiser
   `__static_initialization_and_destruction_0` and its stubs `_GLOBAL_$I$`/`$D$<file><random>`, so objdiff
   can't pair them with retail's `func_` placeholders. To decompile one, add a line `<unit> <initialiser>

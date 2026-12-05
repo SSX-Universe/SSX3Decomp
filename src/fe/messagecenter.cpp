@@ -818,10 +818,10 @@ int cOVState_MESSAGECENTER::onWidgetMenu(cUIMenu*, unsigned int event, unsigned 
         mFirstRow = value;
         func_001E4658();
         func_001E48B0();
-        return 0x101;
+        break;
     case 5:
         func_001E4458();
-        return 0x101;
+        break;
     case 9:
         return 0;
     case 8:
@@ -829,9 +829,8 @@ int cOVState_MESSAGECENTER::onWidgetMenu(cUIMenu*, unsigned int event, unsigned 
     case 6:
     case 7:
         return 1;
-    default:
-        return 0x101;
     }
+    return defaultWidgetMenuResult();
 }
 #endif
 

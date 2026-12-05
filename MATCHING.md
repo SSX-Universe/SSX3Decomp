@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,132 | 67.07% |
-| Partial | 354 | 2.34% |
+| Matching | 10,139 | 67.12% |
+| Partial | 347 | 2.30% |
 | Not started | 4,620 | 30.58% |
 | **Total** | **15,106** | |
 
-Code matched: 1,807,032 of 3,333,236 bytes (54.21%).
+Code matched: 1,807,432 of 3,333,236 bytes (54.22%).
 
 ## Per-file summary
 
@@ -37,7 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `ai/rider` | 89 | 8 | 9 | 106 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
-| `fe/festatenetmainmenu` | 82 | 6 | 0 | 88 |
+| `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
 | `wscript/wscriptfunc` | 80 | 6 | 0 | 86 |
 | `sound/musicsys` | 84 | 1 | 0 | 85 |
@@ -53,7 +53,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
 | `sound/ssxSFX` | 62 | 1 | 57 | 120 |
-| `fe/messagecenter` | 57 | 5 | 0 | 62 |
+| `fe/messagecenter` | 58 | 4 | 0 | 62 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
 | `ai/ai` | 58 | 1 | 1 | 60 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
@@ -95,7 +95,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
-| `fe/ovstates` | 36 | 1 | 0 | 37 |
+| `fe/ovstates` | 37 | 0 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
@@ -109,7 +109,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/trigger/cameratriggerman` | 32 | 1 | 1 | 34 |
 | `sound/crowdsys` | 32 | 1 | 1 | 34 |
-| `fe/ovstateeventresults` | 27 | 5 | 2 | 34 |
+| `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
 | `main/sectionman` | 28 | 3 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
@@ -977,7 +977,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00195328` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195498` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195540` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001955B8` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_001955B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001955E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00195600` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001A06B0` | 1 | 0 | 0 | 1 |
@@ -1087,7 +1087,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DE9F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DE9F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEA20` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001DEA80` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_001DEA80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEAA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB58` | 1 | 0 | 0 | 1 |
@@ -8058,11 +8058,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001955B8`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEStateBonusMaterial::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 63.00% | 40 |
+| `cFEStateBonusMaterial::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 
 ### `_Unknown/func_001955E0`
 
@@ -9586,11 +9586,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DEA80`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFEPopupOptionReset::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 63.00% | 40 |
+| `cFEPopupOptionReset::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 
 ### `_Unknown/func_001DEAA8`
 
@@ -31442,7 +31442,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-82 matching, 6 partial, 0 not started (88 total)
+83 matching, 5 partial, 0 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31520,6 +31520,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(cUIEngine *, cUIState *)` | Matching | 93.89% | 72 |
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(void)` | Matching | 93.89% | 72 |
 | `cFEStateNetQuickPlayPopup::onPopupEvent(cUIState *, unsigned int)` | Matching | 93.75% | 64 |
+| `cFEStateStats::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 93.75% | 64 |
 | `cFEStateNetNews::cFEStateNetNews(void)` | Matching | 93.12% | 64 |
 | `cFEStateNetQuickMessages::func_001C2578(cUIText *, char const *)` | Partial | 93.11% | 456 |
 | `cPopupInfo::cPopupInfo(void)` | Matching | 92.86% | 56 |
@@ -31533,7 +31534,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateStats::func_001C3D68(int, int)` | Partial | 84.58% | 384 |
 | `cFEStateOnlineAgreement::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
 | `cFEStateNetQuickPlayPopup::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
-| `cFEStateStats::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 77.06% | 64 |
 
 ### `fe/festatenetmessenger`
 
@@ -31895,7 +31895,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/messagecenter`
 
-57 matching, 5 partial, 0 not started (62 total)
+58 matching, 4 partial, 0 not started (62 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31939,6 +31939,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001E3100(int)` | Matching | 97.83% | 184 |
 | `func_001E2BB8(int, bool)` | Matching | 97.62% | 168 |
 | `cOVState_MESSAGECENTER::onGainFocus(cUIState *)` | Matching | 97.37% | 152 |
+| `cOVState_MESSAGECENTER::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 97.11% | 152 |
 | `cOVState_MESSAGECENTER::func_001E5148(int)` | Matching | 97.06% | 136 |
 | `func_001E3460(int*)` | Matching | 96.67% | 120 |
 | `cOVState_ViewPopup::cOVState_ViewPopup(cUIEngine *, cUIState *, int, int)` | Matching | 96.33% | 120 |
@@ -31959,7 +31960,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_MESSAGECENTER::func_001E4C78(int, int, int, unsigned char)` | Partial | 88.44% | 760 |
 | `func_001E2C60(int)` | Matching | 87.50% | 32 |
 | `cOVState_ViewPopup::onUpdate` | Matching | 87.50% | 32 |
-| `cOVState_MESSAGECENTER::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 86.45% | 152 |
 | `func_001E34D8(int)` | Partial | 81.43% | 56 |
 
 ### `fe/ovstateautosave`
@@ -31978,14 +31978,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateeventresults`
 
-27 matching, 5 partial, 2 not started (34 total)
+29 matching, 3 partial, 2 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_HEAT_STANDINGS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `func_001E7920()` | Matching | 100.00% | 8 |
 | `cOVState_FINAL_STANDINGS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
+| `cUnknownOVState473E00::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 32 |
 | `cUnknownOVState473E00::handleEvent(int, void *)` | Matching | 100.00% | 48 |
+| `cUnknownOVState473D28::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 32 |
 | `cUnknownOVState473D28::handleEvent(int, void *)` | Matching | 100.00% | 48 |
 | `cUnknownOVState473ED8::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
 | `cUnknownOVState473ED8::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
@@ -32009,8 +32011,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_FINAL_STANDINGS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
 | `cUnknownOVState473ED8::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
 | `cUnknownOVState473C50::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
-| `cUnknownOVState473E00::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 88.12% | 32 |
-| `cUnknownOVState473D28::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 88.12% | 32 |
 | `cOVState_HEAT_STANDINGS::onUpdate` | Matching | 87.50% | 32 |
 | `cUnknownOVState473ED8::onUpdate` | Matching | 87.50% | 32 |
 | `cUnknownOVState473E00::onCreateScreen` | Partial | 84.89% | 1256 |
@@ -32329,12 +32329,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstates`
 
-36 matching, 1 partial, 0 not started (37 total)
+37 matching, 0 partial, 0 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState::triggerTextFade(char *, char *)` | Matching | 100.00% | 136 |
 | `cOVTemplate_Simple::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
+| `cOVState_REPLAY::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 40 |
 | `cOVState::onUpdate` | Matching | 99.93% | 56 |
 | `cOVStateManager::removePDATemplate` | Matching | 99.83% | 72 |
 | `cOVStateManager::gotoNextOverlay` | Matching | 99.77% | 728 |
@@ -32367,7 +32368,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateManager::getResultsOverlay(int, int)` | Matching | 94.44% | 72 |
 | `cOVState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 94.39% | 72 |
 | `cOVTemplate_Dialog::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
-| `cOVState_REPLAY::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 88.50% | 40 |
 | `cOVState::onRender2D` | Matching | 87.50% | 32 |
 | `cOVTemplate_Simple::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 87.38% | 32 |
 

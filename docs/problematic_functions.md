@@ -33,8 +33,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/ferider | `loadModels__8cFERiderP13cBEProfileLibP14tBEProfileSlotbi` | 95.81% | equivalent | Retail sets the first loop's slot pointer after the file manager address; ours before, which moves s0's save in the prologue. Tried: the four orders of the count, db and files declarations (90.07% to 92.48%) |
 | render/irradiance | `func_00389308__11cIrradianceffffRC8t3Vector` | 54.19% | equivalent | Same arithmetic and constants. The nine SH projections per channel (0.282095, 0.488603, 1.092548, 0.315392, 0.546274) are stored to a stack array, and the cosine-lobe factors (0.858086, 1.023328, 0.886227, 0.247708, 0.429043, 0.743125) fold them into the ten rows. With the source using the constants in retail's literal-pool order, all 11 are hoisted in the same order. What's left is register allocation: retail moves x to $f16, keeps scale and x^2-y^2 in callee-saved registers (11 saved; ours 9), reloads sh[0] from the stack, and addresses rows 0 and 1..6 through two stepped pointers. Tried: the rows through Row(k), a stepped channel pointer, the array outside the loop, the scaled terms as separate locals (38.31%), and the natural sh store order |
 | fe/ovstatenewrecord | `onCreateScreen__22cOVState_HEAT_PREEVENT` | 95.85% | equivalent | Register allocation only (same size apart from one hoisted instruction): retail keeps this in s5, the heat in s4 and the character interface in fp, spills the loop limit and spills the score interface; ours swaps this/heat, keeps the loop limit in s7 and spills the character interface. Tried statement order, argument temporaries, array-pointer locals and a format-string local |
-| fe/ovstateeventresults | `onWidgetMenu__21cUnknownOVState473E00P7cUIMenuUiUi` | 88.12% | equivalent | v0/v1 swapped around the movz. Retail keeps the result in v0 from the start (`v0 = 0` in the branch's delay slot, the 6 and the flag in v1) and has one return. Tried 2026-12-06 (24 forms): a result variable set before, in both arms or in a switch; one or two returns; `&&`; nested ifs; a nested ternary; set-then-clear. All either put the result in v1 with a final copy, or make two returns. |
-| fe/ovstateeventresults | `onWidgetMenu__21cUnknownOVState473D28P7cUIMenuUiUi` | 88.12% | equivalent | v0/v1 swapped around the movz |
 | fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473E00` | 84.89% | equivalent | Register allocation: retail keeps human rider in s4 and rewards in s5 (spilling human*4); ours spills the raw index and puts rewards in s6. new_record test is 5 instructions shorter |
 | fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473ED8` | 93.92% | equivalent | Register allocation (retail keeps event-6 late in s7, human in s8) and the 0..3 medal test: retail is a four-compare chain, ours folds to one range test (slti 4) |
 | fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473D28` | 96.57% | equivalent | Register allocation only (same size): retail has human in s0 and medal in s1 (ours swapped), keeps the new_record widget in s2, and the setUnicodeString call args are scheduled in the other order |
@@ -291,14 +289,6 @@ array and returns how many. Same behaviour and structure; retail allocates the l
 (and keeps both a record pointer and its next value). Tried: indexing `mEntityDatabase[i]` (86%), walking a
 record pointer (88.4%).
 
-## fe/ovstates: onWidgetMenu__15cOVState_REPLAYP7cUIMenuUiUi (88.5%)
-
-Returns 0x101 (cUIState::onWidgetMenu's value, inlined) for events 2-5 while the popup menu is up, else 0.
-Retail builds the result straight in v0 (`movn v0, zero, v1`); this build keeps it in a0 and copies it to v0
-at the end. Tried: a switch on cases 2-5 (compare tree), `event >= 2 && event <= 5` and `event - 2 > 3`
-forms as ternaries, early returns, if/else, and with or without a `result` local (best: a local initialised
-to 0 and assigned the ternary).
-
 ## fe/ovstateprofile: displayOn__16cOVState_PROFILE (98.60%)
 
 Same instructions and branch layout as retail. Only the order of two loop-invariant setups differs: retail sets `&mTitle` (s6) in the delay slot after `GetHashValue32("Memory card text")` and the slot counter (s3 = 0) in the delay slot after `getObjectByHashName`; ours does it the other way round. Tried: the slot as `i - 1` (92%), as a separate counter declared in or before the `for`, as the loop variable with `slot + 1` (97.5%), a do/while, a local `title` pointer, `&mTitle[0]`, and moving `firstEmpty` and the buffers. The best is `for (int i = 1, slot = 0; i < 7; i++, slot++)`.
@@ -389,7 +379,6 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | fe/fereal | `load__7cRealFE` | 98.27% | equivalent | Only the store order of the second camera vector (0, 1, 0, 1) differs: retail stores y, w, x, z, ours w, x, y, z (same temp, same copies). Tried: t4Vector ctor forms (floats, t2/t3 helpers), a local for 1.0f, member assignment orders, a tPose local copied into the camera, setters and direct stores |
 | fe/messagecenter | `func_001E34D8__Fi` | 81.43% | equivalent | Same instructions; retail forms the two record addresses with the multiplies in item-then-next order and reuses a0 for the first address, ours allocates different registers and sets -1 one instruction earlier. Ternary, if/else, `int result = -1`, and swapped pointer declaration orders were tried. |
 | fe/messagecenter | `func_001E3680__Fi` | 95.07% | equivalent | Retail keeps `i + 1` in a scratch register that is copied to the loop variable in the delay slot (two extra instructions, 224 vs 216 bytes); ours keeps it in a saved register. A `next` temp (current form) reached 95%; `i++` with `count - (i + 1)` strength-reduces the index (77%). |
-| fe/messagecenter | `onWidgetMenu__22cOVState_MESSAGECENTERP7cUIMenuUiUi` | 86.45% | equivalent | Same case bodies and jump table; in case 4 retail puts `daddu a0, this` before the call and the `mFirstRow` store in the first call's delay slot, ours puts the store first and `daddu a0` in the delay slot (one instruction shorter: 148 vs 152 bytes). Case block order (4, 5, 9, 8, 6/7) and a plain store, `getMiscData`-style forms and calling order were tried. |
 | fe/messagecenter | `func_001E48B0__22cOVState_MESSAGECENTER` | 98.04% | equivalent | Same instructions; the message-count sum is kept in a saved register by retail (`s0`, then copied to the count in the first show call's delay slot), ours keeps it in `v0`, and the last two stores (`mScrollItemCurrent`, then `mScrollItemOffset` from `mFirstRow`) load the menu pointer and the byte in the opposite order. Tried: sum local, two-step count, a local menu pointer, int/uchar locals. |
 | fe/messagecenter | `func_001E4C78__22cOVState_MESSAGECENTERiiiUc` | 88.44% | equivalent | Same instructions and string order; retail uses nine saved registers (this, item, row, record, variant, entry, info, row*4 and the FAQIcon array base `this + 0xBC`), computing row*4 before the `Folder` test and the base in its branch delay slot, and ours merges the base into the load offsets and orders the saved registers differently. Tried: `category` local or none, entry/info pointers, a `cUIIcon** icons = mFAQIcon` local at either level. |
 | visualfx/worldlightman | `func_002F5A70__14cWorldLightMani` | 72.34% | equivalent | Same logic (a free node, else the oldest tick). Retail hoists the -1 constant and both 0x10 offsets above the first test and lays the loop-exit paths differently; ours emits the constants in the loop. Tried: for/do-while loops, pointer and index forms, ~RID == 0 for the first test (best) |
@@ -1078,14 +1067,6 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 - **Differs:** the same source as onuserlistupdate and onranklistupdate (both match): retail loads the list's end
   into a0 and sets the size argument before `sd ra`; ours uses a2 and swaps the two.
 - **Tried:** push_back of a new online::Event (94.09%), a named local (94.09%), insert(end(), ...) (56%).
-## fe/festatenetmainmenu: onWidgetMenu__13cFEStateStatsP7cUIMenuUiUi
-
-- **Best:** 77.06% (`scripts/check_func.py fe/festatenetmainmenu onWidgetMenu__13cFEStateStatsP7cUIMenuUiUi`).
-- **Differs:** event 4 stores the item and calls func_001C3310, then returns 0x101; event 6 returns 0x100, others
-  0x101. Retail branches `bne event, 6` to a shared 0x101 return with 0x100 in a `b` delay slot; ours lays the
-  returns out separately.
-- **Tried:** event==4 {store, call, return 0x101} then if (event != 6) return 0x101; return 0x100 (77%, GCC emits xori+movn for the 6 test), switch with returns (73%), if/else-if chain (27%), if + conditional return (27%), switch with a result
-  variable (35%).
 ## fe/festatenetmainmenu: func_001C3D68__13cFEStateStatsii, func_001C2A18__24cFEStateNetQuickMessages
 
 - **Best:** 84.58% and 98.16% (`scripts/check_func.py fe/festatenetmainmenu <name>`).
@@ -1358,20 +1339,6 @@ result code (3 when unknown). Same switch tables and values as retail, but retai
 `return 9`, one `return 3`, reached by jumps from several states) and tests with branches, where ours makes separate
 returns or movn/movz conditional moves. Tried: nested switches everywhere, `if` chains, `!=` forms for the -2 test, and
 `break` vs `return 3` for the default states 1/3/10.
-
-## fe: `onWidgetMenu__21cFEStateBonusMaterialP7cUIMenuUiUi` and `onWidgetMenu__19cFEPopupOptionResetP7cUIMenuUiUi` (63%)
-Both return 0x100 for menu events 8-9 (OptionReset: 7-9) and 0x101 otherwise. Retail branches out on
-`event >= 10`, then picks 0x100/0x101 with `sltiu`+`movn` on `event < 8`. Tried: one `&&` range test (GCC folds
-it into `event - 8 < 2`, 18%), a switch (57%), a ternary inside `if (event < 10)` (51%); two early returns are
-closest (63%).
-Analysis 2026-12-06 (applies to `onWidgetMenu__21cUnknownOVState473E00...` / `...473D28...` too): retail has one
-return, the default value in v0 set in the first branch's delay slot, and the first test's temporary in v1. The
-temporary only avoids v0 when v0 is already live as the hard return register before register allocation, i.e. jump1
-moved an early `return K` in front of the test ("if (...) { x = a; goto l; } x = b;" in jump.c). That needs the
-first instruction after the test to set v0 as well. The inner `sltiu a0; li v1,0x101; li v0,0x100; movn` comes out of
-`return event >= 8 ? 0x100 : 0x101;` exactly, but no outer form tried makes the hoist fire: 9 more forms here
-(if/else returns, braces, nested ifs, switches) and about 40 on the 473E00 function all give two returns or the
-result in v1. The matched `handleEvent` neighbours needed one `return result;` with the result set in each arm.
 
 ## intersect: `AddToHash__15cAIFwdDiffCacheP10tAIFwdDiff` (89.70%)
 A sorted insert into the hash chain. Retail's loop starts with the load at its top; GCC rotates the `while` (an extra
