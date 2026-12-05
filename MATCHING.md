@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 9,977 | 66.04% |
+| Matching | 9,981 | 66.07% |
 | Partial | 440 | 2.91% |
-| Not started | 4,690 | 31.05% |
+| Not started | 4,686 | 31.02% |
 | **Total** | **15,107** | |
 
-Code matched: 1,765,240 of 3,333,484 bytes (52.95%).
+Code matched: 1,766,224 of 3,333,484 bytes (52.98%).
 
 ## Per-file summary
 
@@ -410,6 +410,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
+| `snd/cmn/smidi` | 2 | 0 | 11 | 13 |
 | `snd/cmn/sserver` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
@@ -1170,6 +1171,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DEB58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEB88` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DEC68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEDE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DEE10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DF028` | 1 | 0 | 0 | 1 |
@@ -1974,6 +1976,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B5450` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5860` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5880` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003B5A28` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5C40` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B78D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA6E8` | 1 | 0 | 0 | 1 |
@@ -2084,6 +2087,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_0042E3A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E3D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E418` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/reserveop` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6498` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D6618` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/sn114lib/func_003D66C0` | 1 | 0 | 0 | 1 |
@@ -2217,7 +2221,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sautovol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
-| `snd/cmn/smidi` | 1 | 0 | 12 | 13 |
 | `snd/cmn/smidptch` | 0 | 1 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spitch` | 1 | 0 | 0 | 1 |
@@ -10582,7 +10585,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DEC68`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEPopupVideoCalibration::onInputBegin(cUIInput *)` | Matching | 99.60% | 384 |
 
 ### `_Unknown/func_001DEDE8`
 
@@ -24418,7 +24425,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003B5A28`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSYS_adduserdataclient` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003B5A60`
 
@@ -27738,7 +27749,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/reserveop`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `reserveop()` | Matching | 99.81% | 320 |
 
 ### `_UnknownLib/sn114lib/func_003D6498`
 
@@ -37510,10 +37525,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidi`
 
-1 matching, 0 partial, 12 not started (13 total)
+2 matching, 0 partial, 11 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `SNDseqstop` | Matching | 98.21% | 224 |
 | `SNDI_midigetseqindex(int)` | Matching | 95.00% | 80 |
 
 ### `snd/cmn/smidplay`
