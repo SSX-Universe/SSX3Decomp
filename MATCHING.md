@@ -11,12 +11,12 @@ Snapshot as of 2026-12-05.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,015 | 66.29% |
+| Matching | 10,016 | 66.30% |
 | Partial | 445 | 2.95% |
-| Not started | 4,647 | 30.76% |
+| Not started | 4,646 | 30.75% |
 | **Total** | **15,107** | |
 
-Code matched: 1,775,744 of 3,333,484 bytes (53.27%).
+Code matched: 1,775,864 of 3,333,484 bytes (53.27%).
 
 ## Per-file summary
 
@@ -2070,6 +2070,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003DBED0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003DE910` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E2168` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/func_003E3020` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E3AD8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E4E98` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E5268` | 1 | 0 | 0 | 1 |
@@ -26938,7 +26939,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_UnknownLib/func_003E3020`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FILEDEV_init(int, int)` | Matching | 100.00% | 120 |
 
 ### `_UnknownLib/func_003E3098`
 
