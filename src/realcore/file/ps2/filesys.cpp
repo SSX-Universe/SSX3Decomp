@@ -116,6 +116,48 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_003DCF40);
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_callbackop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_priorityop);
+#ifdef SKIP_ASM
+// Changes an operation's priority. A queued operation that hasn't started is moved to its new place in the queue
+// (kept in priority order, lowest value first).
+void FILESYS_priorityop(int op, int priority)
+{
+    FILEOPERATION_def* fop = &D_00519AB0.Unknown28[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* prev;
+    int old;
+    if (!OPVALID(op)) {
+        return;
+    }
+    MUTEX_lock(&D_00519AB0.Unknown14);
+    old = fop->priority;
+    fop->priority = priority;
+    if (D_00519AB0.Unknown0C >= 2 && fop != D_00519AB0.Unknown24 && fop->status == 0 && old != priority) {
+        FILEOPERATION_def* cur = D_00519AB0.Unknown30;
+        prev = 0;
+        if (cur != 0 && cur != fop) {
+            prev = cur;
+            while ((cur = prev->next) != 0 && cur != fop) {
+                prev = cur;
+            }
+        }
+        if (prev != 0) {
+            prev->next = fop->next;
+        } else {
+            D_00519AB0.Unknown30 = fop->next;
+        }
+        prev = 0;
+        for (fop->next = D_00519AB0.Unknown30; fop->next != 0 && fop->priority >= fop->next->priority;
+             fop->next = prev->next) {
+            prev = fop->next;
+        }
+        if (prev != 0) {
+            prev->next = fop;
+        } else {
+            D_00519AB0.Unknown30 = fop;
+        }
+    }
+    MUTEX_unlock(&D_00519AB0.Unknown14);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_cancelop);
 
