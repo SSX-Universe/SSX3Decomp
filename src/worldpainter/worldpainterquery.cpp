@@ -1794,7 +1794,11 @@ INCLUDE_RODATA("worldpainter/worldpainterquery", D_004858C0);
 
 INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485AF8);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485D30);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$18tWorldPainterQuery);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$13tWPInGameData);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485F88);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", Type__26tWPInGameData_MusicTrigger);
 #ifdef SKIP_ASM
