@@ -141,7 +141,8 @@ public:
     // vtable pointer at 0x1BC. Slot order from the retail vtable 0x483870. July 17 also emits two of the class's
     // inline virtuals out of line, UpdateSpeechVolume(int, int, int) and GetSpeechVolumeIdentifier(int, char*)
     // (8-byte stubs); which slots they are is not settled.
-    virtual void unknownSlot1() = 0;
+    // Plays a speech stream (cSSXAudio::func_002854F8 fills it).
+    virtual int unknownSlot1(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, int pan, float radius, int side) = 0;
     virtual int func_002BACF0();
     virtual float* func_002BACF8(int channel, int unknown1, int unknown2);
     virtual void unknownSlot4() = 0;
