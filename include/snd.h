@@ -122,7 +122,9 @@ int SNDstop(int handle); // stops a bank sound; returns its voice, or negative i
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
 int func_003B6820(int bank, int patch, SNDPLAYOPTS* opts);
 int SNDMIDI_play(SNDPLAYOPTS* opts, int bank, int patch, int unknown);
-void SNDmastervol(char volume); // sets the master volume (0 to 127)
+int SNDmastervol(int volume); // sets the master volume (0 to 127); returns 0
+void func_003BA7B0(int channel); // SNDmastervol calls these two for each channel it updates
+void func_003C2A50(int channel);
 
 // MIDI sequences
 int SNDseqstatus(int handle);
@@ -205,15 +207,27 @@ int SNDPLATFORM_packetplaycreate(int handle, void* mem);
 struct SNDGLOBALSTATE {
     /* 0x000 */ char Unknown000[0x174];
     /* 0x174 */ signed char installed;
-    /* 0x175 */ char Unknown175;
+    /* 0x175 */ signed char Unknown175; // the master volume SNDmastervol sets (0 to 127)
     /* 0x176 */ volatile signed char incritical;
     /* 0x177 */ signed char numserverclients100hz;
-    /* 0x178 */ char Unknown178[0xC];
+    /* 0x178 */ char Unknown178[0x6];
+    /* 0x17E */ short Unknown17E; // the number of channels in chan
+    /* 0x180 */ char Unknown180[0x4];
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
-    /* 0x19C */ char Unknown19C[0x58];
+    /* 0x19C */ char Unknown19C[0x54];
+    /* 0x1F0 */ struct CHANPUB* chan; // PSP name
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
 };
 extern SNDGLOBALSTATE D_0050A8E8;
+
+// One channel (PSP type name; the PS2 entry is 0x8C bytes). Only the members used by decompiled code are
+// declared.
+struct CHANPUB {
+    /* 0x00 */ int handle; // PSP name; negative when the channel is free
+    /* 0x04 */ char Unknown04[0x65];
+    /* 0x69 */ signed char Unknown69; // SNDmastervol updates the channels where this is 1
+    /* 0x6A */ char Unknown6A[0x22];
+};
 
 // One loaded bank (PSP type and field name; the PS2 entry is 0x10 bytes).
 struct BANKLIST {
