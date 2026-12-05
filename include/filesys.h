@@ -51,8 +51,28 @@ int FILESYS_exists(const char* name, int priority, void* userdata);
 int FILESYS_addbig(const char* name, int arg1, int arg2, void* userdata);
 int FILESYS_delbig(int handle, int priority, void* userdata);
 
-// A queued file system operation (PSP name; layout unknown).
-struct FILEOPERATION_def;
+struct HANDLE_def; // an open file (PSP name; 0x110 bytes on the PS2, 0x118 in the PSP build)
+
+// A queued file system operation (PSP name and layout). Size 0x30.
+struct FILEOPERATION_def {
+    /* 0x00 */ int op; // OP_def in the PSP build
+    /* 0x04 */ int cancelled;
+    /* 0x08 */ volatile int status;
+    /* 0x0C */ int error; // FILEERR in the PSP build
+    /* 0x10 */ int priority;
+    /* 0x14 */ void* userdata;
+    /* 0x18 */ int value;
+    /* 0x1C */ int amount;
+    /* 0x20 */ void* data;
+    /* 0x24 */ struct HANDLE_def* handle;
+    /* 0x28 */ void (*callback)(int, int, void*);
+    /* 0x2C */ struct FILEOPERATION_def* next;
+};
+
+// The memory the file system needs for this many handles, file names and operations (0 means the default:
+// 16, 1000 and 32).
+int FILESYS_overhead(int handles, int names, int ops);
+
 // Runs a queued operation (PSP name and signature).
 void iFILESYS_ExecCommand(struct FILEOPERATION_def* command);
 // The callback FILESYS_delbig sets on its close: finishes the close, then runs the queued operation passed as
