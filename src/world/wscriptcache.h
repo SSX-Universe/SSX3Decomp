@@ -16,7 +16,9 @@ struct tWScriptHeader {
     /* 0x08 */ char ScriptCookie[4];
     /* 0x0C */ int WorldCheckSum;
     /* 0x10 */ int NumGlobalScriptData;
-    /* 0x14 */ char Unknown14[0x38 - 0x14];
+    /* 0x14 */ char Unknown14[0x28 - 0x14];
+    /* 0x28 */ int NumProcessScriptData; // PSP name (tScriptFileHeader)
+    /* 0x2C */ char Unknown2C[0x38 - 0x2C];
     /* 0x38 */ unsigned int NumWScriptScriptHeaders;
     /* 0x3C */ const char** Unknown3C; // the script table getWScriptScript indexes
     /* 0x40 */ char Unknown40[0x5C - 0x40];
