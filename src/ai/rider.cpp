@@ -793,6 +793,39 @@ void cRider::doLegIK(tLegInfo& leg, const tPose& target, float blend)
 #endif
 
 INCLUDE_ASM("ai/rider", doLeanPoseAdjust__6cRiderR5tPose);
+#ifdef SKIP_ASM
+// Tilts and leans the root pose about the board's root bone, tips it for a handplant, and shifts it sideways
+// into the lean.
+void cRider::doLeanPoseAdjust(tPose& root)
+{
+    float tiltFactor = EA::Math::fAbs(TiltBwd.Value) - EA::Math::fAbs(Brake.Value) * 2.0f;
+    if (tiltFactor < 0.0f) {
+        tiltFactor = 0.0f;
+    } else if (TiltBwd.Value < 0.0f) {
+        tiltFactor = -tiltFactor;
+    }
+    float leanFactor = EA::Math::fAbs(Lean.Value) - EA::Math::fAbs(Brake.Value) * 2.0f;
+    if (leanFactor < 0.0f) {
+        leanFactor = 0.0f;
+    } else if (Lean.Value < 0.0f) {
+        leanFactor = -leanFactor;
+    }
+    if (leanFactor != 0.0f || tiltFactor != 0.0f) {
+        float kMaxLeanAngle = deg2rad(45.0f);
+        float kMaxTiltAngle = deg2rad(30.0f);
+        t4Vector center = AnimModel->getBoneOffset(BoardRootSkelIndex) - t4Vector::Origin;
+        root.translate(center);
+        root.rotate(t4Vector::XAxis, kMaxTiltAngle * tiltFactor);
+        root.rotate(t4Vector::YAxis, kMaxLeanAngle * leanFactor);
+        root.translate(-center);
+    }
+    if (HandplantTilt.Value != 0.0f) {
+        float kMaxTiltAngle = deg2rad(45.0f);
+        root.rotate(t4Vector::XAxis, kMaxTiltAngle * HandplantTilt.Value);
+    }
+    root.P += (AnimModel->getLengthScale() * (45.0f * Lean.Value)) * DigDir;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", setMotionState__6cRider12eMotionState);
 #ifdef SKIP_ASM

@@ -150,6 +150,7 @@ public:
     // The PSP's setModelPartVariant, by what it does; it also turns on all the part's levels of detail.
     void setModelPartVariant(int partID, int variant);
     t4Vector transformHotSpot(int partID, int hotSpot);
+    float getLengthScale() const { return ScaleVect.x; } // PSP name (out of line there)
     // A bone offset, scaled by ScaleVect (PSP inline).
     t4Vector getBoneOffset(int bone) const
     {

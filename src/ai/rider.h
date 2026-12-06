@@ -460,7 +460,7 @@ public:
         SafeRenderTick = -1;
     }
     void setSafeRenderTick(int tick) { SafeRenderTick = tick; }
-    void doLeanPoseAdjust(tPose& pose);
+    void doLeanPoseAdjust(tPose& root);
     void doLegIK(tLegInfo& leg, const tPose& target, float blend);
     void updateTimeWarp(float target);
     void updateSplitMiscFX();

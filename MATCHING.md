@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,231 | 67.73% |
+| Matching | 10,232 | 67.73% |
 | Partial | 331 | 2.19% |
-| Not started | 4,544 | 30.08% |
+| Not started | 4,543 | 30.07% |
 | **Total** | **15,106** | |
 
-Code matched: 1,856,016 of 3,333,236 bytes (55.68%).
+Code matched: 1,857,144 of 3,333,236 bytes (55.72%).
 
 ## Per-file summary
 
@@ -36,7 +36,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `sound/ssxSFX` | 94 | 5 | 21 | 120 |
-| `ai/rider` | 90 | 7 | 9 | 106 |
+| `ai/rider` | 91 | 7 | 8 | 106 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
@@ -27342,7 +27342,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-90 matching, 7 partial, 9 not started (106 total)
+91 matching, 7 partial, 8 not started (106 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27369,6 +27369,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::initAlways` | Matching | 99.99% | 688 |
 | `cRider::OnStartObjectUse(int)` | Matching | 99.99% | 1288 |
 | `cRider::func_00120378` | Matching | 99.99% | 2528 |
+| `cRider::doLeanPoseAdjust(tPose &)` | Matching | 99.99% | 1128 |
 | `cRider::transport(t4Matrix const &)` | Matching | 99.99% | 704 |
 | `cRider::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 99.98% | 264 |
 | `cRider::estimateFinishTick` | Matching | 99.98% | 216 |
