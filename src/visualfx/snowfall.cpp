@@ -335,7 +335,7 @@ void cSnowFall::render()
     }
     graphics->SetAlphaSort(2, 0);
     graphics->SetTexture(graphics->getEffectTexMap(8), 0);
-    t4Matrix viewMatrix = graphics->UnknownVirtual35();
+    t4Matrix viewMatrix = graphics->GetView();
     t4Vector origin = t4Vector::Origin;
     t4Vector direction = SSXApp->Game->ViewMan->getCurrentView()->Direction;
     float dx = direction.x * 0.6f + -0.5f;

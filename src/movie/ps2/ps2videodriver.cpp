@@ -120,7 +120,7 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", CompleteDraw__25SSX_VD_PS2_SINGLE_BUFFER
 #ifdef SKIP_ASM
 void SSX_VD_PS2_SINGLE_BUFFERD::CompleteDraw()
 {
-    while (!mGraphicsMan->UnknownVirtual18()) {
+    while (!mGraphicsMan->IsRenderIdle()) {
     }
     if (mFrame) {
         mDecoder->ReleaseFrame(mFrame);

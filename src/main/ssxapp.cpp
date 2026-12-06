@@ -87,7 +87,7 @@ void cSSXApp::init(int argc, char** argv)
     padCache->init();
     PadCache = padCache;
     cGraphicsMan::TheGraphicsMan = cGraphicsMan::construct();
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual02();
+    cGraphicsMan::TheGraphicsMan->Init();
     cLightMan::construct();
     cBezierMan::construct();
     D_004A28AC = new ("2DRender", 0, 0) char;
@@ -240,7 +240,7 @@ void cSSXApp::purge()
         delete ScriptEngine;
         ScriptEngine = 0;
     }
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual03();
+    cGraphicsMan::TheGraphicsMan->Purge();
     delete cGraphicsMan::TheGraphicsMan;
     cGraphicsMan::TheGraphicsMan = 0;
     if (UnknownE4) {
@@ -331,7 +331,7 @@ void cSSXApp::loadexecpurge()
     WORLDTRIGGERMANAGER_DeInit();
     SSXAUDIO_DeInit();
     cAppMan::loadexecpurge();
-    D_004A5B80->UnknownVirtual119();
+    D_004A5B80->loadexecpurge();
 }
 #endif
 

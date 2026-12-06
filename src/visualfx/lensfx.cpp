@@ -90,7 +90,7 @@ void cLightHalo::Render(int view)
         graphics->SetTexture(graphics->getEffectTexMap(0x35), 0);
         break;
     }
-    graphics->UnknownVirtual79(t4Vector(mpHalo->m_fvWorldPos, 1.0f), t2Vector(radius, radius), t2Vector(0.0f, 0.0f),
+    graphics->DrawRotatedSprite(t4Vector(mpHalo->m_fvWorldPos, 1.0f), t2Vector(radius, radius), t2Vector(0.0f, 0.0f),
                                t2Vector(1.0f, 1.0f), colour, 2, mAngle);
 }
 #endif
@@ -148,7 +148,7 @@ cLensFxMan::cLensFxMan()
         mNumHalo[i * 2] = 0;
         mNumHalo[i * 2 + 1] = 0;
     }
-    D_004A5B80->UnknownVirtual117(_drawFrameCallBack, this);
+    D_004A5B80->SetLensFXCallBack(_drawFrameCallBack, this);
     cLensFxMan::mbDrawSun = 1;
 }
 #endif
@@ -189,7 +189,7 @@ INCLUDE_ASM("visualfx/lensfx", _$_10cLensFxMan);
 #ifdef SKIP_ASM
 cLensFxMan::~cLensFxMan()
 {
-    D_004A5B80->UnknownVirtual117(0, 0);
+    D_004A5B80->SetLensFXCallBack(0, 0);
     cLensFxMan::mbDrawSun = 0;
 }
 #endif
@@ -220,7 +220,7 @@ void cLensFxMan::ProcessLens(int view)
 {
     cGraphicsMan* graphics = D_004A5B80;
     mViewInfo.mViewRect = graphics->GetViewportWindow();
-    mViewInfo.mViewMat = graphics->UnknownVirtual35();
+    mViewInfo.mViewMat = graphics->GetView();
     graphics->UnknownVirtual30(&mViewInfo.mFOV, &mViewInfo.mZNear, &mViewInfo.mZFar);
     cSunHalo* sun = mSunHalo[0];
     sun[view].Process(mViewInfo, view);

@@ -33770,9 +33770,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGridMesh::~cGridMesh(void)` | Matching | 100.00% | 48 |
 | `cPS2GridMesh::Render(t4Matrix const *, tMaterialBlockRecord const *, t4Matrix *)` | Matching | 100.00% | 48 |
 | `func_003865D8(tUnknownGarbageNode*, tUnknownGarbageNode**)` | Matching | 100.00% | 16 |
-| `cPS2GraphicsMan::func_00386640(int)` | Matching | 100.00% | 72 |
+| `cPS2GraphicsMan::UpdateFullScreenEffects(int)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
-| `cPS2GraphicsMan::func_00389118` | Matching | 100.00% | 72 |
+| `cPS2GraphicsMan::loadexecpurge` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
 | `cPS2GridMesh::Update(t3Vector *)` | Partial | 99.73% | 296 |
 | `cPS2GridMesh::Update(t2Vector *)` | Partial | 99.72% | 288 |
@@ -33799,7 +33799,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_003825F8` | Matching | 95.45% | 88 |
 | `cPS2GridMesh::~cPS2GridMesh(void)` | Matching | 95.45% | 88 |
 | `func_003865E8(tUnknownGarbageNode*)` | Matching | 95.45% | 88 |
-| `cPS2GraphicsMan::func_00386688(int)` | Matching | 95.45% | 88 |
+| `cPS2GraphicsMan::RenderFullScreenEffects(int)` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::func_0037BD38(int, int)` | Matching | 95.42% | 96 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::func_003826E0` | Matching | 95.00% | 80 |
@@ -33817,14 +33817,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_0037D090(int, int, int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::AddLockedFrameTexture(int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_00382740` | Matching | 87.50% | 32 |
-| `cPS2GraphicsMan::func_00386CF0` | Matching | 87.50% | 32 |
+| `cPS2GraphicsMan::update` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
 | `cLineBuilder::func_00384FD0(tUnknownLineVertex const &, t4Vector const &)` | Partial | 81.65% | 216 |
 | `cPS2GridMesh::cPS2GridMesh(int, int, cPS2GraphicsMan *, int)` | Partial | 80.31% | 296 |
 | `cPS2GraphicsMan::SetDisplayMode(int)` | Partial | 79.00% | 160 |
 | `cPS2GraphicsMan::func_00382730` | Matching | 75.00% | 16 |
-| `cPS2GraphicsMan::func_003866E0(int, int)` | Matching | 75.00% | 16 |
+| `cPS2GraphicsMan::SetLensFXCallBack(void (*)(void *), void *)` | Matching | 75.00% | 16 |
 
 ### `render/ps2lightman`
 

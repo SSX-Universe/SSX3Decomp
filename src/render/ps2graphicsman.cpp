@@ -307,7 +307,7 @@ INCLUDE_ASM("render/ps2graphicsman", DrawFrame__15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGB);
 
-INCLUDE_ASM("render/ps2graphicsman", func_003781A0);
+INCLUDE_ASM("render/ps2graphicsman", DrawRotatedSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGBfi);
 
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCcffffRC5tARGBf);
 
@@ -965,7 +965,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_00381AD0);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00381F10);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382170);
+INCLUDE_ASM("render/ps2graphicsman", DrawSphere__15cPS2GraphicsManRC8t4VectorCfRC5tARGBi);
 
 INCLUDE_ASM("render/ps2graphicsman", func_003825C0__FiPvT1);
 #ifdef SKIP_ASM
@@ -1340,9 +1340,9 @@ void func_003865E8(tUnknownGarbageNode* node)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386640__15cPS2GraphicsMani);
+INCLUDE_ASM("render/ps2graphicsman", UpdateFullScreenEffects__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_00386640(int index)
+void cPS2GraphicsMan::UpdateFullScreenEffects(int index)
 {
     func_0036ABA0(index);
     func_00390458(index);
@@ -1350,9 +1350,9 @@ void cPS2GraphicsMan::func_00386640(int index)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386688__15cPS2GraphicsMani);
+INCLUDE_ASM("render/ps2graphicsman", RenderFullScreenEffects__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_00386688(int index)
+void cPS2GraphicsMan::RenderFullScreenEffects(int index)
 {
     Unknown5930[index] = Unknown6AF0;
     Unknown59B0[index] = Scissor;
@@ -1360,22 +1360,22 @@ void cPS2GraphicsMan::func_00386688(int index)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003866E0__15cPS2GraphicsManii);
+INCLUDE_ASM("render/ps2graphicsman", SetLensFXCallBack__15cPS2GraphicsManPFPv_vPv);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_003866E0(int arg0, int arg1)
+void cPS2GraphicsMan::SetLensFXCallBack(void (*callback)(void* data), void* data)
 {
-    Unknown6D0C = arg0;
-    Unknown6D10 = arg1;
+    Unknown6D0C = reinterpret_cast<int>(callback);
+    Unknown6D10 = reinterpret_cast<int>(data);
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003866F0);
+INCLUDE_ASM("render/ps2graphicsman", ResolveCharModel__15cPS2GraphicsManP15tMdfModelHeaderPcPiRiP17tMdfBlendedMatrixPf);
 
 INCLUDE_ASM("render/ps2graphicsman", GenerateBlendedMatrices__15cPS2GraphicsManPC8t4MatrixPiPC17tMdfBlendedMatrixiP8t4Matrix);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386CF0__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", update__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_00386CF0()
+void cPS2GraphicsMan::update()
 {
     func_00369FF0();
 }
@@ -1411,7 +1411,7 @@ void cPS2GraphicsMan::func_00386DD0(const tUnknownStrip* strips, int numStrips, 
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386E78);
+INCLUDE_ASM("render/ps2graphicsman", RenderMultipleBoardTrails__15cPS2GraphicsManP15BoardTrailInfoTi);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00387EC0__15cPS2GraphicsManPCvT1iiibff);
 
@@ -1430,10 +1430,10 @@ void cPS2GraphicsMan::SetScreenClearColour(const tRGB& colour)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00389118__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", loadexecpurge__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // Takes the GS interrupt and DMA channel 0 handlers out again.
-void cPS2GraphicsMan::func_00389118()
+void cPS2GraphicsMan::loadexecpurge()
 {
     DisableIntc(2);
     RemoveIntcHandler(2, IntcHandlerId);

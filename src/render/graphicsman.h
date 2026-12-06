@@ -178,7 +178,6 @@ public:
     // Makes the matrix's weights those of a near-equal matrix in the history, or adds it.
     void AddBlendedMatrix(tMdfBlendedMatrix& matrix);
     void UploadTextures();
-    bool IsRenderIdle();
     void SetNumViews(int numViews);
     int GetNumViews() const;
     void SetViewIndex(int viewIndex);
@@ -253,8 +252,8 @@ public:
     // Retail vtable 0x00493950 (0x00493260 is cPS2GraphicsMan's). Only the slots decompiled code calls are named; the others hold their place.
     cGraphicsMan(); // PSP name
     virtual ~cGraphicsMan();
-    virtual void UnknownVirtual02();
-    virtual void UnknownVirtual03();
+    virtual void Init();
+    virtual void Purge();
     virtual bool SetDisplayMode(int mode); // slot 4 (PSP name, PSP order: Init, Purge, SetDisplayMode)
     virtual void UnknownVirtual05();
     virtual void UnknownVirtual06();
@@ -269,7 +268,7 @@ public:
     virtual void SetScreenClearColour(const tRGB& colour);
     virtual void UnknownVirtual16();
     virtual bool IsRenderReady(); // slot 17
-    virtual bool UnknownVirtual18(); // slot 18: the video driver waits until it returns true
+    virtual bool IsRenderIdle(); // slot 18: the video driver waits until it returns true
     virtual void FlushRenderer(); // slot 19 (PSP name, from cGame::updateStreamLoading)
     virtual void DrawFrame(); // slot 20 (PSP name)
     virtual void PushViewport(); // slot 21 (PSP name)
@@ -287,13 +286,13 @@ public:
     virtual void UnknownVirtual30(float* fov, float* zNear, float* zFar);
     virtual void PushView(); // slot 31 (PSP name)
     virtual void PopView();
-    virtual void UnknownVirtual33();
+    virtual void SetView(float fov, float nearPlane, float farPlane, const t4Vector& position);
     virtual void SetView(const t4Matrix& view); // slot 34 (PSP name)
-    virtual const t4Matrix& UnknownVirtual35(); // slot 35: the view matrix (cLensFxMan::ProcessLens)
-    virtual void UnknownVirtual36();
+    virtual const t4Matrix& GetView(); // slot 35: the view matrix (cLensFxMan::ProcessLens)
+    virtual void AppendView(const t4Matrix& view);
     virtual void IdentityView(); // slot 37 (PSP name, from the PSP call in cTransitionMan::render)
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual39();
+    virtual void TranslateView(const t4Vector& translation);
+    virtual void RotateView(float angle, const t4Vector& axis);
     virtual void SetTVDisplayFormat(GMDisplayFormat format); // slot 40 (PSP name): cVidEngine restores its saved one
     virtual void SetTVDisplayFormat(const tTVDisplayFormat& format); // slot 41 (PSP name)
     virtual const tTVDisplayFormat& GetTVDisplayFormat(); // slot 42 (PSP name)
@@ -338,7 +337,7 @@ public:
     virtual void UnknownVirtual68();
     // slot 69: PSP name, placed by its use (cFERider::render passes a lighting set).
     virtual void SetIrradiance(const class cIrradiance& irradiance, int unknown);
-    virtual void UnknownVirtual70();
+    virtual void GetIrradiance();
     // slot 71: draws a list of the menu system's vertices as a strip (name unknown).
     virtual void UnknownVirtual71(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown);
     // slot 72 (PSP name and signature): the PSP cUIVector::render2D calls cGraphicsMan::RenderIndexedTriList(int, int,
@@ -361,7 +360,7 @@ public:
     // in cBoardSparkFX::render draws one sprite at a position, with a size, a UV range and a colour.
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
                             const tARGB& colour);
-    virtual void UnknownVirtual79(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
+    virtual void DrawRotatedSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
                                   const t2Vector& uv1, const tARGB& colour, int unknown,
                                   float rotation); // slot 79: draws a rotated textured quad
     // slot 80 (PSP name): draws str with font at a screen position
@@ -379,9 +378,9 @@ public:
     // slots 85 and 86 (PSP names, cPSPGraphicsMan; PSP method order): cSnowBox::render's two box types
     virtual void RenderSnowBoxFlakes(const tSnowBoxData& data);
     virtual void RenderSnowBoxFluffs(const tSnowBoxData& data);
-    virtual void UnknownVirtual87();
+    virtual void DrawSphere();
     virtual void UnknownVirtual88();
-    virtual void UnknownVirtual89();
+    virtual void RenderMultipleBoardTrails();
     // slot 90: draws the board wake strips (the PSP's RenderBoardWake is slot 88 there; cBoardWakeFX::render
     // calls this one, which takes no offset vector).
     virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,
@@ -392,7 +391,7 @@ public:
     virtual t4Vector GetScreenCoord(const t4Vector& pos);
     // slot 93 (PSP name): how a box under a transform is clipped; 1 means it is entirely outside the view.
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform);
-    virtual void UnknownVirtual94();
+    virtual void DeformMeshMatrix(t4Matrix& matrix);
     // slot 95 (PSP name and signature): draws an instance's model.
     virtual void RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, float alpha, const t4Matrix* animMats,
@@ -403,21 +402,21 @@ public:
     // slot 97 (PSP name and signature): the corners, UVs and colours of one quad of an instance's mesh.
     virtual void GetMeshQuad(const tInstanceRecord* instance, int quad, t3Vector* verts, t2Vector* uvs,
                              tARGB* colours);
-    virtual void UnknownVirtual98();
+    virtual void SetShinyBoarder(bool shiny);
     // slot 99 (PSP name, called by cAnimModel::render; the PS2 passes no matrix list)
     virtual void DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag, int unknown);
     // slot 100 (PSP name, next after DrawCharModel as on the PSP; cAnimModel::rendershadow).
     virtual void DrawCharShadowModel(const tMdfModelHeader* header, const char* data, const tARGB& shade);
     // slot 101 (PSP name and signature, next after DrawCharShadowModel as on the PSP; cRider::RenderShadow)
     virtual void SetShadowCharMatrices(const t4Matrix& uvProjMat, const t4Vector& uvScale, const t4Vector& uvTrans);
-    virtual void UnknownVirtual102(unsigned int section); // cWorldView::update: a section has loaded
+    virtual void SectionLoaded(unsigned int section); // cWorldView::update: a section has loaded
     virtual void UnknownVirtual103();
     virtual void UnknownVirtual104();
     virtual void UnknownVirtual105();
     virtual void UnknownVirtual106();
     virtual void UnknownVirtual107();
     virtual void UnknownVirtual108();
-    virtual void UnknownVirtual109();
+    virtual void ResolveCharModel();
     virtual void UnknownVirtual110();
     // slot 111 (PSP name and signature, just before PurgeCharModel as on the PSP; cAnimModel::render)
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* unknown, const tMdfBlendedMatrix* table,
@@ -425,12 +424,12 @@ public:
     virtual void PurgeCharModel(tMdfModelHeader* header); // slot 112 (PSP name: ~cAnimModel calls it here)
     virtual void UnknownVirtual113();
     virtual int getCurrentFrameCount(); // slot 114 (PSP name)
-    virtual void UnknownVirtual115();
-    virtual void UnknownVirtual116();
+    virtual void UpdateFullScreenEffects(int view);
+    virtual void RenderFullScreenEffects(int view);
     // slot 117: sets the function called with data as a frame is drawn; 0, 0 removes it (cLensFxMan)
-    virtual void UnknownVirtual117(void (*callback)(void* data), void* data);
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual119();
+    virtual void SetLensFXCallBack(void (*callback)(void* data), void* data);
+    virtual void update();
+    virtual void loadexecpurge();
     virtual void PlatformPurgeTextures(); // slot 120 (PSP name, the last two cGraphicsMan virtuals)
     virtual void PlatformUploadTextures(); // slot 121 (PSP name): what UploadTextures calls
 

@@ -1558,7 +1558,7 @@ INCLUDE_ASM("ai/rider", func_00121F30__6cRider);
 // else 2.
 void cRider::func_00121F30()
 {
-    const t4Matrix& view = cGraphicsMan::TheGraphicsMan->UnknownVirtual35();
+    const t4Matrix& view = cGraphicsMan::TheGraphicsMan->GetView();
     t4Vector viewPos = view * getPosition();
     float depth = viewPos.z;
     float sinFov;

@@ -204,10 +204,10 @@ public:
     // Sets the display up from one mode's values.
     void func_0037BD98(int unknown80, int unknown84, int unknown88, int unknown8C, int unknown90, int unknown94,
                        int unknown98, int unknown1, bool unknown2, bool unknown3, int unknownA0);
-    void func_00389118(); // removes the GS and DMA interrupt handlers (slot 119)
+    void loadexecpurge(); // removes the GS and DMA interrupt handlers (slot 119)
     void func_0037CBC8(int textureId, int value); // passes both on to the texture manager's func_003691B0
-    void func_00386640(int index); // slot 115: resets entry index of three tables (each in its own _Unknown unit)
-    void func_00386688(int index); // slot 116: saves Unknown6AF0 and the scissor as entry index
+    void UpdateFullScreenEffects(int index); // slot 115: resets entry index of three tables (each in its own _Unknown unit)
+    void RenderFullScreenEffects(int index); // slot 116: saves Unknown6AF0 and the scissor as entry index
     void func_0036ABA0(int index); // Unknown6C64[index]: defaults and cDepthFog::m_Colour
     void func_00390458(int index); // Unknown6CA4[index]: six float defaults
     void func_0036C740(int index); // Unknown6CD4[index]: seven float defaults
@@ -230,8 +230,8 @@ public:
     bool func_00382730();
     void func_00382740();
     void func_00382760();
-    void func_003866E0(int arg0, int arg1);
-    void func_00386CF0();
+    void SetLensFXCallBack(void (*callback)(void* data), void* data);
+    void update();
 
     // The object is 0x75E0 bytes.
     // cGraphicsMan is 0x10DC bytes, its vtable pointer at 0x10D8.
@@ -262,8 +262,8 @@ public:
     /* 0x5910 */ float Unknown5910;
     /* 0x5914 */ char Unknown5914[0xC];
     /* 0x5920 */ t4Vector Unknown5920;
-    /* 0x5930 */ t4Matrix Unknown5930[2]; // Unknown6AF0 saved by func_00386688
-    /* 0x59B0 */ tUnknownScissor Unknown59B0[2]; // Scissor saved by func_00386688
+    /* 0x5930 */ t4Matrix Unknown5930[2]; // Unknown6AF0 saved by RenderFullScreenEffects
+    /* 0x59B0 */ tUnknownScissor Unknown59B0[2]; // Scissor saved by RenderFullScreenEffects
     /* 0x59C0 */ int NumPathEventsCur0; // the number of saved entries
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;
