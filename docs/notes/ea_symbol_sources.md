@@ -141,3 +141,14 @@ BuddyMan passes: `_BuddyApiProd`, `_BuddyApiPrintfCode`, `_BuddyApiDebug`, `_Bud
 `Update`. Eight functions are still unnamed (see docs/unnamed_symbols.md): SSX 3's 2003 copy has fewer
 functions than Burnout 3's, so place alone doesn't settle them. The three functions before the unit
 (0x3EFC68-0x3EFD30, MD5-based) belong to another object.
+
+## DirtySock lobby API (2026-12-07)
+
+Burnout 3's `lobbyapi.o` matches the run 0x3E76A8-0x3EAE68 (between protoping and tags), now the unit
+`dirtysock/lobbyapi` (35 functions). 23 are named: `_LobbyApiPrintfCode` (vsprintf),
+`_LobbyApiEnqueueRequestCallback`, `_LobbyApiDequeueRequestCallback`, `_LobbyApiDequeuePingRequest`,
+`_LobbyApiClearQueue`, `_LobbyApiPopul`, `LobbyApiCreate` (ProtoAriesCreate, ProtoPingCreate), `Disconnect`,
+`Destroy`, `Connect` (ProtoAriesListen), `ListAlloc`, `ListCallback`, `ListFree`, `ListAdd`, `ListDel`,
+`ListFindByName`, `RequestCB`, `CancelCB`, `Ping` (ProtoPingRequestServer), `Debug`, `RoomDefault`,
+`RoomEntry`, `Update`. Twelve are still unnamed (docs/unnamed_symbols.md): the 2003 copy's function set differs
+from Burnout 3's around the callbacks and the list lookups.

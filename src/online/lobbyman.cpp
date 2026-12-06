@@ -110,7 +110,7 @@ INCLUDE_ASM("online/lobbyman", onincomingmsg__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
 void LobbyMan::onincomingmsg(LobbyApiMsgT* msg)
 {
-    func_003E8FD0(LobbyApi, msg);
+    LobbyApiDebug(LobbyApi, msg);
 }
 #endif
 
@@ -361,7 +361,7 @@ void LobbyMan::func_0025B608(int state, int tag, const char* request, LobbyApiCa
 {
     Unknown00 = state;
     mRequestTimeout = timeout;
-    mRequestId = func_003E8B10(LobbyApi, tag, request, callback, this);
+    mRequestId = LobbyApiRequestCB(LobbyApi, tag, request, callback, this);
 }
 #endif
 
@@ -381,7 +381,7 @@ void LobbyMan::func_0025B6D8(int address)
         Unknown00 = 3;
         mRequestTimeout = 30.0f;
         Unknown04 = D_004A3018;
-        func_003E8260(LobbyApi, D_004A3018, 11000, LobbyFunctor<&LobbyMan::onlobbyconnect>::invoke, this);
+        LobbyApiConnect(LobbyApi, D_004A3018, 11000, LobbyFunctor<&LobbyMan::onlobbyconnect>::invoke, this);
     } else {
         Unknown00 = 2;
         Unknown58 = ProtoNameAsync(UnknownE8, 0);
@@ -413,7 +413,7 @@ void LobbyMan::onlobbyconnect(LobbyApiMsgT* msg)
 {
     Unknown00 = 1;
     if (msg->Error == 0) {
-        func_003E8B10(LobbyApi, 'sele', "ROOMS=1 USERS=1 RANKS=0 MESGS=1 GAMES=1", 0, 0);
+        LobbyApiRequestCB(LobbyApi, 'sele', "ROOMS=1 USERS=1 RANKS=0 MESGS=1 GAMES=1", 0, 0);
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xC9));
     } else {
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
@@ -927,7 +927,7 @@ void LobbyMan::func_0025E420(int start, int range, int cancel)
     }
     if (Unknown1EC[UnknownF8] == 0) {
         Unknown1EC[UnknownF8] =
-            func_003E85B0(LobbyApi, 4, LobbyFunctor<&LobbyMan::onranklistupdate>::invoke, this);
+            LobbyApiListAlloc(LobbyApi, 4, LobbyFunctor<&LobbyMan::onranklistupdate>::invoke, this);
     }
     char request[0x100];
     request[0] = 0;
@@ -936,7 +936,7 @@ void LobbyMan::func_0025E420(int start, int range, int cancel)
     TagFieldSetNumber(request, sizeof(request), "START", start);
     TagFieldSetNumber(request, sizeof(request), "RANGE", range);
     TagFieldSetNumber(request, sizeof(request), "SEQN", UnknownF8);
-    func_003E8D70(LobbyApi, Unknown178[cancel]);
+    LobbyApiCancelCB(LobbyApi, Unknown178[cancel]);
     func_0025B608(Unknown00, 'snap', request, LobbyFunctor<&LobbyMan::onPlayerFound>::invoke, 20.0f);
     Unknown178[UnknownF8] = mRequestId;
 }
@@ -1067,7 +1067,7 @@ void LobbyMan::func_0025EED8()
         request[0] = 0;
         TagFieldSetString(request, sizeof(request), "KIND", "*");
         mRequestTimeout = 20.0f;
-        mRequestId = func_003E8B10(LobbyApi, 'quik', request,
+        mRequestId = LobbyApiRequestCB(LobbyApi, 'quik', request,
                                    LobbyFunctor<&LobbyMan::onresultsreportresponse>::invoke, this);
     }
     Unknown00 = 1;
@@ -1157,7 +1157,7 @@ void LobbyMan::func_0025F628(int post, int notify)
         if (notify) {
             func_0025FC48();
         }
-        func_003E8D70(LobbyApi, mRequestId);
+        LobbyApiCancelCB(LobbyApi, mRequestId);
         func_0025F858();
     } else if (Unknown00 == 0x19) {
         func_0025F740(0);
@@ -1181,7 +1181,7 @@ void LobbyMan::func_0025F740(int event)
         mRequestTimeout = 20.0f;
         request[0] = 0;
         TagFieldSetString(request, sizeof(request), "PERS", "*");
-        func_003E8B10(LobbyApi, 'chal', request, 0, 0);
+        LobbyApiRequestCB(LobbyApi, 'chal', request, 0, 0);
         Unknown00 = 1;
     }
     if (event) {

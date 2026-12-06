@@ -16,24 +16,25 @@ struct LobbyApiMsgT {
 };
 typedef void (*LobbyApiCallbackT)(LobbyApiRefT* ref, LobbyApiMsgT* msg, void* userData);
 
-// Queues a request (a four-letter tag and its tag-field text) with a callback for the reply; returns the
-// request's id (0x3E8B10; the real name isn't known).
-int func_003E8B10(LobbyApiRefT* ref, int tag, const char* request, LobbyApiCallbackT callback, void* userData);
+// The function names below are those of the same library in Burnout 3's symbol table (lobbyapi.o), matched by
+// order, size and what they call; the argument names are ours.
 
-// Unnamed: connects to the lobby server at an address and port; the callback gets the result (0x3E8260).
-int func_003E8260(LobbyApiRefT* ref, unsigned int address, int port, LobbyApiCallbackT callback, void* userData);
+// Queues a request (a four-letter tag and its tag-field text) with a callback for the reply; returns the
+// request's id.
+int LobbyApiRequestCB(LobbyApiRefT* ref, int tag, const char* request, LobbyApiCallbackT callback, void* userData);
+// Cancels the request with this id.
+void LobbyApiCancelCB(LobbyApiRefT* ref, int request);
+// Connects to the lobby server at an address and port; the callback gets the result.
+int LobbyApiConnect(LobbyApiRefT* ref, unsigned int address, int port, LobbyApiCallbackT callback, void* userData);
+// Makes one of the lobby's lists with a callback for its updates (LobbyMan passes kind 4 for a rank list);
+// returns a handle.
+int LobbyApiListAlloc(LobbyApiRefT* ref, int kind, LobbyApiCallbackT callback, void* userData);
+// Prints a lobby message (the debug output is compiled out).
+void LobbyApiDebug(LobbyApiRefT* ref, LobbyApiMsgT* msg);
+
 // Starts looking up a host name (protoname); the result is polled through the returned record.
 struct HostentT;
 HostentT* ProtoNameAsync(const char* name, int timeout);
-
-// Unnamed: registers a callback for updates of one of the lobby's lists (LobbyMan passes kind 4 for the rank
-// list); returns a handle (0x3E85B0).
-int func_003E85B0(LobbyApiRefT* ref, int kind, LobbyApiCallbackT callback, void* userData);
-// Unnamed: cancels the request with this id (0x3E8D70).
-void func_003E8D70(LobbyApiRefT* ref, int request);
-
-// Handles a message for the lobby connection (0x3E8FD0; the real name isn't known).
-void func_003E8FD0(LobbyApiRefT* ref, LobbyApiMsgT* msg);
 
 // Decodes len characters of text into out (at most max bytes); LobbyMan::onauthentication uses it on the
 // login reply's CPAT field (0x3EFD30; the real name isn't known).

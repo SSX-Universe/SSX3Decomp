@@ -402,7 +402,7 @@ public:
     /* 0x100 */ int Unknown100;
     /* 0x104 */ int Unknown104[29]; // by the reply's SEQN: its START plus RANGE (onPlayerFound)
     /* 0x178 */ int Unknown178[29]; // the id of each list's last 'snap' request
-    /* 0x1EC */ int Unknown1EC[29]; // each list's update-callback handle (func_003E85B0)
+    /* 0x1EC */ int Unknown1EC[29]; // each list's update-callback handle (LobbyApiListAlloc)
     /* 0x260 */ tUnknownNetAccount Unknown260;
     /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300
 };
