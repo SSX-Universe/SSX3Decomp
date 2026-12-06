@@ -19,6 +19,9 @@ int TagFieldGetAddress(const char* data, int defval);
 // Copies a field value into buffer (at most buflen bytes), or defval when the field is missing.
 int TagFieldGetString(const char* data, char* buffer, int buflen, const char* defval);
 
+// Reads a field value into the binary structure that pattern describes ("l*" is a run of ints).
+int TagFieldGetStructure(const char* data, void* buf, int length, const char* pattern);
+
 // Returns the value text of the named field, or null.
 const char* TagFieldFind(const char* record, const char* name);
 

@@ -313,7 +313,7 @@ public:
     /* 0x6C */ int Unknown6C; // the number of personas
     /* 0x70 */ cBXString Unknown70[4]; // their names
     /* 0x80 */ const char* Unknown80; // the current room's name
-    /* 0x84 */ char* Unknown84;
+    /* 0x84 */ cBXString Unknown84; // the NAME of the last room reply (onPingReceived, onRoomCreated)
     /* 0x88 */ const char* Unknown88; // the challenge race's game name (the debug lobby shows it)
     /* 0x8C */ cBXString Unknown8C; // the challenger's text (cFEStateChallengeReceivedPopup)
     /* 0x90 */ char Unknown90[0x8];
@@ -329,7 +329,8 @@ public:
     /* 0xE4 */ char UnknownE4[0x8];
     // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
     /* 0xEC */ list<online::Event*, BXAllocator<online::Event*> > mEvents;
-    /* 0xF4 */ char UnknownF4[0x16C];
+    /* 0xF4 */ char UnknownF4[0x10];
+    /* 0x104 */ int Unknown104[0x57]; // by the reply's SEQN: its START plus RANGE (onPlayerFound); the count is a guess
     /* 0x260 */ tUnknownNetAccount Unknown260;
     /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300
 };

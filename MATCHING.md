@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,290 | 68.12% |
+| Matching | 10,298 | 68.17% |
 | Partial | 341 | 2.26% |
-| Not started | 4,475 | 29.62% |
+| Not started | 4,467 | 29.57% |
 | **Total** | **15,106** | |
 
-Code matched: 1,891,768 of 3,333,236 bytes (56.75%).
+Code matched: 1,894,512 of 3,333,236 bytes (56.84%).
 
 ## Per-file summary
 
@@ -95,6 +95,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxmusic` | 39 | 1 | 0 | 40 |
 | `animation/animsequencer` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 35 | 3 | 0 | 38 |
+| `online/lobbyman` | 35 | 3 | 174 | 212 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
 | `lib/spch/spchpick` | 28 | 8 | 4 | 40 |
@@ -117,7 +118,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
-| `online/lobbyman` | 27 | 3 | 182 | 212 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `lib/spch/spchevnt` | 25 | 3 | 1 | 29 |
@@ -32810,7 +32810,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-27 matching, 3 partial, 182 not started (212 total)
+35 matching, 3 partial, 174 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32822,15 +32822,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameConnMan::cGameConnMan(void)` | Matching | 100.00% | 24 |
 | `LobbyMan::onconnectionmsg(LobbyApiMsgT *)` | Matching | 99.48% | 232 |
 | `LobbyMan::func_0025D428(int)` | Matching | 99.41% | 272 |
+| `LobbyMan::onroomselected(LobbyApiMsgT *)` | Matching | 99.39% | 392 |
 | `LobbyMan::func_0025C1E0(char const *)` | Matching | 99.35% | 248 |
 | `LobbyMan::func_0025C3F8(char const *)` | Matching | 99.35% | 248 |
+| `LobbyMan::onpersonacreated(LobbyApiMsgT *)` | Matching | 99.24% | 368 |
 | `LobbyMan::onaccountedited(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onlostaccountrequestsent(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onlostpasswordrequestsent(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onRanklistRetrieved(LobbyApiMsgT *)` | Matching | 99.04% | 528 |
 | `LobbyMan::onaccountcreated(LobbyApiMsgT *)` | Matching | 98.32% | 488 |
+| `LobbyMan::onRoomCreated(LobbyApiMsgT *)` | Matching | 98.24% | 408 |
+| `LobbyMan::onPingReceived(LobbyApiMsgT *)` | Matching | 98.16% | 392 |
 | `LobbyMan::func_0025D1B8(char const *)` | Matching | 98.06% | 288 |
+| `LobbyMan::onpersonadeleted(LobbyApiMsgT *)` | Matching | 98.04% | 336 |
+| `LobbyMan::onPlayerFound(LobbyApiMsgT *)` | Matching | 98.00% | 320 |
 | `LobbyMan::onpersonaselected(LobbyApiMsgT *)` | Matching | 97.89% | 304 |
+| `LobbyMan::onresultsreportresponse(LobbyApiMsgT *)` | Matching | 97.83% | 240 |
+| `LobbyMan::onAbuseReportReceived(LobbyApiMsgT *)` | Matching | 97.78% | 288 |
 | `LobbyMan::onuserlistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
 | `LobbyMan::onranklistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
 | `BuddyMan::onBuddyAdd(BuddyApiMsgT *)` | Matching | 97.02% | 176 |

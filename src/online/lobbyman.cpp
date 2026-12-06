@@ -272,6 +272,27 @@ void LobbyMan::onpersonaselected(LobbyApiMsgT* msg)
 INCLUDE_ASM("online/lobbyman", func_0025CFE0__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", onpersonacreated__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// A reply carrying this player's record (STAT and R fields): keeps it and calls func_0025E0C8, or posts the error.
+void LobbyMan::onpersonacreated(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    if (msg->Error == 0) {
+        char stat[256];
+        int values[16];
+        TagFieldGetString(TagFieldFind(msg->Data, "STAT"), stat, 256, "");
+        TagFieldGetStructure(stat, values, sizeof(values), "l*");
+        UnknownB8.Wins = values[2];
+        UnknownB8.NumGames = values[2] + values[3] + values[4];
+        UnknownB8.Disconnects = values[6];
+        UnknownB8.Rank = TagFieldGetNumber(TagFieldFind(msg->Data, "R"), 0);
+        UnknownB8.Unknown10 = -1;
+        func_0025E0C8(0);
+    } else {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025D1B8__8LobbyManPCc);
 #ifdef SKIP_ASM
@@ -290,6 +311,24 @@ void LobbyMan::func_0025D1B8(const char* persona)
 #endif
 
 INCLUDE_ASM("online/lobbyman", onpersonadeleted__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// A persona reply: on success counts one more persona and posts event 0xD6; else posts the error (a duplicate
+// name first goes to func_0025BC48).
+void LobbyMan::onpersonadeleted(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    int error = msg->Error;
+    if (error == 0) {
+        Unknown6C++;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xD6));
+    } else {
+        if (error == 'dupl') {
+            func_0025BC48(reinterpret_cast<int>(msg));
+        }
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025D428__8LobbyMani);
 #ifdef SKIP_ASM
@@ -308,6 +347,22 @@ void LobbyMan::func_0025D428(int index)
 #endif
 
 INCLUDE_ASM("online/lobbyman", onroomselected__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// A persona reply: on success drops persona Unknown50 from the list and posts event 0xD8; else posts the error.
+void LobbyMan::onroomselected(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    if (msg->Error == 0) {
+        Unknown6C--;
+        for (int i = Unknown50; i < Unknown6C; i++) {
+            Unknown70[i] = Unknown70[i + 1];
+        }
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xD8));
+    } else {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onroomlistupdate__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -326,18 +381,67 @@ INCLUDE_ASM("online/lobbyman", func_0025D800__8LobbyManPCcT1);
 INCLUDE_ASM("online/lobbyman", func_0025D860__8LobbyManPCcT1);
 
 INCLUDE_ASM("online/lobbyman", onRoomCreated__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// A reply naming a room: keeps its NAME in Unknown84 and posts event 0xDC; on an error clears Unknown84 and
+// posts the error.
+void LobbyMan::onRoomCreated(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    if (msg->Error == 0) {
+        char name[256];
+        TagFieldGetString(TagFieldFind(msg->Data, "NAME"), name, 256, "");
+        Unknown84 = name;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xDC));
+    } else {
+        Unknown84.release();
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025DA90__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025DAC0__8LobbyManPCcN21);
 
 INCLUDE_ASM("online/lobbyman", onPingReceived__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// A reply naming a room: keeps its NAME in Unknown84 and posts event 0xE4, or posts the error.
+void LobbyMan::onPingReceived(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    int error = msg->Error;
+    if (error == 0) {
+        int type = 0xE4;
+        char name[256];
+        TagFieldGetString(TagFieldFind(msg->Data, "NAME"), name, 256, "");
+        Unknown84 = name;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+    } else {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025DD08__8LobbyManPCci);
 
 INCLUDE_ASM("online/lobbyman", func_0025DD68);
 
 INCLUDE_ASM("online/lobbyman", onAbuseReportReceived__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// A ping reply: posts a PingEvent with the reply's NAME and PING (0x7F90 when the reply is an error).
+void LobbyMan::onAbuseReportReceived(LobbyApiMsgT* msg)
+{
+    char name[32];
+    TagFieldGetString(TagFieldFind(msg->Data, "NAME"), name, 32, "");
+    int ping;
+    if (msg->Error == 0) {
+        ping = TagFieldGetNumber(TagFieldFind(msg->Data, "PING"), 0);
+    } else {
+        ping = 0x7F90;
+    }
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::PingEvent(name, ping));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025DF00__8LobbyManPCc);
 
@@ -388,6 +492,21 @@ INCLUDE_ASM("online/lobbyman", func_0025E348__8LobbyMani);
 INCLUDE_ASM("online/lobbyman", func_0025E420__8LobbyManiii);
 
 INCLUDE_ASM("online/lobbyman", onPlayerFound__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// A reply with START, SEQN and RANGE fields: keeps START plus RANGE in Unknown104 by SEQN, or posts the error.
+void LobbyMan::onPlayerFound(LobbyApiMsgT* msg)
+{
+    int error = msg->Error;
+    if (error == 0) {
+        int start = TagFieldGetNumber(TagFieldFind(msg->Data, "START"), 0);
+        int seqn = TagFieldGetNumber(TagFieldFind(msg->Data, "SEQN"), 0);
+        int range = TagFieldGetNumber(TagFieldFind(msg->Data, "RANGE"), 0);
+        Unknown104[seqn] = start + range;
+    } else {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025E6D0__8LobbyManPCc);
 
@@ -402,6 +521,21 @@ INCLUDE_ASM("online/lobbyman", func_0025EE20__8LobbyManii);
 INCLUDE_ASM("online/lobbyman", func_0025EED8__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", onresultsreportresponse__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// The reply to a results report: state 0x12 moves on to 0x14; an error goes back to state 1 and is posted.
+void LobbyMan::onresultsreportresponse(LobbyApiMsgT* msg)
+{
+    if (msg->Error == 0) {
+        if (Unknown00 == 0x12) {
+            Unknown00 = 0x14;
+        }
+    } else {
+        Unknown00 = 1;
+        int error = msg->Error;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F120__8LobbyMan);
 
