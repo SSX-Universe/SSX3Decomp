@@ -47,7 +47,20 @@ INCLUDE_ASM("online/lobbyman", func_00259210);
 
 INCLUDE_ASM("online/lobbyman", func_00259230__FPQ26online5Event);
 
-INCLUDE_ASM("online/lobbyman", func_00259288);
+INCLUDE_ASM("online/lobbyman", func_00259288__FPciPCcT2);
+#ifdef SKIP_ASM
+void func_00259288(char* record, int reclen, const char* name, const char* value)
+{
+    if (value[0] == '\'') {
+        char text[0x100];
+        text[0] = '`';
+        strcpy(text + 1, value);
+        TagFieldSetString(record, reclen, name, text);
+    } else {
+        TagFieldSetString(record, reclen, name, value);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00259310__FPCcPciT0);
 
@@ -1039,8 +1052,26 @@ INCLUDE_ASM("online/lobbyman", func_00260E50__8LobbyMani);
 INCLUDE_ASM("online/lobbyman", func_00260F10__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_00260F80__8BuddyMan);
+#ifdef SKIP_ASM
+void BuddyMan::func_00260F80()
+{
+    D_004A3328 = new ("BuddyMan", 0x20000000, 0) BuddyMan;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00261008__8BuddyMan);
+#ifdef SKIP_ASM
+void BuddyMan::func_00261008()
+{
+    if (D_004A3328) {
+        D_004A3328->func_00261058();
+        D_004A3328->func_00261070();
+        D_004A3328->func_00261408();
+        delete D_004A3328;
+        D_004A3328 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00261058__8BuddyMan);
 #ifdef SKIP_ASM
@@ -1054,14 +1085,87 @@ void BuddyMan::func_00261058()
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00261070__8BuddyMan);
+#ifdef SKIP_ASM
+// Deletes every stored message.
+void BuddyMan::func_00261070()
+{
+    while (mMessages.begin() != mMessages.end()) {
+        const cPrivateMessage* message = mMessages.back();
+        mMessages.pop_back();
+        delete message;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002610D0__8BuddyMan);
+#ifdef SKIP_ASM
+// Makes the sender of every stored message who isn't on the roster a temporary buddy.
+void BuddyMan::func_002610D0()
+{
+    for (int i = 0; i < func_unknownInstance()->func_00262938(); i++) {
+        cPrivateMessage* message = func_unknownInstance()->func_00263630(i);
+        if (func_unknownInstance()->func_00262468(message->Unknown00) < 0) {
+            int result;
+            func_unknownInstance()->func_00261EF8(message->Unknown00, 2, &result);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00261248__8BuddyManPCciT1N21);
+#ifdef SKIP_ASM
+void BuddyMan::func_00261248(const char* server, int port, const char* unknown3, const char* unknown4,
+                             const char* resource)
+{
+    if (UnknownC8 == 0) {
+        func_002614E8(resource);
+        func_003F0818(UnknownC8, resource, 'ssx3', func_00259198(), 0);
+    }
+    strcpy(Unknown00, server);
+    Unknown40 = port;
+    strcpy(Unknown44, unknown3);
+    strcpy(Unknown64, unknown4);
+    UnknownD0 = 0;
+    UnknownDC = 0;
+    UnknownE0 = 0;
+    UnknownD4 = 30.0f;
+    UnknownD8 = 1;
+    cBXString key;
+    key = unknown3;
+    key += ":";
+    key += unknown4;
+    cBXString path;
+    path = "/cso/";
+    path += resource;
+    UnknownEC = resource;
+    func_003F08E8(UnknownC8, server, port, 30, key, path, BuddyFunctor<&BuddyMan::onconnect>::invoke, this);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002613C8__8BuddyMan);
+#ifdef SKIP_ASM
+// Connects again with the stored server details, when there are any and no connection is being made.
+void BuddyMan::func_002613C8()
+{
+    if (Unknown40 >= 0 && !func_unknownIsConnecting()) {
+        func_00261248(Unknown00, Unknown40, Unknown44, Unknown64, UnknownEC);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00261408__8BuddyMan);
+#ifdef SKIP_ASM
+void BuddyMan::func_00261408()
+{
+    func_00262768(0, 1, 0, 0, 0);
+    func_00261530();
+    UnknownD8 = 0;
+    UnknownD0 = 0;
+    UnknownDC = 0;
+    UnknownE0 = 0;
+    UnknownE8 = 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00261460__8BuddyMan);
 #ifdef SKIP_ASM
@@ -1081,15 +1185,53 @@ bool BuddyMan::func_00261460()
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00261490__8BuddyMan);
+#ifdef SKIP_ASM
+// Runs the buddy API for a frame, and resets the connection when it has failed or closed.
+void BuddyMan::func_00261490()
+{
+    if (UnknownC8) {
+        func_003F17D8(UnknownC8);
+        if (UnknownDC) {
+            func_00261408();
+            UnknownDC = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002614E0__Fv);
 #ifdef SKIP_ASM
 void func_002614E0() {}
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_002614E8);
+INCLUDE_ASM("online/lobbyman", func_002614E8__8BuddyManPCc);
+#ifdef SKIP_ASM
+void BuddyMan::func_002614E8(const char* resource)
+{
+    UnknownC8 = func_003F0710(resource, "2003-10-20");
+    func_003F17C8(UnknownC8, BuddyFunctor<&BuddyMan::onReceiveMessage>::invoke, this);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00261530__8BuddyMan);
+#ifdef SKIP_ASM
+// Shuts the buddy API down, dropping every challenge first.
+void BuddyMan::func_00261530()
+{
+    if (UnknownC8) {
+        while (mChallengers.begin() != mChallengers.end()) {
+            const cChallenger* challenger = mChallengers.back();
+            D_004A3028->func_0025FC28(challenger->Unknown00);
+            mChallengers.pop_back();
+            delete challenger;
+        }
+        func_003F0BE0(UnknownC8);
+        func_003F07A0(UnknownC8);
+        UnknownC8 = 0;
+        UnknownCC = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onconnect__8BuddyManP12BuddyApiMsgT);
 #ifdef SKIP_ASM
@@ -1528,8 +1670,47 @@ tUnknownBuddy* BuddyMan::func_00262658(int index)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00262690__8BuddyManPCcT1);
+#ifdef SKIP_ASM
+void BuddyMan::func_00262690(const char* player, const char* message)
+{
+    char request[0x1000];
+    request[0] = 0;
+    TagFieldSetString(request, sizeof(request), "TYPE", "C");
+    TagFieldSetString(request, sizeof(request), "SUBJ", "");
+    TagFieldSetString(request, sizeof(request), "USER", player);
+    func_00259288(request, sizeof(request), "BODY", message);
+    TagFieldSetNumber(request, sizeof(request), "SECS", UnknownA4);
+    func_003F16D8(UnknownC8, request, BuddyFunctor<&BuddyMan::onBuddySend>::invoke, this, UnknownA4);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262768__8BuddyManiiPCcN23);
+#ifdef SKIP_ASM
+void BuddyMan::func_00262768(int state, int detail, const char* text0, const char* text1, const char* text2)
+{
+    if (UnknownC8) {
+        char fields[0x50];
+        fields[0] = 0;
+        TagFieldSetString(fields, sizeof(fields), "S", UnknownEC);
+        TagFieldSetNumber(fields, sizeof(fields), "SSXID", 3);
+        TagFieldSetNumber(fields, sizeof(fields), "LOCID", detail);
+        if (text0) {
+            TagFieldSetString(fields, sizeof(fields), "SZ1", text0);
+            if (text1) {
+                TagFieldSetString(fields, sizeof(fields), "SZ2", text1);
+                if (text2) {
+                    TagFieldSetString(fields, sizeof(fields), "SZ3", text2);
+                }
+            }
+        }
+        func_003F1538(UnknownC8);
+        func_003F1548(UnknownC8, fields);
+        func_003F1578(UnknownC8, "is playing SSX 3", D_004A2F18);
+        const char* resource = UnknownEC;
+        func_003F15C8(UnknownC8, resource, func_002628C0(state), 2000);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002628C0__8BuddyMani);
 #ifdef SKIP_ASM
@@ -1788,7 +1969,13 @@ int BuddyMan::func_00263338(int index)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_002633C8__8BuddyMan);
+INCLUDE_ASM("online/lobbyman", func_002633C8__8BuddyManPCc);
+#ifdef SKIP_ASM
+int BuddyMan::func_002633C8(const char* name)
+{
+    return func_00263338(func_00262468(name));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002633F8__8BuddyMani);
 #ifdef SKIP_ASM
@@ -1807,7 +1994,13 @@ bool BuddyMan::func_002633F8(int index)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00263490__8BuddyMan);
+INCLUDE_ASM("online/lobbyman", func_00263490__8BuddyManPCc);
+#ifdef SKIP_ASM
+bool BuddyMan::func_00263490(const char* name)
+{
+    return func_002633F8(func_00262468(name));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002634C0__FPvN30);
 

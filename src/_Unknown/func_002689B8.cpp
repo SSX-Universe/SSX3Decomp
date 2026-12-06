@@ -1,3 +1,4 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002689B8", func_002689B8);
+// BuddyMan's destructor (its string and two vectors).
+INCLUDE_ASM("_Unknown/func_002689B8", _$_8BuddyMan);

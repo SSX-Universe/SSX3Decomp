@@ -57,8 +57,16 @@ public:
     void func_00261490();
     // The challenge received from the named player, or null.
     cChallenger* func_00263270(const char* player);
-    void func_002633C8();
-    void func_00263490();
+    int func_002633C8(const char* name);  // func_00263338 of the buddy with this name
+    bool func_00263490(const char* name); // func_002633F8 of the buddy with this name
+    bool func_unknownIsConnecting() const { return UnknownD8 == 1; } // inline in retail; no name known
+    // The constructor is inline in func_00260F80; the destructor is out of line at 0x2689B8.
+    ~BuddyMan();
+    BuddyMan()
+        : Unknown40(-1), UnknownA4(86400), UnknownC8(0), UnknownCC(0), UnknownD0(0), UnknownD8(0), UnknownDC(0),
+          UnknownE0(0), UnknownE4(0), UnknownE8(0)
+    {
+    }
     // Creates the instance (allocation tag "BuddyMan", 0xF0 bytes) and stores it in D_004A3328; the constructor is
     // inline (unnamed).
     static void func_00260F80();
@@ -71,6 +79,7 @@ public:
     // name, an account text and the resource name).
     void func_00261248(const char* server, int port, const char* unknown3, const char* unknown4, const char* resource);
     void func_002613C8(); // unnamed
+    void func_002614E8(const char* resource); // unnamed; creates the buddy API and sets its message callback
     void func_00262690(const char* player, const char* message); // unnamed; sends a message
     void func_00263018(const char* player); // unnamed; drops the player's challenge (and a temporary buddy with no messages)
     int func_00262E20(const char* player);  // unnamed; the index of the player's challenge, or -1
@@ -146,13 +155,13 @@ public:
     /* 0xC8 */ BuddyApiRefT* UnknownC8; // the buddy API
     /* 0xCC */ DispListT* UnknownCC;    // the roster's display list
     /* 0xD0 */ int UnknownD0;           // the connection's error: the 'auth' code, or 1
-    /* 0xD4 */ char UnknownD4[0x4];
+    /* 0xD4 */ float UnknownD4; // 30.0f when connecting
     /* 0xD8 */ int UnknownD8;
     /* 0xDC */ int UnknownDC; // set when the connection fails or closes
     /* 0xE0 */ int UnknownE0;
-    /* 0xE4 */ char UnknownE4[0x4];
+    /* 0xE4 */ int UnknownE4;
     /* 0xE8 */ int UnknownE8;
-    /* 0xEC */ const char* UnknownEC; // text copied into each new roster record
+    /* 0xEC */ cBXString UnknownEC; // the resource name; copied into each new roster record
 };
 
 // One online account's details as the create screens edit them (no source name). Size 0x50.
@@ -388,6 +397,9 @@ public:
 int* func_002591B8();
 void func_002636A8(int* data, int unknown);
 void func_002636F0(int* data, int unknown);
+
+// Sets a text field, with a leading "'" made a "`" first (unnamed).
+void func_00259288(char* record, int reclen, const char* name, const char* value);
 
 // The buddy list's sort function (unnamed).
 int func_002634C0(void* ref, void* arg, void* reca, void* recb);
