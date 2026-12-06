@@ -160,6 +160,131 @@ void cAI::reinitMissionRiders()
 #endif
 
 INCLUDE_ASM("ai/ai", update__3cAI);
+#ifdef SKIP_ASM
+// Updates the AI state, then every active rider one stage at a time (each stage runs over all the riders before
+// the next starts), their effects, the focus manager and the danger manager.
+void cAI::update()
+{
+    cRider* pRiders[8];
+    cRiderHandler* pRiderHandlers[8];
+    int nRiders = 0;
+    int iRider;
+    onlineAICheck();
+    AIStateUpdate();
+    UpdateGroupAI();
+    if (NumberOfMissionRidersLoaded > 0 && NumberOfPlayersAllocated > 0) {
+        cPlaybackMan* playbackMan = SSXApp->getGame()->getPlaybackMan();
+        if (playbackMan && playbackMan->isIdle()) {
+            nRiders = 1;
+            pRiders[0] = Players[0];
+            static_cast<cRider*>(MissionRiders[0])->updateFocus();
+        } else {
+            pRiders[nRiders] = Players[0];
+            nRiders = 2;
+            pRiders[1] = MissionRiders[0];
+            static_cast<cRider*>(Players[0])->updateFocus();
+        }
+    } else {
+        for (int i = 0; i < NumberOfPlayersAllocated; i++) {
+            pRiders[nRiders++] = Players[i];
+        }
+        if (ComputerRidersActive) {
+            for (int i = 0; i < NumberOfComputersAllocated; i++) {
+                pRiders[nRiders++] = Computers[i];
+            }
+        }
+        if (ComputerActorsActive) {
+            for (int i = 0; i < NumberOfActorsAllocated; i++) {
+                pRiders[nRiders++] = Actors[i];
+            }
+        }
+    }
+    if (cPauseState::isPaused(1)) {
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplitPaused();
+        }
+    } else {
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider] = pRiders[iRider]->getRiderHandler();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit1();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit2();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit3();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit4();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit5();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit6();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit7();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit8();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit9();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit10();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit11();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplit12();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cBoardWakeFX::update();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cBoardSparkFX::update();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cBoardTrailFX::func_002E8938();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cSpeedBoostFX::func_002E66B8();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cTrickBoostFX::func_002EADD0();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cAirStreamerFX::update();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cAngerFX::func_002D4C08();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cPlayerIndicatorFX::func_002E39D8();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cDynamicSprayFX::func_002DF920();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cPunchFX::update();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiderHandlers[iRider]->cCheatFX::update();
+        }
+        for (iRider = 0; iRider < nRiders; iRider++) {
+            pRiders[iRider]->updateSplitMiscFX();
+        }
+    }
+    FocusMan->update();
+    DangerMan->Update();
+    AITick++;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", updateAnimation__3cAI);
 #ifdef SKIP_ASM

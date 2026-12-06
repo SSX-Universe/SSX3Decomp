@@ -109,7 +109,7 @@ bool cUIStateStack::updateLoop()
                     }
                     // fall through
                 case 4:
-                    if (pState->onGainTransition(pState->mAttrState.mFirstTime)) {
+                    if (pState->onGainTransition(pState->isFirstTime())) {
                         pState->setMode(3);
                     }
                     pState->setFirstTime(false);

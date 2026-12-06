@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,221 | 67.66% |
+| Matching | 10,223 | 67.68% |
 | Partial | 331 | 2.19% |
-| Not started | 4,554 | 30.15% |
+| Not started | 4,552 | 30.13% |
 | **Total** | **15,106** | |
 
-Code matched: 1,846,400 of 3,333,236 bytes (55.39%).
+Code matched: 1,848,840 of 3,333,236 bytes (55.47%).
 
 ## Per-file summary
 
@@ -55,7 +55,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
 | `fe/messagecenter` | 59 | 3 | 0 | 62 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
-| `ai/ai` | 58 | 1 | 1 | 60 |
+| `ai/ai` | 59 | 1 | 0 | 60 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
 | `fe/festatenetmessenger` | 56 | 1 | 1 | 58 |
 | `fe/ovstatemap` | 54 | 3 | 2 | 59 |
@@ -1301,6 +1301,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00244A18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244A38` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244A40` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00244B48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244E60` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00245118` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245690` | 1 | 0 | 0 | 1 |
@@ -12404,7 +12405,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00244B48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGame::updateUI` | Matching | 99.63% | 792 |
 
 ### `_Unknown/func_00244E60`
 
@@ -26800,7 +26805,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-58 matching, 1 partial, 1 not started (60 total)
+59 matching, 1 partial, 0 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26835,6 +26840,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::initComputerRiders` | Matching | 99.92% | 472 |
 | `cAI::purgeAnims` | Matching | 99.91% | 128 |
 | `cAI::initComputerActors` | Matching | 99.90% | 392 |
+| `cAI::update` | Matching | 99.75% | 1648 |
 | `cAI::render` | Matching | 99.69% | 1304 |
 | `cAI::initMissionRiders` | Matching | 99.62% | 544 |
 | `cAI::applyPlayerRulesCustom(cPlayer *, int)` | Matching | 99.21% | 512 |
