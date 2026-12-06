@@ -1,6 +1,8 @@
 #include "common.h"
 #include "snd.h"
 
+INCLUDE_ASM("snd/cmn/sbadd", SNDBANKI_userdatacallback__FP15SNDIPATCHHEADERi);
+
 INCLUDE_ASM("snd/cmn/sbadd", SNDbankadd);
 #ifdef SKIP_ASM
 // Adds a bank: takes a free banklist entry, copies the bank's IOP part and then its SPU part into newly allocated
@@ -16,7 +18,7 @@ int SNDbankadd(int* pHandle, void* pData)
     int state;
 
     D_0050A8E8.bankremove = SNDbankremove;
-    *pHandle = func_003C6500();
+    *pHandle = SNDBANKI_alloc();
     bank = &D_0050A8E8.banklist[*pHandle];
     bank->locked = 1;
     bank->phdr = hdr;

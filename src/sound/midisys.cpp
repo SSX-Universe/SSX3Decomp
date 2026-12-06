@@ -6,7 +6,7 @@ INCLUDE_ASM("sound/midisys", __8cMidiSysii14eSOUNDDEF_MODE);
 cMidiSys::cMidiSys(int maxBanks, eSOUNDDEF_MODE mode)
     : cSoundSys(mode), cBankManager(maxBanks, mode), cBankSys(maxBanks, mode)
 {
-    func_003B97D8();
+    SNDmidiinit();
     Unknown10 = new ("MIDIBANKS", 0, 0) char[0x20];
     D_004A3744 = this;
 }
@@ -18,7 +18,7 @@ cMidiSys::~cMidiSys()
 {
     delete[] Unknown10;
     D_004A3744 = 0;
-    func_003B9880();
+    SNDmidirestore();
 }
 #endif
 

@@ -36,12 +36,12 @@ int SNDbankremove(int bank)
         }
     }
     for (i = 0; i < header->numpatches; i++) {
-        cursor = func_003C6540(header, i);
+        cursor = SNDBANKI_getppatch(header, i);
         if (cursor != 0) {
             cursor = (char*)cursor + 4;
             do {
-                more = func_003BAAC0(&cursor, &patch);
-                func_003B5F98(&patch, 2);
+                more = SNDI_parsetimbre(&cursor, (SNDIPATCHHEADER*)&patch);
+                SNDBANKI_userdatacallback((SNDIPATCHHEADER*)&patch, 2);
             } while (more);
         }
     }

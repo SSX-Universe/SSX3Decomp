@@ -7,11 +7,11 @@ typedef struct Func003CF298Obj {
     /* 0x1C */ void* unk1C;
 } Func003CF298Obj;
 
-extern void func_003B5E98(void* handle);
+extern void SNDMEMI_free__FPv(void* handle);
 
 void func_003CF298(Func003CF298Obj* obj) {
     if (obj->unk1C != 0) {
-        func_003B5E98(obj->unk1C);
+        SNDMEMI_free__FPv(obj->unk1C);
     }
 }
 #endif

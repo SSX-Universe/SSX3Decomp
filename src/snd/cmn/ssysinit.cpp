@@ -48,7 +48,7 @@ int SNDSYSI_init(void* heap, int size, int flags)
         return 0;
     }
     memset(heap, 0, size);
-    func_003B5BD0(heap, size);
+    SNDMEMI_init(heap, size);
     if (D_0050A8E8.Unknown17E == 0) {
         result = SNDSYS_getopts(&D_0050A8E8.sso);
         if (result < 0) {
@@ -56,12 +56,12 @@ int SNDSYSI_init(void* heap, int size, int flags)
         }
         SNDSYS_setopts(&D_0050A8E8.sso);
     }
-    func_003BC588(D_0050A8E8.sso.set.randomseed);
-    func_003C3300();
+    SNDI_randomseed(D_0050A8E8.sso.set.randomseed);
+    SNDI_mutexalloc();
     D_0050A8E8.installed = 1;
     SNDSYS_entercritical();
-    D_0050A8E8.chan = (CHANPUB*)func_003B5C60(D_0050A8E8.Unknown17E * sizeof(CHANPUB));
-    D_0050A8E8.banklist = (BANKLIST*)func_003B5C60(D_0050A8E8.sso.set.maxbanks * sizeof(BANKLIST));
+    D_0050A8E8.chan = (CHANPUB*)SNDMEMI_allocz(D_0050A8E8.Unknown17E * sizeof(CHANPUB));
+    D_0050A8E8.banklist = (BANKLIST*)SNDMEMI_allocz(D_0050A8E8.sso.set.maxbanks * sizeof(BANKLIST));
     SNDSYS_leavecritical();
     D_0050A8E8.Unknown330 = 0;
     D_0050A8E8.Unknown175 = 127;
@@ -69,10 +69,10 @@ int SNDSYSI_init(void* heap, int size, int flags)
     D_0050A8E8.numuserdataclients = 0;
     D_0050A8E8.numserverclients100hz = 0;
     D_0050A8E8.Unknown178 = 0;
-    result = func_003C1B80();
+    result = SNDPLATFORM_init();
     if (result < 0) {
-        func_003C2268();
-        func_003C3358();
+        SNDPLATFORM_restore();
+        SNDI_mutexfree();
         D_0050A8E8.installed = 0;
         return result;
     }
@@ -101,9 +101,18 @@ int SNDSYSI_init(void* heap, int size, int flags)
     D_0050A8E8.srcchancfg3d[5][3] = 0xA000;
     D_0050A8E8.srcchancfg3d[5][4] = 0x6000;
     D_0050A8E8.srcchancfg3d[5][5] = 0;
-    func_003BC0B0();
+    SNDI_precalcaztospkrvol();
     return 0;
 }
 #endif
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_restore);
+
+INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_inited);
+#ifdef SKIP_ASM
+extern signed char D_0050AA5C[];
+
+int SNDSYS_inited(void) {
+    return D_0050AA5C[0];
+}
+#endif

@@ -19,8 +19,8 @@ int SNDvol(int handle, int volume)
                 return 0;
             }
             c->programmedVol = volume << 16;
-            func_003BA7B0(chan);
-            func_003C2A50(chan);
+            iSNDcalcvol(chan);
+            SNDPLATFORM_setvol(chan);
             if (c->Unknown62 > 0) {
                 SNDPLATFORM_setfxlevel(c->voices[0], 0);
             }

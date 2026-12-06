@@ -109,6 +109,63 @@ July 17 sections instead):
   PS2 NFL Street tables in the same repo (`irx_symbols.tsv`, `online_symbols.tsv`) are the IRX modules and the
   DNAS/SSL code only.
 
+## SND core, second pass (applied 2026-12-07)
+
+Sources: the PSP debug map's `libsndd.a` objects (SSX On Tour, SND 9.06: every function with its object file),
+FIFA 2005's `libsndgcz.a` map, and the NASCAR 2005 / MoH European Assault / GoldenEye symbol tables (statics
+included). Each name below is in at least one of them, lies between the same named neighbours as there, and
+was checked against what the function calls and who calls it.
+
+| Address | Name | Object | Check |
+|---|---|---|---|
+| 0x3B5440 | SNDSYS_inited | ssysinit (FIFA, after SNDSYS_restore) | returns the system's inited byte |
+| 0x3B5450-0x3B5478 | SNDREAL_systemtask, SNDREAL_abortmsg, SNDSYS_vectortoreal | ssysreal (FIFA, this order) | vectortoreal stores abortmsg as the abort vector, gives systemtask to SYNCTASK_add and SNDREAL_exithandler to REAL_addexit; systemtask calls SNDSYS_service |
+| 0x3B54E0, 0x3B5540 | SNDSYSI_variabletimerservice, SNDSYSI_timerservice | sserver (PSP: this order, before SNDSYSI_100hzserver) | the first walks the client list when the counter changed (same as the PSP code); the second takes a rate and calls SNDSYSI_100hzserver until it has caught up |
+| 0x3B5860, 0x3B5880 | Snd::DefaultMutexLockFn, DefaultMutexUnlockFn | sserver (FIFA, NASCAR, PSP: between 100hzserver and entercritical) | call SNDI_mutexlock / SNDI_mutexunlock |
+| 0x3B5B20 | SNDmemlimits | NASCAR | SNDPLATFORM_memlimits inside the critical section; cPS2SoundManager::SetSoundMemLoadLimits calls it |
+| 0x3B5BA0-0x3B5E98 | SNDMEMI_constrain, init, restore, allocz, free | smemman (this order) | SNDSYSI_init calls init, SNDSYS_restore calls restore, allocz calls constrain; the PSP's SNDPKTPLAY_stop frees with SNDMEMI_free where ours calls 0x3B5E98 |
+| 0x3B5F98 | SNDBANKI_userdatacallback | sbadd, before SNDbankadd | calls each user-data client for each of a patch's entries |
+| 0x3B6670 | SNDBANK_patchinfo | NASCAR | SNDBANKI_valid, SNDBANKI_getppatch, SNDI_patchtohdr |
+| 0x3B6820 | SNDBANK_play | sbplay | SNDBANKI_valid, getppatch, playpatch (the PSP's calls) |
+| 0x3B7DE8, 0x3B7E10 | SNDSTRM_queuerequestid, SNDSTRM_queuemem | sstqreqi (FIFA); NASCAR | SNDSTRMI_queue with type 2 and an id, and with type 1 and a pointer plus offset (queuefile is type 0) |
+| 0x3B8AD8 | SNDtimeremaining | stimerem | SNDVOICEI_get, SNDPLATFORM_getcurframe, iSNDpatchkey (the PSP's calls) |
+| 0x3B8DE8-0x3B98C0 | SNDI_midiupdatefade, midiseqover, midiparsenoteon, midiparsenoteoff, midiparsecontrol, midiparsepitchbend, midiprocesstick, midiserver, SNDmidiinit, SNDmidirestore, SNDmidistopall | smidi (NASCAR: the same eleven between SNDI_midigetseqindex and SNDseqstop) | noteon plays a patch, control sets volume and 3D position, processtick calls the five parsers, midiserver calls updatefade and processtick, init / restore add and remove the 100 Hz client (cMidiSys's constructor and destructor call them) |
+| 0x3BA078-0x3BA550 | SNDVOICEI_isreserved, alloc, free | salloc, before SNDVOICEI_get | alloc calls isreserved and SNDstop |
+| 0x3BA7B0 | iSNDcalcvol | slib | works a voice's volume out; SNDvol, SNDmastervol and the 100 Hz server call it |
+| 0x3BAAC0 | SNDI_parsetimbre | stpparse | (void**, header) as SNDbankremove calls it |
+| 0x3BB0C8, 0x3BB140 | SNDBANKI_findfreekey, SNDBANKI_playtimbre | stagpat, before SNDBANKI_playpatch | playtimbre calls SNDVOICEI_alloc, iSNDcalcpitch, SNDI_calcfxlevel, iSNDcalcvol |
+| 0x3BB820 | SNDI_patchtohdr | spat2hdr (FIFA) | SNDSTRMI_parseheader and SNDBANK_patchinfo call it |
+| 0x3BC000-0x3BC530 | SNDI_equalpower, precalcaztospkrvol, aztospkrvol, freespkrtable | satospkr (this order) | equalpower takes three ints (FIFA's signature); SNDSYSI_init calls precalc, SNDSYS_restore calls freespkrtable |
+| 0x3BC570 | SNDI_pantoazimuth | spantoaz | table lookup; the MIDI control parser calls it |
+| 0x3BC588, 0x3BC5C8 | SNDI_randomseed, iSNDrandom | srandom | SNDSYSI_init seeds with the options' randomseed |
+| 0x3BC6B8 | SNDpitchbend | MoH, GoldenEye | iSNDcalcpitch and SNDPLATFORM_setpitch; the MIDI pitch-bend parser calls it |
+| 0x3BC770, 0x3BC840 | SNDI_sin, SNDI_cos | SNDI_sin, SNDI_cos | Taylor series with 1/6 first (sine) and 1/2 first (cosine) |
+| 0x3BC910 | SNDREAL_exithandler | sexithndl | the function SNDSYS_vectortoreal gives REAL_addexit |
+| 0x3C6018-0x3C60E0 | iSNDserveraddclient, iSNDserverremoveclient, SNDSYS_service | ssysserv (this order) | SNDSTRMI_create adds and SNDSTRM_destroy removes a client; service calls each client |
+| 0x3C6500, 0x3C6540 | SNDBANKI_alloc, SNDBANKI_getppatch | sballoc (this order) | SNDbankadd calls alloc |
+| 0x3C6580-0x3C7080 | SNDPKTPLAYI_gethighchannel, SNDPKTPLAY_start, submit, submitspace, framesoutstanding, purge, destroy, SNDPKTPLAYI_get, freeframes, flushcallbackdata | spktplay (FIFA's order) | SNDPKTPLAY_stop calls flushcallbackdata, purge and SNDMEMI_free as on the PSP; destroy calls SNDPLATFORM_packetplaydestroy |
+| 0x3C72A0 | randrange | srrange | scales iSNDrandom by its argument |
+| 0x3C72F8, 0x3C7388 | SNDI_getb, SNDI_gettag | sgetdata, sgettag | gettag calls getb; parsetimbre and patchtohdr call gettag |
+| platform | SNDPLATFORM_getvoicerange (0x3C0C18), init (0x3C1B80), restore (0x3C2268), iSNDserve (0x3C2438), setvol (0x3C2A50), set3dpos (0x3C38E0), SNDI_mutexalloc / free / lock / unlock (0x3C3300-0x3C33E0), playtimbre (0x3C3EE0), getcurframe (0x3C4318), memlimits (0x3C4E50), packetplaydestroy (0x3CE1A8), packetplay (0x3CE1B0) | snddrv | by caller: SNDSYSI_init / SNDSYS_restore, the 100 Hz server, SNDvol, SND3dpos, SNDBANKI_playtimbre, SNDtimeremaining, SNDmemlimits, SNDPKTPLAY_start / destroy |
+
+Files: the named functions went into units named after their objects where they lie together (ssysreal,
+susercb, smemman, sbplay, sstqreqi, stimerem, salloc, slib, sclcptch, spatkey, stpparse, stagpat, satospkr,
+spantoaz, srandom, SNDI_sin, SNDI_cos, sexithndl, ssysserv, sballoc, srrange, sgetdata, sgettag) or onto the
+unit they lie against (ssysinit, sserver, sbadd, spktplay). The platform functions (snddrv) stay unplaced: the
+PS2 driver's file layout isn't in any table.
+
+Candidates not applied:
+
+- 0x3C6380 / 0x3C64A8 are `iSNDmulu64` / `iSNDdivu64` (FIFA smath64: a 32x32 product and its division); the
+  header's 64-bit type has to become `SINT64` first for the mangled name.
+- 0x3B5F60 (returns 0 unless inited, else a platform value) may be `SNDMEM_gethighwater`; 0x3B8700 / 0x3B8010
+  may be `SNDCTRL_drylevel` / `SNDSTRM_drylevel` and 0x3C2EC8 `SNDPLATFORM_setdrylevel`; 0x3C3250
+  `SNDPLATFORM_highpass`; 0x3C4B70 / 0x3C4D78 `SNDPLATFORM_memalloc` / `memfree`; 0x3CE378
+  `SNDPKTPLAYI_voicetopackethandle`; 0x3B8218-0x3B84E0 the `seffect` functions. Each needs its asm read.
+- 0x3C19A8 is the driver thread (calls the two timer services); the tables' `SNDDRV_*` names are the GameCube
+  and PSP drivers', so the PS2 driver's statics stay unnamed.
+- 0x3C52F8-0x3C5FD0 are about thirty small SNDSYS_getopts / setopts wrappers that no table has.
+
 ## Memory library (applied 2026-12-07)
 
 SSX 3 keeps this library in its own tree (`source/mem/`; the prototypes have an assert in `mem/memstd.cpp`), so

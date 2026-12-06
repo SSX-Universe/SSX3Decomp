@@ -23,7 +23,7 @@ int SND3dpos(int handle, int azimuth, int elevation)
 
             c->elevation = elevation;
             c->azimuth = c->builtinazimuth + azimuth;
-            func_003C38E0(chan);
+            SNDPLATFORM_set3dpos(chan);
         }
     }
     return voice;

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C3380", func_003C3380);
+INCLUDE_ASM("_UnknownLib/func_003C3380", SNDI_mutexlock__Fv);

@@ -14,8 +14,8 @@ int SNDmastervol(int volume)
         CHANPUB* chan = &D_0050A8E8.chan[i];
 
         if (chan->Unknown69 == 1 && chan->handle >= 0) {
-            func_003BA7B0(i);
-            func_003C2A50(i);
+            iSNDcalcvol(i);
+            SNDPLATFORM_setvol(i);
         }
     }
     SNDSYS_leavecritical();

@@ -29,7 +29,7 @@ INCLUDE_ASM("sound/ps2soundman", Init__16cPS2SoundManager14eSOUNDDEF_MODE);
 void cPS2SoundManager::Init(eSOUNDDEF_MODE mode)
 {
     mSoundHeap = new ("mSoundHeap", 0, 0) char[0x32000];
-    func_003B5478();
+    SNDSYS_vectortoreal();
     SetMode(mode);
     SNDSYSI_init(mSoundHeap, 0x32000, 0x80303);
     mUnusedHead = 31;
@@ -122,7 +122,7 @@ INCLUDE_ASM("sound/ps2soundman", Shutdown__16cPS2SoundManager);
 #ifdef SKIP_ASM
 void cPS2SoundManager::Shutdown()
 {
-    func_003B5B20(-1, -1);
+    SNDmemlimits(-1, -1);
     SNDSYS_restore();
     delete[] mSoundHeap;
     mSoundHeap = 0;
@@ -192,7 +192,7 @@ int cPS2SoundManager::AllocSoundMem(int size)
     block->mTop = end;
     block->mSize = size;
     mTop -= size;
-    func_003B5B20(-1, mTop);
+    SNDmemlimits(-1, mTop);
     return block->mId;
 }
 #endif
@@ -253,7 +253,7 @@ void cPS2SoundManager::SetSoundMemLoadLimits(int soundMemHandle)
 {
     mLoadLimited = 1;
     tUnknownSoundBlock* block = &mBlocks[soundMemHandle];
-    func_003B5B20(block->mAddress, block->mTop);
+    SNDmemlimits(block->mAddress, block->mTop);
 }
 #endif
 
@@ -261,7 +261,7 @@ INCLUDE_ASM("sound/ps2soundman", RestoreSoundMemLoadLimits__16cPS2SoundManager);
 #ifdef SKIP_ASM
 void cPS2SoundManager::RestoreSoundMemLoadLimits()
 {
-    func_003B5B20(-1, mTop);
+    SNDmemlimits(-1, mTop);
     mLoadLimited = 0;
 }
 #endif
@@ -292,7 +292,7 @@ void cPS2SoundManager::func_002A92F8(tUnknownSoundBlock* block)
     block->mNext = mUnusedHead;
     mUnusedHead = block->mId;
     if (!mLoadLimited) {
-        func_003B5B20(-1, mTop);
+        SNDmemlimits(-1, mTop);
     }
 }
 #endif

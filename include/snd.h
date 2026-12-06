@@ -94,9 +94,6 @@ extern "C" {
 
 // Bank helpers (names unknown on the PS2; the PSP build's names and signatures differ, see SNDbankremove).
 int SNDBANKI_valid(int bank);                   // 0 for a usable bank, -8 when it is not loaded, -18 while it is locked
-void* func_003C6540(void* header, int patch);  // a patch of a bank (PSP SNDBANKI_getppatch)
-int func_003BAAC0(void** cursor, void* patch); // reads the next timbre; 0 after the last (PSP SNDI_parsetimbre)
-void func_003B5F98(void* patch, int event);    // tells the user-data clients (PSP SNDBANKI_userdatacallback)
 void func_003C4D78(int type, void* mem);       // frees sound memory
 
 // The library's 64-bit helpers (names unknown): a 32x32-bit product as two words, and that divided by a 32-bit value.
@@ -107,21 +104,22 @@ struct tUnknownSndU64 {
 tUnknownSndU64 func_003C6380(unsigned int a, unsigned int b);
 unsigned int func_003C64A8(tUnknownSndU64 value, unsigned int divisor);
 
-// Called by cMidiSys's constructor (func_003B97D8) and destructor (func_003B9880); names unknown.
-void func_003B97D8();
-void func_003B9880();
+// Called by cMidiSys's constructor and destructor.
+void SNDmidiinit();
+void SNDmidirestore();
 
 // Memory (the heap the library loads sound banks into; names unknown)
 void func_003BC930();
-void func_003B5478();
+void SNDSYS_vectortoreal(); // hooks the library up to realcore: abort message, system task and exit handler
+int SNDSYS_inited(void);     // nonzero once SNDSYSI_init has run
+void SNDSYS_service();      // runs the server clients
 void SNDSYS_restore();
-void func_003B5B20(int low, int high); // limits where loads may go; (-1, top) is everything below top
+void SNDmemlimits(int low, int high); // limits where loads may go; (-1, top) is everything below top
 int func_003B5B68(int* base);          // returns the memory's size and stores its base address
 
 // System
 void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
-void func_003BC6B8(int handle, int bend); // sets a playing sound's pitch bend
 // A server client; declared here so the C-linkage type is shared by the declarations and definitions.
 typedef void (*SNDSERVERCLIENT)();
 void SNDSYS_add100hzclient(SNDSERVERCLIENT callback);
@@ -140,11 +138,10 @@ extern void (*D_004A482C)(int header, int numArgs, ...);
 
 // Banks and voices
 int SNDbankadd(int* pHandle, void* pData);
-// SNDbankadd's helpers (unnamed; the PSP's SNDbankadd differs). func_003C6500 returns the first free banklist
+// SNDbankadd's helpers (unnamed; the PSP's SNDbankadd differs). SNDBANKI_alloc returns the first free banklist
 // entry, or -9 (the PSP's SNDBANKI_alloc does the same). func_003C4B70 allocates size bytes of IOP memory
 // (type 0x100) or SPU memory (type 8). func_003C42D8 starts a transfer of size bytes from src to dst and returns
 // its id; func_003C42F8 returns nonzero once it is done. func_003B6788 sets up one of the bank's patches.
-int func_003C6500(void);
 char* func_003C4B70(int type, int size);
 int func_003C42D8(int type, void* src, void* dst, int size);
 int func_003C42F8(int id);
@@ -163,15 +160,12 @@ int SNDPKTPLAY_create(void* preleasefunc, void* pframesfunc, void* pclientdata, 
 int SNDPKTPLAY_stop(int chan); // stops a packet-player channel and frees its buffers; returns 0
 // Unnamed packet-player queries (the PS2's SND 8 has more of them than the PSP's): a channel's total plus
 // outstanding frames, and its outstanding frames.
-int func_003C6C98(int chan);
+int SNDPKTPLAY_framesoutstanding(int chan);
 int func_003C6CC0(int chan);
-int func_003C6CE0(int chan, int a, int b); // SNDPKTPLAY_stop calls it with (chan, 0, 0x7FFFFFFF)
-void func_003C7080(void);
-int func_003B5E98(void* handle); // SNDPKTPLAY_stop calls it on each of a channel's buffers
+int SNDPKTPLAY_purge(int chan, int a, int b); // SNDPKTPLAY_stop calls it with (chan, 0, 0x7FFFFFFF)
 int SNDSTRM_overheadtap(int taps, int channels);
 int SNDSTRM_overhead(int taps, int channels);
 int SND3dpos(int handle, int azimuth, int elevation); // returns the voice, or negative once the sound has finished
-void func_003C38E0(int channel); // SND3dpos calls it for each channel it moves
 // Fades a playing sound to a volume over fadeTime server ticks (at least 1); returns the voice, or negative once
 // the sound has finished.
 int SNDautovol(int handle, int fadeTime, int volume);
@@ -182,11 +176,9 @@ void SNDPLATFORM_setfxlevel(int voice, int unknown); // SNDvol calls it for chan
 int SNDpitchmult(int handle, int pitch); // returns the voice, 0 if the pitch is unchanged, or negative if it isn't playing
 int SNDstop(int handle); // stops a bank sound; returns its voice, or negative if it isn't playing
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
-int func_003B6820(int bank, int patch, SNDPLAYOPTS* opts);
+int SNDBANK_play(int bank, int patch, SNDPLAYOPTS* opts);
 int SNDMIDI_play(SNDPLAYOPTS* opts, int bank, int patch, int unknown);
 int SNDmastervol(int volume); // sets the master volume (0 to 127); returns 0
-void func_003BA7B0(int channel); // SNDmastervol calls these two for each channel it updates
-void func_003C2A50(int channel);
 
 // MIDI sequences
 int SNDseqstatus(int handle);
@@ -232,16 +224,7 @@ int SNDSTRM_timemult(int handle, int value);
 void func_003D0D70(int id);
 // What SNDSYSI_init calls (the PSP SNDSYSI_init calls SNDMEMI_init, SNDI_randomseed, SNDI_mutexalloc,
 // SNDMEMI_allocd, SNDPLATFORM_init, SNDPLATFORM_restore, SNDI_mutexfree and SNDI_spkrconfig in the same places).
-void func_003B5BD0(void* heap, int size);
-void* func_003B5C60(int size); // allocates from the sound heap
-void func_003BC588(unsigned int seed);
-void func_003C3300(void);
-int func_003C1B80(void); // negative on failure
-void func_003C2268(void);
-void func_003C3358(void);
-void func_003BC0B0(void);
 extern signed char D_0044E180[]; // SNDSYSI_init sets its first byte to 0x53 (not gp-addressed)
-void func_003BA550(int voice); // SNDPLATFORM_stop calls it for each voice it stops
 void func_003C8468(int voice);
 unsigned int func_003D2350(int slot); // sets a slot up
 int func_003D25F0(int id, const char* path, int latency, void* stream, int requests, int unknown, char* buffer, int size);
@@ -466,5 +449,29 @@ int SNDSYSI_init(void* heap, int size, int flags);
 tUnknownSndStream* SNDSTRMI_getstreamptr(int handle); // the stream for a handle, or null when it is out of range
 // The request with this handle (the stream is its low byte), or null.
 tUnknownSndRequest* SNDSTRMI_getrequestptr(int handle);
+
+// Named from the PSP map and other EA games' symbol tables (docs/notes/ea_symbol_sources.md).
+struct SNDIPATCHHEADER;
+int SNDI_mutexlock();
+int SNDI_mutexunlock();
+void* SNDBANKI_getppatch(BANKVER5* header, int patch); // a patch of a bank
+int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch); // reads the next timbre; 0 after the last
+void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int event); // tells the user-data clients
+void SNDpitchbend(int handle, int bend); // sets a playing sound's pitch bend
+int SNDBANKI_alloc(void);
+void SNDPKTPLAYI_flushcallbackdata(void);
+int SNDMEMI_free(void* handle); // SNDPKTPLAY_stop calls it on each of a channel's buffers
+void SNDPLATFORM_set3dpos(int channel); // SND3dpos calls it for each channel it moves
+void iSNDcalcvol(int channel); // SNDmastervol calls these two for each channel it updates
+void SNDPLATFORM_setvol(int channel);
+void SNDMEMI_init(void* heap, int size);
+void* SNDMEMI_allocz(int size); // allocates from the sound heap
+void SNDI_randomseed(unsigned int seed);
+void SNDI_mutexalloc(void);
+int SNDPLATFORM_init(void); // negative on failure
+void SNDPLATFORM_restore(void);
+void SNDI_mutexfree(void);
+void SNDI_precalcaztospkrvol(void);
+void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops
 
 #endif /* SND_H */

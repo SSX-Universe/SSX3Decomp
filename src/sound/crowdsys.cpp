@@ -313,7 +313,7 @@ void tUnknownCrowdInstance::func_002A68B0(cBankMonitorInstance* monitor, float d
     else if (Unknown188 > 0.0f)
         bend = static_cast<int>(data->mMaxBend * Unknown188 / data->mDecay) + 64;
     SNDSYS_entercritical();
-    func_003BC6B8(monitor->mHandle, bend);
+    SNDpitchbend(monitor->mHandle, bend);
     SNDSYS_leavecritical();
 }
 #endif

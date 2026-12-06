@@ -338,7 +338,7 @@ void cBankMonitorInstance::RestartSound(cBankMonitor* monitor)
         monitor->OPTS_VolControl(mVolControl);
         monitor->OPTS_Vol(0);
         SNDSYS_entercritical();
-        mHandle = func_003B6820(mRestartBank, mRestartPatch, monitor->OPTS_Current());
+        mHandle = SNDBANK_play(mRestartBank, mRestartPatch, monitor->OPTS_Current());
         SNDSYS_leavecritical();
         monitor->OPTS_Close();
         break;

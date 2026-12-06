@@ -16,7 +16,7 @@ struct SNDPACKETCHAN {
     /* 0x60 */ char Unknown60[0x2];
     /* 0x62 */ unsigned char Unknown62; // the number of entries in Unknown64
     /* 0x63 */ char Unknown63;
-    /* 0x64 */ void* Unknown64[1];     // buffers SNDPKTPLAY_stop frees (func_003B5E98); the count is Unknown62
+    /* 0x64 */ void* Unknown64[1];     // buffers SNDPKTPLAY_stop frees (SNDMEMI_free); the count is Unknown62
 };
 
 // The packet players' state (PSP type).
@@ -25,6 +25,8 @@ struct SNDPACKETSTATE {
     /* 0x304 */ SNDPACKETCHAN* ppc[32];
 };
 extern SNDPACKETSTATE D_005157B8;
+
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_gethighchannel__Fii);
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_overhead__Fi);
 #ifdef SKIP_ASM
@@ -83,15 +85,15 @@ found:
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/spktplay", func_003C6760);
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_start);
 
-INCLUDE_ASM("snd/cmn/spktplay", func_003C6AB8);
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_submit);
 
-INCLUDE_ASM("snd/cmn/spktplay", func_003C6C28);
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_submitspace);
 
-INCLUDE_ASM("snd/cmn/spktplay", func_003C6C98);
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_framesoutstanding);
 #ifdef SKIP_ASM
-int func_003C6C98(int chan)
+int SNDPKTPLAY_framesoutstanding(int chan)
 {
     SNDPACKETCHAN* pc = D_005157B8.ppc[chan];
     return pc->totalframes + pc->outstandingframes;
@@ -106,7 +108,7 @@ int func_003C6CC0(int chan)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/spktplay", func_003C6CE0);
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_purge);
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_stop);
 #ifdef SKIP_ASM
@@ -116,14 +118,22 @@ int SNDPKTPLAY_stop(int chan)
     int i;
 
     SNDstop(pc->shandle);
-    func_003C7080();
-    func_003C6CE0(chan, 0, 0x7FFFFFFF);
+    SNDPKTPLAYI_flushcallbackdata();
+    SNDPKTPLAY_purge(chan, 0, 0x7FFFFFFF);
     pc->shandle = -1;
     for (i = 0; i < pc->Unknown62; i++) {
         if (pc->Unknown64[i] != 0) {
-            func_003B5E98(pc->Unknown64[i]);
+            SNDMEMI_free(pc->Unknown64[i]);
         }
     }
     return 0;
 }
 #endif
+
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_destroy);
+
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_get__FiiPiT2);
+
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_freeframes__Fiii);
+
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_flushcallbackdata__Fv);
