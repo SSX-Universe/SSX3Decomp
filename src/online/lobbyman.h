@@ -32,7 +32,10 @@ class cChallenger;
 struct tUnknownBuddy {
     /* 0x00 */ char Name[0x20];
     /* 0x20 */ char Unknown20[0x20]; // text; emptied in a new record
-    /* 0x40 */ char Unknown40[0x68]; // text; a new record gets BuddyMan's UnknownEC
+    /* 0x40 */ char Unknown40[0x14]; // text; a new record gets BuddyMan's UnknownEC
+    /* 0x54 */ char Unknown54[0x50]; // tag fields; its "S" field is compared with BuddyMan's UnknownEC
+    /* 0xA4 */ char UnknownA4[0x3];
+    /* 0xA7 */ unsigned char UnknownA7; // bit 0 is read by func_00263338
     // Bit 2 (4): a buddy; bit 9 (0x200): blocked; bits 20 and 23 (0x900000): a temporary buddy.
     /* 0xA8 */ int Flags;
     /* 0xAC */ char UnknownAC[0x14]; // the size (0xC0) is from func_002620D8's frame
@@ -45,10 +48,11 @@ public:
     // the registers read).
     void func_00261530();
     void func_002610D0(); // unnamed; onrosterupdate calls it when the first roster has arrived
-    void func_002628C0(int unknown0);
+    int func_002628C0(int kind); // unnamed; kind (0 to 3) when the buddy API exists, otherwise -1
     // Unnamed: stores a received message (sender, text, time text).
     void func_00261CD0(const char* sender, const char* text, const char* time);
     int func_00262A08(const char* name); // unnamed; onReceiveMessage compares the result with 31
+    int func_00262950(int index);        // unnamed; func_00262A08 for the buddy at index
     void func_00261070();
     void func_00261490();
     // The challenge received from the named player, or null.
@@ -68,7 +72,8 @@ public:
     void func_00261248(const char* server, int port, const char* unknown3, const char* unknown4, const char* resource);
     void func_002613C8(); // unnamed
     void func_00262690(const char* player, const char* message); // unnamed; sends a message
-    void func_00263018(const char* player); // unnamed
+    void func_00263018(const char* player); // unnamed; drops the player's challenge (and a temporary buddy with no messages)
+    int func_00262E20(const char* player);  // unnamed; the index of the player's challenge, or -1
     void func_00261058(); // unnamed; handleEvent calls it before func_00261408 on event 0x115
     void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
     bool func_00262A38(const char* name); // unnamed; true when name is in the list at 0xAC
@@ -90,8 +95,8 @@ public:
     bool func_002623B0(const char* name);      // true when this name is blocked
     int func_00262938();                       // the number of messages
     const cBXString* func_00263308(int index); // the name of the challenger at index, or 0
-    int func_00263338(int index);              // a test of the buddy at index
-    bool func_002633F8(int index);             // another test of the buddy at index
+    int func_00263338(int index);              // 1 when the buddy at index has UnknownA7 bit 0 or is temporary
+    bool func_002633F8(int index);             // true when the "S" field of the buddy at index is UnknownEC
     int func_00262468(const char* name);       // the index of the buddy with this name, or -1
     cPrivateMessage* func_00263630(int index); // the message at index, or 0
     void func_002635A8(int index);             // deletes the message at index

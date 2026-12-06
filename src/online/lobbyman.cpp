@@ -1458,8 +1458,37 @@ int BuddyMan::func_00262438(const char* name)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00262468__8BuddyManPCc);
+#ifdef SKIP_ASM
+int BuddyMan::func_00262468(const char* name)
+{
+    int count = func_00262598();
+    for (int i = 0; i < count; i++) {
+        tUnknownBuddy* buddy = func_002625C8(i);
+        if (buddy && strcmp(buddy->Name, name) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002624F8__8BuddyManPC9cBXString);
+#ifdef SKIP_ASM
+int BuddyMan::func_002624F8(const cBXString* name)
+{
+    if (name == 0) {
+        return -1;
+    }
+    int count = func_00262598();
+    for (int i = 0; i < count; i++) {
+        tUnknownBuddy* buddy = func_002625C8(i);
+        if (buddy && strcasecmp(*name, buddy->Name) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262598__8BuddyMan);
 
@@ -1503,6 +1532,25 @@ INCLUDE_ASM("online/lobbyman", func_00262690__8BuddyManPCcT1);
 INCLUDE_ASM("online/lobbyman", func_00262768__8BuddyManiiPCcN23);
 
 INCLUDE_ASM("online/lobbyman", func_002628C0__8BuddyMani);
+#ifdef SKIP_ASM
+int BuddyMan::func_002628C0(int kind)
+{
+    if (UnknownC8 == 0) {
+        return -1;
+    }
+    switch (kind) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262938__8BuddyMan);
 #ifdef SKIP_ASM
@@ -1512,11 +1560,46 @@ int BuddyMan::func_00262938()
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00262950);
+INCLUDE_ASM("online/lobbyman", func_00262950__8BuddyMani);
+#ifdef SKIP_ASM
+// The number of messages from the buddy at index, or -1.
+int BuddyMan::func_00262950(int index)
+{
+    tUnknownBuddy* buddy = func_002625C8(index);
+    if (buddy == 0) {
+        return -1;
+    }
+    int count = 0;
+    for (unsigned int i = 0; i < mMessages.size(); i++) {
+        cPrivateMessage* message = func_00263630(i);
+        if (message && strcmp(message->Unknown00, buddy->Name) == 0) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262A08__8BuddyManPCc);
+#ifdef SKIP_ASM
+int BuddyMan::func_00262A08(const char* name)
+{
+    return func_00262950(func_00262468(name));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262A38__8BuddyManPCc);
+#ifdef SKIP_ASM
+bool BuddyMan::func_00262A38(const char* name)
+{
+    for (const cPrivateMessage** it = mMessages.begin(); it != mMessages.end(); it++) {
+        if (strcmp((*it)->Unknown00, name) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262AB0);
 
@@ -1575,25 +1658,154 @@ void BuddyMan::func_00262AF0(const char* player, int value0, int value1, int val
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00262E20);
+INCLUDE_ASM("online/lobbyman", func_00262E20__8BuddyManPCc);
+#ifdef SKIP_ASM
+int BuddyMan::func_00262E20(const char* player)
+{
+    for (unsigned int i = 0; i < mChallengers.size(); i++) {
+        const cChallenger* challenger = mChallengers[i];
+        if (challenger && strcasecmp(challenger->Unknown00, player) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262EC0__8BuddyMani);
+#ifdef SKIP_ASM
+// Removes the temporary buddy at index, with their messages and challenge.
+void BuddyMan::func_00262EC0(int index)
+{
+    if (func_00262400(index)) {
+        tUnknownBuddy* buddy = func_002625C8(index);
+        if (buddy) {
+            cBXString name(buddy->Name);
+            func_003F11F8(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
+            if (func_00262A38(name)) {
+                for (int i = func_00262938() - 1; i >= 0; i--) {
+                    cPrivateMessage* message = func_00263630(i);
+                    if (message && strcasecmp(message->Unknown00, name) == 0) {
+                        func_002635A8(i);
+                    }
+                }
+            }
+            if (func_00263128(name)) {
+                D_004A3028->func_0025FC28(name);
+                int challenge = func_00262E20(name);
+                mChallengers.erase(mChallengers.begin() + challenge);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263018__8BuddyManPCc);
+#ifdef SKIP_ASM
+void BuddyMan::func_00263018(const char* player)
+{
+    int index = func_00262E20(player);
+    if (index >= 0) {
+        D_004A3028->func_0025FC28(player);
+        const cChallenger** it = mChallengers.begin() + index;
+        const cChallenger* challenger = *it;
+        mChallengers.erase(it);
+        delete challenger;
+        if (func_00262438(player) && !func_00262A38(player)) {
+            tUnknownBuddy* buddy = func_002625C8(func_00262468(player));
+            if (buddy) {
+                func_003F11F8(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263128__8BuddyManPCc);
+#ifdef SKIP_ASM
+bool BuddyMan::func_00263128(const char* name)
+{
+    if (mChallengers.size() == 0) {
+        return false;
+    }
+    for (const cChallenger** it = mChallengers.begin(); it != mChallengers.end(); it++) {
+        const cChallenger* challenger = *it;
+        cBXString unused(name);
+        if (strcmp(challenger->Unknown00, name) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002631E0);
 
 INCLUDE_ASM("online/lobbyman", func_00263270__8BuddyManPCc);
+#ifdef SKIP_ASM
+cChallenger* BuddyMan::func_00263270(const char* player)
+{
+    if (mChallengers.size() == 0) {
+        return 0;
+    }
+    for (const cChallenger** it = mChallengers.begin(); it != mChallengers.end(); it++) {
+        const cChallenger* challenger = *it;
+        if (strcmp(challenger->Unknown00, player) == 0) {
+            return const_cast<cChallenger*>(challenger);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263308__8BuddyMani);
+#ifdef SKIP_ASM
+const cBXString* BuddyMan::func_00263308(int index)
+{
+    if (static_cast<unsigned int>(index) >= mChallengers.size()) {
+        return 0;
+    }
+    return &mChallengers[index]->Unknown00;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263338__8BuddyMani);
+#ifdef SKIP_ASM
+int BuddyMan::func_00263338(int index)
+{
+    if (index < 0 || func_00262598() < index) {
+        return 0;
+    }
+    tUnknownBuddy* buddy = func_002625C8(index);
+    if (buddy == 0) {
+        return 0;
+    }
+    int result = 0;
+    if ((buddy->UnknownA7 & 1) || (buddy->Flags & 0x100000)) {
+        result = 1;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002633C8__8BuddyMan);
 
 INCLUDE_ASM("online/lobbyman", func_002633F8__8BuddyMani);
+#ifdef SKIP_ASM
+bool BuddyMan::func_002633F8(int index)
+{
+    char text[0x10];
+    if (index < 0 || func_00262598() < index) {
+        return false;
+    }
+    tUnknownBuddy* buddy = func_002625C8(index);
+    if (buddy == 0) {
+        return false;
+    }
+    TagFieldGetString(TagFieldFind(buddy->Unknown54, "S"), text, sizeof(text), "");
+    return strcmp(UnknownEC, text) == 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263490__8BuddyMan);
 
@@ -1602,8 +1814,26 @@ INCLUDE_ASM("online/lobbyman", func_002634C0__FPvN30);
 INCLUDE_ASM("online/lobbyman", func_00263500);
 
 INCLUDE_ASM("online/lobbyman", func_002635A8__8BuddyMani);
+#ifdef SKIP_ASM
+void BuddyMan::func_002635A8(int index)
+{
+    const cPrivateMessage** it = mMessages.begin() + index;
+    const cPrivateMessage* message = *it;
+    mMessages.erase(it);
+    delete message;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263630__8BuddyMani);
+#ifdef SKIP_ASM
+cPrivateMessage* BuddyMan::func_00263630(int index)
+{
+    if (static_cast<unsigned int>(index) >= mMessages.size()) {
+        return 0;
+    }
+    return const_cast<cPrivateMessage*>(mMessages[index]);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", __15tUnknownConnMan);
 

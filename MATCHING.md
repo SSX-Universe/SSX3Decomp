@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,324 | 68.34% |
+| Matching | 10,340 | 68.45% |
 | Partial | 344 | 2.28% |
-| Not started | 4,438 | 29.38% |
+| Not started | 4,422 | 29.27% |
 | **Total** | **15,106** | |
 
-Code matched: 1,905,080 of 3,333,236 bytes (57.15%).
+Code matched: 1,907,496 of 3,333,236 bytes (57.23%).
 
 ## Per-file summary
 
@@ -44,6 +44,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/musicsys` | 84 | 1 | 0 | 85 |
 | `sound/ssxAudio` | 81 | 2 | 0 | 83 |
 | `fe/fepopup` | 79 | 3 | 1 | 83 |
+| `online/lobbyman` | 76 | 6 | 130 | 212 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
 | `main/gamestate` | 78 | 3 | 2 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
@@ -52,7 +53,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
 | `fe/fememcard` | 67 | 0 | 0 | 67 |
 | `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
-| `online/lobbyman` | 60 | 6 | 146 | 212 |
 | `be/beintplayer` | 63 | 0 | 2 | 65 |
 | `fe/messagecenter` | 59 | 3 | 0 | 62 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
@@ -32815,7 +32815,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-60 matching, 6 partial, 146 not started (212 total)
+76 matching, 6 partial, 130 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32829,10 +32829,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::func_002623B0(char const *)` | Matching | 100.00% | 48 |
 | `BuddyMan::func_002623E0(int)` | Matching | 100.00% | 32 |
 | `BuddyMan::func_00262438(char const *)` | Matching | 100.00% | 48 |
+| `BuddyMan::func_00262468(char const *)` | Matching | 100.00% | 144 |
 | `BuddyMan::func_00262620(int)` | Matching | 100.00% | 56 |
 | `BuddyMan::func_00262658(int)` | Matching | 100.00% | 56 |
+| `BuddyMan::func_00262A08(char const *)` | Matching | 100.00% | 48 |
+| `BuddyMan::func_00262E20(char const *)` | Matching | 100.00% | 160 |
+| `BuddyMan::func_00263128(char const *)` | Matching | 100.00% | 184 |
+| `BuddyMan::func_00263270(char const *)` | Matching | 100.00% | 152 |
+| `BuddyMan::func_00263308(int)` | Matching | 100.00% | 48 |
+| `BuddyMan::func_002635A8(int)` | Matching | 100.00% | 136 |
+| `BuddyMan::func_00263630(int)` | Matching | 100.00% | 48 |
 | `cGameConnMan::cGameConnMan(void)` | Matching | 100.00% | 24 |
 | `BuddyMan::func_002620D8(char const *, int, int *, tUnknownBuddy *)` | Matching | 99.99% | 424 |
+| `BuddyMan::func_00262EC0(int)` | Matching | 99.99% | 344 |
 | `LobbyMan::~LobbyMan(void)` | Partial | 99.92% | 640 |
 | `BuddyMan::onconnect(BuddyApiMsgT *)` | Matching | 99.71% | 424 |
 | `BuddyMan::func_00261CD0(char const *, char const *, char const *)` | Matching | 99.59% | 552 |
@@ -32856,6 +32865,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::onQuickMatchResponse(LobbyApiMsgT *)` | Matching | 98.66% | 688 |
 | `LobbyMan::func_0025C610` | Matching | 98.62% | 616 |
 | `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | Partial | 98.52% | 680 |
+| `BuddyMan::func_00263018(char const *)` | Matching | 98.51% | 272 |
 | `LobbyMan::onaccountcreated(LobbyApiMsgT *)` | Matching | 98.32% | 488 |
 | `LobbyMan::onRoomCreated(LobbyApiMsgT *)` | Matching | 98.24% | 408 |
 | `LobbyMan::func_0025BF18(tUnknownNetAccount *)` | Matching | 98.21% | 424 |
@@ -32866,11 +32876,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::onPlayerFound(LobbyApiMsgT *)` | Matching | 98.00% | 320 |
 | `LobbyMan::onpersonaselected(LobbyApiMsgT *)` | Matching | 97.89% | 304 |
 | `LobbyMan::onresultsreportresponse(LobbyApiMsgT *)` | Matching | 97.83% | 240 |
+| `BuddyMan::func_00262950(int)` | Matching | 97.83% | 184 |
 | `LobbyMan::onAbuseReportReceived(LobbyApiMsgT *)` | Matching | 97.78% | 288 |
+| `BuddyMan::func_002624F8(cBXString const *)` | Matching | 97.50% | 160 |
+| `BuddyMan::func_00263338(int)` | Matching | 97.22% | 144 |
 | `LobbyMan::onuserlistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
 | `LobbyMan::onranklistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
 | `BuddyMan::onBuddyAdd(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
 | `BuddyMan::onBuddyDelete(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
+| `BuddyMan::func_002633F8(int)` | Matching | 96.84% | 152 |
+| `BuddyMan::func_002628C0(int)` | Matching | 96.67% | 120 |
+| `BuddyMan::func_00262A38(char const *)` | Matching | 96.67% | 120 |
 | `BuddyMan::func_00262280` | Matching | 96.43% | 112 |
 | `BuddyMan::func_002622F0` | Matching | 96.43% | 112 |
 | `LobbyMan::onauthentication(LobbyApiMsgT *)` | Partial | 96.10% | 1152 |
