@@ -5,6 +5,10 @@
 #include "world/wscriptcache.h"
 #include "bx/memman.h"
 #include "world/world.h"
+#include "world/worldcache.h"
+#include "object/spline3d.h"
+#include "wscript/wscriptprocess.h"
+#include "wscript/wscriptmission.h"
 
 INCLUDE_ASM("world/wscriptcache", __13cWScriptCacheP6cWorld);
 #ifdef SKIP_ASM
@@ -163,6 +167,90 @@ void cWScriptCacheEntry::unload()
 #endif
 
 INCLUDE_ASM("world/wscriptcache", resolve__18cWScriptCacheEntryP6cWorldUi);
+#ifdef SKIP_ASM
+// Turns an offset from base into a pointer, in place.
+template <class T> inline void resolveOffset(T*& pointer, const void* base)
+{
+    pointer = reinterpret_cast<T*>(reinterpret_cast<int>(base) + reinterpret_cast<int>(pointer));
+}
+
+// Makes a loaded script file usable: drops it when its cookie or world checksum is wrong, turns its offsets into
+// pointers, and hands the section's instances, collide records and splines their script settings (PSP name).
+void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
+{
+    if (mpScriptHeader != 0 &&
+        (*reinterpret_cast<const unsigned short*>(mpScriptHeader->Cookie) != 0x1000 ||
+         mpScriptHeader->WorldCheckSum != world->getWorldCheckSum())) {
+        if (mStreamed == 0) {
+            delete[] mpScriptHeader;
+        }
+        mpScriptHeader = 0;
+    }
+    if (mpScriptHeader == 0) {
+        mState = 3;
+        return;
+    }
+    resolveOffset(mpScriptHeader->Unknown14, mpScriptHeader);
+    resolveOffset(mpScriptHeader->Unknown1C, mpScriptHeader);
+    resolveOffset(mpScriptHeader->Unknown24, mpScriptHeader);
+    resolveOffset(mpScriptHeader->Unknown2C, mpScriptHeader);
+    resolveOffset(mpScriptHeader->Unknown34, mpScriptHeader);
+    resolveOffset(mpScriptHeader->Unknown3C, mpScriptHeader);
+    resolveOffset(mpScriptHeader->Unknown40, mpScriptHeader);
+    resolveOffset(mpScriptHeader->Unknown48, mpScriptHeader);
+    resolveOffset(mpScriptHeader->Unknown50, mpScriptHeader);
+    resolveOffset(mpScriptHeader->Unknown58, mpScriptHeader);
+    const char** block = mpScriptHeader->Unknown3C;
+    for (int i = 0; i < static_cast<int>(mpScriptHeader->NumWScriptScriptHeaders); i++, block++) {
+        resolveOffset(*block, mpScriptHeader);
+    }
+    for (int i = 0; i < mpScriptHeader->NumCollideRecords; i++) {
+        resolveOffset(mpScriptHeader->Unknown50[i], mpScriptHeader->Unknown40);
+    }
+    tResourceID RID;
+    RID.m_ID = 0xFFFFFFFF;
+    RID.m_Section = section;
+    for (int i = 0; i < mpScriptHeader->NumCollideHandleTable; i++) {
+        RID.m_Index = i;
+        tInstanceRecord* inst = world->getInstanceResource(RID);
+        const unsigned short* handle = &mpScriptHeader->Unknown48[i]; // the PSP's tCollideRecordHandle* record
+        tCollideRecord* record = mpScriptHeader->Unknown50[*handle];
+        inst->m_pCollideRecord = record;
+        int flags = record->InitFlags & 0xFFFF0000;
+        inst->m_iFlags = flags | (flags >> 16) | 2;
+    }
+    for (int i = 0; i < mpScriptHeader->NumCollideRecords; i++) {
+        tCollideRecord* record = mpScriptHeader->Unknown50[i];
+        if (record->Method == 1 || record->Method == 3) {
+            tResourceID id;
+            id.m_ID = reinterpret_cast<unsigned int>(record->CollideModel);
+            record->CollideModel = world->getCollideModelResource(id);
+        } else {
+            record->CollideModel = 0;
+        }
+    }
+    int numsplines = mpScriptHeader->NumSplineData;
+    for (int i = 0; i < numsplines; i++) {
+        RID.m_Index = i;
+        tSplineRecord* spline = world->getSplineResource(RID);
+        tWScriptSplineData tmp = mpScriptHeader->Unknown58[i];
+        spline->m_eSurfaceType = tmp.SurfaceType;
+        spline->m_iFlags = tmp.Flags << 16;
+        spline->m_iFlags = (spline->m_iFlags & 0xFFFF0000) | (static_cast<unsigned int>(spline->m_iFlags) >> 16);
+    }
+    int numProcessScripts = mpScriptHeader->NumProcessScriptData;
+    tWScriptProcessData* process = const_cast<tWScriptProcessData*>(mpScriptHeader->Unknown2C);
+    for (int i = 0; i < numProcessScripts; i++, process++) {
+        resolveOffset(process->Unknown08, mpScriptHeader);
+    }
+    int numMissionScripts = mpScriptHeader->NumMissionScriptData;
+    tWScriptMissionData* mission = const_cast<tWScriptMissionData*>(mpScriptHeader->Unknown24);
+    for (int i = 0; i < numMissionScripts; i++, mission++) {
+        resolveOffset(mission->Unknown08, mpScriptHeader);
+    }
+    mState = 3;
+}
+#endif
 
 INCLUDE_ASM("world/wscriptcache", getWScriptHeaderId__C18cWScriptCacheEntryPC15tInstanceRecordi);
 #ifdef SKIP_ASM

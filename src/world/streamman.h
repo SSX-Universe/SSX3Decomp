@@ -26,6 +26,7 @@ enum eBxStreamDataType {
     kBxStreamData_ParticleModel = 4,
     kBxStreamData_Spline = 8,
     kBxStreamData_Image = 9,
+    kBxStreamData_CollideModel = 12, // descriptive name: the table cWorld::getCollideModelResource reads
     kBxStreamData_Num = 28,
 };
 

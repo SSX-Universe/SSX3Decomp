@@ -4,6 +4,7 @@
 #include "common.h"
 
 class cWorldCache;
+struct tCollideModelRecord;
 struct tInstanceRecord;
 struct tPatchRecord;
 struct tSphTreeList;
@@ -48,6 +49,8 @@ public:
     tPatchRecord* getPatchResource(tResourceID id); // inline in world/worldcache.h
     tMaterialRecord* getMaterialResource(tResourceID id); // inline in world/worldcache.h
     tSplineRecord* getSplineResource(tResourceID id); // inline in world/worldcache.h
+    tCollideModelRecord* getCollideModelResource(tResourceID id); // PSP name; inline in world/worldcache.h
+    unsigned int getWorldCheckSum() const;                        // PSP name; inline in world/worldcache.h
     tInstanceRecord* getInstanceResource(tResourceID id); // inline in world/worldcache.h
     tParticleModelRecord* getParticleModelResource(tResourceID id); // inline in world/worldcache.h
     int getNumInstances(unsigned int section) const; // inline in world/worldcache.h

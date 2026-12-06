@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,257 | 67.90% |
+| Matching | 10,258 | 67.91% |
 | Partial | 334 | 2.21% |
-| Not started | 4,515 | 29.89% |
+| Not started | 4,514 | 29.88% |
 | **Total** | **15,106** | |
 
-Code matched: 1,879,104 of 3,333,236 bytes (56.37%).
+Code matched: 1,880,200 of 3,333,236 bytes (56.41%).
 
 ## Per-file summary
 
@@ -192,6 +192,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
+| `world/wscriptcache` | 14 | 1 | 0 | 15 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
@@ -200,7 +201,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
-| `world/wscriptcache` | 13 | 1 | 1 | 15 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
 | `ai/ridercollide` | 9 | 4 | 3 | 16 |
@@ -38706,7 +38706,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/wscriptcache`
 
-13 matching, 1 partial, 1 not started (15 total)
+14 matching, 1 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38717,6 +38717,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptCache::~cWScriptCache(void)` | Matching | 99.97% | 144 |
 | `cWScriptCache::init(int)` | Matching | 99.83% | 240 |
 | `cWScriptCacheEntry::update` | Matching | 99.74% | 232 |
+| `cWScriptCacheEntry::resolve(cWorld *, unsigned int)` | Matching | 99.64% | 1096 |
 | `cWScriptCacheEntry::load(cBXString const &)` | Matching | 96.84% | 152 |
 | `cWScriptCacheEntry::~cWScriptCacheEntry(void)` | Matching | 95.83% | 96 |
 | `cWScriptCacheEntry::load(unsigned int, tScriptFileHeader *)` | Matching | 93.69% | 64 |

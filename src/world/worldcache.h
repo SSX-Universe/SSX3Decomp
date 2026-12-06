@@ -297,6 +297,15 @@ public:
         }
         return static_cast<tPatchRecord*>(table->get(kBxStreamData_Patch, id.m_Index));
     }
+    tCollideModelRecord* getCollideModel(tResourceID id) const
+    {
+        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        if (table == 0) {
+            return 0;
+        }
+        return static_cast<tCollideModelRecord*>(table->get(kBxStreamData_CollideModel, id.m_Index));
+    }
+    unsigned int getWorldCheckSum() const { return mp_DataHeader->m_uiCheckSum; }
     tInstanceRecord* getInstance(tResourceID id) const
     {
         cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
@@ -473,6 +482,16 @@ inline void cWorld::activateSection(unsigned int section)
 inline bool cWorld::isSectionLoaded(unsigned int section)
 {
     return m_pWorldCache->isSectionLoaded(section);
+}
+
+inline tCollideModelRecord* cWorld::getCollideModelResource(tResourceID id)
+{
+    return m_pWorldCache->getCollideModel(id);
+}
+
+inline unsigned int cWorld::getWorldCheckSum() const
+{
+    return m_pWorldCache->getWorldCheckSum();
 }
 
 inline tSplineRecord* cWorld::getSplineResource(tResourceID id)

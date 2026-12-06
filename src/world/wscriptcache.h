@@ -28,10 +28,23 @@ struct tScriptFileHeader {
     /* 0x24 */ const tWScriptMissionData* Unknown24; // the mission script data (getMissionScripts)
     /* 0x28 */ int NumProcessScriptData; // PSP name (tScriptFileHeader)
     /* 0x2C */ const struct tWScriptProcessData* Unknown2C; // the process script data (getProcessScripts)
-    /* 0x30 */ char Unknown30[0x38 - 0x30];
+    /* 0x30 */ int NumTaskScriptData; // PSP name
+    /* 0x34 */ const struct tWScriptTaskData* Unknown34; // the task script data
     /* 0x38 */ unsigned int NumWScriptScriptHeaders;
     /* 0x3C */ const char** Unknown3C; // the script table getWScriptScript indexes
-    /* 0x40 */ char Unknown40[0x5C - 0x40];
+    /* 0x40 */ char* Unknown40; // the block the collide records lie in (unnamed in the PSP DWARF)
+    /* 0x44 */ int NumCollideHandleTable; // PSP name: one per instance of the section
+    /* 0x48 */ unsigned short* Unknown48; // each instance's index into the collide records
+    /* 0x4C */ int NumCollideRecords; // PSP name
+    /* 0x50 */ tCollideRecord** Unknown50; // the collide records
+    /* 0x54 */ int NumSplineData; // PSP name
+    /* 0x58 */ struct tWScriptSplineData* Unknown58; // one per spline of the section
+};
+
+// A spline's script settings (no PSP name; the PSP reads the two shorts as tmp[0] and tmp[1]). Size 0x4.
+struct tWScriptSplineData {
+    /* 0x0 */ short Flags; // the high half of the spline's m_iFlags
+    /* 0x2 */ short SurfaceType;
 };
 struct tWScriptProcessData;
 
