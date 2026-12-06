@@ -10,6 +10,8 @@ public:
     cOVSound();
     virtual ~cOVSound();
     virtual void playSound(int sound);
+    virtual void soundInitialize(); // PSP names (empty on the PS2)
+    virtual void soundShutdown();
 
     // vtable pointer at 0x0
     /* 0x4 */ int mDummyVar;

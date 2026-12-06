@@ -1,6 +1,7 @@
 #include "common.h"
+#include "object/effectmodifier.h"
 
-INCLUDE_ASM("_Unknown/func_00360D00", func_00360D00__Fv);
+INCLUDE_ASM("_Unknown/func_00360D00", update__15cEffectModifier);
 #ifdef SKIP_ASM
-void func_00360D00() {}
+void cEffectModifier::update() {}
 #endif

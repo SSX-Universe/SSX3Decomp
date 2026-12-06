@@ -9635,7 +9635,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001E07B0()` | Matching | 100.00% | 8 |
+| `cOVSound::soundInitialize` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E07B8`
 
@@ -9643,7 +9643,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001E07B8()` | Matching | 100.00% | 8 |
+| `cOVSound::soundShutdown` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E07C0`
 
@@ -17619,7 +17619,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360AF0()` | Matching | 100.00% | 8 |
+| `cBoostNode::boostStart` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360AF8`
 
@@ -17627,7 +17627,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360AF8()` | Matching | 100.00% | 8 |
+| `cBoostNode::boostEnd` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360B00`
 
@@ -17739,7 +17739,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360CF0()` | Matching | 100.00% | 8 |
+| `cEffectLink::fadeEffect` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360CF8`
 
@@ -17755,7 +17755,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360D00()` | Matching | 100.00% | 8 |
+| `cEffectModifier::update` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360D08`
 
@@ -17763,7 +17763,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360D08()` | Matching | 100.00% | 8 |
+| `cEffectModifier::render` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360D10`
 
@@ -17771,7 +17771,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360D10()` | Matching | 100.00% | 8 |
+| `cEffectModifier::signal(int, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360D18`
 
@@ -17831,7 +17831,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360DC8()` | Matching | 100.00% | 8 |
+| `cMoveNode::updateAnimState` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360DD0`
 
@@ -18119,7 +18119,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00361580()` | Matching | 100.00% | 8 |
+| `cFlexRailNode::updateMats` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361588`
 

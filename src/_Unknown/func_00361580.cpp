@@ -1,6 +1,7 @@
 #include "common.h"
+#include "object/flexrailnode.h"
 
-INCLUDE_ASM("_Unknown/func_00361580", func_00361580__Fv);
+INCLUDE_ASM("_Unknown/func_00361580", updateMats__13cFlexRailNode);
 #ifdef SKIP_ASM
-void func_00361580() {}
+void cFlexRailNode::updateMats() {}
 #endif

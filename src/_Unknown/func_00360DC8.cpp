@@ -1,6 +1,7 @@
 #include "common.h"
+#include "object/movenode.h"
 
-INCLUDE_ASM("_Unknown/func_00360DC8", func_00360DC8__Fv);
+INCLUDE_ASM("_Unknown/func_00360DC8", updateAnimState__9cMoveNode);
 #ifdef SKIP_ASM
-void func_00360DC8() {}
+void cMoveNode::updateAnimState() {}
 #endif
