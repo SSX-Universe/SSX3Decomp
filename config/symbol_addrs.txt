@@ -4894,6 +4894,7 @@ func_00260F80__8BuddyMan = 0x00260F80; //type:func
 func_00261008__8BuddyMan = 0x00261008; //type:func
 func_00261058__8BuddyMan = 0x00261058; //type:func
 func_00261070__8BuddyMan = 0x00261070; //type:func
+func_00261248__8BuddyManPCciT1N21 = 0x00261248; //type:func
 func_002613C8__8BuddyMan = 0x002613C8; //type:func
 func_00261408__8BuddyMan = 0x00261408; //type:func
 func_00261460__8BuddyMan = 0x00261460; //type:func

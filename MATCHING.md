@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,279 | 68.05% |
-| Partial | 338 | 2.24% |
-| Not started | 4,489 | 29.72% |
+| Matching | 10,281 | 68.06% |
+| Partial | 339 | 2.24% |
+| Not started | 4,486 | 29.70% |
 | **Total** | **15,106** | |
 
-Code matched: 1,890,048 of 3,333,236 bytes (56.70%).
+Code matched: 1,891,064 of 3,333,236 bytes (56.73%).
 
 ## Per-file summary
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
 | `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
-| `sound/ssxSFX` | 99 | 6 | 15 | 120 |
+| `sound/ssxSFX` | 99 | 7 | 14 | 120 |
 | `ai/rider` | 95 | 8 | 3 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
@@ -117,11 +117,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
+| `online/lobbyman` | 27 | 3 | 182 | 212 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `lib/spch/spchevnt` | 25 | 3 | 1 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
-| `online/lobbyman` | 25 | 3 | 184 | 212 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `realcore/file/cmn/stream` | 26 | 1 | 9 | 36 |
@@ -32871,7 +32871,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-25 matching, 3 partial, 184 not started (212 total)
+27 matching, 3 partial, 182 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32888,6 +32888,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::onaccountedited(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onlostaccountrequestsent(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onlostpasswordrequestsent(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
+| `LobbyMan::onRanklistRetrieved(LobbyApiMsgT *)` | Matching | 99.04% | 528 |
+| `LobbyMan::onaccountcreated(LobbyApiMsgT *)` | Matching | 98.32% | 488 |
 | `LobbyMan::func_0025D1B8(char const *)` | Matching | 98.06% | 288 |
 | `LobbyMan::onpersonaselected(LobbyApiMsgT *)` | Matching | 97.89% | 304 |
 | `LobbyMan::onuserlistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
@@ -35841,7 +35843,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-99 matching, 6 partial, 15 not started (120 total)
+99 matching, 7 partial, 14 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35907,6 +35909,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::RailGlideProgram(cRider *, int &, int &)` | Matching | 99.18% | 520 |
 | `cSSXAudio::SoftCarveProgram(cRider *, int &, int &)` | Matching | 99.18% | 520 |
 | `cSSXAudio::PlayHistoryExists(int, int)` | Matching | 99.17% | 480 |
+| `cSSXAudio::WorldSound(tInstanceRecord *, int)` | Partial | 98.90% | 1200 |
 | `cSSXAudio::CollisionSound(cRider const *, tInstanceRecord *, int)` | Partial | 98.88% | 360 |
 | `cSSXAudio::StopAllRiderSounds` | Matching | 98.86% | 368 |
 | `cSSXAudio::HandleGlide(cBankMonitorInstance *, float)` | Matching | 98.83% | 344 |

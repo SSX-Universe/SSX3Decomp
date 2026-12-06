@@ -57,6 +57,9 @@ public:
     // The instance, made and reconnected when needed (inline in retail; no name known).
     static BuddyMan* func_unknownInstance();
     bool func_00261460(); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
+    // Unnamed: connects to the buddy server the lobby named (onRanklistRetrieved passes the server, port, room
+    // name, an account text and the resource name).
+    void func_00261248(const char* server, int port, const char* unknown3, const char* unknown4, const char* resource);
     void func_002613C8(); // unnamed
     void func_00262690(const char* player, const char* message); // unnamed; sends a message
     void func_00263018(const char* player); // unnamed
@@ -101,7 +104,9 @@ public:
     /* 0x00 */ char Unknown00[0x40]; // text (func_00261058 empties the three buffers)
     /* 0x40 */ int Unknown40; // -1 until set
     /* 0x44 */ char Unknown44[0x20];
-    /* 0x64 */ char Unknown64[0x48];
+    /* 0x64 */ char Unknown64[0x40];
+    /* 0xA4 */ int UnknownA4; // the lobby's BUDDYMSGTIMEOUT value
+    /* 0xA8 */ char UnknownA8[0x4];
     // The received messages (func_00262938 counts them).
     /* 0xAC */ cPrivateMessage** mMessagesStart;
     /* 0xB0 */ cPrivateMessage** mMessagesFinish;

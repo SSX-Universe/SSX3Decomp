@@ -160,6 +160,26 @@ INCLUDE_ASM("online/lobbyman", func_0025B9C8__8LobbyManP18tUnknownNetAccount);
 INCLUDE_ASM("online/lobbyman", func_0025BC48__8LobbyMani);
 
 INCLUDE_ASM("online/lobbyman", onaccountcreated__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// The reply to an account creation: posts the success event, the "too young" event with the reply's AGE
+// field, or the error (a duplicate name first goes to func_0025BC48).
+void LobbyMan::onaccountcreated(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    int error = msg->Error;
+    if (error == 0) {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xCB));
+    } else if (error == 'tooy') {
+        int age = TagFieldGetNumber(TagFieldFind(msg->Data, "AGE"), 0);
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::AcctTooYoungEvent(age));
+    } else {
+        if (error == 'dupl') {
+            func_0025BC48(reinterpret_cast<int>(msg));
+        }
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025BF18__8LobbyManP18tUnknownNetAccount);
 
@@ -339,6 +359,29 @@ void LobbyMan::onNewsRetrieved(LobbyApiMsgT* msg)
 INCLUDE_ASM("online/lobbyman", func_0025E0C8__8LobbyMani);
 
 INCLUDE_ASM("online/lobbyman", onRanklistRetrieved__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// The lobby's news reply: 'new1' carries news text; 'new0' ends it, and the buddy server it names is
+// connected to if it isn't already.
+void LobbyMan::onRanklistRetrieved(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    if (msg->Error == 'new1') {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::NewsEvent(msg->Data));
+    } else if (msg->Error == 'new0') {
+        Unknown0C = 1;
+        if (!D_004A3328->func_00261460()) {
+            char server[256];
+            char resource[256];
+            TagFieldGetString(TagFieldFind(msg->Data, "BUDDYSERVERNAME"), server, 256, "");
+            int port = TagFieldGetNumber(TagFieldFind(msg->Data, "BUDDYPORT"), 13505);
+            TagFieldGetString(TagFieldFind(msg->Data, "BUDDYRESOURCE"), resource, 256, "SSX-PS2-2004");
+            D_004A3328->UnknownA4 = TagFieldGetNumber(TagFieldFind(msg->Data, "BUDDYMSGTIMEOUT"), 864000);
+            D_004A3328->func_00261248(server, port, Unknown80, Unknown4C, resource);
+        }
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x111));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025E348__8LobbyMani);
 
@@ -438,7 +481,7 @@ INCLUDE_ASM("online/lobbyman", func_00261070__8BuddyMan);
 
 INCLUDE_ASM("online/lobbyman", func_002610D0);
 
-INCLUDE_ASM("online/lobbyman", func_00261248);
+INCLUDE_ASM("online/lobbyman", func_00261248__8BuddyManPCciT1N21);
 
 INCLUDE_ASM("online/lobbyman", func_002613C8__8BuddyMan);
 

@@ -1581,3 +1581,7 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   and size; retail keeps the entry's instance, stop flag, mesh and the loop counter in s4, s5, s6, s7, ours in
   s6, s4, s7, s5. Tried: the counter as `for (i = 0; i < count; i++)` (best), counting down (98.62%),
   `while (count-- > 0)`, stepping by 5 over Used(), and the five locals declared before the loop.
+- `WorldSound__9cSSXAudioP15tInstanceRecordi` (sound/ssxSFX, 98.90%, equivalent, first written 2026-12-07): retail
+  loads the 80 of `OPTS_MapToMaxVol(80)` into v1 just before the store (which sits in the delay slot of the
+  play call); ours loads it into a3 right after GetClosestCamera returns, and a1/a2 swap around it. Tried: the
+  member written directly instead of through the inline, and the 80 in a local.

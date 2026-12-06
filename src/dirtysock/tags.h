@@ -16,6 +16,9 @@ int TagFieldGetFlags(const char* data, int defval);
 // Parses a dotted address ("a.b.c.d") into a packed value; returns defval when the field is missing.
 int TagFieldGetAddress(const char* data, int defval);
 
+// Copies a field value into buffer (at most buflen bytes), or defval when the field is missing.
+int TagFieldGetString(const char* data, char* buffer, int buflen, const char* defval);
+
 // Returns the value text of the named field, or null.
 const char* TagFieldFind(const char* record, const char* name);
 

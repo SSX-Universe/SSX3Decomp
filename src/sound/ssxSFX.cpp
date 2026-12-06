@@ -1204,6 +1204,54 @@ void func_00297498() {}
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", WorldSound__9cSSXAudioP15tInstanceRecordi);
+#ifdef SKIP_ASM
+// Plays a world object's sound at the object, unless it played in the last moments. The sound number picks
+// the bank: under 100 bank 2, 100-149 bank 8, 150-199 bank 9, the rest bank 4.
+// 98.90%: same behaviour; the 80 of OPTS_MapToMaxVol is loaded three instructions early (problematic_functions.md).
+void cSSXAudio::WorldSound(tInstanceRecord* inst, int sound)
+{
+    if (sound == 0) {
+        return;
+    }
+    if (sound == 102) {
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        if (race->getLocation()->locationID == 0) {
+            return;
+        }
+    }
+    if (Unknown62A8 >= 0) {
+        return;
+    }
+    if (PlayHistoryExists(reinterpret_cast<int>(inst), 0)) {
+        return;
+    }
+    t4Vector pos = inst->m_fmTransform.getOffset();
+    int bank = 2;
+    int patch;
+    if (sound < 100) {
+        patch = sound;
+    } else if (sound < 150) {
+        patch = sound - 100;
+        bank = 8;
+    } else if (sound < 200) {
+        patch = sound - 150;
+        bank = 9;
+    } else {
+        patch = sound - 200;
+        bank = 4;
+    }
+    static_cast<cBankSys*>(this)->SFX_Begin(bank, patch);
+    GetStreamSys()->OPTS_Vol(127);
+    GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
+    GetStreamSys()->OPTS_Position(&pos);
+    GetStreamSys()->OPTS_StaticPos();
+    GetStreamSys()->OPTS_Radius(300.0f, -1.0f);
+    GetStreamSys()->OPTS_Viewport(GetClosestCamera(&pos));
+    GetStreamSys()->OPTS_MapToMaxVol(80);
+    int handle = func_002906B8();
+    PlayHistoryAdd(reinterpret_cast<int>(inst), handle, GetStreamSys()->mCounter + 50, 0, 0);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", AttachSound__9cSSXAudioP15tInstanceRecordii);
 
