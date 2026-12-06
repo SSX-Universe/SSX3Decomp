@@ -101,7 +101,9 @@ Done so far (2026-12-06): main/gamemode, intersect/tree, object/effectmodifier, 
 render/particle, be/belibrary (kHighScoresDefault), be/beintscore, fe/feboltfilemanager,
 animation/rideranimbase (AnimPlayAttr), online/sharedloginman (the callback table and the save icon, kept as
 bytes in `sharedloginicon.inc`), main/sectionman, and be/belibrary's whole database block (0x0043D950 to
-0x00440F00: sixteen tables, including the ones be/beintnewrace, be/beintecon and be/beintscore read).
+0x00440F00: sixteen tables, including the ones be/beintnewrace, be/beintecon and be/beintscore read),
+ai/ridermetrix (special trick and monster trick tables), fe/fefullkeyboard, shape/cmn/shpdepth and
+render/bxps2tex (its GS packet).
 
 Two sources of names worth knowing: the retail game animation name table (`D_0048CFC0` in
 animation/gameanimmap) gave every `tGameAnimDataID` its name, and the order of the PSP's `cBELibrary` tables in
@@ -114,6 +116,16 @@ What blocks the larger pieces (they need the types worked out, not tooling):
 - **render/ps2graphicsman** (1,424): the eight `tDisplayMode` entries end at 0x0044B960; the 96 zero bytes after
   them and `D_0044B9C0` (16 bytes, used by `cPS2GraphicsMan::func_00382760`) have no type yet.
 - **ai/control/prewindcontrol** (368): two `tAIAnimID` tables; the enum has 4 of its ~440 names.
+- **Function-local statics** (viewer/viewer's ten argument type tables, the `sTypes` arrays of the wscript
+  `Make*Func`/`Add*Func` builders, luno/lunovm's piece): the compiler emits them with their function, so they
+  move only when that function is linked from C++.
+- **Toggle statics in `.sdata`** (cRenderToggles, cBoardTrail, cScreenTint at 0x004A44D0; cSplashToggles at
+  0x004A424C; cDepthFog, cDetailSystem, cLightGlow, cPowerUpFXToggles, cSnowfallToggles, cShadow, cTube,
+  cPathArrow): every variable is named and typed (ints and floats), but the classes have no placed functions,
+  so the file that defines each run isn't known. Class runs follow each other at 4-byte boundaries, so several
+  classes share one file. Place their functions first (PSP source table), then the runs can move.
+- **ai/ridermetrix**: the 1,096 bytes before its piece (`_Unknown/gGenTrickName`, 15 tables) are trick name
+  pointer tables.
 - Pointer tables to strings (fe/festaterewards, fe/ovstatepause, fe/festateruleselect, main/loadscreens...):
   their strings are `INCLUDE_RODATA` constants; they move when the unit's functions do.
 

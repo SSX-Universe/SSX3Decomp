@@ -5158,7 +5158,7 @@ segments:
       - [0x34bfd0, data, _Unknown/func_0034CF98]
       - [0x34bff0, data]
       - [0x34c080, data, _Unknown/func_00364CD0]
-      - [0x34c200, data, render/bxps2tex]
+      - [0x34c200, .data, render/bxps2tex]
       - [0x34c420, .data, render/particle]
       - [0x34c430, data, _Unknown/func_00371940]
       - [0x34c440, data, render/ps2graphicsman]
