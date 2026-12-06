@@ -9,6 +9,7 @@
 #include "be/beintnewrace.h"
 #include "be/berules.h"
 #include "main/ssxapp.h"
+#include "network/commsystem.h"
 
 // Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
 extern int D_004A2F18[];
@@ -105,6 +106,113 @@ void LobbyMan::onranklistupdate(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", onchatmsg__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// A chat message from the lobby (N is the sender, T the text). 'chat' and 'cast' lines go to func_0025AB40 (a
+// blocked sender's chat is dropped; a broadcast gets a "*broadcast* " prefix). A 'priv' line with the right
+// flags is a command between two players: "challenge" with the challenge's settings, "lockChal", "decline",
+// "abortChal", "ignore" or "badversion".
+void LobbyMan::onchatmsg(LobbyApiMsgT* msg)
+{
+    char name[256];
+    char text[256];
+    TagFieldGetString(TagFieldFind(msg->Data, "N"), name, 256, "");
+    func_00259310(TagFieldFind(msg->Data, "T"), text, 256, "");
+    switch (msg->Kind) {
+    case 'priv':
+        if (msg->Error & 0x200000) {
+            break;
+        }
+        if (msg->Error & 0x40000000) {
+            char command[256];
+            char signature[64];
+            int value0;
+            int value1;
+            int value2;
+            int value3;
+            int value4;
+            int value5;
+            int value6;
+            int value7;
+            int value8;
+            int value9;
+            int value10;
+            int value11;
+            sscanf(text, "%s %d %d %d %d %d %d %d %d %s %d %d %d %d", command, &value0, &value1, &value2, &value3,
+                   &value4, &value5, &value6, &value7, signature, &value8, &value9, &value10, &value11);
+            if (strcmp(command, "challenge") == 0) {
+                if (strcmp(signature, cCommSystem::mCommSystem->getSignature()) != 0) {
+                    func_0025FB80(name, "badversion");
+                } else if (BuddyMan::func_unknownInstance()->func_002623B0(name)) {
+                    func_0025FB80(name, "ignore");
+                } else if (Unknown00 == 0x16 && strcmp(Unknown98, name) == 0) {
+                    func_0025F628(1, 1);
+                } else {
+                    BuddyMan::func_unknownInstance()->func_00262AF0(name, value0, value1, value2, value3 != 0,
+                                                                    value4 != 0, value5 != 0, value6, value7 != 0,
+                                                                    text, value8, value9, value10, value11);
+                }
+            } else if (strcmp(command, "lockChal") == 0) {
+                if (Unknown00 == 0x16 && strcmp(Unknown98, name) == 0) {
+                    func_0025FA48(name);
+                } else if (Unknown00 == 0x17) {
+                    func_0025FAD0(name);
+                } else {
+                    func_0025FB80(name, "abortChal");
+                }
+            } else if (strcmp(command, "decline") == 0) {
+                if (Unknown00 == 0x16) {
+                    Unknown00 = 1;
+                }
+                mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xED));
+            } else if (strcmp(command, "abortChal") == 0) {
+                if (BuddyMan::func_unknownInstance()->func_00263128(name)) {
+                    BuddyMan::func_unknownInstance()->func_00263018(name);
+                }
+                bool same = strcasecmp(Unknown98, name) == 0;
+                bool post = false;
+                if (Unknown00 == 0x18) {
+                    if (same) {
+                        func_0025F858();
+                        post = true;
+                    }
+                } else if (Unknown00 == 0x16 || Unknown00 == 0x17) {
+                    if (same) {
+                        Unknown00 = 1;
+                        post = true;
+                    }
+                } else {
+                    post = true;
+                }
+                if (post) {
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xEE));
+                }
+            } else if (strcmp(command, "ignore") == 0) {
+                if (Unknown00 == 0x16) {
+                    Unknown00 = 1;
+                }
+                mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xF0));
+            } else if (strcmp(command, "badversion") == 0) {
+                if (Unknown00 == 0x16) {
+                    Unknown00 = 1;
+                }
+                mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xF2));
+            }
+        }
+        break;
+    case 'chat':
+        if (!BuddyMan::func_unknownInstance()->func_002623B0(name)) {
+            func_0025AB40(name, text);
+        }
+        break;
+    case 'cast':
+    {
+        cBXString line = cBXString("*broadcast* ") + text;
+        func_0025AB40(name, line);
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onplaymsg__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -205,7 +313,7 @@ INCLUDE_ASM("online/lobbyman", func_0025AA98__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025AAE0__8LobbyManPCc);
 
-INCLUDE_ASM("online/lobbyman", func_0025AB40__8LobbyManii);
+INCLUDE_ASM("online/lobbyman", func_0025AB40__8LobbyManPCcT1);
 
 INCLUDE_ASM("online/lobbyman", func_0025AC50__8LobbyMan);
 
@@ -791,13 +899,13 @@ INCLUDE_ASM("online/lobbyman", func_0025F858__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025F8A0);
 
-INCLUDE_ASM("online/lobbyman", func_0025FA48__8LobbyMani);
+INCLUDE_ASM("online/lobbyman", func_0025FA48__8LobbyManPCc);
 
-INCLUDE_ASM("online/lobbyman", func_0025FAD0__8LobbyMani);
+INCLUDE_ASM("online/lobbyman", func_0025FAD0__8LobbyManPCc);
 
 INCLUDE_ASM("online/lobbyman", func_0025FB58__8LobbyManPCci);
 
-INCLUDE_ASM("online/lobbyman", func_0025FB80);
+INCLUDE_ASM("online/lobbyman", func_0025FB80__8LobbyManPCcT1);
 
 INCLUDE_ASM("online/lobbyman", func_0025FC20__Fv);
 #ifdef SKIP_ASM
@@ -1068,7 +1176,7 @@ INCLUDE_ASM("online/lobbyman", func_00262A38__8BuddyManPCc);
 
 INCLUDE_ASM("online/lobbyman", func_00262AB0);
 
-INCLUDE_ASM("online/lobbyman", func_00262AF0);
+INCLUDE_ASM("online/lobbyman", func_00262AF0__8BuddyManPCciiibN25iT5T1iiii);
 
 INCLUDE_ASM("online/lobbyman", func_00262E20);
 

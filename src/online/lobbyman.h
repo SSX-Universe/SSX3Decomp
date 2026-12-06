@@ -89,6 +89,10 @@ public:
     cPrivateMessage* func_00263630(int index); // the message at index, or 0
     void func_002635A8(int index);             // deletes the message at index
     void func_unknownDropMessageFrom(const char* name); // inline in onReceiveMessage
+    // Unnamed: takes a received challenge: the challenger, the twelve numbers of the "challenge" message (four of
+    // them as flags) and the message text.
+    void func_00262AF0(const char* player, int value0, int value1, int value2, bool flag3, bool flag4, bool flag5,
+                       int value6, bool flag7, const char* text, int value8, int value9, int value10, int value11);
     void onBuddySend(BuddyApiMsgT* msg);
     void onconnect(BuddyApiMsgT* msg);
     void onrosterupdate(BuddyApiMsgT* msg);
@@ -212,10 +216,11 @@ public:
     cBXString func_00260E50(int error);
     void func_0025A650();
     void func_0025E420(int unknown0, int unknown1, int unknown2);
-    void func_0025FA48(int unknown0);
-    void func_0025FAD0(int unknown0);
+    void func_0025FA48(const char* player); // unnamed; a "lockChal" from the challenged player in state 0x16
+    void func_0025FAD0(const char* player); // unnamed; a "lockChal" in state 0x17
     void func_0025F858();
-    void func_0025AB40(int unknown0, int unknown1);
+    void func_0025AB40(const char* player, const char* text); // unnamed; takes a chat line
+    void func_0025FB80(const char* player, const char* reply); // unnamed; answers a private message ("ignore", "abortChal", "badversion")
     void func_00259628(int unknown);
     void func_0025DD08(const char* player, int unknown); // unnamed
     void func_0025DF00(const char* player); // unnamed; reports the player
