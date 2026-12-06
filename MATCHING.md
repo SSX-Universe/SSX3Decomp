@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,422 | 68.99% |
-| Partial | 345 | 2.28% |
-| Not started | 4,339 | 28.72% |
+| Matching | 10,426 | 69.02% |
+| Partial | 347 | 2.30% |
+| Not started | 4,333 | 28.68% |
 | **Total** | **15,106** | |
 
-Code matched: 1,919,032 of 3,333,236 bytes (57.57%).
+Code matched: 1,919,424 of 3,333,236 bytes (57.58%).
 
 ## Per-file summary
 
@@ -339,6 +339,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spring` | 5 | 1 | 0 | 6 |
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
 | `path/basepath` | 6 | 0 | 0 | 6 |
+| `render/bxps2ds` | 4 | 2 | 9 | 15 |
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
@@ -33111,7 +33112,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxps2ds`
 
-0 matching, 0 partial, 15 not started (15 total)
+4 matching, 2 partial, 9 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownGSPacket::func_00362448` | Matching | 100.00% | 48 |
+| `tUnknownGSPacket::func_003625C0(int, int)` | Matching | 100.00% | 160 |
+| `tUnknownGSPacket::func_00362660(int, int, int, int)` | Matching | 100.00% | 120 |
+| `tUnknownDMAChainer::func_00362978(unsigned int, unsigned int)` | Matching | 100.00% | 64 |
+| `tUnknownGSPacket::func_003626D8(int, int, int, int)` | Partial | 92.79% | 208 |
+| `tUnknownGSPacket::func_003623D8(int, int, int, int)` | Partial | 79.29% | 112 |
 
 ### `render/bxps2intc`
 

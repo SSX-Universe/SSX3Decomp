@@ -1637,3 +1637,20 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   the epilogue); ours merges the two `return 0` paths into one `beqz`.
 - **Tried (4):** if/return for both tests; a ternary on the list; two early returns reading the array twice; a
   local list pointer with a ternary.
+
+## render/bxps2ds: tUnknownGSPacket::func_003623D8 (79.29%)
+
+- **Symbol:** `func_003623D8__16tUnknownGSPacketiiii`. Same behaviour: writes x | (x+w-1)<<16 | y<<32 | (y+h-1)<<48
+  to SCISSOR_1 (0x40) and SCISSOR_2 (0x41) and advances the packet by two entries.
+- **Differs:** retail builds x-1+w and y-1+h in v0/v1 and keeps the value in v0; ours reuses the argument
+  registers a2/t0 for the sums, which also shifts the registers of the stores.
+- **Tried (3):** `x - 1 + w` inline; `w - 1 + x` inline (first two instructions then match); the sums in int
+  locals in both orders.
+
+## render/bxps2ds: tUnknownGSPacket::func_003626D8 (92.79%)
+
+- **Symbol:** `func_003626D8__16tUnknownGSPacketiiii`. Same behaviour: TEST_1/2 = 1 | atst<<1 | aref<<4 |
+  1<<12 | 1<<16 | ztst<<17, with atst 2, 6 or 1 and ztst 3, 2 or 1 from the two mode arguments.
+- **Differs:** only the depth-test selection: retail branches (`beqzl a1` setting 3) where ours uses `movz`.
+- **Tried (3):** switch with default; `case 2: default:`; an int initialised to 1 with cases 0, 1 and an empty
+  case 2 (the current, closest version).
