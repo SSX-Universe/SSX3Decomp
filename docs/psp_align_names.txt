@@ -1,7 +1,4 @@
-# PS2 functions named from the PSP map by order (scripts/psp_align_names.py): 4
+# PS2 functions named from the PSP map by order (scripts/psp_align_names.py): 1
 # address  old name  ->  new name   (PS2 size / PSP size)   between anchors
 
-0x0029E438 func_0029E438 -> HandleAvalanche__9cSSXAudioP20cBankMonitorInstancef   (0x68/0x174)   cSSXAudio::HandleAvalanche(cBankMonitorInstance *, float)   [Avalanche__9cSSXAudiob .. AvalancheGroundHit__9cSSXAudioRC8t4Vector]
-0x0029E4A0 func_0029E4A0 -> GetAvalancheVolume__9cSSXAudioP24tAvalanchePositionalData   (0xc0/0x154)   cSSXAudio::GetAvalancheVolume(tAvalanchePositionalData *)   [Avalanche__9cSSXAudiob .. AvalancheGroundHit__9cSSXAudioRC8t4Vector]
-0x002FD250 func_002FD250 -> AddRollerFunc__FiPQ24luno9cLunoCArg   (0x1d0/0x2bc)   AddRollerFunc(int, luno::cLunoCArg *)   [MakeMeshAnimFunc__FiPQ24luno9cLunoCArg .. MakeParticleFunc__FiPQ24luno9cLunoCArg]
-0x003149D0 func_003149D0 -> purge__11cMdfArchive   (0x44/0x4c)   cMdfArchive::purge(void)   [_$_11cMdfArchive .. attachArchive__11cMdfArchivePv]
+0x001547E0 func_001547E0__Fv -> remStreamData__19cBEMissionInterfaceUi   (0x8/0x14)   cBEMissionInterface::remStreamData(unsigned int)   [addStreamData__19cBEMissionInterfaceUiP16tBEMissionInfoDBi .. writeToReplayFrame__19cBEMissionInterfaceP15cReplayFramePtr]

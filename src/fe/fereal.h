@@ -23,7 +23,7 @@ struct tUnknownConnMan {
     char Unknown0[0xC];
 };
 // The game connection manager, embedded in cRealFE. Size 0x18; only what decompiled code uses is declared.
-// Its vtable (D_004810B0) holds only the destructor, so its vptr follows the data, at 0x14.
+// Its vtable (_vt$12cGameConnMan) holds only the destructor, so its vptr follows the data, at 0x14.
 class cGameConnMan {
 public:
     cGameConnMan();

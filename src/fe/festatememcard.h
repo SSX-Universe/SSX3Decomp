@@ -4,7 +4,7 @@
 #include "common.h"
 #include "fe/fememcard.h"
 
-// The state of vtable D_0046B570, a cFEMemCard. The class has no known symbols; the name is a placeholder.
+// The front end's memory card state, a cFEMemCard. Named after its vtable's owner; the PSP has no such class.
 class cFEStateMemCard : public cFEMemCard {
 public:
     cFEStateMemCard(cUIEngine* engine); // allocated as "cFEStateMemCard" (cStartScreen::load)

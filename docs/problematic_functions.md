@@ -1513,3 +1513,29 @@ Retail loads 1 into s3 before `purge()`, copies it to s2 after the call, then cl
 is 0 and s3 with `movn` when bSoundOn is set. Tried the two flags as locals starting at 1 (int and bool) declared
 before the call, after it, one on each side, chained (`a = b = 1`) and one copied from the other, with both orders
 of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `movn s0, s2, v0` (91.7%).
+
+## Attempts, 2026-12-06 (second round)
+
+- `func_0028F108__9cSSXAudioP6cRider` (sound/ssxmusic, 76.79%): retail copies the level to v1, loads 0 into a0 in
+  the branch's delay slot, and in the taken path sets v0 to 1 and stores a0 to Unknown628C; the other path returns
+  the level left in v0. Tried: an int level with early returns on either side, a result local starting at 0 or at
+  the level, and storing the result local before setting it to 1 (best 70.36%, right size, `sw zero`).
+- `func_002562D0__16tUnknownDNASAuth` (online/dnasman, 97.74%): retail reads the 8-byte key straight off gp
+  (`ldl -0x211(gp)`), ours takes its address first. Tried memcpy over the struct and over its bytes,
+  `__builtin_memcpy`, a const reference, a local copy and a 64-bit load: same or worse.
+- `activate__11cSectionMan13eBELocationID15eSectionManMode` (98.23%): retail tests the sky section with
+  `xori v0, s6, 0x31; beqz`. Tried `!(sky == 49)`, bool locals (these spill, 92.93%), `sky ^ 49`, `sky - 49`, enum
+  and unsigned casts.
+- `func_001A89B0__11cFEStateNetP8cUIState` (94.42%): only where the copy of `state` to a2 is scheduled. Tried a
+  result local, clearing the parameter instead of returning 0, nested ifs, an early return, one hash local and a
+  switch.
+- `GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi` (88.39%): retail keeps the walking record
+  pointer in a4 and copies it to a0 for each pass (a0 is then reused for reservedPlayerID). Tried: indexing
+  `mEntityDatabase[i]`, a second pointer copied at the top with the increment at the bottom or in the for header,
+  `record = next++` (93.18%, right size, but the increment lands at the top), locals for the entity and the
+  reserved id, and a while loop.
+- `isBoxValid__10cWorldViewRC9tBoundBox` (93.21%): retail reloads the global hull index and loads the cache
+  pointer in the call's delay slot. Dropping the `cache` local, nesting the two tests or indexing `mp_Section[0]`
+  gives 90.06%.
+- `func_001AF098__22cFEStateChallengePopupb` (94.50%): also tried a list-box local, the test inverted, early
+  returns and a reference to the count.

@@ -7,7 +7,7 @@
 
 INCLUDE_ASM("fe/festatelegal", __13cFEStateLegalP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
-cFEStateLegal::cFEStateLegal(cUIEngine* engine, cUIState* parentState) : cFEState(engine, parentState)
+cFEStateLegal::cFEStateLegal(cUIEngine* engine, cUIState* parentState) : cUIState(engine, parentState)
 {
     mDisplayTicks = 0;
 }

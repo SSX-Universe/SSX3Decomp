@@ -1,22 +1,4 @@
-# File placement plan (scripts/propose_splits.py): 7 of 3605 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 0 of 3598 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
-
-gap between main/crowdman2d and main/gamerender:
-    0x00229F30 func_00229F30                                                main/gamerender  callers
-    0x00229F80 func_00229F80__Fv                                            main/gamerender  callers
-    0x00229F88 func_00229F88                                                main/gamerender  between
-
-gap between scripter/scriptobjevent and scripter/scriptobjcammgr:
-    0x00281000 func_00281000                                                scripter/scriptobjevent  callers
-
-gap between intersect/aifwddiff and intersect/bxtree:
-    0x00327C68 func_00327C68                                                intersect/aifwddiff  callers
-
-gap between object/instancenode and object/keyframeanim:
-    0x00351330 __10cAnimFramePC11tAnimRecordf                               object/keyframeanim  class
-
-gap between ui/uigroup and ui/uiicon:
-    0x00398998 func_00398998                                                -  
-    0x00398A60 func_00398A60                                                ui/uiicon  callers
 

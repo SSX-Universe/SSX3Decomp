@@ -2,10 +2,10 @@
 #define FE_FESTATELEGAL_H
 
 #include "common.h"
-#include "fe/festate.h"
+#include "ui/uistate.h"
 
 // The legal screen (PSP names). Only the members used by decompiled code are declared.
-class cFEStateLegal : public cFEState {
+class cFEStateLegal : public cUIState {
 public:
     cFEStateLegal(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateLegal();

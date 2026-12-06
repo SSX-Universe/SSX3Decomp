@@ -44,9 +44,9 @@ INCLUDE_RODATA("intersect/worldsphtree", D_0048E560);
 
 INCLUDE_RODATA("intersect/worldsphtree", D_0048E578);
 
-INCLUDE_RODATA("intersect/worldsphtree", D_0048E590);
+INCLUDE_RODATA("intersect/worldsphtree", _vt$11cWorldRider);
 
-INCLUDE_RODATA("intersect/worldsphtree", D_0048E5F0);
+INCLUDE_RODATA("intersect/worldsphtree", _vt$13cWorldSphTree);
 
 INCLUDE_ASM("intersect/worldsphtree", IsInBoxTransformed__C13cWorldSphTreeRC8t3VectorT1);
 #ifdef SKIP_ASM
