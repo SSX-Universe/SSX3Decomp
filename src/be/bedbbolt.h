@@ -122,7 +122,7 @@ public:
     /* 0x374 */ int Unknown374[30];
     /* 0x3EC */ int Unknown3EC[30]; // counts and first indices in Unknown010
     /* 0x464 */ int Unknown464[30];
-    /* 0x4DC */ short* Unknown4DC[30]; // by bolt ID: the bolt's index
+    /* 0x4DC */ short* PathEventsCur[30]; // by bolt ID: the bolt's index
 };
 
 // The tables' file name, "data/char/boltps2.dat" (small data; unnamed).

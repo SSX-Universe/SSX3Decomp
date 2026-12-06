@@ -77,13 +77,13 @@ void cUnknownBoltDB::func_0014C068()
         table += D_004A11E8;
     }
     for (int i = 0; i < 30; i++) {
-        Unknown4DC[i] = table;
+        PathEventsCur[i] = table;
         int count = D_004A11E8;
         table += count;
-        MEM_fill(Unknown4DC[i], 0, count * sizeof(short));
+        MEM_fill(PathEventsCur[i], 0, count * sizeof(short));
     }
     for (int i = 0; i < mTotalNumCharBolts; i++) {
-        Unknown4DC[mpCharBolts[i].CharID][mpCharBolts[i].BoltID] = i;
+        PathEventsCur[mpCharBolts[i].CharID][mpCharBolts[i].BoltID] = i;
     }
     for (int i = 0; i < 30; i++) {
         MEM_fill(Unknown194[i], 0, D_004A11E8 * sizeof(short));
@@ -326,7 +326,7 @@ void cUnknownBoltDB::func_0014D240()
     MEM_fill(Unknown374, 0, sizeof(Unknown374));
     MEM_fill(Unknown3EC, 0, sizeof(Unknown3EC));
     MEM_fill(Unknown464, 0, sizeof(Unknown464));
-    MEM_fill(Unknown4DC, 0, sizeof(Unknown4DC));
+    MEM_fill(PathEventsCur, 0, sizeof(PathEventsCur));
     if (Unknown018) {
         delete[] Unknown018;
     }
@@ -364,7 +364,7 @@ INCLUDE_ASM("be/bedbbolt", func_0014D448__14cUnknownBoltDBii);
 #ifdef SKIP_ASM
 int cUnknownBoltDB::func_0014D448(int charID, int boltID)
 {
-    if (Unknown4DC[charID] == 0) {
+    if (PathEventsCur[charID] == 0) {
         int i = Unknown0A4[charID];
         int end = i + mNumCharBolts[charID];
         tUnknownCharBolt* bolt = &mpCharBolts[i];
@@ -375,7 +375,7 @@ int cUnknownBoltDB::func_0014D448(int charID, int boltID)
         }
         return -1;
     }
-    return Unknown4DC[charID][boltID];
+    return PathEventsCur[charID][boltID];
 }
 #endif
 

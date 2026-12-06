@@ -264,7 +264,7 @@ public:
     /* 0x5920 */ t4Vector Unknown5920;
     /* 0x5930 */ t4Matrix Unknown5930[2]; // Unknown6AF0 saved by func_00386688
     /* 0x59B0 */ tUnknownScissor Unknown59B0[2]; // Scissor saved by func_00386688
-    /* 0x59C0 */ int Unknown59C0; // the number of saved entries
+    /* 0x59C0 */ int NumPathEventsCur0; // the number of saved entries
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;

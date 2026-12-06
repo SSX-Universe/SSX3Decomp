@@ -528,7 +528,7 @@ void cRider::initAlways()
     StartTick = SSXApp->getGame()->getAI()->AITick;
     FinishTick = 0;
     PenaltyTick = 0;
-    Unknown59C = 0;
+    NumPathEventsCur = 0;
     SpeedBoostSec = 0.0f;
     TrickBoostSec = 0.0f;
     Unknown5A0 = 0;

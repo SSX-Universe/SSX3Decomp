@@ -346,8 +346,8 @@ public:
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
     /* 0x4D4 */ float MinDistanceLeft; // PSP 0x10E4
     /* 0x4D8 */ float TotalPathDistance;
-    /* 0x4DC */ tPathEventNode Unknown4DC[12]; // the track path events checkTrackPathEvents found (count in Unknown59C)
-    /* 0x59C */ int Unknown59C; // how many of Unknown4DC are set; 0x59C-0x5A8 are cleared by initAlways
+    /* 0x4DC */ tPathEventNode PathEventsCur[12]; // the track path events checkTrackPathEvents found (count in NumPathEventsCur)
+    /* 0x59C */ int NumPathEventsCur; // how many of PathEventsCur are set; 0x59C-0x5A8 are cleared by initAlways
     /* 0x5A0 */ int Unknown5A0; // also cleared by updateTerminalVelocity on the ground
     /* 0x5A4 */ int Unknown5A4;
     /* 0x5A8 */ int Unknown5A8;
@@ -402,6 +402,8 @@ public:
     void updateTestSurface(); // empty on the PS2
     void updateTrackPath();
     void updateAIPath();
+    void checkTrackPathSwitch(bool mustSwitch); // PSP name
+    void checkAIPathSwitch(bool mustSwitch); // PSP name
     void updateSplit10();
     bool updateFinishTest();
     void initPath(bool unknown);

@@ -1356,7 +1356,7 @@ void cPS2GraphicsMan::func_00386688(int index)
 {
     Unknown5930[index] = Unknown6AF0;
     Unknown59B0[index] = Scissor;
-    Unknown59C0 = index + 1;
+    NumPathEventsCur0 = index + 1;
 }
 #endif
 

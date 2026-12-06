@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,223 | 67.68% |
+| Matching | 10,228 | 67.71% |
 | Partial | 331 | 2.19% |
-| Not started | 4,552 | 30.13% |
+| Not started | 4,547 | 30.10% |
 | **Total** | **15,106** | |
 
-Code matched: 1,848,840 of 3,333,236 bytes (55.47%).
+Code matched: 1,851,976 of 3,333,236 bytes (55.56%).
 
 ## Per-file summary
 
@@ -212,6 +212,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `visualfx/lensfx` | 9 | 4 | 1 | 14 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
+| `ai/riderpath` | 12 | 0 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
 | `be/beintsavefile` | 11 | 1 | 0 | 12 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
@@ -301,7 +302,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 5 | 2 | 0 | 7 |
-| `ai/riderpath` | 7 | 0 | 5 | 12 |
 | `be/beintaggression` | 7 | 0 | 0 | 7 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
@@ -27671,7 +27671,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/riderpath`
 
-7 matching, 0 partial, 5 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27680,6 +27680,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::checkTrackPathEvents(float &, float &, t4Vector &)` | Matching | 100.00% | 376 |
 | `cRider::getDistanceLeft(void) const` | Matching | 100.00% | 8 |
 | `cRider::getTotalPathDistance(void) const` | Matching | 100.00% | 8 |
+| `cRider::checkAIPathSwitch(bool)` | Matching | 99.99% | 776 |
+| `cRider::updateAIPath` | Matching | 99.96% | 560 |
+| `cRider::updateTrackPath` | Matching | 99.79% | 592 |
+| `cRider::checkTrackPathSwitch(bool)` | Matching | 99.34% | 608 |
+| `cRider::switchToResetPath` | Matching | 99.33% | 600 |
 | `cRider::initPath(bool)` | Matching | 99.09% | 440 |
 | `cRider::setAimTarget(bool)` | Matching | 75.00% | 16 |
 
