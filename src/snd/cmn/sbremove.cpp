@@ -24,7 +24,7 @@ int SNDbankremove(int bank)
         }
         return 0;
     }
-    if (func_003B64D8(bank) != 0) {
+    if (SNDBANKI_valid(bank) != 0) {
         return -8;
     }
     SNDSYS_entercritical();

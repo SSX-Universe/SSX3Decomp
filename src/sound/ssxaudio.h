@@ -222,7 +222,7 @@ public:
     void BeginRiderSound(cRider* rider);
     int Surface(cRider* rider);
     // Unnamed: the bank of a surface's board sounds, 16 for surfaces 0 to 3 and 1 for the others.
-    int func_002917B8(int surface);
+    int GetBoardBank(int surface);
     void BeginChatter(cRider* rider);
     void BeginGlide(cRider* rider, int surface);
     void BeginCarve(cRider* rider, int surface);

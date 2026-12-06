@@ -822,3 +822,6 @@ int cBENewPlayerInterface::getDifficultyLevel(bool race) const
 }
 #endif
 
+INCLUDE_ASM("be/beintplayer", func_00147D20__21cBENewPlayerInterfacei);
+
+INCLUDE_ASM("be/beintplayer", func_00147E18__21cBENewPlayerInterfacei);

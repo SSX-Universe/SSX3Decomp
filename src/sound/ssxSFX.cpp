@@ -147,9 +147,9 @@ int cSSXAudio::Surface(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_002917B8__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxSFX", GetBoardBank__9cSSXAudioi);
 #ifdef SKIP_ASM
-int cSSXAudio::func_002917B8(int surface)
+int cSSXAudio::GetBoardBank(int surface)
 {
     if (surface > 3) {
         return 1;
@@ -172,7 +172,7 @@ void cSSXAudio::BeginChatter(cRider* rider)
         if (cBENewRaceInterface::newRace.cGamePath == 2) {
             twoPlayer = ReplayMode() == 0;
         }
-        static_cast<cBankSys*>(this)->SFX_Begin(func_002917B8(0), 0);
+        static_cast<cBankSys*>(this)->SFX_Begin(GetBoardBank(0), 0);
         GetStreamSys()->OPTS_Vol(0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);
@@ -206,7 +206,7 @@ void cSSXAudio::BeginGlide(cRider* rider, int surface)
         if (cBENewRaceInterface::newRace.cGamePath == 2) {
             twoPlayer = ReplayMode() == 0;
         }
-        static_cast<cBankSys*>(this)->SFX_Begin(func_002917B8(surface), surface * 8 + 4);
+        static_cast<cBankSys*>(this)->SFX_Begin(GetBoardBank(surface), surface * 8 + 4);
         GetStreamSys()->OPTS_Vol(0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);
@@ -221,7 +221,7 @@ void cSSXAudio::BeginGlide(cRider* rider, int surface)
         }
         func_002906B8();
     } else {
-        static_cast<cBankSys*>(this)->SFX_Begin(func_002917B8(surface), surface * 8 + 6);
+        static_cast<cBankSys*>(this)->SFX_Begin(GetBoardBank(surface), surface * 8 + 6);
         GetStreamSys()->OPTS_Vol(0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);
@@ -248,7 +248,7 @@ void cSSXAudio::BeginCarve(cRider* rider, int surface)
         if (cBENewRaceInterface::newRace.cGamePath == 2) {
             twoPlayer = ReplayMode() == 0;
         }
-        static_cast<cBankSys*>(this)->SFX_Begin(func_002917B8(surface), surface * 8 + 3);
+        static_cast<cBankSys*>(this)->SFX_Begin(GetBoardBank(surface), surface * 8 + 3);
         GetStreamSys()->OPTS_Vol(0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
         GetStreamSys()->OPTS_Position(&rider->Orientation.P);

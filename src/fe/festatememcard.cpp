@@ -224,7 +224,7 @@ void cFEStateMemCard::callbackConfirmNoFreeBlocks()
 }
 #endif
 
-INCLUDE_ASM("fe/festatememcard", func_001874E8);
+INCLUDE_ASM("fe/festatememcard", updateDone__15cFEStateMemCard);
 
 INCLUDE_ASM("fe/festatememcard", onPopupEvent__15cFEStateMemCardP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -266,7 +266,7 @@ void cFEStateMemCard::onPopupEvent(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatememcard", func_001876A8);
+INCLUDE_ASM("fe/festatememcard", displayStatus__15cFEStateMemCard);
 
 INCLUDE_ASM("fe/festatememcard", func_001877B0__15cFEStateMemCard);
 

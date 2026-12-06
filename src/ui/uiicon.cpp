@@ -4,6 +4,8 @@
 #include "ui/uistate.h"
 #include "ui/uiengine.h"
 
+INCLUDE_ASM("ui/uiicon", setUIData__7cUIIconP13tUIBaseObject);
+
 INCLUDE_ASM("ui/uiicon", func_00398A60);
 
 INCLUDE_ASM("ui/uiicon", render2D__7cUIIconff);

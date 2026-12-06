@@ -288,3 +288,6 @@ void cFlexBridgeNode::updateGrid()
 }
 #endif
 
+INCLUDE_ASM("object/flexbridgenode", render__15cFlexBridgeNode);
+
+INCLUDE_ASM("object/flexbridgenode", writeToReplayFrame__15cFlexBridgeNodeP14cBxReplayFrame);

@@ -3140,7 +3140,7 @@ INCLUDE_RODATA("util/menu", D_00486788);
 
 INCLUDE_RODATA("util/menu", D_00486798);
 
-INCLUDE_RODATA("util/menu", D_004867B0);
+INCLUDE_RODATA("util/menu", _vt$19cUnknownMessageMenu);
 
 INCLUDE_RODATA("util/menu", D_00486808);
 

@@ -296,8 +296,6 @@ segments:
       - [0x458d8, cpp, be/beintnewrace]
       - [0x468c8, cpp, _Unknown/func_001458C8]  # needs to be sorted
       - [0x46930, cpp, be/beintplayer]
-      - [0x48d20, cpp, _Unknown/func_00147D20]  # needs to be sorted
-      - [0x48e18, cpp, _Unknown/func_00147E18]  # needs to be sorted
       - [0x48f10, cpp, _Unknown/func_00147F10]  # needs to be sorted
       - [0x48f78, cpp, be/beintstat]
       - [0x4a860, cpp, be/belibrary]
@@ -2865,10 +2863,6 @@ segments:
       - [0x2421b8, cpp, _Unknown/func_003411B8]  # needs to be sorted
       - [0x242368, cpp, _Unknown/func_00341368]  # needs to be sorted
       - [0x242388, cpp, object/boostnode]
-      - [0x242770, cpp, _Unknown/func_00341770]  # needs to be sorted
-      - [0x242818, cpp, _Unknown/func_00341818]  # needs to be sorted
-      - [0x242a30, cpp, _Unknown/func_00341A30]  # needs to be sorted
-      - [0x242a50, cpp, _Unknown/func_00341A50]  # needs to be sorted
       - [0x242aa0, cpp, object/animobject]
       - [0x2431a0, cpp, object/animteeter]
       - [0x243768, cpp, object/boostmodifier]
@@ -2882,8 +2876,6 @@ segments:
       - [0x2472a0, cpp, _Unknown/func_003462A0]  # needs to be sorted
       - [0x247300, cpp, _Unknown/func_00346300]  # needs to be sorted
       - [0x247350, cpp, object/flexbridgenode]
-      - [0x248b80, cpp, _Unknown/func_00347B80]  # needs to be sorted
-      - [0x248d38, cpp, _Unknown/func_00347D38]  # needs to be sorted
       - [0x248d90, cpp, object/flexrailnode]
       - [0x24bc88, cpp, object/flagnode]
       - [0x24d8e8, cpp, object/fencenode]
@@ -3714,8 +3706,7 @@ segments:
       - [0x298ad8, cpp, ui/uiengine]
       - [0x299618, cpp, _Unknown/func_00398618]  # needs to be sorted
       - [0x299638, cpp, ui/uigroup]
-      - [0x299998, cpp, _Unknown/func_00398998]  # needs to be sorted
-      - [0x299a60, cpp, ui/uiicon]
+      - [0x299998, cpp, ui/uiicon]
       - [0x29a768, cpp, ui/uilistbox]
       - [0x29b928, cpp, ui/uimenu]
       - [0x29cab0, cpp, ui/uipair]
@@ -4117,10 +4108,10 @@ segments:
       - [0x2b6f98, c, _UnknownLib/func_003B5F98]  # needs to be sorted
       - [0x2b7098, cpp, snd/cmn/sbadd]
       - [0x2b7300, cpp, snd/cmn/sbremove]
-      - [0x2b74d8, c, _UnknownLib/func_003B64D8]  # needs to be sorted
-      - [0x2b7528, c, _UnknownLib/func_003B6528]  # needs to be sorted
+      - [0x2b74d8, cpp, snd/cmn/sbvalid]
+      - [0x2b7528, cpp, snd/cmn/sbhdrsze]
       - [0x2b7548, cpp, snd/cmn/sbhdrcpy]
-      - [0x2b75d0, c, _UnknownLib/func_003B65D0]  # needs to be sorted
+      - [0x2b75d0, cpp, snd/cmn/sbnkuse]
       - [0x2b7670, c, _UnknownLib/func_003B6670]  # needs to be sorted
       - [0x2b7788, c, _UnknownLib/func_003B6788]  # needs to be sorted
       - [0x2b7820, c, _UnknownLib/func_003B6820]  # needs to be sorted

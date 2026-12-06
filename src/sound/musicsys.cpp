@@ -401,7 +401,7 @@ int tUnknownMusicStream::func_002B27C0(cBankManager* banks)
         int playing = 0;
         bool loaded = banks->mBank[bank].mBankStatus == 1;
         if (loaded) {
-            playing = func_003B65D0(banks->func_002B9F88(bank)) == 1;
+            playing = SNDbankinuse(banks->func_002B9F88(bank)) == 1;
         }
         SNDSYS_leavecritical();
         if (!playing) {
@@ -1148,7 +1148,7 @@ int cMusicSys::func_002B47C0(cController& controller, cMonitorInstance* instance
     int playing = 0;
     bool loaded = banks->mBank[bank].mBankStatus == 1;
     if (loaded) {
-        playing = func_003B65D0(banks->func_002B9F88(bank)) == 1;
+        playing = SNDbankinuse(banks->func_002B9F88(bank)) == 1;
     }
     SNDSYS_leavecritical();
     if (playing) {

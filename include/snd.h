@@ -93,7 +93,7 @@ extern "C" {
 #endif
 
 // Bank helpers (names unknown on the PS2; the PSP build's names and signatures differ, see SNDbankremove).
-int func_003B64D8(int bank);                   // nonzero when bank isn't a loaded bank (PSP SNDBANKI_valid)
+int SNDBANKI_valid(int bank);                   // 0 for a usable bank, -8 when it is not loaded, -18 while it is locked
 void* func_003C6540(void* header, int patch);  // a patch of a bank (PSP SNDBANKI_getppatch)
 int func_003BAAC0(void** cursor, void* patch); // reads the next timbre; 0 after the last (PSP SNDI_parsetimbre)
 void func_003B5F98(void* patch, int event);    // tells the user-data clients (PSP SNDBANKI_userdatacallback)
@@ -224,7 +224,7 @@ int func_003B8700(int handle, int value);
 int SNDCTRL_timemult(int handle, int value);
 int SNDfxlevel(int handle, int index, int value);
 int SNDCTRL_lowpass(int handle, int value);
-int func_003B65D0(int handle); // 1 while a bank sound is playing
+int SNDbankinuse(int handle); // 1 while a bank sound is playing
 int SNDSTRM_lowpass(int handle, int value);
 int SNDSTRM_timemult(int handle, int value);
 

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00361560", func_00361560);
+INCLUDE_ASM("_Unknown/func_00361560", hasIntersect__C15cFlexBridgeNode);

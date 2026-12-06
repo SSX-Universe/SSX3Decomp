@@ -87,3 +87,11 @@ void cBoostNode::update()
     }
 }
 #endif
+
+INCLUDE_ASM("object/boostnode", applyDrag__10cBoostNodeP6cBeing);
+
+INCLUDE_ASM("object/boostnode", applyBoost__10cBoostNodeP6cBeing);
+
+INCLUDE_ASM("object/boostnode", signal__10cBoostNodeif);
+
+INCLUDE_ASM("object/boostnode", writeToReplayFrame__10cBoostNodeP14cBxReplayFrame);
