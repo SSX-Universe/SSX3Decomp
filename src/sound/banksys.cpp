@@ -1,6 +1,8 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "sound/banksys.h"
+#include "sound/monitor.h"
+#include "sound/ssxaudio.h"
 
 // The one bank system (set by its constructor).
 extern cBankSys* gBankSys;
@@ -31,3 +33,15 @@ cBankSys::~cBankSys()
 #endif
 
 INCLUDE_ASM("sound/banksys", Play2DCallback__8cBankSysP16cMonitorInstance);
+#ifdef SKIP_ASM
+// The monitor callback of a delayed 2D sound: plays patch mData2 of bank mData1 at volume mData3 under the volume
+// control in mPtr (PSP name). The last call is the PSP's cBankSys::SFX_End.
+int cBankSys::Play2DCallback(cMonitorInstance* instance)
+{
+    gBankSys->SFX_Begin(instance->mData1, instance->mData2);
+    gBankSys->OPTS_VolControl(static_cast<float*>(instance->mPtr));
+    gBankSys->OPTS_Vol(instance->mData3);
+    static_cast<cSSXAudio*>(gBankSys)->func_002906B8();
+    return 1;
+}
+#endif

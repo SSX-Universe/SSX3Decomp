@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,255 | 67.89% |
+| Matching | 10,257 | 67.90% |
 | Partial | 334 | 2.21% |
-| Not started | 4,517 | 29.90% |
+| Not started | 4,515 | 29.89% |
 | **Total** | **15,106** | |
 
-Code matched: 1,877,376 of 3,333,236 bytes (56.32%).
+Code matched: 1,879,104 of 3,333,236 bytes (56.37%).
 
 ## Per-file summary
 
@@ -408,6 +408,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
 | `snd/cmn/ssysinit` | 2 | 1 | 1 | 4 |
+| `sound/banksys` | 3 | 0 | 0 | 3 |
 | `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/fog` | 3 | 0 | 0 | 3 |
@@ -434,7 +435,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sserver` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sst` | 2 | 0 | 14 | 16 |
 | `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
-| `sound/banksys` | 2 | 0 | 1 | 3 |
 | `sound/midisys` | 2 | 0 | 0 | 2 |
 | `util/noisefunctions` | 2 | 0 | 0 | 2 |
 | `util/surfprop` | 2 | 0 | 0 | 2 |
@@ -2110,6 +2110,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/runpacki` | 1 | 0 | 0 | 1 |
+| `intersect/treedef` | 1 | 0 | 0 | 1 |
 | `intersect/worldinttypes` | 1 | 0 | 2 | 3 |
 | `intersect/worldrider` | 1 | 0 | 0 | 1 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
@@ -32184,7 +32185,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/treedef`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `gIsBoxSphereInt(t3Vector const &, t3Vector const &, t4Vector const &, float, t4Vector &, t4Vector &, float &)` | Matching | 99.99% | 896 |
 
 ### `intersect/worldinttypes`
 
@@ -36320,10 +36325,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/banksys`
 
-2 matching, 0 partial, 1 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBankSys::Play2DCallback(cMonitorInstance *)` | Matching | 99.50% | 832 |
 | `cBankSys::~cBankSys(void)` | Matching | 98.71% | 376 |
 | `cBankSys::cBankSys(int, int, eSOUNDDEF_MODE)` | Matching | 98.64% | 416 |
 
