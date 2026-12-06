@@ -5086,8 +5086,7 @@ segments:
       - [0x33de00, data, _Unknown/func_00100218]
       - [0x33de38, data]
       - [0x33df40, data, _Unknown/gGenTrickName]
-      - [0x33e388, data, ai/ridermetrix]
-      - [0x33e608, data]
+      - [0x33e388, .data, ai/ridermetrix]
       - [0x33e788, data, ai/control/prewindcontrol]
       - [0x33e8f8, data, be/beintnewrace]
       - [0x33e950, .data, be/belibrary]
@@ -5105,7 +5104,7 @@ segments:
       - [0x342258, data, fe/feasyncfile]
       - [0x342268, data]
       - [0x342278, data, fe/festatenetconfig]
-      - [0x342390, data, fe/fefullkeyboard]
+      - [0x342390, .data, fe/fefullkeyboard]
       - [0x342440, data, fe/festaterewards]
       - [0x342630, data]
       - [0x342af8, data, _Unknown/cFEStateLodge_onCreateScreen]
@@ -5170,6 +5169,8 @@ segments:
       - [0x34d0e0, data, _Unknown/func_0038FC48]
       - [0x34d1e0, data, world/worldcache]
       - [0x34d208, data]
+      - [0x34d3d0, .data, shape/cmn/shpdepth]
+      - [0x34d450, data]
 
       # --- .rodata
       - [0x357900, rodata]

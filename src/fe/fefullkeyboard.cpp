@@ -25,6 +25,10 @@
 #include "be/beintoption.h"
 #include "fe/felocale.h"
 
+// The character of each key, and with shift held. '*' is a key with no character, '@' a function key.
+char cKeyboardPopup::m_KeyValues[eKeyboard_Count + 1] = "@***@@@@@@@@@@~1234567890-=@@QWERTYUIOP[]\\@ASDFGHJKL;'*@@ZXCVBNM,./**@@**** @**@***@";
+char cKeyboardPopup::m_AltValues[eKeyboard_Count + 1] = "@***@@@@@@@@@@~!@#$%^&*()_+@@qwertyuiop{}|@asdfghjkl:\"*@@zxcvbnm<>?**@@**** @**@***@";
+
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 #ifdef SKIP_ASM
 
