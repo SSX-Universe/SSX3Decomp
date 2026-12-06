@@ -159,3 +159,62 @@ INCLUDE_ASM("main/aivisualeffectsmenu", func_002516B0);
 #ifdef SKIP_ASM
 // GCC's _GLOBAL_$D$ stub for the static initialiser (named through config/static_inits.txt).
 #endif
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FD80);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FD90);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FDA0);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FDB8);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FDC8);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FDE0);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FDF8);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FE08);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FE18);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FE30);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FE48);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FE68);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FE80);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FEA0);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FEC0);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FEE0);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FEF0);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FF08);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FF20);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FF38);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FF50);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FF60);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FF70);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FF80);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FF98);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FFB0);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", D_0047FFD0);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", _vt$24cAIVisualEffectsMainMenu);
+
+INCLUDE_RODATA("main/aivisualeffectsmenu", _vt$14cAvalancheMenu);
+

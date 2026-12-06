@@ -78,3 +78,6 @@ int THREAD_iscurrent(THREAD* thread)
     return id == thread->reserved[1];
 }
 #endif
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495E20);
+

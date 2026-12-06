@@ -40,6 +40,8 @@ void cSSXAudio::func_0028CD48()
 }
 #endif
 
+INCLUDE_RODATA("sound/ssxmusic", D_00482A00);
+
 INCLUDE_ASM("sound/ssxmusic", func_0028CDF8__9cSSXAudio);
 #ifdef SKIP_ASM
 // Plays the theme of the character who won the final heat with a medal.
@@ -844,6 +846,12 @@ int cSSXAudio::func_0028F108(cRider* rider)
     return restart;
 }
 #endif
+
+INCLUDE_RODATA("sound/ssxmusic", D_00482A38);
+
+INCLUDE_RODATA("sound/ssxmusic", D_00482A48);
+
+INCLUDE_RODATA("sound/ssxmusic", D_00482A58);
 
 INCLUDE_ASM("sound/ssxmusic", func_0028F140__9cSSXAudioi);
 #ifdef SKIP_ASM

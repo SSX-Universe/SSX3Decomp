@@ -52,3 +52,16 @@ INCLUDE_ASM("path/patheditmenu", __t11AccountMenu2ZQ217cDebugLobbyScreen8OnCreat
 template AccountMenu<cDebugLobbyScreen::OnCreate, cDebugLobbyScreen::OnLogin>::AccountMenu(
     const cDebugLobbyScreen::OnCreate& create, const cDebugLobbyScreen::OnLogin& login);
 #endif
+
+INCLUDE_RODATA("path/patheditmenu", D_00467A20);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467A30);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467A40);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467A50);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467A58);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467A60);
+

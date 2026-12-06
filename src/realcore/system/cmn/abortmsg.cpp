@@ -48,3 +48,10 @@ void SYSTEM_abortmessage(const char* format, ...)
     REAL_exit();
 }
 #endif
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495EE8);
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495EF0);
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495F00);
+

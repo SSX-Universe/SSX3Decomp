@@ -389,3 +389,5 @@ void cBERewardDB::purge()
 }
 #endif
 
+INCLUDE_RODATA("be/bedbreward", D_0045AB78);
+

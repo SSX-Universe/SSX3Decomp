@@ -515,3 +515,8 @@ int ASYNCFILE_cancel(int handle)
     return 1;
 }
 #endif
+
+INCLUDE_RODATA("realcore/file/cmn/hlafile", D_00495DA8);
+
+INCLUDE_RODATA("realcore/file/cmn/hlafile", D_00495DB8);
+

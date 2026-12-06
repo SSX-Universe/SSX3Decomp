@@ -977,6 +977,76 @@ bool cGame::loseFocus()
 }
 #endif
 
+INCLUDE_RODATA("main/game", D_0047B538);
+
+INCLUDE_RODATA("main/game", D_0047B548);
+
+INCLUDE_RODATA("main/game", D_0047B558);
+
+INCLUDE_RODATA("main/game", D_0047B570);
+
+INCLUDE_RODATA("main/game", D_0047B580);
+
+INCLUDE_RODATA("main/game", D_0047B590);
+
+INCLUDE_RODATA("main/game", D_0047B5A0);
+
+INCLUDE_RODATA("main/game", D_0047B5B0);
+
+INCLUDE_RODATA("main/game", D_0047B5C0);
+
+INCLUDE_RODATA("main/game", D_0047B5D8);
+
+INCLUDE_RODATA("main/game", D_0047B5E8);
+
+INCLUDE_RODATA("main/game", D_0047B5F8);
+
+INCLUDE_RODATA("main/game", D_0047B608);
+
+INCLUDE_RODATA("main/game", D_0047B618);
+
+INCLUDE_RODATA("main/game", D_0047B628);
+
+INCLUDE_RODATA("main/game", D_0047B640);
+
+INCLUDE_RODATA("main/game", D_0047B650);
+
+INCLUDE_RODATA("main/game", D_0047B660);
+
+INCLUDE_RODATA("main/game", D_0047B678);
+
+INCLUDE_RODATA("main/game", D_0047B688);
+
+INCLUDE_RODATA("main/game", D_0047B698);
+
+INCLUDE_RODATA("main/game", D_0047B6A8);
+
+INCLUDE_RODATA("main/game", D_0047B6B8);
+
+INCLUDE_RODATA("main/game", D_0047B6C8);
+
+INCLUDE_RODATA("main/game", D_0047B6D8);
+
+INCLUDE_RODATA("main/game", D_0047B6E8);
+
+INCLUDE_RODATA("main/game", D_0047B700);
+
+INCLUDE_RODATA("main/game", D_0047B718);
+
+INCLUDE_RODATA("main/game", D_0047B728);
+
+INCLUDE_RODATA("main/game", D_0047B738);
+
+INCLUDE_RODATA("main/game", D_0047B748);
+
+INCLUDE_RODATA("main/game", D_0047B758);
+
+INCLUDE_RODATA("main/game", D_0047B770);
+
+INCLUDE_RODATA("main/game", D_0047B788);
+
+INCLUDE_RODATA("main/game", D_0047B798);
+
 INCLUDE_ASM("main/game", updateState__5cGame);
 #ifdef SKIP_ASM
 // State IDs (eGFState in the PSP build) count the embedded states in member order from 1; 0 is no state.

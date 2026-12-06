@@ -108,3 +108,5 @@ void cDebounceNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
+INCLUDE_RODATA("object/debouncenode", D_0048E748);
+

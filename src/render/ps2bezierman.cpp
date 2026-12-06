@@ -275,3 +275,9 @@ INCLUDE_ASM("render/ps2bezierman", func_0038D690);
 
 INCLUDE_ASM("render/ps2bezierman", func_0038D968);
 
+INCLUDE_RODATA("render/ps2bezierman", D_00492EB0);
+
+INCLUDE_RODATA("render/ps2bezierman", D_00492EC0);
+
+INCLUDE_RODATA("render/ps2bezierman", D_00492ED0);
+

@@ -1373,3 +1373,642 @@ INCLUDE_ASM("main/visualeffectsmenu", func_002501C8);
 #ifdef SKIP_ASM
 // GCC's _GLOBAL_$D$ stub for the static initialiser (named through config/static_inits.txt).
 #endif
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DBF8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DC10);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DC30);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DC48);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DC58);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DC70);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DC88);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DC98);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DCB8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DCD0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DCE8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DD00);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DD18);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DD38);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DD48);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DD60);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DD78);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DD98);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DDB8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DDC8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DDE0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DDF8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DE10);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DE20);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DE38);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DE50);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DE70);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DE88);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DEA0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DEB0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DED0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DEE8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DF00);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DF28);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DF40);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DF50);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DF68);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DF80);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DFA0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DFB0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DFC8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047DFE8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E000);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E020);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E038);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E058);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E070);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E088);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E098);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E0B0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E0C0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E0D0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E0E0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E100);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E118);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E128);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E138);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E148);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E160);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E178);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E188);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E1A8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E1C0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E1E0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E200);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E210);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E228);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E238);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E250);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E268);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E288);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E2A0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E2B8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E2D8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E2F8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E310);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E328);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E340);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E358);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E370);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E388);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E398);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E3A8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E3B8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E3C8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E3D8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E3E8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E3F8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E410);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E420);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E430);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E440);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E450);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E460);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E470);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E480);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E490);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E4A0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E4C0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E4D0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E4E0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E4F0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E508);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E520);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E538);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E550);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E570);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E590);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E5A8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E5C0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E5D8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E5F0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E608);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E620);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E638);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E648);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E658);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E670);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E680);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E698);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E6A8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E6B8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E6C8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E6D8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E6E8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E6F8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E708);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E718);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E728);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E738);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E750);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E760);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E778);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E788);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E798);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E7B0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E7C0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E7D0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E7E0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E7F0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E800);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E818);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E828);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E840);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E858);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E870);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E888);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E8A0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E8B8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E8C8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E8D8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E8E8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E900);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E910);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E920);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E938);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E948);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E958);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E970);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E980);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E990);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E9A0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E9B0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E9C0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E9D8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047E9F0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EA00);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EA18);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EA30);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EA48);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EA60);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EA70);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EA88);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EAA0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EAB8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EAD0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EAE8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EAF8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EB08);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EB18);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EB30);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EB48);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EB60);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EB78);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EB90);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EBA8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EBB8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EBC8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EBD8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EBE8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EC00);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EC20);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EC40);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EC58);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EC78);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EC98);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047ECC0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047ECE8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047ED08);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047ED20);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047ED38);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047ED48);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047ED60);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047ED78);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047ED88);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EDA0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EDB8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EDD0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EDE8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EE00);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EE18);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EE30);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EE48);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EE60);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EE78);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EE98);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EEB0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EEC8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EEE0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EEF8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EF08);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EF18);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EF30);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EF50);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EF70);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EF90);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EFA8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EFC8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047EFE0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F000);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F018);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F030);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F048);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F068);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F080);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F098);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F0A8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F0B8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F0E0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F100);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F120);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F140);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F160);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F178);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F190);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F1A8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F1C0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F1D8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F1F0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F208);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F230);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F240);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F250);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F268);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F280);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F298);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F2B0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F2C8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F2E0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F308);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F328);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F348);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F368);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F388);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F3B8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F3E8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F400);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F418);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F438);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F458);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F478);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F490);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F4A8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F4B8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F4C8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F4D8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F4E8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F4F8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F508);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F518);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F528);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F538);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F548);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F558);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F568);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F578);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F598);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F5A8);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F5C0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F5D0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F5E0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F5F0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F600);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F610);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F620);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F630);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F650);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F668);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F688);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F698);
+
+INCLUDE_RODATA("main/visualeffectsmenu", D_0047F6B0);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$14cPathArrowMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$9cTubeMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$18cSplashTogglesMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$20cSnowfallTogglesMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$21cPowerUpFXTogglesMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$10cFlagsMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$15cBoardTrailMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$16cSnowSurfaceMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$11cShadowMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$15cScreenTintMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$18cShellRendererMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$17cDetailSystemMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$14cHeightFogMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$13cDepthFogMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$14cLightGlowMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$11cPlantsMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$22cVisualEffectsTestMenu);
+
+INCLUDE_RODATA("main/visualeffectsmenu", _vt$18cRenderTogglesMenu);
+

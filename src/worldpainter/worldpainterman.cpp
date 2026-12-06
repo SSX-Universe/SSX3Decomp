@@ -186,3 +186,5 @@ void cWorldPainterSection::resolve()
 }
 #endif
 
+INCLUDE_RODATA("worldpainter/worldpainterman", D_00483C68);
+

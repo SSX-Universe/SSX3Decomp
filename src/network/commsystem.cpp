@@ -71,6 +71,12 @@ const char* cCommSystem::getSignature()
 }
 #endif
 
+INCLUDE_RODATA("network/commsystem", D_00480300);
+
+INCLUDE_RODATA("network/commsystem", D_00480310);
+
+INCLUDE_RODATA("network/commsystem", D_00480320);
+
 INCLUDE_ASM("network/commsystem", update__11cCommSystem);
 #ifdef SKIP_ASM
 // Runs the connection state machine (the states have no source names): 2 starts connecting, 3 waits until
@@ -306,4 +312,6 @@ void cCommSystem::netConnLocalAddr(unsigned int* address)
     }
 }
 #endif
+
+INCLUDE_RODATA("network/commsystem", D_00480350);
 

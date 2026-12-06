@@ -40,3 +40,6 @@ void cFEStateLegal::onUpdate()
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatelegal", D_0045DD10);
+

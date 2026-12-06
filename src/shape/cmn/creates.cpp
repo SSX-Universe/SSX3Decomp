@@ -193,3 +193,6 @@ void* SHAPE_create(int width, int height, int bpc, int clutBpc, int levels, int 
     return shape;
 }
 #endif
+
+INCLUDE_RODATA("shape/cmn/creates", D_004956B0);
+

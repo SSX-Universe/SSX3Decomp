@@ -138,6 +138,32 @@ int func_001E2E80(int category, int n)
 }
 #endif
 
+INCLUDE_RODATA("fe/messagecenter", D_0046DE60);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DE70);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DE80);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DE90);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DEA0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DEB0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DEC0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DED0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DEE0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DEF0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DF00);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DF10);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DF20);
+
 INCLUDE_ASM("fe/messagecenter", func_001E2EA0__Fi);
 #ifdef SKIP_ASM
 // The key of the text that names a message's sender: 0..9 the riders, 10 the game title (FAQs), 11 the DJ
@@ -807,6 +833,40 @@ void cOVState_MESSAGECENTER::func_001E4458()
 }
 #endif
 
+INCLUDE_RODATA("fe/messagecenter", D_0046DF68);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DF78);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DF88);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DFA0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DFB8);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DFD0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DFE0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DFF0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E000);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E010);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E020);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E030);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E040);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E050);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E060);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E070);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E080);
+
 INCLUDE_ASM("fe/messagecenter", onWidgetMenu__22cOVState_MESSAGECENTERP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 int cOVState_MESSAGECENTER::onWidgetMenu(cUIMenu*, unsigned int event, unsigned int value)
@@ -1069,6 +1129,32 @@ void cOVState_MESSAGECENTER::func_001E4C78(int item, int row, int record, unsign
 }
 #endif
 
+INCLUDE_RODATA("fe/messagecenter", D_0046E0A8);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E0C0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E0D0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E0E0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E0F0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E100);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E118);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E130);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E140);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E160);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E180);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E1A0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E1C0);
+
 INCLUDE_ASM("fe/messagecenter", func_001E4F70__22cOVState_MESSAGECENTERiiUc);
 #ifdef SKIP_ASM
 void cOVState_MESSAGECENTER::func_001E4F70(int row, int record, unsigned char variant)
@@ -1269,6 +1355,24 @@ void cOVState_ViewPopup::func_001E55D0(int item)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E240);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E258);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E268);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E278);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E288);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E2A0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E2B0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E2C0);
+
+INCLUDE_RODATA("fe/messagecenter", D_0046E2D0);
 
 INCLUDE_ASM("fe/messagecenter", func_001E5638__18cOVState_ViewPopupi);
 #ifdef SKIP_ASM

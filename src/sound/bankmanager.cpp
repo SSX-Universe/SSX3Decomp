@@ -442,3 +442,9 @@ void cBankManager::ASYNCSYS_OnEndAsyncLoad(int userHandle, int handle, eAsyncSys
 }
 #endif
 
+INCLUDE_RODATA("sound/bankmanager", D_00482998);
+
+INCLUDE_RODATA("sound/bankmanager", D_004829A8);
+
+INCLUDE_RODATA("sound/bankmanager", D_004829B8);
+

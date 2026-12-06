@@ -120,6 +120,108 @@ void cOVState_FINAL_STANDINGS::onCreateScreen()
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E360);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E378);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E388);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E398);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E3A8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E3C0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E3D0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E3E8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E400);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E418);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E428);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E438);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E448);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E458);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E468);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E488);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E4A0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E4B0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E4C0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E4D0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E4E8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E500);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E510);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E520);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E538);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E548);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E558);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E568);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E588);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E5A8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E5C0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E5D8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E5F0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E608);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E618);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E628);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E638);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E648);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E660);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E670);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E688);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E6A0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E6B8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E6D0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E6F0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E708);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E728);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E748);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E768);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E788);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E7A0);
+
 INCLUDE_ASM("fe/ovstateeventresults", onGainTransition__24cOVState_FINAL_STANDINGSb);
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetCreate__24cOVState_FINAL_STANDINGSP8cUIThing);
@@ -792,3 +894,58 @@ void cUnknownOVState473C50::onWidgetEvent(cUIThing* thing, unsigned int event)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E7C8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E7D8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E7E8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E7F8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E808);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E818);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E828);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E838);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E848);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E858);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E868);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E878);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E888);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E898);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E8B0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E8C8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E8E0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E8F8);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E908);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E918);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E938);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E950);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E970);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E980);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E998);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E9B0);
+
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E9C0);
+

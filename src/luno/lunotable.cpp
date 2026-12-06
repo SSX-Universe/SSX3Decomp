@@ -394,3 +394,12 @@ INCLUDE_ASM("luno/lunotable", func_00226810);
 #ifdef SKIP_ASM
 // GCC's _GLOBAL_$D$ stub for the static initialiser (named through config/static_inits.txt).
 #endif
+
+INCLUDE_RODATA("luno/lunotable", D_00479860);
+
+INCLUDE_RODATA("luno/lunotable", D_00479870);
+
+INCLUDE_RODATA("luno/lunotable", D_00479880);
+
+INCLUDE_RODATA("luno/lunotable", _vt$Q24luno15cLunoTableEntry);
+

@@ -1833,3 +1833,8 @@ INCLUDE_ASM("camera/race/racealgorithms", func_00168298);
 #ifdef SKIP_ASM
 // GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
 #endif
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$21cLookAtChaseAlgorithm);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BC38);
+

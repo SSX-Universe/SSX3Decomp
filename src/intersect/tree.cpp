@@ -577,3 +577,5 @@ unsigned char* SphereTree::AllocBuf(tSphTreeInfo* info)
 }
 #endif
 
+INCLUDE_RODATA("intersect/tree", D_0048E540);
+

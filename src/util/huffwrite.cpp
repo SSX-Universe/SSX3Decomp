@@ -1079,3 +1079,8 @@ int HUFF_encode(const void* source, int sourcesize, void* compresseddata, int* o
     return plen;
 }
 #endif
+
+INCLUDE_RODATA("util/huffwrite", D_00486600);
+
+INCLUDE_RODATA("util/huffwrite", D_00486618);
+

@@ -81,3 +81,6 @@ void cLookBackChaseAlgorithm::snap(int viewIndex)
     }
 }
 #endif
+
+INCLUDE_RODATA("camera/race/lookbackchasealgo", _vt$23cLookBackChaseAlgorithm);
+

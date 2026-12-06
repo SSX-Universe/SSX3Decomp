@@ -150,3 +150,5 @@ INCLUDE_ASM("intersect/aifwddiff", TesselatePatch__15cAIFwdDiffCacheRC12tPatchRe
 
 INCLUDE_ASM("intersect/aifwddiff", func_00327C68);
 
+INCLUDE_RODATA("intersect/aifwddiff", D_0048E508);
+

@@ -126,3 +126,6 @@ unsigned char func_001A34B8()
     return most;
 }
 #endif
+
+INCLUDE_RODATA("fe/festatempcircuit", D_004613C8);
+

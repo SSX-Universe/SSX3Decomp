@@ -170,3 +170,6 @@ void cFEStateEventSelect::onUpdate()
     mMap.onUpdate();
 }
 #endif
+
+INCLUDE_RODATA("fe/festateeventselect", D_0045DC50);
+

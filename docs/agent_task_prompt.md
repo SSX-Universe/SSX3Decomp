@@ -89,5 +89,8 @@ members differ). Small worked examples: `src/main/game.h` with `cGame::getCurren
 - Don't change code that already matches in other functions. If you change a shared header, run
   `check` on the functions in that unit that already had C++, too.
 - Unnamed functions or globals you come across go into `docs/unnamed_symbols.md` with a note.
+- Data is part of the task. When a function you decompile uses a global that is still `D_XXXXXXXX`, look
+  for its name in the PSP build and name it (`docs/data_sections.md`, "Variable names"): the entry in
+  `config/symbol_addrs.txt`, and the real declaration in the header instead of a local `extern`.
 - Never commit, push, merge or switch branches yourself; `agent_client.py` does the git work.
 - If a tool fails in a way you don't understand, give the task back with `giveup` and the error in the notes.

@@ -49,5 +49,11 @@ void luno::cLunoVM::run(const cLunoFunc& func, const cLunoTable& table, const cL
 }
 #endif
 
+INCLUDE_RODATA("luno/lunovm", D_00479780);
+
+INCLUDE_RODATA("luno/lunovm", D_00479790);
+
+INCLUDE_RODATA("luno/lunovm", D_004797A0);
+
 INCLUDE_ASM("luno/lunovm", execute__Q24luno7cLunoVMRCQ24luno9cLunoFuncRQ24luno8cLunoVar);
 

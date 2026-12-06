@@ -41,6 +41,8 @@ cBEState* cBEPostRaceState::getState(eBE_State state)
 }
 #endif
 
+INCLUDE_RODATA("be/bestate", D_0045A8A8);
+
 INCLUDE_ASM("be/bestate", getInterface__16cBEPostRaceState13eBE_Interface);
 #ifdef SKIP_ASM
 // Every interface is reachable in every state; the cases follow retail's block order.

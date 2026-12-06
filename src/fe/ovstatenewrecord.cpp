@@ -390,6 +390,96 @@ void cUnknownOVState4726A0::onUpdate()
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FBC8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FBD8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FBE8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FBF8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FC08);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FC20);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FC38);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FC48);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FC60);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FC78);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FC90);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FCA0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FCB0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FCC0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FCD8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FCF0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FD08);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FD20);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FD38);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FD58);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FD70);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FD80);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FD90);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FDA0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FDB0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FDC8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FDD8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FDE8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FDF8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FE08);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FE18);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FE28);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FE38);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FE50);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FE70);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FE80);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FE98);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FEB0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FEC0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FED0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FEE0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FEF0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FF08);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FF18);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FF28);
+
 INCLUDE_ASM("fe/ovstatenewrecord", func_001FD190__Fi);
 #ifdef SKIP_ASM
 // The localized name of a peak event (6-11; the enum isn't named yet). 0 for any other value.
@@ -433,6 +523,34 @@ void cUnknownOVState4725C8::onCreateScreen()
     cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FF58);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FF68);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FF80);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FF98);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FFB0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FFD0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046FFE0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_00470000);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_00470018);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_00470030);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_00470048);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_00470068);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_00470080);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_00470098);
 
 INCLUDE_ASM("fe/ovstatenewrecord", onGainTransition__21cUnknownOVState4725C8b);
 

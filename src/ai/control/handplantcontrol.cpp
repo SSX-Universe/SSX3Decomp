@@ -210,3 +210,6 @@ void cHandplantControl::readFromReplayFrame(cReplayFramePtr* frame)
     frame->read(reinterpret_cast<char*>(static_cast<cHandplantControlState*>(this)), sizeof(cHandplantControlState));
 }
 #endif
+
+INCLUDE_RODATA("ai/control/handplantcontrol", D_00459FC8);
+

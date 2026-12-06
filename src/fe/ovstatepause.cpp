@@ -254,6 +254,14 @@ int cOVTemplate_PauseMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstatepause", D_0046F830);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F840);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F850);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F860);
+
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__21cOVTemplate_PauseMenuP8cUIThingUi);
 #ifdef SKIP_ASM
 // The pause menu's help text names by option (unnamed).
@@ -1100,3 +1108,76 @@ void cOVState_PAUSE_ONLINE_ERROR::setCancelHighLight(bool highlight)
     back->setVisible(highlight);
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F8D8);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F8E8);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F8F8);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F910);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F920);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F930);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F940);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F950);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F960);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F970);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F980);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F990);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F9A0);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F9B0);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F9C0);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F9D0);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F9E0);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046F9F0);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FA08);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FA18);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FA38);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FA58);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FA78);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FA90);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FAA0);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FAB0);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FAC8);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FAD8);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FAE8);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FB00);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FB18);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FB28);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FB48);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FB60);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FB88);
+
+INCLUDE_RODATA("fe/ovstatepause", D_0046FBB0);
+

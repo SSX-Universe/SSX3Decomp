@@ -215,3 +215,10 @@ void cDEFAULT_4ChaseAlgorithm::snap(int viewIndex)
     }
 }
 #endif
+
+INCLUDE_RODATA("camera/race/fromfrontchasealgo", _vt$24cDEFAULT_4ChaseAlgorithm);
+
+INCLUDE_RODATA("camera/race/fromfrontchasealgo", _vt$24cDEFAULT_3ChaseAlgorithm);
+
+INCLUDE_RODATA("camera/race/fromfrontchasealgo", _vt$24cDEFAULT_2ChaseAlgorithm);
+

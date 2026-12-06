@@ -177,3 +177,5 @@ void cAdfDataSource::getFramePartData(float* out, const tAnimSourceFrame* frame,
 }
 #endif
 
+INCLUDE_RODATA("animation/animdatabase", D_00489D50);
+

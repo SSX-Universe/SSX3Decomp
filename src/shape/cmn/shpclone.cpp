@@ -95,3 +95,6 @@ SHAPE* SHAPE_clone(const SHAPE* shape)
     return clone;
 }
 #endif
+
+INCLUDE_RODATA("shape/cmn/shpclone", D_004957B8);
+

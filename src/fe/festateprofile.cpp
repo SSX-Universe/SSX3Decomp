@@ -360,6 +360,24 @@ void cFEStateProfileLoad::startSave()
 }
 #endif
 
+INCLUDE_RODATA("fe/festateprofile", D_0045E250);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E260);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E270);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E280);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E290);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E2A0);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E2B0);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E2C8);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E2D8);
+
 INCLUDE_ASM("fe/festateprofile", onWidgetEvent__19cFEStateProfileLoadP8cUIThingUi);
 #ifdef SKIP_ASM
 // 5 picks a slot: on the create and save screens it asks for the player's name on the keyboard (up to eight
@@ -551,4 +569,16 @@ void cFEStateProfileLoad::initSaveScreen()
     mMainButtonActive = true;
 }
 #endif
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E318);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E330);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E348);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E358);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E368);
+
+INCLUDE_RODATA("fe/festateprofile", D_0045E378);
 

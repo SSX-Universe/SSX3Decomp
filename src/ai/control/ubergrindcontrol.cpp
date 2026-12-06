@@ -141,3 +141,6 @@ void cUberGrindControl::readFromReplayFrame(cReplayFramePtr* frame)
     frame->read(reinterpret_cast<char*>(static_cast<cUberGrindControlState*>(this)), sizeof(cUberGrindControlState));
 }
 #endif
+
+INCLUDE_RODATA("ai/control/ubergrindcontrol", kUberGrindAnim);
+

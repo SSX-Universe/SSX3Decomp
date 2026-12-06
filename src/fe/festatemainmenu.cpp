@@ -88,6 +88,20 @@ void cFEStateMainMenu::onUpdate()
 }
 #endif
 
+INCLUDE_RODATA("fe/festatemainmenu", D_00460030);
+
+INCLUDE_RODATA("fe/festatemainmenu", D_00460040);
+
+INCLUDE_RODATA("fe/festatemainmenu", D_00460050);
+
+INCLUDE_RODATA("fe/festatemainmenu", D_00460060);
+
+INCLUDE_RODATA("fe/festatemainmenu", D_00460070);
+
+INCLUDE_RODATA("fe/festatemainmenu", D_00460080);
+
+INCLUDE_RODATA("fe/festatemainmenu", D_004600A0);
+
 INCLUDE_ASM("fe/festatemainmenu", cFEStateMainMenu_onWidgetEvent);
 
 INCLUDE_ASM("fe/festatemainmenu", onWidgetMenu__16cFEStateMainMenuP7cUIMenuUiUi);

@@ -16,6 +16,14 @@ void cAI::setAIState(tAIState state)
 }
 #endif
 
+INCLUDE_RODATA("ai/aistate", D_00456C58);
+
+INCLUDE_RODATA("ai/aistate", D_00456C68);
+
+INCLUDE_RODATA("ai/aistate", D_00456C78);
+
+INCLUDE_RODATA("ai/aistate", D_00456C88);
+
 INCLUDE_ASM("ai/aistate", forceAIState__3cAI8tAIState);
 #ifdef SKIP_ASM
 void cAI::forceAIState(tAIState state)

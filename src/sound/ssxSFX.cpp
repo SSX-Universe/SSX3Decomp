@@ -418,6 +418,10 @@ void cSSXAudio::CarveProgram(int surface, cRider* rider, int& vol, int& pitch)
 }
 #endif
 
+INCLUDE_RODATA("sound/ssxSFX", D_00482AF8);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482B20);
+
 INCLUDE_ASM("sound/ssxSFX", GetSurfaceProgramType__9cSSXAudioiP6cRider);
 #ifdef SKIP_ASM
 int cSSXAudio::GetSurfaceProgramType(int surface, cRider* rider)
@@ -814,6 +818,30 @@ void cSSXAudio::PlayPauseSound()
     func_002BA6B0(0, 0);
 }
 #endif
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482B78);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482BA0);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482BC8);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482BF0);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482C18);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482C40);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482C68);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482C90);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482CB8);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482CE0);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482D08);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482D30);
 
 INCLUDE_ASM("sound/ssxSFX", MenuSound__9cSSXAudio14eMenuSoundType);
 #ifdef SKIP_ASM
@@ -1822,6 +1850,10 @@ void cSSXAudio::SetBigChallengeStarting()
     mBigChallengeStarting = 1;
 }
 #endif
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482DA0);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482DC8);
 
 INCLUDE_ASM("sound/ssxSFX", BigChallengeBegin__9cSSXAudioUi);
 #ifdef SKIP_ASM

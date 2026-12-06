@@ -85,3 +85,6 @@ void cLazyChaseAlgorithm::snap(int viewIndex)
     }
 }
 #endif
+
+INCLUDE_RODATA("camera/race/lazychasealgo", _vt$19cLazyChaseAlgorithm);
+

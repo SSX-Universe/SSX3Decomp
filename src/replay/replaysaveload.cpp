@@ -122,6 +122,10 @@ void cReplay::writeSetup(char* src, int size)
 }
 #endif
 
+INCLUDE_RODATA("replay/replaysaveload", D_00481800);
+
+INCLUDE_RODATA("replay/replaysaveload", D_00481810);
+
 INCLUDE_ASM("replay/replaysaveload", getSaveData__7cReplayPP19tReplayMemCardBlockRi);
 #ifdef SKIP_ASM
 // Fills the write block with the next part of the save, running the writing steps until it's full or

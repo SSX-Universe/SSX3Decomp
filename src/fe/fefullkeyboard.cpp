@@ -706,6 +706,16 @@ void cKeyboardPopup::moveDownRows()
 }
 #endif
 
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466388);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466398);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_004663A8);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_004663B8);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_004663C8);
+
 INCLUDE_ASM("fe/fefullkeyboard", pressKey__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Applies the selected key to the text: typing, backspace, clear, cursor moves, caps and shift, enter and escape.
@@ -1138,6 +1148,18 @@ void cKeyboardPopup::setMinCharacters(int iMinCharacters)
 }
 #endif
 
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466530);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466540);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466558);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466570);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466580);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466590);
+
 INCLUDE_ASM("fe/fefullkeyboard", getObjName__14cKeyboardPopupiPcb);
 #ifdef SKIP_ASM
 bool cKeyboardPopup::getObjName(int key, char* name, bool background)
@@ -1392,6 +1414,26 @@ void cKeyboardPopup::redrawScreen()
 }
 #endif
 
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466700);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466710);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466720);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466740);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466760);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466778);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466790);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_004667A8);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_004667C0);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_004667D8);
+
 INCLUDE_ASM("fe/fefullkeyboard", SetNameForKey__14cKeyboardPopupP7cUITexti);
 #ifdef SKIP_ASM
 // Greyed-out and normal key text colours.
@@ -1467,6 +1509,20 @@ void cKeyboardPopup::SetNameForKey(cUIText* pText, int key)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466940);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466950);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466968);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_00466988);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_004669A0);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_004669B8);
+
+INCLUDE_RODATA("fe/fefullkeyboard", D_004669D8);
 
 INCLUDE_ASM("fe/fefullkeyboard", onInputBegin__14cKeyboardPopupP8cUIInput);
 #ifdef SKIP_ASM

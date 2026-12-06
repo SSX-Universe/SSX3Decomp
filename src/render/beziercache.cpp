@@ -376,3 +376,45 @@ void tUnknownBezierCache::func_00374440(const tPatchRecord* patch, t2Vector* out
 
 INCLUDE_ASM("render/beziercache", func_00374518);
 
+INCLUDE_RODATA("render/beziercache", D_00492728);
+
+INCLUDE_RODATA("render/beziercache", D_00492738);
+
+INCLUDE_RODATA("render/beziercache", D_00492748);
+
+INCLUDE_RODATA("render/beziercache", D_00492758);
+
+INCLUDE_RODATA("render/beziercache", D_00492768);
+
+INCLUDE_RODATA("render/beziercache", D_00492778);
+
+INCLUDE_RODATA("render/beziercache", D_00492788);
+
+INCLUDE_RODATA("render/beziercache", D_00492798);
+
+INCLUDE_RODATA("render/beziercache", D_004927A8);
+
+INCLUDE_RODATA("render/beziercache", D_004927B8);
+
+INCLUDE_RODATA("render/beziercache", D_004927C8);
+
+INCLUDE_RODATA("render/beziercache", D_004927D8);
+
+INCLUDE_RODATA("render/beziercache", D_004927E8);
+
+INCLUDE_RODATA("render/beziercache", D_004927F8);
+
+INCLUDE_RODATA("render/beziercache", D_00492808);
+
+INCLUDE_RODATA("render/beziercache", D_00492818);
+
+INCLUDE_RODATA("render/beziercache", D_00492828);
+
+INCLUDE_RODATA("render/beziercache", D_00492838);
+
+INCLUDE_RODATA("render/beziercache", D_00492848);
+
+INCLUDE_RODATA("render/beziercache", D_00492858);
+
+INCLUDE_RODATA("render/beziercache", D_00492868);
+

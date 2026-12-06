@@ -213,3 +213,5 @@ void cBENetworkInterface::restoreCharProfile(int player)
 }
 #endif
 
+INCLUDE_RODATA("be/beintnetwork", D_0045A648);
+

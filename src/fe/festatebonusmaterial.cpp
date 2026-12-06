@@ -95,3 +95,6 @@ void cFEStateBonusMaterial::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatebonusmaterial", D_00460168);
+

@@ -323,6 +323,26 @@ int cBEBoltInterface::func_0014B560(int profile, int character, int boltID, int 
 }
 #endif
 
+INCLUDE_RODATA("be/beintbolt", D_0045A418);
+
+INCLUDE_RODATA("be/beintbolt", D_0045A440);
+
+INCLUDE_RODATA("be/beintbolt", D_0045A468);
+
+INCLUDE_RODATA("be/beintbolt", D_0045A498);
+
+INCLUDE_RODATA("be/beintbolt", D_0045A4C0);
+
+INCLUDE_RODATA("be/beintbolt", D_0045A4E8);
+
+INCLUDE_RODATA("be/beintbolt", D_0045A518);
+
+INCLUDE_RODATA("be/beintbolt", D_0045A540);
+
+INCLUDE_RODATA("be/beintbolt", D_0045A568);
+
+INCLUDE_RODATA("be/beintbolt", D_0045A590);
+
 INCLUDE_ASM("be/beintbolt", func_0014B700__16cBEBoltInterfacei);
 #ifdef SKIP_ASM
 const char* cBEBoltInterface::func_0014B700(int charID)

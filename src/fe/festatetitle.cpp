@@ -213,3 +213,7 @@ int cFEStateTitle::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int 
 }
 #endif
 
+INCLUDE_RODATA("fe/festatetitle", D_0045FFD8);
+
+INCLUDE_RODATA("fe/festatetitle", D_0045FFE8);
+

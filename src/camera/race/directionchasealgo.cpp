@@ -72,3 +72,6 @@ void cDirectionChaseAlgorithm::snap(int viewIndex)
     }
 }
 #endif
+
+INCLUDE_RODATA("camera/race/directionchasealgo", _vt$24cDirectionChaseAlgorithm);
+

@@ -255,3 +255,5 @@ void cCrowdMan2d::func_00229E58(cReplayFramePtr* data)
 }
 #endif
 
+INCLUDE_RODATA("main/crowdman2d", D_0047B320);
+

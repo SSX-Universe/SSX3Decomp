@@ -176,6 +176,10 @@ bool cFEStateChallengePopup::onGainTransition(bool gain)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetchallenge", D_004630C8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004630E0);
+
 INCLUDE_ASM("fe/festatenetchallenge", onGainFocus__22cFEStateChallengePopupP8cUIState);
 #ifdef SKIP_ASM
 void cFEStateChallengePopup::onGainFocus(cUIState* state)
@@ -334,6 +338,44 @@ void cFEStateChallengePopup::func_001AE680()
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463108);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463118);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463130);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463140);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463150);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463168);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463178);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463190);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004631A0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004631B8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004631C8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004631D8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004631E8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004631F8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463210);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463228);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463238);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463248);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463260);
 
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetEvent__22cFEStateChallengePopupP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -604,6 +646,36 @@ void cFEStateChallengePopup::onPopupEvent(cUIState* state, unsigned int event)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004632A8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004632B8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004632D0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004632E0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004632F0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463300);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463310);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463320);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463330);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463340);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463350);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463360);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463370);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463380);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463390);
 
 INCLUDE_ASM("fe/festatenetchallenge", func_001A8E40__22cFEStateChallengePopupiPv);
 #ifdef SKIP_ASM
@@ -1046,6 +1118,62 @@ int cFEStateChallengeReceivedPopup::onWidgetMenu(cUIMenu* menu, unsigned int eve
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463468);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463480);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463498);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004634B8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004634C8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004634D8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004634E8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004634F8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463508);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463520);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463538);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463550);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463568);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463580);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463590);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004635A8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004635C0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004635D8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004635F8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463608);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463618);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463628);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463640);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463658);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463670);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463688);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004636A0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004636B0);
+
 INCLUDE_ASM("fe/festatenetchallenge", func_001A8E40__30cFEStateChallengeReceivedPopupiPv);
 #ifdef SKIP_ASM
 int cFEStateChallengeReceivedPopup::func_001A8E40(int event, void* data)
@@ -1437,6 +1565,32 @@ bool cFEStateOnlineCharacterSelect::onInputBegin(cUIInput* input)
     return false;
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463798);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004637B0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004637C0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004637D0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004637E0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004637F0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463800);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463818);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463830);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463848);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463868);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463890);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004638B0);
 
 INCLUDE_ASM("fe/festatenetchallenge", func_001A8E40__29cFEStateOnlineCharacterSelectiPv);
 #ifdef SKIP_ASM
@@ -1945,6 +2099,94 @@ void cFEStateChatRoom::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetchallenge", D_004639A0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004639B8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004639D0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_004639E0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463A08);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463A18);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463A28);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463A38);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463A48);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463A60);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463A78);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463A90);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463AA8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463AC0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463AD8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463AE8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463AF8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463B10);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463B20);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463B30);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463B40);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463B58);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463B70);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463B88);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463BA8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463BC0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463BD8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463BF0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463C08);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463C18);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463C30);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463C48);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463C68);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463C80);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463C90);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463CA0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463CB0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463CC0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463CD0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463CE0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463CF0);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463D00);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463D10);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463D20);
+
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetEvent__16cFEStateChatRoomP8cUIThingUi);
 #ifdef SKIP_ASM
 void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
@@ -2080,6 +2322,8 @@ int cFEStateChatRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
     return defaultWidgetMenuResult();
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463D78);
 
 INCLUDE_ASM("fe/festatenetchallenge", func_001B35B0__16cFEStateChatRoomP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -2217,6 +2461,10 @@ void cFEStateChatRoom::func_001B3978(const char* name)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463DB8);
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463DC8);
+
 INCLUDE_ASM("fe/festatenetchallenge", func_001A8E40__16cFEStateChatRoomiPv);
 #ifdef SKIP_ASM
 int cFEStateChatRoom::func_001A8E40(int event, void* data)
@@ -2340,3 +2588,6 @@ void cFEStateChatRoom::func_001B3D20(int item, bool unknown)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetchallenge", D_00463EA0);
+

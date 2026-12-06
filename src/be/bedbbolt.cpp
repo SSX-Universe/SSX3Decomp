@@ -675,3 +675,9 @@ tUnknownBoltRecord0C* cUnknownBoltDB::func_0014DC50(int charID)
 }
 #endif
 
+INCLUDE_RODATA("be/bedbbolt", D_0045A600);
+
+INCLUDE_RODATA("be/bedbbolt", D_0045A610);
+
+INCLUDE_RODATA("be/bedbbolt", D_0045A628);
+

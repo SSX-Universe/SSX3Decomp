@@ -422,3 +422,7 @@ bool cBECharProfileDB::func_00152528(eBELocationID location, eBEGameEvent event,
 }
 #endif
 
+INCLUDE_RODATA("be/bedbprofile", D_0045A7A8);
+
+INCLUDE_RODATA("be/bedbprofile", D_0045A7C0);
+

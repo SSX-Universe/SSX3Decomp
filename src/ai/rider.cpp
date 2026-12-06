@@ -395,6 +395,74 @@ void cRider::initOnce(bool async)
 }
 #endif
 
+INCLUDE_RODATA("ai/rider", D_004578A8);
+
+INCLUDE_RODATA("ai/rider", D_004578C8);
+
+INCLUDE_RODATA("ai/rider", D_004578E0);
+
+INCLUDE_RODATA("ai/rider", D_004578F0);
+
+INCLUDE_RODATA("ai/rider", D_00457908);
+
+INCLUDE_RODATA("ai/rider", D_00457920);
+
+INCLUDE_RODATA("ai/rider", D_00457938);
+
+INCLUDE_RODATA("ai/rider", D_00457950);
+
+INCLUDE_RODATA("ai/rider", D_00457960);
+
+INCLUDE_RODATA("ai/rider", D_00457970);
+
+INCLUDE_RODATA("ai/rider", D_00457980);
+
+INCLUDE_RODATA("ai/rider", D_00457990);
+
+INCLUDE_RODATA("ai/rider", D_004579A0);
+
+INCLUDE_RODATA("ai/rider", D_004579B0);
+
+INCLUDE_RODATA("ai/rider", D_004579C0);
+
+INCLUDE_RODATA("ai/rider", D_004579D0);
+
+INCLUDE_RODATA("ai/rider", D_004579E0);
+
+INCLUDE_RODATA("ai/rider", D_004579F0);
+
+INCLUDE_RODATA("ai/rider", D_00457A00);
+
+INCLUDE_RODATA("ai/rider", D_00457A10);
+
+INCLUDE_RODATA("ai/rider", D_00457A20);
+
+INCLUDE_RODATA("ai/rider", D_00457A30);
+
+INCLUDE_RODATA("ai/rider", D_00457A40);
+
+INCLUDE_RODATA("ai/rider", D_00457A50);
+
+INCLUDE_RODATA("ai/rider", D_00457A60);
+
+INCLUDE_RODATA("ai/rider", D_00457A70);
+
+INCLUDE_RODATA("ai/rider", D_00457A80);
+
+INCLUDE_RODATA("ai/rider", D_00457A90);
+
+INCLUDE_RODATA("ai/rider", D_00457B38);
+
+INCLUDE_RODATA("ai/rider", D_00457BC8);
+
+INCLUDE_RODATA("ai/rider", D_00457BF0);
+
+INCLUDE_RODATA("ai/rider", D_00457C00);
+
+INCLUDE_RODATA("ai/rider", D_00457C10);
+
+INCLUDE_RODATA("ai/rider", D_00457C20);
+
 INCLUDE_ASM("ai/rider", loadRider__6cRider);
 
 INCLUDE_ASM("ai/rider", initAlways__6cRider);
@@ -1586,6 +1654,8 @@ int cRider::estimateFinishScore()
     return points + static_cast<int>(remaining * rate);
 }
 #endif
+
+INCLUDE_RODATA("ai/rider", D_00457C78);
 
 INCLUDE_ASM("ai/rider", getMissionInt__C6cRider13eMissionQuery);
 #ifdef SKIP_ASM

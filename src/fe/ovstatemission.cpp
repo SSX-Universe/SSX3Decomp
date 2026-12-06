@@ -199,3 +199,10 @@ void cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing* thing, unsigned int eve
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstatemission", D_0046F4E0);
+
+INCLUDE_RODATA("fe/ovstatemission", D_0046F4F0);
+
+INCLUDE_RODATA("fe/ovstatemission", D_0046F500);
+

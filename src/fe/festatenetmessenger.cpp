@@ -170,6 +170,42 @@ int cFEStateNetMessenger::onWidgetMenu(cUIMenu* menu, unsigned int event, unsign
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461448);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461458);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461470);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461488);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004614A0);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004614B8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004614D0);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004614E8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461500);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461520);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461530);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461540);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461558);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461570);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461580);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461590);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004615A0);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004615B0);
+
 INCLUDE_ASM("fe/festatenetmessenger", onWidgetEvent__20cFEStateNetMessengerP8cUIThingUi);
 #ifdef SKIP_ASM
 void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
@@ -504,6 +540,20 @@ int cFEStateNetMessenger::func_001A4FB0(int event, tUnknownUserReply* reply)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004615F8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461618);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461628);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461648);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461660);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461678);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461690);
 
 INCLUDE_ASM("fe/festatenetmessenger", func_001A8E40__20cFEStateNetMessengeriPv);
 #ifdef SKIP_ASM
@@ -1065,6 +1115,52 @@ void cFEStateNetMessenger::func_001A71B0(int row, const char* name, int index)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461778);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461788);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461798);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004617A8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004617B8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004617C8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004617E0);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004617F8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461808);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461818);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461830);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461840);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461858);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461868);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461880);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461898);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004618B0);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004618C8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004618E0);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004618F8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461910);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461930);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461950);
+
 INCLUDE_ASM("fe/festatenetmessenger", func_001A7390__20cFEStateNetMessengerPCcb);
 
 INCLUDE_ASM("fe/festatenetmessenger", __24cFEStateReadMessagePopupP9cUIEngineP8cUIStatePCc);
@@ -1341,3 +1437,22 @@ void func_001A83D8(cUITextScroll* scroll, int width, int numLines, int oldLineSi
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004619A0);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004619B8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004619C8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004619D8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004619E8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_004619F8);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461A08);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461A18);
+
+INCLUDE_RODATA("fe/festatenetmessenger", D_00461A28);
+

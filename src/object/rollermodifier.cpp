@@ -143,3 +143,6 @@ void cRollerModifier::translateMe(const t4Vector& offset)
 #endif
 
 INCLUDE_ASM("object/rollermodifier", collide__15cRollerModifier);
+
+INCLUDE_RODATA("object/rollermodifier", D_0048F080);
+

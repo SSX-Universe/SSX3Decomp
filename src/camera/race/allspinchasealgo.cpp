@@ -292,3 +292,9 @@ void cPOST_RACE_1ChaseAlgorithm::snap(int viewIndex)
 }
 #endif
 
+INCLUDE_RODATA("camera/race/allspinchasealgo", _vt$26cPOST_RACE_1ChaseAlgorithm);
+
+INCLUDE_RODATA("camera/race/allspinchasealgo", _vt$24cSUPERPIPEChaseAlgorithm);
+
+INCLUDE_RODATA("camera/race/allspinchasealgo", _vt$20cSPOKEChaseAlgorithm);
+

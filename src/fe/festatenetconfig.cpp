@@ -206,6 +206,8 @@ void cFEStateNetConfig::func_001B4198()
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetconfig", D_00463ED0);
+
 INCLUDE_ASM("fe/festatenetconfig", onUpdate__17cFEStateNetConfig);
 #ifdef SKIP_ASM
 // Steps the memory card checks (Unknown708 is the step).
@@ -783,6 +785,44 @@ void cFEStateNetConfig::func_001B5830(cUIState* state, unsigned int event)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463F08);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463F20);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463F38);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463F58);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463F70);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463F88);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463F98);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463FB0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463FC0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463FD8);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00463FF0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464000);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464010);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464020);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464030);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464048);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464068);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464080);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464098);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B5A58__17cFEStateNetConfigP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -1455,6 +1495,50 @@ void cFEStateNetAccountMem::func_001B70A8()
     func_001B7778();
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetconfig", D_004641B0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_004641D0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_004641F0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464208);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464220);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464238);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464250);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464260);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464278);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464288);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_004642A0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_004642B0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_004642C0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_004642D0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_004642E0);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_004642F8);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464310);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464330);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464348);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464360);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464380);
+
+INCLUDE_RODATA("fe/festatenetconfig", D_00464398);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B70D0__21cFEStateNetAccountMemi);
 #ifdef SKIP_ASM

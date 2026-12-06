@@ -1591,3 +1591,199 @@ void cOVState_ENTERLODGE::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EDC0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EDD0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EDE0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EDF0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EE00);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EE10);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EE20);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EE30);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EE40);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EE50);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EE60);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EE78);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EE90);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EEA8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EEC0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EED0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EEF0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EF08);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EF20);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EF40);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EF50);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EF60);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EF70);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EF80);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EF90);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EFA0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EFB0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EFC0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EFD0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EFE0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046EFF8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F008);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F020);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F040);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F050);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F060);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F070);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F080);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F090);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F0A0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F0B0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F0C8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F0E0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F0F8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F110);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F128);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F140);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F158);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F168);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F178);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F188);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F198);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F1A8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F1B8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F1C8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F1E0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F1F0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F200);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F210);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F220);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F238);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F250);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F268);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F278);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F288);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F298);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F2A8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F2C0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F2D0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F2E8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F2F8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F308);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F318);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F328);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F338);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F348);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F358);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F368);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F378);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F388);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F398);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F3A8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F3B8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F3C8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F3D8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F3F0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F400);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F410);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F428);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F438);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F450);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F460);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F470);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F480);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F490);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F4A8);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F4C0);
+
+INCLUDE_RODATA("fe/ovstatelodge", D_0046F4D0);
+

@@ -244,3 +244,20 @@ bool cFEStateMemCard::onInputBegin(cUIInput* input)
     return false;
 }
 #endif
+
+INCLUDE_RODATA("fe/festatememcard", D_0045DC70);
+
+INCLUDE_RODATA("fe/festatememcard", D_0045DC80);
+
+INCLUDE_RODATA("fe/festatememcard", D_0045DC90);
+
+INCLUDE_RODATA("fe/festatememcard", D_0045DCA8);
+
+INCLUDE_RODATA("fe/festatememcard", D_0045DCC8);
+
+INCLUDE_RODATA("fe/festatememcard", D_0045DCD8);
+
+INCLUDE_RODATA("fe/festatememcard", D_0045DCE8);
+
+INCLUDE_RODATA("fe/festatememcard", D_0045DD00);
+

@@ -193,3 +193,5 @@ void cBEAggressionInterface::regressAggression()
 }
 #endif
 
+INCLUDE_RODATA("be/beintaggression", D_0045A898);
+

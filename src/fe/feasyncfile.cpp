@@ -214,3 +214,7 @@ void cFEAsyncManager::LoadDataFile(int fileNum)
 }
 #endif
 
+INCLUDE_RODATA("fe/feasyncfile", D_00461418);
+
+INCLUDE_RODATA("fe/feasyncfile", D_00461430);
+

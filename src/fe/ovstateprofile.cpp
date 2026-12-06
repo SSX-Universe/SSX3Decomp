@@ -273,6 +273,24 @@ int cOVState_PROFILE::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstateprofile", D_00471D50);
+
+INCLUDE_RODATA("fe/ovstateprofile", D_00471D68);
+
+INCLUDE_RODATA("fe/ovstateprofile", D_00471D78);
+
+INCLUDE_RODATA("fe/ovstateprofile", D_00471D90);
+
+INCLUDE_RODATA("fe/ovstateprofile", D_00471DA0);
+
+INCLUDE_RODATA("fe/ovstateprofile", D_00471DB0);
+
+INCLUDE_RODATA("fe/ovstateprofile", D_00471DC0);
+
+INCLUDE_RODATA("fe/ovstateprofile", D_00471DD8);
+
+INCLUDE_RODATA("fe/ovstateprofile", D_00471DE8);
+
 INCLUDE_ASM("fe/ovstateprofile", onWidgetEvent__16cOVState_PROFILEP8cUIThingUi);
 #ifdef SKIP_ASM
 // 5 picks a slot: on an empty one, asks for the player's name on the keyboard (up to eight characters, no space

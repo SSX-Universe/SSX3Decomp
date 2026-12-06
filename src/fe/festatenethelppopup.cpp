@@ -258,3 +258,20 @@ void cFEStateNetHelpPopup::func_001DA530(int index, unsigned int stringID)
     muiDescription[index] = stringID;
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenethelppopup", D_004679A0);
+
+INCLUDE_RODATA("fe/festatenethelppopup", D_004679B0);
+
+INCLUDE_RODATA("fe/festatenethelppopup", D_004679C0);
+
+INCLUDE_RODATA("fe/festatenethelppopup", D_004679D0);
+
+INCLUDE_RODATA("fe/festatenethelppopup", D_004679E0);
+
+INCLUDE_RODATA("fe/festatenethelppopup", D_004679F0);
+
+INCLUDE_RODATA("fe/festatenethelppopup", D_00467A00);
+
+INCLUDE_RODATA("fe/festatenethelppopup", D_00467A10);
+

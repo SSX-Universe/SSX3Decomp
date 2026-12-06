@@ -194,6 +194,8 @@ int FILESYS_waitop(int op)
 }
 #endif
 
+INCLUDE_RODATA("realcore/file/ps2/filesys", D_00495D28);
+
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 #ifdef SKIP_ASM
 // The operation table (unnamed global), declared without a size so it is reached by its address, not $gp.
@@ -475,6 +477,10 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDE50);
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDE78);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDF80);
+
+INCLUDE_RODATA("realcore/file/ps2/filesys", D_00495D68);
+
+INCLUDE_RODATA("realcore/file/ps2/filesys", D_00495D78);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_ExecCommand);
 #ifdef SKIP_ASM

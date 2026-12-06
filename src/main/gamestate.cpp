@@ -231,6 +231,8 @@ void cGFEventStartState::gainFocus(int startupFlag)
 }
 #endif
 
+INCLUDE_RODATA("main/gamestate", D_0047C010);
+
 INCLUDE_ASM("main/gamestate", update__18cGFEventStartState);
 
 INCLUDE_ASM("main/gamestate", loseFocus__18cGFEventStartState);
@@ -491,6 +493,10 @@ void cGFTrackStartState::preloadInit()
     mPreLoadState = 0;
 }
 #endif
+
+INCLUDE_RODATA("main/gamestate", D_0047C038);
+
+INCLUDE_RODATA("main/gamestate", D_0047C048);
 
 INCLUDE_ASM("main/gamestate", preloadUpdate__18cGFTrackStartState);
 

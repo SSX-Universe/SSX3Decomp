@@ -681,6 +681,18 @@ void cOVStateManager::triggerFinishOverlay()
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstates", D_004719F0);
+
+INCLUDE_RODATA("fe/ovstates", D_00471A00);
+
+INCLUDE_RODATA("fe/ovstates", D_00471A10);
+
+INCLUDE_RODATA("fe/ovstates", D_00471A20);
+
+INCLUDE_RODATA("fe/ovstates", D_00471A30);
+
+INCLUDE_RODATA("fe/ovstates", D_00471A40);
+
 INCLUDE_ASM("fe/ovstates", gotoNextOverlay__15cOVStateManager);
 #ifdef SKIP_ASM
 void cOVStateManager::gotoNextOverlay()
@@ -889,6 +901,16 @@ void cOVTemplate_Simple::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstates", D_00471AF8);
+
+INCLUDE_RODATA("fe/ovstates", D_00471B08);
+
+INCLUDE_RODATA("fe/ovstates", D_00471B18);
+
+INCLUDE_RODATA("fe/ovstates", D_00471B30);
+
+INCLUDE_RODATA("fe/ovstates", D_00471B48);
 
 INCLUDE_ASM("fe/ovstates", onCreateScreen__18cOVTemplate_Dialog);
 #ifdef SKIP_ASM
@@ -1372,6 +1394,36 @@ void cOVState_REPLAY::onUpdate()
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstates", D_00471BA0);
+
+INCLUDE_RODATA("fe/ovstates", D_00471BB0);
+
+INCLUDE_RODATA("fe/ovstates", D_00471BC0);
+
+INCLUDE_RODATA("fe/ovstates", D_00471BD0);
+
+INCLUDE_RODATA("fe/ovstates", D_00471BE0);
+
+INCLUDE_RODATA("fe/ovstates", D_00471BF0);
+
+INCLUDE_RODATA("fe/ovstates", D_00471C08);
+
+INCLUDE_RODATA("fe/ovstates", D_00471C20);
+
+INCLUDE_RODATA("fe/ovstates", D_00471C30);
+
+INCLUDE_RODATA("fe/ovstates", D_00471C40);
+
+INCLUDE_RODATA("fe/ovstates", D_00471C50);
+
+INCLUDE_RODATA("fe/ovstates", D_00471C60);
+
+INCLUDE_RODATA("fe/ovstates", D_00471C70);
+
+INCLUDE_RODATA("fe/ovstates", D_00471C80);
+
+INCLUDE_RODATA("fe/ovstates", D_00471C90);
+
 INCLUDE_ASM("fe/ovstates", setupCameraName__15cOVState_REPLAY);
 #ifdef SKIP_ASM
 // Labels the replay camera in use.
@@ -1448,4 +1500,6 @@ void cOVState::onUpdate()
     cUIState::onUpdate();
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstates", D_00471CC8);
 

@@ -456,6 +456,80 @@ void cUITemplate_MAP::setupScreenExit()
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstatemap", D_004704C8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004704D8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004704E8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004704F8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470508);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470518);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470528);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470538);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470548);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470558);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470568);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470578);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470588);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470598);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004705A8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004705B8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004705C8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004705D8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004705E8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470600);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470610);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470620);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470630);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470648);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470660);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470678);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470688);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004706A0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004706B8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004706C8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004706D8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004706E8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470700);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470718);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470730);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470748);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470760);
+
 INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__15cUITemplate_MAPP8cUIThingUi);
 #ifdef SKIP_ASM
 // Widget events: 5 selects, 6 goes back, 7 toggles the info panel, 1 and 2 highlight and unhighlight. Game state
@@ -1895,6 +1969,420 @@ void cUITemplate_MAP::showEventPath(char* name)
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstatemap", D_004707A0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004707B0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004707C0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004707D8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004707E8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004707F8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470808);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470818);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470828);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470840);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470850);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470860);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470870);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470888);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004708A0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004708B8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004708D0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004708E0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004708F8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470908);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470918);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470928);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470938);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470948);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470960);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470978);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470990);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004709A8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004709C0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004709D8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004709F0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470A08);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470A20);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470A30);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470A48);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470A60);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470A70);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470A80);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470A98);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470AA8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470AB8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470AC8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470AD8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470AE8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470AF8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470B08);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470B20);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470B38);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470B50);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470B68);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470B80);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470B98);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470BB0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470BC8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470BE0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470BF8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470C10);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470C20);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470C30);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470C48);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470C60);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470C70);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470C88);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470C98);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470CB0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470CC8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470CD8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470CE8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470D00);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470D10);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470D28);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470D40);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470D58);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470D68);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470D80);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470D90);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470DA8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470DC0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470DD8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470DE8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470E00);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470E10);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470E20);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470E30);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470E40);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470E50);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470E68);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470E80);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470E98);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470EB0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470EC0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470ED0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470EE0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470EF0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470F00);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470F18);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470F28);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470F38);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470F48);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470F58);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470F70);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470F90);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470FA8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470FC0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470FD0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470FE0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00470FF0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471000);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471010);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471020);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471030);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471040);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471058);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471068);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471078);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471088);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004710A0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004710B8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004710D0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004710F0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471108);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471128);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471140);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471158);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471170);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471188);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004711A0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004711B8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004711C8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004711D8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004711E8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471200);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471218);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471230);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471248);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471260);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471278);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471298);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004712B0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004712C8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004712E0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004712F0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471300);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471318);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471330);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471348);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471358);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471368);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471378);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471388);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471398);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004713A8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004713C0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004713D0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004713E0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004713F0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471400);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471410);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471420);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471438);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471448);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471458);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471468);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471478);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471488);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004714A0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004714B0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004714C0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004714D0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004714E0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004714F0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471500);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471510);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471520);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471530);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471548);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471558);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471568);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471580);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471590);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004715A0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004715B8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004715D0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004715E8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004715F8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471608);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471628);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471640);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471650);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471668);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471680);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471698);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004716B0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004716C8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004716D8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004716E8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004716F8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471710);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471720);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471738);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471748);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471758);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471770);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471780);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471790);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004717A0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004717B0);
+
 INCLUDE_ASM("fe/ovstatemap", setupLocationInfo__15cUITemplate_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", setWidgetHiliteColor__15cUITemplate_MAPP7cUITextb);
@@ -2163,6 +2651,18 @@ void cOVState_MAP::setupScreenExit()
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstatemap", D_004717F8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471808);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471818);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471828);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471838);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471850);
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__12cOVState_MAPP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -2589,4 +3089,26 @@ void cOVState_MAP::cleanupIndicators()
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471890);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004718A0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004718B8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004718C8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004718D8);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004718F0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471908);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471918);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471930);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471940);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471958);
 

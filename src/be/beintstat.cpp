@@ -606,3 +606,5 @@ bool cBEStatInterface::shouldCelebrateTrick(int rider, int trick) const
 }
 #endif
 
+INCLUDE_RODATA("be/beintstat", D_0045A2B0);
+

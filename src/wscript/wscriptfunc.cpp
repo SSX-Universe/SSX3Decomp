@@ -778,6 +778,12 @@ luno::cLunoVar SetGameModeFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489750);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489768);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489778);
+
 INCLUDE_ASM("wscript/wscriptfunc", SectionFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
 // Loads, activates or switches a world section for the script's human rider (the PSP's inline sectionCommand).

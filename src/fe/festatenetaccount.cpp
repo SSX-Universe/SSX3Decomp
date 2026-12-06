@@ -291,6 +291,8 @@ int cFEStateNet::handleEvent(int event, void* data)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetaccount", D_00461B30);
+
 INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__11cFEStateNetiPv);
 #ifdef SKIP_ASM
 int cFEStateNet::func_001A8E40(int event, void* data)
@@ -444,6 +446,10 @@ void cFEStateNet::func_001A92D8(cUIState* state, unsigned int event)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetaccount", D_00461C40);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461C60);
+
 INCLUDE_ASM("fe/festatenetaccount", func_001A93D0__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
 // The default popup handling: most answers close the popup; 0x16 forgets it when it is the state's own.
@@ -575,6 +581,12 @@ void cFEStateNet::func_001A9710(cUIState* state, unsigned int event)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461CA0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461CC0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461CD8);
 
 INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -917,6 +929,222 @@ void cFEStateNet::func_001AB108()
     func_001A9BC0(popup);
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461D28);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461D40);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461D58);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461D68);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461D88);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461DA0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461DC0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461DE0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461E00);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461E20);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461E38);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461E50);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461E70);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461E88);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461EA0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461EB8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461ED8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461EF0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461F08);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461F28);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461F40);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461F60);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461F80);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461F98);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461FB0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461FC8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461FD8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00461FF8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462010);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462028);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462040);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462058);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462078);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462090);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004620A8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004620C8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004620E0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004620F0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462108);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462118);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462130);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462140);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462158);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462170);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462190);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004621A8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004621C0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004621D8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004621E8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462200);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462218);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462230);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462248);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462268);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462280);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462298);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004622B8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004622D0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004622E8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462308);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462320);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462338);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462358);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462378);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462398);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004623B0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004623C8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004623E0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004623F8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462418);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462430);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462450);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462468);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462480);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462498);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004624B0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004624D0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004624E8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462510);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462528);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462548);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462560);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462580);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462598);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004625B0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004625C8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004625E8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462600);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462618);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462638);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462650);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462668);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462678);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462688);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004626A0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004626B8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004626D0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004626E8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462700);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462710);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462728);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462740);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462750);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462768);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462780);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004627A0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004627B8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004627D8);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AB178__11cFEStateNeti);
 #ifdef SKIP_ASM
@@ -1304,6 +1532,82 @@ int cFEUseExistingAccount::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
     return 0x101;
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462938);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462958);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462970);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462988);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004629A0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004629C8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004629E8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462A08);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462A20);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462A40);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462A58);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462A78);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462A90);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462AA8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462AC8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462AE8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462B00);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462B20);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462B38);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462B48);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462B58);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462B70);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462B88);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462BA0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462BB0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462BD0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462BF0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462C08);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462C28);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462C50);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462C70);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462C88);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462C98);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462CB8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462CD0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462CE8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462D00);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462D10);
 
 INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__21cFEUseExistingAccountP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -1727,6 +2031,48 @@ void cFEStateSelectPersona::func_001DE868(cUIState* state)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetaccount", D_00462D48);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462D68);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462D80);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462D98);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462DB0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462DC8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462DE0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462E00);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462E10);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462E20);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462E30);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462E40);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462E58);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462E70);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462E88);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462EA0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462EB8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462ED0);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462EE8);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462F08);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462F18);
+
 INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__21cFEStateSelectPersonaP8cUIThingUi);
 #ifdef SKIP_ASM
 void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
@@ -1833,6 +2179,10 @@ void cFEStateSelectPersona::func_001AD9C8(cUIState* popup, unsigned int event)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetaccount", D_00462F58);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00462F78);
+
 INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__21cFEStateSelectPersonaiPv);
 #ifdef SKIP_ASM
 int cFEStateSelectPersona::func_001A8E40(int event, void* data)
@@ -1931,3 +2281,8 @@ void cFEStateSelectPersona::func_001ADC30(void* data)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatenetaccount", D_00463090);
+
+INCLUDE_RODATA("fe/festatenetaccount", D_004630A8);
+

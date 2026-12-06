@@ -9,7 +9,8 @@ function files, and inserts each INCLUDE_RODATA just before the INCLUDE_ASM of t
 next migrated symbol (or at the end of the file).
 
     python3 scripts/place_rodata.py <unit> --syms D_0048DD40,D_0048DDD8,...
-    python3 scripts/place_rodata.py <unit> --from-link /tmp/nj.log
+    python3 scripts/place_rodata.py <unit> --from-link /tmp/nj.log [--range 0xLO,0xHI]
+--range keeps only the symbols inside the unit's own piece (needed when the link log covers several units).
 Then run configure.py -c -o (splat emits the INCLUDE_RODATA files) and verify_build.sh.
 """
 import glob, os, re, sys
@@ -17,9 +18,19 @@ import glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+_named = {}
+
+
 def addr(sym):
     m = re.search(r"_([0-9A-F]{8})$", sym)
-    return int(m.group(1), 16) if m else None
+    if m:
+        return int(m.group(1), 16)
+    if not _named:        # a named constant (a vtable, a table): its address is in symbol_addrs.txt
+        for line in open(os.path.join(ROOT, "config", "symbol_addrs.txt"), encoding="utf-8", errors="replace"):
+            n = re.match(r"\s*(\S+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", line)
+            if n:
+                _named[n.group(1)] = int(n.group(2), 16)
+    return _named.get(sym)
 
 
 def main():
@@ -28,7 +39,13 @@ def main():
         syms = sys.argv[sys.argv.index("--syms") + 1].split(",")
     else:
         log = open(sys.argv[sys.argv.index("--from-link") + 1], encoding="utf-8", errors="replace").read()
-        syms = sorted(set(re.findall(r"undefined reference to `((?:D|jtbl)_[0-9A-F]{8})'", log)))
+        syms = sorted(set(re.findall(r"undefined reference to `([^']+)'", log)))
+        syms = [s for s in syms if addr(s)]
+    if "--range" in sys.argv:      # keep only the symbols inside the unit's piece: --range 0xLO,0xHI (VRAM)
+        lo, hi = (int(x, 16) for x in sys.argv[sys.argv.index("--range") + 1].split(","))
+        syms = [s for s in syms if lo <= addr(s) < hi]
+    if False:
+        pass
     # migrated symbols: glabels inside the .rodata block of each function file
     migrated = []   # (addr, sym, function)
     src_text = open(os.path.join(ROOT, "src", unit + ".cpp"), encoding="utf-8").read()

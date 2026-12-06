@@ -63,3 +63,6 @@ void cFEStateSelectMultiplayerMode::onWidgetEvent(cUIThing* widget, unsigned int
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festateselectmultiplayermode", D_004613B8);
+

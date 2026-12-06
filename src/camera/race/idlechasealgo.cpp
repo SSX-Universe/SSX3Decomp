@@ -64,3 +64,6 @@ void cIdleChaseAlgorithm::snap(int viewIndex)
     }
 }
 #endif
+
+INCLUDE_RODATA("camera/race/idlechasealgo", _vt$19cIdleChaseAlgorithm);
+

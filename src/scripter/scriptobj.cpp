@@ -82,3 +82,5 @@ void cScriptObject::OnEndObjectUse(int playerId)
 }
 #endif
 
+INCLUDE_RODATA("scripter/scriptobj", _vt$13cScriptObject);
+

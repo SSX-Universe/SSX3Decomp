@@ -890,3 +890,9 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstatehud", D_00477F30);
+
+INCLUDE_RODATA("fe/ovstatehud", D_00478008);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0047802C);
+

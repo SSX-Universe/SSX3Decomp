@@ -499,3 +499,24 @@ void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstatereplay", D_004700E0);
+
+INCLUDE_RODATA("fe/ovstatereplay", D_004700F0);
+
+INCLUDE_RODATA("fe/ovstatereplay", D_00470100);
+
+INCLUDE_RODATA("fe/ovstatereplay", D_00470118);
+
+INCLUDE_RODATA("fe/ovstatereplay", D_00470130);
+
+INCLUDE_RODATA("fe/ovstatereplay", D_00470148);
+
+INCLUDE_RODATA("fe/ovstatereplay", D_00470158);
+
+INCLUDE_RODATA("fe/ovstatereplay", D_00470168);
+
+INCLUDE_RODATA("fe/ovstatereplay", D_00470178);
+
+INCLUDE_RODATA("fe/ovstatereplay", D_00470188);
+

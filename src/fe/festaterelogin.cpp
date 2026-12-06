@@ -50,3 +50,8 @@ void cFEStateRelogin::onPopupEvent(cUIState* popup, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/festaterelogin", func_001D5280);
+
+INCLUDE_RODATA("fe/festaterelogin", D_00467778);
+
+INCLUDE_RODATA("fe/festaterelogin", D_00467790);
+

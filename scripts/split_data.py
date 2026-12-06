@@ -6,7 +6,8 @@ Each source file's constants are contiguous and in the same link order as its co
 .text order (the longest increasing chain, so a stray reference can't scramble the layout). Each kept unit
 gets the piece from its lowest referenced constant up to the first label after its highest one; data in
 between units (used only by code still in asm segments, or not referenced at all) stays in unnamed
-pieces. A .rodata piece becomes the unit's own `.rodata` (splat migrates it into INCLUDE_RODATA lines; run
+pieces. Every unnamed piece of the section is split this way (one-function `_Unknown` units get no piece
+unless --unknown is given). A .rodata piece becomes the unit's own `.rodata` (splat migrates it into INCLUDE_RODATA lines; run
 scripts/place_rodata.py after a link). .data, .lit4 and .sdata pieces are plain asm segments named after
 their unit (splat has no migration for them): the bytes and labels are unchanged, so the build stays
 byte-identical, and a unit can later take its data into C++.
@@ -28,7 +29,7 @@ CLUSTER_GAP = 0x1000
 def read_segments():
     segs = []
     for i, line in enumerate(open(YAML, encoding="utf-8").read().split("\n")):
-        m = re.match(r"(\s*)- \[0x([0-9a-fA-F]+), (\w+)(?:, ([^\]]+))?\]", line)
+        m = re.match(r"(\s*)- \[0x([0-9a-fA-F]+), ([.\w]+)(?:, ([^\]]+))?\]", line)
         if m:
             segs.append(dict(line=i, indent=m.group(1), start=int(m.group(2), 16), kind=m.group(3),
                              name=(m.group(4) or "").strip()))
@@ -94,57 +95,82 @@ def longest_chain(items):
     return out[::-1]
 
 
-def main():
-    kind = sys.argv[1] if len(sys.argv) > 1 else "rodata"
-    segs = read_segments()
-    sec = next(s for s in segs if s["kind"] == kind and not s["name"])
-    nxt = segs[segs.index(sec) + 1]["start"] if segs.index(sec) + 1 < len(segs) else None
-    path = section_file(kind, sec["start"])
-    if path:
-        lab = labels(path)
-    else:
-        # the section is already cut into pieces: read the labels of every piece's file
-        pieces = glob.glob(os.path.join(ROOT, "asm", "data", "**", f"*.{kind}.s"), recursive=True)
-        if not pieces:
-            sys.exit(f"no asm/data file for {kind} at 0x{sec['start']:X}; run configure.py -c -o first")
-        lab = sorted({a for p in pieces for a in labels(p)})
-    if kind != "rodata":
-        # Cut only at 8-byte-aligned labels: the asm pieces use .align 3, and a piece that starts or ends off
-        # alignment is padded or loses its trailing bytes, which moves everything after it.
-        lab = [a for a in lab if a % 8 == 0]
-    lo_v, hi_v = sec["start"] + DELTA, (nxt + DELTA) if nxt else lab[-1] + 1
-    syms = symbol_table()
+_cache = {}
 
-    unit_refs = {}
-    users = {}
+
+def unit_references(segs, syms):
+    """Per cpp unit, every data address its functions refer to; and how many units/asm functions use each."""
+    if _cache:
+        return _cache["unit_refs"], _cache["users"]
+    unit_refs, users = {}, {}
     for s in segs:
         if s["kind"] != "cpp":
             continue
         used = set()
         for p in glob.glob(os.path.join(ROOT, "asm", "nonmatchings", s["name"], "*.s")):
-            used |= {a for a in refs(open(p, encoding="utf-8", errors="replace").read(), syms) if lo_v <= a < hi_v}
+            used |= refs(open(p, encoding="utf-8", errors="replace").read(), syms)
         unit_refs[s["name"]] = used
         for a in used:
             users[a] = users.get(a, 0) + 1
     # also count references from code still in asm segments, so data they share with a unit isn't
     # taken as that unit's own
     for s in segs:
-        if s["kind"] == "asm" and s["start"] < sec["start"]:
+        if s["kind"] == "asm":
             p = os.path.join(ROOT, "asm", "%X.s" % s["start"])
             if os.path.exists(p):
                 for chunk in re.split(r"\nglabel ", open(p, encoding="utf-8", errors="replace").read()):
                     for a in refs(chunk, syms):
-                        if lo_v <= a < hi_v:
-                            users[a] = users.get(a, 0) + 1
+                        users[a] = users.get(a, 0) + 1
+    _cache.update(unit_refs=unit_refs, users=users)
+    return unit_refs, users
+
+
+def main():
+    kind = sys.argv[1] if len(sys.argv) > 1 else "rodata"
+    # every unnamed piece, last first, so the yaml line numbers of the earlier ones stay valid
+    for start in sorted((s["start"] for s in read_segments() if s["kind"] == kind and not s["name"]), reverse=True):
+        split_piece(kind, start)
+
+
+def split_piece(kind, piece_start):
+    segs = read_segments()
+    own = (kind, "." + kind)
+    sec = next(s for s in segs if s["kind"] == kind and not s["name"] and s["start"] == piece_start)
+    nxt = segs[segs.index(sec) + 1]["start"] if segs.index(sec) + 1 < len(segs) else None
+    path = section_file(kind, sec["start"])
+    if not path:
+        sys.exit(f"no asm/data file for {kind} at 0x{sec['start']:X}; run configure.py -c -o first")
+    lab = labels(path)
+    if kind != "rodata":
+        # Cut only at 8-byte-aligned labels: the asm pieces use .align 3, and a piece that starts or ends off
+        # alignment is padded or loses its trailing bytes, which moves everything after it.
+        lab = [a for a in lab if a % 8 == 0]
+    lo_v, hi_v = sec["start"] + DELTA, (nxt + DELTA) if nxt else lab[-1] + 1
+    syms = symbol_table()
+    unit_refs, users = unit_references(segs, syms)
+
+    # the whole section's range, the units that already own a piece of it, and the .text position of the
+    # owners of the named pieces on either side of this one (a new piece must lie between them in .text too)
+    kind_segs = [s for s in segs if s["kind"] in own]
+    sec_lo = kind_segs[0]["start"] + DELTA
+    after_last = segs[segs.index(kind_segs[-1]) + 1]["start"] + DELTA if segs.index(kind_segs[-1]) + 1 < len(segs) else hi_v
+    text_pos = {s["name"]: i for i, s in enumerate(segs) if s["kind"] == "cpp"}
+    owners = {s["name"] for s in kind_segs if s["name"]}
+    before = [text_pos[s["name"]] for s in kind_segs if s["name"] in text_pos and s["start"] < sec["start"]]
+    after = [text_pos[s["name"]] for s in kind_segs if s["name"] in text_pos and s["start"] > sec["start"]]
+    pos_lo, pos_hi = (before[-1] if before else -1), (after[0] if after else len(segs))
 
     items = []
     for s in segs:
-        if s["kind"] != "cpp":
+        if s["kind"] != "cpp" or s["name"] in owners or not pos_lo < text_pos[s["name"]] < pos_hi:
             continue
-        used = {a for a in unit_refs[s["name"]] if users[a] == 1}
+        if s["name"].startswith("_Unknown") and "--unknown" not in sys.argv:
+            continue
+        used = {a for a in unit_refs[s["name"]] if sec_lo <= a < after_last and users[a] == 1}
         if used:
             # a file's constants are contiguous: keep the biggest cluster (a stray reference to another
-            # file's data would otherwise stretch the range over its neighbours)
+            # file's data would otherwise stretch the range over its neighbours); a unit gets a piece only
+            # where that cluster is, so it never ends up with two
             pts = sorted(used)
             clusters, cur = [], [pts[0]]
             for a in pts[1:]:
@@ -154,7 +180,8 @@ def main():
                 cur.append(a)
             clusters.append(cur)
             best = max(clusters, key=len)
-            items.append((best[0], best[-1], s["name"]))
+            if lo_v <= best[0] and best[-1] < hi_v:
+                items.append((best[0], best[-1], s["name"]))
     chain = longest_chain(items)
     pieces = []      # (vram start, unit or None)
     pos = lo_v
@@ -172,7 +199,9 @@ def main():
     if pos < hi_v:
         pieces.append((pos, None))
     named = [p for p in pieces if p[1]]
-    print(f"{kind}: {len(items)} units reference it, {len(chain)} in order, {len(named)} named pieces")
+    if not named:
+        return
+    print(f"{kind} 0x{lo_v:08X}: {len(items)} units reference it, {len(chain)} in order, {len(named)} named pieces")
     for v, u in (pieces if "--all" in sys.argv else pieces[:12]):
         print(f"   0x{v:08X} {u or '-'}")
     if "--apply" not in sys.argv:

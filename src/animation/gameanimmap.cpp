@@ -224,3 +224,6 @@ INCLUDE_ASM("animation/gameanimmap", func_00315A00);
 #ifdef SKIP_ASM
 // GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
 #endif
+
+INCLUDE_RODATA("animation/gameanimmap", D_0048CFC0);
+

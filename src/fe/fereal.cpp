@@ -338,6 +338,32 @@ tUnknownFEUISound::tUnknownFEUISound()
 #endif
 
 // Plays a menu sound through cSSXAudio (cSSXAudio::MenuSound).
+INCLUDE_RODATA("fe/fereal", D_00461278);
+
+INCLUDE_RODATA("fe/fereal", D_00461288);
+
+INCLUDE_RODATA("fe/fereal", D_00461298);
+
+INCLUDE_RODATA("fe/fereal", D_004612A8);
+
+INCLUDE_RODATA("fe/fereal", D_004612B8);
+
+INCLUDE_RODATA("fe/fereal", D_004612D0);
+
+INCLUDE_RODATA("fe/fereal", D_004612E8);
+
+INCLUDE_RODATA("fe/fereal", D_00461308);
+
+INCLUDE_RODATA("fe/fereal", D_00461320);
+
+INCLUDE_RODATA("fe/fereal", D_00461330);
+
+INCLUDE_RODATA("fe/fereal", D_00461348);
+
+INCLUDE_RODATA("fe/fereal", D_00461358);
+
+INCLUDE_RODATA("fe/fereal", D_00461370);
+
 INCLUDE_ASM("fe/fereal", playSound__17tUnknownFEUISoundi);
 #ifdef SKIP_ASM
 void tUnknownFEUISound::playSound(int sound)

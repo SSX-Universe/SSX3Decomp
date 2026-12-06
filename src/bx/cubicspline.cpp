@@ -236,3 +236,6 @@ float cCubicSplineInterpolant::evaluate(float x)
     }
 }
 #endif
+
+INCLUDE_RODATA("bx/cubicspline", D_0048DB38);
+

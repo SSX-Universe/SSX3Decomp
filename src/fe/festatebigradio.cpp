@@ -202,6 +202,40 @@ void cFEStateAudioOptions::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatebigradio", D_00460400);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460410);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460420);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460430);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460440);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460450);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460460);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460470);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460488);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460498);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004604B0);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004604C0);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004604E0);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004604F8);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460510);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460528);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460540);
+
 INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__20cFEStateAudioOptionsP8cUIThingUi);
 #ifdef SKIP_ASM
 // Event 5 picks a radio mode (the request line and playlist modes only once a request list exists) or opens
@@ -1056,4 +1090,60 @@ int cFEStateRequestLine::getSongCost(int songIndex)
     return 5000;
 }
 #endif
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460578);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460588);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460598);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004605A8);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004605B8);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004605C8);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004605D8);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004605F0);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460600);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460610);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460620);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460630);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460640);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460650);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460668);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460678);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460688);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004606B0);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004606C8);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004606E0);
+
+INCLUDE_RODATA("fe/festatebigradio", D_004606F8);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460710);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460720);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460738);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460748);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460758);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460770);
+
+INCLUDE_RODATA("fe/festatebigradio", D_00460780);
 

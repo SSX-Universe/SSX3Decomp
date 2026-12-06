@@ -714,6 +714,8 @@ void cReplay::freeReplayFrame(cReplayFrame* frame)
 }
 #endif
 
+INCLUDE_RODATA("replay/replay", D_004817B0);
+
 INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
 #ifdef SKIP_ASM
 // Whether the AI should hold still for the current replay state.

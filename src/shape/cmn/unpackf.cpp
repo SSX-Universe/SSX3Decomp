@@ -356,3 +356,8 @@ void* SHAPE_unpack(void* image)
     return shape;
 }
 #endif
+
+INCLUDE_RODATA("shape/cmn/unpackf", D_004956E0);
+
+INCLUDE_RODATA("shape/cmn/unpackf", D_004956E8);
+

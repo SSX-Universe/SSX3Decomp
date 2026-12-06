@@ -532,3 +532,10 @@ int HUFF_decode(const void* source, int unknown, void* dest)
     return HUFF_decompress((unsigned char*)source, (unsigned char*)dest);
 }
 #endif
+
+INCLUDE_RODATA("util/huffread", D_004865C8);
+
+INCLUDE_RODATA("util/huffread", D_004865D8);
+
+INCLUDE_RODATA("util/huffread", D_004865F0);
+

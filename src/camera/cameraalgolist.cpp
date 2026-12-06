@@ -75,3 +75,5 @@ void cCameraAlgoList::removeAll()
 }
 #endif
 
+INCLUDE_RODATA("camera/cameraalgolist", D_0045B1F0);
+
