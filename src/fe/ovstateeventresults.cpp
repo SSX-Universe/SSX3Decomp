@@ -676,20 +676,12 @@ void cUnknownOVState473ED8::onCreateScreen()
 
     cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext")));
     int medal = D_00536730[human];
-    switch (medal) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
+    if (medal == 0 || medal == 1 || medal == 2 || medal == 3) {
         help->setUnicodeStringByID(GetHashValue32("kT_HELPCongratWonChal"));
-        break;
-    default:
-        if (static_cast<unsigned int>(kind) < 3) {
-            help->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatTime"));
-        } else {
-            help->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatScore"));
-        }
-        break;
+    } else if (static_cast<unsigned int>(event - 6) < 3) {
+        help->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatTime"));
+    } else {
+        help->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatScore"));
     }
     if (cGameModeMan::bGiveUp[human]) {
         help->setVisible(false);

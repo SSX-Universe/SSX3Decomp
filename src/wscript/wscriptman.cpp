@@ -1808,9 +1808,10 @@ void cCollectPool::init()
     PoolId = 0xFFFFFFFF;
     Size = 0;
     NumInstIds = 0;
+    unsigned int invalid = 0xFFFFFFFF;
     for (int i = 63; i >= 0; i--)
     {
-        InstIds[i] = tResourceID::Invalid();
+        InstIds[i].m_ID = invalid;
     }
 }
 #endif

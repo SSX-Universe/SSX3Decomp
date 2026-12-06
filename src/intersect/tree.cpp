@@ -73,7 +73,6 @@ void SphereTree::MoveOffset(const t4Vector& offset)
 
 INCLUDE_ASM("intersect/tree", TransformAbs__10SphereTreeRC8t4Matrixf);
 #ifdef SKIP_ASM
-// 95.95%: retail stores scale after the matrix product (docs/problematic_functions.md).
 // Like TransformRel, but from the starting axes and the root centre.
 void SphereTree::TransformAbs(const t4Matrix& matrix, float s)
 {
@@ -82,8 +81,8 @@ void SphereTree::TransformAbs(const t4Matrix& matrix, float s)
         axis[7 - i] = axis[i] * -1.0f;
     }
     const t3Vector& center = treeInfo->rootCenter;
-    scale = s;
     transCenter = matrix * t4Vector(t3Vector(center.x * s, center.y * s, center.z * s), 1.0f);
+    scale = s;
 }
 #endif
 

@@ -4,12 +4,14 @@
 
 INCLUDE_ASM("bx/cubicspline", evaluate__15cCSICubicSplinef);
 #ifdef SKIP_ASM
-// 91%: same operations, the float registers are assigned differently; see docs/problematic_functions.md
+// 93%: same operations, only D and A are loaded in the other order; see docs/problematic_functions.md
 float cCSICubicSpline::evaluate(float x)
 {
     float dx = x - X0;
     float dx2 = dx * dx;
-    return dx * A * dx2 + (C * dx + D + B * dx2);
+    float linear = C * dx + D;
+    float quadratic = B * dx2;
+    return dx * A * dx2 + (linear + quadratic);
 }
 #endif
 

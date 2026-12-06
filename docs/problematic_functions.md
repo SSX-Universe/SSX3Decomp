@@ -36,7 +36,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | render/irradiance | `func_00389308__11cIrradianceffffRC8t3Vector` | 54.19% | equivalent | Same arithmetic and constants. The nine SH projections per channel (0.282095, 0.488603, 1.092548, 0.315392, 0.546274) are stored to a stack array, and the cosine-lobe factors (0.858086, 1.023328, 0.886227, 0.247708, 0.429043, 0.743125) fold them into the ten rows. With the source using the constants in retail's literal-pool order, all 11 are hoisted in the same order. What's left is register allocation: retail moves x to $f16, keeps scale and x^2-y^2 in callee-saved registers (11 saved; ours 9), reloads sh[0] from the stack, and addresses rows 0 and 1..6 through two stepped pointers. Tried: the rows through Row(k), a stepped channel pointer, the array outside the loop, the scaled terms as separate locals (38.31%), and the natural sh store order |
 | fe/ovstatenewrecord | `onCreateScreen__22cOVState_HEAT_PREEVENT` | 95.85% | equivalent | Register allocation only (same size apart from one hoisted instruction): retail keeps this in s5, the heat in s4 and the character interface in fp, spills the loop limit and spills the score interface; ours swaps this/heat, keeps the loop limit in s7 and spills the character interface. Tried statement order, argument temporaries, array-pointer locals and a format-string local |
 | fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473E00` | 84.89% | equivalent | Register allocation: retail keeps human rider in s4 and rewards in s5 (spilling human*4); ours spills the raw index and puts rewards in s6. new_record test is 5 instructions shorter |
-| fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473ED8` | 93.92% | equivalent | Register allocation (retail keeps event-6 late in s7, human in s8) and the 0..3 medal test: retail is a four-compare chain, ours folds to one range test (slti 4) |
+| fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473ED8` | 95.62% | equivalent | Register allocation (retail keeps event-6 late in s7, human in s8) and the 0..3 medal test: retail is a four-compare chain (`beqz`, `== 1`, `== 2`, `!= 3`) over one body, ours folds to one range test (sltiu 4). Writing the help text's time/score test as `event - 6` again instead of the `kind` local gave 95.62%. Tried for the chain: `medal == 0 \|\| medal == 1 \|\| ...` on a local, on the array element, nested, negated and on a local enum (all fold), an else-if chain or a switch with the body repeated per case (92.53–94.93%, not merged back), and a volatile local (95.94% but 32 bytes longer). |
 | fe/ovstateeventresults | `onCreateScreen__21cUnknownOVState473D28` | 96.57% | equivalent | Register allocation only (same size): retail has human in s0 and medal in s1 (ours swapped), keeps the new_record widget in s2, and the setUnicodeString call args are scheduled in the other order |
 | animation/gameanimmap | `func_003150F8` | 97.83% | equivalent | The static initialiser (config/static_inits.txt). Only the region type's layer constant differs: retail loads it as `addiu v0, zero, -1` and reuses the register for the sb and the andi, ours as 0xFF. Layer 0xFFFFFFFF or -1 gives lui/ori (unsigned ctor argument) and 74.62%; (0xFF, 0xFFFFFFFF) is the same 97.83%. A signed tWorldPainterRegionType ctor argument may fix it (shared header, untried) |
 | animation/animmodel | `_$_10cAnimModel` | 99.97% | equivalent | Two stack spill slots swapped: retail keeps the in-charge flag at sp+0x4 and the LOD counter at sp+0x8, ours the reverse. Tried: lod declared first, a do-while LOD loop, a tModelPartData& local |
@@ -57,7 +57,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | object/railmannode | `unloadSection__12cRailManNodeUi` | 99.28% | equivalent | Writing the section test as `(ActiveNode->RailInfo + i)->` gives retail's two separate entry addresses and the beq (95.84% with `RailInfo[i]` in both). Left: the operands of both `addu`s are swapped (retail i*4 + node first, then node + i*4). Tried with it: the pointer form or `i +` in the first test (95.53%), `i[...]`, `&RailInfo[i]`, an unsigned counter (97.41%), `~0`, `&&`, continue, a local node, a tResourceID copy and an entry pointer |
 | ai/motion/wipeoutmotion | `func_00137138__14cWipeoutMotion` | 98.85% | equivalent | Same size as retail. The only difference: -fforce-addr keeps the address of the temporary used by the first push (sp+0x3E0) in s0 and reuses it for the applyForce argument of the bounce, so retail's two argument set-ups come out in the other order. `push = ...` as an assignment removes the reuse but adds a temporary; an if block around the rest, other multiply orders, a reference or direct-init for push, a local for the timer rate and an inline board move did not help. |
 | ai/motion/wipeoutmotion | `stepGroundMotion__14cWipeoutMotion` | 99.08% | equivalent | Same size as retail. Two spots differ: in the applyForce call on the ground instance, retail keeps the active node in a4 with a plain beqz and sets the info argument in the delay slot, where ours keeps it in a1 behind a beqzl; and the call's argument set-up is scheduled differently around the force temporary. Tried: `info.Inst && info.Inst->m_pActiveNode`, an assignment in the condition, a named force or change vector (all 97.99-99.08%). The patch reset test goes through a short parameter (PSP tIntersectInfo::isPatchResetSurface(short)), which gives retail's lh |
-| util/consoleconfig | `numberOfDays__14cConsoleConfigii` | 86.82% | equivalent | Register choice only in the month adjustment (ours copies month to a3 first and uses movn instead of movz) and the 28/29 operand order. Tried leap-first, goto, switch and local-result forms |
+| util/consoleconfig | `numberOfDays__14cConsoleConfigii` | 86.82% | equivalent | Register choice only in the month adjustment (ours copies month to a3 first and uses movn instead of movz) and the 28/29 operand order. Tried leap-first, goto, switch and local-result forms. 2026-12-06: the month bump as a ternary in both directions (64.68%), `!(month < 8)`, an empty if with else, `> 7`, and if/return for the parity (84.00–86.82%) |
 | util/menu | `render__5cMenu` | 93.45% | equivalent | Instruction scheduling only: the first height test against the layout, and the order the arrow rectangles load their constants |
 | util/menu | `renderUpArrow__5cMenuRC5tRect` | 96.04% | equivalent | FPU register numbering while building the six vertex positions, and where the graphics manager is reloaded before the draw call |
 | util/menu | `renderDownArrow__5cMenuRC5tRect` | 91.02% | equivalent | As renderUpArrow, plus the order of the coordinate calculations |
@@ -256,13 +256,6 @@ The g++ maximum operator (`a >? b`, which compiles to `max.s`) fixed this for cF
 cRGBTitleMenuItem::preRender: `EA::Math::fMax`'s inline asm numbers the operands the other way round.
 cAngleMenuItem::input uses `>?` too but still numbers the FPU registers of its step/clamp block differently.
 
-## wscript/wscriptman: init__12cCollectPool (77%)
-
-Sets PoolId to 0xFFFFFFFF, clears Size and NumInstIds, then fills InstIds[64] with tResourceID::Invalid(),
-counting down from the last entry. Retail builds the fill value with `lui/ori` (an unsigned 0xFFFFFFFF, like
-PoolId) before the loop; ours gets `addiu -1`. Tried: assigning `m_ID = 0xFFFFFFFF` directly or through a
-setter (81%), and Invalid() with an initializer (77%).
-
 ## ui/uithing: applyPivot__8cUIThingP8t3VectorRC8t3Vector (98%)
 
 Only register numbering differs: retail keeps the pivot bits in a0 (this is dead after the load), ours in v1.
@@ -273,15 +266,6 @@ Tried the bits as int/unsigned char/char locals and reading mAttr.mPivot each ti
 Returns (640 - mvCurSize.x) / 2 - mvPosTitle.x unless mbCenterText, else 0. Retail branches over the
 computation to a shared `return 0`; the closest so far keeps the result in a local initialised to 0. A plain
 if/return was 52%.
-
-## ui/uistatestack: pop__13cUIStateStacki (85%)
-
-Walks `count` states from the top of `mStack`, setting each one's mode to 6 and mPendingDelete, and returns the
-state it stops at (0 if the stack runs out). Same behaviour. Retail loads the two bit-field masks (-0x3F01,
--0x81) before the loop and exits through a `beqzl` that shares the return; this build loads them inside the loop
-after the null test and returns through its own path. Tried: `break` on null (69%), the null test in the loop
-condition (69%), `if (state) {...} else break;` (31%), the PSP's `if (state) {...}` without a break (70.5%), and
-`return 0` / `return state` inside the loop (85%).
 
 ## scripter/scriptdbobject: GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi (88.39%)
 
@@ -444,14 +428,6 @@ disappears), and the prologue's first two instructions swap. Tried: the tag as p
 expression, a result variable, void* data, ternary calls, declaring data in the if, a copy of data, and
 id.m_Index inline. (92.48% until testDecrement took the PSP shape, a tags local indexed at each use, which
 matched addBxStreamDataTest.)
-
-## intersect/tree: TransformAbs__10SphereTreeRC8t4Matrixf
-
-- **Best:** 95.95% (`scripts/check_func.py intersect/tree TransformAbs__10SphereTreeRC8t4Matrixf`).
-- **Differs:** only the `scale` store. Retail stores it after the last matrix product, just before the
-  `transCenter` store; ours is hoisted above the vector setup (the matrix `operator*` has no memory clobber).
-- **Tried (about 10):** both statement orders, a result local in several nestings, reading `scale` back,
-  a named t3Vector/t4Vector point. Re-check after the manager's sqc2 delay-slot pass.
 
 ## intersect/tree: isSphereCollision__C10SphereTreeRC8t4VectorfT1iiR8t4VectorT6
 
@@ -750,7 +726,7 @@ copies of header inlines (the cCameraAlgorithm set matches in slot order).
 
 - `Update__12cPS2GridMeshP8t3Vector` (99.73%), `Update__12cPS2GridMeshP8t2Vector` (99.72%), `Update__12cPS2GridMeshP8t3VectorP5tARGB` (98.57%): same instructions; only the walking pointers into the two source rows are bumped in the other order at the end of the inner loop (retail bumps the first row's pointer first). Tried: operand order of both indexes, references taken before the calls, `k++` between the calls, `k = i * 2` in the body (91-95%), `k += 2` in the for header, a separate `i` declaration and a while loop (62-82%). The width is the unsigned short at 0x190, and the second row's start has to be computed once before the inner loop (`nextRow`); with `row + m_iWidth + i` at the use it drops to about 63%.
 
-## render/ps2graphicsman: `func_0038A618__FRC8t3VectorR8t4VectorPC12tLightRecordPfT3` (99.4%)
+## render/ps2graphicsman: `func_0038A618__FRC8t3VectorR8t4VectorPC12tLightRecordPfT3` (99.4%) 2026-12-06: pos.z in a local, `dz = light.z; dz -= pos.z` (96.39%), the squared range in a local before or after distSq, and the test reversed: all 99.39%.
 
 Only the z difference differs: retail loads pos.z before the light's z (registers swapped), while the
 func_0038A530 sibling loads them the other way, as ours does. Tried a t3Vector difference (56%), `-pos.z + light.z` (80%)
@@ -764,7 +740,7 @@ registers. The point branch matches. Tried: five orders of the locals, the inten
 (99.10%), the drop-off test inverted (89%), the products folded into one expression (95.8%), the spot falloff as an
 inline helper (92.9%), and the clamp result in a new local or passed directly (97.6-98.2%).
 
-## fe/festatenetaccount: `func_001A89B0__11cFEStateNetP8cUIState` (94.42%)
+## fe/festatenetaccount: `func_001A89B0__11cFEStateNetP8cUIState` (94.42%) 2026-12-06: a `result` local copied from state at the top and returned (83.44%, 94.42% with an early `return 0`), and `state = 0; return state` (83.44%) don't move retail's early copy of state into a2.
 
 Same instructions; retail copies the state argument into a2 in the second instruction, ours after the saves. Tried: a result local, nested ifs, a local hash name and returning 0 or clearing the argument.
 
@@ -850,7 +826,7 @@ registers; this build hoists `data+2`/`data+4` out of the loop. Tried: unsigned 
 locals, for and do-while loops, the count in a local, a slot reference or pointer (85.99%), and four forms
 of the final mask (`~((1 << UberVar[1]) | 3)` is best). Best: a `slots` pointer local.
 
-## be/beintbagt: `func_0014FF90__C16cBEBAGTInterfaceiiPi` (79.00%)
+## be/beintbagt: `func_0014FF90__C16cBEBAGTInterfaceiiPi` (79.00%) 2026-12-06: four more orders of the two reads and the store (45.00–75.50%).
 
 Stores the grab's uber variant count and returns its table. Retail loads both fields before the store and forms the
 two entry addresses separately; every form tried (locals in either order, a reference or pointer to the entry,
@@ -892,7 +868,7 @@ their vectors with the "o" (offsettable memory) constraint, so a global's addres
 - Not attempted: `CalcAudioVolumeBox` (246 instructions, oriented-box cross products) and `TriggerGridAudioNode` (546).
 
 ## sound/ssxmusic: one partial and one operator match
-- `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape.
+- `func_0028F108__9cSSXAudioP6cRider` (76.79%): retail keeps the level in v1 and returns 1 or the call's own 0; no form tried gives that shape. 2026-12-06: six more forms (an int level with early return, a zero local for the store, result reassigned to 1): 52.50–70.36%, the bool form stays best.
 - `func_0028F000__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
 
 ## render/particle: the other tParticleEmitter and cBaseClass_DynamicEmitter partials
@@ -907,7 +883,7 @@ the pending vector.h constraint changes.
 - `setVelocity__16tParticleEmitterRC8t4Vectorf` (90.33%): retail loads Zero's address and the 1.5 factor after the
   normalise, and stores Vr1 before its stack copy.
 - `setMotion__16tParticleEmitterRC8t4Vectorf` (85.00%): retail reads Damp between the `lq` and `sq` that copy the
-  scaled vector.
+  scaled vector. 2026-12-06: ten more forms: a `step` vector local in four spellings (80.75–84.88%), a float divisor before or after it (69.83–84.88%), two assignments to Xi (90.92%, right size but no stack copy), `/=` (69.50%).
 - `init__16tParticleEmitteriiffRC8t4Vectorf` (71.19%, was 63.29%): same statements in the PSP order (Force from
   the damp argument, not setForce, which reads Damp before it is stored). Left: retail schedules the 1.0f load, the
   NumParticles store and the t4Vector::Zero address (in a1) before the two VU0 divides, and the BlurStep store first
@@ -1098,7 +1074,7 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   loaded with 1 near the top (`li a2,1` / `li s1,1`), which is what stops that fold. A shared `bool yes = true;`
   local used as each stage's value reproduces retail's `li s1,1` and `movn` (but not the result registers), so the
   original has some shared true value there; what it was in the source is not known.
-## bx/cubicspline: evaluate__15cCSICubicSplinef
+## bx/cubicspline: evaluate__15cCSICubicSplinef 2026-12-06: with `linear = C * dx + D` and `quadratic = B * dx2` locals it is 93.00%: all registers match and only the loads of D and A are in the other order. Ten more orderings of the locals and operands (88.31–93.00%) don't swap them.
 
 - **Best:** 91.1% (`dx = x - X0; dx2 = dx * dx; return dx * A * dx2 + (C * dx + D + B * dx2);`).
 - **Differs:** float register allocation only: retail loads D into $f4 before A and B and keeps dx*dx in $f2;
@@ -1342,7 +1318,7 @@ returns or movn/movz conditional moves. Tried: nested switches everywhere, `if` 
 
 ## intersect: `AddToHash__15cAIFwdDiffCacheP10tAIFwdDiff` (89.70%)
 A sorted insert into the hash chain. Retail's loop starts with the load at its top; GCC rotates the `while` (an extra
-`b`/`lw` in front). Tried: `for (;;)` with a break (53.5%, worse) and the `while` form (89.7%, kept).
+`b`/`lw` in front). Tried: `for (;;)` with a break (53.5%, worse) and the `while` form (89.7%, kept). 2026-12-06: `for (;;)` with one or two breaks (53.50%), `while (1)` with an else break (73.25%), a for with the read in init and step (89.70%) and `do ... while (1)` (73.25%) don't remove the rotation.
 
 ## main: `Update__16cBXLoadIndicator` (85.64%)
 Same result. Retail keeps 2.0f in one FPU register for the wrap loop (and the `&mAnimFrame` pointer in v0); ours
@@ -1351,7 +1327,7 @@ copies it (`mov.s`). Tried: a plain `while (mAnimFrame > 2)` (82.6%), a local pl
 ## visualfx/splashfx: `ReportSnowfall__14cSplashManagerf` (81.90%)
 Same result (`mNumSplashesToAdd += intensity * (mLastCameraSpeed + 10) * (multiplier * (1/130))`). Retail stores
 mLastSnowfallIntensity first and loads the multiplier after the compare; GCC moves the store into the branch delay.
-Tried: dividing by 130 (62%, a real div.s), the reciprocal literal (81.9%).
+Tried: dividing by 130 (62%, a real div.s), the reciprocal literal (81.9%). 2026-12-06: the store inside the condition, the scaled multiplier as a local before or inside the if, the member read back, and both toggles in locals: 55.35–81.90%.
 
 ## intersect: `RemoveFromHash__15cAIFwdDiffCacheP10tAIFwdDiff` (78.91%)
 Same logic (skip key -1, walk the sorted chain, unlink the matching key, stop once past it). Retail re-reads `*link`

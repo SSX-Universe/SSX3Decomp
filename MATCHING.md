@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,175 | 67.36% |
-| Partial | 349 | 2.31% |
+| Matching | 10,178 | 67.38% |
+| Partial | 346 | 2.29% |
 | Not started | 4,582 | 30.33% |
 | **Total** | **15,106** | |
 
-Code matched: 1,833,072 of 3,333,236 bytes (54.99%).
+Code matched: 1,833,560 of 3,333,236 bytes (55.01%).
 
 ## Per-file summary
 
@@ -32,7 +32,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 117 | 3 | 0 | 120 |
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
 | `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
-| `wscript/wscriptman` | 107 | 3 | 1 | 111 |
+| `wscript/wscriptman` | 108 | 2 | 1 | 111 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `ai/rider` | 89 | 8 | 9 | 106 |
@@ -128,7 +128,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/ps2/filesys` | 24 | 1 | 12 | 37 |
 | `util/objectinterface` | 25 | 0 | 1 | 26 |
 | `animation/animmodel` | 22 | 2 | 3 | 27 |
-| `intersect/tree` | 23 | 1 | 0 | 24 |
+| `intersect/tree` | 24 | 0 | 0 | 24 |
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `be/beintscore` | 23 | 0 | 0 | 23 |
 | `movie/ps2/ps2videodriver` | 23 | 0 | 2 | 25 |
@@ -138,7 +138,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/camera` | 19 | 3 | 1 | 23 |
 | `camera/race/allspinchasealgo` | 22 | 0 | 0 | 22 |
 | `realcore/file/cmn/stream` | 22 | 0 | 10 | 32 |
-| `ui/uistatestack` | 21 | 1 | 1 | 23 |
+| `ui/uistatestack` | 22 | 0 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `object/crowdman3d` | 18 | 3 | 1 | 22 |
@@ -28750,8 +28750,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCubicSplineInterpolant::initCommon(int)` | Matching | 99.75% | 160 |
 | `cCubicSplineInterpolant::initAsClamped(int, float, float)` | Matching | 95.45% | 88 |
 | `cCubicSplineInterpolant::~cCubicSplineInterpolant(void)` | Matching | 94.44% | 72 |
+| `cCSICubicSpline::evaluate(float)` | Partial | 93.00% | 64 |
 | `cCubicSplineInterpolant::initAsNatural(int)` | Matching | 92.86% | 56 |
-| `cCSICubicSpline::evaluate(float)` | Partial | 91.12% | 64 |
 
 ### `bx/dlmall`
 
@@ -31396,7 +31396,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownOVState473D28::onCreateScreen` | Partial | 96.57% | 1464 |
 | `cOVState_FINAL_STANDINGS::onWidgetCreate(cUIThing *)` | Matching | 96.33% | 120 |
 | `cOVState_HEAT_STANDINGS::onInputBegin(cUIInput *)` | Matching | 96.30% | 120 |
-| `cUnknownOVState473ED8::onCreateScreen` | Partial | 93.92% | 1360 |
+| `cUnknownOVState473ED8::onCreateScreen` | Partial | 95.62% | 1360 |
 | `cOVState_HEAT_STANDINGS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
 | `cOVState_FINAL_STANDINGS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
 | `cUnknownOVState473ED8::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
@@ -32119,7 +32119,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/tree`
 
-23 matching, 1 partial, 0 not started (24 total)
+24 matching, 0 partial, 0 not started (24 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32140,10 +32140,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SphereTree::checkPlaneCollision(t4Vector const &, t4Vector const &, int, int, t4Vector &, t4Vector &)` | Matching | 99.30% | 568 |
 | `SphereTree::isBoxCollision(t3Vector const &, t3Vector const &, t4Vector const &, int, int, t4Vector &, t4Vector &) const` | Matching | 99.17% | 480 |
 | `SphereTree::initCache(int, int, int, int)` | Matching | 98.80% | 528 |
+| `SphereTree::TransformAbs(t4Matrix const &, float)` | Matching | 98.65% | 296 |
 | `func_0032DA40(int, int *, int *)` | Matching | 98.44% | 256 |
 | `SphereTree::IsTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 98.21% | 224 |
 | `SphereTree::populateSortAxis(t4Vector const &)` | Matching | 98.08% | 208 |
-| `SphereTree::TransformAbs(t4Matrix const &, float)` | Partial | 95.95% | 296 |
 | `SphereTree::init` | Matching | 95.00% | 80 |
 | `SphereTree::GetResolution(void) const` | Matching | 92.86% | 56 |
 | `SphereTree::isSphereInsideTri(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float) const` | Matching | 91.58% | 48 |
@@ -37348,7 +37348,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistatestack`
 
-21 matching, 1 partial, 1 not started (23 total)
+22 matching, 0 partial, 1 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37372,8 +37372,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIStateStack::enableState(char)` | Matching | 98.08% | 208 |
 | `cUIStateStack::render2D` | Matching | 98.00% | 200 |
 | `cUIStateStack::findState(unsigned int)` | Matching | 97.73% | 176 |
+| `cUIStateStack::pop(int)` | Matching | 96.43% | 112 |
 | `cUIStateStack::func_0039FAE8` | Matching | 87.50% | 32 |
-| `cUIStateStack::pop(int)` | Partial | 85.00% | 112 |
 
 ### `ui/uitext`
 
@@ -38978,7 +38978,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptman`
 
-107 matching, 3 partial, 1 not started (111 total)
+108 matching, 2 partial, 1 not started (111 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -39076,6 +39076,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::getCurrentMission` | Matching | 95.00% | 80 |
 | `cProcessList::appendProcess(cWScriptProcess *)` | Matching | 95.00% | 80 |
 | `cProcessList::removeProcess(cWScriptProcess *)` | Matching | 95.00% | 80 |
+| `cCollectPool::init` | Matching | 95.00% | 80 |
 | `cWScriptMan::collectCount(unsigned int)` | Matching | 94.44% | 72 |
 | `cWScriptMan::collectInst(unsigned int, tResourceID *, int)` | Matching | 94.44% | 72 |
 | `cWScriptMan::getScriptCode(tResourceID) const` | Matching | 92.86% | 56 |
@@ -39090,7 +39091,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::updateMissionPoints(int, int)` | Matching | 83.33% | 24 |
 | `cWScriptMan::updateMissionCount(int, int)` | Matching | 83.33% | 24 |
 | `cWScriptMan::updateMissionTicks(int, int)` | Matching | 83.33% | 24 |
-| `cCollectPool::init` | Partial | 81.45% | 80 |
 | `cProcessList::cProcessList(void)` | Matching | 75.00% | 16 |
 
 ### `wscript/wscriptmission`
