@@ -29,6 +29,8 @@ static tRGB kPEEventColors[3] = { tRGB(1.0f, 1.0f, 1.0f), tRGB(0.5f, 0.5f, 0.5f)
 static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
 #endif
 
+int kPathStartToUID[kPATH_START_Num] = { -1, 0, 1 };
+
 INCLUDE_ASM("path/pathsys", getProximity__C5cPathRC8t4Vector);
 #ifdef SKIP_ASM
 float cPath::getProximity(const t4Vector& position) const

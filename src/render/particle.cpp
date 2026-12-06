@@ -8,8 +8,9 @@
 #include "replay/frameptr.h"
 
 // Unnamed: the graphics blend mode for each emitter BlendMode (see docs/unnamed_symbols.md).
-extern int D_0044B420[4];
 #include "bx/bxutil.h"
+
+int D_0044B420[4] = { 7, 5, 9, 0 };
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 #ifdef SKIP_ASM

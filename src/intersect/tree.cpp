@@ -8,12 +8,27 @@
 // The eight starting axes (unnamed; see docs/unnamed_symbols.md).
 extern const t4Vector D_004FF640[8];
 // Shell sort gap sizes (unnamed; see docs/unnamed_symbols.md).
-extern const int D_0044AF98[];
 
 bool gIsBoxSphereInt(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& center, float radius,
                      t4Vector& normal, t4Vector& dir, float& distance);
 void func_0032DA40(int num, int* keys, int* values);
 #endif
+
+// The shell sort gaps sortKeys steps through.
+int D_0044AF98[] = {
+    1, 4, 13, 40, 121, 364, 1093,
+    3280, 9841, 29524, 88573, 265720, 797161, 2147483647
+};
+
+unsigned char** SphereTree::buffers = 0;
+int* SphereTree::bufID = 0;
+int SphereTree::bufNum = 0;
+int SphereTree::bufPtr = 0;
+unsigned char** SphereTree::bigBuffers = 0;
+int* SphereTree::bigBufID = 0;
+int SphereTree::bigBufNum = 0;
+int SphereTree::bigBufPtr = 0;
+int SphereTree::bigBufDepth = 0;
 
 INCLUDE_ASM("intersect/tree", __10SphereTree);
 #ifdef SKIP_ASM

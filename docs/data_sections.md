@@ -76,6 +76,30 @@ provide the data, which is what objdiff compares. `INCLUDE_ASM` doesn't define t
 Rules for decompiling in these units: never move or delete `INCLUDE_RODATA` lines, and keep each function's
 C++ directly below its `INCLUDE_ASM` line.
 
+## How a unit owns its .data or .sdata
+
+The unit defines every variable of its piece in the `.cpp`, with initialisers, in address order, **outside**
+`SKIP_ASM` (above the first `INCLUDE_ASM`), and its yaml entry changes from `data`/`sdata` to `.data`/`.sdata`:
+
+```cpp
+cGame* cGameState::mpGame = 0;                 // main/gamemode's .sdata
+cGameModeMan* cGameModeMan::instance = 0;
+```
+
+- GCC 2.95 keeps explicit `= 0` variables in `.data`/`.sdata`, so write the initialiser the piece shows.
+- The retail sections are padded to 8 bytes. `configure.py` (`pad_owned_data`) adds that padding after every
+  unit that owns its `.data`/`.sdata`, so don't define filler variables.
+- A piece can only move as a whole. It can't move while it holds string literals of functions still linked
+  from asm (short strings land in `.sdata`), pointer tables to strings in an `INCLUDE_RODATA` piece, or data
+  whose type isn't known yet. `const` data is in `.rodata`, so drop a `const` an old `extern` guessed.
+- Check with `scripts/verify_build.sh`. If the build differs, look for where `D_` names stop matching their
+  addresses in `out/SLUS_207.72.map`: that's the piece with the wrong size.
+
+Done so far (2026-12-06): main/gamemode, intersect/tree, object/effectmodifier, path/pathsys, path/basepath,
+render/particle, be/belibrary (kHighScoresDefault), be/beintscore, fe/feboltfilemanager. Next candidates, all
+with declared variables and no strings: ai/control/prewindcontrol (needs tAIAnimID's enumerators), be/beintecon,
+render/bxps2tex, sound/monitor, inseq/inseq, replay/replay (camSubset is 36 of its 80 bytes).
+
 ## Plans
 
 `python3 scripts/split_data.py rodata --all` (or `lit4`, `data`, `sdata`) prints what it would still split.

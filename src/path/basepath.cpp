@@ -3,6 +3,12 @@
 #include "path/basepath.h"
 #include "path/pathsys.h"
 
+int kEventTypeToUID[PE_Num] = {
+    -1, 0, 1, 10, 11, 12, 13,
+    14, 15, 16, 17, 18, 100, 101,
+    102, 103, 110, 111, 112, 113, 300
+};
+
 INCLUDE_ASM("path/basepath", initPath__5cPathPc);
 #ifdef SKIP_ASM
 // The data starts with a list of extra blocks (type, size, contents), then the counts, the start point and

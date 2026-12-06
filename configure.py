@@ -607,6 +607,29 @@ def fix_vu_acc_registers():
             path.write_text("\n".join(fixed), encoding="utf-8")
 
 
+def pad_owned_data():
+    # The retail objects' .data and .sdata sections are padded to 8 bytes (every unit's piece starts on an
+    # 8-byte boundary). The linker script packs input sections at 4, so a unit that defines its own data in
+    # C/C++ gets the padding back here.
+    path = ROOT / LD_PATH
+    if not path.exists():
+        return
+    owned = set()      # (unit, section) for every `[0x..., .data|.sdata, <unit>]` entry of the yaml
+    for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
+        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.s?data), ([^\]]+)\]", line)
+        if m:
+            owned.add((m.group(2).strip(), m.group(1)))
+    lines = path.read_text(encoding="utf-8").split("\n")
+    out = []
+    for line in lines:
+        out.append(line)
+        m = re.match(r"(\s*)\S*?src/(\S+)\.(?:c|cpp)\.o\((\.s?data)\);", line)
+        if m and (m.group(2), m.group(3)) in owned:
+            out.append(m.group(1) + ". = ALIGN(., 8);")
+    if out != lines:
+        path.write_text("\n".join(out), encoding="utf-8")
+
+
 def run_splat():
     """Run splat without its cache (cached segments keep old symbol names after a rename), then give every asm
     file whose content didn't change its old timestamp back, so ninja only rebuilds what really changed."""
@@ -623,6 +646,7 @@ def run_splat():
         cache.unlink()
     split.main([YAML_FILE], modes="all", verbose=False)
     fix_vu_acc_registers()
+    pad_owned_data()
     kept = 0
     for path, (digest, atime, mtime) in before.items():
         if path.exists() and hashlib.sha1(path.read_bytes()).digest() == digest:

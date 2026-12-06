@@ -12,6 +12,18 @@
 #include "ai/ridermetrix.h"
 #include <string.h>
 
+// The value each challenge type needs for its three levels.
+short D_00440ED0[kMaxChallenges][3] = {
+    { 2500, 12000, 30000 },
+    { 3, 5, 8 },
+    { 5, 8, 9 },
+    { 3, 6, 10 },
+    { 5, 8, 10 },
+    { 5, 8, 10 },
+    { 1500, 5000, 10000 },
+    { 10, 20, 100 },
+};
+
 INCLUDE_ASM("be/beintscore", getThis__17cBEScoreInterface);
 #ifdef SKIP_ASM
 // The score interface singleton, created on first use. The PSP build also resets m_iBestScoreInEvent,
@@ -320,7 +332,6 @@ void cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *) {}
 INCLUDE_ASM("be/beintscore", processHighlight__17cBEScoreInterfaceP16cBECharProfileDB16eBEChallengeTypei);
 #ifdef SKIP_ASM
 // The three value thresholds of each career highlight; see docs/unnamed_symbols.md.
-extern short D_00440ED0[kMaxChallenges][3];
 
 // Raises the highlight's level to the number of thresholds the value has reached, if that's higher.
 void cBEScoreInterface::processHighlight(cBECharProfileDB* profile, eBEChallengeType type, int value)

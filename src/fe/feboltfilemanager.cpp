@@ -9,6 +9,9 @@
 #include <string.h>
 #include <stdlib.h>
 
+cBoltFileIndexManager* D_004A1968 = 0;
+tUnknownBoltFileManager* D_004A196C = 0;
+
 INCLUDE_ASM("fe/feboltfilemanager", func_0019C880__21cBoltFileIndexManager);
 #ifdef SKIP_ASM
 tUnknownBoltIndexNode* cBoltFileIndexManager::func_0019C880()

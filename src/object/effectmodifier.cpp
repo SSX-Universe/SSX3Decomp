@@ -4,6 +4,10 @@
 #include "replay/frameptr.h"
 #include "object/instancenode.h"
 
+int cParticleModifier::ParticleCount = 0;
+int cDynamicParticleModifier::DynamicParticleCount = 0;
+int cHaloModifier::HaloCount = 0;
+
 INCLUDE_ASM("object/effectmodifier", add__11cEffectLinkP11cEffectLink);
 #ifdef SKIP_ASM
 // Inserts link right after this one.

@@ -14,6 +14,10 @@
 #include "be/beintreward.h"
 #include "be/belibrary.h"
 #include "bx/memman.h"
+#include "main/gamestate.h"
+
+cGame* cGameState::mpGame = 0;
+cGameModeMan* cGameModeMan::instance = 0;
 
 INCLUDE_ASM("main/gamemode", GMsrand__FUi);
 #ifdef SKIP_ASM
