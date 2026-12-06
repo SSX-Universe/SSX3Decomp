@@ -1005,9 +1005,9 @@ void LobbyMan::onroomselected(LobbyApiMsgT* msg)
 
 INCLUDE_ASM("online/lobbyman", onroomlistupdate__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
-// 94.09%: same code as onuserlistupdate; only the register for the list's end and one instruction's order differ.
-// See docs/problematic_functions.md (online/lobbyman onroomlistupdate).
-void LobbyMan::onroomlistupdate(LobbyApiMsgT* msg)
+// Inline: retail emits it as a deferred inline (its only use is the LobbyFunctor address in the constructor), and
+// GCC's saved-inline copy schedules and allocates differently from onuserlistupdate's identical body.
+inline void LobbyMan::onroomlistupdate(LobbyApiMsgT* msg)
 {
     mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xDF));
 }

@@ -1015,12 +1015,6 @@ through the turn and spin blocks, and the knee block's constants (20, 10, 1, -20
 knee block (91.44% vs 90.22% at the time) but breaks a matched function in each of fe/festateoptions,
 intersect/worldsphtree and object/movenode, so it stays volatile. Statement order follows the PSP debug build
 (the flare is read before the kick curve; kick *= the speed curve).
-## online/lobbyman: onroomlistupdate__8LobbyManP12LobbyApiMsgT
-
-- **Best:** 94.09% (`scripts/check_func.py online/lobbyman onroomlistupdate__8LobbyManP12LobbyApiMsgT`).
-- **Differs:** the same source as onuserlistupdate and onranklistupdate (both match): retail loads the list's end
-  into a0 and sets the size argument before `sd ra`; ours uses a2 and swaps the two.
-- **Tried:** push_back of a new online::Event (94.09%), a named local (94.09%), insert(end(), ...) (56%).
 ## fe/festatenetmainmenu: func_001C3D68__13cFEStateStatsii, func_001C2A18__24cFEStateNetQuickMessages
 
 - **Best:** 84.58% and 98.16% (`scripts/check_func.py fe/festatenetmainmenu <name>`).
