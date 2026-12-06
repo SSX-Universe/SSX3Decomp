@@ -33809,7 +33809,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::func_00386D10(tUnknownStrip const *, int, int, int, bool, float, float)` | Matching | 97.92% | 192 |
 | `cPS2GraphicsMan::CreateGridMesh(int, int, int)` | Matching | 97.88% | 208 |
 | `cPS2GraphicsMan::func_0037DF88(t4Vector const &, t4Vector const &)` | Matching | 97.83% | 184 |
-| `cPS2GraphicsMan::func_0037BA50(t4Matrix const &, t4Vector const &, t4Vector const &)` | Matching | 97.71% | 192 |
+| `cPS2GraphicsMan::SetShadowCharMatrices(t4Matrix const &, t4Vector const &, t4Vector const &)` | Matching | 97.71% | 192 |
 | `cPS2GridMesh::func_00385A38(short *, int, t3Vector const &)` | Partial | 97.69% | 104 |
 | `cPS2GraphicsMan::func_00386DD0(tUnknownStrip const *, int, int, int, bool)` | Matching | 97.62% | 168 |
 | `cPS2GraphicsMan::func_00383770(int, int, int, int, int)` | Matching | 97.37% | 152 |
@@ -33834,7 +33834,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003825C0(int, void *, void *)` | Matching | 92.86% | 56 |
 | `func_00382650(int, void *, void *)` | Matching | 92.86% | 56 |
 | `cPS2GraphicsMan::SetNewTextureData(int, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, bool)` | Matching | 91.67% | 48 |
-| `cPS2GraphicsMan::func_0037C808` | Matching | 90.00% | 40 |
+| `cPS2GraphicsMan::PlatformUploadTextures` | Matching | 90.00% | 40 |
 | `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
 | `cPS2GraphicsMan::SetTextureMemType(int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_0037CBC8(int, int)` | Matching | 87.50% | 32 |

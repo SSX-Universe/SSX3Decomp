@@ -221,9 +221,9 @@ public:
     t4Vector func_0037DF40(const t4Vector& v);
     unsigned int func_0037DF88(const t4Vector& min, const t4Vector& max); // the projected textures the box is in
     void func_0037D090(int textureId, int mmin, int mmag, int l, int k); // sets a texture's TEX1 filtering
-    void func_0037C808();
+    void PlatformUploadTextures();
     void EnumerateDisplayModes(); // PSP name
-    void func_0037BA50(const t4Matrix& matrix, const t4Vector& v1, const t4Vector& v2); // slot 101
+    void SetShadowCharMatrices(const t4Matrix& matrix, const t4Vector& v1, const t4Vector& v2); // slot 101
     void func_0037D668(unsigned long*& packet, int fbMask, int which); // a FRAME_1/FRAME_2 packet
     int func_0037BC40(int width, int height, int psm1, int psm2, int zpsm); // GS memory for the buffers, in blocks
     int func_003826E0();

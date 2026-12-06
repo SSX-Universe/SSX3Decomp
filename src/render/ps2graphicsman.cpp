@@ -225,7 +225,7 @@ void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& fa
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376C58);
+INCLUDE_ASM("render/ps2graphicsman", SetViewportPerspective__15cPS2GraphicsManfff);
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportZBias__15cPS2GraphicsManfRC8t4Vector);
 #ifdef SKIP_ASM
@@ -264,7 +264,7 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00377458);
+INCLUDE_ASM("render/ps2graphicsman", SetViewportOrthographic__15cPS2GraphicsManffffffbb);
 
 INCLUDE_ASM("render/ps2graphicsman", SetTVDisplayFormat__15cPS2GraphicsMan15GMDisplayFormat);
 #ifdef SKIP_ASM
@@ -303,19 +303,19 @@ void cPS2GraphicsMan::SetTVDisplayFormat(const tTVDisplayFormat& format)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00377A10);
+INCLUDE_ASM("render/ps2graphicsman", DrawFrame__15cPS2GraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00377CF0);
+INCLUDE_ASM("render/ps2graphicsman", DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGB);
 
 INCLUDE_ASM("render/ps2graphicsman", func_003781A0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00378808);
+INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCcffffRC5tARGBf);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00379028);
+INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCUsffffRC5tARGBf);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00379860);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00379BD0);
+INCLUDE_ASM("render/ps2graphicsman", RenderIndexedTriList__15cPS2GraphicsManiiPCUcPC8t3VectorPC8t2VectorPC5tARGBRC8t3Vector);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037A260__15cPS2GraphicsMani);
 
@@ -340,15 +340,15 @@ cGridMesh* cPS2GraphicsMan::CreateGridMesh(int width, int height, int flags)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037A610);
+INCLUDE_ASM("render/ps2graphicsman", DrawCharModel__15cPS2GraphicsManPC15tMdfModelHeaderPCcfbi);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037B548);
+INCLUDE_ASM("render/ps2graphicsman", DrawCharShadowModel__15cPS2GraphicsManPC15tMdfModelHeaderPCcRC5tARGB);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037BA50__15cPS2GraphicsManRC8t4MatrixRC8t4VectorT2);
+INCLUDE_ASM("render/ps2graphicsman", SetShadowCharMatrices__15cPS2GraphicsManRC8t4MatrixRC8t4VectorT2);
 #ifdef SKIP_ASM
 // Slot 101. Writes a DMA ret packet (seven quadwords: VIF codes, the matrix and the two vectors) through the
 // uncached segment and points the current draw state at it.
-void cPS2GraphicsMan::func_0037BA50(const t4Matrix& matrix, const t4Vector& v1, const t4Vector& v2)
+void cPS2GraphicsMan::SetShadowCharMatrices(const t4Matrix& matrix, const t4Vector& v1, const t4Vector& v2)
 {
     unsigned long* start = Unknown5A00;
     unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
@@ -537,9 +537,9 @@ void cPS2GraphicsMan::InitTextures(int memType)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C808__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", PlatformUploadTextures__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_0037C808()
+void cPS2GraphicsMan::PlatformUploadTextures()
 {
     MEM_copy(TextureUsed, TextureUsedSaved, sizeof(TextureUsed));
 }
@@ -566,7 +566,7 @@ void cPS2GraphicsMan::SetTextureMemType(int memType)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C8C0);
+INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPC5SHAPEPCc14eGMTexLockTypebi);
 
 INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPCcT1UiUiUiiiT114eGMTexLockTypebi);
 #ifdef SKIP_ASM
@@ -626,7 +626,7 @@ void cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle& handle)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037CC98);
+INCLUDE_ASM("render/ps2graphicsman", TakeScreenGrab__15cPS2GraphicsManRC17tScreenGrabHandle);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D090__15cPS2GraphicsManiiiii);
 #ifdef SKIP_ASM
@@ -636,7 +636,7 @@ void cPS2GraphicsMan::func_0037D090(int textureId, int mmin, int mmag, int l, in
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D0B0);
+INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPEb);
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPCcUiUiUiiiT2b);
 #ifdef SKIP_ASM
@@ -796,9 +796,9 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D968__15cPS2GraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037DBE8);
+INCLUDE_ASM("render/ps2graphicsman", GetOutCode__15cPS2GraphicsManRC8t4Vector);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037DD20);
+INCLUDE_ASM("render/ps2graphicsman", GetScreenCoord__15cPS2GraphicsManRC8t4Vector);
 
 INCLUDE_ASM("render/ps2graphicsman", ClipBoundBox__15cPS2GraphicsManRC8t4VectorT1RC8t4Matrix);
 #ifdef SKIP_ASM
@@ -947,19 +947,19 @@ void cPS2GraphicsMan::func_0037E120(const t4Matrix& matrix, const t4Vector* rows
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037E238);
+INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC15tInstanceRecordPC20tMaterialBlockRecordRC8t4MatrixfPC8t4MatrixT5i);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00380380);
+INCLUDE_ASM("render/ps2graphicsman", GetMeshQuad__15cPS2GraphicsManPC15tInstanceRecordiP8t3VectorP8t2VectorP5tARGB);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00380518);
+INCLUDE_ASM("render/ps2graphicsman", RenderParticleEmitter__15cPS2GraphicsManRC16tParticleEmitter);
 
-INCLUDE_ASM("render/ps2graphicsman", func_003807A0);
+INCLUDE_ASM("render/ps2graphicsman", RenderDynamicParticleEmitter__15cPS2GraphicsManPC15cDynamicEmitter);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00380CE0);
+INCLUDE_ASM("render/ps2graphicsman", RenderDynamicParticleEmitter__15cPS2GraphicsManPC21cDynamicColourEmitter);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00381310);
+INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFlakes__15cPS2GraphicsManRC12tSnowBoxData);
 
-INCLUDE_ASM("render/ps2graphicsman", func_003816F0);
+INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFluffs__15cPS2GraphicsManRC12tSnowBoxData);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00381AD0);
 
@@ -1371,7 +1371,7 @@ void cPS2GraphicsMan::func_003866E0(int arg0, int arg1)
 
 INCLUDE_ASM("render/ps2graphicsman", func_003866F0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386BD0);
+INCLUDE_ASM("render/ps2graphicsman", GenerateBlendedMatrices__15cPS2GraphicsManPC8t4MatrixPiPC17tMdfBlendedMatrixiP8t4Matrix);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00386CF0__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -1415,11 +1415,11 @@ INCLUDE_ASM("render/ps2graphicsman", func_00386E78);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00387EC0__15cPS2GraphicsManPCvT1iiibff);
 
-INCLUDE_ASM("render/ps2graphicsman", func_003883B8);
+INCLUDE_ASM("render/ps2graphicsman", RenderBoardWake__15cPS2GraphicsManPP16tBoardWakeVertexiiiiff);
 
 INCLUDE_ASM("render/ps2graphicsman", func_003885E0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_003889F0);
+INCLUDE_ASM("render/ps2graphicsman", GetTexel__15cPS2GraphicsManUiff13eGMFilterMode);
 
 INCLUDE_ASM("render/ps2graphicsman", SetScreenClearColour__15cPS2GraphicsManRC4tRGB);
 #ifdef SKIP_ASM
