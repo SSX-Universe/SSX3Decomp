@@ -89,6 +89,8 @@ cGameModeMan* cGameModeMan::instance = 0;
 - GCC 2.95 keeps explicit `= 0` variables in `.data`/`.sdata`, so write the initialiser the piece shows.
 - The retail sections are padded to 8 bytes. `configure.py` (`pad_owned_data`) adds that padding after every
   unit that owns its `.data`/`.sdata`, so don't define filler variables.
+- An asm function that refers to the middle of an array uses a `D_` label there; give the array its
+  `size:` in `symbol_addrs.txt` and delete the inner label, so the reference becomes `array + offset`.
 - A piece can only move as a whole. It can't move while it holds string literals of functions still linked
   from asm (short strings land in `.sdata`), pointer tables to strings in an `INCLUDE_RODATA` piece, or data
   whose type isn't known yet. `const` data is in `.rodata`, so drop a `const` an old `extern` guessed.
@@ -96,18 +98,17 @@ cGameModeMan* cGameModeMan::instance = 0;
   addresses in `out/SLUS_207.72.map`: that's the piece with the wrong size.
 
 Done so far (2026-12-06): main/gamemode, intersect/tree, object/effectmodifier, path/pathsys, path/basepath,
-render/particle, be/belibrary (kHighScoresDefault), be/beintscore, fe/feboltfilemanager. Next candidates, all
+render/particle, be/belibrary (kHighScoresDefault), be/beintscore, fe/feboltfilemanager,
+animation/rideranimbase (AnimPlayAttr), online/sharedloginman (the callback table and the save icon, kept as
+bytes in `sharedloginicon.inc`) and main/sectionman. Next candidates, all
 with declared variables and no strings: ai/control/prewindcontrol (needs tAIAnimID's enumerators), be/beintecon,
 render/bxps2tex, sound/monitor, inseq/inseq, replay/replay (camSubset is 36 of its 80 bytes).
 
 What blocks the larger pieces (they need the types worked out, not tooling):
 
-- **animation/rideranimbase** (12,240 bytes): `cAIAnimEventMap::AnimPlayAttr`, 437 `tAIAnimPlayAttr` entries
-  plus one zero word. 228 entries use a `tAIAnimCategoryID` between 4 and 12, and the PS2 enum has three
-  fewer categories than the PSP between `kANCAT_Block` and `kANCAT_Punch`; which three are gone isn't known.
-- **online/sharedloginman** (10,680): a callback table and a 10 KB block declared as `char[]`.
-- **be/beintnewrace** (5,400), **main/sectionman** (1,928), **render/ps2graphicsman** (1,424): each has labels
-  with no declaration yet (`D_0044216C`, `D_0044B9C0`, the strings in beintnewrace's tables).
+- **be/beintnewrace** (5,400): labels with no declaration yet, and strings inside its tables.
+- **render/ps2graphicsman** (1,424): the eight `tDisplayMode` entries end at 0x0044B960; the 96 zero bytes after
+  them and `D_0044B9C0` (16 bytes, used by `cPS2GraphicsMan::func_00382760`) have no type yet.
 - **ai/control/prewindcontrol** (368): two `tAIAnimID` tables; the enum has 4 of its ~440 names.
 - **be/beintecon** (464): `D_004406FC` in its piece is used by be/bedbprofile, so the piece boundary is off.
 - Pointer tables to strings (fe/festaterewards, fe/ovstatepause, fe/festateruleselect, main/loadscreens...):

@@ -32751,7 +32751,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSectionMan::getNextActiveEvent(tSectionManEvent *)` | Matching | 100.00% | 24 |
 | `cSectionMan::loadSection(eBESectionID)` | Matching | 99.97% | 160 |
 | `cSectionMan::changeMode` | Matching | 99.97% | 136 |
-| `cSectionMan::update` | Matching | 99.91% | 1408 |
+| `cSectionMan::update` | Matching | 99.93% | 1408 |
 | `cSectionMan::activateSection(eBESectionID)` | Matching | 98.56% | 288 |
 | `cSectionMan::activate(eBELocationID, eSectionManMode)` | Partial | 98.23% | 496 |
 | `cSectionMan::addActiveEvent(eBESectionID)` | Matching | 97.73% | 176 |
@@ -33940,12 +33940,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_002661D8(char const *, char const *, void const *)` | Matching | 99.92% | 104 |
 | `func_00265D68(tUnknownLoginState*)` | Matching | 99.92% | 48 |
 | `func_00266240(const char*, const void*)` | Matching | 99.91% | 88 |
-| `tUnknownLoginState::func_002662E8(int, int)` | Matching | 99.86% | 56 |
+| `func_002662E8(void*, int, int)` | Matching | 99.86% | 56 |
 | `func_002659E8(tUnknownLoginState*)` | Matching | 99.85% | 80 |
 | `func_002658B8()` | Matching | 99.80% | 40 |
 | `func_00266148()` | Matching | 99.80% | 40 |
-| `tUnknownLoginState::func_00266298(char *, int)` | Matching | 99.80% | 40 |
-| `tUnknownLoginState::func_002662C0(char *, int)` | Matching | 99.80% | 40 |
+| `func_00266298(void*, char*, int)` | Matching | 99.80% | 40 |
+| `func_002662C0(void*, char*, int)` | Matching | 99.80% | 40 |
 | `func_00266320()` | Matching | 99.80% | 40 |
 | `func_00266060(const void*)` | Matching | 99.75% | 64 |
 | `TibExtMemAlloc` | Matching | 99.29% | 56 |

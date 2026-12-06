@@ -13,6 +13,73 @@
 #include <stdio.h>
 #include <string.h>
 
+int cSectionMan::mStreamBandWidthRates[] = { 256000, 460800, 819200, 819200, 819200 };
+
+tSectionMap cSectionMan::mSectionMap[] = {
+    { 0, -1, 0, 0 }, { 1, -1, 0, 0 }, { 2, -1, 0, 0 }, { 3, -1, 0, 0 }, { 4, -1, 0, 0 },
+    { 5, -1, 0, 0 }, { 6, -1, 0, 0 }, { 7, -1, 0, 0 }, { 8, -1, 0, 0 }, { 9, -1, 0, 0 },
+    { 10, -1, 0, 0 }, { 11, -1, 0, 0 }, { 12, -1, 0, 0 }, { 13, -1, 0, 0 }, { 14, -1, 0, 0 },
+    { 15, -1, 0, 0 }, { 16, -1, 0, 0 }, { 17, -1, 0, 0 }, { 18, -1, 0, 0 }, { 19, -1, 0, 0 },
+    { 20, -1, 0, 0 }, { 21, -1, 0, 0 }, { 22, -1, 0, 0 }, { 23, -1, 0, 0 }, { 24, -1, 0, 0 },
+    { 25, -1, 0, 0 }, { 26, -1, 0, 0 }, { 27, -1, 0, 0 }, { 28, -1, 0, 0 }, { 29, -1, 0, 0 },
+    { 30, -1, 0, 0 }, { 31, -1, 0, 0 }, { 32, -1, 0, 0 }, { 33, -1, 0, 0 }, { 34, -1, 0, 0 },
+    { 35, -1, 0, 0 }, { 36, -1, 0, 0 }, { 37, -1, 0, 0 }, { 38, -1, 0, 0 }, { 39, -1, 0, 0 },
+    { 40, -1, 0, 0 }, { 41, -1, 0, 0 }, { 42, -1, 0, 0 }, { 43, -1, 0, 1 }, { 44, -1, 0, 2 },
+    { 45, -1, 0, 2 }, { 46, -1, 0, 2 }, { 47, -1, 0, 2 }, { 48, -1, 0, 2 }, { 49, 0, 0, 0 },
+};
+
+tLocationMap cSectionMan::mLocationMap[23] = {
+    { kLOCATION_ARA1, 3, 44, 43, { 0, 37, 40, -1, -1, -1 } },
+    { kLOCATION_BRA2, 2, 45, 43, { 1, 41, -1, -1, -1, -1 } },
+    { kLOCATION_CRA3, 3, 46, 43, { 2, 28, 31, -1, -1, -1 } },
+    { kLOCATION_DRA4, 3, 47, 43, { 3, 33, 35, -1, -1, -1 } },
+    { kLOCATION_ERA5, 3, 48, 43, { 4, 23, 27, -1, -1, -1 } },
+    { kLOCATION_ASS1, 2, 44, 43, { 5, 38, -1, -1, -1, -1 } },
+    { kLOCATION_DSS2, 2, 47, 43, { 6, 34, -1, -1, -1, -1 } },
+    { kLOCATION_ESS3, 2, 48, 43, { 7, 24, -1, -1, -1, -1 } },
+    { kLOCATION_ABA1, 2, 44, 43, { 8, 39, -1, -1, -1, -1 } },
+    { kLOCATION_CBA2, 2, 46, 43, { 9, 30, -1, -1, -1, -1 } },
+    { kLOCATION_EBA3, 2, 48, 43, { 10, 26, -1, -1, -1, -1 } },
+    { kLOCATION_BHP1, 2, 45, 43, { 11, 42, -1, -1, -1, -1 } },
+    { kLOCATION_CHP2, 2, 46, 43, { 12, 29, -1, -1, -1, -1 } },
+    { kLOCATION_EHP3, 2, 48, 43, { 13, 25, -1, -1, -1, -1 } },
+    { kLOCATION_ABC1, 2, 44, 43, { 14, 36, -1, -1, -1, -1 } },
+    { kLOCATION_DBC2, 2, 47, 43, { 15, 32, -1, -1, -1, -1 } },
+    { kLOCATION_EBC3, 2, 48, 43, { 16, 22, -1, -1, -1, -1 } },
+    { kLOCATION_HUB_A, 6, 44, 43, { 17, 37, 38, 39, 35, 36 } },
+    { kLOCATION_HUB_B, 4, 45, 43, { 18, 41, 42, 40, -1, -1 } },
+    { kLOCATION_HUB_C, 5, 46, 43, { 19, 28, 29, 30, 27, -1 } },
+    { kLOCATION_HUB_D, 5, 47, 43, { 20, 33, 34, 31, 32, -1 } },
+    { kLOCATION_HUB_E, 6, 48, 43, { 21, 23, 24, 25, 26, 22 } },
+    { kLOCATION_DEBUG, 1, -1, -1, { 49, -1, -1, -1, -1, -1 } },
+};
+
+tLocationModeMap cSectionMan::mLocationModeMap[] = {
+    { kLOCATION_ARA1, kSMMode_Race },
+    { kLOCATION_BRA2, kSMMode_Race },
+    { kLOCATION_CRA3, kSMMode_Race },
+    { kLOCATION_DRA4, kSMMode_Race },
+    { kLOCATION_ERA5, kSMMode_Race },
+    { kLOCATION_ASS1, kSMMode_SlopeStype },
+    { kLOCATION_DSS2, kSMMode_SlopeStype },
+    { kLOCATION_ESS3, kSMMode_SlopeStype },
+    { kLOCATION_ABA1, kSMMode_BigAir },
+    { kLOCATION_CBA2, kSMMode_BigAir },
+    { kLOCATION_EBA3, kSMMode_BigAir },
+    { kLOCATION_BHP1, kSMMode_HalfPipe },
+    { kLOCATION_CHP2, kSMMode_HalfPipe },
+    { kLOCATION_EHP3, kSMMode_HalfPipe },
+    { kLOCATION_ABC1, kSMMode_TimeChallenge },
+    { kLOCATION_DBC2, kSMMode_TimeChallenge },
+    { kLOCATION_EBC3, kSMMode_TimeChallenge },
+    { kLOCATION_HUB_A, kSMMode_Freeride },
+    { kLOCATION_HUB_B, kSMMode_Freeride },
+    { kLOCATION_HUB_C, kSMMode_Freeride },
+    { kLOCATION_HUB_D, kSMMode_Freeride },
+    { kLOCATION_HUB_E, kSMMode_Freeride },
+    { kLOCATION_DEBUG, kSMMode_Freeride },
+};
+
 INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
 #ifdef SKIP_ASM
 cSectionMan::cSectionMan(cGame* game)

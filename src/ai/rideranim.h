@@ -151,12 +151,27 @@ enum tAIAnimID {
     kAID_Invalid = 0x1B6, // no animation (0x29E in the PSP build)
 };
 
+// PSP names. The PS2 has no ChangeFakie, GetGoing or Idle category: the runs of cAIAnimEventMap::AnimPlayAttr
+// line up with the PSP table once those three are taken out (docs/data_sections.md).
 enum tAIAnimCategoryID {
     kANCAT_None = 0,
+    kANCAT_AirAdj = 1,
+    kANCAT_AirCycle = 2,
     kANCAT_Block = 3,
-    kANCAT_Punch = 0xD, // PSP 16: the PS2 has three fewer categories between these
+    kANCAT_BoardPress = 4,
+    kANCAT_Bobble = 5,
+    kANCAT_Bump = 6,
+    kANCAT_Cruise = 7,
+    kANCAT_Handplant = 8,
+    kANCAT_IntoAir = 9,
+    kANCAT_Land = 0xA,
+    kANCAT_OutOfAir = 0xB,
+    kANCAT_Prewind = 0xC,
+    kANCAT_Punch = 0xD,
     kANCAT_RailSpin = 0xE,
-    // PS2 values: three lower than the PSP ones (cSpinControl::isGrabHeld and the next two)
+    kANCAT_Railslide = 0xF,
+    kANCAT_Reaction = 0x10,
+    kANCAT_Taunt = 0x11,
     kANCAT_Grab = 0x12,
     kANCAT_Tweak = 0x13,
     kANCAT_Uber = 0x14,
@@ -166,7 +181,13 @@ enum tAIAnimCategoryID {
     kANCAT_WTumbleNoBoard = 0x18,
     kANCAT_WSlideNoBoard = 0x19,
     kANCAT_WStuckNoBoard = 0x1A,
+    kANCAT_WHit = 0x1B,
+    kANCAT_WTumble = 0x1C,
     kANCAT_WSlide = 0x1D,
+    kANCAT_WRecover = 0x1E,
+    kANCAT_WStuck = 0x1F,
+    kANCAT_Num = 0x20,
+    kANCAT_All = 0x21,
 };
 
 // How one rider animation plays. Size 0x1C.

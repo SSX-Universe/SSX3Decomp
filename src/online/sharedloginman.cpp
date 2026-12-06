@@ -7,6 +7,17 @@
 #include <string.h>
 #include <stdio.h>
 
+tUnknownLoginCallbacks D_00442A18 = {
+    func_00265FB8, func_00266010, func_00266038, func_00266060, func_002660A0, func_002660C8,
+    func_00266148, func_00266170, func_002661D8, func_00266240,
+    func_00266298, func_002662C0, func_002662E8,
+    func_00266320, func_00266348, func_00266358, func_00266550, 0
+};
+
+unsigned char D_00442A60[] = {
+#include "online/sharedloginicon.inc"
+};
+
 INCLUDE_ASM("online/sharedloginman", func_00265880__Fv);
 #ifdef SKIP_ASM
 void func_00265880()
@@ -49,7 +60,7 @@ void tUnknownLoginState::func_00265950()
     State = 1;
     D_004A33D4 = 0;
     Unknown4 = 0;
-    D_004A5B48.Unknown0 = D_00442A18;
+    D_004A5B48.Unknown0 = &D_00442A18;
     D_004A33E0 = 0;
     D_004A33DC = 0;
     D_004A33E4 = 0;
@@ -442,27 +453,27 @@ void func_00266240(const char* first, const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266298__18tUnknownLoginStatePci);
+INCLUDE_ASM("online/sharedloginman", func_00266298__FPvPci);
 #ifdef SKIP_ASM
-void tUnknownLoginState::func_00266298(char* data, int size)
+void func_00266298(void* unused, char* data, int size)
 {
     D_004A33D8->func_002C6B50(data, size);
     D_004A33D4 = 6;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002662C0__18tUnknownLoginStatePci);
+INCLUDE_ASM("online/sharedloginman", func_002662C0__FPvPci);
 #ifdef SKIP_ASM
-void tUnknownLoginState::func_002662C0(char* data, int size)
+void func_002662C0(void* unused, char* data, int size)
 {
     D_004A33D8->func_002C6BD0(data, size);
     D_004A33D4 = 0xE;
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002662E8__18tUnknownLoginStateii);
+INCLUDE_ASM("online/sharedloginman", func_002662E8__FPvii);
 #ifdef SKIP_ASM
-void tUnknownLoginState::func_002662E8(int slot, int mode)
+void func_002662E8(void* unused, int slot, int mode)
 {
     int value = 0;
     if (mode != 0) {
