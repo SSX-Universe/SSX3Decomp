@@ -1094,7 +1094,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
                 race->submit();
                 SSXApp->getGameManager()->initGameMode(0xC);
                 SSXApp->getGame()->getAI()->initFreeride();
-                missions->Unknown10 = 1;
+                missions->nextSessionID = 1;
                 SSXApp->getGame()->setState(1, 1, false);
                 SSXApp->getGame()->partialRestart();
                 SSXApp->getGame()->getAI()->getPlayer(0)->putAtStartpoint(1, kPATH_START_Session);

@@ -67,8 +67,8 @@ public:
     virtual void beginDrawFrame(); // PSP name, as are the next two (PSP order)
     virtual void endDrawFrame();
     virtual bool sampleZBuffer(cLightHalo* halo, float* depth); // the signature is inferred from the caller
-    static void func_002E3110(void* data); // the draw frame callback the constructor registers
-    void func_002E3130();                  // reads back the Z samples the halos asked for
+    static void _drawFrameCallBack(void* data); // the draw frame callback the constructor registers
+    void SampleLens();                  // reads back the Z samples the halos asked for
     void render(int view);
     void ProcessLens(int view);
     void DrawLens(int view);

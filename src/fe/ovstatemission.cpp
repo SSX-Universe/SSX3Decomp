@@ -63,7 +63,7 @@ INCLUDE_ASM("fe/ovstatemission", getChallengeData__27cOVState_BIGCHALLENGE_START
 // The queued big challenge if the front end queued one, else the mission running now.
 void cOVState_BIGCHALLENGE_START::getChallengeData()
 {
-    tMissionMenuQueueEntry* queued = cWScriptMan::TheWScriptMan->MissionMenuQueue.func_0030C820();
+    tMissionMenuQueueEntry* queued = cWScriptMan::TheWScriptMan->MissionMenuQueue.getNextEntry();
     if (queued) {
         mMissionId = queued->MissionId;
     } else {
@@ -132,7 +132,7 @@ INCLUDE_ASM("fe/ovstatemission", getChallengeData__26cOVState_BIGCHALLENGE_FAIL)
 // The failed mission is the next one the front end queued (no check for an empty queue, unlike START).
 void cOVState_BIGCHALLENGE_FAIL::getChallengeData()
 {
-    mMissionId = cWScriptMan::TheWScriptMan->MissionMenuQueue.func_0030C820()->MissionId;
+    mMissionId = cWScriptMan::TheWScriptMan->MissionMenuQueue.getNextEntry()->MissionId;
 }
 #endif
 

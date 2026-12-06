@@ -1930,9 +1930,9 @@ void tMissionMenuQueue::addEntry(unsigned int missionId, int cmd, int being)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030C820__17tMissionMenuQueue);
+INCLUDE_ASM("wscript/wscriptman", getNextEntry__17tMissionMenuQueue);
 #ifdef SKIP_ASM
-tMissionMenuQueueEntry* tMissionMenuQueue::func_0030C820()
+tMissionMenuQueueEntry* tMissionMenuQueue::getNextEntry()
 {
     if (Current == Next) {
         return 0;
@@ -1943,9 +1943,9 @@ tMissionMenuQueueEntry* tMissionMenuQueue::func_0030C820()
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030C870__17tMissionMenuQueue);
+INCLUDE_ASM("wscript/wscriptman", getEntry__17tMissionMenuQueue);
 #ifdef SKIP_ASM
-tMissionMenuQueueEntry* tMissionMenuQueue::func_0030C870()
+tMissionMenuQueueEntry* tMissionMenuQueue::getEntry()
 {
     if (Current == Next) {
         return 0;

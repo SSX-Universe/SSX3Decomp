@@ -1,5 +1,6 @@
 #ifndef BE_BEINTMISSION_H
 #define BE_BEINTMISSION_H
+#pragma interface
 
 #include "common.h"
 #include "be/beintplayer.h"
@@ -13,7 +14,8 @@
 // Back-end interface to the mission lists. Only the members decompiled so far are declared.
 class cBEMissionInterface : public cBEInterface {
 public:
-    void setNextSessionID(int id) { Unknown10 = id; } // PSP name
+    unsigned int getNextSessionID() const { return nextSessionID; } // PSP names
+    void setNextSessionID(unsigned int id) { nextSessionID = id; }
     virtual void submit();
     virtual void discard();
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
@@ -23,9 +25,9 @@ public:
 
     static cBEMissionInterface* instance;
 
-    // getThis allocates 0x14 bytes, so one 4-byte member follows the base. The PSP build has
-    // m_bMissionSetFromFE, m_missionSet and nextSessionID here; which one the PS2 keeps is not known yet.
-    /* 0x10 */ unsigned int Unknown10;
+    // getThis allocates 0x14 bytes, so one 4-byte member follows the base: the PSP build's nextSessionID (its
+    // m_bMissionSetFromFE and m_missionSet are not in the PS2 class).
+    /* 0x10 */ unsigned int nextSessionID;
     int getNumberSessionsOnTrack(eBELocationID location) const;
     bool isMissionReady(unsigned int missionID) const;
     bool isMissionLocked(unsigned int missionID) const;
@@ -72,8 +74,6 @@ public:
     unsigned int getMissionIDOnTrack(int mission, eBELocationID location) const;
     static void purgeInterface();
     static void setMissionActive(bool value);
-    unsigned int func_0015BCF8() const;
-    void func_0015BD00(unsigned int value);
     int getPoints(unsigned int missionID) const;
     int getAudioType(unsigned int missionID) const;
     void addStreamData(unsigned int missionID, tBEMissionInfoDB* info, int count); // empty, as in the PSP build

@@ -95,11 +95,10 @@ struct tMissionMenuQueue {
     void init();
     void empty();
     void addEntry(unsigned int missionId, int cmd, int being);
-    // Unnamed (see docs/unnamed_symbols.md): the entry at Current, or 0 when the queue is empty (the PSP's
-    // cWScriptMan::getMenuQueueEntry, by call order in cGame::updateUI).
-    tMissionMenuQueueEntry* func_0030C870();
-    // Unnamed: takes the entry at Current off the queue and returns it, or 0 (the PSP's popMenuQueueEntry).
-    tMissionMenuQueueEntry* func_0030C820();
+    // The entry at Current, or 0 when the queue is empty (PSP name; its cWScriptMan::getMenuQueueEntry calls it).
+    tMissionMenuQueueEntry* getEntry();
+    // Takes the entry at Current off the queue and returns it, or 0 (PSP name; popMenuQueueEntry calls it).
+    tMissionMenuQueueEntry* getNextEntry();
 
     /* 0x00 */ int Current;
     /* 0x04 */ int Next;

@@ -148,7 +148,7 @@ cLensFxMan::cLensFxMan()
         mNumHalo[i * 2] = 0;
         mNumHalo[i * 2 + 1] = 0;
     }
-    D_004A5B80->UnknownVirtual117(func_002E3110, this);
+    D_004A5B80->UnknownVirtual117(_drawFrameCallBack, this);
     cLensFxMan::mbDrawSun = 1;
 }
 #endif
@@ -203,15 +203,15 @@ void cLensFxMan::render(int view)
 }
 #endif
 
-INCLUDE_ASM("visualfx/lensfx", func_002E3110__10cLensFxManPv);
+INCLUDE_ASM("visualfx/lensfx", _drawFrameCallBack__10cLensFxManPv);
 #ifdef SKIP_ASM
-void cLensFxMan::func_002E3110(void* data)
+void cLensFxMan::_drawFrameCallBack(void* data)
 {
-    static_cast<cLensFxMan*>(data)->func_002E3130();
+    static_cast<cLensFxMan*>(data)->SampleLens();
 }
 #endif
 
-INCLUDE_ASM("visualfx/lensfx", func_002E3130__10cLensFxMan);
+INCLUDE_ASM("visualfx/lensfx", SampleLens__10cLensFxMan);
 
 INCLUDE_ASM("visualfx/lensfx", ProcessLens__10cLensFxMani);
 #ifdef SKIP_ASM

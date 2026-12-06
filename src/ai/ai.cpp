@@ -250,7 +250,7 @@ void cAI::update()
             pRiderHandlers[iRider]->cBoardSparkFX::update();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
-            pRiderHandlers[iRider]->cBoardTrailFX::func_002E8938();
+            pRiderHandlers[iRider]->cBoardTrailFX::update();
         }
         for (iRider = 0; iRider < nRiders; iRider++) {
             pRiderHandlers[iRider]->cSpeedBoostFX::update();

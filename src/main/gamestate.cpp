@@ -1093,7 +1093,7 @@ void cGFSessionTeleportState::gainFocus(int startupFlag)
     gameMode->initGameMode(12);
     cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
     SSXApp->getGame()->partialRestart();
-    SSXApp->getGame()->getAI()->getPlayer(0)->putAtStartpoint(mission->Unknown10, kPATH_START_Session);
+    SSXApp->getGame()->getAI()->getPlayer(0)->putAtStartpoint(mission->nextSessionID, kPATH_START_Session);
     SSXApp->getGame()->getAI()->getPlayer(0)->cleanupAfterPutAt(true);
     cTransitionMan* transitions = SSXApp->getGame()->getTransitionMan(0);
     transitions->StartTransition(eTransitionInitiator_Rider, 0, new cFade_TObj(tARGB(1.0f, 1.0f, 1.0f, 1.0f)), 0.0f,

@@ -6431,7 +6431,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEMissionInterface::func_0015BCF8(void) const` | Matching | 100.00% | 8 |
+| `cBEMissionInterface::getNextSessionID(void) const` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_0015BD00`
 
@@ -6439,7 +6439,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEMissionInterface::func_0015BD00(unsigned int)` | Matching | 100.00% | 8 |
+| `cBEMissionInterface::setNextSessionID(unsigned int)` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_0015BD08`
 
@@ -37404,7 +37404,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLensFxMan::render(int)` | Matching | 93.75% | 64 |
 | `cLensFxMan::cLensFxMan(void)` | Partial | 89.70% | 384 |
 | `cLensFxMan::ProcessLens(int)` | Partial | 89.10% | 320 |
-| `cLensFxMan::func_002E3110(void *)` | Matching | 87.50% | 32 |
+| `cLensFxMan::_drawFrameCallBack(void *)` | Matching | 87.50% | 32 |
 
 ### `visualfx/playerindicatorfx`
 
@@ -38237,8 +38237,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tMissionMenuQueue::init` | Matching | 100.00% | 48 |
 | `tMissionMenuQueue::empty` | Matching | 100.00% | 48 |
 | `tMissionMenuQueue::addEntry(unsigned int, int, int)` | Matching | 100.00% | 96 |
-| `tMissionMenuQueue::func_0030C820` | Matching | 100.00% | 80 |
-| `tMissionMenuQueue::func_0030C870` | Matching | 100.00% | 40 |
+| `tMissionMenuQueue::getNextEntry` | Matching | 100.00% | 80 |
+| `tMissionMenuQueue::getEntry` | Matching | 100.00% | 40 |
 | `cWScriptMan::getHeightCurr` | Matching | 99.98% | 224 |
 | `cWScriptMan::collect(int, unsigned int, tResourceID)` | Matching | 99.98% | 224 |
 | `cWScriptMan::~cWScriptMan(void)` | Matching | 99.98% | 176 |

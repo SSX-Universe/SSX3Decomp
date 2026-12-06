@@ -54,7 +54,7 @@ public:
     // Allocates the nodes and zeroes them.
     void setupNodes();
     void setupSpring(tSpringData* data, float length);
-    void func_003545D8(cBxReplayFrame* data); // unnamed; writes the spring into a replay frame
+    void writeToReplayFrame(cBxReplayFrame* data); // unnamed; writes the spring into a replay frame
 
     /* 0x24 */ tSpringNode* Nodes;
 };

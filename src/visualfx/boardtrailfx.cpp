@@ -145,7 +145,7 @@ bool cBoardTrailFX::shouldPlow()
 }
 #endif
 
-INCLUDE_ASM("visualfx/boardtrailfx", func_002E8938__13cBoardTrailFX);
+INCLUDE_ASM("visualfx/boardtrailfx", update__13cBoardTrailFX);
 
 INCLUDE_ASM("visualfx/boardtrailfx", render__13cBoardTrailFX);
 #ifdef SKIP_ASM

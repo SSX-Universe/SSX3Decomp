@@ -782,7 +782,7 @@ inline bool cGame::updateUI()
     if (!MenuSys->isActive()) {
         cWScriptMan* scriptMan = WScriptMan;
         if (scriptMan->MissionMenuQueue.Current != scriptMan->MissionMenuQueue.Next) {
-            tMissionMenuQueueEntry* entry = scriptMan->MissionMenuQueue.func_0030C870();
+            tMissionMenuQueueEntry* entry = scriptMan->MissionMenuQueue.getEntry();
             if (entry->Cmd == 8) {
                 cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x1D));
                 cPauseState::push(kPauseState_Mission);
@@ -796,7 +796,7 @@ inline bool cGame::updateUI()
                     cPauseState::push(kPauseState_Mission);
                     UI->update();
                 } else {
-                    cWScriptMan::TheWScriptMan->MissionMenuQueue.func_0030C820();
+                    cWScriptMan::TheWScriptMan->MissionMenuQueue.getNextEntry();
                 }
                 return false;
             }

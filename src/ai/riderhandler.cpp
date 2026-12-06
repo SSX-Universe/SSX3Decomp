@@ -363,7 +363,7 @@ void cRiderHandler::updateRiderFX(bool unknown)
     cPlayerLights::Clear();
     cBoardWakeFX::update();
     cBoardSparkFX::update();
-    cBoardTrailFX::func_002E8938();
+    cBoardTrailFX::update();
     cSpeedBoostFX::update();
     cTrickBoostFX::update();
     cAirStreamerFX::update();

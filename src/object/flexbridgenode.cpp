@@ -295,7 +295,7 @@ INCLUDE_ASM("object/flexbridgenode", writeToReplayFrame__15cFlexBridgeNodeP14cBx
 void cFlexBridgeNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cInstanceNode::writeToReplayFrame(data);
-    Mesh.func_003545D8(data);
+    Mesh.writeToReplayFrame(data);
     data->write(reinterpret_cast<const char*>(static_cast<cFlexBridgeNodeState*>(this)), sizeof(cFlexBridgeNodeState));
 }
 #endif

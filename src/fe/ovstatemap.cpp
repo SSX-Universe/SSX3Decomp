@@ -2676,7 +2676,7 @@ void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 5:
         if (mSessionPopupActive) {
             if (widget->getMiscData() == 0) {
-                static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->Unknown10 =
+                static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->nextSessionID =
                     mSelectedSessionPoint;
                 cAudioInterface::bxAudio()->func_0028FAE0();
                 cPauseState::pop();
