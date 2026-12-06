@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,178 | 67.38% |
-| Partial | 346 | 2.29% |
+| Matching | 10,181 | 67.40% |
+| Partial | 343 | 2.27% |
 | Not started | 4,582 | 30.33% |
 | **Total** | **15,106** | |
 
-Code matched: 1,833,560 of 3,333,236 bytes (55.01%).
+Code matched: 1,834,032 of 3,333,236 bytes (55.02%).
 
 ## Per-file summary
 
@@ -225,7 +225,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2bezierman` | 10 | 2 | 7 | 19 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
-| `worldpainter/quadtree` | 10 | 2 | 0 | 12 |
+| `worldpainter/quadtree` | 12 | 0 | 0 | 12 |
 | `fe/fereal` | 10 | 1 | 1 | 12 |
 | `fe/feridermanager` | 10 | 1 | 0 | 11 |
 | `fe/festateeventselect` | 11 | 0 | 0 | 11 |
@@ -1120,7 +1120,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001F1190` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F1338` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F14B0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001F3188` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_001F3188` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F36C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F36D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0020E9A0` | 1 | 0 | 0 | 1 |
@@ -10409,11 +10409,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001F3188`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBXLoadIndicator::Update` | Partial | 85.64% | 88 |
+| `cBXLoadIndicator::Update` | Matching | 95.41% | 88 |
 
 ### `_Unknown/func_001F31E0`
 
@@ -27370,6 +27370,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00122048()` | Matching | 99.94% | 64 |
 | `cRider::updateWind` | Matching | 99.93% | 352 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |
+| `cRider::rotateOrientation(t4Vector const &, float)` | Partial | 99.87% | 184 |
 | `cRider::updateBoundBox(t4Vector *)` | Matching | 99.84% | 2576 |
 | `cRider::updateSplit4` | Matching | 99.68% | 1256 |
 | `cRider::RenderShadow` | Partial | 99.55% | 912 |
@@ -27381,7 +27382,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::GetNISEndPosition` | Matching | 99.29% | 648 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
 | `cRider::updateFinishTest` | Matching | 99.03% | 424 |
-| `cRider::rotateOrientation(t4Vector const &, float)` | Partial | 99.00% | 184 |
 | `cRider::func_0011BBE8(tUnknownCharBolt **)` | Matching | 98.94% | 376 |
 | `cRider::~cRider(void)` | Matching | 98.85% | 456 |
 | `cRider::updateSplit3` | Matching | 98.74% | 328 |
@@ -38652,7 +38652,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/quadtree`
 
-10 matching, 2 partial, 0 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38661,11 +38661,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cQuadTree::exportTree(char **, int *, void *, float (*)(float, void *), unsigned int (*)(unsigned int, void *), unsigned short (*)(unsigned short, void *)) const` | Matching | 100.00% | 736 |
 | `cQuadTree::exportNode(tQuadTreeNode *, int &, int *, tQuadTreeNode const *) const` | Matching | 100.00% | 240 |
 | `cQuadTree::func_002C1A00(tQuadTreeNode *, unsigned short, unsigned short, int, unsigned int, void *)` | Matching | 99.45% | 728 |
+| `cQuadTree::func_002C17D0` | Matching | 98.57% | 280 |
 | `cQuadTree::func_002C1950(float, float, float, unsigned int, void *)` | Matching | 97.73% | 176 |
 | `cQuadTree::cQuadTree(unsigned int, void *, float, float, float)` | Matching | 97.37% | 152 |
+| `cQuadTree::func_002C18E8(unsigned short, unsigned short, unsigned short, unsigned short)` | Matching | 96.15% | 104 |
 | `tQuadTreeNode::func_002C16B8(unsigned short, unsigned short, unsigned short, unsigned short)` | Matching | 95.83% | 96 |
-| `cQuadTree::func_002C17D0` | Partial | 92.97% | 280 |
-| `cQuadTree::func_002C18E8(unsigned short, unsigned short, unsigned short, unsigned short)` | Partial | 86.54% | 104 |
 | `tQuadTreeNode::func_002C16A8(unsigned int, void *)` | Matching | 75.00% | 16 |
 | `tQuadTreeNode::func_002C1718` | Matching | 75.00% | 16 |
 

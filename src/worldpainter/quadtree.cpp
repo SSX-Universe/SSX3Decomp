@@ -63,7 +63,6 @@ void cQuadTree::resolve()
 
 INCLUDE_ASM("worldpainter/quadtree", func_002C17D0__9cQuadTree);
 #ifdef SKIP_ASM
-// 92.97% (same behaviour): see docs/problematic_functions.md.
 // A free node's first word is the index of the next free one; node 0 ends the list.
 unsigned short cQuadTree::func_002C17D0()
 {
@@ -76,8 +75,9 @@ unsigned short cQuadTree::func_002C17D0()
         for (int i = m_numNodes; i < m_numNodes + 0x3FF; i++) {
             nodes[i].m_subNode.m_children[0] = i + 1;
         }
+        tQuadTreeNode* last = &nodes[m_numNodes + 0x3FF];
+        last->m_subNode.m_children[0] = 0;
         m_freeNodes = &nodes[m_numNodes];
-        nodes[m_numNodes + 0x3FF].m_subNode.m_children[0] = 0;
         m_numNodes += 0x400;
         if (m_nodes) {
             delete[] m_nodes;
@@ -99,10 +99,14 @@ void cQuadTree::func_002C18E8(unsigned short node0, unsigned short node1, unsign
                               unsigned short node3)
 {
     tQuadTreeNode* nodes = m_nodes;
-    nodes[node0].m_subNode.m_children[0] = node1;
-    nodes[node1].m_subNode.m_children[0] = node2;
-    nodes[node2].m_subNode.m_children[0] = node3;
-    nodes[node3].m_subNode.m_children[0] = m_freeNodes->m_subNode.m_children[0];
+    tQuadTreeNode* first = &nodes[node0];
+    first->m_subNode.m_children[0] = node1;
+    tQuadTreeNode* second = &nodes[node1];
+    second->m_subNode.m_children[0] = node2;
+    tQuadTreeNode* third = &nodes[node2];
+    third->m_subNode.m_children[0] = node3;
+    tQuadTreeNode* fourth = &nodes[node3];
+    fourth->m_subNode.m_children[0] = m_freeNodes->m_subNode.m_children[0];
     m_freeNodes->m_subNode.m_children[0] = node0;
     m_numUsedNodes -= 4;
 }

@@ -353,6 +353,13 @@ example, when you replace a stub header they included).
 - **A result that lands in the register of the variable it was computed from was assigned back to it.**
   `c = (c >> 8) | ((c & 0xFF) << 8); sjis[i++] = c;` and `c &= 0xFF;` before a search loop matched the two
   SFIO Shift-JIS converters; the same expressions used directly took a new register.
+- **Two `addu`s forming addresses off the same array base with their operands in opposite orders
+  (`addu a0, s1, v1` and `addu v1, v1, s1`) are separate element pointers in the source.** Give each element
+  its own pointer local (`tQuadTreeNode* last = &nodes[m_numNodes + 0x3FF]; last->... = 0;`) instead of
+  indexing the array in each statement (`cQuadTree::func_002C17D0`, `func_002C18E8`).
+- **A loop that exits through a shared return keeps the tested value; `return x` inside it does not.**
+  `if (state == 0) return state;` compiles to `return 0` on its own path. Retail's `beqzl` into the common
+  return came from a `break` in a guarded `do`/`while` (`cUIStateStack::pop`).
 - **The order of the stores after a `new` says what the constructor does.** The scheduler is free to reorder
   the stores to the new object and the store of its pointer, and the order it picks depends on where each was
   written. `cBERewardInterface::getThis` has `bIsActive = false`, the vtable pointer, then `instance`: the

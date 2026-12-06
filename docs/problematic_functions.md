@@ -45,7 +45,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | camera/camera | `func_0015E050__16tUnknownFECameraRC8t4VectorT1` | 95.13% | equivalent | updateCamMat inlined (D_004C53A0 and the PSP translate expression, as in cSimpleCamera::updateCamMat): retail keeps &Pose.Q (this+0x30) in a1 and CamMat (this+0x40) in a2, we have them swapped; same position-order difference as updateCamMat. Tried: a const tquat& local for Q, swapping the two w stores |
 | camera/camera | `updateCamMat__7cCamera` | 95.15% | equivalent | Same logic, calls and stack layout. Retail keeps sp+0x20 (the getPose/rotation temp slot) in s2 from the prologue and copies the 0.0/1.0 identity constants into the blend loop (mov.s); ours rematerialises the address, and the float and s registers shift from there. The inlined view matrix starts from D_004C53A0, the racealgorithms axis-swap matrix, as in retail. Tried: the PSP translate(t4Vector(-t3Vector(Pose.P), 1.0f)) expression (95.12%; the named locals stay), tPose pose at function scope or per iteration, a block around the inlined updateCamMat, t4Vector(0, 0, 0, 1) for the identity, a 1.0f local, a by-value blend helper (same score as the explicit locals), the two w stores swapped, totalWeight per loop (91.98%) |
 | camera/trigger/cameratriggervolumes | `containsPoint__12cCTVolumeBoxRC8t4Vector` | 98.76% | equivalent | Only scheduling at the static axes table: retail stores the `local - Scale` vector before loading the guard, ours after, and the face loop swaps v0/v1 around the -1 scale and the dot product. Tried: the static at the top of the function (83.04%) or before the face vectors (77.60%), unary minus on the axis, `0.0f <` comparisons, an axis reference, one `||` test (97.27%), no w = 1 on the local point (97.51%), a t3Vector round trip (94.01%) |
-| camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor |
+| camera/race/racealgorithms | `updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 97.90% | equivalent | Which float register holds the speed factor: retail computes it in fv0 (the constant's register), ours in ft0. Tried: the product and the min in two statements, the min's operands swapped, `overSpeed *=` first (97.81%), and fMin (95.28%) |
 | camera/race/racealgorithms | `updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff` | 98.20% | equivalent | Float register choice only: the speed-factor block uses ft1/ft2 for fastSpeed and the shared 0.0f where ours uses ft0/ft1 (see the racealgorithms details) |
 | camera/race/racealgorithms | `updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf` | 99.64% | equivalent | Store order of two assigned vector results (HalfPipeFullOut and HalfPipeRotator against their return temporaries); which product register the shared angleInRadians inline uses for (a.a)(b.b) (retail keeps the inbound look's; the (b.b)(a.a) form fixes it but breaks calcPitchHeading); two float registers in the inlined tquat::setAxisAngle. Tried assignment expressions, scoped and named quaternion temporaries, locals in the helper and both argument orders |
 | intersect/worldsphere | `IsTriInt__C12cWorldSphereRC8t4VectorN31R8t4VectorT5Rf` | 98.09% | equivalent | The registers holding this and p0 are swapped (s1/s2); Is2SidedTriInt, with the same body, matches. Tried: early returns, a result bool, offset and contact locals, a p0 reference, scalar-first multiply |
@@ -82,7 +82,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/festatecharequip | `__17cFEStateCharEquipP9cUIEnginecbT3` | 85.79% | equivalent | Instruction scheduling only: retail builds each texture-bank element lookup as engine in s0 with +0x58 added after the call (ours folds +0x58 first), keeps the store run of mNumItems/Unknown960/mLoaded and the -1 stores in a different order, and loads the SSXApp pointer later. Tried: mpEngine/getEngine(), an engine local, a hash local, a file-static inline lookup helper, store-run reorderings, the vector stores in three orders, split switch cases (best), a path local before the file-manager call |
 | bx/math3d | `fATan__Q22EA4Mathf` | 96.84% | equivalent | Only the x < -1 branch differs, in scheduling: retail loads the first coefficient in the bc1f delay slot, the compiled code the last one. Tried: inline Horner forms, coefficient locals per branch and at the top, all 24 declaration orders, six forms of that return |
 | bx/math3d | `fASin__Q22EA4Mathf` | 96.31% | equivalent | The same delay-slot difference as fATan, in the x < -1/sqrt(2) branch: retail loads the first coefficient (D_004A3EE0) in the bc1f delay slot, ours the last. Tried: t first, an x*x local, no coefficient locals, a 1.0f local |
-| ai/rider | `rotateOrientation__6cRiderRC8t4Vectorf` | 85.39% | equivalent | Retail builds the rotation quaternion at sp+0x10 and swaps which saved register holds this/axis; the VU0 product and the call match. Tried (2): tquat local, t4Vector local cast to tquat |
+| ai/rider | `rotateOrientation__6cRiderRC8t4Vectorf` | 99.87% | equivalent | Only two stack slots: retail has the rotation quaternion at sp+0x10 and the copy of the result at sp+0x0, ours the other way round. Storing `rotation.w` first, then x, y, z gives retail's registers and load order (the other member orders give 98.93–99.83%). Tried for the slots: the quaternion declared first or in its own block, the product in a const reference, a local or a chained assignment (97.52%), the `tquat(w, v)` constructor (70.30%), and earlier a tquat local and a t4Vector cast to tquat. |
 | ai/rider | `cleanupAfterPutAt__6cRiderb` | 95.8% | equivalent | Only the first instruction of the reset branch: retail puts `lw a0, SSXApp` in the beqz delay slot, ours the `this + 0x6C0` adjust for the getAIIndex virtual call. Tried: locals for the controller, the game and the app, a cBeing cast |
 | ai/rider | `doLegIK__6cRiderRQ26cRider8tLegInfoRC5tPosef` | 99.52% | equivalent | Stack slots only: retail keeps the frame at 0x1B0 and reuses the knee quaternion's slot for the later temporaries; ours is 0x10 bigger with the temporaries one slot up. An inline PSP tPose::xform(const t4Vector&) in vector.h gives 99.57% (not submitted: vector.h queue). Tried: a block-scoped bend, no kneeFoot/calfEnd locals, two unit-vector locals, reusing bend for the turn |
 | ai/rider | `RenderShadow__6cRider` | 99.55% | equivalent | Only register naming in the foot-offset sum at the start: retail loads SkelMatrices into v1 and the copied row into a0, ours the other way round (8 instructions). Tried: pointer arithmetic, an assigned t3Vector, index locals, a model local, a graphics local, 0.5f first, a named sum (97%), PSP getSkelMatrices() |
@@ -373,23 +373,7 @@ Only the order of three stores differs. Retail: FlexNode (0xC of the new node), 
 versus body assignment of type, either statement order, member initialiser, assigning the fields after
 `new`, a local pointer, int/void* member types, a ctor that links itself, setter by reference.
 
-## cQuadTree::func_002C17D0 (worldpainter/quadtree, 92.97%)
-
-`func_002C17D0__9cQuadTree` takes a node off the quad tree's free list. Everything matches except the end of the
-growth block: retail forms `nodes + m_numNodes` and the last node's address separately (280 bytes; ours is 272),
-loads `m_nodes` before storing the terminator, and stores terminator, `m_freeNodes`, `m_numNodes` in that
-order. Tried: every order of the three statements, a local for the old node array, a local for the new block,
-`delete[]` through `char*`, and writing the terminator after the count update.
-
 ## tParticleEmitter::stepContinous (render/particle, 81.11%)
-## cQuadTree::func_002C18E8 (worldpainter/quadtree, 86.54%)
-
-`func_002C18E8__9cQuadTreeUsUsUsUs` puts four nodes back on the free list (same behaviour). Only the operand order
-of the node-address `addu`s (retail base first) and where the fourth argument is masked differ. Tried: a local
-node pointer, `nodes + i`, `i + nodes`, `i[nodes]`, an int index, char and integer base arithmetic, a const
-pointer, the `m_flags` member, an accessor inline and indexing `m_nodes` directly.
-## cBoostModifier::applyBoost (object/boostmodifier, 97.31%)
-
 `applyBoost__14cBoostModifierP6cBeing`, same behaviour: only the stack slots of the three vector temporaries
 differ. Tried: named locals and const references for each step, `t4Vector(...)` temporaries (which match
 applyDrag), one expression, and declaring the result first.
@@ -709,7 +693,7 @@ satisfy its constraints", a sign_extend from an FPU register). A {float, float}/
 
 ## render/ps2graphicsman: `func_00385A38__12cPS2GridMeshPsiRC8t3Vector` (97.7%)
 
-The register choice for the three halfword stores differs. `index + index * 2` gets retail's shift-add address (`index * 3` gives `mult`).
+The register choice for the three halfword stores differs. `index + index * 2` gets retail's shift-add address (`index * 3` gives `mult`). 2026-12-06: `pos * PackScale`, the vertex pointer taken first, `index * 3` in two spellings (79.42%, a mult) and member-by-member assignment in z, x, y order (97.35%) don't change it.
 
 ## camera/trigger/cameratriggervolumes: getBoundaryPointClosestTo__9cCTVolumeRC8t4Vectorf (99.10%)
 
@@ -1116,7 +1100,7 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
 
 ## be/beintbolt: `func_0014B560__16cBEBoltInterfaceiiii` (98.8%)
 Retail keeps the bolt that getBolt returns in s0, ours in v0. Tried: reusing the loop's pointer, a new local,
-the table in a local first.
+the table in a local first. 2026-12-06: no database local, the getBolt call inside the reduceMoney argument (92.79%), a price local, and the test inverted (90.48%): retail still reuses the database pointer's s0 for the bolt.
 
 ## ui/uipair: `onInput__7cUIPairPC8cUIInput` (89.53%)
 Retail puts the shared playSound tail between the isPrevious branch and the isSelect one; ours puts it after the
@@ -1319,10 +1303,6 @@ returns or movn/movz conditional moves. Tried: nested switches everywhere, `if` 
 ## intersect: `AddToHash__15cAIFwdDiffCacheP10tAIFwdDiff` (89.70%)
 A sorted insert into the hash chain. Retail's loop starts with the load at its top; GCC rotates the `while` (an extra
 `b`/`lw` in front). Tried: `for (;;)` with a break (53.5%, worse) and the `while` form (89.7%, kept). 2026-12-06: `for (;;)` with one or two breaks (53.50%), `while (1)` with an else break (73.25%), a for with the read in init and step (89.70%) and `do ... while (1)` (73.25%) don't remove the rotation.
-
-## main: `Update__16cBXLoadIndicator` (85.64%)
-Same result. Retail keeps 2.0f in one FPU register for the wrap loop (and the `&mAnimFrame` pointer in v0); ours
-copies it (`mov.s`). Tried: a plain `while (mAnimFrame > 2)` (82.6%), a local plus pointer with a `do`/`while` (85.6%).
 
 ## visualfx/splashfx: `ReportSnowfall__14cSplashManagerf` (81.90%)
 Same result (`mNumSplashesToAdd += intensity * (mLastCameraSpeed + 10) * (multiplier * (1/130))`). Retail stores

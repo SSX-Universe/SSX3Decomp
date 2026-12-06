@@ -550,7 +550,7 @@ void cRider::cleanupAfterPutAt(bool reset)
 
 INCLUDE_ASM("ai/rider", rotateOrientation__6cRiderRC8t4Vectorf);
 #ifdef SKIP_ASM
-// 85.39%: same behaviour, stack slots and register choice differ (see docs/problematic_functions.md).
+// 99.87%: same behaviour, two stack slots are swapped (see docs/problematic_functions.md).
 // Turns the rider angle radians about axis.
 void cRider::rotateOrientation(const t4Vector& axis, float angle)
 {
@@ -558,10 +558,10 @@ void cRider::rotateOrientation(const t4Vector& axis, float angle)
     float cosine;
     EA::Math::fSinCos(angle * 0.5f, sine, cosine);
     tquat rotation;
+    rotation.w = cosine;
     rotation.x = sine * axis.x;
     rotation.y = sine * axis.y;
     rotation.z = sine * axis.z;
-    rotation.w = cosine;
     Orientation.Q = rotation * Orientation.Q;
     updateOrientationImplicit();
 }
