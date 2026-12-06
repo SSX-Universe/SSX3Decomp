@@ -824,3 +824,6 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 
 ## main/gamemodehandler: cGMFreestyleHandler helpers (2026-12-06, manager)
 - `cGMFreestyleHandler::func_00239938()` and `func_00239AA0()`: called by init when a new event starts (the manager's Unknown84 is 1), after the scores are cleared. No PSP counterpart found (the PSP has no cGMFreestyleHandler functions in its line table).
+
+## sound: cSSXAudio::func_002A4B68 (2026-12-06, manager)
+- `cSSXAudio::func_002A4B68()` (0x002A4B68, still an `_Unknown` unit after sound/ssxSpeech): stops speech slot 0 (`func_002B11B0`) when `cMusicSys::func_002B49E0()` returns 0x191. Called at the end of cGFTrackStartState::gainFocus. No PSP counterpart found.

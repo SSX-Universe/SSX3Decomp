@@ -80,6 +80,119 @@ void cUIStateStack::render3D() {}
 #endif
 
 INCLUDE_ASM("ui/uistatestack", updateLoop__13cUIStateStack);
+#ifdef SKIP_ASM
+// Steps every enabled state through its mode: 2 creates its screen, 4 runs the gain transition, 3 gives it
+// focus, 5 updates it, 6 runs the lose transition and 7 destroys it. Returns true when a state was destroyed
+// and none was created, so the caller runs the loop again.
+bool cUIStateStack::updateLoop()
+{
+    bool ondestroy = false;
+    bool oncreate = false;
+    cUIState* pState = static_cast<cUIState*>(mStack.first());
+    if (pState) {
+        while (!pState->isSentinel()) {
+            cUIState* pNextState = static_cast<cUIState*>(pState->next());
+            if (pState->isEnabled()) {
+                char mode = pState->getMode();
+                switch (mode) {
+                case 2:
+                    oncreate = true;
+                    pState->onCreateScreen();
+                    pState->setMode(4);
+                    pState->updateScreens();
+                    if (pState->isPopup()) {
+                        cUIState* pParentState = pState->mpParentState;
+                        if (pParentState) {
+                            setVisibleToChain(pParentState, true, true);
+                            pParentState->onPopupEvent(pState, 0x15);
+                        }
+                    }
+                    // fall through
+                case 4:
+                    if (pState->onGainTransition(pState->mAttrState.mFirstTime)) {
+                        pState->setMode(3);
+                    }
+                    pState->setFirstTime(false);
+                    pState->updateScreens();
+                    break;
+                case 3:
+                    if (pState->isFirstTime()) {
+                        pState->onGainTransition(true);
+                        pState->setFirstTime(false);
+                    }
+                    pState->onGainFocus(0);
+                    pState->setMode(5);
+                    pState->updateScreens();
+                    break;
+                case 5:
+                    pState->onUpdate();
+                    pState->updateScreens();
+                    break;
+                case 6:
+                    if (pState->onLoseTransition()) {
+                        pState->setMode(7);
+                    }
+                    pState->setFirstTime(true);
+                    pState->updateScreens();
+                    break;
+                case 7: {
+                    bool bPopupCreated = false;
+                    ondestroy = true;
+                    pState->onLoseFocus(0);
+                    pState->onDestroyScreen();
+                    pState->setMode(8);
+                    pState->setEnabled(false);
+                    if (pState->isPendingDelete()) {
+                        pState->removeFromList();
+                    }
+                    bool IsPopup = pState->isPopup();
+                    if (IsPopup) {
+                        cUIState* pParentState = pState->mpParentState;
+                        ondestroy = false;
+                        if (!pState->isPushCheck()) {
+                            bPopupCreated = checkForState(1);
+                        } else {
+                            bPopupCreated = false;
+                        }
+                        if (!bPopupCreated) {
+                            pState->setPendingDelete(true);
+                            if (pParentState) {
+                                if (pParentState->mAttrState.mHasPopup) {
+                                    pParentState->mAttrState.mHasPopup--;
+                                }
+                                pParentState->setEnabled(pParentState->mAttrState.mHasPopup == 0);
+                                pParentState->onPopupEvent(pState, 0x16);
+                            }
+                        } else if (pParentState) {
+                            setVisibleToChain(pParentState, false, true);
+                        }
+                    }
+                    if (pState) {
+                        if (pState->isPendingDelete()) {
+                            pState->removeFromList();
+                            delete pState;
+                        } else {
+                            pState->setVisible(false);
+                        }
+                    }
+                    if (!IsPopup || bPopupCreated) {
+                        if (!getCurrentState() && !enableState(1)) {
+                            enableState(8);
+                        }
+                    }
+                    break;
+                }
+                }
+            }
+            pState = pNextState;
+        }
+    }
+    if (!ondestroy) {
+        return false;
+    }
+    return !oncreate;
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", update__13cUIStateStack);
 #ifdef SKIP_ASM

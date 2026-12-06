@@ -12,6 +12,7 @@
 #include "be/be.h"
 #include "be/beintnewrace.h"
 #include "be/beintplayer.h"
+#include "be/beintreward.h"
 #include "camera/camera.h"
 #include "camera/cameracontroller.h"
 #include "main/gamemodeman.h"
@@ -821,6 +822,58 @@ bool cGFTrackStartState::isPreloadComplete()
 #endif
 
 INCLUDE_ASM("main/gamestate", gainFocus__18cGFTrackStartStatei);
+#ifdef SKIP_ASM
+// Picks the state that follows (the event start, or riding for a world circuit course), starts the mission and
+// global scripts, records the hub and plays the arrival sequences.
+void cGFTrackStartState::gainFocus(int startupFlag)
+{
+    mCheckTransportEnd = false;
+    if (ScriptEngine->IsInTransportSequence()) {
+        mCheckTransportEnd = true;
+    }
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBERewardInterface* pRewardInt = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    pRewardInt->clearUserAwards();
+    int gameMode = newRace->getGameMode();
+    int gamePath = newRace->getGamePath();
+    if (gamePath == kGAMEPATH_WORLDCIRCUIT &&
+        !(static_cast<unsigned int>(SSXApp->getGame()->getSectionMan()->mBELocationID - 14) < 3)) {
+        mNextState = kGFSM_Riding;
+        mStartupFlag = 0;
+    } else {
+        mNextState = kGFSM_EventStart;
+        mStartupFlag = gamePath == kGAMEPATH_WORLDCIRCUIT;
+    }
+    if (gameMode == kGAMEMODE_FREERIDE) {
+        mpGame->getAI()->setAIState(AIS_PreRace);
+    }
+    cBE::setState(0);
+    cWScriptMan::TheWScriptMan->initMissions();
+    cWScriptMan::TheWScriptMan->runGlobalScripts();
+    if (newRace->getLocationType(newRace->getLocationID()) == kLOCATIONTYPE_HUB) {
+        cBENewPlayerInterface* newPlayer =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        newPlayer->setLastHub(0, static_cast<eBELocationID>(newRace->getLocationID()));
+        newPlayer->submit();
+    }
+    mpGame->getAI()->ComputerRidersActive = gameMode != kGAMEMODE_FREERIDE;
+    SSXApp->getGame()->getLoadIndicator()->Hide(cBXLoadIndicator::keLoadIndicator_Section);
+    if (gamePath != kGAMEPATH_WORLDCIRCUIT) {
+        mNextState = kGFSM_EventStart;
+        mStartupFlag = 0;
+        if (!ScriptEngine->IsNISActive()) {
+            ScriptEngine->PlayNISList(keNISList_AuxTransition, false, true);
+            if (!ScriptEngine->IsNISActive()) {
+                ScriptEngine->PlayNISList(keNISList_Main, false, true);
+            }
+        }
+    } else if (mPlayFirstTimeBCVideo) {
+        ScriptEngine->PlayNISList(keNISList_AuxTransition, true, false);
+    }
+    func_002B3A98(cAudioInterface::bxAudio()->GetMusicSys());
+    cAudioInterface::bxAudio()->func_002A4B68();
+}
+#endif
 
 INCLUDE_ASM("main/gamestate", update__18cGFTrackStartState);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,217 | 67.64% |
+| Matching | 10,221 | 67.66% |
 | Partial | 331 | 2.19% |
-| Not started | 4,558 | 30.17% |
+| Not started | 4,554 | 30.15% |
 | **Total** | **15,106** | |
 
-Code matched: 1,844,048 of 3,333,236 bytes (55.32%).
+Code matched: 1,846,400 of 3,333,236 bytes (55.39%).
 
 ## Per-file summary
 
@@ -45,7 +45,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxAudio` | 81 | 2 | 0 | 83 |
 | `fe/fepopup` | 79 | 3 | 1 | 83 |
 | `render/ps2graphicsman` | 71 | 11 | 48 | 130 |
-| `main/gamestate` | 77 | 3 | 3 | 83 |
+| `main/gamestate` | 78 | 3 | 2 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
 | `ai/ridermetrix` | 76 | 0 | 0 | 76 |
@@ -132,13 +132,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/effectmodifier` | 24 | 0 | 0 | 24 |
 | `be/beintscore` | 23 | 0 | 0 | 23 |
 | `movie/ps2/ps2videodriver` | 23 | 0 | 2 | 25 |
+| `ui/uistatestack` | 23 | 0 | 0 | 23 |
 | `world/chunkresolve` | 22 | 1 | 2 | 25 |
 | `animation/gameanimmap` | 21 | 1 | 0 | 22 |
 | `be/beintbagt` | 20 | 2 | 0 | 22 |
 | `camera/camera` | 19 | 3 | 1 | 23 |
 | `camera/race/allspinchasealgo` | 22 | 0 | 0 | 22 |
 | `realcore/file/cmn/stream` | 22 | 0 | 10 | 32 |
-| `ui/uistatestack` | 22 | 0 | 1 | 23 |
 | `ai/aistate` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `object/crowdman3d` | 18 | 3 | 1 | 22 |
@@ -402,6 +402,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/ps2/threads` | 3 | 0 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
+| `render/screentint` | 3 | 0 | 0 | 3 |
 | `render/tube` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 1 | 2 | 0 | 3 |
@@ -426,7 +427,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/timer` | 2 | 0 | 0 | 2 |
 | `render/bezierman` | 2 | 0 | 0 | 2 |
-| `render/screentint` | 2 | 0 | 1 | 3 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
@@ -1354,6 +1354,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00284880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00284950` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002849C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002A4B68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AF8A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B8818` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B9150` | 1 | 0 | 0 | 1 |
@@ -13663,7 +13664,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002A4B68`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::func_002A4B68` | Matching | 100.00% | 64 |
 
 ### `_Unknown/func_002A77A8`
 
@@ -32433,7 +32438,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamestate`
 
-77 matching, 3 partial, 3 not started (83 total)
+78 matching, 3 partial, 2 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32471,6 +32476,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGFReplayStartState::loseFocus` | Matching | 99.80% | 40 |
 | `cGFPreEventState::gainFocus(int)` | Matching | 99.58% | 152 |
 | `cGFUserSelectState::update` | Partial | 99.27% | 784 |
+| `cGFTrackStartState::gainFocus(int)` | Matching | 99.22% | 568 |
 | `cGFSectionLoadState::update` | Matching | 98.93% | 400 |
 | `cGFSessionTeleportState::gainFocus(int)` | Matching | 98.67% | 320 |
 | `cGFPostEventState::gainFocus(int)` | Matching | 97.85% | 192 |
@@ -34820,11 +34826,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/screentint`
 
-2 matching, 0 partial, 1 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScreenTint::PlayThunder` | Matching | 99.70% | 40 |
+| `cScreenTint::update` | Matching | 99.61% | 616 |
 | `cScreenTint::DoLightningFlash(float)` | Matching | 99.50% | 48 |
 
 ### `render/tube`
@@ -37361,7 +37368,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistatestack`
 
-22 matching, 0 partial, 1 not started (23 total)
+23 matching, 0 partial, 0 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37379,6 +37386,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIStateStack::purgeNormalStates` | Matching | 100.00% | 136 |
 | `cUIStateStack::getCurrentState` | Matching | 100.00% | 96 |
 | `cUIStateStack::~cUIStateStack(void)` | Matching | 99.78% | 184 |
+| `cUIStateStack::updateLoop` | Matching | 99.64% | 1104 |
 | `cUIStateStack::pushCheck(cUIState *)` | Matching | 98.75% | 320 |
 | `cUIStateStack::destroyStates` | Matching | 98.53% | 272 |
 | `cUIStateStack::pushSpecial(cUIState *, bool, bool)` | Matching | 98.21% | 224 |

@@ -6188,6 +6188,7 @@ func_002A49E8__9cSSXAudio = 0x002A49E8; //type:func
 func_002A4A38__9cSSXAudio = 0x002A4A38; //type:func
 func_002A4A68__9cSSXAudio = 0x002A4A68; //type:func
 func_002A4A78__9cSSXAudio = 0x002A4A78; //type:func
+func_002A4B68__9cSSXAudio = 0x002A4B68; //type:func
 __21tUnknownCrowdFileList = 0x002A4BA8; //type:func
 _$_21tUnknownCrowdFileList = 0x002A4BE0; //type:func
 func_002A4C28__21tUnknownCrowdFileListPCci = 0x002A4C28; //type:func

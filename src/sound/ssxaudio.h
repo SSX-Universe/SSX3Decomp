@@ -638,6 +638,7 @@ public:
     int func_002A3AA0(class cMonitorInstance* instance); // monitor callback
     void func_002A49E8();
     void func_002A4A78();
+    void func_002A4B68(); // unnamed: stops speech slot 0 when the music is in state 0x191
     int func_002A1E68(cRider* rider); // a bit for the rider's race placing
     void func_002A3708(cRider* rider);
     void func_002A3860();

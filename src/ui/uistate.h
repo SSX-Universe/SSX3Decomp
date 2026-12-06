@@ -76,6 +76,9 @@ public:
     void setPushCheck(bool pushCheck) { mAttrState.mPushCheck = pushCheck; }
     bool isPopFloor() const { return mAttrState.mPopFloor; }
     void setPendingDelete(bool pendingDelete) { mAttrState.mPendingDelete = pendingDelete; }
+    bool isPendingDelete() const { return mAttrState.mPendingDelete; }
+    bool isFirstTime() const { return mAttrState.mFirstTime; }
+    bool isPushCheck() const { return mAttrState.mPushCheck; }
 
     // Show or hide the named screen object, if there is one.
     void updateScreens();

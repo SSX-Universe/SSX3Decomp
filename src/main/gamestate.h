@@ -193,6 +193,7 @@ public:
     virtual ~cGFTrackStartState() {}
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void gainFocus(int startupFlag);
     virtual void loseFocus();
     virtual bool isPreloadComplete();
 

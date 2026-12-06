@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/screentint.h"
+#include "bx/bxutil.h"
 
 int cScreenTint::m_Enable = 1;
 int cScreenTint::m_OverrideWP = 0;
@@ -59,6 +60,63 @@ float cScreenTint::m_flashDistance = 0.0f;
 int cScreenTint::m_timeTillThunder = -1;
 
 INCLUDE_ASM("render/screentint", update__11cScreenTint);
+#ifdef SKIP_ASM
+// Starts a lightning flash at random, and steps the current one: fade in, hold, second colour, fade out.
+void cScreenTint::update()
+{
+    if (m_LightningEnable) {
+        if (m_timeTillThunder > 0) {
+            m_timeTillThunder--;
+        }
+        int frame = m_lightningFrame;
+        if (frame < 0) {
+            if (frand(1.0f) < m_LightningChance * m_LightningChance) {
+                DoLightningFlash(frand(0.02f, 2.0f) * 100000.0f);
+            }
+            return;
+        }
+        if (m_FrameId < 0 || m_FrameId > m_LightningFadeIn + m_LightningFadeOut + m_LightningFadeIn2 + m_LightningFadeIn3) {
+            m_lightningFrame = frame + 1;
+        } else {
+            m_lightningFrame = m_FrameId;
+        }
+        if (m_lightningFrame <= m_LightningFadeIn) {
+            m_lightningBrightness = (float)m_lightningFrame / (float)m_LightningFadeIn * m_LightningScale;
+            m_redColour = m_LightningColourR;
+            m_greenColour = m_LightningColourG;
+            m_blueColour = m_LightningColourB;
+            m_blendMode = 5;
+        } else if (m_lightningFrame <= m_LightningFadeIn + m_LightningFadeOut) {
+            m_lightningBrightness = m_LightningScale;
+            m_redColour = m_LightningColourR;
+            m_greenColour = m_LightningColourG;
+            m_blueColour = m_LightningColourB;
+            m_blendMode = 5;
+        } else if (m_lightningFrame <= m_LightningFadeIn + m_LightningFadeOut + m_LightningFadeIn2) {
+            m_lightningBrightness = m_LightningScale2;
+            m_redColour = m_LightningColour2R;
+            m_greenColour = m_LightningColour2G;
+            m_blueColour = m_LightningColour2B;
+            m_blendMode = 5;
+        } else if (m_lightningFrame <= m_LightningFadeIn + m_LightningFadeOut + m_LightningFadeIn2 + m_LightningFadeIn3) {
+            m_lightningBrightness =
+                (1.0f - ((float)m_lightningFrame - (float)m_LightningFadeIn - (float)m_LightningFadeOut - (float)m_LightningFadeIn2) / (float)m_LightningFadeIn3) *
+                m_LightningScale3;
+            m_redColour = m_LightningColour3R;
+            m_greenColour = m_LightningColour3G;
+            m_blueColour = m_LightningColour3B;
+            m_blendMode = 5;
+        } else {
+            m_lightningFrame = -1;
+            m_lightningBrightness = 0.0f;
+            m_redColour = m_ColourR;
+            m_greenColour = m_ColourG;
+            m_blueColour = m_ColourB;
+            m_blendMode = 5;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/screentint", DoLightningFlash__11cScreenTintf);
 #ifdef SKIP_ASM
