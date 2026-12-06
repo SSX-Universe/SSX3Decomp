@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00246278", func_00246278__14cGameLoadStateP8cUIThing);
+INCLUDE_ASM("_Unknown/func_00246278", widgetCreateQP__14cGameLoadStateP8cUIThing);

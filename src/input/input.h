@@ -230,12 +230,12 @@ public:
     cInput() {}
     cInput(cInputPad* pad, cInputMap* map)
     {
-        func_00244400(pad);
-        func_00244408(map);
+        setPad(pad);
+        setMap(map);
     }
     // The pad and map setters (out of line in main/gamerender); see docs/unnamed_symbols.md.
-    void func_00244400(cInputPad* pad);
-    void func_00244408(cInputMap* map);
+    void setPad(cInputPad* pad);
+    void setMap(cInputMap* map);
     float getValue(eInputStates state);
     // The map's func_00321010 for this pad (unnamed).
     float func_00320C18(int state, eButtonModifiers modifier, float c1, float c2, float c3, float c4, float c5,

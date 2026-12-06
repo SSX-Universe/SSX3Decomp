@@ -17,9 +17,9 @@
 #include "main/gameobjnodes.h"
 #include "main/streampause.h"
 
-INCLUDE_ASM("_Unknown/func_00244408", func_00244408__6cInputP9cInputMap);
+INCLUDE_ASM("_Unknown/func_00244408", setMap__6cInputP9cInputMap);
 #ifdef SKIP_ASM
-void cInput::func_00244408(cInputMap* map)
+void cInput::setMap(cInputMap* map)
 {
     Map = map;
 }

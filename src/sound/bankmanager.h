@@ -59,7 +59,7 @@ public:
     void BANK_SyncLoad(int Bank, char* pFilename, int memflags);
     void BANK_DeallocMem(int Bank);
     void BANK_AsyncLoad(int Bank, char* pFilename, int memflags);
-    int func_002B9F88(int Bank); // the bank's handle, or -1 while it isn't loaded
+    int BANK_Handle(int Bank); // the bank's handle, or -1 while it isn't loaded
     // The same test, expanded in place (cSSXAudio::UnAttachAudioBank); no source name.
     bool isBankReady(int Bank) const { return mBank[Bank].mBankStatus == 1; }
     int getBankHandle(int Bank) { return isBankReady(Bank) ? mBank[Bank].mBankHandle : -1; }

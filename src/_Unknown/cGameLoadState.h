@@ -12,7 +12,7 @@ public:
     cGameLoadState(cUIEngine* engine) : cUIState(engine) { mpParentModule = 0; } // allocated by cGameLoadScreen::load
     virtual void onWidgetCreate(cUIThing* widget);
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_00246278(cUIThing* widget);
+    void widgetCreateQP(cUIThing* widget);
     void func_002464E8(cUIThing* widget);
 
     /* 0x48 */ cGameLoadScreen* mpParentModule; // size 0x4C

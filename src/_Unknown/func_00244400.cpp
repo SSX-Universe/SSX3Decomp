@@ -17,9 +17,9 @@
 #include "main/gameobjnodes.h"
 #include "main/streampause.h"
 
-INCLUDE_ASM("_Unknown/func_00244400", func_00244400__6cInputP9cInputPad);
+INCLUDE_ASM("_Unknown/func_00244400", setPad__6cInputP9cInputPad);
 #ifdef SKIP_ASM
-void cInput::func_00244400(cInputPad* pad)
+void cInput::setPad(cInputPad* pad)
 {
     Pad = pad;
 }

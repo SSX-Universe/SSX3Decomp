@@ -14,7 +14,7 @@ void cGameLoadState::onWidgetCreate(cUIThing* widget)
     if (!multiplayer) {
         func_002464E8(widget);
     } else {
-        func_00246278(widget);
+        widgetCreateQP(widget);
     }
 }
 #endif

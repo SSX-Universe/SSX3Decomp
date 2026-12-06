@@ -11991,7 +11991,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cInput::func_00244400(cInputPad *)` | Matching | 100.00% | 8 |
+| `cInput::setPad(cInputPad *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00244408`
 
@@ -11999,7 +11999,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cInput::func_00244408(cInputMap *)` | Matching | 100.00% | 8 |
+| `cInput::setMap(cInputMap *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00244410`
 
@@ -14423,7 +14423,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBankManager::func_002B9F88(int)` | Matching | 100.00% | 48 |
+| `cBankManager::BANK_Handle(int)` | Matching | 100.00% | 48 |
 
 ### `_Unknown/func_002B9FB8`
 
