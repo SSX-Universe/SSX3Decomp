@@ -21,6 +21,10 @@ int func_003E8B10(LobbyApiRefT* ref, int tag, const char* request, LobbyApiCallb
 // Handles a message for the lobby connection (0x3E8FD0; the real name isn't known).
 void func_003E8FD0(LobbyApiRefT* ref, LobbyApiMsgT* msg);
 
+// Decodes len characters of text into out (at most max bytes); LobbyMan::onauthentication uses it on the
+// login reply's CPAT field (0x3EFD30; the real name isn't known).
+int func_003EFD30(const char* text, int len, char* out, int max);
+
 // The buddy API (also DirtySock). A buddy server message; only what decompiled code uses is declared.
 struct BuddyApiRefT;
 struct BuddyApiMsgT {

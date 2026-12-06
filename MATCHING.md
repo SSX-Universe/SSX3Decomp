@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,303 | 68.20% |
-| Partial | 341 | 2.26% |
-| Not started | 4,462 | 29.54% |
+| Matching | 10,304 | 68.21% |
+| Partial | 342 | 2.26% |
+| Not started | 4,460 | 29.52% |
 | **Total** | **15,106** | |
 
-Code matched: 1,897,144 of 3,333,236 bytes (56.92%).
+Code matched: 1,898,296 of 3,333,236 bytes (56.95%).
 
 ## Per-file summary
 
@@ -78,10 +78,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `network/gamecomm` | 41 | 4 | 0 | 45 |
+| `online/lobbyman` | 41 | 4 | 167 | 212 |
 | `fe/festatecharsetup` | 41 | 3 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
-| `online/lobbyman` | 40 | 3 | 169 | 212 |
 | `sound/speechsys` | 39 | 4 | 0 | 43 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
 | `tagfile/tagfile` | 39 | 2 | 0 | 41 |
@@ -32810,7 +32810,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-40 matching, 3 partial, 169 not started (212 total)
+41 matching, 4 partial, 167 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32822,6 +32822,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameConnMan::cGameConnMan(void)` | Matching | 100.00% | 24 |
 | `BuddyMan::onconnect(BuddyApiMsgT *)` | Matching | 99.71% | 424 |
 | `LobbyMan::onconnectionmsg(LobbyApiMsgT *)` | Matching | 99.48% | 232 |
+| `LobbyMan::onplaymsg(LobbyApiMsgT *)` | Matching | 99.47% | 1152 |
 | `LobbyMan::func_0025D428(int)` | Matching | 99.41% | 272 |
 | `LobbyMan::onroomselected(LobbyApiMsgT *)` | Matching | 99.39% | 392 |
 | `LobbyMan::func_0025C1E0(char const *)` | Matching | 99.35% | 248 |
@@ -32848,6 +32849,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::onranklistupdate(LobbyApiMsgT *)` | Matching | 97.05% | 176 |
 | `BuddyMan::onBuddyAdd(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
 | `BuddyMan::onBuddyDelete(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
+| `LobbyMan::onauthentication(LobbyApiMsgT *)` | Partial | 96.10% | 1152 |
 | `LobbyMan::func_0025B608(int, int, char const *, void (*)(LobbyApiRefT *, LobbyApiMsgT *, void *), float)` | Matching | 94.44% | 72 |
 | `LobbyMan::func_0025B800` | Matching | 94.44% | 72 |
 | `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Partial | 94.09% | 176 |

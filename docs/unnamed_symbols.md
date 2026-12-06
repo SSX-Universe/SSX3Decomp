@@ -868,3 +868,6 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 - `func_003F0C90(BuddyApiRefT*, callback, userData)` (DirtySock buddy API): asks for the roster and returns its display list.
 - `online::tUnknownUserInfoEvent` (type 0x10D, 0x164 bytes, vtable 0x481110): a player's details (texts M, N, A; numbers P, F; record). July 17 has no such class.
 - LobbyMan `Unknown104[]`: onPlayerFound stores START + RANGE by SEQN; `Unknown44`: cleared by onQuickMatchResponse.
+- `LobbyMan::func_0025A730(player, address)`: onplaymsg passes a player's name and the address the lobby sent for them (FROM for the host, ADDR for the opponent); the result is kept as the address to use.
+- `func_00259098(object, int, int)`: onplaymsg calls it with func_002591D0()'s object, LobbyMan's UnknownA4 and 0, before posting event 0xEF.
+- `func_003EFD30(text, len, out, max)` (DirtySock): decodes the login reply's CPAT field into LobbyMan's Unknown1C.

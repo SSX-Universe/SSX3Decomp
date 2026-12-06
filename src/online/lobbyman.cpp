@@ -2,12 +2,18 @@
 #include "online/lobbyman.h"
 #include "dirtysock/tags.h"
 #include "fe/fereal.h"
+#include <string.h>
+#include "be/be.h"
+#include "be/beintnetwork.h"
+#include "be/beintnewrace.h"
+#include "be/berules.h"
+#include "main/ssxapp.h"
 
 // Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
 extern int D_004A2F18[];
 extern int D_004A2F20[];
 
-INCLUDE_ASM("online/lobbyman", func_00259098);
+INCLUDE_ASM("online/lobbyman", func_00259098__FPvii);
 
 INCLUDE_ASM("online/lobbyman", func_00259198__Fv);
 #ifdef SKIP_ASM
@@ -100,12 +106,91 @@ void LobbyMan::onranklistupdate(LobbyApiMsgT* msg)
 INCLUDE_ASM("online/lobbyman", onchatmsg__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", onplaymsg__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// The lobby's play message, which starts a challenge race: keeps the race's name, players, addresses, time and
+// seed, sets up the new race from P1 (the location) and P2 (the event) and posts event 0xEF. Outside states
+// 0x18 and 0x14 it only moves to state 0x19 and calls func_00263BA8.
+void LobbyMan::onplaymsg(LobbyApiMsgT* msg)
+{
+    char name[256];
+    char self[256];
+    char host[256];
+    char oppo[256];
+    char auth[256];
+    char location[256];
+    TagFieldGetString(TagFieldFind(msg->Data, "NAME"), name, 256, "");
+    TagFieldGetString(TagFieldFind(msg->Data, "SELF"), self, 256, "");
+    TagFieldGetString(TagFieldFind(msg->Data, "HOST"), host, 256, "");
+    TagFieldGetString(TagFieldFind(msg->Data, "OPPO"), oppo, 256, "");
+    TagFieldGetString(TagFieldFind(msg->Data, "AUTH"), auth, 256, "");
+    UnknownA0 = TagFieldGetEpoch(TagFieldFind(msg->Data, "WHEN"), 0);
+    int p1 = TagFieldGetNumber(TagFieldFind(msg->Data, "P1"), -1);
+    int p2 = TagFieldGetNumber(TagFieldFind(msg->Data, "P2"), -1);
+    TagFieldGetString(TagFieldFind(msg->Data, "P1"), location, 256, "");
+    UnknownA8 = func_0025A730(host, TagFieldGetAddress(TagFieldFind(msg->Data, "FROM"), 0));
+    UnknownAC = func_0025A730(oppo, TagFieldGetAddress(TagFieldFind(msg->Data, "ADDR"), 0));
+    Unknown88 = name;
+    Unknown90 = host;
+    Unknown94 = oppo;
+    Unknown9C = auth;
+    UnknownB4 = strcmp(self, host) == 0;
+    Unknown98 = UnknownB4 ? oppo : host;
+    UnknownB0 = TagFieldGetNumber(TagFieldFind(msg->Data, "SEED"), 0);
+    if (Unknown00 != 0x18 && Unknown00 != 0x14) {
+        Unknown00 = 0x19;
+        func_00263BA8(func_002591D0(), 0);
+        return;
+    }
+    Unknown00 = 0x19;
+    if (strlen(location) != 0) {
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        int mode = 0;
+        switch (p2) {
+        case 0:
+            if (static_cast<unsigned int>(p1 - 14) < 3) {
+                mode = 5;
+                p2 = 4;
+            } else {
+                mode = 0;
+            }
+            break;
+        case 1:
+            if (static_cast<unsigned int>(p1 - 14) < 3) {
+                mode = 6;
+                p2 = 5;
+            } else {
+                mode = 1;
+            }
+            break;
+        case 2:
+            mode = 3;
+            break;
+        case 3:
+            mode = 2;
+            break;
+        }
+        race->setGameMode(static_cast<eBEGameMode>(mode));
+        race->setGameEvent(static_cast<eBEGameEvent>(p2));
+        race->setLocationID(p1);
+        if (static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network))->getIsRankedGame()) {
+            cBERules::mRules.MyRules.UnknownBit6 = 1;
+            cBERules::mRules.MyRules.UnknownBit7 = 1;
+            cBERules::mRules.MyRules.UnknownBit8 = 1;
+            race->setNumberAI(0);
+            race->submit();
+        }
+    }
+    int type = 0xEF;
+    func_00259098(func_002591D0(), UnknownA4, 0);
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025A650__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025A6F8__8LobbyMan);
 
-INCLUDE_ASM("online/lobbyman", func_0025A730);
+INCLUDE_ASM("online/lobbyman", func_0025A730__8LobbyManPCcUi);
 
 INCLUDE_ASM("online/lobbyman", func_0025A778);
 
@@ -265,6 +350,65 @@ INCLUDE_ASM("online/lobbyman", func_0025C610__8LobbyMan);
 INCLUDE_ASM("online/lobbyman", func_0025C878);
 
 INCLUDE_ASM("online/lobbyman", onauthentication__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+// The login reply. On success: reads the account's persona names (PERSONAS, comma separated, at most four), its
+// e-mail and its two SPAM flags, copies the login texts into the edited account, decodes the CPAT field if there
+// is one and posts event 0xD4. A locked account posts an AcctLockedEvent with the reply's DATE and INTRO; any
+// other error is posted as it is.
+// 96.10%: see docs/problematic_functions.md (online/lobbyman onauthentication)
+void LobbyMan::onauthentication(LobbyApiMsgT* msg)
+{
+    Unknown00 = 1;
+    int error = msg->Error;
+    if (error == 0) {
+        char personas[256];
+        char mail[256];
+        char spam[3];
+        TagFieldGetString(TagFieldFind(msg->Data, "PERSONAS"), personas, 256, "");
+        char* p = personas;
+        Unknown6C = 0;
+        while (*p != 0 && Unknown6C < 4) {
+            char* name = p;
+            while (*p != 0 && *p != ',') {
+                p++;
+            }
+            if (*p != 0) {
+                *p = 0;
+                p++;
+            }
+            Unknown70[Unknown6C++] = name;
+        }
+        TagFieldGetString(TagFieldFind(msg->Data, "MAIL"), mail, 256, "");
+        Unknown2B0.Unknown0C = mail;
+        TagFieldGetString(TagFieldFind(msg->Data, "SPAM"), spam, 3, "");
+        Unknown2B0.Unknown38 = spam[0] == 'Y';
+        Unknown2B0.Unknown3C = spam[1] == 'Y';
+        Unknown2B0.Unknown00 = Unknown48;
+        Unknown2B0.Unknown04 = Unknown4C;
+        Unknown2B0.Unknown08 = Unknown4C;
+        const char* field = TagFieldFind(msg->Data, "CPAT");
+        if (field != 0) {
+            char text[256];
+            TagFieldGetString(field, text, 256, "");
+            int length = strlen(text);
+            func_003EFD30(text, length, Unknown1C, 0x21);
+            Unknown18 = 1;
+        } else {
+            Unknown18 = 0;
+        }
+        Unknown08 = 1;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xD4));
+    } else if (error == 'lock') {
+        char date[256];
+        char intro[256];
+        TagFieldGetString(TagFieldFind(msg->Data, "DATE"), date, 256, "");
+        TagFieldGetString(TagFieldFind(msg->Data, "INTRO"), intro, 256, "");
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::AcctLockedEvent(date, intro));
+    } else {
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025CD28__8LobbyMani);
 

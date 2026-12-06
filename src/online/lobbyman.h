@@ -154,6 +154,7 @@ struct tUnknownNetAccount {
 // docs/unnamed_symbols.md.
 void* func_002591D0();
 void func_00263BA8(void* object, int mode);
+void func_00259098(void* object, int unknown1, int unknown2); // unnamed; onplaymsg passes LobbyMan's UnknownA4 and 0
 
 // A player's lobby record (no source name). Size 0x14.
 struct tUnknownPlayerStats {
@@ -201,6 +202,8 @@ public:
     // Members found by their callers passing the instance or their own this (argument types provisional, from
     // the registers read).
     void func_0025BC48(int unknown0);
+    // Unnamed: onplaymsg passes a player's name and the address the lobby sent for them; returns the address to use.
+    unsigned int func_0025A730(const char* player, unsigned int address);
     // Unnamed: the text for a lobby error code (two codes have their own text, the rest print the code).
     cBXString func_00260E50(int error);
     void func_0025A650();
@@ -306,7 +309,9 @@ public:
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10; // set when the lobby disconnects
-    /* 0x14 */ char Unknown14[0x2C];
+    /* 0x14 */ char Unknown14[0x4];
+    /* 0x18 */ int Unknown18; // set when the login reply had a CPAT field
+    /* 0x1C */ char Unknown1C[0x24]; // the decoded CPAT field (up to 0x21 bytes)
     /* 0x40 */ int mRequestId; // what the lobby library returned for the last request (func_0025B608)
     /* 0x44 */ int Unknown44; // cleared when a find-player reply arrives
     /* 0x48 */ cBXString Unknown48; // the debug lobby's two account texts
@@ -318,11 +323,15 @@ public:
     /* 0x70 */ cBXString Unknown70[4]; // their names
     /* 0x80 */ const char* Unknown80; // the current room's name
     /* 0x84 */ cBXString Unknown84; // the NAME of the last room reply (onPingReceived, onRoomCreated)
-    /* 0x88 */ const char* Unknown88; // the challenge race's game name (the debug lobby shows it)
+    // The challenge race, from the lobby's play message (onplaymsg):
+    /* 0x88 */ cBXString Unknown88; // its NAME (the debug lobby shows it)
     /* 0x8C */ cBXString Unknown8C; // the challenger's text (cFEStateChallengeReceivedPopup)
-    /* 0x90 */ char Unknown90[0x8];
-    /* 0x98 */ cBXString Unknown98; // the player being challenged; also the buddy presence text
-    /* 0x9C */ char Unknown9C[0xC];
+    /* 0x90 */ cBXString Unknown90; // its HOST player
+    /* 0x94 */ cBXString Unknown94; // its OPPO player
+    /* 0x98 */ cBXString Unknown98; // the other player (the one being challenged); also the buddy presence text
+    /* 0x9C */ cBXString Unknown9C; // its AUTH text
+    /* 0xA0 */ int UnknownA0; // its WHEN time
+    /* 0xA4 */ int UnknownA4;
     /* 0xA8 */ unsigned int UnknownA8; // the challenge's two IP addresses (the host connects to 0xAC)
     /* 0xAC */ unsigned int UnknownAC;
     /* 0xB0 */ int UnknownB0; // the challenge race's seed (the debug lobby shows it)
