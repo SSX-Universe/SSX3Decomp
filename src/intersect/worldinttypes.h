@@ -19,6 +19,15 @@ enum tIntPrecision {
 
 // A remembered patch for the next intersection test (PSP names and layout). Size 0x10.
 struct tIntHint {
+    void Clear() // PSP name
+    {
+        mPatch = 0;
+        mU = 0;
+        mV = 0;
+        mFirstTri = false;
+        mPrecision = kIntPrecision_Low;
+    }
+
     /* 0x0 */ const tPatchRecord* mPatch;
     /* 0x4 */ unsigned short mU;
     /* 0x6 */ unsigned short mV;

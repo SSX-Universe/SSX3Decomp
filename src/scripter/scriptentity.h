@@ -238,6 +238,9 @@ struct tSSXHeaderCameraAlgorithmic {
     /* 0x14 */ float stickiness;
     /* 0x18 */ float maxSpeed;
     /* 0x1C */ signed char subType;
+    /* 0x1D */ signed char subject;
+    /* 0x1E */ signed char areAnglesWorldRelative;
+    /* 0x1F */ signed char padding;
 };
 
 tSSXHeaderCameraAlgorithmic* GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity* entity);

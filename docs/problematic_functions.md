@@ -1550,3 +1550,8 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   bytes against 64/80. Retail tests FreeList, puts the cMemBlockMan::alloc call first and reads FreeList again on
   the other path. Testing the member and then copying it to the local gives the same code as before. Left as asm.
 
+- `putAt__6cRiderRC8t4VectorT1f9tAIAnimID` (ai/rider, 99.67%, equivalent, first written 2026-12-06): the heading
+  quaternion (`setrotation(t4Vector::ZAxis, heading - pi/2)`) computes `s * y` in f2 and `s * x` in f4; ours has
+  them the other way round, and so stores w before y. Tried: `setAxisAngle` straight on Orientation.Q (96.95%),
+  a local tquat with either function (99.45% scoped, 99.58% unscoped: its stack slot isn't reused), `rotate` from
+  the identity, and the sin/cos written out with a tQuaternion temporary (96.10%).

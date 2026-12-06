@@ -827,3 +827,9 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 
 ## sound: cSSXAudio::func_002A4B68 (2026-12-06, manager)
 - `cSSXAudio::func_002A4B68()` (0x002A4B68, still an `_Unknown` unit after sound/ssxSpeech): stops speech slot 0 (`func_002B11B0`) when `cMusicSys::func_002B49E0()` returns 0x191. Called at the end of cGFTrackStartState::gainFocus. No PSP counterpart found.
+
+## ai/rider: func_002105B0 (2026-12-06, manager)
+- `func_002105B0(int aiIndex)` (0x002105B0, an `_Unknown` unit): stores 1 in the first word of rider aiIndex's
+  0x18-byte record at `D_004C8BC8`. cRider::putAt calls it with AIIndex where the PSP calls
+  `cRiderDebug::spewRiderDataMessage(this, eRDM_TELEPORT, eSRDM_SPEW_POINT_TOO)`, so it may flag a teleport, but
+  the PSP function takes the rider and two enums, so the name isn't carried over.

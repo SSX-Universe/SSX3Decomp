@@ -174,6 +174,58 @@ INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$22cScriptTargetAlgorithm);
 INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$21cScriptPointAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptalgorithms", snap__24cScriptRelativeAlgorithmi);
+#ifdef SKIP_ASM
+// Aims at the subject rider (the first rider when the script names none), led along its front and up, and puts
+// the camera at the frame's optimal distance, pitch and heading from that point. The angles are relative to the
+// rider's front unless the header says they are world angles.
+void cScriptRelativeAlgorithm::snap(int viewIndex)
+{
+    cScriptPlayerEntity* pPlayer = ScriptObj->GetCameraEntity()->GetPlayer();
+    tSSXHeaderCameraAlgorithmic* pHeader = GetSSXCameraAlgorithmicHeader(pPlayer);
+    GetSSXCameraAlgorithmicFrame(pPlayer, &FrameInfo);
+    Near = pHeader->nearPlane;
+    Far = pHeader->farPlane;
+    View = deg2rad(FrameInfo.fov);
+    Roll = deg2rad(FrameInfo.roll) + ScriptObj->mBaseRotX;
+
+    cRider* pRider = ScriptEngine->GetSubjectRider(pHeader->subject, pPlayer->GetOwner());
+    if (pRider == 0) {
+        pRider = SSXApp->Game->AI->getRider(0);
+    }
+    t4Vector charScaleVect = pRider->getAnimModel()->ScaleVect;
+    Target = pRider->getPosition() + (FrameInfo.targetLeadDistance * charScaleVect.y) * pRider->getFront() +
+             (FrameInfo.targetLeadHeight * charScaleVect.x) * pRider->getUp();
+
+    float optPitch;
+    float optHead;
+    float optDist;
+    if (!pHeader->areAnglesWorldRelative) {
+        t4Vector front = pRider->getFront();
+        const t4Vector& tFront = front;
+        optPitch = deg2rad(FrameInfo.optimalPitch);
+        optPitch = EA::Math::fATan2(front.z, ~t2Vector(front)) - optPitch;
+        optHead = deg2rad(FrameInfo.optimalHeading) + EA::Math::fATan2(tFront.y, tFront.x);
+        optDist = FrameInfo.optimalTargetDistance;
+    } else {
+        optPitch = deg2rad(FrameInfo.optimalPitch);
+        optHead = deg2rad(FrameInfo.optimalHeading);
+        optDist = FrameInfo.optimalTargetDistance;
+    }
+    optPitch += ScriptObj->mBaseRotY;
+    optHead += ScriptObj->mBaseRotZ;
+
+    float sinHead;
+    float cosHead;
+    float sinPitch;
+    float cosPitch;
+    EA::Math::fSinCos(optHead, sinHead, cosHead);
+    EA::Math::fSinCos(optPitch, sinPitch, cosPitch);
+    t4Vector look(cosPitch * cosHead, cosPitch * sinHead, -sinPitch, 0.0f);
+    Position = Target - look * optDist;
+    Jitterer.updatePositionalJitter(FrameInfo.jitterFocus);
+    Jitterer.updateRollJitter(FrameInfo.jitterRoll);
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", snapCurrent__24cScriptRelativeAlgorithm);
 #ifdef SKIP_ASM
@@ -184,5 +236,83 @@ void cScriptRelativeAlgorithm::snapCurrent()
 #endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", update__24cScriptRelativeAlgorithm);
+#ifdef SKIP_ASM
+// As snap, but the camera moves toward the ideal position by the header's stickiness, no faster than its
+// maximum speed, and then looks at the target.
+void cScriptRelativeAlgorithm::update()
+{
+    cScriptPlayerEntity* pPlayer = ScriptObj->GetCameraEntity()->GetPlayer();
+    tSSXHeaderCameraAlgorithmic* pHeader = GetSSXCameraAlgorithmicHeader(pPlayer);
+    cRider* pRider = ScriptEngine->GetSubjectRider(pHeader->subject, pPlayer->GetOwner());
+    if (pRider == 0) {
+        pRider = SSXApp->Game->AI->getRider(0);
+    }
+    Near = pHeader->nearPlane;
+    Far = pHeader->farPlane;
+    GetSSXCameraAlgorithmicFrame(pPlayer, &FrameInfo);
+    View = deg2rad(FrameInfo.fov);
+    Roll = deg2rad(FrameInfo.roll) + ScriptObj->mBaseRotX;
+
+    float optPitch;
+    float optHead;
+    float optDist;
+    if (!pHeader->areAnglesWorldRelative) {
+        t4Vector front = pRider->getFront();
+        const t4Vector& tFront = front;
+        optPitch = deg2rad(FrameInfo.optimalPitch);
+        optPitch = EA::Math::fATan2(front.z, ~t2Vector(front)) - optPitch;
+        optHead = deg2rad(FrameInfo.optimalHeading) + EA::Math::fATan2(tFront.y, tFront.x);
+        optDist = FrameInfo.optimalTargetDistance;
+    } else {
+        optPitch = deg2rad(FrameInfo.optimalPitch);
+        optHead = deg2rad(FrameInfo.optimalHeading);
+        optDist = FrameInfo.optimalTargetDistance;
+    }
+    optPitch += ScriptObj->mBaseRotY;
+    optHead += ScriptObj->mBaseRotZ;
+
+    t4Vector charScaleVect = pRider->getAnimModel()->ScaleVect;
+    Target = pRider->getPosition() + (FrameInfo.targetLeadDistance * charScaleVect.y) * pRider->getFront() +
+             (FrameInfo.targetLeadHeight * charScaleVect.x) * pRider->getUp();
+
+    float sinHead;
+    float cosHead;
+    float sinPitch;
+    float cosPitch;
+    EA::Math::fSinCos(optHead, sinHead, cosHead);
+    EA::Math::fSinCos(optPitch, sinPitch, cosPitch);
+    t4Vector look(cosPitch * cosHead, cosPitch * sinHead, -sinPitch, 0.0f);
+    t4Vector idealPos = Target - look * optDist;
+    t4Vector newPos = idealPos * pHeader->stickiness + Position * (1.0f - pHeader->stickiness);
+    newPos.w = 1.0f;
+
+    t4Vector delta = newPos - Position;
+    float speed = ~delta * (1.0f / (1.0f / 60.0f));
+    if (speed > pHeader->maxSpeed) {
+        Position = Position + (pHeader->maxSpeed * (1.0f / 60.0f)) * !delta;
+        Position.w = 1.0f;
+    } else {
+        Position = newPos;
+    }
+
+    t4Vector fLook = Target - Position;
+    Heading = EA::Math::fATan2(fLook.y, fLook.x);
+    Pitch = EA::Math::fATan2(fLook.z, ~t2Vector(fLook));
+    Jitterer.updatePositionalJitter(FrameInfo.jitterFocus);
+    Jitterer.updateRollJitter(FrameInfo.jitterRoll);
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", getPose__24cScriptRelativeAlgorithm);
+#ifdef SKIP_ASM
+// Position plus the positional shake, turned by Roll (plus the roll shake), -Pitch and Heading.
+tPose cScriptRelativeAlgorithm::getPose()
+{
+    t4Matrix matrix = t4Matrix::Identity;
+    matrix.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
+    matrix.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
+    matrix.rotate(t4Vector::YAxis, -Pitch);
+    matrix.rotate(t4Vector::ZAxis, Heading);
+    return tPose(matrix);
+}
+#endif

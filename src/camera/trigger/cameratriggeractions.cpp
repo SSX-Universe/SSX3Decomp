@@ -5,10 +5,49 @@
 #include "util/comm/commendian.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggeractions", worldPoint1__15cCTBoundObjLine);
+#ifdef SKIP_ASM
+// The line's first end in world space: the point through the object's scale, rotation and position.
+t4Vector cCTBoundObjLine::worldPoint1()
+{
+    t4Matrix mat = t4Matrix::Identity;
+    mat.translate(t4Vector(Pos, 1.0f));
+    mat.rotate(t4Vector::XAxis, Pitch);
+    mat.rotate(t4Vector::YAxis, Roll);
+    mat.rotate(t4Vector::ZAxis, Heading);
+    mat = mat.scale(t4Vector(Scale, 1.0f));
+    return mat * t4Vector(Point[0], 1.0f);
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggeractions", worldPoint2__15cCTBoundObjLine);
+#ifdef SKIP_ASM
+// The line's second end in world space: the point through the object's scale, rotation and position.
+t4Vector cCTBoundObjLine::worldPoint2()
+{
+    t4Matrix mat = t4Matrix::Identity;
+    mat.translate(t4Vector(Pos, 1.0f));
+    mat.rotate(t4Vector::XAxis, Pitch);
+    mat.rotate(t4Vector::YAxis, Roll);
+    mat.rotate(t4Vector::ZAxis, Heading);
+    mat = mat.scale(t4Vector(Scale, 1.0f));
+    return mat * t4Vector(Point[1], 1.0f);
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggeractions", worldPoint__9cCTSplinei);
+#ifdef SKIP_ASM
+// Control point i in world space: the point through the object's scale, rotation and position.
+t4Vector cCTSpline::worldPoint(int i)
+{
+    t4Matrix mat = t4Matrix::Identity;
+    mat.translate(t4Vector(Pos, 1.0f));
+    mat.rotate(t4Vector::XAxis, Pitch);
+    mat.rotate(t4Vector::YAxis, Roll);
+    mat.rotate(t4Vector::ZAxis, Heading);
+    mat = mat.scale(t4Vector(Scale, 1.0f));
+    return mat * t4Vector(Point[i], 1.0f);
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggeractions", get_camaction__FPPcRP9cCTAction);
 #ifdef SKIP_ASM

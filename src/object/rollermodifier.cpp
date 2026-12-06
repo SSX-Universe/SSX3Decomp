@@ -3,6 +3,9 @@
 #include "util/objectinterface.h"
 #include "world/world.h"
 #include "world/chunkresolve.h"
+#include "intersect/worldsphtree.h"
+#include "intersect/intersectinfo.h"
+#include "intersect/bxnash.h"
 
 INCLUDE_ASM("object/rollermodifier", __10cRigidBody);
 #ifdef SKIP_ASM
@@ -11,7 +14,7 @@ cRigidBody::cRigidBody()
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", func_0035CFF0);
+INCLUDE_ASM("object/rollermodifier", setW__10cRigidBodyRC8t4Vector);
 
 INCLUDE_ASM("object/rollermodifier", updateImplicit__10cRigidBody);
 #ifdef SKIP_ASM
@@ -46,9 +49,9 @@ void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& tor
 }
 #endif
 
-INCLUDE_ASM("object/rollermodifier", func_0035D4A0);
+INCLUDE_ASM("object/rollermodifier", rigidImpact__10cRigidBodyRC8t4VectorT1ff);
 
-INCLUDE_ASM("object/rollermodifier", func_0035D908);
+INCLUDE_ASM("object/rollermodifier", applyImpulse__10cRigidBodyRC8t4VectorT1);
 
 INCLUDE_ASM("object/rollermodifier", writeToReplayFrame__10cRigidBodyP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -143,6 +146,39 @@ void cRollerModifier::translateMe(const t4Vector& offset)
 #endif
 
 INCLUDE_ASM("object/rollermodifier", collide__15cRollerModifier);
+#ifdef SKIP_ASM
+// Pushes the roller out of the terrain it overlaps, damps it and bounces it off the surface.
+void cRollerModifier::collide()
+{
+    tIntersectInfo ii;
+    cWorldSphTree w(&SphTree, true);
+    float overlap = cObjectInterface::getNash()->terrainIntersect(w, ii, &RollerHint) - SphTree.GetResolution();
+    if (overlap > 0.0f) {
+        t4Vector offset = (overlap + 2.0f) * ii.Inorm;
+        translateMe(offset);
+
+        const float kContactDampFactor = 0.975f;
+        setL(kContactDampFactor * getL());
+        setV(kContactDampFactor * getV());
+
+        t4Vector v = pointVelocity(ii.Ipos);
+        float vn = v * ii.Inorm;
+        if (vn < 0.0f) {
+            float speed = ~getV();
+            float elastic = ContactElastic;
+            float friction = ContactFriction;
+            if (speed < StopContactSpeed) {
+                elastic = 0.0f;
+            }
+            rigidImpact(ii.Ipos, ii.Inorm, elastic, friction);
+            HitFrequency += 1.0f / 60.0f;
+            if (Life > 5.0f) {
+                Life = 10.0f;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_RODATA("object/rollermodifier", D_0048F080);
 

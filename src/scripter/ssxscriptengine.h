@@ -590,7 +590,31 @@ struct tSSXFrameCameraManager {
 void GetSSXCameraManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameCameraManager* frame);
 
 struct tMainAnim;
-struct tSound;
+
+// An object playing on a script track (PSP layout). Size 0x1C.
+struct tInSeqObject {
+    /* 0x00 */ int objectID;
+    /* 0x04 */ int scriptStartFrame;
+    /* 0x08 */ int scriptEndFrame;
+    /* 0x0C */ int trackIndex;
+    /* 0x10 */ float currObjectFrame;
+    /* 0x14 */ float playRate;
+    /* 0x18 */ unsigned int blendInFrames;
+};
+
+// A sound's extra data (PSP layout). Size 0x4.
+struct tTagCustomSound {
+    /* 0x0 */ signed char volume;
+    /* 0x1 */ signed char padding[3];
+};
+
+// One sound of an actor's frame (PSP layout). Size 0x24.
+struct tSound {
+    /* 0x00 */ tInSeqObject data;
+    /* 0x1C */ tTagCustomSound* pCustom;
+    /* 0x20 */ tSound* pNext;
+};
+
 // A custom speech event's extra data (PSP layout). Size 0x4.
 struct tTagCustomSpeechEvent {
     /* 0x0 */ signed char subject; // the subject rider's role

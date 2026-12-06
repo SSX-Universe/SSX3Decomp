@@ -53,6 +53,7 @@
 #include "stdlib.h"
 #include "intersect/worldinttypes.h"
 #include "sound/bankmanager.h"
+#include "world/worldcache.h"
 
 INCLUDE_ASM("ai/rider", func_0011B2C0__Fv);
 #ifdef SKIP_ASM
@@ -559,6 +560,124 @@ bool cRider::isLoaded()
 #endif
 
 INCLUDE_ASM("ai/rider", putAt__6cRiderRC8t4VectorT1f9tAIAnimID);
+#ifdef SKIP_ASM
+// Flags rider aiIndex's 0x18-byte record at D_004C8BC8. Unnamed; see docs/unnamed_symbols.md.
+void func_002105B0(int aiIndex);
+
+static const float kPutAtLineBot = -7000.0f;
+static const float kPutAtLineTop = 200.0f;
+static const float kPutAtIdealParam = (7000.0f + 50.0f) / (7000.0f + 200.0f);
+
+// Places the rider at pos (height above the ground under it, or exactly at pos when height is negative) facing
+// desFront, and resets its motion values and animation.
+// 99.67%: same behaviour; the heading quaternion's x and y products use each other's registers. See
+// docs/problematic_functions.md.
+void cRider::putAt(const t4Vector& pos, const t4Vector& desFront, float height, tAIAnimID initAnim)
+{
+    LineHint->Clear();
+    WallHint->Clear();
+
+    t4Vector ipos = pos;
+    t4Vector inorm = t4Vector::ZAxis;
+    float heading = EA::Math::fATan2(desFront.y, desFront.x);
+    IntersectRIDList[0] = tResourceID::Invalid();
+
+    if (height >= 0.0f) {
+        t4Vector p0 = pos + kPutAtLineBot * t4Vector::ZAxis;
+        t4Vector p1 = pos + kPutAtLineTop * t4Vector::ZAxis;
+        tIntersectInfo ti;
+        cWorldLine w(p0, p1, kPutAtIdealParam, kIntPrecision_High);
+        float param = SSXApp->getGame()->getNash()->terrainIntersect(w, ti, 0);
+        if (param >= 0.0f) {
+            ipos = ti.Ipos;
+            inorm = ti.Inorm;
+        }
+        ipos += height * t4Vector::ZAxis;
+    }
+
+    Orientation.P = ipos;
+    static_cast<tquat&>(Orientation.Q).setrotation(t4Vector::ZAxis, heading - EA::Math::kPi / 2.0f);
+    UseBoardOrientation = false;
+
+    t4Vector axis = t4Vector::ZAxis % inorm;
+    float sinangle = ~axis;
+    if (sinangle > 0.001f) {
+        axis /= sinangle;
+        float angle = EA::Math::fASin(sinangle <? 1.0f);
+        tquat rot;
+        rot.setrotation(axis, angle);
+        Orientation.Q = rot * Orientation.Q;
+    }
+    updateOrientationImplicit();
+
+    GroundNormal = inorm;
+    GroundVelocity = t4Vector::Zero;
+    SlipDir = !(getFront() - (getFront() * GroundNormal) * GroundNormal);
+    DigDir = GroundNormal % SlipDir;
+    Velocity = t4Vector::Zero;
+    SurfaceType = eST_Default;
+    SnowOffset = 0.0f;
+    SurfacePos = Orientation.P;
+    LastImpactNormal = t4Vector::Zero;
+    NormalDivergence = 0.0f;
+    AirBounceyFactor = 0.0f;
+    Lean.Set(0.0f);
+    AnimLean.Set(0.0f);
+    TiltBwd.Set(0.0f);
+    Brake.Set(0.0f);
+    Crouch.Set(0.0f);
+    RailBalance.Set(0.0f);
+    AnimRailBalance.Set(0.0f);
+    HandplantBalance.Set(0.0f);
+    HandplantTilt.Set(0.0f);
+    RailBoardTolScale.Set(1.0f);
+    BoardPressInto.Set(0.0f);
+    BoardPressBal.Set(0.0f);
+    BoardPressPivot.Set(0.0f);
+    AirAdjRotFB.Set(0.0f);
+    AirAdjRotLR.Set(0.0f);
+    PrewindSpin.Set(0.0f);
+    PrewindFlip.Set(0.0f);
+    BoardAlign.Set(0.0f);
+    KneeOffset.Set(0.0f);
+    SpinAngVel = 0.0f;
+    FlipAngVel = 0.0f;
+    BoostWarp = 0.0f;
+    TimeWarp = 1.0f;
+    LegIK = 1.0f;
+    ChatterMag = 0.0f;
+    RailslideMode = 0;
+    HandplantMode = 0;
+    PressMode = kPM_None;
+    PunchVect = t4Vector::Zero;
+    PunchStrength = 0.0f;
+    ReactionEventType = kREACT_None;
+    ReactionEventTick = -1;
+    ProximityActionDelay = 0.0f;
+    IsRidingFakie = IsGoofyStance;
+
+    RiderAnim->reset();
+    RiderAnim->setIsFlipped(IsRidingFakie);
+    RiderAnim->setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
+    RiderAnim->play(initAnim, false, -1.0f);
+    RiderAnim->setupAnimation(false);
+    updateAnimation(1.0f);
+    updateSkeleton();
+    AnimModel->buildSkelMatrices();
+    updateBoundBox(0);
+    OverlapList->geteverything(BoundBox);
+    updateActiveLights();
+    func_002105B0(AIIndex);
+    vibrationReset();
+
+    if (ViewIndex == 0 || ViewIndex == 1) {
+        cGameViewMan* viewMan = SSXApp->getGame()->getViewMan();
+        if (viewMan != 0) {
+            viewMan->getView(ViewIndex)->getChaseController()->snapCurrent();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", putAtDropOffBC__6cRider);
 #ifdef SKIP_ASM
@@ -1479,6 +1598,38 @@ void cRider::updateActiveLights()
 #endif
 
 INCLUDE_ASM("ai/rider", SetRiderLights__6cRider);
+#ifdef SKIP_ASM
+// Builds the rider's irradiance: the render state's set, the rim light, the active world lights and the
+// lights of the rider's own effects.
+void cRider::SetRiderLights()
+{
+    PlayerIrradiance.Clear();
+    PlayerIrradiance = cRenderStateMan::getIrradiance(static_cast<eRenderStateQueryId>(getAIIndex()));
+
+    t4Vector position = getHipPosition();
+    PlayerIrradiance.func_00389CB8(
+        &position, cRenderStateMan::RimLightIntensityOffset(static_cast<eRenderStateQueryId>(getAIIndex())));
+
+    for (int i = 0; i < 8; i++) {
+        if (ActiveLights[i] != 0) {
+            PlayerIrradiance.func_0038A6A8(position, ActiveLights[i]);
+        }
+    }
+
+    cPlayerLights* playerLights = RiderHandler;
+    if (playerLights != 0) {
+        PlayerIrradiance.func_00389558(t3Vector(playerLights->mExtraAmbientLight.R,
+                                                playerLights->mExtraAmbientLight.G,
+                                                playerLights->mExtraAmbientLight.B));
+        for (int i = 0; i < playerLights->mNumDirectionalLights; i++) {
+            PlayerIrradiance.func_00389520(playerLights->mDirectionalLightDirections[i],
+                                           t3Vector(playerLights->mDirectionalLightColours[i].R,
+                                                    playerLights->mDirectionalLightColours[i].G,
+                                                    playerLights->mDirectionalLightColours[i].B));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", renderClip__6cRider);
 
@@ -2177,6 +2328,81 @@ void cRider::EulerToQuat(tQuaternion& q, float x, float y, float z)
 #endif
 
 INCLUDE_ASM("ai/rider", SetNISGroundVectors__6cRiderP8t4Vector);
+#ifdef SKIP_ASM
+// Finds the ground under the rider during a cutscene (NIS) and sets the ground vectors, surface and audio
+// levels from it.
+void cRider::SetNISGroundVectors(t4Vector* pRiderPos)
+{
+    const float kIntersectLineTop = 200.0f;
+    const float kIntersectLineBot = -100.0f;
+    const float kIntersectIdealParam = 0.5f;
+
+    float speed = ~getVelocity();
+    t4Vector pos = *pRiderPos + (AnimModel->getLengthScale() * (45.0f * Lean.Value)) * DigDir;
+    t4Vector p0 = pos + kIntersectLineBot * GroundNormal;
+    t4Vector p1 = pos + kIntersectLineTop * GroundNormal;
+    tIntersectInfo ti;
+    cWorldLine w(p0, p1, kIntersectIdealParam, kIntPrecision_High);
+    float param = OverlapList->terrainIntersect(w, ti, 0);
+
+    LastGroundNormal = GroundNormal;
+    if (param > 0.0f && ti.Patch != 0) {
+        PatchRID = ti.Patch->m_RID;
+        PatchUV.x = ti.u;
+        PatchUV.y = ti.v;
+        SurfaceFlags = ti.Patch->m_sSurfaceFlags;
+    } else {
+        PatchRID = tResourceID::Invalid();
+    }
+
+    if (param < 0.0f) {
+        mOnGroundNIS = false;
+        GroundNormal = t4Vector::ZAxis;
+        GroundVelocity = t4Vector::Zero;
+        SlipDir = !(getFront() - (getFront() * GroundNormal) * GroundNormal);
+        DigDir = GroundNormal % SlipDir;
+        SurfaceType = eST_Default;
+        AudioBraking = 0.0f;
+        AudioEdging = 0.0f;
+        AudioPressure = 0.0f;
+        AudioSpeed = 0.0f;
+        mLastSpeed = speed;
+    } else {
+        if (mNISShowBoardVisualFX && !mOnGroundNIS) {
+            RiderHandler->func_00111AA0(ti.Ipos, ti.Inorm, ti.Stype, ~ti.Ivel);
+        }
+        mOnGroundNIS = true;
+        SurfaceType = static_cast<eSurfaceType>(ti.Stype);
+        if (ti.Stype == eST_Undefined) {
+            SurfaceType = eST_Default;
+        }
+        GroundNormal = ti.Inorm;
+        SurfacePos = ti.Ipos;
+        GroundVelocity = ti.Ivel;
+        SlipDir = !(getFront() - (getFront() * GroundNormal) * GroundNormal);
+        DigDir = GroundNormal % SlipDir;
+        SnowOffset = (pos - ti.Ipos) * GroundNormal;
+
+        float speedDiff = mLastSpeed - speed;
+        AudioBraking = 0.0f;
+        if (speedDiff < AudioBraking) {
+            const float kNISAudioBrakeRangeInv = 1.0f / kph2cps(10.0f);
+            AudioBraking = -speedDiff * kNISAudioBrakeRangeInv;
+            if (AudioBraking > 1.0f) {
+                AudioBraking = 1.0f;
+            }
+        }
+        const float kNISAudioSpeedRangeInv = 1.0f / kph2cps(50.0f);
+        AudioSpeed = speed * kNISAudioSpeedRangeInv;
+        if (AudioSpeed > 1.0f) {
+            AudioSpeed = 1.0f;
+        }
+        AudioPressure = 0.3f;
+        AudioEdging = 0.0f;
+        mLastSpeed = speed;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", DoInSeqAnimUpdate__6cRiderP14tSSXFrameActorffi);
 
@@ -2278,6 +2504,52 @@ void cRider::quitEvent()
 #endif
 
 INCLUDE_ASM("ai/rider", DoInSeqSoundUpdate__6cRiderP14tSSXFrameActorffi);
+#ifdef SKIP_ASM
+// Starts the script sounds that begin on this frame and stops the ones whose tracks have ended.
+void cRider::DoInSeqSoundUpdate(tSSXFrameActor* pFrameInfo, float currFrame, float frameDelta, int eventBits)
+{
+    cSSXAudio* pAudio = cAudioInterface::bxAudio();
+
+    for (int currSound = 0; currSound < 4; currSound++) {
+        if (mSoundHandles[currSound] >= 0 &&
+            !pAudio->GetStreamSys()->BANKMONITOR_GetHandle(mSoundHandles[currSound], MONITOR_BANK)) {
+            mSoundHandles[currSound] = -1;
+        }
+    }
+
+    if (eventBits & 1) {
+        for (tSound* pCurrSound = pFrameInfo->pSoundList; pCurrSound != 0; pCurrSound = pCurrSound->pNext) {
+            if (pCurrSound->data.scriptStartFrame != currFrame) {
+                return;
+            }
+            int gameSoundIndex;
+            int gameSoundBankID;
+            ScriptSoundIDToGameSoundInfo(pCurrSound->data.objectID, gameSoundIndex, gameSoundBankID);
+            static_cast<cBankSys*>(pAudio)->SFX_Begin(gameSoundBankID, gameSoundIndex);
+            pAudio->GetStreamSys()->OPTS_Vol(pCurrSound->pCustom->volume);
+            pAudio->GetStreamSys()->OPTS_VolControl(pAudio->GetCurrAppliedVolumePtr(keVolumeControl_Character, 0));
+            pAudio->GetStreamSys()->OPTS_Position(&Orientation.P);
+            pAudio->GetStreamSys()->OPTS_Viewport(pAudio->GetClosestCamera(this));
+            mSoundHandles[pCurrSound->data.trackIndex] = pAudio->func_002906B8();
+        }
+    } else if (eventBits & 2) {
+        bool soundStopped[4];
+        int currSound;
+        for (currSound = 0; currSound < 4; currSound++) {
+            soundStopped[currSound] = true;
+        }
+        for (tSound* pCurrSound = pFrameInfo->pSoundList; pCurrSound != 0; pCurrSound = pCurrSound->pNext) {
+            soundStopped[pCurrSound->data.trackIndex] = false;
+        }
+        for (currSound = 0; currSound < 4; currSound++) {
+            if (soundStopped[currSound] && mSoundHandles[currSound] >= 0) {
+                pAudio->GetStreamSys()->BANKMONITOR_StopHandle(mSoundHandles[currSound], 0.0f, MONITOR_BANK);
+                mSoundHandles[currSound] = -1;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", setUbersAllowed__6cRideri);
 #ifdef SKIP_ASM

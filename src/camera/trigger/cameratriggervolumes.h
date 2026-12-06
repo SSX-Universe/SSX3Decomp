@@ -49,7 +49,7 @@ public:
         Point[3] = t3Vector::Zero;
     }
 
-    t4Vector worldPoint(int index); // PSP name
+    t4Vector worldPoint(int i); // PSP name
 
     /* 0x28 */ t3Vector Point[4];
 };

@@ -7,6 +7,7 @@
 #include "animation/animmodel.h"
 #include "bx/replayframe.h"
 #include "intersect/tree.h"
+#include "intersect/worldinttypes.h"
 
 class tInstanceRecord;
 struct tCollideInfo;
@@ -15,7 +16,13 @@ struct tAddRollerData;
 
 // PSP names. Size 0x28.
 struct cRollerNodeState {
-    /* 0x00 */ char Unknown00[0x1C]; // PSP: kinetic energy, mass, elasticity, drag and contact values
+    /* 0x00 */ float mKineticEnergy;
+    /* 0x04 */ float mMass;
+    /* 0x08 */ float mElast;
+    /* 0x0C */ float ViscousDrag;
+    /* 0x10 */ float ContactElastic;
+    /* 0x14 */ float ContactFriction;
+    /* 0x18 */ float StopContactSpeed;
     /* 0x1C */ float Life;
     /* 0x20 */ float Radius;
     /* 0x24 */ float HitFrequency;
@@ -39,6 +46,31 @@ public:
     // Moves the body on by dt: position and rotation by the velocities, momentum and angular momentum by the force
     // and torque (PSP name).
     void stepMotion(float dt, const t4Vector& force, const t4Vector& torque);
+    void setW(const t4Vector& w); // PSP name
+    // Bounces the body off a surface at pos with the given normal (PSP name).
+    void rigidImpact(const t4Vector& pos, const t4Vector& normal, float elastic, float friction);
+    void applyImpulse(const t4Vector& pos, const t4Vector& impulse); // PSP name
+
+    // PSP names; inline on the PS2.
+    const t4Vector& getL() const { return L; }
+    const t4Vector& getV() const { return V; }
+    void setL(const t4Vector& l)
+    {
+        L = l;
+        const t4Vector& v = L; // W = InvMOI * L (PSP: t3mat::operator*(const t4vect&))
+        t4Vector w;
+        w = t4Vector(InvMOI[0][0] * v.x + InvMOI[1][0] * v.y + InvMOI[2][0] * v.z,
+                     InvMOI[0][1] * v.x + InvMOI[1][1] * v.y + InvMOI[2][1] * v.z,
+                     InvMOI[0][2] * v.x + InvMOI[1][2] * v.y + InvMOI[2][2] * v.z, v.w);
+        W = w;
+    }
+    void setV(const t4Vector& v)
+    {
+        P = v / InvM;
+        V = v;
+    }
+    // The velocity of the body's point at p.
+    t4Vector pointVelocity(const t4Vector& p) const { return V + W % (p - Pose.P); }
 
     /* 0x50 */ float InvMOI[3][3]; // PSP: a t3Matrix (not declared yet)
     /* 0x74 */ char Unknown74[0xC];
@@ -53,6 +85,7 @@ public:
     cRollerModifier(class cBxReplayFrame* frame);
     ~cRollerModifier();
     void collide(const tCollideInfo* info, const tIntersectInfo* intersect);
+    void collide(); // PSP name: keeps the roller out of the terrain
     void Collision(const tCollideInfo* info, const tIntersectInfo* intersect);
     void updateRootTransform();
     bool shouldRebound();
@@ -79,7 +112,7 @@ public:
     /* 0x280 */ float InvBodyMOI[9]; // PSP: a t3Matrix (not declared yet)
     /* 0x2A4 */ char Unknown2A4[0xC];
     /* 0x2B0 */ t4Vector COMOffset;  // PSP name
-    /* 0x2C0 */ char Unknown2C0[0x10]; // PSP: tIntHint RollerHint
+    /* 0x2C0 */ tIntHint RollerHint; // PSP name
 };
 
 #endif /* OBJECT_ROLLERMODIFIER_H */

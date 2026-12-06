@@ -447,7 +447,7 @@ public:
     void updateWind();
     void updateBoost();
     void updateTerminalVelocity();
-    void SetNISGroundVectors(t4Vector* vectors);
+    void SetNISGroundVectors(t4Vector* pRiderPos);
     void updateSplit8();
     void updateOrientationImplicit();
     void rotateOrientation(const t4Vector& axis, float angle);
@@ -474,7 +474,7 @@ public:
     bool isVertZoneApplicable();
     void updateDangerLevel();
     void quitEvent();
-    void putAt(const t4Vector& position, const t4Vector& direction, float speed, tAIAnimID anim);
+    void putAt(const t4Vector& pos, const t4Vector& desFront, float height, tAIAnimID initAnim);
     void putAtDropOffBC(); // PSP name (order: between putAt and putAtStartpoint)
     void cleanupAfterPutAt(bool reset);
     void switchToResetPath();
@@ -490,7 +490,7 @@ public:
     void OnEndObjectUse(int playerId);
     t4Vector GetNISEndPosition();
     void DoInSeqAnimUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
-    void DoInSeqSoundUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
+    void DoInSeqSoundUpdate(tSSXFrameActor* pFrameInfo, float currFrame, float frameDelta, int eventBits);
     bool isInVertZone();
     void renderShadow();
     void RenderShadow();

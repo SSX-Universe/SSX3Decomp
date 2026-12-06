@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,232 | 67.73% |
-| Partial | 331 | 2.19% |
-| Not started | 4,543 | 30.07% |
+| Matching | 10,242 | 67.80% |
+| Partial | 332 | 2.20% |
+| Not started | 4,532 | 30.00% |
 | **Total** | **15,106** | |
 
-Code matched: 1,857,144 of 3,333,236 bytes (55.72%).
+Code matched: 1,868,832 of 3,333,236 bytes (56.07%).
 
 ## Per-file summary
 
@@ -33,10 +33,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
 | `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
+| `ai/rider` | 94 | 8 | 4 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `sound/ssxSFX` | 94 | 5 | 21 | 120 |
-| `ai/rider` | 91 | 7 | 8 | 106 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
@@ -187,6 +187,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
+| `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
@@ -216,7 +217,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/be` | 12 | 0 | 0 | 12 |
 | `be/beintsavefile` | 11 | 1 | 0 | 12 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
-| `camera/script/scriptalgorithms` | 12 | 0 | 3 | 15 |
+| `camera/trigger/cameratriggeractions` | 12 | 0 | 1 | 13 |
 | `fe/felocale` | 12 | 0 | 0 | 12 |
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 10 | 2 | 0 | 12 |
@@ -233,6 +234,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateeventselect` | 11 | 0 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
+| `object/rollermodifier` | 11 | 0 | 7 | 18 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
@@ -254,7 +256,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animcombo` | 9 | 1 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `object/flexbridgenode` | 6 | 4 | 0 | 10 |
-| `object/rollermodifier` | 10 | 0 | 8 | 18 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `ui/uivector` | 9 | 1 | 0 | 10 |
@@ -262,7 +263,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/motion/airmotion` | 7 | 2 | 1 | 10 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
-| `camera/trigger/cameratriggeractions` | 9 | 0 | 4 | 13 |
 | `dirtysock/dirtyelf` | 7 | 2 | 0 | 9 |
 | `dirtysock/netconnps2` | 9 | 0 | 0 | 9 |
 | `input/inputmap` | 9 | 0 | 0 | 9 |
@@ -27342,7 +27342,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-91 matching, 7 partial, 8 not started (106 total)
+94 matching, 8 partial, 4 not started (106 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27369,6 +27369,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::initAlways` | Matching | 99.99% | 688 |
 | `cRider::OnStartObjectUse(int)` | Matching | 99.99% | 1288 |
 | `cRider::func_00120378` | Matching | 99.99% | 2528 |
+| `cRider::SetNISGroundVectors(t4Vector *)` | Matching | 99.99% | 1240 |
 | `cRider::doLeanPoseAdjust(tPose &)` | Matching | 99.99% | 1128 |
 | `cRider::transport(t4Matrix const &)` | Matching | 99.99% | 704 |
 | `cRider::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 99.98% | 264 |
@@ -27387,13 +27388,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::rotateOrientation(t4Vector const &, float)` | Partial | 99.87% | 184 |
 | `cRider::updateBoundBox(t4Vector *)` | Matching | 99.84% | 2576 |
 | `cRider::cRider(void)` | Matching | 99.82% | 736 |
+| `cRider::DoInSeqSoundUpdate(tSSXFrameActor *, float, float, int)` | Matching | 99.69% | 1296 |
 | `cRider::updateSplit4` | Matching | 99.68% | 1256 |
+| `cRider::putAt(t4Vector const &, t4Vector const &, float, tAIAnimID)` | Partial | 99.67% | 1848 |
 | `cRider::RenderShadow` | Partial | 99.55% | 912 |
 | `cRider::doLegIK(cRider::tLegInfo &, tPose const &, float)` | Partial | 99.52% | 1592 |
 | `cRider::updateSkeleton` | Partial | 99.39% | 2112 |
 | `cRider::func_0011BE88(tUnknownCharBolt **, int)` | Matching | 99.33% | 600 |
 | `cRider::GetNISEndPosition` | Matching | 99.29% | 648 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
+| `cRider::SetRiderLights` | Matching | 99.04% | 416 |
 | `cRider::updateFinishTest` | Matching | 99.03% | 424 |
 | `cRider::func_0011BBE8(tUnknownCharBolt **)` | Matching | 98.94% | 376 |
 | `cRider::~cRider(void)` | Matching | 98.85% | 456 |
@@ -29293,7 +29297,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptalgorithms`
 
-12 matching, 0 partial, 3 not started (15 total)
+15 matching, 0 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29304,6 +29308,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptTargetAlgorithm::snap(int)` | Matching | 100.00% | 40 |
 | `cScriptTargetAlgorithm::getPose` | Matching | 100.00% | 1232 |
 | `cScriptRelativeAlgorithm::cScriptRelativeAlgorithm(void)` | Matching | 100.00% | 96 |
+| `cScriptRelativeAlgorithm::getPose` | Matching | 100.00% | 1232 |
+| `cScriptRelativeAlgorithm::update` | Matching | 99.94% | 1592 |
+| `cScriptRelativeAlgorithm::snap(int)` | Matching | 99.53% | 952 |
 | `cScriptTargetAlgorithm::update` | Matching | 99.48% | 856 |
 | `cScriptPointAlgorithm::update` | Matching | 99.14% | 472 |
 | `cScriptPointAlgorithm::snapCurrent` | Matching | 91.67% | 48 |
@@ -29333,16 +29340,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggeractions`
 
-9 matching, 0 partial, 4 not started (13 total)
+12 matching, 0 partial, 1 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cCTBoundObjLine::worldPoint1` | Matching | 100.00% | 1392 |
+| `cCTBoundObjLine::worldPoint2` | Matching | 100.00% | 1392 |
 | `get_cCTActionBoundedCam(char**, cCTActionBoundedCam&)` | Matching | 100.00% | 184 |
 | `get_cCTActionSpline(char**, cCTActionSpline&)` | Matching | 100.00% | 136 |
 | `get_cCTActionNone(char**, cCTActionNone&)` | Matching | 100.00% | 16 |
 | `get_cCTBoundObjBox(char**, cCTBoundObjBox&)` | Matching | 100.00% | 240 |
 | `get_cCTBoundObjLine(char**, cCTBoundObjLine&)` | Matching | 100.00% | 272 |
 | `get_cCTBoundObjPoint(char**, cCTBoundObjPoint&)` | Matching | 100.00% | 72 |
+| `cCTSpline::worldPoint(int)` | Matching | 99.72% | 1424 |
 | `get_camaction(char**, cCTAction*&)` | Matching | 98.72% | 568 |
 | `get_cCTBoundObjEllipse(char**, cCTBoundObjEllipse&)` | Matching | 98.33% | 240 |
 | `get_cCTActionSwitchCam(char**, cCTActionSwitchCam&)` | Matching | 95.45% | 88 |
@@ -33772,7 +33782,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/rollermodifier`
 
-10 matching, 0 partial, 8 not started (18 total)
+11 matching, 0 partial, 7 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33782,6 +33792,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRollerModifier::updateRootTransform` | Matching | 100.00% | 8 |
 | `cRollerModifier::translateMe(t4Vector const &)` | Matching | 100.00% | 56 |
 | `cRollerModifier::cRollerModifier(cBxReplayFrame *)` | Matching | 99.94% | 624 |
+| `cRollerModifier::collide` | Matching | 99.46% | 752 |
 | `cRigidBody::stepMotion(float, t4Vector const &, t4Vector const &)` | Matching | 98.86% | 352 |
 | `cRollerModifier::getBodyPose(void) const` | Matching | 98.21% | 224 |
 | `cRigidBody::writeToReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
