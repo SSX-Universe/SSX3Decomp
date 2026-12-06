@@ -261,6 +261,14 @@ struct tUnknownListEntry {
     /* 0x28 */ char Stat[1]; // its numbers as text (TagFieldGetStructure "l*")
 };
 
+// DispList sort and filter callbacks (unnamed).
+int func_00259398(void* ref, void* arg, void* reca, void* recb);
+int func_002593B8(void* ref, void* arg, void* reca, void* recb);
+int func_002593D8(void* ref, void* arg, void* rec);
+int func_002593F0(void* ref, void* arg, void* reca, void* recb);
+int func_00259400(void* ref, void* arg, void* reca, void* recb);
+void func_00259390(); // empty; passed to LobbyApiCreate
+
 // Unnamed: hands a lobby event to the state on top of the UI state stack.
 void func_00259230(online::Event* event);
 
@@ -326,6 +334,8 @@ public:
     void func_0025CD50(const char* persona); // unnamed
     void func_0025A8B0(); // unnamed; frees the lobby lists and the name lookup
     void func_0025A850(); // unnamed; frees the rank lists
+    void func_0025A778(); // unnamed; makes the room, player and third lists
+    void func_0025F8A0(LobbyApiMsgT* msg); // unnamed; the reply to a 'chal' request (its MODE: chal, idle or play)
     void func_0025FC70(const char* player, int state); // unnamed; sends "lockChal", sets the state, posts event 0x110
     void func_0025AA98(); // unnamed; called while LobbyApi is set
     void func_0025F740(int event); // unnamed; in state 0x19 sends 'chal' with PERS=* and goes to state 1; posts event when nonzero
@@ -427,8 +437,8 @@ public:
     /* 0xF8 */ int UnknownF8; // the rank list in use: the index into the three arrays below, sent as INDEX and SEQN
     /* 0xFC */ int UnknownFC;
     /* 0x100 */ int Unknown100;
-    /* 0x104 */ int Unknown104[29]; // by the reply's SEQN: its START plus RANGE (onPlayerFound)
-    /* 0x178 */ int Unknown178[29]; // the id of each list's last 'snap' request
+    /* 0x104 */ unsigned int Unknown104[29]; // by the reply's SEQN: its START plus RANGE (onPlayerFound)
+    /* 0x178 */ unsigned int Unknown178[29]; // the id of each list's last 'snap' request
     /* 0x1EC */ DispListT* Unknown1EC[29]; // each list's update-callback handle (LobbyApiListAlloc)
     /* 0x260 */ tUnknownNetAccount Unknown260;
     /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300

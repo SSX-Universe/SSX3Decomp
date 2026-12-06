@@ -29,6 +29,10 @@ int LobbyApiConnect(LobbyApiRefT* ref, unsigned int address, int port, LobbyApiC
 // Makes one of the lobby's lists with a callback for its updates (LobbyMan passes kind 4 for a rank list);
 // returns a handle.
 DispListT* LobbyApiListAlloc(LobbyApiRefT* ref, int kind, LobbyApiCallbackT callback, void* userData);
+// Makes the lobby API from its settings (tag fields PROD, VERS, LANG, SLUS); the argument names are ours.
+LobbyApiRefT* LobbyApiCreate(const char* config, void* unknown, void (*callback)());
+// Unnamed (0x3E8248): sets the callback for one kind of unrequested lobby message (LobbyMan uses 0, 1, 3, 4).
+void func_003E8248(LobbyApiRefT* ref, int kind, LobbyApiCallbackT callback, void* userData);
 // Closes the connection to the lobby server.
 void LobbyApiDisconnect(LobbyApiRefT* ref);
 void LobbyApiDestroy(LobbyApiRefT* ref);
@@ -60,5 +64,7 @@ int func_003EFD30(const char* text, int len, char* out, int max);
 // The lobby callback that hands a 'chal' reply to LobbyMan::func_0025F8A0 through the member pointer at
 // D_004A3248 (unnamed).
 void func_00268EA0(LobbyApiRefT* ref, LobbyApiMsgT* msg, void* userData);
+// The same kind of callback for a private 'mesg' reply (unnamed).
+void func_00268EC8(LobbyApiRefT* ref, LobbyApiMsgT* msg, void* userData);
 
 #endif /* DIRTYSOCK_LOBBYAPI_H */
