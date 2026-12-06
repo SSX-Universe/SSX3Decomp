@@ -108,3 +108,25 @@ July 17 sections instead):
 - **DirtySock / lobby** (about 120 unplaced functions at 0x3E6FC8-0x3F6C40): none of these tables has them. The
   PS2 NFL Street tables in the same repo (`irx_symbols.tsv`, `online_symbols.tsv`) are the IRX modules and the
   DNAS/SSL code only.
+
+## Memory library (applied 2026-12-07)
+
+SSX 3 keeps this library in its own tree (`source/mem/`; the prototypes have an assert in `mem/memstd.cpp`), so
+its files stay under `src/mem/`. Names from FIFA 2005's `librealmemz.a` objects, in the same order as ours:
+
+| Address | Name | FIFA object | Check |
+|---|---|---|---|
+| 0x251998 | MEMCLASS_remove | memclass.o, after MEMCLASS_create | destroys the class mutex, clears the class and its table slot |
+| 0x251A80 | MEMCLASS_getfree | memclass.o | first empty slot of the class table |
+| 0x251AC0, 0x251B50 | MEM_largestunused, MEM_totalunused | memunused.o (this order) | walk a class's free list for the largest block / the sum |
+| 0x2523A0 | MEM_validate | memvalid.o; PSP mem/memvalid.cpp, between MEM_initadr and MEM_free | returns true, as on the PSP |
+| 0x252648 | MEM_size | memstd.o | the size word of a block header |
+| 0x253100 to 0x253368 | FREE_find, FREE_findlargest, FREE_gettotalfree, FREE_add, FREE_remove | memlist.o (this order, with these signatures) | free list search, sum, insert and unlink |
+
+Files: the project's known mem file names now hold the functions that fit them and lie in this order: memclass
+(to 0x251AC0), memcontain, memfind, memlink, memprint, memprintf, memvalid, memstd (0x252648 to 0x2526B8),
+resize. MEM_largestunused/totalunused and the FREE_ functions have no known PS2 file (FIFA's memunused and
+memlist aren't in the known file list; the PSP has FREE_add in mem/cmn/memlist.h), so they stay unplaced.
+What is still unnamed is listed in docs/unnamed_symbols.md ("mem: realcore memory library leftovers").
+Still not compared: shape, memcard, filedev, queue, locale, font, graph.
+

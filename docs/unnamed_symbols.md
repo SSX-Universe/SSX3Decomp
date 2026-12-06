@@ -849,3 +849,15 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 ## sound/ssxSFX: board loop starters (2026-12-07, manager)
 - `D_004A3688`, `D_004A3690`, `D_004A3698`, `D_004A36A0` (.sdata, 8 bytes each): pointers to member used as play callbacks by BeginChatter, BeginGlide (local human, then computer rider) and BeginCarve. Probably HandleChatter, HandleGlide, the computer riders' glide handler and HandleCarve; the values haven't been read back to confirm.
 - `cSSXAudio::func_00295950(int, int time, int)`: CountdownGateDrop calls it with (0, counter + 50, 0); it sits between PlayHistoryAdd and CollisionSound.
+
+## mem: realcore memory library leftovers (2026-12-07, manager)
+- `func_002516F0` (after mem/memblock): clears the class table D_004D2438.
+- `func_00251A08` (mem/memclass, between MEMCLASS_remove and MEMCLASS_getfree): calls MEM_free; perhaps a class destroy. Not in the FIFA or PSP tables.
+- `func_00251BB0` (mem/memcontain): the data address of the block that contains an address, searching every class.
+- `func_00251C38` (mem/memfind): compares names with strcasecmp; a lookup by name.
+- `func_00252650` (mem/memstd): returns the block header's type word. FIFA's memstd.o has MEM_name in this place, but a name isn't a type, so it stays unnamed.
+- `func_00252688` (mem/memstd): sets the text pointer func_00252660 reads.
+- `func_002523D0` (after mem/memfree): the library's own free (locks the class mutex, merges free neighbours); MEM_free itself only calls operator delete[].
+- `func_002525F8`, `func_002526B8`: mutex-guarded calls into cMemMan (internalBlockSize, func_00319BD8); `func_00252718` + `func_00252960` (mem/resize): resize a block in place.
+- `func_00252FC8` to `func_002530D0`: seven wrappers of MEM_allocaligna and func_00252A10 with fixed flags.
+

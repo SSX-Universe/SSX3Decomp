@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,284 | 68.08% |
-| Partial | 339 | 2.24% |
-| Not started | 4,483 | 29.68% |
+| Matching | 10,290 | 68.12% |
+| Partial | 341 | 2.26% |
+| Not started | 4,475 | 29.62% |
 | **Total** | **15,106** | |
 
-Code matched: 1,891,336 of 3,333,236 bytes (56.74%).
+Code matched: 1,891,768 of 3,333,236 bytes (56.75%).
 
 ## Per-file summary
 
@@ -407,6 +407,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchsamp` | 2 | 1 | 0 | 3 |
 | `mem/memalloc` | 3 | 0 | 2 | 5 |
+| `mem/memclass` | 2 | 1 | 1 | 4 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `realcore/codec/cmn/unpack` | 2 | 1 | 0 | 3 |
 | `render/dmautil` | 3 | 0 | 0 | 3 |
@@ -432,6 +433,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `input/input` | 2 | 0 | 1 | 3 |
+| `mem/memprint` | 2 | 0 | 0 | 2 |
 | `realcore/file/cmn/loadpack` | 2 | 0 | 0 | 2 |
 | `realcore/std/cmn/strconv` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
@@ -487,9 +489,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_49onresultsreportresponse` | 1 | 0 | 0 | 1 |
 | `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_50onlostaccountrequestsent` | 1 | 0 | 0 | 1 |
 | `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_51onlostpasswordrequestsent` | 1 | 0 | 0 | 1 |
-| `_Unknown/MEM_print` | 1 | 0 | 0 | 1 |
-| `_Unknown/MEM_printclass` | 1 | 0 | 0 | 1 |
-| `_Unknown/MEM_printclassf` | 1 | 0 | 0 | 1 |
 | `_Unknown/MakeDeadFadeFunc` | 1 | 0 | 0 | 1 |
 | `_Unknown/MakeDeadFunc` | 1 | 0 | 0 | 1 |
 | `_Unknown/MakeDebounceFunc` | 1 | 0 | 0 | 1 |
@@ -1321,7 +1320,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00245E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245EC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245F00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00251B50` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00253230` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002532B0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00253368` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00256BD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002672C8` | 1 | 0 | 0 | 1 |
@@ -2007,9 +2010,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldrider` | 1 | 0 | 0 | 1 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
 | `mem/memblock` | 1 | 0 | 0 | 1 |
-| `mem/memclass` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
+| `mem/memprintf` | 1 | 0 | 0 | 1 |
+| `mem/memstd` | 1 | 0 | 4 | 5 |
+| `mem/memvalid` | 1 | 0 | 2 | 3 |
 | `object/fencenode` | 1 | 0 | 8 | 9 |
 | `realcore/codec/cmn/refsize` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
@@ -2445,34 +2450,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_51onlostpasswordrequestsent__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv` | Matching | 0.00% | 40 |
-
-### `_Unknown/MEMCLASS_link`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/MEM_print`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MEM_print` | Matching | 99.88% | 32 |
-
-### `_Unknown/MEM_printclass`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MEM_printclass` | Matching | 99.00% | 40 |
-
-### `_Unknown/MEM_printclassf`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MEM_printclassf` | Matching | 98.49% | 568 |
 
 ### `_Unknown/MakeDeadFadeFunc`
 
@@ -12518,33 +12495,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00251998`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00251A08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00251A80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00251AC0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00251B50`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
 
-### `_Unknown/func_00251BB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00251C38`
-
-0 matching, 0 partial, 1 not started (1 total)
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_totalunused` | Partial | 95.79% | 96 |
 
 ### `_Unknown/func_00251CF0`
 
@@ -12562,18 +12523,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00251D00()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_00252248`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002522B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002523A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002523D0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -12582,35 +12531,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00252648`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00252650`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00252658`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00252660`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00252688`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002526B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00252718`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00252960`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -12652,15 +12573,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00253230`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FREE_gettotalfree(MEMCLASS*, int)` | Matching | 100.00% | 128 |
 
 ### `_Unknown/func_002532B0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FREE_add(MEMCLASS*, MEMBLOCK*)` | Matching | 100.00% | 184 |
 
 ### `_Unknown/func_00253368`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `FREE_remove(MEMBLOCK*)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_00256088`
 
@@ -31830,11 +31763,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `mem/memclass`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 1 partial, 1 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `MEMCLASS_getfree` | Matching | 100.00% | 64 |
 | `MEMCLASS_create` | Matching | 99.25% | 640 |
+| `MEMCLASS_remove` | Partial | 92.86% | 112 |
+
+### `mem/memcontain`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `mem/memfind`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `mem/memfree`
 
@@ -31851,6 +31794,47 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `MEM_initadr` | Matching | 99.44% | 72 |
+
+### `mem/memlink`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `mem/memprint`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_print` | Matching | 99.88% | 32 |
+| `MEM_printclass` | Matching | 99.00% | 40 |
+
+### `mem/memprintf`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_printclassf` | Matching | 98.49% | 568 |
+
+### `mem/memstd`
+
+1 matching, 0 partial, 4 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_size` | Matching | 100.00% | 8 |
+
+### `mem/memvalid`
+
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_validate` | Matching | 100.00% | 8 |
+
+### `mem/resize`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `movie/movieplayer`
 

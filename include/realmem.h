@@ -88,10 +88,27 @@ void NetFree(void* ptr);
 // The memory flags (class ID) MEM_print prints and allocations use (0x004A2E78).
 extern int D_004A2E78;
 void MEM_print(void);
+// Removes a memory class: destroys its mutex, clears it and frees its class ID. Returns 1, or 0 if there is none.
+int MEMCLASS_remove(int classID);
+// The first unused class ID from 2 up (64 when all are used).
+int MEMCLASS_getfree(void);
+// The largest free block of a class, and the class's total free memory (class 0 means the default class).
+int MEM_largestunused(int classID);
+int MEM_totalunused(int classID);
+int MEM_validate(void);
+// The size of an allocated block's data.
+int MEM_size(void* ptr);
 }
 
 // The common allocator behind MEM_alloc and MEM_allocalign (C++ linkage). MEM_alloc passes true
 // as the last argument.
 void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknownFlag);
+
+// The free list of a memory class (FIFA 2005's memlist.o names and signatures).
+FREEBLOCK* FREE_find(MEMCLASS* mem, int size, int fromTop);
+FREEBLOCK* FREE_findlargest(MEMCLASS* mem, int size, int fromTop);
+int FREE_gettotalfree(MEMCLASS* mem, int fromTop);
+void FREE_add(MEMCLASS* mem, MEMBLOCK* block);
+void FREE_remove(MEMBLOCK* block);
 
 #endif /* REALMEM_H */

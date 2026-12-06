@@ -5,10 +5,9 @@
 
 INCLUDE_ASM("mem/memclass", MEMCLASS_create);
 #ifdef SKIP_ASM
-// 99.19%: see docs/problematic_functions.md (mem/memclass MEMCLASS_create)
 // Links a block into its class's free list, which is kept in address order, searching from the nearer end
 // (PSP name; inlined here).
-static inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
+inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
 {
     FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
     FREEBLOCK* next = &mem->freehead;
@@ -82,3 +81,37 @@ int MEMCLASS_create(int classID, const char* name, MEMCLASS* mem, int size, int 
 }
 #endif
 
+INCLUDE_ASM("mem/memclass", MEMCLASS_remove);
+#ifdef SKIP_ASM
+// 92.86%: see docs/problematic_functions.md (mem/memclass MEMCLASS_remove)
+// Removes a memory class and frees its class ID.
+int MEMCLASS_remove(int classID)
+{
+    classID &= 0x3F;
+    MEMCLASS** slot = &D_004D2438[classID];
+    MEMCLASS* mem = *slot;
+    if (mem == 0) {
+        return 0;
+    }
+    if (mem->hasmutex) {
+        MUTEX_destroy(&mem->mutex);
+    }
+    MEM_fill(mem, 0, sizeof(MEMCLASS));
+    *slot = 0;
+    return 1;
+}
+#endif
+
+INCLUDE_ASM("mem/memclass", func_00251A08);
+
+INCLUDE_ASM("mem/memclass", MEMCLASS_getfree);
+#ifdef SKIP_ASM
+// The first unused class ID from 2 up.
+int MEMCLASS_getfree(void)
+{
+    int i;
+    for (i = 2; i < 64 && D_004D2438[i] != 0; i++) {
+    }
+    return i;
+}
+#endif

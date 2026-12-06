@@ -1673,36 +1673,25 @@ segments:
       - [0x1526d0, cpp, mem/memblock]
       - [0x1526f0, cpp, _Unknown/func_002516F0]  # needs to be sorted
       - [0x152718, cpp, mem/memclass]
-      - [0x152998, cpp, _Unknown/func_00251998]  # needs to be sorted
-      - [0x152a08, cpp, _Unknown/func_00251A08]  # needs to be sorted
-      - [0x152a80, cpp, _Unknown/func_00251A80]  # needs to be sorted
       - [0x152ac0, cpp, _Unknown/func_00251AC0]  # needs to be sorted
       - [0x152b50, cpp, _Unknown/func_00251B50]  # needs to be sorted
-      - [0x152bb0, cpp, _Unknown/func_00251BB0]  # needs to be sorted
-      - [0x152c38, cpp, _Unknown/func_00251C38]  # needs to be sorted
+      - [0x152bb0, cpp, mem/memcontain]
+      - [0x152c38, cpp, mem/memfind]
       - [0x152cf0, cpp, _Unknown/func_00251CF0]  # needs to be sorted
       - [0x152cf8, cpp, _Unknown/func_00251CF8]  # needs to be sorted
       - [0x152d00, cpp, _Unknown/func_00251D00]  # needs to be sorted
       - [0x152d08, cpp, mem/meminit]
-      - [0x152d50, cpp, _Unknown/MEMCLASS_link]  # needs to be sorted
+      - [0x152d50, cpp, mem/memlink]
       - [0x152f68, cpp, system/cmn/assert]
-      - [0x152fc8, cpp, _Unknown/MEM_printclass]  # needs to be sorted
-      - [0x152ff0, cpp, _Unknown/MEM_print]  # needs to be sorted
-      - [0x153010, cpp, _Unknown/MEM_printclassf]  # needs to be sorted
-      - [0x153248, cpp, _Unknown/func_00252248]  # needs to be sorted
-      - [0x1532b0, cpp, _Unknown/func_002522B0]  # needs to be sorted
-      - [0x1533a0, cpp, _Unknown/func_002523A0]  # needs to be sorted
+      - [0x152fc8, cpp, mem/memprint]
+      - [0x153010, cpp, mem/memprintf]
+      - [0x153248, cpp, mem/memvalid]
       - [0x1533a8, cpp, mem/memfree]
       - [0x1533d0, cpp, _Unknown/func_002523D0]  # needs to be sorted
       - [0x1535f8, cpp, _Unknown/func_002525F8]  # needs to be sorted
-      - [0x153648, cpp, _Unknown/func_00252648]  # needs to be sorted
-      - [0x153650, cpp, _Unknown/func_00252650]  # needs to be sorted
-      - [0x153658, cpp, _Unknown/func_00252658]  # needs to be sorted
-      - [0x153660, cpp, _Unknown/func_00252660]  # needs to be sorted
-      - [0x153688, cpp, _Unknown/func_00252688]  # needs to be sorted
+      - [0x153648, cpp, mem/memstd]
       - [0x1536b8, cpp, _Unknown/func_002526B8]  # needs to be sorted
-      - [0x153718, cpp, _Unknown/func_00252718]  # needs to be sorted
-      - [0x153960, cpp, _Unknown/func_00252960]  # needs to be sorted
+      - [0x153718, cpp, mem/resize]
       - [0x153980, cpp, mem/memalloc]
       - [0x153fc8, cpp, _Unknown/func_00252FC8]  # needs to be sorted
       - [0x153ff0, cpp, _Unknown/func_00252FF0]  # needs to be sorted
@@ -5785,8 +5774,8 @@ segments:
       - [0x3a3e38, sdata, mem/memclass]
       - [0x3a3e40, sdata]
       - [0x3a3e48, sdata, mem/meminit]
-      - [0x3a3e50, sdata, _Unknown/MEMCLASS_link]
-      - [0x3a3e58, sdata, _Unknown/MEM_printclassf]
+      - [0x3a3e50, sdata, mem/memlink]
+      - [0x3a3e58, sdata, mem/memprintf]
       - [0x3a3e80, sdata]
       - [0x3a3e98, sdata, movie/movieplayer]
       - [0x3a3ea0, sdata, movie/ps2/ps2videodriver]

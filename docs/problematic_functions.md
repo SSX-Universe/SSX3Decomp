@@ -1428,11 +1428,6 @@ chained assignment in both directions.
 - **Tried:** direct member access, ->, casts, references and pointer locals (all fold the offset). Adding the
   accessors to t4Vector is a wide-header experiment, left for later.
 
-## mem/memclass: MEMCLASS_create (99.19%)
-
-- **Best:** 99.19% (`scripts/check_func.py mem/memclass MEMCLASS_create`); same behaviour.
-- **Differs:** one register. Retail loads the constant 1 into v0 where ours uses v1 (and the knock-on move).
-- **Tried:** hasmutex as int and as the PSP's bool (no change).
 ## ai/control/boardpresscontrol: checkForWipeout__18cBoardPressControlRC14tBoardPressCmd (94.66%)
 
 - **Best:** 94.66% (`scripts/check_func.py ai/control/boardpresscontrol checkForWipeout__18cBoardPressControlRC14tBoardPressCmd`);
@@ -1585,3 +1580,19 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   loads the 80 of `OPTS_MapToMaxVol(80)` into v1 just before the store (which sits in the delay slot of the
   play call); ours loads it into a3 right after GetClosestCamera returns, and a1/a2 swap around it. Tried: the
   member written directly instead of through the inline, and the 80 in a local.
+
+## mem/memclass: MEMCLASS_remove (92.86%)
+
+- **Symbol:** `MEMCLASS_remove`
+- **Best:** 92.86%; same behaviour, same size.
+- **Differs:** retail adds `%lo(D_004D2438)` to the table address two instructions earlier (before saving ra); ours
+  does it after the shift.
+- **Tried:** `&D_004D2438[classID & 0x3F]`, `D_004D2438 + (classID & 0x3F)`, masking classID in its own statement.
+
+## _Unknown/func_00251B50: MEM_totalunused (95.79%)
+
+- **Symbol:** `MEM_totalunused`
+- **Best:** 95.79%; same behaviour.
+- **Differs:** retail has a nop between the loop and the final `jr ra` (the loop's branch delay slot wasn't
+  filled the way ours is), so ours is 4 bytes shorter.
+- **Tried:** a while loop and a for loop over the free list.
