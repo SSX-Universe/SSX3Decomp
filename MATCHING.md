@@ -2078,7 +2078,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `mem/memprintf` | 1 | 0 | 0 | 1 |
 | `mem/memvalid` | 1 | 0 | 2 | 3 |
-| `object/fencenode` | 1 | 0 | 8 | 9 |
+| `object/fencenode` | 1 | 0 | 12 | 13 |
 | `realcore/codec/cmn/refsize` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memfill` | 1 | 0 | 0 | 1 |
@@ -17357,22 +17357,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0034D650`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0034D6F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0034D778`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0034D960`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00357820`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -32171,7 +32155,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/fencenode`
 
-1 matching, 0 partial, 8 not started (9 total)
+1 matching, 0 partial, 12 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002BC558", func_002BC558);
+INCLUDE_ASM("_Unknown/func_002BC558", FogColourB__13tWPInGameData);

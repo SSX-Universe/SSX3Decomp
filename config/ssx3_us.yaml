@@ -2869,10 +2869,6 @@ segments:
       - [0x248d90, cpp, object/flexrailnode]
       - [0x24bc88, cpp, object/flagnode]
       - [0x24d8e8, cpp, object/fencenode]
-      - [0x24e650, cpp, _Unknown/func_0034D650]  # needs to be sorted
-      - [0x24e6f0, cpp, _Unknown/func_0034D6F0]  # needs to be sorted
-      - [0x24e778, cpp, _Unknown/func_0034D778]  # needs to be sorted
-      - [0x24e960, cpp, _Unknown/func_0034D960]  # needs to be sorted
       - [0x24e9b0, cpp, object/animnode]
       - [0x24fc58, cpp, object/floatingnode]
       - [0x250b00, cpp, object/instancenode]
@@ -5522,7 +5518,6 @@ segments:
       - [0x3a1618, lit4, _Unknown/func_0034C8E8]
       - [0x3a1620, lit4, _Unknown/func_0034CC80]
       - [0x3a1628, lit4, _Unknown/func_0034CE48]
-      - [0x3a1638, lit4, _Unknown/func_0034D650]
       - [0x3a1640, lit4]
       - [0x3a1648, lit4, object/animnode]
       - [0x3a1658, lit4, _Unknown/func_0034F930]

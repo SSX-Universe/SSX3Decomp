@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002BC690", func_002BC690);
+INCLUDE_ASM("_Unknown/func_002BC690", SnowFluffItensity__13tWPInGameData);

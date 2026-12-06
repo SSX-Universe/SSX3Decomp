@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002BC590", func_002BC590);
+INCLUDE_ASM("_Unknown/func_002BC590", LightGlowBlend3__13tWPInGameData);
