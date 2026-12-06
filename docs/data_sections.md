@@ -103,7 +103,7 @@ animation/rideranimbase (AnimPlayAttr), online/sharedloginman (the callback tabl
 bytes in `sharedloginicon.inc`), main/sectionman, and be/belibrary's whole database block (0x0043D950 to
 0x00440F00: sixteen tables, including the ones be/beintnewrace, be/beintecon and be/beintscore read),
 ai/ridermetrix (special trick and monster trick tables), fe/fefullkeyboard, shape/cmn/shpdepth and
-render/bxps2tex (its GS packet).
+render/bxps2tex (its GS packet), visualfx/avalanche and render/screentint (their class statics in `.sdata`).
 
 Two sources of names worth knowing: the retail game animation name table (`D_0048CFC0` in
 animation/gameanimmap) gave every `tGameAnimDataID` its name, and the order of the PSP's `cBELibrary` tables in
