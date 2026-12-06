@@ -109,6 +109,13 @@ int func_003C6CC0(int chan)
 #endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_purge);
+#ifdef SKIP_ASM
+// Purging queued packets isn't supported by this build; always fails with -15.
+int SNDPKTPLAY_purge(int chan, int a, int b)
+{
+    return -15;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_stop);
 #ifdef SKIP_ASM
