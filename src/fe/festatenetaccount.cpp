@@ -4,6 +4,7 @@
 #include "ui/uiengine.h"
 #include "fe/festatenetbase.h"
 #include "online/lobbyman.h"
+#include "fe/fereal.h"
 #include "fe/festatenetcreate.h"
 #include "fe/festatenethelppopup.h"
 #include "ui/uistatestack.h"
@@ -354,7 +355,7 @@ void cFEStateNet::func_001A8F98()
     }
     D_004A3328->func_00261408();
     D_004A3028->func_0025B800();
-    func_002636F0(func_002591B8(), 0);
+    func_002591B8()->func_002636F0(0);
 }
 #endif
 
@@ -671,7 +672,7 @@ void cFEStateNet::func_001A9930()
         popup->info.mbDeferEventsFlag = true;
         popup->info.setReceivePrevCommand(false);
         popup->info.setLayerOffset(6);
-        if (*func_002591B8() == 0) {
+        if (func_002591B8()->Unknown0 == 0) {
             popup->info.miMiscData = 0x83E;
             popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNNetInterrupted"));
         } else {

@@ -15,6 +15,7 @@
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
 #include "online/lobbyman.h"
+#include "fe/fereal.h"
 #include "ui/uithing.h"
 #include "ui/uimenu.h"
 #include "ui/uipair.h"
@@ -3359,7 +3360,7 @@ void cFEStateLogin::func_001BF5A8(cUIState* popup, unsigned int event)
             }
             D_004A3328->func_00261408();
             D_004A3028->func_0025B800();
-            func_002636F0(func_002591B8(), 0);
+            func_002591B8()->func_002636F0(0);
         }
         break;
     case 0x10:

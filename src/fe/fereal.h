@@ -17,10 +17,16 @@ extern unsigned int D_004A19CC;
 // clears 0x0 and sets a vtable (D_004810C8) at 0x8.
 struct tUnknownConnMan {
     tUnknownConnMan();
-    ~tUnknownConnMan();
     void func_00263828(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it
+    // Unnamed: starts the network connection with a saved setting; the timeout is 60 s on broadband, else 180 s.
+    void func_002636A8(int netConn);
+    // Unnamed: resets the buddy and lobby managers and, unless the connection state is 1, disconnects, posts a
+    // NetErrorEvent for a nonzero error and clears Unknown0.
+    void func_002636F0(int error);
 
-    char Unknown0[0xC];
+    /* 0x0 */ int Unknown0; // 1 while connecting or connected
+    /* 0x4 */ float Unknown4; // the connection timeout in seconds
+    virtual ~tUnknownConnMan(); // vtable pointer at 0x8
 };
 // The game connection manager, embedded in cRealFE. Size 0x18; only what decompiled code uses is declared.
 // Its vtable (_vt$12cGameConnMan) holds only the destructor, so its vptr follows the data, at 0x14.

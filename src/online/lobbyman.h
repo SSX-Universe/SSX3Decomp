@@ -192,7 +192,8 @@ struct tUnknownNetAccount {
 // are declared.
 // The object at SSXApp->[0x7C] + 0xB5ABC and a call on it with a mode (2 on a lobby disconnect). Unnamed; see
 // docs/unnamed_symbols.md.
-void* func_002591D0();
+class cGameConnMan;
+cGameConnMan* func_002591D0();
 void func_00263BA8(void* object, int mode);
 // Unnamed: reads a tag field's text into buffer (see docs/unnamed_symbols.md).
 void func_00259310(const char* field, char* buffer, int length, const char* defval);
@@ -334,6 +335,7 @@ public:
     void func_0025CD50(const char* persona); // unnamed
     void func_0025A8B0(); // unnamed; frees the lobby lists and the name lookup
     void func_0025A850(); // unnamed; frees the rank lists
+    void func_00260C68(LobbyApiMsgT* msg); // unnamed; a reply: posts its error (except 'rank' in an unranked game), then event 0x101
     void func_0025A778(); // unnamed; makes the room, player and third lists
     void func_0025F8A0(LobbyApiMsgT* msg); // unnamed; the reply to a 'chal' request (its MODE: chal, idle or play)
     void func_0025FC70(const char* player, int state); // unnamed; sends "lockChal", sets the state, posts event 0x110
@@ -446,9 +448,8 @@ public:
 
 // Unnamed (see docs/unnamed_symbols.md): a pointer into the lobby unit's data, nonzero at its start after a
 // disconnect, and the function that takes it.
-int* func_002591B8();
-void func_002636A8(int* data, int unknown);
-void func_002636F0(int* data, int unknown);
+struct tUnknownConnMan;
+tUnknownConnMan* func_002591B8(); // the front end's connection manager
 
 // Sets a text field, with a leading "'" made a "`" first (unnamed).
 void func_00259288(char* record, int reclen, const char* name, const char* value);

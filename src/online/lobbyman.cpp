@@ -20,6 +20,8 @@
 extern unsigned int D_004A3018; // the lobby server's address when it is given directly (unnamed)
 extern int D_004A3180; // added to 4 for the CHAN field of a rank list request (unnamed)
 extern float D_004A5154; // unnamed; set to 21 when a "lockChal" goes out
+extern float D_004A2F0C; // 60: the connection timeout on broadband (unnamed)
+extern float D_004A2F10; // 180: the timeout otherwise (unnamed)
 extern char D_004A2F18[]; // the language code sent as LANG
 extern char D_004A2F20[]; // the country code
 
@@ -42,8 +44,20 @@ const char* func_002591A8()
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_002591B8__Fv);
+#ifdef SKIP_ASM
+tUnknownConnMan* func_002591B8()
+{
+    return &SSXApp->m_pAptFE->ConnMan;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002591D0__Fv);
+#ifdef SKIP_ASM
+cGameConnMan* func_002591D0()
+{
+    return &SSXApp->m_pAptFE->GameConnMan;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002591E8);
 
@@ -162,7 +176,7 @@ void LobbyMan::onconnectionmsg(LobbyApiMsgT* msg)
     if (msg->Kind == 'disc') {
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x115));
         Unknown10 = 1;
-        if (*static_cast<int*>(func_002591D0()) != 0)
+        if (func_002591D0()->Unknown0 != 0)
             func_00263BA8(func_002591D0(), 2);
     }
 }
@@ -1296,7 +1310,7 @@ void LobbyMan::func_0025EED8()
         return;
     }
     if (Unknown00 == 0x19) {
-        if (*static_cast<int*>(func_002591D0()) != 0) {
+        if (func_002591D0()->Unknown0 != 0) {
             func_00263BA8(func_002591D0(), 2);
         }
     } else if (Unknown00 != 1) {
@@ -1681,7 +1695,22 @@ void LobbyMan::func_0025FC70(const char* player, int state)
 
 INCLUDE_ASM("online/lobbyman", func_0025FD50__8LobbyManiiiii);
 
-INCLUDE_ASM("online/lobbyman", func_00260C68);
+INCLUDE_ASM("online/lobbyman", func_00260C68__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+void LobbyMan::func_00260C68(LobbyApiMsgT* msg)
+{
+    cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+    if (msg->Error == 0 || (msg->Error == 'rank' && !network->getIsRankedGame())) {
+        int type = 0x101;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+    } else {
+        int error = msg->Error;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(error));
+        int type = 0x101;
+        mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00260E50__8LobbyMani);
 #ifdef SKIP_ASM
@@ -2655,6 +2684,20 @@ bool BuddyMan::func_00263490(const char* name)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_002634C0__FPvN30);
+#ifdef SKIP_ASM
+int func_002634C0(void* ref, void* arg, void* reca, void* recb)
+{
+    const char* a = static_cast<char*>(reca);
+    const char* b = static_cast<char*>(recb);
+    if (a == 0) {
+        return b != 0;
+    }
+    if (b == 0) {
+        return -1;
+    }
+    return strcasecmp(a, b);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263500);
 
@@ -2681,12 +2724,48 @@ cPrivateMessage* BuddyMan::func_00263630(int index)
 #endif
 
 INCLUDE_ASM("online/lobbyman", __15tUnknownConnMan);
+#ifdef SKIP_ASM
+tUnknownConnMan::tUnknownConnMan() : Unknown0(0) {}
+#endif
 
 INCLUDE_ASM("online/lobbyman", _$_15tUnknownConnMan);
+#ifdef SKIP_ASM
+tUnknownConnMan::~tUnknownConnMan() {}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_002636A8__FPii);
+INCLUDE_ASM("online/lobbyman", func_002636A8__15tUnknownConnMani);
+#ifdef SKIP_ASM
+void tUnknownConnMan::func_002636A8(int netConn)
+{
+    cCommSystem::mCommSystem->netConnConnect(netConn);
+    float timeout;
+    if (cCommSystem::mCommSystem->mBroadBand) {
+        timeout = D_004A2F0C;
+    } else {
+        timeout = D_004A2F10;
+    }
+    Unknown4 = timeout;
+    Unknown0 = 1;
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_002636F0__FPii);
+INCLUDE_ASM("online/lobbyman", func_002636F0__15tUnknownConnMani);
+#ifdef SKIP_ASM
+void tUnknownConnMan::func_002636F0(int error)
+{
+    BuddyMan::func_unknownInstance()->func_00261408();
+    D_004A3028->func_0025B800();
+    bool idle = cCommSystem::mCommSystem->mNetConnState == 1;
+    if (!idle) {
+        cCommSystem::mCommSystem->netConnDisconnect();
+        if (error) {
+            LobbyMan* lobby = D_004A3028;
+            lobby->mEvents.push_back(new ("NetErrorEvent", 0x20000000, 0) online::NetErrorEvent(error));
+        }
+        Unknown0 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00263828__15tUnknownConnMan);
 
@@ -2699,6 +2778,9 @@ cGameConnMan::cGameConnMan()
 #endif
 
 INCLUDE_ASM("online/lobbyman", _$_12cGameConnMan);
+#ifdef SKIP_ASM
+cGameConnMan::~cGameConnMan() {}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002639E0);
 

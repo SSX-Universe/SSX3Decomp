@@ -3,6 +3,7 @@
 #include "fe/fepopup.h"
 #include "fe/festatenetmainmenu.h"
 #include "online/lobbyman.h"
+#include "fe/fereal.h"
 #include "bx/hashname.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
@@ -124,7 +125,7 @@ void cFEStateOnlineMainMenu::func_001C0138(cUIState* popup, unsigned int event)
         if (func_001A8A40(new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine))) {
             BuddyMan::func_unknownInstance()->func_00261408();
             D_004A3028->func_0025B800();
-            func_002636F0(func_002591B8(), 0);
+            func_002591B8()->func_002636F0(0);
         }
     } else {
         cFEStateNet::onPopupEvent(popup, event);

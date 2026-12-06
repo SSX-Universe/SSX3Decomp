@@ -1,6 +1,7 @@
 #include "common.h"
 #include "fe/festatenetconfig.h"
 #include "online/lobbyman.h"
+#include "fe/fereal.h"
 #include "online/sharedloginman.h"
 #include "be/be.h"
 #include "bx/appman.h"
@@ -357,7 +358,7 @@ void cFEStateNetConfig::func_001B45E8()
         popup->info.miMiscData = 0x80E;
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         func_001A9BC0(popup);
-        func_002636A8(func_002591B8(), Unknown6D0);
+        func_002591B8()->func_002636A8(Unknown6D0);
         Unknown708 = 0;
     }
 }
@@ -686,7 +687,7 @@ void cFEStateNetConfig::func_001B55B0(cUIState* state, unsigned int event)
         }
         D_004A3328->func_00261408();
         D_004A3028->func_0025B800();
-        func_002636F0(func_002591B8(), 0);
+        func_002591B8()->func_002636F0(0);
         cFEStateNet::onPopupEvent(state, event);
         break;
     case 0x16:
@@ -721,7 +722,7 @@ void cFEStateNetConfig::func_001B5740(cUIState* state, unsigned int event)
         }
         D_004A3328->func_00261408();
         D_004A3028->func_0025B800();
-        func_002636F0(func_002591B8(), 0);
+        func_002591B8()->func_002636F0(0);
         Unknown6EC->setStatic(false);
         cFEStateNet::onPopupEvent(state, event);
     } else {
@@ -755,7 +756,7 @@ void cFEStateNetConfig::func_001B5830(cUIState* state, unsigned int event)
         }
         D_004A3328->func_00261408();
         D_004A3028->func_0025B800();
-        func_002636F0(func_002591B8(), 0);
+        func_002591B8()->func_002636F0(0);
         Unknown6D8 = 1;
         Unknown6EC->setStatic(false);
         cFEStateNet::onPopupEvent(state, 0x14);
@@ -851,7 +852,7 @@ void cFEStateNetConfig::func_001B5A58(cUIState* state, unsigned int event)
         }
         D_004A3328->func_00261408();
         D_004A3028->func_0025B800();
-        func_002636F0(func_002591B8(), 0);
+        func_002591B8()->func_002636F0(0);
         Unknown6EC->setStatic(false);
         break;
     case 0x16:
