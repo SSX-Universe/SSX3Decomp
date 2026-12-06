@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,503 | 69.53% |
-| Partial | 353 | 2.34% |
-| Not started | 4,250 | 28.13% |
+| Matching | 10,505 | 69.54% |
+| Partial | 352 | 2.33% |
+| Not started | 4,249 | 28.13% |
 | **Total** | **15,106** | |
 
-Code matched: 1,922,960 of 3,333,236 bytes (57.69%).
+Code matched: 1,923,168 of 3,333,236 bytes (57.70%).
 
 ## Per-file summary
 
@@ -82,7 +82,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharsetup` | 41 | 3 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
-| `sound/speechsys` | 39 | 4 | 0 | 43 |
+| `sound/speechsys` | 40 | 3 | 0 | 43 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
 | `tagfile/tagfile` | 39 | 2 | 0 | 41 |
 | `visualfx/avalanche` | 38 | 3 | 0 | 41 |
@@ -319,6 +319,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/ps2/threads` | 7 | 0 | 9 | 16 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 3 | 4 | 0 | 7 |
+| `snd/cmn/spktplay` | 6 | 1 | 8 | 15 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/boardwakefx` | 5 | 2 | 1 | 8 |
 | `visualfx/boltonfx` | 7 | 0 | 0 | 7 |
@@ -344,7 +345,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjrider` | 6 | 0 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 5 | 1 | 0 | 6 |
-| `snd/cmn/spktplay` | 5 | 1 | 9 | 15 |
 | `sound/controller` | 5 | 1 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `visualfx/boardtrailfx` | 6 | 0 | 1 | 7 |
@@ -34895,12 +34895,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/spktplay`
 
-5 matching, 1 partial, 9 not started (15 total)
+6 matching, 1 partial, 8 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDPKTPLAY_overhead` | Matching | 100.00% | 48 |
 | `func_003C6CC0` | Matching | 100.00% | 32 |
+| `SNDPKTPLAY_purge` | Matching | 100.00% | 8 |
 | `SNDPKTPLAY_stop` | Matching | 97.83% | 184 |
 | `SNDPKTPLAY_framesoutstanding` | Matching | 90.00% | 40 |
 | `SNDPKTPLAY_create` | Partial | 88.03% | 320 |
@@ -35604,7 +35605,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/speechsys`
 
-39 matching, 4 partial, 0 not started (43 total)
+40 matching, 3 partial, 0 not started (43 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35615,6 +35616,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechSys::func_002B0C78` | Matching | 100.00% | 104 |
 | `cSpeechSys::func_002B1058(int, int, void (*)(int), int, float)` | Matching | 100.00% | 208 |
 | `cSpeechSys::func_002B1220(int)` | Matching | 100.00% | 40 |
+| `cSpeechSys::func_002B1458(int, int, int, int, float, int, bool)` | Matching | 100.00% | 200 |
 | `cSpeechSys::func_002B1520(int, int)` | Matching | 100.00% | 384 |
 | `cSpeechSys::func_002B16A0(int, int)` | Matching | 100.00% | 128 |
 | `cSpeechSys::func_002B1720` | Matching | 100.00% | 56 |
@@ -35633,7 +35635,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechSys::func_002B1348(cMonitorInstance *)` | Partial | 98.32% | 224 |
 | `func_002AF960(const char*, int, void*)` | Matching | 98.23% | 248 |
 | `cSpeechSys::func_002B0CE0` | Matching | 97.92% | 192 |
-| `cSpeechSys::func_002B1458(int, int, int, int, float, int, bool)` | Partial | 97.90% | 200 |
 | `cSpeechSys::func_002B0E60(int, int, int, int, int, int)` | Matching | 97.73% | 176 |
 | `cSpeechSys::func_002B0F48(int)` | Matching | 97.50% | 160 |
 | `cSpeechSys::func_002B0DA0` | Matching | 97.06% | 136 |
