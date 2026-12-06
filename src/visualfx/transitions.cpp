@@ -22,7 +22,7 @@ void FigureOutTransitionUVs()
 
 INCLUDE_ASM("visualfx/transitions", func_002EB938);
 
-INCLUDE_ASM("visualfx/transitions", func_002EBB10);
+INCLUDE_ASM("visualfx/transitions", Draw__10cFade_TObjf);
 
 INCLUDE_ASM("visualfx/transitions", __10cWipe_TObjG5tARGB21eTransitionHorizontal19eTransitionVertical);
 #ifdef SKIP_ASM
