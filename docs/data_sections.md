@@ -100,6 +100,19 @@ render/particle, be/belibrary (kHighScoresDefault), be/beintscore, fe/feboltfile
 with declared variables and no strings: ai/control/prewindcontrol (needs tAIAnimID's enumerators), be/beintecon,
 render/bxps2tex, sound/monitor, inseq/inseq, replay/replay (camSubset is 36 of its 80 bytes).
 
+What blocks the larger pieces (they need the types worked out, not tooling):
+
+- **animation/rideranimbase** (12,240 bytes): `cAIAnimEventMap::AnimPlayAttr`, 437 `tAIAnimPlayAttr` entries
+  plus one zero word. 228 entries use a `tAIAnimCategoryID` between 4 and 12, and the PS2 enum has three
+  fewer categories than the PSP between `kANCAT_Block` and `kANCAT_Punch`; which three are gone isn't known.
+- **online/sharedloginman** (10,680): a callback table and a 10 KB block declared as `char[]`.
+- **be/beintnewrace** (5,400), **main/sectionman** (1,928), **render/ps2graphicsman** (1,424): each has labels
+  with no declaration yet (`D_0044216C`, `D_0044B9C0`, the strings in beintnewrace's tables).
+- **ai/control/prewindcontrol** (368): two `tAIAnimID` tables; the enum has 4 of its ~440 names.
+- **be/beintecon** (464): `D_004406FC` in its piece is used by be/bedbprofile, so the piece boundary is off.
+- Pointer tables to strings (fe/festaterewards, fe/ovstatepause, fe/festateruleselect, main/loadscreens...):
+  their strings are `INCLUDE_RODATA` constants; they move when the unit's functions do.
+
 ## Plans
 
 `python3 scripts/split_data.py rodata --all` (or `lit4`, `data`, `sdata`) prints what it would still split.
