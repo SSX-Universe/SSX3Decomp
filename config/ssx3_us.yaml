@@ -4621,14 +4621,14 @@ segments:
       - [0x2d7378, c, _UnknownLib/func_003D6378]  # needs to be sorted
       - [0x2d73f8, c, _UnknownLib/func_003D63F8]  # needs to be sorted
       - [0x2d7448, c, _UnknownLib/func_003D6448]  # needs to be sorted
-      - [0x2d7498, c, spch/spchrslv]
-      - [0x2d7768, c, spch/spchinit]
-      - [0x2d79f0, c, spch/spchbank]
-      - [0x2d8110, c, spch/spchevnt]
-      - [0x2d95c8, c, spch/spchpick]
-      - [0x2dc040, c, spch/spchrule]
-      - [0x2dc4d0, c, spch/spchrand]
-      - [0x2dc838, c, spch/spchsamp]
+      - [0x2d7498, c, lib/spch/spchrslv]
+      - [0x2d7768, c, lib/spch/spchinit]
+      - [0x2d79f0, c, lib/spch/spchbank]
+      - [0x2d8110, c, lib/spch/spchevnt]
+      - [0x2d95c8, c, lib/spch/spchpick]
+      - [0x2dc040, c, lib/spch/spchrule]
+      - [0x2dc4d0, c, lib/spch/spchrand]
+      - [0x2dc838, c, lib/spch/spchsamp]
       - [0x2dc9d8, cpp, _UnknownLib/func_003DB9D8]  # needs to be sorted
       - [0x2dcaa8, c, _UnknownLib/func_003DBAA8]  # needs to be sorted
       - [0x2dcac8, c, _UnknownLib/func_003DBAC8]  # needs to be sorted

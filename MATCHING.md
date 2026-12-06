@@ -97,7 +97,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/instancenode` | 35 | 3 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
-| `spch/spchpick` | 28 | 8 | 4 | 40 |
+| `lib/spch/spchpick` | 28 | 8 | 4 | 40 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
@@ -119,9 +119,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/objnode` | 30 | 0 | 0 | 30 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
+| `lib/spch/spchevnt` | 25 | 3 | 1 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `online/lobbyman` | 25 | 3 | 184 | 212 |
-| `spch/spchevnt` | 25 | 3 | 1 | 29 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
@@ -182,12 +182,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 16 | 0 | 0 | 16 |
 | `bx/ps2main` | 16 | 0 | 0 | 16 |
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
+| `lib/spch/spchbank` | 14 | 2 | 0 | 16 |
 | `main/crowdman2d` | 16 | 0 | 1 | 17 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
 | `object/parentmodifier` | 15 | 1 | 0 | 16 |
 | `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
 | `sound/monitor` | 15 | 1 | 2 | 18 |
-| `spch/spchbank` | 14 | 2 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
@@ -294,6 +294,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/padcache` | 8 | 0 | 0 | 8 |
 | `input/ps2pad` | 8 | 0 | 0 | 8 |
 | `intersect/worldsphtree` | 8 | 0 | 0 | 8 |
+| `lib/spch/spchinit` | 8 | 0 | 0 | 8 |
 | `object/meshanimnode` | 7 | 1 | 1 | 9 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
 | `object/texflipmodifier` | 8 | 0 | 0 | 8 |
@@ -301,7 +302,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
-| `spch/spchinit` | 8 | 0 | 0 | 8 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
@@ -349,6 +349,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `dirtysock/dirtydnas` | 4 | 1 | 0 | 5 |
+| `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
+| `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
 | `object/animdelta` | 5 | 0 | 0 | 5 |
 | `object/counternode` | 5 | 0 | 0 | 5 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
@@ -360,8 +362,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
 | `sound/controller` | 5 | 0 | 1 | 6 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
-| `spch/spchrslv` | 5 | 0 | 0 | 5 |
-| `spch/spchrule` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
 | `visualfx/airstreamer` | 5 | 0 | 0 | 5 |
@@ -401,6 +401,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
 | `fe/festatelegal` | 3 | 0 | 0 | 3 |
 | `intersect/nash` | 2 | 1 | 3 | 6 |
+| `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
+| `lib/spch/spchsamp` | 2 | 1 | 0 | 3 |
 | `mem/memalloc` | 3 | 0 | 2 | 5 |
 | `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `realcore/codec/cmn/unpack` | 2 | 1 | 0 | 3 |
@@ -415,8 +417,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
 | `snd/cmn/ssysinit` | 2 | 1 | 1 | 4 |
 | `sound/banksys` | 3 | 0 | 0 | 3 |
-| `spch/spchrand` | 3 | 0 | 0 | 3 |
-| `spch/spchsamp` | 2 | 1 | 0 | 3 |
 | `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/fog` | 3 | 0 | 0 | 3 |
@@ -31306,6 +31306,166 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldSphTree::Transform(t4Matrix const &, float)` | Matching | 96.15% | 104 |
 | `cWorldSphTree::~cWorldSphTree(void)` | Matching | 95.00% | 88 |
 
+### `lib/spch/spchbank`
+
+14 matching, 2 partial, 0 not started (16 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SPCH_GetBankPtrMemSize` | Matching | 100.00% | 8 |
+| `iSPCH_FindSubBank` | Matching | 99.93% | 120 |
+| `iSPCH_TestSubBankBounds` | Matching | 99.93% | 56 |
+| `SPCH_InitBankMem` | Matching | 99.69% | 64 |
+| `iSPCHBank_GetSampleTimeInQueue` | Matching | 97.83% | 184 |
+| `iSPCHBank_AddToQueue` | Matching | 97.37% | 152 |
+| `SPCH_ReinitBanks` | Matching | 97.13% | 152 |
+| `SPCH_AddBank` | Partial | 96.94% | 464 |
+| `iSPCH_ClearCycleBits` | Matching | 96.67% | 120 |
+| `iSPCH_FindBank` | Matching | 96.08% | 104 |
+| `iSPCH_FindInsertPosition` | Matching | 95.75% | 96 |
+| `iSPCH_SetCycleBits` | Partial | 95.52% | 184 |
+| `SPCH_GetBankPtr` | Matching | 92.71% | 56 |
+| `SPCH_FreeBank` | Matching | 87.38% | 32 |
+| `iSPCH_DisposeBanks` | Matching | 74.50% | 16 |
+| `iSPCH_InitBanks` | Matching | 74.50% | 16 |
+
+### `lib/spch/spchevnt`
+
+25 matching, 3 partial, 1 not started (29 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSPCH_FindEventSlot` | Matching | 100.00% | 376 |
+| `SPCH_AddEventV` | Matching | 100.00% | 112 |
+| `func_003D8028` | Matching | 100.00% | 24 |
+| `SPCH_SetFilter` | Matching | 100.00% | 24 |
+| `iSPCH_GetFilterLength` | Matching | 100.00% | 128 |
+| `iSPCH_GetDatID` | Matching | 100.00% | 136 |
+| `iSPCH_SearchEventDat` | Matching | 100.00% | 64 |
+| `iSPCH_InitEventQueue` | Matching | 99.96% | 200 |
+| `iSPCH_ChooseEventSearch` | Matching | 99.94% | 752 |
+| `SPCH_PlaySpeech` | Matching | 99.88% | 96 |
+| `iSPCH_ClearEvent` | Partial | 99.24% | 288 |
+| `iSPCH_ChooseEvent` | Matching | 98.78% | 328 |
+| `SPCH_Choose` | Matching | 98.75% | 320 |
+| `iSPCH_FindEvent` | Matching | 98.00% | 200 |
+| `iSPCH_GetGlobalMatchParmsArray` | Matching | 97.62% | 168 |
+| `SPCH_PlayLastEvent` | Matching | 97.55% | 168 |
+| `SPCH_ClearEventQueue` | Matching | 97.50% | 160 |
+| `iSPCH_FindEventChannel` | Matching | 97.06% | 136 |
+| `SPCH_Play` | Matching | 96.32% | 112 |
+| `iSPCH_FindEventDatInfo` | Matching | 95.83% | 96 |
+| `iSPCH_EventInFollowGroup` | Matching | 95.45% | 88 |
+| `iSPCH_AddEvent` | Partial | 95.23% | 728 |
+| `iSPCH_InitEventDat` | Matching | 92.86% | 56 |
+| `iSPCH_CheckLastEventIndex` | Matching | 91.67% | 48 |
+| `SPCH_MakeEventSpec` | Matching | 87.50% | 32 |
+| `SPCH_ChooseSpeech` | Matching | 87.50% | 32 |
+| `iSPCH_ClearOldEvents` | Partial | 86.74% | 368 |
+| `iSPCH_InitFollowData` | Matching | 75.00% | 16 |
+
+### `lib/spch/spchinit`
+
+8 matching, 0 partial, 0 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSPCH_InitInGame` | Matching | 100.00% | 72 |
+| `SPCH_InitRuleCallbacks` | Matching | 99.90% | 40 |
+| `SPCH_Deinit` | Matching | 99.89% | 72 |
+| `SPCH_InitReparmCallback` | Matching | 99.88% | 32 |
+| `SPCH_InitEventRuleCallback` | Matching | 99.88% | 32 |
+| `SPCH_Init` | Matching | 98.38% | 256 |
+| `SPCH_GetSampleDataRate` | Matching | 96.88% | 128 |
+| `SPCH_GetExtVecs` | Matching | 75.00% | 16 |
+
+### `lib/spch/spchpick`
+
+28 matching, 8 partial, 4 not started (40 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSPCH_SampleExists` | Matching | 100.00% | 328 |
+| `iSPCH_DecodeWeight` | Matching | 100.00% | 40 |
+| `iSPCH_HasMatchParmToPost` | Matching | 100.00% | 80 |
+| `iSPCH_GetPhraseBank` | Matching | 100.00% | 232 |
+| `iSPCH_ClearCycleBit` | Matching | 100.00% | 104 |
+| `iSPCH_TestBit` | Matching | 100.00% | 56 |
+| `iSPCH_BankHasValidSamples` | Matching | 100.00% | 152 |
+| `iSPCH_MatchParmInputsSet` | Matching | 100.00% | 168 |
+| `iSPCH_PostGlobalMatchParms` | Matching | 99.99% | 352 |
+| `iSPCH_SentenceLength` | Matching | 99.96% | 184 |
+| `iSPCH_ConstantRuleSet` | Matching | 99.79% | 392 |
+| `SPCH_SetPreLoadTicks` | Matching | 99.50% | 8 |
+| `iSPCH_SentenceMakeChoice` | Matching | 99.36% | 632 |
+| `iSPCH_OrderSentences` | Matching | 99.06% | 424 |
+| `iSPCH_ChooseSentenceIteratively` | Partial | 98.25% | 504 |
+| `iSPCH_ChooseSingleSentence` | Matching | 98.00% | 200 |
+| `iSPCH_RandomizeSentencePicks` | Matching | 98.00% | 200 |
+| `iSPCH_IterateChoice` | Partial | 97.94% | 136 |
+| `iSPCH_CheckTemplateSample` | Partial | 97.50% | 192 |
+| `iSPCH_PostMatchParmValue` | Matching | 97.37% | 152 |
+| `iSPCH_InitSentenceChoice` | Matching | 97.06% | 136 |
+| `iSPCH_InitMatchParmIO` | Matching | 95.83% | 96 |
+| `iSPCH_SentenceIsContextMatch` | Partial | 95.09% | 224 |
+| `iSPCH_MakeSampleRequests` | Partial | 95.00% | 528 |
+| `iSPCH_RepeatEvent` | Matching | 94.44% | 72 |
+| `iSPCH_ShortRuleStatus` | Matching | 93.75% | 64 |
+| `iSPCH_PickPhraseSample` | Matching | 93.75% | 64 |
+| `iSPCH_AddSampleToValidPicks` | Matching | 92.86% | 56 |
+| `iSPCH_InitSentencePickInfo` | Matching | 92.86% | 56 |
+| `iSPCH_CheckFrequency` | Matching | 92.86% | 56 |
+| `iSPCH_SaveChosenSentence` | Partial | 92.31% | 272 |
+| `iSPCH_ConvertTime` | Matching | 91.58% | 48 |
+| `iSPCH_OneChosen` | Matching | 90.00% | 40 |
+| `iSPCH_TestMatchParms` | Partial | 89.79% | 560 |
+| `iSPCH_MatchSample` | Partial | 84.66% | 440 |
+| `SPCH_GetEventDatInfo` | Matching | 83.33% | 24 |
+
+### `lib/spch/spchrand`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSPCH_InitRandom` | Matching | 99.98% | 168 |
+| `iSPCH_Rand` | Matching | 99.01% | 464 |
+| `iSPCH_EACrandom` | Matching | 98.33% | 240 |
+
+### `lib/spch/spchrslv`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSPCH_BindData` | Matching | 100.00% | 384 |
+| `SPCH_AddEventDB` | Matching | 100.00% | 48 |
+| `SPCH_RemoveEventDB` | Matching | 100.00% | 88 |
+| `SPCH_ClearMatchParmSettings` | Matching | 97.62% | 168 |
+| `SPCH_ResolveData` | Matching | 87.50% | 32 |
+
+### `lib/spch/spchrule`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DB3B8` | Matching | 100.00% | 40 |
+| `iSPCH_SentenceUsesParm` | Matching | 100.00% | 144 |
+| `iSPCH_GetRuleSettings` | Matching | 99.07% | 432 |
+| `iSPCH_RuleSet` | Matching | 99.04% | 456 |
+| `iSPCH_GetRuleID` | Matching | 95.83% | 96 |
+
+### `lib/spch/spchsamp`
+
+2 matching, 1 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DB978` | Matching | 100.00% | 40 |
+| `iSPCH_GetSampleSizeData` | Partial | 94.28% | 320 |
+| `SPCHEXT_gettick` | Matching | 92.86% | 56 |
+
 ### `libc/ctime`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -36162,166 +36322,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStreamSys::STREAM_ReleaseHoldCallback(cMonitorInstance *)` | Matching | 90.00% | 40 |
 | `cStreamInstance::Purge` | Matching | 87.50% | 32 |
 | `cStreamSys::STREAM_GetInstance(int)` | Matching | 83.33% | 24 |
-
-### `spch/spchbank`
-
-14 matching, 2 partial, 0 not started (16 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SPCH_GetBankPtrMemSize` | Matching | 100.00% | 8 |
-| `iSPCH_FindSubBank` | Matching | 99.93% | 120 |
-| `iSPCH_TestSubBankBounds` | Matching | 99.93% | 56 |
-| `SPCH_InitBankMem` | Matching | 99.69% | 64 |
-| `iSPCHBank_GetSampleTimeInQueue` | Matching | 97.83% | 184 |
-| `iSPCHBank_AddToQueue` | Matching | 97.37% | 152 |
-| `SPCH_ReinitBanks` | Matching | 97.13% | 152 |
-| `SPCH_AddBank` | Partial | 96.94% | 464 |
-| `iSPCH_ClearCycleBits` | Matching | 96.67% | 120 |
-| `iSPCH_FindBank` | Matching | 96.08% | 104 |
-| `iSPCH_FindInsertPosition` | Matching | 95.75% | 96 |
-| `iSPCH_SetCycleBits` | Partial | 95.52% | 184 |
-| `SPCH_GetBankPtr` | Matching | 92.71% | 56 |
-| `SPCH_FreeBank` | Matching | 87.38% | 32 |
-| `iSPCH_DisposeBanks` | Matching | 74.50% | 16 |
-| `iSPCH_InitBanks` | Matching | 74.50% | 16 |
-
-### `spch/spchevnt`
-
-25 matching, 3 partial, 1 not started (29 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `iSPCH_FindEventSlot` | Matching | 100.00% | 376 |
-| `SPCH_AddEventV` | Matching | 100.00% | 112 |
-| `func_003D8028` | Matching | 100.00% | 24 |
-| `SPCH_SetFilter` | Matching | 100.00% | 24 |
-| `iSPCH_GetFilterLength` | Matching | 100.00% | 128 |
-| `iSPCH_GetDatID` | Matching | 100.00% | 136 |
-| `iSPCH_SearchEventDat` | Matching | 100.00% | 64 |
-| `iSPCH_InitEventQueue` | Matching | 99.96% | 200 |
-| `iSPCH_ChooseEventSearch` | Matching | 99.94% | 752 |
-| `SPCH_PlaySpeech` | Matching | 99.88% | 96 |
-| `iSPCH_ClearEvent` | Partial | 99.24% | 288 |
-| `iSPCH_ChooseEvent` | Matching | 98.78% | 328 |
-| `SPCH_Choose` | Matching | 98.75% | 320 |
-| `iSPCH_FindEvent` | Matching | 98.00% | 200 |
-| `iSPCH_GetGlobalMatchParmsArray` | Matching | 97.62% | 168 |
-| `SPCH_PlayLastEvent` | Matching | 97.55% | 168 |
-| `SPCH_ClearEventQueue` | Matching | 97.50% | 160 |
-| `iSPCH_FindEventChannel` | Matching | 97.06% | 136 |
-| `SPCH_Play` | Matching | 96.32% | 112 |
-| `iSPCH_FindEventDatInfo` | Matching | 95.83% | 96 |
-| `iSPCH_EventInFollowGroup` | Matching | 95.45% | 88 |
-| `iSPCH_AddEvent` | Partial | 95.23% | 728 |
-| `iSPCH_InitEventDat` | Matching | 92.86% | 56 |
-| `iSPCH_CheckLastEventIndex` | Matching | 91.67% | 48 |
-| `SPCH_MakeEventSpec` | Matching | 87.50% | 32 |
-| `SPCH_ChooseSpeech` | Matching | 87.50% | 32 |
-| `iSPCH_ClearOldEvents` | Partial | 86.74% | 368 |
-| `iSPCH_InitFollowData` | Matching | 75.00% | 16 |
-
-### `spch/spchinit`
-
-8 matching, 0 partial, 0 not started (8 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `iSPCH_InitInGame` | Matching | 100.00% | 72 |
-| `SPCH_InitRuleCallbacks` | Matching | 99.90% | 40 |
-| `SPCH_Deinit` | Matching | 99.89% | 72 |
-| `SPCH_InitReparmCallback` | Matching | 99.88% | 32 |
-| `SPCH_InitEventRuleCallback` | Matching | 99.88% | 32 |
-| `SPCH_Init` | Matching | 98.38% | 256 |
-| `SPCH_GetSampleDataRate` | Matching | 96.88% | 128 |
-| `SPCH_GetExtVecs` | Matching | 75.00% | 16 |
-
-### `spch/spchpick`
-
-28 matching, 8 partial, 4 not started (40 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `iSPCH_SampleExists` | Matching | 100.00% | 328 |
-| `iSPCH_DecodeWeight` | Matching | 100.00% | 40 |
-| `iSPCH_HasMatchParmToPost` | Matching | 100.00% | 80 |
-| `iSPCH_GetPhraseBank` | Matching | 100.00% | 232 |
-| `iSPCH_ClearCycleBit` | Matching | 100.00% | 104 |
-| `iSPCH_TestBit` | Matching | 100.00% | 56 |
-| `iSPCH_BankHasValidSamples` | Matching | 100.00% | 152 |
-| `iSPCH_MatchParmInputsSet` | Matching | 100.00% | 168 |
-| `iSPCH_PostGlobalMatchParms` | Matching | 99.99% | 352 |
-| `iSPCH_SentenceLength` | Matching | 99.96% | 184 |
-| `iSPCH_ConstantRuleSet` | Matching | 99.79% | 392 |
-| `SPCH_SetPreLoadTicks` | Matching | 99.50% | 8 |
-| `iSPCH_SentenceMakeChoice` | Matching | 99.36% | 632 |
-| `iSPCH_OrderSentences` | Matching | 99.06% | 424 |
-| `iSPCH_ChooseSentenceIteratively` | Partial | 98.25% | 504 |
-| `iSPCH_ChooseSingleSentence` | Matching | 98.00% | 200 |
-| `iSPCH_RandomizeSentencePicks` | Matching | 98.00% | 200 |
-| `iSPCH_IterateChoice` | Partial | 97.94% | 136 |
-| `iSPCH_CheckTemplateSample` | Partial | 97.50% | 192 |
-| `iSPCH_PostMatchParmValue` | Matching | 97.37% | 152 |
-| `iSPCH_InitSentenceChoice` | Matching | 97.06% | 136 |
-| `iSPCH_InitMatchParmIO` | Matching | 95.83% | 96 |
-| `iSPCH_SentenceIsContextMatch` | Partial | 95.09% | 224 |
-| `iSPCH_MakeSampleRequests` | Partial | 95.00% | 528 |
-| `iSPCH_RepeatEvent` | Matching | 94.44% | 72 |
-| `iSPCH_ShortRuleStatus` | Matching | 93.75% | 64 |
-| `iSPCH_PickPhraseSample` | Matching | 93.75% | 64 |
-| `iSPCH_AddSampleToValidPicks` | Matching | 92.86% | 56 |
-| `iSPCH_InitSentencePickInfo` | Matching | 92.86% | 56 |
-| `iSPCH_CheckFrequency` | Matching | 92.86% | 56 |
-| `iSPCH_SaveChosenSentence` | Partial | 92.31% | 272 |
-| `iSPCH_ConvertTime` | Matching | 91.58% | 48 |
-| `iSPCH_OneChosen` | Matching | 90.00% | 40 |
-| `iSPCH_TestMatchParms` | Partial | 89.79% | 560 |
-| `iSPCH_MatchSample` | Partial | 84.66% | 440 |
-| `SPCH_GetEventDatInfo` | Matching | 83.33% | 24 |
-
-### `spch/spchrand`
-
-3 matching, 0 partial, 0 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `iSPCH_InitRandom` | Matching | 99.98% | 168 |
-| `iSPCH_Rand` | Matching | 99.01% | 464 |
-| `iSPCH_EACrandom` | Matching | 98.33% | 240 |
-
-### `spch/spchrslv`
-
-5 matching, 0 partial, 0 not started (5 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `iSPCH_BindData` | Matching | 100.00% | 384 |
-| `SPCH_AddEventDB` | Matching | 100.00% | 48 |
-| `SPCH_RemoveEventDB` | Matching | 100.00% | 88 |
-| `SPCH_ClearMatchParmSettings` | Matching | 97.62% | 168 |
-| `SPCH_ResolveData` | Matching | 87.50% | 32 |
-
-### `spch/spchrule`
-
-5 matching, 0 partial, 0 not started (5 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB3B8` | Matching | 100.00% | 40 |
-| `iSPCH_SentenceUsesParm` | Matching | 100.00% | 144 |
-| `iSPCH_GetRuleSettings` | Matching | 99.07% | 432 |
-| `iSPCH_RuleSet` | Matching | 99.04% | 456 |
-| `iSPCH_GetRuleID` | Matching | 95.83% | 96 |
-
-### `spch/spchsamp`
-
-2 matching, 1 partial, 0 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB978` | Matching | 100.00% | 40 |
-| `iSPCH_GetSampleSizeData` | Partial | 94.28% | 320 |
-| `SPCHEXT_gettick` | Matching | 92.86% | 56 |
 
 ### `system/cmn/assert`
 

@@ -835,13 +835,13 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
   the PSP function takes the rider and two enums, so the name isn't carried over.
 
 ## spch (EA speech library): unnamed leftovers (2026-12-06, manager)
-- `func_003D8028(int channel)` (spch/spchevnt): returns `D_0044FFF8.counts[channel]`, the channel's queued event
+- `func_003D8028(int channel)` (lib/spch/spchevnt): returns `D_0044FFF8.counts[channel]`, the channel's queued event
   count. No NASCAR 2005 / FIFA 2005 / NFS MW symbol fits.
-- `func_003D8598` (spch/spchevnt, not decompiled): 0x30 bytes after iSPCH_EventInFollowGroup; NASCAR has
+- `func_003D8598` (lib/spch/spchevnt, not decompiled): 0x30 bytes after iSPCH_EventInFollowGroup; NASCAR has
   iSPCH_TestEventPriority and iSPCH_Callback_EventRule as candidates.
-- `func_003DB3B8(value, ignore, EventSpec*)` (spch/spchrule) and `func_003DB978` (spch/spchsamp; clears an UnkSpan).
+- `func_003DB3B8(value, ignore, EventSpec*)` (lib/spch/spchrule) and `func_003DB978` (lib/spch/spchsamp; clears an UnkSpan).
 - The library's globals (`D_004A4820` gSPCH_Initialized, `D_004A4824` gVoxBanks, `D_004A4828` gNumBanks,
   `D_004A4834` gGameNum, `D_004A4838` gDataRate, `D_0044FFB8` gEventDats, `D_0044FFF8` gVoxEvents, `D_00450660`
   gVoxInGame, `D_004506A0` gFilterSetting, `D_004506E0` _SpchPick_iWeightMultipliers, `D_0044FF90` gCallbacks,
   `D_0044FFA8` gExtVecs): the names in quotes are the NFL Street 2 decomp's, taken from NASCAR 2005's symbols; not
-  applied yet. `Unk*` structs in spch/spchpriv.h still need their fields named.
+  applied yet. `Unk*` structs in lib/spch/spchpriv.h still need their fields named.

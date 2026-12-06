@@ -7,7 +7,7 @@
   library's sample request callback: it gets an `SPCHType_SampleRequestData`, finds the bank and plays
   `sampleOffset` of that bank's `.big` (`cSpeechSys::mBigFiles`: `audio/speech.big`, then one per language) as a
   stream.
-- `src/spch/` is EA's speech library (SPCH), 0x3D6498-0x3DB9D8, built with SN ee-gcc 2.95.3 build 1.14
+- `src/lib/spch/` is EA's speech library (SPCH), 0x3D6498-0x3DB9D8, built with SN ee-gcc 2.95.3 build 1.14
   (`compiler_versions.md`). `spchpriv.h` has the shared structs.
 
 ## Where the names come from
@@ -32,14 +32,14 @@ order in the link is rslv, init, bank, evnt, pick, rule, rand, samp.
 
 | File | Range | Evidence |
 |---|---|---|
-| `spch/spchrslv.c` | 0x3D6498-0x3D6768 | AddEventDB, RemoveEventDB, ClearMatchParmSettings are spchrslv.o in the FIFA map |
-| `spch/spchinit.c` | 0x3D6768-0x3D69F0 | GetSampleDataRate, Init, Deinit, InitEventRuleCallback, InitInGame are spchinit.o. `SPCH_GetExtVecs` (first here) is not in the FIFA map and follows SPCHEXT_gettick in NASCAR, so its file is a guess |
-| `spch/spchbank.c` | 0x3D69F0-0x3D7110 | all sixteen are spchbank.o |
-| `spch/spchevnt.c` | 0x3D7110-0x3D85C8 | spchevnt.o. `func_003D8028` (a channel's event count) and `func_003D8598` have no name yet |
-| `spch/spchpick.c` | 0x3D85C8-0x3DB040 | spchpick.o; NASCAR's order of the statics |
-| `spch/spchrule.c` | 0x3DB040-0x3DB4D0 | spchrule.o. `func_003DB3B8` has no name yet |
-| `spch/spchrand.c` | 0x3DB4D0-0x3DB838 | spchrand.o |
-| `spch/spchsamp.c` | 0x3DB838-0x3DB9D8 | iSPCH_GetSampleSizeData is spchsamp.o. `func_003DB978` (clears a sample-size result) and `SPCHEXT_gettick` follow it as in NASCAR, where they are one object; their file here is a guess |
+| `lib/spch/spchrslv.c` | 0x3D6498-0x3D6768 | AddEventDB, RemoveEventDB, ClearMatchParmSettings are spchrslv.o in the FIFA map |
+| `lib/spch/spchinit.c` | 0x3D6768-0x3D69F0 | GetSampleDataRate, Init, Deinit, InitEventRuleCallback, InitInGame are spchinit.o. `SPCH_GetExtVecs` (first here) is not in the FIFA map and follows SPCHEXT_gettick in NASCAR, so its file is a guess |
+| `lib/spch/spchbank.c` | 0x3D69F0-0x3D7110 | all sixteen are spchbank.o |
+| `lib/spch/spchevnt.c` | 0x3D7110-0x3D85C8 | spchevnt.o. `func_003D8028` (a channel's event count) and `func_003D8598` have no name yet |
+| `lib/spch/spchpick.c` | 0x3D85C8-0x3DB040 | spchpick.o; NASCAR's order of the statics |
+| `lib/spch/spchrule.c` | 0x3DB040-0x3DB4D0 | spchrule.o. `func_003DB3B8` has no name yet |
+| `lib/spch/spchrand.c` | 0x3DB4D0-0x3DB838 | spchrand.o |
+| `lib/spch/spchsamp.c` | 0x3DB838-0x3DB9D8 | iSPCH_GetSampleSizeData is spchsamp.o. `func_003DB978` (clears a sample-size result) and `SPCHEXT_gettick` follow it as in NASCAR, where they are one object; their file here is a guess |
 
 ## The `.hdr` file
 

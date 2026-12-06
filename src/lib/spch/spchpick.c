@@ -1,7 +1,7 @@
 #include "common.h"
-#include "spch/spchpriv.h"
+#include "lib/spch/spchpriv.h"
 
-INCLUDE_ASM("spch/spchpick", iSPCH_MatchSample);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_MatchSample);
 #ifdef SKIP_ASM
 
 int iSPCH_GetGlobalMatchParmsArray(EventSpec* key, void** out);
@@ -70,7 +70,7 @@ int iSPCH_MatchSample(VoxSentence* r, VoxPhrase* pat, int* vals, unsigned char* 
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_SampleExists);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_SampleExists);
 #ifdef SKIP_ASM
 
 
@@ -121,9 +121,9 @@ end:
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_ChooseSamples);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSamples);
 
-INCLUDE_ASM("spch/spchpick", iSPCH_OrderSentences);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_OrderSentences);
 #ifdef SKIP_ASM
 
 typedef struct {
@@ -189,7 +189,7 @@ void iSPCH_OrderSentences(UnkWeights* w, unsigned char* out) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_TestMatchParms);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_TestMatchParms);
 
 #ifdef SKIP_ASM
 
@@ -259,9 +259,9 @@ end:
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_SentenceGetChoices);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceGetChoices);
 
-INCLUDE_ASM("spch/spchpick", iSPCH_ChooseSentenceIteratively);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentenceIteratively);
 #ifdef SKIP_ASM
 
 
@@ -331,7 +331,7 @@ int iSPCH_ChooseSentenceIteratively(VoxSentence* r, SentencePickInfo* q, int lim
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_SentenceMakeChoice);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceMakeChoice);
 
 #ifdef SKIP_ASM
 
@@ -399,7 +399,7 @@ end:
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_MakeSampleRequests);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_MakeSampleRequests);
 
 #ifdef SKIP_ASM
 
@@ -477,7 +477,7 @@ int iSPCH_MakeSampleRequests(VoxSentence* r, EventSpec* key, int first) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_InitSentenceChoice);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_InitSentenceChoice);
 #ifdef SKIP_ASM
 
 void iSPCH_InitSentenceChoice(void) {
@@ -502,7 +502,7 @@ void iSPCH_InitSentenceChoice(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_SaveChosenSentence);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_SaveChosenSentence);
 #ifdef SKIP_ASM
 
 
@@ -537,9 +537,9 @@ void iSPCH_SaveChosenSentence(SentencePickInfo* q, int key, int w0, VoxSentence*
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_PlayChosen);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_PlayChosen);
 
-INCLUDE_ASM("spch/spchpick", iSPCH_SentenceIsContextMatch);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceIsContextMatch);
 #ifdef SKIP_ASM
 
 typedef struct {
@@ -591,9 +591,9 @@ int iSPCH_SentenceIsContextMatch(UnkTable* t, VoxSentence* r, unsigned int* mask
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_ChooseSentence);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 
-INCLUDE_ASM("spch/spchpick", SPCH_GetEventDatInfo);
+INCLUDE_ASM("lib/spch/spchpick", SPCH_GetEventDatInfo);
 #ifdef SKIP_ASM
 typedef struct Func003DA3A8Obj {
     /* 0x0 */ char unk0[8];
@@ -607,7 +607,7 @@ void SPCH_GetEventDatInfo(const Func003DA3A8Obj* obj, int* out8, int* out9) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", SPCH_SetPreLoadTicks);
+INCLUDE_ASM("lib/spch/spchpick", SPCH_SetPreLoadTicks);
 #ifdef SKIP_ASM
 
 void SPCH_SetPreLoadTicks(int a) {
@@ -615,7 +615,7 @@ void SPCH_SetPreLoadTicks(int a) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_DecodeWeight);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_DecodeWeight);
 #ifdef SKIP_ASM
 
 int iSPCH_DecodeWeight(unsigned char a) {
@@ -623,7 +623,7 @@ int iSPCH_DecodeWeight(unsigned char a) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_OneChosen);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_OneChosen);
 #ifdef SKIP_ASM
 
 int iSPCH_OneChosen(int a) {
@@ -636,7 +636,7 @@ int iSPCH_OneChosen(int a) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_ChooseSingleSentence);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSingleSentence);
 #ifdef SKIP_ASM
 
 /* D_0045006C is D_0044FFF8.voices[0].data: one 0x60-byte voice per index. */
@@ -670,7 +670,7 @@ int iSPCH_ChooseSingleSentence(unsigned int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_PostMatchParmValue);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_PostMatchParmValue);
 #ifdef SKIP_ASM
 
 void iSPCH_PostMatchParmValue(VoxSentence* r, VoxPhrase* pat, unsigned char* bits) {
@@ -689,7 +689,7 @@ void iSPCH_PostMatchParmValue(VoxSentence* r, VoxPhrase* pat, unsigned char* bit
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_HasMatchParmToPost);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_HasMatchParmToPost);
 #ifdef SKIP_ASM
 
 int iSPCH_HasMatchParmToPost(VoxPhrase* pat) {
@@ -707,7 +707,7 @@ int iSPCH_HasMatchParmToPost(VoxPhrase* pat) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_GetPhraseBank);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_GetPhraseBank);
 #ifdef SKIP_ASM
 
 typedef struct {
@@ -756,7 +756,7 @@ int iSPCH_GetPhraseBank(EventSpec* key, unsigned int* table, UnkSlotRef* out) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_ClearCycleBit);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ClearCycleBit);
 #ifdef SKIP_ASM
 
 void iSPCH_ClearCycleBit(VOXBANKHDR* s, int bit) {
@@ -765,7 +765,7 @@ void iSPCH_ClearCycleBit(VOXBANKHDR* s, int bit) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_TestBit);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_TestBit);
 #ifdef SKIP_ASM
 int iSPCH_TestBit(unsigned char* map, int bit) {
     unsigned char mask = 1 << (bit % 8);
@@ -773,7 +773,7 @@ int iSPCH_TestBit(unsigned char* map, int bit) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_CheckTemplateSample);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_CheckTemplateSample);
 #ifdef SKIP_ASM
 
 
@@ -825,7 +825,7 @@ int iSPCH_CheckTemplateSample(PhrasePickInfo* ref, VOXBANKHDR* s, int col) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_AddSampleToValidPicks);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_AddSampleToValidPicks);
 #ifdef SKIP_ASM
 
 int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int value) {
@@ -840,7 +840,7 @@ int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int value) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_BankHasValidSamples);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_BankHasValidSamples);
 #ifdef SKIP_ASM
 
 int iSPCH_BankHasValidSamples(VoxPhrase* pat, VOXBANKHDR* s, unsigned int* masks) {
@@ -866,7 +866,7 @@ end:
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_ConvertTime);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ConvertTime);
 #ifdef SKIP_ASM
 
 int iSPCH_ConvertTime(int a) {
@@ -879,7 +879,7 @@ int iSPCH_ConvertTime(int a) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_SentenceLength);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceLength);
 #ifdef SKIP_ASM
 
 
@@ -904,7 +904,7 @@ int iSPCH_SentenceLength(VoxSentence* r, SentencePickInfo* q) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_RepeatEvent);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_RepeatEvent);
 #ifdef SKIP_ASM
 
 typedef struct {
@@ -926,7 +926,7 @@ int iSPCH_RepeatEvent(UnkRequest* req, int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_ShortRuleStatus);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ShortRuleStatus);
 #ifdef SKIP_ASM
 typedef struct {
     char pad0[4];
@@ -946,7 +946,7 @@ int iSPCH_ShortRuleStatus(UnkMode* p, int kind) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_InitMatchParmIO);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_InitMatchParmIO);
 #ifdef SKIP_ASM
 
 void iSPCH_InitMatchParmIO(VoxSentence* r) {
@@ -959,7 +959,7 @@ void iSPCH_InitMatchParmIO(VoxSentence* r) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_MatchParmInputsSet);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_MatchParmInputsSet);
 #ifdef SKIP_ASM
 
 int iSPCH_MatchParmInputsSet(VoxSentence* r, VoxPhrase* pat) {
@@ -985,7 +985,7 @@ int iSPCH_MatchParmInputsSet(VoxSentence* r, VoxPhrase* pat) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_RandomizeSentencePicks);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_RandomizeSentencePicks);
 #ifdef SKIP_ASM
 
 
@@ -1008,7 +1008,7 @@ void iSPCH_RandomizeSentencePicks(VoxSentence* r, SentencePickInfo* q) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_IterateChoice);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_IterateChoice);
 #ifdef SKIP_ASM
 
 typedef struct {
@@ -1049,7 +1049,7 @@ int iSPCH_IterateChoice(VoxSentence* r, UnkCounter* c) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_PickPhraseSample);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_PickPhraseSample);
 #ifdef SKIP_ASM
 
 typedef struct {
@@ -1066,7 +1066,7 @@ int iSPCH_PickPhraseSample(UnkRoll* p) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_PostGlobalMatchParms);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_PostGlobalMatchParms);
 #ifdef SKIP_ASM
 
 
@@ -1095,7 +1095,7 @@ void iSPCH_PostGlobalMatchParms(EventSpec* key, SentencePickInfo* q, VoxSentence
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_ConstantRuleSet);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ConstantRuleSet);
 
 #ifdef SKIP_ASM
 
@@ -1138,7 +1138,7 @@ void iSPCH_ConstantRuleSet(int a, void* table, VoxSentence* rec, int first) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_InitSentencePickInfo);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_InitSentencePickInfo);
 #ifdef SKIP_ASM
 
 void iSPCH_InitSentencePickInfo(SentencePickInfo* q) {
@@ -1152,7 +1152,7 @@ void iSPCH_InitSentencePickInfo(SentencePickInfo* q) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchpick", iSPCH_CheckFrequency);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_CheckFrequency);
 #ifdef SKIP_ASM
 
 typedef struct {

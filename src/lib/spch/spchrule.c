@@ -1,7 +1,7 @@
 #include "common.h"
-#include "spch/spchpriv.h"
+#include "lib/spch/spchpriv.h"
 
-INCLUDE_ASM("spch/spchrule", iSPCH_RuleSet);
+INCLUDE_ASM("lib/spch/spchrule", iSPCH_RuleSet);
 #ifdef SKIP_ASM
 
 typedef struct {
@@ -82,7 +82,7 @@ void iSPCH_RuleSet(int a, UnkTripleHead* rec, int which, int* args) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchrule", iSPCH_GetRuleSettings);
+INCLUDE_ASM("lib/spch/spchrule", iSPCH_GetRuleSettings);
 #ifdef SKIP_ASM
 
 typedef struct {
@@ -154,7 +154,7 @@ int iSPCH_GetRuleSettings(int a, UnkRecordHead* rec, int* args, unsigned char* m
 }
 #endif
 
-INCLUDE_ASM("spch/spchrule", func_003DB3B8);
+INCLUDE_ASM("lib/spch/spchrule", func_003DB3B8);
 #ifdef SKIP_ASM
 
 int func_003DB3B8(unsigned char value, unsigned char ignore, EventSpec* key) {
@@ -163,7 +163,7 @@ int func_003DB3B8(unsigned char value, unsigned char ignore, EventSpec* key) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchrule", iSPCH_GetRuleID);
+INCLUDE_ASM("lib/spch/spchrule", iSPCH_GetRuleID);
 #ifdef SKIP_ASM
 typedef struct {
     char pad0[6];
@@ -192,7 +192,7 @@ int iSPCH_GetRuleID(UnkTable* t, unsigned int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchrule", iSPCH_SentenceUsesParm);
+INCLUDE_ASM("lib/spch/spchrule", iSPCH_SentenceUsesParm);
 #ifdef SKIP_ASM
 
 int iSPCH_SentenceUsesParm(VoxSentence* r, int id) {

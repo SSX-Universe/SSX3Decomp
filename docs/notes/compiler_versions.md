@@ -171,7 +171,7 @@ driver's own assembler (`ee-gcc -c`):
 
 So this block was built with SN ee-gcc 2.95.3 build 1.14, the rest of the game and EA's libraries with 1.36.
 
-**Set up (2026-12-05, files 2026-12-06):** the block is EA's speech library (SPCH) and lives in `src/spch/`, one
+**Set up (2026-12-05, files 2026-12-06):** the block is EA's speech library (SPCH) and lives in `src/lib/spch/`, one
 file per library object (see `docs/notes/speech_hdr.md`). configure.py builds the objdiff object of every C unit
 that starts inside `OLD_CC_RANGES` (0x3D6498-0x3DB9D8) with build 1.14 (`tools/cc/eegcc-2.95.3-V1.14`, fetched from
 decomp.me on first configure; rule `cc_ee_as_114`). The rule goes by address, so the files keep the compiler.

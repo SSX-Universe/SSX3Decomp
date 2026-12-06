@@ -1,7 +1,7 @@
 #include "common.h"
-#include "spch/spchpriv.h"
+#include "lib/spch/spchpriv.h"
 
-INCLUDE_ASM("spch/spchrand", iSPCH_EACrandom);
+INCLUDE_ASM("lib/spch/spchrand", iSPCH_EACrandom);
 #ifdef SKIP_ASM
 extern unsigned int D_00450B70[];
 
@@ -33,7 +33,7 @@ unsigned int iSPCH_EACrandom(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchrand", iSPCH_Rand);
+INCLUDE_ASM("lib/spch/spchrand", iSPCH_Rand);
 
 #ifdef SKIP_ASM
 /* 32 history pairs of {value, tag}, as iSPCH_InitRandom declares them. */
@@ -119,7 +119,7 @@ int iSPCH_Rand(int range, int tag) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchrand", iSPCH_InitRandom);
+INCLUDE_ASM("lib/spch/spchrand", iSPCH_InitRandom);
 #ifdef SKIP_ASM
 
 extern unsigned short D_00450B88[32][2];

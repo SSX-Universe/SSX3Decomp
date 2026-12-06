@@ -1,8 +1,8 @@
 #include "common.h"
-#include "spch/spchpriv.h"
+#include "lib/spch/spchpriv.h"
 #include <stdarg.h>
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_FindEvent);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEvent);
 #ifdef SKIP_ASM
 
 unsigned short* iSPCH_FindEvent(EventSpec* key) {
@@ -16,7 +16,7 @@ unsigned short* iSPCH_FindEvent(EventSpec* key) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_InitEventQueue);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitEventQueue);
 #ifdef SKIP_ASM
 
 extern int D_004A4840;   /* gp+0x1750 */
@@ -47,7 +47,7 @@ void iSPCH_InitEventQueue(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_FindEventSlot);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEventSlot);
 #ifdef SKIP_ASM
 
 unsigned int SPCHEXT_gettick(void);
@@ -97,7 +97,7 @@ end:
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_AddEvent);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_AddEvent);
 #ifdef SKIP_ASM
 
 extern int D_004A4840;            /* gp+0x1750 */
@@ -217,7 +217,7 @@ end:
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", SPCH_AddEventV);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_AddEventV);
 #ifdef SKIP_ASM
 
 
@@ -240,7 +240,7 @@ void SPCH_AddEventV(int first, int count, ...) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_ChooseEventSearch);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ChooseEventSearch);
 #ifdef SKIP_ASM
 
 extern int D_004506A0[];
@@ -323,7 +323,7 @@ int iSPCH_ChooseEventSearch(UnkVoiceArg* arg, int slot) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_ChooseEvent);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ChooseEvent);
 #ifdef SKIP_ASM
 
 
@@ -374,7 +374,7 @@ int iSPCH_ChooseEvent(int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", SPCH_ClearEventQueue);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_ClearEventQueue);
 #ifdef SKIP_ASM
 
 void iSPCH_InitInGame(void);
@@ -399,7 +399,7 @@ void SPCH_ClearEventQueue(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_ClearEvent);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ClearEvent);
 #ifdef SKIP_ASM
 
 void iSPCH_ClearEvent(unsigned int index) {
@@ -444,7 +444,7 @@ void iSPCH_ClearEvent(unsigned int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_ClearOldEvents);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ClearOldEvents);
 #ifdef SKIP_ASM
 
 void iSPCH_ClearOldEvents(int index) {
@@ -478,7 +478,7 @@ void iSPCH_ClearOldEvents(int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", SPCH_Choose);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_Choose);
 #ifdef SKIP_ASM
 
 typedef struct {
@@ -529,7 +529,7 @@ end:
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", SPCH_MakeEventSpec);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_MakeEventSpec);
 #ifdef SKIP_ASM
 typedef struct {
     unsigned short c;
@@ -547,7 +547,7 @@ int SPCH_MakeEventSpec(int a, int b, int c) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", func_003D8028);
+INCLUDE_ASM("lib/spch/spchevnt", func_003D8028);
 #ifdef SKIP_ASM
 
 int func_003D8028(int index) {
@@ -555,7 +555,7 @@ int func_003D8028(int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", SPCH_Play);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_Play);
 #ifdef SKIP_ASM
 
 int SPCH_Play(int a) {
@@ -572,7 +572,7 @@ int SPCH_Play(int a) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", SPCH_PlayLastEvent);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_PlayLastEvent);
 #ifdef SKIP_ASM
 
 void SPCH_PlayLastEvent(int index) {
@@ -605,7 +605,7 @@ void SPCH_PlayLastEvent(int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", SPCH_SetFilter);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_SetFilter);
 #ifdef SKIP_ASM
 extern int D_004506A0[];
 
@@ -614,7 +614,7 @@ void SPCH_SetFilter(int value, int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", SPCH_ChooseSpeech);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_ChooseSpeech);
 #ifdef SKIP_ASM
 extern int SPCH_Choose(int value);
 
@@ -623,7 +623,7 @@ int SPCH_ChooseSpeech(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", SPCH_PlaySpeech);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_PlaySpeech);
 #ifdef SKIP_ASM
 
 void SPCH_PlaySpeech(void) {
@@ -639,7 +639,7 @@ void SPCH_PlaySpeech(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_FindEventChannel);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEventChannel);
 #ifdef SKIP_ASM
 
 int iSPCH_FindEventChannel(EventSpec* key, int* value) {
@@ -654,7 +654,7 @@ int iSPCH_FindEventChannel(EventSpec* key, int* value) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_InitEventDat);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitEventDat);
 #ifdef SKIP_ASM
 
 void iSPCH_InitEventDat(void) {
@@ -667,7 +667,7 @@ void iSPCH_InitEventDat(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_GetFilterLength);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_GetFilterLength);
 #ifdef SKIP_ASM
 
 unsigned short iSPCH_GetFilterLength(EventSpec* key) {
@@ -681,7 +681,7 @@ unsigned short iSPCH_GetFilterLength(EventSpec* key) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_GetDatID);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_GetDatID);
 #ifdef SKIP_ASM
 
 int iSPCH_GetDatID(EventSpec* key, int* out) {
@@ -696,7 +696,7 @@ int iSPCH_GetDatID(EventSpec* key, int* out) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_GetGlobalMatchParmsArray);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_GetGlobalMatchParmsArray);
 #ifdef SKIP_ASM
 
 int iSPCH_GetGlobalMatchParmsArray(EventSpec* key, void** out) {
@@ -712,7 +712,7 @@ int iSPCH_GetGlobalMatchParmsArray(EventSpec* key, void** out) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_SearchEventDat);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_SearchEventDat);
 #ifdef SKIP_ASM
 
 unsigned short* iSPCH_SearchEventDat(VoxDat* b, unsigned int id) {
@@ -720,7 +720,7 @@ unsigned short* iSPCH_SearchEventDat(VoxDat* b, unsigned int id) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_FindEventDatInfo);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEventDatInfo);
 #ifdef SKIP_ASM
 
 int iSPCH_FindEventDatInfo(EventSpec* key, UnkBankEntry** out) {
@@ -728,7 +728,7 @@ int iSPCH_FindEventDatInfo(EventSpec* key, UnkBankEntry** out) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_CheckLastEventIndex);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_CheckLastEventIndex);
 #ifdef SKIP_ASM
 
 int iSPCH_CheckLastEventIndex(int index) {
@@ -741,7 +741,7 @@ int iSPCH_CheckLastEventIndex(int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_InitFollowData);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitFollowData);
 #ifdef SKIP_ASM
 typedef struct Func003D8530Obj {
     /* 0x0 */ int unk0;
@@ -754,7 +754,7 @@ void iSPCH_InitFollowData(Func003D8530Obj* obj) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", iSPCH_EventInFollowGroup);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_EventInFollowGroup);
 #ifdef SKIP_ASM
 typedef struct {
     int count;
@@ -775,4 +775,4 @@ int iSPCH_EventInFollowGroup(unsigned short id, UnkIdList* list) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchevnt", func_003D8598);
+INCLUDE_ASM("lib/spch/spchevnt", func_003D8598);

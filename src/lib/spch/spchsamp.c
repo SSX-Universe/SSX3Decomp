@@ -1,7 +1,7 @@
 #include "common.h"
-#include "spch/spchpriv.h"
+#include "lib/spch/spchpriv.h"
 
-INCLUDE_ASM("spch/spchsamp", iSPCH_GetSampleSizeData);
+INCLUDE_ASM("lib/spch/spchsamp", iSPCH_GetSampleSizeData);
 #ifdef SKIP_ASM
 
 
@@ -64,7 +64,7 @@ int iSPCH_GetSampleSizeData(VOXBANKHDR* s, int index, UnkSpan* out) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchsamp", func_003DB978);
+INCLUDE_ASM("lib/spch/spchsamp", func_003DB978);
 #ifdef SKIP_ASM
 typedef struct Func003DB978Obj {
     /* 0x0 */ int unk0;
@@ -87,7 +87,7 @@ void func_003DB978(Func003DB978Obj* obj) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchsamp", SPCHEXT_gettick);
+INCLUDE_ASM("lib/spch/spchsamp", SPCHEXT_gettick);
 #ifdef SKIP_ASM
 
 unsigned int SPCHEXT_gettick(void) {

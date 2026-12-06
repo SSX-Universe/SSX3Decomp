@@ -1,7 +1,7 @@
 #include "common.h"
-#include "spch/spchpriv.h"
+#include "lib/spch/spchpriv.h"
 
-INCLUDE_ASM("spch/spchbank", SPCH_AddBank);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_AddBank);
 #ifdef SKIP_ASM
 
 int SPCH_AddBank(VOXBANKHDR* s) {
@@ -66,7 +66,7 @@ end:
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", SPCH_ReinitBanks);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_ReinitBanks);
 #ifdef SKIP_ASM
 
 void SPCH_ReinitBanks(int a) {
@@ -88,14 +88,14 @@ void SPCH_ReinitBanks(int a) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", SPCH_GetBankPtrMemSize);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_GetBankPtrMemSize);
 #ifdef SKIP_ASM
 int SPCH_GetBankPtrMemSize(int count) {
     return count * 4;
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", SPCH_InitBankMem);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_InitBankMem);
 #ifdef SKIP_ASM
 
 void SPCH_InitBankMem(int count, VOXBANKHDR** table) {
@@ -111,7 +111,7 @@ void SPCH_InitBankMem(int count, VOXBANKHDR** table) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", SPCH_FreeBank);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_FreeBank);
 #ifdef SKIP_ASM
 
 void SPCH_FreeBank(int index) {
@@ -121,7 +121,7 @@ void SPCH_FreeBank(int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", SPCH_GetBankPtr);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_GetBankPtr);
 #ifdef SKIP_ASM
 
 VOXBANKHDR* SPCH_GetBankPtr(int index) {
@@ -134,7 +134,7 @@ VOXBANKHDR* SPCH_GetBankPtr(int index) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", iSPCH_TestSubBankBounds);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_TestSubBankBounds);
 #ifdef SKIP_ASM
 
 int iSPCH_TestSubBankBounds(int index, unsigned int value) {
@@ -150,7 +150,7 @@ int iSPCH_TestSubBankBounds(int index, unsigned int value) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", iSPCH_DisposeBanks);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_DisposeBanks);
 #ifdef SKIP_ASM
 
 void iSPCH_DisposeBanks(void) {
@@ -159,7 +159,7 @@ void iSPCH_DisposeBanks(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", iSPCH_InitBanks);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_InitBanks);
 #ifdef SKIP_ASM
 
 void iSPCH_InitBanks(void) {
@@ -168,7 +168,7 @@ void iSPCH_InitBanks(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", iSPCH_FindBank);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_FindBank);
 #ifdef SKIP_ASM
 
 int iSPCH_FindBank(unsigned short id) {
@@ -185,7 +185,7 @@ int iSPCH_FindBank(unsigned short id) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", iSPCH_FindSubBank);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_FindSubBank);
 #ifdef SKIP_ASM
 
 int iSPCH_FindSubBank(unsigned short id, unsigned short subId) {
@@ -202,7 +202,7 @@ int iSPCH_FindSubBank(unsigned short id, unsigned short subId) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", iSPCHBank_GetSampleTimeInQueue);
+INCLUDE_ASM("lib/spch/spchbank", iSPCHBank_GetSampleTimeInQueue);
 #ifdef SKIP_ASM
 
 int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* slot, int value) {
@@ -241,7 +241,7 @@ int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* slot, int value) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", iSPCHBank_AddToQueue);
+INCLUDE_ASM("lib/spch/spchbank", iSPCHBank_AddToQueue);
 #ifdef SKIP_ASM
 
 void iSPCHBank_AddToQueue(VOXBANKHDR* slot, int value) {
@@ -270,7 +270,7 @@ void iSPCHBank_AddToQueue(VOXBANKHDR* slot, int value) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", iSPCH_SetCycleBits);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_SetCycleBits);
 #ifdef SKIP_ASM
 
 void iSPCH_SetCycleBits(VOXBANKHDR* slot) {
@@ -304,7 +304,7 @@ void iSPCH_SetCycleBits(VOXBANKHDR* slot) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", iSPCH_ClearCycleBits);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_ClearCycleBits);
 #ifdef SKIP_ASM
 
 void iSPCH_ClearCycleBits(VOXBANKHDR* slot) {
@@ -321,7 +321,7 @@ void iSPCH_ClearCycleBits(VOXBANKHDR* slot) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchbank", iSPCH_FindInsertPosition);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_FindInsertPosition);
 #ifdef SKIP_ASM
 
 int iSPCH_FindInsertPosition(void) {

@@ -1,7 +1,7 @@
 #include "common.h"
-#include "spch/spchpriv.h"
+#include "lib/spch/spchpriv.h"
 
-INCLUDE_ASM("spch/spchinit", SPCH_GetExtVecs);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_GetExtVecs);
 #ifdef SKIP_ASM
 extern int D_0044FFA8[];
 
@@ -10,7 +10,7 @@ void* SPCH_GetExtVecs(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchinit", SPCH_GetSampleDataRate);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_GetSampleDataRate);
 #ifdef SKIP_ASM
 int SPCH_GetSampleDataRate(int width, int height, unsigned int mode) {
     int size = (width * height) / 8;
@@ -29,7 +29,7 @@ int SPCH_GetSampleDataRate(int width, int height, unsigned int mode) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchinit", SPCH_Deinit);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_Deinit);
 #ifdef SKIP_ASM
 
 void SPCH_Deinit(void) {
@@ -44,7 +44,7 @@ void SPCH_Deinit(void) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchinit", SPCH_Init);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_Init);
 #ifdef SKIP_ASM
 
 extern int D_004506A0[];
@@ -80,7 +80,7 @@ int SPCH_Init(int a, int b, int c) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchinit", SPCH_InitRuleCallbacks);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_InitRuleCallbacks);
 #ifdef SKIP_ASM
 
 void SPCH_InitRuleCallbacks(int a, int b) {
@@ -91,7 +91,7 @@ void SPCH_InitRuleCallbacks(int a, int b) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchinit", SPCH_InitReparmCallback);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_InitReparmCallback);
 #ifdef SKIP_ASM
 
 void SPCH_InitReparmCallback(int a) {
@@ -101,7 +101,7 @@ void SPCH_InitReparmCallback(int a) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchinit", SPCH_InitEventRuleCallback);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_InitEventRuleCallback);
 #ifdef SKIP_ASM
 
 void SPCH_InitEventRuleCallback(int a) {
@@ -111,7 +111,7 @@ void SPCH_InitEventRuleCallback(int a) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchinit", iSPCH_InitInGame);
+INCLUDE_ASM("lib/spch/spchinit", iSPCH_InitInGame);
 #ifdef SKIP_ASM
 
 void iSPCH_InitInGame(void) {

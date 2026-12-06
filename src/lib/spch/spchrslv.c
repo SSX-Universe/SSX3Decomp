@@ -1,7 +1,7 @@
 #include "common.h"
-#include "spch/spchpriv.h"
+#include "lib/spch/spchpriv.h"
 
-INCLUDE_ASM("spch/spchrslv", iSPCH_BindData);
+INCLUDE_ASM("lib/spch/spchrslv", iSPCH_BindData);
 #ifdef SKIP_ASM
 
 void SPCH_GetEventDatInfo(VoxDat* bank, int* b8, int* b9);
@@ -50,7 +50,7 @@ end:
 }
 #endif
 
-INCLUDE_ASM("spch/spchrslv", SPCH_ClearMatchParmSettings);
+INCLUDE_ASM("lib/spch/spchrslv", SPCH_ClearMatchParmSettings);
 #ifdef SKIP_ASM
 
 void SPCH_ClearMatchParmSettings(unsigned long key) {
@@ -69,7 +69,7 @@ void SPCH_ClearMatchParmSettings(unsigned long key) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchrslv", SPCH_AddEventDB);
+INCLUDE_ASM("lib/spch/spchrslv", SPCH_AddEventDB);
 #ifdef SKIP_ASM
 
 int SPCH_AddEventDB(int a, unsigned int b) {
@@ -82,7 +82,7 @@ int SPCH_AddEventDB(int a, unsigned int b) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchrslv", SPCH_RemoveEventDB);
+INCLUDE_ASM("lib/spch/spchrslv", SPCH_RemoveEventDB);
 #ifdef SKIP_ASM
 
 int SPCH_RemoveEventDB(int key, int value) {
@@ -101,7 +101,7 @@ int SPCH_RemoveEventDB(int key, int value) {
 }
 #endif
 
-INCLUDE_ASM("spch/spchrslv", SPCH_ResolveData);
+INCLUDE_ASM("lib/spch/spchrslv", SPCH_ResolveData);
 #ifdef SKIP_ASM
 
 int SPCH_ResolveData(int a) {
