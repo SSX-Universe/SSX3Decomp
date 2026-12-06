@@ -2234,7 +2234,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         popup->info.setReceivePrevCommand(false);
         func_001A9BC0(popup);
         int room = -1;
-        D_004A3028->func_0025D800(reinterpret_cast<const char*>(room), 0);
+        D_004A3028->func_0025D800(room, 0);
         break;
     }
     case 8:

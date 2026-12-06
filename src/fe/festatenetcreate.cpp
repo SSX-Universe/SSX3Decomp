@@ -2472,7 +2472,7 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         }
         if (list && reinterpret_cast<int>(list->getCurrentEntryData()) != -1) {
-            func_001BD460(reinterpret_cast<const char*>(list->getCurrentEntryData()), 0);
+            func_001BD460(reinterpret_cast<int>(list->getCurrentEntryData()), 0);
         }
         break;
     }
@@ -2514,9 +2514,9 @@ void cFEStateLobbyMenu::func_001BD428()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BD460__17cFEStateLobbyMenuPCcT1);
+INCLUDE_ASM("fe/festatenetcreate", func_001BD460__17cFEStateLobbyMenuiPCc);
 #ifdef SKIP_ASM
-void cFEStateLobbyMenu::func_001BD460(const char* room, const char* password)
+void cFEStateLobbyMenu::func_001BD460(int room, const char* password)
 {
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(0);
@@ -2861,7 +2861,7 @@ void cFEStateLobbyMenu::func_001BE0A8()
     }
     for (int i = 0; i < numRooms; i++) {
         // The argument is the room's index; the declared parameter type is a guess.
-        name = lobby->func_0025F150(reinterpret_cast<const char*>(i));
+        name = lobby->func_0025F150(i);
         int dot = name.find('.', 0);
         channel = name.left(dot);
         int last = name.length() - 1;

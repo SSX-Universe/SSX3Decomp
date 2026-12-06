@@ -4,6 +4,7 @@
 #include "common.h"
 #include "dirtysock/lobbyapi.h"
 #include "dirtysock/displist.h"
+#include "netgameutil.h"
 #include "bx/bxstring.h"
 #include "bx/bxlist.h"
 #include "bx/bxvector.h"
@@ -231,6 +232,14 @@ struct tUnknownRoomPlayer {
     /* 0x14 */ char Unknown14[0xC];
 };
 
+// A room record of the lobby's room list (no source name).
+struct tUnknownRoom {
+    /* 0x00 */ char Unknown00[0xA];
+    /* 0x0A */ short Flags; // bit 0: locked
+    /* 0x0C */ char Unknown0C[0x10];
+    /* 0x1C */ char Name[1];
+};
+
 // An entry of the current list of the lobby manager, as the results screen reads it (no source name).
 struct tUnknownListEntry {
     /* 0x00 */ int Unknown00;
@@ -258,7 +267,7 @@ public:
     void func_0025AB40(const char* player, const char* text); // unnamed; takes a chat line
     void func_0025FB80(const char* player, const char* reply); // unnamed; answers a private message ("ignore", "abortChal", "badversion")
     ~LobbyMan(); // calls func_0025B800
-    void func_0025DD08(const char* player, int unknown); // unnamed
+    void func_0025DD08(const char* player, int address); // unnamed; pings the player
     void func_0025DF00(const char* player); // unnamed; reports the player
     void func_0025E348(int unknown);
     void func_0025E0C8(int unknown); // unnamed; the news screen calls it with 1
@@ -295,11 +304,13 @@ public:
     void func_0025F4C0(const char* player, int controller); // unnamed; sends the challenge
     void func_0025FB58(const char* player, int unknown); // unnamed
     void func_0025FC28(const char* player); // unnamed
-    void func_0025D770(int player); // unnamed
+    void func_0025D770(int room); // unnamed; asks about the room at index ('peek'; -1 sends an empty name)
     bool func_0025F180(int room); // unnamed; true for a locked room
-    void func_0025D800(const char* room, const char* password); // unnamed; joins a room
+    void func_0025D800(int room, const char* password); // unnamed; joins the room at index (-1: an empty name)
     void func_0025D860(const char* room, const char* password); // unnamed; joins a room
-    const char* func_0025F150(const char* room); // unnamed
+    const char* func_0025F150(int room); // unnamed; the name of the room at index
+    void func_0025CD50(const char* persona); // unnamed
+    void func_0025A8B0(); // unnamed
     void func_0025AA98(); // unnamed; called while LobbyApi is set
     void func_0025F740(int event); // unnamed; in state 0x19 sends 'chal' with PERS=* and goes to state 1; posts event when nonzero
     int func_0025F120(); // unnamed; the number of rooms
@@ -368,8 +379,8 @@ public:
     /* 0x50 */ int Unknown50; // the persona func_0025D428 logs in with (an index into Unknown70)
     /* 0x54 */ LobbyApiRefT* LobbyApi;
     /* 0x58 */ HostentT* Unknown58; // the lookup of the lobby server's name (UnknownE8)
-    /* 0x5C */ int Unknown5C;
-    /* 0x60 */ int Unknown60;
+    /* 0x5C */ DispListT* Unknown5C; // the rooms
+    /* 0x60 */ DispListT* Unknown60; // the players shown in the room
     /* 0x64 */ int Unknown64;
     /* 0x68 */ char Unknown68[0x4];
     /* 0x6C */ int Unknown6C; // the number of personas
@@ -396,7 +407,7 @@ public:
     /* 0xE8 */ cBXString UnknownE8;
     // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
     /* 0xEC */ list<online::Event*, BXAllocator<online::Event*> > mEvents;
-    /* 0xF4 */ int UnknownF4;
+    /* 0xF4 */ NetGameUtilRefT* UnknownF4; // made once the persona is known; advertises it (func_0025A650)
     /* 0xF8 */ int UnknownF8; // the rank list in use: the index into the three arrays below, sent as INDEX and SEQN
     /* 0xFC */ int UnknownFC;
     /* 0x100 */ int Unknown100;

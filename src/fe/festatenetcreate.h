@@ -205,7 +205,7 @@ public:
 
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001BD428(); // joins the room with the password typed in the keyboard popup
-    void func_001BD460(const char* room, const char* password); // joins a room
+    void func_001BD460(int room, const char* password); // joins the room at index
     void func_001BD540(const char* room, const char* password); // joins a room, keeping the name as given
     void func_001BD610(const char* name, const char* unknown, const char* password); // creates a room
     void func_001BD848(int event, void* data);

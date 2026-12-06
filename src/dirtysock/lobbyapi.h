@@ -29,6 +29,14 @@ int LobbyApiConnect(LobbyApiRefT* ref, unsigned int address, int port, LobbyApiC
 // Makes one of the lobby's lists with a callback for its updates (LobbyMan passes kind 4 for a rank list);
 // returns a handle.
 int LobbyApiListAlloc(LobbyApiRefT* ref, int kind, LobbyApiCallbackT callback, void* userData);
+// Closes the connection to the lobby server.
+void LobbyApiDisconnect(LobbyApiRefT* ref);
+void LobbyApiDestroy(LobbyApiRefT* ref);
+// Pings a player at an address; the callback gets the result after at most timeout milliseconds.
+int LobbyApiPing(LobbyApiRefT* ref, const char* name, unsigned int address, int timeout, LobbyApiCallbackT callback,
+                 void* userData);
+// Unnamed: the lobby's text for a four-letter tag ('pers' is the persona name).
+const char* func_003E8A70(LobbyApiRefT* ref, int tag);
 // Prints a lobby message (the debug output is compiled out).
 void LobbyApiDebug(LobbyApiRefT* ref, LobbyApiMsgT* msg);
 

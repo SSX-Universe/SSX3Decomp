@@ -334,22 +334,78 @@ void LobbyMan::onplaymsg(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025A650__8LobbyMan);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025A650()
+{
+    if (Unknown0C && UnknownF4 == 0) {
+        if (func_003E8A70(LobbyApi, 'pers') && *func_003E8A70(LobbyApi, 'pers')) {
+            UnknownF4 = NetGameUtilCreate();
+            if (UnknownF4) {
+                func_003E7120(UnknownF4, "SSX-PS2-2004", func_003E8A70(LobbyApi, 'pers'));
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025A6F8__8LobbyMan);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025A6F8()
+{
+    if (UnknownF4) {
+        NetGameUtilDestroy(UnknownF4);
+        UnknownF4 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025A730__8LobbyManPCcUi);
+#ifdef SKIP_ASM
+unsigned int LobbyMan::func_0025A730(const char* player, unsigned int address)
+{
+    if (UnknownF4) {
+        unsigned int found = func_003E7218(UnknownF4, "SSX-PS2-2004", player);
+        if (found) {
+            address = found;
+        }
+    }
+    return address;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025A778);
 
 INCLUDE_ASM("online/lobbyman", func_0025A850);
 
-INCLUDE_ASM("online/lobbyman", func_0025A8B0);
+INCLUDE_ASM("online/lobbyman", func_0025A8B0__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025A948__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025AA98__8LobbyMan);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025AA98()
+{
+    func_0025A8B0();
+    if (LobbyApi) {
+        LobbyApiDisconnect(LobbyApi);
+        LobbyApiDestroy(LobbyApi);
+        LobbyApi = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025AAE0__8LobbyManPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025AAE0(const char* message)
+{
+    char request[0x200];
+    if (Unknown00) {
+        request[0] = 0;
+        func_00259288(request, sizeof(request), "TEXT", message);
+        LobbyApiRequestCB(LobbyApi, 'mesg', request, 0, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025AB40__8LobbyManPCcT1);
 
@@ -366,6 +422,12 @@ void LobbyMan::func_0025B608(int state, int tag, const char* request, LobbyApiCa
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025B650__8LobbyMan);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025B650()
+{
+    D_004A3028 = new ("LobbyMan", 0x20000000, 0) LobbyMan;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025B688__8LobbyMan);
 
@@ -679,8 +741,14 @@ void LobbyMan::onauthentication(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025CD28__8LobbyMani);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025CD28(int persona)
+{
+    func_0025CD50(Unknown70[persona]);
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_0025CD50);
+INCLUDE_ASM("online/lobbyman", func_0025CD50__8LobbyManPCc);
 
 INCLUDE_ASM("online/lobbyman", onpersonaselected__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -802,8 +870,25 @@ void LobbyMan::onroomlistupdate(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025D770__8LobbyMani);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025D770(int room)
+{
+    char request[0x100];
+    if (Unknown00) {
+        request[0] = 0;
+        TagFieldSetString(request, sizeof(request), "NAME", room != -1 ? func_0025F150(room) : "");
+        LobbyApiRequestCB(LobbyApi, 'peek', request, 0, 0);
+    }
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_0025D800__8LobbyManPCcT1);
+INCLUDE_ASM("online/lobbyman", func_0025D800__8LobbyManiPCc);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025D800(int room, const char* password)
+{
+    func_0025D860(room != -1 ? func_0025F150(room) : "", password);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025D860__8LobbyManPCcT1);
 
@@ -827,6 +912,19 @@ void LobbyMan::onRoomCreated(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025DA90__8LobbyMan);
+#ifdef SKIP_ASM
+const char* LobbyMan::func_0025DA90()
+{
+    if (LobbyApi == 0) {
+        return 0;
+    }
+    const char* name = Unknown84;
+    if (name && *name) {
+        return name;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025DAC0__8LobbyManPCcN21);
 
@@ -850,6 +948,15 @@ void LobbyMan::onPingReceived(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025DD08__8LobbyManPCci);
+#ifdef SKIP_ASM
+void LobbyMan::func_0025DD08(const char* player, int address)
+{
+    if (Unknown00) {
+        LobbyApiPing(LobbyApi, player, func_0025A730(player, address), 5000,
+                     LobbyFunctor<&LobbyMan::onAbuseReportReceived>::invoke, this);
+    }
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025DD68);
 
@@ -1094,12 +1201,49 @@ void LobbyMan::onresultsreportresponse(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F120__8LobbyMan);
+#ifdef SKIP_ASM
+int LobbyMan::func_0025F120()
+{
+    if (Unknown00 == 0) {
+        return 0;
+    }
+    return DispListShown(Unknown5C);
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_0025F150__8LobbyManPCc);
+INCLUDE_ASM("online/lobbyman", func_0025F150__8LobbyMani);
+#ifdef SKIP_ASM
+const char* LobbyMan::func_0025F150(int room)
+{
+    if (Unknown00 == 0) {
+        return 0;
+    }
+    return static_cast<tUnknownRoom*>(DispListIndex(Unknown5C, room))->Name;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F180__8LobbyMani);
+#ifdef SKIP_ASM
+bool LobbyMan::func_0025F180(int room)
+{
+    if (Unknown00 == 0) {
+        return false;
+    }
+    int flags = static_cast<tUnknownRoom*>(DispListIndex(Unknown5C, room))->Flags;
+    return flags & 1;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F1B0__8LobbyMan);
+#ifdef SKIP_ASM
+int LobbyMan::func_0025F1B0()
+{
+    if (Unknown00 == 0) {
+        return 0;
+    }
+    return DispListShown(Unknown60);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025F1E0__8LobbyManiPi);
 

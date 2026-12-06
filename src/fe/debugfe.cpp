@@ -1276,8 +1276,8 @@ void cDebugLobbyScreen::func_0017D6F0(online::Event* event)
     case 0xDA:
         if (SSXApp->Unknown74) {
             for (int i = 0; i < D_004A3028->func_0025F120(); i++) {
-                if (strcmp(D_004A3028->func_0025F150(reinterpret_cast<const char*>(i)), "A.West") == 0) {
-                    D_004A3028->func_0025D800(reinterpret_cast<const char*>(i), 0);
+                if (strcmp(D_004A3028->func_0025F150(i), "A.West") == 0) {
+                    D_004A3028->func_0025D800(i, 0);
                     Unknown0004 = 0xB;
                 }
             }
@@ -1468,7 +1468,7 @@ void cDebugLobbyScreen::func_0017DB18()
         case 12:
             if (!MenuSys.MenuDepth) {
                 int room = -1; // the argument is a room index (-1: the default room); see lobbyman.h
-                D_004A3028->func_0025D800(reinterpret_cast<const char*>(room), 0);
+                D_004A3028->func_0025D800(room, 0);
                 Unknown0004 = 0xB;
             } else {
                 mRoomMenu.updateusers(D_004A3028);
@@ -1630,7 +1630,7 @@ void cDebugLobbyScreen::func_0017E2F8(const char* room)
         menus->popMenu();
     }
     Unknown0004 = 11;
-    D_004A3028->func_0025D800(room, 0);
+    D_004A3028->func_0025D800(reinterpret_cast<int>(room), 0);
 }
 #endif
 

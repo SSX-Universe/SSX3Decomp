@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,363 | 68.60% |
+| Matching | 10,378 | 68.70% |
 | Partial | 344 | 2.28% |
-| Not started | 4,399 | 29.12% |
+| Not started | 4,384 | 29.02% |
 | **Total** | **15,106** | |
 
-Code matched: 1,912,376 of 3,333,236 bytes (57.37%).
+Code matched: 1,913,512 of 3,333,236 bytes (57.41%).
 
 ## Per-file summary
 
@@ -30,11 +30,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetcreate` | 130 | 4 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
+| `online/lobbyman` | 114 | 6 | 92 | 212 |
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
 | `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
 | `sound/ssxSFX` | 99 | 7 | 14 | 120 |
-| `online/lobbyman` | 99 | 6 | 107 | 212 |
 | `ai/rider` | 95 | 8 | 3 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
@@ -29095,7 +29095,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateLobbyMenu::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.79% | 624 |
 | `cFEStateLobbyMenu::func_001BD540(char const *, char const *)` | Matching | 99.77% | 208 |
 | `cFEStateCreateStep2::onCreateScreen` | Matching | 99.76% | 184 |
-| `cFEStateLobbyMenu::func_001BD460(char const *, char const *)` | Matching | 99.75% | 224 |
+| `cFEStateLobbyMenu::func_001BD460(int, char const *)` | Matching | 99.75% | 224 |
 | `cFEStateCreateStep2::func_001BADE8(cUIState *, unsigned int)` | Matching | 99.70% | 240 |
 | `cFEStateCreateDuplicate::func_001BC728(cUIState *, unsigned int)` | Matching | 99.70% | 240 |
 | `cFEStateCreateStep2::func_001BA9F8(int)` | Matching | 99.69% | 144 |
@@ -32535,11 +32535,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-99 matching, 6 partial, 107 not started (212 total)
+114 matching, 6 partial, 92 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00259390()` | Matching | 100.00% | 8 |
+| `LobbyMan::func_0025A6F8` | Matching | 100.00% | 56 |
+| `LobbyMan::func_0025DA90` | Matching | 100.00% | 48 |
+| `LobbyMan::func_0025F120` | Matching | 100.00% | 48 |
+| `LobbyMan::func_0025F180(int)` | Matching | 100.00% | 48 |
+| `LobbyMan::func_0025F1B0` | Matching | 100.00% | 48 |
 | `func_0025FC20()` | Matching | 100.00% | 8 |
 | `BuddyMan::func_00261058` | Matching | 100.00% | 24 |
 | `BuddyMan::func_002613C8` | Matching | 100.00% | 64 |
@@ -32567,10 +32572,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::func_00262EC0(int)` | Matching | 99.99% | 344 |
 | `BuddyMan::func_00261530` | Matching | 99.97% | 152 |
 | `LobbyMan::~LobbyMan(void)` | Partial | 99.92% | 640 |
+| `LobbyMan::func_0025A650` | Matching | 99.76% | 168 |
 | `LobbyMan::func_0025F4C0(char const *, int)` | Matching | 99.76% | 360 |
 | `BuddyMan::onconnect(BuddyApiMsgT *)` | Matching | 99.71% | 424 |
 | `BuddyMan::func_002610D0` | Matching | 99.68% | 376 |
 | `BuddyMan::func_00261CD0(char const *, char const *, char const *)` | Matching | 99.59% | 552 |
+| `LobbyMan::func_0025AAE0(char const *)` | Matching | 99.58% | 96 |
 | `LobbyMan::func_0025F628(int, int)` | Matching | 99.57% | 280 |
 | `BuddyMan::func_00262AF0(char const *, int, int, int, bool, bool, bool, int, bool, char const *, int, int, int, int)` | Matching | 99.57% | 816 |
 | `LobbyMan::func_0025B6D8(int)` | Matching | 99.51% | 296 |
@@ -32589,6 +32596,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::onaccountedited(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onlostaccountrequestsent(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
 | `LobbyMan::onlostpasswordrequestsent(LobbyApiMsgT *)` | Matching | 99.24% | 288 |
+| `LobbyMan::func_0025B650` | Matching | 99.21% | 56 |
 | `BuddyMan::func_00261EF8(char const *, int, int *)` | Matching | 99.17% | 480 |
 | `LobbyMan::onRanklistRetrieved(LobbyApiMsgT *)` | Matching | 99.04% | 528 |
 | `LobbyMan::func_0025B9C8(tUnknownNetAccount *)` | Matching | 98.94% | 640 |
@@ -32624,20 +32632,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::onBuddyDelete(BuddyApiMsgT *)` | Matching | 97.02% | 176 |
 | `BuddyMan::func_002633F8(int)` | Matching | 96.84% | 152 |
 | `BuddyMan::func_00260F80` | Matching | 96.71% | 136 |
+| `LobbyMan::func_0025D770(int)` | Matching | 96.67% | 144 |
 | `BuddyMan::func_002628C0(int)` | Matching | 96.67% | 120 |
 | `BuddyMan::func_00262A38(char const *)` | Matching | 96.67% | 120 |
 | `BuddyMan::func_00262280` | Matching | 96.43% | 112 |
 | `BuddyMan::func_002622F0` | Matching | 96.43% | 112 |
 | `LobbyMan::onauthentication(LobbyApiMsgT *)` | Partial | 96.10% | 1152 |
+| `LobbyMan::func_0025DD08(char const *, int)` | Matching | 95.83% | 96 |
 | `BuddyMan::func_00261070` | Matching | 95.83% | 96 |
 | `BuddyMan::func_00261408` | Matching | 95.45% | 88 |
 | `BuddyMan::func_002625C8(int)` | Matching | 95.45% | 88 |
+| `LobbyMan::func_0025D800(int, char const *)` | Matching | 95.42% | 96 |
 | `BuddyMan::func_00261490` | Matching | 95.00% | 80 |
 | `BuddyMan::func_00261008` | Matching | 94.70% | 80 |
+| `LobbyMan::func_0025AA98` | Matching | 94.44% | 72 |
 | `LobbyMan::func_0025B608(int, int, char const *, void (*)(LobbyApiRefT *, LobbyApiMsgT *, void *), float)` | Matching | 94.44% | 72 |
 | `LobbyMan::func_0025B800` | Matching | 94.44% | 72 |
 | `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Partial | 94.09% | 176 |
+| `LobbyMan::func_0025A730(char const *, unsigned int)` | Matching | 93.89% | 72 |
 | `BuddyMan::func_00262400(int)` | Matching | 92.86% | 56 |
+| `LobbyMan::func_0025F150(int)` | Matching | 91.67% | 48 |
+| `LobbyMan::func_0025CD28(int)` | Matching | 90.00% | 40 |
 | `LobbyMan::onincomingmsg(LobbyApiMsgT *)` | Matching | 87.50% | 32 |
 | `BuddyMan::func_00261460` | Partial | 86.67% | 48 |
 | `BuddyMan::func_00262938` | Matching | 83.33% | 24 |
