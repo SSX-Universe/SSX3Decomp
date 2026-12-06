@@ -21,7 +21,7 @@ INCLUDE_ASM("main/gamemodehandler", purge__16cGameModeHandler);
 // Resets the game mode manager's event state.
 void cGameModeHandler::purge()
 {
-    cGameModeMan* manager = D_004A2C70;
+    cGameModeMan* manager = cGameModeHandler::pManager;
     manager->Unknown84 = 1;
     manager->iCurrModeHandler = -1;
     manager->iLocation = -1;
@@ -41,7 +41,7 @@ void cGameModeHandler::purge()
     manager->Unknown90 = 0;
     manager->Unknown94 = 0;
     memset(manager->iCharacters, 0, sizeof(manager->iCharacters));
-    memset(D_004A2C70->iCheatCharacters, 0, sizeof(D_004A2C70->iCheatCharacters));
+    memset(cGameModeHandler::pManager->iCheatCharacters, 0, sizeof(cGameModeHandler::pManager->iCheatCharacters));
     unknownSlot5();
 }
 #endif
@@ -60,7 +60,7 @@ INCLUDE_ASM("main/gamemodehandler", riderCheckpointHit__19cGMFreestyleHandlerii)
 // run out. The PSP reads the AI tick first too (and asserts it is not negative).
 bool cGMFreestyleHandler::riderCheckpointHit(int aiIndex, int checkpoint)
 {
-    cGameModeMan* gm = D_004A2C70;
+    cGameModeMan* gm = cGameModeHandler::pManager;
     if (gm->iCurrentGameEvent == 1) {
         int tick = SSXApp->getGame()->getAI()->getAITick();
         gm->uiTimeLimit += checkpoint * 60;
@@ -82,7 +82,7 @@ INCLUDE_ASM("main/gamemodehandler", getHeatScore__19cGMFreestyleHandlerii);
 // Heats that haven't been run yet score 0.
 int cGMFreestyleHandler::getHeatScore(int aiIndex, int heat)
 {
-    if (D_004A2C70->iHeatNum < heat) {
+    if (cGameModeHandler::pManager->iHeatNum < heat) {
         return 0;
     }
     return uiScore[heat][aiIndex];
@@ -111,29 +111,29 @@ void cGMMPSlopeHandler::init()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
-    D_004A2C70->bIsEventDone = false;
-    D_004A2C70->Unknown84 = 0;
-    D_004A2C70->Unknown94 = 0;
-    D_004A2C70->Unknown90 = 0;
-    D_004A2C70->bAreResultsLocked = false;
-    D_004A2C70->iNumberAI = 0;
-    D_004A2C70->iSimAI = 0;
-    D_004A2C70->bIsLastHeat = true;
-    D_004A2C70->iLocation = -1;
-    D_004A2C70->iNextLocation = -1;
-    D_004A2C70->iHeatNum = 3;
-    D_004A2C70->iNextHeat = 3;
-    D_004A2C70->iRestoreHeat = 3;
-    D_004A2C70->bIsTimedEvent = true;
-    D_004A2C70->uiTimeLimit = race->getTimeLimit(3) * 60;
-    D_004A2C70->uiPointTarget = 0;
-    D_004A2C70->bHasPointTarget = false;
-    memset(D_004A2C70->iCharacters, -1, sizeof(D_004A2C70->iCharacters));
+    cGameModeHandler::pManager->bIsEventDone = false;
+    cGameModeHandler::pManager->Unknown84 = 0;
+    cGameModeHandler::pManager->Unknown94 = 0;
+    cGameModeHandler::pManager->Unknown90 = 0;
+    cGameModeHandler::pManager->bAreResultsLocked = false;
+    cGameModeHandler::pManager->iNumberAI = 0;
+    cGameModeHandler::pManager->iSimAI = 0;
+    cGameModeHandler::pManager->bIsLastHeat = true;
+    cGameModeHandler::pManager->iLocation = -1;
+    cGameModeHandler::pManager->iNextLocation = -1;
+    cGameModeHandler::pManager->iHeatNum = 3;
+    cGameModeHandler::pManager->iNextHeat = 3;
+    cGameModeHandler::pManager->iRestoreHeat = 3;
+    cGameModeHandler::pManager->bIsTimedEvent = true;
+    cGameModeHandler::pManager->uiTimeLimit = race->getTimeLimit(3) * 60;
+    cGameModeHandler::pManager->uiPointTarget = 0;
+    cGameModeHandler::pManager->bHasPointTarget = false;
+    memset(cGameModeHandler::pManager->iCharacters, -1, sizeof(cGameModeHandler::pManager->iCharacters));
     cleanRiderRanksPoints();
-    D_004A2C70->iCharacters[0] = players->getPlayerCharID(0);
-    D_004A2C70->iCharacters[1] = players->getPlayerCharID(1);
-    D_004A2C70->iCheatCharacters[0] = players->getPlayerCheatCharID(0);
-    D_004A2C70->iCheatCharacters[1] = players->getPlayerCheatCharID(1);
+    cGameModeHandler::pManager->iCharacters[0] = players->getPlayerCharID(0);
+    cGameModeHandler::pManager->iCharacters[1] = players->getPlayerCharID(1);
+    cGameModeHandler::pManager->iCheatCharacters[0] = players->getPlayerCheatCharID(0);
+    cGameModeHandler::pManager->iCheatCharacters[1] = players->getPlayerCheatCharID(1);
     LastCheckpointHit[0] = 0;
     LastCheckpointHit[1] = 0;
 }
@@ -154,9 +154,9 @@ void cGMMPSlopeHandler::raceFinish(int aiIndex)
         D_005366A8[aiIndex] = 0;
     }
     if (ai->isRaceFinished()) {
-        D_004A2C70->bAreResultsLocked = true;
-        D_004A2C70->Unknown84 = 1;
-        D_004A2C70->sortScores(2);
+        cGameModeHandler::pManager->bAreResultsLocked = true;
+        cGameModeHandler::pManager->Unknown84 = 1;
+        cGameModeHandler::pManager->sortScores(2);
         if (D_00536730[aiIndex] > 0) {
             SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
         }
@@ -177,11 +177,11 @@ bool cGMMPSlopeHandler::riderCheckpointHit(int aiIndex, int checkpoint)
     if (LastCheckpointHit[other] >= hits) {
         return false;
     }
-    if (D_004A2C70->iCurrentGameEvent == 1) {
-        if (D_004A2C70->uiTimeLimit < static_cast<unsigned int>(SSXApp->Game->getAI()->getAITick())) {
+    if (cGameModeHandler::pManager->iCurrentGameEvent == 1) {
+        if (cGameModeHandler::pManager->uiTimeLimit < static_cast<unsigned int>(SSXApp->Game->getAI()->getAITick())) {
             return false;
         }
-        D_004A2C70->uiTimeLimit += checkpoint * 60;
+        cGameModeHandler::pManager->uiTimeLimit += checkpoint * 60;
         return true;
     }
     return true;
@@ -195,9 +195,9 @@ inline void cGMRaceHandler::addQualifiers(int* slots, int human)
     for (int i = 0; i < 3; i++) {
         int rider = D_00536708[i];
         if (rider != human) {
-            int id = D_004A2C70->iCheatCharacters[rider];
+            int id = cGameModeHandler::pManager->iCheatCharacters[rider];
             if (id == 0) {
-                id = D_004A2C70->iCharacters[rider];
+                id = cGameModeHandler::pManager->iCharacters[rider];
             }
             *slots++ = id;
         }
@@ -207,77 +207,77 @@ inline void cGMRaceHandler::addQualifiers(int* slots, int human)
 // Rounds 1 to 3 are the qualifier, the semifinal and the final.
 void cGMRaceHandler::init()
 {
-    D_004A2C70->bAreResultsLocked = false;
-    D_004A2C70->iHeatNum = D_004A2C70->iNextHeat;
+    cGameModeHandler::pManager->bAreResultsLocked = false;
+    cGameModeHandler::pManager->iHeatNum = cGameModeHandler::pManager->iNextHeat;
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     int singleEvent = race->getGamePath();
-    if (singleEvent != 0 && D_004A2C70->iHeatNum != 3) {
-        D_004A2C70->iHeatNum = 3;
+    if (singleEvent != 0 && cGameModeHandler::pManager->iHeatNum != 3) {
+        cGameModeHandler::pManager->iHeatNum = 3;
         bHeat3Ready = 0;
     }
-    D_004A2C70->uiPointTarget = 0;
-    D_004A2C70->bHasPointTarget = false;
-    switch (D_004A2C70->iHeatNum) {
+    cGameModeHandler::pManager->uiPointTarget = 0;
+    cGameModeHandler::pManager->bHasPointTarget = false;
+    switch (cGameModeHandler::pManager->iHeatNum) {
     case 0:
     case 1:
-        D_004A2C70->bIsLastHeat = false;
-        D_004A2C70->iHeatNum = 1;
-        D_004A2C70->iSimAI = 0;
-        D_004A2C70->iNumberAI = 5;
-        if (D_004A2C70->Unknown84 == 1) {
+        cGameModeHandler::pManager->bIsLastHeat = false;
+        cGameModeHandler::pManager->iHeatNum = 1;
+        cGameModeHandler::pManager->iSimAI = 0;
+        cGameModeHandler::pManager->iNumberAI = 5;
+        if (cGameModeHandler::pManager->Unknown84 == 1) {
             func_0023A4F0();
             func_0023A668();
         }
         memset(uiTime, 9, sizeof(uiTime));
         unknownSlot5();
-        D_004A2C70->iNextLocation = -1;
-        D_004A2C70->iNextHeat = 1;
-        D_004A2C70->iRestoreHeat = 1;
-        D_004A2C70->uiTimeLimit = 0;
-        D_004A2C70->bIsEventDone = false;
-        D_004A2C70->Unknown84 = 0;
-        D_004A2C70->bIsTimedEvent = false;
-        D_004A2C70->Unknown90 = 1;
-        D_004A2C70->Unknown94 = 0;
+        cGameModeHandler::pManager->iNextLocation = -1;
+        cGameModeHandler::pManager->iNextHeat = 1;
+        cGameModeHandler::pManager->iRestoreHeat = 1;
+        cGameModeHandler::pManager->uiTimeLimit = 0;
+        cGameModeHandler::pManager->bIsEventDone = false;
+        cGameModeHandler::pManager->Unknown84 = 0;
+        cGameModeHandler::pManager->bIsTimedEvent = false;
+        cGameModeHandler::pManager->Unknown90 = 1;
+        cGameModeHandler::pManager->Unknown94 = 0;
         bHeat2Ready = 0;
         bHeat3Ready = 0;
         break;
     case 2:
-        D_004A2C70->bIsLastHeat = false;
-        D_004A2C70->iNumberAI = 5;
-        D_004A2C70->iSimAI = 0;
+        cGameModeHandler::pManager->bIsLastHeat = false;
+        cGameModeHandler::pManager->iNumberAI = 5;
+        cGameModeHandler::pManager->iSimAI = 0;
         if (bHeat2Ready == 0) {
             int human = players->getHumanRider(false);
             iHeatRoster[1][0] = players->getRiderCharID(human);
             addQualifiers(&iHeatRoster[1][1], human);
             func_0023A668();
         }
-        D_004A2C70->iNextLocation = -1;
-        D_004A2C70->iNextHeat = 2;
-        D_004A2C70->iRestoreHeat = 2;
+        cGameModeHandler::pManager->iNextLocation = -1;
+        cGameModeHandler::pManager->iNextHeat = 2;
+        cGameModeHandler::pManager->iRestoreHeat = 2;
         memset(cGameModeMan::uiFinalScores, 9, sizeof(cGameModeMan::uiFinalScores));
         memset(D_00536730, 0, 40);
         memset(uiTime[1], 9, sizeof(uiTime[1]));
-        D_004A2C70->uiTimeLimit = 0;
-        D_004A2C70->bIsEventDone = false;
-        D_004A2C70->Unknown84 = 0;
-        D_004A2C70->bIsTimedEvent = false;
-        D_004A2C70->Unknown90 = 0;
-        D_004A2C70->Unknown94 = 0;
+        cGameModeHandler::pManager->uiTimeLimit = 0;
+        cGameModeHandler::pManager->bIsEventDone = false;
+        cGameModeHandler::pManager->Unknown84 = 0;
+        cGameModeHandler::pManager->bIsTimedEvent = false;
+        cGameModeHandler::pManager->Unknown90 = 0;
+        cGameModeHandler::pManager->Unknown94 = 0;
         bHeat2Ready = 1;
         bHeat3Ready = 0;
         break;
     case 3:
-        D_004A2C70->iNumberAI = 5;
-        D_004A2C70->iSimAI = 0;
-        D_004A2C70->bIsLastHeat = true;
+        cGameModeHandler::pManager->iNumberAI = 5;
+        cGameModeHandler::pManager->iSimAI = 0;
+        cGameModeHandler::pManager->bIsLastHeat = true;
         if (bHeat3Ready == 0) {
             if (singleEvent != 0) {
                 func_0023A4F0();
-                D_004A2C70->iHeatNum = 1;
+                cGameModeHandler::pManager->iHeatNum = 1;
                 func_0023A668();
-                D_004A2C70->iHeatNum = 3;
+                cGameModeHandler::pManager->iHeatNum = 3;
                 memset(uiTime, 9, sizeof(uiTime));
                 unknownSlot5();
             } else {
@@ -288,18 +288,18 @@ void cGMRaceHandler::init()
                 func_0023A668();
             }
         }
-        D_004A2C70->iNextLocation = -1;
-        D_004A2C70->iNextHeat = 3;
-        D_004A2C70->iRestoreHeat = 3;
+        cGameModeHandler::pManager->iNextLocation = -1;
+        cGameModeHandler::pManager->iNextHeat = 3;
+        cGameModeHandler::pManager->iRestoreHeat = 3;
         memset(cGameModeMan::uiFinalScores, 9, sizeof(cGameModeMan::uiFinalScores));
         memset(D_00536730, 9, 40);
         memset(uiTime[2], 9, sizeof(uiTime[2]));
-        D_004A2C70->uiTimeLimit = 0;
-        D_004A2C70->bIsEventDone = false;
-        D_004A2C70->Unknown84 = 0;
-        D_004A2C70->bIsTimedEvent = false;
-        D_004A2C70->Unknown90 = 0;
-        D_004A2C70->Unknown94 = 0;
+        cGameModeHandler::pManager->uiTimeLimit = 0;
+        cGameModeHandler::pManager->bIsEventDone = false;
+        cGameModeHandler::pManager->Unknown84 = 0;
+        cGameModeHandler::pManager->bIsTimedEvent = false;
+        cGameModeHandler::pManager->Unknown90 = 0;
+        cGameModeHandler::pManager->Unknown94 = 0;
         bHeat3Ready = 1;
         bHeat2Ready = 0;
         break;
@@ -355,18 +355,18 @@ void cGMRaceHandler::func_0023A668()
     int human = players->getHumanRider(false);
     int humanChar = players->getRiderCharID(human);
     int humanCheat = players->getRiderCheatCharID(human);
-    int heat = (D_004A2C70->iHeatNum - 1) >? 0; // g++ max operator
+    int heat = (cGameModeHandler::pManager->iHeatNum - 1) >? 0; // g++ max operator
     for (int i = 0; i < 6; i++) {
         int character = iHeatRoster[heat][i];
         if (character >= 10) {
-            D_004A2C70->iCheatCharacters[i] = character;
+            cGameModeHandler::pManager->iCheatCharacters[i] = character;
             character = humanChar;
         } else {
-            D_004A2C70->iCheatCharacters[i] = 0;
+            cGameModeHandler::pManager->iCheatCharacters[i] = 0;
         }
-        D_004A2C70->iCharacters[i] = character;
+        cGameModeHandler::pManager->iCharacters[i] = character;
         if (i == human) {
-            D_004A2C70->iCheatCharacters[i] = humanCheat;
+            cGameModeHandler::pManager->iCheatCharacters[i] = humanCheat;
         }
     }
 }
@@ -403,38 +403,38 @@ INCLUDE_ASM("main/gamemodehandler", init__16cGMMPRaceHandler);
 void cGMMPRaceHandler::init()
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
-    D_004A2C70->iCurrentGamePath = 2;
-    D_004A2C70->Unknown94 = 0;
-    D_004A2C70->Unknown90 = 0;
-    D_004A2C70->bAreResultsLocked = false;
-    D_004A2C70->bIsLastHeat = true;
-    D_004A2C70->bIsTimedEvent = false;
-    D_004A2C70->iCurrentGameEvent = 0;
-    D_004A2C70->iHeatNum = 3;
-    D_004A2C70->iNextHeat = 3;
-    D_004A2C70->iRestoreHeat = 3;
-    D_004A2C70->iNextLocation = -1;
-    D_004A2C70->iNumberAI = 4;
+    cGameModeHandler::pManager->iCurrentGamePath = 2;
+    cGameModeHandler::pManager->Unknown94 = 0;
+    cGameModeHandler::pManager->Unknown90 = 0;
+    cGameModeHandler::pManager->bAreResultsLocked = false;
+    cGameModeHandler::pManager->bIsLastHeat = true;
+    cGameModeHandler::pManager->bIsTimedEvent = false;
+    cGameModeHandler::pManager->iCurrentGameEvent = 0;
+    cGameModeHandler::pManager->iHeatNum = 3;
+    cGameModeHandler::pManager->iNextHeat = 3;
+    cGameModeHandler::pManager->iRestoreHeat = 3;
+    cGameModeHandler::pManager->iNextLocation = -1;
+    cGameModeHandler::pManager->iNumberAI = 4;
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
     if (network->getIsNetworkGame()) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        D_004A2C70->iNumberAI = race->getAIRiders_Num();
+        cGameModeHandler::pManager->iNumberAI = race->getAIRiders_Num();
     }
-    D_004A2C70->iSimAI = 0;
-    D_004A2C70->bIsEventDone = false;
-    D_004A2C70->uiTimeLimit = 0;
-    D_004A2C70->uiPointTarget = 0;
-    D_004A2C70->bHasPointTarget = false;
+    cGameModeHandler::pManager->iSimAI = 0;
+    cGameModeHandler::pManager->bIsEventDone = false;
+    cGameModeHandler::pManager->uiTimeLimit = 0;
+    cGameModeHandler::pManager->uiPointTarget = 0;
+    cGameModeHandler::pManager->bHasPointTarget = false;
     memset(uiTime, 9, sizeof(uiTime));
     unknownSlot5();
-    D_004A2C70->iCharacters[0] = players->getPlayerCharID(0);
-    D_004A2C70->iCharacters[1] = players->getPlayerCharID(1);
-    D_004A2C70->iCheatCharacters[0] = players->getPlayerCheatCharID(0);
-    D_004A2C70->iCheatCharacters[1] = players->getPlayerCheatCharID(1);
-    if (D_004A2C70->Unknown84 == 1) {
+    cGameModeHandler::pManager->iCharacters[0] = players->getPlayerCharID(0);
+    cGameModeHandler::pManager->iCharacters[1] = players->getPlayerCharID(1);
+    cGameModeHandler::pManager->iCheatCharacters[0] = players->getPlayerCheatCharID(0);
+    cGameModeHandler::pManager->iCheatCharacters[1] = players->getPlayerCheatCharID(1);
+    if (cGameModeHandler::pManager->Unknown84 == 1) {
         generateAIRiders();
     }
-    D_004A2C70->Unknown84 = 0;
+    cGameModeHandler::pManager->Unknown84 = 0;
 }
 #endif
 
@@ -457,18 +457,18 @@ void cGMCommonBase::raceFinish(int aiIndex)
         }
     }
     if (ai->isRaceFinished()) {
-        for (int i = 0; i < D_004A2C70->iNumberAI + 2; i++) {
+        for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 2; i++) {
             bool finished = ai->getRider(i)->PostFinishSec >= 0.0f;
             if (!finished && i != aiIndex) {
                 uiTime[i] = ai->getRider(i)->estimateFinishTick();
             }
             cGameModeMan::uiFinalScores[i] = uiTime[i];
         }
-        D_004A2C70->sortTimes(10);
+        cGameModeHandler::pManager->sortTimes(10);
         if (D_00536730[aiIndex] >= 3) {
             SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
         }
-        D_004A2C70->bAreResultsLocked = true;
+        cGameModeHandler::pManager->bAreResultsLocked = true;
     }
 }
 #endif
@@ -502,12 +502,12 @@ void cGMMPRaceHandler::generateAIRiders()
     func_0023C770(order, 10);
     int slot = 2;
     for (i = 0; i < 10; i++) {
-        if (order[i] != D_004A2C70->iCharacters[0] && order[i] != D_004A2C70->iCharacters[1]) {
+        if (order[i] != cGameModeHandler::pManager->iCharacters[0] && order[i] != cGameModeHandler::pManager->iCharacters[1]) {
             if (slot >= 10) {
                 break;
             }
-            D_004A2C70->iCharacters[slot] = order[i];
-            D_004A2C70->iCheatCharacters[slot] = 0;
+            cGameModeHandler::pManager->iCharacters[slot] = order[i];
+            cGameModeHandler::pManager->iCheatCharacters[slot] = 0;
             slot++;
         }
     }
@@ -519,25 +519,25 @@ INCLUDE_ASM("main/gamemodehandler", init__18cGMFreerideHandler);
 void cGMFreerideHandler::init()
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
-    D_004A2C70->iHeatNum = 1;
-    D_004A2C70->bIsLastHeat = true;
-    D_004A2C70->iNumberAI = 0;
-    D_004A2C70->iSimAI = 0;
-    memset(D_004A2C70->iCharacters, -1, sizeof(D_004A2C70->iCharacters));
-    D_004A2C70->iCharacters[players->getHumanRider(false)] = players->getRiderCharID(players->getHumanRider(false));
+    cGameModeHandler::pManager->iHeatNum = 1;
+    cGameModeHandler::pManager->bIsLastHeat = true;
+    cGameModeHandler::pManager->iNumberAI = 0;
+    cGameModeHandler::pManager->iSimAI = 0;
+    memset(cGameModeHandler::pManager->iCharacters, -1, sizeof(cGameModeHandler::pManager->iCharacters));
+    cGameModeHandler::pManager->iCharacters[players->getHumanRider(false)] = players->getRiderCharID(players->getHumanRider(false));
     cleanRiderRanksPoints();
-    D_004A2C70->iNextLocation = -1;
-    D_004A2C70->iNextHeat = 1;
-    D_004A2C70->iRestoreHeat = D_004A2C70->iNextHeat;
-    D_004A2C70->uiTimeLimit = 0;
-    D_004A2C70->uiPointTarget = 0;
-    D_004A2C70->bIsEventDone = false;
-    D_004A2C70->Unknown84 = 0;
-    D_004A2C70->bIsTimedEvent = false;
-    D_004A2C70->bHasPointTarget = false;
-    D_004A2C70->Unknown90 = 0;
-    D_004A2C70->Unknown94 = 0;
-    D_004A2C70->bAreResultsLocked = true;
+    cGameModeHandler::pManager->iNextLocation = -1;
+    cGameModeHandler::pManager->iNextHeat = 1;
+    cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
+    cGameModeHandler::pManager->uiTimeLimit = 0;
+    cGameModeHandler::pManager->uiPointTarget = 0;
+    cGameModeHandler::pManager->bIsEventDone = false;
+    cGameModeHandler::pManager->Unknown84 = 0;
+    cGameModeHandler::pManager->bIsTimedEvent = false;
+    cGameModeHandler::pManager->bHasPointTarget = false;
+    cGameModeHandler::pManager->Unknown90 = 0;
+    cGameModeHandler::pManager->Unknown94 = 0;
+    cGameModeHandler::pManager->bAreResultsLocked = true;
 }
 #endif
 
@@ -548,49 +548,49 @@ void cGMTimeHandler::init()
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
-    D_004A2C70->iHeatNum = 1;
-    D_004A2C70->iCurrentGameEvent = race->getGameEvent();
-    D_004A2C70->iNumberAI = 0;
-    D_004A2C70->iSimAI = 0;
-    D_004A2C70->bHasPointTarget = false;
-    switch (D_004A2C70->iCurrentGameEvent) {
+    cGameModeHandler::pManager->iHeatNum = 1;
+    cGameModeHandler::pManager->iCurrentGameEvent = race->getGameEvent();
+    cGameModeHandler::pManager->iNumberAI = 0;
+    cGameModeHandler::pManager->iSimAI = 0;
+    cGameModeHandler::pManager->bHasPointTarget = false;
+    switch (cGameModeHandler::pManager->iCurrentGameEvent) {
     case 6:
-        D_004A2C70->iLocation = 0xE;
-        D_004A2C70->iNextLocation = 0;
+        cGameModeHandler::pManager->iLocation = 0xE;
+        cGameModeHandler::pManager->iNextLocation = 0;
         break;
     case 7:
-        D_004A2C70->iLocation = 0xF;
-        D_004A2C70->iNextLocation = 3;
+        cGameModeHandler::pManager->iLocation = 0xF;
+        cGameModeHandler::pManager->iNextLocation = 3;
         break;
     case 8:
-        D_004A2C70->iLocation = 0x10;
-        D_004A2C70->iNextLocation = 4;
+        cGameModeHandler::pManager->iLocation = 0x10;
+        cGameModeHandler::pManager->iNextLocation = 4;
         break;
     }
-    int medal = score->getBestMedalOnTrack(0, static_cast<eBELocationID>(D_004A2C70->iLocation),
-                                           static_cast<eBEGameEvent>(D_004A2C70->iCurrentGameEvent));
+    int medal = score->getBestMedalOnTrack(0, static_cast<eBELocationID>(cGameModeHandler::pManager->iLocation),
+                                           static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent));
     mCurrentDifficulty = 0;
     if (medal == 1 || medal == 2) {
         mCurrentDifficulty = 2;
     } else if (medal == 3) {
         mCurrentDifficulty = 1;
     }
-    uiTimeToBeat = race->getPeakGoal(static_cast<eBEGameEvent>(D_004A2C70->iCurrentGameEvent), mCurrentDifficulty) * 60;
-    D_004A2C70->bIsTimedEvent = true;
-    D_004A2C70->uiTimeLimit = uiTimeToBeat;
-    D_004A2C70->uiPointTarget = uiTimeToBeat;
-    D_004A2C70->iNextHeat = 2;
-    D_004A2C70->iRestoreHeat = 2;
+    uiTimeToBeat = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), mCurrentDifficulty) * 60;
+    cGameModeHandler::pManager->bIsTimedEvent = true;
+    cGameModeHandler::pManager->uiTimeLimit = uiTimeToBeat;
+    cGameModeHandler::pManager->uiPointTarget = uiTimeToBeat;
+    cGameModeHandler::pManager->iNextHeat = 2;
+    cGameModeHandler::pManager->iRestoreHeat = 2;
     unknownSlot5();
-    memset(D_004A2C70->iCharacters, -1, sizeof(D_004A2C70->iCharacters));
+    memset(cGameModeHandler::pManager->iCharacters, -1, sizeof(cGameModeHandler::pManager->iCharacters));
     int human = player->getHumanRider(false);
-    D_004A2C70->iCharacters[human] = player->getRiderCharID(player->getHumanRider(false));
-    D_004A2C70->bIsEventDone = false;
-    D_004A2C70->Unknown84 = 0;
-    D_004A2C70->Unknown90 = 0;
-    D_004A2C70->Unknown94 = 0;
-    D_004A2C70->bIsLastHeat = false;
-    D_004A2C70->bAreResultsLocked = false;
+    cGameModeHandler::pManager->iCharacters[human] = player->getRiderCharID(player->getHumanRider(false));
+    cGameModeHandler::pManager->bIsEventDone = false;
+    cGameModeHandler::pManager->Unknown84 = 0;
+    cGameModeHandler::pManager->Unknown90 = 0;
+    cGameModeHandler::pManager->Unknown94 = 0;
+    cGameModeHandler::pManager->bIsLastHeat = false;
+    cGameModeHandler::pManager->bAreResultsLocked = false;
     uiTrackProgress = 0;
 }
 #endif
@@ -606,21 +606,21 @@ void cGMTimeHandler::raceFinish(int aiIndex)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cGameModeMan::uiFinalScores[aiIndex] = SSXApp->getGame()->getAI()->getRider(aiIndex)->FinishTick;
-    D_004A2C70->bAreResultsLocked = true;
+    cGameModeHandler::pManager->bAreResultsLocked = true;
     if (SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
         cGameModeMan::uiFinalScores[aiIndex] = 360000;
         SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
-        D_004A2C70->iNextHeat = 1;
+        cGameModeHandler::pManager->iNextHeat = 1;
         D_005366A8[aiIndex] = 1;
     } else if (cGameModeMan::uiFinalScores[aiIndex] > uiTimeToBeat) {
         SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
-        D_004A2C70->iNextHeat = 1;
+        cGameModeHandler::pManager->iNextHeat = 1;
         D_005366A8[aiIndex] = 0;
     } else {
         SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 1;
-        D_004A2C70->Unknown84 = 1;
-        unsigned int gold = race->getPeakGoal(static_cast<eBEGameEvent>(D_004A2C70->iCurrentGameEvent), 2) * 60;
-        unsigned int silver = race->getPeakGoal(static_cast<eBEGameEvent>(D_004A2C70->iCurrentGameEvent), 1) * 60;
+        cGameModeHandler::pManager->Unknown84 = 1;
+        unsigned int gold = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 2) * 60;
+        unsigned int silver = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 1) * 60;
         if (cGameModeMan::uiFinalScores[aiIndex] <= gold) {
             D_00536730[aiIndex] = 0;
         } else if (cGameModeMan::uiFinalScores[aiIndex] <= silver) {
@@ -664,37 +664,37 @@ void cGMRivalTimeHandler::init()
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    D_004A2C70->iHeatNum = 1;
-    D_004A2C70->iNumberAI = 1;
-    D_004A2C70->iSimAI = 0;
-    D_004A2C70->iLocation = -1;
-    D_004A2C70->iNextLocation = -1;
-    D_004A2C70->iNextHeat = 1;
-    D_004A2C70->iRestoreHeat = D_004A2C70->iNextHeat;
-    D_004A2C70->uiTimeLimit = 0;
-    D_004A2C70->uiPointTarget = 0;
-    D_004A2C70->bIsEventDone = false;
-    D_004A2C70->Unknown84 = 0;
-    D_004A2C70->bIsTimedEvent = false;
-    D_004A2C70->bHasPointTarget = false;
-    D_004A2C70->Unknown90 = 0;
-    D_004A2C70->Unknown94 = 0;
-    D_004A2C70->bIsLastHeat = true;
-    D_004A2C70->bAreResultsLocked = false;
+    cGameModeHandler::pManager->iHeatNum = 1;
+    cGameModeHandler::pManager->iNumberAI = 1;
+    cGameModeHandler::pManager->iSimAI = 0;
+    cGameModeHandler::pManager->iLocation = -1;
+    cGameModeHandler::pManager->iNextLocation = -1;
+    cGameModeHandler::pManager->iNextHeat = 1;
+    cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
+    cGameModeHandler::pManager->uiTimeLimit = 0;
+    cGameModeHandler::pManager->uiPointTarget = 0;
+    cGameModeHandler::pManager->bIsEventDone = false;
+    cGameModeHandler::pManager->Unknown84 = 0;
+    cGameModeHandler::pManager->bIsTimedEvent = false;
+    cGameModeHandler::pManager->bHasPointTarget = false;
+    cGameModeHandler::pManager->Unknown90 = 0;
+    cGameModeHandler::pManager->Unknown94 = 0;
+    cGameModeHandler::pManager->bIsLastHeat = true;
+    cGameModeHandler::pManager->bAreResultsLocked = false;
     unknownSlot5(); // the slot after cleanRiderRanksPoints (the point handler calls that one)
     if (race->getGamePath() == 2) {
-        D_004A2C70->iNumberAI = 0;
+        cGameModeHandler::pManager->iNumberAI = 0;
         int first = players->getHumanRider(false);
         int second = players->getHumanRider(true);
-        D_004A2C70->iCharacters[first] = players->getRiderCharID(first);
-        D_004A2C70->iCheatCharacters[first] = players->getRiderCheatCharID(first);
-        D_004A2C70->iCharacters[second] = players->getRiderCharID(second);
-        D_004A2C70->iCheatCharacters[second] = players->getRiderCheatCharID(second);
+        cGameModeHandler::pManager->iCharacters[first] = players->getRiderCharID(first);
+        cGameModeHandler::pManager->iCheatCharacters[first] = players->getRiderCheatCharID(first);
+        cGameModeHandler::pManager->iCharacters[second] = players->getRiderCharID(second);
+        cGameModeHandler::pManager->iCheatCharacters[second] = players->getRiderCheatCharID(second);
     } else {
-        memset(D_004A2C70->iCharacters, -1, sizeof(D_004A2C70->iCharacters));
-        D_004A2C70->iCharacters[players->getHumanRider(false)] = players->getRiderCharID(players->getHumanRider(false));
-        D_004A2C70->iCharacters[players->getHumanRider(false) + 1] = race->getRival();
-        D_004A2C70->iCheatCharacters[players->getHumanRider(false) + 1] = 0;
+        memset(cGameModeHandler::pManager->iCharacters, -1, sizeof(cGameModeHandler::pManager->iCharacters));
+        cGameModeHandler::pManager->iCharacters[players->getHumanRider(false)] = players->getRiderCharID(players->getHumanRider(false));
+        cGameModeHandler::pManager->iCharacters[players->getHumanRider(false) + 1] = race->getRival();
+        cGameModeHandler::pManager->iCheatCharacters[players->getHumanRider(false) + 1] = 0;
     }
 }
 #endif
@@ -722,8 +722,8 @@ void cGMRivalTimeHandler::raceFinish(int aiIndex)
     if (SSXApp->getGame()->getAI()->isRaceFinished() && SSXApp->getGame()->getAI()->getRider(aiIndex)->isHuman()) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         if (race->getGamePath() == 2) {
-            D_004A2C70->sortTimes(10);
-            D_004A2C70->bAreResultsLocked = true;
+            cGameModeHandler::pManager->sortTimes(10);
+            cGameModeHandler::pManager->bAreResultsLocked = true;
             int winner = 1;
             if (cGameModeMan::uiFinalScores[0] < cGameModeMan::uiFinalScores[1]) {
                 winner = 0;
@@ -732,20 +732,20 @@ void cGMRivalTimeHandler::raceFinish(int aiIndex)
                 SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
             }
         } else {
-            for (int i = 0; i < D_004A2C70->iNumberAI + 1; i++) {
+            for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
                 if (!SSXApp->getGame()->getAI()->getRider(i)->isPastFinishLine()) {
                     cGameModeMan::uiFinalScores[i] = SSXApp->getGame()->getAI()->getRider(i)->estimateFinishTick();
                 }
             }
             int human = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
                             ->getHumanRider(false);
-            D_004A2C70->bAreResultsLocked = true;
-            D_004A2C70->sortTimes(10);
+            cGameModeHandler::pManager->bAreResultsLocked = true;
+            cGameModeHandler::pManager->sortTimes(10);
             if (D_00536730[human] == 0 && !SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
                 SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 1;
-                D_004A2C70->Unknown84 = 1;
-                D_004A2C70->iRestoreHeat = D_004A2C70->iNextHeat;
-                D_004A2C70->iNextHeat = 0;
+                cGameModeHandler::pManager->Unknown84 = 1;
+                cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
+                cGameModeHandler::pManager->iNextHeat = 0;
             } else {
                 SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
             }
@@ -760,37 +760,37 @@ void cGMRivalPointHandler::init()
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    D_004A2C70->iHeatNum = 1;
-    D_004A2C70->iNumberAI = 1;
-    D_004A2C70->iSimAI = 0;
-    D_004A2C70->iLocation = -1;
-    D_004A2C70->iNextLocation = -1;
-    D_004A2C70->iNextHeat = 1;
-    D_004A2C70->iRestoreHeat = D_004A2C70->iNextHeat;
-    D_004A2C70->uiTimeLimit = race->getTimeLimit(D_004A2C70->iHeatNum) * 60;
-    D_004A2C70->uiPointTarget = 0;
-    D_004A2C70->bIsEventDone = false;
-    D_004A2C70->Unknown84 = 0;
-    D_004A2C70->bIsTimedEvent = true;
-    D_004A2C70->bHasPointTarget = false;
-    D_004A2C70->Unknown90 = 0;
-    D_004A2C70->Unknown94 = 0;
-    D_004A2C70->bIsLastHeat = true;
-    D_004A2C70->bAreResultsLocked = false;
+    cGameModeHandler::pManager->iHeatNum = 1;
+    cGameModeHandler::pManager->iNumberAI = 1;
+    cGameModeHandler::pManager->iSimAI = 0;
+    cGameModeHandler::pManager->iLocation = -1;
+    cGameModeHandler::pManager->iNextLocation = -1;
+    cGameModeHandler::pManager->iNextHeat = 1;
+    cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
+    cGameModeHandler::pManager->uiTimeLimit = race->getTimeLimit(cGameModeHandler::pManager->iHeatNum) * 60;
+    cGameModeHandler::pManager->uiPointTarget = 0;
+    cGameModeHandler::pManager->bIsEventDone = false;
+    cGameModeHandler::pManager->Unknown84 = 0;
+    cGameModeHandler::pManager->bIsTimedEvent = true;
+    cGameModeHandler::pManager->bHasPointTarget = false;
+    cGameModeHandler::pManager->Unknown90 = 0;
+    cGameModeHandler::pManager->Unknown94 = 0;
+    cGameModeHandler::pManager->bIsLastHeat = true;
+    cGameModeHandler::pManager->bAreResultsLocked = false;
     cleanRiderRanksPoints();
     if (race->getGamePath() == 2) {
-        D_004A2C70->iNumberAI = 0;
+        cGameModeHandler::pManager->iNumberAI = 0;
         int first = players->getHumanRider(false);
         int second = players->getHumanRider(true);
-        D_004A2C70->iCharacters[first] = players->getRiderCharID(first);
-        D_004A2C70->iCheatCharacters[first] = players->getRiderCheatCharID(first);
-        D_004A2C70->iCharacters[second] = players->getRiderCharID(second);
-        D_004A2C70->iCheatCharacters[second] = players->getRiderCheatCharID(second);
+        cGameModeHandler::pManager->iCharacters[first] = players->getRiderCharID(first);
+        cGameModeHandler::pManager->iCheatCharacters[first] = players->getRiderCheatCharID(first);
+        cGameModeHandler::pManager->iCharacters[second] = players->getRiderCharID(second);
+        cGameModeHandler::pManager->iCheatCharacters[second] = players->getRiderCheatCharID(second);
     } else {
-        memset(D_004A2C70->iCharacters, -1, sizeof(D_004A2C70->iCharacters));
-        D_004A2C70->iCharacters[players->getHumanRider(false)] = players->getRiderCharID(players->getHumanRider(false));
-        D_004A2C70->iCharacters[players->getHumanRider(false) + 1] = race->getRival();
-        D_004A2C70->iCheatCharacters[players->getHumanRider(false) + 1] = 0;
+        memset(cGameModeHandler::pManager->iCharacters, -1, sizeof(cGameModeHandler::pManager->iCharacters));
+        cGameModeHandler::pManager->iCharacters[players->getHumanRider(false)] = players->getRiderCharID(players->getHumanRider(false));
+        cGameModeHandler::pManager->iCharacters[players->getHumanRider(false) + 1] = race->getRival();
+        cGameModeHandler::pManager->iCheatCharacters[players->getHumanRider(false) + 1] = 0;
     }
 }
 #endif
@@ -815,8 +815,8 @@ void cGMRivalPointHandler::raceFinish(int aiIndex)
     if (SSXApp->getGame()->getAI()->isRaceFinished()) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         if (race->getGamePath() == 2) {
-            D_004A2C70->sortScores(2);
-            D_004A2C70->bAreResultsLocked = true;
+            cGameModeHandler::pManager->sortScores(2);
+            cGameModeHandler::pManager->bAreResultsLocked = true;
             int winner = 1;
             if (cGameModeMan::uiFinalScores[0] > cGameModeMan::uiFinalScores[1]) {
                 winner = 0;
@@ -825,20 +825,20 @@ void cGMRivalPointHandler::raceFinish(int aiIndex)
                 SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
             }
         } else {
-            for (int i = 0; i < D_004A2C70->iNumberAI + 1; i++) {
+            for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
                 if (!SSXApp->getGame()->getAI()->getRider(i)->isPastFinishLine()) {
                     cGameModeMan::uiFinalScores[i] = SSXApp->getGame()->getAI()->getRider(i)->estimateFinishScore();
                 }
             }
             int human = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
                             ->getHumanRider(false);
-            D_004A2C70->bAreResultsLocked = true;
-            D_004A2C70->sortScores(2);
+            cGameModeHandler::pManager->bAreResultsLocked = true;
+            cGameModeHandler::pManager->sortScores(2);
             if (D_00536730[human] == 0 && !SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
                 SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 1;
-                D_004A2C70->Unknown84 = 1;
-                D_004A2C70->iRestoreHeat = D_004A2C70->iNextHeat;
-                D_004A2C70->iNextHeat = 0;
+                cGameModeHandler::pManager->Unknown84 = 1;
+                cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
+                cGameModeHandler::pManager->iNextHeat = 0;
             } else {
                 SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
             }
@@ -854,26 +854,26 @@ void cGMPointHandler::init()
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
-    D_004A2C70->iHeatNum = 1;
-    D_004A2C70->iCurrentGameEvent = race->getGameEvent();
-    D_004A2C70->iNumberAI = 0;
-    D_004A2C70->iSimAI = 0;
-    switch (D_004A2C70->iCurrentGameEvent) {
+    cGameModeHandler::pManager->iHeatNum = 1;
+    cGameModeHandler::pManager->iCurrentGameEvent = race->getGameEvent();
+    cGameModeHandler::pManager->iNumberAI = 0;
+    cGameModeHandler::pManager->iSimAI = 0;
+    switch (cGameModeHandler::pManager->iCurrentGameEvent) {
     case 9:
-        D_004A2C70->iLocation = 14;
-        D_004A2C70->iNextLocation = 5;
+        cGameModeHandler::pManager->iLocation = 14;
+        cGameModeHandler::pManager->iNextLocation = 5;
         break;
     case 10:
-        D_004A2C70->iLocation = 15;
-        D_004A2C70->iNextLocation = 6;
+        cGameModeHandler::pManager->iLocation = 15;
+        cGameModeHandler::pManager->iNextLocation = 6;
         break;
     case 11:
-        D_004A2C70->iLocation = 16;
-        D_004A2C70->iNextLocation = 4;
+        cGameModeHandler::pManager->iLocation = 16;
+        cGameModeHandler::pManager->iNextLocation = 4;
         break;
     }
-    unsigned int medal = score->getBestMedalOnTrack(0, static_cast<eBELocationID>(D_004A2C70->iLocation),
-                                                    static_cast<eBEGameEvent>(D_004A2C70->iCurrentGameEvent));
+    unsigned int medal = score->getBestMedalOnTrack(0, static_cast<eBELocationID>(cGameModeHandler::pManager->iLocation),
+                                                    static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent));
     mCurrentDifficulty = 0;
     if (medal < 3) {
         mCurrentDifficulty = 2;
@@ -881,23 +881,23 @@ void cGMPointHandler::init()
         mCurrentDifficulty = 1;
     }
     uiScoreToBeat =
-        race->getPeakGoal(static_cast<eBEGameEvent>(D_004A2C70->iCurrentGameEvent), mCurrentDifficulty) * 100;
-    D_004A2C70->uiPointTarget = uiScoreToBeat;
-    D_004A2C70->uiTimeLimit =
-        race->getPeakTimeLimit(static_cast<eBEGameEvent>(D_004A2C70->iCurrentGameEvent), mCurrentDifficulty) * 60;
-    D_004A2C70->iNextHeat = 2;
-    D_004A2C70->iRestoreHeat = D_004A2C70->iNextHeat;
+        race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), mCurrentDifficulty) * 100;
+    cGameModeHandler::pManager->uiPointTarget = uiScoreToBeat;
+    cGameModeHandler::pManager->uiTimeLimit =
+        race->getPeakTimeLimit(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), mCurrentDifficulty) * 60;
+    cGameModeHandler::pManager->iNextHeat = 2;
+    cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
     cleanRiderRanksPoints();
-    memset(D_004A2C70->iCharacters, -1, sizeof(D_004A2C70->iCharacters));
-    D_004A2C70->iCharacters[players->getHumanRider(false)] = players->getRiderCharID(players->getHumanRider(false));
-    D_004A2C70->bIsEventDone = false;
-    D_004A2C70->Unknown84 = 0;
-    D_004A2C70->bIsTimedEvent = true;
-    D_004A2C70->bHasPointTarget = true;
-    D_004A2C70->Unknown90 = 0;
-    D_004A2C70->Unknown94 = 0;
-    D_004A2C70->bIsLastHeat = false;
-    D_004A2C70->bAreResultsLocked = false;
+    memset(cGameModeHandler::pManager->iCharacters, -1, sizeof(cGameModeHandler::pManager->iCharacters));
+    cGameModeHandler::pManager->iCharacters[players->getHumanRider(false)] = players->getRiderCharID(players->getHumanRider(false));
+    cGameModeHandler::pManager->bIsEventDone = false;
+    cGameModeHandler::pManager->Unknown84 = 0;
+    cGameModeHandler::pManager->bIsTimedEvent = true;
+    cGameModeHandler::pManager->bHasPointTarget = true;
+    cGameModeHandler::pManager->Unknown90 = 0;
+    cGameModeHandler::pManager->Unknown94 = 0;
+    cGameModeHandler::pManager->bIsLastHeat = false;
+    cGameModeHandler::pManager->bAreResultsLocked = false;
     uiTrackProgress = 0;
 }
 #endif
@@ -915,20 +915,20 @@ void cGMPointHandler::raceFinish(int aiIndex)
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
         cGameModeMan::uiFinalScores[aiIndex] = 0;
-        D_004A2C70->iNextHeat = 1;
+        cGameModeHandler::pManager->iNextHeat = 1;
         SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
         D_005366A8[aiIndex] = 1;
-    } else if (totals.TotalPoints < static_cast<int>(D_004A2C70->uiPointTarget)) {
+    } else if (totals.TotalPoints < static_cast<int>(cGameModeHandler::pManager->uiPointTarget)) {
         SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
         cGameModeMan::uiFinalScores[aiIndex] = totals.TotalPoints;
-        D_004A2C70->iNextHeat = 1;
+        cGameModeHandler::pManager->iNextHeat = 1;
         D_005366A8[aiIndex] = 0;
     } else {
-        int gold = race->getPeakGoal(static_cast<eBEGameEvent>(D_004A2C70->iCurrentGameEvent), 2) * 100;
-        int silver = race->getPeakGoal(static_cast<eBEGameEvent>(D_004A2C70->iCurrentGameEvent), 1) * 100;
+        int gold = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 2) * 100;
+        int silver = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 1) * 100;
         SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 1;
         cGameModeMan::uiFinalScores[aiIndex] = totals.TotalPoints;
-        D_004A2C70->Unknown84 = 1;
+        cGameModeHandler::pManager->Unknown84 = 1;
         if (totals.TotalPoints >= gold) {
             D_00536730[aiIndex] = 0;
         } else if (totals.TotalPoints >= silver) {
@@ -937,7 +937,7 @@ void cGMPointHandler::raceFinish(int aiIndex)
             D_00536730[aiIndex] = 2;
         }
     }
-    D_004A2C70->bAreResultsLocked = true;
+    cGameModeHandler::pManager->bAreResultsLocked = true;
 }
 #endif
 

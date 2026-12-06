@@ -21,6 +21,6 @@ INCLUDE_ASM("_Unknown/func_00244520", func_00244520__FP12cGameModeMan);
 #ifdef SKIP_ASM
 void func_00244520(cGameModeMan* manager)
 {
-    D_004A2C70 = manager;
+    cGameModeHandler::pManager = manager;
 }
 #endif

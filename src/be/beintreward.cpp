@@ -1128,10 +1128,10 @@ void cBERewardInterface::clearUserAwards() const
 
     D_004A1260 = calculateNextEarningsLevel(profile, character);
     for (int peak = 0; peak < 3; peak++) {
-        D_00440F48[peak] = calculateNextCollectiblesLevel(profile, character, peak);
+        gNextCollectiblesLimit[peak] = calculateNextCollectiblesLevel(profile, character, peak);
     }
     for (int i = 0; i < 3; i++) {
-        D_00440F58[i] = calculateNextBigChallengesLevel(profile, character, i);
+        gNextBigChallengesLimit[i] = calculateNextBigChallengesLevel(profile, character, i);
     }
 
     instance->mLastEventCashReward = 0;
@@ -1455,11 +1455,11 @@ void cBERewardInterface::awardUserCollectible(int aiIndex, int peak) const
 {
     cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
     int count = mission->getCurrentCollectForPeak(aiIndex, static_cast<eBEPeakID>(peak));
-    if (D_00440F48[peak] > 0 && count >= D_00440F48[peak]) {
+    if (gNextCollectiblesLimit[peak] > 0 && count >= gNextCollectiblesLimit[peak]) {
         int profile = cBELibrary::getProfileIndex(aiIndex);
         int character = cBELibrary::getCharacterID(aiIndex);
         bool owned = isTrophyOwned(profile, character, peak, kTROPHY_EXPLORE);
-        D_00440F48[peak] = calculateNextCollectiblesLevel(profile, character, peak);
+        gNextCollectiblesLimit[peak] = calculateNextCollectiblesLevel(profile, character, peak);
         if (owned && count == D_0045AFE8[peak][3]) {
             awardUserTrophy(profile, character, static_cast<eBEPeakID>(peak), kTROPHY_EXPLORE);
         }
@@ -1476,11 +1476,11 @@ void cBERewardInterface::awardUserBigChallenge(int aiIndex, int peak) const
 {
     cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
     int count = mission->getNumberCompletedMissionsOnPeak(static_cast<eBEPeakID>(peak));
-    if (D_00440F58[peak] > 0 && count >= D_00440F58[peak]) {
+    if (gNextBigChallengesLimit[peak] > 0 && count >= gNextBigChallengesLimit[peak]) {
         int profile = cBELibrary::getProfileIndex(aiIndex);
         int character = cBELibrary::getCharacterID(aiIndex);
         bool owned = isTrophyOwned(profile, character, peak, kTROPHY_EXPLORE);
-        D_00440F58[peak] = calculateNextBigChallengesLevel(profile, character, peak);
+        gNextBigChallengesLimit[peak] = calculateNextBigChallengesLevel(profile, character, peak);
         if (owned && count == D_0045B018[peak][3]) {
             awardUserTrophy(profile, character, static_cast<eBEPeakID>(peak), kTROPHY_EXPLORE);
         }

@@ -114,6 +114,6 @@ public:
     // vtable pointer at 0x1D4
 };
 
-extern cAsyncSys* D_004A3610; // the one loader, set by the constructor
+extern cAsyncSys* gpAsyncSys; // the one loader, set by the constructor
 
 #endif /* SOUND_ASYNCSYS_H */

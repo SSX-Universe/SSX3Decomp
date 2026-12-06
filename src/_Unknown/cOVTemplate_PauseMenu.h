@@ -12,6 +12,7 @@ class cUIScreen;
 
 class cOVTemplate_PauseMenu : public cOVState {
 public:
+    static unsigned char mSelectedMenuIndex; // the item the pause menu was last on
     cOVTemplate_PauseMenu(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { mpThread = 0; }
     virtual ~cOVTemplate_PauseMenu() {} // inline: derived destructors expand it (a July 17 linkonce)
     void onGainFocus(cUIState* previous);

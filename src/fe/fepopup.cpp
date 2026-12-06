@@ -35,8 +35,8 @@ extern const char D_004A1C50[];
 extern const char D_004A1C58[];
 extern const char D_004A15E0[];
 // Front-end colours set up by the static initialiser around 0x001DBC98.
-extern tARGB D_004C6788;
-extern tARGB D_004C6798;
+extern tARGB gPopupWhite;
+extern tARGB gPopupBlack;
 extern tARGB D_004C67A8;
 
 INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiPCc);
@@ -176,8 +176,8 @@ cScreenPopup::cScreenPopup(cUIEngine* engine, cUIState* parentState) : cUIState(
     mvCurrentScale = t3Vector(1.0f, 1.0f, 1.0f);
     mbCenterOptions = false;
     mbCenterText = false;
-    mtHighlightedColor = D_004C6788;
-    mtUnhighlightColor = D_004C6798;
+    mtHighlightedColor = gPopupWhite;
+    mtUnhighlightColor = gPopupBlack;
     miMaxCharacters = 0x3F;
 }
 #endif
@@ -499,19 +499,19 @@ void cScreenPopup::setupBackgroundType(ePopupBackground type)
         hideWidgetSafe(mpBackGroundShadow);
         hideWidgetSafe(mpBackGroundBlack);
         if (mpMessageText) {
-            mpMessageText->setColour(D_004C6798);
+            mpMessageText->setColour(gPopupBlack);
         }
         if (mpPostText) {
-            mpPostText->setColour(D_004C6798);
+            mpPostText->setColour(gPopupBlack);
         }
         if (mpTitleText) {
-            mpTitleText->setColour(D_004C6798);
+            mpTitleText->setColour(gPopupBlack);
         }
         if (mpEntryText) {
-            mpEntryText->setColour(D_004C6798);
+            mpEntryText->setColour(gPopupBlack);
         }
-        mtHighlightedColor = D_004C6788;
-        mtUnhighlightColor = D_004C6798;
+        mtHighlightedColor = gPopupWhite;
+        mtUnhighlightColor = gPopupBlack;
         break;
     case ePopupBackground_Blue:
         showWidgetSafe(mpBackGroundGreyFade);
@@ -524,19 +524,19 @@ void cScreenPopup::setupBackgroundType(ePopupBackground type)
         hideWidgetSafe(mpBackGroundRed);
         hideWidgetSafe(mpBackGroundBlack);
         if (mpMessageText) {
-            mpMessageText->setColour(D_004C6798);
+            mpMessageText->setColour(gPopupBlack);
         }
         if (mpPostText) {
-            mpPostText->setColour(D_004C6798);
+            mpPostText->setColour(gPopupBlack);
         }
         if (mpTitleText) {
-            mpTitleText->setColour(D_004C6798);
+            mpTitleText->setColour(gPopupBlack);
         }
         if (mpEntryText) {
-            mpEntryText->setColour(D_004C6798);
+            mpEntryText->setColour(gPopupBlack);
         }
-        mtHighlightedColor = D_004C6788;
-        mtUnhighlightColor = D_004C6798;
+        mtHighlightedColor = gPopupWhite;
+        mtUnhighlightColor = gPopupBlack;
         break;
     case ePopupBackground_Black:
         hideWidgetSafe(mpBackGroundWhite);
@@ -549,19 +549,19 @@ void cScreenPopup::setupBackgroundType(ePopupBackground type)
         hideWidgetSafe(mpBackGroundGreyFade);
         showWidgetSafe(mpBackGroundBlack);
         if (mpMessageText) {
-            mpMessageText->setColour(D_004C6788);
+            mpMessageText->setColour(gPopupWhite);
         }
         if (mpPostText) {
-            mpPostText->setColour(D_004C6788);
+            mpPostText->setColour(gPopupWhite);
         }
         if (mpTitleText) {
-            mpTitleText->setColour(D_004C6788);
+            mpTitleText->setColour(gPopupWhite);
         }
         if (mpEntryText) {
-            mpEntryText->setColour(D_004C6788);
+            mpEntryText->setColour(gPopupWhite);
         }
         mtHighlightedColor = D_004C67A8;
-        mtUnhighlightColor = D_004C6788;
+        mtUnhighlightColor = gPopupWhite;
         break;
     }
 }

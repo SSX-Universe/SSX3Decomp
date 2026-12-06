@@ -60,7 +60,6 @@ extern int D_004A2860[2];
 
 // The text func_0020A1A8 returns, and a flag the pause menu clears (unnamed globals).
 extern char D_004C6848[];
-extern char D_004A2468;
 // Cleared before overlay 0x17 is shown (unnamed global).
 extern int D_004A2708;
 
@@ -623,7 +622,7 @@ void cOVStateManager::func_0020CA10()
     } else {
         triggerOverlay(static_cast<tOVStateEnum>(5));
     }
-    D_004A2468 = 0;
+    cOVTemplate_PauseMenu::mSelectedMenuIndex = 0;
 }
 #endif
 

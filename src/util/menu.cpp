@@ -254,16 +254,16 @@ void cMenuItem::textRender(const tRect& rect, const char* caption, const char* v
 INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22);
 #ifdef SKIP_ASM
 // The text colours of a focused and an unfocused item (unnamed; see docs/unnamed_symbols.md).
-extern const tARGB D_004D5380;
-extern const tARGB D_004D5390;
-extern const tRGB D_004D53A0;
-extern const tRGB D_004D53B0;
+extern const tARGB kBoxSelectedColor;
+extern const tARGB kBoxUnselectedColor;
+extern const tRGB kTextSelectedColor;
+extern const tRGB kTextUnselectedColor;
 
 void cMenuItem::textRender(const tRect& rect, const char* caption, const char* value, const char* widest)
 {
     bool focused = this == Menu->getFocusItem();
-    textRender(rect, caption, value, widest, focused ? D_004D5380 : D_004D5390,
-               focused ? D_004D53A0 : D_004D53B0);
+    textRender(rect, caption, value, widest, focused ? kBoxSelectedColor : kBoxUnselectedColor,
+               focused ? kTextSelectedColor : kTextUnselectedColor);
 }
 #endif
 
@@ -546,33 +546,33 @@ void cMenu::drawBox(const tRect& rect, const tARGB& colour)
 INCLUDE_ASM("util/menu", drawBox__5cMenuRC5tRectb);
 #ifdef SKIP_ASM
 // Box colours for the focused and the other menus; the real names aren't known.
-extern const tARGB D_004D5380;
-extern const tARGB D_004D5390;
+extern const tARGB kBoxSelectedColor;
+extern const tARGB kBoxUnselectedColor;
 
 void cMenu::drawBox(const tRect& rect, bool focused)
 {
-    drawBox(rect, focused ? D_004D5380 : D_004D5390);
+    drawBox(rect, focused ? kBoxSelectedColor : kBoxUnselectedColor);
 }
 #endif
 
 INCLUDE_ASM("util/menu", renderUpArrow__5cMenuRC5tRect);
 #ifdef SKIP_ASM
 // The box colours (see docs/unnamed_symbols.md).
-extern const tARGB D_004D5380;
-extern const tRGB D_004D53A0;
+extern const tARGB kBoxSelectedColor;
+extern const tRGB kTextSelectedColor;
 
 void cMenu::renderUpArrow(const tRect& rect)
 {
-    drawBox(rect, D_004D5380);
+    drawBox(rect, kBoxSelectedColor);
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
 
     tUnknownMenuVertex vertices[6];
     for (int i = 0; i < 6; i++) {
         vertices[i].A = 128;
-        vertices[i].R = static_cast<int>(D_004D53A0.R * 128.0f);
-        vertices[i].G = static_cast<int>(D_004D53A0.G * 128.0f);
-        vertices[i].B = static_cast<int>(D_004D53A0.B * 128.0f);
+        vertices[i].R = static_cast<int>(kTextSelectedColor.R * 128.0f);
+        vertices[i].G = static_cast<int>(kTextSelectedColor.G * 128.0f);
+        vertices[i].B = static_cast<int>(kTextSelectedColor.B * 128.0f);
         vertices[i].Uv.x = 0.0f;
         vertices[i].Uv.y = 0.0f;
         vertices[i].Uv.z = 1.0f;
@@ -616,16 +616,16 @@ INCLUDE_ASM("util/menu", renderDownArrow__5cMenuRC5tRect);
 #ifdef SKIP_ASM
 void cMenu::renderDownArrow(const tRect& rect)
 {
-    drawBox(rect, D_004D5380);
+    drawBox(rect, kBoxSelectedColor);
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
 
     tUnknownMenuVertex vertices[6];
     for (int i = 0; i < 6; i++) {
         vertices[i].A = 128;
-        vertices[i].R = static_cast<int>(D_004D53A0.R * 128.0f);
-        vertices[i].G = static_cast<int>(D_004D53A0.G * 128.0f);
-        vertices[i].B = static_cast<int>(D_004D53A0.B * 128.0f);
+        vertices[i].R = static_cast<int>(kTextSelectedColor.R * 128.0f);
+        vertices[i].G = static_cast<int>(kTextSelectedColor.G * 128.0f);
+        vertices[i].B = static_cast<int>(kTextSelectedColor.B * 128.0f);
         vertices[i].Uv.x = 0.0f;
         vertices[i].Uv.y = 0.0f;
         vertices[i].Uv.z = 1.0f;
@@ -2150,8 +2150,8 @@ void cTextMenuItem::render(const tRect& rect)
     if (focused && CursorPos == length && CursorPos < 15) {
         strcat(text, "_");
     }
-    Menu->drawBox(rect, focused ? D_004D5380 : D_004D5390);
-    const tRGB& rgb = this == Menu->getFocusItem() ? D_004D53A0 : D_004D53B0;
+    Menu->drawBox(rect, focused ? kBoxSelectedColor : kBoxUnselectedColor);
+    const tRGB& rgb = this == Menu->getFocusItem() ? kTextSelectedColor : kTextUnselectedColor;
     tARGB colour;
     colour.A = 1.0f;
     colour.R = rgb.R;
@@ -2297,7 +2297,7 @@ void cColorMenuItem::render(const tRect& rect)
     Menu->drawBox(rect, this == Menu->getFocusItem());
     float barX = rect.X + rect.W - 16.0f - 80.0f;
     float valueX = barX - 16.0f;
-    const tRGB& rgb = this == Menu->getFocusItem() ? D_004D53A0 : D_004D53B0;
+    const tRGB& rgb = this == Menu->getFocusItem() ? kTextSelectedColor : kTextUnselectedColor;
     tARGB colour;
     colour.A = 1.0f;
     colour.R = rgb.R;
@@ -2988,7 +2988,7 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
     bool focused = this == Menu->getFocusItem();
     Menu->drawBox(rect, focused);
     float lineHeight = Menu->getMenuSys()->getFont()->getMaxCharHeight();
-    const tRGB& rgb = this == Menu->getFocusItem() ? D_004D53A0 : D_004D53B0;
+    const tRGB& rgb = this == Menu->getFocusItem() ? kTextSelectedColor : kTextUnselectedColor;
     tARGB colour;
     colour.A = 1.0f;
     colour.R = rgb.R;
@@ -3037,7 +3037,7 @@ void cUnknownGraphMenuItem::render(const tRect& rect)
     float offsetY = graph.Y - Max.y * scaleY;
     if ((Min.y >= 0.0f) != (Max.y > 0.0f)) {
         cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 1) <? 31);
-        setGraphColour(vertices, 2, D_004D5380);
+        setGraphColour(vertices, 2, kBoxSelectedColor);
         t4Vector position;
         position.x = graph.X;
         position.y = offsetY;

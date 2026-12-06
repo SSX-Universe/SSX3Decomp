@@ -67,7 +67,7 @@ cAsyncSys::cAsyncSys()
 {
     mpBuffer = 0;
     mBufferSize = 0;
-    D_004A3610 = this;
+    gpAsyncSys = this;
 }
 #endif
 
@@ -76,7 +76,7 @@ INCLUDE_ASM("sound/asyncsys", _$_9cAsyncSys);
 cAsyncSys::~cAsyncSys()
 {
     ASYNCSYS_DeInit();
-    D_004A3610 = 0;
+    gpAsyncSys = 0;
 }
 #endif
 

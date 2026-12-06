@@ -2,7 +2,7 @@
 #include "debug.h"
 #include "stdio.h"
 
-extern int D_00451008; // nonzero once PRINT_init has run
+extern int PRINTinitialized; // nonzero once PRINT_init has run
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movedevice__F11PRINTDEVICEi);
 #ifdef SKIP_ASM
@@ -43,8 +43,8 @@ void PRINT_init()
 {
     int i;
 
-    if (D_00451008 == 0) {
-        D_00451008 = 1;
+    if (PRINTinitialized == 0) {
+        PRINTinitialized = 1;
         for (i = 0; i < 8; i++) {
             PRINTdevicelist[i].enabled = 0;
         }
@@ -70,8 +70,8 @@ INCLUDE_ASM("realcore/system/cmn/printstr", func_003E5C60);
 // Marks the tables as not set up, so the next print sets them up again.
 void func_003E5C60()
 {
-    if (D_00451008 != 0) {
-        D_00451008 = 0;
+    if (PRINTinitialized != 0) {
+        PRINTinitialized = 0;
     }
 }
 #endif
@@ -84,7 +84,7 @@ void PRINT_vstring(PRINTCHANNEL channel, const char* format, va_list args)
     char text[0x2000];
     int i;
 
-    if (D_00451008 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
     if (PRINTchannellist[channel].enabled) {
@@ -123,7 +123,7 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicestate);
 void PRINT_setdevicestate(PRINTDEVICE device, int state)
 {
     if (PRINTdevicelist[device].func != 0) {
-        if (D_00451008 == 0) {
+        if (PRINTinitialized == 0) {
             PRINT_init();
         }
         PRINT_movedevice(device, state);
@@ -136,7 +136,7 @@ INCLUDE_ASM("realcore/system/cmn/printstr", func_003E5E38);
 // Whether a device is on.
 int func_003E5E38(PRINTDEVICE device)
 {
-    if (D_00451008 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
     return PRINTdevicelist[device].enabled;
@@ -148,7 +148,7 @@ INCLUDE_ASM("realcore/system/cmn/printstr", func_003E5E88);
 // Installs a device's output function.
 void func_003E5E88(PRINTDEVICE device, const char* name, void (*func)(PRINTCHANNEL channel, const char* text))
 {
-    if (D_00451008 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
     PRINTdevicelist[device].name = name;
@@ -160,7 +160,7 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setchannelstate);
 #ifdef SKIP_ASM
 void PRINT_setchannelstate(PRINTCHANNEL channel, int state)
 {
-    if (D_00451008 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
     PRINT_movechannel(channel, state);

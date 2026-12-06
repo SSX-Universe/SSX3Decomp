@@ -7,10 +7,13 @@
 
 class cReplayFramePtr;
 
+class cGameModeMan;
+
 // The rules of one game mode. Only the virtuals used by decompiled code are declared; the vtable pointer is
 // at 0x0 on the PS2.
 class cGameModeHandler {
 public:
+    static cGameModeMan* pManager; // the game mode manager, set by cGameModeMan::getGM
     cGameModeHandler() {}
     virtual ~cGameModeHandler() {}
     virtual void init();
@@ -146,7 +149,6 @@ public:
 class cGameModeMan;
 
 // A second pointer to the game mode manager, which getGM sets (see docs/unnamed_symbols.md).
-extern cGameModeMan* D_004A2C70;
 // Time challenge events. Only the members used by decompiled code are declared.
 class cGMTimeHandler : public cGameModeHandler {
 public:

@@ -5,7 +5,6 @@
 #include "eamath.h"
 
 // Set while the lens effect manager exists (small data, unnamed).
-extern int D_004A3B18;
 
 // The world radius of a halo of the given type (bits 4-6 of its flags). Out of line in the PSP build, where it
 // takes an int; the PS2 switch compares unsigned.
@@ -150,7 +149,7 @@ cLensFxMan::cLensFxMan()
         mNumHalo[i * 2 + 1] = 0;
     }
     D_004A5B80->UnknownVirtual117(func_002E3110, this);
-    D_004A3B18 = 1;
+    cLensFxMan::mbDrawSun = 1;
 }
 #endif
 
@@ -191,7 +190,7 @@ INCLUDE_ASM("visualfx/lensfx", _$_10cLensFxMan);
 cLensFxMan::~cLensFxMan()
 {
     D_004A5B80->UnknownVirtual117(0, 0);
-    D_004A3B18 = 0;
+    cLensFxMan::mbDrawSun = 0;
 }
 #endif
 
@@ -236,7 +235,7 @@ INCLUDE_ASM("visualfx/lensfx", DrawLens__10cLensFxMani);
 #ifdef SKIP_ASM
 void cLensFxMan::DrawLens(int view)
 {
-    if (D_004A3B18) {
+    if (cLensFxMan::mbDrawSun) {
         cSunHalo* sun = mSunHalo[0];
         sun[view].Render(mViewInfo, view);
     }

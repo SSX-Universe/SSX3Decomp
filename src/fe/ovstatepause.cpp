@@ -43,7 +43,6 @@ INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
 #ifdef SKIP_ASM
 // The menu entry texts by option, and the entry the menu was last on (both unnamed).
 extern const char* D_00441BC0[];
-extern unsigned char D_004A2468;
 
 void cOVTemplate_PauseMenu::onCreateScreen()
 {
@@ -98,7 +97,7 @@ void cOVTemplate_PauseMenu::onCreateScreen()
     }
     cUIThing* menu = UnknownC0->getObjectByHashName(GetHashValue32("Menu"));
     if (menu) {
-        static_cast<cUIMenu*>(menu)->setSelectedByIndex(D_004A2468);
+        static_cast<cUIMenu*>(menu)->setSelectedByIndex(cOVTemplate_PauseMenu::mSelectedMenuIndex);
     }
     cAudioInterface::bxAudio()->PauseAudio();
 }
@@ -106,7 +105,7 @@ void cOVTemplate_PauseMenu::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatepause", onGainTransition__21cOVTemplate_PauseMenub);
 #ifdef SKIP_ASM
-extern const char* D_00441C30[]; // the pause menu icon names (see docs/unnamed_symbols.md)
+extern const char* gMenuItemIcons[]; // the pause menu icon names (see docs/unnamed_symbols.md)
 
 // Once per screen, shows only the icons of the menu's options and stacks them 40 units apart.
 bool cOVTemplate_PauseMenu::onGainTransition(bool gained)
@@ -115,7 +114,7 @@ bool cOVTemplate_PauseMenu::onGainTransition(bool gained)
         mMoveIcons = false;
         char name[64];
         for (int i = 0; i < 14; i++) {
-            sprintf(name, "%s group", D_00441C30[i]);
+            sprintf(name, "%s group", gMenuItemIcons[i]);
             cUIThing* icon = UnknownC0->getObjectByHashName(GetHashValue32(name));
             if (icon) {
                 icon->setVisible(false);
@@ -123,7 +122,7 @@ bool cOVTemplate_PauseMenu::onGainTransition(bool gained)
         }
         for (int i = 0; i < 8; i++) {
             if (i < mPauseMenuNumOptions) {
-                sprintf(name, "%s group", D_00441C30[mPauseMenuOptions[i]]);
+                sprintf(name, "%s group", gMenuItemIcons[mPauseMenuOptions[i]]);
                 cUIThing* icon = UnknownC0->getObjectByHashName(GetHashValue32(name));
                 if (icon) {
                     icon->setVisible(true);
@@ -147,7 +146,6 @@ extern const tARGB D_004C8AE8;
 extern const tARGB D_004C8AF8;
 extern const tARGB D_004C8B08;
 extern const tARGB D_004C8B18;
-extern unsigned char D_004A2468;
 
 // PSP free functions, inline on the PS2.
 static inline void setWidgetHiliteColor(cUIText* text, bool second)
@@ -178,7 +176,7 @@ void cOVTemplate_PauseMenu::onGainFocus(cUIState* previous)
             break;
         }
         if (text) {
-            if (i == D_004A2468) {
+            if (i == cOVTemplate_PauseMenu::mSelectedMenuIndex) {
                 setWidgetHiliteColor(text, UnknownD8[mPauseMenuOptions[i]]);
             } else {
                 setWidgetUnHiliteColor(text, UnknownD8[mPauseMenuOptions[i]]);
@@ -286,7 +284,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             return;
         }
         sound->playSound(6);
-        D_004A2468 = menu->getSelectedIndex();
+        cOVTemplate_PauseMenu::mSelectedMenuIndex = menu->getSelectedIndex();
         int frame = UnknownC0->getFrameByLabel(GetHashValue32("trans_out"));
         UnknownC0->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         mScreenExiting = true;
@@ -396,21 +394,21 @@ bool cOVTemplate_PauseMenu::onInputBegin(cUIInput* pInput)
 INCLUDE_ASM("fe/ovstatepause", setPDAIconColor__21cOVTemplate_PauseMenuib);
 #ifdef SKIP_ASM
 // The pause menu icons' names (see docs/unnamed_symbols.md).
-extern const char* D_00441C30[];
+extern const char* gMenuItemIcons[];
 
 // Plays an icon's selected frame, or puts the playing thread back on its resting frame.
 void cOVTemplate_PauseMenu::setPDAIconColor(int icon, bool selected)
 {
     if (selected) {
         char label[64];
-        sprintf(label, "%s_S", D_00441C30[icon]);
+        sprintf(label, "%s_S", gMenuItemIcons[icon]);
         unsigned short frame = UnknownC0->getFrameByLabel(GetHashValue32(label));
         if (frame != 0xFFFF && mpThread == 0) {
             mpThread = UnknownC0->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
     } else {
         char label[64];
-        sprintf(label, "%s_R", D_00441C30[icon]);
+        sprintf(label, "%s_R", gMenuItemIcons[icon]);
         unsigned short frame = UnknownC0->getFrameByLabel(GetHashValue32(label));
         if (frame != 0xFFFF) {
             mpThread->setCurrentFrameNumber(frame);

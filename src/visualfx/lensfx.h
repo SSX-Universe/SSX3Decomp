@@ -61,6 +61,7 @@ public:
 // Draws the lens halos. Only the members used by decompiled code are declared.
 class cLensFxMan {
 public:
+    static int mbDrawSun;
     cLensFxMan();
     virtual ~cLensFxMan();
     virtual void beginDrawFrame(); // PSP name, as are the next two (PSP order)

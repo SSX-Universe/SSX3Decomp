@@ -18,7 +18,7 @@
 #include "visualfx/renderstateman.h"
 
 // camera/race/racealgorithms: the static axis-swap matrix a view matrix starts from.
-extern t4Matrix D_004C53A0;
+extern t4Matrix CamAxisFlip;
 
 INCLUDE_ASM("camera/camera", __13cSimpleCamera);
 #ifdef SKIP_ASM
@@ -110,7 +110,7 @@ INCLUDE_ASM("camera/camera", updateCamMat__13cSimpleCamera);
 // The view matrix: the rotation of Pose.Q, then the position moved to the camera's origin.
 void cSimpleCamera::updateCamMat()
 {
-    CamMat = D_004C53A0;
+    CamMat = CamAxisFlip;
     t4Matrix rotation;
     static_cast<const tquat&>(Pose.Q).matrix(rotation);
     CamMat *= rotation;
@@ -294,7 +294,7 @@ void tUnknownFECamera::func_0015E050(const t4Vector& eye, const t4Vector& target
     Pose = algorithm.getPose();
     // updateCamMat() inlined by retail.
     const tquat& orientation = static_cast<const tquat&>(Pose.Q);
-    CamMat = D_004C53A0;
+    CamMat = CamAxisFlip;
     t4Matrix rotation;
     orientation.matrix(rotation);
     CamMat *= rotation;
@@ -476,7 +476,7 @@ void cCamera::updateCamMat()
 
     // cSimpleCamera::updateCamMat, inlined.
     const tquat& orientation = static_cast<const tquat&>(Pose.Q);
-    CamMat = D_004C53A0;
+    CamMat = CamAxisFlip;
     t4Matrix rotation;
     orientation.matrix(rotation);
     CamMat *= rotation;

@@ -51,8 +51,8 @@ void func_001E38B8(int profile);
 // The user awards, and the next medal levels worked out from them (see docs/unnamed_symbols.md).
 extern cBEUserAwards D_004C3EF0;
 extern int D_004A1260;
-extern int D_00440F48[3];
-extern int D_00440F58[3];
+extern int gNextCollectiblesLimit[3];
+extern int gNextBigChallengesLimit[3];
 // [peak][eBEMedalID] big challenge counts needed for each medal.
 extern int D_0045B018[][4];
 

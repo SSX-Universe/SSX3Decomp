@@ -33,7 +33,7 @@
 #ifdef SKIP_ASM
 // The world-to-camera axis swap that camera/camera's updateCamMat functions start from (unnamed; see
 // docs/unnamed_symbols.md).
-t4Matrix D_004C53A0(0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+t4Matrix CamAxisFlip(0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
 // Sets up camera.cpp's shake table before main (PSP name and type).
 struct cCamShakeValuesTableStaticInitializer {

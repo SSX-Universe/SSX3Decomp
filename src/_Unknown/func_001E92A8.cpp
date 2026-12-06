@@ -42,7 +42,7 @@ void splitTextPictLine(tTextPictLine* line)
             *d = 0;
             unsigned int hash = GetHashValue32(name);
             const tUnknownTextPict* pict = 0;
-            for (const tUnknownTextPict* entry = D_004C8980; entry->hashName; entry++) {
+            for (const tUnknownTextPict* entry = gTextPictDB; entry->hashName; entry++) {
                 if (entry->hashName == hash) {
                     pict = entry;
                     break;

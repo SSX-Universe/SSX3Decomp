@@ -15,7 +15,7 @@ struct tUnknownTextPict {
     /* 0x14 */ char Unknown14[0x10];
 };
 
-extern tUnknownTextPict D_004C8980[];
+extern tUnknownTextPict gTextPictDB[];
 
 // PSP name and layout. Even elements are runs of text and odd ones pictures.
 struct tTextPictElemSpec {

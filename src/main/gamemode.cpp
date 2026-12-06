@@ -97,7 +97,7 @@ cGameModeMan* cGameModeMan::getGM()
         if (!aHandler[6]) {
             aHandler[6] = new ("GM Handler", 0, 0) cGMRivalPointHandler;
         }
-        D_004A2C70 = instance;
+        cGameModeHandler::pManager = instance;
         instance->iCurrentGameEvent = -1;
         instance->iHeatNum = 0;
         instance->iCurrModeHandler = 0;

@@ -41,9 +41,9 @@
 
 extern char D_004A26E8[]; // the transport overlay's screen name
 // The unhighlighted pair of the map screen's text colours (shared with cOVState_MAP); the real names aren't known.
-extern const tARGB D_004C8B48;
-extern const tARGB D_004C8B58;
-extern const tARGB D_004C8B38; // the highlighted text colour
+extern const tARGB kMAPCOLOR_REGULAR_LOCKED;
+extern const tARGB kMAPCOLOR_REGULAR;
+extern const tARGB kMAPCOLOR_HIGHLIGHTED; // the highlighted text colour
 extern cUISoundInterface D_004A5A58; // the silent default sound interface
 extern char D_004A25F8[]; // "pghl", the peak goal highlight
 extern char D_004A2600[]; // "ehl", the event highlight
@@ -387,12 +387,12 @@ void cUITemplate_MAP::setupMenus()
     cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_Yes"));
     if (thing) {
         thing->setMiscData(0);
-        thing->setColour(D_004C8B58);
+        thing->setColour(kMAPCOLOR_REGULAR);
     }
     thing = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No"));
     if (thing) {
         thing->setMiscData(1);
-        thing->setColour(D_004C8B58);
+        thing->setColour(kMAPCOLOR_REGULAR);
     }
 }
 #endif
@@ -836,7 +836,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             break;
         default:
-            widget->setColour(D_004C8B38);
+            widget->setColour(kMAPCOLOR_HIGHLIGHTED);
             break;
         }
         break;
@@ -858,7 +858,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                                    mbLocationUnlocked[mPeak][mSelectedEvent][widget->getMiscData()]);
             break;
         default:
-            widget->setColour(D_004C8B38);
+            widget->setColour(kMAPCOLOR_HIGHLIGHTED);
             break;
         }
         break;
@@ -2389,12 +2389,12 @@ INCLUDE_ASM("fe/ovstatemap", setWidgetHiliteColor__15cUITemplate_MAPP7cUITextb);
 #ifdef SKIP_ASM
 void cUITemplate_MAP::setWidgetHiliteColor(cUIText* text, bool hilite)
 {
-    extern const tARGB D_004C8B28;
+    extern const tARGB kMAPCOLOR_HIGHLIGHTED_LOCKED;
     if (text) {
         if (hilite) {
-            text->setColour(D_004C8B38);
+            text->setColour(kMAPCOLOR_HIGHLIGHTED);
         } else {
-            text->setColour(D_004C8B28);
+            text->setColour(kMAPCOLOR_HIGHLIGHTED_LOCKED);
         }
     }
 }
@@ -2407,9 +2407,9 @@ void cUITemplate_MAP::setWidgetUnHiliteColor(cUIText* text, bool hilite)
 {
     if (text) {
         if (hilite) {
-            text->setColour(D_004C8B58);
+            text->setColour(kMAPCOLOR_REGULAR);
         } else {
-            text->setColour(D_004C8B48);
+            text->setColour(kMAPCOLOR_REGULAR_LOCKED);
         }
     }
 }
@@ -2600,12 +2600,12 @@ bool cOVState_MAP::onGainTransition(bool gained)
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_Yes")));
         if (text != 0) {
             text->setMiscData(0);
-            text->setColour(D_004C8B58);
+            text->setColour(kMAPCOLOR_REGULAR);
         }
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No")));
         if (text != 0) {
             text->setMiscData(1);
-            text->setColour(D_004C8B58);
+            text->setColour(kMAPCOLOR_REGULAR);
         }
     }
     return false;
@@ -2903,14 +2903,14 @@ void cOVState_MAP::onUpdate()
 INCLUDE_ASM("fe/ovstatemap", setWidgetHiliteColor__12cOVState_MAPP7cUITextb);
 #ifdef SKIP_ASM
 // The map screen's text colours; the real names aren't known.
-extern const tARGB D_004C8B28;
+extern const tARGB kMAPCOLOR_HIGHLIGHTED_LOCKED;
 
 void cOVState_MAP::setWidgetHiliteColor(cUIText* text, bool hilite)
 {
     if (hilite) {
-        text->setColour(D_004C8B38);
+        text->setColour(kMAPCOLOR_HIGHLIGHTED);
     } else {
-        text->setColour(D_004C8B28);
+        text->setColour(kMAPCOLOR_HIGHLIGHTED_LOCKED);
     }
 }
 #endif
@@ -2918,15 +2918,15 @@ void cOVState_MAP::setWidgetHiliteColor(cUIText* text, bool hilite)
 INCLUDE_ASM("fe/ovstatemap", setWidgetUnHiliteColor__12cOVState_MAPP7cUITextb);
 #ifdef SKIP_ASM
 // The unhighlighted pair of the map screen's text colours; the real names aren't known.
-extern const tARGB D_004C8B48;
-extern const tARGB D_004C8B58;
+extern const tARGB kMAPCOLOR_REGULAR_LOCKED;
+extern const tARGB kMAPCOLOR_REGULAR;
 
 void cOVState_MAP::setWidgetUnHiliteColor(cUIText* text, bool hilite)
 {
     if (hilite) {
-        text->setColour(D_004C8B58);
+        text->setColour(kMAPCOLOR_REGULAR);
     } else {
-        text->setColour(D_004C8B48);
+        text->setColour(kMAPCOLOR_REGULAR_LOCKED);
     }
 }
 #endif
