@@ -43,6 +43,7 @@ public:
     int MONITOR_Paused() { return mPaused; } // PSP name; a July 17 linkonce, so inline
     // The index of the nth free callback slot, or -1.
     int func_002ADC30(int nth);
+    void func_002ADD78(int slot); // resets one instance (unnamed)
     // Frees every slot that would call callback.
     void MONITOR_DestroyAll(int (cController::*callback)(cController&, cMonitorInstance*));
     // Posts a callback to run after delayMs (a delayed sound).

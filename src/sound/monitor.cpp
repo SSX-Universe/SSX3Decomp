@@ -1,5 +1,6 @@
 #include "common.h"
 #include "sound/monitor.h"
+#include "sound/bankmonitor.h"
 #include "sound/soundsys.h"
 
 INCLUDE_ASM("sound/monitor", __16cMonitorInstance);
@@ -159,9 +160,24 @@ int cMonitor::MONITOR_Create(int delayMs, int (cController::*callback)(cControll
 }
 #endif
 
-INCLUDE_ASM("sound/monitor", func_002ADD78);
+INCLUDE_ASM("sound/monitor", func_002ADD78__8cMonitori);
+#ifdef SKIP_ASM
+void cMonitor::func_002ADD78(int slot)
+{
+    mMonitorInstance[slot].Reset();
+}
+#endif
 
 INCLUDE_ASM("sound/monitor", func_002ADDA0__12cBankMonitor);
+#ifdef SKIP_ASM
+// Resets every instance.
+void cBankMonitor::func_002ADDA0()
+{
+    for (int i = 0; i < 48; i++) {
+        mMonitorInstance[i].Reset();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/monitor", MONITOR_DestroyAll__8cMonitorPM11cControllerFP11cControllerR11cControllerP16cMonitorInstance_i);
 #ifdef SKIP_ASM

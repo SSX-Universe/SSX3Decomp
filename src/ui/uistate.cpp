@@ -33,9 +33,27 @@ cUIState::~cUIState()
 }
 #endif
 
-INCLUDE_ASM("ui/uistate", func_0039E438);
+INCLUDE_ASM("ui/uistate", func_0039E438__8cUIStatec);
+#ifdef SKIP_ASM
+void cUIState::func_0039E438(char ctrl)
+{
+    if (ctrl < 0) {
+        mCtrlBits = 0xFF;
+        return;
+    }
+    char bit = 1 << ctrl;
+    mCtrlBits |= bit;
+}
+#endif
 
-INCLUDE_ASM("ui/uistate", func_0039E470);
+INCLUDE_ASM("ui/uistate", func_0039E470__8cUIStatec);
+#ifdef SKIP_ASM
+void cUIState::func_0039E470(char ctrl)
+{
+    char mask = ~(1 << ctrl);
+    mCtrlBits &= mask;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", onDestroyScreen__8cUIState);
 #ifdef SKIP_ASM

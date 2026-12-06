@@ -77,6 +77,10 @@ void MEM_printclassf(int classID, const char* format, void (*print)(const char* 
 void MEM_printclass(int classID);
 // A block's name from the data after its header (always null on the PS2).
 const char* func_00252658(void* data);
+// A block's type word, from the header before its data.
+int func_00252650(void* data);
+// Stores the text of a block whose type has bit 0x800; returns whether it did.
+int func_00252688(void* data, const char* text);
 // The text a block's header carries when its type has bit 0x800, else null.
 const char* func_00252660(void* data);
 // Checks a block's header; returns the index of its status in MEM_printclassf's table ("BAD", "ok", ...).

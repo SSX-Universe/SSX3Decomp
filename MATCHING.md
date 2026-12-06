@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,491 | 69.45% |
+| Matching | 10,503 | 69.53% |
 | Partial | 353 | 2.34% |
-| Not started | 4,262 | 28.21% |
+| Not started | 4,250 | 28.13% |
 | **Total** | **15,106** | |
 
-Code matched: 1,922,464 of 3,333,236 bytes (57.68%).
+Code matched: 1,922,960 of 3,333,236 bytes (57.69%).
 
 ## Per-file summary
 
@@ -170,6 +170,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `fe/festateprofile` | 17 | 1 | 0 | 18 |
 | `object/rollermodifier` | 16 | 2 | 0 | 18 |
+| `sound/monitor` | 17 | 1 | 0 | 18 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
@@ -187,13 +188,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemode` | 16 | 0 | 0 | 16 |
 | `object/parentmodifier` | 15 | 1 | 0 | 16 |
 | `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
-| `sound/monitor` | 15 | 1 | 2 | 18 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
+| `ui/uistate` | 15 | 0 | 2 | 17 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `world/wscriptcache` | 14 | 1 | 0 | 15 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
@@ -203,6 +204,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatememcard` | 13 | 1 | 9 | 23 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
+| `object/keyframeanim` | 12 | 2 | 0 | 14 |
 | `realcore/file/cmn/hlsfile` | 14 | 0 | 5 | 19 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
@@ -214,7 +216,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenethelppopup` | 13 | 0 | 0 | 13 |
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
-| `ui/uistate` | 13 | 0 | 4 | 17 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `visualfx/lensfx` | 9 | 4 | 1 | 14 |
@@ -229,7 +230,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `main/gamerender` | 12 | 0 | 11 | 23 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
-| `object/keyframeanim` | 10 | 2 | 2 | 14 |
 | `object/railmodifier` | 10 | 2 | 0 | 12 |
 | `render/ps2bezierman` | 10 | 2 | 7 | 19 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
@@ -358,6 +358,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/dirtydnas` | 4 | 1 | 0 | 5 |
 | `lib/spch/spchrslv` | 5 | 0 | 0 | 5 |
 | `lib/spch/spchrule` | 5 | 0 | 0 | 5 |
+| `mem/memstd` | 5 | 0 | 0 | 5 |
 | `object/animdelta` | 5 | 0 | 0 | 5 |
 | `object/counternode` | 5 | 0 | 0 | 5 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
@@ -407,6 +408,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bx` | 3 | 0 | 0 | 3 |
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
 | `fe/festatelegal` | 3 | 0 | 0 | 3 |
+| `input/input` | 3 | 0 | 0 | 3 |
 | `intersect/nash` | 2 | 1 | 3 | 6 |
 | `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchsamp` | 2 | 1 | 0 | 3 |
@@ -436,7 +438,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fe` | 2 | 0 | 0 | 2 |
 | `fe/fesound` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
-| `input/input` | 2 | 0 | 1 | 3 |
 | `mem/memprint` | 2 | 0 | 0 | 2 |
 | `realcore/file/cmn/loadpack` | 2 | 0 | 0 | 2 |
 | `realcore/std/cmn/strconv` | 2 | 0 | 0 | 2 |
@@ -451,6 +452,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
 | `sound/midisys` | 2 | 0 | 0 | 2 |
 | `sound/sndplayopts` | 2 | 0 | 1 | 3 |
+| `ui/uiicon` | 2 | 0 | 2 | 4 |
 | `util/noisefunctions` | 2 | 0 | 0 | 2 |
 | `util/surfprop` | 2 | 0 | 0 | 2 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
@@ -2075,7 +2077,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `mem/memprintf` | 1 | 0 | 0 | 1 |
-| `mem/memstd` | 1 | 0 | 4 | 5 |
 | `mem/memvalid` | 1 | 0 | 2 | 3 |
 | `object/fencenode` | 1 | 0 | 8 | 9 |
 | `realcore/codec/cmn/refsize` | 1 | 0 | 0 | 1 |
@@ -2124,7 +2125,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sstvol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/svol` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
-| `ui/uiicon` | 1 | 0 | 3 | 4 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
 | `world/worldinterface` | 1 | 0 | 0 | 1 |
 | `wscript/wscripttask` | 1 | 0 | 0 | 1 |
@@ -30403,10 +30403,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/input`
 
-2 matching, 0 partial, 1 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cInput::func_00320C18(int, eButtonModifiers, float, float, float, float, float, float, float, float)` | Matching | 91.67% | 48 |
 | `cInput::getValue(eInputStates)` | Matching | 90.00% | 40 |
 | `cInput::getState(eInputStates)` | Matching | 90.00% | 40 |
 
@@ -31760,11 +31761,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `mem/memstd`
 
-1 matching, 0 partial, 4 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `MEM_size` | Matching | 100.00% | 8 |
+| `func_00252650` | Matching | 100.00% | 8 |
+| `func_00252658` | Matching | 100.00% | 8 |
+| `func_00252660` | Matching | 100.00% | 40 |
+| `func_00252688` | Matching | 91.67% | 48 |
 
 ### `mem/memvalid`
 
@@ -32331,7 +32336,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/keyframeanim`
 
-10 matching, 2 partial, 2 not started (14 total)
+12 matching, 2 partial, 0 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32346,6 +32351,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimFrame::cAnimFrame(tAnimRecord const *, float)` | Matching | 96.15% | 104 |
 | `cCamAnimFrame::cCamAnimFrame(tAnimRecord const *, float)` | Matching | 94.50% | 80 |
 | `cAnimFrame::update(float)` | Partial | 94.45% | 296 |
+| `cAnimFrame::func_00351410(cBxReplayFrame *)` | Matching | 92.86% | 56 |
+| `cAnimFrame::func_00351448(cBxReplayFrame *)` | Matching | 92.86% | 56 |
 | `cCamAnimFrame::update(float)` | Matching | 87.50% | 32 |
 
 ### `object/meshanimnode`
@@ -35616,7 +35623,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/monitor`
 
-15 matching, 1 partial, 2 not started (18 total)
+17 matching, 1 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35626,6 +35633,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMonitorInstance::Disable` | Matching | 100.00% | 8 |
 | `cMonitor::MONITOR_BeginMonitoring` | Matching | 100.00% | 32 |
 | `cMonitor::MONITOR_Update` | Matching | 100.00% | 32 |
+| `cMonitor::func_002ADD78(int)` | Matching | 100.00% | 40 |
+| `cBankMonitor::func_002ADDA0` | Matching | 100.00% | 64 |
 | `cMonitor::~cMonitor(void)` | Matching | 99.65% | 296 |
 | `cMonitor::cMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.59% | 256 |
 | `cMonitor::MONITOR_Create(int, int (cController::*)(cController &, cMonitorInstance *), void *, int, int, int, int)` | Matching | 98.15% | 216 |
@@ -36380,11 +36389,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiicon`
 
-1 matching, 0 partial, 3 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIIcon::setTextureByHashValue(int)` | Matching | 100.00% | 56 |
+| `func_00398A60(float &, float &)` | Matching | 83.33% | 24 |
 
 ### `ui/uilistbox`
 
@@ -36527,7 +36537,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistate`
 
-13 matching, 0 partial, 4 not started (17 total)
+15 matching, 0 partial, 2 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36542,6 +36552,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIState::cUIState(cUIEngine *)` | Matching | 96.67% | 120 |
 | `cUIState::cUIState(cUIEngine *, cUIState *)` | Matching | 96.67% | 120 |
 | `cUIState::updateScreens` | Matching | 95.00% | 80 |
+| `cUIState::func_0039E438(char)` | Matching | 92.86% | 56 |
+| `cUIState::func_0039E470(char)` | Matching | 91.67% | 48 |
 | `cUIState::onDestroyScreen` | Matching | 87.50% | 32 |
 | `cUIState::addScreen(cUIScreen *)` | Matching | 87.50% | 32 |
 

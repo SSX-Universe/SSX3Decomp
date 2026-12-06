@@ -109,10 +109,14 @@ public:
     virtual void* getData(int);
     virtual int handleEvent(int, void *);
 
+    // Unnamed (not out of line in the PSP build): let a controller in (all of them when negative) or shut it out.
+    void func_0039E438(char ctrl);
+    void func_0039E470(char ctrl);
+
     /* 0x0C */ unsigned int mHashName;
     /* 0x10 */ cUIEngine* mpEngine;
     /* 0x14 */ char mCurrentCtrl;
-    /* 0x15 */ unsigned char mCtrlBits;
+    /* 0x15 */ unsigned char mCtrlBits; // one bit per controller the state listens to
     /* 0x16 */ char Unknown16[0x2];
     /* 0x18 */ unsigned int miMiscData;
     /* 0x1C */ tAttrState mAttrState;

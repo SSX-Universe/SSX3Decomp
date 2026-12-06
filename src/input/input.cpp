@@ -9,7 +9,14 @@ float cInput::getValue(eInputStates state)
 }
 #endif
 
-INCLUDE_ASM("input/input", func_00320C18);
+INCLUDE_ASM("input/input", func_00320C18__6cInputi16eButtonModifiersffffffff);
+#ifdef SKIP_ASM
+float cInput::func_00320C18(int state, eButtonModifiers modifier, float c1, float c2, float c3, float c4, float c5,
+                            float c6, float c7, float c8)
+{
+    return Map->func_00321010(Pad, state, modifier, c1, c2, c3, c4, c5, c6, c7, c8);
+}
+#endif
 
 INCLUDE_ASM("input/input", getState__6cInput12eInputStates);
 #ifdef SKIP_ASM

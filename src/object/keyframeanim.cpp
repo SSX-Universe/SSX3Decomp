@@ -1,6 +1,7 @@
 #include "common.h"
 #include "world/chunkresolve.h"
 #include "object/keyframeanim.h"
+#include "bx/replayframe.h"
 #include "realmem.h"
 #include "eamath.h"
 
@@ -39,9 +40,21 @@ void cAnimFrame::init()
 }
 #endif
 
-INCLUDE_ASM("object/keyframeanim", func_00351410);
+INCLUDE_ASM("object/keyframeanim", func_00351410__10cAnimFrameP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAnimFrame::func_00351410(cBxReplayFrame* data)
+{
+    data->write(reinterpret_cast<const char*>(Seg), sizeof(Seg));
+}
+#endif
 
-INCLUDE_ASM("object/keyframeanim", func_00351448);
+INCLUDE_ASM("object/keyframeanim", func_00351448__10cAnimFrameP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAnimFrame::func_00351448(cBxReplayFrame* data)
+{
+    data->read(reinterpret_cast<char*>(Seg), sizeof(Seg));
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", __14cMeshAnimFramePC11tAnimRecordf);
 #ifdef SKIP_ASM

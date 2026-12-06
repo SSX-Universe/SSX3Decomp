@@ -6,7 +6,16 @@
 
 INCLUDE_ASM("ui/uiicon", setUIData__7cUIIconP13tUIBaseObject);
 
-INCLUDE_ASM("ui/uiicon", func_00398A60);
+INCLUDE_ASM("ui/uiicon", func_00398A60__FRfT0);
+#ifdef SKIP_ASM
+// Swaps two floats.
+void func_00398A60(float& a, float& b)
+{
+    float t = a;
+    a = b;
+    b = t;
+}
+#endif
 
 INCLUDE_ASM("ui/uiicon", render2D__7cUIIconff);
 
