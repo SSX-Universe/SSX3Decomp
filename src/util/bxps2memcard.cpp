@@ -432,7 +432,11 @@ INCLUDE_ASM("util/bxps2memcard", func_002C53E0__11cPS2MemCardiPUs);
 #ifdef SKIP_ASM
 void cPS2MemCard::func_002C53E0(int device, unsigned short* text)
 {
-    switch (Devices[device].Formatted != 0 ? Devices[device].Result : -2) {
+    if (!Devices[device].Formatted) {
+        strcpy(text, " ");
+        return;
+    }
+    switch (Devices[device].Result) {
     case -2:
         strcpy(text, " ");
         break;

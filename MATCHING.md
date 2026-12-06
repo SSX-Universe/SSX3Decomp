@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,195 | 67.49% |
-| Partial | 329 | 2.18% |
+| Matching | 10,196 | 67.50% |
+| Partial | 328 | 2.17% |
 | Not started | 4,582 | 30.33% |
 | **Total** | **15,106** | |
 
-Code matched: 1,838,320 of 3,333,236 bytes (55.15%).
+Code matched: 1,838,560 of 3,333,236 bytes (55.16%).
 
 ## Per-file summary
 
@@ -37,7 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `ai/rider` | 90 | 7 | 9 | 106 |
 | `sound/ssxSFX` | 88 | 5 | 27 | 120 |
-| `util/bxps2memcard` | 90 | 1 | 2 | 93 |
+| `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
 | `wscript/wscriptfunc` | 80 | 6 | 0 | 86 |
@@ -37474,7 +37474,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/bxps2memcard`
 
-90 matching, 1 partial, 2 not started (93 total)
+91 matching, 0 partial, 2 not started (93 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37535,6 +37535,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2MemCard::func_002C4788(char const *, char *, int)` | Matching | 99.67% | 120 |
 | `cPS2MemCard::func_002C4410` | Matching | 99.64% | 112 |
 | `cPS2MemCard::GetDeviceName(int, unsigned short *, int)` | Matching | 99.52% | 176 |
+| `cPS2MemCard::func_002C53E0(int, unsigned short *)` | Matching | 99.40% | 240 |
 | `cPS2MemCard::GetTitleString(int, unsigned short *)` | Matching | 98.30% | 344 |
 | `cPS2MemCard::func_002C6280` | Matching | 98.21% | 224 |
 | `cPS2MemCard::func_002C42B0` | Matching | 97.59% | 184 |
@@ -37553,7 +37554,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2MemCard::IsRemovable` | Matching | 91.67% | 48 |
 | `cPS2MemCard::SpaceRequired` | Matching | 91.67% | 48 |
 | `cPS2MemCard::IsDamaged` | Matching | 91.67% | 48 |
-| `cPS2MemCard::func_002C53E0(int, unsigned short *)` | Partial | 91.40% | 240 |
 | `cPS2MemCard::func_002C52D8` | Matching | 90.00% | 40 |
 | `cPS2MemCard::FileExistsError` | Matching | 90.00% | 40 |
 | `cPS2MemCard::GetFileDate(int, unsigned short *)` | Matching | 89.00% | 40 |

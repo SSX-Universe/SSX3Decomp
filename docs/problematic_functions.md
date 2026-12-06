@@ -96,7 +96,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | sound/ssxSpeech | `func_002A1E68__9cSSXAudioP6cRider` | 92.41% | equivalent | Same size. The jump table's case 5 (a movn on a constant 1 in retail), the register holding D_00536730[0], and one shared movz tail in the ranking branch. Tried (14): if chains, switches, inline helpers, bool and int flags |
 | object/crowdman3d | `func_00343C60__11cCrowdMan3dG11tResourceID` | 83.14% | equivalent | The inlined add(): retail keeps a byte-offset induction variable for the instance slots next to the slot pointer, so it saves one more register (frame 0x50, ours 0x40). Tried a slot reference, `==` against Invalid(), a direct -1 compare |
 | object/crowdman3d | `func_00344898__22tUnknownCrowd3DSectionUi` | 85.22% | equivalent | The inlined remove() loop: retail forms the slot pointer inside the outer loop, ours hoists it and saves one more register (frame 0x80, ours 0x90). Comparing m_ID by hand gives 92.8% but breaks func_00343F38, which shares remove(). Tried a by-reference parameter, continue, a local ID |
-| util/bxps2memcard | `func_002C53E0__11cPS2MemCardiPUs` | 91.40% | equivalent | Only the status dispatch: retail branches straight to the first strcpy when the card is not formatted and reloads the row address before reading Result; ours goes through the switch with -2. Tried: an \|\| chain (85.90%), an entry pointer (88.40%), a nested switch (70.07%), a status local (87.32%) |
 | wscript/wscriptman | `doOnCollideScript__11cWScriptManPC12tCollideInfoPC14tIntersectInfoP6cBeing` | 99.89% | equivalent | Only the script ID's stack slot: retail has the ID at sp+0x24 and the cLunoVM at sp+0x20, ours the other way round. Tried: other ID declarations and comparisons, and an inline for the local-table branch 2026-12-06: the ID declared at function scope (before or after `previous`) changes nothing; reordering func/result/vm is far worse (84-93%). |
 | wscript/wscriptman | `checkGate__11cWScriptManG11tResourceIDN21` | 98.48% | equivalent | The second instance lookup goes through a1 in retail (a bnel/b shape the other two lookups don't have), and the registers for the from/to instances and for the distance and factor floats are swapped. Tried: every declaration order, a temporary for the second lookup, other places for the factor |
 | fe/ovstatemap | `setupMenus__15cUITemplate_MAP` | 99.46% | equivalent | Only the ConfirmMenu_Yes/No tail: retail keeps the widget pointer in s1 (the menu-text pointer's register), ours in a2. Writing it with the function's `text` variable gets s1 there but swaps s0/s1 in the first half (98.6-98.8%). Tried: a loop-local text pointer, declaring the goal-loop counter first. The `empty` flag, assigned twice, gives retail's two xori/beqz tests of the 0x17 empty-slot marker |
@@ -361,7 +360,7 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | fe/messagecenter | `func_001E34D8__Fi` | 81.43% | equivalent | Same instructions; retail forms the two record addresses with the multiplies in item-then-next order and reuses a0 for the first address, ours allocates different registers and sets -1 one instruction earlier. Ternary, if/else, `int result = -1`, and swapped pointer declaration orders were tried. |
 | fe/messagecenter | `func_001E48B0__22cOVState_MESSAGECENTER` | 98.04% | equivalent | Same instructions; the message-count sum is kept in a saved register by retail (`s0`, then copied to the count in the first show call's delay slot), ours keeps it in `v0`, and the last two stores (`mScrollItemCurrent`, then `mScrollItemOffset` from `mFirstRow`) load the menu pointer and the byte in the opposite order. Tried: sum local, two-step count, a local menu pointer, int/uchar locals. |
 | fe/messagecenter | `func_001E4C78__22cOVState_MESSAGECENTERiiiUc` | 88.44% | equivalent | Same instructions and string order; retail uses nine saved registers (this, item, row, record, variant, entry, info, row*4 and the FAQIcon array base `this + 0xBC`), computing row*4 before the `Folder` test and the base in its branch delay slot, and ours merges the base into the load offsets and orders the saved registers differently. Tried: `category` local or none, entry/info pointers, a `cUIIcon** icons = mFAQIcon` local at either level. |
-| visualfx/worldlightman | `func_002F5A70__14cWorldLightMani` | 72.34% | equivalent | Same logic (a free node, else the oldest tick). Retail hoists the -1 constant and both 0x10 offsets above the first test and lays the loop-exit paths differently; ours emits the constants in the loop. Tried: for/do-while loops, pointer and index forms, ~RID == 0 for the first test (best) |
+| visualfx/worldlightman | `func_002F5A70__14cWorldLightMani` | 72.34% | equivalent | Same logic (a free node, else the oldest tick). Retail hoists the -1 constant and both 0x10 offsets above the first test and lays the loop-exit paths differently; ours emits the constants in the loop. Tried: for/do-while loops, pointer and index forms, ~RID == 0 for the first test (best) 2026-12-06: nine plain loop forms (a `for` over the eight nodes with a break or a return on the free node; `while (node->RID != invalid)` with the count test inside and `return &OverlapNodeList[i]` after it; indexed or with a node pointer): 25-57%, all worse than the current form. |
 
 ## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
 Only the order of three stores differs. Retail: FlexNode (0xC of the new node), type (0x8), then Node
@@ -635,7 +634,10 @@ looping on index itself (94.1%).
 Same calls, stack arguments and stores. The two flags that come from the mode's word at 0x9C (on and off) are
 `movz`/`movn` from a preloaded 1 in retail. Ours are `sltu`/`sltiu`, so the code is 4 instructions shorter and the
 registers differ. Tried: `x != 0` / `!x`, `x ? 1 : 0` / `x ? 0 : 1`, `? true : false`, and bool, int, short and char parameters.
-
+2026-12-06: retail loads one 1 (a2), copies it (v1), clears the copy when Unknown9C is 0 and the original when it
+is not. Twelve forms with bool locals (two `true` locals cleared by ifs in either order, one copied from the other,
+a shared `yes` local in the two ternaries: best 80.25%, which still zeroes one flag first and then `movn`s the 1 in).
+Same family as `func_00261460__8BuddyMan`.
 
 ## render/ps2graphicsman: `EnumerateDisplayModes__15cPS2GraphicsMan` (83.87%)
 
@@ -1112,6 +1114,8 @@ locals; the engine's sound interface read once or twice, with an if or a conditi
   event-file pointer before the call and sets the length before the loop index, and before strncpy it loads a1 before a0.
 - **Tried:** the pointer declared before and after the length, a non-const pointer, the length declared in the for
   statement, an unsigned-cast length, while and do forms of the loop, strncpy from the other pointer.
+- 2026-12-06: five more loop forms (`path[i++]` in a while or for, a char local, `i` declared outside the for,
+  `i + 1` in the three uses): 91.8-98.33%, none better.
 
 ## visualfx/snowfall: update__9cSnowFall (94.44%)
 
@@ -1259,6 +1263,9 @@ with branch-likely `s3--` from the loop bottom. Ours sets the first func_0030E9E
 the test, so the null arm has no branch and the delay slots fill differently (8 bytes shorter). The same expression
 matches in func_0011BBE8. Tried: if/else for the pointer, the pointer inline in the condition, a bool local, the
 `continue` form, and a count-down loop (92.50%).
+2026-12-06: `career->findSlot(bolt->BoltID)` (as a local or in the condition) gives the same code. Retail keeps the
+index and the slot pointer in one register (v0), which stops the post-reload jump pass from hoisting the null
+assignment; ours has them in v1 and a3, so it is hoisted. Register allocation, not source shape.
 
 ## sound/ssxAudio: `LoadMixes__9cSSXAudio` (96.68%)
 Same instructions, stack slots and constants. Retail spills the hoisted `&mAudioMixes[0].musicLevel` to
@@ -1297,6 +1304,9 @@ when stepping (`v0 = *link; link = &v0->mHashLink`) and branches into the compar
 | fe/ovstatehud | `renderFinishMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoib` | 95.50% | equivalent | Same instructions and constants. Retail multiplies size by elemScale into fv0/fv1 and loads the two pivot bytes (`lb a6`/`lb a5`) after the size stores, next to the calcElemPos jal; ours swaps fv0/fv1 and schedules the `lb`s between the multiplies. Tried y-before-x (93.8%) and an inline `scaleSize(t2Vector&, const t2Vector&)` helper (no change). |
 | fe/ovstatehud | `renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii` | 90.93% | equivalent | Same size and frame. Register allocation differs: retail keeps `mode` in s8 and spills &colour, ours spills mode; in the inlined glow, retail copies the glow colour before the position and size copies. Tried: defs[element] in place of a def pointer (84.9%), a separate `under = layer - 1` (86.9%) and `bkgdElement = element + 1` (90.9%). |
 | util/menu | `render__21cUnknownGraphMenuItemRC5tRect` | 97.05% | equivalent | Same instructions, size and frame layout apart from one register: GCC keeps `%hi(D_004D53D0)` (the curve colour) in s7 from early in the function, which costs an extra saved register (frame 0x1F0 vs 0x1E0) and shifts a few registers in the curve block. Tried: setGraphColour for the box colour too (91.5%). Block-scoped uv/position (sharing retail's sp+0x110 slot) and the const tARGB& helper (colour reloaded after the draw-layer store) got it from 81% to 97%. |
+2026-12-06: eight while/for forms with `cur != 0 && !(key < cur->mKey)` as the loop condition and the step through
+`(*link)->mHashLink` or `cur->mHashLink`: 72.97-78.91%, none better.
+
 ## fe/festatenetmainmenu: func_001C3310__13cFEStateStats (99.55%)
 Logic and frame match (0x110). Only the order of two argument-address spills differs: retail stores &value (sp+0x60)
 to 0x6C(sp) first and &rank (sp+0x64) to 0x68(sp) second; ours stores them the other way round. Tried: explicit
