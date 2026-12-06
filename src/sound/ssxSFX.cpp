@@ -1065,6 +1065,31 @@ void cSSXAudio::InitAttachedSounds()
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", UpdateAttachedSounds__9cSSXAudio);
+#ifdef SKIP_ASM
+// Moves each attached sound with its instance (or the mesh it is attached to); a sound whose instance has
+// no active node any more is stopped.
+void cSSXAudio::UpdateAttachedSounds()
+{
+    for (int i = 0; i < 30; i++) {
+        if (AttachedSounds[i].used == true) {
+            cInstanceNode* node = AttachedSounds[i].inst->m_pActiveNode;
+            if (node == 0) {
+                GetStreamSys()->BANKMONITOR_StopHandle(AttachedSounds[i].handle, 0.0f, MONITOR_BANK);
+                AttachedSounds[i].used = false;
+            } else {
+                if (AttachedSounds[i].mesh == -1) {
+                    AttachedSounds[i].pos = node->getRootTransform()->getOffset();
+                } else if (node->hasAnimMats()) {
+                    AttachedSounds[i].pos =
+                        AttachedSounds[i].inst->m_pActiveNode->getAnimMat(AttachedSounds[i].mesh)->getOffset();
+                } else {
+                    AttachedSounds[i].pos = AttachedSounds[i].inst->m_fmTransform.getOffset();
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", ResetAttachedSounds__9cSSXAudio);
 #ifdef SKIP_ASM

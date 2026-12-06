@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,211 | 67.60% |
+| Matching | 10,213 | 67.61% |
 | Partial | 328 | 2.17% |
-| Not started | 4,567 | 30.23% |
+| Not started | 4,565 | 30.22% |
 | **Total** | **15,106** | |
 
-Code matched: 1,840,680 of 3,333,236 bytes (55.22%).
+Code matched: 1,841,048 of 3,333,236 bytes (55.23%).
 
 ## Per-file summary
 
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
-| `sound/ssxSFX` | 93 | 5 | 22 | 120 |
+| `sound/ssxSFX` | 94 | 5 | 21 | 120 |
 | `ai/rider` | 90 | 7 | 9 | 106 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
@@ -197,6 +197,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
+| `world/wscriptcache` | 13 | 1 | 1 | 15 |
 | `worldpainter/worldpainterman` | 14 | 0 | 0 | 14 |
 | `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
 | `ai/ridercollide` | 9 | 4 | 3 | 16 |
@@ -210,7 +211,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `visualfx/lensfx` | 9 | 4 | 1 | 14 |
-| `world/wscriptcache` | 12 | 1 | 2 | 15 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
 | `be/beintsavefile` | 11 | 1 | 0 | 12 |
@@ -36733,7 +36733,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-93 matching, 5 partial, 22 not started (120 total)
+94 matching, 5 partial, 21 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36802,6 +36802,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::LiftWithAirTime(cRider *)` | Matching | 98.72% | 312 |
 | `cSSXAudio::HandleAIGlide(cBankMonitorInstance *, float)` | Matching | 98.58% | 288 |
 | `cSSXAudio::Lift(cRider *)` | Partial | 98.57% | 1288 |
+| `cSSXAudio::UpdateAttachedSounds` | Matching | 98.53% | 272 |
 | `cSSXAudio::BigChallengeBegin(unsigned int)` | Partial | 98.40% | 512 |
 | `cSSXAudio::HandleChatter(cBankMonitorInstance *, float)` | Matching | 98.26% | 232 |
 | `cSSXAudio::GlideProgram(int, cRider *, int &, int &)` | Matching | 97.92% | 192 |
@@ -38651,7 +38652,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/wscriptcache`
 
-12 matching, 1 partial, 2 not started (15 total)
+13 matching, 1 partial, 1 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -38663,6 +38664,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptCache::init(int)` | Matching | 99.83% | 240 |
 | `cWScriptCacheEntry::update` | Matching | 99.74% | 232 |
 | `cWScriptCacheEntry::load(cBXString const &)` | Matching | 96.84% | 152 |
+| `cWScriptCacheEntry::~cWScriptCacheEntry(void)` | Matching | 95.83% | 96 |
 | `cWScriptCacheEntry::load(unsigned int, tScriptFileHeader *)` | Matching | 93.69% | 64 |
 | `cWScriptCache::cWScriptCache(cWorld *)` | Matching | 92.86% | 56 |
 | `cWScriptCache::load(unsigned int, cBXString const &)` | Matching | 91.67% | 48 |

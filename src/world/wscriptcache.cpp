@@ -88,6 +88,14 @@ cWScriptCacheEntry::cWScriptCacheEntry()
 #endif
 
 INCLUDE_ASM("world/wscriptcache", _$_18cWScriptCacheEntry);
+#ifdef SKIP_ASM
+cWScriptCacheEntry::~cWScriptCacheEntry()
+{
+    if (mpScriptHeader != 0 && mStreamed == 0) {
+        delete[] mpScriptHeader;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/wscriptcache", update__18cWScriptCacheEntry);
 #ifdef SKIP_ASM

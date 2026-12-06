@@ -1542,4 +1542,8 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   written 2026-12-06): retail tests the id with `nor v0, zero, id; beqz`, copies the header pointer to a0 and has
   two copies of the `return 0xFFFFFFFF`. Tried: `tResourceID::Invalid()` and plain constants, nested ifs (right
   size, 66.92%), locals for the collide record and the header, `~id == 0` (87.12%, 96 bytes).
+- `TMemContainer<TMemBlock<64|128|256|512>, N>::alloc` (0x320368, 0x3203B8, 0x320408, 0x320448; not started): the
+  explicit instantiations of the template in bx/memblockman.h (which match for the 16- and 32-byte pools) give 60
+  bytes against 64/80. Retail tests FreeList, puts the cMemBlockMan::alloc call first and reads FreeList again on
+  the other path. Testing the member and then copying it to the local gives the same code as before. Left as asm.
 
