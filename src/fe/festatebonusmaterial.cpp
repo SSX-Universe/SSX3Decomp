@@ -69,7 +69,6 @@ INCLUDE_ASM("fe/festatebonusmaterial", onWidgetEvent__21cFEStateBonusMaterialP8c
 #ifdef SKIP_ASM
 extern const char* D_00441128[]; // the three bonus movies (data\\movies\\*.mpc; see docs/unnamed_symbols.md)
 
-// 95.0%: same behaviour; retail tests event < 6 between the two cases (docs/problematic_functions.md).
 // Accepting plays the picked bonus movie in a video player popup.
 void cFEStateBonusMaterial::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
@@ -77,6 +76,8 @@ void cFEStateBonusMaterial::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
+    case 4:
+        break;
     case 5: {
         cFEStateVideoPlayer* player =
             new ("cFEStateVideoPlayer", 0, 0) cFEStateVideoPlayer(getEngine(), this, mUserNum);

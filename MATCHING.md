@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,184 | 67.42% |
-| Partial | 340 | 2.25% |
+| Matching | 10,189 | 67.45% |
+| Partial | 335 | 2.22% |
 | Not started | 4,582 | 30.33% |
 | **Total** | **15,106** | |
 
-Code matched: 1,835,544 of 3,333,236 bytes (55.07%).
+Code matched: 1,836,880 of 3,333,236 bytes (55.11%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 175 | 0 | 0 | 175 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
-| `fe/festatenetcreate` | 127 | 7 | 1 | 135 |
+| `fe/festatenetcreate` | 129 | 5 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
@@ -103,7 +103,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
 | `be/bedbbolt` | 32 | 2 | 1 | 35 |
 | `fe/ferider` | 29 | 5 | 0 | 34 |
-| `fe/festatebigradio` | 31 | 3 | 0 | 34 |
+| `fe/festatebigradio` | 32 | 2 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
 | `replay/frame` | 34 | 0 | 0 | 34 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
@@ -237,7 +237,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sharedfileio/llsharedfileio` | 11 | 0 | 0 | 11 |
 | `ui/uipair` | 10 | 1 | 0 | 11 |
 | `util/bxustr` | 11 | 0 | 0 | 11 |
-| `util/consoleconfig` | 10 | 1 | 0 | 11 |
+| `util/consoleconfig` | 11 | 0 | 0 | 11 |
 | `util/ssxstatsman` | 11 | 0 | 0 | 11 |
 | `visualfx/snowfall` | 8 | 3 | 0 | 11 |
 | `visualfx/worldlightman` | 9 | 2 | 1 | 12 |
@@ -322,7 +322,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/idlechasealgo` | 6 | 0 | 0 | 6 |
 | `camera/race/lazychasealgo` | 6 | 0 | 0 | 6 |
 | `camera/race/lookbackchasealgo` | 6 | 0 | 0 | 6 |
-| `fe/festatebonusmaterial` | 5 | 1 | 0 | 6 |
+| `fe/festatebonusmaterial` | 6 | 0 | 0 | 6 |
 | `fe/festatemainmenu` | 6 | 0 | 2 | 8 |
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
 | `netgame/netgamelink` | 6 | 0 | 0 | 6 |
@@ -30124,7 +30124,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatebigradio`
 
-31 matching, 3 partial, 0 not started (34 total)
+32 matching, 2 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30138,6 +30138,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::getSongTitle(int)` | Matching | 100.00% | 48 |
 | `cFEStateRequestLine::getSongArtist(int)` | Matching | 100.00% | 48 |
 | `cFEStateRequestLine::getSongCost(int)` | Matching | 100.00% | 8 |
+| `cFEStateRequestLine::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 99.99% | 520 |
 | `cFEStateRequestLine::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.93% | 720 |
 | `cFEStateRequestLine::showBuyPopup(int)` | Matching | 99.84% | 256 |
 | `cFEStateRequestLine::updateCurrentlyPlaying` | Matching | 99.75% | 680 |
@@ -30149,7 +30150,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::updateHelpText(int)` | Matching | 99.27% | 328 |
 | `cFEStateAudioOptions::onWidgetCreate(cUIThing *)` | Matching | 99.13% | 416 |
 | `cFEStateAudioOptions::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.07% | 1064 |
-| `cFEStateRequestLine::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 99.03% | 520 |
 | `cFEStateRequestLine::cFEStateRequestLine(cUIEngine *, char, bool)` | Matching | 98.97% | 544 |
 | `cFEStateRequestLine::updateHilightedSongInfo(int)` | Matching | 98.92% | 520 |
 | `cFEStateAudioOptions::cFEStateAudioOptions(cUIEngine *, char, bool)` | Matching | 98.49% | 344 |
@@ -30165,13 +30165,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatebonusmaterial`
 
-5 matching, 1 partial, 0 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateBonusMaterial::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.84% | 248 |
 | `cFEStateBonusMaterial::onWidgetCreate(cUIThing *)` | Matching | 99.00% | 120 |
 | `cFEStateBonusMaterial::onCreateScreen` | Matching | 95.77% | 104 |
-| `cFEStateBonusMaterial::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 95.00% | 248 |
 | `cFEStateBonusMaterial::cFEStateBonusMaterial(cUIEngine *)` | Matching | 93.12% | 64 |
 | `cFEStateBonusMaterial::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateBonusMaterial::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
@@ -30649,7 +30649,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetcreate`
 
-127 matching, 7 partial, 1 not started (135 total)
+129 matching, 5 partial, 1 not started (135 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30659,6 +30659,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCreateStep1::func_001BA218` | Matching | 100.00% | 104 |
 | `cFEStateCreateStep1::func_001BA358` | Matching | 100.00% | 136 |
 | `cFEStateCreateStep2::func_001BB968(int)` | Matching | 100.00% | 72 |
+| `cFEStateCreateStep2::func_001BB9B0(int, int)` | Matching | 100.00% | 104 |
 | `cFEStateCreateStep2::func_001BBAA8` | Matching | 100.00% | 32 |
 | `cFEStateCreateDuplicate::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 136 |
 | `cFEStateLobbyMenu::onGainTransition(bool)` | Matching | 100.00% | 256 |
@@ -30702,6 +30703,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateLogin::onWidgetCreate(cUIThing *)` | Matching | 99.54% | 712 |
 | `cFEStateCreateStep2::func_001A8E40(int, void *)` | Matching | 99.53% | 360 |
 | `cFEStateCreateStep1::func_001B95C0` | Matching | 99.50% | 80 |
+| `cFEStateCreateStep2::func_001BBAC8(int)` | Matching | 99.47% | 376 |
 | `cFEStateCreateStep1::func_001B9B18` | Matching | 99.46% | 448 |
 | `cFEStateLogin::cFEStateLogin(cUIEngine *)` | Matching | 99.44% | 72 |
 | `cFEStateCreateStep2::func_001BAED8(cUIState *, unsigned int)` | Matching | 99.44% | 448 |
@@ -30766,13 +30768,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCreateStep1::func_001B9610` | Matching | 95.77% | 104 |
 | `cFEStateCreateStep1::func_001B9678` | Matching | 95.77% | 104 |
 | `cFEStateNetCreateRoomPopup::onCreateScreen` | Matching | 95.77% | 104 |
-| `cFEStateCreateStep2::func_001BB9B0(int, int)` | Partial | 95.23% | 104 |
 | `cFEStateCreateStep2::func_001BB098(cUIState *, unsigned int)` | Matching | 95.00% | 80 |
 | `cFEStateCreateDuplicate::cFEStateCreateDuplicate(cUIEngine *, tUnknownNetAccount *)` | Matching | 95.00% | 88 |
 | `cFEStateNetCreateRoomPopup::cFEStateNetCreateRoomPopup(cUIEngine *, cUIState *)` | Matching | 94.45% | 80 |
 | `cFEStateNetAccountMem::func_001B7E40(int)` | Partial | 94.42% | 1016 |
 | `cFEStateCreateStep2::cFEStateCreateStep2(cUIEngine *)` | Matching | 93.89% | 72 |
-| `cFEStateCreateStep2::func_001BBAC8(int)` | Partial | 93.62% | 376 |
 | `cFEStateCreateStep1::func_001B9F68(signed char, signed char, signed char)` | Matching | 92.86% | 56 |
 | `cFEStateLobbyMenu::func_001BD428` | Matching | 92.86% | 56 |
 | `cFEStateNetAccountMem::handleEvent(int, void *)` | Matching | 91.67% | 48 |
@@ -37600,7 +37600,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/consoleconfig`
 
-10 matching, 1 partial, 0 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -37613,8 +37613,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cConsoleConfig::addDaysToDate(int &, int &, int &, int)` | Matching | 98.00% | 200 |
 | `cConsoleConfig::addSecondsToTime(int &, int &, int &, int)` | Matching | 97.37% | 152 |
 | `cConsoleConfig::updateDateTime` | Matching | 96.84% | 128 |
+| `cConsoleConfig::numberOfDays(int, int)` | Matching | 95.45% | 88 |
 | `cConsoleConfig::construct` | Matching | 92.86% | 56 |
-| `cConsoleConfig::numberOfDays(int, int)` | Partial | 86.82% | 88 |
 
 ### `util/huffread`
 

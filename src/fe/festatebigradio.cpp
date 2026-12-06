@@ -644,7 +644,6 @@ void cFEStateRequestLine::onWidgetEvent(cUIThing* widget, unsigned int event)
 INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__19cFEStateRequestLineP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // Returns 0x10 when a song's check mark may not be toggled; 0x101 is cUIState::onWidgetMenu's result.
-// 99.03%: the owned-count test branches the other way round (see docs/problematic_functions.md).
 int cFEStateRequestLine::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
     switch (event) {
@@ -660,7 +659,7 @@ int cFEStateRequestLine::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
             || (mInStore && mMoney < getSongCost(song) && getNumOwnedSongs() >= 6)) {
             return 0x10;
         }
-        break;
+        return 0x101;
     }
     case 9:
         return 0;

@@ -90,13 +90,20 @@ INCLUDE_ASM("util/consoleconfig", numberOfDays__14cConsoleConfigii);
 #ifdef SKIP_ASM
 int cConsoleConfig::numberOfDays(int month, int year)
 {
-    if (month != 2) {
-        if (month >= 8) {
-            month++;
+    if (month == 2) {
+        if (isLeapYear(year)) {
+            return 29;
         }
-        return (month & 1) ? 31 : 30;
+        return 28;
     }
-    return !isLeapYear(year) ? 28 : 29;
+    if (month >= 8) {
+        month++;
+    }
+    int days = 30;
+    if (month & 1) {
+        days = 31;
+    }
+    return days;
 }
 #endif
 

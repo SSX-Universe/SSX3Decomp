@@ -1700,20 +1700,18 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BB9B0__19cFEStateCreateStep2ii);
 int cFEStateCreateStep2::func_001BB9B0(int month, int year)
 {
     if (month == 2) {
-        int days = 28;
         if (func_001BB968(year)) {
-            days = 29;
+            return 29;
         }
-        return days;
+        return 28;
     }
     if (month >= 8) {
         month++;
     }
-    int days = 30;
     if (month % 2 == 1) {
-        days = 31;
+        return 31;
     }
-    return days;
+    return 30;
 }
 #endif
 
@@ -1749,15 +1747,17 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BBAC8__19cFEStateCreateStep2i);
 int cFEStateCreateStep2::func_001BBAC8(int age)
 {
     cPopupInfo info;
-    cScreenPopup* popup;
     if (age < 13) {
-        popup = createPopup();
+        cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211UnderAge"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
-    } else if (age < 18) {
-        popup = createPopup();
+        func_001A9BC0(popup);
+        return 0;
+    }
+    if (age < 18) {
+        cScreenPopup* popup = createPopup();
         popup->info.setPopupType(-1);
         popup->info.miMaxChars = 0x32;
         popup->info.setPopupTitle(GetHashValue32("kT_POPUPParentEmail"));
@@ -1766,11 +1766,10 @@ int cFEStateCreateStep2::func_001BBAC8(int age)
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211Age13to17"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x821;
-    } else {
-        return 1;
+        func_001A9BC0(popup);
+        return 0;
     }
-    func_001A9BC0(popup);
-    return 0;
+    return 1;
 }
 #endif
 
