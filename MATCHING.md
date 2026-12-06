@@ -1884,9 +1884,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B5A28` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5C40` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B8010` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B8050` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B80A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B80E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B8120` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA6E8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BA888` | 1 | 0 | 0 | 1 |
@@ -2050,11 +2047,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sseqstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sst3dpos` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstautov` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sstfxlev` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstgetpv` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstgetrp` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sstlowp` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstop` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstpmult` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstrstat` | 1 | 0 | 0 | 1 |
+| `snd/cmn/ssttmul` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstvol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/svol` | 1 | 0 | 0 | 1 |
 | `sound/sndplayopts` | 1 | 0 | 2 | 3 |
@@ -22608,10 +22608,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/func_003B7D80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_UnknownLib/func_003B7DE8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -22627,30 +22623,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003B8010` | Matching | 100.00% | 64 |
-
-### `_UnknownLib/func_003B8050`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003B8050` | Matching | 100.00% | 80 |
-
-### `_UnknownLib/func_003B80A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003B80A0` | Matching | 100.00% | 64 |
-
-### `_UnknownLib/func_003B80E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003B80E0` | Matching | 100.00% | 64 |
 
 ### `_UnknownLib/func_003B8120`
 
@@ -22681,22 +22653,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003B8700`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B8838`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B88C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B8978`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/func_003B8A38`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -22731,10 +22687,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDVOICEI_get(int)` | Matching | 100.00% | 88 |
-
-### `_UnknownLib/func_003BA740`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_UnknownLib/func_003BA7B0`
 
@@ -35162,6 +35114,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDbankremove` | Matching | 100.00% | 472 |
 
+### `snd/cmn/scalcfx`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `snd/cmn/sclnt100`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -35171,7 +35127,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDSYS_add100hzclient` | Matching | 100.00% | 56 |
 | `SNDSYS_remove100hzclient` | Matching | 98.21% | 224 |
 
+### `snd/cmn/sfxlevel`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `snd/cmn/sgetpvol`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/slowpass`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -35327,6 +35291,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `snd/cmn/sstfxlev`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_fxlevel` | Matching | 100.00% | 80 |
+
 ### `snd/cmn/sstgetpv`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -35343,6 +35315,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDSTRMI_getrequestptr(int)` | Matching | 100.00% | 88 |
 
+### `snd/cmn/ssthold`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstlowp`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_lowpass` | Matching | 100.00% | 64 |
+
 ### `snd/cmn/sstop`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -35350,6 +35334,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDstop` | Matching | 100.00% | 88 |
+
+### `snd/cmn/sstopall`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `snd/cmn/sstovrhd`
 
@@ -35380,6 +35368,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `snd/cmn/ssttmul`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_timemult` | Matching | 100.00% | 64 |
+
 ### `snd/cmn/sstvol`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -35397,6 +35393,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDSYS_getopts` | Matching | 99.18% | 488 |
 | `SNDSYS_setopts` | Matching | 98.73% | 408 |
 | `SNDSYSI_init(void*, int, int)` | Partial | 97.37% | 456 |
+
+### `snd/cmn/stimemul`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `snd/cmn/svol`
 

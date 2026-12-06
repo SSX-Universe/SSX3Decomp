@@ -26,8 +26,18 @@ goes in a comment instead.
   `sstgetrp` (SNDSTRMI_getrequestptr), `sststat` (SNDSTRM_status), `sstcrtap` (SNDSTRM_createtap), `sstvol`
   (SNDSTRM_vol; NASCAR's SNDSTRM_setvol is a different, later function), `sstautov` (SNDSTRM_autovol), `sstgetpv`
   (SNDSTRM_getprogvol) and `sgetpvol` (SNDCTRL_getprogvol: both 2005 tables have this name; no older one is known).
-  Still unnamed there: 0x3B7D80 (request, arg; candidate SNDSTRM_modifyhold, ssthold.o), 0x3B7DE8 and 0x3B7E10
-  (both call SNDSTRMI_queue; one is probably SNDSTRM_queuerequestid, sstqreqi.o).
+  Second batch, each by what it does: `ssthold` SNDSTRM_modifyhold (cStreamInstance::ReleaseHold calls it with 0),
+  `ssttmul` SNDSTRM_timemult (cStreamInstance::TimeMult) and `stimemul` SNDCTRL_timemult with SNDPLATFORM_timemult
+  under it, `sstlowp` SNDSTRM_lowpass / `slowpass` SNDCTRL_lowpass / SNDPLATFORM_lowpass (the platform function
+  builds a filter only when the cutoff is below half the sample rate and removes it otherwise, so 0xFFFF = off),
+  `sstfxlev` SNDSTRM_fxlevel / `sfxlevel` SNDfxlevel / SNDPLATFORM_setfxlevel / `scalcfx` SNDI_calcfxlevel (the
+  three-argument handle, bus, level chain), and `sstopall` SNDstopall (SNDstop under the critical section, between
+  sstop and sover).
+  Still unnamed there: 0x3B7DE8 and 0x3B7E10 (both call SNDSTRMI_queue; one is probably SNDSTRM_queuerequestid,
+  sstqreqi.o), 0x3B8010 -> 0x3B8700 -> 0x3C2EC8 (a byte value: highpass or drylevel), 0x3B8120 (passes the stream's
+  realcore handle to 0x3E0B28; candidate SNDSTRM_setgreedylevel), 0x3B8AD8, 0x3B8CC8 and 0x3B8D30 (voice controls
+  over 0x3C4318, 0x3C5068, 0x3C5128), 0x3B5540 (calls SNDSYSI_100hzserver: timerservice or variabletimerservice),
+  0x3B5860 / 0x3B5880 (wrap 0x3C3380 / 0x3C33E0; FIFA's Snd::DefaultMutexLockFn / UnlockFn, a later namespace).
 
 ## What a first pass found for the rest (2026-12-06)
 

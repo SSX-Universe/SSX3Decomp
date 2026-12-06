@@ -61,14 +61,14 @@ struct tUnknownSndStream {
     /* 0xEC */ signed char Unknown0EC;   // the volume SNDSTRM_vol / SNDSTRM_autovol last set
     /* 0xED */ char Unknown0ED[0x3];
     /* 0xF0 */ unsigned char Unknown0F0; // the value func_003B8010 last set
-    /* 0xF1 */ unsigned char Unknown0F1; // the level func_003B8050 last set
+    /* 0xF1 */ unsigned char Unknown0F1; // the level SNDSTRM_fxlevel last set
     /* 0xF2 */ char Unknown0F2[0x2];
     /* 0xF4 */ unsigned short Unknown0F4; // the azimuth and elevation SNDSTRM_setazimuth last set
     /* 0xF6 */ unsigned short Unknown0F6;
     /* 0xF8 */ unsigned short Unknown0F8; // the pitch multiplier SNDSTRM_pitchmult last set
-    /* 0xFA */ unsigned short Unknown0FA; // the value func_003B80E0 last set
+    /* 0xFA */ unsigned short Unknown0FA; // the value SNDSTRM_timemult last set
     /* 0xFC */ char Unknown0FC[0x4];
-    /* 0x100 */ unsigned short Unknown100; // the value func_003B80A0 last set
+    /* 0x100 */ unsigned short Unknown100; // the value SNDSTRM_lowpass last set
     /* 0x102 */ char Unknown102[0x1A];
     /* 0x11C */ struct tUnknownSndRequest* Unknown11C; // the stream's request list (PSP: +0x120)
 };
@@ -178,7 +178,7 @@ int SNDautovol(int handle, int fadeTime, int volume);
 // Sets a playing sound's volume; returns the voice, 0 if the volume was already set, or negative once the
 // sound has finished.
 int SNDvol(int handle, int volume);
-void func_003C27E0(int voice, int unknown); // SNDvol calls it for channels with CHANPUB::Unknown62 above 0
+void SNDPLATFORM_setfxlevel(int voice, int unknown); // SNDvol calls it for channels with CHANPUB::Unknown62 above 0
 int SNDpitchmult(int handle, int pitch); // returns the voice, 0 if the pitch is unchanged, or negative if it isn't playing
 int SNDstop(int handle); // stops a bank sound; returns its voice, or negative if it isn't playing
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
@@ -210,23 +210,23 @@ int SNDSTRM_destroy(int handle);                                             // 
 int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags); // queues a file (SNDSTRM_queuefile passes flags 0)
 int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset); // queues a file
 int SNDSTRM_status(int handle, tUnknownStreamStatus* status);
-void func_003B7D80(int request, int arg);
+void SNDSTRM_modifyhold(int request, int arg);
 // Stream setters (names unknown): each returns 0, or -8 for a bad handle.
 int SNDSTRM_vol(int handle, int volume);               // volume
 int SNDSTRM_autovol(int handle, int fadeTime, int volume); // volume fade
 int SNDSTRM_getprogvol(int handle);                           // the stream's volume
 int func_003B8010(int handle, int value);
-int func_003B8050(int handle, int index, int value);
+int SNDSTRM_fxlevel(int handle, int index, int value);
 int func_003B8120(int handle, int value);
 // The voice calls behind them (names unknown); each returns the voice, negative when the handle is not playing.
 int SNDCTRL_getprogvol(int handle); // the voice's volume
 int func_003B8700(int handle, int value);
-int func_003B8838(int handle, int value);
-int func_003B88C8(int handle, int index, int value);
-int func_003B8978(int handle, int value);
+int SNDCTRL_timemult(int handle, int value);
+int SNDfxlevel(int handle, int index, int value);
+int SNDCTRL_lowpass(int handle, int value);
 int func_003B65D0(int handle); // 1 while a bank sound is playing
-int func_003B80A0(int handle, int value);
-int func_003B80E0(int handle, int value);
+int SNDSTRM_lowpass(int handle, int value);
+int SNDSTRM_timemult(int handle, int value);
 
 // Unnamed (0x003D0000-0x003D7FFF)
 void func_003D0D70(int id);
@@ -372,7 +372,7 @@ struct CHANPUB {
     /* 0x3C */ char Unknown3C[0x10];
     /* 0x4C */ unsigned short builtinazimuth; // PSP name; SND3dpos adds the azimuth to it
     /* 0x4E */ char Unknown4E[0x14];
-    /* 0x62 */ short Unknown62;               // SNDvol calls func_003C27E0 on voices[0] when this is above 0
+    /* 0x62 */ short Unknown62;               // SNDvol calls SNDPLATFORM_setfxlevel on voices[0] when this is above 0
     /* 0x64 */ signed char pitchbend;          // PSP name; from 0x64 on, each PSP offset is 4 more
     /* 0x65 */ char Unknown65[0x3];
     /* 0x68 */ unsigned char curpitchlfoentry;  // PSP name

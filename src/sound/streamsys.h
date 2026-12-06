@@ -97,7 +97,7 @@ public:
     int STREAM_GetHandle(int stream);
     int STREAM_GetCurrActiveSampleHandle(int stream);
     cStreamInstance* STREAM_GetInstance(int stream);
-    // A monitor callback: stops the request in the instance's mData1 (func_003B7D80); returns 1.
+    // A monitor callback: stops the request in the instance's mData1 (SNDSTRM_modifyhold); returns 1.
     int STREAM_ReleaseHoldCallback(cMonitorInstance* instance);
     int STREAM_TimeMult(int stream, int request);
 };

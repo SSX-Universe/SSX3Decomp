@@ -22,7 +22,7 @@ int SNDvol(int handle, int volume)
             func_003BA7B0(chan);
             func_003C2A50(chan);
             if (c->Unknown62 > 0) {
-                func_003C27E0(c->voices[0], 0);
+                SNDPLATFORM_setfxlevel(c->voices[0], 0);
             }
         }
     }

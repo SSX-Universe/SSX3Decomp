@@ -221,7 +221,7 @@ void cStreamInstance::ReleaseHold()
 {
     tUnknownStreamStatus status;
     GetStatus(&status);
-    func_003B7D80(status.CurrentRequest, 0);
+    SNDSTRM_modifyhold(status.CurrentRequest, 0);
 }
 #endif
 
@@ -242,7 +242,7 @@ INCLUDE_ASM("sound/streamsys", ReleaseHold__15cStreamInstancei);
 #ifdef SKIP_ASM
 void cStreamInstance::ReleaseHold(int request)
 {
-    func_003B7D80(request, 0);
+    SNDSTRM_modifyhold(request, 0);
 }
 #endif
 
@@ -335,7 +335,7 @@ INCLUDE_ASM("sound/streamsys", TimeMult__15cStreamInstancei);
 int cStreamInstance::TimeMult(int request)
 {
     SNDSYS_entercritical();
-    int result = func_003B80E0(mHandle, request);
+    int result = SNDSTRM_timemult(mHandle, request);
     SNDSYS_leavecritical();
     return result;
 }
@@ -652,7 +652,7 @@ INCLUDE_ASM("sound/streamsys", STREAM_ReleaseHoldCallback__10cStreamSysP16cMonit
 #ifdef SKIP_ASM
 int cStreamSys::STREAM_ReleaseHoldCallback(cMonitorInstance* instance)
 {
-    func_003B7D80(instance->mData1, 0);
+    SNDSTRM_modifyhold(instance->mData1, 0);
     return 1;
 }
 #endif

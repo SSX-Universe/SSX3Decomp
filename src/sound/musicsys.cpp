@@ -187,7 +187,7 @@ void tUnknownMusicStream::func_002B2160(int value)
         int handle = func_002B2488();
         if (handle >= 0) {
             Unknown44 = value;
-            func_003B80A0(handle, value);
+            SNDSTRM_lowpass(handle, value);
         }
         SNDSYS_leavecritical();
     }
