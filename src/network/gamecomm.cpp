@@ -912,9 +912,9 @@ void cGameComm::func_002583A8(unsigned int address, int seconds)
         Unknown0BC = 4;
         mPingTimer = seconds * 60;
         Unknown13C = 0;
-        if (!cCommSystem::mCommSystem->mBroadBand) {
-            Unknown13C = 1;
-        }
+    }
+    if (!cCommSystem::mCommSystem->mBroadBand) {
+        Unknown13C = 1;
     }
 }
 #endif

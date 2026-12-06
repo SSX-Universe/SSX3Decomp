@@ -491,8 +491,6 @@ extern int D_004A19DC;
 
 INCLUDE_ASM("main/loadscreens", load__15cGameLoadScreen);
 #ifdef SKIP_ASM
-// 98.51%: same code; retail passes a 0 in a1 to loadTexture (which never reads it, so its real signature may
-// take an argument; see docs/problematic_functions.md).
 // Builds the loading screen's UI engine (the "gl" screens) and picks the state for the coming game: leaving
 // the lodge (also forced once by D_004A19D8), a world circuit event, or the plain loading screen.
 void cGameLoadScreen::load()
@@ -526,21 +524,22 @@ void cGameLoadScreen::load()
             cGameLoadState* loadState = new ("cGameLoadState", 0, 0) cGameLoadState(mpUI);
             state = loadState;
             loadState->mpParentModule = this;
-            loadTexture();
+            loadTexture(0);
         }
     }
     mpUI->getStateStack()->push(state);
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", loadTexture__15cGameLoadScreen);
+INCLUDE_ASM("main/loadscreens", loadTexture__15cGameLoadScreeni);
 #ifdef SKIP_ASM
 extern const char* D_00442928[10]; // character picture names, by character ID
 extern const char* D_00442950[17]; // course picture names, by location ID
 extern const char* D_004A2B3C;
 
-// Loads the loading screen's pictures: both riders for game path 2, otherwise the course.
-void cGameLoadScreen::loadTexture()
+// Loads the loading screen's pictures: both riders for game path 2, otherwise the course. The argument is never
+// read (load passes 0; the hint and plain screens' loadTexture take a kind).
+void cGameLoadScreen::loadTexture(int)
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));

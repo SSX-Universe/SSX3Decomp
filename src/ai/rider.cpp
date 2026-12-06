@@ -531,9 +531,8 @@ void cRider::putAtStartpoint(int index, tPathStartType type)
 
 INCLUDE_ASM("ai/rider", cleanupAfterPutAt__6cRiderb);
 #ifdef SKIP_ASM
-// Starts the rider moving forward at 30 km/h after a putAt, and on a reset snaps the first view's camera and
-// resets the world scripts.
-// 98% (same behaviour): see docs/problematic_functions.md.
+// Starts the rider moving forward at 30 km/h after a putAt and resets the world scripts; on a reset it also
+// snaps the first view's camera.
 void cRider::cleanupAfterPutAt(bool reset)
 {
     t4Vector front = Transform.getYAxis();
@@ -543,8 +542,8 @@ void cRider::cleanupAfterPutAt(bool reset)
     RiderHandler->resetRiderFX();
     if (reset) {
         SSXApp->Game->ViewMan->getView(0)->Controller->snap(getAIIndex());
-        cWScriptMan::TheWScriptMan->eventReset();
     }
+    cWScriptMan::TheWScriptMan->eventReset();
 }
 #endif
 

@@ -2242,8 +2242,8 @@ void cFEStateLobbyMenu::onCreateScreen()
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("231lobby_menu"), 0);
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+        func_001AA9B0();
     }
-    func_001AA9B0();
 }
 #endif
 

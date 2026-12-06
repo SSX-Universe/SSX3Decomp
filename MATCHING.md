@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,189 | 67.45% |
-| Partial | 335 | 2.22% |
+| Matching | 10,195 | 67.49% |
+| Partial | 329 | 2.18% |
 | Not started | 4,582 | 30.33% |
 | **Total** | **15,106** | |
 
-Code matched: 1,836,880 of 3,333,236 bytes (55.11%).
+Code matched: 1,838,320 of 3,333,236 bytes (55.15%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 175 | 0 | 0 | 175 |
 | `util/menu` | 168 | 5 | 0 | 173 |
 | `scripter/ssxscriptengine` | 170 | 2 | 0 | 172 |
-| `fe/festatenetcreate` | 129 | 5 | 1 | 135 |
+| `fe/festatenetcreate` | 130 | 4 | 1 | 135 |
 | `inseq/inseq` | 130 | 2 | 0 | 132 |
 | `main/memcard` | 117 | 3 | 0 | 120 |
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
-| `ai/rider` | 89 | 8 | 9 | 106 |
+| `ai/rider` | 90 | 7 | 9 | 106 |
 | `sound/ssxSFX` | 88 | 5 | 27 | 120 |
 | `util/bxps2memcard` | 90 | 1 | 2 | 93 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
@@ -67,17 +67,17 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatelodge` | 49 | 1 | 0 | 50 |
 | `camera/trigger/triggeralgorithms` | 49 | 0 | 5 | 54 |
 | `fe/fefullkeyboard` | 47 | 2 | 0 | 49 |
-| `main/loadscreens` | 48 | 1 | 0 | 49 |
+| `main/loadscreens` | 49 | 0 | 0 | 49 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `ai/computer` | 48 | 0 | 1 | 49 |
-| `be/beintstat` | 47 | 1 | 0 | 48 |
+| `be/beintstat` | 48 | 0 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `render/bxps2tex` | 44 | 4 | 1 | 49 |
 | `sharedfileio/sharedfileio` | 47 | 1 | 0 | 48 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
-| `network/gamecomm` | 40 | 5 | 0 | 45 |
+| `network/gamecomm` | 41 | 4 | 0 | 45 |
 | `fe/festatecharsetup` | 41 | 3 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
@@ -191,7 +191,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
-| `be/beintnetwork` | 13 | 1 | 0 | 14 |
+| `be/beintnetwork` | 14 | 0 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
@@ -27331,7 +27331,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-89 matching, 8 partial, 9 not started (106 total)
+90 matching, 7 partial, 9 not started (106 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27366,6 +27366,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateBoost` | Matching | 99.97% | 680 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
 | `cRider::renderBody` | Matching | 99.95% | 376 |
+| `cRider::cleanupAfterPutAt(bool)` | Matching | 99.94% | 200 |
 | `cRider::updateSplit11` | Matching | 99.94% | 128 |
 | `func_00122048()` | Matching | 99.94% | 64 |
 | `cRider::updateWind` | Matching | 99.93% | 352 |
@@ -27400,7 +27401,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateDangerLevel` | Matching | 97.03% | 136 |
 | `cRider::quitEvent` | Matching | 96.67% | 120 |
 | `cRider::isGroundNormalValid(void) const` | Matching | 96.15% | 104 |
-| `cRider::cleanupAfterPutAt(bool)` | Partial | 95.84% | 200 |
 | `cRider::isSafeToDelete` | Matching | 95.41% | 88 |
 | `cRider::getGrabAnimSpeedScale(void) const` | Matching | 95.41% | 88 |
 | `cRider::addFocusBox` | Matching | 94.95% | 88 |
@@ -28160,7 +28160,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnetwork`
 
-13 matching, 1 partial, 0 not started (14 total)
+14 matching, 0 partial, 0 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28174,7 +28174,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENetworkInterface::restoreCharProfile(int)` | Matching | 98.72% | 312 |
 | `cBENetworkInterface::submit` | Matching | 98.00% | 200 |
 | `cBENetworkInterface::discard` | Matching | 98.00% | 200 |
-| `cBENetworkInterface::func_0014EB08` | Partial | 97.39% | 176 |
+| `cBENetworkInterface::func_0014EB08` | Matching | 97.73% | 176 |
 | `cBENetworkInterface::postInitBE` | Matching | 96.67% | 120 |
 | `cBENetworkInterface::getThis` | Matching | 94.35% | 80 |
 | `cBENetworkInterface::copyProfile(int, int)` | Matching | 92.86% | 56 |
@@ -28479,7 +28479,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintstat`
 
-47 matching, 1 partial, 0 not started (48 total)
+48 matching, 0 partial, 0 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28506,6 +28506,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEStatInterface::setHumanStability(int, int, int)` | Matching | 100.00% | 40 |
 | `cBEStatInterface::getHumanStability(int, int) const` | Matching | 100.00% | 40 |
 | `cBEStatInterface::getStatFromProfile(int, int)` | Matching | 99.89% | 376 |
+| `cBEStatInterface::shouldCelebrateTrick(int, int) const` | Matching | 99.83% | 232 |
 | `cBEStatInterface::submit` | Matching | 99.38% | 192 |
 | `cBEStatInterface::discard` | Matching | 99.38% | 192 |
 | `cBEStatInterface::getStatLevel(int) const` | Matching | 98.84% | 344 |
@@ -28530,7 +28531,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEStatInterface::setStability(int, int)` | Matching | 96.43% | 112 |
 | `cBEStatInterface::func_001482D0(int) const` | Matching | 95.45% | 88 |
 | `cBEStatInterface::getThis` | Matching | 94.88% | 96 |
-| `cBEStatInterface::shouldCelebrateTrick(int, int) const` | Partial | 94.05% | 232 |
 
 ### `be/belibrary`
 
@@ -30649,7 +30649,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetcreate`
 
-129 matching, 5 partial, 1 not started (135 total)
+130 matching, 4 partial, 1 not started (135 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30683,6 +30683,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCreateStep2::func_001BA9F8(int)` | Matching | 99.69% | 144 |
 | `cFEStateCreateStep1::onCreateScreen` | Matching | 99.68% | 136 |
 | `cFEStateCreateDuplicate::func_001BC400` | Matching | 99.67% | 240 |
+| `cFEStateLobbyMenu::onCreateScreen` | Matching | 99.67% | 120 |
 | `cFEStateCreateDuplicate::onCreateScreen` | Matching | 99.66% | 128 |
 | `cFEStateCreateStep2::func_001BAC90(void *)` | Matching | 99.65% | 344 |
 | `cFEStateCreateStep2::func_001BB158(cUIState *, unsigned int)` | Matching | 99.65% | 376 |
@@ -30725,7 +30726,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCreateStep1::func_001DE868(cUIState *)` | Matching | 98.75% | 320 |
 | `cFEStateCreateStep2::func_001DE868(cUIState *)` | Matching | 98.75% | 320 |
 | `cFEStateCreateDuplicate::func_001A8E40(int, void *)` | Matching | 98.69% | 432 |
-| `cFEStateLobbyMenu::onCreateScreen` | Partial | 98.67% | 120 |
 | `cFEStateLobbyMenu::func_001BD8C8(void *)` | Matching | 98.65% | 448 |
 | `cFEStateNetCreateRoomPopup::onWidgetCreate(cUIThing *)` | Matching | 98.64% | 384 |
 | `cFEStateCreateDuplicate::func_001BC990(cUIState *, unsigned int)` | Matching | 98.57% | 456 |
@@ -32533,7 +32533,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-48 matching, 1 partial, 0 not started (49 total)
+49 matching, 0 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32565,12 +32565,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPreFELoadScreen::update` | Matching | 99.70% | 216 |
 | `cInitLoadScreen::update` | Matching | 99.68% | 200 |
 | `cPreStartScreen::update` | Matching | 99.62% | 320 |
-| `cGameLoadScreen::loadTexture` | Matching | 99.53% | 536 |
+| `cGameLoadScreen::loadTexture(int)` | Matching | 99.53% | 536 |
 | `cLoadIndicator::render` | Matching | 99.46% | 872 |
+| `cGameLoadScreen::load` | Matching | 99.24% | 552 |
 | `cFadeScreen::drawFade` | Matching | 99.21% | 544 |
 | `cFELoadScreen::load` | Matching | 99.20% | 520 |
 | `cFELoadScreen::loadTexture(int)` | Matching | 99.04% | 648 |
-| `cGameLoadScreen::load` | Partial | 98.51% | 552 |
 | `cStartScreen::load` | Matching | 98.12% | 368 |
 | `cStartScreen::render` | Matching | 96.57% | 120 |
 | `cGameLoadScreen::render` | Matching | 96.57% | 120 |
@@ -33056,7 +33056,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/gamecomm`
 
-40 matching, 5 partial, 0 not started (45 total)
+41 matching, 4 partial, 0 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33086,6 +33086,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::updateMessageDisplay` | Partial | 97.90% | 624 |
 | `cGameComm::gameStartRace` | Matching | 97.71% | 192 |
 | `cGameComm::setUnPauseTimer` | Matching | 97.60% | 168 |
+| `cGameComm::func_002583A8(unsigned int, int)` | Matching | 97.47% | 160 |
 | `cGameComm::cGameComm(int, int)` | Partial | 97.38% | 616 |
 | `cGameComm::gameEnded` | Matching | 97.32% | 152 |
 | `cGameComm::setState(tGameComm)` | Matching | 97.25% | 160 |
@@ -33097,7 +33098,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::getLatency` | Matching | 94.33% | 72 |
 | `cGameComm::func_00258870(int, int)` | Matching | 92.86% | 56 |
 | `cGameComm::allocPacket` | Matching | 90.83% | 48 |
-| `cGameComm::func_002583A8(unsigned int, int)` | Partial | 90.60% | 160 |
 | `cGameComm::syncGame` | Partial | 88.94% | 616 |
 | `cGameComm::freePacket(tGameCommPacket *)` | Matching | 87.50% | 32 |
 | `cGameComm::setFinishRaceAlone` | Matching | 83.33% | 24 |

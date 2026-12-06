@@ -150,7 +150,6 @@ void cBENetworkInterface::postInitBE()
 
 INCLUDE_ASM("be/beintnetwork", func_0014EB08__19cBENetworkInterface);
 #ifdef SKIP_ASM
-// 97.4%: same stores in another order (docs/problematic_functions.md).
 // Swaps the two players' bragging rights (fast recovery, full boost at the start, starting points and head start).
 void cBENetworkInterface::func_0014EB08()
 {
@@ -159,10 +158,10 @@ void cBENetworkInterface::func_0014EB08()
     cBERules::mRules.Bragging[0].FastRecovery = cBERules::mRules.Bragging[1].FastRecovery;
     cBERules::mRules.Bragging[0].HeadStartSecs = cBERules::mRules.Bragging[1].HeadStartSecs;
     cBERules::mRules.Bragging[0].StartingPoints = cBERules::mRules.Bragging[1].StartingPoints;
-    cBERules::mRules.Bragging[1].StartingPoints = saved.StartingPoints;
     cBERules::mRules.Bragging[1].HeadStartSecs = saved.HeadStartSecs;
     cBERules::mRules.Bragging[1].StartFullBoost = saved.StartFullBoost;
     cBERules::mRules.Bragging[1].FastRecovery = saved.FastRecovery;
+    cBERules::mRules.Bragging[1].StartingPoints = saved.StartingPoints;
 }
 #endif
 

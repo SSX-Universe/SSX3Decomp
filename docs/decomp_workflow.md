@@ -360,6 +360,27 @@ example, when you replace a stub header they included).
 - **A loop that exits through a shared return keeps the tested value; `return x` inside it does not.**
   `if (state == 0) return state;` compiles to `return 0` on its own path. Retail's `beqzl` into the common
   return came from a `break` in a guarded `do`/`while` (`cUIStateStack::pop`).
+- **Check where each branch goes, not only which instructions differ.** check_func flags a branch whose
+  target differs even when its mnemonic and registers agree. A conditional branch that skips less (or more)
+  than ours means a statement is on the other side of the closing brace: `cRider::cleanupAfterPutAt` calls
+  `eventReset()` after the `if (reset)` block, `cFEStateLobbyMenu::onCreateScreen` makes its last call inside
+  `if (mpScreen)`, and `cGameComm::func_002583A8` tests the broadband flag after the ping block. The other
+  signs are a different instruction in the delay slot or a global loaded later than ours.
+- **A constant that retail keeps in a register for a compare and conditional move is a local.** `slt v0, a0, v1;
+  movn v1, a0, v0` with `li a0, 10` (ours `slti` + `movz`) came from `int last = 10;` declared before the
+  branch and `if (last < index) index = last;` (`cBEStatInterface::shouldCelebrateTrick`).
+- **Conditional moves between two constants with the wrong polarity: return from each branch.**
+  `if (leap) return 29; return 28;` gives retail's `movn`; a `days` local or a ternary gives the opposite
+  (`cConsoleConfig::numberOfDays`, `cFEStateCreateStep2::func_001BB9B0`).
+- **A switch whose exit test is `sltiu x, N + 1` straight after `beq x, N` has an empty lower case.**
+  `case 4: break;` before `case 5:` gives it (`cFEStateBonusMaterial::onWidgetEvent`).
+- **Two branches that share a tail but keep the object pointer in another saved register have their own
+  locals and their own tails.** Declare the pointer inside each branch and end each with the shared calls and
+  its own `return`; the compiler merges the tails (`cFEStateCreateStep2::func_001BBAC8`).
+- **An argument register set to 0 before a call that takes no such argument is an unused parameter.** Retail
+  passes 0 in a1 to `cGameLoadScreen::loadTexture`, so it is `loadTexture(int)`.
+- **When only the order of independent stores differs, script every permutation of the statements.** The 24
+  orders of four stores took one run and two of them match (`cBENetworkInterface::func_0014EB08`).
 - **The order of the stores after a `new` says what the constructor does.** The scheduler is free to reorder
   the stores to the new object and the store of its pointer, and the order it picks depends on where each was
   written. `cBERewardInterface::getThis` has `bIsActive = false`, the vtable pointer, then `instance`: the

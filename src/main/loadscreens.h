@@ -80,7 +80,7 @@ public:
     }
     virtual void load();
     void gainFocus();
-    void loadTexture();
+    void loadTexture(int kind); // kind is unused here
     void purge();
     bool loseFocus();
     void update();
