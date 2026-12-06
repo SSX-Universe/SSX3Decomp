@@ -313,7 +313,9 @@ struct tParticleInstanceRecord {
         /* 0x64 */ _tResourceID m_ModelRID;
         /* 0x64 */ tParticleModelRecord* m_pModel;
     };
-    /* 0x68 */ char Unknown68[0x1C]; // m_fvMin, m_fvMax and m_pActiveNode in the PSP build
+    /* 0x68 */ t3Vector m_fvMin; // PSP name
+    /* 0x74 */ t3Vector m_fvMax; // PSP name
+    /* 0x80 */ char Unknown80[0x4]; // m_pActiveNode in the PSP build
     /* 0x84 */ tInstanceAudio* m_pInstanceAudio;
     /* 0x88 */ char m_PadBytes[8];
 };

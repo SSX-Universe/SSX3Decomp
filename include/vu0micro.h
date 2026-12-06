@@ -124,4 +124,27 @@ inline int vu0MicroEF0(const t4Vector& sphere, unsigned int visMask)
     return result;
 }
 
+// Micro subroutine 0xDB8, called through the immediate (vcallms): starts the frustum test of a box and its bounding
+// sphere against the planes in visMask. The micro program runs while the EE goes on, so the caller picks the code
+// up later with vu0MicroDB8Result (FrustumIntersector's crossing functions sort each item one call late).
+// In: vf20 = min, vf21 = max, vf22 = the sphere, vi14 = visMask. Out: vi1.
+inline void vu0MicroDB8(const t4Vector& min, const t4Vector& max, const t4Vector& sphere, unsigned int visMask)
+{
+    asm volatile("lqc2 $vf20, 0(%0)\n"
+                 "lqc2 $vf21, 0(%1)\n"
+                 "lqc2 $vf22, 0(%2)\n"
+                 "ctc2.ni %3, $vi14\n"
+                 "vcallms 0xDB8"
+                 :
+                 : "r"(&min), "r"(&max), "r"(&sphere), "r"(visMask));
+}
+
+// The code the last vu0MicroDB8 test left in vi1: 0 or 3 = inside, 4 = crossing, anything else = not visible.
+inline int vu0MicroDB8Result()
+{
+    int result;
+    asm volatile("cfc2.i %0, $vi1" : "=r"(result));
+    return result;
+}
+
 #endif /* VU0MICRO_H */

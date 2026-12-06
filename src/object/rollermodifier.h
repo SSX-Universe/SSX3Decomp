@@ -28,6 +28,55 @@ struct cRollerNodeState {
     /* 0x24 */ float HitFrequency;
 };
 
+// A 3x3 matrix (PSP t3Matrix / t3mat). Size 0x24.
+struct t3Matrix {
+    float* operator[](int row) { return m[row]; }
+    const float* operator[](int row) const { return m[row]; }
+    // The matrix times the x, y and z of v; w is passed through (PSP: t3mat::operator*(const t4vect&)).
+    t4Vector operator*(const t4Vector& v) const
+    {
+        t4Vector r;
+        r.x = m[0][0] * v.x + m[1][0] * v.y + m[2][0] * v.z;
+        r.y = m[0][1] * v.x + m[1][1] * v.y + m[2][1] * v.z;
+        r.z = m[0][2] * v.x + m[1][2] * v.y + m[2][2] * v.z;
+        r.w = v.w;
+        return r;
+    }
+    t3Matrix operator*(float scale) const
+    {
+        t3Matrix r;
+        r.m[0][0] = m[0][0] * scale;
+        r.m[0][1] = m[0][1] * scale;
+        r.m[0][2] = m[0][2] * scale;
+        r.m[1][0] = m[1][0] * scale;
+        r.m[1][1] = m[1][1] * scale;
+        r.m[1][2] = m[1][2] * scale;
+        r.m[2][0] = m[2][0] * scale;
+        r.m[2][1] = m[2][1] * scale;
+        r.m[2][2] = m[2][2] * scale;
+        return r;
+    }
+    // Replaces the matrix with its inverse: the adjugate over the determinant (PSP name).
+    void invert()
+    {
+        t3Matrix adj;
+        adj.m[0][0] = m[1][1] * m[2][2] - m[1][2] * m[2][1];
+        adj.m[0][1] = m[2][1] * m[0][2] - m[2][2] * m[0][1];
+        adj.m[0][2] = m[0][1] * m[1][2] - m[0][2] * m[1][1];
+        adj.m[1][0] = m[2][0] * m[1][2] - m[2][2] * m[1][0];
+        adj.m[1][1] = m[0][0] * m[2][2] - m[0][2] * m[2][0];
+        adj.m[1][2] = m[1][0] * m[0][2] - m[1][2] * m[0][0];
+        adj.m[2][0] = m[1][0] * m[2][1] - m[1][1] * m[2][0];
+        adj.m[2][1] = m[2][0] * m[0][1] - m[2][1] * m[0][0];
+        adj.m[2][2] = m[0][0] * m[1][1] - m[0][1] * m[1][0];
+        float det = m[0][0] * adj.m[0][0] + m[1][0] * adj.m[0][1] + m[2][0] * adj.m[0][2];
+        det = 1.0f / det;
+        *this = adj * det;
+    }
+
+    float m[3][3];
+};
+
 // PSP names. Size 0x50.
 struct cRigidBodyState {
     /* 0x00 */ tPose Pose;
@@ -69,10 +118,11 @@ public:
         P = v / InvM;
         V = v;
     }
+    float getKineticEnergy() const { return V * P + W * L; }
     // The velocity of the body's point at p.
     t4Vector pointVelocity(const t4Vector& p) const { return V + W % (p - Pose.P); }
 
-    /* 0x50 */ float InvMOI[3][3]; // PSP: a t3Matrix (not declared yet)
+    /* 0x50 */ t3Matrix InvMOI; // PSP name
     /* 0x74 */ char Unknown74[0xC];
     /* 0x80 */ t4Vector V;
     /* 0x90 */ t4Vector W;

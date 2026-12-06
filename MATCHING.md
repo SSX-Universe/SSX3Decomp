@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,244 | 67.81% |
-| Partial | 332 | 2.20% |
-| Not started | 4,530 | 29.99% |
+| Matching | 10,252 | 67.87% |
+| Partial | 334 | 2.21% |
+| Not started | 4,520 | 29.92% |
 | **Total** | **15,106** | |
 
-Code matched: 1,870,608 of 3,333,236 bytes (56.12%).
+Code matched: 1,873,832 of 3,333,236 bytes (56.22%).
 
 ## Per-file summary
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
 | `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
-| `ai/rider` | 94 | 8 | 4 | 106 |
+| `ai/rider` | 95 | 8 | 3 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
 | `sound/ssxSFX` | 94 | 5 | 21 | 120 |
@@ -189,12 +189,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `camera/script/scriptalgorithms` | 15 | 0 | 0 | 15 |
 | `main/ssxapp` | 15 | 0 | 2 | 17 |
+| `object/rollermodifier` | 13 | 2 | 3 | 18 |
 | `replay/frameptr` | 15 | 0 | 0 | 15 |
 | `ui/uitext` | 15 | 0 | 1 | 16 |
 | `be/bedbreward` | 14 | 0 | 0 | 14 |
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
 | `camera/script/scriptcontroller` | 14 | 0 | 0 | 14 |
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
+| `fe/festatememcard` | 13 | 1 | 9 | 23 |
 | `fe/ovstatenewrecord` | 13 | 1 | 2 | 16 |
 | `object/animnode` | 14 | 0 | 0 | 14 |
 | `ui/uimenu` | 13 | 1 | 0 | 14 |
@@ -205,7 +207,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
 | `camera/trigger/cameratriggeractions` | 13 | 0 | 0 | 13 |
-| `fe/festatememcard` | 12 | 1 | 10 | 23 |
 | `fe/festatenethelppopup` | 13 | 0 | 0 | 13 |
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 12 | 1 | 0 | 13 |
@@ -222,6 +223,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 10 | 2 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
+| `main/gamerender` | 12 | 0 | 11 | 23 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `object/keyframeanim` | 10 | 2 | 2 | 14 |
 | `object/railmodifier` | 10 | 2 | 0 | 12 |
@@ -234,7 +236,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateeventselect` | 11 | 0 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
-| `object/rollermodifier` | 11 | 0 | 7 | 18 |
 | `online/dnasman` | 10 | 1 | 0 | 11 |
 | `realcore/system/cmn/printstr` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
@@ -268,7 +269,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputmap` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 5 | 4 | 0 | 9 |
 | `intersect/riderspheretree` | 9 | 0 | 0 | 9 |
-| `main/gamerender` | 9 | 0 | 14 | 23 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `realcore/file/cmn/hlsfile` | 9 | 0 | 0 | 9 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
@@ -326,6 +326,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatemainmenu` | 6 | 0 | 2 | 8 |
 | `intersect/worldline` | 5 | 1 | 0 | 6 |
 | `netgame/netgamelink` | 6 | 0 | 0 | 6 |
+| `object/animteeter` | 6 | 0 | 0 | 6 |
 | `object/conveyornode` | 5 | 1 | 0 | 6 |
 | `object/physicsmodifier` | 6 | 0 | 0 | 6 |
 | `object/spring` | 5 | 1 | 0 | 6 |
@@ -345,7 +346,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `dirtysock/dirtydnas` | 4 | 1 | 0 | 5 |
 | `object/animdelta` | 5 | 0 | 0 | 5 |
-| `object/animteeter` | 5 | 0 | 1 | 6 |
 | `object/counternode` | 5 | 0 | 0 | 5 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `online/usbkeyboard` | 5 | 0 | 0 | 5 |
@@ -27343,7 +27343,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-94 matching, 8 partial, 4 not started (106 total)
+95 matching, 8 partial, 3 not started (106 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27377,6 +27377,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::estimateFinishTick` | Matching | 99.98% | 216 |
 | `cRider::updateSplit1` | Matching | 99.98% | 328 |
 | `cRider::getMass(void) const` | Matching | 99.97% | 160 |
+| `cRider::renderClip` | Matching | 99.97% | 464 |
 | `cRider::initForMission(t4Matrix const &)` | Matching | 99.97% | 296 |
 | `cRider::updateBoost` | Matching | 99.97% | 680 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
@@ -30394,12 +30395,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatememcard`
 
-12 matching, 1 partial, 10 not started (23 total)
+13 matching, 1 partial, 9 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateMemCard::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 8 |
 | `cFEStateMemCard::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
+| `cFEStateMemCard::callbackLoadReady` | Matching | 99.91% | 440 |
 | `cFEStateMemCard::callbackFileNotFound` | Matching | 99.86% | 56 |
 | `cFEStateMemCard::onPopupEvent(cUIState *, unsigned int)` | Partial | 99.84% | 296 |
 | `cFEStateMemCard::callbackSysRecheckFile` | Matching | 99.81% | 64 |
@@ -32449,13 +32451,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-9 matching, 0 partial, 14 not started (23 total)
+12 matching, 0 partial, 11 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00229F80()` | Matching | 100.00% | 8 |
+| `FrustumIntersector::crossinginstance(tInstanceRecord *, unsigned int)` | Matching | 100.00% | 352 |
 | `FrustumIntersector::AddAllTypedCrossing(CellClipT *, int)` | Matching | 100.00% | 248 |
 | `FrustumIntersector::AddAllTypedInside(CellClipT *, int)` | Matching | 100.00% | 192 |
+| `FrustumIntersector::crossingpatch(tPatchRecord *, unsigned int)` | Matching | 98.78% | 328 |
+| `FrustumIntersector::crossingfogvolume(tParticleInstanceRecord *, unsigned int)` | Matching | 98.39% | 248 |
 | `FrustumIntersector::AddAllInstancesInside(CellClipT *, int)` | Matching | 98.39% | 248 |
 | `FrustumIntersector::AddAllPatchesInside(CellClipT *, int)` | Matching | 98.15% | 216 |
 | `FrustumIntersector::AddAllInstancesCrossing(CellClipT *, int)` | Matching | 97.50% | 160 |
@@ -33213,11 +33218,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animteeter`
 
-5 matching, 0 partial, 1 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimTeeterNode::getAnimSpeed` | Matching | 100.00% | 104 |
+| `cAnimTeeterNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 480 |
 | `cAnimTeeterNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cAnimTeeterNode::updateNode` | Matching | 98.91% | 376 |
 | `cAnimTeeterNode::cAnimTeeterNode(int, tInstanceRecord *, tMakeAnimTeeterData const *)` | Matching | 98.72% | 328 |
@@ -33784,21 +33790,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/rollermodifier`
 
-11 matching, 0 partial, 7 not started (18 total)
+13 matching, 2 partial, 3 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRigidBody::cRigidBody(void)` | Matching | 100.00% | 8 |
 | `cRigidBody::updateImplicit` | Matching | 100.00% | 184 |
+| `cRigidBody::applyImpulse(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 248 |
 | `cRollerModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 104 |
 | `cRollerModifier::updateRootTransform` | Matching | 100.00% | 8 |
 | `cRollerModifier::translateMe(t4Vector const &)` | Matching | 100.00% | 56 |
 | `cRollerModifier::cRollerModifier(cBxReplayFrame *)` | Matching | 99.94% | 624 |
 | `cRollerModifier::collide` | Matching | 99.46% | 752 |
+| `cRigidBody::setW(t4Vector const &)` | Matching | 99.40% | 664 |
 | `cRigidBody::stepMotion(float, t4Vector const &, t4Vector const &)` | Matching | 98.86% | 352 |
 | `cRollerModifier::getBodyPose(void) const` | Matching | 98.21% | 224 |
+| `cRigidBody::rigidImpact(t4Vector const &, t4Vector const &, float, float)` | Partial | 98.08% | 1128 |
 | `cRigidBody::writeToReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
 | `cRigidBody::readFromReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
+| `cRollerModifier::Collision(tCollideInfo const *, tIntersectInfo const *)` | Partial | 88.83% | 392 |
 
 ### `object/skybox`
 

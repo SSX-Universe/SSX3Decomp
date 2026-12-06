@@ -18,6 +18,7 @@
 #include "visualfx/worldlightman.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "main/occlude.h"
 #include "ai/rider.h"
 #include "animation/mdfarchive.h"
 #include "be/belibrary.h"
@@ -1632,6 +1633,32 @@ void cRider::SetRiderLights()
 #endif
 
 INCLUDE_ASM("ai/rider", renderClip__6cRider);
+#ifdef SKIP_ASM
+// Works out whether the rider is on screen: the bound box (or, while the board is loose, the board's box) against
+// the view, then the bound sphere against the vis curtains (PSP name; the PSP also tests the yard sale items).
+bool cRider::renderClip()
+{
+    if (!RenderRider || LoadingState != 7 || mHiddenNIS) {
+        mIsRiderOnScreen = false;
+        return false;
+    }
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    mIsRiderOnScreen = graphics->ClipBoundBox(BoundBox.MinPoint, BoundBox.MaxPoint, graphics->GetNetMatrix()) != 1;
+    if (UseBoardOrientation && !mIsRiderOnScreen) {
+        cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+        mIsRiderOnScreen = graphics->ClipBoundBox(RiderHandler->BoardIntersectBox.MinPoint,
+                                                  RiderHandler->BoardIntersectBox.MaxPoint,
+                                                  graphics->GetNetMatrix()) != 1;
+    }
+    if (!UseBoardOrientation) {
+        cOcclusionMan* occlusion = SSXApp->getGame()->getOcclusionMan();
+        if (occlusion->isSphereOccluded(BoundSphere, occlusion->getVisMask())) {
+            mIsRiderOnScreen = false;
+        }
+    }
+    return mIsRiderOnScreen;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", renderBody__6cRider);
 #ifdef SKIP_ASM

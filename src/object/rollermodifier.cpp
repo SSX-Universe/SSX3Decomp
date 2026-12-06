@@ -15,6 +15,16 @@ cRigidBody::cRigidBody()
 #endif
 
 INCLUDE_ASM("object/rollermodifier", setW__10cRigidBodyRC8t4Vector);
+#ifdef SKIP_ASM
+// Sets the angular velocity and the angular momentum that gives it: L = MOI * W (PSP name).
+void cRigidBody::setW(const t4Vector& w)
+{
+    W = w;
+    t3Matrix moi = InvMOI;
+    moi.invert();
+    L = moi * W;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", updateImplicit__10cRigidBody);
 #ifdef SKIP_ASM
@@ -50,8 +60,50 @@ void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& tor
 #endif
 
 INCLUDE_ASM("object/rollermodifier", rigidImpact__10cRigidBodyRC8t4VectorT1ff);
+#ifdef SKIP_ASM
+// Bounces the body off a surface: an impulse against the sliding at the hit point (friction), then one along the
+// normal that turns the approach speed round, scaled by elastic (PSP name; the PSP asserts vn < 0).
+// 98.08%, same behaviour: see docs/problematic_functions.md.
+void cRigidBody::rigidImpact(const t4Vector& hitP, const t4Vector& hitN, float elastic, float friction)
+{
+    t4Vector r = hitP - Pose.P;
+    t4Vector v = pointVelocity(hitP);
+    float vn = v * hitN;
+    if (friction != 0.0f) {
+        t4Vector vt = v - vn * hitN;
+        float lv = ~vt;
+        if (lv > 0.001f) {
+            t4Vector vtn = vt / lv;
+            float t = vtn * ((InvMOI * (r % vtn)) % r);
+            float impulse = -friction * lv / (InvM + t);
+            t4Vector f = impulse * vtn;
+            applyImpulse(r, f);
+            v = pointVelocity(hitP);
+            vn = v * hitN;
+            if (vn > 0.0f) {
+                return;
+            }
+        }
+    }
+    float t = hitN * ((InvMOI * (r % hitN)) % r);
+    float impulse = -(elastic + 1.0f) * vn / (InvM + t);
+    t4Vector force = impulse * hitN;
+    applyImpulse(r, force);
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", applyImpulse__10cRigidBodyRC8t4VectorT1);
+#ifdef SKIP_ASM
+// Adds an impulse at pos (relative to the centre of mass) to the momentum and angular momentum, and brings the
+// velocities up to date (PSP name).
+void cRigidBody::applyImpulse(const t4Vector& pos, const t4Vector& impulse)
+{
+    P += impulse;
+    L += pos % impulse;
+    V = InvM * P;
+    W = InvMOI * L;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", writeToReplayFrame__10cRigidBodyP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -74,6 +126,22 @@ void cRigidBody::readFromReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/rollermodifier", __15cRollerModifierRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo);
 
 INCLUDE_ASM("object/rollermodifier", Collision__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo);
+#ifdef SKIP_ASM
+// Knocks the roller away from a collision: half the hit's velocity plus an upward kick that is larger for light
+// rollers, spinning about the reflected direction (PSP name).
+// 88.83%, same behaviour: see docs/problematic_functions.md.
+void cRollerModifier::Collision(const tCollideInfo* info, const tIntersectInfo* intersect)
+{
+    HitFrequency = 0.0f;
+    float addZ = 5000.0f / mMass + 100.0f;
+    if (addZ > 600.0f) {
+        addZ = 600.0f;
+    }
+    setV(info->Vel * info->Direct / 2.0f + t4Vector(0.0f, 0.0f, addZ, 0.0f));
+    setW(info->Reflect * 10.0f);
+    mKineticEnergy = getKineticEnergy();
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", __15cRollerModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM

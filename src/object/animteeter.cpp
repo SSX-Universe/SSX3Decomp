@@ -6,6 +6,8 @@
 #include "object/keyframeanim.h"
 #include "bx/replayframe.h"
 #include "eamath.h"
+#include "intersect/intersectinfo.h"
+#include "world/chunkresolve.h"
 #include "util/objectinterface.h"
 
 INCLUDE_ASM("object/animteeter", __15cAnimTeeterNodeiP15tInstanceRecordPC19tMakeAnimTeeterData);
@@ -111,6 +113,29 @@ float cAnimTeeterNode::getAnimSpeed()
 #endif
 
 INCLUDE_ASM("object/animteeter", applyForce__15cAnimTeeterNodeRC14tIntersectInfoRC8t4Vector);
+#ifdef SKIP_ASM
+// Adds the torque of a push of more than 100 on one of the animated meshes: the part of r x force about the mesh's
+// y axis, with r turned round for a negative TorqueScale and for the meshes flagged in AnimSign.
+void cAnimTeeterNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+{
+    if (info.Mesh >= 0 &&
+        reinterpret_cast<tMeshHeirarchyRecord*>(Instance->m_pModel->m_MeshHeirarchy)[info.Mesh].m_MeshAnim.m_iAnim != 0) {
+        const t4Matrix* transform = getAnimMat(info.Mesh);
+        const t4Matrix* mat = transform; // retail keeps a second copy of the pointer for the axis
+        if (~force > 100.0f) {
+            t4Vector r = info.Ipos - transform->getOffset();
+            if (TorqueScale < 0.0f) {
+                r = -r;
+            }
+            if ((AnimSign >> info.Mesh) & 1) {
+                r = -r;
+            }
+            t4Vector axis = *mat * t4Vector::YAxis;
+            TorqueSum += axis * (r % force);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/animteeter", writeToReplayFrame__15cAnimTeeterNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM

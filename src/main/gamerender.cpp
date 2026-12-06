@@ -18,11 +18,125 @@ void func_00229F80() {}
 
 INCLUDE_ASM("main/gamerender", func_00229F88);
 
+// Whether the instance can be drawn: both low flag bits set and its section and hull page loaded (PSP name).
+inline bool FrustumIntersector::instancetest(tInstanceRecord* instance)
+{
+    if ((instance->m_iFlags & 3) != 3) {
+        return false;
+    }
+    return world->isValid(instance);
+}
+
 INCLUDE_ASM("main/gamerender", crossinginstance__18FrustumIntersectorP15tInstanceRecordUi);
+#ifdef SKIP_ASM
+// Starts the frustum test of an instance and sorts the previous one by the code its test left behind: the
+// VU0 micro program runs while the next record is fetched. Called with no record to sort the last one.
+void FrustumIntersector::crossinginstance(tInstanceRecord* instance, unsigned int visMask)
+{
+    int code;
+    if (instance) {
+        if (!instancetest(instance)) {
+            return;
+        }
+        t4Vector min(instance->m_fvMin, 1.0f);
+        t4Vector max(instance->m_fvMax, 1.0f);
+        code = vu0MicroDB8Result();
+        vu0MicroDB8(min, max, instance->m_fvBSphere, visMask);
+    } else {
+        code = vu0MicroDB8Result();
+    }
+    switch (code) {
+    case 0:
+    case 3:
+        if (lastinstance) {
+            instancesinside[numinstancesinside++] = lastinstance;
+        }
+        break;
+    case 4:
+        if (lastinstance) {
+            instancescrossing[numinstancescrossing++] = lastinstance;
+        }
+        break;
+    case 1:
+    case 2:
+        break;
+    }
+    lastinstance = instance;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", crossingpatch__18FrustumIntersectorP12tPatchRecordUi);
+#ifdef SKIP_ASM
+// Starts the frustum test of a patch and sorts the previous one by the code its test left behind: the
+// VU0 micro program runs while the next record is fetched. Called with no record to sort the last one.
+void FrustumIntersector::crossingpatch(tPatchRecord* patch, unsigned int visMask)
+{
+    int code;
+    if (patch) {
+        if (!world->isValid(patch)) {
+            return;
+        }
+        t4Vector min(patch->m_fvMin, 1.0f);
+        t4Vector max(patch->m_fvMax, 1.0f);
+        code = vu0MicroDB8Result();
+        vu0MicroDB8(min, max, *reinterpret_cast<const t4Vector*>(patch->Unknown40 + 0x100), visMask);
+    } else {
+        code = vu0MicroDB8Result();
+    }
+    switch (code) {
+    case 0:
+    case 3:
+        if (lastpatch) {
+            patchesinside[numpatchesinside++] = lastpatch;
+        }
+        break;
+    case 4:
+        if (lastpatch) {
+            patchescrossing[numpatchescrossing++] = lastpatch;
+        }
+        break;
+    case 1:
+    case 2:
+        break;
+    }
+    lastpatch = patch;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", crossingfogvolume__18FrustumIntersectorP23tParticleInstanceRecordUi);
+#ifdef SKIP_ASM
+// Starts the frustum test of a fog volume and sorts the previous one by the code its test left behind: the
+// VU0 micro program runs while the next record is fetched. Called with no record to sort the last one.
+void FrustumIntersector::crossingfogvolume(tParticleInstanceRecord* volume, unsigned int visMask)
+{
+    int code;
+    if (volume) {
+        t4Vector min(volume->m_fvMin, 1.0f);
+        t4Vector max(volume->m_fvMax, 1.0f);
+        code = vu0MicroDB8Result();
+        vu0MicroDB8(min, max, *reinterpret_cast<const t4Vector*>(volume->Unknown00 + 0x50), visMask);
+    } else {
+        code = vu0MicroDB8Result();
+    }
+    switch (code) {
+    case 0:
+    case 3:
+        if (lastfogvolume) {
+            fogvolumesinside[numfogvolumesinside++] = lastfogvolume;
+        }
+        break;
+    case 4:
+        if (lastfogvolume) {
+            fogvolumescrossing[numfogvolumescrossing++] = lastfogvolume;
+        }
+        break;
+    case 1:
+    case 2:
+        break;
+    }
+    lastfogvolume = volume;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", AddAllInstancesCrossing__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
@@ -77,15 +191,6 @@ void FrustumIntersector::AddAllTypedCrossing(CellClipT* cells, int count)
     }
 }
 #endif
-
-// Whether the instance can be drawn: both low flag bits set and its section and hull page loaded (PSP name).
-inline bool FrustumIntersector::instancetest(tInstanceRecord* instance)
-{
-    if ((instance->m_iFlags & 3) != 3) {
-        return false;
-    }
-    return world->isValid(instance);
-}
 
 // Adds a drawable instance to the inside list unless its bounding sphere falls outside one of the planes in
 // visMask (PSP: cOcclusionMan::isSphereOccluded; VU0 micro subroutine 0xEF0 on the PS2).

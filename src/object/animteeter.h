@@ -33,6 +33,7 @@ public:
     virtual bool updateNode();
     int getAnimDir() const;
     virtual float getAnimSpeed();
+    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
 };
 
 #endif /* OBJECT_ANIMTEETER_H */

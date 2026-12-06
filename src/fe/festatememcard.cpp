@@ -113,6 +113,43 @@ bool cFEStateMemCard::callbackAcknowledgeCardStatusChange()
 #endif
 
 INCLUDE_ASM("fe/festatememcard", callbackLoadReady__15cFEStateMemCard);
+#ifdef SKIP_ASM
+// The card's file list is loaded. The first time through it checks the card has room for the profile (when that
+// is missing) and a free directory entry, and reports a full card; later, from stage 4 on, it fetches the title of
+// the file at the cursor.
+void cFEStateMemCard::callbackLoadReady()
+{
+    if (mInstance->mFreespaceCheckDone) {
+        if (mStage >= 4) {
+            cMCOverlayManager* manager = SSXApp->getMCManager();
+            manager->mpMemCard->GetTitleString(manager->mFileCursor, mInstance->mTitleString);
+        }
+        return;
+    }
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    if (!manager->hasCardStatusCriticalError()) {
+        bool noSpace = false;
+        cBE::getBE()->getInterface(kInt_Save);
+        int filesNeeded = 0;
+        int freeSpace = manager->func_002419D8(manager->mSelectedDevice);
+        mInstance->mTotalSpaceRequired = 0;
+        if (mInstance->mMissingSavedFileTypeFlags & 1) {
+            filesNeeded = 1;
+            mInstance->mTotalSpaceRequired += manager->mpMemCard->SpaceRequired(cBESaveInterface::getSaveProfileSize());
+        }
+        if (freeSpace < mInstance->mTotalSpaceRequired ||
+            (manager->mpMemCard->GetFreeDirEntries() != -1 && manager->mpMemCard->GetFreeDirEntries() < filesNeeded)) {
+            noSpace = true;
+        }
+        if (noSpace) {
+            mInstance->mFreespaceCheckDone = true;
+            manager->SetState(kMCOverlay_NoFreeBlocks);
+            return;
+        }
+    }
+    mInstance->func_00187270();
+}
+#endif
 
 INCLUDE_ASM("fe/festatememcard", callbackFileNotFound__15cFEStateMemCard);
 #ifdef SKIP_ASM

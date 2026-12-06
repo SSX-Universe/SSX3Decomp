@@ -1555,3 +1555,13 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   them the other way round, and so stores w before y. Tried: `setAxisAngle` straight on Orientation.Q (96.95%),
   a local tquat with either function (99.45% scoped, 99.58% unscoped: its stack slot isn't reused), `rotate` from
   the identity, and the sin/cos written out with a tQuaternion temporary (96.10%).
+- `rigidImpact__10cRigidBodyRC8t4VectorT1ff` (object/rollermodifier, 98.08%, equivalent, first written 2026-12-06):
+  in the friction block retail leaves `this` in a0 for the first applyImpulse call (ours copies it from s0 again)
+  and uses v0, not v1, as the scratch of `vt / lv`. Tried: the impulse passed as a temporary (97.99%), the
+  numerator computed before `t`, `f` and `vtn` declared and then assigned (96.72%, 98.15% with 4 extra bytes),
+  const locals.
+- `Collision__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo` (object/rollermodifier, 88.83%, equivalent,
+  first written 2026-12-06): retail takes the cRigidBody pointer (this + 0x30) into v1 at the top and sets a0/a1
+  for setV early, uses a2 as the scratch of `/ 2.0f` and `* 10.0f`, and in the inlined setV stores P before V with
+  a spare copy of P's value on the stack. Tried: a cRigidBody pointer or reference local, qualified calls, and
+  five forms of setV (V first, a local for P declared or assigned, P from V).
