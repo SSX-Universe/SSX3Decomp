@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,243 | 67.81% |
+| Matching | 10,244 | 67.81% |
 | Partial | 332 | 2.20% |
-| Not started | 4,531 | 29.99% |
+| Not started | 4,530 | 29.99% |
 | **Total** | **15,106** | |
 
-Code matched: 1,869,696 of 3,333,236 bytes (56.09%).
+Code matched: 1,870,608 of 3,333,236 bytes (56.12%).
 
 ## Per-file summary
 
@@ -204,6 +204,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercollide` | 9 | 4 | 3 | 16 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `be/belibrary` | 11 | 2 | 1 | 14 |
+| `camera/trigger/cameratriggeractions` | 13 | 0 | 0 | 13 |
 | `fe/festatememcard` | 12 | 1 | 10 | 23 |
 | `fe/festatenethelppopup` | 13 | 0 | 0 | 13 |
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
@@ -217,7 +218,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/be` | 12 | 0 | 0 | 12 |
 | `be/beintsavefile` | 11 | 1 | 0 | 12 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
-| `camera/trigger/cameratriggeractions` | 12 | 0 | 1 | 13 |
 | `fe/felocale` | 12 | 0 | 0 | 12 |
 | `intersect/intersect` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 10 | 2 | 0 | 12 |
@@ -29341,7 +29341,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggeractions`
 
-12 matching, 0 partial, 1 not started (13 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29354,6 +29354,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `get_cCTBoundObjLine(char**, cCTBoundObjLine&)` | Matching | 100.00% | 272 |
 | `get_cCTBoundObjPoint(char**, cCTBoundObjPoint&)` | Matching | 100.00% | 72 |
 | `cCTSpline::worldPoint(int)` | Matching | 99.72% | 1424 |
+| `get_camboundobj(char**, cCTBoundObj*&)` | Matching | 99.39% | 912 |
 | `get_camaction(char**, cCTAction*&)` | Matching | 98.72% | 568 |
 | `get_cCTBoundObjEllipse(char**, cCTBoundObjEllipse&)` | Matching | 98.33% | 240 |
 | `get_cCTActionSwitchCam(char**, cCTActionSwitchCam&)` | Matching | 95.45% | 88 |
@@ -29460,7 +29461,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptTargetAlgorithm::~cScriptTargetAlgorithm(void)` | Matching | 100.00% | 48 |
 | `cScriptRelativeAlgorithm::~cScriptRelativeAlgorithm(void)` | Matching | 100.00% | 48 |
 | `func_001765F8()` | Matching | 100.00% | 8 |
-| `cCTBoundObjBox::cCTBoundObjBox(void)` | Matching | 100.00% | 136 |
 | `cCTBoundObjLine::point1` | Matching | 100.00% | 8 |
 | `cCTBoundObjLine::point2` | Matching | 100.00% | 8 |
 | `cCTBoundObjPoint::limitPoint(t4Vector &)` | Matching | 100.00% | 56 |
@@ -29473,10 +29473,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTriggerAlgorithm::update` | Matching | 99.71% | 1888 |
 | `cTriggerAlgorithm::getPose` | Matching | 99.53% | 848 |
 | `cBoundedAlgorithm::snap(int)` | Matching | 99.43% | 752 |
-| `cCTBoundObjLine::cCTBoundObjLine(void)` | Matching | 98.28% | 232 |
 | `func_00175A20` | Matching | 97.75% | 2128 |
 | `cTriggerAlgorithm::cTriggerAlgorithm(void)` | Matching | 97.43% | 176 |
-| `cCTBoundObjEllipse::cCTBoundObjEllipse(void)` | Matching | 97.06% | 136 |
 | `cTriggerAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
 | `cBoundedAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
 | `cBoundedAlgorithm::cBoundedAlgorithm(void)` | Matching | 94.44% | 72 |
@@ -29494,6 +29492,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCTVolume::cCTVolume(void)` | Matching | 0.00% | 128 |
 | `cCTVolumeEllipse::cCTVolumeEllipse(void)` | Matching | 0.00% | 136 |
 | `cCTVolumeBox::cCTVolumeBox(void)` | Matching | 0.00% | 136 |
+| `cCTBoundObjEllipse::cCTBoundObjEllipse(void)` | Matching | 0.00% | 136 |
+| `cCTBoundObjBox::cCTBoundObjBox(void)` | Matching | 0.00% | 136 |
+| `cCTBoundObjLine::cCTBoundObjLine(void)` | Matching | 0.00% | 232 |
 | `void nash::Cell::descend<CameraCollisionCallback>(CameraCollisionCallback const &) const` | Matching | 0.00% | 408 |
 
 ### `checksum/checksumcrc32`

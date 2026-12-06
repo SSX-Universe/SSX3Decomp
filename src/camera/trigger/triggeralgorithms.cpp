@@ -5,6 +5,7 @@
 #ifdef SKIP_ASM
 // The unit that holds the out-of-line copies of the header's inlines.
 #pragma implementation "cameratriggervolumes.h"
+#pragma implementation "cameratriggeractions.h"
 #endif
 
 #include "common.h"
@@ -389,28 +390,17 @@ void func_001765F8() {}
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", __18cCTBoundObjEllipse);
 #ifdef SKIP_ASM
-cCTBoundObjEllipse::cCTBoundObjEllipse()
-{
-    Type = eCTBoundObjEllipse;
-}
+// cCTBoundObjEllipse::cCTBoundObjEllipse() is inline in cameratriggeractions.h; emitted here by the pragma.
 #endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", __14cCTBoundObjBox);
 #ifdef SKIP_ASM
-cCTBoundObjBox::cCTBoundObjBox()
-{
-    Type = eCTBoundObjBox;
-}
+// cCTBoundObjBox::cCTBoundObjBox() is inline in cameratriggeractions.h; emitted here by the pragma.
 #endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", __15cCTBoundObjLine);
 #ifdef SKIP_ASM
-cCTBoundObjLine::cCTBoundObjLine()
-{
-    Type = eCTBoundObjLine;
-    Point[0] = t3Vector::Zero;
-    Point[1] = t3Vector::Zero;
-}
+// cCTBoundObjLine::cCTBoundObjLine() is inline in cameratriggeractions.h; emitted here by the pragma.
 #endif
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", point1__15cCTBoundObjLine);

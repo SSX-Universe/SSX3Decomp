@@ -1,6 +1,8 @@
 #ifndef CAMERA_TRIGGER_CAMERATRIGGERACTIONS_H
 #define CAMERA_TRIGGER_CAMERATRIGGERACTIONS_H
 
+#pragma interface
+
 #include "common.h"
 #include "camera/trigger/cameratriggervolumes.h"
 
@@ -26,20 +28,25 @@ public:
 
 class cCTBoundObjEllipse : public cCTBoundObj {
 public:
-    cCTBoundObjEllipse();
+    cCTBoundObjEllipse() { Type = eCTBoundObjEllipse; }
     virtual void limitPoint(t4Vector& point);
 };
 
 class cCTBoundObjBox : public cCTBoundObj {
 public:
-    cCTBoundObjBox();
+    cCTBoundObjBox() { Type = eCTBoundObjBox; }
     virtual void limitPoint(t4Vector& point);
 };
 
 // A line segment bound (PSP layout).
 class cCTBoundObjLine : public cCTBoundObj {
 public:
-    cCTBoundObjLine();
+    cCTBoundObjLine()
+    {
+        Type = eCTBoundObjLine;
+        Point[0] = t3Vector::Zero;
+        Point[1] = t3Vector::Zero;
+    }
     t3Vector& point1();
     t3Vector& point2();
     t4Vector worldPoint1(); // PSP names
@@ -51,8 +58,8 @@ public:
 
 class cCTBoundObjPoint : public cCTBoundObj {
 public:
-    // In slot 6 of the retail vtable 0x0045C1E8.
-    virtual void limitPoint(t4Vector& point);
+    cCTBoundObjPoint() { Type = eCTBoundObjPoint; }
+    virtual void limitPoint(t4Vector& point); // slot 6
 };
 int get_cCTBoundObjEllipse(char** buffer, cCTBoundObjEllipse& boundObj);
 

@@ -142,6 +142,41 @@ int get_cCTActionNone(char** buffer, cCTActionNone& action)
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggeractions", get_camboundobj__FPPcRP11cCTBoundObj);
+#ifdef SKIP_ASM
+// Reads a bound's type, makes the bound of that type, and reads it. Returns the bytes read.
+int get_camboundobj(char** src, cCTBoundObj*& obj)
+{
+    unsigned int objType;
+    int size = get_uint(src, objType);
+    switch (static_cast<eCTBoundObjType>(objType)) {
+    case eCTBoundObjEllipse: {
+        cCTBoundObjEllipse* ellipse = new ("Camera Ellipse BoundObj", 0, 0) cCTBoundObjEllipse;
+        size += get_cCTBoundObjEllipse(src, *ellipse);
+        obj = ellipse;
+        break;
+    }
+    case eCTBoundObjBox: {
+        cCTBoundObjBox* box = new ("Camera Box BoundObj", 0, 0) cCTBoundObjBox;
+        size += get_cCTBoundObjBox(src, *box);
+        obj = box;
+        break;
+    }
+    case eCTBoundObjLine: {
+        cCTBoundObjLine* line = new ("Camera Line BoundObj", 0, 0) cCTBoundObjLine;
+        size += get_cCTBoundObjLine(src, *line);
+        obj = line;
+        break;
+    }
+    case eCTBoundObjPoint: {
+        cCTBoundObjPoint* point = new ("Camera Point BoundObj", 0, 0) cCTBoundObjPoint;
+        size += get_cCTBoundObjPoint(src, *point);
+        obj = point;
+        break;
+    }
+    }
+    return size;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggeractions", get_cCTBoundObjEllipse__FPPcR18cCTBoundObjEllipse);
 #ifdef SKIP_ASM

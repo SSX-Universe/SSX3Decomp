@@ -11579,6 +11579,7 @@ _vt$22cEditorCameraAlgorithm = 0x0045BCA8;
 _vt$22cManualCameraAlgorithm = 0x0045BD10;
 _vt$21cBasicCameraAlgorithm = 0x0045BD78;
 _vt$16cCameraAlgorithm = 0x0045BDE0;
+_vt$16cCTBoundObjPoint = 0x0045C1E8;
 _vt$15cCTBoundObjLine = 0x0045C228;
 _vt$14cCTBoundObjBox = 0x0045C268;
 _vt$18cCTBoundObjEllipse = 0x0045C2A8;
