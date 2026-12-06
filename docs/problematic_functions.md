@@ -750,6 +750,10 @@ Left over from the ps2graphicsman groups (#3149-#3179); none has C++ yet. What e
 Same instructions; retail keeps `this` in s0 and the channel in s1, ours the other way round (and the same sibling,
 `func_002B1268`, matches). Tried: a local for mStreamSys, declaring then assigning the channel, a void* copy of
 instance->mPtr, a float delay, a switch and an early-return form (all the same or worse).
+- 2026-12-07 (opus-2): the re-armed monitor passes &cSpeechSys::func_002B1268 (retail loads D_004A37D8, the
+  same pmf 1811 uses for it); the earlier &func_002B1348 only looked equal because check_func ignores data names.
+  Also tried: `> 1` (96.2%), instance->mPtr as the monitor argument (94.3%), a const channel, a C cast,
+  this->func_002B1268, an if/else on STREAM_Playing (65.1%), && conditions (80.3%), a result local.
 ## fe/festatenetchallenge: `func_001AF098__22cFEStateChallengePopupb` (94.50%)
 
 Only the last call differs: retail emits `lbu a1` from D_004A4E8C, the call, then `lw a0` in the delay slot; ours the
