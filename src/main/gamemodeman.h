@@ -38,6 +38,11 @@ public:
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
 
     virtual int getHeatScore(int aiIndex, int heat);
+    virtual void init();
+    virtual void raceFinish(int aiIndex);
+    // Unnamed: called by init for a new event (see docs/unnamed_symbols.md).
+    void func_00239938();
+    void func_00239AA0();
 
     // [heat][rider] (PSP name, there [3][62]). The replay block saved is 0xA0 bytes from here, past the object.
     /* 0x04 */ int uiScore[3][10];

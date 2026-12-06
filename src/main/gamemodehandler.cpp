@@ -51,6 +51,112 @@ INCLUDE_ASM("main/gamemodehandler", func_00238D30);
 INCLUDE_ASM("main/gamemodehandler", func_00238DA8);
 
 INCLUDE_ASM("main/gamemodehandler", init__19cGMFreestyleHandler);
+#ifdef SKIP_ASM
+// Sets up a freestyle event's heat: the manager's heat state, then the final scores so far (the third heat's,
+// the first two heats' sum, or the first heat's) sorted into the standings.
+// 99.50%: only where the first-heat block stores iNumberAI (docs/problematic_functions.md).
+void cGMFreestyleHandler::init()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    eBEGamePath gamePath = race->getGamePath();
+    cGameModeHandler::pManager->bHasPointTarget = false;
+    cGameModeHandler::pManager->uiPointTarget = 0;
+    if (gamePath != kGAMEPATH_WORLDCIRCUIT) {
+        cGameModeHandler::pManager->iNumberAI = 5;
+        if (cGameModeHandler::pManager->iCurrentGameEvent == 1) {
+            cGameModeHandler::pManager->iSimAI = 4;
+        } else {
+            cGameModeHandler::pManager->iSimAI = 5;
+        }
+        cGameModeHandler::pManager->iNextLocation = -1;
+        cGameModeHandler::pManager->Unknown90 = 0;
+        if (cGameModeHandler::pManager->iCurrentGameEvent == 1) {
+            cGameModeHandler::pManager->Unknown94 = 1;
+        } else {
+            cGameModeHandler::pManager->Unknown94 = 0;
+        }
+        memset(uiScore, 0, sizeof(uiScore));
+        cleanRiderRanksPoints();
+        if (cGameModeHandler::pManager->Unknown84 == 1) {
+            func_00239938();
+        }
+        cGameModeHandler::pManager->iNextHeat = 3;
+        cGameModeHandler::pManager->iRestoreHeat = 3;
+        func_00239AA0();
+    }
+    cGameModeHandler::pManager->uiTimeLimit = race->getTimeLimit(cGameModeHandler::pManager->iHeatNum) * 60;
+    if (cGameModeHandler::pManager->iCurrentGameEvent == 2) {
+        cGameModeHandler::pManager->Unknown94 = 0;
+    } else {
+        cGameModeHandler::pManager->Unknown94 = 1;
+    }
+    cGameModeHandler::pManager->iHeatNum = cGameModeHandler::pManager->iNextHeat;
+    int i;
+    switch (cGameModeHandler::pManager->iNextHeat) {
+    case 0:
+    case 1:
+        cGameModeHandler::pManager->iSimAI = 5;
+        cGameModeHandler::pManager->iNextLocation = -1;
+        cGameModeHandler::pManager->iHeatNum = 1;
+        cGameModeHandler::pManager->iNextHeat = 1;
+        cGameModeHandler::pManager->iRestoreHeat = 1;
+        cGameModeHandler::pManager->iNumberAI = 5;
+        cGameModeHandler::pManager->bIsTimedEvent = true;
+        cGameModeHandler::pManager->Unknown90 = 0;
+        cGameModeHandler::pManager->bAreResultsLocked = false;
+        cGameModeHandler::pManager->bIsLastHeat = false;
+        cGameModeHandler::pManager->bIsEventDone = false;
+        uiScore[0][0] = 0;
+        uiScore[1][0] = 0;
+        uiScore[2][0] = 0;
+        if (cGameModeHandler::pManager->Unknown84 == 1) {
+            memset(uiScore, 0, sizeof(uiScore));
+            cleanRiderRanksPoints();
+            func_00239938();
+            func_00239AA0();
+        }
+        cGameModeMan::uiFinalScores[0] = 0;
+        for (i = 1; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
+            cGameModeMan::uiFinalScores[i] = uiScore[2][i];
+        }
+        cGameModeHandler::pManager->sortScores(cGameModeHandler::pManager->iNumberAI + 1);
+        SSXApp->getGame()->getAI()->PodiumActorList[0] =
+            static_cast<eBECharacters>(cGameModeHandler::pManager->iCharacters[D_00536708[0]]);
+        SSXApp->getGame()->getAI()->PodiumActorList[1] =
+            static_cast<eBECharacters>(cGameModeHandler::pManager->iCharacters[D_00536708[1]]);
+        for (i = 1; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
+            cGameModeMan::uiFinalScores[i] = uiScore[0][i];
+        }
+        cGameModeHandler::pManager->sortScores(cGameModeHandler::pManager->iNumberAI + 1);
+        cGameModeHandler::pManager->Unknown84 = 0;
+        break;
+    case 2:
+        cGameModeHandler::pManager->bAreResultsLocked = false;
+        cGameModeHandler::pManager->iNextHeat = 1;
+        cGameModeHandler::pManager->iRestoreHeat = 1;
+        cGameModeHandler::pManager->bIsLastHeat = false;
+        cGameModeMan::uiFinalScores[0] = 0;
+        for (i = 1; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
+            cGameModeMan::uiFinalScores[i] = uiScore[1][i] + uiScore[0][i];
+        }
+        cGameModeHandler::pManager->sortScores(cGameModeHandler::pManager->iNumberAI + 1);
+        break;
+    case 3:
+        cGameModeHandler::pManager->iNextHeat = 3;
+        cGameModeHandler::pManager->bIsLastHeat = true;
+        cGameModeHandler::pManager->bIsTimedEvent = true;
+        cGameModeHandler::pManager->iRestoreHeat = 3;
+        cGameModeHandler::pManager->bAreResultsLocked = false;
+        cGameModeHandler::pManager->Unknown84 = 0;
+        cGameModeMan::uiFinalScores[0] = 0;
+        for (i = 1; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
+            cGameModeMan::uiFinalScores[i] = uiScore[2][i];
+        }
+        cGameModeHandler::pManager->sortScores(cGameModeHandler::pManager->iNumberAI + 1);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamemodehandler", raceFinish__19cGMFreestyleHandleri);
 
@@ -73,9 +179,9 @@ bool cGMFreestyleHandler::riderCheckpointHit(int aiIndex, int checkpoint)
 }
 #endif
 
-INCLUDE_ASM("main/gamemodehandler", func_00239938);
+INCLUDE_ASM("main/gamemodehandler", func_00239938__19cGMFreestyleHandler);
 
-INCLUDE_ASM("main/gamemodehandler", func_00239AA0);
+INCLUDE_ASM("main/gamemodehandler", func_00239AA0__19cGMFreestyleHandler);
 
 INCLUDE_ASM("main/gamemodehandler", getHeatScore__19cGMFreestyleHandlerii);
 #ifdef SKIP_ASM

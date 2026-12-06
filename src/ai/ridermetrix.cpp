@@ -117,6 +117,40 @@ tMonsterTrick D_0043D608[24] = {
 };
 
 INCLUDE_ASM("ai/ridermetrix", gGenTrickName__FPcPC13tTrickNameDefi);
+#ifdef SKIP_ASM
+// Appends a string to the name being built (the terminator is written once, at the end).
+#define APPEND_TRICK_NAME(str)                                                                                        \
+    s = (str);                                                                                                        \
+    while (*s != 0) {                                                                                                 \
+        *d++ = *s++;                                                                                                  \
+    }
+
+// Builds a trick's display name from the string of each of its parts. The buffer size isn't checked.
+void gGenTrickName(char* destBuf, const tTrickNameDef* name, int bufSize)
+{
+    char* d = destBuf;
+    const char* s;
+    APPEND_TRICK_NAME(gStrTrickNameRail[name->rail]);
+    APPEND_TRICK_NAME(gStrTrickNameRailspin[name->railSpin]);
+    APPEND_TRICK_NAME(gStrTrickNameTakeoff[name->takeoff]);
+    APPEND_TRICK_NAME(gStrTrickNameOrient[name->orient]);
+    APPEND_TRICK_NAME(gStrTrickNameSpin[name->spin]);
+    APPEND_TRICK_NAME(gStrTrickNameReps[name->reps]);
+    APPEND_TRICK_NAME(gStrTrickNameFlip[name->flip]);
+    APPEND_TRICK_NAME(gStrTrickNameSpecial[name->special]);
+    APPEND_TRICK_NAME(gStrTrickNamePostspin[name->postSpin]);
+    APPEND_TRICK_NAME(gStrTrickNameGrab[name->grab]);
+    APPEND_TRICK_NAME(gStrTrickNameTolate[name->toLate]);
+    APPEND_TRICK_NAME(gStrTrickNameGrab[name->lateGrab]);
+    APPEND_TRICK_NAME(gStrTrickNameUberGrind[name->uberGrind]);
+    APPEND_TRICK_NAME(gStrTrickNameHandplant[name->handplant]);
+    APPEND_TRICK_NAME(gStrTrickNamePress[name->press]);
+    APPEND_TRICK_NAME(gStrTrickNameLand[name->land]);
+    APPEND_TRICK_NAME(gStrTrickNameMonster[name->monster]);
+    *d = 0;
+}
+#undef APPEND_TRICK_NAME
+#endif
 
 
 INCLUDE_ASM("ai/ridermetrix", gGenMonsterTrickReqName__FPcii);

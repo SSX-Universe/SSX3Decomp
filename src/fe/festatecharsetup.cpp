@@ -37,7 +37,7 @@
 #include "eamath.h"
 #include "animation/animmodel.h"
 
-// A trick name's display string (a lookup in the D_0043D160 table; see docs/unnamed_symbols.md).
+// A trick name's display string (a lookup in the gStrTrickNameGrab table; see docs/unnamed_symbols.md).
 const char* func_00116938(int name);
 extern cUISoundInterface D_004A5A58; // the silent default sound interface
 

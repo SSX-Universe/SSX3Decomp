@@ -35,6 +35,24 @@ struct tMonsterTrick {
     /* 0xE */ unsigned char lateGrab;
 };
 
+// The display string of each value of each part of a trick name (PSP names), in address order.
+extern const char* gStrTrickNameTakeoff[];
+extern const char* gStrTrickNameOrient[];
+extern const char* gStrTrickNameSpin[];
+extern const char* gStrTrickNameReps[];
+extern const char* gStrTrickNameFlip[];
+extern const char* gStrTrickNameSpecial[];
+extern const char* gStrTrickNamePostspin[];
+extern const char* gStrTrickNameLand[];
+extern const char* gStrTrickNameRail[];
+extern const char* gStrTrickNameRailspin[];
+extern const char* gStrTrickNameGrab[];
+extern const char* gStrTrickNameUberGrind[];
+extern const char* gStrTrickNameHandplant[];
+extern const char* gStrTrickNamePress[];
+extern const char* gStrTrickNameMonster[];
+extern const char* gStrTrickNameTolate[2];
+
 // Writes a trick name into a buffer of the given size.
 void gGenTrickName(char* name, const tTrickNameDef* trick, int size);
 // Writes the name of the trick that a monster trick requires; an empty string for an unknown id.

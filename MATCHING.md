@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,216 | 67.63% |
-| Partial | 330 | 2.18% |
-| Not started | 4,560 | 30.19% |
+| Matching | 10,217 | 67.64% |
+| Partial | 331 | 2.19% |
+| Not started | 4,558 | 30.17% |
 | **Total** | **15,106** | |
 
-Code matched: 1,842,840 of 3,333,236 bytes (55.29%).
+Code matched: 1,844,048 of 3,333,236 bytes (55.32%).
 
 ## Per-file summary
 
@@ -48,7 +48,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamestate` | 77 | 3 | 3 | 83 |
 | `main/visualeffectsmenu` | 79 | 0 | 1 | 80 |
 | `fe/festatenetchallenge` | 71 | 7 | 1 | 79 |
-| `ai/ridermetrix` | 75 | 0 | 1 | 76 |
+| `ai/ridermetrix` | 76 | 0 | 0 | 76 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
 | `fe/fememcard` | 67 | 0 | 0 | 67 |
 | `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
@@ -111,9 +111,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/crowdsys` | 32 | 1 | 1 | 34 |
 | `fe/ovstateeventresults` | 29 | 3 | 2 | 34 |
 | `bx/dlmall` | 31 | 0 | 0 | 31 |
+| `main/gamemodehandler` | 28 | 3 | 6 | 37 |
 | `main/sectionman` | 28 | 3 | 0 | 31 |
 | `sound/bankmanager` | 31 | 0 | 0 | 31 |
-| `main/gamemodehandler` | 28 | 2 | 7 | 37 |
 | `object/flexrailnode` | 28 | 2 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
 | `fe/ovstatehud` | 27 | 2 | 0 | 29 |
@@ -27577,7 +27577,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridermetrix`
 
-75 matching, 0 partial, 1 not started (76 total)
+76 matching, 0 partial, 0 not started (76 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27612,6 +27612,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::updateStaticHUD` | Matching | 99.86% | 4120 |
 | `cRiderMetrix::buildTrickName(tTrickNameDef &, bool, bool, int, int)` | Matching | 99.82% | 2272 |
 | `cRiderMetrix::earnNameAndPoints(bool, bool, int, int, bool)` | Matching | 99.70% | 1408 |
+| `gGenTrickName(char*, const tTrickNameDef*, int)` | Matching | 99.67% | 1208 |
 | `cRiderMetrix::update` | Matching | 99.55% | 952 |
 | `cHUDFX::set(eHUDFXID, int, float, int)` | Matching | 99.44% | 144 |
 | `gGenMonsterTrickReqName(char*, int, int)` | Matching | 99.04% | 416 |
@@ -32378,7 +32379,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamemodehandler`
 
-28 matching, 2 partial, 7 not started (37 total)
+28 matching, 3 partial, 6 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32394,6 +32395,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGMRivalPointHandler::init` | Matching | 99.92% | 544 |
 | `cGMRaceHandler::init` | Partial | 99.86% | 1000 |
 | `cGMMPSlopeHandler::raceFinish(int)` | Partial | 99.60% | 424 |
+| `cGMFreestyleHandler::init` | Partial | 99.50% | 1040 |
 | `cGMRivalPointHandler::raceFinish(int)` | Matching | 99.43% | 792 |
 | `cGMRivalTimeHandler::raceFinish(int)` | Matching | 99.35% | 720 |
 | `cGMCommonBase::raceFinish(int)` | Matching | 99.24% | 568 |
