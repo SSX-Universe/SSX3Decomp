@@ -586,14 +586,6 @@ three MEM_fills); retail keeps &mDevices[0] in s0, a copy in s3 and a separate c
 loop (stack frame 0x60), ours one register fewer (0x50). Tried: indexing mDevices[i] (87.08%), one shared device
 pointer (92.60%), two pointers (87.08%).
 
-## sound/speechsys: `func_002B1458__10cSpeechSysiiiifib` (97.90%)
-
-Same code apart from register allocation (find a matching or free entry among the ten; refresh or fill it). Written
-with a mEntries[i] loop, the !refresh test before the timer reset, and an `entries = mEntries` local used only for the
-new entry's mActive store (that gives retail's two base pointers, this+0x18+i*32 and this+i*32). Retail keeps the
-base in v1, the index in a2, 180 in t6 and the walking pointer in a1; ours t6/a1/a2/v1. Tried: declaration orders,
-a pointer loop (89.84%), entries[] throughout (63.96%), do-while, nested channel/id tests, inactive first (58.30%).
-The parameter order is a guess from the entry's field order.
 - bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
 
 ## fe/festatenetcreate: functions left in asm

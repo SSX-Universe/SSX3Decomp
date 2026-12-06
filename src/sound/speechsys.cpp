@@ -671,8 +671,7 @@ void cSpeechSys::func_002B1428()
 INCLUDE_ASM("sound/speechsys", func_002B1458__10cSpeechSysiiiifib);
 #ifdef SKIP_ASM
 // Adds a speech entry for channel/id in the first free slot (0 if there is none); an entry already there is
-// refreshed (its timer reset) when refresh is set. 97.90%: register allocation only (retail: base v1, index a2,
-// 180 in t6, walking pointer a1); see docs/problematic_functions.md.
+// refreshed (its timer reset) when refresh is set.
 int cSpeechSys::func_002B1458(int channel, int id, int unknown3, int unknown4, float unknown5, int unknown6,
                                      bool refresh)
 {
@@ -694,7 +693,8 @@ int cSpeechSys::func_002B1458(int channel, int id, int unknown3, int unknown4, f
     if (freeIndex == -1) {
         return 0;
     }
-    entries[freeIndex].mActive = 1;
+    tUnknownSpeechEntry* entry = entries + freeIndex;
+    entry->mActive = 1;
     mEntries[freeIndex].mTimer = 180;
     mEntries[freeIndex].mChannel = channel;
     mEntries[freeIndex].Unknown0C = id;
