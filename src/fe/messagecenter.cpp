@@ -413,10 +413,8 @@ unsigned char func_001E3680(int item)
     }
     int slots = func_001E2BB8(4, false);
     int count = func_001E33E8();
-    int next;
-    for (int i = 0; i < slots + count; i = next) {
-        next = i + 1;
-        int j = count - next;
+    for (int i = 0; i < slots + count; i++) {
+        int j = count - 1 - i;
         if (j >= 0) {
             if (func_001E3620(j) == item) {
                 return i;

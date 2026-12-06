@@ -744,8 +744,8 @@ bool cFERider::func_0019FD58()
     cBEProfileLib* career = equipment->func_0014AD28(mProfileIndex, mCharID);
     int count = career->Unknown28C;
     tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
-    tBEProfileSlot* item = career->Unknown290;
-    for (int i = 0; i < count; i++, item++) {
+    for (int i = 0; i < count; i++) {
+        tBEProfileSlot* item = &career->Unknown290[i];
         int file = D_004A1968->func_0019CCE8(mProfileIndex, item->Unknown0);
         if (file >= 0 && !files->func_0019E238(mCharID, file)) {
             done = false;
@@ -818,6 +818,8 @@ INCLUDE_ASM("fe/ferider", func_001A0100__8cFERider);
 #ifdef SKIP_ASM
 // Once every equipped item's model file has loaded, adds the model part each item names from its file and
 // releases the files (unnamed: no PSP method fits). True when all were in.
+// 98.47%: getBolt's index * 0x38 + base loads the table pointer after the multiply where retail loads it before
+// (see docs/problematic_functions.md).
 bool cFERider::func_001A0100()
 {
     if (mDoneLoadingModels) {
@@ -829,8 +831,8 @@ bool cFERider::func_001A0100()
     cBEProfileLib* career = equipment->func_0014AD28(mProfileIndex, mCharID);
     int count = career->Unknown28C;
     tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
-    tBEProfileSlot* item = career->Unknown290;
-    for (int i = 0; i < count; i++, item++) {
+    for (int i = 0; i < count; i++) {
+        tBEProfileSlot* item = &career->Unknown290[i];
         int file = D_004A1968->func_0019CBE0(mProfileIndex, item->Unknown0);
         if (file >= 0 && !files->func_0019E238(mCharID, file)) {
             done = false;

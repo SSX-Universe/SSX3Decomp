@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,172 | 67.34% |
-| Partial | 352 | 2.33% |
+| Matching | 10,175 | 67.36% |
+| Partial | 349 | 2.31% |
 | Not started | 4,582 | 30.33% |
 | **Total** | **15,106** | |
 
-Code matched: 1,832,040 of 3,333,236 bytes (54.96%).
+Code matched: 1,833,072 of 3,333,236 bytes (54.99%).
 
 ## Per-file summary
 
@@ -53,7 +53,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 67 | 0 | 0 | 67 |
 | `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
 | `be/beintplayer` | 63 | 0 | 0 | 63 |
-| `fe/messagecenter` | 58 | 4 | 0 | 62 |
+| `fe/messagecenter` | 59 | 3 | 0 | 62 |
 | `object/movenode` | 61 | 0 | 0 | 61 |
 | `ai/ai` | 58 | 1 | 1 | 60 |
 | `fe/festateoptions` | 59 | 0 | 1 | 60 |
@@ -73,7 +73,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintstat` | 47 | 1 | 0 | 48 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `render/bxps2tex` | 44 | 4 | 1 | 49 |
-| `sharedfileio/sharedfileio` | 45 | 3 | 0 | 48 |
+| `sharedfileio/sharedfileio` | 47 | 1 | 0 | 48 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -30082,15 +30082,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERider::render` | Matching | 98.70% | 688 |
 | `cFERider::updateModelPose` | Matching | 98.57% | 280 |
 | `cFERider::cancelAllFiles` | Matching | 98.50% | 280 |
+| `cFERider::func_001A0100` | Partial | 98.47% | 600 |
 | `cFERider::updateAnimModelParts` | Matching | 98.39% | 248 |
 | `cFERider::purge` | Matching | 98.00% | 200 |
 | `cFERider::getTextureID(char const *)` | Matching | 97.22% | 144 |
 | `cFERider::translate(t4Vector const &)` | Matching | 96.43% | 112 |
 | `cFERider::translateBoard(t4Vector const &)` | Matching | 96.43% | 112 |
 | `cFERider::loadModels(cBEProfileLib *, tBEProfileSlot *, bool, int)` | Partial | 95.81% | 512 |
-| `cFERider::func_001A0100` | Partial | 95.80% | 600 |
+| `cFERider::func_0019FD58` | Partial | 95.04% | 424 |
 | `cFERider::addTextureFile(void *, bool)` | Partial | 94.97% | 368 |
-| `cFERider::func_0019FD58` | Partial | 93.05% | 424 |
 | `cFERider::setPose(tPose const &)` | Matching | 91.67% | 48 |
 | `cFERider::setBoardPose(tPose const &)` | Matching | 91.67% | 48 |
 | `cFERider::getBoneQuaternion(tBoneID) const` | Matching | 90.00% | 40 |
@@ -31285,7 +31285,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/messagecenter`
 
-58 matching, 4 partial, 0 not started (62 total)
+59 matching, 3 partial, 0 not started (62 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31323,6 +31323,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_MESSAGECENTER::onWidgetCreate(cUIThing *)` | Matching | 98.58% | 680 |
 | `cOVState_MESSAGECENTER::func_001E4658` | Matching | 98.41% | 256 |
 | `func_001E2EA0(int)` | Matching | 98.25% | 320 |
+| `func_001E3680(int)` | Matching | 98.20% | 224 |
 | `cOVState_MESSAGECENTER::func_001E4F70(int, int, unsigned char)` | Matching | 98.14% | 344 |
 | `cOVState_MESSAGECENTER::func_001E48B0` | Partial | 98.04% | 720 |
 | `func_001E32C8(int)` | Matching | 97.92% | 192 |
@@ -31338,7 +31339,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001E3510(unsigned int, unsigned int)` | Matching | 95.79% | 96 |
 | `cOVState_ViewPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `func_001E3408()` | Matching | 95.45% | 88 |
-| `func_001E3680(int)` | Partial | 95.07% | 224 |
 | `func_001E3A30(int)` | Matching | 94.44% | 72 |
 | `func_001E2D58(int, int)` | Matching | 93.75% | 64 |
 | `func_001E39F8()` | Matching | 92.86% | 56 |
@@ -35791,7 +35791,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sharedfileio/sharedfileio`
 
-45 matching, 3 partial, 0 not started (48 total)
+47 matching, 1 partial, 0 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35815,8 +35815,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_SFIOValidateGetFreeEntry` | Matching | 99.93% | 56 |
 | `_SFIOProcessOpen` | Matching | 99.90% | 704 |
 | `SFIOShutdown` | Matching | 99.89% | 184 |
+| `SFIOStringToShiftJIS` | Matching | 99.89% | 368 |
 | `SFIOSetLastError` | Matching | 99.88% | 32 |
 | `SFIOCreateStart` | Matching | 99.86% | 416 |
+| `SFIOShiftJISToString` | Matching | 99.00% | 440 |
 | `SFIOProcess` | Matching | 98.90% | 400 |
 | `SFIOSeekStart` | Matching | 98.87% | 376 |
 | `SFIODeleteStart` | Matching | 98.80% | 384 |
@@ -35830,12 +35832,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_SFIOProcessRecover` | Matching | 98.07% | 216 |
 | `SFIOGetDeviceInformation` | Matching | 96.43% | 112 |
 | `_SFIOValidateDelete` | Matching | 96.12% | 104 |
-| `SFIOShiftJISToString` | Partial | 94.75% | 440 |
 | `SFIORecoverFlushStart` | Matching | 94.33% | 72 |
 | `SFIORecoverCloseStart` | Matching | 94.33% | 72 |
 | `SFIORecoverUnMountStart` | Matching | 94.33% | 72 |
 | `SFIOGetLastDevice` | Matching | 92.86% | 56 |
-| `SFIOStringToShiftJIS` | Partial | 91.47% | 368 |
 | `SFIOValidateFilename` | Matching | 87.50% | 32 |
 | `SFIOCalculateSaveSize` | Matching | 87.50% | 32 |
 | `SFIOGetSignatureMethod` | Matching | 87.50% | 32 |

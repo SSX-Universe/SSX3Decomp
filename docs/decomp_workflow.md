@@ -346,6 +346,13 @@ example, when you replace a stub header they included).
   temporary sits in an argument register (`a2`, `f12`) instead of `v1`, declare it before the `if`:
   `int total = totalUbers + numUbers; if (totalUbers < 4 && total >= 4)` matched `cSSXAudio::LandedUberTrick`
   where the sum written inside the condition did not.
+- **A constant kept in a register and ORed (`ori a3, zero, 0x8100` ... `or a0, v1, a3`) was added in the
+  source.** `x | 0x8100` compiles to `ori` with the immediate. `x + 0x8100` doesn't fit `addiu`, so the
+  constant goes into a register, and combine then turns the add into an `or` when the two operands share no
+  bits (`SFIOStringToShiftJIS`).
+- **A result that lands in the register of the variable it was computed from was assigned back to it.**
+  `c = (c >> 8) | ((c & 0xFF) << 8); sjis[i++] = c;` and `c &= 0xFF;` before a search loop matched the two
+  SFIO Shift-JIS converters; the same expressions used directly took a new register.
 - **The order of the stores after a `new` says what the constructor does.** The scheduler is free to reorder
   the stores to the new object and the store of its pointer, and the order it picks depends on where each was
   written. `cBERewardInterface::getThis` has `bIsActive = false`, the vtable pointer, then `instance`: the
