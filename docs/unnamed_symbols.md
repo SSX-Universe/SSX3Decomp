@@ -845,3 +845,8 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
   gVoxInGame, `D_004506A0` gFilterSetting, `D_004506E0` _SpchPick_iWeightMultipliers, `D_0044FF90` gCallbacks,
   `D_0044FFA8` gExtVecs): the names in quotes are the NFL Street 2 decomp's, taken from NASCAR 2005's symbols; not
   applied yet. `Unk*` structs in lib/spch/spchpriv.h still need their fields named.
+
+## sound/ssxSFX: board loop starters (2026-12-07, manager)
+- `D_004A3688`, `D_004A3690`, `D_004A3698`, `D_004A36A0` (.sdata, 8 bytes each): pointers to member used as play callbacks by BeginChatter, BeginGlide (local human, then computer rider) and BeginCarve. Probably HandleChatter, HandleGlide, the computer riders' glide handler and HandleCarve; the values haven't been read back to confirm.
+- `cSSXAudio::func_002917B8(int surface)`: the bank of a surface's board sounds (16 for surfaces 0 to 3, else 1). BeginChatter passes 0.
+- `cSSXAudio::func_00295950(int, int time, int)`: CountdownGateDrop calls it with (0, counter + 50, 0); it sits between PlayHistoryAdd and CollisionSound.

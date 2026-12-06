@@ -11,12 +11,12 @@ Snapshot as of 2026-12-07.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,274 | 68.01% |
-| Partial | 337 | 2.23% |
-| Not started | 4,495 | 29.76% |
+| Matching | 10,279 | 68.05% |
+| Partial | 338 | 2.24% |
+| Not started | 4,489 | 29.72% |
 | **Total** | **15,106** | |
 
-Code matched: 1,884,136 of 3,333,236 bytes (56.53%).
+Code matched: 1,890,048 of 3,333,236 bytes (56.70%).
 
 ## Per-file summary
 
@@ -33,10 +33,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 116 | 3 | 0 | 119 |
 | `camera/race/racealgorithms` | 108 | 5 | 0 | 113 |
 | `wscript/wscriptman` | 108 | 2 | 1 | 111 |
+| `sound/ssxSFX` | 99 | 6 | 15 | 120 |
 | `ai/rider` | 95 | 8 | 3 | 106 |
 | `sound/ssxSpeech` | 101 | 1 | 0 | 102 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
-| `sound/ssxSFX` | 94 | 5 | 21 | 120 |
 | `util/bxps2memcard` | 91 | 0 | 2 | 93 |
 | `fe/festatenetmainmenu` | 83 | 5 | 0 | 88 |
 | `fe/festatenetaccount` | 84 | 3 | 2 | 89 |
@@ -35841,7 +35841,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-94 matching, 5 partial, 21 not started (120 total)
+99 matching, 6 partial, 15 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -35849,6 +35849,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::SetCurTrickPower(cRider *, float)` | Matching | 100.00% | 120 |
 | `cSSXAudio::HandleWind(cBankMonitorInstance *, float)` | Matching | 100.00% | 8 |
 | `cSSXAudio::Surface(cRider *)` | Matching | 100.00% | 168 |
+| `cSSXAudio::func_002917B8(int)` | Matching | 100.00% | 24 |
+| `cSSXAudio::BeginChatter(cRider *)` | Matching | 100.00% | 1208 |
+| `cSSXAudio::BeginGlide(cRider *, int)` | Matching | 100.00% | 2176 |
 | `cSSXAudio::ChatterProgram(cRider *, int &, int &)` | Matching | 100.00% | 296 |
 | `cSSXAudio::GetSurfaceProgramType(int, cRider *)` | Matching | 100.00% | 104 |
 | `cSSXAudio::GetNeedLift(int)` | Matching | 100.00% | 32 |
@@ -35878,12 +35881,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_0029E568()` | Matching | 100.00% | 8 |
 | `func_0029E570()` | Matching | 100.00% | 8 |
 | `cSSXAudio::PlayWipeoutRecoverHit(cRider *, float)` | Matching | 100.00% | 992 |
+| `cSSXAudio::CountdownGateDrop` | Matching | 99.99% | 1272 |
 | `cSSXAudio::HardCarveProgram(cRider *, int &, int &)` | Matching | 99.98% | 528 |
 | `cSSXAudio::RailCarveProgram(cRider *, int &, int &)` | Matching | 99.98% | 424 |
 | `cSSXAudio::TurboDeny(cRider *)` | Matching | 99.92% | 720 |
 | `cSSXAudio::GetAvalancheVolume(tAvalanchePositionalData *)` | Matching | 99.88% | 104 |
 | `cSSXAudio::RiderCollision(cRider *, cRider *)` | Matching | 99.70% | 1312 |
+| `cSSXAudio::BeginCarve(cRider *, int)` | Matching | 99.68% | 1232 |
 | `cSSXAudio::TurboOn(cRider *, bool)` | Matching | 99.66% | 1352 |
+| `cSSXAudio::PlayHistoryUpdate` | Partial | 99.62% | 1056 |
 | `cSSXAudio::ChangePosition(cRider *, cRider *, cRider *, int, int)` | Matching | 99.61% | 1016 |
 | `cSSXAudio::PlayIconSound(eIconType, cRider *, float)` | Matching | 99.58% | 952 |
 | `cSSXAudio::LoseMaxPowerEvent(cRider *)` | Matching | 99.58% | 952 |

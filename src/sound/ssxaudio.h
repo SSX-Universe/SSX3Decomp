@@ -221,6 +221,8 @@ public:
     void StopAllRiderSounds();
     void BeginRiderSound(cRider* rider);
     int Surface(cRider* rider);
+    // Unnamed: the bank of a surface's board sounds, 16 for surfaces 0 to 3 and 1 for the others.
+    int func_002917B8(int surface);
     void BeginChatter(cRider* rider);
     void BeginGlide(cRider* rider, int surface);
     void BeginCarve(cRider* rider, int surface);
@@ -365,6 +367,8 @@ public:
     void func_00291438(float value);
     void func_0028C8C8();
     void PlayHistoryUpdate(); // PSP names (by order)
+    // Unnamed: CountdownGateDrop calls it with (0, counter + 50, 0).
+    void func_00295950(int unknown1, int time, int unknown3);
     void UpdateLift();
     // PSP names; the avalanche loop's monitor callback and the volume it sets.
     void HandleAvalanche(cBankMonitorInstance* Inst, float Time);

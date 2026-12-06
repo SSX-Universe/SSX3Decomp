@@ -147,13 +147,124 @@ int cSSXAudio::Surface(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_002917B8);
+INCLUDE_ASM("sound/ssxSFX", func_002917B8__9cSSXAudioi);
+#ifdef SKIP_ASM
+int cSSXAudio::func_002917B8(int surface)
+{
+    if (surface > 3) {
+        return 1;
+    }
+    return 16;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", BeginChatter__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+// HandleChatter as a play callback (a pointer to member kept in .sdata).
+extern tSndPlayCallback D_004A3688[];
+
+// Starts a local human's board chatter loop, silent until HandleChatter sets its volume.
+void cSSXAudio::BeginChatter(cRider* rider)
+{
+    if (rider->isLocalHuman()) {
+        bool twoPlayer = false;
+        cBE::getBE()->getInterface(kInt_Newrace);
+        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+            twoPlayer = ReplayMode() == 0;
+        }
+        static_cast<cBankSys*>(this)->SFX_Begin(func_002917B8(0), 0);
+        GetStreamSys()->OPTS_Vol(0);
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
+        GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+        GetStreamSys()->OPTS_Callback(D_004A3688[0]);
+        GetStreamSys()->OPTS_Ptr(rider);
+        GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+        GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
+        GetStreamSys()->OPTS_CloseOnEnd(false);
+        if (twoPlayer) {
+            GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
+            GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
+        }
+        func_002906B8();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", BeginGlide__9cSSXAudioP6cRideri);
+#ifdef SKIP_ASM
+// HandleGlide and the computer riders' glide handler as play callbacks (pointers to member kept in .sdata).
+extern tSndPlayCallback D_004A3690[];
+extern tSndPlayCallback D_004A3698[];
+
+// Starts a rider's glide loop for the surface, silent until its handler sets the volume. Computer riders get
+// their own program and no viewport.
+void cSSXAudio::BeginGlide(cRider* rider, int surface)
+{
+    if (rider->isLocalHuman()) {
+        bool twoPlayer = false;
+        cBE::getBE()->getInterface(kInt_Newrace);
+        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+            twoPlayer = ReplayMode() == 0;
+        }
+        static_cast<cBankSys*>(this)->SFX_Begin(func_002917B8(surface), surface * 8 + 4);
+        GetStreamSys()->OPTS_Vol(0);
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
+        GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+        GetStreamSys()->OPTS_Callback(D_004A3690[0]);
+        GetStreamSys()->OPTS_Ptr(rider);
+        GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+        GetStreamSys()->OPTS_CloseOnEnd(false);
+        GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
+        if (twoPlayer) {
+            GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
+            GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
+        }
+        func_002906B8();
+    } else {
+        static_cast<cBankSys*>(this)->SFX_Begin(func_002917B8(surface), surface * 8 + 6);
+        GetStreamSys()->OPTS_Vol(0);
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
+        GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+        GetStreamSys()->OPTS_Callback(D_004A3698[0]);
+        GetStreamSys()->OPTS_CloseOnEnd(false);
+        GetStreamSys()->OPTS_Ptr(rider);
+        GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
+        func_002906B8();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", BeginCarve__9cSSXAudioP6cRideri);
+#ifdef SKIP_ASM
+// HandleCarve as a play callback (a pointer to member kept in .sdata).
+extern tSndPlayCallback D_004A36A0[];
+
+// Starts a local human's carve loop for the surface, silent until HandleCarve sets its volume.
+void cSSXAudio::BeginCarve(cRider* rider, int surface)
+{
+    if (rider->isLocalHuman()) {
+        bool twoPlayer = false;
+        cBE::getBE()->getInterface(kInt_Newrace);
+        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+            twoPlayer = ReplayMode() == 0;
+        }
+        static_cast<cBankSys*>(this)->SFX_Begin(func_002917B8(surface), surface * 8 + 3);
+        GetStreamSys()->OPTS_Vol(0);
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
+        GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+        GetStreamSys()->OPTS_Callback(D_004A36A0[0]);
+        GetStreamSys()->OPTS_CloseOnEnd(false);
+        GetStreamSys()->OPTS_Ptr(rider);
+        GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
+        GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
+        if (twoPlayer) {
+            GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
+            GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
+        }
+        func_002906B8();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", BeginAllRiderSound__9cSSXAudio);
 #ifdef SKIP_ASM
@@ -916,6 +1027,37 @@ int cSSXAudio::PlayHistoryExists(int instance, int mesh)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", PlayHistoryUpdate__9cSSXAudio);
+#ifdef SKIP_ASM
+// Goes through the history once: entries whose sound has ended are dropped, entries whose time has not come
+// (or that have no time) go back on the end, and the others are dropped, stopping the sound if they ask for it.
+// 99.62%: same code; four saved registers are assigned differently (docs/problematic_functions.md).
+void cSSXAudio::PlayHistoryUpdate()
+{
+    int count = mPlayHistory.Used() / 5;
+    for (int i = 0; i < count; i++) {
+        int instance = mPlayHistory.Pop();
+        int handle = mPlayHistory.Pop();
+        int time = mPlayHistory.Pop();
+        int stop = mPlayHistory.Pop();
+        int mesh = mPlayHistory.Pop();
+        if (handle < 0) {
+            continue;
+        }
+        if (handle != 0 && !GetStreamSys()->BANKMONITOR_GetHandle(handle, MONITOR_BANK)) {
+            continue;
+        }
+        if (GetStreamSys()->mCounter < time || time == -1) {
+            mPlayHistory.Push(instance);
+            mPlayHistory.Push(handle);
+            mPlayHistory.Push(time);
+            mPlayHistory.Push(stop);
+            mPlayHistory.Push(mesh);
+        } else if (stop) {
+            GetStreamSys()->BANKMONITOR_StopHandle(handle, 0.0f, MONITOR_BANK);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", PlayHistoryAdd__9cSSXAudioiiiii);
 #ifdef SKIP_ASM
@@ -937,7 +1079,7 @@ void cSSXAudio::PlayHistoryAdd(int instance, int handle, int time, int unknown, 
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00295950);
+INCLUDE_ASM("sound/ssxSFX", func_00295950__9cSSXAudioiii);
 
 INCLUDE_ASM("sound/ssxSFX", func_00295CC8);
 
@@ -1670,6 +1812,56 @@ void cSSXAudio::CountdownBeep(int count)
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", CountdownGateDrop__9cSSXAudio);
+#ifdef SKIP_ASM
+// The start gate drops: plays the gate sounds, starts the event's music and picks the opening speech.
+void cSSXAudio::CountdownGateDrop()
+{
+    func_002B3A98(GetMusicSys());
+    func_0028DF08();
+    Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
+    func_002BA6B0(0, 98);
+    if (!ReplayMode()) {
+        static_cast<cBankSys*>(this)->SFX_Begin(0, 94);
+        GetStreamSys()->OPTS_Vol(127);
+        GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0));
+        func_002906B8();
+    }
+    if (Unknown627C) {
+        GetMusicSys()->unknownSlot4(0);
+    }
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (!PlayHistoryExists(0, 0)) {
+        if (race->getGamePath() == 1 || race->getGamePath() == 2) {
+            func_002A3170();
+        } else if (SSXApp->GameModeMan->bIsLastHeat) {
+            func_002A3400();
+            GetSpeechSys()->func_002B1758(0);
+            if (func_002A4078() || func_002A40E8()) {
+                Unknown5774 = 1;
+                Unknown5778 = GetMusicSys()->func_002B4908();
+            }
+        } else if (SSXApp->GameModeMan->iHeatNum == 1) {
+            Unknown5774 = 1;
+            Unknown5778 = GetMusicSys()->func_002B4908();
+        } else if (SSXApp->GameModeMan->iHeatNum == 2) {
+            if (func_002A4078() || func_002A40E8()) {
+                Unknown5774 = 1;
+                Unknown5778 = GetMusicSys()->func_002B4908();
+            }
+        }
+    }
+    if (!Unknown627C) {
+        if (!ReplayMode()) {
+            Unknown627C = 1;
+            GetMusicSys()->unknownSlot4(37);
+        } else if (Unknown6298) {
+            GetMusicSys()->unknownSlot4(37);
+        }
+    }
+    func_00295950(0, GetStreamSys()->mCounter + 50, 0);
+    Unknown5824 = SSXApp->GameModeMan->iHeatNum;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxSFX", UpdateTimedEvent__9cSSXAudio);
 #ifdef SKIP_ASM

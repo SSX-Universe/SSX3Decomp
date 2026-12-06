@@ -1577,3 +1577,7 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   `$10cSpeechSys`. Same cause as cMidiSys reusing `_vt$8cBankSys` (docs/notes/ssxaudio_layout.md): the compiler
   reuses a base's vtable when the derived class changes nothing in it, and our class declarations don't yet give
   that.
+- `PlayHistoryUpdate__9cSSXAudio` (sound/ssxSFX, 99.62%, equivalent, first written 2026-12-07): same instructions
+  and size; retail keeps the entry's instance, stop flag, mesh and the loop counter in s4, s5, s6, s7, ours in
+  s6, s4, s7, s5. Tried: the counter as `for (i = 0; i < count; i++)` (best), counting down (98.62%),
+  `while (count-- > 0)`, stepping by 5 over Used(), and the five locals declared before the loop.
