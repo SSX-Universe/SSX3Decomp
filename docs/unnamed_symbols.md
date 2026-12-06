@@ -871,3 +871,4 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
 - `LobbyMan::func_0025A730(player, address)`: onplaymsg passes a player's name and the address the lobby sent for them (FROM for the host, ADDR for the opponent); the result is kept as the address to use.
 - `func_00259098(object, int, int)`: onplaymsg calls it with func_002591D0()'s object, LobbyMan's UnknownA4 and 0, before posting event 0xEF.
 - `func_003EFD30(text, len, out, max)` (DirtySock): decodes the login reply's CPAT field into LobbyMan's Unknown1C.
+- `BuddyMan::func_00262A08(name)` returns a count for a sender (onReceiveMessage drops an older message when it is over 30); `BuddyMan::func_00261CD0(sender, text, time)` stores a received message; `BuddyMan::func_unknownDropMessageFrom(name)` is the inline loop that deletes the first stored message from a sender.

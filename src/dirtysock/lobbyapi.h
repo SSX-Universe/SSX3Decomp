@@ -31,6 +31,7 @@ struct BuddyApiMsgT {
     /* 0x0 */ int Type; // the four-letter tag ('auth', 'conn', 'endr', ...)
     /* 0x4 */ int Kind; // for 'conn', the connection state
     /* 0x8 */ int Code; // for 'auth', 0 on success
+    /* 0xC */ char* Data; // the message's tag fields
 };
 struct DispListT;
 typedef void (*BuddyApiCallbackT)(BuddyApiRefT* ref, BuddyApiMsgT* msg, void* userData);

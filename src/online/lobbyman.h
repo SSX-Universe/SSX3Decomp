@@ -43,8 +43,9 @@ public:
     void func_00261530();
     void func_002610D0(); // unnamed; onrosterupdate calls it when the first roster has arrived
     void func_002628C0(int unknown0);
-    void func_00261CD0(int unknown0, int unknown1);
-    void func_00262A08();
+    // Unnamed: stores a received message (sender, text, time text).
+    void func_00261CD0(const char* sender, const char* text, const char* time);
+    int func_00262A08(const char* name); // unnamed; onReceiveMessage compares the result with 31
     void func_00261070();
     void func_00261490();
     // The challenge received from the named player, or null.
@@ -87,6 +88,7 @@ public:
     int func_00262468(const char* name);       // the index of the buddy with this name, or -1
     cPrivateMessage* func_00263630(int index); // the message at index, or 0
     void func_002635A8(int index);             // deletes the message at index
+    void func_unknownDropMessageFrom(const char* name); // inline in onReceiveMessage
     void onBuddySend(BuddyApiMsgT* msg);
     void onconnect(BuddyApiMsgT* msg);
     void onrosterupdate(BuddyApiMsgT* msg);
@@ -154,6 +156,8 @@ struct tUnknownNetAccount {
 // docs/unnamed_symbols.md.
 void* func_002591D0();
 void func_00263BA8(void* object, int mode);
+// Unnamed: reads a tag field's text into buffer (see docs/unnamed_symbols.md).
+void func_00259310(const char* field, char* buffer, int length, const char* defval);
 void func_00259098(void* object, int unknown1, int unknown2); // unnamed; onplaymsg passes LobbyMan's UnknownA4 and 0
 
 // A player's lobby record (no source name). Size 0x14.

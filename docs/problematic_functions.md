@@ -1608,3 +1608,13 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   Unknown18.
 - **Tried:** the strlen result in a local, a 3-byte and a 16-byte SPAM buffer.
 
+## online/lobbyman: BuddyMan::onReceiveMessage (98.52%)
+
+- **Symbol:** `onReceiveMessage__8BuddyManP12BuddyApiMsgT`
+- **Best:** 98.52%; same behaviour, same instructions apart from two registers.
+- **Differs:** the high halves of the "NetEvent" tag and of gStlBlockTag are kept in s6 and s5 in retail, s5 and
+  s6 in ours.
+- **Tried:** the message-dropping loop inline in the function (84%) and as an inline helper with `break` (89.6%)
+  or `return` (98.5%, the form kept); an early return for a blocked sender; a signed loop index; the event
+  type local before or after the lobby pointer.
+

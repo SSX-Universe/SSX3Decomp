@@ -3,6 +3,7 @@
 #include "dirtysock/tags.h"
 #include "fe/fereal.h"
 #include <string.h>
+#include <stdio.h>
 #include "be/be.h"
 #include "be/beintnetwork.h"
 #include "be/beintnewrace.h"
@@ -43,7 +44,7 @@ INCLUDE_ASM("online/lobbyman", func_00259230__FPQ26online5Event);
 
 INCLUDE_ASM("online/lobbyman", func_00259288);
 
-INCLUDE_ASM("online/lobbyman", func_00259310);
+INCLUDE_ASM("online/lobbyman", func_00259310__FPCcPciT0);
 
 INCLUDE_ASM("online/lobbyman", func_00259390__Fv);
 #ifdef SKIP_ASM
@@ -962,8 +963,56 @@ void BuddyMan::onBuddySend(BuddyApiMsgT* msg) {}
 #endif
 
 INCLUDE_ASM("online/lobbyman", onReceiveMessage__8BuddyManP12BuddyApiMsgT);
+#ifdef SKIP_ASM
+// Deletes the first stored message whose sender is name (inline in retail; no name known).
+inline void BuddyMan::func_unknownDropMessageFrom(const char* name)
+{
+    for (unsigned int i = 0; i < static_cast<unsigned int>(mMessagesFinish - mMessagesStart); i++) {
+        cPrivateMessage* message = func_00263630(i);
+        if (message != 0 && strcmp(message->Unknown00, name) == 0) {
+            func_002635A8(i);
+            return;
+        }
+    }
+}
 
-INCLUDE_ASM("online/lobbyman", func_00261CD0__8BuddyManii);
+// A message from another player. Unless the sender is blocked: joins the subject and body, formats the time,
+// stores the message, drops an older message from the same sender when func_00262A08 says there are too many
+// (over 30), and posts event 0x109.
+// 98.52%: see docs/problematic_functions.md (online/lobbyman BuddyMan::onReceiveMessage)
+void BuddyMan::onReceiveMessage(BuddyApiMsgT* msg)
+{
+    char body[0x800];
+    char text[0x8D0];
+    char user[0x40];
+    char time[0x40];
+    char type[2];
+    int year;
+    int month;
+    int day;
+    int hour;
+    int minute;
+    int second;
+    TagFieldGetString(TagFieldFind(msg->Data, "TYPE"), type, 2, "Not Present");
+    TagFieldGetString(TagFieldFind(msg->Data, "USER"), user, 0x40, "Not Present");
+    if (!func_002623B0(user)) {
+        TagFieldGetString(TagFieldFind(msg->Data, "SUBJ"), text, 0x8CF, " ");
+        func_00259310(TagFieldFind(msg->Data, "BODY"), body, 0x800, "Not Present");
+        strcat(text, body);
+        TagFieldGetDate(TagFieldFind(msg->Data, "TIME"), &year, &month, &day, &hour, &minute, &second, 0);
+        sprintf(time, "%02d/%02d/%02d, %02d:%02d GMT", month, day, year, hour, minute);
+        func_00261CD0(user, text, time);
+        if (func_00262A08(user) >= 31) {
+            func_unknownDropMessageFrom(user);
+        }
+        LobbyMan* lobby = D_004A3028;
+        int event = 0x109;
+        lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(event));
+    }
+}
+#endif
+
+INCLUDE_ASM("online/lobbyman", func_00261CD0__8BuddyManPCcN21);
 
 INCLUDE_ASM("online/lobbyman", func_00261EF8__8BuddyManPCciPi);
 
@@ -1013,7 +1062,7 @@ int BuddyMan::func_00262938()
 
 INCLUDE_ASM("online/lobbyman", func_00262950);
 
-INCLUDE_ASM("online/lobbyman", func_00262A08__8BuddyMan);
+INCLUDE_ASM("online/lobbyman", func_00262A08__8BuddyManPCc);
 
 INCLUDE_ASM("online/lobbyman", func_00262A38__8BuddyManPCc);
 

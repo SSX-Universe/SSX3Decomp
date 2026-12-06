@@ -12,8 +12,8 @@ Snapshot as of 2026-12-07.
 | | Count | % of total |
 |---|---|---|
 | Matching | 10,304 | 68.21% |
-| Partial | 342 | 2.26% |
-| Not started | 4,460 | 29.52% |
+| Partial | 343 | 2.27% |
+| Not started | 4,459 | 29.52% |
 | **Total** | **15,106** | |
 
 Code matched: 1,898,296 of 3,333,236 bytes (56.95%).
@@ -75,10 +75,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxps2tex` | 44 | 4 | 1 | 49 |
 | `sharedfileio/sharedfileio` | 47 | 1 | 0 | 48 |
 | `fe/festatecharequip` | 42 | 4 | 1 | 47 |
+| `online/lobbyman` | 41 | 5 | 166 | 212 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `network/gamecomm` | 41 | 4 | 0 | 45 |
-| `online/lobbyman` | 41 | 4 | 167 | 212 |
 | `fe/festatecharsetup` | 41 | 3 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
@@ -32810,7 +32810,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-41 matching, 4 partial, 167 not started (212 total)
+41 matching, 5 partial, 166 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -32835,6 +32835,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::onRanklistRetrieved(LobbyApiMsgT *)` | Matching | 99.04% | 528 |
 | `LobbyMan::onchallengeresponse(LobbyApiMsgT *)` | Matching | 98.80% | 800 |
 | `LobbyMan::onQuickMatchResponse(LobbyApiMsgT *)` | Matching | 98.66% | 688 |
+| `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | Partial | 98.52% | 680 |
 | `LobbyMan::onaccountcreated(LobbyApiMsgT *)` | Matching | 98.32% | 488 |
 | `LobbyMan::onRoomCreated(LobbyApiMsgT *)` | Matching | 98.24% | 408 |
 | `LobbyMan::onPingReceived(LobbyApiMsgT *)` | Matching | 98.16% | 392 |
