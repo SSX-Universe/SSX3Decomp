@@ -641,6 +641,8 @@ int cSpeechSys::func_002B1268(cMonitorInstance* instance)
 
 INCLUDE_ASM("sound/speechsys", func_002B1348__10cSpeechSysP16cMonitorInstance);
 #ifdef SKIP_ASM
+// Equivalent, 98.32%: retail keeps this in s0 and the channel in s1, ours the other way round
+// (docs/problematic_functions.md).
 int cSpeechSys::func_002B1348(cMonitorInstance* instance)
 {
     cSpeechInstance* channel = static_cast<cSpeechInstance*>(instance->mPtr);
@@ -648,7 +650,7 @@ int cSpeechSys::func_002B1348(cMonitorInstance* instance)
     if (STREAM_Playing(channel->mStream)) {
         int delay = static_cast<int>(STREAM_TimeRemaining(channel->mStream));
         D_004A37B4->MONITOR_Create(
-            delay, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::func_002B1348),
+            delay, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::func_002B1268),
             channel, instance->mData1, instance->mData2, 0, 0);
         return 1;
     }
