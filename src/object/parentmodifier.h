@@ -1,6 +1,10 @@
 #ifndef OBJECT_PARENTMODIFIER_H
 #define OBJECT_PARENTMODIFIER_H
 
+// The two destructors are inline; their out-of-line copies are in _Unknown units (#pragma implementation).
+// The July 17 build has them as linkonce sections.
+#pragma interface
+
 #include "common.h"
 #include "object/transformmodifier.h"
 
@@ -21,7 +25,7 @@ public:
     cPositionModifier(const t4Vector& position);
     cPositionModifier(const t4Matrix& transform);
     cPositionModifier(cBxReplayFrame* data);
-    virtual ~cPositionModifier();
+    virtual ~cPositionModifier() {}
     virtual void update();
     virtual void updateRootTransform();
     virtual const t4Matrix* getRootTransform();
@@ -45,7 +49,7 @@ class cParentModifier : public cPositionModifier, public cParentModifierState {
 public:
     cParentModifier(tInstanceRecord* parent, int mesh, const t4Vector& offset);
     cParentModifier(cBxReplayFrame* data);
-    virtual ~cParentModifier();
+    virtual ~cParentModifier() {}
     virtual void update();
     virtual int getMesh() const;
     virtual int getTransformType() const;

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,181 | 67.40% |
-| Partial | 343 | 2.27% |
+| Matching | 10,184 | 67.42% |
+| Partial | 340 | 2.25% |
 | Not started | 4,582 | 30.33% |
 | **Total** | **15,106** | |
 
-Code matched: 1,834,032 of 3,333,236 bytes (55.02%).
+Code matched: 1,835,544 of 3,333,236 bytes (55.07%).
 
 ## Per-file summary
 
@@ -221,7 +221,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `object/keyframeanim` | 10 | 2 | 2 | 14 |
-| `object/railmodifier` | 8 | 4 | 0 | 12 |
+| `object/railmodifier` | 10 | 2 | 0 | 12 |
 | `render/ps2bezierman` | 10 | 2 | 7 | 19 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
@@ -1641,7 +1641,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361910` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361930` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361938` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00361988` | 0 | 1 | 0 | 1 |
+| `_Unknown/func_00361988` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003619B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003619C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003619D0` | 1 | 0 | 0 | 1 |
@@ -18133,7 +18133,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPositionModifier::~cPositionModifier(void)` | Matching | 100.00% | 48 |
+| `cPositionModifier::~cPositionModifier(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_003618F8`
 
@@ -18185,11 +18185,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361988`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cParentModifier::~cParentModifier(void)` | Partial | 39.17% | 48 |
+| `cParentModifier::~cParentModifier(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_003619B8`
 
@@ -33727,7 +33727,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/railmodifier`
 
-8 matching, 4 partial, 0 not started (12 total)
+10 matching, 2 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -33735,11 +33735,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRailModifier::updateBoundBox` | Matching | 100.00% | 168 |
 | `cRailModifier::update` | Matching | 100.00% | 96 |
 | `cRailModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 96 |
+| `cRailModifier::~cRailModifier(void)` | Matching | 99.99% | 720 |
 | `cRailModifier::splineIntersect(t4Vector const &, t4Vector const &, t4Vector const &, unsigned int, bool &, float &, tIntersectInfo *)` | Matching | 99.96% | 2376 |
-| `cRailModifier::cRailModifier(cBxReplayFrame *)` | Partial | 99.38% | 744 |
-| `cRailModifier::~cRailModifier(void)` | Partial | 98.88% | 720 |
+| `cRailModifier::cRailModifier(cBxReplayFrame *)` | Matching | 99.46% | 744 |
 | `cRailModifier::getInvMat(t4Matrix &)` | Matching | 98.39% | 248 |
-| `cRailModifier::cRailModifier(tAddRailData const &, tInstanceRecord *)` | Partial | 97.54% | 896 |
+| `cRailModifier::cRailModifier(tAddRailData const &, tInstanceRecord *)` | Partial | 97.61% | 896 |
 | `cRailModifier::buildXform` | Partial | 95.83% | 1016 |
 | `cRailLink::append(cRailLink *)` | Matching | 93.75% | 64 |
 | `cRailLink::unlink` | Matching | 92.86% | 56 |

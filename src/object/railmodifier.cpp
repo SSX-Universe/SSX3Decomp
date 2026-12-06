@@ -62,7 +62,6 @@ INCLUDE_ASM("object/railmodifier", __13cRailModifierRC12tAddRailDataP15tInstance
 // Attaches the rail to the instance and takes its spline's segments out of the collision tree.
 cRailModifier::cRailModifier(const tAddRailData& data, tInstanceRecord* instance)
 {
-    SplineId.m_ID = 0xFFFFFFFF;
     Next = 0;
     Prev = 0;
     Instance = instance;
@@ -90,7 +89,6 @@ INCLUDE_ASM("object/railmodifier", __13cRailModifierP14cBxReplayFrame);
 // Loads the saved state and takes the spline's segments out of the collision tree.
 cRailModifier::cRailModifier(cBxReplayFrame* data)
 {
-    SplineId.m_ID = 0xFFFFFFFF;
     Next = 0;
     Prev = 0;
     data->read(reinterpret_cast<char*>(static_cast<cRailModifierState*>(this)), sizeof(cRailModifierState));
@@ -121,7 +119,6 @@ cRailModifier::~cRailModifier()
         cObjectInterface::getNash()->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
         segment = segment->m_NextSeg;
     }
-    unlink();
 }
 #endif
 

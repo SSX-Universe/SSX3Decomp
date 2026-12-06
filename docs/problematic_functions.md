@@ -1227,14 +1227,10 @@ and merges the Q store / updateOrientationImplicit / doChangeFakie tail of the f
 85.6%, frame 0xB0), one shared `rotated` + `t` (frame 0xD0 but cross-jumps the first block away, 83.9%) and one `t` with two
 `rotated` (0xE0) were tried.
 
-## object/railmodifier: cRailModifier partials (0x0035B708 ctor, 0x0035BA88 replay ctor, 0x0035BD70 dtor, 0x0035C0E8 buildXform)
+## object/railmodifier: cRailModifier partials (0x0035B708 ctor, 0x0035C0E8 buildXform)
 - `__13cRailModifierRC12tAddRailDataP15tInstanceRecord` (97.52%): same instructions, bigger frame by 0x10. Retail keeps a 16-byte
   temp (a copy of the box maximum) next to the `expand(100)` extent vector, so the extent sits at sp+0x20 and every spill slot
-  moves up; a named `tBoundBox box` local made it worse (96.11%).
-- `__13cRailModifierP14cBxReplayFrame` (99.38%): only the order of the two leading `lui` (0xFFFFFFFF and the vtable) is swapped.
-- `_$_13cRailModifier` (92.78%): the inlined Octant::remnode "cell is empty" test (8 words, then a 3-word loop) is laid out
-  differently (retail falls into a shared `daddu v0, zero, zero` block), so every branch target after it shifts, and the
-  saved registers differ (retail keeps the delete flag in s6).
+  moves up; a named `tBoundBox box` local made it worse (96.11%). 2026-12-06 (97.61%): retail builds the box at sp+0, then stores each corner both to BoundBox and to a second copy at sp+0x20/0x30, whose first half `expand`'s delta then reuses. Tried: a chained `tBoundBox box = BoundBox = ...` and `BoundBox = box = ...` (97.39%, 4 bytes short), a copy of a named box (97.35%), a copy-initialised local and a const reference (96.21%).
 - `buildXform__13cRailModifier` (95.83%): same instructions; the pointer temporaries of the parent-chain loop (matrix temps at
   sp+0x30/0x70/0xD0) are allocated to different registers (t4/a6 instead of a6/a5). Tried: local `xform` pointer, the scaled
   offset declared before/after the copy (the order in the file fixes the stack layout).

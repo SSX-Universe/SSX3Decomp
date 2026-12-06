@@ -55,6 +55,8 @@ public:
 
 // The saved state of a rail modifier. Size 0x30.
 struct cRailModifierState {
+    cRailModifierState() { SplineId.m_ID = 0xFFFFFFFF; }
+
     /* 0x00 */ tBoundBox BoundBox;
     /* 0x20 */ tResourceID SplineId;
     /* 0x24 */ int Mesh;
