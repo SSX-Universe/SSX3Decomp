@@ -231,7 +231,7 @@ void tUnknownMusicStream::func_002B21E0(int value)
             SNDSYS_entercritical();
             int handle = func_002B2488();
             if (handle >= 0) {
-                func_003B7E70(handle,
+                SNDSTRM_vol(handle,
                               static_cast<signed char>(static_cast<int>(EA::Math::fMax(EA::Math::fMin(volume, 127.0f), 0.0f))));
             }
             SNDSYS_leavecritical();
@@ -257,7 +257,7 @@ void tUnknownMusicStream::func_002B2418(float seconds)
     SNDSYS_entercritical();
     int handle = func_002B2488();
     if (handle >= 0) {
-        func_003B7EB0(handle, static_cast<int>(seconds * 1000.0f), 0);
+        SNDSTRM_autovol(handle, static_cast<int>(seconds * 1000.0f), 0);
     }
     SNDSYS_leavecritical();
     Unknown48 = 1;
@@ -308,7 +308,7 @@ INCLUDE_ASM("sound/musicsys", func_002B2578__19tUnknownMusicStreamP20tUnknownStr
 int tUnknownMusicStream::func_002B2578(tUnknownStreamStatus* overhead)
 {
     if (func_002B2488() >= 0) {
-        return func_003B7B48(func_002B2488(), overhead);
+        return SNDSTRM_status(func_002B2488(), overhead);
     }
     return -1;
 }

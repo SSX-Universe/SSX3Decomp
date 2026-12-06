@@ -22,7 +22,7 @@ cStreamInstance::cStreamInstance(cSndPlayOpts* opts, int memflags, int size)
     int bytes = SNDSTRM_overhead(8, 300) + size;
     mBuffer = new ("Stream", memflags, 0) char[bytes];
     mExternalBuffer = false;
-    mHandle = func_003B7818(opts->OPTS_Current(), 8, 300, mBuffer, bytes);
+    mHandle = SNDSTRM_create(opts->OPTS_Current(), 8, 300, mBuffer, bytes);
 }
 #endif
 
@@ -38,7 +38,7 @@ cStreamInstance::cStreamInstance(cSndPlayOpts* opts, char* buffer, int size, int
     }
     mBuffer = buffer;
     mExternalBuffer = true;
-    mHandle = func_003B7818(opts->OPTS_Current(), requests, priority, buffer, size);
+    mHandle = SNDSTRM_create(opts->OPTS_Current(), requests, priority, buffer, size);
 }
 #endif
 
@@ -58,7 +58,7 @@ INCLUDE_ASM("sound/streamsys", _$_15cStreamInstance);
 cStreamInstance::~cStreamInstance()
 {
     if (mBuffer) {
-        func_003B7838(mHandle);
+        SNDSTRM_destroy(mHandle);
         if (!mExternalBuffer) {
             delete[] mBuffer;
         }
@@ -125,7 +125,7 @@ void cStreamInstance::Update()
             volume = 0;
         }
         SNDSYS_entercritical();
-        func_003B7E70(mHandle, volume);
+        SNDSTRM_vol(mHandle, volume);
         SNDSYS_leavecritical();
     }
 }
@@ -136,7 +136,7 @@ INCLUDE_ASM("sound/streamsys", GetStatus__15cStreamInstanceP20tUnknownStreamStat
 int cStreamInstance::GetStatus(tUnknownStreamStatus* status)
 {
     SNDSYS_entercritical();
-    int result = func_003B7B48(mHandle, status);
+    int result = SNDSTRM_status(mHandle, status);
     SNDSYS_leavecritical();
     return result;
 }
@@ -289,9 +289,9 @@ int cStreamInstance::Queue(int priority, const char* name, int offset)
     if (mFileHeader) {
         int entryOffset;
         BIG_locateentry(mFileHeader, name, 0, &entryOffset, 0);
-        return func_003B78D8(mHandle, priority, mFileName, offset + entryOffset);
+        return SNDSTRM_queuefile(mHandle, priority, mFileName, offset + entryOffset);
     }
-    return func_003B78D8(mHandle, priority, name, offset);
+    return SNDSTRM_queuefile(mHandle, priority, name, offset);
 }
 #endif
 
@@ -306,7 +306,7 @@ int cStreamInstance::Queue(int priority, int index, int offset)
     } else {
         int entryOffset;
         BIG_locateentry(mFileHeader, 0, index, &entryOffset, 0);
-        request = func_003B78D8(mHandle, priority, mFileName, offset + entryOffset);
+        request = SNDSTRM_queuefile(mHandle, priority, mFileName, offset + entryOffset);
     }
     return request;
 }

@@ -4124,21 +4124,18 @@ segments:
       - [0x2b7670, c, _UnknownLib/func_003B6670]  # needs to be sorted
       - [0x2b7788, c, _UnknownLib/func_003B6788]  # needs to be sorted
       - [0x2b7820, c, _UnknownLib/func_003B6820]  # needs to be sorted
-      - [0x2b78b8, c, _UnknownLib/func_003B68B8]  # needs to be sorted
-      - [0x2b7948, c, _UnknownLib/func_003B6948]  # needs to be sorted
-      - [0x2b79d8, c, _UnknownLib/func_003B69D8]  # needs to be sorted
-      - [0x2b7a38, cpp, snd/cmn/sst]
-      - [0x2b8a70, cpp, _UnknownLib/SNDSTRMI_getrequestptr]  # needs to be sorted
+      - [0x2b78b8, cpp, snd/cmn/sst]
+      - [0x2b8a70, cpp, snd/cmn/sstgetrp]
       - [0x2b8ac8, cpp, snd/cmn/sstovrhd]
-      - [0x2b8b48, c, _UnknownLib/func_003B7B48]  # needs to be sorted
+      - [0x2b8b48, c, snd/cmn/sststat]
       - [0x2b8c40, cpp, snd/cmn/sstrstat]
       - [0x2b8d80, c, _UnknownLib/func_003B7D80]  # needs to be sorted
       - [0x2b8de8, c, _UnknownLib/func_003B7DE8]  # needs to be sorted
       - [0x2b8e10, c, _UnknownLib/func_003B7E10]  # needs to be sorted
-      - [0x2b8e38, c, _UnknownLib/func_003B7E38]  # needs to be sorted
-      - [0x2b8e70, cpp, _UnknownLib/func_003B7E70]  # needs to be sorted
-      - [0x2b8eb0, cpp, _UnknownLib/func_003B7EB0]  # needs to be sorted
-      - [0x2b8f18, cpp, _UnknownLib/func_003B7F18]  # needs to be sorted
+      - [0x2b8e38, c, snd/cmn/sstcrtap]
+      - [0x2b8e70, cpp, snd/cmn/sstvol]
+      - [0x2b8eb0, cpp, snd/cmn/sstautov]
+      - [0x2b8f18, cpp, snd/cmn/sstgetpv]
       - [0x2b8f60, cpp, snd/cmn/sst3dpos]
       - [0x2b8fb8, cpp, snd/cmn/sstpmult]
       - [0x2b9010, cpp, _UnknownLib/func_003B8010]  # needs to be sorted
@@ -4154,7 +4151,7 @@ segments:
       - [0x2b94e0, c, _UnknownLib/func_003B84E0]  # needs to be sorted
       - [0x2b9530, cpp, snd/cmn/sautovol]
       - [0x2b95f0, cpp, snd/cmn/svol]
-      - [0x2b96c0, c, _UnknownLib/func_003B86C0]  # needs to be sorted
+      - [0x2b96c0, c, snd/cmn/sgetpvol]
       - [0x2b9700, c, _UnknownLib/func_003B8700]  # needs to be sorted
       - [0x2b9790, cpp, snd/cmn/spitch]
       - [0x2b9838, c, _UnknownLib/func_003B8838]  # needs to be sorted

@@ -32,7 +32,7 @@ struct SNDREQUESTSTATUS {
     /* 0xC */ int timebuffered;
 };
 
-// A stream's status, filled by func_003B7B48 (no known name). Size 0x10.
+// A stream's status, filled by SNDSTRM_status (no known name). Size 0x10.
 struct tUnknownStreamStatus {
     /* 0x0 */ int Unknown0; // zero while there is no current request
     /* 0x4 */ int CurrentRequest;
@@ -58,7 +58,7 @@ struct tUnknownSndStream {
     /* 0x16 */ char Unknown016[0x2];
     /* 0x18 */ unsigned short Unknown018; // the sample rate of the queued requests
     /* 0x1A */ char Unknown01A[0xD2];
-    /* 0xEC */ signed char Unknown0EC;   // the volume func_003B7E70 / func_003B7EB0 last set
+    /* 0xEC */ signed char Unknown0EC;   // the volume SNDSTRM_vol / SNDSTRM_autovol last set
     /* 0xED */ char Unknown0ED[0x3];
     /* 0xF0 */ unsigned char Unknown0F0; // the value func_003B8010 last set
     /* 0xF1 */ unsigned char Unknown0F1; // the level func_003B8050 last set
@@ -205,21 +205,21 @@ int SNDSTRM_setazimuth(int handle, int azimuth, int elevation); // 0, or -8 for 
 void SNDSTRM_purge(int handle);
 int SNDSTRM_overhead(int requests, int priority);
 // Creates a stream in buffer; returns its handle.
-int func_003B7818(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size);
-int func_003B7838(int handle);                                             // destroys a stream
-int func_003B76E8(int handle, int priority, const char* name, int offset, int flags); // queues a file (func_003B78D8 passes flags 0)
-int func_003B78D8(int handle, int priority, const char* name, int offset); // queues a file
-int func_003B7B48(int handle, tUnknownStreamStatus* status);
+int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size);
+int SNDSTRM_destroy(int handle);                                             // destroys a stream
+int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags); // queues a file (SNDSTRM_queuefile passes flags 0)
+int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset); // queues a file
+int SNDSTRM_status(int handle, tUnknownStreamStatus* status);
 void func_003B7D80(int request, int arg);
 // Stream setters (names unknown): each returns 0, or -8 for a bad handle.
-int func_003B7E70(int handle, int volume);               // volume
-int func_003B7EB0(int handle, int fadeTime, int volume); // volume fade
-int func_003B7F18(int handle);                           // the stream's volume
+int SNDSTRM_vol(int handle, int volume);               // volume
+int SNDSTRM_autovol(int handle, int fadeTime, int volume); // volume fade
+int SNDSTRM_getprogvol(int handle);                           // the stream's volume
 int func_003B8010(int handle, int value);
 int func_003B8050(int handle, int index, int value);
 int func_003B8120(int handle, int value);
 // The voice calls behind them (names unknown); each returns the voice, negative when the handle is not playing.
-int func_003B86C0(int handle); // the voice's volume
+int SNDCTRL_getprogvol(int handle); // the voice's volume
 int func_003B8700(int handle, int value);
 int func_003B8838(int handle, int value);
 int func_003B88C8(int handle, int index, int value);

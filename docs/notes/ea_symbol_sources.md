@@ -17,6 +17,17 @@ goes in a comment instead.
 ## Used so far
 
 - **SPCH** (speech, `.hdr` banks): done, see `speech_hdr.md`.
+- **SND streams** (2026-12-06). `snd/cmn/sst` now starts at 0x3B68B8 and its functions carry NASCAR 2005's
+  `sst.o` names: the order (startstream, calcdatarate, destroyall, getstreamptr, removerequest, releasecallback,
+  framescallback, parseheader, parsedata, parsechunk, isheld, service, numcreated, create, queue, SNDSTRM_create,
+  SNDSTRM_destroy, SNDSTRM_queuefile, SNDSTRM_purge) is the same in both, and callees and sizes agree (parsechunk is
+  120 bytes in both and calls parseheader and parsedata; destroyall calls SNDSTRM_destroy). Our SNDSTRMI_create takes
+  more arguments than NASCAR's, so the names are applied unmangled. One-function files, named by both tables:
+  `sstgetrp` (SNDSTRMI_getrequestptr), `sststat` (SNDSTRM_status), `sstcrtap` (SNDSTRM_createtap), `sstvol`
+  (SNDSTRM_vol; NASCAR's SNDSTRM_setvol is a different, later function), `sstautov` (SNDSTRM_autovol), `sstgetpv`
+  (SNDSTRM_getprogvol) and `sgetpvol` (SNDCTRL_getprogvol: both 2005 tables have this name; no older one is known).
+  Still unnamed there: 0x3B7D80 (request, arg; candidate SNDSTRM_modifyhold, ssthold.o), 0x3B7DE8 and 0x3B7E10
+  (both call SNDSTRMI_queue; one is probably SNDSTRM_queuerequestid, sstqreqi.o).
 
 ## What a first pass found for the rest (2026-12-06)
 

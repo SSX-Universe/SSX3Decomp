@@ -1,7 +1,7 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_UnknownLib/SNDSTRMI_getrequestptr", SNDSTRMI_getrequestptr__Fi);
+INCLUDE_ASM("snd/cmn/sstgetrp", SNDSTRMI_getrequestptr__Fi);
 #ifdef SKIP_ASM
 // The request with this handle; the stream is the handle's low byte. Null when there is none.
 tUnknownSndRequest* SNDSTRMI_getrequestptr(int handle)

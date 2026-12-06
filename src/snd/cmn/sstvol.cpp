@@ -1,10 +1,10 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B7E70", func_003B7E70);
+INCLUDE_ASM("snd/cmn/sstvol", SNDSTRM_vol);
 #ifdef SKIP_ASM
-// Sets a stream's volume and keeps it for func_003B7F18.
-int func_003B7E70(int handle, int volume)
+// Sets a stream's volume and keeps it for SNDSTRM_getprogvol.
+int SNDSTRM_vol(int handle, int volume)
 {
     tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {

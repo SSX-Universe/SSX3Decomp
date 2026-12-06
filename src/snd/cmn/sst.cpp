@@ -5,6 +5,12 @@
 extern unsigned char D_0050A92E[];
 extern tUnknownSndStream* D_0050A0A0[];
 
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_startstream);
+
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_calcdatarate);
+
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_destroyall);
+
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_getstreamptr__Fi);
 #ifdef SKIP_ASM
 tUnknownSndStream* SNDSTRMI_getstreamptr(int handle)
@@ -16,37 +22,37 @@ tUnknownSndStream* SNDSTRMI_getstreamptr(int handle)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/sst", func_003B6A70);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_removerequest);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B6AD8);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_releasecallback);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B6B10);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_framescallback);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B6BD0);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parseheader);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B6EA8);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B7080);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsechunk);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B70F8);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_isheld);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B71D8);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_service);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B7410);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_numcreated);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B7450);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_create);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B76E8);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_queue);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B7818);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRM_create);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B7838);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRM_destroy);
 
-INCLUDE_ASM("snd/cmn/sst", func_003B78D8);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRM_queuefile);
 #ifdef SKIP_ASM
-int func_003B78D8(int handle, int priority, const char* name, int offset)
+int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset)
 {
-    return func_003B76E8(handle, priority, name, offset, 0);
+    return SNDSTRMI_queue(handle, priority, name, offset, 0);
 }
 #endif
 
