@@ -134,7 +134,7 @@ void SNDSYS_removeuserdataclient(void (*callback)(struct SNDUSERDATACBINFO* info
 
 // Speech events
 // Packs an event header into one word.
-int func_003D8008(int type, int unknown, int id);
+int SPCH_MakeEventSpec(int type, int unknown, int id);
 // The speech library's event handler; numArgs word arguments follow.
 extern void (*D_004A482C)(int header, int numArgs, ...);
 
@@ -254,22 +254,24 @@ void func_003D2DF8(int id, int a, int handle);
 int func_003D3030(int id);
 int func_003D3058(int count, int unknown); // a buffer size: func_002AE478() + 0x110 + count * 16, 16-aligned, plus 16
 void func_003D5508(int id, int value);
-void func_003D6CA0(int bank); // ~cSpeechBank calls it with its bank handle (probably unloads it)
-int func_003D7EC8(int value);
-int func_003D8040(int value);
-int func_003D69F0(void* data); // returns a speech bank handle
-void func_003D66C0(void* data, int index);
-// What func_003D6768 returns; only the member used by decompiled code is declared.
-struct tUnknownSpeechLib {
-    /* 0x00 */ char Unknown00[0x8];
-    /* 0x08 */ int (*Unknown08)();
+// EA speech library (SPCH). Names from other EA games' symbols: see docs/notes/speech_hdr.md.
+void SPCH_FreeBank(int bankHandle);
+int SPCH_Choose(int inChannel);
+int SPCH_Play(int inChannel);
+int SPCH_AddBank(void* bankHdr); // takes a loaded .hdr file; returns the bank handle, or -1
+void SPCH_AddEventDB(void* dataFile, int channel);
+// The library's external hooks (name and fields from NFS Most Wanted's DWARF).
+struct SPCHType_ExtVecs {
+    /* 0x00 */ void (*spchAbortMessage)(const char*, ...);
+    /* 0x04 */ int (*spchPrint)(const char*, ...);
+    /* 0x08 */ int (*spchGetTick)();
 };
-tUnknownSpeechLib* func_003D6768(void);
-int func_003D6778(int unknown1, int unknown2, int unknown3);
-void func_003D67F8(void);
-void func_003D6840(int (*callback)(int), int unknown1, int unknown2);
-int func_003D6C58(int count); // the size of the buffer func_003D6C60 takes
-void func_003D6C60(int count, void* buffer);
+SPCHType_ExtVecs* SPCH_GetExtVecs(void);
+int SPCH_GetSampleDataRate(int sampleRate, int sampleBits, int type);
+void SPCH_Deinit(void);
+void SPCH_Init(int (*sampleRequest)(int), int gameSeed, int sampleDataRate);
+int SPCH_GetBankPtrMemSize(int numBanks);
+void SPCH_InitBankMem(int numBanks, void* bankMem);
 void func_003C8A88(int voice, int pitch); // SNDPLATFORM_setpitch's path for voices that are neither kind it writes directly
 
 // Sound files

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-06.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 10,258 | 67.91% |
+| Matching | 10,259 | 67.91% |
 | Partial | 334 | 2.21% |
-| Not started | 4,514 | 29.88% |
+| Not started | 4,513 | 29.88% |
 | **Total** | **15,106** | |
 
-Code matched: 1,880,200 of 3,333,236 bytes (56.41%).
+Code matched: 1,880,952 of 3,333,236 bytes (56.43%).
 
 ## Per-file summary
 
@@ -81,8 +81,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharsetup` | 41 | 3 | 0 | 44 |
 | `online/sharedloginman` | 43 | 1 | 1 | 45 |
 | `render/particle` | 38 | 6 | 2 | 46 |
+| `sound/speechsys` | 39 | 4 | 0 | 43 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
-| `sound/speechsys` | 38 | 4 | 1 | 43 |
 | `tagfile/tagfile` | 39 | 2 | 0 | 41 |
 | `visualfx/avalanche` | 38 | 3 | 0 | 41 |
 | `world/worldcache` | 40 | 1 | 0 | 41 |
@@ -97,6 +97,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/instancenode` | 35 | 3 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
 | `main/game` | 37 | 0 | 0 | 37 |
+| `spch/spchpick` | 28 | 8 | 4 | 40 |
 | `be/beintbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
@@ -120,6 +121,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
 | `online/lobbyman` | 25 | 3 | 184 | 212 |
+| `spch/spchevnt` | 25 | 3 | 1 | 29 |
 | `luno/lunotable` | 26 | 1 | 0 | 27 |
 | `object/flagnode` | 26 | 1 | 0 | 27 |
 | `world/worldview` | 26 | 1 | 0 | 27 |
@@ -185,6 +187,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/parentmodifier` | 15 | 1 | 0 | 16 |
 | `realcore/file/cmn/locatbig` | 15 | 1 | 0 | 16 |
 | `sound/monitor` | 15 | 1 | 2 | 18 |
+| `spch/spchbank` | 14 | 2 | 0 | 16 |
 | `ui/uidef` | 16 | 0 | 0 | 16 |
 | `ui/uitextscroll` | 16 | 0 | 0 | 16 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
@@ -298,6 +301,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
+| `spch/spchinit` | 8 | 0 | 0 | 8 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
@@ -356,6 +360,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/unpackf` | 3 | 2 | 0 | 5 |
 | `sound/controller` | 5 | 0 | 1 | 6 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
+| `spch/spchrslv` | 5 | 0 | 0 | 5 |
+| `spch/spchrule` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
 | `visualfx/airstreamer` | 5 | 0 | 0 | 5 |
@@ -409,6 +415,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpsubs` | 0 | 3 | 0 | 3 |
 | `snd/cmn/ssysinit` | 2 | 1 | 1 | 4 |
 | `sound/banksys` | 3 | 0 | 0 | 3 |
+| `spch/spchrand` | 3 | 0 | 0 | 3 |
+| `spch/spchsamp` | 2 | 1 | 0 | 3 |
 | `util/bxmemcard` | 3 | 0 | 0 | 3 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/fog` | 3 | 0 | 0 | 3 |
@@ -1999,110 +2007,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_0042E3A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E3D8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E418` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6498` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6618` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D66C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D66F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6748` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6768` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6778` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D67F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6840` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6940` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6968` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6988` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D69A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D69F0` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6BC0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6C58` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6C60` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6CA0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6CC0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6CF8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6D30` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6D40` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6D50` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6DB8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6E30` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6EE8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D6F80` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D7038` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D70B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D7110` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D71D8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D72A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D7418` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D76F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D7760` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D7A50` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D7B98` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D7C38` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D7D58` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D7EC8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8008` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8028` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8040` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D80B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8158` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8170` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8190` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D81F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8278` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D82B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8330` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D83B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8460` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D84A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8500` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8530` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8540` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D85C8` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8780` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8CB0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D8E58` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D93C0` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D95B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D9830` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D9A40` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D9AC8` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003D9ED0` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA3A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA3C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA3C8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA3F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA418` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA4E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA578` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA5C8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA6B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA718` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA750` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA810` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA848` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA8E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA910` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DA9C8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DAA10` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DAA50` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DAAB0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DAB58` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DAC20` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DACA8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DACE8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DAE48` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DAFD0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB008` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB040` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB208` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB3B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB3E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB440` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB4D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB5C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB790` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB838` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB978` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/sn114lib/func_003DB9A0` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `animation/dcmpmain` | 1 | 0 | 1 | 2 |
 | `apt/aptfe` | 1 | 0 | 0 | 1 |
@@ -25952,858 +25856,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_UnknownLib/sn114lib/func_003D6498`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6498` | Matching | 100.00% | 384 |
-
-### `_UnknownLib/sn114lib/func_003D6618`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6618` | Matching | 97.62% | 168 |
-
-### `_UnknownLib/sn114lib/func_003D66C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D66C0` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/sn114lib/func_003D66F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D66F0` | Matching | 100.00% | 88 |
-
-### `_UnknownLib/sn114lib/func_003D6748`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6748` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/sn114lib/func_003D6768`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6768` | Matching | 75.00% | 16 |
-
-### `_UnknownLib/sn114lib/func_003D6778`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6778` | Matching | 96.88% | 128 |
-
-### `_UnknownLib/sn114lib/func_003D67F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D67F8` | Matching | 99.89% | 72 |
-
-### `_UnknownLib/sn114lib/func_003D6840`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6840` | Matching | 98.38% | 256 |
-
-### `_UnknownLib/sn114lib/func_003D6940`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6940` | Matching | 99.90% | 40 |
-
-### `_UnknownLib/sn114lib/func_003D6968`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6968` | Matching | 99.88% | 32 |
-
-### `_UnknownLib/sn114lib/func_003D6988`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6988` | Matching | 99.88% | 32 |
-
-### `_UnknownLib/sn114lib/func_003D69A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D69A8` | Matching | 100.00% | 72 |
-
-### `_UnknownLib/sn114lib/func_003D69F0`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D69F0` | Partial | 96.94% | 464 |
-
-### `_UnknownLib/sn114lib/func_003D6BC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6BC0` | Matching | 97.13% | 152 |
-
-### `_UnknownLib/sn114lib/func_003D6C58`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6C58` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/sn114lib/func_003D6C60`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6C60` | Matching | 99.69% | 64 |
-
-### `_UnknownLib/sn114lib/func_003D6CA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6CA0` | Matching | 87.38% | 32 |
-
-### `_UnknownLib/sn114lib/func_003D6CC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6CC0` | Matching | 92.71% | 56 |
-
-### `_UnknownLib/sn114lib/func_003D6CF8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6CF8` | Matching | 99.93% | 56 |
-
-### `_UnknownLib/sn114lib/func_003D6D30`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6D30` | Matching | 74.50% | 16 |
-
-### `_UnknownLib/sn114lib/func_003D6D40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6D40` | Matching | 74.50% | 16 |
-
-### `_UnknownLib/sn114lib/func_003D6D50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6D50` | Matching | 96.08% | 104 |
-
-### `_UnknownLib/sn114lib/func_003D6DB8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6DB8` | Matching | 99.93% | 120 |
-
-### `_UnknownLib/sn114lib/func_003D6E30`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6E30` | Matching | 97.83% | 184 |
-
-### `_UnknownLib/sn114lib/func_003D6EE8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6EE8` | Matching | 97.37% | 152 |
-
-### `_UnknownLib/sn114lib/func_003D6F80`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D6F80` | Partial | 95.52% | 184 |
-
-### `_UnknownLib/sn114lib/func_003D7038`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D7038` | Matching | 96.67% | 120 |
-
-### `_UnknownLib/sn114lib/func_003D70B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D70B0` | Matching | 95.75% | 96 |
-
-### `_UnknownLib/sn114lib/func_003D7110`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D7110` | Matching | 98.00% | 200 |
-
-### `_UnknownLib/sn114lib/func_003D71D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D71D8` | Matching | 99.96% | 200 |
-
-### `_UnknownLib/sn114lib/func_003D72A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D72A0` | Matching | 100.00% | 376 |
-
-### `_UnknownLib/sn114lib/func_003D7418`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D7418` | Partial | 95.23% | 728 |
-
-### `_UnknownLib/sn114lib/func_003D76F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D76F0` | Matching | 100.00% | 112 |
-
-### `_UnknownLib/sn114lib/func_003D7760`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D7760` | Matching | 99.94% | 752 |
-
-### `_UnknownLib/sn114lib/func_003D7A50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D7A50` | Matching | 98.78% | 328 |
-
-### `_UnknownLib/sn114lib/func_003D7B98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D7B98` | Matching | 97.50% | 160 |
-
-### `_UnknownLib/sn114lib/func_003D7C38`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D7C38` | Partial | 99.24% | 288 |
-
-### `_UnknownLib/sn114lib/func_003D7D58`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D7D58` | Partial | 86.74% | 368 |
-
-### `_UnknownLib/sn114lib/func_003D7EC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D7EC8` | Matching | 98.75% | 320 |
-
-### `_UnknownLib/sn114lib/func_003D8008`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8008` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/sn114lib/func_003D8028`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8028` | Matching | 100.00% | 24 |
-
-### `_UnknownLib/sn114lib/func_003D8040`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8040` | Matching | 96.32% | 112 |
-
-### `_UnknownLib/sn114lib/func_003D80B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D80B0` | Matching | 97.55% | 168 |
-
-### `_UnknownLib/sn114lib/func_003D8158`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8158` | Matching | 100.00% | 24 |
-
-### `_UnknownLib/sn114lib/func_003D8170`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8170` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/sn114lib/func_003D8190`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8190` | Matching | 99.88% | 96 |
-
-### `_UnknownLib/sn114lib/func_003D81F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D81F0` | Matching | 97.06% | 136 |
-
-### `_UnknownLib/sn114lib/func_003D8278`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8278` | Matching | 92.86% | 56 |
-
-### `_UnknownLib/sn114lib/func_003D82B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D82B0` | Matching | 100.00% | 128 |
-
-### `_UnknownLib/sn114lib/func_003D8330`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8330` | Matching | 100.00% | 136 |
-
-### `_UnknownLib/sn114lib/func_003D83B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D83B8` | Matching | 97.62% | 168 |
-
-### `_UnknownLib/sn114lib/func_003D8460`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8460` | Matching | 100.00% | 64 |
-
-### `_UnknownLib/sn114lib/func_003D84A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D84A0` | Matching | 95.83% | 96 |
-
-### `_UnknownLib/sn114lib/func_003D8500`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8500` | Matching | 91.67% | 48 |
-
-### `_UnknownLib/sn114lib/func_003D8530`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8530` | Matching | 75.00% | 16 |
-
-### `_UnknownLib/sn114lib/func_003D8540`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8540` | Matching | 95.45% | 88 |
-
-### `_UnknownLib/sn114lib/func_003D8598`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/sn114lib/func_003D85C8`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D85C8` | Partial | 84.66% | 440 |
-
-### `_UnknownLib/sn114lib/func_003D8780`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8780` | Matching | 100.00% | 328 |
-
-### `_UnknownLib/sn114lib/func_003D88C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/sn114lib/func_003D8CB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8CB0` | Matching | 99.06% | 424 |
-
-### `_UnknownLib/sn114lib/func_003D8E58`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D8E58` | Partial | 89.79% | 560 |
-
-### `_UnknownLib/sn114lib/func_003D9088`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/sn114lib/func_003D93C0`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D93C0` | Partial | 98.25% | 504 |
-
-### `_UnknownLib/sn114lib/func_003D95B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D95B8` | Matching | 99.36% | 632 |
-
-### `_UnknownLib/sn114lib/func_003D9830`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D9830` | Partial | 95.00% | 528 |
-
-### `_UnknownLib/sn114lib/func_003D9A40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D9A40` | Matching | 97.06% | 136 |
-
-### `_UnknownLib/sn114lib/func_003D9AC8`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D9AC8` | Partial | 92.31% | 272 |
-
-### `_UnknownLib/sn114lib/func_003D9BD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/sn114lib/func_003D9ED0`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D9ED0` | Partial | 95.09% | 224 |
-
-### `_UnknownLib/sn114lib/func_003D9FB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_UnknownLib/sn114lib/func_003DA3A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA3A8` | Matching | 83.33% | 24 |
-
-### `_UnknownLib/sn114lib/func_003DA3C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA3C0` | Matching | 99.50% | 8 |
-
-### `_UnknownLib/sn114lib/func_003DA3C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA3C8` | Matching | 100.00% | 40 |
-
-### `_UnknownLib/sn114lib/func_003DA3F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA3F0` | Matching | 90.00% | 40 |
-
-### `_UnknownLib/sn114lib/func_003DA418`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA418` | Matching | 98.00% | 200 |
-
-### `_UnknownLib/sn114lib/func_003DA4E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA4E0` | Matching | 97.37% | 152 |
-
-### `_UnknownLib/sn114lib/func_003DA578`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA578` | Matching | 100.00% | 80 |
-
-### `_UnknownLib/sn114lib/func_003DA5C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA5C8` | Matching | 100.00% | 232 |
-
-### `_UnknownLib/sn114lib/func_003DA6B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA6B0` | Matching | 100.00% | 104 |
-
-### `_UnknownLib/sn114lib/func_003DA718`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA718` | Matching | 100.00% | 56 |
-
-### `_UnknownLib/sn114lib/func_003DA750`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA750` | Partial | 97.50% | 192 |
-
-### `_UnknownLib/sn114lib/func_003DA810`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA810` | Matching | 92.86% | 56 |
-
-### `_UnknownLib/sn114lib/func_003DA848`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA848` | Matching | 100.00% | 152 |
-
-### `_UnknownLib/sn114lib/func_003DA8E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA8E0` | Matching | 91.58% | 48 |
-
-### `_UnknownLib/sn114lib/func_003DA910`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA910` | Matching | 99.96% | 184 |
-
-### `_UnknownLib/sn114lib/func_003DA9C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DA9C8` | Matching | 94.44% | 72 |
-
-### `_UnknownLib/sn114lib/func_003DAA10`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DAA10` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/sn114lib/func_003DAA50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DAA50` | Matching | 95.83% | 96 |
-
-### `_UnknownLib/sn114lib/func_003DAAB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DAAB0` | Matching | 100.00% | 168 |
-
-### `_UnknownLib/sn114lib/func_003DAB58`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DAB58` | Matching | 98.00% | 200 |
-
-### `_UnknownLib/sn114lib/func_003DAC20`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DAC20` | Partial | 97.94% | 136 |
-
-### `_UnknownLib/sn114lib/func_003DACA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DACA8` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/sn114lib/func_003DACE8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DACE8` | Matching | 99.99% | 352 |
-
-### `_UnknownLib/sn114lib/func_003DAE48`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DAE48` | Matching | 99.79% | 392 |
-
-### `_UnknownLib/sn114lib/func_003DAFD0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DAFD0` | Matching | 92.86% | 56 |
-
-### `_UnknownLib/sn114lib/func_003DB008`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB008` | Matching | 92.86% | 56 |
-
-### `_UnknownLib/sn114lib/func_003DB040`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB040` | Matching | 99.04% | 456 |
-
-### `_UnknownLib/sn114lib/func_003DB208`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB208` | Matching | 99.07% | 432 |
-
-### `_UnknownLib/sn114lib/func_003DB3B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB3B8` | Matching | 100.00% | 40 |
-
-### `_UnknownLib/sn114lib/func_003DB3E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB3E0` | Matching | 95.83% | 96 |
-
-### `_UnknownLib/sn114lib/func_003DB440`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB440` | Matching | 100.00% | 144 |
-
-### `_UnknownLib/sn114lib/func_003DB4D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB4D0` | Matching | 98.33% | 240 |
-
-### `_UnknownLib/sn114lib/func_003DB5C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB5C0` | Matching | 99.01% | 464 |
-
-### `_UnknownLib/sn114lib/func_003DB790`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB790` | Matching | 99.98% | 168 |
-
-### `_UnknownLib/sn114lib/func_003DB838`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB838` | Partial | 94.28% | 320 |
-
-### `_UnknownLib/sn114lib/func_003DB978`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB978` | Matching | 100.00% | 40 |
-
-### `_UnknownLib/sn114lib/func_003DB9A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003DB9A0` | Matching | 92.86% | 56 |
-
 ### `ai/ai`
 
 59 matching, 1 partial, 0 not started (60 total)
@@ -36647,7 +35699,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/speechsys`
 
-38 matching, 4 partial, 1 not started (43 total)
+39 matching, 4 partial, 0 not started (43 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -36666,6 +35718,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::func_002AFC88(int)` | Matching | 99.97% | 136 |
 | `cSpeechInstance::~cSpeechInstance(void)` | Matching | 99.96% | 336 |
 | `cSpeechInstance::func_002B0290` | Matching | 99.92% | 144 |
+| `cSpeechSys::cSpeechSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.78% | 752 |
 | `cSpeechSys::func_002B1268(cMonitorInstance *)` | Matching | 99.70% | 224 |
 | `cSpeechSys::~cSpeechSys(void)` | Matching | 99.59% | 400 |
 | `cSpeechInstance::func_002B0088(int, int, int)` | Matching | 99.45% | 520 |
@@ -36674,9 +35727,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::func_002AFD40(int, char *, int, int)` | Partial | 98.33% | 840 |
 | `cSpeechSys::func_002B1348(cMonitorInstance *)` | Partial | 98.32% | 224 |
 | `func_002AF960(const char*, int, void*)` | Matching | 98.23% | 248 |
+| `cSpeechSys::func_002B0CE0` | Matching | 97.92% | 192 |
 | `cSpeechSys::func_002B1458(int, int, int, int, float, int, bool)` | Partial | 97.90% | 200 |
-| `cSpeechSys::func_002B0CE0` | Matching | 97.50% | 192 |
-| `cSpeechSys::func_002B0E60(int, int, int, int, int, int)` | Matching | 97.50% | 176 |
+| `cSpeechSys::func_002B0E60(int, int, int, int, int, int)` | Matching | 97.73% | 176 |
 | `cSpeechSys::func_002B0F48(int)` | Matching | 97.50% | 160 |
 | `cSpeechSys::func_002B0DA0` | Matching | 97.06% | 136 |
 | `cSpeechSys::func_002B1128(int)` | Matching | 97.00% | 136 |
@@ -37109,6 +36162,166 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStreamSys::STREAM_ReleaseHoldCallback(cMonitorInstance *)` | Matching | 90.00% | 40 |
 | `cStreamInstance::Purge` | Matching | 87.50% | 32 |
 | `cStreamSys::STREAM_GetInstance(int)` | Matching | 83.33% | 24 |
+
+### `spch/spchbank`
+
+14 matching, 2 partial, 0 not started (16 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SPCH_GetBankPtrMemSize` | Matching | 100.00% | 8 |
+| `iSPCH_FindSubBank` | Matching | 99.93% | 120 |
+| `iSPCH_TestSubBankBounds` | Matching | 99.93% | 56 |
+| `SPCH_InitBankMem` | Matching | 99.69% | 64 |
+| `iSPCHBank_GetSampleTimeInQueue` | Matching | 97.83% | 184 |
+| `iSPCHBank_AddToQueue` | Matching | 97.37% | 152 |
+| `SPCH_ReinitBanks` | Matching | 97.13% | 152 |
+| `SPCH_AddBank` | Partial | 96.94% | 464 |
+| `iSPCH_ClearCycleBits` | Matching | 96.67% | 120 |
+| `iSPCH_FindBank` | Matching | 96.08% | 104 |
+| `iSPCH_FindInsertPosition` | Matching | 95.75% | 96 |
+| `iSPCH_SetCycleBits` | Partial | 95.52% | 184 |
+| `SPCH_GetBankPtr` | Matching | 92.71% | 56 |
+| `SPCH_FreeBank` | Matching | 87.38% | 32 |
+| `iSPCH_DisposeBanks` | Matching | 74.50% | 16 |
+| `iSPCH_InitBanks` | Matching | 74.50% | 16 |
+
+### `spch/spchevnt`
+
+25 matching, 3 partial, 1 not started (29 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSPCH_FindEventSlot` | Matching | 100.00% | 376 |
+| `SPCH_AddEventV` | Matching | 100.00% | 112 |
+| `func_003D8028` | Matching | 100.00% | 24 |
+| `SPCH_SetFilter` | Matching | 100.00% | 24 |
+| `iSPCH_GetFilterLength` | Matching | 100.00% | 128 |
+| `iSPCH_GetDatID` | Matching | 100.00% | 136 |
+| `iSPCH_SearchEventDat` | Matching | 100.00% | 64 |
+| `iSPCH_InitEventQueue` | Matching | 99.96% | 200 |
+| `iSPCH_ChooseEventSearch` | Matching | 99.94% | 752 |
+| `SPCH_PlaySpeech` | Matching | 99.88% | 96 |
+| `iSPCH_ClearEvent` | Partial | 99.24% | 288 |
+| `iSPCH_ChooseEvent` | Matching | 98.78% | 328 |
+| `SPCH_Choose` | Matching | 98.75% | 320 |
+| `iSPCH_FindEvent` | Matching | 98.00% | 200 |
+| `iSPCH_GetGlobalMatchParmsArray` | Matching | 97.62% | 168 |
+| `SPCH_PlayLastEvent` | Matching | 97.55% | 168 |
+| `SPCH_ClearEventQueue` | Matching | 97.50% | 160 |
+| `iSPCH_FindEventChannel` | Matching | 97.06% | 136 |
+| `SPCH_Play` | Matching | 96.32% | 112 |
+| `iSPCH_FindEventDatInfo` | Matching | 95.83% | 96 |
+| `iSPCH_EventInFollowGroup` | Matching | 95.45% | 88 |
+| `iSPCH_AddEvent` | Partial | 95.23% | 728 |
+| `iSPCH_InitEventDat` | Matching | 92.86% | 56 |
+| `iSPCH_CheckLastEventIndex` | Matching | 91.67% | 48 |
+| `SPCH_MakeEventSpec` | Matching | 87.50% | 32 |
+| `SPCH_ChooseSpeech` | Matching | 87.50% | 32 |
+| `iSPCH_ClearOldEvents` | Partial | 86.74% | 368 |
+| `iSPCH_InitFollowData` | Matching | 75.00% | 16 |
+
+### `spch/spchinit`
+
+8 matching, 0 partial, 0 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSPCH_InitInGame` | Matching | 100.00% | 72 |
+| `SPCH_InitRuleCallbacks` | Matching | 99.90% | 40 |
+| `SPCH_Deinit` | Matching | 99.89% | 72 |
+| `SPCH_InitReparmCallback` | Matching | 99.88% | 32 |
+| `SPCH_InitEventRuleCallback` | Matching | 99.88% | 32 |
+| `SPCH_Init` | Matching | 98.38% | 256 |
+| `SPCH_GetSampleDataRate` | Matching | 96.88% | 128 |
+| `SPCH_GetExtVecs` | Matching | 75.00% | 16 |
+
+### `spch/spchpick`
+
+28 matching, 8 partial, 4 not started (40 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSPCH_SampleExists` | Matching | 100.00% | 328 |
+| `iSPCH_DecodeWeight` | Matching | 100.00% | 40 |
+| `iSPCH_HasMatchParmToPost` | Matching | 100.00% | 80 |
+| `iSPCH_GetPhraseBank` | Matching | 100.00% | 232 |
+| `iSPCH_ClearCycleBit` | Matching | 100.00% | 104 |
+| `iSPCH_TestBit` | Matching | 100.00% | 56 |
+| `iSPCH_BankHasValidSamples` | Matching | 100.00% | 152 |
+| `iSPCH_MatchParmInputsSet` | Matching | 100.00% | 168 |
+| `iSPCH_PostGlobalMatchParms` | Matching | 99.99% | 352 |
+| `iSPCH_SentenceLength` | Matching | 99.96% | 184 |
+| `iSPCH_ConstantRuleSet` | Matching | 99.79% | 392 |
+| `SPCH_SetPreLoadTicks` | Matching | 99.50% | 8 |
+| `iSPCH_SentenceMakeChoice` | Matching | 99.36% | 632 |
+| `iSPCH_OrderSentences` | Matching | 99.06% | 424 |
+| `iSPCH_ChooseSentenceIteratively` | Partial | 98.25% | 504 |
+| `iSPCH_ChooseSingleSentence` | Matching | 98.00% | 200 |
+| `iSPCH_RandomizeSentencePicks` | Matching | 98.00% | 200 |
+| `iSPCH_IterateChoice` | Partial | 97.94% | 136 |
+| `iSPCH_CheckTemplateSample` | Partial | 97.50% | 192 |
+| `iSPCH_PostMatchParmValue` | Matching | 97.37% | 152 |
+| `iSPCH_InitSentenceChoice` | Matching | 97.06% | 136 |
+| `iSPCH_InitMatchParmIO` | Matching | 95.83% | 96 |
+| `iSPCH_SentenceIsContextMatch` | Partial | 95.09% | 224 |
+| `iSPCH_MakeSampleRequests` | Partial | 95.00% | 528 |
+| `iSPCH_RepeatEvent` | Matching | 94.44% | 72 |
+| `iSPCH_ShortRuleStatus` | Matching | 93.75% | 64 |
+| `iSPCH_PickPhraseSample` | Matching | 93.75% | 64 |
+| `iSPCH_AddSampleToValidPicks` | Matching | 92.86% | 56 |
+| `iSPCH_InitSentencePickInfo` | Matching | 92.86% | 56 |
+| `iSPCH_CheckFrequency` | Matching | 92.86% | 56 |
+| `iSPCH_SaveChosenSentence` | Partial | 92.31% | 272 |
+| `iSPCH_ConvertTime` | Matching | 91.58% | 48 |
+| `iSPCH_OneChosen` | Matching | 90.00% | 40 |
+| `iSPCH_TestMatchParms` | Partial | 89.79% | 560 |
+| `iSPCH_MatchSample` | Partial | 84.66% | 440 |
+| `SPCH_GetEventDatInfo` | Matching | 83.33% | 24 |
+
+### `spch/spchrand`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSPCH_InitRandom` | Matching | 99.98% | 168 |
+| `iSPCH_Rand` | Matching | 99.01% | 464 |
+| `iSPCH_EACrandom` | Matching | 98.33% | 240 |
+
+### `spch/spchrslv`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSPCH_BindData` | Matching | 100.00% | 384 |
+| `SPCH_AddEventDB` | Matching | 100.00% | 48 |
+| `SPCH_RemoveEventDB` | Matching | 100.00% | 88 |
+| `SPCH_ClearMatchParmSettings` | Matching | 97.62% | 168 |
+| `SPCH_ResolveData` | Matching | 87.50% | 32 |
+
+### `spch/spchrule`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DB3B8` | Matching | 100.00% | 40 |
+| `iSPCH_SentenceUsesParm` | Matching | 100.00% | 144 |
+| `iSPCH_GetRuleSettings` | Matching | 99.07% | 432 |
+| `iSPCH_RuleSet` | Matching | 99.04% | 456 |
+| `iSPCH_GetRuleID` | Matching | 95.83% | 96 |
+
+### `spch/spchsamp`
+
+2 matching, 1 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003DB978` | Matching | 100.00% | 40 |
+| `iSPCH_GetSampleSizeData` | Partial | 94.28% | 320 |
+| `SPCHEXT_gettick` | Matching | 92.86% | 56 |
 
 ### `system/cmn/assert`
 

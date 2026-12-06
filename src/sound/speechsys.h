@@ -31,7 +31,7 @@ class cSpeechInstance {
 public:
     cSpeechInstance(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4);
     ~cSpeechInstance();
-    // Starts a library speech request (a tUnknownSpeechRequest*) on this channel's stream: the handle, or -1.
+    // Starts a library speech request (an SPCHType_SampleRequestData*) on this channel's stream: the handle, or -1.
     int func_002B04D8(int unknown);
     void func_002AFC88(int index);
     void func_002AFD10(int value);
@@ -92,12 +92,20 @@ struct tUnknownSpeechEntry {
     /* 0x1C */ void (*mCallback)(int);
 };
 
-// A speech request from the speech library, as cSpeechInstance::func_002B04D8 reads it (no source name).
-struct tUnknownSpeechRequest {
-    /* 0x0 */ int mBank;   // the bank handle
-    /* 0x4 */ int mOffset; // passed on as the stream offset
-    /* 0x8 */ int Unknown8;
-    /* 0xC */ unsigned short mId;
+// An event's id (name and fields from NFS Most Wanted's DWARF).
+struct EventSpec {
+    /* 0x0 */ unsigned short eventID;
+    /* 0x2 */ unsigned char eventDatID;
+    /* 0x3 */ unsigned char projectID;
+};
+
+// A sample request from the speech library, as cSpeechInstance::func_002B04D8 reads it (name and fields from
+// NFS Most Wanted's DWARF; the later members there are not read here).
+struct SPCHType_SampleRequestData {
+    /* 0x0 */ int bankNum;      // the bank handle SPCH_AddBank returned
+    /* 0x4 */ int sampleOffset; // the sample's offset in the bank's .big, passed on as the stream offset
+    /* 0x8 */ int numBytes;
+    /* 0xC */ EventSpec eventSpec;
 };
 
 // Looks at a bank name's suffix: 1 "_eng", 2 "_frn", 3 "_grm", 4 "_spn", else 0.
@@ -110,7 +118,7 @@ int func_002B03B8(const char* name);
 // declared.
 class cSpeechSys : virtual public cStreamSys {
 public:
-    cSpeechSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode); // func_002B07F8
+    cSpeechSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
     ~cSpeechSys();
     void func_002B0CE0(); // starts the speech library
     void func_002B0DA0(); // deletes the channels and shuts the speech library down
@@ -146,7 +154,7 @@ public:
     /* 0x010 */ int mCallbackIndex;
     /* 0x014 */ char Unknown014[0x4];
     /* 0x018 */ tUnknownSpeechEntry mEntries[10];
-    /* 0x158 */ char Unknown158[0x64];
+    /* 0x158 */ char mBigFiles[5][20]; // the speech archives: common, then one per language
     // vtable pointer at 0x1BC. Slot order from the retail vtable 0x483870. Slots 2 and 3 are the inline virtuals
     // July 17 emits out of line (8-byte stubs); cSpeechInstance::func_002B04D8 calls slot 2 with (int, char*) and
     // slot 3 with (int, int, int), which fixes which is which.

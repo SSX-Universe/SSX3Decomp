@@ -162,7 +162,7 @@ setting callbacks: probably a precompiled middleware or Sony library linked into
 **Tested 2026-12-05:** two test functions were compiled with every EE compiler we have, with `-O2` and each
 driver's own assembler (`ee-gcc -c`):
 
-| Compiler | Saves `$ra` with | `func_003D6748` / `func_003D66C0` / `func_003D8170` | `func_003C93F8` (game-side control) |
+| Compiler | Saves `$ra` with | `SPCH_ResolveData` / `SPCH_AddEventDB` / `SPCH_ChooseSpeech` | `func_003C93F8` (game-side control) |
 |---|---|---|---|
 | **ee-gcc 2.95.3 SN BUILD 1.14** (`~/ee-compilers/ee-gcc2.95.3-114`) | `sq`/`lq` | **byte-identical** | differs (`sq` instead of `sd`) |
 | ee-gcc 2.95.3 SN BUILD 1.36 (ours) | `sd`/`ld` | differs (`sd`) | **byte-identical** |
@@ -171,9 +171,7 @@ driver's own assembler (`ee-gcc -c`):
 
 So this block was built with SN ee-gcc 2.95.3 build 1.14, the rest of the game and EA's libraries with 1.36.
 
-**Set up (2026-12-05):** the block's 109 units live in `src/_UnknownLib/sn114lib/`. configure.py builds the objdiff
-object of every C unit that starts inside `OLD_CC_RANGES` (0x3D6498-0x3DB9D8) with build 1.14
-(`tools/cc/eegcc-2.95.3-V1.14`, fetched from decomp.me on first configure; rule `cc_ee_as_114`), so these
-functions decompile like any other C unit. Units that move into named files keep the compiler, because the rule
-goes by address. Whether the block is one source file or several isn't known yet; merge the units once file
-boundaries are found (static helpers, data layout, a July 17 or other match).
+**Set up (2026-12-05, files 2026-12-06):** the block is EA's speech library (SPCH) and lives in `src/spch/`, one
+file per library object (see `docs/notes/speech_hdr.md`). configure.py builds the objdiff object of every C unit
+that starts inside `OLD_CC_RANGES` (0x3D6498-0x3DB9D8) with build 1.14 (`tools/cc/eegcc-2.95.3-V1.14`, fetched from
+decomp.me on first configure; rule `cc_ee_as_114`). The rule goes by address, so the files keep the compiler.
