@@ -11,6 +11,8 @@ struct tUnknownIopLoader {
     // Loads name with args (argLength bytes, NUL-separated); retries on failure when retry is set.
     // Returns the module's result, negative on failure.
     int func_00319718(const char* name, int retry, int argLength, const char* args);
+    // Builds a module's full path (unnamed).
+    void func_00319690(char* path, const char* name);
     // Loads one more module (its name is at 0x0048D9E8).
     void func_003197D0();
     // Starts a module looked up by name, behind a semaphore (doesn't use this).

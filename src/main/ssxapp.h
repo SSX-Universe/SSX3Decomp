@@ -1,5 +1,6 @@
 #ifndef MAIN_SSXAPP_H
 #define MAIN_SSXAPP_H
+#pragma interface
 
 #include "common.h"
 #include "bx/appman.h"
@@ -25,7 +26,6 @@ class cConsoleConfig;
 class cSSXApp : public cAppMan {
 public:
     cSSXApp();
-    virtual ~cSSXApp();
     virtual void loadexecpurge();
     virtual void init(int argc, char** argv);
     virtual void purge();

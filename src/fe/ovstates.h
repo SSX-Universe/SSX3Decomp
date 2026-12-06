@@ -1,5 +1,6 @@
 #ifndef FE_OVSTATES_H
 #define FE_OVSTATES_H
+#pragma interface
 
 #include "common.h"
 #include "ui/uistate.h"

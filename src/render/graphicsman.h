@@ -508,7 +508,10 @@ public:
     /* 0x26C */ float mFarPlane;
     /* 0x270 */ int mNumViews;
     /* 0x274 */ int mViewIndex;
-    /* 0x278 */ char Unknown278[0xC0C];
+    /* 0x278 */ int Unknown278; // set by cPS2GraphicsMan::func_00369890
+    /* 0x27C */ int Unknown27C;
+    /* 0x280 */ char Unknown280[0xC00]; // 256 tTextureRef (ai/rideranim.h), copied in by cPS2GraphicsMan::func_00369690
+    /* 0xE80 */ int UnknownE80; // how many of Unknown280 are set
     /* 0xE84 */ sDrawState* m_currentDrawState; // the top of the draw state stack
     /* 0xE88 */ char UnknownE88[0xBC];
     /* 0xF44 */ bool mSkipNextPageFlip; // PSP name (0xF50 there, also just before m_blendedMatrixHistory)
@@ -530,5 +533,6 @@ extern cGraphicsMan* D_004A5B80;
 void func_0036A020(cGraphicsMan* graphics);
 // Unnamed: cGame::purge calls it where the PSP calls cGarbageMan::Purge (no such class on the PS2 yet).
 void func_0036A290();
+void func_0036A1E8(); // unnamed; func_0036A290 calls it four times
 
 #endif /* RENDER_GRAPHICSMAN_H */

@@ -93,5 +93,21 @@ INCLUDE_ASM("object/boostnode", applyDrag__10cBoostNodeP6cBeing);
 INCLUDE_ASM("object/boostnode", applyBoost__10cBoostNodeP6cBeing);
 
 INCLUDE_ASM("object/boostnode", signal__10cBoostNodeif);
+#ifdef SKIP_ASM
+// Signal 1 restarts the boost timer.
+void cBoostNode::signal(int signal, float value)
+{
+    if (signal == 1) {
+        Time = BoostTime;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/boostnode", writeToReplayFrame__10cBoostNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cBoostNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(static_cast<cBoostNodeState*>(this)), sizeof(cBoostNodeState));
+}
+#endif

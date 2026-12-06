@@ -194,6 +194,7 @@ public:
 // The DNAS authentication screen (retail vtable 0x004689F0).
 class cFEStateAuthDNAS : public cFEStateNet {
 public:
+    virtual bool func_001DE870(); // false
     cFEStateAuthDNAS(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateAuthDNAS();
     virtual void onCreateScreen();
@@ -221,6 +222,7 @@ public:
 // The network configuration screen (retail vtable 0x00468B00, size 0x91C).
 class cFEStateNetConfig : public cFEStateNet {
 public:
+    virtual bool func_001DE870(); // false
     cFEStateNetConfig(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onDestroyScreen();

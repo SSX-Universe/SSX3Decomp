@@ -1,5 +1,6 @@
 #ifndef OBJECT_EFFECTMODIFIER_H
 #define OBJECT_EFFECTMODIFIER_H
+#pragma interface
 
 #include "common.h"
 #include "wscript/wscriptnulltype.h"

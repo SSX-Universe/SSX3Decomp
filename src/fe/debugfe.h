@@ -1,5 +1,6 @@
 #ifndef FE_DEBUGFE_H
 #define FE_DEBUGFE_H
+#pragma interface
 
 #include "common.h"
 #include "fe/fadescreen.h"

@@ -1654,3 +1654,32 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
 - **Differs:** only the depth-test selection: retail branches (`beqzl a1` setting 3) where ours uses `movz`.
 - **Tried (3):** switch with default; `case 2: default:`; an int initialised to 1 with cases 0, 1 and an empty
   case 2 (the current, closest version).
+
+## _Unknown: TMemContainer<TBlock, Count>::alloc, the four large pools (0%)
+
+- **Symbols:** `alloc__t13TMemContainer2Zt9TMemBlock1Ui64Ui3200Ui`, `...Ui128Ui1200Ui`, `...Ui256Ui512Ui`,
+  `...Ui512Ui256Ui` (0x00320368-0x00320488). Same behaviour: pop the free list, or ask cMemBlockMan for a block
+  4 bytes bigger when the pool is empty. The 8, 16 and 32-byte pools match with the same template.
+- **Differs:** in these four FreeList lies beyond a 16-bit offset. Retail tests it, then reloads it on the pop
+  path (`bnezl` + `lw`) and puts the cMemBlockMan call first; ours keeps the loaded value and puts the pop first.
+- **Tried (3):** a local loaded before the test (current; matches the small pools); testing FreeList and loading
+  the local afterwards (small pools still match, large ones unchanged); if/else assigning one result (breaks the
+  small pools).
+
+## _Unknown: cPS2GraphicsMan::func_0036ABA0, func_00390458, func_0036C740 (44%, 37%, 33%)
+
+- **Symbols:** `func_0036ABA0__15cPS2GraphicsMani`, `func_00390458__15cPS2GraphicsMani`,
+  `func_0036C740__15cPS2GraphicsMani`. Same behaviour: copy the cDepthFog, cScreenTint and cLightGlow statics
+  into the manager's per-view entry (Unknown6C64, Unknown6CA4, Unknown6CD4).
+- **Differs:** retail loads each static right before its store, alternating $f1 and $f0; ours loads them all
+  first (the scheduler treats the loads as independent of the stores).
+- **Tried (3):** a pointer to the entry (current); direct `Unknown6CA4[index].x` members (loads partly
+  interleaved, address not shared); an inline setter taking the six values.
+
+## _Unknown: func_0014ABE0 (94%, left as a stub)
+
+- **Symbol:** `func_0014ABE0__Fv`: creates the "BEBoltInt" interface on first use (D_004A11C8) and returns it.
+- **Differs:** retail allocates 0x10 bytes but stores the vtable at 0x0045AE88, the one
+  cBERewardInterface::getThis also stores (`_vt$18cBERewardInterface`). `new cBERewardInterface` gives the right
+  vtable and the wrong size (0x18); `new cBEBoltInterface` the right size and its own vtable.
+- **Tried (2):** both classes. Needs the two classes' real relationship before it can be written.

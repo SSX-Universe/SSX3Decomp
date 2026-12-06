@@ -2345,4 +2345,15 @@ void cUIStateBuyPopup::initBuyTrick(const char* name, int cost, int cash)
 #endif
 
 INCLUDE_ASM("fe/fepopup", func_001CAFC0__16cUIStateBuyPopupiii);
+#ifdef SKIP_ASM
+void cUIStateBuyPopup::func_001CAFC0(int unknown, int cost, int cash)
+{
+    mInfo.setItemName("");
+    mInfo.setCost(cost);
+    mInfo.setCash(cash);
+    mInfo.mItemType.Data = GetHashValue32("kT_OVRCMNBuyAttributesColon");
+    mInfo.setQuestion("");
+    mInfo.mItemType.eType = 3;
+}
+#endif
 

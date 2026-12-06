@@ -24,6 +24,8 @@ public:
     cBoostNode(const int id, cBxReplayFrame* data);
     virtual ~cBoostNode();
     virtual void update();
+    virtual void signal(int signal, float value);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
     // New virtuals, in the PSP declaration order (retail vtable 0x004914E0, slots 47 to 50).
     virtual void applyBoost(cBeing* being);
     virtual void applyDrag(cBeing* being);

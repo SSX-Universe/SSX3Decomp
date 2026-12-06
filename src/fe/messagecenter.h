@@ -72,6 +72,12 @@ unsigned char func_001E3680(int item);
 extern int D_004A20C4;
 // Unnamed global (see docs/unnamed_symbols.md): set while the message center is shown.
 extern int D_004A20C0;
+extern int D_004A20C8; // set once func_001E12F0 has run
+extern int D_004A20BC; // the tick of the last func_001E14C0(1)
+void func_001E12F0();
+void func_001E14C0(int unknown);
+void func_001E2648(int location, int rank);
+void func_001E2828(int location, int rank);
 
 // The career message center overlay (screen 112messagecenter). No PSP class: unnamed methods keep placeholders.
 class cOVState_MESSAGECENTER : public cOVState {

@@ -53,6 +53,11 @@ public:
     cFlexBridgeNode(const int id, cBxReplayFrame* data);
     virtual ~cFlexBridgeNode();
     virtual void update();
+    virtual void* getNodeState();
+    virtual bool hasIntersect() const;
+    virtual bool hasBoundBox();
+    virtual const tBoundBox* getBoundBox() const;
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     void setupGrid();
     void initSpringNodes();

@@ -15,6 +15,7 @@ class cMusicSys;
 
 // Returns the entry of D_004D3E98 for a func_003D3030 result (_Unknown/func_002ADFB0).
 int* func_002ADFB0(int index);
+extern int* D_004D3E98[];
 
 // One song's configuration (name from the July 17 prototype's _vt$18cSongConfiguration; mSongConfigurations
 // there). Size 0xAC. Only the members used by decompiled code are declared.

@@ -1,3 +1,24 @@
 #include "common.h"
+#include "be/beintscore.h"
+#include "fe/messagecenter.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "replay/replay.h"
 
 INCLUDE_ASM("_Unknown/func_001E25D8", func_001E25D8__Fiii);
+#ifdef SKIP_ASM
+void func_001E25D8(int gameEvent, int location, int rank)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    switch (gameEvent) {
+    case 4:
+        func_001E2648(location, rank);
+        break;
+    case 5:
+        func_001E2828(location, rank);
+        break;
+    }
+}
+#endif

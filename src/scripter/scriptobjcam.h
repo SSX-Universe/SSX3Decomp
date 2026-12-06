@@ -1,5 +1,6 @@
 #ifndef SCRIPTER_SCRIPTOBJCAM_H
 #define SCRIPTER_SCRIPTOBJCAM_H
+#pragma interface
 
 #include "common.h"
 #include "scripter/scriptobj.h"

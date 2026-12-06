@@ -1,5 +1,6 @@
 #ifndef SCRIPTER_SCRIPTOBJTRANSITION_H
 #define SCRIPTER_SCRIPTOBJTRANSITION_H
+#pragma interface
 
 #include "common.h"
 #include "scripter/scriptobj.h"

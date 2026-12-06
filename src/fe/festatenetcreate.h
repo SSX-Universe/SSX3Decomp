@@ -18,6 +18,7 @@ class cUIText;
 // "cFEStateLogin", 0x6D4 bytes.
 class cFEStateLogin : public cFEStateNet {
 public:
+    virtual bool func_001DE870(); // false
     cFEStateLogin(cUIEngine* engine);
     virtual ~cFEStateLogin();
     virtual void onCreateScreen();
@@ -40,6 +41,7 @@ public:
 // "cFEStateCreateStep1", 0x6F4 bytes.
 class cFEStateCreateStep1 : public cFEStateNet {
 public:
+    virtual bool func_001DE870(); // false
     cFEStateCreateStep1(cUIEngine* engine, void* unknown);
     virtual ~cFEStateCreateStep1() {}
     virtual void onCreateScreen();
@@ -88,6 +90,7 @@ public:
 // "cFEStateCreateStep2", 0x6E0 bytes.
 class cFEStateCreateStep2 : public cFEStateNet {
 public:
+    virtual bool func_001DE870(); // false
     virtual ~cFEStateCreateStep2() {}
     cFEStateCreateStep2(cUIEngine* engine);
     virtual void onCreateScreen();
@@ -131,6 +134,7 @@ public:
 // "cFEStateCreateDuplicate", 0x6E0 bytes.
 class cFEStateCreateDuplicate : public cFEStateNet {
 public:
+    virtual bool func_001DE870(); // false
     virtual ~cFEStateCreateDuplicate() {}
     cFEStateCreateDuplicate(cUIEngine* engine, tUnknownNetAccount* account);
     virtual void onCreateScreen();

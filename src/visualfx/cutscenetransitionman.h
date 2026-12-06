@@ -1,5 +1,6 @@
 #ifndef VISUALFX_CUTSCENETRANSITIONMAN_H
 #define VISUALFX_CUTSCENETRANSITIONMAN_H
+#pragma interface
 
 #include "common.h"
 #include "object/objnode.h"

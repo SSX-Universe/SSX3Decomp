@@ -168,6 +168,7 @@ public:
     virtual void update();
     virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual bool isFlexRail() const;
     virtual void updateNodes();
     virtual void updateMats();
     virtual int getMesh(int index);

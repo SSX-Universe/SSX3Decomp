@@ -1,5 +1,6 @@
 #ifndef OBJECT_TRANSFORMMODIFIER_H
 #define OBJECT_TRANSFORMMODIFIER_H
+#pragma interface
 
 #include "common.h"
 #include "vector.h"

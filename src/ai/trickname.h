@@ -47,6 +47,8 @@ extern const char* gStrTrickNameLand[];
 extern const char* gStrTrickNameRail[];
 extern const char* gStrTrickNameRailspin[];
 extern const char* gStrTrickNameGrab[];
+// A grab's trick name (unnamed).
+const char* func_00116938(int grab);
 extern const char* gStrTrickNameUberGrind[];
 extern const char* gStrTrickNameHandplant[];
 extern const char* gStrTrickNamePress[];

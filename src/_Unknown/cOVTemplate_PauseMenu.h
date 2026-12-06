@@ -1,5 +1,6 @@
 #ifndef COVTEMPLATE_PAUSEMENU_H
 #define COVTEMPLATE_PAUSEMENU_H
+#pragma interface
 
 #include "common.h"
 #include "fe/ovstates.h"

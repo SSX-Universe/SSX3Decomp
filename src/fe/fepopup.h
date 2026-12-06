@@ -216,6 +216,11 @@ public:
         mQuestion.eType = 3;
         mQuestion.Data = stringID;
     }
+    void setQuestion(const char* text)
+    {
+        mQuestion.eType = 2;
+        mQuestion.Data = reinterpret_cast<int>(text);
+    }
 
     /* 0x00 */ int mCost;
     /* 0x04 */ int mMoney;

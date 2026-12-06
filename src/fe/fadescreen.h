@@ -1,5 +1,6 @@
 #ifndef FE_FADESCREEN_H
 #define FE_FADESCREEN_H
+#pragma interface
 
 #include "common.h"
 #include "_Unknown/cAppModule.h"

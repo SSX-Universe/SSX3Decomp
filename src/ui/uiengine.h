@@ -1,5 +1,6 @@
 #ifndef UI_UIENGINE_H
 #define UI_UIENGINE_H
+#pragma interface
 
 #include "common.h"
 #include "ui/uistatestack.h"

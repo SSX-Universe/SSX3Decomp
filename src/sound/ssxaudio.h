@@ -344,6 +344,7 @@ public:
     int func_00287670(); // the music volume as a slider step
     int func_002876D0(); // the character volume as a slider step
     int func_00289DC0(); // the speaker list entry of the current mode (unnamed)
+    int func_00289D60(int mode); // the speaker list entry of a mode (unnamed; doesn't use this)
     void func_0029ED90(int unknown); // called when the language changes (unnamed)
     // PSP names.
     void BANKMONITOR_DestroyAll();
@@ -418,7 +419,7 @@ public:
     /* 0x572C */ int Unknown572C;
     /* 0x5730 */ float Unknown5730;
     /* 0x5734 */ int Unknown5734; // the next patch of the in-turn grunts (func_0029F660)
-    /* 0x5738 */ char Unknown5738[0x4];
+    /* 0x5738 */ int Unknown5738; // func_0029F088(0) returns it
     /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (func_002A2E50)
     // The speech state, which func_002A4550 clears. Only cSSXAudio's own code uses it, not cSpeechSys's.
     /* 0x5740 */ int Unknown5740;

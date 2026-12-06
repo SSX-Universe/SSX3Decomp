@@ -303,7 +303,32 @@ public:
     /* 0x6B80 */ t4Vector Unknown6B80;
     /* 0x6B90 */ int Unknown6B90; // PopViewport clears it
     /* 0x6B94 */ tTVDisplayFormat mTVDisplayFormat;
-    /* 0x6BA8 */ char Unknown6BA8[0x164];
+    /* 0x6BA8 */ char Unknown6BA8[0xBC];
+    // Per-view copies of the effect statics (func_0036ABA0, func_00390458, func_0036C740).
+    /* 0x6C64 */ struct tUnknownDepthFogState {
+        float NearPlane;
+        float FarPlane;
+        int Exponent;
+        float Density;
+        tARGB Colour;
+    } Unknown6C64[2];
+    /* 0x6CA4 */ struct tUnknownScreenTintState {
+        float ColourR;
+        float ColourG;
+        float ColourB;
+        float FillR;
+        float FillG;
+        float FillB;
+    } Unknown6CA4[2];
+    /* 0x6CD4 */ struct tUnknownLightGlowState {
+        float MinIntensity;
+        float ModIntensity;
+        float CopyIntensity;
+        float FrameSrcScale;
+        float FrameDstScale;
+        float IntensityTex2;
+        float IntensityTex3;
+    } Unknown6CD4[2];
     /* 0x6D0C */ int Unknown6D0C;
     /* 0x6D10 */ int Unknown6D10;
     /* 0x6D14 */ char Unknown6D14[0xC];

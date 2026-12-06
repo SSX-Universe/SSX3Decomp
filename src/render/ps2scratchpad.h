@@ -29,6 +29,10 @@ extern tUnknownScratchpadRing* D_004A4474;
 
 // Starts a fromSPR DMA of qwc quadwords; flags bit 2 waits before, bit 1 waits after.
 void func_00371DD8(void* sadr, void* madr, int qwc, int flags);
+// The toSPR counterpart (unnamed).
+void func_00371D10(void* madr, void* sadr, int qwc, int flags);
+// The scratchpad address func_0038F708 and func_0038F738 copy through (unnamed gp data).
+extern void* D_004A5B84;
 // Waits for the fromSPR DMA channel.
 void func_0038F768();
 

@@ -291,3 +291,11 @@ void cFlexBridgeNode::updateGrid()
 INCLUDE_ASM("object/flexbridgenode", render__15cFlexBridgeNode);
 
 INCLUDE_ASM("object/flexbridgenode", writeToReplayFrame__15cFlexBridgeNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cFlexBridgeNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+    Mesh.func_003545D8(data);
+    data->write(reinterpret_cast<const char*>(static_cast<cFlexBridgeNodeState*>(this)), sizeof(cFlexBridgeNodeState));
+}
+#endif
