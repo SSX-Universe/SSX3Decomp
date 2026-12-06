@@ -63,7 +63,7 @@ cKeyboardPopup::cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool pa
     mpBackRegular = 0;
     mpBackExpand = 0;
     if (D_004A33F0) {
-        mbCapsOn = (D_004A33F0->Unknown88 >> 1) & 1;
+        mbCapsOn = (D_004A33F0->mKeyboards[0].Flags >> 1) & 1;
     }
     fillSelectableKeys();
     mbCallParentsUpdate = false;
@@ -1261,7 +1261,7 @@ bool cKeyboardPopup::onGainTransition(bool gain)
         mbCapsOn = true;
         mbTransistionDone = true;
         if (D_004A33F0) {
-            mbCapsOn = (D_004A33F0->Unknown88 >> 1) & 1;
+            mbCapsOn = (D_004A33F0->mKeyboards[0].Flags >> 1) & 1;
         }
         mbShiftOn = false;
         if (!mbSetInputText) {

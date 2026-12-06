@@ -50,6 +50,9 @@ int _TagFieldInsert(char* record, int reclen, const char* data);
 // Sets a field to a text value.
 int TagFieldSetString(char* record, int reclen, const char* name, const char* value);
 
+// Sets a field to a number.
+int TagFieldSetNumber(char* record, int reclen, const char* name, int value);
+
 // Sets a field to "$" and the bytes of value in hex.
 int TagFieldSetBinary(char* record, int reclen, char* name, const void* value, int length);
 

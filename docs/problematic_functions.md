@@ -1618,3 +1618,13 @@ of the two tests: all give either `sltu`/`sltiu` (93.3%) or one shared 1 with `m
   or `return` (98.5%, the form kept); an early return for a blocked sender; a signed loop index; the event
   type local before or after the lobby pointer.
 
+
+## online/lobbyman: LobbyMan::~LobbyMan (99.92%)
+
+- **Symbol:** `_$_8LobbyMan` (was func_00259628). Same behaviour: calls func_0025B800, then destroys the members
+  in reverse order (both account records, the event list, the strings at 0xE8, 0x9C-0x80, the four persona names,
+  0x4C and 0x48) and deletes itself when asked.
+- **Differs:** only where the address of the string at 0x88 is prepared. Retail computes the spilled member
+  addresses in the order 0x88, 0x94, 0x90, 0x8C, 0x84; ours 0x94, 0x90, 0x8C, 0x88, 0x84. The stack slots and
+  everything else are the same.
+- **Tried (2):** the plain member list; the member at 0x88 wrapped in a one-string struct (no change).

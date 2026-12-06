@@ -911,11 +911,11 @@ void cFEStateChallengeReceivedPopup::onCreateScreen()
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("241challenge_received_popup"), 0);
     if (mpScreen) {
         mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
-        tUnknownChallengeInfo* challenge = BuddyMan::func_unknownInstance()->func_00263270(mName);
+        cChallenger* challenge = BuddyMan::func_unknownInstance()->func_00263270(mName);
         D_004A3028->Unknown98 = mName;
         D_004A3028->UnknownCC = challenge->Stats;
         if (challenge) {
-            D_004A3028->Unknown8C = challenge->Unknown04;
+            D_004A3028->Unknown8C = static_cast<const char*>(challenge->Unknown04);
             MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
             cBERules::mRules.MyRules.UnknownBit6 = challenge->Unknown18;
             cBERules::mRules.MyRules.UnknownBit7 = challenge->Unknown24;

@@ -225,7 +225,7 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 5: {
         int index = widget->mMiscData;
         if (index >= 0) {
-            const char* name = BuddyMan::func_unknownInstance()->func_002625C8(index);
+            const char* name = BuddyMan::func_unknownInstance()->func_002625C8(index)->Name;
             if (name) {
                 func_001A9890(name);
                 func_001AB370(func_001A98B0(), 0);
@@ -628,11 +628,11 @@ void cFEStateNetMessenger::func_001A5128(int selected, int count)
 
 INCLUDE_ASM("fe/festatenetmessenger", func_001A52B0__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
-// Picks the buddy to select: the first of Unknown0BC, or else the sender of the first message.
+// Picks the buddy to select: the first of mChallengers, or else the sender of the first message.
 void cFEStateNetMessenger::func_001A52B0()
 {
     const cBXString* name;
-    if (BuddyMan::func_unknownInstance()->Unknown0BC.size() != 0
+    if (BuddyMan::func_unknownInstance()->mChallengers.size() != 0
         && (name = BuddyMan::func_unknownInstance()->func_00263308(0)) != 0) {
         cBXString copy(*name);
         Unknown6F8 = func_001A5800(copy);
@@ -671,7 +671,7 @@ void cFEStateNetMessenger::func_001A54D8()
 {
     if (BuddyMan::func_unknownInstance()->UnknownE8) {
         for (int i = 0; i < BuddyMan::func_unknownInstance()->func_00262598(); i++) {
-            const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i);
+            const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
             if (name && BuddyMan::func_unknownInstance()->func_00262438(name) && !func_001A56D0(name)) {
                 Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
             }
@@ -721,7 +721,7 @@ int cFEStateNetMessenger::func_001A5800(const cBXString& name)
 
 INCLUDE_ASM("fe/festatenetmessenger", func_001A5898__20cFEStateNetMessenger);
 #ifdef SKIP_ASM
-// Rebuilds the listed names: the buddies in Unknown0BC first, then the others by their two flags.
+// Rebuilds the listed names: the buddies in mChallengers first, then the others by their two flags.
 void cFEStateNetMessenger::func_001A5898()
 {
     if (!BuddyMan::func_unknownInstance()->UnknownE8) {
@@ -733,28 +733,28 @@ void cFEStateNetMessenger::func_001A5898()
         return;
     }
     int i;
-    for (int n = 0; n < static_cast<int>(BuddyMan::func_unknownInstance()->Unknown0BC.size()); n++) {
+    for (int n = 0; n < static_cast<int>(BuddyMan::func_unknownInstance()->mChallengers.size()); n++) {
         const cBXString* entry = BuddyMan::func_unknownInstance()->func_00263308(n);
         if (entry && BuddyMan::func_unknownInstance()->func_00262468(*entry) >= 0) {
             Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(*entry));
         }
     }
     for (i = 0; i < count; i++) {
-        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i);
+        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
         if (name && name[0xA7] && !BuddyMan::func_unknownInstance()->func_00263128(name)
             && !BuddyMan::func_unknownInstance()->func_00262400(i)) {
             Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
         }
     }
     for (i = 0; i < count; i++) {
-        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i);
+        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
         if (name && BuddyMan::func_unknownInstance()->func_00262400(i)
             && !BuddyMan::func_unknownInstance()->func_00263128(name)) {
             Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
         }
     }
     for (i = 0; i < count; i++) {
-        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i);
+        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
         if (name && !name[0xA7] && !BuddyMan::func_unknownInstance()->func_00263128(name)
             && !BuddyMan::func_unknownInstance()->func_00262400(i)) {
             Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
@@ -815,7 +815,7 @@ int cFEStateNetMessenger::func_001A6070(int index)
     }
     cBXString* listed = Unknown6E4[index];
     int buddy = BuddyMan::func_unknownInstance()->func_002624F8(listed);
-    const char* name = BuddyMan::func_unknownInstance()->func_002625C8(buddy);
+    const char* name = BuddyMan::func_unknownInstance()->func_002625C8(buddy)->Name;
     if (!name) {
         return 0;
     }
@@ -981,7 +981,7 @@ void cFEStateNetMessenger::func_001A6978()
                 func_001A71B0(row, 0, -1);
             } else {
                 shown++;
-                func_001A71B0(row, BuddyMan::func_unknownInstance()->func_002625C8(index), index);
+                func_001A71B0(row, BuddyMan::func_unknownInstance()->func_002625C8(index)->Name, index);
                 func_001A66A8(row, false);
             }
         }
@@ -1043,7 +1043,7 @@ void cFEStateNetMessenger::func_001A6CA0()
             if (!show) {
                 challenge->setVisible(false);
                 message->setVisible(false);
-            } else if (BuddyMan::func_unknownInstance()->Unknown0BC.size() != 0) {
+            } else if (BuddyMan::func_unknownInstance()->mChallengers.size() != 0) {
                 challenge->setVisible(show);
                 message->setVisible(false);
             } else {
@@ -1076,7 +1076,7 @@ void cFEStateNetMessenger::func_001A6F70()
 {
     int count = BuddyMan::func_unknownInstance()->func_00262598();
     for (int i = 0; i < count; i++) {
-        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i);
+        const char* name = BuddyMan::func_unknownInstance()->func_002625C8(i)->Name;
         if (name && BuddyMan::func_unknownInstance()->func_00262400(i)) {
             bool listed = BuddyMan::func_unknownInstance()->func_00263128(name);
             bool other = BuddyMan::func_unknownInstance()->func_00262A38(name);

@@ -10,9 +10,14 @@ public:
     cUsbKeyboard();
     ~cUsbKeyboard();
 
-    /* 0x000 */ char Unknown00[0x88];
-    /* 0x088 */ unsigned int Unknown88; // flags; cKeyboardPopup starts with caps on when bit 1 is set
-    /* 0x08C */ char Unknown8C[0x3D4];
+    // One of the eight keyboards the library can report. Size 0x8C.
+    struct tUnknownKeyboard {
+        /* 0x00 */ char Unknown00[0x88];
+        // Bit 0: connected (the lobby login reports it); cKeyboardPopup starts with caps on when bit 1 of the
+        // first is set.
+        /* 0x88 */ unsigned int Flags;
+    };
+    /* 0x000 */ tUnknownKeyboard mKeyboards[8];
     /* 0x460 */ int mbInitialised; // the library started; the destructor shuts it down
 };
 

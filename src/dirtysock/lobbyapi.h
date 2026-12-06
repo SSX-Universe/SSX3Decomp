@@ -38,6 +38,12 @@ typedef void (*BuddyApiCallbackT)(BuddyApiRefT* ref, BuddyApiMsgT* msg, void* us
 // Asks for the buddy roster with a callback for its updates; returns the roster's display list (0x3F0C90; the
 // real name isn't known).
 DispListT* func_003F0C90(BuddyApiRefT* ref, BuddyApiCallbackT callback, void* userData);
+// Unnamed: the roster record of the named player, or 0.
+void* func_003F14D8(BuddyApiRefT* ref, const char* name);
+// Unnamed: asks the buddy server to remove a roster record; the callback gets the reply.
+int func_003F11F8(BuddyApiRefT* ref, void* buddy, BuddyApiCallbackT callback, void* userData, int timeout);
+// Unnamed: sends a roster record to the buddy server (adds or changes a buddy); the callback gets the reply.
+int func_003F0E38(BuddyApiRefT* ref, void* buddy, BuddyApiCallbackT callback, void* userData, int timeout);
 
 }
 

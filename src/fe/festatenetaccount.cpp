@@ -803,7 +803,7 @@ void cFEStateNet::func_001AAB68()
             } else if (messages > 0) {
                 Unknown50 = frame;
             }
-            bool challenged = BuddyMan::func_unknownInstance()->Unknown0BC.size() != 0;
+            bool challenged = BuddyMan::func_unknownInstance()->mChallengers.size() != 0;
             if (Unknown54) {
                 if (!challenged) {
                     Unknown54 = 0;

@@ -6,6 +6,7 @@
 #include "dirtysock/displist.h"
 #include "bx/bxstring.h"
 #include "bx/bxlist.h"
+#include "bx/bxvector.h"
 #include "online/event.h"
 
 struct BuddyApiMsgT;
@@ -25,15 +26,17 @@ public:
     virtual ~cPrivateMessage(); // vtable pointer at 0xC
 };
 
-// A list of strings in the buddy list. Only what decompiled code uses is declared.
-struct tUnknownBuddyNameList {
-    /* 0x0 */ cBXString** mStart;
-    /* 0x4 */ cBXString** mFinish;
+class cChallenger;
 
-    unsigned int size() const { return mFinish - mStart; }
+// An entry of the buddy roster's display list (DirtySock's roster record; only what is read is declared).
+struct tUnknownBuddy {
+    /* 0x00 */ char Name[0x20];
+    /* 0x20 */ char Unknown20[0x20]; // text; emptied in a new record
+    /* 0x40 */ char Unknown40[0x68]; // text; a new record gets BuddyMan's UnknownEC
+    // Bit 2 (4): a buddy; bit 9 (0x200): blocked; bits 20 and 23 (0x900000): a temporary buddy.
+    /* 0xA8 */ int Flags;
+    /* 0xAC */ char UnknownAC[0x14]; // the size (0xC0) is from func_002620D8's frame
 };
-
-struct tUnknownChallengeInfo;
 
 // The buddy list (names from the July 17 prototype). Only the methods used by decompiled code are declared.
 class BuddyMan {
@@ -49,7 +52,7 @@ public:
     void func_00261070();
     void func_00261490();
     // The challenge received from the named player, or null.
-    tUnknownChallengeInfo* func_00263270(const char* player);
+    cChallenger* func_00263270(const char* player);
     void func_002633C8();
     void func_00263490();
     // Creates the instance (allocation tag "BuddyMan", 0xF0 bytes) and stores it in D_004A3328; the constructor is
@@ -69,25 +72,40 @@ public:
     void func_00261058(); // unnamed; handleEvent calls it before func_00261408 on event 0x115
     void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
     bool func_00262A38(const char* name); // unnamed; true when name is in the list at 0xAC
-    void func_00261EF8(const char* name, int unknown, int* result); // unnamed
+    // Unnamed: makes the named player a buddy (kind 0), blocked (1; a blocked player becomes a temporary buddy
+    // instead) or a temporary buddy (2), replacing the roster record they have. *result is func_002620D8's.
+    void func_00261EF8(const char* name, int kind, int* result);
     // Sets the buddy presence (unnamed): two numbers and up to three strings go into a tag field sent to the
     // buddy server when connected. The online screens pass (1, 0) or (0, 1), the chat room (1, 3, room name).
     void func_00262768(int state, int detail, const char* text0, const char* text1, const char* text2);
     // Unnamed (see docs/unnamed_symbols.md). The buddy list is a DirtySock display list.
     int func_00262598();                       // the number of buddies
-    const char* func_002625C8(int index);      // a buddy name, or 0
-    int func_00262400(int index);              // a flag of the buddy at index
+    tUnknownBuddy* func_002625C8(int index);   // the buddy at index, or 0
+    int func_00262400(int index);              // flag bit 20 of the buddy at index (a temporary buddy)
     int func_00262438(const char* name);       // func_00262400 of the buddy with this name
+    tUnknownBuddy* func_00262620(int index);   // the buddy at index when its flag 4 is set, or 0
+    tUnknownBuddy* func_00262658(int index);   // the buddy at index when its flag 0x200 is set, or 0
     int func_002624F8(const cBXString* name);  // the index of the buddy with this name, or -1
-    bool func_00263128(const char* name);      // true when name is in Unknown0BC
+    bool func_00263128(const char* name);      // true when this player has challenged
     bool func_002623B0(const char* name);      // true when this name is blocked
     int func_00262938();                       // the number of messages
-    const cBXString* func_00263308(int index); // an entry of Unknown0BC, or 0
+    const cBXString* func_00263308(int index); // the name of the challenger at index, or 0
     int func_00263338(int index);              // a test of the buddy at index
     bool func_002633F8(int index);             // another test of the buddy at index
     int func_00262468(const char* name);       // the index of the buddy with this name, or -1
     cPrivateMessage* func_00263630(int index); // the message at index, or 0
     void func_002635A8(int index);             // deletes the message at index
+    bool func_00262360(const char* name); // unnamed; func_00262390 of the buddy with this name
+    bool func_00262390(int index);        // unnamed; true when the buddy at index has flag 4
+    // Unnamed (see docs/unnamed_symbols.md).
+    // Adds the named player to the roster as a buddy (kind 0), a blocked player (1) or a temporary buddy (2).
+    // *result: 0 sent, 1 the list is full (40), 2 no room for a temporary buddy (10), 3 the name is our own.
+    // existing is the player's current record, or 0.
+    int func_002620D8(const char* name, int kind, int* result, tUnknownBuddy* existing);
+    int func_00262280(); // unnamed; the number of roster entries that aren't temporary buddies (at most 40)
+    int func_002622F0(); // unnamed; the number of temporary buddies (at most 10)
+    void func_00262EC0(int index);  // removes the buddy at index when func_00262400 is set for it
+    bool func_002623E0(int index);  // true when the buddy at index has flag 0x200 (blocked)
     void func_unknownDropMessageFrom(const char* name); // inline in onReceiveMessage
     // Unnamed: takes a received challenge: the challenger, the twelve numbers of the "challenge" message (four of
     // them as flags) and the message text.
@@ -114,13 +132,12 @@ public:
     /* 0x44 */ char Unknown44[0x20];
     /* 0x64 */ char Unknown64[0x40];
     /* 0xA4 */ int UnknownA4; // the lobby's BUDDYMSGTIMEOUT value
-    /* 0xA8 */ char UnknownA8[0x4];
-    // The received messages (func_00262938 counts them).
-    /* 0xAC */ cPrivateMessage** mMessagesStart;
-    /* 0xB0 */ cPrivateMessage** mMessagesFinish;
-    /* 0xB4 */ char UnknownB4[0x8];
-    /* 0xBC */ tUnknownBuddyNameList Unknown0BC;
-    /* 0xC4 */ char UnknownC4[0x4];
+    // The received messages (func_00262938 counts them). Retail has two copies of this vector's _M_insert_aux:
+    // the July 17 name (BXAllocator<cBXString*>) is on the messenger screen's copy, so the allocator type here
+    // is a guess that keeps the two symbols apart.
+    /* 0xA8 */ vector<const cPrivateMessage*, BXAllocator<cPrivateMessage*> > mMessages;
+    // The challenges received, one per challenger.
+    /* 0xB8 */ vector<const cChallenger*, BXAllocator<cChallenger*> > mChallengers;
     /* 0xC8 */ BuddyApiRefT* UnknownC8; // the buddy API
     /* 0xCC */ DispListT* UnknownCC;    // the roster's display list
     /* 0xD0 */ int UnknownD0;           // the connection's error: the 'auth' code, or 1
@@ -130,7 +147,7 @@ public:
     /* 0xE0 */ int UnknownE0;
     /* 0xE4 */ char UnknownE4[0x4];
     /* 0xE8 */ int UnknownE8;
-    /* 0xEC */ char UnknownEC[0x4];
+    /* 0xEC */ const char* UnknownEC; // text copied into each new roster record
 };
 
 // One online account's details as the create screens edit them (no source name). Size 0x50.
@@ -173,19 +190,22 @@ struct tUnknownPlayerStats {
     /* 0x10 */ int Unknown10;
 };
 
-// What BuddyMan::func_00263270 returns about a received challenge (no source name).
-struct tUnknownChallengeInfo {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ const char* Unknown04;
+// A challenge received from another player (allocation tag "cChallenger", July 17 name). Size 0x40.
+class cChallenger {
+public:
+    cChallenger(const char* name, const char* text) : Unknown00(name), Unknown04(text) {}
+    /* 0x00 */ cBXString Unknown00; // the challenger
+    /* 0x04 */ cBXString Unknown04; // the text of the "challenge" message
     /* 0x08 */ int Location;
     /* 0x0C */ int GameMode;
     /* 0x10 */ int GameEvent;
     /* 0x14 */ bool Ranked;
-    /* 0x18 */ int Unknown18; // rule bit 6
-    /* 0x1C */ int Unknown1C; // rule bit 8
+    /* 0x18 */ bool Unknown18; // rule bit 6
+    /* 0x1C */ bool Unknown1C; // rule bit 8
     /* 0x20 */ int NumberAI;
-    /* 0x24 */ int Unknown24; // rule bit 7
+    /* 0x24 */ bool Unknown24; // rule bit 7
     /* 0x28 */ tUnknownPlayerStats Stats; // the challenger's record
+    virtual ~cChallenger(); // vtable pointer at 0x3C
 };
 
 // What LobbyMan::func_0025F288 fills in about one player of the room's list (no source name).
@@ -221,7 +241,7 @@ public:
     void func_0025F858();
     void func_0025AB40(const char* player, const char* text); // unnamed; takes a chat line
     void func_0025FB80(const char* player, const char* reply); // unnamed; answers a private message ("ignore", "abortChal", "badversion")
-    void func_00259628(int unknown);
+    ~LobbyMan(); // calls func_0025B800
     void func_0025DD08(const char* player, int unknown); // unnamed
     void func_0025DF00(const char* player); // unnamed; reports the player
     void func_0025E348(int unknown);
@@ -330,7 +350,7 @@ public:
     /* 0x58 */ char Unknown58[0x14];
     /* 0x6C */ int Unknown6C; // the number of personas
     /* 0x70 */ cBXString Unknown70[4]; // their names
-    /* 0x80 */ const char* Unknown80; // the current room's name
+    /* 0x80 */ cBXString Unknown80; // the current room's name
     /* 0x84 */ cBXString Unknown84; // the NAME of the last room reply (onPingReceived, onRoomCreated)
     // The challenge race, from the lobby's play message (onplaymsg):
     /* 0x88 */ cBXString Unknown88; // its NAME (the debug lobby shows it)
@@ -348,7 +368,8 @@ public:
     /* 0xB8 */ tUnknownPlayerStats UnknownB8; // this player's record
     /* 0xCC */ tUnknownPlayerStats UnknownCC; // the challenged player's record (func_001AFA60)
     /* 0xE0 */ float mRequestTimeout; // seconds (func_0025B608)
-    /* 0xE4 */ char UnknownE4[0x8];
+    /* 0xE4 */ char UnknownE4[0x4];
+    /* 0xE8 */ cBXString UnknownE8;
     // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
     /* 0xEC */ list<online::Event*, BXAllocator<online::Event*> > mEvents;
     /* 0xF4 */ char UnknownF4[0x10];

@@ -30,5 +30,7 @@ void func_00266E88(void* voip);
 void func_00266F58(void* voip, int level, int unknown);
 // Reads the VoIP level and a second value (from func_003F6BA0) when there is a session.
 void func_00266F90(void* voip, int* level, int* unknown);
+// What func_003F6C40 returns for the VoIP object; the lobby login reports a headset when bit 4 is set.
+int func_00266F38(void* voip);
 
 #endif /* ONLINE_VOIPMAN_H */

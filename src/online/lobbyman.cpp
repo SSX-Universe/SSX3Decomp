@@ -10,16 +10,20 @@
 #include "be/berules.h"
 #include "main/ssxapp.h"
 #include "network/commsystem.h"
+#include "network/gamecomm.h"
+#include "online/usbkeyboard.h"
+#include "online/voipman.h"
+#include "netconn.h"
 
 // Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
-extern int D_004A2F18[];
-extern int D_004A2F20[];
+extern char D_004A2F18[]; // the language code sent as LANG
+extern char D_004A2F20[]; // the country code
 
 INCLUDE_ASM("online/lobbyman", func_00259098__FPvii);
 
 INCLUDE_ASM("online/lobbyman", func_00259198__Fv);
 #ifdef SKIP_ASM
-int* func_00259198()
+const char* func_00259198()
 {
     return D_004A2F18;
 }
@@ -27,7 +31,7 @@ int* func_00259198()
 
 INCLUDE_ASM("online/lobbyman", func_002591A8__Fv);
 #ifdef SKIP_ASM
-int* func_002591A8()
+const char* func_002591A8()
 {
     return D_004A2F20;
 }
@@ -66,7 +70,14 @@ INCLUDE_ASM("online/lobbyman", func_00259468);
 
 INCLUDE_ASM("online/lobbyman", __8LobbyMan);
 
-INCLUDE_ASM("online/lobbyman", func_00259628__8LobbyMani);
+INCLUDE_ASM("online/lobbyman", _$_8LobbyMan);
+#ifdef SKIP_ASM
+// 99.92%: see docs/problematic_functions.md (online/lobbyman LobbyMan::~LobbyMan)
+LobbyMan::~LobbyMan()
+{
+    func_0025B800();
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onincomingmsg__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -365,6 +376,37 @@ void LobbyMan::onlobbyconnect(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025B9C8__8LobbyManP18tUnknownNetAccount);
+#ifdef SKIP_ASM
+// Sends the create-account request ('acct') from the record the create screens filled in, then posts event
+// 0xCA.
+void LobbyMan::func_0025B9C8(tUnknownNetAccount* account)
+{
+    char request[0x200];
+    char spam[0x10];
+    char gender[0x10];
+    char born[0x10];
+    sprintf(spam, "%c%c", account->Unknown38 ? 'Y' : 'N', account->Unknown3C ? 'Y' : 'N');
+    sprintf(gender, "%c", account->Unknown34 ? 'F' : 'M');
+    sprintf(born, "%4d%02d%02d", account->Unknown30, account->Unknown28, account->Unknown2C);
+    request[0] = 0;
+    TagFieldSetString(request, sizeof(request), "NAME", account->Unknown00);
+    TagFieldSetString(request, sizeof(request), "PASS", account->Unknown04);
+    TagFieldSetString(request, sizeof(request), "SPAM", spam);
+    TagFieldSetString(request, sizeof(request), "MAIL", account->Unknown0C);
+    if (account->Unknown10.length() != 0) {
+        TagFieldSetString(request, sizeof(request), "PMAIL", account->Unknown10);
+    }
+    int type = 0xCA;
+    TagFieldSetString(request, sizeof(request), "GEND", gender);
+    TagFieldSetString(request, sizeof(request), "BORN", born);
+    TagFieldSetNumber(request, sizeof(request), "DEFPER", 0);
+    TagFieldSetNumber(request, sizeof(request), "ALTS", 4);
+    TagFieldSetNumber(request, sizeof(request), "MINAGE", 13);
+    TagFieldSetString(request, sizeof(request), "LANG", func_00259198());
+    func_0025B608(4, 'acct', request, LobbyFunctor<&LobbyMan::onaccountcreated>::invoke, 20.0f);
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025BC48__8LobbyMani);
 
@@ -391,6 +433,31 @@ void LobbyMan::onaccountcreated(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025BF18__8LobbyManP18tUnknownNetAccount);
+#ifdef SKIP_ASM
+// Sends the edit-account request ('edit') with what the record marks as changed (the password, the two
+// mail choices, the e-mail address), then posts event 0xCD.
+void LobbyMan::func_0025BF18(tUnknownNetAccount* account)
+{
+    char request[0x200];
+    char spam[0x10];
+    request[0] = 0;
+    TagFieldSetString(request, sizeof(request), "NAME", Unknown48);
+    if (account->Unknown44) {
+        TagFieldSetString(request, sizeof(request), "PASS", Unknown4C);
+        TagFieldSetString(request, sizeof(request), "CHNG", account->Unknown04);
+    }
+    if (account->Unknown48) {
+        sprintf(spam, "%c%c", account->Unknown38 ? 'Y' : 'N', account->Unknown3C ? 'Y' : 'N');
+        TagFieldSetString(request, sizeof(request), "SPAM", spam);
+    }
+    if (account->Unknown4C) {
+        TagFieldSetString(request, sizeof(request), "MAIL", account->Unknown0C);
+    }
+    func_0025B608(5, 'edit', request, LobbyFunctor<&LobbyMan::onaccountedited>::invoke, 20.0f);
+    int type = 0xCD;
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onaccountedited__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
@@ -455,6 +522,51 @@ void LobbyMan::onlostpasswordrequestsent(LobbyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_0025C610__8LobbyMan);
+#ifdef SKIP_ASM
+// Sends the login request ('auth'): the account name and password, the machine's MAC address, the product ID
+// and the hardware flags (the network interface's kind, a USB keyboard, a headset), then posts event 0xD3.
+void LobbyMan::func_0025C610()
+{
+    char request[0x200];
+    int hwFlag = 0;
+    int hwMask = 0;
+    request[0] = 0;
+    TagFieldSetString(request, sizeof(request), "NAME", Unknown48);
+    TagFieldSetString(request, sizeof(request), "PASS", Unknown4C);
+    TagFieldSetNumber(request, sizeof(request), "TOS", 1);
+    TagFieldSetString(request, sizeof(request), "MID", NetConnMAC());
+    TagFieldSetString(request, sizeof(request), "PID", "SSX-PS2-2004");
+    int interfaceType = cCommSystem::mCommSystem->mInterfaceType;
+    if (interfaceType != 1) {
+        hwMask = 0x10024;
+        hwFlag = interfaceType & 4;
+        if (interfaceType & 0x10) {
+            hwFlag |= 0x10000;
+        }
+        if (interfaceType & 8) {
+            hwFlag |= 0x20;
+        }
+    }
+    hwMask |= 0x800;
+    int i = 0;
+    cVoipMan* voip = D_004A33F4;
+    for (; i < 8; i++) {
+        if (D_004A33F0->mKeyboards[i].Flags & 1) {
+            hwFlag |= 0x800;
+            break;
+        }
+    }
+    hwMask |= 0x100;
+    if (func_00266F38(voip) & 0x10) {
+        hwFlag |= 0x100;
+    }
+    TagFieldSetNumber(request, sizeof(request), "HWFLAG", hwFlag);
+    TagFieldSetNumber(request, sizeof(request), "HWMASK", hwMask);
+    int type = 0xD3;
+    func_0025B608(8, 'auth', request, LobbyFunctor<&LobbyMan::onauthentication>::invoke, 20.0f);
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025C878);
 
@@ -1075,7 +1187,7 @@ INCLUDE_ASM("online/lobbyman", onReceiveMessage__8BuddyManP12BuddyApiMsgT);
 // Deletes the first stored message whose sender is name (inline in retail; no name known).
 inline void BuddyMan::func_unknownDropMessageFrom(const char* name)
 {
-    for (unsigned int i = 0; i < static_cast<unsigned int>(mMessagesFinish - mMessagesStart); i++) {
+    for (unsigned int i = 0; i < mMessages.size(); i++) {
         cPrivateMessage* message = func_00263630(i);
         if (message != 0 && strcmp(message->Unknown00, name) == 0) {
             func_002635A8(i);
@@ -1121,26 +1233,229 @@ void BuddyMan::onReceiveMessage(BuddyApiMsgT* msg)
 #endif
 
 INCLUDE_ASM("online/lobbyman", func_00261CD0__8BuddyManPCcN21);
+#ifdef SKIP_ASM
+// Stores a received message. A sender who isn't a buddy (and isn't blocked) is added as a temporary one first,
+// as in func_00262AF0.
+void BuddyMan::func_00261CD0(const char* sender, const char* text, const char* time)
+{
+    int result;
+    if (!func_00262360(sender) && !func_002623B0(sender) && !func_00262438(sender)) {
+        func_002620D8(sender, 2, &result, 0);
+        if (result == 2) {
+            for (int i = 0; i < func_00262598(); i++) {
+                if (func_00262400(i)) {
+                    func_00262EC0(i);
+                    break;
+                }
+            }
+            func_002620D8(sender, 2, &result, 0);
+            int event = 0x108;
+            LobbyMan* lobby = D_004A3028;
+            lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(event));
+        }
+    }
+    const cPrivateMessage* message = new ("cPrivateMessage", 0x20000000, 0) cPrivateMessage(sender, text, time);
+    mMessages.push_back(message);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00261EF8__8BuddyManPCciPi);
+#ifdef SKIP_ASM
+void BuddyMan::func_00261EF8(const char* name, int kind, int* result)
+{
+    tUnknownBuddy* buddy = static_cast<tUnknownBuddy*>(func_003F14D8(UnknownC8, name));
+    if (buddy == 0) {
+        func_002620D8(name, kind, result, 0);
+        if (*result != 0) {
+            return;
+        }
+    } else {
+        int flags = buddy->Flags;
+        func_003F11F8(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
+        bool challenged = func_00263128(name);
+        switch (kind) {
+        case 0:
+            if (!(flags & 4)) {
+                func_002620D8(name, 0, result, buddy);
+                if (*result != 0) {
+                    if (flags & 0x100000) {
+                        int unused;
+                        func_002620D8(name, 2, &unused, buddy);
+                    }
+                    return;
+                }
+                if (flags & 0x100000) {
+                    challenged = false;
+                }
+            }
+            break;
+        case 1:
+            if (flags & 0x200) {
+                func_002620D8(name, 2, result, buddy);
+                if (*result != 0) {
+                    return;
+                }
+            } else {
+                func_002620D8(name, 1, result, buddy);
+                if (*result != 0) {
+                    if (challenged) {
+                        func_00263018(name);
+                    }
+                    return;
+                }
+            }
+            break;
+        case 2:
+            if (!(flags & 0x100000)) {
+                func_002620D8(name, 2, result, buddy);
+                if (*result != 0) {
+                    return;
+                }
+            }
+            break;
+        }
+        if (challenged) {
+            func_00263018(name);
+        }
+    }
+    *result = 0;
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_002620D8);
+INCLUDE_ASM("online/lobbyman", func_002620D8__8BuddyManPCciPiP13tUnknownBuddy);
+#ifdef SKIP_ASM
+int BuddyMan::func_002620D8(const char* name, int kind, int* result, tUnknownBuddy* existing)
+{
+    tUnknownBuddy record;
+    if (strcasecmp(D_004A3028->Unknown80, name) == 0) {
+        *result = 3;
+        return 0;
+    }
+    int added = 0;
+    int addedTemporary = 0;
+    if (existing == 0) {
+        added = 1;
+        addedTemporary = 1;
+    } else if (existing->Flags & 0x100000) {
+        added = 1;
+    } else {
+        addedTemporary = 1;
+    }
+    strcpy(record.Name, name);
+    strcpy(record.Unknown40, UnknownEC);
+    record.Unknown20[0] = 0;
+    switch (kind) {
+    case 0:
+        if (func_00262280() + added > 40) {
+            *result = 1;
+            return 0;
+        }
+        record.Flags |= 4;
+        break;
+    case 1:
+        if (func_00262280() + added > 40) {
+            *result = 1;
+            return 0;
+        }
+        record.Flags |= 0x200;
+        break;
+    case 2:
+        if (func_002622F0() + addedTemporary > 10) {
+            *result = 2;
+            return 0;
+        }
+        record.Flags |= 0x100000;
+        record.Flags |= 0x800000;
+        break;
+    default:
+        break;
+    }
+    *result = 0;
+    return func_003F0E38(UnknownC8, &record, BuddyFunctor<&BuddyMan::onBuddyAdd>::invoke, this, 600);
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_00262280);
+INCLUDE_ASM("online/lobbyman", func_00262280__8BuddyMan);
+#ifdef SKIP_ASM
+// The number of roster entries that aren't temporary buddies.
+int BuddyMan::func_00262280()
+{
+    int count = 0;
+    for (int i = 0; i < func_00262598(); i++) {
+        if (!func_00262400(i)) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_002622F0);
+INCLUDE_ASM("online/lobbyman", func_002622F0__8BuddyMan);
+#ifdef SKIP_ASM
+// The number of temporary buddies.
+int BuddyMan::func_002622F0()
+{
+    int count = 0;
+    for (int i = 0; i < func_00262598(); i++) {
+        if (func_00262400(i)) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_00262360);
+INCLUDE_ASM("online/lobbyman", func_00262360__8BuddyManPCc);
+#ifdef SKIP_ASM
+bool BuddyMan::func_00262360(const char* name)
+{
+    return func_00262390(func_00262468(name));
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_00262390);
+INCLUDE_ASM("online/lobbyman", func_00262390__8BuddyMani);
+#ifdef SKIP_ASM
+bool BuddyMan::func_00262390(int index)
+{
+    return func_00262620(index) != 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_002623B0__8BuddyManPCc);
+#ifdef SKIP_ASM
+bool BuddyMan::func_002623B0(const char* name)
+{
+    return func_002623E0(func_00262468(name));
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_002623E0);
+INCLUDE_ASM("online/lobbyman", func_002623E0__8BuddyMani);
+#ifdef SKIP_ASM
+bool BuddyMan::func_002623E0(int index)
+{
+    return func_00262658(index) != 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262400__8BuddyMani);
+#ifdef SKIP_ASM
+int BuddyMan::func_00262400(int index)
+{
+    tUnknownBuddy* buddy = func_002625C8(index);
+    if (buddy) {
+        return (buddy->Flags >> 20) & 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262438__8BuddyManPCc);
+#ifdef SKIP_ASM
+int BuddyMan::func_00262438(const char* name)
+{
+    return func_00262400(func_00262468(name));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262468__8BuddyManPCc);
 
@@ -1149,10 +1464,39 @@ INCLUDE_ASM("online/lobbyman", func_002624F8__8BuddyManPC9cBXString);
 INCLUDE_ASM("online/lobbyman", func_00262598__8BuddyMan);
 
 INCLUDE_ASM("online/lobbyman", func_002625C8__8BuddyMani);
+#ifdef SKIP_ASM
+tUnknownBuddy* BuddyMan::func_002625C8(int index)
+{
+    if (index < 0 || func_00262598() < index) {
+        return 0;
+    }
+    return static_cast<tUnknownBuddy*>(DispListIndex(UnknownCC, index));
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_00262620);
+INCLUDE_ASM("online/lobbyman", func_00262620__8BuddyMani);
+#ifdef SKIP_ASM
+tUnknownBuddy* BuddyMan::func_00262620(int index)
+{
+    tUnknownBuddy* buddy = func_002625C8(index);
+    if (buddy && (buddy->Flags & 4)) {
+        return buddy;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("online/lobbyman", func_00262658);
+INCLUDE_ASM("online/lobbyman", func_00262658__8BuddyMani);
+#ifdef SKIP_ASM
+tUnknownBuddy* BuddyMan::func_00262658(int index)
+{
+    tUnknownBuddy* buddy = func_002625C8(index);
+    if (buddy && (buddy->Flags & 0x200)) {
+        return buddy;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262690__8BuddyManPCcT1);
 
@@ -1164,7 +1508,7 @@ INCLUDE_ASM("online/lobbyman", func_00262938__8BuddyMan);
 #ifdef SKIP_ASM
 int BuddyMan::func_00262938()
 {
-    return mMessagesFinish - mMessagesStart;
+    return mMessages.size();
 }
 #endif
 
@@ -1177,10 +1521,63 @@ INCLUDE_ASM("online/lobbyman", func_00262A38__8BuddyManPCc);
 INCLUDE_ASM("online/lobbyman", func_00262AB0);
 
 INCLUDE_ASM("online/lobbyman", func_00262AF0__8BuddyManPCciiibN25iT5T1iiii);
+#ifdef SKIP_ASM
+// Takes a challenge from another player (not from ourselves). An earlier challenge from the same player is
+// dropped first. A challenger who isn't a buddy is added as a temporary one (when that list is full, a
+// temporary buddy is removed to make room and event 0x108 posted); a buddy for whom func_002623E0 is set is
+// ignored. Then the challenge is stored and event 0xEC posted.
+void BuddyMan::func_00262AF0(const char* player, int value0, int value1, int value2, bool flag3, bool flag4,
+                             bool flag5, int value6, bool flag7, const char* text, int value8, int value9,
+                             int value10, int value11)
+{
+    if (strcasecmp(D_004A3028->Unknown80, player) == 0) {
+        return;
+    }
+    while (func_00263128(player)) {
+        func_00263018(player);
+    }
+    int result;
+    int index = func_00262468(player);
+    if (index < 0) {
+        func_002620D8(player, 2, &result, 0);
+        if (result == 2) {
+            for (int i = 0; i < func_00262598(); i++) {
+                if (func_00262400(i)) {
+                    func_00262EC0(i);
+                    break;
+                }
+            }
+            func_002620D8(player, 2, &result, 0);
+            int event = 0x108;
+            LobbyMan* lobby = D_004A3028;
+            lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(event));
+        }
+    } else if (func_002623E0(index)) {
+        return;
+    }
+    cChallenger* challenger = new ("cChallenger", 0x20000000, 0) cChallenger(player, text);
+    challenger->Location = value0;
+    challenger->GameMode = value1;
+    challenger->GameEvent = value2;
+    challenger->Ranked = flag3;
+    challenger->Unknown18 = flag4;
+    challenger->Unknown1C = flag5;
+    challenger->NumberAI = value6;
+    challenger->Unknown24 = flag7;
+    challenger->Stats.Wins = value8;
+    challenger->Stats.NumGames = value9;
+    challenger->Stats.Disconnects = value10;
+    challenger->Stats.Rank = value11;
+    const cChallenger* entry = challenger;
+    mChallengers.push_back(entry);
+    LobbyMan* lobby = D_004A3028;
+    lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xEC));
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_00262E20);
 
-INCLUDE_ASM("online/lobbyman", func_00262EC0);
+INCLUDE_ASM("online/lobbyman", func_00262EC0__8BuddyMani);
 
 INCLUDE_ASM("online/lobbyman", func_00263018__8BuddyManPCc);
 
